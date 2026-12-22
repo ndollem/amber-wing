@@ -1,0 +1,106 @@
+// Tahap 2: jet, chase cam, kamera atas, kontrol sentuh.
+import * as THREE from 'three'
+import { Flight, damp, lerp } from './flight'
+import { makeUniforms } from './glsl'
+import { makeInput } from './input'
+import { makeJet } from './jet'
+import { makeSea } from './sea'
+import { makeSky } from './sky'
+import { makeTerrain } from './terrain'
+import { buildWorld, heightAt } from './world'
+
+const $ = (id: string) => document.getElementById(id)!
+const FOV = 56, TOP_HEIGHT = 250, SWITCH_TIME = 0.75
+
+function start() {
+  let renderer: THREE.WebGLRenderer
+  try { renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' }) }
+  catch { $('load').textContent = 'Perangkat ini tidak mendukung WebGL 2.'; return }
+  const el = renderer.domElement
+  document.body.prepend(el)
+
+  const world = buildWorld(), uniforms = makeUniforms(world), scene = new THREE.Scene()
+  const camera = new THREE.PerspectiveCamera(FOV, 16 / 9, 4, 20000)
+  makeSky(scene, uniforms); makeSea(scene, uniforms)
+  const updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms)
+  const flight = new Flight(), input = makeInput(el, $('fire'), $('view'), () => flight.roll())
+
+  // ~360 baris pixel, dibesarkan dengan kelipatan bulat supaya grid pixelnya rata
+  const resize = () => {
+    const dpr = window.devicePixelRatio || 1, W = innerWidth * dpr, H = innerHeight * dpr
+    const k = Math.max(1, Math.round(Math.min(W, H) / 360)), w = Math.ceil(W / k), h = Math.ceil(H / k)
+    renderer.setPixelRatio(1); renderer.setSize(w, h, false)
+    el.style.width = `${(w * k) / dpr}px`; el.style.height = `${(h * k) / dpr}px`
+    camera.aspect = w / h; jet.u.uRes.value.set(w, h)
+  }
+  addEventListener('resize', resize); resize()
+
+  let time = 0, topT = 0, camYaw = 0, camPitch = 0, camRoll = 0, idle = 0
+  const chaseQ = new THREE.Quaternion(), topQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0))
+  const eul = new THREE.Euler(0, 0, 0, 'YXZ'), off = new THREE.Vector3(), chaseP = new THREE.Vector3(), topP = new THREE.Vector3(), aimTop = new THREE.Vector3()
+
+  function step(dt: number) {
+    time += dt
+    // sebelum disentuh, jet melenggang sendiri
+    if (!input.used) { idle += dt; input.x = Math.sin(idle * 0.5) * 0.35; input.y = Math.sin(idle * 0.37) * 0.12 }
+    flight.step(dt, input)
+    const f = flight, g = jet.group
+    g.position.copy(f.pos); g.rotation.set(f.pitch, f.yaw - f.turn * 0.12, f.bank + f.spin); jet.trailStep(dt)
+    // kamera mengejar dengan sedikit jeda; barrel roll sengaja tidak diikuti
+    camYaw = lerp(camYaw, f.yaw, damp(4.5, dt)); camPitch = lerp(camPitch, f.pitch * 0.75, damp(3.5, dt)); camRoll = lerp(camRoll, f.bank * 0.45, damp(3.5, dt))
+    topT = Math.min(1, Math.max(0, topT + (input.top ? dt : -dt) / SWITCH_TIME))
+  }
+
+  function draw() {
+    const f = flight, top = topT * topT * (3 - 2 * topT)
+    chaseQ.setFromEuler(eul.set(camPitch - 0.05, camYaw, camRoll))
+    chaseP.copy(f.pos).add(off.set(0, 9.5, 50 + f.burn * 9).applyQuaternion(chaseQ))
+    chaseP.y = Math.max(chaseP.y, heightAt(chaseP.x, chaseP.z) + 22, 22)
+    topP.copy(f.pos); topP.y += TOP_HEIGHT
+    camera.position.lerpVectors(chaseP, topP, top); camera.quaternion.slerpQuaternions(chaseQ, topQ, top)
+    camera.fov = FOV + f.burn * 7 * (1 - top); camera.updateProjectionMatrix()
+
+    // reticle: di depan jet pada chase, di sekitar jet pada kamera atas
+    eul.set(f.pitch - f.sy * 0.2, f.yaw - f.sx * 0.42, 0)
+    jet.reticle.position.set(0, 0, -900).applyEuler(eul).add(f.pos)
+    const m = Math.hypot(f.sx, f.sy)
+    aimTop.set(-Math.sin(f.yaw), 0, -Math.cos(f.yaw)).multiplyScalar(Math.max(0, 1 - m * 3)).add(off.set(f.sx, 0, f.sy)).multiplyScalar(95).add(f.pos)
+    jet.reticle.position.lerp(aimTop, top)
+
+    jet.u.uBurn.value = f.burn; jet.u.uGround.value.y = Math.max(0, heightAt(f.pos.x, f.pos.z))
+    uniforms.uCam.value.copy(camera.position); uniforms.uTime.value = time
+    updateTerrain(camera.position)
+    renderer.render(scene, camera)
+  }
+
+  // ?x&z&yaw&y = titik awal. Dengan &sim=detik: simulasikan (sx, sy, ab, top, roll) lalu bekukan, untuk screenshot dan uji.
+  const q = new URLSearchParams(location.search), num = (k: string, d: number) => Number(q.get(k) ?? d)
+  flight.pos.set(num('x', 2600), num('y', 280), num('z', 9000)); flight.yaw = camYaw = num('yaw', 0.4)
+  $('load').remove()
+  if (q.has('sim')) {
+    input.used = true; input.x = num('sx', 0); input.y = num('sy', 0); input.burner = num('ab', 0) > 0; input.top = num('top', 0) > 0
+    const n = Math.round(num('sim', 0) * 60), rollAt = n - Math.round(num('roll', -1) * 60)
+    let clear = 1e9, maxY = 0, maxTurn = 0
+    for (let i = 0; i < n; i++) {
+      if (i === rollAt) flight.roll()
+      if (q.has('wander')) { input.x = Math.sin(i * 0.004) * Math.sin(i * 0.0013) * 1.5; input.y = Math.sin(i * 0.0061) }
+      step(1 / 60)
+      clear = Math.min(clear, flight.pos.y - Math.max(0, heightAt(flight.pos.x, flight.pos.z))); maxY = Math.max(maxY, flight.pos.y); maxTurn = Math.max(maxTurn, flight.pitch)
+    }
+    draw()
+    document.body.dataset.ready = JSON.stringify({ clear: +clear.toFixed(1), maxY: +maxY.toFixed(0), maxPitch: +maxTurn.toFixed(2), speed: +flight.speed.toFixed(0) })
+    return
+  }
+  let last = performance.now(), frames = 0, mark = last
+  requestAnimationFrame(function frame(now) {
+    step(Math.min(0.05, Math.max(0, now - last) / 1000)); last = now
+    draw(); frames++
+    if (now - mark > 1000) {
+      $('fps').textContent = `${Math.round((frames * 1000) / (now - mark))} fps`; frames = 0; mark = now
+      el.dataset.state = JSON.stringify({ tris: renderer.info.render.triangles, calls: renderer.info.render.calls, sx: flight.sx, yaw: flight.yaw, speed: flight.speed, top: topT })
+    }
+    requestAnimationFrame(frame)
+  })
+}
+// beri browser kesempatan menampilkan teks loading sebelum dunia dihitung
+requestAnimationFrame(() => setTimeout(start, 30))

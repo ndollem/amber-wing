@@ -1,0 +1,24 @@
+// Uji kontrol sentuh di viewport HP: node tools/live.cjs <outDir>
+const { chromium, devices } = require('playwright')
+;(async () => {
+  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files'] })
+  const p = await b.newPage({ ...devices['Pixel 7 landscape'] }), out = process.argv[2]
+  p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => m.type() === 'error' && console.log('CONSOLE', m.text()))
+  await p.goto(`file://${process.cwd()}/dist/index.html`)
+  await p.waitForSelector('#load', { state: 'detached', timeout: 40000 })
+  const cdp = await p.context().newCDPSession(p), // pada touchEnd, daftar titik = jari yang DILEPAS
+    touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts })
+  const state = async l => { await p.waitForTimeout(1300); console.log(l, await p.getAttribute('canvas', 'data-state')) }
+  const box = await p.locator('#fire').boundingBox(), F = { x: box.x + 40, y: box.y + 40, id: 2 }
+  const S0 = { x: 200, y: 200, id: 1 }, S1 = { x: 250, y: 190, id: 1 }
+  await state('awal')
+  await touch('touchStart', [S0]); await touch('touchMove', [S1]); await state('geser kanan')
+  await touch('touchStart', [S1, F]); await p.waitForTimeout(2500); await state('geser + tahan burner (2 jari)')
+  await p.screenshot({ path: out + '/live1.png' })
+  await touch('touchEnd', [F]); await p.waitForTimeout(3500); await state('burner dilepas, masih geser')
+  await touch('touchEnd', []); await p.waitForTimeout(700); await state('semua dilepas')
+  await touch('touchStart', [F]); await touch('touchEnd', []); await p.waitForTimeout(450)
+  await p.screenshot({ path: out + '/live2.png' })
+  await p.tap('#view'); await p.waitForTimeout(1500); await state('kamera atas')
+  await b.close()
+})()

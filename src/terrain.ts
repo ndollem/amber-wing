@@ -1,0 +1,170 @@
+import * as THREE from 'three'
+import { COMMON, FRAG, c, type Uniforms } from './glsl'
+import { CHUNK, CHUNKS, WORLD, type World } from './world'
+
+export const VIEW = WORLD / 2 // jarak pandang = setengah dunia, jadi tiap chunk cukup digambar sekali
+
+const terrainMat = (uniforms: Uniforms) => new THREE.ShaderMaterial({
+  glslVersion: THREE.GLSL3, uniforms,
+  vertexShader: COMMON + /* glsl */ `
+  out vec3 wp;
+  void main(){
+    vec4 p = modelMatrix * vec4(position.x, 0.0, position.z, 1.0);
+    wp = vec3(p.x, hAt(p.xz) - position.y, p.z);
+    gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0);
+  }`,
+  fragmentShader: COMMON + FRAG + /* glsl */ `
+  in vec3 wp; out vec4 o;
+  void main(){
+    vec4 info = texture(uInfo, mapUV(wp.xz));
+    vec2 nn = info.rg * 2.0 - 1.0;
+    vec3 n = vec3(nn.x, sqrt(max(0.02, 1.0 - dot(nn, nn))), nn.y);
+    vec4 b = texture(uBrush, wp.xz / 420.0);
+    vec4 b2 = texture(uBrush, wp.zx / 1500.0);
+    float dist = length(wp - uCam);
+    float sun = min(info.a, 1.0 - 0.7 * cloudShade(wp.xz));
+    float lit = clamp(dot(n, L) * 1.25, 0.0, 1.0) * sun;
+    float paint = (b.r - 0.5) * 0.9 + (b2.g - 0.5) * 1.3;
+    float rough = b.b - 0.5;
+    // padang
+    float t = lit * 3.2 + paint + 0.1;
+    vec3 grass = ramp(${c('#454d68')}, ${c('#667059')}, ${c('#a3a352')}, ${c('#d2c56c')}, t);
+    // batu: goresan mengikuti kemiringan
+    vec2 ruv = vec2(abs(nn.x) > abs(nn.y) ? wp.z : wp.x, wp.y * 0.6);
+    float st = textureLod(uBrush, ruv.yx / 520.0, clamp(log2(dist / 500.0), 0.0, 4.0)).r;
+    vec3 rock = ramp(${c('#3f3a5e')}, ${c('#5e5678')}, ${c('#88809a')}, ${c('#c0b0b4')}, lit * 2.0 + (st - 0.5) * 2.2 + (b.g - 0.5) * 2.0 + 0.35);
+    vec3 sand = ramp(${c('#7a6276')}, ${c('#a97d7c')}, ${c('#e2b883')}, ${c('#f6dca2')}, lit * 3.2 + rough * 0.8);
+    vec3 col = grass;
+    // lantai hutan; di kejauhan jadi tajuk bertekstur pengganti pohon
+    float sp = texture(uSpecies, mapUV(wp.xz)).r + rough * 0.25;
+    float bump = texture(uBrush, wp.xz / 330.0).b;
+    vec3 floorC = ramp(${c('#3b3f5c')}, ${c('#4f5a5b')}, ${c('#7d6b4c')}, ${c('#a98a4e')}, t - 0.3);
+    vec3 can = canopy(sp, lit * 2.2 + (bump - 0.5) * 4.0 + 0.2);
+    float f = info.b;
+    if (f > 0.35 + rough * 0.5) col = mix(floorC, can, step(bayer(), smoothstep(500.0, 1700.0, dist)));
+    float steep = n.y + rough * 0.14 + (b2.r - 0.5) * 0.05;
+    if (steep < 0.79) col = rock;
+    if (wp.y > 300.0 + rough * 160.0 && steep > 0.72) col = ramp(${c('#7d7599')}, ${c('#a79fb8')}, ${c('#e0cfcb')}, ${c('#fbeedd')}, lit * 3.2);
+    if (wp.y < 5.5 + rough * 5.0) col = sand;
+    o = vec4(haze(col, wp, ${VIEW}.0), 1.0);
+  }`,
+})
+
+function grid(seg: number) {
+  const pos: number[] = [], idx: number[] = [], n = seg + 3, s = CHUNK / seg
+  // position.y = kedalaman rok di tepi, penutup celah antar LOD
+  for (let j = -1; j <= seg + 1; j++) for (let i = -1; i <= seg + 1; i++) {
+    const a = Math.min(seg, Math.max(0, i)), b = Math.min(seg, Math.max(0, j))
+    pos.push(a * s, a !== i || b !== j ? 45 : 0, b * s)
+  }
+  for (let j = 0; j < n - 1; j++) for (let i = 0; i < n - 1; i++) { const k = j * n + i; idx.push(k, k + n, k + 1, k + 1, k + n, k + n + 1) }
+  const g = new THREE.BufferGeometry()
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx)
+  g.boundingSphere = SPHERE
+  return g
+}
+const SPHERE = new THREE.Sphere(new THREE.Vector3(CHUNK / 2, 180, CHUNK / 2), CHUNK * 0.75)
+
+// Pohon = satu quad per tajuk, diarsir seperti bola: murah dan bentuknya mirip gumpalan cat di footage.
+const DENS = /* glsl */ `
+in vec4 aPos; in vec4 aAttr;
+float density(float d){ return clamp(pow(850.0 / max(d, 1.0), 1.55), 0.035, 1.0); }
+`
+const density = (d: number) => Math.min(1, Math.max(0.035, (850 / Math.max(d, 1)) ** 1.55))
+
+const treeMat = (uniforms: Uniforms) => new THREE.ShaderMaterial({
+  glslVersion: THREE.GLSL3, uniforms,
+  vertexShader: COMMON + DENS + /* glsl */ `
+  out vec2 q; out vec4 vA; out vec3 wp; out float vSun; out float vDown;
+  void main(){
+    vec3 base = (modelMatrix * vec4(aPos.xyz, 1.0)).xyz;
+    float d = length(base - uCam), dn = density(d);
+    float s = aPos.w * pow(dn, -0.44) * smoothstep(0.0, 0.12, dn * 1.12 - aAttr.x);
+    vec3 R = vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]);
+    vec3 U = vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]);
+    vDown = abs(viewMatrix[1][2]);
+    q = position.xy * 1.15; vA = aAttr;
+    float tall = aAttr.z > 0.5 ? mix(1.5, 1.0, vDown) : 1.0;
+    wp = base + vec3(0.0, s * 0.62 * tall, 0.0) + (R * q.x + U * q.y * tall) * s;
+    vec4 info = textureLod(uInfo, mapUV(base.xz), 0.0);
+    vSun = min(info.a, 1.0 - 0.8 * cloudShade(base.xz));
+    gl_Position = s < 0.5 ? vec4(2.0, 2.0, 2.0, 1.0) : projectionMatrix * viewMatrix * vec4(wp, 1.0);
+  }`,
+  fragmentShader: COMMON + FRAG + /* glsl */ `
+  in vec2 q; in vec4 vA; in vec3 wp; in float vSun; in float vDown; out vec4 o;
+  void main(){
+    vec2 lump = textureLod(uBrush, q * 0.045 + vA.w * 7.31, 0.0).bg - 0.5;
+    float r = length(q) + lump.x * 0.55;
+    if (vA.z > 0.5) { // cemara: kerucut dari samping, bintang dari atas
+      float side = abs(q.x) * 1.9 + (q.y + 1.0) * 0.5 + 0.12 * fract(q.y * 2.5);
+      r = mix(side, r + 0.15, smoothstep(0.5, 0.85, vDown));
+    }
+    if (r > 1.0) discard;
+    vec3 nv = normalize(vec3(q + lump * 1.3, sqrt(max(0.05, 1.0 - min(1.0, dot(q, q))))));
+    vec3 n = nv * mat3(viewMatrix); // transpose = kembali ke ruang dunia
+    float lit = (dot(n, L) * 0.62 + 0.42) * (0.35 + 0.65 * vSun);
+    lit += (n.y * 0.5 - 0.1) * 0.35;
+    float t = lit * 3.3 + (vA.w - 0.5) * 0.5 - 0.35;
+    vec3 col = vA.z > 0.5
+      ? ramp(${c('#25304f')}, ${c('#2f4a52')}, ${c('#45684f')}, ${c('#7d8f4e')}, t - 0.2)
+      : canopy(vA.y, t);
+    o = vec4(haze(col, wp, ${VIEW}.0), 1.0);
+  }`,
+})
+
+const shadowMat = (uniforms: Uniforms) => new THREE.ShaderMaterial({
+  glslVersion: THREE.GLSL3, uniforms, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+  // MIN: bayangan yang bertumpuk tidak menggelap dua kali
+  blending: THREE.CustomBlending, blendEquation: THREE.MinEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
+  polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8,
+  vertexShader: COMMON + DENS + /* glsl */ `
+  out vec2 q; out vec3 wp; out float vR;
+  void main(){
+    vec3 base = (modelMatrix * vec4(aPos.xyz, 1.0)).xyz;
+    vec2 dir = -normalize(L.xz), side = vec2(-dir.y, dir.x);
+    q = position.xy * 1.1; vR = aAttr.w;
+    vec2 p = base.xz + (dir * (q.x * 1.35 + 0.95) + side * q.y) * aPos.w;
+    wp = vec3(p.x, hAt(p) + 1.0, p.y);
+    gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0);
+  }`,
+  fragmentShader: COMMON + FRAG + /* glsl */ `
+  in vec2 q; in vec3 wp; in float vR; out vec4 o;
+  void main(){
+    float r = length(q) + (textureLod(uBrush, q * 0.045 + vR * 7.31, 0.0).b - 0.5) * 0.5;
+    if (r > 1.0 || wp.y < 1.5) discard;
+    if (bayer() < smoothstep(550.0, 900.0, length(wp - uCam))) discard;
+    o = vec4(${c('#4a5069')}, 1.0);
+  }`,
+})
+
+export function makeTerrain(scene: THREE.Scene, world: World, uniforms: Uniforms) {
+  const lods = [64, 32, 16, 8].map(grid), tMat = terrainMat(uniforms), trMat = treeMat(uniforms), shMat = shadowMat(uniforms)
+  const quad = new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3)
+  const items = world.trees.map((t, k) => {
+    const ground = new THREE.Mesh(lods[3], tMat)
+    const g = new THREE.InstancedBufferGeometry()
+    g.setAttribute('position', quad); g.setIndex([0, 1, 2, 0, 2, 3])
+    g.setAttribute('aPos', new THREE.InstancedBufferAttribute(t.pos, 4))
+    g.setAttribute('aAttr', new THREE.InstancedBufferAttribute(t.attr, 4, true))
+    g.boundingSphere = SPHERE
+    const trees = new THREE.Mesh(g, trMat), shadows = new THREE.Mesh(g, shMat)
+    trees.renderOrder = 0; ground.renderOrder = 1; shadows.renderOrder = 3
+    scene.add(ground, trees, shadows)
+    return { ground, trees, shadows, g, count: t.count, cx: k % CHUNKS, cz: Math.floor(k / CHUNKS) }
+  })
+  return (cam: THREE.Vector3) => {
+    for (const it of items) {
+      // pilih salinan chunk yang paling dekat dengan kamera
+      const x = it.cx * CHUNK + Math.round((cam.x - (it.cx + 0.5) * CHUNK) / WORLD) * WORLD
+      const z = it.cz * CHUNK + Math.round((cam.z - (it.cz + 0.5) * CHUNK) / WORLD) * WORLD
+      const dx = Math.max(x - cam.x, 0, cam.x - x - CHUNK), dz = Math.max(z - cam.z, 0, cam.z - z - CHUNK), d = Math.hypot(dx, dz)
+      const vis = d < VIEW
+      for (const m of [it.ground, it.trees, it.shadows]) { m.position.set(x, 0, z); m.visible = vis }
+      if (!vis) continue
+      it.ground.geometry = lods[d < 800 ? 0 : d < 1900 ? 1 : d < 3400 ? 2 : 3]
+      it.g.instanceCount = Math.ceil(it.count * Math.min(1, density(d) * 1.12))
+      it.trees.visible = it.count > 0
+      it.shadows.visible = it.count > 0 && d < 900
+    }
+  }
+}
