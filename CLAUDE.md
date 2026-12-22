@@ -11,8 +11,9 @@ Game jet arcade 3D (Three.js, TypeScript, Vite) untuk HP Android landscape, seda
 |---|---|
 | `docs/STORY.md` | Plot utama. **Sumber kebenaran cerita** |
 | `docs/CHARACTERS.md` | Bentuk, warna, gestur tokoh, dan cara membuatnya |
-| `docs/codex/README.md` | Brief gambar karakter untuk Codex. Aturan pixel yang berlaku |
-| `docs/PRODUKSI-CUTSCENE.md` | Pilihan cara membuat cutscene, belum diputuskan |
+| `docs/JALUR-TOKOH.md` | Dari gambar desain sampai tokoh 3D bergerak di game. Pembagian kerja dan yang sudah diuji |
+| `docs/codex/README.md` | Brief gambar karakter untuk Codex |
+| `docs/PRODUKSI-CUTSCENE.md` | Cara cutscene dibuat |
 | `docs/CUTSCENES.md` | Bahasa kamera, aturan cutscene, storyboard |
 | `docs/LOKALISASI.md` | Aturan dua bahasa, kata kunci yang terjemahannya dikunci |
 | `docs/GAMEPLAY.md` | Aturan main dan angka per mode |
@@ -22,7 +23,7 @@ Game jet arcade 3D (Three.js, TypeScript, Vite) untuk HP Android landscape, seda
 ## Pembagian peran
 - **Sesi orkestrator** (branch `claude/keen-rubin-wjomnj`): cerita, dokumen kreatif, pembagian tugas, penggabungan hasil. Hanya sesi ini yang mengubah `STORY.md`, `CHARACTERS.md`, `CUTSCENES.md`, `LOKALISASI.md`, `naskah/`, dan `STATUS.md`.
 - **Sub sesi teknis**: satu tugas, satu branch `claude/<id-tugas>-<nama>`, bercabang dari branch orkestrator. Sonnet untuk tugas kecil dan jelas, Opus untuk yang berat.
-- **Codex** (branch `codex/karakter`): gaya dan gambar karakter, dijalankan pemilik game. Sesi orkestrator meninjau dan menggabungkan.
+- **Codex** (branch `codex/desain`): gaya dan gambar karakter, dijalankan pemilik game. Sesi orkestrator meninjau dan menggabungkan.
 - Kalau tugas teknis tampak perlu mengubah cerita, jangan diubah sendiri. Tulis usulannya di laporan.
 
 ## Tugas dianggap selesai kalau

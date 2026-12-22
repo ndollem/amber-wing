@@ -1,6 +1,8 @@
 # Paket Codex: karakter pixel Amber Wing
 
-Pemilik game sudah menolak dua desain dari Claude. Paket ini berisi semua yang diperlukan untuk memulai dari nol. Penilai akhirnya adalah pemilik game.
+**Tahap sekarang: desain saja, gambar besar dengan model image** (`PROMPT-DESAIN.md`). Tiga hasil sebelumnya ditolak pemilik game: dua dari Claude, satu pixel art dari Codex. Penilai akhirnya adalah pemilik game.
+
+**Aturan pixel di bawah tidak berlaku untuk tahap desain.** Tokoh nanti dijadikan model 3D di Blender, dan game yang mengubahnya menjadi pixel (`../JALUR-TOKOH.md`).
 
 ## Yang diminta, dengan kata-katanya sendiri
 > "Harusnya style pixel seperti gaya game nya tetap mandatory, hanya style gibli diterapkan di karakter nya dengan format pixel juga."
@@ -17,7 +19,7 @@ Game jet arcade untuk HP Android, landscape, berbentuk cerita 30 misi. Digambar 
 | `palet.png`, `../palet.json` | Warna yang boleh dipakai |
 | `latar-1.5.png` | Latar landasan saat hujan untuk uji adegan |
 
-## Aturan pixel (wajib, diperiksa alat)
+## Aturan pixel (untuk hasil akhir di game, bukan tahap desain)
 1. Berkas dikirim dalam **ukuran asli**: 1 pixel gambar = 1 pixel game. Pratinjau yang diperbesar boleh, di berkas terpisah.
 2. Tokoh hanya memakai warna di `palet.json`, paling banyak 32 warna per gambar. Kalau perlu warna baru, tambahkan ke palet sebagai ramp 4 nada dan jelaskan.
 3. Tidak ada anti-alias, kabur, gradasi halus, atau pixel setengah tembus.
@@ -69,16 +71,12 @@ Tokoh lain ada di `../CHARACTERS.md`, tetapi **jangan dikerjakan dulu**.
 | Contoh (`../gambar/ditolak/`) | Kata pemilik game | Yang salah |
 |---|---|---|
 | `lembar-raka.png`, `lembar-bayu.png`, `adegan-*.png` | "sangat jelek, aku tidak suka" | Model 3D kaku: kepala kotak, bahu menggembung, tangan seperti cakar, wajah pria dewasa yang datar |
+| Branch `codex/karakter`, tahap 1 | "masih jelek" | Digambar langsung sebagai pixel, tampaknya lewat kode, sebelum desainnya bagus. Prompt kita ikut mendorong ke sana |
 | `konsep/konsep-*.png` | "masih sangat jelek dan slop" | Bukan pixel. Ilustrasi vektor seperti stiker, badan boneka kertas, tokohnya tampak anak-anak |
 
 Tidak ada dari gambar itu yang dipakai sebagai dasar, termasuk komposisi dan wajahnya.
 
 ## Tahapan
-Setiap tahap berhenti dan menunggu penilaian pemilik game.
-
-1. **Kunci gaya** (`PROMPT-1.md`): sedikit gambar saja, untuk menemukan gayanya.
-2. **Lembar tokoh** Raka dan Bayu: depan, samping, belakang, 3/4, enam ekspresi, pose dasar.
-3. **Tokoh Fase 1 lainnya**: Sekar, Gilang, Togar, Mayor Wulan, Marsekal, Ibu.
-4. **Bahan cutscene**, setelah cara membuat cutscene diputuskan (`../PRODUKSI-CUTSCENE.md`).
-
-Prompt tahap 2 dan seterusnya ditulis setelah tahap sebelumnya disetujui, karena isinya bergantung pada gaya yang terpilih.
+1. **Desain** (`PROMPT-DESAIN.md`): langkah A mencari wajah, langkah B lembar patokan untuk model 3D. Raka dulu.
+2. **Model, mimik, dan gerak Raka** di Blender (`../JALUR-TOKOH.md`).
+3. **Tokoh lain** setelah Raka disetujui di dalam game.

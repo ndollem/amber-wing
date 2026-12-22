@@ -1,6 +1,8 @@
 # Cara membuat cutscene: pilihan
 
-**Arah sementara: pilihan A, dengan Flow untuk satu atau dua video khusus.** Menunggu dipastikan. Pemutar cutscene tidak dibangun sebelum desain karakter disetujui.
+**Keputusan 2026-12-22: cutscene dirender langsung oleh game, dengan tokoh 3D dari Blender yang tampil sebagai pixel** (`JALUR-TOKOH.md`). Perbandingan di bawah ditulis sebelum keputusan itu; lapisan gambar 2D di kolom A diganti tokoh 3D. Google Flow hanya untuk satu atau dua video khusus, seperti trailer.
+
+Pemutar cutscene (T4) dibangun setelah Raka lolos uji adegan hujan.
 
 ## Seberapa banyak
 Menurut `CUTSCENES.md`: 30 misi dengan pembuka dan penutup 10-20 detik, ditambah sekitar 11 adegan besar 45-90 detik. Totalnya kira-kira **18 sampai 36 menit**, dan sebagian akan berubah setelah dimainkan.
@@ -18,14 +20,3 @@ Menurut `CUTSCENES.md`: 30 misi dengan pembuka dan penutup 10-20 detik, ditambah
 | Perbaikan | Ubah data, langsung jadi | Buat ulang klipnya |
 | Dua bahasa | Mudah | Mudah, selama tidak ada tulisan di dalam video |
 | Beban kerja | Banyak gambar per adegan, perlu pemutar cutscene (T4) | Banyak prompt dan pemilihan hasil |
-
-## Saran
-**A sebagai cara utama**, dengan Flow untuk hal yang memang kuat di sana:
-- **Contoh gerak**: buat adegan di Flow, lalu tiru waktunya di kode.
-- **Trailer** dan materi promosi, tempat ukuran dan pixel tidak seketat di game.
-- Kalau hasilnya bagus, satu atau dua adegan puncak.
-
-## Uji kecil sebelum memutuskan
-Buat adegan hujan 1.5 sekitar 10 detik dengan **kedua cara**, memakai gambar tokoh yang sudah disetujui, lalu bandingkan di HP. Uji ini baru bisa jujur setelah tahap 1 Codex disetujui, karena Flow juga membutuhkan gambar acuan tokoh.
-
-Prompt Flow untuk uji itu ditulis setelah gambar acuannya ada.

@@ -23,9 +23,11 @@ Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat 
 | T2 | Tema warna, cahaya, dan medan per misi | Opus | | Siap dimulai |
 | T3 | Rangka tokoh dan lembar tokoh: Raka, Bayu | Opus | dikerjakan sesi T8 | Desain **ditolak**. Sistem posenya dipakai ulang |
 | T3b | Desain ulang Raka dan Bayu | Opus | dikerjakan sesi T8 | **Ditolak dan dihentikan** |
-| X1 | Gaya karakter pixel, tahap 1 | **Codex**, dijalankan pemilik game | `codex/karakter` | Paket siap: `codex/PROMPT-1.md` |
-| T4 | Pemutar cutscene dari data | Opus | | Menunggu X1 dan keputusan cara cutscene |
-| T9 | Tokoh Fase 1 lain: Sekar, Gilang, Togar, Wulan, Marsekal, Ibu, dan pesawat Pipit | Codex | | Lewat Codex, setelah X1 disetujui |
+| X1 | Gaya karakter pixel, tahap 1 | Codex | `codex/karakter` | **Ditolak** |
+| X2 | Desain karakter, gambar besar dengan model image | Codex, dijalankan pemilik game | `codex/desain` | Prompt siap: `codex/PROMPT-DESAIN.md` |
+| B1 | Raka di Blender: model, rangka, mimik, uji adegan hujan | Opus, dan pemilik game untuk kepala dasar | | Menunggu X2 disetujui |
+| T4 | Pemutar cutscene dari data | Opus | | Menunggu B1 |
+| T9 | Tokoh Fase 1 lain: Sekar, Gilang, Togar, Wulan, Marsekal, Ibu, dan pesawat Pipit | Codex lalu Blender | | Setelah B1 disetujui |
 | T5 | Sistem misi, dialog radio dua bahasa, simpan progres | Opus | | Siap dimulai |
 | T6 | Menu, briefing, layar hasil | Sonnet | | Menunggu T5 |
 | T7 | Daftar aset dan audio Fase 1 | Sonnet | | Siap dimulai |
@@ -53,6 +55,7 @@ Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat 
 | 2026-12-22 | Bentuk tokoh harus berasa Studio Ghibli. Kalau T3b masih kurang, desain diminta ke model Codex, dan sesi ini meninjau |
 | 2026-12-22 | Naskah Fase 4 dan 5 disetujui |
 | 2026-12-22 | Konsep T3b ditolak. Gaya pixel game wajib, rasa Ghibli hanya untuk karakter dan juga dalam pixel. Gaya dan karakter dibuat lewat Codex, dinilai pemilik game |
+| 2026-12-22 | Hasil Codex tahap 1 ditolak. Tokoh dibuat 3D di Blender dan digerakkan di Three.js, berpatokan pada gambar desain dari Codex. Raka dulu |
 
 ## Tantangan ngarai di misi cerita
 | Misi | Tantangan |
@@ -78,9 +81,8 @@ Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat 
 - 2.3: batas ketinggian terbang dipakai sebagai batas radar musuh.
 
 ## Pertanyaan terbuka
-- Cutscene: arahnya dari kode, Google Flow untuk satu atau dua video khusus (`PRODUKSI-CUTSCENE.md`). Diteruskan lewat sesi lain sebagai jawaban "Setuju", menunggu dipastikan pemilik game di sesi orkestrator.
 - Penutup kepala Bayu: versi A atau B.
-- Kode tokoh 3D di `src/people/` dari T3 dibuang setelah cara cutscene diputuskan.
+- Alat untuk kepala dasar Raka: VRoid Studio, gambar-ke-3D, atau seniman (`JALUR-TOKOH.md`). Harga dan izinnya belum dicek.
 - Pemeriksaan ucapan Hausa, Quechua, Norwegia, Turki, Jepang, dan Spanyol oleh penutur asli sebelum rekaman.
 - Cara mendapatkan pengisi suara dan lagu keroncong asli.
 - Fps mode ngarai di HP sungguhan.

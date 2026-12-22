@@ -2,4 +2,4 @@
 
 Baca `CLAUDE.md` untuk aturan proyek dan `docs/STATUS.md` untuk posisi sekarang.
 
-**Tugas Codex: gaya dan gambar karakter.** Semua yang kamu butuhkan ada di `docs/codex/README.md`. Kerjakan di branch `codex/karakter`, bercabang dari `claude/keen-rubin-wjomnj`. Jangan mengubah kode di `src/`, naskah, atau dokumen cerita.
+**Tugas Codex: desain karakter, gambar besar dengan model image.** Mulai dari `docs/codex/PROMPT-DESAIN.md`. Kerjakan di branch `codex/desain`, bercabang dari `claude/keen-rubin-wjomnj`. Jangan mengubah kode di `src/`, naskah, atau dokumen cerita.
