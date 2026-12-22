@@ -20,7 +20,7 @@ Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat 
 | T8 | Tantangan dan tingkat kesulitan ngarai | Opus | `claude/t8-ngarai-tantangan` | Selesai |
 | T2 | Tema warna, cahaya, dan medan per misi | Opus | | Siap dimulai |
 | T3 | Rangka tokoh dan lembar tokoh: Raka, Bayu | Opus | dikerjakan sesi T8 | Desain **ditolak**. Sistem posenya dipakai ulang |
-| T3b | Desain ulang Raka dan Bayu, rasa Studio Ghibli | Opus | dikerjakan sesi T8 | Berjalan. Diperiksa orkestrator dulu sebelum ditunjukkan |
+| T3b | Desain ulang Raka dan Bayu, rasa Studio Ghibli | Opus | dikerjakan sesi T8 | Gambar konsep 2D ditunjukkan ke pemilik game. Menunggu pilihan Bayu A atau B sebelum model dibuat |
 | T4 | Pemutar cutscene dari data | Opus | | Menunggu T3b disetujui |
 | T9 | Tokoh Fase 1 lain: Sekar, Gilang, Togar, Wulan, Marsekal, Ibu, dan pesawat Pipit | Opus | | Menunggu T3b disetujui |
 | T5 | Sistem misi, dialog radio dua bahasa, simpan progres | Opus | | Siap dimulai |
