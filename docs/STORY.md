@@ -1,6 +1,6 @@
 # Amber Wing: plan cerita
 
-Status: draf untuk direview. **Berisi spoiler penuh**, termasuk twist akhir.
+Status: **plot disetujui 2026-12-22**. Pendamping: `CHARACTERS.md` (tokoh), `CUTSCENES.md` (kamera dan storyboard), `STATUS.md` (tugas dan keputusan). **Berisi spoiler penuh**, termasuk twist akhir.
 
 ## 1. Inti cerita
 
@@ -262,9 +262,9 @@ Tiap tahap bisa dimainkan dan dirilis sendiri, dan ditutup dengan adegan yang me
 
 Risiko terbesar adalah **jumlah bentang alam**, sekitar 20 lokasi. Cara menekannya: satu mesin peta dengan parameter bentuk dan warna, ditambah satu atau dua bangunan khas per lokasi. Bukan 20 peta buatan tangan.
 
-## 9. Yang perlu kamu putuskan
+## 9. Keputusan
 
-1. **Tingkat gelap.** Twist membuat pemain sadar telah ikut membunuh orang yang masih hidup (3.4 dan 3.6). Itu sumber kekuatan ceritanya. Usulku: pertahankan, tanpa gambar eksplisit. Versi ringan: kapal di 3.6 ternyata kosong.
-2. **Negara asli atau fiktif.** Usulku: negara dan tempat asli, tetapi lembaga dan pejabatnya fiktif, dan tidak ada negara yang jadi penjahat.
-3. **Protagonis tetap atau bisa dinamai.** Usulku: Bayu tetap, karena petunjuk "Baju" bergantung pada namanya. Gender tidak pernah disebut dan wajahnya tertutup helm.
-4. **Panjang.** Usulku: 30 misi. Versi ringkas sekitar 20 misi, dengan memotong 1.2, 2.3, 3.3, 3.5, 4.1, 4.2, 5.1, 5.2, 6.3, dan 6.4, lalu memindahkan adegan pentingnya ke misi lain.
+1. **Tingkat gelap**: twist dipertahankan sepenuhnya, tanpa gambar eksplisit.
+2. **Negara**: negara dan tempat asli, lembaga dan pejabat fiktif, tidak ada negara yang jadi penjahat.
+3. **Protagonis**: tetap Bayu, karena petunjuk "Baju" bergantung pada namanya. Gender tidak pernah disebut dan wajahnya tidak pernah terlihat.
+4. **Panjang**: 30 misi.

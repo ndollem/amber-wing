@@ -25,4 +25,6 @@ Terlalu cepat atau terlambat tetap kena. Flare selalu berhasil, tetapi hanya 2 d
 `cockpit` (HUD + panel) `jet` `enemies` `threats` (serangan musuh) `missiles` `fx` `sound` `input`, `main` (perakitan). `tools/sheet.sh <dir>` membuat screenshot pembanding,
 `tools/audio.mjs <file.wav>` merender suara untuk diukur.
 
+Mode cerita sedang dirancang: lihat `docs/STATUS.md` dan `CLAUDE.md`.
+
 Status: Tahap 1-5 (dengan rekaman efek dan musik) dan dogfight dua arah selesai. Berikutnya: 6 APK (Capacitor).

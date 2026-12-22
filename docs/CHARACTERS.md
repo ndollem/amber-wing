@@ -1,0 +1,73 @@
+# Desain tokoh
+
+Spoiler penuh. Tujuan: setiap tokoh langsung dikenali di layar HP dengan tinggi gambar hanya sekitar 360 pixel, dan selalu tampak sama di semua adegan.
+
+## 1. Prinsip
+
+1. **Satu sumber.** Tokoh adalah model 3D prosedural, dibuat dengan cara yang sama dengan jet (bidang datar, ramp 4 warna, dither, garis tepi 1 pixel). Potret radio **dirender dari model yang sama**, bukan digambar terpisah. Ini jaminan utama konsistensi.
+2. **Siluet dulu, baru warna, baru wajah.** Uji: isi hitam seluruh model pada tinggi 60 pixel. Kalau masih bisa ditebak siapa, desainnya lolos.
+3. **Tiga tanda per tokoh**: satu bentuk kepala, satu warna aksen, satu benda. Ketiganya tidak pernah berubah tanpa alasan cerita.
+4. **Wajah hemat.** Mata, alis, dan bidang hidung. Mulut hanya garis. Emosi datang dari postur, kepala, dan kamera. Ini cocok dengan low-res dan menghindari animasi bibir.
+5. **Proporsi agak bergaya**: tinggi 6 kepala, tangan dan sepatu bot sedikit besar, bahu jelas. Bukan chibi, bukan realistis.
+
+## 2. Rangka bersama
+
+Semua manusia memakai satu rangka: kepala, leher, dada, pinggul, lengan atas dan bawah, tangan, paha, betis, sepatu bot. Yang berbeda hanya angka dan tambahan.
+
+- **Parameter**: tinggi, lebar bahu, berat badan, bungkuk, bentuk kepala, warna kulit, rambut atau penutup kepala.
+- **Seragam dasar**: baju terbang ungu abu `#37364f` / `#55536d` / `#6f6d88`, warna yang sama dengan jet. Aksen tokoh hanya di tempat tetap: kerah, pita lengan kiri, helm.
+- **Ekspresi**: netral, tegang, marah, sedih, terkejut, tersenyum tipis. Hanya menggeser alis dan kelopak mata.
+- **Pose**: berdiri tegap, santai, bersandar, duduk di kokpit, memberi hormat, berlutut, menunduk, menunjuk, berjalan, berlari. Pose dipakai ulang, dan gerak antar pose sengaja patah-patah sekitar 12 gambar per detik supaya terasa pixel art.
+
+## 3. Tokoh
+
+| Tokoh | Siluet | Aksen | Benda khas | Postur dan gestur |
+|---|---|---|---|---|
+| **Bayu** | Helm lama yang kebesaran, badan kecil | Amber `#ffb03a` | Foto lama di saku dada | Menunduk, tangan di saku dada. Makin tegak tiap fase |
+| **Raka** | Tinggi, bahu lebar, syal pendek | Merah `#e0341f` | Lencana sayap elang | Dagu naik, tangan di belakang. Menggoyang dua jari tiga kali, sama dengan salam sayapnya |
+| **Sekar** | Kacamata bulat besar, rambut dikuncir tinggi, celemek alat | Hijau `#5fe39a` | Obeng di belakang telinga | Condong ke depan, bicara sambil bekerja |
+| **Zainab** | Jangkung, penutup kepala terikat rapi, mantel panjang | Emas `#ffd766` | Dua gelang kecil milik anaknya | Diam total. Memutar gelang saat ragu |
+| **Cole** | Kekar, topi baret miring, lengan digulung | Biru laut `#2f6f94` | Patch longhorn di bahu | Bersandar, melipat tangan, kaki terbuka |
+| **Hana** | Ramping, rambut bob lurus, kerah tinggi | Putih `#f6e7d8` | Jam saku yang selalu dicek | Tegak lurus, gerak minimum. Menunduk sedikit alih-alih bicara |
+| **Mateo** | Bulat, topi rajut dengan penutup telinga, tas selempang | Jingga `#ff8a3c` | Seruling kecil | Tangan terbuka, sering menyentuh bahu orang |
+| **Marsekal Adiwangsa** | Siluet Raka yang menua, topi pet, tongkat | Merah tua `#8f2540` | Cincin nikah dan foto anaknya yang ditelungkupkan | Dagu naik seperti Raka. Bungkuk mulai Fase 5 |
+| **Direktur Solheim** | Jas panjang lurus, rambut pendek perak | Abu `#a5a1b5` | Gelas air yang tak pernah diminum | Selalu duduk atau di ujung ruangan |
+| **Ibu Bayu, Siti Aminah** | Kebaya, selendang | Amber lembut `#fbd9a8` | Selendang | Memeluk. Wajahnya terhalang sampai 6.1 |
+
+### Wajah Bayu tidak pernah terlihat
+Selalu tertutup visor, membelakangi cahaya, dari belakang, dari dekat hanya tangan atau mata yang memantul, atau dari sudut pandangnya sendiri. Fotonya pun luntur kena air laut. Pemain mengisi wajah itu dengan dirinya sendiri.
+
+**Satu-satunya pengecualian**: akhir "Siap", saat damar retak. Wajah yang terlihat dibuat netral. Di akhir "Penjaga", visornya terbuka tetapi yang terlihat hanya cahaya amber.
+
+Tantangan di Fase 1: di akademi orang tidak memakai helm terus. Solusinya, Bayu terbiasa menenteng atau memakai helm tua itu, dan inilah bahan ejekan pertama: *"Tidur juga pakai helm, Karam?"* Ia merasa aman di dalamnya, karena di laut ia pernah tak punya pelindung apa pun.
+
+### Perubahan per fase
+| Fase | Yang berubah |
+|---|---|
+| 1 | Bayu: helm tua polos, tergores. Raka: rapi sempurna |
+| 2 | Raka memberikan syalnya. Bayu memakai lencana elang mulai akhir fase |
+| 3 | Seragam gabungan. Tiap orang tetap memakai satu benda dari negaranya |
+| 4 | Garis damar amber mulai tampak di sarung tangan Bayu. Mateo gugur, topi rajutnya disimpan Cole |
+| 5 | Bayu tegak penuh, helm baru. Ia tampak seperti Raka di Fase 1 |
+| 6 | Kembali memakai helm tua. Semua kelelahan, seragam sobek |
+
+## 4. Penjaga dan Cermin
+
+- **Penjaga**: tinggi 9 kepala, ramping, tanpa wajah, tubuh kaca toska `#327d8f` / `#9fd0cb` dengan **inti amber** di dada. Gerak lambat dan mulus, 60 gambar per detik, berlawanan dengan manusia yang patah-patah. Awalnya terasa mengerikan. Setelah twist, gerak yang sama terasa seperti orang yang berhati-hati agar tidak membangunkan anak kecil.
+- **Kapal**: lengkung, tanpa sudut, tanpa jendela, warna toska musuh yang sudah ada.
+- **Cermin**: helm Penjaga dengan visor amber pekat. **Tinggi, lebar bahu, dan postur dagunya persis angka milik Raka**, dan sepotong kain merah kusam terlihat di lehernya sejak Uyuni. Petunjuk yang adil bagi pemain yang jeli.
+- **Orang di dalam damar**: pose tetap, warna diganti ramp amber, garis tepi lebih tebal. Mata tertutup. Setelah twist, dari dekat tampak denyut cahaya pelan di dada: mereka hidup. Denyut itu **sudah ada sejak misi 2.1**, tetapi baru disorot kamera di Fase 6.
+
+## 5. Potret radio
+
+- Kotak kecil berbingkai panel HUD, model dari dada ke atas, latar satu warna aksen gelap.
+- Bayu ditampilkan sebagai helm dengan pantulan pemandangan di visor.
+- Suara tanpa pengisi suara: bunyi ketik pendek dengan nada berbeda tiap tokoh.
+- Cermin: potret kosong berderau. Mulai 4.3 deraunya berdenyut tiga kali.
+
+## 6. Cara menjaga konsistensi saat produksi
+
+1. Semua angka tokoh ada di **satu berkas data**. Adegan memanggil nama tokoh, tidak boleh mengatur bentuk atau warna sendiri.
+2. Alat **lembar tokoh** merender semua tokoh: depan, samping, 3/4, siluet hitam, enam ekspresi, dan potret. Dirender ulang setiap ada perubahan, lalu dibandingkan.
+3. Urutan pembuatan: Raka dulu (paling lengkap), lalu Bayu, Sekar, Marsekal, Ibu. Tokoh Amber Wing baru dibuat di Tahap 3.
+4. Figuran: rangka yang sama, tanpa benda khas, tanpa warna aksen.
