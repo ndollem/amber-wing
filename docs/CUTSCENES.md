@@ -10,7 +10,7 @@ Spoiler penuh. Semua cutscene dirender langsung oleh game dengan tampilan yang s
 | Pendek | 10–20 detik | Pembuka dan penutup **setiap** misi |
 | Besar | 45–90 detik | Momen puncak: Prolog, 1.5, 2.1, 2.4, 3.4, 4.3, 4.6, 5.4 dan kredit, pembuka Fase 6, 6.2, 6.5 |
 
-Aturan: bisa dilewati dengan tahan layar, adegan pendek mulai kurang dari satu detik setelah misi, dialog maksimal dua baris, dan **setiap penutup meninggalkan satu pertanyaan**.
+Aturan: bisa dilewati dengan tahan layar, adegan pendek mulai kurang dari satu detik setelah misi, dialog maksimal dua baris dengan subtitle dua bahasa (`LOKALISASI.md`), dan **setiap penutup meninggalkan satu pertanyaan**.
 
 ## 2. Tiga aturan kamera
 
@@ -65,6 +65,8 @@ Batasan: kepala tokoh minimal 90 pixel untuk gambar yang menunjukkan ekspresi. K
 
 ## 5. Storyboard: Prolog dan Fase 1
 
+Dialog lengkap ada di `naskah/fase-1.md`. Kalau berbeda, naskah yang berlaku.
+
 ### Prolog: Laut Banda (besar, bisa dimainkan sedikit)
 1. **Hitam.** Radio keroncong, ombak. Tidak ada teks lokasi atau tahun.
 2. **Setinggi lantai geladak**, diam. Air masuk pelan ke bingkai. Sebuah sepatu anak hanyut. *(Ozu)*
@@ -99,7 +101,7 @@ Batasan: kepala tokoh minimal 90 pixel untuk gambar yang menunjukkan ekspresi. K
 2. *Misi berjalan.* Badai. Radio Raka terputus-putus. Pilihan dibuat pemain dengan menerbangkan jetnya keluar jalur ujian.
 3. Mendarat dalam hujan. Dua siluet, kilat, hujan miring. Raka jatuh berlutut. Kamera turun **sampai sejajar mata keduanya**. *(Kurosawa)*
 4. Hening. Ozu: helm di bangku kosong, tetes air, papan nilai dengan lampu amber.
-5. Lapangan upacara, simetris. Raka di mimbar. RAKA: *"Pesawatnya kami rusak. Tertukar dengan punyaku. Dia tahu, dan tetap datang."* Ia melepas pita lulusan terbaik.
+5. Lapangan upacara, simetris. Raka di mimbar. RAKA: *"Pesawat Karam kami rusak. Tertukar dengan punyaku. Karam tahu. Dan tetap datang."* Ia melepas pita lulusan terbaik.
 6. Satu orang meneriakkan "Karam!", lalu sepuluh, lalu seluruh lapangan. Kamera naik di belakang Bayu, **sejajar, pertama kalinya**.
 7. Raka tersenyum, lalu senyumnya hilang. Ia menatap ke atas. Satu per satu semua orang menatap ke atas. Kita hanya melihat wajah mereka. *(Spielberg)*
 8. Bayangan raksasa merayap menutupi lapangan. **Potong ke hitam. AKHIR FASE 1.**

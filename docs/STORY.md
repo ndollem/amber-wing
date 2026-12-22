@@ -1,6 +1,6 @@
 # Amber Wing: plan cerita
 
-Status: **plot disetujui 2026-12-22**. Pendamping: `CHARACTERS.md` (tokoh), `CUTSCENES.md` (kamera dan storyboard), `STATUS.md` (tugas dan keputusan). **Berisi spoiler penuh**, termasuk twist akhir.
+Status: **plot disetujui 2026-12-22**. Pendamping: `CHARACTERS.md` (tokoh), `CUTSCENES.md` (kamera dan storyboard), `LOKALISASI.md` (dua bahasa), `naskah/` (dialog), `STATUS.md` (tugas dan keputusan). **Berisi spoiler penuh**, termasuk twist akhir.
 
 ## 1. Inti cerita
 

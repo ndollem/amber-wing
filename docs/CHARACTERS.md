@@ -41,6 +41,9 @@ Selalu tertutup visor, membelakangi cahaya, dari belakang, dari dekat hanya tang
 
 Tantangan di Fase 1: di akademi orang tidak memakai helm terus. Solusinya, Bayu terbiasa menenteng atau memakai helm tua itu, dan inilah bahan ejekan pertama: *"Tidur juga pakai helm, Karam?"* Ia merasa aman di dalamnya, karena di laut ia pernah tak punya pelindung apa pun.
 
+### Tokoh pendukung Fase 1
+Memakai rangka figuran dengan satu tanda saja. **Gilang**: kurus, topi terbalik. **Togar**: paling besar, leher pendek. **Mayor Wulan**: rambut disanggul rapat, papan catatan. **Dokter**: jas putih, wajah terpotong bingkai.
+
 ### Perubahan per fase
 | Fase | Yang berubah |
 |---|---|
@@ -62,7 +65,7 @@ Tantangan di Fase 1: di akademi orang tidak memakai helm terus. Solusinya, Bayu 
 
 - Kotak kecil berbingkai panel HUD, model dari dada ke atas, latar satu warna aksen gelap.
 - Bayu ditampilkan sebagai helm dengan pantulan pemandangan di visor.
-- Suara tanpa pengisi suara: bunyi ketik pendek dengan nada berbeda tiap tokoh.
+- Suara: bahasa Indonesia, subtitle dua bahasa (`LOKALISASI.md`). **Bayu tidak bersuara**, hanya teks amber dan napas di dalam helm, sampai satu kata terakhirnya di 6.5. Sebelum rekaman ada, semua tokoh memakai bunyi ketik pendek dengan nada berbeda.
 - Cermin: potret kosong berderau. Mulai 4.3 deraunya berdenyut tiga kali.
 
 ## 6. Cara menjaga konsistensi saat produksi

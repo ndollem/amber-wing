@@ -1,6 +1,6 @@
 # Amber Wing: panduan untuk setiap sesi
 
-Game jet arcade 3D (Three.js, TypeScript, Vite) untuk HP Android landscape, sedang dikembangkan dari sandbox menjadi game cerita. Semua teks game, dokumen, komentar, dan commit memakai bahasa Indonesia.
+Game jet arcade 3D (Three.js, TypeScript, Vite) untuk HP Android landscape, sedang dikembangkan dari sandbox menjadi game cerita. Dokumen, komentar, dan commit memakai bahasa Indonesia. Teks game selalu dua bahasa (Indonesia dan Inggris), lihat `docs/LOKALISASI.md`.
 
 ## Baca sebelum bekerja
 1. `docs/STATUS.md`: posisi sekarang, antrean tugas, keputusan. Selalu baca ini dulu.
@@ -12,10 +12,12 @@ Game jet arcade 3D (Three.js, TypeScript, Vite) untuk HP Android landscape, seda
 | `docs/STORY.md` | Plot utama. **Sumber kebenaran cerita** |
 | `docs/CHARACTERS.md` | Bentuk, warna, gestur tokoh, dan cara membuatnya |
 | `docs/CUTSCENES.md` | Bahasa kamera, aturan cutscene, storyboard |
+| `docs/LOKALISASI.md` | Aturan dua bahasa, kata kunci yang terjemahannya dikunci |
+| `docs/naskah/fase-N.md` | Dialog dua bahasa dan lembar misi per fase |
 | `CHANGELOG.md` | Apa yang berubah |
 
 ## Pembagian peran
-- **Sesi orkestrator** (branch `claude/keen-rubin-wjomnj`): cerita, dokumen kreatif, pembagian tugas, penggabungan hasil. Hanya sesi ini yang mengubah `STORY.md`, `CHARACTERS.md`, `CUTSCENES.md`, dan `STATUS.md`.
+- **Sesi orkestrator** (branch `claude/keen-rubin-wjomnj`): cerita, dokumen kreatif, pembagian tugas, penggabungan hasil. Hanya sesi ini yang mengubah `STORY.md`, `CHARACTERS.md`, `CUTSCENES.md`, `LOKALISASI.md`, `naskah/`, dan `STATUS.md`.
 - **Sub sesi teknis**: satu tugas, satu branch `claude/<id-tugas>-<nama>`, bercabang dari branch orkestrator. Sonnet untuk tugas kecil dan jelas, Opus untuk yang berat.
 - Kalau tugas teknis tampak perlu mengubah cerita, jangan diubah sendiri. Tulis usulannya di laporan.
 
@@ -29,6 +31,7 @@ Game jet arcade 3D (Three.js, TypeScript, Vite) untuk HP Android landscape, seda
 - Cincin roll **hanya** untuk misil Penjaga (alien). Misil manusia cukup lampu dan nada.
 - Tidak ada teks di game yang menjelaskan cincin sebagai HUD atau alat bantu.
 - Langit amber dan pohon merah berlaku di semua lokasi sampai misi 5.4. Langit biru tidak boleh muncul sebelumnya, termasuk di menu dan materi promosi.
-- Wajah Bayu tidak pernah terlihat, dan gendernya tidak pernah disebut.
+- Wajah Bayu tidak pernah terlihat, suaranya tidak pernah terdengar (kecuali kata terakhir di 6.5), dan gendernya tidak pernah disebut di kedua bahasa.
+- "Siap" selalu diterjemahkan "Ready".
 - Tahun 1961 dan 2047 tidak boleh muncul sebelum Fase 6.
 - Mode bebas (sandbox) yang ada sekarang harus tetap bisa dimainkan.
