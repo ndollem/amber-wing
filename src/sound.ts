@@ -1,14 +1,29 @@
-// Semua suara disintesis (tanpa file audio). Mesin berbunyi terus; yang lain dibuat sekali pakai.
-// Nada tengah sengaja sedikit ditonjolkan karena speaker HP hampir tidak membunyikan nada di bawah 200 Hz.
+// Mesin dan bunyi peringatan disintesis; efek lain memakai rekaman (public/audio, lihat KREDIT.md); musik diputar dari file.
+// Peringatan punya jalur sendiri, dan musik meredup saat ada misil datang, supaya alert selalu terdengar jelas.
 import type * as THREE from 'three'
 
 type Ctx = BaseAudioContext
-interface Rig { ctx: Ctx; out: AudioNode; master: GainNode; noise: AudioBuffer; rumble: GainNode; rumbleLp: BiquadFilterNode; roar: GainNode; hum: GainNode; humOsc: OscillatorNode; whine: GainNode; whineOsc: OscillatorNode; wind: GainNode; cabin: BiquadFilterNode }
+interface Rig { ctx: Ctx; out: AudioNode; alert: GainNode; sfx: GainNode; music: GainNode; duck: GainNode; duckLp: BiquadFilterNode; rumble: GainNode; rumbleLp: BiquadFilterNode; roar: GainNode; hum: GainNode; humOsc: OscillatorNode; whine: GainNode; whineOsc: OscillatorNode; wind: GainNode; cabin: BiquadFilterNode }
 let rig: Rig | undefined
-let muted = false
 const VOLUME = 0.72
-try { muted = localStorage.getItem('amber-wing.muted') === '1' } catch { /* penyimpanan tidak tersedia */ }
 const ear = { x: 0, y: 0, z: 0, rx: 1, rz: 0 }
+
+// --- pengaturan, diingat di perangkat
+export const TRACKS = [
+  ['50-over-the-speed-limit', '50 Over The Speed Limit'], ['dear-mr-super-computer', 'Dear Mr Super Computer'], ['back-in-the-80s', 'Back In The 80s'],
+  ['red-skies', 'Red Skies'], ['rising-hero', 'Rising Hero'],
+] as const
+export const prefs = { music: 0.5, musicOn: true, sfx: 0.9, sfxOn: true, track: 0 }
+try { Object.assign(prefs, JSON.parse(localStorage.getItem('amber-wing.suara') ?? '{}')) } catch { /* pakai bawaan */ }
+/** simpan dan terapkan perubahan pengaturan */
+export function applyPrefs() {
+  try { localStorage.setItem('amber-wing.suara', JSON.stringify(prefs)) } catch { /* tidak apa-apa */ }
+  if (!rig) return
+  const t = rig.ctx.currentTime, s = prefs.sfxOn ? prefs.sfx : 0
+  rig.sfx.gain.setTargetAtTime(s * VOLUME, t, 0.03); rig.alert.gain.setTargetAtTime(s && Math.max(0.55, s) * VOLUME, t, 0.03) // alert tidak ikut terlalu pelan
+  rig.music.gain.setTargetAtTime(prefs.musicOn ? prefs.music : 0, t, 0.05)
+  if (song) { if (prefs.musicOn && prefs.music > 0) void song.play().catch(() => {}); else song.pause() }
+}
 
 /** rakit suara di atas sebuah AudioContext (atau OfflineAudioContext untuk pengujian) */
 export function setup(ctx: Ctx): Rig {
@@ -19,11 +34,12 @@ export function setup(ctx: Ctx): Rig {
   const osc = (type: OscillatorType, f: number, to: AudioNode) => { const o = ctx.createOscillator(); o.type = type; o.frequency.value = f; o.connect(to); o.start(); return o }
   const loop = (to: AudioNode, rate = 1) => { const s = ctx.createBufferSource(); s.buffer = noise; s.loop = true; s.playbackRate.value = rate; s.connect(to); s.start() }
 
-  const master = gain(muted ? 0 : VOLUME, ctx.destination)
-  const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 6; comp.attack.value = 0.004; comp.release.value = 0.22
-  // pembatas: beberapa ledakan sekaligus tidak boleh pecah
-  const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -7; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.12
-  comp.connect(gain(0.8, lim)); lim.connect(master)
+  const s0 = prefs.sfxOn ? prefs.sfx : 0
+  // pembatas di ujung: beberapa ledakan sekaligus tidak boleh pecah
+  const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -7; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.12; lim.connect(ctx.destination)
+  const sfx = gain(s0 * VOLUME, lim), alert = gain(s0 && Math.max(0.55, s0) * VOLUME, lim)
+  const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 6; comp.attack.value = 0.004; comp.release.value = 0.22; comp.connect(gain(0.8, sfx))
+  const music = gain(prefs.musicOn ? prefs.music : 0, lim), duck = gain(1, music), duckLp = filt('lowpass', 18000, 0.4, duck)
   // mesin: gemuruh + desis pembakar + dengung + siulan turbin, semuanya lewat filter kabin
   const cabin = filt('lowpass', 9000, 0.3, comp)
   const rumble = gain(0, cabin), rumbleLp = filt('lowpass', 170, 0.8, rumble); loop(rumbleLp, 0.7)
@@ -31,21 +47,57 @@ export function setup(ctx: Ctx): Rig {
   const hum = gain(0, cabin), humOsc = osc('sawtooth', 58, filt('lowpass', 260, 0.5, hum))
   const whine = gain(0, cabin), whineOsc = osc('triangle', 1180, whine)
   const wind = gain(0, cabin); loop(filt('bandpass', 1500, 0.5, wind), 1.1)
-  return (rig = { ctx, out: comp, master, noise, rumble, rumbleLp, roar, hum, humOsc, whine, whineOsc, wind, cabin })
+  return (rig = { ctx, out: comp, alert, sfx, music, duck, duckLp, rumble, rumbleLp, roar, hum, humOsc, whine, whineOsc, wind, cabin })
+}
+
+// --- rekaman
+const NAMES = ['land1', 'land2', 'land3', 'water1', 'water2', 'air1', 'air2', 'kill1', 'kill2', 'launch1', 'launch2', 'hurt', 'flyby', 'roll', 'flare'] as const
+const clips = new Map<string, AudioBuffer>()
+export async function loadClips(ctx: Ctx, base = 'audio/') {
+  await Promise.all(NAMES.map(async n => {
+    try { const r = await fetch(`${base}${n}.mp3`); if (r.ok) clips.set(n, await ctx.decodeAudioData(await r.arrayBuffer())) } catch { /* efek ini diam saja */ }
+  }))
+  return clips.size
+}
+
+// --- musik
+let song: HTMLAudioElement | undefined, songOf = -1
+const urls = new Map<number, Promise<string>>()
+async function playTrack(i: number) {
+  const ctx = rig?.ctx as AudioContext | undefined
+  if (!ctx) return
+  if (!song) {
+    song = new Audio(); ctx.createMediaElementSource(song).connect(rig!.duckLp)
+    song.addEventListener('ended', () => nextTrack(1)) // lanjut ke lagu berikutnya
+  }
+  songOf = i
+  if (!urls.has(i)) urls.set(i, fetch(`audio/${TRACKS[i][0]}.mp3`).then(r => { if (!r.ok) throw r.status; return r.blob() }).then(b => URL.createObjectURL(b)))
+  try {
+    const u = await urls.get(i)!
+    if (songOf !== i) return // sudah diganti lagi
+    song.src = u; if (prefs.musicOn && prefs.music > 0) await song.play()
+  } catch { urls.delete(i) }
+}
+/** detik lagu yang sedang diputar, untuk uji */
+export const songTime = () => (song && !song.paused ? song.currentTime : -1)
+export function startMusic() { if (songOf < 0) void playTrack(prefs.track % TRACKS.length) }
+export function nextTrack(step: number) { prefs.track = (prefs.track + step + TRACKS.length) % TRACKS.length; applyPrefs(); void playTrack(prefs.track) }
+/** misil datang: musik turun dan teredam sampai bahaya lewat */
+export function danger(on: boolean, t = rig?.ctx.currentTime ?? 0) {
+  if (!rig) return
+  rig.duck.gain.setTargetAtTime(on ? 0.3 : 1, t, on ? 0.08 : 0.5); rig.duckLp.frequency.setTargetAtTime(on ? 650 : 18000, t, on ? 0.08 : 0.4)
 }
 
 /** browser baru mengizinkan suara setelah sentuhan pertama */
-const unlock = () => { try { if (!rig) setup(new AudioContext()); void (rig!.ctx as AudioContext).resume() } catch { /* tanpa suara */ } }
+const unlock = () => {
+  try { if (!rig) { const ctx = new AudioContext(); setup(ctx); void loadClips(ctx) } if (!document.hidden) void (rig!.ctx as AudioContext).resume() } catch { /* tanpa suara */ }
+}
 if (typeof document !== 'undefined') {
   for (const e of ['pointerdown', 'pointerup', 'keydown']) addEventListener(e, unlock)
-  document.addEventListener('visibilitychange', () => { const c = rig?.ctx as AudioContext | undefined; if (c) void (document.hidden ? c.suspend() : c.resume()) })
-}
-export const isMuted = () => muted
-export function toggleMute() {
-  muted = !muted
-  try { localStorage.setItem('amber-wing.muted', muted ? '1' : '0') } catch { /* tidak apa-apa */ }
-  if (rig) rig.master.gain.setTargetAtTime(muted ? 0 : VOLUME, rig.ctx.currentTime, 0.03)
-  return muted
+  document.addEventListener('visibilitychange', () => {
+    const c = rig?.ctx as AudioContext | undefined
+    if (document.hidden) { void c?.suspend(); song?.pause() } else { void c?.resume(); if (song && prefs.musicOn && prefs.music > 0) void song.play().catch(() => {}) }
+  })
 }
 
 /** panggil tiap frame. kokpit 0..1 meredam suara luar; mati = jet pemain sedang jatuh */
@@ -62,16 +114,6 @@ export function listen(cam: THREE.Camera) {
   ear.x = m[12]; ear.y = m[13]; ear.z = m[14]; ear.rx = m[0]; ear.rz = m[2]
 }
 
-const ready = () => !!rig && (rig.ctx.state === 'running' || !('resume' in rig.ctx) || 'startRendering' in rig.ctx) && !muted
-interface Burst { f0: number; f1: number; type?: BiquadFilterType; q?: number; vol: number; dur: number; attack?: number; delay?: number }
-/** letusan noise dengan filter yang menyapu dari f0 ke f1 */
-function burst(b: Burst, out: AudioNode, t0: number) {
-  const { ctx, noise } = rig!, t = t0 + (b.delay ?? 0), s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain()
-  s.buffer = noise; f.type = b.type ?? 'lowpass'; f.Q.value = b.q ?? 0.5
-  f.frequency.setValueAtTime(b.f0, t); f.frequency.exponentialRampToValueAtTime(b.f1, t + b.dur)
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(b.vol, t + (b.attack ?? 0.004)); g.gain.exponentialRampToValueAtTime(0.0006, t + b.dur)
-  s.connect(f).connect(g).connect(out); s.start(t, Math.random() * 1.5); s.stop(t + b.dur + 0.02)
-}
 function tone(type: OscillatorType, f0: number, f1: number, vol: number, dur: number, out: AudioNode, t: number, fade = true) {
   const { ctx } = rig!, o = ctx.createOscillator(), g = ctx.createGain()
   o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur)
@@ -88,42 +130,27 @@ function place(x: number, y: number, z: number, reach: number) {
   g.connect(f).connect(p).connect(out)
   return g
 }
+const ready = () => !!rig && (rig.ctx.state === 'running' || 'startRendering' in rig.ctx) && prefs.sfxOn
 const now = (t?: number) => t ?? rig!.ctx.currentTime
 type Pos = [x: number, y: number, z: number]
-
+/** putar salah satu variasi, dengan nada sedikit diacak supaya tidak terdengar berulang */
+function clip(names: string[], vol: number, out: AudioNode, when?: number, rate = 1) {
+  const b = clips.get(names[(Math.random() * names.length) | 0])
+  if (!b) return
+  const { ctx } = rig!, s = ctx.createBufferSource(), g = ctx.createGain()
+  s.buffer = b; s.playbackRate.value = rate * (0.94 + Math.random() * 0.12); g.gain.value = vol
+  s.connect(g).connect(out); s.start(now(when))
+}
 export function boom(kind: 'land' | 'water' | 'air' | 'kill', at: Pos, when?: number) {
   if (!ready()) return
-  const t = now(when), out = place(...at, kind === 'air' ? 300 : 480), k = kind === 'air' ? 0.75 : 1
-  burst({ f0: 7000, f1: 900, vol: 0.55 * k, dur: 0.12 }, out, t) // kilat
-  tone('sine', 120, 32, 1.05 * k, kind === 'air' ? 0.45 : 0.75, out, t)
-  burst({ f0: 850, f1: 300, type: 'bandpass', q: 0.7, vol: 1.1 * k, dur: 0.42 }, out, t) // badan suara untuk speaker kecil
-  if (kind === 'water') {
-    burst({ f0: 700, f1: 110, vol: 0.9, dur: 0.6 }, out, t)
-    burst({ f0: 1300, f1: 2600, type: 'bandpass', q: 0.4, vol: 0.5, dur: 1.5, attack: 0.09, delay: 0.05 }, out, t) // semburan
-  } else {
-    burst({ f0: 1500, f1: 120, vol: 1.25 * k, dur: 0.7 * k }, out, t)
-    burst({ f0: 420, f1: 70, vol: 0.8 * k, dur: 1.9 * k, attack: 0.05 }, out, t) // gema
-    if (kind === 'kill') for (let i = 0; i < 5; i++) burst({ f0: 3200, f1: 700, type: 'bandpass', q: 1.2, vol: 0.32, dur: 0.12, delay: 0.16 + i * 0.09 + Math.random() * 0.05 }, out, t)
-  }
+  clip({ land: ['land1', 'land2', 'land3'], water: ['water1', 'water2'], air: ['air1', 'air2'], kill: ['kill1', 'kill2'] }[kind], kind === 'air' ? 0.95 : 1.3, place(...at, kind === 'air' ? 320 : 520), when)
 }
-export function launch(when?: number) {
-  if (!ready()) return
-  const t = now(when), out = rig!.out
-  burst({ f0: 900, f1: 180, vol: 0.55, dur: 0.22 }, out, t)
-  burst({ f0: 5200, f1: 700, type: 'bandpass', q: 0.5, vol: 0.75, dur: 1.05, attack: 0.03 }, out, t)
-  burst({ f0: 500, f1: 160, vol: 0.55, dur: 0.8, attack: 0.05 }, out, t)
-}
-export function whoosh(when?: number) {
-  if (!ready()) return
-  const t = now(when)
-  burst({ f0: 260, f1: 1500, type: 'bandpass', q: 0.9, vol: 0.5, dur: 0.75, attack: 0.28 }, rig!.out, t)
-}
+export function launch(when?: number) { if (ready()) clip(['launch1', 'launch2'], 0.75, rig!.out, when) }
+export function whoosh(when?: number) { if (ready()) clip(['roll'], 0.55, rig!.out, when) }
+export function hurtSound(when?: number) { if (ready()) clip(['hurt'], 1.2, rig!.out, when) }
 /** misil musuh lewat di dekat telinga */
-export function flyby(when?: number) { if (ready()) burst({ f0: 3600, f1: 380, type: 'bandpass', q: 1.1, vol: 0.85, dur: 0.6, attack: 0.16 }, rig!.out, now(when)) }
-export function flareSound(when?: number) {
-  if (!ready()) return
-  for (let i = 0; i < 6; i++) burst({ f0: 2800, f1: 900, type: 'bandpass', q: 0.8, vol: 0.32, dur: 0.22, delay: i * 0.06 }, rig!.out, now(when))
-}
-export function beep(freq: number, dur: number, vol = 0.05, to = freq, when?: number) { if (ready()) tone('square', freq, to, vol, dur, rig!.out, now(when), false) }
+export function flyby(when?: number) { if (ready()) clip(['flyby'], 0.9, rig!.out, when) }
+export function flareSound(when?: number) { if (ready()) clip(['flare'], 0.6, rig!.out, when) }
+export function beep(freq: number, dur: number, vol = 0.05, to = freq, when?: number) { if (ready()) tone('square', freq, to, vol, dur, rig!.alert, now(when), false) }
 
 export const buzz = (ms: number | number[]) => { try { if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(ms) } catch { /* tidak didukung */ } }

@@ -8,7 +8,7 @@ import { damp, type Flight } from './flight'
 import type { Fx } from './fx'
 import { COMMON, FRAG, c, type Uniforms } from './glsl'
 import { RES } from './jet'
-import { beep, buzz, flareSound, flyby } from './sound'
+import { beep, buzz, danger, flareSound, flyby, hurtSound } from './sound'
 import { heightAt } from './world'
 
 /** sisa waktu (detik) sebelum kena, saat roll dianggap tepat */
@@ -25,7 +25,7 @@ export function makeThreats(scene: THREE.Scene, uniforms: Uniforms, fx: Fx, enem
   const mesh = build(); mesh.visible = false; mesh.scale.multiplyScalar(1.4); scene.add(mesh)
   // satu misil dalam satu waktu, supaya selalu terbaca
   const m: Foe = { mesh, on: false, t: 0, dir: new THREE.Vector3(), target: null, tti: 9, last: 0, puff: 0 }
-  let flares: Flare[] = [], shooter: Enemy | null = null, aimT = 0, wait = 10, safe = 0, calm = 0, beepT = 0, smokeT = 0, inside = false, down = 0
+  let flares: Flare[] = [], shooter: Enemy | null = null, aimT = 0, wait = 10, safe = 0, calm = 0, beepT = 0, smokeT = 0, inside = false, down = 0, alarm = false
   const v = new THREE.Vector3(), P = flight.pos
 
   // Penanda: ketupat merah pada misil (menempel di tepi kalau di luar layar)
@@ -67,7 +67,7 @@ export function makeThreats(scene: THREE.Scene, uniforms: Uniforms, fx: Fx, enem
   }
   const end = () => { m.on = m.mesh.visible = false; m.target = null }
   function hurt() {
-    fx.air(P.x, P.y, P.z); ui.shake(1); buzz([120, 50, 160]); beep(150, 0.35, 0.08, 45)
+    fx.air(P.x, P.y, P.z); ui.shake(1); buzz([120, 50, 160]); hurtSound()
     api.hp--; stats.hurt++; safe = SAFE; calm = 0
     if (api.hp <= 0) { down = 0.001; stats.crashed++; ui.say('Jatuh!', false) }
   }
@@ -103,6 +103,7 @@ export function makeThreats(scene: THREE.Scene, uniforms: Uniforms, fx: Fx, enem
     },
 
     step(dt: number) {
+      if (chasing() !== alarm) danger((alarm = chasing()))
       if (api.flares < FLARES) { api.flareT += dt / FLARE_RELOAD; if (api.flareT >= 1) { api.flares++; api.flareT = 0 } }
       for (const f of flares) { f.t += dt; f.vel.y -= 34 * dt; f.pos.addScaledVector(f.vel, dt); fx.flare(f.pos) }
       flares = flares.filter(f => f.t < 2.2)

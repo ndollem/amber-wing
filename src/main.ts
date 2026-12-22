@@ -10,7 +10,7 @@ import { RES, makeJet } from './jet'
 import { AMMO, castGround, makeMissiles } from './missiles'
 import { makeSea } from './sea'
 import { makeSky } from './sky'
-import { beep, buzz, engine, isMuted, listen, toggleMute, whoosh } from './sound'
+import { TRACKS, applyPrefs, beep, buzz, engine, listen, nextTrack, prefs, songTime, startMusic, whoosh } from './sound'
 import { FLARES, HP, makeThreats } from './threats'
 import { makeTerrain, setQuality } from './terrain'
 import { buildWorld, heightAt } from './world'
@@ -44,8 +44,19 @@ function start() {
     say: (text, good) => { const m = $('msg'); m.textContent = text; m.className = good ? 'good' : 'bad'; sayT = 1.1 },
     shake: s => { shake = Math.max(shake, s) },
   })
-  const mute = $('sound'), showMute = () => { mute.textContent = isMuted() ? 'Suara: mati' : 'Suara: nyala' }
-  showMute(); mute.addEventListener('click', () => { toggleMute(); showMute() })
+  // panel suara; permainan berhenti selama panel terbuka
+  const panel = $('panel'), slide = (id: string) => $(id) as HTMLInputElement
+  const showPrefs = () => {
+    $('music-on').textContent = `Musik: ${prefs.musicOn ? 'nyala' : 'mati'}`; $('sfx-on').textContent = `Efek: ${prefs.sfxOn ? 'nyala' : 'mati'}`
+    slide('music-vol').value = String(prefs.music * 100); slide('sfx-vol').value = String(prefs.sfx * 100); $('track').textContent = TRACKS[prefs.track][1]
+  }
+  const change = (f: () => void) => () => { f(); applyPrefs(); showPrefs() }
+  $('sound').addEventListener('click', () => { panel.hidden = !panel.hidden; showPrefs() }); $('panel-close').addEventListener('click', () => { panel.hidden = true })
+  $('music-on').addEventListener('click', change(() => { prefs.musicOn = !prefs.musicOn })); $('sfx-on').addEventListener('click', change(() => { prefs.sfxOn = !prefs.sfxOn }))
+  $('music-vol').addEventListener('input', change(() => { prefs.music = Number(slide('music-vol').value) / 100; prefs.musicOn = true }))
+  $('sfx-vol').addEventListener('input', change(() => { prefs.sfx = Number(slide('sfx-vol').value) / 100; prefs.sfxOn = true })); $('sfx-vol').addEventListener('change', () => beep(880, 0.08))
+  $('track-prev').addEventListener('click', () => { nextTrack(-1); showPrefs() }); $('track-next').addEventListener('click', () => { nextTrack(1); showPrefs() })
+  addEventListener('keydown', e => { if (e.code === 'KeyM' && !e.repeat) change(() => { prefs.musicOn = !prefs.musicOn })() })
   const hearts = Array.from({ length: HP }, () => $('hp').appendChild(document.createElement('i')))
   const flarePips = Array.from({ length: FLARES }, () => $('flares').appendChild(document.createElement('i')))
   const pips = Array.from({ length: AMMO }, () => $('ammo').appendChild(document.createElement('i')))
@@ -76,7 +87,7 @@ function start() {
   function step(dt: number) {
     time += dt; uniforms.uTime.value = time
     // sebelum disentuh, jet melenggang sendiri di belakang layar judul
-    if (input.used && !playing) { playing = true; document.getElementById('title')?.classList.add('off'); beep(660, 0.09, 0.03); buzz(20) }
+    if (input.used && !playing) { playing = true; startMusic(); document.getElementById('title')?.classList.add('off'); beep(660, 0.09, 0.03); buzz(20) }
     if (!input.used) { idle += dt; input.x = Math.sin(idle * 0.5) * 0.35; input.y = Math.sin(idle * 0.37) * 0.12 }
     if (!threats.down) flight.step(dt, input); else if (threats.down < 3) flight.fall(dt)
     const f = flight, g = jet.group
@@ -207,17 +218,18 @@ function start() {
   }
   let slow = 0, quality = 2, last = performance.now(), frames = 0, mark = last
   requestAnimationFrame(function frame(now) {
-    const dt = Math.min(0.05, Math.max(0, now - last) / 1000); last = now
+    const dt = panel.hidden ? Math.min(0.05, Math.max(0, now - last) / 1000) : 0; last = now
     if (q.has('foe')) threats.hurry()
-    step(dt); place(); track(dt); draw(); instruments(dt); frames++
-    listen(camera); engine(flight.burn, flight.turn, cock * (1 - topT), topT, threats.down > 0)
+    if (dt) step(dt)
+    place(); track(dt); draw(); instruments(dt); frames++
+    listen(camera); engine(flight.burn, flight.turn, cock * (1 - topT), topT, threats.down > 0 || !panel.hidden)
     if (now - mark > 1000) {
       const fps = Math.round((frames * 1000) / (now - mark)); frames = 0; mark = now
       // HP tidak kuat? kurangi pohon. Tiga detik berturut-turut supaya tidak bereaksi pada sendatan sesaat
       slow = fps < 40 && playing ? slow + 1 : 0
       if (slow >= 3 && quality > 0) { setQuality(--quality); slow = 0 }
       $('fps').textContent = `${fps} fps${quality < 2 ? ` / ringan ${2 - quality}` : ''}`
-      el.dataset.state = JSON.stringify({ tris: renderer.info.render.triangles, calls: renderer.info.render.calls, sx: flight.sx, yaw: flight.yaw, speed: flight.speed, top: topT, ax: flight.ax, ay: flight.ay, ammo: missiles.ammo, hits: missiles.hits, downs: enemies.downs, foe: threats.stats, hp: threats.hp })
+      el.dataset.state = JSON.stringify({ tris: renderer.info.render.triangles, calls: renderer.info.render.calls, sx: flight.sx, yaw: flight.yaw, speed: flight.speed, top: topT, ax: flight.ax, ay: flight.ay, ammo: missiles.ammo, hits: missiles.hits, downs: enemies.downs, foe: threats.stats, hp: threats.hp, song: songTime() })
     }
     requestAnimationFrame(frame)
   })
