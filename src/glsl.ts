@@ -1,6 +1,6 @@
 // Potongan shader yang dipakai bersama: dither, ramp warna, langit dan haze.
 import * as THREE from 'three'
-import { LIGHT, SUN, WORLD, type World } from './world'
+import { LIGHT, SUN, WORLD, setWorldSize, type World } from './world'
 
 /** '#rrggbb' -> vec3 GLSL (sengaja tanpa konversi colorspace: palet = warna layar) */
 export const c = (hex: string) => {
@@ -14,7 +14,7 @@ export function makeUniforms(w: World) {
 }
 export type Uniforms = ReturnType<typeof makeUniforms>
 
-export const COMMON = /* glsl */ `
+const common = () => /* glsl */ `
 precision highp float;
 precision highp sampler2D;
 uniform sampler2D uHeight, uInfo, uSpecies, uBrush;
@@ -31,6 +31,9 @@ float cloudShade(vec2 p){
   return smoothstep(0.64, 0.68, n);
 }
 `
+export let COMMON = common()
+/** ganti ukuran petak dunia; berlaku untuk shader yang dirakit sesudahnya */
+export function setMapSize(size: number, haze?: number, bounce?: number) { setWorldSize(size, haze, bounce); COMMON = common() }
 
 export const FRAG = /* glsl */ `
 float bayer2(vec2 a){ a = floor(a); return fract(a.x * 0.5 + a.y * a.y * 0.75); }

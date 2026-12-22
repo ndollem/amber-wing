@@ -45,6 +45,23 @@ button:focus-visible{outline:3px solid #f6c767}
 #title.off{opacity:0}
 #title h1{margin:0;font-size:clamp(38px,9vw,76px);line-height:1.05;color:#ffd766;letter-spacing:.04em}
 #title p{display:inline-block;margin:10px 0 0;padding:4px 12px;font-size:17px;background:#1c1e39c0;text-shadow:none}
+#title button{position:static;display:block;margin:14px auto 0;height:52px;padding:0 20px;font-size:17px;background:#3b3853;pointer-events:auto}
+#title.off button{visibility:hidden}
+.ngarai,.mode-ngarai .bebas,.mode-ngarai #missile,.mode-ngarai #flare,.mode-ngarai #view,.mode-ngarai #downs{display:none}
+.mode-ngarai .ngarai{display:block}
+#title span.ngarai{font-size:14px;max-width:560px;margin:8px auto 0;padding:4px 12px;background:#1c1e39c0;text-shadow:none}
+.mode-ngarai #title span.ngarai{display:table}
+.mode-ngarai #title .bebas{display:none}
+.mode-ngarai #title{top:20%}
+.mode-ngarai #title h1{font-size:clamp(30px,6vw,54px)}
+#brake{right:22px;bottom:126px;width:92px;height:76px}
+#brake.on{background:#e0341fb0}
+#assist{right:90px;top:10px;height:44px;width:140px}
+#menu{right:239px;top:10px;height:44px;padding:0 12px}
+#lapbox{position:fixed;left:12px;top:50px;pointer-events:none;text-shadow:1px 1px #1c1e39;white-space:pre-line}
+#lap{font-size:26px;line-height:1.2}
+.mode-ngarai #hp{top:14px}
+.mode-ngarai #msg{font-size:24px;top:17%}
 #ammo{display:flex;gap:5px;justify-content:center;margin-top:6px}
 #ammo i{width:7px;height:16px;border:1px solid #f6e7d8}
 #ammo i.on{background:linear-gradient(#e0341f 5px,#f6e7d8 5px)}
@@ -53,7 +70,11 @@ button:focus-visible{outline:3px solid #f6c767}
 <body>
 <div id="load">Menyusun kepulauan…</div>
 <canvas id="cockpit"></canvas>
-<div id="title"><h1>AMBER WING</h1><p>Sentuh dan geser untuk terbang</p></div>
+<div id="title"><h1>AMBER WING</h1><p>Sentuh dan geser untuk terbang</p><button id="to-canyon" class="bebas" type="button">Coba mode ngarai</button><span class="ngarai">Rem: tikungan tajam. Tahan Roll: afterburner di jalan lurus. Tap Roll: miring untuk lewat celah sempit.</span></div>
+<div id="lapbox" class="ngarai"><div id="lap"></div><div id="count"></div><div id="best"></div></div>
+<button id="brake" class="ngarai" type="button">Rem</button>
+<button id="assist" class="ngarai" type="button">Bantuan: kuat</button>
+<button id="menu" class="ngarai" type="button">Keluar</button>
 <div id="fps"></div>
 <div id="downs">Musuh jatuh 0</div>
 <div id="hp" aria-label="Kondisi jet"></div>

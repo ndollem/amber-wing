@@ -21,8 +21,11 @@ Di kamera atas pointer bekerja seperti trackpad: geser untuk memindahkan, lepas 
 Menghindar: barrel roll hanya berhasil kalau dimulai saat cincin yang mengecil masuk pita hijau (`WINDOW` di `threats.ts`).
 Terlalu cepat atau terlambat tetap kena. Flare selalu berhasil, tetapi hanya 2 dan terisi lambat.
 
+Mode ngarai: tombol di layar judul atau `?mode=ngarai`. Tambahan kontrol: Rem (tombol, klik kanan, atau S). Aturan dan angka di `docs/GAMEPLAY.md`.
+
 `src/`: `world` (peta), `terrain` `sea` `sky` (tampilan), `glsl` (palet, dither, haze), `flight` (model terbang),
-`cockpit` (HUD + panel) `jet` `enemies` `threats` (serangan musuh) `missiles` `fx` `sound` `input`, `main` (perakitan). `tools/sheet.sh <dir>` membuat screenshot pembanding,
+`cockpit` (HUD + panel) `jet` `enemies` `threats` (serangan musuh) `missiles` `fx` `sound` `input`, `main` (perakitan). `stage` (renderer + panel suara, dipakai semua mode),
+`canyon/` (mode ngarai: `tune` semua angka, `route` jalur dan ukiran medan, `flight`, `gates`, `pilot` uji, `main`). `tools/ngarai.cjs <dir>` menguji sentuhan di mode ngarai, `tools/sheet.sh <dir>` membuat screenshot pembanding,
 `tools/audio.mjs <file.wav>` merender suara untuk diukur.
 
 Mode cerita sedang dirancang: lihat `docs/STATUS.md` dan `CLAUDE.md`.

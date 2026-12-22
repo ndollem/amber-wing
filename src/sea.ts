@@ -1,7 +1,6 @@
 import * as THREE from 'three'
 import { COMMON, FRAG, c, type Uniforms } from './glsl'
-import { VIEW } from './terrain'
-import { rng } from './world'
+import { HAZE, VIEW, rng } from './world'
 
 export function makeSea(scene: THREE.Scene, uniforms: Uniforms) {
   const plane = new THREE.PlaneGeometry(VIEW * 3, VIEW * 3, 24, 24).rotateX(-Math.PI / 2)
@@ -37,7 +36,7 @@ export function makeSea(scene: THREE.Scene, uniforms: Uniforms) {
       vec3 n = normalize(vec3(g.x * 0.5, 1.0, g.y * 0.4));
       vec3 r = reflect(v, n);
       float s = dot(normalize(r.xz), normalize(SUN.xz)) - abs(r.y - SUN.y) * 0.35;
-      col = haze(col, wp, ${VIEW}.0);
+      col = haze(col, wp, ${HAZE}.0);
       if (s > 0.972 - 0.03 * smoothstep(600.0, 3000.0, far) && depth > 1.0) col = mix(col, ${c('#fdeec4')}, 1.0 - 0.6 * smoothstep(0.5, 1.0, far / ${VIEW}.0));
       o = vec4(col, 1.0);
     }`,
