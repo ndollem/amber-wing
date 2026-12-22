@@ -45,4 +45,27 @@ Terinspirasi rasa dan cara menyederhanakannya saja. Jangan meniru tokoh Ghibli y
 Kalau setelah beberapa putaran hasilnya masih tidak memenuhi pemeriksaan, katakan terus terang. Pemilik game sudah menyiapkan jalan lain: meminta model lain membuat desainnya, dengan sesi ini sebagai peninjau.
 
 ## Hasil
-_(diisi sub sesi)_
+
+### Gerbang 1: gambar konsep 2D (menunggu pemeriksaan orkestrator)
+Gambar di `../gambar/konsep/`, dibuat ulang dengan `node tools/konsep/buat.cjs docs/gambar/konsep`.
+
+| Berkas | Isi |
+|---|---|
+| `konsep-wajah.png` | Tiga variasi wajah Raka (A, B, C) dan yang terpilih, depan dan 3/4 |
+| `konsep-ekspresi.png` | Tujuh ekspresi Raka |
+| `konsep-badan.png` | Raka, figuran, Bayu A, Bayu B, dengan skala yang sama |
+| `konsep-bayu.png` | Kepala Bayu A dan B: depan, menoleh, sedih, netral |
+| `konsep-uji.png` | Siluet 60 pixel dan kepala sekitar 90 pixel, diperbesar dua kali |
+
+**Wajah terpilih: B yang dirapikan.** Poni belah pinggir yang jatuh lembut memberi wajah muda dan hangat, sedangkan satu alis naik dan senyum miring memberi sombongnya. A dibuang karena mirip sanggul. C terlalu liar untuk orang yang "rapi sempurna", tetapi cocok untuk Gilang. Dari B, sisi rambut dipendekkan sehingga telinga terlihat dan ia tidak tampak seperti anak kecil.
+
+**Penilaian sendiri.**
+- Tampan, muda, sedikit menyebalkan: ya, terutama di gambar 3/4.
+- Ingin melindungi Bayu: B ya. A lucu, tetapi masih sedikit mengingatkan pada astronot.
+- Bersih di ukuran layar HP: ya. Sedih dan tersenyum terbaca tanpa label.
+- Raka beda dari figuran: ya, dari rambut, syal, dan cara berdiri.
+- Poster film keluarga: kepala dan helm sudah menuju ke sana. Badan masih yang terlemah: lipatan baju sederhana dan posenya sopan, belum sehidup wajahnya.
+
+**Yang perlu diputuskan sebelum model.**
+- Bayu B memperlihatkan hidung, pipi, dan mulut. Itu bertentangan dengan "Wajah Bayu tidak pernah terlihat" di `CHARACTERS.md`. Kalau B dipilih, aturannya perlu menjadi "mata Bayu tidak pernah terlihat".
+- Lencana Raka ada di dada kanannya, karena dada kiri tertutup ujung syal.

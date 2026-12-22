@@ -29,7 +29,9 @@ Selain syarat di `CLAUDE.md`: kirim lembar tokoh dan dua gambar adegan sebagai g
 ## Hasil
 Selesai di sisi teknis pada 2026-12-22. Yang belum: penilaian pemilik game atas gambarnya.
 
-**Gambar** ada di `../gambar/`: `lembar-raka.png`, `lembar-bayu.png`, `adegan-1.1.png`, `adegan-1.5.png`. Dibuat ulang dengan `npm run build && node tools/tokoh.cjs docs/gambar`.
+**Desain ini ditolak pemilik game**, lanjutannya di `T3b-tokoh-ulang.md`. Gambarnya dipindah ke `../gambar/ditolak/`.
+
+**Gambar:** `lembar-raka.png`, `lembar-bayu.png`, `adegan-1.1.png`, `adegan-1.5.png`. Dibuat ulang dengan `npm run build && node tools/tokoh.cjs docs/gambar`.
 
 **Yang dibuat.** Semua poin 1-8, di `src/people/`:
 - `cast.ts`: semua angka tokoh dan enam ekspresi. `poses.ts`: pose dan sikap. `body.ts`: rangka. `actor.ts`: tokoh siap pakai dan kamera potret. `sheet.ts` dan `scenes.ts`: hanya untuk uji.
