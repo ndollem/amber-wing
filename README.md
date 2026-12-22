@@ -21,6 +21,6 @@ Menghindar: barrel roll hanya berhasil kalau dimulai saat cincin yang mengecil m
 Terlalu cepat atau terlambat tetap kena. Flare selalu berhasil, tetapi hanya 2 dan terisi lambat.
 
 `src/`: `world` (peta), `terrain` `sea` `sky` (tampilan), `glsl` (palet, dither, haze), `flight` (model terbang),
-`jet` `enemies` `threats` (serangan musuh) `missiles` `fx` `sound` `input`, `main` (perakitan). `tools/sheet.sh <dir>` membuat screenshot pembanding.
+`cockpit` (HUD + panel) `jet` `enemies` `threats` (serangan musuh) `missiles` `fx` `sound` `input`, `main` (perakitan). `tools/sheet.sh <dir>` membuat screenshot pembanding.
 
-Status: Tahap 1-3 dan dogfight dua arah selesai. Berikutnya: 4 kokpit + HUD, 5 audio + polish, 6 APK (Capacitor).
+Status: Tahap 1-4 dan dogfight dua arah selesai. Berikutnya: 5 audio + polish, 6 APK (Capacitor).

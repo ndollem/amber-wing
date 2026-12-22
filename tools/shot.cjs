@@ -4,7 +4,7 @@ const [out, ...shots] = process.argv.slice(2)
 ;(async () => {
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files'] })
   const one = async s => {
-    const i = s.indexOf(':'), p = await b.newPage({ viewport: { width: 1280, height: 720 } })
+    const i = s.indexOf(':'), [w, h] = (process.env.SIZE || '1280x720').split('x').map(Number), p = await b.newPage({ viewport: { width: w, height: h } })
     p.on('console', m => ['error', 'warning'].includes(m.type()) && console.log(s.slice(0, i), m.text().slice(0, 1500)))
     p.on('pageerror', e => console.log('ERR', e.message))
     const t = Date.now()

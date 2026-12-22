@@ -79,6 +79,8 @@ export function makeThreats(scene: THREE.Scene, uniforms: Uniforms, fx: Fx, enem
     get now() { return chasing() && m.tti <= WINDOW.early && m.tti >= WINDOW.late },
     /** misil sudah dekat: tombol Roll harus bereaksi seketika, tanpa menunggu jari diangkat */
     get urgent() { return chasing() && m.tti < 2.6 },
+    /** posisi misil yang sedang mengejar, untuk radar */
+    get foe() { return chasing() ? m.mesh.position : null },
     /** pemain sedang jatuh (detik), 0 = terbang */
     get down() { return down },
 
@@ -106,7 +108,7 @@ export function makeThreats(scene: THREE.Scene, uniforms: Uniforms, fx: Fx, enem
       flares = flares.filter(f => f.t < 2.2)
       safe = Math.max(0, safe - dt)
       if (api.hp < HP && !down && (calm += dt) > REGEN) { api.hp++; calm = 0 }
-      if (api.hp < HP && !down && (smokeT -= dt) < 0) { smokeT = api.hp === 1 ? 0.045 : 0.12; fx.damaged(P, api.hp === 1) }
+      if (api.hp < HP && !down && (smokeT -= dt) < 0) { smokeT = api.hp === 1 ? 0.045 : 0.12; fx.damaged(v.copy(P).addScaledVector(flight.vel, -0.09), api.hp === 1) }
 
       if (down) return api.fall(dt)
 
@@ -167,11 +169,11 @@ export function makeThreats(scene: THREE.Scene, uniforms: Uniforms, fx: Fx, enem
     },
 
     /** posisi penanda di layar; panggil setelah kamera ditempatkan */
-    track(cam: THREE.PerspectiveCamera) {
+    track(cam: THREE.PerspectiveCamera, center: THREE.Vector2 | null) {
       mark.visible = m.on && m.target === 'player'
       if (mark.visible) { onScreen(cam, m.mesh.position, v); spot.setXY(0, v.x, v.y); spot.needsUpdate = true }
       ring.visible = api.urgent
-      if (ring.visible) { onScreen(cam, P, v); ringU.uAt.value.set(v.x, v.y); ringU.uTti.value = Math.max(0, m.tti) }
+      if (ring.visible) { if (center) v.set(center.x, center.y, 0); else onScreen(cam, P, v); ringU.uAt.value.set(v.x, v.y); ringU.uTti.value = Math.max(0, m.tti) }
     },
     /** untuk uji: serang secepatnya */
     hurry() { wait = Math.min(wait, 0.2) },

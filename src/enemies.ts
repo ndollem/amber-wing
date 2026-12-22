@@ -24,13 +24,16 @@ export class Enemy {
   shootDown() { if (this.alive) { this.state = State.Fall; this.timer = 0 } }
 }
 
+/** batas bawah area pandang (NDC); di kokpit dinaikkan ke tepi atas panel */
+export const VIEW_LOW = { y: -0.95 }
+
 /** NDC sebuah titik ke `out`; kalau di luar layar, ditempel ke tepi searah titik itu dan hasilnya false */
 export function onScreen(cam: THREE.PerspectiveCamera, p: THREE.Vector3, out: THREE.Vector3) {
   out.copy(p).applyMatrix4(cam.matrixWorldInverse); const behind = out.z > -5
   out.applyMatrix4(cam.projectionMatrix)
-  if (!behind && Math.abs(out.x) < 0.97 && Math.abs(out.y) < 0.95) return true
+  if (!behind && Math.abs(out.x) < 0.97 && out.y < 0.95 && out.y > VIEW_LOW.y) return true
   const s = behind ? -1 : 1, m = Math.max(Math.abs(out.x), Math.abs(out.y), 1e-3)
-  out.set((s * out.x / m) * 0.95, (s * out.y / m) * 0.9, 0)
+  out.set((s * out.x / m) * 0.95, Math.max((s * out.y / m) * 0.9, VIEW_LOW.y + 0.05), 0)
   return false
 }
 

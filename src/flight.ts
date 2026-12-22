@@ -8,7 +8,7 @@ export const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 export const damp = (rate: number, dt: number) => 1 - Math.exp(-rate * dt)
 
 /** x,y = stick -1..1 (chase). ax,ay = letak pointer bidik di layar kamera atas, satuan setengah tinggi layar. */
-export interface Input { x: number; y: number; ax: number; ay: number; burner: boolean; top: boolean }
+export interface Input { x: number; y: number; ax: number; ay: number; burner: boolean; /** kamera atas */ top: boolean; /** kamera kokpit */ cockpit: boolean }
 
 const CRUISE = 130, BURNER = 205, ROLL_TIME = 0.9
 /** jeda antar roll sejak roll dimulai, supaya tidak bisa di-spam untuk menebak waktu */
@@ -32,6 +32,8 @@ export class Flight {
   private rollT = 1; private rollDir = 1
   /** sisa jeda sebelum bisa roll lagi */
   rollWait = 0
+  /** otomatis menanjak menghindari medan */
+  auto = false
 
   /** true kalau roll benar-benar dimulai */
   roll() {
@@ -75,7 +77,9 @@ export class Flight {
     // batas atas landai, lalu hindari tanah
     want = Math.min(want, (CEILING - this.pos.y) / 320)
     const fx = -Math.sin(this.yaw), fz = -Math.cos(this.yaw)
+    const wish = want
     want = clamp(Math.max(want, Math.atan(terrainSlope(this.pos, fx, fz)) * 1.15), -0.5, 0.95)
+    this.auto = want > wish + 0.03
     this.pitch = lerp(this.pitch, want, damp(want > this.pitch ? 3.2 : 2.2, dt))
 
     const c = Math.cos(this.pitch) * this.speed * dt

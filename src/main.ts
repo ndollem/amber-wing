@@ -1,6 +1,7 @@
 // Perakitan: dunia, jet, misil, kamera, input, dan loop.
 import * as THREE from 'three'
-import { makeEnemies } from './enemies'
+import { LAYOUT, makeCockpit, type Dash } from './cockpit'
+import { VIEW_LOW, makeEnemies } from './enemies'
 import { Flight, damp, lerp } from './flight'
 import { makeFx } from './fx'
 import { makeUniforms } from './glsl'
@@ -36,6 +37,7 @@ function start() {
   const boom = (p: THREE.Vector3) => { shake = Math.max(shake, Math.min(1, 220 / (p.distanceTo(flight.pos) + 60))) }
   const enemies = makeEnemies(scene, uniforms, fx, boom)
   const missiles = makeMissiles(scene, fx, enemies, jet.buildMissile, jet.buildMark, boom)
+  const cockpit = makeCockpit($('cockpit') as HTMLCanvasElement)
   let sayT = 0
   const threats = makeThreats(scene, uniforms, fx, enemies, flight, jet.buildMissile, {
     say: (text, good) => { const m = $('msg'); m.textContent = text; m.className = good ? 'good' : 'bad'; sayT = 1.1 },
@@ -60,11 +62,12 @@ function start() {
     renderer.setPixelRatio(1); renderer.setSize(w, h, false)
     el.style.width = `${(w * k) / dpr}px`; el.style.height = `${(h * k) / dpr}px`
     camera.aspect = w / h; RES.set(w, h)
+    const o = $('cockpit') as HTMLCanvasElement; o.style.width = el.style.width; o.style.height = el.style.height; cockpit.resize(w, h)
   }
   addEventListener('resize', resize); resize()
 
-  let shown = 0, time = 0, topT = 0, camYaw = 0, camPitch = 0, camRoll = 0, idle = 0
-  const chaseQ = new THREE.Quaternion(), topQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0))
+  let shown = 0, time = 0, topT = 0, cockT = 0, cock = 0, camYaw = 0, camPitch = 0, camRoll = 0, idle = 0
+  const sight = new THREE.Vector2(), cockQ = new THREE.Quaternion(), cockP = new THREE.Vector3(), chaseQ = new THREE.Quaternion(), topQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0))
   const eul = new THREE.Euler(0, 0, 0, 'YXZ'), off = new THREE.Vector3(), chaseP = new THREE.Vector3(), topP = new THREE.Vector3(), aimTop = new THREE.Vector3(), crashP = new THREE.Vector3()
 
   function step(dt: number) {
@@ -74,12 +77,13 @@ function start() {
     if (!threats.down) flight.step(dt, input); else if (threats.down < 3) flight.fall(dt)
     const f = flight, g = jet.group
     g.position.copy(f.pos); g.rotation.set(f.pitch, f.yaw - f.turn * 0.12, f.bank + f.spin); jet.trailStep(dt)
-    g.visible = jet.trail.visible = threats.down < 3
+    jet.trail.visible = threats.down < 3
     if (input.used) threats.step(dt) // musuh baru menyerang setelah pemain mulai bermain
     if (sayT > 0 && (sayT -= dt) <= 0) $('msg').textContent = ''
     enemies.step(dt, f.pos, f.yaw); missiles.step(dt); fx.step(dt); shake = Math.max(0, shake - dt * 1.8)
     // kamera mengejar dengan sedikit jeda; barrel roll sengaja tidak diikuti
     camYaw = lerp(camYaw, f.yaw, damp(4.5, dt)); camPitch = lerp(camPitch, f.pitch * 0.75, damp(3.5, dt)); camRoll = lerp(camRoll, threats.down ? 0 : f.bank * 0.45, damp(3.5, dt))
+    cockT = Math.min(1, Math.max(0, cockT + (input.cockpit && !threats.down ? dt : -dt) / SWITCH_TIME))
     topT = Math.min(1, Math.max(0, topT + (input.top ? dt : -dt) / SWITCH_TIME))
   }
 
@@ -90,6 +94,10 @@ function start() {
     chaseP.copy(f.pos).add(off.set(0, 9.5, 50 + f.burn * 9).applyQuaternion(chaseQ))
     chaseP.y = Math.max(chaseP.y, heightAt(chaseP.x, chaseP.z) + 22, 22)
     topP.copy(f.pos); topP.y += TOP_HEIGHT
+    // kokpit: kamera menempel di jet dan ikut miring penuh, termasuk saat barrel roll
+    cock = cockT * cockT * (3 - 2 * cockT)
+    cockQ.copy(jet.group.quaternion); cockP.set(0, 3.2, -7).applyQuaternion(cockQ).add(f.pos)
+    chaseP.lerp(cockP, cock); chaseQ.slerp(cockQ, cock)
     camera.position.lerpVectors(chaseP, topP, top); camera.quaternion.slerpQuaternions(chaseQ, topQ, top)
     // saat jatuh, kamera berhenti mengejar dan menonton jet menukik
     if (!threats.down) crashP.set(0, 0, 0)
@@ -100,7 +108,13 @@ function start() {
     }
     const s = shake * shake * 3.5
     camera.position.x += Math.sin(time * 61) * s; camera.position.y += Math.sin(time * 73 + 1) * s
-    camera.fov = FOV + f.burn * 7 * (1 - top); camera.updateProjectionMatrix()
+    camera.fov = FOV + f.burn * 7 * (1 - top); 
+    // titik bidik kokpit ada di atas tengah layar, karena bagian bawah tertutup panel
+    const lift = ((RES.y / 2 - LAYOUT.sight) * cock * (1 - top)) | 0
+    if (lift) camera.setViewOffset(RES.x, RES.y, 0, lift, RES.x, RES.y); else camera.clearViewOffset()
+    camera.updateProjectionMatrix()
+    sight.set(0, (lift * 2) / RES.y); VIEW_LOW.y = cock > 0.5 ? 1 - (2 * LAYOUT.panel) / RES.y : -0.95
+    jet.group.visible = threats.down < 3 && (cock < 0.05 || top > 0.3 || camera.position.distanceTo(f.pos) > 24)
 
     // reticle: arah terbang + misil udara pada chase; titik jatuh misil di tanah pada kamera atas
     eul.set(f.pitch - f.sy * 0.2, f.yaw - f.sx * 0.42, 0)
@@ -115,7 +129,20 @@ function start() {
     camera.updateMatrixWorld()
     spot.copy(jet.reticle.position).project(camera)
     enemies.track(dt, camera, spot.x, spot.y, !input.top && topT < 0.5 && !threats.down)
-    threats.track(camera); jet.reticle.visible = !threats.down
+    threats.track(camera, cock > 0.5 ? sight : null); jet.reticle.visible = !threats.down
+  }
+
+  const dash: Dash = { speed: 0, alt: 0, agl: 0, climb: 0, yaw: 0, pitch: 0, roll: 0, turn: 0, burn: 0, ammo: 0, incoming: false, rollNow: false, rollReady: true, auto: false, x: 0, z: 0, time: 0, blips: [] }
+  function instruments(dt: number) {
+    const f = flight, foe = threats.foe
+    Object.assign(dash, {
+      speed: 430 + (f.speed - 130) * 1.62 + Math.sin(time * 0.9) * 3, alt: f.pos.y * 3.85, agl: f.pos.y - Math.max(0, heightAt(f.pos.x, f.pos.z)), climb: f.vel.y,
+      yaw: f.yaw, pitch: f.pitch, roll: f.bank + f.spin, turn: f.turn, burn: f.burn, ammo: missiles.ammo, incoming: !!foe, rollNow: threats.now && !f.rollWait, rollReady: !f.rollWait,
+      auto: f.auto, x: f.pos.x, z: f.pos.z, time,
+    })
+    dash.blips = enemies.list.filter(e => e.alive).map(e => ({ x: e.pos.x, z: e.pos.z, kind: e === enemies.locked ? 1 : 0 }))
+    if (foe) dash.blips.push({ x: foe.x, z: foe.z, kind: 2 })
+    cockpit.draw(cock, dash, dt)
   }
 
   function draw() {
@@ -135,7 +162,7 @@ function start() {
   flight.pos.set(num('x', 2600), num('y', 280), num('z', 9000)); flight.yaw = camYaw = num('yaw', 0.4)
   $('load').remove()
   if (q.has('sim')) {
-    input.used = true; input.x = num('sx', 0); input.y = num('sy', 0); input.burner = num('ab', 0) > 0; input.top = num('top', 0) > 0; input.ax = flight.ax = num('ax', -Math.sin(flight.yaw) * 0.5); input.ay = flight.ay = num('ay', -Math.cos(flight.yaw) * 0.5)
+    input.used = true; input.x = num('sx', 0); input.y = num('sy', 0); input.burner = num('ab', 0) > 0; input.top = num('top', 0) > 0; input.cockpit = num('cock', 0) > 0; input.ax = flight.ax = num('ax', -Math.sin(flight.yaw) * 0.5); input.ay = flight.ay = num('ay', -Math.cos(flight.yaw) * 0.5)
     const n = Math.round(num('sim', 0) * 60), rollAt = n - Math.round(num('roll', -1) * 60)
     // fire=2.5,1 : tembak pada 2.5 dan 1 detik sebelum gambar diambil
     const shots = (q.get('fire') ?? '').split(',').filter(Boolean).map(s => n - Math.round(Number(s) * 60))
@@ -167,14 +194,16 @@ function start() {
       clear = Math.min(clear, flight.pos.y - Math.max(0, heightAt(flight.pos.x, flight.pos.z))); maxY = Math.max(maxY, flight.pos.y); maxTurn = Math.max(maxTurn, flight.pitch)
     }
     place(); track(1 / 60); draw()
-    document.body.dataset.ready = JSON.stringify({ clear: +clear.toFixed(1), maxY: +maxY.toFixed(0), maxPitch: +maxTurn.toFixed(2), speed: +flight.speed.toFixed(0), fired: missiles.fired, hits: missiles.hits, miss: +missiles.miss.toFixed(1), over12: missiles.over12, foe: threats.stats, hp: threats.hp, downs: enemies.downs, enemyClear: +enemyClear.toFixed(0), yaw: +flight.yaw.toFixed(2) })
+    const t0 = performance.now(); for (let i = 0; i < 90; i++) if (cock) instruments(1 / 60) // satu sapuan radar penuh
+    const dashMs = (performance.now() - t0) / 90
+    document.body.dataset.ready = JSON.stringify({ clear: +clear.toFixed(1), maxY: +maxY.toFixed(0), maxPitch: +maxTurn.toFixed(2), speed: +flight.speed.toFixed(0), fired: missiles.fired, hits: missiles.hits, miss: +missiles.miss.toFixed(1), over12: missiles.over12, foe: threats.stats, hp: threats.hp, downs: enemies.downs, enemyClear: +enemyClear.toFixed(0), dashMs: +dashMs.toFixed(2), yaw: +flight.yaw.toFixed(2) })
     return
   }
   let last = performance.now(), frames = 0, mark = last
   requestAnimationFrame(function frame(now) {
     const dt = Math.min(0.05, Math.max(0, now - last) / 1000); last = now
     if (q.has('foe')) threats.hurry()
-    step(dt); place(); track(dt); draw(); frames++
+    step(dt); place(); track(dt); draw(); instruments(dt); frames++
     if (now - mark > 1000) {
       $('fps').textContent = `${Math.round((frames * 1000) / (now - mark))} fps`; frames = 0; mark = now
       el.dataset.state = JSON.stringify({ tris: renderer.info.render.triangles, calls: renderer.info.render.calls, sx: flight.sx, yaw: flight.yaw, speed: flight.speed, top: topT, ax: flight.ax, ay: flight.ay, ammo: missiles.ammo, hits: missiles.hits, downs: enemies.downs, foe: threats.stats, hp: threats.hp })
