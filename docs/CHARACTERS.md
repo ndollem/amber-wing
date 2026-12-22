@@ -1,6 +1,6 @@
 # Desain tokoh
 
-Spoiler penuh. **Arah visual: rasa Studio Ghibli** (permintaan pemilik game, 2026-12-22). Desain pertama di T3 ditolak karena kaku dan kotak. Penggantinya sedang dibuat (`tugas/T3b-tokoh-ulang.md`).
+Spoiler penuh. **Arah visual (2026-12-22):** pixel art sungguhan seperti gamenya, wajib. Bentuk dan rasa tokohnya ala Studio Ghibli. Dua desain dari Claude ditolak, dan pembuatan gambar dipindahkan ke Codex. Aturan gambar yang berlaku ada di `codex/README.md`. **Kalau dokumen ini berbeda soal cara menggambar, `codex/README.md` yang berlaku.** Sifat, tanda khas, dan gestur tokoh di sini tetap berlaku.
 
 Tujuan: setiap tokoh langsung dikenali di layar HP dengan tinggi gambar hanya sekitar 360 pixel, dan selalu tampak sama di semua adegan.
 
@@ -24,9 +24,9 @@ Tujuan: setiap tokoh langsung dikenali di layar HP dengan tinggi gambar hanya se
 | Badan | Bahu turun alami, leher ramping, tangan bulat sederhana | Bahu menggembung, jari seperti cakar |
 | Pakaian | Longgar, menumpuk di siku, pinggang, dan sepatu bot. Lipatan besar dan sedikit | Baju terbang ketat, banyak saku |
 | Warna | Bidang rata dua nada: dasar dan bayangan hangat. **Tanpa dither di kulit** | Tekstur atau bintik di wajah |
-| Garis tepi | Ungu cokelat gelap, tipis, lebih tipis lagi di bagian dalam | Hitam tebal |
+| Garis tepi | 1 pixel gelap di luar, garis dalam sedikit dan berwarna | Garis halus, hitam tebal |
 
-Tokoh berdiri di dunia yang tetap pixel dan ber-dither. Tokoh yang bersih di atas latar yang bertekstur memang ciri film animasi tangan, dan membuat mereka mudah terbaca.
+Tokoh digambar dengan pixel yang sama dengan dunianya: ukuran pixel sama, palet sama, garis tepi 1 pixel.
 
 ## 2. Rangka bersama
 
