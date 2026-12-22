@@ -27,6 +27,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Ukuran petak dunia, jarak kabut, dan cahaya pantul sekarang bisa berbeda per mode. Sandbox tidak berubah: gambar dan angkanya identik dengan build sebelumnya pada 7 situasi uji.
 
 ### Cerita dan dokumen
+- Naskah skenario Fase 5 (`docs/naskah/fase-5.md`): empat misi, langit biru, dan kredit palsu.
 - Pembuatan karakter dipindahkan ke Codex setelah dua desain ditolak. Paket brief, acuan, palet, dan prompt di `docs/codex/`, pemeriksa pixel di `tools/cek-pixel.py`.
 - Perbandingan cara membuat cutscene, dari kode atau Google Flow (`docs/PRODUKSI-CUTSCENE.md`).
 - Arah desain tokoh diganti menjadi rasa Studio Ghibli, karena desain pertama ditolak pemilik game. Panduan bentuk baru di `docs/CHARACTERS.md`.

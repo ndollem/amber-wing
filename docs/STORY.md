@@ -156,7 +156,7 @@ Serangan terakhir. Terasa persis seperti tamatnya sebuah game.
 | Misi | Lokasi dan suasana | Pesawat | Target | Cerita |
 |---|---|---|---|---|
 | 5.1 Di Bawah Es | Antartika, retakan es raksasa yang terbuka ke langit | Camar kutub | Rebut kunci menuju Jantung | Dalam es ada damar berumur ribuan tahun, berisi hewan purba. Salah satunya *berkedip*. Direktorat menyegel lokasi |
-| 5.2 Dua Front | Tembok Besar **atau** Victoria Falls | Bebas pilih | Bela satu front | Pemain hanya bisa memilih satu. Yang lain jatuh |
+| 5.2 Dua Front | Tembok Besar **atau** Victoria Falls | Bebas pilih | Bela satu front | Pemain hanya bisa memilih satu: Togar di Tembok Besar, atau Kapten Laras di Victoria Falls. Yang lain jatuh |
 | 5.3 Pintu Langit | Stratosfer, lengkung bumi | Amber Wing (hibrida penuh) | Tembus perisai | Semua negara terbang dalam satu formasi |
 | 5.4 Jantung | Di dalam kapal utama | Amber Wing | Kalahkan Cermin, hancurkan Jantung | Cermin tidak membalas tembakan terakhir |
 

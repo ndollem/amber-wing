@@ -14,8 +14,9 @@ Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat 
 | C3 | Naskah dua bahasa dan lembar misi Prolog dan Fase 1 | orkestrator | utama | Disetujui |
 | C4 | Naskah skenario Fase 2 | orkestrator | utama | Disetujui |
 | C5 | Naskah skenario Fase 3 | orkestrator | utama | Disetujui |
-| C6 | Naskah skenario Fase 4 | orkestrator | utama | Menunggu review |
-| C7 | Naskah skenario Fase 5 | orkestrator | utama | Berikutnya |
+| C6 | Naskah skenario Fase 4 | orkestrator | utama | Disetujui |
+| C7 | Naskah skenario Fase 5 | orkestrator | utama | Menunggu review |
+| C8 | Naskah skenario Fase 6 dan epilog | orkestrator | utama | Berikutnya |
 | T1 | Prototipe terbang di ngarai | Opus | `claude/t1-ngarai` | Selesai |
 | T8 | Tantangan dan tingkat kesulitan ngarai | Opus | `claude/t8-ngarai-tantangan` | Selesai |
 | T2 | Tema warna, cahaya, dan medan per misi | Opus | | Siap dimulai |
@@ -49,6 +50,7 @@ Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat 
 | 2026-12-22 | Mulai Fase 3 tiap pilot bersuara dalam bahasanya sendiri, dengan subtitle Indonesia dan Inggris |
 | 2026-12-22 | Naskah Fase 2 dan 3 disetujui |
 | 2026-12-22 | Bentuk tokoh harus berasa Studio Ghibli. Kalau T3b masih kurang, desain diminta ke model Codex, dan sesi ini meninjau |
+| 2026-12-22 | Naskah Fase 4 disetujui |
 | 2026-12-22 | Konsep T3b ditolak. Gaya pixel game wajib, rasa Ghibli hanya untuk karakter dan juga dalam pixel. Gaya dan karakter dibuat lewat Codex, dinilai pemilik game |
 
 ## Tantangan ngarai di misi cerita
