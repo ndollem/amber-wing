@@ -7,7 +7,8 @@ export const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 /** faktor lerp yang tidak bergantung pada fps */
 export const damp = (rate: number, dt: number) => 1 - Math.exp(-rate * dt)
 
-export interface Input { x: number; y: number; burner: boolean; top: boolean }
+/** x,y = stick -1..1 (chase). ax,ay = letak pointer bidik di layar kamera atas, satuan setengah tinggi layar. */
+export interface Input { x: number; y: number; ax: number; ay: number; burner: boolean; top: boolean }
 
 const CRUISE = 130, BURNER = 205, ROLL_TIME = 0.9
 const CEILING = 620, MARGIN = 95
@@ -18,6 +19,7 @@ export class Flight {
   speed = CRUISE; burn = 0; turn = 0
   /** stick yang sudah dihaluskan; menentukan posisi reticle */
   sx = 0; sy = 0
+  ax = 0; ay = 0
   private rollT = 1; private rollDir = 1
 
   roll() { if (this.rollT >= 1) { this.rollT = 0; this.rollDir = Math.abs(this.sx) > 0.15 ? -Math.sign(this.sx) : -this.rollDir } }
@@ -26,16 +28,17 @@ export class Flight {
 
   step(dt: number, inp: Input) {
     this.sx = lerp(this.sx, inp.x, damp(9, dt)); this.sy = lerp(this.sy, inp.y, damp(9, dt))
+    this.ax = lerp(this.ax, inp.ax, damp(14, dt)); this.ay = lerp(this.ay, inp.ay, damp(14, dt))
     this.rollT = Math.min(1, this.rollT + dt / ROLL_TIME)
     this.burn = lerp(this.burn, inp.burner ? 1 : 0, damp(inp.burner ? 6 : 3, dt))
     this.speed = lerp(this.speed, inp.burner ? BURNER : CRUISE, damp(1.4, dt))
 
     let turn = this.sx, want = -this.sy * 0.5
     if (inp.top) {
-      // dari atas: jet berbelok menuju arah stick di layar (utara = atas)
-      const m = Math.hypot(this.sx, this.sy)
-      const diff = Math.atan2(-this.sx, -this.sy) - this.yaw
-      turn = m > 0.12 ? clamp(-Math.atan2(Math.sin(diff), Math.cos(diff)) * 1.8, -1, 1) * Math.min(1, m * 1.6) : 0
+      // dari atas: jet pelan-pelan mengikuti pointer. Dekat jet atau hampir lurus = tidak berbelok, supaya bidikan tenang
+      const m = Math.hypot(this.ax, this.ay), raw = Math.atan2(-this.ax, -this.ay) - this.yaw
+      const diff = Math.atan2(Math.sin(raw), Math.cos(raw)), past = Math.max(0, Math.abs(diff) - 0.08)
+      turn = -Math.sign(diff) * Math.min(0.75, past * 1.3) * clamp((m - 0.12) / 0.2, 0, 1)
       want = 0
     }
     this.turn = lerp(this.turn, turn, damp(4, dt))

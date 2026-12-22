@@ -195,18 +195,19 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms) {
   }))
   trail.frustumCulled = false; trail.renderOrder = 5
 
-  // Reticle: empat siku + titik, ukuran tetap dalam pixel
+  // Reticle: empat siku + titik, ukuran tetap dalam pixel. Varian oranye menandai titik jatuh misil darat
   const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0], 3))
-  const reticle = new THREE.Points(rg, new THREE.ShaderMaterial({
-    glslVersion: THREE.GLSL3, uniforms: u, depthTest: false, depthWrite: false, transparent: true,
-    vertexShader: COMMON + /* glsl */ `void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_PointSize = 13.0; }`,
-    fragmentShader: COMMON + /* glsl */ `out vec4 o; void main(){
-      vec2 p = abs(floor(gl_PointCoord * 13.0) - 6.0);
-      bool corner = max(p.x, p.y) > 5.5 && min(p.x, p.y) > 2.5, dot0 = p.x + p.y < 0.5;
+  const uSize = { value: 13 } // ganjil supaya simetris
+  const makeReticle = (color: string) => { const p = new THREE.Points(rg, new THREE.ShaderMaterial({
+    glslVersion: THREE.GLSL3, uniforms: { ...u, uSize }, depthTest: false, depthWrite: false, transparent: true,
+    vertexShader: COMMON + /* glsl */ `uniform float uSize; void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_PointSize = uSize; }`,
+    fragmentShader: COMMON + /* glsl */ `uniform float uSize; out vec4 o; void main(){
+      float h = (uSize - 1.0) * 0.5; vec2 p = abs(floor(gl_PointCoord * uSize) - h);
+      bool corner = max(p.x, p.y) > h - 0.5 && min(p.x, p.y) > h * 0.45, dot0 = p.x + p.y < 0.5;
       if (!corner && !dot0) discard;
-      o = vec4(${c('#fff6e6')}, 1.0); }`,
-  }))
-  reticle.frustumCulled = false; reticle.renderOrder = 10
+      o = vec4(${c(color)}, 1.0); }`,
+  })); p.frustumCulled = false; p.renderOrder = 10; return p }
+  const reticle = makeReticle('#fff6e6')
   for (const m of group.children) m.frustumCulled = false
   scene.add(group, trail, reticle)
 
@@ -223,7 +224,7 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms) {
   }
   const tipAt = (s: number) => group.localToWorld(tmp.set(TIP[0] * (s ? 1 : -1), TIP[1], TIP[2]))
   return {
-    group, reticle, u, buildMissile,
+    group, reticle, u, uSize, buildMissile, buildMark: () => makeReticle('#ff7a2e'),
     /** panggil setelah transform group diset untuk frame ini */
     trailStep(dt: number) {
       group.updateMatrixWorld(true)

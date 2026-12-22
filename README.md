@@ -1,6 +1,6 @@
-# Jet game (Three.js, low-res pixel look)
+# Amber Wing
 
-Game jet arcade 3D bergaya pixel art musim gugur. Sandbox, dibuat untuk Android (landscape).
+Game jet arcade 3D (Three.js, render resolusi rendah) bergaya pixel art musim gugur. Sandbox, dibuat untuk Android (landscape).
 
     npm install
     npm run dev      # buka alamat yang tampil di browser HP
@@ -12,6 +12,9 @@ Game jet arcade 3D bergaya pixel art musim gugur. Sandbox, dibuat untuk Android 
 | Roll / afterburner | tap / tahan tombol Roll | klik / tahan klik |
 | Misil | tombol Misil | klik kanan atau F |
 | Kamera | tombol Kamera | spasi |
+
+Misil: di kamera belakang melesat lurus searah pointer (udara); di kamera atas jatuh tepat di titik pointer (darat).
+Di kamera atas pointer bekerja seperti trackpad: geser untuk memindahkan, lepas dan pointer tetap di tempat.
 
 `src/`: `world` (peta), `terrain` `sea` `sky` (tampilan), `glsl` (palet, dither, haze), `flight` (model terbang),
 `jet` `missiles` `fx` `input`, `main` (perakitan). `tools/sheet.sh <dir>` membuat screenshot pembanding.

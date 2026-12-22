@@ -3,9 +3,12 @@
 import { clamp, type Input } from './flight'
 
 const HOLD_MS = 180
-export function makeInput(canvas: HTMLElement, fire: HTMLElement, view: HTMLElement, missile: HTMLElement, onRoll: () => void, onMissile: () => void) {
-  const inp: Input & { used: boolean } = { x: 0, y: 0, burner: false, top: false, used: false }
-  let id = -1, ox = 0, oy = 0, timer = 0
+/** gerak pointer kamera atas dibanding gerak jari; < 1 = lebih halus */
+const AIM_GAIN = 0.75
+export function makeInput(canvas: HTMLElement, fire: HTMLElement, view: HTMLElement, missile: HTMLElement, onRoll: () => void, onMissile: () => void, heading: () => number) {
+  const inp: Input & { used: boolean } = { x: 0, y: 0, ax: 0, ay: 0, burner: false, top: false, used: false }
+  let id = -1, ox = 0, oy = 0, px = 0, py = 0, timer = 0
+  const aimTo = (x: number, y: number) => { const w = (innerWidth / innerHeight) * 0.85; inp.ax = clamp(x, -w, w); inp.ay = clamp(y, -0.8, 0.8) }
 
   const press = () => { inp.used = true; clearTimeout(timer); timer = window.setTimeout(() => { timer = 0; inp.burner = true }, HOLD_MS) }
   const lift = (tap: boolean) => { if (timer) { clearTimeout(timer); timer = 0; if (tap) onRoll() } inp.burner = false }
@@ -13,15 +16,23 @@ export function makeInput(canvas: HTMLElement, fire: HTMLElement, view: HTMLElem
   const mouse = (e: PointerEvent) => {
     const r = Math.min(innerWidth, innerHeight) * 0.42
     inp.x = clamp((e.clientX - innerWidth / 2) / r, -1, 1); inp.y = clamp((e.clientY - innerHeight / 2) / r, -1, 1); inp.used = true
+    if (inp.top) aimTo((e.clientX * 2 - innerWidth) / innerHeight, (e.clientY * 2) / innerHeight - 1) // tepat di bawah kursor
   }
   canvas.addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse') { if (e.button === 2) { inp.used = true; onMissile() }
       if (e.button === 0) { canvas.setPointerCapture(e.pointerId); press() } return }
-    if (id < 0) { id = e.pointerId; ox = e.clientX; oy = e.clientY; canvas.setPointerCapture(id); inp.used = true }
+    if (id < 0) { id = e.pointerId; ox = px = e.clientX; oy = py = e.clientY; canvas.setPointerCapture(id); inp.used = true }
   })
   canvas.addEventListener('pointermove', e => {
     if (e.pointerType === 'mouse') return mouse(e)
     if (e.pointerId !== id) return
+    if (inp.top) {
+      // seperti trackpad: pointer bergeser sejauh jari, dan diam di tempat saat jari dilepas
+      const k = (2 * AIM_GAIN) / innerHeight
+      aimTo(inp.ax + (e.clientX - px) * k, inp.ay + (e.clientY - py) * k)
+      px = ox = e.clientX; py = oy = e.clientY
+      return
+    }
     const R = 70
     // titik asal ikut terseret kalau jari melewati batas, jadi balik arah selalu responsif
     ox = clamp(ox, e.clientX - R, e.clientX + R); oy = clamp(oy, e.clientY - R, e.clientY + R)
@@ -36,7 +47,11 @@ export function makeInput(canvas: HTMLElement, fire: HTMLElement, view: HTMLElem
   fire.addEventListener('pointerdown', e => { fire.setPointerCapture(e.pointerId); press() })
   fire.addEventListener('pointerup', () => lift(true)); fire.addEventListener('pointercancel', () => lift(false))
   missile.addEventListener('pointerdown', () => { inp.used = true; onMissile() })
-  const toggle = () => { inp.top = !inp.top }
+  const toggle = () => {
+    inp.top = !inp.top; inp.used = true
+    // mulai dengan pointer sedikit di depan hidung jet
+    if (inp.top) { inp.x = inp.y = 0; const h = heading(); aimTo(-Math.sin(h) * 0.5, -Math.cos(h) * 0.5) }
+  }
   view.addEventListener('pointerdown', toggle)
   addEventListener('keydown', e => { if (e.repeat) return; if (e.code === 'Space') { e.preventDefault(); toggle() } if (e.code === 'KeyF') { inp.used = true; onMissile() } if (e.code === 'ShiftLeft') press() })
   addEventListener('keyup', e => { if (e.code === 'ShiftLeft') lift(true) })

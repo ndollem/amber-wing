@@ -1,4 +1,4 @@
-// Uji kontrol sentuh di viewport HP: node tools/live.cjs <outDir>
+// Uji kontrol sentuh di viewport HP: node tools/live.cjs <outDir> chase|top
 const { chromium, devices } = require('playwright')
 ;(async () => {
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files'] })
@@ -12,6 +12,7 @@ const { chromium, devices } = require('playwright')
   const box = await p.locator('#fire').boundingBox(), F = { x: box.x + 40, y: box.y + 40, id: 2 }
   const S0 = { x: 200, y: 200, id: 1 }, S1 = { x: 250, y: 190, id: 1 }
   await state('awal')
+  if (process.argv[3] === 'chase') {
   await touch('touchStart', [S0]); await touch('touchMove', [S1]); await state('geser kanan')
   await touch('touchStart', [S1, F]); await p.waitForTimeout(2500); await state('geser + tahan burner (2 jari)')
   await p.screenshot({ path: out + '/live1.png' })
@@ -21,6 +22,12 @@ const { chromium, devices } = require('playwright')
   await p.screenshot({ path: out + '/live2.png' })
   for (let i = 0; i < 6; i++) { await p.tap('#missile'); await p.waitForTimeout(120) }
   await state('6x tap misil'); await p.waitForTimeout(5000); await state('6 detik kemudian')
+  } else {
   await p.tap('#view'); await p.waitForTimeout(1500); await state('kamera atas')
+  const D = { x: 300, y: 180, id: 3 }
+  await touch('touchStart', [D]); await touch('touchMove', [{ ...D, x: 372 }]); await state('geser pointer 72px ke kanan')
+  await touch('touchEnd', []); await state('dilepas: ax/ay harus tetap')
+  await p.tap('#missile'); await p.waitForTimeout(400); await p.screenshot({ path: out + '/live3.png' })
+  }
   await b.close()
 })()
