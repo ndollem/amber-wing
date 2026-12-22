@@ -3,7 +3,7 @@
 Diperbarui oleh sesi orkestrator. Terakhir: 2026-12-22.
 
 ## Posisi sekarang
-Pra-produksi. Plot disetujui. Prototipe ngarai (T1) disetujui, lanjutannya (T8) berjalan. Belum ada kode mode cerita.
+Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat kesulitannya (T8) sudah digabung dan menunggu dicoba di HP. Belum ada kode mode cerita.
 
 ## Tugas
 
@@ -11,16 +11,16 @@ Pra-produksi. Plot disetujui. Prototipe ngarai (T1) disetujui, lanjutannya (T8) 
 |---|---|---|---|---|
 | C1 | Plot utama | orkestrator | utama | Disetujui |
 | C2 | Desain tokoh dan bahasa kamera | orkestrator | utama | Disetujui |
-| C3 | Naskah dua bahasa dan lembar misi Prolog dan Fase 1 | orkestrator | utama | Menunggu review |
+| C3 | Naskah dua bahasa dan lembar misi Prolog dan Fase 1 | orkestrator | utama | Disetujui. Dialog ditulis ulang supaya natural, menunggu dibaca |
 | C4 | Naskah dan storyboard Fase 2 | orkestrator | utama | Berikutnya |
 | T1 | Prototipe terbang di ngarai | Opus | `claude/t1-ngarai` | Selesai |
-| T8 | Tantangan dan tingkat kesulitan ngarai | Opus | `claude/t8-ngarai-tantangan` | Berjalan |
+| T8 | Tantangan dan tingkat kesulitan ngarai | Opus | `claude/t8-ngarai-tantangan` | Teknis selesai, digabung. Belum dicoba di HP |
 | T2 | Tema warna, cahaya, dan medan per misi | Opus | | Siap dimulai |
 | T3 | Rangka tokoh dan lembar tokoh: Raka, Bayu | Opus | | Siap dimulai |
 | T4 | Pemutar cutscene dari data | Opus | | Menunggu T3 |
-| T5 | Sistem misi, dialog radio dua bahasa, simpan progres | Opus | | Menunggu C3 |
+| T5 | Sistem misi, dialog radio dua bahasa, simpan progres | Opus | | Siap dimulai |
 | T6 | Menu, briefing, layar hasil | Sonnet | | Menunggu T5 |
-| T7 | Daftar aset dan audio Fase 1 | Sonnet | | Menunggu C3 |
+| T7 | Daftar aset dan audio Fase 1 | Sonnet | | Siap dimulai |
 
 ## Keputusan
 
@@ -36,6 +36,7 @@ Pra-produksi. Plot disetujui. Prototipe ngarai (T1) disetujui, lanjutannya (T8) 
 | 2026-12-22 | Miring punya tombol sendiri. Tap Roll selalu berarti menghindar, di semua mode |
 | 2026-12-22 | Tingkat kesulitan berlaku untuk seluruh game dan dipilih di menu: Kadet, Pilot, Ace |
 | 2026-12-22 | Misi 5.1 memakai retakan es terbuka, bukan gua |
+| 2026-12-22 | Naskah Fase 1 disetujui. Dialog harus natural dan humanis, tidak terpotong-potong. Gaya bicara tiap tokoh di `CHARACTERS.md` |
 
 ## Tantangan ngarai di misi cerita
 | Misi | Tantangan |
@@ -47,9 +48,12 @@ Pra-produksi. Plot disetujui. Prototipe ngarai (T1) disetujui, lanjutannya (T8) 
 | 4.5 | Dikejar pesawat manusia |
 | 5.1 | Dinding es runtuh, batas waktu |
 
-## Batasan rancangan dari T1
+## Batasan rancangan dari T1 dan T8
 - Celah untuk misi awal (3.1): lebar 80 m ke atas. Di bawah 60 m hanya untuk klimaks.
 - Satu celah miring wajib per misi (bisa lebih di tingkat Ace), dan ruas ngarai sekitar 100 detik.
+- Jarak antar bahaya minimal 350 m, dan batu atau longsor butuh jalan lurus sekitar 400 m (T8).
+- Celah wajib miring selebar 17 / 15 / 13,5 m untuk Kadet / Pilot / Ace.
+- 3.6: pengejar harus menahan tembakan saat batu runtuh. Belum dibuat.
 - 2.3: batas ketinggian terbang dipakai sebagai batas radar musuh.
 
 ## Pertanyaan terbuka

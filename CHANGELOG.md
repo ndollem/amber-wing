@@ -21,6 +21,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Ukuran petak dunia, jarak kabut, dan cahaya pantul sekarang bisa berbeda per mode. Sandbox tidak berubah: gambar dan angkanya identik dengan build sebelumnya pada 7 situasi uji.
 
 ### Cerita dan dokumen
+- Dialog Prolog dan Fase 1 ditulis ulang supaya terdengar seperti orang mengobrol. Batas subtitle dilonggarkan, ucapan panjang dipecah ke beberapa subtitle, dan tiap tokoh punya panduan cara bicara.
 - Bayu bersuara seperti tokoh lain, laki-laki. Aturan lama yang menyembunyikan suara dan gendernya dihapus karena tidak dibutuhkan cerita.
 - Misi 5.1 memakai retakan es terbuka, bukan gua, karena medan game tidak bisa beratap.
 - Naskah dua bahasa dan lembar misi Prolog dan Fase 1 (`docs/naskah/fase-1.md`).

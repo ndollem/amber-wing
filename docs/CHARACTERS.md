@@ -44,6 +44,17 @@ Tantangan di Fase 1: di akademi orang tidak memakai helm terus. Solusinya, Bayu 
 ### Tokoh pendukung Fase 1
 Memakai rangka figuran dengan satu tanda saja. **Gilang**: kurus, topi terbalik. **Togar**: paling besar, leher pendek. **Mayor Wulan**: rambut disanggul rapat, papan catatan. **Dokter**: jas putih, wajah terpotong bingkai.
 
+### Cara bicara
+Dialog harus terdengar seperti orang sungguhan mengobrol, bukan slogan. Baca keras-keras: kalau tidak akan diucapkan begitu, tulis ulang. Orang ragu, menyela, bercanda saat takut, dan jarang mengatakan perasaannya langsung. Kalimat sangat pendek hanya untuk keadaan genting.
+
+- **Sesama kadet**: santai, pakai "aku", "kamu", "nggak", "kok", "sih". **Ke atasan**: "saya", "Mayor", tetap luwes.
+- **Bayu**: tenang, humornya kering, jarang mengeluh. Jujur kalau ditanya langsung.
+- **Raka**: percaya diri dan menyindir. Kalau tulus, kalimatnya jadi tersendat.
+- **Sekar**: cerewet, bercanda saat panik, suka memberi informasi seolah cuma iseng.
+- **Gilang**: ramai, selalu ingin orang tertawa. **Togar**: pelan, paling sering ragu.
+- **Mayor Wulan**: baku tetapi hidup, sindirannya halus, pedulinya disembunyikan.
+- **Marsekal**: tenang dan dingin, tidak pernah menaikkan suara.
+
 ### Perubahan per fase
 | Fase | Yang berubah |
 |---|---|

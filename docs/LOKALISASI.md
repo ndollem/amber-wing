@@ -5,7 +5,7 @@ Spoiler penuh. Suara: **bahasa Indonesia**. Subtitle dan semua teks antarmuka: *
 ## Aturan
 1. Bahasa mengikuti setelan HP saat pertama dibuka (Indonesia untuk `id`, selain itu Inggris), dan bisa diganti kapan saja. Subtitle menyala secara bawaan di kedua bahasa.
 2. Setiap baris punya **kode tetap** (misalnya `1.2-07`), dipakai bersama oleh teks Indonesia, Inggris, dan berkas suara. Tidak ada teks yang ditulis langsung di kode.
-3. Satu subtitle maksimal **84 huruf** (dua baris) per bahasa, supaya terbaca di layar HP sambil terbang.
+3. Satu subtitle maksimal **100 huruf** (dua baris). Ucapan boleh lebih panjang: pecah menjadi beberapa subtitle berurutan dengan tanda `//`. **Jangan memendekkan kalimat sampai kaku hanya demi subtitle.**
 4. Terjemahan mengejar **rasa**, bukan kata per kata. Pemain asing harus merasakan ejekan, sungkan, dan hormat yang sama.
 5. Tulisan di dunia game tetap Indonesia. Kalau penting bagi cerita, ada subtitle.
 6. Tidak ada catatan kaki budaya. Kalau butuh penjelasan, tokoh lain bertanya atau mengejek dengan wajar.
