@@ -1,6 +1,6 @@
 # Cara membuat cutscene: pilihan
 
-**Belum diputuskan.** Tidak ada yang dibangun sebelum pemilik game memilih.
+**Arah sementara: pilihan A, dengan Flow untuk satu atau dua video khusus.** Menunggu dipastikan. Pemutar cutscene tidak dibangun sebelum desain karakter disetujui.
 
 ## Seberapa banyak
 Menurut `CUTSCENES.md`: 30 misi dengan pembuka dan penutup 10-20 detik, ditambah sekitar 11 adegan besar 45-90 detik. Totalnya kira-kira **18 sampai 36 menit**, dan sebagian akan berubah setelah dimainkan.

@@ -166,6 +166,8 @@ Di tengah kredit, sebuah cincin muncul tanpa ada misil. Kamera mencari asalnya. 
 
 ### Fase 6: SIAP?
 
+Naskah lengkap: `naskah/fase-6.md`. Kalau berbeda, naskah yang berlaku.
+
 Sembilan belas hari menuju semburan.
 
 Kokpit Cermin dibuka. Di dalamnya Raka, sekarat. *"Aku panggil kamu berbulan-bulan... Kenapa tidak pernah kamu jawab?"* Panggilannya memang sampai, tetapi disadap dan disembunyikan Direktorat. Marsekal Adiwangsa sudah mengenali gaya terbang anaknya sejak Uyuni, dan membiarkan Bayu menembaknya.

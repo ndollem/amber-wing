@@ -34,7 +34,7 @@ Orang Indonesia bisa menebaknya dari ejaan lama. Pemain asing tidak punya peluan
 Penjelasan dan fotonya sengaja terpisah satu misi, dan tidak ada tokoh yang menghubungkannya.
 
 ## Lagu
-Lagu keroncong di prolog adalah **ciptaan sendiri** (lirik di naskah), supaya bebas hak cipta dan liriknya bisa menyimpan petunjuk: "bayu" berarti angin. Lagu yang sama kembali di akhir game.
+Lagu keroncong di prolog adalah **ciptaan sendiri** (lirik di naskah), supaya bebas hak cipta dan liriknya bisa menyimpan petunjuk: "bayu" berarti angin. Lagu yang sama kembali di akhir game. Setiap kali terdengar, ia **putus sebelum kata terakhir** ("pulang" / "home"). Hanya di akhir "Siap" lagunya selesai.
 
 ## Skuadron internasional (mulai Fase 3)
 - Tiap pilot bersuara dalam **bahasanya sendiri**, dengan subtitle Indonesia dan Inggris. Zainab: Hausa. Cole: Inggris. Hana: Jepang. Mateo: Spanyol Peru. Solheim: Norwegia. Bayu dan Sekar: Indonesia.
