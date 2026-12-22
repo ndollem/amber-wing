@@ -90,9 +90,13 @@ function missileGeometry() {
 
 const TRAIL = 110, TRAIL_DT = 1 / 40
 
-export function makeJet(scene: THREE.Scene, uniforms: Uniforms) {
+/** ukuran layar internal, dipakai bersama semua outline */
+export const RES = new THREE.Vector2(640, 360)
+let sharedGeo: THREE.BufferGeometry | undefined
+
+export function makeJet(scene: THREE.Scene, uniforms: Uniforms, enemy = false) {
   const group = new THREE.Group(); group.scale.setScalar(SCALE); group.rotation.order = 'YXZ'
-  const geo = jetGeometry(), u = { ...uniforms, uRes: { value: new THREE.Vector2(640, 360) }, uBurn: { value: 0 }, uGround: { value: new THREE.Vector3() } }
+  const geo = (sharedGeo ??= jetGeometry()), u = { ...uniforms, uRes: { value: RES }, uEnemy: { value: enemy ? 1 : 0 }, uBurn: { value: 0 }, uGround: { value: new THREE.Vector3() } }
 
   const body = new THREE.Mesh(geo, new THREE.ShaderMaterial({
     glslVersion: THREE.GLSL3, uniforms: u,
@@ -100,7 +104,7 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms) {
     in float aMat; out vec3 op, n; flat out float m;
     void main(){ op = position; m = aMat; n = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: COMMON + FRAG + /* glsl */ `
-    in vec3 op, n; flat in float m; out vec4 o;
+    uniform float uEnemy; in vec3 op, n; flat in float m; out vec4 o;
     void main(){
       vec3 N = normalize(n);
       float lit = dot(N, L) * 0.6 + 0.4 + 0.18 * N.y;
@@ -112,7 +116,11 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms) {
         col = pale ? ramp(${c('#4d4b66')}, ${c('#8e8aa3')}, ${c('#d6cfd8')}, ${c('#f4eeee')}, t)
                    : ramp(${c('#37364f')}, ${c('#55536d')}, ${c('#6f6d88')}, ${c('#8f8ca4')}, t);
         if (N.y < -0.25) col = ramp(${c('#37364f')}, ${c('#55536d')}, ${c('#6f6d88')}, ${c('#a5a1b5')}, t + 0.7);
-      } else if (m < 1.5) col = ramp(${c('#5c1f3c')}, ${c('#8f2540')}, ${c('#e0341f')}, ${c('#ff5a30')}, t + 0.2);
+        if (uEnemy > 0.5) // camo toska supaya kontras dengan hutan dan langit
+          col = pale ? ramp(${c('#2c4a63')}, ${c('#4f8a98')}, ${c('#9fd0cb')}, ${c('#dcf3e6')}, t)
+                     : ramp(${c('#1f2c4c')}, ${c('#27506e')}, ${c('#327d8f')}, ${c('#55a6ab')}, t);
+      } else if (m < 1.5 && uEnemy > 0.5) col = ramp(${c('#6b3c44')}, ${c('#b9602f')}, ${c('#f0a02c')}, ${c('#ffd766')}, t + 0.2);
+      else if (m < 1.5) col = ramp(${c('#5c1f3c')}, ${c('#8f2540')}, ${c('#e0341f')}, ${c('#ff5a30')}, t + 0.2);
       else if (m < 2.5) col = ramp(${c('#7a4a3a')}, ${c('#c98a35')}, ${c('#f3c54f')}, ${c('#fff0b0')}, t + 0.3);
       else if (m < 3.5) {
         col = ramp(${c('#23223a')}, ${c('#34334d')}, ${c('#55536d')}, ${c('#7a7790')}, t);
@@ -132,7 +140,7 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms) {
     void main(){
       gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
       vec2 d = (projectionMatrix * vec4(mat3(modelViewMatrix) * aSoft, 0.0)).xy * uRes;
-      gl_Position.xy += d / max(length(d), 1e-4) * 2.3 / uRes * gl_Position.w; // sekitar 1 pixel
+      gl_Position.xy += d / max(length(d), 1e-4) * 2.3 * clamp(330.0 / gl_Position.w, 0.0, 1.0) / uRes * gl_Position.w; // sekitar 1 pixel, menipis di kejauhan
     }`,
     fragmentShader: COMMON + /* glsl */ `out vec4 o; void main(){ o = vec4(${c('#15132a')}, 1.0); }`,
   }))
@@ -209,7 +217,7 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms) {
   })); p.frustumCulled = false; p.renderOrder = 10; return p }
   const reticle = makeReticle('#fff6e6')
   for (const m of group.children) m.frustumCulled = false
-  scene.add(group, trail, reticle)
+  scene.add(group, trail); if (!enemy) scene.add(reticle)
 
   const tmp = new THREE.Vector3()
   let acc = 0, started = false
@@ -224,7 +232,9 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms) {
   }
   const tipAt = (s: number) => group.localToWorld(tmp.set(TIP[0] * (s ? 1 : -1), TIP[1], TIP[2]))
   return {
-    group, reticle, u, uSize, buildMissile, buildMark: () => makeReticle('#ff7a2e'),
+    group, trail, reticle, u, uSize, buildMissile, buildMark: () => makeReticle('#ff7a2e'),
+    /** mulai jejak baru (setelah pindah tempat) */
+    trailReset() { started = false },
     /** panggil setelah transform group diset untuk frame ini */
     trailStep(dt: number) {
       group.updateMatrixWorld(true)

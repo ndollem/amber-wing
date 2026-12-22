@@ -13,6 +13,13 @@ export interface Input { x: number; y: number; ax: number; ay: number; burner: b
 const CRUISE = 130, BURNER = 205, ROLL_TIME = 0.9
 const CEILING = 620, MARGIN = 95
 
+/** kemiringan minimum untuk melewati medan di depan dengan jarak aman */
+export function terrainSlope(p: THREE.Vector3, fx: number, fz: number) {
+  let need = -1
+  for (let d = 60; d <= 1100; d += 65) need = Math.max(need, (heightAt(p.x + fx * d, p.z + fz * d) + MARGIN - p.y) / d, (MARGIN - p.y) / d)
+  return need
+}
+
 export class Flight {
   pos = new THREE.Vector3(2600, 280, 9000)
   yaw = 0.4; pitch = 0; bank = 0
@@ -45,12 +52,10 @@ export class Flight {
     this.yaw -= this.turn * 0.72 * dt
     this.bank = lerp(this.bank, -this.turn * 1.12, damp(6, dt))
 
-    // batas atas landai; hindari tanah = kemiringan minimum untuk melewati medan di depan
+    // batas atas landai, lalu hindari tanah
     want = Math.min(want, (CEILING - this.pos.y) / 320)
     const fx = -Math.sin(this.yaw), fz = -Math.cos(this.yaw)
-    let need = -1
-    for (let d = 60; d <= 1100; d += 65) need = Math.max(need, (heightAt(this.pos.x + fx * d, this.pos.z + fz * d) + MARGIN - this.pos.y) / d, (MARGIN - this.pos.y) / d)
-    want = clamp(Math.max(want, Math.atan(need) * 1.15), -0.5, 0.95)
+    want = clamp(Math.max(want, Math.atan(terrainSlope(this.pos, fx, fz)) * 1.15), -0.5, 0.95)
     this.pitch = lerp(this.pitch, want, damp(want > this.pitch ? 3.2 : 2.2, dt))
 
     const c = Math.cos(this.pitch) * this.speed * dt

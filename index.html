@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <title>Amber Wing</title>
-<meta name="claude:search" content="A low-resolution pixel-art 3D flight over an autumn archipelago at sunset. Drag to steer a fighter jet over islands, forests, sea and clouds, tap to barrel roll, hold for afterburner, fire air missiles along the nose, bomb ground targets from the top-down view, and switch between a chase view and a top-down view. A work-in-progress arcade jet flying game.">
+<meta name="claude:search" content="A low-resolution pixel-art 3D flight over an autumn archipelago at sunset. Drag to steer a fighter jet over islands, forests, sea and clouds, tap to barrel roll, hold for afterburner, lock on to enemy jets and shoot them down with air missiles, bomb ground targets from the top-down view, and switch between a chase view and a top-down view. A work-in-progress arcade jet flying game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#1c1e39;color:#f6e7d8;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;overscroll-behavior:none}
 canvas{position:fixed;left:0;top:0;image-rendering:pixelated;touch-action:none}
 #load{position:fixed;inset:0;display:grid;place-items:center;background:#1c1e39;font-size:16px;text-align:center;padding:16px}
-#fps{position:fixed;left:10px;bottom:8px;pointer-events:none;text-shadow:1px 1px #1c1e39}
+#downs{top:10px;font-size:15px}
+#fps{bottom:8px}
+#fps,#downs{position:fixed;left:12px;pointer-events:none;text-shadow:1px 1px #1c1e39}
 button{position:fixed;border:2px solid #f6e7d8;background:#1c1e3990;color:inherit;font:inherit;padding:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 button:active{background:#e0341fb0}
 button:focus-visible{outline:3px solid #f6c767}
@@ -25,6 +27,7 @@ button:focus-visible{outline:3px solid #f6c767}
 <body>
 <div id="load">Menyusun kepulauan…</div>
 <div id="fps"></div>
+<div id="downs">Musuh jatuh 0</div>
 <button id="fire" type="button">Roll<small>tahan: burner</small></button>
 <button id="missile" type="button">Misil<div id="ammo"></div></button>
 <button id="view" type="button">Kamera</button>

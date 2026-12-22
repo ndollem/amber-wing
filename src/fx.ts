@@ -123,6 +123,19 @@ export function makeFx(scene: THREE.Scene, uniforms: Uniforms) {
       for (let i = 0; i < 13; i++) { const a = (i / 13) * 6.28 + rnd(-0.3, 0.3), v = rnd(6, 46); puff(P.Smoke, x, y + 12, z, Math.cos(a) * v, rnd(8, 72), Math.sin(a) * v, rnd(4.6, 7), 10, rnd(24, 38), rnd(0.35, 0.65)) }
       for (let i = 0; i < 30; i++) { const a = rnd(0, 6.28), v = rnd(25, 100); puff(P.Spark, x, y + 6, z, Math.cos(a) * v, rnd(30, 110), Math.sin(a) * v, rnd(0.7, 1.7), rnd(0.8, 1.9), 0.6) }
     },
+    /** musuh kena di udara */
+    kill(p: THREE.Vector3) {
+      flash = 0.6; uniforms.uFlash.value.set(p.x, p.y, p.z, 0.6)
+      puff(P.Flash, p.x, p.y, p.z, 0, 0, 0, 0.13, 24, 44); ring(R.Air, p.x, p.y, p.z, 110, 0.8); ring(R.Air, p.x, p.y, p.z, 62, 0.8, 0.1)
+      for (let i = 0; i < 15; i++) puff(P.Fire, p.x, p.y, p.z, rnd(-60, 60), rnd(-50, 60), rnd(-60, 60), rnd(0.7, 1.2), 8, rnd(13, 23), rnd(0.02, 0.1))
+      for (let i = 0; i < 10; i++) puff(P.Smoke, p.x, p.y, p.z, rnd(-36, 36), rnd(-24, 36), rnd(-36, 36), rnd(3, 5), 8, rnd(15, 25), rnd(0.3, 0.55))
+      for (let i = 0; i < 30; i++) puff(P.Spark, p.x, p.y, p.z, rnd(-95, 95), rnd(-50, 105), rnd(-95, 95), rnd(0.8, 1.7), rnd(0.8, 1.9), 0.6)
+    },
+    /** jejak pesawat yang jatuh terbakar */
+    burning(p: THREE.Vector3) {
+      puff(P.Fire, p.x, p.y, p.z, rnd(-5, 5), rnd(0, 9), rnd(-5, 5), rnd(0.35, 0.6), 4, rnd(5, 8))
+      puff(P.Smoke, p.x, p.y, p.z, rnd(-4, 4), rnd(0, 6), rnd(-4, 4), rnd(2, 3.2), 3, rnd(7, 11), 0.12)
+    },
     /** misil udara yang tidak mengenai apa pun */
     air(x: number, y: number, z: number) {
       puff(P.Flash, x, y, z, 0, 0, 0, 0.12, 14, 26); ring(R.Air, x, y, z, 62, 0.6)
