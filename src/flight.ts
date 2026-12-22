@@ -11,6 +11,8 @@ export const damp = (rate: number, dt: number) => 1 - Math.exp(-rate * dt)
 export interface Input { x: number; y: number; ax: number; ay: number; burner: boolean; top: boolean }
 
 const CRUISE = 130, BURNER = 205, ROLL_TIME = 0.9
+/** jeda antar roll sejak roll dimulai, supaya tidak bisa di-spam untuk menebak waktu */
+export const ROLL_WAIT = 2
 const CEILING = 620, MARGIN = 95
 
 /** kemiringan minimum untuk melewati medan di depan dengan jarak aman */
@@ -21,22 +23,40 @@ export function terrainSlope(p: THREE.Vector3, fx: number, fz: number) {
 }
 
 export class Flight {
-  pos = new THREE.Vector3(2600, 280, 9000)
+  pos = new THREE.Vector3(2600, 280, 9000); vel = new THREE.Vector3()
   yaw = 0.4; pitch = 0; bank = 0
   speed = CRUISE; burn = 0; turn = 0
   /** stick yang sudah dihaluskan; menentukan posisi reticle */
   sx = 0; sy = 0
   ax = 0; ay = 0
   private rollT = 1; private rollDir = 1
+  /** sisa jeda sebelum bisa roll lagi */
+  rollWait = 0
 
-  roll() { if (this.rollT >= 1) { this.rollT = 0; this.rollDir = Math.abs(this.sx) > 0.15 ? -Math.sign(this.sx) : -this.rollDir } }
+  /** true kalau roll benar-benar dimulai */
+  roll() {
+    if (this.rollWait > 0) return false
+    this.rollT = 0; this.rollWait = ROLL_WAIT; this.rollDir = Math.abs(this.sx) > 0.15 ? -Math.sign(this.sx) : -this.rollDir
+    return true
+  }
+  /** jatuh tak terkendali */
+  fall(dt: number) {
+    this.burn = lerp(this.burn, 0, damp(4, dt)); this.bank += 4.5 * dt; this.pitch = lerp(this.pitch, -0.95, damp(0.9, dt))
+    const c = Math.cos(this.pitch) * this.speed * dt
+    this.pos.x -= Math.sin(this.yaw) * c; this.pos.z -= Math.cos(this.yaw) * c
+    this.pos.y = Math.max(this.pos.y + Math.sin(this.pitch) * this.speed * 1.2 * dt, Math.max(0, heightAt(this.pos.x, this.pos.z)) + 3)
+  }
+  recover() {
+    this.pitch = this.bank = this.turn = this.rollWait = 0; this.rollT = 1; this.speed = CRUISE
+    this.pos.y = Math.max(280, heightAt(this.pos.x, this.pos.z) + 170)
+  }
   /** sudut barrel roll, terpisah dari bank supaya kamera tidak ikut berputar */
   get spin() { const t = this.rollT; return this.rollDir * Math.PI * 2 * t * t * (3 - 2 * t) }
 
   step(dt: number, inp: Input) {
     this.sx = lerp(this.sx, inp.x, damp(9, dt)); this.sy = lerp(this.sy, inp.y, damp(9, dt))
     this.ax = lerp(this.ax, inp.ax, damp(14, dt)); this.ay = lerp(this.ay, inp.ay, damp(14, dt))
-    this.rollT = Math.min(1, this.rollT + dt / ROLL_TIME)
+    this.rollWait = Math.max(0, this.rollWait - dt); this.rollT = Math.min(1, this.rollT + dt / ROLL_TIME)
     this.burn = lerp(this.burn, inp.burner ? 1 : 0, damp(inp.burner ? 6 : 3, dt))
     this.speed = lerp(this.speed, inp.burner ? BURNER : CRUISE, damp(1.4, dt))
 
@@ -60,6 +80,7 @@ export class Flight {
 
     const c = Math.cos(this.pitch) * this.speed * dt
     this.pos.x += fx * c; this.pos.z += fz * c; this.pos.y += Math.sin(this.pitch) * this.speed * dt
+    this.vel.set(fx * c, Math.sin(this.pitch) * this.speed * dt, fz * c).divideScalar(dt || 1)
     this.pos.y = Math.max(this.pos.y, Math.max(0, heightAt(this.pos.x, this.pos.z)) + 40)
   }
 }

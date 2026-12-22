@@ -1,5 +1,5 @@
 // Jet musuh: berkeliling di depan pemain, menghindar saat dikejar, jatuh berasap saat kena, lalu muncul yang baru.
-// Belum menembak balik.
+// Serangan mereka ada di threats.ts.
 import * as THREE from 'three'
 import { damp, lerp, terrainSlope } from './flight'
 import type { Fx } from './fx'
@@ -18,8 +18,20 @@ export class Enemy {
   state = State.Gone; timer = 0; age = 0; weave = 0; weaveT = 0; level = 300
   /** diisi misil yang sedang mengejar */
   threat = false
+  /** sedang membidik pemain */
+  aiming = false
   get alive() { return this.state === State.Fly }
   shootDown() { if (this.alive) { this.state = State.Fall; this.timer = 0 } }
+}
+
+/** NDC sebuah titik ke `out`; kalau di luar layar, ditempel ke tepi searah titik itu dan hasilnya false */
+export function onScreen(cam: THREE.PerspectiveCamera, p: THREE.Vector3, out: THREE.Vector3) {
+  out.copy(p).applyMatrix4(cam.matrixWorldInverse); const behind = out.z > -5
+  out.applyMatrix4(cam.projectionMatrix)
+  if (!behind && Math.abs(out.x) < 0.97 && Math.abs(out.y) < 0.95) return true
+  const s = behind ? -1 : 1, m = Math.max(Math.abs(out.x), Math.abs(out.y), 1e-3)
+  out.set((s * out.x / m) * 0.95, (s * out.y / m) * 0.9, 0)
+  return false
 }
 
 export function makeEnemies(scene: THREE.Scene, uniforms: Uniforms, fx: Fx, onCrash: (p: THREE.Vector3) => void) {
@@ -29,17 +41,22 @@ export function makeEnemies(scene: THREE.Scene, uniforms: Uniforms, fx: Fx, onCr
     return { e, jet }
   })
 
-  // Penanda: siku kecil = musuh, oranye berkedip = sedang mengunci, merah = terkunci, ketupat di tepi = di luar layar
+  // Penanda: siku kecil = musuh, oranye berkedip = sedang mengunci, merah = terkunci, segitiga merah = sedang membidik kita, ketupat di tepi = di luar layar
   const kinds = new THREE.BufferAttribute(new Float32Array(COUNT), 1), spots = new THREE.BufferAttribute(new Float32Array(COUNT * 3), 3)
   const g = new THREE.BufferGeometry(); g.setAttribute('position', spots); g.setAttribute('aKind', kinds)
   const marks = new THREE.Points(g, new THREE.ShaderMaterial({
     glslVersion: THREE.GLSL3, uniforms, depthTest: false, depthWrite: false, transparent: true,
     vertexShader: COMMON + /* glsl */ `in float aKind; flat out float k, size;
-    void main(){ k = aKind; size = k > 3.5 ? 9.0 : k > 2.5 ? 25.0 : k > 1.5 ? 21.0 : 15.0; gl_PointSize = size; gl_Position = k < 0.5 ? vec4(2.0, 2.0, 2.0, 1.0) : vec4(position.xy, 0.0, 1.0); }`,
+    void main(){ k = aKind; size = k > 4.5 ? 19.0 : k > 3.5 ? 9.0 : k > 2.5 ? 25.0 : k > 1.5 ? 21.0 : 15.0; gl_PointSize = size; gl_Position = k < 0.5 ? vec4(2.0, 2.0, 2.0, 1.0) : vec4(position.xy, 0.0, 1.0); }`,
     fragmentShader: COMMON + /* glsl */ `flat in float k, size; out vec4 o;
     void main(){
       float h = (size - 1.0) * 0.5; vec2 p = abs(floor(gl_PointCoord * size) - h);
       bool corner = max(p.x, p.y) > h - 0.5 && min(p.x, p.y) > h * 0.55, ketupat = abs(p.x + p.y - h) < 0.5;
+      if (k > 4.5) { // segitiga peringatan
+        vec2 t = floor(gl_PointCoord * size); float half_ = t.y * 0.5;
+        if (abs(t.x - 9.0) > half_ || fract(uTime * 6.0) < 0.35 || (abs(t.x - 9.0) < 1.5 && t.y > 6.5 && t.y < 16.5 && abs(t.y - 13.0) > 0.6)) discard;
+        o = vec4(${c('#ff3a22')}, 1.0); return;
+      }
       if (k > 3.5 ? p.x + p.y > h : k > 2.5 ? !(corner || ketupat) : !corner) discard;
       if (k > 1.5 && k < 2.5 && fract(uTime * 7.0) < 0.4) discard;
       o = vec4(k > 3.5 ? ${c('#ff8a3c')} : k > 2.5 ? ${c('#ff4326')} : k > 1.5 ? ${c('#ffb03a')} : ${c('#fff6e6')}, 1.0);
@@ -53,7 +70,7 @@ export function makeEnemies(scene: THREE.Scene, uniforms: Uniforms, fx: Fx, onCr
     e.pos.set(p.x - Math.sin(a) * d, 0, p.z - Math.cos(a) * d)
     e.level = 210 + Math.random() * 210; e.pos.y = Math.max(e.level, heightAt(e.pos.x, e.pos.z) + 130)
     e.yaw = yaw + (Math.random() - 0.5) * 1.6; e.pitch = e.bank = e.turn = e.spin = 0
-    e.state = State.Fly; e.age = 0; e.weaveT = 0
+    e.state = State.Fly; e.age = 0; e.aiming = false; e.weaveT = 0
   }
 
   const v = new THREE.Vector3()
@@ -119,19 +136,14 @@ export function makeEnemies(scene: THREE.Scene, uniforms: Uniforms, fx: Fx, onCr
         let kind = 0
         if (e.alive) {
           const dist = v.copy(e.pos).sub(cam.position).length()
-          v.copy(e.pos).applyMatrix4(cam.matrixWorldInverse); const behind = v.z > -5
-          v.applyMatrix4(cam.projectionMatrix)
-          if (!behind && Math.abs(v.x) < 0.97 && Math.abs(v.y) < 0.95) {
-            kind = 1; spots.setXY(i, v.x, v.y)
+          const seen = onScreen(cam, e.pos, v)
+          kind = e.aiming ? 5 : seen ? 1 : 4; spots.setXY(i, v.x, v.y)
+          if (seen) {
             const d = Math.hypot((v.x - rx) * cam.aspect, v.y - ry)
             if (canLock && dist < RANGE) {
               if (e === locking && d < LOCK_KEEP) { best = e; bestD = -1 }
               else if (d < bestD) { best = e; bestD = d }
             }
-          } else {
-            // di luar layar: tempel di tepi, ke arah musuh
-            const s = behind ? -1 : 1, m = Math.max(Math.abs(v.x), Math.abs(v.y), 1e-3)
-            kind = 4; spots.setXY(i, (s * v.x / m) * 0.95, (s * v.y / m) * 0.9)
           }
         }
         kinds.setX(i, kind)

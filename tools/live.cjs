@@ -1,10 +1,10 @@
-// Uji kontrol sentuh di viewport HP: node tools/live.cjs <outDir> chase|top
+// Uji kontrol sentuh di viewport HP: node tools/live.cjs <outDir> chase|top|dodge
 const { chromium, devices } = require('playwright')
 ;(async () => {
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files'] })
   const p = await b.newPage({ ...devices['Pixel 7 landscape'] }), out = process.argv[2]
   p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => m.type() === 'error' && console.log('CONSOLE', m.text()))
-  await p.goto(`file://${process.cwd()}/dist/index.html`)
+  await p.goto(`file://${process.cwd()}/dist/index.html${process.argv[3] === 'dodge' ? '?foe=1' : ''}`)
   await p.waitForSelector('#load', { state: 'detached', timeout: 40000 })
   const cdp = await p.context().newCDPSession(p), // pada touchEnd, daftar titik = jari yang DILEPAS
     touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts })
@@ -12,7 +12,16 @@ const { chromium, devices } = require('playwright')
   const box = await p.locator('#fire').boundingBox(), F = { x: box.x + 40, y: box.y + 40, id: 2 }
   const S0 = { x: 200, y: 200, id: 1 }, S1 = { x: 250, y: 190, id: 1 }
   await state('awal')
-  if (process.argv[3] === 'chase') {
+  if (process.argv[3] === 'dodge') {
+    // tekan Roll begitu tombolnya menyala, dan tahan: roll harus jalan saat ditekan, bukan saat dilepas
+    await touch('touchStart', [S0]); await touch('touchEnd', [])
+    for (let i = 0; i < 2; i++) {
+      await p.waitForSelector('#fire.now', { timeout: 30000 })
+      await touch('touchStart', [F]); await p.waitForTimeout(450)
+      console.log('pesan saat masih ditekan:', await p.textContent('#msg')); await p.screenshot({ path: `${out}/dodge${i}.png` })
+      await touch('touchEnd', []); await state('roll ' + (i + 1))
+    }
+  } else if (process.argv[3] === 'chase') {
   await touch('touchStart', [S0]); await touch('touchMove', [S1]); await state('geser kanan')
   await touch('touchStart', [S1, F]); await p.waitForTimeout(2500); await state('geser + tahan burner (2 jari)')
   await p.screenshot({ path: out + '/live1.png' })

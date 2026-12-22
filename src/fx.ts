@@ -19,7 +19,7 @@ export function makeFx(scene: THREE.Scene, uniforms: Uniforms) {
   const puffs = new THREE.Mesh(g, new THREE.ShaderMaterial({
     glslVersion: THREE.GLSL3, uniforms,
     vertexShader: COMMON + /* glsl */ `
-    in vec4 aA, aB, aC; out vec2 q; out vec3 wp; flat out float k, a, seed;
+    in vec4 aA, aB, aC; out vec2 q; out vec3 wp; flat out float k, a, seed, clear_;
     void main(){
       float t = uTime - aA.w; a = t / aB.w; k = aC.z; seed = aC.w; q = position.xy * 1.15;
       if (a < 0.0 || a >= 1.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
@@ -30,6 +30,7 @@ export function makeFx(scene: THREE.Scene, uniforms: Uniforms) {
       float s = mix(aC.x, aC.y, 1.0 - pow(1.0 - a, k == 2.0 ? 5.0 : 3.0));
       if (k == 1.0) s *= 1.0 - 0.35 * a * a;
       vec4 v = viewMatrix * vec4(p, 1.0);
+      clear_ = smoothstep(s * 2.6 + 25.0, s * 1.1 + 6.0, -v.z); // terlalu dekat kamera: memudar supaya tidak menutup layar
       v.xy += q * s; wp = p;
       gl_Position = projectionMatrix * v;
       // kedalaman ditarik ke kamera supaya bola tidak terpotong rata oleh tanah
@@ -37,7 +38,7 @@ export function makeFx(scene: THREE.Scene, uniforms: Uniforms) {
       gl_Position.z = near.z / near.w * gl_Position.w;
     }`,
     fragmentShader: COMMON + FRAG + /* glsl */ `
-    in vec2 q; in vec3 wp; flat in float k, a, seed; out vec4 o;
+    in vec2 q; in vec3 wp; flat in float k, a, seed, clear_; out vec4 o;
     void main(){
       if (k == 4.0 || k == 6.0) { // percikan kotak
         if (max(abs(q.x), abs(q.y)) > 0.8) discard;
@@ -47,7 +48,7 @@ export function makeFx(scene: THREE.Scene, uniforms: Uniforms) {
       float r = length(q) + lump.x * (k == 5.0 ? 0.9 : 0.5);
       if (r > 1.0) discard;
       float fade = k == 0.0 ? smoothstep(0.3, 1.0, a) : k == 1.0 ? smoothstep(0.7, 1.0, a) : k == 5.0 ? 0.0 : smoothstep(0.5, 1.0, a);
-      if (bayer() < fade * 1.05) discard;
+      if (bayer() < max(fade * 1.05, clear_)) discard;
       vec3 n = normalize(vec3(q + lump * 1.2, sqrt(max(0.05, 1.0 - min(1.0, dot(q, q)))))) * mat3(viewMatrix);
       float t = (dot(n, L) * 0.55 + 0.5) * 3.0 + n.y * 0.4;
       vec3 col;
@@ -130,6 +131,16 @@ export function makeFx(scene: THREE.Scene, uniforms: Uniforms) {
       for (let i = 0; i < 15; i++) puff(P.Fire, p.x, p.y, p.z, rnd(-60, 60), rnd(-50, 60), rnd(-60, 60), rnd(0.7, 1.2), 8, rnd(13, 23), rnd(0.02, 0.1))
       for (let i = 0; i < 10; i++) puff(P.Smoke, p.x, p.y, p.z, rnd(-36, 36), rnd(-24, 36), rnd(-36, 36), rnd(3, 5), 8, rnd(15, 25), rnd(0.3, 0.55))
       for (let i = 0; i < 30; i++) puff(P.Spark, p.x, p.y, p.z, rnd(-95, 95), rnd(-50, 105), rnd(-95, 95), rnd(0.8, 1.7), rnd(0.8, 1.9), 0.6)
+    },
+    foeTrail: (p: THREE.Vector3) => puff(P.Smoke, p.x, p.y, p.z, rnd(-1.5, 1.5), rnd(-1, 1), rnd(-1.5, 1.5), rnd(1.2, 2), 1.1, rnd(2.6, 4)),
+    flare(p: THREE.Vector3) {
+      puff(P.Flash, p.x, p.y, p.z, 0, 0, 0, 0.07, 2.4, 3.4)
+      if (Math.random() < 0.5) puff(P.Trail, p.x, p.y, p.z, 0, 2, 0, rnd(0.7, 1.3), 0.9, rnd(2, 3.4), 0.05)
+    },
+    /** asap mesin yang rusak */
+    damaged(p: THREE.Vector3, bad: boolean) {
+      puff(P.Smoke, p.x, p.y, p.z, rnd(-2, 2), rnd(0, 3), rnd(-2, 2), rnd(1, 1.7), 1.6, bad ? rnd(5, 8) : rnd(3, 5))
+      if (bad) puff(P.Fire, p.x, p.y, p.z, rnd(-2, 2), 0, rnd(-2, 2), 0.25, 1.5, 3)
     },
     /** jejak pesawat yang jatuh terbakar */
     burning(p: THREE.Vector3) {

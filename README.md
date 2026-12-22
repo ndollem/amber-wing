@@ -11,12 +11,16 @@ Game jet arcade 3D (Three.js, render resolusi rendah) bergaya pixel art musim gu
 | Arah | geser jari | mouse |
 | Roll / afterburner | tap / tahan tombol Roll | klik / tahan klik |
 | Misil | tombol Misil | klik kanan atau F |
+| Flare | tombol Flare | G |
 | Kamera | tombol Kamera | spasi |
 
 Misil: di kamera belakang mengunci musuh di dekat pointer, atau lurus kalau tidak ada (udara); di kamera atas jatuh tepat di titik pointer (darat).
 Di kamera atas pointer bekerja seperti trackpad: geser untuk memindahkan, lepas dan pointer tetap di tempat.
 
-`src/`: `world` (peta), `terrain` `sea` `sky` (tampilan), `glsl` (palet, dither, haze), `flight` (model terbang),
-`jet` `enemies` `missiles` `fx` `input`, `main` (perakitan). `tools/sheet.sh <dir>` membuat screenshot pembanding.
+Menghindar: barrel roll hanya berhasil kalau dimulai saat cincin yang mengecil masuk pita hijau (`WINDOW` di `threats.ts`).
+Terlalu cepat atau terlambat tetap kena. Flare selalu berhasil, tetapi hanya 2 dan terisi lambat.
 
-Status: Tahap 1-3 dan musuh (belum menembak balik) selesai. Berikutnya: 4 kokpit + HUD, 5 audio + polish, 6 APK (Capacitor).
+`src/`: `world` (peta), `terrain` `sea` `sky` (tampilan), `glsl` (palet, dither, haze), `flight` (model terbang),
+`jet` `enemies` `threats` (serangan musuh) `missiles` `fx` `sound` `input`, `main` (perakitan). `tools/sheet.sh <dir>` membuat screenshot pembanding.
+
+Status: Tahap 1-3 dan dogfight dua arah selesai. Berikutnya: 4 kokpit + HUD, 5 audio + polish, 6 APK (Capacitor).
