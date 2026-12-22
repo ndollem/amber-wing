@@ -1,6 +1,8 @@
 # Desain tokoh
 
-Spoiler penuh. Tujuan: setiap tokoh langsung dikenali di layar HP dengan tinggi gambar hanya sekitar 360 pixel, dan selalu tampak sama di semua adegan.
+Spoiler penuh. Gambar acuan Raka dan Bayu: `gambar/lembar-raka.png`, `gambar/lembar-bayu.png`. Angkanya di `src/people/cast.ts`.
+
+Tujuan: setiap tokoh langsung dikenali di layar HP dengan tinggi gambar hanya sekitar 360 pixel, dan selalu tampak sama di semua adegan.
 
 ## 1. Prinsip
 
@@ -16,7 +18,7 @@ Semua manusia memakai satu rangka: kepala, leher, dada, pinggul, lengan atas dan
 
 - **Parameter**: tinggi, lebar bahu, berat badan, bungkuk, bentuk kepala, warna kulit, rambut atau penutup kepala.
 - **Seragam dasar**: baju terbang ungu abu `#37364f` / `#55536d` / `#6f6d88`, warna yang sama dengan jet. Aksen tokoh hanya di tempat tetap: kerah, pita lengan kiri, helm.
-- **Ekspresi**: netral, tegang, marah, sedih, terkejut, tersenyum tipis. Hanya menggeser alis dan kelopak mata.
+- **Ekspresi**: netral, tegang, marah, sedih, terkejut, tersenyum tipis. Menggeser alis dan kelopak mata, dan sedikit garis mulut. Tanpa mulut, sedih dan netral sulit dibedakan di layar kecil.
 - **Pose**: berdiri tegap, santai, bersandar, duduk di kokpit, memberi hormat, berlutut, menunduk, menunjuk, berjalan, berlari. Pose dipakai ulang, dan gerak antar pose sengaja patah-patah sekitar 12 gambar per detik supaya terasa pixel art.
 
 ## 3. Tokoh

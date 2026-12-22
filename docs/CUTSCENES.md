@@ -45,6 +45,8 @@ Teknik kamera selalu punya arti. Kalau tidak bisa dijelaskan artinya, pakai kame
 - *Manusia = kamera goyang, Penjaga = kamera tenang*, bahkan saat menyerang. Setelah twist, pemain sadar mana yang sebenarnya kekerasan.
 - Setiap adegan orang terbungkus damar mendapat satu detik lebih lama dari yang wajar.
 
+**Perasaan Bayu dibaca dari tubuh.** Wajahnya tertutup, jadi adegan emosinya harus memperlihatkan tangan dan condong badannya, jangan helmnya saja.
+
 **C. Satu gambar khas per misi.** Satu gambar yang layak dijadikan wallpaper dan melekat di ingatan.
 
 ## 3. Kosakata gaya
