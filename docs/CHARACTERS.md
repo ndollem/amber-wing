@@ -1,16 +1,32 @@
 # Desain tokoh
 
-Spoiler penuh. Gambar acuan Raka dan Bayu: `gambar/lembar-raka.png`, `gambar/lembar-bayu.png`. Angkanya di `src/people/cast.ts`.
+Spoiler penuh. **Arah visual: rasa Studio Ghibli** (permintaan pemilik game, 2026-12-22). Desain pertama di T3 ditolak karena kaku dan kotak. Penggantinya sedang dibuat (`tugas/T3b-tokoh-ulang.md`).
 
 Tujuan: setiap tokoh langsung dikenali di layar HP dengan tinggi gambar hanya sekitar 360 pixel, dan selalu tampak sama di semua adegan.
 
 ## 1. Prinsip
 
-1. **Satu sumber.** Tokoh adalah model 3D prosedural, dibuat dengan cara yang sama dengan jet (bidang datar, ramp 4 warna, dither, garis tepi 1 pixel). Potret radio **dirender dari model yang sama**, bukan digambar terpisah. Ini jaminan utama konsistensi.
-2. **Siluet dulu, baru warna, baru wajah.** Uji: isi hitam seluruh model pada tinggi 60 pixel. Kalau masih bisa ditebak siapa, desainnya lolos.
-3. **Tiga tanda per tokoh**: satu bentuk kepala, satu warna aksen, satu benda. Ketiganya tidak pernah berubah tanpa alasan cerita.
-4. **Wajah hemat.** Mata, alis, dan bidang hidung. Mulut hanya garis. Emosi datang dari postur, kepala, dan kamera. Ini cocok dengan low-res dan menghindari animasi bibir.
-5. **Proporsi agak bergaya**: tinggi 6 kepala, tangan dan sepatu bot sedikit besar, bahu jelas. Bukan chibi, bukan realistis.
+1. **Hangat dan sederhana.** Rasa Ghibli datang dari bentuk lembut, wajah muda, pakaian longgar, dan gestur kecil yang jujur. Bukan dari detail.
+2. **Satu sumber.** Potret radio dan cutscene memakai model yang sama, supaya tokoh tidak berubah antar adegan.
+3. **Siluet dulu, baru warna, baru wajah.** Uji: isi hitam seluruh model pada tinggi 60 pixel. Kalau masih bisa ditebak siapa, desainnya lolos.
+4. **Tiga tanda per tokoh**: satu bentuk kepala dan rambut, satu warna aksen, satu benda. Ketiganya tidak pernah berubah tanpa alasan cerita.
+5. Terinspirasi cara menyederhanakannya, **bukan meniru tokoh Ghibli yang sudah ada**.
+
+### Panduan bentuk
+
+| Bagian | Seperti ini | Jangan |
+|---|---|---|
+| Proporsi | 5,5 sampai 6 kepala, tungkai wajar, badan ramping | Badan panjang seperti maneken |
+| Kepala | Bulat telur, tengkorak penuh, dagu kecil lembut, pipi sedikit berisi | Kotak, dahi tinggi |
+| Mata | Di tengah tinggi kepala, agak berjauhan, besar tetapi tidak berlebihan. Iris gelap besar, satu titik cahaya, garis bulu mata atas tebal | Mata kecil, putih mata di sekeliling iris |
+| Hidung dan mulut | Hidung cuma bayangan kecil. Mulut garis pendek yang bisa melebar saat tertawa | Bibir, lubang hidung |
+| Rambut | Gumpalan besar yang mengalir, beberapa helai lepas, bergerak kena angin | Tempurung rapi |
+| Badan | Bahu turun alami, leher ramping, tangan bulat sederhana | Bahu menggembung, jari seperti cakar |
+| Pakaian | Longgar, menumpuk di siku, pinggang, dan sepatu bot. Lipatan besar dan sedikit | Baju terbang ketat, banyak saku |
+| Warna | Bidang rata dua nada: dasar dan bayangan hangat. **Tanpa dither di kulit** | Tekstur atau bintik di wajah |
+| Garis tepi | Ungu cokelat gelap, tipis, lebih tipis lagi di bagian dalam | Hitam tebal |
+
+Tokoh berdiri di dunia yang tetap pixel dan ber-dither. Tokoh yang bersih di atas latar yang bertekstur memang ciri film animasi tangan, dan membuat mereka mudah terbaca.
 
 ## 2. Rangka bersama
 

@@ -19,9 +19,10 @@ Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat 
 | T1 | Prototipe terbang di ngarai | Opus | `claude/t1-ngarai` | Selesai |
 | T8 | Tantangan dan tingkat kesulitan ngarai | Opus | `claude/t8-ngarai-tantangan` | Selesai |
 | T2 | Tema warna, cahaya, dan medan per misi | Opus | | Siap dimulai |
-| T3 | Rangka tokoh dan lembar tokoh: Raka, Bayu | Opus | dikerjakan sesi T8 | Teknis selesai, digabung. Gambar menunggu dinilai |
-| T4 | Pemutar cutscene dari data | Opus | | Menunggu gambar T3 disetujui |
-| T9 | Tokoh Fase 1 lain: Sekar, Gilang, Togar, Wulan, Marsekal, Ibu, dan pesawat Pipit | Opus | | Menunggu gambar T3 disetujui |
+| T3 | Rangka tokoh dan lembar tokoh: Raka, Bayu | Opus | dikerjakan sesi T8 | Desain **ditolak**. Sistem posenya dipakai ulang |
+| T3b | Desain ulang Raka dan Bayu, rasa Studio Ghibli | Opus | dikerjakan sesi T8 | Berjalan. Diperiksa orkestrator dulu sebelum ditunjukkan |
+| T4 | Pemutar cutscene dari data | Opus | | Menunggu T3b disetujui |
+| T9 | Tokoh Fase 1 lain: Sekar, Gilang, Togar, Wulan, Marsekal, Ibu, dan pesawat Pipit | Opus | | Menunggu T3b disetujui |
 | T5 | Sistem misi, dialog radio dua bahasa, simpan progres | Opus | | Siap dimulai |
 | T6 | Menu, briefing, layar hasil | Sonnet | | Menunggu T5 |
 | T7 | Daftar aset dan audio Fase 1 | Sonnet | | Siap dimulai |
@@ -46,6 +47,7 @@ Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat 
 | 2026-12-22 | Narator hanya kalau diperlukan. Cutscene harus menjelaskan sendiri (`CUTSCENES.md`) |
 | 2026-12-22 | Mulai Fase 3 tiap pilot bersuara dalam bahasanya sendiri, dengan subtitle Indonesia dan Inggris |
 | 2026-12-22 | Naskah Fase 2 dan 3 disetujui |
+| 2026-12-22 | Bentuk tokoh harus berasa Studio Ghibli. Kalau T3b masih kurang, desain diminta ke model Codex, dan sesi ini meninjau |
 
 ## Tantangan ngarai di misi cerita
 | Misi | Tantangan |
