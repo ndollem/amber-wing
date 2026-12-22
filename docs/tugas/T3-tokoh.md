@@ -27,4 +27,46 @@ Sandbox, mode ngarai, dan ukuran unduhan tidak boleh terganggu berarti.
 Selain syarat di `CLAUDE.md`: kirim lembar tokoh dan dua gambar adegan sebagai gambar kepada pemilik game, dengan paling banyak 3 pertanyaan singkat. Simpan gambarnya juga di `docs/gambar/`.
 
 ## Hasil
-_(diisi sub sesi)_
+Selesai di sisi teknis pada 2026-12-22. Yang belum: penilaian pemilik game atas gambarnya.
+
+**Gambar** ada di `../gambar/`: `lembar-raka.png`, `lembar-bayu.png`, `adegan-1.1.png`, `adegan-1.5.png`. Dibuat ulang dengan `npm run build && node tools/tokoh.cjs docs/gambar`.
+
+**Yang dibuat.** Semua poin 1-8, di `src/people/`:
+- `cast.ts`: semua angka tokoh dan enam ekspresi. `poses.ts`: pose dan sikap. `body.ts`: rangka. `actor.ts`: tokoh siap pakai dan kamera potret. `sheet.ts` dan `scenes.ts`: hanya untuk uji.
+- Cara pakai: `makeActor(uniforms, 'raka', RES)`, lalu `pose('hormat', 0.6)`, `mood('sedih')`, `wind(1)`, `step(dt)`.
+- Satu tokoh sekitar 2.400-2.600 segitiga dan 3 kali gambar (badan, garis tepi, bayangan).
+
+**Diuji.**
+- Build lolos. Sandbox: angka identik dengan build sebelumnya pada 7 situasi, gambar identik pada 6. Situasi kokpit berbeda gambarnya, tetapi gambar kokpit juga bisa berbeda antara dua kali jalan dari build yang sama, dan kodenya tidak disentuh.
+- Mode ngarai: pilot uji Longsor dan Dikejar memberi hasil yang sama dengan T8.
+- Ukuran unduhan bertambah dari 692 ke 735 KB (terkompresi 189 ke 205 KB).
+- Tiga putaran melihat hasil sendiri. Yang diperbaiki: helm Bayu yang mirip astronot, rambut Raka yang bolong dan runcing, tangan hormat yang jauh dari pelipis, arah syal, wajah yang terlalu gelap saat membelakangi cahaya, dan komposisi kedua adegan.
+
+**Keputusan kecil.**
+- Tubuh satu kulit yang digerakkan 22 tulang, bukan potongan terpisah, supaya siku dan lutut melentur. Posenya tetap bebas.
+- Pose ditulis sebagai titik tangan dan kaki, bukan sudut sendi. Pose yang sama otomatis pas untuk badan Raka dan Bayu.
+- Mata, alis, dan mulut dilukis di shader, jadi tetap tajam di jarak mana pun.
+- Garis mulut ikut berubah sedikit menurut ekspresi. `CHARACTERS.md` hanya menyebut alis dan kelopak, tetapi tanpa mulut, sedih dan netral sulit dibedakan di layar kecil.
+- Kepala Raka 1,13 U dan bukan tepat 1 U, supaya ekspresinya terbaca.
+- Pose tambahan untuk adegan 1.5: `ambruk` dan `rangkul`.
+- Kerah Raka tertutup syal, jadi aksen kerahnya diwakili syal.
+
+**Belum beres.**
+- Matahari game tetap rendah di cakrawala. Dari kamera serendah lantai, ia berada di samping kaki kanan Raka, bukan tepat di belakang bahunya.
+- Visor memantulkan langit, matahari, dan pohon buatan, bukan isi adegan. Pantulan sederet jet di 1.1 belum bisa.
+- Pipit, Sekar, Gilang, dan Togar belum ada. Dua orang lain di gambar 1.1 adalah figuran.
+- Aspal, hujan, dan langit badai di gambar uji hanya panggung sementara.
+- Syal yang lepas separuh dan basah di 1.5 belum dibuat.
+- Pose bersandar, menunjuk, berjalan, dan berlari belum dibuat karena tidak diminta tugas ini.
+- Kinerja beberapa tokoh sekaligus di HP belum diukur.
+
+**Usulan.**
+- T2: beri tinggi matahari per adegan. Komposisi Raka dan Cermin (`CUTSCENES.md` 2B) membutuhkannya.
+- T4: beri tiap adegan angka terang tokoh (`uKey`). Tanpa itu, wajah yang membelakangi matahari terlalu gelap.
+- Bayu paling terbaca lewat tangan dan condongnya badan. Hindari adegan emosi Bayu yang hanya memperlihatkan helm.
+- Tokoh berikutnya cukup menambah satu entri di `cast.ts` dan benda khasnya di `body.ts`. Sekar paling cepat, karena rangkanya sudah siap.
+
+**Pertanyaan untuk pemilik game.**
+1. Raka dan Bayu sudah terasa seperti orang yang kamu bayangkan? Kalau belum, apa yang paling mengganggu?
+2. Helm Bayu: cukup tua dan kebesaran, atau masih terlalu rapi?
+3. Di gambar hujan, perasaan keduanya terbaca?

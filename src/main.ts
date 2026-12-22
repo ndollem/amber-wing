@@ -10,6 +10,7 @@ import { makeUniforms, setMapSize } from './glsl'
 import { onLang, t, translate } from './i18n'
 import { makeInput } from './input'
 import { RES, makeJet } from './jet'
+import { startSheet } from './people/sheet'
 import { AMMO, castGround, makeMissiles } from './missiles'
 import { makeSea } from './sea'
 import { makeSky } from './sky'
@@ -232,4 +233,5 @@ function open(mode: 'bebas' | 'ngarai') {
   requestAnimationFrame(() => setTimeout(() => { if (!signal.aborted) canyon ? startCanyon(signal, () => open('bebas')) : start(signal) }, 30))
 }
 translate()
-open(new URLSearchParams(location.search).get('mode') === 'ngarai' ? 'ngarai' : 'bebas')
+if (new URLSearchParams(location.search).get('mode') === 'tokoh') startSheet() // lembar tokoh, hanya untuk uji
+else open(new URLSearchParams(location.search).get('mode') === 'ngarai' ? 'ngarai' : 'bebas')

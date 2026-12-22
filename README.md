@@ -27,7 +27,7 @@ Bahasa Indonesia dan Inggris, mengikuti setelan HP; diganti di panel Suara.
 
 `src/`: `world` (peta), `terrain` `sea` `sky` (tampilan), `glsl` (palet, dither, haze), `flight` (model terbang),
 `cockpit` (HUD + panel) `jet` `enemies` `threats` (serangan musuh) `missiles` `fx` `sound` `input`, `main` (perakitan). `stage` (renderer + panel suara, dipakai semua mode), `difficulty` (tabel tingkat kesulitan seluruh game), `i18n` (semua teks layar),
-`canyon/` (mode ngarai: `tune` angka rasa, `route` jalur dan ukiran medan, `flight`, `run` aturan satu tantangan, `ground` `slots` `hazards` `chaser` halangan dan bahaya, `gates` `rubble` `hunter` gambarnya, `pilot` dan `uji` pengujian, `main` menu dan perakitan). `tools/ngarai.cjs <dir>` menguji sentuhan di mode ngarai, `tools/uji-ngarai.cjs` menerbangkan pilot uji di semua tantangan, `tools/sheet.sh <dir>` membuat screenshot pembanding,
+`canyon/` (mode ngarai: `tune` angka rasa, `route` jalur dan ukiran medan, `flight`, `run` aturan satu tantangan, `ground` `slots` `hazards` `chaser` halangan dan bahaya, `gates` `rubble` `hunter` gambarnya, `pilot` dan `uji` pengujian, `main` menu dan perakitan). `people/` (tokoh: `cast` semua angka, `poses`, `body` rangka, `actor` siap pakai; `sheet` dan `scenes` hanya uji). `tools/tokoh.cjs <dir>` membuat lembar tokoh dan gambar adegan, `tools/ngarai.cjs <dir>` menguji sentuhan di mode ngarai, `tools/uji-ngarai.cjs` menerbangkan pilot uji di semua tantangan, `tools/sheet.sh <dir>` membuat screenshot pembanding,
 `tools/audio.mjs <file.wav>` merender suara untuk diukur.
 
 Mode cerita sedang dirancang: lihat `docs/STATUS.md` dan `CLAUDE.md`.
