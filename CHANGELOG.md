@@ -9,6 +9,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Dinding bisa disenggol dan ditabrak. Menanjak otomatis diganti bantuan dinding tiga tingkat, karena yang lama mengangkat jet keluar dari ngarai.
 - Tombol Rem, dan Roll yang menahan jet miring supaya muat di celah tersempit.
 - Gerbang memakai rangka persegi, bukan cincin, karena cincin hanya milik misil Penjaga.
+- Halaman web tersendiri untuk mode ngarai (`tools/halaman-ngarai.cjs`), karena berkas HTML lokal terbuka sebagai teks di Chrome Android.
 - Pindah mode tanpa memuat ulang halaman, supaya jalan juga dari berkas HTML lokal di HP.
 - Ukuran petak dunia, jarak kabut, dan cahaya pantul sekarang bisa berbeda per mode. Sandbox tidak berubah: gambar dan angkanya identik dengan build sebelumnya pada 7 situasi uji.
 

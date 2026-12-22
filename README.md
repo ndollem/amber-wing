@@ -25,7 +25,7 @@ Mode ngarai: tombol di layar judul atau `?mode=ngarai`. Tambahan kontrol: Rem (t
 
 `src/`: `world` (peta), `terrain` `sea` `sky` (tampilan), `glsl` (palet, dither, haze), `flight` (model terbang),
 `cockpit` (HUD + panel) `jet` `enemies` `threats` (serangan musuh) `missiles` `fx` `sound` `input`, `main` (perakitan). `stage` (renderer + panel suara, dipakai semua mode),
-`canyon/` (mode ngarai: `tune` semua angka, `route` jalur dan ukiran medan, `flight`, `gates`, `pilot` uji, `main`). `tools/ngarai.cjs <dir>` menguji sentuhan di mode ngarai, `tools/sheet.sh <dir>` membuat screenshot pembanding,
+`canyon/` (mode ngarai: `tune` semua angka, `route` jalur dan ukiran medan, `flight`, `gates`, `pilot` uji, `main`). `tools/ngarai.cjs <dir>` menguji sentuhan di mode ngarai, `tools/halaman-ngarai.cjs <dir>` membuat halaman web yang langsung membuka mode ngarai, `tools/sheet.sh <dir>` membuat screenshot pembanding,
 `tools/audio.mjs <file.wav>` merender suara untuk diukur.
 
 Mode cerita sedang dirancang: lihat `docs/STATUS.md` dan `CLAUDE.md`.

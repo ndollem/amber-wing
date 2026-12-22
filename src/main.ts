@@ -228,4 +228,6 @@ function open(mode: 'bebas' | 'ngarai') {
   // beri browser kesempatan menampilkan teks loading sebelum dunia dihitung
   requestAnimationFrame(() => setTimeout(() => { if (!signal.aborted) canyon ? startCanyon(signal, () => open('bebas')) : start(signal) }, 30))
 }
-open(new URLSearchParams(location.search).get('mode') === 'ngarai' ? 'ngarai' : 'bebas')
+// halaman khusus (tools/halaman-ngarai.cjs) menentukan mode awalnya lewat <meta name="mode-awal">
+const first = new URLSearchParams(location.search).get('mode') ?? document.querySelector<HTMLMetaElement>('meta[name=mode-awal]')?.content
+open(first === 'ngarai' ? 'ngarai' : 'bebas')
