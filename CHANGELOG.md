@@ -21,6 +21,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Ukuran petak dunia, jarak kabut, dan cahaya pantul sekarang bisa berbeda per mode. Sandbox tidak berubah: gambar dan angkanya identik dengan build sebelumnya pada 7 situasi uji.
 
 ### Cerita dan dokumen
+- Naskah skenario Fase 3 (`docs/naskah/fase-3.md`): enam misi, sampai jatuhnya Lumbung. Tiap pilot bersuara dalam bahasanya sendiri dengan subtitle dua bahasa.
 - Naskah skenario Fase 2 (`docs/naskah/fase-2.md`): empat misi, sampai gugurnya Raka.
 - Aturan narator: tidak dipakai kecuali cutscene terbukti membingungkan. Peralihan prolog ke 1.1 diperjelas lewat foto dan lagu.
 - Naskah Prolog dan Fase 1 diubah dari tabel menjadi skenario, dengan suasana, gerak, mimik, dan posisi tokoh di antara dialog. Isi dialognya tidak berubah.

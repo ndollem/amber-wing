@@ -53,6 +53,11 @@ Dialog harus terdengar seperti orang sungguhan mengobrol, bukan slogan. Baca ker
 - **Sekar**: cerewet, bercanda saat panik, suka memberi informasi seolah cuma iseng.
 - **Gilang**: ramai, selalu ingin orang tertawa. **Togar**: pelan, paling sering ragu.
 - **Mayor Wulan**: baku tetapi hidup, sindirannya halus, pedulinya disembunyikan.
+- **Zainab**: hemat kata, tidak pernah mengulang, hangatnya terlihat dari tindakan.
+- **Cole**: cepat, penuh kiasan, menyembunyikan rasa bersalah di balik ejekan. Mulai 3.5 ia belajar bicara jelas.
+- **Hana**: sopan dan sangat pendek. Yang penting justru yang tidak ia ucapkan.
+- **Mateo**: hangat, suka bercanda dan memberi makan orang, serius cuma kalau menolak sesuatu.
+- **Solheim**: ramah seperti dokter, tidak pernah mengancam langsung.
 - **Marsekal**: tenang dan dingin, tidak pernah menaikkan suara.
 
 ### Perubahan per fase

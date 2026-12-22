@@ -13,7 +13,8 @@ Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat 
 | C2 | Desain tokoh dan bahasa kamera | orkestrator | utama | Disetujui |
 | C3 | Naskah dua bahasa dan lembar misi Prolog dan Fase 1 | orkestrator | utama | Disetujui |
 | C4 | Naskah skenario Fase 2 | orkestrator | utama | Menunggu review |
-| C5 | Naskah skenario Fase 3 | orkestrator | utama | Menunggu C4 dan keputusan bahasa skuadron |
+| C5 | Naskah skenario Fase 3 | orkestrator | utama | Menunggu review |
+| C6 | Naskah skenario Fase 4 | orkestrator | utama | Berikutnya |
 | T1 | Prototipe terbang di ngarai | Opus | `claude/t1-ngarai` | Selesai |
 | T8 | Tantangan dan tingkat kesulitan ngarai | Opus | `claude/t8-ngarai-tantangan` | Selesai |
 | T2 | Tema warna, cahaya, dan medan per misi | Opus | | Siap dimulai |
@@ -41,6 +42,7 @@ Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat 
 | 2026-12-22 | Gaya dialog Fase 1 OK. Naskah harus berbentuk skenario: suasana, mimik, dan posisi tokoh menyatu dengan dialog |
 | 2026-12-22 | Tantangan ngarai (T8) OK. Bentuk skenario OK untuk semua fase |
 | 2026-12-22 | Narator hanya kalau diperlukan. Cutscene harus menjelaskan sendiri (`CUTSCENES.md`) |
+| 2026-12-22 | Mulai Fase 3 tiap pilot bersuara dalam bahasanya sendiri, dengan subtitle Indonesia dan Inggris |
 
 ## Tantangan ngarai di misi cerita
 | Misi | Tantangan |
@@ -61,6 +63,6 @@ Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat 
 - 2.3: batas ketinggian terbang dipakai sebagai batas radar musuh.
 
 ## Pertanyaan terbuka
-- Bahasa skuadron internasional mulai Fase 3 (`LOKALISASI.md`).
+- Pemeriksaan ucapan Hausa, Norwegia, Jepang, dan Spanyol oleh penutur asli sebelum rekaman.
 - Cara mendapatkan pengisi suara dan lagu keroncong asli.
 - Fps mode ngarai di HP sungguhan.

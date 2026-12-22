@@ -36,5 +36,7 @@ Penjelasan dan fotonya sengaja terpisah satu misi, dan tidak ada tokoh yang meng
 ## Lagu
 Lagu keroncong di prolog adalah **ciptaan sendiri** (lirik di naskah), supaya bebas hak cipta dan liriknya bisa menyimpan petunjuk: "bayu" berarti angin. Lagu yang sama kembali di akhir game.
 
-## Belum diputuskan
-Bahasa skuadron internasional mulai Fase 3. Usulku: tiap tokoh bersuara dalam bahasanya sendiri lewat alat penerjemah radio, dengan subtitle dua bahasa. Alat itu menerjemahkan "siap" Bayu sebagai "mengerti", dan itulah penyebab kecelakaan 3.1. Diputuskan sebelum naskah Fase 3.
+## Skuadron internasional (mulai Fase 3)
+- Tiap pilot bersuara dalam **bahasanya sendiri**, dengan subtitle Indonesia dan Inggris. Zainab: Hausa. Cole: Inggris. Hana: Jepang. Mateo: Spanyol Peru. Solheim: Norwegia. Bayu dan Sekar: Indonesia.
+- Mereka saling paham lewat **alat penerjemah** di telinga. Alat itu menerjemahkan kata, bukan maksud: kiasan jadi kacau, dan "siap" dari Bayu tampil sebagai "mengerti" / "UNDERSTOOD" di alat orang lain. Subtitle pemain tetap "Siap" / "Ready".
+- Semua ucapan asing masih draf dan **wajib diperiksa penutur asli** sebelum direkam. Yang paling perlu: Hausa, lalu Norwegia, Jepang, Spanyol.
