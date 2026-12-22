@@ -279,6 +279,7 @@ Pengungsi turun, sebagian mencium tanah. Anak perempuan dengan toples ikan menca
 > *Are you hiding in there, mister? My fish does that too when he's scared. It's okay.*
 
 Bayu mengetuk kaca toples itu pelan dengan satu jari. Ikannya mendekat. Terdengar ia tertawa, pendek, untuk pertama kalinya sejak ibu kota.
+
 Beberapa langkah dari situ, Raka berdiri bersama Sekar. Mereka tidak ikut tertawa. Sekar memegang catatan: garis-garis arah musuh yang ia gambar dari jendela, semuanya bertemu di satu titik.
 
 **RAKA** `2.2-18` *(berbisik, matanya tidak lepas dari Bayu)*
@@ -577,9 +578,9 @@ Cahaya amber menyala. Tidak ada ledakan. Semua suara hilang, kecuali radio.
 
 Lalu radio cuma mendesis.
 
-### Tutup: geladak kapal terakhir, malam
+### Tutup: geladak kapal induk, tengah laut, malam
 
-Tidak ada musik. Mesin kapal, ombak, dan anak-anak yang tertidur berjejer di bawah satu terpal. Di cakrawala, pulau akademi menyala keemasan, makin lama makin kecil. Bayu berdiri di buritan, membelakangi kita. Balutan merah di tangan kirinya. Togar duduk di lantai, menutup wajahnya dengan topi Gilang.
+Sebuah kapal induk menjemput mereka di laut lepas. Jet Bayu mendarat paling akhir, dan ketiga kapal evakuasi sudah merapat di sisinya. Tidak ada musik. Mesin kapal, ombak, dan anak-anak yang tertidur berjejer di bawah satu terpal. Di cakrawala, pulau akademi menyala keemasan, makin lama makin kecil. Bayu berdiri di buritan, membelakangi kita. Balutan merah di tangan kirinya. Togar duduk di lantai, menutup wajahnya dengan topi Gilang.
 
 Sekar datang dan berdiri di samping Bayu. Matanya merah. Ia membuka telapak tangannya: lencana sayap elang, masih agak hangat.
 
