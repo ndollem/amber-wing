@@ -59,6 +59,7 @@ Dialog harus terdengar seperti orang sungguhan mengobrol, bukan slogan. Baca ker
 - **Cole**: cepat, penuh kiasan, menyembunyikan rasa bersalah di balik ejekan. Mulai 3.5 ia belajar bicara jelas.
 - **Hana**: sopan dan sangat pendek. Yang penting justru yang tidak ia ucapkan.
 - **Mateo**: hangat, suka bercanda dan memberi makan orang, serius cuma kalau menolak sesuatu.
+- **Dr. Leyla**: cepat dan gugup, seperti orang yang takut kehabisan waktu.
 - **Solheim**: ramah seperti dokter, tidak pernah mengancam langsung.
 - **Marsekal**: tenang dan dingin, tidak pernah menaikkan suara.
 

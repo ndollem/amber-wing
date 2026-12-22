@@ -39,4 +39,5 @@ Lagu keroncong di prolog adalah **ciptaan sendiri** (lirik di naskah), supaya be
 ## Skuadron internasional (mulai Fase 3)
 - Tiap pilot bersuara dalam **bahasanya sendiri**, dengan subtitle Indonesia dan Inggris. Zainab: Hausa. Cole: Inggris. Hana: Jepang. Mateo: Spanyol Peru. Solheim: Norwegia. Bayu dan Sekar: Indonesia.
 - Mereka saling paham lewat **alat penerjemah** di telinga. Alat itu menerjemahkan kata, bukan maksud: kiasan jadi kacau, dan "siap" dari Bayu tampil sebagai "mengerti" / "UNDERSTOOD" di alat orang lain. Subtitle pemain tetap "Siap" / "Ready".
-- Semua ucapan asing masih draf dan **wajib diperiksa penutur asli** sebelum direkam. Yang paling perlu: Hausa, lalu Norwegia, Jepang, Spanyol.
+- Semua ucapan asing masih draf dan **wajib diperiksa penutur asli** sebelum direkam. Yang paling perlu: Hausa dan Quechua, lalu Turki, Norwegia, Jepang, Spanyol.
+- **Salah terjemah yang disengaja di 4.4.** Dr. Leyla berkata "bu bir soru" (itu sebuah pertanyaan). Alat penerjemah salah dengar menjadi "sorun" (masalah), dan subtitle semua bahasa mengikuti kesalahan itu. **Jangan dibetulkan.** Kebenarannya dibuka di pembuka Fase 6. Rekaman suaranya harus jelas berbunyi "soru".
