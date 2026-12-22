@@ -1,65 +1,53 @@
 // Perakitan: dunia, jet, misil, kamera, input, dan loop.
 import * as THREE from 'three'
+import { startCanyon } from './canyon/main'
+import { HAZE_AT, MAP, SHADE } from './canyon/tune'
 import { LAYOUT, makeCockpit, type Dash } from './cockpit'
 import { VIEW_LOW, makeEnemies } from './enemies'
 import { Flight, damp, lerp } from './flight'
 import { makeFx } from './fx'
-import { makeUniforms } from './glsl'
+import { makeUniforms, setMapSize } from './glsl'
 import { makeInput } from './input'
 import { RES, makeJet } from './jet'
 import { AMMO, castGround, makeMissiles } from './missiles'
 import { makeSea } from './sea'
 import { makeSky } from './sky'
-import { TRACKS, applyPrefs, beep, buzz, engine, listen, nextTrack, prefs, songTime, startMusic, whoosh } from './sound'
+import { beep, buzz, engine, listen, songTime, startMusic, whoosh } from './sound'
+import { $, makeStage, wirePanel } from './stage'
 import { FLARES, HP, makeThreats } from './threats'
 import { makeTerrain, setQuality } from './terrain'
 import { buildWorld, heightAt } from './world'
 
-const $ = (id: string) => document.getElementById(id)!
+/** deretan penanda kecil (HP, flare, misil) */
+const makePips = (id: string, n: number) => { const a = Array.from({ length: n }, () => document.createElement('i')); $(id).replaceChildren(...a); return a }
 const FOV = 56, TOP_HEIGHT = 250, SWITCH_TIME = 0.75, AIR_RANGE = 1500
 
-function start() {
-  let renderer: THREE.WebGLRenderer
-  try { renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' }) }
-  catch { $('load').textContent = 'Perangkat ini tidak mendukung WebGL 2.'; return }
-  const el = renderer.domElement
-  document.body.prepend(el)
-
+function start(signal: AbortSignal) {
+  const camera = new THREE.PerspectiveCamera(FOV, 16 / 9, 4, 20000), cockpit = makeCockpit($('cockpit') as HTMLCanvasElement)
+  const stage = makeStage(camera, signal, (w, h, el) => { const o = $('cockpit') as HTMLCanvasElement; o.style.width = el.style.width; o.style.height = el.style.height; cockpit.resize(w, h) })
+  if (!stage) return
+  const { renderer, el } = stage
   const world = buildWorld(), uniforms = makeUniforms(world), scene = new THREE.Scene()
-  const camera = new THREE.PerspectiveCamera(FOV, 16 / 9, 4, 20000)
   makeSky(scene, uniforms); makeSea(scene, uniforms)
   const updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms)
   const flight = new Flight(), input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), {
     roll: () => { if (!threats.down && flight.roll()) { whoosh(); threats.rolled() } },
     missile: shoot, flare: () => threats.flare(), heading: () => flight.yaw, urgent: () => threats.urgent,
-  })
+  }, signal)
   const fx = makeFx(scene, uniforms)
   let shake = 0
   const boom = (p: THREE.Vector3) => { shake = Math.max(shake, Math.min(1, 220 / (p.distanceTo(flight.pos) + 60))) }
   const enemies = makeEnemies(scene, uniforms, fx, boom)
   const missiles = makeMissiles(scene, fx, enemies, jet.buildMissile, jet.buildMark, boom)
-  const cockpit = makeCockpit($('cockpit') as HTMLCanvasElement)
   let sayT = 0
   const threats = makeThreats(scene, uniforms, fx, enemies, flight, jet.buildMissile, {
     say: (text, good) => { const m = $('msg'); m.textContent = text; m.className = good ? 'good' : 'bad'; sayT = 1.1 },
     shake: s => { shake = Math.max(shake, s) },
   })
-  // panel suara; permainan berhenti selama panel terbuka
-  const panel = $('panel'), slide = (id: string) => $(id) as HTMLInputElement
-  const showPrefs = () => {
-    $('music-on').textContent = `Musik: ${prefs.musicOn ? 'nyala' : 'mati'}`; $('sfx-on').textContent = `Efek: ${prefs.sfxOn ? 'nyala' : 'mati'}`
-    slide('music-vol').value = String(prefs.music * 100); slide('sfx-vol').value = String(prefs.sfx * 100); $('track').textContent = TRACKS[prefs.track][1]
-  }
-  const change = (f: () => void) => () => { f(); applyPrefs(); showPrefs() }
-  $('sound').addEventListener('click', () => { panel.hidden = !panel.hidden; showPrefs() }); $('panel-close').addEventListener('click', () => { panel.hidden = true })
-  $('music-on').addEventListener('click', change(() => { prefs.musicOn = !prefs.musicOn })); $('sfx-on').addEventListener('click', change(() => { prefs.sfxOn = !prefs.sfxOn }))
-  $('music-vol').addEventListener('input', change(() => { prefs.music = Number(slide('music-vol').value) / 100; prefs.musicOn = true }))
-  $('sfx-vol').addEventListener('input', change(() => { prefs.sfx = Number(slide('sfx-vol').value) / 100; prefs.sfxOn = true })); $('sfx-vol').addEventListener('change', () => beep(880, 0.08))
-  $('track-prev').addEventListener('click', () => { nextTrack(-1); showPrefs() }); $('track-next').addEventListener('click', () => { nextTrack(1); showPrefs() })
-  addEventListener('keydown', e => { if (e.code === 'KeyM' && !e.repeat) change(() => { prefs.musicOn = !prefs.musicOn })() })
-  const hearts = Array.from({ length: HP }, () => $('hp').appendChild(document.createElement('i')))
-  const flarePips = Array.from({ length: FLARES }, () => $('flares').appendChild(document.createElement('i')))
-  const pips = Array.from({ length: AMMO }, () => $('ammo').appendChild(document.createElement('i')))
+  const panel = wirePanel(signal)
+  const hearts = makePips('hp', HP)
+  const flarePips = makePips('flares', FLARES)
+  const pips = makePips('ammo', AMMO)
   const aim = new THREE.Vector3(), ray = new THREE.Vector3()
   function shoot() {
     if (threats.down) return
@@ -68,17 +56,6 @@ function start() {
     else aim.copy(camera.position).addScaledVector(ray.subVectors(jet.reticle.position, camera.position).normalize(), AIR_RANGE)
     missiles.fire(jet.group, flight.speed, aim, input.top, input.top ? null : enemies.locked)
   }
-
-  // ~360 baris pixel, dibesarkan dengan kelipatan bulat supaya grid pixelnya rata
-  const resize = () => {
-    const dpr = window.devicePixelRatio || 1, W = innerWidth * dpr, H = innerHeight * dpr
-    const k = Math.max(1, Math.round(Math.min(W, H) / 360)), w = Math.ceil(W / k), h = Math.ceil(H / k)
-    renderer.setPixelRatio(1); renderer.setSize(w, h, false)
-    el.style.width = `${(w * k) / dpr}px`; el.style.height = `${(h * k) / dpr}px`
-    camera.aspect = w / h; RES.set(w, h)
-    const o = $('cockpit') as HTMLCanvasElement; o.style.width = el.style.width; o.style.height = el.style.height; cockpit.resize(w, h)
-  }
-  addEventListener('resize', resize); resize()
 
   let playing = false, shown = 0, time = 0, topT = 0, cockT = 0, cock = 0, camYaw = 0, camPitch = 0, camRoll = 0, idle = 0
   const sight = new THREE.Vector2(), cockQ = new THREE.Quaternion(), cockP = new THREE.Vector3(), chaseQ = new THREE.Quaternion(), topQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0))
@@ -218,6 +195,7 @@ function start() {
   }
   let slow = 0, quality = 2, last = performance.now(), frames = 0, mark = last
   requestAnimationFrame(function frame(now) {
+    if (signal.aborted) return
     const dt = panel.hidden ? Math.min(0.05, Math.max(0, now - last) / 1000) : 0; last = now
     if (q.has('foe')) threats.hurry()
     if (dt) step(dt)
@@ -234,5 +212,20 @@ function start() {
     requestAnimationFrame(frame)
   })
 }
-// beri browser kesempatan menampilkan teks loading sebelum dunia dihitung
-requestAnimationFrame(() => setTimeout(start, 30))
+
+/** buka satu mode; mode sebelumnya dilepas dulu. Tanpa muat ulang halaman, supaya jalan juga dari berkas lokal */
+let life = new AbortController()
+function open(mode: 'bebas' | 'ngarai') {
+  life.abort(); life = new AbortController()
+  const canyon = mode === 'ngarai', { signal } = life
+  if (!document.getElementById('load')) document.body.appendChild(Object.assign(document.createElement('div'), { id: 'load' }))
+  $('load').textContent = canyon ? 'Mengukir ngarai…' : 'Menyusun kepulauan…'
+  document.body.classList.toggle('mode-ngarai', canyon)
+  $('title').classList.remove('off'); $('msg').textContent = ''; $('panel').hidden = true; $('cockpit').style.display = 'none'; $('downs').textContent = 'Musuh jatuh 0'
+  $('to-canyon').addEventListener('click', () => open('ngarai'), { signal })
+  if (canyon) setMapSize(MAP, HAZE_AT, SHADE); else setMapSize(12288)
+  setQuality(2)
+  // beri browser kesempatan menampilkan teks loading sebelum dunia dihitung
+  requestAnimationFrame(() => setTimeout(() => { if (!signal.aborted) canyon ? startCanyon(signal, () => open('bebas')) : start(signal) }, 30))
+}
+open(new URLSearchParams(location.search).get('mode') === 'ngarai' ? 'ngarai' : 'bebas')
