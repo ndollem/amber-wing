@@ -3,7 +3,7 @@
 Diperbarui oleh sesi orkestrator. Terakhir: 2026-12-22.
 
 ## Posisi sekarang
-Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat kesulitannya (T8) sudah digabung dan menunggu dicoba di HP. Belum ada kode mode cerita.
+Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat kesulitannya (T8) sudah disetujui. Belum ada kode mode cerita.
 
 ## Tugas
 
@@ -11,12 +11,13 @@ Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat 
 |---|---|---|---|---|
 | C1 | Plot utama | orkestrator | utama | Disetujui |
 | C2 | Desain tokoh dan bahasa kamera | orkestrator | utama | Disetujui |
-| C3 | Naskah dua bahasa dan lembar misi Prolog dan Fase 1 | orkestrator | utama | Dialog disetujui. Keterangan adegan baru ditambahkan, menunggu dibaca |
-| C4 | Naskah dan storyboard Fase 2 | orkestrator | utama | Berikutnya |
+| C3 | Naskah dua bahasa dan lembar misi Prolog dan Fase 1 | orkestrator | utama | Disetujui |
+| C4 | Naskah skenario Fase 2 | orkestrator | utama | Menunggu review |
+| C5 | Naskah skenario Fase 3 | orkestrator | utama | Menunggu C4 dan keputusan bahasa skuadron |
 | T1 | Prototipe terbang di ngarai | Opus | `claude/t1-ngarai` | Selesai |
-| T8 | Tantangan dan tingkat kesulitan ngarai | Opus | `claude/t8-ngarai-tantangan` | Teknis selesai, digabung. Belum dicoba di HP |
+| T8 | Tantangan dan tingkat kesulitan ngarai | Opus | `claude/t8-ngarai-tantangan` | Selesai |
 | T2 | Tema warna, cahaya, dan medan per misi | Opus | | Siap dimulai |
-| T3 | Rangka tokoh dan lembar tokoh: Raka, Bayu | Opus | | Siap dimulai |
+| T3 | Rangka tokoh dan lembar tokoh: Raka, Bayu | Opus | dikerjakan sesi T8 | Berjalan |
 | T4 | Pemutar cutscene dari data | Opus | | Menunggu T3 |
 | T5 | Sistem misi, dialog radio dua bahasa, simpan progres | Opus | | Siap dimulai |
 | T6 | Menu, briefing, layar hasil | Sonnet | | Menunggu T5 |
@@ -38,6 +39,8 @@ Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat 
 | 2026-12-22 | Misi 5.1 memakai retakan es terbuka, bukan gua |
 | 2026-12-22 | Naskah Fase 1 disetujui. Dialog harus natural dan humanis, tidak terpotong-potong. Gaya bicara tiap tokoh di `CHARACTERS.md` |
 | 2026-12-22 | Gaya dialog Fase 1 OK. Naskah harus berbentuk skenario: suasana, mimik, dan posisi tokoh menyatu dengan dialog |
+| 2026-12-22 | Tantangan ngarai (T8) OK. Bentuk skenario OK untuk semua fase |
+| 2026-12-22 | Narator hanya kalau diperlukan. Cutscene harus menjelaskan sendiri (`CUTSCENES.md`) |
 
 ## Tantangan ngarai di misi cerita
 | Misi | Tantangan |

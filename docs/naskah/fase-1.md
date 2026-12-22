@@ -68,7 +68,9 @@ Radio di kapal masih terdengar, makin jauh, lalu putus di tengah kata. Hitam. **
 
 ### Buka: apron akademi, pagi
 
-Empat belas tahun kemudian, tetapi tidak ada tulisan yang memberi tahu. Matahari rendah, langit amber, daun merah beterbangan melintasi aspal. Angin laut membunyikan tali tiang bendera: tek, tek, tek. Kamera menempel di aspal. Sepatu bot para senior berjajar seperti pilar, mengilap semua. Di sela-selanya, jauh di belakang, berdiri satu orang dengan helm tua yang kebesaran, menenteng tas.
+Sangat dekat: tangan bersarung memegang sebuah foto kecil yang luntur, lalu memasukkannya ke saku dada. Terdengar seseorang bersenandung, lagu keroncong yang sama, berhenti di kata yang sama saat radio tadi putus. Tidak ada tulisan tahun. Anak itu sudah besar.
+
+Matahari rendah, langit amber, daun merah beterbangan melintasi aspal. Angin laut membunyikan tali tiang bendera: tek, tek, tek. Kamera menempel di aspal. Sepatu bot para senior berjajar seperti pilar, mengilap semua. Di sela-selanya, jauh di belakang, berdiri satu orang dengan helm tua yang kebesaran, menenteng tas.
 
 Raka berdiri paling depan, tangan di belakang punggung, syal merahnya rapi. Gilang di sampingnya dengan topi terbalik, mengunyah permen karet. Togar di belakang mereka, menghalangi matahari.
 

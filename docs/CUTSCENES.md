@@ -12,6 +12,18 @@ Spoiler penuh. Semua cutscene dirender langsung oleh game dengan tampilan yang s
 
 Aturan: bisa dilewati dengan tahan layar, adegan pendek mulai kurang dari satu detik setelah misi, dialog maksimal dua baris dengan subtitle dua bahasa (`LOKALISASI.md`), dan **setiap penutup meninggalkan satu pertanyaan**.
 
+### Narator
+Tidak ada narator. Yang menjelaskan cerita, berurutan: gambar, lalu gerak tokoh, lalu satu kalimat dialog yang wajar, lalu tulisan nama tempat. Narator baru dipertimbangkan kalau penonton uji tetap bingung.
+
+Adegan yang rawan tidak jelas dari gambar saja, dan cara mengatasinya:
+
+| Adegan | Yang bisa membingungkan | Jawaban |
+|---|---|---|
+| Prolog ke 1.1 | Anak di laut itu Bayu, bertahun-tahun kemudian | Foto dan senandung lagu yang sama |
+| 2.1 | Seberapa besar serangannya | Suara penyiar radio |
+| Antara Fase 2 dan 3 | Seluruh dunia diserang dan bersatu | Potongan siaran radio berbagai bahasa di atas gambar kota-kota dunia |
+| Pembuka Fase 6 | Alien ternyata menyelamatkan | Raka yang menjelaskan, dibantu gambar-gambar lama yang diputar ulang |
+
 ## 2. Tiga aturan kamera
 
 Teknik kamera selalu punya arti. Kalau tidak bisa dijelaskan artinya, pakai kamera biasa.

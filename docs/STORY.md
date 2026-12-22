@@ -117,7 +117,7 @@ Kekalahan dan kehilangan.
 | 2.3 Labirin Batu | Pulau karst Raja Ampat | Walet (pengintai cepat) | Terbang rendah, jangan terdeteksi | Raka dan Bayu berdua. Raka mengajarkan salam sayap: goyang tiga kali |
 | 2.4 Elang | Akademi terbakar, senja | Alap | Tahan musuh sampai kadet terakhir pergi | Raka bertahan sendirian dan kena |
 
-Radio terakhir Raka: *"Karam... aku lihat cincinmu."* Semua mengira ia mengigau.
+Radio terakhir Raka: *"Karam... cincinmu. Aku lihat cincinmu."* Semua mengira ia mengigau. Di 2.1, Gilang juga terbungkus saat mencoba menemui ibunya. Naskah lengkap: `naskah/fase-2.md`.
 
 ### Fase 3: SAYAP GABUNGAN
 
@@ -192,15 +192,6 @@ Jantung sudah hancur, tetapi lima komponen damar di pesawat Bayu bisa ditanam se
 Keduanya akhir yang sah. Tidak ada yang "salah".
 
 ## 5. Adegan contoh
-
-> **2.4, akademi terbakar**
-> RAKA: Semua sudah naik?
-> BAYU: Tinggal kamu.
-> RAKA: Bagus. Berarti sesuai rencana.
-> BAYU: Rencana siapa?
-> RAKA: Dulu aku ambil jatah lulusmu. Sekarang impas. Pergi, Karam. Itu perintah senior.
-> *(cahaya amber)*
-> RAKA: ...Karam. Aku lihat cincinmu.
 
 > **6.1, dasar Laut Banda**
 > SEKAR: Foto kecilmu itu. "Baju, enam tahun". Kita kira label pakaian.

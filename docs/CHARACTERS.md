@@ -59,7 +59,7 @@ Dialog harus terdengar seperti orang sungguhan mengobrol, bukan slogan. Baca ker
 | Fase | Yang berubah |
 |---|---|
 | 1 | Bayu: helm tua polos, tergores. Raka: rapi sempurna |
-| 2 | Raka memberikan syalnya. Bayu memakai lencana elang mulai akhir fase |
+| 2 | Raka merobek syalnya jadi dua: separuh membalut tangan kiri Bayu, separuh tetap ia pakai (yang nanti terlihat di leher Cermin). Bayu memakai lencana elang mulai akhir fase |
 | 3 | Seragam gabungan. Tiap orang tetap memakai satu benda dari negaranya |
 | 4 | Garis damar amber mulai tampak di sarung tangan Bayu. Mateo gugur, topi rajutnya disimpan Cole |
 | 5 | Bayu tegak penuh, helm baru. Ia tampak seperti Raka di Fase 1 |
