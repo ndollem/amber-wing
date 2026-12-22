@@ -1,9 +1,11 @@
-// Tahap 2: jet, chase cam, kamera atas, kontrol sentuh.
+// Perakitan: dunia, jet, misil, kamera, input, dan loop.
 import * as THREE from 'three'
 import { Flight, damp, lerp } from './flight'
+import { makeFx } from './fx'
 import { makeUniforms } from './glsl'
 import { makeInput } from './input'
 import { makeJet } from './jet'
+import { AMMO, aimPoint, makeMissiles } from './missiles'
 import { makeSea } from './sea'
 import { makeSky } from './sky'
 import { makeTerrain } from './terrain'
@@ -23,7 +25,20 @@ function start() {
   const camera = new THREE.PerspectiveCamera(FOV, 16 / 9, 4, 20000)
   makeSky(scene, uniforms); makeSea(scene, uniforms)
   const updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms)
-  const flight = new Flight(), input = makeInput(el, $('fire'), $('view'), () => flight.roll())
+  const flight = new Flight(), input = makeInput(el, $('fire'), $('view'), $('missile'), () => flight.roll(), shoot)
+  const fx = makeFx(scene, uniforms)
+  let shake = 0
+  const missiles = makeMissiles(scene, fx, jet.buildMissile, p => { shake = Math.max(shake, Math.min(1, 220 / (p.distanceTo(flight.pos) + 60))) })
+  const pips = Array.from({ length: AMMO }, () => $('ammo').appendChild(document.createElement('i')))
+  const aim = new THREE.Vector3(), ray = new THREE.Vector3()
+  function shoot() {
+    if (input.top) {
+      // dari atas: titik di depan jet ke arah reticle
+      ray.subVectors(jet.reticle.position, flight.pos).setY(0).normalize()
+      aim.copy(flight.pos).addScaledVector(ray, 330 + flight.speed); aim.y = Math.max(0, heightAt(aim.x, aim.z))
+    } else aimPoint(camera.position, ray.subVectors(jet.reticle.position, camera.position).normalize(), 640, aim)
+    missiles.fire(jet.group, flight.speed, aim)
+  }
 
   // ~360 baris pixel, dibesarkan dengan kelipatan bulat supaya grid pixelnya rata
   const resize = () => {
@@ -40,24 +55,28 @@ function start() {
   const eul = new THREE.Euler(0, 0, 0, 'YXZ'), off = new THREE.Vector3(), chaseP = new THREE.Vector3(), topP = new THREE.Vector3(), aimTop = new THREE.Vector3()
 
   function step(dt: number) {
-    time += dt
+    time += dt; uniforms.uTime.value = time
     // sebelum disentuh, jet melenggang sendiri
     if (!input.used) { idle += dt; input.x = Math.sin(idle * 0.5) * 0.35; input.y = Math.sin(idle * 0.37) * 0.12 }
     flight.step(dt, input)
     const f = flight, g = jet.group
     g.position.copy(f.pos); g.rotation.set(f.pitch, f.yaw - f.turn * 0.12, f.bank + f.spin); jet.trailStep(dt)
+    missiles.step(dt); fx.step(dt); shake = Math.max(0, shake - dt * 1.8)
     // kamera mengejar dengan sedikit jeda; barrel roll sengaja tidak diikuti
     camYaw = lerp(camYaw, f.yaw, damp(4.5, dt)); camPitch = lerp(camPitch, f.pitch * 0.75, damp(3.5, dt)); camRoll = lerp(camRoll, f.bank * 0.45, damp(3.5, dt))
     topT = Math.min(1, Math.max(0, topT + (input.top ? dt : -dt) / SWITCH_TIME))
   }
 
-  function draw() {
+  /** posisi kamera dan reticle; dipisah dari render supaya bisa disimulasikan cepat */
+  function place() {
     const f = flight, top = topT * topT * (3 - 2 * topT)
     chaseQ.setFromEuler(eul.set(camPitch - 0.05, camYaw, camRoll))
     chaseP.copy(f.pos).add(off.set(0, 9.5, 50 + f.burn * 9).applyQuaternion(chaseQ))
     chaseP.y = Math.max(chaseP.y, heightAt(chaseP.x, chaseP.z) + 22, 22)
     topP.copy(f.pos); topP.y += TOP_HEIGHT
     camera.position.lerpVectors(chaseP, topP, top); camera.quaternion.slerpQuaternions(chaseQ, topQ, top)
+    const s = shake * shake * 3.5
+    camera.position.x += Math.sin(time * 61) * s; camera.position.y += Math.sin(time * 73 + 1) * s
     camera.fov = FOV + f.burn * 7 * (1 - top); camera.updateProjectionMatrix()
 
     // reticle: di depan jet pada chase, di sekitar jet pada kamera atas
@@ -66,9 +85,14 @@ function start() {
     const m = Math.hypot(f.sx, f.sy)
     aimTop.set(-Math.sin(f.yaw), 0, -Math.cos(f.yaw)).multiplyScalar(Math.max(0, 1 - m * 3)).add(off.set(f.sx, 0, f.sy)).multiplyScalar(95).add(f.pos)
     jet.reticle.position.lerp(aimTop, top)
+  }
 
+  function draw() {
+    place()
+    const f = flight
     jet.u.uBurn.value = f.burn; jet.u.uGround.value.y = Math.max(0, heightAt(f.pos.x, f.pos.z))
-    uniforms.uCam.value.copy(camera.position); uniforms.uTime.value = time
+    uniforms.uCam.value.copy(camera.position)
+    pips.forEach((p, i) => { p.className = i < missiles.ammo ? 'on' : '' })
     updateTerrain(camera.position)
     renderer.render(scene, camera)
   }
@@ -80,15 +104,18 @@ function start() {
   if (q.has('sim')) {
     input.used = true; input.x = num('sx', 0); input.y = num('sy', 0); input.burner = num('ab', 0) > 0; input.top = num('top', 0) > 0
     const n = Math.round(num('sim', 0) * 60), rollAt = n - Math.round(num('roll', -1) * 60)
+    // fire=2.5,1 : tembak pada 2.5 dan 1 detik sebelum gambar diambil
+    const shots = (q.get('fire') ?? '').split(',').filter(Boolean).map(s => n - Math.round(Number(s) * 60))
     let clear = 1e9, maxY = 0, maxTurn = 0
     for (let i = 0; i < n; i++) {
       if (i === rollAt) flight.roll()
+      if (shots.includes(i) || (q.has('wander') && i % 40 === 0)) { place(); shoot() }
       if (q.has('wander')) { input.x = Math.sin(i * 0.004) * Math.sin(i * 0.0013) * 1.5; input.y = Math.sin(i * 0.0061) }
       step(1 / 60)
       clear = Math.min(clear, flight.pos.y - Math.max(0, heightAt(flight.pos.x, flight.pos.z))); maxY = Math.max(maxY, flight.pos.y); maxTurn = Math.max(maxTurn, flight.pitch)
     }
     draw()
-    document.body.dataset.ready = JSON.stringify({ clear: +clear.toFixed(1), maxY: +maxY.toFixed(0), maxPitch: +maxTurn.toFixed(2), speed: +flight.speed.toFixed(0) })
+    document.body.dataset.ready = JSON.stringify({ clear: +clear.toFixed(1), maxY: +maxY.toFixed(0), maxPitch: +maxTurn.toFixed(2), speed: +flight.speed.toFixed(0), fired: missiles.fired, hits: missiles.hits })
     return
   }
   let last = performance.now(), frames = 0, mark = last
@@ -97,7 +124,7 @@ function start() {
     draw(); frames++
     if (now - mark > 1000) {
       $('fps').textContent = `${Math.round((frames * 1000) / (now - mark))} fps`; frames = 0; mark = now
-      el.dataset.state = JSON.stringify({ tris: renderer.info.render.triangles, calls: renderer.info.render.calls, sx: flight.sx, yaw: flight.yaw, speed: flight.speed, top: topT })
+      el.dataset.state = JSON.stringify({ tris: renderer.info.render.triangles, calls: renderer.info.render.calls, sx: flight.sx, yaw: flight.yaw, speed: flight.speed, top: topT, ammo: missiles.ammo, hits: missiles.hits })
     }
     requestAnimationFrame(frame)
   })

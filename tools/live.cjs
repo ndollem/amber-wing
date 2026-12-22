@@ -19,6 +19,8 @@ const { chromium, devices } = require('playwright')
   await touch('touchEnd', []); await p.waitForTimeout(700); await state('semua dilepas')
   await touch('touchStart', [F]); await touch('touchEnd', []); await p.waitForTimeout(450)
   await p.screenshot({ path: out + '/live2.png' })
+  for (let i = 0; i < 6; i++) { await p.tap('#missile'); await p.waitForTimeout(120) }
+  await state('6x tap misil'); await p.waitForTimeout(5000); await state('6 detik kemudian')
   await p.tap('#view'); await p.waitForTimeout(1500); await state('kamera atas')
   await b.close()
 })()

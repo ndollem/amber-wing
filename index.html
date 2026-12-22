@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Jet autumn flight</title>
-<meta name="claude:search" content="A low-resolution pixel-art 3D flight over an autumn archipelago at sunset. Drag to steer a fighter jet over islands, forests, sea and clouds, tap to barrel roll, hold for afterburner, and switch between a chase view and a top-down view. A work-in-progress arcade jet flying game.">
+<meta name="claude:search" content="A low-resolution pixel-art 3D flight over an autumn archipelago at sunset. Drag to steer a fighter jet over islands, forests, sea and clouds, tap to barrel roll, hold for afterburner, fire missiles that blow up on land and water, and switch between a chase view and a top-down view. A work-in-progress arcade jet flying game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#1c1e39;color:#f6e7d8;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;overscroll-behavior:none}
@@ -16,12 +16,17 @@ button:focus-visible{outline:3px solid #f6c767}
 #fire{right:22px;bottom:22px;width:92px;height:92px}
 #fire small{display:block;font-size:13px}
 #view{right:130px;bottom:22px;width:76px;height:52px}
+#missile{right:22px;bottom:126px;width:92px;height:76px}
+#ammo{display:flex;gap:5px;justify-content:center;margin-top:6px}
+#ammo i{width:7px;height:16px;border:1px solid #f6e7d8}
+#ammo i.on{background:linear-gradient(#e0341f 5px,#f6e7d8 5px)}
 </style>
 </head>
 <body>
 <div id="load">Menyusun kepulauan…</div>
 <div id="fps"></div>
 <button id="fire" type="button">Roll<small>tahan: burner</small></button>
+<button id="missile" type="button">Misil<div id="ammo"></div></button>
 <button id="view" type="button">Kamera</button>
 <script type="module" src="/src/main.ts"></script>
 </body>

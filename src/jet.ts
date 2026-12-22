@@ -81,6 +81,13 @@ function jetGeometry() {
   return b.geometry()
 }
 
+function missileGeometry() {
+  const b = new Builder()
+  b.loft([ring(0, 0, -2.6, 0.03, 0.03, 6), ring(0, 0, -1.8, 0.24, 0.24, 6), ring(0, 0, 1.6, 0.24, 0.24, 6)], M.White)
+  for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) plate(b, [x * 0.2, y * 0.2, 0.6], [x * 0.2, y * 0.2, 1.6], [x * 0.85, y * 0.85, 1.3], [x * 0.85, y * 0.85, 1.8], [y, x, 0], 0.07, 0.04, M.Red)
+  return b.geometry()
+}
+
 const TRAIL = 110, TRAIL_DT = 1 / 40
 
 export function makeJet(scene: THREE.Scene, uniforms: Uniforms) {
@@ -205,9 +212,18 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms) {
 
   const tmp = new THREE.Vector3()
   let acc = 0, started = false
+  const mGeo = missileGeometry()
+  /** misil memakai material dan api yang sama dengan jet */
+  const buildMissile = () => {
+    const m = new THREE.Group(), fl = new THREE.Mesh(flameGeo, flameMat)
+    fl.position.z = 1.6; fl.scale.setScalar(0.45)
+    m.add(new THREE.Mesh(mGeo, body.material), new THREE.Mesh(mGeo, outline.material), fl); m.scale.setScalar(1.5)
+    for (const k of m.children) k.frustumCulled = false
+    return m
+  }
   const tipAt = (s: number) => group.localToWorld(tmp.set(TIP[0] * (s ? 1 : -1), TIP[1], TIP[2]))
   return {
-    group, reticle, u,
+    group, reticle, u, buildMissile,
     /** panggil setelah transform group diset untuk frame ini */
     trailStep(dt: number) {
       group.updateMatrixWorld(true)

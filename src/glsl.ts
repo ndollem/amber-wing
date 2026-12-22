@@ -10,7 +10,7 @@ export const c = (hex: string) => {
 const v3 = (v: THREE.Vector3) => `vec3(${v.x.toFixed(5)},${v.y.toFixed(5)},${v.z.toFixed(5)})`
 
 export function makeUniforms(w: World) {
-  return { uHeight: { value: w.height }, uInfo: { value: w.info }, uSpecies: { value: w.species }, uBrush: { value: w.brush }, uTime: { value: 0 }, uCam: { value: new THREE.Vector3() } }
+  return { uHeight: { value: w.height }, uInfo: { value: w.info }, uSpecies: { value: w.species }, uBrush: { value: w.brush }, uTime: { value: 0 }, uCam: { value: new THREE.Vector3() }, uFlash: { value: new THREE.Vector4() } }
 }
 export type Uniforms = ReturnType<typeof makeUniforms>
 
@@ -20,6 +20,7 @@ precision highp sampler2D;
 uniform sampler2D uHeight, uInfo, uSpecies, uBrush;
 uniform float uTime;
 uniform vec3 uCam;
+uniform vec4 uFlash; // posisi ledakan terakhir + intensitas
 const vec3 L = ${v3(LIGHT)};
 const vec3 SUN = ${v3(SUN)};
 const float WORLD = ${WORLD}.0;
@@ -56,6 +57,10 @@ vec3 skyBase(vec3 d){
   return mix(r, h3, smoothstep(0.55, 0.85, e));
 }
 vec3 haze(vec3 col, vec3 wp, float far){
+  if (uFlash.w > 0.0) { // ledakan menerangi sekitarnya
+    float g = uFlash.w * exp(-length(wp - uFlash.xyz) / 190.0);
+    col = mix(col, col * 0.55 + ${c('#ffc86a')} * 0.62, bands(min(g, 1.0), 6.0));
+  }
   vec3 v = wp - uCam;
   float d = length(v) / far;
   float a = bands(clamp(1.0 - exp(-d * d * 2.9), 0.0, 1.0), 9.0);
