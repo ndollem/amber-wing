@@ -8,7 +8,7 @@ import { damp, type Flight } from './flight'
 import type { Fx } from './fx'
 import { COMMON, FRAG, c, type Uniforms } from './glsl'
 import { RES } from './jet'
-import { beep, buzz } from './sound'
+import { beep, buzz, flareSound, flyby } from './sound'
 import { heightAt } from './world'
 
 /** sisa waktu (detik) sebelum kena, saat roll dianggap tepat */
@@ -87,13 +87,13 @@ export function makeThreats(scene: THREE.Scene, uniforms: Uniforms, fx: Fx, enem
     /** dipanggil saat barrel roll benar-benar dimulai */
     rolled() {
       if (!chasing() || m.tti > 3) return
-      if (api.now) { m.target = null; m.t = LIFE - 1.1; stats.dodged++; ui.say('Lolos!', true); beep(880, 0.16, 0.05, 1760); buzz(30) }
+      if (api.now) { m.target = null; m.t = LIFE - 1.1; stats.dodged++; ui.say('Lolos!', true); flyby(); beep(880, 0.16, 0.05, 1760); buzz(30) }
       else if (m.tti > WINDOW.early) { stats.early++; ui.say('Terlalu cepat!', false) }
       else { stats.late++; ui.say('Terlambat!', false) }
     },
     flare() {
       if (api.flares <= 0 || down) return
-      api.flares--; beep(700, 0.12, 0.04, 300)
+      api.flares--; flareSound()
       const fx_ = -Math.sin(flight.yaw), fz = -Math.cos(flight.yaw)
       for (let i = 0; i < 6; i++) {
         const s = (i - 2.5) * 13

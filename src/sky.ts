@@ -27,10 +27,10 @@ export function makeSky(scene: THREE.Scene, uniforms: Uniforms) {
         vec2 p = v.xz / (v.y + 0.16);
         p = mat2(0.80, 0.60, -0.60, 0.80) * p;
         p.y += 0.12 * sin(p.x * 0.7);
-        float n = textureLod(uBrush, vec2(p.x * 0.026, p.y * 0.62), 0.0).g * 0.55
-                + textureLod(uBrush, vec2(p.x * 0.05 + 0.3, p.y * 1.7), 0.0).g * 0.45;
+        float n = textureLod(uBrush, vec2(p.x * 0.026, p.y * 0.8), 0.0).g * 0.55
+                + textureLod(uBrush, vec2(p.x * 0.05 + 0.3, p.y * 2.3), 0.0).g * 0.45;
         float brk = textureLod(uBrush, p * 0.05 + 0.6, 0.0).g;
-        float m = (n - 0.555 + (brk - 0.5) * 0.32) * smoothstep(0.015, 0.1, v.y);
+        float m = (n - 0.572 + (brk - 0.5) * 0.32) * smoothstep(0.015, 0.1, v.y);
         float inSun = front ? smoothstep(0.9, 1.2, r) : 1.0;
         vec3 hi = mix(${c('#d79aa8')}, ${c('#fbd9a4')}, smoothstep(0.25, 0.95, s));
         vec3 lo = mix(${c('#a985b3')}, ${c('#eab99b')}, smoothstep(0.25, 0.95, s));

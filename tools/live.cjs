@@ -11,10 +11,11 @@ const { chromium, devices } = require('playwright')
   const state = async l => { await p.waitForTimeout(1300); console.log(l, await p.getAttribute('canvas', 'data-state')) }
   const box = await p.locator('#fire').boundingBox(), F = { x: box.x + 40, y: box.y + 40, id: 2 }
   const S0 = { x: 200, y: 200, id: 1 }, S1 = { x: 250, y: 190, id: 1 }
-  await state('awal')
+  await state('awal'); await p.screenshot({ path: out + '/live-judul.png' })
   if (process.argv[3] === 'dodge') {
     // tekan Roll begitu tombolnya menyala, dan tahan: roll harus jalan saat ditekan, bukan saat dilepas
     await touch('touchStart', [S0]); await touch('touchEnd', [])
+    console.log('tombol suara:', await p.textContent('#sound')); await p.tap('#sound'); console.log('sesudah tap:', await p.textContent('#sound')); await p.tap('#sound')
     for (let i = 0; i < 2; i++) {
       await p.waitForSelector('#fire.now', { timeout: 30000 })
       await touch('touchStart', [F]); await p.waitForTimeout(450)

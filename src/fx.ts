@@ -2,6 +2,7 @@
 // CPU hanya menulis data saat lahir; seluruh gerak dan warna dihitung di shader dari umur.
 import * as THREE from 'three'
 import { COMMON, FRAG, c, type Uniforms } from './glsl'
+import { boom } from './sound'
 import { VIEW } from './terrain'
 
 export const enum P { Trail, Fire, Smoke, Foam, Spark, Flash, Drop }
@@ -117,6 +118,7 @@ export function makeFx(scene: THREE.Scene, uniforms: Uniforms) {
   return {
     trail: (p: THREE.Vector3) => puff(P.Trail, p.x + rnd(-0.6, 0.6), p.y + rnd(-0.6, 0.6), p.z + rnd(-0.6, 0.6), rnd(-1.5, 1.5), rnd(-0.5, 2.5), rnd(-1.5, 1.5), rnd(1.7, 2.6), rnd(1.1, 1.7), rnd(3, 5.4)),
     land(x: number, y: number, z: number) {
+      boom('land', [x, y, z])
       flash = 1; uniforms.uFlash.value.set(x, y + 15, z, 1)
       puff(P.Flash, x, y + 12, z, 0, 0, 0, 0.13, 34, 58)
       ring(R.Ground, x, y, z, 175, 1.15); ring(R.Ground, x, y, z, 105, 1.2, 0.12); ring(R.Air, x, y + 15, z, 95, 0.75)
@@ -126,6 +128,7 @@ export function makeFx(scene: THREE.Scene, uniforms: Uniforms) {
     },
     /** musuh kena di udara */
     kill(p: THREE.Vector3) {
+      boom('kill', [p.x, p.y, p.z])
       flash = 0.6; uniforms.uFlash.value.set(p.x, p.y, p.z, 0.6)
       puff(P.Flash, p.x, p.y, p.z, 0, 0, 0, 0.13, 24, 44); ring(R.Air, p.x, p.y, p.z, 110, 0.8); ring(R.Air, p.x, p.y, p.z, 62, 0.8, 0.1)
       for (let i = 0; i < 15; i++) puff(P.Fire, p.x, p.y, p.z, rnd(-60, 60), rnd(-50, 60), rnd(-60, 60), rnd(0.7, 1.2), 8, rnd(13, 23), rnd(0.02, 0.1))
@@ -149,12 +152,14 @@ export function makeFx(scene: THREE.Scene, uniforms: Uniforms) {
     },
     /** misil udara yang tidak mengenai apa pun */
     air(x: number, y: number, z: number) {
+      boom('air', [x, y, z])
       puff(P.Flash, x, y, z, 0, 0, 0, 0.12, 14, 26); ring(R.Air, x, y, z, 62, 0.6)
       for (let i = 0; i < 9; i++) puff(P.Fire, x, y, z, rnd(-34, 34), rnd(-34, 34), rnd(-34, 34), rnd(0.5, 0.9), 5, rnd(9, 15), rnd(0.02, 0.08))
       for (let i = 0; i < 8; i++) puff(P.Smoke, x, y, z, rnd(-22, 22), rnd(-14, 24), rnd(-22, 22), rnd(2.2, 3.6), 5, rnd(11, 18), rnd(0.2, 0.4))
       for (let i = 0; i < 16; i++) puff(P.Spark, x, y, z, rnd(-70, 70), rnd(-40, 80), rnd(-70, 70), rnd(0.6, 1.3), rnd(0.7, 1.5), 0.5)
     },
     water(x: number, z: number) {
+      boom('water', [x, 0, z])
       flash = 0.35; uniforms.uFlash.value.set(x, 10, z, 0.35)
       ring(R.Ground, x, 0, z, 150, 1.3); ring(R.Ground, x, 0, z, 92, 1.3, 0.14); ring(R.Foam, x, 0, z, 78, 6)
       for (let i = 0; i < 34; i++) { const a = rnd(0, 6.28), v = rnd(1, 24), up = rnd(12, 105); puff(P.Foam, x, 1, z, Math.cos(a) * v, up, Math.sin(a) * v, rnd(1.9, 3.2), 5, rnd(12, 21) * (1.2 - up / 190), rnd(0, 0.14)) }

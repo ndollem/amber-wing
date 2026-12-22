@@ -2,6 +2,7 @@
 import * as THREE from 'three'
 import type { Enemies, Enemy } from './enemies'
 import type { Fx } from './fx'
+import { launch } from './sound'
 import { heightAt } from './world'
 
 export const AMMO = 4
@@ -23,7 +24,7 @@ export function makeMissiles(scene: THREE.Scene, fx: Fx, enemies: Enemies, build
     fire(jet: THREE.Object3D, speed: number, target: THREE.Vector3, ground: boolean, prey: Enemy | null) {
       const m = pool.find(p => !p.on)
       if (!m || api.ammo <= 0 || gap > 0) return false
-      api.ammo--; api.fired++; gap = GAP; side = -side
+      launch(); api.ammo--; api.fired++; gap = GAP; side = -side
       m.on = m.mesh.visible = true; m.t = 0; m.puff = 0; m.speed = speed + 25
       m.mesh.position.copy(jet.localToWorld(v.set(4.2 * side, -0.9, 1)))
       m.dir.set(0, 0, -1).applyQuaternion(jet.quaternion); m.target.copy(target)

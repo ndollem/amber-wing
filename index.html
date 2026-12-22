@@ -32,6 +32,11 @@ button:focus-visible{outline:3px solid #f6c767}
 #flares{display:flex;gap:6px;justify-content:center;margin-top:5px}
 #flares i{width:9px;height:9px;border:1px solid #f6e7d8}
 #flares i.on{background:#ffd766}
+#sound{right:14px;top:10px;height:44px;padding:0 12px}
+#title{position:fixed;left:0;right:0;top:9%;text-align:center;pointer-events:none;text-shadow:3px 3px #1c1e39;transition:opacity .5s}
+#title.off{opacity:0}
+#title h1{margin:0;font-size:clamp(38px,9vw,76px);line-height:1.05;color:#ffd766;letter-spacing:.04em}
+#title p{display:inline-block;margin:10px 0 0;padding:4px 12px;font-size:17px;background:#1c1e39c0;text-shadow:none}
 #ammo{display:flex;gap:5px;justify-content:center;margin-top:6px}
 #ammo i{width:7px;height:16px;border:1px solid #f6e7d8}
 #ammo i.on{background:linear-gradient(#e0341f 5px,#f6e7d8 5px)}
@@ -40,6 +45,7 @@ button:focus-visible{outline:3px solid #f6c767}
 <body>
 <div id="load">Menyusun kepulauan…</div>
 <canvas id="cockpit"></canvas>
+<div id="title"><h1>AMBER WING</h1><p>Sentuh dan geser untuk terbang</p></div>
 <div id="fps"></div>
 <div id="downs">Musuh jatuh 0</div>
 <div id="hp" aria-label="Kondisi jet"></div>
@@ -47,6 +53,7 @@ button:focus-visible{outline:3px solid #f6c767}
 <button id="fire" type="button">Roll<small>tahan: burner</small></button>
 <button id="missile" type="button">Misil<div id="ammo"></div></button>
 <button id="flare" type="button">Flare<div id="flares"></div></button>
+<button id="sound" type="button"></button>
 <button id="view" type="button">Kamera</button>
 <script type="module" src="/src/main.ts"></script>
 </body>

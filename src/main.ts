@@ -10,8 +10,9 @@ import { RES, makeJet } from './jet'
 import { AMMO, castGround, makeMissiles } from './missiles'
 import { makeSea } from './sea'
 import { makeSky } from './sky'
+import { beep, buzz, engine, isMuted, listen, toggleMute, whoosh } from './sound'
 import { FLARES, HP, makeThreats } from './threats'
-import { makeTerrain } from './terrain'
+import { makeTerrain, setQuality } from './terrain'
 import { buildWorld, heightAt } from './world'
 
 const $ = (id: string) => document.getElementById(id)!
@@ -29,7 +30,7 @@ function start() {
   makeSky(scene, uniforms); makeSea(scene, uniforms)
   const updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms)
   const flight = new Flight(), input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), {
-    roll: () => { if (!threats.down && flight.roll()) threats.rolled() },
+    roll: () => { if (!threats.down && flight.roll()) { whoosh(); threats.rolled() } },
     missile: shoot, flare: () => threats.flare(), heading: () => flight.yaw, urgent: () => threats.urgent,
   })
   const fx = makeFx(scene, uniforms)
@@ -43,6 +44,8 @@ function start() {
     say: (text, good) => { const m = $('msg'); m.textContent = text; m.className = good ? 'good' : 'bad'; sayT = 1.1 },
     shake: s => { shake = Math.max(shake, s) },
   })
+  const mute = $('sound'), showMute = () => { mute.textContent = isMuted() ? 'Suara: mati' : 'Suara: nyala' }
+  showMute(); mute.addEventListener('click', () => { toggleMute(); showMute() })
   const hearts = Array.from({ length: HP }, () => $('hp').appendChild(document.createElement('i')))
   const flarePips = Array.from({ length: FLARES }, () => $('flares').appendChild(document.createElement('i')))
   const pips = Array.from({ length: AMMO }, () => $('ammo').appendChild(document.createElement('i')))
@@ -66,13 +69,14 @@ function start() {
   }
   addEventListener('resize', resize); resize()
 
-  let shown = 0, time = 0, topT = 0, cockT = 0, cock = 0, camYaw = 0, camPitch = 0, camRoll = 0, idle = 0
+  let playing = false, shown = 0, time = 0, topT = 0, cockT = 0, cock = 0, camYaw = 0, camPitch = 0, camRoll = 0, idle = 0
   const sight = new THREE.Vector2(), cockQ = new THREE.Quaternion(), cockP = new THREE.Vector3(), chaseQ = new THREE.Quaternion(), topQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0))
   const eul = new THREE.Euler(0, 0, 0, 'YXZ'), off = new THREE.Vector3(), chaseP = new THREE.Vector3(), topP = new THREE.Vector3(), aimTop = new THREE.Vector3(), crashP = new THREE.Vector3()
 
   function step(dt: number) {
     time += dt; uniforms.uTime.value = time
-    // sebelum disentuh, jet melenggang sendiri
+    // sebelum disentuh, jet melenggang sendiri di belakang layar judul
+    if (input.used && !playing) { playing = true; document.getElementById('title')?.classList.add('off'); beep(660, 0.09, 0.03); buzz(20) }
     if (!input.used) { idle += dt; input.x = Math.sin(idle * 0.5) * 0.35; input.y = Math.sin(idle * 0.37) * 0.12 }
     if (!threats.down) flight.step(dt, input); else if (threats.down < 3) flight.fall(dt)
     const f = flight, g = jet.group
@@ -106,7 +110,7 @@ function start() {
       camera.position.copy(crashP); camera.position.y = Math.max(crashP.y + 14 * threats.down, heightAt(crashP.x, crashP.z) + 30)
       camera.lookAt(f.pos)
     }
-    const s = shake * shake * 3.5
+    const s = shake * shake * 3.5 + (threats.down ? 0 : flight.burn * 0.16 * (1 - top))
     camera.position.x += Math.sin(time * 61) * s; camera.position.y += Math.sin(time * 73 + 1) * s
     camera.fov = FOV + f.burn * 7 * (1 - top); 
     // titik bidik kokpit ada di atas tengah layar, karena bagian bawah tertutup panel
@@ -161,7 +165,9 @@ function start() {
   const q = new URLSearchParams(location.search), num = (k: string, d: number) => Number(q.get(k) ?? d)
   flight.pos.set(num('x', 2600), num('y', 280), num('z', 9000)); flight.yaw = camYaw = num('yaw', 0.4)
   $('load').remove()
+  if (q.has('q')) setQuality(num('q', 2))
   if (q.has('sim')) {
+    $('title').remove()
     input.used = true; input.x = num('sx', 0); input.y = num('sy', 0); input.burner = num('ab', 0) > 0; input.top = num('top', 0) > 0; input.cockpit = num('cock', 0) > 0; input.ax = flight.ax = num('ax', -Math.sin(flight.yaw) * 0.5); input.ay = flight.ay = num('ay', -Math.cos(flight.yaw) * 0.5)
     const n = Math.round(num('sim', 0) * 60), rollAt = n - Math.round(num('roll', -1) * 60)
     // fire=2.5,1 : tembak pada 2.5 dan 1 detik sebelum gambar diambil
@@ -199,13 +205,18 @@ function start() {
     document.body.dataset.ready = JSON.stringify({ clear: +clear.toFixed(1), maxY: +maxY.toFixed(0), maxPitch: +maxTurn.toFixed(2), speed: +flight.speed.toFixed(0), fired: missiles.fired, hits: missiles.hits, miss: +missiles.miss.toFixed(1), over12: missiles.over12, foe: threats.stats, hp: threats.hp, downs: enemies.downs, enemyClear: +enemyClear.toFixed(0), dashMs: +dashMs.toFixed(2), yaw: +flight.yaw.toFixed(2) })
     return
   }
-  let last = performance.now(), frames = 0, mark = last
+  let slow = 0, quality = 2, last = performance.now(), frames = 0, mark = last
   requestAnimationFrame(function frame(now) {
     const dt = Math.min(0.05, Math.max(0, now - last) / 1000); last = now
     if (q.has('foe')) threats.hurry()
     step(dt); place(); track(dt); draw(); instruments(dt); frames++
+    listen(camera); engine(flight.burn, flight.turn, cock * (1 - topT), topT, threats.down > 0)
     if (now - mark > 1000) {
-      $('fps').textContent = `${Math.round((frames * 1000) / (now - mark))} fps`; frames = 0; mark = now
+      const fps = Math.round((frames * 1000) / (now - mark)); frames = 0; mark = now
+      // HP tidak kuat? kurangi pohon. Tiga detik berturut-turut supaya tidak bereaksi pada sendatan sesaat
+      slow = fps < 40 && playing ? slow + 1 : 0
+      if (slow >= 3 && quality > 0) { setQuality(--quality); slow = 0 }
+      $('fps').textContent = `${fps} fps${quality < 2 ? ` / ringan ${2 - quality}` : ''}`
       el.dataset.state = JSON.stringify({ tris: renderer.info.render.triangles, calls: renderer.info.render.calls, sx: flight.sx, yaw: flight.yaw, speed: flight.speed, top: topT, ax: flight.ax, ay: flight.ay, ammo: missiles.ammo, hits: missiles.hits, downs: enemies.downs, foe: threats.stats, hp: threats.hp })
     }
     requestAnimationFrame(frame)

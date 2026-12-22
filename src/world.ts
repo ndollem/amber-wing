@@ -68,8 +68,8 @@ function buildMaps() {
       const inland = smooth(0.02, 0.26, c)
       const mount = smooth(-0.02, 0.24, fbm(u, v, 4, 3, 20))
       const r = 1 - Math.abs(fbm(wu, wv, 11, 5, 30)) * 2.4
-      const ridge = Math.max(0, r) ** 2
-      h = 62 * (1 - Math.exp(-c * 6)) + inland * (70 * (0.5 + 1.3 * fbm(u, v, 20, 4, 40)) + mount * (70 + ridge * 250) + mount * smooth(0.1, 0.7, ridge) * 95 * (0.5 - 1.6 * Math.abs(fbm(wu, wv, 34, 4, 45))))
+      const r2 = Math.max(0, r) ** 2, ridge = (1.3 * r2) / (1 + 0.55 * r2) // puncak dibulatkan
+      h = 62 * (1 - Math.exp(-c * 6)) + inland * (70 * (0.5 + 1.3 * fbm(u, v, 20, 4, 40)) + mount * (70 + ridge * 250) + mount * smooth(0.1, 0.7, ridge) * 80 * (0.5 - 1.6 * Math.abs(fbm(wu, wv, 34, 4, 45))))
     } else h = -75 * (1 - Math.exp(c * 7))
     H[j * N + i] = h
   }

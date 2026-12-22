@@ -4,6 +4,7 @@ import * as THREE from 'three'
 import { damp, lerp, terrainSlope } from './flight'
 import type { Fx } from './fx'
 import { COMMON, c, type Uniforms } from './glsl'
+import { beep } from './sound'
 import { makeJet } from './jet'
 import { heightAt } from './world'
 
@@ -151,7 +152,10 @@ export function makeEnemies(scene: THREE.Scene, uniforms: Uniforms, fx: Fx, onCr
         }
         kinds.setX(i, kind)
       })
-      if (best !== locking) { locking = best; lockT = 0 } else if (best) lockT += dt
+      if (best !== locking) { locking = best; lockT = 0 } else if (best) {
+        const was = lockT; lockT += dt
+        if (was < LOCK_TIME && lockT >= LOCK_TIME) { beep(1320, 0.05, 0.03); beep(1760, 0.09, 0.03) } // terkunci
+      }
       list.forEach(({ e }, i) => { if (e === locking) kinds.setX(i, lockT >= LOCK_TIME ? 3 : 2) })
       kinds.needsUpdate = spots.needsUpdate = true
     },

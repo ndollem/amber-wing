@@ -68,9 +68,13 @@ const SPHERE = new THREE.Sphere(new THREE.Vector3(CHUNK / 2, 180, CHUNK / 2), CH
 // Pohon = satu quad per tajuk, diarsir seperti bola: murah dan bentuknya mirip gumpalan cat di footage.
 const DENS = /* glsl */ `
 in vec4 aPos; in vec4 aAttr;
-float density(float d){ return clamp(pow(850.0 / max(d, 1.0), 1.55), 0.035, 1.0); }
+uniform float uNear; // jarak hutan penuh; di luar itu pohon makin jarang tapi makin besar
+float density(float d){ return clamp(pow(uNear / max(d, 1.0), 1.55), 0.035, 1.0); }
 `
-const density = (d: number) => Math.min(1, Math.max(0.035, (850 / Math.max(d, 1)) ** 1.55))
+const near = { value: 850 }
+const density = (d: number) => Math.min(1, Math.max(0.035, (near.value / Math.max(d, 1)) ** 1.55))
+/** 2 = penuh, 0 = paling ringan */
+export const setQuality = (q: number) => { near.value = [380, 580, 850][q] }
 
 const treeMat = (uniforms: Uniforms) => new THREE.ShaderMaterial({
   glslVersion: THREE.GLSL3, uniforms,
@@ -137,7 +141,8 @@ const shadowMat = (uniforms: Uniforms) => new THREE.ShaderMaterial({
   }`,
 })
 
-export function makeTerrain(scene: THREE.Scene, world: World, uniforms: Uniforms) {
+export function makeTerrain(scene: THREE.Scene, world: World, base: Uniforms) {
+  const uniforms = { ...base, uNear: near }
   const lods = [64, 32, 16, 8].map(grid), tMat = terrainMat(uniforms), trMat = treeMat(uniforms), shMat = shadowMat(uniforms)
   const quad = new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3)
   const items = world.trees.map((t, k) => {
@@ -164,7 +169,7 @@ export function makeTerrain(scene: THREE.Scene, world: World, uniforms: Uniforms
       it.ground.geometry = lods[d < 800 ? 0 : d < 1900 ? 1 : d < 3400 ? 2 : 3]
       it.g.instanceCount = Math.ceil(it.count * Math.min(1, density(d) * 1.12))
       it.trees.visible = it.count > 0
-      it.shadows.visible = it.count > 0 && d < 900
+      it.shadows.visible = it.count > 0 && d < near.value + 50
     }
   }
 }
