@@ -5,7 +5,7 @@ import { COMMON, FRAG, c, type Uniforms } from './glsl'
 import { boom } from './sound'
 import { HAZE } from './world'
 
-export const enum P { Trail, Fire, Smoke, Foam, Spark, Flash, Drop }
+export const enum P { Trail, Fire, Smoke, Foam, Spark, Flash, Drop, Pebble, Dust }
 const enum R { Ground, Air, Foam }
 const MAX = 1800, RINGS = 24
 const rnd = (a: number, b: number) => a + Math.random() * (b - a)
@@ -24,8 +24,8 @@ export function makeFx(scene: THREE.Scene, uniforms: Uniforms) {
     void main(){
       float t = uTime - aA.w; a = t / aB.w; k = aC.z; seed = aC.w; q = position.xy * 1.15;
       if (a < 0.0 || a >= 1.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
-      float drag = k == 2.0 ? 1.1 : k == 1.0 ? 3.2 : k == 4.0 || k == 6.0 ? 0.5 : k == 3.0 ? 0.9 : 2.0;
-      float grav = k == 4.0 ? 60.0 : k == 6.0 ? 75.0 : k == 3.0 ? 30.0 : 0.0;
+      float drag = k == 2.0 ? 1.1 : k == 1.0 ? 3.2 : k == 4.0 || k == 6.0 || k == 7.0 ? 0.5 : k == 3.0 ? 0.9 : 2.0;
+      float grav = k == 4.0 ? 60.0 : k == 6.0 || k == 7.0 ? 75.0 : k == 3.0 ? 30.0 : 0.0;
       vec3 p = aA.xyz + aB.xyz * (1.0 - exp(-drag * t)) / drag; p.y -= 0.5 * grav * t * t;
       if (k == 2.0) p.y += t * 5.0;
       float s = mix(aC.x, aC.y, 1.0 - pow(1.0 - a, k == 2.0 ? 5.0 : 3.0));
@@ -41,9 +41,9 @@ export function makeFx(scene: THREE.Scene, uniforms: Uniforms) {
     fragmentShader: COMMON + FRAG + /* glsl */ `
     in vec2 q; in vec3 wp; flat in float k, a, seed, clear_; out vec4 o;
     void main(){
-      if (k == 4.0 || k == 6.0) { // percikan kotak
+      if (k == 4.0 || k == 6.0 || k == 7.0) { // percikan kotak
         if (max(abs(q.x), abs(q.y)) > 0.8) discard;
-        o = vec4(k == 6.0 ? ${c('#e6f4ee')} : a < 0.35 ? ${c('#ffd766')} : a < 0.7 ? ${c('#f58a32')} : ${c('#a3363a')}, 1.0); return;
+        o = vec4(k == 7.0 ? ${c('#c98853')} : k == 6.0 ? ${c('#e6f4ee')} : a < 0.35 ? ${c('#ffd766')} : a < 0.7 ? ${c('#f58a32')} : ${c('#a3363a')}, 1.0); return;
       }
       vec2 lump = textureLod(uBrush, q * 0.04 + seed * 7.31, 0.0).bg - 0.5;
       float r = length(q) + lump.x * (k == 5.0 ? 0.9 : 0.5);
@@ -60,8 +60,9 @@ export function makeFx(scene: THREE.Scene, uniforms: Uniforms) {
       }
       else if (k == 2.0) col = ramp(${c('#453c63')}, ${c('#655a83')}, ${c('#8a769c')}, ${c('#c193ab')}, t - 0.1);
       else if (k == 3.0) col = ramp(${c('#8fc3c6')}, ${c('#c9e6e0')}, ${c('#f1f8f2')}, ${c('#ffffff')}, t + 0.3);
+      else if (k == 8.0) col = ramp(${c('#7d5a68')}, ${c('#a97f78')}, ${c('#cfa585')}, ${c('#ecca9c')}, t);
       else col = r < 0.62 ? ${c('#fffdf0')} : ${c('#ffeaa0')};
-      if (k == 0.0 || k == 2.0 || k == 3.0) col = haze(col, wp, ${HAZE}.0);
+      if (k == 0.0 || k == 2.0 || k == 3.0 || k == 8.0) col = haze(col, wp, ${HAZE}.0);
       o = vec4(col, 1.0);
     }`,
   }))
@@ -163,6 +164,10 @@ export function makeFx(scene: THREE.Scene, uniforms: Uniforms) {
       for (let i = 0; i < count; i++) puff(P.Spark, p.x, p.y, p.z, v.x * 0.55 + n.x * rnd(5, 60) + rnd(-22, 22), rnd(-10, 55), v.z * 0.55 + n.z * rnd(5, 60) + rnd(-22, 22), rnd(0.35, 0.9), rnd(0.25, 0.55), 0.15)
       for (let i = 0; i < count / 6; i++) puff(P.Smoke, p.x, p.y, p.z, v.x * 0.3 + n.x * rnd(4, 20), rnd(0, 14), v.z * 0.3 + n.z * rnd(4, 20), rnd(0.8, 1.5), 1.5, rnd(4, 8))
     },
+    /** debu tebing: mengembang ke arah (vx, vz) */
+    dust: (x: number, y: number, z: number, vx: number, vz: number, size: number) => puff(P.Dust, x + rnd(-6, 6), y + rnd(-3, 3), z + rnd(-6, 6), vx + rnd(-6, 6), rnd(-8, 6), vz + rnd(-6, 6), rnd(1.1, 2), size * 0.35, size * rnd(0.8, 1.3)),
+    /** kerikil yang mendahului batu besar */
+    pebble: (x: number, y: number, z: number, vx: number, vz: number) => puff(P.Pebble, x + rnd(-8, 8), y, z + rnd(-8, 8), vx * rnd(0.5, 1.4), rnd(-5, 14), vz * rnd(0.5, 1.4), rnd(1, 1.7), rnd(0.7, 1.5), 0.6),
     water(x: number, z: number) {
       boom('water', [x, 0, z])
       flash = 0.35; uniforms.uFlash.value.set(x, 10, z, 0.35)

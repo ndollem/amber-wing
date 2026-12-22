@@ -4,6 +4,14 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Tantangan ngarai dan tingkat kesulitan
+- Tiga tingkat untuk seluruh game (Kadet, Pilot, Ace) dalam satu tabel, dipilih di menu dan diingat. Menggantikan tombol "Bantuan" di layar terbang, supaya pemain memilih sekali saja.
+- Empat tantangan: Latihan, Longsor, Dikejar, Lawan Waktu, dengan rekor per tantangan dan tingkat. Rekor lama tidak dibawa karena jalurnya berubah.
+- Miring punya tombol sendiri, dan tap Roll kembali menjadi barrel roll seperti di sandbox. Sebelumnya satu tombol punya dua arti.
+- Celah wajib miring: lempeng batu dengan sela yang mustahil dilewati rata, menggantikan celah lama yang masih bisa dipaksa.
+- Batu runtuh, longsor, dan pengejar bersenapan mesin. Semuanya memberi tanda dulu dan selalu menyisakan jalan aman.
+- Teks layar pindah ke satu tempat dan tersedia dalam bahasa Indonesia dan Inggris, termasuk mode bebas. Bahasa diganti di panel Suara. Cara main mode bebas tidak berubah: gambar dan angkanya identik dengan build sebelumnya pada 7 situasi uji.
+
 ### Mode ngarai (prototipe rasa)
 - Mode baru lewat tombol "Coba mode ngarai" di layar judul, atau `?mode=ngarai`: satu putaran 12 km di ngarai tertutup, untuk menilai apakah terbang di celah sempit seru dan adil dengan satu jempol. Aturan dan angka: `docs/GAMEPLAY.md`.
 - Dinding bisa disenggol dan ditabrak. Menanjak otomatis diganti bantuan dinding tiga tingkat, karena yang lama mengangkat jet keluar dari ngarai.

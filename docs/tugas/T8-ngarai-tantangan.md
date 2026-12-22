@@ -55,4 +55,41 @@ Layar pilih sederhana dari layar judul: tingkat kesulitan, lalu tantangan **Lati
 Selain syarat di `CLAUDE.md`: perbarui `../GAMEPLAY.md`, dan kirim HTML yang bisa dibuka di HP kepada pemilik game di sesi itu, dengan paling banyak 3 pertanyaan singkat.
 
 ## Hasil
-_(diisi sub sesi)_
+Selesai di sisi teknis pada 2026-12-22. Yang belum: penilaian rasa oleh pemilik game di HP.
+
+**Yang dibuat.** Semua poin 1-7. Aturan dan angka akhir di `../GAMEPLAY.md`, tabel tingkat di `src/difficulty.ts`, kode di `src/canyon/`.
+
+**Diuji.**
+- Build lolos. Sandbox: gambar dan angka identik dengan build lama pada 7 situasi (acak dikunci, bahasa Indonesia).
+- Semua tantangan bisa ditamatkan pilot rapi di ketiga tingkat tanpa jatuh. Celah wajib miring: 0% lolos kalau rata, 100% kalau miring rapi.
+- Pilot "jempol goyah" menamatkan semua tantangan Kadet tanpa sekali pun jatuh atau kena.
+- Sentuhan dua jari di viewport HP dari berkas lokal: Miring, Rem, burner, barrel roll, jatuh, waktu habis, Ulangi, ganti bahasa, kembali ke sandbox.
+- Screenshot celah, batu, longsor, garis bidik, tembakan, menu, dan layar hasil sudah dilihat, juga di layar 640 x 320.
+
+**Keputusan kecil.**
+- Bawaan pertama kali: Kadet.
+- Jatuh tidak menggagalkan tantangan, hanya membuang waktu. Yang bisa gagal cuma Lawan Waktu.
+- Ace masih mendapat sedikit tarikan ke tengah celah (0,3). Tanpa itu pilot goyah hanya lolos 5-35%. Bantuan dinding di Ace tetap mati.
+- Pengejar selalu di belakang kamera, jadi dibuatkan layar kecil BELAKANG. Kalau pemain jatuh, pengejar terlihat melesat lewat di depan.
+- Teks mode bebas ikut dibuat dua bahasa, supaya tombol bahasa tidak berlaku separuh. Tulisan instrumen kokpit tetap.
+- Bongkah batu tidak jatuh bebas murni; jatuhnya dibuat lebih rata supaya terlihat turun sebelum jet tiba.
+
+**Belum beres.**
+- Fps di HP sungguhan belum diukur. Jumlah segitiga setara sandbox (260-290 ribu).
+- Tingkat kesulitan belum memengaruhi sandbox; angkanya belum ada.
+- Ace Longsor berat untuk manusia: pilot goyah jatuh 6 kali per putaran. Mungkin memang pantas untuk Ace, perlu dicoba orang.
+- Kadet mungkin terlalu mudah bagi yang sudah terbiasa: pilot goyah pun tidak pernah kena.
+- Suara batu dan senapan memakai bunyi yang sudah ada dan sintesis, belum rekaman khusus.
+
+**Usulan untuk rancangan misi.**
+- Bahaya bisa dicampur per misi lewat `Rules`, misalnya 3.6 = pengejar + longsor. Pengejar belum menahan tembakan saat batu runtuh, jadi untuk campuran itu perlu jeda supaya dua bahaya tidak menuntut arah berlawanan.
+- Beri jarak minimal 350 m antar bahaya untuk Kadet dan Pilot. Pasangan batu berjarak 220 m hanya untuk Ace.
+- Batu dan longsor butuh jalan lurus sekitar 400 m supaya tandanya terlihat. Jangan tepat setelah tikungan S.
+- 4.5 (dikejar pesawat manusia): garis bidik ini sudah sesuai aturan "lampu dan nada", tanpa cincin.
+- 5.1: lempeng celah bisa menjadi retakan es dengan mengganti warna. Batas waktunya sebaiknya mengikuti pola "tiap gerbang menambah waktu".
+- Lebar celah miring untuk misi: 17 / 15 / 13,5 m. Jangan di bawah 13 m.
+
+**Pertanyaan untuk pemilik game.**
+1. Tahan Miring di celah: terasa pas, atau masih terlambat miringnya?
+2. Batu, longsor, dan garis merah pengejar: tandanya cukup jelas sebelum bahayanya datang?
+3. Tingkat mana yang terasa pas buatmu, dan apakah Kadet terlalu mudah?

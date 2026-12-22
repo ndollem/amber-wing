@@ -153,4 +153,11 @@ export function flyby(when?: number) { if (ready()) clip(['flyby'], 0.9, rig!.ou
 export function flareSound(when?: number) { if (ready()) clip(['flare'], 0.6, rig!.out, when) }
 export function beep(freq: number, dur: number, vol = 0.05, to = freq, when?: number) { if (ready()) tone('square', freq, to, vol, dur, rig!.alert, now(when), false) }
 
+/** rentetan senapan mesin dari belakang */
+export function guns(shots = 9, when?: number) {
+  if (!ready()) return
+  const t = now(when)
+  for (let i = 0; i < shots; i++) tone('sawtooth', 190 + Math.random() * 50, 48, 0.2, 0.05, rig!.out, t + i * 0.055)
+}
+
 export const buzz = (ms: number | number[]) => { try { if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(ms) } catch { /* tidak didukung */ } }

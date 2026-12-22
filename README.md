@@ -21,11 +21,13 @@ Di kamera atas pointer bekerja seperti trackpad: geser untuk memindahkan, lepas 
 Menghindar: barrel roll hanya berhasil kalau dimulai saat cincin yang mengecil masuk pita hijau (`WINDOW` di `threats.ts`).
 Terlalu cepat atau terlambat tetap kena. Flare selalu berhasil, tetapi hanya 2 dan terisi lambat.
 
-Mode ngarai: tombol di layar judul atau `?mode=ngarai`. Tambahan kontrol: Rem (tombol, klik kanan, atau S). Aturan dan angka di `docs/GAMEPLAY.md`.
+Mode ngarai: tombol "Tantangan ngarai" di layar judul atau `?mode=ngarai`. Tambahan kontrol: Miring (tombol, spasi, atau A) dan Rem (tombol, klik kanan, atau S). Aturan, tingkat kesulitan, dan angka di `docs/GAMEPLAY.md`.
+
+Bahasa Indonesia dan Inggris, mengikuti setelan HP; diganti di panel Suara.
 
 `src/`: `world` (peta), `terrain` `sea` `sky` (tampilan), `glsl` (palet, dither, haze), `flight` (model terbang),
-`cockpit` (HUD + panel) `jet` `enemies` `threats` (serangan musuh) `missiles` `fx` `sound` `input`, `main` (perakitan). `stage` (renderer + panel suara, dipakai semua mode),
-`canyon/` (mode ngarai: `tune` semua angka, `route` jalur dan ukiran medan, `flight`, `gates`, `pilot` uji, `main`). `tools/ngarai.cjs <dir>` menguji sentuhan di mode ngarai, `tools/sheet.sh <dir>` membuat screenshot pembanding,
+`cockpit` (HUD + panel) `jet` `enemies` `threats` (serangan musuh) `missiles` `fx` `sound` `input`, `main` (perakitan). `stage` (renderer + panel suara, dipakai semua mode), `difficulty` (tabel tingkat kesulitan seluruh game), `i18n` (semua teks layar),
+`canyon/` (mode ngarai: `tune` angka rasa, `route` jalur dan ukiran medan, `flight`, `run` aturan satu tantangan, `ground` `slots` `hazards` `chaser` halangan dan bahaya, `gates` `rubble` `hunter` gambarnya, `pilot` dan `uji` pengujian, `main` menu dan perakitan). `tools/ngarai.cjs <dir>` menguji sentuhan di mode ngarai, `tools/uji-ngarai.cjs` menerbangkan pilot uji di semua tantangan, `tools/sheet.sh <dir>` membuat screenshot pembanding,
 `tools/audio.mjs <file.wav>` merender suara untuk diukur.
 
 Mode cerita sedang dirancang: lihat `docs/STATUS.md` dan `CLAUDE.md`.

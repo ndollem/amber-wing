@@ -32,22 +32,27 @@ export const CLIMB = {
   start: 55,
 }
 
-/** Bantuan dinding: "peraba" ke depan dan ke samping mengukur ruang kosong, lalu jet didorong ke sisi yang lebih lapang. */
-export const ASSIST = {
-  /** yaw = kekuatan belok otomatis (1 = stick penuh), max = batasnya, slide = geser samping (m/detik), floor = jarak aman dari dasar */
-  kuat: { yaw: 0.8, max: 0.32, slide: 9, floor: 24 },
-  sedang: { yaw: 0.45, max: 0.2, slide: 5, floor: 16 },
-  mati: { yaw: 0, max: 0, slide: 0, floor: 0 },
+/** Bantuan dinding: "peraba" ke depan dan ke samping mengukur ruang kosong, lalu jet didorong ke sisi yang lebih lapang.
+ *  Kekuatannya per tingkat kesulitan ada di src/difficulty.ts. */
+export const FEEL = {
   /** peraba depan: sudut dan jangkauan (detik ke depan); peraba samping: sudut dan jangkauan (m) */
   frontAngle: 0.3, frontTime: 1.35, sideAngle: 1.25, sideRange: 46,
 }
-export type AssistLevel = 'kuat' | 'sedang' | 'mati'
-export const LEVELS: AssistLevel[] = ['kuat', 'sedang', 'mati']
 
-/** Miring (tap Roll): sayap tegak lurus tanah, jadi jet muat di celah yang lebih sempit dari sayapnya. */
-export const ROLL = { in: 0.2, hold: 1.2, out: 0.28, wait: 0.3, angle: Math.PI / 2,
-  /** selama miring, belokan diredam supaya jet tenang di celah */
-  steady: 0.5 }
+/** Terbang miring (tombol Miring ditahan): sayap tegak, jadi jet muat di celah yang lebih sempit dari sayapnya. */
+export const BANK = {
+  /** laju masuk dan keluar miring (1/detik), sudutnya */
+  in: 6.5, out: 5, angle: Math.PI / 2,
+  /** sisa kekuatan belok saat miring penuh */
+  steer: 0.35,
+  /** turun perlahan selama miring (m/detik), setelah sekian detik */
+  sink: 13, grace: 0.45,
+}
+
+/** Barrel roll (tap Roll): satu putaran penuh untuk menghindari tembakan. Sama dengan sandbox. */
+export const ROLL = { time: 0.9, wait: 2,
+  /** bagian putaran yang kebal peluru */
+  from: 0.02, to: 0.9 }
 
 export const HIT = {
   hp: 4,
@@ -102,7 +107,60 @@ export const POINTS: [number, number, number][] = [
   // kembali ke lurus
   [3560, 4850, 60], [4130, 4960, 70], [4540, 4850, 74],
 ]
-/** Celah tersempit: titik tengah (urutan POINTS, boleh pecahan), setengah lebar, panjang bagian sempit, panjang corong masuk */
-export const SLOT = { at: 14.9, half: 8, length: 24, taper: 100 }
 /** jarak antar gerbang */
 export const GATE_GAP = 560
+
+/** Celah wajib miring: dua lempeng batu dengan sela tegak. s = jarak di jalur, extra = tambahan lebar (celah latihan), length = tebal.
+ *  Ngarai menyempit dulu di sekitarnya (half, taper). Lebar sela dan celah mana yang dipasang ada di src/difficulty.ts. */
+export const SLOTS = [
+  { s: 1650, extra: 1.5, length: 14 }, // latihan: di jalan lurus yang lebar
+  { s: 6960, extra: 0, length: 24 },
+  { s: 7170, extra: 0, length: 24 }, // pasangan beruntun, hanya Ace
+  { s: 10500, extra: 0, length: 24 },
+]
+export const SLOT = { half: 20, flat: 20, taper: 100, top: 185, /** gerbang merah putih sekian meter sebelum celah */ gate: 230 }
+
+/** Batu runtuh: s = jarak di jalur, side = sisi yang runtuh (-1 kiri, 1 kanan). */
+export const ROCKS = [
+  { s: 850, side: 1 }, { s: 2300, side: -1 }, { s: 2520, side: 1 }, { s: 4400, side: 1 },
+  { s: 5080, side: -1 }, { s: 6450, side: 1 }, { s: 8750, side: -1 }, { s: 9650, side: 1 },
+]
+export const ROCK = {
+  /** detik dari lepas (di undakan tebing) sampai dasar, dan radius bongkah */
+  fall: 2.6, size: [6.5, 11] as const,
+  /** bentuk jatuhnya (2 = jatuh bebas). Dibuat lebih rata supaya batunya sudah terlihat turun sebelum jet tiba */
+  curve: 1.3,
+  /** sebaran waktu dan letak antar bongkah, dan batas daerah jatuh dari garis tengah (m, negatif = melewati tengah) */
+  spread: 0.32, along: 80, edge: -8,
+  /** lebar sisi aman paling sedikit (m) */
+  free: 50,
+}
+/** Longsor: s = awal, length = panjang, side = sisi yang runtuh. */
+export const SLIDES = [
+  { s: 5420, length: 240, side: 1 }, { s: 7480, length: 220, side: -1 }, { s: 9880, length: 240, side: 1 }, { s: 11150, length: 300, side: -1 },
+]
+export const SLIDE = {
+  /** lama satu irisan runtuh sampai penuh, tinggi timbunan di sisi dinding dan di bibirnya */
+  time: 1.3, top: 98, lip: 70,
+}
+
+export const CHASE = {
+  /** pengejar menempuh jejak pemain sekian detik di belakang, jadi tidak mungkin menembus dinding */
+  delay: 0.95,
+  /** lama rentetan, dan jarak terjauh untuk menembak (burner membuatnya tertinggal) */
+  burst: 0.5, range: 165,
+  /** detik terakhir garis bidik menyala penuh: saat yang tepat untuk tap Roll (tombolnya hijau) */
+  cue: 0.35,
+  /** tidak menembak kalau jalan berbelok lebih tajam dari ini atau ada celah dalam sekian detik */
+  bend: 1 / 240, quiet: 3.2,
+  /** muncul lagi setelah pemain jatuh */
+  back: 3.5,
+}
+
+/** Tantangan = campuran bahaya. Misi cerita bisa memakai campuran lain. */
+export interface Rules { rocks?: boolean; slides?: boolean; chase?: boolean; clock?: boolean; /** berputar terus, tidak berhenti di garis finis */ endless?: boolean }
+export const CHALLENGES = {
+  latihan: { endless: true }, longsor: { rocks: true, slides: true }, dikejar: { chase: true }, waktu: { clock: true },
+} satisfies Record<string, Rules>
+export type Challenge = keyof typeof CHALLENGES
+export const CHALLENGE_LIST = Object.keys(CHALLENGES) as Challenge[]

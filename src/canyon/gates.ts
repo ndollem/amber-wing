@@ -21,7 +21,7 @@ export function makeGates(scene: THREE.Scene, uniforms: Uniforms) {
     // tikungan berarti (radius < 330 m) pertama sesudah gerbang
     let bend = 0
     for (let d = 0; d < 450 && !bend; d += 10) { const b = route.bend[route.idx(g.s + d)]; if (Math.abs(b) > 1 / 330) bend = b }
-    const u = { ...uniforms, uState: { value: 0 }, uDir: { value: Math.sign(bend) }, uSlot: { value: g.slot ? 1 : 0 } }
+    const u = { ...uniforms, uState: { value: 0 }, uDir: { value: Math.sign(bend) }, uSlot: { value: 0 } }
     const mesh = new THREE.Mesh(geo, new THREE.ShaderMaterial({
       glslVersion: THREE.GLSL3, uniforms: u,
       vertexShader: COMMON + /* glsl */ `
@@ -46,6 +46,8 @@ export function makeGates(scene: THREE.Scene, uniforms: Uniforms) {
   })
   return {
     list,
+    /** gerbang celah hanya merah putih kalau celahnya dipasang di tingkat ini */
+    setup(use: number[]) { for (const g of list) g.u.uSlot.value = use.includes(g.slot) ? 1 : 0 },
     /** gerbang berikutnya menyala, yang baru dilewati hilang */
     show(next: number) { list.forEach((g, i) => { g.u.uState.value = i === next ? 1 : 0; g.mesh.visible = i !== (next + list.length - 1) % list.length }) },
   }

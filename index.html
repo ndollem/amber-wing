@@ -40,6 +40,7 @@ button:focus-visible{outline:3px solid #f6c767}
 #panel .row>button:first-child:not([aria-label]){width:152px;flex:none}
 #panel input{flex:1;min-width:0;height:44px;accent-color:#ffd766;margin:0}
 #track{flex:1;text-align:center}
+#panel #lang{width:100%}
 #panel #panel-close{width:100%;background:#2fae6a;color:#fff}
 #title{position:fixed;left:0;right:0;top:9%;text-align:center;pointer-events:none;text-shadow:3px 3px #1c1e39;transition:opacity .5s}
 #title.off{opacity:0}
@@ -47,49 +48,77 @@ button:focus-visible{outline:3px solid #f6c767}
 #title p{display:inline-block;margin:10px 0 0;padding:4px 12px;font-size:17px;background:#1c1e39c0;text-shadow:none}
 #title button{position:static;display:block;margin:14px auto 0;height:52px;padding:0 20px;font-size:17px;background:#3b3853;pointer-events:auto}
 #title.off button{visibility:hidden}
-.ngarai,.mode-ngarai .bebas,.mode-ngarai #missile,.mode-ngarai #flare,.mode-ngarai #view,.mode-ngarai #downs{display:none}
+.ngarai,.mode-ngarai #title,.mode-ngarai #missile,.mode-ngarai #flare,.mode-ngarai #view,.mode-ngarai #downs{display:none}
 .mode-ngarai .ngarai{display:block}
-#title span.ngarai{font-size:14px;max-width:560px;margin:8px auto 0;padding:4px 12px;background:#1c1e39c0;text-shadow:none}
-.mode-ngarai #title span.ngarai{display:table}
-.mode-ngarai #title .bebas{display:none}
-.mode-ngarai #title{top:20%}
-.mode-ngarai #title h1{font-size:clamp(30px,6vw,54px)}
 #brake{right:22px;bottom:126px;width:92px;height:76px}
-#brake.on{background:#e0341fb0}
-#assist{right:90px;top:10px;height:44px;width:140px}
-#menu{right:239px;top:10px;height:44px;padding:0 12px}
-#lapbox{position:fixed;left:12px;top:50px;pointer-events:none;text-shadow:1px 1px #1c1e39;white-space:pre-line}
+#bank{right:128px;bottom:22px;width:92px;height:92px}
+#bank small{display:block;font-size:13px}
+#brake.on,#bank.on{background:#e0341fb0}
+#bank.now{background:#2fae6a;color:#fff;box-shadow:0 0 0 4px #5fe39a}
+#menu{right:90px;top:10px;height:44px;padding:0 12px}
+#lapbox{position:fixed;left:12px;top:32px;pointer-events:none;text-shadow:1px 1px #1c1e39;white-space:pre-line}
 #lap{font-size:26px;line-height:1.2}
+#clock{position:fixed;left:0;right:0;top:8px;text-align:center;font-size:40px;line-height:1;font-weight:700;pointer-events:none;color:#ffd766;text-shadow:2px 2px #1c1e39,-2px 2px #1c1e39,2px -2px #1c1e39,-2px -2px #1c1e39}
+#clock.low{color:#ff8a5c}
+#rear{position:fixed;left:50%;top:8px;width:148px;height:62px;margin-left:-76px;border:2px solid #f6e7d8;pointer-events:none;visibility:hidden}
+#rear.on{visibility:visible}
+#rear.aim{border-color:#ff8a5c}
+#rear.fire{border-color:#e0341f;box-shadow:0 0 0 3px #e0341f}
+#rear span{position:absolute;left:4px;top:1px;font-size:10px;text-shadow:1px 1px #1c1e39}
 .mode-ngarai #hp{top:14px}
-.mode-ngarai #msg{font-size:24px;top:17%}
+.mode-ngarai #msg{font-size:24px;top:86px}
+.di-menu #fire,.di-menu #brake,.di-menu #bank,.di-menu #hp,.di-menu #lapbox,.di-menu #menu,.di-menu #clock,.di-menu #rear,.di-menu #msg{display:none}
+#board,#result{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;box-sizing:border-box;padding:10px 16px;overflow:auto;background:#1c1e39a8;font-size:14px}
+.mode-ngarai #board.on,.mode-ngarai #result.on{display:flex}
+#board h2,#result h2{margin:0;font-size:26px;line-height:1.1;color:#ffd766;text-shadow:2px 2px #1c1e39;text-align:center}
+#board p,#result p{margin:0;text-align:center}
+#board button,#result button{position:static;background:#3b3853;min-height:44px;padding:6px 14px}
+#levels,.acts{display:flex;gap:8px;justify-content:center}
+#board #levels button{min-width:104px}
+#board #levels button[aria-pressed=true]{background:#ffd766;color:#1c1e39;border-color:#ffd766;font-weight:700}
+#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(760px,100%)}
+#board #cards button{padding:10px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:112px}
+#cards b{font-size:16px;color:#ffd766}
+#cards small{font-size:12px;line-height:1.35}
+#cards i{margin-top:auto;font-style:normal;font-size:12px;color:#8ff5bb}
+@media (max-width:560px){#cards{grid-template-columns:repeat(2,1fr)}#board #cards button{min-height:84px}}
+#result h2{font-size:34px}
+#result.bad h2{color:#ff8a5c}
+#result button{min-width:150px;height:56px;font-size:17px}
+#result #again{background:#2fae6a;color:#fff}
 #ammo{display:flex;gap:5px;justify-content:center;margin-top:6px}
 #ammo i{width:7px;height:16px;border:1px solid #f6e7d8}
 #ammo i.on{background:linear-gradient(#e0341f 5px,#f6e7d8 5px)}
 </style>
 </head>
 <body>
-<div id="load">Menyusun kepulauan…</div>
+<div id="load" data-t="load.islands">Menyusun kepulauan…</div>
 <canvas id="cockpit"></canvas>
-<div id="title"><h1>AMBER WING</h1><p>Sentuh dan geser untuk terbang</p><button id="to-canyon" class="bebas" type="button">Coba mode ngarai</button><span class="ngarai">Rem: tikungan tajam. Tahan Roll: afterburner di jalan lurus. Tap Roll: miring untuk lewat celah sempit.</span></div>
-<div id="lapbox" class="ngarai"><div id="lap"></div><div id="count"></div><div id="best"></div></div>
-<button id="brake" class="ngarai" type="button">Rem</button>
-<button id="assist" class="ngarai" type="button">Bantuan: kuat</button>
-<button id="menu" class="ngarai" type="button">Keluar</button>
+<div id="title"><h1>AMBER WING</h1><p data-t="title.touch"></p><button id="to-canyon" type="button" data-t="title.canyon"></button></div>
+<div id="lapbox" class="ngarai"><div id="lap"></div><div id="count"></div></div>
+<div id="clock" class="ngarai"></div>
+<div id="rear" class="ngarai"><span data-t="hud.rear"></span></div>
+<button id="brake" class="ngarai" type="button" data-t="btn.brake"></button>
+<button id="bank" class="ngarai" type="button"><span data-t="btn.bank"></span><small data-t="btn.hold"></small></button>
+<button id="menu" class="ngarai" type="button" data-t="btn.menu"></button>
 <div id="fps"></div>
-<div id="downs">Musuh jatuh 0</div>
-<div id="hp" aria-label="Kondisi jet"></div>
+<div id="downs"></div>
+<div id="hp" data-t-label="hud.hp"></div>
 <div id="msg" role="status"></div>
-<button id="fire" type="button">Roll<small>tahan: burner</small></button>
-<button id="missile" type="button">Misil<div id="ammo"></div></button>
-<button id="flare" type="button">Flare<div id="flares"></div></button>
-<button id="sound" type="button">Suara</button>
-<div id="panel" role="dialog" aria-label="Pengaturan suara" hidden>
-<div class="row"><button id="music-on" type="button"></button><input id="music-vol" type="range" min="0" max="100" aria-label="Volume musik"></div>
-<div class="row"><button id="sfx-on" type="button"></button><input id="sfx-vol" type="range" min="0" max="100" aria-label="Volume efek"></div>
-<div class="row"><button id="track-prev" type="button" aria-label="Lagu sebelumnya">&lt;</button><span id="track"></span><button id="track-next" type="button" aria-label="Lagu berikutnya">&gt;</button></div>
-<button id="panel-close" type="button">Lanjut terbang</button>
+<button id="fire" type="button"><span data-t="btn.roll"></span><small data-t="btn.burner"></small></button>
+<button id="missile" type="button"><span data-t="btn.missile"></span><div id="ammo"></div></button>
+<button id="flare" type="button"><span data-t="btn.flare"></span><div id="flares"></div></button>
+<div id="board"><h2 data-t="menu.title"></h2><div id="levels" role="group" data-t-label="level"></div><p id="level-d"></p><div id="cards"></div><div class="acts"><button id="exit" type="button" data-t="menu.exit"></button></div></div>
+<div id="result" role="dialog" aria-labelledby="result-t"><h2 id="result-t"></h2><p id="result-d"></p><div class="acts"><button id="again" type="button" data-t="end.again"></button><button id="to-board" type="button" data-t="end.menu"></button></div></div>
+<button id="sound" type="button" data-t="btn.sound"></button>
+<div id="panel" role="dialog" data-t-label="panel.title" hidden>
+<div class="row"><button id="music-on" type="button"></button><input id="music-vol" type="range" min="0" max="100" data-t-label="panel.musicVol"></div>
+<div class="row"><button id="sfx-on" type="button"></button><input id="sfx-vol" type="range" min="0" max="100" data-t-label="panel.sfxVol"></div>
+<div class="row"><button id="track-prev" type="button" data-t-label="panel.prev" aria-label="Lagu sebelumnya">&lt;</button><span id="track"></span><button id="track-next" type="button" data-t-label="panel.next" aria-label="Lagu berikutnya">&gt;</button></div>
+<div class="row"><button id="lang" type="button" data-t="panel.lang"></button></div>
+<button id="panel-close" type="button" data-t="panel.close"></button>
 </div>
-<button id="view" type="button">Kamera</button>
+<button id="view" type="button" data-t="btn.view"></button>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

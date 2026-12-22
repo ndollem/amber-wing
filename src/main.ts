@@ -7,6 +7,7 @@ import { VIEW_LOW, makeEnemies } from './enemies'
 import { Flight, damp, lerp } from './flight'
 import { makeFx } from './fx'
 import { makeUniforms, setMapSize } from './glsl'
+import { onLang, t, translate } from './i18n'
 import { makeInput } from './input'
 import { RES, makeJet } from './jet'
 import { AMMO, castGround, makeMissiles } from './missiles'
@@ -137,6 +138,8 @@ function start(signal: AbortSignal) {
     cockpit.draw(cock, dash, dt)
   }
 
+  const showDowns = () => { $('downs').textContent = t('hud.downs', { n: shown }) }
+  onLang(showDowns, signal)
   function draw() {
     const f = flight
     jet.u.uBurn.value = f.burn; jet.u.uGround.value.y = Math.max(0, heightAt(f.pos.x, f.pos.z))
@@ -144,7 +147,7 @@ function start(signal: AbortSignal) {
     pips.forEach((p, i) => { p.className = i < missiles.ammo ? 'on' : '' })
     hearts.forEach((p, i) => { p.className = i < threats.hp ? 'on' : '' }); flarePips.forEach((p, i) => { p.className = i < threats.flares ? 'on' : '' })
     $('fire').className = threats.now && !flight.rollWait ? 'now' : flight.rollWait ? 'wait' : ''
-    if (enemies.downs !== shown) $('downs').textContent = `Musuh jatuh ${(shown = enemies.downs)}`
+    if (enemies.downs !== shown) { shown = enemies.downs; showDowns() }
     updateTerrain(camera.position)
     renderer.render(scene, camera)
   }
@@ -206,7 +209,7 @@ function start(signal: AbortSignal) {
       // HP tidak kuat? kurangi pohon. Tiga detik berturut-turut supaya tidak bereaksi pada sendatan sesaat
       slow = fps < 40 && playing ? slow + 1 : 0
       if (slow >= 3 && quality > 0) { setQuality(--quality); slow = 0 }
-      $('fps').textContent = `${fps} fps${quality < 2 ? ` / ringan ${2 - quality}` : ''}`
+      $('fps').textContent = `${fps} fps${quality < 2 ? ` / ${t('hud.lite', { n: 2 - quality })}` : ''}`
       el.dataset.state = JSON.stringify({ tris: renderer.info.render.triangles, calls: renderer.info.render.calls, sx: flight.sx, yaw: flight.yaw, speed: flight.speed, top: topT, ax: flight.ax, ay: flight.ay, ammo: missiles.ammo, hits: missiles.hits, downs: enemies.downs, foe: threats.stats, hp: threats.hp, song: songTime() })
     }
     requestAnimationFrame(frame)
@@ -219,13 +222,14 @@ function open(mode: 'bebas' | 'ngarai') {
   life.abort(); life = new AbortController()
   const canyon = mode === 'ngarai', { signal } = life
   if (!document.getElementById('load')) document.body.appendChild(Object.assign(document.createElement('div'), { id: 'load' }))
-  $('load').textContent = canyon ? 'Mengukir ngarai…' : 'Menyusun kepulauan…'
+  $('load').textContent = t(canyon ? 'load.canyon' : 'load.islands')
   document.body.classList.toggle('mode-ngarai', canyon)
-  $('title').classList.remove('off'); $('msg').textContent = ''; $('panel').hidden = true; $('cockpit').style.display = 'none'; $('downs').textContent = 'Musuh jatuh 0'
+  $('title').classList.remove('off'); $('msg').textContent = ''; $('panel').hidden = true; $('cockpit').style.display = 'none'
   $('to-canyon').addEventListener('click', () => open('ngarai'), { signal })
   if (canyon) setMapSize(MAP, HAZE_AT, SHADE); else setMapSize(12288)
   setQuality(2)
   // beri browser kesempatan menampilkan teks loading sebelum dunia dihitung
   requestAnimationFrame(() => setTimeout(() => { if (!signal.aborted) canyon ? startCanyon(signal, () => open('bebas')) : start(signal) }, 30))
 }
+translate()
 open(new URLSearchParams(location.search).get('mode') === 'ngarai' ? 'ngarai' : 'bebas')
