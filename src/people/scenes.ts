@@ -89,6 +89,7 @@ export function startScene(id: string) {
     raka.pose('ambruk', 0); raka.mood('sedih'); raka.wind(0); bayu.pose('rangkul', 0)
     for (const a of [raka, bayu]) { // cermin di genangan
       a.u.uKey.value = 0.4; a.shadow.visible = false
+      if (num('kosong', 0)) { a.group.visible = false; continue } // hanya latar, untuk gambar konsep
       const m = a.group.clone(); m.scale.y *= -1; m.position.y = SPOT.y - 0.002; m.children.forEach(k => { k.frustumCulled = false }); scene.add(m)
     }
     park(-21, 52, LP - 0.9); park(24, 60, LP + 1.0)
