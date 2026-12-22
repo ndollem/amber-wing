@@ -13,6 +13,7 @@ Game jet arcade 3D (Three.js, TypeScript, Vite) untuk HP Android landscape, seda
 | `docs/CHARACTERS.md` | Bentuk, warna, gestur tokoh, dan cara membuatnya |
 | `docs/CUTSCENES.md` | Bahasa kamera, aturan cutscene, storyboard |
 | `docs/LOKALISASI.md` | Aturan dua bahasa, kata kunci yang terjemahannya dikunci |
+| `docs/GAMEPLAY.md` | Aturan main dan angka per mode |
 | `docs/naskah/fase-N.md` | Dialog dua bahasa dan lembar misi per fase |
 | `CHANGELOG.md` | Apa yang berubah |
 

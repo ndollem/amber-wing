@@ -3,7 +3,7 @@
 Diperbarui oleh sesi orkestrator. Terakhir: 2026-12-22.
 
 ## Posisi sekarang
-Pra-produksi. Plot disetujui. Belum ada kode mode cerita.
+Pra-produksi. Plot disetujui. Prototipe ngarai (T1) sudah digabung dan menunggu dicoba di HP. Belum ada kode mode cerita.
 
 ## Tugas
 
@@ -13,8 +13,8 @@ Pra-produksi. Plot disetujui. Belum ada kode mode cerita.
 | C2 | Desain tokoh dan bahasa kamera | orkestrator | utama | Disetujui |
 | C3 | Naskah dua bahasa dan lembar misi Prolog dan Fase 1 | orkestrator | utama | Menunggu review |
 | C4 | Naskah dan storyboard Fase 2 | orkestrator | utama | Berikutnya |
-| T1 | Prototipe terbang di ngarai | Opus | `claude/t1-ngarai` | Berjalan |
-| T2 | Tema warna, cahaya, dan medan per misi | Opus | | Menunggu T1 (berkas yang sama) |
+| T1 | Prototipe terbang di ngarai | Opus | `claude/t1-ngarai` | Teknis selesai, digabung. Rasa belum dinilai |
+| T2 | Tema warna, cahaya, dan medan per misi | Opus | | Siap dimulai |
 | T3 | Rangka tokoh dan lembar tokoh: Raka, Bayu | Opus | | Siap dimulai |
 | T4 | Pemutar cutscene dari data | Opus | | Menunggu T3 |
 | T5 | Sistem misi, dialog radio dua bahasa, simpan progres | Opus | | Menunggu C3 |
@@ -32,7 +32,14 @@ Pra-produksi. Plot disetujui. Belum ada kode mode cerita.
 | 2026-12-22 | Sasaran pemain internasional: suara bahasa Indonesia, subtitle dan antarmuka Indonesia dan Inggris |
 | 2026-12-22 | Usulan orkestrator, menunggu konfirmasi: Bayu tidak bersuara sampai kata terakhir game |
 
+## Batasan rancangan dari T1
+- Celah untuk misi awal (3.1): lebar 80 m ke atas. Di bawah 60 m hanya untuk klimaks.
+- Satu celah roll per misi, dan ruas ngarai sekitar 100 detik.
+- 2.3: batas ketinggian terbang dipakai sebagai batas radar musuh.
+
 ## Pertanyaan terbuka
 - Bahasa skuadron internasional mulai Fase 3 (`LOKALISASI.md`).
 - Cara mendapatkan pengisi suara dan lagu keroncong asli.
-- Rasa mode ngarai: dinilai pemilik game di HP setelah T1.
+- Rasa mode ngarai: dinilai pemilik game di HP (3 pertanyaan di `tugas/T1-ngarai.md`), termasuk fps.
+- 5.1: medan belum bisa beratap. Usul: retakan es terbuka, bukan gua. Diputuskan sebelum naskah Fase 5.
+- 3.6: tap Roll di ngarai = terbang miring, di mode biasa = menghindari misil. Diputuskan sebelum naskah Fase 3.
