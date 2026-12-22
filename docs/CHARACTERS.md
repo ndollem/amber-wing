@@ -37,7 +37,7 @@ Semua manusia memakai satu rangka: kepala, leher, dada, pinggul, lengan atas dan
 ### Wajah Bayu tidak pernah terlihat
 Selalu tertutup visor, membelakangi cahaya, dari belakang, dari dekat hanya tangan atau mata yang memantul, atau dari sudut pandangnya sendiri. Fotonya pun luntur kena air laut. Pemain mengisi wajah itu dengan dirinya sendiri.
 
-**Satu-satunya pengecualian**: akhir "Siap", saat damar retak. Wajah yang terlihat dibuat netral. Di akhir "Penjaga", visornya terbuka tetapi yang terlihat hanya cahaya amber.
+**Satu-satunya pengecualian**: akhir "Siap", saat damar retak. Di akhir "Penjaga", visornya terbuka tetapi yang terlihat hanya cahaya amber.
 
 Tantangan di Fase 1: di akademi orang tidak memakai helm terus. Solusinya, Bayu terbiasa menenteng atau memakai helm tua itu, dan inilah bahan ejekan pertama: *"Tidur juga pakai helm, Karam?"* Ia merasa aman di dalamnya, karena di laut ia pernah tak punya pelindung apa pun.
 
@@ -65,7 +65,7 @@ Memakai rangka figuran dengan satu tanda saja. **Gilang**: kurus, topi terbalik.
 
 - Kotak kecil berbingkai panel HUD, model dari dada ke atas, latar satu warna aksen gelap.
 - Bayu ditampilkan sebagai helm dengan pantulan pemandangan di visor.
-- Suara: bahasa Indonesia, subtitle dua bahasa (`LOKALISASI.md`). **Bayu tidak bersuara**, hanya teks amber dan napas di dalam helm, sampai satu kata terakhirnya di 6.5. Sebelum rekaman ada, semua tokoh memakai bunyi ketik pendek dengan nada berbeda.
+- Suara: bahasa Indonesia, subtitle dua bahasa (`LOKALISASI.md`). Bayu bersuara seperti tokoh lain. Sebelum rekaman ada, semua tokoh memakai bunyi ketik pendek dengan nada berbeda.
 - Cermin: potret kosong berderau. Mulai 4.3 deraunya berdenyut tiga kali.
 
 ## 6. Cara menjaga konsistensi saat produksi

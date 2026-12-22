@@ -2,7 +2,7 @@
 
 Spoiler. Gambar tiap adegan ada di `../CUTSCENES.md`, aturan bahasa di `../LOKALISASI.md`.
 
-**Cara baca.** *Buka* dan *Tutup* = cutscene bersuara. *Terbang* = radio saat bermain, muncul sesuai pemicu di kolom "Saat". Dialog **BAYU** hanya teks. Baris yang saling menggantikan ditandai "atau". Semua radio berhenti kalau pemain sedang dalam bahaya, lalu dilanjutkan.
+**Cara baca.** *Buka* dan *Tutup* = cutscene bersuara. *Terbang* = radio saat bermain, muncul sesuai pemicu di kolom "Saat". Baris yang saling menggantikan ditandai "atau". Semua radio berhenti kalau pemain sedang dalam bahaya, lalu dilanjutkan.
 
 **Tokoh pendukung:** **Gilang**, tangan kanan Raka, lucu dan ceroboh, pelaku sabotase. **Togar**, besar, pendiam, ikut-ikutan. **Mayor Wulan**, instruktur, keras tetapi adil.
 

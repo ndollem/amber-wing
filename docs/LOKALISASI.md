@@ -10,12 +10,6 @@ Spoiler penuh. Suara: **bahasa Indonesia**. Subtitle dan semua teks antarmuka: *
 5. Tulisan di dunia game tetap Indonesia. Kalau penting bagi cerita, ada subtitle.
 6. Tidak ada catatan kaki budaya. Kalau butuh penjelasan, tokoh lain bertanya atau mengejek dengan wajar.
 
-## Bayu tidak bersuara
-Suara akan membocorkan gender Bayu, padahal ia dirancang sebagai cermin pemain. Jadi:
-- Dialog Bayu hanya muncul sebagai **teks amber**, diiringi napas di dalam helm. Kalimatnya pendek.
-- **Satu-satunya kata Bayu yang terdengar sepanjang game adalah kata terakhirnya di 6.5: "Siap."** Suaranya dibuat netral.
-- Subtitle Inggris **tidak pernah** memakai he, she, son, daughter, brother, atau sister untuk Bayu. Pakai nama, "Karam", "kid", "little one", atau susun ulang kalimatnya.
-
 ## Kata kunci: terjemahannya dikunci
 
 | Indonesia | Inggris | Catatan |
