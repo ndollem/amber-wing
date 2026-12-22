@@ -11,7 +11,7 @@ Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat 
 |---|---|---|---|---|
 | C1 | Plot utama | orkestrator | utama | Disetujui |
 | C2 | Desain tokoh dan bahasa kamera | orkestrator | utama | Disetujui |
-| C3 | Naskah dua bahasa dan lembar misi Prolog dan Fase 1 | orkestrator | utama | Disetujui. Dialog ditulis ulang supaya natural, menunggu dibaca |
+| C3 | Naskah dua bahasa dan lembar misi Prolog dan Fase 1 | orkestrator | utama | Dialog disetujui. Keterangan adegan baru ditambahkan, menunggu dibaca |
 | C4 | Naskah dan storyboard Fase 2 | orkestrator | utama | Berikutnya |
 | T1 | Prototipe terbang di ngarai | Opus | `claude/t1-ngarai` | Selesai |
 | T8 | Tantangan dan tingkat kesulitan ngarai | Opus | `claude/t8-ngarai-tantangan` | Teknis selesai, digabung. Belum dicoba di HP |
@@ -37,6 +37,7 @@ Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat 
 | 2026-12-22 | Tingkat kesulitan berlaku untuk seluruh game dan dipilih di menu: Kadet, Pilot, Ace |
 | 2026-12-22 | Misi 5.1 memakai retakan es terbuka, bukan gua |
 | 2026-12-22 | Naskah Fase 1 disetujui. Dialog harus natural dan humanis, tidak terpotong-potong. Gaya bicara tiap tokoh di `CHARACTERS.md` |
+| 2026-12-22 | Gaya dialog Fase 1 OK. Naskah harus berbentuk skenario: suasana, mimik, dan posisi tokoh menyatu dengan dialog |
 
 ## Tantangan ngarai di misi cerita
 | Misi | Tantangan |

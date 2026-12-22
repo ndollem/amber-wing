@@ -65,7 +65,9 @@ Batasan: kepala tokoh minimal 90 pixel untuk gambar yang menunjukkan ekspresi. K
 
 ## 5. Storyboard: Prolog dan Fase 1
 
-Dialog lengkap ada di `naskah/fase-1.md`. Kalau berbeda, naskah yang berlaku.
+Adegan dan dialog lengkap ada di `naskah/fase-1.md`. Bagian ini cuma ringkasan kameranya. Kalau berbeda, naskah yang berlaku.
+
+**Bentuk naskah untuk semua fase:** skenario. Tiap adegan dibuka dengan tempat, cahaya, cuaca, dan suara. Di antara dialog ditulis gerak, mimik, dan posisi tokoh, dan posisi itu harus menyambung dari adegan sebelumnya. Dialog saat terbang menyebut apa yang terlihat di layar.
 
 ### Prolog: Laut Banda (besar, bisa dimainkan sedikit)
 1. **Hitam.** Radio keroncong, ombak. Tidak ada teks lokasi atau tahun.
