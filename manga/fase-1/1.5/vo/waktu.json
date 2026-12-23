@@ -1,0 +1,178 @@
+{
+ "pembuka": [
+  {
+   "panel": [
+    "L1P1",
+    "L1P2",
+    "L1P3",
+    "L1P4",
+    "L1P5"
+   ],
+   "mulai": 0.0,
+   "selesai": 22.26
+  },
+  {
+   "panel": [
+    "L1P6",
+    "L1P7",
+    "L1P8",
+    "L1P9"
+   ],
+   "mulai": 22.71,
+   "selesai": 44.88
+  },
+  {
+   "panel": [
+    "L2P1",
+    "L2P2"
+   ],
+   "mulai": 45.98,
+   "selesai": 61.11
+  },
+  {
+   "panel": [
+    "L2P3",
+    "L2P4",
+    "L2P5"
+   ],
+   "mulai": 61.56,
+   "selesai": 80.29
+  },
+  {
+   "panel": [
+    "L2P6",
+    "L2P7",
+    "L2P8"
+   ],
+   "mulai": 81.39,
+   "selesai": 99.09
+  }
+ ],
+ "penutup-1": [
+  {
+   "panel": [
+    "L3P1",
+    "L3P2",
+    "L3P3",
+    "L3P4"
+   ],
+   "mulai": 0.0,
+   "selesai": 21.27
+  },
+  {
+   "panel": [
+    "L3P5",
+    "L3P6",
+    "L3P7",
+    "L3P8",
+    "L3P9",
+    "L3P10"
+   ],
+   "mulai": 22.37,
+   "selesai": 51.12
+  },
+  {
+   "panel": [
+    "L4P1"
+   ],
+   "mulai": 52.22,
+   "selesai": 57.57
+  },
+  {
+   "panel": [
+    "L4P2"
+   ],
+   "mulai": 58.67,
+   "selesai": 63.51
+  },
+  {
+   "panel": [
+    "L4P3"
+   ],
+   "mulai": 64.61,
+   "selesai": 70.58
+  }
+ ],
+ "penutup-2": [
+  {
+   "panel": [
+    "L4P4",
+    "L4P5",
+    "L4P6",
+    "L4P7"
+   ],
+   "mulai": 0.0,
+   "selesai": 28.28
+  },
+  {
+   "panel": [
+    "L4P8",
+    "L4P9",
+    "L5P1"
+   ],
+   "mulai": 28.73,
+   "selesai": 51.92
+  },
+  {
+   "panel": [
+    "L5P2",
+    "L5P3",
+    "L5P4",
+    "L5P5"
+   ],
+   "mulai": 52.37,
+   "selesai": 68.53
+  },
+  {
+   "panel": [
+    "L5P6",
+    "L5P7",
+    "L5P8"
+   ],
+   "mulai": 69.63,
+   "selesai": 83.32
+  },
+  {
+   "panel": [
+    "L5P9",
+    "L5P10",
+    "L6P1",
+    "L6P2"
+   ],
+   "mulai": 84.42,
+   "selesai": 107.21
+  },
+  {
+   "panel": [
+    "L6P3",
+    "L6P4"
+   ],
+   "mulai": 108.31,
+   "selesai": 120.56
+  },
+  {
+   "panel": [
+    "L6P5",
+    "L6P6"
+   ],
+   "mulai": 121.66,
+   "selesai": 128.82
+  },
+  {
+   "panel": [
+    "L6P7",
+    "L6P8"
+   ],
+   "mulai": 129.92,
+   "selesai": 143.64
+  },
+  {
+   "panel": [
+    "L6P9",
+    "L6P10"
+   ],
+   "mulai": 144.74,
+   "selesai": 156.36
+  }
+ ]
+}

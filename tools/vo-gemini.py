@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Buat suara narator lewat Gemini API, satu berkas per paragraf VO.md.
+"""Buat suara narator lewat Gemini API, satu berkas per paragraf VO.md. Paragraf yang terlalu panjang dipecah di pergantian panel.
 Pakai: python3 tools/vo-gemini.py fase-1/0-prolog 1-3 --versi=a          paragraf 1 sampai 3, yang sudah ada dilewati
        python3 tools/vo-gemini.py fase-1/0-prolog 2 --versi=a --ulang    buat ulang paragraf 2 saja, rekaman lama disimpan sebagai .lama.wav
        python3 tools/vo-gemini.py fase-1/0-prolog --versi=a              semua yang belum ada
@@ -7,10 +7,12 @@ Pakai: python3 tools/vo-gemini.py fase-1/0-prolog 1-3 --versi=a          paragra
 Model, gaya, dan suara tiap versi diatur di manga/vo-suara.json: ciri suara di suaranya, gaya pendek hanya untuk suasana.
 Kunci API hanya dari GEMINI_API_KEY. Keluaran: vo-paragraf.json (pembagian dan panelnya), vo/<versi>/wav/<berkas>.wav,
 vo/<versi>/catatan.json (teks, gaya, token, dan biaya tiap rekaman). Setelah itu sambung dengan tools/vo.py --versi=<versi>."""
-import base64, datetime, io, json, os, re, sys, time, urllib.error, urllib.request, wave
+import base64, datetime, io, itertools, json, math, os, re, sys, time, urllib.error, urllib.request, wave
+from concurrent.futures import ThreadPoolExecutor
 import manga as mg
 
 API, COBA = 'https://generativelanguage.googleapis.com/v1beta', 4
+MAKS = 27  # detik. Paragraf yang lebih panjang dipecah, supaya tetap bisa diulang sebagian
 # USD per 1 juta token (masuk, audio): sampai 31 Desember 2026, lalu sesudahnya. Sumber: daftar harga Google, salinan 28 Oktober 2026
 HARGA = {'gemini-3.8-flash-lite-tts': ((.5, 6), (1, 12))}
 
@@ -19,6 +21,20 @@ def biaya(model, pakai):
     masuk, keluar = pakai.get('promptTokenCount', 0), pakai.get('candidatesTokenCount', 0); h = HARGA.get(model)
     if h: h = h[datetime.date.today() > datetime.date(2026, 12, 31)]
     return {'token_masuk': masuk, 'token_audio': keluar, 'usd': round((masuk * h[0] + keluar * h[1]) / 1e6, 6) if h else None}
+
+def lama(baris): return sum(mg.detik(x) + 1.1 * x.count('<long pause>') + .45 * x.count('<short pause>') for x in baris)
+
+def pecah(b):
+    """satu paragraf menjadi bagian yang sama panjang, tidak memutus kalimat bersambung '...', dan sebisanya tidak di tengah percakapan"""
+    if lama(b) <= MAKS: return [b]
+    boleh = [i for i in range(1, len(b)) if not re.sub(r'(\s*<[^>]+>)+$', '', b[i - 1]).endswith('...')]; awal = math.ceil(lama(b) / MAKS)
+    for n in range(awal, len(boleh) + 2):
+        pilihan = []
+        for c in itertools.combinations(boleh, n - 1):
+            x = [b[i:j] for i, j in zip((0, *c), (*c, len(b)))]; t = [lama(y) for y in x]
+            if max(t) <= MAKS: pilihan.append((sum((y - lama(b) / n) ** 2 for y in t) + 12 * sum(re.sub(r'^(<[^>]+>\s*)+', '', b[i]).startswith('"') for i in c), x))
+        if pilihan: return min(pilihan)[1]
+    return [[x] for x in b]
 
 def paragraf(d):
     """paragraf VO.md dengan panelnya. Tiap baris VO.md adalah satu panel, urutannya sama dengan vo-potongan.json"""
@@ -29,6 +45,7 @@ def paragraf(d):
         if sum(map(len, blok)) != len(kode): sys.exit(f'{nama}: {sum(map(len, blok))} baris di VO.md, {len(kode)} panel di vo-potongan.json')
         rata = lambda s: ' '.join(mg.bersih(s).split())
         if rata(teks) != rata(' '.join(o['teks'] for o in lama['potongan'] if o['cutscene'] == nama)): sys.exit(f'{nama}: kata di VO.md berbeda dari vo-potongan.json')
+        blok = [y for x in blok for y in pecah(x)]
         for no, b in enumerate(blok, 1):
             panel = [kode.pop(0)[0] for _ in b]; isi = ' '.join(x.strip() for x in b)
             jeda = 0 if no == len(blok) else 1.1 if isi.endswith('<long pause>') else .45  # jeda di ujung diisi vo.py saat menyambung
@@ -76,17 +93,20 @@ if __name__ == '__main__':
     if not 1 <= awal <= akhir <= len(semua): sys.exit(f'paragraf harus antara 1 dan {len(semua)}')
     if '--daftar' in sys.argv: sys.exit(print(*[f'{n}. {o["berkas"]}: {o["teks"]}' for n, o in enumerate(semua, 1)], sep='\n'))
     suara, v = S['versi'][versi]['suara'], f'{d}/vo/{versi}'; os.makedirs(f'{v}/wav', exist_ok=True); c = f'{v}/catatan.json'; catatan = json.load(open(c)) if os.path.exists(c) else {}
+    kerja, gagal = [], []; kolam = ThreadPoolExecutor(3)
     for n, o in list(enumerate(semua, 1))[awal - 1:akhir]:
-        wav = f'{v}/wav/{o["berkas"]}.wav'
         # WAV tidak ikut ke repo; di komputer baru mp3 potongannya sudah cukup sebagai tanda sudah ada
-        if not ulang and (os.path.exists(wav) or os.path.exists(f'{v}/potongan/{o["berkas"]}.mp3')):
+        if not ulang and (os.path.exists(f'{v}/wav/{o["berkas"]}.wav') or os.path.exists(f'{v}/potongan/{o["berkas"]}.mp3')):
             x = catatan.get(o['berkas'], {}); beda = x and (x['teks'], x['gaya'], x['suara'], x['model']) != (o['teks'], gaya, suara, MODEL)
             print(f'{n}. {o["berkas"]}: sudah ada, dilewati' + ('. PERIKSA: teks, gaya, suara, atau modelnya sudah berubah sejak direkam, pakai --ulang' if beda else '')); continue
-        print(f'{n}. {o["berkas"]}: membuat')
-        try: isi, pakai = ucapkan(MODEL, suara, gaya, o['teks'])
-        except (RuntimeError, OSError) as e: sys.exit(f'GAGAL di paragraf {n}: {e}')
+        kerja.append((n, o, kolam.submit(ucapkan, MODEL, suara, gaya, o['teks'])))
+    for n, o, tugas in kerja:
+        wav = f'{v}/wav/{o["berkas"]}.wav'
+        try: isi, pakai = tugas.result()
+        except (RuntimeError, OSError) as e: gagal.append(n); print(f'{n}. {o["berkas"]}: GAGAL, {e}'); continue
         if os.path.exists(wav): os.replace(wav, wav[:-4] + '.lama.wav')
         open(wav, 'wb').write(isi); b = biaya(MODEL, pakai); dulu = catatan.get(o['berkas'], {})
         catatan[o['berkas']] = {'model': MODEL, 'suara': suara, 'gaya': gaya, 'teks': o['teks'], **b, 'rekaman_ke': dulu.get('rekaman_ke', 0) + 1, 'usd_semua_rekaman': round(dulu.get('usd_semua_rekaman', 0) + (b['usd'] or 0), 6)}
         json.dump(catatan, open(c, 'w'), ensure_ascii=False, indent=1)
-        with wave.open(wav) as w: print(f'   {w.getnframes() / w.getframerate():.1f} detik, perkiraan {o["kira_kira_detik"]}. Token {b["token_masuk"]} masuk, {b["token_audio"]} audio, biaya USD {b["usd"]}', json.dumps(pakai))
+        with wave.open(wav) as w: print(f'{n}. {o["berkas"]}: {w.getnframes() / w.getframerate():.1f} detik, perkiraan {o["kira_kira_detik"]}. Token {b["token_masuk"]} masuk, {b["token_audio"]} audio, biaya USD {b["usd"]}', flush=True)
+    if gagal: sys.exit(f'Gagal: {gagal}. Jalankan lagi, yang sudah jadi dilewati')

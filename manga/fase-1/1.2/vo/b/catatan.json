@@ -1,0 +1,90 @@
+{
+ "pembuka-p01_L1P1-L1P3": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Tengah malam, di hanggar senjata. Satu lampu neon berkedip. <short pause> Di dinding seng ada dua bayangan. Yang satu kurus, topinya terbalik. Yang satu lagi besar sekali. <short pause> \"Ambil dua saja, jangan semua. Biar kelihatannya dia yang salah hitung.\"",
+  "token_masuk": 69,
+  "token_audio": 513,
+  "usd": 0.003112,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003112
+ },
+ "pembuka-p02_L1P4-L1P7": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "\"Lang, kalau ketahuan gimana? Ini misil, lho, bukan sandal.\" <short pause> Yang kurus berhenti. Terdengar tawa kecil, lewat hidung. <short pause> \"Ketahuan sama siapa? Memangnya ada yang mau percaya omongan Karam?\" <short pause> Tinggal bayangan yang besar. Lama ia berdiri di depan rak yang kosong dua.",
+  "token_masuk": 80,
+  "token_audio": 522,
+  "usd": 0.003172,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003172
+ },
+ "pembuka-p03_L1P8-L1P8": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Lalu ia mematikan lampu.",
+  "token_masuk": 9,
+  "token_audio": 75,
+  "usd": 0.000454,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.000454
+ },
+ "penutup-p01_L1P9-L2P1": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Senja itu, di papan nilai, dua puluh lampu hijau menyala sebaris penuh. Dan satu lampu amber. <short pause> Yang amber itu miliknya. <short pause> \"Mayor, sasarannya kena semua. Dengan misil yang kurang dua. Kenapa masih amber?\"",
+  "token_masuk": 60,
+  "token_audio": 465,
+  "usd": 0.00282,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00282
+ },
+ "penutup-p02_L2P2-L2P5": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Mayor Wulan berhenti. Yang ia tatap lampunya, bukan Bayu. <short pause> \"Hijau itu untuk pilot yang bisa saya tebak. Kamu, saya belum tahu kamu ini apa.\" <short pause> Tangannya hampir menepuk bahu Bayu. Berhenti di udara, lalu masuk kembali ke saku. <short pause> \"Itu bukan hinaan, Karam. Istirahat sana.\"",
+  "token_masuk": 87,
+  "token_audio": 581,
+  "usd": 0.00353,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00353
+ },
+ "penutup-p03_L2P6-L2P9": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Malamnya, di ruang loker, Bayu memandangi sesuatu yang kecil di telapak tangannya. <short pause> Sebuah tangan menyambarnya dari atas. <short pause> \"Wah, apa ini, disimpan-simpan segala? Ada tulisannya. 'Baju, enam tahun.'\" <short pause> Tulisan tangan yang rapi, sedikit miring.",
+  "token_masuk": 78,
+  "token_audio": 585,
+  "usd": 0.003549,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003549
+ },
+ "penutup-p04_L2P10-L3P3": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "<laugh> \"Baju ukuran enam tahun! Ya ampun, ini label pakaian! Kamu dulu dibuang bareng cucian, ya?\" <short pause> Seisi ruangan meledak oleh tawa. <short pause> Bayu sudah berdiri. Tangannya terulur, terbuka, dan sedikit gemetar. <short pause> <breath> \"Kembalikan, Lang. Aku serius. Cuma itu yang aku punya.\"",
+  "token_masuk": 90,
+  "token_audio": 575,
+  "usd": 0.003495,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003495
+ },
+ "penutup-p05_L3P4-L3P9": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Di ujung ruangan, Raka sedang mengikat tali sepatu. Tangannya berhenti. <short pause> \"Lang, sudah. Kembalikan fotonya.\" <short pause> \"Yah, Ka, kan cuma bercanda. Biasanya kamu juga ikut ketawa.\" <short pause> \"Aku nggak ketawa sekarang. Kembalikan.\" <short pause> Ia menyerahkan foto itu ke Bayu, tanpa melihat wajahnya. <short pause> Bayu menyimpannya, lalu menekan saku itu. Dua kali. Kenapa kali ini Raka tidak ikut tertawa?",
+  "token_masuk": 117,
+  "token_audio": 788,
+  "usd": 0.004786,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.004786
+ }
+}
