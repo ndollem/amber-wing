@@ -247,6 +247,8 @@ export class Escape {
     }
     if (!dt || m.pos.distanceTo(v.set(p.x, y, p.z)) > 700) { m.pos.set(p.x, y, p.z); m.yaw = p.yaw; m.pitch = m.bank = 0; return }
     const ox = m.pos.x, oy = m.pos.y, oz = m.pos.z; m.pos.lerp(v, damp(2.6, dt)); m.pos.x += this.f.vel.x * dt * 0.7; m.pos.z += this.f.vel.z * dt * 0.7
+    // sulur di depannya: hitung tingginya tepat saat jet ini sampai di sana, lalu pilih sisi yang lebih dekat
+    { const w = locate(m.pos.x, m.pos.z).s; for (const g of this.vines) if (g.s - w > -30 && g.s - w < 170) { const d = m.pos.y + 5 - this.vineY(g, this.time + Math.max(0, g.s - w) / Math.max(60, this.f.speed)), far = 22; if (Math.abs(d) < far) m.pos.y += ((d < 0 ? -far : far) - d) * damp(8, dt) } }
     const dx = m.pos.x - ox, dz = m.pos.z - oz, yaw = Math.hypot(dx, dz) > 0.2 * dt * 60 ? Math.atan2(-dx, -dz) : m.yaw, e = wrap(yaw - m.yaw); m.yaw += e * damp(4, dt)
     m.bank = lerp(m.bank, clamp(e * 3, -0.9, 0.9), damp(3, dt)); m.pitch = lerp(m.pitch, clamp((m.pos.y - oy) / (Math.hypot(dx, dz) + 0.01), -0.4, 0.5), damp(3, dt)); m.burn = this.f.burn > 0.4 ? 0.9 : 0.45
   }
