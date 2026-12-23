@@ -1,0 +1,36 @@
+Kamu character designer untuk game "Amber Wing". Tugasmu: desain dua tokoh, Raka dan Bayu, untuk halaman manga berwarna bergaya pixel. Desain ini akan menjadi gambar acuan di semua halaman, jadi harus mudah dikenali dan mudah diulang.
+
+ATURAN
+- Buat semua gambar dengan alat pembuat gambar (image generation) bawaanmu. Jangan menggambar lewat kode (Python, PIL, SVG, canvas). Kalau alat itu tidak tersedia, berhenti dan katakan.
+- BRANCH: codex/manga, dibuat dari claude/dazzling-ritchie-0w5tpo. Jangan mengubah berkas lain, jangan membuat pull request.
+- Prompt ini menggantikan docs/codex/PROMPT-DESAIN.md. Abaikan aturan ukuran 96x96 dan tools/cek-pixel.py. Jangan memakai apa pun dari docs/gambar/ditolak/.
+- GAMBAR ACUAN GAYA: docs/codex/acuan/game-kepulauan.png dan docs/codex/acuan/jet-diperbesar-6x.png. Kalau aku melampirkan gambar tokoh di pesan ini, ambil rasa wajah dan garisnya, jangan tiru tokohnya.
+
+GAYA (pakai di setiap gambar)
+"""
+Authentic pixel art that looks like it comes from the attached game screenshot: crisp square pixels on one uniform grid, hard edges, no anti-aliasing, no blur, no soft gradients. A 1-pixel dark navy outline (#1c1e39), 3 to 4 flat tones per material, dithering only on clothes, skin clean. Characters have the warmth of a hand-drawn Japanese animated feature film: soft simple shapes, honest faces, modest dark eyes with one highlight, small nose, soft jaw, hair in large clumps, loose heavy clothing, natural adult proportions of about 6 heads. Warm low sunlight from the upper left, violet shadows. Not chibi, not glossy anime with giant eyes, not 3D, not photo. Plain light background. No text.
+"""
+
+LANGKAH A: MENCARI TOKOH
+Satu tokoh per gambar, dari pinggang ke atas, 3/4, sekitar 1024x1536. Simpan di manga/desain/calon/.
+- raka-1.png sampai raka-4.png: empat tafsiran yang benar-benar berbeda bentuk wajah dan rambutnya.
+"""
+RAKA, 22, Indonesian air force senior cadet, tall and lean, straight shoulders, warm tan skin, black wind-blown hair in large clumps, handsome, a quiet smug half-smile, chin slightly raised, one eyebrow a little higher, hiding a fear of failing. Red scarf, spotless loose grey-violet flight suit (#37364f, #55536d, #6f6d88), red band on the left arm, small gold eagle-wing badge on his left chest. Hands clasped behind his back.
+"""
+- bayu-a-1.png, bayu-a-2.png: versi A, helm terbang tua dengan kaca lebar, seluruh wajah tertutup.
+- bayu-b-1.png, bayu-b-2.png: versi B, topi penerbang kulit dan kacamata terbang besar, hidung dan mulut terlihat.
+"""
+BAYU, 20, Indonesian air force cadet, shorter and slighter than his peers but clearly a young adult, warm tan skin. Worn hand-me-down grey-violet flight suit, slightly too big, amber collar (#ffb03a), amber band on the left arm, one hand resting on the small chest pocket that holds an old photograph, body leaning slightly forward. Gentle, stubborn, dry humour, all told by posture. His eyes are never visible.
+Version A: an old, oversized, scratched, round pilot helmet with a wide curved visor covering the whole face and reflecting an amber sky.
+Version B: an old, oversized brown leather aviator cap with large round goggles reflecting an amber sky; nose and quiet mouth visible.
+"""
+Lihat setiap hasil, tulis satu kalimat kekurangannya, dan ulangi yang wajahnya kaku, tangannya rusak, terasa generik, atau tidak terasa pixel. Commit dan push.
+Lalu BERHENTI. Tunjukkan kedelapan gambar dan tunggu aku memilih.
+
+LANGKAH B: LEMBAR ACUAN (hanya setelah aku memilih)
+Pakai gambar pilihanku sebagai gambar acuan supaya orangnya tetap sama. Buat satu lembar mendatar 1536x1024 per tokoh:
+- manga/desain/raka.png: kiri, badan penuh tampak depan, 3/4, dan belakang, tinggi sama. Kanan, enam kepala dari sudut 3/4 yang sama: sombong, netral, tersenyum tulus, terkejut, sedih, marah.
+- manga/desain/bayu.png: kiri, badan penuh tampak depan, 3/4, dan belakang, tinggi sama. Kanan, kepala dari depan, samping, dan 3/4, lalu dua gestur: tangan menekan saku dada, dan menunduk.
+Latar polos terang, tanpa tulisan. Rambut, syal, lencana, helm, dan pita lengan harus sama di semua sudut.
+Lalu buat manga/desain/calon/berdua.png: Raka dan Bayu berdiri bersebelahan, badan penuh, supaya beda tinggi dan siluetnya terlihat jelas.
+Commit dan push, lalu BERHENTI dan tunggu penilaianku.

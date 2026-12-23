@@ -1,0 +1,64 @@
+{
+  "judul": "1.1 Sayap Pinjaman, penutup",
+  "naskah": "1.1-19..1.1-21",
+  "kecuali": {},
+  "suara": "Mesin panas berbunyi tik, tik, tik. Tawa samar dari kantin. Panel terakhir: semua suara hilang.",
+  "halaman": [
+    {
+      "tata": "L4-atas",
+      "suasana": "Late afternoon, empty apron, long violet shadows, deep amber sky over the sea.",
+      "tokoh": ["bayu", "sekar", "pipit"],
+      "panel": [
+        { "gambar": "Wide and quiet. The empty apron. Bayu sits alone on the wing of the Pipit, legs dangling, small in the frame, a bucket and sponge beside him. Far away, the warm lit windows of a canteen.",
+          "kamera": ["reveal", "zoom-pelan"], "hening": 1,
+          "vo": [
+            { "id": "Sore itu lapangan sudah kosong. Pipit tua itu ternyata sampai di garis finis, // dan hampir tidak ada yang tahu.", "en": "By late afternoon the field was empty. The old Pipit had made it to the finish line, // and hardly anyone knew.", "nada": "lega, sepi. Berlaku untuk menang maupun kalah" }
+          ] },
+        { "gambar": "Sekar stands at the tail with two glasses of tea in her hands, forgotten, staring at the engine exhaust as if she has seen a ghost.",
+          "kamera": ["geser", "zoom-pelan"],
+          "vo": [
+            { "id": "Teknisi yang tadi datang membawa dua gelas teh. Lalu ia melihat mesinnya, dan melongo.", "en": "The mechanic came by with two glasses of tea. Then she saw the engine, and gaped.", "nada": "ringan" },
+            { "id": "\"Kok bisa sampai finis, sih? Hitunganku, mesin itu mati di tikungan ketiga.\"", "en": "\"How did you even finish? By my math, that engine should've died at the third turn.\"", "nada": "Sekar: benar-benar bingung", "naskah": ["1.1-19"] }
+          ] },
+        { "gambar": "Bayu on the wing, legs gone still, his headgear slowly turned toward Sekar, head tilted. Sunset in the lens. Deadpan.",
+          "kamera": ["potong", "diam"], "hening": 1,
+          "vo": [
+            { "id": "\"Sebentar. Jadi kamu tahu mesinnya bakal mati, dan kamu diam saja?\"", "en": "\"Hang on. So you knew the engine was going to die, and you just kept quiet?\"", "nada": "Bayu: pelan, tiap kata jelas", "naskah": ["1.1-20"] }
+          ] },
+        { "gambar": "Sekar wincing with a guilty grin, shoulders up, holding out one glass of tea at arm's length as a peace offering.",
+          "kamera": ["zoom-cepat", "diam"],
+          "vo": [
+            { "id": "Ia meringis, lalu menyodorkan tehnya. Semacam permintaan maaf.", "en": "She winced, and held out the tea. An apology, of sorts.", "nada": "narator, tersenyum" }
+          ] }
+      ]
+    },
+    {
+      "tata": "L4-bawah",
+      "suasana": "Sunset turning to dusk over the sea, deepest amber. The last panel is entirely in calm monochrome amber tones.",
+      "tokoh": ["sekar", "bayu", "pipit"],
+      "panel": [
+        { "gambar": "Sekar now sitting beside Bayu on the wing, leaning in with a grin, stretching out an oil-stained hand.",
+          "kamera": ["reveal", "diam"],
+          "vo": [
+            { "id": "\"Kalau kubilang, kamu pasti terbangnya sambil takut. Buktinya sampai, kan?\"", "en": "\"If I'd told you, you'd have flown scared. And look, you made it.\"", "nada": "Sekar: membela diri, jenaka", "naskah": ["1.1-21"] },
+            { "id": "\"Aku Sekar, omong-omong. Yang begadang tiga malam itu.\"", "en": "\"I'm Sekar, by the way. The one who was up three nights.\"", "nada": "Sekar: lebih lembut", "naskah": ["1.1-21"] }
+          ] },
+        { "gambar": "Close-up of the handshake: her bare hand black with oil, his clean flight glove, held firmly, black smudge spreading onto the glove.",
+          "kamera": ["zoom-cepat", "zoom-pelan"],
+          "vo": [
+            { "id": "Tangannya penuh oli. Sarung tangan Bayu masih bersih. // Bayu tetap menjabatnya.", "en": "Her hand was covered in oil. Bayu's glove was clean. // He shook it anyway.", "nada": "jeda sebelum kalimat terakhir" }
+          ] },
+        { "gambar": "From behind: the two of them side by side on the wing, tea glasses in hand, facing the glowing sea and islands. Relaxed.",
+          "kamera": ["geser", "zoom-pelan"], "hening": 1,
+          "vo": [
+            { "id": "Mereka minum teh menghadap laut. // Hari itu, Bayu punya satu teman.", "en": "They drank their tea, facing the sea. // That day, Bayu had one friend.", "nada": "hangat, pelan" }
+          ] },
+        { "gambar": "The same scene from extremely far away and extremely high up: the whole island and apron tiny below, the aircraft a speck with two dots on its wing. Perfectly level, perfectly still, everything washed in calm amber monochrome, as if seen through amber glass. No device, no frame, no crosshair.",
+          "kamera": ["potong", "diam"], "hening": 2.5,
+          "vo": [
+            { "id": "Dan dari tempat yang sangat jauh, sangat tinggi... // ada yang sedang memperhatikan mereka.", "en": "And from somewhere very far away, and very high up... // someone was watching them.", "nada": "hampir berbisik, jangan dibuat seram" }
+          ] }
+      ]
+    }
+  ]
+}

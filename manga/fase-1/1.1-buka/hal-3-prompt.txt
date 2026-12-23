@@ -1,0 +1,55 @@
+Amber Wing, 1.1 Sayap Pinjaman, pembuka, halaman 3 dari 4.
+
+Buat SATU gambar halaman manga dengan alat pembuat gambar (image generation) bawaanmu. Jangan menggambar lewat kode (Python, SVG, canvas). Kalau alat itu tidak tersedia, berhenti dan katakan.
+
+BRANCH: codex/manga. Kalau belum ada, buat dari claude/dazzling-ritchie-0w5tpo. Kalau sudah ada, gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+
+GAMBAR ACUAN (buka semuanya, lalu sertakan sebagai gambar acuan saat membuat gambar):
+- manga/tata-letak/L4-kotak.png : susunan panel. Ikuti letak dan ukuran kotaknya, jangan tiru warna abunya.
+- docs/codex/acuan/game-kepulauan.png : gaya pixel dan warna dunia game.
+- manga/desain/raka.png : desain RAKA yang sudah disetujui. Wajib sama persis.
+- manga/desain/bayu.png : desain BAYU yang sudah disetujui. Wajib sama persis.
+- manga/desain/gilang.png : desain GILANG yang sudah disetujui. Wajib sama persis.
+- manga/desain/togar.png : desain TOGAR yang sudah disetujui. Wajib sama persis.
+- manga/fase-1/1.1-buka/hal-2.png : halaman sebelumnya, untuk menyambung cahaya, baju, dan tempat. Lewati kalau belum ada.
+Kalau salah satu berkas desain tokoh belum ada, berhenti dan sebutkan yang kurang. Jangan mengarang desainnya.
+
+PROMPT GAMBAR:
+"""
+STYLE
+One complete manga page in full colour, drawn as authentic pixel art that looks like it comes from the attached game screenshot.
+Crisp square pixels on one uniform grid across the whole page, hard edges, no anti-aliasing, no blur, no soft gradients, no smooth vector lines. A 1-pixel dark navy outline (#1c1e39) around figures. 3 to 4 flat tones per material. Dithering only in large areas such as sky, sea and clothes; skin and faces stay clean.
+Characters have the warmth of a hand-drawn Japanese animated feature film: soft simple shapes, honest faces, modest dark eyes with one highlight, small nose, loose heavy clothing, natural adult proportions, expressive hands and posture. Not chibi, not glossy anime with giant eyes, not 3D, not photo.
+Colour world: amber-gold and violet skies, violet shadows, teal sea, crimson and orange foliage. Never a blue sky, never green trees.
+
+PAGE
+Landscape 3:2 page, 1536x1024 or larger. Exactly 4 panels: four equal panels in a 2 by 2 grid. Read left to right, top to bottom.
+Panels are perfect upright rectangles with straight edges, separated by plain cream gutters (#fff6e6). Nothing crosses from one panel into another, because each panel is shown separately by a moving camera.
+Every panel must work alone as a full-screen picture: complete background, clear focal point, no important detail in its bottom fifth (subtitles go there).
+No speech bubbles, no captions, no sound-effect lettering, no numbers, no watermark, no signature.
+No lettering of any kind anywhere on the page.
+
+SETTING
+Same morning apron, amber light, crimson leaves in the wind.
+
+CHARACTERS AND OBJECTS (identical to their reference images in every panel)
+- RAKA, 22, tall and lean Indonesian senior cadet, tan skin, black wind-blown hair, spotless grey-violet flight suit, red scarf, gold eagle-wing badge on his left chest. Chin raised, confident.
+- BAYU, 20, Indonesian air cadet, short and slight but clearly a young adult. Worn grey-violet flight suit slightly too big, amber collar and amber left armband, small chest pocket. His old oversized flight headgear is ALWAYS on, exactly as in his reference sheet, reflecting the amber sky; his eyes are never visible.
+- GILANG, 21, skinny Indonesian senior cadet, tan skin, cap worn backwards, chewing gum, rubbery comic face, grey-violet flight suit.
+- TOGAR, 22, the biggest cadet, very broad, short neck, tan skin, gentle uncertain face, grey-violet flight suit stretched at the shoulders.
+
+PANELS
+Panel 1: Raka on the left claps his hand down on Bayu's shoulder, a little too hard. Seen from slightly above Bayu, so Raka looms and Bayu looks small. Half-smile on Raka's face, not kind.
+Panel 2: Gilang walks backwards away from us, cheek on folded hands, eyes shut, miming someone fast asleep, one knuckle knocking on his own head as if on a helmet.
+Panel 3: Bayu from behind, already walking away toward the far end of the apron, swinging his duffel bag onto his shoulder. Unhurried. Long shadow stretching back toward us.
+Panel 4: Gilang's grin frozen half a second too long, eyes sliding sideways to Togar for help. Togar shrugs, a tiny smile starting.
+"""
+
+PERIKSA HASILNYA SEBELUM DISIMPAN, ulangi kalau ada yang gagal (paling banyak 4 kali, lalu tunjukkan yang terbaik dan sebutkan kekurangannya):
+- Panelnya tepat 4, kotak lurus, urutannya benar, tidak ada gambar yang menyeberang ke panel lain.
+- Tokoh sama dengan gambar acuannya, dan sama di semua panel. Tangan dan jari wajar.
+- Mata Bayu tidak terlihat di panel mana pun.
+- Terasa pixel art dari game acuan, bukan ilustrasi halus. Tidak ada langit biru atau pohon hijau.
+- Tidak ada tulisan sama sekali.
+
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/1.1-buka/hal-3.png, lalu commit dan push ke codex/manga. Jangan mengubah berkas lain dan jangan membuat pull request. Tunjukkan gambarnya kepadaku.

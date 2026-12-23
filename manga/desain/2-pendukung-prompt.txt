@@ -1,0 +1,36 @@
+Lanjutan desain tokoh game "Amber Wing". Raka dan Bayu sudah disetujui. Sekarang tokoh pendukung untuk Prolog dan misi 1.1.
+
+ATURAN
+- Buat semua gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+- BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo. Jangan mengubah berkas lain, jangan membuat pull request.
+- GAMBAR ACUAN GAYA: manga/desain/raka.png dan manga/desain/bayu.png. Gaya pixel, garis, proporsi, dan cahayanya harus sama, seolah dari game yang sama.
+- Kalau dua berkas itu belum ada, berhenti dan katakan.
+
+Buat satu lembar mendatar 1536x1024 per tokoh, latar polos terang, tanpa tulisan: kiri, badan penuh tampak depan dan 3/4 dengan tinggi sama; kanan, empat kepala atau gestur yang disebut.
+
+1. manga/desain/gilang.png
+"""
+GILANG, 21, skinny Indonesian senior cadet, tan skin, narrow rubbery comic face, big grin, cap worn backwards, chewing gum, grey-violet flight suit. Heads: laughing loudly, sly whisper, grin frozen in doubt, crying.
+"""
+2. manga/desain/togar.png
+"""
+TOGAR, 22, the biggest Indonesian cadet, very broad, short neck, tan skin, short cropped hair, gentle uncertain face, grey-violet flight suit stretched at the shoulders. Heads: hesitant half-smile, looking down ashamed, worried, relieved.
+"""
+3. manga/desain/sekar.png
+"""
+SEKAR, 20, Indonesian mechanic, tan skin, big round glasses, high ponytail, rolled-up sleeves, work trousers, green-accented (#5fe39a) tool apron, canvas sneakers, screwdriver tucked behind one ear, oil smudges on cheek and hands. Heads: chatty smile, stunned, guilty wince, serious.
+"""
+4. manga/desain/ibu.png
+"""
+THE MOTHER, 26, Indonesian, simple modest kebaya and long batik cloth, a long soft amber-cream (#fbd9a8) shawl wrapped over her head and shoulders. Her face is always hidden by the shawl, her hair, or the angle. Gestures instead of heads: tying a knot in the shawl, one steady hand on a child's shoulder, holding a wooden plank, seen from behind.
+"""
+5. manga/desain/anak.png
+"""
+THE CHILD, a six-year-old Indonesian boy, fully dressed in a plain oversized long-sleeved shirt and shorts, one shoe missing. Face always hidden by the shawl, by shadow, or turned away. Gestures: wrapped in the shawl with only a small hand showing, seen from behind, looking down.
+"""
+6. manga/desain/pipit.png (pesawat, tampak samping, 3/4 depan, belakang, dan ekor dari dekat)
+"""
+PIPIT, a fictional very old, small, stubby two-seat jet trainer. Faded cream paint, rust, mismatched riveted patches, short straight wings, bubble canopy, slightly flat tyres. Humble and lovable, like an old workhorse. The tail fin is blank and dusty.
+"""
+
+Periksa: tokoh tetap bisa dibedakan dari siluetnya saja, dan tidak ada yang mirip Raka. Commit dan push, tunjukkan semuanya, lalu BERHENTI dan tunggu penilaianku.

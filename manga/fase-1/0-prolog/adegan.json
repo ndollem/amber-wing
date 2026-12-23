@@ -1,0 +1,90 @@
+{
+  "judul": "Prolog: Laut Banda",
+  "naskah": "P-01..P-05",
+  "kecuali": { "P-01": "Narator berhenti sebelum kata terakhir. Kata itu baru diucapkan di 6.5-16." },
+  "suara": "Ombak, lambung besi, radio keroncong berkeresek dari awal sampai akhir. Kunci: lagunya putus di tengah kata tepat saat layar hitam.",
+  "halaman": [
+    {
+      "tata": "L4-kotak",
+      "suasana": "Night storm on the deck of an old iron passenger ferry. Only light: a swinging oil lamp, small and warm, against black-violet rain and sea. No visible date, no ship name.",
+      "tokoh": ["ibu", "anak"],
+      "panel": [
+        { "gambar": "Camera resting on the deck floor. Dark water creeps across the wooden planks toward us and carries away ONE single small child's shoe, in the centre. Oil lamp glow reflected in the water. Blurred legs of people hurrying past far behind.",
+          "kamera": ["reveal", "zoom-pelan"],
+          "vo": [
+            { "id": "Malam itu laut sedang mengamuk.", "en": "That night, the sea was raging.", "nada": "rendah, pelan, seperti membuka rahasia" },
+            { "id": "Air merayap naik ke geladak, dan membawa pergi sepatu seorang anak. // Cuma sebelah.", "en": "Water crept up onto the deck and carried off a child's shoe. // Just the one.", "nada": "jeda sebelum kalimat terakhir" }
+          ] },
+        { "gambar": "Close on an old wooden tube radio fixed to an iron wall, its dial glowing amber, raindrops on its case, the swinging lamp's shadow leaning across it. No readable letters on the dial.",
+          "kamera": ["geser", "zoom-pelan"],
+          "vo": [
+            { "id": "Yang aneh, radio tua di dinding masih saja menyala. // Lagunya tenang sekali, seolah di luar tidak ada badai.", "en": "Strangely, the old radio on the wall was still playing. // Such a calm song, as if there were no storm outside.", "nada": "heran, melembut" },
+            { "id": "\"Laut menyimpan nama, angin membawanya...\"", "en": "\"The sea will keep a name, the wind will bring it...\"", "nada": "dibaca, bukan dinyanyikan. BERHENTI di sini, jangan ucapkan kata berikutnya", "naskah": ["P-01"] }
+          ] },
+        { "gambar": "The mother kneels in a corner of the deck, back braced against a sliding wooden crate, wrapping her long shawl around herself and her child and pulling the knot tight. Her trembling fingers on the knot are the focal point. Both faces hidden by wet cloth.",
+          "kamera": ["zoom-cepat", "goyang-halus"],
+          "vo": [
+            { "id": "Di sudut geladak, seorang ibu mengikat anaknya ke tubuhnya sendiri, // dengan selendang. Dua lilitan, lalu disimpul.", "en": "In a corner of the deck, a mother tied her child to her own body // with her shawl. Wrapped twice, then knotted.", "nada": "mendekat, hangat" },
+            { "id": "\"Sini, pegang Ibu yang kuat. Jangan lepas, ya, apa pun yang terjadi.\"", "en": "\"Come here, hold on to me tight. Don't let go, all right? Whatever happens.\"", "nada": "ibu: dibuat tenang, tapi terburu-buru", "naskah": ["P-02"] }
+          ] },
+        { "gambar": "The camera is tilted together with the ship: the deck looks level while the black sea stands up beside it like a vertical wall, foam at its edge. The oil lamp has torn loose and hangs in mid-air. Mother and child tiny at the foot of the wall of water.",
+          "kamera": ["banting", "goyang-kuat"], "hening": 1,
+          "vo": [
+            { "id": "Lalu kapal itu miring, // dan laut berdiri tegak di depan mereka, seperti dinding.", "en": "Then the ship tilted, // and the sea stood up in front of them like a wall.", "nada": "naik cepat, putus di akhir" }
+          ] }
+      ]
+    },
+    {
+      "tata": "L4-kiri",
+      "suasana": "Open sea at night, storm above, silence below. Deep navy and violet water. A soft amber light, far below, gradually becomes the only colour.",
+      "tokoh": ["ibu", "anak"],
+      "panel": [
+        { "gambar": "Tall cross-section of the sea. At the very top, small, the mother floats holding her child with one arm and a wooden plank with the other, rain and waves around them. Below them, a huge column of dark empty water going down and down, with the faintest amber glow at the very bottom.",
+          "kamera": ["reveal", "turun-pelan"],
+          "vo": [
+            { "id": "Mereka terapung. // Sebelah tangan ibu mendekap anaknya, sebelah lagi menggenggam sebilah papan.", "en": "They floated. // One arm around her child, the other gripping a plank.", "nada": "napas pendek" }
+          ] },
+        { "gambar": "Underwater, from the child's own eyes: bubbles, the broken underside of the waves above, and the mother's hand still firmly holding the child's small wrist. Everything quiet and blue-violet.",
+          "kamera": ["potong", "goyang-halus"],
+          "vo": [
+            { "id": "Tiap kali kepala anak itu tenggelam, badainya hilang. Senyap. // Lalu ia muncul lagi, dan semuanya kembali menderu.", "en": "Each time the child's head went under, the storm vanished. Silence. // Then he came up, and it all roared back.", "nada": "bagian 'senyap' hampir berbisik" }
+          ] },
+        { "gambar": "Looking straight down into the deep past the child's two small dangling feet, one bare and one with a shoe. Far below, where it should be darkest, a wide soft amber light is rising. Calm and beautiful, not threatening.",
+          "kamera": ["reveal", "zoom-pelan"], "hening": 1,
+          "vo": [
+            { "id": "Jauh di bawah kakinya, di tempat yang seharusnya paling gelap, // ada cahaya.", "en": "Far beneath his feet, where it should have been darkest, // there was light.", "nada": "pelan, takjub" },
+            { "id": "\"Bu... kok lautnya menyala?\"", "en": "\"Mama... why is the sea glowing?\"", "nada": "anak: kecil dan heran, bukan takut", "naskah": ["P-03"] }
+          ] },
+        { "gambar": "At the surface: the mother presses the child's head to her chest, turning her back to the amber light that now rims both of them from below. Her face hidden by the shawl, the child's face hidden against her.",
+          "kamera": ["geser", "diam"],
+          "vo": [
+            { "id": "Ibu menarik kepala anak itu ke dadanya. // \"Nggak apa-apa, jangan lihat ke sana. Lihat Ibu saja. Lihat Ibu.\"", "en": "She pulled his head to her chest. // \"It's all right, don't look over there. Just look at me. Look at me.\"", "nada": "ibu: menenangkan, 'Lihat Ibu' kedua lebih pelan", "naskah": ["P-04"] }
+          ] }
+      ]
+    },
+    {
+      "tata": "L3-atas",
+      "suasana": "Same sea, but the storm feels far away. The ship is dark. Amber light from below is the only light source.",
+      "tokoh": ["ibu", "anak"],
+      "panel": [
+        { "gambar": "Very wide and very still. Mother and child small in the centre of a black sea, the dark ship a mere silhouette behind. ONE single thin bright amber ring of light, a perfect circle, floats around the two of them. Calm, symmetrical, almost polite.",
+          "kamera": ["reveal", "diam"], "hening": 1.5,
+          "vo": [
+            { "id": "Lampu kapal padam. Sekarang tinggal cahaya itu.", "en": "The ship's lights went out. Now there was only that glow.", "nada": "datar, sangat pelan" },
+            { "id": "Lalu sebuah cincin terang muncul, mengelilingi mereka berdua, // dan mengecil. Pelan sekali. Hampir sopan.", "en": "Then a bright ring appeared around the two of them, // and began to close. So slowly. Almost politely.", "nada": "beri jeda di tiap titik" }
+          ] },
+        { "gambar": "Close on the mother's hand holding the child's shoulder, now completely relaxed and steady, amber light on wet skin and cloth. Her mouth near the child's ear is only suggested behind the shawl.",
+          "kamera": ["geser", "zoom-pelan"],
+          "vo": [
+            { "id": "Jari ibu yang tadi gemetar, sekarang tenang. Ia berbisik.", "en": "Her fingers, which had been trembling, were still now. She whispered.", "nada": "berbisik" },
+            { "id": "\"Diam saja, Nak. Ibu di sini.\"", "en": "\"Be still, little one. I'm right here.\"", "nada": "KALIMAT KUNCI seluruh game. Lembut, tanpa sedih. Rekam tiga versi", "naskah": ["P-05"] }
+          ] },
+        { "gambar": "Almost entirely black. The amber ring has shrunk to a small circle in the exact centre, just before closing. Inside it, only warm light.",
+          "kamera": ["potong", "zoom-pelan", "hitam"], "hening": 2.5,
+          "vo": [
+            { "id": "Radio di kapal masih terdengar. Makin jauh... makin jauh... lalu...", "en": "The ship's radio could still be heard. Farther away... and farther... and then...", "nada": "menggantung, jangan ditutup. Layar hitam, judul AMBER WING muncul lewat kode" }
+          ] }
+      ]
+    }
+  ]
+}

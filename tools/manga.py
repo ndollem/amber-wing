@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Bangun berkas cutscene manga dari adegan.json: prompt per halaman, lembar rekaman VO, dan gambar tata letak.
+Pakai: python3 tools/manga.py   (butuh Pillow hanya kalau gambar tata letak belum ada)
+Sekalian memeriksa: dialog naskah lengkap dan utuh dalam dua bahasa, subtitle paling panjang 100 huruf, klip VO tidak kepanjangan."""
+import glob, json, os, re, sys
+
+AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+M = f'{AKAR}/manga'
+G = json.load(open(f'{M}/gaya.json'))
+KAMERA = {'reveal', 'geser', 'potong', 'banting', 'zoom-cepat', 'zoom-pelan', 'geser-kanan', 'geser-kiri', 'turun-pelan', 'naik-pelan', 'goyang-halus', 'goyang-kuat', 'diam', 'hitam'}
+KATA_PER_DETIK, MAKS_KLIP = 2.2, 14
+CABANG = 'claude/dazzling-ritchie-0w5tpo'
+salah = []
+
+def rata(s): return ' '.join(re.sub(r"[^\w' ]", ' ', s.lower().replace('//', ' ').replace("'", ' ')).split())
+def detik(s): return len(s.replace('//', ' ').split()) / KATA_PER_DETIK
+
+def naskah(fase):
+    t = open(f'{AKAR}/docs/naskah/fase-{fase}.md').read()
+    return {k: (i, e) for k, i, e in re.findall(r'^\*\*[^*\n]+\*\* `([^`]+)`.*\n> (.+)\n>\n> \*(.+)\*$', t, re.M)}
+
+def tata_letak():
+    for n, t in G['tata'].items():
+        p = f'{M}/tata-letak/{n}.png'
+        if os.path.exists(p): continue
+        from PIL import Image, ImageDraw
+        W, H = 1536, 1024; im = Image.new('RGB', (W, H), '#fff6e6'); d = ImageDraw.Draw(im)
+        for x, y, w, h in t['kotak']: d.rectangle([x * W / 100, y * H / 100, (x + w) * W / 100, (y + h) * H / 100], fill='#8f8ca4', outline='#1c1e39', width=4)
+        im.save(p)
+
+def prompt(jalur, a, n, h):
+    dok = f'manga/{jalur}'; t = G['tata'][h['tata']]; jml = len(t['kotak'])
+    acuan = [f'manga/tata-letak/{h["tata"]}.png : susunan panel. Ikuti letak dan ukuran kotaknya, jangan tiru warna abunya.', 'docs/codex/acuan/game-kepulauan.png : gaya pixel dan warna dunia game.']
+    acuan += [f'manga/desain/{k}.png : desain {k.upper()} yang sudah disetujui. Wajib sama persis.' for k in h['tokoh']]
+    if n > 1: acuan.append(f'{dok}/hal-{n - 1}.png : halaman sebelumnya, untuk menyambung cahaya, baju, dan tempat. Lewati kalau belum ada.')
+    teks = f'The ONLY lettering allowed anywhere on the page is "{h["teks"]}", spelled exactly, only where described.' if 'teks' in h else 'No lettering of any kind anywhere on the page.'
+    b = [f'Amber Wing, {a["judul"]}, halaman {n} dari {len(a["halaman"])}.', '',
+         'Buat SATU gambar halaman manga dengan alat pembuat gambar (image generation) bawaanmu. Jangan menggambar lewat kode (Python, SVG, canvas). Kalau alat itu tidak tersedia, berhenti dan katakan.', '',
+         f'BRANCH: codex/manga. Kalau belum ada, buat dari {CABANG}. Kalau sudah ada, gabungkan dulu perubahan terbaru dari {CABANG}.', '',
+         'GAMBAR ACUAN (buka semuanya, lalu sertakan sebagai gambar acuan saat membuat gambar):', *[f'- {x}' for x in acuan],
+         'Kalau salah satu berkas desain tokoh belum ada, berhenti dan sebutkan yang kurang. Jangan mengarang desainnya.', '',
+         'PROMPT GAMBAR:', '"""', 'STYLE', *G['gaya'], '', 'PAGE',
+         f'Landscape 3:2 page, 1536x1024 or larger. Exactly {jml} panels: {t["ket"]}. Read left to right, top to bottom.', *G['aturan'], teks, '',
+         'SETTING', h['suasana'], '', 'CHARACTERS AND OBJECTS (identical to their reference images in every panel)', *[f'- {G["tokoh"][k]}' for k in h['tokoh']], '',
+         'PANELS', *[f'Panel {i}: {p["gambar"]}' for i, p in enumerate(h['panel'], 1)], '"""', '',
+         'PERIKSA HASILNYA SEBELUM DISIMPAN, ulangi kalau ada yang gagal (paling banyak 4 kali, lalu tunjukkan yang terbaik dan sebutkan kekurangannya):',
+         f'- Panelnya tepat {jml}, kotak lurus, urutannya benar, tidak ada gambar yang menyeberang ke panel lain.',
+         '- Tokoh sama dengan gambar acuannya, dan sama di semua panel. Tangan dan jari wajar.',
+         *(['- Mata Bayu tidak terlihat di panel mana pun.'] if 'bayu' in h['tokoh'] else []),
+         *(['- Wajah ibu dan anak tidak terlihat di panel mana pun.'] if 'ibu' in h['tokoh'] else []),
+         '- Terasa pixel art dari game acuan, bukan ilustrasi halus. Tidak ada langit biru atau pohon hijau.',
+         (f'- Satu-satunya tulisan: {h["teks"]}, ejaannya tepat.' if 'teks' in h else '- Tidak ada tulisan sama sekali.'), '',
+         f'SIMPAN hasil asli tanpa diperkecil ke {dok}/hal-{n}.png, lalu commit dan push ke codex/manga. Jangan mengubah berkas lain dan jangan membuat pull request. Tunjukkan gambarnya kepadaku.', '']
+    return '\n'.join(b)
+
+def kerjakan(f):
+    a = json.load(open(f)); jalur = os.path.relpath(os.path.dirname(f), M); fase = re.search(r'fase-(\d)', jalur)[1]
+    semua = {'id': '', 'en': ''}; total = klip = 0
+    v = [f'# Rekaman VO: {a["judul"]}', '', 'Dibuat otomatis dari `adegan.json`, jangan diedit di sini. Satu baris tabel = satu berkas suara, simpan di folder `vo/`.', '', 'Tanda `//` cuma ganti subtitle, bukan jeda. Teks dalam tanda kutip = narator menirukan tokoh, tipis saja, tetap suara narator.', '', f'**Suara latar:** {a["suara"]}', '']
+    for n, h in enumerate(a['halaman'], 1):
+        di = f'{jalur} hal {n}'
+        if len(h['panel']) != len(G['tata'][h['tata']]['kotak']): salah.append(f'{di}: jumlah panel tidak cocok dengan {h["tata"]}')
+        for k in h['tokoh']:
+            if k not in G['tokoh']: salah.append(f'{di}: tokoh {k} tidak dikenal')
+        v += [f'## Halaman {n}', '', '| Berkas | Panel | Teks | Nada | Kira-kira |', '|---|---|---|---|---|']; no = 0
+        for i, p in enumerate(h['panel'], 1):
+            for k in p['kamera']:
+                if k not in KAMERA: salah.append(f'{di} panel {i}: gerak kamera {k} tidak dikenal')
+            if not p['vo'] and not p.get('hening'): salah.append(f'{di} panel {i}: tanpa VO dan tanpa hening')
+            total += p.get('hening', 0)
+            for s in p['vo']:
+                no += 1; klip += 1; d = detik(s['id']); total += d + 0.5; nama = f'h{n}-{no:02d}'
+                if d > MAKS_KLIP: salah.append(f'{di} {nama}: {d:.0f} detik, pecah lagi')
+                for b in ('id', 'en'):
+                    semua[b] += ' ' + s[b]
+                    for q in s[b].split('//'):
+                        if len(q.strip()) > 100: salah.append(f'{di} {nama} {b}: subtitle {len(q.strip())} huruf')
+                if len(s['id'].split('//')) != len(s['en'].split('//')): salah.append(f'{di} {nama}: jumlah // Indonesia dan Inggris berbeda')
+                v.append(f'| `{nama}` | {i} | {s["id"]} | {s["nada"]} | {d:.0f} dtk |')
+        v.append('')
+        open(f'{M}/{jalur}/hal-{n}-prompt.txt', 'w').write(prompt(jalur, a, n, h))
+    open(f'{M}/{jalur}/VO.md', 'w').write('\n'.join(v))
+    # dialog yang sudah disetujui harus utuh, kalimat demi kalimat
+    awal, akhir = a['naskah'].split('..'); dasar = naskah(fase); pra = awal.rsplit('-', 1)[0]; r = {b: rata(t) for b, t in semua.items()}
+    for x in range(int(awal.rsplit('-', 1)[1]), int(akhir.rsplit('-', 1)[1]) + 1):
+        kode = f'{pra}-{x:02d}'
+        if kode in a['kecuali']: continue
+        if kode not in dasar: salah.append(f'{jalur}: {kode} tidak terbaca dari naskah'); continue
+        for b, t in zip(('id', 'en'), dasar[kode]):
+            for q in re.split(r'//|(?<=[.!?])\s', t):
+                if rata(q) and rata(q) not in r[b]: salah.append(f'{jalur}: {kode} {b} berubah atau hilang: {q.strip()}')
+    print(f'{jalur}: {len(a["halaman"])} halaman, {klip} klip VO, sekitar {total:.0f} detik')
+    return len(a['halaman']), klip, total
+
+if __name__ == '__main__':
+    tata_letak()
+    j = [sum(x) for x in zip(*map(kerjakan, sorted(glob.glob(f'{M}/fase-*/*/adegan.json'))))]
+    print(f'TOTAL: {j[0]} halaman, {j[1]} klip, {j[2] / 60:.1f} menit')
+    [print('SALAH', x) for x in salah]
+    sys.exit(bool(salah))

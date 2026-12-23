@@ -4,6 +4,10 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Cutscene manga
+- Cutscene berganti bentuk: halaman manga bergaya pixel dengan satu narator, digerakkan kamera lewat kode. Rencana, prompt gambar per halaman, dan lembar rekaman VO ada di `manga/`. Prolog dan 1.1 siap sebagai percobaan, belum ada gambar maupun pemutarnya.
+- `tools/manga.py` membangun prompt dan lembar VO dari satu sumber per adegan, dan menolak kalau dialog naskah berubah.
+
 ### Tokoh
 - Bentuk Raka dan Bayu yang pertama ditolak karena kaku dan kotak. Desain ulangnya dimulai dari gambar konsep 2D (`docs/gambar/konsep/`), modelnya belum diganti.
 - Manusia pertama di game: Raka dan Bayu, dibuat dengan cara yang sama dengan jet supaya satu gaya. Rangkanya dipakai bersama oleh semua tokoh, dan semua angkanya ada di `src/people/cast.ts`.

@@ -1,0 +1,32 @@
+{
+  "gaya": [
+    "One complete manga page in full colour, drawn as authentic pixel art that looks like it comes from the attached game screenshot.",
+    "Crisp square pixels on one uniform grid across the whole page, hard edges, no anti-aliasing, no blur, no soft gradients, no smooth vector lines. A 1-pixel dark navy outline (#1c1e39) around figures. 3 to 4 flat tones per material. Dithering only in large areas such as sky, sea and clothes; skin and faces stay clean.",
+    "Characters have the warmth of a hand-drawn Japanese animated feature film: soft simple shapes, honest faces, modest dark eyes with one highlight, small nose, loose heavy clothing, natural adult proportions, expressive hands and posture. Not chibi, not glossy anime with giant eyes, not 3D, not photo.",
+    "Colour world: amber-gold and violet skies, violet shadows, teal sea, crimson and orange foliage. Never a blue sky, never green trees."
+  ],
+  "aturan": [
+    "Panels are perfect upright rectangles with straight edges, separated by plain cream gutters (#fff6e6). Nothing crosses from one panel into another, because each panel is shown separately by a moving camera.",
+    "Every panel must work alone as a full-screen picture: complete background, clear focal point, no important detail in its bottom fifth (subtitles go there).",
+    "No speech bubbles, no captions, no sound-effect lettering, no numbers, no watermark, no signature."
+  ],
+  "tata": {
+    "L3-atas":  { "ket": "one wide panel across the whole top half; two equal panels side by side in the bottom half", "kotak": [[2,3,96,46],[2,51,47,46],[51,51,47,46]] },
+    "L3-bawah": { "ket": "two equal panels side by side in the top half; one wide panel across the whole bottom half", "kotak": [[2,3,47,46],[51,3,47,46],[2,51,96,46]] },
+    "L3-strip": { "ket": "three full-width horizontal strips of equal height, stacked", "kotak": [[2,3,96,30],[2,35,96,30],[2,67,96,30]] },
+    "L4-kotak": { "ket": "four equal panels in a 2 by 2 grid", "kotak": [[2,3,47,46],[51,3,47,46],[2,51,47,46],[51,51,47,46]] },
+    "L4-atas":  { "ket": "one wide panel across the whole top half; three panels side by side in the bottom half, the first one wider than the other two", "kotak": [[2,3,96,46],[2,51,36,46],[40,51,28,46],[70,51,28,46]] },
+    "L4-bawah": { "ket": "three panels side by side in the top half, the third one wider than the other two; one wide panel across the whole bottom half", "kotak": [[2,3,28,46],[32,3,28,46],[62,3,36,46],[2,51,96,46]] },
+    "L4-kiri":  { "ket": "one tall panel filling the left side from top to bottom; three wide panels of equal height stacked on the right side", "kotak": [[2,3,37,94],[41,3,57,30],[41,35,57,30],[41,67,57,30]] }
+  },
+  "tokoh": {
+    "bayu": "BAYU, 20, Indonesian air cadet, short and slight but clearly a young adult. Worn grey-violet flight suit slightly too big, amber collar and amber left armband, small chest pocket. His old oversized flight headgear is ALWAYS on, exactly as in his reference sheet, reflecting the amber sky; his eyes are never visible.",
+    "raka": "RAKA, 22, tall and lean Indonesian senior cadet, tan skin, black wind-blown hair, spotless grey-violet flight suit, red scarf, gold eagle-wing badge on his left chest. Chin raised, confident.",
+    "gilang": "GILANG, 21, skinny Indonesian senior cadet, tan skin, cap worn backwards, chewing gum, rubbery comic face, grey-violet flight suit.",
+    "togar": "TOGAR, 22, the biggest cadet, very broad, short neck, tan skin, gentle uncertain face, grey-violet flight suit stretched at the shoulders.",
+    "sekar": "SEKAR, 20, Indonesian mechanic, tan skin, big round glasses, high ponytail, green-accented tool apron over work clothes, canvas sneakers, screwdriver tucked behind one ear, oil smudges.",
+    "ibu": "THE MOTHER, 26, Indonesian, simple kebaya, long soft amber-cream shawl wrapped over her head. Her face is always hidden by the wet shawl, her hair, or the camera angle.",
+    "anak": "THE CHILD, a six-year-old Indonesian boy in a plain oversized shirt, fully dressed, small and calm. His face is always hidden by the shawl, by shadow, or turned away.",
+    "pipit": "PIPIT (aircraft), a very old, small, stubby two-seat trainer jet, rust and mismatched riveted patches over faded cream paint, slightly flat tyres. Same in every panel."
+  }
+}

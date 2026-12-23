@@ -1,0 +1,53 @@
+Amber Wing, 1.1 Sayap Pinjaman, pembuka, halaman 4 dari 4.
+
+Buat SATU gambar halaman manga dengan alat pembuat gambar (image generation) bawaanmu. Jangan menggambar lewat kode (Python, SVG, canvas). Kalau alat itu tidak tersedia, berhenti dan katakan.
+
+BRANCH: codex/manga. Kalau belum ada, buat dari claude/dazzling-ritchie-0w5tpo. Kalau sudah ada, gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+
+GAMBAR ACUAN (buka semuanya, lalu sertakan sebagai gambar acuan saat membuat gambar):
+- manga/tata-letak/L4-atas.png : susunan panel. Ikuti letak dan ukuran kotaknya, jangan tiru warna abunya.
+- docs/codex/acuan/game-kepulauan.png : gaya pixel dan warna dunia game.
+- manga/desain/pipit.png : desain PIPIT yang sudah disetujui. Wajib sama persis.
+- manga/desain/bayu.png : desain BAYU yang sudah disetujui. Wajib sama persis.
+- manga/desain/sekar.png : desain SEKAR yang sudah disetujui. Wajib sama persis.
+- manga/fase-1/1.1-buka/hal-3.png : halaman sebelumnya, untuk menyambung cahaya, baju, dan tempat. Lewati kalau belum ada.
+Kalau salah satu berkas desain tokoh belum ada, berhenti dan sebutkan yang kurang. Jangan mengarang desainnya.
+
+PROMPT GAMBAR:
+"""
+STYLE
+One complete manga page in full colour, drawn as authentic pixel art that looks like it comes from the attached game screenshot.
+Crisp square pixels on one uniform grid across the whole page, hard edges, no anti-aliasing, no blur, no soft gradients, no smooth vector lines. A 1-pixel dark navy outline (#1c1e39) around figures. 3 to 4 flat tones per material. Dithering only in large areas such as sky, sea and clothes; skin and faces stay clean.
+Characters have the warmth of a hand-drawn Japanese animated feature film: soft simple shapes, honest faces, modest dark eyes with one highlight, small nose, loose heavy clothing, natural adult proportions, expressive hands and posture. Not chibi, not glossy anime with giant eyes, not 3D, not photo.
+Colour world: amber-gold and violet skies, violet shadows, teal sea, crimson and orange foliage. Never a blue sky, never green trees.
+
+PAGE
+Landscape 3:2 page, 1536x1024 or larger. Exactly 4 panels: one wide panel across the whole top half; three panels side by side in the bottom half, the first one wider than the other two. Read left to right, top to bottom.
+Panels are perfect upright rectangles with straight edges, separated by plain cream gutters (#fff6e6). Nothing crosses from one panel into another, because each panel is shown separately by a moving camera.
+Every panel must work alone as a full-screen picture: complete background, clear focal point, no important detail in its bottom fifth (subtitles go there).
+No speech bubbles, no captions, no sound-effect lettering, no numbers, no watermark, no signature.
+The ONLY lettering allowed anywhere on the page is "SAJAP NUSANTARA", spelled exactly, only where described.
+
+SETTING
+Far end of the apron, warm morning light, sea and crimson-forested islands behind the aircraft.
+
+CHARACTERS AND OBJECTS (identical to their reference images in every panel)
+- PIPIT (aircraft), a very old, small, stubby two-seat trainer jet, rust and mismatched riveted patches over faded cream paint, slightly flat tyres. Same in every panel.
+- BAYU, 20, Indonesian air cadet, short and slight but clearly a young adult. Worn grey-violet flight suit slightly too big, amber collar and amber left armband, small chest pocket. His old oversized flight headgear is ALWAYS on, exactly as in his reference sheet, reflecting the amber sky; his eyes are never visible.
+- SEKAR, 20, Indonesian mechanic, tan skin, big round glasses, high ponytail, green-accented tool apron over work clothes, canvas sneakers, screwdriver tucked behind one ear, oil smudges.
+
+PANELS
+Panel 1: Wide side view of the whole Pipit, shabby and small, a bucket catching oil drips under its belly, one tyre sagging. Bayu stands beside it looking up at it, bag at his feet. A pair of canvas sneakers sticks out from under the fuselage. No lettering readable at this distance.
+Panel 2: Close on the dusty tail. Bayu's glove wipes dust away, uncovering faded painted capital letters that read exactly: SAJAP NUSANTARA. One fingertip rests on the letter J.
+Panel 3: Seen from above: Sekar lying on a wheeled mechanic's board, just rolled out from under the aircraft, pointing up with a spanner, glasses smudged with oil, friendly.
+Panel 4: Sekar standing, patting the fuselage like a horse's neck, teasing smile but tired puffy eyes behind the glasses. Bayu's shoulder and headgear at the edge of the frame.
+"""
+
+PERIKSA HASILNYA SEBELUM DISIMPAN, ulangi kalau ada yang gagal (paling banyak 4 kali, lalu tunjukkan yang terbaik dan sebutkan kekurangannya):
+- Panelnya tepat 4, kotak lurus, urutannya benar, tidak ada gambar yang menyeberang ke panel lain.
+- Tokoh sama dengan gambar acuannya, dan sama di semua panel. Tangan dan jari wajar.
+- Mata Bayu tidak terlihat di panel mana pun.
+- Terasa pixel art dari game acuan, bukan ilustrasi halus. Tidak ada langit biru atau pohon hijau.
+- Satu-satunya tulisan: SAJAP NUSANTARA, ejaannya tepat.
+
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/1.1-buka/hal-4.png, lalu commit dan push ke codex/manga. Jangan mengubah berkas lain dan jangan membuat pull request. Tunjukkan gambarnya kepadaku.
