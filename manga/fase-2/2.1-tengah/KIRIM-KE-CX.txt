@@ -1,13 +1,16 @@
-Amber Wing, misi 2.1, cutscene tengah "Balkon lantai dua belas": 2 gambar, masing-masing 9 ilustrasi utuh.
+Amber Wing, misi 2.1, cutscene tengah "Balkon lantai dua belas": 3 gambar, masing-masing 9 ilustrasi utuh.
 
 BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
 
 GAMBAR 1, kerjakan sekarang: manga/fase-2/2.1-tengah/utuh-1-prompt.txt -> manga/fase-2/2.1-tengah/utuh-1.png
 Lalu BERHENTI dan tunjukkan gambarnya. Tunggu penilaianku.
 
-GAMBAR 2, hanya setelah aku menulis "lanjut": manga/fase-2/2.1-tengah/utuh-2-prompt.txt -> manga/fase-2/2.1-tengah/utuh-2.png
-Gambar 2 memakai Gambar 1 sebagai acuan, jadi jangan dikerjakan lebih dulu.
+GAMBAR 2, setelah aku menulis "lanjut": manga/fase-2/2.1-tengah/utuh-2-prompt.txt -> manga/fase-2/2.1-tengah/utuh-2.png
+Lalu BERHENTI lagi.
+
+GAMBAR 3, setelah aku menulis "lanjut" sekali lagi: manga/fase-2/2.1-tengah/utuh-3-prompt.txt -> manga/fase-2/2.1-tengah/utuh-3.png
 
 ATURAN
+- Kerjakan berurutan, karena tiap gambar mengacu ke gambar sebelumnya.
 - Gambar yang sudah ada dilewati. Satu gambar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.
 - Commit dan push setiap satu gambar selesai. Jangan mengubah berkas lain, jangan membuat pull request.

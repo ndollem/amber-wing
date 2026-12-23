@@ -77,7 +77,7 @@ python3 manga/gerak/bangun.py fase-1/0-prolog keluar.html --judul="Prolog berger
 ```
 
 ## Format gerak
-Mesin ini bisa lebih banyak daripada yang dipakai. Prinsip di atas yang menentukan apa yang boleh dipakai. Untuk game: usulnya `daftar-cutscene.json` menunjuk ke `gerak.json` per cutscene. Belum diterapkan, dan `versi` tetap 1.
+Mesin ini bisa lebih banyak daripada yang dipakai. Prinsip di atas yang menentukan apa yang boleh dipakai. Untuk game: cutscene bergerak di `daftar-cutscene.json` punya `gerak` (jalur gerak.json), `gambar` berisi lapisannya, dan `siap` dihitung dari lapisan dan suara. `versi` tetap 1.
 
 - Satuan 1 unit = 1 pixel gambar panel. Bingkai 480 x 270, titik (0,0) di tengah, y ke bawah. `t` dalam detik sejak panel mulai.
 - **Panel:** `kode`, `unit_per_meter`, `masuk`, `bingkai` (`bentuk` dan `kunci` untuk memiringkan bingkai), `kamera` (`zoom`, `x`, `y`, `r`), `momen` (`kilat`, `guncang`, `hentak`), `gelap`, dan `isi` dari belakang ke depan.

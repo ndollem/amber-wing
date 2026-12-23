@@ -27,7 +27,8 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Prolog lebih dramatis: laut bergelombang, ombak naik di belakang ibu, petir, hujan dua lapis, dan radio yang mengikuti suara. Tokoh dan benda tetap utuh.
 - Prolog utuh, 18 panel dan penutup: badai yang kembali, cahaya di dasar laut, lampu kapal yang padam, cincin yang menutup, dan judul.
 - Prolog diperbaiki dari 7 catatan pemilik game: peralihan yang berbeda-beda, tangan gemetar, gelembung, kaki melayang, pelukan yang bernapas, cincin yang mengikuti air, dan kapal yang menjauh di penutup dengan desis radio.
-- Cutscene tengah misi 2.1, balkon lantai dua belas: teks gambar untuk Codex (9 panel cerita dan 9 potongan berurutan dari satu sudut) dan rencana gerak kameranya. Menunggu gambar dan suara.
+- Cutscene tengah misi 2.1, balkon lantai dua belas: teks gambar untuk Codex (9 panel cerita, 9 potongan berurutan dari satu sudut, 9 panel detail) dan urutan kameranya mengikuti suara. Menunggu gambar.
+- `daftar-cutscene.json` mengenal cutscene bergerak: `gerak` menunjuk ke gerak.json, `siap` dihitung dari lapisan dan suaranya.
 
 ### Tokoh
 - Bentuk Raka dan Bayu yang pertama ditolak karena kaku dan kotak. Desain ulangnya dimulai dari gambar konsep 2D (`docs/gambar/konsep/`), modelnya belum diganti.

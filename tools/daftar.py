@@ -104,6 +104,16 @@ def cutscene(d, a, pot, nama, isi):
     g = [{'berkas': f'manga/{misi}/lembar-{n}.png', 'ada': os.path.exists(f'{d}/lembar-{n}.png')} for n in gambar]
     return {'siap': all(x['ada'] for x in g + audio), 'gambar_lengkap': all(x['ada'] for x in g), 'audio_lengkap': all(x['ada'] for x in audio), 'waktu_dari_suara': all(x['ada'] for x in audio), 'lama': panel[-1]['selesai'], 'catatan': catatan, 'gambar': g, 'audio': audio, 'panel': panel}
 
+def bergerak(d, lama):
+    """cutscene dengan gerak.json: digambar PemutarGerak dari folder lapisan/. `lama` = isi yang sudah dihitung dari adegan.json, kalau ada"""
+    j = json.load(open(f'{d}/gerak.json')); rel = f'manga/{os.path.relpath(d, M)}'; nama = {n for p in j['panel'] for l in p['isi'] if 'g' in l for n in [l['g'], l.get('peta')] if n} | {p['transisi']['air'] for p in j['panel'] if p.get('transisi', {}).get('air')}
+    g = [{'berkas': f'{rel}/lapisan/{n}.png', 'ada': os.path.exists(f'{d}/lapisan/{n}.png')} for n in sorted(nama)]
+    if lama: c = lama; [p.pop(k, None) for p in c['panel'] for k in ('gambar', 'bentuk', 'kotak', 'masuk', 'gerak', 'layar_hitam')]
+    else:
+        ada = os.path.exists(f'{M}/../{j["suara"]}'); c = {'waktu_dari_suara': ada, 'lama': j['panel'][-1]['selesai'], 'catatan': [], 'audio': [{'berkas': j['suara'], 'ada': ada, 'mulai': 0.0}], 'panel': [{k: p[k] for k in ('kode', 'mulai', 'selesai', 'subtitle')} for p in j['panel']]}
+    lengkap, suara = all(x['ada'] for x in g), all(x['ada'] for x in c['audio'])
+    return {'siap': lengkap and suara, 'gambar_lengkap': lengkap, 'audio_lengkap': suara, 'gerak': f'{rel}/gerak.json', **{k: v for k, v in c.items() if k not in ('siap', 'gambar_lengkap', 'audio_lengkap', 'gambar')}, 'gambar': g}
+
 if __name__ == '__main__':
     out = {}
     for f in sorted(glob.glob(f'{M}/fase-*/*/adegan.json')):
@@ -113,5 +123,6 @@ if __name__ == '__main__':
                 if 'bagian' in p: bagian = p['bagian']
                 kelompok.setdefault(misi + NAMA[re.sub(r'-\d+$', '', bagian)], {}).setdefault(bagian, []).append((n, i, p))
         for nama, isi in kelompok.items(): out[nama] = cutscene(d, a, pot, nama, list(isi.items()))
+    for f in sorted(glob.glob(f'{M}/fase-*/*/gerak.json')): d = os.path.dirname(f); out[os.path.basename(d)] = bergerak(d, out.get(os.path.basename(d)))
     json.dump({'versi': 1, 'satuan': 'waktu dalam detik sejak cutscene mulai; bentuk dan kotak dalam persen lebar dan tinggi gambar', 'cutscene': out}, open(f'{M}/daftar-cutscene.json', 'w'), ensure_ascii=False, indent=1)
     for k, c in out.items(): print(f"{k:10} {'SIAP ' if c['siap'] else 'belum'} gambar {sum(x['ada'] for x in c['gambar'])}/{len(c['gambar'])}, suara {sum(x['ada'] for x in c['audio'])}/{len(c['audio'])}, {len(c['panel'])} panel, {c['lama']:.0f} detik", *c['catatan'], sep='\n  ' if c['catatan'] else ' ')
