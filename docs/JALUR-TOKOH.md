@@ -1,5 +1,7 @@
 # Dari gambar sampai tokoh bergerak
 
+> **DIHENTIKAN 2026-12-23.** Cutscene memakai halaman manga, jadi tokoh tidak dibuat sebagai model 3D. Dokumen ini dan `tools/blender/uji/` disimpan sebagai catatan kalau suatu saat dibutuhkan lagi.
+
 **Keputusan pemilik game, 2026-12-22: tokoh dibuat sebagai model 3D di Blender dan digerakkan di Three.js, berpatokan pada gambar desain dari Codex.** Ini menggantikan usul lapisan 2D.
 
 **Satu tokoh dulu: Raka.** Wajahnya terlihat, jadi dialah ujian yang sebenarnya. Tokoh lain tidak dimulai sebelum Raka disetujui.
@@ -29,7 +31,7 @@ T3 membentuk wajah dari rumus di kode, tanpa gambar yang disetujui. Sekarang uru
 
 | # | Langkah | Dikerjakan | Berhenti untuk dinilai? |
 |---|---|---|---|
-| 1 | Desain Raka dan Bayu, gambar besar dengan model image (`codex/PROMPT-DESAIN.md`) | Codex, dijalankan pemilik game | **Ya**, dua kali |
+| 1 | Desain Raka dan Bayu, gambar besar dengan model image (prompt desain, sudah diganti) | Codex, dijalankan pemilik game | **Ya**, dua kali |
 | 2 | Kepala dan badan dasar Raka dalam 3D | Lihat di bawah | **Ya**: tampak depan, 3/4, samping, ditumpuk dengan gambarnya |
 | 3 | Baju, syal, sepatu, rambut dirapikan. Rangka tulang | Sesi Claude (Opus) lewat skrip Blender | |
 | 4 | Mimik: netral, sombong, senyum, sedih, marah, terkejut, kedip, mulut bicara | Sesi Claude, bentuknya mengikuti lembar ekspresi | **Ya**: lembar ekspresi pada 640x360 |

@@ -37,6 +37,8 @@ Penjelasan dan fotonya sengaja terpisah satu misi, dan tidak ada tokoh yang meng
 Lagu keroncong di prolog adalah **ciptaan sendiri** (lirik di naskah), supaya bebas hak cipta dan liriknya bisa menyimpan petunjuk: "bayu" berarti angin. Lagu yang sama kembali di akhir game. Setiap kali terdengar, ia **putus sebelum kata terakhir** ("pulang" / "home"). Hanya di akhir "Siap" lagunya selesai.
 
 ## Skuadron internasional (mulai Fase 3)
+> Sejak 2026-12-23 cutscene diucapkan satu narator, jadi aturan suara di bawah hanya mungkin berlaku untuk radio saat terbang. Belum diputuskan (`STATUS.md`).
+
 - Tiap pilot bersuara dalam **bahasanya sendiri**, dengan subtitle Indonesia dan Inggris. Zainab: Hausa. Cole: Inggris. Hana: Jepang. Mateo: Spanyol Peru. Solheim: Norwegia. Bayu dan Sekar: Indonesia.
 - Mereka saling paham lewat **alat penerjemah** di telinga. Alat itu menerjemahkan kata, bukan maksud: kiasan jadi kacau, dan "siap" dari Bayu tampil sebagai "mengerti" / "UNDERSTOOD" di alat orang lain. Subtitle pemain tetap "Siap" / "Ready".
 - Semua ucapan asing masih draf dan **wajib diperiksa penutur asli** sebelum direkam. Yang paling perlu: Hausa dan Quechua, lalu Turki, Norwegia, Jepang, Spanyol.

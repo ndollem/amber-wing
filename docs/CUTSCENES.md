@@ -1,6 +1,6 @@
 # Cutscene: bahasa kamera dan storyboard
 
-Spoiler penuh. Semua cutscene dirender langsung oleh game dengan tampilan yang sama (pixel, dither, palet amber). Tidak ada video.
+Spoiler penuh. Cutscene berupa halaman panel manga bergaya pixel yang kameranya digerakkan game. Tidak ada video.
 
 ## 1. Tingkatan
 
@@ -12,17 +12,15 @@ Spoiler penuh. Semua cutscene dirender langsung oleh game dengan tampilan yang s
 
 Aturan: bisa dilewati dengan tahan layar, adegan pendek mulai kurang dari satu detik setelah misi, dialog maksimal dua baris dengan subtitle dua bahasa (`LOKALISASI.md`), dan **setiap penutup meninggalkan satu pertanyaan**.
 
-### Narator
-Tidak ada narator. Yang menjelaskan cerita, berurutan: gambar, lalu gerak tokoh, lalu satu kalimat dialog yang wajar, lalu tulisan nama tempat. Narator baru dipertimbangkan kalau penonton uji tetap bingung.
+### Bentuk cutscene: halaman manga dengan narator
+**Keputusan pemilik game, 2026-12-23.** Animasi tokoh diganti halaman panel manga berwarna bergaya pixel.
+- Kamera berpindah dari panel ke panel lewat kode: zoom, reveal, geser, goyang. Tanpa mp4.
+- **Satu narator** bercerita dan mengucapkan dialog semua tokoh. Suaranya direkam pemilik game dari teks yang disiapkan.
+- Gambar halaman dibuat Codex. Rencana, prompt, dan teks narator dikerjakan di sesi manga (branch `claude/dazzling-ritchie-0w5tpo`, folder `manga/`).
 
-Adegan yang rawan tidak jelas dari gambar saja, dan cara mengatasinya:
+Aturan kamera dan storyboard di bawah tetap berlaku, sekarang sebagai komposisi panel dan gerak kamera di atasnya. "Potong" berarti pindah panel.
 
-| Adegan | Yang bisa membingungkan | Jawaban |
-|---|---|---|
-| Prolog ke 1.1 | Anak di laut itu Bayu, bertahun-tahun kemudian | Foto dan senandung lagu yang sama |
-| 2.1 | Seberapa besar serangannya | Suara penyiar radio |
-| Antara Fase 2 dan 3 | Seluruh dunia diserang dan bersatu | Potongan siaran radio berbagai bahasa di atas gambar kota-kota dunia |
-| Pembuka Fase 6 | Alien ternyata menyelamatkan | Raka yang menjelaskan, dibantu gambar-gambar lama yang diputar ulang |
+Narator tidak mengubah dialog naskah, tidak menerangkan yang sudah terlihat, dan **tidak pernah berbohong atau membocorkan twist**. Kalau tokoh salah paham, narator hanya mengatakan apa yang terlihat atau apa kata mereka.
 
 ## 2. Tiga aturan kamera
 
@@ -71,11 +69,8 @@ Meminjam teknik, bukan meniru adegan film tertentu.
 
 Tiap fase punya gaya dominan supaya tidak jadi tempelan: **1** Welles dan Ozu, **2** Kurosawa dan Cuarón, **3** Lean dan Leone, **4** Hitchcock dan Wong Kar-wai, **5** Kubrick dan Spielberg, **6** Tarkovsky dan Miyazaki. Ozu kembali tepat di adegan terakhir.
 
-## 4. Yang harus bisa dilakukan sistem cutscene
-
-Kamera: posisi, arah, bidang pandang yang bisa berubah (untuk dolly zoom), lintasan, menempel pada objek, goyang. Gambar: bilah hitam atas bawah, gerak lambat, bekukan, cahaya dari belakang (siluet), kilat, pudar ke amber atau hitam, efek berbayang. Isi: tokoh dan pose, pesawat, benda, teks, musik dan jeda hening. Tiap adegan ditulis sebagai data (daftar gambar beserta waktunya), bukan kode khusus.
-
-Batasan: kepala tokoh minimal 90 pixel untuk gambar yang menunjukkan ekspresi. Kabur latar diganti dither atau siluet.
+## 4. Yang harus bisa dilakukan pemutar cutscene
+Membuka panel satu per satu mengikuti suara narator, menggerakkan kamera di atas panel, subtitle dua bahasa, musik dan jeda hening, dan tombol lewati. Panel berikutnya tidak pernah terlihat lebih dulu. Rinciannya di `manga/README.md` pada branch sesi manga.
 
 ## 5. Storyboard: Prolog dan Fase 1
 

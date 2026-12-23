@@ -27,6 +27,8 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Ukuran petak dunia, jarak kabut, dan cahaya pantul sekarang bisa berbeda per mode. Sandbox tidak berubah: gambar dan angkanya identik dengan build sebelumnya pada 7 situasi uji.
 
 ### Cerita dan dokumen
+- Cutscene diganti halaman panel manga bergaya pixel dengan satu narator. Jalur tokoh 3D lewat Blender dihentikan.
+- Lagu keroncong di prolog kini benar-benar putus sebelum kata terakhir, sesuai `LOKALISASI.md`.
 - Tokoh dibuat 3D di Blender dan ditampilkan game sebagai pixel (`docs/JALUR-TOKOH.md`). Jalurnya sudah diuji dengan boneka: rangka, mimik, dan gerak sampai di Three.js. Prompt desain baru untuk Codex: `docs/codex/PROMPT-DESAIN.md`.
 - Naskah skenario Fase 6 (`docs/naskah/fase-6.md`): pembuka, lima misi, dan dua akhir cerita. Naskah semua fase kini lengkap.
 - Naskah skenario Fase 5 (`docs/naskah/fase-5.md`): empat misi, langit biru, dan kredit palsu.

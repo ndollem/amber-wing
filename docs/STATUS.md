@@ -1,6 +1,6 @@
 # Status
 
-Diperbarui oleh sesi orkestrator. Terakhir: 2026-12-22.
+Diperbarui oleh sesi orkestrator. Terakhir: 2026-12-23.
 
 ## Posisi sekarang
 Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat kesulitannya (T8) sudah disetujui. Belum ada kode mode cerita.
@@ -24,10 +24,12 @@ Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat 
 | T3 | Rangka tokoh dan lembar tokoh: Raka, Bayu | Opus | dikerjakan sesi T8 | Desain **ditolak**. Sistem posenya dipakai ulang |
 | T3b | Desain ulang Raka dan Bayu | Opus | dikerjakan sesi T8 | **Ditolak dan dihentikan** |
 | X1 | Gaya karakter pixel, tahap 1 | Codex | `codex/karakter` | **Ditolak** |
-| X2 | Desain karakter, gambar besar dengan model image | Codex, dijalankan pemilik game | `codex/desain` | Prompt siap: `codex/PROMPT-DESAIN.md` |
-| B1 | Raka di Blender: model, rangka, mimik, uji adegan hujan | Opus, dan pemilik game untuk kepala dasar | | Menunggu X2 disetujui |
-| T4 | Pemutar cutscene dari data | Opus | | Menunggu B1 |
-| T9 | Tokoh Fase 1 lain: Sekar, Gilang, Togar, Wulan, Marsekal, Ibu, dan pesawat Pipit | Codex lalu Blender | | Setelah B1 disetujui |
+| X2 | Desain Raka dan Bayu, delapan gambar | Codex | `codex/desain` | Sudah ada, menunggu dipilih pemilik game. Belum digabung |
+| M1 | Cutscene manga: rencana, prompt halaman, teks narator | Sesi manga, dibuka pemilik game | `claude/dazzling-ritchie-0w5tpo` | Berjalan. Prolog dan 1.1 sudah ditulis |
+| G1 | Game per misi, di luar cutscene | Sesi terpisah, dibuka pemilik game | | Belum terlihat di repo |
+| B1 | Raka di Blender | | | **Dihentikan** |
+| T4 | Pemutar halaman manga: kamera, panel, subtitle, suara | Bagian dari M1 | | Setelah gambar uji disetujui |
+| T9 | Desain tokoh Fase 1 lain dan Pipit | Codex, prompt dari M1 | | Setelah X2 dipilih |
 | T5 | Sistem misi, dialog radio dua bahasa, simpan progres | Opus | | Siap dimulai |
 | T6 | Menu, briefing, layar hasil | Sonnet | | Menunggu T5 |
 | T7 | Daftar aset dan audio Fase 1 | Sonnet | | Siap dimulai |
@@ -56,6 +58,7 @@ Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat 
 | 2026-12-22 | Naskah Fase 4 dan 5 disetujui |
 | 2026-12-22 | Konsep T3b ditolak. Gaya pixel game wajib, rasa Ghibli hanya untuk karakter dan juga dalam pixel. Gaya dan karakter dibuat lewat Codex, dinilai pemilik game |
 | 2026-12-22 | Hasil Codex tahap 1 ditolak. Tokoh dibuat 3D di Blender dan digerakkan di Three.js, berpatokan pada gambar desain dari Codex. Raka dulu |
+| 2026-12-23 | Cutscene diganti halaman panel manga bergaya pixel. Kamera lewat kode, tanpa mp4. Satu narator, direkam pemilik game. Jalur Blender berhenti |
 
 ## Tantangan ngarai di misi cerita
 | Misi | Tantangan |
@@ -81,8 +84,11 @@ Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat 
 - 2.3: batas ketinggian terbang dipakai sebagai batas radar musuh.
 
 ## Pertanyaan terbuka
+- **Suara saat terbang.** Keputusan "bahasa masing-masing" tidak lagi berlaku di cutscene, karena naratornya satu. Untuk radio belum diputuskan: narator, suara tokoh, atau teks saja.
+- **Petunjuk "bu bir soru" di 4.4** bergantung pada ucapan Turki yang terdengar. Usul: tampilkan kalimat Turki aslinya di layar, di atas terjemahan alat yang salah.
+- **Umur ibu Bayu**: naskah 6.1 menulis 28 tahun, bahan sesi manga menulis 26. Yang berlaku 28, karena disebut di manifes.
+- Dua prompt desain karakter beredar (`codex/PROMPT-KARAKTER-MANGA.md`).
 - Penutup kepala Bayu: versi A atau B.
-- Alat untuk kepala dasar Raka: VRoid Studio, gambar-ke-3D, atau seniman (`JALUR-TOKOH.md`). Harga dan izinnya belum dicek.
 - Pemeriksaan ucapan Hausa, Quechua, Norwegia, Turki, Jepang, dan Spanyol oleh penutur asli sebelum rekaman.
 - Cara mendapatkan pengisi suara dan lagu keroncong asli.
 - Fps mode ngarai di HP sungguhan.

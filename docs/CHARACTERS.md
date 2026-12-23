@@ -1,6 +1,6 @@
 # Desain tokoh
 
-Spoiler penuh. **Arah visual (2026-12-22):** pixel art sungguhan seperti gamenya, wajib. Bentuk dan rasa tokohnya ala Studio Ghibli. Tiga desain sudah ditolak. Sekarang gambar desainnya dibuat Codex dengan model image, lalu dijadikan model 3D di Blender (`JALUR-TOKOH.md`). **Kalau dokumen ini berbeda soal cara menggambar, `codex/README.md` yang berlaku.** Sifat, tanda khas, dan gestur tokoh di sini tetap berlaku.
+Spoiler penuh. **Arah visual (2026-12-22):** pixel art sungguhan seperti gamenya, wajib. Bentuk dan rasa tokohnya ala Studio Ghibli. Tiga desain sudah ditolak. Sekarang gambarnya dibuat Codex dengan model image, sebagai acuan halaman manga (`CUTSCENES.md` bagian 1). Bagian rangka 3D di bawah tidak lagi berlaku. **Kalau dokumen ini berbeda soal cara menggambar, `codex/README.md` yang berlaku.** Sifat, tanda khas, dan gestur tokoh di sini tetap berlaku.
 
 Tujuan: setiap tokoh langsung dikenali di layar HP dengan tinggi gambar hanya sekitar 360 pixel, dan selalu tampak sama di semua adegan.
 

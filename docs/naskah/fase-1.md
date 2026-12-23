@@ -21,9 +21,9 @@ Spoiler. Gambar tiap adegan ada di `../CUTSCENES.md`, aturan bahasa di `../LOKAL
 Hitam. Yang ada lebih dulu cuma suara: ombak menghantam lambung besi, dan radio tua yang memutar keroncong dengan kresek-kresek. Lalu gambar terbuka setinggi lantai geladak. Lampu minyak berayun di dinding, bayangannya ikut berayun. Air laut masuk pelan-pelan dan menghanyutkan sebuah sepatu anak yang cuma sebelah.
 
 **LAGU** `P-01` *(suara penyanyi perempuan dari radio, tenang sekali, seolah di luar tidak ada badai)*
-> Laut menyimpan nama, angin membawanya pulang...
+> Laut menyimpan nama, angin membawanya...
 >
-> *The sea will keep a name, the wind will bring it home...*
+> *The sea will keep a name, the wind will bring it...*
 
 Seorang ibu berlutut di sudut geladak, punggungnya menahan peti kayu yang mulai bergeser. Selendangnya ia lilitkan ke tubuhnya dan tubuh anaknya, dua kali, lalu ia simpulkan. Orang-orang berlari melewati mereka. Wajah ibu dan anak itu tertutup selendang basah.
 
@@ -866,7 +866,7 @@ Sebuah bayangan merayap melintasi lapangan, menelan tribun, mimbar, pita yang te
 
 | Baris | Yang dikira | Terjawab di |
 |---|---|---|
-| P-01, "angin membawanya pulang" | Lagu biasa | 6.1 dan 6.5: "bayu" berarti angin |
+| P-01, "angin membawanya..." | Lagu biasa | 6.1 dan 6.5: "bayu" berarti angin |
 | P-05 | Ibu menenangkan anak | 6.5 |
 | 1.1-03, pesawat tua "mirip kapalmu dulu" | Ejekan | 6.1: kapalnya memang dari 1961 |
 | 1.1-07 dan 1.2-13 | Dua lelucon terpisah | 6.1 |

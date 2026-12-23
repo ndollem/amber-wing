@@ -1,8 +1,8 @@
 # Paket Codex: karakter pixel Amber Wing
 
-**Tahap sekarang: desain saja, gambar besar dengan model image** (`PROMPT-DESAIN.md`). Tiga hasil sebelumnya ditolak pemilik game: dua dari Claude, satu pixel art dari Codex. Penilai akhirnya adalah pemilik game.
+**Tahap sekarang: desain tokoh sebagai acuan halaman manga** (`PROMPT-KARAKTER-MANGA.md`). Penilai akhirnya adalah pemilik game.
 
-**Aturan pixel di bawah tidak berlaku untuk tahap desain.** Tokoh nanti dijadikan model 3D di Blender, dan game yang mengubahnya menjadi pixel (`../JALUR-TOKOH.md`).
+**Aturan pixel di bawah tidak berlaku untuk gambar desain dan halaman manga.** Gambarnya besar dan bergaya pixel, lalu diratakan saat masuk game.
 
 ## Yang diminta, dengan kata-katanya sendiri
 > "Harusnya style pixel seperti gaya game nya tetap mandatory, hanya style gibli diterapkan di karakter nya dengan format pixel juga."
@@ -77,6 +77,6 @@ Tokoh lain ada di `../CHARACTERS.md`, tetapi **jangan dikerjakan dulu**.
 Tidak ada dari gambar itu yang dipakai sebagai dasar, termasuk komposisi dan wajahnya.
 
 ## Tahapan
-1. **Desain** (`PROMPT-DESAIN.md`): langkah A mencari wajah, langkah B lembar patokan untuk model 3D. Raka dulu.
-2. **Model, mimik, dan gerak Raka** di Blender (`../JALUR-TOKOH.md`).
-3. **Tokoh lain** setelah Raka disetujui di dalam game.
+1. **Desain** Raka dan Bayu, dipilih pemilik game.
+2. **Lembar acuan** tiap tokoh.
+3. **Halaman manga**, dengan prompt per halaman dari sesi manga.
