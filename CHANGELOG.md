@@ -4,6 +4,11 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Mode cerita: misi 1.3
+- Misi 1.3 Tiga Lawan Satu: bertahan dua menit dari misil latihan tiga senior, lalu duel dengan Raka. Peringatannya lampu dan nada, tanpa cincin.
+- Kaca spion, flare, cat kuning yang muncrat ke kaca, dan penanda kunci.
+- Radio diputuskan cukup teks dua bahasa dengan bunyi pendek, seperti yang sudah ada.
+
 ### Mode cerita: misi 1.2
 - 1.2 ditambah tantangan karena pemilik game menilainya terlalu cepat selesai: lintasan rendah empat gerbang sebelum lapangan dibuka, dua sasaran bergerak (rakit di laut dan kereta di rel), kabut pantai yang hanyut, dan jarak antar sasaran yang lebih jauh. Pilot uji rapi di Kadet sekarang butuh 84 detik, sebelumnya 27.
 - Misil habis mengulang dari lapangan tembak, tidak dari awal misi.

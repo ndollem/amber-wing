@@ -40,7 +40,7 @@ export function startStory(signal: AbortSignal, leave: () => void) {
       row('ms-cards', ...MISSIONS.map((m, i) => {
         const p = progress(m.id), ready = !!m.load, before = i === 0 || !!progress(MISSIONS[i - 1].id), b = button('', () => { mission = m; void enter() }, 'ms-card') as HTMLButtonElement
         b.disabled = !ready || !before
-        b.append(el('small', 'ms-no', m.id), el('b', '', t(`m${m.id}` as Key)), ready && before ? stars(p?.stars ?? 0) : el('span', 'ms-stars'), el('small', '', !ready ? t('story.soon') : !before ? t('story.locked') : p ? (p.best[level()] ? t('story.best', { t: clock(p.best[level()]!) }) : ' ') : t('story.new')))
+        b.append(el('small', 'ms-no', m.id), el('b', '', t(`m${m.id}` as Key)), ready && before ? stars(p?.stars ?? 0) : el('span', 'ms-stars'), el('small', '', !ready ? t('story.soon') : !before ? t('story.locked') : p ? (p.best[level()] ? t('story.best', { t: clock(p.best[level()]!) }) : t('story.finished')) : t('story.new')))
         return b
       })),
       ...(seen('0-prolog') ? [row('ms-acts', button(t('story.prolog'), async () => { if (await scene('0-prolog')) board() }))] : []),
@@ -82,7 +82,7 @@ export function startStory(signal: AbortSignal, leave: () => void) {
     show('done', () => [
       el('h2', '', t('story.done')), el('p', '', `${mission.id}  ${t(`m${mission.id}` as Key)}, ${t(`level.${level()}`)}`),
       row('ms-goals', ...o.stars.map((s, i) => { const n = el('p', s ? 'on' : ''); n.style.animationDelay = `${i * 0.18}s`; n.append(el('i', '', '★'), el('span', '', t(`m${mission.id}.star${i}` as Key))); return n })),
-      el('p', 'ms-time', `${t('story.time', { t: clock(o.time) })}${o.rank ? `, ${t('story.rank', { n: o.rank })}` : ''}${record ? `. ${t('story.record')}!` : ''}`),
+      el('p', 'ms-time', `${o.time === undefined ? '' : t('story.time', { t: clock(o.time) })}${o.rank ? `, ${t('story.rank', { n: o.rank })}` : ''}${record ? `. ${t('story.record')}!` : ''}`),
       row('ms-acts', button(t('story.again'), () => fly(true)), button(t('story.next'), () => { if (next?.load) { mission = next; void enter() } else board() }, 'go')),
     ])
   }

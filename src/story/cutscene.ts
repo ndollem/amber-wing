@@ -24,10 +24,11 @@ export const setCutscenePlayer = (p: CutscenePlayer) => { player = p }
 /** kunci berupa nama adegan, atau kode baris kalau tempatnya berpindah di tengah adegan */
 const PLACE: Record<string, [id: string, en: string]> = {
   '1.1-buka': ['Akademi Udara Wirasakti, pagi', 'Wirasakti Air Academy, morning'], '1.1-tutup': ['Apron akademi, sore', 'Academy apron, late afternoon'],
-  '1.2-buka': ['Hanggar senjata, tengah malam', 'Weapons hangar, midnight'], '1.2-tutup': ['Depan papan nilai, senja', 'By the grade board, dusk'], '1.2-13': ['Ruang loker, malam', 'Locker room, night'],
+  '1.2-buka': ['Hanggar senjata, tengah malam', 'Weapons hangar, midnight'], '1.2-tutup': ['Depan papan nilai, senja', 'By the grade board, dusk'], '1.3-buka': ['Di atas selat, senja', 'Above the strait, dusk'], '1.3-tutup': ['Ruang periksa, malam', 'Examination room, night'],
+  '1.2-13': ['Ruang loker, malam', 'Locker room, night'],
 }
 /** adegan malam atau tanpa tempat: latar gelap, bukan dunia game */
-const DARK = ['0-prolog', '1.2-buka']
+const DARK = ['0-prolog', '1.2-buka', '1.3-tutup']
 
 const HOLD = 700
 /** selesai saat adegan habis atau dilewati (tombol Lewati, atau tahan layar) */

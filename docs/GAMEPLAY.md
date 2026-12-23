@@ -92,6 +92,35 @@ Hasil pilot uji (selesai, lalu lama seluruh misi). Pilot uji tidak pernah salah 
 
 Alamat uji: `?misi=1.2`, dengan tambahan yang sama. `&lapangan=1` melewati lintasan rendah, `&sim=90&ledak=0.4` membekukan gambar 0,4 detik setelah gudang meledak.
 
+### 1.3 Tiga Lawan Satu
+Bertahan 2 menit dari misil latihan dengan Alap. Kendalinya sama dengan mode bebas. Kena 3 kali = gagal. Angka di `src/story/m13/duel.ts`, bagian per tingkat di kolom `duel` `src/difficulty.ts`.
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Roll berhasil kalau misil tiba dalam (detik) | 0,1-1,25 | 0,12-1,05 | 0,15-0,9 |
+| Tombol Roll menyala saat waktunya | ya | ya | tidak, dengarkan nadanya |
+| Flare / isi ulang (detik) | 3 / 14 | 2 / 16 | 2 / 18 |
+| Lama misil sampai, dikali | 1,15 | 1 | 0,85 |
+| Mengunci Raka (detik) / sudut (rad) | 1,5 / 0,2 | 2 / 0,15 | 2,6 / 0,12 |
+
+- **Tanpa cincin**, karena ini misil manusia. Penandanya lampu MISIL di bawah layar dan nada yang makin rapat. Mode bebas: jendela roll 0,18-0,85 detik.
+- **Kaca spion** di kiri atas menunjukkan siapa yang membuntuti. Hanya jet, misil, langit, dan laut yang digambar di sana.
+- **Menit pertama**: tiga senior bergantian, jadwalnya tetap. Misil pertama sengaja lambat (10 detik) untuk belajar.
+- **Dua misil** berselang 1,35 detik: terlalu lama untuk satu roll, terlalu singkat untuk roll kedua. Satu flare menipu semuanya.
+- **Menit kedua**: tinggal Raka. Tiap 14,5 detik ia menembak dari belakang, melesat ke depan, dan bisa dikunci selama sekitar 7 detik. Setelah terkunci ia tidak mau di depan lagi dan menembak lebih sering.
+- Burner memperlambat misil 30%, tidak bisa lari darinya. Misil bisa menabrak bukit.
+- Gagal di menit kedua mengulang dari menit kedua, dengan 3 nyawa. Bintang "tidak kena" tetap menghitung yang sebelumnya.
+
+| Pilot uji | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Rapi | 1/1 | 1/1 | 1/1 |
+| Biasa | 20/20 | 20/20 | 20/20 |
+| Goyah | 20/20 | 16/20 | 14/20 |
+| Tanpa flare | 19/20 | 2/20 | 0/20 |
+| Diam | gagal di detik 45 | 34 | 34 |
+
+Alamat uji: `?misi=1.3`. `&sim=40&kena=1` membekukan gambar sesudah kena, `&sim=110&depan=1` saat Raka sedang dikunci.
+
 ## Mode ngarai
 
 Angka rasa ada di `src/canyon/tune.ts`. Dibuka lewat tombol "Tantangan ngarai" di layar judul, atau `?mode=ngarai`.

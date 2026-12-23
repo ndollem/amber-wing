@@ -1,4 +1,4 @@
-// Uji sentuh mode cerita di viewport HP, dari layar judul sampai layar hasil: node tools/misi.cjs <outDir> [awal gagal tamat dua duaTamat]
+// Uji sentuh mode cerita di viewport HP, dari layar judul sampai layar hasil: node tools/misi.cjs <outDir> [awal gagal tamat dua duaTamat tiga tigaTamat]
 // Bagian-bagiannya berjalan bersamaan di halaman terpisah: alur awal, gagal lalu ulang, dan tamat.
 const { chromium, devices } = require('playwright')
 ;(async () => {
@@ -64,9 +64,22 @@ const { chromium, devices } = require('playwright')
   const duaTamat = async () => {
   const { p, shot, check, loaded, btn } = await page()
   await p.goto(`${srv.url}?misi=1.2&langsung=1&pilot=biasa&cepat=8`); await loaded(); await p.waitForSelector('.cs-box', { timeout: 100000 }); check('penutup 1.2', /sasarannya kena semua/.test(await p.textContent('.cs-box'))); await p.tap('.cs-skip')
-  await p.waitForSelector('#ms-screen.done'); await p.waitForTimeout(900); await shot('19-hasil-1.2'); check('tiga bintang 1.2', await p.locator('.ms-goals .on').count() === 3); await btn('Lanjut').tap(); await p.waitForTimeout(400); check('kembali ke daftar', await p.locator('.ms-card').count() === 5); await p.close()
+  await p.waitForSelector('#ms-screen.done'); await p.waitForTimeout(900); await shot('19-hasil-1.2'); check('tiga bintang 1.2', await p.locator('.ms-goals .on').count() === 3); await btn('Lanjut').tap(); await p.waitForTimeout(400); await p.waitForSelector('.cs-box', { timeout: 60000 }); check('Lanjut membuka 1.3', /latihan tambahan/.test(await p.textContent('.cs-box'))); await p.close()
   }
-  const semua = { awal, gagal, tamat, dua, duaTamat }, pilih = process.argv.slice(3)
+  // 1.3 dengan jari: roll jalan saat ditekan ketika misil dekat, flare menipu misil, lalu diam sampai kena tiga kali
+  const tiga = async () => {
+  const { p, shot, check, loaded, touch, read, until, btn } = await page()
+  await p.goto(`${srv.url}?misi=1.3&langsung=1&cepat=3`); await loaded(); await until('1.3 mulai, misil pertama datang', s => s.shots === 1 && s.hp === 3); check('tidak ada misil dan kamera atas', !(await p.locator('#missile').isVisible()) && !(await p.locator('#view').isVisible())); await shot('21-spion')
+  await p.waitForSelector('#fire.now', { timeout: 60000 }); const r = await p.locator('#fire').boundingBox(); await touch('touchStart', [{ x: r.x + 40, y: r.y + 40, id: 2 }]); await until('Roll saat lampu hijau = lolos', s => s.dodged === 1); await touch('touchEnd', [])
+  await until('misil kedua datang', s => s.tti < 9, 60000); await p.tap('#flare'); await until('flare menipu misil', s => s.flares === 2 && s.hits === 0 && s.tti === 9)
+  await p.waitForSelector('#ms-screen.bad', { timeout: 100000 }); check('gagal setelah kena tiga kali', /Kena tiga kali/.test(await p.textContent('#ms-screen'))); await shot('22-kena'); await p.close()
+  }
+  const tigaTamat = async () => {
+  const { p, shot, check, loaded } = await page()
+  await p.goto(`${srv.url}?misi=1.3&langsung=1&pilot=rapi&cepat=8`); await loaded(); await p.waitForSelector('.cs-box', { timeout: 100000 }); check('penutup 1.3', /sebelum alarmnya/.test(await p.textContent('.cs-box'))); await p.tap('.cs-skip')
+  await p.waitForSelector('#ms-screen.done'); await p.waitForTimeout(900); await shot('23-hasil-1.3'); check('tiga bintang 1.3', await p.locator('.ms-goals .on').count() === 3); await p.close()
+  }
+  const semua = { awal, gagal, tamat, dua, duaTamat, tiga, tigaTamat }, pilih = process.argv.slice(3)
   await Promise.all((pilih.length ? pilih.map(n => semua[n]) : Object.values(semua)).map(f => f().catch(e => { console.log('GAGAL', f.name, e.message); bad.push(f.name) })))
   console.log('galat:', bad); await b.close(); srv.close(); process.exit(bad.length ? 1 : 0)
 })()

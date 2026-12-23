@@ -30,6 +30,20 @@ setCutscenePlayer(({ id, root, signal }) => {
 
 ## Hasil
 
+### 1.3 (2026-12-23)
+**Penilaian pemilik game:** "misi 1.2 sudah cukup ok", dan radio "teks saja". Keduanya dianggap selesai.
+
+**Yang dibuat.** Misi 1.3 utuh, dan kaca spion (`mirror.ts`) yang bisa dipakai misi lain.
+
+**Diuji.** Pilot uji: 186 penerbangan di tiga tingkat, juga pada 60, 30, dan 20 fps. Sentuhan di viewport HP lolos untuk ketiga misi. Mode bebas dan ngarai tetap identik.
+
+**Keputusan kecil.**
+- Tiap baris radio hanya diucapkan pada kejadian pertamanya. Baris 1.3-06 (Togar) dan 1.3-07 (Gilang) bisa muncul dua-duanya.
+- Setelah dikunci, Raka menembak lebih sering, supaya sisa menit kedua tidak kosong.
+- Bug yang ditemukan dan diperbaiki: Raka bisa menembak saat masih di samping pemain, sehingga misil kena tanpa peringatan.
+
+**Belum beres.** Pantulan matahari yang menyentuh laut di menit kedua belum ada; langitnya sama sepanjang misi. Rasa nada peringatan di pengeras suara HP belum dicoba.
+
 ### 1.2, tantangan tambahan (2026-12-23)
 **Masukan pemilik game:** 1.2 sudah oke, tetapi terlalu cepat selesai dan perlu tantangan lain.
 

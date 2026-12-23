@@ -13,10 +13,10 @@ export const progress = (id: MissionId) => data.m[id]
 export const seen = (scene: string) => data.seen.includes(scene)
 export function markSeen(scene: string) { if (!seen(scene)) { data.seen.push(scene); store() } }
 /** bintang dikumpulkan dari semua percobaan; bit 0..2. Hasilnya true kalau waktunya rekor baru di tingkat ini */
-export function saveResult(id: MissionId, stars: boolean[], time: number) {
-  const e = (data.m[id] ??= { stars: 0, best: {} }), old = e.best[level()], record = old === undefined || time < old
+export function saveResult(id: MissionId, stars: boolean[], time?: number) {
+  const e = (data.m[id] ??= { stars: 0, best: {} }), old = e.best[level()], record = time !== undefined && (old === undefined || time < old)
   stars.forEach((s, i) => { if (s) e.stars |= 1 << i })
-  if (record) e.best[level()] = time
+  if (record) e.best[level()] = time!
   store()
   return record && old !== undefined
 }

@@ -27,6 +27,11 @@ export interface RigSetup {
   /** true = pemain boleh roll */
   canRoll(): boolean
   missile?(): void
+  flare?(): void
+  /** roll benar-benar dimulai */
+  rolled?(): void
+  /** true = Roll jalan begitu tombol ditekan, tidak menunggu jari diangkat */
+  urgent?(): boolean
 }
 export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
   const camera = new THREE.PerspectiveCamera(FOV, 16 / 9, 3, 20000), stage = makeStage(camera, signal)
@@ -37,7 +42,7 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
   makeSky(scene, uniforms); makeSea(scene, uniforms)
   const updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms, set.skin ?? 'pipit'), fx = makeFx(scene, uniforms)
   jet.group.scale.setScalar(set.size ?? 1.9)
-  const input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), { roll: () => { if (set.canRoll() && set.flight().roll()) whoosh() }, missile: () => set.missile?.(), flare: () => {}, heading: () => set.flight().yaw, urgent: () => false, noCockpit: true }, signal)
+  const input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), { roll: () => { if (set.canRoll() && set.flight().roll()) { whoosh(); set.rolled?.() } }, missile: () => set.missile?.(), flare: () => set.flare?.(), heading: () => set.flight().yaw, urgent: () => set.urgent?.() ?? false, noCockpit: true }, signal)
   const eul = new THREE.Euler(0, 0, 0, 'YXZ'), off = new THREE.Vector3(), v = new THREE.Vector3(), camP = new THREE.Vector3(), camQ = new THREE.Quaternion(), said = new Set<Code>()
   let camYaw = 0, camPitch = 0, camRoll = 0, sayT = 0, orbit = 0, smoke = 0
 

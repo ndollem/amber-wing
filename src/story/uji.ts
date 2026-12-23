@@ -11,6 +11,8 @@ import { HABITS, makePilot } from './m11/pilot'
 import { Race } from './m11/race'
 import { HABITS as H12, makePilot as pilot12 } from './m12/pilot'
 import { Range, coast } from './m12/range'
+import { Duel } from './m13/duel'
+import { HABITS as H13, makePilot as pilot13 } from './m13/pilot'
 
 buildWorld(academy)
 const line = makeLine(), pad = (v: unknown, n: number) => String(v).padEnd(n), avg = (a: number[]) => a.reduce((s, x) => s + x, 0) / (a.length || 1)
@@ -61,4 +63,16 @@ for (const level of LEVELS) for (const [name, habit] of Object.entries(H12)) {
   })
   const won = runs.filter(r => r.ok)
   console.log(pad(level, 7), pad(name, 8), `selesai ${won.length}/${runs.length}`, ' seluruhnya', avg(won.map(r => r.all)).toFixed(0), ' gerbang rendah terlewat', avg(runs.map(r => r.grazed)).toFixed(1), ' di bawah 90', `${won.filter(r => r.time <= 90).length}`, ' waktu', avg(won.map(r => r.time)).toFixed(1), ' misil', avg(won.map(r => r.shots)).toFixed(1), ' tanpa meleset', `${won.filter(r => r.clean).length}/${runs.length}`, ' sisa sasaran', avg(runs.map(r => r.left)).toFixed(1), ' terendah', Math.min(...runs.map(r => r.low)).toFixed(0))
+}
+
+buildWorld(academy)
+console.log('1.3: bertahan 120 detik, kena 3 kali = gagal')
+for (const level of LEVELS) for (const [name, habit] of Object.entries(H13)) {
+  const runs = Array.from({ length: name === 'rapi' || name === 'diam' ? 1 : 20 }, (_, k) => {
+    const d = new Duel(level), pilot = pilot13(d, habit, { roll: () => { if (d.f.roll()) d.rolled() }, flare: () => { d.flare() } }, k + 1); let shots = 0, low = 1e9, front = 0, inside = 0, at = 0
+    d.on.fire = () => { shots++ }; d.on.lock = () => { at = d.time }
+    for (let i = 0; i < 60 * 125 && d.phase === 'terbang'; i++) { d.step(1 / 60, pilot(1 / 60)); low = Math.min(low, d.f.pos.y - Math.max(0, heightAt(d.f.pos.x, d.f.pos.z))); if (d.ahead) front += 1 / 60; for (const s of d.seniors) if (s.pos.y < heightAt(s.pos.x, s.pos.z)) inside++ }
+    return { ok: d.phase === 'selesai', time: d.time, hits: d.hits, shots, lock: d.locked, at, flares: d.flares, low, front, inside }
+  }), n = (f: (r: typeof runs[0]) => number) => avg(runs.map(f)).toFixed(1), c = (f: (r: typeof runs[0]) => boolean) => `${runs.filter(f).length}/${runs.length}`
+  console.log(pad(level, 7), pad(name, 11), 'selesai', c(r => r.ok), ' bertahan', n(r => r.time), ' misil', n(r => r.shots), ' kena', n(r => r.hits), ' tanpa kena', c(r => r.ok && !r.hits), ' mengunci Raka', c(r => r.lock), 'detik ke', avg(runs.filter(r => r.lock).map(r => r.at)).toFixed(0), ' Raka di depan', n(r => r.front), 'detik  terendah', n(r => r.low), ' senior di dalam bukit', n(r => r.inside))
 }
