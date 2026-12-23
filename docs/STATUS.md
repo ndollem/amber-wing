@@ -59,7 +59,7 @@ Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat 
 | 2026-12-22 | Konsep T3b ditolak. Gaya pixel game wajib, rasa Ghibli hanya untuk karakter dan juga dalam pixel. Gaya dan karakter dibuat lewat Codex, dinilai pemilik game |
 | 2026-12-22 | Hasil Codex tahap 1 ditolak. Tokoh dibuat 3D di Blender dan digerakkan di Three.js, berpatokan pada gambar desain dari Codex. Raka dulu |
 | 2026-12-23 | Cutscene diganti halaman panel manga bergaya pixel. Kamera lewat kode, tanpa mp4. Satu narator, direkam pemilik game. Jalur Blender berhenti |
-| 2026-12-23 | Desain terpilih: Raka 1 dan Bayu 3. Bayu memakai topi penerbang kulit dan kacamata, mulutnya terlihat, matanya tidak. Naskah disesuaikan |
+| 2026-12-23 | Desain terpilih: Raka 1 dan Bayu 3. Bayu memakai topi penerbang kulit dan kacamata, mulutnya terlihat, matanya tidak. Naskah disesuaikan, dan lima dialog yang berubah disetujui |
 
 ## Tantangan ngarai di misi cerita
 | Misi | Tantangan |
