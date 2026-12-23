@@ -35,7 +35,8 @@ Game jet arcade 3D (Three.js, TypeScript, Vite) untuk HP Android landscape, seda
 - Cincin roll **hanya** untuk misil Penjaga (alien). Misil manusia cukup lampu dan nada.
 - Tidak ada teks di game yang menjelaskan cincin sebagai HUD atau alat bantu.
 - Langit amber dan pohon merah berlaku di semua lokasi sampai misi 5.4. Langit biru tidak boleh muncul sebelumnya, termasuk di menu dan materi promosi.
-- Bayu laki-laki dan bersuara seperti tokoh lain. Matanya selalu tersembunyi di balik kacamata terbang sampai akhir cerita; hidung dan mulutnya terlihat.
+- Radio saat terbang: teks dua bahasa dan bunyi pendek, tanpa rekaman suara. Cutscene: satu narator.
+- Bayu laki-laki. Matanya selalu tersembunyi di balik kacamata terbang sampai akhir cerita; hidung dan mulutnya terlihat.
 - "Siap" selalu diterjemahkan "Ready".
 - Tahun 1961 dan 2047 tidak boleh muncul sebelum Fase 6.
 - Mode bebas (sandbox) yang ada sekarang harus tetap bisa dimainkan.

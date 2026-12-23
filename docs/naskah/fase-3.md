@@ -2,7 +2,7 @@
 
 Spoiler. Cara baca dasar sama dengan `fase-1.md`.
 
-**Bahasa.** Mulai fase ini tiap pilot bersuara dalam bahasanya sendiri. Baris mereka ditulis tiga lapis: ucapan asli (yang direkam), subtitle Indonesia, subtitle Inggris. Cole berbahasa Inggris, jadi ucapan aslinya sekaligus subtitle Inggrisnya. **Semua ucapan asing wajib diperiksa penutur asli sebelum direkam**, terutama Hausa.
+**Bahasa.** Mulai fase ini tiap pilot berbicara dalam bahasanya sendiri. Baris mereka ditulis tiga lapis: ucapan asli, teks Indonesia, teks Inggris. Pemain membaca lapis Indonesia atau Inggris; ucapan asli hanya ditampilkan di momen yang membutuhkannya (`../LOKALISASI.md`), dan yang tampil **wajib diperiksa penutur asli**.
 
 **Alat penerjemah.** Kotak kecil di telinga setiap pilot. Ia menerjemahkan kata, bukan maksud. Kiasan diterjemahkan mentah, dan "siap" dari Bayu selalu ia ubah menjadi "mengerti". Suara mesinnya kadang terdengar tipis di bawah suara asli.
 

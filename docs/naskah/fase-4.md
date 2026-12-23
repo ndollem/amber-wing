@@ -306,7 +306,7 @@ Solheim mengangguk dan pergi. Marsekal menempelkan cap merah di atas map rekaman
 **Target:** kawal pesawat Dr. Leyla Aksoy ke tempat konferensi.
 **Jalannya:** babak A terbang pelan di antara balon tanpa menyenggol satu pun. Babak B diserang Kolektor, dengan cincin seperti biasa. Babak C satu misil datang **tanpa cincin**, cuma lampu dan nada yang terlambat. Misil itu tidak bisa dihentikan.
 **Gagal:** pesawat Leyla rusak sebelum babak C. **Bintang:** tidak ada balon yang tersenggol.
-**Catatan penerjemah:** Leyla berkata "bu bir soru", artinya "itu sebuah pertanyaan". Alat penerjemah salah dengar menjadi "sorun", artinya "masalah". **Subtitle mengikuti alat yang salah itu.** Hanya pemain yang paham bahasa Turki yang mendengar kebenarannya.
+**Catatan penerjemah:** Leyla berkata "bu bir soru", artinya "itu sebuah pertanyaan". Alat penerjemah salah dengar menjadi "sorun", artinya "masalah". **Teks radionya menampilkan kalimat Turki aslinya, dan di bawahnya terjemahan yang salah itu.** Pemain yang teliti atau paham bahasa Turki bisa menemukan kebenarannya lebih awal.
 
 ### Buka: teras batu di atas lembah, sebelum matahari terbit
 
