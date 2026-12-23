@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Contoh gerak panel</title>
-<meta name="claude:search" content="Contoh teknik gerak untuk satu panel manga bergaya pixel: foto di tangan mendekat, latar menjauh, daun lewat di depan dan belakang, dan riak air laut, mengikuti suara narator. Bisa diputar, dibandingkan dengan versi diam, dan dilihat lapisannya. Mirip motion comic atau parallax demo.">
+<meta name="claude:search" content="Contoh teknik gerak untuk satu panel manga bergaya pixel: foto di tangan mendekat, latar menjauh, daun kecil lewat di belakangnya, dan riak air laut, mengikuti suara narator. Bisa diputar, dibandingkan dengan versi diam, dan dilihat lapisannya. Mirip motion comic atau parallax demo.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff6e6,#231c38);--ink:light-dark(#1c1e39,#fff1dc);--sub:light-dark(#574f70,#c9bcd8)}
@@ -20,7 +20,7 @@ ul{margin:8px 0 0;padding-inline-start:1.2em;max-width:68ch;color:var(--sub)}li{
 <div class="w"><h1>Contoh gerak panel</h1><p>Ini contoh teknik, bukan hasil akhir. Bahannya satu gambar yang sudah ada, dipotong menjadi lapisan tanpa CX. Sarung tangan cokelatnya masih gambar lama.</p></div>
 <section id="pentas"><div class="w"><div id="layar"><canvas id="c" aria-label="Panel bergerak: tangan memegang foto tua"></canvas><p id="teks"><span hidden></span></p></div>
 <div class="b"><button id="main" type="button">Putar dengan suara</button><button id="diam" type="button" aria-pressed="false">Versi diam</button><button id="lapis" type="button" aria-pressed="false">Lihat lapisannya</button><span id="fps"></span></div></div></section>
-<div class="w"><h2>Yang bergerak</h2><ul><li>Sepanjang waktu: tangan bernapas, ujung foto tertiup angin, daun dan debu lewat di depan dan di belakang.</li><li>Perlahan: foto mendekat sampai keluar dari bingkai, sementara tanah di belakangnya menjauh.</li><li>Di kalimat "luntur kena air laut": riak air melintasi foto dan gelembung naik.</li></ul></div>
+<div class="w"><h2>Yang bergerak</h2><ul><li>Sepanjang waktu: tangan bernapas, ujung foto tertiup angin, daun kecil dan debu lewat di belakang foto.</li><li>Perlahan: foto mendekat sampai keluar dari bingkai, sementara tanah di belakangnya menjauh.</li><li>Di kalimat "luntur kena air laut": riak air melintasi foto dan gelembung naik.</li></ul></div>
 <script id="bahan" type="application/json">__BAHAN__</script>
 <script>{
 const $=i=>document.getElementById(i),B=JSON.parse($('bahan').textContent),c=$('c'),g=c.getContext('webgl2',{stencil:true,antialias:true,alpha:false}),W=500,H=310;
@@ -55,7 +55,7 @@ const LUAR=[5,5,429,5,494,303,5,290],DALAM=[10,10,425.5,10,487.5,298,10,285.5],B
 const topeng=(q,v)=>{g.enable(g.STENCIL_TEST);g.colorMask(false,false,false,false);g.stencilFunc(g.ALWAYS,v,255);g.stencilOp(g.REPLACE,g.REPLACE,g.REPLACE);isi(kipas(q),[0,0,0,1]);g.colorMask(true,true,true,true);g.stencilOp(g.KEEP,g.KEEP,g.KEEP)};
 const halus=x=>(x=Math.max(0,Math.min(1,x)),x*x*(3-2*x)),ac=(i,j)=>{const x=Math.sin(i*127.1+j*311.7)*43758.5453;return x-Math.floor(x)};
 const angin=t=>t+.55*Math.sin(t*.9)+1.1*halus((t-.1)/1.2)+1.2*halus((t-6)/1.4);
-function daun(i,t,depan){const s=depan?1.05+ac(i,1)*.75:.42+ac(i,1)*.35,v=(depan?118:52)*(.7+ac(i,2)*.7),R=W+260,u=angin(t)*v+ac(i,3)*R*(depan?2.6:1),putar=depan?2.6:1,x=(u%(R*putar))-130,y=(depan?(i%2?-8+ac(i,4)*34:262+ac(i,4)*44):20+ac(i,4)*170)+Math.sin(t*(1.1+ac(i,5))+i*2)*(depan?16:12)+x*(depan?.03:.10);
+function daun(i,t,depan){const s=depan?1.05+ac(i,1)*.75:.30+ac(i,1)*.24,v=(depan?118:52)*(.7+ac(i,2)*.7),R=W+260,u=angin(t)*v+ac(i,3)*R*(depan?2.6:1),putar=depan?2.6:1,x=(u%(R*putar))-130,y=(depan?(i%2?-8+ac(i,4)*34:262+ac(i,4)*44):20+ac(i,4)*170)+Math.sin(t*(1.1+ac(i,5))+i*2)*(depan?16:12)+x*(depan?.03:.10);
  const terang=depan?1:.62;lapis('daun',{at:[x,y],k:s*.72,rot:[Math.sin(t*(1.7+ac(i,6))+i)*1.1,Math.sin(t*(2.1+ac(i,7))+i*3)*1.2,t*(ac(i,8)-.3)*1.6+i],tint:[terang,terang*(depan?1:.86),depan?1:.95,1]},t)}
 function gambar(t,mode,le,m=t){const dpr=Math.min(2,devicePixelRatio||1),w=Math.round(c.clientWidth*dpr),h=Math.round(c.clientHeight*dpr);if(c.width!==w||c.height!==h){c.width=w;c.height=h}g.viewport(0,0,w,h);view=[w,h];fit=Math.min(w/(W+16),h/(H+62));
  g.disable(g.STENCIL_TEST);g.clearColor(1,.965,.902,1);g.clearStencil(0);g.clear(g.COLOR_BUFFER_BIT|g.STENCIL_BUFFER_BIT);
@@ -75,7 +75,7 @@ function gambar(t,mode,le,m=t){const dpr=Math.min(2,devicePixelRatio||1),w=Math.
  const tekan=a*(Math.sin(t*1.55+.6)*.006+.022*halus((m-2.6)/.35)*(1-halus((m-3.4)/.7)));
  for(const [n,s,p] of [['jempol-kiri',1,[.06,.95]],['jempol-kanan',-1,[.94,.95]]]){const q=naik(.98);lapis(n,{at:[q[0]+(p[0]-piv[0])*W*kf,q[1]+(p[1]-piv[1])*H*kf],piv:p,k:kf,rot:[0,0,goyang+s*tekan],tint:gelap},t)}
  if(a&&laut>.01)for(let i=0;i<26;i++){const u=(m-5.9)*(70+ac(i,1)*90)-ac(i,2)*150,x=70+ac(i,3)*370+Math.sin(t*4+i)*5,y=300-u,s=2+Math.floor(ac(i,4)*4);if(u>0&&y>-20){const w=[.62,.9,.84,.85*laut];kotak(x,y,s+2,[.1,.2,.33,.8*laut]);kotak(x+1,y+1,s,w)}}
- g.disable(g.STENCIL_TEST);if(a)for(let i=20;i<26;i++)daun(i,t,true)}
+ g.disable(g.STENCIL_TEST)}
 // tampilan lapisan terpisah, supaya terlihat apa yang harus disediakan gambar
 function pecah(t,e){const n=['tanah','jari','foto','jempol-kiri','jempol-kanan'],d=[0,1,2,3,3];n.forEach((x,i)=>{const j=d[i]-1.5;lapis(x,{at:[W/2+j*78*e,H/2-j*4*e],k:1-.36*e,rot:[0,-.72*e+Math.sin(t*.8)*.05,0]},t)});lapis('daun',{at:[W/2+185*e,H/2-105*e],k:.9,rot:[Math.sin(t)*.6,Math.sin(t*1.3)*.8,t*.3]},t)}
 const A=new Audio(B.suara);let mulai=-1,t0=0,mode='gerak',le=0,mauLe=0,jalan=false,bingkai=0,tf=0,lalu=0;

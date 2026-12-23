@@ -2,7 +2,7 @@
 
 Arah dari pemilik game, 2026-12-23: panel tidak boleh terasa seperti komik yang digeser. **Setiap panel selalu punya sesuatu yang bergerak**, ada kesan ruang tiga dimensi, dan momen penting terasa kuat. Dikerjakan berurutan mulai dari Prolog.
 
-Contoh teknik: https://claude.ai/artifact/SXnjHrP19of2TjsyCCtfQ1 (privat, bahannya di `contoh-gerak/`). **Belum disetujui.**
+Contoh teknik: https://claude.ai/artifact/SXnjHrP19of2TjsyCCtfQ1 (privat, bahannya di `contoh-gerak/`). Rasa geraknya **disetujui** 2026-12-23, dengan satu revisi: ukuran ornamen harus proporsional.
 
 ## Prinsip
 1. **Tiga lapis gerak di tiap panel.** *Hidup*: halus dan terus berjalan (napas, kain, air). *Ruang*: lapisan depan dan belakang bergeser berbeda. *Momen*: satu gerak besar, tepat di kata yang penting.
@@ -10,7 +10,10 @@ Contoh teknik: https://claude.ai/artifact/SXnjHrP19of2TjsyCCtfQ1 (privat, bahann
 3. Hujan, percikan, gelembung, daun, debu, cahaya, garis kejut, dan bintang pusing dibuat kode.
 4. **Manusia bergoyang, Penjaga tenang.** Begitu cincin muncul, hampir semuanya berhenti. Yang bergerak cuma cincin dan cahayanya.
 5. Tetap pixel: tepi pixel tegas, tanpa blur, tanpa mp4. Sasaran 60 gambar per detik di HP Android, paling rendah 30.
-6. Suara narator tidak berubah. Semua waktu mengikuti `vo/waktu.json`.
+6. **Ornamen harus proporsional dengan jarak kamera.** Ukuran daun, tetes, gelembung, dan bara dihitung dari ukuran aslinya dalam meter, dikali `unit_per_meter` panel itu. Tidak ada yang diberi ukuran asal pas.
+   - Di close-up, benda kecil tidak melintas di depan wajah, tangan, atau benda yang sedang diceritakan. Daun hanya di belakangnya.
+   - Ornamen di depan hanya yang memang ada di jarak itu: tetes air di jari, hujan di antara kamera dan tokoh.
+7. Suara narator tidak berubah. Semua waktu mengikuti `vo/waktu.json`.
 
 ## Rencana Prolog
 Waktu dalam detik sejak cutscene mulai.
@@ -37,6 +40,19 @@ Waktu dalam detik sejak cutscene mulai.
 | 18 Bisikan | 113,8–118,0 | Mulut ibu bergerak kecil, sehelai rambut | "Ibu di sini": cahaya cincin mendekat dari kedua sisi |
 | Layar hitam | 118,0–128,0 | Cincin mengecil, cahaya radio meredup | Lagu putus, judul |
 
+### Pemeriksaan proporsi
+| Panel | Jarak | unit per meter | Ornamen dan ukurannya |
+|---|---|---|---|
+| 1 Kapal | Sangat jauh | 6 | Hujan setipis satu pixel, buih satu pixel. Tidak ada butiran besar |
+| 2 Sepatu | Dekat lantai | 430 | Percikan 2 sampai 7 pixel, hanya di dekat sepatu |
+| 3 Radio | Dekat | 480 | Tetes kecil, gelombang suara tipis. Lampu di depan, di tepi panel, tidak menutupi radio |
+| 4 Ruang kosong | Jauh | 70 | Debu satu pixel |
+| 5 Ibu mengikat | Sedang | 150 | Hujan di depan dan belakang. Orang berlari di depan lebih besar dan gelap, lewat sekali |
+| 6 Jari | Sangat dekat | 1100 | Tetes air beberapa pixel. Tidak ada hujan atau daun |
+| 7 Kapal miring | Sedang | 110 | Bara satu sampai dua pixel |
+| 8 Dinding laut | Sangat jauh | 38 | Buih satu pixel, orang setinggi seperempat panel |
+| 9 Terapung | Sedang | 95 | Gelembung satu sampai dua pixel |
+
 ## Bahan dari CX
 Prolog perlu **4 gambar**: dua lembar latar kosong (9 per lembar) dan dua lembar potongan di atas hijau polos. Rencana lama 2 gambar, tetapi gambarnya menyatu dan tidak bisa dianimasikan dengan rapi. Kapal, lampu, kaki pelari, dan ombak dipakai ulang di beberapa panel. Garis panel, kemiringan, dan tokoh yang keluar bingkai dibuat kode, jadi tidak lagi bergantung pada ketepatan CX.
 
@@ -44,26 +60,31 @@ Dikerjakan dua tahap: panel 1 sampai 9 dulu, dianimasikan, dinilai, baru sisanya
 
 Untuk misi yang gambarnya sudah ada (1.1): dipisah lapisannya di sini seperti contoh, dan CX hanya dipakai kalau bagian yang tertutup memang perlu digambar.
 
-## Usul format di `daftar-cutscene.json`
-Belum diterapkan. Tiap panel mendapat satu isian tambahan, `lapisan_gerak`. Panel tanpa isian itu diputar seperti sekarang.
+## Perakitan
+| Berkas | Isi |
+|---|---|
+| `gerak/potong.py` | Memotong lembar CX menjadi lapisan, dan melaporkan sel yang tidak cocok |
+| `gerak/pemutar.js` | Mesin gambar WebGL 2, tanpa pustaka. `PemutarGerak(kanvas, gambar)` lalu `gambar(panel, detik)` |
+| `gerak/bangun.py` | Menyatukan lapisan, gerak, suara, dan subtitle menjadi satu halaman yang bisa diputar |
+| `fase-1/0-prolog/gerak.json` | Gerak panel 1 sampai 9 |
+| `fase-1/0-prolog/potongan.json` | Nama benda di tiap sel lembar potongan |
 
-```json
-"lapisan_gerak": {
-  "lapisan": [
-    { "berkas": "manga/fase-1/0-prolog/lapisan/l1p1-laut.webp", "dalam": -0.6, "pusat": [50, 60],
-      "hidup": [{ "jenis": "ayun", "sumbu": "y", "kuat": 1.2, "tempo": 0.4 }],
-      "kunci": [{ "t": 0, "skala": 1.4 }, { "t": 2.9, "skala": 1.0, "lengkung": "halus" }] },
-    { "berkas": "manga/fase-1/0-prolog/lapisan/l1p1-kapal.webp", "dalam": 0.3, "pusat": [48, 42], "keluar_garis": true,
-      "hidup": [{ "jenis": "putar", "kuat": 5, "tempo": 0.35 }] }
-  ],
-  "partikel": [{ "jenis": "hujan", "letak": "depan", "kuat": 0.8, "arah": -20 }],
-  "momen": [{ "t": 1.6, "jenis": "kilat" }, { "t": 1.65, "jenis": "guncang", "kuat": 1, "lama": 0.4 }]
-}
+Sudah dicoba utuh dengan gambar tiruan. Begitu gambar tahap 1 masuk:
+
+```text
+git merge origin/codex/manga
+python3 manga/gerak/potong.py manga/fase-1/0-prolog
+python3 manga/gerak/bangun.py fase-1/0-prolog keluar.html --judul="Prolog, panel 1 sampai 9" --ket="..."
 ```
 
-- `t` dalam detik sejak panel mulai. Jarak dan `pusat` dalam persen panel. `dalam`: -1 paling jauh, 0 bidang panel, 1 paling dekat.
-- `hidup`: `ayun`, `putar`, `napas`, `gemetar`, `angin` (ujung kain dan rambut), `ganti` (mulut dan mata: daftar gambar yang bergantian).
-- `partikel`: `hujan`, `percik`, `gelembung`, `daun`, `debu`, `bara`, `bintang`, `garis-kejut`.
-- `momen`: `kilat`, `guncang`, `hentak`, `riak`, `gelap`, `cincin`.
-- Lapisan digambar berurutan dari belakang ke depan. Yang `keluar_garis` tidak dipotong bingkai panel.
-- Pemutar memeriksa `versi === 1`, jadi angkanya baru dinaikkan ke 2 setelah pemutar di game siap membacanya.
+Panel 9 memakai ibu yang terapung, dan gambarnya baru ada di lembar potongan tahap 2. Di tahap 1 dipakai pengganti sementara.
+
+## Format gerak
+Berlaku untuk `gerak.json`. **Untuk game:** usulnya `daftar-cutscene.json` menunjuk ke berkas ini per cutscene, dan game memakai `pemutar.js` yang sama. Belum diterapkan, dan `versi` tetap 1 sampai pemutar di game siap.
+
+- Satuan 1 unit = 1 pixel gambar panel. Panel 480 x 270, titik (0,0) di tengah, y ke bawah. `t` dalam detik sejak panel mulai.
+- **Panel:** `kode`, `unit_per_meter`, `masuk`, `bingkai` (`bentuk` dan `kunci` untuk memiringkan bingkai), `kamera` (`zoom`, `x`, `y`, `r`), `momen` (`kilat`, `guncang`, `hentak`), `gelap`, dan `isi` dari belakang ke depan.
+- **Lapisan gambar:** `g` nama lapisan, `tinggi`, `x`, `y`, `r`, `s`, `a`, `pivot`, `dalam` (-1 paling jauh, 0 bidang panel, 1 paling dekat), `luar` (keluar bingkai), `ulang`, `alas`, `pudar`, `terang`, `warna`.
+- **`hidup`:** `ayun`, `putar`, `napas`, `gemetar`, `angin`, `riak`, `ganti` (mulut dan mata).
+- **`kunci`:** nilai pada detik tertentu, dengan `lengkung` `halus`, `cepat`, `jatuh`, `lurus`, atau `pegas`.
+- **Buatan kode:** `hujan`, `tetes`, `percik`, `bara`, `gelembung`, `debu`, `gema`, `garis-kejut`, `air`, `cahaya`, `cincin`.
