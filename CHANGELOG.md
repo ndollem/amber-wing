@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Suara narator bisa dibuat lewat Gemini API per paragraf, supaya bagian yang kurang cocok diulang sendiri tanpa membuat ulang yang lain. Tiga paragraf pertama Prolog jadi sebagai uji, menunggu penilaian.
 - Cutscene berganti bentuk: halaman manga bergaya pixel dengan satu narator, digerakkan kamera lewat kode. Rencana, prompt gambar per halaman, dan lembar rekaman VO ada di `manga/`. Prolog dan 1.1 siap sebagai percobaan, belum ada gambar maupun pemutarnya.
 - `tools/manga.py` membangun prompt dan lembar VO dari satu sumber per adegan, dan menolak kalau dialog naskah berubah.
 - Desain Raka dan Bayu dipilih. Bayu memakai topi penerbang kulit dan kacamata bundar, bukan helm, jadi hidung dan mulutnya terlihat. Semua prompt halaman disesuaikan. Umur ibunya 28, mengikuti naskah 6.1.

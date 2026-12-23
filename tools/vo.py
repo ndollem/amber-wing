@@ -2,7 +2,8 @@
 """Sambung potongan suara narator satu misi menjadi satu berkas per cutscene.
 Pakai: python3 tools/vo.py fase-1/1.2          semua potongan harus sudah ada
        python3 tools/vo.py fase-1/0-prolog --uji   potongan yang sudah ada saja, sambungannya bernama uji-*
-Masukan: vo/wav/<berkas>.wav. Keluaran di vo/: potongan/<berkas>.mp3, <cutscene>.mp3, waktu.json. Butuh ffmpeg."""
+Pembagiannya dari vo-paragraf.json (tools/vo-gemini.py) kalau ada, selain itu vo-potongan.json.
+Masukan: vo/wav/<berkas>.wav, atau vo/potongan/<berkas>.mp3 kalau WAV-nya tidak ada. Keluaran di vo/: potongan/<berkas>.mp3, <cutscene>.mp3, waktu.json. Butuh ffmpeg."""
 import array, json, os, subprocess, sys, tempfile, wave
 
 LAJU, AMBANG, SISA = 24000, 260, .06  # hening di ujung dipotong sampai tersisa SISA detik
@@ -27,7 +28,8 @@ if __name__ == '__main__':
     argumen = [a for a in sys.argv[1:] if a != '--uji']; uji = '--uji' in sys.argv
     if len(argumen) != 1: sys.exit(__doc__)
     d = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'manga', argumen[0])
-    pot = json.load(open(f'{d}/vo-potongan.json'))['potongan']; ada = lambda o: os.path.exists(f'{d}/vo/wav/{o["berkas"]}.wav')
+    pot = json.load(open(next(f for f in (f'{d}/vo-paragraf.json', f'{d}/vo-potongan.json') if os.path.exists(f))))['potongan']
+    sumber = lambda o: next((f for f in (f'{d}/vo/wav/{o["berkas"]}.wav', f'{d}/vo/potongan/{o["berkas"]}.mp3') if os.path.exists(f)), None); ada = sumber
     kurang = [o['berkas'] for o in pot if not ada(o)]
     if kurang and not uji: sys.exit('Belum ada:\n' + '\n'.join(kurang))
     pot = [o for o in pot if ada(o)]
@@ -36,7 +38,9 @@ if __name__ == '__main__':
     for c in dict.fromkeys(o['cutscene'] for o in pot):
         gabung = array.array('h'); daftar = []
         for o in (o for o in pot if o['cutscene'] == c):
-            x = baca(f'{d}/vo/wav/{o["berkas"]}.wav'); tulis(x, f'{d}/vo/potongan/{o["berkas"]}.mp3'); mulai = len(gabung) / LAJU; gabung.extend(x)
+            f = sumber(o); x = baca(f)
+            if f.endswith('.wav'): tulis(x, f'{d}/vo/potongan/{o["berkas"]}.mp3')
+            mulai = len(gabung) / LAJU; gabung.extend(x)
             daftar.append({'panel': o['panel'], 'mulai': round(mulai, 3), 'selesai': round(len(gabung) / LAJU, 3)})
             detik = len(x) / LAJU
             if not .5 < detik / o['kira_kira_detik'] < 1.8: print(f'PERIKSA {o["berkas"]}: {detik:.1f} detik, perkiraan {o["kira_kira_detik"]}')
