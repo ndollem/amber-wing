@@ -1,0 +1,47 @@
+Amber Wing, misi 2.1, cutscene tengah "Balkon lantai dua belas": gambar 2 dari 2, 9 potongan berurutan dari satu sudut yang sama.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-2/2.1-tengah/utuh-2.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sudah final, sertakan, jangan dibuat ulang):
+- manga/fase-2/2.1-tengah/utuh-1.png : IBU GILANG, gedung, balkon, cahaya, dan gaya yang harus sama.
+- manga/desain/gilang.png : wajah GILANG. Di sini memakai helm.
+- docs/codex/acuan/jet-diperbesar-6x.png : jet. Ambil bentuk dan warnanya saja, bukan latarnya atau ukuran pixelnya.
+- manga/fase-1/0-prolog/kisi-latar.png : letak sembilan kotaknya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the same drawing style as the finished picture in the references. Crisp square pixels about 2 image pixels wide, hard edges, no blur. 3 to 4 flat tones per material, dithering only in large areas. Characters keep the faces, proportions and clothes of their sheets.
+COLOUR WORLD: dusk over a coastal capital. Amber-gold and violet sky, violet shadows, glass towers, golden light from below. Never a blue sky, never green trees. No lettering anywhere.
+
+PAGE: landscape 1536x1024, exactly nine equal plain upright rectangles in a 3 by 3 grid as in the layout image, thin dark border, cream gutters. Read left to right, top to bottom. Nothing crosses a border.
+
+EVERY CELL IS ONE COMPLETE FINISHED ILLUSTRATION, like a film still, shown as it is with only a slow camera move. So everything must be physically believable:
+- Objects stand, lie or hang on something visible. People and objects share one perspective, one scale and one light with the place.
+- Hands really close around what they hold. Every hand has four fingers and one thumb, on the correct side.
+- Nothing important in the bottom sixth (subtitles).
+- Nobody is hurt, nobody looks dead. No blood, no screaming.
+
+GILANG'S MOTHER (new, identical in every cell of both pictures): a small thin woman of about 55, the same long narrow face and large ears as Gilang, warm brown skin, dark hair with grey strands tied in a low bun, soft tired kind eyes. Faded rose short-sleeved house dress with tiny cream flowers, down to the calves, brown rubber sandals. A cream kitchen towel with one maroon stripe lies over HER RIGHT shoulder. She waves with her LEFT hand; her right hand stays on the rail. No glasses, no apron.
+THE BUILDING (identical in both pictures): an old apartment tower painted faded dusty blue, paint peeling. Her balcony on the twelfth floor is narrow, with a thin dark iron railing of plain vertical bars, one potted plant with crimson leaves at the inner corner, and a glass door to a small lit kitchen.
+THE LIGHT: a clear, glowing golden substance like liquid amber that climbs quietly up walls from the streets below, with a smooth rounded upper edge. Whatever it covers stays whole and visible inside it, perfectly still, as if asleep in honey. It is calm and beautiful: no fire, no smoke, no sparks, no explosion, no cracks, no broken things.
+THE JETS: exactly the light grey and white twin-tail jet of the reference, red tips on both tail fins, two engines, amber-tinted clear canopy, one seat. No missiles, no weapons, no letters or numbers. Wings level. It never points at the building and never touches it.
+
+ONE LOCKED CAMERA. All nine cells are consecutive photographs from a camera on a tripod that never moves, tilts or zooms. View: seen from the side at eye level with her. The balcony of the blue tower fills the LEFT 40 percent of the cell: glass door at the far left, she stands at the railing facing right, her full height about half the cell. The RIGHT 60 percent is open amber sky over the city, with the same three distant glass towers and the bridge low on the horizon.
+Draw cell 1 completely first. Cells 2 to 9 are the SAME drawing: tower, door, railing, plant, skyline, horizon, clouds and her feet stay at exactly the same position and size, pixel for pixel. Only these change: the jet, her head and left arm, the wind in towel and dress, and the golden light.
+From cell 5 on, she and the jet no longer move at all. Only the light rises.
+
+Cell 1: She stands at the railing in profile, facing right, both hands on the rail, looking straight ahead at the quiet city. No jet. The golden light is far down between the towers.
+Cell 2: She has lifted her head and looks up to the right. A tiny jet, no bigger than her hand, high in the far right of the sky. The rest unchanged.
+Cell 3: The jet is closer, its wingspan about as wide as she is tall, seen from the front, coming toward us on a path that runs along the building, not at it. Her left hand has left the rail and is at chest height. The light has reached the lower floors of the towers opposite.
+Cell 4: She waves: left arm raised high, open palm. The jet is much closer, seen from the front, lower now, level with the balcony, a few metres out from the railing. The towel lifts a little in the wind.
+Cell 5: The jet is right in front of the balcony: it flies past, parallel to the building, a few metres out from the railing, seen from the front at a slight angle with its nose toward the viewer, filling the right half of the cell. The canopy is level with her face and almost as large as she is. Inside, GILANG in his helmet with the maroon band has turned his head sideways to her and raises his hand, open palm, inside the glass. She still waves. Towel and dress blow in the wind.
+Cell 6: Exactly cell 5, but the golden light now glows up from below: its smooth upper edge touches the balcony floor and the belly of the jet. Both still have their hands raised and look only at each other.
+Cell 7: Exactly cell 5, the light has risen to her waist and to the lower edge of the canopy. Everything under its edge is visible inside clear gold.
+Cell 8: Exactly cell 5, the light has risen to her chin and over most of the canopy. Only their faces and raised hands are still outside. They keep looking at each other, calm.
+Cell 9: Exactly cell 5, completely inside clear golden light: mother, balcony, towel in mid-flutter and jet, all perfectly still and fully visible. Both hands still raised. A very small warm point of light in the chest of each of them. The sky behind is the same.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa tiap kotak: apakah ini masuk akal secara fisik?
+Ulangi SATU kali saja, dan hanya kalau jumlah kotak bukan sembilan, sudut atau ukuran balkon jelas berubah antar kotak, letak jet berubah di kotak 5 sampai 9, tangan salah, atau ada api atau ledakan. Kekurangan lain cukup sebutkan.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-2/2.1-tengah/utuh-2.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

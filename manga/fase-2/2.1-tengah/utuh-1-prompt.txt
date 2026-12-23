@@ -1,0 +1,46 @@
+Amber Wing, misi 2.1, cutscene tengah "Balkon lantai dua belas": gambar 1 dari 2, 9 panel cerita.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-2/2.1-tengah/utuh-1.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sudah final, sertakan, jangan dibuat ulang):
+- manga/desain/gilang.png : GILANG. Di sini memakai helm, jadi topinya tidak terlihat.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/raka.png : RAKA.
+- manga/desain/togar.png : TOGAR.
+- docs/codex/acuan/jet-diperbesar-6x.png : jet. Ambil bentuk dan warnanya saja, bukan latarnya atau ukuran pixelnya.
+- manga/fase-1/0-prolog/utuh-2.png : gaya gambar yang sudah jadi. Ambil gayanya saja, bukan tokoh, tempat, atau malamnya.
+- manga/fase-1/0-prolog/kisi-latar.png : letak sembilan kotaknya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the same drawing style as the finished picture in the references. Crisp square pixels about 2 image pixels wide, hard edges, no blur. 3 to 4 flat tones per material, dithering only in large areas. Characters keep the faces, proportions and clothes of their sheets.
+COLOUR WORLD: dusk over a coastal capital. Amber-gold and violet sky, violet shadows, glass towers, golden light from below. Never a blue sky, never green trees. No lettering anywhere.
+
+PAGE: landscape 1536x1024, exactly nine equal plain upright rectangles in a 3 by 3 grid as in the layout image, thin dark border, cream gutters. Read left to right, top to bottom. Nothing crosses a border.
+
+EVERY CELL IS ONE COMPLETE FINISHED ILLUSTRATION, like a film still, shown as it is with only a slow camera move. So everything must be physically believable:
+- Objects stand, lie or hang on something visible. People and objects share one perspective, one scale and one light with the place.
+- Hands really close around what they hold. Every hand has four fingers and one thumb, on the correct side.
+- Nothing important in the bottom sixth (subtitles).
+- Nobody is hurt, nobody looks dead. No blood, no screaming.
+
+GILANG'S MOTHER (new, identical in every cell of both pictures): a small thin woman of about 55, the same long narrow face and large ears as Gilang, warm brown skin, dark hair with grey strands tied in a low bun, soft tired kind eyes. Faded rose short-sleeved house dress with tiny cream flowers, down to the calves, brown rubber sandals. A cream kitchen towel with one maroon stripe lies over HER RIGHT shoulder. She waves with her LEFT hand; her right hand stays on the rail. No glasses, no apron.
+THE BUILDING (identical in both pictures): an old apartment tower painted faded dusty blue, paint peeling. Her balcony on the twelfth floor is narrow, with a thin dark iron railing of plain vertical bars, one potted plant with crimson leaves at the inner corner, and a glass door to a small lit kitchen.
+THE LIGHT: a clear, glowing golden substance like liquid amber that climbs quietly up walls from the streets below, with a smooth rounded upper edge. Whatever it covers stays whole and visible inside it, perfectly still, as if asleep in honey. It is calm and beautiful: no fire, no smoke, no sparks, no explosion, no cracks, no broken things.
+THE JETS: exactly the light grey and white twin-tail jet of the reference, red tips on both tail fins, two engines, amber-tinted clear canopy, one seat. No missiles, no weapons, no letters or numbers. Wings level. It never points at the building and never touches it.
+
+Cell 1: From behind BAYU's shoulder inside his cockpit, looking forward through the canopy. His patched leather cap from behind at the lower left, goggle strap visible. Ahead, two jets hold formation on the left; one jet, GILANG's, has slipped out of line and drifts away to the right and slightly down. Far below, a silent city of glass towers, golden light covering the lowest floors. No moving cars, no people.
+Cell 2: Close, from the front through the canopy glass: GILANG in his cockpit, head and shoulders. Light grey flight helmet with a maroon band, clear visor, face fully visible. Dried tear marks on his cheeks. He smiles, but his eyes do not: they are wet and worried. Golden light from below on his chin.
+Cell 3: Side view, close: BAYU in his cockpit, patched cap and goggles, no helmet. GILANG's small jet is reflected in both goggle lenses; his eyes are not visible. Mouth slightly open. His bare hand rests flat on the chest pocket where the corner of a small old photo shows.
+Cell 4: From inside the small kitchen, looking out through the open balcony door. GILANG'S MOTHER stands outside at the railing with her back to us, both hands on the rail, head tilted up. Kitchen lamp on, a pot on the stove, one cup on the table. Beyond her the amber sky and one tiny jet.
+Cell 5: Over GILANG's shoulder through his windscreen: helmet with maroon band from behind at the lower right. The faded blue apartment tower beside a long bridge comes closer. On a balcony high up stands his mother, no bigger than a thumb. The golden light already covers the tower up to two floors below her.
+Cell 6: Close, from the front: GILANG'S MOTHER at the railing, chest up. Her left hand is raised high in a wave, open palm, her right hand on the rail. She looks up past the camera with a small calm smile that knows. The wind of the jet lifts the kitchen towel and loose strands of hair. Golden light begins to glow from under her chin. In the glass door behind her a small reflection of the jet.
+Cell 7: The biggest moment of the story, a very wide view from far away in the air, slightly below: the faded blue tower on the left, the light has climbed over the twelfth floor. The whole jet hangs motionless in the air right in front of the balcony, parallel to the building, inside the same clear golden light that joins it to the wall. Mother and son look at each other, small but readable, each with one hand raised. At the right edge three much smaller jets fly far away and watch. Absolute stillness.
+Cell 8: Very close, from the front: TOGAR in his cockpit, plain light grey helmet, clear visor. Golden light reflects across his whole canopy, and in that reflection the balcony and the hanging golden jet can be seen, away from his eyes. His big face looks like a small boy's: eyebrows up, lips parted, about to call.
+Cell 9: RAKA in profile in the foreground at the left, in his cockpit: light grey helmet with a red band, red scarf at the neck, jaw locked, wet eyes that do not blink. Through his canopy: BAYU's jet flies further away at the right, and between them one clearly empty place in the formation. Below, the whole city glows gold.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa tiap kotak: apakah ini masuk akal secara fisik?
+Ulangi SATU kali saja, dan hanya kalau jumlah kotak bukan sembilan, mata Bayu terlihat, tangan salah atau tidak masuk akal, ibu Gilang berbeda antar kotak, atau ada api, ledakan, atau orang terluka. Kekurangan lain cukup sebutkan.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-2/2.1-tengah/utuh-1.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
