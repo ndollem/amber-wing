@@ -47,6 +47,11 @@ Sumbernya `manga/daftar-cutscene.json` di branch sesi manga. Formatnya dijelaska
 
 ## Hasil
 
+### 1.5, tanda batu pijar (2026-12-23)
+**Masukan pemilik game:** 1.5 sudah OK. Revisi minor: garis peringatan batu turun dari atas ke bawah dengan cepat tiga kali sebelum batunya turun.
+
+**Yang diubah.** Hanya gambar di `m15/view.ts` (`SWEEP`). Aturan di `exam.ts` tetap. Garisnya muncul 2,6 detik sebelum batu melintas, semula 2,3. Selama tiga sapuan (1,35 detik) batunya belum digambar.
+
 ### Masa uji: semua misi terbuka (2026-12-23)
 **Yang dibuat.** `OPEN_ALL` di `missions.ts` membuka semua misi. Kemajuan tersimpan tidak disentuh. Kembalikan ke `false` sebelum rilis, dan pulihkan pemeriksaan "misi lain masih terkunci" di bagian `awal`.
 

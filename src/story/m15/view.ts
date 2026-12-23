@@ -30,13 +30,21 @@ function basalt(list: Pillar[]): Box[] {
     return out })
 }
 /** garis tanda tegak dan putus-putus, untuk tempat batu atau petir akan lewat */
-const dashes = (tall: number, color: string, w: number): Box[] => Array.from({ length: 9 }, (_, i) => ({ x: 0, y: (i - 4) * (tall / 9), z: 0, w, h: tall / 16, d: w, color, lit: true }))
+const dashes = (tall: number, color: string, w: number, n = 9, up = 0): Box[] => Array.from({ length: n }, (_, i) => ({ x: 0, y: up + (i - (n - 1) / 2) * (tall / n), z: 0, w, h: (tall / n) * 0.5625, d: w, color, lit: true }))
+
+/** tanda batu pijar: garisnya menyapu turun tiga kali dengan cepat, baru batunya terlihat turun dan garisnya menyala utuh. Hanya gambar: waktu dan tempat jatuhnya diatur exam.ts */
+const DASH = 15, SWEEP = { times: 3, each: 0.45, tail: 6 }, SWEPT = SWEEP.times * SWEEP.each, VERTS = 36
+function sweep(g: THREE.BufferGeometry, t: number) {
+  if (t >= SWEPT) return g.setDrawRange(0, Infinity)
+  const head = Math.floor(((t % SWEEP.each) / SWEEP.each) * (DASH + SWEEP.tail)), top = Math.min(DASH, DASH - head + SWEEP.tail - 1), low = Math.max(0, DASH - 1 - head) // ruas 0 paling bawah
+  g.setDrawRange(low * VERTS, Math.max(0, top - low) * VERTS)
+}
 
 export function makeStorm(scene: THREE.Scene, uniforms: Uniforms, fx: Fx) {
   makeProps(scene, uniforms, [...airfield().map(b => (b.lit ? { ...b, w: 3.4, h: 3, d: 3.4 } : b)), ...lava()])
   const gates = exam.map((g, i) => makeGate(scene, uniforms, g, exam[i + 1], GATE_SIZE)), deck = makeDeck(scene, uniforms, DECK), rain = makeRain(scene, uniforms), fill = makePuffs(scene, uniforms, 620)
   const bombs = Array.from({ length: 8 }, () => { const m = makeProps(scene, uniforms, [{ x: 0, y: 0, z: 0, w: 2, h: 2, d: 2, yaw: 0.6, color: '#ffb03a', lit: true }, { x: 0.3, y: 0.3, z: -0.2, w: 1.7, h: 2.4, d: 1.5, yaw: 1.4, color: '#e8512f', lit: true }]); m.visible = false; return m })
-  const marks = Array.from({ length: 6 }, () => makeProps(scene, uniforms, dashes(120, '#ffb03a', 1.5))), wires = Array.from({ length: 4 }, () => makeProps(scene, uniforms, dashes(420, '#fff6d0', 1.6)))
+  const marks = Array.from({ length: 6 }, () => makeProps(scene, uniforms, dashes(200, '#ffb03a', 1.9, DASH, 40))), wires = Array.from({ length: 4 }, () => makeProps(scene, uniforms, dashes(420, '#fff6d0', 1.6)))
   // sambaran: tiga ruas patah yang diputar acak
   const zig = rng(12), arcs = Array.from({ length: 4 }, () => { const l: Box[] = []; let x = 0, z = 0; for (let y = 455; y > 0; y -= 26) { const nx = (zig() - 0.5) * 34, nz = (zig() - 0.5) * 34; l.push({ x: (x + nx) / 2, y: y - 13, z: (z + nz) / 2, w: 7, h: 30, d: 7, color: '#fffbe6', lit: true }, { x: (x + nx) / 2, y: y - 13, z: (z + nz) / 2, w: Math.abs(nx - x) + 7, h: 6, d: Math.abs(nz - z) + 7, color: '#ffe9a8', lit: true }); x = nx; z = nz } return makeProps(scene, uniforms, l) })
   const pools = Array.from({ length: 8 }, () => makeProps(scene, uniforms, Array.from({ length: 6 }, (_, i) => ({ x: 0, y: 0.9 + i * 0.05, z: 0, w: 62, h: 0.8, d: 16, yaw: i * 0.524, color: i % 2 ? '#ff7a2e' : '#e8512f', lit: true }))))
@@ -57,15 +65,15 @@ export function makeStorm(scene: THREE.Scene, uniforms: Uniforms, fx: Fx) {
       if (e && e.built !== built) { built = e.built; weather(e); if (wall) { scene.remove(wall); wall.geometry.dispose(); wall = null } if (e.pillars.length) wall = makeProps(scene, uniforms, basalt(e.pillars)) }
       const t = uniforms.uTime.value, blink = t % 0.24 < 0.15, under = !!e && e.f.pos.y < DECK + 60
       if (wall) wall.visible = under
-      marks.forEach((m, i) => { const k = e?.rocks[i]; m.visible = !!k && !k.hit && k.eta > 0 && k.eta < 2.3 && (k.eta > 1 || blink); if (k) m.position.copy(k.at) })
+      marks.forEach((m, i) => { const k = e?.rocks[i]; m.visible = !!k && !k.hit && k.eta > 0; if (k) { m.position.copy(k.at); sweep(m.geometry, k.t) } })
       wires.forEach((m, i) => { const b = e?.bolts[i]; m.visible = !!b && !b.done && blink; if (b) m.position.set(b.x, 235, b.z) }); arcs.forEach((m, i) => { const b = e?.bolts[i]; m.visible = !!b && b.done && b.t < BOLT.warn + 0.28; if (b) { m.position.set(b.x, 0, b.z); m.rotation.y = b.x } })
       pools.forEach((m, i) => { const g = e?.geysers[i], k = g ? e!.geyser(g) : 0; m.visible = under && !!g && k > 0; if (g) { m.position.set(g.x, 0, g.z); m.scale.set(k === 2 ? 1.35 : 0.9, 1, k === 2 ? 1.35 : 0.9) } })
       if (e && under && e.phase === 'tuntun' && (spit -= dt) < 0) { spit = 0.03; for (const g of e.geysers) { const k = e.geyser(g); if (k && Math.hypot(g.x - e.f.pos.x, g.z - e.f.pos.z) < 1500) fx.geyser(g.x, g.z, g.r, k - 1) } }
       if (e && under) fill.move(ashOf.map(o => [o.at, e.columns[o.c].x + o.dx, e.columns[o.c].z + o.dz]))
       gates.forEach((g, i) => { g.mesh.visible = !!e && i >= e.next && (e.phase === 'ujian' || e.phase === 'pilih' || e.phase === 'cari'); g.u.uState.value = e && i === e.next && e.phase !== 'cari' ? 1 : 0 })
       const wet = !e ? 0.9 : (1 - e.clear) * (e.phase === 'ujian' ? 0.25 : e.phase === 'pilih' ? 0.45 : e.way >= 4 ? 1 : 0.6); rain(wet, e ? wind : none)
-      bombs.forEach((m, i) => { const k = e?.rocks[i]; m.visible = !!k; if (k) { m.position.copy(k.pos); m.scale.setScalar(k.r); m.rotation.set(k.t * 3, k.t * 2, 0) } })
-      if (e && (puff -= dt) < 0) { puff = 0.045; for (const k of e.rocks) fx.burning(k.pos) }
+      bombs.forEach((m, i) => { const k = e?.rocks[i]; m.visible = !!k && k.t >= SWEPT; if (k) { m.position.copy(k.pos); m.scale.setScalar(k.r); m.rotation.set(k.t * 3, k.t * 2, 0) } })
+      if (e && (puff -= dt) < 0) { puff = 0.045; for (const k of e.rocks) if (k.t >= SWEPT) fx.burning(k.pos) }
     },
     deck,
   }

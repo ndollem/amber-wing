@@ -177,7 +177,7 @@ Sekitar 3,5 sampai 4 menit terbang, dengan titik ulang di tiap babak. Angka di `
 
 | Tempat | Rintangan | Tanda |
 |---|---|---|
-| Ujian, sesudah gerbang 1 | Batu pijar | Garis kuning putus-putus di tempat batu akan melintas, 2,3 detik sebelumnya |
+| Ujian, sesudah gerbang 1 | Batu pijar | Garis kuning putus-putus di tempat batu akan melintas: menyapu turun cepat 3 kali (1,35 detik), lalu menyala utuh sementara batunya turun (1,25 detik) |
 | Pilihan | **Tidak ada**, supaya pilihannya tidak tertutup. Batu berhenti 4,5 detik sebelumnya | |
 | Mencari Raka | Batu pijar | sama |
 | Menuntun, 24-80 derajat | Lima kolom abu yang bergeser, dan batu pijar | Kolomnya terlihat dari jauh |
