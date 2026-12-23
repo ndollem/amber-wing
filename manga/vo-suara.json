@@ -1,0 +1,15 @@
+{
+ "model": "gemini-3.8-flash-lite-tts",
+ "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+ "versi": {
+  "a": {
+   "nama": "Enzo",
+   "suara": "Enzo"
+  },
+  "b": {
+   "nama": "Narator Tenang",
+   "suara": "voice_jumhcavhs7v1",
+   "deskripsi": "Narator pria, penutur asli bahasa Indonesia, dengan nada rendah dan artikulasi jernih. Pembawaannya tenang dan terasa dekat dengan pendengar."
+  }
+ }
+}
