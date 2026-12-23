@@ -25,6 +25,7 @@ def buat(d):
                 atas = np.where(buih[:45].any(0), buih[:45].argmax(0), 34); atas = np.array([atas[max(0, i - 4):i + 5].min() for i in range(len(atas))]); m = np.arange(a.height)[:, None] >= atas[None] - 1; a.putalpha(Image.fromarray((m * 255).astype('uint8')))
             a.save(f'{L}/{n}.png'); continue
         a = Image.open(f'{L}/{n}.png').convert('RGB'); u = a.size
+        if s.get('cermin'): a = a.transpose(Image.FLIP_LEFT_RIGHT); a.save(f'{L}/{n}.png')  # gambar CX terbalik kiri kanan. Jalankan potong.py dulu, supaya tidak dicerminkan dua kali
         if 'peta' in s:
             p = s['peta']; k = [Image.new('L', u) for _ in 'rgb']; kabur = lambda x, r: x.filter(ImageFilter.GaussianBlur(r))
             for q in p.get('air', []): k[0] = air(u, q)

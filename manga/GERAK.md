@@ -33,11 +33,11 @@ Acuan rasa gerak yang disetujui: https://claude.ai/artifact/SXnjHrP19of2TjsyCCtf
 | 9 Terapung | Terayun pelan, lalu mundur | Hanya ada mereka dan laut | Laut bergelombang, ibu dan papan ikut naik turun, hujan tipis di belakang |
 | 10 Di bawah air | Mendekat pelan, terayun halus | Senyap di bawah air | Gelembung sedikit, tepi waktu meredup |
 | 11 Muncul lagi | Masuk mendadak, lalu terayun | Badai kembali tiba-tiba | Hujan dua lapis, kilat dan guncangan di "menderu" |
-| 12 Cahaya di bawah | Turun mendekat ke cahaya | Mata anak itu tertuju ke sana | Gelap dulu, terang di "ada cahaya" |
-| 13 "Kok lautnya menyala?" | Bergeser dari kepala anak ke tangannya | Mengikuti pandangannya | Tidak ada |
+| 12 Cahaya di bawah | Turun mendekat ke cahaya | Mata anak itu tertuju ke sana | Gelap dulu, terang di "ada cahaya". Gambarnya dicerminkan supaya sepatunya di kaki kanan |
+| 13 "Kok lautnya menyala?" | Bergeser dari kepala anak ke tangannya | Mengikuti pandangannya | Permukaan air bergerak halus, cahaya menguat |
 | 14 Pelukan | Mendekat pelan, terayun halus | Dunia menyempit jadi mereka berdua | Cahaya dari bawah berdenyut pelan |
-| 15 Lampu kapal padam | Diam, gambar meredup sebentar | Kehilangan tempat terakhir | Tidak ada |
-| 16 Cincin | Diam | Penjaga tenang | Cincin, dibuat kode karena harus mengecil |
+| 15 Lampu kapal padam | Diam | Kehilangan tempat terakhir | Lampu jendela padam satu per satu, lalu laut bergerak pelan |
+| 16 Cincin | Diam | Penjaga tenang | Cincin muncul lalu mengecil, air hampir diam |
 | 17 Tangan tenang | Hampir diam, mendekat sedikit | Gemetarnya berhenti | Tidak ada |
 | 18 Bisikan | Mendekat pelan ke telinga anak | Ikut mendengar | Tidak ada |
 | 19 Penutup | Diam | Radio makin jauh, lalu putus | Layar hitam: cincin menutup, cahaya radio meredup, lalu judul |
