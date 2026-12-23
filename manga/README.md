@@ -22,8 +22,8 @@ Ambil perubahan terbaru dari branch claude/dazzling-ritchie-0w5tpo. Baca manga/f
 ```
 
 ### Urutan sekarang
-1. **Uji dulu satu gambar:** [`0-prolog/lembar-1`](fase-1/0-prolog/lembar-1-prompt.txt). Kemampuan CX menjaga 9 panel belum teruji.
-2. Kalau bagus, kirim Prolog dan 1.1.
+1. ~~Uji 9 panel dan misi 1.1~~ selesai: lima lembar sudah masuk dan lolos pemeriksaan.
+2. **Sekarang:** kirim Prolog.
 3. Sebelum 1.2, buat satu lembar tokoh: [`desain/3-wulan-marsekal-prompt.txt`](desain/3-wulan-marsekal-prompt.txt).
 4. Kirim 1.2 sampai 1.5.
 5. VO bisa dibuat kapan saja, tidak menunggu gambar.
@@ -31,7 +31,7 @@ Ambil perubahan terbaru dari branch claude/dazzling-ritchie-0w5tpo. Baca manga/f
 | Misi | Gambar | Panel | CX | VO |
 |---|---|---|---|---|
 | Prolog | 2 | 18 | [kirim](fase-1/0-prolog/KIRIM-KE-CX.txt) | [suara](fase-1/0-prolog/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/0-prolog/VO.md) |
-| 1.1 Sayap Pinjaman | 5 (satu jadi) | 40 | [kirim](fase-1/1.1/KIRIM-KE-CX.txt) | [suara](fase-1/1.1/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/1.1/VO.md) |
+| 1.1 Sayap Pinjaman | 5 ✓ | 40 | [kirim](fase-1/1.1/KIRIM-KE-CX.txt) | [suara](fase-1/1.1/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/1.1/VO.md) |
 | 1.2 Nilai Amber | 3 | 29 | [kirim](fase-1/1.2/KIRIM-KE-CX.txt) | [suara](fase-1/1.2/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/1.2/VO.md) |
 | 1.3 Tiga Lawan Satu | 3 | 24 | [kirim](fase-1/1.3/KIRIM-KE-CX.txt) | [suara](fase-1/1.3/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/1.3/VO.md) |
 | 1.4 Malam Tanpa Lampu | 2 | 18 | [kirim](fase-1/1.4/KIRIM-KE-CX.txt) | [suara](fase-1/1.4/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/1.4/VO.md) |
@@ -62,7 +62,7 @@ Ambil perubahan terbaru dari branch claude/dazzling-ritchie-0w5tpo. Baca manga/f
 |---|---|---|---|
 | 1 | Desain Raka dan Bayu | Kamu di CX | **Selesai**, disetujui 2026-12-23 |
 | 2 | Desain pendukung: Gilang, Togar, Sekar, Ibu, Anak, Pipit | Kamu di CX | **Selesai**, enam lembar diperiksa dan layak dipakai |
-| 3 | **Uji**: lembar pertama Prolog, 9 panel | Kamu di CX | Tokohnya konsisten, urutannya benar, panelnya terbaca |
+| 3 | **Uji** 9 panel per gambar | Kamu di CX | **Selesai**, terbukti di misi 1.1 |
 | 4 | Gambar dan VO Fase 1, misi demi misi | Kamu | 21 gambar dan 12 rekaman |
 | 5 | Pemutar: kamera, masker panel, subtitle dua bahasa, tombol lewati | Claude | Prolog dan 1.1 bisa ditonton di HP dari awal sampai akhir |
 | 6 | **Nilai hasil percobaan.** Yang perlu diubah masuk ke `gaya.json`, semua prompt dibangun ulang | Kamu dan Claude | Kamu bilang OK |

@@ -14,6 +14,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Prompt gambar dan teks narator lengkap untuk seluruh Fase 1, dikelompokkan per misi: satu perintah untuk Codex dan satu berkas teks TTS per cutscene, dengan tag jeda dan napas.
 - Suara narator dibuat lewat Antigravity dalam potongan pendek per misi, lalu disambung `tools/vo.py` menjadi satu mp3 per cutscene beserta daftar waktunya.
 - `manga/daftar-cutscene.json` menghubungkan gambar, suara, waktu, dan subtitle ke nama cutscene di game, dibuat oleh `tools/daftar.py`.
+- Lima lembar manga misi 1.1 lengkap. Tas Bayu yang tergambar dua kali di lembar 3 dibersihkan tanpa membuat ulang gambarnya.
 
 ### Tokoh
 - Bentuk Raka dan Bayu yang pertama ditolak karena kaku dan kotak. Desain ulangnya dimulai dari gambar konsep 2D (`docs/gambar/konsep/`), modelnya belum diganti.
