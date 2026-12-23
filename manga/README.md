@@ -2,7 +2,7 @@
 
 Spoiler penuh. Cutscene digambar sebagai lembar manga berwarna bergaya pixel, sekitar 9 panel per gambar. Kamera berpindah dari panel ke panel lewat kode, tanpa mp4. Satu narator bercerita dan mengucapkan dialog semua tokoh.
 
-> **Arah baru, 2026-12-23:** setiap panel harus bergerak, dimulai dari Prolog. Rencana dan bahannya di [`GERAK.md`](GERAK.md). Prolog sekarang memakai 4 gambar berlapis. Misi 1.2 sampai 1.5 dan gambar tambalan 1.1 ditunda dulu.
+> **Arah yang berlaku, 2026-12-23:** satu panel satu ilustrasi utuh, digerakkan dengan zoom, geser, dan pudar. Ornamen hanya seperlunya. Dimulai dari Prolog, rinciannya di [`GERAK.md`](GERAK.md). Misi 1.2 sampai 1.5 dan gambar tambalan 1.1 ditunda dulu.
 
 ## Cara kerja per misi
 Tiap misi punya satu folder berisi tiga berkas yang kamu pakai:
@@ -32,7 +32,7 @@ Ambil perubahan terbaru dari branch claude/dazzling-ritchie-0w5tpo. Baca manga/f
 
 | Misi | Gambar | Panel | CX | VO |
 |---|---|---|---|---|
-| Prolog | 4 (berlapis) | 18 | [kirim](fase-1/0-prolog/KIRIM-KE-CX.txt) | [suara](fase-1/0-prolog/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/0-prolog/VO.md) |
+| Prolog | 2 (utuh) | 18 | [kirim](fase-1/0-prolog/KIRIM-KE-CX.txt) | [suara](fase-1/0-prolog/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/0-prolog/VO.md) |
 | 1.1 Sayap Pinjaman | 5 ✓ | 40 | [kirim](fase-1/1.1/KIRIM-KE-CX.txt) | [suara](fase-1/1.1/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/1.1/VO.md) |
 | 1.2 Nilai Amber | 3 | 29 | [kirim](fase-1/1.2/KIRIM-KE-CX.txt) | [suara](fase-1/1.2/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/1.2/VO.md) |
 | 1.3 Tiga Lawan Satu | 3 | 24 | [kirim](fase-1/1.3/KIRIM-KE-CX.txt) | [suara](fase-1/1.3/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/1.3/VO.md) |

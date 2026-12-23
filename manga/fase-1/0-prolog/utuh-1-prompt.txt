@@ -1,0 +1,40 @@
+Amber Wing, Prolog: gambar 1 dari 2, berisi 9 ilustrasi utuh.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-1/0-prolog/utuh-1.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sudah final, sertakan, jangan dibuat ulang):
+- manga/desain/ibu.png : IBU. Wajib sama persis.
+- manga/desain/anak.png : ANAK. Lengan baju panjang, sepatu hanya di kaki kanan.
+- manga/fase-1/0-prolog/latar-1.png : tempat, cahaya, dan warna yang sudah jadi. Kotak 1 sampai 9 di sana = tempat untuk kotak 1 sampai 9 di sini. Pakai lagi tempat yang sama, jangan merancang ulang. Kecuali dua: rak di kotak 3 digambar ulang lurus mendatar dari depan, dan kotak 7 digambar miring.
+- manga/fase-1/0-prolog/potongan-1.png : rupa kapal, sepatu, radio, lampu, sangkar, buntalan, dan peti. Ambil rupanya saja, JANGAN ditempel begitu saja: gambar ulang menyatu dengan tempat, sudut pandang, dan bayangannya.
+- manga/fase-1/0-prolog/kisi-latar.png : letak sembilan kotaknya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the same style, palette and line as the attached references. Crisp square pixels about 2 image pixels wide, hard edges, no blur. 3 to 4 flat tones per material, dithering only in large areas. Night storm world: black-violet and deep navy, warm amber only from lamps and from the light under the sea. No lettering, no ship name, no date.
+
+PAGE: landscape 1536x1024, exactly nine equal plain upright rectangles in a 3 by 3 grid as in the layout image, thin dark border, cream gutters. Read left to right, top to bottom. Nothing crosses a border.
+
+EVERY CELL IS ONE COMPLETE FINISHED ILLUSTRATION, like a film still. It will be shown as it is, only with a slow camera move. So everything must be physically believable inside the picture:
+- Objects stand, lie or hang on something visible, with a contact shadow. Nothing floats.
+- People and objects share one perspective, one scale and one light with the place.
+- Feet touch the floor. Hands really close around what they hold. Every hand has four fingers and one thumb, on the correct side.
+- One continuous shawl, not several pieces.
+- Composition leaves a little quiet space around the main subject, and nothing important in the bottom sixth (subtitles).
+The mother's and the child's eyes are never visible. Both are fully clothed and unhurt. No rain drawn in front of the figures, no sparkles.
+
+Cell 1: A small old iron ferry in a night storm, seen from the side at a distance. The hull sits deep IN the water, waves wrap around it, the bow is lifted by one big wave and the stern is low, all in one believable movement. Warm lit portholes. The sea is enormous around it, the ship takes up about one third of the width.
+Cell 2: Wooden ship deck at floor level, very low camera. ONE small brown child's lace-up shoe stands upright on its sole in the centre foreground, in a thin film of water that reflects it. In the background, further away and smaller, two adults run toward the lit doorway, seen from behind, whole bodies, each with one foot firmly on the deck and a shadow under them.
+Cell 3: An old wooden tube radio standing on a wall shelf, straight front view. The shelf is level and horizontal, the radio stands exactly in the middle of it, all of its base touching the shelf, same perspective for both, a small contact shadow. Amber dial glowing. A caged ship lamp is bolted to the iron wall on the left. No letters or numbers on the dial.
+Cell 4: The ferry's long passenger hall, one-point perspective, empty of people. Wooden benches on both sides. A cloth bundle lies on the seat of the left front bench, an empty birdcage stands on the floor beside the right bench, a wet floor reflects the light. Oil lamps hang from ceiling hooks on short chains, straight down. The small amber radio light glows at the far end.
+Cell 5: A corner of the ship deck in the rain. THE MOTHER kneels on the deck, her back leaning against a large wooden crate that stands firmly on the floor. She holds THE CHILD against her chest. One long shawl goes around both their bodies, and she holds its two ends in her two hands in front of her, about to tie them. Railing and black sea behind.
+Cell 6: Close-up of the knot: the mother's two hands pull the two ends of the SAME shawl tight in one simple knot at the centre of the picture. The cloth runs unbroken from her left hand through the knot to her right hand. Below the knot the child's small hand holds on to the mother's lace sleeve, fingers really closed around the lace. Grey-blue child's sleeve. Wet skin.
+Cell 7: The same deck, the ship heeling over strongly: the whole deck, railing and horizon are tilted about 20 degrees, the left side is low. The crate and the bundle have slid down and lie against the low railing. An oil lamp on a hook on the wall hangs on its chain straight down by gravity. Water streams across the planks toward the low side.
+Cell 8: A gigantic wall of black sea water rises behind the railing, much higher than the ship, foam along its top edge, about to fall. At the bottom, small, THE MOTHER stands on the deck seen from behind, feet planted wide, one arm around THE CHILD on her hip, the other hand gripping the railing.
+Cell 9: Open sea at night. THE MOTHER floats upright, the water reaches her chest. Her left arm holds THE CHILD tightly against her shoulder, his arms around her neck. Her right arm lies over a floating wooden plank that carries their weight. The lower half of the picture is the dark water below them, seen through the surface, getting blacker downward, empty.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa tiap kotak: apakah ini masuk akal secara fisik?
+Ulangi SATU kali saja, dan hanya kalau ada benda yang melayang, tangan yang salah atau tidak benar-benar menggenggam, jumlah kotak bukan sembilan, atau mata ibu atau anak terlihat. Kekurangan lain cukup sebutkan.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/0-prolog/utuh-1.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

@@ -1,17 +1,14 @@
-Amber Wing, Prolog: 4 gambar, siap dianimasikan. Prompt lembar panel yang lama tidak dipakai lagi.
+Amber Wing, Prolog: 2 gambar, masing-masing 9 ilustrasi utuh.
+
+BERUBAH: rencana potongan di atas latar hijau DIBATALKAN. Jangan membuat latar-2 atau potongan-2, walaupun pernah diminta sebelumnya.
 
 BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
 
-TAHAP 1, kerjakan sekarang, berurutan:
-1. manga/fase-1/0-prolog/latar-1-prompt.txt -> manga/fase-1/0-prolog/latar-1.png
-2. manga/fase-1/0-prolog/potongan-1-prompt.txt -> manga/fase-1/0-prolog/potongan-1.png
-Lalu BERHENTI dan tunjukkan keduanya. Panel 1 sampai 9 dianimasikan dulu dan dinilai.
+GAMBAR 1, kerjakan sekarang: manga/fase-1/0-prolog/utuh-1-prompt.txt -> manga/fase-1/0-prolog/utuh-1.png
+Lalu BERHENTI dan tunjukkan gambarnya. Tunggu penilaianku.
 
-TAHAP 2, hanya setelah aku menulis "lanjut":
-3. manga/fase-1/0-prolog/latar-2-prompt.txt -> manga/fase-1/0-prolog/latar-2.png
-4. manga/fase-1/0-prolog/potongan-2-prompt.txt -> manga/fase-1/0-prolog/potongan-2.png
+GAMBAR 2, hanya setelah aku menulis "lanjut": manga/fase-1/0-prolog/utuh-2-prompt.txt -> manga/fase-1/0-prolog/utuh-2.png
 
 ATURAN
 - Gambar yang sudah ada dilewati. Satu gambar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.
-- Commit dan push setiap satu gambar selesai.
-- Jangan mengubah berkas lain, jangan membuat pull request.
+- Commit dan push setiap satu gambar selesai. Jangan mengubah berkas lain, jangan membuat pull request.

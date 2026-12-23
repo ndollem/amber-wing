@@ -1,0 +1,39 @@
+Amber Wing, Prolog: gambar 2 dari 2, berisi 9 ilustrasi utuh.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-1/0-prolog/utuh-2.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sudah final, sertakan, jangan dibuat ulang):
+- manga/desain/ibu.png : IBU. Wajib sama persis.
+- manga/desain/anak.png : ANAK. Lengan baju panjang, sepatu hanya di kaki kanan.
+- manga/fase-1/0-prolog/utuh-1.png : gaya, cahaya, tokoh, dan kapal yang sama.
+- manga/fase-1/0-prolog/kisi-latar.png : letak sembilan kotaknya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the same style, palette and line as the attached references. Crisp square pixels about 2 image pixels wide, hard edges, no blur. 3 to 4 flat tones per material, dithering only in large areas. Night storm world: black-violet and deep navy, warm amber only from lamps and from the light under the sea. No lettering, no ship name, no date.
+
+PAGE: landscape 1536x1024, exactly nine equal plain upright rectangles in a 3 by 3 grid as in the layout image, thin dark border, cream gutters. Read left to right, top to bottom. Nothing crosses a border.
+
+EVERY CELL IS ONE COMPLETE FINISHED ILLUSTRATION, like a film still. It will be shown as it is, only with a slow camera move. So everything must be physically believable inside the picture:
+- Objects stand, lie or hang on something visible, with a contact shadow. Nothing floats.
+- People and objects share one perspective, one scale and one light with the place.
+- Feet touch the floor. Hands really close around what they hold. Every hand has four fingers and one thumb, on the correct side.
+- One continuous shawl, not several pieces.
+- Composition leaves a little quiet space around the main subject, and nothing important in the bottom sixth (subtitles).
+The mother's and the child's eyes are never visible. Both are fully clothed and unhurt. No rain drawn in front of the figures, no sparkles.
+
+Cell 1: Under water, close: the mother's hand holds the child's small wrist firmly, both arms coming from the upper corners of the picture, sleeves drifting. A few bubbles. Far above, the bright broken underside of the waves.
+Cell 2: The water surface in the storm, seen from behind the child: his wet head and shoulders have just come up out of the water, water running off his hair, beside the mother's shoulder and shawl. A big wave breaks behind them.
+Cell 3: Looking straight down through dark water past the child's two legs, seen from the knees down, hanging still: a brown shoe on the right foot, the left foot bare. Far below, in the centre, a wide soft amber light in the blackness.
+Cell 4: THE CHILD from behind, close, in the water up to his shoulders, looking down. His one hand rests open on the surface in front of him, amber light shines up through the water between his fingers.
+Cell 5: THE MOTHER in the water holds THE CHILD's head against her chest with one hand on the back of his head. She bends over him, her eyes lost in the shadow of the shawl. Amber light from below rims them both.
+Cell 6: The old ferry lying on its side in the night sea, half sunk, all its lights out, only a dark shape. The water around it glows amber from below.
+Cell 7: Very wide, level and symmetrical: a black calm sea. In the exact centre, small, THE MOTHER and THE CHILD holding each other in the water. A soft amber glow under them. Nothing else, and no ring of light.
+Cell 8: Close: the mother's hand lies flat and relaxed on the child's shoulder, on the grey-blue shirt, fingers together, lace cuff wet. Warm amber light on the skin.
+Cell 9: Close side view: THE MOTHER's face under the shawl bends to THE CHILD's ear, her lips almost touching his hair, her eyes hidden in shadow. His head rests on her shoulder. Warm amber light from the right side.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa tiap kotak: apakah ini masuk akal secara fisik?
+Ulangi SATU kali saja, dan hanya kalau ada benda yang melayang, tangan yang salah atau tidak benar-benar menggenggam, jumlah kotak bukan sembilan, atau mata ibu atau anak terlihat. Kekurangan lain cukup sebutkan.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/0-prolog/utuh-2.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

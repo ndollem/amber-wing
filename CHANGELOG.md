@@ -22,6 +22,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Arah baru: panel manga selalu bergerak dan punya kedalaman. Rencana gerak Prolog, teks CX berlapis, dan satu contoh teknik ada di `manga/GERAK.md`.
 - Mesin panel bergerak (`manga/gerak/`) dan gerak Prolog panel 1 sampai 9 siap, tinggal dipasangi gambar CX. Ukuran ornamen dihitung dari jarak kamera supaya proporsional.
 - Prolog panel 1 sampai 9 bergerak dengan gambar CX asli dan suara narator, menunggu penilaian pemilik game.
+- Percobaan itu ditolak karena gerak benda dan tokohnya dipaksakan. Prolog diganti menjadi ilustrasi utuh dengan satu gerak kamera per panel, dan ornamen hanya seperlunya.
 
 ### Tokoh
 - Bentuk Raka dan Bayu yang pertama ditolak karena kaku dan kotak. Desain ulangnya dimulai dari gambar konsep 2D (`docs/gambar/konsep/`), modelnya belum diganti.
