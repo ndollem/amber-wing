@@ -43,7 +43,7 @@ Teknik kamera selalu punya arti. Kalau tidak bisa dijelaskan artinya, pakai kame
 - *Manusia = kamera goyang, Penjaga = kamera tenang*, bahkan saat menyerang. Setelah twist, pemain sadar mana yang sebenarnya kekerasan.
 - Setiap adegan orang terbungkus damar mendapat satu detik lebih lama dari yang wajar.
 
-**Perasaan Bayu dibaca dari tubuh.** Wajahnya tertutup, jadi adegan emosinya harus memperlihatkan tangan dan condong badannya, jangan helmnya saja.
+**Perasaan Bayu dibaca dari tubuh.** Matanya tidak terlihat, jadi adegan emosinya harus memperlihatkan mulut, tangan, dan condong badannya.
 
 **C. Satu gambar khas per misi.** Satu gambar yang layak dijadikan wallpaper dan melekat di ingatan.
 
@@ -89,7 +89,7 @@ Adegan dan dialog lengkap ada di `naskah/fase-1.md`. Bagian ini cuma ringkasan k
 
 ### 1.1 Sayap Pinjaman
 - **Buka.** Low angle dari aspal: sepatu bot para senior berjajar seperti pilar, dan Bayu terlihat kecil di sela-selanya. Raka di kiri bingkai, matahari di bahu kanannya. RAKA: *"Yang itu pesawatmu, Karam. Hati-hati, sudah tua. Seperti kapalmu."*
-- **Khas:** helm Bayu memantulkan sederet jet baru, dan di ujungnya satu Pipit berkarat.
+- **Khas:** kacamata Bayu memantulkan sederet jet baru, dan di ujungnya satu Pipit berkarat.
 - **Tutup.** Bayu finis, tetapi tak seorang pun menonton, kecuali Sekar dari kolong pesawat. SEKAR: *"Mesin itu harusnya mati di tikungan ketiga."* Lalu gambar dari jauh, sangat tenang, bernuansa amber. **Siapa yang melihat?**
 
 ### 1.2 Nilai Amber
@@ -111,7 +111,7 @@ Adegan dan dialog lengkap ada di `naskah/fase-1.md`. Bagian ini cuma ringkasan k
 1. Upacara persiapan. Ayah Raka merapikan kerah anaknya, terlalu kencang. MARSEKAL: *"Jangan bikin malu."* Low angle ke sang ayah: untuk pertama kalinya **Raka yang tampak kecil**.
 2. *Misi berjalan.* Badai. Radio Raka terputus-putus. Pilihan dibuat pemain dengan menerbangkan jetnya keluar jalur ujian.
 3. Mendarat dalam hujan. Dua siluet, kilat, hujan miring. Raka jatuh berlutut. Kamera turun **sampai sejajar mata keduanya**. *(Kurosawa)*
-4. Hening. Ozu: helm di bangku kosong, tetes air, papan nilai dengan lampu amber.
+4. Hening. Ozu: topi penerbang di bangku kosong, tetes air, papan nilai dengan lampu amber.
 5. Lapangan upacara, simetris. Raka di mimbar. RAKA: *"Pesawat Karam kami rusak. Tertukar dengan punyaku. Karam tahu. Dan tetap datang."* Ia melepas pita lulusan terbaik.
 6. Satu orang meneriakkan "Karam!", lalu sepuluh, lalu seluruh lapangan. Kamera naik di belakang Bayu, **sejajar, pertama kalinya**.
 7. Raka tersenyum, lalu senyumnya hilang. Ia menatap ke atas. Satu per satu semua orang menatap ke atas. Kita hanya melihat wajah mereka. *(Spielberg)*

@@ -271,14 +271,14 @@ Di layar, semua penanda musuh ikut bergeser ke kanan.
 
 ### Tutup: lapangan rumput di pesisir, siang
 
-Pengungsi turun, sebagian mencium tanah. Anak perempuan dengan toples ikan mencari-cari, lalu menghampiri Bayu yang sedang duduk bersandar di roda. Ia mengamati helm tua itu dengan serius.
+Pengungsi turun, sebagian mencium tanah. Anak perempuan dengan toples ikan mencari-cari, lalu menghampiri Bayu yang sedang duduk bersandar di roda. Ia mengamati kacamata bulat itu dengan serius, dan melihat dirinya sendiri di sana, dua.
 
 **ANAK** `2.2-17` *(menyodorkan toplesnya supaya Bayu bisa melihat ikannya)*
-> Om sembunyi di dalam situ, ya? Ikanku juga begitu kalau takut. Nggak apa-apa, kok.
+> Om sembunyi di balik kacamata itu, ya? Ikanku juga begitu kalau takut. Nggak apa-apa, kok.
 >
-> *Are you hiding in there, mister? My fish does that too when he's scared. It's okay.*
+> *Are you hiding behind those goggles, mister? My fish does that too when he's scared. It's okay.*
 
-Bayu mengetuk kaca toples itu pelan dengan satu jari. Ikannya mendekat. Terdengar ia tertawa, pendek, untuk pertama kalinya sejak ibu kota.
+Bayu mengetuk kaca toples itu pelan dengan satu jari. Ikannya mendekat. Mulutnya naik di satu sisi, lalu ia tertawa, pendek, untuk pertama kalinya sejak ibu kota.
 
 Beberapa langkah dari situ, Raka berdiri bersama Sekar. Mereka tidak ikut tertawa. Sekar memegang catatan: garis-garis arah musuh yang ia gambar dari jendela, semuanya bertemu di satu titik.
 
@@ -303,7 +303,7 @@ Beberapa langkah dari situ, Raka berdiri bersama Sekar. Mereka tidak ikut tertaw
 
 ### Buka: dermaga kayu, pagi
 
-Air sebening kaca, hijau toska, di antara ratusan pulau batu yang menjulang seperti gigi. Daun merah menutupi puncaknya. Dua jet Walet yang ramping terapung pada pelampung di ujung dermaga. Terlalu tenang untuk masa perang. Raka jongkok di papan dermaga, menggambar peta dengan arang. Bayu berdiri di sampingnya, menggigit ubi rebus lewat celah helm.
+Air sebening kaca, hijau toska, di antara ratusan pulau batu yang menjulang seperti gigi. Daun merah menutupi puncaknya. Dua jet Walet yang ramping terapung pada pelampung di ujung dermaga. Terlalu tenang untuk masa perang. Raka jongkok di papan dermaga, menggambar peta dengan arang. Bayu berdiri di sampingnya, menggigit ubi rebus, remah-remahnya jatuh ke kerah amber.
 
 **RAKA** `2.3-01` *(menggambar garis berkelok, lalu tiga lingkaran)*
 > Radar mereka nggak bisa melihat di bawah puncak pulau. Jadi kita terbang di sela-selanya. // Radio dimatikan. Ngomong sedikit saja, mereka tahu.
@@ -401,9 +401,9 @@ Hening yang nyaman. Ombak kecil. Raka berbaring di pasir dengan tangan di bawah 
 > *I was cruel to you because you never looked scared. // Everybody's scared of failing. I was scared to death. // You'd get amber every single week, and the next day you'd show up again like it was nothing.*
 
 **BAYU** `2.3-16` *(merapikan ikatan syal di tangannya)*
-> Aku takut terus, kok. Makanya aku pakai helm.
+> Aku takut terus, kok. Makanya aku pakai kacamata ini.
 >
-> *I'm scared all the time. Why do you think I wear the helmet?*
+> *I'm scared all the time. Why do you think I wear these goggles?*
 
 Raka menoleh. Lalu ia tertawa, sampai harus menutup mulutnya sendiri supaya tidak terdengar musuh. Bayu ikut tertawa. Dari kejauhan, gambar berganti: dua orang dan satu titik api, dilihat dari tempat yang sangat tinggi. Tenang, bernuansa amber. **Yang memperhatikan mereka tahu persis mereka ada di sana. Kenapa dibiarkan?**
 
@@ -589,7 +589,7 @@ Sekar datang dan berdiri di samping Bayu. Matanya merah. Ia membuka telapak tang
 >
 > *He asked me to give you this. He said, "Tell Karam it's not a gift, it's a loan. // I'll be back for it someday."*
 
-Bayu tidak mengambilnya. Tangannya terangkat, lalu turun lagi. Sekar yang akhirnya menyematkan lencana itu di dada Bayu, tepat di atas saku tempat foto itu. Tangannya gemetar, dan perlu tiga kali sampai peniti itu masuk.
+Bayu tidak mengambilnya. Tangannya terangkat, lalu turun lagi. Dari bawah tepi kacamatanya, setetes air turun ke dagunya. Sekar yang akhirnya menyematkan lencana itu di dada Bayu, tepat di atas saku tempat foto itu. Tangannya gemetar, dan perlu tiga kali sampai peniti itu masuk.
 
 **BAYU** `2.4-26` *(sangat pelan)*
 > Tadi, sebelum putus... dia bilang dia lihat cincinnya.

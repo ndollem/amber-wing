@@ -6,7 +6,7 @@ Spoiler. Cara baca dan aturan bahasa sama dengan `fase-3.md`. Semua ucapan asing
 
 **Gaya kamera:** Bayu dari bawah, menjulang, langit di belakangnya. Komposisinya sengaja makin mirip Raka di 1.1. Bagian dalam kapal utama simetris sempurna.
 
-**Bayu di fase ini:** seragam baru, penutup kepala baru yang putih dari Direktorat. Yang tua disimpan Sekar. Sekilas, orang bisa mengira ia Raka.
+**Bayu di fase ini:** seragam baru, topi penerbang putih dan kacamata baru dari Direktorat. Yang tua disimpan Sekar. Sekilas, orang bisa mengira ia Raka.
 
 ---
 
@@ -194,7 +194,7 @@ Sungai selebar cakrawala runtuh ke dalam celah bumi, dan kabutnya naik setinggi 
 
 ### Tutup: Meridian, geladak, dini hari
 
-Hujan tipis. Bayu berdiri sendirian menghadap laut. Penutup kepalanya yang baru, putih, tergeletak di sampingnya di pagar; kita melihatnya dari belakang, dan ia mengenakan yang tua, sebentar saja. Cole datang. Ia tidak bicara. Ia melepas topi Mateo, memakaikannya di atas penutup kepala Bayu, dan mereka berdiri seperti itu, berdua, konyol sekali, di bawah hujan.
+Hujan tipis. Bayu berdiri sendirian menghadap laut. Topi barunya yang putih tergeletak di sampingnya di pagar; kita melihatnya dari belakang, dan ia mengenakan yang tua, sebentar saja. Cole datang. Ia tidak bicara. Ia melepas topi Mateo, memakaikannya di atas topi penerbang Bayu, dan mereka berdiri seperti itu, berdua, konyol sekali, di bawah hujan.
 
 **BAYU** `5.2-10` *(lama kemudian)*
 > Mereka nggak marah, Cole. Dua-duanya nggak marah. // Itu yang bikin susah.
@@ -518,7 +518,7 @@ Di latar salah satu gambar, sebuah derek mengangkat bangkai Cermin dari laut ke 
 
 Pemain boleh melewati kredit. Kalau dilewati, ia kembali ke layar judul yang sekarang **berlangit biru**, dan kejadian berikutnya terjadi di sana.
 
-Kira-kira di tengah kredit, gambar berpindah ke geladak yang sudah sepi. Bayu duduk di tepi, kakinya berayun di atas laut, memakai lagi penutup kepalanya yang tua. Ia bersenandung mengikuti musik kredit. Ia sampai pada kata yang selalu putus itu.
+Kira-kira di tengah kredit, gambar berpindah ke geladak yang sudah sepi. Bayu duduk di tepi, kakinya berayun di atas laut, memakai lagi topi dan kacamatanya yang tua. Ia bersenandung mengikuti musik kredit. Ia sampai pada kata yang selalu putus itu.
 
 Musiknya ikut putus.
 

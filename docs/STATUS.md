@@ -24,7 +24,7 @@ Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat 
 | T3 | Rangka tokoh dan lembar tokoh: Raka, Bayu | Opus | dikerjakan sesi T8 | Desain **ditolak**. Sistem posenya dipakai ulang |
 | T3b | Desain ulang Raka dan Bayu | Opus | dikerjakan sesi T8 | **Ditolak dan dihentikan** |
 | X1 | Gaya karakter pixel, tahap 1 | Codex | `codex/karakter` | **Ditolak** |
-| X2 | Desain Raka dan Bayu, delapan gambar | Codex | `codex/desain` | Sudah ada, menunggu dipilih pemilik game. Belum digabung |
+| X2 | Desain Raka dan Bayu, delapan gambar | Codex | `codex/desain` | **Terpilih: Raka 1 (`raka-1.png`) dan Bayu 3 (`bayu-b-1.png`)**. Disalin ke `gambar/desain/`. Berikutnya lembar acuan |
 | M1 | Cutscene manga: rencana, prompt halaman, teks narator | Sesi manga, dibuka pemilik game | `claude/dazzling-ritchie-0w5tpo` | Berjalan. Prolog dan 1.1 sudah ditulis |
 | G1 | Game per misi, di luar cutscene | Sesi terpisah, dibuka pemilik game | | Belum terlihat di repo |
 | B1 | Raka di Blender | | | **Dihentikan** |
@@ -59,6 +59,7 @@ Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat 
 | 2026-12-22 | Konsep T3b ditolak. Gaya pixel game wajib, rasa Ghibli hanya untuk karakter dan juga dalam pixel. Gaya dan karakter dibuat lewat Codex, dinilai pemilik game |
 | 2026-12-22 | Hasil Codex tahap 1 ditolak. Tokoh dibuat 3D di Blender dan digerakkan di Three.js, berpatokan pada gambar desain dari Codex. Raka dulu |
 | 2026-12-23 | Cutscene diganti halaman panel manga bergaya pixel. Kamera lewat kode, tanpa mp4. Satu narator, direkam pemilik game. Jalur Blender berhenti |
+| 2026-12-23 | Desain terpilih: Raka 1 dan Bayu 3. Bayu memakai topi penerbang kulit dan kacamata, mulutnya terlihat, matanya tidak. Naskah disesuaikan |
 
 ## Tantangan ngarai di misi cerita
 | Misi | Tantangan |
@@ -73,7 +74,6 @@ Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat 
 ## Catatan untuk tugas berikutnya (dari T3)
 - T2: tinggi matahari harus bisa diatur per adegan, supaya matahari bisa berada di belakang bahu Raka dan Cermin.
 - T4: tiap adegan punya angka terang tokoh, karena wajah yang membelakangi matahari terlalu gelap. Pose berjalan, berlari, bersandar, dan menunjuk belum ada.
-- T9: syal lepas separuh, dan visor Bayu yang memantulkan isi adegan.
 
 ## Batasan rancangan dari T1 dan T8
 - Celah untuk misi awal (3.1): lebar 80 m ke atas. Di bawah 60 m hanya untuk klimaks.
@@ -88,7 +88,6 @@ Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat 
 - **Petunjuk "bu bir soru" di 4.4** bergantung pada ucapan Turki yang terdengar. Usul: tampilkan kalimat Turki aslinya di layar, di atas terjemahan alat yang salah.
 - **Umur ibu Bayu**: naskah 6.1 menulis 28 tahun, bahan sesi manga menulis 26. Yang berlaku 28, karena disebut di manifes.
 - Dua prompt desain karakter beredar (`codex/PROMPT-KARAKTER-MANGA.md`).
-- Penutup kepala Bayu: versi A atau B.
 - Pemeriksaan ucapan Hausa, Quechua, Norwegia, Turki, Jepang, dan Spanyol oleh penutur asli sebelum rekaman.
 - Cara mendapatkan pengisi suara dan lagu keroncong asli.
 - Fps mode ngarai di HP sungguhan.

@@ -60,9 +60,7 @@ Tokoh utama. Yatim piatu yang selamat dari kapal tenggelam. Tenang, humornya ker
 - **Gestur:** tangan di saku dada, badan sedikit condong ke depan, menenteng tas tua.
 - **Matanya tidak pernah terlihat** sampai akhir cerita.
 
-**Penutup kepalanya belum diputuskan. Buat dua versi:**
-- **A.** Helm terbang tua dengan kaca lebar yang memantulkan langit. Seluruh wajah tertutup.
-- **B.** Topi penerbang kulit dan kacamata terbang besar yang memantulkan langit. Hidung dan mulut terlihat.
+**Terpilih:** topi penerbang kulit dan kacamata bulat besar yang memantulkan langit. Hidung dan mulut terlihat. Acuan: `../gambar/desain/bayu.png`. Raka: `../gambar/desain/raka.png`.
 
 Tokoh lain ada di `../CHARACTERS.md`, tetapi **jangan dikerjakan dulu**.
 
