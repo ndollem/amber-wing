@@ -23,7 +23,7 @@ const GAP = 0.35, STALE = 13
 export function makeRadio(box: HTMLElement) {
   const tag = document.createElement('i'), name = document.createElement('b'), text = document.createElement('span')
   box.replaceChildren(tag, name, text); box.className = 'radio'
-  let queue: { code: Code; age: number }[] = [], now: { code: Code; part: number; left: number } | null = null, wait = 0
+  let queue: { code: Code; age: number }[] = [], now: { code: Code; part: number; left: number; /** disela: sisa kalimatnya tidak diteruskan */ cut?: boolean } | null = null, wait = 0
   const draw = () => {
     box.classList.toggle('on', !!now); if (!now) return
     const l = read(now.code); tag.textContent = l.name.replace(/^\w+ (?=\w)/, '')[0]; name.textContent = l.name; text.textContent = l.parts[now.part]; box.style.setProperty('--who', l.color)
@@ -34,7 +34,7 @@ export function makeRadio(box: HTMLElement) {
     hold: false,
     get busy() { return !!now || queue.length > 0 },
     /** soon: penting sekarang juga, buang yang sedang antre */
-    say(codes: Code[], soon = false) { if (soon) { queue = []; if (now) now.left = Math.min(now.left, 0.25); wait = 0 } queue.push(...codes.map(code => ({ code, age: 0 }))) },
+    say(codes: Code[], soon = false) { if (soon) { queue = []; if (now) { now.left = Math.min(now.left, 0.25); now.cut = true } wait = 0 } queue.push(...codes.map(code => ({ code, age: 0 }))) },
     clear() { queue = []; now = null; wait = 0; draw() },
     /** bahasa diganti di tengah kalimat */
     redraw: draw,
@@ -43,7 +43,7 @@ export function makeRadio(box: HTMLElement) {
       if (now) {
         if ((now.left -= dt) > 0) return
         const parts = read(now.code).parts.length
-        if (now.part + 1 < parts && queue.every(q => q.age > 0.3 || queue.length > 1)) open(now.code, now.part + 1)
+        if (now.part + 1 < parts && !now.cut) open(now.code, now.part + 1)
         else { now = null; wait = GAP; draw() }
         return
       }

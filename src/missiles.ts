@@ -31,6 +31,8 @@ export function makeMissiles(scene: THREE.Scene, fx: Fx, enemies: Enemies, build
       m.prey = prey; m.ground = ground; m.top = m.mesh.position.y; m.mark.visible = ground; m.mark.position.copy(target)
       return true
     },
+    /** buang semua misil yang masih terbang dan isi ulang */
+    reset(n: number) { api.ammo = n; api.fired = api.hits = api.reload = gap = 0; for (const m of pool) m.on = m.mesh.visible = m.mark.visible = false },
     step(dt: number) {
       gap = Math.max(0, gap - dt)
       if (refill && api.ammo < AMMO) { api.reload += dt / RELOAD; if (api.reload >= 1) { api.ammo++; api.reload = 0 } }

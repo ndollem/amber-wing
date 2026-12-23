@@ -21,7 +21,13 @@ let player: CutscenePlayer = () => null
 export const setCutscenePlayer = (p: CutscenePlayer) => { player = p }
 
 /** tempat dan waktu, hanya untuk pengganti sementara. Prolog sengaja tanpa keterangan */
-const PLACE: Record<CutsceneId, [id: string, en: string]> = { '1.1-buka': ['Akademi Udara Wirasakti, pagi', 'Wirasakti Air Academy, morning'], '1.1-tutup': ['Apron akademi, sore', 'Academy apron, late afternoon'] }
+/** kunci berupa nama adegan, atau kode baris kalau tempatnya berpindah di tengah adegan */
+const PLACE: Record<string, [id: string, en: string]> = {
+  '1.1-buka': ['Akademi Udara Wirasakti, pagi', 'Wirasakti Air Academy, morning'], '1.1-tutup': ['Apron akademi, sore', 'Academy apron, late afternoon'],
+  '1.2-buka': ['Hanggar senjata, tengah malam', 'Weapons hangar, midnight'], '1.2-tutup': ['Depan papan nilai, senja', 'By the grade board, dusk'], '1.2-13': ['Ruang loker, malam', 'Locker room, night'],
+}
+/** adegan malam atau tanpa tempat: latar gelap, bukan dunia game */
+const DARK = ['0-prolog', '1.2-buka']
 
 const HOLD = 700
 /** selesai saat adegan habis atau dilewati (tombol Lewati, atau tahan layar) */
@@ -46,14 +52,14 @@ function standIn({ id, root, signal }: CutsceneHost): Promise<void> {
   if (!pages.length) return Promise.resolve()
   return new Promise(done => {
     const el = (tag: string, cls: string) => { const n = document.createElement(tag); n.className = cls; root.appendChild(n); return n }
-    root.classList.toggle('cs-dark', id === '0-prolog')
+    root.classList.toggle('cs-dark', DARK.includes(id))
     const place = el('p', 'cs-place'), box = el('div', 'cs-box'), name = document.createElement('b'), text = document.createElement('p'), more = el('p', 'cs-more')
     box.append(name, text); more.textContent = t('story.tap')
-    if (PLACE[id]) place.textContent = PLACE[id][currentLang() === 'id' ? 0 : 1]
+    const where = (k: string) => { if (PLACE[k]) place.textContent = PLACE[k][currentLang() === 'id' ? 0 : 1] }; where(id)
     let at = -1, shown = 0
     const next = () => {
       if (++at >= pages.length) return done()
-      const { code, part } = pages[at], l = read(code); shown = performance.now()
+      const { code, part } = pages[at], l = read(code); shown = performance.now(); if (!part) where(code)
       name.textContent = l.name; name.style.color = l.color; text.textContent = l.parts[part]; box.style.animation = 'none'; void box.offsetWidth; box.style.animation = ''
     }
     // sentuhan singkat = lanjut; jeda kecil supaya sentuhan ganda tidak melompati baris

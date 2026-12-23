@@ -4,8 +4,15 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Mode cerita: misi 1.2
+- Misi 1.2 Nilai Amber: lima sasaran di pantai, kamera atas, dan misil yang diam-diam kurang dua. Gudang tua di tengah merobohkan dua sasaran sekaligus.
+- Setelah misi selesai, "Lanjut" langsung membuka misi berikutnya. Dunia misi lama dilepas dulu supaya memori HP tidak dobel.
+- Bagian yang dipakai semua misi (kamera, HUD, mesin Pipit) dipisah dari 1.1. Kendali Pipit tidak berubah, sesuai penilaian pemilik game.
+- Radio: kalimat yang disela kejadian penting tidak lagi diteruskan sesudahnya.
+- Dialog mengikuti naskah terbaru, dari helm menjadi topi dan kacamata.
+
 ### Mode cerita: fondasi dan misi 1.1
-- Tombol "Cerita" di layar judul: daftar misi, lembar misi, terbang, hasil dengan tiga bintang, dan progres yang tersimpan. Misi 1.2 sampai 1.5 tampil sebagai "Sedang dibuat".
+- Tombol "Cerita" di layar judul: daftar misi, lembar misi, terbang, hasil dengan tiga bintang, dan progres yang tersimpan. Misi yang belum dibuat tampil sebagai "Sedang dibuat".
 - Misi 1.1 Sayap Pinjaman bisa dimainkan utuh: lepas landas dari landasan akademi, balapan melawan Raka, Gilang, dan Togar, jalan pintas lewat selat, dan garis finis di antara dua perahu nelayan.
 - Pesawat baru: Pipit, jet latih tua yang lambat tetapi lincah, dengan mesin yang bisa kepanasan. Jet senior punya cat abu-abu dan warna ekor masing-masing.
 - Radio saat terbang memakai dialog naskah, sesuai pemicunya. Teksnya diambil otomatis dari `docs/naskah/`, supaya naskah tetap satu-satunya sumber.

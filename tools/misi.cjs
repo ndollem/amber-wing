@@ -1,5 +1,5 @@
-// Uji sentuh mode cerita di viewport HP, dari layar judul sampai layar hasil: node tools/misi.cjs <outDir>
-// Tiga bagian berjalan bersamaan di halaman terpisah: alur awal, gagal lalu ulang, dan tamat.
+// Uji sentuh mode cerita di viewport HP, dari layar judul sampai layar hasil: node tools/misi.cjs <outDir> [awal gagal tamat dua duaTamat]
+// Bagian-bagiannya berjalan bersamaan di halaman terpisah: alur awal, gagal lalu ulang, dan tamat.
 const { chromium, devices } = require('playwright')
 ;(async () => {
   const srv = await require('./serve.cjs')(), out = process.argv[2], bad = []
@@ -42,13 +42,29 @@ const { chromium, devices } = require('playwright')
   const { p, shot, check, loaded, touch, read, until, btn } = await page()
   const S = { x: 220, y: 220, id: 1 }
   // pilot uji menyelesaikan misi, dari alur yang sama
-  await p.goto(`${srv.url}?misi=1.1&langsung=1&pilot=rapi&cepat=6`); await loaded(); await p.waitForSelector('.cs-box', { timeout: 240000 }); await p.waitForTimeout(300); await shot('10-penutup'); await p.tap('.cs-skip')
+  await p.goto(`${srv.url}?misi=1.1&langsung=1&pilot=rapi&cepat=12`); await loaded(); await p.waitForSelector('.cs-box', { timeout: 240000 }); await p.waitForTimeout(300); await shot('10-penutup'); await p.tap('.cs-skip')
   await p.waitForSelector('#ms-screen.done'); await p.waitForTimeout(1000); await shot('11-hasil'); console.log(await p.textContent('.ms-time')); check('tiga bintang', await p.locator('.ms-goals .on').count() === 3)
-  await btn('Lanjut').tap(); await p.waitForTimeout(500); await shot('12-daftar-akhir'); check('bintang tersimpan', await p.locator('.ms-stars .on').count() === 3)
+  await btn('Lanjut').tap(); await p.waitForSelector('.cs-box', { timeout: 60000 }); check('Lanjut membuka 1.2', /Ambil dua/.test(await p.textContent('.cs-box')) && await p.locator('canvas').count() === 2); await shot('15-pembuka-1.2'); await p.tap('.cs-skip'); await btn('Terbang').waitFor(); await shot('16-lembar-1.2'); await btn('Kembali').tap(); await p.waitForTimeout(500); await shot('12-daftar-akhir'); check('bintang tersimpan', await p.locator('.ms-stars .on').count() === 3)
   await p.tap('#sound'); await p.tap('#lang'); await p.waitForTimeout(200); check('bahasa Inggris', /Borrowed Wings/.test(await p.textContent('#ms-screen'))); await p.tap('#panel-close'); await p.waitForTimeout(200); await shot('13-inggris')
   await btn('Back').tap(); await loaded(); await p.waitForTimeout(1200); await touch('touchStart', [S]); await touch('touchEnd', []); await p.waitForTimeout(1500); check('kembali ke mode bebas', (await read()).ammo === 4); await shot('14-bebas')
   await p.close()
   }
-  await Promise.all([awal, gagal, tamat].map(f => f().catch(e => { console.log('GAGAL', f.name, e.message); bad.push(f.name) })))
+  // 1.2 dengan jari: misil ditolak dari kamera belakang, pointer kamera atas, lalu misil dihabiskan ke laut
+  const dua = async () => {
+  const { p, shot, check, loaded, touch, read, until, btn } = await page(), S = { x: 260, y: 200, id: 1 }
+  await p.goto(`${srv.url}?misi=1.2&langsung=1`); await loaded(); await until('1.2 mulai dengan 4 misil', s => s.phase === 'terbang' && s.ammo === 4)
+  await p.tap('#missile'); await p.waitForTimeout(400); check('misil ditahan di kamera belakang', /kamera atas/.test(await p.textContent('#msg'))); await p.tap('#view'); const a = await until('kamera atas', s => s.top === 1 && s.ammo === 4)
+  await touch('touchStart', [S]); await touch('touchMove', [{ ...S, x: 200, y: 260 }]); await touch('touchEnd', []); await until('geser jari menggeser bidikan', s => s.ax < a.ax - 0.15); await shot('17-atas')
+  for (let i = 0; i < 4; i++) { await p.tap('#missile'); await p.waitForTimeout(700) }
+  await p.waitForSelector('#ms-screen.bad', { timeout: 60000 }); check('gagal karena misil habis', /Misil habis/.test(await p.textContent('#ms-screen'))); await shot('18-misil-habis')
+  await btn('Ulang dari awal').tap(); await until('ulang: misil terisi, sasaran berdiri', s => s.ammo === 4 && s.left === 5 && s.time > 0); await p.close()
+  }
+  const duaTamat = async () => {
+  const { p, shot, check, loaded, btn } = await page()
+  await p.goto(`${srv.url}?misi=1.2&langsung=1&pilot=biasa&cepat=4`); await loaded(); await p.waitForSelector('.cs-box', { timeout: 100000 }); check('penutup 1.2', /sasarannya kena semua/.test(await p.textContent('.cs-box'))); await p.tap('.cs-skip')
+  await p.waitForSelector('#ms-screen.done'); await p.waitForTimeout(900); await shot('19-hasil-1.2'); check('tiga bintang 1.2', await p.locator('.ms-goals .on').count() === 3); await btn('Lanjut').tap(); await p.waitForTimeout(400); check('kembali ke daftar', await p.locator('.ms-card').count() === 5); await p.close()
+  }
+  const semua = { awal, gagal, tamat, dua, duaTamat }, pilih = process.argv.slice(3)
+  await Promise.all((pilih.length ? pilih.map(n => semua[n]) : Object.values(semua)).map(f => f().catch(e => { console.log('GAGAL', f.name, e.message); bad.push(f.name) })))
   console.log('galat:', bad); await b.close(); srv.close(); process.exit(bad.length ? 1 : 0)
 })()

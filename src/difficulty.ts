@@ -18,6 +18,8 @@ export interface Tuning {
   clock: { start: number; gain: number }
   /** balapan (misi 1.1): waktu per ruas dikali waktu jelajah, denda gerbang terlewat (detik), kelonggaran gerbang (m), pengali laju lawan, detik burner sampai mesin batuk, bantuan di selat 0..1 */
   race: { time: number; /** sisa waktu paling banyak yang boleh dibawa ke ruas berikutnya (detik) */ carry: number; miss: number; slack: number; rival: number; heat: number; strait: number }
+  /** lapangan tembak (misi 1.2): bidikan ditarik ke sasaran dalam jarak ini, sasaran roboh oleh ledakan di sebelahnya, dan jarak ledakan yang ikut menyulut gudang (m) */
+  range: { magnet: number; splash: number; chain: number }
 }
 
 export const TUNING: Record<Level, Tuning> = {
@@ -29,6 +31,7 @@ export const TUNING: Record<Level, Tuning> = {
     chase: { wait: 6, warn: 1.7, beam: 9 },
     clock: { start: 14, gain: 1.25 },
     race: { time: 1.45, carry: 9, miss: 2, slack: 24, rival: 0.95, heat: 5.5, strait: 1 },
+    range: { magnet: 26, splash: 32, chain: 62 },
   },
   pilot: {
     assist: { yaw: 0.45, max: 0.2, slide: 5, floor: 16 },
@@ -38,6 +41,7 @@ export const TUNING: Record<Level, Tuning> = {
     chase: { wait: 4, warn: 1.3, beam: 10 },
     clock: { start: 10, gain: 1.08 },
     race: { time: 1.24, carry: 6, miss: 4, slack: 12, rival: 1.02, heat: 4.5, strait: 0.55 },
+    range: { magnet: 15, splash: 25, chain: 62 },
   },
   ace: {
     assist: { yaw: 0, max: 0, slide: 0, floor: 0 },
@@ -47,6 +51,7 @@ export const TUNING: Record<Level, Tuning> = {
     chase: { wait: 2.4, warn: 1, beam: 11 },
     clock: { start: 7, gain: 0.92 },
     race: { time: 1.1, carry: 4, miss: 5, slack: 8, rival: 1.055, heat: 4, strait: 0.2 },
+    range: { magnet: 0, splash: 18, chain: 0 },
   },
 }
 

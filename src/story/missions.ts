@@ -1,7 +1,9 @@
 // Daftar misi. Misi baru: tambah barisnya di sini, tulis teksnya di i18n.ts (kunci m<id>.*), dan isi `load` dengan modul misinya.
 // Daftar ini hanya memuat fase yang sedang dibuat, supaya judul fase berikutnya tidak terbaca lebih dulu.
+import type { Key } from '../i18n'
 import type { Level } from '../difficulty'
 import { load as loadM11 } from './m11/main'
+import { load as loadM12 } from './m12/main'
 import type { Radio } from './radio'
 
 export type MissionId = '1.1' | '1.2' | '1.3' | '1.4' | '1.5'
@@ -11,7 +13,7 @@ export interface MissionHost {
   signal: AbortSignal; radio: Radio
   win(o: Outcome): void
   /** gagal, dengan titik ulang yang masih bisa dipakai */
-  fail(checkpoint: number): void
+  fail(checkpoint: number, reason?: Key): void
 }
 /** satu misi yang dunianya sudah dimuat */
 export interface MissionStage {
@@ -25,7 +27,8 @@ export interface MissionStage {
 export interface Mission { id: MissionId; load?: (host: MissionHost) => MissionStage | null }
 export const MISSIONS: Mission[] = [
   { id: '1.1', load: loadM11 },
-  { id: '1.2' }, { id: '1.3' }, { id: '1.4' }, { id: '1.5' },
+  { id: '1.2', load: loadM12 },
+  { id: '1.3' }, { id: '1.4' }, { id: '1.5' },
 ]
 /** cutscene yang diputar sebelum pembuka misi, sekali saja */
 export const BEFORE: Partial<Record<MissionId, string>> = { '1.1': '0-prolog' }

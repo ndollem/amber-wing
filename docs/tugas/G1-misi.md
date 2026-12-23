@@ -8,7 +8,7 @@ Membuat tiap misi bisa dimainkan sesuai alur cerita, kecuali isi cutscene. Satu 
 ## Menambah misi
 1. `node tools/naskah.mjs 1 2` mengambil dialog fase yang dibutuhkan ke `src/story/naskah.gen.ts`. Hanya masukkan fase yang misinya sudah dibuat, supaya spoiler tidak ikut di berkas game.
 2. Buat folder `src/story/m<nomor>/`. Pisahkan aturan (tanpa DOM, seperti `m11/race.ts`) dari gambarnya, supaya bisa diterbangkan pilot uji di Node lewat `src/story/uji.ts`.
-3. Ekspor `load(host)` yang mengembalikan `idle`, `start`, `retry`, `pause` (`missions.ts`). Lapor hasil lewat `host.win` dan `host.fail`.
+3. Pakai `makeRig` (`rig.ts`) untuk dunia, kamera, HUD, dan loop, dan `PipitEngine` (`pipit.ts`) kalau pesawatnya Pipit. Ekspor `load(host)` yang mengembalikan `idle`, `start`, `retry`, `pause` (`missions.ts`). Lapor hasil lewat `host.win` dan `host.fail`.
 4. Daftarkan di `MISSIONS`, dan tulis teks `m<nomor>.*` di `src/i18n.ts`.
 
 Layar, cutscene, bintang, jeda, dan penyimpanan sudah ditangani `src/story/main.ts`.
@@ -29,6 +29,22 @@ setCutscenePlayer(({ id, root, signal }) => {
 - Tiap adegan diputar otomatis sekali. Prolog dan pembuka bisa ditonton lagi lewat tombol. Penutup belum bisa.
 
 ## Hasil
+
+### 1.2 (2026-12-23)
+**Penilaian pemilik game untuk 1.1:** "Kendali pipit sudah pas". Angka kendali Pipit dikunci. Selat dan fps belum dijawab.
+
+**Yang dibuat.** Misi 1.2 utuh, `rig.ts` dan `pipit.ts`, serta pergantian dunia antar misi.
+
+**Diuji.** Pilot uji 1.1 memberi angka yang persis sama sesudah pemindahan. 1.2: 111 penerbangan di tiga tingkat. Sentuhan di viewport HP lolos untuk 1.1 dan 1.2, termasuk sambungan antar misi dan gagal karena misil habis.
+
+**Keputusan kecil.**
+- Baris 1.2-05 ("Coba lihat dari atas") diucapkan sebelum pemain ganti kamera, karena isinya ajakan.
+- Baris 1.2-08 dilewati kalau gudang sudah meledak lebih dulu.
+- Pantai dibuat lurus lewat bentuk tanah baru, di sebelah akademi yang sama dengan 1.1.
+
+**Belum beres.** Kabut pagi, topi Mayor Wulan yang terbang, dan misil yang tergantung di sayap belum ada. Rasa kamera atas dengan jempol belum dicoba di HP.
+
+**Usulan untuk sesi orkestrator.** Mayor Wulan bilang "cuma boleh meleset sekali", tetapi dengan 4 misil dan gudang, pemain tidak punya cadangan sama sekali. Itu cocok dengan ceritanya, jadi tidak diubah.
 
 ### Fondasi dan 1.1 (2026-12-23)
 **Yang dibuat.** Mode cerita dari layar judul sampai layar hasil, dan misi 1.1 utuh. Aturan dan angka di `../GAMEPLAY.md`.

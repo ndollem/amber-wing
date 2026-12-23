@@ -7,7 +7,7 @@ import { GATE, RUNWAY as R, STRAIT, type Gate, type Line } from './course'
 
 const CREAM = '#efe2c4', RED = '#d8452f', DARK = '#4c465e', TIN = '#9b93a6'
 
-function airfield(): Box[] {
+export function airfield(): Box[] {
   const y = R.y, out: Box[] = [
     { x: R.x, y: y - 1.6, z: R.z, w: R.half * 2, h: 4, d: R.wide * 2, color: '#6a6478' },
     { x: R.x - 300, y: y - 1.8, z: R.z - 74, w: 460, h: 4, d: 62, color: '#776f80' }, { x: R.x - 480, y: y - 1.8, z: R.z - 36, w: 34, h: 4, d: 40, color: '#776f80' }, { x: R.x - 120, y: y - 1.8, z: R.z - 36, w: 34, h: 4, d: 40, color: '#776f80' },

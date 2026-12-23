@@ -9,7 +9,7 @@ export const LINES = {
   "1.1-01": ["RAKA","Nah, yang paling ujung itu pesawatmu, Karam. Sengaja kami sisakan.","See the one at the far end, Karam? That's yours. We saved it just for you."],
   "1.1-02": ["GILANG","Tahu nggak kenapa dipanggil Karam? Kapalnya karam, satu kapal hilang semua. // Eh, dia sendiri yang mengapung.","Know why we call him Karam? It means sunk. His ship went down with everyone on it. // And he's the one who floated."],
   "1.1-03": ["RAKA","Hati-hati bawanya. Sudah tua, gampang rontok. Ya, mirip-mirip kapalmu dulu.","Go easy on it. It's old, bits fall off. A lot like that ship of yours."],
-  "1.1-04": ["GILANG","Itu helm nggak pernah dilepas, ya? Jangan-jangan tidur juga dipakai?","Do you ever take that helmet off? Don't tell me you sleep in it."],
+  "1.1-04": ["GILANG","Itu topi sama kacamata nggak pernah dilepas, ya? Jangan-jangan tidur juga dipakai?","Do you ever take off that cap and goggles? Don't tell me you sleep in them."],
   "1.1-05": ["BAYU","Kadang-kadang. Kalau kalian lagi berisik.","Sometimes. When you lot are being loud."],
   "1.1-06": ["BAYU","Eh, ini ekornya salah tulis, ya? \"Sajap Nusantara\"?","Hey, is this a typo on the tail? \"Sajap Nusantara\"?"],
   "1.1-07": ["SEKAR","Bukan salah tulis. Itu \"sayap\". Zaman dulu huruf Y memang ditulis pakai J.","It's not a typo. It says \"sayap\", wings. They used to write Y as a J, way back."],

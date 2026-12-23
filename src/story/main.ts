@@ -38,9 +38,9 @@ export function startStory(signal: AbortSignal, leave: () => void) {
     show('board', () => [
       row('ms-head', button(t('story.back'), leave, 'ms-back'), el('h2', '', t('story.phase')), levels()),
       row('ms-cards', ...MISSIONS.map((m, i) => {
-        const p = progress(m.id), open = !!m.load, before = i === 0 || !!progress(MISSIONS[i - 1].id), b = button('', () => { mission = m; void enter() }, 'ms-card') as HTMLButtonElement
-        b.disabled = !open || !before
-        b.append(el('small', 'ms-no', m.id), el('b', '', t(`m${m.id}` as Key)), open && before ? stars(p?.stars ?? 0) : el('span', 'ms-stars'), el('small', '', !open ? t('story.soon') : !before ? t('story.locked') : p ? (p.best[level()] ? t('story.best', { t: clock(p.best[level()]!) }) : ' ') : t('story.new')))
+        const p = progress(m.id), ready = !!m.load, before = i === 0 || !!progress(MISSIONS[i - 1].id), b = button('', () => { mission = m; void enter() }, 'ms-card') as HTMLButtonElement
+        b.disabled = !ready || !before
+        b.append(el('small', 'ms-no', m.id), el('b', '', t(`m${m.id}` as Key)), ready && before ? stars(p?.stars ?? 0) : el('span', 'ms-stars'), el('small', '', !ready ? t('story.soon') : !before ? t('story.locked') : p ? (p.best[level()] ? t('story.best', { t: clock(p.best[level()]!) }) : ' ') : t('story.new')))
         return b
       })),
       ...(seen('0-prolog') ? [row('ms-acts', button(t('story.prolog'), async () => { if (await scene('0-prolog')) board() }))] : []),
@@ -48,9 +48,10 @@ export function startStory(signal: AbortSignal, leave: () => void) {
   }
   /** pilih misi: cutscene diputar sendiri pertama kali, sesudahnya lewat tombol di lembar misi */
   async function enter() {
-    const first = BEFORE[mission.id], open = `${mission.id}-buka`
+    if (!(await open())) return
+    const first = BEFORE[mission.id], opening = `${mission.id}-buka`
     if (first && !seen(first) && !(await scene(first))) return
-    if (!seen(open) && !(await scene(open))) return
+    if (!seen(opening) && !(await scene(opening))) return
     briefing()
   }
   function briefing() {
@@ -70,8 +71,8 @@ export function startStory(signal: AbortSignal, leave: () => void) {
     stage?.pause(true)
     show('stop', () => [el('h2', '', t('story.pause')), row('ms-col', button(t('story.resume'), () => { stage?.pause(false); show('', null) }, 'go'), button(t('story.restart'), () => fly(true)), button(t('story.quit'), board))])
   }
-  function failed(checkpoint: number) {
-    show('stop bad', () => [el('h2', '', t('story.fail')), row('ms-col', button(checkpoint ? t('story.gate', { n: checkpoint }) : t('story.restart'), () => { stage?.retry(); show('', null) }, 'go'), ...(checkpoint ? [button(t('story.restart'), () => fly(true))] : []), button(t('story.quit'), board))])
+  function failed(checkpoint: number, reason: Key = 'story.fail') {
+    show('stop bad', () => [el('h2', '', t(reason)), row('ms-col', button(checkpoint ? t('story.gate', { n: checkpoint }) : t('story.restart'), () => { stage?.retry(); show('', null) }, 'go'), ...(checkpoint ? [button(t('story.restart'), () => fly(true))] : []), button(t('story.quit'), board))])
   }
   async function won(o: Outcome) {
     const close = `${mission.id}-tutup`, record = saveResult(mission.id, o.stars, o.time)
@@ -82,21 +83,32 @@ export function startStory(signal: AbortSignal, leave: () => void) {
       el('h2', '', t('story.done')), el('p', '', `${mission.id}  ${t(`m${mission.id}` as Key)}, ${t(`level.${level()}`)}`),
       row('ms-goals', ...o.stars.map((s, i) => { const n = el('p', s ? 'on' : ''); n.style.animationDelay = `${i * 0.18}s`; n.append(el('i', '', '★'), el('span', '', t(`m${mission.id}.star${i}` as Key))); return n })),
       el('p', 'ms-time', `${t('story.time', { t: clock(o.time) })}${o.rank ? `, ${t('story.rank', { n: o.rank })}` : ''}${record ? `. ${t('story.record')}!` : ''}`),
-      row('ms-acts', button(t('story.again'), () => fly(true)), button(t('story.next'), () => { if (next?.load) { mission = next; open(); void enter() } else board() }, 'go')),
+      row('ms-acts', button(t('story.again'), () => fly(true)), button(t('story.next'), () => { if (next?.load) { mission = next; void enter() } else board() }, 'go')),
     ])
   }
 
-  /** muat dunia misi yang dipilih */
-  let loaded: Mission | null = null
-  function open() { if (loaded === mission || !mission.load) return; loaded = mission; stage = mission.load({ signal, radio, win: o => void won(o), fail: failed }) }
+  /** muat dunia misi yang dipilih; dunia misi sebelumnya dilepas dulu supaya memori HP tidak dobel */
+  let loaded: Mission | null = null, life = new AbortController()
+  async function open() {
+    if (loaded === mission) return true
+    life.abort(); life = new AbortController(); loaded = mission; stage = null
+    if (!document.getElementById('load')) document.body.appendChild(Object.assign(document.createElement('div'), { id: 'load' }))
+    $('load').textContent = t(`m${mission.id}` as Key); show('cut', () => [])
+    await new Promise(ok => requestAnimationFrame(() => setTimeout(ok, 30))) // beri kesempatan judulnya tampil
+    if (signal.aborted) return false
+    stage = mission.load!({ signal: life.signal, radio, win: o => void won(o), fail: failed })
+    if (stage) document.getElementById('load')?.remove()
+    return !!stage
+  }
 
-  signal.addEventListener('abort', () => { radio.clear(); show('', null); document.body.classList.remove('ms-fly'); layer.replaceChildren(); layer.className = ''; $('ms-world').replaceChildren(); $('ms-hud').className = '' })
+  signal.addEventListener('abort', () => { life.abort(); radio.clear(); show('', null); document.body.classList.remove('ms-fly'); layer.replaceChildren(); layer.className = ''; $('ms-world').replaceChildren(); $('ms-hud').className = '' })
   pauseBtn.addEventListener('click', pause, { signal })
   addEventListener('keydown', e => { if (e.code === 'Escape' && !e.repeat) pause() }, { signal })
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause() }, { signal }) // telepon masuk atau pindah aplikasi
-  open(); if (!stage) return
-  $('load').remove()
-  if (q.has('sim')) { show('', null); $('ms-hud').className = 'on'; return }
   onLang(() => { paint?.(); radio.redraw() }, signal)
-  if (q.has('langsung')) fly(true); else if (q.has('misi')) void enter(); else board() // ?misi=1.1&langsung=1 : langsung terbang, untuk uji
+  void open().then(ok => {
+    if (!ok) return
+    if (q.has('sim')) { show('', null); $('ms-hud').className = 'on' }
+    else if (q.has('langsung')) fly(false); else if (q.has('misi')) void enter(); else board() // ?misi=1.1&langsung=1 : langsung terbang, untuk uji
+  })
 }
