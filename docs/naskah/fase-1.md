@@ -6,7 +6,7 @@ Spoiler. Gambar tiap adegan ada di `../CUTSCENES.md`, aturan bahasa di `../LOKAL
 
 > **TOKOH** `kode` **[pemicu saat terbang]** *(mimik, posisi, atau apa yang sedang ia lakukan)*, lalu ucapan Indonesia, lalu subtitle Inggris.
 
-*Buka* dan *Tutup* = cutscene bersuara. *Terbang* = radio saat bermain, muncul sesuai pemicunya, dan berhenti kalau pemain sedang dalam bahaya. Tanda `//` = ganti ke subtitle berikutnya dalam ucapan yang sama, tanpa jeda bicara. Pemicu yang diawali "Atau" menggantikan baris sebelumnya. Mata Bayu tidak pernah terlihat di balik kacamata terbangnya, jadi perasaannya terbaca dari mulut, tangan, dan condong badannya.
+*Buka* dan *Tutup* = cutscene manga, diucapkan narator. *Terbang* = radio saat bermain, **teks saja** dengan bunyi pendek, muncul sesuai pemicunya, dan berhenti kalau pemain sedang dalam bahaya. Tanda `//` = ganti ke subtitle berikutnya dalam ucapan yang sama, tanpa jeda bicara. Pemicu yang diawali "Atau" menggantikan baris sebelumnya. Mata Bayu tidak pernah terlihat di balik kacamata terbangnya, jadi perasaannya terbaca dari mulut, tangan, dan condong badannya.
 
 **Tokoh pendukung:** **Gilang**, tangan kanan Raka, lucu dan ceroboh, pelaku sabotase. **Togar**, besar, pendiam, ikut-ikutan. **Mayor Wulan**, instruktur, keras tetapi adil.
 

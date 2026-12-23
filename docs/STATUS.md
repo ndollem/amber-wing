@@ -26,7 +26,7 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 | X1 | Gaya karakter pixel, tahap 1 | Codex | `codex/karakter` | **Ditolak** |
 | X2 | Desain Raka dan Bayu, delapan gambar | Codex | `codex/desain` | **Terpilih: Raka 1 (`raka-1.png`) dan Bayu 3 (`bayu-b-1.png`)**. Disalin ke `gambar/desain/`. Berikutnya lembar acuan |
 | M1 | Cutscene manga: rencana, prompt halaman, teks narator | Sesi manga, dibuka pemilik game | `claude/dazzling-ritchie-0w5tpo` | Berjalan. Prolog dan 1.1 sudah ditulis |
-| G1 | Game per misi, di luar cutscene | Sesi terpisah, dibuka pemilik game | | Belum terlihat di repo |
+| G1 | Game per misi, di luar cutscene | Sesi terpisah, dibuka pemilik game | `claude/magical-fermat-294xt9` | Berjalan. Misi 1.2 dinilai cukup OK oleh pemilik game |
 | B1 | Raka di Blender | | | **Dihentikan** |
 | T4 | Pemutar halaman manga: kamera, panel, subtitle, suara | Bagian dari M1 | | Setelah gambar uji disetujui |
 | T9 | Desain tokoh Fase 1 lain dan Pipit | Codex, prompt dari M1 | | Setelah X2 dipilih |
@@ -61,6 +61,7 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 | 2026-12-23 | Cutscene diganti halaman panel manga bergaya pixel. Kamera lewat kode, tanpa mp4. Satu narator, direkam pemilik game. Jalur Blender berhenti |
 | 2026-12-23 | Desain terpilih: Raka 1 dan Bayu 3. Bayu memakai topi penerbang kulit dan kacamata, mulutnya terlihat, matanya tidak. Naskah disesuaikan, dan lima dialog yang berubah disetujui |
 | 2026-12-23 | Naskah Fase 6 dan kedua akhir ceritanya disetujui |
+| 2026-12-23 | Radio saat terbang: teks dua bahasa dengan bunyi pendek, tanpa rekaman suara. Menggantikan keputusan "tiap pilot bersuara dalam bahasanya sendiri" untuk hal yang terdengar |
 
 ## Tantangan ngarai di misi cerita
 | Misi | Tantangan |
@@ -85,10 +86,7 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 - 2.3: batas ketinggian terbang dipakai sebagai batas radar musuh.
 
 ## Pertanyaan terbuka
-- **Suara saat terbang.** Keputusan "bahasa masing-masing" tidak lagi berlaku di cutscene, karena naratornya satu. Untuk radio belum diputuskan: narator, suara tokoh, atau teks saja.
-- **Petunjuk "bu bir soru" di 4.4** bergantung pada ucapan Turki yang terdengar. Usul: tampilkan kalimat Turki aslinya di layar, di atas terjemahan alat yang salah.
-- **Umur ibu Bayu**: naskah 6.1 menulis 28 tahun, bahan sesi manga menulis 26. Yang berlaku 28, karena disebut di manifes.
 - Dua prompt desain karakter beredar (`codex/PROMPT-KARAKTER-MANGA.md`).
-- Pemeriksaan ucapan Hausa, Quechua, Norwegia, Turki, Jepang, dan Spanyol oleh penutur asli sebelum rekaman.
+- Pemeriksaan penutur asli, hanya untuk ucapan asing yang ditampilkan (4.4 dan 6.3).
 - Cara mendapatkan pengisi suara dan lagu keroncong asli.
 - Fps mode ngarai di HP sungguhan.
