@@ -1,38 +1,38 @@
-Amber Wing, 1.1 Sayap Pinjaman, penutup, halaman 2 dari 3.
+Amber Wing, 1.1 Sayap Pinjaman, lembar 5 dari 5.
 
 Buat SATU gambar halaman manga dengan alat pembuat gambar (image generation) bawaanmu. Jangan menggambar lewat kode (Python, SVG, canvas). Kalau alat itu tidak tersedia, berhenti dan katakan.
 
 BRANCH: codex/manga. Kalau belum ada, buat dari claude/dazzling-ritchie-0w5tpo. Kalau sudah ada, gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
 
-CEK DULU: kalau manga/fase-1/1.1-tutup/hal-2.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Jangan membuat ulang.
+CEK DULU: kalau manga/fase-1/1.1/lembar-5.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Jangan membuat ulang.
 
 GAMBAR ACUAN (sudah final, sertakan saat membuat gambar. Jangan membuat ulang, membuat variasi, atau membuat lembar baru):
-- manga/tata-letak/tutup-2.png : susunan panel. Ikuti bentuk, kemiringan, dan letaknya. Warna abunya cuma tempat gambar.
+- manga/tata-letak/1.1-5.png : susunan panel. Ikuti bentuk, kemiringan, dan letaknya. Warna abunya cuma tempat gambar.
 - manga/desain/bayu.png : desain BAYU, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
 - manga/desain/sekar.png : desain SEKAR, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
 - manga/desain/pipit.png : desain PIPIT, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
-- manga/fase-1/1.1-tutup/hal-1.png : halaman sebelumnya, untuk cahaya dan tempat saja, bukan susunan panelnya. Kalau belum ada, berhenti dan katakan.
+- manga/fase-1/1.1/lembar-4.png : lembar sebelumnya, untuk cahaya dan tempat saja, bukan susunan panelnya. Kalau belum ada, berhenti dan katakan.
 Kalau salah satu berkas desain tokoh belum ada, berhenti dan sebutkan yang kurang. Jangan mengarang desainnya.
 
 PROMPT GAMBAR:
 """
 STYLE
-One complete manga page in full colour, drawn as authentic pixel art in exactly the same style as the attached reference images.
-Crisp square pixels on one uniform grid across the whole page, hard edges, no anti-aliasing, no blur, no soft gradients, no smooth vector lines. A 1-pixel dark navy outline (#1c1e39) around figures. 3 to 4 flat tones per material. Dithering only in large areas such as sky, sea and clothes; skin and faces stay clean.
+One dense, complete manga page in full colour, drawn as authentic pixel art in exactly the same style as the attached reference images.
+Crisp, FINE square pixels (about 2 image pixels wide) on one uniform grid across the whole page, so that faces and hands stay detailed even in the smallest panel, hard edges, no anti-aliasing, no blur, no soft gradients, no smooth vector lines. A 1-pixel dark navy outline (#1c1e39) around figures. 3 to 4 flat tones per material. Dithering only in large areas such as sky, sea and clothes; skin and faces stay clean.
 Characters have the warmth of a hand-drawn Japanese animated feature film: soft simple shapes, honest faces, modest dark eyes with one highlight, small nose, loose heavy clothing, natural adult proportions, expressive hands and posture. Not chibi, not glossy anime with giant eyes, not 3D, not photo.
 Colour world: amber-gold and violet skies, violet shadows, teal sea, crimson and orange foliage. Never a blue sky, never green trees.
 
 PAGE
-Landscape 3:2 page, 1536x1024 or larger. Exactly 4 panels: four leaning panels divided by a line sinking gently to the right: a smaller and a larger one on top, two of similar size below, slanted the opposite way. Read left to right, top to bottom.
+Landscape 3:2 page, 1536x1024 or larger. Exactly 9 panels: 3 uneven rows with 3, 3 and 3 panels. The dividing lines lean at different angles, so most panels are trapezoids and no two have the same shape. Read left to right, top to bottom.
 Dynamic modern manga layout, not a comic-strip grid. Follow the panel shapes of the attached layout image: slanted trapezoids, uneven polygons, round panels and edge-to-edge panels, each with a clean dark navy border line and cream gutters (#fff6e6) between them.
 Energetic composition inside the panels: strong foreshortening, varied distance and camera height, diagonals that push the eye toward the next panel. Calm moments stay level and open.
 BREAKOUT: a figure named under BREAKOUT is drawn in front of its own panel border, with a crisp outline, spilling over the gutter exactly as described. It is one continuous body, never cut by the border line, never duplicated. Nothing else leaves its panel.
-Apart from the breakout, every panel must work alone as a full-screen picture: complete background, clear focal point, no important detail in its bottom fifth (subtitles go there), and no important detail hidden behind a breakout.
+Apart from the breakout, every panel must work alone as a full-screen picture: complete background, clear focal point, every face large enough to read at a glance, no important detail in its bottom fifth (subtitles go there), and no important detail hidden behind a breakout.
 No speech bubbles, no captions, no sound-effect lettering, no numbers, no watermark, no signature.
 No lettering of any kind anywhere on the page.
 
 SETTING
-Late afternoon turning to sunset, long violet shadows, deep amber sky over the sea, empty apron.
+Late afternoon to sunset, long violet shadows, deepest amber over the sea. Panel 9 is entirely in calm monochrome amber tones.
 
 CHARACTERS AND OBJECTS (identical to their reference images in every panel)
 - BAYU, 20, Indonesian air cadet, shorter and slighter than the others but clearly a young adult, tan skin. Old oversized patched reddish-brown leather aviator cap with fur-lined ear flaps and hanging straps, black hair sticking out at the front, and large round brass goggles ALWAYS over his eyes, reflecting the scene in amber. Nose and quiet mouth visible, eyes never visible. Patched, slightly too big grey-violet flight suit, amber-trimmed collar, amber band on his left upper arm, small chest pocket.
@@ -40,21 +40,26 @@ CHARACTERS AND OBJECTS (identical to their reference images in every panel)
 - PIPIT (aircraft), a very old, small, stubby two-seat trainer jet with a double bubble canopy, faded cream paint, violet nose tip, rust and mismatched grey riveted patches. Its tyres sag slightly flat. Same in every panel.
 
 PANELS
-Panel 1: Close on Bayu, head slowly turned and tilted, Sekar's small reflection twice, once in each goggle lens. Mouth a flat line. Deadpan.
-Panel 2: Sekar wincing with a guilty grin, shoulders up to her ears, holding out one glass of tea at arm's length.
-Panel 3: Sekar climbing up and dropping down next to Bayu on the wing, talking with her free hand, while Bayu holds his glass of tea and listens.
-Panel 4: Sekar facing us with a warm, tired smile, reaching out her hand, black with oil, strongly foreshortened toward the camera.
+Panel 1 (row 1, 1 of 3): Seen from inside the dark round exhaust pipe looking out: Sekar's bewildered face peers in, glasses reflecting the last orange heat, mouth open mid-question.
+Panel 2 (row 1, 2 of 3): Close on Bayu, head slowly turned and tilted, Sekar's small reflection twice, once in each goggle lens. Mouth a flat line. Deadpan.
+Panel 3 (row 1, 3 of 3): Sekar wincing with a guilty grin, shoulders up to her ears, holding out one glass of tea at arm's length.
+Panel 4 (row 2, 1 of 3): Sekar climbing up and dropping down next to Bayu on the wing, talking with her free hand, while Bayu holds his glass of tea and listens.
+Panel 5 (row 2, 2 of 3): Sekar facing us with a warm, tired smile, reaching out her hand, black with oil, strongly foreshortened toward the camera.
+Panel 6 (row 2, 3 of 3): Bayu's view, looking down: her open oil-black hand on one side, his own clean flight glove hesitating in the air on the other.
+Panel 7 (row 3, 1 of 3): Tight close-up of the handshake, held firmly, a black smudge spreading across the clean glove.
+Panel 8 (row 3, 2 of 3): From behind: the two of them side by side on the wing, tea glasses in hand, facing the glowing sea and islands. Relaxed.
+Panel 9 (row 3, 3 of 3): The same scene from extremely far away and extremely high up: the whole island and apron tiny below, the aircraft a speck with two dots on its wing. Perfectly level, perfectly still, washed in calm amber monochrome, as if seen through amber glass. No device, no frame, no crosshair.
 
 BREAKOUT
-In Panel 2 Sekar's arm holding out the glass of tea reaches below the bottom border over the top edge of Panel 3. In Panel 4 Sekar's open oily hand comes straight at us over the bottom page margin.
+In Panel 3 Sekar's arm holding out the glass of tea reaches below the bottom border over the top edge of Panel 6. In Panel 5 Sekar's open oily hand comes straight at us over the right border, onto the left edge of Panel 6. Nothing touches Panel 9: it is perfectly level, calm and closed.
 """
 
 HEMAT: satu kali pembuatan, tanpa variasi dan tanpa percobaan pendahuluan. Setelah jadi, periksa.
 Ulangi SATU kali saja, dan hanya kalau ada kesalahan besar ini:
-- Jumlah panel bukan 4, atau urutan ceritanya salah.
+- Jumlah panel bukan 9, atau urutan ceritanya salah.
 - Tokoh jelas bukan orang yang sama dengan acuannya, atau ada tubuh yang rusak parah.
 - Mata Bayu terlihat.
 - Ada langit biru atau pohon hijau, atau gayanya bukan pixel art.
 Selain itu (kemiringan panel sedikit meleset, detail baju, tulisan salah eja, noda kecil), jangan diulang. Simpan, lalu sebutkan kekurangannya. Banyak yang bisa dibetulkan tanpa gambar baru.
 
-SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/1.1-tutup/hal-2.png, lalu commit dan push ke codex/manga. Jangan mengubah berkas lain dan jangan membuat pull request. Tunjukkan gambarnya kepadaku.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/1.1/lembar-5.png, lalu commit dan push ke codex/manga. Jangan mengubah berkas lain dan jangan membuat pull request. Tunjukkan gambarnya kepadaku.

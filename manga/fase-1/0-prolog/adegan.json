@@ -1,14 +1,19 @@
 {
  "judul": "Prolog: Laut Banda",
- "naskah": "P-01..P-05",
+ "naskah": [
+  "P-01..P-05"
+ ],
  "kecuali": {},
  "suara": "Ombak, lambung besi, radio keroncong berkeresek dari awal sampai akhir. Kunci: lagunya putus di tengah kata tepat saat layar hitam.",
- "halaman": [
+ "lembar": [
   {
    "tata": "prolog-1",
-   "keluar": "In Panel 1 the crest of the biggest wave crashes over the bottom border onto the top edge of Panel 3.",
-   "suasana": "Night storm around and aboard an old iron passenger ferry. Black-violet sea and rain. Only light: small warm oil lamps. No visible date, no ship name.",
-   "tokoh": [],
+   "keluar": "In Panel 1 the crest of the biggest wave crashes over the bottom border onto the top edge of Panel 4. In Panel 7 the broken lamp flies out past the right border over the left edge of Panel 8.",
+   "suasana": "Night storm aboard and around an old iron passenger ferry, then in the open sea. Black-violet water and rain. Only light: small warm oil lamps. No visible date, no ship name. The panels grow more tilted and violent toward the end.",
+   "tokoh": [
+    "ibu",
+    "anak"
+   ],
    "panel": [
     {
      "gambar": "Very wide exterior. A small old iron ferry with a few warm lit portholes climbs a mountain of black water, tilted, rain slashing across. The sea is enormous, the ship tiny.",
@@ -69,18 +74,7 @@
        ]
       }
      ]
-    }
-   ]
-  },
-  {
-   "tata": "prolog-2",
-   "keluar": "In Panel 3 the broken lamp flies out past the right border over the left edge of Panel 4. In Panel 4 sea foam bursts over the outer page margin.",
-   "suasana": "Night storm around and aboard an old iron passenger ferry. Black-violet sea and rain. Only light: small warm oil lamps. No visible date, no ship name.",
-   "tokoh": [
-    "ibu",
-    "anak"
-   ],
-   "panel": [
+    },
     {
      "gambar": "The mother kneels in a corner of the deck, back braced against a sliding wooden crate, winding her long shawl around herself and her child. People run past behind them. Both faces hidden.",
      "kamera": [
@@ -140,20 +134,9 @@
        "nada": "melambat, terpana"
       }
      ]
-    }
-   ]
-  },
-  {
-   "tata": "prolog-3",
-   "keluar": "In Panel 1 the mother's long shawl drifts out past the right border over the lower left corner of Panel 2.",
-   "suasana": "Open sea at night. Storm above, silence below. Deep navy and violet water, with a soft amber light slowly rising from the deep.",
-   "tokoh": [
-    "ibu",
-    "anak"
-   ],
-   "panel": [
+    },
     {
-     "gambar": "Tall cross-section of the sea. At the very top, small, the mother floats holding her child with one arm and a wooden plank with the other. Below them a huge column of dark empty water going down and down.",
+     "gambar": "Cross-section of the sea, strong sense of depth. At the very top, small, the mother floats holding her child with one arm and a wooden plank with the other. Below them a huge column of dark empty water going down and down.",
      "kamera": [
       "reveal",
       "turun-pelan"
@@ -165,7 +148,18 @@
        "nada": "napas pendek"
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "tata": "prolog-2",
+   "keluar": "In Panel 2 a splash of spray jumps over the right border onto the left edge of Panel 3. In Panel 5 a fold of the mother's shawl floats over the right border onto the left edge of Panel 6. Nothing touches Panels 7, 8 and 9.",
+   "suasana": "Open sea at night. Panels 1 and 2: storm, violet and black. From Panel 3 on, a soft amber light rises from the deep and slowly becomes the only light; the sea grows calmer. Panels 7, 8 and 9 are completely still.",
+   "tokoh": [
+    "ibu",
+    "anak"
+   ],
+   "panel": [
     {
      "gambar": "Underwater, from the child's own eyes: bubbles, the broken underside of the waves far above, the mother's hand still firmly holding a small wrist. Everything quiet and violet.",
      "kamera": [
@@ -209,18 +203,7 @@
        "nada": "pelan, takjub"
       }
      ]
-    }
-   ]
-  },
-  {
-   "tata": "prolog-4",
-   "keluar": "In Panel 2 a fold of the mother's shawl floats over the left edge of Panel 3. Panel 4 is perfectly still and closed, nothing touches it.",
-   "suasana": "Open sea at night. Storm above, silence below. Deep navy and violet water, with a soft amber light slowly rising from the deep.",
-   "tokoh": [
-    "ibu",
-    "anak"
-   ],
-   "panel": [
+    },
     {
      "gambar": "The child from behind, close, chin at the water line, one small hand reaching down toward the glow. Amber light shines up through his fingers and wet hair.",
      "kamera": [
@@ -283,18 +266,7 @@
        "nada": "beri jeda di tiap titik"
       }
      ]
-    }
-   ]
-  },
-  {
-   "tata": "prolog-5",
-   "keluar": "None. This page is completely still, nothing leaves its panel.",
-   "suasana": "Same sea, now completely calm. Amber light from below and from the ring is the only light source.",
-   "tokoh": [
-    "ibu",
-    "anak"
-   ],
-   "panel": [
+    },
     {
      "gambar": "Close on the mother's hand resting on the child's shoulder, fingers now relaxed and steady, amber light on wet skin and lace.",
      "kamera": [
@@ -328,11 +300,11 @@
      ]
     },
     {
-     "gambar": "The ferry's wall already half under water: the old radio, dial still faintly glowing, small bubbles rising past it. No readable letters.",
+     "kode": "Layar hitam. Cincin amber mengecil di tengah, cahaya jarum radio meredup di bawahnya. Saat cincin tertutup, lagu putus, lalu judul AMBER WING.",
      "kamera": [
-      "potong",
-      "zoom-pelan"
+      "hitam"
      ],
+     "hening": 3,
      "vo": [
       {
        "id": "Radio di kapal masih terdengar. Makin jauh... makin jauh... lalu...",
@@ -340,16 +312,6 @@
        "nada": "menggantung, jangan ditutup"
       }
      ]
-    },
-    {
-     "gambar": "Almost entirely black. The amber ring has shrunk to a small circle in the exact centre, just before closing. Inside it, only warm light.",
-     "kamera": [
-      "potong",
-      "zoom-pelan",
-      "hitam"
-     ],
-     "hening": 3,
-     "vo": []
     }
    ]
   }

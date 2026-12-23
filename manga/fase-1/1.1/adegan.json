@@ -1,15 +1,21 @@
 {
- "judul": "1.1 Sayap Pinjaman, pembuka",
- "naskah": "1.1-01..1.1-08",
+ "judul": "1.1 Sayap Pinjaman",
+ "naskah": [
+  "1.1-01..1.1-08",
+  "1.1-19..1.1-21"
+ ],
  "kecuali": {},
- "suara": "Angin laut, tali tiang bendera berbunyi tek tek tek. Senandung pendek di halaman pertama, putus di kata yang sama dengan prolog.",
- "halaman": [
+ "suara": "Angin laut, tali tiang bendera berbunyi tek tek tek. Senandung pendek di halaman pertama, putus di kata yang sama dengan prolog. Penutup: Mesin panas berbunyi tik, tik, tik. Tawa samar dari kantin. Panel terakhir: semua suara hilang.",
+ "lembar": [
   {
-   "tata": "buka-1",
-   "keluar": "In Panel 3 Bayu's elbow and the strap of his duffel bag reach out below the bottom border over the top edge of Panel 4.",
+   "tata": "1.1-1",
+   "keluar": "In Panel 3 Bayu's elbow and the strap of his duffel bag reach out below the bottom border over the top edge of Panel 5. In Panel 6 the tail of Raka's red scarf whips out past the right border over the left edge of Panel 7.",
    "suasana": "Early morning on the apron of an island air academy. Low sun, amber and violet sky, crimson leaves blowing across the tarmac, clean grey jets in a row.",
    "tokoh": [
-    "bayu"
+    "bayu",
+    "raka",
+    "gilang",
+    "togar"
    ],
    "panel": [
     {
@@ -24,7 +30,8 @@
        "en": "Years later, there was a photograph that went everywhere with its owner. // Sea water had long since washed it out.",
        "nada": "tenang, mulai bercerita lagi"
       }
-     ]
+     ],
+     "bagian": "pembuka"
     },
     {
      "gambar": "Close on the lower half of Bayu's face in profile, lips slightly open as if a hummed tune has just broken off. Goggle rim and hanging cap strap at the edge, amber wind.",
@@ -68,20 +75,7 @@
        "nada": "lebih tegas, dunia baru dimulai"
       }
      ]
-    }
-   ]
-  },
-  {
-   "tata": "buka-2",
-   "keluar": "In Panel 2 the tail of Raka's red scarf whips out past the right border over the left edge of Panel 3. In Panel 3 Gilang's cap and pink bubble-gum bubble push over the right border toward Panel 4.",
-   "suasana": "Early morning on the apron of an island air academy. Low sun, amber and violet sky, crimson leaves blowing across the tarmac, clean grey jets in a row.",
-   "tokoh": [
-    "bayu",
-    "raka",
-    "gilang",
-    "togar"
-   ],
-   "panel": [
+    },
     {
      "gambar": "Camera lying on the tarmac. A row of tall polished dark boots of senior cadets stands like pillars across the frame, close and huge. Through the gap between them, far away and tiny, Bayu with his duffel bag.",
      "kamera": [
@@ -141,7 +135,7 @@
    ]
   },
   {
-   "tata": "buka-3",
+   "tata": "1.1-2",
    "keluar": "In Panel 1 Raka is the largest figure: his legs and boots step out below the bottom border, down into the gap between the round Panel 2 and Panel 3, as if he owned the page. In Panel 3 Gilang's pointing arm breaks through the right border over the edge of Panel 4.",
    "suasana": "Early morning on the apron of an island air academy. Low sun, amber and violet sky, crimson leaves blowing across the tarmac, clean grey jets in a row.",
    "tokoh": [
@@ -218,13 +212,15 @@
    ]
   },
   {
-   "tata": "buka-4",
-   "keluar": "In Panel 2 Raka's arm and scarf burst out below the bottom border over the top edge of Panel 3. In Panel 4 Gilang's elbow pushes over the outer page margin.",
-   "suasana": "Early morning on the apron of an island air academy. Low sun, amber and violet sky, crimson leaves blowing across the tarmac, clean grey jets in a row.",
+   "tata": "1.1-3",
+   "keluar": "In Panel 2 Raka's arm and scarf burst out past the right border over the left edge of Panel 3. In Panel 5 Bayu's swinging duffel bag breaks out below the bottom border over the top edge of Panel 8.",
+   "suasana": "Early morning on the apron of an island air academy. Low sun, amber and violet sky, crimson leaves blowing across the tarmac, clean grey jets in a row. Panel 9 is at the far end of the apron, with sea and crimson islands behind the old aircraft.",
    "tokoh": [
     "bayu",
     "raka",
-    "gilang"
+    "gilang",
+    "togar",
+    "pipit"
    ],
    "panel": [
     {
@@ -289,19 +285,7 @@
        ]
       }
      ]
-    }
-   ]
-  },
-  {
-   "tata": "buka-5",
-   "keluar": "In Panel 1 Bayu's swinging duffel bag breaks out past the right border over the left edge of Panel 2. In Panel 3 Gilang's cap pokes over the right border toward Panel 4.",
-   "suasana": "Early morning on the apron of an island air academy. Low sun, amber and violet sky, crimson leaves blowing across the tarmac, clean grey jets in a row.",
-   "tokoh": [
-    "bayu",
-    "gilang",
-    "togar"
-   ],
-   "panel": [
+    },
     {
      "gambar": "Side view, full figure: Bayu swings the duffel bag onto his shoulder and is already walking off, unhurried, leaves blowing the other way.",
      "kamera": [
@@ -361,19 +345,7 @@
        "nada": "pura-pura bingung"
       }
      ]
-    }
-   ]
-  },
-  {
-   "tata": "buka-6",
-   "keluar": "In Panel 1 the Pipit's violet nose tip pushes out past the right border over the left edge of Panel 2. In Panel 3 a cloud of wiped-off dust drifts over the right border toward Panel 4.",
-   "suasana": "Far end of the apron, warm morning light, teal sea and crimson-forested islands behind the aircraft.",
-   "tokoh": [
-    "pipit",
-    "bayu"
-   ],
-   "teks": "SAJAP NUSANTARA",
-   "panel": [
+    },
     {
      "gambar": "Wide view of the whole Pipit, shabby and small, one tyre sagging. Bayu stands before it looking up, bag at his feet. A pair of canvas sneakers sticks out from under the fuselage. The tail is too dusty to read.",
      "kamera": [
@@ -387,7 +359,20 @@
        "nada": "narator, menahan senyum"
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "tata": "1.1-4",
+   "keluar": "In Panel 4 the wheels of Sekar's board and one sneaker shoot out past the right border over the left edge of Panel 5. In Panel 8 the Pipit's violet nose tip pushes over the right border onto the left edge of Panel 9.",
+   "suasana": "Panels 1 to 7: far end of the apron beside the old aircraft, warm morning light, teal sea and crimson-forested islands. Panels 8 to 10: the same place in late afternoon, empty, long violet shadows, deep amber sky.",
+   "tokoh": [
+    "pipit",
+    "bayu",
+    "sekar"
+   ],
+   "teks": "SAJAP NUSANTARA",
+   "panel": [
     {
      "gambar": "Low close-up under the belly: mismatched patches, one held by a crooked rivet, and a dented bucket catching a drop of oil in mid-air.",
      "kamera": [
@@ -433,19 +418,7 @@
        ]
       }
      ]
-    }
-   ]
-  },
-  {
-   "tata": "buka-7",
-   "keluar": "In Panel 1 the wheels of Sekar's board and one sneaker shoot out below the bottom border over the top edge of Panel 2. In Panel 3 Sekar's patting hand reaches out below the bottom border over the top right corner of Panel 4.",
-   "suasana": "Beside the old aircraft at the far end of the apron, warm morning light, sea behind.",
-   "tokoh": [
-    "sekar",
-    "pipit",
-    "bayu"
-   ],
-   "panel": [
+    },
     {
      "gambar": "Dynamic low view: Sekar shoots out from under the aircraft on a wheeled mechanic's board, lying on her back, ponytail flying, glasses smudged. Bayu jumps half a step back.",
      "kamera": [
@@ -508,6 +481,203 @@
        "naskah": [
         "1.1-08"
        ]
+      }
+     ]
+    },
+    {
+     "gambar": "Wide and quiet. The empty apron. Bayu sits alone on the wing of the Pipit, legs dangling, a bucket and sponge beside him. Far away, the warm lit windows of a canteen.",
+     "kamera": [
+      "reveal",
+      "zoom-pelan"
+     ],
+     "hening": 1,
+     "vo": [
+      {
+       "id": "Sore itu lapangan sudah kosong.",
+       "en": "By late afternoon the field was empty.",
+       "nada": "sepi"
+      }
+     ],
+     "bagian": "penutup"
+    },
+    {
+     "gambar": "Memory of the race: the Pipit, shaking and trailing thin smoke, skims low over teal water between two small fishing boats with flags. One old fisherman waves his hat.",
+     "kamera": [
+      "geser",
+      "geser-kanan"
+     ],
+     "vo": [
+      {
+       "id": "Pipit tua itu ternyata sampai di garis finis, // dan hampir tidak ada yang tahu.",
+       "en": "The old Pipit had made it to the finish line, // and hardly anyone knew.",
+       "nada": "lega. Berlaku untuk menang maupun kalah"
+      }
+     ]
+    },
+    {
+     "gambar": "Sekar stopped in mid-step at the tail with two glasses of tea in her hands, tea spilling over, staring at the engine exhaust as if she had seen a ghost.",
+     "kamera": [
+      "geser",
+      "zoom-cepat"
+     ],
+     "vo": [
+      {
+       "id": "Teknisi yang tadi datang membawa dua gelas teh. // Lalu ia melihat mesinnya, dan melongo.",
+       "en": "The mechanic came by with two glasses of tea. // Then she saw the engine, and gaped.",
+       "nada": "ringan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tata": "1.1-5",
+   "keluar": "In Panel 3 Sekar's arm holding out the glass of tea reaches below the bottom border over the top edge of Panel 6. In Panel 5 Sekar's open oily hand comes straight at us over the right border, onto the left edge of Panel 6. Nothing touches Panel 9: it is perfectly level, calm and closed.",
+   "suasana": "Late afternoon to sunset, long violet shadows, deepest amber over the sea. Panel 9 is entirely in calm monochrome amber tones.",
+   "tokoh": [
+    "bayu",
+    "sekar",
+    "pipit"
+   ],
+   "panel": [
+    {
+     "gambar": "Seen from inside the dark round exhaust pipe looking out: Sekar's bewildered face peers in, glasses reflecting the last orange heat, mouth open mid-question.",
+     "kamera": [
+      "potong",
+      "diam"
+     ],
+     "vo": [
+      {
+       "id": "\"Kok bisa sampai finis, sih? Hitunganku, mesin itu mati di tikungan ketiga.\"",
+       "en": "\"How did you even finish? By my math, that engine should've died at the third turn.\"",
+       "nada": "Sekar: benar-benar bingung",
+       "naskah": [
+        "1.1-19"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Close on Bayu, head slowly turned and tilted, Sekar's small reflection twice, once in each goggle lens. Mouth a flat line. Deadpan.",
+     "kamera": [
+      "potong",
+      "diam"
+     ],
+     "hening": 1,
+     "vo": [
+      {
+       "id": "\"Sebentar. Jadi kamu tahu mesinnya bakal mati, dan kamu diam saja?\"",
+       "en": "\"Hang on. So you knew the engine was going to die, and you just kept quiet?\"",
+       "nada": "Bayu: pelan, tiap kata jelas",
+       "naskah": [
+        "1.1-20"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Sekar wincing with a guilty grin, shoulders up to her ears, holding out one glass of tea at arm's length.",
+     "kamera": [
+      "zoom-cepat",
+      "diam"
+     ],
+     "vo": [
+      {
+       "id": "Ia meringis, lalu menyodorkan tehnya. Semacam permintaan maaf.",
+       "en": "She winced, and held out the tea. An apology, of sorts.",
+       "nada": "narator, tersenyum"
+      }
+     ]
+    },
+    {
+     "gambar": "Sekar climbing up and dropping down next to Bayu on the wing, talking with her free hand, while Bayu holds his glass of tea and listens.",
+     "kamera": [
+      "geser",
+      "goyang-halus"
+     ],
+     "vo": [
+      {
+       "id": "\"Kalau kubilang, kamu pasti terbangnya sambil takut. Buktinya sampai, kan?\"",
+       "en": "\"If I'd told you, you'd have flown scared. And look, you made it.\"",
+       "nada": "Sekar: membela diri, jenaka",
+       "naskah": [
+        "1.1-21"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Sekar facing us with a warm, tired smile, reaching out her hand, black with oil, strongly foreshortened toward the camera.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "\"Aku Sekar, omong-omong. Yang begadang tiga malam itu.\"",
+       "en": "\"I'm Sekar, by the way. The one who was up three nights.\"",
+       "nada": "Sekar: lebih lembut",
+       "naskah": [
+        "1.1-21"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Bayu's view, looking down: her open oil-black hand on one side, his own clean flight glove hesitating in the air on the other.",
+     "kamera": [
+      "reveal",
+      "diam"
+     ],
+     "vo": [
+      {
+       "id": "Tangannya penuh oli. Sarung tangan Bayu masih bersih.",
+       "en": "Her hand was covered in oil. Bayu's glove was clean.",
+       "nada": "jeda di akhir"
+      }
+     ]
+    },
+    {
+     "gambar": "Tight close-up of the handshake, held firmly, a black smudge spreading across the clean glove.",
+     "kamera": [
+      "zoom-cepat",
+      "diam"
+     ],
+     "vo": [
+      {
+       "id": "Bayu tetap menjabatnya.",
+       "en": "He shook it anyway.",
+       "nada": "pendek, hangat"
+      }
+     ]
+    },
+    {
+     "gambar": "From behind: the two of them side by side on the wing, tea glasses in hand, facing the glowing sea and islands. Relaxed.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "hening": 1,
+     "vo": [
+      {
+       "id": "Mereka minum teh menghadap laut. // Hari itu, Bayu punya satu teman.",
+       "en": "They drank their tea, facing the sea. // That day, Bayu had one friend.",
+       "nada": "hangat, pelan"
+      }
+     ]
+    },
+    {
+     "gambar": "The same scene from extremely far away and extremely high up: the whole island and apron tiny below, the aircraft a speck with two dots on its wing. Perfectly level, perfectly still, washed in calm amber monochrome, as if seen through amber glass. No device, no frame, no crosshair.",
+     "kamera": [
+      "potong",
+      "diam"
+     ],
+     "hening": 2.5,
+     "vo": [
+      {
+       "id": "Dan dari tempat yang sangat jauh, sangat tinggi... // ada yang sedang memperhatikan mereka.",
+       "en": "And from somewhere very far away, and very high up... // someone was watching them.",
+       "nada": "hampir berbisik, jangan dibuat seram"
       }
      ]
     }

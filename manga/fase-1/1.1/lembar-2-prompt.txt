@@ -1,26 +1,26 @@
-Amber Wing, 1.1 Sayap Pinjaman, pembuka, halaman 3 dari 7.
+Amber Wing, 1.1 Sayap Pinjaman, lembar 2 dari 5.
 
 Buat SATU gambar halaman manga dengan alat pembuat gambar (image generation) bawaanmu. Jangan menggambar lewat kode (Python, SVG, canvas). Kalau alat itu tidak tersedia, berhenti dan katakan.
 
 BRANCH: codex/manga. Kalau belum ada, buat dari claude/dazzling-ritchie-0w5tpo. Kalau sudah ada, gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
 
-CEK DULU: kalau manga/fase-1/1.1-buka/hal-3.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Jangan membuat ulang.
+CEK DULU: kalau manga/fase-1/1.1/lembar-2.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Jangan membuat ulang.
 
 GAMBAR ACUAN (sudah final, sertakan saat membuat gambar. Jangan membuat ulang, membuat variasi, atau membuat lembar baru):
-- manga/tata-letak/buka-3.png : susunan panel. Ikuti bentuk, kemiringan, dan letaknya. Warna abunya cuma tempat gambar.
+- manga/tata-letak/1.1-2.png : susunan panel. Ikuti bentuk, kemiringan, dan letaknya. Warna abunya cuma tempat gambar.
 - manga/desain/raka.png : desain RAKA, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
 - manga/desain/gilang.png : desain GILANG, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
 - manga/desain/togar.png : desain TOGAR, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
 - manga/desain/bayu.png : desain BAYU, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
 - manga/desain/pipit.png : desain PIPIT, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
-- manga/fase-1/1.1-buka/hal-2.png : halaman sebelumnya, untuk cahaya dan tempat saja, bukan susunan panelnya. Kalau belum ada, berhenti dan katakan.
+- manga/fase-1/1.1/lembar-1.png : lembar sebelumnya, untuk cahaya dan tempat saja, bukan susunan panelnya. Kalau belum ada, berhenti dan katakan.
 Kalau salah satu berkas desain tokoh belum ada, berhenti dan sebutkan yang kurang. Jangan mengarang desainnya.
 
 PROMPT GAMBAR:
 """
 STYLE
-One complete manga page in full colour, drawn as authentic pixel art in exactly the same style as the attached reference images.
-Crisp square pixels on one uniform grid across the whole page, hard edges, no anti-aliasing, no blur, no soft gradients, no smooth vector lines. A 1-pixel dark navy outline (#1c1e39) around figures. 3 to 4 flat tones per material. Dithering only in large areas such as sky, sea and clothes; skin and faces stay clean.
+One dense, complete manga page in full colour, drawn as authentic pixel art in exactly the same style as the attached reference images.
+Crisp, FINE square pixels (about 2 image pixels wide) on one uniform grid across the whole page, so that faces and hands stay detailed even in the smallest panel, hard edges, no anti-aliasing, no blur, no soft gradients, no smooth vector lines. A 1-pixel dark navy outline (#1c1e39) around figures. 3 to 4 flat tones per material. Dithering only in large areas such as sky, sea and clothes; skin and faces stay clean.
 Characters have the warmth of a hand-drawn Japanese animated feature film: soft simple shapes, honest faces, modest dark eyes with one highlight, small nose, loose heavy clothing, natural adult proportions, expressive hands and posture. Not chibi, not glossy anime with giant eyes, not 3D, not photo.
 Colour world: amber-gold and violet skies, violet shadows, teal sea, crimson and orange foliage. Never a blue sky, never green trees.
 
@@ -29,7 +29,7 @@ Landscape 3:2 page, 1536x1024 or larger. Exactly 4 panels: a huge wedge-shaped p
 Dynamic modern manga layout, not a comic-strip grid. Follow the panel shapes of the attached layout image: slanted trapezoids, uneven polygons, round panels and edge-to-edge panels, each with a clean dark navy border line and cream gutters (#fff6e6) between them.
 Energetic composition inside the panels: strong foreshortening, varied distance and camera height, diagonals that push the eye toward the next panel. Calm moments stay level and open.
 BREAKOUT: a figure named under BREAKOUT is drawn in front of its own panel border, with a crisp outline, spilling over the gutter exactly as described. It is one continuous body, never cut by the border line, never duplicated. Nothing else leaves its panel.
-Apart from the breakout, every panel must work alone as a full-screen picture: complete background, clear focal point, no important detail in its bottom fifth (subtitles go there), and no important detail hidden behind a breakout.
+Apart from the breakout, every panel must work alone as a full-screen picture: complete background, clear focal point, every face large enough to read at a glance, no important detail in its bottom fifth (subtitles go there), and no important detail hidden behind a breakout.
 No speech bubbles, no captions, no sound-effect lettering, no numbers, no watermark, no signature.
 No lettering of any kind anywhere on the page.
 
@@ -61,4 +61,4 @@ Ulangi SATU kali saja, dan hanya kalau ada kesalahan besar ini:
 - Ada langit biru atau pohon hijau, atau gayanya bukan pixel art.
 Selain itu (kemiringan panel sedikit meleset, detail baju, tulisan salah eja, noda kecil), jangan diulang. Simpan, lalu sebutkan kekurangannya. Banyak yang bisa dibetulkan tanpa gambar baru.
 
-SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/1.1-buka/hal-3.png, lalu commit dan push ke codex/manga. Jangan mengubah berkas lain dan jangan membuat pull request. Tunjukkan gambarnya kepadaku.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/1.1/lembar-2.png, lalu commit dan push ke codex/manga. Jangan mengubah berkas lain dan jangan membuat pull request. Tunjukkan gambarnya kepadaku.
