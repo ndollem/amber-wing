@@ -3,7 +3,7 @@ import * as THREE from 'three'
 import { onScreen } from '../enemies'
 import { damp, lerp, type Flight } from '../flight'
 import { makeFx } from '../fx'
-import { makeUniforms, setMapSize } from '../glsl'
+import { makeUniforms, setMapSize, setTheme, type Theme } from '../glsl'
 import { t } from '../i18n'
 import { makeInput } from '../input'
 import { makeJet, type Skin } from '../jet'
@@ -21,7 +21,7 @@ export const FOV = 58
 export const put = (id: string, text: string) => { const n = $(id); if (n.textContent !== text) n.textContent = text }
 
 export interface RigSetup {
-  shape: Shape; bare?: Bare; skin?: Skin; size?: number
+  shape: Shape; bare?: Bare; skin?: Skin; size?: number; theme?: Theme
   /** jet pemain sekarang; berganti tiap percobaan */
   flight(): Flight
   /** true = pemain boleh roll */
@@ -37,7 +37,7 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
   const camera = new THREE.PerspectiveCamera(FOV, 16 / 9, 3, 20000), stage = makeStage(camera, signal)
   if (!stage) return null
   const { renderer, el } = stage
-  setMapSize(12288); setQuality(2)
+  setTheme(set.theme ?? 'senja'); setMapSize(12288); setQuality(2)
   const world = buildWorld(set.shape, set.bare), uniforms = makeUniforms(world), scene = new THREE.Scene()
   makeSky(scene, uniforms); makeSea(scene, uniforms)
   const updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms, set.skin ?? 'pipit'), fx = makeFx(scene, uniforms)

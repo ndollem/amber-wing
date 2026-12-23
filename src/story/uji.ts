@@ -12,6 +12,8 @@ import { Race } from './m11/race'
 import { HABITS as H12, makePilot as pilot12 } from './m12/pilot'
 import { Range, coast } from './m12/range'
 import { Duel } from './m13/duel'
+import { BEACONS, Night, makeRocks } from './m14/night'
+import { HABITS as H14, makePilot as pilot14 } from './m14/pilot'
 import { HABITS as H13, makePilot as pilot13 } from './m13/pilot'
 
 buildWorld(academy)
@@ -75,4 +77,20 @@ for (const level of LEVELS) for (const [name, habit] of Object.entries(H13)) {
     return { ok: d.phase === 'selesai', time: d.time, hits: d.hits, shots, lock: d.locked, at, flares: d.flares, low, front, inside }
   }), n = (f: (r: typeof runs[0]) => number) => avg(runs.map(f)).toFixed(1), c = (f: (r: typeof runs[0]) => boolean) => `${runs.filter(f).length}/${runs.length}`
   console.log(pad(level, 7), pad(name, 11), 'selesai', c(r => r.ok), ' bertahan', n(r => r.time), ' misil', n(r => r.shots), ' kena', n(r => r.hits), ' tanpa kena', c(r => r.ok && !r.hits), ' mengunci Raka', c(r => r.lock), 'detik ke', avg(runs.filter(r => r.lock).map(r => r.at)).toFixed(0), ' Raka di depan', n(r => r.front), 'detik  terendah', n(r => r.low), ' senior di dalam bukit', n(r => r.inside))
+}
+
+{ const rocks = makeRocks()
+  console.log(`1.4: ${rocks.length} karang, tanah di mercusuar ${BEACONS.map(b => heightAt(b.x, b.z).toFixed(0)).join(' ')}`)
+  // mercusuar palsu tidak boleh berdiri di garis yang benar: pemain yang benar jangan sampai dianggap salah
+  const off = BEACONS.slice(5).map(b => Math.min(...BEACONS.slice(1, 5).map((e, i) => { const a = BEACONS[i], ux = e.x - a.x, uz = e.z - a.z, k = clamp(((b.x - a.x) * ux + (b.z - a.z) * uz) / (ux * ux + uz * uz), 0, 1); return Math.hypot(b.x - a.x - ux * k, b.z - a.z - uz * k) })))
+  console.log(`${off.every(d => d > 550) ? 'OK   ' : 'GAGAL'} jarak mercusuar palsu dari jalur benar: ${off.map(d => d.toFixed(0)).join(' ')} m`)
+  for (const level of LEVELS) for (const [name, habit] of Object.entries(H14)) {
+    const runs = Array.from({ length: name === 'rapi' ? 1 : 12 }, (_, k) => {
+      const g = new Night(rocks, level), pilot = pilot14(g, habit, k + 1); let ash = 0, scrape = 0, calm = 0, thin = 1e9, all = 0; const why: string[] = []
+      g.on.crash = () => { why.push(`${g.why}${g.next}`) }; g.on.scrape = () => { scrape++ }
+      for (let i = 0; i < 60 * 600 && g.phase !== 'selesai' && g.retries < 15; i++) { g.step(1 / 60, pilot(1 / 60)); all += 1 / 60; if (g.ash > 0.4) ash += 1 / 60; if (g.calm > 0.5) calm += 1 / 60; if (g.phase === 'terbang') thin = Math.min(thin, g.fuel); if (g.phase === 'jatuh' && g.t > 1) g.retry() }
+      return { ok: g.phase === 'selesai', all, time: g.time, wrong: g.wrong, retries: g.retries, ash, scrape, calm, thin, why }
+    }), n = (f: (r: typeof runs[0]) => number) => avg(runs.map(f)).toFixed(1), c = (f: (r: typeof runs[0]) => boolean) => `${runs.filter(f).length}/${runs.length}`
+    console.log(pad(level, 7), pad(name, 7), 'pulang', c(r => r.ok), ' terbang', n(r => r.time), ' seluruhnya', n(r => r.all), ' salah arah', n(r => r.wrong), ' mengulang', n(r => r.retries), ' senggol', n(r => r.scrape), ' di abu', n(r => r.ash), ' tenang', n(r => r.calm), ' bbm tertipis', n(r => r.thin), ' ', [...new Set(runs.flatMap(r => r.why))].join(' '))
+  }
 }

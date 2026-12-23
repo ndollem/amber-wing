@@ -30,6 +30,21 @@ setCutscenePlayer(({ id, root, signal }) => {
 
 ## Hasil
 
+### 1.4 (2026-12-23)
+**Penilaian pemilik game untuk 1.3:** "sudah OK".
+
+**Yang dibuat.** Misi 1.4 utuh, tema malam (`setTheme`, `hot` di `glsl.ts`, bagian dari T2), dan `strait.ts` yang dipakai bersama 1.1.
+
+**Diuji.** Pilot uji: 111 penerbangan di tiga tingkat. Angka 1.1 sampai 1.3 persis sama. Sentuhan di viewport HP lolos untuk keempat misi. Mode bebas dan ngarai identik.
+
+**Keputusan kecil.**
+- Naskah hanya menyebut satu bintang (tanpa salah arah). Dua lainnya: pulang, dan tanpa mengulang.
+- Catatan jumlah kedip berbentuk secarik kertas, karena instrumennya memang mati.
+- Karang dan lapisan abu ditambahkan supaya "terbang rendah" punya alasan dan risiko.
+- Kalau pemain sudah sampai di mercusuar 2 sebelum Sekar selesai bicara, barisnya diurutkan, tidak dibuang.
+
+**Belum beres.** Terang layar di HP pada siang hari belum dicoba; mungkin perlu setelan terang. Orang bersyal di kotak tuas sangat kecil, sengaja.
+
 ### 1.3 (2026-12-23)
 **Penilaian pemilik game:** "misi 1.2 sudah cukup ok", dan radio "teks saja". Keduanya dianggap selesai.
 

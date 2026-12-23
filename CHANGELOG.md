@@ -4,6 +4,10 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Mode cerita: misi 1.4
+- Misi 1.4 Malam Tanpa Lampu: instrumen padam satu per satu, pulang mengikuti lima mercusuar menurut jumlah kilatnya, dua mercusuar palsu, karang, abu, dan cahaya amber yang mengikuti dari bawah laut.
+- Tema malam untuk seluruh dunia, dengan lampu hidung. Mode lain tidak berubah satu piksel pun.
+
 ### Mode cerita: misi 1.3
 - Misi 1.3 Tiga Lawan Satu: bertahan dua menit dari misil latihan tiga senior, lalu duel dengan Raka. Peringatannya lampu dan nada, tanpa cincin.
 - Kaca spion, flare, cat kuning yang muncrat ke kaca, dan penanda kunci.

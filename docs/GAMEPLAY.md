@@ -121,6 +121,35 @@ Bertahan 2 menit dari misil latihan dengan Alap. Kendalinya sama dengan mode beb
 
 Alamat uji: `?misi=1.3`. `&sim=40&kena=1` membekukan gambar sesudah kena, `&sim=110&depan=1` saat Raka sedang dikunci.
 
+### 1.4 Malam Tanpa Lampu
+Terbang ke mercusuar pertama dengan instrumen lengkap, lalu semuanya padam dan pemain pulang dengan menghitung kilat. Petanya sama dengan 1.1, dalam gelap; selat jalan pintasnya menjadi jalan pulang. Angka di `src/story/m14/night.ts`, bagian per tingkat di kolom `night` `src/difficulty.ts`.
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Bahan bakar tiap ruas, dikali waktu jelajah | 2,3 | 1,7 | 1,35 |
+| Jarak yang dianggap sampai (m) | 300 | 240 | 190 |
+| Bantuan menjauhi karang (m/detik) | 18 | 9 | tidak ada |
+| Catatan "Cari: 3 kedip" di layar | ya | ya | tidak |
+
+- **Kilat**: menyala 0,24 detik tiap 0,62 detik, lalu gelap 2,3 detik. Yang sudah dilewati meredup.
+- **Mercusuar palsu**: satu berkedip 5 di dekat jalan ke mercusuar 3, satu berkedip 2 di dekat jalan ke mercusuar 4. Letaknya paling sedikit 730 m dari garis yang benar. Mendekat sampai 430 m ke mercusuar yang salah = salah arah.
+- **Kilat di luar pandangan** memantul di tepi kaca, supaya mercusuar di belakang tidak luput.
+- **Abu** mulai 165 m dan menutup pandangan di 225 m, jadi harus terbang rendah. **Karang** (27 buah, tinggi 90-210 m) menghalangi di bawahnya. Lampu hidung menyorot sampai 720 m.
+- **Cahaya di bawah laut** muncul setelah mercusuar 4, berenang 190 m di depan jet, ikut membelok, dan condong ke selat. Terbang di bawah 100 m di atasnya membuat mesin halus dan bahan bakar berhenti berkurang. Tidak dijelaskan di layar.
+- **Landasan** gelap sampai pemain mendekat, lalu menyala. Masuk dari barat di bawah 120 m di atas landasan, sisanya mendarat sendiri.
+- Gagal: menabrak karang atau bahan bakar habis. Mengulang dari mercusuar terakhir.
+
+| Pilot uji (pulang, detik terbang) | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Rapi | 1/1, 99 | 1/1, 102 | 1/1, 103 |
+| Biasa, seperempat kemungkinan tertipu | 12/12, 113 | 12/12, 117 | 12/12, 116 |
+| Goyah | 12/12, 152 | 12/12, 148 | 12/12, 147 |
+| Buta, tidak menghindari karang | 12/12 | 0/12 | 0/12 |
+
+**Tema malam** ada di `glsl.ts`: `setTheme('malam')` sebelum dunia dibuat menggelapkan semua warna palet. Warna yang menyala sendiri ditulis dengan `hot()`, bukan `c()`.
+
+Alamat uji: `?misi=1.4`. `&sim=7&kilat=4` membekukan gambar 7 detik setelah mercusuar 4, `&nyala=1` menunggu sampai mercusuar berikutnya menyala.
+
 ## Mode ngarai
 
 Angka rasa ada di `src/canyon/tune.ts`. Dibuka lewat tombol "Tantangan ngarai" di layar judul, atau `?mode=ngarai`.

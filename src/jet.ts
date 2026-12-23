@@ -1,6 +1,6 @@
 // Jet prosedural + outline 1 pixel, api mesin, jejak sayap, bayangan, reticle.
 import * as THREE from 'three'
-import { COMMON, FRAG, c, type Uniforms } from './glsl'
+import { COMMON, FRAG, c, hot, type Uniforms } from './glsl'
 
 type V = [number, number, number]
 const enum M { Camo, Red, Canopy, Metal, White }
@@ -158,7 +158,7 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | 
         if (op.z > 7.7) col = mix(col, ${c('#a8322c')}, 0.8);
         if (op.z > 8.29) { // mulut nozzle menyala
           float r = length(vec2(abs(op.x) - uNoz, op.y)) / 0.56;
-          col = r < 0.42 ? ${c('#fffbe6')} : r < 0.68 ? ${c('#ffc24a')} : r < 0.88 ? ${c('#f0672a')} : ${c('#7c2238')};
+          col = r < 0.42 ? ${hot('#fffbe6')} : r < 0.68 ? ${hot('#ffc24a')} : r < 0.88 ? ${hot('#f0672a')} : ${hot('#7c2238')};
         }
       } else col = ramp(${c('#6f6d88')}, ${c('#a5a1b5')}, ${c('#e6e0e4')}, ${c('#ffffff')}, t);
       o = vec4(col, 1.0);
@@ -196,8 +196,8 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | 
     void main(){
       float f = abs(dot(normalize(n), normalize(vp))) - z * 0.55 + 0.12;
       if (z > 0.72 && bayer() < (z - 0.72) * 3.6) discard;
-      if (core > 0.5) { o = vec4(z < 0.6 ? ${c('#fffce8')} : ${c('#ffe898')}, 1.0); return; }
-      o = vec4(f > 0.52 ? ${c('#fffce8')} : f > 0.25 ? ${c('#ffe07a')} : f > -0.05 ? ${c('#ffb03a')} : ${c('#ef6a2c')}, 1.0);
+      if (core > 0.5) { o = vec4(z < 0.6 ? ${hot('#fffce8')} : ${hot('#ffe898')}, 1.0); return; }
+      o = vec4(f > 0.52 ? ${hot('#fffce8')} : f > 0.25 ? ${hot('#ffe07a')} : f > -0.05 ? ${hot('#ffb03a')} : ${hot('#ef6a2c')}, 1.0);
     }`,
   })
   // inti putih: mesh sama yang lebih kecil, ditarik sedikit ke kamera supaya tampil di atas selubung
@@ -244,7 +244,7 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | 
       float h = (uSize - 1.0) * 0.5; vec2 p = abs(floor(gl_PointCoord * uSize) - h);
       bool corner = max(p.x, p.y) > h - 0.5 && min(p.x, p.y) > h * 0.45, dot0 = p.x + p.y < 0.5;
       if (!corner && !dot0) discard;
-      o = vec4(${c(color)}, 1.0); }`,
+      o = vec4(${hot(color)}, 1.0); }`,
   })); p.frustumCulled = false; p.renderOrder = 10; return p }
   const reticle = makeReticle('#fff6e6')
   for (const m of group.children) m.frustumCulled = false

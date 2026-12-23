@@ -112,3 +112,16 @@
 .ms-paint { position: absolute; inset: 0 }
 .ms-paint i { position: absolute; background: #f2c230; box-shadow: inset 0 0 0 99px #f2c230; animation: ms-fade 5s linear forwards }
 @keyframes ms-fade { 0%, 25% { opacity: .92; transform: none } to { opacity: 0; transform: translateY(26px) } }
+
+/* 1.4: instrumen yang bisa padam, catatan Sekar, abu, dan pantulan kilat di tepi kaca */
+.mode-cerita.ms-night.ms-fly #ms-hud.on { visibility: hidden }
+.ms-panel { position: absolute; left: 12px; top: 10px; display: grid; grid-template-columns: 58px 104px; grid-template-rows: repeat(3, 18px); gap: 2px 8px; font-size: 13px; color: #8ff5bb }
+.ms-panel[hidden], .ms-note[hidden], .ms-blink[hidden] { display: none }
+.ms-radar { grid-row: 1 / 4; position: relative; width: 56px; height: 56px; box-sizing: border-box; border: 2px solid #5fe39a; background: linear-gradient(90deg, transparent 49%, #5fe39a50 49% 51%, transparent 51%), linear-gradient(transparent 49%, #5fe39a50 49% 51%, transparent 51%), #0d1c22c0 }
+.ms-radar i { position: absolute; left: 23px; top: 23px; width: 6px; height: 6px; background: #ffd766 }
+.ms-dial { padding: 0 5px; background: #0d1c22c0; line-height: 18px; white-space: nowrap }
+.ms-dial.off, .ms-radar.off { color: #0000; border-color: #3a3a4a; background: #14141cc0 }
+.ms-radar.off i { display: none }
+.ms-note { position: absolute; left: 12px; top: 14px; padding: 8px 12px 9px; background: #efe2c4; color: #2b2743; font-size: 16px; font-weight: 700; transform: rotate(-2deg); box-shadow: 3px 3px #0008 }
+.ms-ash { position: absolute; inset: 0; background: radial-gradient(#1b1520 20%, #0b080e 90%); opacity: 0 }
+.ms-blink { position: absolute; left: 0; top: 0; width: 54px; height: 54px; background: radial-gradient(#ffd766 0 18%, #d9953f80 40%, transparent 68%) }

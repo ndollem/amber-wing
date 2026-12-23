@@ -1,6 +1,7 @@
 // Daftar misi. Misi baru: tambah barisnya di sini, tulis teksnya di i18n.ts (kunci m<id>.*), dan isi `load` dengan modul misinya.
 // Daftar ini hanya memuat fase yang sedang dibuat, supaya judul fase berikutnya tidak terbaca lebih dulu.
 import { load as loadM13 } from './m13/main'
+import { load as loadM14 } from './m14/main'
 import type { Key } from '../i18n'
 import type { Level } from '../difficulty'
 import { load as loadM11 } from './m11/main'
@@ -30,7 +31,7 @@ export const MISSIONS: Mission[] = [
   { id: '1.1', load: loadM11 },
   { id: '1.2', load: loadM12 },
   { id: '1.3', load: loadM13 },
-  { id: '1.4' }, { id: '1.5' },
+  { id: '1.4', load: loadM14 }, { id: '1.5' },
 ]
 /** cutscene yang diputar sebelum pembuka misi, sekali saja */
 export const BEFORE: Partial<Record<MissionId, string>> = { '1.1': '0-prolog' }

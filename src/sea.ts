@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { COMMON, FRAG, c, type Uniforms } from './glsl'
+import { COMMON, FRAG, c, hot, isNight, type Uniforms } from './glsl'
 import { HAZE, VIEW, rng } from './world'
 
 export function makeSea(scene: THREE.Scene, uniforms: Uniforms) {
@@ -37,7 +37,13 @@ export function makeSea(scene: THREE.Scene, uniforms: Uniforms) {
       vec3 r = reflect(v, n);
       float s = dot(normalize(r.xz), normalize(SUN.xz)) - abs(r.y - SUN.y) * 0.35;
       col = haze(col, wp, ${HAZE}.0);
-      if (s > 0.972 - 0.03 * smoothstep(600.0, 3000.0, far) && depth > 1.0) col = mix(col, ${c('#fdeec4')}, 1.0 - 0.6 * smoothstep(0.5, 1.0, far / ${VIEW}.0));
+      if (${isNight() ? 'false && ' : ''}s > 0.972 - 0.03 * smoothstep(600.0, 3000.0, far) && depth > 1.0) col = mix(col, ${c('#fdeec4')}, 1.0 - 0.6 * smoothstep(0.5, 1.0, far / ${VIEW}.0));
+${isNight() ? /* glsl */ `
+      if (uGlow.w > 0.01 && depth > 1.0) { // cahaya di bawah laut: lembut, berdenyut, dan pecah oleh riak
+        vec2 e = p - uGlow.xz; float r = length(e) / uGlow.y + (a.g - 0.5) * 0.7 + (b.b - 0.5) * 0.35;
+        float g = uGlow.w * (1.0 - smoothstep(0.0, 1.0, r)) * (0.86 + 0.14 * sin(uTime * 1.3 - r * 5.0)); g = bands(g, 7.0);
+        col = mix(col, ramp(${hot('#5a2f14')}, ${hot('#a85a1c')}, ${hot('#eb9a32')}, ${hot('#ffdc86')}, g * 2.7 - 0.45 + (b.r - 0.5) * 0.9 + (a.r - 0.5) * 0.7), smoothstep(0.03, 0.55, g) * 0.92);
+      }` : ''}
       o = vec4(col, 1.0);
     }`,
   }))

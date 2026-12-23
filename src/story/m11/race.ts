@@ -4,6 +4,7 @@ import { TUNING, type Level } from '../../difficulty'
 import { Flight, PIPIT, clamp, damp, lerp, type Input } from '../../flight'
 import { heightAt } from '../../world'
 import { PipitEngine } from '../pipit'
+import { flyStrait } from '../strait'
 import { GATE, RUNWAY, STEP, STRAIT, wrap, type Line } from './course'
 
 export type Rival = 'raka' | 'togar' | 'gilang'
@@ -34,7 +35,7 @@ export class Race {
   strait = false; missed = 0; scrapes = 0; retries = 0
   rivals: Jet[] = (['raka', 'togar', 'gilang'] as const).map(who => ({ who, s: 0, speed: 0, lane: 0, pos: new THREE.Vector3(), yaw: 0, pitch: 0, bank: 0, burn: 0, done: 0 }))
   on: { gate?: (n: number, bonus: number) => void; miss?: (n: number, cost: number) => void; lift?: () => void; strait?: () => void; scrape?: (at: THREE.Vector3, nx: number, nz: number) => void; finish?: () => void; timeout?: () => void } = {}
-  private saves: Save[] = []; private inside = 0; private scrapeT = 0; private mockT = 0; private mock = 0
+  private saves: Save[] = []; private inside = 0; private bump = { t: 0 }; private mockT = 0; private mock = 0
   constructor(public line: Line, public level: Level) { this.reset() }
 
   private at(s: number) { return clamp(Math.round(s / STEP), 0, this.line.n - 1) }
@@ -68,7 +69,7 @@ export class Race {
 
   step(dt: number, inp: Input) {
     const { f } = this
-    this.t += dt; this.scrapeT -= dt
+    this.t += dt
     if (this.phase === 'antre' && this.t >= ROLL_AT) { this.phase = 'lari' }
     if (this.phase === 'antre') { f.burn = clamp((this.t - ROLL_AT + 1.2) / 1.2, 0, 0.7); f.speed = 0; f.pos.y = RUNWAY.y + 4.5 }
     else if (this.phase === 'lari') {
@@ -93,25 +94,7 @@ export class Race {
     }
     const burner = this.motor.step(dt, inp.burner && !over, T.heat, f)
 
-    // selat: tebing di depan tidak mengangkat jet, dan jet dibantu tetap di tengah
-    const dx = f.pos.x - STRAIT.x, dz = f.pos.z, err = wrap(Math.PI - f.yaw - clamp(dx / 230, -0.45, 0.45))
-    const near = dz > STRAIT.from - 620 && dz < STRAIT.to + 60 && Math.abs(dx) < (dz < STRAIT.from - 40 ? 60 + (STRAIT.from - dz) * 0.55 : 90)
-    f.slot = near && Math.abs(wrap(Math.PI - f.yaw)) < 0.9 && (f.pos.y < STRAIT.rim - 20 || (inp.y > 0.15 && Math.abs(dx) < 45 && f.pos.y < 430)) // dari atas pun boleh menukik masuk
-    if (f.slot) {
-      const deep = dz > STRAIT.from - 160
-      f.yaw += clamp(err * 2.2, -0.75, 0.75) * T.strait * dt
-      if (deep) f.pos.x -= clamp(dx / 22, -1, 1) * 13 * T.strait * dt
-    }
-    const ox = f.pos.x, oy = f.pos.y, oz = f.pos.z
-    f.step(dt, { ...inp, x, y, burner, top: false })
-    // tebing yang jauh lebih tinggi dari jet = senggolan, bukan tanjakan
-    if (heightAt(f.pos.x, f.pos.z) > oy + 5) {
-      const e = 9, gx = heightAt(ox - e, oz) - heightAt(ox + e, oz), gz = heightAt(ox, oz - e) - heightAt(ox, oz + e), l = Math.hypot(gx, gz) || 1, nx = gx / l, nz = gz / l
-      f.pos.set(ox + nx * 34 * dt, oy + 46 * dt, oz + nz * 34 * dt)
-      const side = -Math.sin(f.yaw) * nx - Math.cos(f.yaw) * nz // menjauhkan hidung dari dinding
-      f.yaw += Math.sign(wrap(Math.atan2(-nx, -nz) - f.yaw)) * (side < 0 ? 1.6 : 0.4) * dt
-      if (this.scrapeT <= 0) { this.scrapeT = 0.7; this.scrapes++; f.speed *= 0.72; this.on.scrape?.(f.pos, nx, nz) }
-    }
+    flyStrait(f, dt, { ...inp, x, y, burner, top: false }, T.strait, this.bump, (at, nx, nz) => { this.scrapes++; this.on.scrape?.(at, nx, nz) })
     // tercatat lewat selat kalau benar-benar menyusurinya di bawah bibir tebing
     if (Math.abs(f.pos.x - STRAIT.x) < 80 && f.pos.z > STRAIT.from && f.pos.z < STRAIT.to && f.pos.y < 190) this.inside += dt
     else if (this.inside > 0) { if (this.inside > 3.5 && f.pos.z >= STRAIT.to && !this.strait && this.next === 5) { this.strait = true; this.on.strait?.() } this.inside = 0 }

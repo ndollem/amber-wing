@@ -2,15 +2,23 @@
 import * as THREE from 'three'
 import { LIGHT, SUN, WORLD, setWorldSize, type World } from './world'
 
-/** '#rrggbb' -> vec3 GLSL (sengaja tanpa konversi colorspace: palet = warna layar) */
-export const c = (hex: string) => {
+/** senja = warna asli palet. malam = semua warna palet digelapkan ke biru, kecuali yang ditulis dengan hot() */
+export type Theme = 'senja' | 'malam'
+let night = false
+export const isNight = () => night
+const DIM = [0.17, 0.21, 0.36], LIFT = [0.012, 0.014, 0.035]
+const vec = (hex: string, dim: boolean) => {
   const n = parseInt(hex.slice(1), 16)
-  return `vec3(${[n >> 16, (n >> 8) & 255, n & 255].map(v => (v / 255).toFixed(4)).join(',')})`
+  return `vec3(${[n >> 16, (n >> 8) & 255, n & 255].map((v, i) => (dim ? (v / 255) * DIM[i] + LIFT[i] : v / 255).toFixed(4)).join(',')})`
 }
+/** '#rrggbb' -> vec3 GLSL (sengaja tanpa konversi colorspace: palet = warna layar) */
+export const c = (hex: string) => vec(hex, night)
+/** warna yang menyala sendiri: api, percikan, lampu. Tidak ikut digelapkan */
+export const hot = (hex: string) => vec(hex, false)
 const v3 = (v: THREE.Vector3) => `vec3(${v.x.toFixed(5)},${v.y.toFixed(5)},${v.z.toFixed(5)})`
 
 export function makeUniforms(w: World) {
-  return { uHeight: { value: w.height }, uInfo: { value: w.info }, uSpecies: { value: w.species }, uBrush: { value: w.brush }, uTime: { value: 0 }, uCam: { value: new THREE.Vector3() }, uFlash: { value: new THREE.Vector4() } }
+  return { uHeight: { value: w.height }, uInfo: { value: w.info }, uSpecies: { value: w.species }, uBrush: { value: w.brush }, uTime: { value: 0 }, uCam: { value: new THREE.Vector3() }, uFlash: { value: new THREE.Vector4() }, uLamp: { value: new THREE.Vector4() }, uAim: { value: new THREE.Vector3(0, 0, -1) }, uGlow: { value: new THREE.Vector4() } }
 }
 export type Uniforms = ReturnType<typeof makeUniforms>
 
@@ -21,7 +29,7 @@ uniform sampler2D uHeight, uInfo, uSpecies, uBrush;
 uniform float uTime;
 uniform vec3 uCam;
 uniform vec4 uFlash; // posisi ledakan terakhir + intensitas
-const vec3 L = ${v3(LIGHT)};
+${night ? 'uniform vec4 uLamp, uGlow; uniform vec3 uAim; vec3 dusk(vec3 k){ return k * vec3(' + DIM.join() + ') + vec3(' + LIFT.join() + '); }' : ''}const vec3 L = ${v3(LIGHT)};
 const vec3 SUN = ${v3(SUN)};
 const float WORLD = ${WORLD}.0;
 vec2 mapUV(vec2 p){ return p / WORLD + ${(0.5 / 1024).toFixed(8)}; }
@@ -35,7 +43,7 @@ export let COMMON = common()
 /** ganti ukuran petak dunia; berlaku untuk shader yang dirakit sesudahnya */
 export function setMapSize(size: number, haze?: number, bounce?: number) { setWorldSize(size, haze, bounce); COMMON = common() }
 
-export const FRAG = /* glsl */ `
+const frag = () => /* glsl */ `
 float bayer2(vec2 a){ a = floor(a); return fract(a.x * 0.5 + a.y * a.y * 0.75); }
 float bayer(){ vec2 p = gl_FragCoord.xy; return bayer2(p * 0.5) * 0.25 + bayer2(p) + 0.03; }
 // t 0..3 di antara 4 warna: bidang datar, hanya tepinya yang di-dither
@@ -57,11 +65,17 @@ vec3 skyBase(vec3 d){
   e = bands(sqrt(e), 22.0);
   vec3 r = mix(h0, h1, smoothstep(0.10, 0.42, e));
   r = mix(r, h2, smoothstep(0.36, 0.56, e));
-  return mix(r, h3, smoothstep(0.55, 0.85, e));
+  r = mix(r, h3, smoothstep(0.55, 0.85, e));
+  return r${night ? ' * vec3(0.42, 0.36, 0.34) + vec3(0.008, 0.005, 0.004)' : ''};
 }
-vec3 haze(vec3 col, vec3 wp, float far){
+vec3 haze(vec3 col, vec3 wp, float far){${night ? /* glsl */ `
+  { // lampu hidung: kerucut cahaya hangat di depan jet, bertingkat seperti warna lain
+    vec3 to = wp - uLamp.xyz; float len = length(to), cone = smoothstep(0.90, 0.985, dot(to / max(len, 1.0), uAim));
+    float g = bands(cone * uLamp.w * smoothstep(720.0, 60.0, len), 6.0);
+    col = col * (1.0 + g * vec3(4.4, 3.3, 1.35)) + g * vec3(0.05, 0.035, 0.012); // mengembalikan warna siang
+  }` : ''}
   if (uFlash.w > 0.0) { // ledakan menerangi sekitarnya
-    float g = uFlash.w * exp(-length(wp - uFlash.xyz) / 190.0);
+    float g = uFlash.w * exp(-length(wp - uFlash.xyz) / ${night ? '330.0' : '190.0'});
     col = mix(col, col * 0.55 + ${c('#ffc86a')} * 0.62, bands(min(g, 1.0), 6.0));
   }
   vec3 v = wp - uCam;
@@ -81,3 +95,6 @@ vec3 canopy(float sp, float t){
   return ramp(${c('#6f4a42')}, ${c('#b9782f')}, ${c('#e9a93b')}, ${c('#ffd766')}, t);
 }
 `
+export let FRAG = frag()
+/** ganti tema warna; berlaku untuk shader yang dirakit sesudahnya, jadi panggil sebelum membuat dunia */
+export function setTheme(t: Theme) { night = t === 'malam'; COMMON = common(); FRAG = frag() }

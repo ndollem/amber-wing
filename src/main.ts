@@ -6,7 +6,7 @@ import { LAYOUT, makeCockpit, type Dash } from './cockpit'
 import { VIEW_LOW, makeEnemies } from './enemies'
 import { Flight, damp, lerp } from './flight'
 import { makeFx } from './fx'
-import { makeUniforms, setMapSize } from './glsl'
+import { makeUniforms, setMapSize, setTheme } from './glsl'
 import { onLang, t, translate } from './i18n'
 import { makeInput } from './input'
 import { RES, makeJet } from './jet'
@@ -229,6 +229,7 @@ function open(mode: Mode) {
   document.body.classList.toggle('mode-ngarai', canyon); document.body.classList.toggle('mode-cerita', story)
   $('title').classList.remove('off'); $('msg').textContent = ''; $('panel').hidden = true; $('cockpit').style.display = 'none'
   $('to-canyon').addEventListener('click', () => open('ngarai'), { signal }); $('to-story').addEventListener('click', () => open('cerita'), { signal })
+  setTheme('senja')
   if (canyon) setMapSize(MAP, HAZE_AT, SHADE); else setMapSize(12288)
   setQuality(2)
   // beri browser kesempatan menampilkan teks loading sebelum dunia dihitung

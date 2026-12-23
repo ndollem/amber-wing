@@ -21,7 +21,7 @@ Di kamera atas pointer bekerja seperti trackpad: geser untuk memindahkan, lepas 
 Menghindar: barrel roll hanya berhasil kalau dimulai saat cincin yang mengecil masuk pita hijau (`WINDOW` di `threats.ts`).
 Terlalu cepat atau terlambat tetap kena. Flare selalu berhasil, tetapi hanya 2 dan terisi lambat.
 
-Mode cerita: tombol "Cerita" di layar judul. Baru misi 1.1 sampai 1.3.
+Mode cerita: tombol "Cerita" di layar judul. Baru misi 1.1 sampai 1.4.
 
 Mode ngarai: tombol "Tantangan ngarai" di layar judul atau `?mode=ngarai`. Tambahan kontrol: Miring (tombol, spasi, atau A) dan Rem (tombol, klik kanan, atau S). Aturan, tingkat kesulitan, dan angka di `docs/GAMEPLAY.md`.
 
@@ -29,7 +29,7 @@ Bahasa Indonesia dan Inggris, mengikuti setelan HP; diganti di panel Suara.
 
 `src/`: `world` (peta), `terrain` `sea` `sky` (tampilan), `glsl` (palet, dither, haze), `flight` (model terbang),
 `cockpit` (HUD + panel) `jet` `enemies` `threats` (serangan musuh) `missiles` `fx` `sound` `input`, `main` (perakitan). `stage` (renderer + panel suara, dipakai semua mode), `difficulty` (tabel tingkat kesulitan seluruh game), `i18n` (semua teks layar),
-`story/` (mode cerita: `main` alur layar, `missions` daftar misi, `radio`, `cutscene` titik masuk adegan, `save`, `props` bangunan, `naskah.gen` dialog buatan `tools/naskah.mjs`, `rig` dan `pipit` perlengkapan bersama tiap misi, `mirror` kaca spion, `m11/` sampai `m13/` misinya). `node tools/uji-misi.mjs` menerbangkan pilot uji, `tools/misi.cjs <dir>` menguji sentuhan dari judul sampai hasil.
+`story/` (mode cerita: `main` alur layar, `missions` daftar misi, `radio`, `cutscene` titik masuk adegan, `save`, `props` bangunan, `naskah.gen` dialog buatan `tools/naskah.mjs`, `rig` dan `pipit` perlengkapan bersama tiap misi, `mirror` kaca spion, `strait` terbang di selat, `m11/` sampai `m14/` misinya). `node tools/uji-misi.mjs` menerbangkan pilot uji, `tools/misi.cjs <dir>` menguji sentuhan dari judul sampai hasil.
 `canyon/` (mode ngarai: `tune` angka rasa, `route` jalur dan ukiran medan, `flight`, `run` aturan satu tantangan, `ground` `slots` `hazards` `chaser` halangan dan bahaya, `gates` `rubble` `hunter` gambarnya, `pilot` dan `uji` pengujian, `main` menu dan perakitan). `people/` (tokoh: `cast` semua angka, `poses`, `body` rangka, `actor` siap pakai; `sheet` dan `scenes` hanya uji). `tools/tokoh.cjs <dir>` membuat lembar tokoh dan gambar adegan, `tools/konsep/buat.cjs <dir>` membuat gambar konsep 2D, `tools/ngarai.cjs <dir>` menguji sentuhan di mode ngarai, `tools/uji-ngarai.cjs` menerbangkan pilot uji di semua tantangan, `tools/sheet.sh <dir>` membuat screenshot pembanding,
 `tools/audio.mjs <file.wav>` merender suara untuk diukur.
 

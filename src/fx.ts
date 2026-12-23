@@ -1,7 +1,7 @@
 // Efek: gumpalan (asap, api, busa, percikan) dan cincin kejut.
 // CPU hanya menulis data saat lahir; seluruh gerak dan warna dihitung di shader dari umur.
 import * as THREE from 'three'
-import { COMMON, FRAG, c, type Uniforms } from './glsl'
+import { COMMON, FRAG, c, hot, type Uniforms } from './glsl'
 import { boom } from './sound'
 import { HAZE } from './world'
 
@@ -43,7 +43,7 @@ export function makeFx(scene: THREE.Scene, uniforms: Uniforms) {
     void main(){
       if (k == 4.0 || k == 6.0 || k == 7.0) { // percikan kotak
         if (max(abs(q.x), abs(q.y)) > 0.8) discard;
-        o = vec4(k == 7.0 ? ${c('#c98853')} : k == 6.0 ? ${c('#e6f4ee')} : a < 0.35 ? ${c('#ffd766')} : a < 0.7 ? ${c('#f58a32')} : ${c('#a3363a')}, 1.0); return;
+        o = vec4(k == 7.0 ? ${hot('#c98853')} : k == 6.0 ? ${hot('#e6f4ee')} : a < 0.35 ? ${hot('#ffd766')} : a < 0.7 ? ${hot('#f58a32')} : ${hot('#a3363a')}, 1.0); return;
       }
       vec2 lump = textureLod(uBrush, q * 0.04 + seed * 7.31, 0.0).bg - 0.5;
       float r = length(q) + lump.x * (k == 5.0 ? 0.9 : 0.5);
@@ -56,12 +56,12 @@ export function makeFx(scene: THREE.Scene, uniforms: Uniforms) {
       if (k == 0.0) col = ramp(${c('#a99bbd')}, ${c('#d9cbd6')}, ${c('#f3e9e6')}, ${c('#fffaf4')}, t + 0.3);
       else if (k == 1.0) { // inti panas mendingin dari tepi ke tengah
         float heat = 3.6 - a * 4.6 - r * 1.3 + (seed - 0.5) * 0.7 + lump.y * 1.5;
-        col = heat > 2.3 ? ${c('#fff6d0')} : heat > 1.6 ? ${c('#ffd45c')} : heat > 0.8 ? ${c('#fb9a34')} : heat > -0.1 ? ${c('#e8512f')} : heat > -0.9 ? ${c('#94293c')} : ${c('#4a2747')};
+        col = heat > 2.3 ? ${hot('#fff6d0')} : heat > 1.6 ? ${hot('#ffd45c')} : heat > 0.8 ? ${hot('#fb9a34')} : heat > -0.1 ? ${hot('#e8512f')} : heat > -0.9 ? ${hot('#94293c')} : ${hot('#4a2747')};
       }
       else if (k == 2.0) col = ramp(${c('#453c63')}, ${c('#655a83')}, ${c('#8a769c')}, ${c('#c193ab')}, t - 0.1);
       else if (k == 3.0) col = ramp(${c('#8fc3c6')}, ${c('#c9e6e0')}, ${c('#f1f8f2')}, ${c('#ffffff')}, t + 0.3);
       else if (k == 8.0) col = ramp(${c('#7d5a68')}, ${c('#a97f78')}, ${c('#cfa585')}, ${c('#ecca9c')}, t);
-      else col = r < 0.62 ? ${c('#fffdf0')} : ${c('#ffeaa0')};
+      else col = r < 0.62 ? ${hot('#fffdf0')} : ${hot('#ffeaa0')};
       if (k == 0.0 || k == 2.0 || k == 3.0 || k == 8.0) col = haze(col, wp, ${HAZE}.0);
       o = vec4(col, 1.0);
     }`,

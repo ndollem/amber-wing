@@ -32,6 +32,8 @@ export function makeRadio(box: HTMLElement) {
   return {
     /** true = pemain sedang dalam bahaya: baris berikutnya menunggu */
     hold: false,
+    /** true = tidak ada baris yang dibuang karena menunggu terlalu lama */
+    patient: false,
     get busy() { return !!now || queue.length > 0 },
     /** soon: penting sekarang juga, buang yang sedang antre */
     say(codes: Code[], soon = false) { if (soon) { queue = []; if (now) { now.left = Math.min(now.left, 0.25); now.cut = true } wait = 0 } queue.push(...codes.map(code => ({ code, age: 0 }))) },
@@ -48,7 +50,7 @@ export function makeRadio(box: HTMLElement) {
         return
       }
       if ((wait -= dt) > 0 || this.hold) return
-      queue = queue.filter((q, i) => q.age < STALE || i === queue.length - 1) // komentar yang sudah basi tidak usah diucapkan
+      queue = queue.filter((q, i) => this.patient || q.age < STALE || i === queue.length - 1) // komentar yang sudah basi tidak usah diucapkan
       const q = queue.shift(); if (q) { beep(1500, 0.03, 0.02, 900); open(q.code, 0) }
     },
   }

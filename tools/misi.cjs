@@ -1,4 +1,4 @@
-// Uji sentuh mode cerita di viewport HP, dari layar judul sampai layar hasil: node tools/misi.cjs <outDir> [awal gagal tamat dua duaTamat tiga tigaTamat]
+// Uji sentuh mode cerita di viewport HP, dari layar judul sampai layar hasil: node tools/misi.cjs <outDir> [awal gagal tamat dua duaTamat tiga tigaTamat empat empatTamat]
 // Bagian-bagiannya berjalan bersamaan di halaman terpisah: alur awal, gagal lalu ulang, dan tamat.
 const { chromium, devices } = require('playwright')
 ;(async () => {
@@ -79,7 +79,18 @@ const { chromium, devices } = require('playwright')
   await p.goto(`${srv.url}?misi=1.3&langsung=1&pilot=rapi&cepat=8`); await loaded(); await p.waitForSelector('.cs-box', { timeout: 100000 }); check('penutup 1.3', /sebelum alarmnya/.test(await p.textContent('.cs-box'))); await p.tap('.cs-skip')
   await p.waitForSelector('#ms-screen.done'); await p.waitForTimeout(900); await shot('23-hasil-1.3'); check('tiga bintang 1.3', await p.locator('.ms-goals .on').count() === 3); await p.close()
   }
-  const semua = { awal, gagal, tamat, dua, duaTamat, tiga, tigaTamat }, pilih = process.argv.slice(3)
+  // 1.4: instrumen hidup lalu padam, salah arah, dan pulang
+  const empat = async () => {
+  const { p, shot, check, loaded, until } = await page()
+  await p.goto(`${srv.url}?misi=1.4&langsung=1&pilot=biasa&cepat=2`); await loaded(); await until('1.4 lepas landas, instrumen hidup', s => s.phase === 'terbang' && s.dark < 0, 60000); check('radar dan angka tampil', /TINGGI/.test(await p.textContent('.ms-panel'))); await shot('24-instrumen')
+  await until('instrumen padam sesudah mercusuar 1', s => s.dead === 4, 90000); check('semua instrumen gelap', await p.locator('.ms-dial.off').count() === 3 && await p.locator('.ms-radar.off').count() === 1); await shot('25-padam'); await p.close()
+  }
+  const empatTamat = async () => {
+  const { p, shot, check, loaded } = await page()
+  await p.goto(`${srv.url}?misi=1.4&langsung=1&pilot=rapi&cepat=8`); await loaded(); await p.waitForSelector('.cs-box', { timeout: 100000 }); check('penutup 1.4', /rekaman terbangmu/.test(await p.textContent('.cs-box'))); await p.tap('.cs-skip')
+  await p.waitForSelector('#ms-screen.done'); await p.waitForTimeout(900); await shot('26-hasil-1.4'); check('tiga bintang 1.4', await p.locator('.ms-goals .on').count() === 3); await p.close()
+  }
+  const semua = { awal, gagal, tamat, dua, duaTamat, tiga, tigaTamat, empat, empatTamat }, pilih = process.argv.slice(3)
   await Promise.all((pilih.length ? pilih.map(n => semua[n]) : Object.values(semua)).map(f => f().catch(e => { console.log('GAGAL', f.name, e.message); bad.push(f.name) })))
   console.log('galat:', bad); await b.close(); srv.close(); process.exit(bad.length ? 1 : 0)
 })()
