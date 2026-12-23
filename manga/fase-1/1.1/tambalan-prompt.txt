@@ -1,0 +1,33 @@
+Amber Wing, 1.1 Sayap Pinjaman: SATU gambar tambalan berisi empat panel pengganti. Panel lain sudah benar, jangan dibuat ulang.
+
+BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+CEK DULU: kalau manga/fase-1/1.1/tambalan.png sudah ada, berhenti.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+
+GAMBAR ACUAN (sertakan semuanya):
+- manga/desain/tambalan-1.1-letak.png : letak empat kotaknya. Warna abunya cuma tempat gambar.
+- manga/fase-1/1.1/lembar-5.png : gaya, cahaya, latar, dan komposisi panel 5, 6, dan 7 yang diganti. Tangannya di sana SALAH, jangan ditiru.
+- manga/fase-1/1.1/lembar-1.png : foto lama di panel 1. Fotonya sama persis, sarung tangannya diganti tangan kosong.
+- manga/fase-1/1.1/lembar-4.png : sarung tangan Bayu (panel 2 dan 3).
+- manga/desain/sekar.png dan manga/desain/bayu.png : tokohnya.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the same style, palette and outline as the attached manga pages. Crisp square pixels about 3 image pixels wide, dark navy outline, flat tones, dithering only on large areas, clean skin. Warm sunset light. Amber and violet sky, never blue.
+PAGE: landscape 1536x1024, exactly four equal plain rectangles in a 2 by 2 grid as in the layout image, dark navy border, cream gutters. Nothing crosses a border. No lettering.
+
+ANATOMY IS THE POINT OF THIS IMAGE. Every hand has exactly four fingers and one thumb. Everyone uses the RIGHT hand.
+
+Panel 1 (top left): extreme close-up of two BARE tan young hands, no gloves, plain violet sleeve cuffs, holding the same small old water-stained photograph by its lower corners, thumbs in front. Blurred tarmac and two crimson leaves behind.
+
+Panel 2 (top right): Sekar from the chest up, sitting, warm tired smile, reaching her RIGHT arm toward us for a handshake. The arm comes from the left side of the picture. The hand is held sideways like a real handshake: thumb on TOP, the four fingers together and slightly curved, pointing at the viewer, little finger at the bottom, palm turned toward the right side of the picture. Relaxed, friendly, not spread, not a stop sign. Black oil stains on fingers and knuckles. The whole hand stays inside the panel, at a natural size only a little bigger than her face. Cream aircraft canopy and sunset behind.
+
+Panel 3 (bottom left): seen from above, over the riveted aircraft wing. From the left edge: Sekar's bare RIGHT forearm and open hand, PALM UP, fingers pointing right, her thumb on the side nearest the BOTTOM of the picture, oil stains on palm and fingers. From the lower right corner: Bayu's RIGHT hand in a clean light beige-grey work glove, back of the hand toward us, fingers pointing left, thumb on the lower side, hesitating in the air, a small gap between the two hands. His sleeve is plain violet with no yellow band. Keep the top centre of the panel empty: only wing metal and shadow.
+
+Panel 4 (bottom right): side view close-up of a firm, natural RIGHT-hand handshake over the riveted wing. Sekar's bare oily hand comes from the left, we see the BACK of her hand. Bayu's gloved hand comes from the right. Both thumbs are on top, crossing at the webbing. Of his glove we see the thumb on top and exactly FOUR fingertips curling around the lower edge of her hand. A black smudge on the beige-grey glove. His sleeve is plain violet with no yellow band. One crimson leaf.
+"""
+
+HEMAT: satu kali pembuatan. Ulangi satu kali saja kalau ada tangan yang jarinya bukan empat ditambah satu jempol, atau jempolnya di sisi yang salah. Kekurangan lain cukup disebutkan.
+
+SIMPAN ke manga/fase-1/1.1/tambalan.png, commit dan push ke codex/manga. Jangan mengubah lembar yang sudah ada. Tunjukkan gambarnya, lalu berhenti.
