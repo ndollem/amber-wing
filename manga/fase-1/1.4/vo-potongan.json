@@ -1,0 +1,90 @@
+{
+ "suara": "Enzo",
+ "gaya": {
+  "pembuka": "One Indonesian storyteller telling a manga aloud, with a low-pitched voice and a crisp, eager delivery, natural and close to the listener, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Keep the same voice identity and the same distance to the microphone throughout. Low, sparse, slightly uneasy. Mayor Wulan is strict and careful, with hidden concern.",
+  "penutup": "One Indonesian storyteller telling a manga aloud, with a low-pitched voice and a crisp, eager delivery, natural and close to the listener, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Keep the same voice identity and the same distance to the microphone throughout. Sleepy morning warmth that slowly turns serious. Sekar starts tired and curious, ends almost whispering."
+ },
+ "potongan": [
+  {
+   "berkas": "pembuka-01_L1P1-L1P3",
+   "cutscene": "pembuka",
+   "panel": [
+    "L1P1",
+    "L1P2",
+    "L1P3"
+   ],
+   "teks": "Malam itu tidak ada bulan. Yang terlihat cuma lampu landasan, dan ujung senter Mayor Wulan. <short pause> Ia menarik sabuk Bayu keras-keras, sampai yakin. <short pause> \"Malam ini kamu terbang sendirian. Tidak ada bulan, tidak ada teman.\"",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 16
+  },
+  {
+   "berkas": "pembuka-02_L1P4-L1P6",
+   "cutscene": "pembuka",
+   "panel": [
+    "L1P4",
+    "L1P5",
+    "L1P6"
+   ],
+   "teks": "\"Bintang juga tidak ada. Sudah dua tahun langit kita tertutup abu gunung.\" <short pause> \"Kalau ragu, percaya pada instrumenmu, jangan pada matamu.\" <short pause> \"Siap, Mayor.\"",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 11
+  },
+  {
+   "berkas": "pembuka-03_L1P7-L1P8",
+   "cutscene": "pembuka",
+   "panel": [
+    "L1P7",
+    "L1P8"
+   ],
+   "teks": "Lampu landasan melesat lewat, lalu habis. <short pause> Hitam di atas, hitam di bawah. Garis cakrawala pun tidak ada.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 9
+  },
+  {
+   "berkas": "penutup-01_L1P9-L2P2",
+   "cutscene": "penutup",
+   "panel": [
+    "L1P9",
+    "L2P1",
+    "L2P2"
+   ],
+   "teks": "Paginya, Bayu tertidur di atas tumpukan ban di bengkel. Kacamatanya miring. <short pause> Sekar belum tidur sama sekali. <short pause> Di layar kecilnya, rekaman terbang semalam cuma garis datar.",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 13
+  },
+  {
+   "berkas": "penutup-02_L2P3-L2P4",
+   "cutscene": "penutup",
+   "panel": [
+    "L2P3",
+    "L2P4"
+   ],
+   "teks": "Ia menendang pelan sepatu Bayu supaya bangun. <short pause> \"Tadi aku mau lihat rekaman terbangmu, penasaran sama cahaya itu. Tapi kosong. Semalam penuh, nggak ada isinya.\"",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 12
+  },
+  {
+   "berkas": "penutup-03_L2P5-L2P7",
+   "cutscene": "penutup",
+   "panel": [
+    "L2P5",
+    "L2P6",
+    "L2P7"
+   ],
+   "teks": "\"Mungkin ikut rusak waktu listriknya mati?\" <short pause> Sekar melepas kacamatanya dan mengusap mata. Ia melihat ke pintu dulu, baru bicara. <short pause> <sigh> \"Aku juga maunya percaya begitu. Tapi ini dihapus, Yu.\"",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 14
+  },
+  {
+   "berkas": "penutup-04_L2P8-L2P9",
+   "cutscene": "penutup",
+   "panel": [
+    "L2P8",
+    "L2P9"
+   ],
+   "teks": "\"Ada orang yang sengaja menghapusnya.\" <long pause> Di luar, sebuah mobil dinas berhenti, lalu pergi lagi. Siapa yang punya kunci ke ruang rekaman?",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 12
+  }
+ ]
+}

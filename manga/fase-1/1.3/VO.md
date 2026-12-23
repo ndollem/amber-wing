@@ -9,7 +9,7 @@ Simpan sebagai `vo/pembuka.mp3`. Kira-kira 45 detik, 10 panel.
 **Gaya**
 
 ```text
-One Indonesian storyteller telling a manga aloud, natural and intimate, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Unhurried pace. Slow and tense, like a duel at high noon. Raka is relaxed, almost friendly, which makes it worse. Bayu tries to sound normal.
+One Indonesian storyteller telling a manga aloud, with a low-pitched voice and a crisp, eager delivery, natural and close to the listener, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Keep the same voice identity and the same distance to the microphone throughout. Slow and tense, like a duel at high noon. Raka is relaxed, almost friendly, which makes it worse. Bayu tries to sound normal.
 ```
 
 **Teks**
@@ -35,7 +35,7 @@ Simpan sebagai `vo/penutup.mp3`. Kira-kira 73 detik, 14 panel.
 **Gaya**
 
 ```text
-One Indonesian storyteller telling a manga aloud, natural and intimate, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Unhurried pace. Cold, clinical, quiet. The doctor pretends to make small talk but asks too quickly. Bayu is polite with a small laugh. The Marshal is calm, low and icy.
+One Indonesian storyteller telling a manga aloud, with a low-pitched voice and a crisp, eager delivery, natural and close to the listener, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Keep the same voice identity and the same distance to the microphone throughout. Cold, clinical, quiet. The doctor pretends to make small talk but asks too quickly. Bayu is polite with a small laugh. The Marshal is calm, low and icy.
 ```
 
 **Teks**

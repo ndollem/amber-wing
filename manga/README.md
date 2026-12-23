@@ -3,14 +3,22 @@
 Spoiler penuh. Cutscene digambar sebagai lembar manga berwarna bergaya pixel, sekitar 9 panel per gambar. Kamera berpindah dari panel ke panel lewat kode, tanpa mp4. Satu narator bercerita dan mengucapkan dialog semua tokoh.
 
 ## Cara kerja per misi
-Tiap misi punya satu folder berisi dua berkas yang kamu pakai:
+Tiap misi punya satu folder berisi tiga berkas yang kamu pakai:
 - **`KIRIM-KE-CX.txt`**: satu perintah untuk semua gambar misi itu.
 - **`VO.md`**: teks narator per cutscene untuk TTS. Ada dua kotak yang tinggal disalin: **Gaya** dan **Teks**.
+
+- **`KIRIM-KE-ANTIGRAVITY.txt`**: satu perintah untuk membuat suara narator misi itu, dipecah jadi potongan pendek.
 
 Kirim ini ke CX, ganti `fase-1/1.2` dengan misi yang dikerjakan:
 
 ```text
 Ambil perubahan terbaru dari branch claude/dazzling-ritchie-0w5tpo. Baca manga/fase-1/1.2/KIRIM-KE-CX.txt di branch itu, lalu kerjakan semuanya.
+```
+
+Kirim ini ke Antigravity, dengan cara ganti yang sama:
+
+```text
+Ambil perubahan terbaru dari branch claude/dazzling-ritchie-0w5tpo. Baca manga/fase-1/0-prolog/KIRIM-KE-ANTIGRAVITY.txt di branch itu, lalu ikuti langkahnya.
 ```
 
 ### Urutan sekarang
@@ -22,19 +30,22 @@ Ambil perubahan terbaru dari branch claude/dazzling-ritchie-0w5tpo. Baca manga/f
 
 | Misi | Gambar | Panel | CX | VO |
 |---|---|---|---|---|
-| Prolog | 2 | 18 | [kirim](fase-1/0-prolog/KIRIM-KE-CX.txt) | [teks](fase-1/0-prolog/VO.md) |
-| 1.1 Sayap Pinjaman | 5 (satu jadi) | 40 | [kirim](fase-1/1.1/KIRIM-KE-CX.txt) | [teks](fase-1/1.1/VO.md) |
-| 1.2 Nilai Amber | 3 | 29 | [kirim](fase-1/1.2/KIRIM-KE-CX.txt) | [teks](fase-1/1.2/VO.md) |
-| 1.3 Tiga Lawan Satu | 3 | 24 | [kirim](fase-1/1.3/KIRIM-KE-CX.txt) | [teks](fase-1/1.3/VO.md) |
-| 1.4 Malam Tanpa Lampu | 2 | 18 | [kirim](fase-1/1.4/KIRIM-KE-CX.txt) | [teks](fase-1/1.4/VO.md) |
-| 1.5 Ujian Akhir | 6 | 56 | [kirim](fase-1/1.5/KIRIM-KE-CX.txt) | [teks](fase-1/1.5/VO.md) |
+| Prolog | 2 | 18 | [kirim](fase-1/0-prolog/KIRIM-KE-CX.txt) | [suara](fase-1/0-prolog/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/0-prolog/VO.md) |
+| 1.1 Sayap Pinjaman | 5 (satu jadi) | 40 | [kirim](fase-1/1.1/KIRIM-KE-CX.txt) | [suara](fase-1/1.1/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/1.1/VO.md) |
+| 1.2 Nilai Amber | 3 | 29 | [kirim](fase-1/1.2/KIRIM-KE-CX.txt) | [suara](fase-1/1.2/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/1.2/VO.md) |
+| 1.3 Tiga Lawan Satu | 3 | 24 | [kirim](fase-1/1.3/KIRIM-KE-CX.txt) | [suara](fase-1/1.3/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/1.3/VO.md) |
+| 1.4 Malam Tanpa Lampu | 2 | 18 | [kirim](fase-1/1.4/KIRIM-KE-CX.txt) | [suara](fase-1/1.4/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/1.4/VO.md) |
+| 1.5 Ujian Akhir | 6 | 56 | [kirim](fase-1/1.5/KIRIM-KE-CX.txt) | [suara](fase-1/1.5/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/1.5/VO.md) |
 
 **Fase 1 lengkap: 21 gambar, 185 panel, sekitar 16 menit.** Fase 2 sampai 6 menyusul dengan bentuk yang sama.
 
 ### Tentang teks TTS
 - Tag di dalam teks memakai format Gemini 3.8 TTS: `<short pause>`, `<long pause>`, `<breath>`, `<sigh>`, `<laugh>`. Tag tetap bahasa Inggris walau teksnya Indonesia. Gaya bicara ditaruh di kolom gaya, karena isi kolom teks dibacakan apa adanya.
-- **Satu cutscene satu rekaman**, disimpan di `vo/` dengan nama yang tertulis di `VO.md`. Pakai suara yang sama untuk semua misi.
-- **Cara memasangkannya ke gambar:** setiap pergantian panel ditandai jeda di dalam teks. Setelah rekaman masuk, titik gantinya dicari dari jeda itu, dicocokkan dengan urutan panel, lalu dicatat sebagai daftar waktu. Rekamannya tidak perlu dipotong.
+- **Suara:** Enzo, nada rendah, tegas dan bersemangat. Kalau Enzo tidak ditemukan, Antigravity berhenti dan melapor.
+- **Potongan pendek.** Tiap cutscene dipecah menjadi potongan 3 sampai 20 detik, hanya di pergantian panel. Nama berkasnya memuat urutan dan panelnya: `pembuka-02_L1P3-L1P5` = lembar 1 panel 3 sampai 5. Daftarnya di `vo-potongan.json`.
+- **Penyambungan** lewat `tools/vo.py`: hening di ujung dirapikan, jeda antar potongan diatur, lalu keluar mp3 per potongan, mp3 per cutscene, dan `waktu.json` untuk memasangkan suara ke panel. WAV aslinya tidak masuk repo.
+- **Uji dulu:** Prolog berhenti setelah tiga potongan untuk kamu dengarkan. Misi lain baru bisa jalan setelah `manga/vo-suara.json` ada.
+- Kalau teks potongan berubah setelah suaranya jadi, hapus WAV potongan itu supaya dibuat ulang.
 
 ## Hemat token CX
 1. **Yang sudah ada tidak dibuat ulang.** Lembar di `desain/` sudah final. Prompt berhenti sendiri kalau gambarnya sudah ada.
@@ -115,16 +126,17 @@ manga/
       KIRIM-KE-CX.txt       dibuat otomatis, satu perintah untuk satu misi
       lembar-1-prompt.txt   dibuat otomatis, dibaca CX
       lembar-1.png          hasil CX
-      VO.md                 dibuat otomatis, teks TTS per cutscene
-      vo/pembuka.mp3        rekaman, satu per cutscene
+      VO.md                 dibuat otomatis, teks TTS utuh per cutscene
+      KIRIM-KE-ANTIGRAVITY.txt, vo-potongan.json   dibuat otomatis, untuk membuat suara
+      vo/                   mp3 per cutscene, potongan/, dan waktu.json
 ```
 
-Yang diedit hanya `gaya.json` dan `adegan.json`, lalu `python3 tools/manga.py`. Gambar masuk lewat branch `codex/manga` dan digabungkan di sini. Rekaman boleh WAV atau MP3.
+Yang diedit hanya `gaya.json` dan `adegan.json`, lalu `python3 tools/manga.py`. Gambar masuk lewat branch `codex/manga` dan digabungkan di sini. Suara masuk lewat branch `antigravity/vo`.
 
 ## Untuk pemutar (tahap 5)
 - **Peta panel.** Bentuk panel di `gaya.json` hanya rancangan. Setelah gambar masuk, tiap lembar mendapat `lembar-N-peta.png`: setiap pixel diberi nomor panel pemiliknya, mengikuti garis gambar yang sebenarnya, termasuk bagian tokoh yang keluar dari panel. Jadi panel miring, bundar, dan tokoh yang menembus garis dibuka dengan cara yang sama.
 - Tokoh yang keluar hanya boleh masuk ke panel **sesudahnya** atau ke tepi halaman. Bagian itu ikut terbuka bersama panelnya dan tetap di depan saat panel berikutnya dibuka, sehingga tidak ada lubang atau bocoran.
-- Halaman mulai tertutup. Panel dibuka satu per satu mengikuti VO. Panel yang belum dibuka gelap total, yang sudah lewat diredupkan. Waktu ganti panel dibaca dari daftar waktu tiap rekaman (`vo/waktu.json`, dibuat setelah rekaman masuk).
+- Halaman mulai tertutup. Panel dibuka satu per satu mengikuti VO. Panel yang belum dibuka gelap total, yang sudah lewat diredupkan. Awal dan akhir tiap potongan sudah pasti dari `vo/waktu.json`. Pergantian panel di dalam potongan dicari dari jeda di suaranya.
 - Kamera membingkai kotak terluar panel beserta bagian tokoh yang keluar, dan boleh sedikit miring mengikuti garis panel. Untuk panel miring, `reveal` dan `geser` bergerak searah kemiringannya. Panel bundar dibuka dari tengah ke luar.
 - **Jangan perlihatkan lembar utuh**, karena satu lembar bisa memuat adegan yang belum terjadi. Kamera paling jauh hanya mencakup panel yang sudah dibuka di adegan itu.
 - `kamera` pertama = cara masuk, berikutnya = gerak selama panel. Masuk: `reveal`, `geser`, `potong`, `banting`, `zoom-cepat`. Gerak: `zoom-pelan`, `geser-kanan`, `geser-kiri`, `turun-pelan`, `naik-pelan`, `goyang-halus`, `goyang-kuat`, `diam`, `hitam`.

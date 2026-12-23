@@ -9,7 +9,7 @@ Simpan sebagai `vo/pembuka.mp3`. Kira-kira 87 detik, 17 panel.
 **Gaya**
 
 ```text
-One Indonesian storyteller telling a manga aloud, natural and intimate, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Unhurried pace. Controlled and tense. The Marshal is calm and cutting, never raises his voice. Raka is eager like a son. In the hangar Gilang is giddy, then Togar turns the mood to dread.
+One Indonesian storyteller telling a manga aloud, with a low-pitched voice and a crisp, eager delivery, natural and close to the listener, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Keep the same voice identity and the same distance to the microphone throughout. Controlled and tense. The Marshal is calm and cutting, never raises his voice. Raka is eager like a son. In the hangar Gilang is giddy, then Togar turns the mood to dread.
 ```
 
 **Teks**
@@ -43,7 +43,7 @@ Simpan sebagai `vo/penutup-1.mp3`. Kira-kira 62 detik, 13 panel.
 **Gaya**
 
 ```text
-One Indonesian storyteller telling a manga aloud, natural and intimate, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Unhurried pace. Exhausted, tender, rain-soaked. Raka is broken and ashamed; Bayu is gentle and practical.
+One Indonesian storyteller telling a manga aloud, with a low-pitched voice and a crisp, eager delivery, natural and close to the listener, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Keep the same voice identity and the same distance to the microphone throughout. Exhausted, tender, rain-soaked. Raka is broken and ashamed; Bayu is gentle and practical.
 ```
 
 **Teks**
@@ -75,7 +75,7 @@ Simpan sebagai `vo/penutup-2.mp3`. Kira-kira 129 detik, 26 panel.
 **Gaya**
 
 ```text
-One Indonesian storyteller telling a manga aloud, natural and intimate, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Unhurried pace. Begins formal, builds slowly to a great emotional release, then drops into eerie silence. Raka speaks haltingly and sincerely. The salute is shouted with joy. The last lines are almost whispered.
+One Indonesian storyteller telling a manga aloud, with a low-pitched voice and a crisp, eager delivery, natural and close to the listener, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Keep the same voice identity and the same distance to the microphone throughout. Begins formal, builds slowly to a great emotional release, then drops into eerie silence. Raka speaks haltingly and sincerely. The salute is shouted with joy. The last lines are almost whispered.
 ```
 
 **Teks**

@@ -9,7 +9,7 @@ Simpan sebagai `vo/pembuka.mp3`. Kira-kira 137 detik, 28 panel.
 **Gaya**
 
 ```text
-One Indonesian storyteller telling a manga aloud, natural and intimate, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Unhurried pace. Warm and lightly humorous, like introducing old friends. Raka is smooth and mocking; Gilang is loud and silly; Bayu is dry and calm; Sekar is quick, cheerful and a little tired.
+One Indonesian storyteller telling a manga aloud, with a low-pitched voice and a crisp, eager delivery, natural and close to the listener, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Keep the same voice identity and the same distance to the microphone throughout. Warm and lightly humorous, like introducing old friends. Raka is smooth and mocking; Gilang is loud and silly; Bayu is dry and calm; Sekar is quick, cheerful and a little tired.
 ```
 
 **Teks**
@@ -54,7 +54,7 @@ Simpan sebagai `vo/penutup.mp3`. Kira-kira 65 detik, 12 panel.
 **Gaya**
 
 ```text
-One Indonesian storyteller telling a manga aloud, natural and intimate, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Unhurried pace. Relaxed late-afternoon warmth. Sekar is baffled, then charming; Bayu is deadpan. The final sentence turns quiet and mysterious, not scary.
+One Indonesian storyteller telling a manga aloud, with a low-pitched voice and a crisp, eager delivery, natural and close to the listener, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Keep the same voice identity and the same distance to the microphone throughout. Relaxed late-afternoon warmth. Sekar is baffled, then charming; Bayu is deadpan. The final sentence turns quiet and mysterious, not scary.
 ```
 
 **Teks**

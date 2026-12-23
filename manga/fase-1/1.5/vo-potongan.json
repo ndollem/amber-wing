@@ -1,0 +1,273 @@
+{
+ "suara": "Enzo",
+ "gaya": {
+  "pembuka": "One Indonesian storyteller telling a manga aloud, with a low-pitched voice and a crisp, eager delivery, natural and close to the listener, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Keep the same voice identity and the same distance to the microphone throughout. Controlled and tense. The Marshal is calm and cutting, never raises his voice. Raka is eager like a son. In the hangar Gilang is giddy, then Togar turns the mood to dread.",
+  "penutup-1": "One Indonesian storyteller telling a manga aloud, with a low-pitched voice and a crisp, eager delivery, natural and close to the listener, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Keep the same voice identity and the same distance to the microphone throughout. Exhausted, tender, rain-soaked. Raka is broken and ashamed; Bayu is gentle and practical.",
+  "penutup-2": "One Indonesian storyteller telling a manga aloud, with a low-pitched voice and a crisp, eager delivery, natural and close to the listener, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Keep the same voice identity and the same distance to the microphone throughout. Begins formal, builds slowly to a great emotional release, then drops into eerie silence. Raka speaks haltingly and sincerely. The salute is shouted with joy. The last lines are almost whispered."
+ },
+ "potongan": [
+  {
+   "berkas": "pembuka-01_L1P1-L1P3",
+   "cutscene": "pembuka",
+   "panel": [
+    "L1P1",
+    "L1P2",
+    "L1P3"
+   ],
+   "teks": "Hari ujian akhir. Di depan cermin, kerah Raka dirapikan oleh ayahnya. <short pause> Satu lubang lebih sempit dari seharusnya. <short pause> \"Semua petinggi angkatan ada di tribun hari ini.\"",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 13
+  },
+  {
+   "berkas": "pembuka-02_L1P4-L1P6",
+   "cutscene": "pembuka",
+   "panel": [
+    "L1P4",
+    "L1P5",
+    "L1P6"
+   ],
+   "teks": "\"Ayah sudah bilang ke mereka kamu yang terbaik, jadi jangan bikin malu.\" <short pause> \"Siap, Yah. Raka nggak akan bikin malu.\" <short pause> Ayahnya mundur selangkah, memeriksa hasilnya. Seperti memeriksa barang.",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 14
+  },
+  {
+   "berkas": "pembuka-03_L1P7-L1P9",
+   "cutscene": "pembuka",
+   "panel": [
+    "L1P7",
+    "L1P8",
+    "L1P9"
+   ],
+   "teks": "\"Kalau sedang berseragam, panggil saya Marsekal.\" <short pause> Pintu tertutup. Senyum Raka bertahan dua detik lagi di cermin, lalu habis. <short pause> Ia melonggarkan kerahnya. Lalu mengencangkannya lagi.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 13
+  },
+  {
+   "berkas": "pembuka-04_L2P1-L2P2",
+   "cutscene": "pembuka",
+   "panel": [
+    "L2P1",
+    "L2P2"
+   ],
+   "teks": "Di hanggar, Gilang turun dari tangga sebuah jet, sambil mengantongi tang. <short pause> <laugh> \"Beres. Nanti di gerbang tiga mesin Karam batuk-batuk, terus mati sebentar. Mukanya pasti lucu banget.\"",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 13
+  },
+  {
+   "berkas": "pembuka-05_L2P3-L2P4",
+   "cutscene": "pembuka",
+   "panel": [
+    "L2P3",
+    "L2P4"
+   ],
+   "teks": "Togar tidak ikut tertawa. Ia memegang selembar kertas, dan membacanya untuk ketiga kali. <short pause> \"Lang... kamu belum lihat papan pengumuman, ya? Nomor pesawatnya ditukar tadi pagi.\"",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 12
+  },
+  {
+   "berkas": "pembuka-06_L2P5-L2P7",
+   "cutscene": "pembuka",
+   "panel": [
+    "L2P5",
+    "L2P6",
+    "L2P7"
+   ],
+   "teks": "\"Itu yang dipakai Raka.\" <long pause> Tawa Gilang masih tertinggal di mulutnya. Di matanya sudah tidak. <short pause> Di belakang mereka, jet itu mulai bergerak. Raka ada di dalamnya.",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 13
+  },
+  {
+   "berkas": "pembuka-07_L2P8-L2P8",
+   "cutscene": "pembuka",
+   "panel": [
+    "L2P8"
+   ],
+   "teks": "Gilang berlari mengejar sambil berteriak. Suara mesin menelan semuanya.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 5
+  },
+  {
+   "berkas": "penutup-1-01_L3P1-L3P4",
+   "cutscene": "penutup-1",
+   "panel": [
+    "L3P1",
+    "L3P2",
+    "L3P3",
+    "L3P4"
+   ],
+   "teks": "Dua jet mendarat dalam hujan. Dua-duanya berasap. <short pause> Raka turun, melangkah dua kali, lalu lututnya menyerah. <short pause> Bayu berlari menghampirinya. <short pause> Ia ikut berlutut, bukan berdiri di depannya. Sesaat, mereka cuma dua bayangan yang sama besar.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 17
+  },
+  {
+   "berkas": "penutup-1-02_L3P5-L3P7",
+   "cutscene": "penutup-1",
+   "panel": [
+    "L3P5",
+    "L3P6",
+    "L3P7"
+   ],
+   "teks": "<breath> \"Kamu tinggal dua gerbang lagi, Karam. Kamu sudah hijau.\" <short pause> \"Sekarang kamu gugur, dan itu gara-gara aku.\" <short pause> Bayu memungut syal merah itu dari air, dan memerasnya.",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 13
+  },
+  {
+   "berkas": "penutup-1-03_L3P8-L3P10",
+   "cutscene": "penutup-1",
+   "panel": [
+    "L3P8",
+    "L3P9",
+    "L3P10"
+   ],
+   "teks": "Lalu mengalungkannya kembali. Miring, berantakan. <short pause> \"Ujian bisa diulang, Ka. Sudah, ayo masuk. Kamu gemetaran begitu.\" <short pause> Raka menatap tangan itu lama sekali. Lalu menyambutnya.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 12
+  },
+  {
+   "berkas": "penutup-1-04_L4P1-L4P2",
+   "cutscene": "penutup-1",
+   "panel": [
+    "L4P1",
+    "L4P2"
+   ],
+   "teks": "Malam itu, sebuah topi tua menetes di bangku kosong. <long pause> Ember bekas mencuci pesawat penuh air hujan.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 9
+  },
+  {
+   "berkas": "penutup-1-05_L4P3-L4P3",
+   "cutscene": "penutup-1",
+   "panel": [
+    "L4P3"
+   ],
+   "teks": "Dan di papan nilai, dua puluh lampu hijau. Satu merah.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 6
+  },
+  {
+   "berkas": "penutup-2-01_L4P4-L4P5",
+   "cutscene": "penutup-2",
+   "panel": [
+    "L4P4",
+    "L4P5"
+   ],
+   "teks": "Keesokan harinya, upacara kelulusan. Barisan kadet lurus sempurna. <short pause> Bayu berdiri paling belakang, di tempat mereka yang gugur. Sekar di sampingnya, seragamnya salah kancing.",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 11
+  },
+  {
+   "berkas": "penutup-2-02_L4P6-L4P8",
+   "cutscene": "penutup-2",
+   "panel": [
+    "L4P6",
+    "L4P7",
+    "L4P8"
+   ],
+   "teks": "Raka naik ke mimbar. Ia membuka kertas pidatonya, melihatnya, lalu melipatnya lagi. <short pause> \"Di kertas ini tertulis lulusan terbaik tahun ini namaku.\" <short pause> \"Semua yang ada di lapangan ini tahu itu nggak benar. Aku juga tahu.\"",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 17
+  },
+  {
+   "berkas": "penutup-2-03_L4P9-L5P1",
+   "cutscene": "penutup-2",
+   "panel": [
+    "L4P9",
+    "L5P1"
+   ],
+   "teks": "Tepuk tangan berhenti, tidak serempak. Di barisan depan, Gilang menunduk. <short pause> <breath> \"Sejak hari pertama kami mengerjai Karam, dan aku membiarkannya. Kemarin pesawatnya kami rusak.\"",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 11
+  },
+  {
+   "berkas": "penutup-2-04_L5P2-L5P4",
+   "cutscene": "penutup-2",
+   "panel": [
+    "L5P2",
+    "L5P3",
+    "L5P4"
+   ],
+   "teks": "\"Cuma, ternyata aku yang menerbangkannya.\" <short pause> Mayor Wulan menatap lurus ke depan. Matanya berkaca-kaca. <short pause> \"Karam tahu semua itu waktu dia belok. Dia tahu dia bakal gugur.\"",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 13
+  },
+  {
+   "berkas": "penutup-2-05_L5P5-L5P7",
+   "cutscene": "penutup-2",
+   "panel": [
+    "L5P5",
+    "L5P6",
+    "L5P7"
+   ],
+   "teks": "\"Dan dia tetap datang menjemputku.\" <long pause> \"Cukup, Raka. Turun dari situ.\" <short pause> Tangan Raka naik ke kerah yang terlalu kencang itu, dan membuka kancingnya.",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 12
+  },
+  {
+   "berkas": "penutup-2-06_L5P8-L5P10",
+   "cutscene": "penutup-2",
+   "panel": [
+    "L5P8",
+    "L5P9",
+    "L5P10"
+   ],
+   "teks": "<breath> \"Maaf, Yah. Kali ini nggak bisa.\" <long pause> Ia menaruh pita lulusan terbaik itu di mimbar, lalu turun. <short pause> Kadet-kadet menyingkir, membuka jalan.",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 11
+  },
+  {
+   "berkas": "penutup-2-07_L6P1-L6P2",
+   "cutscene": "penutup-2",
+   "panel": [
+    "L6P1",
+    "L6P2"
+   ],
+   "teks": "Sepatu bot yang dulu berjajar seperti pilar itu, berhenti di depan sepatu Bayu. <short pause> \"Kalau ada yang pantas diberi hormat hari ini, orangnya berdiri di belakang sana. Hormat untuk Karam!\"",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 15
+  },
+  {
+   "berkas": "penutup-2-08_L6P3-L6P4",
+   "cutscene": "penutup-2",
+   "panel": [
+    "L6P3",
+    "L6P4"
+   ],
+   "teks": "Togar memberi hormat. Lalu Gilang, sambil menangis. Lalu Mayor Wulan. <short pause> \"Karam! Karam! Karam!\"",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 7
+  },
+  {
+   "berkas": "penutup-2-09_L6P5-L6P6",
+   "cutscene": "penutup-2",
+   "panel": [
+    "L6P5",
+    "L6P6"
+   ],
+   "teks": "Sekar menyikutnya sambil tertawa. Pipinya basah. <short pause> Pelan-pelan, Bayu membalas hormat itu.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 7
+  },
+  {
+   "berkas": "penutup-2-10_L6P7-L6P8",
+   "cutscene": "penutup-2",
+   "panel": [
+    "L6P7",
+    "L6P8"
+   ],
+   "teks": "Raka tersenyum. Lalu senyumnya hilang. <short pause> Teriakan berhenti. Angin mati. Satu per satu, semua wajah mendongak.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 8
+  },
+  {
+   "berkas": "penutup-2-11_L6P9-L6P10",
+   "cutscene": "penutup-2",
+   "panel": [
+    "L6P9",
+    "L6P10"
+   ],
+   "teks": "\"Yu... coba lihat ke atas. Itu bukan awan, kan?\" <short pause> Sebuah bayangan merayap melintasi lapangan, menelan barisan demi barisan.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 10
+  }
+ ]
+}

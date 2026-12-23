@@ -9,7 +9,7 @@ Simpan sebagai `vo/pembuka.mp3`. Kira-kira 43 detik, 8 panel.
 **Gaya**
 
 ```text
-One Indonesian storyteller telling a manga aloud, natural and intimate, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Unhurried pace. Hushed and conspiratorial, as if hiding in the dark. Gilang whispers with a grin; Togar whispers nervously.
+One Indonesian storyteller telling a manga aloud, with a low-pitched voice and a crisp, eager delivery, natural and close to the listener, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Keep the same voice identity and the same distance to the microphone throughout. Hushed and conspiratorial, as if hiding in the dark. Gilang whispers with a grin; Togar whispers nervously.
 ```
 
 **Teks**
@@ -33,7 +33,7 @@ Simpan sebagai `vo/penutup.mp3`. Kira-kira 107 detik, 21 panel.
 **Gaya**
 
 ```text
-One Indonesian storyteller telling a manga aloud, natural and intimate, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Unhurried pace. Quiet and restrained. Mayor Wulan is formal and dry but caring underneath. In the locker room Gilang is loud and mocking like an auctioneer; Bayu gets softer, not louder; Raka is flat and calm.
+One Indonesian storyteller telling a manga aloud, with a low-pitched voice and a crisp, eager delivery, natural and close to the listener, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Keep the same voice identity and the same distance to the microphone throughout. Quiet and restrained. Mayor Wulan is formal and dry but caring underneath. In the locker room Gilang is loud and mocking like an auctioneer; Bayu gets softer, not louder; Raka is flat and calm.
 ```
 
 **Teks**

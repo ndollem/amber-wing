@@ -1,0 +1,184 @@
+{
+ "suara": "Enzo",
+ "gaya": {
+  "pembuka": "One Indonesian storyteller telling a manga aloud, with a low-pitched voice and a crisp, eager delivery, natural and close to the listener, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Keep the same voice identity and the same distance to the microphone throughout. Warm and lightly humorous, like introducing old friends. Raka is smooth and mocking; Gilang is loud and silly; Bayu is dry and calm; Sekar is quick, cheerful and a little tired.",
+  "penutup": "One Indonesian storyteller telling a manga aloud, with a low-pitched voice and a crisp, eager delivery, natural and close to the listener, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Keep the same voice identity and the same distance to the microphone throughout. Relaxed late-afternoon warmth. Sekar is baffled, then charming; Bayu is deadpan. The final sentence turns quiet and mysterious, not scary."
+ },
+ "potongan": [
+  {
+   "berkas": "pembuka-01_L1P1-L1P2",
+   "cutscene": "pembuka",
+   "panel": [
+    "L1P1",
+    "L1P2"
+   ],
+   "teks": "Bertahun-tahun kemudian, ada sebuah foto yang selalu dibawa ke mana-mana. Gambarnya sudah luntur kena air laut. <short pause> Pemiliknya bersenandung, lalu berhenti. Di kata yang sama, kata yang hilang malam itu.",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 14
+  },
+  {
+   "berkas": "pembuka-02_L1P3-L1P5",
+   "cutscene": "pembuka",
+   "panel": [
+    "L1P3",
+    "L1P4",
+    "L1P5"
+   ],
+   "teks": "Anak itu sudah besar sekarang. Namanya Bayu. <short pause> Pagi itu, di Akademi Udara Wirasakti, ia berdiri sendirian. <short pause> Di depannya, sepatu bot para senior berjajar seperti pilar.",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 13
+  },
+  {
+   "berkas": "pembuka-03_L1P6-L2P1",
+   "cutscene": "pembuka",
+   "panel": [
+    "L1P6",
+    "L1P7",
+    "L1P8",
+    "L2P1"
+   ],
+   "teks": "Yang paling depan, Raka. Panggilannya Elang. Anak seorang marsekal. <short pause> Di sebelahnya Gilang, yang paling berisik. <short pause> Dan Togar, yang paling besar. <short pause> Raka menunjuk dengan dagunya. \"Nah, yang paling ujung itu pesawatmu, Karam. Sengaja kami sisakan.\"",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 17
+  },
+  {
+   "berkas": "pembuka-04_L2P2-L2P3",
+   "cutscene": "pembuka",
+   "panel": [
+    "L2P2",
+    "L2P3"
+   ],
+   "teks": "Bayu menoleh. Sederet jet yang baru dicat. Lalu di ujung sana, satu pesawat berkarat. Bannya agak kempis. <short pause> \"Tahu nggak kenapa dipanggil Karam? Kapalnya karam, satu kapal hilang semua. <laugh> Eh, dia sendiri yang mengapung.\"",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 16
+  },
+  {
+   "berkas": "pembuka-05_L2P4-L3P2",
+   "cutscene": "pembuka",
+   "panel": [
+    "L2P4",
+    "L3P1",
+    "L3P2"
+   ],
+   "teks": "Semua tertawa. Togar juga, setengah detik. Lalu ia menunduk, melihat sepatunya sendiri. <short pause> Bayu tidak menjawab. Tangannya cuma menekan saku dadanya. <breath> <short pause> Raka menepuk bahunya. Terlalu keras untuk disebut ramah.",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 14
+  },
+  {
+   "berkas": "pembuka-06_L3P3-L3P4",
+   "cutscene": "pembuka",
+   "panel": [
+    "L3P3",
+    "L3P4"
+   ],
+   "teks": "\"Hati-hati bawanya. Sudah tua, gampang rontok. Ya, mirip-mirip kapalmu dulu.\" <short pause> Gilang belum puas. \"Itu topi sama kacamata nggak pernah dilepas, ya? Jangan-jangan tidur juga dipakai?\"",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 12
+  },
+  {
+   "berkas": "pembuka-07_L3P5-L3P6",
+   "cutscene": "pembuka",
+   "panel": [
+    "L3P5",
+    "L3P6"
+   ],
+   "teks": "Bayu mengangkat tasnya, dan tetap berjalan. <short pause> \"Kadang-kadang. Kalau kalian lagi berisik.\"",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 7
+  },
+  {
+   "berkas": "pembuka-08_L3P7-L4P1",
+   "cutscene": "pembuka",
+   "panel": [
+    "L3P7",
+    "L3P8",
+    "L3P9",
+    "L4P1"
+   ],
+   "teks": "Tawa Gilang berhenti. Ia melirik Togar. <short pause> Yang tadi itu... ejekan, bukan? <short pause> Dari dekat, pesawat itu ternyata lebih parah. <short pause> Tambalan di mana-mana, dan ember untuk menampung oli yang menetes.",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 15
+  },
+  {
+   "berkas": "pembuka-09_L4P2-L4P5",
+   "cutscene": "pembuka",
+   "panel": [
+    "L4P2",
+    "L4P3",
+    "L4P4",
+    "L4P5"
+   ],
+   "teks": "Bayu mengusap debu di ekornya. <long pause> \"Eh, ini ekornya salah tulis, ya? 'Sajap Nusantara'?\" <short pause> Dari kolong pesawat meluncur seorang teknisi. <short pause> \"Bukan salah tulis. Itu 'sayap'. Zaman dulu huruf Y memang ditulis pakai J.\"",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 17
+  },
+  {
+   "berkas": "pembuka-10_L4P6-L4P7",
+   "cutscene": "pembuka",
+   "panel": [
+    "L4P6",
+    "L4P7"
+   ],
+   "teks": "\"Jadi, ya, pesawat ini lebih tua dari ejaan kita.\" <short pause> <sigh> \"Tolong disayang. Aku begadang tiga malam buat menghidupkan mesinnya.\"",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 9
+  },
+  {
+   "berkas": "penutup-01_L4P8-L4P10",
+   "cutscene": "penutup",
+   "panel": [
+    "L4P8",
+    "L4P9",
+    "L4P10"
+   ],
+   "teks": "Sore itu lapangan sudah kosong. <long pause> Pipit tua itu ternyata sampai di garis finis, dan hampir tidak ada yang tahu. <short pause> Teknisi yang tadi datang membawa dua gelas teh. Lalu ia melihat mesinnya, dan melongo.",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 17
+  },
+  {
+   "berkas": "penutup-02_L5P1-L5P2",
+   "cutscene": "penutup",
+   "panel": [
+    "L5P1",
+    "L5P2"
+   ],
+   "teks": "\"Kok bisa sampai finis, sih? Hitunganku, mesin itu mati di tikungan ketiga.\" <short pause> \"Sebentar. Jadi kamu tahu mesinnya bakal mati, dan kamu diam saja?\"",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 12
+  },
+  {
+   "berkas": "penutup-03_L5P3-L5P5",
+   "cutscene": "penutup",
+   "panel": [
+    "L5P3",
+    "L5P4",
+    "L5P5"
+   ],
+   "teks": "Ia meringis, lalu menyodorkan tehnya. Semacam permintaan maaf. <short pause> \"Kalau kubilang, kamu pasti terbangnya sambil takut. Buktinya sampai, kan?\" <short pause> \"Aku Sekar, omong-omong. Yang begadang tiga malam itu.\"",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 13
+  },
+  {
+   "berkas": "penutup-04_L5P6-L5P8",
+   "cutscene": "penutup",
+   "panel": [
+    "L5P6",
+    "L5P7",
+    "L5P8"
+   ],
+   "teks": "Tangannya penuh oli. Sarung tangan Bayu masih bersih. <short pause> Bayu tetap menjabatnya. <short pause> Mereka minum teh menghadap laut. Hari itu, Bayu punya satu teman.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 12
+  },
+  {
+   "berkas": "penutup-05_L5P9-L5P9",
+   "cutscene": "penutup",
+   "panel": [
+    "L5P9"
+   ],
+   "teks": "Dan dari tempat yang sangat jauh, sangat tinggi... ada yang sedang memperhatikan mereka.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 7
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bangun berkas cutscene manga dari adegan.json: prompt per lembar gambar, teks VO per cutscene untuk TTS, teks kirim ke CX per misi, dan gambar tata letak.
+"""Bangun berkas cutscene manga dari adegan.json: prompt per lembar gambar, teks VO per cutscene untuk TTS, potongan VO dan prompt Antigravity per misi, teks kirim ke CX per misi, dan gambar tata letak.
 Pakai: python3 tools/manga.py   (butuh Pillow)
 Sekalian memeriksa: dialog naskah lengkap dan utuh dalam dua bahasa, subtitle paling panjang 100 huruf, klip VO tidak kepanjangan,
 dan satu panel hanya untuk satu klip, supaya tidak ada gambar yang tampil berulang."""
@@ -11,10 +11,10 @@ M = f'{AKAR}/manga'
 G = json.load(open(f'{M}/gaya.json'))
 KAMERA = {'reveal', 'geser', 'potong', 'banting', 'zoom-cepat', 'zoom-pelan', 'geser-kanan', 'geser-kiri', 'turun-pelan', 'naik-pelan', 'goyang-halus', 'goyang-kuat', 'diam', 'hitam'}
 KATA_PER_DETIK, MAKS_KLIP = 2.2, 14
-PENDEK = 'Ambil perubahan terbaru dari branch {c}. Baca manga/{j}/KIRIM-KE-CX.txt di branch itu, lalu kerjakan semuanya.'
 CABANG = 'claude/dazzling-ritchie-0w5tpo'
+SUARA, ISI_POTONGAN, MAKS_POTONGAN = 'Enzo', 11, 20  # detik: potongan ditutup setelah cukup isi, dan tidak pernah lewat batas
 TAG = {'short pause', 'long pause', 'breath', 'sigh', 'laugh', 'gasp'}
-GAYA_NARATOR = 'One Indonesian storyteller telling a manga aloud, natural and intimate, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Unhurried pace.'
+GAYA_NARATOR = 'One Indonesian storyteller telling a manga aloud, with a low-pitched voice and a crisp, eager delivery, natural and close to the listener, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Keep the same voice identity and the same distance to the microphone throughout.'
 salah = []
 
 def bersih(s):
@@ -109,6 +109,50 @@ def teks_vo(a, potongan):
         v += [f'## {nama.capitalize()}', '', f'Simpan sebagai `vo/{nama}.mp3`. Kira-kira {d:.0f} detik, {len(isi)} panel.', '', '**Gaya**', '', '```text', f'{GAYA_NARATOR} {a["narator"].get(nama, "")}', '```', '', '**Teks**', '', '```text', *baris, '```', '']
     return '\n'.join(v)
 
+def ucapan(potongan):
+    """tiap bagian: daftar (kode panel, teks TTS, jeda sesudahnya dalam detik)"""
+    return {nama: [(f'L{n}P{i}', ' '.join(p['vo'][0]['id'].replace('//', ' ').split()), 1.1 if p.get('hening', 0) >= 1 else .45) for n, i, p in isi if p['vo']] for nama, isi in potongan.items()}
+
+def pecah(jalur, a, potongan):
+    """potong hanya di pergantian panel, utamakan jeda panjang, dan jangan memisahkan kalimat yang bersambung dengan ..."""
+    out = []
+    for nama, isi in ucapan(potongan).items():
+        grup = [[]]
+        for k, u in enumerate(isi):
+            grup[-1].append(u); d = sum(detik(x[1]) + x[2] for x in grup[-1]); lanjut = isi[k + 1] if k + 1 < len(isi) else None
+            if not lanjut or u[1].endswith('...'): continue
+            ikut = detik(lanjut[1]) + (detik(isi[k + 2][1]) if lanjut[1].endswith('...') and k + 2 < len(isi) else 0)
+            if (u[2] > 1 and d >= 6) or d >= ISI_POTONGAN or d + ikut > MAKS_POTONGAN: grup.append([])
+        for no, x in enumerate(grup, 1):
+            teks = ' '.join(t + ('' if t.endswith('...') or k == len(x) - 1 else ' <long pause>' if j > 1 else ' <short pause>') for k, (_, t, j) in enumerate(x)); d = sum(detik(t) + j for _, t, j in x)
+            if d > MAKS_POTONGAN + 2: salah.append(f'{jalur} {nama} potongan {no}: {d:.0f} detik')
+            out.append({'berkas': f'{nama}-{no:02d}_{x[0][0]}-{x[-1][0]}', 'cutscene': nama, 'panel': [k for k, _, _ in x], 'teks': teks, 'jeda_sesudah': 0 if no == len(grup) else x[-1][2], 'kira_kira_detik': round(d)})
+        if rata(' '.join(o['teks'] for o in out if o['cutscene'] == nama)) != rata(' '.join(t for _, t, _ in isi)): salah.append(f'{jalur} {nama}: kata di potongan VO berubah')
+    json.dump({'suara': SUARA, 'gaya': {n: f'{GAYA_NARATOR} {g}' for n, g in a['narator'].items()}, 'potongan': out}, open(f'{M}/{jalur}/vo-potongan.json', 'w'), ensure_ascii=False, indent=1)
+    return out
+
+def antigravity(jalur, a, pot):
+    d = f'manga/{jalur}'; uji = jalur.endswith('0-prolog'); cs = list(dict.fromkeys(o['cutscene'] for o in pot))
+    b = [f'Amber Wing, {a["judul"]}: suara narator, {len(pot)} potongan pendek untuk {len(cs)} cutscene ({", ".join(cs)}).', '',
+        'BRANCH: antigravity/vo. Kalau belum ada, buat dari ' + CABANG + '. Kalau sudah ada, gabungkan dulu perubahan terbaru dari ' + CABANG + '.', '',
+        'LANGKAH 1: SUARA', f'Suaranya harus bernama "{SUARA}". Jangan mengganti dengan suara lain, walaupun mirip.']
+    b += [f'- Cari "{SUARA}" di daftar suara alat TTS-mu. Kalau tidak ada di sana, cari lewat Voices API Gemini (GET https://generativelanguage.googleapis.com/v1beta/voices, dokumentasi https://ai.google.dev/api/voices). Pakai pencarian teks, dan baca semua halaman hasilnya.',
+        f'- Kalau tidak ditemukan, atau ada lebih dari satu "{SUARA}", BERHENTI. Laporkan di mana kamu mencari dan apa hasilnya. Jangan membuat audio.',
+        '- Kalau ditemukan, tulis manga/vo-suara.json berisi nama, id suara, dan nama model TTS yang dipakai. Tanpa kunci API.'] if uji else [
+        f'- Baca manga/vo-suara.json, dan pakai suara dan model yang tertulis di sana. Kalau berkas itu belum ada, BERHENTI: uji Prolog harus selesai dan disetujui dulu.']
+    b += ['', 'LANGKAH 2: BUAT POTONGAN', f'Sumbernya {d}/vo-potongan.json. Untuk tiap isi "potongan", sesuai urutan:',
+        '- Kolom teks TTS = "teks", persis. Jangan mengubah kata, menerjemahkan, atau menghapus tag seperti <short pause>. Tag itu perintah jeda, bukan untuk dibaca.',
+        '- Kolom gaya (style) = "gaya" milik cutscene potongan itu, persis dan sama untuk semua potongannya. Jangan memasukkan gaya ke dalam teks. Bahasa: Indonesia (id-ID).',
+        f'- Simpan sebagai WAV di {d}/vo/wav/<berkas>.wav. Kalau alatmu hanya memberi mp3, ubah ke WAV 24 kHz mono dengan ffmpeg.',
+        '- Potongan yang WAV-nya sudah ada dilewati. Satu potongan satu kali buat. Ulangi sekali saja kalau ada kata hilang, tag ikut terbaca, atau suaranya jelas berubah.',
+        '- Kalau kena batas kuota, berhenti dan laporkan potongan terakhir. Nanti dilanjutkan dari situ.', '']
+    if uji: b += ['UJI DULU: buat 3 potongan pertama saja:', *[f'- {o["berkas"]}' for o in pot[:3]], f'Lalu jalankan: python3 tools/vo.py {jalur} --uji', 'Perintah itu membuat mp3 tiap potongan dan satu sambungan uji. BERHENTI, tunjukkan mp3-nya, dan tunggu aku mendengarkan. Lanjutkan sisanya hanya setelah aku menulis "lanjut".', '']
+    b += ['LANGKAH 3: SAMBUNG DAN EKSPOR', f'Setelah semua potongan ada, jalankan: python3 tools/vo.py {jalur}', 'Butuh ffmpeg. Perintah itu merapikan hening di ujung, menyambung dari WAV dengan jeda yang benar, lalu mengekspor mp3 per potongan dan per cutscene, serta daftar waktunya. Jangan menyambung dengan cara lain.', '',
+        'LANGKAH 4: SIMPAN', f'- Commit dan push {d}/vo/ ' + ('dan manga/vo-suara.json ' if uji else '') + 'ke antigravity/vo. WAV tidak ikut, sudah diabaikan lewat .gitignore, jadi jangan menghapusnya dari komputermu.',
+        '- Kunci API hanya dari variabel lingkungan, dan dikirim lewat header x-goog-api-key. Jangan menuliskannya di berkas, log, URL, commit, atau jawabanmu.',
+        '- Jangan mengubah berkas lain, jangan membuat pull request.', '', 'Terakhir, laporkan jumlah potongan yang jadi, yang diulang, dan yang terdengar kurang pas.', '']
+    return '\n'.join(b)
+
 def kirim(jalur, a):
     n = len(a['lembar']); d = f'manga/{jalur}'
     return '\n'.join([f'Amber Wing, {a["judul"]}: semua gambar untuk misi ini, {n} lembar.', '',
@@ -151,6 +195,7 @@ def kerjakan(f):
         open(f'{M}/{jalur}/lembar-{n}-prompt.txt', 'w').write(prompt(jalur, a, n, h))
     open(f'{M}/{jalur}/VO.md', 'w').write(teks_vo(a, potongan))
     open(f'{M}/{jalur}/KIRIM-KE-CX.txt', 'w').write(kirim(jalur, a))
+    pot = pecah(jalur, a, potongan); open(f'{M}/{jalur}/KIRIM-KE-ANTIGRAVITY.txt', 'w').write(antigravity(jalur, a, pot))
     # dialog yang sudah disetujui harus utuh, kalimat demi kalimat
     dasar = naskah(fase); r = {b: rata(t) for b, t in semua.items()}
     for rentang in a['naskah']:
@@ -162,7 +207,7 @@ def kerjakan(f):
             for b, t in zip(('id', 'en'), dasar[kode]):
                 for q in re.split(r'//|(?<=[.!?])\s', t):
                     if rata(q) and rata(q) not in r[b]: salah.append(f'{jalur}: {kode} {b} berubah atau hilang: {q.strip()}')
-    print(f'{jalur}: {len(a["lembar"])} lembar, {jml} panel, {klip} klip VO, sekitar {total:.0f} detik')
+    print(f'{jalur}: {len(a["lembar"])} lembar, {jml} panel, {klip} ucapan dalam {len(pot)} potongan VO, sekitar {total:.0f} detik')
     return len(a['lembar']), jml, klip, total
 
 if __name__ == '__main__':

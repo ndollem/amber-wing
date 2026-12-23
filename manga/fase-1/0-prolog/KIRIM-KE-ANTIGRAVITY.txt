@@ -1,0 +1,35 @@
+Amber Wing, Prolog: Laut Banda: suara narator, 9 potongan pendek untuk 1 cutscene (prolog).
+
+BRANCH: antigravity/vo. Kalau belum ada, buat dari claude/dazzling-ritchie-0w5tpo. Kalau sudah ada, gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+
+LANGKAH 1: SUARA
+Suaranya harus bernama "Enzo". Jangan mengganti dengan suara lain, walaupun mirip.
+- Cari "Enzo" di daftar suara alat TTS-mu. Kalau tidak ada di sana, cari lewat Voices API Gemini (GET https://generativelanguage.googleapis.com/v1beta/voices, dokumentasi https://ai.google.dev/api/voices). Pakai pencarian teks, dan baca semua halaman hasilnya.
+- Kalau tidak ditemukan, atau ada lebih dari satu "Enzo", BERHENTI. Laporkan di mana kamu mencari dan apa hasilnya. Jangan membuat audio.
+- Kalau ditemukan, tulis manga/vo-suara.json berisi nama, id suara, dan nama model TTS yang dipakai. Tanpa kunci API.
+
+LANGKAH 2: BUAT POTONGAN
+Sumbernya manga/fase-1/0-prolog/vo-potongan.json. Untuk tiap isi "potongan", sesuai urutan:
+- Kolom teks TTS = "teks", persis. Jangan mengubah kata, menerjemahkan, atau menghapus tag seperti <short pause>. Tag itu perintah jeda, bukan untuk dibaca.
+- Kolom gaya (style) = "gaya" milik cutscene potongan itu, persis dan sama untuk semua potongannya. Jangan memasukkan gaya ke dalam teks. Bahasa: Indonesia (id-ID).
+- Simpan sebagai WAV di manga/fase-1/0-prolog/vo/wav/<berkas>.wav. Kalau alatmu hanya memberi mp3, ubah ke WAV 24 kHz mono dengan ffmpeg.
+- Potongan yang WAV-nya sudah ada dilewati. Satu potongan satu kali buat. Ulangi sekali saja kalau ada kata hilang, tag ikut terbaca, atau suaranya jelas berubah.
+- Kalau kena batas kuota, berhenti dan laporkan potongan terakhir. Nanti dilanjutkan dari situ.
+
+UJI DULU: buat 3 potongan pertama saja:
+- prolog-01_L1P1-L1P3
+- prolog-02_L1P4-L1P5
+- prolog-03_L1P6-L1P8
+Lalu jalankan: python3 tools/vo.py fase-1/0-prolog --uji
+Perintah itu membuat mp3 tiap potongan dan satu sambungan uji. BERHENTI, tunjukkan mp3-nya, dan tunggu aku mendengarkan. Lanjutkan sisanya hanya setelah aku menulis "lanjut".
+
+LANGKAH 3: SAMBUNG DAN EKSPOR
+Setelah semua potongan ada, jalankan: python3 tools/vo.py fase-1/0-prolog
+Butuh ffmpeg. Perintah itu merapikan hening di ujung, menyambung dari WAV dengan jeda yang benar, lalu mengekspor mp3 per potongan dan per cutscene, serta daftar waktunya. Jangan menyambung dengan cara lain.
+
+LANGKAH 4: SIMPAN
+- Commit dan push manga/fase-1/0-prolog/vo/ dan manga/vo-suara.json ke antigravity/vo. WAV tidak ikut, sudah diabaikan lewat .gitignore, jadi jangan menghapusnya dari komputermu.
+- Kunci API hanya dari variabel lingkungan, dan dikirim lewat header x-goog-api-key. Jangan menuliskannya di berkas, log, URL, commit, atau jawabanmu.
+- Jangan mengubah berkas lain, jangan membuat pull request.
+
+Terakhir, laporkan jumlah potongan yang jadi, yang diulang, dan yang terdengar kurang pas.

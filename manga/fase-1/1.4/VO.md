@@ -9,7 +9,7 @@ Simpan sebagai `vo/pembuka.mp3`. Kira-kira 39 detik, 8 panel.
 **Gaya**
 
 ```text
-One Indonesian storyteller telling a manga aloud, natural and intimate, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Unhurried pace. Low, sparse, slightly uneasy. Mayor Wulan is strict and careful, with hidden concern.
+One Indonesian storyteller telling a manga aloud, with a low-pitched voice and a crisp, eager delivery, natural and close to the listener, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Keep the same voice identity and the same distance to the microphone throughout. Low, sparse, slightly uneasy. Mayor Wulan is strict and careful, with hidden concern.
 ```
 
 **Teks**
@@ -32,7 +32,7 @@ Simpan sebagai `vo/penutup.mp3`. Kira-kira 53 detik, 10 panel.
 **Gaya**
 
 ```text
-One Indonesian storyteller telling a manga aloud, natural and intimate, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Unhurried pace. Sleepy morning warmth that slowly turns serious. Sekar starts tired and curious, ends almost whispering.
+One Indonesian storyteller telling a manga aloud, with a low-pitched voice and a crisp, eager delivery, natural and close to the listener, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Keep the same voice identity and the same distance to the microphone throughout. Sleepy morning warmth that slowly turns serious. Sekar starts tired and curious, ends almost whispering.
 ```
 
 **Teks**

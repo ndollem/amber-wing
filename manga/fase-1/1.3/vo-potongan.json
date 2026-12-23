@@ -1,0 +1,105 @@
+{
+ "suara": "Enzo",
+ "gaya": {
+  "pembuka": "One Indonesian storyteller telling a manga aloud, with a low-pitched voice and a crisp, eager delivery, natural and close to the listener, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Keep the same voice identity and the same distance to the microphone throughout. Slow and tense, like a duel at high noon. Raka is relaxed, almost friendly, which makes it worse. Bayu tries to sound normal.",
+  "penutup": "One Indonesian storyteller telling a manga aloud, with a low-pitched voice and a crisp, eager delivery, natural and close to the listener, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Keep the same voice identity and the same distance to the microphone throughout. Cold, clinical, quiet. The doctor pretends to make small talk but asks too quickly. Bayu is polite with a small laugh. The Marshal is calm, low and icy."
+ },
+ "potongan": [
+  {
+   "berkas": "pembuka-01_L1P1-L1P4",
+   "cutscene": "pembuka",
+   "panel": [
+    "L1P1",
+    "L1P2",
+    "L1P3",
+    "L1P4"
+   ],
+   "teks": "Sepasang mata di balik visor, menyipit senang. <short pause> Sepasang lagi, berkedip terlalu sering. <short pause> Dan sepasang yang tidak berkedip sama sekali. <short pause> Di atas laut senja, ada empat titik kecil. Tiga di belakang, satu di depan.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 17
+  },
+  {
+   "berkas": "pembuka-02_L1P5-L1P7",
+   "cutscene": "pembuka",
+   "panel": [
+    "L1P5",
+    "L1P6",
+    "L1P7"
+   ],
+   "teks": "\"Sore, Karam. Anggap saja ini latihan tambahan. Tiga lawan satu, biar kamu cepat pintar.\" <short pause> Di kokpit, tangan Bayu mengencang di tuas. <short pause> Di kaca spion, tiga siluet. Matahari tepat di belakang mereka.",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 15
+  },
+  {
+   "berkas": "pembuka-03_L1P8-L2P2",
+   "cutscene": "pembuka",
+   "panel": [
+    "L1P8",
+    "L2P1",
+    "L2P2"
+   ],
+   "teks": "\"Mayor Wulan tahu soal ini?\" <short pause> \"Kamu pikir musuh nanti minta izin dulu sama Mayor Wulan?\" <short pause> Klik. Visornya menutup.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 10
+  },
+  {
+   "berkas": "penutup-01_L2P3-L2P4",
+   "cutscene": "penutup",
+   "panel": [
+    "L2P3",
+    "L2P4"
+   ],
+   "teks": "Malamnya, Bayu didudukkan di ruang periksa. Putih, dingin, dan satu dindingnya cermin. <short pause> Topi dan kacamatanya tidak mau ia lepas. Jadi kabelnya ditempel di sela-sela.",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 12
+  },
+  {
+   "berkas": "penutup-02_L2P5-L2P6",
+   "cutscene": "penutup",
+   "panel": [
+    "L2P5",
+    "L2P6"
+   ],
+   "teks": "\"Aneh. Kamu sudah bergerak sebelum alarmnya berbunyi. Saya ulang tiga kali, hasilnya sama.\" <short pause> Dokter membuka sebuah map. Terlalu tebal untuk kadet umur dua puluh tahun.",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 12
+  },
+  {
+   "berkas": "penutup-03_L2P7-L3P1",
+   "cutscene": "penutup",
+   "panel": [
+    "L2P7",
+    "L2P8",
+    "L3P1"
+   ],
+   "teks": "\"Di berkasmu ada catatan lama. Katanya, waktu kecil kamu pernah melihat cincin cahaya?\" <short pause> Tangan Bayu bergerak sendiri ke saku dadanya. <short pause> <laugh> \"Itu waktu saya hanyut, Dok. Umur saya baru enam tahun. Orang bilang saya cuma mengigau.\"",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 17
+  },
+  {
+   "berkas": "penutup-04_L3P2-L3P5",
+   "cutscene": "penutup",
+   "panel": [
+    "L3P2",
+    "L3P3",
+    "L3P4",
+    "L3P5"
+   ],
+   "teks": "\"Kalau sekarang? Masih suka kelihatan?\" <short pause> \"Nggak pernah lagi, Dok. Memangnya kenapa?\" <short pause> Dokter tidak menjawab. Ia melirik cermin, sekejap saja. <short pause> Di balik cermin itu ada ruangan gelap. Dan seseorang yang sejak tadi berdiri di sana.",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 17
+  },
+  {
+   "berkas": "penutup-05_L3P6-L3P8",
+   "cutscene": "penutup",
+   "panel": [
+    "L3P6",
+    "L3P7",
+    "L3P8"
+   ],
+   "teks": "Dagunya terangkat. Persis seperti Raka. <short pause> \"Terus awasi anak ini.\" <short pause> \"Dan jangan sampai dia tahu kenapa dia diterima di sini.\"",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 11
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "suara": "Enzo",
+ "gaya": {
+  "prolog": "One Indonesian storyteller telling a manga aloud, with a low-pitched voice and a crisp, eager delivery, natural and close to the listener, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Keep the same voice identity and the same distance to the microphone throughout. Begins low and secretive over a raging storm, grows urgent when the ship tilts, then becomes softer and softer until the end is almost a whisper. The mother is gentle and brave; the child is small and curious, not afraid."
+ },
+ "potongan": [
+  {
+   "berkas": "prolog-01_L1P1-L1P3",
+   "cutscene": "prolog",
+   "panel": [
+    "L1P1",
+    "L1P2",
+    "L1P3"
+   ],
+   "teks": "Malam itu laut sedang mengamuk. <short pause> Air merayap naik ke geladak, dan membawa pergi sepatu seorang anak. Cuma sebelah. <short pause> Yang aneh, radio tua di dinding masih saja menyala. Lagunya tenang sekali, seolah di luar tidak ada badai.",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 18
+  },
+  {
+   "berkas": "prolog-02_L1P4-L1P5",
+   "cutscene": "prolog",
+   "panel": [
+    "L1P4",
+    "L1P5"
+   ],
+   "teks": "\"Laut menyimpan nama, angin membawanya...\" <long pause> Di sudut geladak, seorang ibu mengikat anaknya ke tubuhnya sendiri, dengan selendang. Dua lilitan, lalu disimpul.",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 11
+  },
+  {
+   "berkas": "prolog-03_L1P6-L1P8",
+   "cutscene": "prolog",
+   "panel": [
+    "L1P6",
+    "L1P7",
+    "L1P8"
+   ],
+   "teks": "\"Sini, pegang Ibu yang kuat. Jangan lepas, ya, apa pun yang terjadi.\" <short pause> Lalu kapal itu miring... ...dan laut berdiri tegak di depan mereka, seperti dinding.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 13
+  },
+  {
+   "berkas": "prolog-04_L1P9-L2P1",
+   "cutscene": "prolog",
+   "panel": [
+    "L1P9",
+    "L2P1"
+   ],
+   "teks": "<breath> Mereka terapung. Sebelah tangan ibu mendekap anaknya, sebelah lagi menggenggam sebilah papan. <short pause> Tiap kali kepala anak itu tenggelam, badainya hilang. Senyap.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 11
+  },
+  {
+   "berkas": "prolog-05_L2P2-L2P3",
+   "cutscene": "prolog",
+   "panel": [
+    "L2P2",
+    "L2P3"
+   ],
+   "teks": "Lalu ia muncul lagi, dan semuanya kembali menderu. <short pause> Jauh di bawah kakinya, di tempat yang seharusnya paling gelap, <short pause> ada cahaya.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 11
+  },
+  {
+   "berkas": "prolog-06_L2P4-L2P6",
+   "cutscene": "prolog",
+   "panel": [
+    "L2P4",
+    "L2P5",
+    "L2P6"
+   ],
+   "teks": "\"Bu... kok lautnya menyala?\" <short pause> Ibu menarik kepala anak itu ke dadanya. \"Nggak apa-apa, jangan lihat ke sana. Lihat Ibu saja. Lihat Ibu.\" <short pause> Lampu kapal padam. Sekarang tinggal cahaya itu.",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 15
+  },
+  {
+   "berkas": "prolog-07_L2P7-L2P7",
+   "cutscene": "prolog",
+   "panel": [
+    "L2P7"
+   ],
+   "teks": "Lalu sebuah cincin terang muncul, mengelilingi mereka berdua, dan mengecil. Pelan sekali. Hampir sopan.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 7
+  },
+  {
+   "berkas": "prolog-08_L2P8-L2P9",
+   "cutscene": "prolog",
+   "panel": [
+    "L2P8",
+    "L2P9"
+   ],
+   "teks": "Jari ibu yang tadi gemetar, sekarang tenang. Ia berbisik. <short pause> \"Diam saja, Nak. Ibu di sini.\"",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 8
+  },
+  {
+   "berkas": "prolog-09_L2P10-L2P10",
+   "cutscene": "prolog",
+   "panel": [
+    "L2P10"
+   ],
+   "teks": "Radio di kapal masih terdengar. Makin jauh... makin jauh... lalu...",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 6
+  }
+ ]
+}

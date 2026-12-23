@@ -9,7 +9,7 @@ Simpan sebagai `vo/prolog.mp3`. Kira-kira 106 detik, 19 panel.
 **Gaya**
 
 ```text
-One Indonesian storyteller telling a manga aloud, natural and intimate, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Unhurried pace. Begins low and secretive over a raging storm, grows urgent when the ship tilts, then becomes softer and softer until the end is almost a whisper. The mother is gentle and brave; the child is small and curious, not afraid.
+One Indonesian storyteller telling a manga aloud, with a low-pitched voice and a crisp, eager delivery, natural and close to the listener, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Keep the same voice identity and the same distance to the microphone throughout. Begins low and secretive over a raging storm, grows urgent when the ship tilts, then becomes softer and softer until the end is almost a whisper. The mother is gentle and brave; the child is small and curious, not afraid.
 ```
 
 **Teks**
