@@ -2,6 +2,7 @@
 """Potong lembar CX menjadi lapisan siap gerak. Pakai: python3 manga/gerak/potong.py manga/fase-1/0-prolog [folder-keluaran]
 latar-N.png  : 9 kotak -> latar-1.png ... latar-18.png (garis tepinya dibuang)
 potongan-N.png: benda di atas hijau polos -> dinamai menurut potongan.json, dari kiri ke kanan di tiap sel
+"turunan" di potongan.json: potongan dari lapisan lain, kotak [kiri, atas, kanan, bawah] dari 0 sampai 1.
 Mencetak yang perlu dilihat mata: sel yang jumlah bendanya tidak cocok, benda yang menyentuh tepi, dan sisa hijau."""
 import json, os, sys
 import numpy as np
@@ -56,8 +57,11 @@ def potongan(png, nama, out):
     return peringatan
 
 if __name__ == '__main__':
-    d = sys.argv[1]; out = sys.argv[2] if len(sys.argv) > 2 else f'{d}/lapisan'; os.makedirs(out, exist_ok=True); nama = json.load(open(f'{d}/potongan.json'))
+    d = sys.argv[1]; out = sys.argv[2] if len(sys.argv) > 2 else f'{d}/lapisan'; os.makedirs(out, exist_ok=True); daftar = json.load(open(f'{d}/potongan.json')); nama = daftar['sel']
     for n in (1, 2):
         if os.path.exists(f'{d}/latar-{n}.png'): latar(f'{d}/latar-{n}.png', (n - 1) * 9 + 1, out); print(f'latar-{n}: 9 latar')
         if os.path.exists(f'{d}/potongan-{n}.png'):
             for x in potongan(f'{d}/potongan-{n}.png', nama[n - 1], out) or ['semua cocok']: print(f'potongan-{n}: {x}')
+    for n, t in daftar.get('turunan', {}).items():
+        f = f'{out}/{t["dari"]}.png'
+        if os.path.exists(f): a = Image.open(f); k = t['kotak']; a.crop([round(v * (a.width, a.height)[i % 2]) for i, v in enumerate(k)]).save(f'{out}/{n}.png')

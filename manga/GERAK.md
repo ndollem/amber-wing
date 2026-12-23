@@ -47,7 +47,7 @@ Waktu dalam detik sejak cutscene mulai.
 | 2 Sepatu | Dekat lantai | 430 | Percikan 2 sampai 7 pixel, hanya di dekat sepatu |
 | 3 Radio | Dekat | 480 | Tetes kecil, gelombang suara tipis. Lampu di depan, di tepi panel, tidak menutupi radio |
 | 4 Ruang kosong | Jauh | 70 | Debu satu pixel |
-| 5 Ibu mengikat | Sedang | 150 | Hujan di depan dan belakang. Orang berlari di depan lebih besar dan gelap, lewat sekali |
+| 5 Ibu mengikat | Sedang | 150 | Hujan di depan dan belakang. Tanpa orang berlari: gambarnya hanya sebatas lutut, jadi tidak proporsional di jarak ini |
 | 6 Jari | Sangat dekat | 1100 | Tetes air beberapa pixel. Tidak ada hujan atau daun |
 | 7 Kapal miring | Sedang | 110 | Bara satu sampai dua pixel |
 | 8 Dinding laut | Sangat jauh | 38 | Buih satu pixel, orang setinggi seperempat panel |
@@ -69,7 +69,7 @@ Untuk misi yang gambarnya sudah ada (1.1): dipisah lapisannya di sini seperti co
 | `fase-1/0-prolog/gerak.json` | Gerak panel 1 sampai 9 |
 | `fase-1/0-prolog/potongan.json` | Nama benda di tiap sel lembar potongan |
 
-Sudah dicoba utuh dengan gambar tiruan. Begitu gambar tahap 1 masuk:
+Tahap 1 (panel 1 sampai 9) sudah terpasang dengan gambar CX asli dan menunggu penilaian: https://claude.ai/artifact/S3VuGtU2Pp3dwNhTNzNfry (privat). Membangun ulang:
 
 ```text
 git merge origin/codex/manga

@@ -1,4 +1,115 @@
-[
- [["kapal"], ["ombak"], ["sepatu"], ["kaki-1", "kaki-2", "kaki-3"], ["radio"], ["lampu", "sangkar", "buntalan", "peti"], ["ibu-ikat", "selendang"], ["tangan-kiri", "tangan-kanan", "tangan-anak"], ["berdua-belakang"]],
- [["ibu-apung"], ["genggam"], ["anak-muncul", "bahu-ibu"], ["kaki-kanan", "kaki-kiri"], ["anak-punggung", "lengan-anak"], ["ibu-peluk", "anak-peluk"], ["mulut-tutup", "mulut-setengah", "mulut-buka"], ["tangan-tenang"], ["ibu-bisik", "anak-telinga"]]
-]
+{
+ "sel": [
+  [
+   [
+    "kapal"
+   ],
+   [
+    "ombak"
+   ],
+   [
+    "sepatu"
+   ],
+   [
+    "kaki-1",
+    "kaki-2",
+    "kaki-3"
+   ],
+   [
+    "radio"
+   ],
+   [
+    "lampu",
+    "sangkar",
+    "buntalan",
+    "peti"
+   ],
+   [
+    "ibu-ikat",
+    "selendang"
+   ],
+   [
+    "tangan-kiri",
+    "tangan-anak",
+    "tangan-kanan"
+   ],
+   [
+    "berdua-belakang"
+   ]
+  ],
+  [
+   [
+    "ibu-apung"
+   ],
+   [
+    "genggam"
+   ],
+   [
+    "anak-muncul",
+    "bahu-ibu"
+   ],
+   [
+    "kaki-kanan",
+    "kaki-kiri"
+   ],
+   [
+    "anak-punggung",
+    "lengan-anak"
+   ],
+   [
+    "ibu-peluk",
+    "anak-peluk"
+   ],
+   [
+    "mulut-tutup",
+    "mulut-setengah",
+    "mulut-buka"
+   ],
+   [
+    "tangan-tenang"
+   ],
+   [
+    "ibu-bisik",
+    "anak-telinga"
+   ]
+  ]
+ ],
+ "turunan": {
+  "dinding": {
+   "dari": "latar-8",
+   "kotak": [
+    0,
+    0,
+    1,
+    0.855
+   ]
+  },
+  "geladak": {
+   "dari": "latar-8",
+   "kotak": [
+    0,
+    0.855,
+    1,
+    1
+   ]
+  },
+  "ibu-apung": {
+   "dari": "ibu-ikat",
+   "kotak": [
+    0,
+    0,
+    1,
+    0.6
+   ]
+  },
+  "papan": {
+   "dari": "peti",
+   "kotak": [
+    0.1,
+    0.79,
+    0.62,
+    0.95
+   ]
+  }
+ }
+}

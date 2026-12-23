@@ -19,9 +19,9 @@ self.PemutarGerak = function (kanvas, berkas) {
 void main(){uv=a;vec2 p=(a-piv)*size;float w=angin.w<.5?1.-a.y:angin.w<1.5?a.y:angin.w<2.5?1.-a.x:a.x;w*=w;
 p+=w*angin.x*vec2(angin.w<1.5?1.:.35,angin.w<1.5?.35:1.)*(sin(t*angin.y+angin.z+(a.x+a.y)*3.)+.4*sin(t*angin.y*2.3+a.x*7.));
 p*=k;p=mat2(cos(r),sin(r),-sin(r),cos(r))*p+at;p=mat2(glob.x,glob.y,-glob.y,glob.x)*p+glob.zw;gl_Position=vec4(p*fit/view*vec2(2.,-2.),0.,1.);}`,
-  `in vec2 uv;out vec4 c;uniform sampler2D tex;uniform vec4 tint;uniform vec3 riak;uniform float t,pudar;
-vec4 tajam(vec2 u){vec2 n=vec2(textureSize(tex,0)),p=u*n,i=floor(p-.5)+.5,f=clamp((p-i-.5)/max(fwidth(p),vec2(1e-4))+.5,0.,1.);return texture(tex,(i+f)/n);}
-void main(){vec2 u=uv,q=floor(uv*160.);u.x+=sin(q.y*riak.y+t*riak.z)*riak.x;u.y+=cos(q.x*riak.y*.8+t*riak.z*.8)*riak.x*.6;vec4 o=tajam(u);if(pudar>0.){vec2 b=floor(uv*vec2(textureSize(tex,0))/2.);float d=(mod(b.x,2.)*2.+mod(b.x+b.y,2.)+.5)/4.;if((1.-uv.y)/pudar<d)o=vec4(0.);}c=vec4(o.rgb*tint.rgb,o.a)*tint.a;}`)
+  `in vec2 uv;out vec4 c;uniform sampler2D tex;uniform vec4 tint;uniform vec3 riak;uniform float t;uniform vec2 pudar;
+vec4 tajam(vec2 u){vec2 n=vec2(textureSize(tex,0)),p=u*n,i=floor(p-.5)+.5,f=clamp((p-i-.5)/max(fwidth(p),vec2(1e-4))+.5,0.,1.);return textureGrad(tex,(i+f)/n,dFdx(u),dFdy(u));}
+void main(){vec2 u=uv,q=floor(uv*160.);u.x+=sin(q.y*riak.y+t*riak.z)*riak.x;u.y+=cos(q.x*riak.y*.8+t*riak.z*.8)*riak.x*.6;vec4 o=tajam(u);if(pudar.x+pudar.y>0.){vec2 b=floor(uv*vec2(textureSize(tex,0))/2.);float d=(mod(b.x,2.)*2.+mod(b.x+b.y,2.)+.5)/4.;if((1.-uv.y)<d*pudar.x||min(uv.x,1.-uv.x)<d*pudar.y)o=vec4(0.);}c=vec4(o.rgb*tint.rgb,o.a)*tint.a;}`)
   const F = program(`in vec2 a;uniform vec2 view;uniform vec4 glob;uniform float fit;void main(){vec2 p=mat2(glob.x,glob.y,-glob.y,glob.x)*a+glob.zw;gl_Position=vec4(p*fit/view*vec2(2.,-2.),0.,1.);}`, `out vec4 c;uniform vec4 w;void main(){c=vec4(w.rgb*w.a,w.a);}`)
   // cahaya bertingkat dengan dither, supaya tetap pixel
   const C = program(`in vec2 a;out vec2 q;uniform vec2 view,at;uniform vec4 glob;uniform float fit,jari;void main(){q=a*2.-1.;vec2 p=q*jari+at;p=mat2(glob.x,glob.y,-glob.y,glob.x)*p+glob.zw;gl_Position=vec4(p*fit/view*vec2(2.,-2.),0.,1.);}`,
@@ -30,7 +30,7 @@ void main(){vec2 u=uv,q=floor(uv*160.);u.x+=sin(q.y*riak.y+t*riak.z)*riak.x;u.y+
   const kisi = []; for (let y = 0; y < 10; y++) for (let x = 0; x < 10; x++) for (const [i, j] of [[0, 0], [1, 0], [0, 1], [0, 1], [1, 0], [1, 1]]) kisi.push((x + i) / 10, (y + j) / 10)
   const vS = larik(S, kisi), vF = larik(F), vC = larik(C, [0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1]), T = {}
   g.enable(g.BLEND); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
-  const siap = Promise.all(Object.entries(berkas).map(([n, src]) => new Promise((ok, no) => { const i = new Image(); i.onload = () => { const t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, i); for (const [k, v] of [[g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, k, v); T[n] = { t, w: i.width, h: i.height }; ok() }; i.onerror = () => no(Error(n)); i.src = src })))
+  const siap = Promise.all(Object.entries(berkas).map(([n, src]) => new Promise((ok, no) => { const i = new Image(); i.onload = () => { const t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, i); g.generateMipmap(g.TEXTURE_2D); for (const [k, v] of [[g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, k, v); T[n] = { t, w: i.width, h: i.height }; ok() }; i.onerror = () => no(Error(n)); i.src = src })))
   let view = [1, 1], fit = 1, glob = [1, 0, 0, 0], redup = 1
   const umum = p => { g.useProgram(p.p); g.uniform2f(p.u('view'), ...view); g.uniform4f(p.u('glob'), ...glob); g.uniform1f(p.u('fit'), fit) }
   function bidang(p, w, a = 1) { umum(F); g.bindVertexArray(vF.v); g.bindBuffer(g.ARRAY_BUFFER, vF.b); g.bufferData(g.ARRAY_BUFFER, new Float32Array(p), g.DYNAMIC_DRAW); g.uniform4f(F.u('w'), w[0] * redup, w[1] * redup, w[2] * redup, a); g.drawArrays(g.TRIANGLES, 0, p.length / 2) }
@@ -50,7 +50,7 @@ void main(){vec2 u=uv,q=floor(uv*160.);u.x+=sin(q.y*riak.y+t*riak.z)*riak.x;u.y+
     }
     const [X, Y, z] = lewat(k, px, py, d), tinggi = l.tinggi * s * z, m = T[nama], p = l.pivot || [.5, .5], w = l.warna ? warna(l.warna) : [1, 1, 1], n = l.ulang || { n: 1, jarak: 0 }, gelap = kunci(l.kunci, 'terang', t, l.terang ?? 1) * redup
     if (l.alas) { const y = Y + (1 - p[1]) * tinggi - 3; bidang(segi(-700, y, 1400, 700), warna(l.alas)) }
-    umum(S); g.bindVertexArray(vS.v); g.bindTexture(g.TEXTURE_2D, m.t); g.uniform2f(S.u('size'), tinggi * m.w / m.h, tinggi); g.uniform2f(S.u('piv'), ...p); g.uniform2f(S.u('k'), l.balik ? -1 : 1, 1); g.uniform1f(S.u('r'), r + k.r); g.uniform1f(S.u('t'), t); g.uniform4f(S.u('tint'), w[0] * gelap, w[1] * gelap, w[2] * gelap, a); g.uniform4f(S.u('angin'), angin[0] * z, angin[1], angin[2], angin[3]); g.uniform3f(S.u('riak'), ...riak); g.uniform1f(S.u('pudar'), l.pudar || 0)
+    umum(S); g.bindVertexArray(vS.v); g.bindTexture(g.TEXTURE_2D, m.t); g.uniform2f(S.u('size'), tinggi * m.w / m.h, tinggi); g.uniform2f(S.u('piv'), ...p); g.uniform2f(S.u('k'), l.balik ? -1 : 1, 1); g.uniform1f(S.u('r'), r + k.r); g.uniform1f(S.u('t'), t); g.uniform4f(S.u('tint'), w[0] * gelap, w[1] * gelap, w[2] * gelap, a); g.uniform4f(S.u('angin'), angin[0] * z, angin[1], angin[2], angin[3]); g.uniform3f(S.u('riak'), ...riak); g.uniform2f(S.u('pudar'), l.pudar || 0, l.pudar_sisi || 0)
     for (let i = 0; i < n.n; i++) { g.uniform2f(S.u('at'), X + (i - (n.n - 1) / 2) * n.jarak * z, Y); g.drawArrays(g.TRIANGLES, 0, 600) }
   }
   // Ukuran butir selalu dari ukuran aslinya dalam meter dikali unit_per_meter panel, jadi close-up dan pemandangan jauh tetap proporsional
@@ -67,7 +67,7 @@ void main(){vec2 u=uv,q=floor(uv*160.);u.x+=sin(q.y*riak.y+t*riak.z)*riak.x;u.y+
     else if (b.jenis === 'gema') { const [X, Y] = lewat(k, b.x || 0, b.y || 0, d); for (let i = 0; i < 3; i++) { const u = (t * .45 + i / 3) % 1; cahaya([X, Y], 150 * z, warna(b.warna || '#ffb03a'), (1 - u) * .28 * kuat, (18 + u * 90) * z, 1.2) } }
   }
   /** permukaan air datar yang merayap: tepi bergelombang dan kilau mendatar */
-  function air(b, k, t) { const y = kunci(b.kunci, 'y', t, b.y ?? 60), a = b.a ?? .82, w = warna(b.warna || '#232a52'), q = [], c = [], r = []; for (let x = -330; x < 330; x += 6) { const h = Math.round(Math.sin(x * .031 + t * 1.3) * 5 + Math.sin(x * .083 - t * 1.9) * 2.5), [X, Y] = lewat(k, x, y + h, b.dalam || 0); q.push(...segi(X, Y, 7 * k.z, 500)); c.push(...segi(X, Y, 7 * k.z, 2)) } bidang(q, w, a); bidang(c, warna(b.buih || '#9fd0cb'), .8)
+  function air(b, k, t) { const y = kunci(b.kunci, 'y', t, b.y ?? 60), a = b.a ?? .82, w = warna(b.warna || '#232a52'), q = [], c = [], r = []; for (let x = -330; x < 330; x += 6) { const h = Math.round(Math.sin(x * .031 + t * 1.3) * 5 + Math.sin(x * .083 - t * 1.9) * 2.5), [X, Y] = lewat(k, x, y + h, b.dalam || 0); q.push(...segi(X, Y, 6 * k.z ** (1 + (b.dalam || 0)), 500)); c.push(...segi(X, Y, 6 * k.z ** (1 + (b.dalam || 0)), 2)) } bidang(q, w, a); bidang(c, warna(b.buih || '#9fd0cb'), .8)
     for (let i = 0; i < 34; i++) { const u = acak(i, 1), [X, Y] = lewat(k, ((acak(i, 2) * 660 + t * 9 * (1 + u)) % 660) - 330, y + 14 + u * u * 130, b.dalam || 0), l = 6 + u * 26; if (Math.sin(t * 2 + i * 1.7) > -.2) r.push(...segi(Math.round(X), Math.round(Y), l, 1 + (u > .6))) } bidang(r, warna(b.kilau || '#ffb03a'), .42) }
 
   /** satu panel pada detik t sejak panel itu mulai; masuk = 0..1 terbukanya bingkai */
