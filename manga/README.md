@@ -3,10 +3,10 @@
 Spoiler penuh. Setiap cutscene menjadi beberapa halaman manga berwarna bergaya pixel. Kamera berpindah dari panel ke panel lewat kode, tanpa mp4. Satu narator bercerita dan mengucapkan dialog semua tokoh.
 
 ## Giliranmu sekarang
-1. Raka 1 dan Bayu 3 sudah kamu pilih ([`raka-1.png`](desain/pilihan/raka-1.png), [`bayu-b-1.png`](desain/pilihan/bayu-b-1.png)). Buat lembar acuannya dengan [`desain/1-raka-bayu-prompt.txt`](desain/1-raka-bayu-prompt.txt), atau prompt Langkah B yang sudah kamu punya. Salah satu saja.
-2. Setelah keduanya OK, tempel [`desain/2-pendukung-prompt.txt`](desain/2-pendukung-prompt.txt).
+1. ~~Raka dan Bayu~~ sudah disetujui: [`raka.png`](desain/raka.png), [`bayu.png`](desain/bayu.png).
+2. **Sekarang:** tempel [`desain/2-pendukung-prompt.txt`](desain/2-pendukung-prompt.txt) ke CX untuk Gilang, Togar, Sekar, Ibu, Anak, dan Pipit.
 3. Uji satu halaman dulu: [`1.1-buka/hal-2`](fase-1/1.1-buka/hal-2-prompt.txt). Empat tokoh sekaligus, jadi ini ujian terberat. Kalau bagus, lanjut semua halaman di bawah, berurutan.
-4. Rekam VO dari `VO.md` tiap adegan. Tidak perlu menunggu gambar. Lewati dulu klip `h3-03` di 1.1 pembuka, karena kata "helm" menunggu naskah.
+4. Rekam VO dari `VO.md` tiap adegan. Tidak perlu menunggu gambar.
 
 Cara menyalin: buka berkas `.txt` di GitHub, tekan tombol salin, tempel utuh ke CX. Bisa juga cukup menulis ke CX: *"Baca dan kerjakan manga/fase-1/1.1-buka/hal-1-prompt.txt di branch claude/dazzling-ritchie-0w5tpo"*.
 
@@ -24,7 +24,7 @@ Cara menyalin: buka berkas `.txt` di GitHub, tekan tombol salin, tempel utuh ke 
 
 | # | Tahap | Siapa | Selesai kalau |
 |---|---|---|---|
-| 1 | Desain Raka dan Bayu: **sudah dipilih**, tinggal lembar acuan | Kamu di CX | `desain/raka.png` dan `bayu.png` disetujui |
+| 1 | Desain Raka dan Bayu | Kamu di CX | **Selesai**, disetujui 2026-12-23 |
 | 2 | Desain pendukung: Gilang, Togar, Sekar, Ibu, Anak, Pipit | Kamu di CX | Enam lembar disetujui |
 | 3 | **Uji**: 1.1 pembuka halaman 2 | Kamu di CX | Tokohnya konsisten, gayanya terasa pixel game, dan panelnya terasa dinamis |
 | 4 | Gambar dan VO Prolog dan 1.1 | Kamu | 9 halaman dan 47 klip |
@@ -95,5 +95,4 @@ Yang diedit hanya `gaya.json` dan `adegan.json`, lalu `python3 tools/manga.py`. 
 - Judul, tulisan suara, dan subtitle ditambahkan lewat kode, bukan di gambar, supaya dua bahasa. Pengecualian: tulisan yang menjadi petunjuk cerita, seperti SAJAP NUSANTARA.
 
 ## Menunggu sesi orkestrator
-- Bayu sekarang memakai topi kulit dan kacamata, tetapi dialog `1.1-04` masih menyebut "helm". Teks VO mengikuti naskah begitu diperbarui, dan `tools/manga.py` akan menandai baris yang berbeda.
 - Suara radio saat terbang dan petunjuk "bu bir soru" di 4.4 (lihat `docs/STATUS.md`).

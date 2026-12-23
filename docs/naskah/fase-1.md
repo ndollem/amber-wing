@@ -6,7 +6,7 @@ Spoiler. Gambar tiap adegan ada di `../CUTSCENES.md`, aturan bahasa di `../LOKAL
 
 > **TOKOH** `kode` **[pemicu saat terbang]** *(mimik, posisi, atau apa yang sedang ia lakukan)*, lalu ucapan Indonesia, lalu subtitle Inggris.
 
-*Buka* dan *Tutup* = cutscene bersuara. *Terbang* = radio saat bermain, muncul sesuai pemicunya, dan berhenti kalau pemain sedang dalam bahaya. Tanda `//` = ganti ke subtitle berikutnya dalam ucapan yang sama, tanpa jeda bicara. Pemicu yang diawali "Atau" menggantikan baris sebelumnya. Wajah Bayu tertutup helm, jadi perasaannya terbaca dari tangan, kepala, dan napasnya.
+*Buka* dan *Tutup* = cutscene bersuara. *Terbang* = radio saat bermain, muncul sesuai pemicunya, dan berhenti kalau pemain sedang dalam bahaya. Tanda `//` = ganti ke subtitle berikutnya dalam ucapan yang sama, tanpa jeda bicara. Pemicu yang diawali "Atau" menggantikan baris sebelumnya. Mata Bayu tidak pernah terlihat di balik kacamata terbangnya, jadi perasaannya terbaca dari mulut, tangan, dan condong badannya.
 
 **Tokoh pendukung:** **Gilang**, tangan kanan Raka, lucu dan ceroboh, pelaku sabotase. **Togar**, besar, pendiam, ikut-ikutan. **Mayor Wulan**, instruktur, keras tetapi adil.
 
@@ -70,7 +70,7 @@ Radio di kapal masih terdengar, makin jauh, lalu putus di tengah kata. Hitam. **
 
 Sangat dekat: tangan bersarung memegang sebuah foto kecil yang luntur, lalu memasukkannya ke saku dada. Terdengar seseorang bersenandung, lagu keroncong yang sama, berhenti di kata yang sama saat radio tadi putus. Tidak ada tulisan tahun. Anak itu sudah besar.
 
-Matahari rendah, langit amber, daun merah beterbangan melintasi aspal. Angin laut membunyikan tali tiang bendera: tek, tek, tek. Kamera menempel di aspal. Sepatu bot para senior berjajar seperti pilar, mengilap semua. Di sela-selanya, jauh di belakang, berdiri satu orang dengan helm tua yang kebesaran, menenteng tas.
+Matahari rendah, langit amber, daun merah beterbangan melintasi aspal. Angin laut membunyikan tali tiang bendera: tek, tek, tek. Kamera menempel di aspal. Sepatu bot para senior berjajar seperti pilar, mengilap semua. Di sela-selanya, jauh di belakang, berdiri satu orang dengan topi penerbang kulit yang kebesaran dan kacamata terbang bulat, menenteng tas.
 
 Raka berdiri paling depan, tangan di belakang punggung, syal merahnya rapi. Gilang di sampingnya dengan topi terbalik, mengunyah permen karet. Togar di belakang mereka, menghalangi matahari.
 
@@ -79,7 +79,7 @@ Raka berdiri paling depan, tangan di belakang punggung, syal merahnya rapi. Gila
 >
 > *See the one at the far end, Karam? That's yours. We saved it just for you.*
 
-Bayu menoleh. Di visornya terpantul sederet jet abu-abu yang baru dicat, lalu di ujung paling jauh, sebuah Pipit berkarat dengan ban yang agak kempis.
+Bayu menoleh. Di kedua kaca kacamatanya terpantul sederet jet abu-abu yang baru dicat, lalu di ujung paling jauh, sebuah Pipit berkarat dengan ban yang agak kempis.
 
 **GILANG** `1.1-02` *(menyikut Togar, bicara keras-keras supaya barisan belakang ikut dengar)*
 > Tahu nggak kenapa dipanggil Karam? Kapalnya karam, satu kapal hilang semua. // Eh, dia sendiri yang mengapung.
@@ -95,10 +95,10 @@ Beberapa kadet tertawa. Togar ikut nyengir setengah detik, lalu menunduk melihat
 
 Raka berjalan pergi. Gilang mundur mengikutinya sambil masih menghadap Bayu, mengetuk-ngetuk kepalanya sendiri.
 
-**GILANG** `1.1-04` *(menirukan orang tidur sambil memakai helm)*
-> Itu helm nggak pernah dilepas, ya? Jangan-jangan tidur juga dipakai?
+**GILANG** `1.1-04` *(membentuk kacamata dengan kedua tangan di depan matanya, lalu pura-pura mendengkur)*
+> Itu topi sama kacamata nggak pernah dilepas, ya? Jangan-jangan tidur juga dipakai?
 >
-> *Do you ever take that helmet off? Don't tell me you sleep in it.*
+> *Do you ever take off that cap and goggles? Don't tell me you sleep in them.*
 
 **BAYU** `1.1-05` *(mengangkat tas ke bahu, nadanya datar, dan terus berjalan ke arah Pipit)*
 > Kadang-kadang. Kalau kalian lagi berisik.
@@ -195,7 +195,7 @@ Lapangan sudah kosong. Dari jauh terdengar para senior tertawa di kantin. Bayu d
 >
 > *How did you even finish? By my math, that engine should've died at the third turn.*
 
-**BAYU** `1.1-20` *(kakinya berhenti berayun, helmnya pelan-pelan menoleh ke Sekar)*
+**BAYU** `1.1-20` *(kakinya berhenti berayun, kepalanya pelan-pelan menoleh ke Sekar, kaca bulat itu memantulkan wajah Sekar dua kali)*
 > Sebentar. Jadi kamu tahu mesinnya bakal mati, dan kamu diam saja?
 >
 > *Hang on. So you knew the engine was going to die, and you just kept quiet?*
@@ -365,7 +365,7 @@ Sangat dekat: sepasang mata Gilang di balik visor, menyipit senang. Potong. Mata
 
 Di kokpit, tangan Bayu mengencang di tuas. Ia melirik kaca spion: tiga siluet, matahari di belakang mereka.
 
-**BAYU** `1.3-02` *(berusaha terdengar biasa, tetapi napasnya di dalam helm mulai cepat)*
+**BAYU** `1.3-02` *(berusaha terdengar biasa, tetapi sudut mulutnya menegang dan napasnya mulai cepat)*
 > Mayor Wulan tahu soal ini?
 >
 > *Does Major Wulan know about this?*
@@ -430,7 +430,7 @@ Sekarang tinggal berdua. Matahari menyentuh laut. Dua bayangan jet saling mengej
 
 ### Tutup: ruang periksa, malam
 
-Putih, dingin, simetris. Jam dinding berdetak. Bayu duduk di ranjang periksa tepat di tengah gambar, helmnya masih terpasang dan berkabel-kabel, kakinya tidak sampai ke lantai. Dokter di sampingnya, wajahnya terpotong tepi bingkai. Seluruh dinding belakang berupa cermin.
+Putih, dingin, simetris. Jam dinding berdetak. Bayu duduk di ranjang periksa tepat di tengah gambar, topi dan kacamatanya tidak mau ia lepas, kabel-kabel ditempel di sela telinga topinya, kakinya tidak sampai ke lantai. Dokter di sampingnya, wajahnya terpotong tepi bingkai. Seluruh dinding belakang berupa cermin.
 
 **DOKTER** `1.3-13` *(menyobek kertas hasil dari mesin, lalu menyandingkannya dengan dua lembar sebelumnya)*
 > Aneh. Kamu sudah bergerak sebelum alarmnya berbunyi. Saya ulang tiga kali, hasilnya sama.
@@ -573,14 +573,14 @@ Di pinggir layar, sekilas saja: seseorang bersyal berjalan menjauh dari kotak tu
 
 ### Tutup: bengkel, pagi
 
-Cahaya pagi masuk miring lewat jendela berdebu. Bayu tertidur di atas tumpukan ban, helmnya miring. Sekar belum tidur sama sekali: masih berbaju kemarin, tiga gelas kopi kosong di meja. Di layar kecil di depannya, garis rekaman terbang bergerak datar. Ia mengetuk layar itu, lalu menendang pelan sepatu Bayu supaya bangun.
+Cahaya pagi masuk miring lewat jendela berdebu. Bayu tertidur di atas tumpukan ban, kacamatanya miring, mulutnya sedikit terbuka. Sekar belum tidur sama sekali: masih berbaju kemarin, tiga gelas kopi kosong di meja. Di layar kecil di depannya, garis rekaman terbang bergerak datar. Ia mengetuk layar itu, lalu menendang pelan sepatu Bayu supaya bangun.
 
 **SEKAR** `1.4-15` *(memutar layar ke arah Bayu, tidak bercanda kali ini)*
 > Tadi aku mau lihat rekaman terbangmu, penasaran sama cahaya itu. Tapi kosong. // Semalam penuh, nggak ada isinya.
 >
 > *I went to pull your flight recording, I wanted to see that light. But it's blank. // The whole night, there's nothing there.*
 
-Bayu duduk, membetulkan helmnya, dan mendekatkan kepala ke layar.
+Bayu duduk, membetulkan kacamatanya, dan mendekatkan kepala ke layar.
 
 **BAYU** `1.4-16` *(berharap jawabannya iya)*
 > Mungkin ikut rusak waktu listriknya mati?
@@ -792,7 +792,7 @@ Bayu memungut syal merah itu dari air dan memerasnya. Ia mengalungkannya kembali
 
 Raka menatap tangan itu lama sekali. Lalu menyambutnya.
 
-Hening. Beberapa gambar diam: helm tua di atas bangku kosong, menetes. Ember bekas mencuci pesawat, penuh air hujan. Papan nilai di aula, dua puluh lampu hijau dan satu lampu yang sekarang merah.
+Hening. Beberapa gambar diam: topi penerbang tua di atas bangku kosong, telinganya terkulai, menetes. Ember bekas mencuci pesawat, penuh air hujan. Papan nilai di aula, dua puluh lampu hijau dan satu lampu yang sekarang merah.
 
 ### Lapangan upacara, keesokan harinya
 
@@ -814,7 +814,7 @@ Tepuk tangan berhenti tidak serempak. Di barisan depan, Gilang menunduk.
 
 Gumaman di tribun. Mayor Wulan menatap lurus ke depan, tetapi matanya berkaca-kaca.
 
-**RAKA** `1.5-29` *(sekarang ia mencari helm tua itu di barisan paling belakang, dan menemukannya)*
+**RAKA** `1.5-29` *(sekarang ia mencari topi tua itu di barisan paling belakang, dan menemukannya)*
 > Karam tahu semua itu waktu dia belok. Dia tahu dia bakal gugur. // Dan dia tetap datang menjemputku.
 >
 > *Karam knew all of that when he turned around. He knew it would cost him everything. // And he still came to get me.*
@@ -847,7 +847,7 @@ Satu detik yang panjang. Lalu Togar memberi hormat. Lalu Gilang, sambil menangis
 >
 > *Karam! Karam! Karam!*
 
-Kamera naik di belakang helm tua itu dan melihat apa yang Bayu lihat: seluruh lapangan memberi hormat kepadanya. Sekar menyikutnya, tertawa, pipinya basah. Bayu pelan-pelan membalas hormat itu.
+Kamera naik di belakang topi tua itu dan melihat apa yang Bayu lihat: seluruh lapangan memberi hormat kepadanya. Sekar menyikutnya, tertawa, pipinya basah. Bayu pelan-pelan membalas hormat itu.
 
 Raka tersenyum. Lalu senyumnya hilang. Matanya bergeser ke atas, melewati bahu Bayu. Satu per satu teriakan berhenti. Satu per satu wajah mendongak. Kita cuma melihat wajah mereka, tidak pernah apa yang mereka lihat. Angin mati. Bendera jatuh lemas di tiangnya.
 
