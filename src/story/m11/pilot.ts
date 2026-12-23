@@ -22,7 +22,7 @@ export function makePilot(race: Race, h: Habit, seed = 1) {
     const dist = Math.hypot(tx - f.pos.x, tz - f.pos.z), err = wrap(Math.atan2(-(tx - f.pos.x), -(tz - f.pos.z)) - f.yaw)
     queue.push({ t, x: clamp(-err * 2.4, -1, 1), y: clamp((-(ty - f.pos.y) / Math.max(120, dist)) * 2.2, -1, 1) })
     while (queue.length && queue[0].t <= t - h.late) { const q = queue.shift()!; x = q.x; y = q.y }
-    burning = h.burn === 2 ? race.next >= 1 : h.burn === 1 && Math.abs(err) < 0.25 && !race.cough && race.next >= 1 && (burning ? race.heat < 0.82 : race.heat < 0.15)
+    burning = h.burn === 2 ? race.next >= 1 : h.burn === 1 && Math.abs(err) < 0.25 && !race.motor.cough && race.next >= 1 && (burning ? race.motor.heat < 0.82 : race.motor.heat < 0.15)
     const w = (a: number) => h.shake * Math.sin(t * a + seed * 1.7) * Math.sin(t * a * 0.37 + seed * 2.9)
     return { x: clamp(x + w(2.1), -1, 1), y: clamp(y + w(1.7), -1, 1), ax: 0, ay: 0, burner: burning, top: false, cockpit: false }
   }

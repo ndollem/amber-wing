@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { TUNING, type Level } from '../../difficulty'
 import { Flight, PIPIT, clamp, damp, lerp, type Input } from '../../flight'
 import { heightAt } from '../../world'
+import { PipitEngine } from '../pipit'
 import { GATE, RUNWAY, STEP, STRAIT, wrap, type Line } from './course'
 
 export type Rival = 'raka' | 'togar' | 'gilang'
@@ -12,7 +13,7 @@ const SPEC: Record<Rival, { fast: number; slow: number; lane: number; go: number
 }
 /** Pipit mulai bergerak, lalu mengangkat hidung pada laju ini */
 const ROLL_AT = 3.2, LIFT = 66
-const COUGH = 2.6, MOCK_TIME = 3.4
+const MOCK_TIME = 3.4
 
 export interface Jet { who: Rival; s: number; speed: number; lane: number; pos: THREE.Vector3; yaw: number; pitch: number; bank: number; burn: number; done: number }
 type Phase = 'antre' | 'lari' | 'terbang' | 'finis' | 'habis'
@@ -27,13 +28,12 @@ export class Race {
   time = 0; left = 0; t = 0
   /** gerbang berikutnya 0..7, 8 = finis */
   next = 0
-  /** panas mesin 0..1, dan sisa batuk setelah kepanasan */
-  heat = 0; cough = 0
+  motor = new PipitEngine()
   /** jarak tempuh pemain di garis balap */
   s = 0
   strait = false; missed = 0; scrapes = 0; retries = 0
   rivals: Jet[] = (['raka', 'togar', 'gilang'] as const).map(who => ({ who, s: 0, speed: 0, lane: 0, pos: new THREE.Vector3(), yaw: 0, pitch: 0, bank: 0, burn: 0, done: 0 }))
-  on: { gate?: (n: number, bonus: number) => void; miss?: (n: number, cost: number) => void; lift?: () => void; strait?: () => void; cough?: () => void; scrape?: (at: THREE.Vector3, nx: number, nz: number) => void; finish?: () => void; timeout?: () => void } = {}
+  on: { gate?: (n: number, bonus: number) => void; miss?: (n: number, cost: number) => void; lift?: () => void; strait?: () => void; scrape?: (at: THREE.Vector3, nx: number, nz: number) => void; finish?: () => void; timeout?: () => void } = {}
   private saves: Save[] = []; private inside = 0; private scrapeT = 0; private mockT = 0; private mock = 0
   constructor(public line: Line, public level: Level) { this.reset() }
 
@@ -43,7 +43,7 @@ export class Race {
     return ((b - a) / PIPIT.cruise) * TUNING[this.level].race.time
   }
   reset(level = this.level, quick = false) {
-    this.level = level; this.phase = 'antre'; this.t = quick ? ROLL_AT - 0.8 : 0; this.time = this.next = this.s = this.heat = this.cough = this.missed = this.scrapes = this.retries = 0; this.strait = false
+    this.level = level; this.phase = 'antre'; this.t = quick ? ROLL_AT - 0.8 : 0; this.time = this.next = this.s = this.missed = this.scrapes = this.retries = 0; this.strait = false; this.motor.reset()
     this.f = new Flight({ ...PIPIT }); this.f.pos.set(RUNWAY.start, RUNWAY.y + 4.5, RUNWAY.z); this.f.yaw = -Math.PI / 2; this.f.speed = 0
     this.left = this.budget(0) + 8; this.saves = []; this.mockT = this.mock = this.inside = 0
     this.rivals.forEach((r, i) => { r.s = 60 + i * 38; r.speed = r.done = 0; r.lane = (i - 1) * 11; this.rail(r, 0) })
@@ -54,7 +54,7 @@ export class Race {
     if (!k) { const c = this.retries; this.reset(this.level, true); this.retries = c + 1; return }
     const g = this.line.gates[n - 1], f = (this.f = new Flight({ ...PIPIT }))
     f.pos.set(g.x, g.y, g.z); f.yaw = g.yaw; this.s = k.s; this.time = k.time; this.left = Math.max(k.left, this.budget(n) * 1.1); this.strait = k.strait
-    this.heat = this.cough = this.inside = this.mock = this.mockT = 0; this.retries++; this.phase = 'terbang'
+    this.motor.reset(); this.inside = this.mock = this.mockT = 0; this.retries++; this.phase = 'terbang'
     this.rivals.forEach((r, i) => { r.s = k.rivals[i]; r.done = 0; r.speed = 110; this.rail(r, 0) })
   }
 
@@ -91,11 +91,7 @@ export class Race {
     if (over) { // setelah finis: jet lurus dan naik pelan sendiri
       const j = this.at(this.s + 200); x = clamp(wrap(f.yaw - this.line.yaw[j]) * 1.5, -0.5, 0.5); y = clamp((f.pos.y - 130) / 120, -0.4, 0.4)
     }
-    const burner = inp.burner && !this.cough && !over
-    this.heat = clamp(this.heat + (burner ? dt / T.heat : -dt / 6), 0, 1)
-    if (this.cough > 0) this.cough = Math.max(0, this.cough - dt)
-    else if (this.heat >= 1) { this.cough = COUGH; this.on.cough?.() }
-    f.power = this.cough ? 0.74 : 1
+    const burner = this.motor.step(dt, inp.burner && !over, T.heat, f)
 
     // selat: tebing di depan tidak mengangkat jet, dan jet dibantu tetap di tengah
     const dx = f.pos.x - STRAIT.x, dz = f.pos.z, err = wrap(Math.PI - f.yaw - clamp(dx / 230, -0.45, 0.45))

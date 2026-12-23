@@ -23,7 +23,7 @@ export function makeProps(scene: THREE.Scene, uniforms: Uniforms, list: Box[]) {
     glslVersion: THREE.GLSL3, uniforms, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8,
     vertexShader: COMMON + /* glsl */ `
     in vec3 aCol; in vec2 aFx; out vec3 n, wp; flat out vec3 col; flat out float glow;
-    void main(){ col = aCol; glow = aFx.y; n = normal; wp = position; wp.y += aFx.x * sin(uTime * 7.0 + wp.x) * 1.2; gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0); }`,
+    void main(){ col = aCol; glow = aFx.y; n = mat3(modelMatrix) * normal; wp = (modelMatrix * vec4(position, 1.0)).xyz; wp.y += aFx.x * sin(uTime * 7.0 + wp.x) * 1.2; gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0); }`,
     fragmentShader: COMMON + FRAG + /* glsl */ `
     in vec3 n, wp; flat in vec3 col; flat in float glow; out vec4 o;
     void main(){

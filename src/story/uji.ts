@@ -11,7 +11,7 @@ console.log(`1.1: garis ${line.finish} m, gerbang di ${line.gates.map(g => g.s).
 for (const level of LEVELS) for (const [name, habit] of Object.entries(HABITS)) {
   const runs = Array.from({ length: name === 'rapi' ? 1 : 6 }, (_, k) => {
     const race = new Race(line, level), pilot = makePilot(race, habit, k + 1); let thin = 1e9, low = 1e9, gap = 0, cough = 0
-    race.on.cough = () => { cough++ }; race.on.timeout = () => race.retry()
+    race.motor.onCough = () => { cough++ }; race.on.timeout = () => race.retry()
     for (let i = 0; i < 60 * 400 && race.phase !== 'finis' && race.retries < 12; i++) {
       race.step(1 / 60, pilot(1 / 60))
       if (race.phase === 'terbang') { if (race.time > 3) thin = Math.min(thin, race.left); low = Math.min(low, race.f.pos.y - Math.max(0, heightAt(race.f.pos.x, race.f.pos.z))) }

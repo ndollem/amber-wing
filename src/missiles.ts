@@ -11,7 +11,7 @@ const RELOAD = 1.5, GAP = 0.16, LIFE = 6, PUFF_EVERY = 5.5
 const FUSE = 15
 interface Missile { prey: Enemy | null; mesh: THREE.Group; mark: THREE.Object3D; ground: boolean; /** ketinggian saat ditembakkan */ top: number; on: boolean; t: number; speed: number; dir: THREE.Vector3; target: THREE.Vector3; puff: number }
 
-export function makeMissiles(scene: THREE.Scene, fx: Fx, enemies: Enemies, build: () => THREE.Group, buildMark: () => THREE.Object3D, onHit: (p: THREE.Vector3) => void) {
+export function makeMissiles(scene: THREE.Scene, fx: Fx, enemies: Enemies, build: () => THREE.Group, buildMark: () => THREE.Object3D, onHit: (p: THREE.Vector3) => void, /** false = jatah misi, tidak terisi lagi */ refill = true) {
   const pool: Missile[] = Array.from({ length: AMMO * 2 }, () => {
     const mesh = build(); mesh.visible = false
     const mark = buildMark(); mark.visible = false; scene.add(mesh, mark)
@@ -33,7 +33,7 @@ export function makeMissiles(scene: THREE.Scene, fx: Fx, enemies: Enemies, build
     },
     step(dt: number) {
       gap = Math.max(0, gap - dt)
-      if (api.ammo < AMMO) { api.reload += dt / RELOAD; if (api.reload >= 1) { api.ammo++; api.reload = 0 } }
+      if (refill && api.ammo < AMMO) { api.reload += dt / RELOAD; if (api.reload >= 1) { api.ammo++; api.reload = 0 } }
       for (const m of pool) {
         if (!m.on) continue
         m.t += dt; m.speed = Math.min(m.ground ? 430 : 640, m.speed + (m.t > 0.12 ? 520 : 0) * dt)
