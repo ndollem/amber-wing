@@ -5,7 +5,8 @@
   "suara": "Angin laut, tali tiang bendera berbunyi tek tek tek. Senandung pendek di panel pertama, putus di kata yang sama dengan prolog.",
   "halaman": [
     {
-      "tata": "L3-bawah",
+      "tata": "buka-1",
+      "keluar": "In Panel 2 Bayu's elbow and the hanging strap of his cap reach out below the bottom border, over the top edge of Panel 3. In Panel 3 the nearest boot's toe pushes over the bottom page margin.",
       "suasana": "Early morning on the apron of an island air academy. Low sun, amber sky, crimson leaves blowing across the tarmac.",
       "tokoh": ["bayu"],
       "panel": [
@@ -28,7 +29,8 @@
       ]
     },
     {
-      "tata": "L4-atas",
+      "tata": "buka-2",
+      "keluar": "In Panel 1 Raka is the largest figure: his legs and boots step out below the bottom border, down into the gap between the round Panel 2 and Panel 3, as if he owned the page. His face and raised chin stay inside Panel 1. In Panel 3 Gilang's pointing arm breaks through the right border over the edge of Panel 4.",
       "suasana": "Same morning apron, low amber sun behind the seniors, freshly painted grey jets in a row in the background.",
       "tokoh": ["raka", "gilang", "togar", "bayu", "pipit"],
       "panel": [
@@ -57,7 +59,8 @@
       ]
     },
     {
-      "tata": "L4-kotak",
+      "tata": "buka-3",
+      "keluar": "In Panel 1 Raka's scarf and elbow burst through the right border over the left edge of Panel 2. In Panel 2 Gilang's kicked-back foot steps out below the bottom border over the top edge of Panel 3.",
       "suasana": "Same morning apron, amber light, crimson leaves in the wind.",
       "tokoh": ["raka", "bayu", "gilang", "togar"],
       "panel": [
@@ -85,7 +88,8 @@
       ]
     },
     {
-      "tata": "L4-atas",
+      "tata": "buka-4",
+      "keluar": "In Panel 1 the Pipit's blunt nose and one sagging front wheel stick out below the bottom border, over the top edge of Panel 3. In Panel 3 Sekar's arm with the spanner reaches out below the bottom border, over the top right corner of Panel 4.",
       "suasana": "Far end of the apron, warm morning light, sea and crimson-forested islands behind the aircraft.",
       "tokoh": ["pipit", "bayu", "sekar"],
       "teks": "SAJAP NUSANTARA",

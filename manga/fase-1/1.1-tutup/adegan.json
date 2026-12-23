@@ -5,7 +5,8 @@
   "suara": "Mesin panas berbunyi tik, tik, tik. Tawa samar dari kantin. Panel terakhir: semua suara hilang.",
   "halaman": [
     {
-      "tata": "L4-atas",
+      "tata": "tutup-1",
+      "keluar": "In Panel 1 Bayu's dangling legs hang out below the bottom border, over the top edge of Panel 3. In Panel 4 Sekar's hand offering the tea reaches over the right page margin.",
       "suasana": "Late afternoon, empty apron, long violet shadows, deep amber sky over the sea.",
       "tokoh": ["bayu", "sekar", "pipit"],
       "panel": [
@@ -33,7 +34,8 @@
       ]
     },
     {
-      "tata": "L4-bawah",
+      "tata": "tutup-2",
+      "keluar": "In Panel 1 Sekar's outstretched oily hand crosses the right border over the left edge of Panel 2. Nothing touches Panel 4: it is perfectly calm and closed.",
       "suasana": "Sunset turning to dusk over the sea, deepest amber. The last panel is entirely in calm monochrome amber tones.",
       "tokoh": ["sekar", "bayu", "pipit"],
       "panel": [

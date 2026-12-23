@@ -5,7 +5,8 @@
   "suara": "Ombak, lambung besi, radio keroncong berkeresek dari awal sampai akhir. Kunci: lagunya putus di tengah kata tepat saat layar hitam.",
   "halaman": [
     {
-      "tata": "L4-kotak",
+      "tata": "prolog-1",
+      "keluar": "In Panel 3 the loose end of the mother's wet shawl whips out past the right border and over the left edge of Panel 4. In Panel 4 sea foam bursts over the outer page margin.",
       "suasana": "Night storm on the deck of an old iron passenger ferry. Only light: a swinging oil lamp, small and warm, against black-violet rain and sea. No visible date, no ship name.",
       "tokoh": ["ibu", "anak"],
       "panel": [
@@ -35,7 +36,8 @@
       ]
     },
     {
-      "tata": "L4-kiri",
+      "tata": "prolog-2",
+      "keluar": "In Panel 1 the mother's long shawl drifts out past the right border and over the lower left corner of Panel 2.",
       "suasana": "Open sea at night, storm above, silence below. Deep navy and violet water. A soft amber light, far below, gradually becomes the only colour.",
       "tokoh": ["ibu", "anak"],
       "panel": [
@@ -63,7 +65,8 @@
       ]
     },
     {
-      "tata": "L3-atas",
+      "tata": "prolog-3",
+      "keluar": "None. This page is completely still, nothing leaves its panel.",
       "suasana": "Same sea, but the storm feels far away. The ship is dark. Amber light from below is the only light source.",
       "tokoh": ["ibu", "anak"],
       "panel": [

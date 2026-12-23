@@ -5,7 +5,7 @@ Buat SATU gambar halaman manga dengan alat pembuat gambar (image generation) baw
 BRANCH: codex/manga. Kalau belum ada, buat dari claude/dazzling-ritchie-0w5tpo. Kalau sudah ada, gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
 
 GAMBAR ACUAN (buka semuanya, lalu sertakan sebagai gambar acuan saat membuat gambar):
-- manga/tata-letak/L3-bawah.png : susunan panel. Ikuti letak dan ukuran kotaknya, jangan tiru warna abunya.
+- manga/tata-letak/buka-1.png : susunan panel. Ikuti bentuk, kemiringan, dan letaknya. Warna abunya cuma tempat gambar.
 - docs/codex/acuan/game-kepulauan.png : gaya pixel dan warna dunia game.
 - manga/desain/bayu.png : desain BAYU yang sudah disetujui. Wajib sama persis.
 Kalau salah satu berkas desain tokoh belum ada, berhenti dan sebutkan yang kurang. Jangan mengarang desainnya.
@@ -19,9 +19,11 @@ Characters have the warmth of a hand-drawn Japanese animated feature film: soft 
 Colour world: amber-gold and violet skies, violet shadows, teal sea, crimson and orange foliage. Never a blue sky, never green trees.
 
 PAGE
-Landscape 3:2 page, 1536x1024 or larger. Exactly 3 panels: two equal panels side by side in the top half; one wide panel across the whole bottom half. Read left to right, top to bottom.
-Panels are perfect upright rectangles with straight edges, separated by plain cream gutters (#fff6e6). Nothing crosses from one panel into another, because each panel is shown separately by a moving camera.
-Every panel must work alone as a full-screen picture: complete background, clear focal point, no important detail in its bottom fifth (subtitles go there).
+Landscape 3:2 page, 1536x1024 or larger. Exactly 3 panels: top row: a small slanted panel on the left and a wider one on the right; below them one very large panel across the whole page whose top edge rises to the right. Read left to right, top to bottom.
+Dynamic modern manga layout, not a comic-strip grid. Follow the panel shapes of the attached layout image: slanted trapezoids, uneven polygons, round panels and edge-to-edge panels, each with a clean dark navy border line and cream gutters (#fff6e6) between them.
+Energetic composition inside the panels: strong foreshortening, varied distance and camera height, diagonals that push the eye toward the next panel. Calm moments stay level and open.
+BREAKOUT: a figure named under BREAKOUT is drawn in front of its own panel border, with a crisp outline, spilling over the gutter exactly as described. It is one continuous body, never cut by the border line, never duplicated. Nothing else leaves its panel.
+Apart from the breakout, every panel must work alone as a full-screen picture: complete background, clear focal point, no important detail in its bottom fifth (subtitles go there), and no important detail hidden behind a breakout.
 No speech bubbles, no captions, no sound-effect lettering, no numbers, no watermark, no signature.
 No lettering of any kind anywhere on the page.
 
@@ -35,10 +37,14 @@ PANELS
 Panel 1: Extreme close-up of a worn flight glove holding a small old photograph, badly faded by sea water: only the blurred shape of a small child is left, the face is just a pale stain. No writing visible.
 Panel 2: Bayu seen from the chest up at a slight side angle, sliding the photograph into his chest pocket. Old leather cap, round goggles reflecting the amber morning sky, a faint humming half-smile. A crimson leaf drifts past.
 Panel 3: Camera lying on the tarmac, extreme low angle. A row of tall polished black boots of senior cadets stands like pillars across the frame, close and huge. In the gap between them, far away and tiny, Bayu stands alone holding an old duffel bag. Long shadows, crimson leaves.
+
+BREAKOUT
+In Panel 2 Bayu's elbow and the hanging strap of his cap reach out below the bottom border, over the top edge of Panel 3. In Panel 3 the nearest boot's toe pushes over the bottom page margin.
 """
 
 PERIKSA HASILNYA SEBELUM DISIMPAN, ulangi kalau ada yang gagal (paling banyak 4 kali, lalu tunjukkan yang terbaik dan sebutkan kekurangannya):
-- Panelnya tepat 3, kotak lurus, urutannya benar, tidak ada gambar yang menyeberang ke panel lain.
+- Panelnya tepat 3, urutannya benar, bentuk dan kemiringannya mengikuti gambar tata letak.
+- Yang keluar dari garis panel hanya yang disebut di BREAKOUT, utuh, tidak terpotong garis, dan tidak menutupi wajah atau hal penting di panel lain.
 - Tokoh sama dengan gambar acuannya, dan sama di semua panel. Tangan dan jari wajar.
 - Mata Bayu tidak terlihat di panel mana pun.
 - Terasa pixel art dari game acuan, bukan ilustrasi halus. Tidak ada langit biru atau pohon hijau.

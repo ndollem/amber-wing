@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Bangun berkas cutscene manga dari adegan.json: prompt per halaman, lembar rekaman VO, dan gambar tata letak.
-Pakai: python3 tools/manga.py   (butuh Pillow hanya kalau gambar tata letak belum ada)
+Pakai: python3 tools/manga.py   (butuh Pillow)
 Sekalian memeriksa: dialog naskah lengkap dan utuh dalam dua bahasa, subtitle paling panjang 100 huruf, klip VO tidak kepanjangan."""
-import glob, json, os, re, sys
+import glob, json, math, os, re, sys
+from PIL import Image, ImageChops, ImageDraw
 
 AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 M = f'{AKAR}/manga'
@@ -19,18 +20,24 @@ def naskah(fase):
     t = open(f'{AKAR}/docs/naskah/fase-{fase}.md').read()
     return {k: (i, e) for k, i, e in re.findall(r'^\*\*[^*\n]+\*\* `([^`]+)`.*\n> (.+)\n>\n> \*(.+)\*$', t, re.M)}
 
+def titik(b):
+    """sudut panel dalam persen halaman 3:2; {"bulat": [x, y, jari-jari dalam persen tinggi]} jadi lingkaran"""
+    if isinstance(b, list): return b
+    x, y, r = b['bulat']; return [[x + r / 1.5 * math.cos(a * math.pi / 32), y + r * math.sin(a * math.pi / 32)] for a in range(64)]
+
 def tata_letak():
+    W, H = 1536, 1024
     for n, t in G['tata'].items():
-        p = f'{M}/tata-letak/{n}.png'
-        if os.path.exists(p): continue
-        from PIL import Image, ImageDraw
-        W, H = 1536, 1024; im = Image.new('RGB', (W, H), '#fff6e6'); d = ImageDraw.Draw(im)
-        for x, y, w, h in t['kotak']: d.rectangle([x * W / 100, y * H / 100, (x + w) * W / 100, (y + h) * H / 100], fill='#8f8ca4', outline='#1c1e39', width=4)
-        im.save(p)
+        im = Image.new('RGB', (W, H), '#fff6e6'); d = ImageDraw.Draw(im); isi = Image.new('L', (W, H))
+        for i, b in enumerate(t['bentuk'], 1):
+            xy = [(x * W / 100, y * H / 100) for x, y in titik(b)]; satu = Image.new('L', (W, H)); ImageDraw.Draw(satu).polygon(xy, fill=255)
+            if ImageChops.multiply(isi, satu).getbbox(): salah.append(f'tata {n}: panel {i} bertumpuk dengan panel lain')
+            isi = ImageChops.lighter(isi, satu); d.polygon(xy, fill='#8f8ca4', outline='#1c1e39', width=5)
+        im.save(f'{M}/tata-letak/{n}.png')
 
 def prompt(jalur, a, n, h):
-    dok = f'manga/{jalur}'; t = G['tata'][h['tata']]; jml = len(t['kotak'])
-    acuan = [f'manga/tata-letak/{h["tata"]}.png : susunan panel. Ikuti letak dan ukuran kotaknya, jangan tiru warna abunya.', 'docs/codex/acuan/game-kepulauan.png : gaya pixel dan warna dunia game.']
+    dok = f'manga/{jalur}'; t = G['tata'][h['tata']]; jml = len(t['bentuk'])
+    acuan = [f'manga/tata-letak/{h["tata"]}.png : susunan panel. Ikuti bentuk, kemiringan, dan letaknya. Warna abunya cuma tempat gambar.', 'docs/codex/acuan/game-kepulauan.png : gaya pixel dan warna dunia game.']
     acuan += [f'manga/desain/{k}.png : desain {k.upper()} yang sudah disetujui. Wajib sama persis.' for k in h['tokoh']]
     if n > 1: acuan.append(f'{dok}/hal-{n - 1}.png : halaman sebelumnya, untuk menyambung cahaya, baju, dan tempat. Lewati kalau belum ada.')
     teks = f'The ONLY lettering allowed anywhere on the page is "{h["teks"]}", spelled exactly, only where described.' if 'teks' in h else 'No lettering of any kind anywhere on the page.'
@@ -42,9 +49,10 @@ def prompt(jalur, a, n, h):
          'PROMPT GAMBAR:', '"""', 'STYLE', *G['gaya'], '', 'PAGE',
          f'Landscape 3:2 page, 1536x1024 or larger. Exactly {jml} panels: {t["ket"]}. Read left to right, top to bottom.', *G['aturan'], teks, '',
          'SETTING', h['suasana'], '', 'CHARACTERS AND OBJECTS (identical to their reference images in every panel)', *[f'- {G["tokoh"][k]}' for k in h['tokoh']], '',
-         'PANELS', *[f'Panel {i}: {p["gambar"]}' for i, p in enumerate(h['panel'], 1)], '"""', '',
+         'PANELS', *[f'Panel {i}: {p["gambar"]}' for i, p in enumerate(h['panel'], 1)], '', 'BREAKOUT', h['keluar'], '"""', '',
          'PERIKSA HASILNYA SEBELUM DISIMPAN, ulangi kalau ada yang gagal (paling banyak 4 kali, lalu tunjukkan yang terbaik dan sebutkan kekurangannya):',
-         f'- Panelnya tepat {jml}, kotak lurus, urutannya benar, tidak ada gambar yang menyeberang ke panel lain.',
+         f'- Panelnya tepat {jml}, urutannya benar, bentuk dan kemiringannya mengikuti gambar tata letak.',
+         '- Yang keluar dari garis panel hanya yang disebut di BREAKOUT, utuh, tidak terpotong garis, dan tidak menutupi wajah atau hal penting di panel lain.',
          '- Tokoh sama dengan gambar acuannya, dan sama di semua panel. Tangan dan jari wajar.',
          *(['- Mata Bayu tidak terlihat di panel mana pun.'] if 'bayu' in h['tokoh'] else []),
          *(['- Wajah ibu dan anak tidak terlihat di panel mana pun.'] if 'ibu' in h['tokoh'] else []),
@@ -59,7 +67,7 @@ def kerjakan(f):
     v = [f'# Rekaman VO: {a["judul"]}', '', 'Dibuat otomatis dari `adegan.json`, jangan diedit di sini. Satu baris tabel = satu berkas suara, simpan di folder `vo/`.', '', 'Tanda `//` cuma ganti subtitle, bukan jeda. Teks dalam tanda kutip = narator menirukan tokoh, tipis saja, tetap suara narator.', '', f'**Suara latar:** {a["suara"]}', '']
     for n, h in enumerate(a['halaman'], 1):
         di = f'{jalur} hal {n}'
-        if len(h['panel']) != len(G['tata'][h['tata']]['kotak']): salah.append(f'{di}: jumlah panel tidak cocok dengan {h["tata"]}')
+        if len(h['panel']) != len(G['tata'][h['tata']]['bentuk']): salah.append(f'{di}: jumlah panel tidak cocok dengan {h["tata"]}')
         for k in h['tokoh']:
             if k not in G['tokoh']: salah.append(f'{di}: tokoh {k} tidak dikenal')
         v += [f'## Halaman {n}', '', '| Berkas | Panel | Teks | Nada | Kira-kira |', '|---|---|---|---|---|']; no = 0

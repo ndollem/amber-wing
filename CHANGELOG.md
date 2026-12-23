@@ -8,6 +8,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Cutscene berganti bentuk: halaman manga bergaya pixel dengan satu narator, digerakkan kamera lewat kode. Rencana, prompt gambar per halaman, dan lembar rekaman VO ada di `manga/`. Prolog dan 1.1 siap sebagai percobaan, belum ada gambar maupun pemutarnya.
 - `tools/manga.py` membangun prompt dan lembar VO dari satu sumber per adegan, dan menolak kalau dialog naskah berubah.
 - Desain Raka dan Bayu dipilih. Bayu memakai topi penerbang kulit dan kacamata bundar, bukan helm, jadi hidung dan mulutnya terlihat. Semua prompt halaman disesuaikan. Umur ibunya 28, mengikuti naskah 6.1.
+- Panel manga tidak lagi kotak-kotak: tiap halaman punya tata letak sendiri dengan panel miring, bundar, atau penuh sampai tepi, dan tokoh boleh keluar dari garis. Pandangan Penjaga sengaja tetap rata dan tertutup.
 
 ### Tokoh
 - Bentuk Raka dan Bayu yang pertama ditolak karena kaku dan kotak. Desain ulangnya dimulai dari gambar konsep 2D (`docs/gambar/konsep/`), modelnya belum diganti.

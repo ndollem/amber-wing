@@ -26,7 +26,7 @@ Cara menyalin: buka berkas `.txt` di GitHub, tekan tombol salin, tempel utuh ke 
 |---|---|---|---|
 | 1 | Desain Raka dan Bayu: **sudah dipilih**, tinggal lembar acuan | Kamu di CX | `desain/raka.png` dan `bayu.png` disetujui |
 | 2 | Desain pendukung: Gilang, Togar, Sekar, Ibu, Anak, Pipit | Kamu di CX | Enam lembar disetujui |
-| 3 | **Uji**: 1.1 pembuka halaman 2 | Kamu di CX | Tokohnya konsisten dan gayanya terasa pixel game |
+| 3 | **Uji**: 1.1 pembuka halaman 2 | Kamu di CX | Tokohnya konsisten, gayanya terasa pixel game, dan panelnya terasa dinamis |
 | 4 | Gambar dan VO Prolog dan 1.1 | Kamu | 9 halaman dan 47 klip |
 | 5 | Pemutar: kamera, masker panel, subtitle dua bahasa, tombol lewati | Claude | Prolog dan 1.1 bisa ditonton di HP dari awal sampai akhir |
 | 6 | **Nilai hasil percobaan.** Yang perlu diubah masuk ke `gaya.json`, semua prompt dibangun ulang | Kamu dan Claude | Kamu bilang OK |
@@ -59,13 +59,19 @@ Fase 1: 31 halaman. Fase 2 sampai 6 dihitung dari panjang naskahnya: kira-kira 3
 5. Tahun tidak disebut sebelum Fase 6. "Siap" tetap "Siap" / "Ready".
 6. Satu klip paling lama 14 detik, satu subtitle paling panjang 100 huruf.
 
+## Aturan panel
+1. **Bentuk panel mengikuti perasaan adegan.** Tegang atau mengejek: miring dan pecah. Tenang: lebar dan rata. Bundar untuk hal yang dilihat lewat lensa, atau cincin.
+2. **Tiap halaman punya tata letak sendiri**, tidak ada kotak 2x2 yang diulang.
+3. **Satu atau dua tokoh per halaman boleh keluar dari garis**, dan harus ada artinya: Raka melangkah keluar panel karena merasa memiliki tempat itu.
+4. **Panel dari pandangan Penjaga selalu rata, penuh sampai tepi, dan tidak ditembus apa pun.** Manusia miring dan berantakan, Penjaga tenang. Ini petunjuk cerita.
+
 ## Struktur
 
 ```
 manga/
   gaya.json                 gaya, tata letak, dan deskripsi tokoh untuk semua prompt
   desain/                   prompt desain, lembar tokoh yang disetujui, pilihan/, calon/
-  tata-letak/               gambar acuan susunan panel
+  tata-letak/               gambar acuan bentuk panel, satu per halaman
   fase-1/
     1.1-buka/
       adegan.json           SUMBER: panel, kamera, VO Indonesia dan Inggris
@@ -78,8 +84,11 @@ manga/
 Yang diedit hanya `gaya.json` dan `adegan.json`, lalu `python3 tools/manga.py`. Gambar masuk lewat branch `codex/manga` dan digabungkan di sini. Rekaman boleh WAV atau MP3, satu berkas per klip, dengan hening sekitar setengah detik di awal dan akhir.
 
 ## Untuk pemutar (tahap 5)
-- Letak panel ada di `gaya.json` dalam persen halaman. Gambar dari CX bisa meleset, jadi letak akhirnya dicocokkan dari garis sela krem setelah gambar masuk.
-- Halaman mulai tertutup. Panel dibuka satu per satu mengikuti VO, dan panel berikutnya tidak pernah terlihat lebih dulu. Lama panel = panjang klip + `hening`.
+- **Peta panel.** Bentuk panel di `gaya.json` hanya rancangan. Setelah gambar masuk, tiap halaman mendapat `hal-N-peta.png`: setiap pixel diberi nomor panel pemiliknya, mengikuti garis gambar yang sebenarnya, termasuk bagian tokoh yang keluar dari panel. Jadi panel miring, bundar, dan tokoh yang menembus garis dibuka dengan cara yang sama.
+- Tokoh yang keluar hanya boleh masuk ke panel **sesudahnya** atau ke tepi halaman. Bagian itu ikut terbuka bersama panelnya dan tetap di depan saat panel berikutnya dibuka, sehingga tidak ada lubang atau bocoran.
+- Halaman mulai tertutup. Panel dibuka satu per satu mengikuti VO. Panel yang belum dibuka gelap total, yang sudah lewat diredupkan. Lama panel = panjang klip + `hening`.
+- Kamera membingkai kotak terluar panel beserta bagian tokoh yang keluar, dan boleh sedikit miring mengikuti garis panel. Untuk panel miring, `reveal` dan `geser` bergerak searah kemiringannya. Panel bundar dibuka dari tengah ke luar.
+- Di akhir halaman kamera mundur sebentar memperlihatkan halaman utuh.
 - `kamera` pertama = cara masuk, berikutnya = gerak selama panel. Masuk: `reveal`, `geser`, `potong`, `banting`, `zoom-cepat`. Gerak: `zoom-pelan`, `geser-kanan`, `geser-kiri`, `turun-pelan`, `naik-pelan`, `goyang-halus`, `goyang-kuat`, `diam`, `hitam`.
 - Manusia boleh bergoyang. Panel dari pandangan Penjaga selalu `diam`.
 - Gambar AI hanya mirip pixel. Sebelum masuk game, tiap halaman diratakan ke kotak pixel yang seragam dan warna yang terbatas.
