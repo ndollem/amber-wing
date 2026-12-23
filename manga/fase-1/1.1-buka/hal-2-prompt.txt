@@ -1,19 +1,18 @@
-Amber Wing, 1.1 Sayap Pinjaman, pembuka, halaman 2 dari 4.
-
-CEK DULU: kalau manga/fase-1/1.1-buka/hal-2.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Jangan membuat ulang.
+Amber Wing, 1.1 Sayap Pinjaman, pembuka, halaman 2 dari 7.
 
 Buat SATU gambar halaman manga dengan alat pembuat gambar (image generation) bawaanmu. Jangan menggambar lewat kode (Python, SVG, canvas). Kalau alat itu tidak tersedia, berhenti dan katakan.
 
 BRANCH: codex/manga. Kalau belum ada, buat dari claude/dazzling-ritchie-0w5tpo. Kalau sudah ada, gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
 
+CEK DULU: kalau manga/fase-1/1.1-buka/hal-2.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Jangan membuat ulang.
+
 GAMBAR ACUAN (sudah final, sertakan saat membuat gambar. Jangan membuat ulang, membuat variasi, atau membuat lembar baru):
 - manga/tata-letak/buka-2.png : susunan panel. Ikuti bentuk, kemiringan, dan letaknya. Warna abunya cuma tempat gambar.
-- manga/desain/raka.png : desain RAKA, sekaligus acuan gaya pixel. Wajib sama persis.
-- manga/desain/gilang.png : desain GILANG, sekaligus acuan gaya pixel. Wajib sama persis.
-- manga/desain/togar.png : desain TOGAR, sekaligus acuan gaya pixel. Wajib sama persis.
-- manga/desain/bayu.png : desain BAYU, sekaligus acuan gaya pixel. Wajib sama persis.
-- manga/desain/pipit.png : desain PIPIT, sekaligus acuan gaya pixel. Wajib sama persis.
-- manga/fase-1/1.1-buka/hal-1.png : halaman sebelumnya, untuk cahaya dan tempat saja, bukan susunan panelnya. Kalau belum ada, pakai docs/codex/acuan/game-kepulauan.png.
+- manga/desain/bayu.png : desain BAYU, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
+- manga/desain/raka.png : desain RAKA, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
+- manga/desain/gilang.png : desain GILANG, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
+- manga/desain/togar.png : desain TOGAR, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
+- manga/fase-1/1.1-buka/hal-1.png : halaman sebelumnya, untuk cahaya dan tempat saja, bukan susunan panelnya. Kalau belum ada, berhenti dan katakan.
 Kalau salah satu berkas desain tokoh belum ada, berhenti dan sebutkan yang kurang. Jangan mengarang desainnya.
 
 PROMPT GAMBAR:
@@ -25,7 +24,7 @@ Characters have the warmth of a hand-drawn Japanese animated feature film: soft 
 Colour world: amber-gold and violet skies, violet shadows, teal sea, crimson and orange foliage. Never a blue sky, never green trees.
 
 PAGE
-Landscape 3:2 page, 1536x1024 or larger. Exactly 4 panels: a huge wedge-shaped panel across the top, much taller on the left than on the right; below it from left to right: one CIRCULAR panel shaped like a goggle lens, then two leaning trapezoids that grow taller toward the right. Read left to right, top to bottom.
+Landscape 3:2 page, 1536x1024 or larger. Exactly 4 panels: one wide low panel across the top running off the page edges, its bottom edge rising to the right; below it three tall portrait panels leaning like a falling row, each one taller than the one before. Read left to right, top to bottom.
 Dynamic modern manga layout, not a comic-strip grid. Follow the panel shapes of the attached layout image: slanted trapezoids, uneven polygons, round panels and edge-to-edge panels, each with a clean dark navy border line and cream gutters (#fff6e6) between them.
 Energetic composition inside the panels: strong foreshortening, varied distance and camera height, diagonals that push the eye toward the next panel. Calm moments stay level and open.
 BREAKOUT: a figure named under BREAKOUT is drawn in front of its own panel border, with a crisp outline, spilling over the gutter exactly as described. It is one continuous body, never cut by the border line, never duplicated. Nothing else leaves its panel.
@@ -34,23 +33,22 @@ No speech bubbles, no captions, no sound-effect lettering, no numbers, no waterm
 No lettering of any kind anywhere on the page.
 
 SETTING
-Same morning apron, low amber sun behind the seniors, freshly painted grey jets in a row in the background.
+Early morning on the apron of an island air academy. Low sun, amber and violet sky, crimson leaves blowing across the tarmac, clean grey jets in a row.
 
 CHARACTERS AND OBJECTS (identical to their reference images in every panel)
+- BAYU, 20, Indonesian air cadet, shorter and slighter than the others but clearly a young adult, tan skin. Old oversized patched reddish-brown leather aviator cap with fur-lined ear flaps and hanging straps, black hair sticking out at the front, and large round brass goggles ALWAYS over his eyes, reflecting the scene in amber. Nose and quiet mouth visible, eyes never visible. Patched, slightly too big grey-violet flight suit, amber-trimmed collar, amber band on his left upper arm, small chest pocket.
 - RAKA, 22, tall and lean Indonesian senior cadet, tan skin, long face, big black windswept wavy hair with one loose forelock, spotless grey-violet flight suit with a belt, red scarf, red band on his right upper arm, gold eagle-wing badge on his left chest. Chin raised, confident.
 - GILANG, 21, very skinny Indonesian senior cadet, tan skin, long rubbery comic face, big ears, messy black hair, maroon cap worn backwards, plain grey-violet flight suit with a belt.
 - TOGAR, 22, the biggest cadet, very broad, short thick neck, tan skin, cropped curly black hair, heavy eyebrows, gentle uncertain face, plain grey-violet flight suit.
-- BAYU, 20, Indonesian air cadet, shorter and slighter than the others but clearly a young adult, tan skin. Old oversized patched reddish-brown leather aviator cap with fur-lined ear flaps and hanging straps, black hair sticking out at the front, and large round brass goggles ALWAYS over his eyes, reflecting the scene in amber. Nose and quiet mouth visible, eyes never visible. Patched, slightly too big grey-violet flight suit, amber-trimmed collar, amber band on his left upper arm, small chest pocket.
-- PIPIT (aircraft), a very old, small, stubby two-seat trainer jet with a double bubble canopy, faded cream paint, violet nose tip, rust and mismatched grey riveted patches. Its tyres sag slightly flat. Same in every panel.
 
 PANELS
-Panel 1: Low angle looking up at three seniors. Raka stands on the LEFT of the frame, hands behind his back, the sun directly behind his right shoulder, red scarf neat, pointing with his chin. Beside him Gilang grins. Togar behind them blocks part of the light. They look powerful.
-Panel 2: Close on Bayu's round brass goggles, one large lens filling most of the frame. Reflected in it: a long row of clean grey jets, and at the far end one small rusty old trainer, the Pipit. His eyes are not visible.
-Panel 3: Gilang elbows Togar in the ribs and shouts sideways to the cadets behind him, mouth wide open, delighted with himself.
-Panel 4: Several cadets laughing in the blurred-by-dither background. In front, Togar alone has stopped laughing and looks down at his own boots, ashamed.
+Panel 1: Camera lying on the tarmac. A row of tall polished dark boots of senior cadets stands like pillars across the frame, close and huge. Through the gap between them, far away and tiny, Bayu with his duffel bag.
+Panel 2: Hero portrait of Raka from a low angle, chest up, on the left of the frame with the sun behind his right shoulder, chin raised, smug half-smile, gold eagle badge catching the light.
+Panel 3: Portrait of Gilang leaning into the frame sideways, blowing a pink gum bubble, one eyebrow up, looking for an audience.
+Panel 4: Portrait of Togar, filling the whole panel with his shoulders and blocking the sun, small uncertain smile, hands not knowing where to go.
 
 BREAKOUT
-In Panel 1 Raka is the largest figure: his legs and boots step out below the bottom border, down into the gap between the round Panel 2 and Panel 3, as if he owned the page. His face and raised chin stay inside Panel 1. In Panel 3 Gilang's pointing arm breaks through the right border over the edge of Panel 4.
+In Panel 2 the tail of Raka's red scarf whips out past the right border over the left edge of Panel 3. In Panel 3 Gilang's cap and pink bubble-gum bubble push over the right border toward Panel 4.
 """
 
 HEMAT: satu kali pembuatan, tanpa variasi dan tanpa percobaan pendahuluan. Setelah jadi, periksa.

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Bangun berkas cutscene manga dari adegan.json: prompt per halaman, lembar rekaman VO, dan gambar tata letak.
 Pakai: python3 tools/manga.py   (butuh Pillow)
-Sekalian memeriksa: dialog naskah lengkap dan utuh dalam dua bahasa, subtitle paling panjang 100 huruf, klip VO tidak kepanjangan."""
+Sekalian memeriksa: dialog naskah lengkap dan utuh dalam dua bahasa, subtitle paling panjang 100 huruf, klip VO tidak kepanjangan,
+dan satu panel hanya untuk satu klip, supaya tidak ada gambar yang tampil berulang."""
 import glob, json, math, os, re, sys
 from PIL import Image, ImageChops, ImageDraw
 
@@ -38,19 +39,19 @@ def tata_letak():
 def prompt(jalur, a, n, h):
     dok = f'manga/{jalur}'; t = G['tata'][h['tata']]; jml = len(t['bentuk'])
     acuan = [f'manga/tata-letak/{h["tata"]}.png : susunan panel. Ikuti bentuk, kemiringan, dan letaknya. Warna abunya cuma tempat gambar.']
-    acuan += [f'manga/desain/{k}.png : desain {k.upper()}, sekaligus acuan gaya pixel. Wajib sama persis.' for k in h['tokoh']]
-    game = 'docs/codex/acuan/game-kepulauan.png'
-    acuan.append(f'{game} : warna dan suasana dunia game.' if n == 1 else f'{dok}/hal-{n - 1}.png : halaman sebelumnya, untuk cahaya dan tempat saja, bukan susunan panelnya. Kalau belum ada, pakai {game}.')
+    acuan += [f'manga/desain/{k}.png : desain {k.upper()}, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.' for k in h['tokoh']]
+    game = 'manga/fase-1/1.1-buka/hal-3.png'
+    acuan.append(f'{game} : acuan gaya pixel, garis, dan warna saja. Jangan tiru isi, tokoh, atau susunan panelnya.' if n == 1 else f'{dok}/hal-{n - 1}.png : halaman sebelumnya, untuk cahaya dan tempat saja, bukan susunan panelnya. Kalau belum ada, berhenti dan katakan.')
     teks = f'The ONLY lettering allowed anywhere on the page is "{h["teks"]}", spelled exactly, only where described.' if 'teks' in h else 'No lettering of any kind anywhere on the page.'
     b = [f'Amber Wing, {a["judul"]}, halaman {n} dari {len(a["halaman"])}.', '',
-         f'CEK DULU: kalau {dok}/hal-{n}.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Jangan membuat ulang.', '',
          'Buat SATU gambar halaman manga dengan alat pembuat gambar (image generation) bawaanmu. Jangan menggambar lewat kode (Python, SVG, canvas). Kalau alat itu tidak tersedia, berhenti dan katakan.', '',
          f'BRANCH: codex/manga. Kalau belum ada, buat dari {CABANG}. Kalau sudah ada, gabungkan dulu perubahan terbaru dari {CABANG}.', '',
+         f'CEK DULU: kalau {dok}/hal-{n}.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Jangan membuat ulang.', '',
          'GAMBAR ACUAN (sudah final, sertakan saat membuat gambar. Jangan membuat ulang, membuat variasi, atau membuat lembar baru):', *[f'- {x}' for x in acuan],
          'Kalau salah satu berkas desain tokoh belum ada, berhenti dan sebutkan yang kurang. Jangan mengarang desainnya.', '',
          'PROMPT GAMBAR:', '"""', 'STYLE', *G['gaya'], '', 'PAGE',
          f'Landscape 3:2 page, 1536x1024 or larger. Exactly {jml} panels: {t["ket"]}. Read left to right, top to bottom.', *G['aturan'], teks, '',
-         'SETTING', h['suasana'], '', 'CHARACTERS AND OBJECTS (identical to their reference images in every panel)', *[f'- {G["tokoh"][k]}' for k in h['tokoh']], '',
+         'SETTING', h['suasana'], '', 'CHARACTERS AND OBJECTS (identical to their reference images in every panel)', *([f'- {G["tokoh"][k]}' for k in h['tokoh']] or ['- No recognisable characters on this page.']), '',
          'PANELS', *[f'Panel {i}: {p["gambar"]}' for i, p in enumerate(h['panel'], 1)], '', 'BREAKOUT', h['keluar'], '"""', '',
          'HEMAT: satu kali pembuatan, tanpa variasi dan tanpa percobaan pendahuluan. Setelah jadi, periksa.',
          'Ulangi SATU kali saja, dan hanya kalau ada kesalahan besar ini:',
@@ -72,14 +73,15 @@ def kerjakan(f):
         if len(h['panel']) != len(G['tata'][h['tata']]['bentuk']): salah.append(f'{di}: jumlah panel tidak cocok dengan {h["tata"]}')
         for k in h['tokoh']:
             if k not in G['tokoh']: salah.append(f'{di}: tokoh {k} tidak dikenal')
-        v += [f'## Halaman {n}', '', '| Berkas | Panel | Teks | Nada | Kira-kira |', '|---|---|---|---|---|']; no = 0
+        v += [f'## Halaman {n}', '', '| Berkas | Panel | Teks | Nada | Kira-kira |', '|---|---|---|---|---|']
         for i, p in enumerate(h['panel'], 1):
             for k in p['kamera']:
                 if k not in KAMERA: salah.append(f'{di} panel {i}: gerak kamera {k} tidak dikenal')
+            if len(p['vo']) > 1: salah.append(f'{di} panel {i}: lebih dari satu klip, beri panel sendiri')
             if not p['vo'] and not p.get('hening'): salah.append(f'{di} panel {i}: tanpa VO dan tanpa hening')
             total += p.get('hening', 0)
             for s in p['vo']:
-                no += 1; klip += 1; d = detik(s['id']); total += d + 0.5; nama = f'h{n}-{no:02d}'
+                klip += 1; d = detik(s['id']); total += d + 0.5; nama = f'h{n}-p{i}'
                 if d > MAKS_KLIP: salah.append(f'{di} {nama}: {d:.0f} detik, pecah lagi')
                 for b in ('id', 'en'):
                     semua[b] += ' ' + s[b]

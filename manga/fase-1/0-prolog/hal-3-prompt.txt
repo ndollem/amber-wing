@@ -1,16 +1,16 @@
-Amber Wing, Prolog: Laut Banda, halaman 3 dari 3.
-
-CEK DULU: kalau manga/fase-1/0-prolog/hal-3.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Jangan membuat ulang.
+Amber Wing, Prolog: Laut Banda, halaman 3 dari 5.
 
 Buat SATU gambar halaman manga dengan alat pembuat gambar (image generation) bawaanmu. Jangan menggambar lewat kode (Python, SVG, canvas). Kalau alat itu tidak tersedia, berhenti dan katakan.
 
 BRANCH: codex/manga. Kalau belum ada, buat dari claude/dazzling-ritchie-0w5tpo. Kalau sudah ada, gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
 
+CEK DULU: kalau manga/fase-1/0-prolog/hal-3.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Jangan membuat ulang.
+
 GAMBAR ACUAN (sudah final, sertakan saat membuat gambar. Jangan membuat ulang, membuat variasi, atau membuat lembar baru):
 - manga/tata-letak/prolog-3.png : susunan panel. Ikuti bentuk, kemiringan, dan letaknya. Warna abunya cuma tempat gambar.
-- manga/desain/ibu.png : desain IBU, sekaligus acuan gaya pixel. Wajib sama persis.
-- manga/desain/anak.png : desain ANAK, sekaligus acuan gaya pixel. Wajib sama persis.
-- manga/fase-1/0-prolog/hal-2.png : halaman sebelumnya, untuk cahaya dan tempat saja, bukan susunan panelnya. Kalau belum ada, pakai docs/codex/acuan/game-kepulauan.png.
+- manga/desain/ibu.png : desain IBU, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
+- manga/desain/anak.png : desain ANAK, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
+- manga/fase-1/0-prolog/hal-2.png : halaman sebelumnya, untuk cahaya dan tempat saja, bukan susunan panelnya. Kalau belum ada, berhenti dan katakan.
 Kalau salah satu berkas desain tokoh belum ada, berhenti dan sebutkan yang kurang. Jangan mengarang desainnya.
 
 PROMPT GAMBAR:
@@ -22,7 +22,7 @@ Characters have the warmth of a hand-drawn Japanese animated feature film: soft 
 Colour world: amber-gold and violet skies, violet shadows, teal sea, crimson and orange foliage. Never a blue sky, never green trees.
 
 PAGE
-Landscape 3:2 page, 1536x1024 or larger. Exactly 3 panels: a perfectly level panel filling the top half and running off the page edges; below left, a trapezoid with a slanted right side; below right, one perfectly CIRCULAR panel. Read left to right, top to bottom.
+Landscape 3:2 page, 1536x1024 or larger. Exactly 4 panels: one tall panel on the left from top to bottom, narrowing as it goes down; three slanted panels stacked on the right, the middle one opening wider toward the right edge. Read left to right, top to bottom.
 Dynamic modern manga layout, not a comic-strip grid. Follow the panel shapes of the attached layout image: slanted trapezoids, uneven polygons, round panels and edge-to-edge panels, each with a clean dark navy border line and cream gutters (#fff6e6) between them.
 Energetic composition inside the panels: strong foreshortening, varied distance and camera height, diagonals that push the eye toward the next panel. Calm moments stay level and open.
 BREAKOUT: a figure named under BREAKOUT is drawn in front of its own panel border, with a crisp outline, spilling over the gutter exactly as described. It is one continuous body, never cut by the border line, never duplicated. Nothing else leaves its panel.
@@ -31,24 +31,25 @@ No speech bubbles, no captions, no sound-effect lettering, no numbers, no waterm
 No lettering of any kind anywhere on the page.
 
 SETTING
-Same sea, but the storm feels far away. The ship is dark. Amber light from below is the only light source.
+Open sea at night. Storm above, silence below. Deep navy and violet water, with a soft amber light slowly rising from the deep.
 
 CHARACTERS AND OBJECTS (identical to their reference images in every panel)
 - THE MOTHER, 28, Indonesian, white lace kebaya, brown batik cloth, sandals, long soft amber-cream shawl over her head. Her eyes and upper face are always lost in hair and shadow under the shawl; at most her quiet mouth is visible.
 - THE CHILD, a six-year-old Indonesian boy, tousled black hair, oversized LONG-sleeved grey-blue shirt, brown shorts, a shoe on his right foot only, left foot bare. His face is always hidden by hair, shawl or shadow, or turned away.
 
 PANELS
-Panel 1: Very wide and very still. Mother and child small in the centre of a black sea, the dark ship a mere silhouette behind. ONE single thin bright amber ring of light, a perfect circle, floats around the two of them. Calm, symmetrical, almost polite.
-Panel 2: Close on the mother's hand holding the child's shoulder, now completely relaxed and steady, amber light on wet skin and cloth. Her mouth near the child's ear is only suggested behind the shawl.
-Panel 3: Almost entirely black. The amber ring has shrunk to a small circle in the exact centre, just before closing. Inside it, only warm light.
+Panel 1: Tall cross-section of the sea. At the very top, small, the mother floats holding her child with one arm and a wooden plank with the other. Below them a huge column of dark empty water going down and down.
+Panel 2: Underwater, from the child's own eyes: bubbles, the broken underside of the waves far above, the mother's hand still firmly holding a small wrist. Everything quiet and violet.
+Panel 3: At the surface again: spray, rain and a breaking wave, the child's wet hair bursting out of the water beside the mother's shoulder, seen from behind. Violent and loud.
+Panel 4: Looking straight down past the child's two small dangling feet, the right one in a shoe, the left one bare. Far below, where it should be darkest, a wide soft amber light is rising. Calm, beautiful.
 
 BREAKOUT
-None. This page is completely still, nothing leaves its panel.
+In Panel 1 the mother's long shawl drifts out past the right border over the lower left corner of Panel 2.
 """
 
 HEMAT: satu kali pembuatan, tanpa variasi dan tanpa percobaan pendahuluan. Setelah jadi, periksa.
 Ulangi SATU kali saja, dan hanya kalau ada kesalahan besar ini:
-- Jumlah panel bukan 3, atau urutan ceritanya salah.
+- Jumlah panel bukan 4, atau urutan ceritanya salah.
 - Tokoh jelas bukan orang yang sama dengan acuannya, atau ada tubuh yang rusak parah.
 - Mata ibu atau anak terlihat.
 - Ada langit biru atau pohon hijau, atau gayanya bukan pixel art.

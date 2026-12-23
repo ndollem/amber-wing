@@ -1,17 +1,17 @@
-Amber Wing, 1.1 Sayap Pinjaman, penutup, halaman 1 dari 2.
-
-CEK DULU: kalau manga/fase-1/1.1-tutup/hal-1.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Jangan membuat ulang.
+Amber Wing, 1.1 Sayap Pinjaman, penutup, halaman 1 dari 3.
 
 Buat SATU gambar halaman manga dengan alat pembuat gambar (image generation) bawaanmu. Jangan menggambar lewat kode (Python, SVG, canvas). Kalau alat itu tidak tersedia, berhenti dan katakan.
 
 BRANCH: codex/manga. Kalau belum ada, buat dari claude/dazzling-ritchie-0w5tpo. Kalau sudah ada, gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
 
+CEK DULU: kalau manga/fase-1/1.1-tutup/hal-1.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Jangan membuat ulang.
+
 GAMBAR ACUAN (sudah final, sertakan saat membuat gambar. Jangan membuat ulang, membuat variasi, atau membuat lembar baru):
 - manga/tata-letak/tutup-1.png : susunan panel. Ikuti bentuk, kemiringan, dan letaknya. Warna abunya cuma tempat gambar.
-- manga/desain/bayu.png : desain BAYU, sekaligus acuan gaya pixel. Wajib sama persis.
-- manga/desain/sekar.png : desain SEKAR, sekaligus acuan gaya pixel. Wajib sama persis.
-- manga/desain/pipit.png : desain PIPIT, sekaligus acuan gaya pixel. Wajib sama persis.
-- docs/codex/acuan/game-kepulauan.png : warna dan suasana dunia game.
+- manga/desain/bayu.png : desain BAYU, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
+- manga/desain/pipit.png : desain PIPIT, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
+- manga/desain/sekar.png : desain SEKAR, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
+- manga/fase-1/1.1-buka/hal-3.png : acuan gaya pixel, garis, dan warna saja. Jangan tiru isi, tokoh, atau susunan panelnya.
 Kalau salah satu berkas desain tokoh belum ada, berhenti dan sebutkan yang kurang. Jangan mengarang desainnya.
 
 PROMPT GAMBAR:
@@ -32,21 +32,21 @@ No speech bubbles, no captions, no sound-effect lettering, no numbers, no waterm
 No lettering of any kind anywhere on the page.
 
 SETTING
-Late afternoon, empty apron, long violet shadows, deep amber sky over the sea.
+Late afternoon turning to sunset, long violet shadows, deep amber sky over the sea, empty apron.
 
 CHARACTERS AND OBJECTS (identical to their reference images in every panel)
 - BAYU, 20, Indonesian air cadet, shorter and slighter than the others but clearly a young adult, tan skin. Old oversized patched reddish-brown leather aviator cap with fur-lined ear flaps and hanging straps, black hair sticking out at the front, and large round brass goggles ALWAYS over his eyes, reflecting the scene in amber. Nose and quiet mouth visible, eyes never visible. Patched, slightly too big grey-violet flight suit, amber-trimmed collar, amber band on his left upper arm, small chest pocket.
-- SEKAR, 20, Indonesian mechanic, tan skin, round thin-rimmed glasses, long dark hair in a high ponytail with a green tie, rolled-up grey-violet work clothes, tool apron with green straps and trim, dark canvas sneakers, red-handled screwdriver tucked behind her ear, oil smudges.
 - PIPIT (aircraft), a very old, small, stubby two-seat trainer jet with a double bubble canopy, faded cream paint, violet nose tip, rust and mismatched grey riveted patches. Its tyres sag slightly flat. Same in every panel.
+- SEKAR, 20, Indonesian mechanic, tan skin, round thin-rimmed glasses, long dark hair in a high ponytail with a green tie, rolled-up grey-violet work clothes, tool apron with green straps and trim, dark canvas sneakers, red-handled screwdriver tucked behind her ear, oil smudges.
 
 PANELS
-Panel 1: Wide and quiet. The empty apron. Bayu sits alone on the wing of the Pipit, legs dangling, small in the frame, a bucket and sponge beside him. Far away, the warm lit windows of a canteen.
-Panel 2: Sekar stands at the tail with two glasses of tea in her hands, forgotten, staring at the engine exhaust as if she has seen a ghost.
-Panel 3: Bayu on the wing, legs gone still, his head slowly turned toward Sekar and tilted. Sekar's small reflection appears twice, once in each goggle lens. Mouth a flat line. Deadpan.
-Panel 4: Sekar wincing with a guilty grin, shoulders up, holding out one glass of tea at arm's length as a peace offering.
+Panel 1: Wide and quiet. The empty apron. Bayu sits alone on the wing of the Pipit, legs dangling, a bucket and sponge beside him. Far away, the warm lit windows of a canteen.
+Panel 2: Memory of the race: the Pipit, shaking and trailing thin smoke, skims low over teal water between two small fishing boats with flags. One old fisherman waves his hat.
+Panel 3: Sekar stopped in mid-step at the tail with two glasses of tea in her hands, tea spilling over, staring at the engine exhaust as if she had seen a ghost.
+Panel 4: Seen from inside the dark round exhaust pipe looking out: Sekar's bewildered face peers in, glasses reflecting the last orange heat, mouth open mid-question.
 
 BREAKOUT
-In Panel 1 Bayu's dangling legs hang out below the bottom border, over the top edge of Panel 3. In Panel 4 Sekar's hand offering the tea reaches over the right page margin.
+In Panel 1 Bayu's dangling legs hang out below the bottom border over the top edge of Panel 3. In Panel 4 a wisp of engine steam curls over the right page margin.
 """
 
 HEMAT: satu kali pembuatan, tanpa variasi dan tanpa percobaan pendahuluan. Setelah jadi, periksa.

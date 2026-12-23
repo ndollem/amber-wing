@@ -1,0 +1,58 @@
+Amber Wing, Prolog: Laut Banda, halaman 4 dari 5.
+
+Buat SATU gambar halaman manga dengan alat pembuat gambar (image generation) bawaanmu. Jangan menggambar lewat kode (Python, SVG, canvas). Kalau alat itu tidak tersedia, berhenti dan katakan.
+
+BRANCH: codex/manga. Kalau belum ada, buat dari claude/dazzling-ritchie-0w5tpo. Kalau sudah ada, gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+
+CEK DULU: kalau manga/fase-1/0-prolog/hal-4.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Jangan membuat ulang.
+
+GAMBAR ACUAN (sudah final, sertakan saat membuat gambar. Jangan membuat ulang, membuat variasi, atau membuat lembar baru):
+- manga/tata-letak/prolog-4.png : susunan panel. Ikuti bentuk, kemiringan, dan letaknya. Warna abunya cuma tempat gambar.
+- manga/desain/ibu.png : desain IBU, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
+- manga/desain/anak.png : desain ANAK, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
+- manga/fase-1/0-prolog/hal-3.png : halaman sebelumnya, untuk cahaya dan tempat saja, bukan susunan panelnya. Kalau belum ada, berhenti dan katakan.
+Kalau salah satu berkas desain tokoh belum ada, berhenti dan sebutkan yang kurang. Jangan mengarang desainnya.
+
+PROMPT GAMBAR:
+"""
+STYLE
+One complete manga page in full colour, drawn as authentic pixel art in exactly the same style as the attached reference images.
+Crisp square pixels on one uniform grid across the whole page, hard edges, no anti-aliasing, no blur, no soft gradients, no smooth vector lines. A 1-pixel dark navy outline (#1c1e39) around figures. 3 to 4 flat tones per material. Dithering only in large areas such as sky, sea and clothes; skin and faces stay clean.
+Characters have the warmth of a hand-drawn Japanese animated feature film: soft simple shapes, honest faces, modest dark eyes with one highlight, small nose, loose heavy clothing, natural adult proportions, expressive hands and posture. Not chibi, not glossy anime with giant eyes, not 3D, not photo.
+Colour world: amber-gold and violet skies, violet shadows, teal sea, crimson and orange foliage. Never a blue sky, never green trees.
+
+PAGE
+Landscape 3:2 page, 1536x1024 or larger. Exactly 4 panels: three panels on top with slanted sides, the middle one a trapezoid narrowing downward; the whole bottom half is one perfectly level rectangle running off the page edges. Read left to right, top to bottom.
+Dynamic modern manga layout, not a comic-strip grid. Follow the panel shapes of the attached layout image: slanted trapezoids, uneven polygons, round panels and edge-to-edge panels, each with a clean dark navy border line and cream gutters (#fff6e6) between them.
+Energetic composition inside the panels: strong foreshortening, varied distance and camera height, diagonals that push the eye toward the next panel. Calm moments stay level and open.
+BREAKOUT: a figure named under BREAKOUT is drawn in front of its own panel border, with a crisp outline, spilling over the gutter exactly as described. It is one continuous body, never cut by the border line, never duplicated. Nothing else leaves its panel.
+Apart from the breakout, every panel must work alone as a full-screen picture: complete background, clear focal point, no important detail in its bottom fifth (subtitles go there), and no important detail hidden behind a breakout.
+No speech bubbles, no captions, no sound-effect lettering, no numbers, no watermark, no signature.
+No lettering of any kind anywhere on the page.
+
+SETTING
+Open sea at night. Storm above, silence below. Deep navy and violet water, with a soft amber light slowly rising from the deep.
+
+CHARACTERS AND OBJECTS (identical to their reference images in every panel)
+- THE MOTHER, 28, Indonesian, white lace kebaya, brown batik cloth, sandals, long soft amber-cream shawl over her head. Her eyes and upper face are always lost in hair and shadow under the shawl; at most her quiet mouth is visible.
+- THE CHILD, a six-year-old Indonesian boy, tousled black hair, oversized LONG-sleeved grey-blue shirt, brown shorts, a shoe on his right foot only, left foot bare. His face is always hidden by hair, shawl or shadow, or turned away.
+
+PANELS
+Panel 1: The child from behind, close, chin at the water line, one small hand reaching down toward the glow. Amber light shines up through his fingers and wet hair.
+Panel 2: The mother pulls the child's head to her chest and turns her back to the amber light, which rims them both from below. His face hidden against her, her eyes lost in shadow.
+Panel 3: The listing ferry above the waves, its last row of portholes going dark. The only light left comes from under the water, painting the hull amber from below.
+Panel 4: Very wide, level, symmetrical. Mother and child small in the centre of a black calm sea. ONE single thin bright amber ring of light, a perfect circle, floats around the two of them. Almost polite.
+
+BREAKOUT
+In Panel 2 a fold of the mother's shawl floats over the left edge of Panel 3. Panel 4 is perfectly still and closed, nothing touches it.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi dan tanpa percobaan pendahuluan. Setelah jadi, periksa.
+Ulangi SATU kali saja, dan hanya kalau ada kesalahan besar ini:
+- Jumlah panel bukan 4, atau urutan ceritanya salah.
+- Tokoh jelas bukan orang yang sama dengan acuannya, atau ada tubuh yang rusak parah.
+- Mata ibu atau anak terlihat.
+- Ada langit biru atau pohon hijau, atau gayanya bukan pixel art.
+Selain itu (kemiringan panel sedikit meleset, detail baju, tulisan salah eja, noda kecil), jangan diulang. Simpan, lalu sebutkan kekurangannya. Banyak yang bisa dibetulkan tanpa gambar baru.
+
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/0-prolog/hal-4.png, lalu commit dan push ke codex/manga. Jangan mengubah berkas lain dan jangan membuat pull request. Tunjukkan gambarnya kepadaku.

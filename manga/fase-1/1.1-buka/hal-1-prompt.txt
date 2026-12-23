@@ -1,15 +1,15 @@
-Amber Wing, 1.1 Sayap Pinjaman, pembuka, halaman 1 dari 4.
-
-CEK DULU: kalau manga/fase-1/1.1-buka/hal-1.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Jangan membuat ulang.
+Amber Wing, 1.1 Sayap Pinjaman, pembuka, halaman 1 dari 7.
 
 Buat SATU gambar halaman manga dengan alat pembuat gambar (image generation) bawaanmu. Jangan menggambar lewat kode (Python, SVG, canvas). Kalau alat itu tidak tersedia, berhenti dan katakan.
 
 BRANCH: codex/manga. Kalau belum ada, buat dari claude/dazzling-ritchie-0w5tpo. Kalau sudah ada, gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
 
+CEK DULU: kalau manga/fase-1/1.1-buka/hal-1.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Jangan membuat ulang.
+
 GAMBAR ACUAN (sudah final, sertakan saat membuat gambar. Jangan membuat ulang, membuat variasi, atau membuat lembar baru):
 - manga/tata-letak/buka-1.png : susunan panel. Ikuti bentuk, kemiringan, dan letaknya. Warna abunya cuma tempat gambar.
-- manga/desain/bayu.png : desain BAYU, sekaligus acuan gaya pixel. Wajib sama persis.
-- docs/codex/acuan/game-kepulauan.png : warna dan suasana dunia game.
+- manga/desain/bayu.png : desain BAYU, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
+- manga/fase-1/1.1-buka/hal-3.png : acuan gaya pixel, garis, dan warna saja. Jangan tiru isi, tokoh, atau susunan panelnya.
 Kalau salah satu berkas desain tokoh belum ada, berhenti dan sebutkan yang kurang. Jangan mengarang desainnya.
 
 PROMPT GAMBAR:
@@ -21,7 +21,7 @@ Characters have the warmth of a hand-drawn Japanese animated feature film: soft 
 Colour world: amber-gold and violet skies, violet shadows, teal sea, crimson and orange foliage. Never a blue sky, never green trees.
 
 PAGE
-Landscape 3:2 page, 1536x1024 or larger. Exactly 3 panels: top row: a small slanted panel on the left and a wider one on the right; below them one very large panel across the whole page whose top edge rises to the right. Read left to right, top to bottom.
+Landscape 3:2 page, 1536x1024 or larger. Exactly 4 panels: top row: three panels with slanted sides, the middle one widening downward; below them one very large panel across the whole page whose top edge rises to the right. Read left to right, top to bottom.
 Dynamic modern manga layout, not a comic-strip grid. Follow the panel shapes of the attached layout image: slanted trapezoids, uneven polygons, round panels and edge-to-edge panels, each with a clean dark navy border line and cream gutters (#fff6e6) between them.
 Energetic composition inside the panels: strong foreshortening, varied distance and camera height, diagonals that push the eye toward the next panel. Calm moments stay level and open.
 BREAKOUT: a figure named under BREAKOUT is drawn in front of its own panel border, with a crisp outline, spilling over the gutter exactly as described. It is one continuous body, never cut by the border line, never duplicated. Nothing else leaves its panel.
@@ -30,23 +30,24 @@ No speech bubbles, no captions, no sound-effect lettering, no numbers, no waterm
 No lettering of any kind anywhere on the page.
 
 SETTING
-Early morning on the apron of an island air academy. Low sun, amber sky, crimson leaves blowing across the tarmac.
+Early morning on the apron of an island air academy. Low sun, amber and violet sky, crimson leaves blowing across the tarmac, clean grey jets in a row.
 
 CHARACTERS AND OBJECTS (identical to their reference images in every panel)
 - BAYU, 20, Indonesian air cadet, shorter and slighter than the others but clearly a young adult, tan skin. Old oversized patched reddish-brown leather aviator cap with fur-lined ear flaps and hanging straps, black hair sticking out at the front, and large round brass goggles ALWAYS over his eyes, reflecting the scene in amber. Nose and quiet mouth visible, eyes never visible. Patched, slightly too big grey-violet flight suit, amber-trimmed collar, amber band on his left upper arm, small chest pocket.
 
 PANELS
-Panel 1: Extreme close-up of a worn flight glove holding a small old photograph, badly faded by sea water: only the blurred shape of a small child is left, the face is just a pale stain. No writing visible.
-Panel 2: Bayu seen from the chest up at a slight side angle, sliding the photograph into his chest pocket. Old leather cap, round goggles reflecting the amber morning sky, a faint humming half-smile. A crimson leaf drifts past.
-Panel 3: Camera lying on the tarmac, extreme low angle. A row of tall polished black boots of senior cadets stands like pillars across the frame, close and huge. In the gap between them, far away and tiny, Bayu stands alone holding an old duffel bag. Long shadows, crimson leaves.
+Panel 1: Extreme close-up of worn flight gloves holding a small old photograph, badly faded by sea water: only the blurred shape of a small child is left, the face just a pale stain. No writing.
+Panel 2: Close on the lower half of Bayu's face in profile, lips slightly open as if a hummed tune has just broken off. Goggle rim and hanging cap strap at the edge, amber wind.
+Panel 3: Bayu from the waist up, three-quarter view, sliding the photograph into his chest pocket, old duffel bag on his shoulder. Round goggles full of sunrise. Our first clear look at him.
+Panel 4: Very wide view of the academy: long apron, hangar, control tower and flagpoles, crimson-forested islands and teal sea behind. Bayu stands alone, tiny, with a very long shadow.
 
 BREAKOUT
-In Panel 2 Bayu's elbow and the hanging strap of his cap reach out below the bottom border, over the top edge of Panel 3. In Panel 3 the nearest boot's toe pushes over the bottom page margin.
+In Panel 3 Bayu's elbow and the strap of his duffel bag reach out below the bottom border over the top edge of Panel 4.
 """
 
 HEMAT: satu kali pembuatan, tanpa variasi dan tanpa percobaan pendahuluan. Setelah jadi, periksa.
 Ulangi SATU kali saja, dan hanya kalau ada kesalahan besar ini:
-- Jumlah panel bukan 3, atau urutan ceritanya salah.
+- Jumlah panel bukan 4, atau urutan ceritanya salah.
 - Tokoh jelas bukan orang yang sama dengan acuannya, atau ada tubuh yang rusak parah.
 - Mata Bayu terlihat.
 - Ada langit biru atau pohon hijau, atau gayanya bukan pixel art.

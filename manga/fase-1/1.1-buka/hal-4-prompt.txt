@@ -1,17 +1,17 @@
-Amber Wing, 1.1 Sayap Pinjaman, pembuka, halaman 4 dari 4.
-
-CEK DULU: kalau manga/fase-1/1.1-buka/hal-4.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Jangan membuat ulang.
+Amber Wing, 1.1 Sayap Pinjaman, pembuka, halaman 4 dari 7.
 
 Buat SATU gambar halaman manga dengan alat pembuat gambar (image generation) bawaanmu. Jangan menggambar lewat kode (Python, SVG, canvas). Kalau alat itu tidak tersedia, berhenti dan katakan.
 
 BRANCH: codex/manga. Kalau belum ada, buat dari claude/dazzling-ritchie-0w5tpo. Kalau sudah ada, gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
 
+CEK DULU: kalau manga/fase-1/1.1-buka/hal-4.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Jangan membuat ulang.
+
 GAMBAR ACUAN (sudah final, sertakan saat membuat gambar. Jangan membuat ulang, membuat variasi, atau membuat lembar baru):
 - manga/tata-letak/buka-4.png : susunan panel. Ikuti bentuk, kemiringan, dan letaknya. Warna abunya cuma tempat gambar.
-- manga/desain/pipit.png : desain PIPIT, sekaligus acuan gaya pixel. Wajib sama persis.
-- manga/desain/bayu.png : desain BAYU, sekaligus acuan gaya pixel. Wajib sama persis.
-- manga/desain/sekar.png : desain SEKAR, sekaligus acuan gaya pixel. Wajib sama persis.
-- manga/fase-1/1.1-buka/hal-3.png : halaman sebelumnya, untuk cahaya dan tempat saja, bukan susunan panelnya. Kalau belum ada, pakai docs/codex/acuan/game-kepulauan.png.
+- manga/desain/bayu.png : desain BAYU, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
+- manga/desain/raka.png : desain RAKA, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
+- manga/desain/gilang.png : desain GILANG, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
+- manga/fase-1/1.1-buka/hal-3.png : halaman sebelumnya, untuk cahaya dan tempat saja, bukan susunan panelnya. Kalau belum ada, berhenti dan katakan.
 Kalau salah satu berkas desain tokoh belum ada, berhenti dan sebutkan yang kurang. Jangan mengarang desainnya.
 
 PROMPT GAMBAR:
@@ -23,30 +23,30 @@ Characters have the warmth of a hand-drawn Japanese animated feature film: soft 
 Colour world: amber-gold and violet skies, violet shadows, teal sea, crimson and orange foliage. Never a blue sky, never green trees.
 
 PAGE
-Landscape 3:2 page, 1536x1024 or larger. Exactly 4 panels: a wide panel across the top with a bottom edge rising to the right; lower left a tall panel shaped like an aircraft tail fin; lower right two slanted panels stacked. Read left to right, top to bottom.
+Landscape 3:2 page, 1536x1024 or larger. Exactly 4 panels: four uneven panels whose borders meet near the centre like cracked glass: two leaning panels on top, a wide five-sided panel at the lower left, a narrow leaning panel at the lower right. Read left to right, top to bottom.
 Dynamic modern manga layout, not a comic-strip grid. Follow the panel shapes of the attached layout image: slanted trapezoids, uneven polygons, round panels and edge-to-edge panels, each with a clean dark navy border line and cream gutters (#fff6e6) between them.
 Energetic composition inside the panels: strong foreshortening, varied distance and camera height, diagonals that push the eye toward the next panel. Calm moments stay level and open.
 BREAKOUT: a figure named under BREAKOUT is drawn in front of its own panel border, with a crisp outline, spilling over the gutter exactly as described. It is one continuous body, never cut by the border line, never duplicated. Nothing else leaves its panel.
 Apart from the breakout, every panel must work alone as a full-screen picture: complete background, clear focal point, no important detail in its bottom fifth (subtitles go there), and no important detail hidden behind a breakout.
 No speech bubbles, no captions, no sound-effect lettering, no numbers, no watermark, no signature.
-The ONLY lettering allowed anywhere on the page is "SAJAP NUSANTARA", spelled exactly, only where described.
+No lettering of any kind anywhere on the page.
 
 SETTING
-Far end of the apron, warm morning light, sea and crimson-forested islands behind the aircraft.
+Early morning on the apron of an island air academy. Low sun, amber and violet sky, crimson leaves blowing across the tarmac, clean grey jets in a row.
 
 CHARACTERS AND OBJECTS (identical to their reference images in every panel)
-- PIPIT (aircraft), a very old, small, stubby two-seat trainer jet with a double bubble canopy, faded cream paint, violet nose tip, rust and mismatched grey riveted patches. Its tyres sag slightly flat. Same in every panel.
 - BAYU, 20, Indonesian air cadet, shorter and slighter than the others but clearly a young adult, tan skin. Old oversized patched reddish-brown leather aviator cap with fur-lined ear flaps and hanging straps, black hair sticking out at the front, and large round brass goggles ALWAYS over his eyes, reflecting the scene in amber. Nose and quiet mouth visible, eyes never visible. Patched, slightly too big grey-violet flight suit, amber-trimmed collar, amber band on his left upper arm, small chest pocket.
-- SEKAR, 20, Indonesian mechanic, tan skin, round thin-rimmed glasses, long dark hair in a high ponytail with a green tie, rolled-up grey-violet work clothes, tool apron with green straps and trim, dark canvas sneakers, red-handled screwdriver tucked behind her ear, oil smudges.
+- RAKA, 22, tall and lean Indonesian senior cadet, tan skin, long face, big black windswept wavy hair with one loose forelock, spotless grey-violet flight suit with a belt, red scarf, red band on his right upper arm, gold eagle-wing badge on his left chest. Chin raised, confident.
+- GILANG, 21, very skinny Indonesian senior cadet, tan skin, long rubbery comic face, big ears, messy black hair, maroon cap worn backwards, plain grey-violet flight suit with a belt.
 
 PANELS
-Panel 1: Wide side view of the whole Pipit, shabby and small, a bucket catching oil drips under its belly, one tyre sagging. Bayu stands beside it looking up at it, bag at his feet. A pair of canvas sneakers sticks out from under the fuselage. No lettering readable at this distance.
-Panel 2: Close on the dusty tail. Bayu's glove wipes dust away, uncovering faded painted capital letters that read exactly: SAJAP NUSANTARA. One fingertip rests on the letter J.
-Panel 3: Seen from above: Sekar lying on a wheeled mechanic's board, just rolled out from under the aircraft, pointing up with a spanner, glasses smudged with oil, friendly.
-Panel 4: Sekar standing, patting the fuselage like a horse's neck, teasing smile but tired puffy eyes behind the glasses. Bayu's shoulder and leather cap at the edge of the frame.
+Panel 1: Bayu facing us, alone against the amber sky, mouth a quiet straight line, one gloved hand pressed flat on his chest pocket. Out-of-focus laughing silhouettes on both edges.
+Panel 2: Raka's hand slams down on Bayu's shoulder; Bayu's knees dip, his cap straps jump. Seen from slightly above Bayu, so Raka looms.
+Panel 3: Raka leaning in close beside Bayu's ear, speaking softly with a half-smile, eyes on the far-off old aircraft. Bayu's goggles in the foreground reflect the red scarf.
+Panel 4: Gilang walking backwards, making round goggles with both hands in front of his eyes, head lolling, mouth open in a fake snore, mocking Bayu.
 
 BREAKOUT
-In Panel 1 the Pipit's blunt nose and one sagging front wheel stick out below the bottom border, over the top edge of Panel 3. In Panel 3 Sekar's arm with the spanner reaches out below the bottom border, over the top right corner of Panel 4.
+In Panel 2 Raka's arm and scarf burst out below the bottom border over the top edge of Panel 3. In Panel 4 Gilang's elbow pushes over the outer page margin.
 """
 
 HEMAT: satu kali pembuatan, tanpa variasi dan tanpa percobaan pendahuluan. Setelah jadi, periksa.

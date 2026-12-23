@@ -1,17 +1,17 @@
-Amber Wing, 1.1 Sayap Pinjaman, penutup, halaman 2 dari 2.
-
-CEK DULU: kalau manga/fase-1/1.1-tutup/hal-2.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Jangan membuat ulang.
+Amber Wing, 1.1 Sayap Pinjaman, penutup, halaman 2 dari 3.
 
 Buat SATU gambar halaman manga dengan alat pembuat gambar (image generation) bawaanmu. Jangan menggambar lewat kode (Python, SVG, canvas). Kalau alat itu tidak tersedia, berhenti dan katakan.
 
 BRANCH: codex/manga. Kalau belum ada, buat dari claude/dazzling-ritchie-0w5tpo. Kalau sudah ada, gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
 
+CEK DULU: kalau manga/fase-1/1.1-tutup/hal-2.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Jangan membuat ulang.
+
 GAMBAR ACUAN (sudah final, sertakan saat membuat gambar. Jangan membuat ulang, membuat variasi, atau membuat lembar baru):
 - manga/tata-letak/tutup-2.png : susunan panel. Ikuti bentuk, kemiringan, dan letaknya. Warna abunya cuma tempat gambar.
-- manga/desain/sekar.png : desain SEKAR, sekaligus acuan gaya pixel. Wajib sama persis.
-- manga/desain/bayu.png : desain BAYU, sekaligus acuan gaya pixel. Wajib sama persis.
-- manga/desain/pipit.png : desain PIPIT, sekaligus acuan gaya pixel. Wajib sama persis.
-- manga/fase-1/1.1-tutup/hal-1.png : halaman sebelumnya, untuk cahaya dan tempat saja, bukan susunan panelnya. Kalau belum ada, pakai docs/codex/acuan/game-kepulauan.png.
+- manga/desain/bayu.png : desain BAYU, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
+- manga/desain/sekar.png : desain SEKAR, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
+- manga/desain/pipit.png : desain PIPIT, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
+- manga/fase-1/1.1-tutup/hal-1.png : halaman sebelumnya, untuk cahaya dan tempat saja, bukan susunan panelnya. Kalau belum ada, berhenti dan katakan.
 Kalau salah satu berkas desain tokoh belum ada, berhenti dan sebutkan yang kurang. Jangan mengarang desainnya.
 
 PROMPT GAMBAR:
@@ -23,7 +23,7 @@ Characters have the warmth of a hand-drawn Japanese animated feature film: soft 
 Colour world: amber-gold and violet skies, violet shadows, teal sea, crimson and orange foliage. Never a blue sky, never green trees.
 
 PAGE
-Landscape 3:2 page, 1536x1024 or larger. Exactly 4 panels: three panels on top with slanted sides, the middle one a trapezoid widening downward; the whole bottom half is one perfectly level rectangle running off the page edges. Read left to right, top to bottom.
+Landscape 3:2 page, 1536x1024 or larger. Exactly 4 panels: four leaning panels divided by a line sinking gently to the right: a smaller and a larger one on top, two of similar size below, slanted the opposite way. Read left to right, top to bottom.
 Dynamic modern manga layout, not a comic-strip grid. Follow the panel shapes of the attached layout image: slanted trapezoids, uneven polygons, round panels and edge-to-edge panels, each with a clean dark navy border line and cream gutters (#fff6e6) between them.
 Energetic composition inside the panels: strong foreshortening, varied distance and camera height, diagonals that push the eye toward the next panel. Calm moments stay level and open.
 BREAKOUT: a figure named under BREAKOUT is drawn in front of its own panel border, with a crisp outline, spilling over the gutter exactly as described. It is one continuous body, never cut by the border line, never duplicated. Nothing else leaves its panel.
@@ -32,21 +32,21 @@ No speech bubbles, no captions, no sound-effect lettering, no numbers, no waterm
 No lettering of any kind anywhere on the page.
 
 SETTING
-Sunset turning to dusk over the sea, deepest amber. The last panel is entirely in calm monochrome amber tones.
+Late afternoon turning to sunset, long violet shadows, deep amber sky over the sea, empty apron.
 
 CHARACTERS AND OBJECTS (identical to their reference images in every panel)
-- SEKAR, 20, Indonesian mechanic, tan skin, round thin-rimmed glasses, long dark hair in a high ponytail with a green tie, rolled-up grey-violet work clothes, tool apron with green straps and trim, dark canvas sneakers, red-handled screwdriver tucked behind her ear, oil smudges.
 - BAYU, 20, Indonesian air cadet, shorter and slighter than the others but clearly a young adult, tan skin. Old oversized patched reddish-brown leather aviator cap with fur-lined ear flaps and hanging straps, black hair sticking out at the front, and large round brass goggles ALWAYS over his eyes, reflecting the scene in amber. Nose and quiet mouth visible, eyes never visible. Patched, slightly too big grey-violet flight suit, amber-trimmed collar, amber band on his left upper arm, small chest pocket.
+- SEKAR, 20, Indonesian mechanic, tan skin, round thin-rimmed glasses, long dark hair in a high ponytail with a green tie, rolled-up grey-violet work clothes, tool apron with green straps and trim, dark canvas sneakers, red-handled screwdriver tucked behind her ear, oil smudges.
 - PIPIT (aircraft), a very old, small, stubby two-seat trainer jet with a double bubble canopy, faded cream paint, violet nose tip, rust and mismatched grey riveted patches. Its tyres sag slightly flat. Same in every panel.
 
 PANELS
-Panel 1: Sekar now sitting beside Bayu on the wing, leaning in with a grin, stretching out an oil-stained hand.
-Panel 2: Close-up of the handshake: her bare hand black with oil, his clean flight glove, held firmly, black smudge spreading onto the glove.
-Panel 3: From behind: the two of them side by side on the wing, tea glasses in hand, facing the glowing sea and islands. Relaxed.
-Panel 4: The same scene from extremely far away and extremely high up: the whole island and apron tiny below, the aircraft a speck with two dots on its wing. Perfectly level, perfectly still, everything washed in calm amber monochrome, as if seen through amber glass. No device, no frame, no crosshair.
+Panel 1: Close on Bayu, head slowly turned and tilted, Sekar's small reflection twice, once in each goggle lens. Mouth a flat line. Deadpan.
+Panel 2: Sekar wincing with a guilty grin, shoulders up to her ears, holding out one glass of tea at arm's length.
+Panel 3: Sekar climbing up and dropping down next to Bayu on the wing, talking with her free hand, while Bayu holds his glass of tea and listens.
+Panel 4: Sekar facing us with a warm, tired smile, reaching out her hand, black with oil, strongly foreshortened toward the camera.
 
 BREAKOUT
-In Panel 1 Sekar's outstretched oily hand crosses the right border over the left edge of Panel 2. Nothing touches Panel 4: it is perfectly calm and closed.
+In Panel 2 Sekar's arm holding out the glass of tea reaches below the bottom border over the top edge of Panel 3. In Panel 4 Sekar's open oily hand comes straight at us over the bottom page margin.
 """
 
 HEMAT: satu kali pembuatan, tanpa variasi dan tanpa percobaan pendahuluan. Setelah jadi, periksa.
