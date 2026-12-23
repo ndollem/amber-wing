@@ -13,7 +13,7 @@ export interface MissionHost {
   signal: AbortSignal; radio: Radio
   win(o: Outcome): void
   /** gagal, dengan titik ulang yang masih bisa dipakai */
-  fail(checkpoint: number, reason?: Key): void
+  fail(checkpoint: number, reason?: Key, /** titik ulang selain gerbang */ again?: Key): void
 }
 /** satu misi yang dunianya sudah dimuat */
 export interface MissionStage {

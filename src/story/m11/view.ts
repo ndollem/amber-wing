@@ -71,8 +71,8 @@ export function makeScenery(scene: THREE.Scene, uniforms: Uniforms, line: Line) 
 }
 
 /** rangka persegi bertiang, bukan cincin: cincin hanya milik misil Penjaga. Panah berjalan di palang = arah belokan berikutnya */
-function makeGate(scene: THREE.Scene, uniforms: Uniforms, g: Gate, after?: Gate) {
-  const T = 6, w = GATE.half, top = g.y + GATE.high, low = g.y - GATE.high, base = Math.min(low, Math.max(0, heightAt(g.x, g.z)) - 20), pos: number[] = [], uv: number[] = []
+export function makeGate(scene: THREE.Scene, uniforms: Uniforms, g: Gate, after?: Gate, size: { half: number; high: number } = GATE) {
+  const T = 6, w = size.half, top = g.y + size.high, low = g.y - size.high, base = Math.min(low, Math.max(0, heightAt(g.x, g.z)) - 20), pos: number[] = [], uv: number[] = []
   for (const [x0, x1, y0, y1, bar] of [[-w - T, -w, base, top + T * 2, 0], [w, w + T, base, top + T * 2, 0], [-w, w, top, top + T * 2, 1], [-w, w, low - T, low, 0]]) {
     const z = T / 2, V = [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z], [x0, y0, -z], [x1, y0, -z], [x1, y1, -z], [x0, y1, -z]]
     for (const f of [[0, 1, 2, 3], [5, 4, 7, 6], [4, 0, 3, 7], [1, 5, 6, 2], [3, 2, 6, 7], [4, 5, 1, 0]]) for (const k of [0, 1, 2, 0, 2, 3]) { pos.push(...V[f[k]]); uv.push(V[f[k]][0], V[f[k]][1] - top, bar) }

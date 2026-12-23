@@ -3,6 +3,7 @@
 #to-story { background: #2fae6a !important; min-width: 220px }
 .mode-cerita #title, .mode-cerita #missile, .mode-cerita #flare, .mode-cerita #view, .mode-cerita #downs, .mode-cerita #hp { display: none }
 .mode-cerita.ms-arm.ms-fly #missile, .mode-cerita.ms-arm.ms-fly #view { display: block }
+.mode-cerita.ms-arm.ms-low.ms-fly #missile, .mode-cerita.ms-arm.ms-low.ms-fly #view { display: none }
 .mode-cerita #missile.now, .mode-cerita #view.now { background: #2fae6a; box-shadow: 0 0 0 4px #5fe39a }
 .mode-cerita #missile.wait { opacity: .45 }
 #ammo i.dead { border-color: #7c2238; background: #2b1426 }
@@ -89,3 +90,7 @@
 
 /* Suara dan bahasa tetap terjangkau dari semua layar cerita */
 .mode-cerita #sound { z-index: 3 }
+
+/* titik bidik di depan sasaran bergerak */
+.ms-lead { position: absolute; left: 0; top: 0; width: 22px; height: 22px; border: 2px dashed #6ff0dc; border-radius: 0; box-sizing: border-box; outline: 1px solid #1c1e39 }
+.ms-lead[hidden] { display: none }

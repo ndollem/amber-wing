@@ -30,6 +30,13 @@ setCutscenePlayer(({ id, root, signal }) => {
 
 ## Hasil
 
+### 1.2, tantangan tambahan (2026-12-23)
+**Masukan pemilik game:** 1.2 sudah oke, tetapi terlalu cepat selesai dan perlu tantangan lain.
+
+**Yang ditambah.** Lintasan rendah, rakit dan kereta sasaran yang bergerak, kabut pantai, dan jarak antar sasaran yang lebih jauh. Lima sasaran, empat misil, gudang tua, dan semua dialog tetap. Lama misi untuk pilot uji rapi: 84 / 92 / 123 detik di Kadet / Pilot / Ace, sebelumnya 27.
+
+**Usulan untuk sesi orkestrator.** Lembar misi 1.2 di `naskah/fase-1.md` belum menyebut lintasan rendah dan sasaran bergerak. Kalau disetujui, satu baris Mayor Wulan saat lapangan dibuka akan pas; sekarang hanya tulisan di layar.
+
 ### 1.2 (2026-12-23)
 **Penilaian pemilik game untuk 1.1:** "Kendali pipit sudah pas". Angka kendali Pipit dikunci. Selat cukup terlihat, tetapi pesawat sulit turun ke gerbang rendah karena pengaman ketinggian. Sudah diperbaiki: dengan turun penuh dari 200 m, ketinggian terendah di gerbang 5 dari 157 menjadi 46 m, dan di gerbang 6 dari 110 menjadi 46 m. Gerbang 6 diturunkan 14 m, karena jet yang menyusuri dasar selat bisa lewat di bawahnya. Gerbang lain dan 1.2 ikut diperiksa, dan pemeriksaannya sekarang bagian dari `tools/uji-misi.mjs`. Fps dan tingkat belum dijawab.
 
@@ -42,7 +49,7 @@ setCutscenePlayer(({ id, root, signal }) => {
 - Baris 1.2-08 dilewati kalau gudang sudah meledak lebih dulu.
 - Pantai dibuat lurus lewat bentuk tanah baru, di sebelah akademi yang sama dengan 1.1.
 
-**Belum beres.** Kabut pagi, topi Mayor Wulan yang terbang, dan misil yang tergantung di sayap belum ada. Rasa kamera atas dengan jempol belum dicoba di HP.
+**Belum beres.** Topi Mayor Wulan yang terbang, dan misil yang tergantung di sayap belum ada. Rasa kamera atas dengan jempol belum dicoba di HP.
 
 **Usulan untuk sesi orkestrator.** Mayor Wulan bilang "cuma boleh meleset sekali", tetapi dengan 4 misil dan gudang, pemain tidak punya cadangan sama sekali. Itu cocok dengan ceritanya, jadi tidak diubah.
 

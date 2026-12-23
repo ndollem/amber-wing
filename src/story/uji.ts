@@ -52,13 +52,13 @@ for (const level of LEVELS) for (const [name, habit] of Object.entries(H12)) {
   const runs = Array.from({ length: name === 'rapi' ? 1 : 12 }, (_, k) => {
     const r = new Range(level), jet = new THREE.Object3D(), m = makeMissiles(new THREE.Scene(), fx, { list: [] } as unknown as Enemies, () => new THREE.Group(), () => new THREE.Object3D(), p => r.land(p), false)
     const pilot = pilot12(r, habit, () => { if (m.fire(jet, r.f.speed, r.aim, true, null)) { r.shots++; if (r.shots === 2) hint = r.time + 9 } }, k + 1); let hint = 1e9, low = 1e9
-    for (let i = 0; i < 60 * 240 && r.phase === 'terbang'; i++) {
+    for (let i = 0; i < 60 * 240 && (r.phase === 'terbang' || r.phase === 'masuk'); i++) {
       jet.position.copy(r.f.pos); jet.rotation.set(r.f.pitch, r.f.yaw, 0, 'YXZ'); jet.updateMatrixWorld()
       if (r.time > hint) r.hinted = true
       r.step(1 / 60, pilot(1 / 60), m); m.step(1 / 60); low = Math.min(low, r.f.pos.y)
     }
-    return { ok: r.phase === 'selesai', time: r.time, shots: r.shots, clean: r.clean, left: r.left, low }
+    return { ok: r.phase === 'selesai', time: r.time, all: r.clock, grazed: r.grazed, shots: r.shots, clean: r.clean, left: r.left, low }
   })
   const won = runs.filter(r => r.ok)
-  console.log(pad(level, 7), pad(name, 8), `selesai ${won.length}/${runs.length}`, ' waktu', avg(won.map(r => r.time)).toFixed(1), ' misil', avg(won.map(r => r.shots)).toFixed(1), ' tanpa meleset', `${won.filter(r => r.clean).length}/${runs.length}`, ' sisa sasaran', avg(runs.map(r => r.left)).toFixed(1), ' terendah', Math.min(...runs.map(r => r.low)).toFixed(0))
+  console.log(pad(level, 7), pad(name, 8), `selesai ${won.length}/${runs.length}`, ' seluruhnya', avg(won.map(r => r.all)).toFixed(0), ' gerbang rendah terlewat', avg(runs.map(r => r.grazed)).toFixed(1), ' di bawah 90', `${won.filter(r => r.time <= 90).length}`, ' waktu', avg(won.map(r => r.time)).toFixed(1), ' misil', avg(won.map(r => r.shots)).toFixed(1), ' tanpa meleset', `${won.filter(r => r.clean).length}/${runs.length}`, ' sisa sasaran', avg(runs.map(r => r.left)).toFixed(1), ' terendah', Math.min(...runs.map(r => r.low)).toFixed(0))
 }

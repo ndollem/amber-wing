@@ -5,6 +5,8 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Mode cerita: misi 1.2
+- 1.2 ditambah tantangan karena pemilik game menilainya terlalu cepat selesai: lintasan rendah empat gerbang sebelum lapangan dibuka, dua sasaran bergerak (rakit di laut dan kereta di rel), kabut pantai yang hanyut, dan jarak antar sasaran yang lebih jauh. Pilot uji rapi di Kadet sekarang butuh 84 detik, sebelumnya 27.
+- Misil habis mengulang dari lapangan tembak, tidak dari awal misi.
 - Perbaikan 1.1 dari masukan pemilik game: pesawat sulit turun ke gerbang rendah di sekitar jalan pintas. Pengaman ketinggian mengangkat Pipit karena tebing di kejauhan, walaupun pemain menekan turun. Sekarang tekanan turun didahulukan.
 - Misi 1.2 Nilai Amber: lima sasaran di pantai, kamera atas, dan misil yang diam-diam kurang dua. Gudang tua di tengah merobohkan dua sasaran sekaligus.
 - Setelah misi selesai, "Lanjut" langsung membuka misi berikutnya. Dunia misi lama dilepas dulu supaya memori HP tidak dobel.

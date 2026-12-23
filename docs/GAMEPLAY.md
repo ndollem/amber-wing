@@ -60,30 +60,37 @@ Hasil `node tools/uji-misi.mjs` (waktu, dan berapa kali mengalahkan Gilang):
 Semuanya sampai finis tanpa mengulang. Alamat uji: `?misi=1.1`, tambah `&langsung=1` untuk langsung terbang, `&pilot=rapi&cepat=6` untuk pilot uji, `&sim=6&gerbang=5` untuk membekukan gambar 6 detik setelah gerbang 5.
 
 ### 1.2 Nilai Amber
-Lima sasaran di pantai lurus sebelah selatan akademi. Dijanjikan 6 misil, terisi 4, tanpa isi ulang. Angka di `src/story/m12/range.ts`, bagian per tingkat di kolom `range` `src/difficulty.ts`.
+Dua babak: **lintasan rendah**, lalu **lapangan tembak** di pantai selatan akademi. Lima sasaran, dijanjikan 6 misil, terisi 4, tanpa isi ulang. Angka di `src/story/m12/range.ts`, bagian per tingkat di kolom `range` `src/difficulty.ts`.
 
 | (meter) | Kadet | Pilot | Ace |
 |---|---|---|---|
 | Bidikan ditarik ke sasaran | 26 | 15 | tidak ada |
 | Sasaran roboh oleh ledakan di sebelahnya | 32 | 25 | 18 |
 | Ledakan yang ikut menyulut gudang | 62 | 62 | tidak ada, harus kena gudangnya |
+| Setengah lebar gumpalan kabut | 85 | 105 | 120 |
+| Titik bidik di depan sasaran bergerak | ditunjukkan | ditunjukkan | tidak |
 
+- **Lintasan rendah**: empat gerbang berkelok di atas laut, bukaan 26-86 m. Terlewat = tambah 5 detik. Sasaran di pantai terlihat sekilas dari samping.
+- **Sasaran bergerak**: 2 adalah rakit yang ditarik berputar di laut (20 m/detik), 5 adalah kereta di rel pantai timur (paling cepat 22 m/detik). Misil butuh 0,6-1,4 detik, jadi bidikan harus mendahului sekitar 20 m.
+- **Kabut pantai** hanyut ke timur 17 m/detik dengan jarak antar gumpalan 440 m. Sasaran yang tertutup tidak bisa dikunci. Boleh ditembak dengan mengira-ngira, kecuali di Kadet: tombolnya menolak supaya jatah tidak terbuang.
 - **Misil hanya dari kamera atas.** Dari kamera belakang tombolnya menolak, supaya jatah tidak terbuang. Kamera kokpit dilewati.
 - **Gudang tua** merobohkan sasaran 3 dan 4 sekaligus, jadi 4 misil pas untuk 5 sasaran. Ditandai setelah Sekar menyebutnya, dan langsung ditandai saat mengulang. Di Kadet dan Pilot, menembak sasaran 3 atau 4 juga menyulutnya, supaya pemain yang belum tahu tidak terjebak.
 - Setelah gudang kena: hening 0,55 detik, lalu meledak. Kamera menoleh ke sana.
 - **Tanpa meleset** berarti semua misil kena telak (13 m) atau kena gudang. Roboh karena pinggiran ledakan dihitung meleset.
-- Gagal hanya kalau misil habis. Mengulang dimulai dari dekat pantai.
+- Gagal hanya kalau misil habis. Mengulang dimulai dari lapangan tembak, tanpa lintasan rendah.
+- Bintang 90 detik dihitung sejak lapangan dibuka.
 
-Hasil pilot uji (selesai, dan tanpa meleset):
+Hasil pilot uji (selesai, lalu lama seluruh misi). Pilot uji tidak pernah salah jalan, jadi orang akan lebih lama:
 
 | Pilot uji | Kadet | Pilot | Ace |
 |---|---|---|---|
-| Rapi | 1/1, 1 | 1/1, 1 | 1/1, 1 |
-| Biasa, menunggu petunjuk Sekar | 12/12, 12 | 12/12, 12 | 12/12, 12 |
-| Goyah | 12/12, 12 | 12/12, 0 | 1/12, 0 |
-| Polos, tidak pernah mengincar gudang | 12/12, 12 | 12/12, 12 | 0/12 |
+| Rapi | 1/1, 84 detik | 1/1, 92 | 1/1, 123 |
+| Biasa, menunggu petunjuk Sekar | 12/12, 84 | 12/12, 93 | 11/12, 136 |
+| Goyah | 12/12, 85 | 12/12, 86 | 0/12 |
+| Polos, tidak pernah mengincar gudang | 12/12, 84 | 12/12, 106 | 0/12 |
+| Gegabah, menembus kabut dan tidak mendahului | 9/12, 146 | 9/12, 82 | 1/12, 109 |
 
-Alamat uji: `?misi=1.2`, dengan tambahan yang sama. `&sim=60&ledak=0.4` membekukan gambar 0,4 detik setelah gudang meledak.
+Alamat uji: `?misi=1.2`, dengan tambahan yang sama. `&lapangan=1` melewati lintasan rendah, `&sim=90&ledak=0.4` membekukan gambar 0,4 detik setelah gudang meledak.
 
 ## Mode ngarai
 

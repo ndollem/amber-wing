@@ -71,8 +71,8 @@ export function startStory(signal: AbortSignal, leave: () => void) {
     stage?.pause(true)
     show('stop', () => [el('h2', '', t('story.pause')), row('ms-col', button(t('story.resume'), () => { stage?.pause(false); show('', null) }, 'go'), button(t('story.restart'), () => fly(true)), button(t('story.quit'), board))])
   }
-  function failed(checkpoint: number, reason: Key = 'story.fail') {
-    show('stop bad', () => [el('h2', '', t(reason)), row('ms-col', button(checkpoint ? t('story.gate', { n: checkpoint }) : t('story.restart'), () => { stage?.retry(); show('', null) }, 'go'), ...(checkpoint ? [button(t('story.restart'), () => fly(true))] : []), button(t('story.quit'), board))])
+  function failed(checkpoint: number, reason: Key = 'story.fail', again?: Key) {
+    show('stop bad', () => [el('h2', '', t(reason)), row('ms-col', button(again ? t(again) : checkpoint ? t('story.gate', { n: checkpoint }) : t('story.restart'), () => { stage?.retry(); show('', null) }, 'go'), ...(checkpoint || again ? [button(t('story.restart'), () => fly(true))] : []), button(t('story.quit'), board))])
   }
   async function won(o: Outcome) {
     const close = `${mission.id}-tutup`, record = saveResult(mission.id, o.stars, o.time)
