@@ -1,0 +1,57 @@
+{
+ "pembuka-p01_L1P1-L1P3": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Malam itu tidak ada bulan. Yang terlihat cuma lampu landasan, dan ujung senter Mayor Wulan. <short pause> Ia menarik sabuk Bayu keras-keras, sampai yakin. <short pause> \"Malam ini kamu terbang sendirian. Tidak ada bulan, tidak ada teman.\"",
+  "token_masuk": 61,
+  "token_audio": 493,
+  "usd": 0.002988,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.006073
+ },
+ "pembuka-p02_L1P4-L1P8": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "\"Bintang juga tidak ada. Sudah dua tahun langit kita tertutup abu gunung.\" <short pause> \"Kalau ragu, percaya pada instrumenmu, jangan pada matamu.\" <short pause> \"Siap, Mayor.\" <short pause> Lampu landasan melesat lewat, lalu habis. <short pause> Hitam di atas, hitam di bawah. Garis cakrawala pun tidak ada.",
+  "token_masuk": 87,
+  "token_audio": 520,
+  "usd": 0.003164,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003164
+ },
+ "penutup-p01_L1P9-L2P4": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Paginya, Bayu tertidur di atas tumpukan ban di bengkel. Kacamatanya miring. <short pause> Sekar belum tidur sama sekali. <short pause> Di layar kecilnya, rekaman terbang semalam cuma garis datar. <short pause> Ia menendang pelan sepatu Bayu supaya bangun. <short pause> \"Tadi aku mau lihat rekaman terbangmu, penasaran sama cahaya itu. Tapi kosong. Semalam penuh, nggak ada isinya.\"",
+  "token_masuk": 102,
+  "token_audio": 770,
+  "usd": 0.004671,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.004671
+ },
+ "penutup-p02_L2P5-L2P8": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "\"Mungkin ikut rusak waktu listriknya mati?\" <short pause> Sekar melepas kacamatanya dan mengusap mata. Ia melihat ke pintu dulu, baru bicara. <short pause> <sigh> \"Aku juga maunya percaya begitu. Tapi ini dihapus, Yu.\" <short pause> \"Ada orang yang sengaja menghapusnya.\"",
+  "token_masuk": 73,
+  "token_audio": 497,
+  "usd": 0.003018,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003018
+ },
+ "penutup-p03_L2P9-L2P9": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Di luar, sebuah mobil dinas berhenti, lalu pergi lagi. Siapa yang punya kunci ke ruang rekaman?",
+  "token_masuk": 24,
+  "token_audio": 192,
+  "usd": 0.001164,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001164
+ }
+}

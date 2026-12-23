@@ -1,0 +1,211 @@
+{
+ "pembuka-p01_L1P1-L1P5": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Hari ujian akhir. Di depan cermin, kerah Raka dirapikan oleh ayahnya. <short pause> Satu lubang lebih sempit dari seharusnya. <short pause> \"Semua petinggi angkatan ada di tribun hari ini.\" <short pause> \"Ayah sudah bilang ke mereka kamu yang terbaik, jadi jangan bikin malu.\" <short pause> \"Siap, Yah. Raka nggak akan bikin malu.\"",
+  "token_masuk": 88,
+  "token_audio": 557,
+  "usd": 0.003386,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003386
+ },
+ "pembuka-p02_L1P6-L1P9": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Ayahnya mundur selangkah, memeriksa hasilnya. Seperti memeriksa barang. <short pause> \"Kalau sedang berseragam, panggil saya Marsekal.\" <short pause> Pintu tertutup. Senyum Raka bertahan dua detik lagi di cermin, lalu habis. <short pause> Ia melonggarkan kerahnya. Lalu mengencangkannya lagi.",
+  "token_masuk": 75,
+  "token_audio": 555,
+  "usd": 0.003367,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003367
+ },
+ "pembuka-p03_L2P1-L2P2": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Di hanggar, Gilang turun dari tangga sebuah jet, sambil mengantongi tang. <short pause> <laugh> \"Beres. Nanti di gerbang tiga mesin Karam batuk-batuk, terus mati sebentar. Mukanya pasti lucu banget.\"",
+  "token_masuk": 55,
+  "token_audio": 379,
+  "usd": 0.002302,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002302
+ },
+ "pembuka-p04_L2P3-L2P5": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Togar tidak ikut tertawa. Ia memegang selembar kertas, dan membacanya untuk ketiga kali. <short pause> \"Lang... kamu belum lihat papan pengumuman, ya? Nomor pesawatnya ditukar tadi pagi.\" <short pause> \"Itu yang dipakai Raka.\"",
+  "token_masuk": 61,
+  "token_audio": 469,
+  "usd": 0.002844,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002844
+ },
+ "pembuka-p05_L2P6-L2P8": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Tawa Gilang masih tertinggal di mulutnya. Di matanya sudah tidak. <short pause> Di belakang mereka, jet itu mulai bergerak. Raka ada di dalamnya. <short pause> Gilang berlari mengejar sambil berteriak. Suara mesin menelan semuanya.",
+  "token_masuk": 60,
+  "token_audio": 443,
+  "usd": 0.002688,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002688
+ },
+ "penutup-1-p01_L3P1-L3P4": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Dua jet mendarat dalam hujan. Dua-duanya berasap. <short pause> Raka turun, melangkah dua kali, lalu lututnya menyerah. <short pause> Bayu berlari menghampirinya. <short pause> Ia ikut berlutut, bukan berdiri di depannya. Sesaat, mereka cuma dua bayangan yang sama besar.",
+  "token_masuk": 79,
+  "token_audio": 536,
+  "usd": 0.003256,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003256
+ },
+ "penutup-1-p02_L3P5-L3P10": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "<breath> \"Kamu tinggal dua gerbang lagi, Karam. Kamu sudah hijau.\" <short pause> \"Sekarang kamu gugur, dan itu gara-gara aku.\" <short pause> Bayu memungut syal merah itu dari air, dan memerasnya. <short pause> Lalu mengalungkannya kembali. Miring, berantakan. <short pause> \"Ujian bisa diulang, Ka. Sudah, ayo masuk. Kamu gemetaran begitu.\" <short pause> Raka menatap tangan itu lama sekali. Lalu menyambutnya.",
+  "token_masuk": 118,
+  "token_audio": 719,
+  "usd": 0.004373,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.009406
+ },
+ "penutup-1-p03_L4P1-L4P1": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Malam itu, sebuah topi tua menetes di bangku kosong.",
+  "token_masuk": 15,
+  "token_audio": 134,
+  "usd": 0.000812,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.001593
+ },
+ "penutup-1-p04_L4P2-L4P2": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Ember bekas mencuci pesawat penuh air hujan.",
+  "token_masuk": 11,
+  "token_audio": 121,
+  "usd": 0.000732,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.000732
+ },
+ "penutup-1-p05_L4P3-L4P3": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Dan di papan nilai, dua puluh lampu hijau. Satu merah.",
+  "token_masuk": 14,
+  "token_audio": 150,
+  "usd": 0.000907,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.000907
+ },
+ "penutup-2-p01_L4P4-L4P7": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Keesokan harinya, upacara kelulusan. Barisan kadet lurus sempurna. <short pause> Bayu berdiri paling belakang, di tempat mereka yang gugur. Sekar di sampingnya, seragamnya salah kancing. <short pause> Raka naik ke mimbar. Ia membuka kertas pidatonya, melihatnya, lalu melipatnya lagi. <short pause> \"Di kertas ini tertulis lulusan terbaik tahun ini namaku.\"",
+  "token_masuk": 96,
+  "token_audio": 707,
+  "usd": 0.00429,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00429
+ },
+ "penutup-2-p02_L4P8-L5P1": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "\"Semua yang ada di lapangan ini tahu itu nggak benar. Aku juga tahu.\" <short pause> Tepuk tangan berhenti, tidak serempak. Di barisan depan, Gilang menunduk. <short pause> <breath> \"Sejak hari pertama kami mengerjai Karam, dan aku membiarkannya. Kemarin pesawatnya kami rusak.\"",
+  "token_masuk": 74,
+  "token_audio": 580,
+  "usd": 0.003517,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003517
+ },
+ "penutup-2-p03_L5P2-L5P5": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "\"Cuma, ternyata aku yang menerbangkannya.\" <short pause> Mayor Wulan menatap lurus ke depan. Matanya berkaca-kaca. <short pause> \"Karam tahu semua itu waktu dia belok. Dia tahu dia bakal gugur.\" <short pause> \"Dan dia tetap datang menjemputku.\"",
+  "token_masuk": 71,
+  "token_audio": 404,
+  "usd": 0.002459,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002459
+ },
+ "penutup-2-p04_L5P6-L5P8": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "\"Cukup, Raka. Turun dari situ.\" <short pause> Tangan Raka naik ke kerah yang terlalu kencang itu, dan membuka kancingnya. <short pause> <breath> \"Maaf, Yah. Kali ini nggak bisa.\"",
+  "token_masuk": 56,
+  "token_audio": 343,
+  "usd": 0.002086,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002086
+ },
+ "penutup-2-p05_L5P9-L6P2": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Ia menaruh pita lulusan terbaik itu di mimbar, lalu turun. <short pause> Kadet-kadet menyingkir, membuka jalan. <short pause> Sepatu bot yang dulu berjajar seperti pilar itu, berhenti di depan sepatu Bayu. <short pause> \"Kalau ada yang pantas diberi hormat hari ini, orangnya berdiri di belakang sana. Hormat untuk Karam!\"",
+  "token_masuk": 83,
+  "token_audio": 570,
+  "usd": 0.003462,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003462
+ },
+ "penutup-2-p06_L6P3-L6P4": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Togar memberi hormat. Lalu Gilang, sambil menangis. Lalu Mayor Wulan. <short pause> \"Karam! Karam! Karam!\"",
+  "token_masuk": 32,
+  "token_audio": 307,
+  "usd": 0.001858,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.003524
+ },
+ "penutup-2-p07_L6P5-L6P6": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Sekar menyikutnya sambil tertawa. Pipinya basah. <short pause> Pelan-pelan, Bayu membalas hormat itu.",
+  "token_masuk": 34,
+  "token_audio": 179,
+  "usd": 0.001091,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.00217
+ },
+ "penutup-2-p08_L6P7-L6P8": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Raka tersenyum. Lalu senyumnya hilang. <short pause> Teriakan berhenti. Angin mati. Satu per satu, semua wajah mendongak.",
+  "token_masuk": 35,
+  "token_audio": 343,
+  "usd": 0.002076,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002076
+ },
+ "penutup-2-p09_L6P9-L6P10": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "\"Yu... coba lihat ke atas. Itu bukan awan, kan?\" <short pause> Sebuah bayangan merayap melintasi lapangan, menelan barisan demi barisan.",
+  "token_masuk": 39,
+  "token_audio": 291,
+  "usd": 0.001765,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001765
+ }
+}
