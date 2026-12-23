@@ -151,13 +151,13 @@ Terbang ke mercusuar pertama dengan instrumen lengkap, lalu semuanya padam dan p
 Alamat uji: `?misi=1.4`. `&sim=7&kilat=4` membekukan gambar 7 detik setelah mercusuar 4, `&nyala=1` menunggu sampai mercusuar berikutnya menyala.
 
 ### 1.5 Ujian Akhir
-Sekitar 3,5 menit terbang, dengan titik ulang di tiap babak. Angka di `src/story/m15/exam.ts`, bagian per tingkat di kolom `lead` `src/difficulty.ts`.
+Sekitar 3,5 sampai 4 menit terbang, dengan titik ulang di tiap babak. Angka di `src/story/m15/exam.ts`, bagian per tingkat di kolom `lead` `src/difficulty.ts`.
 
 | Babak | Isi | Titik ulang |
 |---|---|---|
 | A. Ujian | Garis lurus 2,9 km dengan gunung di kiri depan, lalu gerbang di lingkaran 2.250 m. Nilai menjadi hijau di gerbang 2 | awal |
 | B. Pilihan | Mesin Raka mati 8 detik setelah gerbang 2. Tidak ada tulisan atau penunjuk. Masuk 210 m ke arah gunung = keluar jalur, nilai merah. 46 detik di jalur = "LULUS. Raka Adiwangsa tidak kembali." | gerbang 2 |
-| C. Menuntun | Raka ditemukan dalam jarak 190 m, lalu setengah putaran gunung melewati kolom abu dan batu pijar, celah abu, lorong udara panas, menembus awan di 455 m | tempat Raka ditemukan, lalu di atas awan |
+| C. Menuntun | Raka ditemukan dalam jarak 190 m, lalu 200 derajat mengitari gunung melewati kolom abu, tiang basal, dan semburan lava, celah abu, lorong udara panas, menembus awan di 455 m | tempat Raka ditemukan, lalu di atas awan |
 | D. Mendarat | Masuk dari barat di bawah 330 m. Sisanya berjalan sendiri: Raka dulu, lalu pemain | |
 
 | | Kadet | Pilot | Ace |
@@ -166,19 +166,40 @@ Sekitar 3,5 menit terbang, dengan titik ulang di tiap babak. Angka di `src/story
 | Angin yang mengubah lajunya (m/detik) | 6 | 10 | 14 |
 | Jarak yang dianggap hilang (m), gagal setelah 6 detik | 260 | 220 | 190 |
 | Turun yang terlalu curam untuk Raka (m/detik) | 34 | 28 | 23 |
-| Jeda antar batu pijar (detik) | 4,4 | 3,2 | 2,3 |
+| Jeda antar batu pijar (detik), di babak ujian dikali 0,62 | 4,4 | 3,2 | 2,3 |
+| Kondisi jet pemain (kali kena) | 5 | 4 | 3 |
+| Setengah lebar celah tiang basal (m) | 52 | 42 | 34 |
+| Geseran kolom abu ke kiri dan kanan (m) | 26 | 42 | 58 |
+| Jumlah semburan lava | 4 | 5 | 6 |
+| Jeda antar petir (detik) | 2,9 | 2,1 | 1,5 |
+
+**Rintangan**, makin berat dari babak ke babak. Semuanya memberi tanda dulu, dan tidak ada yang berhubungan dengan bahan bakar:
+
+| Tempat | Rintangan | Tanda |
+|---|---|---|
+| Ujian, sesudah gerbang 1 | Batu pijar | Garis kuning putus-putus di tempat batu akan melintas, 2,3 detik sebelumnya |
+| Pilihan | **Tidak ada**, supaya pilihannya tidak tertutup. Batu berhenti 4,5 detik sebelumnya | |
+| Mencari Raka | Batu pijar | sama |
+| Menuntun, 24-80 derajat | Lima kolom abu yang bergeser, dan batu pijar | Kolomnya terlihat dari jauh |
+| Menuntun, 96-126 derajat | Tiga pagar tiang basal dengan satu celah | Tepi celah berurat lava |
+| Menuntun, 142-172 derajat | Semburan lava dari laut: mendidih 1 detik, menyembur 1,7, reda 1,7 | Lingkaran menyala dan buih |
+| Udara panas dan turun dari awan | Guncangan | |
+| Turun, di bawah awan | Petir | Garis putih berkedip 1,8 detik sebelumnya |
+
+Raka menempuh jejak pemain persis, jadi jalan yang aman bagi pemain aman juga baginya. Jet rusak = mengulang dari babak terakhir. Kondisi jet pulih penuh di tiap titik ulang.
 
 - **Menuntun**: Alap melaju 112 m/detik, Rem 85, burner 150. Raka menempuh jejak pemain persis. Lajunya bertambah kalau jejaknya menurun, berkurang kalau menanjak. Kaca spion dan batang jarak menunjukkan letaknya; hijau = 55-150 m.
-- **Goresan**: jejak pemain masuk kolom abu, batu mengenai Raka, atau turun terlalu curam. Batu yang mengenai pemain hanya memperlambat.
+- **Goresan**: jejak pemain masuk kolom abu, batu mengenai Raka, atau turun terlalu curam. Rintangan lain yang mengenai Raka juga dihitung.
 - **Bintang disembunyikan** di lembar misi sampai tamat, karena akan membocorkan pilihannya.
 - Jalan pulang disusun dari tempat Raka ditemukan, jadi membelok cepat atau lambat sama panjangnya.
 
-| Pilot uji (pulang, tanpa goresan) | Kadet | Pilot | Ace |
+| Pilot uji (pulang, rata-rata mengulang) | Kadet | Pilot | Ace |
 |---|---|---|---|
-| Rapi | 1/1, 1 | 1/1, 1 | 1/1, 1 |
-| Biasa, ragu 14 detik | 10/10, 10 | 10/10, 10 | 10/10, 10 |
-| Goyah, ragu 30 detik | 10/10, 10 | 10/10, 9 | 10/10, 4 |
-| Tidak pernah mengatur jarak | 10/10, 10 | gagal sekali, lalu 10/10 | gagal sekali atau lebih, lalu 10/10 |
+| Rapi | 1/1, 0 | 1/1, 0 | 1/1, 1 |
+| Biasa, ragu 14 detik | 10/10, 0 | 10/10, 0 | 10/10, 0,2 |
+| Goyah, ragu 30 detik | 10/10, 0 | 10/10, 0 | 10/10, 0,1 |
+| Tidak pernah mengatur jarak | 10/10, 0 | 10/10, 1 | 0/10 |
+| Lurus, tidak pernah menghindar | 1/1, 3 | 0/1 | 0/1 |
 | Taat, tidak pernah membelok | selalu "LULUS" | selalu | selalu |
 
 **Tema badai** (`setTheme('badai')`): kelabu di bawah awan, kembali ke warna asli lewat `uClear` saat menembusnya. `clouds.ts` berisi kepulan, lapisan awan, dan hujan untuk misi lain.

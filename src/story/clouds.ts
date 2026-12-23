@@ -29,7 +29,9 @@ export function makePuffs(scene: THREE.Scene, uniforms: Uniforms, max: number) {
     }`,
   }))
   m.frustumCulled = false; m.renderOrder = 4; scene.add(m)
-  return (list: Puff[]) => { const r = rng(17); list.slice(0, max).forEach((p, i) => { A.setXYZW(i, p.x, p.y, p.z, p.s); B.setXYZW(i, p.ember ?? 0, p.rise ?? 0, p.span ?? 0, r()) }); g.instanceCount = Math.min(max, list.length); A.needsUpdate = B.needsUpdate = true }
+  const fill = (list: Puff[]) => { const r = rng(17); list.slice(0, max).forEach((p, i) => { A.setXYZW(i, p.x, p.y, p.z, p.s); B.setXYZW(i, p.ember ?? 0, p.rise ?? 0, p.span ?? 0, r()) }); g.instanceCount = Math.min(max, list.length); A.needsUpdate = B.needsUpdate = true }
+  /** geser sebagian gumpalan: [nomor, x, z] */
+  return Object.assign(fill, { move(list: [number, number, number][]) { if (!list.length) return; for (const [i, x, z] of list) { A.setX(i, x); A.setZ(i, z) } A.needsUpdate = true } })
 }
 
 /** lapisan awan setinggi y: langit-langit gelap dari bawah, lautan awan keemasan dari atas */

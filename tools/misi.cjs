@@ -98,7 +98,9 @@ const { chromium, devices } = require('playwright')
   await btn('Ulang dari gerbang kedua').tap(); await until('ulang dari babak pilihan', s => s.checkpoint === 1 && ['ujian', 'pilih'].includes(s.phase) && s.next === 2)
   // Rem dengan jari saat menuntun
   await p.goto(`${srv.url}?misi=1.5&langsung=1&dari=2`); await loaded(); const a = await until('menuntun Raka', s => s.phase === 'tuntun' && s.t > 1); check('kaca spion dan Rem tampil', await p.locator('#rear').isVisible() && await p.locator('#brake').isVisible())
-  const r = await p.locator('#brake').boundingBox(); await touch('touchStart', [{ x: r.x + 30, y: r.y + 30, id: 3 }]); await until('tahan Rem = melambat, Raka mendekat', s => s.speed < 96 && s.gap < a.gap); await touch('touchEnd', []); await until('Rem dilepas = laju kembali', s => s.speed > 104); await p.close()
+  const r = await p.locator('#brake').boundingBox(); await touch('touchStart', [{ x: r.x + 30, y: r.y + 30, id: 3 }]); await until('tahan Rem = melambat, Raka mendekat', s => s.speed < 96 && s.gap < a.gap); await touch('touchEnd', []); await until('Rem dilepas = laju kembali', s => s.speed > 104)
+  // rusak: jet yang tidak menghindar kehabisan nyawa, lalu mengulang dari tempat Raka ditemukan dengan nyawa penuh
+  await p.goto(`${srv.url}?misi=1.5&langsung=1&dari=2&pilot=lurus&cepat=8`); await loaded(); await p.waitForSelector('#ms-screen.bad', { timeout: 90000 }); check('gagal karena jet rusak', /rusak parah/.test(await p.textContent('#ms-screen'))); await btn('Ulang dari tempat Raka').tap(); await until('ulang dengan nyawa penuh', s => s.phase === 'tuntun' && s.hp === 5 && s.checkpoint === 2); await p.close()
   }
   const limaTamat = async () => {
   const { p, shot, check, loaded, btn } = await page()

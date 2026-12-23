@@ -37,11 +37,21 @@ export interface Spot { x: number; z: number; r: number }
 /** lorong udara panas yang mengangkat kedua jet menembus awan */
 export interface Lift { x: number; z: number; yaw: number; long: number; half: number }
 /** jalan pulang di bawah awan selalu sejauh ini mengitari gunung, dihitung dari tempat Raka ditemukan */
-const ARC = 172 * deg, LANE = 1880
-export interface Rock { pos: THREE.Vector3; vel: THREE.Vector3; r: number; t: number; hit: boolean }
-export interface Column { x: number; z: number; r: number }
+const ARC = 200 * deg, LANE = 1880
+export interface Rock { pos: THREE.Vector3; vel: THREE.Vector3; r: number; t: number; hit: boolean; /** titik ia melintasi ketinggian pemain, dan detik sampai ke sana: tempat garis tandanya */ at: THREE.Vector3; eta: number }
+/** kolom abu; bergeser pelan ke kiri dan kanan di sekitar (x0, z0) sepanjang arah (ux, uz) */
+export interface Column { x: number; z: number; r: number; x0: number; z0: number; ux: number; uz: number; w: number }
+/** tiang basal dari laut sampai ke awan; edge = di tepi celah, uratnya menyala */
+export interface Pillar { x: number; z: number; r: number; edge: boolean }
+/** semburan lava: mendidih dulu sebagai tanda, lalu menyembur, lalu reda */
+export interface Geyser { x: number; z: number; r: number; off: number }
+/** petir: garis berkedip dulu, lalu menyambar */
+export interface Bolt { x: number; z: number; t: number; done: boolean }
+export const GEYSER = { warn: 1, on: 1.7, all: 4.4, r: 44 }, BOLT = { warn: 1.8, r: 34 }
 type Phase = 'ujian' | 'pilih' | 'cari' | 'tuntun' | 'mendarat' | 'selesai' | 'gagal'
-export type Why = 'lulus' | 'hilang' | 'rendah'
+export type Why = 'lulus' | 'hilang' | 'rendah' | 'rusak'
+export type Harm = 'batu' | 'tiang' | 'lava' | 'petir'
+export type Zone = 'batu' | 'abu' | 'tiang' | 'lava' | 'petir'
 interface Mark { x: number; y: number; z: number; yaw: number; pitch: number; bank: number; s: number; vy: number; hot: boolean }
 const v = new THREE.Vector3()
 
@@ -54,10 +64,12 @@ export class Exam {
   /** dua kadet lain di formasi */
   mates = [new THREE.Vector3(), new THREE.Vector3()]; matesYaw = 0
   way = 0; ways: Spot[] = []; lift: Lift = { x: 0, z: 0, yaw: 0, long: 1500, half: 150 }; /** naik tiap kali jalannya disusun ulang */ built = 0; rocks: Rock[] = []; private rockT = 3; private rnd = rng(9)
-  columns: Column[] = []
+  columns: Column[] = []; pillars: Pillar[] = []; gaps: { x: number; z: number; a: number }[] = []; geysers: Geyser[] = []; bolts: Bolt[] = []; private boltT = 1.2
+  /** kondisi jet pemain, dan jeda kebal sesudah kena */
+  hp = 3; safe = 0; hits = 0
   checkpoint = 0; /** bagian jalan pulang yang sudah diumumkan */ private told = new Set<string>()
   hold = false // Rem ditahan
-  on: { gate?: (n: number, ok: boolean) => void; dead?: () => void; call?: (n: 20 | 35) => void; turn?: () => void; found?: () => void; far?: () => void; gapIn?: () => void; above?: () => void; runway?: () => void; scratch?: (why: 'batu' | 'abu' | 'curam') => void; bump?: () => void; land?: () => void; touch?: () => void; done?: () => void; fail?: () => void } = {}
+  on: { gate?: (n: number, ok: boolean) => void; dead?: () => void; call?: (n: 20 | 35) => void; turn?: () => void; found?: () => void; far?: () => void; gapIn?: () => void; above?: () => void; runway?: () => void; scratch?: (why: Harm | 'abu' | 'curam') => void; hurt?: (why: Harm) => void; zone?: (z: Zone) => void; strike?: (b: Bolt) => void; land?: () => void; touch?: () => void; done?: () => void; fail?: () => void } = {}
   private trail: Mark[] = []; private s = 0; private down = false
   constructor(public level: Level) { this.reset() }
 
@@ -79,7 +91,7 @@ export class Exam {
 
   reset(level = this.level, from = 0) {
     this.level = level; this.checkpoint = from; this.time = this.t = this.gap = this.lost = this.touchT = this.s = 0; if (!from) { this.scratches = 0; this.wideLost = 0 }
-    this.rocks = []; this.columns = []; this.ways = []; this.built++; this.rockT = 3; this.told.clear(); this.hold = this.down = false; this.raka.alive = true; this.raka.burn = 0.6
+    this.rocks = []; this.columns = []; this.pillars = []; this.gaps = []; this.geysers = []; this.bolts = []; this.ways = []; this.hp = this.tune.hp; this.safe = 0; this.boltT = 1.2; if (!from) this.hits = 0; this.built++; this.rockT = 3; this.told.clear(); this.hold = this.down = false; this.raka.alive = true; this.raka.burn = 0.6
     const f = (this.f = new Flight({ ...ALAP, ceiling: 330 })); this.next = 0; this.way = 0; this.grade = 'amber'; this.phase = 'ujian'
     if (from <= 1) { const a = from ? GATES[1] + 3 * deg : START, [x, z] = on(a, PEAK.ring), back = from ? 0 : RUN; f.yaw = along(a); f.pos.set(x + Math.sin(f.yaw) * back, 215, z + Math.cos(f.yaw) * back); if (from) { this.next = 2; this.grade = 'hijau' } }
     else if (from === 2) { const [x, z] = on(this.met, LANE); f.pos.set(x, 235, z); f.yaw = along(this.met); this.lead() }
@@ -96,7 +108,12 @@ export class Exam {
     this.lift = { x: x1, z: z1, yaw, long: 1500, half: 150 }
     const near = Math.hypot(8650 - x2, 7750 - z2) < 3300 // kalau sudah dekat landasan, melintas di atas kawah dulu supaya sempat bernapas di atas awan
     this.ways = [{ x: x0, z: z0, r: 330 }, { x: x1, z: z1, r: 240 }, { x: x2, z: z2, r: 330 }, near ? { x: PEAK.x, z: PEAK.z, r: 420 } : { x: (x2 + 8650) / 2, z: (z2 + 7750) / 2, r: 700 }, { x: 8650, z: 7750, r: 420 }, { x: 7420, z: 7000, r: 360 }, { x: RUNWAY.start, z: RUNWAY.z, r: 0 }]
-    this.columns = []; for (let a = this.met - 24 * deg, i = 0; a > a1 + 16 * deg; a -= 14 * deg, i++) { const [x, z] = on(a, LANE + (i % 2 ? 1 : -1) * (48 + r() * 62)); this.columns.push({ x, z, r: 66 + r() * 22 }) }
+    this.columns = []; for (let a = this.met - 24 * deg, i = 0; i < 5; a -= 14 * deg, i++) { const [x, z] = on(a, LANE + (i % 2 ? 1 : -1) * (48 + r() * 62)); this.columns.push({ x, z, x0: x, z0: z, ux: Math.cos(a), uz: Math.sin(a), w: r() * 6, r: 66 + r() * 22 }) }
+    // urutannya: kolom abu yang bergeser, pagar tiang basal, semburan lava, lalu tenang di celah abu
+    const side = (a: number, off: number) => on(this.met - a * deg, LANE + off)
+    for (let i = 0; i < 3; i++) { const a = 96 + i * 15, open = (i % 2 ? 1 : -1) * (62 + r() * 34), half = this.tune.gap; const [gx, gz] = side(a, open); this.gaps.push({ x: gx, z: gz, a: this.met - a * deg })
+      for (const s of [-1, 1]) for (let k = 0; k < 9; k++) { const off = open + s * (half + 24 + k * 60); if (off < -330 || off > 520) break; const [x, z] = side(a, off); this.pillars.push({ x, z, r: k ? 21 + r() * 6 : 24, edge: k === 0 }) } }
+    for (let i = 0; i < this.tune.lava; i++) { const [x, z] = side(142 + (i * 30) / this.tune.lava, (i % 2 ? 1 : -1) * (18 + r() * 30)); this.geysers.push({ x, z, r: GEYSER.r, off: i * 1.55 }) }
     this.built++
   }
   /** Raka mulai mengikuti: isi jejak di belakang pemain */
@@ -120,7 +137,9 @@ export class Exam {
     if (this.phase === 'cari') this.search()
     this.formation(dt)
     if (this.phase === 'tuntun') { this.follow(dt); this.route() }
-    if (lead || this.phase === 'cari') this.bombs(dt)
+    this.safe = Math.max(0, this.safe - dt)
+    if (this.phase !== 'pilih') this.bombs(dt) // babak pilihan sengaja bersih
+    if (this.phase === 'tuntun') this.dangers(dt)
   }
 
   private course() {
@@ -128,7 +147,7 @@ export class Exam {
     const dx = this.f.pos.x - g.x, dz = this.f.pos.z - g.z, a = -Math.sin(g.yaw) * dx - Math.cos(g.yaw) * dz, side = Math.cos(g.yaw) * dx - Math.sin(g.yaw) * dz
     if (a < 0 || a > 300 || Math.abs(side) > 520) return
     const ok = Math.abs(side) < GATE_SIZE.half + 16 && Math.abs(this.f.pos.y - g.y) < GATE_SIZE.high + 16; this.next++
-    if (this.next === 2) { this.grade = 'hijau'; this.checkpoint = 1 }
+    if (this.next === 2) { this.grade = 'hijau'; this.checkpoint = 1; this.hp = this.tune.hp }
     this.on.gate?.(this.next - 1, ok)
   }
   private choice() {
@@ -140,7 +159,7 @@ export class Exam {
   private lose(why: Why) { this.why = why; this.phase = 'gagal'; this.t = 0; this.on.fail?.() }
   private search() {
     // harus benar-benar mendekat, dan Wulan selesai bicara dulu
-    if (this.t > 9 && this.raka.pos.distanceTo(this.f.pos) < 190) { this.checkpoint = 2; this.met = Math.atan2(this.f.pos.z - PEAK.z, this.f.pos.x - PEAK.x); const y = this.f.pos.y; this.lead(); this.f.pos.y = y; this.on.found?.() }
+    if (this.t > 9 && this.raka.pos.distanceTo(this.f.pos) < 190) { this.checkpoint = 2; this.hp = this.tune.hp; this.met = Math.atan2(this.f.pos.z - PEAK.z, this.f.pos.x - PEAK.x); const y = this.f.pos.y; this.lead(); this.f.pos.y = y; this.on.found?.() }
   }
 
   /** letak di jalur ujian: `ahead` m di depan pemain, `inside` m di sebelah dalam. Garis lurus dulu, lalu lingkaran */
@@ -176,17 +195,17 @@ export class Exam {
     this.lost = this.gap > tune.far ? this.lost + dt : Math.max(0, this.lost - dt * 2); if (this.gap > tune.far) this.wideLost += dt
     if (this.lost > 6) return this.lose('hilang')
     if (raka.pos.y < Math.max(0, heightAt(raka.pos.x, raka.pos.z)) + 34 && this.way < 6) return this.lose('rendah')
-    for (const c of this.columns) if (raka.pos.y < DECK && Math.hypot(raka.pos.x - c.x, raka.pos.z - c.z) < c.r * 0.9) this.scratch('abu')
+    for (const c of this.columns) if (raka.pos.y < DECK && Math.hypot(raka.pos.x - c.x, raka.pos.z - c.z) < c.r * 0.82) this.scratch('abu')
     if (a.vy < -tune.steep && !a.hot) this.scratch('curam')
   }
-  private scratch(why: 'batu' | 'abu' | 'curam') { if (this.touchT > 0 || this.t < 3) return; this.touchT = 3.5; this.scratches++; this.on.scratch?.(why) }
+  private scratch(why: Harm | 'abu' | 'curam') { if (this.touchT > 0 || this.t < 3) return; this.touchT = 3.5; this.scratches++; this.on.scratch?.(why) }
 
   private route() {
     const { f } = this, w = this.target, d = Math.hypot(w.x - f.pos.x, w.z - f.pos.z)
     if (this.way === 0 && d < 900 && !this.told.has('celah')) { this.told.add('celah'); this.on.gapIn?.() }
     const past = this.way === 1 ? this.hot(f.pos) : d < w.r
     if (this.way < this.ways.length - 1 && past && (this.way !== 2 || f.pos.y > DECK + 60)) this.way++
-    if (this.clear > 0.9 && !this.told.has('atas')) { this.told.add('atas'); if (this.way < 3) this.way = 3; this.checkpoint = 3; this.on.above?.() }
+    if (this.clear > 0.9 && !this.told.has('atas')) { this.told.add('atas'); if (this.way < 3) this.way = 3; this.checkpoint = 3; this.hp = this.tune.hp; this.on.above?.() }
     if (this.way >= 5) f.frame.ceiling = 640
     const rx = f.pos.x - RUNWAY.start
     if (this.way >= 5 && f.pos.y < DECK - 20 && Math.hypot(rx, f.pos.z - RUNWAY.z) < 2100 && !this.told.has('landas')) { this.told.add('landas'); this.on.runway?.() }
@@ -194,18 +213,51 @@ export class Exam {
   }
   private from = new THREE.Vector3()
 
+  /** 0 diam, 1 mendidih (tanda), 2 menyembur */
+  geyser(g: Geyser): 0 | 1 | 2 { const c = (this.time + g.off) % GEYSER.all; return c < GEYSER.warn ? 1 : c < GEYSER.warn + GEYSER.on ? 2 : 0 }
+  private hurt(why: Harm) {
+    if (this.safe > 0) return
+    this.safe = 1.6; this.hp--; this.hits++; this.f.speed *= 0.72; this.on.hurt?.(why)
+    if (this.hp <= 0) this.lose('rusak')
+  }
+  private enter(z: Zone) { if (!this.told.has(`zona ${z}`)) { this.told.add(`zona ${z}`); this.on.zone?.(z) } }
+  /** rintangan di jalan pulang. Raka menempuh jejak pemain persis, jadi jalan yang aman bagi pemain juga aman baginya */
+  private dangers(dt: number) {
+    const { f, raka } = this, near = (o: { x: number; z: number }, d: number) => Math.hypot(o.x - f.pos.x, o.z - f.pos.z) < d, his = (o: { x: number; z: number }, d: number) => Math.hypot(o.x - raka.pos.x, o.z - raka.pos.z) < d, low = f.pos.y < DECK, hisLow = raka.pos.y < DECK
+    for (const c of this.columns) { const k = this.tune.sway * Math.sin(this.time * 0.33 + c.w); c.x = c.x0 + c.ux * k; c.z = c.z0 + c.uz * k; if (near(c, 520)) this.enter('abu') }
+    for (const p of this.pillars) {
+      if (near(p, 620) && low) this.enter('tiang')
+      if (low && near(p, p.r + 8)) { const dx = f.pos.x - p.x, dz = f.pos.z - p.z, l = Math.hypot(dx, dz) || 1; f.pos.x += (dx / l) * 60 * dt; f.pos.z += (dz / l) * 60 * dt; this.hurt('tiang') }
+      if (hisLow && his(p, p.r + 3)) this.scratch('tiang')
+    }
+    for (const g of this.geysers) { if (near(g, 560) && low) this.enter('lava'); if (this.geyser(g) !== 2) continue; if (low && near(g, g.r)) this.hurt('lava'); if (hisLow && his(g, g.r * 0.85)) this.scratch('lava') }
+    // turun menembus awan: petir dan guncangan
+    const storm = this.way >= 5 && f.pos.y < DECK + 60
+    if (storm || (this.hot(f.pos) && this.way <= 2)) { const a = this.tune.wind * 1.1; f.pos.x += a * Math.sin(this.time * 2.3) * dt; f.pos.z += a * Math.cos(this.time * 1.7) * dt; f.pos.y += a * 0.7 * Math.sin(this.time * 3.1) * dt }
+    if (storm && f.pos.y < DECK - 48) { // baru di bawah awan, supaya garis tandanya selalu terlihat
+      this.enter('petir')
+      if ((this.boltT -= dt) < 0) { this.boltT = this.tune.bolts * (0.75 + this.rnd() * 0.5); const d = f.speed * BOLT.warn, s = (this.rnd() - 0.5) * 2 * 36; this.bolts.push({ x: f.pos.x - Math.sin(f.yaw) * d + Math.cos(f.yaw) * s, z: f.pos.z - Math.cos(f.yaw) * d - Math.sin(f.yaw) * s, t: 0, done: false }) }
+    }
+    for (const b of this.bolts) { b.t += dt; if (!b.done && b.t >= BOLT.warn) { b.done = true; this.on.strike?.(b); if (near(b, BOLT.r)) this.hurt('petir'); if (his(b, BOLT.r * 0.7)) this.scratch('petir') } }
+    this.bolts = this.bolts.filter(b => b.t < BOLT.warn + 0.45)
+  }
+
   /** batu pijar: jatuh melintas di depan pemain, terlihat dari jauh karena menyala */
   private bombs(dt: number) {
-    const { f } = this, calm = this.way >= 2 || (this.way === 1 && this.phase === 'tuntun') || this.t < 4
+    const { f } = this, exam_ = this.phase === 'ujian', past = this.phase === 'tuntun' && this.met - Math.atan2(f.pos.z - PEAK.z, f.pos.x - PEAK.x)
+    // ujian: sejak gerbang 1 sampai menjelang mesin Raka mati. Menuntun: hanya di antara kolom abu, sebelum tiang basal
+    const calm = exam_ ? this.next === 0 || (this.next === 2 && this.time > this.deadAt - 4.5) : this.phase === 'tuntun' ? this.way > 0 || ((past as number) % 6.2832 + 6.2832) % 6.2832 > 86 * deg || this.t < 4 : this.t < 3
+    if (!calm) this.enter('batu')
     if (!calm && (this.rockT -= dt) < 0) {
-      this.rockT = this.tune.rocks * (0.7 + this.rnd() * 0.6)
+      this.rockT = this.tune.rocks * (exam_ ? 0.62 : 1) * (0.7 + this.rnd() * 0.6)
       const T = 2.6, side = (this.rnd() - 0.5) * 2 * 34, vy = -95 - this.rnd() * 40, vx = (this.rnd() - 0.5) * 50, vz = (this.rnd() - 0.5) * 50
-      const x = f.pos.x - Math.sin(f.yaw) * f.speed * T + Math.cos(f.yaw) * side, z = f.pos.z - Math.cos(f.yaw) * f.speed * T - Math.sin(f.yaw) * side
-      this.rocks.push({ pos: new THREE.Vector3(x - vx * T, f.pos.y - vy * T, z - vz * T), vel: new THREE.Vector3(vx, vy, vz), r: 5 + this.rnd() * 4, t: 0, hit: false })
+      // di jalur ujian batunya jatuh mengikuti lengkung lingkaran, di sekitar garis yang sedang ditempuh pemain
+      const [x, z] = exam_ ? this.lane(f.speed * T, this.inward + side) : [f.pos.x - Math.sin(f.yaw) * f.speed * T + Math.cos(f.yaw) * side, f.pos.z - Math.cos(f.yaw) * f.speed * T - Math.sin(f.yaw) * side]
+      this.rocks.push({ pos: new THREE.Vector3(x - vx * T, f.pos.y - vy * T, z - vz * T), vel: new THREE.Vector3(vx, vy, vz), r: 5 + this.rnd() * 4, t: 0, hit: false, at: new THREE.Vector3(x, f.pos.y, z), eta: T })
     }
     for (const r of this.rocks) {
-      r.t += dt; r.pos.addScaledVector(r.vel, dt)
-      if (!r.hit && r.pos.distanceTo(f.pos) < r.r + 9) { r.hit = true; f.speed *= 0.72; this.on.bump?.() }
+      r.t += dt; r.eta -= dt; r.pos.addScaledVector(r.vel, dt)
+      if (!r.hit && r.pos.distanceTo(f.pos) < r.r + 9) { r.hit = true; this.hurt('batu') }
       if (!r.hit && this.phase === 'tuntun' && r.pos.distanceTo(this.raka.pos) < r.r + 8) { r.hit = true; this.scratch('batu') }
     }
     this.rocks = this.rocks.filter(r => r.pos.y > Math.max(0, heightAt(r.pos.x, r.pos.z)) - 5)

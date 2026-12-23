@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Mode cerita: misi 1.5, penutup Fase 1
+- 1.5 ditambah rintangan karena pemilik game menilai tantangannya kurang untuk misi final: letusan batu pijar saat ujian, kolom abu yang bergeser, pagar tiang basal, semburan lava dari laut, guncangan, dan petir. Jet pemain sekarang bisa rusak. Babak pilihan sengaja tetap bersih.
 - Misi 1.5 Ujian Akhir: ujian mengelilingi gunung api, pilihan yang tidak dijelaskan di layar, menuntun Raka yang tanpa mesin lewat kaca spion, menembus awan, dan mendarat berdua.
 - Terus mengikuti ujian berakhir dengan layar hijau "LULUS. Raka Adiwangsa tidak kembali."
 - Tema badai, hujan, petir, dan lapisan awan yang bisa ditembus. Mode lain tidak berubah.

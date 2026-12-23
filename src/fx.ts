@@ -164,6 +164,13 @@ export function makeFx(scene: THREE.Scene, uniforms: Uniforms) {
       for (let i = 0; i < count; i++) puff(P.Spark, p.x, p.y, p.z, v.x * 0.55 + n.x * rnd(5, 60) + rnd(-22, 22), rnd(-10, 55), v.z * 0.55 + n.z * rnd(5, 60) + rnd(-22, 22), rnd(0.35, 0.9), rnd(0.25, 0.55), 0.15)
       for (let i = 0; i < count / 6; i++) puff(P.Smoke, p.x, p.y, p.z, v.x * 0.3 + n.x * rnd(4, 20), rnd(0, 14), v.z * 0.3 + n.z * rnd(4, 20), rnd(0.8, 1.5), 1.5, rnd(4, 8))
     },
+    /** semburan lava dari laut: api naik tinggi; power 0 = baru mendidih */
+    geyser(x: number, z: number, r: number, power: number) {
+      if (!power) { puff(P.Foam, x + rnd(-r, r) * 0.7, 1, z + rnd(-r, r) * 0.7, 0, rnd(14, 34), 0, rnd(0.5, 0.9), 2, rnd(6, 11)); if (Math.random() < 0.5) puff(P.Fire, x + rnd(-r, r) * 0.5, 2, z + rnd(-r, r) * 0.5, 0, rnd(10, 30), 0, 0.5, 2, rnd(5, 9)); return }
+      for (let i = 0; i < 3; i++) puff(P.Fire, x + rnd(-r, r) * 0.45, rnd(0, 30), z + rnd(-r, r) * 0.45, rnd(-20, 20), rnd(480, 860), rnd(-20, 20), rnd(0.7, 1.1), 9, rnd(17, 27))
+      puff(P.Smoke, x + rnd(-r, r) * 0.7, rnd(20, 120), z + rnd(-r, r) * 0.7, rnd(-12, 12), rnd(90, 190), rnd(-12, 12), rnd(1.2, 2), 9, rnd(20, 34))
+      if (Math.random() < 0.6) puff(P.Spark, x, rnd(40, 200), z, rnd(-70, 70), rnd(40, 150), rnd(-70, 70), rnd(0.8, 1.6), rnd(1, 2.2), 0.6)
+    },
     /** debu tebing: mengembang ke arah (vx, vz) */
     dust: (x: number, y: number, z: number, vx: number, vz: number, size: number) => puff(P.Dust, x + rnd(-6, 6), y + rnd(-3, 3), z + rnd(-6, 6), vx + rnd(-6, 6), rnd(-8, 6), vz + rnd(-6, 6), rnd(1.1, 2), size * 0.35, size * rnd(0.8, 1.3)),
     /** kerikil yang mendahului batu besar */

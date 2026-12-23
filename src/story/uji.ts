@@ -104,9 +104,9 @@ console.log('1.5: ujian, pilihan, menuntun, mendarat')
   console.log(`${bad.length ? 'GAGAL' : 'OK   '} mengulang dari tiap titik bertahan 8 detik tanpa disentuh ${bad.join(' ')}`)
 }
 for (const level of LEVELS) for (const [name, habit] of Object.entries(H15)) {
-  const runs = Array.from({ length: name === 'rapi' || name === 'taat' ? 1 : 10 }, (_, k) => {
+  const runs = Array.from({ length: name === 'rapi' || name === 'taat' || name === 'lurus' ? 1 : 10 }, (_, k) => {
     const e = new Exam(level), pilot = pilot15(e, habit, k + 1); let fails = 0, all = 0, low = 1e9, bumps = 0, gapSum = 0, gapN = 0, inside = 0; const at: Record<string, number> = {}, why: string[] = [], sc: string[] = []
-    e.on = { fail: () => { fails++; why.push(`${e.why}@${e.checkpoint}/${e.way}`) }, dead: () => { at.mati = all }, turn: () => { at.belok = all }, found: () => { at.ketemu = all }, above: () => { at.atas = all }, land: () => { at.turun = all }, bump: () => { bumps++ }, scratch: w => { sc.push(w) } }
+    e.on = { fail: () => { fails++; why.push(`${e.why}@${e.checkpoint}/${e.way}`) }, dead: () => { at.mati = all }, turn: () => { at.belok = all }, found: () => { at.ketemu = all }, above: () => { at.atas = all }, land: () => { at.turun = all }, hurt: w => { bumps++; sc.push('kena-' + w) }, scratch: w => { sc.push(w) } }
     for (let i = 0; i < 60 * 900 && e.phase !== 'selesai' && fails < 6; i++) { e.step(1 / 60, pilot(1 / 60)); all += 1 / 60; if (e.phase === 'gagal' && e.t > 1) e.reset(level, e.checkpoint); if (e.phase === 'tuntun') { low = Math.min(low, e.raka.pos.y); gapSum += e.gap; gapN++; if (e.raka.pos.y < heightAt(e.raka.pos.x, e.raka.pos.z)) inside++ } }
     return { ok: e.phase === 'selesai', all, fails, scratches: e.scratches, lost: e.wideLost, low, bumps, gap: gapSum / (gapN || 1), at, why, sc, inside }
   }), n = (f: (r: typeof runs[0]) => number) => avg(runs.map(f)).toFixed(1), c = (f: (r: typeof runs[0]) => boolean) => `${runs.filter(f).length}/${runs.length}`

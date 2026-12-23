@@ -30,10 +30,19 @@ setCutscenePlayer(({ id, root, signal }) => {
 
 ## Hasil
 
+### 1.5, rintangan tambahan (2026-12-23)
+**Masukan pemilik game:** tantangannya kurang untuk misi final, perlu rintangan, asal tidak berhubungan dengan bahan bakar.
+
+**Yang ditambah.** Lima rintangan yang makin berat dari babak ke babak, dan kondisi jet pemain. Tabelnya di `../GAMEPLAY.md`. Babak pilihan tidak diberi rintangan sama sekali.
+
+**Diuji.** Pilot uji yang terbang lurus tanpa menghindar gagal terus di Pilot dan Ace, dan di Kadet mengulang tiga kali. Pilot yang membaca tandanya pulang di semua tingkat. Kelima jenis rintangan terbukti mengenai pilot lurus. Naskah dan dialog tidak diubah.
+
+**Yang diperbaiki sepanjang jalan.** Aba-aba petir semula terlalu pendek untuk dihindari, dan petir sempat mulai di dalam awan putih sehingga garis tandanya tidak terlihat.
+
 ### 1.5 (2026-12-23)
 **Yang dibuat.** Misi 1.5 utuh, tema badai, dan `clouds.ts`. Dengan ini Fase 1 lengkap.
 
-**Diuji.** Pilot uji: 96 penerbangan di tiga tingkat. Angka 1.1 sampai 1.4 persis sama. Sentuhan di viewport HP lolos, termasuk Rem saat menuntun dan akhir "LULUS".
+**Diuji.** Pilot uji: 99 penerbangan di tiga tingkat. Angka 1.1 sampai 1.4 persis sama. Sentuhan di viewport HP lolos, termasuk Rem saat menuntun dan akhir "LULUS".
 
 **Keputusan kecil.**
 - Naskah menulis "gerbang di kanan, Raka di kiri". Gunungnya karena itu selalu di kiri, dan Raka jatuh ke arahnya.

@@ -145,3 +145,8 @@
 .mode-cerita.ms-lead.ms-fly #rear { display: block; left: 12px; top: 62px; margin: 0; width: 190px; height: 80px }
 #ms-screen.pass { background: #0d2b1ce8 }
 #ms-screen.pass h2 { color: #5fe39a }
+
+/* 1.5: kondisi jet; disembunyikan saat memilih */
+.mode-cerita.ms-exam.ms-hurt.ms-fly #hp { display: flex; top: 56px }
+.mode-cerita.ms-lead.ms-fly #rear { top: 72px }
+.mode-cerita.ms-lead.ms-fly #msg { left: 214px; right: 118px; font-size: 20px; top: 88px }
