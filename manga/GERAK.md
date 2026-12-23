@@ -31,15 +31,16 @@ Acuan rasa gerak yang disetujui: https://claude.ai/artifact/SXnjHrP19of2TjsyCCtf
 | 7 Kapal miring | Hampir datar, lalu tersentak miring di kata "miring" | Ikut terseret | Laut bergelombang, hujan, guncangan, percikan di sisi rendah |
 | 8 Dinding laut | Mendongak dari ibu ke puncak ombak | Menunjukkan tingginya | Ombak naik dari balik pagar sampai menjulang, kilat di "seperti dinding", hujan |
 | 9 Terapung | Terayun pelan, lalu mundur | Hanya ada mereka dan laut | Laut bergelombang, ibu dan papan ikut naik turun, hujan tipis di belakang |
-| 10 Di bawah air | Mendekat sangat pelan, tepi menggelap | Senyap | Tidak ada |
-| 11 Muncul lagi | Masuk cepat, lalu diam | Suara badai kembali mendadak | Satu guncangan pendek |
-| 12 Cahaya di bawah | Mendekat ke cahaya | Mata anak itu tertuju ke sana | Tidak ada |
+| 10 Di bawah air | Mendekat pelan, terayun halus | Senyap di bawah air | Gelembung sedikit, tepi waktu meredup |
+| 11 Muncul lagi | Masuk mendadak, lalu terayun | Badai kembali tiba-tiba | Hujan dua lapis, kilat dan guncangan di "menderu" |
+| 12 Cahaya di bawah | Turun mendekat ke cahaya | Mata anak itu tertuju ke sana | Gelap dulu, terang di "ada cahaya" |
 | 13 "Kok lautnya menyala?" | Bergeser dari kepala anak ke tangannya | Mengikuti pandangannya | Tidak ada |
-| 14 Pelukan | Mendekat pelan | Dunia menyempit jadi mereka berdua | Tidak ada |
+| 14 Pelukan | Mendekat pelan, terayun halus | Dunia menyempit jadi mereka berdua | Cahaya dari bawah berdenyut pelan |
 | 15 Lampu kapal padam | Diam, gambar meredup sebentar | Kehilangan tempat terakhir | Tidak ada |
 | 16 Cincin | Diam | Penjaga tenang | Cincin, dibuat kode karena harus mengecil |
 | 17 Tangan tenang | Hampir diam, mendekat sedikit | Gemetarnya berhenti | Tidak ada |
 | 18 Bisikan | Mendekat pelan ke telinga anak | Ikut mendengar | Tidak ada |
+| 19 Penutup | Diam | Radio makin jauh, lalu putus | Layar hitam: cincin menutup, cahaya radio meredup, lalu judul |
 
 Antar panel: bergeser atau memudar. Potong langsung hanya untuk panel 7.
 
@@ -53,7 +54,7 @@ Dua gambar, masing-masing 9 ilustrasi utuh (`utuh-1.png`, `utuh-2.png`). `latar-
 | `gerak/topeng.py` | Dari `topeng.json`: peta gelombang (air, benda kaku, kain speaker) dan potongan depan supaya hujan atau ombak lewat di belakang tokoh |
 | `gerak/pemutar.js` | Mesin gambar WebGL 2, tanpa pustaka. `PemutarGerak(kanvas, gambar)` lalu `gambar(panel, detik)` |
 | `gerak/bangun.py` | Menyatukan panel, gerak, suara, dan subtitle menjadi satu halaman yang bisa diputar |
-| `fase-1/0-prolog/gerak.json` | Gerak kamera panel 1 sampai 9 |
+| `fase-1/0-prolog/gerak.json` | Gerak kamera panel 1 sampai 18 dan penutup |
 
 ```text
 git merge origin/codex/manga

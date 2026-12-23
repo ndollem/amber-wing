@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Satukan cutscene bergerak menjadi satu halaman. Pakai:
-python3 manga/gerak/bangun.py fase-1/0-prolog keluaran.html --judul="..." --ket="..." [--lapisan=folder]
+python3 manga/gerak/bangun.py fase-1/0-prolog keluaran.html --judul="..." --ket="..." [--lapisan=folder] [--sampai=9]
 Waktu dan subtitle dari manga/daftar-cutscene.json, gerak dari gerak.json, suara apa adanya."""
 import base64, json, os, subprocess, sys
 import numpy as np
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); arg = [x for x in sys.argv[1:] if not x.startswith('--')]; ops = dict(x[2:].split('=', 1) for x in sys.argv[1:] if x.startswith('--'))
-d = f'{A}/{arg[0]}'; lap = ops.get('lapisan', f'{d}/lapisan'); gerak = json.load(open(f'{d}/gerak.json'))['panel']; c = json.load(open(f'{A}/daftar-cutscene.json'))['cutscene'][os.path.basename(arg[0])]
+d = f'{A}/{arg[0]}'; lap = ops.get('lapisan', f'{d}/lapisan'); gerak = json.load(open(f'{d}/gerak.json'))['panel'][:int(ops.get('sampai', 99))]; c = json.load(open(f'{A}/daftar-cutscene.json'))['cutscene'][os.path.basename(arg[0])]
 waktu = {p['kode']: p for p in c['panel']}; pakai = {n for p in gerak for l in p['isi'] if 'g' in l for n in [l['g'], *([l['peta']] if 'peta' in l else []), *[x for h in l.get('hidup', []) for x in h.get('gambar', [])]]}
 kurang = sorted(n for n in pakai if not os.path.exists(f'{lap}/{n}.png'))
 if kurang: sys.exit('lapisan belum ada: ' + ', '.join(kurang))
