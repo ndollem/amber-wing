@@ -61,6 +61,17 @@ Bahannya dijelaskan di `manga/GERAK.md` branch sesi manga. `tools/ambil-manga.py
 
 ## Hasil
 
+### 2.2 (2026-12-23)
+**Yang dibuat.** Folder `m22/`, `src/story/toon.ts` (benda buatan tangan, dipakai bersama 2.1), lautan pasir dan abu di `terrain.ts`, uap pucat di `clouds.ts`. Radio 2.2-05 sampai 2.2-16 sesuai pemicu naskah.
+
+**Diuji.** Pilot uji, sentuh (`udara`, `udaraTamat`), mouse dan papan tombol (`meja`). Fase 1 dan mode bebas tidak berubah.
+
+**Yang diperbaiki sepanjang jalan.** Kabur sejauh mungkin semula paling aman. Musuh juga terlalu jarang berada di depan, sehingga pemain hampir tidak bisa menembak.
+
+**Ditambahkan di luar naskah.** Bayu bisa terbungkus kalau kena beberapa kali, dan uap kawah yang membuat musuh kehilangan jejak. Naskah hanya menyebut memancing mereka ke kawah.
+
+**Belum beres.** Memegang jarak saja tanpa memancing ke kawah sudah cukup untuk tamat; kawah hanya untuk bintang dan mengurangi pengejar.
+
 ### Prolog bergerak dan satu sumber logo (2026-12-23)
 **Yang dibuat.** Prolog asli lewat `tools/ambil-manga.py` (6,3 MB, 43 berkas), desis radio (`hiss` di `sound.ts`; yang bertanda `pilihan` tidak dibunyikan), `src/logo.ts`, dan `docs/LOGO.md`. Di versi panel 2.1, baris 2.1-13 dan 2.1-14 tidak lagi muncul di radio.
 

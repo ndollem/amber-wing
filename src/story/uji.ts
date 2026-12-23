@@ -17,6 +17,9 @@ import { Exam, volcano } from './m15/exam'
 import { S as S21, capital, locate, towerAt, towers } from './m21/capital'
 import { Escape, FROM } from './m21/escape'
 import { HABITS as H21, makePilot as pilot21 } from './m21/pilot'
+import { Airlift } from './m22/airlift'
+import { caldera } from './m22/caldera'
+import { HABITS as H22, makePilot as pilot22 } from './m22/pilot'
 import { HABITS as H15, makePilot as pilot15 } from './m15/pilot'
 import { HABITS as H14, makePilot as pilot14 } from './m14/pilot'
 import { HABITS as H13, makePilot as pilot13 } from './m13/pilot'
@@ -144,4 +147,16 @@ for (const level of LEVELS) for (const [name, habit] of Object.entries(H21)) {
     return { ok: e.phase === 'selesai', all, fails, missed: e.missed, shots, under: e.under, thin, high, why, bumps, hits: e.hits }
   }), n = (f: (r: typeof runs[0]) => number) => avg(runs.map(f)).toFixed(1), c = (f: (r: typeof runs[0]) => boolean) => `${runs.filter(f).length}/${runs.length}`
   console.log(pad(level, 7), pad(name, 8), 'keluar', c(r => r.ok), ' lama', n(r => r.all), ' gagal', n(r => r.fails), ' cincin', n(r => r.shots), ' terlewat', n(r => r.missed), ' jembatan', c(r => r.under), ' tabrak', n(r => r.hits), ' tertipis', n(r => r.thin), ' ', [...new Set(runs.flatMap(r => r.why))].slice(0, 6).join(' '), '|', [...new Set(runs.flatMap(r => r.bumps))].slice(0, 8).join(' '))
+}
+
+buildWorld(caldera)
+console.log('2.2: mengawal tiga pesawat angkut menyeberangi kaldera')
+for (const level of LEVELS) for (const [name, habit] of Object.entries(H22)) {
+  const runs = Array.from({ length: name === 'rapi' || name === 'diam' || name === 'kabur' ? 1 : 8 }, (_, k) => {
+    const a = new Airlift(level); let fails = 0, all = 0, shots = 0, near = 0, chased = 0, locked = 0; const why: string[] = [], pilot = pilot22(a, habit, { roll: () => { if (a.f.roll()) a.rolled() }, fire: () => { a.fire() } }, k + 1)
+    a.on = { fail: () => { fails++; why.push(`${a.phase}@${a.checkpoint}`) }, fire: () => { shots++ } }
+    for (let i = 0; i < 60 * 1200 && a.phase !== 'selesai' && fails < 6; i++) { a.step(1 / 60, pilot(1 / 60)); all += 1 / 60; if (a.tail) chased += 1 / 60; if (a.lock >= 1) locked += 1 / 60; if (a.foes.some(e => e.harm)) near += 1 / 60; if ((a.phase === 'terbungkus' || a.phase === 'habis') && a.t > 1) a.reset(level, true) }
+    return { ok: a.phase === 'selesai', all, fails, lost: a.lost, wrap: Math.max(...a.haulers.map(h => h.wrap)), lured: a.lured, downed: a.downed, shots, missed: a.missed, near, chased, locked, why }
+  }), n = (f: (r: typeof runs[0]) => number) => avg(runs.map(f)).toFixed(1), c = (f: (r: typeof runs[0]) => boolean) => `${runs.filter(f).length}/${runs.length}`
+  console.log(pad(level, 7), pad(name, 7), 'sampai', c(r => r.ok), ' lama', n(r => r.all), ' gagal', n(r => r.fails), ' hilang', n(r => r.lost), ' tiga selamat', c(r => r.ok && !r.lost), ' terkecoh', n(r => r.lured), ' lima sekaligus', c(r => r.lured >= 5), ' jatuh', n(r => r.downed), ' cincin', n(r => r.shots), ' kena', n(r => r.missed), ' dikejar', n(r => r.chased), ' terkunci', n(r => r.locked), ' membahayakan', n(r => r.near), ' ', [...new Set(runs.flatMap(r => r.why))].slice(0, 5).join(' '))
 }

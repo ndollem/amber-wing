@@ -105,7 +105,7 @@ function amberSea(scene: THREE.Scene, u: Uniforms & Amber) {
 }
 
 /** kulit kapal mereka: toska, melengkung, tanpa jendela. big = kapal raksasa di atas kota */
-function hullMat(u: Uniforms, big: boolean) {
+export function hullMat(u: Uniforms, big: boolean) {
   return new THREE.ShaderMaterial({
     glslVersion: THREE.GLSL3, uniforms: u, side: big ? THREE.DoubleSide : THREE.FrontSide,
     vertexShader: COMMON + /* glsl */ `out vec3 wp, n, op; void main(){ op = position; n = normalize(mat3(modelMatrix) * normal); wp = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0); }`,
@@ -124,7 +124,7 @@ function hullMat(u: Uniforms, big: boolean) {
   })
 }
 /** kapal kecil: seperti biji yang melengkung, dengan dua sirip yang menyatu ke badan */
-function seed() {
+export function seed() {
   const g = new THREE.SphereGeometry(1, 40, 24), p = g.getAttribute('position') as THREE.BufferAttribute
   for (let i = 0; i < p.count; i++) {
     let x = p.getX(i), y = p.getY(i), z = p.getZ(i); const k = (z + 1) / 2, wide = 0.28 + 1.5 * Math.sin(Math.PI * Math.min(1, k * 1.08)) ** 1.6

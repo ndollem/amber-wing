@@ -6,16 +6,17 @@ import { HAZE, rng } from '../world'
 const QUAD = [-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]
 export interface Puff { x: number; y: number; z: number; s: number; /** 0 = abu gelap, 1 = bara di dalamnya */ ember?: number; /** laju naik (m/detik) dan tinggi putarannya */ rise?: number; span?: number }
 /** abu dan asap; mengembalikan fungsi untuk mengganti isinya */
-export function makePuffs(scene: THREE.Scene, uniforms: Uniforms, max: number) {
+/** pale = kabut dan uap putih, bukan abu. power = ukuran gumpalan 0..1, bisa diubah kapan saja */
+export function makePuffs(scene: THREE.Scene, uniforms: Uniforms, max: number, pale = false, power?: { value: number }) {
   const g = new THREE.InstancedBufferGeometry(), A = new THREE.InstancedBufferAttribute(new Float32Array(max * 4), 4), B = new THREE.InstancedBufferAttribute(new Float32Array(max * 4), 4)
   g.setAttribute('position', new THREE.Float32BufferAttribute(QUAD, 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.setAttribute('aA', A); g.setAttribute('aB', B); g.instanceCount = 0
   const m = new THREE.Mesh(g, new THREE.ShaderMaterial({
-    glslVersion: THREE.GLSL3, uniforms, depthWrite: false,
+    glslVersion: THREE.GLSL3, uniforms: power ? { ...uniforms, uPower: power } : uniforms, depthWrite: false,
     vertexShader: COMMON + /* glsl */ `
-    in vec4 aA, aB; out vec2 q; out vec3 wp; flat out float seed, thin, ember;
+    ${power ? 'uniform float uPower;' : ''} in vec4 aA, aB; out vec2 q; out vec3 wp; flat out float seed, thin, ember;
     void main(){
       vec3 p = aA.xyz; float k = aB.z > 0.0 ? fract(aB.w + uTime * aB.y / aB.z) : 0.5; if (aB.z > 0.0) p.y += k * aB.z;
-      float s = aA.w * (aB.z > 0.0 ? 0.6 + 0.7 * k : 1.0); vec4 v = viewMatrix * vec4(p, 1.0); q = position.xy * 1.1; seed = aB.w; ember = aB.x * (1.0 - k * 0.7);
+      float s = aA.w * (aB.z > 0.0 ? 0.6 + 0.7 * k : 1.0)${power ? ' * uPower' : ''}; vec4 v = viewMatrix * vec4(p, 1.0); q = position.xy * 1.1; seed = aB.w; ember = aB.x * (1.0 - k * 0.7);
       thin = max(smoothstep(150.0, 45.0, -v.z), aB.z > 0.0 ? max(smoothstep(0.75, 1.0, k), smoothstep(0.12, 0.0, k)) : 0.0); v.xy += q * s; wp = p; gl_Position = projectionMatrix * v;
     }`,
     fragmentShader: COMMON + FRAG + /* glsl */ `
@@ -23,7 +24,7 @@ export function makePuffs(scene: THREE.Scene, uniforms: Uniforms, max: number) {
     void main(){
       vec2 lump = textureLod(uBrush, q * 0.05 + seed * 5.1, 0.0).bg - 0.5; float r = length(q) + lump.x * 0.6;
       if (r > 1.0 || bayer() < max(smoothstep(0.45, 1.0, r), thin)) discard;
-      vec3 col = ramp(${c('#3a3046')}, ${c('#5b4b60')}, ${c('#85707c')}, ${c('#b59a96')}, 1.1 + q.y * 1.1 + lump.y * 2.4);
+      vec3 col = ramp(${pale ? [c('#8a7390'), c('#c79fa4'), c('#f0cfae'), c('#fff0d4')].join() : [c('#3a3046'), c('#5b4b60'), c('#85707c'), c('#b59a96')].join()}, 1.1 + q.y * 1.1 + lump.y * 2.4);
       if (ember > 0.01) col = mix(col, ramp(${hot('#5a1d1c')}, ${hot('#a8342a')}, ${hot('#ee6a2c')}, ${hot('#ffc24a')}, 1.6 - r * 1.6 + lump.y * 3.0), step(bayer(), ember));
       o = vec4(haze(col, wp, ${HAZE}.0), 1.0);
     }`,

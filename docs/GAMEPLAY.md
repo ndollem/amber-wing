@@ -258,6 +258,42 @@ Semua rintangan muncul di semua tingkat. "Dulu" = versi pertama, yang dinilai te
 
 Alamat uji: `?mode=cerita&misi=2.1`. `&sim=0.1&di=6000` membekukan gambar di titik 6.000 m, `&dari=1&adegan=12` detik ke-12 adegan Gilang, `&dari=3&cincin=1` saat cincin muncul, `&bungkus=1` saat terbungkus, `&mundur=1` melihat ke belakang.
 
+### 2.2 Jembatan Udara
+Sekitar 2,5 menit terbang. Medan di `src/story/m22/caldera.ts`, aturan di `m22/airlift.ts`, bagian per tingkat di kolom `haul` `src/difficulty.ts`. Rombongan menempuh 7 km dengan laju 47 m/detik.
+
+**Satu aturan yang tidak ditulis di layar:** mereka mengejar Bayu, bukan pengungsi. Musuh yang mengejar Bayu dalam jarak 270 m dari pesawat angkut ikut membungkusnya.
+
+| Yang dilakukan pemain | Akibat |
+|---|---|
+| Menempel di rombongan | Pesawat angkut cepat terbungkus. Pilot uji yang begini selalu gagal |
+| Menjauh 700-1.400 m | Musuh ikut menjauh, rombongan aman |
+| Kabur lebih dari 1.750 m | Mereka kehilangan Bayu dan mencarinya di sekitar rombongan. Selalu gagal beberapa kali |
+| Lewat uap kawah saat menyembur | Semua pengejar di dalam uap kehilangan jejak dan pergi. Lima sekaligus = bintang |
+| Dikejar lama tanpa menembak atau memancing | Tembakan makin rapat, sampai dua kali lipat setelah 24 detik |
+| Menjawab cincin dekat rombongan | Tembakannya terus melayang dan bisa mengenai pesawat angkut |
+
+Kerusakan selalu ditanggung pesawat ketiga dulu, lalu kedua. Laras dan Sekar di pesawat pertama. Tiap gelombang menjadi titik ulang, dan kerusakan yang lebih dari setengah dikembalikan ke setengah.
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Kena berapa kali | 4 | 3 | 3 |
+| Musuh tiap gelombang | 3, 4, 6, 7 | 3, 5, 7, 8 | 4, 5, 7, 8 |
+| Pesawat angkut terbungkus per detik tiap musuh | 1,7% | 2,3% | 2,6% |
+| Tembakan nyasar | 20% | 27% | 30% |
+| Sudut dan lama mengunci | 0,29 rad, 0,6 detik | 0,25, 0,7 | 0,21, 0,75 |
+| Isi ulang satu misil (detik) | 5 | 6,5 | 8 |
+| Uap menyembur, reda (detik) | 7, 6 | 5,5, 7,5 | 4,5, 8,5 |
+| Jendela roll, sisa waktu (detik) | 0,14-0,95 | 0,18-0,82 | 0,2-0,68 |
+
+| Pilot uji (sampai, rata-rata gagal) | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Biasa: menjauh setelah 6 detik, lalu ke kawah | 8/8, 0,5 | 8/8, 1,1 | 6/8, 3,6 |
+| Goyah: menjauh setelah 11 detik | 8/8, 0,5 | 1/8, 5,4 | 0/8 |
+| Hanya menjauh | 8/8, 0 | 8/8, 0 | 8/8, 0 |
+| Menempel di rombongan | 0/8 | 0/8 | 0/8 |
+
+Alamat uji: `?mode=cerita&misi=2.2`. `&sim=60` membekukan detik ke-60, `&sim=50&uap=1` di dekat kawah saat menyembur, `&hilang=1&pilot=dekat&lagi=4` setelah satu pesawat terbungkus, `&lihat=0&sudut=0.6` memandang pesawat angkut dari dekat.
+
 ## Mode ngarai
 
 Angka rasa ada di `src/canyon/tune.ts`. Dibuka lewat tombol "Tantangan ngarai" di layar judul, atau `?mode=ngarai`.

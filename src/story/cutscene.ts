@@ -32,6 +32,7 @@ const PLACE: Record<string, [id: string, en: string]> = {
   '1.4-buka': ['Landasan, malam tanpa bulan', 'The runway, a moonless night'], '1.4-tutup': ['Bengkel, pagi', 'The workshop, morning'],
   '1.5-buka': ['Ruang ganti perwira, pagi', "Officers' changing room, morning"], '1.5-04': ['Hanggar, beberapa menit kemudian', 'The hangar, a few minutes later'], '1.5-tutup': ['Landasan, hujan deras', 'The runway, heavy rain'], '1.5-27': ['Lapangan upacara, keesokan harinya', 'The parade ground, the next day'],
   '2.1-buka': ['Lapangan upacara, beberapa detik kemudian', 'The parade ground, seconds later'], '2.1-tutup': ['Di atas laut, malam', 'Over the sea, night'],
+  '2.2-buka': ['Landasan darurat di kaki gunung, sebelum fajar', 'An emergency airstrip at the foot of the mountain, before dawn'], '2.2-tutup': ['Lapangan rumput di pesisir, siang', 'A grass field by the coast, midday'],
   '1.2-13': ['Ruang loker, malam', 'Locker room, night'],
 }
 /** adegan malam atau tanpa tempat: latar gelap, bukan dunia game */

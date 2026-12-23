@@ -4,6 +4,11 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Mode cerita: misi 2.2
+- Misi 2.2 Jembatan Udara: mengawal tiga pesawat pengungsi menyeberangi kaldera Bromo saat fajar. Musuh selalu membelok ke arah Bayu, jadi yang membahayakan pengungsi adalah tempat Bayu berada.
+- Alap bersenjata: arahkan ke musuh sampai terkunci, lalu Misil. Musuh juga bisa dipancing lewat uap kawah yang menyembur berkala, dan mereka akan kehilangan jejak.
+- Medan baru: kaldera dengan lautan pasir kelabu, kabut fajar, dan kawah yang mengepul.
+
 ### Prolog bergerak
 - Prolog versi panel bergerak yang disetujui pemilik game sekarang ada di game, dengan suara narator, peralihan air, dan desis radio yang menghilang di penutup. Cutscene misi 1.1 tetap teks: bahannya masih format lembar lama.
 - Nama Amber Wing di layar judul dan penutup Prolog memakai satu sumber (`src/logo.ts`), siap diganti logo resmi. Tampilannya belum berubah.

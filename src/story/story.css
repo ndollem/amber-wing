@@ -182,3 +182,22 @@
 /* 2.1: peringatan di bawah tengah, jauh dari nama jet dan radio; disembunyikan selama cincin tampil */
 .mode-cerita.ms-city.ms-fly #msg { top: auto; bottom: 14px; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 300px); padding: 4px 14px; font-size: 20px; background: #1c1e39e0 }
 .mode-cerita.ms-city.ms-fly #msg:empty, .mode-cerita.ms-city.ms-ring #msg { display: none }
+
+/* 2.2: tiga pesawat angkut, perjalanan mereka, dan penanda musuh */
+.mode-cerita.ms-lift.ms-fly #ms-hud.on { visibility: hidden }
+.mode-cerita.ms-lift.ms-fly #missile { display: block }
+.mode-cerita.ms-lift.ms-fly #hp { display: flex; top: 14px }
+.mode-cerita.ms-lift.ms-hunted #rear { display: block; left: 12px; top: 92px; margin: 0; width: 164px; height: 66px }
+.ms-convoy { position: absolute; left: 12px; top: 34px; display: flex; gap: 5px }
+.ms-convoy i { position: relative; width: 42px; height: 30px; box-sizing: border-box; border: 2px solid #f6e7d8; background: linear-gradient(to top, #d9822a var(--w, 0%), #1c1e39c0 var(--w, 0%)); font: 700 15px/26px ui-monospace, Menlo, Consolas, monospace; text-align: center; overflow: hidden }
+.ms-convoy i.harm { border-color: #ff8a5c; box-shadow: 0 0 0 2px #ff8a5c }
+.ms-convoy i.lost { border-color: #a85a1c; background: #a85a1c; color: #2b1426 }
+.ms-road { position: absolute; left: 12px; top: 72px; width: 136px; height: 6px; border: 2px solid #f6e7d8; background: #1c1e39c0 }
+.ms-road i { position: absolute; top: -5px; width: 6px; height: 16px; margin-left: -3px; background: #ffd766; outline: 1px solid #1c1e39 }
+.ms-foe { position: absolute; left: 0; top: 0; width: 10px; height: 10px; box-sizing: border-box; border: 2px solid #ff4a32; background: #1c1e39a0; will-change: transform }
+.ms-foe.edge { background: #ff4a32 }
+.ms-come { color: #ff8a5c }
+.ms-mark.hot { color: #fff0d4 }
+.ms-convoy[hidden], .ms-road[hidden], .ms-foe[hidden] { display: none }
+.mode-cerita.ms-lift.ms-fly #msg { top: auto; bottom: 14px; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 420px); padding: 4px 14px; font-size: 19px; background: #1c1e39e0 }
+.mode-cerita.ms-lift.ms-fly #msg:empty, .mode-cerita.ms-lift.ms-ring #msg { display: none }

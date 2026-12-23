@@ -11,7 +11,7 @@ import { makeSea } from '../sea'
 import { makeSky } from '../sky'
 import { beep, buzz, engine, listen, whoosh } from '../sound'
 import { $, makeStage } from '../stage'
-import { makeTerrain, setQuality } from '../terrain'
+import { makeTerrain, setDune, setQuality } from '../terrain'
 import { buildWorld, heightAt, type Bare, type Shape } from '../world'
 import type { MissionHost } from './missions'
 import type { Code } from './naskah.gen'
@@ -21,7 +21,7 @@ export const FOV = 58
 export const put = (id: string, text: string) => { const n = $(id); if (n.textContent !== text) n.textContent = text }
 
 export interface RigSetup {
-  shape: Shape; bare?: Bare; skin?: Skin; size?: number; theme?: Theme
+  shape: Shape; bare?: Bare; skin?: Skin; size?: number; theme?: Theme; /** tinggi lautan pasir kelabu, misi 2.2 */ dune?: { h: number; x: number; z: number; r: number }
   /** jet pemain sekarang; berganti tiap percobaan */
   flight(): Flight
   /** true = pemain boleh roll */
@@ -38,7 +38,7 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
   const camera = new THREE.PerspectiveCamera(FOV, 16 / 9, 3, 20000), stage = makeStage(camera, signal)
   if (!stage) return null
   const { renderer, el } = stage
-  setTheme(set.theme ?? 'senja'); setMapSize(12288); setQuality(2)
+  setTheme(set.theme ?? 'senja'); setMapSize(12288); setQuality(2); setDune(set.dune?.h ?? 0, set.dune ?? null)
   const world = buildWorld(set.shape, set.bare), uniforms = makeUniforms(world), scene = new THREE.Scene()
   makeSky(scene, uniforms); makeSea(scene, uniforms)
   const updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms, set.skin ?? 'pipit'), fx = makeFx(scene, uniforms)
@@ -89,11 +89,11 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
     lens() { camera.updateProjectionMatrix(); camera.updateMatrixWorld() },
     reticle(on: boolean) { const f = set.flight(); jet.reticle.visible = on; jet.reticle.position.set(0, 0, -700).applyEuler(eul.set(f.pitch - f.sy * 0.2, f.yaw - f.sx * 0.42, 0)).add(f.pos) },
     /** tempel elemen HUD ke titik dunia; edge = menempel ke tepi kalau di luar layar */
-    pin(n: HTMLElement, p: THREE.Vector3, edge: boolean) {
+    pin(n: HTMLElement, p: THREE.Vector3, edge: boolean, /** sisa tepi kiri dan kanan yang dipakai panel, untuk yang di luar layar */ inset: [number, number] = [0, 0]) {
       const ok = onScreen(camera, p, v)
       n.hidden = !ok && !edge; if (n.hidden) return
       const x = ((v.x + 1) * innerWidth) / 2, m = ok ? 0 : Math.max(52, n.offsetWidth / 2 + 8) // tulisan di tepi jangan terpotong
-      n.classList.toggle('edge', !ok); n.style.transform = `translate(${Math.min(innerWidth - m, Math.max(m, x))}px,${((1 - v.y) * innerHeight) / 2}px) translate(-50%,-50%)`
+      n.classList.toggle('edge', !ok); n.style.transform = `translate(${Math.min(innerWidth - m - (ok ? 0 : inset[1]), Math.max(m + (ok ? 0 : inset[0]), x))}px,${((1 - v.y) * innerHeight) / 2}px) translate(-50%,-50%)`
     },
     /** gambar satu frame, termasuk tombol burner */
     draw(m: PipitEngine) {

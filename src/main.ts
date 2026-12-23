@@ -19,7 +19,7 @@ import { beep, buzz, engine, listen, songTime, startMusic, whoosh } from './soun
 import { $, makeStage, wirePanel } from './stage'
 import { startStory } from './story/main'
 import { FLARES, HP, makeThreats } from './threats'
-import { makeTerrain, setQuality } from './terrain'
+import { makeTerrain, setDune, setQuality } from './terrain'
 import { buildWorld, heightAt } from './world'
 
 /** deretan penanda kecil (HP, flare, misil) */
@@ -232,7 +232,7 @@ function open(mode: Mode) {
   $('to-canyon').addEventListener('click', () => open('ngarai'), { signal }); $('to-story').addEventListener('click', () => open('cerita'), { signal })
   setTheme('senja')
   if (canyon) setMapSize(MAP, HAZE_AT, SHADE); else setMapSize(12288)
-  setQuality(2)
+  setQuality(2); setDune(0)
   // beri browser kesempatan menampilkan teks loading sebelum dunia dihitung
   requestAnimationFrame(() => setTimeout(() => { if (!signal.aborted) canyon ? startCanyon(signal, home) : story ? startStory(signal, home) : start(signal) }, 30))
 }
