@@ -77,6 +77,11 @@ Bayu perlahan menoleh ke lubang palka di atas. Langit malam yang bersih. Biru ge
 >
 > *Only people who've slept inside can see it. You have, Bayu. When you were little. // It's the only word they have. It means, "Ready?"*
 
+**RAKA** `6.0-07b` *(tersenyum lemah)*
+> Makanya mereka mengejarmu terus. Cuma kamu yang bisa mereka ajak bicara. // Mereka menjagamu dari jauh, lho. Dari kamu masih kecil.
+>
+> *That's why they kept coming after you. You're the only one they can talk to. // They've been watching over you, you know. Ever since you were little.*
+
 Sekar memutar rekaman terakhir Dr. Leyla. *"Bu bir soru. Bu bir soru!"* Kali ini ia mematikan alat penerjemahnya, dan membuka kamus dengan jari gemetar.
 
 **SEKAR** `6.0-08` *(membaca pelan)*
@@ -271,6 +276,15 @@ Amber Wing terapung di pelampungnya. Bayu duduk di sayap, kakinya di air. Sekar 
 > Mereka mengembalikan satu orang. Dari dua ratus lima belas, cuma kamu. // Mungkin supaya ada yang bisa bilang ke kita kalau bangunnya nggak sakit.
 >
 > *They gave one back. Out of two hundred and fifteen, just you. // Maybe so there'd be someone to tell us that waking up doesn't hurt.*
+
+Lagu itu berputar lagi dari awal. Lagi-lagi putus di tempat yang sama.
+
+**SEKAR** `6.1-14b` *(menunggu lagunya putus, lalu menoleh)*
+> "Angin membawanya..." // Yu. Namamu kan artinya angin.
+>
+> *"The wind will bring it..." // Bayu. Your name means wind.*
+
+Bayu tidak menjawab. Mulutnya bergerak sedikit, mengulang kalimat itu tanpa suara.
 
 **BAYU** `6.1-15` *(melihat ke dalam air, ke arah cahaya itu)*
 > Semua orang bilang aku pembawa sial. Satu kapal mati gara-gara aku. // Ternyata nggak ada yang mati.
@@ -477,6 +491,8 @@ Lalu satu lagi. Lalu sepuluh. Lalu semua sekaligus, saling menimpa, dalam semua 
 
 ### Tutup: puncak, sore
 
+Jauh di lembah, dua barisan orang berjalan ke arah yang berbeda. Yang satu pulang ke rumah untuk bersiap tidur. Yang lain, yang menjawab tidak, berjalan ke gua dan bunker di kaki gunung, membawa selimut, lampu, dan bibit tanaman. Tidak ada yang melarang. Di persimpangan, orang-orang dari kedua barisan berpelukan.
+
 Bayu menanam benih ketiga di salju. Perisai jetnya padam seperti lilin. **Benih: 3 dari 5.** Marsekal berdiri di tepi, memandangi lembah yang mulai menyalakan lampu. Satu jendela, jauh di bawah, berkedip tiga kali. Lalu jendela lain. Lalu seluruh lembah.
 
 Mereka mendengarnya. Mereka ingat namanya.
@@ -494,6 +510,11 @@ Mereka mendengarnya. Mereka ingat namanya.
 ### Buka: landasan es, malam
 
 Aurora hijau, merah muda, dan emas menutupi seluruh langit, terang sampai bisa membaca buku. Cincin matahari tidak kelihatan, tetapi Bayu terus menoleh ke arah cakrawala tempat ia akan terbit. Sekar menggambar di salju: bumi, dan tiga benang emas yang belum bertemu.
+
+**SEKAR** `6.4-01b` *(menatap es di bawah sepatunya, sebelum menunjuk gambarnya)*
+> Hutan di bawah es itu juga mereka yang simpan. Jutaan tahun lalu. // Jadi ini bukan pertama kalinya mereka memayungi bumi.
+>
+> *That forest under the ice, they kept that safe, too. Millions of years ago. // So this isn't the first time they've held an umbrella over us.*
 
 **SEKAR** `6.4-01` *(ranting di tangannya berhenti di titik kosong di atas bumi)*
 > Payungnya butuh satu titik di atas. Ada yang harus memegangnya dari sana sampai semua orang tidur. // Terus... nggak bisa turun lagi.
@@ -757,7 +778,7 @@ Tidak putus.
 
 Kedua lengan itu, yang melingkari ruang kosong selama lebih dari lima ratus tahun, akhirnya penuh.
 
-Kamera mundur, naik, melewati pucuk-pucuk hijau. Di lapangan yang sudah jadi hutan, sebuah lampu teras masih menyala di samping seutas kain merah. Seorang lelaki tua terbangun di sebelahnya. Di Kano dua anak berlari di bawah pohon mangga. Di Andes sebuah meja makan panjang, dengan satu mangkuk ekstra. Di atas gedung biru, seorang ibu dengan handuk dapur di bahu memarahi anaknya yang jetnya merusak balkonnya.
+Kamera mundur, naik, melewati pucuk-pucuk hijau. Di lapangan yang sudah jadi hutan, sebuah lampu teras masih menyala di samping seutas kain merah. Seorang lelaki tua terbangun di sebelahnya. Di Kano dua anak berlari di bawah pohon mangga. Di Andes sebuah meja makan panjang, dengan satu mangkuk ekstra. Di kaki gunung, di antara pucuk hijau, asap tipis naik dari sebuah dapur: keturunan mereka yang dulu menjawab tidak. Mereka sudah lebih dulu di sana. Seorang anak melambai. Di atas gedung biru, seorang ibu dengan handuk dapur di bahu memarahi anaknya yang jetnya merusak balkonnya.
 
 Lebih tinggi. Biru, lalu hitam, lalu bintang. Sebuah titik cahaya masih di sana, di puncak langit, setia. Di sampingnya sepotong kain rajut melayang, telinganya terkulai.
 
@@ -828,10 +849,12 @@ Anak itu menatap ke arah kita. Ia tidak menghindar.
 | "Baju, 6 tahun" dan SAJAP | 1.1, 1.2 | 6.1-11 |
 | Cahaya di dasar laut | 1.4 | 6.1-07 |
 | "Kamu diterima di sini karena apa?" | 1.3 | 6.1-14: ia bukti bahwa orang bisa bangun lagi |
-| Lagu yang selalu putus | Prolog, 4.1 | 6.5-16. "Bayu" berarti angin |
+| Lagu yang selalu putus | Prolog, 4.1 | 6.1-14b ("Bayu" berarti angin) dan 6.5-16 |
 | Sektor empat dan pohon mangga | 3.4 | 6.2-08 |
 | "Tidur yang nyenyak" | 3.4 | 6.2-09 |
 | Misil tanpa cincin yang membunuh Dr. Leyla | 4.4 | 6.3-03 |
+| Musuh selalu mengejar Bayu | 2.2, 4.4 | 6.0-07b |
+| Hutan hijau di bawah es | 5.1 | 6.4-01b |
 | Diam bukan berarti setuju | 3.1, 3.3 | 6.0-10, 6.3-07 |
 | Gelas air Solheim | 3.2 | 6.3 |
 | "Tunggu sampai aku bersiul" | 3.1 | 6.4-08, 6.5 |
@@ -839,6 +862,6 @@ Anak itu menatap ke arah kita. Ia tidak menghindar.
 | Hijau untuk yang bisa ditebak | 1.2, 5.4 | 6.5-04 |
 | "Kok bisa sampai finis?" | 1.1 | 6.5-06 |
 | "Diam saja, Nak" | Prolog | 6.5-12 |
-| Pengamat amber dari kejauhan | 1.1, 2.3 | 6.0: Penjaga menjaga utusannya |
+| Pengamat amber dari kejauhan | 1.1, 2.3 | 6.0-07b |
 
 **Sengaja tidak dijawab:** asal mula para Penjaga, dan nama anak di dunia lain itu.

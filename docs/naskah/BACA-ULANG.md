@@ -20,9 +20,9 @@ Dibaca dari Prolog sampai kedua akhir. Yang diperiksa: tahun dan umur, jumlah, l
 - 6.2: jumlah sektor hitam tidak disebut, karena bergantung pada pilihan pemain di 3.4.
 - 6.5: lapangan upacara tidak terbungkus, supaya masuk akal orang bisa berkumpul dan ada makam di sana.
 
-## Usulan, menunggu dipilih
+## Usulan: semuanya disetujui dan sudah dimasukkan (2026-12-23)
 
-Enam hal ini belum terjelaskan di dalam cerita. Kode berakhiran `b` = baris baru, supaya nomor lain tidak bergeser.
+Enam hal ini sebelumnya belum terjelaskan di dalam cerita. Kode berakhiran `b` = baris baru, supaya nomor lain tidak bergeser.
 
 ### U1. Kenapa langitnya amber? (paling penting)
 Tidak ada satu tokoh pun yang membicarakannya sebelum Fase 5, jadi pemain bisa mengira itu cuma gaya gambar. Penjelasan resmi "abu gunung" ada di `STORY.md`, tetapi tidak pernah masuk naskah.

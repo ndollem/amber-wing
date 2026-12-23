@@ -543,7 +543,7 @@ Hitam. Tidak ada tulisan akhir fase.
 
 | Baris | Yang dikira | Terjawab di |
 |---|---|---|
-| 5.1, hutan hijau berumur jutaan tahun | Misteri es | Pembuka Fase 6: Penjaga sudah menyelamatkan dunia berkali-kali. Yang di sini belum dibangunkan, karena dunianya tidak pernah kembali |
+| 5.1, hutan hijau berumur jutaan tahun | Misteri es | 6.4-01b: Penjaga pernah menyelamatkan bumi sebelumnya. Yang di sini belum dibangunkan, karena dunianya tidak pernah kembali |
 | 5.1-06 sampai 5.1-09, Zainab menolak melihat | Lelah | 6.2: "kalau kamu benar, aku membunuh anak-anakku" |
 | 5.2-06 dan 5.2-09, tidak ada yang takut | Keberanian | Pembuka Fase 6: di saat terakhir mereka mendengar pertanyaannya |
 | 5.3-02, "yang cepat" | Rasa hormat pada lawan | Pembuka Fase 6: ia bicara tentang anaknya |
