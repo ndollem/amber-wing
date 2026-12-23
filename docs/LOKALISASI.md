@@ -1,6 +1,6 @@
 # Dua bahasa
 
-Spoiler penuh. Suara: **bahasa Indonesia**. Subtitle dan semua teks antarmuka: **Indonesia dan Inggris**.
+Spoiler penuh. Suara cutscene: **satu narator, bahasa Indonesia**. Radio saat terbang: **teks saja**. Subtitle dan semua teks antarmuka: **Indonesia dan Inggris**.
 
 ## Aturan
 1. Bahasa mengikuti setelan HP saat pertama dibuka (Indonesia untuk `id`, selain itu Inggris), dan bisa diganti kapan saja. Subtitle menyala secara bawaan di kedua bahasa.
@@ -36,10 +36,15 @@ Penjelasan dan fotonya sengaja terpisah satu misi, dan tidak ada tokoh yang meng
 ## Lagu
 Lagu keroncong di prolog adalah **ciptaan sendiri** (lirik di naskah), supaya bebas hak cipta dan liriknya bisa menyimpan petunjuk: "bayu" berarti angin. Lagu yang sama kembali di akhir game. Setiap kali terdengar, ia **putus sebelum kata terakhir** ("pulang" / "home"). Hanya di akhir "Siap" lagunya selesai.
 
-## Skuadron internasional (mulai Fase 3)
-> Sejak 2026-12-23 cutscene diucapkan satu narator, jadi aturan suara di bawah hanya mungkin berlaku untuk radio saat terbang. Belum diputuskan (`STATUS.md`).
+## Radio saat terbang: teks saja
+Keputusan pemilik game, 2026-12-23. Tidak ada rekaman suara.
+- Kotak teks kecil dengan nama tokoh dan potretnya, dalam bahasa yang dipilih pemain. Muncul dengan bunyi pendek, dan tiap tokoh punya nada sendiri.
+- Tanda `//` = teks berikutnya. Lama tampil mengikuti panjang teks, dan berhenti dulu kalau pemain sedang dalam bahaya.
+- Keterangan suara di naskah ("serak", "berbisik") menjadi petunjuk untuk potret, kecepatan ketik, atau getaran teks.
 
-- Tiap pilot bersuara dalam **bahasanya sendiri**, dengan subtitle Indonesia dan Inggris. Zainab: Hausa. Cole: Inggris. Hana: Jepang. Mateo: Spanyol Peru. Solheim: Norwegia. Bayu dan Sekar: Indonesia.
+## Skuadron internasional (mulai Fase 3)
+- Di dalam cerita tiap pilot tetap **berbicara dalam bahasanya sendiri**. Zainab: Hausa. Cole: Inggris. Hana: Jepang. Mateo: Spanyol Peru. Solheim: Norwegia. Rosa: Quechua. Leyla: Turki. Bayu dan Sekar: Indonesia.
+- Yang terdengar tetap satu narator, dan yang terbaca tetap bahasa pilihan pemain. **Kalimat aslinya hanya ditampilkan di momen yang membutuhkannya**, seperti 4.4. Ucapan asing lain di naskah disimpan sebagai rasa bagi penulis.
 - Mereka saling paham lewat **alat penerjemah** di telinga. Alat itu menerjemahkan kata, bukan maksud: kiasan jadi kacau, dan "siap" dari Bayu tampil sebagai "mengerti" / "UNDERSTOOD" di alat orang lain. Subtitle pemain tetap "Siap" / "Ready".
-- Semua ucapan asing masih draf dan **wajib diperiksa penutur asli** sebelum direkam. Yang paling perlu: Hausa dan Quechua, lalu Turki, Norwegia, Jepang, Spanyol.
-- **Salah terjemah yang disengaja di 4.4.** Dr. Leyla berkata "bu bir soru" (itu sebuah pertanyaan). Alat penerjemah salah dengar menjadi "sorun" (masalah), dan subtitle semua bahasa mengikuti kesalahan itu. **Jangan dibetulkan.** Kebenarannya dibuka di pembuka Fase 6. Rekaman suaranya harus jelas berbunyi "soru".
+- Setiap ucapan asing **yang ditampilkan** wajib diperiksa penutur asli. Yang pasti tampil: Turki di 4.4, dan kata "siap" dalam berbagai bahasa di 6.3.
+- **Salah terjemah yang disengaja di 4.4.** Dr. Leyla berkata "bu bir soru" (itu sebuah pertanyaan). Kalimat Turkinya **ditampilkan di layar**, dan di bawahnya terjemahan alat yang salah: "masalah" ("sorun"). **Jangan dibetulkan.** Pemain yang memperhatikan bisa menemukannya sendiri. Kebenarannya dibuka di pembuka Fase 6.

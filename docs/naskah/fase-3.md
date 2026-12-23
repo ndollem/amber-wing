@@ -2,7 +2,7 @@
 
 Spoiler. Cara baca dasar sama dengan `fase-1.md`.
 
-**Bahasa.** Mulai fase ini tiap pilot bersuara dalam bahasanya sendiri. Baris mereka ditulis tiga lapis: ucapan asli (yang direkam), subtitle Indonesia, subtitle Inggris. Cole berbahasa Inggris, jadi ucapan aslinya sekaligus subtitle Inggrisnya. **Semua ucapan asing wajib diperiksa penutur asli sebelum direkam**, terutama Hausa.
+**Bahasa.** Mulai fase ini tiap pilot berbicara dalam bahasanya sendiri. Baris mereka ditulis tiga lapis: ucapan asli, teks Indonesia, teks Inggris. Pemain membaca lapis Indonesia atau Inggris; ucapan asli hanya ditampilkan di momen yang membutuhkannya (`../LOKALISASI.md`), dan yang tampil **wajib diperiksa penutur asli**.
 
 **Alat penerjemah.** Kotak kecil di telinga setiap pilot. Ia menerjemahkan kata, bukan maksud. Kiasan diterjemahkan mentah, dan "siap" dari Bayu selalu ia ubah menjadi "mengerti". Suara mesinnya kadang terdengar tipis di bawah suara asli.
 
@@ -130,7 +130,7 @@ Suara jet memantul di dinding, membesar, kembali tiga kali lipat. Lalu ada bunyi
 
 ### Tutup: jalan gunung, sore
 
-Salju sudah berhenti turun, dan itu lebih buruk karena semuanya terlihat. Orang-orang menggali dengan sekop, papan, tangan. Sembilan truk selamat. Tiga tidak. Mateo berlutut sampai pinggang di dalam salju, menggali tanpa sarung tangan, topi rajutnya hilang. Obatnya sampai. Kotak-kotak itu bertumpuk rapi di pinggir jalan, utuh semua.
+Salju sudah berhenti turun, dan itu lebih buruk karena semuanya terlihat. Orang-orang menggali dengan sekop, papan, tangan. Sembilan truk selamat. Tiga tidak. Mateo berlutut sampai pinggang di dalam salju, menggali tanpa sarung tangan, topi rajutnya terlepas dan tergantung di lehernya. Obatnya sampai. Kotak-kotak itu bertumpuk rapi di pinggir jalan, utuh semua.
 
 Bayu menggali di sebelahnya. Tidak ada yang bicara dengannya. Cole datang, menarik bahunya, dan memutarnya di depan semua orang.
 

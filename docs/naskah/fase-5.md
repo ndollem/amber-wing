@@ -19,7 +19,7 @@ Spoiler. Cara baca dan aturan bahasa sama dengan `fase-3.md`. Semua ucapan asing
 
 ### Buka: bibir retakan, siang
 
-Putih sampai ke cakrawala, langit madu di atasnya. Angin menyapu salju tipis seperti asap. Tanah terbelah selebar kota, dan dari kedalamannya naik cahaya amber yang sangat tua, sangat redup. Empat orang berdiri di tepinya. Dulu lima. Mereka masih menyisakan tempat di antara Cole dan Hana tanpa ada yang menyuruh.
+Putih sampai ke cakrawala, langit madu di atasnya. Angin menyapu salju tipis seperti asap. Tanah terbelah selebar kota, dan dari kedalamannya naik cahaya amber yang sangat tua, sangat redup. Empat pilot berdiri di tepinya. Dulu lima. Mereka masih menyisakan tempat di antara Cole dan Hana tanpa ada yang menyuruh.
 
 Cole memakai topi rajut Mateo di bawah penutup telinganya. Penutup telinganya jadi tidak muat, dan ia tidak peduli.
 
@@ -477,7 +477,7 @@ Mula-mula setitik. Lalu menyebar seperti tinta di dalam air. **Biru.** Biru yang
 >
 > *Blue... Bayu, the sky's blue! I'd forgotten it looked like this!*
 
-Di seluruh dunia orang keluar dari rumah, dari gua, dari kapal. Kita tidak melihat langitnya, kita melihat wajah mereka saat melihatnya. Seorang anak yang lahir dalam perang menutup matanya karena silau, lalu mengintip lewat jari.
+Di seluruh dunia orang keluar dari rumah, dari gua, dari kapal. Kita tidak melihat langitnya, kita melihat wajah mereka saat melihatnya. Seorang anak kecil, yang seumur ingatannya cuma mengenal langit amber, menutup matanya karena silau, lalu mengintip lewat jari.
 
 **ZAINAB** `5.4-12` *(kokpitnya terbuka, gelang-gelang itu berkilau, dan ia tertawa untuk pertama kali)*
 > **Hausa:** Shuɗi... Amina ta fi son shuɗi.
@@ -543,7 +543,7 @@ Hitam. Tidak ada tulisan akhir fase.
 
 | Baris | Yang dikira | Terjawab di |
 |---|---|---|
-| 5.1, hutan hijau berumur jutaan tahun | Misteri es | Pembuka Fase 6: Penjaga sudah menyelamatkan dunia berkali-kali. Yang di sini belum dibangunkan, karena dunianya tidak pernah kembali |
+| 5.1, hutan hijau berumur jutaan tahun | Misteri es | 6.4-01b: Penjaga pernah menyelamatkan bumi sebelumnya. Yang di sini belum dibangunkan, karena dunianya tidak pernah kembali |
 | 5.1-06 sampai 5.1-09, Zainab menolak melihat | Lelah | 6.2: "kalau kamu benar, aku membunuh anak-anakku" |
 | 5.2-06 dan 5.2-09, tidak ada yang takut | Keberanian | Pembuka Fase 6: di saat terakhir mereka mendengar pertanyaannya |
 | 5.3-02, "yang cepat" | Rasa hormat pada lawan | Pembuka Fase 6: ia bicara tentang anaknya |

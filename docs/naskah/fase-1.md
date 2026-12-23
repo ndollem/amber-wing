@@ -6,7 +6,7 @@ Spoiler. Gambar tiap adegan ada di `../CUTSCENES.md`, aturan bahasa di `../LOKAL
 
 > **TOKOH** `kode` **[pemicu saat terbang]** *(mimik, posisi, atau apa yang sedang ia lakukan)*, lalu ucapan Indonesia, lalu subtitle Inggris.
 
-*Buka* dan *Tutup* = cutscene bersuara. *Terbang* = radio saat bermain, muncul sesuai pemicunya, dan berhenti kalau pemain sedang dalam bahaya. Tanda `//` = ganti ke subtitle berikutnya dalam ucapan yang sama, tanpa jeda bicara. Pemicu yang diawali "Atau" menggantikan baris sebelumnya. Mata Bayu tidak pernah terlihat di balik kacamata terbangnya, jadi perasaannya terbaca dari mulut, tangan, dan condong badannya.
+*Buka* dan *Tutup* = cutscene manga, diucapkan narator. *Terbang* = radio saat bermain, **teks saja** dengan bunyi pendek, muncul sesuai pemicunya, dan berhenti kalau pemain sedang dalam bahaya. Tanda `//` = ganti ke subtitle berikutnya dalam ucapan yang sama, tanpa jeda bicara. Pemicu yang diawali "Atau" menggantikan baris sebelumnya. Mata Bayu tidak pernah terlihat di balik kacamata terbangnya, jadi perasaannya terbaca dari mulut, tangan, dan condong badannya.
 
 **Tokoh pendukung:** **Gilang**, tangan kanan Raka, lucu dan ceroboh, pelaku sabotase. **Togar**, besar, pendiam, ikut-ikutan. **Mayor Wulan**, instruktur, keras tetapi adil.
 
@@ -484,9 +484,9 @@ Dokter tidak menjawab. Matanya melirik cermin, cuma sekejap. Kamera menembus cer
 Gelap, lembap, bau hujan yang tidak jadi turun. Bintang pun tidak ada. Satu-satunya cahaya adalah lampu landasan dan ujung senter Mayor Wulan. Ia berdiri di tangga kokpit, memeriksa sabuk Bayu dengan tarikan yang keras tetapi teliti.
 
 **WULAN** `1.4-01` *(mengetuk panel instrumen dua kali dengan senternya, lalu turun)*
-> Malam ini kamu terbang sendirian. Tidak ada bulan, tidak ada teman. // Kalau ragu, percaya pada instrumenmu, jangan pada matamu.
+> Malam ini kamu terbang sendirian. Tidak ada bulan, tidak ada teman. // Bintang juga tidak ada. Sudah dua tahun langit kita tertutup abu gunung. // Kalau ragu, percaya pada instrumenmu, jangan pada matamu.
 >
-> *You're flying alone tonight. No moon, no company. // When in doubt, trust your instruments, not your eyes.*
+> *You're flying alone tonight. No moon, no company. // No stars, either. Two years now, and the volcanic ash still hasn't cleared. // When in doubt, trust your instruments, not your eyes.*
 
 **BAYU** `1.4-02` *(mengacungkan jempol dari dalam kokpit)*
 > Siap, Mayor.
@@ -658,9 +658,9 @@ Gilang membaca. Tawanya masih tertinggal di mulut, matanya sudah tidak. Di belak
 Empat jet dalam formasi. Gunung menjulang di tengah laut, puncaknya hilang di dalam awan hitam yang sesekali menyala dari dalam. Abu tipis mulai menempel di kaca. Lampu nilai di sudut layar menyala amber.
 
 **WULAN** `1.5-06` **[Babak A]** *(berdiri di menara, di belakangnya jendela penuh garis hujan)*
-> Ini ujian terakhir kalian. Empat gerbang mengelilingi gunung. // Siapa pun yang keluar jalur saya nyatakan gugur, apa pun alasannya. Paham?
+> Ini ujian terakhir kalian. Empat gerbang mengelilingi gunung. // Karam, kamu saya ikutkan lebih awal. Jangan buat saya menyesal. // Siapa pun yang keluar jalur saya nyatakan gugur, apa pun alasannya. Paham?
 >
-> *This is your last exam. Four gates around the mountain. // Anyone who leaves the course fails, whatever the reason. Is that clear?*
+> *This is your last exam. Four gates around the mountain. // Karam, I entered you early. Don't make me regret it. // Anyone who leaves the course fails, whatever the reason. Is that clear?*
 
 **SEMUA** `1.5-07` **[Babak A]** *(kompak, tetapi suara Raka yang paling mantap)*
 > Siap, Mayor!
@@ -808,9 +808,9 @@ Raka naik ke mimbar. Tepuk tangan. Di dadanya ada pita lulusan terbaik. Ia membu
 Tepuk tangan berhenti tidak serempak. Di barisan depan, Gilang menunduk.
 
 **RAKA** `1.5-28` *(berhenti sebentar sebelum kalimat terakhir, dan harus menarik napas dulu)*
-> Bertahun-tahun kami mengerjai Karam, dan aku membiarkannya. Kemarin pesawatnya kami rusak. // Cuma, ternyata aku yang menerbangkannya.
+> Sejak hari pertama kami mengerjai Karam, dan aku membiarkannya. Kemarin pesawatnya kami rusak. // Cuma, ternyata aku yang menerbangkannya.
 >
-> *For years we made Karam's life hell, and I let it happen. Yesterday we sabotaged his plane. // Only it turned out I was the one flying it.*
+> *Since day one we made Karam's life hell, and I let it happen. Yesterday we sabotaged his plane. // Only it turned out I was the one flying it.*
 
 Gumaman di tribun. Mayor Wulan menatap lurus ke depan, tetapi matanya berkaca-kaca.
 
@@ -873,6 +873,7 @@ Sebuah bayangan merayap melintasi lapangan, menelan tribun, mimbar, pita yang te
 | 1.3, tanpa cincin | Belum ada yang dibandingkan | 2.1, 3.2, 4.4 |
 | 1.3-13, bergerak sebelum alarm | Refleks bagus | 6.1: tubuhnya pernah disimpan di dalam damar |
 | 1.3-18 | Marsekal jahat biasa | 4.4 dan pembuka Fase 6 |
+| 1.4-01, langit tertutup abu gunung selama dua tahun | Penjelasan cuaca | 5.3-18 dan 6.0-05: itu payung Penjaga |
 | 1.4-10, mengulang kalimat P-03 | Trauma masa kecil | 6.1 |
 | 1.4-14 | Misteri kecil | 1.5-22 |
 | 1.5-15, "Siap gugur" | Keberanian | Tema seluruh game |

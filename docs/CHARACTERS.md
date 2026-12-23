@@ -102,7 +102,7 @@ Dialog harus terdengar seperti orang sungguhan mengobrol, bukan slogan. Baca ker
 
 - Kotak kecil berbingkai panel HUD, model dari dada ke atas, latar satu warna aksen gelap.
 - Bayu ditampilkan dengan pantulan pemandangan di kacamatanya.
-- Suara: bahasa Indonesia, subtitle dua bahasa (`LOKALISASI.md`). Bayu bersuara seperti tokoh lain. Sebelum rekaman ada, semua tokoh memakai bunyi ketik pendek dengan nada berbeda.
+- Radio saat terbang berupa teks dua bahasa dengan bunyi pendek, nadanya berbeda tiap tokoh. Tanpa rekaman suara (`LOKALISASI.md`).
 - Cermin: potret kosong berderau. Mulai 4.3 deraunya berdenyut tiga kali.
 
 ## 6. Cara menjaga konsistensi saat produksi
