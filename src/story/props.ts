@@ -1,6 +1,6 @@
 // Bangunan dan benda kecil dari balok: satu mesh untuk semuanya, diarsir dengan palet dan kabut yang sama dengan medan.
 import * as THREE from 'three'
-import { COMMON, FRAG, isNight, isStorm, type Uniforms } from '../glsl'
+import { COMMON, FRAG, isEvening, isNight, isStorm, type Uniforms } from '../glsl'
 import { HAZE } from '../world'
 
 /** pusat balok, ukuran, putaran (searah yaw jet), warna */
@@ -30,7 +30,7 @@ export function makeProps(scene: THREE.Scene, uniforms: Uniforms, list: Box[]) {
       if (glow > 0.5) { o = vec4(col, 1.0); return; }
       float t = clamp(dot(n, L), 0.0, 1.0) * 2.1 + 0.5 + 0.35 * n.y + (texture(uBrush, (wp.xz + wp.y) / 90.0).b - 0.5) * 0.8;
       vec3 k = ramp(col * vec3(0.45, 0.42, 0.58), col * vec3(0.72, 0.68, 0.78), col, mix(col, vec3(1.0, 0.94, 0.8), 0.35), t);
-      ${isNight() ? 'k = dusk(k);' : isStorm() ? 'k = gloom(k);' : ''}
+      ${isNight() ? 'k = dusk(k);' : isStorm() ? 'k = gloom(k);' : isEvening() ? 'k = dim(k);' : ''}
       o = vec4(haze(k, wp, ${HAZE}.0), 1.0);
     }`,
   }))

@@ -25,6 +25,8 @@ export interface Tuning {
   night: { fuel: number; reach: number; nudge: number; note: boolean }
   /** duel (misi 1.3): jendela roll misil latihan (detik sisa), tombol Roll menyala saat waktunya, jatah dan isi ulang flare (detik), pengali lama misil, dan kunci ke Raka: detik, sudut (rad), lincahnya Raka */
   duel: { early: number; late: number; cue: boolean; flares: number; reload: number; eta: number; lock: number; cone: number; weave: number }
+  /** kota jatuh (misi 2.1): hp = kali menabrak, touch = detik tersentuh damar sampai terbungkus, mote = bagian yang terbungkus tiap kena titik cahaya, motes = jarak antar titik (m), slits = celah yang dipakai (nomor di SLITS), gap = setengah lebar celah akhir (m), early dan late = jendela roll cincin (detik sisa), eta = detik misil sampai, rest = jeda setelah dijawab (detik), cue = tombol Roll menyala setelah pernah gagal */
+  city: { hp: number; touch: number; mote: number; motes: number; slits: number[]; gap: number; early: number; late: number; eta: number; rest: number; cue: boolean }
   range: { magnet: number; splash: number; chain: number; /** setengah lebar gumpalan kabut (m), dan apakah titik bidik di depan sasaran bergerak ditunjukkan */ fog: number; lead: boolean }
 }
 
@@ -40,6 +42,7 @@ export const TUNING: Record<Level, Tuning> = {
     lead: { hp: 5, gap: 52, sway: 26, lava: 4, bolts: 2.9, wind: 6, glide: 110, far: 260, steep: 34, rocks: 4.4 },
     night: { fuel: 2.3, reach: 300, nudge: 18, note: true },
     duel: { early: 1.25, late: 0.1, cue: true, flares: 3, reload: 14, eta: 1.15, lock: 1.5, cone: 0.2, weave: 0.8 },
+    city: { hp: 5, touch: 2.2, mote: 0.3, motes: 115, slits: [0, 2, 4], gap: 34, early: 1, late: 0.12, eta: 3.1, rest: 6.5, cue: true },
     range: { magnet: 26, splash: 32, chain: 62, fog: 85, lead: true },
   },
   pilot: {
@@ -53,6 +56,7 @@ export const TUNING: Record<Level, Tuning> = {
     lead: { hp: 4, gap: 42, sway: 42, lava: 5, bolts: 2.1, wind: 10, glide: 108, far: 220, steep: 28, rocks: 3.2 },
     night: { fuel: 1.7, reach: 240, nudge: 9, note: true },
     duel: { early: 1.05, late: 0.12, cue: true, flares: 2, reload: 16, eta: 1, lock: 2, cone: 0.15, weave: 1.05 },
+    city: { hp: 4, touch: 1.5, mote: 0.4, motes: 82, slits: [0, 1, 2, 4], gap: 27, early: 0.85, late: 0.18, eta: 2.6, rest: 6, cue: true },
     range: { magnet: 15, splash: 25, chain: 62, fog: 105, lead: true },
   },
   ace: {
@@ -66,6 +70,7 @@ export const TUNING: Record<Level, Tuning> = {
     lead: { hp: 3, gap: 34, sway: 58, lava: 6, bolts: 1.5, wind: 14, glide: 106, far: 190, steep: 23, rocks: 2.3 },
     night: { fuel: 1.35, reach: 190, nudge: 0, note: false },
     duel: { early: 0.9, late: 0.15, cue: false, flares: 2, reload: 18, eta: 0.85, lock: 2.6, cone: 0.12, weave: 1.3 },
+    city: { hp: 3, touch: 1, mote: 0.5, motes: 60, slits: [0, 1, 2, 3, 4], gap: 21, early: 0.7, late: 0.2, eta: 2.2, rest: 4.6, cue: false },
     range: { magnet: 0, splash: 18, chain: 0, fog: 120, lead: false },
   },
 }

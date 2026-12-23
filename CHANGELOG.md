@@ -4,6 +4,12 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Mode cerita: misi 2.1, pembuka Fase 2
+- Misi 2.1 Upacara: menyusuri ibu kota sampai pusatnya, damar yang naik dari jalanan, Gilang yang terbungkus di depan jendela ibunya, lalu keluar lewat celah antargedung sambil dikejar. Senja berubah menjadi malam selama terbang.
+- Cincin pertama: waktu melambat dan semua suara hilang. Tidak ada teks atau tanda yang menjelaskannya. Kalau gagal, ulang dari situ, dan di Kadet serta Pilot tombol Roll menyala pada saatnya.
+- Papan misi punya tab Fase 1 dan Fase 2. 2.2 sampai 2.4 tampil sebagai "Sedang dibuat".
+- Cincin dipisah dari serangan musuh mode bebas supaya dipakai bersama. Mode bebas dan Fase 1 tidak berubah.
+
 ### Misi 1.5: tanda batu pijar
 - Permintaan pemilik game: garis peringatannya sekarang garis putus-putus yang turun cepat dari atas ke bawah tiga kali, baru batunya terlihat turun. Waktu dan tempat jatuhnya tidak berubah.
 

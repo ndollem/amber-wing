@@ -47,6 +47,17 @@ Sumbernya `manga/daftar-cutscene.json` di branch sesi manga. Formatnya dijelaska
 
 ## Hasil
 
+### 2.1 (2026-12-23)
+**Yang dibuat.** Folder `m21/`, tema warna `petang`, `src/ring.ts`, dan tab fase di papan misi. Radio 2.1-06 sampai 2.1-20 muncul sesuai pemicu naskah. Angka lengkap di `../GAMEPLAY.md`.
+
+**Diuji.** Pilot uji di semua tingkat, sentuh (`kota`, `kotaTamat`), dan mouse (`meja`). Pilot uji Fase 1 memberi hasil yang sama persis, dan mode bebas tidak berubah.
+
+**Yang diperbaiki sepanjang jalan.** Cincin pertama semula muncul di tikungan, sehingga pemain yang berhenti mengemudi menabrak gedung.
+
+**Belum beres.** Fps di HP sungguhan belum diketahui. Penjual balon dan orang yang membeku tidak digambar; dari ketinggian terbang tidak akan terlihat. Denyut cahaya di dada orang yang terbungkus menunggu cutscene.
+
+**Dugaan yang perlu dinilai.** Menggores gedung mengurangi kondisi jet, padahal naskah hanya menyebut gagal karena kena atau tersentuh damar.
+
 ### 1.5, tanda batu pijar (2026-12-23)
 **Masukan pemilik game:** 1.5 sudah OK. Revisi minor: garis peringatan batu turun dari atas ke bawah dengan cepat tiga kali sebelum batunya turun.
 

@@ -6,7 +6,7 @@ import { beep } from '../sound'
 import { $, wirePanel } from '../stage'
 import { playCutscene } from './cutscene'
 import { loadManga } from './manga'
-import { BEFORE, MISSIONS, OPEN_ALL, type Mission, type MissionStage, type Outcome } from './missions'
+import { BEFORE, MISSIONS, OPEN_ALL, phaseOf, type Mission, type MissionStage, type Outcome } from './missions'
 import { makeRadio } from './radio'
 import { markSeen, progress, saveResult, seen } from './save'
 import './story.css'
@@ -35,16 +35,19 @@ export function startStory(signal: AbortSignal, leave: () => void) {
 
   // --- layar
   function board() {
-    stage?.idle()
+    stage?.idle(); const phase = phaseOf(mission.id)
     show('board', () => [
-      row('ms-head', button(t('story.back'), leave, 'ms-back'), el('h2', '', t('story.phase')), levels()),
+      row('ms-head', button(t('story.back'), leave, 'ms-back'), el('h2', '', t(`story.phase${phase}`)), levels()),
       row('ms-cards', ...MISSIONS.map((m, i) => {
+        if (phaseOf(m.id) !== phase) return null
         const p = progress(m.id), ready = !!m.load, before = OPEN_ALL || i === 0 || !!progress(MISSIONS[i - 1].id), b = button('', () => { mission = m; void enter() }, 'ms-card') as HTMLButtonElement
         b.disabled = !ready || !before
         b.append(el('small', 'ms-no', m.id), el('b', '', t(`m${m.id}` as Key)), ready && before ? stars(p?.stars ?? 0) : el('span', 'ms-stars'), el('small', '', !ready ? t('story.soon') : !before ? t('story.locked') : p ? (p.best[level()] ? t('story.best', { t: clock(p.best[level()]!) }) : t('story.finished')) : t('story.new')))
         return b
-      })),
-      ...(seen('0-prolog') ? [row('ms-acts', button(t('story.prolog'), async () => { if (await scene('0-prolog')) board() }))] : []),
+      }).filter(b => !!b)),
+      row('ms-acts',
+        ...(['1', '2'] as const).map(n => { const b = button(t('story.tab', { n }), () => { if (n === phase) return; mission = MISSIONS.find(m => phaseOf(m.id) === n)!; board() }); b.setAttribute('aria-pressed', String(n === phase)); return b }),
+        ...(phase === '1' && seen('0-prolog') ? [button(t('story.prolog'), async () => { if (await scene('0-prolog')) board() })] : [])),
     ])
   }
   /** pilih misi: cutscene diputar sendiri pertama kali, sesudahnya lewat tombol di lembar misi */

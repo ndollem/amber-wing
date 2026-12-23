@@ -14,6 +14,9 @@ import { Range, coast } from './m12/range'
 import { Duel } from './m13/duel'
 import { BEACONS, Night, makeRocks } from './m14/night'
 import { Exam, volcano } from './m15/exam'
+import { S as S21, capital, towers } from './m21/capital'
+import { Escape, FROM } from './m21/escape'
+import { HABITS as H21, makePilot as pilot21 } from './m21/pilot'
 import { HABITS as H15, makePilot as pilot15 } from './m15/pilot'
 import { HABITS as H14, makePilot as pilot14 } from './m14/pilot'
 import { HABITS as H13, makePilot as pilot13 } from './m13/pilot'
@@ -111,4 +114,20 @@ for (const level of LEVELS) for (const [name, habit] of Object.entries(H15)) {
     return { ok: e.phase === 'selesai', all, fails, scratches: e.scratches, lost: e.wideLost, low, bumps, gap: gapSum / (gapN || 1), at, why, sc, inside }
   }), n = (f: (r: typeof runs[0]) => number) => avg(runs.map(f)).toFixed(1), c = (f: (r: typeof runs[0]) => boolean) => `${runs.filter(f).length}/${runs.length}`
   console.log(pad(level, 7), pad(name, 8), 'pulang', c(r => r.ok), ' lama', n(r => r.all), ' gagal', n(r => r.fails), ' goresan', n(r => r.scratches), ' tanpa goresan', c(r => r.ok && !r.scratches && !r.fails), ' jarak', n(r => r.gap), ' hilang', n(r => r.lost), ' terbentur', n(r => r.bumps), ' di bukit', n(r => r.inside), ' ', Object.entries(runs[0].at).map(([a, b]) => `${a} ${b.toFixed(0)}`).join(' '), ' ', [...new Set(runs.flatMap(r => r.why))].join(' '), [...new Set(runs.flatMap(r => r.sc))].join(' '))
+}
+
+buildWorld(capital)
+console.log(`2.1: ${towers.filter(Boolean).length} gedung, jalur ${S21.end.toFixed(0)} m`)
+{
+  const bad: string[] = []; for (const level of LEVELS) for (let from = 0; from < FROM.length; from++) { const e = new Escape(level); e.reset(level, from); for (let i = 0; i < 60 * 4; i++) e.step(1 / 60, { x: 0, y: 0, ax: 0, ay: 0, burner: false, top: false, cockpit: false }); if (e.phase !== 'terbang') bad.push(`${level}/${from}:${e.why}`) }
+  console.log(`${bad.length ? 'GAGAL' : 'OK   '} mengulang dari tiap titik bertahan 4 detik tanpa disentuh ${bad.join(' ')}`)
+}
+for (const level of LEVELS) for (const [name, habit] of Object.entries(H21)) {
+  const runs = Array.from({ length: name === 'biasa' || name === 'goyah' || name === 'ngebut' ? 10 : 1 }, (_, k) => {
+    const e = new Escape(level); let fails = 0, all = 0, thin = 1e9, shots = 0, high = 0; const why: string[] = [], bumps: string[] = [], pilot = pilot21(e, habit, () => { if (e.f.roll()) e.rolled() }, k + 1)
+    e.on = { fail: () => { fails++; why.push(`${e.why}@${Math.round(e.s / 100) * 100}`) }, bump: w => { bumps.push(`${w}@${Math.round(e.s / 100) * 100}`) }, mote: () => { bumps.push('titik') }, fire: () => { shots++ } }
+    for (let i = 0; i < 60 * 900 && e.phase !== 'selesai' && fails < 8; i++) { e.step(1 / 60, pilot(1 / 60)); all += 1 / 60; if (e.phase === 'terbang' && e.s > S21.fall) { thin = Math.min(thin, e.f.pos.y - e.damar); high = Math.max(high, e.f.pos.y) } if ((e.phase === 'terbungkus' || e.phase === 'jatuh') && e.t > 1.2) e.reset(level, e.checkpoint) }
+    return { ok: e.phase === 'selesai', all, fails, missed: e.missed, shots, under: e.under, thin, high, why, bumps, hits: e.hits }
+  }), n = (f: (r: typeof runs[0]) => number) => avg(runs.map(f)).toFixed(1), c = (f: (r: typeof runs[0]) => boolean) => `${runs.filter(f).length}/${runs.length}`
+  console.log(pad(level, 7), pad(name, 8), 'keluar', c(r => r.ok), ' lama', n(r => r.all), ' gagal', n(r => r.fails), ' cincin', n(r => r.shots), ' terlewat', n(r => r.missed), ' jembatan', c(r => r.under), ' tabrak', n(r => r.hits), ' tertipis', n(r => r.thin), ' ', [...new Set(runs.flatMap(r => r.why))].slice(0, 6).join(' '), '|', [...new Set(runs.flatMap(r => r.bumps))].slice(0, 8).join(' '))
 }

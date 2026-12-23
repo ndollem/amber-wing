@@ -8,6 +8,7 @@ export const WHO: Record<string, { id: string; en: string; color: string }> = {
   RAKA: { id: 'Raka', en: 'Raka', color: '#e0523a' }, GILANG: { id: 'Gilang', en: 'Gilang', color: '#ffd04a' }, TOGAR: { id: 'Togar', en: 'Togar', color: '#5fb4d8' },
   SEKAR: { id: 'Sekar', en: 'Sekar', color: '#7fdc9a' }, BAYU: { id: 'Bayu', en: 'Bayu', color: '#f3b27a' }, WULAN: { id: 'Mayor Wulan', en: 'Major Wulan', color: '#d9a7e8' },
   SEMUA: { id: 'Semua', en: 'All', color: '#efe2c4' }, MARSEKAL: { id: 'Marsekal', en: 'Marshal', color: '#b9b8c8' }, DOKTER: { id: 'Dokter', en: 'Doctor', color: '#b9b8c8' }, MENARA: { id: 'Menara', en: 'Tower', color: '#b9b8c8' },
+  PENYIAR: { id: 'Penyiar', en: 'Newscaster', color: '#b9b8c8' },
   IBU: { id: 'Ibu', en: 'Mother', color: '#f3b27a' }, ANAK: { id: 'Anak', en: 'Child', color: '#ffd766' }, LAGU: { id: 'Lagu di radio', en: 'Song on the radio', color: '#c9b8d8' },
 }
 /** satu baris naskah dalam bahasa sekarang, sudah dipecah per subtitle */

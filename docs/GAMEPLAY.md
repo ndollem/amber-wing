@@ -206,6 +206,34 @@ Raka menempuh jejak pemain persis, jadi jalan yang aman bagi pemain aman juga ba
 
 Alamat uji: `?misi=1.5&babak=cari&sim=6` membekukan gambar 6 detik setelah babak itu dimulai (ujian, pilih, cari, tuntun, atas, landas, mendarat). `&dari=2` mulai dari menuntun.
 
+### 2.1 Upacara
+Sekitar 2 menit 20 detik terbang. Letak di `src/story/m21/capital.ts`, aturan di `m21/escape.ts`, bagian per tingkat di kolom `city` `src/difficulty.ts`. Jalurnya berbentuk U sepanjang 14,9 km: jalan raya masuk, setengah lingkaran di pusat kota, lalu jalan raya keluar ke laut.
+
+| Babak | Isi | Titik ulang |
+|---|---|---|
+| A. Kota senja | Laut, jalan raya, dua jembatan layang (dasarnya 74 dan 70 m). Kapal raksasa datang dan berhenti di atas pusat kota | awal |
+| B. Kota diam | Damar naik sampai 92 m. Titian antargedung, gedung yang menjorok, dan titik cahaya yang turun. Gilang terbungkus di 8.650 m | 4.040 m |
+| C. Cincin | Kapal kecil membuntuti. Cincin pertama di 10,0 km, saat jalannya sudah lurus. Celah antargedung yang menutup, damar naik sampai 136 m | cincin pertama, sesudahnya, dan 12.200 m |
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Kondisi jet (kali menabrak) | 5 | 4 | 3 |
+| Detik tersentuh damar sampai terbungkus | 2,2 | 1,5 | 1 |
+| Bagian yang terbungkus tiap kena titik cahaya | 0,3 | 0,4 | 0,5 |
+| Jarak antar titik cahaya (m) | 115 | 82 | 60 |
+| Jumlah celah, setengah lebar akhirnya (m) | 3, 34 | 4, 27 | 5, 21 |
+| Jendela roll, sisa waktu (detik) | 0,12-1 | 0,18-0,85 | 0,2-0,7 |
+| Lama misil sampai (detik) | 3,1 | 2,6 | 2,2 |
+| Jeda setelah dijawab (detik) | 6,5 | 6 | 4,6 |
+
+- **Cincin pertama**: waktu berjalan 0,45 kali, jadi jendelanya sekitar 2,2 kali lebih panjang. Musik diredam dan mesin mati suara. Tidak ada nada, tulisan, atau tombol menyala pada percobaan pertama.
+- **Cincin tidak dijawab** = terbungkus, langsung mengulang. Tidak ada ledakan.
+- **Damar** hanya bergantung pada letak pemain, jadi titik ulang mana pun sama adilnya.
+- Batas atas terbang 222 m, supaya kota tidak bisa dilewati dari atas gedungnya.
+- Pilot uji: rapi, biasa, dan ngebut lolos di semua tingkat. Yang lurus saja, terbang rendah, atau tidak pernah roll tidak lolos (kecuali yang lurus di Kadet, dengan satu kali gagal).
+
+Alamat uji: `?mode=cerita&misi=2.1`. `&sim=0.1&di=6000` membekukan gambar di titik 6.000 m, `&cincin=1` saat cincin muncul, `&bungkus=1` saat terbungkus, `&dari=2` mulai dari cincin pertama, `&mundur=1` melihat ke belakang.
+
 ## Mode ngarai
 
 Angka rasa ada di `src/canyon/tune.ts`. Dibuka lewat tombol "Tantangan ngarai" di layar judul, atau `?mode=ngarai`.

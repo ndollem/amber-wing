@@ -3,19 +3,21 @@ import * as THREE from 'three'
 import { LIGHT, SUN, WORLD, setWorldSize, type World } from './world'
 
 /** badai = kelabu cokelat di bawah awan, kembali ke warna asli lewat uClear 0..1 (berubah saat bermain). senja = warna asli palet. malam = semua warna palet digelapkan ke biru, kecuali yang ditulis dengan hot() */
-export type Theme = 'senja' | 'malam' | 'badai'
-let night = false, storm = false
+/** petang = senja yang menggelap saat bermain lewat uClear (1 = senja, 0 = malam); warna hot() tetap menyala */
+export type Theme = 'senja' | 'malam' | 'badai' | 'petang'
+let night = false, storm = false, evening = false
 export const isNight = () => night
 /** faktor GLSL untuk matahari dan kilaunya: 1 = tampak */
-export const sunShown = () => (night ? '0.0' : storm ? 'uClear' : '1.0')
+export const sunShown = () => (night ? '0.0' : storm || evening ? 'uClear' : '1.0')
 export const isStorm = () => storm
+export const isEvening = () => evening
 const DIM = [0.17, 0.21, 0.36], LIFT = [0.012, 0.014, 0.035]
 const vec = (hex: string, dim: boolean) => {
   const n = parseInt(hex.slice(1), 16)
   return `vec3(${[n >> 16, (n >> 8) & 255, n & 255].map((v, i) => (dim ? (v / 255) * DIM[i] + LIFT[i] : v / 255).toFixed(4)).join(',')})`
 }
 /** '#rrggbb' -> vec3 GLSL (sengaja tanpa konversi colorspace: palet = warna layar) */
-export const c = (hex: string) => (storm ? `gloom(${vec(hex, false)})` : vec(hex, night))
+export const c = (hex: string) => (storm ? `gloom(${vec(hex, false)})` : evening ? `dim(${vec(hex, false)})` : vec(hex, night))
 /** warna yang menyala sendiri: api, percikan, lampu. Tidak ikut digelapkan */
 export const hot = (hex: string) => vec(hex, false)
 const v3 = (v: THREE.Vector3) => `vec3(${v.x.toFixed(5)},${v.y.toFixed(5)},${v.z.toFixed(5)})`
@@ -32,7 +34,7 @@ uniform sampler2D uHeight, uInfo, uSpecies, uBrush;
 uniform float uTime;
 uniform vec3 uCam;
 uniform vec4 uFlash; // posisi ledakan terakhir + intensitas
-${storm ? 'uniform float uClear; vec3 gloom(vec3 k){ return mix(vec3(dot(k, vec3(0.3, 0.5, 0.2))) * vec3(0.34, 0.30, 0.33) + k * vec3(0.33, 0.24, 0.22) + vec3(0.010, 0.010, 0.018), k, uClear); }' : ''}${night ? 'uniform vec4 uLamp, uGlow; uniform vec3 uAim; vec3 dusk(vec3 k){ return k * vec3(' + DIM.join() + ') + vec3(' + LIFT.join() + '); }' : ''}const vec3 L = ${v3(LIGHT)};
+${storm ? 'uniform float uClear; vec3 gloom(vec3 k){ return mix(vec3(dot(k, vec3(0.3, 0.5, 0.2))) * vec3(0.34, 0.30, 0.33) + k * vec3(0.33, 0.24, 0.22) + vec3(0.010, 0.010, 0.018), k, uClear); }' : ''}${evening ? 'uniform float uClear; vec3 dim(vec3 k){ return mix(k * vec3(0.36, 0.30, 0.47) + vec3(0.020, 0.014, 0.045), k, uClear); }' : ''}${night ? 'uniform vec4 uLamp, uGlow; uniform vec3 uAim; vec3 dusk(vec3 k){ return k * vec3(' + DIM.join() + ') + vec3(' + LIFT.join() + '); }' : ''}const vec3 L = ${v3(LIGHT)};
 const vec3 SUN = ${v3(SUN)};
 const float WORLD = ${WORLD}.0;
 vec2 mapUV(vec2 p){ return p / WORLD + ${(0.5 / 1024).toFixed(8)}; }
@@ -103,4 +105,4 @@ vec3 canopy(float sp, float t){
 `
 export let FRAG = frag()
 /** ganti tema warna; berlaku untuk shader yang dirakit sesudahnya, jadi panggil sebelum membuat dunia */
-export function setTheme(t: Theme) { night = t === 'malam'; storm = t === 'badai'; COMMON = common(); FRAG = frag() }
+export function setTheme(t: Theme) { night = t === 'malam'; storm = t === 'badai'; evening = t === 'petang'; COMMON = common(); FRAG = frag() }

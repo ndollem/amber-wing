@@ -6,9 +6,9 @@ import * as THREE from 'three'
 import { onScreen, type Enemies, type Enemy } from './enemies'
 import { damp, type Flight } from './flight'
 import type { Fx } from './fx'
-import { COMMON, FRAG, c, type Uniforms } from './glsl'
+import { COMMON, c, type Uniforms } from './glsl'
 import { t } from './i18n'
-import { RES } from './jet'
+import { makeRing } from './ring'
 import { beep, buzz, danger, flareSound, flyby, hurtSound } from './sound'
 import { heightAt } from './world'
 
@@ -37,24 +37,7 @@ export function makeThreats(scene: THREE.Scene, uniforms: Uniforms, fx: Fx, enem
     fragmentShader: COMMON + /* glsl */ `out vec4 o; void main(){ vec2 p = abs(floor(gl_PointCoord * 15.0) - 7.0); float d = p.x + p.y;
       if (d > 7.5 || (d < 5.5 && d > 2.5) || fract(uTime * 5.0) < 0.25) discard; o = vec4(${c('#ff3a22')}, 1.0); }`,
   }))
-  // Cincin waktu: radius pixel = 26 + 64 * sisa detik; pita hijau = WINDOW
-  const ringU = { uAt: { value: new THREE.Vector2() }, uTti: { value: 9 }, uRes: { value: RES } }
-  const ring = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
-    glslVersion: THREE.GLSL3, uniforms: { ...uniforms, ...ringU }, depthTest: false, depthWrite: false, transparent: true,
-    vertexShader: COMMON + /* glsl */ `void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }`,
-    fragmentShader: COMMON + FRAG + /* glsl */ `
-    uniform vec2 uAt, uRes; uniform float uTti; out vec4 o;
-    float rad(float t){ return 26.0 + 64.0 * t; }
-    void main(){
-      float d = length(gl_FragCoord.xy - (uAt * 0.5 + 0.5) * uRes), a = rad(${WINDOW.late.toFixed(3)}), b = rad(${WINDOW.early.toFixed(3)}), r = rad(uTti);
-      bool now = uTti <= ${WINDOW.early.toFixed(3)} && uTti >= ${WINDOW.late.toFixed(3)};
-      vec3 zone = ${c('#5fe39a')};
-      if (abs(d - r) < (now ? 2.6 : 1.6)) { o = vec4(now ? ${c('#f4fff0')} : uTti > 0.5 ? ${c('#ffb03a')} : ${c('#ff3a22')}, 1.0); return; }
-      if (abs(d - b) < 0.8 || abs(d - a) < 0.8) { o = vec4(zone, 1.0); return; }
-      if (d > a && d < b && bayer() < (now ? 0.45 : 0.14)) { o = vec4(zone, 1.0); return; }
-      discard;
-    }`,
-  }))
+  const { ring, uniforms: ringU } = makeRing(uniforms, WINDOW)
   for (const x of [mark, ring]) { x.frustumCulled = false; x.renderOrder = 12; x.visible = false; scene.add(x) }
 
   const stats = { shots: 0, hurt: 0, dodged: 0, early: 0, late: 0, flared: 0, crashed: 0 }

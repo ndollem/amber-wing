@@ -157,3 +157,11 @@
 .mg-text { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 34px 8vw 14px; text-align: center; font-size: 18px; line-height: 1.35; font-weight: 700; pointer-events: none; background: linear-gradient(transparent, #0d0c18d8 55%); text-shadow: 1px 1px #0d0c18, -1px 1px #0d0c18, 1px -1px #0d0c18, -1px -1px #0d0c18 }
 .mg-text:empty { display: none }
 .mode-cerita .mg ~ .cs-skip { background: #1c1e39e0 }
+
+/* 2.1: kondisi jet, kaca spion saat dikejar, dan cahaya yang merambat di kaca */
+.mode-cerita.ms-city.ms-fly #ms-hud.on { visibility: hidden }
+.mode-cerita.ms-city.ms-fly #hp { display: flex; top: 14px }
+.mode-cerita.ms-city.ms-hunted #rear { display: block; left: 12px; top: 40px; margin: 0; width: 164px; height: 68px }
+.ms-amber { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse, transparent var(--in, 74%), #f0a02cd0 calc(var(--in, 74%) + 14%), #a85a1c 130%) }
+#ms-screen.board .ms-acts button[aria-pressed=true] { background: #ffd766; color: #1c1e39; border-color: #ffd766; font-weight: 700 }
+@media (max-height: 420px) { #ms-screen.board .ms-head { box-sizing: border-box; padding-right: 78px } #ms-screen.board h2 { font-size: 22px } }

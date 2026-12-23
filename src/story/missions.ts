@@ -3,13 +3,14 @@
 import { load as loadM13 } from './m13/main'
 import { load as loadM14 } from './m14/main'
 import { load as loadM15 } from './m15/main'
+import { load as loadM21 } from './m21/main'
 import type { Key } from '../i18n'
 import type { Level } from '../difficulty'
 import { load as loadM11 } from './m11/main'
 import { load as loadM12 } from './m12/main'
 import type { Radio } from './radio'
 
-export type MissionId = '1.1' | '1.2' | '1.3' | '1.4' | '1.5'
+export type MissionId = '1.1' | '1.2' | '1.3' | '1.4' | '1.5' | '2.1' | '2.2' | '2.3' | '2.4'
 /** hasil misi yang tamat. stars[0] selalu true */
 export interface Outcome { /** kosong = lama misinya selalu sama */ time?: number; rank?: number; stars: [boolean, boolean, boolean] }
 export interface MissionHost {
@@ -33,7 +34,9 @@ export const MISSIONS: Mission[] = [
   { id: '1.2', load: loadM12 },
   { id: '1.3', load: loadM13 },
   { id: '1.4', load: loadM14 }, { id: '1.5', load: loadM15, secret: true },
+  { id: '2.1', load: loadM21 }, { id: '2.2' }, { id: '2.3' }, { id: '2.4' },
 ]
+export const phaseOf = (id: MissionId) => id[0] as '1' | '2'
 /** masa uji: semua misi bisa dibuka tanpa menamatkan misi sebelumnya. Kembalikan ke false sebelum rilis */
 export const OPEN_ALL = true
 /** cutscene yang diputar sebelum pembuka misi, sekali saja */
