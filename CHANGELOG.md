@@ -16,6 +16,8 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Suara narator dibuat lewat Antigravity dalam potongan pendek per misi, lalu disambung `tools/vo.py` menjadi satu mp3 per cutscene beserta daftar waktunya.
 - `manga/daftar-cutscene.json` menghubungkan gambar, suara, waktu, dan subtitle ke nama cutscene di game, dibuat oleh `tools/daftar.py`.
 - Lima lembar manga misi 1.1 lengkap. Tas Bayu yang tergambar dua kali di lembar 3 dibersihkan tanpa membuat ulang gambarnya.
+- Sarung tangan, pita lengan, dan sepatu Bayu di 1.1 diseragamkan. Empat panel tangan yang salah gambar menunggu satu gambar tambalan (`manga/fase-1/1.1/tambalan-prompt.txt`).
+- Waktu ganti panel Prolog dibaca dari suara narator yang sudah disetujui.
 
 ### Tokoh
 - Bentuk Raka dan Bayu yang pertama ditolak karena kaku dan kotak. Desain ulangnya dimulai dari gambar konsep 2D (`docs/gambar/konsep/`), modelnya belum diganti.

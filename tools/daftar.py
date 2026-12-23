@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Buat manga/daftar-cutscene.json: penghubung gambar, suara, dan waktu untuk pemutar cutscene di game.
 Pakai: python3 tools/daftar.py   (butuh Pillow, numpy, dan ffmpeg kalau suaranya sudah ada)
-Hanya membaca yang ada: adegan.json, vo-potongan.json, gaya.json, lembar-N.png, vo/. Aman dijalankan kapan saja."""
+Hanya membaca yang ada: adegan.json, vo-paragraf.json (kalau ada, selain itu vo-potongan.json), gaya.json, lembar-N.png, vo/. Aman dijalankan kapan saja."""
 import glob, itertools, json, math, os, re, subprocess
 import numpy as np
 from PIL import Image
@@ -51,20 +51,21 @@ def ukur(png, bentuk):
     return [[[round(min(max(float(x) * 100 / W, 0), 100), 2), round(min(max(float(y) * 100 / H, 0), 100), 2)] for x, y in p] for p in hasil], gagal
 
 def hening(mp3):
-    """tengah tiap jeda (detik) dan panjangnya, dari suara satu potongan"""
+    """tiap jeda di satu potongan: (tengah, panjang, lama bersuara sebelum jeda itu), dan total lama bersuara. Dalam detik"""
     x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', mp3, '-f', 's16le', '-ac', '1', '-ar', str(LAJU), '-'], check=True, capture_output=True).stdout, np.int16).astype(float)
-    n = LAJU // 50; e = np.abs(x[:len(x) // n * n].reshape(-1, n)).max(1); sepi = e < max(150, .04 * e.max()); out = []
+    n = LAJU // 50; e = np.abs(x[:len(x) // n * n].reshape(-1, n)).max(1); sepi = e < max(150, .04 * e.max()); out = []; suara = 0
     for k, g in itertools.groupby(range(len(sepi)), lambda i: sepi[i]):
         g = list(g)
-        if k and len(g) >= 8 and g[0] > 0 and g[-1] < len(sepi) - 1: out.append(((g[0] + g[-1] + 1) / 2 / 50, len(g) / 50))
-    return out
+        if not k: suara += len(g)
+        elif len(g) >= 8 and g[0] > 0 and g[-1] < len(sepi) - 1: out.append(((g[0] + g[-1] + 1) / 2 / 50, len(g) / 50, suara / 50))
+    return out, suara / 50
 
 def ganti(ucapan, lama, jeda):
-    """waktu pergantian panel di dalam satu potongan: jeda yang paling dekat dengan perkiraan dari banyaknya kata, berurutan"""
-    bobot = [mg.detik(t) + (j if i < len(ucapan) - 1 else 0) for i, (_, t, j) in enumerate(ucapan)]; kira = [lama * sum(bobot[:i + 1]) / sum(bobot) for i in range(len(bobot) - 1)]
-    if len(jeda) < len(kira): return kira, False
-    pilih = min(itertools.combinations(jeda, len(kira)), key=lambda c: sum(abs(x - k) - 2 * min(p, 1) for (x, p), k in zip(c, kira)))
-    return [x for x, _ in pilih], all(abs(x - k) < max(1.5, .2 * lama) for (x, _), k in zip(pilih, kira))
+    """waktu pergantian panel di dalam satu potongan. Yang dibandingkan lama bersuaranya saja dengan banyaknya huruf, karena panjang jeda tidak tentu"""
+    huruf = [len(re.sub(r'\W', '', mg.bersih(t))) for _, t, _ in ucapan]; bagi = [sum(huruf[:i + 1]) / sum(huruf) for i in range(len(huruf) - 1)]; jeda, suara = jeda
+    if len(jeda) < len(bagi): return [lama * b for b in bagi], False
+    pilih = min(itertools.combinations(jeda, len(bagi)), key=lambda c: sum(abs(v - b * suara) - .8 * min(p, 1.2) for (_, p, v), b in zip(c, bagi)))
+    return [x for x, _, _ in pilih], all(abs(v - b * suara) < max(1, .12 * suara) for (_, _, v), b in zip(pilih, bagi))
 
 def cutscene(d, a, pot, nama, isi):
     """isi: daftar (bagian, [(lembar, nomor panel, data panel)])"""
@@ -82,7 +83,7 @@ def cutscene(d, a, pot, nama, isi):
         for k, o in enumerate(bag):
             u = [x for x in ucap if x[0] in o['panel']]; lama = nyata[k]['selesai'] - nyata[k]['mulai'] if nyata else sum(mg.detik(t) + j for _, t, j in u) - u[-1][2]
             awal = nyata[k]['mulai'] if nyata else jalan; f = f'{d}/vo/potongan/{o["berkas"]}.mp3'
-            batas, yakin = ganti(u, lama, hening(f) if nyata and os.path.exists(f) and len(u) > 1 else [])
+            batas, yakin = ganti(u, lama, hening(f) if nyata and os.path.exists(f) and len(u) > 1 else ([], 0))
             if nyata and len(u) > 1 and not yakin: catatan.append(f'{o["berkas"]}: pergantian panel dikira-kira, jedanya tidak jelas')
             for (kode, _, _), x in zip(u, [0] + batas): waktu[kode] = awal + x
             jalan = awal + lama + o['jeda_sesudah']; potongan.append({'berkas': f'manga/{misi}/vo/potongan/{o["berkas"]}.mp3', 'panel': o['panel'], 'mulai': round(mulai + awal, 2), 'selesai': round(mulai + awal + lama, 2)})
@@ -106,7 +107,7 @@ def cutscene(d, a, pot, nama, isi):
 if __name__ == '__main__':
     out = {}
     for f in sorted(glob.glob(f'{M}/fase-*/*/adegan.json')):
-        d = os.path.dirname(f); a = json.load(open(f)); pot = json.load(open(f'{d}/vo-potongan.json'))['potongan']; misi = os.path.basename(d); kelompok = {}; bagian = None
+        d = os.path.dirname(f); a = json.load(open(f)); pot = json.load(open(next(x for x in (f'{d}/vo-paragraf.json', f'{d}/vo-potongan.json') if os.path.exists(x))))['potongan']; misi = os.path.basename(d); kelompok = {}; bagian = None
         for n, h in enumerate(a['lembar'], 1):
             for i, p in enumerate(h['panel'], 1):
                 if 'bagian' in p: bagian = p['bagian']
