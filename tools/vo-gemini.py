@@ -3,6 +3,8 @@
 Pakai: python3 tools/vo-gemini.py fase-1/0-prolog 1-3 --versi=a          paragraf 1 sampai 3, yang sudah ada dilewati
        python3 tools/vo-gemini.py fase-1/0-prolog 2 --versi=a --ulang    buat ulang paragraf 2 saja, rekaman lama disimpan sebagai .lama.wav
        python3 tools/vo-gemini.py fase-1/0-prolog --versi=a              semua yang belum ada
+       python3 tools/vo-gemini.py fase-2/2.1-tengah --naskah=<berkas.md> --daftar   misi tanpa VO.md: bagian dan gayanya
+           diambil dari docs/naskah/vo/, disimpan ke vo-paragraf.json, dan dipakai seterusnya tanpa --naskah
        tambah --daftar untuk hanya menulis pembagian paragraf, tanpa memanggil API
 Model, gaya, dan suara tiap versi diatur di manga/vo-suara.json: ciri suara di suaranya, gaya pendek hanya untuk suasana.
 Kunci API hanya dari GEMINI_API_KEY. Keluaran: vo-paragraf.json (pembagian dan panelnya), vo/<versi>/wav/<berkas>.wav,
@@ -53,6 +55,16 @@ def paragraf(d):
             out.append({'berkas': f'{nama}-p{no:02d}_{panel[0]}-{panel[-1]}', 'cutscene': nama, 'panel': panel, 'teks': isi, 'jeda_sesudah': jeda, 'kira_kira_detik': round(kira)})
     return {'potongan': out}
 
+def dari_naskah(d, f):
+    """bagian '### n. Judul' dari docs/naskah/vo/, masing-masing dengan gayanya: gaya dasar ditambah baris Gaya"""
+    md = open(f).read(); kepala, *isi = re.split(r'^### ', md, flags=re.M); dasar = re.search(r'```text\n(.*?)\n```', kepala, re.S)[1].strip(); cs = os.path.basename(d).split('-')[-1]; out = []
+    for no, b in enumerate(isi, 1):
+        judul = re.match(r'(\d+)\. (.+)', b); teks = re.search(r'\*\*Teks\*\* \(kira-kira (\d+) detik\)\s*```text\n(.*?)\n```', b, re.S)
+        if int(judul[1]) != no: sys.exit(f'nomor bagian tidak urut: {judul[0]}')
+        out.append({'berkas': f'{cs}-p{no:02d}', 'cutscene': cs, 'panel': [f'B{no}'], 'judul': judul[2].strip(), 'gaya': f'{dasar} {re.search(r"[*][*]Gaya[.][*][*] (.+)", b)[1].strip()}',
+                    'teks': ' '.join(teks[2].split()), 'jeda_sesudah': 0 if no == len(isi) else 1.1, 'kira_kira_detik': int(teks[1])})
+    return {'potongan': out}
+
 def panggil(model, suara, gaya, teks):
     """satu permintaan TTS, hasilnya isi berkas WAV dan usageMetadata"""
     kunci = os.environ.get('GEMINI_API_KEY') or sys.exit('GEMINI_API_KEY belum diisi')
@@ -84,11 +96,12 @@ def ucapkan(model, nama, gaya, teks):
 
 if __name__ == '__main__':
     arg = [a for a in sys.argv[1:] if not a.startswith('--')]; ulang = '--ulang' in sys.argv
-    if not 1 <= len(arg) <= 2 or {a for a in sys.argv[1:] if a.startswith('--') and not a.startswith('--versi=')} - {'--ulang', '--daftar'}: sys.exit(__doc__)
+    if not 1 <= len(arg) <= 2 or {a for a in sys.argv[1:] if a.startswith('--') and not a.startswith(('--versi=', '--naskah='))} - {'--ulang', '--daftar'}: sys.exit(__doc__)
     S = json.load(open(f'{mg.M}/vo-suara.json')); versi = next((a[8:] for a in sys.argv if a.startswith('--versi=')), ''); MODEL, gaya = S['model'], S['gaya']
     if '--daftar' not in sys.argv and versi not in S['versi']: sys.exit(f'sebutkan --versi=, pilihannya: {", ".join(S["versi"])}')
     if ulang and len(arg) < 2: sys.exit('--ulang harus menyebut paragrafnya, misalnya: 2 --ulang')
-    d = f'{mg.M}/{arg[0]}'; j = paragraf(d); semua = j['potongan']; json.dump(j, open(f'{d}/vo-paragraf.json', 'w'), ensure_ascii=False, indent=1)
+    d = f'{mg.M}/{arg[0]}'; naskah = next((a[9:] for a in sys.argv if a.startswith('--naskah=')), None); os.makedirs(d, exist_ok=True)
+    j = dari_naskah(d, naskah) if naskah else paragraf(d) if os.path.exists(f'{d}/VO.md') else json.load(open(f'{d}/vo-paragraf.json')); semua = j['potongan']; json.dump(j, open(f'{d}/vo-paragraf.json', 'w'), ensure_ascii=False, indent=1)
     awal, _, akhir = (arg[1] if len(arg) > 1 else f'1-{len(semua)}').partition('-'); awal, akhir = int(awal), int(akhir or awal)
     if not 1 <= awal <= akhir <= len(semua): sys.exit(f'paragraf harus antara 1 dan {len(semua)}')
     if '--daftar' in sys.argv: sys.exit(print(*[f'{n}. {o["berkas"]}: {o["teks"]}' for n, o in enumerate(semua, 1)], sep='\n'))
@@ -97,16 +110,16 @@ if __name__ == '__main__':
     for n, o in list(enumerate(semua, 1))[awal - 1:akhir]:
         # WAV tidak ikut ke repo; di komputer baru mp3 potongannya sudah cukup sebagai tanda sudah ada
         if not ulang and (os.path.exists(f'{v}/wav/{o["berkas"]}.wav') or os.path.exists(f'{v}/potongan/{o["berkas"]}.mp3')):
-            x = catatan.get(o['berkas'], {}); beda = x and (x['teks'], x['gaya'], x['suara'], x['model']) != (o['teks'], gaya, suara, MODEL)
+            x = catatan.get(o['berkas'], {}); beda = x and (x['teks'], x['gaya'], x['suara'], x['model']) != (o['teks'], o.get('gaya', gaya), suara, MODEL)
             print(f'{n}. {o["berkas"]}: sudah ada, dilewati' + ('. PERIKSA: teks, gaya, suara, atau modelnya sudah berubah sejak direkam, pakai --ulang' if beda else '')); continue
-        kerja.append((n, o, kolam.submit(ucapkan, MODEL, suara, gaya, o['teks'])))
+        kerja.append((n, o, kolam.submit(ucapkan, MODEL, suara, o.get('gaya', gaya), o['teks'])))
     for n, o, tugas in kerja:
         wav = f'{v}/wav/{o["berkas"]}.wav'
         try: isi, pakai = tugas.result()
         except (RuntimeError, OSError) as e: gagal.append(n); print(f'{n}. {o["berkas"]}: GAGAL, {e}'); continue
         if os.path.exists(wav): os.replace(wav, wav[:-4] + '.lama.wav')
         open(wav, 'wb').write(isi); b = biaya(MODEL, pakai); dulu = catatan.get(o['berkas'], {})
-        catatan[o['berkas']] = {'model': MODEL, 'suara': suara, 'gaya': gaya, 'teks': o['teks'], **b, 'rekaman_ke': dulu.get('rekaman_ke', 0) + 1, 'usd_semua_rekaman': round(dulu.get('usd_semua_rekaman', 0) + (b['usd'] or 0), 6)}
+        catatan[o['berkas']] = {'model': MODEL, 'suara': suara, 'gaya': o.get('gaya', gaya), 'teks': o['teks'], **b, 'rekaman_ke': dulu.get('rekaman_ke', 0) + 1, 'usd_semua_rekaman': round(dulu.get('usd_semua_rekaman', 0) + (b['usd'] or 0), 6)}
         json.dump(catatan, open(c, 'w'), ensure_ascii=False, indent=1)
         with wave.open(wav) as w: print(f'{n}. {o["berkas"]}: {w.getnframes() / w.getframerate():.1f} detik, perkiraan {o["kira_kira_detik"]}. Token {b["token_masuk"]} masuk, {b["token_audio"]} audio, biaya USD {b["usd"]}', flush=True)
     if gagal: sys.exit(f'Gagal: {gagal}. Jalankan lagi, yang sudah jadi dilewati')

@@ -1,0 +1,101 @@
+{
+ "tengah-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Hushed and uneasy, almost holding the breath.",
+  "teks": "Satu jet keluar dari barisan. Pelan sekali, seperti orang yang berjalan dalam tidurnya. <short pause> Di bawahnya, kota sudah diam. Tidak ada lagi klakson. Tidak ada lagi orang yang berlari. <short pause> Cuma cahaya keemasan itu, merayap naik, lantai demi lantai.",
+  "token_masuk": 69,
+  "token_audio": 529,
+  "usd": 0.003208,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003208
+ },
+ "tengah-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Low and close. Gilang's line is light and shaky, pretending everything is fine.",
+  "teks": "Di dalam kokpit itu, Gilang tersenyum. Senyum paling buruk yang pernah ia buat. <short pause> <breath> \"Aku cuma mau lewat depan jendelanya, Ka. Biar Ibu tahu aku di sini.\"",
+  "token_masuk": 50,
+  "token_audio": 335,
+  "usd": 0.002035,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002035
+ },
+ "tengah-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Tender. Gilang drops the joking for the first time. Leave room after the apology.",
+  "teks": "<breath> \"Karam... soal foto itu. Maaf, ya.\" <short pause> \"Fotonya bagus, kok.\" <long pause> Tangan Bayu berhenti di saku dadanya. Ia mau menjawab. Tidak ada kata yang keluar.",
+  "token_masuk": 54,
+  "token_audio": 392,
+  "usd": 0.002379,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002379
+ },
+ "tengah-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Warm and simple, a pocket of ordinary life. The dread stays underneath.",
+  "teks": "Gedung biru di dekat jembatan. Lantai dua belas. <short pause> Seorang perempuan kecil berdiri di balkonnya, handuk dapur masih tersampir di bahu. Di belakangnya, lampu dapur masih menyala. <short pause> Lalu ia mendengar suara jet itu. Dan ia mendongak.",
+  "token_masuk": 67,
+  "token_audio": 534,
+  "usd": 0.003237,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003237
+ },
+ "tengah-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. The tension rises. Count the floors slowly and evenly, each one heavier than the last.",
+  "teks": "Dari balik kaca, Gilang melihatnya. Sekecil ibu jari. <short pause> Lalu ia melihat apa yang ada di bawah balkon itu. <short pause> Lantai delapan. <short pause> Lantai sembilan. <short pause> Lantai sepuluh. <long pause> Cahaya itu naik lebih cepat daripada jetnya.",
+  "token_masuk": 73,
+  "token_audio": 474,
+  "usd": 0.00288,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00288
+ },
+ "tengah-p06": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Heartbreakingly gentle, slower than everything before it.",
+  "teks": "Ibunya tidak lari. Ia tidak melihat ke bawah. <short pause> Ia cuma melihat jet itu, dan ia tahu siapa yang ada di dalamnya. <long pause> Ia mengangkat tangan, dan melambai. <short pause> Di balik kaca, Gilang membalasnya.",
+  "token_masuk": 60,
+  "token_audio": 450,
+  "usd": 0.00273,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.00549
+ },
+ "tengah-p07": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. The peak. Full weight on every phrase, intense but never shouted, then fall to near silence after 'jeritan'.",
+  "teks": "Lalu cahaya itu sampai. <long pause> Ia menutup balkon itu, dan jet yang lewat di depannya. Pada saat yang sama. <short pause> Tidak ada ledakan. Tidak ada jeritan. <long pause> Jet itu berhenti di udara, keemasan. Ibu dan anak, berhadapan. Tangan mereka masih terangkat.",
+  "token_masuk": 72,
+  "token_audio": 596,
+  "usd": 0.003612,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003612
+ },
+ "tengah-p08": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Togar's voice gets smaller with every call. The last one is barely a whisper.",
+  "teks": "Di kaca kokpit Togar, cahaya itu memantul. Ia memanggil, dan suaranya makin lama makin kecil. <short pause> \"Lang?\" <short pause> \"Lang, sudah, jangan bercanda.\" <long pause> <breath> \"Lang...?\"",
+  "token_masuk": 58,
+  "token_audio": 441,
+  "usd": 0.002675,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002675
+ },
+ "tengah-p09": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Numb and restrained. The last two lines tighten again and hand the story back to the player.",
+  "teks": "Raka mendengarnya. Ia tidak menjawab. Ia tidak bisa mengalihkan matanya. <short pause> Di barisan mereka, sekarang ada satu tempat kosong. <long pause> Dan di bawah, cahaya itu belum berhenti. <short pause> Mereka harus terus terbang.",
+  "token_masuk": 57,
+  "token_audio": 451,
+  "usd": 0.002734,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002734
+ }
+}
