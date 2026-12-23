@@ -15,14 +15,15 @@ JEDA_REKAMAN = 1.1  # antara dua rekaman dalam satu cutscene
 def ukur(png, bentuk):
     """cocokkan panel rancangan dengan gambar jadi: sisi panel = garis gelap dengan sela krem tepat di luarnya. Hasil dalam persen, dan jumlah sisi yang tidak ketemu"""
     im = np.asarray(Image.open(png).convert('RGB')).astype(int); H, W = im.shape[:2]; hasil, gagal = [], 0
-    peta = lambda warna, batas: np.pad(np.abs(im - warna).sum(2) < batas, 60, constant_values=False)
+    peta = lambda warna, batas: np.pad(np.abs(im - warna).sum(2) < batas, 200, constant_values=False)
     gelap, krem = peta([28, 30, 57], 110), peta([255, 246, 230], 45)
     # garis tepinya setebal beberapa pixel: cukup salah satu dari tiga pixel yang gelap
     gelap = gelap | np.roll(gelap, 1, 0) | np.roll(gelap, -1, 0) | np.roll(gelap, 1, 1) | np.roll(gelap, -1, 1)
     def nilai(q, luar):
-        def ambil(m, z): return m[z[:, 1].round().astype(int).clip(-60, H + 59) + 60, z[:, 0].round().astype(int).clip(-60, W + 59) + 60]
-        o = q + luar * 9; tepi = (o[:, 0] < 0) | (o[:, 0] >= W) | (o[:, 1] < 0) | (o[:, 1] >= H)  # panel penuh sampai tepi halaman
-        return (ambil(gelap, q) & (ambil(krem, o) | tepi)).mean()
+        """bagian titik yang cocok; q boleh berisi banyak calon garis sekaligus (calon, titik, xy)"""
+        def ambil(m, z): return m[z[..., 1].round().astype(int).clip(-200, H + 199) + 200, z[..., 0].round().astype(int).clip(-200, W + 199) + 200]
+        o = q + luar * 9; tepi = (o[..., 0] < 0) | (o[..., 0] >= W) | (o[..., 1] < 0) | (o[..., 1] >= H)  # panel penuh sampai tepi halaman
+        return (ambil(gelap, q) & (ambil(krem, o) | tepi)).mean(-1)
     for b in bentuk:
         p = np.array(mg.titik(b)) * [W / 100, H / 100]
         if isinstance(b, dict):
@@ -37,13 +38,10 @@ def ukur(png, bentuk):
             continue
         garis = []; tengah = p.mean(0)
         for a, c in zip(p, np.roll(p, -1, 0)):
-            n = np.array([-(c - a)[1], (c - a)[0]]) / np.linalg.norm(c - a); n = -n if n @ (tengah - a) > 0 else n; t = np.linspace(.05, .95, 80)[:, None]; best = (0, 0, 0)
-            for langkah, jauh in ((4, 48), (1, 4)):
-                _, ka, kc = best
-                for da, dc in itertools.product(range(-jauh, jauh + 1, langkah), repeat=2):
-                    x, y = a + n * (ka + da), c + n * (kc + dc); s = nilai(x + t * (y - x), n) - .0006 * (abs(ka + da) + abs(kc + dc))
-                    if s > best[0]: best = (s, ka + da, kc + dc)
-            if best[0] < .3: gagal += 1; best = (0, 0, 0)
+            n = np.array([-(c - a)[1], (c - a)[0]]) / np.linalg.norm(c - a); n = -n if n @ (tengah - a) > 0 else n; t = np.linspace(.05, .95, 80)[None, :, None]; best = (0, 0, 0)
+            for langkah, jauh in ((5, 260), (1, 5)):
+                g = np.arange(-jauh, jauh + 1, langkah); da, dc = (x.ravel() for x in np.meshgrid(best[1] + g, best[2] + g)); x, y = a + n * da[:, None], c + n * dc[:, None]
+                s = nilai(x[:, None] + t * (y - x)[:, None], n); k = int((s - .0004 * (abs(da) + abs(dc))).argmax()); best = (s[k], da[k], dc[k])
             garis.append((a + n * best[1], c + n * best[2]))
         sudut = []
         for (a, b1), (c, d) in zip([garis[-1]] + garis[:-1], garis):  # sudut = perpotongan sisi sebelumnya dengan sisi ini
