@@ -14,7 +14,7 @@ import { Range, coast } from './m12/range'
 import { Duel } from './m13/duel'
 import { BEACONS, Night, makeRocks } from './m14/night'
 import { Exam, volcano } from './m15/exam'
-import { S as S21, capital, towers } from './m21/capital'
+import { S as S21, capital, locate, towerAt, towers } from './m21/capital'
 import { Escape, FROM } from './m21/escape'
 import { HABITS as H21, makePilot as pilot21 } from './m21/pilot'
 import { HABITS as H15, makePilot as pilot15 } from './m15/pilot'
@@ -122,11 +122,25 @@ console.log(`2.1: ${towers.filter(Boolean).length} gedung, jalur ${S21.end.toFix
   const bad: string[] = []; for (const level of LEVELS) for (let from = 0; from < FROM.length; from++) { const e = new Escape(level); e.reset(level, from); for (let i = 0; i < 60 * 4; i++) e.step(1 / 60, { x: 0, y: 0, ax: 0, ay: 0, burner: false, top: false, cockpit: false }); if (e.phase !== 'terbang') bad.push(`${level}/${from}:${e.why}`) }
   console.log(`${bad.length ? 'GAGAL' : 'OK   '} mengulang dari tiap titik bertahan 4 detik tanpa disentuh ${bad.join(' ')}`)
 }
+{ // Raka, Togar, dan Gilang tidak boleh terlihat menembus semburan, sulur, atau gedung
+  const bad = new Map<string, number>()
+  for (const level of LEVELS) for (const h of ['rapi', 'ngebut', 'lambat']) {
+    const e = new Escape(level), pilot = pilot21(e, H21[h], () => { if (e.f.roll()) e.rolled() })
+    for (let i = 0; i < 60 * 300 && e.phase !== 'selesai'; i++) {
+      e.step(1 / 60, pilot(1 / 60)); const ph = e.phase as string; if (ph === 'terbungkus' || ph === 'jatuh') { if (e.t > 1) e.reset(level, e.checkpoint); continue }
+      for (const m of e.mates) if (!m.still) {
+        const q = locate(m.pos.x, m.pos.z), y = m.pos.y, b = towerAt(m.pos.x, m.pos.z)
+        if (e.topAt(q.s, q.lat) > y || [...e.cross()].some(c => Math.abs(q.s - c.s) < c.half && q.lat > c.a && q.lat < c.b && y > c.y0 && y < c.y1) || e.vines.some(g => Math.abs(q.s - g.s) < 5 && Math.abs(y - g.y + 5) < 6) || (b && Math.abs(m.pos.x - b.x) < b.w / 2 && Math.abs(m.pos.z - b.z) < b.d / 2 && y < b.h)) { const k = `${level}/${m.who}@${Math.round(q.s / 100) * 100}`; bad.set(k, (bad.get(k) ?? 0) + 1) }
+      }
+    }
+  }
+  const out = [...bad].filter(([, n]) => n > 3).map(([k]) => k); console.log(`${out.length ? 'GAGAL' : 'OK   '} kawan tidak menembus rintangan ${out.join(' ')}`)
+}
 for (const level of LEVELS) for (const [name, habit] of Object.entries(H21)) {
-  const runs = Array.from({ length: name === 'biasa' || name === 'goyah' || name === 'ngebut' ? 10 : 1 }, (_, k) => {
+  const runs = Array.from({ length: name === 'biasa' || name === 'goyah' || name === 'ngebut' || name === 'telat' || name === 'lambat' ? 10 : 1 }, (_, k) => {
     const e = new Escape(level); let fails = 0, all = 0, thin = 1e9, shots = 0, high = 0; const why: string[] = [], bumps: string[] = [], pilot = pilot21(e, habit, () => { if (e.f.roll()) e.rolled() }, k + 1)
-    e.on = { fail: () => { fails++; why.push(`${e.why}@${Math.round(e.s / 100) * 100}`) }, bump: w => { bumps.push(`${w}@${Math.round(e.s / 100) * 100}`) }, mote: () => { bumps.push('titik') }, fire: () => { shots++ } }
-    for (let i = 0; i < 60 * 900 && e.phase !== 'selesai' && fails < 8; i++) { e.step(1 / 60, pilot(1 / 60)); all += 1 / 60; if (e.phase === 'terbang' && e.s > S21.fall) { thin = Math.min(thin, e.f.pos.y - e.damar); high = Math.max(high, e.f.pos.y) } if ((e.phase === 'terbungkus' || e.phase === 'jatuh') && e.t > 1.2) e.reset(level, e.checkpoint) }
+    e.on = { fail: () => { fails++; why.push(`${e.why}@${Math.round(e.s / 100) * 100}`) }, bump: w => { bumps.push(`${w}@${Math.round(e.s / 100) * 100}`) }, mote: () => { bumps.push('titik') }, vine: () => {}, fire: () => { shots++ } }
+    for (let i = 0; i < 60 * 900 && e.phase !== 'selesai' && fails < 8; i++) { e.step(1 / 60, pilot(1 / 60)); all += 1 / 60; if (e.phase === 'terbang' && e.s > S21.fall + 300) { thin = Math.min(thin, e.f.pos.y - e.damar); high = Math.max(high, e.f.pos.y) } if ((e.phase === 'terbungkus' || e.phase === 'jatuh') && e.t > 1.2) e.reset(level, e.checkpoint) }
     return { ok: e.phase === 'selesai', all, fails, missed: e.missed, shots, under: e.under, thin, high, why, bumps, hits: e.hits }
   }), n = (f: (r: typeof runs[0]) => number) => avg(runs.map(f)).toFixed(1), c = (f: (r: typeof runs[0]) => boolean) => `${runs.filter(f).length}/${runs.length}`
   console.log(pad(level, 7), pad(name, 8), 'keluar', c(r => r.ok), ' lama', n(r => r.all), ' gagal', n(r => r.fails), ' cincin', n(r => r.shots), ' terlewat', n(r => r.missed), ' jembatan', c(r => r.under), ' tabrak', n(r => r.hits), ' tertipis', n(r => r.thin), ' ', [...new Set(runs.flatMap(r => r.why))].slice(0, 6).join(' '), '|', [...new Set(runs.flatMap(r => r.bumps))].slice(0, 8).join(' '))

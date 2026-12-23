@@ -5,6 +5,8 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Mode cerita: misi 2.1, pembuka Fase 2
+- 2.1 dibuat lebih sulit karena pemilik game menilainya terlalu mudah: semburan damar, sulur yang naik turun di antara gedung, helikopter dan balon iklan yang membeku, papan reklame, dan cincin yang datang tepat saat pemain masuk celah. Jet lebih cepat, celah lebih sempit, dan nyawa berkurang satu.
+- Gilang terbungkus menjadi adegan di tengah misi (sekitar 27 detik): ibunya melambai di balkon, Gilang lewat sambil memiringkan jetnya, lalu damar menutup keduanya. Pemain bisa membalas dengan Roll. Adegan bisa dilewati kalau sudah pernah ditonton, dan ada titik ulang sesudahnya.
 - Misi 2.1 Upacara: menyusuri ibu kota sampai pusatnya, damar yang naik dari jalanan, Gilang yang terbungkus di depan jendela ibunya, lalu keluar lewat celah antargedung sambil dikejar. Senja berubah menjadi malam selama terbang.
 - Cincin pertama: waktu melambat dan semua suara hilang. Tidak ada teks atau tanda yang menjelaskannya. Kalau gagal, ulang dari situ, dan di Kadet serta Pilot tombol Roll menyala pada saatnya.
 - Papan misi punya tab Fase 1 dan Fase 2. 2.2 sampai 2.4 tampil sebagai "Sedang dibuat".

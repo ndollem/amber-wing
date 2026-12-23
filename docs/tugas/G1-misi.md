@@ -47,6 +47,15 @@ Sumbernya `manga/daftar-cutscene.json` di branch sesi manga. Formatnya dijelaska
 
 ## Hasil
 
+### 2.1, lebih sulit dan adegan Gilang (2026-12-23)
+**Masukan pemilik game:** terlalu mudah, dan kejadian Gilang berlalu tanpa rasa. Kerusakan jet karena menabrak gedung dan cincin pertama tanpa petunjuk disetujui.
+
+**Yang dibuat.** Semburan, sulur, dan benda beku (`m21/things.ts`), cincin di dalam celah, dan adegan Gilang di tengah misi (`m21/film.ts`). Hanya memakai kalimat naskah 2.1-11 sampai 2.1-14.
+
+**Diuji.** Pilot uji baru yang melihat lebih dekat (`telat`, `lambat`), uji bahwa Raka, Togar, dan Gilang tidak menembus rintangan, dan bagian `gilang` di `tools/misi.cjs`.
+
+**Usulan untuk orkestrator.** Naskah menyebut Gilang "melambai" lewat ibunya saja. Kemiringan jet Gilang dan Roll balasan pemain belum ada di naskah.
+
 ### 2.1 (2026-12-23)
 **Yang dibuat.** Folder `m21/`, tema warna `petang`, `src/ring.ts`, dan tab fase di papan misi. Radio 2.1-06 sampai 2.1-20 muncul sesuai pemicu naskah. Angka lengkap di `../GAMEPLAY.md`.
 

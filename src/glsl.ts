@@ -104,5 +104,7 @@ vec3 canopy(float sp, float t){
 }
 `
 export let FRAG = frag()
+/** warna damar menurut terang 0..3 */
+export const HOT_AMBER = `vec3 amber(float t){ return ramp(${hot('#7a3a12')}, ${hot('#c06a1c')}, ${hot('#f0a02c')}, ${hot('#ffd77a')}, t); }\n`
 /** ganti tema warna; berlaku untuk shader yang dirakit sesudahnya, jadi panggil sebelum membuat dunia */
 export function setTheme(t: Theme) { night = t === 'malam'; storm = t === 'badai'; evening = t === 'petang'; COMMON = common(); FRAG = frag() }

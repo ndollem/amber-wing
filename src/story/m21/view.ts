@@ -1,23 +1,28 @@
 // Benda khas 2.1: kota, jalan raya, damar yang naik, kapal raksasa, titik cahaya, kapal pengejar, dan cangkang amber.
 import * as THREE from 'three'
-import { COMMON, FRAG, c, hot, type Uniforms } from '../../glsl'
+import { COMMON, FRAG, HOT_AMBER, c, hot, type Uniforms } from '../../glsl'
 import { HAZE, rng } from '../../world'
-import { BALCONY, BLUE, CENTER, COAST, LAND, RADIUS, SLABS, at, damarAt, towers, type Slab } from './capital'
-import type { Escape, Mote } from './escape'
+import { BALCONY, BLUE, CENTER, COAST, LAND, RADIUS, SLABS, VINE, VINES, at, damarAt, towers, uses, type Slab } from './capital'
+import { CAUGHT, type Escape, type Mote } from './escape'
+import { balloon, balcony, chopper, holder, mother as figure, poster, swellMesh, vineMesh } from './things'
 
 const QUAD = [-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]
 const F = (n: number) => n.toFixed(2)
 /** jarak ke jalur U dan s di titik itu, sama dengan locate() di capital.ts; lalu tinggi damar di sana */
 const ROAD = /* glsl */ `
-uniform float uFront; // s terjauh yang sudah dicapai damar, dihitung dari pemain
+uniform float uFront; // tinggi damar di sekitar pemain
+uniform vec4 uLocal; // damar yang naik lebih tinggi di gedung biru: x, z, jari-jari, tinggi
 vec2 road(vec2 p){ vec2 d = p - vec2(${F(CENTER.x)}, ${F(CENTER.z)}); if (d.y > 0.0) return d.x < 0.0 ? vec2(${F(11400)} - p.y, d.x + ${F(RADIUS)}) : vec2(${F(11400 - CENTER.z + Math.PI * RADIUS)} + d.y, ${F(RADIUS)} - d.x); return vec2(${F(11400 - CENTER.z)} + atan(-d.y, -d.x) * ${F(RADIUS)}, ${F(RADIUS)} - length(d)); }
-float amberTop(vec2 p){ return uFront + (textureLod(uBrush, p / 310.0, 0.0).g - 0.5) * 46.0 * min(1.0, uFront / 18.0) + (textureLod(uBrush, p / 60.0, 0.0).b - 0.5) * 16.0 * min(1.0, uFront / 18.0); }
-vec3 amber(float t){ return ramp(${hot('#7a3a12')}, ${hot('#c06a1c')}, ${hot('#f0a02c')}, ${hot('#ffd77a')}, t); }
+float amberTop(vec2 p){ return uFront + uLocal.w * smoothstep(uLocal.z, uLocal.z * 0.45, length(p - uLocal.xy)) + (textureLod(uBrush, p / 310.0, 0.0).g - 0.5) * 46.0 * min(1.0, uFront / 18.0) + (textureLod(uBrush, p / 60.0, 0.0).b - 0.5) * 16.0 * min(1.0, uFront / 18.0); }
+${HOT_AMBER}
 `
 
+/** tanpa warna, untuk vertex shader */
+const ROAD_V = ROAD.slice(0, ROAD.indexOf('vec3 amber('))
+type Amber = { uFront: { value: number }; uLocal: { value: THREE.Vector4 } }
 interface Block { x: number; y: number; z: number; w: number; h: number; d: number; yaw?: number; seed: number; blue?: boolean }
 /** balok gedung dengan jendela, kaca yang memantulkan matahari, dan damar yang memanjat sampai uFront */
-function blocks(scene: THREE.Scene, u: Uniforms & { uFront: { value: number } }, list: Block[]) {
+function blocks(scene: THREE.Scene, u: Uniforms & Amber, list: Block[]) {
   const pos: number[] = [], nrm: number[] = [], uv: number[] = [], info: number[] = []
   for (const b of list) {
     const co = Math.cos(b.yaw ?? 0), si = Math.sin(b.yaw ?? 0), put = (x: number, y: number, z: number, nx: number, nz: number, ny: number, a: number) => { pos.push(b.x + x * co + z * si, b.y + y, b.z - x * si + z * co); nrm.push(nx * co + nz * si, ny, -nx * si + nz * co); uv.push(a, y); info.push(b.seed, b.blue ? 1 : 0, b.h) }
@@ -45,7 +50,7 @@ function blocks(scene: THREE.Scene, u: Uniforms & { uFront: { value: number } },
         if (glass && bayer() < near * smoothstep(0.03, 0.2, abs(dot(n, normalize(wp - uCam))))) wall = pane; else if (f.y < 0.2 && near < 0.5 && d < 2200.0) wall *= 0.86;
       } else if (n.y > 0.5 && (abs(w.x) > 1e3 || b > 0.2)) wall *= 0.85;
       // damar memanjat dinding: menyala di garis depannya, dan berjurai ke atas
-      float top = amberTop(vec2(w.x + k.x * 700.0, wp.x + wp.z)) + 14.0 * step(3.0, uFront), over = top - up;
+      float top = amberTop(wp.xz) + (textureLod(uBrush, vec2(w.x + k.x * 700.0, wp.x + wp.z) / 60.0, 0.0).b - 0.5) * 22.0 * min(1.0, uFront / 18.0) + 14.0 * step(3.0, uFront), over = top - up;
       if (over > 0.0) { float a = 0.9 + b * 1.6 + lit * 1.1 + 0.5 * n.y; wall = over < 3.5 ? ${hot('#ffe9a8')} : amber(a + smoothstep(26.0, 0.0, over) * 1.3); }
       o = vec4(haze(wall, wp, ${HAZE}.0), 1.0);
     }`,
@@ -54,7 +59,7 @@ function blocks(scene: THREE.Scene, u: Uniforms & { uFront: { value: number } },
 }
 
 /** permukaan jalan: blok kota, jalan raya di jalur U, dan mobil yang bergerak keluar kota sampai damar datang */
-function street(scene: THREE.Scene, u: Uniforms & { uFront: { value: number } }) {
+function street(scene: THREE.Scene, u: Uniforms & Amber) {
   const g = new THREE.PlaneGeometry(4760, 6380).rotateX(-Math.PI / 2).translate(7550, LAND + 1, 6700)
   const m = new THREE.Mesh(g, new THREE.ShaderMaterial({
     glslVersion: THREE.GLSL3, uniforms: u, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8,
@@ -82,11 +87,11 @@ function street(scene: THREE.Scene, u: Uniforms & { uFront: { value: number } })
 }
 
 /** permukaan damar: gumpalan emas yang makin tinggi, tepinya merambat keluar kota */
-function amberSea(scene: THREE.Scene, u: Uniforms & { uFront: { value: number } }) {
+function amberSea(scene: THREE.Scene, u: Uniforms & Amber) {
   const g = new THREE.PlaneGeometry(4700, 6330, 118, 158).rotateX(-Math.PI / 2).translate(7550, LAND, 6700)
   const m = new THREE.Mesh(g, new THREE.ShaderMaterial({
     glslVersion: THREE.GLSL3, uniforms: u, side: THREE.DoubleSide,
-    vertexShader: COMMON + ROAD.slice(0, ROAD.indexOf('vec3 amber(')) + /* glsl */ `out vec3 wp; void main(){ wp = position; wp.y += amberTop(wp.xz) - 5.0 + 1.6 * sin(uTime * 0.5 + wp.x * 0.02 + wp.z * 0.013); gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0); }`,
+    vertexShader: COMMON + ROAD_V + /* glsl */ `out vec3 wp; void main(){ wp = position; wp.y += amberTop(wp.xz) - 5.0 + 1.6 * sin(uTime * 0.5 + wp.x * 0.02 + wp.z * 0.013); gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0); }`,
     fragmentShader: COMMON + FRAG + ROAD + /* glsl */ `in vec3 wp; out vec4 o;
     void main(){
       vec4 b = texture(uBrush, wp.xz / 170.0), e = texture(uBrush, wp.zx / 520.0); if (wp.z > ${F(COAST - 40)} + (e.g - 0.5) * 60.0 || b.g + (b.b - 0.5) * 0.4 > 0.18 + uFront / 15.0) discard;
@@ -148,9 +153,9 @@ function snow(scene: THREE.Scene, uniforms: Uniforms, max: number, falling: bool
 }
 
 export function makeCapital(scene: THREE.Scene, uniforms: Uniforms) {
-  const u = { ...uniforms, uFront: { value: 0 } }, r = rng(8), list: Block[] = []
+  const u = { ...uniforms, uFront: { value: 0 }, uLocal: { value: new THREE.Vector4() } }, r = rng(8), list: Block[] = []
   for (const b of [...towers, BLUE]) if (b) {
-    const base = { x: b.x, y: LAND - 6, z: b.z, w: b.w, d: b.d, seed: b.tone, blue: b.blue }
+    const base = { x: b.x, y: LAND - 6, z: b.z, w: b.w, d: b.d, seed: b.tone, blue: b.blue, yaw: b.blue ? at(8900).yaw : 0 }
     if (b.step < b.h) list.push({ ...base, h: b.step + 6 }, { ...base, y: b.step + LAND - 6, w: b.w * 0.68, d: b.d * 0.68, h: b.h - b.step }); else list.push({ ...base, h: b.h + 6 })
     if (b.h > 150 && r() < 0.5) list.push({ ...base, y: b.h - 1, w: 5, d: 5, h: 24 + r() * 26 })
   }
@@ -160,16 +165,17 @@ export function makeCapital(scene: THREE.Scene, uniforms: Uniforms) {
     if (c.kind === 'layang') { for (let q = c.a; q < c.b; q += 40) { const p = at(c.s, q + 20); out.push({ x: p.x, y: c.y0, z: p.z, w: 41, h: c.y1 - c.y0, d: c.half * 2, yaw: p.yaw, seed: 0.2 }); if (Math.abs(q + 20) > 70 && Math.abs(q + 20) % 80 < 40) out.push({ x: p.x, y: LAND - 4, z: p.z, w: 9, h: c.y0 - LAND + 5, d: 14, yaw: p.yaw, seed: 0.2 }) } return out }
     const p = at(c.s, (c.a + c.b) / 2); return [{ x: p.x, y: c.y0 ? c.y0 : LAND - 4, z: p.z, w: c.b - c.a, h: c.y1 - c.y0, d: c.half * 2, yaw: p.yaw, seed: c.kind === 'titian' ? 0.5 : 0.8 }]
   }
-  // gedung tempat titian menempel
-  for (const c of SLABS) if (c.kind === 'titian') for (const q of [-112, 112]) { const p = at(c.s, q); list.push({ x: p.x, y: LAND - 4, z: p.z, w: 56, h: 230 + (c.s % 7) * 9, d: 60, yaw: p.yaw, seed: 0.3 }) }
-  list.push(...SLABS.flatMap(slab)); blocks(scene, u, list); street(scene, u); const sea = amberSea(scene, u)
-  // balkon dan perempuan kecil dengan handuk di bahunya
-  { list.length = 0; const f = at(8900, -109), box = (l: number, y: number, a: number, w: number, h: number, d: number, seed: number) => { const o = at(8900 + a, -109 + l); list.push({ x: o.x, y, z: o.z, w, h, d, yaw: f.yaw, seed }) }
-    box(3, BALCONY + 2, 0, 12, 2, 24, 0.1); box(8, BALCONY + 4, 0, 1, 5, 24, 0.1); box(4, BALCONY + 4, 0, 3, 8, 3, 0.9); box(4, BALCONY + 12, 0, 3, 3.4, 3, 0.1); blocks(scene, u, list) }
+  // menara tempat titian, sulur, papan reklame, dan untaian penahan helikopter menempel, supaya tidak ada yang menggantung tanpa sebab
+  const posts = new Set<number>([...SLABS.filter(c => ['titian', 'reklame', 'heli'].includes(c.kind)).map(c => c.s), ...VINES.map(g => g.s)])
+  for (const s of posts) for (const q of [-116, 116]) { const p = at(s, q); list.push({ x: p.x, y: LAND - 4, z: p.z, w: 56, h: 236 + (s % 7) * 9, d: 60, yaw: p.yaw, seed: 0.3 + (s % 3) * 0.2 }) }
+  list.push(...SLABS.filter(c => ['layang', 'titian', 'gedung'].includes(c.kind) && c.s !== 8900).flatMap(slab)); blocks(scene, u, list); street(scene, u); const sea = amberSea(scene, u)
+  const extra = SLABS.filter(c => ['reklame', 'heli', 'balon'].includes(c.kind)).map(c => { const m = c.kind === 'reklame' ? poster(scene, uniforms, c) : c.kind === 'heli' ? chopper(scene, uniforms, c) : balloon(scene, uniforms, c); return { m, c } })
+  const vines = Array.from({ length: 3 }, () => vineMesh(scene, uniforms, VINE)), waves = Array.from({ length: 2 }, () => swellMesh(scene, u, ROAD)), rise = swellMesh(scene, u, ROAD)
+  balcony(scene, uniforms); const mum = figure(scene, uniforms), hold = holder(scene, uniforms)
   // dinding celah: dua tiap celah, digeser tiap frame
   const doors = Array.from({ length: 10 }, (_, i) => blocks(scene, u, [{ x: 0, y: LAND - 4, z: 0, w: 130, h: 330, d: 52, seed: 0.35 + (i % 3) * 0.3 }])); doors.forEach(d => { d.visible = false })
 
-  const mother = new THREE.Mesh(new THREE.SphereGeometry(1, 72, 24, 0, Math.PI * 2, Math.PI * 0.42, Math.PI * 0.58), hullMat(uniforms, true)); mother.scale.set(3700, 330, 2500); mother.frustumCulled = false; mother.renderOrder = 0; scene.add(mother)
+  const hull = new THREE.Mesh(new THREE.SphereGeometry(1, 72, 24, 0, Math.PI * 2, Math.PI * 0.42, Math.PI * 0.58), hullMat(uniforms, true)); hull.scale.set(3700, 330, 2500); hull.frustumCulled = false; hull.renderOrder = 0; scene.add(hull)
   const ship = new THREE.Mesh(seed(), hullMat(uniforms, false)); ship.scale.setScalar(15); ship.renderOrder = 6; ship.rotation.order = 'YXZ'; ship.frustumCulled = false; scene.add(ship)
   const flakes = snow(scene, uniforms, 700, true); { const p = rng(15); for (let i = 0; i < 700; i++) flakes.A.setXYZW(i, 5500 + p() * 4100, 0, 3700 + p() * 6000, 2 + p() * 2.4) }
   const big = snow(scene, uniforms, 40, false)
@@ -179,6 +185,7 @@ export function makeCapital(scene: THREE.Scene, uniforms: Uniforms) {
     vertexShader: COMMON + /* glsl */ `out vec3 wp, n; void main(){ vec3 p = position * (0.86 + 0.3 * textureLod(uBrush, position.xy * 0.4 + position.z * 0.2, 0.0).g); n = normalize(mat3(modelMatrix) * normal); wp = (modelMatrix * vec4(p, 1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0); }`,
     fragmentShader: COMMON + FRAG + /* glsl */ `in vec3 wp, n; out vec4 o; void main(){ float rim = 1.0 - abs(dot(normalize(n), normalize(uCam - wp))); float beat = 0.5 + 0.5 * sin(uTime * 1.1); if (bayer() > 0.3 + rim * 0.9) discard; o = vec4(ramp(${hot('#a85a1c')}, ${hot('#eb9a32')}, ${hot('#ffc95e')}, ${hot('#fff0b8')}, 0.8 + rim * 1.8 + beat * 0.4), 1.0); }`,
   })); shell.renderOrder = 5; shell.visible = false; scene.add(shell)
+  const veil = new THREE.Mesh(shell.geometry, shell.material); veil.renderOrder = 5; veil.visible = false; scene.add(veil); { const p = at(8899, -103); veil.position.set(p.x, BALCONY + 5, p.z); veil.rotation.y = p.yaw }
 
   return {
     ship, sea, shell,
@@ -186,12 +193,22 @@ export function makeCapital(scene: THREE.Scene, uniforms: Uniforms) {
     step(e: Escape | null, dt: number, home: number) {
       const s = e?.s ?? 0, want = e ? Math.max(damarAt(s), 0) : 0; u.uFront.value += (want - u.uFront.value) * Math.min(1, dt * 1.6); if (!e) u.uFront.value = 0; sea.visible = u.uFront.value > 0.4
       // kapal raksasa datang dari timur dan berhenti di atas pusat kota
-      const k = Math.min(1, home); mother.position.set(CENTER.x + 5200 * (1 - k) ** 2, 655, CENTER.z - 300 + 500 * (1 - k) ** 2)
+      const k = Math.min(1, home); hull.position.set(CENTER.x + 5200 * (1 - k) ** 2, 655, CENTER.z - 300 + 500 * (1 - k) ** 2)
       flakes.u.uFall.value = e ? Math.min(1, Math.max(0, (s - 3300) / 1500)) : 0
       ship.visible = !!e?.hunter.on; if (e && ship.visible) { ship.position.copy(e.hunter.pos); ship.rotation.set(0, e.hunter.yaw, e.hunter.bank) }
       doors.forEach((d, i) => { const g = e?.slits[i >> 1]; d.visible = !!g && Math.abs(g.s - s) < 2600; if (!e || !g) return; const h = e.gap(g.s), p = at(g.s, i % 2 ? g.c + h + 65 : g.c - h - 65); d.position.set(p.x, 0, p.z); d.rotation.y = p.yaw })
+      for (const x of extra) x.m.visible = !!e && uses(e.level, x.c.from) && Math.abs(x.c.s - s) < 2600
+      const vs = e ? e.vines.filter(g => g.s > s - 160 && g.s < s + 1400) : [], ws = e ? e.surges.filter(g => g.s > s - 200 && g.s < s + 700) : []
+      vines.forEach((m, i) => { const g = vs[i]; m.visible = !!g; if (g) { const p = at(g.s); m.position.set(p.x, g.y, p.z); m.rotation.y = p.yaw } })
+      waves.forEach((m, i) => { const g = ws[i]; m.set(!!g && (g.k > 0 || g.boil), g?.s ?? 0, g?.a ?? 0, g?.b ?? 0, g?.h ?? 0, g?.k ?? 0, g?.boil ? 1 : 0, u.uFront.value) })
       let n = 0; if (e) for (const m of e.motes as Mote[]) if (!m.gone && Math.abs(m.s - s) < 900 && n < 40) big.A.setXYZW(n++, m.pos.x, m.pos.y, m.pos.z, m.r)
       big.g.instanceCount = n; big.A.needsUpdate = true
+    },
+    /** Gilang dan ibunya: damar naik, menutup keduanya bersamaan, dan menahan jetnya. Sesudah adegan tetap begitu */
+    home(e: Escape, dt: number) {
+      const near = Math.abs(e.s - 8900) < 2600, t = e.phase === 'adegan' ? e.film : e.gone ? 99 : -9, up = Math.min(1, Math.max(0, (t - CAUGHT + 3.4) / 3.6)), k = up * up * (3 - 2 * up), shut = Math.min(1, Math.max(0, (t - CAUGHT) / 1.8))
+      const p = at(8888, -96); u.uLocal.value.set(p.x, p.z, 66, 20 * k); rise.set(near && k > 0.01, 8884, -112, -66, 5, k, 0, u.uFront.value); mum.set(near, t, shut, dt); hold(near && t > CAUGHT - 0.6, Math.min(1, Math.max(0, (t - CAUGHT + 0.6) / 2)))
+      const g = e.mates[2]; shell.visible = veil.visible = near && shut > 0; shell.position.copy(g.pos); shell.rotation.set(0, g.yaw, 0); shell.scale.set(18, 8, 21).multiplyScalar(0.35 + 0.65 * shut); veil.scale.set(8, 7.5, 9).multiplyScalar(0.3 + 0.7 * shut)
     },
     /** damar langsung setinggi titik ulang, tanpa merambat dari nol */
     settle(s: number) { u.uFront.value = damarAt(s) },

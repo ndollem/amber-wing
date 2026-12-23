@@ -207,32 +207,50 @@ Raka menempuh jejak pemain persis, jadi jalan yang aman bagi pemain aman juga ba
 Alamat uji: `?misi=1.5&babak=cari&sim=6` membekukan gambar 6 detik setelah babak itu dimulai (ujian, pilih, cari, tuntun, atas, landas, mendarat). `&dari=2` mulai dari menuntun.
 
 ### 2.1 Upacara
-Sekitar 2 menit 20 detik terbang. Letak di `src/story/m21/capital.ts`, aturan di `m21/escape.ts`, bagian per tingkat di kolom `city` `src/difficulty.ts`. Jalurnya berbentuk U sepanjang 14,9 km: jalan raya masuk, setengah lingkaran di pusat kota, lalu jalan raya keluar ke laut.
+Sekitar 2 menit terbang, ditambah adegan Gilang 27 detik. Letak di `src/story/m21/capital.ts`, aturan di `m21/escape.ts`, kamera adegan di `m21/film.ts`, bagian per tingkat di kolom `city` `src/difficulty.ts`. Jalurnya berbentuk U sepanjang 14,9 km. Alap melaju 124 m/detik, burner 158.
 
 | Babak | Isi | Titik ulang |
 |---|---|---|
-| A. Kota senja | Laut, jalan raya, dua jembatan layang (dasarnya 74 dan 70 m). Kapal raksasa datang dan berhenti di atas pusat kota | awal |
-| B. Kota diam | Damar naik sampai 92 m. Titian antargedung, gedung yang menjorok, dan titik cahaya yang turun. Gilang terbungkus di 8.650 m | 4.040 m |
-| C. Cincin | Kapal kecil membuntuti. Cincin pertama di 10,0 km, saat jalannya sudah lurus. Celah antargedung yang menutup, damar naik sampai 136 m | cincin pertama, sesudahnya, dan 12.200 m |
+| A. Kota senja | Laut, dua jembatan layang (dasarnya 74 dan 70 m), papan reklame. Kapal raksasa berhenti di atas pusat kota | awal |
+| B. Kota diam | Damar naik sampai 92 m, dengan semua rintangan di bawah. Gilang keluar dari barisan dan selalu tetap di depan | 4.040 m |
+| Adegan Gilang | Mulai di 8.050 m, kendali kembali di 9.020 m | 9.020 m |
+| C. Cincin | Cincin pertama di 10,0 km, di jalan lurus. Celah antargedung yang menutup, damar naik sampai 142 m | cincin pertama, sesudahnya, dan 12.560 m |
+
+| Rintangan | Tanda | Akibat |
+|---|---|---|
+| Semburan setengah jalan | Mendidih dan bayangan bentuknya menyala 385-490 m di depan | Tersentuh = terbungkus tiga kali lebih cepat |
+| Semburan selebar jalan | sama, harus dilewati dari atas | sama |
+| Sulur naik turun | Terlihat dari jauh; lewat atas atau bawah | Menambah bagian yang terbungkus |
+| Titik cahaya | Terlihat dari jauh | sama |
+| Gedung, titian, papan reklame, helikopter, balon iklan | Terlihat dari jauh | Kondisi jet berkurang satu |
 
 | | Kadet | Pilot | Ace |
 |---|---|---|---|
-| Kondisi jet (kali menabrak) | 5 | 4 | 3 |
-| Detik tersentuh damar sampai terbungkus | 2,2 | 1,5 | 1 |
-| Bagian yang terbungkus tiap kena titik cahaya | 0,3 | 0,4 | 0,5 |
-| Jarak antar titik cahaya (m) | 115 | 82 | 60 |
-| Jumlah celah, setengah lebar akhirnya (m) | 3, 34 | 4, 27 | 5, 21 |
+| Kondisi jet (kali menabrak) | 4 | 3 | 3 |
+| Detik tersentuh damar sampai terbungkus | 2,2 | 1,3 | 1 |
+| Bagian yang terbungkus: titik cahaya, sulur | 0,3, 0,4 | 0,4, 0,55 | 0,4, 0,7 |
+| Jarak antar titik cahaya (m) | 84 | 56 | 48 |
+| Jumlah semburan, sulur | 6, 5 | 8, 8 | 9, 9 |
+| Sulur sekali naik turun (detik) | 7 | 5,6 | 4,6 |
+| Jumlah celah, setengah lebar akhirnya (m) | 3, 31 | 4, 24 | 5, 19 |
 | Jendela roll, sisa waktu (detik) | 0,12-1 | 0,18-0,85 | 0,2-0,7 |
 | Lama misil sampai (detik) | 3,1 | 2,6 | 2,2 |
-| Jeda setelah dijawab (detik) | 6,5 | 6 | 4,6 |
+| Jeda setelah dijawab (detik) | 5,6 | 3,4 | 3,4 |
 
-- **Cincin pertama**: waktu berjalan 0,45 kali, jadi jendelanya sekitar 2,2 kali lebih panjang. Musik diredam dan mesin mati suara. Tidak ada nada, tulisan, atau tombol menyala pada percobaan pertama.
-- **Cincin tidak dijawab** = terbungkus, langsung mengulang. Tidak ada ledakan.
-- **Damar** hanya bergantung pada letak pemain, jadi titik ulang mana pun sama adilnya.
-- Batas atas terbang 222 m, supaya kota tidak bisa dilewati dari atas gedungnya.
-- Pilot uji: rapi, biasa, dan ngebut lolos di semua tingkat. Yang lurus saja, terbang rendah, atau tidak pernah roll tidak lolos (kecuali yang lurus di Kadet, dengan satu kali gagal).
+- **Adegan Gilang** (`SCENE`): mengikuti Gilang, dari belakang bahu ibunya, lewat di depan balkon, damar menutup keduanya, lalu sunyi. Potongan pertama menunggu kalimat terakhirnya selesai. Tombol Roll menyala selama pemain bisa membalas; kalau tidak dibalas, adegan tetap berjalan.
+- Gilang **tidak** menggoyangkan sayap tiga kali. Itu salam milik Raka yang baru diajarkan di 2.3. Ia memiringkan jetnya sekali ke arah jendela.
+- **Cincin pertama**: waktu berjalan 0,45 kali, tanpa nada, tulisan, atau tombol menyala. Mulai celah kedua, cincin datang tepat saat pemain masuk celah.
+- **Cincin tidak dijawab** = terbungkus, langsung mengulang.
+- Tinggi damar hanya bergantung pada letak pemain, jadi titik ulang mana pun sama adilnya. Batas atas terbang 222 m.
 
-Alamat uji: `?mode=cerita&misi=2.1`. `&sim=0.1&di=6000` membekukan gambar di titik 6.000 m, `&cincin=1` saat cincin muncul, `&bungkus=1` saat terbungkus, `&dari=2` mulai dari cincin pertama, `&mundur=1` melihat ke belakang.
+| Pilot uji (keluar, rata-rata gagal, rata-rata menabrak) | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Biasa | 10/10, 0, 0 | 10/10, 0, 0,2 | 10/10, 1,4, 0,8 |
+| Telat, melihat separuh jarak | 10/10, 0, 0,7 | 10/10, 0,1, 1,2 | 9/10, 3,1, 4,7 |
+| Lambat, melihat sepertiga jarak | 10/10, 0, 2,3 | 10/10, 1,4, 3,7 | 7/10, 5,4, 7,3 |
+| Lurus, rendah, atau tanpa roll | tidak lolos | tidak lolos | tidak lolos |
+
+Alamat uji: `?mode=cerita&misi=2.1`. `&sim=0.1&di=6000` membekukan gambar di titik 6.000 m, `&dari=1&adegan=12` detik ke-12 adegan Gilang, `&dari=3&cincin=1` saat cincin muncul, `&bungkus=1` saat terbungkus, `&mundur=1` melihat ke belakang.
 
 ## Mode ngarai
 

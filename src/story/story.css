@@ -165,3 +165,12 @@
 .ms-amber { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse, transparent var(--in, 74%), #f0a02cd0 calc(var(--in, 74%) + 14%), #a85a1c 130%) }
 #ms-screen.board .ms-acts button[aria-pressed=true] { background: #ffd766; color: #1c1e39; border-color: #ffd766; font-weight: 700 }
 @media (max-height: 420px) { #ms-screen.board .ms-head { box-sizing: border-box; padding-right: 78px } #ms-screen.board h2 { font-size: 22px } }
+
+/* 2.1: adegan Gilang. Pita hitam, HUD disembunyikan; tombol Roll tetap ada untuk membalas */
+.mode-cerita.ms-film.ms-fly :is(#hp, #rear, #sound, #msg) { display: none }
+.mode-cerita.ms-film #ms-world::before, .mode-cerita.ms-film #ms-world::after { content: ''; position: absolute; left: 0; right: 0; height: 8vh; background: #0d0c18; z-index: -1; animation: ms-bar .6s }
+.mode-cerita.ms-film #ms-world::before { top: 0 } .mode-cerita.ms-film #ms-world::after { bottom: 0 }
+.mode-cerita.ms-film.ms-fly #ms-hud.on ~ #ms-pause { right: 14px }
+@keyframes ms-bar { from { height: 0 } }
+.ms-skip { right: 90px; top: 10px; height: 44px; padding: 0 14px; pointer-events: auto; background: #1c1e39e0 }
+.ms-skip[hidden] { display: none }
