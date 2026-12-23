@@ -511,7 +511,7 @@ Mereka mendengarnya. Mereka ingat namanya.
 
 Aurora hijau, merah muda, dan emas menutupi seluruh langit, terang sampai bisa membaca buku. Cincin matahari tidak kelihatan, tetapi Bayu terus menoleh ke arah cakrawala tempat ia akan terbit. Sekar menggambar di salju: bumi, dan tiga benang emas yang belum bertemu.
 
-**SEKAR** `6.4-01b` *(menatap es di bawah sepatunya, sebelum menunjuk gambarnya)*
+**SEKAR** `6.4-01b` *(menatap es di bawah sepatunya, teringat Antartika)*
 > Hutan di bawah es itu juga mereka yang simpan. Jutaan tahun lalu. // Jadi ini bukan pertama kalinya mereka memayungi bumi.
 >
 > *That forest under the ice, they kept that safe, too. Millions of years ago. // So this isn't the first time they've held an umbrella over us.*
