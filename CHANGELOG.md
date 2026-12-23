@@ -18,6 +18,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Lima lembar manga misi 1.1 lengkap. Tas Bayu yang tergambar dua kali di lembar 3 dibersihkan tanpa membuat ulang gambarnya.
 - Sarung tangan, pita lengan, dan sepatu Bayu di 1.1 diseragamkan. Empat panel tangan yang salah gambar menunggu satu gambar tambalan (`manga/fase-1/1.1/tambalan-prompt.txt`).
 - Waktu ganti panel Prolog dibaca dari suara narator yang sudah disetujui.
+- Suara narator seluruh Fase 1 masuk ke daftar cutscene. Halaman tinjauan panel dibuat dengan `tools/tinjauan.py`, supaya pemilik game bisa menilai tiap panel sendiri.
 
 ### Tokoh
 - Bentuk Raka dan Bayu yang pertama ditolak karena kaku dan kotak. Desain ulangnya dimulai dari gambar konsep 2D (`docs/gambar/konsep/`), modelnya belum diganti.

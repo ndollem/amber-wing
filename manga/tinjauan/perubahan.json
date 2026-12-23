@@ -1,0 +1,84 @@
+{
+  "asal": {
+    "1.1/lembar-3": "35b641b",
+    "1.1/lembar-4": "b443b7c",
+    "1.1/lembar-5": "e18f283"
+  },
+  "diubah": {
+    "1.1/L3P5": "Tas Bayu tergambar dua kali. Tas kedua, di dekat kakinya, dihapus.",
+    "1.1/L3P8": "Tas kedua dari panel di atasnya menutupi langit panel ini. Langitnya diisi kembali.",
+    "1.1/L3P9": "Pita kuning di lengan kiri Bayu hilang, lalu ditambahkan. Bentuk tasnya juga beda dari panel lain, dan itu belum diubah.",
+    "1.1/L4P2": "Pita kuning ada di lengan kanan, padahal seharusnya di kiri. Pitanya dihapus.",
+    "1.1/L4P4": "Satu tangan Bayu bersarung, satunya kosong. Tangan yang kosong diberi warna sarung tangan yang sama.",
+    "1.1/L4P8": "Tangan Bayu kosong, sepatunya sepatu kain, dan ada pita di kedua lengan. Sekarang bersarung tangan, bersepatu bot, dan pitanya hanya di kiri.",
+    "1.1/L5P4": "Pita kuning ada di kedua lengan. Yang di lengan kanan dihapus."
+  },
+  "menunggu": {
+    "1.1/L1P1": "Sarung tangannya cokelat, sedangkan di panel lain tangan Bayu kosong atau bersarung abu-abu.",
+    "1.1/L5P5": "Tangan kanan Sekar tergambar seperti tangan kiri, jadi uluran tangannya terlihat aneh.",
+    "1.1/L5P6": "Tangan Sekar salah sisi, sama seperti panel sebelumnya.",
+    "1.1/L5P7": "Sarung tangan Bayu punya lima jari ditambah jempol."
+  },
+  "keluar_garis": {
+    "1.1/L1P3": [
+      0,
+      0,
+      0,
+      396
+    ],
+    "1.1/L1P6": [
+      0,
+      628,
+      614,
+      0
+    ],
+    "1.1/L2P1": [
+      0,
+      4,
+      0,
+      1022
+    ],
+    "1.1/L2P3": [
+      0,
+      0,
+      1020,
+      0
+    ],
+    "1.1/L3P2": [
+      0,
+      0,
+      1026,
+      0
+    ],
+    "1.1/L3P5": [
+      0,
+      0,
+      0,
+      724
+    ],
+    "1.1/L4P4": [
+      0,
+      0,
+      500,
+      696
+    ],
+    "1.1/L4P8": [
+      0,
+      0,
+      560,
+      0
+    ],
+    "1.1/L5P3": [
+      0,
+      0,
+      0,
+      470
+    ],
+    "1.1/L5P5": [
+      0,
+      0,
+      1036,
+      726
+    ]
+  }
+}

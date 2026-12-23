@@ -99,6 +99,11 @@ Tidak perlu lembar: Dokter (wajahnya selalu terpotong), jet Alap (sudah ada gamb
 
 Fase 1 sudah pasti, sisanya perkiraan. Kalau uji 9 panel gagal, pilihan mundurnya 6 panel per gambar, sekitar 200 gambar.
 
+## Halaman tinjauan untuk pemilik game
+https://claude.ai/artifact/E5tCsvYL1mGfN6vUcWHs3t (privat). Semua panel satu per satu, sebelum dan sesudah perbaikan, narasi, dan pilihan Sesuai atau Perlu diperbaiki. **Yang menyatakan panel sudah benar adalah pemilik game, bukan sesi ini.**
+
+Setiap ada gambar baru atau perbaikan: catat di `manga/tinjauan/perubahan.json`, jalankan `python3 tools/daftar.py`, lalu `python3 tools/tinjauan.py <folder>`, periksa halamannya, dan terbitkan ke tautan yang sama.
+
 ## Aturan narator
 1. **Dialog naskah tidak diubah.** Narator hanya menambah kalimat penghubung. Alat akan menolak kalau ada kalimat yang hilang atau berubah.
 2. **Tidak menerangkan yang sudah terlihat**, dan tidak menyebut perasaan yang bisa dibaca dari gambar.
