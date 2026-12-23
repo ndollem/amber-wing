@@ -1,0 +1,35 @@
+{
+ "prolog-p01_L1P1-L1P4": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "Enzo",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Malam itu laut sedang mengamuk. <short pause> Air merayap naik ke geladak, dan membawa pergi sepatu seorang anak. Cuma sebelah. <short pause> Yang aneh, radio tua di dinding masih saja menyala. Lagunya tenang sekali, seolah di luar tidak ada badai. <short pause> \"Laut menyimpan nama, angin membawanya...\"",
+  "token_masuk": 80,
+  "token_audio": 644,
+  "usd": 0.003904,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003904
+ },
+ "prolog-p02_L1P5-L1P8": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "Enzo",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Di sudut geladak, seorang ibu mengikat anaknya ke tubuhnya sendiri, dengan selendang. Dua lilitan, lalu disimpul. <short pause> \"Sini, pegang Ibu yang kuat. Jangan lepas, ya, apa pun yang terjadi.\" <short pause> Lalu kapal itu miring... ...dan laut berdiri tegak di depan mereka, seperti dinding.",
+  "token_masuk": 78,
+  "token_audio": 577,
+  "usd": 0.003501,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003501
+ },
+ "prolog-p03_L1P9-L2P1": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "Enzo",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "<breath> Mereka terapung. Sebelah tangan ibu mendekap anaknya, sebelah lagi menggenggam sebilah papan. <short pause> Tiap kali kepala anak itu tenggelam, badainya hilang. Senyap.",
+  "token_masuk": 48,
+  "token_audio": 377,
+  "usd": 0.002286,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002286
+ }
+}
