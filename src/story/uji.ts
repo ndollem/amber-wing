@@ -5,7 +5,8 @@ import type { Enemies } from '../enemies'
 import type { Fx } from '../fx'
 import { makeMissiles } from '../missiles'
 import { heightAt, buildWorld } from '../world'
-import { academy, makeLine } from './m11/course'
+import { Flight, PIPIT, clamp } from '../flight'
+import { GATE, STRAIT, academy, makeLine, wrap } from './m11/course'
 import { HABITS, makePilot } from './m11/pilot'
 import { Race } from './m11/race'
 import { HABITS as H12, makePilot as pilot12 } from './m12/pilot'
@@ -29,7 +30,22 @@ for (const level of LEVELS) for (const [name, habit] of Object.entries(HABITS)) 
   console.log(pad(level, 7), pad(name, 8), 'finis', c(r => r.ok), ' waktu', n(r => r.time), ' urutan', n(r => r.rank), ' kalahkan Gilang', c(r => r.beat), ' jarak Gilang', n(r => r.gap), ' selat', c(r => r.strait), ' terlewat', n(r => r.missed), ' senggol', n(r => r.scrapes), ' batuk', n(r => r.cough), ' ulang', n(r => r.retries), ' sisa waktu tertipis', n(r => r.thin), ' terendah', n(r => r.low))
 }
 
+// Stick turun penuh harus benar-benar menurunkan jet: tiap gerbang bisa dicapai sampai dekat tepi bawahnya, dan selat bisa dimasuki dari ketinggian mana pun
+const dive = (r: Race, tx: number, tz: number) => r.step(1 / 60, { x: clamp(-wrap(Math.atan2(-(tx - r.f.pos.x), -(tz - r.f.pos.z)) - r.f.yaw) * 2.4, -1, 1), y: 1, ax: 0, ay: 0, burner: false, top: false, cockpit: false })
+const place = (r: Race, n: number, x: number, y: number, z: number, yaw: number) => { r.phase = 'terbang'; r.next = n; r.left = 99; r.f.pos.set(x, y, z); r.f.yaw = yaw; r.s = n ? line.gates[n - 1].s : 0 }
+const lows = line.gates.map((g, n) => { const r = new Race(line, 'kadet'), i = Math.max(0, Math.round(g.s / 10) - 90); let low = 1e9; place(r, n, line.x[i], 200, line.z[i], line.yaw[i]); r.on.gate = r.on.miss = () => { low = r.f.pos.y }
+  for (let k = 0; k < 900 && r.next === n; k++) { const j = Math.min(line.n - 1, Math.round(r.s / 10) + 22); dive(r, line.x[j], line.z[j]) } return low })
+console.log(`${lows.every((y, n) => y < line.gates[n].y - GATE.high + 15) ? 'OK   ' : 'GAGAL'} gerbang rendah tercapai (terendah / tepi bawah): ${lows.map((y, n) => `${y.toFixed(0)}/${(line.gates[n].y - GATE.high).toFixed(0)}`).join(' ')}`)
+const into = LEVELS.flatMap(l => [115, 230, 330].flatMap(y => [-30, 0, 30].flatMap(dx => [2800, 4150].map(z => { const r = new Race(line, l); let max = 0, deep = 1e9; place(r, 5, z < 3000 ? 8330 : STRAIT.x + dx, z < 3000 ? y : Math.max(y, 230), z, z < 3000 ? line.gates[4].yaw : Math.PI)
+  for (let k = 0; k < 2400 && r.next === 5; k++) { const p = r.f.pos; dive(r, p.z < 4900 ? STRAIT.x + dx * (p.z < 3900 ? 4 : 0) : line.gates[5].x, p.z < 3750 ? 3760 : p.z < 4900 ? p.z + 260 : line.gates[5].z); max = Math.max(max, p.y); deep = Math.min(deep, p.y - Math.max(0, heightAt(p.x, p.z))) }
+  return { l, y, dx, z, s: r.strait, m: r.missed, ok: r.strait && r.missed === 0, up: max - Math.max(y, z < 3000 ? 0 : 230), deep, sc: r.scrapes } }))))
+console.log(`${into.every(r => r.ok && r.up < 8 && r.deep > 0) ? 'OK   ' : 'GAGAL'} selat dari ketinggian 115-330 m: masuk ${into.filter(r => r.ok).length}/${into.length}, terangkat paling banyak ${Math.max(...into.map(r => r.up)).toFixed(0)} m, senggolan ${into.reduce((s, r) => s + r.sc, 0)}, jarak batu ${Math.min(...into.map(r => r.deep)).toFixed(0)} m`)
+
 buildWorld(coast)
+{ // 1.2 tidak punya gerbang; cukup pastikan jet bisa turun di atas pantai dari kamera belakang
+  const f = new Flight({ ...PIPIT }); f.pos.set(8300, 118, 7120); f.yaw = -Math.PI / 2; let low = 1e9; for (let k = 0; k < 900; k++) { f.step(1 / 60, { x: 0, y: 1, ax: 0, ay: 0, burner: false, top: false, cockpit: false }); low = Math.min(low, f.pos.y) }
+  console.log(`${low < 60 ? 'OK   ' : 'GAGAL'} 1.2 terbang rendah di atas pantai: ${low.toFixed(0)} m`)
+}
 console.log('1.2: 5 sasaran, 4 misil')
 const nothing = () => {}, fx = { trail: nothing, land: nothing, water: nothing, air: nothing } as unknown as Fx
 for (const level of LEVELS) for (const [name, habit] of Object.entries(H12)) {

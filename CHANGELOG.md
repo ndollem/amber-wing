@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Mode cerita: misi 1.2
+- Perbaikan 1.1 dari masukan pemilik game: pesawat sulit turun ke gerbang rendah di sekitar jalan pintas. Pengaman ketinggian mengangkat Pipit karena tebing di kejauhan, walaupun pemain menekan turun. Sekarang tekanan turun didahulukan.
 - Misi 1.2 Nilai Amber: lima sasaran di pantai, kamera atas, dan misil yang diam-diam kurang dua. Gudang tua di tengah merobohkan dua sasaran sekaligus.
 - Setelah misi selesai, "Lanjut" langsung membuka misi berikutnya. Dunia misi lama dilepas dulu supaya memori HP tidak dobel.
 - Bagian yang dipakai semua misi (kamera, HUD, mesin Pipit) dipisah dari 1.1. Kendali Pipit tidak berubah, sesuai penilaian pemilik game.

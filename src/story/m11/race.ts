@@ -96,7 +96,7 @@ export class Race {
     // selat: tebing di depan tidak mengangkat jet, dan jet dibantu tetap di tengah
     const dx = f.pos.x - STRAIT.x, dz = f.pos.z, err = wrap(Math.PI - f.yaw - clamp(dx / 230, -0.45, 0.45))
     const near = dz > STRAIT.from - 620 && dz < STRAIT.to + 60 && Math.abs(dx) < (dz < STRAIT.from - 40 ? 60 + (STRAIT.from - dz) * 0.55 : 90)
-    f.slot = near && Math.abs(wrap(Math.PI - f.yaw)) < 0.9 && f.pos.y < STRAIT.rim - 20
+    f.slot = near && Math.abs(wrap(Math.PI - f.yaw)) < 0.9 && (f.pos.y < STRAIT.rim - 20 || (inp.y > 0.15 && Math.abs(dx) < 45 && f.pos.y < 430)) // dari atas pun boleh menukik masuk
     if (f.slot) {
       const deep = dz > STRAIT.from - 160
       f.yaw += clamp(err * 2.2, -0.75, 0.75) * T.strait * dt

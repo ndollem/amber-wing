@@ -31,7 +31,7 @@ setCutscenePlayer(({ id, root, signal }) => {
 ## Hasil
 
 ### 1.2 (2026-12-23)
-**Penilaian pemilik game untuk 1.1:** "Kendali pipit sudah pas". Angka kendali Pipit dikunci. Selat dan fps belum dijawab.
+**Penilaian pemilik game untuk 1.1:** "Kendali pipit sudah pas". Angka kendali Pipit dikunci. Selat cukup terlihat, tetapi pesawat sulit turun ke gerbang rendah karena pengaman ketinggian. Sudah diperbaiki: dengan turun penuh dari 200 m, ketinggian terendah di gerbang 5 dari 157 menjadi 46 m, dan di gerbang 6 dari 110 menjadi 46 m. Gerbang 6 diturunkan 14 m, karena jet yang menyusuri dasar selat bisa lewat di bawahnya. Gerbang lain dan 1.2 ikut diperiksa, dan pemeriksaannya sekarang bagian dari `tools/uji-misi.mjs`. Fps dan tingkat belum dijawab.
 
 **Yang dibuat.** Misi 1.2 utuh, `rig.ts` dan `pipit.ts`, serta pergantian dunia antar misi.
 

@@ -16,20 +16,24 @@ export interface Frame {
   /** laju belok penuh, rad/detik */ turn: number
   /** kecepatan yang hilang saat menanjak (dan didapat saat menukik), 0 = tidak ada */ climb: number
   /** batas atas, jarak aman yang dijaga otomatis, dan jarak terdekat ke permukaan (m) */ ceiling: number; margin: number; floor: number
+  /** selama stick ditekan turun penuh, tanjakan otomatis untuk medan jauh ditunda sampai lereng yang dibutuhkan securam ini. 0 = selalu menanjak sejak jauh */ brave: number
 }
 /** tempur ringan: jet yang dipakai di mode bebas */
-export const ALAP: Frame = { cruise: 130, burner: 205, turn: 0.72, climb: 0, ceiling: 620, margin: 95, floor: 40 }
+export const ALAP: Frame = { cruise: 130, burner: 205, turn: 0.72, climb: 0, ceiling: 620, margin: 95, floor: 40, brave: 0 }
 /** latih: lambat, tetapi menikung jauh lebih tajam dan berani terbang rendah */
-export const PIPIT: Frame = { cruise: 112, burner: 166, turn: 0.98, climb: 0.55, ceiling: 330, margin: 46, floor: 13 }
+export const PIPIT: Frame = { cruise: 112, burner: 166, turn: 0.98, climb: 0.55, ceiling: 330, margin: 46, floor: 13, brave: 0.5 }
 
 const ROLL_TIME = 0.9
 /** jeda antar roll sejak roll dimulai, supaya tidak bisa di-spam untuk menebak waktu */
 export const ROLL_WAIT = 2
 
 /** kemiringan minimum untuk melewati medan di depan dengan jarak aman */
-export function terrainSlope(p: THREE.Vector3, fx: number, fz: number, margin = ALAP.margin) {
+export function terrainSlope(p: THREE.Vector3, fx: number, fz: number, margin = ALAP.margin, ignore = 0) {
   let need = -1
-  for (let d = 60; d <= 1100; d += 65) need = Math.max(need, (heightAt(p.x + fx * d, p.z + fz * d) + margin - p.y) / d, (margin - p.y) / d)
+  for (let d = 60; d <= 1100; d += 65) {
+    const n = Math.max(heightAt(p.x + fx * d, p.z + fz * d) + margin - p.y, margin - p.y) / d
+    if (d < 190 || n > ignore || !ignore) need = Math.max(need, n) // medan dekat selalu dihindari
+  }
   return need
 }
 
@@ -95,7 +99,7 @@ export class Flight {
     want = Math.min(want, (F.ceiling - this.pos.y) / 320)
     const fx = -Math.sin(this.yaw), fz = -Math.cos(this.yaw)
     const wish = want
-    want = clamp(Math.max(want, Math.atan(this.slot ? (F.margin - this.pos.y) / 60 : terrainSlope(this.pos, fx, fz, F.margin)) * 1.15), -0.5, 0.95)
+    want = clamp(Math.max(want, Math.atan(this.slot ? (F.margin - this.pos.y) / 60 : terrainSlope(this.pos, fx, fz, F.margin, F.brave * clamp(inp.y, 0, 1))) * 1.15), -0.5, 0.95)
     this.auto = want > wish + 0.03
     this.pitch = lerp(this.pitch, want, damp(want > this.pitch ? 3.2 : 2.2, dt))
 
