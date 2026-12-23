@@ -26,6 +26,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Ilustrasi utuh Prolog panel 1 sampai 9 terpasang dengan kamera dan suara, menunggu penilaian pemilik game.
 - Prolog lebih dramatis: laut bergelombang, ombak naik di belakang ibu, petir, hujan dua lapis, dan radio yang mengikuti suara. Tokoh dan benda tetap utuh.
 - Prolog utuh, 18 panel dan penutup: badai yang kembali, cahaya di dasar laut, lampu kapal yang padam, cincin yang menutup, dan judul.
+- Prolog diperbaiki dari 7 catatan pemilik game: peralihan yang berbeda-beda, tangan gemetar, gelembung, kaki melayang, pelukan yang bernapas, cincin yang mengikuti air, dan kapal yang menjauh di penutup dengan desis radio.
 
 ### Tokoh
 - Bentuk Raka dan Bayu yang pertama ditolak karena kaku dan kotak. Desain ulangnya dimulai dari gambar konsep 2D (`docs/gambar/konsep/`), modelnya belum diganti.

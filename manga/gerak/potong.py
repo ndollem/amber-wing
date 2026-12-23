@@ -15,6 +15,8 @@ def potong(png, mulai, out):
         t, u, l, k = tepi(a), hy - tepi(a[::-1]), tepi(b), hx - tepi(b[::-1])
         Image.fromarray(im[y0 + t:y0 + u, x0 + l:x0 + k].astype('uint8')).save(f'{out}/panel-{mulai + i}.png')
 
-if __name__ == '__main__':
-    d = sys.argv[1]; out = sys.argv[2] if len(sys.argv) > 2 else f'{d}/lapisan'; os.makedirs(out, exist_ok=True); n = 1
+def semua(d, out):
+    os.makedirs(out, exist_ok=True); n = 1
     while os.path.exists(f'{d}/utuh-{n}.png'): potong(f'{d}/utuh-{n}.png', (n - 1) * 9 + 1, out); print(f'utuh-{n}: panel {n * 9 - 8} sampai {n * 9}'); n += 1
+
+if __name__ == '__main__': semua(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else f'{sys.argv[1]}/lapisan')

@@ -27,22 +27,35 @@ Acuan rasa gerak yang disetujui: https://claude.ai/artifact/SXnjHrP19of2TjsyCCtf
 | 3 Radio | Mendekat sambil berputar 4,5 derajat sampai lurus | Badai terlupakan, tinggal lagunya | Cahaya dan kain speaker mengikuti keras suara; badan radio diam. Desis siaran bisa dinyalakan |
 | 4 Ruang kosong | Mundur menyusuri lorong | Semua orang sudah pergi | Tidak ada |
 | 5 Ibu mengikat | Mundur sedikit dari ibu dan anak | Terlihat betapa sempit sudut mereka | Hujan dua lapis di belakang mereka, kilat jauh sekali |
-| 6 Simpul | Mendekat pelan, ketiga tangan tetap terlihat | Genggaman itu yang penting | Tidak ada |
+| 6 Simpul | Mendekat pelan, ketiga tangan tetap terlihat | Genggaman itu yang penting | Kedua tangan ibu dan simpulnya gemetar bersama, tangan anak gemetar lebih kecil, air menetes |
 | 7 Kapal miring | Hampir datar, lalu tersentak miring di kata "miring" | Ikut terseret | Laut bergelombang, hujan, guncangan, percikan di sisi rendah |
 | 8 Dinding laut | Mendongak dari ibu ke puncak ombak | Menunjukkan tingginya | Ombak naik dari balik pagar sampai menjulang, kilat di "seperti dinding", hujan |
 | 9 Terapung | Terayun pelan, lalu mundur | Hanya ada mereka dan laut | Laut bergelombang, ibu dan papan ikut naik turun, hujan tipis di belakang |
-| 10 Di bawah air | Mendekat pelan, terayun halus | Senyap di bawah air | Gelembung sedikit, tepi waktu meredup |
+| 10 Di bawah air | Mendekat pelan, terayun halus | Senyap di bawah air | Banyak gelembung bulat di depan dan di belakang tangan |
 | 11 Muncul lagi | Masuk mendadak, lalu terayun | Badai kembali tiba-tiba | Hujan dua lapis, kilat dan guncangan di "menderu" |
-| 12 Cahaya di bawah | Turun mendekat ke cahaya | Mata anak itu tertuju ke sana | Gelap dulu, terang di "ada cahaya". Gambarnya dicerminkan supaya sepatunya di kaki kanan |
+| 12 Cahaya di bawah | Turun mendekat ke cahaya | Mata anak itu tertuju ke sana | Kaki melayang bergantian, berkas cahaya, butiran, gelembung. Paling gelap di bawah, lalu terang di "ada cahaya". Gambarnya dicerminkan supaya sepatunya di kaki kanan |
 | 13 "Kok lautnya menyala?" | Bergeser dari kepala anak ke tangannya | Mengikuti pandangannya | Permukaan air bergerak halus, cahaya menguat |
 | 14 Pelukan | Mendekat pelan, terayun halus | Dunia menyempit jadi mereka berdua | Cahaya dari bawah berdenyut pelan |
 | 15 Lampu kapal padam | Diam | Kehilangan tempat terakhir | Lampu jendela padam satu per satu, lalu laut bergerak pelan |
-| 16 Cincin | Diam | Penjaga tenang | Cincin muncul lalu mengecil, air hampir diam |
-| 17 Tangan tenang | Hampir diam, mendekat sedikit | Gemetarnya berhenti | Tidak ada |
-| 18 Bisikan | Mendekat pelan ke telinga anak | Ikut mendengar | Tidak ada |
-| 19 Penutup | Diam | Radio makin jauh, lalu putus | Layar hitam: cincin menutup, cahaya radio meredup, lalu judul |
+| 16 Cincin | Diam | Penjaga tenang | Ibu dan anak naik turun mengikuti air, cincin mengikuti titik tengah mereka sambil mengecil |
+| 17 Tangan tenang | Mendekat pelan | Gemetarnya berhenti | Tangan gemetar lalu tenang di "sekarang tenang", kemudian mengerat. Napas pelan, cahaya hangat berdenyut |
+| 18 Bisikan | Mendekat pelan ke telinga anak | Ikut mendengar | Kepala anak bersandar ke ibu, napas pelan, air menetes |
+| 19 Penutup | Diam | Radio makin jauh, lalu putus | Dari dalam cincin terlihat kapal menjauh dan tenggelam. Cincin menutup bersama desis radio yang hilang, lalu judul |
 
-Antar panel: bergeser atau memudar. Potong langsung hanya untuk panel 7.
+## Peralihan antar panel
+Dipilih menurut artinya, tidak pernah satu jenis untuk semua. Tidak ada geser ke samping.
+
+| Ke panel | Peralihan | Alasan |
+|---|---|---|
+| 1 | Terang dari gelap | Awal cerita |
+| 2, 8 | Kilat putih | Masih di tengah badai |
+| 3, 4, 6, 13, 14, 15, 16, 17, 18, 19 | Larut | Satu suasana mengalir ke suasana berikutnya |
+| 5 | Lewat gelap | Pindah tempat |
+| 7 | Potong langsung | Kejutan |
+| 9 | Tertelan ombak | Dinding laut itu jatuh |
+| 10 | Air naik menutup layar | Kepala anak itu tenggelam |
+| 11 | Air turun cepat | Ia muncul lagi |
+| 12 | Lewat gelap, lebih lama | Tempat yang seharusnya paling gelap |
 
 ## Bahan dari CX
 Dua gambar, masing-masing 9 ilustrasi utuh (`utuh-1.png`, `utuh-2.png`). `latar-1.png` dan `potongan-1.png` yang sudah ada dipakai sebagai acuan tempat dan rupa benda, bukan ditempel. `latar-2` dan `potongan-2` dibatalkan.
@@ -76,3 +89,9 @@ Mesin ini bisa lebih banyak daripada yang dipakai. Prinsip di atas yang menentuk
 - **Petir:** `momen` jenis `kilat` dengan `jalur: [x0, y0, x1, y1]` menggambar batang petirnya. Tanpa `jalur` hanya cahayanya. `kilat` pada lapisan mengatur seberapa terang lapisan itu ikut tersinari.
 - **Mengikuti suara:** `suara` (0 sampai 1) pada `cahaya`, dan `corong` pada lapisan untuk kain speaker. Keras suaranya dihitung `bangun.py`.
 - **Hujan dua lapis:** `upm` pada hujan mengganti ukuran butirnya, `a` kepekatannya.
+- **Peralihan:** `"transisi": {"jenis", "lama"}` pada panel yang datang. Jenisnya `larut`, `gelap`, `kilat`, `air-naik`, `air-turun`, `telan` (`air` = tekstur ombaknya). Tanpa `transisi` berarti potong langsung.
+- **Benda kaku:** `"badan": [{"titik", "gemetar", "ayun", "miring", "kunci"}]`, paling banyak dua per lapisan. Yang pertama memakai warna hijau di peta, yang kedua biru.
+- **Napas:** `corong` dengan `napas` (tarikan per detik) pada daerah biru.
+- **Cincin:** `ikut` mengikuti benda yang mengapung di lapisan itu, `tutup` menggelapkan semua di luarnya.
+- **Garis air:** `garis` pada lapisan menghilangkan bagian di bawah permukaan air, untuk kapal yang tenggelam.
+- **Desis radio:** `desis` pada panel, kerasnya mengikuti `kunci`. `pilihan` berarti hanya terdengar kalau tombolnya dinyalakan.
