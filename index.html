@@ -44,7 +44,9 @@ button:focus-visible{outline:3px solid #f6c767}
 #panel #panel-close{width:100%;background:#2fae6a;color:#fff}
 #title{position:fixed;left:0;right:0;top:9%;text-align:center;pointer-events:none;text-shadow:3px 3px #1c1e39;transition:opacity .5s}
 #title.off{opacity:0}
-#title h1{margin:0;font-size:clamp(38px,9vw,76px);line-height:1.05;color:#ffd766;letter-spacing:.04em}
+/* logo sementara; gantinya di src/logo.ts */
+.logo{color:#ffd766;font-weight:700}
+#title h1{margin:0;font-size:clamp(38px,9vw,76px);line-height:1.05;letter-spacing:.04em}
 #title p{display:inline-block;margin:10px 0 0;padding:4px 12px;font-size:17px;background:#1c1e39c0;text-shadow:none}
 #title button{position:static;display:block;margin:14px auto 0;height:52px;padding:0 20px;font-size:17px;background:#3b3853;pointer-events:auto}
 #title.off button{visibility:hidden}
@@ -100,7 +102,7 @@ button:focus-visible{outline:3px solid #f6c767}
 <div id="ms-cut"></div>
 <div id="load" data-t="load.islands">Menyusun kepulauan…</div>
 <canvas id="cockpit"></canvas>
-<div id="title"><h1>AMBER WING</h1><p data-t="title.touch"></p><button id="to-story" type="button" data-t="title.story"></button><button id="to-canyon" type="button" data-t="title.canyon"></button></div>
+<div id="title"><h1 id="logo"></h1><p data-t="title.touch"></p><button id="to-story" type="button" data-t="title.story"></button><button id="to-canyon" type="button" data-t="title.canyon"></button></div>
 <div id="lapbox" class="ngarai"><div id="lap"></div><div id="count"></div></div>
 <div id="clock" class="ngarai"></div>
 <div id="rear" class="ngarai"><span data-t="hud.rear"></span></div>

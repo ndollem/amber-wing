@@ -25,6 +25,8 @@ Mode cerita: tombol "Cerita" di layar judul. Fase 1 (misi 1.1 sampai 1.5) bisa d
 
 Cutscene manga: jalankan `python3 tools/ambil-manga.py` sebelum `npm run build`. Tanpa itu, cutscene tampil sebagai teks. Rinciannya di `docs/tugas/G1-misi.md`.
 
+Logo: `src/logo.ts`, daftar tempatnya di `docs/LOGO.md`.
+
 Mode ngarai: tombol "Tantangan ngarai" di layar judul atau `?mode=ngarai`. Tambahan kontrol: Miring (tombol, spasi, atau A) dan Rem (tombol, klik kanan, atau S). Aturan, tingkat kesulitan, dan angka di `docs/GAMEPLAY.md`.
 
 Bahasa Indonesia dan Inggris, mengikuti setelan HP; diganti di panel Suara.

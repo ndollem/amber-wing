@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Ambil bahan cutscene manga yang sudah `siap` ke game: python3 tools/ambil-manga.py [--dari REF] [--ke public/manga] [--tajam] [--gerak 0-prolog ...] [--uji 1.1-buka ...]
+"""Ambil bahan cutscene manga yang sudah `siap` ke game: python3 tools/ambil-manga.py [--dari REF] [--ke public/manga] [--tajam] [--gerak 0-prolog ...] [--lembar] [--uji 1.1-buka ...]
 Membaca manga/daftar-cutscene.json dari branch sesi manga, tanpa mengubah apa pun di sana. Jalankan sebelum `npm run build`.
 - Hanya cutscene yang `siap` yang gambar dan suaranya ikut. Daftarnya disalin apa adanya; game memutuskan dari `siap`.
 - Gambar menjadi WebP kualitas 92 (--tajam = lossless, kira-kira empat kali lebih besar). Jalur berkas tetap, hanya .png menjadi .webp.
+- Format lembar lama (tanpa `gerak`) hanya ikut dengan --lembar, karena pemilik game memilih pola panel bergerak.
 - Panel bergerak: kalau folder cutscene punya gerak.json, bahannya dijadikan satu paket.json bersama mesin manga/gerak/pemutar.js. Dipakai kalau daftarnya
   menulis `"gerak": "manga/fase-N/<nama>/gerak.json"` dan `siap`, atau kalau namanya disebut di --gerak (untuk mencoba yang belum ditandai).
 - --uji: untuk menguji pemutar. Lembar atau suara yang belum ada diganti tiruan, dan adegannya ditandai siap. Nama yang tidak ada di daftar (misalnya 2.1-tengah) dibuatkan paket gerak tiruan. Pakai hanya dengan --ke dist/manga, jangan diterbitkan."""
 import argparse, io, json, math, os, shutil, subprocess, sys
 from PIL import Image, ImageDraw
 
-p = argparse.ArgumentParser(); p.add_argument('--dari', default='origin/claude/dazzling-ritchie-0w5tpo'); p.add_argument('--ke', default='public/manga'); p.add_argument('--tajam', action='store_true'); p.add_argument('--gerak', nargs='*', default=[]); p.add_argument('--uji', nargs='*', default=[]); a = p.parse_args()
+p = argparse.ArgumentParser(); p.add_argument('--dari', default='origin/claude/dazzling-ritchie-0w5tpo'); p.add_argument('--ke', default='public/manga'); p.add_argument('--tajam', action='store_true'); p.add_argument('--gerak', nargs='*', default=[]); p.add_argument('--lembar', action='store_true'); p.add_argument('--uji', nargs='*', default=[]); a = p.parse_args()
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); ke = os.path.join(root, a.ke)
 if (a.uji or a.gerak) and os.path.normpath(a.ke).split(os.sep)[0] == 'public': sys.exit('--uji dan --gerak tidak boleh masuk ke public/: pakai --ke dist/manga')
 def baca(f):
@@ -42,7 +43,8 @@ def paket(nama, c, f):
     """satukan gerak, waktu, subtitle, gambar, dan suara satu cutscene. Mengembalikan jalur paket dan beratnya"""
     folder = os.path.dirname(f); gerak = json.loads(baca(f))['panel']; waktu = {q['kode']: q for q in c['panel']}; kurang = [q['kode'] for q in gerak if q['kode'] not in waktu]
     if kurang: sys.exit(f"{nama}: panel {', '.join(kurang)} ada di gerak.json tetapi tidak di daftar")
-    pakai = sorted({n for q in gerak for l in q['isi'] if 'g' in l for n in [l['g'], *([l['peta']] if 'peta' in l else []), *[x for h in l.get('hidup', []) for x in h.get('gambar', [])]]}); berat = 0; gambar = {}; rel = os.path.relpath(folder, 'manga')
+    dari_daftar = {os.path.basename(x['berkas'])[:-4] for x in c.get('gambar', []) if '/lapisan/' in x['berkas']}
+    pakai = sorted(dari_daftar) or sorted({n for q in gerak for l in q['isi'] if 'g' in l for n in [l['g'], *([l['peta']] if 'peta' in l else []), *[x for h in l.get('hidup', []) for x in h.get('gambar', [])]]}); berat = 0; gambar = {}; rel = os.path.relpath(folder, 'manga')
     for n in pakai:
         isi = baca(f'{folder}/lapisan/{n}.png') or sys.exit(f'{nama}: lapisan {n}.png belum ada'); gambar[n] = f'manga/{rel}/lapisan/{n}.webp'; berat += simpan(f'{rel}/lapisan/{n}.webp', lossless(isi))
     suara = [baca(x['berkas']) or sys.exit(f"{nama}: {x['berkas']} belum ada") for x in c['audio']]
@@ -64,6 +66,8 @@ for nama, c in d['cutscene'].items():
     uji = nama in a.uji; gerak = c.get('gerak') if c['siap'] else None
     if nama in a.gerak: gerak = next((x for x in [c.get('gerak'), os.path.dirname(c['audio'][0]['berkas']).removesuffix('/vo') + '/gerak.json'] if x and baca(x)), None) or sys.exit(f'{nama}: gerak.json tidak ditemukan')
     if gerak: c['paket'], n = paket(nama, c, gerak); c['siap'] = True; berat += n; jumlah += 1; continue
+    if uji and c.get('gerak'): c['paket'], n = paket_tiruan(nama); c['siap'] = True; berat += n; jumlah += 1; continue
+    if not uji and not a.lembar: c['siap'] = False
     if not (c['siap'] or uji): continue
     for i, x in enumerate(c['gambar'] + c['audio']):
         f = x['berkas']; keluar = os.path.join(ke, os.path.relpath(f, 'manga')); os.makedirs(os.path.dirname(keluar), exist_ok=True)
@@ -80,6 +84,7 @@ for nama, c in d['cutscene'].items():
     if uji: c['siap'] = True
 for nama in a.uji:
     if nama not in d['cutscene']: x, n = paket_tiruan(nama); d['cutscene'][nama] = {'siap': True, 'lama': 15, 'gambar': [], 'audio': [], 'panel': [], 'paket': x}; berat += n; jumlah += 1
+if not (a.lembar or a.uji): d['cutscene'] = {k: c for k, c in d['cutscene'].items() if c['siap']}  # yang belum siap tidak usah ikut: berat dan spoiler
 json.dump(d, open(os.path.join(ke, 'daftar-cutscene.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 siap = [k for k, c in d['cutscene'].items() if c['siap']]
 print(f"siap: {', '.join(siap) or 'belum ada, game memakai teks'}. {jumlah} berkas, {berat / 1e6:.1f} MB ke {a.ke}")

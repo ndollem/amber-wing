@@ -51,6 +51,8 @@ Bahannya dijelaskan di `manga/GERAK.md` branch sesi manga. `tools/ambil-manga.py
 | Keperluan | Cara |
 |---|---|
 | Dipakai otomatis | Di daftar: `"gerak": "manga/fase-N/<nama>/gerak.json"` dan `"siap": true` |
+| Format lembar lama | Hanya ikut dengan `--lembar` |
+| Uji Prolog asli | `node tools/misi.cjs <dir> prolog` |
 | Mencoba yang belum ditandai | `python3 tools/ambil-manga.py --gerak 0-prolog --ke dist/manga` |
 | Bahan tiruan adegan tengah misi | `python3 tools/ambil-manga.py --uji 2.1-tengah --ke dist/manga` |
 | Uji | `node tools/misi.cjs <dir> tengah tengahUlang` |
@@ -58,6 +60,11 @@ Bahannya dijelaskan di `manga/GERAK.md` branch sesi manga. `tools/ambil-manga.py
 **Adegan di tengah misi.** Nama: `<misi>-tengah`. Misi memeriksa `host.scene.ready(nama)`, memuat bahannya lebih dulu dengan `warm`, lalu `play` menghentikan permainan, memutar adegan, dan melanjutkan. Hasil `false` = gagal diputar, dan misi memakai penggantinya sendiri. Pertama kali ditonton tidak bisa dilewati atau dipercepat.
 
 ## Hasil
+
+### Prolog bergerak dan satu sumber logo (2026-12-23)
+**Yang dibuat.** Prolog asli lewat `tools/ambil-manga.py` (6,3 MB, 43 berkas), desis radio (`hiss` di `sound.ts`; yang bertanda `pilihan` tidak dibunyikan), `src/logo.ts`, dan `docs/LOGO.md`. Di versi panel 2.1, baris 2.1-13 dan 2.1-14 tidak lagi muncul di radio.
+
+**Belum beres.** 1.1 menunggu jawaban pemilik game: lembar lama sekarang, atau panel bergerak nanti.
 
 ### Pemutar panel bergerak (2026-12-23)
 **Yang dibuat.** `manga-gerak.ts`, `manga-jam.ts`, adegan di tengah misi, dan `--gerak` di `ambil-manga.py`.

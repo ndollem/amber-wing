@@ -1,5 +1,6 @@
 // Pemutar cutscene manga: lembar dibuka panel demi panel mengikuti suara narator. Dipasang lewat setCutscenePlayer; adegan yang belum `siap` tetap memakai teks.
 import { currentLang } from '../i18n'
+import { logo } from '../logo'
 import { hush } from '../sound'
 import { setCutscenePlayer, type CutsceneHost } from './cutscene'
 import { showGerak, warmGerak } from './manga-gerak'
@@ -12,7 +13,7 @@ let list: Daftar | null = null
 /** baca daftarnya sekali; tanpa daftar (atau dibuka dari berkas lokal) semua adegan memakai teks */
 export async function loadManga() {
   if (list) return
-  try { const r = await fetch(LIST); if (!r.ok) return; const d = await r.json() as Daftar; if (d.versi === 1) { list = d; const at = (id: string) => (d.cutscene[id]?.siap ? d.cutscene[id] : null); setCutscenePlayer(h => { const a = at(h.id); return !a ? null : a.paket ? showGerak(h, a.paket) : show(h, d) }, id => !!at(id)) } } catch { /* pakai teks */ }
+  try { const r = await fetch(LIST); if (!r.ok) return; const d = await r.json() as Daftar; if (d.versi === 1) { list = d; const at = (id: string) => { const a = d.cutscene[id]; return a?.siap && (a.paket || !a.gerak) ? a : null }; setCutscenePlayer(h => { const a = at(h.id); return !a ? null : a.paket ? showGerak(h, a.paket) : show(h, d) }, id => !!at(id)) } } catch { /* pakai teks */ }
 }
 
 /** siapkan adegan yang sebentar lagi diputar */
@@ -22,8 +23,8 @@ const url = (png: string) => png.replace(/\.png$/, '.webp')
 const image = (src: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(src)); i.src = src })
 /** lembar berisi banyak panel, dibuka satu per satu */
 async function show({ id, root, signal, free }: CutsceneHost, d: Daftar) {
-  const a = d.cutscene[id], canvas = document.createElement('canvas'), text = document.createElement('p'), g = canvas.getContext('2d')!
-  canvas.className = 'mg-page'; text.className = 'mg-text'; root.className += ' mg'; root.append(canvas, text)
+  const a = d.cutscene[id], canvas = document.createElement('canvas'), text = document.createElement('p'), title = document.createElement('p'), g = canvas.getContext('2d')!
+  canvas.className = 'mg-page'; text.className = 'mg-text'; root.className += ' mg'; title.className = 'mg-title'; logo(title); title.style.opacity = '0'; root.append(canvas, title, text)
   // lembar pertama dan semua suara ditunggu; lembar lain menyusul. Gagal = janji ditolak, dan adegan tampil sebagai teks
   const sheets: (HTMLImageElement | undefined)[] = [], loading = a.gambar.map(s => image(url(s.berkas)))
   loading.forEach((p, i) => p.then(m => { sheets[i] = m }, () => {}))
@@ -67,9 +68,10 @@ async function show({ id, root, signal, free }: CutsceneHost, d: Daftar) {
   function ending(W: number, H: number, u: number) {
     const close = Math.min(1, u / 0.62), q = Math.max(2, Math.round(H / 180))
     if (close < 1) { const r = H * 0.34 * (1 - close) ** 0.8; g.fillStyle = '#ffb03a'; for (let i = 0; i < 240; i++) { const n = (i / 240) * 6.2832; g.fillRect(Math.round((W / 2 + Math.cos(n) * r) / q) * q, Math.round((H * 0.42 + Math.sin(n) * r) / q) * q, q, q) } g.globalAlpha = (1 - close) * 0.8; g.fillStyle = '#ffd766'; g.fillRect(Math.round(W / 2 - H * 0.12), Math.round(H * 0.8), Math.round(H * 0.24), q); g.globalAlpha = 1 }
-    else { g.globalAlpha = Math.min(1, (u - 0.62) / 0.16); g.fillStyle = '#ffd766'; g.font = `700 ${Math.round(Math.min(H * 0.2, W * 0.1))}px ui-monospace, Menlo, Consolas, monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('AMBER WING', W / 2, H * 0.44); g.globalAlpha = 1 }
+    title.style.opacity = String(Math.min(1, Math.max(0, (u - 0.62) / 0.16)))
   }
   const still = new URLSearchParams(location.search).get('detik'); if (still !== null) { const t = Number(still); clock.freeze(t); await Promise.all(loading.map(p => p.catch(() => {}))); draw(); document.body.dataset.ready = JSON.stringify({ panel: a.panel[panelAt(a, t)].kode }); return new Promise<void>(() => {}) }
   clock.seek(0)
-  await new Promise<void>(done => { signal.addEventListener('abort', () => done()); requestAnimationFrame(function frame(now) { if (signal.aborted) return; clock.tick(now); root.dataset.t = clock.t.toFixed(2); if (clock.t >= a.lama + 0.5) return done(); draw(); requestAnimationFrame(frame) }) })
+  // gagal menggambar: janji ditolak dan adegannya tampil sebagai teks, supaya pemain tidak terjebak di layar hitam
+  await new Promise<void>((done, fail) => { signal.addEventListener('abort', () => done()); requestAnimationFrame(function frame(now) { if (signal.aborted) return; clock.tick(now); root.dataset.t = clock.t.toFixed(2); if (clock.t >= a.lama + 0.5) return done(); try { draw() } catch (e) { return fail(e) } requestAnimationFrame(frame) }) })
 }

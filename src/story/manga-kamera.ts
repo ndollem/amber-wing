@@ -7,7 +7,7 @@ export interface Panel {
   gambar?: number; bentuk?: Titik[]; kotak?: [number, number, number, number]; layar_hitam?: string
 }
 export interface Rekaman { berkas: string; ada: boolean; mulai: number }
-export interface Adegan { siap: boolean; lama: number; gambar: { berkas: string; ada: boolean }[]; audio: Rekaman[]; panel: Panel[]; /** ditambahkan tools/ambil-manga.py: adegan ini berupa panel bergerak (manga-gerak.ts), bukan lembar */ paket?: string }
+export interface Adegan { siap: boolean; lama: number; gambar: { berkas: string; ada: boolean }[]; audio: Rekaman[]; panel: Panel[]; /** ditambahkan tools/ambil-manga.py: adegan ini berupa panel bergerak (manga-gerak.ts), bukan lembar */ paket?: string; /** jalur gerak.json: adegan ini hanya bisa diputar lewat paket */ gerak?: string }
 export interface Daftar { versi: number; cutscene: Record<string, Adegan> }
 
 /** lama gerak masuk (detik) */

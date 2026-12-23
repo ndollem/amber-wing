@@ -9,6 +9,7 @@ import { makeFx } from './fx'
 import { makeUniforms, setMapSize, setTheme } from './glsl'
 import { onLang, t, translate } from './i18n'
 import { makeInput } from './input'
+import { logo } from './logo'
 import { RES, makeJet } from './jet'
 import { startSheet } from './people/sheet'
 import { AMMO, castGround, makeMissiles } from './missiles'
@@ -227,7 +228,7 @@ function open(mode: Mode) {
   if (!document.getElementById('load')) document.body.appendChild(Object.assign(document.createElement('div'), { id: 'load' }))
   $('load').textContent = t(canyon ? 'load.canyon' : story ? 'load.story' : 'load.islands')
   document.body.classList.toggle('mode-ngarai', canyon); document.body.classList.toggle('mode-cerita', story)
-  $('title').classList.remove('off'); $('msg').textContent = ''; $('panel').hidden = true; $('cockpit').style.display = 'none'
+  logo($('logo')); $('title').classList.remove('off'); $('msg').textContent = ''; $('panel').hidden = true; $('cockpit').style.display = 'none'
   $('to-canyon').addEventListener('click', () => open('ngarai'), { signal }); $('to-story').addEventListener('click', () => open('cerita'), { signal })
   setTheme('senja')
   if (canyon) setMapSize(MAP, HAZE_AT, SHADE); else setMapSize(12288)

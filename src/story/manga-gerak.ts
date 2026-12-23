@@ -2,11 +2,12 @@
 // Mesin gambarnya milik sesi manga (manga/gerak/pemutar.js) dan dipakai apa adanya. Ia diambil bersama bahannya oleh tools/ambil-manga.py,
 // jadi gerak atau transisi baru di sana langsung berlaku tanpa mengubah game. Berkas ini hanya mengurus waktu, suara, teks, dan kegagalan.
 import { currentLang } from '../i18n'
-import { hush } from '../sound'
+import { hiss, hush } from '../sound'
+import { logo } from '../logo'
 import type { CutsceneHost } from './cutscene'
 import { late, makeClock, sound } from './manga-jam'
 
-interface PanelGerak { kode: string; mulai: number; selesai: number; subtitle: { mulai: number; id: string; en: string }[]; /** judul besar mulai detik t sejak panel mulai */ judul?: { t: number; teks: string }; [k: string]: unknown }
+interface PanelGerak { kode: string; mulai: number; selesai: number; subtitle: { mulai: number; id: string; en: string }[]; /** judul besar mulai detik t sejak panel mulai */ judul?: { t: number; teks: string }; /** desis siaran radio: kerasnya pada detik t. pilihan = hanya percobaan di halaman contoh, tidak dibunyikan di game */ desis?: { kunci: { t: number; v: number }[]; pilihan?: boolean }; [k: string]: unknown }
 /** dibuat tools/ambil-manga.py dari gerak.json dan daftar-cutscene.json */
 export interface Paket { mesin: string; lama: number; gambar: Record<string, string>; audio: { berkas: string; mulai: number }[]; /** keras suara narator, 20 angka per detik */ amplop: number[]; panel: PanelGerak[] }
 interface Mesin { siap: Promise<unknown>; /** mengembalikan nomor panel yang digambar */ gambar(panel: PanelGerak[], t: number): number }
@@ -28,21 +29,29 @@ export async function warmGerak(src: string) {
   try { const p = await (await fetch(src)).json() as Paket; await Promise.all([p.mesin, ...Object.values(p.gambar), ...p.audio.map(a => a.berkas)].map(async f => { await (await fetch(f)).blob() })) } catch { /* nanti dicoba lagi saat diputar */ }
 }
 
+/** keras desis radio pada detik t, dengan pasang surut pelan seperti siaran jauh */
+export function hissAt(panel: PanelGerak[], t: number) {
+  let p = panel[0]; for (const x of panel) if (x.mulai <= t) p = x
+  const d = p.desis; if (!d || d.pilihan || !d.kunci.length) return 0
+  const u = t - p.mulai; let a = d.kunci[0], b = a; for (const k of d.kunci) if (k.t <= u) a = b = k; else { b = k; break }
+  return (a.v + (b.t > a.t ? ((b.v - a.v) * (u - a.t)) / (b.t - a.t) : 0)) * (0.8 + 0.2 * Math.sin(t * 2.1) * Math.sin(t * 5.3))
+}
+
 export async function showGerak({ root, signal, free }: CutsceneHost, src: string) {
   const canvas = document.createElement('canvas'), text = document.createElement('p'), title = document.createElement('p')
-  canvas.className = 'mg-gerak'; text.className = 'mg-text'; title.className = 'mg-title'; root.className += ' mg'; root.append(canvas, title, text)
+  canvas.className = 'mg-gerak'; text.className = 'mg-text'; title.className = 'mg-title'; root.className += ' mg'; logo(title); title.style.opacity = '0'; root.append(canvas, title, text)
   const load = async () => {
     const r = await fetch(src, { signal }); if (!r.ok) throw new Error(src); const p = await r.json() as Paket
     const make = await engine(p.mesin), m = make(canvas, p.gambar, p.amplop), [voices] = await Promise.all([Promise.all(p.audio.map(a => sound(a.berkas, signal))), m.siap]); return { p, m, voices }
   }
   const { p, m, voices } = await Promise.race([load(), late(15000)]); if (signal.aborted) return
   hush(true); document.body.classList.add('ms-manga')
-  signal.addEventListener('abort', () => { hush(false); document.body.classList.remove('ms-manga'); canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext() })
+  signal.addEventListener('abort', () => { hush(false); hiss(0); document.body.classList.remove('ms-manga'); canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext() })
   let lost = false; canvas.addEventListener('webglcontextlost', () => { lost = true }, { signal })
   const clock = makeClock({ root, signal, voices, audio: p.audio, panel: p.panel, lama: p.lama, free })
   const draw = () => {
     const t = clock.t, i = m.gambar(p.panel, Math.min(t, p.lama - 0.01)), q = p.panel[i], u = q.judul ? t - q.mulai - q.judul.t : -1
-    title.textContent = u >= 0 ? q.judul!.teks : ''; title.style.opacity = String(Math.min(1, Math.max(0, u / 0.9)))
+    title.style.opacity = String(Math.min(1, Math.max(0, u / 0.9)))
     const line = u >= 0 ? '' : q.subtitle.filter(s => s.mulai <= t).pop()?.[currentLang()] ?? ''; if (text.textContent !== line) text.textContent = line
   }
   const still = new URLSearchParams(location.search).get('detik'); if (still !== null) { clock.freeze(Number(still)); draw(); document.body.dataset.ready = JSON.stringify({ t: Number(still) }); return new Promise<void>(() => {}) }
@@ -50,7 +59,7 @@ export async function showGerak({ root, signal, free }: CutsceneHost, src: strin
   await new Promise<void>((done, fail) => {
     signal.addEventListener('abort', () => done())
     requestAnimationFrame(function frame(now) {
-      if (signal.aborted) return; clock.tick(now); root.dataset.t = clock.t.toFixed(2); if (clock.t >= p.lama + 0.4) return done()
+      if (signal.aborted) return; clock.tick(now); hiss(document.hidden ? 0 : hissAt(p.panel, clock.t)); root.dataset.t = clock.t.toFixed(2); if (clock.t >= p.lama + 0.4) return done()
       // kartu grafis kehabisan memori di tengah jalan: suara tetap jalan, dan adegan tidak pernah membuat pemain terjebak
       try { if (!lost) draw() } catch (e) { return fail(e) }
       requestAnimationFrame(frame)

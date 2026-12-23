@@ -4,6 +4,11 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Prolog bergerak
+- Prolog versi panel bergerak yang disetujui pemilik game sekarang ada di game, dengan suara narator, peralihan air, dan desis radio yang menghilang di penutup. Cutscene misi 1.1 tetap teks: bahannya masih format lembar lama.
+- Nama Amber Wing di layar judul dan penutup Prolog memakai satu sumber (`src/logo.ts`), siap diganti logo resmi. Tampilannya belum berubah.
+- Pemutar yang gagal di tengah jalan sekarang berhenti bersih dan menampilkan teks. Sebelumnya bisa macet di layar hitam.
+
 ### Misi 2.1: ukuran benda dan teks peringatan
 - Permintaan pemilik game: baliho besar di gedung dihapus karena ukurannya tidak masuk akal. Gantinya derek menara dari gedung yang sedang dibangun, dengan muatan menggantung di atas jalan.
 - Helikopter, balon, dan pangkal sulur diperkecil ke ukuran wajar dibanding jet. Balonnya menjadi balon udara yang terikat di jalan. Jala damar mengisi sisanya, jadi tempat yang harus dihindari hampir sama dan kesulitannya tetap.

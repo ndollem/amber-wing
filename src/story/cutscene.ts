@@ -51,9 +51,9 @@ export function playCutscene(id: CutsceneId, layer: HTMLElement, life: AbortSign
       layer.append(skip); layer.addEventListener('pointerdown', () => { clearTimeout(timer); timer = window.setTimeout(end, HOLD) }, { signal })
       for (const e of ['pointerup', 'pointercancel']) layer.addEventListener(e, () => clearTimeout(timer), { signal })
     }
-    const host = { id, root, signal, free }
+    const host = { id, root, signal, free }, inner = new AbortController(); signal.addEventListener('abort', () => inner.abort())
     // pemutar yang gagal (berkas tidak termuat) tidak boleh menghilangkan adegannya
-    ;(player(host)?.catch(() => { if (signal.aborted) return; if (strict) { good = false; return } root.replaceChildren(); root.className = 'cs-root'; return standIn(host) }) ?? standIn(host)).then(end, end)
+    ;(player({ ...host, signal: inner.signal })?.catch(() => { if (signal.aborted) return; inner.abort(); if (strict) { good = false; return } root.replaceChildren(); root.className = 'cs-root'; return standIn(host) }) ?? standIn(host)).then(end, end)
   })
 }
 

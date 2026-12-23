@@ -56,7 +56,7 @@ export function load(host: MissionHost): MissionStage | null {
   run.on = {
     mark: k => {
       if (k === 'naik' && run.panel) host.scene.warm(PANEL)
-      if (k === 'jatuh') say(['2.1-08'], true); if (k === 'naik') { say(['2.1-09', '2.1-10']); msg(t('m21.rise'), false, 3) } if (k === 'rumah') say(['2.1-11', '2.1-12', '2.1-13'], true)
+      if (k === 'jatuh') say(['2.1-08'], true); if (k === 'naik') { say(['2.1-09', '2.1-10']); msg(t('m21.rise'), false, 3) } if (k === 'rumah') say(run.panel ? ['2.1-11', '2.1-12'] : ['2.1-11', '2.1-12', '2.1-13'], true) // versi panel: 2.1-13 dan 2.1-14 diucapkan di dalam adegannya
       if (k === 'celah') say(['2.1-19', '2.1-20'])
     },
     surge: (g: Surge) => { beep(150, 0.7, 0.06, 300); buzz(50); if (g.b - g.a > 150) once('naik', 'm21.surgeUp'); else once('semburan', 'm21.surge') },

@@ -91,6 +91,18 @@ export function danger(on: boolean, t = rig?.ctx.currentTime ?? 0) {
 /** narator berbicara: musik hampir hilang, tetapi tidak berhenti */
 export function hush(on: boolean) { if (rig) rig.duck.gain.setTargetAtTime(on ? 0.12 : 1, rig.ctx.currentTime, 0.4) }
 
+let hissGain: GainNode | null = null
+/** desis siaran radio di cutscene, 0 = diam. Dipanggil tiap frame selama adegannya berjalan */
+export function hiss(v: number) {
+  if (!rig || (!hissGain && v <= 0)) return
+  if (!hissGain) {
+    const c = rig.ctx, n = c.sampleRate * 3, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0), s = c.createBufferSource(), f = c.createBiquadFilter()
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (Math.random() < 0.0004 ? 3 : 1)
+    f.type = 'bandpass'; f.frequency.value = 1900; f.Q.value = 0.6; hissGain = c.createGain(); hissGain.gain.value = 0; s.buffer = b; s.loop = true; s.connect(f).connect(hissGain).connect(rig.out); s.start()
+  }
+  hissGain.gain.setTargetAtTime(v, rig.ctx.currentTime, 0.06)
+}
+
 /** browser baru mengizinkan suara setelah sentuhan pertama */
 const unlock = () => {
   try { if (!rig) { const ctx = new AudioContext(); setup(ctx); void loadClips(ctx) } if (!document.hidden) void (rig!.ctx as AudioContext).resume() } catch { /* tanpa suara */ }
