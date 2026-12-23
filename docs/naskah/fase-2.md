@@ -12,7 +12,7 @@ Spoiler. Cara baca, singkatan, dan tokoh pendukung sama dengan `fase-1.md`. Musu
 
 **Mengajarkan:** cincin dan roll tepat waktu. **Pesawat:** Alap, tanpa senjata. **Tempat:** ibu kota di tepi laut, senja sampai malam.
 **Target:** lolos dari kota hidup-hidup.
-**Jalannya:** babak A terbang menyusuri gedung tinggi menuju pangkalan. Babak B kota mulai terbungkus dari jalanan ke atas, dan ketinggian aman makin tinggi. Babak C keluar lewat celah antargedung sambil dikejar.
+**Jalannya:** babak A terbang menyusuri gedung tinggi menuju pangkalan. Babak B kota mulai terbungkus dari jalanan ke atas, dan ketinggian aman makin tinggi. Di antara babak B dan C ada cutscene manga. Babak C keluar lewat celah antargedung sambil dikejar.
 **Cincin pertama:** waktu melambat, suara lain hilang, dan jendela rollnya dua kali lebih panjang dari biasa. Tidak ada petunjuk tertulis. Kalau gagal, ulang dari situ. Setelah roll berhasil, pengejar mundur beberapa detik.
 **Gagal:** kena, atau tersentuh damar. **Bintang:** semua roll berhasil; terbang di bawah jembatan layang.
 
@@ -102,17 +102,31 @@ Siaran itu tidak terputus dengan bunyi apa pun. Cuma berhenti, seperti orang yan
 >
 > *Lang, don't. You can't land a jet there, and you know it.*
 
-**GILANG** `2.1-13` **[Babak B]** *(tersenyum ke kamera, senyum paling buruk yang pernah ia buat)*
+Jet Gilang mulai menjauh di depan pemain. Lalu permainan berhenti, dan halaman manga terbuka.
+
+### Tengah: balkon lantai dua belas (cutscene)
+
+*Sembilan panel dengan narator. Teks lengkapnya, gaya, dan gambarnya ada di `vo/2.1-tengah.md`.*
+
+Satu jet keluar dari barisan, pelan sekali. Di bawahnya kota sudah diam, dan cahaya keemasan merayap naik lantai demi lantai.
+
+**GILANG** `2.1-13` *(di kokpitnya, tersenyum, senyum paling buruk yang pernah ia buat)*
 > Aku cuma mau lewat depan jendelanya, Ka. Biar Ibu tahu aku di sini. // Karam... soal foto itu. Maaf, ya. Fotonya bagus, kok.
 >
 > *I'm just going to fly past her window, Raka. So she knows I'm here. // Karam... about that photo. I'm sorry, okay? It's a nice photo.*
 
-Jet Gilang membelok ke arah gedung biru. Di balkon lantai dua belas berdiri seorang perempuan kecil dengan handuk dapur di bahu. Ia mendongak. Ia melambai. Cahaya amber menyala dari bawah dan menutup keduanya dalam waktu yang sama. Tidak ada ledakan. Jet itu tergantung di udara, terbungkus, tepat di depan balkon.
+Tangan Bayu berhenti di saku dadanya. Ia mau menjawab. Tidak ada kata yang keluar.
 
-**TOGAR** `2.1-14` **[Gilang terbungkus]** *(memanggil dengan suara yang makin kecil)*
+Di balkon lantai dua belas gedung biru berdiri seorang perempuan kecil dengan handuk dapur di bahu. Ia mendengar jet itu, dan mendongak. Dari balik kaca, Gilang melihatnya, dan melihat cahaya yang naik di bawahnya. Lantai delapan. Sembilan. Sepuluh.
+
+Ibunya tidak lari. Ia melambai. Di balik kaca, Gilang membalasnya. Cahaya itu sampai, dan menutup keduanya pada saat yang sama. Tidak ada ledakan. Jet itu tergantung di udara, keemasan, tepat di depan balkon, dan tangan mereka masih terangkat.
+
+**TOGAR** `2.1-14` *(cahaya itu memantul di kaca kokpitnya, suaranya makin kecil)*
 > Lang? Lang, sudah, jangan bercanda. Lang...?
 >
 > *Lang? Lang, come on, quit joking. Lang...?*
+
+Raka tidak menjawab. Di barisan mereka sekarang ada satu tempat kosong. Di bawah, cahaya itu belum berhenti. Permainan berlanjut.
 
 ### Babak C: cincin
 

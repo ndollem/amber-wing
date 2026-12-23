@@ -62,6 +62,7 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 | 2026-12-23 | Desain terpilih: Raka 1 dan Bayu 3. Bayu memakai topi penerbang kulit dan kacamata, mulutnya terlihat, matanya tidak. Naskah disesuaikan, dan lima dialog yang berubah disetujui |
 | 2026-12-23 | Naskah Fase 6 dan kedua akhir ceritanya disetujui |
 | 2026-12-23 | Radio saat terbang: teks dua bahasa dengan bunyi pendek, tanpa rekaman suara. Menggantikan keputusan "tiap pilot bersuara dalam bahasanya sendiri" untuk hal yang terdengar |
+| 2026-12-23 | Misi 2.1: kejadian Gilang di tengah misi menjadi panel manga dengan narator, bukan adegan 3D |
 
 ## Tantangan ngarai di misi cerita
 | Misi | Tantangan |
