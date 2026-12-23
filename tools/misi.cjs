@@ -1,4 +1,4 @@
-// Uji sentuh mode cerita di viewport HP, dari layar judul sampai layar hasil: node tools/misi.cjs <outDir> [awal gagal tamat dua duaTamat tiga tigaTamat empat empatTamat]
+// Uji sentuh mode cerita di viewport HP, dari layar judul sampai layar hasil: node tools/misi.cjs <outDir> [awal gagal tamat dua duaTamat tiga tigaTamat empat empatTamat lima limaTamat]
 // Bagian-bagiannya berjalan bersamaan di halaman terpisah: alur awal, gagal lalu ulang, dan tamat.
 const { chromium, devices } = require('playwright')
 ;(async () => {
@@ -90,7 +90,23 @@ const { chromium, devices } = require('playwright')
   await p.goto(`${srv.url}?misi=1.4&langsung=1&pilot=rapi&cepat=8`); await loaded(); await p.waitForSelector('.cs-box', { timeout: 100000 }); check('penutup 1.4', /rekaman terbangmu/.test(await p.textContent('.cs-box'))); await p.tap('.cs-skip')
   await p.waitForSelector('#ms-screen.done'); await p.waitForTimeout(900); await shot('26-hasil-1.4'); check('tiga bintang 1.4', await p.locator('.ms-goals .on').count() === 3); await p.close()
   }
-  const semua = { awal, gagal, tamat, dua, duaTamat, tiga, tigaTamat, empat, empatTamat }, pilih = process.argv.slice(3)
+  // 1.5: tidak membelok = "LULUS" dan ulang dari gerbang kedua; Rem dengan jari; lalu tamat
+  const lima = async () => {
+  const { p, shot, check, loaded, touch, until, btn } = await page()
+  await p.goto(`${srv.url}?misi=1.5&langsung=1&pilot=taat&cepat=8`); await loaded(); await until('nilai hijau sesudah gerbang 2', s => s.grade === 'hijau', 60000); await until('mesin Raka mati', s => s.phase === 'pilih', 60000); check('tidak ada penunjuk saat memilih', !(await p.locator('.ms-mark').isVisible())); await shot('27-pilihan')
+  await p.waitForSelector('#ms-screen.pass', { timeout: 60000 }); check('layar LULUS', /LULUS. Raka Adiwangsa tidak kembali/.test(await p.textContent('#ms-screen'))); await shot('28-lulus')
+  await btn('Ulang dari gerbang kedua').tap(); await until('ulang dari babak pilihan', s => s.checkpoint === 1 && ['ujian', 'pilih'].includes(s.phase) && s.next === 2)
+  // Rem dengan jari saat menuntun
+  await p.goto(`${srv.url}?misi=1.5&langsung=1&dari=2`); await loaded(); const a = await until('menuntun Raka', s => s.phase === 'tuntun' && s.t > 1); check('kaca spion dan Rem tampil', await p.locator('#rear').isVisible() && await p.locator('#brake').isVisible())
+  const r = await p.locator('#brake').boundingBox(); await touch('touchStart', [{ x: r.x + 30, y: r.y + 30, id: 3 }]); await until('tahan Rem = melambat, Raka mendekat', s => s.speed < 96 && s.gap < a.gap); await touch('touchEnd', []); await until('Rem dilepas = laju kembali', s => s.speed > 104); await p.close()
+  }
+  const limaTamat = async () => {
+  const { p, shot, check, loaded, btn } = await page()
+  await p.goto(`${srv.url}?misi=1.5`); await loaded(); await p.waitForSelector('.cs-box'); await p.tap('.cs-skip'); await btn('Terbang').waitFor(); check('bintang disembunyikan sebelum tamat', (await p.textContent('.ms-goals')).replace(/[★\s]/g, '') === '???'); await shot('29-lembar-1.5')
+  await p.goto(`${srv.url}?misi=1.5&langsung=1&pilot=rapi&cepat=10`); await loaded(); await p.waitForSelector('.cs-box', { timeout: 110000 }); check('penutup 1.5', /tinggal dua gerbang lagi/.test(await p.textContent('.cs-box'))); await p.tap('.cs-skip')
+  await p.waitForSelector('#ms-screen.done'); await p.waitForTimeout(900); await shot('30-hasil-1.5'); check('Akhir Fase 1, tiga bintang', /Akhir Fase 1/.test(await p.textContent('#ms-screen')) && await p.locator('.ms-goals .on').count() === 3); await p.close()
+  }
+  const semua = { awal, gagal, tamat, dua, duaTamat, tiga, tigaTamat, empat, empatTamat, lima, limaTamat }, pilih = process.argv.slice(3)
   await Promise.all((pilih.length ? pilih.map(n => semua[n]) : Object.values(semua)).map(f => f().catch(e => { console.log('GAGAL', f.name, e.message); bad.push(f.name) })))
   console.log('galat:', bad); await b.close(); srv.close(); process.exit(bad.length ? 1 : 0)
 })()

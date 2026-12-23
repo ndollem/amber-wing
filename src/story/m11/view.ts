@@ -1,6 +1,6 @@
 // Benda khas misi 1.1: lapangan terbang akademi, delapan gerbang, tiang penanda selat, dan dua perahu nelayan di garis finis.
 import * as THREE from 'three'
-import { COMMON, FRAG, c, type Uniforms } from '../../glsl'
+import { COMMON, FRAG, c, hot, type Uniforms } from '../../glsl'
 import { HAZE, heightAt, rng } from '../../world'
 import { makeProps, type Box } from '../props'
 import { GATE, RUNWAY as R, STRAIT, type Gate, type Line } from './course'
@@ -88,7 +88,7 @@ export function makeGate(scene: THREE.Scene, uniforms: Uniforms, g: Gate, after?
     uniform float uState, uDir; in vec3 q, wp; out vec4 o;
     void main(){
       bool next = uState > 0.5;
-      vec3 dark = ${c('#2b2743')}, lit = next ? ${c('#ffd766')} : ${c('#b98a4e')};
+      vec3 dark = ${c('#2b2743')}, lit = next ? ${hot('#ffd766')} : ${c('#b98a4e')};
       vec3 col = fract((q.z > 0.5 ? q.x : q.y) / 24.0) < 0.5 ? lit : dark;
       if (q.z > 0.5) { col = lit; if (uDir != 0.0) col = fract((q.x * uDir + abs(q.y - ${T}.0)) / 16.0 - (next ? uTime * 1.6 : 0.0)) < 0.5 ? dark : lit; }
       o = vec4(next ? col : haze(col, wp, ${HAZE}.0), 1.0);

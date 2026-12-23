@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { COMMON, FRAG, c, isNight, type Uniforms } from './glsl'
+import { COMMON, FRAG, c, isNight, sunShown, type Uniforms } from './glsl'
 import { rng } from './world'
 
 export function makeSky(scene: THREE.Scene, uniforms: Uniforms) {
@@ -16,7 +16,7 @@ export function makeSky(scene: THREE.Scene, uniforms: Uniforms) {
       // matahari besar, separuh bawah lebih hangat dan bergaris
       vec3 rt = normalize(cross(SUN, vec3(0,1,0))), up = cross(rt, SUN);
       vec2 q = vec2(dot(v, rt), dot(v, up)) / 0.098;
-      float r = length(q); bool front = dot(v, SUN) > 0.0${isNight() ? ' && false' : ''};
+      float r = length(q); bool front = dot(v, SUN) > 0.0${sunShown() === '1.0' ? '' : ` && ${sunShown()} > 0.5`};
       if (front && r < 1.5) col = mix(col, ${c('#fcdc92')}, step(bayer(), 0.75 * (1.5 - r) / 0.5));
       if (front && r < 1.0) {
         col = q.y > -0.12 ? ${c('#fdf4dd')} : ${c('#fce3a6')};

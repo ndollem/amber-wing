@@ -4,6 +4,12 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Mode cerita: misi 1.5, penutup Fase 1
+- Misi 1.5 Ujian Akhir: ujian mengelilingi gunung api, pilihan yang tidak dijelaskan di layar, menuntun Raka yang tanpa mesin lewat kaca spion, menembus awan, dan mendarat berdua.
+- Terus mengikuti ujian berakhir dengan layar hijau "LULUS. Raka Adiwangsa tidak kembali."
+- Tema badai, hujan, petir, dan lapisan awan yang bisa ditembus. Mode lain tidak berubah.
+- Fase 1 bisa dimainkan utuh dari prolog sampai akhir.
+
 ### Mode cerita: misi 1.4
 - Perbaikan dari pemilik game: cahaya di bawah laut kurang terlihat dari kamera belakang. Sekarang lebih jauh di depan jet, lebih lebar, dan menyinari tebing selat.
 - Misi 1.4 Malam Tanpa Lampu: instrumen padam satu per satu, pulang mengikuti lima mercusuar menurut jumlah kilatnya, dua mercusuar palsu, karang, abu, dan cahaya amber yang mengikuti dari bawah laut.

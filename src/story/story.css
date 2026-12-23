@@ -125,3 +125,23 @@
 .ms-note { position: absolute; left: 12px; top: 14px; padding: 8px 12px 9px; background: #efe2c4; color: #2b2743; font-size: 16px; font-weight: 700; transform: rotate(-2deg); box-shadow: 3px 3px #0008 }
 .ms-ash { position: absolute; inset: 0; background: radial-gradient(#1b1520 20%, #0b080e 90%); opacity: 0 }
 .ms-blink { position: absolute; left: 0; top: 0; width: 54px; height: 54px; background: radial-gradient(#ffd766 0 18%, #d9953f80 40%, transparent 68%) }
+
+/* 1.5: lampu nilai, jarak Raka, abu, petir */
+.mode-cerita.ms-exam.ms-fly #ms-hud.on { visibility: hidden }
+.ms-grade { position: absolute; left: 12px; top: 12px; display: flex; align-items: center; gap: 9px; padding: 6px 11px; background: #1c1e39d9; border: 2px solid #f6e7d8; font-size: 15px }
+.ms-grade i { width: 20px; height: 20px; border: 2px solid #1c1e39; background: #ffb03a }
+.ms-grade i.hijau { background: #5fe39a; box-shadow: 0 0 0 3px #5fe39a60 }
+.ms-grade i.merah { background: #ff3a22; box-shadow: 0 0 0 3px #ff3a2260 }
+.ms-gapbar { position: absolute; left: 50%; bottom: 18px; width: 250px; margin-left: -125px; height: 14px; border: 2px solid #f6e7d8; background: linear-gradient(90deg, #7c2238 0 18%, #2fae6a 18% 50%, #a8642a 50% 73%, #7c2238 73%) }
+.ms-gapbar i { position: absolute; top: -6px; width: 6px; height: 22px; margin-left: -3px; background: #fff; outline: 1px solid #1c1e39 }
+.ms-gapbar b { position: absolute; left: 0; right: 0; bottom: 20px; text-align: center; white-space: nowrap; font-size: 15px; color: #ff8a5c; text-shadow: 1px 1px #1c1e39, -1px -1px #1c1e39, 1px -1px #1c1e39, -1px 1px #1c1e39 }
+.ms-gapbar.ok b { color: #8ff5bb }
+.ms-grade[hidden], .ms-gapbar[hidden] { display: none }
+.ms-ash2, .ms-flash { position: absolute; inset: 0; opacity: 0 }
+.ms-ash2 { background: radial-gradient(#4a3f45 10%, #2a2229 80%) }
+.ms-ash2.up { background: #cdb3a6 }
+.ms-flash { background: #fff3dc }
+.mode-cerita.ms-lead.ms-fly #brake { display: block }
+.mode-cerita.ms-lead.ms-fly #rear { display: block; left: 12px; top: 62px; margin: 0; width: 190px; height: 80px }
+#ms-screen.pass { background: #0d2b1ce8 }
+#ms-screen.pass h2 { color: #5fe39a }

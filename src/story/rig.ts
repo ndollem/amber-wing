@@ -91,7 +91,7 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
     pin(n: HTMLElement, p: THREE.Vector3, edge: boolean) {
       const ok = onScreen(camera, p, v)
       n.hidden = !ok && !edge; if (n.hidden) return
-      const x = ((v.x + 1) * innerWidth) / 2, m = ok ? 0 : 52 // tulisan di tepi jangan terpotong
+      const x = ((v.x + 1) * innerWidth) / 2, m = ok ? 0 : Math.max(52, n.offsetWidth / 2 + 8) // tulisan di tepi jangan terpotong
       n.classList.toggle('edge', !ok); n.style.transform = `translate(${Math.min(innerWidth - m, Math.max(m, x))}px,${((1 - v.y) * innerHeight) / 2}px) translate(-50%,-50%)`
     },
     /** gambar satu frame, termasuk tombol burner */

@@ -30,6 +30,22 @@ setCutscenePlayer(({ id, root, signal }) => {
 
 ## Hasil
 
+### 1.5 (2026-12-23)
+**Yang dibuat.** Misi 1.5 utuh, tema badai, dan `clouds.ts`. Dengan ini Fase 1 lengkap.
+
+**Diuji.** Pilot uji: 96 penerbangan di tiga tingkat. Angka 1.1 sampai 1.4 persis sama. Sentuhan di viewport HP lolos, termasuk Rem saat menuntun dan akhir "LULUS".
+
+**Keputusan kecil.**
+- Naskah menulis "gerbang di kanan, Raka di kiri". Gunungnya karena itu selalu di kiri, dan Raka jatuh ke arahnya.
+- Lembar misi menyebut sekitar 6 menit. Terbangnya sekitar 3,5 menit; sisanya cutscene pembuka dan penutup.
+- Jarak ideal 60-150 m di lembar misi dibulatkan menjadi 55-150 m di batang jarak.
+- "Menembus puncak awan" tanpa mesin dijelaskan lewat lorong udara panas dari gunung.
+- Bug yang ditemukan dan diperbaiki: mengulang saat menuntun bisa langsung gagal lagi karena letak Raka belum dipindahkan. Sekarang ada pemeriksaannya di pilot uji.
+- Dua jet lain di formasi tidak diberi nama, karena Gilang ada di menara.
+- Naskah menyebut satu bintang (Raka tanpa goresan). Dua lainnya: Raka pulang, dan tidak pernah kehilangan Raka.
+
+**Belum beres.** Fps di HP sungguhan belum diketahui; 1.5 punya paling banyak gumpalan awan. Fase 2 belum dimulai.
+
 ### 1.4 (2026-12-23)
 **Penilaian pemilik game:** "overall sudah OK", kecuali cahaya di laut yang kurang terlihat dari kamera belakang. Sudah diperbaiki.
 

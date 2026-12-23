@@ -150,6 +150,41 @@ Terbang ke mercusuar pertama dengan instrumen lengkap, lalu semuanya padam dan p
 
 Alamat uji: `?misi=1.4`. `&sim=7&kilat=4` membekukan gambar 7 detik setelah mercusuar 4, `&nyala=1` menunggu sampai mercusuar berikutnya menyala.
 
+### 1.5 Ujian Akhir
+Sekitar 3,5 menit terbang, dengan titik ulang di tiap babak. Angka di `src/story/m15/exam.ts`, bagian per tingkat di kolom `lead` `src/difficulty.ts`.
+
+| Babak | Isi | Titik ulang |
+|---|---|---|
+| A. Ujian | Garis lurus 2,9 km dengan gunung di kiri depan, lalu gerbang di lingkaran 2.250 m. Nilai menjadi hijau di gerbang 2 | awal |
+| B. Pilihan | Mesin Raka mati 8 detik setelah gerbang 2. Tidak ada tulisan atau penunjuk. Masuk 210 m ke arah gunung = keluar jalur, nilai merah. 46 detik di jalur = "LULUS. Raka Adiwangsa tidak kembali." | gerbang 2 |
+| C. Menuntun | Raka ditemukan dalam jarak 190 m, lalu setengah putaran gunung melewati kolom abu dan batu pijar, celah abu, lorong udara panas, menembus awan di 455 m | tempat Raka ditemukan, lalu di atas awan |
+| D. Mendarat | Masuk dari barat di bawah 330 m. Sisanya berjalan sendiri: Raka dulu, lalu pemain | |
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Laju layang Raka saat datar (m/detik) | 110 | 108 | 106 |
+| Angin yang mengubah lajunya (m/detik) | 6 | 10 | 14 |
+| Jarak yang dianggap hilang (m), gagal setelah 6 detik | 260 | 220 | 190 |
+| Turun yang terlalu curam untuk Raka (m/detik) | 34 | 28 | 23 |
+| Jeda antar batu pijar (detik) | 4,4 | 3,2 | 2,3 |
+
+- **Menuntun**: Alap melaju 112 m/detik, Rem 85, burner 150. Raka menempuh jejak pemain persis. Lajunya bertambah kalau jejaknya menurun, berkurang kalau menanjak. Kaca spion dan batang jarak menunjukkan letaknya; hijau = 55-150 m.
+- **Goresan**: jejak pemain masuk kolom abu, batu mengenai Raka, atau turun terlalu curam. Batu yang mengenai pemain hanya memperlambat.
+- **Bintang disembunyikan** di lembar misi sampai tamat, karena akan membocorkan pilihannya.
+- Jalan pulang disusun dari tempat Raka ditemukan, jadi membelok cepat atau lambat sama panjangnya.
+
+| Pilot uji (pulang, tanpa goresan) | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Rapi | 1/1, 1 | 1/1, 1 | 1/1, 1 |
+| Biasa, ragu 14 detik | 10/10, 10 | 10/10, 10 | 10/10, 10 |
+| Goyah, ragu 30 detik | 10/10, 10 | 10/10, 9 | 10/10, 4 |
+| Tidak pernah mengatur jarak | 10/10, 10 | gagal sekali, lalu 10/10 | gagal sekali atau lebih, lalu 10/10 |
+| Taat, tidak pernah membelok | selalu "LULUS" | selalu | selalu |
+
+**Tema badai** (`setTheme('badai')`): kelabu di bawah awan, kembali ke warna asli lewat `uClear` saat menembusnya. `clouds.ts` berisi kepulan, lapisan awan, dan hujan untuk misi lain.
+
+Alamat uji: `?misi=1.5&babak=cari&sim=6` membekukan gambar 6 detik setelah babak itu dimulai (ujian, pilih, cari, tuntun, atas, landas, mendarat). `&dari=2` mulai dari menuntun.
+
 ## Mode ngarai
 
 Angka rasa ada di `src/canyon/tune.ts`. Dibuka lewat tombol "Tantangan ngarai" di layar judul, atau `?mode=ngarai`.

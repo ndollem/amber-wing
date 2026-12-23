@@ -19,6 +19,8 @@ export interface Tuning {
   /** balapan (misi 1.1): waktu per ruas dikali waktu jelajah, denda gerbang terlewat (detik), kelonggaran gerbang (m), pengali laju lawan, detik burner sampai mesin batuk, bantuan di selat 0..1 */
   race: { time: number; /** sisa waktu paling banyak yang boleh dibawa ke ruas berikutnya (detik) */ carry: number; miss: number; slack: number; rival: number; heat: number; strait: number }
   /** lapangan tembak (misi 1.2): bidikan ditarik ke sasaran dalam jarak ini, sasaran roboh oleh ledakan di sebelahnya, dan jarak ledakan yang ikut menyulut gudang (m) */
+  /** menuntun Raka (misi 1.5): laju layangnya saat datar (m/detik), jarak yang dianggap hilang (m), laju turun yang terlalu curam (m/detik), jeda antar batu pijar (detik), dan kuatnya angin yang mengubah lajunya (m/detik) */
+  lead: { wind: number; glide: number; far: number; steep: number; rocks: number }
   /** malam (misi 1.4): bahan bakar tiap ruas dikali waktu jelajah, jarak sampai ke mercusuar (m), bantuan menjauhi karang (m/detik), catatan jumlah kedip di layar */
   night: { fuel: number; reach: number; nudge: number; note: boolean }
   /** duel (misi 1.3): jendela roll misil latihan (detik sisa), tombol Roll menyala saat waktunya, jatah dan isi ulang flare (detik), pengali lama misil, dan kunci ke Raka: detik, sudut (rad), lincahnya Raka */
@@ -35,6 +37,7 @@ export const TUNING: Record<Level, Tuning> = {
     chase: { wait: 6, warn: 1.7, beam: 9 },
     clock: { start: 14, gain: 1.25 },
     race: { time: 1.45, carry: 9, miss: 2, slack: 24, rival: 0.95, heat: 5.5, strait: 1 },
+    lead: { wind: 6, glide: 110, far: 260, steep: 34, rocks: 4.4 },
     night: { fuel: 2.3, reach: 300, nudge: 18, note: true },
     duel: { early: 1.25, late: 0.1, cue: true, flares: 3, reload: 14, eta: 1.15, lock: 1.5, cone: 0.2, weave: 0.8 },
     range: { magnet: 26, splash: 32, chain: 62, fog: 85, lead: true },
@@ -47,6 +50,7 @@ export const TUNING: Record<Level, Tuning> = {
     chase: { wait: 4, warn: 1.3, beam: 10 },
     clock: { start: 10, gain: 1.08 },
     race: { time: 1.24, carry: 6, miss: 4, slack: 12, rival: 1.02, heat: 4.5, strait: 0.55 },
+    lead: { wind: 10, glide: 108, far: 220, steep: 28, rocks: 3.2 },
     night: { fuel: 1.7, reach: 240, nudge: 9, note: true },
     duel: { early: 1.05, late: 0.12, cue: true, flares: 2, reload: 16, eta: 1, lock: 2, cone: 0.15, weave: 1.05 },
     range: { magnet: 15, splash: 25, chain: 62, fog: 105, lead: true },
@@ -59,6 +63,7 @@ export const TUNING: Record<Level, Tuning> = {
     chase: { wait: 2.4, warn: 1, beam: 11 },
     clock: { start: 7, gain: 0.92 },
     race: { time: 1.1, carry: 4, miss: 5, slack: 8, rival: 1.055, heat: 4, strait: 0.2 },
+    lead: { wind: 14, glide: 106, far: 190, steep: 23, rocks: 2.3 },
     night: { fuel: 1.35, reach: 190, nudge: 0, note: false },
     duel: { early: 0.9, late: 0.15, cue: false, flares: 2, reload: 18, eta: 0.85, lock: 2.6, cone: 0.12, weave: 1.3 },
     range: { magnet: 0, splash: 18, chain: 0, fog: 120, lead: false },

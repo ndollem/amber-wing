@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { COMMON, FRAG, c, hot, isNight, type Uniforms } from './glsl'
+import { COMMON, FRAG, c, hot, isNight, sunShown, type Uniforms } from './glsl'
 import { HAZE, VIEW, rng } from './world'
 
 export function makeSea(scene: THREE.Scene, uniforms: Uniforms) {
@@ -37,7 +37,7 @@ export function makeSea(scene: THREE.Scene, uniforms: Uniforms) {
       vec3 r = reflect(v, n);
       float s = dot(normalize(r.xz), normalize(SUN.xz)) - abs(r.y - SUN.y) * 0.35;
       col = haze(col, wp, ${HAZE}.0);
-      if (${isNight() ? 'false && ' : ''}s > 0.972 - 0.03 * smoothstep(600.0, 3000.0, far) && depth > 1.0) col = mix(col, ${c('#fdeec4')}, 1.0 - 0.6 * smoothstep(0.5, 1.0, far / ${VIEW}.0));
+      if (${sunShown() === '1.0' ? '' : `${sunShown()} > 0.5 && `}s > 0.972 - 0.03 * smoothstep(600.0, 3000.0, far) && depth > 1.0) col = mix(col, ${c('#fdeec4')}, 1.0 - 0.6 * smoothstep(0.5, 1.0, far / ${VIEW}.0));
 ${isNight() ? /* glsl */ `
       if (uGlow.w > 0.01 && depth > 1.0) { // cahaya di bawah laut: lembut, berdenyut, dan pecah oleh riak
         vec2 e = p - uGlow.xz; float r = length(e) / uGlow.y + (a.g - 0.5) * 0.7 + (b.b - 0.5) * 0.35;

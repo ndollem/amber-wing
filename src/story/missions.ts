@@ -2,6 +2,7 @@
 // Daftar ini hanya memuat fase yang sedang dibuat, supaya judul fase berikutnya tidak terbaca lebih dulu.
 import { load as loadM13 } from './m13/main'
 import { load as loadM14 } from './m14/main'
+import { load as loadM15 } from './m15/main'
 import type { Key } from '../i18n'
 import type { Level } from '../difficulty'
 import { load as loadM11 } from './m11/main'
@@ -26,12 +27,12 @@ export interface MissionStage {
   retry(): void
   pause(on: boolean): void
 }
-export interface Mission { id: MissionId; load?: (host: MissionHost) => MissionStage | null }
+export interface Mission { id: MissionId; /** bintangnya disembunyikan sampai tamat, karena akan membocorkan cerita */ secret?: boolean; load?: (host: MissionHost) => MissionStage | null }
 export const MISSIONS: Mission[] = [
   { id: '1.1', load: loadM11 },
   { id: '1.2', load: loadM12 },
   { id: '1.3', load: loadM13 },
-  { id: '1.4', load: loadM14 }, { id: '1.5' },
+  { id: '1.4', load: loadM14 }, { id: '1.5', load: loadM15, secret: true },
 ]
 /** cutscene yang diputar sebelum pembuka misi, sekali saja */
 export const BEFORE: Partial<Record<MissionId, string>> = { '1.1': '0-prolog' }

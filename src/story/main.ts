@@ -60,7 +60,7 @@ export function startStory(signal: AbortSignal, leave: () => void) {
     show('brief', () => [
       row('ms-sheet',
         el('h2', '', `${mission.id}  ${t(`m${mission.id}` as Key)}`), el('p', 'ms-where', k('where')), el('p', 'ms-goal', k('goal')),
-        row('ms-goals', ...[0, 1, 2].map(i => { const n = el('p', (p?.stars ?? 0) & (1 << i) ? 'on' : ''); n.append(el('i', '', '★'), el('span', '', k(`star${i}`))); return n })),
+        row('ms-goals', ...[0, 1, 2].map(i => { const n = el('p', (p?.stars ?? 0) & (1 << i) ? 'on' : ''); n.append(el('i', '', '★'), el('span', '', mission.secret && !p ? '?' : k(`star${i}`))); return n })),
         el('p', 'ms-tip', k('tip')), levels(),
         row('ms-acts', button(t('story.back'), board), button(t('story.watch'), async () => { if (await scene(`${mission.id}-buka`)) briefing() }), button(t('story.fly'), () => fly(false), 'go'))),
     ])
@@ -72,7 +72,7 @@ export function startStory(signal: AbortSignal, leave: () => void) {
     show('stop', () => [el('h2', '', t('story.pause')), row('ms-col', button(t('story.resume'), () => { stage?.pause(false); show('', null) }, 'go'), button(t('story.restart'), () => fly(true)), button(t('story.quit'), board))])
   }
   function failed(checkpoint: number, reason: Key = 'story.fail', again?: Key) {
-    show('stop bad', () => [el('h2', '', t(reason)), row('ms-col', button(again ? t(again) : checkpoint ? t('story.gate', { n: checkpoint }) : t('story.restart'), () => { stage?.retry(); show('', null) }, 'go'), ...(checkpoint || again ? [button(t('story.restart'), () => fly(true))] : []), button(t('story.quit'), board))])
+    show(reason === 'm15.passed' ? 'stop pass' : 'stop bad', () => [el('h2', '', t(reason)), row('ms-col', button(again ? t(again) : checkpoint ? t('story.gate', { n: checkpoint }) : t('story.restart'), () => { stage?.retry(); show('', null) }, 'go'), ...(checkpoint || again ? [button(t('story.restart'), () => fly(true))] : []), button(t('story.quit'), board))])
   }
   async function won(o: Outcome) {
     const close = `${mission.id}-tutup`, record = saveResult(mission.id, o.stars, o.time)
@@ -80,7 +80,7 @@ export function startStory(signal: AbortSignal, leave: () => void) {
     if (!seen(close) && !(await scene(close))) return
     const at = MISSIONS.indexOf(mission), next = MISSIONS[at + 1]
     show('done', () => [
-      el('h2', '', t('story.done')), el('p', '', `${mission.id}  ${t(`m${mission.id}` as Key)}, ${t(`level.${level()}`)}`),
+      el('h2', '', t(mission.id === '1.5' ? 'story.phaseEnd' : 'story.done')), el('p', '', `${mission.id}  ${t(`m${mission.id}` as Key)}, ${t(`level.${level()}`)}`),
       row('ms-goals', ...o.stars.map((s, i) => { const n = el('p', s ? 'on' : ''); n.style.animationDelay = `${i * 0.18}s`; n.append(el('i', '', '★'), el('span', '', t(`m${mission.id}.star${i}` as Key))); return n })),
       el('p', 'ms-time', `${o.time === undefined ? '' : t('story.time', { t: clock(o.time) })}${o.rank ? `, ${t('story.rank', { n: o.rank })}` : ''}${record ? `. ${t('story.record')}!` : ''}`),
       row('ms-acts', button(t('story.again'), () => fly(true)), button(t('story.next'), () => { if (next?.load) { mission = next; void enter() } else board() }, 'go')),
