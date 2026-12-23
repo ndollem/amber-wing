@@ -26,7 +26,7 @@ def tebal(m, n=1, diag=True):
 
 def garis(m, bawah=1):
     """garis tepi 2 pixel yang celah sempitnya tertutup, supaya latar tidak mengintip di antara huruf"""
-    t = np.pad(tebal(m, 2) | geser(tebal(m, 2), 0, bawah), 6); return (~tebal(~tebal(t, 3), 3))[6:-6, 6:-6]
+    t = np.pad(tebal(m, 2) | geser(tebal(m, 2), 0, bawah), 6); t = ~tebal(~tebal(t, 3), 3); g = Image.fromarray((t * 255).astype('uint8')); ImageDraw.floodfill(g, (0, 0), 128); return (np.array(g) != 128)[6:-6, 6:-6]  # lubang yang terkurung ikut terisi
 
 geser = lambda m, dx, dy: np.pad(m, ((8, 8), (8, 8)))[8 - dy:8 - dy + m.shape[0], 8 - dx:8 - dx + m.shape[1]]
 class Kanvas:
