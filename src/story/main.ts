@@ -6,7 +6,7 @@ import { beep } from '../sound'
 import { $, wirePanel } from '../stage'
 import { playCutscene } from './cutscene'
 import { loadManga } from './manga'
-import { BEFORE, MISSIONS, type Mission, type MissionStage, type Outcome } from './missions'
+import { BEFORE, MISSIONS, OPEN_ALL, type Mission, type MissionStage, type Outcome } from './missions'
 import { makeRadio } from './radio'
 import { markSeen, progress, saveResult, seen } from './save'
 import './story.css'
@@ -39,7 +39,7 @@ export function startStory(signal: AbortSignal, leave: () => void) {
     show('board', () => [
       row('ms-head', button(t('story.back'), leave, 'ms-back'), el('h2', '', t('story.phase')), levels()),
       row('ms-cards', ...MISSIONS.map((m, i) => {
-        const p = progress(m.id), ready = !!m.load, before = i === 0 || !!progress(MISSIONS[i - 1].id), b = button('', () => { mission = m; void enter() }, 'ms-card') as HTMLButtonElement
+        const p = progress(m.id), ready = !!m.load, before = OPEN_ALL || i === 0 || !!progress(MISSIONS[i - 1].id), b = button('', () => { mission = m; void enter() }, 'ms-card') as HTMLButtonElement
         b.disabled = !ready || !before
         b.append(el('small', 'ms-no', m.id), el('b', '', t(`m${m.id}` as Key)), ready && before ? stars(p?.stars ?? 0) : el('span', 'ms-stars'), el('small', '', !ready ? t('story.soon') : !before ? t('story.locked') : p ? (p.best[level()] ? t('story.best', { t: clock(p.best[level()]!) }) : t('story.finished')) : t('story.new')))
         return b

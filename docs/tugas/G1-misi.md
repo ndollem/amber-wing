@@ -47,6 +47,11 @@ Sumbernya `manga/daftar-cutscene.json` di branch sesi manga. Formatnya dijelaska
 
 ## Hasil
 
+### Masa uji: semua misi terbuka (2026-12-23)
+**Yang dibuat.** `OPEN_ALL` di `missions.ts` membuka semua misi. Kemajuan tersimpan tidak disentuh. Kembalikan ke `false` sebelum rilis, dan pulihkan pemeriksaan "misi lain masih terkunci" di bagian `awal`.
+
+**Diuji.** Bagian `meja` di `tools/misi.cjs` memainkan 1.5 dengan mouse dan papan tombol tanpa layar sentuh. Ini Chromium di Linux, bukan Mac sungguhan.
+
 ### Pemutar cutscene manga (2026-12-23)
 **Yang dibuat.** `manga.ts`, `manga-kamera.ts`, `tools/ambil-manga.py`, dan bagian `manga` di `tools/misi.cjs`.
 

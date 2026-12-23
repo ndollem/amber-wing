@@ -4,6 +4,10 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Mode cerita: masa uji
+- Semua misi Fase 1 terbuka tanpa menamatkan misi sebelumnya, supaya bisa diuji di perangkat mana pun. Bintang dan waktu yang tersimpan tidak berubah. Matikan lewat `OPEN_ALL` di `src/story/missions.ts` sebelum rilis.
+- Perbaikan di komputer: menekan spasi di misi tanpa kamera atas diam-diam mengganti cara kemudi. Sekarang spasi hanya berfungsi di misi yang punya kamera atas (1.2).
+
 ### Mode cerita: pemutar cutscene manga
 - Game membaca daftar cutscene dari sesi manga. Adegan yang gambar dan suaranya sudah lengkap (`siap`) tampil sebagai halaman manga: panel terbuka mengikuti suara narator, dengan subtitle dua bahasa. Sentuh untuk ke panel berikutnya, tahan untuk melewati.
 - Adegan yang belum siap, atau yang berkasnya gagal dimuat, tetap memakai dialog teks. Jadi adegan bisa masuk satu per satu. Saat ini belum ada yang siap.

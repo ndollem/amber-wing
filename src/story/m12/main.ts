@@ -21,7 +21,7 @@ export function load(host: MissionHost): MissionStage | null {
   const { radio, signal } = host, q = new URLSearchParams(location.search), num = (k: string, d: number) => Number(q.get(k) ?? d)
   let mode: 'latar' | 'main' = 'latar', topT = 0, out = 0, fled = -1, calm = 0, wisp = 0, coached = false, coachedLow = false, nagged = 0, look = 0, focus = 0
   const range = new Range(savedLevel())
-  const rig = makeRig(host, { shape: coast, bare: sandy, flight: () => range.f, canRoll: () => mode === 'main', missile: fire })
+  const rig = makeRig(host, { top: true, shape: coast, bare: sandy, flight: () => range.f, canRoll: () => mode === 'main', missile: fire })
   if (!rig) return null
   const { scene, uniforms, jet, fx, input, msg, say, camera } = rig, view = makeRange(scene, uniforms, range.targets), hud = $('ms-hud')
   const none = { list: [] } as unknown as Enemies // tidak ada musuh di misi ini

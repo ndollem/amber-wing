@@ -34,5 +34,7 @@ export const MISSIONS: Mission[] = [
   { id: '1.3', load: loadM13 },
   { id: '1.4', load: loadM14 }, { id: '1.5', load: loadM15, secret: true },
 ]
+/** masa uji: semua misi bisa dibuka tanpa menamatkan misi sebelumnya. Kembalikan ke false sebelum rilis */
+export const OPEN_ALL = true
 /** cutscene yang diputar sebelum pembuka misi, sekali saja */
 export const BEFORE: Partial<Record<MissionId, string>> = { '1.1': '0-prolog' }

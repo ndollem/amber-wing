@@ -6,7 +6,7 @@ const HOLD_MS = 180
 /** gerak pointer kamera atas dibanding gerak jari; < 1 = lebih halus */
 const AIM_GAIN = 0.75
 export function makeInput(canvas: HTMLElement, fire: HTMLElement, view: HTMLElement, missile: HTMLElement, flare: HTMLElement,
-  on: { roll: () => void; missile: () => void; flare: () => void; heading: () => number; urgent: () => boolean; /** kamera hanya belakang dan atas */ noCockpit?: boolean }, signal?: AbortSignal) {
+  on: { roll: () => void; missile: () => void; flare: () => void; heading: () => number; urgent: () => boolean; /** kamera hanya belakang dan atas */ noCockpit?: boolean; /** kamera hanya belakang */ noTop?: boolean }, signal?: AbortSignal) {
   const inp: Input & { used: boolean } = { x: 0, y: 0, ax: 0, ay: 0, burner: false, top: false, cockpit: false, used: false }
   let id = -1, ox = 0, oy = 0, px = 0, py = 0, timer = 0, fresh = true
   const aimTo = (x: number, y: number) => { const w = (innerWidth / innerHeight) * 0.85; inp.ax = clamp(x, -w, w); inp.ay = clamp(y, -0.8, 0.8) }
@@ -51,6 +51,7 @@ export function makeInput(canvas: HTMLElement, fire: HTMLElement, view: HTMLElem
   missile.addEventListener('pointerdown', () => { inp.used = true; on.missile() }, { signal })
   flare.addEventListener('pointerdown', () => { inp.used = true; on.flare() }, { signal })
   const toggle = () => {
+    if (on.noTop) return // tombol Kamera tersembunyi, tetapi spasi tetap bisa ditekan
     // belakang -> kokpit -> atas -> belakang
     if (inp.top) inp.top = false; else if (inp.cockpit || on.noCockpit) { inp.cockpit = false; inp.top = true } else inp.cockpit = true
     inp.used = true

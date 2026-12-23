@@ -1,4 +1,4 @@
-// Uji sentuh mode cerita di viewport HP, dari layar judul sampai layar hasil: node tools/misi.cjs <outDir> [awal gagal tamat dua duaTamat tiga tigaTamat empat empatTamat lima limaTamat manga]
+// Uji sentuh mode cerita di viewport HP, dari layar judul sampai layar hasil: node tools/misi.cjs <outDir> [awal gagal tamat dua duaTamat tiga tigaTamat empat empatTamat lima limaTamat meja manga]
 // Bagian-bagiannya berjalan bersamaan di halaman terpisah: alur awal, gagal lalu ulang, dan tamat.
 const { chromium, devices } = require('playwright')
 ;(async () => {
@@ -16,7 +16,7 @@ const { chromium, devices } = require('playwright')
   const awal = async () => {
   const { p, shot, check, loaded, touch, read, until, btn } = await page()
   await p.goto(srv.url); await loaded(); await p.waitForTimeout(800); await shot('01-judul')
-  await p.tap('#to-story'); await loaded(); await p.waitForTimeout(1200); await shot('02-daftar'); check('misi lain masih terkunci', await p.locator('.ms-card:disabled').count() === 4)
+  await p.tap('#to-story'); await loaded(); await p.waitForTimeout(1200); await shot('02-daftar'); check('semua misi terbuka selama masa uji', await p.locator('.ms-card:enabled').count() === 5)
   // pertama kali: prolog, pembuka, lalu lembar misi
   await p.locator('.ms-card').first().tap(); await p.waitForSelector('.cs-box'); await p.waitForTimeout(300); await shot('03-prolog')
   for (let i = 0; i < 5; i++) { await p.waitForTimeout(260); await p.touchscreen.tap(400, 250) }
@@ -108,6 +108,22 @@ const { chromium, devices } = require('playwright')
   await p.goto(`${srv.url}?misi=1.5&langsung=1&pilot=rapi&cepat=10`); await loaded(); await p.waitForSelector('.cs-box', { timeout: 110000 }); check('penutup 1.5', /tinggal dua gerbang lagi/.test(await p.textContent('.cs-box'))); await p.tap('.cs-skip')
   await p.waitForSelector('#ms-screen.done'); await p.waitForTimeout(900); await shot('30-hasil-1.5'); check('Akhir Fase 1, tiga bintang', /Akhir Fase 1/.test(await p.textContent('#ms-screen')) && await p.locator('.ms-goals .on').count() === 3); await p.close()
   }
+  // komputer: mouse dan papan tombol, tanpa layar sentuh. Kemajuan lama di perangkat harus utuh
+  const meja = async () => {
+  const c = await b.newContext({ viewport: { width: 1280, height: 720 }, locale: 'id-ID' }), p = await c.newPage(), KEY = 'amber-wing.cerita', old = JSON.stringify({ v: 1, m: { '1.1': { stars: 5, best: { kadet: 88.5 } } }, seen: ['0-prolog', '1.1-buka'] })
+  p.on('pageerror', e => bad.push(e.message)); const check = (l, ok) => { console.log(ok ? 'OK   ' : 'GAGAL', l); if (!ok) bad.push(l) }, loaded = () => p.waitForSelector('#load', { state: 'detached', timeout: 60000 })
+  const read = async () => JSON.parse(await p.getAttribute('canvas', 'data-state') || '{}'), until = async (l, ok, ms = 25000) => { const t0 = Date.now(); let s; do { s = await read(); if (ok(s)) break; await p.waitForTimeout(200) } while (Date.now() - t0 < ms); console.log('     ', JSON.stringify(s)); check(l, ok(s)); return s }
+  await p.goto(srv.url); await loaded(); await p.evaluate(([k, v]) => localStorage.setItem(k, v), [KEY, old]); await p.reload(); await loaded()
+  await p.click('#to-story'); await loaded(); await p.waitForSelector('.ms-card'); check('mouse: semua misi terbuka', await p.locator('.ms-card:enabled').count() === 5)
+  check('bintang dan waktu lama utuh', await p.locator('.ms-card').first().locator('.ms-stars .on').count() === 2 && await p.evaluate(k => localStorage.getItem(k), KEY) === old); await p.screenshot({ path: `${out}/40-meja-daftar.png` })
+  await p.locator('.ms-card').nth(4).click(); await p.waitForSelector('.cs-box'); await p.click('.cs-skip'); await p.locator('#ms-screen button', { hasText: 'Terbang' }).click()
+  await p.mouse.move(640, 360); const a = await until('mouse: 1.5 langsung terbang', s => s.phase === 'ujian' && s.t > 0.5)
+  await p.mouse.move(900, 360); const r = await until('mouse ke kanan = belok kanan', s => s.yaw < a.yaw - 0.1); await p.mouse.move(640, 360)
+  await p.keyboard.press('Space'); await p.mouse.move(380, 360); await until('spasi tidak mengacaukan kemudi, mouse ke kiri = belok kiri', s => s.yaw > r.yaw + 0.05); await p.mouse.move(640, 360)
+  await p.screenshot({ path: `${out}/41-meja-terbang.png` }); await p.keyboard.press('Escape'); check('Esc = jeda', await p.locator('#ms-screen.stop').isVisible())
+  await p.goto(`${srv.url}?misi=1.5&langsung=1&dari=2`); await loaded(); await p.mouse.move(640, 360); await until('menuntun Raka di komputer', s => s.phase === 'tuntun' && s.t > 0.5)
+  await p.keyboard.down('KeyS'); await until('tahan S = Rem', s => s.speed < 96); await p.keyboard.up('KeyS'); await p.mouse.down(); await until('tahan klik = afterburner', s => s.speed > 120); await p.mouse.up(); await c.close()
+  }
   // cutscene manga dengan bahan tiruan. Siapkan dulu: python3 tools/ambil-manga.py --uji 1.1-buka --ke dist/manga
   const manga = async () => {
   const { p, shot, check, loaded, touch } = await page(), t = async () => Number(await p.getAttribute('.cs-root', 'data-t')), url = `${srv.url}?mode=cerita&cs=1.1-buka`
@@ -118,7 +134,7 @@ const { chromium, devices } = require('playwright')
   await p.route('**/lembar-1.webp', r => r.abort()); await p.goto(url); await loaded(); await p.waitForSelector('.cs-box', { timeout: 60000 }); check('gambar gagal dimuat = tampil sebagai teks', /paling ujung/.test(await p.textContent('.cs-box')) && await p.locator('.mg-page').count() === 0); await p.unroute('**/lembar-1.webp')
   await p.goto(`${srv.url}?mode=cerita&cs=1.2-buka`); await loaded(); await p.waitForSelector('.cs-box', { timeout: 60000 }); check('adegan yang belum siap tetap memakai teks', /Ambil dua/.test(await p.textContent('.cs-box'))); await p.close()
   }
-  const semua = { awal, gagal, tamat, dua, duaTamat, tiga, tigaTamat, empat, empatTamat, lima, limaTamat, manga }, pilih = process.argv.slice(3)
+  const semua = { awal, gagal, tamat, dua, duaTamat, tiga, tigaTamat, empat, empatTamat, lima, limaTamat, meja, manga }, pilih = process.argv.slice(3)
   await Promise.all((pilih.length ? pilih.map(n => semua[n]) : Object.values(semua).filter(f => f !== manga)).map(f => f().catch(e => { console.log('GAGAL', f.name, e.message); bad.push(f.name) })))
   console.log('galat:', bad); await b.close(); srv.close(); process.exit(bad.length ? 1 : 0)
 })()
