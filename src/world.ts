@@ -59,6 +59,8 @@ export function fbm(u: number, v: number, p: number, oct: number, s: number) {
 const H = new Float32Array(N * N)
 /** pengisi peta tinggi (N x N, baris = z) */
 export type Shape = (H: Float32Array) => void
+/** true = tanpa pohon, misalnya landasan */
+export type Bare = (x: number, z: number) => boolean
 const FOREST = new Float32Array(N * N)
 const SPECIES = new Float32Array(N * N)
 
@@ -69,7 +71,8 @@ function bilinear(f: Float32Array, x: number, z: number) {
 }
 export const heightAt = (x: number, z: number) => bilinear(H, x, z)
 
-const islands: Shape = H => {
+/** kepulauan mode bebas; misi boleh memanggilnya lalu mengubah sebagian tanah */
+export const islands: Shape = H => {
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
     let u = i / N, v = j / N
     const wu = u + 0.028 * fbm(u, v, 6, 3, 1), wv = v + 0.028 * fbm(u, v, 6, 3, 5)
@@ -86,7 +89,7 @@ const islands: Shape = H => {
   }
 }
 
-function buildMaps(shape: Shape) {
+function buildMaps(shape: Shape, bare?: Bare) {
   shape(H)
   const nrm = new Uint8Array(N * N * 4), hgt = new Uint16Array(N * N)
   const step = CELL * 1.5, len = Math.hypot(LIGHT.x, LIGHT.z), lx = (LIGHT.x / len) * step, lz = (LIGHT.z / len) * step, ly = (LIGHT.y / len) * step
@@ -97,7 +100,7 @@ function buildMaps(shape: Shape) {
     const l = Math.hypot(nx, 2 * CELL, nz), ny = (2 * CELL) / l
     const u = i / N, v = j / N
     // hutan: gerombolan besar + bukaan padang; tidak di pantai atau tebing
-    const f = smooth(-0.06, 0.1, fbm(u, v, 14, 4, 60) + 0.055) * smooth(5, 14, h) * smooth(0.76, 0.86, ny) * (1 - smooth(270, 380, h))
+    const f = smooth(-0.06, 0.1, fbm(u, v, 14, 4, 60) + 0.055) * smooth(5, 14, h) * smooth(0.76, 0.86, ny) * (1 - smooth(270, 380, h)) * (bare?.(i * CELL, j * CELL) ? 0 : 1)
     FOREST[k] = f
     SPECIES[k] = clamp01(0.5 + 1.55 * fbm(u, v, 9, 3, 70))
     // bayangan gunung yang dibakar ke peta
@@ -150,7 +153,7 @@ function buildBrush() {
 
 /** Pohon per chunk, diurutkan menurut rank: menggambar n pertama = hutan yang lebih jarang. */
 export interface TreeChunk { pos: Float32Array; attr: Uint8Array; count: number }
-function buildTrees(): TreeChunk[] {
+function buildTrees(bare?: Bare): TreeChunk[] {
   const r = rng(77), SP = 15.36, per = Math.round(CHUNK / SP), res: TreeChunk[] = []
   for (let cz = 0; cz < CHUNKS; cz++) for (let cx = 0; cx < CHUNKS; cx++) {
     const list: number[][] = []
@@ -160,6 +163,7 @@ function buildTrees(): TreeChunk[] {
       const flat = Math.abs(heightAt(wx + 12, wz) - h) + Math.abs(heightAt(wx, wz + 12) - h) < 11
       const lone = h > 7 && h < 260 && q2 < 0.03 && flat
       if (q > f * 0.97 && !lone) continue
+      if (bare?.(wx, wz)) continue
       const sp = clamp01(bilinear(SPECIES, wx, wz) + (q2 - 0.5) * 0.24)
       // cemara muncul bergerombol, plus beberapa tersebar
       const pine = fbm(wx / WORLD, wz / WORLD, 40, 2, 95) > 0.17 - (q3 < 0.06 ? 0.5 : 0) ? 1 : 0
@@ -173,7 +177,7 @@ function buildTrees(): TreeChunk[] {
   return res
 }
 
-export function buildWorld(shape: Shape = islands) {
-  return { ...buildMaps(shape), brush: buildBrush(), trees: buildTrees() }
+export function buildWorld(shape: Shape = islands, bare?: Bare) {
+  return { ...buildMaps(shape, bare), brush: buildBrush(), trees: buildTrees(bare) }
 }
 export type World = ReturnType<typeof buildWorld>

@@ -16,6 +16,7 @@ import { makeSea } from './sea'
 import { makeSky } from './sky'
 import { beep, buzz, engine, listen, songTime, startMusic, whoosh } from './sound'
 import { $, makeStage, wirePanel } from './stage'
+import { startStory } from './story/main'
 import { FLARES, HP, makeThreats } from './threats'
 import { makeTerrain, setQuality } from './terrain'
 import { buildWorld, heightAt } from './world'
@@ -219,19 +220,21 @@ function start(signal: AbortSignal) {
 
 /** buka satu mode; mode sebelumnya dilepas dulu. Tanpa muat ulang halaman, supaya jalan juga dari berkas lokal */
 let life = new AbortController()
-function open(mode: 'bebas' | 'ngarai') {
+type Mode = 'bebas' | 'ngarai' | 'cerita'
+function open(mode: Mode) {
   life.abort(); life = new AbortController()
-  const canyon = mode === 'ngarai', { signal } = life
+  const canyon = mode === 'ngarai', story = mode === 'cerita', { signal } = life, home = () => open('bebas')
   if (!document.getElementById('load')) document.body.appendChild(Object.assign(document.createElement('div'), { id: 'load' }))
-  $('load').textContent = t(canyon ? 'load.canyon' : 'load.islands')
-  document.body.classList.toggle('mode-ngarai', canyon)
+  $('load').textContent = t(canyon ? 'load.canyon' : story ? 'load.story' : 'load.islands')
+  document.body.classList.toggle('mode-ngarai', canyon); document.body.classList.toggle('mode-cerita', story)
   $('title').classList.remove('off'); $('msg').textContent = ''; $('panel').hidden = true; $('cockpit').style.display = 'none'
-  $('to-canyon').addEventListener('click', () => open('ngarai'), { signal })
+  $('to-canyon').addEventListener('click', () => open('ngarai'), { signal }); $('to-story').addEventListener('click', () => open('cerita'), { signal })
   if (canyon) setMapSize(MAP, HAZE_AT, SHADE); else setMapSize(12288)
   setQuality(2)
   // beri browser kesempatan menampilkan teks loading sebelum dunia dihitung
-  requestAnimationFrame(() => setTimeout(() => { if (!signal.aborted) canyon ? startCanyon(signal, () => open('bebas')) : start(signal) }, 30))
+  requestAnimationFrame(() => setTimeout(() => { if (!signal.aborted) canyon ? startCanyon(signal, home) : story ? startStory(signal, home) : start(signal) }, 30))
 }
 translate()
-if (new URLSearchParams(location.search).get('mode') === 'tokoh') startSheet() // lembar tokoh, hanya untuk uji
-else open(new URLSearchParams(location.search).get('mode') === 'ngarai' ? 'ngarai' : 'bebas')
+const asked = new URLSearchParams(location.search)
+if (asked.get('mode') === 'tokoh') startSheet() // lembar tokoh, hanya untuk uji
+else open(asked.get('mode') === 'ngarai' ? 'ngarai' : asked.get('mode') === 'cerita' || asked.has('misi') ? 'cerita' : 'bebas')

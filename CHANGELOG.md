@@ -4,6 +4,14 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Mode cerita: fondasi dan misi 1.1
+- Tombol "Cerita" di layar judul: daftar misi, lembar misi, terbang, hasil dengan tiga bintang, dan progres yang tersimpan. Misi 1.2 sampai 1.5 tampil sebagai "Sedang dibuat".
+- Misi 1.1 Sayap Pinjaman bisa dimainkan utuh: lepas landas dari landasan akademi, balapan melawan Raka, Gilang, dan Togar, jalan pintas lewat selat, dan garis finis di antara dua perahu nelayan.
+- Pesawat baru: Pipit, jet latih tua yang lambat tetapi lincah, dengan mesin yang bisa kepanasan. Jet senior punya cat abu-abu dan warna ekor masing-masing.
+- Radio saat terbang memakai dialog naskah, sesuai pemicunya. Teksnya diambil otomatis dari `docs/naskah/`, supaya naskah tetap satu-satunya sumber.
+- Titik masuk cutscene di awal dan akhir misi. Selama halaman manga belum ada, dialognya tampil sebagai teks.
+- Mode bebas dan ngarai tidak berubah: hasilnya identik dengan build sebelumnya pada 7 situasi uji. Gambar kokpit tidak bisa dibandingkan, karena build lama pun berbeda tiap kali dijalankan.
+
 ### Tokoh
 - Bentuk Raka dan Bayu yang pertama ditolak karena kaku dan kotak. Desain ulangnya dimulai dari gambar konsep 2D (`docs/gambar/konsep/`), modelnya belum diganti.
 - Manusia pertama di game: Raka dan Bayu, dibuat dengan cara yang sama dengan jet supaya satu gaya. Rangkanya dipakai bersama oleh semua tokoh, dan semua angkanya ada di `src/people/cast.ts`.

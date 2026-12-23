@@ -18,6 +18,45 @@ Kadet / Pilot / Ace (Inggris: Cadet / Pilot / Ace). Semua angka yang berbeda per
 | Pengejar: jeda tembakan / lama garis bidik (detik) | 6 / 1,7 | 4 / 1,3 | 2,4 / 1,0 |
 | Batas waktu: modal (detik), tambahan per gerbang (x waktu jelajah) | 14, x1,25 | 10, x1,08 | 7, x0,92 |
 
+## Mode cerita
+
+Dibuka lewat tombol "Cerita" di layar judul. Alurnya: daftar misi, cutscene pembuka, lembar misi, terbang, cutscene penutup, hasil. Bintang dikumpulkan dari semua percobaan, waktu terbaik disimpan per tingkat. Jeda otomatis saat pindah aplikasi. Cara menambah misi: `tugas/G1-misi.md`.
+
+### 1.1 Sayap Pinjaman
+Balapan 15,4 km, 8 gerbang, sekitar 2 menit. Angka di `src/story/m11/`, bagian per tingkat di kolom `race` `src/difficulty.ts`.
+
+| | Pipit | Jet senior |
+|---|---|---|
+| Jelajah / burner (m/detik) | 112 / 166 | lurus 134-146, tikungan 80-104 |
+| Laju belok (rad/detik) | 0,98 (radius 114 m) | melebar sampai 105 m di tikungan |
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Waktu per ruas (x waktu jelajah) / sisa yang terbawa (detik) | 1,45 / 9 | 1,24 / 6 | 1,1 / 4 |
+| Burner sampai mesin kepanasan (detik) | 5,5 | 4,5 | 4 |
+| Denda gerbang terlewat (detik) | 2 | 4 | 5 |
+| Laju para senior | 0,95 | 1,02 | 1,055 |
+| Bantuan tetap di tengah selat | penuh | setengah | seperlima |
+
+- **Burner memanaskan mesin.** Kepanasan = batuk 2,6 detik dan melambat. Isian merah di tombol Roll adalah panasnya.
+- **Gerbang terlewat** kurang dari 460 m tetap dihitung, dengan denda. Tidak perlu berputar balik.
+- **Selat** di kiri setelah gerbang 5 lebih pendek sekitar 550 m. Tercatat kalau disusuri di bawah bibir tebing.
+- **Tidak ada jatuh.** Menyenggol tebing hanya memantulkan dan memperlambat.
+- Waktu habis: ulang dari gerbang terakhir, letak lawan ikut dikembalikan.
+- Gilang paling lambat di antara senior, jadi kalah darinya selalu berarti finis terakhir, sesuai baris 1.1-18.
+
+Hasil `node tools/uji-misi.mjs` (waktu, dan berapa kali mengalahkan Gilang):
+
+| Pilot uji | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Rapi, burner, lewat selat | 109 detik, 1/1 | 111, 1/1 | 112, 1/1 |
+| Biasa, burner, jalan biasa | 113, 6/6 | 115, 6/6 | 116, 0/6 |
+| Goyah, burner, lewat selat | 114, 6/6 | 117, 6/6 | 119, 0/6 |
+| Pelan, tanpa burner | 135, 0/6 | 135, 0/6 | 135, 0/6 |
+| Ngawur, burner ditahan terus | 123, 4/6 | 127, 0/6 | 132, 0/6 |
+
+Semuanya sampai finis tanpa mengulang. Alamat uji: `?misi=1.1`, tambah `&langsung=1` untuk langsung terbang, `&pilot=rapi&cepat=6` untuk pilot uji, `&sim=6&gerbang=5` untuk membekukan gambar 6 detik setelah gerbang 5.
+
 ## Mode ngarai
 
 Angka rasa ada di `src/canyon/tune.ts`. Dibuka lewat tombol "Tantangan ngarai" di layar judul, atau `?mode=ngarai`.

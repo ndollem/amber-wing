@@ -1,0 +1,54 @@
+// Uji sentuh mode cerita di viewport HP, dari layar judul sampai layar hasil: node tools/misi.cjs <outDir>
+// Tiga bagian berjalan bersamaan di halaman terpisah: alur awal, gagal lalu ulang, dan tamat.
+const { chromium, devices } = require('playwright')
+;(async () => {
+  const srv = await require('./serve.cjs')(), out = process.argv[2], bad = []
+  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
+  const page = async () => {
+    const p = await b.newPage({ ...devices['Pixel 7 landscape'], deviceScaleFactor: 1, locale: 'id-ID' })
+    p.on('pageerror', e => bad.push(e.message))
+    const shot = n => p.screenshot({ path: `${out}/${n}.png` }), check = (l, ok) => { console.log(ok ? 'OK   ' : 'GAGAL', l); if (!ok) bad.push(l) }, loaded = () => p.waitForSelector('#load', { state: 'detached', timeout: 60000 })
+    const cdp = await p.context().newCDPSession(p), touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts }), read = async () => JSON.parse(await p.getAttribute('canvas', 'data-state') || '{}')
+    const until = async (l, ok, ms = 40000) => { const t0 = Date.now(); let s; do { s = await read(); if (ok(s)) break; await p.waitForTimeout(250) } while (Date.now() - t0 < ms); console.log('     ', JSON.stringify(s)); check(l, ok(s)); return s }
+    const btn = text => p.locator('#ms-screen button', { hasText: text })
+    return { p, shot, check, loaded, touch, read, until, btn }
+  }
+  const awal = async () => {
+  const { p, shot, check, loaded, touch, read, until, btn } = await page()
+  await p.goto(srv.url); await loaded(); await p.waitForTimeout(800); await shot('01-judul')
+  await p.tap('#to-story'); await loaded(); await p.waitForTimeout(1200); await shot('02-daftar'); check('misi lain masih terkunci', await p.locator('.ms-card:disabled').count() === 4)
+  // pertama kali: prolog, pembuka, lalu lembar misi
+  await p.locator('.ms-card').first().tap(); await p.waitForSelector('.cs-box'); await p.waitForTimeout(300); await shot('03-prolog')
+  for (let i = 0; i < 5; i++) { await p.waitForTimeout(260); await p.touchscreen.tap(400, 250) }
+  await p.waitForTimeout(500); await shot('04-pembuka'); check('prolog disambung pembuka 1.1', /Karam/.test(await p.textContent('.cs-box')))
+  await touch('touchStart', [{ x: 400, y: 250, id: 1 }]); await p.waitForTimeout(1000); await touch('touchEnd', []); await p.waitForTimeout(400)
+  check('tahan layar melewati cutscene', await btn('Terbang').isVisible()); await shot('05-lembar')
+  await btn('Terbang').tap(); await until('lepas landas sendiri', s => s.phase === 'terbang', 60000); await p.waitForTimeout(900); await shot('06-terbang')
+  const s0 = await read(), S = { x: 220, y: 220, id: 1 }; await touch('touchStart', [S]); await touch('touchMove', [{ ...S, x: 285 }]); await until('geser kanan = belok kanan', s => s.yaw < s0.yaw - 0.15); await touch('touchEnd', [])
+  const r = await p.locator('#fire').boundingBox(), F = { x: r.x + 40, y: r.y + 40, id: 2 }
+  await touch('touchStart', [S]); await touch('touchStart', [S, F]); await until('tahan Roll = burner, mesin memanas', s => s.heat > 0.3); await shot('07-burner'); await touch('touchEnd', [])
+  await p.tap('#ms-pause'); await p.waitForTimeout(300); await shot('08-jeda'); const t1 = (await read()).time; await p.waitForTimeout(2300); const t2 = (await read()).time; check('jeda menghentikan waktu', Math.abs((await read()).time - t2) < 0.01 && t2 - t1 < 1.5)
+  await p.close()
+  }
+  const gagal = async () => {
+  const { p, shot, check, loaded, touch, read, until, btn } = await page()
+  await p.goto(`${srv.url}?misi=1.1&langsung=1&cepat=5`); await loaded(); const S = { x: 220, y: 220, id: 1 }
+  await until('gerbang 1 lewat tanpa menyentuh apa pun atau waktu habis', s => s.next >= 1 || s.phase === 'habis'); await touch('touchStart', [S]); await touch('touchMove', [{ ...S, x: 285 }])
+  await p.waitForSelector('#ms-screen.bad', { timeout: 90000 }); await touch('touchEnd', []); await shot('09-waktu-habis')
+  await btn('Ulang dari').first().tap(); await until('ulang langsung jalan', s => ['antre', 'lari', 'terbang'].includes(s.phase))
+  await p.close()
+  }
+  const tamat = async () => {
+  const { p, shot, check, loaded, touch, read, until, btn } = await page()
+  const S = { x: 220, y: 220, id: 1 }
+  // pilot uji menyelesaikan misi, dari alur yang sama
+  await p.goto(`${srv.url}?misi=1.1&langsung=1&pilot=rapi&cepat=6`); await loaded(); await p.waitForSelector('.cs-box', { timeout: 240000 }); await p.waitForTimeout(300); await shot('10-penutup'); await p.tap('.cs-skip')
+  await p.waitForSelector('#ms-screen.done'); await p.waitForTimeout(1000); await shot('11-hasil'); console.log(await p.textContent('.ms-time')); check('tiga bintang', await p.locator('.ms-goals .on').count() === 3)
+  await btn('Lanjut').tap(); await p.waitForTimeout(500); await shot('12-daftar-akhir'); check('bintang tersimpan', await p.locator('.ms-stars .on').count() === 3)
+  await p.tap('#sound'); await p.tap('#lang'); await p.waitForTimeout(200); check('bahasa Inggris', /Borrowed Wings/.test(await p.textContent('#ms-screen'))); await p.tap('#panel-close'); await p.waitForTimeout(200); await shot('13-inggris')
+  await btn('Back').tap(); await loaded(); await p.waitForTimeout(1200); await touch('touchStart', [S]); await touch('touchEnd', []); await p.waitForTimeout(1500); check('kembali ke mode bebas', (await read()).ammo === 4); await shot('14-bebas')
+  await p.close()
+  }
+  await Promise.all([awal, gagal, tamat].map(f => f().catch(e => { console.log('GAGAL', f.name, e.message); bad.push(f.name) })))
+  console.log('galat:', bad); await b.close(); srv.close(); process.exit(bad.length ? 1 : 0)
+})()

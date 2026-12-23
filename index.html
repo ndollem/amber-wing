@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Amber Wing</title>
-<meta name="claude:search" content="A low-resolution pixel-art 3D flight over an autumn archipelago at sunset. Drag to steer a fighter jet over islands, forests, sea and clouds, tap to barrel roll, hold for afterburner, lock on to enemy jets and shoot them down with air missiles, dodge incoming missiles with a well-timed barrel roll or flares, bomb ground targets from the top-down view, and switch between a chase view, a cockpit with working instruments and radar, and a top-down view. A work-in-progress arcade jet flying game.">
+<meta name="claude:search" content="A low-resolution pixel-art 3D flying game over an autumn archipelago at sunset, with a story mode, canyon challenges and free flight. The first story mission is a race through eight gates in an old trainer jet against three senior cadets, with radio dialogue in Indonesian and English. In free flight, drag to steer a fighter jet over islands, forests, sea and clouds, tap to barrel roll, hold for afterburner, lock on to enemy jets and shoot them down with air missiles, dodge incoming missiles with a well-timed barrel roll or flares, bomb ground targets from the top-down view, and switch between a chase view, a cockpit with working instruments and radar, and a top-down view. A work-in-progress arcade jet flying game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#1c1e39;color:#f6e7d8;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;overscroll-behavior:none}
@@ -92,9 +92,15 @@ button:focus-visible{outline:3px solid #f6c767}
 </style>
 </head>
 <body>
+<div id="ms-world" aria-hidden="true"></div>
+<div id="ms-hud"><div id="ms-clock"></div><div><b id="ms-rank"></b> <span id="ms-gate"></span></div></div>
+<div id="ms-radio" role="status" data-t-label="story.radio"></div>
+<button id="ms-pause" type="button" data-t="story.pause"></button>
+<div id="ms-screen"></div>
+<div id="ms-cut"></div>
 <div id="load" data-t="load.islands">Menyusun kepulauan…</div>
 <canvas id="cockpit"></canvas>
-<div id="title"><h1>AMBER WING</h1><p data-t="title.touch"></p><button id="to-canyon" type="button" data-t="title.canyon"></button></div>
+<div id="title"><h1>AMBER WING</h1><p data-t="title.touch"></p><button id="to-story" type="button" data-t="title.story"></button><button id="to-canyon" type="button" data-t="title.canyon"></button></div>
 <div id="lapbox" class="ngarai"><div id="lap"></div><div id="count"></div></div>
 <div id="clock" class="ngarai"></div>
 <div id="rear" class="ngarai"><span data-t="hud.rear"></span></div>

@@ -1,0 +1,102 @@
+// Alur mode cerita: daftar misi -> cutscene pembuka -> lembar misi -> terbang -> cutscene penutup -> hasil.
+// Isi tiap misi ada di foldernya sendiri dan didaftarkan di missions.ts.
+import { LEVELS, level, setLevel } from '../difficulty'
+import { onLang, t, type Key } from '../i18n'
+import { beep } from '../sound'
+import { $, wirePanel } from '../stage'
+import { playCutscene } from './cutscene'
+import { BEFORE, MISSIONS, type Mission, type MissionStage, type Outcome } from './missions'
+import { makeRadio } from './radio'
+import { markSeen, progress, saveResult, seen } from './save'
+import './story.css'
+
+const clock = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`
+
+export function startStory(signal: AbortSignal, leave: () => void) {
+  const q = new URLSearchParams(location.search), screen = $('ms-screen'), layer = $('ms-cut'), radio = makeRadio($('ms-radio')), pauseBtn = $('ms-pause')
+  wirePanel(signal)
+  let mission: Mission = MISSIONS.find(m => m.id === q.get('misi') && m.load) ?? MISSIONS[0], stage: MissionStage | null = null
+  /** yang menggambar layar sekarang, dipanggil lagi saat bahasa diganti */
+  let paint: (() => void) | null = null, flying = false
+
+  // --- perkakas layar
+  const el = (tag: string, cls = '', text = '') => { const n = document.createElement(tag); n.className = cls; n.textContent = text; return n }
+  const button = (text: string, f: () => void, cls = '') => { const b = el('button', cls, text) as HTMLButtonElement; b.type = 'button'; b.addEventListener('click', () => { beep(700, 0.06); f() }); return b }
+  const row = (cls: string, ...kids: Node[]) => { const n = el('div', cls); n.append(...kids); return n }
+  function show(cls: string, build: (() => Node[]) | null) {
+    paint = build && (() => { screen.className = `on ${cls}`; screen.replaceChildren(...build()) })
+    if (paint) paint(); else { screen.className = ''; screen.replaceChildren() }
+    flying = !build; document.body.classList.toggle('ms-fly', flying); (document.activeElement as HTMLElement | null)?.blur()
+  }
+  const levels = () => { const r = row('ms-levels', ...LEVELS.map(l => { const b = button(t(`level.${l}`), () => { setLevel(l); paint?.() }); b.setAttribute('aria-pressed', String(l === level())); return b })); r.setAttribute('role', 'group'); r.setAttribute('aria-label', t('level')); return r }
+  const stars = (mask: number) => { const n = el('span', 'ms-stars'); for (let i = 0; i < 3; i++) n.append(el('i', mask & (1 << i) ? 'on' : '', '★')); return n }
+  const scene = async (id: string) => { show('cut', () => []); await playCutscene(id, layer, signal); if (!signal.aborted) markSeen(id); return !signal.aborted }
+
+  // --- layar
+  function board() {
+    stage?.idle()
+    show('board', () => [
+      row('ms-head', button(t('story.back'), leave, 'ms-back'), el('h2', '', t('story.phase')), levels()),
+      row('ms-cards', ...MISSIONS.map((m, i) => {
+        const p = progress(m.id), open = !!m.load, before = i === 0 || !!progress(MISSIONS[i - 1].id), b = button('', () => { mission = m; void enter() }, 'ms-card') as HTMLButtonElement
+        b.disabled = !open || !before
+        b.append(el('small', 'ms-no', m.id), el('b', '', t(`m${m.id}` as Key)), open && before ? stars(p?.stars ?? 0) : el('span', 'ms-stars'), el('small', '', !open ? t('story.soon') : !before ? t('story.locked') : p ? (p.best[level()] ? t('story.best', { t: clock(p.best[level()]!) }) : ' ') : t('story.new')))
+        return b
+      })),
+      ...(seen('0-prolog') ? [row('ms-acts', button(t('story.prolog'), async () => { if (await scene('0-prolog')) board() }))] : []),
+    ])
+  }
+  /** pilih misi: cutscene diputar sendiri pertama kali, sesudahnya lewat tombol di lembar misi */
+  async function enter() {
+    const first = BEFORE[mission.id], open = `${mission.id}-buka`
+    if (first && !seen(first) && !(await scene(first))) return
+    if (!seen(open) && !(await scene(open))) return
+    briefing()
+  }
+  function briefing() {
+    stage?.idle()
+    const k = (s: string) => t(`m${mission.id}.${s}` as Key), p = progress(mission.id)
+    show('brief', () => [
+      row('ms-sheet',
+        el('h2', '', `${mission.id}  ${t(`m${mission.id}` as Key)}`), el('p', 'ms-where', k('where')), el('p', 'ms-goal', k('goal')),
+        row('ms-goals', ...[0, 1, 2].map(i => { const n = el('p', (p?.stars ?? 0) & (1 << i) ? 'on' : ''); n.append(el('i', '', '★'), el('span', '', k(`star${i}`))); return n })),
+        el('p', 'ms-tip', k('tip')), levels(),
+        row('ms-acts', button(t('story.back'), board), button(t('story.watch'), async () => { if (await scene(`${mission.id}-buka`)) briefing() }), button(t('story.fly'), () => fly(false), 'go'))),
+    ])
+  }
+  function fly(quick: boolean) { stage?.start(level(), quick); show('', null) }
+  function pause() {
+    if (!flying || !$('ms-hud').classList.contains('on')) return // sesudah finis tidak ada jeda, supaya hasilnya pasti tersimpan
+    stage?.pause(true)
+    show('stop', () => [el('h2', '', t('story.pause')), row('ms-col', button(t('story.resume'), () => { stage?.pause(false); show('', null) }, 'go'), button(t('story.restart'), () => fly(true)), button(t('story.quit'), board))])
+  }
+  function failed(checkpoint: number) {
+    show('stop bad', () => [el('h2', '', t('story.fail')), row('ms-col', button(checkpoint ? t('story.gate', { n: checkpoint }) : t('story.restart'), () => { stage?.retry(); show('', null) }, 'go'), ...(checkpoint ? [button(t('story.restart'), () => fly(true))] : []), button(t('story.quit'), board))])
+  }
+  async function won(o: Outcome) {
+    const close = `${mission.id}-tutup`, record = saveResult(mission.id, o.stars, o.time)
+    stage?.idle()
+    if (!seen(close) && !(await scene(close))) return
+    const at = MISSIONS.indexOf(mission), next = MISSIONS[at + 1]
+    show('done', () => [
+      el('h2', '', t('story.done')), el('p', '', `${mission.id}  ${t(`m${mission.id}` as Key)}, ${t(`level.${level()}`)}`),
+      row('ms-goals', ...o.stars.map((s, i) => { const n = el('p', s ? 'on' : ''); n.style.animationDelay = `${i * 0.18}s`; n.append(el('i', '', '★'), el('span', '', t(`m${mission.id}.star${i}` as Key))); return n })),
+      el('p', 'ms-time', `${t('story.time', { t: clock(o.time) })}${o.rank ? `, ${t('story.rank', { n: o.rank })}` : ''}${record ? `. ${t('story.record')}!` : ''}`),
+      row('ms-acts', button(t('story.again'), () => fly(true)), button(t('story.next'), () => { if (next?.load) { mission = next; open(); void enter() } else board() }, 'go')),
+    ])
+  }
+
+  /** muat dunia misi yang dipilih */
+  let loaded: Mission | null = null
+  function open() { if (loaded === mission || !mission.load) return; loaded = mission; stage = mission.load({ signal, radio, win: o => void won(o), fail: failed }) }
+
+  signal.addEventListener('abort', () => { radio.clear(); show('', null); document.body.classList.remove('ms-fly'); layer.replaceChildren(); layer.className = ''; $('ms-world').replaceChildren(); $('ms-hud').className = '' })
+  pauseBtn.addEventListener('click', pause, { signal })
+  addEventListener('keydown', e => { if (e.code === 'Escape' && !e.repeat) pause() }, { signal })
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause() }, { signal }) // telepon masuk atau pindah aplikasi
+  open(); if (!stage) return
+  $('load').remove()
+  if (q.has('sim')) { show('', null); $('ms-hud').className = 'on'; return }
+  onLang(() => { paint?.(); radio.redraw() }, signal)
+  if (q.has('langsung')) fly(true); else if (q.has('misi')) void enter(); else board() // ?misi=1.1&langsung=1 : langsung terbang, untuk uji
+}

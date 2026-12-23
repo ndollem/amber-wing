@@ -10,22 +10,33 @@ export const damp = (rate: number, dt: number) => 1 - Math.exp(-rate * dt)
 /** x,y = stick -1..1 (chase). ax,ay = letak pointer bidik di layar kamera atas, satuan setengah tinggi layar. */
 export interface Input { x: number; y: number; ax: number; ay: number; burner: boolean; /** kamera atas */ top: boolean; /** kamera kokpit */ cockpit: boolean }
 
-const CRUISE = 130, BURNER = 205, ROLL_TIME = 0.9
+/** angka rasa satu rangka pesawat */
+export interface Frame {
+  /** m/detik */ cruise: number; burner: number
+  /** laju belok penuh, rad/detik */ turn: number
+  /** kecepatan yang hilang saat menanjak (dan didapat saat menukik), 0 = tidak ada */ climb: number
+  /** batas atas, jarak aman yang dijaga otomatis, dan jarak terdekat ke permukaan (m) */ ceiling: number; margin: number; floor: number
+}
+/** tempur ringan: jet yang dipakai di mode bebas */
+export const ALAP: Frame = { cruise: 130, burner: 205, turn: 0.72, climb: 0, ceiling: 620, margin: 95, floor: 40 }
+/** latih: lambat, tetapi menikung jauh lebih tajam dan berani terbang rendah */
+export const PIPIT: Frame = { cruise: 112, burner: 166, turn: 0.98, climb: 0.55, ceiling: 330, margin: 46, floor: 13 }
+
+const ROLL_TIME = 0.9
 /** jeda antar roll sejak roll dimulai, supaya tidak bisa di-spam untuk menebak waktu */
 export const ROLL_WAIT = 2
-const CEILING = 620, MARGIN = 95
 
 /** kemiringan minimum untuk melewati medan di depan dengan jarak aman */
-export function terrainSlope(p: THREE.Vector3, fx: number, fz: number) {
+export function terrainSlope(p: THREE.Vector3, fx: number, fz: number, margin = ALAP.margin) {
   let need = -1
-  for (let d = 60; d <= 1100; d += 65) need = Math.max(need, (heightAt(p.x + fx * d, p.z + fz * d) + MARGIN - p.y) / d, (MARGIN - p.y) / d)
+  for (let d = 60; d <= 1100; d += 65) need = Math.max(need, (heightAt(p.x + fx * d, p.z + fz * d) + margin - p.y) / d, (margin - p.y) / d)
   return need
 }
 
 export class Flight {
   pos = new THREE.Vector3(2600, 280, 9000); vel = new THREE.Vector3()
   yaw = 0.4; pitch = 0; bank = 0
-  speed = CRUISE; burn = 0; turn = 0
+  speed: number; burn = 0; turn = 0
   /** stick yang sudah dihaluskan; menentukan posisi reticle */
   sx = 0; sy = 0
   ax = 0; ay = 0
@@ -34,6 +45,11 @@ export class Flight {
   rollWait = 0
   /** otomatis menanjak menghindari medan */
   auto = false
+  /** true = terbang di celah: tebing di depan tidak membuat jet menanjak, cukup menjaga jarak dari dasar */
+  slot = false
+  /** pengali kecepatan, misalnya mesin sedang batuk */
+  power = 1
+  constructor(public frame: Frame = ALAP) { this.speed = frame.cruise }
 
   /** true kalau roll benar-benar dimulai */
   roll() {
@@ -49,7 +65,7 @@ export class Flight {
     this.pos.y = Math.max(this.pos.y + Math.sin(this.pitch) * this.speed * 1.2 * dt, Math.max(0, heightAt(this.pos.x, this.pos.z)) + 3)
   }
   recover() {
-    this.pitch = this.bank = this.turn = this.rollWait = 0; this.rollT = 1; this.speed = CRUISE
+    this.pitch = this.bank = this.turn = this.rollWait = 0; this.rollT = 1; this.speed = this.frame.cruise
     this.pos.y = Math.max(280, heightAt(this.pos.x, this.pos.z) + 170)
   }
   /** sudut barrel roll, terpisah dari bank supaya kamera tidak ikut berputar */
@@ -60,7 +76,8 @@ export class Flight {
     this.ax = lerp(this.ax, inp.ax, damp(14, dt)); this.ay = lerp(this.ay, inp.ay, damp(14, dt))
     this.rollWait = Math.max(0, this.rollWait - dt); this.rollT = Math.min(1, this.rollT + dt / ROLL_TIME)
     this.burn = lerp(this.burn, inp.burner ? 1 : 0, damp(inp.burner ? 6 : 3, dt))
-    this.speed = lerp(this.speed, inp.burner ? BURNER : CRUISE, damp(1.4, dt))
+    const F = this.frame
+    this.speed = lerp(this.speed, (inp.burner ? F.burner : F.cruise) * this.power * (1 - F.climb * Math.sin(this.pitch)), damp(1.4, dt))
 
     let turn = this.sx, want = -this.sy * 0.5
     if (inp.top) {
@@ -71,20 +88,20 @@ export class Flight {
       want = 0
     }
     this.turn = lerp(this.turn, turn, damp(4, dt))
-    this.yaw -= this.turn * 0.72 * dt
+    this.yaw -= this.turn * F.turn * dt
     this.bank = lerp(this.bank, -this.turn * 1.12, damp(6, dt))
 
     // batas atas landai, lalu hindari tanah
-    want = Math.min(want, (CEILING - this.pos.y) / 320)
+    want = Math.min(want, (F.ceiling - this.pos.y) / 320)
     const fx = -Math.sin(this.yaw), fz = -Math.cos(this.yaw)
     const wish = want
-    want = clamp(Math.max(want, Math.atan(terrainSlope(this.pos, fx, fz)) * 1.15), -0.5, 0.95)
+    want = clamp(Math.max(want, Math.atan(this.slot ? (F.margin - this.pos.y) / 60 : terrainSlope(this.pos, fx, fz, F.margin)) * 1.15), -0.5, 0.95)
     this.auto = want > wish + 0.03
     this.pitch = lerp(this.pitch, want, damp(want > this.pitch ? 3.2 : 2.2, dt))
 
     const c = Math.cos(this.pitch) * this.speed * dt
     this.pos.x += fx * c; this.pos.z += fz * c; this.pos.y += Math.sin(this.pitch) * this.speed * dt
     this.vel.set(fx * c, Math.sin(this.pitch) * this.speed * dt, fz * c).divideScalar(dt || 1)
-    this.pos.y = Math.max(this.pos.y, Math.max(0, heightAt(this.pos.x, this.pos.z)) + 40)
+    this.pos.y = Math.max(this.pos.y, Math.max(0, heightAt(this.pos.x, this.pos.z)) + F.floor)
   }
 }

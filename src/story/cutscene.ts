@@ -1,0 +1,64 @@
+// TITIK MASUK CUTSCENE. Mode cerita memanggil playCutscene('1.1-buka', ...) di awal dan akhir tiap misi.
+// Pemutar halaman manga dipasang lewat setCutscenePlayer(). Selama halaman sebuah adegan belum ada, dialog naskahnya ditampilkan sebagai teks,
+// jadi cerita tetap utuh dan game bisa dimainkan dari awal sampai akhir.
+import { currentLang, t } from '../i18n'
+import { beep } from '../sound'
+import { SCENES } from './naskah.gen'
+import { read } from './radio'
+
+/** nama adegan = nama folder di manga/: '0-prolog', '1.1-buka', '1.1-tutup', dan seterusnya */
+export type CutsceneId = string
+export interface CutsceneHost {
+  id: CutsceneId
+  /** wadah kosong selayar penuh, di atas permainan. Isi sesukanya; dibersihkan sendiri setelah selesai */
+  root: HTMLElement
+  /** putus saat pemain melewati adegan atau keluar: hentikan suara dan animasi. Janji boleh selesai atau dibiarkan */
+  signal: AbortSignal
+}
+/** kembalikan janji yang selesai saat adegan habis, atau null kalau adegan ini belum punya halaman */
+export type CutscenePlayer = (host: CutsceneHost) => Promise<void> | null
+let player: CutscenePlayer = () => null
+export const setCutscenePlayer = (p: CutscenePlayer) => { player = p }
+
+/** tempat dan waktu, hanya untuk pengganti sementara. Prolog sengaja tanpa keterangan */
+const PLACE: Record<CutsceneId, [id: string, en: string]> = { '1.1-buka': ['Akademi Udara Wirasakti, pagi', 'Wirasakti Air Academy, morning'], '1.1-tutup': ['Apron akademi, sore', 'Academy apron, late afternoon'] }
+
+const HOLD = 700
+/** selesai saat adegan habis atau dilewati (tombol Lewati, atau tahan layar) */
+export function playCutscene(id: CutsceneId, layer: HTMLElement, life: AbortSignal): Promise<void> {
+  return new Promise(done => {
+    const stop = new AbortController(), root = document.createElement('div'), skip = document.createElement('button'), { signal } = stop
+    let timer = 0
+    const end = () => { if (signal.aborted) return; stop.abort(); clearTimeout(timer); layer.classList.remove('on'); layer.replaceChildren(); life.removeEventListener('abort', end); done() }
+    life.addEventListener('abort', end)
+    root.className = 'cs-root'; skip.className = 'cs-skip'; skip.type = 'button'; skip.textContent = t('story.skip'); skip.addEventListener('click', e => { e.stopPropagation(); end() })
+    layer.replaceChildren(root, skip); layer.classList.add('on')
+    layer.addEventListener('pointerdown', () => { clearTimeout(timer); timer = window.setTimeout(end, HOLD) }, { signal })
+    for (const e of ['pointerup', 'pointercancel']) layer.addEventListener(e, () => clearTimeout(timer), { signal })
+    const host = { id, root, signal }
+    ;(player(host) ?? standIn(host)).then(end, end)
+  })
+}
+
+/** pengganti sementara: dialog naskah satu per satu, sentuh untuk lanjut */
+function standIn({ id, root, signal }: CutsceneHost): Promise<void> {
+  const pages = (SCENES[id] ?? []).flatMap(code => read(code).parts.map((_, part) => ({ code, part })))
+  if (!pages.length) return Promise.resolve()
+  return new Promise(done => {
+    const el = (tag: string, cls: string) => { const n = document.createElement(tag); n.className = cls; root.appendChild(n); return n }
+    root.classList.toggle('cs-dark', id === '0-prolog')
+    const place = el('p', 'cs-place'), box = el('div', 'cs-box'), name = document.createElement('b'), text = document.createElement('p'), more = el('p', 'cs-more')
+    box.append(name, text); more.textContent = t('story.tap')
+    if (PLACE[id]) place.textContent = PLACE[id][currentLang() === 'id' ? 0 : 1]
+    let at = -1, shown = 0
+    const next = () => {
+      if (++at >= pages.length) return done()
+      const { code, part } = pages[at], l = read(code); shown = performance.now()
+      name.textContent = l.name; name.style.color = l.color; text.textContent = l.parts[part]; box.style.animation = 'none'; void box.offsetWidth; box.style.animation = ''
+    }
+    // sentuhan singkat = lanjut; jeda kecil supaya sentuhan ganda tidak melompati baris
+    root.addEventListener('click', () => { if (performance.now() - shown > 180) { beep(900, 0.03, 0.02); next() } }, { signal })
+    addEventListener('keydown', e => { if (['Space', 'Enter'].includes(e.code) && !e.repeat) { e.preventDefault(); next() } if (e.code === 'Escape') done() }, { signal })
+    next()
+  })
+}
