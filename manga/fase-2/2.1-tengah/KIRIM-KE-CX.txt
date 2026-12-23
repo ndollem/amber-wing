@@ -1,16 +1,20 @@
-Amber Wing, misi 2.1, cutscene tengah "Balkon lantai dua belas": 3 gambar, masing-masing 9 ilustrasi utuh.
+Amber Wing, misi 2.1, cutscene tengah "Balkon lantai dua belas": 5 halaman manga dinamis.
+
+STATUS: RANCANGAN. Naskahnya belum disetujui. Kalau baris STATUS ini masih tertulis RANCANGAN, jangan membuat gambar apa pun. Berhenti dan katakan.
+
+BERUBAH: utuh-1, utuh-2, dan utuh-3 DITOLAK. Jangan diperbaiki, jangan ditiru, jangan dipakai sebagai acuan.
 
 BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
 
-GAMBAR 1, kerjakan sekarang: manga/fase-2/2.1-tengah/utuh-1-prompt.txt -> manga/fase-2/2.1-tengah/utuh-1.png
+HALAMAN 1, kerjakan ini saja: manga/fase-2/2.1-tengah/halaman-mendekat-prompt.txt -> manga/fase-2/2.1-tengah/halaman-mendekat.png
 Lalu BERHENTI dan tunjukkan gambarnya. Tunggu penilaianku.
 
-GAMBAR 2, setelah aku menulis "lanjut": manga/fase-2/2.1-tengah/utuh-2-prompt.txt -> manga/fase-2/2.1-tengah/utuh-2.png
-Lalu BERHENTI lagi.
-
-GAMBAR 3, setelah aku menulis "lanjut" sekali lagi: manga/fase-2/2.1-tengah/utuh-3-prompt.txt -> manga/fase-2/2.1-tengah/utuh-3.png
+Halaman berikutnya, satu per satu, masing-masing hanya setelah aku menulis "lanjut", dan berhenti lagi sesudahnya:
+HALAMAN 2: manga/fase-2/2.1-tengah/halaman-puncak-prompt.txt -> manga/fase-2/2.1-tengah/halaman-puncak.png
+HALAMAN 3: manga/fase-2/2.1-tengah/halaman-janji-prompt.txt -> manga/fase-2/2.1-tengah/halaman-janji.png
+HALAMAN 4: manga/fase-2/2.1-tengah/halaman-barisan-prompt.txt -> manga/fase-2/2.1-tengah/halaman-barisan.png
+HALAMAN 5: manga/fase-2/2.1-tengah/halaman-reaksi-prompt.txt -> manga/fase-2/2.1-tengah/halaman-reaksi.png
 
 ATURAN
-- Kerjakan berurutan, karena tiap gambar mengacu ke gambar sebelumnya.
-- Gambar yang sudah ada dilewati. Satu gambar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.
-- Commit dan push setiap satu gambar selesai. Jangan mengubah berkas lain, jangan membuat pull request.
+- Satu gambar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.
+- Commit dan push setiap satu halaman selesai. Jangan mengubah berkas lain, jangan membuat pull request.

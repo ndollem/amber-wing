@@ -95,3 +95,12 @@ Mesin ini bisa lebih banyak daripada yang dipakai. Prinsip di atas yang menentuk
 - **Cincin:** `ikut` mengikuti benda yang mengapung di lapisan itu, `tutup` menggelapkan semua di luarnya.
 - **Garis air:** `garis` pada lapisan menghilangkan bagian di bawah permukaan air, untuk kapal yang tenggelam.
 - **Desis radio:** `desis` pada panel, kerasnya mengikuti `kunci`. `pilihan` berarti hanya terdengar kalau tombolnya dinyalakan.
+
+## Halaman manga dinamis di layar HP
+Rancangan untuk misi 2.1 tengah, belum dibuat. Panelnya miring dan beberapa tokoh keluar garis, jadi panel tidak dipotong satu per satu.
+
+1. **Seluruh halaman tetap satu gambar.** Kamera terbang dari panel ke panel di atasnya. Tokoh yang keluar garis otomatis utuh.
+2. **Tampilan jauh:** panel terlihat lengkap dengan garis miringnya. Kamera ikut miring supaya sisi terpanjangnya hampir mendatar. Di luar panel, halaman yang sama digelapkan, jadi tidak pernah ada bidang kosong.
+3. **Tampilan dekat:** kamera masuk sampai layar seluruhnya berada di dalam panel. Lebar terbesarnya dihitung `halaman.py` (angka HP di sketsa) untuk layar 844 x 390, dan jalur kamera ditahan di dalam batas itu.
+4. **Panel bulat** memakai bingkai bulat di tengah layar, dengan halaman yang digelapkan di sekelilingnya.
+5. Damar, percikan, kilat, dan guncangan digerakkan kode di dalam panel, seperti di Prolog.
