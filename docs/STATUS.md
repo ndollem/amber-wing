@@ -87,6 +87,7 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 - 2.3: batas ketinggian terbang dipakai sebagai batas radar musuh.
 
 ## Pertanyaan terbuka
+- **Revisi cutscene tengah 2.1** (`naskah/vo/2.1-tengah.md`): 12 bagian, alasan Gilang diperjelas. Menunggu dibaca pemilik game. `naskah/fase-2.md` disesuaikan setelah disetujui.
 - Dua prompt desain karakter beredar (`codex/PROMPT-KARAKTER-MANGA.md`).
 - Pemeriksaan penutur asli, hanya untuk ucapan asing yang ditampilkan (4.4 dan 6.3).
 - Cara mendapatkan pengisi suara dan lagu keroncong asli.
