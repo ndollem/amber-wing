@@ -130,7 +130,7 @@ Suara jet memantul di dinding, membesar, kembali tiga kali lipat. Lalu ada bunyi
 
 ### Tutup: jalan gunung, sore
 
-Salju sudah berhenti turun, dan itu lebih buruk karena semuanya terlihat. Orang-orang menggali dengan sekop, papan, tangan. Sembilan truk selamat. Tiga tidak. Mateo berlutut sampai pinggang di dalam salju, menggali tanpa sarung tangan, topi rajutnya hilang. Obatnya sampai. Kotak-kotak itu bertumpuk rapi di pinggir jalan, utuh semua.
+Salju sudah berhenti turun, dan itu lebih buruk karena semuanya terlihat. Orang-orang menggali dengan sekop, papan, tangan. Sembilan truk selamat. Tiga tidak. Mateo berlutut sampai pinggang di dalam salju, menggali tanpa sarung tangan, topi rajutnya terlepas dan tergantung di lehernya. Obatnya sampai. Kotak-kotak itu bertumpuk rapi di pinggir jalan, utuh semua.
 
 Bayu menggali di sebelahnya. Tidak ada yang bicara dengannya. Cole datang, menarik bahunya, dan memutarnya di depan semua orang.
 

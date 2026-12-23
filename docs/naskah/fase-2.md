@@ -169,6 +169,7 @@ Bayu menoleh ke belakang sekali lagi. Di kaca kokpitnya, pantulan kota yang meny
 **Mengajarkan:** mengawal dan memancing musuh. **Pesawat:** Alap bersenjata. **Tempat:** kaldera Bromo, lautan pasir, fajar berkabut.
 **Target:** tiga pesawat angkut berisi pengungsi menyeberangi kaldera. Minimal dua harus sampai.
 **Jalannya:** gelombang pertama menyerang seperti biasa. Lalu terlihat polanya: musuh selalu berbelok ke arah Bayu. Makin dekat Bayu dengan pesawat angkut, makin besar bahayanya. Pemain harus menjauh dan memancing mereka ke kawah.
+**Kalau satu pesawat hilang,** selalu pesawat ketiga. Kapten Laras dan Sekar ada di pesawat pertama.
 **Gagal:** dua pesawat angkut terbungkus. **Bintang:** ketiganya selamat; memancing lima musuh sekaligus.
 
 ### Buka: landasan darurat di kaki gunung, sebelum fajar
