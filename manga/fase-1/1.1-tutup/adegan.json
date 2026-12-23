@@ -21,7 +21,7 @@
             { "id": "Teknisi yang tadi datang membawa dua gelas teh. Lalu ia melihat mesinnya, dan melongo.", "en": "The mechanic came by with two glasses of tea. Then she saw the engine, and gaped.", "nada": "ringan" },
             { "id": "\"Kok bisa sampai finis, sih? Hitunganku, mesin itu mati di tikungan ketiga.\"", "en": "\"How did you even finish? By my math, that engine should've died at the third turn.\"", "nada": "Sekar: benar-benar bingung", "naskah": ["1.1-19"] }
           ] },
-        { "gambar": "Bayu on the wing, legs gone still, his head slowly turned toward Sekar and tilted. Sunset in both goggle lenses, mouth a flat line. Deadpan.",
+        { "gambar": "Bayu on the wing, legs gone still, his head slowly turned toward Sekar and tilted. Sekar's small reflection appears twice, once in each goggle lens. Mouth a flat line. Deadpan.",
           "kamera": ["potong", "diam"], "hening": 1,
           "vo": [
             { "id": "\"Sebentar. Jadi kamu tahu mesinnya bakal mati, dan kamu diam saja?\"", "en": "\"Hang on. So you knew the engine was going to die, and you just kept quiet?\"", "nada": "Bayu: pelan, tiap kata jelas", "naskah": ["1.1-20"] }

@@ -70,10 +70,10 @@
             { "id": "Raka menepuk bahunya. Terlalu keras untuk disebut ramah.", "en": "Raka clapped him on the shoulder. Too hard to be friendly.", "nada": "narator, dingin sedikit" },
             { "id": "\"Hati-hati bawanya. Sudah tua, gampang rontok. Ya, mirip-mirip kapalmu dulu.\"", "en": "\"Go easy on it. It's old, bits fall off. A lot like that ship of yours.\"", "nada": "Raka: pelan, menusuk", "naskah": ["1.1-03"] }
           ] },
-        { "gambar": "Gilang walks backwards away from us, cheek on folded hands, eyes shut, miming someone fast asleep, one knuckle tapping the side of his own head, mocking Bayu's cap.",
+        { "gambar": "Gilang walks backwards away from us, making round goggles with both hands in front of his eyes, head lolling to one side and mouth open in a fake snore, mocking Bayu.",
           "kamera": ["geser", "goyang-halus"],
           "vo": [
-            { "id": "Gilang belum puas. // \"Itu helm nggak pernah dilepas, ya? Jangan-jangan tidur juga dipakai?\"", "en": "Gilang wasn't done. // \"Do you ever take that helmet off? Don't tell me you sleep in it.\"", "nada": "Gilang: cengengesan. JANGAN DIREKAM DULU: kata 'helm' menunggu naskah disesuaikan dengan topi Bayu", "naskah": ["1.1-04"] }
+            { "id": "Gilang belum puas. // \"Itu topi sama kacamata nggak pernah dilepas, ya? Jangan-jangan tidur juga dipakai?\"", "en": "Gilang wasn't done. // \"Do you ever take off that cap and goggles? Don't tell me you sleep in them.\"", "nada": "Gilang: cengengesan", "naskah": ["1.1-04"] }
           ] },
         { "gambar": "Bayu from behind, already walking away toward the far end of the apron, swinging his duffel bag onto his shoulder. Unhurried. Long shadow stretching back toward us.",
           "kamera": ["geser", "zoom-pelan"], "hening": 1,
