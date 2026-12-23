@@ -2,10 +2,10 @@
 """Sambung potongan suara narator satu misi menjadi satu berkas per cutscene.
 Pakai: python3 tools/vo.py fase-1/1.2          semua potongan harus sudah ada
        python3 tools/vo.py fase-1/0-prolog --uji   potongan yang sudah ada saja, sambungannya bernama uji-*
-       tambah --versi=a untuk bekerja di vo/a/, bukan vo/ (lihat tools/vo-gemini.py)
+       tambah --versi=a untuk mengambil dari vo/a/ (lihat tools/vo-gemini.py). Tanpa --uji, hasil akhirnya tetap ke vo/
 Pembagiannya dari vo-paragraf.json (tools/vo-gemini.py) kalau ada, selain itu vo-potongan.json.
 Masukan: vo/wav/<berkas>.wav, atau vo/potongan/<berkas>.mp3 kalau WAV-nya tidak ada. Keluaran di vo/: potongan/<berkas>.mp3, <cutscene>.mp3, waktu.json. Butuh ffmpeg."""
-import array, json, os, subprocess, sys, tempfile, wave
+import array, json, os, shutil, subprocess, sys, tempfile, wave
 
 LAJU, AMBANG, SISA = 24000, 260, .06  # hening di ujung dipotong sampai tersisa SISA detik
 
@@ -36,17 +36,20 @@ if __name__ == '__main__':
     if kurang and not uji: sys.exit('Belum ada:\n' + '\n'.join(kurang))
     pot = [o for o in pot if ada(o)]
     if not pot: sys.exit('Belum ada potongan sama sekali di vo/wav/')
-    os.makedirs(f'{v}/potongan', exist_ok=True); waktu = {}
+    akhir = v if uji else f'{d}/vo'  # versi yang dipilih diekspor ke vo/
+    for x in {v, akhir}: os.makedirs(f'{x}/potongan', exist_ok=True)
+    waktu = {}
     for c in dict.fromkeys(o['cutscene'] for o in pot):
         gabung = array.array('h'); daftar = []
         for o in (o for o in pot if o['cutscene'] == c):
             f = sumber(o); x = baca(f)
             if f.endswith('.wav'): tulis(x, f'{v}/potongan/{o["berkas"]}.mp3')
+            if akhir != v: shutil.copyfile(f'{v}/potongan/{o["berkas"]}.mp3', f'{akhir}/potongan/{o["berkas"]}.mp3')
             mulai = len(gabung) / LAJU; gabung.extend(x)
             daftar.append({'panel': o['panel'], 'mulai': round(mulai, 3), 'selesai': round(len(gabung) / LAJU, 3)})
             detik = len(x) / LAJU
             if not .5 < detik / o['kira_kira_detik'] < 1.8: print(f'PERIKSA {o["berkas"]}: {detik:.1f} detik, perkiraan {o["kira_kira_detik"]}')
             gabung.extend([0] * int(o['jeda_sesudah'] * LAJU))
-        nama = ('uji-' if uji else '') + c; tulis(gabung, f'{v}/{nama}.mp3'); waktu[c] = daftar
+        nama = ('uji-' if uji else '') + c; tulis(gabung, f'{akhir}/{nama}.mp3'); waktu[c] = daftar
         print(f'{nama}.mp3: {len(daftar)} potongan, {len(gabung) / LAJU:.1f} detik')
-    if not uji: json.dump(waktu, open(f'{v}/waktu.json', 'w'), indent=1)
+    if not uji: json.dump(waktu, open(f'{akhir}/waktu.json', 'w'), indent=1)

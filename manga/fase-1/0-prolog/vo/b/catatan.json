@@ -31,5 +31,49 @@
   "usd": 0.002178,
   "rekaman_ke": 1,
   "usd_semua_rekaman": 0.002178
+ },
+ "prolog-p04_L2P2-L2P3": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Lalu ia muncul lagi, dan semuanya kembali menderu. <short pause> Jauh di bawah kakinya, di tempat yang seharusnya paling gelap, <short pause> ada cahaya.",
+  "token_masuk": 39,
+  "token_audio": 292,
+  "usd": 0.001772,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001772
+ },
+ "prolog-p05_L2P4-L2P7": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "\"Bu... kok lautnya menyala?\" <short pause> Ibu menarik kepala anak itu ke dadanya. \"Nggak apa-apa, jangan lihat ke sana. Lihat Ibu saja. Lihat Ibu.\" <short pause> Lampu kapal padam. Sekarang tinggal cahaya itu. <short pause> Lalu sebuah cincin terang muncul, mengelilingi mereka berdua, dan mengecil. Pelan sekali. Hampir sopan.",
+  "token_masuk": 88,
+  "token_audio": 665,
+  "usd": 0.004034,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.004034
+ },
+ "prolog-p06_L2P8-L2P9": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Jari ibu yang tadi gemetar, sekarang tenang. Ia berbisik. <short pause> \"Diam saja, Nak. Ibu di sini.\"",
+  "token_masuk": 31,
+  "token_audio": 233,
+  "usd": 0.001414,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001414
+ },
+ "prolog-p07_L2P10-L2P10": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Radio di kapal masih terdengar. Makin jauh... makin jauh... lalu...",
+  "token_masuk": 16,
+  "token_audio": 178,
+  "usd": 0.001076,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001076
  }
 }
