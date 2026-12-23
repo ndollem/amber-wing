@@ -23,11 +23,11 @@ Acuan rasa gerak yang disetujui: https://claude.ai/artifact/SXnjHrP19of2TjsyCCtf
 | 2 Sepatu | Mendekat ke sepatu, lalu berhenti | Berhenti di "Cuma sebelah" | Tidak ada |
 | 3 Radio | Mendekat pelan sekali | Badai terlupakan, tinggal lagunya | Cahaya lampu radio berdenyut tipis |
 | 4 Ruang kosong | Mundur menyusuri lorong | Semua orang sudah pergi | Tidak ada |
-| 5 Ibu mengikat | Bergeser dari peti ke ibu dan anak | Menemukan mereka di sudut | Hujan |
-| 6 Simpul | Mendekat ke tangan, sedikit lebih cepat di "yang kuat" | Genggaman itu yang penting | Tidak ada |
+| 5 Ibu mengikat | Mundur sedikit dari ibu dan anak | Terlihat betapa sempit sudut mereka | Tidak ada, hujannya sudah di gambar |
+| 6 Simpul | Mendekat pelan, ketiga tangan tetap terlihat | Genggaman itu yang penting | Tidak ada |
 | 7 Kapal miring | Bergeser mengikuti arah miringnya | Ikut terseret | Hujan, satu guncangan pendek |
 | 8 Dinding laut | Naik dari ibu sampai ke puncak ombak | Menunjukkan tingginya | Hujan |
-| 9 Terapung | Diam di ibu dan anak, lalu turun ke air gelap | Tidak ada pijakan di bawah mereka | Tidak ada |
+| 9 Terapung | Diam di ibu dan anak, lalu mundur | Hanya ada mereka dan laut | Tidak ada |
 | 10 Di bawah air | Mendekat sangat pelan, tepi menggelap | Senyap | Tidak ada |
 | 11 Muncul lagi | Masuk cepat, lalu diam | Suara badai kembali mendadak | Satu guncangan pendek |
 | 12 Cahaya di bawah | Mendekat ke cahaya | Mata anak itu tertuju ke sana | Tidak ada |
