@@ -1,0 +1,62 @@
+Amber Wing, 1.5 Ujian Akhir, lembar 1 dari 6.
+
+Buat SATU gambar halaman manga dengan alat pembuat gambar (image generation) bawaanmu. Jangan menggambar lewat kode (Python, SVG, canvas). Kalau alat itu tidak tersedia, berhenti dan katakan.
+
+BRANCH: codex/manga. Kalau belum ada, buat dari claude/dazzling-ritchie-0w5tpo. Kalau sudah ada, gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+
+CEK DULU: kalau manga/fase-1/1.5/lembar-1.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Jangan membuat ulang.
+
+GAMBAR ACUAN (sudah final, sertakan saat membuat gambar. Jangan membuat ulang, membuat variasi, atau membuat lembar baru):
+- manga/tata-letak/1.5-1.png : susunan panel. Ikuti bentuk, kemiringan, dan letaknya. Warna abunya cuma tempat gambar.
+- manga/desain/raka.png : desain RAKA. Wajib sama persis.
+- manga/desain/wulan-marsekal.png : desain MARSEKAL. Wajib sama persis.
+- manga/fase-1/1.1/lembar-2.png : acuan gaya pixel, garis, dan warna saja. Jangan tiru isi, tokoh, atau susunan panelnya.
+Kalau salah satu berkas desain tokoh belum ada, berhenti dan sebutkan yang kurang. Jangan mengarang desainnya.
+
+PROMPT GAMBAR:
+"""
+STYLE
+One dense, complete manga page in full colour, drawn as authentic pixel art in exactly the same style as the attached reference images.
+Crisp, FINE square pixels (about 2 image pixels wide) on one uniform grid across the whole page, so that faces and hands stay detailed even in the smallest panel, hard edges, no anti-aliasing, no blur, no soft gradients, no smooth vector lines. A 1-pixel dark navy outline (#1c1e39) around figures. 3 to 4 flat tones per material. Dithering only in large areas such as sky, sea and clothes; skin and faces stay clean.
+Characters have the warmth of a hand-drawn Japanese animated feature film: soft simple shapes, honest faces, modest dark eyes with one highlight, small nose, loose heavy clothing, natural adult proportions, expressive hands and posture. Not chibi, not glossy anime with giant eyes, not 3D, not photo.
+Colour world: amber-gold and violet skies, violet shadows, teal sea, crimson and orange foliage. Never a blue sky, never green trees.
+
+PAGE
+Landscape 3:2 page, 1536x1024 or larger. Exactly 9 panels: 3 uneven rows with 3, 3 and 3 panels. The dividing lines lean at different angles, so most panels are trapezoids and no two have the same shape. Read left to right, top to bottom.
+Dynamic modern manga layout, not a comic-strip grid. Follow the panel shapes of the attached layout image: slanted trapezoids, uneven polygons, round panels and edge-to-edge panels, each with a clean dark navy border line and cream gutters (#fff6e6) between them.
+Energetic composition inside the panels: strong foreshortening, varied distance and camera height, diagonals that push the eye toward the next panel. Calm moments stay level and open.
+BREAKOUT: a figure named under BREAKOUT is drawn in front of its own panel border, with a crisp outline, spilling over the gutter exactly as described. It is one continuous body, never cut by the border line, never duplicated. Nothing else leaves its panel.
+Apart from the breakout, every panel must work alone as a full-screen picture: complete background, clear focal point, every face large enough to read at a glance, no important detail in its bottom fifth (subtitles go there), and no important detail hidden behind a breakout.
+No speech bubbles, no captions, no sound-effect lettering, no numbers, no watermark, no signature.
+No lettering of any kind anywhere on the page.
+
+SETTING
+An officers' dressing room in the morning, dark wood, one tall mirror, cold light from a high window.
+
+CHARACTERS AND OBJECTS (identical to their reference images in every panel)
+- RAKA, 22, tall and lean Indonesian senior cadet, tan skin, long face, big black windswept wavy hair with one loose forelock, spotless grey-violet flight suit with a belt, red scarf, red band on his right upper arm, gold eagle-wing badge on his left chest. Chin raised, confident.
+- THE MARSHAL, about 58, Raka's father: the same nose, chin and height as Raka, grey at the temples, peaked officer's cap, dark violet dress uniform with dark red (#8f2540) trim, black gloves, a cane. Chin always raised, never smiles.
+
+PANELS
+Panel 1 (row 1, 1 of 3): Extreme low angle from the floor: the Marshal towers, buttoning his son's collar; Raka in immaculate dress uniform and red scarf looks small for the first time. The mirror doubles them.
+Panel 2 (row 1, 2 of 3): Extreme close-up of the Marshal's gloved fingers forcing the collar button through a hole that is too tight, Raka's throat swallowing.
+Panel 3 (row 1, 3 of 3): The Marshal's face, chin raised, eyes on the collar and not on his son.
+Panel 4 (row 2, 1 of 3): Close two-shot in profile, father and son with the same nose and the same chin; the Marshal speaking, Raka stiff.
+Panel 5 (row 2, 2 of 3): Raka smiling openly, almost like a boy, trying to catch his father's eyes.
+Panel 6 (row 2, 3 of 3): The Marshal one step back, head tilted, inspecting Raka from boots to collar as one inspects a piece of equipment.
+Panel 7 (row 3, 1 of 3): The Marshal's back in the bright doorway, cane in hand, head not turned.
+Panel 8 (row 3, 2 of 3): Raka alone in the tall mirror: half of the smile is still there, the eyes already empty.
+Panel 9 (row 3, 3 of 3): Close on Raka's own fingers at his collar, tugging it open, the red mark on his neck visible.
+
+BREAKOUT
+In Panel 7 the Marshal's cane swings out over the right border onto the left edge of Panel 8.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi dan tanpa percobaan pendahuluan. Setelah jadi, periksa.
+Ulangi SATU kali saja, dan hanya kalau ada kesalahan besar ini:
+- Jumlah panel bukan 9, atau urutan ceritanya salah.
+- Tokoh jelas bukan orang yang sama dengan acuannya, atau ada tubuh yang rusak parah.
+- Ada langit biru atau pohon hijau, atau gayanya bukan pixel art.
+Selain itu (kemiringan panel sedikit meleset, detail baju, tulisan salah eja, noda kecil), jangan diulang. Simpan, lalu sebutkan kekurangannya. Banyak yang bisa dibetulkan tanpa gambar baru.
+
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/1.5/lembar-1.png, lalu commit dan push ke codex/manga. Jangan mengubah berkas lain dan jangan membuat pull request. Tunjukkan gambarnya kepadaku.

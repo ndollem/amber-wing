@@ -27,7 +27,8 @@
        "en": "That night, the sea was raging.",
        "nada": "rendah, pelan, seperti membuka rahasia"
       }
-     ]
+     ],
+     "bagian": "prolog"
     },
     {
      "gambar": "Camera resting on the wooden deck. Dark water creeps toward us and carries away ONE single small brown child's shoe, in the centre, lamp glow glinting on the water. Blurred legs of people hurrying past far behind.",
@@ -143,7 +144,7 @@
      ],
      "vo": [
       {
-       "id": "Mereka terapung. // Sebelah tangan ibu mendekap anaknya, sebelah lagi menggenggam sebilah papan.",
+       "id": "<breath> Mereka terapung. // Sebelah tangan ibu mendekap anaknya, sebelah lagi menggenggam sebilah papan.",
        "en": "They floated. // One arm around her child, the other gripping a plank.",
        "nada": "napas pendek"
       }
@@ -198,7 +199,7 @@
      "hening": 1,
      "vo": [
       {
-       "id": "Jauh di bawah kakinya, di tempat yang seharusnya paling gelap, // ada cahaya.",
+       "id": "Jauh di bawah kakinya, di tempat yang seharusnya paling gelap, <short pause> // ada cahaya.",
        "en": "Far beneath his feet, where it should have been darkest, // there was light.",
        "nada": "pelan, takjub"
       }
@@ -315,5 +316,8 @@
     }
    ]
   }
- ]
+ ],
+ "narator": {
+  "prolog": "Begins low and secretive over a raging storm, grows urgent when the ship tilts, then becomes softer and softer until the end is almost a whisper. The mother is gentle and brave; the child is small and curious, not afraid."
+ }
 }

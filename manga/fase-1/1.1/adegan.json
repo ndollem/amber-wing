@@ -186,7 +186,7 @@
      ],
      "vo": [
       {
-       "id": "\"Tahu nggak kenapa dipanggil Karam? Kapalnya karam, satu kapal hilang semua. // Eh, dia sendiri yang mengapung.\"",
+       "id": "\"Tahu nggak kenapa dipanggil Karam? Kapalnya karam, satu kapal hilang semua. // <laugh> Eh, dia sendiri yang mengapung.\"",
        "en": "\"Know why we call him Karam? It means sunk. His ship went down with everyone on it. // And he's the one who floated.\"",
        "nada": "Gilang: ramai, cepat. Jeda sebelum \"Eh\"",
        "naskah": [
@@ -232,7 +232,7 @@
      "hening": 0.5,
      "vo": [
       {
-       "id": "Bayu tidak menjawab. Tangannya cuma menekan saku dadanya.",
+       "id": "Bayu tidak menjawab. Tangannya cuma menekan saku dadanya. <breath>",
        "en": "Bayu didn't answer. He only pressed a hand to his chest pocket.",
        "nada": "tenang"
       }
@@ -475,7 +475,7 @@
      ],
      "vo": [
       {
-       "id": "\"Tolong disayang. Aku begadang tiga malam buat menghidupkan mesinnya.\"",
+       "id": "<sigh> \"Tolong disayang. Aku begadang tiga malam buat menghidupkan mesinnya.\"",
        "en": "\"Be nice to it. I was up three nights getting that engine to turn over.\"",
        "nada": "Sekar: tulus, sedikit lelah",
        "naskah": [
@@ -683,5 +683,9 @@
     }
    ]
   }
- ]
+ ],
+ "narator": {
+  "pembuka": "Warm and lightly humorous, like introducing old friends. Raka is smooth and mocking; Gilang is loud and silly; Bayu is dry and calm; Sekar is quick, cheerful and a little tired.",
+  "penutup": "Relaxed late-afternoon warmth. Sekar is baffled, then charming; Bayu is deadpan. The final sentence turns quiet and mysterious, not scary."
+ }
 }

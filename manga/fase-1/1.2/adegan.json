@@ -1,0 +1,508 @@
+{
+ "judul": "1.2 Nilai Amber",
+ "naskah": [
+  "1.2-01..1.2-03",
+  "1.2-11..1.2-18"
+ ],
+ "kecuali": {},
+ "suara": "Pembuka: neon berdengung, jangkrik. Penutup: langkah bergema di aula, lalu ruang loker yang ramai mendadak sunyi, keran menetes.",
+ "narator": {
+  "pembuka": "Hushed and conspiratorial, as if hiding in the dark. Gilang whispers with a grin; Togar whispers nervously.",
+  "penutup": "Quiet and restrained. Mayor Wulan is formal and dry but caring underneath. In the locker room Gilang is loud and mocking like an auctioneer; Bayu gets softer, not louder; Raka is flat and calm."
+ },
+ "lembar": [
+  {
+   "tata": "1.2-1",
+   "keluar": "In Panel 6 the shadow missile on the thin shadow's shoulder pokes past the right border over the left edge of Panel 7.",
+   "suasana": "A weapons hangar at midnight: corrugated metal walls, one flickering neon tube, racks of small training missiles. In panels 1 to 8 the two culprits are seen ONLY as black shadows on the wall, or as hands; never their faces. Panels 9 and 10: a huge empty assembly hall at sunset.",
+   "tokoh": [
+    "bayangan",
+    "papan",
+    "bayu"
+   ],
+   "panel": [
+    {
+     "gambar": "Outside view through the half-open hangar door: darkness, crickets in tall crimson grass, a single flickering strip of cold neon light inside.",
+     "kamera": [
+      "reveal",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "Tengah malam, di hanggar senjata. Satu lampu neon berkedip.",
+       "en": "Midnight, in the weapons hangar. A single neon light flickered.",
+       "nada": "berbisik, seperti ikut bersembunyi"
+      }
+     ],
+     "bagian": "pembuka"
+    },
+    {
+     "gambar": "A corrugated metal wall with two big black shadows on it: one skinny with a backwards cap, one enormous and broad.",
+     "kamera": [
+      "geser",
+      "goyang-halus"
+     ],
+     "vo": [
+      {
+       "id": "Di dinding seng ada dua bayangan. Yang satu kurus, topinya terbalik. // Yang satu lagi besar sekali.",
+       "en": "On the metal wall, two shadows. One thin, with a backwards cap. // The other one, enormous.",
+       "nada": "geli tertahan"
+      }
+     ]
+    },
+    {
+     "gambar": "Close on skinny hands in the half dark sliding a slim training missile off its rack, the thin shadow bending over it on the wall.",
+     "kamera": [
+      "zoom-cepat",
+      "goyang-halus"
+     ],
+     "vo": [
+      {
+       "id": "\"Ambil dua saja, jangan semua. Biar kelihatannya dia yang salah hitung.\"",
+       "en": "\"Just take two, not all of them. That way it looks like he can't count.\"",
+       "nada": "Gilang: berbisik, tertahan karena berat",
+       "naskah": [
+        "1.2-01"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "The enormous shadow turns its head to the hangar door, shoulders pulled up to its ears, holding a missile awkwardly like a baby.",
+     "kamera": [
+      "geser",
+      "diam"
+     ],
+     "vo": [
+      {
+       "id": "\"Lang, kalau ketahuan gimana? Ini misil, lho, bukan sandal.\"",
+       "en": "\"Lang, what if we get caught? These are missiles, not somebody's flip-flops.\"",
+       "nada": "Togar: cemas",
+       "naskah": [
+        "1.2-02"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Close on the thin shadow's head in profile on the wall, cap brim backwards, chin lifting in a silent snort of laughter.",
+     "kamera": [
+      "potong",
+      "diam"
+     ],
+     "vo": [
+      {
+       "id": "Yang kurus berhenti. Terdengar tawa kecil, lewat hidung.",
+       "en": "The thin one stopped. A little laugh, through the nose.",
+       "nada": "pelan"
+      }
+     ]
+    },
+    {
+     "gambar": "The thin shadow strides away along the wall, missile on its shoulder, stretched long and crooked by the light.",
+     "kamera": [
+      "geser",
+      "geser-kanan"
+     ],
+     "vo": [
+      {
+       "id": "\"Ketahuan sama siapa? Memangnya ada yang mau percaya omongan Karam?\"",
+       "en": "\"Caught by who? You think anybody's going to take Karam's word for it?\"",
+       "nada": "Gilang: enteng",
+       "naskah": [
+        "1.2-03"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "The big shadow alone, very still, facing the missile rack. Two empty slots in the row.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "hening": 1,
+     "vo": [
+      {
+       "id": "Tinggal bayangan yang besar. Lama ia berdiri di depan rak yang kosong dua.",
+       "en": "Only the big shadow was left. It stood a long time before the rack with two empty slots.",
+       "nada": "turun, berat"
+      }
+     ]
+    },
+    {
+     "gambar": "Extreme close-up of a large hand on an old light switch, the last cold light on its knuckles, everything else already black.",
+     "kamera": [
+      "potong",
+      "diam",
+      "hitam"
+     ],
+     "hening": 1.5,
+     "vo": [
+      {
+       "id": "Lalu ia mematikan lampu.",
+       "en": "Then he turned off the light.",
+       "nada": "pendek"
+      }
+     ]
+    },
+    {
+     "gambar": "Seen from high above: a gigantic scoreboard covers the hall's wall, a full row of twenty small green lamps and ONE amber lamp at the end. Bayu stands right under it, tiny, long shadow.",
+     "kamera": [
+      "reveal",
+      "turun-pelan"
+     ],
+     "vo": [
+      {
+       "id": "Senja itu, di papan nilai, dua puluh lampu hijau menyala sebaris penuh. // Dan satu lampu amber.",
+       "en": "That evening, on the scoreboard, a full row of twenty green lamps. // And one amber.",
+       "nada": "datar, jeda sebelum amber"
+      }
+     ],
+     "bagian": "penutup"
+    },
+    {
+     "gambar": "Close on Bayu looking up, the single amber lamp glowing twice, once in each goggle lens. Mouth tight.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "hening": 0.5,
+     "vo": [
+      {
+       "id": "Yang amber itu miliknya.",
+       "en": "The amber one was his.",
+       "nada": "pelan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tata": "1.2-2",
+   "keluar": "In Panel 8 Gilang's arm holding the photograph up breaks out over the right border onto the left edge of Panel 9.",
+   "suasana": "Panels 1 to 5: the huge empty assembly hall at sunset, long amber light through tall windows. Panels 6 to 10: A cadets' locker room at night: warm yellow lamps, steam from the showers, wet towels, metal lockers, half a dozen cadets.",
+   "tokoh": [
+    "bayu",
+    "wulan",
+    "papan",
+    "gilang"
+   ],
+   "teks": "Baju, 6 tahun",
+   "panel": [
+    {
+     "gambar": "Mayor Wulan walking toward the exit, clipboard in arm; Bayu has stepped right into her path, standing straight, hands at his sides.",
+     "kamera": [
+      "reveal",
+      "geser-kanan"
+     ],
+     "vo": [
+      {
+       "id": "\"Mayor, sasarannya kena semua. Dengan misil yang kurang dua. Kenapa masih amber?\"",
+       "en": "\"Major, I hit every one of them. Two missiles short. Why is it still amber?\"",
+       "nada": "Bayu: tidak berteriak, tapi tidak mundur",
+       "naskah": [
+        "1.2-11"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Close on Wulan's face lit by the scoreboard, looking past us at the amber lamp, not at Bayu.",
+     "kamera": [
+      "geser",
+      "diam"
+     ],
+     "vo": [
+      {
+       "id": "Mayor Wulan berhenti. Yang ia tatap lampunya, bukan Bayu.",
+       "en": "Major Wulan stopped. It was the lamp she looked at, not Bayu.",
+       "nada": "tenang"
+      }
+     ]
+    },
+    {
+     "gambar": "Two-shot in profile: Wulan and Bayu facing each other, small under the giant scoreboard, she speaking, clipboard lowered.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "\"Hijau itu untuk pilot yang bisa saya tebak. Kamu, saya belum tahu kamu ini apa.\"",
+       "en": "\"Green is for pilots I can predict. You, I still don't know what you are.\"",
+       "nada": "Wulan: jujur, kering",
+       "naskah": [
+        "1.2-12"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Extreme close-up: Wulan's hand stopped in mid-air a few centimetres above Bayu's shoulder.",
+     "kamera": [
+      "zoom-cepat",
+      "diam"
+     ],
+     "hening": 0.5,
+     "vo": [
+      {
+       "id": "Tangannya hampir menepuk bahu Bayu. // Berhenti di udara, lalu masuk kembali ke saku.",
+       "en": "Her hand almost patted his shoulder. // It stopped in mid-air, then went back in her pocket.",
+       "nada": "lembut"
+      }
+     ]
+    },
+    {
+     "gambar": "Wulan from behind walking out through the tall bright doorway, one hand in her pocket, head turned slightly back.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "hening": 0.5,
+     "vo": [
+      {
+       "id": "\"Itu bukan hinaan, Karam. Istirahat sana.\"",
+       "en": "\"That's not an insult, Karam. Go get some rest.\"",
+       "nada": "Wulan: hampir hangat",
+       "naskah": [
+        "1.2-12"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Bayu sits facing his open locker with his back to the noisy room, head bent over something small in his palm.",
+     "kamera": [
+      "reveal",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "Malamnya, di ruang loker, Bayu memandangi sesuatu yang kecil di telapak tangannya.",
+       "en": "That night, in the locker room, Bayu was looking at something small in his palm.",
+       "nada": "tenang"
+      }
+     ]
+    },
+    {
+     "gambar": "From above: a skinny hand darts down and snatches the small photograph out of Bayu's open palm. Motion, surprise.",
+     "kamera": [
+      "banting",
+      "goyang-halus"
+     ],
+     "vo": [
+      {
+       "id": "Sebuah tangan menyambarnya dari atas.",
+       "en": "A hand snatched it from above.",
+       "nada": "mendadak"
+      }
+     ]
+    },
+    {
+     "gambar": "Gilang has jumped up onto a bench, holding the small old photograph high against the lamp, squinting at its back.",
+     "kamera": [
+      "geser",
+      "goyang-halus"
+     ],
+     "vo": [
+      {
+       "id": "\"Wah, apa ini, disimpan-simpan segala? Ada tulisannya. 'Baju, enam tahun.'\"",
+       "en": "\"Ooh, what's this you're hiding? There's writing on the back. 'Baju, six years.'\"",
+       "nada": "Gilang: seperti menemukan mainan",
+       "naskah": [
+        "1.2-13"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Extreme close-up of the back of the old yellowed photograph between two fingers. Neat slanted old-fashioned handwriting that reads exactly: Baju, 6 tahun",
+     "kamera": [
+      "zoom-cepat",
+      "zoom-pelan"
+     ],
+     "hening": 1,
+     "vo": [
+      {
+       "id": "Tulisan tangan yang rapi, sedikit miring.",
+       "en": "Neat handwriting, slightly slanted.",
+       "nada": "pelan, biarkan orang membaca"
+      }
+     ]
+    },
+    {
+     "gambar": "Gilang on the bench performing like an auctioneer, one hand on his heart, the other waving the photograph, cadets gathering below.",
+     "kamera": [
+      "geser",
+      "goyang-halus"
+     ],
+     "vo": [
+      {
+       "id": "<laugh> \"Baju ukuran enam tahun! Ya ampun, ini label pakaian! // Kamu dulu dibuang bareng cucian, ya?\"",
+       "en": "\"'Clothes, age six'! Oh my god, it's a laundry label! // Did they throw you out with the washing?\"",
+       "nada": "Gilang: heboh seperti juru lelang",
+       "naskah": [
+        "1.2-14"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tata": "1.2-3",
+   "keluar": "In Panel 2 Bayu's open reaching hand breaks out over the right border onto the left edge of Panel 3. In Panel 6 Raka's shoulder and scarf rise over the right border toward Panel 7.",
+   "suasana": "A cadets' locker room at night: warm yellow lamps, steam from the showers, wet towels, metal lockers, half a dozen cadets. From panel 4 on the room grows quiet and still.",
+   "tokoh": [
+    "bayu",
+    "gilang",
+    "raka",
+    "togar"
+   ],
+   "panel": [
+    {
+     "gambar": "The whole locker room bursting with laughter, cadets bent double, a fist banging a locker door, towels flying.",
+     "kamera": [
+      "banting",
+      "goyang-kuat"
+     ],
+     "vo": [
+      {
+       "id": "Seisi ruangan meledak oleh tawa.",
+       "en": "The whole room exploded with laughter.",
+       "nada": "cepat, ramai"
+      }
+     ]
+    },
+    {
+     "gambar": "Strong foreshortening: Bayu on his feet, his open palm reaching toward us and up, fingers trembling slightly, his face small behind it.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "Bayu sudah berdiri. Tangannya terulur, terbuka, dan sedikit gemetar.",
+       "en": "Bayu was on his feet. His hand was held out, open, trembling a little.",
+       "nada": "turun"
+      }
+     ]
+    },
+    {
+     "gambar": "Close on Bayu's lower face, lips barely moving, goggles reflecting the yellow lamp. The laughing shapes nearest to him have begun to stop.",
+     "kamera": [
+      "potong",
+      "zoom-pelan"
+     ],
+     "hening": 1,
+     "vo": [
+      {
+       "id": "<breath> \"Kembalikan, Lang. Aku serius. Cuma itu yang aku punya.\"",
+       "en": "\"Give it back, Lang. I mean it. It's the only thing I have.\"",
+       "nada": "Bayu: mengecil, bukan meninggi",
+       "naskah": [
+        "1.2-15"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "At the far end of the room Raka sits on a bench tying his boot, no scarf-flourish, his fingers frozen on the laces, eyes on Bayu's hand across the room.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "Di ujung ruangan, Raka sedang mengikat tali sepatu. Tangannya berhenti.",
+       "en": "At the end of the room, Raka was tying his boot. His hands went still.",
+       "nada": "tenang"
+      }
+     ]
+    },
+    {
+     "gambar": "Raka's profile, head still bowed to his boot, speaking without looking up. Behind him, blurred heads turn.",
+     "kamera": [
+      "geser",
+      "diam"
+     ],
+     "hening": 0.5,
+     "vo": [
+      {
+       "id": "\"Lang, sudah. Kembalikan fotonya.\"",
+       "en": "\"Lang, that's enough. Give him the photo.\"",
+       "nada": "Raka: datar, tidak menaikkan suara",
+       "naskah": [
+        "1.2-16"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Gilang on the bench still smiling, but his eyes search left and right for support. Nobody looks back at him; Togar stares at the floor.",
+     "kamera": [
+      "geser",
+      "goyang-halus"
+     ],
+     "vo": [
+      {
+       "id": "\"Yah, Ka, kan cuma bercanda. Biasanya kamu juga ikut ketawa.\"",
+       "en": "\"Come on, Raka, it's only a joke. You usually laugh along.\"",
+       "nada": "Gilang: makin ragu",
+       "naskah": [
+        "1.2-17"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Low angle: Raka standing at full height, palm held out for the photograph, the silent room behind him, one drop falling from a tap.",
+     "kamera": [
+      "banting",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "\"Aku nggak ketawa sekarang. Kembalikan.\"",
+       "en": "\"Well, I'm not laughing now. Give it back.\"",
+       "nada": "Raka: dingin, pelan",
+       "naskah": [
+        "1.2-18"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Raka holds the photograph out to Bayu while looking away at the wall, jaw tight. Their two hands meet on the small picture in the middle.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "Ia menyerahkan foto itu ke Bayu, tanpa melihat wajahnya.",
+       "en": "He handed the photo to Bayu without looking at his face.",
+       "nada": "lembut"
+      }
+     ]
+    },
+    {
+     "gambar": "Bayu alone in front of his locker, hand pressed over his chest pocket. Far behind him Raka leaves through the bright steamy doorway, towel over his shoulder.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "hening": 2,
+     "vo": [
+      {
+       "id": "Bayu menyimpannya, lalu menekan saku itu. Dua kali. // Kenapa kali ini Raka tidak ikut tertawa?",
+       "en": "Bayu put it away, then pressed the pocket. Twice. // Why didn't Raka laugh this time?",
+       "nada": "bertanya sungguhan"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

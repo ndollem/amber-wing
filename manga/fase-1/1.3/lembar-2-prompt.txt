@@ -1,0 +1,65 @@
+Amber Wing, 1.3 Tiga Lawan Satu, lembar 2 dari 3.
+
+Buat SATU gambar halaman manga dengan alat pembuat gambar (image generation) bawaanmu. Jangan menggambar lewat kode (Python, SVG, canvas). Kalau alat itu tidak tersedia, berhenti dan katakan.
+
+BRANCH: codex/manga. Kalau belum ada, buat dari claude/dazzling-ritchie-0w5tpo. Kalau sudah ada, gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+
+CEK DULU: kalau manga/fase-1/1.3/lembar-2.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Jangan membuat ulang.
+
+GAMBAR ACUAN (sudah final, sertakan saat membuat gambar. Jangan membuat ulang, membuat variasi, atau membuat lembar baru):
+- manga/tata-letak/1.3-2.png : susunan panel. Ikuti bentuk, kemiringan, dan letaknya. Warna abunya cuma tempat gambar.
+- manga/desain/raka.png : desain RAKA. Wajib sama persis.
+- manga/desain/bayu.png : desain BAYU. Wajib sama persis.
+- docs/codex/acuan/jet-diperbesar-6x.png : desain ALAP. Wajib sama persis.
+- manga/fase-1/1.3/lembar-1.png : lembar sebelumnya, untuk cahaya dan tempat saja, bukan susunan panelnya. Kalau belum ada, berhenti dan katakan.
+Kalau salah satu berkas desain tokoh belum ada, berhenti dan sebutkan yang kurang. Jangan mengarang desainnya.
+
+PROMPT GAMBAR:
+"""
+STYLE
+One dense, complete manga page in full colour, drawn as authentic pixel art in exactly the same style as the attached reference images.
+Crisp, FINE square pixels (about 2 image pixels wide) on one uniform grid across the whole page, so that faces and hands stay detailed even in the smallest panel, hard edges, no anti-aliasing, no blur, no soft gradients, no smooth vector lines. A 1-pixel dark navy outline (#1c1e39) around figures. 3 to 4 flat tones per material. Dithering only in large areas such as sky, sea and clothes; skin and faces stay clean.
+Characters have the warmth of a hand-drawn Japanese animated feature film: soft simple shapes, honest faces, modest dark eyes with one highlight, small nose, loose heavy clothing, natural adult proportions, expressive hands and posture. Not chibi, not glossy anime with giant eyes, not 3D, not photo.
+Colour world: amber-gold and violet skies, violet shadows, teal sea, crimson and orange foliage. Never a blue sky, never green trees.
+
+PAGE
+Landscape 3:2 page, 1536x1024 or larger. Exactly 8 panels: 3 uneven rows with 2, 3 and 3 panels. The dividing lines lean at different angles, so most panels are trapezoids and no two have the same shape. Read left to right, top to bottom.
+Dynamic modern manga layout, not a comic-strip grid. Follow the panel shapes of the attached layout image: slanted trapezoids, uneven polygons, round panels and edge-to-edge panels, each with a clean dark navy border line and cream gutters (#fff6e6) between them.
+Energetic composition inside the panels: strong foreshortening, varied distance and camera height, diagonals that push the eye toward the next panel. Calm moments stay level and open.
+BREAKOUT: a figure named under BREAKOUT is drawn in front of its own panel border, with a crisp outline, spilling over the gutter exactly as described. It is one continuous body, never cut by the border line, never duplicated. Nothing else leaves its panel.
+Apart from the breakout, every panel must work alone as a full-screen picture: complete background, clear focal point, every face large enough to read at a glance, no important detail in its bottom fifth (subtitles go there), and no important detail hidden behind a breakout.
+No speech bubbles, no captions, no sound-effect lettering, no numbers, no watermark, no signature.
+No lettering of any kind anywhere on the page.
+
+SETTING
+Panels 1 and 2: High above a strait at sunset, orange sea without end, low sun. Fighter cockpits. The three seniors wear modern flight helmets with a clear visor; Bayu wears his old cap and goggles. Panels 3 to 8: A white, cold, symmetrical medical room at night. The whole back wall is a mirror. A wall clock without numerals.
+
+CHARACTERS AND OBJECTS (identical to their reference images in every panel)
+- RAKA, 22, tall and lean Indonesian senior cadet, tan skin, long face, big black windswept wavy hair with one loose forelock, spotless grey-violet flight suit with a belt, red scarf, red band on his right upper arm, gold eagle-wing badge on his left chest. Chin raised, confident.
+- BAYU, 20, Indonesian air cadet, shorter and slighter than the others but clearly a young adult, tan skin. Old oversized patched reddish-brown leather aviator cap with fur-lined ear flaps and hanging straps, black hair sticking out at the front, and large round brass goggles ALWAYS over his eyes, reflecting the scene in amber. Nose and quiet mouth visible, eyes never visible. Patched, slightly too big grey-violet flight suit, amber-trimmed collar, amber band on his left upper arm, small chest pocket.
+- ALAP (aircraft), light twin-engine fighter jet in white and grey camouflage, two outward-tilted tail fins with red tips, amber canopy. Same in every panel.
+- THE DOCTOR, white coat, blue-grey gloves; the face is always cropped by the panel edge, turned away, or only mouth and chin.
+
+PANELS
+Panel 1 (row 1, 1 of 2): Raka in his cockpit, helmet on, visor still up, head leaning back, smiling with one side of his mouth, the sun behind his right shoulder.
+Panel 2 (row 1, 2 of 2): Raka's gloved hand has just snapped the dark visor down: his face is gone, only a curved reflection of Bayu's lonely jet ahead.
+Panel 3 (row 2, 1 of 3): Perfectly symmetrical wide shot: Bayu sits in the exact centre on an examination bed, tiny in the white room, the great mirror behind him, a doctor in a white coat beside him whose head is cut off by the panel's top edge.
+Panel 4 (row 2, 2 of 3): Close on Bayu's head: thin wires taped awkwardly in the gap between ear flap and cheek, cap and goggles still stubbornly on, his feet dangling above the floor in the background reflection.
+Panel 5 (row 2, 3 of 3): The doctor's hands, sleeves of a white coat, hold three long strips of recorder paper side by side: three identical jagged lines. No readable text.
+Panel 6 (row 3, 1 of 3): On a steel table the doctor's hand opens a very thick old folder, stuffed with yellowed papers and tied with string. No readable text.
+Panel 7 (row 3, 2 of 3): Low view past the doctor's hand holding a pen just above blank paper, ready to write; Bayu in the background, waiting.
+Panel 8 (row 3, 3 of 3): Close on Bayu's hand, moving by itself to rest on his chest pocket.
+
+BREAKOUT
+In Panel 5 the long strip of recorder paper curls out over the right border onto the left edge of Panel 6.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi dan tanpa percobaan pendahuluan. Setelah jadi, periksa.
+Ulangi SATU kali saja, dan hanya kalau ada kesalahan besar ini:
+- Jumlah panel bukan 8, atau urutan ceritanya salah.
+- Tokoh jelas bukan orang yang sama dengan acuannya, atau ada tubuh yang rusak parah.
+- Mata Bayu terlihat.
+- Ada langit biru atau pohon hijau, atau gayanya bukan pixel art.
+Selain itu (kemiringan panel sedikit meleset, detail baju, tulisan salah eja, noda kecil), jangan diulang. Simpan, lalu sebutkan kekurangannya. Banyak yang bisa dibetulkan tanpa gambar baru.
+
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/1.3/lembar-2.png, lalu commit dan push ke codex/manga. Jangan mengubah berkas lain dan jangan membuat pull request. Tunjukkan gambarnya kepadaku.

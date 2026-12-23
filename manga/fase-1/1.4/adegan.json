@@ -1,0 +1,321 @@
+{
+ "judul": "1.4 Malam Tanpa Lampu",
+ "naskah": [
+  "1.4-01..1.4-02",
+  "1.4-15..1.4-17"
+ ],
+ "kecuali": {},
+ "suara": "Pembuka: angin lembap, mesin pelan. Penutup: burung pagi, layar berdengung, mobil dinas di kejauhan.",
+ "narator": {
+  "pembuka": "Low, sparse, slightly uneasy. Mayor Wulan is strict and careful, with hidden concern.",
+  "penutup": "Sleepy morning warmth that slowly turns serious. Sekar starts tired and curious, ends almost whispering."
+ },
+ "lembar": [
+  {
+   "tata": "1.4-1",
+   "keluar": "In Panel 5 the beam of Wulan's flashlight cuts across the right border onto the left edge of Panel 6.",
+   "suasana": "An airstrip on a moonless, starless night. Pitch black sky. Only light: two rows of small runway lamps and one flashlight. Panel 9: A cluttered aircraft workshop in the early morning, slanted amber sunlight through dusty windows, stacked tyres, tools, coffee cups.",
+   "tokoh": [
+    "wulan",
+    "bayu",
+    "alap"
+   ],
+   "panel": [
+    {
+     "gambar": "Wide and almost entirely black: a jet waits at the end of a runway marked by two thin rows of lamps. A single small flashlight beam at its cockpit ladder.",
+     "kamera": [
+      "reveal",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "Malam itu tidak ada bulan. // Yang terlihat cuma lampu landasan, dan ujung senter Mayor Wulan.",
+       "en": "There was no moon that night. // Only the runway lamps, and the tip of Major Wulan's flashlight.",
+       "nada": "sepi"
+      }
+     ],
+     "bagian": "pembuka"
+    },
+    {
+     "gambar": "Wulan on the cockpit ladder yanking Bayu's shoulder harness tight with both hands, strict and thorough; Bayu jolted.",
+     "kamera": [
+      "geser",
+      "goyang-halus"
+     ],
+     "vo": [
+      {
+       "id": "Ia menarik sabuk Bayu keras-keras, sampai yakin.",
+       "en": "She pulled Bayu's harness hard, until she was sure.",
+       "nada": "tegas"
+      }
+     ]
+    },
+    {
+     "gambar": "Close on Wulan's stern face lit from below by the flashlight, hair in a tight bun, speaking.",
+     "kamera": [
+      "geser",
+      "diam"
+     ],
+     "vo": [
+      {
+       "id": "\"Malam ini kamu terbang sendirian. Tidak ada bulan, tidak ada teman.\"",
+       "en": "\"You're flying alone tonight. No moon, no company.\"",
+       "nada": "Wulan: resmi",
+       "naskah": [
+        "1.4-01"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Looking up past Wulan's and Bayu's small dark heads into a huge, empty, dull violet-black sky with no stars at all, faint ash haze.",
+     "kamera": [
+      "geser",
+      "naik-pelan"
+     ],
+     "vo": [
+      {
+       "id": "\"Bintang juga tidak ada. Sudah dua tahun langit kita tertutup abu gunung.\"",
+       "en": "\"No stars, either. Two years now, and the volcanic ash still hasn't cleared.\"",
+       "nada": "Wulan: seperti laporan cuaca",
+       "naskah": [
+        "1.4-01"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Close on the cockpit instrument panel glowing green; the metal end of Wulan's flashlight taps the glass. No readable numbers.",
+     "kamera": [
+      "zoom-cepat",
+      "diam"
+     ],
+     "vo": [
+      {
+       "id": "\"Kalau ragu, percaya pada instrumenmu, jangan pada matamu.\"",
+       "en": "\"When in doubt, trust your instruments, not your eyes.\"",
+       "nada": "Wulan: menekankan",
+       "naskah": [
+        "1.4-01"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Bayu inside the closed canopy giving a thumbs up, green glow on his chin and in his goggles.",
+     "kamera": [
+      "geser",
+      "diam"
+     ],
+     "hening": 0.5,
+     "vo": [
+      {
+       "id": "\"Siap, Mayor.\"",
+       "en": "\"Ready, Major.\"",
+       "nada": "Bayu: mantap",
+       "naskah": [
+        "1.4-02"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Camera strapped to the nose of the jet: runway lamps streak past on both sides as long lines of light, ending in blackness ahead.",
+     "kamera": [
+      "banting",
+      "goyang-kuat"
+     ],
+     "vo": [
+      {
+       "id": "Lampu landasan melesat lewat, lalu habis.",
+       "en": "The runway lights streaked past, then ran out.",
+       "nada": "naik cepat, lalu putus"
+      }
+     ]
+    },
+    {
+     "gambar": "Nearly pure black: a tiny jet with one red tail light. No horizon, no sea, no stars.",
+     "kamera": [
+      "potong",
+      "zoom-pelan"
+     ],
+     "hening": 2,
+     "vo": [
+      {
+       "id": "Hitam di atas, hitam di bawah. Garis cakrawala pun tidak ada.",
+       "en": "Black above, black below. Not even a horizon.",
+       "nada": "sangat pelan"
+      }
+     ]
+    },
+    {
+     "gambar": "Morning in the workshop: Bayu asleep on a pile of tyres, mouth slightly open, cap crooked, goggles tilted but still covering his eyes.",
+     "kamera": [
+      "reveal",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "Paginya, Bayu tertidur di atas tumpukan ban di bengkel. Kacamatanya miring.",
+       "en": "In the morning, Bayu was asleep on a pile of tyres in the workshop, his goggles crooked.",
+       "nada": "hangat"
+      }
+     ],
+     "bagian": "penutup"
+    }
+   ]
+  },
+  {
+   "tata": "1.4-2",
+   "keluar": "In Panel 3 Sekar's kicking sneaker breaks out over the right border onto the left edge of Panel 4.",
+   "suasana": "A cluttered aircraft workshop in the early morning, slanted amber sunlight through dusty windows, stacked tyres, tools, coffee cups.",
+   "tokoh": [
+    "sekar",
+    "bayu"
+   ],
+   "panel": [
+    {
+     "gambar": "Sekar at her bench in yesterday's clothes, chin on her fist, dark rings under her eyes, three empty coffee cups in front of her.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "Sekar belum tidur sama sekali.",
+       "en": "Sekar hadn't slept at all.",
+       "nada": "ringan"
+      }
+     ]
+    },
+    {
+     "gambar": "Close on a small old green monitor: one perfectly flat horizontal line. Sekar's fingertip taps the glass. No text or numbers.",
+     "kamera": [
+      "zoom-cepat",
+      "diam"
+     ],
+     "hening": 0.5,
+     "vo": [
+      {
+       "id": "Di layar kecilnya, rekaman terbang semalam cuma garis datar.",
+       "en": "On her small screen, last night's flight recording was just a flat line.",
+       "nada": "mulai serius"
+      }
+     ]
+    },
+    {
+     "gambar": "Low angle at floor level: Sekar's canvas sneaker nudges the sole of Bayu's boot; he jerks awake on the tyres.",
+     "kamera": [
+      "geser",
+      "goyang-halus"
+     ],
+     "vo": [
+      {
+       "id": "Ia menendang pelan sepatu Bayu supaya bangun.",
+       "en": "She gave Bayu's boot a gentle kick to wake him.",
+       "nada": "geli sedikit"
+      }
+     ]
+    },
+    {
+     "gambar": "Sekar turning the monitor toward Bayu with both hands, not joking this time, tired eyes behind round glasses.",
+     "kamera": [
+      "geser",
+      "diam"
+     ],
+     "vo": [
+      {
+       "id": "\"Tadi aku mau lihat rekaman terbangmu, penasaran sama cahaya itu. Tapi kosong. // Semalam penuh, nggak ada isinya.\"",
+       "en": "\"I went to pull your flight recording, I wanted to see that light. But it's blank. // The whole night, there's nothing there.\"",
+       "nada": "Sekar: pelan, tidak bercanda",
+       "naskah": [
+        "1.4-15"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Close on Bayu leaning toward the screen, straightening his goggles with one finger; the flat green line reflected in both lenses. Hopeful half-open mouth.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "\"Mungkin ikut rusak waktu listriknya mati?\"",
+       "en": "\"Maybe it broke when the power went out?\"",
+       "nada": "Bayu: berharap",
+       "naskah": [
+        "1.4-16"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Sekar with her glasses off, rubbing her eyes with the back of an oily hand, looking sideways at the open workshop door.",
+     "kamera": [
+      "geser",
+      "diam"
+     ],
+     "vo": [
+      {
+       "id": "Sekar melepas kacamatanya dan mengusap mata. // Ia melihat ke pintu dulu, baru bicara.",
+       "en": "Sekar took off her glasses and rubbed her eyes. // She checked the door before she spoke.",
+       "nada": "merendah"
+      }
+     ]
+    },
+    {
+     "gambar": "Sekar pushing the workshop door shut with her foot behind her, the strip of sunlight on the floor narrowing.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "<sigh> \"Aku juga maunya percaya begitu. Tapi ini dihapus, Yu.\"",
+       "en": "\"I wish I could believe that. But this was erased, Bayu.\"",
+       "nada": "Sekar: hampir berbisik",
+       "naskah": [
+        "1.4-17"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Very close two-shot, heads together in the dim light, Sekar's worried eyes, Bayu's goggles dark.",
+     "kamera": [
+      "zoom-cepat",
+      "diam"
+     ],
+     "hening": 1,
+     "vo": [
+      {
+       "id": "\"Ada orang yang sengaja menghapusnya.\"",
+       "en": "\"Somebody erased it on purpose.\"",
+       "nada": "Sekar: berbisik",
+       "naskah": [
+        "1.4-17"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "View through the dusty window: an official black car idles outside in the morning mist, nobody visible inside. In the foreground the dark outlines of Sekar and Bayu, watching.",
+     "kamera": [
+      "reveal",
+      "zoom-pelan"
+     ],
+     "hening": 2,
+     "vo": [
+      {
+       "id": "Di luar, sebuah mobil dinas berhenti, lalu pergi lagi. // Siapa yang punya kunci ke ruang rekaman?",
+       "en": "Outside, an official car stopped, then drove off again. // Who had the key to the recording room?",
+       "nada": "bertanya sungguhan"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

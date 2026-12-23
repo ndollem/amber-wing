@@ -1,0 +1,967 @@
+{
+ "judul": "1.5 Ujian Akhir",
+ "naskah": [
+  "1.5-01..1.5-05",
+  "1.5-25..1.5-34"
+ ],
+ "kecuali": {},
+ "suara": "Pembuka: marching band sumbang di kejauhan, lalu mesin jet. Landasan: hujan, sirene. Upacara: tepuk tangan, bendera, lalu semua suara mati.",
+ "narator": {
+  "pembuka": "Controlled and tense. The Marshal is calm and cutting, never raises his voice. Raka is eager like a son. In the hangar Gilang is giddy, then Togar turns the mood to dread.",
+  "penutup-1": "Exhausted, tender, rain-soaked. Raka is broken and ashamed; Bayu is gentle and practical.",
+  "penutup-2": "Begins formal, builds slowly to a great emotional release, then drops into eerie silence. Raka speaks haltingly and sincerely. The salute is shouted with joy. The last lines are almost whispered."
+ },
+ "lembar": [
+  {
+   "tata": "1.5-1",
+   "keluar": "In Panel 7 the Marshal's cane swings out over the right border onto the left edge of Panel 8.",
+   "suasana": "An officers' dressing room in the morning, dark wood, one tall mirror, cold light from a high window.",
+   "tokoh": [
+    "raka",
+    "marsekal"
+   ],
+   "panel": [
+    {
+     "gambar": "Extreme low angle from the floor: the Marshal towers, buttoning his son's collar; Raka in immaculate dress uniform and red scarf looks small for the first time. The mirror doubles them.",
+     "kamera": [
+      "reveal",
+      "naik-pelan"
+     ],
+     "vo": [
+      {
+       "id": "Hari ujian akhir. Di depan cermin, kerah Raka dirapikan oleh ayahnya.",
+       "en": "The day of the final exam. Before the mirror, Raka's father straightened his collar.",
+       "nada": "resmi, kaku"
+      }
+     ],
+     "bagian": "pembuka"
+    },
+    {
+     "gambar": "Extreme close-up of the Marshal's gloved fingers forcing the collar button through a hole that is too tight, Raka's throat swallowing.",
+     "kamera": [
+      "zoom-cepat",
+      "diam"
+     ],
+     "vo": [
+      {
+       "id": "Satu lubang lebih sempit dari seharusnya.",
+       "en": "One hole tighter than it should be.",
+       "nada": "menekan"
+      }
+     ]
+    },
+    {
+     "gambar": "The Marshal's face, chin raised, eyes on the collar and not on his son.",
+     "kamera": [
+      "geser",
+      "diam"
+     ],
+     "vo": [
+      {
+       "id": "\"Semua petinggi angkatan ada di tribun hari ini.\"",
+       "en": "\"Every senior commander is in the stands today.\"",
+       "nada": "Marsekal: datar",
+       "naskah": [
+        "1.5-01"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Close two-shot in profile, father and son with the same nose and the same chin; the Marshal speaking, Raka stiff.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "\"Ayah sudah bilang ke mereka kamu yang terbaik, jadi jangan bikin malu.\"",
+       "en": "\"I've already told them you're the best we have, so don't embarrass me.\"",
+       "nada": "Marsekal: tidak menaikkan suara",
+       "naskah": [
+        "1.5-01"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Raka smiling openly, almost like a boy, trying to catch his father's eyes.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "hening": 0.5,
+     "vo": [
+      {
+       "id": "\"Siap, Yah. Raka nggak akan bikin malu.\"",
+       "en": "\"Ready, Dad. I won't let you down.\"",
+       "nada": "Raka: berharap",
+       "naskah": [
+        "1.5-02"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "The Marshal one step back, head tilted, inspecting Raka from boots to collar as one inspects a piece of equipment.",
+     "kamera": [
+      "geser",
+      "turun-pelan"
+     ],
+     "vo": [
+      {
+       "id": "Ayahnya mundur selangkah, memeriksa hasilnya. Seperti memeriksa barang.",
+       "en": "His father stepped back to check the result. As one checks an object.",
+       "nada": "dingin"
+      }
+     ]
+    },
+    {
+     "gambar": "The Marshal's back in the bright doorway, cane in hand, head not turned.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "hening": 0.5,
+     "vo": [
+      {
+       "id": "\"Kalau sedang berseragam, panggil saya Marsekal.\"",
+       "en": "\"When we're in uniform, you call me Marshal.\"",
+       "nada": "Marsekal: sambil lalu",
+       "naskah": [
+        "1.5-03"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Raka alone in the tall mirror: half of the smile is still there, the eyes already empty.",
+     "kamera": [
+      "potong",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "Pintu tertutup. Senyum Raka bertahan dua detik lagi di cermin, lalu habis.",
+       "en": "The door closed. Raka's smile lasted two more seconds in the mirror, then it was gone.",
+       "nada": "pelan"
+      }
+     ]
+    },
+    {
+     "gambar": "Close on Raka's own fingers at his collar, tugging it open, the red mark on his neck visible.",
+     "kamera": [
+      "zoom-cepat",
+      "diam"
+     ],
+     "hening": 1.5,
+     "vo": [
+      {
+       "id": "Ia melonggarkan kerahnya. // Lalu mengencangkannya lagi.",
+       "en": "He loosened his collar. // Then he tightened it again.",
+       "nada": "jeda di tengah"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tata": "1.5-2",
+   "keluar": "In Panel 2 Gilang's hand with the pliers breaks out over the right border onto the left edge of Panel 3. In Panel 8 Gilang's running figure leaps partly over the bottom page margin.",
+   "suasana": "A busy jet hangar, mechanics running, huge open door with black storm clouds beyond.",
+   "tokoh": [
+    "gilang",
+    "togar",
+    "raka",
+    "alap"
+   ],
+   "panel": [
+    {
+     "gambar": "Gilang climbs down a ladder from a jet's open engine cover, slipping a pair of pliers into his pocket, very pleased with himself. Black clouds through the open hangar door.",
+     "kamera": [
+      "reveal",
+      "geser-kanan"
+     ],
+     "vo": [
+      {
+       "id": "Di hanggar, Gilang turun dari tangga sebuah jet, sambil mengantongi tang.",
+       "en": "In the hangar, Gilang climbed down from a jet, slipping a pair of pliers in his pocket.",
+       "nada": "biasa saja, mencurigakan"
+      }
+     ]
+    },
+    {
+     "gambar": "Gilang rubbing his hands, laughing before the joke has even happened, leaning toward us.",
+     "kamera": [
+      "geser",
+      "goyang-halus"
+     ],
+     "vo": [
+      {
+       "id": "<laugh> \"Beres. Nanti di gerbang tiga mesin Karam batuk-batuk, terus mati sebentar. // Mukanya pasti lucu banget.\"",
+       "en": "\"All set. Around gate three, Karam's engine will cough and cut out for a bit. // I can't wait to see his face.\"",
+       "nada": "Gilang: tertawa duluan",
+       "naskah": [
+        "1.5-04"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Togar, huge and pale, staring at a sheet of paper torn from a notice board, not laughing. No readable text.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "Togar tidak ikut tertawa. // Ia memegang selembar kertas, dan membacanya untuk ketiga kali.",
+       "en": "Togar wasn't laughing. // He held a sheet of paper, and read it for the third time.",
+       "nada": "turun"
+      }
+     ]
+    },
+    {
+     "gambar": "Togar holding the paper out toward Gilang, eyebrows up, mouth hardly able to say it.",
+     "kamera": [
+      "geser",
+      "diam"
+     ],
+     "vo": [
+      {
+       "id": "\"Lang... kamu belum lihat papan pengumuman, ya? // Nomor pesawatnya ditukar tadi pagi.\"",
+       "en": "\"Lang... you haven't seen the notice board, have you? // They swapped the plane numbers this morning.\"",
+       "nada": "Togar: terbata",
+       "naskah": [
+        "1.5-05"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Extreme close-up: Togar's big hands trembling, the paper shaking, behind it out of focus the jet with the open ladder.",
+     "kamera": [
+      "zoom-cepat",
+      "goyang-halus"
+     ],
+     "hening": 1,
+     "vo": [
+      {
+       "id": "\"Itu yang dipakai Raka.\"",
+       "en": "\"That's the one Raka's flying.\"",
+       "nada": "Togar: hampir hilang",
+       "naskah": [
+        "1.5-05"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Close on Gilang's face: the laugh still hanging on his mouth, his eyes already full of horror.",
+     "kamera": [
+      "potong",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "Tawa Gilang masih tertinggal di mulutnya. Di matanya sudah tidak.",
+       "en": "The laugh was still on Gilang's mouth. It had already left his eyes.",
+       "nada": "sangat pelan"
+      }
+     ]
+    },
+    {
+     "gambar": "Behind them the jet rolls out toward the storm; Raka in the cockpit with his helmet on, giving a confident two-finger wave.",
+     "kamera": [
+      "geser",
+      "geser-kanan"
+     ],
+     "vo": [
+      {
+       "id": "Di belakang mereka, jet itu mulai bergerak. Raka ada di dalamnya.",
+       "en": "Behind them, the jet began to move. Raka was inside.",
+       "nada": "tegang"
+      }
+     ]
+    },
+    {
+     "gambar": "Gilang sprinting after the jet, cap flying off, mouth wide open screaming, engine blast tearing at him, tiny against the burning exhausts.",
+     "kamera": [
+      "banting",
+      "goyang-kuat"
+     ],
+     "hening": 2,
+     "vo": [
+      {
+       "id": "Gilang berlari mengejar sambil berteriak. // Suara mesin menelan semuanya.",
+       "en": "Gilang ran after it, screaming. // The engines swallowed every word.",
+       "nada": "naik, lalu putus"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tata": "1.5-3",
+   "keluar": "In Panel 3 Bayu's splashing boot breaks out below the bottom border over the top edge of Panel 6. In Panel 9 Bayu's outstretched hand reaches over the right border onto the left edge of Panel 10.",
+   "suasana": "A runway in heavy slanted rain, near dark, lightning, puddles reflecting runway lamps, two smoking jets.",
+   "tokoh": [
+    "raka",
+    "bayu",
+    "alap"
+   ],
+   "panel": [
+    {
+     "gambar": "Two jets standing in slanted rain, smoke pouring from both, sirens' red glow far away.",
+     "kamera": [
+      "reveal",
+      "goyang-halus"
+     ],
+     "vo": [
+      {
+       "id": "Dua jet mendarat dalam hujan. Dua-duanya berasap.",
+       "en": "Two jets landed in the rain. Both of them smoking.",
+       "nada": "lelah"
+      }
+     ],
+     "bagian": "penutup-1"
+    },
+    {
+     "gambar": "Raka, soaked, soot on his face, scarf half undone, falling to his knees in a puddle beside the cockpit ladder.",
+     "kamera": [
+      "geser",
+      "turun-pelan"
+     ],
+     "vo": [
+      {
+       "id": "Raka turun, melangkah dua kali, lalu lututnya menyerah.",
+       "en": "Raka climbed down, took two steps, and his knees gave way.",
+       "nada": "lemah"
+      }
+     ]
+    },
+    {
+     "gambar": "Bayu running toward us through the rain, cap flaps flying, water exploding under his boots.",
+     "kamera": [
+      "banting",
+      "goyang-kuat"
+     ],
+     "vo": [
+      {
+       "id": "Bayu berlari menghampirinya.",
+       "en": "Bayu ran to him.",
+       "nada": "cepat"
+      }
+     ]
+    },
+    {
+     "gambar": "Exactly at eye level, lightning behind them: two black silhouettes kneeling face to face in the water, the same size.",
+     "kamera": [
+      "potong",
+      "diam"
+     ],
+     "hening": 1,
+     "vo": [
+      {
+       "id": "Ia ikut berlutut, bukan berdiri di depannya. // Sesaat, mereka cuma dua bayangan yang sama besar.",
+       "en": "He knelt down too, instead of standing over him. // For a moment they were just two shadows, the same size.",
+       "nada": "hening, dalam"
+      }
+     ]
+    },
+    {
+     "gambar": "Close on Raka's bowed face, rain running off his nose and hair, unable to look up.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "<breath> \"Kamu tinggal dua gerbang lagi, Karam. Kamu sudah hijau.\"",
+       "en": "\"You had two gates left, Karam. You were green.\"",
+       "nada": "Raka: serak",
+       "naskah": [
+        "1.5-25"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Looking down into the puddle: Raka's reflected face broken apart by raindrops, the red scarf floating in it.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "hening": 0.5,
+     "vo": [
+      {
+       "id": "\"Sekarang kamu gugur, dan itu gara-gara aku.\"",
+       "en": "\"Now you've failed, and it's because of me.\"",
+       "nada": "Raka: pecah",
+       "naskah": [
+        "1.5-25"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Bayu's hands wringing out the red scarf, a stream of water falling.",
+     "kamera": [
+      "zoom-cepat",
+      "diam"
+     ],
+     "vo": [
+      {
+       "id": "Bayu memungut syal merah itu dari air, dan memerasnya.",
+       "en": "Bayu picked the red scarf out of the water and wrung it out.",
+       "nada": "lembut, praktis"
+      }
+     ]
+    },
+    {
+     "gambar": "Bayu putting the wet scarf back around Raka's neck, crooked and messy, like dressing a child; Raka stunned.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "Lalu mengalungkannya kembali. Miring, berantakan.",
+       "en": "Then he put it back around Raka's neck. Crooked, a mess.",
+       "nada": "hangat"
+      }
+     ]
+    },
+    {
+     "gambar": "Low view from the ground: Bayu standing in the rain, reaching his hand down toward us, a small tired smile.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "\"Ujian bisa diulang, Ka. Sudah, ayo masuk. Kamu gemetaran begitu.\"",
+       "en": "\"I can take the exam again, Raka. Come on, let's get inside. You're shaking.\"",
+       "nada": "Bayu: biasa, seperti mengajak pulang",
+       "naskah": [
+        "1.5-26"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Tight close-up: Raka's wet hand gripping Bayu's glove firmly, rain bouncing off.",
+     "kamera": [
+      "zoom-cepat",
+      "diam"
+     ],
+     "hening": 1.5,
+     "vo": [
+      {
+       "id": "Raka menatap tangan itu lama sekali. // Lalu menyambutnya.",
+       "en": "Raka looked at that hand for a long time. // Then he took it.",
+       "nada": "jeda panjang di tengah"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tata": "1.5-4",
+   "acuan": {"manga/fase-1/1.2/lembar-1.png": "bentuk papan nilai saja (panel 9), sekarang lampu terakhirnya merah. Kalau belum ada, lewati."},
+   "keluar": "In Panel 6 the end of Raka's red scarf flutters over the right border onto the left edge of Panel 7. Nothing touches Panels 1, 2 and 3.",
+   "suasana": "Panels 1 to 3: silent still lifes at night after the rain, nobody there, cold violet light. Panels 4 to 9: A parade ground on a clear morning after the storm: spotless amber sky, perfect rows of cadets in dress uniform, flags, a grandstand with officers and families, a podium.",
+   "tokoh": [
+    "papan",
+    "bayu",
+    "sekar",
+    "raka",
+    "gilang"
+   ],
+   "panel": [
+    {
+     "gambar": "An old leather aviator cap with its goggles lying on an empty bench, ear flaps hanging, dripping. A small puddle below.",
+     "kamera": [
+      "potong",
+      "diam"
+     ],
+     "hening": 1,
+     "vo": [
+      {
+       "id": "Malam itu, sebuah topi tua menetes di bangku kosong.",
+       "en": "That night, an old cap dripped on an empty bench.",
+       "nada": "sangat pelan"
+      }
+     ]
+    },
+    {
+     "gambar": "The dented bucket used for washing planes, standing alone on the apron, filled to the brim with rain, one last ring on the surface.",
+     "kamera": [
+      "potong",
+      "diam"
+     ],
+     "hening": 1,
+     "vo": [
+      {
+       "id": "Ember bekas mencuci pesawat penuh air hujan.",
+       "en": "The wash bucket was full of rain.",
+       "nada": "sangat pelan"
+      }
+     ]
+    },
+    {
+     "gambar": "The giant scoreboard in the dark empty hall: a full row of twenty green lamps, and the one at the end now RED.",
+     "kamera": [
+      "potong",
+      "zoom-pelan"
+     ],
+     "hening": 1.5,
+     "vo": [
+      {
+       "id": "Dan di papan nilai, dua puluh lampu hijau. // Satu merah.",
+       "en": "And on the scoreboard, twenty green lamps. // One red.",
+       "nada": "jeda sebelum merah"
+      }
+     ]
+    },
+    {
+     "gambar": "Grand symmetrical view of the parade ground: rows of cadets, flags flying, grandstand full, the podium in the exact centre.",
+     "kamera": [
+      "reveal",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "Keesokan harinya, upacara kelulusan. Barisan kadet lurus sempurna.",
+       "en": "The next day, the graduation ceremony. The rows of cadets were perfectly straight.",
+       "nada": "resmi, terang"
+      }
+     ],
+     "bagian": "penutup-2"
+    },
+    {
+     "gambar": "The very last row: Bayu standing at attention in his old cap, and Sekar next to him in a dress uniform buttoned wrongly.",
+     "kamera": [
+      "geser",
+      "diam"
+     ],
+     "vo": [
+      {
+       "id": "Bayu berdiri paling belakang, di tempat mereka yang gugur. // Sekar di sampingnya, seragamnya salah kancing.",
+       "en": "Bayu stood at the very back, with those who had failed. // Sekar was beside him, her uniform buttoned wrong.",
+       "nada": "lembut"
+      }
+     ]
+    },
+    {
+     "gambar": "Raka on the podium, a graduate's ribbon on his chest, folding his speech paper in half, eyes down.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "Raka naik ke mimbar. Ia membuka kertas pidatonya, melihatnya, lalu melipatnya lagi.",
+       "en": "Raka stepped up to the podium. He opened his speech, looked at it, and folded it again.",
+       "nada": "menahan"
+      }
+     ]
+    },
+    {
+     "gambar": "Low angle: Raka holding up his graduation certificate for everyone to see, sun behind his right shoulder. No readable text.",
+     "kamera": [
+      "banting",
+      "diam"
+     ],
+     "vo": [
+      {
+       "id": "\"Di kertas ini tertulis lulusan terbaik tahun ini namaku.\"",
+       "en": "\"This piece of paper says I'm this year's top graduate.\"",
+       "nada": "Raka: suara mimbar",
+       "naskah": [
+        "1.5-27"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Close on Raka at the microphone, the certificate lowered, honest and frightened.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "\"Semua yang ada di lapangan ini tahu itu nggak benar. Aku juga tahu.\"",
+       "en": "\"Everyone on this field knows that isn't true. So do I.\"",
+       "nada": "Raka: jatuh ke suara biasa",
+       "naskah": [
+        "1.5-27"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Front row: hands frozen in mid-clap, and Gilang among the cadets with his head bowed low.",
+     "kamera": [
+      "geser",
+      "geser-kanan"
+     ],
+     "vo": [
+      {
+       "id": "Tepuk tangan berhenti, tidak serempak. // Di barisan depan, Gilang menunduk.",
+       "en": "The applause stopped, not all at once. // In the front row, Gilang lowered his head.",
+       "nada": "menurun"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tata": "1.5-5",
+   "keluar": "In Panel 6 the Marshal's cane strikes out over the right border onto the left edge of Panel 7.",
+   "suasana": "A parade ground on a clear morning after the storm: spotless amber sky, perfect rows of cadets in dress uniform, flags, a grandstand with officers and families, a podium.",
+   "tokoh": [
+    "raka",
+    "bayu",
+    "wulan",
+    "marsekal"
+   ],
+   "panel": [
+    {
+     "gambar": "Close on Raka gripping both sides of the podium, taking a breath, eyes wet.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "<breath> \"Sejak hari pertama kami mengerjai Karam, dan aku membiarkannya. // Kemarin pesawatnya kami rusak.\"",
+       "en": "\"Since day one we made Karam's life hell, and I let it happen. // Yesterday we sabotaged his plane.\"",
+       "nada": "Raka: tersendat",
+       "naskah": [
+        "1.5-28"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Extreme close-up of Raka's trembling hand flat on the folded speech.",
+     "kamera": [
+      "zoom-cepat",
+      "diam"
+     ],
+     "hening": 0.5,
+     "vo": [
+      {
+       "id": "\"Cuma, ternyata aku yang menerbangkannya.\"",
+       "en": "\"Only it turned out I was the one flying it.\"",
+       "nada": "Raka: tertawa pahit sedikit",
+       "naskah": [
+        "1.5-28"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Mayor Wulan at attention in dress uniform, looking straight ahead, eyes full of tears that do not fall.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "Mayor Wulan menatap lurus ke depan. Matanya berkaca-kaca.",
+       "en": "Major Wulan stared straight ahead. Her eyes were shining.",
+       "nada": "lembut"
+      }
+     ]
+    },
+    {
+     "gambar": "Raka leaning over the microphone, searching the crowd with his eyes, and just finding what he was looking for.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "\"Karam tahu semua itu waktu dia belok. Dia tahu dia bakal gugur.\"",
+       "en": "\"Karam knew all of that when he turned around. He knew it would cost him everything.\"",
+       "nada": "Raka: makin yakin",
+       "naskah": [
+        "1.5-29"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Raka's view across hundreds of heads: in the last row, very small and sharp, the old leather cap and two glints of goggles.",
+     "kamera": [
+      "zoom-cepat",
+      "zoom-pelan"
+     ],
+     "hening": 1,
+     "vo": [
+      {
+       "id": "\"Dan dia tetap datang menjemputku.\"",
+       "en": "\"And he still came to get me.\"",
+       "nada": "Raka: pecah di akhir",
+       "naskah": [
+        "1.5-29"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "The grandstand: the Marshal has risen, alone standing among seated officers, chin raised, cane planted.",
+     "kamera": [
+      "banting",
+      "diam"
+     ],
+     "hening": 0.5,
+     "vo": [
+      {
+       "id": "\"Cukup, Raka. Turun dari situ.\"",
+       "en": "\"That's enough, Raka. Come down from there.\"",
+       "nada": "Marsekal: tidak keras, mematikan",
+       "naskah": [
+        "1.5-30"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Close on Raka's fingers at his tight collar, the button popping open.",
+     "kamera": [
+      "zoom-cepat",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "Tangan Raka naik ke kerah yang terlalu kencang itu, // dan membuka kancingnya.",
+       "en": "Raka's hand went up to that collar, always too tight, // and undid the button.",
+       "nada": "lega"
+      }
+     ]
+    },
+    {
+     "gambar": "Raka facing his father across the field, collar open, scarf loose, shaking but with his head up.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "hening": 1,
+     "vo": [
+      {
+       "id": "<breath> \"Maaf, Yah. Kali ini nggak bisa.\"",
+       "en": "\"I'm sorry, Dad. Not this time.\"",
+       "nada": "Raka: gemetar, tidak menunduk",
+       "naskah": [
+        "1.5-31"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "The top graduate's ribbon lying alone on the podium beside the microphone; Raka's back walking down the steps, out of focus.",
+     "kamera": [
+      "potong",
+      "diam"
+     ],
+     "vo": [
+      {
+       "id": "Ia menaruh pita lulusan terbaik itu di mimbar, lalu turun.",
+       "en": "He laid the top graduate's ribbon on the podium, and stepped down.",
+       "nada": "tenang"
+      }
+     ]
+    },
+    {
+     "gambar": "From above: the perfect rows of cadets opening like water to let one figure with a red scarf walk through.",
+     "kamera": [
+      "reveal",
+      "turun-pelan"
+     ],
+     "vo": [
+      {
+       "id": "Kadet-kadet menyingkir, membuka jalan.",
+       "en": "The cadets stepped aside to let him through.",
+       "nada": "mulai naik"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tata": "1.5-6",
+   "keluar": "In Panel 2 Raka's saluting elbow breaks out over the right border onto the left edge of Panel 3. Nothing leaves Panels 7 to 10.",
+   "suasana": "A parade ground on a clear morning after the storm: spotless amber sky, perfect rows of cadets in dress uniform, flags, a grandstand with officers and families, a podium. From panel 7 on the wind has died, flags hang limp, and the light slowly turns dull. What people see in the sky is NEVER shown.",
+   "tokoh": [
+    "raka",
+    "bayu",
+    "togar",
+    "gilang",
+    "wulan",
+    "sekar"
+   ],
+   "panel": [
+    {
+     "gambar": "Ground level: Raka's tall polished boots stop right in front of Bayu's old scuffed boots.",
+     "kamera": [
+      "geser",
+      "diam"
+     ],
+     "vo": [
+      {
+       "id": "Sepatu bot yang dulu berjajar seperti pilar itu, berhenti di depan sepatu Bayu.",
+       "en": "Those boots that once stood like pillars stopped in front of Bayu's.",
+       "nada": "pelan"
+      }
+     ]
+    },
+    {
+     "gambar": "At eye level: Raka standing straight, hand at his temple in a salute, shouting with wet eyes, Bayu's cap at the edge of the frame.",
+     "kamera": [
+      "banting",
+      "zoom-pelan"
+     ],
+     "hening": 1,
+     "vo": [
+      {
+       "id": "\"Kalau ada yang pantas diberi hormat hari ini, orangnya berdiri di belakang sana. // Hormat untuk Karam!\"",
+       "en": "\"If anyone deserves a salute today, he's standing right there at the back. // Salute, for Karam!\"",
+       "nada": "Raka: naik sampai berseru",
+       "naskah": [
+        "1.5-32"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Three people in depth, one behind the other, all saluting: Togar first, Gilang crying, Mayor Wulan with a firm jaw.",
+     "kamera": [
+      "geser",
+      "geser-kanan"
+     ],
+     "vo": [
+      {
+       "id": "Togar memberi hormat. Lalu Gilang, sambil menangis. Lalu Mayor Wulan.",
+       "en": "Togar saluted. Then Gilang, in tears. Then Major Wulan.",
+       "nada": "satu-satu, makin penuh"
+      }
+     ]
+    },
+    {
+     "gambar": "From behind Bayu's old cap: the entire field, hundreds of cadets, saluting him, mouths open in one shout.",
+     "kamera": [
+      "reveal",
+      "zoom-pelan"
+     ],
+     "hening": 1,
+     "vo": [
+      {
+       "id": "\"Karam! Karam! Karam!\"",
+       "en": "\"Karam! Karam! Karam!\"",
+       "nada": "makin keras tiap kali",
+       "naskah": [
+        "1.5-33"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "Sekar laughing with wet cheeks, elbowing Bayu in the ribs.",
+     "kamera": [
+      "geser",
+      "goyang-halus"
+     ],
+     "vo": [
+      {
+       "id": "Sekar menyikutnya sambil tertawa. Pipinya basah.",
+       "en": "Sekar elbowed him, laughing. Her cheeks were wet.",
+       "nada": "hangat"
+      }
+     ]
+    },
+    {
+     "gambar": "Hero portrait of Bayu at eye level, slowly raising his hand to his cap in salute, the field reflected in his goggles, mouth trembling.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "hening": 1,
+     "vo": [
+      {
+       "id": "Pelan-pelan, Bayu membalas hormat itu.",
+       "en": "Slowly, Bayu returned the salute.",
+       "nada": "puncak, lembut"
+      }
+     ]
+    },
+    {
+     "gambar": "Close on Raka: the smile is fading, his eyes sliding upward past Bayu's shoulder.",
+     "kamera": [
+      "potong",
+      "zoom-pelan"
+     ],
+     "hening": 0.5,
+     "vo": [
+      {
+       "id": "Raka tersenyum. // Lalu senyumnya hilang.",
+       "en": "Raka smiled. // Then the smile was gone.",
+       "nada": "mendadak turun"
+      }
+     ]
+    },
+    {
+     "gambar": "A sea of faces, cadets, officers, mothers, all tilted upward, mouths half open, silent. A limp flag hanging on its pole beside them.",
+     "kamera": [
+      "reveal",
+      "zoom-pelan"
+     ],
+     "hening": 1,
+     "vo": [
+      {
+       "id": "Teriakan berhenti. Angin mati. // Satu per satu, semua wajah mendongak.",
+       "en": "The shouting stopped. The wind died. // One by one, every face looked up.",
+       "nada": "sangat pelan"
+      }
+     ]
+    },
+    {
+     "gambar": "Close on Sekar's hand grabbing Bayu's sleeve, her whispering mouth near his ear flap; both looking up.",
+     "kamera": [
+      "geser",
+      "zoom-pelan"
+     ],
+     "vo": [
+      {
+       "id": "\"Yu... coba lihat ke atas. Itu bukan awan, kan?\"",
+       "en": "\"Bayu... look up. That's not a cloud, is it?\"",
+       "nada": "Sekar: berbisik",
+       "naskah": [
+        "1.5-34"
+       ]
+      }
+     ]
+    },
+    {
+     "gambar": "High view of the parade ground: the edge of an enormous smooth curved shadow crawls across the field, half the rows already swallowed in darkness, the ribbon on the podium about to vanish.",
+     "kamera": [
+      "reveal",
+      "zoom-pelan",
+      "hitam"
+     ],
+     "hening": 3,
+     "vo": [
+      {
+       "id": "Sebuah bayangan merayap melintasi lapangan, // menelan barisan demi barisan.",
+       "en": "A shadow crept across the field, // swallowing row after row.",
+       "nada": "makin pelan sampai hilang. Lalu layar hitam: AKHIR FASE 1"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

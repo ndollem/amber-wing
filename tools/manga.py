@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bangun berkas cutscene manga dari adegan.json: prompt per lembar gambar, lembar rekaman VO, dan gambar tata letak.
+"""Bangun berkas cutscene manga dari adegan.json: prompt per lembar gambar, teks VO per cutscene untuk TTS, teks kirim ke CX per misi, dan gambar tata letak.
 Pakai: python3 tools/manga.py   (butuh Pillow)
 Sekalian memeriksa: dialog naskah lengkap dan utuh dalam dua bahasa, subtitle paling panjang 100 huruf, klip VO tidak kepanjangan,
 dan satu panel hanya untuk satu klip, supaya tidak ada gambar yang tampil berulang."""
@@ -11,15 +11,41 @@ M = f'{AKAR}/manga'
 G = json.load(open(f'{M}/gaya.json'))
 KAMERA = {'reveal', 'geser', 'potong', 'banting', 'zoom-cepat', 'zoom-pelan', 'geser-kanan', 'geser-kiri', 'turun-pelan', 'naik-pelan', 'goyang-halus', 'goyang-kuat', 'diam', 'hitam'}
 KATA_PER_DETIK, MAKS_KLIP = 2.2, 14
+PENDEK = 'Ambil perubahan terbaru dari branch {c}. Baca manga/{j}/KIRIM-KE-CX.txt di branch itu, lalu kerjakan semuanya.'
 CABANG = 'claude/dazzling-ritchie-0w5tpo'
+TAG = {'short pause', 'long pause', 'breath', 'sigh', 'laugh', 'gasp'}
+GAYA_NARATOR = 'One Indonesian storyteller telling a manga aloud, natural and intimate, never like an announcer. Quoted lines are lightly acted by the same narrator, with small changes of tone only. Unhurried pace.'
 salah = []
 
-def rata(s): return ' '.join(re.sub(r"[^\w' ]", ' ', s.lower().replace('//', ' ').replace("'", ' ')).split())
-def detik(s): return len(s.replace('//', ' ').split()) / KATA_PER_DETIK
+def bersih(s):
+    """teks tanpa tag TTS, untuk subtitle dan pemeriksaan"""
+    return ' '.join(re.sub(r'<[^>]+>', ' ', s).split())
+
+def rata(s):
+    s = bersih(s); return ' '.join(re.sub(r"[^\w' ]", ' ', s.lower().replace('//', ' ').replace("'", ' ')).split())
+def detik(s): return len(bersih(s).replace('//', ' ').split()) / KATA_PER_DETIK
 
 def naskah(fase):
     t = open(f'{AKAR}/docs/naskah/fase-{fase}.md').read()
     return {k: (i, e) for k, i, e in re.findall(r'^\*\*[^*\n]+\*\* `([^`]+)`.*\n> (.+)\n>\n> \*(.+)\*$', t, re.M)}
+
+def susun(sekat, baris):
+    """panel dari garis antar baris [y kiri, y kanan] dan garis antar kolom [x atas, x bawah], dalam persen, dengan sela di antaranya"""
+    L = [[3, 3]] + sekat + [[97, 97]]; out = []; pos = []
+    for r, kol in enumerate(baris):
+        a = [v + (1.2 if r else 0) for v in L[r]]; b = [v - (1.2 if r < len(baris) - 1 else 0) for v in L[r + 1]]; ya, yb = sum(L[r]) / 2, sum(L[r + 1]) / 2
+        def sudut(s, l, geser):
+            x = s[0]
+            for _ in range(8): y = l[0] + (l[1] - l[0]) * (x - 2) / 96; x = s[0] + (s[1] - s[0]) * (y - ya) / (yb - ya) + geser
+            return [x, l[0] + (l[1] - l[0]) * (x - 2) / 96]
+        tepi = [[2, 2]] + kol + [[98, 98]]
+        for c in range(len(tepi) - 1):
+            kiri, kanan = .8 if c else 0, -.8 if c < len(tepi) - 2 else 0
+            out.append([sudut(tepi[c], a, kiri), sudut(tepi[c + 1], a, kanan), sudut(tepi[c + 1], b, kanan), sudut(tepi[c], b, kiri)]); pos.append(f'row {r + 1}, {c + 1} of {len(tepi) - 1}')
+    n = [str(len(k) + 1) for k in baris]
+    return {'ket': f"{len(baris)} uneven rows with {', '.join(n[:-1])} and {n[-1]} panels. The dividing lines lean at different angles, so most panels are trapezoids and no two have the same shape", 'posisi': pos, 'bentuk': out}
+for _n, _t in G['tata'].items():
+    if 'baris' in _t: G['tata'][_n] = susun(_t['sekat'], _t['baris'])
 
 def titik(b):
     """sudut panel dalam persen halaman 3:2; {"bulat": [x, y, jari-jari dalam persen tinggi]} jadi lingkaran"""
@@ -39,8 +65,13 @@ def tata_letak():
 def prompt(jalur, a, n, h):
     dok = f'manga/{jalur}'; t = G['tata'][h['tata']]; jml = len(t['bentuk']); gambar = [p for p in h['panel'] if 'kode' not in p]; pos = t.get('posisi', [''] * jml)
     acuan = [f'manga/tata-letak/{h["tata"]}.png : susunan panel. Ikuti bentuk, kemiringan, dan letaknya. Warna abunya cuma tempat gambar.']
-    acuan += [f'manga/desain/{k}.png : desain {k.upper()}, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.' for k in h['tokoh']]
+    berkas = {}
+    for k in h['tokoh']:
+        f = G['acuan'].get(k, f'manga/desain/{k}.png')
+        if f: berkas.setdefault(f, []).append(k.upper())
+    acuan += [f'{f} : desain {" dan ".join(k)}. Wajib sama persis.' for f, k in berkas.items()]
     game = 'manga/fase-1/1.1/lembar-2.png'
+    acuan += [f'{x} : {k}' for x, k in h.get('acuan', {}).items()]
     acuan.append(f'{game} : acuan gaya pixel, garis, dan warna saja. Jangan tiru isi, tokoh, atau susunan panelnya.' if n == 1 else f'{dok}/lembar-{n - 1}.png : lembar sebelumnya, untuk cahaya dan tempat saja, bukan susunan panelnya. Kalau belum ada, berhenti dan katakan.')
     teks = f'The ONLY lettering allowed anywhere on the page is "{h["teks"]}", spelled exactly, only where described.' if 'teks' in h else 'No lettering of any kind anywhere on the page.'
     b = [f'Amber Wing, {a["judul"]}, lembar {n} dari {len(a["lembar"])}.', '',
@@ -64,36 +95,62 @@ def prompt(jalur, a, n, h):
          f'SIMPAN hasil asli tanpa diperkecil ke {dok}/lembar-{n}.png, lalu commit dan push ke codex/manga. Jangan mengubah berkas lain dan jangan membuat pull request. Tunjukkan gambarnya kepadaku.', '']
     return '\n'.join(b)
 
+def teks_vo(a, potongan):
+    v = [f'# Teks VO: {a["judul"]}', '', 'Dibuat otomatis dari `adegan.json`, jangan diedit di sini. Tiap cutscene satu rekaman. Salin **Gaya** ke kolom gaya, dan **Teks** ke kolom teks.', '']
+    if set(potongan) != set(a['narator']): salah.append(f'{a["judul"]}: gaya narator tidak cocok dengan bagian {list(potongan)}')
+    for nama, isi in potongan.items():
+        baris = []; d = 0
+        for k, (_, _, p) in enumerate(isi):
+            if not p['vo']: continue
+            t = ' '.join(p['vo'][0]['id'].replace('//', ' ').split()); d += detik(t) + .5 + p.get('hening', 0); akhir = k == len(isi) - 1
+            # tiap ganti panel ada jeda, supaya titik pindah gambarnya mudah ditemukan di rekaman
+            if not akhir and not t.endswith('...'): t += ' <long pause>' if p.get('hening', 0) >= 1 else ' <short pause>'
+            baris += [t] + ([''] if p.get('hening', 0) >= 1 and not akhir else [])
+        v += [f'## {nama.capitalize()}', '', f'Simpan sebagai `vo/{nama}.mp3`. Kira-kira {d:.0f} detik, {len(isi)} panel.', '', '**Gaya**', '', '```text', f'{GAYA_NARATOR} {a["narator"].get(nama, "")}', '```', '', '**Teks**', '', '```text', *baris, '```', '']
+    return '\n'.join(v)
+
+def kirim(jalur, a):
+    n = len(a['lembar']); d = f'manga/{jalur}'
+    return '\n'.join([f'Amber Wing, {a["judul"]}: semua gambar untuk misi ini, {n} lembar.', '',
+        f'BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari {CABANG}.', '',
+        'Kerjakan berkas berikut satu per satu, sesuai urutan. Tiap berkas sudah lengkap dengan acuan, isi panel, dan tempat simpannya:',
+        *[f'{i}. {d}/lembar-{i}-prompt.txt -> {d}/lembar-{i}.png' for i in range(1, n + 1)], '',
+        'ATURAN', '- Lembar yang gambarnya sudah ada dilewati. Jangan membuat ulang.', '- Satu lembar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.',
+        '- Commit dan push setiap satu lembar selesai, supaya tidak hilang kalau terputus.',
+        '- Berhenti di tengah kalau acuannya kurang, atau kalau dua lembar berturut-turut gagal pada kesalahan besar. Katakan sebabnya.',
+        '- Jangan mengubah berkas lain, jangan membuat pull request.', '', 'Setelah semua selesai, tunjukkan gambarnya berurutan dan sebutkan kekurangan tiap lembar dalam satu kalimat.', ''])
+
 def kerjakan(f):
     a = json.load(open(f)); jalur = os.path.relpath(os.path.dirname(f), M); fase = re.search(r'fase-(\d)', jalur)[1]
     semua = {'id': '', 'en': ''}; total = klip = jml = 0
-    v = [f'# Rekaman VO: {a["judul"]}', '', 'Dibuat otomatis dari `adegan.json`, jangan diedit di sini. Satu baris tabel = satu berkas suara, simpan di folder `vo/`.', '', 'Tanda `//` cuma ganti subtitle, bukan jeda. Teks dalam tanda kutip = narator menirukan tokoh, tipis saja, tetap suara narator.', '', f'**Suara latar:** {a["suara"]}', '']
+    potongan = {}; bagian = None
     for n, h in enumerate(a['lembar'], 1):
         di = f'{jalur} lembar {n}'; gambar = [p for p in h['panel'] if 'kode' not in p]
         jml += len(gambar)
         if len(gambar) != len(G['tata'][h['tata']]['bentuk']): salah.append(f'{di}: jumlah panel tidak cocok dengan {h["tata"]}')
         for k in h['tokoh']:
             if k not in G['tokoh']: salah.append(f'{di}: tokoh {k} tidak dikenal')
-        v += [f'## Lembar {n}', '', '| Berkas | Panel | Teks | Nada | Kira-kira |', '|---|---|---|---|---|']
         for i, p in enumerate(h['panel'], 1):
-            if 'bagian' in p: v.append(f'| | | **{p["bagian"].capitalize()} misi** | | |')
+            if 'bagian' in p: bagian = p['bagian']; potongan[bagian] = []
             for k in p['kamera']:
                 if k not in KAMERA: salah.append(f'{di} panel {i}: gerak kamera {k} tidak dikenal')
             if len(p['vo']) > 1: salah.append(f'{di} panel {i}: lebih dari satu klip, beri panel sendiri')
             if not p['vo'] and not p.get('hening'): salah.append(f'{di} panel {i}: tanpa VO dan tanpa hening')
             total += p.get('hening', 0)
+            potongan[bagian].append((n, i, p))
             for s in p['vo']:
-                klip += 1; d = detik(s['id']); total += d + 0.5; nama = f'v{klip:02d}'
+                klip += 1; d = detik(s['id']); total += d + 0.5; nama = f'panel {i}'
                 if d > MAKS_KLIP: salah.append(f'{di} {nama}: {d:.0f} detik, pecah lagi')
                 for b in ('id', 'en'):
                     semua[b] += ' ' + s[b]
+                    for q in re.findall(r'<([^>]+)>', s[b]):
+                        if q not in TAG: salah.append(f'{di} {nama}: tag <{q}> tidak dikenal')
                     for q in s[b].split('//'):
-                        if len(q.strip()) > 100: salah.append(f'{di} {nama} {b}: subtitle {len(q.strip())} huruf')
+                        if len(bersih(q)) > 100: salah.append(f'{di} {nama} {b}: subtitle {len(bersih(q))} huruf')
                 if len(s['id'].split('//')) != len(s['en'].split('//')): salah.append(f'{di} {nama}: jumlah // Indonesia dan Inggris berbeda')
-                v.append(f'| `{nama}` | {"layar hitam" if "kode" in p else i} | {s["id"]} | {s["nada"]} | {d:.0f} dtk |')
-        v.append('')
         open(f'{M}/{jalur}/lembar-{n}-prompt.txt', 'w').write(prompt(jalur, a, n, h))
-    open(f'{M}/{jalur}/VO.md', 'w').write('\n'.join(v))
+    open(f'{M}/{jalur}/VO.md', 'w').write(teks_vo(a, potongan))
+    open(f'{M}/{jalur}/KIRIM-KE-CX.txt', 'w').write(kirim(jalur, a))
     # dialog yang sudah disetujui harus utuh, kalimat demi kalimat
     dasar = naskah(fase); r = {b: rata(t) for b, t in semua.items()}
     for rentang in a['naskah']:

@@ -8,9 +8,9 @@ CEK DULU: kalau manga/fase-1/1.1/lembar-4.png sudah ada di branch codex/manga da
 
 GAMBAR ACUAN (sudah final, sertakan saat membuat gambar. Jangan membuat ulang, membuat variasi, atau membuat lembar baru):
 - manga/tata-letak/1.1-4.png : susunan panel. Ikuti bentuk, kemiringan, dan letaknya. Warna abunya cuma tempat gambar.
-- manga/desain/pipit.png : desain PIPIT, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
-- manga/desain/bayu.png : desain BAYU, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
-- manga/desain/sekar.png : desain SEKAR, sekaligus acuan gaya pixel. Tokohnya wajib sama persis.
+- manga/desain/pipit.png : desain PIPIT. Wajib sama persis.
+- manga/desain/bayu.png : desain BAYU. Wajib sama persis.
+- manga/desain/sekar.png : desain SEKAR. Wajib sama persis.
 - manga/fase-1/1.1/lembar-3.png : lembar sebelumnya, untuk cahaya dan tempat saja, bukan susunan panelnya. Kalau belum ada, berhenti dan katakan.
 Kalau salah satu berkas desain tokoh belum ada, berhenti dan sebutkan yang kurang. Jangan mengarang desainnya.
 

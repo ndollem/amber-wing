@@ -1,0 +1,19 @@
+Amber Wing, 1.1 Sayap Pinjaman: semua gambar untuk misi ini, 5 lembar.
+
+BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+
+Kerjakan berkas berikut satu per satu, sesuai urutan. Tiap berkas sudah lengkap dengan acuan, isi panel, dan tempat simpannya:
+1. manga/fase-1/1.1/lembar-1-prompt.txt -> manga/fase-1/1.1/lembar-1.png
+2. manga/fase-1/1.1/lembar-2-prompt.txt -> manga/fase-1/1.1/lembar-2.png
+3. manga/fase-1/1.1/lembar-3-prompt.txt -> manga/fase-1/1.1/lembar-3.png
+4. manga/fase-1/1.1/lembar-4-prompt.txt -> manga/fase-1/1.1/lembar-4.png
+5. manga/fase-1/1.1/lembar-5-prompt.txt -> manga/fase-1/1.1/lembar-5.png
+
+ATURAN
+- Lembar yang gambarnya sudah ada dilewati. Jangan membuat ulang.
+- Satu lembar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.
+- Commit dan push setiap satu lembar selesai, supaya tidak hilang kalau terputus.
+- Berhenti di tengah kalau acuannya kurang, atau kalau dua lembar berturut-turut gagal pada kesalahan besar. Katakan sebabnya.
+- Jangan mengubah berkas lain, jangan membuat pull request.
+
+Setelah semua selesai, tunjukkan gambarnya berurutan dan sebutkan kekurangan tiap lembar dalam satu kalimat.

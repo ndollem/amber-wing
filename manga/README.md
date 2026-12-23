@@ -2,22 +2,39 @@
 
 Spoiler penuh. Cutscene digambar sebagai lembar manga berwarna bergaya pixel, sekitar 9 panel per gambar. Kamera berpindah dari panel ke panel lewat kode, tanpa mp4. Satu narator bercerita dan mengucapkan dialog semua tokoh.
 
-## Giliranmu sekarang
-1. ~~Desain tokoh~~ selesai: Raka, Bayu, Gilang, Togar, Sekar, Ibu, Anak, dan Pipit ada di `desain/`.
-2. **Sekarang, satu gambar uji:** [`0-prolog/lembar-1`](fase-1/0-prolog/lembar-1-prompt.txt). Yang diuji: apakah CX sanggup menjaga 9 panel sekaligus.
-3. Kalau bagus, lanjut berurutan sesuai tabel di bawah. `1.1/lembar-2` sudah jadi, lewati.
-4. Rekam VO dari `VO.md` tiap adegan. Tidak perlu menunggu gambar. VO hanya untuk cutscene, radio saat terbang cukup teks.
+## Cara kerja per misi
+Tiap misi punya satu folder berisi dua berkas yang kamu pakai:
+- **`KIRIM-KE-CX.txt`**: satu perintah untuk semua gambar misi itu.
+- **`VO.md`**: teks narator per cutscene untuk TTS. Ada dua kotak yang tinggal disalin: **Gaya** dan **Teks**.
 
-Cara menyalin: buka berkas `.txt` di GitHub, tekan tombol salin, tempel utuh ke CX. Bisa juga cukup menulis ke CX: *"Baca dan kerjakan manga/fase-1/0-prolog/lembar-1-prompt.txt di branch claude/dazzling-ritchie-0w5tpo"*.
+Kirim ini ke CX, ganti `fase-1/1.2` dengan misi yang dikerjakan:
 
-## Yang sudah siap
+```text
+Ambil perubahan terbaru dari branch claude/dazzling-ritchie-0w5tpo. Baca manga/fase-1/1.2/KIRIM-KE-CX.txt di branch itu, lalu kerjakan semuanya.
+```
 
-| Misi | Gambar | Panel | Prompt | VO |
+### Urutan sekarang
+1. **Uji dulu satu gambar:** [`0-prolog/lembar-1`](fase-1/0-prolog/lembar-1-prompt.txt). Kemampuan CX menjaga 9 panel belum teruji.
+2. Kalau bagus, kirim Prolog dan 1.1.
+3. Sebelum 1.2, buat satu lembar tokoh: [`desain/3-wulan-marsekal-prompt.txt`](desain/3-wulan-marsekal-prompt.txt).
+4. Kirim 1.2 sampai 1.5.
+5. VO bisa dibuat kapan saja, tidak menunggu gambar.
+
+| Misi | Gambar | Panel | CX | VO |
 |---|---|---|---|---|
-| Prolog | 2 | 18 | [1](fase-1/0-prolog/lembar-1-prompt.txt) [2](fase-1/0-prolog/lembar-2-prompt.txt) | [VO](fase-1/0-prolog/VO.md) |
-| 1.1 pembuka dan penutup | 5 | 40 | [1](fase-1/1.1/lembar-1-prompt.txt) [2](fase-1/1.1/lembar-2.png) ✓ [3](fase-1/1.1/lembar-3-prompt.txt) [4](fase-1/1.1/lembar-4-prompt.txt) [5](fase-1/1.1/lembar-5-prompt.txt) | [VO](fase-1/1.1/VO.md) |
+| Prolog | 2 | 18 | [kirim](fase-1/0-prolog/KIRIM-KE-CX.txt) | [teks](fase-1/0-prolog/VO.md) |
+| 1.1 Sayap Pinjaman | 5 (satu jadi) | 40 | [kirim](fase-1/1.1/KIRIM-KE-CX.txt) | [teks](fase-1/1.1/VO.md) |
+| 1.2 Nilai Amber | 3 | 29 | [kirim](fase-1/1.2/KIRIM-KE-CX.txt) | [teks](fase-1/1.2/VO.md) |
+| 1.3 Tiga Lawan Satu | 3 | 24 | [kirim](fase-1/1.3/KIRIM-KE-CX.txt) | [teks](fase-1/1.3/VO.md) |
+| 1.4 Malam Tanpa Lampu | 2 | 18 | [kirim](fase-1/1.4/KIRIM-KE-CX.txt) | [teks](fase-1/1.4/VO.md) |
+| 1.5 Ujian Akhir | 6 | 56 | [kirim](fase-1/1.5/KIRIM-KE-CX.txt) | [teks](fase-1/1.5/VO.md) |
 
-7 gambar, satu sudah jadi (✓). 59 klip VO, sekitar 5 menit. Cincin yang menutup di akhir Prolog dibuat lewat kode.
+**Fase 1 lengkap: 21 gambar, 185 panel, sekitar 16 menit.** Fase 2 sampai 6 menyusul dengan bentuk yang sama.
+
+### Tentang teks TTS
+- Tag di dalam teks memakai format Gemini 3.8 TTS: `<short pause>`, `<long pause>`, `<breath>`, `<sigh>`, `<laugh>`. Tag tetap bahasa Inggris walau teksnya Indonesia. Gaya bicara ditaruh di kolom gaya, karena isi kolom teks dibacakan apa adanya.
+- **Satu cutscene satu rekaman**, disimpan di `vo/` dengan nama yang tertulis di `VO.md`. Pakai suara yang sama untuk semua misi.
+- **Cara memasangkannya ke gambar:** setiap pergantian panel ditandai jeda di dalam teks. Setelah rekaman masuk, titik gantinya dicari dari jeda itu, dicocokkan dengan urutan panel, lalu dicatat sebagai daftar waktu. Rekamannya tidak perlu dipotong.
 
 ## Hemat token CX
 1. **Yang sudah ada tidak dibuat ulang.** Lembar di `desain/` sudah final. Prompt berhenti sendiri kalau gambarnya sudah ada.
@@ -34,29 +51,41 @@ Cara menyalin: buka berkas `.txt` di GitHub, tekan tombol salin, tempel utuh ke 
 |---|---|---|---|
 | 1 | Desain Raka dan Bayu | Kamu di CX | **Selesai**, disetujui 2026-12-23 |
 | 2 | Desain pendukung: Gilang, Togar, Sekar, Ibu, Anak, Pipit | Kamu di CX | **Selesai**, enam lembar diperiksa dan layak dipakai |
-| 3 | **Uji**: lembar pertama Prolog, 9 panel | Kamu di CX | Tokohnya konsisten, gayanya terasa pixel game, dan panelnya terasa dinamis |
-| 4 | Gambar dan VO Prolog dan 1.1 | Kamu | 7 gambar dan 59 klip |
+| 3 | **Uji**: lembar pertama Prolog, 9 panel | Kamu di CX | Tokohnya konsisten, urutannya benar, panelnya terbaca |
+| 4 | Gambar dan VO Fase 1, misi demi misi | Kamu | 21 gambar dan 12 rekaman |
 | 5 | Pemutar: kamera, masker panel, subtitle dua bahasa, tombol lewati | Claude | Prolog dan 1.1 bisa ditonton di HP dari awal sampai akhir |
 | 6 | **Nilai hasil percobaan.** Yang perlu diubah masuk ke `gaya.json`, semua prompt dibangun ulang | Kamu dan Claude | Kamu bilang OK |
-| 7 | Sisa Fase 1: satu lembar berisi Wulan dan Marsekal, lalu sekitar 13 gambar. Dokter tidak perlu lembar karena wajahnya terpotong, jet Alap memakai `docs/codex/acuan/jet-diperbesar-6x.png` | Claude menulis, kamu menjalankan | Fase 1 utuh |
-| 8 | Fase 2 sampai 6, satu fase setiap kali, dengan urutan sama: desain tokoh baru, prompt, gambar, VO, pasang | Bergantian | Tamat |
+| 7 | Fase 2 sampai 6: prompt dan teks VO per misi | Claude | Satu fase setiap kali |
+| 8 | Gambar, VO, dan pemasangan Fase 2 sampai 6 | Bergantian | Tamat |
 
-Sisa Fase 1 sengaja belum ditulis prompt dan VO-nya sampai percobaan dinilai, supaya koreksimu berlaku sejak awal.
+### Lembar tokoh baru
+Dibuat sebelum misi pertama yang memakainya. Dua tokoh per gambar.
+
+| Fase | Sebelum misi | Lembar |
+|---|---|---|
+| 1 | 1.2 | Mayor Wulan dan Marsekal |
+| 2 | 2.1 | Kapal Penjaga, orang terbungkus damar |
+| 2 | 2.2 | Kapten Laras dan Penjaga |
+| 3 | 3.1 | Zainab dan Cole / Hana dan Mateo / Solheim dan seragam baru Bayu dan Sekar |
+| 4 | 4.2 | Cermin dan Dr. Leyla |
+| 5 | 5.1 | Bayu dengan topi putih |
+| 6 | Pembuka | Raka setelah menjadi Cermin / wajah Ibu dan wajah Bayu, hanya untuk akhir cerita |
+
+Tidak perlu lembar: Dokter (wajahnya selalu terpotong), jet Alap (sudah ada gambarnya dari game), dan tokoh yang cuma lewat.
 
 ### Kebutuhan gambar
 
 | Bagian | Panel | Gambar |
 |---|---|---|
-| Prolog dan 1.1 | 58 | 7 (satu sudah jadi) |
-| Sisa Fase 1 (1.2 sampai 1.5) | sekitar 112 | 13 |
+| Fase 1 | 185 | 21 |
 | Fase 2 | sekitar 180 | 20 |
 | Fase 3 | sekitar 230 | 26 |
 | Fase 4 | sekitar 200 | 22 |
 | Fase 5 | sekitar 130 | 15 |
 | Fase 6 | sekitar 270 | 30 |
-| **Seluruh game** | **sekitar 1.180** | **sekitar 133** |
+| **Seluruh game** | **sekitar 1.200** | **sekitar 134**, ditambah sekitar 10 lembar tokoh |
 
-Prolog dan 1.1 sudah pasti. Sisanya perkiraan dari panjang naskah, dan dipastikan saat VO-nya ditulis. Belum termasuk sekitar 10 lembar tokoh baru. Kalau uji 9 panel gagal, pilihan mundurnya 6 panel per gambar, sekitar 200 gambar.
+Fase 1 sudah pasti, sisanya perkiraan. Kalau uji 9 panel gagal, pilihan mundurnya 6 panel per gambar, sekitar 200 gambar.
 
 ## Aturan narator
 1. **Dialog naskah tidak diubah.** Narator hanya menambah kalimat penghubung. Alat akan menolak kalau ada kalimat yang hilang atau berubah.
@@ -64,8 +93,8 @@ Prolog dan 1.1 sudah pasti. Sisanya perkiraan dari panjang naskah, dan dipastika
 3. **Tidak pernah bohong dan tidak membocorkan.** Kalau tokoh-tokohnya salah paham, narator hanya mengatakan apa yang terlihat atau apa kata mereka. Pemain yang mengulang harus merasa narator jujur sejak awal.
 4. **Kata terakhir lagu tidak pernah diucapkan** sebelum baris `6.5-16`. Selalu berhenti di "angin membawanya".
 5. Tahun tidak disebut sebelum Fase 6. "Siap" tetap "Siap" / "Ready".
-6. **Satu klip VO, satu panel.** Kejadian baru atau dialog baru selalu mendapat gambar baru. Alat menolak panel yang memuat lebih dari satu klip.
-7. Satu klip paling lama 14 detik, satu subtitle paling panjang 100 huruf.
+6. **Satu ucapan, satu panel.** Kejadian baru atau dialog baru selalu mendapat gambar baru.
+7. Satu ucapan paling lama 14 detik, satu subtitle paling panjang 100 huruf.
 
 ## Aturan panel
 1. **Bentuk panel mengikuti perasaan adegan.** Tegang atau mengejek: miring dan pecah. Tenang: lebar dan rata. Bundar untuk hal yang dilihat lewat lensa, atau cincin.
@@ -83,18 +112,19 @@ manga/
   fase-1/
     1.1/                    satu folder per misi, pembuka dan penutup digabung
       adegan.json           SUMBER: panel, kamera, VO Indonesia dan Inggris
-      lembar-1-prompt.txt   dibuat otomatis, tinggal salin ke CX
+      KIRIM-KE-CX.txt       dibuat otomatis, satu perintah untuk satu misi
+      lembar-1-prompt.txt   dibuat otomatis, dibaca CX
       lembar-1.png          hasil CX
-      VO.md                 dibuat otomatis, lembar rekaman
-      vo/v01.mp3            rekamanmu, bernomor urut
+      VO.md                 dibuat otomatis, teks TTS per cutscene
+      vo/pembuka.mp3        rekaman, satu per cutscene
 ```
 
-Yang diedit hanya `gaya.json` dan `adegan.json`, lalu `python3 tools/manga.py`. Gambar masuk lewat branch `codex/manga` dan digabungkan di sini. Rekaman boleh WAV atau MP3, satu berkas per klip, dengan hening sekitar setengah detik di awal dan akhir.
+Yang diedit hanya `gaya.json` dan `adegan.json`, lalu `python3 tools/manga.py`. Gambar masuk lewat branch `codex/manga` dan digabungkan di sini. Rekaman boleh WAV atau MP3.
 
 ## Untuk pemutar (tahap 5)
 - **Peta panel.** Bentuk panel di `gaya.json` hanya rancangan. Setelah gambar masuk, tiap lembar mendapat `lembar-N-peta.png`: setiap pixel diberi nomor panel pemiliknya, mengikuti garis gambar yang sebenarnya, termasuk bagian tokoh yang keluar dari panel. Jadi panel miring, bundar, dan tokoh yang menembus garis dibuka dengan cara yang sama.
 - Tokoh yang keluar hanya boleh masuk ke panel **sesudahnya** atau ke tepi halaman. Bagian itu ikut terbuka bersama panelnya dan tetap di depan saat panel berikutnya dibuka, sehingga tidak ada lubang atau bocoran.
-- Halaman mulai tertutup. Panel dibuka satu per satu mengikuti VO. Panel yang belum dibuka gelap total, yang sudah lewat diredupkan. Lama panel = panjang klip + `hening`.
+- Halaman mulai tertutup. Panel dibuka satu per satu mengikuti VO. Panel yang belum dibuka gelap total, yang sudah lewat diredupkan. Waktu ganti panel dibaca dari daftar waktu tiap rekaman (`vo/waktu.json`, dibuat setelah rekaman masuk).
 - Kamera membingkai kotak terluar panel beserta bagian tokoh yang keluar, dan boleh sedikit miring mengikuti garis panel. Untuk panel miring, `reveal` dan `geser` bergerak searah kemiringannya. Panel bundar dibuka dari tengah ke luar.
 - **Jangan perlihatkan lembar utuh**, karena satu lembar bisa memuat adegan yang belum terjadi. Kamera paling jauh hanya mencakup panel yang sudah dibuka di adegan itu.
 - `kamera` pertama = cara masuk, berikutnya = gerak selama panel. Masuk: `reveal`, `geser`, `potong`, `banting`, `zoom-cepat`. Gerak: `zoom-pelan`, `geser-kanan`, `geser-kiri`, `turun-pelan`, `naik-pelan`, `goyang-halus`, `goyang-kuat`, `diam`, `hitam`.

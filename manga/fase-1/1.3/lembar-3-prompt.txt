@@ -1,0 +1,63 @@
+Amber Wing, 1.3 Tiga Lawan Satu, lembar 3 dari 3.
+
+Buat SATU gambar halaman manga dengan alat pembuat gambar (image generation) bawaanmu. Jangan menggambar lewat kode (Python, SVG, canvas). Kalau alat itu tidak tersedia, berhenti dan katakan.
+
+BRANCH: codex/manga. Kalau belum ada, buat dari claude/dazzling-ritchie-0w5tpo. Kalau sudah ada, gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+
+CEK DULU: kalau manga/fase-1/1.3/lembar-3.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Jangan membuat ulang.
+
+GAMBAR ACUAN (sudah final, sertakan saat membuat gambar. Jangan membuat ulang, membuat variasi, atau membuat lembar baru):
+- manga/tata-letak/1.3-3.png : susunan panel. Ikuti bentuk, kemiringan, dan letaknya. Warna abunya cuma tempat gambar.
+- manga/desain/bayu.png : desain BAYU. Wajib sama persis.
+- manga/desain/wulan-marsekal.png : desain MARSEKAL. Wajib sama persis.
+- manga/fase-1/1.3/lembar-2.png : lembar sebelumnya, untuk cahaya dan tempat saja, bukan susunan panelnya. Kalau belum ada, berhenti dan katakan.
+Kalau salah satu berkas desain tokoh belum ada, berhenti dan sebutkan yang kurang. Jangan mengarang desainnya.
+
+PROMPT GAMBAR:
+"""
+STYLE
+One dense, complete manga page in full colour, drawn as authentic pixel art in exactly the same style as the attached reference images.
+Crisp, FINE square pixels (about 2 image pixels wide) on one uniform grid across the whole page, so that faces and hands stay detailed even in the smallest panel, hard edges, no anti-aliasing, no blur, no soft gradients, no smooth vector lines. A 1-pixel dark navy outline (#1c1e39) around figures. 3 to 4 flat tones per material. Dithering only in large areas such as sky, sea and clothes; skin and faces stay clean.
+Characters have the warmth of a hand-drawn Japanese animated feature film: soft simple shapes, honest faces, modest dark eyes with one highlight, small nose, loose heavy clothing, natural adult proportions, expressive hands and posture. Not chibi, not glossy anime with giant eyes, not 3D, not photo.
+Colour world: amber-gold and violet skies, violet shadows, teal sea, crimson and orange foliage. Never a blue sky, never green trees.
+
+PAGE
+Landscape 3:2 page, 1536x1024 or larger. Exactly 8 panels: 3 uneven rows with 3, 2 and 3 panels. The dividing lines lean at different angles, so most panels are trapezoids and no two have the same shape. Read left to right, top to bottom.
+Dynamic modern manga layout, not a comic-strip grid. Follow the panel shapes of the attached layout image: slanted trapezoids, uneven polygons, round panels and edge-to-edge panels, each with a clean dark navy border line and cream gutters (#fff6e6) between them.
+Energetic composition inside the panels: strong foreshortening, varied distance and camera height, diagonals that push the eye toward the next panel. Calm moments stay level and open.
+BREAKOUT: a figure named under BREAKOUT is drawn in front of its own panel border, with a crisp outline, spilling over the gutter exactly as described. It is one continuous body, never cut by the border line, never duplicated. Nothing else leaves its panel.
+Apart from the breakout, every panel must work alone as a full-screen picture: complete background, clear focal point, every face large enough to read at a glance, no important detail in its bottom fifth (subtitles go there), and no important detail hidden behind a breakout.
+No speech bubbles, no captions, no sound-effect lettering, no numbers, no watermark, no signature.
+No lettering of any kind anywhere on the page.
+
+SETTING
+Panels 1 to 4: A white, cold, symmetrical medical room at night. The whole back wall is a mirror. A wall clock without numerals. Panels 5 to 8: a dark narrow observation room behind the mirror glass, lit only by the cold white light from the examination room.
+
+CHARACTERS AND OBJECTS (identical to their reference images in every panel)
+- BAYU, 20, Indonesian air cadet, shorter and slighter than the others but clearly a young adult, tan skin. Old oversized patched reddish-brown leather aviator cap with fur-lined ear flaps and hanging straps, black hair sticking out at the front, and large round brass goggles ALWAYS over his eyes, reflecting the scene in amber. Nose and quiet mouth visible, eyes never visible. Patched, slightly too big grey-violet flight suit, amber-trimmed collar, amber band on his left upper arm, small chest pocket.
+- THE DOCTOR, white coat, blue-grey gloves; the face is always cropped by the panel edge, turned away, or only mouth and chin.
+- THE MARSHAL, about 58, Raka's father: the same nose, chin and height as Raka, grey at the temples, peaked officer's cap, dark violet dress uniform with dark red (#8f2540) trim, black gloves, a cane. Chin always raised, never smiles.
+
+PANELS
+Panel 1 (row 1, 1 of 3): Bayu on the bed, head tilted, a small self-mocking smile, one shoulder up, wires swinging.
+Panel 2 (row 1, 2 of 3): The doctor leaning in too fast, white coat filling half the panel, only mouth and chin inside the frame, pen already pressing on the paper.
+Panel 3 (row 1, 3 of 3): Bayu shaking his head, then looking straight at the doctor, and at us; two white lamps in his goggle lenses.
+Panel 4 (row 2, 1 of 2): The doctor from behind, white coat, head turned just slightly toward the great mirror; in the mirror only Bayu's reflection.
+Panel 5 (row 2, 2 of 2): Camera has passed through the mirror: a dark room, a tall silhouette with peaked cap and cane standing upright in front of a window, through which bright small Bayu sits on his bed.
+Panel 6 (row 3, 1 of 3): Hero portrait of the Marshal from below: raised chin, peaked cap, light from the window cutting his face into one bright and one black half.
+Panel 7 (row 3, 2 of 3): Tight on the Marshal's mouth and gloved hand on the head of his cane, an aide's vague silhouette behind him.
+Panel 8 (row 3, 3 of 3): Over the Marshal's dark shoulder: through the glass, far away, Bayu small and alone in the white room, swinging his feet, knowing nothing.
+
+BREAKOUT
+In Panel 6 the brim of the Marshal's cap cuts over the right border onto the left edge of Panel 7. Panel 8 is still and closed.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi dan tanpa percobaan pendahuluan. Setelah jadi, periksa.
+Ulangi SATU kali saja, dan hanya kalau ada kesalahan besar ini:
+- Jumlah panel bukan 8, atau urutan ceritanya salah.
+- Tokoh jelas bukan orang yang sama dengan acuannya, atau ada tubuh yang rusak parah.
+- Mata Bayu terlihat.
+- Ada langit biru atau pohon hijau, atau gayanya bukan pixel art.
+Selain itu (kemiringan panel sedikit meleset, detail baju, tulisan salah eja, noda kecil), jangan diulang. Simpan, lalu sebutkan kekurangannya. Banyak yang bisa dibetulkan tanpa gambar baru.
+
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/1.3/lembar-3.png, lalu commit dan push ke codex/manga. Jangan mengubah berkas lain dan jangan membuat pull request. Tunjukkan gambarnya kepadaku.

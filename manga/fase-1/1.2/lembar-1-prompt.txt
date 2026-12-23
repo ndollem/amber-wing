@@ -1,0 +1,64 @@
+Amber Wing, 1.2 Nilai Amber, lembar 1 dari 3.
+
+Buat SATU gambar halaman manga dengan alat pembuat gambar (image generation) bawaanmu. Jangan menggambar lewat kode (Python, SVG, canvas). Kalau alat itu tidak tersedia, berhenti dan katakan.
+
+BRANCH: codex/manga. Kalau belum ada, buat dari claude/dazzling-ritchie-0w5tpo. Kalau sudah ada, gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+
+CEK DULU: kalau manga/fase-1/1.2/lembar-1.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Jangan membuat ulang.
+
+GAMBAR ACUAN (sudah final, sertakan saat membuat gambar. Jangan membuat ulang, membuat variasi, atau membuat lembar baru):
+- manga/tata-letak/1.2-1.png : susunan panel. Ikuti bentuk, kemiringan, dan letaknya. Warna abunya cuma tempat gambar.
+- manga/desain/bayu.png : desain BAYU. Wajib sama persis.
+- manga/fase-1/1.1/lembar-2.png : acuan gaya pixel, garis, dan warna saja. Jangan tiru isi, tokoh, atau susunan panelnya.
+Kalau salah satu berkas desain tokoh belum ada, berhenti dan sebutkan yang kurang. Jangan mengarang desainnya.
+
+PROMPT GAMBAR:
+"""
+STYLE
+One dense, complete manga page in full colour, drawn as authentic pixel art in exactly the same style as the attached reference images.
+Crisp, FINE square pixels (about 2 image pixels wide) on one uniform grid across the whole page, so that faces and hands stay detailed even in the smallest panel, hard edges, no anti-aliasing, no blur, no soft gradients, no smooth vector lines. A 1-pixel dark navy outline (#1c1e39) around figures. 3 to 4 flat tones per material. Dithering only in large areas such as sky, sea and clothes; skin and faces stay clean.
+Characters have the warmth of a hand-drawn Japanese animated feature film: soft simple shapes, honest faces, modest dark eyes with one highlight, small nose, loose heavy clothing, natural adult proportions, expressive hands and posture. Not chibi, not glossy anime with giant eyes, not 3D, not photo.
+Colour world: amber-gold and violet skies, violet shadows, teal sea, crimson and orange foliage. Never a blue sky, never green trees.
+
+PAGE
+Landscape 3:2 page, 1536x1024 or larger. Exactly 10 panels: 3 uneven rows with 3, 4 and 3 panels. The dividing lines lean at different angles, so most panels are trapezoids and no two have the same shape. Read left to right, top to bottom.
+Dynamic modern manga layout, not a comic-strip grid. Follow the panel shapes of the attached layout image: slanted trapezoids, uneven polygons, round panels and edge-to-edge panels, each with a clean dark navy border line and cream gutters (#fff6e6) between them.
+Energetic composition inside the panels: strong foreshortening, varied distance and camera height, diagonals that push the eye toward the next panel. Calm moments stay level and open.
+BREAKOUT: a figure named under BREAKOUT is drawn in front of its own panel border, with a crisp outline, spilling over the gutter exactly as described. It is one continuous body, never cut by the border line, never duplicated. Nothing else leaves its panel.
+Apart from the breakout, every panel must work alone as a full-screen picture: complete background, clear focal point, every face large enough to read at a glance, no important detail in its bottom fifth (subtitles go there), and no important detail hidden behind a breakout.
+No speech bubbles, no captions, no sound-effect lettering, no numbers, no watermark, no signature.
+No lettering of any kind anywhere on the page.
+
+SETTING
+A weapons hangar at midnight: corrugated metal walls, one flickering neon tube, racks of small training missiles. In panels 1 to 8 the two culprits are seen ONLY as black shadows on the wall, or as hands; never their faces. Panels 9 and 10: a huge empty assembly hall at sunset.
+
+CHARACTERS AND OBJECTS (identical to their reference images in every panel)
+- TWO CULPRITS as shadows only: one skinny with a backwards cap, one very large and broad.
+- THE SCOREBOARD, a gigantic dark wooden board on the assembly hall wall with a single long row of round lamps and no lettering.
+- BAYU, 20, Indonesian air cadet, shorter and slighter than the others but clearly a young adult, tan skin. Old oversized patched reddish-brown leather aviator cap with fur-lined ear flaps and hanging straps, black hair sticking out at the front, and large round brass goggles ALWAYS over his eyes, reflecting the scene in amber. Nose and quiet mouth visible, eyes never visible. Patched, slightly too big grey-violet flight suit, amber-trimmed collar, amber band on his left upper arm, small chest pocket.
+
+PANELS
+Panel 1 (row 1, 1 of 3): Outside view through the half-open hangar door: darkness, crickets in tall crimson grass, a single flickering strip of cold neon light inside.
+Panel 2 (row 1, 2 of 3): A corrugated metal wall with two big black shadows on it: one skinny with a backwards cap, one enormous and broad.
+Panel 3 (row 1, 3 of 3): Close on skinny hands in the half dark sliding a slim training missile off its rack, the thin shadow bending over it on the wall.
+Panel 4 (row 2, 1 of 4): The enormous shadow turns its head to the hangar door, shoulders pulled up to its ears, holding a missile awkwardly like a baby.
+Panel 5 (row 2, 2 of 4): Close on the thin shadow's head in profile on the wall, cap brim backwards, chin lifting in a silent snort of laughter.
+Panel 6 (row 2, 3 of 4): The thin shadow strides away along the wall, missile on its shoulder, stretched long and crooked by the light.
+Panel 7 (row 2, 4 of 4): The big shadow alone, very still, facing the missile rack. Two empty slots in the row.
+Panel 8 (row 3, 1 of 3): Extreme close-up of a large hand on an old light switch, the last cold light on its knuckles, everything else already black.
+Panel 9 (row 3, 2 of 3): Seen from high above: a gigantic scoreboard covers the hall's wall, a full row of twenty small green lamps and ONE amber lamp at the end. Bayu stands right under it, tiny, long shadow.
+Panel 10 (row 3, 3 of 3): Close on Bayu looking up, the single amber lamp glowing twice, once in each goggle lens. Mouth tight.
+
+BREAKOUT
+In Panel 6 the shadow missile on the thin shadow's shoulder pokes past the right border over the left edge of Panel 7.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi dan tanpa percobaan pendahuluan. Setelah jadi, periksa.
+Ulangi SATU kali saja, dan hanya kalau ada kesalahan besar ini:
+- Jumlah panel bukan 10, atau urutan ceritanya salah.
+- Tokoh jelas bukan orang yang sama dengan acuannya, atau ada tubuh yang rusak parah.
+- Mata Bayu terlihat.
+- Ada langit biru atau pohon hijau, atau gayanya bukan pixel art.
+Selain itu (kemiringan panel sedikit meleset, detail baju, tulisan salah eja, noda kecil), jangan diulang. Simpan, lalu sebutkan kekurangannya. Banyak yang bisa dibetulkan tanpa gambar baru.
+
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/1.2/lembar-1.png, lalu commit dan push ke codex/manga. Jangan mengubah berkas lain dan jangan membuat pull request. Tunjukkan gambarnya kepadaku.
