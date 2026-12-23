@@ -32,7 +32,7 @@ Tanda `//` cuma ganti subtitle, bukan jeda. Teks dalam tanda kutip = narator men
 |---|---|---|---|---|
 | `h3-01` | 1 | Raka menepuk bahunya. Terlalu keras untuk disebut ramah. | narator, dingin sedikit | 4 dtk |
 | `h3-02` | 1 | "Hati-hati bawanya. Sudah tua, gampang rontok. Ya, mirip-mirip kapalmu dulu." | Raka: pelan, menusuk | 5 dtk |
-| `h3-03` | 2 | Gilang belum puas. // "Itu helm nggak pernah dilepas, ya? Jangan-jangan tidur juga dipakai?" | Gilang: cengengesan | 6 dtk |
+| `h3-03` | 2 | Gilang belum puas. // "Itu helm nggak pernah dilepas, ya? Jangan-jangan tidur juga dipakai?" | Gilang: cengengesan. JANGAN DIREKAM DULU: kata 'helm' menunggu naskah disesuaikan dengan topi Bayu | 6 dtk |
 | `h3-04` | 3 | Bayu mengangkat tasnya, dan tetap berjalan. // "Kadang-kadang. Kalau kalian lagi berisik." | Bayu: datar, tidak marah. Di sini lucunya | 5 dtk |
 | `h3-05` | 4 | Tawa Gilang berhenti. Ia melirik Togar. // Yang tadi itu... ejekan, bukan? | ringan, pura-pura bingung | 5 dtk |
 

@@ -3,10 +3,10 @@
 Spoiler penuh. Setiap cutscene menjadi beberapa halaman manga berwarna bergaya pixel. Kamera berpindah dari panel ke panel lewat kode, tanpa mp4. Satu narator bercerita dan mengucapkan dialog semua tokoh.
 
 ## Giliranmu sekarang
-1. Tempel [`desain/1-raka-bayu-prompt.txt`](desain/1-raka-bayu-prompt.txt) ke CX. Pilih Raka, dan pilih Bayu versi A atau B. **Saran: A**, karena naskahnya sering memakai visor lebar yang memantulkan sesuatu.
+1. Raka 1 dan Bayu 3 sudah kamu pilih ([`raka-1.png`](desain/pilihan/raka-1.png), [`bayu-b-1.png`](desain/pilihan/bayu-b-1.png)). Buat lembar acuannya dengan [`desain/1-raka-bayu-prompt.txt`](desain/1-raka-bayu-prompt.txt), atau prompt Langkah B yang sudah kamu punya. Salah satu saja.
 2. Setelah keduanya OK, tempel [`desain/2-pendukung-prompt.txt`](desain/2-pendukung-prompt.txt).
 3. Uji satu halaman dulu: [`1.1-buka/hal-2`](fase-1/1.1-buka/hal-2-prompt.txt). Empat tokoh sekaligus, jadi ini ujian terberat. Kalau bagus, lanjut semua halaman di bawah, berurutan.
-4. Rekam VO dari `VO.md` tiap adegan. Tidak perlu menunggu gambar.
+4. Rekam VO dari `VO.md` tiap adegan. Tidak perlu menunggu gambar. Lewati dulu klip `h3-03` di 1.1 pembuka, karena kata "helm" menunggu naskah.
 
 Cara menyalin: buka berkas `.txt` di GitHub, tekan tombol salin, tempel utuh ke CX. Bisa juga cukup menulis ke CX: *"Baca dan kerjakan manga/fase-1/1.1-buka/hal-1-prompt.txt di branch claude/dazzling-ritchie-0w5tpo"*.
 
@@ -24,7 +24,7 @@ Cara menyalin: buka berkas `.txt` di GitHub, tekan tombol salin, tempel utuh ke 
 
 | # | Tahap | Siapa | Selesai kalau |
 |---|---|---|---|
-| 1 | Desain Raka dan Bayu | Kamu di CX | Kamu pilih, `desain/raka.png` dan `bayu.png` ada |
+| 1 | Desain Raka dan Bayu: **sudah dipilih**, tinggal lembar acuan | Kamu di CX | `desain/raka.png` dan `bayu.png` disetujui |
 | 2 | Desain pendukung: Gilang, Togar, Sekar, Ibu, Anak, Pipit | Kamu di CX | Enam lembar disetujui |
 | 3 | **Uji**: 1.1 pembuka halaman 2 | Kamu di CX | Tokohnya konsisten dan gayanya terasa pixel game |
 | 4 | Gambar dan VO Prolog dan 1.1 | Kamu | 9 halaman dan 47 klip |
@@ -55,7 +55,7 @@ Fase 1: 31 halaman. Fase 2 sampai 6 dihitung dari panjang naskahnya: kira-kira 3
 1. **Dialog naskah tidak diubah.** Narator hanya menambah kalimat penghubung. Alat akan menolak kalau ada kalimat yang hilang atau berubah.
 2. **Tidak menerangkan yang sudah terlihat**, dan tidak menyebut perasaan yang bisa dibaca dari gambar.
 3. **Tidak pernah bohong dan tidak membocorkan.** Kalau tokoh-tokohnya salah paham, narator hanya mengatakan apa yang terlihat atau apa kata mereka. Pemain yang mengulang harus merasa narator jujur sejak awal.
-4. **Kata terakhir lagu tidak pernah diucapkan** sebelum baris `6.5-16`. Selalu berhenti di "angin membawanya". Baris `P-01` di naskah masih memuat kata itu, padahal `LOKALISASI.md` meminta lagunya selalu putus, jadi di sini mengikuti `LOKALISASI.md`.
+4. **Kata terakhir lagu tidak pernah diucapkan** sebelum baris `6.5-16`. Selalu berhenti di "angin membawanya".
 5. Tahun tidak disebut sebelum Fase 6. "Siap" tetap "Siap" / "Ready".
 6. Satu klip paling lama 14 detik, satu subtitle paling panjang 100 huruf.
 
@@ -64,7 +64,7 @@ Fase 1: 31 halaman. Fase 2 sampai 6 dihitung dari panjang naskahnya: kira-kira 3
 ```
 manga/
   gaya.json                 gaya, tata letak, dan deskripsi tokoh untuk semua prompt
-  desain/                   prompt desain, lembar tokoh yang disetujui, calon/
+  desain/                   prompt desain, lembar tokoh yang disetujui, pilihan/, calon/
   tata-letak/               gambar acuan susunan panel
   fase-1/
     1.1-buka/
@@ -85,7 +85,6 @@ Yang diedit hanya `gaya.json` dan `adegan.json`, lalu `python3 tools/manga.py`. 
 - Gambar AI hanya mirip pixel. Sebelum masuk game, tiap halaman diratakan ke kotak pixel yang seragam dan warna yang terbatas.
 - Judul, tulisan suara, dan subtitle ditambahkan lewat kode, bukan di gambar, supaya dua bahasa. Pengecualian: tulisan yang menjadi petunjuk cerita, seperti SAJAP NUSANTARA.
 
-## Perlu disamakan di sesi orkestrator
-- `CUTSCENES.md` ("Tidak ada narator"), `PRODUKSI-CUTSCENE.md`, dan `JALUR-TOKOH.md` masih menulis cutscene 3D dari Blender. Tugas B1, T4, dan T9 di `STATUS.md` ikut berubah.
-- Mulai Fase 3 naskah meminta tiap pilot bersuara dalam bahasanya sendiri. Dengan satu narator, itu tidak berlaku lagi di cutscene. Petunjuk salah terjemah di 4.4 ("bu bir soru") perlu cara baru.
-- Radio saat terbang di luar pekerjaan ini. Belum diputuskan apakah suaranya narator juga atau hanya teks.
+## Menunggu sesi orkestrator
+- Bayu sekarang memakai topi kulit dan kacamata, tetapi dialog `1.1-04` masih menyebut "helm". Teks VO mengikuti naskah begitu diperbarui, dan `tools/manga.py` akan menandai baris yang berbeda.
+- Suara radio saat terbang dan petunjuk "bu bir soru" di 4.4 (lihat `docs/STATUS.md`).

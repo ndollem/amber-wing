@@ -22,7 +22,7 @@ SEKAR, 20, Indonesian mechanic, tan skin, big round glasses, high ponytail, roll
 """
 4. manga/desain/ibu.png
 """
-THE MOTHER, 26, Indonesian, simple modest kebaya and long batik cloth, a long soft amber-cream (#fbd9a8) shawl wrapped over her head and shoulders. Her face is always hidden by the shawl, her hair, or the angle. Gestures instead of heads: tying a knot in the shawl, one steady hand on a child's shoulder, holding a wooden plank, seen from behind.
+THE MOTHER, 28, Indonesian, simple modest kebaya and long batik cloth, a long soft amber-cream (#fbd9a8) shawl wrapped over her head and shoulders. Her face is always hidden by the shawl, her hair, or the angle. Gestures instead of heads: tying a knot in the shawl, one steady hand on a child's shoulder, holding a wooden plank, seen from behind.
 """
 5. manga/desain/anak.png
 """

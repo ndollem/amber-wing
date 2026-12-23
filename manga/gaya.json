@@ -20,12 +20,12 @@
     "L4-kiri":  { "ket": "one tall panel filling the left side from top to bottom; three wide panels of equal height stacked on the right side", "kotak": [[2,3,37,94],[41,3,57,30],[41,35,57,30],[41,67,57,30]] }
   },
   "tokoh": {
-    "bayu": "BAYU, 20, Indonesian air cadet, short and slight but clearly a young adult. Worn grey-violet flight suit slightly too big, amber collar and amber left armband, small chest pocket. His old oversized flight headgear is ALWAYS on, exactly as in his reference sheet, reflecting the amber sky; his eyes are never visible.",
-    "raka": "RAKA, 22, tall and lean Indonesian senior cadet, tan skin, black wind-blown hair, spotless grey-violet flight suit, red scarf, gold eagle-wing badge on his left chest. Chin raised, confident.",
+    "bayu": "BAYU, 20, Indonesian air cadet, shorter and slighter than the others but clearly a young adult, tan skin. Old oversized patched reddish-brown leather aviator cap with fur-lined ear flaps and hanging straps, black hair sticking out at the front, and large round brass goggles ALWAYS over his eyes, reflecting the scene in amber. Nose and quiet mouth visible, eyes never visible. Patched, slightly too big grey-violet flight suit, amber-trimmed collar, amber band on his left upper arm, small chest pocket.",
+    "raka": "RAKA, 22, tall and lean Indonesian senior cadet, tan skin, long face, big black windswept wavy hair with one loose forelock, spotless grey-violet flight suit with a belt, red scarf, red band on his right upper arm, gold eagle-wing badge on his left chest. Chin raised, confident.",
     "gilang": "GILANG, 21, skinny Indonesian senior cadet, tan skin, cap worn backwards, chewing gum, rubbery comic face, grey-violet flight suit.",
     "togar": "TOGAR, 22, the biggest cadet, very broad, short neck, tan skin, gentle uncertain face, grey-violet flight suit stretched at the shoulders.",
     "sekar": "SEKAR, 20, Indonesian mechanic, tan skin, big round glasses, high ponytail, green-accented tool apron over work clothes, canvas sneakers, screwdriver tucked behind one ear, oil smudges.",
-    "ibu": "THE MOTHER, 26, Indonesian, simple kebaya, long soft amber-cream shawl wrapped over her head. Her face is always hidden by the wet shawl, her hair, or the camera angle.",
+    "ibu": "THE MOTHER, 28, Indonesian, simple kebaya, long soft amber-cream shawl wrapped over her head. Her face is always hidden by the wet shawl, her hair, or the camera angle.",
     "anak": "THE CHILD, a six-year-old Indonesian boy in a plain oversized shirt, fully dressed, small and calm. His face is always hidden by the shawl, by shadow, or turned away.",
     "pipit": "PIPIT (aircraft), a very old, small, stubby two-seat trainer jet, rust and mismatched riveted patches over faded cream paint, slightly flat tyres. Same in every panel."
   }

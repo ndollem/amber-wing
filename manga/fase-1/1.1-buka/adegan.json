@@ -14,7 +14,7 @@
           "vo": [
             { "id": "Bertahun-tahun kemudian, ada sebuah foto yang selalu dibawa ke mana-mana. // Gambarnya sudah luntur kena air laut.", "en": "Years later, there was a photograph that went everywhere with its owner. // Sea water had long since washed it out.", "nada": "tenang, mulai bercerita lagi" }
           ] },
-        { "gambar": "Bayu seen from the chest up at a slight side angle, sliding the photograph into his chest pocket. Old oversized headgear reflecting the amber morning sky. A crimson leaf drifts past.",
+        { "gambar": "Bayu seen from the chest up at a slight side angle, sliding the photograph into his chest pocket. Old leather cap, round goggles reflecting the amber morning sky, a faint humming half-smile. A crimson leaf drifts past.",
           "kamera": ["geser", "diam"],
           "vo": [
             { "id": "Pemiliknya bersenandung, lalu berhenti. Di kata yang sama, // kata yang hilang malam itu.", "en": "He hummed a tune, then stopped. At the very same word, // the one that was lost that night.", "nada": "pelan" },
@@ -38,7 +38,7 @@
             { "id": "Yang paling depan, Raka. Panggilannya Elang. Anak seorang marsekal. // Di sebelahnya Gilang, yang paling berisik. Dan Togar, yang paling besar.", "en": "In front, Raka. They call him Elang. A marshal's son. // Beside him Gilang, the loudest. And Togar, the biggest.", "nada": "seperti menunjuk satu-satu" },
             { "id": "\"Nah, yang paling ujung itu pesawatmu, Karam. Sengaja kami sisakan.\"", "en": "\"See the one at the far end, Karam? That's yours. We saved it just for you.\"", "nada": "Raka: santai, manis dibuat-buat", "naskah": ["1.1-01"] }
           ] },
-        { "gambar": "Close on the curved lens of Bayu's headgear. Reflected in it: a long row of clean grey jets, and at the far end one small rusty old trainer, the Pipit. His eyes are not visible.",
+        { "gambar": "Close on Bayu's round brass goggles, one large lens filling most of the frame. Reflected in it: a long row of clean grey jets, and at the far end one small rusty old trainer, the Pipit. His eyes are not visible.",
           "kamera": ["zoom-cepat", "zoom-pelan"],
           "vo": [
             { "id": "Bayu menoleh. Sederet jet yang baru dicat. // Lalu di ujung sana, satu pesawat berkarat. Bannya agak kempis.", "en": "Bayu turned. A row of freshly painted jets. // And at the far end, a rusty one. With slightly flat tyres.", "nada": "datar, lucunya di akhir" }
@@ -67,10 +67,10 @@
             { "id": "Raka menepuk bahunya. Terlalu keras untuk disebut ramah.", "en": "Raka clapped him on the shoulder. Too hard to be friendly.", "nada": "narator, dingin sedikit" },
             { "id": "\"Hati-hati bawanya. Sudah tua, gampang rontok. Ya, mirip-mirip kapalmu dulu.\"", "en": "\"Go easy on it. It's old, bits fall off. A lot like that ship of yours.\"", "nada": "Raka: pelan, menusuk", "naskah": ["1.1-03"] }
           ] },
-        { "gambar": "Gilang walks backwards away from us, cheek on folded hands, eyes shut, miming someone fast asleep, one knuckle knocking on his own head as if on a helmet.",
+        { "gambar": "Gilang walks backwards away from us, cheek on folded hands, eyes shut, miming someone fast asleep, one knuckle tapping the side of his own head, mocking Bayu's cap.",
           "kamera": ["geser", "goyang-halus"],
           "vo": [
-            { "id": "Gilang belum puas. // \"Itu helm nggak pernah dilepas, ya? Jangan-jangan tidur juga dipakai?\"", "en": "Gilang wasn't done. // \"Do you ever take that helmet off? Don't tell me you sleep in it.\"", "nada": "Gilang: cengengesan", "naskah": ["1.1-04"] }
+            { "id": "Gilang belum puas. // \"Itu helm nggak pernah dilepas, ya? Jangan-jangan tidur juga dipakai?\"", "en": "Gilang wasn't done. // \"Do you ever take that helmet off? Don't tell me you sleep in it.\"", "nada": "Gilang: cengengesan. JANGAN DIREKAM DULU: kata 'helm' menunggu naskah disesuaikan dengan topi Bayu", "naskah": ["1.1-04"] }
           ] },
         { "gambar": "Bayu from behind, already walking away toward the far end of the apron, swinging his duffel bag onto his shoulder. Unhurried. Long shadow stretching back toward us.",
           "kamera": ["geser", "zoom-pelan"], "hening": 1,
@@ -105,7 +105,7 @@
           "vo": [
             { "id": "Dari kolong pesawat meluncur seorang teknisi. // \"Bukan salah tulis. Itu 'sayap'. Zaman dulu huruf Y memang ditulis pakai J.\"", "en": "A mechanic rolled out from underneath. // \"It's not a typo. It says 'sayap', wings. They used to write Y as a J, way back.\"", "nada": "Sekar: cepat, ceria, seolah tidak penting", "naskah": ["1.1-07"] }
           ] },
-        { "gambar": "Sekar standing, patting the fuselage like a horse's neck, teasing smile but tired puffy eyes behind the glasses. Bayu's shoulder and headgear at the edge of the frame.",
+        { "gambar": "Sekar standing, patting the fuselage like a horse's neck, teasing smile but tired puffy eyes behind the glasses. Bayu's shoulder and leather cap at the edge of the frame.",
           "kamera": ["geser", "zoom-pelan"],
           "vo": [
             { "id": "\"Jadi, ya, pesawat ini lebih tua dari ejaan kita.\"", "en": "\"So yes, this plane is older than the way we spell.\"", "nada": "Sekar: bercanda", "naskah": ["1.1-08"] },
