@@ -1,6 +1,6 @@
 {
   "gaya": [
-    "One complete manga page in full colour, drawn as authentic pixel art that looks like it comes from the attached game screenshot.",
+    "One complete manga page in full colour, drawn as authentic pixel art in exactly the same style as the attached reference images.",
     "Crisp square pixels on one uniform grid across the whole page, hard edges, no anti-aliasing, no blur, no soft gradients, no smooth vector lines. A 1-pixel dark navy outline (#1c1e39) around figures. 3 to 4 flat tones per material. Dithering only in large areas such as sky, sea and clothes; skin and faces stay clean.",
     "Characters have the warmth of a hand-drawn Japanese animated feature film: soft simple shapes, honest faces, modest dark eyes with one highlight, small nose, loose heavy clothing, natural adult proportions, expressive hands and posture. Not chibi, not glossy anime with giant eyes, not 3D, not photo.",
     "Colour world: amber-gold and violet skies, violet shadows, teal sea, crimson and orange foliage. Never a blue sky, never green trees."
@@ -26,11 +26,11 @@
   "tokoh": {
     "bayu": "BAYU, 20, Indonesian air cadet, shorter and slighter than the others but clearly a young adult, tan skin. Old oversized patched reddish-brown leather aviator cap with fur-lined ear flaps and hanging straps, black hair sticking out at the front, and large round brass goggles ALWAYS over his eyes, reflecting the scene in amber. Nose and quiet mouth visible, eyes never visible. Patched, slightly too big grey-violet flight suit, amber-trimmed collar, amber band on his left upper arm, small chest pocket.",
     "raka": "RAKA, 22, tall and lean Indonesian senior cadet, tan skin, long face, big black windswept wavy hair with one loose forelock, spotless grey-violet flight suit with a belt, red scarf, red band on his right upper arm, gold eagle-wing badge on his left chest. Chin raised, confident.",
-    "gilang": "GILANG, 21, skinny Indonesian senior cadet, tan skin, cap worn backwards, chewing gum, rubbery comic face, grey-violet flight suit.",
-    "togar": "TOGAR, 22, the biggest cadet, very broad, short neck, tan skin, gentle uncertain face, grey-violet flight suit stretched at the shoulders.",
-    "sekar": "SEKAR, 20, Indonesian mechanic, tan skin, big round glasses, high ponytail, green-accented tool apron over work clothes, canvas sneakers, screwdriver tucked behind one ear, oil smudges.",
-    "ibu": "THE MOTHER, 28, Indonesian, simple kebaya, long soft amber-cream shawl wrapped over her head. Her face is always hidden by the wet shawl, her hair, or the camera angle.",
-    "anak": "THE CHILD, a six-year-old Indonesian boy in a plain oversized shirt, fully dressed, small and calm. His face is always hidden by the shawl, by shadow, or turned away.",
-    "pipit": "PIPIT (aircraft), a very old, small, stubby two-seat trainer jet, rust and mismatched riveted patches over faded cream paint, slightly flat tyres. Same in every panel."
+    "gilang": "GILANG, 21, very skinny Indonesian senior cadet, tan skin, long rubbery comic face, big ears, messy black hair, maroon cap worn backwards, plain grey-violet flight suit with a belt.",
+    "togar": "TOGAR, 22, the biggest cadet, very broad, short thick neck, tan skin, cropped curly black hair, heavy eyebrows, gentle uncertain face, plain grey-violet flight suit.",
+    "sekar": "SEKAR, 20, Indonesian mechanic, tan skin, round thin-rimmed glasses, long dark hair in a high ponytail with a green tie, rolled-up grey-violet work clothes, tool apron with green straps and trim, dark canvas sneakers, red-handled screwdriver tucked behind her ear, oil smudges.",
+    "ibu": "THE MOTHER, 28, Indonesian, white lace kebaya, brown batik cloth, sandals, long soft amber-cream shawl over her head. Her eyes and upper face are always lost in hair and shadow under the shawl; at most her quiet mouth is visible.",
+    "anak": "THE CHILD, a six-year-old Indonesian boy, tousled black hair, oversized LONG-sleeved grey-blue shirt, brown shorts, a shoe on his right foot only, left foot bare. His face is always hidden by hair, shawl or shadow, or turned away.",
+    "pipit": "PIPIT (aircraft), a very old, small, stubby two-seat trainer jet with a double bubble canopy, faded cream paint, violet nose tip, rust and mismatched grey riveted patches. Its tyres sag slightly flat. Same in every panel."
   }
 }

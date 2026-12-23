@@ -1,22 +1,23 @@
 Amber Wing, 1.1 Sayap Pinjaman, pembuka, halaman 4 dari 4.
 
+CEK DULU: kalau manga/fase-1/1.1-buka/hal-4.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Jangan membuat ulang.
+
 Buat SATU gambar halaman manga dengan alat pembuat gambar (image generation) bawaanmu. Jangan menggambar lewat kode (Python, SVG, canvas). Kalau alat itu tidak tersedia, berhenti dan katakan.
 
 BRANCH: codex/manga. Kalau belum ada, buat dari claude/dazzling-ritchie-0w5tpo. Kalau sudah ada, gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
 
-GAMBAR ACUAN (buka semuanya, lalu sertakan sebagai gambar acuan saat membuat gambar):
+GAMBAR ACUAN (sudah final, sertakan saat membuat gambar. Jangan membuat ulang, membuat variasi, atau membuat lembar baru):
 - manga/tata-letak/buka-4.png : susunan panel. Ikuti bentuk, kemiringan, dan letaknya. Warna abunya cuma tempat gambar.
-- docs/codex/acuan/game-kepulauan.png : gaya pixel dan warna dunia game.
-- manga/desain/pipit.png : desain PIPIT yang sudah disetujui. Wajib sama persis.
-- manga/desain/bayu.png : desain BAYU yang sudah disetujui. Wajib sama persis.
-- manga/desain/sekar.png : desain SEKAR yang sudah disetujui. Wajib sama persis.
-- manga/fase-1/1.1-buka/hal-3.png : halaman sebelumnya, untuk menyambung cahaya, baju, dan tempat. Lewati kalau belum ada.
+- manga/desain/pipit.png : desain PIPIT, sekaligus acuan gaya pixel. Wajib sama persis.
+- manga/desain/bayu.png : desain BAYU, sekaligus acuan gaya pixel. Wajib sama persis.
+- manga/desain/sekar.png : desain SEKAR, sekaligus acuan gaya pixel. Wajib sama persis.
+- manga/fase-1/1.1-buka/hal-3.png : halaman sebelumnya, untuk cahaya dan tempat saja, bukan susunan panelnya. Kalau belum ada, pakai docs/codex/acuan/game-kepulauan.png.
 Kalau salah satu berkas desain tokoh belum ada, berhenti dan sebutkan yang kurang. Jangan mengarang desainnya.
 
 PROMPT GAMBAR:
 """
 STYLE
-One complete manga page in full colour, drawn as authentic pixel art that looks like it comes from the attached game screenshot.
+One complete manga page in full colour, drawn as authentic pixel art in exactly the same style as the attached reference images.
 Crisp square pixels on one uniform grid across the whole page, hard edges, no anti-aliasing, no blur, no soft gradients, no smooth vector lines. A 1-pixel dark navy outline (#1c1e39) around figures. 3 to 4 flat tones per material. Dithering only in large areas such as sky, sea and clothes; skin and faces stay clean.
 Characters have the warmth of a hand-drawn Japanese animated feature film: soft simple shapes, honest faces, modest dark eyes with one highlight, small nose, loose heavy clothing, natural adult proportions, expressive hands and posture. Not chibi, not glossy anime with giant eyes, not 3D, not photo.
 Colour world: amber-gold and violet skies, violet shadows, teal sea, crimson and orange foliage. Never a blue sky, never green trees.
@@ -34,9 +35,9 @@ SETTING
 Far end of the apron, warm morning light, sea and crimson-forested islands behind the aircraft.
 
 CHARACTERS AND OBJECTS (identical to their reference images in every panel)
-- PIPIT (aircraft), a very old, small, stubby two-seat trainer jet, rust and mismatched riveted patches over faded cream paint, slightly flat tyres. Same in every panel.
+- PIPIT (aircraft), a very old, small, stubby two-seat trainer jet with a double bubble canopy, faded cream paint, violet nose tip, rust and mismatched grey riveted patches. Its tyres sag slightly flat. Same in every panel.
 - BAYU, 20, Indonesian air cadet, shorter and slighter than the others but clearly a young adult, tan skin. Old oversized patched reddish-brown leather aviator cap with fur-lined ear flaps and hanging straps, black hair sticking out at the front, and large round brass goggles ALWAYS over his eyes, reflecting the scene in amber. Nose and quiet mouth visible, eyes never visible. Patched, slightly too big grey-violet flight suit, amber-trimmed collar, amber band on his left upper arm, small chest pocket.
-- SEKAR, 20, Indonesian mechanic, tan skin, big round glasses, high ponytail, green-accented tool apron over work clothes, canvas sneakers, screwdriver tucked behind one ear, oil smudges.
+- SEKAR, 20, Indonesian mechanic, tan skin, round thin-rimmed glasses, long dark hair in a high ponytail with a green tie, rolled-up grey-violet work clothes, tool apron with green straps and trim, dark canvas sneakers, red-handled screwdriver tucked behind her ear, oil smudges.
 
 PANELS
 Panel 1: Wide side view of the whole Pipit, shabby and small, a bucket catching oil drips under its belly, one tyre sagging. Bayu stands beside it looking up at it, bag at his feet. A pair of canvas sneakers sticks out from under the fuselage. No lettering readable at this distance.
@@ -48,12 +49,12 @@ BREAKOUT
 In Panel 1 the Pipit's blunt nose and one sagging front wheel stick out below the bottom border, over the top edge of Panel 3. In Panel 3 Sekar's arm with the spanner reaches out below the bottom border, over the top right corner of Panel 4.
 """
 
-PERIKSA HASILNYA SEBELUM DISIMPAN, ulangi kalau ada yang gagal (paling banyak 4 kali, lalu tunjukkan yang terbaik dan sebutkan kekurangannya):
-- Panelnya tepat 4, urutannya benar, bentuk dan kemiringannya mengikuti gambar tata letak.
-- Yang keluar dari garis panel hanya yang disebut di BREAKOUT, utuh, tidak terpotong garis, dan tidak menutupi wajah atau hal penting di panel lain.
-- Tokoh sama dengan gambar acuannya, dan sama di semua panel. Tangan dan jari wajar.
-- Mata Bayu tidak terlihat di panel mana pun.
-- Terasa pixel art dari game acuan, bukan ilustrasi halus. Tidak ada langit biru atau pohon hijau.
-- Satu-satunya tulisan: SAJAP NUSANTARA, ejaannya tepat.
+HEMAT: satu kali pembuatan, tanpa variasi dan tanpa percobaan pendahuluan. Setelah jadi, periksa.
+Ulangi SATU kali saja, dan hanya kalau ada kesalahan besar ini:
+- Jumlah panel bukan 4, atau urutan ceritanya salah.
+- Tokoh jelas bukan orang yang sama dengan acuannya, atau ada tubuh yang rusak parah.
+- Mata Bayu terlihat.
+- Ada langit biru atau pohon hijau, atau gayanya bukan pixel art.
+Selain itu (kemiringan panel sedikit meleset, detail baju, tulisan salah eja, noda kecil), jangan diulang. Simpan, lalu sebutkan kekurangannya. Banyak yang bisa dibetulkan tanpa gambar baru.
 
 SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/1.1-buka/hal-4.png, lalu commit dan push ke codex/manga. Jangan mengubah berkas lain dan jangan membuat pull request. Tunjukkan gambarnya kepadaku.

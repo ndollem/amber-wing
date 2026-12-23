@@ -37,27 +37,29 @@ def tata_letak():
 
 def prompt(jalur, a, n, h):
     dok = f'manga/{jalur}'; t = G['tata'][h['tata']]; jml = len(t['bentuk'])
-    acuan = [f'manga/tata-letak/{h["tata"]}.png : susunan panel. Ikuti bentuk, kemiringan, dan letaknya. Warna abunya cuma tempat gambar.', 'docs/codex/acuan/game-kepulauan.png : gaya pixel dan warna dunia game.']
-    acuan += [f'manga/desain/{k}.png : desain {k.upper()} yang sudah disetujui. Wajib sama persis.' for k in h['tokoh']]
-    if n > 1: acuan.append(f'{dok}/hal-{n - 1}.png : halaman sebelumnya, untuk menyambung cahaya, baju, dan tempat. Lewati kalau belum ada.')
+    acuan = [f'manga/tata-letak/{h["tata"]}.png : susunan panel. Ikuti bentuk, kemiringan, dan letaknya. Warna abunya cuma tempat gambar.']
+    acuan += [f'manga/desain/{k}.png : desain {k.upper()}, sekaligus acuan gaya pixel. Wajib sama persis.' for k in h['tokoh']]
+    game = 'docs/codex/acuan/game-kepulauan.png'
+    acuan.append(f'{game} : warna dan suasana dunia game.' if n == 1 else f'{dok}/hal-{n - 1}.png : halaman sebelumnya, untuk cahaya dan tempat saja, bukan susunan panelnya. Kalau belum ada, pakai {game}.')
     teks = f'The ONLY lettering allowed anywhere on the page is "{h["teks"]}", spelled exactly, only where described.' if 'teks' in h else 'No lettering of any kind anywhere on the page.'
     b = [f'Amber Wing, {a["judul"]}, halaman {n} dari {len(a["halaman"])}.', '',
+         f'CEK DULU: kalau {dok}/hal-{n}.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Jangan membuat ulang.', '',
          'Buat SATU gambar halaman manga dengan alat pembuat gambar (image generation) bawaanmu. Jangan menggambar lewat kode (Python, SVG, canvas). Kalau alat itu tidak tersedia, berhenti dan katakan.', '',
          f'BRANCH: codex/manga. Kalau belum ada, buat dari {CABANG}. Kalau sudah ada, gabungkan dulu perubahan terbaru dari {CABANG}.', '',
-         'GAMBAR ACUAN (buka semuanya, lalu sertakan sebagai gambar acuan saat membuat gambar):', *[f'- {x}' for x in acuan],
+         'GAMBAR ACUAN (sudah final, sertakan saat membuat gambar. Jangan membuat ulang, membuat variasi, atau membuat lembar baru):', *[f'- {x}' for x in acuan],
          'Kalau salah satu berkas desain tokoh belum ada, berhenti dan sebutkan yang kurang. Jangan mengarang desainnya.', '',
          'PROMPT GAMBAR:', '"""', 'STYLE', *G['gaya'], '', 'PAGE',
          f'Landscape 3:2 page, 1536x1024 or larger. Exactly {jml} panels: {t["ket"]}. Read left to right, top to bottom.', *G['aturan'], teks, '',
          'SETTING', h['suasana'], '', 'CHARACTERS AND OBJECTS (identical to their reference images in every panel)', *[f'- {G["tokoh"][k]}' for k in h['tokoh']], '',
          'PANELS', *[f'Panel {i}: {p["gambar"]}' for i, p in enumerate(h['panel'], 1)], '', 'BREAKOUT', h['keluar'], '"""', '',
-         'PERIKSA HASILNYA SEBELUM DISIMPAN, ulangi kalau ada yang gagal (paling banyak 4 kali, lalu tunjukkan yang terbaik dan sebutkan kekurangannya):',
-         f'- Panelnya tepat {jml}, urutannya benar, bentuk dan kemiringannya mengikuti gambar tata letak.',
-         '- Yang keluar dari garis panel hanya yang disebut di BREAKOUT, utuh, tidak terpotong garis, dan tidak menutupi wajah atau hal penting di panel lain.',
-         '- Tokoh sama dengan gambar acuannya, dan sama di semua panel. Tangan dan jari wajar.',
-         *(['- Mata Bayu tidak terlihat di panel mana pun.'] if 'bayu' in h['tokoh'] else []),
-         *(['- Wajah ibu dan anak tidak terlihat di panel mana pun.'] if 'ibu' in h['tokoh'] else []),
-         '- Terasa pixel art dari game acuan, bukan ilustrasi halus. Tidak ada langit biru atau pohon hijau.',
-         (f'- Satu-satunya tulisan: {h["teks"]}, ejaannya tepat.' if 'teks' in h else '- Tidak ada tulisan sama sekali.'), '',
+         'HEMAT: satu kali pembuatan, tanpa variasi dan tanpa percobaan pendahuluan. Setelah jadi, periksa.',
+         'Ulangi SATU kali saja, dan hanya kalau ada kesalahan besar ini:',
+         f'- Jumlah panel bukan {jml}, atau urutan ceritanya salah.',
+         '- Tokoh jelas bukan orang yang sama dengan acuannya, atau ada tubuh yang rusak parah.',
+         *(['- Mata Bayu terlihat.'] if 'bayu' in h['tokoh'] else []),
+         *(['- Mata ibu atau anak terlihat.'] if 'ibu' in h['tokoh'] else []),
+         '- Ada langit biru atau pohon hijau, atau gayanya bukan pixel art.',
+         'Selain itu (kemiringan panel sedikit meleset, detail baju, tulisan salah eja, noda kecil), jangan diulang. Simpan, lalu sebutkan kekurangannya. Banyak yang bisa dibetulkan tanpa gambar baru.', '',
          f'SIMPAN hasil asli tanpa diperkecil ke {dok}/hal-{n}.png, lalu commit dan push ke codex/manga. Jangan mengubah berkas lain dan jangan membuat pull request. Tunjukkan gambarnya kepadaku.', '']
     return '\n'.join(b)
 

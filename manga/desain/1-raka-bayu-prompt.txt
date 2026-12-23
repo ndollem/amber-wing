@@ -1,20 +1,2 @@
-Kamu character designer untuk game "Amber Wing". Wajah Raka dan Bayu sudah dipilih. Sekarang buat lembar acuannya, yang akan dipakai di semua halaman manga.
-
-ATURAN
-- Buat semua gambar dengan alat pembuat gambar (image generation) bawaanmu. Jangan menggambar lewat kode (Python, PIL, SVG, canvas). Kalau alat itu tidak tersedia, berhenti dan katakan.
-- BRANCH: codex/manga. Kalau belum ada, buat dari claude/dazzling-ritchie-0w5tpo. Kalau sudah ada, gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo. Jangan mengubah berkas lain, jangan membuat pull request.
-- GAMBAR ACUAN, sertakan di setiap permintaan: manga/desain/pilihan/raka-1.png untuk Raka, manga/desain/pilihan/bayu-b-1.png untuk Bayu. Orangnya, bajunya, dan gaya pixelnya harus sama persis dengan gambar itu. Jangan mendesain ulang.
-
-YANG HARUS TETAP SAMA
-"""
-RAKA, 22, Indonesian, tall and lean, tan skin, big black windswept wavy hair with one loose forelock, long face, sloping straight brows. Red scarf, spotless grey-violet flight suit with two chest pockets and a belt, red band on his RIGHT upper arm, gold eagle-wing badge on his LEFT chest.
-BAYU, 20, Indonesian, shorter and slighter than Raka but clearly a young adult, tan skin. Old, oversized, patched reddish-brown leather aviator cap with fur-lined ear flaps and hanging straps, black hair sticking out at the front. Large round brass goggles always over his eyes, reflecting an amber sunset. Nose and quiet mouth visible, eyes NEVER visible. Patched, slightly too big grey-violet flight suit, amber-trimmed collar, amber band on his LEFT upper arm, small old photo in his LEFT chest pocket.
-"""
-
-BUAT TIGA GAMBAR, mendatar, 1536x1024, latar polos terang, tanpa tulisan:
-1. manga/desain/raka.png: kiri, badan penuh tampak depan, 3/4, dan belakang, tinggi sama. Kanan, enam kepala dari sudut 3/4 yang sama: sombong, netral, tersenyum tulus, terkejut, sedih, marah.
-2. manga/desain/bayu.png: kiri, badan penuh tampak depan, 3/4, dan belakang, tinggi sama. Kanan, kepala dari depan, samping, dan 3/4, lalu dua gestur: tangan menekan saku dada, dan menunduk.
-3. manga/desain/calon/berdua.png: Raka dan Bayu berdiri bersebelahan, badan penuh, beda tinggi dan siluetnya jelas.
-
-Periksa: rambut, syal, lencana, topi, kacamata, dan sisi pita lengan sama di semua sudut. Mata Bayu tidak terlihat di gambar mana pun. Tangan wajar. Ulangi yang gagal.
-Commit dan push, tunjukkan ketiganya, lalu BERHENTI dan tunggu penilaianku.
+SUDAH SELESAI. Jangan membuat gambar apa pun dari berkas ini.
+Hasilnya: raka.png dan bayu.png di folder manga/desain/. Pakai itu sebagai acuan. Prompt lamanya ada di riwayat git.
