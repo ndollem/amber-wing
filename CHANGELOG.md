@@ -29,6 +29,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Prolog diperbaiki dari 7 catatan pemilik game: peralihan yang berbeda-beda, tangan gemetar, gelembung, kaki melayang, pelukan yang bernapas, cincin yang mengikuti air, dan kapal yang menjauh di penutup dengan desis radio.
 - Cutscene tengah misi 2.1, balkon lantai dua belas: teks gambar untuk Codex (9 panel cerita, 9 potongan berurutan dari satu sudut, 9 panel detail) dan urutan kameranya mengikuti suara. Menunggu gambar.
 - `daftar-cutscene.json` mengenal cutscene bergerak: `gerak` menunjuk ke gerak.json, `siap` dihitung dari lapisan dan suaranya.
+- Tiga usulan logo Amber Wing di `manga/logo/`, pixel art yang digambar dengan kode. Belum dipasang, menunggu pilihan pemilik game.
 
 ### Tokoh
 - Bentuk Raka dan Bayu yang pertama ditolak karena kaku dan kotak. Desain ulangnya dimulai dari gambar konsep 2D (`docs/gambar/konsep/`), modelnya belum diganti.
