@@ -808,9 +808,9 @@ Raka naik ke mimbar. Tepuk tangan. Di dadanya ada pita lulusan terbaik. Ia membu
 Tepuk tangan berhenti tidak serempak. Di barisan depan, Gilang menunduk.
 
 **RAKA** `1.5-28` *(berhenti sebentar sebelum kalimat terakhir, dan harus menarik napas dulu)*
-> Bertahun-tahun kami mengerjai Karam, dan aku membiarkannya. Kemarin pesawatnya kami rusak. // Cuma, ternyata aku yang menerbangkannya.
+> Sejak hari pertama kami mengerjai Karam, dan aku membiarkannya. Kemarin pesawatnya kami rusak. // Cuma, ternyata aku yang menerbangkannya.
 >
-> *For years we made Karam's life hell, and I let it happen. Yesterday we sabotaged his plane. // Only it turned out I was the one flying it.*
+> *Since day one we made Karam's life hell, and I let it happen. Yesterday we sabotaged his plane. // Only it turned out I was the one flying it.*
 
 Gumaman di tribun. Mayor Wulan menatap lurus ke depan, tetapi matanya berkaca-kaca.
 

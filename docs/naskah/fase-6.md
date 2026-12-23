@@ -153,7 +153,7 @@ Raka tersenyum, lebar, seperti anak yang dipanggil dari halaman. Ia meraba dada 
 
 Tangannya terlepas. Di atas, dari geladak, kembang api terakhir pesta itu meletus, dan orang-orang bersorak.
 
-Bayu melepas kain merah dari pergelangannya. Ia menyambungkannya dengan separuh yang lain di leher Raka, sobekan bertemu sobekan, dan mengikatnya.
+Bayu melepas kain merah dari pergelangannya. Ia menyambungkannya dengan separuh yang lain di leher Raka, sobekan bertemu sobekan, dan mengikatnya. Sehelai benangnya tertinggal di pergelangan tangannya. Ia membiarkannya di sana.
 
 Lama sekali tidak ada yang bicara.
 
@@ -383,7 +383,7 @@ Hana mundur, membungkuk dalam-dalam, dan mau pergi. Tanpa menoleh, Zainab menang
 
 Bayu menanam benih kedua di antara akar pohon itu. Penanda kunci di HUD-nya padam. **Benih: 2 dari 5.**
 
-Jauh di sana, lima sektor hitam tetap hitam. Zainab memandanginya lama sekali. Tidak ada yang menyebutkan angkanya. Ia yang akan menghitungnya, setiap hari, seumur hidupnya.
+Jauh di sana, sektor-sektor yang lain tetap hitam. Zainab memandanginya lama sekali. Tidak ada yang menyebutkan angkanya. Ia yang akan menghitungnya, setiap hari, seumur hidupnya.
 
 ---
 
@@ -515,11 +515,11 @@ Bayu sudah membuka mulut. Sebuah tangan menutupinya.
 > *No. Cole, no. I'm the one who started all this.*
 
 **COLE** `6.4-04` *(menggenggam bahunya, dan bicara pelan, jelas, tanpa satu kiasan pun)*
-> **Inggris:** Listen to me. Your mother's been waiting at the bottom of the sea for eighty-six years. // If you go up there, then when she wakes, her arms will still be empty. // Do you understand?
+> **Inggris:** Listen to me. Your mother's been waiting at the bottom of the sea for a hundred years. // If you go up there, then when she wakes, her arms will still be empty. // Do you understand?
 >
-> Dengar. Ibumu menunggu di dasar laut, delapan puluh enam tahun. // Kalau kamu yang naik, waktu dia bangun nanti, tangannya tetap kosong. // Paham?
+> Dengar. Ibumu menunggu di dasar laut, sudah seratus tahun. // Kalau kamu yang naik, waktu dia bangun nanti, tangannya tetap kosong. // Paham?
 >
-> *Listen to me. Your mother's been waiting at the bottom of the sea for eighty-six years. // If you go up there, then when she wakes, her arms will still be empty. // Do you understand?*
+> *Listen to me. Your mother's been waiting at the bottom of the sea for a hundred years. // If you go up there, then when she wakes, her arms will still be empty. // Do you understand?*
 
 Bayu mau bilang tidak. Ia melihat ke bawah.
 
@@ -591,7 +591,7 @@ Damar yang membungkus akademi sejak Fase 2 berpendar lembut di seluruh pulau. Di
 >
 > *Hello, old girl. Did you sleep well?*
 
-Lapangan upacara. Semua orang sudah berkumpul, sebagian dengan selimut, sebagian membawa bantal, seperti anak-anak yang mau berkemah. Lampu-lampu kecil di rumput. Mayor Wulan berkeliling dengan papan catatannya.
+Lapangan upacara tidak ikut terbungkus; damar berhenti rapi di tepi rumputnya. Semua orang sudah berkumpul, sebagian dengan selimut, sebagian membawa bantal, seperti anak-anak yang mau berkemah. Lampu-lampu kecil di rumput. Mayor Wulan berkeliling dengan papan catatannya.
 
 Zainab akan tidur di Kano, di bawah pohon mangga; ia berpamitan lewat radio. Togar atau Kapten Laras, siapa pun yang masih bangun, membagikan minuman hangat. Marsekal duduk di sebuah kursi di samping gundukan tanah kecil di tepi lapangan, yang di atasnya terikat syal merah utuh. Ada lampu teras di sampingnya. Ia yang memasangnya sendiri.
 
@@ -642,7 +642,7 @@ Sekar tertawa, dan tawanya berubah, dan ia memeluk Bayu keras sekali. Tangannya 
 
 Pemain menekan. Cahaya. Ia tersenyum di dalamnya, satu tangan masih separuh terangkat, seperti mau membetulkan kacamata.
 
-Sekarang benar-benar sunyi. Satu-satunya orang yang masih bangun di seluruh pulau itu, mungkin di seluruh dunia, naik ke kokpit pesawat tertua di akademi.
+Sekarang benar-benar sunyi. Satu-satunya orang yang masih bangun di seluruh pulau itu, dan salah satu dari sedikit yang tersisa di dunia, naik ke kokpit pesawat tertua di akademi.
 
 ### Terbang, babak B: delapan gerbang
 
@@ -755,7 +755,7 @@ Tidak putus.
 >
 > *Bayu.*
 
-Kedua lengan itu, yang melingkari ruang kosong selama hampir lima ratus tahun, akhirnya penuh.
+Kedua lengan itu, yang melingkari ruang kosong selama lebih dari lima ratus tahun, akhirnya penuh.
 
 Kamera mundur, naik, melewati pucuk-pucuk hijau. Di lapangan yang sudah jadi hutan, sebuah lampu teras masih menyala di samping seutas kain merah. Seorang lelaki tua terbangun di sebelahnya. Di Kano dua anak berlari di bawah pohon mangga. Di Andes sebuah meja makan panjang, dengan satu mangkuk ekstra. Di atas gedung biru, seorang ibu dengan handuk dapur di bahu memarahi anaknya yang jetnya merusak balkonnya.
 

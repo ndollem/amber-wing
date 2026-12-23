@@ -16,8 +16,8 @@ Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat 
 | C5 | Naskah skenario Fase 3 | orkestrator | utama | Disetujui |
 | C6 | Naskah skenario Fase 4 | orkestrator | utama | Disetujui |
 | C7 | Naskah skenario Fase 5 | orkestrator | utama | Disetujui |
-| C8 | Naskah skenario Fase 6 dan dua akhir | orkestrator | utama | Menunggu review |
-| C9 | Baca ulang seluruh naskah: kesinambungan dan petunjuk | orkestrator | utama | Setelah C8 disetujui |
+| C8 | Naskah skenario Fase 6 dan dua akhir | orkestrator | utama | Disetujui |
+| C9 | Baca ulang seluruh naskah: kesinambungan dan petunjuk | orkestrator | utama | Selesai. Enam usulan menunggu dipilih: `naskah/BACA-ULANG.md` |
 | T1 | Prototipe terbang di ngarai | Opus | `claude/t1-ngarai` | Selesai |
 | T8 | Tantangan dan tingkat kesulitan ngarai | Opus | `claude/t8-ngarai-tantangan` | Selesai |
 | T2 | Tema warna, cahaya, dan medan per misi | Opus | | Siap dimulai |
@@ -60,6 +60,7 @@ Pra-produksi. Plot disetujui. Mode ngarai (T1) disetujui, tantangan dan tingkat 
 | 2026-12-22 | Hasil Codex tahap 1 ditolak. Tokoh dibuat 3D di Blender dan digerakkan di Three.js, berpatokan pada gambar desain dari Codex. Raka dulu |
 | 2026-12-23 | Cutscene diganti halaman panel manga bergaya pixel. Kamera lewat kode, tanpa mp4. Satu narator, direkam pemilik game. Jalur Blender berhenti |
 | 2026-12-23 | Desain terpilih: Raka 1 dan Bayu 3. Bayu memakai topi penerbang kulit dan kacamata, mulutnya terlihat, matanya tidak. Naskah disesuaikan, dan lima dialog yang berubah disetujui |
+| 2026-12-23 | Naskah Fase 6 dan kedua akhir ceritanya disetujui |
 
 ## Tantangan ngarai di misi cerita
 | Misi | Tantangan |
