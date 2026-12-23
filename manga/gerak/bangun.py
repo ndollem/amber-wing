@@ -3,14 +3,17 @@
 python3 manga/gerak/bangun.py fase-1/0-prolog keluaran.html --judul="..." --ket="..." [--lapisan=folder]
 Waktu dan subtitle dari manga/daftar-cutscene.json, gerak dari gerak.json, suara apa adanya."""
 import base64, json, os, subprocess, sys
+import numpy as np
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); arg = [x for x in sys.argv[1:] if not x.startswith('--')]; ops = dict(x[2:].split('=', 1) for x in sys.argv[1:] if x.startswith('--'))
 d = f'{A}/{arg[0]}'; lap = ops.get('lapisan', f'{d}/lapisan'); gerak = json.load(open(f'{d}/gerak.json'))['panel']; c = json.load(open(f'{A}/daftar-cutscene.json'))['cutscene'][os.path.basename(arg[0])]
-waktu = {p['kode']: p for p in c['panel']}; pakai = {n for p in gerak for l in p['isi'] if 'g' in l for n in [l['g'], *[x for h in l.get('hidup', []) for x in h.get('gambar', [])]]}
+waktu = {p['kode']: p for p in c['panel']}; pakai = {n for p in gerak for l in p['isi'] if 'g' in l for n in [l['g'], *([l['peta']] if 'peta' in l else []), *[x for h in l.get('hidup', []) for x in h.get('gambar', [])]]}
 kurang = sorted(n for n in pakai if not os.path.exists(f'{lap}/{n}.png'))
 if kurang: sys.exit('lapisan belum ada: ' + ', '.join(kurang))
 for p in gerak: p |= {k: waktu[p['kode']][k] for k in ('mulai', 'selesai', 'subtitle')}
 akhir = gerak[-1]['selesai']; mp3 = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{A}/../{c["audio"][0]["berkas"]}', '-t', str(akhir), '-c', 'copy', '-f', 'mp3', '-'], capture_output=True, check=True).stdout
+pcm = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{A}/../{c["audio"][0]["berkas"]}', '-t', str(akhir), '-ac', '1', '-ar', '8000', '-f', 's16le', '-'], capture_output=True, check=True).stdout
+v = np.abs(np.frombuffer(pcm, '<i2').astype(float)); v = v[:len(v) // 400 * 400].reshape(-1, 400).mean(1); v = np.convolve(v, [.25, .5, .25], 'same'); amplop = [round(float(x), 2) for x in np.clip(v / np.percentile(v, 97), 0, 1)]  # keras suara, 20 angka per detik
 b = lambda x, m: f'data:{m};base64,' + base64.b64encode(x).decode()
-data = {'gambar': {n: b(open(f'{lap}/{n}.png', 'rb').read(), 'image/png') for n in sorted(pakai)}, 'suara': b(mp3, 'audio/mpeg'), 'panel': gerak}
+data = {'gambar': {n: b(open(f'{lap}/{n}.png', 'rb').read(), 'image/png') for n in sorted(pakai)}, 'suara': b(mp3, 'audio/mpeg'), 'panel': gerak, 'amplop': amplop, 'desis': next(([p['mulai'], p['selesai']] for p in gerak if p.get('desis')), None)}
 h = open(f'{A}/gerak/halaman.html').read().replace('__PEMUTAR__', open(f'{A}/gerak/pemutar.js').read()).replace('__JUDUL__', ops['judul']).replace('__KET__', ops['ket']).replace('__BAHAN__', json.dumps(data, ensure_ascii=False).replace('</', '<\\/'))
 open(arg[1], 'w').write(h); print(len(gerak), 'panel,', len(pakai), 'lapisan,', os.path.getsize(arg[1]) // 1024, 'KB')

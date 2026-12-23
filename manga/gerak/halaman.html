@@ -14,16 +14,19 @@ h1{font:400 clamp(24px,3.6vw,34px)/1.1 "Dela Gothic One",system-ui,sans-serif;ma
 </style></head><body>
 <div class="w"><h1>__JUDUL__</h1><p>__KET__</p></div>
 <div id="layar"><canvas id="c" aria-label="Cutscene bergerak"></canvas><p id="teks"><span hidden></span></p></div>
-<div class="w"><div class="b"><button id="main" type="button">Putar dengan suara</button><button id="ulang" type="button">Dari awal</button><button id="penuh" type="button">Layar penuh</button><span id="fps"></span></div><div class="b" id="panel" aria-label="Lompat ke panel"></div></div>
+<div class="w"><div class="b"><button id="main" type="button">Putar dengan suara</button><button id="ulang" type="button">Dari awal</button><button id="penuh" type="button">Layar penuh</button><button id="desis" type="button" aria-pressed="false" hidden>Desis radio: mati</button><span id="fps"></span></div><div class="b" id="panel" aria-label="Lompat ke panel"></div></div>
 <script id="bahan" type="application/json">__BAHAN__</script><script>__PEMUTAR__</script>
 <script>{
 const $=i=>document.getElementById(i),B=JSON.parse($('bahan').textContent),A=new Audio(B.suara),akhir=B.panel.at(-1).selesai;let P;
-try{P=PemutarGerak($('c'),B.gambar)}catch(e){$('fps').textContent=e.message}
+try{P=PemutarGerak($('c'),B.gambar,B.amplop)}catch(e){$('fps').textContent=e.message}
 let t=0,jalan=false,lalu=0,n=0,tf=0,kini=-1;const q=new URLSearchParams(location.search),uji=q.get('t');
+// desis siaran radio, hanya di panel radio; mati sejak awal supaya bisa dibandingkan
+let ac,gain,des=false;if(B.desis)$('desis').hidden=false;$('desis').onclick=()=>{des=!des;$('desis').textContent='Desis radio: '+(des?'nyala':'mati');$('desis').setAttribute('aria-pressed',des);if(des&&!ac){ac=new AudioContext();const n=ac.sampleRate*3,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0),s=ac.createBufferSource(),f=ac.createBiquadFilter();for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(Math.random()<.0004?3:1);f.type='bandpass';f.frequency.value=1900;f.Q.value=.6;gain=ac.createGain();gain.gain.value=0;s.buffer=b;s.loop=true;s.connect(f).connect(gain).connect(ac.destination);s.start()}ac?.resume()};
+const desis=()=>{if(gain)gain.gain.setTargetAtTime(des&&jalan&&t>=B.desis[0]&&t<B.desis[1]?.03:0,ac.currentTime,.12)};
 $('panel').innerHTML=B.panel.map((p,i)=>`<button type="button" data-i="${i}" aria-label="Panel ${i+1}">${i+1}</button>`).join('');
 const main=()=>{if(t>=akhir)t=0;jalan=true;A.currentTime=t;A.play().catch(()=>{});$('main').textContent='Jeda'},jeda=()=>{jalan=false;A.pause();$('main').textContent='Lanjutkan'};
 $('main').onclick=()=>jalan?jeda():main();$('c').onclick=()=>jalan?jeda():main();$('ulang').onclick=()=>{t=0;main()};$('penuh').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('layar').requestFullscreen?.().catch(()=>{});
 $('panel').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){t=B.panel[i].mulai+.01;main()}};document.addEventListener('visibilitychange',()=>{if(document.hidden&&jalan)jeda()});
 function lukis(){const i=P.gambar(B.panel,Math.min(t,akhir-.01));if(i!==kini){kini=i;for(const b of $('panel').children)b.setAttribute('aria-current',b.dataset.i==i)}const s=jalan||uji!==null?B.panel[i].subtitle.filter(x=>x.mulai<=t).pop()?.id||'':'',e=$('teks').firstChild;if(e.textContent!==s){e.textContent=s;e.hidden=!s}}
-P?.siap.then(()=>{self.siap=true;if(uji!==null){t=+uji;lukis();return}requestAnimationFrame(function f(w){const d=Math.min(.1,(w-lalu)/1000);lalu=w;if(jalan){t=!A.paused&&!A.ended&&A.currentTime>0?A.currentTime:t+d;if(t>=akhir){t=akhir;jeda();$('main').textContent='Putar lagi'}}lukis();n++;if(w-tf>1000){$('fps').textContent=`Kelancaran: ${Math.round(n*1000/(w-tf))} gambar per detik`;n=0;tf=w}requestAnimationFrame(f)})}).catch(e=>{$('fps').textContent='Gambar gagal dimuat: '+e.message});
+P?.siap.then(()=>{self.siap=true;if(uji!==null){t=+uji;lukis();return}requestAnimationFrame(function f(w){const d=Math.min(.1,(w-lalu)/1000);lalu=w;if(jalan){t=!A.paused&&!A.ended&&A.currentTime>0?A.currentTime:t+d;if(t>=akhir){t=akhir;jeda();$('main').textContent='Putar lagi'}}lukis();desis();n++;if(w-tf>1000){$('fps').textContent=`Kelancaran: ${Math.round(n*1000/(w-tf))} gambar per detik`;n=0;tf=w}requestAnimationFrame(f)})}).catch(e=>{$('fps').textContent='Gambar gagal dimuat: '+e.message});
 }</script></body></html>
