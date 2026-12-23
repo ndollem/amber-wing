@@ -211,7 +211,7 @@ export class Escape {
     const low = damarAt(s + 120), base = clamp(low + 56, 92, 192); let lat = 0, y = base, la = 1e9, ya = 1e9
     // yang terdekat di depan menentukan, supaya dua penghalang beruntun dilewati satu per satu
     const side = (d: number, l: number) => { if (d < la) { la = d; lat = l } }, high = (d: number, h: number) => { if (d < ya) { ya = d; y = h } }
-    for (const g of this.vines) { const d = g.s - s; if (d > -30 && d < 330 * see) { const v = this.vineY(g, this.time + Math.max(0, d + lead) / 124); high(d, v - low > 52 ? low + Math.min(28, (v - low) * 0.45) : v + 27) } }
+    for (const g of this.vines) { const d = g.s - s; if (d > -30 && d < 330 * see) { const v = this.vineY(g, this.time + Math.max(0, d + lead) / 124); high(d, v - low > 52 ? low + Math.min(26, (v - low) * 0.36) : v + 27) } }
     for (const c of this.cross()) {
       const d = c.s - s; if (d < -c.half - 25 || d > 320 * see) continue
       if (c.kind === 'layang') high(d, 52)

@@ -218,24 +218,30 @@ Sekitar 2 menit terbang, ditambah adegan Gilang 27 detik. Letak di `src/story/m2
 
 | Rintangan | Tanda | Akibat |
 |---|---|---|
-| Semburan setengah jalan | Mendidih dan bayangan bentuknya menyala 385-490 m di depan | Tersentuh = terbungkus tiga kali lebih cepat |
+| Semburan setengah jalan | Mendidih dan bayangan bentuknya menyala 380-460 m di depan | Tersentuh = terbungkus tiga kali lebih cepat |
 | Semburan selebar jalan | sama, harus dilewati dari atas | sama |
 | Sulur naik turun | Terlihat dari jauh; lewat atas atau bawah | Menambah bagian yang terbungkus |
 | Titik cahaya | Terlihat dari jauh | sama |
 | Gedung, titian, papan reklame, helikopter, balon iklan | Terlihat dari jauh | Kondisi jet berkurang satu |
 
-| | Kadet | Pilot | Ace |
+Semua rintangan muncul di semua tingkat. "Dulu" = versi pertama, yang dinilai terlalu mudah di Kadet.
+
+| | Kadet (dulu) | Pilot (dulu) | Ace (dulu) |
 |---|---|---|---|
-| Kondisi jet (kali menabrak) | 4 | 3 | 3 |
-| Detik tersentuh damar sampai terbungkus | 2,2 | 1,3 | 1 |
-| Bagian yang terbungkus: titik cahaya, sulur | 0,3, 0,4 | 0,4, 0,55 | 0,4, 0,7 |
-| Jarak antar titik cahaya (m) | 84 | 56 | 48 |
-| Jumlah semburan, sulur | 6, 5 | 8, 8 | 9, 9 |
-| Sulur sekali naik turun (detik) | 7 | 5,6 | 4,6 |
-| Jumlah celah, setengah lebar akhirnya (m) | 3, 31 | 4, 24 | 5, 19 |
-| Jendela roll, sisa waktu (detik) | 0,12-1 | 0,18-0,85 | 0,2-0,7 |
-| Lama misil sampai (detik) | 3,1 | 2,6 | 2,2 |
-| Jeda setelah dijawab (detik) | 5,6 | 3,4 | 3,4 |
+| Kondisi jet (kali menabrak) | 3 (5) | 3 (4) | 3 (3) |
+| Detik tersentuh damar sampai terbungkus | 1,7 (2,2) | 1,2 (1,5) | 0,9 (1) |
+| Bagian yang terbungkus tiap kena titik cahaya | 0,34 (0,3) | 0,4 (0,4) | 0,4 (0,5) |
+| Bagian yang terbungkus tiap kena sulur | 0,5 (-) | 0,6 (-) | 0,7 (-) |
+| Jarak antar titik cahaya (m) | 64 (115) | 52 (82) | 46 (60) |
+| Jumlah semburan, sulur | 8, 8 (0) | 8, 8 (0) | 8, 8 (0) |
+| Semburan mulai mendidih (m di depan) | 460 (-) | 415 (-) | 380 (-) |
+| Sulur sekali naik turun (detik) | 6,2 (-) | 5,2 (-) | 4,5 (-) |
+| Jumlah celah | 4 (3) | 5 (4) | 5 (5) |
+| Setengah lebar celah akhir (m) | 27 (34) | 22 (27) | 18 (21) |
+| Jendela roll, sisa waktu (detik) | 0,14-0,95 (0,12-1) | 0,18-0,82 (0,18-0,85) | 0,2-0,68 (0,2-0,7) |
+| Lama misil sampai (detik) | 2,9 (3,1) | 2,5 (2,6) | 2,1 (2,2) |
+| Jeda setelah dijawab (detik) | 4,4 (6,5) | 3,4 (6) | 3,2 (4,6) |
+| Laju jet, burner (m/detik) | 124, 158 (112, 146) | sama | sama |
 
 - **Adegan Gilang** (`SCENE`): mengikuti Gilang, dari belakang bahu ibunya, lewat di depan balkon, damar menutup keduanya, lalu sunyi. Potongan pertama menunggu kalimat terakhirnya selesai. Tombol Roll menyala selama pemain bisa membalas; kalau tidak dibalas, adegan tetap berjalan.
 - Gilang **tidak** menggoyangkan sayap tiga kali. Itu salam milik Raka yang baru diajarkan di 2.3. Ia memiringkan jetnya sekali ke arah jendela.
@@ -245,9 +251,9 @@ Sekitar 2 menit terbang, ditambah adegan Gilang 27 detik. Letak di `src/story/m2
 
 | Pilot uji (keluar, rata-rata gagal, rata-rata menabrak) | Kadet | Pilot | Ace |
 |---|---|---|---|
-| Biasa | 10/10, 0, 0 | 10/10, 0, 0,2 | 10/10, 1,4, 0,8 |
-| Telat, melihat separuh jarak | 10/10, 0, 0,7 | 10/10, 0,1, 1,2 | 9/10, 3,1, 4,7 |
-| Lambat, melihat sepertiga jarak | 10/10, 0, 2,3 | 10/10, 1,4, 3,7 | 7/10, 5,4, 7,3 |
+| Biasa | 10/10, 0, 0,3 | 10/10, 0, 0,1 | 9/10, 3,7, 2,6 |
+| Telat, melihat separuh jarak | 10/10, 0, 0,1 | 10/10, 0, 1,2 | 9/10, 3,4, 3,4 |
+| Lambat, melihat sepertiga jarak | 10/10, 0,2, 3,2 | 10/10, 3,4, 5,9 | 2/10, 7,4, 7,5 |
 | Lurus, rendah, atau tanpa roll | tidak lolos | tidak lolos | tidak lolos |
 
 Alamat uji: `?mode=cerita&misi=2.1`. `&sim=0.1&di=6000` membekukan gambar di titik 6.000 m, `&dari=1&adegan=12` detik ke-12 adegan Gilang, `&dari=3&cincin=1` saat cincin muncul, `&bungkus=1` saat terbungkus, `&mundur=1` melihat ke belakang.

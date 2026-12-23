@@ -133,7 +133,7 @@ const { chromium, devices } = require('playwright')
   const r = await p.locator('#fire').boundingBox(), tap = async () => { await touch('touchStart', [{ x: r.x + 30, y: r.y + 30, id: 4 }]); await touch('touchEnd', []) }
   await until('cincin masuk pita', s => s.tti < 0.85); await tap(); await until('roll menjawab cincin, suara kembali', s => s.dodged === 1 && !s.silent)
   await p.goto(`${srv.url}?misi=2.1&langsung=1&dari=3&pilot=diam&cepat=3`); await loaded(); await p.waitForSelector('#ms-screen.bad', { timeout: 60000 }); check('cincin tidak dijawab = terbungkus', /Terbungkus cahaya/.test(await p.textContent('#ms-screen'))); await shot('52-terbungkus')
-  await btn('Ulang dari').first().tap(); await until('ulang dari pengejaran', s => s.phase === 'terbang' && s.checkpoint === 3 && s.hp === 4); await p.close()
+  await btn('Ulang dari').first().tap(); await until('ulang dari pengejaran', s => s.phase === 'terbang' && s.checkpoint === 3 && s.hp === 3); await p.close()
   }
   // 2.1: adegan Gilang. Pertama kali tidak bisa dilewati; Roll membalas; sesudahnya kendali kembali dan adegan bisa dilewati
   const gilang = async () => {

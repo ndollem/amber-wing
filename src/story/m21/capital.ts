@@ -70,7 +70,7 @@ export const SLABS: Slab[] = [
   { kind: 'titian', s: 5150, a: -84, b: 84, y0: 132, y1: 148, half: 9 },
   { kind: 'gedung', s: 5800, a: -90, b: -4, y0: 0, y1: 290, half: 26 },
   { kind: 'heli', s: 6330, a: -14, b: 26, y0: 88, y1: 132, half: 24 },
-  { kind: 'titian', s: 6700, a: -84, b: 84, y0: 112, y1: 128, half: 9, from: 'pilot' },
+  { kind: 'titian', s: 6700, a: -84, b: 84, y0: 112, y1: 128, half: 9 },
   { kind: 'gedung', s: 7250, a: 6, b: 90, y0: 0, y1: 300, half: 26 },
   { kind: 'balon', s: 7560, a: -52, b: -2, y0: 104, y1: 172, half: 23 },
   { kind: 'gedung', s: 8900, a: -173, b: -111, y0: 0, y1: 186, half: 31 }, // gedung biru
@@ -79,12 +79,12 @@ export const SLABS: Slab[] = [
 /** semburan: damar mendidih saat pemain masih jauh, lalu naik setinggi h di atas permukaannya, dari lat a sampai b. Penuh selebar jalan = harus lewat atas */
 export interface Surge { s: number; a: number; b: number; h: number; from?: Level }
 export const SURGES: Surge[] = [
-  { s: 4980, a: -90, b: 2, h: 210 }, { s: 5520, a: 0, b: 90, h: 210, from: 'ace' }, { s: 6010, a: -90, b: 90, h: 88 }, { s: 6960, a: -90, b: 4, h: 200 }, { s: 7760, a: -90, b: 90, h: 62, from: 'pilot' },
-  { s: 9480, a: -4, b: 90, h: 180 }, { s: 12190, a: 0, b: 90, h: 160, from: 'pilot' }, { s: 13330, a: -90, b: 6, h: 150 }, { s: 13880, a: -90, b: 90, h: 44, from: 'pilot' },
+  { s: 4980, a: -90, b: 2, h: 210 }, { s: 6010, a: -90, b: 90, h: 88 }, { s: 6960, a: -90, b: 4, h: 200 }, { s: 7760, a: -90, b: 90, h: 62 },
+  { s: 9480, a: -4, b: 90, h: 180 }, { s: 12190, a: 0, b: 90, h: 160 }, { s: 13330, a: -90, b: 6, h: 150 }, { s: 13880, a: -90, b: 90, h: 44 },
 ]
 /** sulur yang melintang di antara gedung dan bergerak naik turun: lewat atas atau bawahnya */
 export interface Vine { s: number; at: number; from?: Level }
-export const VINES: Vine[] = [{ s: 4760, at: 0.2 }, { s: 5330, at: 0.6, from: 'pilot' }, { s: 6500, at: 0.4 }, { s: 7400, at: 0.8, from: 'ace' }, { s: 7900, at: 0.1 }, { s: 9290, at: 0.5, from: 'pilot' }, { s: 10860, at: 0.9 }, { s: 12760, at: 0.3 }, { s: 14380, at: 0.7, from: 'pilot' }]
+export const VINES: Vine[] = [{ s: 4760, at: 0.2 }, { s: 5330, at: 0.6 }, { s: 6500, at: 0.4 }, { s: 7400, at: 0.8 }, { s: 9290, at: 0.5 }, { s: 10960, at: 0.9 }, { s: 12760, at: 0.3 }, { s: 14380, at: 0.7 }]
 /** jari-jari sulur (m) */
 export const VINE = 5.5
 export const uses = (level: Level, from?: Level) => !from || LEVELS.indexOf(level) >= LEVELS.indexOf(from)

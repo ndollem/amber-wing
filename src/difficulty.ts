@@ -42,7 +42,7 @@ export const TUNING: Record<Level, Tuning> = {
     lead: { hp: 5, gap: 52, sway: 26, lava: 4, bolts: 2.9, wind: 6, glide: 110, far: 260, steep: 34, rocks: 4.4 },
     night: { fuel: 2.3, reach: 300, nudge: 18, note: true },
     duel: { early: 1.25, late: 0.1, cue: true, flares: 3, reload: 14, eta: 1.15, lock: 1.5, cone: 0.2, weave: 0.8 },
-    city: { hp: 4, touch: 2.2, mote: 0.3, motes: 84, slits: [0, 2, 4], gap: 31, early: 1, late: 0.12, eta: 3.1, rest: 5.6, cue: true, warn: 490, vine: 7, vineHit: 0.4 },
+    city: { hp: 3, touch: 1.7, mote: 0.34, motes: 64, slits: [0, 1, 2, 4], gap: 27, early: 0.95, late: 0.14, eta: 2.9, rest: 4.4, cue: true, warn: 460, vine: 6.2, vineHit: 0.5 },
     range: { magnet: 26, splash: 32, chain: 62, fog: 85, lead: true },
   },
   pilot: {
@@ -56,7 +56,7 @@ export const TUNING: Record<Level, Tuning> = {
     lead: { hp: 4, gap: 42, sway: 42, lava: 5, bolts: 2.1, wind: 10, glide: 108, far: 220, steep: 28, rocks: 3.2 },
     night: { fuel: 1.7, reach: 240, nudge: 9, note: true },
     duel: { early: 1.05, late: 0.12, cue: true, flares: 2, reload: 16, eta: 1, lock: 2, cone: 0.15, weave: 1.05 },
-    city: { hp: 3, touch: 1.3, mote: 0.4, motes: 56, slits: [0, 1, 2, 4], gap: 24, early: 0.85, late: 0.18, eta: 2.6, rest: 3.4, cue: true, warn: 420, vine: 5.6, vineHit: 0.55 },
+    city: { hp: 3, touch: 1.2, mote: 0.4, motes: 52, slits: [0, 1, 2, 3, 4], gap: 22, early: 0.82, late: 0.18, eta: 2.5, rest: 3.4, cue: true, warn: 415, vine: 5.2, vineHit: 0.6 },
     range: { magnet: 15, splash: 25, chain: 62, fog: 105, lead: true },
   },
   ace: {
@@ -70,7 +70,7 @@ export const TUNING: Record<Level, Tuning> = {
     lead: { hp: 3, gap: 34, sway: 58, lava: 6, bolts: 1.5, wind: 14, glide: 106, far: 190, steep: 23, rocks: 2.3 },
     night: { fuel: 1.35, reach: 190, nudge: 0, note: false },
     duel: { early: 0.9, late: 0.15, cue: false, flares: 2, reload: 18, eta: 0.85, lock: 2.6, cone: 0.12, weave: 1.3 },
-    city: { hp: 3, touch: 1, mote: 0.4, motes: 48, slits: [0, 1, 2, 3, 4], gap: 19, early: 0.7, late: 0.2, eta: 2.2, rest: 3.4, cue: false, warn: 385, vine: 4.6, vineHit: 0.7 },
+    city: { hp: 3, touch: 0.9, mote: 0.4, motes: 46, slits: [0, 1, 2, 3, 4], gap: 18, early: 0.68, late: 0.2, eta: 2.1, rest: 3.2, cue: false, warn: 380, vine: 4.5, vineHit: 0.7 },
     range: { magnet: 0, splash: 18, chain: 0, fog: 120, lead: false },
   },
 }
