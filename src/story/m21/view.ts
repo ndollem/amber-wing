@@ -4,7 +4,7 @@ import { COMMON, FRAG, HOT_AMBER, c, hot, type Uniforms } from '../../glsl'
 import { HAZE, rng } from '../../world'
 import { BALCONY, BLUE, CENTER, COAST, LAND, RADIUS, SLABS, VINE, VINES, at, damarAt, towers, uses, type Slab } from './capital'
 import { CAUGHT, type Escape, type Mote } from './escape'
-import { balloon, balcony, chopper, holder, mother as figure, poster, swellMesh, vineMesh } from './things'
+import { balloon, balcony, chopper, crane, holder, mother as figure, swellMesh, vineMesh } from './things'
 
 const QUAD = [-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]
 const F = (n: number) => n.toFixed(2)
@@ -165,11 +165,11 @@ export function makeCapital(scene: THREE.Scene, uniforms: Uniforms) {
     if (c.kind === 'layang') { for (let q = c.a; q < c.b; q += 40) { const p = at(c.s, q + 20); out.push({ x: p.x, y: c.y0, z: p.z, w: 41, h: c.y1 - c.y0, d: c.half * 2, yaw: p.yaw, seed: 0.2 }); if (Math.abs(q + 20) > 70 && Math.abs(q + 20) % 80 < 40) out.push({ x: p.x, y: LAND - 4, z: p.z, w: 9, h: c.y0 - LAND + 5, d: 14, yaw: p.yaw, seed: 0.2 }) } return out }
     const p = at(c.s, (c.a + c.b) / 2); return [{ x: p.x, y: c.y0 ? c.y0 : LAND - 4, z: p.z, w: c.b - c.a, h: c.y1 - c.y0, d: c.half * 2, yaw: p.yaw, seed: c.kind === 'titian' ? 0.5 : 0.8 }]
   }
-  // menara tempat titian, sulur, papan reklame, dan untaian penahan helikopter menempel, supaya tidak ada yang menggantung tanpa sebab
-  const posts = new Set<number>([...SLABS.filter(c => ['titian', 'reklame', 'heli'].includes(c.kind)).map(c => c.s), ...VINES.map(g => g.s)])
+  // menara tempat titian, sulur, balon, dan untaian penahan helikopter menempel, supaya tidak ada yang menggantung tanpa sebab
+  const posts = new Set<number>([...SLABS.filter(c => ['titian', 'heli', 'balon'].includes(c.kind)).map(c => c.s), ...VINES.map(g => g.s)])
   for (const s of posts) for (const q of [-116, 116]) { const p = at(s, q); list.push({ x: p.x, y: LAND - 4, z: p.z, w: 56, h: 236 + (s % 7) * 9, d: 60, yaw: p.yaw, seed: 0.3 + (s % 3) * 0.2 }) }
   list.push(...SLABS.filter(c => ['layang', 'titian', 'gedung'].includes(c.kind) && c.s !== 8900).flatMap(slab)); blocks(scene, u, list); street(scene, u); const sea = amberSea(scene, u)
-  const extra = SLABS.filter(c => ['reklame', 'heli', 'balon'].includes(c.kind)).map(c => { const m = c.kind === 'reklame' ? poster(scene, uniforms, c) : c.kind === 'heli' ? chopper(scene, uniforms, c) : balloon(scene, uniforms, c); return { m, c } })
+  const extra = SLABS.filter((c, i) => ['heli', 'balon'].includes(c.kind) || (c.kind === 'derek' && SLABS[i + 1]?.s === c.s)).map(c => { const m = c.kind === 'derek' ? crane(scene, uniforms, c, SLABS[SLABS.indexOf(c) + 1]) : c.kind === 'heli' ? chopper(scene, uniforms, c) : balloon(scene, uniforms, c); return { m, c } })
   const vines = Array.from({ length: 3 }, () => vineMesh(scene, uniforms, VINE)), waves = Array.from({ length: 2 }, () => swellMesh(scene, u, ROAD)), rise = swellMesh(scene, u, ROAD)
   balcony(scene, uniforms); const mum = figure(scene, uniforms), hold = holder(scene, uniforms)
   // dinding celah: dua tiap celah, digeser tiap frame

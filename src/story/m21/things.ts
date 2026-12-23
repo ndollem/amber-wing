@@ -4,7 +4,7 @@ import * as THREE from 'three'
 import { COMMON, FRAG, HOT_AMBER, hot, type Uniforms } from '../../glsl'
 import { HAZE } from '../../world'
 import { HANG } from './escape'
-import { BALCONY, LAND, at, damarAt, type Slab } from './capital'
+import { BALCONY, LAND, S, at, damarAt, type Slab } from './capital'
 
 type V3 = [number, number, number]
 interface Part { g: THREE.BufferGeometry; color?: string; /** 1 = damar, 0 = benda biasa, 2 = menyala sendiri */ glow?: number; at?: V3; turn?: V3; /** saat muncul 0..1 di sepanjang benda ini */ grow?: boolean }
@@ -45,7 +45,7 @@ export function vineMesh(scene: THREE.Scene, uniforms: Uniforms, r: number) {
   for (const [z, w] of [[0, 1], [4, 0.42], [-4.5, 0.36]] as const) parts.push({ g: new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 15 }, (_, i) => { const l = -98 + i * 14, p = curve(l, z + Math.sin(i * 1.7 + z) * 2.4); return new THREE.Vector3(p[0], p[1] + Math.cos(i * 2.1 + z) * 1.8, p[2]) })), 60, r * w, 7), glow: 1 })
   for (let i = 0; i < 9; i++) { const l = -72 + i * 18, h = 7 + ((i * 37) % 11); parts.push({ g: new THREE.ConeGeometry(1.5, h, 5), glow: 1, at: [l, curve(l)[1] - r - h / 2 + 2, 0], turn: [Math.PI, 0, 0] }) }
   // pangkalnya satu bercak yang melebar di dinding dan menyatu dengan batangnya
-  for (const e of [-1, 1]) parts.push({ g: new THREE.IcosahedronGeometry(1, 3).scale(5, 24, 12), glow: 1, at: [e * 89, -2, 0] }, { g: new THREE.IcosahedronGeometry(1, 2).scale(13, 9, 9), glow: 1, at: [e * 84, 0, 0] })
+  for (const e of [-1, 1]) parts.push({ g: new THREE.IcosahedronGeometry(1, 3).scale(4, 14, 9), glow: 1, at: [e * 89, -1, 0] }, { g: new THREE.IcosahedronGeometry(1, 2).scale(12, 7, 7), glow: 1, at: [e * 84, 0, 0] })
   const m = toon(scene, uniforms, parts, 3); m.visible = false; return m
 }
 
@@ -78,23 +78,46 @@ export function chopper(scene: THREE.Scene, uniforms: Uniforms, c0: Slab) {
     { g: box(1.4, 1.4, 26), color: '#37364f', at: [-6, -11, 0] }, { g: box(1.4, 1.4, 26), color: '#37364f', at: [6, -11, 0] }, { g: box(1, 5, 1), color: '#37364f', at: [-6, -8.6, 0] }, { g: box(1, 5, 1), color: '#37364f', at: [6, -8.6, 0] },
     { g: new THREE.IcosahedronGeometry(1, 2).scale(10, 7, 14), glow: 1, at: [0, -6, 2] },
   ]
-  for (const [l, h, z] of [[-92, 26, -8], [-92, -30, 14], [92, 34, 6], [92, -22, -12]] as V3[]) parts.push({ g: strand([l - mid, h, z], [Math.sign(l) * 5, h > 0 ? 7 : -7, z * 0.4], 2.4, 5), glow: 1 })
+  // badannya sekitar sepanjang jet; sisanya simpul damar yang menahannya
+  for (const q of parts) { q.g = q.g.index ? q.g.toNonIndexed() : q.g.clone(); if (q.turn) { q.g.rotateX(q.turn[0]); q.g.rotateY(q.turn[1]); q.g.rotateZ(q.turn[2]); q.turn = undefined } if (q.at) q.g.translate(...q.at); q.at = undefined; q.g.scale(0.55, 0.55, 0.55); q.g.computeVertexNormals() }
+  for (const [x, y0, x1, y1, r] of [[-18, 16, 17, -17, 1.8], [18, 17, -17, -15, 1.6], [-18, -17, -16, 16, 1.4], [17, -17, 18, 17, 1.4], [-17, 17, 17, 18, 1.5], [-16, -17, 16, -18, 1.9]]) parts.push({ g: strand([x, y0, 0], [x1, y1, 0], r, 2), glow: 1 })
+  for (const [l, h, z] of [[-92, 26, -8], [-92, -30, 14], [92, 34, 6], [92, -22, -12]] as V3[]) parts.push({ g: strand([l - mid, h, z], [Math.sign(l) * 17, h > 0 ? 16 : -16, z * 0.2], 2.2, 5), glow: 1 })
   return place(toon(scene, uniforms, parts, 3), c0.s, mid, y)
 }
-/** balon iklan yang talinya masih terikat di jalan; damar sudah memanjat talinya */
+/** balon udara wisata setinggi enam lantai, talinya masih terikat di jalan. Damar memanjat talinya dan menyambungkannya ke gedung */
 export function balloon(scene: THREE.Scene, uniforms: Uniforms, c0: Slab) {
-  const mid = (c0.a + c0.b) / 2, r = (c0.b - c0.a) / 2, y = c0.y1 - r - 2, parts: Part[] = []
-  for (let i = 0; i < 12; i++) parts.push({ g: new THREE.SphereGeometry(r, 3, 14, (i / 12) * Math.PI * 2, Math.PI / 6).scale(1, 1.12, 1), color: i % 2 ? '#d94a3a' : '#f0e2d0' })
-  parts.push({ g: new THREE.CylinderGeometry(5, 3, 7, 8), color: '#93303f', at: [0, -r * 1.12 - 2, 0] }, { g: new THREE.CylinderGeometry(0.9, 0.9, y - LAND - r, 5), color: '#37364f', at: [0, -r - (y - LAND - r) / 2, 0] }, { g: new THREE.IcosahedronGeometry(1, 2).scale(r * 0.86, r * 0.5, r * 0.86), glow: 1, at: [0, -r * 0.78, 0] }, { g: strand([0, -(y - damarAt(c0.s)) + 4, 0], [0, -r * 1.05, 0], 3.2, 0), glow: 1 })
+  const r = 16.5, mid = c0.b - r, y = c0.y1 - r * 1.1, foot = y - r * 1.1 - 11, parts: Part[] = []
+  for (let i = 0; i < 12; i++) parts.push({ g: new THREE.SphereGeometry(r, 3, 14, (i / 12) * Math.PI * 2, Math.PI / 6).scale(1, 1.1, 1), color: i % 2 ? '#d94a3a' : '#f0e2d0' })
+  parts.push({ g: new THREE.CylinderGeometry(r * 0.5, 2.6, 7, 10), color: '#93303f', at: [0, -r * 1.02, 0] }, { g: box(5, 4, 5), color: '#93735a', at: [0, foot - y + 2, 0] }, { g: box(5.6, 0.8, 5.6), color: '#c29a68', at: [0, foot - y + 4, 0] })
+  for (const [x, z] of [[-2, -2], [2, -2], [-2, 2], [2, 2]]) parts.push({ g: box(0.4, 9, 0.4), color: '#37364f', at: [x, foot - y + 8, z] })
+  parts.push({ g: new THREE.IcosahedronGeometry(1, 2).scale(r * 0.7, r * 0.42, r * 0.7), glow: 1, at: [0, -r * 0.86, 0] }, { g: strand([0, -(y - damarAt(c0.s)) + 4, 0], [0, foot - y, 0], 2.2, 0), glow: 1 })
+  // jala damar dari balon ke gedung di sisi itu
+  const wall = -90 - mid; for (const [h, e, z, q] of [[22, 9, 2, 1.8], [6, 1, -3, 2.4], [-14, -10, 3, 2], [-26, -16, 0, 1.6]]) parts.push({ g: strand([wall, h, z], [-r * 0.85, e, z * 0.5], q, 4), glow: 1 })
+  for (const x of [0.25, 0.5, 0.75]) parts.push({ g: strand([wall * x, 17 - x * 4, 0], [wall * x + 4, -22 + x * 4, 0], 1.2, 0), glow: 1 })
   return place(toon(scene, uniforms, parts, 3), c0.s, mid, y)
 }
-/** papan reklame di lengan besi yang menempel ke gedung */
-export function poster(scene: THREE.Scene, uniforms: Uniforms, c0: Slab) {
-  const w = c0.b - c0.a, h = c0.y1 - c0.y0, out = c0.a > -20 ? 1 : -1, parts: Part[] = [{ g: box(w, h, 5), color: '#403c5e' }]
-  for (const z of [-3, 3]) { parts.push({ g: box(w - 6, h - 6, 1.4), color: '#f3bd86', at: [0, 0, z] }, { g: new THREE.CylinderGeometry(w * 0.2, w * 0.2, 1.2, 20).rotateX(Math.PI / 2), color: '#e0523a', at: [-w * 0.18, h * 0.14, z * 1.35] }, { g: box(w - 6, h * 0.2, 1.2), color: '#2f6f94', at: [0, -h * 0.32, z * 1.35] }, { g: box(w * 0.36, h * 0.07, 1), color: '#f6eac6', at: [w * 0.2, h * 0.26, z * 1.35] }, { g: box(w * 0.3, h * 0.07, 1), color: '#f6eac6', at: [w * 0.17, h * 0.1, z * 1.35] }) }
-  for (const y of [-0.36, 0, 0.36]) parts.push({ g: box(30, 3, 3), color: '#37364f', at: [out * (w / 2 + 12), y * h, 0] })
-  for (let i = 0; i < 6; i++) parts.push({ g: box(3, 2, 6), color: '#ffe9a8', glow: 2, at: [-w / 2 + (i + 0.5) * (w / 6), h / 2 + 2, 0] })
-  return place(toon(scene, uniforms, parts, 3), c0.s, (c0.a + c0.b) / 2, (c0.y0 + c0.y1) / 2)
+/** derek menara di samping gedung yang sedang dibangun. Lengan 94 m, rangka 4 m, muatan panel beton: ukuran derek sungguhan terhadap jet ini */
+export function crane(scene: THREE.Scene, uniforms: Uniforms, arm: Slab, load: Slab) {
+  const out = arm.b > 50 ? 1 : -1, top = (arm.y0 + arm.y1) / 2, tip = out > 0 ? arm.a : arm.b, hook = (load.a + load.b) / 2, mast = out * 90, w = load.b - load.a, parts: Part[] = [], Y = '#ffc940', D = '#f0a83a', G = '#55536d', C = '#a59cae'
+  const beam = (a: V3, b: V3, k: number, color: string) => { const p = new THREE.Vector3(...a), q = new THREE.Vector3(...b), d = q.clone().sub(p), g = new THREE.BoxGeometry(k, d.length(), k); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())); g.translate(...p.add(q).multiplyScalar(0.5).toArray() as V3); parts.push({ g, color }) }
+  // tiang rangka
+  for (const [x, z] of [[-2, -2], [2, -2], [-2, 2], [2, 2]]) beam([mast + x, LAND - 4, z], [mast + x, top + 3, z], 1.3, Y)
+  for (let y = LAND, i = 0; y < top - 5; y += 7, i++) for (const z of [-2, 2]) beam([mast - 2, y + (i % 2 ? 7 : 0), z], [mast + 2, y + (i % 2 ? 0 : 7), z], 0.85, D)
+  // lengan ke arah jalan, lengan penyeimbang, dan kabel penahannya
+  for (const [dy, z] of [[-2, -1.6], [-2, 1.6], [2, 0]]) beam([mast + out * 28, top + dy, z], [tip, top + dy, z], 1.3, Y)
+  for (let x = 0, i = 0; x < 94; x += 6, i++) for (const z of [-1.6, 1.6]) beam([mast - out * x, top + (i % 2 ? 2 : -2), i % 2 ? 0 : z], [mast - out * (x + 6), top + (i % 2 ? -2 : 2), i % 2 ? z : 0], 0.85, D)
+  parts.push({ g: box(7, 8, 6), color: G, at: [mast + out * 25, top - 4, 0] }, { g: box(5, 5, 4.4), color: '#e6dcd8', at: [mast - out * 4.5, top - 3.6, 2.6] }, { g: box(3, 2.6, 0.3), color: '#2f3f68', at: [mast - out * 5, top - 3.2, 4.9] })
+  beam([mast, top, 0], [mast, top + 17, 0], 1.4, Y); beam([mast, top + 17, 0], [mast - out * 60, top + 2, 0], 0.6, G); beam([mast, top + 17, 0], [mast + out * 25, top + 2, 0], 0.6, G)
+  // kereta, kabel, dan tumpukan panel beton yang tergantung di tengah angkatan; damar menjalar di kabelnya kalau sudah sampai di sana
+  parts.push({ g: box(5, 2, 4.4), color: G, at: [hook, top - 3.4, 0] }); for (const x of [-1, 1]) beam([hook + x, top - 4, 0], [hook + x, load.y0 + 27, 0], 0.7, '#37364f')
+  for (const x of [-0.45, 0.45]) beam([hook, load.y0 + 27, 0], [hook + x * w, load.y0 + 17, 0], 0.5, '#37364f')
+  for (let i = 0; i < 4; i++) parts.push({ g: box(w - (i % 2) * 2, 3.4, 11), color: i % 2 ? '#8f8698' : C, at: [hook, load.y0 + 3 + i * 4, 0] })
+  // lampu peringatan di ujung dan sepanjang lengan
+  for (const x of [0, 32, 64, 94]) parts.push({ g: box(2, 2, 2), color: '#ff4a32', glow: 2, at: [mast - out * x, top + (x ? 3.4 : 18), 0] })
+  if (arm.s > S.fall) parts.push({ g: strand([hook, load.y0 + 16, 0], [hook, top - 5, 0], 1.3, 0), glow: 1 }, { g: new THREE.IcosahedronGeometry(1, 2).scale(w * 0.4, 3.4, 5), glow: 1, at: [hook, load.y0 + 17, 0] })
+  // gedung yang belum jadi: lantai dan kolom tanpa dinding
+  const bx = out * 122; for (let y = LAND + 12, i = 0; y < top - 14; y += 12, i++) { parts.push({ g: box(48, 1.6, 46), color: C, at: [bx, y, 0] }); for (const x of [-21, 0, 21]) for (const z of [-20, 0, 20]) parts.push({ g: box(3, 11, 3), color: '#7a7088', at: [bx + x, y - 6, z] }) }
+  return place(toon(scene, uniforms, parts, 3), arm.s, 0, 0)
 }
 
 /** balkon lantai dua belas: pintu yang masih menyala, jemuran, dan pot. Asal koordinat: lantai balkon di muka dinding, x = ke arah jalan */

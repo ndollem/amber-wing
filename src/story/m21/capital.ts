@@ -62,19 +62,20 @@ export const towers: (Tower | null)[] = (() => {
 export function towerAt(x: number, z: number) { const i = Math.floor((x - GX) / PITCH), j = Math.floor((z - GZ) / PITCH); return i < 0 || j < 0 || i >= NX || j >= NZ ? null : towers[j * NX + i] }
 
 /** penghalang melintang di jalur: dari lat a sampai b, setinggi y0 sampai y1, tebal 2 x half. from = tingkat terendah yang memakainya */
-export interface Slab { kind: 'layang' | 'titian' | 'gedung' | 'reklame' | 'heli' | 'balon'; s: number; a: number; b: number; y0: number; y1: number; half: number; from?: Level }
+export interface Slab { kind: 'layang' | 'titian' | 'gedung' | 'derek' | 'heli' | 'balon'; s: number; a: number; b: number; y0: number; y1: number; half: number; from?: Level }
 export const SLABS: Slab[] = [
   { kind: 'layang', s: 2150, a: -400, b: 400, y0: 74, y1: 86, half: 15 }, { kind: 'layang', s: 2950, a: -400, b: 400, y0: 70, y1: 82, half: 15 },
-  { kind: 'reklame', s: 3700, a: 6, b: 84, y0: 66, y1: 150, half: 5 },
-  { kind: 'reklame', s: 4560, a: -84, b: -6, y0: 70, y1: 160, half: 5 },
+  // derek menara: lengannya menjulur di atas jalan, dan muatannya menggantung di ujung kabel
+  { kind: 'derek', s: 3700, a: -2, b: 92, y0: 116, y1: 124, half: 4 }, { kind: 'derek', s: 3700, a: 2, b: 30, y0: 74, y1: 116, half: 6 },
+  { kind: 'derek', s: 4560, a: -92, b: 2, y0: 126, y1: 134, half: 4 }, { kind: 'derek', s: 4560, a: -30, b: -2, y0: 80, y1: 126, half: 6 },
   { kind: 'titian', s: 5150, a: -84, b: 84, y0: 132, y1: 148, half: 9 },
   { kind: 'gedung', s: 5800, a: -90, b: -4, y0: 0, y1: 290, half: 26 },
-  { kind: 'heli', s: 6330, a: -14, b: 26, y0: 88, y1: 132, half: 24 },
+  { kind: 'heli', s: 6330, a: -13, b: 25, y0: 90, y1: 130, half: 22 },
   { kind: 'titian', s: 6700, a: -84, b: 84, y0: 112, y1: 128, half: 9 },
   { kind: 'gedung', s: 7250, a: 6, b: 90, y0: 0, y1: 300, half: 26 },
-  { kind: 'balon', s: 7560, a: -52, b: -2, y0: 104, y1: 172, half: 23 },
+  { kind: 'balon', s: 7560, a: -90, b: -2, y0: 112, y1: 162, half: 18 },
   { kind: 'gedung', s: 8900, a: -173, b: -111, y0: 0, y1: 186, half: 31 }, // gedung biru
-  { kind: 'heli', s: 14120, a: -30, b: 10, y0: 150, y1: 194, half: 24 },
+  { kind: 'heli', s: 14120, a: -29, b: 9, y0: 152, y1: 192, half: 22 },
 ]
 /** semburan: damar mendidih saat pemain masih jauh, lalu naik setinggi h di atas permukaannya, dari lat a sampai b. Penuh selebar jalan = harus lewat atas */
 export interface Surge { s: number; a: number; b: number; h: number; from?: Level }

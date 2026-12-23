@@ -4,13 +4,18 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Misi 2.1: ukuran benda dan teks peringatan
+- Permintaan pemilik game: baliho besar di gedung dihapus karena ukurannya tidak masuk akal. Gantinya derek menara dari gedung yang sedang dibangun, dengan muatan menggantung di atas jalan.
+- Helikopter, balon, dan pangkal sulur diperkecil ke ukuran wajar dibanding jet. Balonnya menjadi balon udara yang terikat di jalan. Jala damar mengisi sisanya, jadi tempat yang harus dihindari hampir sama dan kesulitannya tetap.
+- Peringatan pindah ke bawah tengah. Selama cincin tampil, peringatan dan nama jet disembunyikan. Nama jet yang berimpit disusun ke atas.
+
 ### Cutscene panel bergerak, juga di tengah misi
 - Game bisa memutar panel bergerak buatan sesi manga (ilustrasi utuh dengan kamera, hujan, cahaya, dan transisi) mengikuti suara narator. Mesin gambarnya dipakai apa adanya, jadi gerak baru dari sesi itu langsung berlaku. Prolog mereka sudah dicoba utuh di dalam game.
 - Permintaan pemilik game: adegan Gilang di tengah 2.1 akan menjadi panel manga dengan narator. Tempatnya sudah siap (`2.1-tengah`). Sampai bahannya ada, adegan 3D tetap dipakai, juga kalau panelnya gagal dimuat.
 - Dengan versi panel, Gilang memberi salam sesaat sebelum adegan, dan pemain bisa membalas dengan Roll.
 
 ### Mode cerita: misi 2.1, pembuka Fase 2
-- 2.1 dibuat lebih sulit karena pemilik game menilainya terlalu mudah: semburan damar, sulur yang naik turun di antara gedung, helikopter dan balon iklan yang membeku, papan reklame, dan cincin yang datang tepat saat pemain masuk celah. Jet lebih cepat, celah lebih sempit, dan nyawa lebih sedikit. Penilaian itu di Kadet, jadi semua rintangan juga muncul di sana.
+- 2.1 dibuat lebih sulit karena pemilik game menilainya terlalu mudah: semburan damar, sulur yang naik turun di antara gedung, helikopter dan balon yang membeku, dan cincin yang datang tepat saat pemain masuk celah. Jet lebih cepat, celah lebih sempit, dan nyawa lebih sedikit. Penilaian itu di Kadet, jadi semua rintangan juga muncul di sana.
 - Gilang terbungkus menjadi adegan di tengah misi (sekitar 27 detik): ibunya melambai di balkon, Gilang lewat sambil memiringkan jetnya, lalu damar menutup keduanya. Pemain bisa membalas dengan Roll. Adegan bisa dilewati kalau sudah pernah ditonton, dan ada titik ulang sesudahnya.
 - Misi 2.1 Upacara: menyusuri ibu kota sampai pusatnya, damar yang naik dari jalanan, Gilang yang terbungkus di depan jendela ibunya, lalu keluar lewat celah antargedung sambil dikejar. Senja berubah menjadi malam selama terbang.
 - Cincin pertama: waktu melambat dan semua suara hilang. Tidak ada teks atau tanda yang menjelaskannya. Kalau gagal, ulang dari situ, dan di Kadet serta Pilot tombol Roll menyala pada saatnya.

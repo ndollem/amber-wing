@@ -44,7 +44,7 @@ export class Escape {
   /** adegan Gilang: detik ke berapa, dan pemain sudah membalas dengan roll. busy = radionya masih berbicara */ film = 0; replied = false; busy: () => boolean = () => false
   surges: (Surge & { /** 0..1 naiknya */ k: number; /** mendidih */ boil: boolean })[] = []; vines: (Vine & { y: number; hit: boolean })[] = []; private filmFrom = S.gilang;
   /** adegannya berupa panel manga: mulai lebih lambat, dan Roll balasan ditawarkan sesaat sebelumnya, waktu Gilang keluar dari barisan */ panel = false; private nodT = -1; private held = 0; private marks: number[] = []
-  on: { mark?: (k: 'jatuh' | 'naik' | 'rumah' | 'gilang' | 'kapal' | 'celah') => void; under?: () => void; bump?: (why: 'gedung' | 'titian' | 'beku' | 'sulur') => void; surge?: (g: Surge) => void; vine?: () => void; film?: () => void; caught?: () => void; reply?: () => void; back?: () => void; mote?: (m: Mote) => void; fire?: (s: Shot) => void; dodge?: (s: Shot) => void; bad?: () => void; fail?: () => void; out?: () => void } = {}
+  on: { mark?: (k: 'jatuh' | 'naik' | 'rumah' | 'gilang' | 'kapal' | 'celah') => void; under?: () => void; bump?: (why: 'gedung' | 'titian' | 'beku' | 'derek' | 'sulur') => void; surge?: (g: Surge) => void; vine?: () => void; film?: () => void; caught?: () => void; reply?: () => void; back?: () => void; mote?: (m: Mote) => void; fire?: (s: Shot) => void; dodge?: (s: Shot) => void; bad?: () => void; fail?: () => void; out?: () => void } = {}
   private told = new Set<string>(); private path: { s: number; lat: number; y: number }[] = []
   constructor(public level: Level) { this.reset() }
 
@@ -111,7 +111,7 @@ export class Escape {
     const { f } = this, out = Math.max(0, Math.abs(q.lat) - 190), err = wrap(q.yaw + Math.sign(q.lat) * Math.min(1.1, out / 130) - f.yaw)
     if (out > 0 || Math.abs(err) > 1.25) f.yaw += clamp(err, -1, 1) * dt * Math.min(1.3, 0.35 + out / 160)
   }
-  private hurt(why: 'gedung' | 'titian' | 'beku' | 'sulur') {
+  private hurt(why: 'gedung' | 'titian' | 'beku' | 'derek' | 'sulur') {
     if (this.safe) return
     this.safe = 1.3; this.hp--; this.hits++; this.on.bump?.(why); if (this.hp <= 0) this.lose('rusak')
   }
@@ -133,7 +133,7 @@ export class Escape {
     const y = this.f.pos.y
     for (const c of this.cross()) {
       if (Math.abs(this.s - c.s) > c.half + 7) continue
-      if (this.lat > c.a - 8 && this.lat < c.b + 8 && y > c.y0 - 5 && y < c.y1 + 5) this.hurt(c.kind === 'gedung' ? 'gedung' : c.kind === 'heli' || c.kind === 'balon' ? 'beku' : 'titian')
+      if (this.lat > c.a - 8 && this.lat < c.b + 8 && y > c.y0 - 5 && y < c.y1 + 5) this.hurt(c.kind === 'gedung' ? 'gedung' : c.kind === 'heli' || c.kind === 'balon' ? 'beku' : c.kind === 'derek' ? 'derek' : 'titian')
       if (c.kind === 'layang' && before < c.s && this.s >= c.s && y < c.y0 - 3 && !this.under) { this.under = true; this.on.under?.() }
     }
   }

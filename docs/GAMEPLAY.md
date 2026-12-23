@@ -211,7 +211,7 @@ Sekitar 2 menit terbang, ditambah adegan Gilang 27 detik. Letak di `src/story/m2
 
 | Babak | Isi | Titik ulang |
 |---|---|---|
-| A. Kota senja | Laut, dua jembatan layang (dasarnya 74 dan 70 m), papan reklame. Kapal raksasa berhenti di atas pusat kota | awal |
+| A. Kota senja | Laut, dua jembatan layang (dasarnya 74 dan 70 m), derek menara. Kapal raksasa berhenti di atas pusat kota | awal |
 | B. Kota diam | Damar naik sampai 92 m, dengan semua rintangan di bawah. Gilang keluar dari barisan dan selalu tetap di depan | 4.040 m |
 | Adegan Gilang | Mulai di 8.050 m, kendali kembali di 9.020 m | 9.020 m |
 | C. Cincin | Cincin pertama di 10,0 km, di jalan lurus. Celah antargedung yang menutup, damar naik sampai 142 m | cincin pertama, sesudahnya, dan 12.560 m |
@@ -222,7 +222,7 @@ Sekitar 2 menit terbang, ditambah adegan Gilang 27 detik. Letak di `src/story/m2
 | Semburan selebar jalan | sama, harus dilewati dari atas | sama |
 | Sulur naik turun | Terlihat dari jauh; lewat atas atau bawah | Menambah bagian yang terbungkus |
 | Titik cahaya | Terlihat dari jauh | sama |
-| Gedung, titian, papan reklame, helikopter, balon iklan | Terlihat dari jauh | Kondisi jet berkurang satu |
+| Gedung, titian, derek menara, helikopter, balon udara | Terlihat dari jauh | Kondisi jet berkurang satu |
 
 Semua rintangan muncul di semua tingkat. "Dulu" = versi pertama, yang dinilai terlalu mudah di Kadet.
 

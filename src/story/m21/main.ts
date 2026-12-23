@@ -37,7 +37,7 @@ export function load(host: MissionHost): MissionStage | null {
   const rings = { kadet: null, pilot: null, ace: null } as Record<string, ReturnType<typeof makeRing> | null>
   const ringOf = () => (rings[run.level] ??= (() => { const r = makeRing(uniforms, run.tune); r.ring.frustumCulled = false; r.ring.renderOrder = 12; r.ring.visible = false; scene.add(r.ring); return r })())
   const orb = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 2), new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(1, 0.93, 0.7, THREE.LinearSRGBColorSpace), toneMapped: false })), halo = new THREE.Mesh(orb.geometry, new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(0.95, 0.62, 0.17, THREE.LinearSRGBColorSpace), toneMapped: false, side: THREE.BackSide })); orb.scale.setScalar(3.2); halo.scale.setScalar(1.7); orb.add(halo); orb.visible = false; inMirror(orb); scene.add(orb)
-  document.body.classList.add('ms-city'); signal.addEventListener('abort', () => { document.body.classList.remove('ms-city', 'ms-hunted', 'ms-film'); $('rear').className = 'ngarai'; hush(false); radio.patient = false })
+  document.body.classList.add('ms-city'); signal.addEventListener('abort', () => { document.body.classList.remove('ms-city', 'ms-hunted', 'ms-film', 'ms-ring'); $('rear').className = 'ngarai'; hush(false); radio.patient = false })
   radio.patient = true
 
   const film = makeFilm(rig.camera), FILM = '2.1-gilang', PANEL = '2.1-tengah'; run.panel = host.scene.ready(PANEL); run.busy = () => radio.busy
@@ -71,7 +71,7 @@ export function load(host: MissionHost): MissionStage | null {
     caught: () => { beep(196, 2.6, 0.03, 98); buzz([30, 60, 200]) },
     back: () => { if (!run.panel) markSeen(FILM); silence(false); rig.snap(); rig.clear(); for (const j of jets) j.trailReset(); glare = 0.12; if (!run.panel) say(['2.1-14']) },
     under: () => { beep(1200, 0.12, 0.04, 1800); flyby(); msg(t('m21.under'), true, 1.6) },
-    bump: why => { hurtSound(); rig.shake = 1; buzz([90, 40, 90]); fx.scrape(run.f.pos, new THREE.Vector3(Math.cos(run.f.yaw), 0, -Math.sin(run.f.yaw)), run.f.vel, 24); if (run.hp > 0) msg(t(why === 'titian' ? 'm21.bridge' : why === 'beku' ? 'm21.frozen' : why === 'sulur' ? 'm21.vine' : 'm21.wall'), false, 1.2) },
+    bump: why => { hurtSound(); rig.shake = 1; buzz([90, 40, 90]); fx.scrape(run.f.pos, new THREE.Vector3(Math.cos(run.f.yaw), 0, -Math.sin(run.f.yaw)), run.f.vel, 24); if (run.hp > 0) msg(t(why === 'titian' ? 'm21.bridge' : why === 'beku' ? 'm21.frozen' : why === 'derek' ? 'm21.crane' : why === 'sulur' ? 'm21.vine' : 'm21.wall'), false, 1.2) },
     mote: () => { beep(660, 0.5, 0.05, 330); buzz(60); rig.shake = Math.max(rig.shake, 0.3); glare = 0.25 },
     fire: s => { beepT = 0; inside = false; if (s.first) { silence(true); radio.clear(); say(['2.1-15'], true) } else beep(392, 0.4, 0.05, 523) },
     dodge: s => { silence(false); flyby(); beep(880, 0.16, 0.05, 1760); buzz(30); rig.shake = Math.max(rig.shake, s.first ? 0.7 : 0.25); if (s.first) { glare = 0.6; boom('kill', [run.f.pos.x, run.f.pos.y, run.f.pos.z]); say(['2.1-16', '2.1-17', '2.1-18']) } },
@@ -116,7 +116,13 @@ export function load(host: MissionHost): MissionStage | null {
     if (hearts.length !== run.tune.hp) { hearts = Array.from({ length: run.tune.hp }, () => document.createElement('i')); $('hp').replaceChildren(...hearts) }
     hearts.forEach((h, i) => { h.className = i < run.hp ? 'on' : '' })
     const full = run.phase === 'terbungkus' ? Math.min(1, run.t * 0.55) : 0; amber.style.opacity = on ? Math.min(1, run.wrapped * 0.85 + full).toFixed(3) : '0'; amber.style.setProperty('--in', `${Math.round(74 - run.wrapped * 34 - full * 40)}%`); white.style.opacity = on ? (glare * 0.7).toFixed(3) : '0'
-    run.mates.forEach((m, i) => { const d = m.pos.distanceTo(f.pos); if (!live || d > 900 || (m.still && d > 700)) tags[i].hidden = true; else pin(tags[i], p.copy(m.pos).setY(m.pos.y + 13), i === 0) })
+    // nama jet: disembunyikan selama cincin tampil, dan disusun ke atas kalau berimpit
+    const ringing = live && !!run.shot?.live, spots: [number, number][] = []; document.body.classList.toggle('ms-ring', ringing)
+    run.mates.forEach((m, i) => {
+      const d = m.pos.distanceTo(f.pos); if (!live || ringing || d > 900 || (m.still && d > 700)) { tags[i].hidden = true; return }
+      p.copy(m.pos).setY(m.pos.y + 13); pin(tags[i], p, i === 0); if (tags[i].hidden) return
+      onScreen(rig!.camera, p, p); const x = ((p.x + 1) * innerWidth) / 2; let y = ((1 - p.y) * innerHeight) / 2, up = 0; while (spots.some(q => Math.abs(q[0] - x) < 54 && Math.abs(q[1] - y) < 17) && up < 3) { y -= 18; up++ } spots.push([x, y]); if (radio.busy && y < 104 && Math.abs(x - innerWidth / 2) < Math.min(260, (innerWidth - 370) / 2) + 40) tags[i].hidden = true; tags[i].style.marginTop = up ? `${-18 * up}px` : ''
+    })
     const r = ringOf(), n = run.shot; for (const k in rings) if (rings[k]) rings[k]!.ring.visible = false
     if (live && n?.live) { r.ring.visible = true; onScreen(rig!.camera, f.pos, p); r.uniforms.uAt.value.set(p.x, p.y); r.uniforms.uTti.value = Math.max(0, n.tti) }
     rig!.draw(cold)
