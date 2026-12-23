@@ -108,6 +108,7 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
         if (signal.aborted) return
         const stop = rig.paused || !$('panel').hidden, dt = stop ? 0 : Math.min(0.05, Math.max(0, now - last) / 1000); last = now
         if (dt) for (let k = 0; k < o.speed; k++) { rig.time += dt; uniforms.uTime.value = rig.time; o.step(dt) }
+        if (document.body.classList.contains('ms-manga')) { requestAnimationFrame(frame); return } // tertutup penuh oleh cutscene: jangan menguras baterai
         o.frame(); frames++
         listen(camera); engine(o.burn(), set.flight().turn, 0, o.top?.() ?? 0, stop || o.quiet())
         if (now - mark > 1000) {

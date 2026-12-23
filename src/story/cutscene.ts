@@ -15,7 +15,7 @@ export interface CutsceneHost {
   /** putus saat pemain melewati adegan atau keluar: hentikan suara dan animasi. Janji boleh selesai atau dibiarkan */
   signal: AbortSignal
 }
-/** kembalikan janji yang selesai saat adegan habis, atau null kalau adegan ini belum punya halaman */
+/** kembalikan janji yang selesai saat adegan habis, atau null kalau adegan ini belum punya halaman. Janji yang ditolak = adegan diulang sebagai teks */
 export type CutscenePlayer = (host: CutsceneHost) => Promise<void> | null
 let player: CutscenePlayer = () => null
 export const setCutscenePlayer = (p: CutscenePlayer) => { player = p }
@@ -45,7 +45,8 @@ export function playCutscene(id: CutsceneId, layer: HTMLElement, life: AbortSign
     layer.addEventListener('pointerdown', () => { clearTimeout(timer); timer = window.setTimeout(end, HOLD) }, { signal })
     for (const e of ['pointerup', 'pointercancel']) layer.addEventListener(e, () => clearTimeout(timer), { signal })
     const host = { id, root, signal }
-    ;(player(host) ?? standIn(host)).then(end, end)
+    // pemutar yang gagal (berkas tidak termuat) tidak boleh menghilangkan adegannya: ulangi sebagai teks
+    ;(player(host)?.catch(() => { if (signal.aborted) return; root.replaceChildren(); root.className = 'cs-root'; return standIn(host) }) ?? standIn(host)).then(end, end)
   })
 }
 

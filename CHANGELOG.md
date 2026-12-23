@@ -4,6 +4,11 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Mode cerita: pemutar cutscene manga
+- Game membaca daftar cutscene dari sesi manga. Adegan yang gambar dan suaranya sudah lengkap (`siap`) tampil sebagai halaman manga: panel terbuka mengikuti suara narator, dengan subtitle dua bahasa. Sentuh untuk ke panel berikutnya, tahan untuk melewati.
+- Adegan yang belum siap, atau yang berkasnya gagal dimuat, tetap memakai dialog teks. Jadi adegan bisa masuk satu per satu. Saat ini belum ada yang siap.
+- `tools/ambil-manga.py` mengambil bahan yang sudah siap dari branch sesi manga sebelum build.
+
 ### Mode cerita: misi 1.5, penutup Fase 1
 - 1.5 ditambah rintangan karena pemilik game menilai tantangannya kurang untuk misi final: letusan batu pijar saat ujian, kolom abu yang bergeser, pagar tiang basal, semburan lava dari laut, guncangan, dan petir. Jet pemain sekarang bisa rusak. Babak pilihan sengaja tetap bersih.
 - Misi 1.5 Ujian Akhir: ujian mengelilingi gunung api, pilihan yang tidak dijelaskan di layar, menuntun Raka yang tanpa mesin lewat kaca spion, menembus awan, dan mendarat berdua.

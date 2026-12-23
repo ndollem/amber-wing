@@ -14,7 +14,7 @@ Membuat tiap misi bisa dimainkan sesuai alur cerita, kecuali isi cutscene. Satu 
 Layar, cutscene, bintang, jeda, dan penyimpanan sudah ditangani `src/story/main.ts`.
 
 ## Untuk sesi manga: titik masuk cutscene
-`src/story/cutscene.ts`. Pasang pemutar sekali saat mulai:
+`src/story/cutscene.ts`. Pemutar halaman manga sudah terpasang (`manga.ts`, bagian di bawah). Kontraknya:
 
 ```ts
 setCutscenePlayer(({ id, root, signal }) => {
@@ -26,9 +26,33 @@ setCutscenePlayer(({ id, root, signal }) => {
 - `id` sama dengan nama folder di `manga/fase-N/`: `0-prolog`, `1.1-buka`, `1.1-tutup`, dan seterusnya.
 - `root` adalah wadah kosong selayar penuh di atas permainan. Dibersihkan sendiri sesudahnya.
 - Tombol Lewati dan tahan layar sudah disediakan. Saat dilewati, `signal` putus: hentikan suara dan animasi.
+- Janji yang gagal (misalnya berkas tidak bisa dimuat) membuat adegan itu tampil sebagai teks.
 - Tiap adegan diputar otomatis sekali. Prolog dan pembuka bisa ditonton lagi lewat tombol. Penutup belum bisa.
 
+## Pemutar halaman manga
+Sumbernya `manga/daftar-cutscene.json` di branch sesi manga. Formatnya dijelaskan di `manga/README.md` branch itu dan tidak diubah di sini.
+
+| Langkah | Perintah |
+|---|---|
+| Ambil bahan yang `siap` ke `public/manga` (tidak ikut commit) | `git fetch origin claude/dazzling-ritchie-0w5tpo`, lalu `python3 tools/ambil-manga.py` |
+| Build | `npm run build` |
+| Bahan tiruan untuk uji, setelah build | `python3 tools/ambil-manga.py --uji 1.1-buka 0-prolog --ke dist/manga` |
+| Uji sentuh dengan bahan tiruan | `node tools/misi.cjs <dir> manga` |
+| Lihat satu adegan | `?mode=cerita&cs=1.1-buka`, tambah `&detik=N` untuk membekukan satu saat |
+
+- Waktu mengikuti rekaman suara, bukan jam sendiri. Suara dimuat utuh dulu supaya lompat antar panel tetap jalan di server yang tidak mendukung permintaan sebagian.
+- Panel yang belum tayang ditutup memakai `bentuk`-nya. Panel yang sudah lewat diredupkan.
+- Bahan tiruan jangan ikut diterbitkan, dan pindahkan dari `dist/` sebelum menjalankan bagian `awal` di `tools/misi.cjs`, yang menunggu cutscene teks.
+- Daftar dengan `versi` selain 1 diabaikan, dan semua adegan tampil sebagai teks.
+
 ## Hasil
+
+### Pemutar cutscene manga (2026-12-23)
+**Yang dibuat.** `manga.ts`, `manga-kamera.ts`, `tools/ambil-manga.py`, dan bagian `manga` di `tools/misi.cjs`.
+
+**Diuji dengan bahan tiruan.** Waktu sesuai jam, subtitle, sentuh ke panel berikutnya, panel terakhir, tahan untuk melewati, gambar rusak, dan adegan yang belum siap. Untuk 1.1-buka, lembar 1 sampai 3 memakai gambar asli; lembar 4 dan semua suara tiruan.
+
+**Belum beres.** Belum ada adegan yang `siap`, jadi di game semuanya masih teks. Belum dicoba di HP.
 
 ### 1.5, rintangan tambahan (2026-12-23)
 **Masukan pemilik game:** tantangannya kurang untuk misi final, perlu rintangan, asal tidak berhubungan dengan bahan bakar.

@@ -5,6 +5,7 @@ import { onLang, t, type Key } from '../i18n'
 import { beep } from '../sound'
 import { $, wirePanel } from '../stage'
 import { playCutscene } from './cutscene'
+import { loadManga } from './manga'
 import { BEFORE, MISSIONS, type Mission, type MissionStage, type Outcome } from './missions'
 import { makeRadio } from './radio'
 import { markSeen, progress, saveResult, seen } from './save'
@@ -106,9 +107,10 @@ export function startStory(signal: AbortSignal, leave: () => void) {
   addEventListener('keydown', e => { if (e.code === 'Escape' && !e.repeat) pause() }, { signal })
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause() }, { signal }) // telepon masuk atau pindah aplikasi
   onLang(() => { paint?.(); radio.redraw() }, signal)
-  void open().then(ok => {
+  void Promise.all([open(), loadManga()]).then(([ok]) => {
     if (!ok) return
-    if (q.has('sim')) { show('', null); $('ms-hud').className = 'on' }
+    if (q.has('cs')) void scene(q.get('cs')!).then(ok => { document.body.dataset.cs = 'selesai'; if (ok) board() }) // ?cs=1.1-buka : langsung satu cutscene, untuk uji. &detik=20 membekukannya
+    else if (q.has('sim')) { show('', null); $('ms-hud').className = 'on' }
     else if (q.has('langsung')) fly(false); else if (q.has('misi')) void enter(); else board() // ?misi=1.1&langsung=1 : langsung terbang, untuk uji
   })
 }

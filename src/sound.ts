@@ -88,6 +88,9 @@ export function danger(on: boolean, t = rig?.ctx.currentTime ?? 0) {
   rig.duck.gain.setTargetAtTime(on ? 0.3 : 1, t, on ? 0.08 : 0.5); rig.duckLp.frequency.setTargetAtTime(on ? 650 : 18000, t, on ? 0.08 : 0.4)
 }
 
+/** narator berbicara: musik hampir hilang, tetapi tidak berhenti */
+export function hush(on: boolean) { if (rig) rig.duck.gain.setTargetAtTime(on ? 0.12 : 1, rig.ctx.currentTime, 0.4) }
+
 /** browser baru mengizinkan suara setelah sentuhan pertama */
 const unlock = () => {
   try { if (!rig) { const ctx = new AudioContext(); setup(ctx); void loadClips(ctx) } if (!document.hidden) void (rig!.ctx as AudioContext).resume() } catch { /* tanpa suara */ }

@@ -1,4 +1,4 @@
-// Uji sentuh mode cerita di viewport HP, dari layar judul sampai layar hasil: node tools/misi.cjs <outDir> [awal gagal tamat dua duaTamat tiga tigaTamat empat empatTamat lima limaTamat]
+// Uji sentuh mode cerita di viewport HP, dari layar judul sampai layar hasil: node tools/misi.cjs <outDir> [awal gagal tamat dua duaTamat tiga tigaTamat empat empatTamat lima limaTamat manga]
 // Bagian-bagiannya berjalan bersamaan di halaman terpisah: alur awal, gagal lalu ulang, dan tamat.
 const { chromium, devices } = require('playwright')
 ;(async () => {
@@ -108,7 +108,17 @@ const { chromium, devices } = require('playwright')
   await p.goto(`${srv.url}?misi=1.5&langsung=1&pilot=rapi&cepat=10`); await loaded(); await p.waitForSelector('.cs-box', { timeout: 110000 }); check('penutup 1.5', /tinggal dua gerbang lagi/.test(await p.textContent('.cs-box'))); await p.tap('.cs-skip')
   await p.waitForSelector('#ms-screen.done'); await p.waitForTimeout(900); await shot('30-hasil-1.5'); check('Akhir Fase 1, tiga bintang', /Akhir Fase 1/.test(await p.textContent('#ms-screen')) && await p.locator('.ms-goals .on').count() === 3); await p.close()
   }
-  const semua = { awal, gagal, tamat, dua, duaTamat, tiga, tigaTamat, empat, empatTamat, lima, limaTamat }, pilih = process.argv.slice(3)
-  await Promise.all((pilih.length ? pilih.map(n => semua[n]) : Object.values(semua)).map(f => f().catch(e => { console.log('GAGAL', f.name, e.message); bad.push(f.name) })))
+  // cutscene manga dengan bahan tiruan. Siapkan dulu: python3 tools/ambil-manga.py --uji 1.1-buka --ke dist/manga
+  const manga = async () => {
+  const { p, shot, check, loaded, touch } = await page(), t = async () => Number(await p.getAttribute('.cs-root', 'data-t')), url = `${srv.url}?mode=cerita&cs=1.1-buka`
+  await p.goto(url); await loaded(); await p.waitForSelector('.mg-page', { timeout: 60000 }); await p.waitForFunction(() => Number(document.querySelector('.cs-root')?.dataset.t) > 0.5); const a = await t(), w = Date.now(); await p.waitForTimeout(2500); const maju = await t() - a, nyata = (Date.now() - w) / 1000; check(`waktu berjalan sesuai jam (${maju.toFixed(2)} dalam ${nyata.toFixed(2)} detik)`, Math.abs(maju - nyata) < 0.5); check('subtitle tampil', /foto/.test(await p.textContent('.mg-text')))
+  await p.touchscreen.tap(400, 200); await p.waitForTimeout(700); const b = await t(); check('sentuh = panel berikutnya', b >= 7.7 && b < 10); await shot('31-manga')
+  for (let i = 0; i < 27; i++) { await p.waitForTimeout(60); await p.touchscreen.tap(400, 200) } await p.waitForTimeout(400); check('panel terakhir', await t() > 124); await p.touchscreen.tap(400, 200); await p.waitForSelector('body[data-cs=selesai]', { timeout: 20000, state: 'attached' }); check('habis = kembali ke game', await p.locator('.mg-page').count() === 0 && await p.locator('.ms-card').count() === 5)
+  await p.goto(url); await loaded(); await p.waitForSelector('.mg-page', { timeout: 60000 }); await p.waitForTimeout(600); await touch('touchStart', [{ x: 400, y: 200, id: 1 }]); await p.waitForTimeout(1000); await touch('touchEnd', []); await p.waitForSelector('body[data-cs=selesai]', { timeout: 20000, state: 'attached' }); check('tahan = lewati', true)
+  await p.route('**/lembar-1.webp', r => r.abort()); await p.goto(url); await loaded(); await p.waitForSelector('.cs-box', { timeout: 60000 }); check('gambar gagal dimuat = tampil sebagai teks', /paling ujung/.test(await p.textContent('.cs-box')) && await p.locator('.mg-page').count() === 0); await p.unroute('**/lembar-1.webp')
+  await p.goto(`${srv.url}?mode=cerita&cs=1.2-buka`); await loaded(); await p.waitForSelector('.cs-box', { timeout: 60000 }); check('adegan yang belum siap tetap memakai teks', /Ambil dua/.test(await p.textContent('.cs-box'))); await p.close()
+  }
+  const semua = { awal, gagal, tamat, dua, duaTamat, tiga, tigaTamat, empat, empatTamat, lima, limaTamat, manga }, pilih = process.argv.slice(3)
+  await Promise.all((pilih.length ? pilih.map(n => semua[n]) : Object.values(semua).filter(f => f !== manga)).map(f => f().catch(e => { console.log('GAGAL', f.name, e.message); bad.push(f.name) })))
   console.log('galat:', bad); await b.close(); srv.close(); process.exit(bad.length ? 1 : 0)
 })()
