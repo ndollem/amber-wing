@@ -72,6 +72,9 @@ vec3 haze(vec3 col, vec3 wp, float far){${night ? /* glsl */ `
   { // lampu hidung: kerucut cahaya hangat di depan jet, bertingkat seperti warna lain
     vec3 to = wp - uLamp.xyz; float len = length(to), cone = smoothstep(0.90, 0.985, dot(to / max(len, 1.0), uAim));
     float g = bands(cone * uLamp.w * smoothstep(720.0, 60.0, len), 6.0);
+    if (uGlow.w > 0.01 && wp.y > 0.6) { // cahaya di bawah laut menyinari tebing, karang, dan pohon dari bawah
+      float a = bands(uGlow.w * max(0.0, exp(-length(wp - vec3(uGlow.x, 0.0, uGlow.z)) / 210.0) - 0.13), 7.0); col = col * (1.0 + a * vec3(4.0, 2.2, 0.6)) + a * vec3(0.20, 0.095, 0.012);
+    }
     col = col * (1.0 + g * vec3(4.4, 3.3, 1.35)) + g * vec3(0.05, 0.035, 0.012); // mengembalikan warna siang
   }` : ''}
   if (uFlash.w > 0.0) { // ledakan menerangi sekitarnya

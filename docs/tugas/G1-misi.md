@@ -31,6 +31,8 @@ setCutscenePlayer(({ id, root, signal }) => {
 ## Hasil
 
 ### 1.4 (2026-12-23)
+**Penilaian pemilik game:** "overall sudah OK", kecuali cahaya di laut yang kurang terlihat dari kamera belakang. Sudah diperbaiki.
+
 **Penilaian pemilik game untuk 1.3:** "sudah OK".
 
 **Yang dibuat.** Misi 1.4 utuh, tema malam (`setTheme`, `hot` di `glsl.ts`, bagian dari T2), dan `strait.ts` yang dipakai bersama 1.1.

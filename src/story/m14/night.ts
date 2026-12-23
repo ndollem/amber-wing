@@ -118,14 +118,15 @@ export class Night {
   private amber(dt: number) {
     const g = this.glow, { f } = this
     if (!g.on) { g.k = lerp(g.k, 0, damp(1, dt)); this.calm = lerp(this.calm, 0, damp(2, dt)); return }
-    const ahead = 190; let tx = f.pos.x - Math.sin(f.yaw) * ahead, tz = f.pos.z - Math.cos(f.yaw) * ahead
+    // cukup jauh di depan supaya tidak tertutup badan jet dari kamera belakang; mendekat kalau di depan sana sudah darat
+    const at = (d: number) => [f.pos.x - Math.sin(f.yaw) * d, f.pos.z - Math.cos(f.yaw) * d], ahead = [430, 330, 240].find(d => { const [x, z] = at(d); return heightAt(x, z) < -8 }) ?? 240; let [tx, tz] = at(ahead)
     if (f.pos.z < 4950 && Math.abs(f.pos.x - 7850) < 900) tx += clamp(7850 - tx, -70, 70)
     if (!g.age) { g.x = tx; g.z = tz } g.age += dt
     g.x = lerp(g.x, tx, damp(1.7, dt)); g.z = lerp(g.z, tz, damp(1.7, dt))
     const coast = this.next === 5 && this.gap < 1500, wet = heightAt(g.x, g.z) < -8 && !coast
     g.k = lerp(g.k, wet ? 1 : 0, damp(wet ? 0.9 : 2.5, dt))
     const was = g.turned; if (was === 0 && g.k > 0.35) { g.turned = 1; this.yaw0 = f.yaw; g.age = 0.01; this.on.glow?.('muncul') } else if (was === 1 && (Math.abs(wrap(f.yaw - this.yaw0)) > 0.5 && g.age > 5 || g.age > 11)) { g.turned = 2; this.on.glow?.('ikut') }
-    this.calm = lerp(this.calm, g.k > 0.4 && f.pos.y < 100 && Math.hypot(g.x - f.pos.x, g.z - f.pos.z) < 330 ? 1 : 0, damp(1.6, dt))
+    this.calm = lerp(this.calm, g.k > 0.4 && f.pos.y < 100 && Math.hypot(g.x - f.pos.x, g.z - f.pos.z) < 560 ? 1 : 0, damp(1.6, dt))
   }
   private home(dt: number) {
     const { f } = this

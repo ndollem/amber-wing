@@ -65,10 +65,10 @@ export function load(host: MissionHost): MissionStage | null {
 
   function draw() {
     const on = mode === 'main' && night.phase === 'terbang', { f } = night, { pin } = rig!, live = on && night.dark < 0
-    if (mode === 'main') { rig!.chase(); rig!.reticle(on && dead < 4) }
+    if (mode === 'main') { rig!.chase(0, night.glow.k * (on ? 1 : 0)); rig!.reticle(on && dead < 4) }
     aim.set(-Math.sin(f.yaw - f.turn * 0.25) * Math.cos(f.pitch), Math.sin(f.pitch) - 0.05, -Math.cos(f.yaw - f.turn * 0.25) * Math.cos(f.pitch)).normalize(); uniforms.uAim.value.copy(aim)
     uniforms.uLamp.value.set(f.pos.x, f.pos.y, f.pos.z, mode === 'latar' ? 0.5 : night.phase === 'jatuh' ? 0 : 1).addScaledVector(new THREE.Vector4(aim.x, aim.y, aim.z, 0), -26)
-    const g = night.glow; uniforms.uGlow.value.set(g.x, 165, g.z, g.k)
+    const g = night.glow; uniforms.uGlow.value.set(g.x, 270, g.z, g.k)
     panel.hidden = !on || dead > 3 && night.dark > 6
     if (!panel.hidden) {
       const b = night.goal, dx = b.x - f.pos.x, dz = b.z - f.pos.z, a = Math.atan2(-dx, -dz) - f.yaw, r = Math.min(1, Math.hypot(dx, dz) / 3200)

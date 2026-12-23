@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Mode cerita: misi 1.4
+- Perbaikan dari pemilik game: cahaya di bawah laut kurang terlihat dari kamera belakang. Sekarang lebih jauh di depan jet, lebih lebar, dan menyinari tebing selat.
 - Misi 1.4 Malam Tanpa Lampu: instrumen padam satu per satu, pulang mengikuti lima mercusuar menurut jumlah kilatnya, dua mercusuar palsu, karang, abu, dan cahaya amber yang mengikuti dari bawah laut.
 - Tema malam untuk seluruh dunia, dengan lampu hidung. Mode lain tidak berubah satu piksel pun.
 

@@ -135,7 +135,7 @@ Terbang ke mercusuar pertama dengan instrumen lengkap, lalu semuanya padam dan p
 - **Mercusuar palsu**: satu berkedip 5 di dekat jalan ke mercusuar 3, satu berkedip 2 di dekat jalan ke mercusuar 4. Letaknya paling sedikit 730 m dari garis yang benar. Mendekat sampai 430 m ke mercusuar yang salah = salah arah.
 - **Kilat di luar pandangan** memantul di tepi kaca, supaya mercusuar di belakang tidak luput.
 - **Abu** mulai 165 m dan menutup pandangan di 225 m, jadi harus terbang rendah. **Karang** (27 buah, tinggi 90-210 m) menghalangi di bawahnya. Lampu hidung menyorot sampai 720 m.
-- **Cahaya di bawah laut** muncul setelah mercusuar 4, berenang 190 m di depan jet, ikut membelok, dan condong ke selat. Terbang di bawah 100 m di atasnya membuat mesin halus dan bahan bakar berhenti berkurang. Tidak dijelaskan di layar.
+- **Cahaya di bawah laut** muncul setelah mercusuar 4, berenang 430 m di depan jet (lebih dekat kalau di depannya darat), ikut membelok, dan condong ke selat. Tebing dan karang tersinari dari bawah, dan kamera menunduk sedikit, supaya jelas terlihat dari belakang. Terbang di bawah 100 m di atasnya membuat mesin halus dan bahan bakar berhenti berkurang. Tidak dijelaskan di layar.
 - **Landasan** gelap sampai pemain mendekat, lalu menyala. Masuk dari barat di bawah 120 m di atas landasan, sisanya mendarat sendiri.
 - Gagal: menabrak karang atau bahan bakar habis. Mengulang dari mercusuar terakhir.
 

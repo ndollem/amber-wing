@@ -77,10 +77,11 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
       const p = set.flight().pos, a = 0.62 + Math.sin((orbit += dt) * 0.12) * 0.3
       camera.position.set(p.x + Math.cos(a) * 40, y + 9, p.z + Math.sin(a) * 40); camera.lookAt(v.set(p.x + 8, p.y + 5, p.z)); camera.fov = 50; rig.lens(); jet.reticle.visible = false
     },
-    chase(tremble = 0) {
+    /** look 0..1 = kamera naik dan menunduk, supaya permukaan di depan jet lebih terlihat */
+    chase(tremble = 0, look = 0) {
       const f = set.flight()
-      camera.fov = FOV + f.burn * 7; camQ.setFromEuler(eul.set(camPitch - 0.07, camYaw, camRoll))
-      camP.copy(f.pos).add(off.set(0, 9, 45 + f.burn * 8).applyQuaternion(camQ)); camP.y = Math.max(camP.y, Math.max(0, heightAt(camP.x, camP.z)) + 8)
+      camera.fov = FOV + f.burn * 7; camQ.setFromEuler(eul.set(camPitch - 0.07 - look * 0.085, camYaw, camRoll))
+      camP.copy(f.pos).add(off.set(0, 9 + look * 5, 45 + f.burn * 8).applyQuaternion(camQ)); camP.y = Math.max(camP.y, Math.max(0, heightAt(camP.x, camP.z)) + 8)
       const s = rig.shake * rig.shake * 3 + f.burn * 0.2 + tremble
       camera.position.copy(camP); camera.quaternion.copy(camQ); camera.position.x += Math.sin(rig.time * 61) * s; camera.position.y += Math.sin(rig.time * 73 + 1) * s; rig.lens()
     },
