@@ -45,7 +45,26 @@ Sumbernya `manga/daftar-cutscene.json` di branch sesi manga. Formatnya dijelaska
 - Bahan tiruan jangan ikut diterbitkan, dan pindahkan dari `dist/` sebelum menjalankan bagian `awal` di `tools/misi.cjs`, yang menunggu cutscene teks.
 - Daftar dengan `versi` selain 1 diabaikan, dan semua adegan tampil sebagai teks.
 
+## Panel bergerak
+Bahannya dijelaskan di `manga/GERAK.md` branch sesi manga. `tools/ambil-manga.py` menyatukan `gerak.json`, waktu dan subtitle dari daftar, lapisan (WebP tanpa kehilangan mutu), suara, dan `manga/gerak/pemutar.js` menjadi satu `paket.json` per cutscene. `manga-gerak.ts` memanggil `PemutarGerak(kanvas, gambar, amplop)` lalu `gambar(panel, detik)`, dan tidak tahu apa pun tentang jenis gerak atau transisi.
+
+| Keperluan | Cara |
+|---|---|
+| Dipakai otomatis | Di daftar: `"gerak": "manga/fase-N/<nama>/gerak.json"` dan `"siap": true` |
+| Mencoba yang belum ditandai | `python3 tools/ambil-manga.py --gerak 0-prolog --ke dist/manga` |
+| Bahan tiruan adegan tengah misi | `python3 tools/ambil-manga.py --uji 2.1-tengah --ke dist/manga` |
+| Uji | `node tools/misi.cjs <dir> tengah tengahUlang` |
+
+**Adegan di tengah misi.** Nama: `<misi>-tengah`. Misi memeriksa `host.scene.ready(nama)`, memuat bahannya lebih dulu dengan `warm`, lalu `play` menghentikan permainan, memutar adegan, dan melanjutkan. Hasil `false` = gagal diputar, dan misi memakai penggantinya sendiri. Pertama kali ditonton tidak bisa dilewati atau dipercepat.
+
 ## Hasil
+
+### Pemutar panel bergerak (2026-12-23)
+**Yang dibuat.** `manga-gerak.ts`, `manga-jam.ts`, adegan di tengah misi, dan `--gerak` di `ambil-manga.py`.
+
+**Diuji.** Prolog asli (19 panel, suara asli) di dalam game, `2.1-tengah` dengan bahan tiruan, gambar yang gagal dimuat, dan pemutar lembar lama.
+
+**Belum beres.** Belum ada bahan `2.1-tengah`. Belum dicoba di HP: dua kanvas WebGL hidup bersamaan selama cutscene.
 
 ### 2.1, lebih sulit dan adegan Gilang (2026-12-23)
 **Masukan pemilik game:** terlalu mudah, dan kejadian Gilang berlalu tanpa rasa. Kerusakan jet karena menabrak gedung dan cincin pertama tanpa petunjuk disetujui.

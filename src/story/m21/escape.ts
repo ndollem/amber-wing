@@ -14,11 +14,13 @@ export const FROM = [0, S.fall - 60, S.back, S.hunt - 30, 10650, 12560]
 /** adegan Gilang (detik sungguhan): akhir tiap potongan. samping = mengikuti Gilang, balkon, berdua = lewat di depan jendela, naik = damar menutup, sunyi = tergantung */
 export const SCENE = { samping: 5, balkon: 10, berdua: 16, naik: 22, sunyi: 27.5 }
 export const CAUGHT = 16.6
+/** versi panel: Gilang memberi salam dan pemain bisa membalas di antara dua titik ini */
+const GREET = [7880, 8340]
 const FRAME = { ...ALAP, cruise: 124, burner: 158, turn: 0.86, margin: 34, floor: 9, brave: 0.5, ceiling: 222 }
 /** detik (dalam waktu yang melambat) misil pertama sampai */
 const FIRST = 3.1, SLOW = 0.45
 export interface Mote { s: number; lat: number; y: number; top: number; t: number; r: number; gone: boolean; pos: THREE.Vector3 }
-export interface Mate { who: Rival; pos: THREE.Vector3; yaw: number; pitch: number; bank: number; burn: number; still: boolean }
+export interface Mate { who: Rival; pos: THREE.Vector3; yaw: number; pitch: number; bank: number; burn: number; still: boolean; /** kemiringan tambahan, untuk salam */ nod: number }
 export interface Shot { pos: THREE.Vector3; vel: THREE.Vector3; close: number; tti: number; t: number; live: boolean; first: boolean }
 const v = new THREE.Vector3(), still: Input = { x: 0, y: 0, ax: 0, ay: 0, burner: false, top: false, cockpit: false }
 
@@ -36,11 +38,12 @@ export class Escape {
   /** 1 = biasa; melambat saat cincin pertama */ slow = 1; answered = false
   shot: Shot | null = null; next = 0
   hunter = { pos: new THREE.Vector3(), yaw: 0, bank: 0, away: 1, on: false }
-  mates: Mate[] = (['raka', 'togar', 'gilang'] as Rival[]).map(who => ({ who, pos: new THREE.Vector3(), yaw: 0, pitch: 0, bank: 0, burn: 0.4, still: false }))
+  mates: Mate[] = (['raka', 'togar', 'gilang'] as Rival[]).map(who => ({ who, pos: new THREE.Vector3(), yaw: 0, pitch: 0, bank: 0, burn: 0.4, still: false, nod: 0 }))
   motes: Mote[] = []
   gone = false // Gilang sudah terbungkus
   /** adegan Gilang: detik ke berapa, dan pemain sudah membalas dengan roll. busy = radionya masih berbicara */ film = 0; replied = false; busy: () => boolean = () => false
-  surges: (Surge & { /** 0..1 naiknya */ k: number; /** mendidih */ boil: boolean })[] = []; vines: (Vine & { y: number; hit: boolean })[] = []; private filmFrom = S.gilang; private held = 0; private marks: number[] = []
+  surges: (Surge & { /** 0..1 naiknya */ k: number; /** mendidih */ boil: boolean })[] = []; vines: (Vine & { y: number; hit: boolean })[] = []; private filmFrom = S.gilang;
+  /** adegannya berupa panel manga: mulai lebih lambat, dan Roll balasan ditawarkan sesaat sebelumnya, waktu Gilang keluar dari barisan */ panel = false; private nodT = -1; private held = 0; private marks: number[] = []
   on: { mark?: (k: 'jatuh' | 'naik' | 'rumah' | 'gilang' | 'kapal' | 'celah') => void; under?: () => void; bump?: (why: 'gedung' | 'titian' | 'beku' | 'sulur') => void; surge?: (g: Surge) => void; vine?: () => void; film?: () => void; caught?: () => void; reply?: () => void; back?: () => void; mote?: (m: Mote) => void; fire?: (s: Shot) => void; dodge?: (s: Shot) => void; bad?: () => void; fail?: () => void; out?: () => void } = {}
   private told = new Set<string>(); private path: { s: number; lat: number; y: number }[] = []
   constructor(public level: Level) { this.reset() }
@@ -53,7 +56,7 @@ export class Escape {
   gap(s: number) { return lerp(this.tune.gap, 74, smooth(90, 620, s - this.s)) }
 
   reset(level = this.level, from = 0) {
-    this.level = level; this.phase = 'terbang'; this.t = this.wrapped = this.safe = 0; this.slow = 1; this.shot = null; this.checkpoint = from; this.hp = this.tune.hp; this.told.clear(); this.gone = from >= 2; this.answered = from >= 4; this.next = from >= 4 ? 4 : 0; this.film = this.held = 0; this.replied = false
+    this.level = level; this.phase = 'terbang'; this.t = this.wrapped = this.safe = 0; this.slow = 1; this.shot = null; this.checkpoint = from; this.hp = this.tune.hp; this.told.clear(); this.gone = from >= 2; this.answered = from >= 4; this.next = from >= 4 ? 4 : 0; this.film = this.held = 0; this.replied = false; this.nodT = -1
     if (!from) { this.time = 0; this.missed = this.dodged = this.hits = 0; this.under = false }
     const f = (this.f = new Flight(FRAME)), s = FROM[from], p = at(s); f.pos.set(p.x, Math.max(120, damarAt(s) + 58), p.z); f.yaw = p.yaw; this.s = s; this.lat = 0; this.damar = damarAt(s)
     for (const k of ['jatuh', 'naik', 'rumah', 'gilang', 'kapal', 'celah'] as const) if (AT[k] < s) this.told.add(k)
@@ -66,9 +69,12 @@ export class Escape {
     this.path = []; this.track(0)
   }
 
+  /** saat Gilang memberi salam dan pemain bisa membalas */
+  get greeting() { return this.phase === 'adegan' ? this.film > SCENE.balkon - 0.6 && this.film < CAUGHT && !this.replied : this.panel && this.phase === 'terbang' && this.s > GREET[0] && this.s < GREET[1] && !this.replied && !this.gone }
   /** barrel roll baru saja dimulai */
   rolled() {
-    if (this.phase === 'adegan') { if (!this.replied && this.film < CAUGHT) { this.replied = true; this.on.reply?.() } return }
+    if (this.phase === 'adegan') { if (this.panel) return; if (!this.replied && this.film < CAUGHT) { this.replied = true; this.on.reply?.() } return }
+    if (this.greeting) { this.replied = true; this.nodT = this.t; this.on.reply?.(); return }
     const n = this.shot; if (!n?.live || n.tti > 3) return
     if (this.now) { n.live = false; n.t = 0; this.dodged++; this.answered = true; this.next = this.tune.rest; this.on.dodge?.(n) } else this.on.bad?.()
   }
@@ -94,7 +100,7 @@ export class Escape {
     this.wrapped = clamp(this.wrapped + (low ? dt / (top > this.damar + 12 ? this.tune.touch * 0.34 : this.tune.touch) : -dt / 8), 0, 1); if (low && top < this.damar + 12) f.pos.y += (this.damar + 6 - f.pos.y) * damp(1.6, dt)
     if (this.wrapped >= 1) return this.lose('damar')
     this.hunt(dt)
-    for (const k of Object.keys(AT) as (keyof typeof AT)[]) if (this.s >= AT[k] && !this.told.has(k)) { this.told.add(k); if (k === 'gilang') { this.phase = 'adegan'; this.film = this.held = 0; this.replied = false; this.filmFrom = this.s; this.wrapped = 0; this.on.film?.(); return } if (k === 'kapal') this.hunter.on = true; this.on.mark?.(k) }
+    for (const k of Object.keys(AT) as (keyof typeof AT)[]) if (this.s >= (k === 'gilang' && this.panel ? S.panel : AT[k]) && !this.told.has(k)) { this.told.add(k); if (k === 'gilang') { this.phase = 'adegan'; this.film = this.held = 0; if (!this.panel) this.replied = false; this.filmFrom = this.s; this.wrapped = 0; this.on.film?.(); return } if (k === 'kapal') this.hunter.on = true; this.on.mark?.(k) }
     for (let i = FROM.length - 1; i > this.checkpoint; i--) if (this.s >= FROM[i] && (i < 4 || this.answered)) { this.checkpoint = i; break }
     if (this.s >= S.end) { this.phase = 'selesai'; this.t = 0; if (this.shot) this.shot.live = false; this.on.out?.() }
   }
@@ -235,7 +241,9 @@ export class Escape {
         const nod = Math.sin(Math.PI * smooth(11, 14, this.film)) * 0.5 + (this.replied ? Math.sin(Math.PI * smooth(14, 16.2, this.film)) * 0.4 : 0) // satu anggukan sayap ke arah jendela
         v.set(g.x, lerp(150, HANG.y, smooth(0.2, 0.95, k)), g.z); if (this.film < 2.5) m.pos.lerp(v, damp(6, dt)); else m.pos.lerp(v, dt ? 0.35 : 1); m.yaw += wrap(g.yaw - m.yaw) * damp(9, dt); m.bank = 0.1 + nod; m.pitch = 0.04; m.burn = 0.3; return
       }
-      const k = smooth(S.home + 250, S.gilang - 300, this.s); if (k > 0) { s = this.s + lerp(lead, 175, k); const b = this.safeAt(s), g = at(s, Math.abs(b.lat) > 8 ? b.lat - 5 : lerp(side, -50, k)); p.x = g.x; p.z = g.z; p.yaw = g.yaw; y = b.y + 6 }
+      const k = smooth(S.home + 250, S.gilang - 300, this.s); if (k > 0) { s = this.s + lerp(lead, 175, k)
+        m.nod = this.panel && this.s > GREET[0] ? Math.sin(Math.PI * smooth(GREET[0], GREET[0] + 230, this.s)) * 0.5 + (this.nodT >= 0 ? Math.sin(Math.PI * smooth(0.4, 1.9, this.t - this.nodT)) * 0.4 : 0) : 0
+        const b = this.safeAt(s), g = at(s, Math.abs(b.lat) > 8 ? b.lat - 5 : lerp(side, -50, k)); p.x = g.x; p.z = g.z; p.yaw = g.yaw; y = b.y + 6 }
     }
     if (!dt || m.pos.distanceTo(v.set(p.x, y, p.z)) > 700) { m.pos.set(p.x, y, p.z); m.yaw = p.yaw; m.pitch = m.bank = 0; return }
     const ox = m.pos.x, oy = m.pos.y, oz = m.pos.z; m.pos.lerp(v, damp(2.6, dt)); m.pos.x += this.f.vel.x * dt * 0.7; m.pos.z += this.f.vel.z * dt * 0.7

@@ -7,7 +7,7 @@ import { CELL, N, fbm, islands, rng, smooth, type Shape } from '../../world'
 const C = { x: 7500, z: 5200 }, R = 1200, Z0 = 11400, L1 = Z0 - C.z, L2 = L1 + Math.PI * R
 export const COAST = 9900, LAND = 8
 /** titik penting di jalur */
-export const S = { coast: Z0 - COAST, drops: 3400, fall: 4100, home: 5350, /** adegan Gilang mulai, dan tempat kendali kembali */ gilang: 8050, back: 9020, /** sesudah tikungan: cincin pertama harus muncul saat jalannya lurus */ hunt: 10010, slits: 11250, out: L2 + COAST - C.z, end: L2 + COAST - C.z + 260 }
+export const S = { coast: Z0 - COAST, drops: 3400, fall: 4100, home: 5350, /** adegan Gilang mulai, dan tempat kendali kembali */ gilang: 8050, /** titik mulainya kalau adegannya sudah berupa panel manga */ panel: 8400, back: 9020, /** sesudah tikungan: cincin pertama harus muncul saat jalannya lurus */ hunt: 10010, slits: 11250, out: L2 + COAST - C.z, end: L2 + COAST - C.z + 260 }
 export const CENTER = C, RADIUS = R
 
 export interface Spot { x: number; z: number; yaw: number }
@@ -84,7 +84,7 @@ export const SURGES: Surge[] = [
 ]
 /** sulur yang melintang di antara gedung dan bergerak naik turun: lewat atas atau bawahnya */
 export interface Vine { s: number; at: number; from?: Level }
-export const VINES: Vine[] = [{ s: 4760, at: 0.2 }, { s: 5330, at: 0.6 }, { s: 6500, at: 0.4 }, { s: 7400, at: 0.8 }, { s: 9290, at: 0.5 }, { s: 10960, at: 0.9 }, { s: 12760, at: 0.3 }, { s: 14380, at: 0.7 }]
+export const VINES: Vine[] = [{ s: 4760, at: 0.2 }, { s: 5330, at: 0.6 }, { s: 6500, at: 0.4 }, { s: 7400, at: 0.8 }, { s: 9720, at: 0.5 }, { s: 10960, at: 0.9 }, { s: 12760, at: 0.3 }, { s: 14380, at: 0.7 }]
 /** jari-jari sulur (m) */
 export const VINE = 5.5
 export const uses = (level: Level, from?: Level) => !from || LEVELS.indexOf(level) >= LEVELS.indexOf(from)

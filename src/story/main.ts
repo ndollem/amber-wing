@@ -4,8 +4,8 @@ import { LEVELS, level, setLevel } from '../difficulty'
 import { onLang, t, type Key } from '../i18n'
 import { beep } from '../sound'
 import { $, wirePanel } from '../stage'
-import { playCutscene } from './cutscene'
-import { loadManga } from './manga'
+import { cutsceneReady, playCutscene } from './cutscene'
+import { loadManga, warmManga } from './manga'
 import { BEFORE, MISSIONS, OPEN_ALL, phaseOf, type Mission, type MissionStage, type Outcome } from './missions'
 import { makeRadio } from './radio'
 import { markSeen, progress, saveResult, seen } from './save'
@@ -32,6 +32,13 @@ export function startStory(signal: AbortSignal, leave: () => void) {
   const levels = () => { const r = row('ms-levels', ...LEVELS.map(l => { const b = button(t(`level.${l}`), () => { setLevel(l); paint?.() }); b.setAttribute('aria-pressed', String(l === level())); return b })); r.setAttribute('role', 'group'); r.setAttribute('aria-label', t('level')); return r }
   const stars = (mask: number) => { const n = el('span', 'ms-stars'); for (let i = 0; i < 3; i++) n.append(el('i', mask & (1 << i) ? 'on' : '', '★')); return n }
   const scene = async (id: string) => { show('cut', () => []); await playCutscene(id, layer, signal); if (!signal.aborted) markSeen(id); return !signal.aborted }
+
+  /** adegan di tengah misi: baru bisa dilewati kalau sudah pernah ditonton */
+  async function middle(id: string) {
+    const own = life.signal; stage?.pause(true); show('cut', () => []); const ok = await playCutscene(id, layer, signal, { free: seen(id), strict: true })
+    if (signal.aborted || own.aborted) return false
+    if (ok) markSeen(id); stage?.pause(false); show('', null); return ok
+  }
 
   // --- layar
   function board() {
@@ -100,7 +107,7 @@ export function startStory(signal: AbortSignal, leave: () => void) {
     $('load').textContent = t(`m${mission.id}` as Key); show('cut', () => [])
     await new Promise(ok => requestAnimationFrame(() => setTimeout(ok, 30))) // beri kesempatan judulnya tampil
     if (signal.aborted) return false
-    stage = mission.load!({ signal: life.signal, radio, win: o => void won(o), fail: failed })
+    stage = mission.load!({ signal: life.signal, radio, scene: { ready: cutsceneReady, warm: warmManga, play: middle }, win: o => void won(o), fail: failed })
     if (stage) document.getElementById('load')?.remove()
     return !!stage
   }

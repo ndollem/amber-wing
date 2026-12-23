@@ -15,6 +15,8 @@ export type MissionId = '1.1' | '1.2' | '1.3' | '1.4' | '1.5' | '2.1' | '2.2' | 
 export interface Outcome { /** kosong = lama misinya selalu sama */ time?: number; rank?: number; stars: [boolean, boolean, boolean] }
 export interface MissionHost {
   signal: AbortSignal; radio: Radio
+  /** adegan panel di tengah misi. ready = halamannya sudah ada; play menghentikan permainan, memutarnya, lalu melanjutkan. Hasil play false = gagal diputar, pakai pengganti */
+  scene: { ready(id: string): boolean; /** muat bahannya lebih dulu */ warm(id: string): void; play(id: string): Promise<boolean> }
   win(o: Outcome): void
   /** gagal, dengan titik ulang yang masih bisa dipakai */
   fail(checkpoint: number, reason?: Key, /** titik ulang selain gerbang */ again?: Key): void

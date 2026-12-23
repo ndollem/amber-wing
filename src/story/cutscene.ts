@@ -14,11 +14,15 @@ export interface CutsceneHost {
   root: HTMLElement
   /** putus saat pemain melewati adegan atau keluar: hentikan suara dan animasi. Janji boleh selesai atau dibiarkan */
   signal: AbortSignal
+  /** false = adegan ini belum boleh dilewati atau dipercepat */
+  free: boolean
 }
 /** kembalikan janji yang selesai saat adegan habis, atau null kalau adegan ini belum punya halaman. Janji yang ditolak = adegan diulang sebagai teks */
 export type CutscenePlayer = (host: CutsceneHost) => Promise<void> | null
-let player: CutscenePlayer = () => null
-export const setCutscenePlayer = (p: CutscenePlayer) => { player = p }
+let player: CutscenePlayer = () => null, ready: (id: CutsceneId) => boolean = () => false
+export const setCutscenePlayer = (p: CutscenePlayer, has: (id: CutsceneId) => boolean) => { player = p; ready = has }
+/** halaman adegan ini sudah ada. Dipakai adegan di tengah misi, yang punya penggantinya sendiri */
+export const cutsceneReady = (id: CutsceneId) => ready(id)
 
 /** tempat dan waktu, hanya untuk pengganti sementara. Prolog sengaja tanpa keterangan */
 /** kunci berupa nama adegan, atau kode baris kalau tempatnya berpindah di tengah adegan */
@@ -34,20 +38,22 @@ const PLACE: Record<string, [id: string, en: string]> = {
 const DARK = ['0-prolog', '1.2-buka', '1.3-tutup', '1.4-tutup', '2.1-tutup']
 
 const HOLD = 700
-/** selesai saat adegan habis atau dilewati (tombol Lewati, atau tahan layar) */
-export function playCutscene(id: CutsceneId, layer: HTMLElement, life: AbortSignal): Promise<void> {
+/** selesai saat adegan habis atau dilewati (tombol Lewati, atau tahan layar). Hasilnya false kalau pemutarnya gagal dan `strict`; tanpa strict adegannya diulang sebagai teks */
+export function playCutscene(id: CutsceneId, layer: HTMLElement, life: AbortSignal, { free = true, strict = false } = {}): Promise<boolean> {
   return new Promise(done => {
     const stop = new AbortController(), root = document.createElement('div'), skip = document.createElement('button'), { signal } = stop
-    let timer = 0
-    const end = () => { if (signal.aborted) return; stop.abort(); clearTimeout(timer); layer.classList.remove('on'); layer.replaceChildren(); life.removeEventListener('abort', end); done() }
+    let timer = 0, good = true
+    const end = () => { if (signal.aborted) return; stop.abort(); clearTimeout(timer); layer.classList.remove('on'); layer.replaceChildren(); life.removeEventListener('abort', end); done(good) }
     life.addEventListener('abort', end)
     root.className = 'cs-root'; skip.className = 'cs-skip'; skip.type = 'button'; skip.textContent = t('story.skip'); skip.addEventListener('click', e => { e.stopPropagation(); end() })
-    layer.replaceChildren(root, skip); layer.classList.add('on')
-    layer.addEventListener('pointerdown', () => { clearTimeout(timer); timer = window.setTimeout(end, HOLD) }, { signal })
-    for (const e of ['pointerup', 'pointercancel']) layer.addEventListener(e, () => clearTimeout(timer), { signal })
-    const host = { id, root, signal }
-    // pemutar yang gagal (berkas tidak termuat) tidak boleh menghilangkan adegannya: ulangi sebagai teks
-    ;(player(host)?.catch(() => { if (signal.aborted) return; root.replaceChildren(); root.className = 'cs-root'; return standIn(host) }) ?? standIn(host)).then(end, end)
+    layer.replaceChildren(root); layer.classList.add('on')
+    if (free) {
+      layer.append(skip); layer.addEventListener('pointerdown', () => { clearTimeout(timer); timer = window.setTimeout(end, HOLD) }, { signal })
+      for (const e of ['pointerup', 'pointercancel']) layer.addEventListener(e, () => clearTimeout(timer), { signal })
+    }
+    const host = { id, root, signal, free }
+    // pemutar yang gagal (berkas tidak termuat) tidak boleh menghilangkan adegannya
+    ;(player(host)?.catch(() => { if (signal.aborted) return; if (strict) { good = false; return } root.replaceChildren(); root.className = 'cs-root'; return standIn(host) }) ?? standIn(host)).then(end, end)
   })
 }
 

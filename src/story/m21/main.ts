@@ -17,7 +17,7 @@ import { PipitEngine } from '../pipit'
 import { makeRig } from '../rig'
 import { markSeen, seen } from '../save'
 import { BALCONY, S, at, capital, paved, type Surge } from './capital'
-import { CAUGHT, Escape, SCENE } from './escape'
+import { Escape } from './escape'
 import { makeFilm } from './film'
 import { HABITS, makePilot } from './pilot'
 import { makeCapital } from './view'
@@ -40,7 +40,7 @@ export function load(host: MissionHost): MissionStage | null {
   document.body.classList.add('ms-city'); signal.addEventListener('abort', () => { document.body.classList.remove('ms-city', 'ms-hunted', 'ms-film'); $('rear').className = 'ngarai'; hush(false); radio.patient = false })
   radio.patient = true
 
-  const film = makeFilm(rig.camera), FILM = '2.1-gilang'; run.busy = () => radio.busy
+  const film = makeFilm(rig.camera), FILM = '2.1-gilang', PANEL = '2.1-tengah'; run.panel = host.scene.ready(PANEL); run.busy = () => radio.busy
   // adegan bisa dilewati kalau sudah pernah ditonton
   const skip = document.createElement('button'); skip.type = 'button'; skip.className = 'ms-skip'; skip.hidden = true; const jump = () => { if (run.phase === 'adegan' && seen(FILM) && !rig.paused) { radio.clear(); run.skip() } }
   skip.addEventListener('click', jump, { signal }); addEventListener('keydown', e => { if (e.code === 'Enter' && !e.repeat) jump() }, { signal })
@@ -55,15 +55,21 @@ export function load(host: MissionHost): MissionStage | null {
 
   run.on = {
     mark: k => {
+      if (k === 'naik' && run.panel) host.scene.warm(PANEL)
       if (k === 'jatuh') say(['2.1-08'], true); if (k === 'naik') { say(['2.1-09', '2.1-10']); msg(t('m21.rise'), false, 3) } if (k === 'rumah') say(['2.1-11', '2.1-12', '2.1-13'], true)
       if (k === 'celah') say(['2.1-19', '2.1-20'])
     },
     surge: (g: Surge) => { beep(150, 0.7, 0.06, 300); buzz(50); if (g.b - g.a > 150) once('naik', 'm21.surgeUp'); else once('semburan', 'm21.surge') },
     vine: () => { rig.shake = 1; glare = 0.35; beep(660, 0.5, 0.05, 330) },
-    film: () => { film.begin(run.f.pos); silence(true); hud.classList.add('on') },
+    // panel manga kalau sudah ada; adegan 3D kalau belum, atau kalau panelnya gagal dimuat
+    film: () => {
+      const inGame = () => { run.panel = false; run.replied = false; film.begin(run.f.pos); silence(true); hud.classList.add('on') }
+      if (!run.panel) return inGame()
+      radio.clear(); void host.scene.play(PANEL).then(ok => { if (signal.aborted) return; if (ok) run.skip(); else inGame() })
+    },
     reply: () => { buzz(30) },
     caught: () => { beep(196, 2.6, 0.03, 98); buzz([30, 60, 200]) },
-    back: () => { markSeen(FILM); silence(false); rig.snap(); glare = 0.12; if (!radio.busy) say(['2.1-14']) },
+    back: () => { if (!run.panel) markSeen(FILM); silence(false); rig.snap(); rig.clear(); for (const j of jets) j.trailReset(); glare = 0.12; if (!run.panel) say(['2.1-14']) },
     under: () => { beep(1200, 0.12, 0.04, 1800); flyby(); msg(t('m21.under'), true, 1.6) },
     bump: why => { hurtSound(); rig.shake = 1; buzz([90, 40, 90]); fx.scrape(run.f.pos, new THREE.Vector3(Math.cos(run.f.yaw), 0, -Math.sin(run.f.yaw)), run.f.vel, 24); if (run.hp > 0) msg(t(why === 'titian' ? 'm21.bridge' : why === 'beku' ? 'm21.frozen' : why === 'sulur' ? 'm21.vine' : 'm21.wall'), false, 1.2) },
     mote: () => { beep(660, 0.5, 0.05, 330); buzz(60); rig.shake = Math.max(rig.shake, 0.3); glare = 0.25 },
@@ -76,7 +82,7 @@ export function load(host: MissionHost): MissionStage | null {
   const p = new THREE.Vector3()
   function posed(dt: number) {
     const { f } = run
-    run.mates.forEach((m, i) => { const j = jets[i]; j.group.visible = m.pos.distanceTo(f.pos) < 2600; j.group.position.copy(m.pos); j.group.rotation.set(m.pitch, m.yaw, m.bank); j.trailStep(dt); j.trail.visible = false; j.u.uBurn.value = m.burn; j.u.uGround.value.y = Math.max(0, heightAt(m.pos.x, m.pos.z)) })
+    run.mates.forEach((m, i) => { const j = jets[i]; j.group.visible = m.pos.distanceTo(f.pos) < 2600; j.group.position.copy(m.pos); j.group.rotation.set(m.pitch, m.yaw, m.bank + (run.phase === 'terbang' ? m.nod : 0)); j.trailStep(dt); j.trail.visible = false; j.u.uBurn.value = m.burn; j.u.uGround.value.y = Math.max(0, heightAt(m.pos.x, m.pos.z)) })
   }
   function step(real: number, inp: Input) {
     if (mode === 'latar') { rig!.orbit(real, run.f.pos.y - 6); rig!.pose(real); jet.trail.visible = false; for (const j of jets) j.group.visible = j.trail.visible = false; city.step(null, real, 0); fx.step(real); return }
@@ -103,7 +109,7 @@ export function load(host: MissionHost): MissionStage | null {
 
   function draw() {
     const on = mode === 'main', live = on && run.phase === 'terbang', { f } = run, { pin } = rig!
-    const cut = on && run.phase === 'adegan'
+    const cut = on && run.phase === 'adegan' && !run.panel
     if (on) { if (cut) { film.frame(run, rig!.time); rig!.lens(); rig!.reticle(false) } else { rig!.chase(); rig!.reticle(live && !run.shot?.live) } }
     document.body.classList.toggle('ms-film', cut); skip.hidden = !cut || !seen(FILM); if (!skip.hidden) { const w = t('story.skip'); if (skip.textContent !== w) skip.textContent = w }
     document.body.classList.toggle('ms-hunted', live && run.hunter.on)
@@ -114,7 +120,7 @@ export function load(host: MissionHost): MissionStage | null {
     const r = ringOf(), n = run.shot; for (const k in rings) if (rings[k]) rings[k]!.ring.visible = false
     if (live && n?.live) { r.ring.visible = true; onScreen(rig!.camera, f.pos, p); r.uniforms.uAt.value.set(p.x, p.y); r.uniforms.uTti.value = Math.max(0, n.tti) }
     rig!.draw(cold)
-    if (cut) $('fire').className = run.film > SCENE.balkon - 0.6 && run.film < CAUGHT && !run.replied ? 'now' : ''
+    if (cut || run.greeting) $('fire').className = run.greeting ? 'now' : ''
     if (live && failed && run.tune.cue && run.now && !f.rollWait) $('fire').className = 'now'; else if (live && f.rollWait > 0) $('fire').className = 'wait'
     mirror(rig!.renderer, f, live && run.hunter.on, '', [{ pos: run.hunter.pos, away: run.hunter.away }])
   }

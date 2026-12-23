@@ -174,3 +174,7 @@
 @keyframes ms-bar { from { height: 0 } }
 .ms-skip { right: 90px; top: 10px; height: 44px; padding: 0 14px; pointer-events: auto; background: #1c1e39e0 }
 .ms-skip[hidden] { display: none }
+
+/* cutscene panel bergerak: kanvas dibuat lebih besar dari layar karena mesinnya menyisakan tepi, supaya panelnya sepenuh mungkin di HP */
+.mg-gerak { position: absolute; left: 50%; top: 50%; width: 111%; height: 114%; transform: translate(-50%, -50%) }
+.mg-title { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; font-size: min(10vw, 20vh); font-weight: 700; color: #ffd766; pointer-events: none }
