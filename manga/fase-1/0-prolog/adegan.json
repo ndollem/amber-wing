@@ -319,5 +319,6 @@
  ],
  "narator": {
   "prolog": "Begins low and secretive over a raging storm, grows urgent when the ship tilts, then becomes softer and softer until the end is almost a whisper. The mother is gentle and brave; the child is small and curious, not afraid."
- }
+ },
+ "bergerak": true
 }

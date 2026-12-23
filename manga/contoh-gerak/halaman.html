@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contoh gerak panel</title>
+<meta name="claude:search" content="Contoh teknik gerak untuk satu panel manga bergaya pixel: foto di tangan mendekat, latar menjauh, daun lewat di depan dan belakang, dan riak air laut, mengikuti suara narator. Bisa diputar, dibandingkan dengan versi diam, dan dilihat lapisannya. Mirip motion comic atau parallax demo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6e6,#231c38);--ink:light-dark(#1c1e39,#fff1dc);--sub:light-dark(#574f70,#c9bcd8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip}
+h1{font:400 clamp(26px,4vw,38px)/1.1 "Dela Gothic One",system-ui,sans-serif;margin:0 0 6px}p{margin:0;max-width:68ch}
+.w{max-width:1120px;margin:auto;padding:18px max(16px,3vw)}
+#pentas{background:#5a467c;color:#fff6e6}#pentas .w{padding-block:0 18px}
+#layar{position:relative;margin-inline:calc(-1*max(16px,3vw))}canvas{display:block;width:100%;aspect-ratio:16/10;max-height:74dvh;background:#fff6e6;cursor:pointer}
+#teks{position:absolute;left:4%;right:4%;bottom:3%;text-align:center;font-size:clamp(15px,2.2vw,22px);font-weight:700;line-height:1.35;pointer-events:none;max-width:none}#teks span{background:#1c1e39e6;padding:3px 10px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.b{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border:2px solid #8d79ae;border-radius:8px;background:#453463;color:#fff6e6;cursor:pointer}button[aria-pressed=true],#main{background:#fff6e6;color:#1c1e39;border-color:#fff6e6}
+button:focus-visible{outline:3px solid #ff8a80;outline-offset:2px}#fps{margin-inline-start:auto;font-size:14px;color:#dccfeb}
+ul{margin:8px 0 0;padding-inline-start:1.2em;max-width:68ch;color:var(--sub)}li{margin-top:4px}h2{font-size:19px;margin:0}
+</style></head><body>
+<div class="w"><h1>Contoh gerak panel</h1><p>Ini contoh teknik, bukan hasil akhir. Bahannya satu gambar yang sudah ada, dipotong menjadi lapisan tanpa CX. Sarung tangan cokelatnya masih gambar lama.</p></div>
+<section id="pentas"><div class="w"><div id="layar"><canvas id="c" aria-label="Panel bergerak: tangan memegang foto tua"></canvas><p id="teks"><span hidden></span></p></div>
+<div class="b"><button id="main" type="button">Putar dengan suara</button><button id="diam" type="button" aria-pressed="false">Versi diam</button><button id="lapis" type="button" aria-pressed="false">Lihat lapisannya</button><span id="fps"></span></div></div></section>
+<div class="w"><h2>Yang bergerak</h2><ul><li>Sepanjang waktu: tangan bernapas, ujung foto tertiup angin, daun dan debu lewat di depan dan di belakang.</li><li>Perlahan: foto mendekat sampai keluar dari bingkai, sementara tanah di belakangnya menjauh.</li><li>Di kalimat "luntur kena air laut": riak air melintasi foto dan gelembung naik.</li></ul></div>
+<script id="bahan" type="application/json">__BAHAN__</script>
+<script>{
+const $=i=>document.getElementById(i),B=JSON.parse($('bahan').textContent),c=$('c'),g=c.getContext('webgl2',{stencil:true,antialias:true,alpha:false}),W=500,H=310;
+const SUB=[[0,'Bertahun-tahun kemudian, ada sebuah foto yang selalu dibawa ke mana-mana.'],[6.13,'Gambarnya sudah luntur kena air laut.'],[9.3,'']];
+if(!g)$('fps').textContent='WebGL 2 tidak tersedia di perangkat ini';else{
+const prog=(v,f)=>{const p=g.createProgram();for(const [t,s] of [[g.VERTEX_SHADER,v],[g.FRAGMENT_SHADER,f]]){const h=g.createShader(t);g.shaderSource(h,'#version 300 es\nprecision highp float;'+s);g.compileShader(h);if(!g.getShaderParameter(h,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(h));g.attachShader(p,h)}g.linkProgram(p);return p};
+// satu lapisan = bidang berkisi yang bisa miring, membungkuk, dan punya kedalaman
+const P=prog(`in vec2 a;out vec2 uv;uniform vec2 size,at,piv,view,mid;uniform vec3 rot;uniform float k,t,curl,fit;
+void main(){uv=a;vec3 p=vec3((a-piv)*size,0.);float w=smoothstep(.62,0.,a.y);p.z+=curl*w*(sin(t*3.3+a.x*5.)*7.+sin(t*7.1+a.x*11.)*2.5*w);p.y+=curl*w*sin(t*3.3+a.x*5.)*1.6;
+float s=sin(rot.z),o=cos(rot.z);p.xy=mat2(o,s,-s,o)*p.xy;p=vec3(p.x*cos(rot.y)+p.z*sin(rot.y),p.y,p.z*cos(rot.y)-p.x*sin(rot.y));p=vec3(p.x,p.y*cos(rot.x)-p.z*sin(rot.x),p.z*cos(rot.x)+p.y*sin(rot.x));
+float q=1.-p.z*k/900.;vec2 e=(at-mid)*fit;gl_Position=vec4((e+p.xy*k*fit/q)/view*vec2(2.,-2.)*q,0.,q);}`,
+`in vec2 uv;out vec4 col;uniform sampler2D tex;uniform vec4 tint;uniform float t,air;uniform vec2 size;
+// pixel tetap kotak dan tajam, hanya tepi antarpixelnya yang dihaluskan selebar satu titik layar
+vec4 tajam(vec2 u){vec2 n=vec2(textureSize(tex,0)),p=u*n,i=floor(p-.5)+.5,f=clamp((p-i-.5)/max(fwidth(p),vec2(1e-4))+.5,0.,1.);return texture(tex,(i+f)/n);}
+void main(){vec2 u=uv,px=floor(uv*size/2.)*2.;float m=0.;
+if(air>0.){float y=1.-uv.y,mu=air*1.5-.25;m=smoothstep(.3,0.,abs(y-mu))*step(.001,air)*step(air,.999);u.x+=sin(px.y*.13+t*7.)*.009*m;u.y+=sin(px.x*.09+t*5.)*.006*m;}
+vec4 q=tajam(u);if(air>0.){float r=sin(px.x*.11+sin(px.y*.09+t*2.)*2.2+t*2.4)+sin(px.y*.15-t*2.8+sin(px.x*.07)*2.);q.rgb=mix(q.rgb,q.a*vec3(.20,.50,.56),m*.55);q.rgb+=q.a*vec3(.62,.92,.80)*(step(abs(r-.35),.13)+.5*step(abs(r+.9),.09))*m*.8;}
+col=vec4(mix(q.rgb*tint.rgb,q.a*vec3(.11,.12,.22),0.),q.a)*tint.a;}`);
+const F=prog(`in vec2 a;uniform vec2 view,mid;uniform float fit;void main(){gl_Position=vec4((a-mid)*fit/view*vec2(2.,-2.),0.,1.);}`,`out vec4 col;uniform vec4 w;void main(){col=vec4(w.rgb*w.a,w.a);}`);
+const L=p=>new Proxy({},{get:(o,n)=>o[n]??=g.getUniformLocation(p,n)}),uP=L(P),uF=L(F);
+const kisi=[],NX=20,NY=14;for(let y=0;y<NY;y++)for(let x=0;x<NX;x++)for(const [i,j] of [[0,0],[1,0],[0,1],[0,1],[1,0],[1,1]])kisi.push((x+i)/NX,(y+j)/NY);
+const vk=g.createVertexArray(),bk=g.createBuffer();g.bindVertexArray(vk);g.bindBuffer(g.ARRAY_BUFFER,bk);g.bufferData(g.ARRAY_BUFFER,new Float32Array(kisi),g.STATIC_DRAW);g.enableVertexAttribArray(g.getAttribLocation(P,'a'));g.vertexAttribPointer(g.getAttribLocation(P,'a'),2,g.FLOAT,false,0,0);
+const vf=g.createVertexArray(),bf=g.createBuffer();g.bindVertexArray(vf);g.bindBuffer(g.ARRAY_BUFFER,bf);g.enableVertexAttribArray(g.getAttribLocation(F,'a'));g.vertexAttribPointer(g.getAttribLocation(F,'a'),2,g.FLOAT,false,0,0);
+g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+const T={};const muat=Promise.all(Object.entries(B.gambar).map(([n,u])=>new Promise((r,x)=>{const i=new Image;i.onload=()=>{const t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,i);for(const [k,v] of [[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,k,v);T[n]={t,w:i.width,h:i.height};r()};i.onerror=x;i.src=u})));
+let view=[1,1],fit=1;const mid=[W/2-3,H/2-20];
+const lapis=(n,{at=[W/2,H/2],piv=[.5,.5],k=1,rot=[0,0,0],curl=0,tint=[1,1,1,1],air=0}={},t=0)=>{const x=T[n];g.useProgram(P);g.bindVertexArray(vk);g.bindTexture(g.TEXTURE_2D,x.t);g.uniform2f(uP.size,x.w,x.h);g.uniform2f(uP.at,...at);g.uniform2f(uP.piv,...piv);g.uniform2f(uP.view,...view);g.uniform2f(uP.mid,...mid);g.uniform3f(uP.rot,...rot);g.uniform1f(uP.k,k);g.uniform1f(uP.t,t);g.uniform1f(uP.curl,curl);g.uniform1f(uP.fit,fit);g.uniform4f(uP.tint,...tint);g.uniform1f(uP.air,air);g.drawArrays(g.TRIANGLES,0,kisi.length/2)};
+const isi=(p,w,mode=g.TRIANGLES)=>{g.useProgram(F);g.bindVertexArray(vf);g.bindBuffer(g.ARRAY_BUFFER,bf);g.bufferData(g.ARRAY_BUFFER,new Float32Array(p),g.DYNAMIC_DRAW);g.uniform2f(uF.view,...view);g.uniform2f(uF.mid,...mid);g.uniform1f(uF.fit,fit);g.uniform4f(uF.w,...w);g.drawArrays(mode,0,p.length/2)};
+const kotak=(x,y,s,w)=>isi([x,y,x+s,y,x,y+s,x,y+s,x+s,y,x+s,y+s],w);
+// bingkai panel asli, dan bingkai yang terbuka ke atas supaya foto bisa keluar garis
+const LUAR=[5,5,429,5,494,303,5,290],DALAM=[10,10,425.5,10,487.5,298,10,285.5],BUKA=[10,-400,340,-400,487.5,298,10,285.5],kipas=q=>[q[0],q[1],q[2],q[3],q[4],q[5],q[0],q[1],q[4],q[5],q[6],q[7]];
+const topeng=(q,v)=>{g.enable(g.STENCIL_TEST);g.colorMask(false,false,false,false);g.stencilFunc(g.ALWAYS,v,255);g.stencilOp(g.REPLACE,g.REPLACE,g.REPLACE);isi(kipas(q),[0,0,0,1]);g.colorMask(true,true,true,true);g.stencilOp(g.KEEP,g.KEEP,g.KEEP)};
+const halus=x=>(x=Math.max(0,Math.min(1,x)),x*x*(3-2*x)),ac=(i,j)=>{const x=Math.sin(i*127.1+j*311.7)*43758.5453;return x-Math.floor(x)};
+const angin=t=>t+.55*Math.sin(t*.9)+1.1*halus((t-.1)/1.2)+1.2*halus((t-6)/1.4);
+function daun(i,t,depan){const s=depan?1.05+ac(i,1)*.75:.42+ac(i,1)*.35,v=(depan?118:52)*(.7+ac(i,2)*.7),R=W+260,u=angin(t)*v+ac(i,3)*R*(depan?2.6:1),putar=depan?2.6:1,x=(u%(R*putar))-130,y=(depan?(i%2?-8+ac(i,4)*34:262+ac(i,4)*44):20+ac(i,4)*170)+Math.sin(t*(1.1+ac(i,5))+i*2)*(depan?16:12)+x*(depan?.03:.10);
+ const terang=depan?1:.62;lapis('daun',{at:[x,y],k:s*.72,rot:[Math.sin(t*(1.7+ac(i,6))+i)*1.1,Math.sin(t*(2.1+ac(i,7))+i*3)*1.2,t*(ac(i,8)-.3)*1.6+i],tint:[terang,terang*(depan?1:.86),depan?1:.95,1]},t)}
+function gambar(t,mode,le,m=t){const dpr=Math.min(2,devicePixelRatio||1),w=Math.round(c.clientWidth*dpr),h=Math.round(c.clientHeight*dpr);if(c.width!==w||c.height!==h){c.width=w;c.height=h}g.viewport(0,0,w,h);view=[w,h];fit=Math.min(w/(W+16),h/(H+62));
+ g.disable(g.STENCIL_TEST);g.clearColor(1,.965,.902,1);g.clearStencil(0);g.clear(g.COLOR_BUFFER_BIT|g.STENCIL_BUFFER_BIT);
+ if(le>0)return pecah(t,le);
+ // t = gerak yang terus berjalan, m = detik di dalam adegan untuk momen besarnya
+ const diam=mode==='diam',a=diam?0:1,z=a*halus(m/7.4),napas=a*Math.sin(t*1.55),geser=[a*Math.sin(t*.63)*6,a*Math.cos(t*.49)*3.5],hentak=a*(m>0?Math.exp(-m*3.2)*Math.sin(m*34)*3:0),air=diam?0:Math.max(0,Math.min(1,(m-6.05)/2.9)),laut=a*halus((m-5.9)/.7)*(1-halus((m-8.6)/1.2));
+ const pusat=[248,150],naik=d=>[pusat[0]+geser[0]*d,pusat[1]+geser[1]*d+napas*1.5*d+hentak*d],piv=[pusat[0]/W,pusat[1]/H],goyang=a*Math.sin(t*.8)*.012;
+ isi(kipas(LUAR),[.11,.118,.224,1]);topeng(DALAM,1);g.stencilFunc(g.EQUAL,1,255);
+ lapis('tanah',{at:naik(-.55),piv,k:diam?1:1.62-.60*z,rot:[0,0,-goyang*.8],tint:[1-.42*laut,1-.16*laut,1-.02*laut,1]},t);
+ if(a){for(let i=0;i<7;i++)daun(i,t,false);for(let i=0;i<34;i++){const s=1+Math.floor(ac(i,1)*2.4),x=((angin(t)*(26+ac(i,2)*34)+ac(i,3)*560)%560)-20,y=ac(i,4)*300+Math.sin(t*1.3+i)*9;kotak(Math.round(x),Math.round(y),s,[1,.83,.45,.35+.4*Math.abs(Math.sin(t*2+i))])}}
+ const kf=1+.30*z+napas*.006*a,rot=[a*(.05-.13*z+Math.sin(t*.9)*.03),a*Math.sin(t*.7)*.09,goyang],gelap=[1-.34*laut,1-.12*laut,1-.02*laut,1];
+ lapis('jari',{at:naik(.75),piv,k:kf*(1-.02*z),rot:[0,rot[1]*.3,goyang],tint:gelap},t);
+ topeng(BUKA,2);g.stencilFunc(g.EQUAL,2,255);
+ // bayangan foto, lalu fotonya
+ lapis('foto',{at:naik(.9),piv,k:kf*1.012,rot:rot.map((r,i)=>i<2?r*.55:r),curl:a*(.75+.8*laut),tint:[1,1,1,1],air},t);
+ topeng(BUKA,1);topeng(DALAM,3);g.stencilFunc(g.EQUAL,3,255);
+ const tekan=a*(Math.sin(t*1.55+.6)*.006+.022*halus((m-2.6)/.35)*(1-halus((m-3.4)/.7)));
+ for(const [n,s,p] of [['jempol-kiri',1,[.06,.95]],['jempol-kanan',-1,[.94,.95]]]){const q=naik(.98);lapis(n,{at:[q[0]+(p[0]-piv[0])*W*kf,q[1]+(p[1]-piv[1])*H*kf],piv:p,k:kf,rot:[0,0,goyang+s*tekan],tint:gelap},t)}
+ if(a&&laut>.01)for(let i=0;i<26;i++){const u=(m-5.9)*(70+ac(i,1)*90)-ac(i,2)*150,x=70+ac(i,3)*370+Math.sin(t*4+i)*5,y=300-u,s=2+Math.floor(ac(i,4)*4);if(u>0&&y>-20){const w=[.62,.9,.84,.85*laut];kotak(x,y,s+2,[.1,.2,.33,.8*laut]);kotak(x+1,y+1,s,w)}}
+ g.disable(g.STENCIL_TEST);if(a)for(let i=20;i<26;i++)daun(i,t,true)}
+// tampilan lapisan terpisah, supaya terlihat apa yang harus disediakan gambar
+function pecah(t,e){const n=['tanah','jari','foto','jempol-kiri','jempol-kanan'],d=[0,1,2,3,3];n.forEach((x,i)=>{const j=d[i]-1.5;lapis(x,{at:[W/2+j*78*e,H/2-j*4*e],k:1-.36*e,rot:[0,-.72*e+Math.sin(t*.8)*.05,0]},t)});lapis('daun',{at:[W/2+185*e,H/2-105*e],k:.9,rot:[Math.sin(t)*.6,Math.sin(t*1.3)*.8,t*.3]},t)}
+const A=new Audio(B.suara);let mulai=-1,t0=0,mode='gerak',le=0,mauLe=0,jalan=false,bingkai=0,tf=0,lalu=0;
+const waktu=()=>(performance.now()-t0)/1000;
+function putar(){jalan=true;mode='gerak';mauLe=0;t0=performance.now();A.currentTime=0;A.play().catch(()=>{});atur()}
+function atur(){$('diam').setAttribute('aria-pressed',mode==='diam');$('lapis').setAttribute('aria-pressed',!!mauLe);$('main').textContent=jalan?'Ulangi dari awal':'Putar dengan suara'}
+$('main').onclick=c.onclick=putar;$('diam').onclick=()=>{mode=mode==='diam'?'gerak':'diam';mauLe=0;atur()};$('lapis').onclick=()=>{mauLe=mauLe?0:1;atur()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)A.pause()});
+const uji=new URLSearchParams(location.search).get('t');
+muat.then(()=>{self.siap=true;if(uji!==null){gambar(+uji,location.search.includes('diam')?'diam':'gerak',location.search.includes('lapis')?1:0);return}
+ requestAnimationFrame(function f(n){const d=Math.min(.05,(n-lalu)/1000);lalu=n;le+=(mauLe-le)*Math.min(1,d*7);if(Math.abs(mauLe-le)<.004)le=mauLe;const t=waktu();
+ // sebelum diputar: gerak halusnya saja, tanpa momen besar
+ gambar(t,mode,le,jalan?t:0);
+ const s=jalan?SUB.filter(x=>x[0]<=t).pop()[1]:'',q=$('teks').firstChild;if(q.textContent!==s){q.textContent=s;q.hidden=!s}
+ bingkai++;if(n-tf>1000){$('fps').textContent=`Kelancaran: ${Math.round(bingkai*1000/(n-tf))} gambar per detik`;bingkai=0;tf=n}requestAnimationFrame(f)})}).catch(e=>{$('fps').textContent='Gambar gagal dimuat';console.error(e)});atur()}
+}</script></body></html>

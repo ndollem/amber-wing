@@ -19,6 +19,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Sarung tangan, pita lengan, dan sepatu Bayu di 1.1 diseragamkan. Empat panel tangan yang salah gambar menunggu satu gambar tambalan (`manga/fase-1/1.1/tambalan-prompt.txt`).
 - Waktu ganti panel Prolog dibaca dari suara narator yang sudah disetujui.
 - Suara narator seluruh Fase 1 masuk ke daftar cutscene. Halaman tinjauan panel dibuat dengan `tools/tinjauan.py`, supaya pemilik game bisa menilai tiap panel sendiri.
+- Arah baru: panel manga selalu bergerak dan punya kedalaman. Rencana gerak Prolog, teks CX berlapis, dan satu contoh teknik ada di `manga/GERAK.md`.
 
 ### Tokoh
 - Bentuk Raka dan Bayu yang pertama ditolak karena kaku dan kotak. Desain ulangnya dimulai dari gambar konsep 2D (`docs/gambar/konsep/`), modelnya belum diganti.

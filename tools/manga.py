@@ -192,9 +192,10 @@ def kerjakan(f):
                     for q in s[b].split('//'):
                         if len(bersih(q)) > 100: salah.append(f'{di} {nama} {b}: subtitle {len(bersih(q))} huruf')
                 if len(s['id'].split('//')) != len(s['en'].split('//')): salah.append(f'{di} {nama}: jumlah // Indonesia dan Inggris berbeda')
-        open(f'{M}/{jalur}/lembar-{n}-prompt.txt', 'w').write(prompt(jalur, a, n, h))
+        # misi "bergerak" memakai latar dan potongan terpisah; prompt-nya ditulis tangan di foldernya
+        if not a.get('bergerak'): open(f'{M}/{jalur}/lembar-{n}-prompt.txt', 'w').write(prompt(jalur, a, n, h))
     open(f'{M}/{jalur}/VO.md', 'w').write(teks_vo(a, potongan))
-    open(f'{M}/{jalur}/KIRIM-KE-CX.txt', 'w').write(kirim(jalur, a))
+    if not a.get('bergerak'): open(f'{M}/{jalur}/KIRIM-KE-CX.txt', 'w').write(kirim(jalur, a))
     pot = pecah(jalur, a, potongan); open(f'{M}/{jalur}/KIRIM-KE-ANTIGRAVITY.txt', 'w').write(antigravity(jalur, a, pot))
     # dialog yang sudah disetujui harus utuh, kalimat demi kalimat
     dasar = naskah(fase); r = {b: rata(t) for b, t in semua.items()}
