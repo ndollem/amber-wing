@@ -2,6 +2,8 @@
 
 Spoiler penuh. **Arah visual (2026-12-22):** pixel art sungguhan seperti gamenya, wajib. Bentuk dan rasa tokohnya ala Studio Ghibli. Tiga desain sudah ditolak. Sekarang gambarnya dibuat Codex dengan model image, sebagai acuan halaman manga (`CUTSCENES.md` bagian 1). Bagian rangka 3D di bawah tidak lagi berlaku. **Kalau dokumen ini berbeda soal cara menggambar, `codex/README.md` yang berlaku.** Sifat, tanda khas, dan gestur tokoh di sini tetap berlaku.
 
+**Desain terpilih, 2026-12-23** (pilihan pemilik game): `gambar/desain/raka.png` (Raka 1) dan `gambar/desain/bayu.png` (Bayu 3).
+
 Tujuan: setiap tokoh langsung dikenali di layar HP dengan tinggi gambar hanya sekitar 360 pixel, dan selalu tampak sama di semua adegan.
 
 ## 1. Prinsip
@@ -33,7 +35,7 @@ Tokoh digambar dengan pixel yang sama dengan dunianya: ukuran pixel sama, palet 
 Semua manusia memakai satu rangka: kepala, leher, dada, pinggul, lengan atas dan bawah, tangan, paha, betis, sepatu bot. Yang berbeda hanya angka dan tambahan.
 
 - **Parameter**: tinggi, lebar bahu, berat badan, bungkuk, bentuk kepala, warna kulit, rambut atau penutup kepala.
-- **Seragam dasar**: baju terbang ungu abu `#37364f` / `#55536d` / `#6f6d88`, warna yang sama dengan jet. Aksen tokoh hanya di tempat tetap: kerah, pita lengan kiri, helm.
+- **Seragam dasar**: baju terbang ungu abu `#37364f` / `#55536d` / `#6f6d88`, warna yang sama dengan jet. Aksen tokoh hanya di tempat tetap: kerah dan pita lengan kiri.
 - **Ekspresi**: netral, tegang, marah, sedih, terkejut, tersenyum tipis. Menggeser alis dan kelopak mata, dan sedikit garis mulut. Tanpa mulut, sedih dan netral sulit dibedakan di layar kecil.
 - **Pose**: berdiri tegap, santai, bersandar, duduk di kokpit, memberi hormat, berlutut, menunduk, menunjuk, berjalan, berlari. Pose dipakai ulang, dan gerak antar pose sengaja patah-patah sekitar 12 gambar per detik supaya terasa pixel art.
 
@@ -41,7 +43,7 @@ Semua manusia memakai satu rangka: kepala, leher, dada, pinggul, lengan atas dan
 
 | Tokoh | Siluet | Aksen | Benda khas | Postur dan gestur |
 |---|---|---|---|---|
-| **Bayu** | Helm lama yang kebesaran, badan kecil | Amber `#ffb03a` | Foto lama di saku dada | Menunduk, tangan di saku dada. Makin tegak tiap fase |
+| **Bayu** | Topi penerbang kulit yang kebesaran dengan telinga terkulai, kacamata bulat besar, badan ramping | Amber `#ffb03a` | Foto lama di saku dada | Menunduk, tangan di saku dada. Makin tegak tiap fase |
 | **Raka** | Tinggi, bahu lebar, syal pendek | Merah `#e0341f` | Lencana sayap elang | Dagu naik, tangan di belakang. Menggoyang dua jari tiga kali, sama dengan salam sayapnya |
 | **Sekar** | Kacamata bulat besar, rambut dikuncir tinggi, celemek alat | Hijau `#5fe39a` | Obeng di belakang telinga | Condong ke depan, bicara sambil bekerja |
 | **Zainab** | Jangkung, penutup kepala terikat rapi, mantel panjang | Emas `#ffd766` | Dua gelang kecil milik anaknya | Diam total. Memutar gelang saat ragu |
@@ -52,12 +54,12 @@ Semua manusia memakai satu rangka: kepala, leher, dada, pinggul, lengan atas dan
 | **Direktur Solheim** | Jas panjang lurus, rambut pendek perak | Abu `#a5a1b5` | Gelas air yang tak pernah diminum | Selalu duduk atau di ujung ruangan |
 | **Ibu Bayu, Siti Aminah** | Kebaya, selendang | Amber lembut `#fbd9a8` | Selendang | Memeluk. Wajahnya terhalang sampai 6.1 |
 
-### Wajah Bayu tidak pernah terlihat
-Selalu tertutup visor, membelakangi cahaya, dari belakang, dari dekat hanya tangan atau mata yang memantul, atau dari sudut pandangnya sendiri. Fotonya pun luntur kena air laut. Pemain mengisi wajah itu dengan dirinya sendiri.
+### Mata Bayu tidak pernah terlihat
+Ia selalu memakai topi penerbang kulit dan kacamata terbang bulat yang memantulkan langit atau apa yang sedang ia lihat. **Hidung dan mulutnya terlihat**, jadi ia bisa tersenyum, menggigit bibir, atau menangis: air matanya turun dari bawah tepi kacamata. Fotonya pun luntur kena air laut.
 
-**Satu-satunya pengecualian**: akhir "Siap", saat damar retak. Di akhir "Penjaga", visornya terbuka tetapi yang terlihat hanya cahaya amber.
+Alasan di dalam cerita: ia merasa aman di baliknya. *"Aku takut terus, kok. Makanya aku pakai kacamata ini."* (2.3)
 
-Tantangan di Fase 1: di akademi orang tidak memakai helm terus. Solusinya, Bayu terbiasa menenteng atau memakai helm tua itu, dan inilah bahan ejekan pertama: *"Tidur juga pakai helm, Karam?"* Ia merasa aman di dalamnya, karena di laut ia pernah tak punya pelindung apa pun.
+**Satu-satunya pengecualian**: akhir "Siap", saat damar retak dan ia mendorong kacamatanya ke atas. Di akhir "Penjaga", kacanya hanya memantulkan cahaya amber.
 
 ### Tokoh pendukung Fase 1
 Memakai rangka figuran dengan satu tanda saja. **Gilang**: kurus, topi terbalik. **Togar**: paling besar, leher pendek. **Mayor Wulan**: rambut disanggul rapat, papan catatan. **Dokter**: jas putih, wajah terpotong bingkai.
@@ -82,12 +84,12 @@ Dialog harus terdengar seperti orang sungguhan mengobrol, bukan slogan. Baca ker
 ### Perubahan per fase
 | Fase | Yang berubah |
 |---|---|
-| 1 | Bayu: helm tua polos, tergores. Raka: rapi sempurna |
+| 1 | Bayu: topi dan kacamata tua, seragam bertambal. Raka: rapi sempurna |
 | 2 | Raka merobek syalnya jadi dua: separuh membalut tangan kiri Bayu, separuh tetap ia pakai (yang nanti terlihat di leher Cermin). Bayu memakai lencana elang mulai akhir fase |
 | 3 | Seragam gabungan. Tiap orang tetap memakai satu benda dari negaranya |
 | 4 | Garis damar amber mulai tampak di sarung tangan Bayu. Mateo gugur, topi rajutnya disimpan Cole |
-| 5 | Bayu tegak penuh, helm baru. Ia tampak seperti Raka di Fase 1 |
-| 6 | Kembali memakai helm tua. Semua kelelahan, seragam sobek |
+| 5 | Bayu tegak penuh, topi putih dan kacamata baru. Ia tampak seperti Raka di Fase 1 |
+| 6 | Kembali memakai topi dan kacamata tua. Semua kelelahan, seragam sobek |
 
 ## 4. Penjaga dan Cermin
 
@@ -99,7 +101,7 @@ Dialog harus terdengar seperti orang sungguhan mengobrol, bukan slogan. Baca ker
 ## 5. Potret radio
 
 - Kotak kecil berbingkai panel HUD, model dari dada ke atas, latar satu warna aksen gelap.
-- Bayu ditampilkan sebagai helm dengan pantulan pemandangan di visor.
+- Bayu ditampilkan dengan pantulan pemandangan di kacamatanya.
 - Suara: bahasa Indonesia, subtitle dua bahasa (`LOKALISASI.md`). Bayu bersuara seperti tokoh lain. Sebelum rekaman ada, semua tokoh memakai bunyi ketik pendek dengan nada berbeda.
 - Cermin: potret kosong berderau. Mulai 4.3 deraunya berdenyut tiga kali.
 
