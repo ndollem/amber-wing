@@ -1,8 +1,6 @@
 # Cara membuat cutscene: pilihan
 
-**Keputusan 2026-12-22: cutscene dirender langsung oleh game, dengan tokoh 3D dari Blender yang tampil sebagai pixel** (`JALUR-TOKOH.md`). Perbandingan di bawah ditulis sebelum keputusan itu; lapisan gambar 2D di kolom A diganti tokoh 3D. Google Flow hanya untuk satu atau dua video khusus, seperti trailer.
-
-Pemutar cutscene (T4) dibangun setelah Raka lolos uji adegan hujan.
+**Keputusan 2026-12-23: halaman panel manga bergaya pixel, digerakkan kamera lewat kode, dengan satu narator** (`CUTSCENES.md` bagian 1). Ini menggantikan tokoh 3D dari Blender. Perbandingan di bawah ditulis sebelum keputusan itu dan disimpan sebagai catatan.
 
 ## Seberapa banyak
 Menurut `CUTSCENES.md`: 30 misi dengan pembuka dan penutup 10-20 detik, ditambah sekitar 11 adegan besar 45-90 detik. Totalnya kira-kira **18 sampai 36 menit**, dan sebagian akan berubah setelah dimainkan.
