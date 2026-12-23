@@ -5,7 +5,7 @@ Buat SATU gambar halaman manga dengan alat pembuat gambar (image generation) baw
 BRANCH: codex/manga. Kalau belum ada, buat dari claude/dazzling-ritchie-0w5tpo. Kalau sudah ada, gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
 
 GAMBAR ACUAN (buka semuanya, lalu sertakan sebagai gambar acuan saat membuat gambar):
-- manga/tata-letak/L4-bawah.png : susunan panel. Ikuti letak dan ukuran kotaknya, jangan tiru warna abunya.
+- manga/tata-letak/tutup-2.png : susunan panel. Ikuti bentuk, kemiringan, dan letaknya. Warna abunya cuma tempat gambar.
 - docs/codex/acuan/game-kepulauan.png : gaya pixel dan warna dunia game.
 - manga/desain/sekar.png : desain SEKAR yang sudah disetujui. Wajib sama persis.
 - manga/desain/bayu.png : desain BAYU yang sudah disetujui. Wajib sama persis.
@@ -22,9 +22,11 @@ Characters have the warmth of a hand-drawn Japanese animated feature film: soft 
 Colour world: amber-gold and violet skies, violet shadows, teal sea, crimson and orange foliage. Never a blue sky, never green trees.
 
 PAGE
-Landscape 3:2 page, 1536x1024 or larger. Exactly 4 panels: three panels side by side in the top half, the third one wider than the other two; one wide panel across the whole bottom half. Read left to right, top to bottom.
-Panels are perfect upright rectangles with straight edges, separated by plain cream gutters (#fff6e6). Nothing crosses from one panel into another, because each panel is shown separately by a moving camera.
-Every panel must work alone as a full-screen picture: complete background, clear focal point, no important detail in its bottom fifth (subtitles go there).
+Landscape 3:2 page, 1536x1024 or larger. Exactly 4 panels: three panels on top with slanted sides, the middle one a trapezoid widening downward; the whole bottom half is one perfectly level rectangle running off the page edges. Read left to right, top to bottom.
+Dynamic modern manga layout, not a comic-strip grid. Follow the panel shapes of the attached layout image: slanted trapezoids, uneven polygons, round panels and edge-to-edge panels, each with a clean dark navy border line and cream gutters (#fff6e6) between them.
+Energetic composition inside the panels: strong foreshortening, varied distance and camera height, diagonals that push the eye toward the next panel. Calm moments stay level and open.
+BREAKOUT: a figure named under BREAKOUT is drawn in front of its own panel border, with a crisp outline, spilling over the gutter exactly as described. It is one continuous body, never cut by the border line, never duplicated. Nothing else leaves its panel.
+Apart from the breakout, every panel must work alone as a full-screen picture: complete background, clear focal point, no important detail in its bottom fifth (subtitles go there), and no important detail hidden behind a breakout.
 No speech bubbles, no captions, no sound-effect lettering, no numbers, no watermark, no signature.
 No lettering of any kind anywhere on the page.
 
@@ -41,10 +43,14 @@ Panel 1: Sekar now sitting beside Bayu on the wing, leaning in with a grin, stre
 Panel 2: Close-up of the handshake: her bare hand black with oil, his clean flight glove, held firmly, black smudge spreading onto the glove.
 Panel 3: From behind: the two of them side by side on the wing, tea glasses in hand, facing the glowing sea and islands. Relaxed.
 Panel 4: The same scene from extremely far away and extremely high up: the whole island and apron tiny below, the aircraft a speck with two dots on its wing. Perfectly level, perfectly still, everything washed in calm amber monochrome, as if seen through amber glass. No device, no frame, no crosshair.
+
+BREAKOUT
+In Panel 1 Sekar's outstretched oily hand crosses the right border over the left edge of Panel 2. Nothing touches Panel 4: it is perfectly calm and closed.
 """
 
 PERIKSA HASILNYA SEBELUM DISIMPAN, ulangi kalau ada yang gagal (paling banyak 4 kali, lalu tunjukkan yang terbaik dan sebutkan kekurangannya):
-- Panelnya tepat 4, kotak lurus, urutannya benar, tidak ada gambar yang menyeberang ke panel lain.
+- Panelnya tepat 4, urutannya benar, bentuk dan kemiringannya mengikuti gambar tata letak.
+- Yang keluar dari garis panel hanya yang disebut di BREAKOUT, utuh, tidak terpotong garis, dan tidak menutupi wajah atau hal penting di panel lain.
 - Tokoh sama dengan gambar acuannya, dan sama di semua panel. Tangan dan jari wajar.
 - Mata Bayu tidak terlihat di panel mana pun.
 - Terasa pixel art dari game acuan, bukan ilustrasi halus. Tidak ada langit biru atau pohon hijau.
