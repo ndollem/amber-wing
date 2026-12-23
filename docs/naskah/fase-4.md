@@ -212,7 +212,7 @@ Tidak ada yang menuduh. Tetapi malam itu di ruang makan ada satu kursi kosong di
 
 ### Buka: padang garam, sore
 
-Sangat dekat: visor tua Bayu, dan di dalamnya dua matahari. Lalu sangat luas: sebuah jet kecil di atas cermin tanpa tepi, langit di atas dan langit di bawah. Tidak ada angin. Sebuah titik di cakrawala, dan pantulannya. Titik itu datang sendirian.
+Sangat dekat: kacamata tua Bayu, dan di setiap kacanya sebuah matahari. Lalu sangat luas: sebuah jet kecil di atas cermin tanpa tepi, langit di atas dan langit di bawah. Tidak ada angin. Sebuah titik di cakrawala, dan pantulannya. Titik itu datang sendirian.
 
 **ZAINAB** `4.3-01` *(lewat radio, tegas)*
 > **Hausa:** Karam, ka jira mu. Kada ka je kai kaɗai.
@@ -247,7 +247,7 @@ Radio berderau. Derau itu tidak acak. Ia naik dan turun, naik dan turun, naik.
 >
 > *I'm out. I've got nothing left.*
 
-Cermin berada tepat di atasnya, terbalik, kokpit menghadap kokpit, begitu dekat sampai Bayu bisa melihat pantulan helmnya sendiri di visor keemasan itu. Cincin muncul. Paling lambat dari semuanya. Di balik kaca, sosok itu mengangkat satu tangan dan menempelkan telapaknya ke dinding kokpit.
+Cermin berada tepat di atasnya, terbalik, kokpit menghadap kokpit, begitu dekat sampai Bayu bisa melihat pantulan kacamatanya sendiri di visor keemasan itu. Cincin muncul. Paling lambat dari semuanya. Di balik kaca, sosok itu mengangkat satu tangan dan menempelkan telapaknya ke dinding kokpit.
 
 Di lehernya, separuh tertutup, ada sepotong kain. Merah. Kusam.
 
@@ -310,9 +310,9 @@ Solheim mengangguk dan pergi. Marsekal menempelkan cap merah di atas map rekaman
 
 ### Buka: teras batu di atas lembah, sebelum matahari terbit
 
-Ratusan balon mengembang bersamaan di lembah gelap, menyala dari dalam satu per satu seperti lentera. Leyla Aksoy berdiri di tepi teras, rambutnya acak-acakan, memeluk koper kecil. Ia belum tidur berhari-hari. Bayu datang untuk menjemputnya. Leyla menatap helm itu, dan matanya langsung berair.
+Ratusan balon mengembang bersamaan di lembah gelap, menyala dari dalam satu per satu seperti lentera. Leyla Aksoy berdiri di tepi teras, rambutnya acak-acakan, memeluk koper kecil. Ia belum tidur berhari-hari. Bayu datang untuk menjemputnya. Leyla menatap topi dan kacamata itu, dan matanya langsung berair.
 
-**LEYLA** `4.4-01` *(menyentuh pinggiran helm itu dengan ujung jari, seperti menyentuh barang di museum)*
+**LEYLA** `4.4-01` *(menyentuh telinga topi itu dengan ujung jari, seperti menyentuh barang di museum)*
 > **Turki:** Demek sensin. Dosyanı yedi yıl okudum. // Seni hep küçük bir çocuk olarak düşündüm.
 >
 > Jadi ini kamu. Tujuh tahun saya membaca berkasmu. // Di kepala saya, kamu selalu anak kecil.
@@ -436,7 +436,7 @@ Pengawal memegang lengan Bayu. Saat lewat di depan Marsekal, Bayu berhenti. Mars
 
 ### Buka: penjara militer di gurun, malam
 
-Sel sempit. Kamera di luar jeruji, jadi Bayu selalu terpotong garis-garis besi. Ia duduk di lantai. Mereka mengambil lencananya, fotonya, kain merahnya. Helmnya dibiarkan, karena waktu mereka mencoba melepasnya ia tidak melawan, cuma memegangnya dengan dua tangan, dan sipir itu tidak tega.
+Sel sempit. Kamera di luar jeruji, jadi Bayu selalu terpotong garis-garis besi. Ia duduk di lantai. Mereka mengambil lencananya, fotonya, kain merahnya. Topi dan kacamatanya dibiarkan, karena waktu mereka mencoba melepasnya ia tidak melawan, cuma memegangnya dengan dua tangan, dan sipir itu tidak tega.
 
 Bunyi kunci. Yang masuk bukan sipir, melainkan nampan makanan yang terlalu besar, dan di belakangnya Sekar dengan seragam dapur kebesaran.
 
@@ -543,7 +543,7 @@ Pipit terparkir miring di pasir. Ombak. Sekar menyebar isi tasnya di atas jaket:
 >
 > *If we go there, they'll arrest you again.*
 
-Bayu melihat helm di pantulan kaca kokpit, helm tua di pesawat tua. Ia tertawa kecil, tanpa suara gembira.
+Bayu melihat dirinya di pantulan kaca kokpit, topi tua di pesawat tua. Ia tertawa kecil, tanpa suara gembira.
 
 **BAYU** `4.5-16` *(mengetuk panel mesin Pipit dua kali, seperti mengetuk pintu tetangga)*
 > Ya sudah. Siap gugur lagi.

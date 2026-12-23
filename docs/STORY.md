@@ -259,5 +259,5 @@ Risiko terbesar adalah **jumlah bentang alam**, sekitar 20 lokasi. Cara menekann
 
 1. **Tingkat gelap**: twist dipertahankan sepenuhnya, tanpa gambar eksplisit.
 2. **Negara**: negara dan tempat asli, lembaga dan pejabat fiktif, tidak ada negara yang jadi penjahat.
-3. **Protagonis**: tetap Bayu, karena petunjuk "Baju" bergantung pada namanya. Laki-laki, bersuara seperti tokoh lain, wajah tertutup helm sampai akhir cerita.
+3. **Protagonis**: tetap Bayu, karena petunjuk "Baju" bergantung pada namanya. Laki-laki, bersuara seperti tokoh lain, matanya tersembunyi di balik kacamata terbang sampai akhir cerita.
 4. **Panjang**: 30 misi.

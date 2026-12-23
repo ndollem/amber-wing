@@ -30,7 +30,7 @@ Tangannya gemetar saat mengangkat visor itu.
 
 Kamera tepat di atas kepala Bayu. Untuk pertama kalinya sejak akademi, ia terlihat kecil. Lantai hanggar menjauh ke segala arah.
 
-Raka. Lebih kurus, pucat, ada darah di sudut mulutnya. Matanya mencari-cari, lalu menemukan penutup kepala tua itu, dan ia tersenyum.
+Raka. Lebih kurus, pucat, ada darah di sudut mulutnya. Matanya mencari-cari, lalu menemukan topi dan kacamata tua itu, dan ia tersenyum.
 
 **RAKA** `6.0-01` *(suaranya serak karena lama tidak dipakai untuk didengar)*
 > Nah... akhirnya. Aku memanggilmu berbulan-bulan, Karam. // Kenapa kamu nggak pernah jawab?
@@ -162,7 +162,7 @@ Lama sekali tidak ada yang bicara.
 >
 > *Nineteen days. According to their records, the sun goes in nineteen days. // The five pieces of damar in your jet aren't machines, Bayu. // They're seeds. We can grow the umbrella back.*
 
-Bayu bangkit. Ia memungut penutup kepalanya yang tua. Di sudut layar, huruf-huruf baru muncul satu per satu:
+Bayu bangkit. Ia menarik kacamatanya kembali ke tempatnya. Pipinya basah. Di sudut layar, huruf-huruf baru muncul satu per satu:
 
 **Diselamatkan: 0**
 
@@ -696,7 +696,7 @@ Ia masuk ke pita hijau. Selama dua puluh sembilan misi, inilah saatnya menekan.
 
 *Pemain tidak menekan apa pun.*
 
-Napas di dalam penutup kepala itu melambat. Tangan bersarung melepaskan tuas, dan berpindah ke saku dada.
+Napasnya melambat. Mulutnya yang tegang perlahan melunak. Tangan bersarung melepaskan tuas, dan berpindah ke saku dada.
 
 **BAYU** `6.5-13` *(sangat tenang. Kata yang sama, dan akhirnya berarti)*
 > Siap.
@@ -717,14 +717,14 @@ Sebuah garis halus melintasi layar. Lalu cabangnya. Cahaya menerobos dari retaka
 
 Hutan. Hijau. Hijau di mana-mana, hijau yang basah dan berisik oleh burung. Pohon-pohon yang selama seluruh game berwarna merah. Langit di atasnya biru muda, lembut, dengan awan yang biasa saja. Tidak ada cincin.
 
-Pipit tersangkut di dahan sebuah pohon raksasa yang tumbuh mengelilinginya. Bayu jatuh terduduk di lumut, batuk, tertawa. Ia melepas penutup kepalanya. Kamera berputar pelan, dan **kita melihat wajahnya untuk pertama kali**. Wajah yang biasa. Muda. Ada bekas tekanan kacamata di pipinya. Ia menyipit karena matahari, dan membiarkannya.
+Pipit tersangkut di dahan sebuah pohon raksasa yang tumbuh mengelilinginya. Bayu jatuh terduduk di lumut, batuk, tertawa. Ia mendorong kacamatanya ke atas, lalu melepas topinya. Kamera berputar pelan, dan **kita melihat matanya untuk pertama kali**. Mata yang biasa. Cokelat. Muda. Ada bekas tekanan kacamata di pipinya. Ia menyipit karena matahari, dan membiarkannya.
 
 Di seluruh pulau, suara retakan kecil di mana-mana, seperti es di gelas. Sekar terhuyung keluar dari cahaya, tangannya menyelesaikan gerakannya: membetulkan kacamata.
 
-**SEKAR** `6.5-14` *(berkedip-kedip, melihat Bayu, melihat wajahnya)*
-> ...Oh. Jadi mukamu begitu.
+**SEKAR** `6.5-14` *(berkedip-kedip, melihat Bayu, melihat matanya)*
+> ...Oh. Jadi matamu begitu.
 >
-> *...Oh. So that's what you look like.*
+> *...Oh. So those are your eyes.*
 
 Sebelum Bayu sempat menjawab, ia menunjuk ke arah pantai. Laut sedang surut. Sebuah kapal tua berkarat tergeletak miring di pasir, berumut, dan orang-orang turun darinya dengan tangga tali: laki-laki berpeci, perempuan berkebaya, anak-anak. Bingung. Hidup.
 

@@ -30,7 +30,7 @@ Jarum berhenti. Gelombang laut. Di geladak Meridian, puluhan bendera berkibar di
 
 Tiga minggu setelah akademi jatuh. Bayu berdiri dengan satu tas dan sebuah amplop. Lencana elang di dada, kain merah di pergelangan kiri. Sekar di sampingnya, menarik kotak alatnya yang rodanya tinggal tiga. Di depan mereka terparkir lima jet dengan lima bentuk berbeda, seperti barang sisa. Seorang perempuan jangkung bermantel panjang membaca surat itu sampai habis, melipatnya, lalu baru mengangkat wajah.
 
-**ZAINAB** `3.1-01` *(menilai mereka dari sepatu sampai helm, tanpa tersenyum dan tanpa meremehkan)*
+**ZAINAB** `3.1-01` *(menilai mereka dari sepatu sampai topi, tanpa tersenyum dan tanpa meremehkan)*
 > **Hausa:** Sannu da zuwa. Ni ce Kyaftin Zainab Bello. // A nan, ba ma tambayar daga ina kuka fito. Muna tambayar ko za ku dawo.
 >
 > Selamat datang. Saya Kapten Zainab Bello. // Di sini kami tidak bertanya kalian dari mana. Kami bertanya apakah kalian akan pulang.
@@ -39,12 +39,12 @@ Tiga minggu setelah akademi jatuh. Bayu berdiri dengan satu tas dan sebuah amplo
 
 Dari atas sayap sebuah jet, seorang laki-laki berbaret miring melipat tangan. Ia mengunyah tusuk gigi.
 
-**COLE** `3.1-02` *(menunjuk helm Bayu dengan tusuk giginya)*
-> **Inggris:** That's what they sent us? We asked for a pilot and got a kid with a bucket on his head.
+**COLE** `3.1-02` *(menunjuk topi Bayu dengan tusuk giginya)*
+> **Inggris:** That's what they sent us? We asked for a pilot and got a kid in his grandpa's hat.
 >
-> Itu kiriman mereka? Kita minta pilot, yang datang anak kecil pakai ember di kepala.
+> Itu kiriman mereka? Kita minta pilot, yang datang anak kecil pakai topi kakeknya.
 >
-> *That's what they sent us? We asked for a pilot and got a kid with a bucket on his head.*
+> *That's what they sent us? We asked for a pilot and got a kid in his grandpa's hat.*
 
 **MATEO** `3.1-03` *(muncul dari belakang Bayu, memeluk bahunya seolah sudah kenal sepuluh tahun)*
 > **Spanyol:** No le hagas caso. A mí me dijo "el gordito del gorro" durante un mes. // ¿Ya comiste? Tienes cara de no haber comido.
@@ -267,7 +267,7 @@ Sekar berhenti mengetik. Ia memutar layar itu ke arah Bayu. Rekamannya berjalan:
 >
 > *What ring? I built your HUD, Bayu. // There has never been a ring on it.*
 
-Kamera mendekat ke helm Bayu, tetapi latar di belakangnya menjauh: hanggar meregang jadi panjang sekali. Suara mesin las hilang. Tangannya naik menyentuh visor.
+Kamera mendekat ke wajah Bayu, mulutnya terbuka tanpa suara, tetapi latar di belakangnya menjauh: hanggar meregang jadi panjang sekali. Suara mesin las hilang. Tangannya naik menyentuh kacamatanya, seolah jawabannya ada di sana.
 
 Tepuk tangan pelan memecah semuanya. Seorang perempuan berjas panjang abu-abu berdiri di pintu, diapit pengawal, segelas air di tangan yang tidak ia minum. Zainab di belakangnya, rahangnya mengeras.
 
@@ -278,7 +278,7 @@ Tepuk tangan pelan memecah semuanya. Seorang perempuan berjas panjang abu-abu be
 >
 > *Good work. The Directorate will take it from here. // And whatever you saw tonight, you did not see.*
 
-Pengawal mulai menutup bangkai itu dengan terpal. Solheim lewat di depan Bayu, dan berhenti setengah langkah. Ia menatap helm tua itu sedikit terlalu lama, lalu berjalan lagi.
+Pengawal mulai menutup bangkai itu dengan terpal. Solheim lewat di depan Bayu, dan berhenti setengah langkah. Ia menatap topi tua itu sedikit terlalu lama, lalu berjalan lagi.
 
 Saat semua orang memandang Solheim, Sekar menjatuhkan obengnya, memungutnya, dan bersama obeng itu masuk pula sepotong inti amber sebesar biji salak ke saku celemeknya. Cahayanya berdenyut sekali dari balik kain. **Direktur itu mengenal Bayu dari mana?**
 
@@ -778,7 +778,7 @@ Cole berdiri di depan Bayu. Ia melepas tusuk gigi dari mulutnya, dan itu tidak p
 >
 > *I'll tell you if I don't understand.*
 
-Cole tertawa dan memeluknya, helm tua itu terbentur dagunya.
+Cole tertawa dan memeluknya, kacamata tua itu terbentur dagunya.
 
 Agak jauh dari api, Sekar menyusuri bangkai Lumbung dengan senter. Pecahan damar berderak di bawah sepatunya. Cahaya senternya menyapu puing, melewati sesuatu, berhenti, lalu kembali. Ia jongkok. Di atas pasir tergeletak sebuah sepatu anak. Cuma sebelah. Bersih, sama sekali tidak terbakar.
 
@@ -800,7 +800,7 @@ Dari arah api terdengar nyanyian. Sekar memungut sepatu itu, ragu, lalu memasukk
 | 3.1, "siap" diterjemahkan "mengerti" | Kecelakaan budaya | Seluruh perang adalah kesalahan yang sama (pembuka Fase 6) |
 | 3.1-15 dan 3.3-11, diam bukan berarti setuju | Pelajaran tim | Kesalahan Penjaga: mereka mengira diam berarti "ya" |
 | 3.2-12, tidak ada cincin di HUD | Misteri tentang Bayu | 6.1 |
-| 3.2, Solheim menatap helm Bayu | Direktur dingin | 4.4 dan pembuka Fase 6 |
+| 3.2, Solheim menatap topi tua Bayu | Direktur dingin | 4.4 dan pembuka Fase 6 |
 | 3.4-07 dan 3.4-12, sektor empat | Kesalahan layar | 6.2: di sanalah anak-anak Zainab |
 | 3.4-08, "tidur yang nyenyak" | Perpisahan | 6.2: mereka memang tidur |
 | 3.6-02, "lumbung yang penuh" | Julukan | Pembuka Fase 6: 41.000 orang |
