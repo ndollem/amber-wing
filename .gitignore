@@ -2,3 +2,4 @@ node_modules
 dist
 manga/**/vo/wav/
 manga/**/vo/uji-*.mp3
+__pycache__/

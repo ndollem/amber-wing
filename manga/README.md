@@ -133,6 +133,36 @@ manga/
 
 Yang diedit hanya `gaya.json` dan `adegan.json`, lalu `python3 tools/manga.py`. Gambar masuk lewat branch `codex/manga` dan digabungkan di sini. Suara masuk lewat branch `antigravity/vo`.
 
+## Daftar cutscene untuk game
+`manga/daftar-cutscene.json` menghubungkan gambar, suara, dan waktu. Kuncinya sama dengan nama cutscene di game: `0-prolog`, `1.1-buka`, `1.1-tutup`, sampai `1.5-tutup`. Dibuat otomatis, jangan diedit.
+
+| Isi | Arti |
+|---|---|
+| `siap` | Semua gambar dan suaranya sudah ada. Selama `false`, game memakai cutscene lama |
+| `gambar_lengkap`, `audio_lengkap` | Status terpisah. `ada` di tiap berkas untuk rinciannya |
+| `gambar` | Daftar lembar. Panel menunjuk ke sini lewat nomor urut (mulai 0) |
+| `audio` | Diputar berurutan mulai detik `mulai`. `1.5-tutup` punya dua rekaman |
+| `audio[].potongan` | Waktu tiap potongan dan panel yang dicakupnya |
+| `panel` | Urutan tayang: `mulai`, `selesai`, `bentuk` (sudut panel), `kotak` (x, y, lebar, tinggi untuk bingkai kamera), `masuk`, `gerak`, `subtitle` dua bahasa beserta waktunya |
+| `panel[].layar_hitam` | Panel tanpa gambar, dibuat lewat kode |
+| `waktu_dari_suara` | `false` berarti waktunya masih perkiraan dari banyaknya kata |
+| `catatan` | Hal yang perlu diperiksa mata, misalnya jeda yang tidak jelas |
+
+- Bentuk panel diukur dari gambar jadi kalau sudah ada, dan memakai rancangan kalau belum.
+- Untuk tokoh yang keluar garis: biarkan sela krem terlihat, dan tutup hanya panel yang belum tayang memakai `bentuk`-nya. Bagian tokoh yang masuk ke panel berikutnya baru tampak saat panel itu dibuka.
+
+### Memperbarui saat gambar atau suara baru masuk
+Branch ini menjadi tempat berkumpul. CX dan Antigravity tetap bekerja di branch masing-masing, dan game cukup mengambil dari sini.
+
+```text
+git fetch origin
+git merge origin/codex/manga          (gambar baru)
+git merge origin/antigravity/vo       (suara baru, kalau branch-nya sudah ada)
+python3 tools/daftar.py
+```
+
+Berat gambar Fase 1 untuk game kira-kira 48 MB sebagai WebP lossless, atau 11 MB sebagai WebP kualitas 92. Dihitung dari tiga lembar pertama. Gambar dan suara sebaiknya menjadi berkas terpisah di `public/`, tidak ditanam ke dalam satu HTML.
+
 ## Untuk pemutar (tahap 5)
 - **Peta panel.** Bentuk panel di `gaya.json` hanya rancangan. Setelah gambar masuk, tiap lembar mendapat `lembar-N-peta.png`: setiap pixel diberi nomor panel pemiliknya, mengikuti garis gambar yang sebenarnya, termasuk bagian tokoh yang keluar dari panel. Jadi panel miring, bundar, dan tokoh yang menembus garis dibuka dengan cara yang sama.
 - Tokoh yang keluar hanya boleh masuk ke panel **sesudahnya** atau ke tepi halaman. Bagian itu ikut terbuka bersama panelnya dan tetap di depan saat panel berikutnya dibuka, sehingga tidak ada lubang atau bocoran.

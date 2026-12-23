@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Buat manga/daftar-cutscene.json: penghubung gambar, suara, dan waktu untuk pemutar cutscene di game.
+Pakai: python3 tools/daftar.py   (butuh Pillow, numpy, dan ffmpeg kalau suaranya sudah ada)
+Hanya membaca yang ada: adegan.json, vo-potongan.json, gaya.json, lembar-N.png, vo/. Aman dijalankan kapan saja."""
+import glob, itertools, json, math, os, re, subprocess
+import numpy as np
+from PIL import Image
+import manga as mg
+
+M, LAJU = mg.M, 8000
+MASUK = {'reveal', 'geser', 'potong', 'banting', 'zoom-cepat'}
+NAMA = {'prolog': '', 'pembuka': '-buka', 'penutup': '-tutup'}
+JEDA_REKAMAN = 1.1  # antara dua rekaman dalam satu cutscene
+
+def ukur(png, bentuk):
+    """cocokkan panel rancangan dengan gambar jadi: sisi panel = garis gelap dengan sela krem tepat di luarnya. Hasil dalam persen, dan jumlah sisi yang tidak ketemu"""
+    im = np.asarray(Image.open(png).convert('RGB')).astype(int); H, W = im.shape[:2]; hasil, gagal = [], 0
+    peta = lambda warna, batas: np.pad(np.abs(im - warna).sum(2) < batas, 60, constant_values=False)
+    gelap, krem = peta([28, 30, 57], 110), peta([255, 246, 230], 45)
+    # garis tepinya setebal beberapa pixel: cukup salah satu dari tiga pixel yang gelap
+    gelap = gelap | np.roll(gelap, 1, 0) | np.roll(gelap, -1, 0) | np.roll(gelap, 1, 1) | np.roll(gelap, -1, 1)
+    def nilai(q, luar):
+        def ambil(m, z): return m[z[:, 1].round().astype(int).clip(-60, H + 59) + 60, z[:, 0].round().astype(int).clip(-60, W + 59) + 60]
+        o = q + luar * 9; tepi = (o[:, 0] < 0) | (o[:, 0] >= W) | (o[:, 1] < 0) | (o[:, 1] >= H)  # panel penuh sampai tepi halaman
+        return (ambil(gelap, q) & (ambil(krem, o) | tepi)).mean()
+    for b in bentuk:
+        p = np.array(mg.titik(b)) * [W / 100, H / 100]
+        if isinstance(b, dict):
+            sudut = np.linspace(0, 2 * math.pi, 120, endpoint=False); u = np.stack([np.cos(sudut), np.sin(sudut)], 1); x, y, r = b['bulat'][0] * W / 100, b['bulat'][1] * H / 100, b['bulat'][2] * H / 100; best = (0, x, y, r)
+            for langkah, jauh in ((5, 60), (1, 5)):
+                _, x, y, r = best
+                for dx, dy, dr in itertools.product(range(-jauh, jauh + 1, langkah), range(-jauh, jauh + 1, langkah), range(-min(jauh, 30), min(jauh, 30) + 1, langkah)):
+                    s = nilai(np.array([x + dx, y + dy]) + u * (r + dr), u)
+                    if s > best[0]: best = (s, x + dx, y + dy, r + dr)
+            if best[0] < .3: gagal += 1; hasil.append(p)
+            else: hasil.append(np.array(best[1:3]) + u[::2] * best[3])
+            continue
+        garis = []; tengah = p.mean(0)
+        for a, c in zip(p, np.roll(p, -1, 0)):
+            n = np.array([-(c - a)[1], (c - a)[0]]) / np.linalg.norm(c - a); n = -n if n @ (tengah - a) > 0 else n; t = np.linspace(.05, .95, 80)[:, None]; best = (0, 0, 0)
+            for langkah, jauh in ((4, 48), (1, 4)):
+                _, ka, kc = best
+                for da, dc in itertools.product(range(-jauh, jauh + 1, langkah), repeat=2):
+                    x, y = a + n * (ka + da), c + n * (kc + dc); s = nilai(x + t * (y - x), n) - .0006 * (abs(ka + da) + abs(kc + dc))
+                    if s > best[0]: best = (s, ka + da, kc + dc)
+            if best[0] < .3: gagal += 1; best = (0, 0, 0)
+            garis.append((a + n * best[1], c + n * best[2]))
+        sudut = []
+        for (a, b1), (c, d) in zip([garis[-1]] + garis[:-1], garis):  # sudut = perpotongan sisi sebelumnya dengan sisi ini
+            u, v = b1 - a, d - c; k = u[0] * v[1] - u[1] * v[0]; w = c - a
+            sudut.append(a + u * ((w[0] * v[1] - w[1] * v[0]) / k) if abs(k) > 1e-6 else c)
+        hasil.append(np.array(sudut))
+    return [[[round(min(max(float(x) * 100 / W, 0), 100), 2), round(min(max(float(y) * 100 / H, 0), 100), 2)] for x, y in p] for p in hasil], gagal
+
+def hening(mp3):
+    """tengah tiap jeda (detik) dan panjangnya, dari suara satu potongan"""
+    x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', mp3, '-f', 's16le', '-ac', '1', '-ar', str(LAJU), '-'], check=True, capture_output=True).stdout, np.int16).astype(float)
+    n = LAJU // 50; e = np.abs(x[:len(x) // n * n].reshape(-1, n)).max(1); sepi = e < max(150, .04 * e.max()); out = []
+    for k, g in itertools.groupby(range(len(sepi)), lambda i: sepi[i]):
+        g = list(g)
+        if k and len(g) >= 8 and g[0] > 0 and g[-1] < len(sepi) - 1: out.append(((g[0] + g[-1] + 1) / 2 / 50, len(g) / 50))
+    return out
+
+def ganti(ucapan, lama, jeda):
+    """waktu pergantian panel di dalam satu potongan: jeda yang paling dekat dengan perkiraan dari banyaknya kata, berurutan"""
+    bobot = [mg.detik(t) + (j if i < len(ucapan) - 1 else 0) for i, (_, t, j) in enumerate(ucapan)]; kira = [lama * sum(bobot[:i + 1]) / sum(bobot) for i in range(len(bobot) - 1)]
+    if len(jeda) < len(kira): return kira, False
+    pilih = min(itertools.combinations(jeda, len(kira)), key=lambda c: sum(abs(x - k) - 2 * min(p, 1) for (x, p), k in zip(c, kira)))
+    return [x for x, _ in pilih], all(abs(x - k) < max(1.5, .2 * lama) for (x, _), k in zip(pilih, kira))
+
+def cutscene(d, a, pot, nama, isi):
+    """isi: daftar (bagian, [(lembar, nomor panel, data panel)])"""
+    misi = os.path.relpath(d, M); gambar = sorted({n for _, x in isi for n, _, p in x if 'kode' not in p}); panel, audio = [], []; mulai = 0.0; catatan = []; bentuk = {}
+    for n in gambar:
+        png = f'{d}/lembar-{n}.png'; t = mg.G['tata'][a['lembar'][n - 1]['tata']]['bentuk']
+        if os.path.exists(png):
+            bentuk[n], g = ukur(png, t)
+            if g: catatan.append(f'lembar-{n}: {g} sisi panel tidak ketemu di gambar, memakai rancangan')
+        else: bentuk[n] = [[[round(x, 2), round(y, 2)] for x, y in mg.titik(b)] for b in t]
+    for bagian, daftar in isi:
+        ucap = mg.ucapan({bagian: daftar})[bagian]; waktu = {}; mp3 = f'{d}/vo/{bagian}.mp3'; f = f'{d}/vo/waktu.json'
+        nyata = json.load(open(f)).get(bagian) if os.path.exists(f) and os.path.exists(mp3) else None; bag = [o for o in pot if o['cutscene'] == bagian]; jalan = 0.0; potongan = []
+        if nyata and [x['panel'] for x in nyata] != [o['panel'] for o in bag]: catatan.append(f'{bagian}: susunan suara tidak cocok dengan naskah, dianggap belum ada'); nyata = None
+        for k, o in enumerate(bag):
+            u = [x for x in ucap if x[0] in o['panel']]; lama = nyata[k]['selesai'] - nyata[k]['mulai'] if nyata else sum(mg.detik(t) + j for _, t, j in u) - u[-1][2]
+            awal = nyata[k]['mulai'] if nyata else jalan; f = f'{d}/vo/potongan/{o["berkas"]}.mp3'
+            batas, yakin = ganti(u, lama, hening(f) if nyata and os.path.exists(f) and len(u) > 1 else [])
+            if nyata and len(u) > 1 and not yakin: catatan.append(f'{o["berkas"]}: pergantian panel dikira-kira, jedanya tidak jelas')
+            for (kode, _, _), x in zip(u, [0] + batas): waktu[kode] = awal + x
+            jalan = awal + lama + o['jeda_sesudah']; potongan.append({'berkas': f'manga/{misi}/vo/potongan/{o["berkas"]}.mp3', 'panel': o['panel'], 'mulai': round(mulai + awal, 2), 'selesai': round(mulai + awal + lama, 2)})
+        kode = [k for k, _, _ in ucap]; akhir = jalan
+        for n, i, p in daftar:
+            k = f'L{n}P{i}'; urut = kode.index(k); t0 = mulai + waktu[k]; ujung = waktu[kode[urut + 1]] if urut + 1 < len(kode) else akhir + p.get('hening', 0); t1 = mulai + ujung; v = p['vo'][0]
+            baris = [[mg.bersih(q) for q in v[b].split('//')] for b in ('id', 'en')]; panjang = [len(q) for q in baris[0]]; s = []
+            for m, (x, y) in enumerate(zip(*baris)): s.append({'mulai': round(t0 + (t1 - t0 - p.get('hening', 0) * .5) * sum(panjang[:m]) / sum(panjang), 2), 'id': x, 'en': y})
+            isi_ = {'kode': k, 'mulai': round(t0, 2), 'selesai': round(t1, 2), 'masuk': next((x for x in p['kamera'] if x in MASUK), 'potong'), 'gerak': [x for x in p['kamera'] if x not in MASUK], 'subtitle': s}
+            if 'kode' in p: isi_['layar_hitam'] = p['kode']
+            else:
+                b = bentuk[n][i - 1]; xs, ys = zip(*b); isi_ |= {'gambar': gambar.index(n), 'bentuk': b, 'kotak': [min(xs), min(ys), round(max(xs) - min(xs), 2), round(max(ys) - min(ys), 2)]}
+            panel.append(isi_)
+        ada = bool(nyata); audio.append({'berkas': f'manga/{misi}/vo/{bagian}.mp3', 'ada': ada, 'mulai': round(mulai, 2), 'potongan': potongan})
+        mulai = panel[-1]['selesai'] + JEDA_REKAMAN
+    # panel terakhir sebuah rekaman bertahan sampai rekaman berikutnya mulai
+    for x, y in zip(panel, panel[1:]): x['selesai'] = y['mulai']
+    g = [{'berkas': f'manga/{misi}/lembar-{n}.png', 'ada': os.path.exists(f'{d}/lembar-{n}.png')} for n in gambar]
+    return {'siap': all(x['ada'] for x in g + audio), 'gambar_lengkap': all(x['ada'] for x in g), 'audio_lengkap': all(x['ada'] for x in audio), 'waktu_dari_suara': all(x['ada'] for x in audio), 'lama': panel[-1]['selesai'], 'catatan': catatan, 'gambar': g, 'audio': audio, 'panel': panel}
+
+if __name__ == '__main__':
+    out = {}
+    for f in sorted(glob.glob(f'{M}/fase-*/*/adegan.json')):
+        d = os.path.dirname(f); a = json.load(open(f)); pot = json.load(open(f'{d}/vo-potongan.json'))['potongan']; misi = os.path.basename(d); kelompok = {}; bagian = None
+        for n, h in enumerate(a['lembar'], 1):
+            for i, p in enumerate(h['panel'], 1):
+                if 'bagian' in p: bagian = p['bagian']
+                kelompok.setdefault(misi + NAMA[re.sub(r'-\d+$', '', bagian)], {}).setdefault(bagian, []).append((n, i, p))
+        for nama, isi in kelompok.items(): out[nama] = cutscene(d, a, pot, nama, list(isi.items()))
+    json.dump({'versi': 1, 'satuan': 'waktu dalam detik sejak cutscene mulai; bentuk dan kotak dalam persen lebar dan tinggi gambar', 'cutscene': out}, open(f'{M}/daftar-cutscene.json', 'w'), ensure_ascii=False, indent=1)
+    for k, c in out.items(): print(f"{k:10} {'SIAP ' if c['siap'] else 'belum'} gambar {sum(x['ada'] for x in c['gambar'])}/{len(c['gambar'])}, suara {sum(x['ada'] for x in c['audio'])}/{len(c['audio'])}, {len(c['panel'])} panel, {c['lama']:.0f} detik", *c['catatan'], sep='\n  ' if c['catatan'] else ' ')

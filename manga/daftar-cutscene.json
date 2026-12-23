@@ -1,0 +1,9118 @@
+{
+ "versi": 1,
+ "satuan": "waktu dalam detik sejak cutscene mulai; bentuk dan kotak dalam persen lebar dan tinggi gambar",
+ "cutscene": {
+  "0-prolog": {
+   "siap": false,
+   "gambar_lengkap": false,
+   "audio_lengkap": false,
+   "waktu_dari_suara": false,
+   "lama": 101.82,
+   "catatan": [],
+   "gambar": [
+    {
+     "berkas": "manga/fase-1/0-prolog/lembar-1.png",
+     "ada": false
+    },
+    {
+     "berkas": "manga/fase-1/0-prolog/lembar-2.png",
+     "ada": false
+    }
+   ],
+   "audio": [
+    {
+     "berkas": "manga/fase-1/0-prolog/vo/prolog.mp3",
+     "ada": false,
+     "mulai": 0.0,
+     "potongan": [
+      {
+       "berkas": "manga/fase-1/0-prolog/vo/potongan/prolog-01_L1P1-L1P3.mp3",
+       "panel": [
+        "L1P1",
+        "L1P2",
+        "L1P3"
+       ],
+       "mulai": 0.0,
+       "selesai": 17.26
+      },
+      {
+       "berkas": "manga/fase-1/0-prolog/vo/potongan/prolog-02_L1P4-L1P5.mp3",
+       "panel": [
+        "L1P4",
+        "L1P5"
+       ],
+       "mulai": 17.71,
+       "selesai": 28.36
+      },
+      {
+       "berkas": "manga/fase-1/0-prolog/vo/potongan/prolog-03_L1P6-L1P8.mp3",
+       "panel": [
+        "L1P6",
+        "L1P7",
+        "L1P8"
+       ],
+       "mulai": 28.81,
+       "selesai": 41.07
+      },
+      {
+       "berkas": "manga/fase-1/0-prolog/vo/potongan/prolog-04_L1P9-L2P1.mp3",
+       "panel": [
+        "L1P9",
+        "L2P1"
+       ],
+       "mulai": 42.17,
+       "selesai": 52.17
+      },
+      {
+       "berkas": "manga/fase-1/0-prolog/vo/potongan/prolog-05_L2P2-L2P3.mp3",
+       "panel": [
+        "L2P2",
+        "L2P3"
+       ],
+       "mulai": 53.27,
+       "selesai": 62.81
+      },
+      {
+       "berkas": "manga/fase-1/0-prolog/vo/potongan/prolog-06_L2P4-L2P6.mp3",
+       "panel": [
+        "L2P4",
+        "L2P5",
+        "L2P6"
+       ],
+       "mulai": 63.91,
+       "selesai": 77.99
+      },
+      {
+       "berkas": "manga/fase-1/0-prolog/vo/potongan/prolog-07_L2P7-L2P7.mp3",
+       "panel": [
+        "L2P7"
+       ],
+       "mulai": 78.44,
+       "selesai": 84.8
+      },
+      {
+       "berkas": "manga/fase-1/0-prolog/vo/potongan/prolog-08_L2P8-L2P9.mp3",
+       "panel": [
+        "L2P8",
+        "L2P9"
+       ],
+       "mulai": 85.9,
+       "selesai": 93.17
+      },
+      {
+       "berkas": "manga/fase-1/0-prolog/vo/potongan/prolog-09_L2P10-L2P10.mp3",
+       "panel": [
+        "L2P10"
+       ],
+       "mulai": 94.27,
+       "selesai": 98.82
+      }
+     ]
+    }
+   ],
+   "panel": [
+    {
+     "kode": "L1P1",
+     "mulai": 0.0,
+     "selesai": 2.72,
+     "masuk": "reveal",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 0.0,
+       "id": "Malam itu laut sedang mengamuk.",
+       "en": "That night, the sea was raging."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       2.0,
+       3.0
+      ],
+      [
+       44.2,
+       3.0
+      ],
+      [
+       40.3,
+       29.8
+      ],
+      [
+       2.0,
+       31.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      3.0,
+      42.2,
+      28.8
+     ]
+    },
+    {
+     "kode": "L1P2",
+     "mulai": 2.72,
+     "selesai": 9.08,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 2.72,
+       "id": "Air merayap naik ke geladak, dan membawa pergi sepatu seorang anak.",
+       "en": "Water crept up onto the deck and carried off a child's shoe."
+      },
+      {
+       "mulai": 8.05,
+       "id": "Cuma sebelah.",
+       "en": "Just the one."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       45.8,
+       3.0
+      ],
+      [
+       71.2,
+       3.0
+      ],
+      [
+       73.9,
+       28.1
+      ],
+      [
+       41.9,
+       29.7
+      ]
+     ],
+     "kotak": [
+      41.9,
+      3.0,
+      32.0,
+      26.7
+     ]
+    },
+    {
+     "kode": "L1P3",
+     "mulai": 9.08,
+     "selesai": 17.71,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 9.08,
+       "id": "Yang aneh, radio tua di dinding masih saja menyala.",
+       "en": "Strangely, the old radio on the wall was still playing."
+      },
+      {
+       "mulai": 13.27,
+       "id": "Lagunya tenang sekali, seolah di luar tidak ada badai.",
+       "en": "Such a calm song, as if there were no storm outside."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       72.8,
+       3.0
+      ],
+      [
+       98.0,
+       3.0
+      ],
+      [
+       98.0,
+       26.8
+      ],
+      [
+       75.5,
+       28.0
+      ]
+     ],
+     "kotak": [
+      72.8,
+      3.0,
+      25.2,
+      25.0
+     ]
+    },
+    {
+     "kode": "L1P4",
+     "mulai": 17.71,
+     "selesai": 21.09,
+     "masuk": "potong",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 17.71,
+       "id": "\"Laut menyimpan nama, angin membawanya...\"",
+       "en": "\"The sea will keep a name, the wind will bring it...\""
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       2.0,
+       34.2
+      ],
+      [
+       34.0,
+       32.5
+      ],
+      [
+       30.4,
+       62.0
+      ],
+      [
+       2.0,
+       60.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      32.5,
+      32.0,
+      29.5
+     ]
+    },
+    {
+     "kode": "L1P5",
+     "mulai": 21.09,
+     "selesai": 28.81,
+     "masuk": "reveal",
+     "gerak": [
+      "goyang-halus"
+     ],
+     "subtitle": [
+      {
+       "mulai": 21.09,
+       "id": "Di sudut geladak, seorang ibu mengikat anaknya ke tubuhnya sendiri,",
+       "en": "In a corner of the deck, a mother tied her child to her own body"
+      },
+      {
+       "mulai": 25.71,
+       "id": "dengan selendang. Dua lilitan, lalu disimpul.",
+       "en": "with her shawl. Wrapped twice, then knotted."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       35.6,
+       32.5
+      ],
+      [
+       63.3,
+       31.0
+      ],
+      [
+       67.1,
+       63.5
+      ],
+      [
+       32.0,
+       62.1
+      ]
+     ],
+     "kotak": [
+      32.0,
+      31.0,
+      35.1,
+      32.5
+     ]
+    },
+    {
+     "kode": "L1P6",
+     "mulai": 28.81,
+     "selesai": 34.71,
+     "masuk": "zoom-cepat",
+     "gerak": [
+      "goyang-halus"
+     ],
+     "subtitle": [
+      {
+       "mulai": 28.81,
+       "id": "\"Sini, pegang Ibu yang kuat. Jangan lepas, ya, apa pun yang terjadi.\"",
+       "en": "\"Come here, hold on to me tight. Don't let go, all right? Whatever happens.\""
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       64.9,
+       30.9
+      ],
+      [
+       98.0,
+       29.2
+      ],
+      [
+       98.0,
+       64.8
+      ],
+      [
+       68.8,
+       63.6
+      ]
+     ],
+     "kotak": [
+      64.9,
+      29.2,
+      33.1,
+      35.6
+     ]
+    },
+    {
+     "kode": "L1P7",
+     "mulai": 34.71,
+     "selesai": 36.98,
+     "masuk": "banting",
+     "gerak": [
+      "goyang-kuat"
+     ],
+     "subtitle": [
+      {
+       "mulai": 34.71,
+       "id": "Lalu kapal itu miring...",
+       "en": "Then the ship tilted..."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       2.0,
+       63.2
+      ],
+      [
+       28.2,
+       64.3
+      ],
+      [
+       33.2,
+       97.0
+      ],
+      [
+       2.0,
+       97.0
+      ]
+     ],
+     "kotak": [
+      2.0,
+      63.2,
+      31.2,
+      33.8
+     ]
+    },
+    {
+     "kode": "L1P8",
+     "mulai": 36.98,
+     "selesai": 42.17,
+     "masuk": "potong",
+     "gerak": [
+      "naik-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 36.98,
+       "id": "...dan laut berdiri tegak di depan mereka, seperti dinding.",
+       "en": "...and the sea stood up before them like a wall."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       29.9,
+       64.4
+      ],
+      [
+       61.9,
+       65.7
+      ],
+      [
+       57.2,
+       97.0
+      ],
+      [
+       34.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      29.9,
+      64.4,
+      32.0,
+      32.6
+     ]
+    },
+    {
+     "kode": "L1P9",
+     "mulai": 42.17,
+     "selesai": 48.08,
+     "masuk": "reveal",
+     "gerak": [
+      "turun-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 42.17,
+       "id": "Mereka terapung.",
+       "en": "They floated."
+      },
+      {
+       "mulai": 43.2,
+       "id": "Sebelah tangan ibu mendekap anaknya, sebelah lagi menggenggam sebilah papan.",
+       "en": "One arm around her child, the other gripping a plank."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       63.5,
+       65.8
+      ],
+      [
+       98.0,
+       67.2
+      ],
+      [
+       98.0,
+       97.0
+      ],
+      [
+       58.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      58.8,
+      65.8,
+      39.2,
+      31.2
+     ]
+    },
+    {
+     "kode": "L2P1",
+     "mulai": 48.08,
+     "selesai": 53.27,
+     "masuk": "potong",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 48.08,
+       "id": "Tiap kali kepala anak itu tenggelam, badainya hilang. Senyap.",
+       "en": "Each time the child's head went under, the storm vanished. Silence."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       2.0,
+       3.0
+      ],
+      [
+       35.2,
+       3.0
+      ],
+      [
+       30.6,
+       30.3
+      ],
+      [
+       2.0,
+       28.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      3.0,
+      33.2,
+      27.3
+     ]
+    },
+    {
+     "kode": "L2P2",
+     "mulai": 53.27,
+     "selesai": 57.35,
+     "masuk": "banting",
+     "gerak": [
+      "goyang-kuat"
+     ],
+     "subtitle": [
+      {
+       "mulai": 53.27,
+       "id": "Lalu ia muncul lagi, dan semuanya kembali menderu.",
+       "en": "Then he came up, and it all roared back."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       36.8,
+       3.0
+      ],
+      [
+       63.2,
+       3.0
+      ],
+      [
+       68.2,
+       32.2
+      ],
+      [
+       32.2,
+       30.4
+      ]
+     ],
+     "kotak": [
+      32.2,
+      3.0,
+      36.0,
+      29.2
+     ]
+    },
+    {
+     "kode": "L2P3",
+     "mulai": 57.35,
+     "selesai": 63.91,
+     "masuk": "reveal",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 57.35,
+       "id": "Jauh di bawah kakinya, di tempat yang seharusnya paling gelap,",
+       "en": "Far beneath his feet, where it should have been darkest,"
+      },
+      {
+       "mulai": 62.5,
+       "id": "ada cahaya.",
+       "en": "there was light."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       64.8,
+       3.0
+      ],
+      [
+       98.0,
+       3.0
+      ],
+      [
+       98.0,
+       33.8
+      ],
+      [
+       69.8,
+       32.3
+      ]
+     ],
+     "kotak": [
+      64.8,
+      3.0,
+      33.2,
+      30.8
+     ]
+    },
+    {
+     "kode": "L2P4",
+     "mulai": 63.91,
+     "selesai": 66.18,
+     "masuk": "potong",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 63.91,
+       "id": "\"Bu... kok lautnya menyala?\"",
+       "en": "\"Mama... why is the sea glowing?\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       2.0,
+       31.2
+      ],
+      [
+       28.2,
+       32.6
+      ],
+      [
+       33.0,
+       61.8
+      ],
+      [
+       2.0,
+       61.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      31.2,
+      31.0,
+      30.6
+     ]
+    },
+    {
+     "kode": "L2P5",
+     "mulai": 66.18,
+     "selesai": 74.81,
+     "masuk": "geser",
+     "gerak": [
+      "goyang-halus"
+     ],
+     "subtitle": [
+      {
+       "mulai": 66.18,
+       "id": "Ibu menarik kepala anak itu ke dadanya.",
+       "en": "She pulled his head to her chest."
+      },
+      {
+       "mulai": 69.41,
+       "id": "\"Nggak apa-apa, jangan lihat ke sana. Lihat Ibu saja. Lihat Ibu.\"",
+       "en": "\"It's all right, don't look over there. Just look at me. Look at me.\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       29.8,
+       32.6
+      ],
+      [
+       66.9,
+       34.6
+      ],
+      [
+       62.4,
+       61.8
+      ],
+      [
+       34.6,
+       61.8
+      ]
+     ],
+     "kotak": [
+      29.8,
+      32.6,
+      37.1,
+      29.2
+     ]
+    },
+    {
+     "kode": "L2P6",
+     "mulai": 74.81,
+     "selesai": 78.44,
+     "masuk": "geser",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 74.81,
+       "id": "Lampu kapal padam. Sekarang tinggal cahaya itu.",
+       "en": "The ship's lights went out. Now there was only that glow."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       68.4,
+       34.7
+      ],
+      [
+       98.0,
+       36.2
+      ],
+      [
+       98.0,
+       61.8
+      ],
+      [
+       64.0,
+       61.8
+      ]
+     ],
+     "kotak": [
+      64.0,
+      34.7,
+      34.0,
+      27.1
+     ]
+    },
+    {
+     "kode": "L2P7",
+     "mulai": 78.44,
+     "selesai": 85.9,
+     "masuk": "reveal",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 78.44,
+       "id": "Lalu sebuah cincin terang muncul, mengelilingi mereka berdua,",
+       "en": "Then a bright ring appeared around the two of them,"
+      },
+      {
+       "mulai": 82.46,
+       "id": "dan mengecil. Pelan sekali. Hampir sopan.",
+       "en": "and began to close. So slowly. Almost politely."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       2.0,
+       64.2
+      ],
+      [
+       49.2,
+       64.2
+      ],
+      [
+       49.2,
+       97.0
+      ],
+      [
+       2.0,
+       97.0
+      ]
+     ],
+     "kotak": [
+      2.0,
+      64.2,
+      47.2,
+      32.8
+     ]
+    },
+    {
+     "kode": "L2P8",
+     "mulai": 85.9,
+     "selesai": 90.45,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 85.9,
+       "id": "Jari ibu yang tadi gemetar, sekarang tenang. Ia berbisik.",
+       "en": "Her fingers, which had been trembling, were still now. She whispered."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       50.8,
+       64.2
+      ],
+      [
+       73.2,
+       64.2
+      ],
+      [
+       73.2,
+       97.0
+      ],
+      [
+       50.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      50.8,
+      64.2,
+      22.4,
+      32.8
+     ]
+    },
+    {
+     "kode": "L2P9",
+     "mulai": 90.45,
+     "selesai": 94.27,
+     "masuk": "geser",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 90.45,
+       "id": "\"Diam saja, Nak. Ibu di sini.\"",
+       "en": "\"Be still, little one. I'm right here.\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       74.8,
+       64.2
+      ],
+      [
+       98.0,
+       64.2
+      ],
+      [
+       98.0,
+       97.0
+      ],
+      [
+       74.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      74.8,
+      64.2,
+      23.2,
+      32.8
+     ]
+    },
+    {
+     "kode": "L2P10",
+     "mulai": 94.27,
+     "selesai": 101.82,
+     "masuk": "potong",
+     "gerak": [
+      "hitam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 94.27,
+       "id": "Radio di kapal masih terdengar. Makin jauh... makin jauh... lalu...",
+       "en": "The ship's radio could still be heard. Farther away... and farther... and then..."
+      }
+     ],
+     "layar_hitam": "Layar hitam. Cincin amber mengecil di tengah, cahaya jarum radio meredup di bawahnya. Saat cincin tertutup, lagu putus, lalu judul AMBER WING."
+    }
+   ]
+  },
+  "1.1-buka": {
+   "siap": false,
+   "gambar_lengkap": false,
+   "audio_lengkap": false,
+   "waktu_dari_suara": false,
+   "lama": 133.0,
+   "catatan": [],
+   "gambar": [
+    {
+     "berkas": "manga/fase-1/1.1/lembar-1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.1/lembar-2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.1/lembar-3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.1/lembar-4.png",
+     "ada": false
+    }
+   ],
+   "audio": [
+    {
+     "berkas": "manga/fase-1/1.1/vo/pembuka.mp3",
+     "ada": false,
+     "mulai": 0.0,
+     "potongan": [
+      {
+       "berkas": "manga/fase-1/1.1/vo/potongan/pembuka-01_L1P1-L1P2.mp3",
+       "panel": [
+        "L1P1",
+        "L1P2"
+       ],
+       "mulai": 0.0,
+       "selesai": 13.63
+      },
+      {
+       "berkas": "manga/fase-1/1.1/vo/potongan/pembuka-02_L1P3-L1P5.mp3",
+       "panel": [
+        "L1P3",
+        "L1P4",
+        "L1P5"
+       ],
+       "mulai": 14.08,
+       "selesai": 26.35
+      },
+      {
+       "berkas": "manga/fase-1/1.1/vo/potongan/pembuka-03_L1P6-L2P1.mp3",
+       "panel": [
+        "L1P6",
+        "L1P7",
+        "L1P8",
+        "L2P1"
+       ],
+       "mulai": 26.8,
+       "selesai": 43.6
+      },
+      {
+       "berkas": "manga/fase-1/1.1/vo/potongan/pembuka-04_L2P2-L2P3.mp3",
+       "panel": [
+        "L2P2",
+        "L2P3"
+       ],
+       "mulai": 44.05,
+       "selesai": 59.5
+      },
+      {
+       "berkas": "manga/fase-1/1.1/vo/potongan/pembuka-05_L2P4-L3P2.mp3",
+       "panel": [
+        "L2P4",
+        "L3P1",
+        "L3P2"
+       ],
+       "mulai": 59.95,
+       "selesai": 73.58
+      },
+      {
+       "berkas": "manga/fase-1/1.1/vo/potongan/pembuka-06_L3P3-L3P4.mp3",
+       "panel": [
+        "L3P3",
+        "L3P4"
+       ],
+       "mulai": 74.03,
+       "selesai": 85.84
+      },
+      {
+       "berkas": "manga/fase-1/1.1/vo/potongan/pembuka-07_L3P5-L3P6.mp3",
+       "panel": [
+        "L3P5",
+        "L3P6"
+       ],
+       "mulai": 86.29,
+       "selesai": 91.74
+      },
+      {
+       "berkas": "manga/fase-1/1.1/vo/potongan/pembuka-08_L3P7-L4P1.mp3",
+       "panel": [
+        "L3P7",
+        "L3P8",
+        "L3P9",
+        "L4P1"
+       ],
+       "mulai": 92.84,
+       "selesai": 106.92
+      },
+      {
+       "berkas": "manga/fase-1/1.1/vo/potongan/pembuka-09_L4P2-L4P5.mp3",
+       "panel": [
+        "L4P2",
+        "L4P3",
+        "L4P4",
+        "L4P5"
+       ],
+       "mulai": 107.37,
+       "selesai": 123.91
+      },
+      {
+       "berkas": "manga/fase-1/1.1/vo/potongan/pembuka-10_L4P6-L4P7.mp3",
+       "panel": [
+        "L4P6",
+        "L4P7"
+       ],
+       "mulai": 124.36,
+       "selesai": 133.0
+      }
+     ]
+    }
+   ],
+   "panel": [
+    {
+     "kode": "L1P1",
+     "mulai": 0.0,
+     "selesai": 7.72,
+     "masuk": "reveal",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 0.0,
+       "id": "Bertahun-tahun kemudian, ada sebuah foto yang selalu dibawa ke mana-mana.",
+       "en": "Years later, there was a photograph that went everywhere with its owner."
+      },
+      {
+       "mulai": 5.13,
+       "id": "Gambarnya sudah luntur kena air laut.",
+       "en": "Sea water had long since washed it out."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       1.93,
+       3.0
+      ],
+      [
+       29.2,
+       3.0
+      ],
+      [
+       33.03,
+       31.11
+      ],
+      [
+       1.93,
+       29.8
+      ]
+     ],
+     "kotak": [
+      1.93,
+      3.0,
+      31.1,
+      28.11
+     ]
+    },
+    {
+     "kode": "L1P2",
+     "mulai": 7.72,
+     "selesai": 14.08,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 7.72,
+       "id": "Pemiliknya bersenandung, lalu berhenti. Di kata yang sama,",
+       "en": "He hummed a tune, then stopped. At the very same word,"
+      },
+      {
+       "mulai": 12.06,
+       "id": "kata yang hilang malam itu.",
+       "en": "the one that was lost that night."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       30.79,
+       2.9
+      ],
+      [
+       63.77,
+       2.99
+      ],
+      [
+       58.42,
+       32.18
+      ],
+      [
+       34.8,
+       31.21
+      ]
+     ],
+     "kotak": [
+      30.79,
+      2.9,
+      32.98,
+      29.28
+     ]
+    },
+    {
+     "kode": "L1P3",
+     "mulai": 14.08,
+     "selesai": 17.71,
+     "masuk": "geser",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 14.08,
+       "id": "Anak itu sudah besar sekarang. Namanya Bayu.",
+       "en": "The child is grown now. His name is Bayu."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       65.52,
+       2.89
+      ],
+      [
+       98.0,
+       3.0
+      ],
+      [
+       98.0,
+       33.8
+      ],
+      [
+       60.02,
+       32.18
+      ]
+     ],
+     "kotak": [
+      60.02,
+      2.89,
+      37.98,
+      30.91
+     ]
+    },
+    {
+     "kode": "L1P4",
+     "mulai": 17.71,
+     "selesai": 22.25,
+     "masuk": "reveal",
+     "gerak": [
+      "geser-kanan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 17.71,
+       "id": "Pagi itu, di Akademi Udara Wirasakti, ia berdiri sendirian.",
+       "en": "That morning, at the Wirasakti Air Academy, he stood alone."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       1.93,
+       32.2
+      ],
+      [
+       55.0,
+       34.4
+      ],
+      [
+       50.21,
+       61.38
+      ],
+      [
+       1.93,
+       62.51
+      ]
+     ],
+     "kotak": [
+      1.93,
+      32.2,
+      53.07,
+      30.31
+     ]
+    },
+    {
+     "kode": "L1P5",
+     "mulai": 22.25,
+     "selesai": 26.8,
+     "masuk": "reveal",
+     "gerak": [
+      "geser-kanan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 22.25,
+       "id": "Di depannya, sepatu bot para senior berjajar seperti pilar.",
+       "en": "Before him, the seniors' boots lined up like pillars."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       56.45,
+       34.79
+      ],
+      [
+       98.0,
+       36.3
+      ],
+      [
+       98.0,
+       60.14
+      ],
+      [
+       51.81,
+       61.28
+      ]
+     ],
+     "kotak": [
+      51.81,
+      34.79,
+      46.19,
+      26.49
+     ]
+    },
+    {
+     "kode": "L1P6",
+     "mulai": 26.8,
+     "selesai": 31.34,
+     "masuk": "banting",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 26.8,
+       "id": "Yang paling depan, Raka. Panggilannya Elang.",
+       "en": "In front, Raka. They call him Elang."
+      },
+      {
+       "mulai": 29.82,
+       "id": "Anak seorang marsekal.",
+       "en": "A marshal's son."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       1.93,
+       65.2
+      ],
+      [
+       35.69,
+       63.9
+      ],
+      [
+       30.4,
+       97.0
+      ],
+      [
+       1.93,
+       97.0
+      ]
+     ],
+     "kotak": [
+      1.93,
+      63.9,
+      33.76,
+      33.1
+     ]
+    },
+    {
+     "kode": "L1P7",
+     "mulai": 31.34,
+     "selesai": 34.51,
+     "masuk": "banting",
+     "gerak": [
+      "goyang-halus"
+     ],
+     "subtitle": [
+      {
+       "mulai": 31.34,
+       "id": "Di sebelahnya Gilang, yang paling berisik.",
+       "en": "Beside him Gilang, the loudest."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       37.56,
+       63.79
+      ],
+      [
+       63.29,
+       63.21
+      ],
+      [
+       68.16,
+       97.18
+      ],
+      [
+       32.47,
+       97.0
+      ]
+     ],
+     "kotak": [
+      32.47,
+      63.21,
+      35.69,
+      33.97
+     ]
+    },
+    {
+     "kode": "L1P8",
+     "mulai": 34.51,
+     "selesai": 37.24,
+     "masuk": "banting",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 34.51,
+       "id": "Dan Togar, yang paling besar.",
+       "en": "And Togar, the biggest."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       65.13,
+       63.11
+      ],
+      [
+       98.0,
+       62.35
+      ],
+      [
+       98.0,
+       97.0
+      ],
+      [
+       70.13,
+       97.0
+      ]
+     ],
+     "kotak": [
+      65.13,
+      62.35,
+      32.87,
+      34.65
+     ]
+    },
+    {
+     "kode": "L2P1",
+     "mulai": 37.24,
+     "selesai": 44.05,
+     "masuk": "reveal",
+     "gerak": [
+      "geser-kanan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 37.24,
+       "id": "Raka menunjuk dengan dagunya.",
+       "en": "Raka pointed with his chin."
+      },
+      {
+       "mulai": 39.27,
+       "id": "\"Nah, yang paling ujung itu pesawatmu, Karam. Sengaja kami sisakan.\"",
+       "en": "\"See the one at the far end, Karam? That's yours. We saved it just for you.\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       2.0,
+       3.0
+      ],
+      [
+       98.0,
+       3.0
+      ],
+      [
+       98.0,
+       39.71
+      ],
+      [
+       2.0,
+       55.02
+      ]
+     ],
+     "kotak": [
+      2.0,
+      3.0,
+      96.0,
+      52.02
+     ]
+    },
+    {
+     "kode": "L2P2",
+     "mulai": 44.05,
+     "selesai": 52.23,
+     "masuk": "zoom-cepat",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 44.05,
+       "id": "Bayu menoleh. Sederet jet yang baru dicat.",
+       "en": "Bayu turned. A row of freshly painted jets."
+      },
+      {
+       "mulai": 47.35,
+       "id": "Lalu di ujung sana, satu pesawat berkarat. Bannya agak kempis.",
+       "en": "And at the far end, a rusty one. With slightly flat tyres."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       25.61,
+       78.41
+      ],
+      [
+       25.54,
+       80.27
+      ],
+      [
+       25.35,
+       82.11
+      ],
+      [
+       25.03,
+       83.91
+      ],
+      [
+       24.58,
+       85.65
+      ],
+      [
+       24.02,
+       87.31
+      ],
+      [
+       23.34,
+       88.87
+      ],
+      [
+       22.56,
+       90.32
+      ],
+      [
+       21.68,
+       91.64
+      ],
+      [
+       20.72,
+       92.81
+      ],
+      [
+       19.68,
+       93.82
+      ],
+      [
+       18.57,
+       94.67
+      ],
+      [
+       17.41,
+       95.34
+      ],
+      [
+       16.21,
+       95.82
+      ],
+      [
+       14.98,
+       96.11
+      ],
+      [
+       13.74,
+       96.21
+      ],
+      [
+       12.5,
+       96.11
+      ],
+      [
+       11.28,
+       95.82
+      ],
+      [
+       10.08,
+       95.34
+      ],
+      [
+       8.92,
+       94.67
+      ],
+      [
+       7.81,
+       93.82
+      ],
+      [
+       6.77,
+       92.81
+      ],
+      [
+       5.81,
+       91.64
+      ],
+      [
+       4.93,
+       90.32
+      ],
+      [
+       4.15,
+       88.87
+      ],
+      [
+       3.47,
+       87.31
+      ],
+      [
+       2.91,
+       85.65
+      ],
+      [
+       2.46,
+       83.91
+      ],
+      [
+       2.14,
+       82.11
+      ],
+      [
+       1.95,
+       80.27
+      ],
+      [
+       1.88,
+       78.41
+      ],
+      [
+       1.95,
+       76.55
+      ],
+      [
+       2.14,
+       74.71
+      ],
+      [
+       2.46,
+       72.92
+      ],
+      [
+       2.91,
+       71.18
+      ],
+      [
+       3.47,
+       69.52
+      ],
+      [
+       4.15,
+       67.96
+      ],
+      [
+       4.93,
+       66.51
+      ],
+      [
+       5.81,
+       65.19
+      ],
+      [
+       6.77,
+       64.02
+      ],
+      [
+       7.81,
+       63.0
+      ],
+      [
+       8.92,
+       62.16
+      ],
+      [
+       10.08,
+       61.49
+      ],
+      [
+       11.28,
+       61.01
+      ],
+      [
+       12.5,
+       60.72
+      ],
+      [
+       13.74,
+       60.62
+      ],
+      [
+       14.98,
+       60.72
+      ],
+      [
+       16.21,
+       61.01
+      ],
+      [
+       17.41,
+       61.49
+      ],
+      [
+       18.57,
+       62.16
+      ],
+      [
+       19.68,
+       63.0
+      ],
+      [
+       20.72,
+       64.02
+      ],
+      [
+       21.68,
+       65.19
+      ],
+      [
+       22.56,
+       66.51
+      ],
+      [
+       23.34,
+       67.96
+      ],
+      [
+       24.02,
+       69.52
+      ],
+      [
+       24.58,
+       71.18
+      ],
+      [
+       25.03,
+       72.92
+      ],
+      [
+       25.35,
+       74.71
+      ],
+      [
+       25.54,
+       76.55
+      ]
+     ],
+     "kotak": [
+      1.88,
+      60.62,
+      23.73,
+      35.59
+     ]
+    },
+    {
+     "kode": "L2P3",
+     "mulai": 52.23,
+     "selesai": 59.95,
+     "masuk": "geser",
+     "gerak": [
+      "goyang-halus",
+      "geser-kanan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 52.23,
+       "id": "\"Tahu nggak kenapa dipanggil Karam? Kapalnya karam, satu kapal hilang semua.",
+       "en": "\"Know why we call him Karam? It means sunk. His ship went down with everyone on it."
+      },
+      {
+       "mulai": 57.66,
+       "id": "Eh, dia sendiri yang mengapung.\"",
+       "en": "And he's the one who floated.\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       33.84,
+       53.82
+      ],
+      [
+       66.61,
+       48.66
+      ],
+      [
+       61.0,
+       97.0
+      ],
+      [
+       29.41,
+       97.0
+      ]
+     ],
+     "kotak": [
+      29.41,
+      48.66,
+      37.2,
+      48.34
+     ]
+    },
+    {
+     "kode": "L2P4",
+     "mulai": 59.95,
+     "selesai": 65.85,
+     "masuk": "potong",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 59.95,
+       "id": "Semua tertawa. Togar juga, setengah detik.",
+       "en": "Everyone laughed. Togar too, for half a second."
+      },
+      {
+       "mulai": 62.83,
+       "id": "Lalu ia menunduk, melihat sepatunya sendiri.",
+       "en": "Then he looked down at his own boots."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       69.23,
+       48.35
+      ],
+      [
+       98.0,
+       43.5
+      ],
+      [
+       98.0,
+       97.0
+      ],
+      [
+       63.5,
+       97.0
+      ]
+     ],
+     "kotak": [
+      63.5,
+      43.5,
+      34.5,
+      53.5
+     ]
+    },
+    {
+     "kode": "L3P1",
+     "mulai": 65.85,
+     "selesai": 69.94,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 65.85,
+       "id": "Bayu tidak menjawab. Tangannya cuma menekan saku dadanya.",
+       "en": "Bayu didn't answer. He only pressed a hand to his chest pocket."
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       2.0,
+       3.0
+      ],
+      [
+       30.13,
+       3.0
+      ],
+      [
+       34.19,
+       32.78
+      ],
+      [
+       2.0,
+       33.9
+      ]
+     ],
+     "kotak": [
+      2.0,
+      3.0,
+      32.19,
+      30.9
+     ]
+    },
+    {
+     "kode": "L3P2",
+     "mulai": 69.94,
+     "selesai": 74.03,
+     "masuk": "banting",
+     "gerak": [
+      "goyang-kuat"
+     ],
+     "subtitle": [
+      {
+       "mulai": 69.94,
+       "id": "Raka menepuk bahunya. Terlalu keras untuk disebut ramah.",
+       "en": "Raka clapped him on the shoulder. Too hard to be friendly."
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       31.8,
+       3.0
+      ],
+      [
+       61.35,
+       2.9
+      ],
+      [
+       56.69,
+       31.87
+      ],
+      [
+       35.8,
+       32.78
+      ]
+     ],
+     "kotak": [
+      31.8,
+      2.9,
+      29.55,
+      29.88
+     ]
+    },
+    {
+     "kode": "L3P3",
+     "mulai": 74.03,
+     "selesai": 79.02,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 74.03,
+       "id": "\"Hati-hati bawanya. Sudah tua, gampang rontok. Ya, mirip-mirip kapalmu dulu.\"",
+       "en": "\"Go easy on it. It's old, bits fall off. A lot like that ship of yours.\""
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       62.8,
+       3.0
+      ],
+      [
+       98.0,
+       3.0
+      ],
+      [
+       98.0,
+       30.07
+      ],
+      [
+       58.24,
+       32.16
+      ]
+     ],
+     "kotak": [
+      58.24,
+      3.0,
+      39.76,
+      29.16
+     ]
+    },
+    {
+     "kode": "L3P4",
+     "mulai": 79.02,
+     "selesai": 86.29,
+     "masuk": "geser",
+     "gerak": [
+      "goyang-halus"
+     ],
+     "subtitle": [
+      {
+       "mulai": 79.02,
+       "id": "Gilang belum puas.",
+       "en": "Gilang wasn't done."
+      },
+      {
+       "mulai": 80.31,
+       "id": "\"Itu topi sama kacamata nggak pernah dilepas, ya? Jangan-jangan tidur juga dipakai?\"",
+       "en": "\"Do you ever take off that cap and goggles? Don't tell me you sleep in them.\""
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       2.0,
+       36.4
+      ],
+      [
+       35.37,
+       35.05
+      ],
+      [
+       30.21,
+       64.63
+      ],
+      [
+       2.0,
+       63.07
+      ]
+     ],
+     "kotak": [
+      2.0,
+      35.05,
+      33.37,
+      29.58
+     ]
+    },
+    {
+     "kode": "L3P5",
+     "mulai": 86.29,
+     "selesai": 89.47,
+     "masuk": "reveal",
+     "gerak": [
+      "geser-kanan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 86.29,
+       "id": "Bayu mengangkat tasnya, dan tetap berjalan.",
+       "en": "Bayu picked up his bag and kept walking."
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       37.01,
+       35.15
+      ],
+      [
+       68.35,
+       33.72
+      ],
+      [
+       73.21,
+       67.15
+      ],
+      [
+       31.83,
+       64.93
+      ]
+     ],
+     "kotak": [
+      31.83,
+      33.72,
+      41.38,
+      33.43
+     ]
+    },
+    {
+     "kode": "L3P6",
+     "mulai": 89.47,
+     "selesai": 92.84,
+     "masuk": "geser",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 89.47,
+       "id": "\"Kadang-kadang. Kalau kalian lagi berisik.\"",
+       "en": "\"Sometimes. When you lot are being loud.\""
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       69.92,
+       33.81
+      ],
+      [
+       98.0,
+       32.47
+      ],
+      [
+       98.0,
+       67.66
+      ],
+      [
+       74.97,
+       66.76
+      ]
+     ],
+     "kotak": [
+      69.92,
+      32.47,
+      28.08,
+      35.19
+     ]
+    },
+    {
+     "kode": "L3P7",
+     "mulai": 92.84,
+     "selesai": 96.02,
+     "masuk": "potong",
+     "gerak": [],
+     "subtitle": [
+      {
+       "mulai": 92.84,
+       "id": "Tawa Gilang berhenti. Ia melirik Togar.",
+       "en": "Gilang stopped laughing. He glanced at Togar."
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       2.0,
+       65.57
+      ],
+      [
+       28.25,
+       66.91
+      ],
+      [
+       24.14,
+       97.0
+      ],
+      [
+       2.0,
+       97.0
+      ]
+     ],
+     "kotak": [
+      2.0,
+      65.57,
+      26.25,
+      31.43
+     ]
+    },
+    {
+     "kode": "L3P8",
+     "mulai": 96.02,
+     "selesai": 98.74,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 96.02,
+       "id": "Yang tadi itu... ejekan, bukan?",
+       "en": "Wait... was that an insult?"
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       29.98,
+       67.02
+      ],
+      [
+       57.7,
+       68.57
+      ],
+      [
+       61.87,
+       97.0
+      ],
+      [
+       25.87,
+       97.0
+      ]
+     ],
+     "kotak": [
+      25.87,
+      67.02,
+      36.0,
+      29.98
+     ]
+    },
+    {
+     "kode": "L3P9",
+     "mulai": 98.74,
+     "selesai": 102.37,
+     "masuk": "reveal",
+     "gerak": [
+      "geser-kanan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 98.74,
+       "id": "Dari dekat, pesawat itu ternyata lebih parah.",
+       "en": "Up close, the plane was even worse."
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       59.44,
+       69.05
+      ],
+      [
+       98.0,
+       69.96
+      ],
+      [
+       98.0,
+       97.0
+      ],
+      [
+       63.67,
+       97.0
+      ]
+     ],
+     "kotak": [
+      59.44,
+      69.05,
+      38.56,
+      27.95
+     ]
+    },
+    {
+     "kode": "L4P1",
+     "mulai": 102.37,
+     "selesai": 107.37,
+     "masuk": "geser",
+     "gerak": [
+      "turun-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 102.37,
+       "id": "Tambalan di mana-mana, dan ember untuk menampung oli yang menetes.",
+       "en": "Patches everywhere, and a bucket to catch the dripping oil."
+      }
+     ],
+     "gambar": 3,
+     "bentuk": [
+      [
+       2.0,
+       3.0
+      ],
+      [
+       26.2,
+       3.0
+      ],
+      [
+       29.9,
+       29.3
+      ],
+      [
+       2.0,
+       27.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      3.0,
+      27.9,
+      26.3
+     ]
+    },
+    {
+     "kode": "L4P2",
+     "mulai": 107.37,
+     "selesai": 110.74,
+     "masuk": "zoom-cepat",
+     "gerak": [
+      "geser-kanan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 107.37,
+       "id": "Bayu mengusap debu di ekornya.",
+       "en": "Bayu wiped the dust off its tail."
+      }
+     ],
+     "gambar": 3,
+     "bentuk": [
+      [
+       27.8,
+       3.0
+      ],
+      [
+       65.2,
+       3.0
+      ],
+      [
+       60.3,
+       30.8
+      ],
+      [
+       31.5,
+       29.3
+      ]
+     ],
+     "kotak": [
+      27.8,
+      3.0,
+      37.4,
+      27.8
+     ]
+    },
+    {
+     "kode": "L4P3",
+     "mulai": 110.74,
+     "selesai": 114.83,
+     "masuk": "geser",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 110.74,
+       "id": "\"Eh, ini ekornya salah tulis, ya? 'Sajap Nusantara'?\"",
+       "en": "\"Hey, is this a typo on the tail? 'Sajap Nusantara'?\""
+      }
+     ],
+     "gambar": 3,
+     "bentuk": [
+      [
+       66.8,
+       3.0
+      ],
+      [
+       98.0,
+       3.0
+      ],
+      [
+       98.0,
+       32.8
+      ],
+      [
+       61.9,
+       30.9
+      ]
+     ],
+     "kotak": [
+      61.9,
+      3.0,
+      36.1,
+      29.8
+     ]
+    },
+    {
+     "kode": "L4P4",
+     "mulai": 114.83,
+     "selesai": 118.0,
+     "masuk": "banting",
+     "gerak": [
+      "geser-kanan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 114.83,
+       "id": "Dari kolong pesawat meluncur seorang teknisi.",
+       "en": "A mechanic rolled out from underneath."
+      }
+     ],
+     "gambar": 3,
+     "bentuk": [
+      [
+       2.0,
+       30.2
+      ],
+      [
+       23.2,
+       31.3
+      ],
+      [
+       27.2,
+       62.5
+      ],
+      [
+       2.0,
+       63.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      30.2,
+      25.2,
+      33.6
+     ]
+    },
+    {
+     "kode": "L4P5",
+     "mulai": 118.0,
+     "selesai": 124.36,
+     "masuk": "geser",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 118.0,
+       "id": "\"Bukan salah tulis. Itu 'sayap'. Zaman dulu huruf Y memang ditulis pakai J.\"",
+       "en": "\"It's not a typo. It says 'sayap', wings. They used to write Y as a J, way back.\""
+      }
+     ],
+     "gambar": 3,
+     "bentuk": [
+      [
+       24.8,
+       31.4
+      ],
+      [
+       48.1,
+       32.6
+      ],
+      [
+       44.3,
+       61.6
+      ],
+      [
+       28.8,
+       62.4
+      ]
+     ],
+     "kotak": [
+      24.8,
+      31.4,
+      23.3,
+      31.0
+     ]
+    },
+    {
+     "kode": "L4P6",
+     "mulai": 124.36,
+     "selesai": 128.9,
+     "masuk": "geser",
+     "gerak": [
+      "goyang-halus"
+     ],
+     "subtitle": [
+      {
+       "mulai": 124.36,
+       "id": "\"Jadi, ya, pesawat ini lebih tua dari ejaan kita.\"",
+       "en": "\"So yes, this plane is older than the way we spell.\""
+      }
+     ],
+     "gambar": 3,
+     "bentuk": [
+      [
+       49.6,
+       32.7
+      ],
+      [
+       72.5,
+       33.9
+      ],
+      [
+       75.9,
+       60.0
+      ],
+      [
+       45.9,
+       61.5
+      ]
+     ],
+     "kotak": [
+      45.9,
+      32.7,
+      30.0,
+      28.8
+     ]
+    },
+    {
+     "kode": "L4P7",
+     "mulai": 128.9,
+     "selesai": 133.0,
+     "masuk": "potong",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 128.9,
+       "id": "\"Tolong disayang. Aku begadang tiga malam buat menghidupkan mesinnya.\"",
+       "en": "\"Be nice to it. I was up three nights getting that engine to turn over.\""
+      }
+     ],
+     "gambar": 3,
+     "bentuk": [
+      [
+       74.1,
+       34.0
+      ],
+      [
+       98.0,
+       35.2
+      ],
+      [
+       98.0,
+       58.8
+      ],
+      [
+       77.5,
+       59.9
+      ]
+     ],
+     "kotak": [
+      74.1,
+      34.0,
+      23.9,
+      25.9
+     ]
+    }
+   ]
+  },
+  "1.1-tutup": {
+   "siap": false,
+   "gambar_lengkap": false,
+   "audio_lengkap": false,
+   "waktu_dari_suara": false,
+   "lama": 62.58,
+   "catatan": [],
+   "gambar": [
+    {
+     "berkas": "manga/fase-1/1.1/lembar-4.png",
+     "ada": false
+    },
+    {
+     "berkas": "manga/fase-1/1.1/lembar-5.png",
+     "ada": false
+    }
+   ],
+   "audio": [
+    {
+     "berkas": "manga/fase-1/1.1/vo/penutup.mp3",
+     "ada": false,
+     "mulai": 0.0,
+     "potongan": [
+      {
+       "berkas": "manga/fase-1/1.1/vo/potongan/penutup-01_L4P8-L4P10.mp3",
+       "panel": [
+        "L4P8",
+        "L4P9",
+        "L4P10"
+       ],
+       "mulai": 0.0,
+       "selesai": 16.55
+      },
+      {
+       "berkas": "manga/fase-1/1.1/vo/potongan/penutup-02_L5P1-L5P2.mp3",
+       "panel": [
+        "L5P1",
+        "L5P2"
+       ],
+       "mulai": 17.0,
+       "selesai": 27.9
+      },
+      {
+       "berkas": "manga/fase-1/1.1/vo/potongan/penutup-03_L5P3-L5P5.mp3",
+       "panel": [
+        "L5P3",
+        "L5P4",
+        "L5P5"
+       ],
+       "mulai": 29.0,
+       "selesai": 41.72
+      },
+      {
+       "berkas": "manga/fase-1/1.1/vo/potongan/penutup-04_L5P6-L5P8.mp3",
+       "panel": [
+        "L5P6",
+        "L5P7",
+        "L5P8"
+       ],
+       "mulai": 42.17,
+       "selesai": 53.07
+      },
+      {
+       "berkas": "manga/fase-1/1.1/vo/potongan/penutup-05_L5P9-L5P9.mp3",
+       "panel": [
+        "L5P9"
+       ],
+       "mulai": 54.17,
+       "selesai": 60.08
+      }
+     ]
+    }
+   ],
+   "panel": [
+    {
+     "kode": "L4P8",
+     "mulai": 0.0,
+     "selesai": 3.37,
+     "masuk": "reveal",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 0.0,
+       "id": "Sore itu lapangan sudah kosong.",
+       "en": "By late afternoon the field was empty."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       2.0,
+       66.2
+      ],
+      [
+       29.9,
+       64.7
+      ],
+      [
+       25.2,
+       97.0
+      ],
+      [
+       2.0,
+       97.0
+      ]
+     ],
+     "kotak": [
+      2.0,
+      64.7,
+      27.9,
+      32.3
+     ]
+    },
+    {
+     "kode": "L4P9",
+     "mulai": 3.37,
+     "selesai": 10.19,
+     "masuk": "geser",
+     "gerak": [
+      "geser-kanan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 3.37,
+       "id": "Pipit tua itu ternyata sampai di garis finis,",
+       "en": "The old Pipit had made it to the finish line,"
+      },
+      {
+       "mulai": 7.41,
+       "id": "dan hampir tidak ada yang tahu.",
+       "en": "and hardly anyone knew."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       31.5,
+       64.7
+      ],
+      [
+       62.2,
+       63.1
+      ],
+      [
+       62.2,
+       97.0
+      ],
+      [
+       26.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      26.8,
+      63.1,
+      35.4,
+      33.9
+     ]
+    },
+    {
+     "kode": "L4P10",
+     "mulai": 10.19,
+     "selesai": 17.0,
+     "masuk": "geser",
+     "gerak": [],
+     "subtitle": [
+      {
+       "mulai": 10.19,
+       "id": "Teknisi yang tadi datang membawa dua gelas teh.",
+       "en": "The mechanic came by with two glasses of tea."
+      },
+      {
+       "mulai": 13.95,
+       "id": "Lalu ia melihat mesinnya, dan melongo.",
+       "en": "Then she saw the engine, and gaped."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       63.8,
+       63.0
+      ],
+      [
+       98.0,
+       61.2
+      ],
+      [
+       98.0,
+       97.0
+      ],
+      [
+       63.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      63.8,
+      61.2,
+      34.2,
+      35.8
+     ]
+    },
+    {
+     "kode": "L5P1",
+     "mulai": 17.0,
+     "selesai": 22.9,
+     "masuk": "potong",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 17.0,
+       "id": "\"Kok bisa sampai finis, sih? Hitunganku, mesin itu mati di tikungan ketiga.\"",
+       "en": "\"How did you even finish? By my math, that engine should've died at the third turn.\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       2.0,
+       3.0
+      ],
+      [
+       34.2,
+       3.0
+      ],
+      [
+       30.3,
+       31.6
+      ],
+      [
+       2.0,
+       32.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      3.0,
+      32.2,
+      29.8
+     ]
+    },
+    {
+     "kode": "L5P2",
+     "mulai": 22.9,
+     "selesai": 29.0,
+     "masuk": "potong",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 22.9,
+       "id": "\"Sebentar. Jadi kamu tahu mesinnya bakal mati, dan kamu diam saja?\"",
+       "en": "\"Hang on. So you knew the engine was going to die, and you just kept quiet?\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       35.8,
+       3.0
+      ],
+      [
+       64.2,
+       3.0
+      ],
+      [
+       68.9,
+       30.0
+      ],
+      [
+       31.9,
+       31.6
+      ]
+     ],
+     "kotak": [
+      31.9,
+      3.0,
+      37.0,
+      28.6
+     ]
+    },
+    {
+     "kode": "L5P3",
+     "mulai": 29.0,
+     "selesai": 33.09,
+     "masuk": "zoom-cepat",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 29.0,
+       "id": "Ia meringis, lalu menyodorkan tehnya. Semacam permintaan maaf.",
+       "en": "She winced, and held out the tea. An apology, of sorts."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       65.8,
+       3.0
+      ],
+      [
+       98.0,
+       3.0
+      ],
+      [
+       98.0,
+       28.8
+      ],
+      [
+       70.4,
+       29.9
+      ]
+     ],
+     "kotak": [
+      65.8,
+      3.0,
+      32.2,
+      26.9
+     ]
+    },
+    {
+     "kode": "L5P4",
+     "mulai": 33.09,
+     "selesai": 38.09,
+     "masuk": "geser",
+     "gerak": [
+      "goyang-halus"
+     ],
+     "subtitle": [
+      {
+       "mulai": 33.09,
+       "id": "\"Kalau kubilang, kamu pasti terbangnya sambil takut. Buktinya sampai, kan?\"",
+       "en": "\"If I'd told you, you'd have flown scared. And look, you made it.\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       2.0,
+       35.2
+      ],
+      [
+       29.5,
+       34.1
+      ],
+      [
+       33.0,
+       61.8
+      ],
+      [
+       2.0,
+       61.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      34.1,
+      31.0,
+      27.7
+     ]
+    },
+    {
+     "kode": "L5P5",
+     "mulai": 38.09,
+     "selesai": 42.17,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 38.09,
+       "id": "\"Aku Sekar, omong-omong. Yang begadang tiga malam itu.\"",
+       "en": "\"I'm Sekar, by the way. The one who was up three nights.\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       31.1,
+       34.0
+      ],
+      [
+       61.1,
+       32.7
+      ],
+      [
+       56.4,
+       61.8
+      ],
+      [
+       34.6,
+       61.8
+      ]
+     ],
+     "kotak": [
+      31.1,
+      32.7,
+      30.0,
+      29.1
+     ]
+    },
+    {
+     "kode": "L5P6",
+     "mulai": 42.17,
+     "selesai": 46.26,
+     "masuk": "reveal",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 42.17,
+       "id": "Tangannya penuh oli. Sarung tangan Bayu masih bersih.",
+       "en": "Her hand was covered in oil. Bayu's glove was clean."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       62.7,
+       32.7
+      ],
+      [
+       98.0,
+       31.2
+      ],
+      [
+       98.0,
+       61.8
+      ],
+      [
+       58.0,
+       61.8
+      ]
+     ],
+     "kotak": [
+      58.0,
+      31.2,
+      40.0,
+      30.6
+     ]
+    },
+    {
+     "kode": "L5P7",
+     "mulai": 46.26,
+     "selesai": 48.07,
+     "masuk": "zoom-cepat",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 46.26,
+       "id": "Bayu tetap menjabatnya.",
+       "en": "He shook it anyway."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       2.0,
+       64.2
+      ],
+      [
+       26.2,
+       64.2
+      ],
+      [
+       26.2,
+       97.0
+      ],
+      [
+       2.0,
+       97.0
+      ]
+     ],
+     "kotak": [
+      2.0,
+      64.2,
+      24.2,
+      32.8
+     ]
+    },
+    {
+     "kode": "L5P8",
+     "mulai": 48.07,
+     "selesai": 54.17,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 48.07,
+       "id": "Mereka minum teh menghadap laut.",
+       "en": "They drank their tea, facing the sea."
+      },
+      {
+       "mulai": 50.87,
+       "id": "Hari itu, Bayu punya satu teman.",
+       "en": "That day, Bayu had one friend."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       27.8,
+       64.2
+      ],
+      [
+       51.2,
+       64.2
+      ],
+      [
+       51.2,
+       97.0
+      ],
+      [
+       27.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      27.8,
+      64.2,
+      23.4,
+      32.8
+     ]
+    },
+    {
+     "kode": "L5P9",
+     "mulai": 54.17,
+     "selesai": 62.58,
+     "masuk": "potong",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 54.17,
+       "id": "Dan dari tempat yang sangat jauh, sangat tinggi...",
+       "en": "And from somewhere very far away, and very high up..."
+      },
+      {
+       "mulai": 58.29,
+       "id": "ada yang sedang memperhatikan mereka.",
+       "en": "someone was watching them."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       52.8,
+       64.2
+      ],
+      [
+       98.0,
+       64.2
+      ],
+      [
+       98.0,
+       97.0
+      ],
+      [
+       52.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      52.8,
+      64.2,
+      45.2,
+      32.8
+     ]
+    }
+   ]
+  },
+  "1.2-buka": {
+   "siap": false,
+   "gambar_lengkap": false,
+   "audio_lengkap": false,
+   "waktu_dari_suara": false,
+   "lama": 41.66,
+   "catatan": [],
+   "gambar": [
+    {
+     "berkas": "manga/fase-1/1.2/lembar-1.png",
+     "ada": false
+    }
+   ],
+   "audio": [
+    {
+     "berkas": "manga/fase-1/1.2/vo/pembuka.mp3",
+     "ada": false,
+     "mulai": 0.0,
+     "potongan": [
+      {
+       "berkas": "manga/fase-1/1.2/vo/potongan/pembuka-01_L1P1-L1P2.mp3",
+       "panel": [
+        "L1P1",
+        "L1P2"
+       ],
+       "mulai": 0.0,
+       "selesai": 11.81
+      },
+      {
+       "berkas": "manga/fase-1/1.2/vo/potongan/pembuka-02_L1P3-L1P5.mp3",
+       "panel": [
+        "L1P3",
+        "L1P4",
+        "L1P5"
+       ],
+       "mulai": 12.26,
+       "selesai": 25.89
+      },
+      {
+       "berkas": "manga/fase-1/1.2/vo/potongan/pembuka-03_L1P6-L1P7.mp3",
+       "panel": [
+        "L1P6",
+        "L1P7"
+       ],
+       "mulai": 26.34,
+       "selesai": 37.25
+      },
+      {
+       "berkas": "manga/fase-1/1.2/vo/potongan/pembuka-04_L1P8-L1P8.mp3",
+       "panel": [
+        "L1P8"
+       ],
+       "mulai": 38.35,
+       "selesai": 40.16
+      }
+     ]
+    }
+   ],
+   "panel": [
+    {
+     "kode": "L1P1",
+     "mulai": 0.0,
+     "selesai": 4.54,
+     "masuk": "reveal",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 0.0,
+       "id": "Tengah malam, di hanggar senjata. Satu lampu neon berkedip.",
+       "en": "Midnight, in the weapons hangar. A single neon light flickered."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       2.0,
+       3.0
+      ],
+      [
+       32.2,
+       3.0
+      ],
+      [
+       27.2,
+       31.49
+      ],
+      [
+       2.0,
+       32.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      3.0,
+      30.2,
+      29.8
+     ]
+    },
+    {
+     "kode": "L1P2",
+     "mulai": 4.54,
+     "selesai": 12.26,
+     "masuk": "geser",
+     "gerak": [
+      "goyang-halus"
+     ],
+     "subtitle": [
+      {
+       "mulai": 4.54,
+       "id": "Di dinding seng ada dua bayangan. Yang satu kurus, topinya terbalik.",
+       "en": "On the metal wall, two shadows. One thin, with a backwards cap."
+      },
+      {
+       "mulai": 10.01,
+       "id": "Yang satu lagi besar sekali.",
+       "en": "The other one, enormous."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       33.8,
+       3.0
+      ],
+      [
+       65.2,
+       3.0
+      ],
+      [
+       69.81,
+       29.27
+      ],
+      [
+       28.82,
+       31.4
+      ]
+     ],
+     "kotak": [
+      28.82,
+      3.0,
+      40.99,
+      28.4
+     ]
+    },
+    {
+     "kode": "L1P3",
+     "mulai": 12.26,
+     "selesai": 17.71,
+     "masuk": "zoom-cepat",
+     "gerak": [
+      "goyang-halus"
+     ],
+     "subtitle": [
+      {
+       "mulai": 12.26,
+       "id": "\"Ambil dua saja, jangan semua. Biar kelihatannya dia yang salah hitung.\"",
+       "en": "\"Just take two, not all of them. That way it looks like he can't count.\""
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       66.8,
+       3.0
+      ],
+      [
+       98.0,
+       3.0
+      ],
+      [
+       98.0,
+       27.8
+      ],
+      [
+       71.39,
+       29.19
+      ]
+     ],
+     "kotak": [
+      66.8,
+      3.0,
+      31.2,
+      26.19
+     ]
+    },
+    {
+     "kode": "L1P4",
+     "mulai": 17.71,
+     "selesai": 22.25,
+     "masuk": "geser",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 17.71,
+       "id": "\"Lang, kalau ketahuan gimana? Ini misil, lho, bukan sandal.\"",
+       "en": "\"Lang, what if we get caught? These are missiles, not somebody's flip-flops.\""
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       2.0,
+       35.2
+      ],
+      [
+       25.58,
+       33.97
+      ],
+      [
+       29.89,
+       61.96
+      ],
+      [
+       2.0,
+       60.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      33.97,
+      27.89,
+      27.99
+     ]
+    },
+    {
+     "kode": "L1P5",
+     "mulai": 22.25,
+     "selesai": 26.34,
+     "masuk": "potong",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 22.25,
+       "id": "Yang kurus berhenti. Terdengar tawa kecil, lewat hidung.",
+       "en": "The thin one stopped. A little laugh, through the nose."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       27.17,
+       33.89
+      ],
+      [
+       51.06,
+       32.64
+      ],
+      [
+       47.36,
+       62.69
+      ],
+      [
+       31.5,
+       62.03
+      ]
+     ],
+     "kotak": [
+      27.17,
+      32.64,
+      23.89,
+      30.05
+     ]
+    },
+    {
+     "kode": "L1P6",
+     "mulai": 26.34,
+     "selesai": 31.34,
+     "masuk": "geser",
+     "gerak": [
+      "geser-kanan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 26.34,
+       "id": "\"Ketahuan sama siapa? Memangnya ada yang mau percaya omongan Karam?\"",
+       "en": "\"Caught by who? You think anybody's going to take Karam's word for it?\""
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       52.67,
+       32.56
+      ],
+      [
+       74.19,
+       31.44
+      ],
+      [
+       78.2,
+       63.97
+      ],
+      [
+       48.95,
+       62.76
+      ]
+     ],
+     "kotak": [
+      48.95,
+      31.44,
+      29.25,
+      32.53
+     ]
+    },
+    {
+     "kode": "L1P7",
+     "mulai": 31.34,
+     "selesai": 38.35,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 31.34,
+       "id": "Tinggal bayangan yang besar. Lama ia berdiri di depan rak yang kosong dua.",
+       "en": "Only the big shadow was left. It stood a long time before the rack with two empty slots."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       75.78,
+       31.36
+      ],
+      [
+       98.0,
+       30.2
+      ],
+      [
+       98.0,
+       64.8
+      ],
+      [
+       79.81,
+       64.04
+      ]
+     ],
+     "kotak": [
+      75.78,
+      30.2,
+      22.22,
+      34.6
+     ]
+    },
+    {
+     "kode": "L1P8",
+     "mulai": 38.35,
+     "selesai": 41.66,
+     "masuk": "potong",
+     "gerak": [
+      "diam",
+      "hitam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 38.35,
+       "id": "Lalu ia mematikan lampu.",
+       "en": "Then he turned off the light."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       2.0,
+       63.2
+      ],
+      [
+       43.09,
+       64.91
+      ],
+      [
+       39.2,
+       97.0
+      ],
+      [
+       2.0,
+       97.0
+      ]
+     ],
+     "kotak": [
+      2.0,
+      63.2,
+      41.09,
+      33.8
+     ]
+    }
+   ]
+  },
+  "1.2-tutup": {
+   "siap": false,
+   "gambar_lengkap": false,
+   "audio_lengkap": false,
+   "waktu_dari_suara": false,
+   "lama": 102.75,
+   "catatan": [],
+   "gambar": [
+    {
+     "berkas": "manga/fase-1/1.2/lembar-1.png",
+     "ada": false
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lembar-2.png",
+     "ada": false
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lembar-3.png",
+     "ada": false
+    }
+   ],
+   "audio": [
+    {
+     "berkas": "manga/fase-1/1.2/vo/penutup.mp3",
+     "ada": false,
+     "mulai": 0.0,
+     "potongan": [
+      {
+       "berkas": "manga/fase-1/1.2/vo/potongan/penutup-01_L1P9-L2P1.mp3",
+       "panel": [
+        "L1P9",
+        "L1P10",
+        "L2P1"
+       ],
+       "mulai": 0.0,
+       "selesai": 15.45
+      },
+      {
+       "berkas": "manga/fase-1/1.2/vo/potongan/penutup-02_L2P2-L2P3.mp3",
+       "panel": [
+        "L2P2",
+        "L2P3"
+       ],
+       "mulai": 15.9,
+       "selesai": 27.25
+      },
+      {
+       "berkas": "manga/fase-1/1.2/vo/potongan/penutup-03_L2P4-L2P6.mp3",
+       "panel": [
+        "L2P4",
+        "L2P5",
+        "L2P6"
+       ],
+       "mulai": 27.7,
+       "selesai": 42.7
+      },
+      {
+       "berkas": "manga/fase-1/1.2/vo/potongan/penutup-04_L2P7-L2P9.mp3",
+       "panel": [
+        "L2P7",
+        "L2P8",
+        "L2P9"
+       ],
+       "mulai": 43.15,
+       "selesai": 53.59
+      },
+      {
+       "berkas": "manga/fase-1/1.2/vo/potongan/penutup-05_L2P10-L3P2.mp3",
+       "panel": [
+        "L2P10",
+        "L3P1",
+        "L3P2"
+       ],
+       "mulai": 54.69,
+       "selesai": 68.77
+      },
+      {
+       "berkas": "manga/fase-1/1.2/vo/potongan/penutup-06_L3P3-L3P5.mp3",
+       "panel": [
+        "L3P3",
+        "L3P4",
+        "L3P5"
+       ],
+       "mulai": 69.22,
+       "selesai": 81.23
+      },
+      {
+       "berkas": "manga/fase-1/1.2/vo/potongan/penutup-07_L3P6-L3P8.mp3",
+       "panel": [
+        "L3P6",
+        "L3P7",
+        "L3P8"
+       ],
+       "mulai": 81.68,
+       "selesai": 93.49
+      },
+      {
+       "berkas": "manga/fase-1/1.2/vo/potongan/penutup-08_L3P9-L3P9.mp3",
+       "panel": [
+        "L3P9"
+       ],
+       "mulai": 93.94,
+       "selesai": 100.75
+      }
+     ]
+    }
+   ],
+   "panel": [
+    {
+     "kode": "L1P9",
+     "mulai": 0.0,
+     "selesai": 7.72,
+     "masuk": "reveal",
+     "gerak": [
+      "turun-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 0.0,
+       "id": "Senja itu, di papan nilai, dua puluh lampu hijau menyala sebaris penuh.",
+       "en": "That evening, on the scoreboard, a full row of twenty green lamps."
+      },
+      {
+       "mulai": 5.96,
+       "id": "Dan satu lampu amber.",
+       "en": "And one amber."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       44.68,
+       64.98
+      ],
+      [
+       72.94,
+       66.16
+      ],
+      [
+       69.2,
+       97.0
+      ],
+      [
+       40.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      40.8,
+      64.98,
+      32.14,
+      32.02
+     ]
+    },
+    {
+     "kode": "L1P10",
+     "mulai": 7.72,
+     "selesai": 9.99,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 7.72,
+       "id": "Yang amber itu miliknya.",
+       "en": "The amber one was his."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       74.53,
+       66.22
+      ],
+      [
+       98.0,
+       67.2
+      ],
+      [
+       98.0,
+       97.0
+      ],
+      [
+       70.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      70.8,
+      66.22,
+      27.2,
+      30.78
+     ]
+    },
+    {
+     "kode": "L2P1",
+     "mulai": 9.99,
+     "selesai": 15.9,
+     "masuk": "reveal",
+     "gerak": [
+      "geser-kanan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 9.99,
+       "id": "\"Mayor, sasarannya kena semua. Dengan misil yang kurang dua. Kenapa masih amber?\"",
+       "en": "\"Major, I hit every one of them. Two missiles short. Why is it still amber?\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       2.0,
+       3.0
+      ],
+      [
+       37.2,
+       3.0
+      ],
+      [
+       41.93,
+       30.88
+      ],
+      [
+       2.0,
+       28.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      3.0,
+      39.93,
+      27.88
+     ]
+    },
+    {
+     "kode": "L2P2",
+     "mulai": 15.9,
+     "selesai": 20.44,
+     "masuk": "geser",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 15.9,
+       "id": "Mayor Wulan berhenti. Yang ia tatap lampunya, bukan Bayu.",
+       "en": "Major Wulan stopped. It was the lamp she looked at, not Bayu."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       38.8,
+       3.0
+      ],
+      [
+       67.2,
+       3.0
+      ],
+      [
+       62.29,
+       31.94
+      ],
+      [
+       43.54,
+       30.96
+      ]
+     ],
+     "kotak": [
+      38.8,
+      3.0,
+      28.4,
+      28.94
+     ]
+    },
+    {
+     "kode": "L2P3",
+     "mulai": 20.44,
+     "selesai": 27.7,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 20.44,
+       "id": "\"Hijau itu untuk pilot yang bisa saya tebak. Kamu, saya belum tahu kamu ini apa.\"",
+       "en": "\"Green is for pilots I can predict. You, I still don't know what you are.\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       68.8,
+       3.0
+      ],
+      [
+       98.0,
+       3.0
+      ],
+      [
+       98.0,
+       33.8
+      ],
+      [
+       63.88,
+       32.02
+      ]
+     ],
+     "kotak": [
+      63.88,
+      3.0,
+      34.12,
+      30.8
+     ]
+    },
+    {
+     "kode": "L2P4",
+     "mulai": 27.7,
+     "selesai": 34.06,
+     "masuk": "zoom-cepat",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 27.7,
+       "id": "Tangannya hampir menepuk bahu Bayu.",
+       "en": "Her hand almost patted his shoulder."
+      },
+      {
+       "mulai": 30.34,
+       "id": "Berhenti di udara, lalu masuk kembali ke saku.",
+       "en": "It stopped in mid-air, then went back in her pocket."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       2.0,
+       31.2
+      ],
+      [
+       23.23,
+       32.31
+      ],
+      [
+       19.15,
+       63.91
+      ],
+      [
+       2.0,
+       64.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      31.2,
+      21.23,
+      33.6
+     ]
+    },
+    {
+     "kode": "L2P5",
+     "mulai": 34.06,
+     "selesai": 37.24,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 34.06,
+       "id": "\"Itu bukan hinaan, Karam. Istirahat sana.\"",
+       "en": "\"That's not an insult, Karam. Go get some rest.\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       24.81,
+       32.39
+      ],
+      [
+       47.34,
+       33.56
+      ],
+      [
+       51.04,
+       62.25
+      ],
+      [
+       20.76,
+       63.82
+      ]
+     ],
+     "kotak": [
+      20.76,
+      32.39,
+      30.28,
+      31.43
+     ]
+    },
+    {
+     "kode": "L2P6",
+     "mulai": 37.24,
+     "selesai": 43.15,
+     "masuk": "reveal",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 37.24,
+       "id": "Malamnya, di ruang loker, Bayu memandangi sesuatu yang kecil di telapak tangannya.",
+       "en": "That night, in the locker room, Bayu was looking at something small in his palm."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       48.95,
+       33.65
+      ],
+      [
+       74.88,
+       35.0
+      ],
+      [
+       71.5,
+       61.18
+      ],
+      [
+       52.63,
+       62.16
+      ]
+     ],
+     "kotak": [
+      48.95,
+      33.65,
+      25.93,
+      28.51
+     ]
+    },
+    {
+     "kode": "L2P7",
+     "mulai": 43.15,
+     "selesai": 45.87,
+     "masuk": "banting",
+     "gerak": [
+      "goyang-halus"
+     ],
+     "subtitle": [
+      {
+       "mulai": 43.15,
+       "id": "Sebuah tangan menyambarnya dari atas.",
+       "en": "A hand snatched it from above."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       76.47,
+       35.08
+      ],
+      [
+       98.0,
+       36.2
+      ],
+      [
+       98.0,
+       59.8
+      ],
+      [
+       73.11,
+       61.1
+      ]
+     ],
+     "kotak": [
+      73.11,
+      35.08,
+      24.89,
+      26.02
+     ]
+    },
+    {
+     "kode": "L2P8",
+     "mulai": 45.87,
+     "selesai": 50.86,
+     "masuk": "geser",
+     "gerak": [
+      "goyang-halus"
+     ],
+     "subtitle": [
+      {
+       "mulai": 45.87,
+       "id": "\"Wah, apa ini, disimpan-simpan segala? Ada tulisannya. 'Baju, enam tahun.'\"",
+       "en": "\"Ooh, what's this you're hiding? There's writing on the back. 'Baju, six years.'\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       2.0,
+       67.2
+      ],
+      [
+       33.51,
+       65.56
+      ],
+      [
+       38.2,
+       97.0
+      ],
+      [
+       2.0,
+       97.0
+      ]
+     ],
+     "kotak": [
+      2.0,
+      65.56,
+      36.2,
+      31.44
+     ]
+    },
+    {
+     "kode": "L2P9",
+     "mulai": 50.86,
+     "selesai": 54.69,
+     "masuk": "zoom-cepat",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 50.86,
+       "id": "Tulisan tangan yang rapi, sedikit miring.",
+       "en": "Neat handwriting, slightly slanted."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       35.09,
+       65.48
+      ],
+      [
+       61.13,
+       64.12
+      ],
+      [
+       57.2,
+       97.0
+      ],
+      [
+       39.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      35.09,
+      64.12,
+      26.04,
+      32.88
+     ]
+    },
+    {
+     "kode": "L2P10",
+     "mulai": 54.69,
+     "selesai": 61.96,
+     "masuk": "geser",
+     "gerak": [
+      "goyang-halus"
+     ],
+     "subtitle": [
+      {
+       "mulai": 54.69,
+       "id": "\"Baju ukuran enam tahun! Ya ampun, ini label pakaian!",
+       "en": "\"'Clothes, age six'! Oh my god, it's a laundry label!"
+      },
+      {
+       "mulai": 58.97,
+       "id": "Kamu dulu dibuang bareng cucian, ya?\"",
+       "en": "Did they throw you out with the washing?\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       62.74,
+       64.04
+      ],
+      [
+       98.0,
+       62.2
+      ],
+      [
+       98.0,
+       97.0
+      ],
+      [
+       58.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      58.8,
+      62.2,
+      39.2,
+      34.8
+     ]
+    },
+    {
+     "kode": "L3P1",
+     "mulai": 61.96,
+     "selesai": 64.68,
+     "masuk": "banting",
+     "gerak": [
+      "goyang-kuat"
+     ],
+     "subtitle": [
+      {
+       "mulai": 61.96,
+       "id": "Seisi ruangan meledak oleh tawa.",
+       "en": "The whole room exploded with laughter."
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       2.0,
+       3.0
+      ],
+      [
+       39.2,
+       3.0
+      ],
+      [
+       35.28,
+       32.41
+      ],
+      [
+       2.0,
+       33.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      3.0,
+      37.2,
+      30.8
+     ]
+    },
+    {
+     "kode": "L3P2",
+     "mulai": 64.68,
+     "selesai": 69.22,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 64.68,
+       "id": "Bayu sudah berdiri. Tangannya terulur, terbuka, dan sedikit gemetar.",
+       "en": "Bayu was on his feet. His hand was held out, open, trembling a little."
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       40.8,
+       3.0
+      ],
+      [
+       69.2,
+       3.0
+      ],
+      [
+       72.91,
+       30.85
+      ],
+      [
+       36.89,
+       32.35
+      ]
+     ],
+     "kotak": [
+      36.89,
+      3.0,
+      36.02,
+      29.35
+     ]
+    },
+    {
+     "kode": "L3P3",
+     "mulai": 69.22,
+     "selesai": 74.41,
+     "masuk": "potong",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 69.22,
+       "id": "\"Kembalikan, Lang. Aku serius. Cuma itu yang aku punya.\"",
+       "en": "\"Give it back, Lang. I mean it. It's the only thing I have.\""
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       70.8,
+       3.0
+      ],
+      [
+       98.0,
+       3.0
+      ],
+      [
+       98.0,
+       29.8
+      ],
+      [
+       74.5,
+       30.78
+      ]
+     ],
+     "kotak": [
+      70.8,
+      3.0,
+      27.2,
+      27.78
+     ]
+    },
+    {
+     "kode": "L3P4",
+     "mulai": 74.41,
+     "selesai": 79.41,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 74.41,
+       "id": "Di ujung ruangan, Raka sedang mengikat tali sepatu. Tangannya berhenti.",
+       "en": "At the end of the room, Raka was tying his boot. His hands went still."
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       2.0,
+       36.2
+      ],
+      [
+       29.47,
+       35.06
+      ],
+      [
+       32.95,
+       61.09
+      ],
+      [
+       2.0,
+       59.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      35.06,
+      30.95,
+      26.03
+     ]
+    },
+    {
+     "kode": "L3P5",
+     "mulai": 79.41,
+     "selesai": 81.68,
+     "masuk": "geser",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 79.41,
+       "id": "\"Lang, sudah. Kembalikan fotonya.\"",
+       "en": "\"Lang, that's enough. Give him the photo.\""
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       31.07,
+       34.99
+      ],
+      [
+       59.06,
+       33.82
+      ],
+      [
+       54.37,
+       61.98
+      ],
+      [
+       34.55,
+       61.16
+      ]
+     ],
+     "kotak": [
+      31.07,
+      33.82,
+      27.99,
+      28.16
+     ]
+    },
+    {
+     "kode": "L3P6",
+     "mulai": 81.68,
+     "selesai": 86.67,
+     "masuk": "geser",
+     "gerak": [
+      "goyang-halus"
+     ],
+     "subtitle": [
+      {
+       "mulai": 81.68,
+       "id": "\"Yah, Ka, kan cuma bercanda. Biasanya kamu juga ikut ketawa.\"",
+       "en": "\"Come on, Raka, it's only a joke. You usually laugh along.\""
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       60.67,
+       33.76
+      ],
+      [
+       98.0,
+       32.2
+      ],
+      [
+       98.0,
+       63.8
+      ],
+      [
+       55.96,
+       62.05
+      ]
+     ],
+     "kotak": [
+      55.96,
+      32.2,
+      42.04,
+      31.6
+     ]
+    },
+    {
+     "kode": "L3P7",
+     "mulai": 86.67,
+     "selesai": 89.4,
+     "masuk": "banting",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 86.67,
+       "id": "\"Aku nggak ketawa sekarang. Kembalikan.\"",
+       "en": "\"Well, I'm not laughing now. Give it back.\""
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       2.0,
+       62.2
+      ],
+      [
+       26.22,
+       63.21
+      ],
+      [
+       30.2,
+       97.0
+      ],
+      [
+       2.0,
+       97.0
+      ]
+     ],
+     "kotak": [
+      2.0,
+      62.2,
+      28.2,
+      34.8
+     ]
+    },
+    {
+     "kode": "L3P8",
+     "mulai": 89.4,
+     "selesai": 93.94,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 89.4,
+       "id": "Ia menyerahkan foto itu ke Bayu, tanpa melihat wajahnya.",
+       "en": "He handed the photo to Bayu without looking at his face."
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       27.83,
+       63.28
+      ],
+      [
+       55.99,
+       64.45
+      ],
+      [
+       51.2,
+       97.0
+      ],
+      [
+       31.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      27.83,
+      63.28,
+      28.16,
+      33.72
+     ]
+    },
+    {
+     "kode": "L3P9",
+     "mulai": 93.94,
+     "selesai": 102.75,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 93.94,
+       "id": "Bayu menyimpannya, lalu menekan saku itu. Dua kali.",
+       "en": "Bayu put it away, then pressed the pocket. Twice."
+      },
+      {
+       "mulai": 98.32,
+       "id": "Kenapa kali ini Raka tidak ikut tertawa?",
+       "en": "Why didn't Raka laugh this time?"
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       57.58,
+       64.52
+      ],
+      [
+       98.0,
+       66.2
+      ],
+      [
+       98.0,
+       97.0
+      ],
+      [
+       52.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      52.8,
+      64.52,
+      45.2,
+      32.48
+     ]
+    }
+   ]
+  },
+  "1.3-buka": {
+   "siap": false,
+   "gambar_lengkap": false,
+   "audio_lengkap": false,
+   "waktu_dari_suara": false,
+   "lama": 43.47,
+   "catatan": [],
+   "gambar": [
+    {
+     "berkas": "manga/fase-1/1.3/lembar-1.png",
+     "ada": false
+    },
+    {
+     "berkas": "manga/fase-1/1.3/lembar-2.png",
+     "ada": false
+    }
+   ],
+   "audio": [
+    {
+     "berkas": "manga/fase-1/1.3/vo/pembuka.mp3",
+     "ada": false,
+     "mulai": 0.0,
+     "potongan": [
+      {
+       "berkas": "manga/fase-1/1.3/vo/potongan/pembuka-01_L1P1-L1P4.mp3",
+       "panel": [
+        "L1P1",
+        "L1P2",
+        "L1P3",
+        "L1P4"
+       ],
+       "mulai": 0.0,
+       "selesai": 16.35
+      },
+      {
+       "berkas": "manga/fase-1/1.3/vo/potongan/pembuka-02_L1P5-L1P7.mp3",
+       "panel": [
+        "L1P5",
+        "L1P6",
+        "L1P7"
+       ],
+       "mulai": 17.45,
+       "selesai": 32.44
+      },
+      {
+       "berkas": "manga/fase-1/1.3/vo/potongan/pembuka-03_L1P8-L2P2.mp3",
+       "panel": [
+        "L1P8",
+        "L2P1",
+        "L2P2"
+       ],
+       "mulai": 32.89,
+       "selesai": 41.97
+      }
+     ]
+    }
+   ],
+   "panel": [
+    {
+     "kode": "L1P1",
+     "mulai": 0.0,
+     "selesai": 3.63,
+     "masuk": "potong",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 0.0,
+       "id": "Sepasang mata di balik visor, menyipit senang.",
+       "en": "A pair of eyes behind a visor, narrowed with glee."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       2.0,
+       3.0
+      ],
+      [
+       32.2,
+       3.0
+      ],
+      [
+       34.04,
+       24.13
+      ],
+      [
+       2.0,
+       22.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      3.0,
+      32.04,
+      21.13
+     ]
+    },
+    {
+     "kode": "L1P2",
+     "mulai": 3.63,
+     "selesai": 6.35,
+     "masuk": "potong",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 3.63,
+       "id": "Sepasang lagi, berkedip terlalu sering.",
+       "en": "Another pair, blinking too often."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       33.8,
+       3.0
+      ],
+      [
+       65.2,
+       3.0
+      ],
+      [
+       63.26,
+       25.35
+      ],
+      [
+       35.64,
+       24.2
+      ]
+     ],
+     "kotak": [
+      33.8,
+      3.0,
+      31.4,
+      22.35
+     ]
+    },
+    {
+     "kode": "L1P3",
+     "mulai": 6.35,
+     "selesai": 9.99,
+     "masuk": "potong",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 6.35,
+       "id": "Dan sepasang yang tidak berkedip sama sekali.",
+       "en": "And one that did not blink at all."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       66.8,
+       3.0
+      ],
+      [
+       98.0,
+       3.0
+      ],
+      [
+       98.0,
+       26.8
+      ],
+      [
+       64.85,
+       25.42
+      ]
+     ],
+     "kotak": [
+      64.85,
+      3.0,
+      33.15,
+      23.8
+     ]
+    },
+    {
+     "kode": "L1P4",
+     "mulai": 9.99,
+     "selesai": 17.45,
+     "masuk": "reveal",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 9.99,
+       "id": "Di atas laut senja, ada empat titik kecil.",
+       "en": "Above the evening sea, four small dots."
+      },
+      {
+       "mulai": 13.94,
+       "id": "Tiga di belakang, satu di depan.",
+       "en": "Three behind, one in front."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       2.0,
+       25.2
+      ],
+      [
+       54.0,
+       27.37
+      ],
+      [
+       49.37,
+       59.33
+      ],
+      [
+       2.0,
+       61.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      25.2,
+      52.0,
+      36.6
+     ]
+    },
+    {
+     "kode": "L1P5",
+     "mulai": 17.45,
+     "selesai": 24.26,
+     "masuk": "banting",
+     "gerak": [
+      "goyang-halus"
+     ],
+     "subtitle": [
+      {
+       "mulai": 17.45,
+       "id": "\"Sore, Karam. Anggap saja ini latihan tambahan. Tiga lawan satu, biar kamu cepat pintar.\"",
+       "en": "\"Evening, Karam. Call this extra training. Three on one, so you learn faster.\""
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       55.59,
+       27.43
+      ],
+      [
+       98.0,
+       29.2
+      ],
+      [
+       98.0,
+       56.8
+      ],
+      [
+       50.98,
+       59.25
+      ]
+     ],
+     "kotak": [
+      50.98,
+      27.43,
+      47.02,
+      31.82
+     ]
+    },
+    {
+     "kode": "L1P6",
+     "mulai": 24.26,
+     "selesai": 27.9,
+     "masuk": "zoom-cepat",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 24.26,
+       "id": "Di kokpit, tangan Bayu mengencang di tuas.",
+       "en": "In the cockpit, Bayu's hand tightened on the stick."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       2.0,
+       64.2
+      ],
+      [
+       26.47,
+       62.93
+      ],
+      [
+       30.2,
+       97.0
+      ],
+      [
+       2.0,
+       97.0
+      ]
+     ],
+     "kotak": [
+      2.0,
+      62.93,
+      28.2,
+      34.07
+     ]
+    },
+    {
+     "kode": "L1P7",
+     "mulai": 27.9,
+     "selesai": 32.89,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 27.9,
+       "id": "Di kaca spion, tiga siluet. Matahari tepat di belakang mereka.",
+       "en": "In the mirror, three silhouettes. The sun right behind them."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       28.06,
+       62.84
+      ],
+      [
+       57.11,
+       61.33
+      ],
+      [
+       53.2,
+       97.0
+      ],
+      [
+       31.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      28.06,
+      61.33,
+      29.05,
+      35.67
+     ]
+    },
+    {
+     "kode": "L1P8",
+     "mulai": 32.89,
+     "selesai": 35.61,
+     "masuk": "geser",
+     "gerak": [
+      "goyang-halus"
+     ],
+     "subtitle": [
+      {
+       "mulai": 32.89,
+       "id": "\"Mayor Wulan tahu soal ini?\"",
+       "en": "\"Does Major Wulan know about this?\""
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       58.72,
+       61.25
+      ],
+      [
+       98.0,
+       59.2
+      ],
+      [
+       98.0,
+       97.0
+      ],
+      [
+       54.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      54.8,
+      59.2,
+      43.2,
+      37.8
+     ]
+    },
+    {
+     "kode": "L2P1",
+     "mulai": 35.61,
+     "selesai": 40.61,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 35.61,
+       "id": "\"Kamu pikir musuh nanti minta izin dulu sama Mayor Wulan?\"",
+       "en": "\"You think the enemy's going to ask Major Wulan for permission first?\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       2.0,
+       3.0
+      ],
+      [
+       51.2,
+       3.0
+      ],
+      [
+       46.4,
+       29.41
+      ],
+      [
+       2.0,
+       30.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      3.0,
+      49.2,
+      27.8
+     ]
+    },
+    {
+     "kode": "L2P2",
+     "mulai": 40.61,
+     "selesai": 43.47,
+     "masuk": "zoom-cepat",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 40.61,
+       "id": "Klik. Visornya menutup.",
+       "en": "Click. His visor came down."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       52.8,
+       3.0
+      ],
+      [
+       98.0,
+       3.0
+      ],
+      [
+       98.0,
+       27.8
+      ],
+      [
+       48.01,
+       29.36
+      ]
+     ],
+     "kotak": [
+      48.01,
+      3.0,
+      49.99,
+      26.36
+     ]
+    }
+   ]
+  },
+  "1.3-tutup": {
+   "siap": false,
+   "gambar_lengkap": false,
+   "audio_lengkap": false,
+   "waktu_dari_suara": false,
+   "lama": 70.62,
+   "catatan": [],
+   "gambar": [
+    {
+     "berkas": "manga/fase-1/1.3/lembar-2.png",
+     "ada": false
+    },
+    {
+     "berkas": "manga/fase-1/1.3/lembar-3.png",
+     "ada": false
+    }
+   ],
+   "audio": [
+    {
+     "berkas": "manga/fase-1/1.3/vo/penutup.mp3",
+     "ada": false,
+     "mulai": 0.0,
+     "potongan": [
+      {
+       "berkas": "manga/fase-1/1.3/vo/potongan/penutup-01_L2P3-L2P4.mp3",
+       "panel": [
+        "L2P3",
+        "L2P4"
+       ],
+       "mulai": 0.0,
+       "selesai": 11.36
+      },
+      {
+       "berkas": "manga/fase-1/1.3/vo/potongan/penutup-02_L2P5-L2P6.mp3",
+       "panel": [
+        "L2P5",
+        "L2P6"
+       ],
+       "mulai": 11.81,
+       "selesai": 23.62
+      },
+      {
+       "berkas": "manga/fase-1/1.3/vo/potongan/penutup-03_L2P7-L3P1.mp3",
+       "panel": [
+        "L2P7",
+        "L2P8",
+        "L3P1"
+       ],
+       "mulai": 24.07,
+       "selesai": 40.88
+      },
+      {
+       "berkas": "manga/fase-1/1.3/vo/potongan/penutup-04_L3P2-L3P5.mp3",
+       "panel": [
+        "L3P2",
+        "L3P3",
+        "L3P4",
+        "L3P5"
+       ],
+       "mulai": 41.33,
+       "selesai": 58.14
+      },
+      {
+       "berkas": "manga/fase-1/1.3/vo/potongan/penutup-05_L3P6-L3P8.mp3",
+       "panel": [
+        "L3P6",
+        "L3P7",
+        "L3P8"
+       ],
+       "mulai": 58.59,
+       "selesai": 68.12
+      }
+     ]
+    }
+   ],
+   "panel": [
+    {
+     "kode": "L2P3",
+     "mulai": 0.0,
+     "selesai": 5.9,
+     "masuk": "reveal",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 0.0,
+       "id": "Malamnya, Bayu didudukkan di ruang periksa.",
+       "en": "That night, they sat Bayu down in an examination room."
+      },
+      {
+       "mulai": 2.99,
+       "id": "Putih, dingin, dan satu dindingnya cermin.",
+       "en": "White, cold, and one wall was a mirror."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       2.0,
+       33.2
+      ],
+      [
+       44.04,
+       31.89
+      ],
+      [
+       40.38,
+       64.4
+      ],
+      [
+       2.0,
+       62.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      31.89,
+      42.04,
+      32.51
+     ]
+    },
+    {
+     "kode": "L2P4",
+     "mulai": 5.9,
+     "selesai": 11.81,
+     "masuk": "geser",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 5.9,
+       "id": "Topi dan kacamatanya tidak mau ia lepas. Jadi kabelnya ditempel di sela-sela.",
+       "en": "He wouldn't take off the cap and goggles. So they taped the wires in between."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       45.65,
+       31.84
+      ],
+      [
+       69.27,
+       31.1
+      ],
+      [
+       73.17,
+       65.77
+      ],
+      [
+       41.97,
+       64.47
+      ]
+     ],
+     "kotak": [
+      41.97,
+      31.1,
+      31.2,
+      34.67
+     ]
+    },
+    {
+     "kode": "L2P5",
+     "mulai": 11.81,
+     "selesai": 18.17,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 11.81,
+       "id": "\"Aneh. Kamu sudah bergerak sebelum alarmnya berbunyi.",
+       "en": "\"Strange. You're moving before the alarm even sounds."
+      },
+      {
+       "mulai": 15.55,
+       "id": "Saya ulang tiga kali, hasilnya sama.\"",
+       "en": "I ran it three times. Same result.\""
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       70.86,
+       31.05
+      ],
+      [
+       98.0,
+       30.2
+      ],
+      [
+       98.0,
+       66.8
+      ],
+      [
+       74.78,
+       65.83
+      ]
+     ],
+     "kotak": [
+      70.86,
+      30.2,
+      27.14,
+      36.6
+     ]
+    },
+    {
+     "kode": "L2P6",
+     "mulai": 18.17,
+     "selesai": 24.07,
+     "masuk": "zoom-cepat",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 18.17,
+       "id": "Dokter membuka sebuah map. Terlalu tebal untuk kadet umur dua puluh tahun.",
+       "en": "The doctor opened a folder. Far too thick for a twenty-year-old cadet."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       2.0,
+       65.2
+      ],
+      [
+       32.14,
+       66.46
+      ],
+      [
+       28.2,
+       97.0
+      ],
+      [
+       2.0,
+       97.0
+      ]
+     ],
+     "kotak": [
+      2.0,
+      65.2,
+      30.14,
+      31.8
+     ]
+    },
+    {
+     "kode": "L2P7",
+     "mulai": 24.07,
+     "selesai": 30.43,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 24.07,
+       "id": "\"Di berkasmu ada catatan lama. Katanya, waktu kecil kamu pernah melihat cincin cahaya?\"",
+       "en": "\"There's an old note in your file. It says you saw a ring of light once, as a child?\""
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       33.73,
+       66.52
+      ],
+      [
+       66.95,
+       67.91
+      ],
+      [
+       63.2,
+       97.0
+      ],
+      [
+       29.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      29.8,
+      66.52,
+      37.15,
+      30.48
+     ]
+    },
+    {
+     "kode": "L2P8",
+     "mulai": 30.43,
+     "selesai": 34.06,
+     "masuk": "zoom-cepat",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 30.43,
+       "id": "Tangan Bayu bergerak sendiri ke saku dadanya.",
+       "en": "Bayu's hand moved to his chest pocket on its own."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       68.55,
+       67.97
+      ],
+      [
+       98.0,
+       69.2
+      ],
+      [
+       98.0,
+       97.0
+      ],
+      [
+       64.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      64.8,
+      67.97,
+      33.2,
+      29.03
+     ]
+    },
+    {
+     "kode": "L3P1",
+     "mulai": 34.06,
+     "selesai": 41.33,
+     "masuk": "geser",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 34.06,
+       "id": "\"Itu waktu saya hanyut, Dok. Umur saya baru enam tahun.",
+       "en": "\"That was when I was adrift, Doctor. I was only six."
+      },
+      {
+       "mulai": 38.61,
+       "id": "Orang bilang saya cuma mengigau.\"",
+       "en": "Everyone told me I was delirious.\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       2.0,
+       3.0
+      ],
+      [
+       35.2,
+       3.0
+      ],
+      [
+       30.51,
+       32.99
+      ],
+      [
+       2.0,
+       31.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      3.0,
+      33.2,
+      29.99
+     ]
+    },
+    {
+     "kode": "L3P2",
+     "mulai": 41.33,
+     "selesai": 44.05,
+     "masuk": "zoom-cepat",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 41.33,
+       "id": "\"Kalau sekarang? Masih suka kelihatan?\"",
+       "en": "\"And now? Do you still see it sometimes?\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       36.8,
+       3.0
+      ],
+      [
+       61.2,
+       3.0
+      ],
+      [
+       66.12,
+       34.47
+      ],
+      [
+       32.1,
+       33.05
+      ]
+     ],
+     "kotak": [
+      32.1,
+      3.0,
+      34.02,
+      31.47
+     ]
+    },
+    {
+     "kode": "L3P3",
+     "mulai": 44.05,
+     "selesai": 47.23,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 44.05,
+       "id": "\"Nggak pernah lagi, Dok. Memangnya kenapa?\"",
+       "en": "\"No, never again. Why do you ask?\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       62.8,
+       3.0
+      ],
+      [
+       98.0,
+       3.0
+      ],
+      [
+       98.0,
+       35.8
+      ],
+      [
+       67.73,
+       34.54
+      ]
+     ],
+     "kotak": [
+      62.8,
+      3.0,
+      35.2,
+      32.8
+     ]
+    },
+    {
+     "kode": "L3P4",
+     "mulai": 47.23,
+     "selesai": 51.32,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 47.23,
+       "id": "Dokter tidak menjawab. Ia melirik cermin, sekejap saja.",
+       "en": "The doctor didn't answer. Just a glance at the mirror, only for a second."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       2.0,
+       34.2
+      ],
+      [
+       33.27,
+       35.5
+      ],
+      [
+       37.11,
+       63.34
+      ],
+      [
+       2.0,
+       64.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      34.2,
+      35.11,
+      30.6
+     ]
+    },
+    {
+     "kode": "L3P5",
+     "mulai": 51.32,
+     "selesai": 58.59,
+     "masuk": "reveal",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 51.32,
+       "id": "Di balik cermin itu ada ruangan gelap.",
+       "en": "Behind that mirror was a dark room."
+      },
+      {
+       "mulai": 54.61,
+       "id": "Dan seseorang yang sejak tadi berdiri di sana.",
+       "en": "And someone who had been standing there all along."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       34.88,
+       35.57
+      ],
+      [
+       98.0,
+       38.2
+      ],
+      [
+       98.0,
+       60.8
+      ],
+      [
+       38.7,
+       63.27
+      ]
+     ],
+     "kotak": [
+      34.88,
+      35.57,
+      63.12,
+      27.7
+     ]
+    },
+    {
+     "kode": "L3P6",
+     "mulai": 58.59,
+     "selesai": 61.31,
+     "masuk": "banting",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 58.59,
+       "id": "Dagunya terangkat. Persis seperti Raka.",
+       "en": "His chin was raised. Exactly like Raka's."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       2.0,
+       67.2
+      ],
+      [
+       29.2,
+       66.07
+      ],
+      [
+       29.2,
+       97.0
+      ],
+      [
+       2.0,
+       97.0
+      ]
+     ],
+     "kotak": [
+      2.0,
+      66.07,
+      27.2,
+      30.93
+     ]
+    },
+    {
+     "kode": "L3P7",
+     "mulai": 61.31,
+     "selesai": 63.58,
+     "masuk": "geser",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 61.31,
+       "id": "\"Terus awasi anak ini.\"",
+       "en": "\"Keep watching this one.\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       30.8,
+       66.0
+      ],
+      [
+       54.2,
+       65.03
+      ],
+      [
+       54.2,
+       97.0
+      ],
+      [
+       30.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      30.8,
+      65.03,
+      23.4,
+      31.97
+     ]
+    },
+    {
+     "kode": "L3P8",
+     "mulai": 63.58,
+     "selesai": 70.62,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 63.58,
+       "id": "\"Dan jangan sampai dia tahu kenapa dia diterima di sini.\"",
+       "en": "\"And he must never find out why he was let in here.\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       55.8,
+       64.96
+      ],
+      [
+       98.0,
+       63.2
+      ],
+      [
+       98.0,
+       97.0
+      ],
+      [
+       55.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      55.8,
+      63.2,
+      42.2,
+      33.8
+     ]
+    }
+   ]
+  },
+  "1.4-buka": {
+   "siap": false,
+   "gambar_lengkap": false,
+   "audio_lengkap": false,
+   "waktu_dari_suara": false,
+   "lama": 37.88,
+   "catatan": [],
+   "gambar": [
+    {
+     "berkas": "manga/fase-1/1.4/lembar-1.png",
+     "ada": false
+    }
+   ],
+   "audio": [
+    {
+     "berkas": "manga/fase-1/1.4/vo/pembuka.mp3",
+     "ada": false,
+     "mulai": 0.0,
+     "potongan": [
+      {
+       "berkas": "manga/fase-1/1.4/vo/potongan/pembuka-01_L1P1-L1P3.mp3",
+       "panel": [
+        "L1P1",
+        "L1P2",
+        "L1P3"
+       ],
+       "mulai": 0.0,
+       "selesai": 15.9
+      },
+      {
+       "berkas": "manga/fase-1/1.4/vo/potongan/pembuka-02_L1P4-L1P6.mp3",
+       "panel": [
+        "L1P4",
+        "L1P5",
+        "L1P6"
+       ],
+       "mulai": 16.35,
+       "selesai": 27.25
+      },
+      {
+       "berkas": "manga/fase-1/1.4/vo/potongan/pembuka-03_L1P7-L1P8.mp3",
+       "panel": [
+        "L1P7",
+        "L1P8"
+       ],
+       "mulai": 27.7,
+       "selesai": 35.88
+      }
+     ]
+    }
+   ],
+   "panel": [
+    {
+     "kode": "L1P1",
+     "mulai": 0.0,
+     "selesai": 7.27,
+     "masuk": "reveal",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 0.0,
+       "id": "Malam itu tidak ada bulan.",
+       "en": "There was no moon that night."
+      },
+      {
+       "mulai": 2.1,
+       "id": "Yang terlihat cuma lampu landasan, dan ujung senter Mayor Wulan.",
+       "en": "Only the runway lamps, and the tip of Major Wulan's flashlight."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       2.0,
+       3.0
+      ],
+      [
+       43.2,
+       3.0
+      ],
+      [
+       39.3,
+       31.25
+      ],
+      [
+       2.0,
+       32.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      3.0,
+      41.2,
+      29.8
+     ]
+    },
+    {
+     "kode": "L1P2",
+     "mulai": 7.27,
+     "selesai": 10.9,
+     "masuk": "geser",
+     "gerak": [
+      "goyang-halus"
+     ],
+     "subtitle": [
+      {
+       "mulai": 7.27,
+       "id": "Ia menarik sabuk Bayu keras-keras, sampai yakin.",
+       "en": "She pulled Bayu's harness hard, until she was sure."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       44.8,
+       3.0
+      ],
+      [
+       71.2,
+       3.0
+      ],
+      [
+       73.97,
+       29.8
+      ],
+      [
+       40.91,
+       31.18
+      ]
+     ],
+     "kotak": [
+      40.91,
+      3.0,
+      33.06,
+      28.18
+     ]
+    },
+    {
+     "kode": "L1P3",
+     "mulai": 10.9,
+     "selesai": 16.35,
+     "masuk": "geser",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 10.9,
+       "id": "\"Malam ini kamu terbang sendirian. Tidak ada bulan, tidak ada teman.\"",
+       "en": "\"You're flying alone tonight. No moon, no company.\""
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       72.8,
+       3.0
+      ],
+      [
+       98.0,
+       3.0
+      ],
+      [
+       98.0,
+       28.8
+      ],
+      [
+       75.57,
+       29.73
+      ]
+     ],
+     "kotak": [
+      72.8,
+      3.0,
+      25.2,
+      26.73
+     ]
+    },
+    {
+     "kode": "L1P4",
+     "mulai": 16.35,
+     "selesai": 22.25,
+     "masuk": "geser",
+     "gerak": [
+      "naik-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 16.35,
+       "id": "\"Bintang juga tidak ada. Sudah dua tahun langit kita tertutup abu gunung.\"",
+       "en": "\"No stars, either. Two years now, and the volcanic ash still hasn't cleared.\""
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       2.0,
+       35.2
+      ],
+      [
+       33.45,
+       33.89
+      ],
+      [
+       36.95,
+       60.62
+      ],
+      [
+       2.0,
+       58.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      33.89,
+      34.95,
+      26.73
+     ]
+    },
+    {
+     "kode": "L1P5",
+     "mulai": 22.25,
+     "selesai": 26.34,
+     "masuk": "zoom-cepat",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 22.25,
+       "id": "\"Kalau ragu, percaya pada instrumenmu, jangan pada matamu.\"",
+       "en": "\"When in doubt, trust your instruments, not your eyes.\""
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       35.04,
+       33.82
+      ],
+      [
+       65.13,
+       32.57
+      ],
+      [
+       61.28,
+       61.89
+      ],
+      [
+       38.56,
+       60.7
+      ]
+     ],
+     "kotak": [
+      35.04,
+      32.57,
+      30.09,
+      29.32
+     ]
+    },
+    {
+     "kode": "L1P6",
+     "mulai": 26.34,
+     "selesai": 27.7,
+     "masuk": "geser",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 26.34,
+       "id": "\"Siap, Mayor.\"",
+       "en": "\"Ready, Major.\""
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       66.73,
+       32.5
+      ],
+      [
+       98.0,
+       31.2
+      ],
+      [
+       98.0,
+       63.8
+      ],
+      [
+       62.87,
+       61.97
+      ]
+     ],
+     "kotak": [
+      62.87,
+      31.2,
+      35.13,
+      32.6
+     ]
+    },
+    {
+     "kode": "L1P7",
+     "mulai": 27.7,
+     "selesai": 30.88,
+     "masuk": "banting",
+     "gerak": [
+      "goyang-kuat"
+     ],
+     "subtitle": [
+      {
+       "mulai": 27.7,
+       "id": "Lampu landasan melesat lewat, lalu habis.",
+       "en": "The runway lights streaked past, then ran out."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       2.0,
+       61.2
+      ],
+      [
+       29.18,
+       62.62
+      ],
+      [
+       24.2,
+       97.0
+      ],
+      [
+       2.0,
+       97.0
+      ]
+     ],
+     "kotak": [
+      2.0,
+      61.2,
+      27.18,
+      35.8
+     ]
+    },
+    {
+     "kode": "L1P8",
+     "mulai": 30.88,
+     "selesai": 37.88,
+     "masuk": "potong",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 30.88,
+       "id": "Hitam di atas, hitam di bawah. Garis cakrawala pun tidak ada.",
+       "en": "Black above, black below. Not even a horizon."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       30.77,
+       62.7
+      ],
+      [
+       55.37,
+       63.98
+      ],
+      [
+       59.2,
+       97.0
+      ],
+      [
+       25.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      25.8,
+      62.7,
+      33.4,
+      34.3
+     ]
+    }
+   ]
+  },
+  "1.4-tutup": {
+   "siap": false,
+   "gambar_lengkap": false,
+   "audio_lengkap": false,
+   "waktu_dari_suara": false,
+   "lama": 51.25,
+   "catatan": [],
+   "gambar": [
+    {
+     "berkas": "manga/fase-1/1.4/lembar-1.png",
+     "ada": false
+    },
+    {
+     "berkas": "manga/fase-1/1.4/lembar-2.png",
+     "ada": false
+    }
+   ],
+   "audio": [
+    {
+     "berkas": "manga/fase-1/1.4/vo/penutup.mp3",
+     "ada": false,
+     "mulai": 0.0,
+     "potongan": [
+      {
+       "berkas": "manga/fase-1/1.4/vo/potongan/penutup-01_L1P9-L2P2.mp3",
+       "panel": [
+        "L1P9",
+        "L2P1",
+        "L2P2"
+       ],
+       "mulai": 0.0,
+       "selesai": 12.26
+      },
+      {
+       "berkas": "manga/fase-1/1.4/vo/potongan/penutup-02_L2P3-L2P4.mp3",
+       "panel": [
+        "L2P3",
+        "L2P4"
+       ],
+       "mulai": 12.71,
+       "selesai": 24.07
+      },
+      {
+       "berkas": "manga/fase-1/1.4/vo/potongan/penutup-03_L2P5-L2P7.mp3",
+       "panel": [
+        "L2P5",
+        "L2P6",
+        "L2P7"
+       ],
+       "mulai": 24.52,
+       "selesai": 38.15
+      },
+      {
+       "berkas": "manga/fase-1/1.4/vo/potongan/penutup-04_L2P8-L2P9.mp3",
+       "panel": [
+        "L2P8",
+        "L2P9"
+       ],
+       "mulai": 38.6,
+       "selesai": 49.25
+      }
+     ]
+    }
+   ],
+   "panel": [
+    {
+     "kode": "L1P9",
+     "mulai": 0.0,
+     "selesai": 5.45,
+     "masuk": "reveal",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 0.0,
+       "id": "Paginya, Bayu tertidur di atas tumpukan ban di bengkel. Kacamatanya miring.",
+       "en": "In the morning, Bayu was asleep on a pile of tyres in the workshop, his goggles crooked."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       56.98,
+       64.06
+      ],
+      [
+       98.0,
+       66.2
+      ],
+      [
+       98.0,
+       97.0
+      ],
+      [
+       60.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      56.98,
+      64.06,
+      41.02,
+      32.94
+     ]
+    },
+    {
+     "kode": "L2P1",
+     "mulai": 5.45,
+     "selesai": 8.17,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 5.45,
+       "id": "Sekar belum tidur sama sekali.",
+       "en": "Sekar hadn't slept at all."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       2.0,
+       3.0
+      ],
+      [
+       28.2,
+       3.0
+      ],
+      [
+       31.91,
+       30.36
+      ],
+      [
+       2.0,
+       28.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      3.0,
+      29.91,
+      27.36
+     ]
+    },
+    {
+     "kode": "L2P2",
+     "mulai": 8.17,
+     "selesai": 12.71,
+     "masuk": "zoom-cepat",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 8.17,
+       "id": "Di layar kecilnya, rekaman terbang semalam cuma garis datar.",
+       "en": "On her small screen, last night's flight recording was just a flat line."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       29.8,
+       3.0
+      ],
+      [
+       59.2,
+       3.0
+      ],
+      [
+       55.33,
+       31.58
+      ],
+      [
+       33.52,
+       30.44
+      ]
+     ],
+     "kotak": [
+      29.8,
+      3.0,
+      29.4,
+      28.58
+     ]
+    },
+    {
+     "kode": "L2P3",
+     "mulai": 12.71,
+     "selesai": 16.35,
+     "masuk": "geser",
+     "gerak": [
+      "goyang-halus"
+     ],
+     "subtitle": [
+      {
+       "mulai": 12.71,
+       "id": "Ia menendang pelan sepatu Bayu supaya bangun.",
+       "en": "She gave Bayu's boot a gentle kick to wake him."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       60.8,
+       3.0
+      ],
+      [
+       98.0,
+       3.0
+      ],
+      [
+       98.0,
+       33.8
+      ],
+      [
+       56.91,
+       31.66
+      ]
+     ],
+     "kotak": [
+      56.91,
+      3.0,
+      41.09,
+      30.8
+     ]
+    },
+    {
+     "kode": "L2P4",
+     "mulai": 16.35,
+     "selesai": 24.52,
+     "masuk": "geser",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 16.35,
+       "id": "\"Tadi aku mau lihat rekaman terbangmu, penasaran sama cahaya itu. Tapi kosong.",
+       "en": "\"I went to pull your flight recording, I wanted to see that light. But it's blank."
+      },
+      {
+       "mulai": 22.09,
+       "id": "Semalam penuh, nggak ada isinya.\"",
+       "en": "The whole night, there's nothing there.\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       2.0,
+       31.2
+      ],
+      [
+       39.09,
+       33.13
+      ],
+      [
+       34.26,
+       62.12
+      ],
+      [
+       2.0,
+       63.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      31.2,
+      37.09,
+      32.6
+     ]
+    },
+    {
+     "kode": "L2P5",
+     "mulai": 24.52,
+     "selesai": 27.7,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 24.52,
+       "id": "\"Mungkin ikut rusak waktu listriknya mati?\"",
+       "en": "\"Maybe it broke when the power went out?\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       40.68,
+       33.21
+      ],
+      [
+       69.5,
+       34.72
+      ],
+      [
+       72.88,
+       60.11
+      ],
+      [
+       35.88,
+       62.04
+      ]
+     ],
+     "kotak": [
+      35.88,
+      33.21,
+      37.0,
+      28.83
+     ]
+    },
+    {
+     "kode": "L2P6",
+     "mulai": 27.7,
+     "selesai": 34.06,
+     "masuk": "geser",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 27.7,
+       "id": "Sekar melepas kacamatanya dan mengusap mata.",
+       "en": "Sekar took off her glasses and rubbed her eyes."
+      },
+      {
+       "mulai": 31.11,
+       "id": "Ia melihat ke pintu dulu, baru bicara.",
+       "en": "She checked the door before she spoke."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       71.11,
+       34.8
+      ],
+      [
+       98.0,
+       36.2
+      ],
+      [
+       98.0,
+       58.8
+      ],
+      [
+       74.47,
+       60.03
+      ]
+     ],
+     "kotak": [
+      71.11,
+      34.8,
+      26.89,
+      25.23
+     ]
+    },
+    {
+     "kode": "L2P7",
+     "mulai": 34.06,
+     "selesai": 38.6,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 34.06,
+       "id": "\"Aku juga maunya percaya begitu. Tapi ini dihapus, Yu.\"",
+       "en": "\"I wish I could believe that. But this was erased, Bayu.\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       2.0,
+       66.2
+      ],
+      [
+       27.48,
+       64.87
+      ],
+      [
+       31.2,
+       97.0
+      ],
+      [
+       2.0,
+       97.0
+      ]
+     ],
+     "kotak": [
+      2.0,
+      64.87,
+      29.2,
+      32.13
+     ]
+    },
+    {
+     "kode": "L2P8",
+     "mulai": 38.6,
+     "selesai": 41.97,
+     "masuk": "zoom-cepat",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 38.6,
+       "id": "\"Ada orang yang sengaja menghapusnya.\"",
+       "en": "\"Somebody erased it on purpose.\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       29.07,
+       64.79
+      ],
+      [
+       52.07,
+       63.59
+      ],
+      [
+       48.2,
+       97.0
+      ],
+      [
+       32.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      29.07,
+      63.59,
+      23.0,
+      33.41
+     ]
+    },
+    {
+     "kode": "L2P9",
+     "mulai": 41.97,
+     "selesai": 51.25,
+     "masuk": "reveal",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 41.97,
+       "id": "Di luar, sebuah mobil dinas berhenti, lalu pergi lagi.",
+       "en": "Outside, an official car stopped, then drove off again."
+      },
+      {
+       "mulai": 46.73,
+       "id": "Siapa yang punya kunci ke ruang rekaman?",
+       "en": "Who had the key to the recording room?"
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       53.68,
+       63.51
+      ],
+      [
+       98.0,
+       61.2
+      ],
+      [
+       98.0,
+       97.0
+      ],
+      [
+       49.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      49.8,
+      61.2,
+      48.2,
+      35.8
+     ]
+    }
+   ]
+  },
+  "1.5-buka": {
+   "siap": false,
+   "gambar_lengkap": false,
+   "audio_lengkap": false,
+   "waktu_dari_suara": false,
+   "lama": 83.68,
+   "catatan": [],
+   "gambar": [
+    {
+     "berkas": "manga/fase-1/1.5/lembar-1.png",
+     "ada": false
+    },
+    {
+     "berkas": "manga/fase-1/1.5/lembar-2.png",
+     "ada": false
+    }
+   ],
+   "audio": [
+    {
+     "berkas": "manga/fase-1/1.5/vo/pembuka.mp3",
+     "ada": false,
+     "mulai": 0.0,
+     "potongan": [
+      {
+       "berkas": "manga/fase-1/1.5/vo/potongan/pembuka-01_L1P1-L1P3.mp3",
+       "panel": [
+        "L1P1",
+        "L1P2",
+        "L1P3"
+       ],
+       "mulai": 0.0,
+       "selesai": 12.26
+      },
+      {
+       "berkas": "manga/fase-1/1.5/vo/potongan/pembuka-02_L1P4-L1P6.mp3",
+       "panel": [
+        "L1P4",
+        "L1P5",
+        "L1P6"
+       ],
+       "mulai": 12.71,
+       "selesai": 25.89
+      },
+      {
+       "berkas": "manga/fase-1/1.5/vo/potongan/pembuka-03_L1P7-L1P9.mp3",
+       "panel": [
+        "L1P7",
+        "L1P8",
+        "L1P9"
+       ],
+       "mulai": 26.34,
+       "selesai": 38.15
+      },
+      {
+       "berkas": "manga/fase-1/1.5/vo/potongan/pembuka-04_L2P1-L2P2.mp3",
+       "panel": [
+        "L2P1",
+        "L2P2"
+       ],
+       "mulai": 39.25,
+       "selesai": 51.51
+      },
+      {
+       "berkas": "manga/fase-1/1.5/vo/potongan/pembuka-05_L2P3-L2P4.mp3",
+       "panel": [
+        "L2P3",
+        "L2P4"
+       ],
+       "mulai": 51.96,
+       "selesai": 63.78
+      },
+      {
+       "berkas": "manga/fase-1/1.5/vo/potongan/pembuka-06_L2P5-L2P7.mp3",
+       "panel": [
+        "L2P5",
+        "L2P6",
+        "L2P7"
+       ],
+       "mulai": 64.23,
+       "selesai": 77.14
+      },
+      {
+       "berkas": "manga/fase-1/1.5/vo/potongan/pembuka-07_L2P8-L2P8.mp3",
+       "panel": [
+        "L2P8"
+       ],
+       "mulai": 77.59,
+       "selesai": 81.68
+      }
+     ]
+    }
+   ],
+   "panel": [
+    {
+     "kode": "L1P1",
+     "mulai": 0.0,
+     "selesai": 5.45,
+     "masuk": "reveal",
+     "gerak": [
+      "naik-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 0.0,
+       "id": "Hari ujian akhir. Di depan cermin, kerah Raka dirapikan oleh ayahnya.",
+       "en": "The day of the final exam. Before the mirror, Raka's father straightened his collar."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       2.0,
+       3.0
+      ],
+      [
+       41.2,
+       3.0
+      ],
+      [
+       36.28,
+       34.01
+      ],
+      [
+       2.0,
+       35.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      3.0,
+      39.2,
+      32.8
+     ]
+    },
+    {
+     "kode": "L1P2",
+     "mulai": 5.45,
+     "selesai": 8.63,
+     "masuk": "zoom-cepat",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 5.45,
+       "id": "Satu lubang lebih sempit dari seharusnya.",
+       "en": "One hole tighter than it should be."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       42.8,
+       3.0
+      ],
+      [
+       65.2,
+       3.0
+      ],
+      [
+       68.92,
+       32.31
+      ],
+      [
+       37.89,
+       33.93
+      ]
+     ],
+     "kotak": [
+      37.89,
+      3.0,
+      31.03,
+      30.93
+     ]
+    },
+    {
+     "kode": "L1P3",
+     "mulai": 8.63,
+     "selesai": 12.71,
+     "masuk": "geser",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 8.63,
+       "id": "\"Semua petinggi angkatan ada di tribun hari ini.\"",
+       "en": "\"Every senior commander is in the stands today.\""
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       66.8,
+       3.0
+      ],
+      [
+       98.0,
+       3.0
+      ],
+      [
+       98.0,
+       30.8
+      ],
+      [
+       70.51,
+       32.23
+      ]
+     ],
+     "kotak": [
+      66.8,
+      3.0,
+      31.2,
+      29.23
+     ]
+    },
+    {
+     "kode": "L1P4",
+     "mulai": 12.71,
+     "selesai": 18.62,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 12.71,
+       "id": "\"Ayah sudah bilang ke mereka kamu yang terbaik, jadi jangan bikin malu.\"",
+       "en": "\"I've already told them you're the best we have, so don't embarrass me.\""
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       2.0,
+       38.2
+      ],
+      [
+       36.44,
+       36.41
+      ],
+      [
+       39.99,
+       64.38
+      ],
+      [
+       2.0,
+       62.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      36.41,
+      37.99,
+      27.97
+     ]
+    },
+    {
+     "kode": "L1P5",
+     "mulai": 18.62,
+     "selesai": 22.25,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 18.62,
+       "id": "\"Siap, Yah. Raka nggak akan bikin malu.\"",
+       "en": "\"Ready, Dad. I won't let you down.\""
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       38.03,
+       36.32
+      ],
+      [
+       67.15,
+       34.81
+      ],
+      [
+       62.31,
+       65.31
+      ],
+      [
+       41.6,
+       64.45
+      ]
+     ],
+     "kotak": [
+      38.03,
+      34.81,
+      29.12,
+      30.5
+     ]
+    },
+    {
+     "kode": "L1P6",
+     "mulai": 22.25,
+     "selesai": 26.34,
+     "masuk": "geser",
+     "gerak": [
+      "turun-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 22.25,
+       "id": "Ayahnya mundur selangkah, memeriksa hasilnya. Seperti memeriksa barang.",
+       "en": "His father stepped back to check the result. As one checks an object."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       68.76,
+       34.72
+      ],
+      [
+       98.0,
+       33.2
+      ],
+      [
+       98.0,
+       66.8
+      ],
+      [
+       63.9,
+       65.38
+      ]
+     ],
+     "kotak": [
+      63.9,
+      33.2,
+      34.1,
+      33.6
+     ]
+    },
+    {
+     "kode": "L1P7",
+     "mulai": 26.34,
+     "selesai": 29.51,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 26.34,
+       "id": "\"Kalau sedang berseragam, panggil saya Marsekal.\"",
+       "en": "\"When we're in uniform, you call me Marshal.\""
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       2.0,
+       65.2
+      ],
+      [
+       31.13,
+       66.41
+      ],
+      [
+       26.2,
+       97.0
+      ],
+      [
+       2.0,
+       97.0
+      ]
+     ],
+     "kotak": [
+      2.0,
+      65.2,
+      29.13,
+      31.8
+     ]
+    },
+    {
+     "kode": "L1P8",
+     "mulai": 29.51,
+     "selesai": 35.42,
+     "masuk": "potong",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 29.51,
+       "id": "Pintu tertutup. Senyum Raka bertahan dua detik lagi di cermin, lalu habis.",
+       "en": "The door closed. Raka's smile lasted two more seconds in the mirror, then it was gone."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       32.72,
+       66.48
+      ],
+      [
+       65.44,
+       67.84
+      ],
+      [
+       69.2,
+       97.0
+      ],
+      [
+       27.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      27.8,
+      66.48,
+      41.4,
+      30.52
+     ]
+    },
+    {
+     "kode": "L1P9",
+     "mulai": 35.42,
+     "selesai": 39.25,
+     "masuk": "zoom-cepat",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 35.42,
+       "id": "Ia melonggarkan kerahnya.",
+       "en": "He loosened his collar."
+      },
+      {
+       "mulai": 36.9,
+       "id": "Lalu mengencangkannya lagi.",
+       "en": "Then he tightened it again."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       67.05,
+       67.91
+      ],
+      [
+       98.0,
+       69.2
+      ],
+      [
+       98.0,
+       97.0
+      ],
+      [
+       70.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      67.05,
+      67.91,
+      30.95,
+      29.09
+     ]
+    },
+    {
+     "kode": "L2P1",
+     "mulai": 39.25,
+     "selesai": 44.7,
+     "masuk": "reveal",
+     "gerak": [
+      "geser-kanan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 39.25,
+       "id": "Di hanggar, Gilang turun dari tangga sebuah jet, sambil mengantongi tang.",
+       "en": "In the hangar, Gilang climbed down from a jet, slipping a pair of pliers in his pocket."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       2.0,
+       3.0
+      ],
+      [
+       39.2,
+       3.0
+      ],
+      [
+       43.97,
+       33.55
+      ],
+      [
+       2.0,
+       31.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      3.0,
+      41.97,
+      30.55
+     ]
+    },
+    {
+     "kode": "L2P2",
+     "mulai": 44.7,
+     "selesai": 51.96,
+     "masuk": "geser",
+     "gerak": [
+      "goyang-halus"
+     ],
+     "subtitle": [
+      {
+       "mulai": 44.7,
+       "id": "\"Beres. Nanti di gerbang tiga mesin Karam batuk-batuk, terus mati sebentar.",
+       "en": "\"All set. Around gate three, Karam's engine will cough and cut out for a bit."
+      },
+      {
+       "mulai": 50.04,
+       "id": "Mukanya pasti lucu banget.\"",
+       "en": "I can't wait to see his face.\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       40.8,
+       3.0
+      ],
+      [
+       69.2,
+       3.0
+      ],
+      [
+       65.27,
+       34.44
+      ],
+      [
+       45.58,
+       33.62
+      ]
+     ],
+     "kotak": [
+      40.8,
+      3.0,
+      28.4,
+      31.44
+     ]
+    },
+    {
+     "kode": "L2P3",
+     "mulai": 51.96,
+     "selesai": 58.32,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 51.96,
+       "id": "Togar tidak ikut tertawa.",
+       "en": "Togar wasn't laughing."
+      },
+      {
+       "mulai": 53.79,
+       "id": "Ia memegang selembar kertas, dan membacanya untuk ketiga kali.",
+       "en": "He held a sheet of paper, and read it for the third time."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       70.8,
+       3.0
+      ],
+      [
+       98.0,
+       3.0
+      ],
+      [
+       98.0,
+       35.8
+      ],
+      [
+       66.86,
+       34.5
+      ]
+     ],
+     "kotak": [
+      66.86,
+      3.0,
+      31.14,
+      32.8
+     ]
+    },
+    {
+     "kode": "L2P4",
+     "mulai": 58.32,
+     "selesai": 64.23,
+     "masuk": "geser",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 58.32,
+       "id": "\"Lang... kamu belum lihat papan pengumuman, ya?",
+       "en": "\"Lang... you haven't seen the notice board, have you?"
+      },
+      {
+       "mulai": 61.67,
+       "id": "Nomor pesawatnya ditukar tadi pagi.\"",
+       "en": "They swapped the plane numbers this morning.\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       2.0,
+       34.2
+      ],
+      [
+       31.14,
+       35.41
+      ],
+      [
+       27.24,
+       61.75
+      ],
+      [
+       2.0,
+       62.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      34.2,
+      29.14,
+      28.6
+     ]
+    },
+    {
+     "kode": "L2P5",
+     "mulai": 64.23,
+     "selesai": 67.15,
+     "masuk": "zoom-cepat",
+     "gerak": [
+      "goyang-halus"
+     ],
+     "subtitle": [
+      {
+       "mulai": 64.23,
+       "id": "\"Itu yang dipakai Raka.\"",
+       "en": "\"That's the one Raka's flying.\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       32.73,
+       35.48
+      ],
+      [
+       59.44,
+       36.59
+      ],
+      [
+       62.94,
+       60.26
+      ],
+      [
+       28.85,
+       61.68
+      ]
+     ],
+     "kotak": [
+      28.85,
+      35.48,
+      34.09,
+      26.2
+     ]
+    },
+    {
+     "kode": "L2P6",
+     "mulai": 67.15,
+     "selesai": 72.14,
+     "masuk": "potong",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 67.15,
+       "id": "Tawa Gilang masih tertinggal di mulutnya. Di matanya sudah tidak.",
+       "en": "The laugh was still on Gilang's mouth. It had already left his eyes."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       61.05,
+       36.66
+      ],
+      [
+       98.0,
+       38.2
+      ],
+      [
+       98.0,
+       58.8
+      ],
+      [
+       64.53,
+       60.19
+      ]
+     ],
+     "kotak": [
+      61.05,
+      36.66,
+      36.95,
+      23.53
+     ]
+    },
+    {
+     "kode": "L2P7",
+     "mulai": 72.14,
+     "selesai": 77.59,
+     "masuk": "geser",
+     "gerak": [
+      "geser-kanan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 72.14,
+       "id": "Di belakang mereka, jet itu mulai bergerak. Raka ada di dalamnya.",
+       "en": "Behind them, the jet began to move. Raka was inside."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       2.0,
+       65.2
+      ],
+      [
+       40.97,
+       63.58
+      ],
+      [
+       36.2,
+       97.0
+      ],
+      [
+       2.0,
+       97.0
+      ]
+     ],
+     "kotak": [
+      2.0,
+      63.58,
+      38.97,
+      33.42
+     ]
+    },
+    {
+     "kode": "L2P8",
+     "mulai": 77.59,
+     "selesai": 83.68,
+     "masuk": "banting",
+     "gerak": [
+      "goyang-kuat"
+     ],
+     "subtitle": [
+      {
+       "mulai": 77.59,
+       "id": "Gilang berlari mengejar sambil berteriak.",
+       "en": "Gilang ran after it, screaming."
+      },
+      {
+       "mulai": 80.57,
+       "id": "Suara mesin menelan semuanya.",
+       "en": "The engines swallowed every word."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       42.58,
+       63.51
+      ],
+      [
+       98.0,
+       61.2
+      ],
+      [
+       98.0,
+       97.0
+      ],
+      [
+       37.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      37.8,
+      61.2,
+      60.2,
+      35.8
+     ]
+    }
+   ]
+  },
+  "1.5-tutup": {
+   "siap": false,
+   "gambar_lengkap": false,
+   "audio_lengkap": false,
+   "waktu_dari_suara": false,
+   "lama": 183.3,
+   "catatan": [],
+   "gambar": [
+    {
+     "berkas": "manga/fase-1/1.5/lembar-3.png",
+     "ada": false
+    },
+    {
+     "berkas": "manga/fase-1/1.5/lembar-4.png",
+     "ada": false
+    },
+    {
+     "berkas": "manga/fase-1/1.5/lembar-5.png",
+     "ada": false
+    },
+    {
+     "berkas": "manga/fase-1/1.5/lembar-6.png",
+     "ada": false
+    }
+   ],
+   "audio": [
+    {
+     "berkas": "manga/fase-1/1.5/vo/penutup-1.mp3",
+     "ada": false,
+     "mulai": 0.0,
+     "potongan": [
+      {
+       "berkas": "manga/fase-1/1.5/vo/potongan/penutup-1-01_L3P1-L3P4.mp3",
+       "panel": [
+        "L3P1",
+        "L3P2",
+        "L3P3",
+        "L3P4"
+       ],
+       "mulai": 0.0,
+       "selesai": 16.35
+      },
+      {
+       "berkas": "manga/fase-1/1.5/vo/potongan/penutup-1-02_L3P5-L3P7.mp3",
+       "panel": [
+        "L3P5",
+        "L3P6",
+        "L3P7"
+       ],
+       "mulai": 17.45,
+       "selesai": 29.71
+      },
+      {
+       "berkas": "manga/fase-1/1.5/vo/potongan/penutup-1-03_L3P8-L3P10.mp3",
+       "panel": [
+        "L3P8",
+        "L3P9",
+        "L3P10"
+       ],
+       "mulai": 30.16,
+       "selesai": 41.52
+      },
+      {
+       "berkas": "manga/fase-1/1.5/vo/potongan/penutup-1-04_L4P1-L4P2.mp3",
+       "panel": [
+        "L4P1",
+        "L4P2"
+       ],
+       "mulai": 42.62,
+       "selesai": 50.99
+      },
+      {
+       "berkas": "manga/fase-1/1.5/vo/potongan/penutup-1-05_L4P3-L4P3.mp3",
+       "panel": [
+        "L4P3"
+       ],
+       "mulai": 52.09,
+       "selesai": 56.64
+      }
+     ]
+    },
+    {
+     "berkas": "manga/fase-1/1.5/vo/penutup-2.mp3",
+     "ada": false,
+     "mulai": 59.24,
+     "potongan": [
+      {
+       "berkas": "manga/fase-1/1.5/vo/potongan/penutup-2-01_L4P4-L4P5.mp3",
+       "panel": [
+        "L4P4",
+        "L4P5"
+       ],
+       "mulai": 59.24,
+       "selesai": 70.14
+      },
+      {
+       "berkas": "manga/fase-1/1.5/vo/potongan/penutup-2-02_L4P6-L4P8.mp3",
+       "panel": [
+        "L4P6",
+        "L4P7",
+        "L4P8"
+       ],
+       "mulai": 70.59,
+       "selesai": 86.95
+      },
+      {
+       "berkas": "manga/fase-1/1.5/vo/potongan/penutup-2-03_L4P9-L5P1.mp3",
+       "panel": [
+        "L4P9",
+        "L5P1"
+       ],
+       "mulai": 87.4,
+       "selesai": 98.3
+      },
+      {
+       "berkas": "manga/fase-1/1.5/vo/potongan/penutup-2-04_L5P2-L5P4.mp3",
+       "panel": [
+        "L5P2",
+        "L5P3",
+        "L5P4"
+       ],
+       "mulai": 98.75,
+       "selesai": 111.02
+      },
+      {
+       "berkas": "manga/fase-1/1.5/vo/potongan/penutup-2-05_L5P5-L5P7.mp3",
+       "panel": [
+        "L5P5",
+        "L5P6",
+        "L5P7"
+       ],
+       "mulai": 111.47,
+       "selesai": 123.02
+      },
+      {
+       "berkas": "manga/fase-1/1.5/vo/potongan/penutup-2-06_L5P8-L5P10.mp3",
+       "panel": [
+        "L5P8",
+        "L5P9",
+        "L5P10"
+       ],
+       "mulai": 123.47,
+       "selesai": 134.11
+      },
+      {
+       "berkas": "manga/fase-1/1.5/vo/potongan/penutup-2-07_L6P1-L6P2.mp3",
+       "panel": [
+        "L6P1",
+        "L6P2"
+       ],
+       "mulai": 134.56,
+       "selesai": 148.19
+      },
+      {
+       "berkas": "manga/fase-1/1.5/vo/potongan/penutup-2-08_L6P3-L6P4.mp3",
+       "panel": [
+        "L6P3",
+        "L6P4"
+       ],
+       "mulai": 149.29,
+       "selesai": 155.65
+      },
+      {
+       "berkas": "manga/fase-1/1.5/vo/potongan/penutup-2-09_L6P5-L6P6.mp3",
+       "panel": [
+        "L6P5",
+        "L6P6"
+       ],
+       "mulai": 156.75,
+       "selesai": 162.2
+      },
+      {
+       "berkas": "manga/fase-1/1.5/vo/potongan/penutup-2-10_L6P7-L6P8.mp3",
+       "panel": [
+        "L6P7",
+        "L6P8"
+       ],
+       "mulai": 163.3,
+       "selesai": 170.57
+      },
+      {
+       "berkas": "manga/fase-1/1.5/vo/potongan/penutup-2-11_L6P9-L6P10.mp3",
+       "panel": [
+        "L6P9",
+        "L6P10"
+       ],
+       "mulai": 171.67,
+       "selesai": 180.3
+      }
+     ]
+    }
+   ],
+   "panel": [
+    {
+     "kode": "L3P1",
+     "mulai": 0.0,
+     "selesai": 3.63,
+     "masuk": "reveal",
+     "gerak": [
+      "goyang-halus"
+     ],
+     "subtitle": [
+      {
+       "mulai": 0.0,
+       "id": "Dua jet mendarat dalam hujan. Dua-duanya berasap.",
+       "en": "Two jets landed in the rain. Both of them smoking."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       2.0,
+       3.0
+      ],
+      [
+       35.2,
+       3.0
+      ],
+      [
+       30.54,
+       30.99
+      ],
+      [
+       2.0,
+       29.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      3.0,
+      33.2,
+      27.99
+     ]
+    },
+    {
+     "kode": "L3P2",
+     "mulai": 3.63,
+     "selesai": 7.72,
+     "masuk": "geser",
+     "gerak": [
+      "turun-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 3.63,
+       "id": "Raka turun, melangkah dua kali, lalu lututnya menyerah.",
+       "en": "Raka climbed down, took two steps, and his knees gave way."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       36.8,
+       3.0
+      ],
+      [
+       65.2,
+       3.0
+      ],
+      [
+       69.15,
+       32.6
+      ],
+      [
+       32.12,
+       31.06
+      ]
+     ],
+     "kotak": [
+      32.12,
+      3.0,
+      37.03,
+      29.6
+     ]
+    },
+    {
+     "kode": "L3P3",
+     "mulai": 7.72,
+     "selesai": 9.53,
+     "masuk": "banting",
+     "gerak": [
+      "goyang-kuat"
+     ],
+     "subtitle": [
+      {
+       "mulai": 7.72,
+       "id": "Bayu berlari menghampirinya.",
+       "en": "Bayu ran to him."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       66.8,
+       3.0
+      ],
+      [
+       98.0,
+       3.0
+      ],
+      [
+       98.0,
+       33.8
+      ],
+      [
+       70.76,
+       32.66
+      ]
+     ],
+     "kotak": [
+      66.8,
+      3.0,
+      31.2,
+      30.8
+     ]
+    },
+    {
+     "kode": "L3P4",
+     "mulai": 9.53,
+     "selesai": 17.45,
+     "masuk": "potong",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 9.53,
+       "id": "Ia ikut berlutut, bukan berdiri di depannya.",
+       "en": "He knelt down too, instead of standing over him."
+      },
+      {
+       "mulai": 13.04,
+       "id": "Sesaat, mereka cuma dua bayangan yang sama besar.",
+       "en": "For a moment they were just two shadows, the same size."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       2.0,
+       32.2
+      ],
+      [
+       39.1,
+       33.75
+      ],
+      [
+       35.28,
+       63.41
+      ],
+      [
+       2.0,
+       64.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      32.2,
+      37.1,
+      32.6
+     ]
+    },
+    {
+     "kode": "L3P5",
+     "mulai": 17.45,
+     "selesai": 21.99,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 17.45,
+       "id": "\"Kamu tinggal dua gerbang lagi, Karam. Kamu sudah hijau.\"",
+       "en": "\"You had two gates left, Karam. You were green.\""
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       40.7,
+       33.81
+      ],
+      [
+       68.94,
+       34.99
+      ],
+      [
+       65.44,
+       62.16
+      ],
+      [
+       36.88,
+       63.35
+      ]
+     ],
+     "kotak": [
+      36.88,
+      33.81,
+      32.06,
+      29.54
+     ]
+    },
+    {
+     "kode": "L3P6",
+     "mulai": 21.99,
+     "selesai": 25.62,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 21.99,
+       "id": "\"Sekarang kamu gugur, dan itu gara-gara aku.\"",
+       "en": "\"Now you've failed, and it's because of me.\""
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       70.53,
+       35.06
+      ],
+      [
+       98.0,
+       36.2
+      ],
+      [
+       98.0,
+       60.8
+      ],
+      [
+       67.05,
+       62.09
+      ]
+     ],
+     "kotak": [
+      67.05,
+      35.06,
+      30.95,
+      27.03
+     ]
+    },
+    {
+     "kode": "L3P7",
+     "mulai": 25.62,
+     "selesai": 30.16,
+     "masuk": "zoom-cepat",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 25.62,
+       "id": "Bayu memungut syal merah itu dari air, dan memerasnya.",
+       "en": "Bayu picked the red scarf out of the water and wrung it out."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       2.0,
+       67.2
+      ],
+      [
+       23.48,
+       66.31
+      ],
+      [
+       27.2,
+       97.0
+      ],
+      [
+       2.0,
+       97.0
+      ]
+     ],
+     "kotak": [
+      2.0,
+      66.31,
+      25.2,
+      30.69
+     ]
+    },
+    {
+     "kode": "L3P8",
+     "mulai": 30.16,
+     "selesai": 32.89,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 30.16,
+       "id": "Lalu mengalungkannya kembali. Miring, berantakan.",
+       "en": "Then he put it back around Raka's neck. Crooked, a mess."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       25.07,
+       66.24
+      ],
+      [
+       46.03,
+       65.37
+      ],
+      [
+       42.2,
+       97.0
+      ],
+      [
+       28.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      25.07,
+      65.37,
+      20.96,
+      31.63
+     ]
+    },
+    {
+     "kode": "L3P9",
+     "mulai": 32.89,
+     "selesai": 37.88,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 32.89,
+       "id": "\"Ujian bisa diulang, Ka. Sudah, ayo masuk. Kamu gemetaran begitu.\"",
+       "en": "\"I can take the exam again, Raka. Come on, let's get inside. You're shaking.\""
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       47.64,
+       65.3
+      ],
+      [
+       73.23,
+       64.23
+      ],
+      [
+       77.2,
+       97.0
+      ],
+      [
+       43.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      43.8,
+      64.23,
+      33.4,
+      32.77
+     ]
+    },
+    {
+     "kode": "L3P10",
+     "mulai": 37.88,
+     "selesai": 42.62,
+     "masuk": "zoom-cepat",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 37.88,
+       "id": "Raka menatap tangan itu lama sekali.",
+       "en": "Raka looked at that hand for a long time."
+      },
+      {
+       "mulai": 40.54,
+       "id": "Lalu menyambutnya.",
+       "en": "Then he took it."
+      }
+     ],
+     "gambar": 0,
+     "bentuk": [
+      [
+       74.82,
+       64.17
+      ],
+      [
+       98.0,
+       63.2
+      ],
+      [
+       98.0,
+       97.0
+      ],
+      [
+       78.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      74.82,
+      63.2,
+      23.18,
+      33.8
+     ]
+    },
+    {
+     "kode": "L4P1",
+     "mulai": 42.62,
+     "selesai": 47.81,
+     "masuk": "potong",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 42.62,
+       "id": "Malam itu, sebuah topi tua menetes di bangku kosong.",
+       "en": "That night, an old cap dripped on an empty bench."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       2.0,
+       3.0
+      ],
+      [
+       33.2,
+       3.0
+      ],
+      [
+       33.2,
+       27.8
+      ],
+      [
+       2.0,
+       27.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      3.0,
+      31.2,
+      24.8
+     ]
+    },
+    {
+     "kode": "L4P2",
+     "mulai": 47.81,
+     "selesai": 52.09,
+     "masuk": "potong",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 47.81,
+       "id": "Ember bekas mencuci pesawat penuh air hujan.",
+       "en": "The wash bucket was full of rain."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       34.8,
+       3.0
+      ],
+      [
+       64.2,
+       3.0
+      ],
+      [
+       64.2,
+       27.8
+      ],
+      [
+       34.8,
+       27.8
+      ]
+     ],
+     "kotak": [
+      34.8,
+      3.0,
+      29.4,
+      24.8
+     ]
+    },
+    {
+     "kode": "L4P3",
+     "mulai": 52.09,
+     "selesai": 59.24,
+     "masuk": "potong",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 52.09,
+       "id": "Dan di papan nilai, dua puluh lampu hijau.",
+       "en": "And on the scoreboard, twenty green lamps."
+      },
+      {
+       "mulai": 56.29,
+       "id": "Satu merah.",
+       "en": "One red."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       65.8,
+       3.0
+      ],
+      [
+       98.0,
+       3.0
+      ],
+      [
+       98.0,
+       27.8
+      ],
+      [
+       65.8,
+       27.8
+      ]
+     ],
+     "kotak": [
+      65.8,
+      3.0,
+      32.2,
+      24.8
+     ]
+    },
+    {
+     "kode": "L4P4",
+     "mulai": 59.24,
+     "selesai": 63.33,
+     "masuk": "reveal",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 59.24,
+       "id": "Keesokan harinya, upacara kelulusan. Barisan kadet lurus sempurna.",
+       "en": "The next day, the graduation ceremony. The rows of cadets were perfectly straight."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       2.0,
+       30.2
+      ],
+      [
+       43.06,
+       30.2
+      ],
+      [
+       39.39,
+       62.36
+      ],
+      [
+       2.0,
+       60.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      30.2,
+      41.06,
+      32.16
+     ]
+    },
+    {
+     "kode": "L4P5",
+     "mulai": 63.33,
+     "selesai": 70.59,
+     "masuk": "geser",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 63.33,
+       "id": "Bayu berdiri paling belakang, di tempat mereka yang gugur.",
+       "en": "Bayu stood at the very back, with those who had failed."
+      },
+      {
+       "mulai": 67.38,
+       "id": "Sekar di sampingnya, seragamnya salah kancing.",
+       "en": "Sekar was beside him, her uniform buttoned wrong."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       44.66,
+       30.2
+      ],
+      [
+       71.34,
+       30.2
+      ],
+      [
+       75.18,
+       63.85
+      ],
+      [
+       40.98,
+       62.42
+      ]
+     ],
+     "kotak": [
+      40.98,
+      30.2,
+      34.2,
+      33.65
+     ]
+    },
+    {
+     "kode": "L4P6",
+     "mulai": 70.59,
+     "selesai": 76.5,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 70.59,
+       "id": "Raka naik ke mimbar. Ia membuka kertas pidatonya, melihatnya, lalu melipatnya lagi.",
+       "en": "Raka stepped up to the podium. He opened his speech, looked at it, and folded it again."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       72.94,
+       30.2
+      ],
+      [
+       98.0,
+       30.2
+      ],
+      [
+       98.0,
+       64.8
+      ],
+      [
+       76.79,
+       63.92
+      ]
+     ],
+     "kotak": [
+      72.94,
+      30.2,
+      25.06,
+      34.6
+     ]
+    },
+    {
+     "kode": "L4P7",
+     "mulai": 76.5,
+     "selesai": 81.04,
+     "masuk": "banting",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 76.5,
+       "id": "\"Di kertas ini tertulis lulusan terbaik tahun ini namaku.\"",
+       "en": "\"This piece of paper says I'm this year's top graduate.\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       2.0,
+       63.2
+      ],
+      [
+       33.26,
+       64.5
+      ],
+      [
+       37.2,
+       97.0
+      ],
+      [
+       2.0,
+       97.0
+      ]
+     ],
+     "kotak": [
+      2.0,
+      63.2,
+      35.2,
+      33.8
+     ]
+    },
+    {
+     "kode": "L4P8",
+     "mulai": 81.04,
+     "selesai": 87.4,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 81.04,
+       "id": "\"Semua yang ada di lapangan ini tahu itu nggak benar. Aku juga tahu.\"",
+       "en": "\"Everyone on this field knows that isn't true. So do I.\""
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       34.87,
+       64.57
+      ],
+      [
+       64.98,
+       65.82
+      ],
+      [
+       61.2,
+       97.0
+      ],
+      [
+       38.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      34.87,
+      64.57,
+      30.11,
+      32.43
+     ]
+    },
+    {
+     "kode": "L4P9",
+     "mulai": 87.4,
+     "selesai": 92.39,
+     "masuk": "geser",
+     "gerak": [
+      "geser-kanan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 87.4,
+       "id": "Tepuk tangan berhenti, tidak serempak.",
+       "en": "The applause stopped, not all at once."
+      },
+      {
+       "mulai": 90.04,
+       "id": "Di barisan depan, Gilang menunduk.",
+       "en": "In the front row, Gilang lowered his head."
+      }
+     ],
+     "gambar": 1,
+     "bentuk": [
+      [
+       66.57,
+       65.89
+      ],
+      [
+       98.0,
+       67.2
+      ],
+      [
+       98.0,
+       97.0
+      ],
+      [
+       62.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      62.8,
+      65.89,
+      35.2,
+      31.11
+     ]
+    },
+    {
+     "kode": "L5P1",
+     "mulai": 92.39,
+     "selesai": 98.75,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 92.39,
+       "id": "\"Sejak hari pertama kami mengerjai Karam, dan aku membiarkannya.",
+       "en": "\"Since day one we made Karam's life hell, and I let it happen."
+      },
+      {
+       "mulai": 96.68,
+       "id": "Kemarin pesawatnya kami rusak.\"",
+       "en": "Yesterday we sabotaged his plane.\""
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       2.0,
+       3.0
+      ],
+      [
+       37.2,
+       3.0
+      ],
+      [
+       42.05,
+       31.13
+      ],
+      [
+       2.0,
+       32.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      3.0,
+      40.05,
+      29.8
+     ]
+    },
+    {
+     "kode": "L5P2",
+     "mulai": 98.75,
+     "selesai": 101.48,
+     "masuk": "zoom-cepat",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 98.75,
+       "id": "\"Cuma, ternyata aku yang menerbangkannya.\"",
+       "en": "\"Only it turned out I was the one flying it.\""
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       38.8,
+       3.0
+      ],
+      [
+       63.2,
+       3.0
+      ],
+      [
+       59.42,
+       30.41
+      ],
+      [
+       43.64,
+       31.07
+      ]
+     ],
+     "kotak": [
+      38.8,
+      3.0,
+      24.4,
+      28.07
+     ]
+    },
+    {
+     "kode": "L5P3",
+     "mulai": 101.48,
+     "selesai": 105.56,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 101.48,
+       "id": "Mayor Wulan menatap lurus ke depan. Matanya berkaca-kaca.",
+       "en": "Major Wulan stared straight ahead. Her eyes were shining."
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       64.8,
+       3.0
+      ],
+      [
+       98.0,
+       3.0
+      ],
+      [
+       98.0,
+       28.8
+      ],
+      [
+       61.03,
+       30.34
+      ]
+     ],
+     "kotak": [
+      61.03,
+      3.0,
+      36.97,
+      27.34
+     ]
+    },
+    {
+     "kode": "L5P4",
+     "mulai": 105.56,
+     "selesai": 111.47,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 105.56,
+       "id": "\"Karam tahu semua itu waktu dia belok. Dia tahu dia bakal gugur.\"",
+       "en": "\"Karam knew all of that when he turned around. He knew it would cost him everything.\""
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       2.0,
+       35.2
+      ],
+      [
+       23.92,
+       34.29
+      ],
+      [
+       20.54,
+       61.77
+      ],
+      [
+       2.0,
+       60.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      34.29,
+      21.92,
+      27.48
+     ]
+    },
+    {
+     "kode": "L5P5",
+     "mulai": 111.47,
+     "selesai": 114.84,
+     "masuk": "zoom-cepat",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 111.47,
+       "id": "\"Dan dia tetap datang menjemputku.\"",
+       "en": "\"And he still came to get me.\""
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       25.53,
+       34.22
+      ],
+      [
+       49.35,
+       33.23
+      ],
+      [
+       53.07,
+       63.46
+      ],
+      [
+       22.13,
+       61.85
+      ]
+     ],
+     "kotak": [
+      22.13,
+      33.23,
+      30.94,
+      30.23
+     ]
+    },
+    {
+     "kode": "L5P6",
+     "mulai": 114.84,
+     "selesai": 117.56,
+     "masuk": "banting",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 114.84,
+       "id": "\"Cukup, Raka. Turun dari situ.\"",
+       "en": "\"That's enough, Raka. Come down from there.\""
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       50.94,
+       33.16
+      ],
+      [
+       75.18,
+       32.15
+      ],
+      [
+       71.21,
+       64.4
+      ],
+      [
+       54.68,
+       63.54
+      ]
+     ],
+     "kotak": [
+      50.94,
+      32.15,
+      24.24,
+      32.25
+     ]
+    },
+    {
+     "kode": "L5P7",
+     "mulai": 117.56,
+     "selesai": 123.47,
+     "masuk": "zoom-cepat",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 117.56,
+       "id": "Tangan Raka naik ke kerah yang terlalu kencang itu,",
+       "en": "Raka's hand went up to that collar, always too tight,"
+      },
+      {
+       "mulai": 121.63,
+       "id": "dan membuka kancingnya.",
+       "en": "and undid the button."
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       76.79,
+       32.08
+      ],
+      [
+       98.0,
+       31.2
+      ],
+      [
+       98.0,
+       65.8
+      ],
+      [
+       72.8,
+       64.49
+      ]
+     ],
+     "kotak": [
+      72.8,
+      31.2,
+      25.2,
+      34.6
+     ]
+    },
+    {
+     "kode": "L5P8",
+     "mulai": 123.47,
+     "selesai": 127.29,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 123.47,
+       "id": "\"Maaf, Yah. Kali ini nggak bisa.\"",
+       "en": "\"I'm sorry, Dad. Not this time.\""
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       2.0,
+       63.2
+      ],
+      [
+       33.16,
+       64.82
+      ],
+      [
+       29.2,
+       97.0
+      ],
+      [
+       2.0,
+       97.0
+      ]
+     ],
+     "kotak": [
+      2.0,
+      63.2,
+      31.16,
+      33.8
+     ]
+    },
+    {
+     "kode": "L5P9",
+     "mulai": 127.29,
+     "selesai": 132.29,
+     "masuk": "potong",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 127.29,
+       "id": "Ia menaruh pita lulusan terbaik itu di mimbar, lalu turun.",
+       "en": "He laid the top graduate's ribbon on the podium, and stepped down."
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       34.75,
+       64.91
+      ],
+      [
+       59.41,
+       66.19
+      ],
+      [
+       63.2,
+       97.0
+      ],
+      [
+       30.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      30.8,
+      64.91,
+      32.4,
+      32.09
+     ]
+    },
+    {
+     "kode": "L5P10",
+     "mulai": 132.29,
+     "selesai": 134.56,
+     "masuk": "reveal",
+     "gerak": [
+      "turun-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 132.29,
+       "id": "Kadet-kadet menyingkir, membuka jalan.",
+       "en": "The cadets stepped aside to let him through."
+      }
+     ],
+     "gambar": 2,
+     "bentuk": [
+      [
+       61.02,
+       66.27
+      ],
+      [
+       98.0,
+       68.2
+      ],
+      [
+       98.0,
+       97.0
+      ],
+      [
+       64.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      61.02,
+      66.27,
+      36.98,
+      30.73
+     ]
+    },
+    {
+     "kode": "L6P1",
+     "mulai": 134.56,
+     "selesai": 140.92,
+     "masuk": "geser",
+     "gerak": [
+      "diam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 134.56,
+       "id": "Sepatu bot yang dulu berjajar seperti pilar itu, berhenti di depan sepatu Bayu.",
+       "en": "Those boots that once stood like pillars stopped in front of Bayu's."
+      }
+     ],
+     "gambar": 3,
+     "bentuk": [
+      [
+       2.0,
+       3.0
+      ],
+      [
+       27.2,
+       3.0
+      ],
+      [
+       23.51,
+       33.92
+      ],
+      [
+       2.0,
+       32.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      3.0,
+      25.2,
+      30.92
+     ]
+    },
+    {
+     "kode": "L6P2",
+     "mulai": 140.92,
+     "selesai": 149.29,
+     "masuk": "banting",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 140.92,
+       "id": "\"Kalau ada yang pantas diberi hormat hari ini, orangnya berdiri di belakang sana.",
+       "en": "\"If anyone deserves a salute today, he's standing right there at the back."
+      },
+      {
+       "mulai": 147.23,
+       "id": "Hormat untuk Karam!\"",
+       "en": "Salute, for Karam!\""
+      }
+     ],
+     "gambar": 3,
+     "bentuk": [
+      [
+       28.8,
+       3.0
+      ],
+      [
+       63.2,
+       3.0
+      ],
+      [
+       68.16,
+       36.25
+      ],
+      [
+       25.1,
+       34.0
+      ]
+     ],
+     "kotak": [
+      25.1,
+      3.0,
+      43.06,
+      33.25
+     ]
+    },
+    {
+     "kode": "L6P3",
+     "mulai": 149.29,
+     "selesai": 154.29,
+     "masuk": "geser",
+     "gerak": [
+      "geser-kanan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 149.29,
+       "id": "Togar memberi hormat. Lalu Gilang, sambil menangis. Lalu Mayor Wulan.",
+       "en": "Togar saluted. Then Gilang, in tears. Then Major Wulan."
+      }
+     ],
+     "gambar": 3,
+     "bentuk": [
+      [
+       64.8,
+       3.0
+      ],
+      [
+       98.0,
+       3.0
+      ],
+      [
+       98.0,
+       37.8
+      ],
+      [
+       69.77,
+       36.33
+      ]
+     ],
+     "kotak": [
+      64.8,
+      3.0,
+      33.2,
+      34.8
+     ]
+    },
+    {
+     "kode": "L6P4",
+     "mulai": 154.29,
+     "selesai": 156.75,
+     "masuk": "reveal",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 154.29,
+       "id": "\"Karam! Karam! Karam!\"",
+       "en": "\"Karam! Karam! Karam!\""
+      }
+     ],
+     "gambar": 3,
+     "bentuk": [
+      [
+       2.0,
+       35.2
+      ],
+      [
+       45.06,
+       37.44
+      ],
+      [
+       41.32,
+       63.16
+      ],
+      [
+       2.0,
+       64.8
+      ]
+     ],
+     "kotak": [
+      2.0,
+      35.2,
+      43.06,
+      29.6
+     ]
+    },
+    {
+     "kode": "L6P5",
+     "mulai": 156.75,
+     "selesai": 159.93,
+     "masuk": "geser",
+     "gerak": [
+      "goyang-halus"
+     ],
+     "subtitle": [
+      {
+       "mulai": 156.75,
+       "id": "Sekar menyikutnya sambil tertawa. Pipinya basah.",
+       "en": "Sekar elbowed him, laughing. Her cheeks were wet."
+      }
+     ],
+     "gambar": 3,
+     "bentuk": [
+      [
+       46.65,
+       37.53
+      ],
+      [
+       69.52,
+       38.72
+      ],
+      [
+       72.89,
+       61.85
+      ],
+      [
+       42.93,
+       63.09
+      ]
+     ],
+     "kotak": [
+      42.93,
+      37.53,
+      29.96,
+      25.56
+     ]
+    },
+    {
+     "kode": "L6P6",
+     "mulai": 159.93,
+     "selesai": 163.3,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 159.93,
+       "id": "Pelan-pelan, Bayu membalas hormat itu.",
+       "en": "Slowly, Bayu returned the salute."
+      }
+     ],
+     "gambar": 3,
+     "bentuk": [
+      [
+       71.13,
+       38.8
+      ],
+      [
+       98.0,
+       40.2
+      ],
+      [
+       98.0,
+       60.8
+      ],
+      [
+       74.48,
+       61.78
+      ]
+     ],
+     "kotak": [
+      71.13,
+      38.8,
+      26.87,
+      22.98
+     ]
+    },
+    {
+     "kode": "L6P7",
+     "mulai": 163.3,
+     "selesai": 166.02,
+     "masuk": "potong",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 163.3,
+       "id": "Raka tersenyum.",
+       "en": "Raka smiled."
+      },
+      {
+       "mulai": 164.3,
+       "id": "Lalu senyumnya hilang.",
+       "en": "Then the smile was gone."
+      }
+     ],
+     "gambar": 3,
+     "bentuk": [
+      [
+       2.0,
+       67.2
+      ],
+      [
+       23.2,
+       66.32
+      ],
+      [
+       23.2,
+       97.0
+      ],
+      [
+       2.0,
+       97.0
+      ]
+     ],
+     "kotak": [
+      2.0,
+      66.32,
+      21.2,
+      30.68
+     ]
+    },
+    {
+     "kode": "L6P8",
+     "mulai": 166.02,
+     "selesai": 171.67,
+     "masuk": "reveal",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 166.02,
+       "id": "Teriakan berhenti. Angin mati.",
+       "en": "The shouting stopped. The wind died."
+      },
+      {
+       "mulai": 168.33,
+       "id": "Satu per satu, semua wajah mendongak.",
+       "en": "One by one, every face looked up."
+      }
+     ],
+     "gambar": 3,
+     "bentuk": [
+      [
+       24.8,
+       66.25
+      ],
+      [
+       49.2,
+       65.23
+      ],
+      [
+       49.2,
+       97.0
+      ],
+      [
+       24.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      24.8,
+      65.23,
+      24.4,
+      31.77
+     ]
+    },
+    {
+     "kode": "L6P9",
+     "mulai": 171.67,
+     "selesai": 176.21,
+     "masuk": "geser",
+     "gerak": [
+      "zoom-pelan"
+     ],
+     "subtitle": [
+      {
+       "mulai": 171.67,
+       "id": "\"Yu... coba lihat ke atas. Itu bukan awan, kan?\"",
+       "en": "\"Bayu... look up. That's not a cloud, is it?\""
+      }
+     ],
+     "gambar": 3,
+     "bentuk": [
+      [
+       50.8,
+       65.17
+      ],
+      [
+       71.2,
+       64.32
+      ],
+      [
+       71.2,
+       97.0
+      ],
+      [
+       50.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      50.8,
+      64.32,
+      20.4,
+      32.68
+     ]
+    },
+    {
+     "kode": "L6P10",
+     "mulai": 176.21,
+     "selesai": 183.3,
+     "masuk": "reveal",
+     "gerak": [
+      "zoom-pelan",
+      "hitam"
+     ],
+     "subtitle": [
+      {
+       "mulai": 176.21,
+       "id": "Sebuah bayangan merayap melintasi lapangan,",
+       "en": "A shadow crept across the field,"
+      },
+      {
+       "mulai": 179.55,
+       "id": "menelan barisan demi barisan.",
+       "en": "swallowing row after row."
+      }
+     ],
+     "gambar": 3,
+     "bentuk": [
+      [
+       72.8,
+       64.25
+      ],
+      [
+       98.0,
+       63.2
+      ],
+      [
+       98.0,
+       97.0
+      ],
+      [
+       72.8,
+       97.0
+      ]
+     ],
+     "kotak": [
+      72.8,
+      63.2,
+      25.2,
+      33.8
+     ]
+    }
+   ]
+  }
+ }
+}
