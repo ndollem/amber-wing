@@ -10,7 +10,7 @@ import type { Airlift, Foe } from './airlift'
 import { CONE, CRATER, LANE, RIM } from './caldera'
 
 /** pesawat angkut gemuk: sayap di atas badan, empat baling-baling. Panjangnya dua kali jet, seperti aslinya */
-function hauler(scene: THREE.Scene, uniforms: Uniforms, band: string) {
+export function hauler(scene: THREE.Scene, uniforms: Uniforms, band: string) {
   const root = new THREE.Group(), hull = '#b9b59c', dark = '#7b8068', belly = '#c9c0a8', tube = (a: number, b: number, l: number) => new THREE.CylinderGeometry(a, b, l, 14).rotateX(Math.PI / 2), p: Part[] = [
     { g: tube(6.8, 6.8, 30), color: hull, at: [0, 0, -2] }, { g: new THREE.SphereGeometry(6.8, 14, 9).scale(1, 0.96, 1.15), color: hull, at: [0, 0, -17] }, { g: tube(2.2, 6.7, 20), color: hull, at: [0, 2.3, 22.6], turn: [0.17, 0, 0] },
     { g: box(10.4, 3.4, 27), color: belly, at: [0, -5, -2] }, { g: tube(6.9, 6.9, 2.4), color: band, at: [0, 0, 6] }, { g: box(7.4, 2, 4), color: '#2f3f68', at: [0, 4, -21.4], turn: [0.5, 0, 0] },

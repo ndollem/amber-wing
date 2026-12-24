@@ -1,0 +1,9 @@
+// Lembar acuan pesawat dan foto halamannya: node tools/acuan.cjs <dirAcuan> [dirFoto]
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), [out, foto] = process.argv.slice(2)
+;(async () => {
+  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files'] }), url = 'file://' + path.join(__dirname, '../dist-pesawat/pesawat.html')
+  const open = async (w, h, s) => { const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: s }); p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => m.type() === 'error' && console.log(m.text().slice(0, 900))); await p.goto(url); await p.waitForSelector('body[data-ready]', { timeout: 15000 }); return p }
+  const sheets = async () => { const p = await open(400, 300, 1); for (const n of ['alap', 'pipit', 'walet', 'angkut', 'empat-jet']) fs.writeFileSync(`${out}/acuan-${n}.png`, Buffer.from((await p.evaluate(n => window.acuan(n), n)).split(',')[1], 'base64')) }
+  const shot = async (n, w, h, s) => { const p = await open(w, h, s); for (const [i, id] of ['hero', 'alap', 'pipit', 'walet', 'angkut'].entries()) { await p.evaluate(id => document.getElementById(id).scrollIntoView(), id); await p.waitForTimeout(500); await p.screenshot({ path: `${foto}/${n}-${id}.png` }); if (i) { await p.locator(`#${id} button`).nth(1).click(); await p.waitForTimeout(300); await p.locator(`#${id} .stage`).screenshot({ path: `${foto}/${n}-${id}-sekarang.png` }) } } await p.locator('[data-id=penjaga]').scrollIntoViewIfNeeded(); await p.waitForTimeout(400); await p.locator('[data-id=penjaga]').screenshot({ path: `${foto}/${n}-penjaga.png` }); console.log(n, 'lebar halaman', await p.evaluate(() => document.documentElement.scrollWidth), 'dari', w) }
+  await Promise.all([sheets(), ...(foto ? [shot('hp', 412, 860, 1), shot('besar', 1200, 900, 1)] : [])]); await b.close()
+})()

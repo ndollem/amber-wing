@@ -64,7 +64,7 @@ function plate(b: Builder, r0: V, r1: V, t0: V, t1: V, up: V, th0: number, th1: 
 }
 const mix3 = (a: V, b: V, t: number): V => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
 
-function jetGeometry() {
+export function jetGeometry() {
   const b = new Builder()
   b.loft([ring(0, -0.15, -9.8, 0.04, 0.04), ring(0, -0.08, -8.4, 0.42, 0.4), ring(0, 0, -6.6, 0.74, 0.7), ring(0, 0.12, -4.4, 0.92, 0.92), ring(0, 0.2, -1, 1.1, 0.95), ring(0, 0.25, 3, 0.9, 0.7), ring(0, 0.2, 6.6, 0.35, 0.3)], M.Camo)
   b.loft([ring(0, 0.75, -6.4, 0.1, 0.1), ring(0, 0.95, -5.5, 0.48, 0.5), ring(0, 1.08, -4.4, 0.56, 0.66), ring(0, 0.98, -3.2, 0.45, 0.5), ring(0, 0.85, -2, 0.12, 0.2)], M.Canopy)
@@ -99,7 +99,7 @@ function pipitGeometry() {
 }
 
 /** Walet: pengintai ramping, hidung panjang, sayap menyapu ke belakang, satu mesin besar, dua pelampung yang bisa dilipat */
-function waletGeometry() {
+export function waletGeometry() {
   const b = new Builder()
   b.loft([ring(0, -0.1, -11.4, 0.04, 0.04), ring(0, -0.06, -9.6, 0.36, 0.32), ring(0, 0, -6.8, 0.72, 0.64), ring(0, 0.1, -3.4, 0.98, 0.86), ring(0, 0.1, 1, 1.12, 0.92), ring(0, 0, 5, 0.95, 0.9), ring(0, 0, 7, 0.84, 0.84)], M.Camo)
   b.loft([ring(0, 0.6, -8, 0.08, 0.08), ring(0, 0.8, -7, 0.44, 0.44), ring(0, 0.96, -5.6, 0.52, 0.58), ring(0, 0.92, -4.2, 0.42, 0.44), ring(0, 0.8, -2.8, 0.1, 0.14)], M.Canopy)
@@ -114,7 +114,7 @@ function waletGeometry() {
   return b.geometry()
 }
 
-function missileGeometry() {
+export function missileGeometry() {
   const b = new Builder()
   b.loft([ring(0, 0, -2.6, 0.03, 0.03, 6), ring(0, 0, -1.8, 0.24, 0.24, 6), ring(0, 0, 1.6, 0.24, 0.24, 6)], M.White)
   for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) plate(b, [x * 0.2, y * 0.2, 0.6], [x * 0.2, y * 0.2, 1.6], [x * 0.85, y * 0.85, 1.3], [x * 0.85, y * 0.85, 1.8], [y, x, 0], 0.07, 0.04, M.Red)
@@ -298,3 +298,16 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | 
     },
   }
 }
+
+/** garis tepi 1 pixel untuk model di luar makeJet. smooth = normalnya sudah halus (tanpa aSoft) */
+export const soloOutline = (uniforms: Uniforms, smooth = false) => new THREE.ShaderMaterial({
+  glslVersion: THREE.GLSL3, uniforms: { ...uniforms, uRes: { value: RES } }, side: THREE.BackSide,
+  vertexShader: COMMON + /* glsl */ `
+  ${smooth ? '' : 'in vec3 aSoft; '}uniform vec2 uRes;
+  void main(){
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    vec2 d = (projectionMatrix * vec4(mat3(modelViewMatrix) * ${smooth ? 'normal' : 'aSoft'}, 0.0)).xy * uRes;
+    gl_Position.xy += d / max(length(d), 1e-4) * 2.3 / uRes * gl_Position.w;
+  }`,
+  fragmentShader: COMMON + /* glsl */ `out vec4 o; void main(){ o = vec4(${c('#15132a')}, 1.0); }`,
+})

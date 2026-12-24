@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Bentuk pesawat Amber Wing</title>
+<meta name="claude:search" content="Aircraft design sheet for a pixel-art jet game. Each aircraft of the first two chapters has a 3D model you turn with a finger, a switch between the proposed shape and the one now in the game, and a blueprint with top, side and front views in metres. Dark violet page with sunset stages.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--ink:#f6e7d8;--dim:#c9bfd0;--gold:#ffd766;--bg:#1c1e39;--slab:#2b2a4a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 ui-monospace,Menlo,Consolas,monospace;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:0 16px 48px}
+h1{font-size:clamp(30px,7vw,48px);line-height:1.05;margin:24px 0 8px;color:var(--gold)}
+h2{font-size:clamp(24px,5vw,34px);line-height:1.1;margin:0;color:var(--gold)}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+section{padding:32px 0 0}
+canvas{display:block;width:100%;image-rendering:pixelated}
+.stage{position:relative;touch-action:pan-y;cursor:grab;border:2px solid var(--ink)}
+.stage>canvas{aspect-ratio:16/9}
+.stage#hero>canvas{aspect-ratio:2.2}
+.names{position:absolute;inset:auto 0 8px;display:flex;justify-content:space-around;pointer-events:none;text-shadow:1px 1px #1c1e39,-1px 1px #1c1e39}
+.row{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:12px}
+@media(min-width:800px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.head{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:10px}
+.head span{color:var(--dim)}
+.pick{display:flex;margin-top:-2px}
+button{flex:1;min-height:44px;font:inherit;color:inherit;background:var(--slab);border:2px solid var(--ink);cursor:pointer}
+button+button{border-left:0}
+button[aria-pressed=true]{background:var(--gold);color:#1c1e39;font-weight:700}
+button:focus-visible{outline:3px solid #ff8a5c;outline-offset:2px}
+.sheet{position:relative;border:2px solid var(--ink)}
+.sheet canvas{image-rendering:auto;aspect-ratio:16/10}
+figure{margin:0}figure img{display:block;width:100%;border:2px solid var(--ink)}
+figcaption{color:var(--dim);font-size:14px;margin-top:4px}
+ul,ol{margin:0;padding-left:1.3em;max-width:68ch}li{margin-bottom:6px}
+.ask{background:var(--gold);color:#1c1e39;padding:16px;margin-top:24px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid #57547a;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<h1>Bentuk tetap pesawat</h1>
+<p>Semua pesawat di naskah dan game Fase 1 dan 2. Geser gambar untuk memutar. Belum ada misi yang diubah.</p>
+<div class="stage" id="hero"><canvas></canvas><div class="names"><span>Bayu</span><span>Raka</span><span>Gilang</span><span>Togar</span></div></div>
+<div class="ask"><h3>Yang perlu disetujui</h3>
+<ol>
+<li><b>Alap</b>, paling mendesak karena gambar 2 misi 1.3 menunggu: satu bentuk untuk keempat jet, ujung sirip semua merah, warna pribadi hanya di ujung sayap (Bayu polos).</li>
+<li><b>Pipit</b> dibuat ulang mengikuti gambar yang sudah disetujui.</li>
+<li><b>Walet</b> tetap, Bayu dan Raka dibedakan lewat warna sayap luar.</li>
+<li><b>Pesawat angkut</b> dirapikan, ukurannya sama.</li>
+</ol></div>
+<div id="list"></div>
+<section><h2>Tetap seperti sekarang</h2>
+<div class="row"><div><div class="stage" data-id="penjaga"><canvas></canvas></div></div><div><h3>Kapal Penjaga kecil</h3><p>Muncul di 2.1, 2.2, 2.3, dan 2.4. Seperti biji melengkung, toska, tanpa jendela, dengan inti amber di perut. Sudah cocok dengan naskah, jadi diusulkan tetap.</p>
+<h3>Kapal raksasa</h3><p>Muncul di 2.1. Kulit dan warnanya sama, seluas langit kota. Tetap.</p>
+<h3>Helikopter berita</h3><p>Rintangan beku di 2.1, bukan pesawat yang diterbangkan. Tetap.</p>
+<h3>Jet musuh toska</h3><p>Hanya ada di mode bebas dan ngarai, tidak ada di naskah. Tetap.</p></div></div></section>
+<section><h2>Dipakai di misi mana</h2>
+<table><thead><tr><th>Pesawat</th><th>Misi</th><th>Pilot</th></tr></thead><tbody>
+<tr><td>Pipit</td><td>1.1, 1.2</td><td>Bayu</td></tr>
+<tr><td>Alap</td><td>1.1, 1.3, 1.4, 1.5, 2.1, 2.2, 2.4</td><td>Bayu, Raka, Gilang, Togar</td></tr>
+<tr><td>Walet</td><td>2.3</td><td>Bayu, Raka</td></tr>
+<tr><td>Pesawat angkut</td><td>2.2</td><td>Kapten Laras dan dua lainnya</td></tr>
+<tr><td>Kapal Penjaga</td><td>2.1 sampai 2.4</td><td></td></tr>
+</tbody></table>
+<p style="margin-top:12px">Rajawali, Camar, dan Amber Wing baru muncul mulai Fase 3, jadi belum digambar.</p></section>
+</main>
+<script type="module" src="/src/pesawat/halaman.ts"></script>
+</body>
+</html>

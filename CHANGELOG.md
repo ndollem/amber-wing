@@ -2,6 +2,10 @@
 
 Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
+## Usulan bentuk tetap pesawat Fase 1 dan 2
+
+- Halaman peninjauan (`npm run pesawat`) dengan model 3D, perbandingan dengan yang sekarang, dan blueprint. Lembar acuan gambar ada di `docs/pesawat/`. Model di misi belum diganti, menunggu persetujuan.
+
 ## Belum dirilis
 
 ### Adegan menyatu dengan permainan

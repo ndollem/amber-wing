@@ -126,7 +126,7 @@ function buildMaps(shape: Shape, bare?: Bare) {
 }
 
 /** R = sapuan kuas, G = awan halus, B = noise halus, A = noise butir. Semua tileable. */
-function buildBrush() {
+export function buildBrush() {
   const S = 512, r = rng(5), stroke = new Float32Array(S * S).fill(0.5), out = new Uint8Array(S * S * 4)
   for (let n = 0; n < 7000; n++) {
     const cx = r() * S, cy = r() * S, a = (r() - 0.5) * 0.9, L = 8 + r() * 26, W = 1.5 + r() * 4.5, val = r()
