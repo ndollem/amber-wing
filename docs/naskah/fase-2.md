@@ -338,7 +338,10 @@ Beberapa langkah dari situ, Raka berdiri bersama Sekar. Mereka tidak ikut tertaw
 **Mengajarkan:** terbang rendah tanpa terdeteksi, dan salam sayap. **Pesawat:** dua Walet, pengintai tanpa misil. **Tempat:** pulau karst Raja Ampat, siang berawan sampai malam.
 **Target:** ikuti Raka melewati labirin batu, temukan armada musuh, dan kembali tanpa ketahuan.
 **Jalannya:** batas ketinggian menjadi batas radar musuh. Terlalu tinggi berarti ketahuan. Di tengah jalan ada celah yang cuma muat kalau miring, versi ramah. Salam sayap: miring kiri, kanan, kiri. Pemain menirukan Raka, dan tidak ada hukuman kalau salah.
-**Gagal:** ketahuan selama lima detik, atau menabrak. **Bintang:** tidak pernah ketahuan; menirukan salam sayap dengan benar.
+**Rintangan di jalur:** lampu sorot dari kapal penjaga, sulur damar yang naik turun di antara dinding, dan jembatan batu yang harus dilewati dari bawah. Ada waktu pergi dan waktu pulang.
+**Jalan pulang:** jalur yang sama dibalik, hari makin gelap, dan tiga kapal mengejar sambil menembak. Roll menjawab cincinnya.
+**Laguna:** adegan 3D di dalam game, sekitar setengah menit, bukan panel manga.
+**Gagal:** meter Terlihat penuh (lima detik), atau kondisi jet habis karena menabrak dan tertembak. **Bintang:** misi selesai; meter Terlihat tidak pernah lewat separuh; menirukan salam sayap dengan benar.
 
 ### Buka: dermaga kayu, pagi
 
