@@ -9,6 +9,7 @@ import { $ } from '../../stage'
 import { heightAt } from '../../world'
 import type { MissionHost, MissionStage } from '../missions'
 import { makeRig, put } from '../rig'
+import { denah } from './bangunan'
 import { RUNWAY, STRAIT, academy, cleared, makeLine } from './course'
 import { HABITS, makePilot } from './pilot'
 import { Race, type Rival } from './race'
@@ -21,7 +22,7 @@ export function load(host: MissionHost): MissionStage | null {
   const { radio } = host, q = new URLSearchParams(location.search), num = (k: string, d: number) => Number(q.get(k) ?? d)
   let mode: 'latar' | 'main' = 'latar', out = 0, bolt = 0, tick = 0, hint = 0
   // race dibuat sesudah dunia, karena garis balap mengikuti tanah
-  const rig = makeRig(host, { shape: academy, bare: cleared, flight: () => race.f, canRoll: () => mode === 'main' && race.phase === 'terbang' })
+  const rig = makeRig(host, { shape: academy, bare: cleared, plan: denah(cleared), flight: () => race.f, canRoll: () => mode === 'main' && race.phase === 'terbang' })
   if (!rig) return null
   const { scene, uniforms, jet, fx, input, msg, say } = rig, line = makeLine(), scenery = makeScenery(scene, uniforms, line), race = new Race(line, savedLevel())
   const rivals = race.rivals.map(r => ({ r, jet: makeJet(scene, uniforms, 'senior', TAIL[r.who]) }))

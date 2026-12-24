@@ -2,6 +2,10 @@
 
 Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
+## Contoh bangunan pulau
+
+- Kampung, kota, kincir angin, kapal, dan hanggar akademi yang baru bisa dilihat dengan `?bangunan=1`. Belum dipasang, menunggu penilaian. Foto sebelum dan sesudah di `docs/bangunan/`.
+
 ## Bentuk tetap pesawat dan Hanggar
 
 - Bentuk pesawat Fase 1 dan 2 disetujui pemilik game. Pipit di 1.1 dan 1.2 sekarang sama dengan gambar manganya, dan rodanya keluar saat parkir. Walet Bayu berwarna amber supaya beda dari Raka. Pesawat angkut di 2.2 lebih utuh bentuknya. Alap tidak diubah. Cara terbang, ukuran tabrakan, dan kesulitan tidak berubah.
