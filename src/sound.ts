@@ -88,6 +88,21 @@ export function danger(on: boolean, t = rig?.ctx.currentTime ?? 0) {
   rig.duck.gain.setTargetAtTime(on ? 0.3 : 1, t, on ? 0.08 : 0.5); rig.duckLp.frequency.setTargetAtTime(on ? 650 : 18000, t, on ? 0.08 : 0.4)
 }
 
+/** narator berbicara: musik hampir hilang, tetapi tidak berhenti */
+export function hush(on: boolean) { if (rig) rig.duck.gain.setTargetAtTime(on ? 0.12 : 1, rig.ctx.currentTime, 0.4) }
+
+let hissGain: GainNode | null = null
+/** desis siaran radio di cutscene, 0 = diam. Dipanggil tiap frame selama adegannya berjalan */
+export function hiss(v: number) {
+  if (!rig || (!hissGain && v <= 0)) return
+  if (!hissGain) {
+    const c = rig.ctx, n = c.sampleRate * 3, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0), s = c.createBufferSource(), f = c.createBiquadFilter()
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (Math.random() < 0.0004 ? 3 : 1)
+    f.type = 'bandpass'; f.frequency.value = 1900; f.Q.value = 0.6; hissGain = c.createGain(); hissGain.gain.value = 0; s.buffer = b; s.loop = true; s.connect(f).connect(hissGain).connect(rig.out); s.start()
+  }
+  hissGain.gain.setTargetAtTime(v, rig.ctx.currentTime, 0.06)
+}
+
 /** browser baru mengizinkan suara setelah sentuhan pertama */
 const unlock = () => {
   try { if (!rig) { const ctx = new AudioContext(); setup(ctx); void loadClips(ctx) } if (!document.hidden) void (rig!.ctx as AudioContext).resume() } catch { /* tanpa suara */ }
@@ -152,5 +167,12 @@ export function hurtSound(when?: number) { if (ready()) clip(['hurt'], 1.2, rig!
 export function flyby(when?: number) { if (ready()) clip(['flyby'], 0.9, rig!.out, when) }
 export function flareSound(when?: number) { if (ready()) clip(['flare'], 0.6, rig!.out, when) }
 export function beep(freq: number, dur: number, vol = 0.05, to = freq, when?: number) { if (ready()) tone('square', freq, to, vol, dur, rig!.alert, now(when), false) }
+
+/** rentetan senapan mesin dari belakang */
+export function guns(shots = 9, when?: number) {
+  if (!ready()) return
+  const t = now(when)
+  for (let i = 0; i < shots; i++) tone('sawtooth', 190 + Math.random() * 50, 48, 0.2, 0.05, rig!.out, t + i * 0.055)
+}
 
 export const buzz = (ms: number | number[]) => { try { if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(ms) } catch { /* tidak didukung */ } }

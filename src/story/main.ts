@@ -1,0 +1,136 @@
+// Alur mode cerita: daftar misi -> cutscene pembuka -> lembar misi -> terbang -> cutscene penutup -> hasil.
+// Isi tiap misi ada di foldernya sendiri dan didaftarkan di missions.ts.
+import { LEVELS, level, setLevel } from '../difficulty'
+import { onLang, t, type Key } from '../i18n'
+import { beep } from '../sound'
+import { $, wirePanel } from '../stage'
+import { cutsceneReady, playCutscene } from './cutscene'
+import { dropManga, loadManga, saidInManga, warmManga } from './manga'
+import { BEFORE, MISSIONS, OPEN_ALL, phaseOf, type Mission, type MissionStage, type Outcome } from './missions'
+import { makeRadio } from './radio'
+import { markPart, reached, markSeen, progress, saveResult, seen } from './save'
+import './story.css'
+
+const clock = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`
+
+export function startStory(signal: AbortSignal, leave: () => void) {
+  const q = new URLSearchParams(location.search), screen = $('ms-screen'), layer = $('ms-cut'), radio = makeRadio($('ms-radio')), pauseBtn = $('ms-pause')
+  wirePanel(signal)
+  let mission: Mission = MISSIONS.find(m => m.id === q.get('misi') && m.load) ?? MISSIONS[0], stage: MissionStage | null = null
+  /** yang menggambar layar sekarang, dipanggil lagi saat bahasa diganti */
+  let paint: (() => void) | null = null, flying = false
+
+  // --- perkakas layar
+  const el = (tag: string, cls = '', text = '') => { const n = document.createElement(tag); n.className = cls; n.textContent = text; return n }
+  const button = (text: string, f: () => void, cls = '') => { const b = el('button', cls, text) as HTMLButtonElement; b.type = 'button'; b.addEventListener('click', () => { beep(700, 0.06); f() }); return b }
+  const row = (cls: string, ...kids: Node[]) => { const n = el('div', cls); n.append(...kids); return n }
+  function show(cls: string, build: (() => Node[]) | null) {
+    paint = build && (() => { screen.className = `on ${cls}`; screen.replaceChildren(...build()) })
+    if (paint) paint(); else { screen.className = ''; screen.replaceChildren() }
+    flying = !build; document.body.classList.toggle('ms-fly', flying); (document.activeElement as HTMLElement | null)?.blur()
+  }
+  const levels = () => { const r = row('ms-levels', ...LEVELS.map(l => { const b = button(t(`level.${l}`), () => { setLevel(l); paint?.() }); b.setAttribute('aria-pressed', String(l === level())); return b })); r.setAttribute('role', 'group'); r.setAttribute('aria-label', t('level')); return r }
+  const stars = (mask: number) => { const n = el('span', 'ms-stars'); for (let i = 0; i < 3; i++) n.append(el('i', mask & (1 << i) ? 'on' : '', '★')); return n }
+  /** adegan yang sudah diganti versi bergerak dihitung sebagai adegan baru, walaupun versi teksnya pernah ditonton */
+  const REMADE = ['1.2-buka', '1.2-tutup'], key = (id: string) => (REMADE.includes(id) && cutsceneReady(id) ? `${id}@2` : id), watched = (id: string) => seen(key(id))
+  /** lepaskan jempol yang masih menempel, supaya jet tidak langsung berbelok saat kendali kembali */
+  const letGo = () => dispatchEvent(new Event('blur'))
+  const scene = async (id: string, stay = false) => { show('cut', () => []); letGo(); await playCutscene(id, layer, signal, { stay }); letGo(); if (!signal.aborted) markSeen(key(id)); return !signal.aborted }
+
+  /** adegan di tengah misi: tombol Lewati selalu ada. Sentuhan di layar baru melompati panel kalau sudah pernah ditonton, karena jempol pemain masih di layar saat adegannya mulai */
+  async function middle(id: string) {
+    const own = life.signal; stage?.pause(true); show('cut', () => []); letGo(); const ok = await playCutscene(id, layer, signal, { free: seen(id), skippable: true, strict: true })
+    if (signal.aborted || own.aborted) return false
+    if (ok) markSeen(id); letGo(); stage?.pause(false); show('', null); return ok
+  }
+
+  // --- layar
+  function board() {
+    dropManga(); stage?.idle(); const phase = phaseOf(mission.id)
+    show('board', () => [
+      row('ms-head', button(t('story.back'), leave, 'ms-back'), el('h2', '', t(`story.phase${phase}`)), levels()),
+      row('ms-cards', ...MISSIONS.map((m, i) => {
+        if (phaseOf(m.id) !== phase) return null
+        const p = progress(m.id), ready = !!m.load, before = OPEN_ALL || i === 0 || !!progress(MISSIONS[i - 1].id), b = button('', () => { mission = m; void enter() }, 'ms-card') as HTMLButtonElement
+        b.disabled = !ready || !before
+        b.append(el('small', 'ms-no', m.id), el('b', '', t(`m${m.id}` as Key)), ready && before ? stars(p?.stars ?? 0) : el('span', 'ms-stars'), el('small', '', !ready ? t('story.soon') : !before ? t('story.locked') : p ? (p.best[level()] ? t('story.best', { t: clock(p.best[level()]!) }) : t('story.finished')) : t('story.new')))
+        return b
+      }).filter(b => !!b)),
+      row('ms-acts',
+        ...(['1', '2'] as const).map(n => { const b = button(t('story.tab', { n }), () => { if (n === phase) return; mission = MISSIONS.find(m => phaseOf(m.id) === n)!; board() }); b.setAttribute('aria-pressed', String(n === phase)); return b }),
+        ...(phase === '1' && seen('0-prolog') ? [button(t('story.prolog'), async () => { if (await scene('0-prolog')) board() })] : [])),
+    ])
+  }
+  /** pilih misi: cutscene diputar sendiri pertama kali, sesudahnya lewat tombol di lembar misi */
+  async function enter() {
+    const first = BEFORE[mission.id], opening = `${mission.id}-buka`; if (!watched(opening) && !(first && !seen(first))) warmManga(opening, true) // selagi dunianya dimuat
+    if (!(await open())) return
+    if (first && !seen(first)) { setTimeout(() => warmManga(opening), 8000); if (!(await scene(first, !watched(opening) && cutsceneReady(opening)))) return } // bahan pembuka diambil selama Prolog diputar
+    if (!watched(opening)) { if (!(await scene(opening))) return; if (mission.seamless && cutsceneReady(opening)) return fly(false) }
+    briefing()
+  }
+  /** babak yang dipilih di lembar misi */
+  let part = 0
+  const parts = () => { const r = row('ms-levels ms-parts', el('span', '', t('story.from')), ...Array.from({ length: mission.parts ?? 0 }, (_, i) => { const b = button(String(i + 1), () => { part = i; paint?.() }) as HTMLButtonElement; b.disabled = !OPEN_ALL && i > reached(mission.id); b.setAttribute('aria-pressed', String(i === part)); b.setAttribute('aria-label', t('story.part', { n: i + 1 })); return b })); r.setAttribute('role', 'group'); r.setAttribute('aria-label', t('story.from')); return r }
+  function briefing() {
+    stage?.idle(); part = 0
+    const k = (s: string) => t(`m${mission.id}.${s}` as Key), p = progress(mission.id)
+    show('brief', () => [
+      row('ms-sheet',
+        el('h2', '', `${mission.id}  ${t(`m${mission.id}` as Key)}`), el('p', 'ms-where', k('where')), el('p', 'ms-goal', k('goal')),
+        row('ms-goals', ...[0, 1, 2].map(i => { const n = el('p', (p?.stars ?? 0) & (1 << i) ? 'on' : ''); n.append(el('i', '', '★'), el('span', '', mission.secret && !p ? '?' : k(`star${i}`))); return n })),
+        el('p', 'ms-tip', part ? t('story.partNote') : k('tip')), mission.parts ? row('ms-picks', levels(), parts()) : levels(),
+        row('ms-acts', button(t('story.back'), board), button(t('story.watch'), async () => { if (await scene(`${mission.id}-buka`)) briefing() }), button(t('story.fly'), () => fly(false, part), 'go'))),
+    ])
+  }
+  function fly(quick: boolean, from = 0) { if (!watched(`${mission.id}-tutup`)) warmManga(`${mission.id}-tutup`); stage?.start(level(), quick, from); show('', null) }
+  function pause() {
+    if (!flying || !$('ms-hud').classList.contains('on')) return // sesudah finis tidak ada jeda, supaya hasilnya pasti tersimpan
+    stage?.pause(true)
+    show('stop', () => [el('h2', '', t('story.pause')), row('ms-col', button(t('story.resume'), () => { stage?.pause(false); show('', null) }, 'go'), button(t('story.restart'), () => fly(true)), button(t('story.quit'), board))])
+  }
+  function failed(checkpoint: number, reason: Key = 'story.fail', again?: Key) {
+    show(reason === 'm15.passed' ? 'stop pass' : 'stop bad', () => [el('h2', '', t(reason)), row('ms-col', button(again ? t(again) : checkpoint ? t('story.gate', { n: checkpoint }) : t('story.restart'), () => { stage?.retry(); show('', null) }, 'go'), ...(checkpoint || again ? [button(t('story.restart'), () => fly(true))] : []), button(t('story.quit'), board))])
+  }
+  async function won(o: Outcome) {
+    const close = `${mission.id}-tutup`, record = saveResult(mission.id, o.stars, o.time)
+    // penutup bergerak menyambung dari gambar terakhir misinya; latar menu baru dipasang di baliknya
+    const moving = !watched(close) && cutsceneReady(close); if (moving) stage?.pause(true); else stage?.idle()
+    const after = MISSIONS[MISSIONS.indexOf(mission) + 1]; if (after?.load && !watched(`${after.id}-buka`)) setTimeout(() => warmManga(`${after.id}-buka`), 4000)
+    if (!watched(close) && !(await scene(close))) return
+    if (moving) stage?.idle()
+    const at = MISSIONS.indexOf(mission), next = MISSIONS[at + 1]
+    show('done', () => [
+      el('h2', '', t(mission.id === '1.5' ? 'story.phaseEnd' : 'story.done')), el('p', '', `${mission.id}  ${t(`m${mission.id}` as Key)}, ${t(`level.${level()}`)}`),
+      row('ms-goals', ...o.stars.map((s, i) => { const n = el('p', s ? 'on' : ''); n.style.animationDelay = `${i * 0.18}s`; n.append(el('i', '', '★'), el('span', '', t(`m${mission.id}.star${i}` as Key))); return n })),
+      el('p', 'ms-time', `${o.time === undefined ? '' : t('story.time', { t: clock(o.time) })}${o.rank ? `, ${t('story.rank', { n: o.rank })}` : ''}${record ? `. ${t('story.record')}!` : ''}`),
+      row('ms-acts', button(t('story.again'), () => fly(true)), button(t('story.next'), () => { if (next?.load) { mission = next; void enter() } else board() }, 'go')),
+    ])
+  }
+
+  /** muat dunia misi yang dipilih; dunia misi sebelumnya dilepas dulu supaya memori HP tidak dobel */
+  let loaded: Mission | null = null, life = new AbortController()
+  async function open() {
+    if (loaded === mission) return true
+    life.abort(); life = new AbortController(); loaded = mission; stage = null
+    if (!document.getElementById('load')) document.body.appendChild(Object.assign(document.createElement('div'), { id: 'load' }))
+    $('load').textContent = t(`m${mission.id}` as Key); show('cut', () => [])
+    await new Promise(ok => requestAnimationFrame(() => setTimeout(ok, 30))) // beri kesempatan judulnya tampil
+    if (signal.aborted) return false
+    stage = mission.load!({ signal: life.signal, radio, scene: { ready: cutsceneReady, warm: warmManga, says: saidInManga, play: middle }, win: o => void won(o), fail: failed, part: n => markPart(mission.id, n) })
+    if (stage) document.getElementById('load')?.remove()
+    return !!stage
+  }
+
+  signal.addEventListener('abort', () => { dropManga(); document.querySelectorAll('.mg-ghost').forEach(n => n.remove()); life.abort(); radio.clear(); show('', null); document.body.classList.remove('ms-fly'); layer.replaceChildren(); layer.className = ''; $('ms-world').replaceChildren(); $('ms-hud').className = '' })
+  pauseBtn.addEventListener('click', pause, { signal })
+  addEventListener('keydown', e => { if (e.code === 'Escape' && !e.repeat) pause() }, { signal })
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause() }, { signal }) // telepon masuk atau pindah aplikasi
+  onLang(() => { paint?.(); radio.redraw() }, signal)
+  void Promise.all([open(), loadManga()]).then(([ok]) => {
+    if (!ok) return
+    if (q.has('cs')) void scene(q.get('cs')!).then(ok => { document.body.dataset.cs = 'selesai'; if (ok) board() }) // ?cs=1.1-buka : langsung satu cutscene, untuk uji. &detik=20 membekukannya
+    else if (q.has('sim')) { show('', null); $('ms-hud').className = 'on' }
+    else if (q.has('langsung')) fly(false); else if (q.has('misi')) void enter(); else board() // ?misi=1.1&langsung=1 : langsung terbang, untuk uji
+  })
+}

@@ -6,8 +6,9 @@ import * as THREE from 'three'
 import { onScreen, type Enemies, type Enemy } from './enemies'
 import { damp, type Flight } from './flight'
 import type { Fx } from './fx'
-import { COMMON, FRAG, c, type Uniforms } from './glsl'
-import { RES } from './jet'
+import { COMMON, c, type Uniforms } from './glsl'
+import { t } from './i18n'
+import { makeRing } from './ring'
 import { beep, buzz, danger, flareSound, flyby, hurtSound } from './sound'
 import { heightAt } from './world'
 
@@ -36,24 +37,7 @@ export function makeThreats(scene: THREE.Scene, uniforms: Uniforms, fx: Fx, enem
     fragmentShader: COMMON + /* glsl */ `out vec4 o; void main(){ vec2 p = abs(floor(gl_PointCoord * 15.0) - 7.0); float d = p.x + p.y;
       if (d > 7.5 || (d < 5.5 && d > 2.5) || fract(uTime * 5.0) < 0.25) discard; o = vec4(${c('#ff3a22')}, 1.0); }`,
   }))
-  // Cincin waktu: radius pixel = 26 + 64 * sisa detik; pita hijau = WINDOW
-  const ringU = { uAt: { value: new THREE.Vector2() }, uTti: { value: 9 }, uRes: { value: RES } }
-  const ring = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
-    glslVersion: THREE.GLSL3, uniforms: { ...uniforms, ...ringU }, depthTest: false, depthWrite: false, transparent: true,
-    vertexShader: COMMON + /* glsl */ `void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }`,
-    fragmentShader: COMMON + FRAG + /* glsl */ `
-    uniform vec2 uAt, uRes; uniform float uTti; out vec4 o;
-    float rad(float t){ return 26.0 + 64.0 * t; }
-    void main(){
-      float d = length(gl_FragCoord.xy - (uAt * 0.5 + 0.5) * uRes), a = rad(${WINDOW.late.toFixed(3)}), b = rad(${WINDOW.early.toFixed(3)}), r = rad(uTti);
-      bool now = uTti <= ${WINDOW.early.toFixed(3)} && uTti >= ${WINDOW.late.toFixed(3)};
-      vec3 zone = ${c('#5fe39a')};
-      if (abs(d - r) < (now ? 2.6 : 1.6)) { o = vec4(now ? ${c('#f4fff0')} : uTti > 0.5 ? ${c('#ffb03a')} : ${c('#ff3a22')}, 1.0); return; }
-      if (abs(d - b) < 0.8 || abs(d - a) < 0.8) { o = vec4(zone, 1.0); return; }
-      if (d > a && d < b && bayer() < (now ? 0.45 : 0.14)) { o = vec4(zone, 1.0); return; }
-      discard;
-    }`,
-  }))
+  const { ring, uniforms: ringU } = makeRing(uniforms, WINDOW)
   for (const x of [mark, ring]) { x.frustumCulled = false; x.renderOrder = 12; x.visible = false; scene.add(x) }
 
   const stats = { shots: 0, hurt: 0, dodged: 0, early: 0, late: 0, flared: 0, crashed: 0 }
@@ -63,13 +47,13 @@ export function makeThreats(scene: THREE.Scene, uniforms: Uniforms, fx: Fx, enem
     m.mesh.position.copy(e.pos); m.mesh.position.y -= 4
     m.dir.copy(e.vel).normalize().lerp(v.subVectors(P, e.pos).normalize(), 0.6).normalize()
     m.last = P.distanceTo(e.pos); beepT = 0
-    ui.say('Misil!', false); beep(520, 0.28, 0.05, 260)
+    ui.say(t('say.missile'), false); beep(520, 0.28, 0.05, 260)
   }
   const end = () => { m.on = m.mesh.visible = false; m.target = null }
   function hurt() {
     fx.air(P.x, P.y, P.z); ui.shake(1); buzz([120, 50, 160]); hurtSound()
     api.hp--; stats.hurt++; safe = SAFE; calm = 0
-    if (api.hp <= 0) { down = 0.001; stats.crashed++; ui.say('Jatuh!', false) }
+    if (api.hp <= 0) { down = 0.001; stats.crashed++; ui.say(t('say.crash'), false) }
   }
 
   const api = {
@@ -87,9 +71,9 @@ export function makeThreats(scene: THREE.Scene, uniforms: Uniforms, fx: Fx, enem
     /** dipanggil saat barrel roll benar-benar dimulai */
     rolled() {
       if (!chasing() || m.tti > 3) return
-      if (api.now) { m.target = null; m.t = LIFE - 1.1; stats.dodged++; ui.say('Lolos!', true); flyby(); beep(880, 0.16, 0.05, 1760); buzz(30) }
-      else if (m.tti > WINDOW.early) { stats.early++; ui.say('Terlalu cepat!', false) }
-      else { stats.late++; ui.say('Terlambat!', false) }
+      if (api.now) { m.target = null; m.t = LIFE - 1.1; stats.dodged++; ui.say(t('say.dodged'), true); flyby(); beep(880, 0.16, 0.05, 1760); buzz(30) }
+      else if (m.tti > WINDOW.early) { stats.early++; ui.say(t('say.early'), false) }
+      else { stats.late++; ui.say(t('say.late'), false) }
     },
     flare() {
       if (api.flares <= 0 || down) return
@@ -99,7 +83,7 @@ export function makeThreats(scene: THREE.Scene, uniforms: Uniforms, fx: Fx, enem
         const s = (i - 2.5) * 13
         flares.push({ pos: P.clone(), vel: new THREE.Vector3(fx_ * flight.speed * 0.45 - fz * s, 14 - Math.abs(s) * 0.5, fz * flight.speed * 0.45 + fx_ * s), t: 0 })
       }
-      if (chasing()) { m.target = flares[flares.length - 1 - ((Math.random() * 6) | 0)]; stats.flared++; ui.say('Misil terkecoh', true) }
+      if (chasing()) { m.target = flares[flares.length - 1 - ((Math.random() * 6) | 0)]; stats.flared++; ui.say(t('say.decoyed'), true) }
     },
 
     step(dt: number) {
@@ -134,7 +118,7 @@ export function makeThreats(scene: THREE.Scene, uniforms: Uniforms, fx: Fx, enem
         m.dir.lerp(v, damp(3 + m.t * 3, dt)).normalize()
         if (d < 9 + SPEED * dt) { end(); p.copy(P); if (!safe) hurt(); return }
         // peringatan: beep makin rapat, nada tinggi + getar saat waktunya roll
-        if (api.now && !inside && !flight.rollWait) { inside = true; ui.say('ROLL!', true); buzz(70) }
+        if (api.now && !inside && !flight.rollWait) { inside = true; ui.say(t('say.roll'), true); buzz(70) }
         if ((beepT -= dt) < 0) {
           beepT = api.now ? 0.075 : Math.min(0.5, Math.max(0.11, m.tti * 0.2))
           if (api.now) beep(1760, 0.055, 0.06); else beep(880, 0.05, 0.035)
@@ -147,16 +131,10 @@ export function makeThreats(scene: THREE.Scene, uniforms: Uniforms, fx: Fx, enem
       m.mesh.lookAt(v.copy(p).sub(m.dir))
       if ((m.puff += SPEED * dt) > 5) { m.puff = 0; fx.foeTrail(p) }
       const h = heightAt(p.x, p.z)
-      if (p.y < Math.max(0, h) + 1) { if (h < 0) fx.water(p.x, p.z); else fx.land(p.x, h, p.z); if (chasing()) ui.say('Misil menabrak medan', true); end() }
+      if (p.y < Math.max(0, h) + 1) { if (h < 0) fx.water(p.x, p.z); else fx.land(p.x, h, p.z); if (chasing()) ui.say(t('say.terrain'), true); end() }
       else if (m.t > LIFE) { fx.air(p.x, p.y, p.z); end() }
     },
 
-    /** penerbangan baru dengan kondisi penuh */
-    restart() {
-      if (m.on) end()
-      if (shooter) { shooter.aiming = false; shooter = null }
-      down = 0; api.hp = HP; api.flares = FLARES; api.flareT = 0; safe = 3; wait = 9; calm = 0; enemies.downs = 0; flight.recover()
-    },
     /** pemain jatuh terbakar, meledak, lalu mulai lagi */
     fall(dt: number) {
       if (m.on) end()
@@ -170,7 +148,8 @@ export function makeThreats(scene: THREE.Scene, uniforms: Uniforms, fx: Fx, enem
           ui.shake(1); down = 3
         }
       } else if (down > 4.6) {
-        api.restart(); ui.say('Terbang lagi', true)
+        down = 0; api.hp = HP; api.flares = FLARES; api.flareT = 0; safe = 3; wait = 9; calm = 0; enemies.downs = 0
+        flight.recover(); ui.say(t('say.again'), true)
       }
     },
 

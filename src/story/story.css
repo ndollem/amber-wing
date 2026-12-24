@@ -1,0 +1,256 @@
+/* Mode cerita: warna dan bingkai mengikuti tombol dan panel yang sudah ada */
+#ms-hud, #ms-radio, #ms-pause, #ms-screen, #ms-cut, #ms-world { display: none }
+#to-story { background: #2fae6a !important; min-width: 220px }
+.mode-cerita #title, .mode-cerita #missile, .mode-cerita #flare, .mode-cerita #view, .mode-cerita #downs, .mode-cerita #hp { display: none }
+.mode-cerita.ms-arm.ms-fly #missile, .mode-cerita.ms-arm.ms-fly #view { display: block }
+.mode-cerita.ms-arm.ms-low.ms-fly #missile, .mode-cerita.ms-arm.ms-low.ms-fly #view { display: none }
+.mode-cerita #missile.now, .mode-cerita #view.now { background: #2fae6a; box-shadow: 0 0 0 4px #5fe39a }
+.mode-cerita #missile.wait { opacity: .45 }
+#ammo i.dead { border-color: #7c2238; background: #2b1426 }
+.ms-target.lock { color: #8ff5bb }
+.mode-cerita:not(.ms-fly) #fire, .mode-cerita:not(.ms-fly) #msg { display: none }
+.mode-cerita #ms-world { display: block; position: fixed; inset: 0; overflow: hidden; pointer-events: none }
+.mode-cerita:not(.ms-fly) #ms-world { visibility: hidden }
+.mode-cerita.ms-fly #ms-hud.on { display: block; position: fixed; left: 12px; top: 8px; pointer-events: none; text-shadow: 1px 1px #1c1e39; font-size: 14px }
+#ms-clock { font-size: 34px; line-height: 1.05; font-weight: 700; color: #ffd766; text-shadow: 2px 2px #1c1e39, -1px 1px #1c1e39, 1px -1px #1c1e39 }
+#ms-clock.low { color: #ff8a5c }
+#ms-rank { font-size: 22px; margin-right: 6px }
+.mode-cerita:has(#ms-cut.on) #sound { display: none }
+.mode-cerita.ms-fly #ms-hud.on ~ #ms-pause { display: block; position: fixed; right: 90px; top: 10px; height: 44px; padding: 0 12px }
+.mode-cerita #msg { font-size: 22px; top: 92px }
+
+/* burner: isian tombol = panas mesin */
+.mode-cerita #fire { background: linear-gradient(to top, #e0341fc0 var(--heat, 0%), #1c1e3990 var(--heat, 0%)) }
+.mode-cerita #fire.cough { background: #7c2238; opacity: .6 }
+
+/* penanda di dunia */
+.ms-tag, .ms-mark { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 12px; text-shadow: 1px 1px #1c1e39, -1px 1px #1c1e39, 1px -1px #1c1e39, -1px -1px #1c1e39; will-change: transform }
+.ms-tag::after { content: ''; display: block; width: 6px; height: 6px; margin: 1px auto 0; background: var(--who); outline: 1px solid #1c1e39 }
+.ms-mark { font-size: 14px; font-weight: 700; color: #ffd766; text-align: center }
+.ms-mark::before { content: ''; display: block; width: 11px; height: 11px; margin: 0 auto 6px; border: 3px solid currentColor; outline: 1px solid #1c1e39; transform: rotate(45deg) }
+.ms-mark.edge::before { background: currentColor }
+.ms-cut { color: #6ff0dc }
+.ms-tag[hidden], .ms-mark[hidden] { display: none }
+
+/* radio */
+.mode-cerita.ms-fly #ms-radio.on { position: fixed; left: 50%; top: 8px; transform: translateX(-50%); width: min(520px, calc(100vw - 370px)); box-sizing: border-box; display: grid; grid-template-columns: 40px 1fr; column-gap: 10px; padding: 7px 10px; background: #1c1e39d9; border: 2px solid var(--who); pointer-events: none; font-size: 14px; line-height: 1.3 }
+#ms-radio i { grid-row: 1 / 3; width: 40px; height: 40px; display: grid; place-items: center; background: var(--who); color: #1c1e39; font: 700 22px/1 ui-monospace, Menlo, Consolas, monospace }
+#ms-radio b { color: var(--who); font-size: 12px; line-height: 1.2 }
+
+/* layar: daftar misi, lembar misi, jeda, hasil */
+.mode-cerita #ms-screen.on { position: fixed; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; box-sizing: border-box; padding: 10px max(16px, env(safe-area-inset-left)); overflow: auto; background: #1c1e39a0; font-size: 14px }
+.mode-cerita #ms-screen.cut { background: none; pointer-events: none }
+.mode-cerita #ms-screen.brief { background: linear-gradient(90deg, #1c1e39f0 46%, #1c1e3930 78%); align-items: flex-start; justify-content: flex-start }
+#ms-screen h2 { margin: 0; font-size: 26px; line-height: 1.1; color: #ffd766; text-shadow: 2px 2px #1c1e39 }
+#ms-screen p { margin: 0 }
+#ms-screen button { position: static; background: #3b3853; min-height: 44px; padding: 6px 14px }
+#ms-screen button.go { background: #2fae6a; color: #fff; min-width: 150px; font-weight: 700; font-size: 16px }
+#ms-screen button:disabled { opacity: .55 }
+.ms-head { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; width: min(820px, 100%) }
+.ms-levels, .ms-acts { display: flex; flex-wrap: wrap; gap: 8px }
+#ms-screen .ms-levels button[aria-pressed=true] { background: #ffd766; color: #1c1e39; border-color: #ffd766; font-weight: 700 }
+.ms-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; width: min(820px, 100%) }
+#ms-screen .ms-card { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-height: 148px; padding: 10px; text-align: left; background: #2b2a4ae8 }
+#ms-screen .ms-card:not(:disabled) { border-color: #ffd766 }
+.ms-card b { font-size: 16px; line-height: 1.2; color: #ffd766 }
+.ms-card .ms-no { font-size: 20px }
+.ms-card small:last-child { margin-top: auto; font-size: 12px }
+.ms-stars { font-size: 18px; line-height: 1 }
+.ms-stars i, .ms-goals i { font-style: normal; color: #6d6a88 }
+.ms-stars i.on, .ms-goals .on i { color: #ffd766 }
+.ms-sheet { width: min(500px, 62vw); display: flex; flex-direction: column; gap: 8px; margin: auto 0 }
+.ms-where, .ms-tip { color: #cfc4d6 }
+.ms-goal { font-size: 16px }
+.ms-goals { display: flex; flex-direction: column; gap: 3px }
+.ms-goals p { display: flex; gap: 8px }
+.ms-goals p:not(.on) { color: #cfc4d6 }
+.ms-col { display: flex; flex-direction: column; gap: 8px; width: 260px }
+#ms-screen.bad h2 { color: #ff8a5c }
+#ms-screen.done { background: #1c1e39c8 }
+#ms-screen.done h2 { font-size: 32px }
+#ms-screen.done .ms-goals { font-size: 17px }
+#ms-screen.done .ms-goals p { animation: ms-in .3s both }
+@keyframes ms-in { from { transform: translateX(-14px); opacity: 0 } }
+
+/* cutscene: wadah untuk pemutar manga, dan pengganti sementaranya */
+.mode-cerita #ms-cut.on { position: fixed; inset: 0; z-index: 4; display: block; touch-action: none; user-select: none; -webkit-user-select: none }
+.cs-root { position: absolute; inset: 0; overflow: hidden }
+.cs-skip { right: 14px; top: 10px; height: 44px; padding: 0 14px; z-index: 1 }
+.cs-root:has(.cs-box) { background: linear-gradient(#1c1e39 0 9%, transparent 9% 62%, #1c1e39e8 72%) }
+.cs-root.cs-dark { background: radial-gradient(120% 70% at 50% 120%, #8a5a2a 0, #2a2038 45%, #0d0c18 80%) }
+.cs-place { position: absolute; left: 16px; top: 14px; margin: 0; font-size: 15px; text-shadow: 1px 1px #1c1e39 }
+.cs-box { position: absolute; left: 50%; bottom: 34px; width: min(660px, 88vw); min-height: 76px; transform: translateX(-50%); animation: cs-in .18s }
+.cs-box b { font-size: 15px }
+.cs-box p { margin: 4px 0 0; font-size: 19px; line-height: 1.35 }
+.cs-more { position: absolute; right: 16px; bottom: 10px; margin: 0; font-size: 12px; color: #cfc4d6 }
+@keyframes cs-in { from { opacity: 0 } }
+@media (max-width: 700px) { .mode-cerita.ms-fly #ms-radio.on { font-size: 13px; width: calc(100vw - 340px); left: calc(50% - 10px) } }
+@media (max-height: 340px) { .ms-sheet { gap: 5px } #ms-screen .ms-card { min-height: 118px } .cs-box p { font-size: 17px } }
+@media (prefers-reduced-motion: reduce) { .cs-box, #ms-screen.done .ms-goals p { animation: none } }
+
+/* Suara dan bahasa tetap terjangkau dari semua layar cerita */
+.mode-cerita #sound { z-index: 3 }
+
+/* titik bidik di depan sasaran bergerak */
+.ms-lead { position: absolute; left: 0; top: 0; width: 22px; height: 22px; border: 2px dashed #6ff0dc; border-radius: 0; box-sizing: border-box; outline: 1px solid #1c1e39 }
+.ms-lead[hidden] { display: none }
+
+/* 1.3: kaca spion, lampu peringatan, kunci, cat di kaca. Tanpa cincin: ini misil manusia */
+.mode-cerita.ms-duel.ms-fly #flare { display: block; right: 130px; bottom: 22px }
+.mode-cerita.ms-duel.ms-fly #ms-hud.on ~ #hp, .mode-cerita.ms-duel.ms-fly #hp { display: flex; top: 74px }
+.mode-cerita.ms-duel.ms-fly #rear { display: block; left: 12px; top: 92px; margin: 0; width: 164px; height: 68px }
+.mode-cerita #flare.now, .mode-cerita #fire.now { background: #2fae6a; color: #fff; box-shadow: 0 0 0 4px #5fe39a }
+.mode-cerita #flare.wait, .mode-cerita #fire.wait { opacity: .45 }
+.ms-lamp { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); min-width: 92px; padding: 6px 12px; text-align: center; font-size: 18px; font-weight: 700; border: 2px solid #7c2238; background: #2b1426d0; color: #a8576a }
+.ms-lamp.lit { background: #e0341f; border-color: #ffb8a0; color: #fff }
+.ms-lamp.now.lit { background: #2fae6a; border-color: #b8ffd6 }
+.ms-lock { position: absolute; left: 0; top: 0; width: 58px; height: 58px; box-sizing: border-box; border: 3px solid #ffd766; outline: 1px solid #1c1e39 }
+.ms-lock.on { border-color: #ff4326 }
+.ms-lock.edge { width: 20px; height: 20px; background: #ffd766 }
+.ms-lock b { position: absolute; left: -3px; bottom: -12px; height: 6px; width: 58px; background: linear-gradient(90deg, #ff4326 var(--k, 0%), #1c1e39c0 var(--k, 0%)) }
+.ms-lock.edge b, .ms-lock[hidden], .ms-lamp[hidden], #flares i[hidden] { display: none }
+.ms-paint { position: absolute; inset: 0 }
+.ms-paint i { position: absolute; background: #f2c230; box-shadow: inset 0 0 0 99px #f2c230; animation: ms-fade 5s linear forwards }
+@keyframes ms-fade { 0%, 25% { opacity: .92; transform: none } to { opacity: 0; transform: translateY(26px) } }
+
+/* 1.4: instrumen yang bisa padam, catatan Sekar, abu, dan pantulan kilat di tepi kaca */
+.mode-cerita.ms-night.ms-fly #ms-hud.on { visibility: hidden }
+.ms-panel { position: absolute; left: 12px; top: 10px; display: grid; grid-template-columns: 58px 104px; grid-template-rows: repeat(3, 18px); gap: 2px 8px; font-size: 13px; color: #8ff5bb }
+.ms-panel[hidden], .ms-note[hidden], .ms-blink[hidden] { display: none }
+.ms-radar { grid-row: 1 / 4; position: relative; width: 56px; height: 56px; box-sizing: border-box; border: 2px solid #5fe39a; background: linear-gradient(90deg, transparent 49%, #5fe39a50 49% 51%, transparent 51%), linear-gradient(transparent 49%, #5fe39a50 49% 51%, transparent 51%), #0d1c22c0 }
+.ms-radar i { position: absolute; left: 23px; top: 23px; width: 6px; height: 6px; background: #ffd766 }
+.ms-dial { padding: 0 5px; background: #0d1c22c0; line-height: 18px; white-space: nowrap }
+.ms-dial.off, .ms-radar.off { color: #0000; border-color: #3a3a4a; background: #14141cc0 }
+.ms-radar.off i { display: none }
+.ms-note { position: absolute; left: 12px; top: 14px; padding: 8px 12px 9px; background: #efe2c4; color: #2b2743; font-size: 16px; font-weight: 700; transform: rotate(-2deg); box-shadow: 3px 3px #0008 }
+.ms-ash { position: absolute; inset: 0; background: radial-gradient(#1b1520 20%, #0b080e 90%); opacity: 0 }
+.ms-blink { position: absolute; left: 0; top: 0; width: 54px; height: 54px; background: radial-gradient(#ffd766 0 18%, #d9953f80 40%, transparent 68%) }
+
+/* 1.5: lampu nilai, jarak Raka, abu, petir */
+.mode-cerita.ms-exam.ms-fly #ms-hud.on { visibility: hidden }
+.ms-grade { position: absolute; left: 12px; top: 12px; display: flex; align-items: center; gap: 9px; padding: 6px 11px; background: #1c1e39d9; border: 2px solid #f6e7d8; font-size: 15px }
+.ms-grade i { width: 20px; height: 20px; border: 2px solid #1c1e39; background: #ffb03a }
+.ms-grade i.hijau { background: #5fe39a; box-shadow: 0 0 0 3px #5fe39a60 }
+.ms-grade i.merah { background: #ff3a22; box-shadow: 0 0 0 3px #ff3a2260 }
+.ms-gapbar { position: absolute; left: 50%; bottom: 18px; width: 250px; margin-left: -125px; height: 14px; border: 2px solid #f6e7d8; background: linear-gradient(90deg, #7c2238 0 18%, #2fae6a 18% 50%, #a8642a 50% 73%, #7c2238 73%) }
+.ms-gapbar i { position: absolute; top: -6px; width: 6px; height: 22px; margin-left: -3px; background: #fff; outline: 1px solid #1c1e39 }
+.ms-gapbar b { position: absolute; left: 0; right: 0; bottom: 20px; text-align: center; white-space: nowrap; font-size: 15px; color: #ff8a5c; text-shadow: 1px 1px #1c1e39, -1px -1px #1c1e39, 1px -1px #1c1e39, -1px 1px #1c1e39 }
+.ms-gapbar.ok b { color: #8ff5bb }
+.ms-grade[hidden], .ms-gapbar[hidden] { display: none }
+.ms-ash2, .ms-flash { position: absolute; inset: 0; opacity: 0 }
+.ms-ash2 { background: radial-gradient(#4a3f45 10%, #2a2229 80%) }
+.ms-ash2.up { background: #cdb3a6 }
+.ms-flash { background: #fff3dc }
+.mode-cerita.ms-lead.ms-fly #brake { display: block }
+.mode-cerita.ms-lead.ms-fly #rear { display: block; left: 12px; top: 62px; margin: 0; width: 190px; height: 80px }
+#ms-screen.pass { background: #0d2b1ce8 }
+#ms-screen.pass h2 { color: #5fe39a }
+
+/* 1.5: kondisi jet; disembunyikan saat memilih */
+.mode-cerita.ms-exam.ms-hurt.ms-fly #hp { display: flex; top: 56px }
+.mode-cerita.ms-lead.ms-fly #rear { top: 72px }
+.mode-cerita.ms-lead.ms-fly #msg { left: 214px; right: 118px; font-size: 20px; top: 88px }
+
+/* cutscene manga */
+.mode-cerita .cs-root.mg { background: none }
+.mg-stage { position: absolute; inset: 0; background: #000; opacity: 0; transition: opacity .6s ease-in-out } .mg-stage.on { opacity: 1 }
+.mg-ghost { position: fixed; inset: 0; z-index: 4; overflow: hidden; background: #000; pointer-events: none; transition: opacity .8s ease-in-out } .mg-ghost.off { opacity: 0 }
+.mg-page { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated }
+.mg-text { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 34px 8vw 14px; text-align: center; font-size: 18px; line-height: 1.35; font-weight: 700; pointer-events: none; background: linear-gradient(transparent, #0d0c18d8 55%); text-shadow: 1px 1px #0d0c18, -1px 1px #0d0c18, 1px -1px #0d0c18, -1px -1px #0d0c18 }
+.mg-text:empty { display: none }
+.mode-cerita .mg ~ .cs-skip { background: #1c1e39e0 }
+
+/* 2.1: kondisi jet, kaca spion saat dikejar, dan cahaya yang merambat di kaca */
+.mode-cerita.ms-city.ms-fly #ms-hud.on { visibility: hidden }
+.mode-cerita.ms-city.ms-fly #hp { display: flex; top: 14px }
+.mode-cerita.ms-city.ms-hunted #rear { display: block; left: 12px; top: 40px; margin: 0; width: 164px; height: 68px }
+.ms-amber { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse, transparent var(--in, 74%), #f0a02cd0 calc(var(--in, 74%) + 14%), #a85a1c 130%) }
+#ms-screen.board .ms-acts button[aria-pressed=true] { background: #ffd766; color: #1c1e39; border-color: #ffd766; font-weight: 700 }
+@media (max-height: 420px) { #ms-screen.board .ms-head { box-sizing: border-box; padding-right: 78px } #ms-screen.board h2 { font-size: 22px } }
+
+/* 2.1: adegan Gilang. Pita hitam, HUD disembunyikan; tombol Roll tetap ada untuk membalas */
+.mode-cerita.ms-film.ms-fly :is(#hp, #rear, #sound, #msg) { display: none }
+.mode-cerita.ms-film #ms-world::before, .mode-cerita.ms-film #ms-world::after { content: ''; position: absolute; left: 0; right: 0; height: 8vh; background: #0d0c18; z-index: -1; animation: ms-bar .6s }
+.mode-cerita.ms-film #ms-world::before { top: 0 } .mode-cerita.ms-film #ms-world::after { bottom: 0 }
+.mode-cerita.ms-film.ms-fly #ms-hud.on ~ #ms-pause { right: 14px }
+@keyframes ms-bar { from { height: 0 } }
+.ms-skip { right: 90px; top: 10px; height: 44px; padding: 0 14px; pointer-events: auto; background: #1c1e39e0 }
+.ms-skip[hidden] { display: none }
+
+/* cutscene panel bergerak: kanvas dibuat lebih besar dari layar karena mesinnya menyisakan tepi, supaya panelnya sepenuh mungkin di HP */
+.mg-gerak { position: absolute; left: 50%; top: 50%; width: 111%; height: 114%; transform: translate(-50%, -50%) }
+.mg-title { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; font-size: min(10vw, 20vh); font-weight: 700; color: #ffd766; pointer-events: none }
+
+/* 2.1: peringatan di bawah tengah, jauh dari nama jet dan radio; disembunyikan selama cincin tampil */
+.mode-cerita.ms-city.ms-fly #msg { top: auto; bottom: 14px; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 300px); padding: 4px 14px; font-size: 20px; background: #1c1e39e0 }
+.mode-cerita.ms-city.ms-fly #msg:empty, .mode-cerita.ms-city.ms-ring #msg { display: none }
+
+/* 2.2: tiga pesawat angkut, perjalanan mereka, dan penanda musuh */
+.mode-cerita.ms-lift.ms-fly #ms-hud.on { visibility: hidden }
+.mode-cerita.ms-lift.ms-fly #missile { display: block }
+.mode-cerita.ms-lift.ms-fly #hp { display: flex; top: 14px }
+.mode-cerita.ms-lift.ms-hunted #rear { display: block; left: 12px; top: 92px; margin: 0; width: 164px; height: 66px }
+.ms-convoy { position: absolute; left: 12px; top: 34px; display: flex; gap: 5px }
+.ms-convoy i { position: relative; width: 42px; height: 30px; box-sizing: border-box; border: 2px solid #f6e7d8; background: linear-gradient(to top, #d9822a var(--w, 0%), #1c1e39c0 var(--w, 0%)); font: 700 15px/26px ui-monospace, Menlo, Consolas, monospace; text-align: center; overflow: hidden }
+.ms-convoy i.harm { border-color: #ff8a5c; box-shadow: 0 0 0 2px #ff8a5c }
+.ms-convoy i.lost { border-color: #a85a1c; background: #a85a1c; color: #2b1426 }
+.ms-road { position: absolute; left: 12px; top: 72px; width: 136px; height: 6px; border: 2px solid #f6e7d8; background: #1c1e39c0 }
+.ms-road i { position: absolute; top: -5px; width: 6px; height: 16px; margin-left: -3px; background: #ffd766; outline: 1px solid #1c1e39 }
+.ms-foe { position: absolute; left: 0; top: 0; width: 10px; height: 10px; box-sizing: border-box; border: 2px solid #ff4a32; background: #1c1e39a0; will-change: transform }
+.ms-foe.edge { background: #ff4a32 }
+.ms-come { color: #ff8a5c }
+.ms-mark.hot { color: #fff0d4 }
+.ms-convoy[hidden], .ms-road[hidden], .ms-foe[hidden] { display: none }
+.mode-cerita.ms-lift.ms-fly #msg { top: auto; bottom: 14px; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 420px); padding: 4px 14px; font-size: 19px; background: #1c1e39e0 }
+.mode-cerita.ms-lift.ms-fly #msg:empty, .mode-cerita.ms-lift.ms-ring #msg { display: none }
+
+/* 2.3: meter terlihat, balasan salam, dan tombol Miring */
+.mode-cerita.ms-sneak.ms-fly #ms-hud.on { visibility: hidden }
+.mode-cerita.ms-sneak.ms-fly #hp { display: flex; top: 14px }
+.mode-cerita.ms-sneak.ms-fly #bank { display: block; right: 128px }
+.mode-cerita.ms-sneak.ms-fly #brake { display: block }
+.mode-cerita.ms-sneak #brake.now { background: #2fae6a; color: #fff; box-shadow: 0 0 0 4px #5fe39a }
+.mode-cerita.ms-sneak.ms-hunted #rear { display: block; left: 12px; top: 92px; margin: 0; width: 164px; height: 66px }
+.ms-eye { position: absolute; left: 12px; top: 36px; width: 136px; height: 24px; box-sizing: border-box; border: 2px solid #f6e7d8; background: #1c1e39c0; overflow: hidden }
+.ms-eye i { position: absolute; left: 0; top: 0; bottom: 0; background: #d9822a }
+.ms-eye b { position: absolute; left: 7px; top: 0; font: 700 14px/20px ui-monospace, Menlo, Consolas, monospace; color: #fff; text-shadow: 1px 1px #1c1e39, -1px -1px #1c1e39, 1px -1px #1c1e39, -1px 1px #1c1e39 }
+.ms-eye.hot { border-color: #ff4326; box-shadow: 0 0 0 2px #ff4326 } .ms-eye.hot i { background: #ff4326 }
+.ms-wag { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); display: flex; gap: 8px }
+.ms-wag i { width: 40px; height: 34px; border: 2px solid #f6e7d8; background: #1c1e39c0; color: #f6e7d880; font: 700 20px/32px ui-monospace, Menlo, Consolas, monospace; text-align: center }
+.ms-wag i.next { color: #ffd766; border-color: #ffd766 } .ms-wag i.on { background: #2fae6a; color: #fff; border-color: #b8ffd6 }
+.ms-eye[hidden], .ms-wag[hidden] { display: none }
+.mode-cerita.ms-sneak.ms-fly #msg { top: auto; bottom: 14px; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 460px); padding: 4px 14px; font-size: 19px; background: #1c1e39e0 }
+.mode-cerita.ms-sneak.ms-fly #msg:empty, .mode-cerita.ms-sneak.ms-ring #msg { display: none }
+.mode-cerita.ms-sneak.ms-film.ms-fly :is(#hp, #bank, #brake, #fire, #msg, #rear) { display: none }
+
+/* 2.4: seperti 2.2, ditambah ajakan belok, pengejar Raka, dan kaca spion besar untuk salam terakhir */
+.mode-cerita.ms-hold.ms-fly #ms-hud.on { visibility: hidden }
+.mode-cerita.ms-hold.ms-fly #missile { display: block }
+.mode-cerita.ms-hold.ms-last #missile { display: none }
+.mode-cerita.ms-hold.ms-fly #hp { display: flex; top: 14px }
+.mode-cerita.ms-hold.ms-hunted #rear { display: block; left: 12px; top: 108px; margin: 0; width: 164px; height: 66px }
+.mode-cerita.ms-hold.ms-look #rear { display: block; left: 50%; top: 82px; margin: 0 0 0 -156px; width: 312px; height: 126px }
+.mode-cerita.ms-hold.ms-fly #msg { top: auto; bottom: 14px; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 420px); padding: 4px 14px; font-size: 19px; background: #1c1e39e0 }
+.mode-cerita.ms-hold.ms-fly #msg:empty, .mode-cerita.ms-hold.ms-ring #msg { display: none }
+.ms-tag.help { color: #ffd766; font-size: 15px; font-weight: 700 }
+.ms-tag b { display: block; width: 54px; height: 6px; margin: 2px auto 0; border: 1px solid #f6e7d8; background: linear-gradient(90deg, #ff4326 var(--k, 0%), #1c1e39c0 var(--k, 0%)) } .ms-tag:not(.help) b { display: none }
+.ms-call { position: absolute; left: 27%; top: 62%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 6px 16px; font-size: 26px; font-weight: 700; color: #1c1e39; background: #ffd766; border: 3px solid #1c1e39; animation: ms-nudge .5s infinite alternate }
+.ms-call[hidden] { display: none }
+.mode-cerita.ms-hold .ms-wag { top: 214px }
+@keyframes ms-nudge { to { transform: translate(calc(-50% - 12px), -50%) } }
+.mode-cerita.ms-hold.ms-film.ms-fly :is(#hp, #fire, #missile, #msg, #rear) { display: none }
+.ms-black { position: absolute; inset: 0; background: #0d0c18; opacity: 0 }
+/* 2.4: satu tujuan pada satu waktu, dan penanda bertulisan dengan panah di tepi layar */
+.ms-task { position: absolute; left: 12px; top: 34px; display: grid; gap: 4px; padding: 5px 9px 6px; background: #1c1e39d9; border-left: 4px solid #ffd766; font-size: 12px }
+.ms-task b { font-size: 16px; color: #ffd766 }
+.ms-task i { position: relative; display: block; width: 146px; height: 18px; box-sizing: border-box; border: 2px solid #f6e7d8; font-style: normal; background: linear-gradient(90deg, #d9822a var(--k, 0%), #1c1e39 var(--k, 0%)) } .ms-task i.hot { border-color: #ff4326; background: linear-gradient(90deg, #e0341f var(--k, 0%), #1c1e39 var(--k, 0%)) }
+.ms-task i span { position: absolute; left: 5px; top: 0; line-height: 14px; font-weight: 700; text-shadow: 1px 1px #1c1e39, -1px -1px #1c1e39 }
+.ms-task small { font-size: 12px }
+.ms-task[hidden], .ms-task [hidden], .ms-big[hidden] { display: none }
+.ms-big { position: absolute; left: 0; top: 0; white-space: nowrap; padding: 2px 7px; font-size: 13px; font-weight: 700; color: #1c1e39; background: #ffb03a; border: 2px solid #1c1e39; will-change: transform }
+.ms-big.hot { background: #ff4326; color: #fff; animation: ms-blinkbg .4s steps(2) infinite } @keyframes ms-blinkbg { to { background: #8d1d10 } }
+.ms-arrow.edge[data-side=kiri]::before { content: '◀ '; border: 0; transform: none; display: inline; width: auto; height: auto; margin: 0; outline: 0 } .ms-arrow.edge[data-side=kanan]::before { content: '▶ '; border: 0; transform: none; display: inline; width: auto; height: auto; margin: 0; outline: 0 }
+.ms-tag u { text-decoration: none }
+.ms-big:not(.edge) { margin-top: -44px } .ms-big.under:not(.edge) { margin-top: 40px }
+.ms-picks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; width: max-content; max-width: calc(100vw - 32px) } .ms-parts span { align-self: center; font-size: 14px } .ms-parts button { min-width: 48px }
+.ms-big.under.edge { margin-top: 38px }

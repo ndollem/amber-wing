@@ -1,12 +1,20 @@
 // Data dunia: satu petak kepulauan yang berulang mulus (tileable), dihitung sekali saat start.
 import * as THREE from 'three'
-import { clearing, makePlaces } from './places'
 
-export const WORLD = 12288
 export const N = 1024
-export const CELL = WORLD / N
-export const CHUNK = 768
-export const CHUNKS = WORLD / CHUNK
+export const CHUNKS = 16
+/** lebar satu petak dunia. Mode ngarai memakai petak setengahnya supaya sel peta 6 m, bukan 12 m, dan dinding bisa curam */
+export let WORLD = 12288
+export let CELL = WORLD / N
+export let CHUNK = WORLD / CHUNKS
+/** jarak pandang = setengah dunia, jadi tiap chunk cukup digambar sekali */
+export let VIEW = WORLD / 2
+/** ganti ukuran petak; panggil lewat setMapSize di glsl.ts supaya shader ikut */
+/** jarak kabut menutup penuh; di ngarai lebih dekat supaya dinding jauh dan dekat mudah dibedakan */
+export let HAZE = VIEW
+/** cahaya pantul di sisi teduh, 0 = tidak ada (sandbox) */
+export let BOUNCE = 0
+export function setWorldSize(size: number, haze = size / 2, bounce = 0) { WORLD = size; CELL = size / N; CHUNK = size / CHUNKS; VIEW = size / 2; HAZE = haze; BOUNCE = bounce }
 
 // Arah menuju cahaya (untuk shading) dan menuju matahari yang terlihat di langit.
 export const LIGHT = new THREE.Vector3(-0.42, 0.62, -0.66).normalize()
@@ -22,7 +30,7 @@ export function rng(seed: number) {
 }
 const mod = (a: number, n: number) => ((a % n) + n) % n
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x))
-const smooth = (a: number, b: number, x: number) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t) }
+export const smooth = (a: number, b: number, x: number) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t) }
 
 // Gradient noise periodik
 const GX = new Float32Array(4096), GY = new Float32Array(4096), PERM = new Uint16Array(8192)
@@ -42,13 +50,17 @@ function noise(u: number, v: number, p: number, s: number) {
   const a = g(x0, y0, dx, dy), b = g(x1, y0, dx - 1, dy), c = g(x0, y1, dx, dy - 1), d = g(x1, y1, dx - 1, dy - 1)
   return (a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy) * 1.5
 }
-function fbm(u: number, v: number, p: number, oct: number, s: number) {
+export function fbm(u: number, v: number, p: number, oct: number, s: number) {
   let a = 0.5, r = 0
   for (let i = 0; i < oct; i++) { r += a * noise(u, v, p, s + i); p *= 2; a *= 0.5 }
   return r
 }
 
 const H = new Float32Array(N * N)
+/** pengisi peta tinggi (N x N, baris = z) */
+export type Shape = (H: Float32Array) => void
+/** true = tanpa pohon, misalnya landasan */
+export type Bare = (x: number, z: number) => boolean
 const FOREST = new Float32Array(N * N)
 const SPECIES = new Float32Array(N * N)
 
@@ -59,7 +71,8 @@ function bilinear(f: Float32Array, x: number, z: number) {
 }
 export const heightAt = (x: number, z: number) => bilinear(H, x, z)
 
-function buildMaps() {
+/** kepulauan mode bebas; misi boleh memanggilnya lalu mengubah sebagian tanah */
+export const islands: Shape = H => {
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
     let u = i / N, v = j / N
     const wu = u + 0.028 * fbm(u, v, 6, 3, 1), wv = v + 0.028 * fbm(u, v, 6, 3, 5)
@@ -74,7 +87,10 @@ function buildMaps() {
     } else h = -75 * (1 - Math.exp(c * 7))
     H[j * N + i] = h
   }
-  const places = makePlaces(heightAt, rng(23), WORLD), open = clearing(places, N, CELL)
+}
+
+function buildMaps(shape: Shape, bare?: Bare) {
+  shape(H)
   const nrm = new Uint8Array(N * N * 4), hgt = new Uint16Array(N * N)
   const step = CELL * 1.5, len = Math.hypot(LIGHT.x, LIGHT.z), lx = (LIGHT.x / len) * step, lz = (LIGHT.z / len) * step, ly = (LIGHT.y / len) * step
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
@@ -84,7 +100,7 @@ function buildMaps() {
     const l = Math.hypot(nx, 2 * CELL, nz), ny = (2 * CELL) / l
     const u = i / N, v = j / N
     // hutan: gerombolan besar + bukaan padang; tidak di pantai atau tebing
-    const f = smooth(-0.06, 0.1, fbm(u, v, 14, 4, 60) + 0.055) * smooth(5, 14, h) * smooth(0.76, 0.86, ny) * (1 - smooth(270, 380, h)) * open[k]
+    const f = smooth(-0.06, 0.1, fbm(u, v, 14, 4, 60) + 0.055) * smooth(5, 14, h) * smooth(0.76, 0.86, ny) * (1 - smooth(270, 380, h)) * (bare?.(i * CELL, j * CELL) ? 0 : 1)
     FOREST[k] = f
     SPECIES[k] = clamp01(0.5 + 1.55 * fbm(u, v, 9, 3, 70))
     // bayangan gunung yang dibakar ke peta
@@ -106,7 +122,7 @@ function buildMaps() {
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearFilter; t.needsUpdate = true
   }
   info.minFilter = THREE.LinearMipmapLinearFilter; info.generateMipmaps = true
-  return { height, info, species, places, open }
+  return { height, info, species }
 }
 
 /** R = sapuan kuas, G = awan halus, B = noise halus, A = noise butir. Semua tileable. */
@@ -137,7 +153,7 @@ function buildBrush() {
 
 /** Pohon per chunk, diurutkan menurut rank: menggambar n pertama = hutan yang lebih jarang. */
 export interface TreeChunk { pos: Float32Array; attr: Uint8Array; count: number }
-function buildTrees(open: Float32Array): TreeChunk[] {
+function buildTrees(bare?: Bare): TreeChunk[] {
   const r = rng(77), SP = 15.36, per = Math.round(CHUNK / SP), res: TreeChunk[] = []
   for (let cz = 0; cz < CHUNKS; cz++) for (let cx = 0; cx < CHUNKS; cx++) {
     const list: number[][] = []
@@ -145,8 +161,9 @@ function buildTrees(open: Float32Array): TreeChunk[] {
       const x = (i + 0.1 + r() * 0.8) * SP, z = (j + 0.1 + r() * 0.8) * SP, wx = cx * CHUNK + x, wz = cz * CHUNK + z
       const f = bilinear(FOREST, wx, wz), h = heightAt(wx, wz), q = r(), q2 = r(), q3 = r()
       const flat = Math.abs(heightAt(wx + 12, wz) - h) + Math.abs(heightAt(wx, wz + 12) - h) < 11
-      const lone = h > 7 && h < 260 && q2 < 0.03 && flat && bilinear(open, wx, wz) > 0.6
+      const lone = h > 7 && h < 260 && q2 < 0.03 && flat
       if (q > f * 0.97 && !lone) continue
+      if (bare?.(wx, wz)) continue
       const sp = clamp01(bilinear(SPECIES, wx, wz) + (q2 - 0.5) * 0.24)
       // cemara muncul bergerombol, plus beberapa tersebar
       const pine = fbm(wx / WORLD, wz / WORLD, 40, 2, 95) > 0.17 - (q3 < 0.06 ? 0.5 : 0) ? 1 : 0
@@ -160,8 +177,7 @@ function buildTrees(open: Float32Array): TreeChunk[] {
   return res
 }
 
-export function buildWorld() {
-  const maps = buildMaps()
-  return { ...maps, brush: buildBrush(), trees: buildTrees(maps.open) }
+export function buildWorld(shape: Shape = islands, bare?: Bare) {
+  return { ...buildMaps(shape, bare), brush: buildBrush(), trees: buildTrees(bare) }
 }
 export type World = ReturnType<typeof buildWorld>

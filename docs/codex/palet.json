@@ -1,0 +1,128 @@
+{
+ "jet_terang": [
+  "#4d4b66",
+  "#8e8aa3",
+  "#d6cfd8",
+  "#f4eeee"
+ ],
+ "jet_gelap": [
+  "#37364f",
+  "#55536d",
+  "#6f6d88",
+  "#8f8ca4"
+ ],
+ "jet_merah": [
+  "#5c1f3c",
+  "#8f2540",
+  "#e0341f",
+  "#ff5a30"
+ ],
+ "jet_kaca_emas": [
+  "#7a4a3a",
+  "#c98a35",
+  "#f3c54f",
+  "#fff0b0"
+ ],
+ "musuh_toska": [
+  "#1f2c4c",
+  "#27506e",
+  "#327d8f",
+  "#55a6ab"
+ ],
+ "musuh_toska_terang": [
+  "#2c4a63",
+  "#4f8a98",
+  "#9fd0cb",
+  "#dcf3e6"
+ ],
+ "daun_merah": [
+  "#542a45",
+  "#93303f",
+  "#c93f3a",
+  "#ee6a45"
+ ],
+ "daun_oranye": [
+  "#6b3c44",
+  "#b9602f",
+  "#ee8c38",
+  "#fdb655"
+ ],
+ "daun_kuning": [
+  "#6f4a42",
+  "#b9782f",
+  "#e9a93b",
+  "#ffd766"
+ ],
+ "rumput": [
+  "#454d68",
+  "#667059",
+  "#a3a352",
+  "#d2c56c"
+ ],
+ "batu": [
+  "#3f3a5e",
+  "#5e5678",
+  "#88809a",
+  "#c0b0b4"
+ ],
+ "pasir": [
+  "#7a6276",
+  "#a97d7c",
+  "#e2b883",
+  "#f6dca2"
+ ],
+ "langit_dekat_matahari": [
+  "#75689f",
+  "#a583b2",
+  "#f3bd86",
+  "#f8cd72"
+ ],
+ "langit_jauh": [
+  "#4d4886",
+  "#7a68a2",
+  "#9d7fae",
+  "#c79aa6"
+ ],
+ "garis_dan_hud": [
+  "#1c1e39",
+  "#23223a",
+  "#fff6e6",
+  "#ffb03a"
+ ],
+ "tanda": [
+  "#ff3a22",
+  "#5fe39a",
+  "#ffc86a",
+  "#fffbe6"
+ ],
+ "BARU_kulit_sawo": [
+  "#6b3440",
+  "#a65c48",
+  "#d9925f",
+  "#f2bd87"
+ ],
+ "BARU_kulit_gelap": [
+  "#3d2033",
+  "#6a3a3c",
+  "#955840",
+  "#bd7f55"
+ ],
+ "BARU_kulit_terang": [
+  "#8a5058",
+  "#c98a78",
+  "#edbf9c",
+  "#fbe0bf"
+ ],
+ "BARU_rambut_hitam": [
+  "#17162b",
+  "#2b2540",
+  "#463a58",
+  "#6d5c78"
+ ],
+ "BARU_kulit_topi": [
+  "#3e2331",
+  "#6e3f38",
+  "#a0623d",
+  "#cf9450"
+ ]
+}

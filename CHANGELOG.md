@@ -1,0 +1,178 @@
+# Changelog
+
+Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
+
+## Belum dirilis
+
+### Adegan menyatu dengan permainan
+- Permintaan pemilik game: adegan Gilang punya tombol Lewati sejak pertama kali ditonton. Sentuhan di layar baru melompati panel mulai kali kedua, karena jempol pemain masih di layar saat adegannya mulai.
+- Cutscene 1.2 dan adegan Gilang memakai versi terakhir yang disetujui pemilik game (commit 1532fca), termasuk gambar baru Raka mengikat tali sepatu.
+- Adegan bergerak sekarang melebur masuk dan keluar dari gambar permainan. Tidak ada lagi layar hitam: selama menunggu, yang terlihat adalah permainan yang berhenti.
+- Bahan dan mesin gambarnya disiapkan selama terbang, jadi adegan Gilang mulai seketika.
+- Pembuka 1.2 langsung menyambung ke terbang, dan penutupnya menyambung dari akhir misi. Penutup 1.2 diputar walaupun versi teksnya pernah ditonton.
+- Sesudah adegan Gilang, permainan mulai pelan selama 1,6 detik, dan jempol yang masih menempel tidak membelokkan jet. Suara narator dan musik memudar.
+
+### Macet karena tembakan yang tersangkut, dan memilih babak di 2.4
+- Tembakan musuh yang tidak dijawab bisa menempel di belakang jet selamanya. Di 2.4 babak B itu membuat misi macet, terutama di HP yang gambarnya lambat. Dibetulkan juga di 1.3, 2.2, dan 2.3. Sekarang tembakan selalu sampai, dan lamanya sama di 60, 30, maupun 20 gambar per detik.
+- Lembar misi 2.4 punya pilihan "Mulai dari babak". Babak terjauh yang pernah dicapai tersimpan di perangkat. Bintang kedua hanya bisa didapat kalau mulai dari babak 1.
+- Penanda Raka dan pengejarnya tidak lagi tertutup kotak radio.
+
+### Misi 2.3: Rem, dan Kadet dimudahkan
+- Permintaan pemilik game: di Kadet, menghindari radar sambil melewati tebing sempit terlalu sulit, dan pemain butuh cara melambat. Tombol Rem ditambahkan di atas Roll (S di komputer), dan menyala hijau sebelum bagian sempit.
+- Kadet: jet lebih pelan, batas radar lebih tinggi, lampu sorot lebih kecil dan lambat, sayap lebih sempit untuk tabrakan, dan ada bantuan halus menjauhi tebing. Angka Pilot dan Ace tidak diubah, tetapi keduanya juga mendapat Rem.
+- Pilot uji sekarang ada yang bereaksi terlambat seperti jempol di layar. Pilot lama terlalu cekatan, sehingga kesulitan ini tidak terlihat.
+
+### Mode cerita: misi 2.4, penutup Fase 2
+- Misi 2.4 Elang: menahan musuh di atas akademi sampai tiga kapal evakuasi pergi, bersama Raka, lalu meninggalkannya. Fase 2 sekarang bisa dimainkan utuh.
+- Babak A, lindungi kapal: empat serangan bergiliran. Menara, aula, dan hanggar akademi ikut terbungkus.
+- Babak B, lindungi Raka: Raka dan Bayu bergantian dikejar. Kalau Bayu yang dikejar, Raka meminta belok kiri lalu mengurus pengejarnya.
+- Babak C: tanpa tembakan. Pemain menjauh, Raka memberi salam sayap di kaca spion, dan pemain bisa membalas. Berbalik tidak bisa: jalannya ditutup.
+- Disusun ulang atas masukan pemilik game: semula kapal dan Raka terancam bersamaan, musuh tersebar, dan satu yang lolos bisa menggagalkan. Sekarang satu tujuan pada satu waktu, tertulis di layar, dengan meter yang bisa pulih dan penanda yang selalu tampil.
+- Adegan akhir 3D tanpa ledakan. Pertama kali tidak bisa dilewati.
+
+### Mode cerita: misi 2.3
+- Misi 2.3 Labirin Batu: Bayu dan Raka menyelinap berdua di antara pulau batu, tanpa radio. Batas tingginya adalah radar musuh, dan di bawahnya ada lampu sorot, sulur damar, jembatan batu, serta satu celah yang hanya muat kalau jet miring.
+- Salam sayap: Raka menggoyang sayap di tiap persimpangan, pemain membalas kiri, kanan, kiri. Tidak ada hukuman kalau salah.
+- Di laguna ada adegan 3D, lalu pemain lari pulang lewat jalan yang sama saat hari menggelap. Kalau nanti ada panel manga `2.3-tengah`, panel itu yang dipakai.
+- Jet baru: Walet, pengintai ramping dengan pelampung. Kaca spion di misi ini ikut memperlihatkan tebing.
+
+### Radio dan cutscene
+- Cutscene bergerak misi 1.1, pembuka dan penutup, disetujui pemilik game dan sekarang dipasang. Pemutar baru dari sesi manga ikut dipakai.
+- Di HP yang gambarnya tersendat (di bawah 24 gambar per detik), cutscene bergerak otomatis digambar lebih kecil lalu dibesarkan. Suara dan waktunya tetap. Di HP yang kuat tidak ada yang berubah.
+- Cutscene bergerak menampilkan persen muatannya dan menunggu selama unduhannya maju. Bahan berikutnya diambil lebih awal: pembuka 1.1 selama Prolog, penutup selama terbang.
+- Pembuka dan penutup satu misi boleh tinggal di satu folder. Sebelumnya bahan penutup menimpa pembuka.
+- Ucapan radio baru Mayor Wulan di awal lintasan rendah 1.2 (1.2-04b).
+- Cutscene bergerak 1.2 (pembuka dan penutup) dan adegan Gilang di tengah 2.1 dipasang, sesudah disetujui pemilik game. Adegan 3D Gilang tinggal menjadi pengganti kalau panelnya gagal dimuat.
+- Bahan adegan Gilang diambil sejak misi dimulai, supaya sudah siap waktu adegannya tiba. Radio memakai kalimat baru 2.1-13, dan tidak mengulang yang diucapkan di adegan.
+- Kalau cutscene tengah 2.1 sudah dipasang, baris radio yang diucapkan narator di sana tidak diulang di radio. Baris yang tidak ada di cutscene tetap terdengar.
+
+### Mode cerita: misi 2.2
+- Misi 2.2 Jembatan Udara: mengawal tiga pesawat pengungsi menyeberangi kaldera Bromo saat fajar. Musuh selalu membelok ke arah Bayu, jadi yang membahayakan pengungsi adalah tempat Bayu berada.
+- Alap bersenjata: arahkan ke musuh sampai terkunci, lalu Misil. Musuh juga bisa dipancing lewat uap kawah yang menyembur berkala, dan mereka akan kehilangan jejak.
+- Medan baru: kaldera dengan lautan pasir kelabu, kabut fajar, dan kawah yang mengepul.
+
+### Prolog bergerak
+- Prolog versi panel bergerak yang disetujui pemilik game sekarang ada di game, dengan suara narator, peralihan air, dan desis radio yang menghilang di penutup. 
+- Nama Amber Wing di layar judul dan penutup Prolog memakai satu sumber (`src/logo.ts`), siap diganti logo resmi. Tampilannya belum berubah.
+- Pemutar yang gagal di tengah jalan sekarang berhenti bersih dan menampilkan teks. Sebelumnya bisa macet di layar hitam.
+
+### Misi 2.1: ukuran benda dan teks peringatan
+- Permintaan pemilik game: baliho besar di gedung dihapus karena ukurannya tidak masuk akal. Gantinya derek menara dari gedung yang sedang dibangun, dengan muatan menggantung di atas jalan.
+- Helikopter, balon, dan pangkal sulur diperkecil ke ukuran wajar dibanding jet. Balonnya menjadi balon udara yang terikat di jalan. Jala damar mengisi sisanya, jadi tempat yang harus dihindari hampir sama dan kesulitannya tetap.
+- Peringatan pindah ke bawah tengah. Selama cincin tampil, peringatan dan nama jet disembunyikan. Nama jet yang berimpit disusun ke atas.
+
+### Cutscene panel bergerak, juga di tengah misi
+- Game bisa memutar panel bergerak buatan sesi manga (ilustrasi utuh dengan kamera, hujan, cahaya, dan transisi) mengikuti suara narator. Mesin gambarnya dipakai apa adanya, jadi gerak baru dari sesi itu langsung berlaku. Prolog mereka sudah dicoba utuh di dalam game.
+- Permintaan pemilik game: adegan Gilang di tengah 2.1 akan menjadi panel manga dengan narator. Tempatnya sudah siap (`2.1-tengah`). Sampai bahannya ada, adegan 3D tetap dipakai, juga kalau panelnya gagal dimuat.
+- Dengan versi panel, Gilang memberi salam sesaat sebelum adegan, dan pemain bisa membalas dengan Roll.
+
+### Mode cerita: misi 2.1, pembuka Fase 2
+- 2.1 dibuat lebih sulit karena pemilik game menilainya terlalu mudah: semburan damar, sulur yang naik turun di antara gedung, helikopter dan balon yang membeku, dan cincin yang datang tepat saat pemain masuk celah. Jet lebih cepat, celah lebih sempit, dan nyawa lebih sedikit. Penilaian itu di Kadet, jadi semua rintangan juga muncul di sana.
+- Gilang terbungkus menjadi adegan di tengah misi (sekitar 27 detik): ibunya melambai di balkon, Gilang lewat sambil memiringkan jetnya, lalu damar menutup keduanya. Pemain bisa membalas dengan Roll. Adegan bisa dilewati kalau sudah pernah ditonton, dan ada titik ulang sesudahnya.
+- Misi 2.1 Upacara: menyusuri ibu kota sampai pusatnya, damar yang naik dari jalanan, Gilang yang terbungkus di depan jendela ibunya, lalu keluar lewat celah antargedung sambil dikejar. Senja berubah menjadi malam selama terbang.
+- Cincin pertama: waktu melambat dan semua suara hilang. Tidak ada teks atau tanda yang menjelaskannya. Kalau gagal, ulang dari situ, dan di Kadet serta Pilot tombol Roll menyala pada saatnya.
+- Papan misi punya tab Fase 1 dan Fase 2. 2.2 sampai 2.4 tampil sebagai "Sedang dibuat".
+- Cincin dipisah dari serangan musuh mode bebas supaya dipakai bersama. Mode bebas dan Fase 1 tidak berubah.
+
+### Misi 1.5: tanda batu pijar
+- Permintaan pemilik game: garis peringatannya sekarang garis putus-putus yang turun cepat dari atas ke bawah tiga kali, baru batunya terlihat turun. Waktu dan tempat jatuhnya tidak berubah.
+
+### Mode cerita: masa uji
+- Semua misi Fase 1 terbuka tanpa menamatkan misi sebelumnya, supaya bisa diuji di perangkat mana pun. Bintang dan waktu yang tersimpan tidak berubah. Matikan lewat `OPEN_ALL` di `src/story/missions.ts` sebelum rilis.
+- Perbaikan di komputer: menekan spasi di misi tanpa kamera atas diam-diam mengganti cara kemudi. Sekarang spasi hanya berfungsi di misi yang punya kamera atas (1.2).
+
+### Mode cerita: pemutar cutscene manga
+- Game membaca daftar cutscene dari sesi manga. Adegan yang gambar dan suaranya sudah lengkap (`siap`) tampil sebagai halaman manga: panel terbuka mengikuti suara narator, dengan subtitle dua bahasa. Sentuh untuk ke panel berikutnya, tahan untuk melewati.
+- Adegan yang belum siap, atau yang berkasnya gagal dimuat, tetap memakai dialog teks. Jadi adegan bisa masuk satu per satu. Saat ini belum ada yang siap.
+- `tools/ambil-manga.py` mengambil bahan yang sudah siap dari branch sesi manga sebelum build.
+
+### Mode cerita: misi 1.5, penutup Fase 1
+- 1.5 ditambah rintangan karena pemilik game menilai tantangannya kurang untuk misi final: letusan batu pijar saat ujian, kolom abu yang bergeser, pagar tiang basal, semburan lava dari laut, guncangan, dan petir. Jet pemain sekarang bisa rusak. Babak pilihan sengaja tetap bersih.
+- Misi 1.5 Ujian Akhir: ujian mengelilingi gunung api, pilihan yang tidak dijelaskan di layar, menuntun Raka yang tanpa mesin lewat kaca spion, menembus awan, dan mendarat berdua.
+- Terus mengikuti ujian berakhir dengan layar hijau "LULUS. Raka Adiwangsa tidak kembali."
+- Tema badai, hujan, petir, dan lapisan awan yang bisa ditembus. Mode lain tidak berubah.
+- Fase 1 bisa dimainkan utuh dari prolog sampai akhir.
+
+### Mode cerita: misi 1.4
+- Perbaikan dari pemilik game: cahaya di bawah laut kurang terlihat dari kamera belakang. Sekarang lebih jauh di depan jet, lebih lebar, dan menyinari tebing selat.
+- Misi 1.4 Malam Tanpa Lampu: instrumen padam satu per satu, pulang mengikuti lima mercusuar menurut jumlah kilatnya, dua mercusuar palsu, karang, abu, dan cahaya amber yang mengikuti dari bawah laut.
+- Tema malam untuk seluruh dunia, dengan lampu hidung. Mode lain tidak berubah satu piksel pun.
+
+### Mode cerita: misi 1.3
+- Misi 1.3 Tiga Lawan Satu: bertahan dua menit dari misil latihan tiga senior, lalu duel dengan Raka. Peringatannya lampu dan nada, tanpa cincin.
+- Kaca spion, flare, cat kuning yang muncrat ke kaca, dan penanda kunci.
+- Radio diputuskan cukup teks dua bahasa dengan bunyi pendek, seperti yang sudah ada.
+
+### Mode cerita: misi 1.2
+- 1.2 ditambah tantangan karena pemilik game menilainya terlalu cepat selesai: lintasan rendah empat gerbang sebelum lapangan dibuka, dua sasaran bergerak (rakit di laut dan kereta di rel), kabut pantai yang hanyut, dan jarak antar sasaran yang lebih jauh. Pilot uji rapi di Kadet sekarang butuh 84 detik, sebelumnya 27.
+- Misil habis mengulang dari lapangan tembak, tidak dari awal misi.
+- Perbaikan 1.1 dari masukan pemilik game: pesawat sulit turun ke gerbang rendah di sekitar jalan pintas. Pengaman ketinggian mengangkat Pipit karena tebing di kejauhan, walaupun pemain menekan turun. Sekarang tekanan turun didahulukan.
+- Misi 1.2 Nilai Amber: lima sasaran di pantai, kamera atas, dan misil yang diam-diam kurang dua. Gudang tua di tengah merobohkan dua sasaran sekaligus.
+- Setelah misi selesai, "Lanjut" langsung membuka misi berikutnya. Dunia misi lama dilepas dulu supaya memori HP tidak dobel.
+- Bagian yang dipakai semua misi (kamera, HUD, mesin Pipit) dipisah dari 1.1. Kendali Pipit tidak berubah, sesuai penilaian pemilik game.
+- Radio: kalimat yang disela kejadian penting tidak lagi diteruskan sesudahnya.
+- Dialog mengikuti naskah terbaru, dari helm menjadi topi dan kacamata.
+
+### Mode cerita: fondasi dan misi 1.1
+- Tombol "Cerita" di layar judul: daftar misi, lembar misi, terbang, hasil dengan tiga bintang, dan progres yang tersimpan. Misi yang belum dibuat tampil sebagai "Sedang dibuat".
+- Misi 1.1 Sayap Pinjaman bisa dimainkan utuh: lepas landas dari landasan akademi, balapan melawan Raka, Gilang, dan Togar, jalan pintas lewat selat, dan garis finis di antara dua perahu nelayan.
+- Pesawat baru: Pipit, jet latih tua yang lambat tetapi lincah, dengan mesin yang bisa kepanasan. Jet senior punya cat abu-abu dan warna ekor masing-masing.
+- Radio saat terbang memakai dialog naskah, sesuai pemicunya. Teksnya diambil otomatis dari `docs/naskah/`, supaya naskah tetap satu-satunya sumber.
+- Titik masuk cutscene di awal dan akhir misi. Selama halaman manga belum ada, dialognya tampil sebagai teks.
+- Mode bebas dan ngarai tidak berubah: hasilnya identik dengan build sebelumnya pada 7 situasi uji. Gambar kokpit tidak bisa dibandingkan, karena build lama pun berbeda tiap kali dijalankan.
+
+### Tokoh
+- Bentuk Raka dan Bayu yang pertama ditolak karena kaku dan kotak. Desain ulangnya dimulai dari gambar konsep 2D (`docs/gambar/konsep/`), modelnya belum diganti.
+- Manusia pertama di game: Raka dan Bayu, dibuat dengan cara yang sama dengan jet supaya satu gaya. Rangkanya dipakai bersama oleh semua tokoh, dan semua angkanya ada di `src/people/cast.ts`.
+- Enam ekspresi Raka, enam sikap tubuh Bayu (wajahnya tidak pernah dibuat), tujuh pose dasar, dan gerak patah 12 gambar per detik.
+- Potret radio dirender dari model yang sama. Gambar lamanya ada di `docs/gambar/ditolak/`. Tokoh belum muncul di permainan.
+
+### Tantangan ngarai dan tingkat kesulitan
+- Tiga tingkat untuk seluruh game (Kadet, Pilot, Ace) dalam satu tabel, dipilih di menu dan diingat. Menggantikan tombol "Bantuan" di layar terbang, supaya pemain memilih sekali saja.
+- Empat tantangan: Latihan, Longsor, Dikejar, Lawan Waktu, dengan rekor per tantangan dan tingkat. Rekor lama tidak dibawa karena jalurnya berubah.
+- Miring punya tombol sendiri, dan tap Roll kembali menjadi barrel roll seperti di sandbox. Sebelumnya satu tombol punya dua arti.
+- Celah wajib miring: lempeng batu dengan sela yang mustahil dilewati rata, menggantikan celah lama yang masih bisa dipaksa.
+- Batu runtuh, longsor, dan pengejar bersenapan mesin. Semuanya memberi tanda dulu dan selalu menyisakan jalan aman.
+- Teks layar pindah ke satu tempat dan tersedia dalam bahasa Indonesia dan Inggris, termasuk mode bebas. Bahasa diganti di panel Suara. Cara main mode bebas tidak berubah: gambar dan angkanya identik dengan build sebelumnya pada 7 situasi uji.
+
+### Mode ngarai (prototipe rasa)
+- Mode baru lewat tombol "Coba mode ngarai" di layar judul, atau `?mode=ngarai`: satu putaran 12 km di ngarai tertutup, untuk menilai apakah terbang di celah sempit seru dan adil dengan satu jempol. Aturan dan angka: `docs/GAMEPLAY.md`.
+- Dinding bisa disenggol dan ditabrak. Menanjak otomatis diganti bantuan dinding tiga tingkat, karena yang lama mengangkat jet keluar dari ngarai.
+- Tombol Rem, dan Roll yang menahan jet miring supaya muat di celah tersempit.
+- Gerbang memakai rangka persegi, bukan cincin, karena cincin hanya milik misil Penjaga.
+- Pindah mode tanpa memuat ulang halaman, supaya jalan juga dari berkas HTML lokal di HP.
+- Ukuran petak dunia, jarak kabut, dan cahaya pantul sekarang bisa berbeda per mode. Sandbox tidak berubah: gambar dan angkanya identik dengan build sebelumnya pada 7 situasi uji.
+
+### Cerita dan dokumen
+- Misi 2.3: tambahan dari versi game dicatat di naskah dan gameplay, yaitu lampu sorot, sulur damar, jembatan batu, tiga pengejar waktu pulang, dan bintang meter Terlihat.
+- Misi 1.2: ucapan radio baru Mayor Wulan (`1.2-04b`) tentang terbang rendah dan sasaran bergerak.
+- Misi 2.2: dua aturan dari versi game dicatat di naskah dan gameplay, yaitu Bayu bisa terbungkus dan uap kawah membuat musuh kehilangan jejak.
+- Naskah narator untuk cutscene di tengah misi 2.1, 10 bagian dengan tempo mendesak (`docs/naskah/vo/2.1-tengah.md`): janji Gilang kepada ibunya, cahaya yang melompat antar lantai, reaksi Raka dan Bayu. Dialog baru `2.1-12b`, `2.1-12c`, `2.1-12d`, `2.1-13b`. `2.1-13` dan `2.1-14` pindah dari radio ke cutscene.
+- Radio saat terbang memakai teks dua bahasa dengan bunyi pendek, tanpa rekaman suara. Di 4.4 kalimat Turki aslinya ditampilkan supaya petunjuknya tetap adil.
+- Baca ulang keenam naskah (`docs/naskah/BACA-ULANG.md`): dua dialog dibetulkan (`1.5-28`, `6.4-04`), beberapa keterangan adegan disambungkan, dan enam penjelasan ditambahkan: `1.4-01`, `1.5-06`, `6.0-07b`, `6.1-14b`, `6.4-01b`, serta nasib orang yang menjawab "tidak" lewat gambar.
+- Desain Raka dan Bayu dipilih. Naskah enam fase disesuaikan: helm Bayu menjadi topi penerbang dan kacamata. Lima baris dialog berubah: `1.1-04`, `2.2-17`, `2.3-16`, `3.1-02`, `6.5-14`.
+- Cutscene diganti halaman panel manga bergaya pixel dengan satu narator. Jalur tokoh 3D lewat Blender dihentikan.
+- Lagu keroncong di prolog kini benar-benar putus sebelum kata terakhir, sesuai `LOKALISASI.md`.
+- Tokoh dibuat 3D di Blender dan ditampilkan game sebagai pixel (`docs/JALUR-TOKOH.md`). Jalurnya sudah diuji dengan boneka: rangka, mimik, dan gerak sampai di Three.js. Prompt desain baru untuk Codex: `docs/codex/PROMPT-DESAIN.md`.
+- Naskah skenario Fase 6 (`docs/naskah/fase-6.md`): pembuka, lima misi, dan dua akhir cerita. Naskah semua fase kini lengkap.
+- Naskah skenario Fase 5 (`docs/naskah/fase-5.md`): empat misi, langit biru, dan kredit palsu.
+- Pembuatan karakter dipindahkan ke Codex setelah dua desain ditolak. Paket brief, acuan, palet, dan prompt di `docs/codex/`, pemeriksa pixel di `tools/cek-pixel.py`.
+- Perbandingan cara membuat cutscene, dari kode atau Google Flow (`docs/PRODUKSI-CUTSCENE.md`).
+- Arah desain tokoh diganti menjadi rasa Studio Ghibli, karena desain pertama ditolak pemilik game. Panduan bentuk baru di `docs/CHARACTERS.md`.
+- Naskah skenario Fase 4 (`docs/naskah/fase-4.md`): enam misi, dari mesin damar sampai gugurnya Mateo.
+- Naskah skenario Fase 3 (`docs/naskah/fase-3.md`): enam misi, sampai jatuhnya Lumbung. Tiap pilot bersuara dalam bahasanya sendiri dengan subtitle dua bahasa.
+- Naskah skenario Fase 2 (`docs/naskah/fase-2.md`): empat misi, sampai gugurnya Raka.
+- Aturan narator: tidak dipakai kecuali cutscene terbukti membingungkan. Peralihan prolog ke 1.1 diperjelas lewat foto dan lagu.
+- Naskah Prolog dan Fase 1 diubah dari tabel menjadi skenario, dengan suasana, gerak, mimik, dan posisi tokoh di antara dialog. Isi dialognya tidak berubah.
+- Dialog Prolog dan Fase 1 ditulis ulang supaya terdengar seperti orang mengobrol. Batas subtitle dilonggarkan, ucapan panjang dipecah ke beberapa subtitle, dan tiap tokoh punya panduan cara bicara.
+- Bayu bersuara seperti tokoh lain, laki-laki. Aturan lama yang menyembunyikan suara dan gendernya dihapus karena tidak dibutuhkan cerita.
+- Misi 5.1 memakai retakan es terbuka, bukan gua, karena medan game tidak bisa beratap.
+- Naskah dua bahasa dan lembar misi Prolog dan Fase 1 (`docs/naskah/fase-1.md`).
+- Aturan dua bahasa (`docs/LOKALISASI.md`): suara Indonesia, subtitle Indonesia dan Inggris, petunjuk ejaan lama ditanam di 1.1 supaya pemain asing punya peluang yang sama.
+- Cara kerja orkestrator dan sub sesi (`CLAUDE.md`), papan status dan catatan keputusan (`docs/STATUS.md`).
+- Desain tokoh (`docs/CHARACTERS.md`): satu rangka tubuh bersama, siluet dan warna khas tiap tokoh, potret radio dirender dari model yang sama supaya konsisten.
+- Bahasa kamera dan aturan cutscene (`docs/CUTSCENES.md`), dengan storyboard prolog dan seluruh Fase 1.
+- Plan cerita (`docs/STORY.md`): prolog, 6 fase, 30 misi, twist, dan tahap build.
+
+## Sebelum mode cerita
+- Sandbox: dunia kepulauan, jet, misil udara dan darat, tiga musuh, roll dan flare, kokpit, radar, suara dan musik.

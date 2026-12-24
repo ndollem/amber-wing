@@ -1,8 +1,11 @@
 import * as THREE from 'three'
 import { COMMON, FRAG, c, type Uniforms } from './glsl'
-import { CHUNK, CHUNKS, WORLD, type World } from './world'
+import { BOUNCE, CHUNK, CHUNKS, HAZE, WORLD, type World } from './world'
 
-export const VIEW = WORLD / 2 // jarak pandang = setengah dunia, jadi tiap chunk cukup digambar sekali
+/** lautan pasir kelabu: tanah yang landai di bawah tinggi ini berupa pasir gelap. 0 = tidak ada. Atur sebelum makeTerrain */
+let dune = 0, ash: { x: number; z: number; r: number } | null = null
+/** area = di dalam lingkaran ini tanah landai berupa abu gunung, bukan rumput */
+export const setDune = (h: number, area: typeof ash = null) => { dune = h; ash = area }
 
 const terrainMat = (uniforms: Uniforms) => new THREE.ShaderMaterial({
   glslVersion: THREE.GLSL3, uniforms,
@@ -23,7 +26,8 @@ const terrainMat = (uniforms: Uniforms) => new THREE.ShaderMaterial({
     vec4 b2 = texture(uBrush, wp.zx / 1500.0);
     float dist = length(wp - uCam);
     float sun = min(info.a, 1.0 - 0.7 * cloudShade(wp.xz));
-    float lit = clamp(dot(n, L) * 1.25, 0.0, 1.0) * sun;
+    float lit = clamp(dot(n, L) * 1.25, 0.0, 1.0) * sun;${BOUNCE ? `
+    lit = max(lit, ${BOUNCE.toFixed(3)} * (0.35 + 0.65 * smoothstep(0.0, 230.0, wp.y)) * (0.75 + 0.5 * abs(nn.y))); // langit memantul ke dinding teduh, makin ke atas makin terang` : ''}
     float paint = (b.r - 0.5) * 0.9 + (b2.g - 0.5) * 1.3;
     float rough = b.b - 0.5;
     // padang
@@ -45,12 +49,14 @@ const terrainMat = (uniforms: Uniforms) => new THREE.ShaderMaterial({
     float steep = n.y + rough * 0.14 + (b2.r - 0.5) * 0.05;
     if (steep < 0.79) col = rock;
     if (wp.y > 300.0 + rough * 160.0 && steep > 0.72) col = ramp(${c('#7d7599')}, ${c('#a79fb8')}, ${c('#e0cfcb')}, ${c('#fbeedd')}, lit * 3.2);
-    if (wp.y < 5.5 + rough * 5.0) col = sand;
-    o = vec4(haze(col, wp, ${VIEW}.0), 1.0);
+    ${ash ? `if (steep >= 0.79 && distance(wp.xz, vec2(${ash.x.toFixed(1)}, ${ash.z.toFixed(1)})) < ${ash.r.toFixed(1)} + (b2.g - 0.5) * 500.0) col = ramp(${c('#463f5c')}, ${c('#6a5d74')}, ${c('#9a8488')}, ${c('#cfae97')}, lit * 2.7 + 0.2 + (b.r - 0.5) * 1.3 + (b2.r - 0.5) * 0.9);
+    ` : ''}if (wp.y < 5.5 + rough * 5.0) col = sand;${dune ? `
+    if (wp.y < ${dune.toFixed(1)} + (b2.r - 0.5) * 40.0 && steep > 0.8) { float w = sin((wp.x * 0.8 + wp.z * 0.35 + b2.g * 260.0) * 0.16); col = ramp(${c('#5a5168')}, ${c('#83758a')}, ${c('#b59d9c')}, ${c('#e6c7a6')}, lit * 2.6 + 0.35 + w * 0.28 * smoothstep(1400.0, 200.0, dist) + (b.r - 0.5) * 0.9 + (b2.g - 0.5) * 1.4); }` : ''}
+    o = vec4(haze(col, wp, ${HAZE}.0), 1.0);
   }`,
 })
 
-function grid(seg: number) {
+function grid(seg: number, sphere: THREE.Sphere) {
   const pos: number[] = [], idx: number[] = [], n = seg + 3, s = CHUNK / seg
   // position.y = kedalaman rok di tepi, penutup celah antar LOD
   for (let j = -1; j <= seg + 1; j++) for (let i = -1; i <= seg + 1; i++) {
@@ -60,10 +66,9 @@ function grid(seg: number) {
   for (let j = 0; j < n - 1; j++) for (let i = 0; i < n - 1; i++) { const k = j * n + i; idx.push(k, k + n, k + 1, k + 1, k + n, k + n + 1) }
   const g = new THREE.BufferGeometry()
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx)
-  g.boundingSphere = SPHERE
+  g.boundingSphere = sphere
   return g
 }
-const SPHERE = new THREE.Sphere(new THREE.Vector3(CHUNK / 2, 180, CHUNK / 2), CHUNK * 0.75)
 
 // Pohon = satu quad per tajuk, diarsir seperti bola: murah dan bentuknya mirip gumpalan cat di footage.
 const DENS = /* glsl */ `
@@ -112,7 +117,7 @@ const treeMat = (uniforms: Uniforms) => new THREE.ShaderMaterial({
     vec3 col = vA.z > 0.5
       ? ramp(${c('#25304f')}, ${c('#2f4a52')}, ${c('#45684f')}, ${c('#7d8f4e')}, t - 0.2)
       : canopy(vA.y, t);
-    o = vec4(haze(col, wp, ${VIEW}.0), 1.0);
+    o = vec4(haze(col, wp, ${HAZE}.0), 1.0);
   }`,
 })
 
@@ -143,7 +148,9 @@ const shadowMat = (uniforms: Uniforms) => new THREE.ShaderMaterial({
 
 export function makeTerrain(scene: THREE.Scene, world: World, base: Uniforms) {
   const uniforms = { ...base, uNear: near }
-  const lods = [64, 32, 16, 8].map(grid), tMat = terrainMat(uniforms), trMat = treeMat(uniforms), shMat = shadowMat(uniforms)
+  // lodK: petak kecil punya segitiga lebih rapat, jadi jarak ganti detailnya ikut dipendekkan
+  const sphere = new THREE.Sphere(new THREE.Vector3(CHUNK / 2, 180, CHUNK / 2), Math.max(370, CHUNK * 0.75)), lodK = Math.max(0.7, CHUNK / 768)
+  const lods = [64, 32, 16, 8].map(n => grid(n, sphere)), tMat = terrainMat(uniforms), trMat = treeMat(uniforms), shMat = shadowMat(uniforms)
   const quad = new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3)
   const items = world.trees.map((t, k) => {
     const ground = new THREE.Mesh(lods[3], tMat)
@@ -151,7 +158,7 @@ export function makeTerrain(scene: THREE.Scene, world: World, base: Uniforms) {
     g.setAttribute('position', quad); g.setIndex([0, 1, 2, 0, 2, 3])
     g.setAttribute('aPos', new THREE.InstancedBufferAttribute(t.pos, 4))
     g.setAttribute('aAttr', new THREE.InstancedBufferAttribute(t.attr, 4, true))
-    g.boundingSphere = SPHERE
+    g.boundingSphere = sphere
     const trees = new THREE.Mesh(g, trMat), shadows = new THREE.Mesh(g, shMat)
     trees.renderOrder = 0; ground.renderOrder = 1; shadows.renderOrder = 3
     scene.add(ground, trees, shadows)
@@ -163,10 +170,10 @@ export function makeTerrain(scene: THREE.Scene, world: World, base: Uniforms) {
       const x = it.cx * CHUNK + Math.round((cam.x - (it.cx + 0.5) * CHUNK) / WORLD) * WORLD
       const z = it.cz * CHUNK + Math.round((cam.z - (it.cz + 0.5) * CHUNK) / WORLD) * WORLD
       const dx = Math.max(x - cam.x, 0, cam.x - x - CHUNK), dz = Math.max(z - cam.z, 0, cam.z - z - CHUNK), d = Math.hypot(dx, dz)
-      const vis = d < VIEW
+      const vis = d < HAZE
       for (const m of [it.ground, it.trees, it.shadows]) { m.position.set(x, 0, z); m.visible = vis }
       if (!vis) continue
-      it.ground.geometry = lods[d < 800 ? 0 : d < 1900 ? 1 : d < 3400 ? 2 : 3]
+      it.ground.geometry = lods[d < 800 * lodK ? 0 : d < 1900 * lodK ? 1 : d < 3400 * lodK ? 2 : 3]
       it.g.instanceCount = Math.ceil(it.count * Math.min(1, density(d) * 1.12))
       it.trees.visible = it.count > 0
       it.shadows.visible = it.count > 0 && d < near.value + 50

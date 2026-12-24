@@ -6,7 +6,6 @@ import type { Fx } from './fx'
 import { COMMON, c, type Uniforms } from './glsl'
 import { beep } from './sound'
 import { makeJet } from './jet'
-import { FOE } from './planes'
 import { heightAt } from './world'
 
 const COUNT = 3, SPEED = 104, RANGE = 1500, RESPAWN = 2.5
@@ -41,7 +40,7 @@ export function onScreen(cam: THREE.PerspectiveCamera, p: THREE.Vector3, out: TH
 
 export function makeEnemies(scene: THREE.Scene, uniforms: Uniforms, fx: Fx, onCrash: (p: THREE.Vector3) => void) {
   const list = Array.from({ length: COUNT }, (_, i) => {
-    const e = new Enemy(), jet = makeJet(scene, uniforms, FOE)
+    const e = new Enemy(), jet = makeJet(scene, uniforms, true)
     e.timer = RESPAWN - i * 0.8; jet.u.uBurn.value = 0.25; jet.group.scale.multiplyScalar(1.3) // sedikit lebih besar supaya terbaca di layar HP
     return { e, jet }
   })

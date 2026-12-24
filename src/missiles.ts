@@ -2,7 +2,6 @@
 import * as THREE from 'three'
 import type { Enemies, Enemy } from './enemies'
 import type { Fx } from './fx'
-import type { V } from './shape'
 import { launch } from './sound'
 import { heightAt } from './world'
 
@@ -12,7 +11,7 @@ const RELOAD = 1.5, GAP = 0.16, LIFE = 6, PUFF_EVERY = 5.5
 const FUSE = 15
 interface Missile { prey: Enemy | null; mesh: THREE.Group; mark: THREE.Object3D; ground: boolean; /** ketinggian saat ditembakkan */ top: number; on: boolean; t: number; speed: number; dir: THREE.Vector3; target: THREE.Vector3; puff: number }
 
-export function makeMissiles(scene: THREE.Scene, fx: Fx, enemies: Enemies, build: () => THREE.Group, buildMark: () => THREE.Object3D, onHit: (p: THREE.Vector3) => void) {
+export function makeMissiles(scene: THREE.Scene, fx: Fx, enemies: Enemies, build: () => THREE.Group, buildMark: () => THREE.Object3D, onHit: (p: THREE.Vector3) => void, /** false = jatah misi, tidak terisi lagi */ refill = true) {
   const pool: Missile[] = Array.from({ length: AMMO * 2 }, () => {
     const mesh = build(); mesh.visible = false
     const mark = buildMark(); mark.visible = false; scene.add(mesh, mark)
@@ -22,19 +21,21 @@ export function makeMissiles(scene: THREE.Scene, fx: Fx, enemies: Enemies, build
   let side = 1, gap = 0
   const api = {
     ammo: AMMO, reload: 0, hits: 0, fired: 0, /** meleset terjauh dari titik bidik (mode darat), dan jumlah yang meleset > 12 */ miss: 0, over12: 0,
-    fire(jet: THREE.Object3D, speed: number, target: THREE.Vector3, ground: boolean, prey: Enemy | null, mount: V) {
+    fire(jet: THREE.Object3D, speed: number, target: THREE.Vector3, ground: boolean, prey: Enemy | null) {
       const m = pool.find(p => !p.on)
       if (!m || api.ammo <= 0 || gap > 0) return false
       launch(); api.ammo--; api.fired++; gap = GAP; side = -side
       m.on = m.mesh.visible = true; m.t = 0; m.puff = 0; m.speed = speed + 25
-      m.mesh.position.copy(jet.localToWorld(v.set(mount[0] * side, mount[1], mount[2])))
+      m.mesh.position.copy(jet.localToWorld(v.set(4.2 * side, -0.9, 1)))
       m.dir.set(0, 0, -1).applyQuaternion(jet.quaternion); m.target.copy(target)
       m.prey = prey; m.ground = ground; m.top = m.mesh.position.y; m.mark.visible = ground; m.mark.position.copy(target)
       return true
     },
+    /** buang semua misil yang masih terbang dan isi ulang */
+    reset(n: number) { api.ammo = n; api.fired = api.hits = api.reload = gap = 0; for (const m of pool) m.on = m.mesh.visible = m.mark.visible = false },
     step(dt: number) {
       gap = Math.max(0, gap - dt)
-      if (api.ammo < AMMO) { api.reload += dt / RELOAD; if (api.reload >= 1) { api.ammo++; api.reload = 0 } }
+      if (refill && api.ammo < AMMO) { api.reload += dt / RELOAD; if (api.reload >= 1) { api.ammo++; api.reload = 0 } }
       for (const m of pool) {
         if (!m.on) continue
         m.t += dt; m.speed = Math.min(m.ground ? 430 : 640, m.speed + (m.t > 0.12 ? 520 : 0) * dt)

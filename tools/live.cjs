@@ -1,4 +1,4 @@
-// Uji kontrol sentuh di viewport HP: node tools/live.cjs <outDir> chase|top|dodge|suara|hangar
+// Uji kontrol sentuh di viewport HP: node tools/live.cjs <outDir> chase|top|dodge|suara
 const { chromium, devices } = require('playwright')
 ;(async () => {
   const srv = await require('./serve.cjs')()
@@ -10,28 +10,9 @@ const { chromium, devices } = require('playwright')
   const cdp = await p.context().newCDPSession(p), // pada touchEnd, daftar titik = jari yang DILEPAS
     touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts })
   const state = async l => { await p.waitForTimeout(1300); console.log(l, await p.getAttribute('canvas', 'data-state')) }
+  const box = await p.locator('#fire').boundingBox(), F = { x: box.x + 40, y: box.y + 40, id: 2 }
   const S0 = { x: 200, y: 200, id: 1 }, S1 = { x: 250, y: 190, id: 1 }
   await state('awal'); await p.screenshot({ path: out + '/live-judul.png' })
-  const tally = () => p.evaluate(() => [document.querySelector('#h-count').textContent, ...[...document.querySelectorAll('#strip button')].map(b => b.innerText.replace(/\s+/g, ' ')), document.querySelector('#fly').innerText.replace(/\s+/g, ' '), localStorage.getItem('amber-wing.hangar')].join(' | '))
-  await p.tap('#title'); await p.waitForTimeout(600)
-  if (process.argv[3] === 'hangar') {
-    const calm = async () => p.evaluate(() => document.querySelector('canvas').dataset.state)
-    console.log('hangar:', await tally())
-    await p.keyboard.press('KeyF'); await p.keyboard.press('KeyG'); console.log('tombol diabaikan di hangar:', JSON.parse(await calm()).ammo === 4 && await p.locator('#hangar').isVisible())
-    const G = { x: 150, y: 170, id: 5 }; await touch('touchStart', [G]); await touch('touchMove', [{ ...G, x: 260, y: 200 }]); await touch('touchEnd', []); await p.waitForTimeout(300)
-    await p.tap('#strip [data-id=walet]'); await p.waitForTimeout(400); await p.screenshot({ path: out + '/hangar1.png' })
-    if (!(await p.textContent('#fly')).includes('Walet')) console.log('GAGAL: ketukan kartu setelah memutar model hilang')
-    await p.tap('#fly'); await p.waitForTimeout(2500); await state('terbang'); await p.screenshot({ path: out + '/hangar2.png' })
-    await p.tap('#sound'); await p.waitForTimeout(300); await p.screenshot({ path: out + '/hangar-menu.png' }); await p.tap('#to-hangar'); await p.waitForTimeout(400); console.log('kembali:', await tally())
-    await p.tap('#fly'); await p.waitForTimeout(500); console.log('lanjut, tidak dihitung lagi:', await p.evaluate(() => localStorage.getItem('amber-wing.hangar')))
-    await p.tap('#sound'); await p.tap('#to-hangar'); await p.tap('#tab-thing'); await p.tap('#strip [data-id=gedung]'); console.log('objek:', await tally())
-    await p.tap('#tab-plane'); await p.tap('#strip [data-id=pari]'); await p.tap('#fly'); await p.waitForTimeout(1500); await state('ganti pesawat'); await p.screenshot({ path: out + '/hangar3.png' })
-    await p.reload(); await p.waitForSelector('#load', { state: 'detached', timeout: 40000 }); await p.tap('#title'); await p.waitForTimeout(600)
-    console.log('setelah dimuat ulang:', await tally()); await p.screenshot({ path: out + '/hangar4.png' })
-    await b.close(); return srv.close()
-  }
-  await p.tap('#fly'); await state('masuk permainan')
-  const box = await p.locator('#fire').boundingBox(), F = { x: box.x + 40, y: box.y + 40, id: 2 }
   if (process.argv[3] === 'suara') {
     await touch('touchStart', [S0]); await touch('touchEnd', []); await state('mulai'); await state('lagu jalan?')
     await p.tap('#sound'); await p.waitForTimeout(700); await p.screenshot({ path: out + '/panel.png' })
