@@ -264,3 +264,12 @@ Bahannya dijelaskan di `manga/GERAK.md` branch sesi manga. `tools/ambil-manga.py
 **Hasil.** Pilot uji dengan jeda reaksi seperti jempol: dari 0/8 menjadi 8/8 di Kadet. Yang tidak pernah menjawab cincin tetap tidak lolos.
 
 **Catatan.** Pilot dan Ace masih 0/8 untuk pilot yang bereaksi terlambat. Angkanya sengaja tidak diubah karena tidak diminta, tetapi perlu dinilai pemilik game. Misi lain juga belum diuji dengan pilot seperti ini.
+
+### 2.4 diperjelas (2026-12-24)
+**Alasan.** Pemilik game: tidak jelas harus melindungi kapal atau Raka, satu musuh yang lolos bisa membekukan kapal, dan penanda Raka tidak selalu tampil.
+
+**Yang berubah dari catatan 2.4 di atas.**
+- Hanya feri pertama yang bisa terbungkus, dan itu berarti mengulang babak A. Aturan "dua kapal terbungkus", "kapal terakhir terbungkus berarti gagal", dan "penumpangnya sempat pindah" tidak diperlukan lagi.
+- Raka yang tertangkap di babak B berarti mengulang babak B. Ini tambahan di luar naskah.
+- Bintang kedua menjadi "meter kapal dan Raka tidak lewat separuh", karena ketiga feri sekarang selalu selamat kalau misinya tamat.
+- Dialog tidak berubah. Semua baris 2.4-05 sampai 2.4-24 terdengar di pemicu yang sama.

@@ -226,12 +226,10 @@
 .mode-cerita.ms-hold.ms-fly #missile { display: block }
 .mode-cerita.ms-hold.ms-last #missile { display: none }
 .mode-cerita.ms-hold.ms-fly #hp { display: flex; top: 14px }
-.mode-cerita.ms-hold.ms-hunted #rear { display: block; left: 12px; top: 92px; margin: 0; width: 164px; height: 66px }
+.mode-cerita.ms-hold.ms-hunted #rear { display: block; left: 12px; top: 108px; margin: 0; width: 164px; height: 66px }
 .mode-cerita.ms-hold.ms-look #rear { display: block; left: 50%; top: 82px; margin: 0 0 0 -156px; width: 312px; height: 126px }
 .mode-cerita.ms-hold.ms-fly #msg { top: auto; bottom: 14px; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 420px); padding: 4px 14px; font-size: 19px; background: #1c1e39e0 }
 .mode-cerita.ms-hold.ms-fly #msg:empty, .mode-cerita.ms-hold.ms-ring #msg { display: none }
-.ms-convoy i.gone { border-color: #5fe39a; color: #8ff5bb }
-.ms-foe.big { width: 17px; height: 17px; border-width: 3px } .ms-foe.big.harm { background: #ff4a32; box-shadow: 0 0 0 3px #ff4a3260 } .ms-foe.raka { border-color: #ffd766 }
 .ms-tag.help { color: #ffd766; font-size: 15px; font-weight: 700 }
 .ms-tag b { display: block; width: 54px; height: 6px; margin: 2px auto 0; border: 1px solid #f6e7d8; background: linear-gradient(90deg, #ff4326 var(--k, 0%), #1c1e39c0 var(--k, 0%)) } .ms-tag:not(.help) b { display: none }
 .ms-call { position: absolute; left: 27%; top: 62%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 6px 16px; font-size: 26px; font-weight: 700; color: #1c1e39; background: #ffd766; border: 3px solid #1c1e39; animation: ms-nudge .5s infinite alternate }
@@ -240,3 +238,15 @@
 @keyframes ms-nudge { to { transform: translate(calc(-50% - 12px), -50%) } }
 .mode-cerita.ms-hold.ms-film.ms-fly :is(#hp, #fire, #missile, #msg, #rear) { display: none }
 .ms-black { position: absolute; inset: 0; background: #0d0c18; opacity: 0 }
+/* 2.4: satu tujuan pada satu waktu, dan penanda bertulisan dengan panah di tepi layar */
+.ms-task { position: absolute; left: 12px; top: 34px; display: grid; gap: 4px; padding: 5px 9px 6px; background: #1c1e39d9; border-left: 4px solid #ffd766; font-size: 12px }
+.ms-task b { font-size: 16px; color: #ffd766 }
+.ms-task i { position: relative; display: block; width: 146px; height: 18px; box-sizing: border-box; border: 2px solid #f6e7d8; font-style: normal; background: linear-gradient(90deg, #d9822a var(--k, 0%), #1c1e39 var(--k, 0%)) } .ms-task i.hot { border-color: #ff4326; background: linear-gradient(90deg, #e0341f var(--k, 0%), #1c1e39 var(--k, 0%)) }
+.ms-task i span { position: absolute; left: 5px; top: 0; line-height: 14px; font-weight: 700; text-shadow: 1px 1px #1c1e39, -1px -1px #1c1e39 }
+.ms-task small { font-size: 12px }
+.ms-task[hidden], .ms-task [hidden], .ms-big[hidden] { display: none }
+.ms-big { position: absolute; left: 0; top: 0; white-space: nowrap; padding: 2px 7px; font-size: 13px; font-weight: 700; color: #1c1e39; background: #ffb03a; border: 2px solid #1c1e39; will-change: transform }
+.ms-big.hot { background: #ff4326; color: #fff; animation: ms-blinkbg .4s steps(2) infinite } @keyframes ms-blinkbg { to { background: #8d1d10 } }
+.ms-arrow.edge[data-side=kiri]::before { content: '◀ '; border: 0; transform: none; display: inline; width: auto; height: auto; margin: 0; outline: 0 } .ms-arrow.edge[data-side=kanan]::before { content: '▶ '; border: 0; transform: none; display: inline; width: auto; height: auto; margin: 0; outline: 0 }
+.ms-tag u { text-decoration: none }
+.ms-big:not(.edge) { margin-top: -44px } .ms-big.under:not(.edge) { margin-top: 40px }

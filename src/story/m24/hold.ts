@@ -13,10 +13,10 @@ export const BERTH: [x: number, z: number][] = [[8440, 7232], [8560, 7232], [868
 const ROUTE = [[0, 330, 0.5], [420, 480, 1], [3450, 520, 1]]
 /** pusat pertahanan, dan tempat Raka menahan mereka di akhir */
 export const DOCK = new THREE.Vector3(8560, 0, 7200), STAND = new THREE.Vector3(9050, 330, 6900)
-/** bangunan yang terbungkus satu per satu: detik ke berapa di babak A */
-export const LOST = { menara: 16, aula: 42, hanggar: 68 }
-/** lama babak A dan B (detik) */
-export const TIME = [100, 104], TALK = 46
+/** bangunan yang terbungkus satu per satu, saat serangan ke berapa di babak A dimulai */
+export const LOST = { menara: 1, aula: 2, hanggar: 3 }
+/** detik untuk membaca petunjuk di awal babak, jeda antarserangan, dan lama percakapan Marsekal */
+const READ = 7, REST = 4, TALK = 36, REACH = 250
 /** adegan akhir */
 export const FILM = { maju: 5.5, putar: 13.5, cahaya: 19, sunyi: 33 }
 export const GREET = { from: 1500, wait: 11, rock: 2.4 }
@@ -32,33 +32,36 @@ export class Hold {
   f = new Flight(FRAME)
   phase: 'A' | 'B' | 'C' | 'adegan' | 'terbungkus' | 'habis' | 'selesai' = 'A'
   /** detik di babak ini */ time = 0; t = 0; clock = 0
-  hp = 3; safe = 0; heavy = 0; hits = 0; missed = 0; dodged = 0; downed = 0; saved = 0
+  hp = 3; /** Raka yang tertangkap, bukan kapal */ caught = false; safe = 0; heavy = 0; hits = 0; missed = 0; dodged = 0; downed = 0; saved = 0
+  /** serangan ke berapa (mulai 1), dan yang terburuk dari kedua meter */ wave = 0; worst = 0; private pause = 0
   foes: Foe[] = []; rockets: Rocket[] = []; shot: Shot | null = null; next = 4; ammo = MISSILES; reload = 0; gap = 0; prey: Foe | null = null; lock = 0
   ships: Ship[] = BERTH.map(() => ({ pos: new THREE.Vector3(), yaw: Math.PI, wrap: 0, lost: false, t: -1, gone: false }))
-  raka = { pos: new THREE.Vector3(), yaw: 0, pitch: 0, bank: 0, burn: 0.4, nod: 0, /** 0..1 terdesak pengejarnya */ press: 0, hurt: 0, spin: 0 }
+  raka = { pos: new THREE.Vector3(), yaw: 0, pitch: 0, bank: 0, burn: 0.4, nod: 0, /** 0..1 terdesak pengejarnya; penuh = tertangkap */ press: 0, spin: 0 }
   /** ajakan Raka: belok ke kiri supaya pengejarmu masuk ke bidikannya. left = sisa detik, held = lama sudah berbelok */ call = { left: 0, held: 0, wait: 12 }
   /** babak C */ leave = false; far = 0; greet = -1; replied = false; steps = 0; film = 0; back = 0; wall = 0; checkpoint = 0
   /** radio sedang bicara: ditanyakan sebelum pindah ke bagian berikutnya */ busy = () => false
-  on: { wave?: (n: number, from: THREE.Vector3) => void; built?: (k: keyof typeof LOST) => void; down?: (f: Foe, by: 'aku' | 'raka') => void; sting?: (f: Foe) => void; fire?: () => void; dodge?: () => void; hit?: () => void; launch?: () => void; stalk?: (first: boolean) => void; freed?: () => void; bruised?: () => void; call?: (first: boolean) => void; covered?: () => void; sail?: (n: number) => void; lost?: (n: number) => void; marshal?: () => void; last?: () => void; empty?: () => void; go?: () => void; turn?: () => void; greet?: () => void; step?: (n: number) => void; reply?: () => void; film?: () => void; fail?: () => void; out?: () => void } = {}
-  private told = new Set<string>(); private rnd = rng(5); private seq = 0; private queue: [t: number, big: number, small: number, raka: number][] = []; private side = 0; private rakaT = 0; private kills = 0; private snap = [0, 0, 0]; private stepT = 0
+  on: { wave?: (n: number, kind: 'kapal' | 'raka' | 'aku', from: THREE.Vector3) => void; clear?: (n: number) => void; built?: (k: keyof typeof LOST) => void; down?: (f: Foe, by: 'aku' | 'raka') => void; sting?: (f: Foe) => void; fire?: () => void; dodge?: () => void; hit?: () => void; launch?: () => void; stalk?: (first: boolean) => void; freed?: () => void; call?: (first: boolean) => void; covered?: () => void; sail?: (n: number) => void; marshal?: () => void; last?: () => void; empty?: () => void; go?: () => void; turn?: () => void; greet?: () => void; step?: (n: number) => void; reply?: () => void; film?: () => void; fail?: () => void; out?: () => void } = {}
+  private told = new Set<string>(); private rnd = rng(5); private seq = 0; private side = 0; private rakaT = 0; private stepT = 0
   constructor(public level: Level) { this.reset() }
 
   get tune() { return TUNING[this.level].hold }
   get now() { const n = this.shot; return !!n?.live && n.tti <= this.tune.early && n.tti >= this.tune.late }
-  get lost() { return this.ships.filter(s => s.lost).length }
-  /** kapal yang sedang diisi */ get loading() { return this.phase === 'A' ? 0 : this.time < TIME[1] && this.phase === 'B' ? 1 : 2 }
+  /** kapal yang sedang diisi */ get loading() { return this.phase === 'A' ? 0 : this.phase === 'B' && !this.talk ? 1 : 2 }
+  /** percakapan Marsekal di akhir babak B */ talk = 0
+  /** satu tujuan pada satu waktu: kapal terancam, Raka dikejar, Bayu dikejar, atau tidak ada yang mendesak */
+  get task(): 'kapal' | 'raka' | 'aku' | 'tunggu' { return this.phase === 'A' ? 'kapal' : this.phase === 'B' ? (this.talk ? 'tunggu' : this.wave && this.tune.b[this.wave - 1][0] === 'p' && this.busyWave ? 'aku' : 'raka') : 'tunggu' }
+  get waves() { return this.phase === 'A' ? this.tune.a.length : this.tune.b.length }
+  /** serangan sekarang belum habis */ private get busyWave() { return this.foes.some(e => e.state !== 'jatuh' && e.state !== 'mundur' && (this.phase !== 'A' || e.big)) }
+  /** bintang kedua: tidak ada meter yang pernah lewat separuh */ get clean() { return this.worst < 0.5 }
   get tail() { return this.foes.filter(e => e.state === 'kejar').length }
   get stalkers() { return this.foes.filter(e => e.state === 'raka') }
   get fighting() { return this.phase === 'A' || this.phase === 'B' }
-  /** 0..1 menuju keberangkatan kapal yang sedang diisi */
-  get ready() { return this.phase === 'A' ? this.time / TIME[0] : this.phase === 'B' ? (this.time < TIME[1] ? this.time / TIME[1] : clamp((this.time - TIME[1]) / TALK, 0, 1)) : 1 }
-
   reset(level = this.level, from = 0) {
-    this.level = level; const T = this.tune; if (!from) { this.snap = [0, 0, 0]; this.hits = this.missed = this.dodged = this.downed = this.saved = this.clock = 0 }
-    this.phase = (['A', 'B', 'C'] as const)[from]; this.checkpoint = from; this.time = this.t = this.safe = this.heavy = this.reload = this.gap = this.lock = 0; this.hp = T.hp; this.ammo = MISSILES; this.foes = []; this.rockets = []; this.shot = null; this.next = 4; this.prey = null; this.told.clear(); this.rnd = rng(5 + from); this.rakaT = 0; this.kills = 0
-    this.call = { left: 0, held: 0, wait: 14 }; this.leave = this.replied = false; this.far = this.film = this.back = this.wall = this.steps = 0; this.greet = -1; this.queue = from === 0 ? T.a.map(q => [...q]) : from === 1 ? T.b.map(q => [...q]) : []
-    this.ships.forEach((s, i) => { s.wrap = this.snap[i]; s.lost = s.wrap >= 1; s.t = s.lost ? -1 : i < from ? 60 : from === 2 ? 0 : -1; s.gone = i < from || from === 2; this.sail(s, i, 0) })
-    const f = (this.f = new Flight({ ...FRAME })); f.pos.set(8900, 250, 7560); f.yaw = 0.5; Object.assign(this.raka, { press: 0, hurt: 0, nod: 0, spin: 0 }); this.wing(0)
+    this.level = level; const T = this.tune; if (!from) { this.worst = this.hits = this.missed = this.dodged = this.downed = this.saved = this.clock = 0 }
+    this.phase = (['A', 'B', 'C'] as const)[from]; this.checkpoint = from; this.time = this.t = this.safe = this.heavy = this.reload = this.gap = this.lock = 0; this.hp = T.hp; this.ammo = MISSILES; this.foes = []; this.rockets = []; this.shot = null; this.next = 4; this.prey = null; this.told.clear(); this.rnd = rng(5 + from); this.rakaT = 0; this.wave = this.talk = 0; this.caught = false; this.pause = READ
+    this.call = { left: 0, held: 0, wait: 4 }; this.leave = this.replied = false; this.far = this.film = this.back = this.wall = this.steps = 0; this.greet = -1
+    this.ships.forEach((s, i) => { s.wrap = 0; s.lost = false; s.t = i < from ? 60 : from === 2 ? 0 : -1; s.gone = i < from || from === 2; this.sail(s, i, 0) })
+    const f = (this.f = new Flight({ ...FRAME })); f.pos.set(8900, 250, 7560); f.yaw = 0.5; Object.assign(this.raka, { press: 0, nod: 0, spin: 0 }); this.wing(0)
   }
   private once(k: string) { if (this.told.has(k)) return false; this.told.add(k); return true }
 
@@ -80,7 +83,7 @@ export class Hold {
     if (this.phase === 'habis' || this.phase === 'selesai') { this.world(dt); return }
     this.time += dt; this.fence(dt); this.world(dt)
     if (this.phase === 'adegan') { this.film += dt; if (this.film >= FILM.sunyi) this.skip(); return }
-    if (this.fighting) { this.waves(); this.arm(dt); this.shoot(dt); this.cover(dt); this.turns() } else this.farewell(dt)
+    if (this.fighting) { this.attacks(dt); this.arm(dt); this.shoot(dt); this.cover(dt); this.meters(dt) } else this.farewell(dt)
   }
 
   /** batas daerah: jet dibelokkan pelan-pelan kembali. Di babak C batasnya jauh sekali: petanya menyambung, tetapi akademinya hanya satu */
@@ -91,43 +94,45 @@ export class Hold {
     if (k) f.yaw += clamp(wrap(Math.atan2(-ax, -az) - f.yaw), -1, 1) * dt * Math.min(1.2, k)
   }
 
-  // --- urutan babak
-  private waves() {
-    for (const k of Object.keys(LOST) as (keyof typeof LOST)[]) if (this.phase === 'A' && this.time >= LOST[k] && this.once(k)) this.on.built?.(k)
-    while (this.queue.length && this.time >= this.queue[0][0]) { const [, big, small, raka] = this.queue.shift()!; this.spawn(big, small, raka) }
-  }
-  private turns() {
-    if (this.phase === 'A' && this.time >= TIME[0]) { this.depart(0); this.keep(1); this.phase = 'B'; this.time = 0; this.queue = this.tune.b.map(q => [...q]); return }
-    if (this.phase !== 'B') return
-    if (this.time >= TIME[1] && this.once('kapal2')) { this.depart(1); this.on.marshal?.() }
-    if (this.time >= TIME[1] + TALK && !this.busy() && this.once('kapal3')) {
-      this.keep(2); this.phase = 'C'; this.time = 0; this.depart(2, true); if (this.shot) this.shot.live = false; this.call.left = 0
-      for (const e of this.foes) if (e.state !== 'jatuh') { e.state = 'mundur'; e.t = 0 } this.on.last?.()
+  // --- urutan babak: serangan berikutnya baru datang sesudah yang sekarang habis
+  private attacks(dt: number) {
+    if (this.talk) {
+      this.talk += dt; if (this.talk > TALK && !this.busy()) {
+        this.checkpoint = 2; this.phase = 'C'; this.time = this.talk = 0; this.depart(2, true); if (this.shot) this.shot.live = false; this.call.left = 0
+        for (const e of this.foes) if (e.state !== 'jatuh') { e.state = 'mundur'; e.t = 0 } this.on.last?.()
+      }
+      return
     }
+    if (this.busyWave) { this.pause = REST; return }
+    if (this.wave && this.pause === REST) { for (const e of this.foes) if (e.state !== 'jatuh') { e.state = 'mundur'; e.t = 0 } this.on.clear?.(this.wave) } // yang dihitung hanya yang mengancam kapal; pengejar kecil ikut mundur
+    if ((this.pause -= dt) > 0) return
+    if (this.wave < this.waves) { const n = this.wave++; if (this.phase === 'A') { const [big, small] = this.tune.a[n]; this.spawn(big, small, 0); for (const k of Object.keys(LOST) as (keyof typeof LOST)[]) if (LOST[k] === this.wave) this.on.built?.(k) } else { const [who, count] = this.tune.b[n]; this.call.wait = 3.5; if (who === 'r') this.spawn(0, 0, count); else this.spawn(0, count, 0) } this.pause = REST; return }
+    if (this.phase === 'A') { this.depart(0); this.checkpoint = 1; this.hp = Math.min(this.tune.hp, this.hp + 2); this.phase = 'B'; this.time = this.wave = 0; this.pause = READ; return }
+    this.depart(1); this.talk = 0.01; this.raka.press = 0; this.on.marshal?.()
   }
-  /** titik ulang; kerusakan kapal yang belum berangkat dikembalikan ke paling banyak separuh */
-  private keep(n: number) { this.checkpoint = n; this.snap = this.ships.map((s, i) => (s.lost ? 1 : i < n ? s.wrap : Math.min(0.5, s.wrap))); this.hp = Math.min(this.tune.hp, this.hp + 1) }
-  private depart(n: number, quiet = false) {
-    for (const e of this.foes) if (e.state === 'bungkus' && e.pos.distanceTo(DOCK) < 1300) { e.state = 'mundur'; e.t = 0 } // kapal berikutnya mulai dengan langit yang bersih
-    const s = this.ships[n]; if (s.lost) return; s.t = 0; s.gone = true; if (!quiet) this.on.sail?.(n) }
+  private depart(n: number, quiet = false) { const s = this.ships[n]; s.t = 0; s.gone = true; s.wrap = Math.min(s.wrap, 0.4); if (!quiet) this.on.sail?.(n) }
+  /** kapal membeku bertahap dan pulih kalau penyebabnya sudah jatuh; begitu juga keadaan Raka */
+  private meters(dt: number) {
+    const s = this.ships[0], r = this.raka, T = this.tune
+    if (this.phase === 'A') { const n = this.foes.filter(e => e.harm).length; s.wrap = clamp(s.wrap + (n ? n * T.harm : -T.mend) * dt, 0, 1); this.worst = Math.max(this.worst, s.wrap); if (s.wrap >= 1) { s.lost = true; this.lose() } }
+    else if (!this.talk) { r.press = clamp(r.press + (this.stalkers.some(e => e.t > 3) ? 1 / T.cover : -0.07) * dt, 0, 1); this.worst = Math.max(this.worst, r.press); if (r.press >= 1) { this.caught = true; this.lose() } }
+  }
+  private lose() { this.phase = 'habis'; this.t = 0; if (this.shot) this.shot.live = false; this.on.fail?.() }
 
   // --- kapal evakuasi
   private sail(s: Ship, i: number, dt: number) {
-    const [x, z] = BERTH[i]; if (s.t < 0 || s.lost) { s.pos.set(x, 0, z); s.yaw = Math.PI; return }
+    const [x, z] = BERTH[i]; if (s.t < 0) { s.pos.set(x, 0, z); s.yaw = Math.PI; return }
     s.t += dt; let left = 0; const T = s.t; left = T < 8 ? (T * T) * 0.9 : 57.6 + (T - 8) * 17 // pelan lepas dari dermaga, lalu melaju
     let px = x, pz = z; for (const [dx, dz] of ROUTE) { const nx = dx ? 8500 + dx : x, nz = 7232 + dz, l = Math.hypot(nx - px, nz - pz), k = Math.min(1, left / l); s.pos.set(px + (nx - px) * k, 0, pz + (nz - pz) * k); const yaw = Math.atan2(-(nx - px), -(nz - pz)); s.yaw = dt ? s.yaw + wrap(yaw - s.yaw) * damp(0.35, dt) : yaw; left -= l; px = nx; pz = nz; if (left <= 0) break }
-  }
-  private harm(q: number) {
-    const n = this.loading, s = this.ships[n]; if (s.lost || s.gone) return
-    s.wrap += q; if (s.wrap < 1) return
-    s.wrap = 1; s.lost = true; this.on.lost?.(n); if (this.lost >= 2 || n === 2) { this.phase = 'habis'; this.t = 0; if (this.shot) this.shot.live = false; this.on.fail?.() }
   }
 
   // --- mereka
   private spawn(big: number, small: number, raka: number) {
-    const a = [2.5, 0.5, -1, 1.6, 3.4, -0.2][this.seq % 6], c = new THREE.Vector3(DOCK.x + Math.sin(a) * 1950, 330, DOCK.z - Math.cos(a) * 1950), add = (big: boolean, i: number, n: number, state: State) => this.foes.push({ id: ++this.seq, big, hp: big ? this.tune.tough : 1, pos: c.clone().add(v.set((i - (n - 1) / 2) * 120, (i % 2) * 40 + (big ? 0 : 60), (i % 3) * 80)), vel: new THREE.Vector3(), yaw: 0, bank: 0, state, t: 0, phase: this.rnd() * 6.28, side: (i % 2 ? 1 : -1) * (0.45 + 0.55 * this.rnd()), up: this.rnd() * 2 - 1, sting: 0, harm: false })
-    if (big + small) this.on.wave?.(big + small, c); for (let i = 0; i < big; i++) add(true, i, big, 'bungkus'); for (let i = 0; i < small; i++) add(false, i, small, 'datang')
-    if (raka) { c.copy(this.raka.pos).add(v.set(Math.sin(this.raka.yaw) * 420, 90, Math.cos(this.raka.yaw) * 420)); for (let i = 0; i < raka; i++) add(false, i, raka, 'raka'); this.raka.press = 0; this.on.stalk?.(this.once('raka1')) }
+    const a = [0.5, 2.4, -0.9, 1.5, -2.2][(this.wave + (this.phase === 'B' ? 2 : 0)) % 5], { f } = this, c = small && !big ? new THREE.Vector3(f.pos.x + Math.sin(f.yaw) * 900, f.pos.y + 90, f.pos.z + Math.cos(f.yaw) * 900) : new THREE.Vector3(DOCK.x + Math.sin(a) * 1500, 300, DOCK.z - Math.cos(a) * 1500)
+    const add = (big: boolean, i: number, n: number, state: State) => this.foes.push({ id: ++this.seq, big, hp: big ? this.tune.tough : 1, pos: c.clone().add(v.set((i - (n - 1) / 2) * 120, (i % 2) * 40 + (big ? 0 : 60), (i % 3) * 80)), vel: new THREE.Vector3(), yaw: 0, bank: 0, state, t: 0, phase: this.rnd() * 6.28, side: (i % 2 ? 1 : -1) * (0.45 + 0.55 * this.rnd()), up: this.rnd() * 2 - 1, sting: 0, harm: false })
+    for (let i = 0; i < big; i++) add(true, i, big, 'bungkus'); for (let i = 0; i < small; i++) add(false, i, small, 'datang')
+    if (raka) { c.copy(this.raka.pos).add(v.set(Math.sin(this.raka.yaw) * 420, 90, Math.cos(this.raka.yaw) * 420)); for (let i = 0; i < raka; i++) add(false, i, raka, 'raka'); this.on.stalk?.(this.once('raka1')) }
+    this.on.wave?.(this.wave, big ? 'kapal' : raka ? 'raka' : 'aku', c)
   }
   private drive(e: Foe, dt: number, i: number) {
     const { f } = this; e.t += dt; e.harm = false; e.sting = Math.max(0, e.sting - dt * 2)
@@ -144,22 +149,22 @@ export class Hold {
     }
     if (v.length() > max) v.setLength(max); e.vel.lerp(v, damp(rate, dt)); e.pos.addScaledVector(e.vel, dt); e.pos.y = Math.max(e.pos.y, heightAt(e.pos.x, e.pos.z) + 24, 30)
     const r = wrap((Math.hypot(e.vel.x, e.vel.z) > 9 ? Math.atan2(-e.vel.x, -e.vel.z) : e.yaw) - e.yaw); e.yaw += r * damp(e.big ? 1.4 : 3.4, dt); e.bank = lerp(e.bank, clamp(r * 1.6, -0.9, 0.9), damp(2.4, dt))
-    if (this.fighting && Math.hypot(e.pos.x - ship.pos.x, e.pos.z - ship.pos.z) < (e.big ? 250 : 200) && e.pos.y < 300) { e.harm = !ship.gone && !ship.lost; if (e.harm) this.harm(this.tune.harm * (e.big ? 1 : 0.25) * dt) }
+    if (e.state === 'bungkus' && this.phase === 'A') e.harm = Math.hypot(e.pos.x - ship.pos.x, e.pos.z - ship.pos.z) < REACH
   }
   private strike(e: Foe, by: 'aku' | 'raka') {
     if (e.state === 'jatuh') return; if (--e.hp > 0) { e.sting = 1; this.on.sting?.(e); return }
-    const was = e.state; e.state = 'jatuh'; e.t = 0; if (by === 'aku') this.downed++; else this.kills++; if (this.prey === e) { this.prey = null; this.lock = 0 } this.on.down?.(e, by)
-    if (was === 'raka' && !this.stalkers.length) { this.saved++; this.raka.press = 0; this.on.freed?.() }
+    const was = e.state; e.state = 'jatuh'; e.t = 0; if (by === 'aku') this.downed++; if (this.prey === e) { this.prey = null; this.lock = 0 } this.on.down?.(e, by)
+    if (was === 'raka' && !this.stalkers.length) { this.saved++; this.on.freed?.() }
   }
 
   // --- misil
   private arm(dt: number) {
     this.gap = Math.max(0, this.gap - dt); if (this.ammo < MISSILES && (this.reload += dt / this.tune.reload) >= 1) { this.ammo++; this.reload = 0 }
     const d = this.aim(new THREE.Vector3()), { f } = this; let best: Foe | null = null, k = this.tune.cone
-    for (const e of this.foes) { if (e.state === 'jatuh' || e.state === 'mundur') continue; v.subVectors(e.pos, f.pos); const l = v.length(); if (l > 1150 || l < 60) continue; const a = Math.acos(clamp(v.dot(d) / l, -1, 1)) * (e === this.prey ? 0.6 : 1); if (a < k) { k = a; best = e } }
+    for (const e of this.foes) { if (e.state === 'jatuh' || e.state === 'mundur') continue; v.subVectors(e.pos, f.pos); const l = v.length(); if (l > 1150 || l < 60) continue; const a = Math.acos(clamp(v.dot(d) / l, -1, 1)) * (e === this.prey ? 0.6 : 1) * (e.state === 'datang' || e.state === 'kejar' ? 1 : 0.7); if (a < k) { k = a; best = e } }
     if (best !== this.prey) { this.prey = best; this.lock = 0 } else if (best) this.lock = Math.min(1, this.lock + dt / this.tune.lock)
     // Raka membantu berkala, kecuali sedang dikejar atau baru kena
-    if (!this.raka.hurt && !this.stalkers.length && (this.rakaT += dt) > this.tune.help) { const e = this.foes.filter(e => e.state === 'bungkus' && e.pos.distanceTo(this.raka.pos) < 1100).sort((a, b) => a.pos.distanceTo(DOCK) - b.pos.distanceTo(DOCK))[0]; if (e) { this.rakaT = 0; this.shootFrom(e) } }
+    if (this.phase === 'A' && (this.rakaT += dt) > this.tune.help) { const e = this.foes.filter(e => e.state === 'bungkus' && e.pos.distanceTo(this.raka.pos) < 1100).sort((a, b) => a.pos.distanceTo(DOCK) - b.pos.distanceTo(DOCK))[0]; if (e) { this.rakaT = 0; this.shootFrom(e) } }
   }
   private shootFrom(e: Foe) { this.rockets.push({ pos: this.raka.pos.clone(), dir: v.subVectors(e.pos, this.raka.pos).normalize().clone(), speed: 230, t: 0, prey: e, mine: false }) }
   private fly(dt: number) {
@@ -188,16 +193,14 @@ export class Hold {
     const pos = e.pos.clone(); pos.y -= 4; this.shot = { pos, vel: new THREE.Vector3(), close: pos.distanceTo(f.pos) / this.tune.eta, tti: this.tune.eta, t: 0, live: true }; this.on.fire?.()
   }
 
-  // --- saling menutupi (babak B)
+  // --- giliran Raka menutupi Bayu: belok kiri tegas, dan ia menembak dua pengejar terdekat. Ajakannya berulang sampai berhasil
   private cover(dt: number) {
-    const r = this.raka; r.hurt = Math.max(0, r.hurt - dt)
-    if (this.stalkers.some(e => e.t > 2)) { r.press += dt / this.tune.cover; if (r.press >= 1) { r.press = 0; r.hurt = 24; for (const e of this.stalkers) { e.state = 'datang'; e.t = 0 } this.on.bruised?.() } }
     if (this.phase !== 'B') return
-    const c = this.call, near = this.foes.filter(e => e.state === 'kejar')
+    const c = this.call, { f } = this, near = this.foes.filter(e => e.state === 'kejar')
     if (c.left > 0) {
-      c.left -= dt; if (this.f.turn < -0.42) c.held += dt; if (c.held > 0.75) { c.left = 0; c.wait = this.tune.call; near.sort((a, b) => a.pos.distanceTo(this.f.pos) - b.pos.distanceTo(this.f.pos)).slice(0, 2).forEach(e => { this.rockets.push({ pos: e.pos.clone().add(v.set(Math.sin(this.f.yaw) * 260, 60, Math.cos(this.f.yaw) * 260)), dir: new THREE.Vector3(-Math.sin(this.f.yaw), 0, -Math.cos(this.f.yaw)), speed: 330, t: 0, prey: e, mine: false }) }); this.on.covered?.() }
-      else if (c.left <= 0) { c.left = 0; c.wait = 9 }
-    } else if (near.length && !r.hurt && !this.stalkers.length && !this.shot && this.time < TIME[1] && (c.wait -= dt) <= 0) { c.left = 5.5; c.held = 0; this.on.call?.(this.once('kiri')) }
+      c.left -= dt; if (f.turn < -0.4) c.held += dt; if (c.held > 0.7) { c.left = 0; c.wait = 6; near.sort((a, b) => a.pos.distanceTo(f.pos) - b.pos.distanceTo(f.pos)).slice(0, 2).forEach(e => { this.rockets.push({ pos: e.pos.clone().add(v.set(Math.sin(f.yaw) * 260, 60, Math.cos(f.yaw) * 260)), dir: new THREE.Vector3(-Math.sin(f.yaw), 0, -Math.cos(f.yaw)), speed: 330, t: 0, prey: e, mine: false }) }); this.on.covered?.() }
+      else if (c.left <= 0) { c.left = 0; c.wait = 3 }
+    } else if (near.length && !this.shot && (c.wait -= dt) <= 0) { c.left = 6.5; c.held = 0; this.on.call?.(this.once('kiri')) }
   }
 
   // --- babak C: pergi, sejauh mungkin dari Raka
@@ -228,7 +231,7 @@ export class Hold {
       const t = this.film, a = Math.max(0, t - FILM.maju), k = smooth(0, FILM.maju, t); r.burn = t < FILM.putar ? 1 : 0.2
       if (t < FILM.maju) w.set(lerp(STAND.x + 330, STAND.x - 120, k * k), STAND.y + 10 * k, STAND.z); else { const q = Math.min(a, FILM.putar - FILM.maju + 1.4 * (1 - Math.exp(-Math.max(0, t - FILM.putar) / 1.4))) * 1.45; w.set(STAND.x - 120 - Math.sin(q) * 105, STAND.y + 10 + (1 - Math.cos(q * 0.5)) * 42, STAND.z + (1 - Math.cos(q)) * 92 - 60 * Math.sin(q * 0.5)); r.spin = q * 1.2 }
     } else if (this.phase === 'C') { const k = this.greet >= 0 ? 1 : 0, a = T * 0.4; w.set(STAND.x + 330 + (1 - k) * Math.cos(a) * 170, STAND.y, STAND.z + (1 - k) * Math.sin(a) * 170) }
-    else { const a = T * (this.stalkers.length ? 0.34 : 0.24), q = this.stalkers.length ? 430 : 520; w.set(8620 + Math.cos(a) * q, 240 + 30 * Math.sin(T * 0.7) - (r.hurt ? 40 : 0), 7130 + Math.sin(a) * q * 0.8) }
+    else { const a = T * 0.25, q = 440; w.set(8620 + Math.cos(a) * q, 240 + 30 * Math.sin(T * 0.7), 7130 + Math.sin(a) * q * 0.8) }
     if (!dt || r.pos.distanceTo(w) > 1600) { r.pos.copy(w); r.yaw = Math.PI / 2; r.pitch = r.bank = 0; this.rakaV.set(0, 0, 0); return }
     v.copy(r.pos); r.pos.lerp(w, damp(this.phase === 'adegan' ? 5 : 1.6, dt)); this.rakaV.subVectors(r.pos, v).divideScalar(dt); const h = Math.hypot(this.rakaV.x, this.rakaV.z), face = this.phase === 'C' && this.greet >= 0
     const e = wrap((face ? Math.PI / 2 : h > 14 ? Math.atan2(-this.rakaV.x, -this.rakaV.z) : r.yaw) - r.yaw); r.yaw += e * damp(face ? 1.5 : 4, dt); r.bank = lerp(r.bank, clamp(e * 3, -1, 1), damp(3, dt)); r.pitch = lerp(r.pitch, face ? 0 : clamp(this.rakaV.y / (h + 20), -0.5, 0.5), damp(3, dt))

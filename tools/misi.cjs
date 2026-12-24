@@ -190,16 +190,16 @@ const { chromium, devices } = require('playwright')
   // 2.4: misil dan ajakan "Kiri!" dengan jari, gagal lalu ulang dari babak yang sama
   const elang = async () => {
   const { p, shot, check, loaded, touch, until, btn } = await page(), S = { x: 260, y: 200, id: 1 }, go = x => touch('touchMove', [{ ...S, x }])
-  await p.goto(`${srv.url}?misi=2.4&langsung=1`); await loaded(); await until('2.4 mulai', s => s.phase === 'A' && s.time > 0.4); await p.tap('#missile'); await until('tombol Misil', s => s.ammo === 3)
-  await p.goto(`${srv.url}?misi=2.4&langsung=1&dari=1&pilot=sendiri&cepat=3`); await loaded(); await until('Raka dikejar', s => s.stalkers === 2); check('nama Raka menjadi permintaan tolong', await p.locator('.ms-tag.help').count() === 1); await shot('100-raka'); await until('ajakan Raka', s => s.call > 0, 60000); check('tulisan Kiri!', /Kiri/.test(await p.textContent('.ms-call'))); await shot('101-kiri'); await p.close()
+  await p.goto(`${srv.url}?misi=2.4&langsung=1`); await loaded(); await until('2.4 mulai', s => s.phase === 'A' && s.time > 0.4); check('tujuan babak A', /Lindungi kapal/.test(await p.textContent('.ms-task'))); await p.tap('#missile'); await until('tombol Misil', s => s.ammo === 3)
+  await p.goto(`${srv.url}?misi=2.4&langsung=1&dari=1&pilot=sendiri&cepat=3`); await loaded(); check('petunjuk babak B', await p.waitForFunction(() => /lindungi Raka/.test(document.querySelector('#msg').textContent), null, { timeout: 20000 }).then(() => true, () => false)); check('tujuan tertulis', /Lindungi Raka/.test(await p.textContent('.ms-task'))); await until('Raka dikejar', s => s.stalkers > 0 && s.task === 'raka'); check('nama Raka menjadi permintaan tolong', await p.locator('.ms-tag.help').count() === 1); await shot('100-raka'); await p.waitForSelector('.ms-call:not([hidden])', { timeout: 60000 }); check('ajakan Raka: Kiri!', /Kiri/.test(await p.textContent('.ms-call'))); await shot('101-kiri'); await p.close()
   }
   const elangGagal = async () => {
   const { p, shot, loaded, until, btn } = await page()
-  await p.goto(`${srv.url}?misi=2.4&langsung=1&pilot=damai&cepat=12`); await loaded(); await p.waitForSelector('#ms-screen.bad', { timeout: 80000 }); await shot('102-gagal'); await btn('Ulang dari babak').tap(); await until('ulang babak B', s => s.phase === 'B' && s.time < 8 && s.lost < 2); await p.close()
+  await p.goto(`${srv.url}?misi=2.4&langsung=1&dari=1&pilot=damai&cepat=6`); await loaded(); await p.waitForSelector('#ms-screen.bad', { timeout: 80000 }); await shot('102-gagal'); await btn('Ulang dari babak').tap(); await until('ulang babak B', s => s.phase === 'B' && s.time < 8 && s.press === 0); await p.close()
   }
   const elangBalik = async () => {
   const { p, check, loaded, read, until } = await page()
-  await p.goto(`${srv.url}?misi=2.4&langsung=1&dari=2&pilot=balik&cepat=3`); await loaded(); await until('berbalik ke Raka: jalannya tertutup, tidak ditembak', s => s.time > 45, 60000); const s = await read(); check('tidak pernah kena di babak C', s.hp === 4 && s.phase === 'C'); await p.close()
+  await p.goto(`${srv.url}?misi=2.4&langsung=1&dari=2&pilot=balik&cepat=3`); await loaded(); await until('berbalik ke Raka: jalannya tertutup, tidak ditembak', s => s.time > 45, 60000); const s = await read(); check('tidak pernah kena di babak C', s.hp === 5 && s.phase === 'C'); await p.close()
   }
   const elangAkhir = async () => {
   const { p, shot, check, loaded, touch, until } = await page(), S = { x: 260, y: 200, id: 1 }, go = x => touch('touchMove', [{ ...S, x }])

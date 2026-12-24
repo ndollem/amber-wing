@@ -328,33 +328,40 @@ Sekitar 4 menit: 16 km pergi, adegan laguna 33 detik, 9 km pulang. Medan di `src
 Alamat uji: `?mode=cerita&misi=2.3&langsung=1`. `&jarak=2300` membekukan jalur pergi, `&pulang=11500&cincin=1` jalur pulang saat cincin tampil, `&adegan=16` detik ke-16 di laguna, `&dari=3` mulai dari jalan pulang.
 
 ### 2.4 Elang
-Sekitar 5 menit. Medannya pulau akademi dari Fase 1, aturan di `src/story/m24/hold.ts`, bagian per tingkat di kolom `hold` `src/difficulty.ts`. Tiap babak menjadi titik ulang.
+Sekitar 4 menit. Medannya pulau akademi dari Fase 1, aturan di `src/story/m24/hold.ts`, bagian per tingkat di kolom `hold` `src/difficulty.ts`. Tiap babak menjadi titik ulang.
 
-| Babak | Lama | Isi |
+**Satu tujuan pada satu waktu**, selalu tertulis di kiri atas dengan satu meter. Serangan berikutnya baru datang sesudah yang sekarang habis.
+
+| Babak | Tujuan | Isi |
 |---|---|---|
-| A | 100 detik | Kapal besar (pembungkus) menuju feri yang sedang diisi; yang kecil mengejar Bayu. Kapal pertama berangkat di akhir |
-| B | 104 detik, lalu sekitar 46 detik percakapan Marsekal | Raka dua kali dikejar, dan ia mengajak pemain belok kiri. Kapal kedua berangkat di detik 104 |
-| C | sampai salam selesai | Tidak ada tembakan. Kaca spion membesar setelah 1.500 m dari Raka, lalu adegan akhir 33 detik |
+| A | Lindungi kapal | Empat serangan. Kapal besar menuju feri dari arah yang diumumkan, dengan garis putus-putus dan sisa jaraknya. Raka tidak terancam |
+| B | Lindungi Raka | Lima serangan bergantian: Raka dikejar, lalu Bayu dikejar dan Raka memanggil "Kiri!". Kapal tidak terancam |
+| B, akhir | tidak ada | Percakapan Marsekal, tanpa serangan |
+| C | Pergi | Tidak ada tembakan. Kaca spion membesar setelah 1.500 m dari Raka, lalu adegan akhir 33 detik |
 
-- **Pembungkus** butuh dua misil. Dalam 250 m dari feri, ia membungkusnya sedikit demi sedikit. Setelah satu feri berangkat, yang sudah dekat dermaga mundur.
-- **Raka dikejar:** kalau pengejarnya tidak ditembak tepat waktu, ia kena dan tidak membantu selama 24 detik.
-- **"Kiri!":** belok kiri tegas 0,75 detik, lalu Raka menembak dua pengejar terdekat. Selama ajakan itu tidak ada tembakan baru.
-- **Gagal:** dua feri terbungkus, feri terakhir terbungkus, atau jet pemain terbungkus.
+- **Kapal besar** butuh dua misil. Dalam 250 m dari feri ia membungkusnya sedikit demi sedikit. Kalau semuanya jatuh, serangan itu selesai, pengejar kecil ikut mundur, dan feri pulih pelan-pelan.
+- **Raka dikejar:** meternya naik selama ada pengejar dan turun kalau tidak ada. Nama dan panahnya selalu tampil selama babak B.
+- **"Kiri!":** belok kiri tegas 0,7 detik, lalu Raka menembak dua pengejar terdekat. Ajakannya berulang sampai berhasil.
+- **Gagal:** meter kapal penuh, meter Raka penuh, atau jet pemain terbungkus.
+- **Bintang kedua:** kedua meter tidak pernah lewat separuh.
 
 | | Kadet | Pilot | Ace |
 |---|---|---|---|
-| Feri terbungkus per detik tiap pembungkus | 2,3% | 2,4% | 2,4% |
-| Detik sampai Raka kena | 13 | 13 | 12 |
-| Isi ulang satu misil (detik) | 4 | 3,6 | 3,6 |
+| Kena berapa kali | 5 | 4 | 4 |
+| Kapal besar tiap serangan | 1, 1, 2, 2 | 1, 2, 2, 3 | 2, 2, 3, 3 |
+| Detik satu kapal besar membungkus feri penuh | 71 | 56 | 45 |
+| Detik dikejar sampai Raka tertangkap | 38 | 28 | 20 |
+| Isi ulang satu misil (detik) | 3 | 3,6 | 4 |
 | Jendela roll, sisa waktu (detik) | 0,14-0,95 | 0,18-0,82 | 0,2-0,68 |
 
 | Pilot uji (selesai, rata-rata gagal) | Kadet | Pilot | Ace |
 |---|---|---|---|
-| Biasa | 8/8, 0,5 | 8/8, 0,5 | 4/8, 6,8 |
-| Goyah: reaksi lambat, jarang menembak | 8/8, 0,8 | 1/8, 7,9 | 0/8 |
-| Tanpa menembak, atau tanpa roll | tidak lolos | tidak lolos | tidak lolos |
+| Biasa | 8/8, 0 | 8/8, 0 | 8/8, 0,4 |
+| Jempol: bereaksi 0,28 detik terlambat | 8/8, 0 | 8/8, 0 | 8/8, 2,6 |
+| Kikuk: 0,42 detik terlambat dan goyah | 8/8, 0 | 8/8, 0 | 2/8, 6,9 |
+| Tidak menembak | tidak lolos | tidak lolos | tidak lolos |
 
-Alamat uji: `?mode=cerita&misi=2.4&langsung=1`. `&dari=2` mulai dari babak C, `&dari=1&sim=6&tunggu=raka` membekukan gambar saat Raka dikejar (juga `kiri`, `cincin`, `salam`, `balik`), `&dari=2&sim=1&adegan=15` detik ke-15 adegan akhir.
+Alamat uji: `?mode=cerita&misi=2.4&langsung=1`. `&dari=2` mulai dari babak C, `&dari=1&sim=5&tunggu=raka` membekukan gambar saat Raka dikejar (juga `kapal`, `datang`, `kiri`, `cincin`, `salam`, `balik`), `&dari=2&sim=1&adegan=15` detik ke-15 adegan akhir.
 
 ## Mode ngarai
 
