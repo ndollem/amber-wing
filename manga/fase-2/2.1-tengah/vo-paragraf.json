@@ -1,112 +1,124 @@
 {
  "potongan": [
   {
-   "berkas": "tengah-p01",
+   "berkas": "tengah-v3-p01",
    "cutscene": "tengah",
    "panel": [
     "B1"
    ],
-   "judul": "Dari kokpit Bayu",
-   "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Hushed and uneasy, almost holding the breath.",
-   "teks": "Satu jet keluar dari barisan. Pelan sekali, seperti orang yang berjalan dalam tidurnya. <short pause> Di bawahnya, kota sudah diam. Tidak ada lagi klakson. Tidak ada lagi orang yang berlari. <short pause> Cuma cahaya keemasan itu, merayap naik, lantai demi lantai.",
-   "jeda_sesudah": 1.1,
-   "kira_kira_detik": 16
+   "judul": "Janji",
+   "gaya": "Urgent, breathless storytelling, close to the listener. Fast pace, short breaths, no gaps between sentences. The tension climbs with every line. Intense but never shouted like an announcer. Quoted lines are lightly acted by the same narrator. Urgent from the first word, already short of breath. The promise is quick and warm, not nostalgic.",
+   "teks": "Gedung biru. Lantai dua belas. Ibunya di sana! Dan Gilang pernah berjanji. \"Kalau aku lulus, Bu, aku terbang lewat depan jendela.\" Hari ini, ia lulus.",
+   "jeda_sesudah": 0.1,
+   "kira_kira_detik": 12
   },
   {
-   "berkas": "tengah-p02",
+   "berkas": "tengah-v3-p02",
    "cutscene": "tengah",
    "panel": [
     "B2"
    ],
-   "judul": "Gilang di kokpitnya",
-   "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Low and close. Gilang's line is light and shaky, pretending everything is fine.",
-   "teks": "Di dalam kokpit itu, Gilang tersenyum. Senyum paling buruk yang pernah ia buat. <short pause> <breath> \"Aku cuma mau lewat depan jendelanya, Ka. Biar Ibu tahu aku di sini.\"",
-   "jeda_sesudah": 1.1,
-   "kira_kira_detik": 11
+   "judul": "Cahaya menyembur",
+   "gaya": "Urgent, breathless storytelling, close to the listener. Fast pace, short breaths, no gaps between sentences. The tension climbs with every line. Intense but never shouted like an announcer. Quoted lines are lightly acted by the same narrator. Fast and frightened. Each floor louder and closer than the last.",
+   "teks": "Cahaya itu menyembur dari jalanan. Lantai satu. Tiga. Lima! Tidak ada tempat mendarat. Tidak ada waktu.",
+   "jeda_sesudah": 0.1,
+   "kira_kira_detik": 8
   },
   {
-   "berkas": "tengah-p03",
+   "berkas": "tengah-v3-p03",
    "cutscene": "tengah",
    "panel": [
     "B3"
    ],
-   "judul": "Bayu di kokpitnya",
-   "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Tender. Gilang drops the joking for the first time. Leave room after the apology.",
-   "teks": "<breath> \"Karam... soal foto itu. Maaf, ya.\" <short pause> \"Fotonya bagus, kok.\" <long pause> Tangan Bayu berhenti di saku dadanya. Ia mau menjawab. Tidak ada kata yang keluar.",
-   "jeda_sesudah": 1.1,
-   "kira_kira_detik": 11
+   "judul": "Keluar dari barisan",
+   "gaya": "Urgent, breathless storytelling, close to the listener. Fast pace, short breaths, no gaps between sentences. The tension climbs with every line. Intense but never shouted like an announcer. Quoted lines are lightly acted by the same narrator. Raka snaps, already afraid. Gilang answers fast and soft, his mind made up.",
+   "teks": "Jet Gilang patah dari barisan! \"Lang, mau ke mana?!\" \"Sekali ini saja, Ka. Biar Ibu tahu aku di sini.\"",
+   "jeda_sesudah": 0.1,
+   "kira_kira_detik": 9
   },
   {
-   "berkas": "tengah-p04",
+   "berkas": "tengah-v3-p04",
    "cutscene": "tengah",
    "panel": [
     "B4"
    ],
-   "judul": "Ibu Gilang, dari belakang",
-   "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Warm and simple, a pocket of ordinary life. The dread stays underneath.",
-   "teks": "Gedung biru di dekat jembatan. Lantai dua belas. <short pause> Seorang perempuan kecil berdiri di balkonnya, handuk dapur masih tersampir di bahu. Di belakangnya, lampu dapur masih menyala. <short pause> Lalu ia mendengar suara jet itu. Dan ia mendongak.",
-   "jeda_sesudah": 1.1,
-   "kira_kira_detik": 15
+   "judul": "Maaf",
+   "gaya": "Urgent, breathless storytelling, close to the listener. Fast pace, short breaths, no gaps between sentences. The tension climbs with every line. Intense but never shouted like an announcer. Quoted lines are lightly acted by the same narrator. One quick breath of tenderness, spoken in a hurry, as if the radio may cut out.",
+   "teks": "\"Karam, soal foto itu... maaf, ya!\" Bayu tidak sempat menjawab.",
+   "jeda_sesudah": 0.1,
+   "kira_kira_detik": 5
   },
   {
-   "berkas": "tengah-p05",
+   "berkas": "tengah-v3-p05",
    "cutscene": "tengah",
    "panel": [
     "B5"
    ],
-   "judul": "Gilang melihat ibunya",
-   "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. The tension rises. Count the floors slowly and evenly, each one heavier than the last.",
-   "teks": "Dari balik kaca, Gilang melihatnya. Sekecil ibu jari. <short pause> Lalu ia melihat apa yang ada di bawah balkon itu. <short pause> Lantai delapan. <short pause> Lantai sembilan. <short pause> Lantai sepuluh. <long pause> Cahaya itu naik lebih cepat daripada jetnya.",
-   "jeda_sesudah": 1.1,
-   "kira_kira_detik": 15
+   "judul": "Jauh, dekat, makin dekat",
+   "gaya": "Urgent, breathless storytelling, close to the listener. Fast pace, short breaths, no gaps between sentences. The tension climbs with every line. Intense but never shouted like an announcer. Quoted lines are lightly acted by the same narrator. A race. Clipped phrases, each one faster than the one before, almost no air between them.",
+   "teks": "Di balkon, ibunya mendongak. Jet itu jauh. Cuma setitik. Lantai enam! Dekat. Kaca jendela bergetar. Lantai delapan! Makin dekat!",
+   "jeda_sesudah": 0.1,
+   "kira_kira_detik": 9
   },
   {
-   "berkas": "tengah-p06",
+   "berkas": "tengah-v3-p06",
    "cutscene": "tengah",
    "panel": [
     "B6"
    ],
-   "judul": "Ibu dan anak saling melambai",
-   "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Heartbreakingly gentle, slower than everything before it.",
-   "teks": "Ibunya tidak lari. Ia tidak melihat ke bawah. <short pause> Ia cuma melihat jet itu, dan ia tahu siapa yang ada di dalamnya. <long pause> Ia mengangkat tangan, dan melambai. <short pause> Di balik kaca, Gilang membalasnya.",
-   "jeda_sesudah": 1.1,
-   "kira_kira_detik": 14
+   "judul": "Raka memohon",
+   "gaya": "Urgent, breathless storytelling, close to the listener. Fast pace, short breaths, no gaps between sentences. The tension climbs with every line. Intense but never shouted like an announcer. Quoted lines are lightly acted by the same narrator. A desperate command, then the voice cracks into a plea. Do not slow down.",
+   "teks": "\"Lang, naik! Naik sekarang!\" Lantai sepuluh! Suara Raka pecah. \"Lang, tolong!\"",
+   "jeda_sesudah": 0.1,
+   "kira_kira_detik": 6
   },
   {
-   "berkas": "tengah-p07",
+   "berkas": "tengah-v3-p07",
    "cutscene": "tengah",
    "panel": [
     "B7"
    ],
-   "judul": "Cahaya menutup keduanya",
-   "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. The peak. Full weight on every phrase, intense but never shouted, then fall to near silence after 'jeritan'.",
-   "teks": "Lalu cahaya itu sampai. <long pause> Ia menutup balkon itu, dan jet yang lewat di depannya. Pada saat yang sama. <short pause> Tidak ada ledakan. Tidak ada jeritan. <long pause> Jet itu berhenti di udara, keemasan. Ibu dan anak, berhadapan. Tangan mereka masih terangkat.",
-   "jeda_sesudah": 1.1,
-   "kira_kira_detik": 18
+   "judul": "Tepat di depan balkon",
+   "gaya": "Urgent, breathless storytelling, close to the listener. Fast pace, short breaths, no gaps between sentences. The tension climbs with every line. Intense but never shouted like an announcer. Quoted lines are lightly acted by the same narrator. The peak. Breathless and rising to the very last word, then cut off dead. Hold the silence.",
+   "teks": "Ibunya tidak lari. Ia melambai! Gilang mengangkat tangan. Tepat di depan balkon. Lalu cahaya itu menerjang!",
+   "jeda_sesudah": 1.8,
+   "kira_kira_detik": 10
   },
   {
-   "berkas": "tengah-p08",
+   "berkas": "tengah-v3-p08",
    "cutscene": "tengah",
    "panel": [
     "B8"
    ],
-   "judul": "Togar di kokpitnya",
-   "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Togar's voice gets smaller with every call. The last one is barely a whisper.",
-   "teks": "Di kaca kokpit Togar, cahaya itu memantul. Ia memanggil, dan suaranya makin lama makin kecil. <short pause> \"Lang?\" <short pause> \"Lang, sudah, jangan bercanda.\" <long pause> <breath> \"Lang...?\"",
-   "jeda_sesudah": 1.1,
-   "kira_kira_detik": 11
+   "judul": "Tangan yang masih terangkat",
+   "gaya": "Urgent, breathless storytelling, close to the listener. Fast pace, short breaths, no gaps between sentences. The tension climbs with every line. Intense but never shouted like an announcer. Quoted lines are lightly acted by the same narrator. Out of the silence, very quiet and close, but without dragging.",
+   "teks": "Tidak ada ledakan. Ibu dan anak, berhadapan. Tangan mereka masih terangkat.",
+   "jeda_sesudah": 0.1,
+   "kira_kira_detik": 6
   },
   {
-   "berkas": "tengah-p09",
+   "berkas": "tengah-v3-p09",
    "cutscene": "tengah",
    "panel": [
     "B9"
    ],
-   "judul": "Raka, dan tempat yang kosong",
-   "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Numb and restrained. The last two lines tighten again and hand the story back to the player.",
-   "teks": "Raka mendengarnya. Ia tidak menjawab. Ia tidak bisa mengalihkan matanya. <short pause> Di barisan mereka, sekarang ada satu tempat kosong. <long pause> Dan di bawah, cahaya itu belum berhenti. <short pause> Mereka harus terus terbang.",
+   "judul": "Togar memanggil",
+   "gaya": "Urgent, breathless storytelling, close to the listener. Fast pace, short breaths, no gaps between sentences. The tension climbs with every line. Intense but never shouted like an announcer. Quoted lines are lightly acted by the same narrator. Three calls, each smaller than the last. Natural pace, no long gaps.",
+   "teks": "\"Lang?\" Suara Togar mengecil. \"Lang, sudah, jangan bercanda. Lang...?\"",
+   "jeda_sesudah": 0.1,
+   "kira_kira_detik": 5
+  },
+  {
+   "berkas": "tengah-v3-p10",
+   "cutscene": "tengah",
+   "panel": [
+    "B10"
+   ],
+   "judul": "Terus terbang",
+   "gaya": "Urgent, breathless storytelling, close to the listener. Fast pace, short breaths, no gaps between sentences. The tension climbs with every line. Intense but never shouted like an announcer. Quoted lines are lightly acted by the same narrator. Grief for one sentence, then the urgency slams back and throws the player into the game.",
+   "teks": "Air mata Raka jatuh. Di barisan, satu tempat kosong. Tapi cahaya itu belum berhenti. Mereka harus terus terbang. Sekarang!",
    "jeda_sesudah": 0,
-   "kira_kira_detik": 13
+   "kira_kira_detik": 9
   }
  ]
 }
