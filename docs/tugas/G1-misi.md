@@ -335,3 +335,13 @@ Semua sembilan misi bisa dimainkan dari awal sampai tamat. 2.4 dinilai ok oleh p
 **Batasnya.** Pilotnya tidak belajar dari kegagalan dan selalu menekan Roll di saat yang sama, jadi "kikuk" lebih buruk daripada orang sungguhan. Di 2.1 jaraknya memandang dibuat 160 m, karena dengan 95 m hasilnya bertentangan dengan penilaian pemilik game.
 
 **Usul, belum dipasang.** Hanya 2.1 Kadet: celah gedung 27 menjadi 33 m, jendela roll 0,95 menjadi 1,15 detik, tembakan 2,9 menjadi 3,3 detik, jeda 4,4 menjadi 5,4 detik, kondisi jet 3 menjadi 4. Terukur: kikuk 2/12 menjadi 9/12, jempol tetap 12/12 dengan gagal 1,0 menjadi 0,1. Misi lain di Kadet tidak perlu diubah.
+
+### Pesawat baru dan Hanggar digabungkan (2026-12-25)
+**Yang dibuat.** Branch `claude/peaceful-fermi-dek7kz` (f60af86) digabungkan, dan bahan adegan Gilang diambil dari sesi manga 40f2521.
+
+**Diuji.** Semua tes misi yang tersentuh, Hanggar, dan pemutar cutscene lolos. Hasil pilot uji semua misi sama persis dengan sebelumnya, jadi aturan dan kesulitannya tidak berubah. Mode bebas dan ngarai juga sama.
+
+**Catatan untuk pengujian.**
+- Pembanding mode bebas dengan `Math.random` terkunci akan beda kalau ada objek Three.js baru, karena Three.js memakai angka acak yang sama untuk menomori objek. Pisahkan penomorannya dulu sebelum menyimpulkan ada yang berubah.
+- Langkah salam di tes `batu` gagal kalau mesinnya lambat, karena mengambil gambar di antara dua jentikan. Gambarnya sekarang diambil sesudah salam selesai.
+- Tes `manga` butuh bahan tiruan. `ambil-manga.py --uji` tidak lagi membuatnya untuk adegan yang sudah siap, jadi perlu adegan contoh yang tetap tiruan.
