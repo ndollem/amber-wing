@@ -2,9 +2,11 @@
 
 Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
-## Usulan bentuk tetap pesawat Fase 1 dan 2
+## Bentuk tetap pesawat dan Hanggar
 
-- Halaman peninjauan (`npm run pesawat`) dengan model 3D, perbandingan dengan yang sekarang, dan blueprint. Lembar acuan gambar ada di `docs/pesawat/`. Model di misi belum diganti, menunggu persetujuan.
+- Bentuk pesawat Fase 1 dan 2 disetujui pemilik game. Pipit di 1.1 dan 1.2 sekarang sama dengan gambar manganya, dan rodanya keluar saat parkir. Walet Bayu berwarna amber supaya beda dari Raka. Pesawat angkut di 2.2 lebih utuh bentuknya. Alap tidak diubah. Cara terbang, ukuran tabrakan, dan kesulitan tidak berubah.
+- Hanggar di daftar misi: model 3D yang bisa diputar, blueprint berukuran, dan jumlah penerbangan. Pesawat yang belum pernah diterbangkan atau ditemui hanya tampak sebagai siluet.
+- Lembar acuan untuk gambar cutscene dan kalimat promptnya di `docs/pesawat/`.
 
 ## Belum dirilis
 

@@ -19,4 +19,4 @@ Di `acuan-empat-jet.png` urutannya dari kiri: Bayu, Raka, Gilang, Togar. Baris a
 - WALET: `slim long-nosed scout jet, one engine, amber canopy, swept wings, two white floats under the belly, no missiles, plain light grey. BAYU: amber outer wings and fin tips. RAKA: red outer wings and fin tips.`
 - ANGKUT: `fat olive-khaki transport plane, high straight tapered wing with four propellers, violet cockpit glass, a row of small lit windows, upswept tail, one coloured band around the body and the same colour on the fin tip.`
 
-Bentuk usulan yang dipakai ada di `src/pesawat/bentuk.ts`, catnya di `src/pesawat/cat.ts`. Alap tetap di `src/jet.ts`. Lembar acuan dibuat ulang dengan `npm run pesawat` lalu `node tools/acuan.cjs docs/pesawat`.
+Bentuk usulan yang dipakai ada di `src/pesawat/bentuk.ts`, catnya di `src/pesawat/cat.ts`. Alap tetap di `src/jet.ts`. Hanggar di game (`src/story/hanggar.ts`) dan halaman bentuk pesawat memakai model yang sama lewat `src/pesawat/panggung.ts`. Lembar acuan dibuat ulang dengan `npm run pesawat` lalu `node tools/acuan.cjs docs/pesawat`.

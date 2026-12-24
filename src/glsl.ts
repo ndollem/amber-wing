@@ -6,6 +6,7 @@ import { LIGHT, SUN, WORLD, setWorldSize, type World } from './world'
 /** petang = senja yang menggelap saat bermain lewat uClear (1 = senja, 0 = malam); warna hot() tetap menyala */
 export type Theme = 'senja' | 'malam' | 'badai' | 'petang'
 let night = false, storm = false, evening = false
+export const currentTheme = (): Theme => (night ? 'malam' : storm ? 'badai' : evening ? 'petang' : 'senja')
 export const isNight = () => night
 /** faktor GLSL untuk matahari dan kilaunya: 1 = tampak */
 export const sunShown = () => (night ? '0.0' : storm || evening ? 'uClear' : '1.0')

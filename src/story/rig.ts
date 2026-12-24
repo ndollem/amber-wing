@@ -64,7 +64,10 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
     turnBack() { camYaw += Math.PI },
     pose(dt: number, shiver = 0) {
       const f = set.flight(), g = jet.group, a = Math.sin(rig.time * 38) * 0.06 * shiver
-      g.position.copy(f.pos); g.position.y += a; g.rotation.set(f.pitch, f.yaw - f.turn * 0.12, f.bank + f.spin + a * 0.05); jet.trailStep(dt)
+      g.position.copy(f.pos); g.position.y += a; g.rotation.set(f.pitch, f.yaw - f.turn * 0.12, f.bank + f.spin + a * 0.05)
+      // roda Pipit: keluar saat diam di landasan, masuk sesudah lepas landas. Gambarnya diangkat supaya bannya pas di tanah; letak terbangnya sendiri tidak berubah
+      const high = f.pos.y - Math.max(0, heightAt(f.pos.x, f.pos.z)); jet.gear.visible = (set.skin ?? 'pipit') === 'pipit' && high < 16 && (jet.gear.visible || f.speed < 5); if (jet.gear.visible) g.position.y += 1.7 * Math.min(1, Math.max(0, (16 - high) / 9))
+      jet.trailStep(dt)
     },
     /** bagian langkah yang sama di semua misi: waktu, pesan, efek, dan kamera */
     tick(dt: number) {
@@ -112,7 +115,7 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
         if (signal.aborted) return
         const stop = rig.paused || !$('panel').hidden, real = stop ? 0 : Math.min(0.05, Math.max(0, now - last) / 1000), dt = real * (1 - 0.7 * rig.ease); last = now; rig.ease = Math.max(0, rig.ease - real / 1.6)
         if (dt) for (let k = 0; k < o.speed; k++) { rig.time += dt; uniforms.uTime.value = rig.time; o.step(dt) }
-        if (document.body.classList.contains('ms-manga')) { requestAnimationFrame(frame); return } // tertutup penuh oleh cutscene: jangan menguras baterai
+        if (document.body.classList.contains('ms-manga') || document.body.classList.contains('ms-hanggar')) { requestAnimationFrame(frame); return } // tertutup penuh oleh cutscene atau hanggar: jangan menguras baterai
         o.frame(); frames++
         listen(camera); engine(o.burn(), set.flight().turn, 0, o.top?.() ?? 0, stop || o.quiet(), undefined, coughing)
         if (now - mark > 1000) {

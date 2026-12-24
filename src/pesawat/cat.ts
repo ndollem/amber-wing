@@ -1,6 +1,7 @@
-// Cat pesawat usulan: palet game, bidang datar, tepi di-dither. Satu bahan untuk semua, dibedakan lewat potongan per jenis.
+// Cat Pipit, Walet, dan pesawat angkut: palet game, bidang datar, tepi di-dither. Satu bahan untuk semua, dibedakan lewat potongan per jenis.
 import * as THREE from 'three'
-import { COMMON, FRAG, c, hot, type Uniforms } from '../glsl'
+import { COMMON, FRAG, HOT_AMBER, c, hot, type Uniforms } from '../glsl'
+import { HAZE } from '../world'
 import type { Skin, Usulan } from './bentuk'
 
 const r4 = (a: string[], t = 't') => `ramp(${a.map(c).join(', ')}, ${t})`
@@ -24,22 +25,21 @@ const BODY: Record<Skin, string> = {
   angkut: `col = N.y < -0.4 ? ${r4(['#5b4f5e', '#8b7a77', '#c4b093', '#e2d2ac'], 't + 0.6')} : ${r4(['#4c5058', '#77785f', '#a9a682', '#d2cda4'])};
     float q = 9.0; for (int i = 0; i < 5; i++) q = min(q, abs(op.z - (float[5](-10.8, -6.0, -1.0, 6.0, 11.0))[i])); if (q < 0.08 && abs(op.x) < 3.9 && op.y < 4.0) col *= 0.78;`,
 }
-/** tanda = warna ujung sayap */
-export function cat(u: Uniforms, p: Usulan, accent: string, tanda?: string) {
+/** wrap = damar yang merambat di badannya 0..1, sekaligus ikut kabut dunia (untuk pesawat besar yang dilihat dari jauh) */
+export function cat(u: Uniforms & Record<string, THREE.IUniform>, p: Usulan, accent: string, wrap?: { value: number }) {
   const [nx, ny, nz, nr] = (p.engines[0] ?? [0, 0, 1e3, 1]).map(x => Math.abs(x).toFixed(3))
   const dye = (hex: string) => `{ vec3 k = ${c(hex)}; col = ramp(k * vec3(0.42, 0.36, 0.5), k * vec3(0.7, 0.62, 0.72), k, mix(k, vec3(1.0, 0.92, 0.75), 0.4), t + 0.2); }`
   return new THREE.ShaderMaterial({
-    glslVersion: THREE.GLSL3, uniforms: u,
+    glslVersion: THREE.GLSL3, uniforms: wrap ? { ...u, uWrap: wrap } : u,
     vertexShader: COMMON + /* glsl */ `in float aMat; out vec3 op, n, wp; flat out float m;
     void main(){ op = position; m = aMat; n = normalize(mat3(modelMatrix) * normal); wp = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0); }`,
-    fragmentShader: COMMON + FRAG + /* glsl */ `in vec3 op, n, wp; flat in float m; out vec4 o;
+    fragmentShader: COMMON + FRAG + HOT_AMBER + /* glsl */ `${wrap ? 'uniform float uWrap; ' : ''}in vec3 op, n, wp; flat in float m; out vec4 o;
     void main(){
       vec3 N = normalize(n), V = normalize(uCam - wp), col; float t = (dot(N, L) * 0.6 + 0.4 + 0.18 * N.y) * 3.0 - 0.1;
       vec4 b = textureLod(uBrush, vec2(op.x + op.y * 0.9, op.z * 0.62) / 34.0 + 0.13, 0.0);
-      if (m < 0.5) { ${BODY[p.skin]}
-        ${tanda ? `if (abs(op.x) > 5.55) ${dye(tanda)}` : ''} }
+      if (m < 0.5) { ${BODY[p.skin]} }
       else if (m < 1.5) ${dye(accent)}
-      else if (m < 2.5) col = ${r4(['#7a4a3a', '#c98a35', '#f3c54f', '#fff0b0'], 't + 0.3')};
+      else if (m < 2.5) col = ${p.skin === 'angkut' ? hot('#ffd98a') : r4(['#7a4a3a', '#c98a35', '#f3c54f', '#fff0b0'], 't + 0.3')};
       else if (m < 3.5) { col = ${p.skin === 'pipit' ? r4(['#3b2438', '#6a4048', '#96655a', '#c08e6c']) : r4(['#23223a', '#34334d', '#55536d', '#7a7790'])};
         ${p.skin === 'abu' ? `if (op.z > ${nz} - 0.6) col = mix(col, ${c('#a8322c')}, 0.8);` : ''}
         if (op.z > ${nz} - 0.01) { float r = length(vec2(abs(op.x) - ${nx}, op.y - ${ny})) / ${nr}; ${p.cold ? `col = r < 0.9 ? ${c('#2d1b30')} : r < 1.05 ? ${c('#5a3a42')} : col;` : `col = r < 0.42 ? ${hot('#fffbe6')} : r < 0.68 ? ${hot('#ffc24a')} : r < 0.88 ? ${hot('#f0672a')} : ${hot('#7c2238')};`} } }
@@ -50,6 +50,8 @@ export function cat(u: Uniforms, p: Usulan, accent: string, tanda?: string) {
       else if (m < 7.5) col = ${r4(['#5f3b4b', '#946a66', '#cba380', '#f2d3a0'])};
       else if (m < 8.5) col = ${r4(['#1f1730', '#2d2140', '#43314f', '#5d4660'])};
       else col = ${r4(['#2b1c30', '#402b3d', '#5f434d', '#80605f'])};
+      ${wrap ? /* glsl */ `if (uWrap > 0.0) { vec2 q = vec2(op.x + op.y * 0.7, op.z) * 1.75; float w = texture(uBrush, q / 46.0).g * 0.75 + 0.25 * texture(uBrush, op.zy / 9.7).b, e = uWrap * 1.15 - w; if (e > 0.0) col = e < 0.025 ? ${hot('#fff0b8')} : amber(t + 0.4); }
+      col = haze(col, wp, ${HAZE}.0);` : ''}
       o = vec4(col, 1.0);
     }`,
   })

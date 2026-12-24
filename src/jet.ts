@@ -1,5 +1,7 @@
 // Jet prosedural + outline 1 pixel, api mesin, jejak sayap, bayangan, reticle.
 import * as THREE from 'three'
+import { USULAN, rodaPipit } from './pesawat/bentuk'
+import { cat } from './pesawat/cat'
 import { COMMON, FRAG, c, hot, type Uniforms } from './glsl'
 
 type V = [number, number, number]
@@ -81,39 +83,6 @@ export function jetGeometry() {
   return b.geometry()
 }
 
-/** Pipit: jet latih tua, gempal, sayap pendek lurus, satu mesin, kanopi gelembung untuk dua orang */
-function pipitGeometry() {
-  const b = new Builder()
-  b.loft([ring(0, -0.2, -6.9, 0.3, 0.3), ring(0, -0.15, -6.3, 0.85, 0.8), ring(0, 0, -4.4, 1.25, 1.2), ring(0, 0.1, -0.5, 1.4, 1.35), ring(0, 0.1, 3.4, 1.12, 1.1), ring(0, 0, 6.6, 0.8, 0.8)], M.Camo)
-  b.loft([ring(0, 1, -5, 0.12, 0.1), ring(0, 1.2, -4.2, 0.66, 0.72), ring(0, 1.35, -2.6, 0.78, 0.95), ring(0, 1.35, -0.8, 0.76, 0.92), ring(0, 1.15, 0.9, 0.5, 0.55), ring(0, 1, 2, 0.12, 0.12)], M.Canopy)
-  b.loft([ring(0, 0, 6.5, 0.82, 0.82), ring(0, 0, 8.3, 0.56, 0.56)], M.Metal)
-  for (const s of [-1, 1]) {
-    b.loft([ring(1.4 * s, -0.1, -3.2, 0.4, 0.62, 8, 0.6), ring(1.45 * s, -0.1, -1.4, 0.5, 0.72, 8, 0.6), ring(1.2 * s, 0, 2, 0.3, 0.5, 8)], M.Camo)
-    plate(b, [1.1 * s, -0.55, -1.7], [1.1 * s, -0.55, 2.3], [6.3 * s, -0.2, -0.7], [6.3 * s, -0.2, 1.9], [0, 1, 0], 0.32, 0.16, M.Camo)
-    b.loft([ring(6.5 * s, -0.2, -1.9, 0.05, 0.05, 6), ring(6.5 * s, -0.2, -0.9, 0.42, 0.42, 6), ring(6.5 * s, -0.2, 1.6, 0.42, 0.42, 6), ring(6.5 * s, -0.2, 2.7, 0.08, 0.08, 6)], M.Red)
-    plate(b, [0.7 * s, 0.45, 4.7], [0.7 * s, 0.45, 7.2], [3.4 * s, 0.55, 5.5], [3.4 * s, 0.55, 7.2], [0, 1, 0], 0.18, 0.09, M.Camo)
-  }
-  const f0: V = [0, 0.9, 3], f1: V = [0, 0.7, 7.3], g0: V = [0, 4.1, 5.6], g1: V = [0, 4.1, 7.5]
-  plate(b, f0, f1, mix3(f0, g0, 0.72), mix3(f1, g1, 0.72), [1, 0, 0], 0.24, 0.18, M.Camo); plate(b, mix3(f0, g0, 0.72), mix3(f1, g1, 0.72), g0, g1, [1, 0, 0], 0.18, 0.14, M.Red)
-  return b.geometry()
-}
-
-/** Walet: pengintai ramping, hidung panjang, sayap menyapu ke belakang, satu mesin besar, dua pelampung yang bisa dilipat */
-export function waletGeometry() {
-  const b = new Builder()
-  b.loft([ring(0, -0.1, -11.4, 0.04, 0.04), ring(0, -0.06, -9.6, 0.36, 0.32), ring(0, 0, -6.8, 0.72, 0.64), ring(0, 0.1, -3.4, 0.98, 0.86), ring(0, 0.1, 1, 1.12, 0.92), ring(0, 0, 5, 0.95, 0.9), ring(0, 0, 7, 0.84, 0.84)], M.Camo)
-  b.loft([ring(0, 0.6, -8, 0.08, 0.08), ring(0, 0.8, -7, 0.44, 0.44), ring(0, 0.96, -5.6, 0.52, 0.58), ring(0, 0.92, -4.2, 0.42, 0.44), ring(0, 0.8, -2.8, 0.1, 0.14)], M.Canopy)
-  b.loft([ring(0, 0, 6.9, 0.86, 0.86), ring(0, 0, 8.4, 0.62, 0.62)], M.Metal)
-  for (const s of [-1, 1]) {
-    plate(b, [0.9 * s, 0.1, -2.4], [0.9 * s, 0.1, 3.6], [4.4 * s, 0.1, 3], [4.4 * s, 0.1, 5.6], [0, 1, 0], 0.22, 0.1, M.Camo); plate(b, [4.4 * s, 0.1, 3], [4.4 * s, 0.1, 5.6], [6.6 * s, 0.35, 5.6], [6.6 * s, 0.35, 6.7], [0, 1, 0], 0.1, 0.05, M.Red)
-    b.loft([ring(1.15 * s, -0.2, -2.2, 0.3, 0.5, 8, 0.6), ring(1.2 * s, -0.2, -0.6, 0.38, 0.56, 8, 0.6), ring(1 * s, -0.1, 3, 0.2, 0.36, 8)], M.Camo)
-    b.loft([ring(1.7 * s, -1.3, -4.6, 0.05, 0.05, 8), ring(1.7 * s, -1.35, -3.4, 0.34, 0.34, 8), ring(1.7 * s, -1.35, 2.4, 0.38, 0.36, 8), ring(1.7 * s, -1.2, 4.8, 0.08, 0.1, 8)], M.White); plate(b, [1.1 * s, -0.4, -1.6], [1.1 * s, -0.4, 0.8], [1.7 * s, -1.1, -1.4], [1.7 * s, -1.1, 0.6], [1, 0, 0], 0.08, 0.08, M.Metal)
-    const f0: V = [0.6 * s, 0.6, 4.2], f1: V = [0.6 * s, 0.6, 7.4], g0: V = [1.9 * s, 3.5, 6.8], g1: V = [1.9 * s, 3.5, 8.3], n: V = [0.95 * s, -0.4, 0]
-    plate(b, f0, f1, mix3(f0, g0, 0.7), mix3(f1, g1, 0.7), n, 0.17, 0.13, M.Camo); plate(b, mix3(f0, g0, 0.7), mix3(f1, g1, 0.7), g0, g1, n, 0.17, 0.11, M.Red)
-  }
-  return b.geometry()
-}
-
 export function missileGeometry() {
   const b = new Builder()
   b.loft([ring(0, 0, -2.6, 0.03, 0.03, 6), ring(0, 0, -1.8, 0.24, 0.24, 6), ring(0, 0, 1.6, 0.24, 0.24, 6)], M.White)
@@ -125,25 +94,29 @@ const TRAIL = 110, TRAIL_DT = 1 / 40
 
 /** ukuran layar internal, dipakai bersama semua outline */
 export const RES = new THREE.Vector2(640, 360)
-let sharedGeo: THREE.BufferGeometry | undefined, pipitGeo: THREE.BufferGeometry | undefined, waletGeo: THREE.BufferGeometry | undefined
+let sharedGeo: THREE.BufferGeometry | undefined
+const own = new Map<string, THREE.BufferGeometry>()
 /** pemain (Alap), musuh, Pipit tua, atau jet senior akademi dengan warna ekor sendiri */
 export type Skin = 'alap' | 'musuh' | 'pipit' | 'senior' | 'walet'
 
 export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | Skin = false, tail = '#e0341f') {
-  const skin: Skin = look === true ? 'musuh' : look || 'alap', enemy = skin === 'musuh' || skin === 'senior', pipit = skin === 'pipit', walet = skin === 'walet', noz = pipit || walet ? [0] : [-1.1, 1.1]
+  const skin: Skin = look === true ? 'musuh' : look || 'alap', enemy = skin === 'musuh' || skin === 'senior'
+  // Pipit dan Walet: bentuk, cat, dan mesinnya dari pesawat/bentuk.ts. Sisanya Alap
+  const shape = skin === 'pipit' ? USULAN.pipit : skin === 'walet' ? USULAN.walet : null, noz: V[] = shape ? shape.engines.map(([x, y, z]) => [x, y, z - 0.1]) : [[-1.1, 0, 8.2], [1.1, 0, 8.2]]
   const group = new THREE.Group(); group.scale.setScalar(SCALE); group.rotation.order = 'YXZ'
-  const geo = pipit ? (pipitGeo ??= pipitGeometry()) : walet ? (waletGeo ??= waletGeometry()) : (sharedGeo ??= jetGeometry()), tip: V = pipit ? [6.5, -0.2, 2.6] : walet ? [6.6, 0.35, 6.2] : TIP
-  const u = { ...uniforms, uRes: { value: RES }, uSkin: { value: ['alap', 'musuh', 'pipit', 'senior', 'walet'].indexOf(skin) }, uNoz: { value: noz[noz.length - 1] }, uTail: { value: new THREE.Vector3(...[1, 3, 5].map(i => parseInt(tail.slice(i, i + 2), 16) / 255)) }, uBurn: { value: 0 }, uGround: { value: new THREE.Vector3() } }
+  let geo = shape ? own.get(skin) : (sharedGeo ??= jetGeometry()); if (!geo) own.set(skin, geo = shape!.geo())
+  const tip: V = shape?.tip ?? TIP
+  const u = { ...uniforms, uRes: { value: RES }, uSkin: { value: ['alap', 'musuh', 'senior'].indexOf(skin) }, uTail: { value: new THREE.Vector3(...[1, 3, 5].map(i => parseInt(tail.slice(i, i + 2), 16) / 255)) }, uBurn: { value: 0 }, uGround: { value: new THREE.Vector3() } }
 
-  const body = new THREE.Mesh(geo, new THREE.ShaderMaterial({
+  const body = new THREE.Mesh(geo, shape ? cat(u, shape, tail) : new THREE.ShaderMaterial({
     glslVersion: THREE.GLSL3, uniforms: u,
     vertexShader: COMMON + /* glsl */ `
     in float aMat; out vec3 op, n; flat out float m;
     void main(){ op = position; m = aMat; n = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: COMMON + FRAG + /* glsl */ `
-    uniform float uSkin, uNoz; uniform vec3 uTail; in vec3 op, n; flat in float m; out vec4 o;
+    uniform float uSkin; uniform vec3 uTail; in vec3 op, n; flat in float m; out vec4 o;
     void main(){
-      bool foe = uSkin > 0.5 && uSkin < 1.5, old = uSkin > 1.5 && uSkin < 2.5, grey = uSkin > 2.5;
+      bool foe = uSkin > 0.5 && uSkin < 1.5, grey = uSkin > 1.5;
       vec3 N = normalize(n);
       float lit = dot(N, L) * 0.6 + 0.4 + 0.18 * N.y;
       float t = lit * 3.0 - 0.1;
@@ -157,15 +130,8 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | 
         if (foe) // camo toska supaya kontras dengan hutan dan langit
           col = pale ? ramp(${c('#2c4a63')}, ${c('#4f8a98')}, ${c('#9fd0cb')}, ${c('#dcf3e6')}, t)
                      : ramp(${c('#1f2c4c')}, ${c('#27506e')}, ${c('#327d8f')}, ${c('#55a6ab')}, t);
-        if (old) { // krem pudar, tambalan beda warna, karat
-          vec2 cell = floor(vec2(op.z * 0.62 + 40.0, abs(op.x) * 0.7 + op.y * 0.9 + 20.0)); float h = fract(sin(dot(cell, vec2(12.99, 78.23))) * 437.58);
-          col = ramp(${c('#6a5560')}, ${c('#a98f7c')}, ${c('#dcc79d')}, ${c('#f6eac6')}, t + 0.15);
-          if (h < 0.13) col = ramp(${c('#4b5068')}, ${c('#6f7f8c')}, ${c('#9db0ae')}, ${c('#c9d8cc')}, t + 0.1);
-          else if (h < 0.24) col = ramp(${c('#5c4a4e')}, ${c('#93735a')}, ${c('#c29a68')}, ${c('#e3c48c')}, t + 0.1);
-          if (b.b + (b.r - 0.5) * 0.5 > 0.69) col = ramp(${c('#5a2f35')}, ${c('#8a4636')}, ${c('#b9683f')}, ${c('#d98e55')}, t);
-        }
         if (grey) col = N.y < -0.25 ? ramp(${c('#37364f')}, ${c('#55536d')}, ${c('#77758e')}, ${c('#a5a1b5')}, t + 0.7) : ramp(${c('#4a4a66')}, ${c('#83839c')}, ${c('#c3c2d0')}, ${c('#f2eff2')}, t);
-      } else if (m < 1.5 && uSkin > 1.5) { vec3 k = old ? ${c('#d98a3a')} : uTail; col = ramp(k * 0.42, k * 0.68, k, mix(k, vec3(1.0), 0.35), t + 0.2); }
+      } else if (m < 1.5 && uSkin > 1.5) { vec3 k = uTail; col = ramp(k * 0.42, k * 0.68, k, mix(k, vec3(1.0), 0.35), t + 0.2); }
       else if (m < 1.5 && foe) col = ramp(${c('#6b3c44')}, ${c('#b9602f')}, ${c('#f0a02c')}, ${c('#ffd766')}, t + 0.2);
       else if (m < 1.5) col = ramp(${c('#5c1f3c')}, ${c('#8f2540')}, ${c('#e0341f')}, ${c('#ff5a30')}, t + 0.2);
       else if (m < 2.5) col = ramp(${c('#7a4a3a')}, ${c('#c98a35')}, ${c('#f3c54f')}, ${c('#fff0b0')}, t + 0.3);
@@ -173,7 +139,7 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | 
         col = ramp(${c('#23223a')}, ${c('#34334d')}, ${c('#55536d')}, ${c('#7a7790')}, t);
         if (op.z > 7.7) col = mix(col, ${c('#a8322c')}, 0.8);
         if (op.z > 8.29) { // mulut nozzle menyala
-          float r = length(vec2(abs(op.x) - uNoz, op.y)) / 0.56;
+          float r = length(vec2(abs(op.x) - 1.1, op.y)) / 0.56;
           col = r < 0.42 ? ${hot('#fffbe6')} : r < 0.68 ? ${hot('#ffc24a')} : r < 0.88 ? ${hot('#f0672a')} : ${hot('#7c2238')};
         }
       } else col = ramp(${c('#6f6d88')}, ${c('#a5a1b5')}, ${c('#e6e0e4')}, ${c('#ffffff')}, t);
@@ -218,7 +184,11 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | 
   })
   // inti putih: mesh sama yang lebih kecil, ditarik sedikit ke kamera supaya tampil di atas selubung
   const coreMat = flameMat.clone(); coreMat.uniforms = u; coreMat.polygonOffset = true; coreMat.polygonOffsetFactor = -6; coreMat.polygonOffsetUnits = -400
-  for (const x of noz) { const f = new THREE.Mesh(flameGeo, flameMat); f.position.set(x, 0, 8.2); f.scale.setScalar(0.85); const inner = f.clone(); inner.material = coreMat; inner.scale.setScalar(0.5); inner.renderOrder = 1; group.add(f, inner) }
+  for (const at of noz) { const f = new THREE.Mesh(flameGeo, flameMat); f.position.set(...at); f.scale.setScalar(0.85); const inner = f.clone(); inner.material = coreMat; inner.scale.setScalar(0.5); inner.renderOrder = 1; group.add(f, inner) }
+
+  // roda Pipit: hanya saat parkir dan lepas landas
+  const gear = new THREE.Group(); gear.visible = false; group.add(gear)
+  if (skin === 'pipit') { let g = own.get('roda'); if (!g) own.set('roda', g = rodaPipit()); gear.add(new THREE.Mesh(g, body.material), new THREE.Mesh(g, outline.material)); for (const m of gear.children) m.frustumCulled = false }
 
   // Bayangan: mesh yang sama diproyeksikan searah cahaya ke tanah / tajuk / laut
   const shadow = new THREE.Mesh(geo, new THREE.ShaderMaterial({
@@ -279,7 +249,7 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | 
   }
   const tipAt = (s: number) => group.localToWorld(tmp.set(tip[0] * (s ? 1 : -1), tip[1], tip[2]))
   return {
-    group, trail, reticle, u, uSize, buildMissile, buildMark: () => makeReticle('#ff7a2e'),
+    group, trail, reticle, u, gear, uSize, buildMissile, buildMark: () => makeReticle('#ff7a2e'),
     /** mulai jejak baru (setelah pindah tempat) */
     trailReset() { started = false },
     /** panggil setelah transform group diset untuk frame ini */
@@ -307,7 +277,7 @@ export const soloOutline = (uniforms: Uniforms, smooth = false) => new THREE.Sha
   void main(){
     gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
     vec2 d = (projectionMatrix * vec4(mat3(modelViewMatrix) * ${smooth ? 'normal' : 'aSoft'}, 0.0)).xy * uRes;
-    gl_Position.xy += d / max(length(d), 1e-4) * 2.3 / uRes * gl_Position.w;
+    gl_Position.xy += d / max(length(d), 1e-4) * 2.3 * clamp(330.0 / gl_Position.w, 0.0, 1.0) / uRes * gl_Position.w;
   }`,
   fragmentShader: COMMON + /* glsl */ `out vec4 o; void main(){ o = vec4(${c('#15132a')}, 1.0); }`,
 })

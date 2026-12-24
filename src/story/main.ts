@@ -7,8 +7,9 @@ import { $, wirePanel } from '../stage'
 import { cutsceneReady, playCutscene } from './cutscene'
 import { dropManga, loadManga, saidInManga, warmManga } from './manga'
 import { BEFORE, MISSIONS, OPEN_ALL, phaseOf, type Mission, type MissionStage, type Outcome } from './missions'
+import { makeHangar } from './hanggar'
 import { makeRadio } from './radio'
-import { markPart, reached, markSeen, progress, saveResult, seen } from './save'
+import { markFlown, markPart, reached, markSeen, progress, saveResult, seen } from './save'
 import './story.css'
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`
@@ -58,9 +59,12 @@ export function startStory(signal: AbortSignal, leave: () => void) {
       }).filter(b => !!b)),
       row('ms-acts',
         ...(['1', '2'] as const).map(n => { const b = button(t('story.tab', { n }), () => { if (n === phase) return; mission = MISSIONS.find(m => phaseOf(m.id) === n)!; board() }); b.setAttribute('aria-pressed', String(n === phase)); return b }),
+        button(t('story.hangar'), hangar),
         ...(phase === '1' && seen('0-prolog') ? [button(t('story.prolog'), async () => { if (await scene('0-prolog')) board() })] : [])),
     ])
   }
+  /** koleksi pesawat: model 3D dan blueprint */
+  function hangar() { let close = () => {}; show('hanggar', () => { close(); const h = makeHangar(button, () => { close(); board() }, signal); close = h.close; return h.nodes }) }
   /** pilih misi: cutscene diputar sendiri pertama kali, sesudahnya lewat tombol di lembar misi */
   async function enter() {
     const first = BEFORE[mission.id], opening = `${mission.id}-buka`; if (!watched(opening) && !(first && !seen(first))) warmManga(opening, true) // selagi dunianya dimuat
@@ -83,7 +87,7 @@ export function startStory(signal: AbortSignal, leave: () => void) {
         row('ms-acts', button(t('story.back'), board), button(t('story.watch'), async () => { if (await scene(`${mission.id}-buka`)) briefing() }), ...(p || watched(`${mission.id}-tutup`) ? [button(t('story.watchEnd'), async () => { if (await scene(`${mission.id}-tutup`)) briefing() })] : []), button(t('story.fly'), () => fly(false, part), 'go'))),
     ])
   }
-  function fly(quick: boolean, from = 0) { if (!watched(`${mission.id}-tutup`)) warmManga(`${mission.id}-tutup`); stage?.start(level(), quick, from); show('', null) }
+  function fly(quick: boolean, from = 0) { if (!watched(`${mission.id}-tutup`)) warmManga(`${mission.id}-tutup`); if (!quick) markFlown(mission.id); stage?.start(level(), quick, from); show('', null) }
   function pause() {
     if (!flying || !$('ms-hud').classList.contains('on')) return // sesudah finis tidak ada jeda, supaya hasilnya pasti tersimpan
     stage?.pause(true)
@@ -131,6 +135,6 @@ export function startStory(signal: AbortSignal, leave: () => void) {
     if (!ok) return
     if (q.has('cs')) void scene(q.get('cs')!).then(ok => { document.body.dataset.cs = 'selesai'; if (ok) board() }) // ?cs=1.1-buka : langsung satu cutscene, untuk uji. &detik=20 membekukannya
     else if (q.has('sim')) { show('', null); $('ms-hud').className = 'on' }
-    else if (q.has('langsung')) fly(false); else if (q.has('misi')) void enter(); else board() // ?misi=1.1&langsung=1 : langsung terbang, untuk uji
+    else if (q.has('hanggar')) hangar(); else if (q.has('langsung')) fly(false); else if (q.has('misi')) void enter(); else board() // ?misi=1.1&langsung=1 : langsung terbang, untuk uji
   })
 }

@@ -28,7 +28,7 @@ export function load(host: MissionHost): MissionStage | null {
   const { radio, signal } = host, q = new URLSearchParams(location.search), num = (k: string, d: number) => Number(q.get(k) ?? d)
   let mode: 'latar' | 'main' = 'latar', out = 0, beepT = 0, inside = false, alarm = false, failed = false, amberT = 0, tickT = 0, warmed = false, silent = false, bank = false, brake = false, tipped = false, panel = host.scene.ready(PANEL), nice = 0, birdT = 1.5
   const run = new Sneak(savedLevel()), cold = new PipitEngine()
-  const rig = makeRig(host, { shape: karst, skin: 'walet', size: 1.75, theme: 'petang', tight: true, flight: () => run.f, canRoll: () => mode === 'main' && run.phase === 'terbang' && run.tilt < 0.3, rolled: () => run.rolled(), urgent: () => (run.shot?.live ? run.shot.tti < 2.6 : false) })
+  const rig = makeRig(host, { shape: karst, skin: 'walet', tail: '#ffb03a', size: 1.75, theme: 'petang', tight: true, flight: () => run.f, canRoll: () => mode === 'main' && run.phase === 'terbang' && run.tilt < 0.3, rolled: () => run.rolled(), urgent: () => (run.shot?.live ? run.shot.tti < 2.6 : false) })
   if (!rig) return null
   const { scene, uniforms, jet, fx, input, msg, say } = rig, view = makeLabyrinth(scene, uniforms, fx), mirror = makeMirror(scene, uniforms, [scene.children[0], scene.children.find(o => o.renderOrder === 2)!]); uniforms.uClear.value = 1; for (const s of view.ships) inMirror(s)
   scene.traverse(o => { if (o.renderOrder === 1) inMirror(o) }) // tebing ikut di kaca spion: di labirin, laut lepas di belakang jet tidak masuk akal

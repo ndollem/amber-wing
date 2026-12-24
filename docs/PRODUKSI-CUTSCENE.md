@@ -18,3 +18,6 @@ Menurut `CUTSCENES.md`: 30 misi dengan pembuka dan penutup 10-20 detik, ditambah
 | Perbaikan | Ubah data, langsung jadi | Buat ulang klipnya |
 | Dua bahasa | Mudah | Mudah, selama tidak ada tulisan di dalam video |
 | Beban kerja | Banyak gambar per adegan, perlu pemutar cutscene (T4) | Banyak prompt dan pemilihan hasil |
+
+## Pesawat
+Bentuk dan cat pesawat sudah tetap. Setiap gambar yang memuat pesawat wajib menyertakan lembar acuannya dan memakai kalimat prompt di `pesawat/README.md`.

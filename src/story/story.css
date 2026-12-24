@@ -15,7 +15,7 @@
 #ms-clock { font-size: 34px; line-height: 1.05; font-weight: 700; color: #ffd766; text-shadow: 2px 2px #1c1e39, -1px 1px #1c1e39, 1px -1px #1c1e39 }
 #ms-clock.low { color: #ff8a5c }
 #ms-rank { font-size: 22px; margin-right: 6px }
-.mode-cerita:has(#ms-cut.on) #sound { display: none }
+.mode-cerita.ms-hanggar #sound, .mode-cerita:has(#ms-cut.on) #sound { display: none }
 .mode-cerita.ms-fly #ms-hud.on ~ #ms-pause { display: block; position: fixed; right: 90px; top: 10px; height: 44px; padding: 0 12px }
 .mode-cerita #msg { font-size: 22px; top: 92px }
 
@@ -255,3 +255,25 @@
 .ms-picks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; width: max-content; max-width: calc(100vw - 32px) } .ms-parts span { align-self: center; font-size: 14px } .ms-parts button { min-width: 48px }
 .ms-big.under.edge { margin-top: 38px }
 .ms-sheet .ms-acts { width: max-content; max-width: calc(100vw - 32px) }
+
+/* hanggar */
+.mode-cerita #ms-screen.hanggar { background: #1c1e39; justify-content: flex-start; gap: 8px }
+.hg-count { font-size: 14px; color: #ffd766; text-align: right }
+.hanggar .ms-head, .hg-body, .hg-strip { width: 100%; max-width: 1240px }
+.hg-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px }
+.hg-body.locked { grid-template-columns: minmax(0, 1fr) }
+.hg-body.locked .hg-sheet { display: none }
+.hg-stage { position: relative; min-height: 0; border: 2px solid #f6e7d8; overflow: hidden; touch-action: none; cursor: grab }
+.hg-stage canvas { position: static; display: block; width: 100%; height: 100%; image-rendering: pixelated }
+.hg-stage > b, .hg-stage > p { position: absolute; left: 10px; pointer-events: none; text-shadow: 1px 1px #1c1e39, -1px 1px #1c1e39, 1px -1px #1c1e39 }
+.hg-stage > b { top: 4px; font-size: 22px; color: #ffd766 }
+.hg-stage > p { top: 34px; right: 10px }
+.hg-paints { position: absolute; left: 8px; bottom: 8px; display: flex; gap: 6px }
+#ms-screen .hg-paints button { padding: 4px 10px }
+canvas.hg-sheet { position: static; width: 100%; height: 100%; min-height: 0; object-fit: contain; background: #1d3a6e; border: 2px solid #f6e7d8; box-sizing: border-box; image-rendering: auto }
+.hg-strip { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; flex: none }
+#ms-screen .hg-strip button { flex: 1 0 136px; min-height: 52px; text-align: left; touch-action: pan-x }
+.hg-strip b, .hg-strip small { display: block }
+.hg-strip .shut { opacity: .6 }
+#ms-screen .hg-strip button[aria-pressed=true], #ms-screen .hg-paints button[aria-pressed=true] { background: #ffd766; color: #1c1e39; border-color: #ffd766; opacity: 1 }
+@media (orientation: portrait) { .hg-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) } .hg-body.locked { grid-template-rows: minmax(0, 1fr) } }

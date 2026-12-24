@@ -37,6 +37,8 @@ Bahasa Indonesia dan Inggris, mengikuti setelan HP; diganti di panel Suara.
 `canyon/` (mode ngarai: `tune` angka rasa, `route` jalur dan ukiran medan, `flight`, `run` aturan satu tantangan, `ground` `slots` `hazards` `chaser` halangan dan bahaya, `gates` `rubble` `hunter` gambarnya, `pilot` dan `uji` pengujian, `main` menu dan perakitan). `people/` (tokoh: `cast` semua angka, `poses`, `body` rangka, `actor` siap pakai; `sheet` dan `scenes` hanya uji). `tools/tokoh.cjs <dir>` membuat lembar tokoh dan gambar adegan, `tools/konsep/buat.cjs <dir>` membuat gambar konsep 2D, `tools/ngarai.cjs <dir>` menguji sentuhan di mode ngarai, `tools/uji-ngarai.cjs` menerbangkan pilot uji di semua tantangan, `tools/sheet.sh <dir>` membuat screenshot pembanding,
 `tools/audio.mjs <file.wav>` merender suara untuk diukur.
 
+Hanggar (tombol di daftar misi): model 3D, blueprint, dan jumlah penerbangan tiap pesawat. Bentuk Pipit, Walet, dan pesawat angkut ada di `src/pesawat/`, ketetapan dan lembar acuannya di `docs/pesawat/`. `npm run pesawat` membuat halaman peninjauannya, `?mode=cerita&hanggar=1` langsung membukanya di game, `tools/misi.cjs <dir> hanggar` mengujinya.
+
 Rencana dan status mode cerita: `docs/STATUS.md` dan `CLAUDE.md`.
 
 Status: Tahap 1-5 (dengan rekaman efek dan musik) dan dogfight dua arah selesai. Berikutnya: 6 APK (Capacitor).
