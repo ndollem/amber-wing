@@ -33,7 +33,8 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Cutscene tengah misi 2.1: tiga gambar pertama ditolak pemilik game karena kaku. Rancangan baru: lima halaman manga dinamis dengan sudut kamera per panel, dan damar mengikuti tampilan di game (`manga/acuan/`). Naskah dan sketsanya disetujui, halaman pertama sedang digambar.
 - Halaman pertama 2.1 dipilih pemilik game. Mengikuti narasi pendek sekitar 80 detik, sisanya diringkas dari empat menjadi tiga halaman.
 - Pemutar cutscene bisa memutar halaman manga utuh dengan panel miring: kamera terbang antar panel dan tidak pernah keluar dari halamannya. Prolog tidak berubah.
-- Misi 1.1 (pembuka dan penutup, 40 panel) dirakit bergerak dengan pemutar itu. Empat panel tangan sudah diganti dengan gambar tambalan. Belum disetujui.
+- Misi 1.1 (pembuka dan penutup, 40 panel) dirakit bergerak dengan pemutar itu. Empat panel tangan sudah diganti dengan gambar tambalan. Versi pertama ditolak karena hanya zoom dan geser.
+- Misi 1.1 kini hidup di tiap panelnya: tokoh, benda, dan latar dipisah menjadi lapisan yang bergerak sendiri (`manga/gerak/lapis.py`), dengan angin, laut, uap teh, asap, tetes oli, dan foto yang keluar bingkai. Tanpa gambar baru. Menunggu penilaian.
 - Teks gambar misi 1.2 ditulis ulang menjadi tiga halaman manga dinamis dengan kamera dan ekspresi per panel (`tools/halaman_cx.py`). Menunggu lembar Mayor Wulan.
 
 ### Tokoh

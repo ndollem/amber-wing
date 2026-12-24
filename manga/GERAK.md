@@ -107,3 +107,12 @@ Untuk misi 2.1 tengah. Pemutarnya sudah jadi dan dicoba dengan sketsa, menunggu 
 6. **Peralihan** `terbang` memindahkan kamera ke panel berikutnya di halaman yang sama. Dipakai seperlunya. Sisanya larut, gelap, atau potong.
 
 Format: `"halaman": {"bentuk": [[x, y]], "keluar": [[[x, y]]]}` pada panel, dalam pixel halaman dari titik tengah. `keluar` untuk bagian tokoh yang melewati garis. `isi[0]` adalah gambar halamannya dengan `"tinggi": 1024`. Kunci kamera: `x`, `y`, `r`, `lebar` (pixel halaman yang terlihat), dan `isi` (0 = panel utuh, 1 = memenuhi layar). `depan` berisi potongan tokoh yang keluar garis, digambar di atas segalanya. Dibuat lewat `gerak.py` di folder tiap misi (`fase-1/1.1`, `fase-2/2.1-tengah`), bukan ditulis tangan. `gerak/gabung.py` menyatukan pembuka dan penutup untuk halaman tonton.
+
+## Lapisan di dalam panel
+Permintaan pemilik game, 2026-12-24: cutscene tidak boleh hanya zoom dan geser. Acuannya contoh foto di tangan. Berlaku untuk misi berikutnya juga.
+
+1. **Garis kasar** tiap tokoh ditulis di `potongan.py` folder misi. `gerak/lapis.py` mencari tepi persisnya, lalu mengisi lubang di latar dengan petak yang mirip. Butuh `pip install opencv-python-headless scipy`.
+2. **Yang bergerak mengikuti isi panel dan kata narator**: rambut, syal, tali topi, tawa di belakang, laut, uap, asap, tangan yang datang. Tubuh dan wajah tetap utuh, hanya bernapas pelan.
+3. **Kedalaman** `dalam` pada lapisan dihitung dari pusat panel, jadi saat panel terlihat utuh semuanya pas di tempat aslinya.
+4. Unsur dari kode: `daun`, `kilau`, `uap`, `asap`, `titik` (tetes), `serpih`, `gelembung`. Sifat lapisan tambahan: `lengkung`, `condong_x`, `condong_y`, `basah`, `buka` (boleh keluar garis panel).
+5. Kalau hasil potongannya tidak rapi atau geraknya aneh, panel itu memakai kamera saja.
