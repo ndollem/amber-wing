@@ -13,7 +13,7 @@ bulat = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * n + 1, 2 * n
 gemuk = lambda m, n: cv2.dilate(m.astype('uint8'), bulat(n)) > 0 if n else m
 kurus = lambda m, n: cv2.erode(m.astype('uint8'), bulat(n)) > 0 if n else m
 
-def potong(a, kasar, boleh=None, luar=9, dalam=20, inti=None, buang=None, lebih=2):
+def potong(a, kasar, boleh=None, luar=9, dalam=20, inti=None, buang=None, lebih=2, garis=14):
     """topeng tokoh. boleh = daerah yang boleh dipakai (panel dan bagian yang keluar garis)"""
     boleh = np.ones(kasar.shape, bool) if boleh is None else boleh; ys, xs = np.nonzero(gemuk(kasar, luar + 26)); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1; k = np.s_[y0:y1, x0:x1]
     q = cv2.bilateralFilter(cv2.medianBlur(a[k][..., ::-1].copy(), 5), 9, 40, 9); t = np.full(q.shape[:2], cv2.GC_BGD, 'uint8'); ks = (kasar & boleh)[k]; t[gemuk(ks, luar) & boleh[k]] = cv2.GC_PR_BGD; t[ks] = cv2.GC_PR_FGD; t[kurus(ks, dalam)] = cv2.GC_FGD
@@ -27,9 +27,13 @@ def potong(a, kasar, boleh=None, luar=9, dalam=20, inti=None, buang=None, lebih=
     if n: u = nd.sum(~m, h, range(1, n + 1)); m |= np.isin(h, 1 + np.nonzero(u < 160)[0])
     # garis tepi gelap tokohnya ikut lapisan, bukan tertinggal di latar
     gelap = a[k].astype(int).sum(2) < 210
-    for _ in range(14): m |= gemuk(m, 1) & gelap & boleh[k] & gemuk(ks, luar + 10)
+    for _ in range(garis): m |= gemuk(m, 1) & gelap & boleh[k] & gemuk(ks, luar + 10)
     m = gemuk(m, lebih) & boleh[k]  # sedikit lebih gemuk: tepinya berwarna latar di tempat yang sama, jadi tidak terlihat, dan garisnya tidak pernah bolong
     out = np.zeros(kasar.shape, bool); out[k] = m; return out
+
+def sewarna(a, daerah, w):
+    """topeng benda yang dikenali dari warnanya di dalam satu daerah. w = 'damar'"""
+    r, g, b = (a[..., i].astype(int) for i in range(3)); m = daerah & (r > 120) & (r - b > 70) & (g > 45); m = cv2.morphologyEx(m.astype('uint8'), cv2.MORPH_CLOSE, bulat(4)) > 0; lab, n = nd.label(m & daerah); u = nd.sum(m, lab, range(1, n + 1)) if n else []; return np.isin(lab, 1 + np.nonzero(np.array(u) > 400)[0])
 
 def isi_latar(a, lubang, panel, tanpa=None, K=3, tegak=2.2):
     """isi lubang dari petak latar yang paling mirip, kasar dulu lalu halus. Petak dipilih yang setinggi (tegak), jadi langit tetap langit dan laut tetap laut.

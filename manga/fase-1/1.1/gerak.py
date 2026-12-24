@@ -87,49 +87,21 @@ def halaman(n, panel):
 # ---------- isi panel yang bergerak ----------
 sys.path.insert(0, D)
 import potongan as pt, lapis as lp, cv2
+from panel import *
 UK = (1024, 1536)
 
-def simpan(L, nama, a, m, pad=16):
-    ys, xs = np.nonzero(m); y0, y1, x0, x1 = max(0, ys.min() - pad), min(1024, ys.max() + 1 + pad), max(0, xs.min() - pad), min(1536, xs.max() + 1 + pad)
-    Image.fromarray(np.dstack([a, m * 255]).astype('uint8')[y0:y1, x0:x1]).save(f'{L}/{nama}.png'); return (x0, y0, x1, y1)
+def latar_pipa(k, L, asli, panel, tepi):
+    """L5P1: latar yang terlihat hanya langit di dalam pipa; pipanya sendiri menjadi lapisan terdepan"""
+    kotak = {}; lub = lp.poli(UK, lp.elips(253, 184, 133, 141)); jari = (asli[..., 0] > 150) & lp.poli(UK, [(160, 262), (225, 262), (225, 325), (160, 325)], [(285, 290), (335, 290), (335, 335), (285, 335)]); pipa = panel & ~(lub & ~lp.gemuk(jari, 2)); c, m = lp.tumbuh(asli, pipa, tepi); kotak['pipa'] = simpan(L, f'{k}-L-pipa', c, m, 0); c = asli.copy(); yy, xx = np.mgrid[0:1024, 0:1536]; u, v = xx % 120, yy % 130; c[:] = asli[36 + np.where(v < 65, v, 129 - v), 862 + np.where(u < 60, u, 119 - u)]; m = panel | tepi; kotak['latar'] = simpan(L, f'{k}-L-latar', c, m, 0); return kotak
 
-def potong_sekali(a_):
-    """potong_panel, tetapi dilewati kalau gambar, garis kasar, dan kodenya belum berubah"""
-    import hashlib, inspect; k, L, b = a_; c = f'{L}/{k}.json'; sidik = hashlib.md5(repr([b, KELUAR.get(k), *[getattr(pt, x).get(k) for x in ('P', 'ANAK', 'HAPUS', 'TANPA', 'INTI', 'MATAHARI')], inspect.getsource(potong_panel), inspect.getsource(lp)]).encode() + open(f'{L}/lembar-{k[1]}.png', 'rb').read()).hexdigest()
-    if os.path.exists(c) and (o := json.load(open(c)))['sidik'] == sidik: return k, o['kotak'], o['buka']
-    cv2.setNumThreads(1); k, kotak, buka = potong_panel(a_); json.dump(dict(sidik=sidik, kotak={q: [int(z) for z in v] for q, v in kotak.items()}, buka=buka), open(c, 'w')); return k, kotak, buka
-
-def potong_panel(a_):
-    """lapisan satu panel: latar yang lubangnya terisi, dan tiap tokoh. Mengembalikan kotak tiap lapisan dan garis bukaannya"""
-    k, L, bentuk = a_; n = k[1]; hal = np.array(Image.open(f'{L}/lembar-{n}.png').convert('RGB')); asli = np.array(Image.open(f'{D}/lembar-{n}.png').convert('RGB')) if k == 'L5P3' else hal
-    q = [(x * 15.36, y * 10.24) for x, y in bentuk]; panel = lp.kurus(lp.poli(UK, q), 6); boleh = panel.copy(); krem = (asli[..., 0] > 236) & (asli[..., 1] > 226) & (asli[..., 2] > 205); K = KELUAR.get(k)
-    KP = lp.poli(UK, *K) if K else np.zeros(UK, bool)
-    if K: boleh |= (cv2.morphologyEx((panel | KP).astype('uint8'), cv2.MORPH_CLOSE, lp.bulat(12)) > 0) & lp.gemuk(KP, 14) & ~krem & (KP | panel | lp.gemuk(KP, 3) & lp.poli(UK, q))
-    P = pt.P.get(k, {}); topeng, sudah = {}, np.zeros(UK, bool)
-    for nm, v in P.items():
-        v = v if isinstance(v[0], list) else [v]; ks = lp.poli(UK, *v); topeng[nm] = (ks & boleh) if nm == 'kaca' else lp.potong(asli, ks, boleh & ~sudah, dalam=16 if ks.sum() > 9000 else 6, lebih=1 if k in ('L2P3', 'L1P7', 'L2P1', 'L5P4') else 2, inti=lp.poli(UK, v[0]) if k == 'L4P9' and nm == 'perahu' else lp.poli(UK, *pt.INTI[k][nm]) if nm in pt.INTI.get(k, {}) else None)
-        if K and nm == pt.KELUAR_DARI.get(k, list(P)[0]):  # bagian yang keluar garis diambil utuh, tanpa garis panel dan sela kremnya
-            garis = lp.poli(UK, q) & ~lp.kurus(lp.poli(UK, q), 7) | lp.gemuk(lp.poli(UK, q), 3) & ~lp.poli(UK, q); navy = (asli.astype(int).sum(2) < 200) & (asli[..., 2] > asli[..., 0]); t = KP & ~krem & ~(garis & navy); t = cv2.morphologyEx(t.astype('uint8'), cv2.MORPH_OPEN, lp.bulat(2)) > 0; mm = topeng[nm] & ~(lp.gemuk(KP, 16) & ~panel) | t & ~sudah
-            mm = (cv2.morphologyEx(mm.astype('uint8'), cv2.MORPH_CLOSE, lp.bulat(5)) > 0) & (panel | lp.gemuk(KP, 2)) & ~krem & ~sudah; lab, n_ = lp.nd.label(mm); u = lp.nd.sum(mm, lab, range(1, n_ + 1)); topeng[nm] = np.isin(lab, 1 + np.nonzero(u > 350)[0])
-        sudah |= topeng[nm]
-    kotak = {}; lubang = sudah.copy(); tepi = lp.gemuk(panel, 16) & ~panel
-    if k in pt.HAPUS: lubang |= lp.poli(UK, *pt.HAPUS[k])
-    if k == 'L5P1':  # latar yang terlihat hanya langit di dalam pipa; pipanya sendiri menjadi lapisan terdepan
-        lub = lp.poli(UK, lp.elips(253, 184, 133, 141)); jari = (asli[..., 0] > 150) & lp.poli(UK, [(160, 262), (225, 262), (225, 325), (160, 325)], [(285, 290), (335, 290), (335, 335), (285, 335)]); pipa = panel & ~(lub & ~lp.gemuk(jari, 2)); c, m = lp.tumbuh(asli, pipa, tepi); kotak['pipa'] = simpan(L, f'{k}-L-pipa', c, m, 0); c = asli.copy(); yy, xx = np.mgrid[0:1024, 0:1536]; u, v = xx % 120, yy % 130; c[:] = asli[36 + np.where(v < 65, v, 129 - v), 862 + np.where(u < 60, u, 119 - u)]; m = panel | tepi; kotak['latar'] = simpan(L, f'{k}-L-latar', c, m, 0)  # langitnya dipinjam dari panel sebelah
-    else:
-        lubang = lp.gemuk(lubang, 5 if k in ('L4P2', 'L4P1') else 7 if k in ('L4P10', 'L5P4', 'L4P6') else 12) & panel if 'kaca' not in P else np.zeros(UK, bool); c = lp.isi_latar(hal, lubang, panel, lp.poli(UK, *pt.TANPA[k]) if k in pt.TANPA else None)
-        if k in pt.MATAHARI: x, y, r, w = pt.MATAHARI[k]; yy, xx = np.mgrid[0:1024, 0:1536] // 3 * 3 + 1; c[lubang & (np.hypot(xx - x, yy - y) < r)] = w
-        c, m = lp.tumbuh(c, panel, tepi); kotak['latar'] = simpan(L, f'{k}-L-latar', c, m, 0)
-    depan = np.zeros(UK, bool)
-    for nm, m in topeng.items():
-        # sambung ke bawah lapisan di depannya, dan sedikit melewati garis panel supaya tidak ada celah saat bergerak
-        ke = (lp.gemuk(m, 14) & depan) | (lp.gemuk(m, 16) & ~panel & ~boleh & ~lp.gemuk(KP, 22) & lp.gemuk(m & panel & ~lp.kurus(panel, 5), 17)) if nm != 'kaca' else lp.gemuk(m, 14)
-        c, mm = lp.tumbuh(asli, m, ke); kotak[nm] = simpan(L, f'{k}-L-{nm}', c, mm); depan |= m
-    for nm, (induk, v) in pt.ANAK.get(k, {}).items():
-        m = lp.poli(UK, v) & topeng[induk]; c, mm = lp.tumbuh(asli, m, lp.gemuk(m, 8)) if nm.startswith('kaca') else (asli, m); kotak[nm] = simpan(L, f'{k}-L-{nm}', c, mm)
-    buka = None
-    if K: m = lp.poli(UK, q) | lp.gemuk(lp.poli(UK, *K), 12); g, _ = cv2.findContours(m.astype('uint8'), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_TC89_L1); g = cv2.approxPolyDP(max(g, key=cv2.contourArea), 1.2, True)[:, 0]; buka = [[float(x - 768), float(y - 512)] for x, y in g]
-    return k, kotak, buka
+def pilihan(k, L, bentuk):
+    o = dict(k=k, L=L, gambar=f'{L}/lembar-{k[1]}.png', bentuk=[(x * 15.36, y * 10.24) for x, y in bentuk], P=pt.P.get(k, {}), inti=pt.INTI.get(k, {}), anak=pt.ANAK.get(k, {}), celah=5 if k in ('L4P2', 'L4P1') else 7 if k in ('L4P10', 'L5P4', 'L4P6') else 12, lebih=1 if k in ('L2P3', 'L1P7', 'L2P1', 'L5P4') else 2)
+    for a, d in (('keluar', KELUAR), ('hapus', pt.HAPUS), ('tanpa', pt.TANPA), ('matahari', pt.MATAHARI), ('keluar_dari', pt.KELUAR_DARI)):
+        if k in d: o[a] = d[k]
+    if k == 'L4P9': o['inti'] = dict(o['inti'], perahu=[pt.P[k]['perahu'][0]])
+    if k == 'L5P3': o['asli'] = f'{D}/lembar-5.png'
+    if k == 'L5P1': o['latar'] = latar_pipa
+    return o
 
 def foto_panel(L):
     """L1P1 dari tambalan.png pada ukuran aslinya: tanah, foto, dan dua tangan"""
@@ -141,14 +113,6 @@ def foto_panel(L):
     def s(nm, m, c): ys, xs = np.nonzero(m); y0, y1, x0, x1 = max(0, ys.min() - 14), min(H, ys.max() + 15), max(0, xs.min() - 14), min(W, xs.max() + 15); Image.fromarray(np.dstack([c, m * 255]).astype('uint8')[y0:y1, x0:x1]).save(f'{L}/L1P1-L-{nm}.png'); return (x0, y0, x1, y1)
     c, m = lp.tumbuh(t, f, lp.gemuk(f, 16) & (mk | mn)); return dict(foto=s('foto', m, c), kiri=s('kiri', mk, t), kanan=s('kanan', mn, t)), (W, H)
 
-ay = lambda kuat, tempo, sumbu='y', fase=0: dict(jenis='ayun', kuat=kuat, tempo=tempo, sumbu=sumbu, fase=fase)
-def Lt(kain=(), alun=None, mundur=(1.09, 1.02), **o): return ('latar', dict(kain=kain, alun=alun, mundur=mundur, **o))
-def Lp(nm, dalam=.14, kain=(), alun=None, **o): return (nm, dict(dalam=dalam, kain=kain, alun=alun, **o))
-RAMBUT = dict(kuat=4, panjang=70, tempo=.55); SYAL = dict(kuat=8, panjang=130, tempo=.75); TAWA = dict(kuat=3.2, panjang=150, tempo=1.7); LAUT = dict(kuat=.8, panjang=60, tempo=.4); TALI = dict(kuat=3, panjang=90, tempo=.5)
-NAPAS = [ay(1.4, .24)]; J_ = lambda jenis, **o: (None, dict(jenis=jenis, **o))
-daun = lambda x0, y0, x1, y1, n=4, besar=15, laju=70: J_('daun', kotak=[x0, y0, x1, y1], n=n, besar=besar, laju=laju)
-kilau = lambda x0, y0, x1, y1, n=30, **o: J_('kilau', kotak=[x0, y0, x1, y1], n=n, **o)
-kt = lambda *v: [dict(t=t, **o) for t, o in v]
 H = {
 'L1P2': [Lt(), daun(480, 60, 980, 300, 4, 26, 110), Lp('kepala', .1, [([(605, 190), (690, 130), (690, 262), (655, 328), (600, 328)], (668, 135)), ([(545, 28), (602, 28), (602, 130), (560, 130)], (604, 70))], dict(TALI, kuat=4), hidup=[ay(2, .22)])],
 'L1P3': [Lt(), daun(930, 60, 1500, 300, 5, 17, 90), Lp('bayu', .16, [([(1080, 130), (1115, 130), (1118, 225), (1080, 225)], (1105, 130)), ([(1215, 135), (1250, 135), (1250, 200), (1210, 200)], (1235, 135)), ([(1072, 80), (1105, 80), (1105, 135), (1072, 135)], (1108, 90))], TALI, hidup=NAPAS)],
@@ -191,38 +155,6 @@ H = {
 'L5P9': [Lt([([(1000, 755), (1300, 755), (1150, 830), (1180, 870), (1000, 940)], None)], dict(kuat=1.4, panjang=36, tempo=.35), mundur=(1.03, 1.01)), kilau(1120, 758, 1185, 850, 26, warna='#ffcf6a', terang='#ffe09a'), kilau(1025, 762, 1125, 915, 34, warna='#ffb652', terang='#ffcf6a')],
 }
 
-def peta(L, nama, kotak, kain, badan):
-    x0, y0, x1, y1 = kotak; m = np.zeros((2, 1024, 1536), 'float32'); yy, xx = np.mgrid[0:1024, 0:1536]
-    for v, akar in kain:
-        q = lp.poli(UK, v)
-        if akar: d = np.hypot(xx - akar[0], yy - akar[1]); w = np.clip(d / max(1, d[q].max()), 0, 1) ** 1.2 * q
-        else: w = q * 1.
-        m[0] = np.maximum(m[0], cv2.GaussianBlur(w.astype('float32'), (0, 0), 5))
-    if badan: m[1] = cv2.GaussianBlur(lp.poli(UK, badan[0]).astype('float32'), (0, 0), 4)
-    Image.merge('RGB', [Image.fromarray((np.clip(x, 0, 1) * 255).astype('uint8')[y0:y1, x0:x1]) for x in m] + [Image.new('L', (x1 - x0, y1 - y0))]).save(f'{L}/peta-{nama}.png')
-
-def isi_panel(k, L, kotak, buka, lama):
-    out = []
-    for nm, o in H[k]:
-        o = dict(o)
-        if nm is None:
-            for a, b in (('x', 768), ('y', 512)):
-                if a in o and o['jenis'] != 'cahaya': o[a] -= b
-            if 'kotak' in o: x0, y0, x1, y1 = o['kotak']; o['kotak'] = [x0 - 768, y0 - 512, x1 - 768, y1 - 512]
-            out.append(o); continue
-        x0, y0, x1, y1 = kotak[nm]; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; px, py = o.pop('piv', None) or ((cx, cy) if nm == 'latar' else (cx, y1)); g = f'{k}-L-{nm}'; l = dict(g=g, tinggi=y1 - y0, x=px - 768, y=py - 512, pivot=[round((px - x0) / (x1 - x0), 4), round((py - y0) / (y1 - y0), 4)])
-        mundur, kain, alun, badan, ling = o.pop('mundur', None), o.pop('kain', ()), o.pop('alun', None), o.pop('badan', None), o.pop('lingkar', None); ks = o.pop('kunci', None)
-        if mundur: ks = [dict(t=0, s=mundur[0]), dict(t=round(lama, 2), s=mundur[1], lengkung='lurus')]
-        if ks: l['kunci'] = [{**q, **({'x': q['x'] + l['x']} if 'x' in q else {}), **({'y': q['y'] + l['y']} if 'y' in q else {})} for q in ks]
-        if kain and alun or badan:
-            peta(L, g, kotak[nm], kain if alun else (), badan); l['peta'] = f'peta-{g}'; l['alun'] = alun or dict(kuat=0)
-            if badan: l['badan'] = [dict(titik=[badan[1][0] - x0, badan[1][1] - y0], ikut=0, ayun=badan[2])]
-        if o.get('dalam') == 0: o.pop('dalam')
-        if ling: l['buka'] = [[round(x - 768, 1), round(y - 512, 1)] for x, y in lp.elips(*ling)]
-        elif buka and nm != 'latar' and nm not in ('berdua',) or buka and k == 'L3P2' and nm != 'latar': l['buka'] = buka
-        out.append({**l, **o})
-    return out
-
 def isi_foto(L, b):
     """L1P1: semua gerak dari contoh yang disetujui"""
     kotak, (W, H_) = foto_panel(L); xs, ys = zip(*b); X, Y = min(xs), min(ys); z = max((max(xs) - X) / W, (max(ys) - Y) / H_); ox, oy = X + ((max(xs) - X) - W * z) * .5, Y + ((max(ys) - Y) - H_ * z) * .35; pus = (X + 239, Y + 150)
@@ -242,7 +174,7 @@ if __name__ == '__main__':
     bentuk = {p['kode']: p['bentuk'] for m in ('buka', 'tutup') for p in c[f'1.1-{m}']['panel']}
     for i in range(1, 6): halaman(i, bentuk).save(f'{L}/lembar-{i}.png')
     Image.open(f'{M}/contoh-gerak/lapisan/daun.png').save(f'{L}/daun.png')
-    with Pool(4) as po: lapis = {k: (a, b) for k, a, b in po.map(potong_sekali, [(k, L, bentuk[k]) for k in H], chunksize=1)}
+    with Pool(4) as po: lapis = {k: (a, b) for k, a, b in po.map(potong_sekali, [pilihan(k, L, bentuk[k]) for k in H], chunksize=1)}
     for nama in ('buka', 'tutup'):
         out = []
         for p in c[f'1.1-{nama}']['panel']:
@@ -253,7 +185,7 @@ if __name__ == '__main__':
             if keluar: sys.exit(f'{k}: kamera keluar dari panel di detik {keluar}')
             if ks[-1]['t'] > lama + .3: print(k, 'kamera lebih lama dari panelnya', ks[-1]['t'], round(lama, 2))
             u = j.utuh(b); isi = [dict(x) for x in lain.get('isi', []) if x['jenis'] != 'daun']; [x.pop('unit', 0) for x in isi]
-            isi = isi_foto(L, b) if k == 'L1P1' else (lambda q: q[:1] + isi + q[1:])(isi_panel(k, L, *lapis[k], lama))
+            isi = isi_foto(L, b) if k == 'L1P1' else (lambda q: q[:1] + isi + q[1:])(isi_panel(H, k, L, *lapis[k], lama))
             x = dict(kode=k, mulai=p['mulai'], selesai=p['selesai'], unit_per_meter=100, halaman=dict(bentuk=[[round(u, 1), round(v, 1)] for u, v in b], pusat=[u['x'], u['y'], u['lebar']]), kamera=dict(kunci=ks, hidup=[dict(jenis='ayun', kuat=1, tempo=.17), dict(jenis='ayun', sumbu='x', kuat=1.2, tempo=.13)]), isi=[dict(g=f'lembar-{k[1]}', tinggi=1024), *isi], subtitle=p['subtitle'])
             if tr[0] != 'potong': x['transisi'] = dict(jenis=tr[0], lama=tr[1])
             if 'momen' in lain: x['momen'] = [dict(t=a, jenis='guncang', kuat=u, lama=v) for a, u, v in lain['momen']]
