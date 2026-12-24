@@ -39,6 +39,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Adegan Gilang (2.1 tengah), halaman pertama: 14 detik gerak berlapis mengikuti narasi pendek. Jet datang dari jauh sampai melintas di atas ibu, dan damar menerjang ke kamera. Alat pemotong lapisannya kini dipakai bersama (`manga/gerak/panel.py`).
 - Cutscene 1.1 (pembuka dan penutup) disetujui dan ditandai siap. Daftarnya kini menunjuk ke versi bergerak, bukan lembar diam.
 - Adegan Gilang utuh, 73 detik, 25 adegan gerak dari empat halaman gambar (`manga/fase-2/2.1-tengah/gerak.py`). Menunggu penilaian.
+- Misi 1.2 bergerak: pembuka lengkap, penutup sampai panel L2P10 (`manga/fase-1/1.2/gerak.py`). Ban lengan Bayu di panel papan nilai dipindah ke lengan kiri lewat kode. Sisanya menunggu halaman loker.
 - Tiga usulan logo baru dari ide "menembus cincin", sebagai vektor halus yang digambar kode (`manga/logo/vektor.py`, hasil SVG di `manga/logo/vektor/`). Belum dipilih, belum dipasang.
 - Teks gambar misi 1.2 ditulis ulang menjadi tiga halaman manga dinamis dengan kamera dan ekspresi per panel (`tools/halaman_cx.py`). Menunggu lembar Mayor Wulan.
 

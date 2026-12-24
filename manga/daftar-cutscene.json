@@ -1811,16 +1811,13 @@
   },
   "1.2-buka": {
    "siap": false,
-   "gambar_lengkap": false,
+   "gambar_lengkap": true,
    "audio_lengkap": true,
+   "gerak": "manga/fase-1/1.2/gerak-buka.json",
    "waktu_dari_suara": true,
    "lama": 47.37,
-   "catatan": [],
-   "gambar": [
-    {
-     "berkas": "manga/fase-1/1.2/lembar-1.png",
-     "ada": false
-    }
+   "catatan": [
+    "belum disetujui pemilik game"
    ],
    "audio": [
     {
@@ -1865,51 +1862,18 @@
      "kode": "L1P1",
      "mulai": 0.0,
      "selesai": 5.75,
-     "masuk": "reveal",
-     "gerak": [
-      "zoom-pelan"
-     ],
      "subtitle": [
       {
        "mulai": 0.0,
        "id": "Tengah malam, di hanggar senjata. Satu lampu neon berkedip.",
        "en": "Midnight, in the weapons hangar. A single neon light flickered."
       }
-     ],
-     "gambar": 0,
-     "bentuk": [
-      [
-       2.0,
-       3.0
-      ],
-      [
-       32.2,
-       3.0
-      ],
-      [
-       27.2,
-       31.49
-      ],
-      [
-       2.0,
-       32.8
-      ]
-     ],
-     "kotak": [
-      2.0,
-      3.0,
-      30.2,
-      29.8
      ]
     },
     {
      "kode": "L1P2",
      "mulai": 5.75,
      "selesai": 15.23,
-     "masuk": "geser",
-     "gerak": [
-      "goyang-halus"
-     ],
      "subtitle": [
       {
        "mulai": 5.75,
@@ -1921,279 +1885,177 @@
        "id": "Yang satu lagi besar sekali.",
        "en": "The other one, enormous."
       }
-     ],
-     "gambar": 0,
-     "bentuk": [
-      [
-       33.8,
-       3.0
-      ],
-      [
-       65.2,
-       3.0
-      ],
-      [
-       69.81,
-       29.27
-      ],
-      [
-       28.82,
-       31.4
-      ]
-     ],
-     "kotak": [
-      28.82,
-      3.0,
-      40.99,
-      28.4
      ]
     },
     {
      "kode": "L1P3",
      "mulai": 15.23,
      "selesai": 20.94,
-     "masuk": "zoom-cepat",
-     "gerak": [
-      "goyang-halus"
-     ],
      "subtitle": [
       {
        "mulai": 15.23,
        "id": "\"Ambil dua saja, jangan semua. Biar kelihatannya dia yang salah hitung.\"",
        "en": "\"Just take two, not all of them. That way it looks like he can't count.\""
       }
-     ],
-     "gambar": 0,
-     "bentuk": [
-      [
-       66.8,
-       3.0
-      ],
-      [
-       98.0,
-       3.0
-      ],
-      [
-       98.0,
-       27.8
-      ],
-      [
-       71.39,
-       29.19
-      ]
-     ],
-     "kotak": [
-      66.8,
-      3.0,
-      31.2,
-      26.19
      ]
     },
     {
      "kode": "L1P4",
      "mulai": 20.94,
      "selesai": 26.16,
-     "masuk": "geser",
-     "gerak": [
-      "diam"
-     ],
      "subtitle": [
       {
        "mulai": 20.94,
        "id": "\"Lang, kalau ketahuan gimana? Ini misil, lho, bukan sandal.\"",
        "en": "\"Lang, what if we get caught? These are missiles, not somebody's flip-flops.\""
       }
-     ],
-     "gambar": 0,
-     "bentuk": [
-      [
-       2.0,
-       35.2
-      ],
-      [
-       25.58,
-       33.97
-      ],
-      [
-       29.89,
-       61.96
-      ],
-      [
-       2.0,
-       60.8
-      ]
-     ],
-     "kotak": [
-      2.0,
-      33.97,
-      27.89,
-      27.99
      ]
     },
     {
      "kode": "L1P5",
      "mulai": 26.16,
      "selesai": 31.1,
-     "masuk": "potong",
-     "gerak": [
-      "diam"
-     ],
      "subtitle": [
       {
        "mulai": 26.16,
        "id": "Yang kurus berhenti. Terdengar tawa kecil, lewat hidung.",
        "en": "The thin one stopped. A little laugh, through the nose."
       }
-     ],
-     "gambar": 0,
-     "bentuk": [
-      [
-       27.17,
-       33.89
-      ],
-      [
-       51.06,
-       32.64
-      ],
-      [
-       47.36,
-       62.69
-      ],
-      [
-       31.5,
-       62.03
-      ]
-     ],
-     "kotak": [
-      27.17,
-      32.64,
-      23.89,
-      30.05
      ]
     },
     {
      "kode": "L1P6",
      "mulai": 31.1,
      "selesai": 35.71,
-     "masuk": "geser",
-     "gerak": [
-      "geser-kanan"
-     ],
      "subtitle": [
       {
        "mulai": 31.1,
        "id": "\"Ketahuan sama siapa? Memangnya ada yang mau percaya omongan Karam?\"",
        "en": "\"Caught by who? You think anybody's going to take Karam's word for it?\""
       }
-     ],
-     "gambar": 0,
-     "bentuk": [
-      [
-       52.67,
-       32.56
-      ],
-      [
-       74.19,
-       31.44
-      ],
-      [
-       78.2,
-       63.97
-      ],
-      [
-       48.95,
-       62.76
-      ]
-     ],
-     "kotak": [
-      48.95,
-      31.44,
-      29.25,
-      32.53
      ]
     },
     {
      "kode": "L1P7",
      "mulai": 35.71,
      "selesai": 42.9,
-     "masuk": "geser",
-     "gerak": [
-      "zoom-pelan"
-     ],
      "subtitle": [
       {
        "mulai": 35.71,
        "id": "Tinggal bayangan yang besar. Lama ia berdiri di depan rak yang kosong dua.",
        "en": "Only the big shadow was left. It stood a long time before the rack with two empty slots."
       }
-     ],
-     "gambar": 0,
-     "bentuk": [
-      [
-       75.78,
-       31.36
-      ],
-      [
-       98.0,
-       30.2
-      ],
-      [
-       98.0,
-       64.8
-      ],
-      [
-       79.81,
-       64.04
-      ]
-     ],
-     "kotak": [
-      75.78,
-      30.2,
-      22.22,
-      34.6
      ]
     },
     {
      "kode": "L1P8",
      "mulai": 42.9,
      "selesai": 47.37,
-     "masuk": "potong",
-     "gerak": [
-      "diam",
-      "hitam"
-     ],
      "subtitle": [
       {
        "mulai": 42.9,
        "id": "Lalu ia mematikan lampu.",
        "en": "Then he turned off the light."
       }
-     ],
-     "gambar": 0,
-     "bentuk": [
-      [
-       2.0,
-       63.2
-      ],
-      [
-       43.09,
-       64.91
-      ],
-      [
-       39.2,
-       97.0
-      ],
-      [
-       2.0,
-       97.0
-      ]
-     ],
-     "kotak": [
-      2.0,
-      63.2,
-      41.09,
-      33.8
      ]
+    }
+   ],
+   "gambar": [
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/G1-L-jangkrik.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/G1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/G1-L-rumput.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/G2-L-besar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/G2-L-kurus.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/G2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/G2-L-rak.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/G3-L-bahu.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/G3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/G3-L-misil.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/G4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/G4-L-peti.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/G4-L-sosok.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/G4-L-teman.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/G5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/G5-L-pelari.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/G6-L-kanan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/G6-L-kiri.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/G6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/G6-L-sosok.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/G7-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/G7-L-tangan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/halaman-gudang.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/peta-G1-L-rumput.png",
+     "ada": true
     }
    ]
   },

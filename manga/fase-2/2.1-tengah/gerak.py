@@ -5,7 +5,6 @@ import json, os, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f'{D}/../../gerak')
 import jalur as j, lapis as lp
 from panel import *
-from multiprocessing import Pool
 
 J, J2 = 'jauh', 'lebih jauh'
 BENTUK = {
@@ -143,22 +142,8 @@ REAKSI = [
 ]
 HALAMAN = [('halaman-berangkat', BERANGKAT), ('halaman-mendekat', URUT), ('halaman-puncak', PUNCAK), ('halaman-reaksi', REAKSI)]
 
-def susun(gambar, urut, L):
-    with Pool(4) as po: lapis = {k: (a, b) for k, a, b in po.map(potong_sekali, [dict(k=k, L=L, gambar=f'{L}/{gambar}.png', bentuk=BENTUK[k], P=P.get(k, {}), batas=6000, **LAIN.get(k, {})) for k in {k[:2] for k, *_ in urut}], chunksize=1)}
-    out = []
-    for k, m, s, tr, kam, guncang, sub in urut:
-        q2 = k[:2]; b = [(x - 768, y - 512) for x, y in BENTUK[q2]]; xs, ys = zip(*b); ks = []
-        for t, q in kam: ks.append(dict(t=t, **(j.utuh(b, 0, 1.05 if q == J else 1.24) if q in (J, J2) else j.dekat(b, (q[0] - 768 - min(xs)) / (max(xs) - min(xs)), (q[1] - 512 - min(ys)) / (max(ys) - min(ys)), q[2], 0))))
-        keluar = j.periksa(b, ks)
-        if keluar: sys.exit(f'{k}: kamera keluar dari panel di detik {keluar}')
-        u = j.utuh(b); x = dict(kode=k, mulai=m, selesai=s, unit_per_meter=100, halaman=dict(bentuk=[[round(x, 1), round(y, 1)] for x, y in b], pusat=[u['x'], u['y'], u['lebar']]), kamera=dict(kunci=ks), isi=[dict(g=gambar, tinggi=1024), *isi_panel({q2: H[k]}, q2, L, *lapis[q2], s - m)], subtitle=[dict(mulai=t, id=a, en=c) for t, a, c in sub])
-        if tr[0] != 'potong': x['transisi'] = dict(jenis=tr[0], lama=tr[1])
-        if guncang: x['momen'] = [dict(t=a, jenis='guncang', kuat=c, lama=d) for a, c, d in guncang]
-        out.append(x)
-    return out
-
 if __name__ == '__main__':
     L = f'{D}/lapisan'; os.makedirs(L, exist_ok=True); Image.open(f'{D}/../../contoh-gerak/lapisan/daun.png').save(f'{L}/daun.png'); out = []
-    for n, urut in HALAMAN: Image.open(f'{D}/{n}.png').convert('RGB').save(f'{L}/{n}.png'); out += susun(n, urut, L)
+    for n, urut in HALAMAN: Image.open(f'{D}/{n}.png').convert('RGB').save(f'{L}/{n}.png'); out += susun(n, urut, L, BENTUK, P, LAIN, H)
     for a, b in zip(out, out[1:]): assert abs(a['selesai'] - b['mulai']) < .01, (a['kode'], b['kode'])
     open(f'{D}/gerak.json', 'w').write('{"suara":"manga/fase-2/2.1-tengah/vo/tengah.mp3","panel":[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False, default=float) for x in out) + '\n]}\n'); print(len(out), 'panel,', out[0]['mulai'], 'sampai', out[-1]['selesai'])
