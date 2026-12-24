@@ -16,6 +16,8 @@ export interface CutsceneHost {
   signal: AbortSignal
   /** false = adegan ini belum boleh dilewati atau dipercepat */
   free: boolean
+  /** true = adegan lain langsung menyusul: gambar terakhirnya ditahan sampai adegan itu mulai */
+  stay?: boolean
 }
 /** kembalikan janji yang selesai saat adegan habis, atau null kalau adegan ini belum punya halaman. Janji yang ditolak = adegan diulang sebagai teks */
 export type CutscenePlayer = (host: CutsceneHost) => Promise<void> | null
@@ -42,7 +44,7 @@ const DARK = ['0-prolog', '1.2-buka', '1.3-tutup', '1.4-tutup', '2.1-tutup', '2.
 
 const HOLD = 700
 /** selesai saat adegan habis atau dilewati (tombol Lewati, atau tahan layar). Hasilnya false kalau pemutarnya gagal dan `strict`; tanpa strict adegannya diulang sebagai teks */
-export function playCutscene(id: CutsceneId, layer: HTMLElement, life: AbortSignal, { free = true, strict = false } = {}): Promise<boolean> {
+export function playCutscene(id: CutsceneId, layer: HTMLElement, life: AbortSignal, { free = true, strict = false, stay = false } = {}): Promise<boolean> {
   return new Promise(done => {
     const stop = new AbortController(), root = document.createElement('div'), skip = document.createElement('button'), { signal } = stop
     let timer = 0, good = true
@@ -54,7 +56,7 @@ export function playCutscene(id: CutsceneId, layer: HTMLElement, life: AbortSign
       layer.append(skip); layer.addEventListener('pointerdown', () => { clearTimeout(timer); timer = window.setTimeout(end, HOLD) }, { signal })
       for (const e of ['pointerup', 'pointercancel']) layer.addEventListener(e, () => clearTimeout(timer), { signal })
     }
-    const host = { id, root, signal, free }, inner = new AbortController(); signal.addEventListener('abort', () => inner.abort())
+    const host = { id, root, signal, free, stay }, inner = new AbortController(); signal.addEventListener('abort', () => inner.abort())
     // pemutar yang gagal (berkas tidak termuat) tidak boleh menghilangkan adegannya
     ;(player({ ...host, signal: inner.signal })?.catch(() => { if (signal.aborted) return; inner.abort(); if (strict) { good = false; return } root.replaceChildren(); root.className = 'cs-root'; return standIn(host) }) ?? standIn(host)).then(end, end)
   })

@@ -63,7 +63,7 @@ export function load(host: MissionHost): MissionStage | null {
       fx.land(SHED.x, y, SHED.z); for (const [dx, dz] of [[-26, 10], [24, -14], [6, 26]]) fx.land(SHED.x + dx, y + 6, SHED.z + dz)
       boom('kill', [SHED.x, y, SHED.z]); rig.shake = 1; buzz([160, 40, 220]); msg(t('m12.blast'), true, 1.8); say(['1.2-09'], true)
     },
-    done: () => { out = 0.01; beep(880, 0.2, 0.05, 1760); buzz([40, 40, 80]); say(['1.2-10']); hud.classList.remove('on') },
+    done: () => { host.scene.warm('1.2-tutup', true); out = 0.01; beep(880, 0.2, 0.05, 1760); buzz([40, 40, 80]); say(['1.2-10']); hud.classList.remove('on') },
     empty: () => { out = -1.4; beep(330, 0.4, 0.06, 110); buzz([120, 60, 120]) },
   }
 

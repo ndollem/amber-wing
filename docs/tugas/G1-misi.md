@@ -289,3 +289,12 @@ Bahannya dijelaskan di `manga/GERAK.md` branch sesi manga. `tools/ambil-manga.py
 **Diuji.** Tes permanen di `uji.ts` untuk lima misi di tiga laju gambar; gagal di kode lama. `elangHP` di `tools/misi.cjs`: pindah aplikasi, dan kartu grafis yang dilepas lalu kembali di awal babak B. `elangPilih`: memilih babak.
 
 **Akibat.** Kesulitan Kadet praktis tetap. Untuk pemain yang sering terlambat menjawab, 1.3 di Ace menjadi lebih berat (pilot goyah 14 dari 20 menjadi 9 dari 20).
+
+### Adegan menyatu dengan permainan (2026-12-25)
+**Cara kerjanya.** `warmManga(id)` mengambil bahan; `warmManga(id, true)` juga menyiapkan kanvas dan mesin gambarnya (`prepareGerak`, satu pada satu waktu). `showGerak` menampilkan panggung dengan peleburan 0,6 detik. Saat selesai atau dilewati, gambar terakhirnya disalin ke `.mg-ghost` dan memudar 0,8 detik di atas permainan yang sudah berjalan. `stay` menahan gambar itu kalau adegan lain menyusul (Prolog ke 1.1).
+
+**Per misi.** `seamless` di `missions.ts` (sekarang hanya 1.2) melewati lembar misi sesudah pembuka. `REMADE` di `story/main.ts` berisi adegan yang dihitung baru karena versinya diganti. `rig.ease = 1` memperlambat permainan sesaat; dipakai 2.1.
+
+**Diuji.** `mulus` di `tools/misi.cjs`, dan rekaman bingkai ketiga peralihan di ukuran HP. Adegan Gilang mulai dalam 0,4 detik di mesin tanpa kartu grafis.
+
+**Belum beres.** Belum dicoba di HP sungguhan: memori dua mesin gambar yang hidup bersama selama sekitar 24 detik sebelum adegan Gilang, dan halusnya peralihan suara.

@@ -4,6 +4,13 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Adegan menyatu dengan permainan
+- Cutscene 1.2 dan adegan Gilang memakai versi terakhir yang disetujui pemilik game (commit 1532fca), termasuk gambar baru Raka mengikat tali sepatu.
+- Adegan bergerak sekarang melebur masuk dan keluar dari gambar permainan. Tidak ada lagi layar hitam: selama menunggu, yang terlihat adalah permainan yang berhenti.
+- Bahan dan mesin gambarnya disiapkan selama terbang, jadi adegan Gilang mulai seketika.
+- Pembuka 1.2 langsung menyambung ke terbang, dan penutupnya menyambung dari akhir misi. Penutup 1.2 diputar walaupun versi teksnya pernah ditonton.
+- Sesudah adegan Gilang, permainan mulai pelan selama 1,6 detik, dan jempol yang masih menempel tidak membelokkan jet. Suara narator dan musik memudar.
+
 ### Macet karena tembakan yang tersangkut, dan memilih babak di 2.4
 - Tembakan musuh yang tidak dijawab bisa menempel di belakang jet selamanya. Di 2.4 babak B itu membuat misi macet, terutama di HP yang gambarnya lambat. Dibetulkan juga di 1.3, 2.2, dan 2.3. Sekarang tembakan selalu sampai, dan lamanya sama di 60, 30, maupun 20 gambar per detik.
 - Lembar misi 2.4 punya pilihan "Mulai dari babak". Babak terjauh yang pernah dicapai tersimpan di perangkat. Bintang kedua hanya bisa didapat kalau mulai dari babak 1.

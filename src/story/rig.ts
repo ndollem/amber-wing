@@ -50,6 +50,7 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
 
   const rig = {
     camera, renderer, el, scene, uniforms, jet, fx, input, time: 0, shake: 0, paused: false,
+    /** 1..0: permainan mulai pelan lalu ke laju biasa, sesudah adegan di tengah misi */ ease: 0,
     /** tulisan besar sesaat di tengah atas */
     msg(text: string, good: boolean, sec = 1.2) { const m = $('msg'); m.textContent = text; m.className = good ? 'good' : 'bad'; sayT = sec },
     get talking() { return sayT > 0 },
@@ -109,7 +110,7 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
       let last = performance.now(), frames = 0, mark = last, slow = 0, quality = 2
       requestAnimationFrame(function frame(now) {
         if (signal.aborted) return
-        const stop = rig.paused || !$('panel').hidden, dt = stop ? 0 : Math.min(0.05, Math.max(0, now - last) / 1000); last = now
+        const stop = rig.paused || !$('panel').hidden, real = stop ? 0 : Math.min(0.05, Math.max(0, now - last) / 1000), dt = real * (1 - 0.7 * rig.ease); last = now; rig.ease = Math.max(0, rig.ease - real / 1.6)
         if (dt) for (let k = 0; k < o.speed; k++) { rig.time += dt; uniforms.uTime.value = rig.time; o.step(dt) }
         if (document.body.classList.contains('ms-manga')) { requestAnimationFrame(frame); return } // tertutup penuh oleh cutscene: jangan menguras baterai
         o.frame(); frames++

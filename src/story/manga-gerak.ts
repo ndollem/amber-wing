@@ -5,7 +5,7 @@ import { currentLang, t } from '../i18n'
 import { hiss, hush } from '../sound'
 import { logo } from '../logo'
 import type { CutsceneHost } from './cutscene'
-import { makeClock, sound } from './manga-jam'
+import { blobs, makeClock, sound } from './manga-jam'
 
 interface PanelGerak { kode: string; mulai: number; selesai: number; subtitle: { mulai: number; id: string; en: string }[]; /** judul besar mulai detik t sejak panel mulai */ judul?: { t: number; teks: string }; /** desis siaran radio: kerasnya pada detik t. pilihan = hanya percobaan di halaman contoh, tidak dibunyikan di game */ desis?: { kunci: { t: number; v: number }[]; pilihan?: boolean }; [k: string]: unknown }
 /** dibuat tools/ambil-manga.py dari gerak.json dan daftar-cutscene.json */
@@ -27,10 +27,35 @@ function engine(src: string) {
   return p
 }
 
-/** ambil semua berkasnya ke tembolok browser lebih dulu, supaya adegan di tengah misi langsung mulai */
+/** gambar yang sudah diambil. Disimpan supaya browser memakainya lagi tanpa mengunduh ulang, apa pun aturan tembolok servernya */
+const images = new Map<string, HTMLImageElement[]>()
+const packs = new Map<string, Promise<Paket>>()
+const pack = (src: string) => { let p = packs.get(src); if (!p) { p = fetch(src).then(r => { if (!r.ok) throw new Error(src); return r.json() as Promise<Paket> }); packs.set(src, p); p.catch(() => packs.delete(src)) } return p }
+/** tahap 1, jauh sebelum adegannya: ambil semua berkasnya */
 export async function warmGerak(src: string) {
-  try { const p = await (await fetch(src)).json() as Paket; await Promise.all([p.mesin, ...Object.values(p.gambar), ...p.audio.map(a => a.berkas)].map(async f => { await (await fetch(f)).blob() })) } catch { /* nanti dicoba lagi saat diputar */ }
+  if (images.has(src)) return
+  try {
+    const p = await pack(src), list: HTMLImageElement[] = []; images.set(src, list); void engine(p.mesin).catch(() => {})
+    for (const a of p.audio) if (!blobs.has(a.berkas)) { const b = fetch(a.berkas).then(r => { if (!r.ok) throw new Error(a.berkas); return r.blob() }); blobs.set(a.berkas, b); b.catch(() => blobs.delete(a.berkas)) }
+    await Promise.all(Object.values(p.gambar).map(f => new Promise<void>((ok, no) => { const i = new Image(); i.onload = () => ok(); i.onerror = () => no(new Error(f)); i.src = f; list.push(i) })))
+  } catch { images.delete(src) /* nanti dicoba lagi saat diputar */ }
 }
+interface Siap { p: Paket; m: Mesin; voices: HTMLAudioElement[]; canvas: HTMLCanvasElement; life: AbortController }
+let next: { src: string; life: AbortController; made: Promise<Siap> } | null = null
+/** tahap 2, sesaat sebelum adegannya: mesin gambar dan suaranya disiapkan, supaya adegan bisa dimulai seketika. Hanya satu yang disiapkan pada satu waktu */
+export function prepareGerak(src: string) {
+  if (next?.src === src) return next.made
+  dropGerak(); const life = new AbortController(), canvas = document.createElement('canvas'); canvas.className = 'mg-gerak'
+  const made = (async () => {
+    const p = await pack(src); await Promise.all((images.get(src) ?? []).map(i => i.decode().catch(() => {}))) // diurai di luar jalur utama, supaya jet tidak tersendat
+    const make = await engine(p.mesin); if (life.signal.aborted) throw new Error('dibatalkan')
+    const m = make(canvas, p.gambar, p.amplop), [voices] = await Promise.all([Promise.all(p.audio.map(a => sound(a.berkas, life.signal))), m.siap]); return { p, m, voices, canvas, life }
+  })()
+  const mine = { src, life, made }; next = mine; made.catch(() => { if (next === mine) next = null }); return made
+}
+const free3D = (c: HTMLCanvasElement) => c.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext()
+/** lepaskan yang sudah disiapkan tetapi tidak jadi diputar */
+export function dropGerak() { const n = next; next = null; if (!n) return; n.life.abort(); n.made.then(s => free3D(s.canvas), () => {}) }
 
 /** keras desis radio pada detik t, dengan pasang surut pelan seperti siaran jauh */
 export function hissAt(panel: PanelGerak[], t: number) {
@@ -40,26 +65,36 @@ export function hissAt(panel: PanelGerak[], t: number) {
   return (a.v + (b.t > a.t ? ((b.v - a.v) * (u - a.t)) / (b.t - a.t) : 0)) * (0.8 + 0.2 * Math.sin(t * 2.1) * Math.sin(t * 5.3))
 }
 
-export async function showGerak({ root, signal, free }: CutsceneHost, src: string) {
-  const canvas = document.createElement('canvas'), text = document.createElement('p'), title = document.createElement('p')
-  canvas.className = 'mg-gerak'; text.className = 'mg-text'; title.className = 'mg-title'; root.className += ' mg'; logo(title); title.style.opacity = '0'; root.append(canvas, title, text)
-  let files: string[] = []
-  const load = async () => {
-    const r = await fetch(src, { signal }); if (!r.ok) throw new Error(src); const p = await r.json() as Paket; files = [...Object.values(p.gambar), ...p.audio.map(a => a.berkas)]
-    const make = await engine(p.mesin), m = make(canvas, p.gambar, p.amplop), [voices] = await Promise.all([Promise.all(p.audio.map(a => sound(a.berkas, signal))), m.siap]); return { p, m, voices }
-  }
+/** gambar terakhir sebuah adegan, dilebur ke permainan yang sudah berjalan di bawahnya */
+let ghost: HTMLElement | null = null
+const melt = () => { const g = ghost; ghost = null; if (!g) return; requestAnimationFrame(() => requestAnimationFrame(() => g.classList.add('off'))); setTimeout(() => g.remove(), 1100) }
+
+export async function showGerak({ root, signal, free, stay }: CutsceneHost, src: string) {
+  // panggungnya tembus pandang sampai gambar pertama siap: yang terlihat selama menunggu adalah permainan yang berhenti, bukan layar hitam
+  const stage = document.createElement('div'), text = document.createElement('p'), title = document.createElement('p'), wait = document.createElement('p')
+  stage.className = 'mg-stage'; text.className = 'mg-text'; wait.className = 'mg-text mg-wait'; title.className = 'mg-title'; root.className += ' mg'; logo(title); title.style.opacity = '0'; root.append(stage, wait)
   // bahannya bisa puluhan MB: tunggu selama unduhannya masih maju, dan menyerah hanya kalau 20 detik tidak ada kemajuan
-  let watch = 0; const stuck = new Promise<never>((_, no) => {
+  let watch = 0, files: string[] = []; void pack(src).then(p => { files = [...Object.values(p.gambar), ...p.audio.map(a => a.berkas)] }, () => {})
+  const stuck = new Promise<never>((_, no) => {
     let done = -1, at = performance.now(); performance.setResourceTimingBufferSize?.(2000); const t0 = at
     watch = window.setInterval(() => {
       const now = performance.now(), n = files.filter(f => performance.getEntriesByName(new URL(f, document.baseURI).href).length).length; if (n !== done) { done = n; at = now }
-      if (now - t0 > 1200) text.textContent = `${t('story.loading')} ${files.length ? Math.round((n / files.length) * 100) : 0}%`
+      if (now - t0 > 1200) wait.textContent = `${t('story.loading')} ${files.length ? Math.round((n / files.length) * 100) : 0}%`
       if (now - at > 20000) no(new Error('unduhan berhenti'))
     }, 250)
   })
-  const { p, m, voices } = await Promise.race([load(), stuck]).finally(() => clearInterval(watch)); if (signal.aborted) return; text.textContent = ''
-  hush(true); document.body.classList.add('ms-manga')
-  signal.addEventListener('abort', () => { hush(false); hiss(0); document.body.classList.remove('ms-manga'); canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext() })
+  const { p, m, voices, canvas, life } = await Promise.race([prepareGerak(src), stuck]).catch(e => { dropGerak(); throw e }).finally(() => clearInterval(watch))
+  if (signal.aborted) return // dilewati sebelum mulai: yang sudah disiapkan disimpan untuk kali berikutnya
+  next = null; wait.remove(); stage.append(canvas, title, text); hush(true); let cover = 0, failed = false
+  signal.addEventListener('abort', () => {
+    clearTimeout(cover); hush(false); hiss(0); document.body.classList.remove('ms-manga')
+    // salin gambar terakhir ke atas permainan, lalu lebur. Mesinnya baru dilepas sesudah itu
+    if (!failed && !lost && canvas.width) try {
+      draw(); const g = document.createElement('div'), c = document.createElement('canvas'); c.width = canvas.width; c.height = canvas.height; c.getContext('2d')!.drawImage(canvas, 0, 0); c.className = 'mg-gerak'; c.style.cssText = canvas.style.cssText
+      ghost?.remove(); g.className = 'mg-ghost'; g.append(c); ghost = g; root.parentElement?.before(g); if (!stay) melt(); else setTimeout(() => { if (ghost === g) melt() }, 8000)
+    } catch { /* tanpa peleburan */ }
+    life.abort(); free3D(canvas); images.delete(src); for (const a of p.audio) blobs.delete(a.berkas)
+  })
   let lost = false; canvas.addEventListener('webglcontextlost', () => { lost = true }, { signal })
   const clock = makeClock({ root, signal, voices, audio: p.audio, panel: p.panel, lama: p.lama, free })
   const draw = () => {
@@ -67,7 +102,7 @@ export async function showGerak({ root, signal, free }: CutsceneHost, src: strin
     title.style.opacity = String(Math.min(1, Math.max(0, u / 0.9)))
     const line = u >= 0 ? '' : q.subtitle.filter(s => s.mulai <= t).pop()?.[currentLang()] ?? ''; if (text.textContent !== line) text.textContent = line
   }
-  const still = new URLSearchParams(location.search).get('detik'); if (still !== null) { clock.freeze(Number(still)); draw(); document.body.dataset.ready = JSON.stringify({ t: Number(still) }); return new Promise<void>(() => {}) }
+  const still = new URLSearchParams(location.search).get('detik'); if (still !== null) { clock.freeze(Number(still)); stage.style.transition = 'none'; stage.classList.add('on'); draw(); document.body.dataset.ready = JSON.stringify({ t: Number(still) }); return new Promise<void>(() => {}) }
   // HP yang tidak kuat: gambar di kanvas yang lebih kecil lalu dibesarkan. Mesinnya mengikuti ukuran kanvas, jadi susunan gambarnya tetap sama
   let soft = 0, last = 0, count = 0, from = 0; const pace = (now: number) => {
     if (now - last > 400) { from = now; count = 0 } last = now; count++ // layar baru menyala lagi, atau baru mulai
@@ -75,13 +110,13 @@ export async function showGerak({ root, signal, free }: CutsceneHost, src: strin
     const fps = ((count - 1) * 1000) / (now - from); from = now; count = 1; if (fps < 24 && soft < SOFT.length) { const k = SOFT[soft++]; canvas.style.width = `${111 * k}%`; canvas.style.height = `${114 * k}%`; canvas.style.transform = `translate(-50%, -50%) scale(${1 / k})` }
     root.dataset.fps = `${Math.round(fps)}/${soft}`
   }
-  clock.seek(0)
+  clock.seek(0); draw(); requestAnimationFrame(() => stage.classList.add('on')); cover = window.setTimeout(() => { document.body.classList.add('ms-manga'); melt() }, 650) // sesudah tertutup penuh, permainan tidak perlu digambar
   await new Promise<void>((done, fail) => {
     signal.addEventListener('abort', () => done())
     requestAnimationFrame(function frame(now) {
       if (signal.aborted) return; clock.tick(now); hiss(document.hidden ? 0 : hissAt(p.panel, clock.t)); root.dataset.t = clock.t.toFixed(2); if (clock.t >= p.lama + 0.4) return done()
       // kartu grafis kehabisan memori di tengah jalan: suara tetap jalan, dan adegan tidak pernah membuat pemain terjebak
-      try { if (!lost) draw(); pace(now) } catch (e) { return fail(e) }
+      try { if (!lost) draw(); pace(now) } catch (e) { failed = true; return fail(e) }
       requestAnimationFrame(frame)
     })
   })

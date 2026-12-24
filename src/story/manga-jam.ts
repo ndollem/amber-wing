@@ -2,10 +2,14 @@
 // Dipakai pemutar lembar (manga.ts) dan pemutar panel bergerak (manga-gerak.ts).
 import { prefs } from '../sound'
 
+/** suara yang sudah diambil lebih awal */
+export const blobs = new Map<string, Promise<Blob>>()
+/** pelankan sampai diam, supaya kalimat narator tidak terpotong kasar */
+const fade = (v: HTMLAudioElement) => { if (v.paused) return; const from = v.volume; let k = 1; const id = setInterval(() => { k -= 0.1; if (k <= 0) { clearInterval(id); v.pause() } else v.volume = from * k }, 30) }
 /** dimuat utuh dulu sebagai blob: melompat ke tengah rekaman gagal kalau servernya tidak mendukung permintaan sebagian */
 export async function sound(src: string, signal: AbortSignal) {
-  const r = await fetch(src, { signal }); if (!r.ok) throw new Error(src)
-  const u = URL.createObjectURL(await r.blob()), v = new Audio(); signal.addEventListener('abort', () => URL.revokeObjectURL(u))
+  const b = await (blobs.get(src) ?? fetch(src, { signal }).then(r => { if (!r.ok) throw new Error(src); return r.blob() }))
+  const u = URL.createObjectURL(b), v = new Audio(); signal.addEventListener('abort', () => setTimeout(() => URL.revokeObjectURL(u), 2000))
   await new Promise<void>((ok, no) => { v.addEventListener('loadedmetadata', () => ok(), { once: true }); v.onerror = () => no(new Error(src)); v.src = u; v.load() }); return v
 }
 export const late = (ms: number) => new Promise<never>((_, no) => setTimeout(() => no(new Error('terlalu lama')), ms))
@@ -23,7 +27,7 @@ export function makeClock({ root, signal, voices, audio, panel, lama, free, wait
     const v = voices[k], pos = at - audio[k].mulai; if (pos >= v.duration) return
     v.currentTime = pos; v.volume = prefs.sfxOn ? Math.min(1, prefs.sfx * 1.1) : 0; playing = k; v.play().catch(() => { if (!signal.aborted) { mute = true; playing = -1 } })
   }
-  signal.addEventListener('abort', () => { for (const v of voices) v.pause() })
+  signal.addEventListener('abort', () => voices.forEach(fade))
   document.addEventListener('visibilitychange', () => { if (document.hidden) voices.forEach(v => v.pause()); else { last = performance.now(); seek(t) } }, { signal })
   // sentuhan singkat = panel berikutnya; tahan = lewati semuanya (diurus cutscene.ts)
   let down = 0; const next = () => { const i = panelAt(t); if (i + 1 < panel.length) seek(panel[i + 1].mulai); else t = lama + 9 }

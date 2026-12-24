@@ -5,7 +5,7 @@ import { onLang, t, type Key } from '../i18n'
 import { beep } from '../sound'
 import { $, wirePanel } from '../stage'
 import { cutsceneReady, playCutscene } from './cutscene'
-import { loadManga, saidInManga, warmManga } from './manga'
+import { dropManga, loadManga, saidInManga, warmManga } from './manga'
 import { BEFORE, MISSIONS, OPEN_ALL, phaseOf, type Mission, type MissionStage, type Outcome } from './missions'
 import { makeRadio } from './radio'
 import { markPart, reached, markSeen, progress, saveResult, seen } from './save'
@@ -31,18 +31,22 @@ export function startStory(signal: AbortSignal, leave: () => void) {
   }
   const levels = () => { const r = row('ms-levels', ...LEVELS.map(l => { const b = button(t(`level.${l}`), () => { setLevel(l); paint?.() }); b.setAttribute('aria-pressed', String(l === level())); return b })); r.setAttribute('role', 'group'); r.setAttribute('aria-label', t('level')); return r }
   const stars = (mask: number) => { const n = el('span', 'ms-stars'); for (let i = 0; i < 3; i++) n.append(el('i', mask & (1 << i) ? 'on' : '', '★')); return n }
-  const scene = async (id: string) => { show('cut', () => []); await playCutscene(id, layer, signal); if (!signal.aborted) markSeen(id); return !signal.aborted }
+  /** adegan yang sudah diganti versi bergerak dihitung sebagai adegan baru, walaupun versi teksnya pernah ditonton */
+  const REMADE = ['1.2-buka', '1.2-tutup'], key = (id: string) => (REMADE.includes(id) && cutsceneReady(id) ? `${id}@2` : id), watched = (id: string) => seen(key(id))
+  /** lepaskan jempol yang masih menempel, supaya jet tidak langsung berbelok saat kendali kembali */
+  const letGo = () => dispatchEvent(new Event('blur'))
+  const scene = async (id: string, stay = false) => { show('cut', () => []); letGo(); await playCutscene(id, layer, signal, { stay }); letGo(); if (!signal.aborted) markSeen(key(id)); return !signal.aborted }
 
   /** adegan di tengah misi: baru bisa dilewati kalau sudah pernah ditonton */
   async function middle(id: string) {
-    const own = life.signal; stage?.pause(true); show('cut', () => []); const ok = await playCutscene(id, layer, signal, { free: seen(id), strict: true })
+    const own = life.signal; stage?.pause(true); show('cut', () => []); letGo(); const ok = await playCutscene(id, layer, signal, { free: seen(id), strict: true })
     if (signal.aborted || own.aborted) return false
-    if (ok) markSeen(id); stage?.pause(false); show('', null); return ok
+    if (ok) markSeen(id); letGo(); stage?.pause(false); show('', null); return ok
   }
 
   // --- layar
   function board() {
-    stage?.idle(); const phase = phaseOf(mission.id)
+    dropManga(); stage?.idle(); const phase = phaseOf(mission.id)
     show('board', () => [
       row('ms-head', button(t('story.back'), leave, 'ms-back'), el('h2', '', t(`story.phase${phase}`)), levels()),
       row('ms-cards', ...MISSIONS.map((m, i) => {
@@ -59,10 +63,10 @@ export function startStory(signal: AbortSignal, leave: () => void) {
   }
   /** pilih misi: cutscene diputar sendiri pertama kali, sesudahnya lewat tombol di lembar misi */
   async function enter() {
+    const first = BEFORE[mission.id], opening = `${mission.id}-buka`; if (!watched(opening) && !(first && !seen(first))) warmManga(opening, true) // selagi dunianya dimuat
     if (!(await open())) return
-    const first = BEFORE[mission.id], opening = `${mission.id}-buka`
-    if (first && !seen(first)) { setTimeout(() => warmManga(opening), 8000); if (!(await scene(first))) return } // bahan pembuka diambil selama Prolog diputar
-    if (!seen(opening) && !(await scene(opening))) return
+    if (first && !seen(first)) { setTimeout(() => warmManga(opening), 8000); if (!(await scene(first, !watched(opening) && cutsceneReady(opening)))) return } // bahan pembuka diambil selama Prolog diputar
+    if (!watched(opening)) { if (!(await scene(opening))) return; if (mission.seamless && cutsceneReady(opening)) return fly(false) }
     briefing()
   }
   /** babak yang dipilih di lembar misi */
@@ -79,7 +83,7 @@ export function startStory(signal: AbortSignal, leave: () => void) {
         row('ms-acts', button(t('story.back'), board), button(t('story.watch'), async () => { if (await scene(`${mission.id}-buka`)) briefing() }), button(t('story.fly'), () => fly(false, part), 'go'))),
     ])
   }
-  function fly(quick: boolean, from = 0) { warmManga(`${mission.id}-tutup`); stage?.start(level(), quick, from); show('', null) }
+  function fly(quick: boolean, from = 0) { if (!watched(`${mission.id}-tutup`)) warmManga(`${mission.id}-tutup`); stage?.start(level(), quick, from); show('', null) }
   function pause() {
     if (!flying || !$('ms-hud').classList.contains('on')) return // sesudah finis tidak ada jeda, supaya hasilnya pasti tersimpan
     stage?.pause(true)
@@ -90,8 +94,11 @@ export function startStory(signal: AbortSignal, leave: () => void) {
   }
   async function won(o: Outcome) {
     const close = `${mission.id}-tutup`, record = saveResult(mission.id, o.stars, o.time)
-    stage?.idle()
-    if (!seen(close) && !(await scene(close))) return
+    // penutup bergerak menyambung dari gambar terakhir misinya; latar menu baru dipasang di baliknya
+    const moving = !watched(close) && cutsceneReady(close); if (moving) stage?.pause(true); else stage?.idle()
+    const after = MISSIONS[MISSIONS.indexOf(mission) + 1]; if (after?.load && !watched(`${after.id}-buka`)) setTimeout(() => warmManga(`${after.id}-buka`), 4000)
+    if (!watched(close) && !(await scene(close))) return
+    if (moving) stage?.idle()
     const at = MISSIONS.indexOf(mission), next = MISSIONS[at + 1]
     show('done', () => [
       el('h2', '', t(mission.id === '1.5' ? 'story.phaseEnd' : 'story.done')), el('p', '', `${mission.id}  ${t(`m${mission.id}` as Key)}, ${t(`level.${level()}`)}`),
@@ -115,7 +122,7 @@ export function startStory(signal: AbortSignal, leave: () => void) {
     return !!stage
   }
 
-  signal.addEventListener('abort', () => { life.abort(); radio.clear(); show('', null); document.body.classList.remove('ms-fly'); layer.replaceChildren(); layer.className = ''; $('ms-world').replaceChildren(); $('ms-hud').className = '' })
+  signal.addEventListener('abort', () => { dropManga(); document.querySelectorAll('.mg-ghost').forEach(n => n.remove()); life.abort(); radio.clear(); show('', null); document.body.classList.remove('ms-fly'); layer.replaceChildren(); layer.className = ''; $('ms-world').replaceChildren(); $('ms-hud').className = '' })
   pauseBtn.addEventListener('click', pause, { signal })
   addEventListener('keydown', e => { if (e.code === 'Escape' && !e.repeat) pause() }, { signal })
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause() }, { signal }) // telepon masuk atau pindah aplikasi
