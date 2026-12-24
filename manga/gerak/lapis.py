@@ -101,6 +101,25 @@ def isi_searah(a, lubang, panel, tanpa=None, alur=None):
         jr, tb, k0, k1, gl = alur; y, x = np.nonzero(buta); y3, x3 = y // 2 * 2, x // 2 * 2; m = k0 + (k1 - k0) * (x3 - xa) / (xb - xa); u = (x3 - m * (y3 - ys.min())) % jr; o[y[u < tb], x[u < tb]] = o[y[u < tb], x[u < tb]] * gl
     return o
 
+def isi_arah(a, lubang, panel, arah, jauh=500):
+    """isi lubang dengan meneruskan warna di sepanjang satu arah dari kedua sisinya. arah(y, x) mengembalikan (dx, dy); (1, kemiringan) untuk rel, papan, dan lantai, (0, 1) untuk lengan yang tertutup"""
+    H, W = lubang.shape; tahu = panel & ~lubang; y, x = np.nonzero(lubang & panel); dx, dy = (np.broadcast_to(np.asarray(v, 'float32'), y.shape) for v in arah(y, x)); hasil = []; o = a.copy()
+    for t in (-1, 1):
+        d_ = np.full(len(y), 9999.); w = np.zeros((len(y), 3), 'float32'); aktif = np.ones(len(y), bool)
+        for d in range(1, jauh):
+            i = np.nonzero(aktif)[0]
+            if not len(i): break
+            Y, X = np.round(y[i] + t * d * dy[i]).astype(int), np.round(x[i] + t * d * dx[i]).astype(int); ok = (Y >= 0) & (Y < H) & (X >= 0) & (X < W); aktif[i[~ok]] = False; i, Y, X = i[ok], Y[ok], X[ok]; k = tahu[Y, X]; i, Y, X = i[k], Y[k], X[k]
+            Y2, X2 = np.round(Y + t * 2 * dy[i]).astype(int).clip(0, H - 1), np.round(X + t * 2 * dx[i]).astype(int).clip(0, W - 1); b = tahu[Y2, X2]; w[i] = np.where(b[:, None], a[Y2, X2], a[Y, X]); d_[i] = d; aktif[i] = False
+        hasil.append((d_, w))
+    (da, wa), (db, wb) = hasil; t = (da / (da + db))[:, None]; ada = np.minimum(da, db) < 9999; o[y[ada], x[ada]] = (wa * (1 - t) + wb * t)[ada]; return o
+
+def pulih_bayangan(a, bayang, dinding, lubang, panel):
+    """dinding beralur di balik bayangan: warnanya diteruskan mulus dari dinding yang terang, alurnya dibaca dari garis samar di dalam bayangan itu sendiri"""
+    L_ = a.astype('float32').sum(2); luas = lambda g: cv2.GaussianBlur(g.astype('float32'), (0, 0), 11); inti = kurus(bayang, 6); w = luas(inti); L_d = np.minimum(L_, np.median(L_[inti]) + 10); rata = luas(np.where(inti, L_d, 0)) / np.maximum(w, 1e-3); garis = inti & (L_ < rata - 9)
+    bersih = dinding & ~gemuk(bayang, 9) & ~lubang; w = luas(bersih); rt = luas(np.where(bersih, L_, 0)) / np.maximum(w, 1e-3); terang = bersih & (L_ > rt - 12); c = isi_halus(a, dinding & ~terang, dinding); o = a.copy(); isi = lubang & dinding; o[isi] = c[isi]
+    g = np.where(garis, .66, 1.)[..., None]; o[isi] = (o * g)[isi].astype('uint8'); sela = isi & gemuk(bayang, 9) & ~inti; return isi_searah(o, sela, panel & dinding)
+
 def tumbuh(a, m, ke):
     """lanjutkan warna lapisan belakang ke bawah lapisan di depannya"""
     i = nd.distance_transform_edt(~m, return_distances=False, return_indices=True); o = a.copy(); q = ke & ~m; o[q] = a[i[0][q], i[1][q]]; return o, m | ke

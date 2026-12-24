@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Gerak misi 1.2 di atas halaman manga. Pakai: python3 manga/fase-1/1.2/gerak.py
-Hasilnya gerak-buka.json dan gerak-tutup.json. Kode G = halaman gudang, A = halaman aula, K = halaman loker. Titik dalam pixel halaman."""
+Hasilnya gerak-buka.json dan gerak-tutup.json. Kode G = halaman gudang, A = halaman aula, K = halaman loker, S = panel-sepatu.png. Titik dalam pixel halaman."""
 import json, os, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f'{D}/../../gerak')
 import lapis as lp
@@ -76,6 +76,13 @@ LAIN['G7'] |= dict(celah=5)
 LAIN['G5'] |= dict(lepas=['pelari', 'bayang'], persis=['bayang'], alur=(17, 3, -.2, .3, .72), tanpa=[[(410, 380), (590, 380), (590, 650), (410, 650)]], hapus=[[(832, 372), (868, 372), (868, 408), (838, 408)]], keluar=[[(1030, 412), (1080, 420), (1080, 434), (1030, 444)]], keluar_dari='pelari')
 LAIN['G8'] |= dict(tanpa=[[(560, 650), (1070, 650), (1070, 745), (560, 800)]])
 LAIN['K4'] |= dict(celah=14)
+def miring_papan(y, x): return 1, np.interp(y, [800, 850, 940, 975], [-.2, .3, .3, 0])  # papan lampu, sinar, lalu lantai
+def miring_lantai(y, x): return 1, -.03
+def tegak(y, x): return 0, 1
+LAIN['G2'] |= dict(bayangan=['besar', 'kurus'], dinding=[[(497, 122), (640, 96), (775, 62), (800, 36), (985, 34), (1050, 230), (1070, 300), (420, 352)]])
+LAIN['G5'] |= dict(bibir=2, arah=[([(400, 622), (600, 611), (860, 603), (1040, 600), (1040, 660), (400, 660)], miring_lantai)])
+LAIN['G8'] |= dict(arah=[([(640, 745), (790, 745), (790, 1003), (640, 1003)], miring_papan)])
+LAIN['K6'] |= dict(kabur=2.6, rapi=['foto'], hapus=[[(312, 872), (356, 872), (356, 904), (312, 904)], [(148, 758), (168, 758), (168, 776), (148, 776)]], arah=[([(222, 838), (358, 838), (362, 1003), (228, 1003)], tegak)])
 NEON = lambda x, y, jari=70, kuat=.32: J_('cahaya', x=x - 768, y=y - 512, jari=jari, warna='#7ff5e6', kunci=[dict(t=t, kuat=kuat * q, lengkung='lurus') for t, q in ((0, 1), (.9, 1), (.94, .1), (1.02, .8), (1.08, .15), (1.2, 1), (3.1, 1), (3.14, .05), (3.3, .9), (3.36, .2), (3.5, 1), (7, 1), (7.05, .1), (7.2, 1))])
 LAMPU = lambda x, y, jari, kuat=.25, **o: J_('cahaya', x=x - 768, y=y - 512, jari=jari, kuat=kuat, denyut=.18, tempo=.4, warna='#ffc966', **o)
 langkah = lambda x0, x1, t1, n, b=5: [dict(t=round(t1 * i / n, 2), x=x0 + (x1 - x0) * i / n, y=-b * (i % 2)) for i in range(n + 1)]
@@ -92,7 +99,7 @@ H = {
 # yang besar gemetar memeluk misilnya
 'G4': [Lt(mundur=(1.06, 1.02)), Lp('sosok', .08, badan=([(236, 470), (236, 412), (320, 412), (322, 470), (290, 482)], (282, 474), dict(kunci=kt((0, dict(r=0)), (.75, dict(r=0)), (1.15, dict(r=-7, y=-2)), (2.1, dict(r=-7, y=-2)), (2.6, dict(r=0, y=0)), (3.6, dict(r=0, y=2)), (5.2, dict(r=0, y=2))))), maju=1.04, hidup=[dict(jenis='gemetar', kuat=1.3), ay(2, .5)]), Lp('peti', .14), Lp('teman', .26, hidup=[ay(1.5, .3)])],
 # berjingkat, lalu berhenti dan terkikik
-'G5': [Lt(mundur=(1.0, 1.0)), Lp('bayang', 0, piv=(780, 622), kunci=kt((0, dict(a=0, s=.7, x=60)), (.5, dict(a=.15, s=.75, x=30)), (.85, dict(a=1, s=1, x=0)), (4.9, dict(a=1, s=1, x=0)))), Lp('pelari', 0, badan=([(520, 680), (520, 535), (640, 525), (740, 512), (790, 500), (800, 545), (700, 600), (660, 680)], (790, 512), dict(kunci=kt((0, dict(r=9)), (.42, dict(r=12)), (.85, dict(r=-2, lengkung='jatuh')), (1.15, dict(r=0))))), piv=(760, 620), kunci=kt((0, dict(x=330, y=-10, r=-5)), (.42, dict(x=150, y=-46, r=-2)), (.85, dict(x=0, y=6, r=2, lengkung='jatuh')), (1.05, dict(x=-7, y=0, r=-1.5)), (1.4, dict(x=0, y=0, r=0))), hidup=[dict(jenis='tawa', kuat=5, tempo=2.3, kunci=kt((0, dict(q=0)), (2.3, dict(q=0)), (2.7, dict(q=1))))])],
+'G5': [Lt(mundur=(1.0, 1.0)), Lp('bayang', 0, piv=(780, 622), kunci=kt((0, dict(a=0, s=.9, x=20)), (.72, dict(a=0, s=.9, x=20)), (.9, dict(a=1, s=1, x=0)), (4.9, dict(a=1, s=1, x=0)))), Lp('pelari', 0, badan=([(520, 680), (520, 535), (640, 525), (740, 512), (790, 500), (800, 545), (700, 600), (660, 680)], (790, 512), dict(kunci=kt((0, dict(r=9)), (.42, dict(r=12)), (.85, dict(r=-2, lengkung='jatuh')), (1.15, dict(r=0))))), piv=(760, 620), kunci=kt((0, dict(x=330, y=-10, r=-5)), (.42, dict(x=150, y=-46, r=-2)), (.85, dict(x=0, y=6, r=2, lengkung='jatuh')), (1.05, dict(x=-7, y=0, r=-1.5)), (1.4, dict(x=0, y=0, r=0))), hidup=[dict(jenis='tawa', kuat=5, tempo=2.3, kunci=kt((0, dict(q=0)), (2.3, dict(q=0)), (2.7, dict(q=1))))])],
 'G5b': [Lt(mundur=(1.0, 1.0)), Lp('bayang', 0), Lp('pelari', 0, piv=(760, 620), hidup=[GELAK(5), dict(jenis='putar', kuat=1, tempo=.35)])],
 # dua kait kosong masih berayun
 'G6': [Lt(mundur=(1.0, 1.0)), NEON(1310, 378, 60, .3), Lp('sosok', 0, piv=(1305, 598), hidup=[dict(jenis='napas', kuat=1.1, tempo=.24)], kunci=kt((0, dict(s=1.03)), (3.2, dict(s=1.03)), (4.6, dict(s=.985)), (7.2, dict(s=.98)))), Lp('kiri', 0, piv=(1172, 398), hidup=[dict(jenis='putar', kuat=4.2, tempo=.42, kunci=kt((0, dict(q=1.3)), (7, dict(q=.35))))]), Lp('kanan', 0, piv=(1446, 348), hidup=[dict(jenis='putar', kuat=3.6, tempo=.37, fase=1.4, kunci=kt((0, dict(q=1.3)), (7, dict(q=.35))))])],
@@ -114,12 +121,11 @@ H = {
 # tangan terulur, gemetar
 'K2': [Lt([([(640, 60), (740, 40), (740, 130), (640, 130)], None), ([(1440, 60), (1508, 60), (1508, 170), (1430, 170)], None)], dict(kuat=2.6, panjang=170, tempo=.1), mundur=(1.0, 1.0)), LAMPU(1378, 90, 70), Lp('bayu', 0, piv=(1200, 380), kunci=kt((0, dict(s=1)), (12.6, dict(s=1.05)))), Lp('tangan', 0, piv=(880, 385), kunci=kt((0, dict(s=.95, x=12, y=26, r=6)), (.8, dict(s=1.01, x=-2, y=-3, r=-1.2)), (1.2, dict(s=1.0, x=0, y=0, r=0)), (6.3, dict(s=1.0, x=0, y=0, r=0)), (6.7, dict(s=1.03, x=-3, y=-4, r=-1.5)), (7.4, dict(s=1.02, x=0, y=0, r=0)), (9.6, dict(s=1.02, x=0, y=0, r=0)), (11.0, dict(s=1.01, x=2, y=8, r=1.5)), (12.6, dict(s=1.01, x=2, y=9, r=1.6))), hidup=[GETAR(1.5), ay(1.4, .4)])],
 # menarik tali sepatu dua kali, lalu tangannya berhenti
-'K3': [Lt(mundur=(1.0, 1.0), badan=([(300, 640), (312, 595), (345, 562), (400, 548), (440, 580), (500, 595), (570, 588), (545, 660), (430, 690), (340, 690)], (520, 630), dict(kunci=kt((0, dict(x=0, y=0, r=0)), (.35, dict(x=9, y=-7, r=2)), (.8, dict(x=0, y=0, r=0)), (1.3, dict(x=11, y=-8, r=2.5)), (1.8, dict(x=0, y=0, r=0)), (2.3, dict(x=7, y=-5, r=1.5)), (10.6, dict(x=7, y=-5, r=1.5))))))],
 'K4': [Lt(mundur=(1.12, 1.02)), Lp('gilang', .14, maju=1.06, hidup=[ay(1.6, .4), dict(jenis='putar', kuat=.6, tempo=.28)])],
 # Raka berdiri, tangannya menagih
 'K5': [Lt([([(1060, 400), (1160, 400), (1160, 470), (1060, 440)], None), ([(1340, 480), (1440, 440), (1440, 620), (1330, 640)], None), ([(940, 560), (1040, 640), (940, 660)], None)], dict(kuat=2.6, panjang=170, tempo=.1), mundur=(1.0, 1.0)), LAMPU(1373, 425, 60), J_('titik', x=1424, y=722, jatuh=253, tiap=1.7, warna='#f3e9ff'), Lp('togar', 0, hidup=[dict(jenis='napas', kuat=.6, tempo=.25)]), Lp('raka', 0, piv=(1200, 990), kunci=kt((0, dict(s=.965)), (.8, dict(s=1.012)), (1.2, dict(s=1.0)))), Lp('tangan', 0, piv=(1205, 468), kunci=kt((0, dict(s=.95, r=-14)), (.25, dict(s=.95, r=-16)), (.85, dict(s=1.01, r=2.5)), (1.15, dict(s=1, r=0)), (2.35, dict(s=1, r=0)), (2.5, dict(s=1.03, r=3, lengkung='jatuh')), (2.75, dict(s=1.02, r=0)), (3.4, dict(s=1.02, r=0))))],
 # foto berpindah tangan; Raka tidak menoleh
-'K6': [Lt(mundur=(1.0, 1.0)), Lp('foto', 0, piv=(170, 900), kunci=kt((0, dict(x=-22, y=6, r=-1.5)), (1.3, dict(x=2, y=-1, r=.5)), (1.7, dict(x=0, y=0, r=0)), (2.9, dict(x=0, y=0, r=0)), (4.5, dict(x=5, y=1, r=.6)))), Lp('kiri', 0, piv=(170, 900), kunci=kt((0, dict(x=-22, y=6, r=-1.5)), (1.3, dict(x=2, y=-1, r=.5)), (1.7, dict(x=0, y=0, r=0)), (3.0, dict(x=0, y=0, r=0)), (4.5, dict(x=-7, y=1, r=-.8)))), Lp('kanan', 0, piv=(460, 960), kunci=kt((0, dict(x=30, y=7, r=1)), (1.0, dict(x=30, y=7, r=1)), (2.2, dict(x=-2, y=0, r=-.5)), (2.5, dict(x=0, y=0, r=0)), (3.0, dict(x=0, y=0, r=0)), (4.5, dict(x=5, y=1, r=0))), hidup=[GETAR(.4)])],
+'K6': [Lt(mundur=(1.0, 1.0)), Lp('foto', 0, piv=(170, 900), kunci=kt((0, dict(x=-22, y=6, r=-1.5)), (1.3, dict(x=2, y=-1, r=.5)), (1.7, dict(x=0, y=0, r=0)), (2.9, dict(x=0, y=0, r=0)), (4.5, dict(x=5, y=1, r=.6)))), Lp('kiri', 0, piv=(170, 900), kunci=kt((0, dict(x=-22, y=6, r=-1.5)), (1.3, dict(x=2, y=-1, r=.5)), (1.7, dict(x=0, y=0, r=0)), (3.0, dict(x=0, y=0, r=0)), (4.5, dict(x=-7, y=1, r=-.8)))), Lp('kanan', 0, piv=(460, 960), kunci=kt((0, dict(x=22, y=6, r=1.5)), (1.0, dict(x=22, y=6, r=1.5)), (2.2, dict(x=-2, y=0, r=-.5)), (2.5, dict(x=0, y=0, r=0)), (3.0, dict(x=0, y=0, r=0)), (4.5, dict(x=5, y=1, r=0))), hidup=[GETAR(.4)])],
 # menekan sakunya dua kali
 'K7': [Lt([([(700, 760), (755, 770), (750, 930), (715, 930)], None), ([(815, 780), (860, 760), (840, 900), (815, 900)], None)], dict(kuat=2.6, panjang=170, tempo=.1), mundur=(1.0, 1.0), badan=([(455, 1003), (470, 950), (530, 930), (565, 885), (610, 862), (662, 865), (670, 905), (645, 960), (600, 1003)], (480, 990), dict(kunci=TEKAN))), LAMPU(772, 745, 40), Lp('raka', 0, piv=(783, 945), kunci=[dict(t=round(i * .55, 2), s=1.1 - .011 * i, x=0, y=-1.6 * (i % 2), r=.8 * (-1) ** (i // 2)) for i in range(18)])],
 }
@@ -152,19 +158,47 @@ AULA = [
 LOKER = [
  ('K1', 75.92, 78.72, ('potong', 0), [(0, J), (2.8, (440, 200, .75))], [(.05, .6, .8)], [(75.92, 'Seisi ruangan meledak oleh tawa.', '')]),
  ('K2', 78.72, 91.31, ('larut', .3), [(0, (850, 200, .85)), (2.4, J), (6.0, J), (9.0, (1200, 170, .8)), (12.59, (1200, 170, .75))], [], [(78.72, 'Bayu sudah berdiri. Tangannya terulur, terbuka, dan sedikit gemetar.', ''), (85.02, '"Kembalikan, Lang. Aku serius. Cuma itu yang aku punya."', '')]),
- ('K3', 91.31, 101.89, ('larut', .4), [(0, J), (1.4, J), (4.6, (420, 480, .8)), (10.58, (425, 475, .68))], [], [(91.31, 'Di ujung ruangan, Raka sedang mengikat tali sepatu. Tangannya berhenti.', ''), (97.84, '"Lang, sudah. Kembalikan fotonya."', '')]),
  ('K4', 101.89, 107.52, ('potong', 0), [(0, J), (5.63, (765, 535, 480))], [], [(101.89, '"Yah, Ka, kan cuma bercanda. Biasanya kamu juga ikut ketawa."', '')]),
  ('K5', 107.52, 110.94, ('potong', 0), [(0, J), (1.0, J), (3.42, (1165, 528, 640))], [], [(107.52, '"Aku nggak ketawa sekarang. Kembalikan."', '')]),
  ('K6', 110.94, 115.45, ('larut', .3), [(0, (330, 790, .8)), (1.4, J), (4.51, (255, 900, .8))], [], [(110.94, 'Ia menyerahkan foto itu ke Bayu, tanpa melihat wajahnya.', '')]),
  ('K7', 115.45, 124.81, ('larut', .4), [(0, (610, 900, .9)), (4.2, (610, 900, .8)), (6.2, J), (9.36, (770, 850, .8))], [], [(115.45, 'Bayu menyimpannya, lalu menekan saku itu. Dua kali.', ''), (120.14, 'Kenapa kali ini Raka tidak ikut tertawa?', '')], dict(gelap=[dict(t=0, a=0), dict(t=8.5, a=0), dict(t=9.36, a=1)])),
 ]
 
+# ---------- Raka mengikat tali sepatu: panel-sepatu.png dari CX, dua keadaan yang sama kecuali kepalanya ----------
+OY = 262  # letak panelnya di tengah halaman kosong
+BENTUK['S1'] = [(14, 276), (1524, 276), (1524, 762), (14, 762)]
+KEPALA1 = [(653, 95), (662, 62), (675, 45), (700, 36), (745, 30), (775, 45), (790, 60), (812, 78), (818, 98), (806, 124), (796, 122), (792, 150), (779, 154), (774, 168), (762, 182), (752, 192), (742, 190), (722, 172), (712, 160), (704, 172), (688, 162), (674, 152), (668, 138), (660, 125), (657, 112)]
+KEPALA2 = [(658, 70), (672, 45), (683, 30), (700, 20), (718, 17), (764, 17), (784, 18), (798, 34), (822, 44), (825, 58), (817, 100), (806, 104), (799, 104), (800, 122), (795, 146), (782, 150), (762, 145), (748, 134), (738, 132), (728, 136), (708, 134), (684, 124), (674, 114), (661, 100)]
+def sepatu():
+    """dua keadaan Raka dan kepalanya, sudah di letak halaman. Badannya dari panel bawah, karena leher dan dadanya terlihat utuh"""
+    a = np.array(Image.open(f'{D}/panel-sepatu.png').convert('RGB')); krem = a[4, 760]; dua = []
+    for y0 in (0, 508): h = np.empty((*UK, 3), 'uint8'); h[:] = krem; h[OY + 14:OY + 500] = a[y0 + 14:y0 + 500]; dua.append(h)
+    dalam = lp.poli(UK, [(19, OY + 19), (1519, OY + 19), (1519, OY + 495), (19, OY + 495)]); naik = lambda v: [(x, y + OY) for x, y in v]
+    m1, m2 = (lp.potong(h, lp.poli(UK, naik(v)), dalam, dalam=12, garis=3, lebih=1) for h, v in zip(dua, (KEPALA1, KEPALA2)))
+    badan = dua[1].copy(); lub = lp.gemuk(m2, 4) & dalam; dari1 = lub & ~lp.gemuk(m1, 4); badan[dari1] = dua[0][dari1]; badan = lp.isi_halus(badan, lub & ~dari1, dalam); return dua, (m1, m2), badan
+
+def latar_sepatu(k, L, asli, panel, tepi):
+    dua, (m1, m2), badan = sepatu(); tubuh = lp.potong(asli, lp.poli(UK, *P[k]['tubuh']), panel); kotak = {'latar': simpan(L, f'{k}-L-latar', lp.isi_halus(asli, lp.gemuk(tubuh, 8) & panel, panel), panel, 0)}
+    for n, h, m in ((1, dua[0], m1), (2, dua[1], m2)): kotak[f'kepala{n}'] = simpan(L, f'{k}-L-kepala{n}', h, m)
+    return kotak
+
+P['S1'] = dict(tubuh=[[(x, y + OY) for x, y in v] for v in ([(612, 150), (640, 128), (672, 116), (700, 112), (800, 112), (846, 124), (880, 152), (878, 215), (930, 214), (965, 235), (978, 270), (960, 320), (940, 358), (912, 372), (912, 425), (934, 455), (930, 470), (840, 468), (845, 425), (862, 390), (800, 398), (752, 392), (730, 415), (692, 408), (696, 470), (690, 482), (618, 482), (622, 450), (634, 408), (588, 408), (580, 350), (562, 262), (590, 215), (618, 190)],)])
+LAIN['S1'] = dict(latar=latar_sepatu)
+RAPI = [ay(1.9, .28, 'y', 3.14)]  # kepala ikut naik turun bersama napas badannya
+def tarik(x, y): return [dict(t=t, x=x * q, y=y * q) for t, q in ((0, 0), (1.9, 0), (2.25, 1), (2.7, .15), (3.1, .1), (3.5, 1.1), (3.95, .2), (4.5, .15), (5.0, .8), (5.25, .75), (10.6, .75))]
+H['S1'] = [Lt([([(240, 280), (640, 280), (640, 640), (330, 660), (180, 700), (20, 700), (20, 540), (240, 440)], None), ([(930, 390), (1240, 300), (1420, 280), (1520, 560), (1520, 710), (1340, 700), (1240, 640), (960, 640)], None)], dict(kuat=2.4, panjang=170, tempo=.1), mundur=(1.0, 1.0)), LAMPU(1170, 82 + OY, 90),
+ Lp('tubuh', 0, piv=(770, 475 + OY), hidup=[dict(jenis='napas', kuat=.5, tempo=.28)], badan=[([(578, 335 + OY), (622, 332 + OY), (640, 366 + OY), (650, 392 + OY), (636, 410 + OY), (584, 412 + OY)], (600, 300 + OY), dict(kunci=tarik(-9, -5))), ([(684, 400 + OY), (690, 362 + OY), (722, 342 + OY), (780, 330 + OY), (790, 360 + OY), (745, 412 + OY), (698, 418 + OY)], (840, 300 + OY), dict(kunci=tarik(10, -6)))]),
+ J_('titik', x=777, y=384 + OY, jatuh=74, tiap=2.3, warna='#ffe9c8'),
+ Lp('kepala1', 0, [([(650, 30 + OY), (740, 25 + OY), (720, 90 + OY), (700, 175 + OY), (650, 130 + OY)], (740, 100 + OY))], tiup(4, -1, 0, .5), piv=(752, 150 + OY), hidup=RAPI, kunci=kt((0, dict(y=0, r=0, a=1)), (1.95, dict(y=0, r=0)), (2.3, dict(y=2.5, r=-1.2)), (2.9, dict(y=0, r=0)), (3.55, dict(y=3, r=-1.4)), (4.2, dict(y=0, r=0)), (5.9, dict(y=1, r=0, a=1)), (6.22, dict(y=-7, r=2.5, a=1)), (6.23, dict(y=-7, r=2.5, a=1)), (6.24, dict(y=-7, r=2.5, a=0)), (10.6, dict(y=-9, r=3, a=0)))),
+ Lp('kepala2', 0, [([(655, 12 + OY), (740, 10 + OY), (720, 70 + OY), (690, 130 + OY), (655, 110 + OY)], (740, 70 + OY))], tiup(4, -1, 0, .5), piv=(752, 142 + OY), hidup=RAPI, kunci=kt((0, dict(y=9, r=-4, a=0)), (6.23, dict(y=9, r=-4, a=0)), (6.24, dict(y=8, r=-3.5, a=1)), (6.6, dict(y=-1.5, r=1, a=1)), (6.95, dict(y=0, r=0)), (7.15, dict(y=0, r=0)), (7.3, dict(y=2, r=1.6)), (7.6, dict(y=0, r=0)), (8.35, dict(y=0, r=0)), (8.55, dict(y=2.5, r=2)), (8.95, dict(y=0, r=0)), (9.5, dict(y=1.5, r=1)), (10.6, dict(y=0, r=0, a=1))))]
+SEPATU = [('S1', 91.31, 101.89, ('larut', .4), [(0, (768, 519, 1010)), (.7, (768, 519, 990)), (2.0, (672, 645, 430)), (4.4, (676, 642, 415)), (6.0, (735, 500, 640)), (6.9, (752, 440, 600)), (10.58, (765, 398, 470))], [], [(91.31, 'Di ujung ruangan, Raka sedang mengikat tali sepatu. Tangannya berhenti.', ''), (97.84, '"Lang, sudah. Kembalikan fotonya."', '')])]
+
 if __name__ == '__main__':
-    L = f'{D}/lapisan'; os.makedirs(L, exist_ok=True); g, titik = gudang(); g.save(f'{L}/halaman-gudang.png'); [Image.open(f'{D}/{n}.png').convert('RGB').save(f'{L}/{n}.png') for n in ('halaman-aula', 'halaman-loker')]; loker().save(f'{L}/halaman-loker.png')
+    L = f'{D}/lapisan'; os.makedirs(L, exist_ok=True); g, titik = gudang(); g.save(f'{L}/halaman-gudang.png'); [Image.open(f'{D}/{n}.png').convert('RGB').save(f'{L}/{n}.png') for n in ('halaman-aula', 'halaman-loker')]; loker().save(f'{L}/halaman-loker.png'); Image.fromarray(sepatu()[2]).save(f'{L}/halaman-sepatu.png')
     # dua puluh lampu menyala berurutan, lalu yang amber
     H['G8'] = [Lt(mundur=(1.0, 1.0)), *[J_('cahaya', x=x - 768, y=y - 512, jari=22, warna='#9dff6a', kunci=kt((0, dict(kuat=0)), (round(.7 + i * .13, 2), dict(kuat=0)), (round(.8 + i * .13, 2), dict(kuat=.75)), (round(1.4 + i * .13, 2), dict(kuat=.16)), (6.6, dict(kuat=.16)))) for i, (x, y) in enumerate(titik)], J_('cahaya', x=1007 - 768, y=690 - 512, jari=95, warna='#ffb02e', kunci=kt((0, dict(kuat=0)), (4.95, dict(kuat=0)), (5.15, dict(kuat=.8)), (5.8, dict(kuat=.4)), (6.6, dict(kuat=.45)))), Lp('bayu', 0, piv=(712, 982), kunci=kt((0, dict(s=.985)), (4.95, dict(s=.985)), (5.5, dict(s=1.012)), (6.6, dict(s=1.01))), badan=([(676, 762), (732, 762), (732, 800), (680, 802)], (708, 802), dict(kunci=kt((0, dict(r=0)), (4.95, dict(r=0)), (5.5, dict(r=5, y=-1)), (6.6, dict(r=5, y=-1))))), hidup=[dict(jenis='napas', kuat=.6, tempo=.25)])]
     en = {(m, q['id']): q['en'] for m in ('buka', 'tutup') for p in json.load(open(f'{D}/../../daftar-cutscene.json'))['cutscene'][f'1.2-{m}']['panel'] for q in p['subtitle']}
-    for bagian, nama, urutan in (('buka', 'gerak-buka', [('halaman-gudang', GUDANG)]), ('tutup', 'gerak-tutup', [('halaman-gudang', PAPAN), ('halaman-aula', AULA), ('halaman-loker', LOKER)])):
+    for bagian, nama, urutan in (('buka', 'gerak-buka', [('halaman-gudang', GUDANG)]), ('tutup', 'gerak-tutup', [('halaman-gudang', PAPAN), ('halaman-aula', AULA), ('halaman-loker', LOKER[:2]), ('halaman-sepatu', SEPATU), ('halaman-loker', LOKER[2:])])):
         out = []
         for n, urut in urutan: out += susun(n, urut, L, BENTUK, P, LAIN, H)
         for p in out:

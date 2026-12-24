@@ -68,7 +68,7 @@ BENTUK |= {
 'N1': [(27, 27), (549, 27), (443, 465), (341, 475), (300, 452), (250, 438), (200, 434), (150, 440), (27, 463)], 'N2': lp.elips(210, 604, 159), 'N3': [(27, 766), (105, 761), (150, 773), (210, 780), (270, 766), (308, 745), (540, 733), (483, 1003), (27, 1003)], 'N4': [(555, 27), (1508, 27), (1508, 663), (400, 718)], 'N5': [(560, 732), (1113, 705), (1050, 1003), (501, 1003)], 'N6': [(1132, 703), (1508, 687), (1508, 1003), (1069, 1003)],
 'R1': [(27, 29), (770, 29), (664, 512), (27, 571)], 'R2': [(803, 29), (1508, 29), (1508, 371), (715, 428)], 'R3': lp.elips(197, 803, 179), 'R4': [(419, 563), (684, 542), (711, 459), (1508, 399), (1508, 999), (357, 999)]}
 P |= {
-'A7': dict(syal=[(300, 948), (350, 908), (420, 895), (500, 935), (530, 1006), (360, 1006), (315, 965)], raka=[(27, 720), (150, 698), (278, 698), (322, 742), (334, 800), (326, 880), (302, 930), (350, 1006), (27, 1006)], jet=[(402, 796), (420, 798), (468, 816), (435, 850), (402, 838)]),
+'A7': dict(syal=[(300, 948), (350, 908), (420, 895), (500, 935), (530, 1006), (360, 1006), (315, 965)], raka=[(27, 720), (150, 698), (280, 698), (335, 740), (348, 800), (335, 880), (305, 930), (350, 1006), (27, 1006)], jet=[(402, 796), (420, 798), (468, 816), (435, 850), (402, 838)]),
 'N1': dict(lengan=[(338, 90), (345, 72), (372, 85), (395, 95), (408, 60), (416, 30), (434, 30), (436, 60), (456, 30), (474, 36), (462, 72), (492, 52), (502, 64), (480, 98), (516, 102), (512, 116), (470, 132), (436, 160), (408, 172), (396, 225), (372, 285), (340, 300), (322, 285), (330, 245), (365, 180), (368, 135)], ibu=[(65, 360), (100, 330), (95, 295), (140, 270), (100, 240), (90, 150), (140, 110), (240, 98), (300, 130), (325, 190), (320, 230), (310, 260), (360, 235), (388, 270), (385, 310), (330, 360), (310, 405), (200, 392), (140, 398), (70, 378)]),
 'N4': dict(jet=[(893, 396), (955, 400), (950, 370), (985, 375), (1020, 383), (1090, 392), (1190, 440), (1508, 518), (1508, 663), (990, 690)], bawah=[(385, 652), (392, 600), (435, 545), (450, 480), (560, 470), (760, 485), (800, 560), (860, 470), (930, 500), (990, 690), (400, 718)], atas=[(422, 300), (430, 225), (540, 130), (560, 0), (1420, 0), (1508, 27), (1508, 520), (1180, 440), (1040, 370), (1130, 310), (1210, 210), (1100, 100), (900, 90), (800, 100), (640, 250), (520, 230)]),
 'R4': dict(jet1=[(778, 464), (850, 492), (895, 486), (906, 496), (890, 530), (962, 568), (900, 606), (742, 576), (800, 540)], jet2=[(1336, 436), (1330, 480), (1290, 530), (1352, 570), (1240, 590), (1180, 606), (1088, 566), (1180, 530), (1165, 510), (1205, 462), (1220, 500)], jet3=[(962, 656), (1005, 645), (992, 612), (1024, 635), (1034, 618), (1050, 638), (1078, 610), (1068, 645), (1098, 656), (1036, 678)], damar=[(306, 695), (312, 640), (350, 600), (400, 600), (450, 625), (500, 740), (560, 720), (620, 600), (650, 720), (720, 830), (860, 840), (870, 740), (960, 740), (960, 810), (1130, 830), (1180, 690), (1240, 670), (1250, 740), (1400, 690), (1508, 600), (1508, 999), (357, 999), (420, 720)]),
@@ -138,17 +138,22 @@ REAKSI = [
  ('R3', 68.02, 69.5, ('potong', 0), [(0, J), (1.48, (170, 780, 1.0))], [], [(68.05, 'Tapi cahaya itu belum berhenti.', 'But the light had not stopped.')]),
  ('R4b', 69.5, 73.2, ('potong', 0), [(0, (930, 720, .9)), (1.6, J), (3.7, J)], [(1.9, .9, 1.8)], [(69.55, 'Mereka harus terus terbang. Sekarang!', 'They had to keep flying. Now!')]),
 ]
+def berangkat():
+    """panel Raka berteriak (A7): dua helai rambut yang menembus kaca helmnya dihapus, kacanya tetap utuh"""
+    a = np.array(Image.open(f'{D}/halaman-berangkat.png').convert('RGB')); f = a.astype(int); m = lp.poli(UK, [(334, 766), (362, 766), (372, 800), (372, 832), (352, 842), (346, 812), (342, 805), (340, 790), (336, 778)]) & (f[..., 0] - f[..., 2] > 8); m = lp.gemuk(m, 1) & (np.mgrid[0:1024, 0:1536][1] > 334); return Image.fromarray(lp.isi_halus(a, m, lp.gemuk(m, 9) & (f[..., 0] < 90) | m))
+
 def puncak():
     """panel hening (N5): di gambar CX dua jari Gilang menembus kaca. Jari di luar kaca diganti amber di sekitarnya, jadi seluruh tangannya ada di dalam"""
     a = np.array(Image.open(f'{D}/halaman-puncak.png').convert('RGB')); luar = lp.poli(UK, [(808, 850), (818, 822), (824, 806), (842, 806), (852, 838), (850, 851), (845, 866), (839, 884), (833, 902), (828, 920), (823, 939), (816, 938), (814, 900)]); daerah = lp.poli(UK, [(806, 730), (890, 730), (870, 790), (853, 842), (838, 890), (822, 942), (812, 990), (800, 990), (806, 900)]) | luar
     return Image.fromarray(lp.isi_latar(a, luar, daerah, tegak=.4, K=2))
 
-for k, v in {'A1': dict(isi='halus'), 'A2': dict(isi='halus'), 'A4': dict(tetap=['damar'], penuh=[]), 'A5': dict(isi='halus', celah=4, sambung=['gilang']), 'A6': dict(isi='halus', celah=8), 'A7': dict(isi='halus', garis=1, lebih=1, hapus=[[(322, 765), (372, 765), (372, 845), (334, 845)]]), 'A9': dict(isi='halus'), 'M1': dict(isi='halus'), 'M5': dict(isi='halus', sambung=['jet'], penuh=[]), 'M6': dict(isi='halus'), 'N2': dict(isi='halus'), 'N5': dict(isi='halus'), 'R2': dict(isi='halus')}.items(): LAIN[k] |= v
+def miring_jet(y, x): return 1, np.interp(y, [440, 560], [.06, .42])  # mengikuti badan jet di bawah handuk
+for k, v in {'A1': dict(isi='halus'), 'A2': dict(isi='halus'), 'A4': dict(tetap=['damar'], penuh=[]), 'A5': dict(isi='halus', celah=4, sambung=['gilang']), 'A6': dict(isi='halus', celah=8), 'A7': dict(isi='halus'), 'A9': dict(isi='halus'), 'M1': dict(isi='halus'), 'M5': dict(isi='halus', sambung=['jet'], penuh=[], sambung_arah=dict(jet=miring_jet)), 'M6': dict(isi='halus'), 'N2': dict(isi='halus'), 'N5': dict(isi='halus'), 'R2': dict(isi='halus')}.items(): LAIN[k] |= v
 
 HALAMAN = [('halaman-berangkat', BERANGKAT), ('halaman-mendekat', URUT), ('halaman-puncak', PUNCAK), ('halaman-reaksi', REAKSI)]
 
 if __name__ == '__main__':
     L = f'{D}/lapisan'; os.makedirs(L, exist_ok=True); Image.open(f'{D}/../../contoh-gerak/lapisan/daun.png').save(f'{L}/daun.png'); out = []
-    for n, urut in HALAMAN: (puncak() if n == 'halaman-puncak' else Image.open(f'{D}/{n}.png').convert('RGB')).save(f'{L}/{n}.png'); out += susun(n, urut, L, BENTUK, P, LAIN, H)
+    for n, urut in HALAMAN: (puncak() if n == 'halaman-puncak' else berangkat() if n == 'halaman-berangkat' else Image.open(f'{D}/{n}.png').convert('RGB')).save(f'{L}/{n}.png'); out += susun(n, urut, L, BENTUK, P, LAIN, H)
     for a, b in zip(out, out[1:]): assert abs(a['selesai'] - b['mulai']) < .01, (a['kode'], b['kode'])
     open(f'{D}/gerak.json', 'w').write('{"suara":"manga/fase-2/2.1-tengah/vo/tengah.mp3","panel":[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False, default=float) for x in out) + '\n]}\n'); print(len(out), 'panel,', out[0]['mulai'], 'sampai', out[-1]['selesai'])

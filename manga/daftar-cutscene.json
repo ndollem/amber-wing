@@ -2321,7 +2321,7 @@
      ]
     },
     {
-     "kode": "K3",
+     "kode": "S1",
      "mulai": 91.31,
      "selesai": 101.89,
      "subtitle": [
@@ -2517,10 +2517,6 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-1/1.2/lapisan/K3-L-latar.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-1/1.2/lapisan/K4-L-gilang.png",
      "ada": true
     },
@@ -2569,6 +2565,22 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-1/1.2/lapisan/S1-L-kepala1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/S1-L-kepala2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/S1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/S1-L-tubuh.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-1/1.2/lapisan/halaman-aula.png",
      "ada": true
     },
@@ -2578,6 +2590,10 @@
     },
     {
      "berkas": "manga/fase-1/1.2/lapisan/halaman-loker.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/halaman-sepatu.png",
      "ada": true
     },
     {
@@ -2609,15 +2625,27 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-1/1.2/lapisan/peta-K3-L-latar.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-1/1.2/lapisan/peta-K5-L-latar.png",
      "ada": true
     },
     {
      "berkas": "manga/fase-1/1.2/lapisan/peta-K7-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/peta-S1-L-kepala1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/peta-S1-L-kepala2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/peta-S1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/peta-S1-L-tubuh.png",
      "ada": true
     }
    ]

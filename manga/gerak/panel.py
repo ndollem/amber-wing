@@ -2,7 +2,7 @@
 """Lapisan dan gerak isi panel untuk halaman manga, dipakai gerak.py tiap misi. Semua koordinat pixel halaman 1536 x 1024.
 Pilihan potong_panel (dict): k, L (folder lapisan), gambar, bentuk, P (garis kasar tiap tokoh, terdepan lebih dulu), dan bila perlu
 keluar (bagian yang melewati garis), asli, inti, warna (tokoh yang dicari dari warnanya, misalnya damar), hapus, tanpa, matahari, anak, celah, lebih, latar, diam (latar yang tidak digeser: berhenti di dalam garis panel, tidak ditumbuhkan),
-isi ('halus' untuk uap dan latar kabur, 'searah' untuk dinding beralur), lepas (tanpa sambungan di luar garis, untuk tokoh yang terangkat), sambung (seperti penuh, tetapi diisi mulus), polos (lubangnya diisi satu warna, untuk langit), garis (langkah mengambil garis tepi gelap; kecil untuk malam hari), tetap (juga dibiarkan di latar, untuk damar yang bergerak di atas dirinya sendiri), persis (garisnya sudah tepat, dipakai apa adanya), penuh (tokoh yang disambung utuh di balik lapisan depannya)."""
+isi ('halus' untuk uap dan latar kabur, 'searah' untuk dinding beralur), lepas (tanpa sambungan di luar garis, untuk tokoh yang terangkat), sambung (seperti penuh, tetapi diisi mulus), dinding + bayangan (dinding seng di balik bayangan, dipulihkan), arah (daftar garis dan arah penerusan warna), kabur (melunakkan hasil arah), sambung_arah, rapi, bibir (lebar bukaan di luar garis), polos (lubangnya diisi satu warna, untuk langit), garis (langkah mengambil garis tepi gelap; kecil untuk malam hari), tetap (juga dibiarkan di latar, untuk damar yang bergerak di atas dirinya sendiri), persis (garisnya sudah tepat, dipakai apa adanya), penuh (tokoh yang disambung utuh di balik lapisan depannya)."""
 import hashlib, inspect, json, os
 os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
 import cv2, numpy as np
@@ -17,7 +17,7 @@ def simpan(L, nama, a, m, pad=16):
 
 def potong_sekali(o):
     """potong_panel, tetapi dilewati kalau gambar, garis kasar, dan kodenya belum berubah"""
-    c = f"{o['L']}/{o['k']}.json"; sidik = hashlib.md5(repr([{a: v for a, v in o.items() if a not in ('L', 'gambar', 'asli', 'latar')}, inspect.getsource(potong_panel), inspect.getsource(lp), inspect.getsource(o['latar']) if o.get('latar') else '']).encode() + open(o['gambar'], 'rb').read()).hexdigest()
+    c = f"{o['L']}/{o['k']}.json"; sidik = hashlib.md5(repr([{a: v for a, v in o.items() if a not in ('L', 'gambar', 'asli', 'latar', 'arah', 'sambung_arah')}, inspect.getsource(potong_panel), inspect.getsource(lp), [(p_, inspect.getsource(f_)) for p_, f_ in [*o.get('arah', ()), *o.get('sambung_arah', {}).items()]], inspect.getsource(o['latar']) if o.get('latar') else '']).encode() + open(o['gambar'], 'rb').read()).hexdigest()
     if os.path.exists(c) and (q := json.load(open(c)))['sidik'] == sidik: return o['k'], q['kotak'], q['buka']
     cv2.setNumThreads(1); k, kotak, buka = potong_panel(o); json.dump(dict(sidik=sidik, kotak={q: [int(z) for z in v] for q, v in kotak.items()}, buka=buka), open(c, 'w')); return k, kotak, buka
 
@@ -47,6 +47,8 @@ def potong_panel(o):
     else:
         lubang = lp.gemuk(lubang, o.get('celah', 12)) & panel if 'kaca' not in P else np.zeros(UK, bool); tp = lp.poli(UK, *o['tanpa']) if 'tanpa' in o else None; c = lp.isi_halus(hal, lubang, panel) if o.get('isi') == 'halus' else lp.isi_searah(hal, lubang, panel, tp, o.get('alur')) if o.get('isi') == 'searah' else lp.isi_latar(hal, lubang, panel, tp, batas=o.get('batas'))
         if o.get('polos'): c[lubang] = np.median(hal[lp.gemuk(lubang, 8) & panel & ~lubang], 0)  # langit polos: satu warna, tanpa bekas bendanya
+        if 'dinding' in o: by = np.any([topeng[n] for n in o['bayangan']], 0); c = lp.pulih_bayangan(hal, by, lp.poli(UK, *o['dinding']) & panel & ~np.any([topeng[n] for n in topeng if n not in o['bayangan']], 0), lp.gemuk(by, 12) & panel, panel)
+        for pl, ar in o.get('arah', ()): q3 = lubang & lp.poli(UK, pl); d3 = lp.isi_arah(hal, lubang, panel, ar); d3 = cv2.GaussianBlur(d3, (0, 0), o['kabur']) if 'kabur' in o else d3; c[q3] = d3[q3]  # bagian lubang yang diteruskan menurut arah bendanya
         if 'matahari' in o: x, y, r, w = o['matahari']; yy, xx = np.mgrid[0:1024, 0:1536] // 3 * 3 + 1; c[lubang & (np.hypot(xx - x, yy - y) < r)] = w
         c, m = (c, panel) if o.get('diam') else lp.tumbuh(c, panel, tepi); kotak['latar'] = simpan(L, f'{k}-L-latar', c, m, 0)
     depan = np.zeros(UK, bool)
@@ -59,12 +61,14 @@ def potong_panel(o):
         c, mm = lp.tumbuh(asli, m, ke)
         if nm in o.get('sambung', ()):  # bagian yang tertutup lapisan depannya diisi mulus dari warna tokoh itu sendiri
             v = P[nm]; ke |= lp.poli(UK, *(v if isinstance(v[0], list) else [v])) & lp.gemuk(depan, 3); inti_ = lp.kurus(m, 3); c = lp.isi_halus(asli, (ke | m) & ~inti_, ke | m); c[m] = asli[m]; mm = m | ke
+            if nm in o.get('rapi', ()): mm &= m | lp.gemuk(lp.poli(UK, *(v if isinstance(v[0], list) else [v])), 1)
+            if nm in o.get('sambung_arah', {}): d3 = lp.isi_arah(asli, ke & ~m, ke | m, o['sambung_arah'][nm]); c[ke & ~m] = d3[ke & ~m]
         if nm in o.get('penuh', ()) and 'kain_badan' in o: q = asli.astype(int); s = m & (q[..., 0] < 150) & (q.sum(2) > 260) & (q[..., 2] > q[..., 1] + 20); d, _ = lp.tumbuh(asli, s, ke); c[ke & ~m] = d[ke & ~m]  # yang tertutup lengan diisi warna bajunya saja
         kotak[nm] = simpan(L, f'{k}-L-{nm}', c, mm); depan |= m
     for nm, (induk, v) in o.get('anak', {}).items():
         m = lp.poli(UK, v) & topeng.get(induk, panel); c, mm = lp.tumbuh(asli, m, lp.gemuk(m, 8)) if nm.startswith('kaca') else (asli, m); kotak[nm] = simpan(L, f'{k}-L-{nm}', c, mm)
     buka = None
-    if K: m = lp.poli(UK, q) | lp.gemuk(lp.poli(UK, *K), 12); g, _ = cv2.findContours(m.astype('uint8'), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_TC89_L1); g = cv2.approxPolyDP(max(g, key=cv2.contourArea), 1.2, True)[:, 0]; buka = [[float(x - 768), float(y - 512)] for x, y in g]
+    if K: m = lp.poli(UK, q) | lp.gemuk(lp.poli(UK, *K), o.get('bibir', 12)); g, _ = cv2.findContours(m.astype('uint8'), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_TC89_L1); g = cv2.approxPolyDP(max(g, key=cv2.contourArea), 1.2, True)[:, 0]; buka = [[float(x - 768), float(y - 512)] for x, y in g]
     return k, kotak, buka
 
 def peta(L, nama, kotak, kain, badan, hanya=None, gaya=None):
@@ -75,8 +79,9 @@ def peta(L, nama, kotak, kain, badan, hanya=None, gaya=None):
         else: w = q * 1.
         m[0] = np.maximum(m[0], cv2.GaussianBlur(w.astype('float32'), (0, 0), lunak))
     if hanya: a = np.array(Image.open(f'{L}/{nama}.png').convert('RGB')); d = np.zeros(UK, bool); d[y0:y1, x0:x1] = (a[..., 0] > 130) & (a[..., 0].astype(int) - a[..., 2] > 75); m[0] *= cv2.GaussianBlur((cv2.morphologyEx(d.astype('uint8'), cv2.MORPH_OPEN, lp.bulat(2)) * 1.).astype('float32'), (0, 0), 2.5)  # hanya yang berwarna damar
-    if badan: m[1] = cv2.GaussianBlur(lp.poli(UK, badan[0]).astype('float32'), (0, 0), 4)
-    Image.merge('RGB', [Image.fromarray((np.clip(x, 0, 1) * 255).astype('uint8')[y0:y1, x0:x1]) for x in (*m, giliran if gaya == 'tawa' else m[0] * 0)]).save(f'{L}/peta-{nama}.png')
+    if isinstance(badan, list): m = np.stack([m[0] * 0, *[cv2.GaussianBlur(lp.poli(UK, b[0]).astype('float32'), (0, 0), 7) for b in badan]])
+    elif badan: m[1] = cv2.GaussianBlur(lp.poli(UK, badan[0]).astype('float32'), (0, 0), 4)
+    Image.merge('RGB', [Image.fromarray((np.clip(x, 0, 1) * 255).astype('uint8')[y0:y1, x0:x1]) for x in (m if len(m) == 3 else (*m, giliran if gaya == 'tawa' else m[0] * 0))]).save(f'{L}/peta-{nama}.png')
 
 def isi_panel(H, k, L, kotak, buka, lama):
     out = []; besar = [kotak[n] for n, o in H[k] if n and 'maju' in o]; pus = None
@@ -96,7 +101,7 @@ def isi_panel(H, k, L, kotak, buka, lama):
         if ks: l['kunci'] = [{**q, **({'x': q['x'] + l['x']} if 'x' in q else {}), **({'y': q['y'] + l['y']} if 'y' in q else {})} for q in ks]
         if kain and alun or badan:
             peta(L, g, kotak[nm], kain if alun else (), badan, o.pop('hanya', None), (alun or {}).get('gaya')); l['peta'] = f'peta-{g}'; l['alun'] = alun or dict(kuat=0)
-            if badan: l['badan'] = [dict(titik=[badan[1][0] - x0, badan[1][1] - y0], ikut=0, **(badan[2] if badan[2].keys() & {'gemetar', 'kunci'} else dict(ayun=badan[2])))]
+            if badan: l['badan'] = [dict(titik=[b[1][0] - x0, b[1][1] - y0], ikut=0, **(b[2] if b[2].keys() & {'gemetar', 'kunci'} else dict(ayun=b[2]))) for b in (badan if isinstance(badan, list) else [badan])]
         if o.get('dalam') == 0: o.pop('dalam')
         if ling: l['buka'] = [[round(x - 768, 1), round(y - 512, 1)] for x, y in lp.elips(*ling)]
         elif buka and nm != 'latar' and nm not in ('berdua',) or buka and k == 'L3P2' and nm != 'latar': l['buka'] = buka
