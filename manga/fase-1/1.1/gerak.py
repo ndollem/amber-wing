@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 D = os.path.dirname(os.path.abspath(__file__)); M = f'{D}/../..'; sys.path.insert(0, f'{M}/gerak')
 import jalur as j
-J, J2 = 'jauh', 'lebih jauh'
+J, J2, J3 = 'jauh', 'lebih jauh', 'termasuk yang keluar garis'
 # kode: (peralihan, [(detik, J atau (x, y, perbesaran))], tambahan)
 daun = lambda n, upm: dict(jenis='daun', n=n, unit=upm)
 sinar = lambda x, y, r, k=.22: dict(jenis='cahaya', x=x - 768, y=y - 512, jari=r, kuat=k, denyut=.25, tempo=.2, warna='#ffd766')
@@ -44,9 +44,9 @@ G = {
 'L4P10': (('larut', .8), [(0, J), (2.4, J), (4.8, (1170, 800, .8)), (7.3, (1330, 850, .8))], {}),
 'L5P1': (('potong', 0), [(0, J), (2, J), (6.7, (290, 180, .85))], {}),
 'L5P2': (('larut', .5), [(0, (690, 160, .8)), (3, (700, 170, .8)), (6.5, J)], {}),
-'L5P3': (('larut', .4), [(0, J), (2.6, J), (5.3, (1260, 170, .85))], {}),
+'L5P3': (('larut', .4), [(0, (1260, 170, .85)), (1.2, (1260, 170, .85)), (2.6, J3), (5.3, J3)], {}),
 'L5P4': (('larut', .5), [(0, J), (1.4, J), (3.4, (240, 490, .8)), (5.1, (420, 480, .75))], {}),
-'L5P5': (('larut', .4), [(0, J), (1.4, J), (4.5, (720, 560, .92))], {}),
+'L5P5': (('larut', .4), [(0, J), (1.4, J), (4.5, (715, 500, .98))], {}),
 'L5P6': (('terbang', .5), [(0, J), (1, J), (4.2, (1230, 590, .92))], {}),
 'L5P7': (('potong', 0), [(0, J2), (2.1, J)], {}),
 'L5P8': (('larut', .8), [(0, (690, 860, .8)), (1.6, (690, 860, .8)), (6.6, J)], dict(isi=[sinar(825, 770, 90)])),
@@ -97,7 +97,7 @@ if __name__ == '__main__':
         for p in c[f'1.1-{nama}']['panel']:
             k = p['kode']; tr, kam, lain = G[k]; b = j.titik([(x, y) for x, y in p['bentuk']]); lama = p['selesai'] - p['mulai']; xs, ys = zip(*b); ks = []
             for t, *q in kam:
-                q = q[0]; ks.append(dict(t=t, **(j.utuh(b, 0, 1.05 if q == J else 1.24) if q in (J, J2) else j.dekat(b, (q[0] - 768 - min(xs)) / (max(xs) - min(xs)), (q[1] - 512 - min(ys)) / (max(ys) - min(ys)), q[2], 0))))
+                q = q[0]; ks.append(dict(t=t, **(j.utuh(b + [(u - 768, v - 512) for z in KELUAR[k] for u, v in z], 0, 1.18) if q == J3 else j.utuh(b, 0, 1.05 if q == J else 1.24) if q in (J, J2) else j.dekat(b, (q[0] - 768 - min(xs)) / (max(xs) - min(xs)), (q[1] - 512 - min(ys)) / (max(ys) - min(ys)), q[2], 0))))
             keluar = j.periksa(b, ks)
             if keluar: sys.exit(f'{k}: kamera keluar dari panel di detik {keluar}')
             if ks[-1]['t'] > lama + .3: print(k, 'kamera lebih lama dari panelnya', ks[-1]['t'], round(lama, 2))
