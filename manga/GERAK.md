@@ -116,3 +116,10 @@ Permintaan pemilik game, 2026-12-24: cutscene tidak boleh hanya zoom dan geser. 
 3. **Kedalaman** `dalam` pada lapisan dihitung dari pusat panel, jadi saat panel terlihat utuh semuanya pas di tempat aslinya.
 4. Unsur dari kode: `daun`, `kilau`, `uap`, `asap`, `titik` (tetes), `serpih`, `gelembung`. Sifat lapisan tambahan: `lengkung`, `condong_x`, `condong_y`, `basah`, `buka` (boleh keluar garis panel).
 5. Kalau hasil potongannya tidak rapi atau geraknya aneh, panel itu memakai kamera saja.
+
+### Gerak yang wajar (masukan pemilik game, 2026-12-24)
+1. **Tokoh maju, latar menjauh** disukai dan dipakai sesering mungkin: `maju=1.05` sampai `1.09` pada semua lapisan tokoh, dan `mundur=(1.13, 1.02)` pada latar.
+2. **Rambut dan kain** memakai `tiup(...)`: pangkalnya diam, ujungnya melentur ke arah angin dan sedikit terlambat. `kibar` hanya untuk syal dan kain. Gelombang lama (`alun` tanpa gaya) hanya untuk air dan damar.
+3. **Orang tertawa** memakai `TAWA`: satu garis kasar per orang, tiap orang naik turun utuh dengan waktu berbeda dan jeda menarik napas.
+4. **Angin** harus terlihat di luar ruangan: `garis(...)` (goresan angin) dan `daun(...)`, termasuk beberapa daun besar di depan tokoh. Arahnya sama dengan arah rambut (`arah=-1` ke kiri), dan semuanya mengikuti hembusan yang sama.
+5. **Tangan dan lengan** dipotong menjadi lapisan sendiri dan berputar dari siku (`piv`). Selalu ada ancang-ancang, gerak utama, lalu diam. Tepukan dan sentuhan berhenti sebentar saat menyentuh. Kalau warna kulit mirip latar, tulis garisnya persis dan daftarkan di `PERSIS`.
