@@ -106,14 +106,14 @@ Jet Gilang mulai menjauh di depan pemain. Lalu permainan berhenti, dan halaman m
 
 ### Tengah: balkon lantai dua belas (cutscene)
 
-*Dua belas bagian dengan narator. Teks lengkapnya, gaya, dan gambarnya ada di `vo/2.1-tengah.md`.*
+*Sepuluh bagian dengan narator, temponya mendesak. Teks lengkapnya, gaya, dan gambarnya ada di `vo/2.1-tengah.md`.*
 
-Malam. Dari kokpitnya, Gilang cuma melihat satu gedung biru. Ibunya tidak kuat lagi naik kapal ke upacara, dan dulu Gilang pernah berjanji.
+Malam. Dari kokpitnya, Gilang cuma melihat satu gedung biru. Ibunya di sana, di lantai dua belas, dan Gilang pernah berjanji.
 
 **GILANG** `2.1-12b` *(kilas balik di balkon, tangannya membentuk pesawat, ibunya tertawa)*
-> Nanti kalau aku lulus, Bu, aku terbang lewat depan jendela. // Tunggu di balkon, ya.
+> Kalau aku lulus, Bu, aku terbang lewat depan jendela.
 >
-> *When I graduate, Mom, I'll fly right past your window. // Wait on the balcony, okay?*
+> *When I graduate, Mom, I'll fly right past your window.*
 
 Hari ini, ia lulus. Cahaya menyembur dari jalanan dan melompat antar lantai. Tidak ada tempat mendarat. Jet Gilang patah dari barisan.
 
@@ -122,26 +122,26 @@ Hari ini, ia lulus. Cahaya menyembur dari jalanan dan melompat antar lantai. Tid
 >
 > *Lang, where are you going?!*
 
-**GILANG** `2.1-12d` *(menatap lurus ke depan, lembut, seperti meminta hal kecil)*
-> Aku nggak pernah minta apa-apa, kan, Ka? Sekali ini saja.
+**GILANG** `2.1-12d` *(tersenyum, bibirnya gemetar)*
+> Sekali ini saja, Ka. Biar Ibu tahu aku di sini.
 >
-> *I've never asked you for anything, have I, Raka? Just this once.*
+> *Just this once, Raka. So she knows I'm here.*
 
-**GILANG** `2.1-13` *(di kokpitnya, tersenyum, senyum paling buruk yang pernah ia buat)*
-> Aku cuma mau lewat depan jendelanya, Ka. Biar Ibu tahu aku di sini. // Karam... soal foto itu. Maaf, ya. Fotonya bagus, kok.
+**GILANG** `2.1-13` *(terburu-buru, seperti takut radionya putus)*
+> Karam, soal foto itu... maaf, ya!
 >
-> *I'm just going to fly past her window, Raka. So she knows I'm here. // Karam... about that photo. I'm sorry, okay? It's a nice photo.*
+> *Karam, about that photo... I'm sorry, okay!*
 
-Tangan Bayu berhenti di saku dadanya. Ia mau menjawab. Tidak ada kata yang keluar.
+Tangan Bayu mencengkeram saku dadanya. Ia tidak sempat menjawab.
 
 Di balkon lantai dua belas berdiri seorang perempuan kecil dengan handuk dapur di bahu. Ia mendengar jet itu, dan mendongak. Jet itu jauh, lalu dekat, lalu makin dekat. Di bawah balkon, cahaya melompat ke lantai enam, delapan, sepuluh.
 
 **RAKA** `2.1-13b` *(wajahnya memucat, telapak tangannya menghantam kaca, lalu suaranya pecah)*
-> Lang, naik! Naik sekarang! // Lang... tolong.
+> Lang, naik! Naik sekarang! // Lang, tolong!
 >
-> *Lang, climb! Climb, now! // Lang... please.*
+> *Lang, climb! Climb, now! // Lang, please!*
 
-Ibunya tidak lari. Ia melambai. Di balik kaca, Gilang membalasnya. Tepat di depan balkon, cahaya itu menerjang dan menutup keduanya pada saat yang sama. Tidak ada ledakan. Jet itu tergantung di udara, keemasan, dan tangan mereka masih terangkat.
+Ibunya tidak lari. Ia melambai dengan tangan kanan. Di balik kaca, Gilang mengangkat tangan kirinya. Tepat di depan balkon, cahaya itu menerjang dan menutup keduanya pada saat yang sama. Tidak ada ledakan. Jet itu tergantung di udara, keemasan, dan tangan mereka masih terangkat.
 
 **TOGAR** `2.1-14` *(cahaya itu memantul di kaca kokpitnya, suaranya makin kecil)*
 > Lang? Lang, sudah, jangan bercanda. Lang...?

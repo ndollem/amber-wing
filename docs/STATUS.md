@@ -63,7 +63,7 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 | 2026-12-23 | Naskah Fase 6 dan kedua akhir ceritanya disetujui |
 | 2026-12-23 | Radio saat terbang: teks dua bahasa dengan bunyi pendek, tanpa rekaman suara. Menggantikan keputusan "tiap pilot bersuara dalam bahasanya sendiri" untuk hal yang terdengar |
 | 2026-12-23 | Misi 2.1: kejadian Gilang di tengah misi menjadi panel manga dengan narator, bukan adegan 3D |
-| 2026-12-24 | Naskah cutscene tengah 2.1 final, 12 bagian (`naskah/vo/2.1-tengah.md`). Gilang menepati janji kepada ibunya |
+| 2026-12-24 | Naskah cutscene tengah 2.1 final, versi pendek 10 bagian dengan tempo mendesak (`naskah/vo/2.1-tengah.md`). Gilang menepati janji kepada ibunya. Versi 12 bagian dinilai terlalu lama dan lambat |
 
 ## Tantangan ngarai di misi cerita
 | Misi | Tantangan |
@@ -88,7 +88,6 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 - 2.3: batas ketinggian terbang dipakai sebagai batas radar musuh.
 
 ## Pertanyaan terbuka
-- **Versi pendek cutscene tengah 2.1** (`naskah/vo/2.1-tengah.md`): 10 bagian, kira-kira 79 detik. Menunggu pemilik game. Versi panjang ada di commit `981e298`.
 - Dua prompt desain karakter beredar (`codex/PROMPT-KARAKTER-MANGA.md`).
 - Pemeriksaan penutur asli, hanya untuk ucapan asing yang ditampilkan (4.4 dan 6.3).
 - Cara mendapatkan pengisi suara dan lagu keroncong asli.
