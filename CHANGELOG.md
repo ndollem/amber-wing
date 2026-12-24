@@ -36,6 +36,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Misi 1.1 (pembuka dan penutup, 40 panel) dirakit bergerak dengan pemutar itu. Empat panel tangan sudah diganti dengan gambar tambalan. Versi pertama ditolak karena hanya zoom dan geser.
 - Misi 1.1 kini hidup di tiap panelnya: tokoh, benda, dan latar dipisah menjadi lapisan yang bergerak sendiri (`manga/gerak/lapis.py`), dengan angin, laut, uap teh, asap, tetes oli, dan foto yang keluar bingkai. Tanpa gambar baru. Menunggu penilaian.
 - Adegan Gilang (2.1 tengah), halaman pertama: 14 detik gerak berlapis mengikuti narasi pendek. Jet datang dari jauh sampai melintas di atas ibu, dan damar menerjang ke kamera. Alat pemotong lapisannya kini dipakai bersama (`manga/gerak/panel.py`).
+- Tiga usulan logo baru dari ide "menembus cincin", sebagai vektor halus yang digambar kode (`manga/logo/vektor.py`, hasil SVG di `manga/logo/vektor/`). Belum dipilih, belum dipasang.
 - Teks gambar misi 1.2 ditulis ulang menjadi tiga halaman manga dinamis dengan kamera dan ekspresi per panel (`tools/halaman_cx.py`). Menunggu lembar Mayor Wulan.
 
 ### Tokoh
