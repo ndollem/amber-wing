@@ -67,6 +67,8 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 | 2026-12-24 | Misi 2.2 disetujui, termasuk dua tambahan sesi game: Bayu bisa terbungkus, dan uap kawah membuat musuh kehilangan jejak |
 | 2026-12-24 | Misi 1.1 dan 1.5 serta Prolog di game disetujui |
 | 2026-12-24 | Ucapan baru Mayor Wulan di 1.2 (`1.2-04b`) disetujui, teks radio saja |
+| 2026-12-24 | Misi 2.3 disetujui seperti di game: rintangan di jalur, tiga pengejar waktu pulang, bintang meter Terlihat. Adegan laguna tetap 3D |
+| 2026-12-24 | Cutscene bergerak 1.1 disetujui dan terpasang di game |
 
 ## Tantangan ngarai di misi cerita
 | Misi | Tantangan |

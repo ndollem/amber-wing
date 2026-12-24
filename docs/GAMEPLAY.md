@@ -473,3 +473,18 @@ Rincian dan angka lengkap misi yang sudah dibuat ada di dokumen gameplay branch 
 
 - **Bayu bisa terbungkus.** Kalau terjadi, misi mengulang dari gelombang terakhir.
 - **Uap kawah menyembunyikan Bayu.** Pengejar yang masuk ke uap saat menyembur kehilangan jejak dan pergi. Lima sekaligus memberi bintang.
+
+### 2.3 Labirin Batu, tambahan di luar naskah (disetujui 2026-12-24)
+Angka dari kode, commit `21416d7`.
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Batas radar (m) | 62 | 54 | 47 |
+| Meter Terlihat di lampu sorot, dibanding terbang terlalu tinggi | 1,7x | 2,1x | 2,6x |
+| Menyentuh sulur menambah meter Terlihat (detik) | 1,1 | 1,5 | 2 |
+| Jeda tembakan pengejar (detik) | 3,2 | 3,3 | 2,6 |
+| Kondisi jet, terbang bersih sampai pulih satu (detik) | 3, 10 | 3, 10 | 3, 14 |
+
+- **Lampu sorot, sulur damar, dan jembatan batu** ada di jalur pergi dan pulang. Sebagian hanya muncul di salah satunya.
+- **Tiga kapal** mengejar dan menembak, hanya waktu pulang.
+- **Meter Terlihat** penuh setelah lima detik, dan itu berarti gagal. Bintang kedua: tidak pernah lewat separuh.
