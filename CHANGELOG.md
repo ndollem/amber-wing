@@ -4,6 +4,11 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Misi 2.3: Rem, dan Kadet dimudahkan
+- Permintaan pemilik game: di Kadet, menghindari radar sambil melewati tebing sempit terlalu sulit, dan pemain butuh cara melambat. Tombol Rem ditambahkan di atas Roll (S di komputer), dan menyala hijau sebelum bagian sempit.
+- Kadet: jet lebih pelan, batas radar lebih tinggi, lampu sorot lebih kecil dan lambat, sayap lebih sempit untuk tabrakan, dan ada bantuan halus menjauhi tebing. Angka Pilot dan Ace tidak diubah, tetapi keduanya juga mendapat Rem.
+- Pilot uji sekarang ada yang bereaksi terlambat seperti jempol di layar. Pilot lama terlalu cekatan, sehingga kesulitan ini tidak terlihat.
+
 ### Mode cerita: misi 2.4, penutup Fase 2
 - Misi 2.4 Elang: menahan musuh di atas akademi sampai tiga kapal evakuasi pergi, bersama Raka, lalu meninggalkannya. Fase 2 sekarang bisa dimainkan utuh.
 - Babak A: kapal besar menuju dermaga dan membungkus feri yang sedang diisi. Menara, aula, dan hanggar akademi ikut terbungkus.

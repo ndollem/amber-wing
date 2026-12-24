@@ -301,22 +301,28 @@ Sekitar 4 menit: 16 km pergi, adegan laguna 33 detik, 9 km pulang. Medan di `src
 - **Persimpangan (3).** Raka memberi salam, lalu memilih sisi. Sisi yang tidak ia pilih dijaga lampu sorot yang diam.
 - **Salam sayap.** Kiri, kanan, kiri, belokannya tegas dan jarak antarayunan paling lama 1,5 detik. Belokan biasa tidak dihitung.
 - **Celah.** Tahan Miring. Tanpa miring sayap pasti menggores dan kondisi jet turun dua.
+- **Rem.** Ditahan: laju turun 42%, belokan 22% lebih tajam, meter Terlihat terisi 35% lebih lambat, dan tembakan pengejar lebih jarang. Di Kadet dan Pilot tombolnya menyala hijau saat dibutuhkan.
 - **Pulang.** Tiga kapal mengejar dan menembak; Roll menjawab cincin. Tidak ada tembakan di dekat celah.
 - Kondisi jet pulih satu setelah terbang bersih beberapa detik. Ada lima titik ulang.
 
 | | Kadet | Pilot | Ace |
 |---|---|---|---|
-| Kondisi jet, detik sampai pulih satu | 3, 10 | 3, 10 | 3, 14 |
-| Batas radar (m) | 62 | 54 | 47 |
-| Laju terlihat di lampu sorot | 1,7x | 2,1x | 2,6x |
+| Kondisi jet, detik sampai pulih satu | 4, 8 | 3, 10 | 3, 14 |
+| Laju jelajah, dan saat Rem (m/detik) | 106, 61 | 122, 71 | 122, 71 |
+| Lebar sayap untuk tabrakan | 65% | penuh | penuh |
+| Bantuan: menjauhi tebing, melambat sendiri, hidung lurus | ada | tidak | tidak |
+| Batas radar (m) | 82 | 54 | 47 |
+| Laju terlihat di lampu sorot | 1x | 2,1x | 2,6x |
 | Jeda tembakan (detik) | 3,2 | 3,3 | 2,6 |
 | Jendela roll, sisa waktu (detik) | 0,14-0,95 | 0,18-0,82 | 0,2-0,68 |
 
 | Pilot uji (pulang, rata-rata gagal) | Kadet | Pilot | Ace |
 |---|---|---|---|
-| Biasa | 8/8, 0,6 | 8/8, 0,8 | 8/8, 2,3 |
-| Lambat, melihat separuh jarak | 8/8, 0,1 | 8/8, 1,5 | 5/8, 5,9 |
-| Burner terus | 1/8 | 1/8 | 0/8 |
+| Biasa | 8/8, 0 | 8/8, 1,1 | 8/8, 2,5 |
+| Lambat, melihat separuh jarak | 8/8, 0 | 8/8, 1,4 | 7/8, 4,9 |
+| Jempol: bereaksi 0,28 detik terlambat | 8/8, 0 (dulu 0/8) | 0/8 | 0/8 |
+| Kikuk: 0,42 detik terlambat dan goyah | 8/8, 0,1 (dulu 0/8) | 0/8 | 0/8 |
+| Burner terus | 8/8 | 1/8 | 0/8 |
 | Tanpa roll, atau terbang tinggi | tidak lolos | tidak lolos | tidak lolos |
 
 Alamat uji: `?mode=cerita&misi=2.3&langsung=1`. `&jarak=2300` membekukan jalur pergi, `&pulang=11500&cincin=1` jalur pulang saat cincin tampil, `&adegan=16` detik ke-16 di laguna, `&dari=3` mulai dari jalan pulang.

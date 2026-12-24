@@ -206,6 +206,8 @@
 .mode-cerita.ms-sneak.ms-fly #ms-hud.on { visibility: hidden }
 .mode-cerita.ms-sneak.ms-fly #hp { display: flex; top: 14px }
 .mode-cerita.ms-sneak.ms-fly #bank { display: block; right: 128px }
+.mode-cerita.ms-sneak.ms-fly #brake { display: block }
+.mode-cerita.ms-sneak #brake.now { background: #2fae6a; color: #fff; box-shadow: 0 0 0 4px #5fe39a }
 .mode-cerita.ms-sneak.ms-hunted #rear { display: block; left: 12px; top: 92px; margin: 0; width: 164px; height: 66px }
 .ms-eye { position: absolute; left: 12px; top: 36px; width: 136px; height: 24px; box-sizing: border-box; border: 2px solid #f6e7d8; background: #1c1e39c0; overflow: hidden }
 .ms-eye i { position: absolute; left: 0; top: 0; bottom: 0; background: #d9822a }
@@ -217,7 +219,7 @@
 .ms-eye[hidden], .ms-wag[hidden] { display: none }
 .mode-cerita.ms-sneak.ms-fly #msg { top: auto; bottom: 14px; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 460px); padding: 4px 14px; font-size: 19px; background: #1c1e39e0 }
 .mode-cerita.ms-sneak.ms-fly #msg:empty, .mode-cerita.ms-sneak.ms-ring #msg { display: none }
-.mode-cerita.ms-sneak.ms-film.ms-fly :is(#hp, #bank, #fire, #msg, #rear) { display: none }
+.mode-cerita.ms-sneak.ms-film.ms-fly :is(#hp, #bank, #brake, #fire, #msg, #rear) { display: none }
 
 /* 2.4: seperti 2.2, ditambah ajakan belok, pengejar Raka, dan kaca spion besar untuk salam terakhir */
 .mode-cerita.ms-hold.ms-fly #ms-hud.on { visibility: hidden }

@@ -257,3 +257,10 @@ Bahannya dijelaskan di `manga/GERAK.md` branch sesi manga. `tools/ambil-manga.py
 **Yang ditemukan tes.** Terbang lurus menjauh sempat dibelokkan kembali ke Raka di tepi peta, sehingga salamnya tertunda. Petanya ternyata menyambung, jadi batasnya sekarang 8 km.
 
 **Belum beres.** Belum dicoba di HP atau Mac sungguhan.
+
+### 2.3 dimudahkan untuk Kadet, dan tombol Rem (2026-12-24)
+**Alasan.** Pemilik game mencoba di HP Android, tingkat Kadet: terlalu sulit menghindari radar sambil menghindari tebing sempit, dan perlu cara mengerem atau miring.
+
+**Hasil.** Pilot uji dengan jeda reaksi seperti jempol: dari 0/8 menjadi 8/8 di Kadet. Yang tidak pernah menjawab cincin tetap tidak lolos.
+
+**Catatan.** Pilot dan Ace masih 0/8 untuk pilot yang bereaksi terlambat. Angkanya sengaja tidak diubah karena tidak diminta, tetapi perlu dinilai pemilik game. Misi lain juga belum diuji dengan pilot seperti ini.

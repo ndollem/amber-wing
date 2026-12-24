@@ -26,7 +26,7 @@ const SIDE: [number, number] = [150, 84], WAG = ['◀', '▶', '◀']
 
 export function load(host: MissionHost): MissionStage | null {
   const { radio, signal } = host, q = new URLSearchParams(location.search), num = (k: string, d: number) => Number(q.get(k) ?? d)
-  let mode: 'latar' | 'main' = 'latar', out = 0, beepT = 0, inside = false, alarm = false, failed = false, amberT = 0, tickT = 0, warmed = false, silent = false, bank = false, panel = host.scene.ready(PANEL), nice = 0
+  let mode: 'latar' | 'main' = 'latar', out = 0, beepT = 0, inside = false, alarm = false, failed = false, amberT = 0, tickT = 0, warmed = false, silent = false, bank = false, brake = false, tipped = false, panel = host.scene.ready(PANEL), nice = 0
   const run = new Sneak(savedLevel()), cold = new PipitEngine()
   const rig = makeRig(host, { shape: karst, skin: 'walet', size: 1.75, theme: 'petang', tight: true, flight: () => run.f, canRoll: () => mode === 'main' && run.phase === 'terbang' && run.tilt < 0.3, rolled: () => run.rolled(), urgent: () => (run.shot?.live ? run.shot.tti < 2.6 : false) })
   if (!rig) return null
@@ -36,11 +36,14 @@ export function load(host: MissionHost): MissionStage | null {
   const rings: Record<string, ReturnType<typeof makeRing>> = {}, ringOf = () => (rings[run.level] ??= (() => { const r = makeRing(uniforms, run.tune); r.ring.frustumCulled = false; r.ring.renderOrder = 12; r.ring.visible = false; scene.add(r.ring); return r })())
   const glow = (a: number, b: number, c: number) => new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(a, b, c, THREE.LinearSRGBColorSpace), toneMapped: false }), orb = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 2), glow(1, 0.93, 0.7)), halo = new THREE.Mesh(orb.geometry, glow(0.95, 0.62, 0.17)); halo.material.side = THREE.BackSide; halo.scale.setScalar(1.7); orb.scale.setScalar(3.2); orb.add(halo); orb.visible = false; inMirror(orb); scene.add(orb)
   const silence = (on: boolean) => { if (on !== silent) hush((silent = on)) }
-  document.body.classList.add('ms-sneak'); signal.addEventListener('abort', () => { document.body.classList.remove('ms-sneak', 'ms-hunted', 'ms-ring', 'ms-film'); $('rear').className = $('bank').className = 'ngarai'; danger(false); silence(false); radio.patient = false }); radio.patient = true
+  document.body.classList.add('ms-sneak'); signal.addEventListener('abort', () => { document.body.classList.remove('ms-sneak', 'ms-hunted', 'ms-ring', 'ms-film'); $('rear').className = $('bank').className = $('brake').className = 'ngarai'; danger(false); silence(false); radio.patient = false }); radio.patient = true
 
-  // --- Miring: tombol di layar, atau tahan A / S di papan ketik
-  const tilt = $('bank'); tilt.addEventListener('pointerdown', e => { tilt.setPointerCapture((e as PointerEvent).pointerId); bank = true }, { signal }); for (const k of ['pointerup', 'pointercancel']) tilt.addEventListener(k, () => { bank = false }, { signal })
-  const keys = ['KeyA', 'KeyS']; addEventListener('keydown', e => { if (keys.includes(e.code)) bank = true }, { signal }); addEventListener('keyup', e => { if (keys.includes(e.code)) bank = false }, { signal }); addEventListener('blur', () => { bank = false }, { signal })
+  // --- Miring dan Rem: tombol di layar yang ditahan, atau A dan S di papan ketik
+  const tilt = $('bank'), slow = $('brake'), hold = (n: HTMLElement, key: string, set: (on: boolean) => void) => {
+    n.addEventListener('pointerdown', e => { n.setPointerCapture((e as PointerEvent).pointerId); set(true) }, { signal }); for (const k of ['pointerup', 'pointercancel']) n.addEventListener(k, () => set(false), { signal })
+    addEventListener('keydown', e => { if (e.code === key) set(true) }, { signal }); addEventListener('keyup', e => { if (e.code === key) set(false) }, { signal }); addEventListener('blur', () => set(false), { signal })
+  }
+  hold(tilt, 'KeyA', on => { bank = on }); hold(slow, 'KeyS', on => { if (on && !brake) beep(240, 0.12, 0.025, 170); brake = on })
 
   // --- HUD: meter terlihat, balasan salam, nama Raka, sisa jalan
   const el = (cls: string, text = '') => { const n = document.createElement('span'); n.className = cls; n.textContent = text; return n }
@@ -61,7 +64,7 @@ export function load(host: MissionHost): MissionStage | null {
     reply: () => { beep(784, 0.14, 0.05, 1175); buzz([25, 40, 25]); nice = 1.6 },
     crack: () => { msg(t('m23.crack'), true, 2.6); beep(660, 0.12, 0.04) }, through: () => { flyby() },
     lagoon: () => {
-      silence(true); radio.clear(); film.begin(run.f.pos); bank = false; input.top = false
+      silence(true); radio.clear(); film.begin(run.f.pos); bank = brake = false; input.top = false
       if (!panel) return
       void host.scene.play(PANEL).then(ok => { if (signal.aborted) return; if (ok) run.skip(); else { panel = false; hud.classList.add('on') } })
     },
@@ -74,7 +77,7 @@ export function load(host: MissionHost): MissionStage | null {
 
   function step(dt: number, inp: Input) {
     if (mode === 'latar') { rig!.orbit(dt, run.f.pos.y - 6); rig!.pose(dt); jet.trail.visible = false; raka.group.visible = raka.trail.visible = false; view.step(null, dt, rig!.time); fx.step(dt); return }
-    if (!auto && !q.has('sim')) run.hold = bank
+    if (!auto && !q.has('sim')) { run.hold = bank; run.brake = brake }
     if (panel && run.phase === 'laguna') { fx.step(dt); return } // panel sedang diputar di atasnya
     run.step(dt, inp); const { f, raka: r } = run, shown = jet.group.visible
     rig!.pose(dt); jet.group.visible = shown; if (run.tilt > 0.01) jet.group.rotation.z += run.tilt * 1.4; jet.trail.visible = run.phase === 'terbang' && f.burn > 0.3; rig!.tick(dt); view.step(run, dt, rig!.time)
@@ -109,18 +112,19 @@ export function load(host: MissionHost): MissionStage | null {
     const greeting = live && !ringing && (nice > 0 || (run.fork >= 0 && !run.replied[run.fork])); wag.hidden = !greeting; if (greeting) { pips.forEach((n, i) => { n.className = nice > 0 || i < run.steps ? 'on' : i === run.steps ? 'next' : '' }); wag.classList.toggle('done', nice > 0) }
     const r = ringOf(); for (const k in rings) rings[k].ring.visible = false; if (ringing) { r.ring.visible = true; onScreen(rig!.camera, f.pos, p); r.uniforms.uAt.value.set(p.x, p.y); r.uniforms.uTti.value = Math.max(0, run.shot!.tti) }
     rig!.draw(cold)
+    const narrow = live && !ringing && run.tune.cue && run.tight > 0; slow.className = `ngarai${run.brake ? ' on' : narrow ? ' now' : ''}`; if (narrow && !tipped && run.time > 3 && run.crack > 700 && !rig!.talking) { tipped = true; msg(t('m23.brake'), true, 2.8) }
     tilt.className = `ngarai${run.hold ? ' on' : live && run.crack < 330 && run.crack > -60 ? ' now' : ''}`
     if (live && failed && run.tune.cue && run.now && !f.rollWait) $('fire').className = 'now'; else if (live && f.rollWait > 0) $('fire').className = 'wait'
     mirror(rig!.renderer, f, live && run.dir < 0, run.shot?.live ? 'aim' : '', run.hunters.map(h => ({ pos: h.pos, away: 0 })))
   }
 
   function begin(quick: boolean, from = 0) {
-    mode = 'main'; rig!.paused = false; out = amberT = nice = 0; bank = false; if (!from) failed = false; panel = host.scene.ready(PANEL); run.reset(savedLevel(), from); input.top = false; input.used = false; jet.group.visible = true
+    mode = 'main'; rig!.paused = false; out = amberT = nice = 0; bank = brake = tipped = false; if (!from) failed = false; panel = host.scene.ready(PANEL); run.reset(savedLevel(), from); input.top = false; input.used = false; jet.group.visible = true
     rig!.snap(); rig!.clear(); raka.trailReset(); if (!quick) rig!.forget(); hud.classList.add('on'); silence(run.dir > 0); startMusic(); buzz(20); if (!from) msg(t('m23.first'), true, 4)
   }
   const api: MissionStage = {
     idle() { mode = 'latar'; rig.paused = false; hud.classList.remove('on'); rig.clear(); silence(false); run.reset(savedLevel()); out = 0; uniforms.uClear.value = 1; jet.group.visible = true; if (alarm) danger((alarm = false)); rig.snap(); rig.orbit(0, run.f.pos.y - 6) },
-    start: (_, quick) => begin(quick, num('dari', 0)), retry: () => begin(true, run.checkpoint), pause(on) { rig.paused = on; if (on) bank = false },
+    start: (_, quick) => begin(quick, num('dari', 0)), retry: () => begin(true, run.checkpoint), pause(on) { rig.paused = on; if (on) bank = brake = false },
   }
   const bot = (name: string | null) => makePilot(run, HABITS[name ?? 'biasa'] ?? HABITS.biasa, () => { if (run.f.roll()) run.rolled() })
   let auto: ReturnType<typeof bot> | null = null
@@ -139,8 +143,8 @@ export function load(host: MissionHost): MissionStage | null {
   auto = q.has('pilot') ? bot(q.get('pilot')) : null
   api.idle()
   rig.run({
-    speed: num('cepat', 1), step: dt => step(dt, auto && mode === 'main' ? auto(dt) : input), frame: draw, playing: () => mode === 'main', quiet: () => mode === 'latar' || run.phase === 'laguna' || run.phase === 'selesai', burn: () => run.f.burn - (run.dir > 0 ? 0.35 : 0),
-    state: () => ({ misi: '2.3', mode, phase: run.phase, time: +run.time.toFixed(1), s: Math.round(run.s), lat: Math.round(run.lat), y: Math.round(run.f.pos.y), dir: run.dir, hp: run.hp, seen: +run.seen.toFixed(2), worst: +run.worst.toFixed(2), spot: run.spot, fork: run.fork, steps: run.steps, replied: run.replied.filter(Boolean).length, tilt: +run.tilt.toFixed(2), crack: Math.round(run.crack), film: +run.film.toFixed(1), tti: +(run.shot?.live ? run.shot.tti : 9).toFixed(2), checkpoint: run.checkpoint, bumps: run.hits, yaw: +run.f.yaw.toFixed(2), forks: FORKS.length }),
+    speed: num('cepat', 1), step: dt => step(dt, auto && mode === 'main' ? auto(dt) : input), frame: draw, playing: () => mode === 'main', quiet: () => mode === 'latar' || run.phase === 'laguna' || run.phase === 'selesai', burn: () => run.f.burn - (run.dir > 0 ? 0.35 : 0) - 0.3 * run.slow,
+    state: () => ({ misi: '2.3', mode, phase: run.phase, time: +run.time.toFixed(1), s: Math.round(run.s), lat: Math.round(run.lat), y: Math.round(run.f.pos.y), dir: run.dir, hp: run.hp, seen: +run.seen.toFixed(2), worst: +run.worst.toFixed(2), spot: run.spot, fork: run.fork, steps: run.steps, replied: run.replied.filter(Boolean).length, tilt: +run.tilt.toFixed(2), slow: +run.slow.toFixed(2), speed: Math.round(run.f.speed), tight: run.tight, crack: Math.round(run.crack), film: +run.film.toFixed(1), tti: +(run.shot?.live ? run.shot.tti : 9).toFixed(2), checkpoint: run.checkpoint, bumps: run.hits, yaw: +run.f.yaw.toFixed(2), forks: FORKS.length }),
   })
   return api
 }

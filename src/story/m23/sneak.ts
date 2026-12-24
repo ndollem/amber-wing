@@ -34,6 +34,7 @@ export class Sneak {
   hp = 3; safe = 0; hits = 0; missed = 0; dodged = 0
   /** 0..5 detik terlihat, terburuk sepanjang misi, dan alasannya */ seen = 0; worst = 0; spot: '' | 'radar' | 'sorot' = ''; checkpoint = 0; why: 'dinding' | 'kena' = 'dinding'
   /** miring untuk celah: tombol ditahan, dan 0..1 kemiringannya */ hold = false; tilt = 0
+  /** Rem: tombol ditahan, dan 0..1 kuatnya */ brake = false; slow = 0
   /** salam sayap: persimpangan ke berapa, langkah yang sudah benar, dan yang sudah dibalas */ fork = -1; steps = 0; replied: boolean[] = [false, false, false]
   beams: Beam[] = BEAMS.map(([s, amp, w, ph, r, dir]) => ({ s, amp, w, ph, r, dir, lat: 0, pos: new THREE.Vector3() })); ropes: Rope[] = ROPES.map(([s, ph, dir]) => ({ s, ph, dir, y: 30, hit: false }))
   raka = { pos: new THREE.Vector3(), yaw: 0, pitch: 0, bank: 0, burn: 0.3, nod: 0, tilt: 0 }
@@ -51,9 +52,12 @@ export class Sneak {
   /** jarak ke celah miring di depan, atau 1e9 */
   get crack() { const d = (CRACK.s - this.s) * this.dir; return d > -CRACK.long - 40 && d < 700 ? d : 1e9 }
 
+  /** 0..1 perlu melambat: celah, atau penghalang yang menuntut pindah jauh */
+  get tight() { if (this.phase !== 'terbang') return 0; if (this.crack < 520) return 1; const a = this.safeAt(this.s), b = this.safeAt(this.s + this.dir * 150); return Math.max(Math.abs(a.lat * this.dir - this.lat), Math.abs(b.lat * this.dir - this.lat)) > 46 ? 1 : 0 }
+
   reset(level = this.level, from = 0) {
     this.level = level; const [s, dir] = FROM[from], f = (this.f = new Flight({ ...FRAME })), p = at(s, dir < 0 && from === 3 ? HIDE.lat : 0)
-    this.phase = 'terbang'; this.t = this.safe = this.seen = this.tilt = this.film = 0; this.hold = false; this.spot = ''; this.shot = null; this.next = 3.4; this.hp = this.tune.hp; this.dir = dir; this.s = s; this.lat = 0; this.checkpoint = from; this.fork = -1; this.steps = 0; this.armada = dir < 0 ? 1 : 0; this.lastSpot = -9; this.told.clear(); f.slot = f.sheer = true
+    this.phase = 'terbang'; this.t = this.safe = this.seen = this.tilt = this.film = 0; this.hold = this.brake = false; this.slow = 0; this.spot = ''; this.shot = null; this.next = 3.4; this.hp = this.tune.hp; this.dir = dir; this.s = s; this.lat = 0; this.checkpoint = from; this.fork = -1; this.steps = 0; this.armada = dir < 0 ? 1 : 0; this.lastSpot = -9; this.told.clear(); f.slot = f.sheer = true
     if (!from) { this.time = this.worst = this.hits = this.missed = this.dodged = 0; this.replied = [false, false, false] }
     f.pos.set(p.x, 26, p.z); f.yaw = p.yaw + (dir < 0 ? Math.PI : 0); this.road = f.yaw; for (const r of this.ropes) r.hit = false; if (from >= 2) this.told.add('celah1'); this.rakaS = s + dir * 150; this.lead(0); this.chase(0)
   }
@@ -71,8 +75,10 @@ export class Sneak {
     if (this.phase === 'laguna') return this.play(dt)
     if (this.phase === 'jatuh') { f.fall(dt); this.lead(dt); return }
     if (this.phase === 'ketahuan') { f.step(dt, still); this.lead(dt); this.chase(dt); return }
+    const want = this.phase !== 'terbang' ? 0 : this.brake ? 1 : inp.burner ? 0 : this.tune.ease * (this.tune.ease ? this.tight : 0); this.slow = lerp(this.slow, want, damp(this.brake ? 6 : 2.5, dt))
+    if (this.tune.guide && this.phase === 'terbang') f.yaw += wrap(this.road - f.yaw) * damp(this.tune.guide * (1 - 0.7 * Math.abs(inp.x)), dt)
     // miring penuh hampir tidak bisa membelok, jadi jet harus sudah lurus
-    this.tilt = lerp(this.tilt, this.hold && this.phase === 'terbang' ? 1 : 0, damp(this.hold ? 7 : 5, dt)); f.frame.turn = FRAME.turn * (1 - 0.55 * this.tilt); f.frame.cruise = FRAME.cruise + (this.dir < 0 ? 12 : 0)
+    this.tilt = lerp(this.tilt, this.hold && this.phase === 'terbang' ? 1 : 0, damp(this.hold ? 7 : 5, dt)); f.frame.turn = FRAME.turn * (1 - 0.55 * this.tilt); f.frame.turn *= 1 + 0.22 * this.slow; f.frame.cruise = (this.tune.cruise + (this.dir < 0 ? 12 : 0)) * (1 - 0.42 * this.slow); if (this.slow > 0.3 && f.speed > f.frame.cruise) f.speed = lerp(f.speed, f.frame.cruise, damp(1.6, dt)) // rem langsung terasa
     f.step(dt, this.phase === 'terbang' ? inp : { ...still, x: clamp(wrap(f.yaw - this.road) * 1.5, -0.6, 0.6), y: clamp((f.pos.y - 60) / 60, -0.4, 0.4) })
     const q = locate(f.pos.x, f.pos.z, this.s); this.s = q.s; this.lat = q.lat * this.dir; this.road = q.yaw + (this.dir < 0 ? Math.PI : 0)
     if (this.crack < 130) { const pull = clamp(-this.lat, -1, 1) * this.tune.pull * dt; f.pos.x += Math.cos(this.road) * pull; f.pos.z -= Math.sin(this.road) * pull; f.yaw += wrap(this.road - f.yaw) * damp(this.tune.pull * 0.12, dt) }
@@ -92,12 +98,14 @@ export class Sneak {
 
   private hurt(n = 1) { this.heal = 0; if (this.safe) return; this.safe = 1.5; this.hp -= n; this.hits++; if (this.hp <= 0) { this.why = 'dinding'; this.phase = 'jatuh'; this.t = 0; this.on.crash?.() } else this.on.bump?.() }
   private walls(dt: number) {
-    const { f } = this, p = f.pos, wing = 9 * (1 - 0.72 * this.tilt), rx = Math.cos(f.yaw), rz = -Math.sin(f.yaw); let push = 0
+    const { f } = this, p = f.pos, wing = 9 * this.tune.wing * (1 - 0.72 * this.tilt), rx = Math.cos(f.yaw), rz = -Math.sin(f.yaw); let push = 0
+    // Kadet: udara di dekat tebing mendorong jet pelan-pelan ke tengah sebelum sayapnya menyentuh
+    if (this.tune.guard) for (const k of [-1, 1]) for (const d of [13, 20, 28]) if (heightAt(p.x + rx * d * k, p.z + rz * d * k) > p.y - 3) { const m = this.tune.guard * (1.25 - d / 32) * dt; p.x -= rx * k * m; p.z -= rz * k * m; break }
     for (const k of [-1, 1]) if (heightAt(p.x + rx * wing * k, p.z + rz * wing * k) > p.y - 3) push -= k
     const nose = heightAt(p.x - Math.sin(f.yaw) * 14, p.z - Math.cos(f.yaw) * 14) > p.y - 2
     if (push || nose) {
       if (!push) push = this.lat > 0 ? -1 : 1
-      const m = Math.min(1, 1) * 78 * dt * push; p.x += Math.cos(this.road) * m; p.z -= Math.sin(this.road) * m; f.yaw += wrap(this.road - push * 0.12 - f.yaw) * damp(3.4, dt); f.speed = Math.max(82, f.speed - 55 * dt); this.hurt(Math.abs(this.s - CRACK.s) < CRACK.long + 30 && this.tilt < 0.5 ? 2 : 1)
+      const m = Math.min(1, 1) * 78 * dt * push; p.x += Math.cos(this.road) * m; p.z -= Math.sin(this.road) * m; f.yaw += wrap(this.road - push * 0.12 - f.yaw) * damp(3.4, dt); f.speed = Math.max(Math.min(f.speed, 82), f.speed - 55 * dt); this.hurt(Math.abs(this.s - CRACK.s) < CRACK.long + 30 && this.tilt < 0.5 ? this.tune.gap : 1)
     }
     for (const a of ARCHES) if (Math.abs(this.s - a.s) < 14 && p.y > a.y - 5 && p.y < a.y + 34 && Math.abs(this.lat) < half(this.s) + 20) { p.y = Math.min(p.y, a.y - 5); f.pitch = Math.min(f.pitch, 0); this.hurt() }
     for (const r of this.ropes) if (!r.hit && (r.dir === 0 || r.dir === this.dir) && Math.abs(this.s - r.s) < 8 && Math.abs(p.y - r.y) < 8.5) { r.hit = true; f.speed *= 0.7; this.seen = Math.min(SEEN, this.seen + this.tune.rope); this.on.rope?.() }
@@ -107,9 +115,9 @@ export class Sneak {
   /** radar di atas puncak pulau, dan lampu sorot kapal penjaga */
   private watch(dt: number) {
     const p = this.f.pos; let hot: '' | 'radar' | 'sorot' = p.y > this.radar ? 'radar' : ''
-    for (const b of this.beams) if ((b.dir === 0 || b.dir === this.dir) && Math.hypot(p.x - b.pos.x, p.z - b.pos.z) < b.r) hot = 'sorot'
+    for (const b of this.beams) if ((b.dir === 0 || b.dir === this.dir) && Math.hypot(p.x - b.pos.x, p.z - b.pos.z) < b.r * this.tune.lampu) hot = 'sorot'
     if (hot && !this.spot && this.time - this.lastSpot > 1.5) this.on.spotted?.(hot); if (hot) this.lastSpot = this.time
-    this.spot = hot; const over = hot === 'radar' ? 1 + Math.min(1.2, (p.y - this.radar) / 30) : this.tune.beam
+    this.spot = hot; const over = (1 - 0.35 * this.slow) * (hot === 'radar' ? 1 + Math.min(1.2, (p.y - this.radar) / 30) : this.tune.beam) // mesin yang pelan lebih sulit terlihat
     this.seen = clamp(this.seen + (hot ? dt * over : -dt * this.tune.calm), 0, SEEN); this.worst = Math.max(this.worst, this.seen)
     if (this.seen >= SEEN) { this.phase = 'ketahuan'; this.t = 0; if (this.shot) this.shot.live = false; this.on.caught?.() }
   }
@@ -130,9 +138,9 @@ export class Sneak {
     const side = (q: number, l: number) => { if (q < best) { best = q; lat = l } }, high = (q: number, h: number) => { if (q < by) { by = q; y = h } }
     for (const f of FORKS) { const q = near(f.s); if (q > -f.long - 260 && q < f.long + 330 * Math.max(0.6, look)) side(Math.max(0, q - f.long), f.side * Math.min(124, Math.max(0, half(s + d * 70) - 50))) }
     for (const c of STACKS) { const q = near(c.s); if (q > -40 && q < 270 * look) side(q, c.lat > 0 ? c.lat - 48 : c.lat + 48) }
-    for (const b of this.beams) if (b.w && (b.dir === 0 || b.dir === d)) { const q = near(b.s); if (q > -20 && q < 260 * look && best > q) { const l = b.amp * Math.sin((this.time + q / 122) * b.w * this.tune.sweep + b.ph), h = half(b.s); side(q, clamp(l > 0 ? l - b.r - 16 : l + b.r + 16, -h + 14, h - 14)) } }
+    for (const b of this.beams) if (b.w && (b.dir === 0 || b.dir === d)) { const q = near(b.s); if (q > -20 && q < 260 * look && best > q) { const l = b.amp * Math.sin((this.time + q / this.f.speed) * b.w * this.tune.sweep + b.ph), h = half(b.s); side(q, clamp(l > 0 ? l - b.r * this.tune.lampu - 16 : l + b.r * this.tune.lampu + 16, -h + 14, h - 14)) } }
     for (const a of ARCHES) { const q = near(a.s); if (q > -20 && q < 260 * look) high(q, a.y - 17) }
-    for (const r of this.ropes) if (r.dir === 0 || r.dir === d) { const q = near(r.s); if (q > -12 && q < 250 * look) { const h = this.ropeY(r, this.time + Math.max(0, q) / 122); high(q, h > 36 ? h - 17 : Math.min(this.radar - 4, h + 16)) } }
+    for (const r of this.ropes) if (r.dir === 0 || r.dir === d) { const q = near(r.s); if (q > -12 && q < 250 * look) { const h = this.ropeY(r, this.time + Math.max(0, q) / this.f.speed); high(q, h > 36 ? h - 17 : Math.min(this.radar - 4, h + 16)) } }
     const c = near(CRACK.s), tilt = c > -CRACK.long - 30 && c < CRACK.long + 60; if (c > -CRACK.long - 30 && c < 420) side(0, 0)
     return { lat, y, tilt }
   }
@@ -173,7 +181,7 @@ export class Sneak {
       } else { n.pos.addScaledVector(n.vel, dt); if (n.t > 2) this.shot = null }
       return
     }
-    if ((this.next -= dt) > 0 || (this.crack < 330 && this.crack > -80) || this.s < AWAY + 330) return // di celah miring tidak bisa roll
+    if ((this.next -= dt * (1 - 0.4 * this.slow)) > 0 || (this.crack < 330 && this.crack > -80) || this.s < AWAY + 330) return // di celah miring tidak bisa roll
     const h = this.hunters[0], pos = h.pos.clone(); this.shot = { pos, vel: new THREE.Vector3(), close: pos.distanceTo(f.pos) / this.tune.eta, tti: this.tune.eta, t: 0, live: true }; this.on.fire?.(this.shot)
   }
 }

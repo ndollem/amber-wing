@@ -181,7 +181,7 @@ console.log(`2.3: labirin karst, jalur ${L23} m`)
 }
 { const e = new Sneak('ace'), pilot = pilot23(e, H23.rapi, () => { if (e.f.roll()) e.rolled() }), bad = new Map<number, number>(); for (let i = 0; i < 60 * 300 && e.phase !== 'selesai'; i++) { e.step(1 / 60, pilot(1 / 60)); if (e.phase === 'jatuh' || e.phase === 'ketahuan') { if (e.t > 1) e.reset('ace', e.checkpoint); continue } if (e.phase === 'terbang' && heightAt(e.raka.pos.x, e.raka.pos.z) > e.raka.pos.y - 2) { const k = Math.round(e.s / 100) * 100; bad.set(k, (bad.get(k) ?? 0) + 1) } } const out = [...bad].filter(([, n]) => n > 3); console.log(`${out.length ? 'GAGAL' : 'OK   '} Raka tidak menembus batu ${out.map(([k, n]) => `${k}:${n}`).join(' ')}`) }
 for (const level of LEVELS) for (const [name, habit] of Object.entries(H23)) {
-  const runs = Array.from({ length: ['biasa', 'telat', 'lambat', 'ngebut'].includes(name) ? 8 : 1 }, (_, k) => {
+  const runs = Array.from({ length: ['biasa', 'telat', 'lambat', 'ngebut', 'jempol', 'kikuk', 'jempolRem', 'kikukRem'].includes(name) ? 8 : 1 }, (_, k) => {
     const e = new Sneak(level); let fails = 0, all = 0; const why: string[] = [], bumps: string[] = [], pilot = pilot23(e, habit, () => { if (e.f.roll()) e.rolled() }, k + 1), w = (x: string) => `${x}@${Math.round(e.s / 100) * 100}${e.dir < 0 ? 'p' : ''}`
     e.on = { caught: () => { fails++; why.push(w('ketahuan')) }, crash: () => { fails++; why.push(w('jatuh')) }, bump: () => { bumps.push(w('batu')) }, rope: () => { bumps.push(w('sulur')) }, spotted: q => { bumps.push(w(q)) } }
     for (let i = 0; i < 60 * 1500 && e.phase !== 'selesai' && fails < 8; i++) { e.step(1 / 60, pilot(1 / 60)); all += 1 / 60; if ((e.phase === 'jatuh' || e.phase === 'ketahuan') && e.t > 1) e.reset(level, e.checkpoint) }

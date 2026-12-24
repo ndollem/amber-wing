@@ -87,7 +87,7 @@ export function makeLabyrinth(scene: THREE.Scene, uniforms: Uniforms, fx: Fx) {
       const p = e?.f.pos, fly = e?.phase === 'terbang' || e?.phase === 'ketahuan'
       sheet.visible = !!fly; if (e && p) { net.uJet.value.copy(p); net.uLimit.value = e.radar; net.uShow.value += (smooth(e.radar - 20, e.radar - 5, p.y) - net.uShow.value) * Math.min(1, dt * 8); if (net.uShow.value < 0.03) sheet.visible = false }
       const near = e ? e.beams.filter(b => (b.dir === 0 || b.dir === e.dir) && Math.abs(b.s - e.s) < 1300).sort((a, b) => Math.abs(a.s - e.s) - Math.abs(b.s - e.s)) : []
-      lamps.forEach((l, i) => { const b = near[i]; l.c.visible = l.d.visible = l.h.visible = !!b; if (!b) return; l.c.position.set(b.pos.x, 0, b.pos.z); l.c.scale.set(b.r, TOP, b.r); l.d.position.set(b.pos.x, 0.8, b.pos.z); l.d.scale.set(b.r, 1, b.r); l.h.position.set(b.pos.x, TOP + 4 + Math.sin(time + b.ph) * 2, b.pos.z); l.h.rotation.y = at(b.s).yaw + b.ph })
+      lamps.forEach((l, i) => { const b = near[i]; l.c.visible = l.d.visible = l.h.visible = !!b; if (!b) return; l.c.position.set(b.pos.x, 0, b.pos.z); l.c.scale.set(b.r * e!.tune.lampu, TOP, b.r * e!.tune.lampu); l.d.position.set(b.pos.x, 0.8, b.pos.z); l.d.scale.set(b.r * e!.tune.lampu, 1, b.r * e!.tune.lampu); l.h.position.set(b.pos.x, TOP + 4 + Math.sin(time + b.ph) * 2, b.pos.z); l.h.rotation.y = at(b.s).yaw + b.ph })
       const lines = e ? e.ropes.filter(q => (q.dir === 0 || q.dir === e.dir) && Math.abs(q.s - e.s) < 1300) : []
       ropes.forEach((m, i) => { const q = lines[i]; m.visible = !!q; if (q) place(m, q.s, 0, q.y) })
       const show = !!e && (e.phase === 'laguna' || e.s > LONG - 3200); town.visible = show

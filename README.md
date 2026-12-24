@@ -21,7 +21,7 @@ Di kamera atas pointer bekerja seperti trackpad: geser untuk memindahkan, lepas 
 Menghindar: barrel roll hanya berhasil kalau dimulai saat cincin yang mengecil masuk pita hijau (`WINDOW` di `threats.ts`).
 Terlalu cepat atau terlambat tetap kena. Flare selalu berhasil, tetapi hanya 2 dan terisi lambat.
 
-Mode cerita: tombol "Cerita" di layar judul. Fase 1 (misi 1.1 sampai 1.5) bisa dimainkan utuh, begitu juga Fase 2 (misi 2.1 sampai 2.4). Selama masa uji semua misinya terbuka (`OPEN_ALL` di `missions.ts`). Di komputer: kontrol seperti tabel di atas, ditambah S (tahan) untuk Rem di 1.5, A atau S (tahan) untuk Miring di 2.3, dan Esc untuk jeda. Spasi (kamera) hanya berlaku di 1.2. Shift kiri sama dengan klik.
+Mode cerita: tombol "Cerita" di layar judul. Fase 1 (misi 1.1 sampai 1.5) bisa dimainkan utuh, begitu juga Fase 2 (misi 2.1 sampai 2.4). Selama masa uji semua misinya terbuka (`OPEN_ALL` di `missions.ts`). Di komputer: kontrol seperti tabel di atas, ditambah S (tahan) untuk Rem di 1.5, A (tahan) untuk Miring dan S (tahan) untuk Rem di 2.3, dan Esc untuk jeda. Spasi (kamera) hanya berlaku di 1.2. Shift kiri sama dengan klik.
 
 Cutscene manga: jalankan `python3 tools/ambil-manga.py` sebelum `npm run build`. Tanpa itu, cutscene tampil sebagai teks. Rinciannya di `docs/tugas/G1-misi.md`.
 
