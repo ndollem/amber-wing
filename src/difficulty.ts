@@ -29,6 +29,8 @@ export interface Tuning {
   city: { hp: number; touch: number; mote: number; motes: number; slits: number[]; gap: number; early: number; late: number; eta: number; rest: number; cue: boolean; /** semburan: jarak saat mulai mendidih (m). Sulur: detik sekali naik turun, dan bagian yang terbungkus kalau tersentuh */ warn: number; vine: number; vineHit: number }
   /** jembatan udara (misi 2.2): hp = kali kena, waves = jumlah musuh tiap gelombang, harm = bagian pesawat angkut yang terbungkus per detik tiap musuh di dekatnya, stray = kena tembakan nyasar, early, late, eta, rest = cincin seperti di kota, cone dan lock = sudut (rad) dan detik mengunci, reload = detik isi ulang satu misil, steam = detik uap kawah menyembur dan reda */
   haul: { hp: number; waves: number[]; harm: number; stray: number; early: number; late: number; eta: number; rest: number; cone: number; lock: number; reload: number; steam: { on: number; off: number }; cue: boolean }
+  /** labirin batu (misi 2.3): radar = batas tinggi (m), beam = pengali laju terlihat di lampu sorot, calm = laju pulihnya, sweep = pengali laju lampu sorot, rope dan ropeT = detik terlihat karena menyentuh sulur dan detik sekali naik turun, pull = bantuan lurus di celah (m/detik), wag = belokan yang dihitung sebagai ayunan salam */
+  sneak: { hp: number; /** detik terbang bersih sampai kondisi jet pulih satu */ heal: number; radar: number; beam: number; calm: number; sweep: number; rope: number; ropeT: number; pull: number; wag: number; early: number; late: number; eta: number; rest: number; cue: boolean }
   range: { magnet: number; splash: number; chain: number; /** setengah lebar gumpalan kabut (m), dan apakah titik bidik di depan sasaran bergerak ditunjukkan */ fog: number; lead: boolean }
 }
 
@@ -46,6 +48,7 @@ export const TUNING: Record<Level, Tuning> = {
     duel: { early: 1.25, late: 0.1, cue: true, flares: 3, reload: 14, eta: 1.15, lock: 1.5, cone: 0.2, weave: 0.8 },
     city: { hp: 3, touch: 1.7, mote: 0.34, motes: 64, slits: [0, 1, 2, 4], gap: 27, early: 0.95, late: 0.14, eta: 2.9, rest: 4.4, cue: true, warn: 460, vine: 6.2, vineHit: 0.5 },
     haul: { hp: 4, waves: [3, 4, 6, 7], harm: 0.017, stray: 0.2, early: 0.95, late: 0.14, eta: 2.9, rest: 5.2, cone: 0.29, lock: 0.6, reload: 5, steam: { on: 7, off: 6 }, cue: true },
+    sneak: { hp: 3, heal: 10, radar: 62, beam: 1.7, calm: 0.45, sweep: 0.8, rope: 1.1, ropeT: 7, pull: 11, wag: 0.55, early: 0.95, late: 0.14, eta: 2.8, rest: 3.2, cue: true },
     range: { magnet: 26, splash: 32, chain: 62, fog: 85, lead: true },
   },
   pilot: {
@@ -61,6 +64,7 @@ export const TUNING: Record<Level, Tuning> = {
     duel: { early: 1.05, late: 0.12, cue: true, flares: 2, reload: 16, eta: 1, lock: 2, cone: 0.15, weave: 1.05 },
     city: { hp: 3, touch: 1.2, mote: 0.4, motes: 52, slits: [0, 1, 2, 3, 4], gap: 22, early: 0.82, late: 0.18, eta: 2.5, rest: 3.4, cue: true, warn: 415, vine: 5.2, vineHit: 0.6 },
     haul: { hp: 3, waves: [3, 5, 7, 8], harm: 0.023, stray: 0.27, early: 0.82, late: 0.18, eta: 2.5, rest: 4, cone: 0.25, lock: 0.7, reload: 6.5, steam: { on: 5.5, off: 7.5 }, cue: true },
+    sneak: { hp: 3, heal: 10, radar: 54, beam: 2.1, calm: 0.32, sweep: 1, rope: 1.5, ropeT: 5.8, pull: 6, wag: 0.6, early: 0.82, late: 0.18, eta: 2.5, rest: 3.3, cue: true },
     range: { magnet: 15, splash: 25, chain: 62, fog: 105, lead: true },
   },
   ace: {
@@ -76,6 +80,7 @@ export const TUNING: Record<Level, Tuning> = {
     duel: { early: 0.9, late: 0.15, cue: false, flares: 2, reload: 18, eta: 0.85, lock: 2.6, cone: 0.12, weave: 1.3 },
     city: { hp: 3, touch: 0.9, mote: 0.4, motes: 46, slits: [0, 1, 2, 3, 4], gap: 18, early: 0.68, late: 0.2, eta: 2.1, rest: 3.2, cue: false, warn: 380, vine: 4.5, vineHit: 0.7 },
     haul: { hp: 3, waves: [4, 5, 7, 8], harm: 0.026, stray: 0.3, early: 0.68, late: 0.2, eta: 2.1, rest: 3.2, cone: 0.21, lock: 0.75, reload: 8, steam: { on: 4.5, off: 8.5 }, cue: false },
+    sneak: { hp: 3, heal: 14, radar: 47, beam: 2.6, calm: 0.22, sweep: 1.2, rope: 2, ropeT: 4.8, pull: 0, wag: 0.65, early: 0.68, late: 0.2, eta: 2.1, rest: 2.6, cue: false },
     range: { magnet: 0, splash: 18, chain: 0, fog: 120, lead: false },
   },
 }

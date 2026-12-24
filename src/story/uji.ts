@@ -22,6 +22,9 @@ import { HABITS as H21, makePilot as pilot21 } from './m21/pilot'
 import { Airlift } from './m22/airlift'
 import { caldera } from './m22/caldera'
 import { HABITS as H22, makePilot as pilot22 } from './m22/pilot'
+import { LONG as L23, karst } from './m23/karst'
+import { HABITS as H23, makePilot as pilot23 } from './m23/pilot'
+import { FROM as F23, Sneak } from './m23/sneak'
 import { HABITS as H15, makePilot as pilot15 } from './m15/pilot'
 import { HABITS as H14, makePilot as pilot14 } from './m14/pilot'
 import { HABITS as H13, makePilot as pilot13 } from './m13/pilot'
@@ -166,4 +169,21 @@ for (const level of LEVELS) for (const [name, habit] of Object.entries(H22)) {
     return { ok: a.phase === 'selesai', all, fails, lost: a.lost, wrap: Math.max(...a.haulers.map(h => h.wrap)), lured: a.lured, downed: a.downed, shots, missed: a.missed, near, chased, locked, why }
   }), n = (f: (r: typeof runs[0]) => number) => avg(runs.map(f)).toFixed(1), c = (f: (r: typeof runs[0]) => boolean) => `${runs.filter(f).length}/${runs.length}`
   console.log(pad(level, 7), pad(name, 7), 'sampai', c(r => r.ok), ' lama', n(r => r.all), ' gagal', n(r => r.fails), ' hilang', n(r => r.lost), ' tiga selamat', c(r => r.ok && !r.lost), ' terkecoh', n(r => r.lured), ' lima sekaligus', c(r => r.lured >= 5), ' jatuh', n(r => r.downed), ' cincin', n(r => r.shots), ' kena', n(r => r.missed), ' dikejar', n(r => r.chased), ' terkunci', n(r => r.locked), ' membahayakan', n(r => r.near), ' ', [...new Set(runs.flatMap(r => r.why))].slice(0, 5).join(' '))
+}
+
+buildWorld(karst)
+console.log(`2.3: labirin karst, jalur ${L23} m`)
+{
+  const bad: string[] = []; for (const level of LEVELS) for (let from = 0; from < F23.length; from++) { const e = new Sneak(level); e.reset(level, from); for (let i = 0; i < 60 * 3; i++) e.step(1 / 60, { x: 0, y: 0, ax: 0, ay: 0, burner: false, top: false, cockpit: false }); if (e.phase !== 'terbang') bad.push(`${level}/${from}:${e.phase}`) }
+  console.log(`${bad.length ? 'GAGAL' : 'OK   '} mengulang dari tiap titik bertahan 3 detik tanpa disentuh ${bad.join(' ')}`)
+}
+{ const e = new Sneak('ace'), pilot = pilot23(e, H23.rapi, () => { if (e.f.roll()) e.rolled() }), bad = new Map<number, number>(); for (let i = 0; i < 60 * 300 && e.phase !== 'selesai'; i++) { e.step(1 / 60, pilot(1 / 60)); if (e.phase === 'jatuh' || e.phase === 'ketahuan') { if (e.t > 1) e.reset('ace', e.checkpoint); continue } if (e.phase === 'terbang' && heightAt(e.raka.pos.x, e.raka.pos.z) > e.raka.pos.y - 2) { const k = Math.round(e.s / 100) * 100; bad.set(k, (bad.get(k) ?? 0) + 1) } } const out = [...bad].filter(([, n]) => n > 3); console.log(`${out.length ? 'GAGAL' : 'OK   '} Raka tidak menembus batu ${out.map(([k, n]) => `${k}:${n}`).join(' ')}`) }
+for (const level of LEVELS) for (const [name, habit] of Object.entries(H23)) {
+  const runs = Array.from({ length: ['biasa', 'telat', 'lambat', 'ngebut'].includes(name) ? 8 : 1 }, (_, k) => {
+    const e = new Sneak(level); let fails = 0, all = 0; const why: string[] = [], bumps: string[] = [], pilot = pilot23(e, habit, () => { if (e.f.roll()) e.rolled() }, k + 1), w = (x: string) => `${x}@${Math.round(e.s / 100) * 100}${e.dir < 0 ? 'p' : ''}`
+    e.on = { caught: () => { fails++; why.push(w('ketahuan')) }, crash: () => { fails++; why.push(w('jatuh')) }, bump: () => { bumps.push(w('batu')) }, rope: () => { bumps.push(w('sulur')) }, spotted: q => { bumps.push(w(q)) } }
+    for (let i = 0; i < 60 * 1500 && e.phase !== 'selesai' && fails < 8; i++) { e.step(1 / 60, pilot(1 / 60)); all += 1 / 60; if ((e.phase === 'jatuh' || e.phase === 'ketahuan') && e.t > 1) e.reset(level, e.checkpoint) }
+    return { ok: e.phase === 'selesai', all, fails, worst: e.worst, hits: e.hits, missed: e.missed, salute: e.replied.filter(Boolean).length, why, bumps }
+  }), n = (f: (r: typeof runs[0]) => number) => avg(runs.map(f)).toFixed(1), c = (f: (r: typeof runs[0]) => boolean) => `${runs.filter(f).length}/${runs.length}`
+  console.log(pad(level, 7), pad(name, 7), 'pulang', c(r => r.ok), ' lama', n(r => r.all), ' gagal', n(r => r.fails), ' terlihat', n(r => r.worst), ' senggol', n(r => r.hits), ' kena', n(r => r.missed), ' salam', n(r => r.salute), ' ', [...new Set(runs.flatMap(r => r.why))].slice(0, 6).join(' '), '|', [...new Set(runs.flatMap(r => r.bumps))].slice(0, 9).join(' '))
 }

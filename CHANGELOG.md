@@ -4,6 +4,12 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Mode cerita: misi 2.3
+- Misi 2.3 Labirin Batu: Bayu dan Raka menyelinap berdua di antara pulau batu, tanpa radio. Batas tingginya adalah radar musuh, dan di bawahnya ada lampu sorot, sulur damar, jembatan batu, serta satu celah yang hanya muat kalau jet miring.
+- Salam sayap: Raka menggoyang sayap di tiap persimpangan, pemain membalas kiri, kanan, kiri. Tidak ada hukuman kalau salah.
+- Di laguna ada adegan 3D, lalu pemain lari pulang lewat jalan yang sama saat hari menggelap. Kalau nanti ada panel manga `2.3-tengah`, panel itu yang dipakai.
+- Jet baru: Walet, pengintai ramping dengan pelampung. Kaca spion di misi ini ikut memperlihatkan tebing.
+
 ### Radio dan cutscene
 - Kalau cutscene tengah 2.1 sudah dipasang, baris radio yang diucapkan narator di sana tidak diulang di radio. Baris yang tidak ada di cutscene tetap terdengar.
 

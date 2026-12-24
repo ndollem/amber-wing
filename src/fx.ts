@@ -137,6 +137,8 @@ export function makeFx(scene: THREE.Scene, uniforms: Uniforms) {
       for (let i = 0; i < 30; i++) puff(P.Spark, p.x, p.y, p.z, rnd(-95, 95), rnd(-50, 105), rnd(-95, 95), rnd(0.8, 1.7), rnd(0.8, 1.9), 0.6)
     },
     foeTrail: (p: THREE.Vector3) => puff(P.Smoke, p.x, p.y, p.z, rnd(-1.5, 1.5), rnd(-1, 1), rnd(-1.5, 1.5), rnd(1.2, 2), 1.1, rnd(2.6, 4)),
+    /** buih tipis di belakang jet yang terbang rendah di atas air */
+    wake: (x: number, z: number) => puff(P.Foam, x, 0.8, z, rnd(-1.5, 1.5), rnd(1, 5), rnd(-1.5, 1.5), rnd(0.7, 1.2), 1.2, rnd(3, 5)),
     flare(p: THREE.Vector3) {
       puff(P.Flash, p.x, p.y, p.z, 0, 0, 0, 0.07, 2.4, 3.4)
       if (Math.random() < 0.5) puff(P.Trail, p.x, p.y, p.z, 0, 2, 0, rnd(0.7, 1.3), 0.9, rnd(2, 3.4), 0.05)

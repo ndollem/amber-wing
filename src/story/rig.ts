@@ -21,12 +21,13 @@ export const FOV = 58
 export const put = (id: string, text: string) => { const n = $(id); if (n.textContent !== text) n.textContent = text }
 
 export interface RigSetup {
-  shape: Shape; bare?: Bare; skin?: Skin; size?: number; theme?: Theme; /** tinggi lautan pasir kelabu, misi 2.2 */ dune?: { h: number; x: number; z: number; r: number }
+  shape: Shape; bare?: Bare; skin?: Skin; /** warna ekor */ tail?: string; size?: number; theme?: Theme; /** tinggi lautan pasir kelabu, misi 2.2 */ dune?: { h: number; x: number; z: number; r: number }
   /** jet pemain sekarang; berganti tiap percobaan */
   flight(): Flight
   /** true = pemain boleh roll */
   canRoll(): boolean
   /** misi ini punya kamera atas */ top?: boolean
+  /** jalur sempit: kamera maju mendekati jet kalau ada batu di belakang, tidak naik ke atasnya */ tight?: boolean
   missile?(): void
   flare?(): void
   /** roll benar-benar dimulai */
@@ -41,7 +42,7 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
   setTheme(set.theme ?? 'senja'); setMapSize(12288); setQuality(2); setDune(set.dune?.h ?? 0, set.dune ?? null)
   const world = buildWorld(set.shape, set.bare), uniforms = makeUniforms(world), scene = new THREE.Scene()
   makeSky(scene, uniforms); makeSea(scene, uniforms)
-  const updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms, set.skin ?? 'pipit'), fx = makeFx(scene, uniforms)
+  const updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms, set.skin ?? 'pipit', set.tail), fx = makeFx(scene, uniforms)
   jet.group.scale.setScalar(set.size ?? 1.9)
   const input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), { roll: () => { if (set.canRoll() && set.flight().roll()) { whoosh(); set.rolled?.() } }, missile: () => set.missile?.(), flare: () => set.flare?.(), heading: () => set.flight().yaw, urgent: () => set.urgent?.() ?? false, noCockpit: true, noTop: !set.top }, signal)
   const eul = new THREE.Euler(0, 0, 0, 'YXZ'), off = new THREE.Vector3(), v = new THREE.Vector3(), camP = new THREE.Vector3(), camQ = new THREE.Quaternion(), said = new Set<Code>()
@@ -82,7 +83,8 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
     chase(tremble = 0, look = 0) {
       const f = set.flight()
       camera.fov = FOV + f.burn * 7; camQ.setFromEuler(eul.set(camPitch - 0.07 - look * 0.085, camYaw, camRoll))
-      camP.copy(f.pos).add(off.set(0, 9 + look * 5, 45 + f.burn * 8).applyQuaternion(camQ)); camP.y = Math.max(camP.y, Math.max(0, heightAt(camP.x, camP.z)) + 8)
+      camP.copy(f.pos).add(off.set(0, 9 + look * 5, 45 + f.burn * 8).applyQuaternion(camQ)); if (set.tight) for (let k = 0; k < 7 && heightAt(camP.x, camP.z) > camP.y - 5; k++) camP.lerp(f.pos, 0.13)
+      else camP.y = Math.max(camP.y, Math.max(0, heightAt(camP.x, camP.z)) + 8)
       const s = rig.shake * rig.shake * 3 + f.burn * 0.2 + tremble
       camera.position.copy(camP); camera.quaternion.copy(camQ); camera.position.x += Math.sin(rig.time * 61) * s; camera.position.y += Math.sin(rig.time * 73 + 1) * s; rig.lens()
     },

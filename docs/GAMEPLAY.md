@@ -294,6 +294,33 @@ Kerusakan selalu ditanggung pesawat ketiga dulu, lalu kedua. Laras dan Sekar di 
 
 Alamat uji: `?mode=cerita&misi=2.2`. `&sim=60` membekukan detik ke-60, `&sim=50&uap=1` di dekat kawah saat menyembur, `&hilang=1&pilot=dekat&lagi=4` setelah satu pesawat terbungkus, `&lihat=0&sudut=0.6` memandang pesawat angkut dari dekat.
 
+### 2.3 Labirin Batu
+Sekitar 4 menit: 16 km pergi, adegan laguna 33 detik, 9 km pulang. Medan di `src/story/m23/karst.ts`, aturan di `m23/sneak.ts`, bagian per tingkat di kolom `sneak` `src/difficulty.ts`.
+
+- **Terlihat.** Meter terisi di atas batas radar atau di dalam lampu sorot, dan turun pelan kalau aman. Lima detik berarti ketahuan. Menyentuh sulur menambah 1,1 sampai 2 detik.
+- **Persimpangan (3).** Raka memberi salam, lalu memilih sisi. Sisi yang tidak ia pilih dijaga lampu sorot yang diam.
+- **Salam sayap.** Kiri, kanan, kiri, belokannya tegas dan jarak antarayunan paling lama 1,5 detik. Belokan biasa tidak dihitung.
+- **Celah.** Tahan Miring. Tanpa miring sayap pasti menggores dan kondisi jet turun dua.
+- **Pulang.** Tiga kapal mengejar dan menembak; Roll menjawab cincin. Tidak ada tembakan di dekat celah.
+- Kondisi jet pulih satu setelah terbang bersih beberapa detik. Ada lima titik ulang.
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Kondisi jet, detik sampai pulih satu | 3, 10 | 3, 10 | 3, 14 |
+| Batas radar (m) | 62 | 54 | 47 |
+| Laju terlihat di lampu sorot | 1,7x | 2,1x | 2,6x |
+| Jeda tembakan (detik) | 3,2 | 3,3 | 2,6 |
+| Jendela roll, sisa waktu (detik) | 0,14-0,95 | 0,18-0,82 | 0,2-0,68 |
+
+| Pilot uji (pulang, rata-rata gagal) | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Biasa | 8/8, 0,6 | 8/8, 0,8 | 8/8, 2,3 |
+| Lambat, melihat separuh jarak | 8/8, 0,1 | 8/8, 1,5 | 5/8, 5,9 |
+| Burner terus | 1/8 | 1/8 | 0/8 |
+| Tanpa roll, atau terbang tinggi | tidak lolos | tidak lolos | tidak lolos |
+
+Alamat uji: `?mode=cerita&misi=2.3&langsung=1`. `&jarak=2300` membekukan jalur pergi, `&pulang=11500&cincin=1` jalur pulang saat cincin tampil, `&adegan=16` detik ke-16 di laguna, `&dari=3` mulai dari jalan pulang.
+
 ## Mode ngarai
 
 Angka rasa ada di `src/canyon/tune.ts`. Dibuka lewat tombol "Tantangan ngarai" di layar judul, atau `?mode=ngarai`.

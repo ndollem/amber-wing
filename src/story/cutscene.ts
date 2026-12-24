@@ -33,10 +33,11 @@ const PLACE: Record<string, [id: string, en: string]> = {
   '1.5-buka': ['Ruang ganti perwira, pagi', "Officers' changing room, morning"], '1.5-04': ['Hanggar, beberapa menit kemudian', 'The hangar, a few minutes later'], '1.5-tutup': ['Landasan, hujan deras', 'The runway, heavy rain'], '1.5-27': ['Lapangan upacara, keesokan harinya', 'The parade ground, the next day'],
   '2.1-buka': ['Lapangan upacara, beberapa detik kemudian', 'The parade ground, seconds later'], '2.1-tutup': ['Di atas laut, malam', 'Over the sea, night'],
   '2.2-buka': ['Landasan darurat di kaki gunung, sebelum fajar', 'An emergency airstrip at the foot of the mountain, before dawn'], '2.2-tutup': ['Lapangan rumput di pesisir, siang', 'A grass field by the coast, midday'],
+  '2.3-buka': ['Dermaga kayu, pagi', 'A wooden pier, morning'], '2.3-tutup': ['Pantai kecil, malam', 'A small beach, night'],
   '1.2-13': ['Ruang loker, malam', 'Locker room, night'],
 }
 /** adegan malam atau tanpa tempat: latar gelap, bukan dunia game */
-const DARK = ['0-prolog', '1.2-buka', '1.3-tutup', '1.4-tutup', '2.1-tutup']
+const DARK = ['0-prolog', '1.2-buka', '1.3-tutup', '1.4-tutup', '2.1-tutup', '2.3-tutup']
 
 const HOLD = 700
 /** selesai saat adegan habis atau dilewati (tombol Lewati, atau tahan layar). Hasilnya false kalau pemutarnya gagal dan `strict`; tanpa strict adegannya diulang sebagai teks */

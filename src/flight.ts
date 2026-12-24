@@ -51,6 +51,8 @@ export class Flight {
   auto = false
   /** true = terbang di celah: tebing di depan tidak membuat jet menanjak, cukup menjaga jarak dari dasar */
   slot = false
+  /** true = dinding diurus misinya sendiri: menyentuh batu tidak mengangkat jet ke atasnya, hanya permukaan laut yang membatasi */
+  sheer = false
   /** pengali kecepatan, misalnya mesin sedang batuk */
   power = 1
   constructor(public frame: Frame = ALAP) { this.speed = frame.cruise }
@@ -106,6 +108,6 @@ export class Flight {
     const c = Math.cos(this.pitch) * this.speed * dt
     this.pos.x += fx * c; this.pos.z += fz * c; this.pos.y += Math.sin(this.pitch) * this.speed * dt
     this.vel.set(fx * c, Math.sin(this.pitch) * this.speed * dt, fz * c).divideScalar(dt || 1)
-    this.pos.y = Math.max(this.pos.y, Math.max(0, heightAt(this.pos.x, this.pos.z)) + F.floor)
+    this.pos.y = Math.max(this.pos.y, (this.sheer ? 0 : Math.max(0, heightAt(this.pos.x, this.pos.z))) + F.floor)
   }
 }

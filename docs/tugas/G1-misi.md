@@ -226,3 +226,14 @@ Bahannya dijelaskan di `manga/GERAK.md` branch sesi manga. `tools/ambil-manga.py
 **Usulan untuk sesi orkestrator.**
 - Catat G1 di `STATUS.md`, dan T5 serta T6 sebagai bagian darinya.
 - Tidak ada baris untuk pemain yang mengalahkan ketiga senior sekaligus. Di Kadet itu mungkin terjadi. Satu baris pendek dari Raka akan pas.
+
+### 2.3 (2026-12-24)
+**Yang dibuat.** Misi 2.3 utuh sesuai naskah: labirin siang tanpa dialog, salam sayap di tiga persimpangan, celah miring, laguna, armada, dan lari pulang sampai malam. Aturan dan angka di `../GAMEPLAY.md`.
+
+**Tambahan di luar naskah.** Lampu sorot, sulur damar, dan jembatan batu di jalur; kapal yang mengejar dan menembak waktu pulang; kondisi jet yang pulih kalau terbang bersih. Tanpa itu, batas ketinggian saja terlalu mudah.
+
+**Bintang dua.** Naskah: "tidak pernah ketahuan". Dibuat menjadi meter Terlihat tidak pernah lewat separuh, karena ketahuan penuh berarti gagal.
+
+**Belum beres.** Belum dicoba di HP atau Mac sungguhan. Belum ada bunyi burung dan air di labirin. Kaca spion menggambar tebing juga, jadi perlu dilihat fps-nya di HP.
+
+**Usulan untuk sesi orkestrator.** Adegan laguna 3D bisa diganti panel manga ber-ID `2.3-tengah`, seperti `2.1-tengah`. Titik masuknya sudah ada.

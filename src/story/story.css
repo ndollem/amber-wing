@@ -201,3 +201,20 @@
 .ms-convoy[hidden], .ms-road[hidden], .ms-foe[hidden] { display: none }
 .mode-cerita.ms-lift.ms-fly #msg { top: auto; bottom: 14px; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 420px); padding: 4px 14px; font-size: 19px; background: #1c1e39e0 }
 .mode-cerita.ms-lift.ms-fly #msg:empty, .mode-cerita.ms-lift.ms-ring #msg { display: none }
+
+/* 2.3: meter terlihat, balasan salam, dan tombol Miring */
+.mode-cerita.ms-sneak.ms-fly #ms-hud.on { visibility: hidden }
+.mode-cerita.ms-sneak.ms-fly #hp { display: flex; top: 14px }
+.mode-cerita.ms-sneak.ms-fly #bank { display: block; right: 128px }
+.mode-cerita.ms-sneak.ms-hunted #rear { display: block; left: 12px; top: 92px; margin: 0; width: 164px; height: 66px }
+.ms-eye { position: absolute; left: 12px; top: 36px; width: 136px; height: 24px; box-sizing: border-box; border: 2px solid #f6e7d8; background: #1c1e39c0; overflow: hidden }
+.ms-eye i { position: absolute; left: 0; top: 0; bottom: 0; background: #d9822a }
+.ms-eye b { position: absolute; left: 7px; top: 0; font: 700 14px/20px ui-monospace, Menlo, Consolas, monospace; color: #fff; text-shadow: 1px 1px #1c1e39, -1px -1px #1c1e39, 1px -1px #1c1e39, -1px 1px #1c1e39 }
+.ms-eye.hot { border-color: #ff4326; box-shadow: 0 0 0 2px #ff4326 } .ms-eye.hot i { background: #ff4326 }
+.ms-wag { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); display: flex; gap: 8px }
+.ms-wag i { width: 40px; height: 34px; border: 2px solid #f6e7d8; background: #1c1e39c0; color: #f6e7d880; font: 700 20px/32px ui-monospace, Menlo, Consolas, monospace; text-align: center }
+.ms-wag i.next { color: #ffd766; border-color: #ffd766 } .ms-wag i.on { background: #2fae6a; color: #fff; border-color: #b8ffd6 }
+.ms-eye[hidden], .ms-wag[hidden] { display: none }
+.mode-cerita.ms-sneak.ms-fly #msg { top: auto; bottom: 14px; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 460px); padding: 4px 14px; font-size: 19px; background: #1c1e39e0 }
+.mode-cerita.ms-sneak.ms-fly #msg:empty, .mode-cerita.ms-sneak.ms-ring #msg { display: none }
+.mode-cerita.ms-sneak.ms-film.ms-fly :is(#hp, #bank, #fire, #msg, #rear) { display: none }

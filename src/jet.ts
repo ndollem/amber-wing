@@ -98,6 +98,22 @@ function pipitGeometry() {
   return b.geometry()
 }
 
+/** Walet: pengintai ramping, hidung panjang, sayap menyapu ke belakang, satu mesin besar, dua pelampung yang bisa dilipat */
+function waletGeometry() {
+  const b = new Builder()
+  b.loft([ring(0, -0.1, -11.4, 0.04, 0.04), ring(0, -0.06, -9.6, 0.36, 0.32), ring(0, 0, -6.8, 0.72, 0.64), ring(0, 0.1, -3.4, 0.98, 0.86), ring(0, 0.1, 1, 1.12, 0.92), ring(0, 0, 5, 0.95, 0.9), ring(0, 0, 7, 0.84, 0.84)], M.Camo)
+  b.loft([ring(0, 0.6, -8, 0.08, 0.08), ring(0, 0.8, -7, 0.44, 0.44), ring(0, 0.96, -5.6, 0.52, 0.58), ring(0, 0.92, -4.2, 0.42, 0.44), ring(0, 0.8, -2.8, 0.1, 0.14)], M.Canopy)
+  b.loft([ring(0, 0, 6.9, 0.86, 0.86), ring(0, 0, 8.4, 0.62, 0.62)], M.Metal)
+  for (const s of [-1, 1]) {
+    plate(b, [0.9 * s, 0.1, -2.4], [0.9 * s, 0.1, 3.6], [4.4 * s, 0.1, 3], [4.4 * s, 0.1, 5.6], [0, 1, 0], 0.22, 0.1, M.Camo); plate(b, [4.4 * s, 0.1, 3], [4.4 * s, 0.1, 5.6], [6.6 * s, 0.35, 5.6], [6.6 * s, 0.35, 6.7], [0, 1, 0], 0.1, 0.05, M.Red)
+    b.loft([ring(1.15 * s, -0.2, -2.2, 0.3, 0.5, 8, 0.6), ring(1.2 * s, -0.2, -0.6, 0.38, 0.56, 8, 0.6), ring(1 * s, -0.1, 3, 0.2, 0.36, 8)], M.Camo)
+    b.loft([ring(1.7 * s, -1.3, -4.6, 0.05, 0.05, 8), ring(1.7 * s, -1.35, -3.4, 0.34, 0.34, 8), ring(1.7 * s, -1.35, 2.4, 0.38, 0.36, 8), ring(1.7 * s, -1.2, 4.8, 0.08, 0.1, 8)], M.White); plate(b, [1.1 * s, -0.4, -1.6], [1.1 * s, -0.4, 0.8], [1.7 * s, -1.1, -1.4], [1.7 * s, -1.1, 0.6], [1, 0, 0], 0.08, 0.08, M.Metal)
+    const f0: V = [0.6 * s, 0.6, 4.2], f1: V = [0.6 * s, 0.6, 7.4], g0: V = [1.9 * s, 3.5, 6.8], g1: V = [1.9 * s, 3.5, 8.3], n: V = [0.95 * s, -0.4, 0]
+    plate(b, f0, f1, mix3(f0, g0, 0.7), mix3(f1, g1, 0.7), n, 0.17, 0.13, M.Camo); plate(b, mix3(f0, g0, 0.7), mix3(f1, g1, 0.7), g0, g1, n, 0.17, 0.11, M.Red)
+  }
+  return b.geometry()
+}
+
 function missileGeometry() {
   const b = new Builder()
   b.loft([ring(0, 0, -2.6, 0.03, 0.03, 6), ring(0, 0, -1.8, 0.24, 0.24, 6), ring(0, 0, 1.6, 0.24, 0.24, 6)], M.White)
@@ -109,15 +125,15 @@ const TRAIL = 110, TRAIL_DT = 1 / 40
 
 /** ukuran layar internal, dipakai bersama semua outline */
 export const RES = new THREE.Vector2(640, 360)
-let sharedGeo: THREE.BufferGeometry | undefined, pipitGeo: THREE.BufferGeometry | undefined
+let sharedGeo: THREE.BufferGeometry | undefined, pipitGeo: THREE.BufferGeometry | undefined, waletGeo: THREE.BufferGeometry | undefined
 /** pemain (Alap), musuh, Pipit tua, atau jet senior akademi dengan warna ekor sendiri */
-export type Skin = 'alap' | 'musuh' | 'pipit' | 'senior'
+export type Skin = 'alap' | 'musuh' | 'pipit' | 'senior' | 'walet'
 
 export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | Skin = false, tail = '#e0341f') {
-  const skin: Skin = look === true ? 'musuh' : look || 'alap', enemy = skin === 'musuh' || skin === 'senior', pipit = skin === 'pipit', noz = pipit ? [0] : [-1.1, 1.1]
+  const skin: Skin = look === true ? 'musuh' : look || 'alap', enemy = skin === 'musuh' || skin === 'senior', pipit = skin === 'pipit', walet = skin === 'walet', noz = pipit || walet ? [0] : [-1.1, 1.1]
   const group = new THREE.Group(); group.scale.setScalar(SCALE); group.rotation.order = 'YXZ'
-  const geo = pipit ? (pipitGeo ??= pipitGeometry()) : (sharedGeo ??= jetGeometry()), tip: V = pipit ? [6.5, -0.2, 2.6] : TIP
-  const u = { ...uniforms, uRes: { value: RES }, uSkin: { value: ['alap', 'musuh', 'pipit', 'senior'].indexOf(skin) }, uNoz: { value: noz[noz.length - 1] }, uTail: { value: new THREE.Vector3(...[1, 3, 5].map(i => parseInt(tail.slice(i, i + 2), 16) / 255)) }, uBurn: { value: 0 }, uGround: { value: new THREE.Vector3() } }
+  const geo = pipit ? (pipitGeo ??= pipitGeometry()) : walet ? (waletGeo ??= waletGeometry()) : (sharedGeo ??= jetGeometry()), tip: V = pipit ? [6.5, -0.2, 2.6] : walet ? [6.6, 0.35, 6.2] : TIP
+  const u = { ...uniforms, uRes: { value: RES }, uSkin: { value: ['alap', 'musuh', 'pipit', 'senior', 'walet'].indexOf(skin) }, uNoz: { value: noz[noz.length - 1] }, uTail: { value: new THREE.Vector3(...[1, 3, 5].map(i => parseInt(tail.slice(i, i + 2), 16) / 255)) }, uBurn: { value: 0 }, uGround: { value: new THREE.Vector3() } }
 
   const body = new THREE.Mesh(geo, new THREE.ShaderMaterial({
     glslVersion: THREE.GLSL3, uniforms: u,
