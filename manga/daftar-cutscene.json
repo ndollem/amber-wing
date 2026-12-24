@@ -2010,6 +2010,10 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-1/1.2/lapisan/G5-L-bayang.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-1/1.2/lapisan/G5-L-latar.png",
      "ada": true
     },
@@ -2047,6 +2051,18 @@
     },
     {
      "berkas": "manga/fase-1/1.2/lapisan/peta-G1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/peta-G4-L-sosok.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/peta-G5-L-pelari.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/peta-G7-L-latar.png",
      "ada": true
     }
    ]
@@ -2590,11 +2606,19 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-1/1.2/lapisan/peta-A5-L-bayu.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-1/1.2/lapisan/peta-A7-L-latar.png",
      "ada": true
     },
     {
      "berkas": "manga/fase-1/1.2/lapisan/peta-A9-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/peta-G8-L-bayu.png",
      "ada": true
     },
     {
@@ -7677,6 +7701,10 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-2/2.1-tengah/lapisan/A6-L-asap.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-2/2.1-tengah/lapisan/A6-L-atap.png",
      "ada": true
     },
@@ -7762,6 +7790,10 @@
     },
     {
      "berkas": "manga/fase-2/2.1-tengah/lapisan/M4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.1-tengah/lapisan/M5-L-handuk.png",
      "ada": true
     },
     {
@@ -7957,11 +7989,11 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/peta-M5-L-ibu.png",
+     "berkas": "manga/fase-2/2.1-tengah/lapisan/peta-M5-L-handuk.png",
      "ada": true
     },
     {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/peta-M5-L-jet.png",
+     "berkas": "manga/fase-2/2.1-tengah/lapisan/peta-M5-L-ibu.png",
      "ada": true
     },
     {
@@ -7986,6 +8018,10 @@
     },
     {
      "berkas": "manga/fase-2/2.1-tengah/lapisan/peta-R1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.1-tengah/lapisan/peta-R1-L-togar.png",
      "ada": true
     },
     {

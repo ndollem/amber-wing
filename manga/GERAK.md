@@ -136,3 +136,5 @@ Gerakan objek adalah inti cutscene. Kamera hanya pendamping. Kalau sebuah geraka
 8. **Wajah yang bicara harus utuh sampai mata.** Pakai bingkai bebas `(x, y, lebar)` di tabel kamera.
 9. **Mengikuti kata narator:** kalau narator bilang "dua kali", harus terlihat dua kali.
 10. Kalau gambarnya sendiri janggal, tulis permintaan CX.
+11. **Skala paling banyak 8 persen** untuk tangan atau kepalan yang maju. Kesan maju didapat dari putaran dan jarak, bukan dari membesar.
+12. **Sebab dulu, baru akibat:** asap muncul setelah jetnya lewat, handuk lepas saat hidung jet melintas, bayangan di lantai muncul saat orangnya mendarat.

@@ -32,8 +32,8 @@ def potong(a, kasar, boleh=None, luar=9, dalam=20, inti=None, buang=None, lebih=
     out = np.zeros(kasar.shape, bool); out[k] = m; return out
 
 def sewarna(a, daerah, w):
-    """topeng benda yang dikenali dari warnanya di dalam satu daerah. w = 'damar', 'merah' (rumput), atau 'gelap' (siluet)"""
-    r, g, b = (a[..., i].astype(int) for i in range(3)); m = daerah & {'damar': (r > 120) & (r - b > 70) & (g > 45), 'merah': (r - g > 32) & (r - b > 12), 'gelap': r + g + b < 290}[w]; m = cv2.morphologyEx(m.astype('uint8'), cv2.MORPH_CLOSE, bulat(4)) > 0; lab, n = nd.label(m & daerah); u = nd.sum(m, lab, range(1, n + 1)) if n else []; return np.isin(lab, 1 + np.nonzero(np.array(u) > 400)[0])
+    """topeng benda yang dikenali dari warnanya di dalam satu daerah. w = 'damar', 'merah' (rumput), 'gelap' (siluet), atau 'terang' (asap di langit malam)"""
+    r, g, b = (a[..., i].astype(int) for i in range(3)); m = daerah & {'damar': (r > 120) & (r - b > 70) & (g > 45), 'merah': (r - g > 32) & (r - b > 12), 'gelap': r + g + b < 290, 'terang': (r + g + b > 330) & (r > 105)}[w]; m = cv2.morphologyEx(m.astype('uint8'), cv2.MORPH_CLOSE, bulat(4)) > 0; lab, n = nd.label(m & daerah); u = nd.sum(m, lab, range(1, n + 1)) if n else []; return np.isin(lab, 1 + np.nonzero(np.array(u) > 400)[0])
 
 def isi_latar(a, lubang, panel, tanpa=None, K=3, tegak=2.2, batas=None):
     """isi lubang dari petak latar yang paling mirip, kasar dulu lalu halus. Petak dipilih yang setinggi (tegak), jadi langit tetap langit dan laut tetap laut.

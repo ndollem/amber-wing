@@ -2,7 +2,7 @@
 """Lapisan dan gerak isi panel untuk halaman manga, dipakai gerak.py tiap misi. Semua koordinat pixel halaman 1536 x 1024.
 Pilihan potong_panel (dict): k, L (folder lapisan), gambar, bentuk, P (garis kasar tiap tokoh, terdepan lebih dulu), dan bila perlu
 keluar (bagian yang melewati garis), asli, inti, warna (tokoh yang dicari dari warnanya, misalnya damar), hapus, tanpa, matahari, anak, celah, lebih, latar, diam (latar yang tidak digeser: berhenti di dalam garis panel, tidak ditumbuhkan),
-isi ('halus' untuk uap dan latar kabur, 'searah' untuk dinding beralur), sambung (seperti penuh, tetapi diisi mulus), polos (lubangnya diisi satu warna, untuk langit), garis (langkah mengambil garis tepi gelap; kecil untuk malam hari), tetap (juga dibiarkan di latar, untuk damar yang bergerak di atas dirinya sendiri), persis (garisnya sudah tepat, dipakai apa adanya), penuh (tokoh yang disambung utuh di balik lapisan depannya)."""
+isi ('halus' untuk uap dan latar kabur, 'searah' untuk dinding beralur), lepas (tanpa sambungan di luar garis, untuk tokoh yang terangkat), sambung (seperti penuh, tetapi diisi mulus), polos (lubangnya diisi satu warna, untuk langit), garis (langkah mengambil garis tepi gelap; kecil untuk malam hari), tetap (juga dibiarkan di latar, untuk damar yang bergerak di atas dirinya sendiri), persis (garisnya sudah tepat, dipakai apa adanya), penuh (tokoh yang disambung utuh di balik lapisan depannya)."""
 import hashlib, inspect, json, os
 os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
 import cv2, numpy as np
@@ -30,8 +30,10 @@ def potong_panel(o):
     P = o.get('P', {}); inti = o.get('inti', {}); warna = o.get('warna', {}); topeng, sudah = {}, np.zeros(UK, bool)
     for nm, v in P.items():
         v = v if isinstance(v[0], list) else [v]; ks = lp.poli(UK, *v); topeng[nm] = (ks & boleh) if nm == 'kaca' else lp.sewarna(asli, ks & boleh & ~sudah, warna[nm]) if nm in warna else lp.gemuk(ks, 1) & boleh & ~sudah if nm in o.get('persis', ()) else lp.potong(asli, ks, boleh & ~sudah, dalam=16 if ks.sum() > 9000 else 6, lebih=o.get('lebih', 2), garis=o.get('garis', 14), inti=lp.poli(UK, *inti[nm]) if nm in inti else None)
-        if K and nm == o.get('keluar_dari', list(P)[0]):  # bagian yang keluar garis diambil utuh, tanpa garis panel dan sela kremnya
+        kd = o.get('keluar_dari', list(P)[0])
+        if K and (nm in kd if isinstance(kd, list) else nm == kd):  # bagian yang keluar garis diambil utuh, tanpa garis panel dan sela kremnya
             garis = lp.poli(UK, q) & ~lp.kurus(lp.poli(UK, q), 7) | lp.gemuk(lp.poli(UK, q), 3) & ~lp.poli(UK, q); navy = (asli.astype(int).sum(2) < 200) & (asli[..., 2] > asli[..., 0]); t = KP & ~krem & ~(garis & navy)
+            if isinstance(kd, list): t &= lp.gemuk(ks, 4)  # tiap tokoh hanya mengambil bagiannya sendiri
             if nm in warna: t &= asli[..., 0].astype(int) - asli[..., 2] > 25  # langit di sela damar tidak ikut keluar garis
             t = cv2.morphologyEx(t.astype('uint8'), cv2.MORPH_OPEN, lp.bulat(2)) > 0; mm = topeng[nm] & ~(lp.gemuk(KP, 16) & ~panel) | t & ~sudah
             mm = (cv2.morphologyEx(mm.astype('uint8'), cv2.MORPH_CLOSE, lp.bulat(5)) > 0) & (panel | lp.gemuk(KP, 2)) & ~krem & ~sudah; lab, n_ = lp.nd.label(mm); u = lp.nd.sum(mm, lab, range(1, n_ + 1)); topeng[nm] = np.isin(lab, 1 + np.nonzero(u > 350)[0])
@@ -52,6 +54,7 @@ def potong_panel(o):
         # sambung ke bawah lapisan di depannya, dan sedikit melewati garis panel supaya tidak ada celah saat bergerak
         ke = (lp.gemuk(m, 14) & depan) | (lp.gemuk(m, 16) & ~panel & ~boleh & ~lp.gemuk(KP, 22) & lp.gemuk(m & panel & ~lp.kurus(panel, 5), 17)) if nm != 'kaca' else lp.gemuk(m, 14)
         if nm in o.get('penuh', ()): v = P[nm]; ke |= lp.poli(UK, *(v if isinstance(v[0], list) else [v])) & lp.gemuk(depan, 3)  # terus utuh di balik lapisan depannya
+        if nm in o.get('lepas', ()): ke &= False  # tokoh yang terangkat dari tepi panel: tanpa sambungan di luar garis
         if nm in o.get('tetap', ()): ke &= False  # masih ada di latar, jadi tidak perlu disambung
         c, mm = lp.tumbuh(asli, m, ke)
         if nm in o.get('sambung', ()):  # bagian yang tertutup lapisan depannya diisi mulus dari warna tokoh itu sendiri
