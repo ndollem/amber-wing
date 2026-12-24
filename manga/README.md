@@ -93,7 +93,7 @@ Ditetapkan pemilik game 24 Desember 2026, catnya diperbarui hari yang sama. Berl
 
 | Pesawat | Misi | Ketetapan | Lembar |
 |---|---|---|---|
-| Alap | 1.1, 1.3, 1.4, 1.5, 2.1, 2.2, 2.4 | Alap asli di game. **Keempat pilot memakai loreng abu yang sama.** Pembedanya hanya warna ujung sirip: Bayu amber `#ffb03a` (sama dengan Waletnya), Raka merah `#e0341f`, Gilang kuning `#f2c230`, Togar biru `#3f93c9` | `alap.png` untuk loreng dan bentuk (ujung sirip merah di lembar itu milik Raka). `empat-jet.png` **sudah usang** (tiga jet senior masih polos), jangan dilampirkan sampai diganti |
+| Alap | 1.1, 1.3, 1.4, 1.5, 2.1, 2.2, 2.4 | Alap asli di game. **Keempat pilot memakai loreng abu yang sama.** Pembedanya hanya warna ujung sirip: Bayu amber `#f58220`, Raka merah `#e0341f`, Gilang kuning `#f2c230`, Togar biru `#3f93c9` | `alap.png` untuk loreng dan bentuk (ujung sirip merah di lembar itu milik Raka). `empat-jet.png` **sudah usang** (tiga jet senior masih polos), jangan dilampirkan sampai diganti |
 | Pipit | 1.1, 1.2 | Mengikuti `manga/desain/pipit.png`, roda hanya saat parkir. Kaca kokpit bening, kedua kursi terlihat | `manga/desain/pipit.png`. Di `pipit.png` kacanya masih buram, tunggu versi baru |
 | Walet | 2.3 | Abu polos. Sayap luar dan ujung sirip: Bayu amber, Raka merah. **Akan diberi ornamen**, contohnya menyusul | `walet.png` (Bayu), belum final |
 | Pesawat angkut | 2.2 | Pita badan dan ujung ekor: pertama merah, kedua kuning, ketiga biru | `angkut.png` (pertama) |
