@@ -38,7 +38,7 @@ Ambil perubahan terbaru dari branch claude/dazzling-ritchie-0w5tpo. Baca manga/f
 | 1.3 Tiga Lawan Satu | 3 | 24 | [kirim](fase-1/1.3/KIRIM-KE-CX.txt) | [suara](fase-1/1.3/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/1.3/VO.md) |
 | 1.4 Malam Tanpa Lampu | 2 | 18 | [kirim](fase-1/1.4/KIRIM-KE-CX.txt) | [suara](fase-1/1.4/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/1.4/VO.md) |
 | 1.5 Ujian Akhir | 6 | 56 | [kirim](fase-1/1.5/KIRIM-KE-CX.txt) | [suara](fase-1/1.5/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/1.5/VO.md) |
-| 2.1 Balkon lantai dua belas | 3 (utuh) | 27 | [kirim](fase-2/2.1-tengah/KIRIM-KE-CX.txt) · [urutan](fase-2/2.1-tengah/URUTAN.md) | [suara](fase-2/2.1-tengah/vo/tengah.mp3) ✓ |
+| 2.1 Balkon lantai dua belas | 5 halaman dinamis | 28 | [kirim](fase-2/2.1-tengah/KIRIM-KE-CX.txt) | sebagian direkam ulang |
 
 **Fase 1 lengkap: 21 gambar, 185 panel, sekitar 16 menit.** Fase 2 sampai 6 menyusul dengan bentuk yang sama.
 

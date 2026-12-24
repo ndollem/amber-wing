@@ -45,7 +45,7 @@ else{float s=u<.42?u/.42:1.,k=u<.58?0.:(u-.58)/.42;L=mix(-190.,190.,s*s)+g*1.6;f
   const vS = larik(S, kisi), vF = larik(F), vC = larik(C, [0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1]), vX = larik(X, [0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1]), T = {}
   g.enable(g.BLEND); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
   const siap = Promise.all(Object.entries(berkas).map(([n, src]) => new Promise((ok, no) => { const i = new Image(); i.onload = () => { const t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, i); g.generateMipmap(g.TEXTURE_2D); for (const [k, v] of [[g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, k, v); T[n] = { t, w: i.width, h: i.height }; ok() }; i.onerror = () => no(Error(n)); i.src = src })))
-  let view = [1, 1], fit = 1, glob = [1, 0, 0, 0], redup = 1, terangKilat = 0
+  let view = [1, 1], fit = 1, glob = [1, 0, 0, 0], redup = 1, terangKilat = 0, lebarButir = 620
   const umum = p => { g.useProgram(p.p); g.uniform2f(p.u('view'), ...view); g.uniform4f(p.u('glob'), ...glob); g.uniform1f(p.u('fit'), fit) }
   function bidang(p, w, a = 1) { umum(F); g.bindVertexArray(vF.v); g.bindBuffer(g.ARRAY_BUFFER, vF.b); g.bufferData(g.ARRAY_BUFFER, new Float32Array(p), g.DYNAMIC_DRAW); g.uniform4f(F.u('w'), w[0] * redup, w[1] * redup, w[2] * redup, a); g.drawArrays(g.TRIANGLES, 0, p.length / 2) }
   const segi = (x, y, w, h) => [x, y, x + w, y, x, y + h, x, y + h, x + w, y, x + w, y + h], kipas = q => q.slice(2).flatMap((_, i) => i < q.length - 2 ? [...q[0], ...q[i + 1], ...q[i + 2]] : [])
@@ -83,7 +83,7 @@ else{float s=u<.42?u/.42:1.,k=u<.58?0.:(u-.58)/.42;L=mix(-190.,190.,s*s)+g*1.6;f
   }
   // Ukuran butir selalu dari ukuran aslinya dalam meter dikali unit_per_meter panel, jadi close-up dan pemandangan jauh tetap proporsional
   function butir(b, k, t, upm) {
-    const d = b.dalam || 0, z = k.z ** (1 + d), kuat = kunci(b.kunci, 'kuat', t, b.kuat ?? 1), q = []; upm = b.upm || upm; if (kuat <= .01) return; const m = x => x * upm * z, W = 620, H = 400
+    const d = b.dalam || 0, z = k.z ** (1 + d), kuat = kunci(b.kunci, 'kuat', t, b.kuat ?? 1), q = []; upm = b.upm || upm; if (kuat <= .01) return; const m = x => x * upm * z, W = lebarButir, H = 400
     if (b.jenis === 'hujan') { const n = Math.round((b.n || 90) * kuat), p = jepit(m(.45), 5, 46), tebal = jepit(m(.004), 1, 2.5), v = jepit(m(9), 330, 900), s = Math.tan((b.arah ?? -18) * PI / 180)
       for (let i = 0; i < n; i++) { const L = p * (.6 + acak(i, 4) * .7), y = (acak(i, 2) * H + t * v * (.8 + acak(i, 3) * .4)) % H - H / 2, x = (acak(i, 1) * W + y * -s + W * 9) % W - W / 2; q.push(x, y, x + tebal, y, x + s * L, y - L, x + s * L, y - L, x + tebal, y, x + s * L + tebal, y - L) } bidang(q, warna(b.warna || '#9fa6d8'), b.a ?? .55) }
     else if (b.jenis === 'gelembung-bulat') { const n = Math.round((b.n || 40) * kuat), kilap = []; for (let i = 0; i < n; i++) { const r = (b.kecil || 2) + acak(i, 5) ** 2.2 * ((b.besar || 13) - (b.kecil || 2)), v = (34 + r * 5.5) * (.8 + acak(i, 6) * .4), T0 = (H + 60) / v, fase = b.serentak ? 0 : acak(i, 2) * T0, u = t - (b.mulai || 0) - (b.serentak ? acak(i, 2) * b.serentak : 0) + fase; if (u < 0 || (b.serentak && u > T0)) continue; const y0 = H / 2 + 30 - (u % T0) * v, x0 = (acak(i, 1) - .5) * (b.lebar || 520) + (b.x || 0) + Math.sin(u * (2.2 - r * .06) + i) * (3 + r * .5), [X, Y] = lewat(k, x0, y0 + k.y, d), R = r * z; if (Y < -150 || Y > 150) continue
@@ -126,14 +126,41 @@ else{float s=u<.42?u/.42:1.,k=u<.58?0.:(u-.58)/.42;L=mix(-190.,190.,s*s)+g*1.6;f
     const gelap = kunci(p.gelap, 'a', t, 0); if (gelap > 0) bidang(segi(-400, -300, 800, 600), [.03, .03, .08], gelap)
     g.disable(g.STENCIL_TEST); if (masuk > .5) for (const l of p.isi) if (l.luar) isi(l)
   }
+  // ---------- halaman manga utuh: satu gambar besar, kamera terbang dari panel ke panel ----------
+  // p.isi[0] = gambar halamannya (1 unit = 1 pixel halaman, (0,0) di tengah). p.halaman = { bentuk, keluar }: sudut panel, dan daftar bentuk untuk bagian yang keluar garis
+  // Kunci kamera: x, y, r, lebar (pixel halaman yang terlihat di layar 844 x 390), isi (0 = panel terlihat utuh, 1 = layar seluruhnya di dalam lebar itu)
+  const RASIO = 844 / 390
+  function kameraHalaman(p, t) {
+    const ks = p.kamera.kunci; for (const q of ks) if (q.lebar) q.ll ??= Math.log(q.lebar)
+    const v = (s, a) => kunci(ks, s, t, a), L = Math.exp(v('ll', 6)), a = view[0] / fit / L, b = view[1] / fit / (L / RASIO), i = v('isi', 1), k = { x: v('x', 0), y: v('y', 0), r: v('r', 0) * PI / 180, z: Math.exp(Math.log(Math.min(a, b)) * (1 - i) + Math.log(Math.max(a, b)) * i) }
+    for (const h of p.kamera.hidup || []) { const w = Math.sin(t * h.tempo * 2 * PI + (h.fase || 0)) * h.kuat; if (h.jenis === 'putar') k.r += w * PI / 180; else if (h.sumbu === 'x') k.x += w / k.z; else k.y += w / k.z }
+    // tahan di dalam halaman, supaya tidak ada bidang kosong di luar tepinya
+    const m = T[p.isi[0].g], th = p.isi[0].tinggi / 2, tw = th * m.w / m.h, tahan = (x, batas, setengah) => setengah >= batas ? 0 : jepit(x, setengah - batas, batas - setengah); k.x = tahan(k.x, tw, view[0] / fit / k.z / 2); k.y = tahan(k.y, th, view[1] / fit / k.z / 2); return k
+  }
+  /** sorot = daftar [panel, detik di panel itu, terang 0..1]; di luar bentuknya halaman yang sama digelapkan */
+  function halaman(k, sorot) {
+    let gx = 0, gy = 0, kilat = 0; for (const [p, t, a] of sorot) for (const m of p.momen || []) { const u = t - m.t; if (u < 0) continue; if (m.jenis === 'guncang' && u < m.lama) { const q = m.kuat * a * (1 - u / m.lama) ** 2; gx += Math.sin(t * 71) * 9 * q; gy += Math.sin(t * 89 + 1) * 11 * q } else if (m.jenis === 'kilat' && u < .5) kilat = Math.max(kilat, (1 - u / .5) ** 2 * m.kuat * a) }
+    glob = [1, 0, gx, gy]; const dasar = redup, [p0, t0] = sorot[sorot.length - 1]; g.disable(g.STENCIL_TEST); redup = dasar * .17; lapisan(p0.isi[0], k, t0); redup = dasar
+    for (const [p, t, a] of sorot) if (a > .003) for (const b of [p.halaman.bentuk, ...(p.halaman.keluar || [])]) {
+      // INVERT: bentuk cekung pun terisi benar
+      g.enable(g.STENCIL_TEST); g.clear(g.STENCIL_BUFFER_BIT); g.colorMask(false, false, false, false); g.stencilFunc(g.ALWAYS, 0, 1); g.stencilOp(g.INVERT, g.INVERT, g.INVERT); bidang(kipas(b.map(([x, y]) => lewat(k, x, y, 0).slice(0, 2))), [0, 0, 0]); g.colorMask(true, true, true, true); g.stencilOp(g.KEEP, g.KEEP, g.KEEP); g.stencilFunc(g.EQUAL, 1, 1)
+      terangKilat = kilat; lebarButir = Math.max(620, view[0] / fit + 40); lapisan({ ...p.isi[0], a }, k, t); for (const l of p.isi.slice(1)) l.jenis ? unsur(p, l, k, t, a) : lapisan(l, k, t); lebarButir = 620; terangKilat = 0
+      const gelap = kunci(p.gelap, 'a', t, 0); if (gelap > 0) bidang(segi(-900, -500, 1800, 1000), [.03, .03, .08], gelap)
+    }
+    g.disable(g.STENCIL_TEST)
+  }
+  const unsur = (p, l, k, t, a) => { if (l.jenis === 'cahaya') { const [X, Y, z] = lewat(k, kunci(l.kunci, 'x', t, l.x || 0), kunci(l.kunci, 'y', t, l.y || 0), 0); cahaya([X, Y], kunci(l.kunci, 'jari', t, l.jari || 120) * z, l.bayang ? [1, 1, 1] : warna(l.warna || '#ffb03a'), a * kunci(l.kunci, 'kuat', t, l.kuat ?? .5) * (1 + (l.denyut || 0) * Math.sin(t * (l.tempo || .5) * 2 * PI)), 0, 0, l.bayang) } else butir(l, k, t, p.unit_per_meter) }
+
   /** gambar adegan pada detik t; daftar = panel dengan mulai dan selesai */
   function gambar(daftar, t) {
     const dpr = Math.min(2, devicePixelRatio || 1), w = Math.round(kanvas.clientWidth * dpr), h = Math.round(kanvas.clientHeight * dpr); if (kanvas.width !== w || kanvas.height !== h) { kanvas.width = w; kanvas.height = h }
     g.viewport(0, 0, w, h); view = [w, h]; fit = Math.min(w / 540, h / 316); jam = t; g.disable(g.STENCIL_TEST); g.clearColor(...HITAM, 1); g.clear(g.COLOR_BUFFER_BIT | g.STENCIL_BUFFER_BIT); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA)
     let i = 0; while (i + 1 < daftar.length && daftar[i + 1].mulai <= t) i++; const p = daftar[i], u = t - p.mulai, tr = p.transisi || {}, L = tr.lama || 0, o = daftar[i - 1]; redup = 1
-    const baru = () => panel(p, u, p.selesai - p.mulai, 1), lama = () => { if (o) { jam = o.selesai; panel(o, p.mulai - o.mulai + u, 1, 1); jam = t } }, tirai = (w, a) => { glob = [1, 0, 0, 0]; g.disable(g.STENCIL_TEST); bidang(segi(-2000, -1500, 4000, 3000), w, a) }
+    const satu = (q, v) => q.halaman ? halaman(kameraHalaman(q, v), [[q, v, 1]]) : panel(q, v, 0, 1)
+    const baru = () => satu(p, u), lama = () => { if (o) { jam = o.selesai; satu(o, p.mulai - o.mulai + u); jam = t } }, tirai = (w, a) => { glob = [1, 0, 0, 0]; g.disable(g.STENCIL_TEST); bidang(segi(-2000, -1500, 4000, 3000), w, a) }
     if (u >= L || (!o && tr.jenis !== 'gelap')) baru()
     else if (tr.jenis === 'gelap') { const q = o ? tr.gelap ?? .45 : 0, v = u / L; if (v < q) { lama(); tirai(HITAM, LENGKUNG.halus(v / q)) } else { baru(); tirai(HITAM, 1 - LENGKUNG.halus((v - q) / (1 - q))) } }
+    else if (tr.jenis === 'terbang') { const e = LENGKUNG.halus(u / L), v = p.mulai - o.mulai + u, A = kameraHalaman(o, v), B = kameraHalaman(p, u), c = (x, y) => x + (y - x) * e; halaman({ x: c(A.x, B.x), y: c(A.y, B.y), r: c(A.r, B.r), z: Math.exp(c(Math.log(A.z), Math.log(B.z)) - .22 * Math.sin(PI * e)) }, [[o, v, 1 - e], [p, u, e]]) }
     else if (tr.jenis === 'kilat') { baru(); tirai([.93, .9, 1], .85 * (1 - u / L) ** 2) }
     else { lama(); const f = kanvasLain(w, h); g.bindFramebuffer(g.FRAMEBUFFER, f.f); g.disable(g.STENCIL_TEST); g.clear(g.COLOR_BUFFER_BIT | g.STENCIL_BUFFER_BIT); baru(); g.bindFramebuffer(g.FRAMEBUFFER, null); g.disable(g.STENCIL_TEST)
       g.useProgram(X.p); g.bindVertexArray(vX.v); g.bindTexture(g.TEXTURE_2D, f.t); g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, (T[tr.air] || fbo).t); g.activeTexture(g.TEXTURE0); g.uniform1i(X.u('air'), 1); g.uniform2f(X.u('view'), w, h); g.uniform1f(X.u('fit'), fit); g.uniform1f(X.u('u'), u / L); g.uniform1f(X.u('t'), t); g.uniform1i(X.u('jenis'), { larut: 0, 'air-naik': 1, 'air-turun': 2, telan: 3 }[tr.jenis]); g.drawArrays(g.TRIANGLES, 0, 6) }

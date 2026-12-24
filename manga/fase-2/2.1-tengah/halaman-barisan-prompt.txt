@@ -1,0 +1,53 @@
+Amber Wing, misi 2.1, cutscene tengah: halaman "Keluar dari barisan" (bagian narasi 3 sampai 6), 6 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-2/2.1-tengah/halaman-barisan.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/desain/gilang.png : GILANG. Di sini memakai helm.
+- manga/desain/raka.png : RAKA. Di sini memakai helm.
+- manga/desain/bayu.png : BAYU.
+- manga/fase-2/2.1-tengah/halaman-mendekat.png : ibu Gilang, balkon, dan malamnya, harus sama.
+- manga/acuan/damar-dari-game.png : CAHAYA dan KOTA MALAM. Tangkapan layar gamenya. Banjir amber, urat terang, cipratan runcing, dan sulurnya harus terasa seperti ini, digambar dengan pixel yang lebih halus.
+- manga/acuan/jet-depan-dari-game.png : bentuk JET dari depan, juga dari game.
+- manga/fase-1/1.1/lembar-2.png : GAYA GAMBAR dan energi halamannya. Bukan tempat atau siangnya.
+- manga/fase-2/2.1-tengah/tata-letak-barisan.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+JANGAN memakai manga/fase-2/2.1-tengah/utuh-1.png, utuh-2.png, atau utuh-3.png sebagai acuan. Ketiganya ditolak.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no lettering, no sound effects, no numbers.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. Never straighten a shot to eye level, never show people standing in plain profile, never line things up side by side.
+ENERGY: diagonals, wind, flying hair and cloth, speed. Every face is in the middle of a strong feeling, muscles working, mouth and eyebrows uneven. A neutral, polite or posing face is a mistake.
+SAFE FOR ZOOM: the main subject of each panel sits in its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel. Nobody is wounded, no blood.
+
+- GILANG: face of his sheet, light grey flight helmet with a maroon band, clear visor, violet flight suit. He waves with HIS RIGHT hand.
+- RAKA: face of his sheet, light grey flight helmet with a red band, clear visor, red scarf.
+- BAYU: patched leather cap and big round goggles of his sheet. His eyes are never visible. Feelings show in his mouth, wet cheeks, chin and hands. Bare hands.
+- GILANG'S MOTHER: small thin woman of about 55, long narrow face and large ears like her son, warm brown skin, dark hair with grey strands in a low bun with loose strands. Faded rose short-sleeved house dress with tiny cream flowers, brown rubber sandals. A cream kitchen towel with one maroon stripe over HER RIGHT shoulder. She waves with HER LEFT hand.
+- THE JETS: exactly the aircraft of the two game references: long pointed nose, slim body, light grey and violet-grey camouflage, two canted tail fins with red tips, two engines. The canopy is SMALL and low, amber tinted, about one sixth of the body length, never a bubble. A jet that is coming toward us shows its nose and air intakes, never its engines. No missiles, no letters or numbers.
+- THE BUILDING: old apartment tower painted faded dusty blue, peeling, one balcony per floor. Her balcony on the twelfth floor: dark iron railing of plain vertical bars, one potted plant with crimson leaves, glass door, a small kitchen with a warm yellow hanging lamp, switched on.
+- THE FLOOD: exactly the substance in the game reference. A thick, heavy, boiling flood of glowing amber, deep orange and burnt brown with bright cream-yellow veins like cracks of lightning. Where it hits a wall it shoots up in hundreds of sharp, uneven spikes. Thick ropes of it reach out ahead like tentacles, with dripping points. It throws spray, broken railings, glass and dust in front of it. It is the strongest light source: it lights faces and walls from BELOW, with hard dark shadows above. It must feel fast, hungry and unstoppable. FORBIDDEN: a thin glowing line, a flat even edge, a calm haze, a soft golden mist, fire, flames, smoke.
+- NIGHT: the city of the game reference. Near-black teal and violet sky, dark violet towers full of small yellow windows, a few round falling lights with a teal rim. Never a sunset, never a purple evening sky, never daylight blue.
+
+MOOD OF THIS PAGE: Speed and shouting in the upper half, intimacy in the lower half.
+
+PANEL 1 (left, top, 4-sided slanted panel). HE BREAKS AWAY. Camera on a rooftop looking steeply up, wide lens, tilted 14 degrees. Four jets roar over us, bellies lit orange. Three stay together; the fourth, nearest and largest, snaps away to the left with its wings almost vertical, vapour tearing off the wing tips. FRONT: a dark antenna and roof edge bending in the wind. BREAKOUT: the wing of the breaking jet cuts out over the BOTTOM border.
+
+PANEL 2 (right, top, 4-sided slanted panel). RAKA'S HEAD WHIPS ROUND. Camera beside his shoulder, below eye level, tilted 15 degrees. FRONT: shoulder strap and the flying end of the red scarf. MIDDLE: his face just turned to us, eyes huge, eyebrows shot up, mouth already open calling a name, a strand of hair across the forehead. BACK: through the glass one jet falling away.
+
+PANEL 3 (left, bottom, 4-sided slanted panel). THE WORST SMILE. Extreme close-up from below his chin, wide lens. GILANG's face, one half blazing orange from the city, the other half in blue-black shadow. The mouth forces a smile, the lower lip trembles and is caught by a tooth, cheeks cramped, nostrils wide, eyes brim-full of tears he holds back, looking straight ahead.
+
+PANEL 4 (centre, middle, round panel). BAYU'S LENS. Round panel exactly the size of one goggle lens: brass rim with scratches around the edge, and in the curved glass a small jet flying away over the golden city. Below the rim a strip of cheek with one wet track.
+
+PANEL 5 (right, middle, 4-sided slanted panel). NO WORDS. Camera low at his belt looking up, wide lens. FRONT: BAYU's bare hand clutches the chest pocket so hard that the cloth folds like a star around it and a corner of the old photo bends. ABOVE: chin trembling, lips open without a sound, wet cheeks, the lower rim of the goggles.
+
+PANEL 6 (centre, bottom, 5-sided slanted panel). A POCKET OF HOME. Camera on the kitchen floor, looking up past a table leg, wide lens, tilted 6 degrees. FRONT: the dark table leg, and at the left the round belly of a shiny pot on the stove, in its curved reflection the flood creeping up the tower opposite. MIDDLE: the yellow lamp swinging a little, long warm shadows, a cup. BACK: small in the frame of the balcony door the mother from behind, towel on her right shoulder, neck bent back, under a gigantic night sky.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 6, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, cahayanya banjir tebal yang bergolak, wajahnya kuat.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, cahayanya menjadi garis tipis atau kabut, langitnya senja, jet yang datang terlihat dari belakang, tangan salah, mata Bayu terlihat, atau ada wajah netral. Kekurangan lain cukup sebutkan.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-2/2.1-tengah/halaman-barisan.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

@@ -95,3 +95,15 @@ Mesin ini bisa lebih banyak daripada yang dipakai. Prinsip di atas yang menentuk
 - **Cincin:** `ikut` mengikuti benda yang mengapung di lapisan itu, `tutup` menggelapkan semua di luarnya.
 - **Garis air:** `garis` pada lapisan menghilangkan bagian di bawah permukaan air, untuk kapal yang tenggelam.
 - **Desis radio:** `desis` pada panel, kerasnya mengikuti `kunci`. `pilihan` berarti hanya terdengar kalau tombolnya dinyalakan.
+
+## Halaman manga dinamis di layar HP
+Untuk misi 2.1 tengah. Pemutarnya sudah jadi dan dicoba dengan sketsa, menunggu gambar aslinya. Panelnya miring dan beberapa tokoh keluar garis, jadi panel tidak dipotong satu per satu.
+
+1. **Seluruh halaman tetap satu gambar.** Kamera terbang dari panel ke panel di atasnya. Tokoh yang keluar garis otomatis utuh.
+2. **Tampilan jauh:** panel terlihat lengkap dengan garis miringnya. Di luar panel, halaman yang sama digelapkan, dan kamera ditahan di dalam halaman, jadi tidak pernah ada bidang kosong.
+3. **Tampilan dekat:** kamera masuk sampai layar seluruhnya berada di dalam panel. `gerak/jalur.py` mencari layar terbesar yang muat (dihitung untuk 844 x 390), menggeser titik tujuan yang terlalu dekat ke tepi, dan menolak jalur yang keluar dari panel.
+4. **Panel bulat** memakai bingkai bulat di tengah layar, dengan halaman yang digelapkan di sekelilingnya.
+5. Guncangan, kilat, dan ornamen lain digambar di dalam panel seperti di Prolog, dan hanya kalau adegannya memang memilikinya.
+6. **Peralihan** `terbang` memindahkan kamera ke panel berikutnya di halaman yang sama. Dipakai seperlunya. Sisanya larut, gelap, atau potong.
+
+Format: `"halaman": {"bentuk": [[x, y]], "keluar": [[[x, y]]]}` pada panel, dalam pixel halaman dari titik tengah. `keluar` untuk bagian tokoh yang melewati garis. `isi[0]` adalah gambar halamannya dengan `"tinggi": 1024`. Kunci kamera: `x`, `y`, `r`, `lebar` (pixel halaman yang terlihat), dan `isi` (0 = panel utuh, 1 = memenuhi layar). Dibuat lewat `fase-2/2.1-tengah/gerak.py`, bukan ditulis tangan.
