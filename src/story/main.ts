@@ -80,7 +80,7 @@ export function startStory(signal: AbortSignal, leave: () => void) {
         el('h2', '', `${mission.id}  ${t(`m${mission.id}` as Key)}`), el('p', 'ms-where', k('where')), el('p', 'ms-goal', k('goal')),
         row('ms-goals', ...[0, 1, 2].map(i => { const n = el('p', (p?.stars ?? 0) & (1 << i) ? 'on' : ''); n.append(el('i', '', '★'), el('span', '', mission.secret && !p ? '?' : k(`star${i}`))); return n })),
         el('p', 'ms-tip', part ? t('story.partNote') : k('tip')), mission.parts ? row('ms-picks', levels(), parts()) : levels(),
-        row('ms-acts', button(t('story.back'), board), button(t('story.watch'), async () => { if (await scene(`${mission.id}-buka`)) briefing() }), button(t('story.fly'), () => fly(false, part), 'go'))),
+        row('ms-acts', button(t('story.back'), board), button(t('story.watch'), async () => { if (await scene(`${mission.id}-buka`)) briefing() }), ...(p || watched(`${mission.id}-tutup`) ? [button(t('story.watchEnd'), async () => { if (await scene(`${mission.id}-tutup`)) briefing() })] : []), button(t('story.fly'), () => fly(false, part), 'go'))),
     ])
   }
   function fly(quick: boolean, from = 0) { if (!watched(`${mission.id}-tutup`)) warmManga(`${mission.id}-tutup`); stage?.start(level(), quick, from); show('', null) }

@@ -14,7 +14,7 @@ import { inMirror, makeMirror } from '../mirror'
 import type { MissionHost, MissionStage } from '../missions'
 import { PipitEngine } from '../pipit'
 import { makeRig } from '../rig'
-import { markSeen, seen } from '../save'
+import { markSeen } from '../save'
 import { makeFilm } from './film'
 import { FILM as CUT, Hold, MISSILES } from './hold'
 import { HABITS, makePilot } from './pilot'
@@ -43,7 +43,7 @@ export function load(host: MissionHost): MissionStage | null {
   const amber = el('ms-amber'), black = el('ms-black'), panel = el('ms-task'), title = document.createElement('b'), meter = document.createElement('i'), level = document.createElement('span'), count = document.createElement('small'), bigs = Array.from({ length: 4 }, () => el('ms-big ms-arrow')), tag = el('ms-tag ms-arrow'), who = document.createElement('u'), press = document.createElement('b'), foes = Array.from({ length: 16 }, () => el('ms-foe')), lock = el('ms-lock'), goal = el('ms-mark ms-arrow'), call = el('ms-call'), wag = el('ms-wag'), skip = document.createElement('button')
   tag.style.setProperty('--who', '#e0341f'); who.textContent = 'Raka'; tag.append(who, press); meter.append(level); panel.append(title, meter, count); lock.append(document.createElement('b')); const pips = WAG.map(w => { const n = document.createElement('i'); n.textContent = w; wag.append(n); return n }); skip.type = 'button'; skip.className = 'ms-skip'; skip.hidden = true
   $('ms-world').replaceChildren(amber, black, ...foes, ...bigs, tag, lock, goal, call, panel, wag, skip)
-  const jump = () => { if (g.phase === 'adegan' && seen(FILM) && !rig.paused) { radio.clear(); g.skip() } }; skip.addEventListener('click', jump, { signal }); addEventListener('keydown', e => { if (e.code === 'Enter' && !e.repeat) jump() }, { signal })
+  const jump = () => { if (g.phase === 'adegan' && !rig.paused) { radio.clear(); g.skip() } }; skip.addEventListener('click', jump, { signal }); addEventListener('keydown', e => { if (e.code === 'Enter' && !e.repeat) jump() }, { signal })
   const hud = $('ms-hud'), film = makeFilm(rig.camera), ammo = Array.from({ length: MISSILES }, () => document.createElement('i')); $('ammo').replaceChildren(...ammo); let hearts: HTMLElement[] = []
 
   function missile() { if (mode !== 'main' || rig!.paused) return; if (!g.fire() && g.fighting) beep(220, 0.1, 0.04) }
@@ -103,7 +103,7 @@ export function load(host: MissionHost): MissionStage | null {
     const on = mode === 'main', live = on && (g.fighting || g.phase === 'C'), fight = on && g.fighting, { f } = g, { pin } = rig!, ringing = fight && !!g.shot?.live && g.shot.tti < 2.6, cut = on && (g.phase === 'adegan' || g.phase === 'selesai'), look = live && g.greet >= 0
     if (on) { if (cut) { film.frame(g, rig!.time); rig!.lens(); rig!.reticle(false) } else { rig!.chase(); rig!.reticle(live && !ringing) } }
     const cls = document.body.classList; cls.toggle('ms-film', cut); cls.toggle('ms-hunted', fight && g.tail > 0); cls.toggle('ms-ring', ringing); cls.toggle('ms-look', look); cls.toggle('ms-last', on && !g.fighting)
-    skip.hidden = !cut || !seen(FILM) || g.phase !== 'adegan'; if (!skip.hidden) { const w = t('story.skip'); if (skip.textContent !== w) skip.textContent = w }
+    skip.hidden = !cut || g.phase !== 'adegan'; if (!skip.hidden) { const w = t('story.skip'); if (skip.textContent !== w) skip.textContent = w }
     black.style.opacity = cut ? (g.phase === 'selesai' ? 1 : film.dark(g.film)).toFixed(3) : '0'
     if (hearts.length !== g.tune.hp) { hearts = Array.from({ length: g.tune.hp }, () => document.createElement('i')); $('hp').replaceChildren(...hearts) } hearts.forEach((h, i) => { h.className = i < g.hp ? 'on' : '' })
     const full = g.phase === 'terbungkus' ? Math.min(1, g.t * 0.55) : 0; amber.style.opacity = on && !cut ? Math.min(1, amberT * 0.8 + full).toFixed(3) : '0'; amber.style.setProperty('--in', `${Math.round(66 - full * 40)}%`)

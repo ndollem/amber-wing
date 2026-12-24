@@ -9,7 +9,7 @@ import { makeInput } from '../input'
 import { makeJet, type Skin } from '../jet'
 import { makeSea } from '../sea'
 import { makeSky } from '../sky'
-import { beep, buzz, engine, listen, whoosh } from '../sound'
+import { beep, buzz, engine, listen, setVoice, whoosh } from '../sound'
 import { $, makeStage } from '../stage'
 import { makeTerrain, setDune, setQuality } from '../terrain'
 import { buildWorld, heightAt, type Bare, type Shape } from '../world'
@@ -43,7 +43,7 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
   const world = buildWorld(set.shape, set.bare), uniforms = makeUniforms(world), scene = new THREE.Scene()
   makeSky(scene, uniforms); makeSea(scene, uniforms)
   const updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms, set.skin ?? 'pipit', set.tail), fx = makeFx(scene, uniforms)
-  jet.group.scale.setScalar(set.size ?? 1.9)
+  jet.group.scale.setScalar(set.size ?? 1.9); let coughing = false; setVoice((set.skin ?? 'pipit') === 'pipit' ? 'pipit' : 'jet'); signal.addEventListener('abort', () => setVoice('jet'))
   const input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), { roll: () => { if (set.canRoll() && set.flight().roll()) { whoosh(); set.rolled?.() } }, missile: () => set.missile?.(), flare: () => set.flare?.(), heading: () => set.flight().yaw, urgent: () => set.urgent?.() ?? false, noCockpit: true, noTop: !set.top }, signal)
   const eul = new THREE.Euler(0, 0, 0, 'YXZ'), off = new THREE.Vector3(), v = new THREE.Vector3(), camP = new THREE.Vector3(), camQ = new THREE.Quaternion(), said = new Set<Code>()
   let camYaw = 0, camPitch = 0, camRoll = 0, sayT = 0, orbit = 0, smoke = 0
@@ -100,7 +100,7 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
     },
     /** gambar satu frame, termasuk tombol burner */
     draw(m: PipitEngine) {
-      const f = set.flight(), fire = $('fire')
+      const f = set.flight(), fire = $('fire'); coughing = m.cough > 0
       jet.u.uBurn.value = m.cough ? 0.05 + 0.4 * Math.random() : f.burn * 0.9; jet.u.uGround.value.y = Math.max(0, heightAt(f.pos.x, f.pos.z)); uniforms.uCam.value.copy(camera.position)
       fire.className = m.cough ? 'cough' : ''; fire.style.setProperty('--heat', `${Math.round((m.cough ? 1 : m.heat) * 100)}%`)
       updateTerrain(camera.position); renderer.render(scene, camera)
@@ -114,7 +114,7 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
         if (dt) for (let k = 0; k < o.speed; k++) { rig.time += dt; uniforms.uTime.value = rig.time; o.step(dt) }
         if (document.body.classList.contains('ms-manga')) { requestAnimationFrame(frame); return } // tertutup penuh oleh cutscene: jangan menguras baterai
         o.frame(); frames++
-        listen(camera); engine(o.burn(), set.flight().turn, 0, o.top?.() ?? 0, stop || o.quiet())
+        listen(camera); engine(o.burn(), set.flight().turn, 0, o.top?.() ?? 0, stop || o.quiet(), undefined, coughing)
         if (now - mark > 1000) {
           const fps = Math.round((frames * 1000) / (now - mark)); frames = 0; mark = now
           slow = fps < 40 && o.playing() && !stop ? slow + 1 : 0
