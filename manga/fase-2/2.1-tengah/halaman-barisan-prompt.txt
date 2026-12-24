@@ -7,7 +7,7 @@ GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
 - manga/desain/gilang.png : GILANG. Di sini memakai helm.
 - manga/desain/raka.png : RAKA. Di sini memakai helm.
 - manga/desain/bayu.png : BAYU.
-- manga/fase-2/2.1-tengah/halaman-mendekat.png : ibu Gilang, balkon, dan malamnya, harus sama.
+- manga/fase-2/2.1-tengah/halaman-mendekat.png : versi yang dipilih pemilik game. Ibu Gilang, balkon, bentuk dan sudut jet, dan malamnya, harus sama.
 - manga/acuan/damar-dari-game.png : CAHAYA dan KOTA MALAM. Tangkapan layar gamenya. Banjir amber, urat terang, cipratan runcing, dan sulurnya harus terasa seperti ini, digambar dengan pixel yang lebih halus.
 - manga/acuan/jet-depan-dari-game.png : bentuk JET dari depan, juga dari game.
 - manga/fase-1/1.1/lembar-2.png : GAYA GAMBAR dan energi halamannya. Bukan tempat atau siangnya.

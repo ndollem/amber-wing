@@ -5,7 +5,7 @@ CEK DULU: kalau manga/fase-2/2.1-tengah/halaman-puncak.png sudah ada di branch c
 
 GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
 - manga/desain/gilang.png : GILANG. Di sini memakai helm.
-- manga/fase-2/2.1-tengah/halaman-mendekat.png : ibu Gilang, balkon, dan malamnya, harus sama.
+- manga/fase-2/2.1-tengah/halaman-mendekat.png : versi yang dipilih pemilik game. Ibu Gilang, balkon, bentuk dan sudut jet, dan malamnya, harus sama.
 - manga/acuan/damar-dari-game.png : CAHAYA dan KOTA MALAM. Tangkapan layar gamenya. Banjir amber, urat terang, cipratan runcing, dan sulurnya harus terasa seperti ini, digambar dengan pixel yang lebih halus.
 - manga/acuan/jet-depan-dari-game.png : bentuk JET dari depan, juga dari game.
 - manga/fase-1/1.1/lembar-2.png : GAYA GAMBAR dan energi halamannya. Bukan tempat atau siangnya.
@@ -22,14 +22,14 @@ CAMERA: every panel states its camera. Obey it literally. Strong foreshortening,
 ENERGY: diagonals, wind, flying hair and cloth, speed. Every face is in the middle of a strong feeling, muscles working, mouth and eyebrows uneven. A neutral, polite or posing face is a mistake.
 SAFE FOR ZOOM: the main subject of each panel sits in its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel. Nobody is wounded, no blood.
 
-- GILANG'S MOTHER: small thin woman of about 55, long narrow face and large ears like her son, warm brown skin, dark hair with grey strands in a low bun with loose strands. Faded rose short-sleeved house dress with tiny cream flowers, brown rubber sandals. A cream kitchen towel with one maroon stripe over HER RIGHT shoulder. She waves with HER LEFT hand.
+- GILANG'S MOTHER: exactly the woman of the attached page 'halaman-mendekat': same face, dark hair with grey strands coming loose, faded rose house dress with tiny cream flowers, brown rubber sandals. The cream towel with the maroon stripe has already been torn from her shoulder and now flies in the wind close beside her; it is never on her shoulder. HER LEFT hand is the one that is raised and waves. HER RIGHT hand holds the rail.
 - GILANG: face of his sheet, light grey flight helmet with a maroon band, clear visor, violet flight suit. He waves with HIS RIGHT hand.
 - THE JETS: exactly the aircraft of the two game references: long pointed nose, slim body, light grey and violet-grey camouflage, two canted tail fins with red tips, two engines. The canopy is SMALL and low, amber tinted, about one sixth of the body length, never a bubble. A jet that is coming toward us shows its nose and air intakes, never its engines. No missiles, no letters or numbers.
 - THE BUILDING: old apartment tower painted faded dusty blue, peeling, one balcony per floor. Her balcony on the twelfth floor: dark iron railing of plain vertical bars, one potted plant with crimson leaves, glass door, a small kitchen with a warm yellow hanging lamp, switched on.
 - THE FLOOD: exactly the substance in the game reference. A thick, heavy, boiling flood of glowing amber, deep orange and burnt brown with bright cream-yellow veins like cracks of lightning. Where it hits a wall it shoots up in hundreds of sharp, uneven spikes. Thick ropes of it reach out ahead like tentacles, with dripping points. It throws spray, broken railings, glass and dust in front of it. It is the strongest light source: it lights faces and walls from BELOW, with hard dark shadows above. It must feel fast, hungry and unstoppable. FORBIDDEN: a thin glowing line, a flat even edge, a calm haze, a soft golden mist, fire, flames, smoke.
 - NIGHT: the city of the game reference. Near-black teal and violet sky, dark violet towers full of small yellow windows, a few round falling lights with a teal rim. Never a sunset, never a purple evening sky, never daylight blue.
 
-MOOD OF THIS PAGE: The wind stops being loud. First two people who only see each other, then the blow, then complete silence.
+MOOD OF THIS PAGE: This page continues directly from the attached page: same jet, same balcony, same night. The wind stops being loud. First two people who only see each other, then the blow, then complete silence.
 
 PANEL 1 (left, top, 4-sided slanted panel). SHE KNOWS. Camera at her waist looking up into her face, wide lens. FRONT: the rail and her right hand on it, cut by the border. MIDDLE: her face in strong foreshortening, lit orange from below: eyes full of tears and shining, eyebrows raised in the middle, a trembling smile with parted lips, loose hair and dress torn by the wind. Her LEFT arm goes up past the camera, open palm high above. BACK: right over her head the dark enormous shadow of the jet's nose against the night.
 
