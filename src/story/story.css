@@ -254,3 +254,4 @@
 .ms-big:not(.edge) { margin-top: -44px } .ms-big.under:not(.edge) { margin-top: 40px }
 .ms-picks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; width: max-content; max-width: calc(100vw - 32px) } .ms-parts span { align-self: center; font-size: 14px } .ms-parts button { min-width: 48px }
 .ms-big.under.edge { margin-top: 38px }
+.ms-sheet .ms-acts { width: max-content; max-width: calc(100vw - 32px) }

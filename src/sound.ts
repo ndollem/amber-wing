@@ -3,7 +3,7 @@
 import type * as THREE from 'three'
 
 type Ctx = BaseAudioContext
-interface Rig { ctx: Ctx; out: AudioNode; alert: GainNode; sfx: GainNode; music: GainNode; duck: GainNode; duckLp: BiquadFilterNode; rumble: GainNode; rumbleLp: BiquadFilterNode; roar: GainNode; hum: GainNode; humOsc: OscillatorNode; whine: GainNode; whineOsc: OscillatorNode; wind: GainNode; cabin: BiquadFilterNode }
+interface Rig { ctx: Ctx; out: AudioNode; alert: GainNode; sfx: GainNode; music: GainNode; duck: GainNode; duckLp: BiquadFilterNode; rumble: GainNode; rumbleLp: BiquadFilterNode; roar: GainNode; hum: GainNode; humOsc: OscillatorNode; whine: GainNode; whineOsc: OscillatorNode; wind: GainNode; stitch: GainNode; beat: OscillatorNode; sewOsc: OscillatorNode; cabin: BiquadFilterNode }
 let rig: Rig | undefined
 const VOLUME = 0.72
 const ear = { x: 0, y: 0, z: 0, rx: 1, rz: 0 }
@@ -46,8 +46,10 @@ export function setup(ctx: Ctx): Rig {
   const roar = gain(0, cabin); loop(filt('bandpass', 420, 0.6, roar), 0.9)
   const hum = gain(0, cabin), humOsc = osc('sawtooth', 58, filt('lowpass', 260, 0.5, hum))
   const whine = gain(0, cabin), whineOsc = osc('triangle', 1180, whine)
+  // Pipit: satu mesin tua yang berdetak seperti mesin jahit. Dengungnya dipotong-potong oleh gelombang kotak pelan, ditambah bunyi logam tipis
+  const stitch = gain(0, cabin), chop = gain(0.5, stitch), beat = osc('square', 15, gain(0.5, chop.gain as unknown as AudioNode)), sew = filt('lowpass', 620, 1.1, chop), sewOsc = osc('sawtooth', 88, sew); loop(filt('bandpass', 2600, 2.4, gain(0.55, chop)), 1.3)
   const wind = gain(0, cabin); loop(filt('bandpass', 1500, 0.5, wind), 1.1)
-  return (rig = { ctx, out: comp, alert, sfx, music, duck, duckLp, rumble, rumbleLp, roar, hum, humOsc, whine, whineOsc, wind, cabin })
+  return (rig = { ctx, out: comp, alert, sfx, music, duck, duckLp, rumble, rumbleLp, roar, hum, humOsc, whine, whineOsc, wind, cabin, stitch, beat, sewOsc })
 }
 
 // --- rekaman
@@ -103,6 +105,28 @@ export function hiss(v: number) {
   hissGain.gain.setTargetAtTime(v, rig.ctx.currentTime, 0.06)
 }
 
+let waterGain: GainNode | null = null, waterPan: StereoPannerNode | null = null
+/** air yang mengalir di antara tebing: 0 = diam. side -1..1 = sisi tebing yang lebih dekat, tempat gemericiknya memantul */
+export function water(v: number, side = 0) {
+  if (!rig || (!waterGain && v <= 0)) return
+  if (!waterGain) {
+    const c = rig.ctx, n = c.sampleRate * 5, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); let low = 0
+    // desir lembut yang bergelombang, dengan tetes kecil di sana-sini
+    for (let i = 0; i < n; i++) { const u = i / c.sampleRate, edge = Math.min(1, u * 8, (5 - u) * 8); low += (Math.random() * 2 - 1 - low) * 0.22; d[i] = low * (0.55 + 0.45 * Math.sin(u * 1.2566 * 3) * Math.sin(u * 1.2566 * 2 + 1)) * edge }
+    for (let k = 0; k < 46; k++) { const at = Math.floor(Math.random() * (n - 4000)), f = 700 + Math.random() * 1500, a = 0.1 + Math.random() * 0.22; for (let i = 0; i < 2600; i++) d[at + i] += a * Math.exp(-i / 520) * Math.sin((i / c.sampleRate) * 6.283 * f * (1 + i / 9000)) }
+    const s = c.createBufferSource(), h = c.createBiquadFilter(); h.type = 'highpass'; h.frequency.value = 320; waterGain = c.createGain(); waterGain.gain.value = 0; waterPan = c.createStereoPanner(); s.buffer = b; s.loop = true; s.connect(h).connect(waterGain).connect(waterPan).connect(rig.out); s.start()
+  }
+  waterGain.gain.setTargetAtTime(v, rig.ctx.currentTime, 0.25); waterPan!.pan.setTargetAtTime(Math.max(-0.6, Math.min(0.6, side)), rig.ctx.currentTime, 0.3)
+}
+/** seekor burung di pulau: 0 = kicau pendek berderet, 1 = siulan yang turun, 2 = burung besar yang serak dan jauh */
+export function bird(kind: 0 | 1 | 2, at: Pos, when?: number) {
+  if (!ready()) return
+  const out = place(...at, 420), t = now(when), k = 0.9 + Math.random() * 0.25
+  if (kind === 0) { const n = 3 + ((Math.random() * 4) | 0); for (let i = 0; i < n; i++) tone('sine', 3300 * k, 4300 * k, 0.16, 0.055, out, t + i * 0.1) }
+  else if (kind === 1) { tone('sine', 2900 * k, 2100 * k, 0.17, 0.32, out, t); tone('sine', 2300 * k, 1700 * k, 0.14, 0.42, out, t + 0.38) }
+  else for (let i = 0; i < 3; i++) { tone('sawtooth', 620 * k, 430 * k, 0.12, 0.16, out, t + i * 0.27); tone('square', 1240 * k, 900 * k, 0.03, 0.14, out, t + i * 0.27) }
+}
+
 /** browser baru mengizinkan suara setelah sentuhan pertama */
 const unlock = () => {
   try { if (!rig) { const ctx = new AudioContext(); setup(ctx); void loadClips(ctx) } if (!document.hidden) void (rig!.ctx as AudioContext).resume() } catch { /* tanpa suara */ }
@@ -115,10 +139,19 @@ if (typeof document !== 'undefined') {
   })
 }
 
+/** suara mesin jet yang sedang diterbangkan. cough = Pipit batuk: detaknya tersendat */
+let voice: 'jet' | 'pipit' = 'jet'
+export const setVoice = (v: 'jet' | 'pipit') => { voice = v }
 /** panggil tiap frame. kokpit 0..1 meredam suara luar; mati = jet pemain sedang jatuh */
-export function engine(burn: number, turn: number, cockpit: number, top: number, dead: boolean, t = rig?.ctx.currentTime ?? 0) {
+export function engine(burn: number, turn: number, cockpit: number, top: number, dead: boolean, t = rig?.ctx.currentTime ?? 0, cough = false) {
   if (!rig) return
-  const r = rig, set = (p: AudioParam, v: number, k = 0.09) => p.setTargetAtTime(v, t, k), on = dead ? 0 : 1, far = 1 - top * 0.45
+  const old = voice === 'pipit', r = rig, set = (p: AudioParam, v: number, k = 0.09) => p.setTargetAtTime(v, t, k), on = dead ? 0 : 1, far = 1 - top * 0.45
+  set(r.stitch.gain, old ? on * far * (cough ? 0.25 * (Math.random() < 0.45 ? 0.15 : 1) : 0.185 + burn * 0.09) : 0, cough ? 0.02 : 0.09)
+  if (old) { // lebih ringan dan lebih tinggi daripada jet lain, tanpa raungan besar
+    set(r.beat.frequency, (cough ? 8 + Math.random() * 7 : 15 + burn * 8) + Math.abs(turn) * 1.5); set(r.sewOsc.frequency, 88 + burn * 34 + Math.abs(turn) * 6)
+    set(r.rumble.gain, on * far * (0.26 + burn * 0.3)); set(r.rumbleLp.frequency, 230 + burn * 160); set(r.roar.gain, on * far * (0.05 + burn * 0.2)); set(r.hum.gain, on * far * 0.02); set(r.whine.gain, on * far * 0.004); set(r.whineOsc.frequency, 760 + burn * 210 + Math.abs(turn) * 40, 0.25)
+    set(r.wind.gain, 0.02 + Math.abs(turn) * 0.05 + burn * 0.025 + (dead ? 0.12 : 0)); set(r.cabin.frequency, 9000 - cockpit * 7600); return
+  }
   set(r.rumble.gain, on * far * (0.62 + burn * 0.75)); set(r.rumbleLp.frequency, 170 + burn * 190)
   set(r.roar.gain, on * far * (0.1 + burn * 0.42)); set(r.hum.gain, on * far * (0.075 + burn * 0.04)); set(r.humOsc.frequency, 58 + burn * 17 + Math.abs(turn) * 5)
   set(r.whine.gain, on * far * 0.006); set(r.whineOsc.frequency, 1180 + burn * 320 + Math.abs(turn) * 70, 0.25)

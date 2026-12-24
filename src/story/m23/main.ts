@@ -6,7 +6,7 @@ import type { Input } from '../../flight'
 import { t } from '../../i18n'
 import { makeJet } from '../../jet'
 import { makeRing } from '../../ring'
-import { beep, boom, buzz, danger, flyby, hurtSound, hush, startMusic } from '../../sound'
+import { beep, boom, buzz, danger, flyby, hurtSound, bird, hush, startMusic, water } from '../../sound'
 import { $ } from '../../stage'
 import { heightAt, smooth } from '../../world'
 import { inMirror, makeMirror } from '../mirror'
@@ -14,7 +14,7 @@ import type { MissionHost, MissionStage } from '../missions'
 import type { Code } from '../naskah.gen'
 import { PipitEngine } from '../pipit'
 import { makeRig } from '../rig'
-import { markSeen, seen } from '../save'
+import { markSeen } from '../save'
 import { makeFilm } from './film'
 import { FORKS, LONG, karst } from './karst'
 import { HABITS, makePilot } from './pilot'
@@ -26,7 +26,7 @@ const SIDE: [number, number] = [150, 84], WAG = ['◀', '▶', '◀']
 
 export function load(host: MissionHost): MissionStage | null {
   const { radio, signal } = host, q = new URLSearchParams(location.search), num = (k: string, d: number) => Number(q.get(k) ?? d)
-  let mode: 'latar' | 'main' = 'latar', out = 0, beepT = 0, inside = false, alarm = false, failed = false, amberT = 0, tickT = 0, warmed = false, silent = false, bank = false, brake = false, tipped = false, panel = host.scene.ready(PANEL), nice = 0
+  let mode: 'latar' | 'main' = 'latar', out = 0, beepT = 0, inside = false, alarm = false, failed = false, amberT = 0, tickT = 0, warmed = false, silent = false, bank = false, brake = false, tipped = false, panel = host.scene.ready(PANEL), nice = 0, birdT = 1.5
   const run = new Sneak(savedLevel()), cold = new PipitEngine()
   const rig = makeRig(host, { shape: karst, skin: 'walet', size: 1.75, theme: 'petang', tight: true, flight: () => run.f, canRoll: () => mode === 'main' && run.phase === 'terbang' && run.tilt < 0.3, rolled: () => run.rolled(), urgent: () => (run.shot?.live ? run.shot.tti < 2.6 : false) })
   if (!rig) return null
@@ -36,7 +36,7 @@ export function load(host: MissionHost): MissionStage | null {
   const rings: Record<string, ReturnType<typeof makeRing>> = {}, ringOf = () => (rings[run.level] ??= (() => { const r = makeRing(uniforms, run.tune); r.ring.frustumCulled = false; r.ring.renderOrder = 12; r.ring.visible = false; scene.add(r.ring); return r })())
   const glow = (a: number, b: number, c: number) => new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(a, b, c, THREE.LinearSRGBColorSpace), toneMapped: false }), orb = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 2), glow(1, 0.93, 0.7)), halo = new THREE.Mesh(orb.geometry, glow(0.95, 0.62, 0.17)); halo.material.side = THREE.BackSide; halo.scale.setScalar(1.7); orb.scale.setScalar(3.2); orb.add(halo); orb.visible = false; inMirror(orb); scene.add(orb)
   const silence = (on: boolean) => { if (on !== silent) hush((silent = on)) }
-  document.body.classList.add('ms-sneak'); signal.addEventListener('abort', () => { document.body.classList.remove('ms-sneak', 'ms-hunted', 'ms-ring', 'ms-film'); $('rear').className = $('bank').className = $('brake').className = 'ngarai'; danger(false); silence(false); radio.patient = false }); radio.patient = true
+  document.body.classList.add('ms-sneak'); signal.addEventListener('abort', () => { document.body.classList.remove('ms-sneak', 'ms-hunted', 'ms-ring', 'ms-film'); $('rear').className = $('bank').className = $('brake').className = 'ngarai'; danger(false); silence(false); water(0); radio.patient = false }); radio.patient = true
 
   // --- Miring dan Rem: tombol di layar yang ditahan, atau A dan S di papan ketik
   const tilt = $('bank'), slow = $('brake'), hold = (n: HTMLElement, key: string, set: (on: boolean) => void) => {
@@ -49,7 +49,7 @@ export function load(host: MissionHost): MissionStage | null {
   const el = (cls: string, text = '') => { const n = document.createElement('span'); n.className = cls; n.textContent = text; return n }
   const amber = el('ms-amber'), eye = el('ms-eye'), fill = document.createElement('i'), label = document.createElement('b'), road = el('ms-road'), here = document.createElement('i'), tag = el('ms-tag', 'Raka'), wag = el('ms-wag'), skip = document.createElement('button'); tag.style.setProperty('--who', '#e0341f'); eye.append(fill, label); road.append(here)
   const pips = WAG.map(w => { const n = document.createElement('i'); n.textContent = w; wag.append(n); return n }); skip.type = 'button'; skip.className = 'ms-skip'; skip.hidden = true; $('ms-world').replaceChildren(amber, tag, eye, road, wag, skip)
-  const jump = () => { if (run.phase === 'laguna' && !panel && seen(FILM) && !rig.paused) { radio.clear(); run.skip() } }; skip.addEventListener('click', jump, { signal }); addEventListener('keydown', e => { if (e.code === 'Enter' && !e.repeat) jump() }, { signal })
+  const jump = () => { if (run.phase === 'laguna' && !panel && !rig.paused) { radio.clear(); run.skip() } }; skip.addEventListener('click', jump, { signal }); addEventListener('keydown', e => { if (e.code === 'Enter' && !e.repeat) jump() }, { signal })
   const hud = $('ms-hud'), film = makeFilm(rig.camera); let hearts: HTMLElement[] = []
   const heard = (codes: Code[]) => (panel ? codes.filter(c => !host.scene.says(PANEL, c)) : codes), v = new THREE.Vector3(), p = new THREE.Vector3()
   const fail = (sec: number) => { failed = true; out = -sec; radio.clear() }
@@ -93,6 +93,9 @@ export function load(host: MissionHost): MissionStage | null {
     else if (run.spot && run.phase === 'terbang' && (beepT -= dt) < 0) { beepT = 0.5 - 0.07 * run.seen; beep(988, 0.06, 0.045) }
     if (run.spot && run.phase === 'terbang' && !rig!.talking) msg(t(run.spot === 'radar' ? 'm23.high' : 'm23.lamp'), false, 0.5) // bertahan selama masih terlihat
     if (!warmed && !panel && host.scene.ready(PANEL) && run.dir > 0) { panel = true } if (panel && !warmed && run.s > LONG - 3500) { warmed = true; host.scene.warm(PANEL) }
+    // yang terdengar di labirin cuma mesin yang diredam, air, dan burung. Burungnya diam begitu sosok-sosok itu terlihat, dan jarang di malam hari
+    const calm = run.phase === 'laguna' && run.film > 4, low = Math.max(0, 1 - f.pos.y / 95); water(run.phase === 'terbang' ? (run.dir > 0 ? 0.1 + 0.24 * low : 0.07 + 0.14 * low) : calm ? 0.1 : 0.14, run.phase === 'terbang' ? run.lat / 90 : 0)
+    if ((birdT -= dt) < 0) { birdT = run.dir > 0 ? 1.6 + Math.random() * 3.2 : 7 + Math.random() * 8; if (!calm && (run.phase === 'terbang' || run.phase === 'laguna')) { const a = f.yaw + (Math.random() - 0.5) * 2.6, d = 130 + Math.random() * 220; bird(run.dir < 0 ? 2 : Math.random() < 0.5 ? 0 : Math.random() < 0.65 ? 1 : 2, [f.pos.x - Math.sin(a) * d, 90, f.pos.z - Math.cos(a) * d]) } }
     amberT = Math.max(0, amberT - dt / 1.8); nice = Math.max(0, nice - dt)
     if (out < 0 && (out += dt) >= 0) { out = 0; radio.clear(); hud.classList.remove('on'); host.fail(0, run.phase === 'jatuh' ? 'm23.rock' : run.why === 'kena' ? 'm21.wrapped' : 'm23.caught', run.checkpoint ? 'm23.again' : undefined) }
     else if (out > 0 && (out += dt) > 2.6 && (!radio.busy || out > 12)) { out = 0; host.win({ stars: [true, run.clean, run.replied.every(Boolean)] }) }
@@ -102,7 +105,7 @@ export function load(host: MissionHost): MissionStage | null {
     const on = mode === 'main', live = on && run.phase === 'terbang', { f } = run, { pin } = rig!, ringing = live && !!run.shot?.live && run.shot.tti < 2.6, cut = on && run.phase === 'laguna' && !panel
     if (on) { if (cut) { film.frame(run, view); rig!.lens(); rig!.reticle(false) } else { rig!.chase(); rig!.reticle(live && !ringing) } }
     document.body.classList.toggle('ms-film', cut); document.body.classList.toggle('ms-hunted', live && run.dir < 0); document.body.classList.toggle('ms-ring', ringing)
-    skip.hidden = !cut || !seen(FILM); if (!skip.hidden) { const w = t('story.skip'); if (skip.textContent !== w) skip.textContent = w }
+    skip.hidden = !cut; if (!skip.hidden) { const w = t('story.skip'); if (skip.textContent !== w) skip.textContent = w }
     if (hearts.length !== run.tune.hp) { hearts = Array.from({ length: run.tune.hp }, () => document.createElement('i')); $('hp').replaceChildren(...hearts) } hearts.forEach((h, i) => { h.className = i < run.hp ? 'on' : '' })
     const full = run.phase === 'ketahuan' && run.why === 'kena' ? Math.min(1, run.t * 0.55) : 0; amber.style.opacity = on ? Math.min(1, amberT * 0.8 + full).toFixed(3) : '0'; amber.style.setProperty('--in', `${Math.round(66 - full * 40)}%`)
     eye.hidden = road.hidden = !live; const way = run.dir > 0 ? (run.s / LONG) * 0.6 : 0.6 + ((LONG - run.s) / (LONG - AWAY)) * 0.4; here.style.left = `${Math.min(100, way * 100).toFixed(1)}%`
@@ -123,8 +126,8 @@ export function load(host: MissionHost): MissionStage | null {
     rig!.snap(); rig!.clear(); raka.trailReset(); if (!quick) rig!.forget(); hud.classList.add('on'); silence(run.dir > 0); startMusic(); buzz(20); if (!from) msg(t('m23.first'), true, 4)
   }
   const api: MissionStage = {
-    idle() { mode = 'latar'; rig.paused = false; hud.classList.remove('on'); rig.clear(); silence(false); run.reset(savedLevel()); out = 0; uniforms.uClear.value = 1; jet.group.visible = true; if (alarm) danger((alarm = false)); rig.snap(); rig.orbit(0, run.f.pos.y - 6) },
-    start: (_, quick) => begin(quick, num('dari', 0)), retry: () => begin(true, run.checkpoint), pause(on) { rig.paused = on; if (on) bank = brake = false },
+    idle() { mode = 'latar'; water(0); rig.paused = false; hud.classList.remove('on'); rig.clear(); silence(false); run.reset(savedLevel()); out = 0; uniforms.uClear.value = 1; jet.group.visible = true; if (alarm) danger((alarm = false)); rig.snap(); rig.orbit(0, run.f.pos.y - 6) },
+    start: (_, quick) => begin(quick, num('dari', 0)), retry: () => begin(true, run.checkpoint), pause(on) { rig.paused = on; if (on) water(0); if (on) bank = brake = false },
   }
   const bot = (name: string | null) => makePilot(run, HABITS[name ?? 'biasa'] ?? HABITS.biasa, () => { if (run.f.roll()) run.rolled() })
   let auto: ReturnType<typeof bot> | null = null

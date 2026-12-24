@@ -316,3 +316,22 @@ Semua sembilan misi bisa dimainkan dari awal sampai tamat. 2.4 dinilai ok oleh p
 7. Sebelum rilis: `OPEN_ALL` kembali ke false, dan uji urutan buka misi.
 
 **Hanya bisa dinilai di HP.** Kelancaran gambar tiap misi, memori saat adegan Gilang disiapkan, dan halusnya peralihan suara.
+
+### Empat pekerjaan Fase 1 dan 2: jempol lambat, Tonton penutup, Lewati, bunyi (2026-12-25)
+**Yang dibuat.** Nomor 1 sampai 4 dari daftar kekurangan di atas. Bunyi baru dibuat dari nada dan desis (`setVoice`, `water`, `bird` di `sound.ts`), tanpa berkas tambahan. `tools/bunyi.mjs` merekam contohnya ke WAV.
+
+**Hasil jempol lambat.** 12 penerbangan tiap kotak: berapa yang tamat, dan rata-rata gagal sebelum tamat. Jempol bereaksi 0,28 detik terlambat; kikuk 0,42 detik dan lebih goyah. 1.2 dan 1.3 diberi lima kali percobaan, yang lain delapan.
+
+| Misi | Kadet jempol | Kadet kikuk | Pilot jempol | Pilot kikuk | Ace jempol | Ace kikuk |
+|---|---|---|---|---|---|---|
+| 1.1 | 12/12, 0,0 | 12/12, 0,0 | 12/12, 0,0 | 12/12, 0,0 | 12/12, 0,0 | 12/12, 0,0 |
+| 1.2 | 12/12, 0,1 | 12/12, 0,3 | 12/12, 0,2 | 6/12, 3,3 | 2/12, 4,6 | 0/12, 5,0 |
+| 1.3 | 12/12, 0,1 | 10/12, 1,8 | 12/12, 0,3 | 8/12, 3,3 | 12/12, 0,5 | 8/12, 3,1 |
+| 1.4 | 12/12, 0,0 | 12/12, 0,0 | 12/12, 0,0 | 12/12, 0,2 | 12/12, 0,2 | 12/12, 0,8 |
+| 1.5 | 12/12, 1,8 | 12/12, 0,3 | 11/12, 2,4 | 12/12, 1,7 | 11/12, 3,5 | 8/12, 4,6 |
+| 2.1 | 12/12, 1,0 | 2/12, 7,3 | 12/12, 2,2 | 0/12, 8,0 | 9/12, 4,9 | 0/12, 8,0 |
+| 2.2 | 12/12, 1,4 | 12/12, 1,8 | 12/12, 1,9 | 7/12, 6,2 | 11/12, 3,8 | 2/12, 7,5 |
+
+**Batasnya.** Pilotnya tidak belajar dari kegagalan dan selalu menekan Roll di saat yang sama, jadi "kikuk" lebih buruk daripada orang sungguhan. Di 2.1 jaraknya memandang dibuat 160 m, karena dengan 95 m hasilnya bertentangan dengan penilaian pemilik game.
+
+**Usul, belum dipasang.** Hanya 2.1 Kadet: celah gedung 27 menjadi 33 m, jendela roll 0,95 menjadi 1,15 detik, tembakan 2,9 menjadi 3,3 detik, jeda 4,4 menjadi 5,4 detik, kondisi jet 3 menjadi 4. Terukur: kikuk 2/12 menjadi 9/12, jempol tetap 12/12 dengan gagal 1,0 menjadi 0,1. Misi lain di Kadet tidak perlu diubah.

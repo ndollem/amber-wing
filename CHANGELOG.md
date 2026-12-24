@@ -4,6 +4,13 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Tonton penutup, Lewati, dan bunyi baru
+- Lembar misi yang sudah tamat punya tombol "Tonton penutup".
+- Adegan laguna 2.3 dan adegan akhir 2.4 punya tombol Lewati sejak pertama kali, sama seperti adegan Gilang.
+- Pipit punya suara mesin sendiri: ringan dan berdetak seperti mesin jahit, makin cepat saat burner, tersendat saat batuk. Jet lain dan mode bebas tidak berubah.
+- Labirin 2.3 berbunyi air dan burung, seperti di naskah. Air terdengar makin jelas saat terbang rendah. Burung diam begitu sosok-sosok di laguna terlihat, dan jarang di malam hari.
+- Alat ukur baru `tools/uji-jempol.mjs`: seberapa berat tiap misi untuk jempol yang bereaksi terlambat. Kesulitan misi tidak diubah.
+
 ### Adegan menyatu dengan permainan
 - Permintaan pemilik game: adegan Gilang punya tombol Lewati sejak pertama kali ditonton. Sentuhan di layar baru melompati panel mulai kali kedua, karena jempol pemain masih di layar saat adegannya mulai.
 - Cutscene 1.2 dan adegan Gilang memakai versi terakhir yang disetujui pemilik game (commit 1532fca), termasuk gambar baru Raka mengikat tali sepatu.
