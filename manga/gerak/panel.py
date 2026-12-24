@@ -2,12 +2,13 @@
 """Lapisan dan gerak isi panel untuk halaman manga, dipakai gerak.py tiap misi. Semua koordinat pixel halaman 1536 x 1024.
 Pilihan potong_panel (dict): k, L (folder lapisan), gambar, bentuk, P (garis kasar tiap tokoh, terdepan lebih dulu), dan bila perlu
 keluar (bagian yang melewati garis), asli, inti, warna (tokoh yang dicari dari warnanya, misalnya damar), hapus, tanpa, matahari, anak, celah, lebih, latar,
-garis (langkah mengambil garis tepi gelap; kecil untuk malam hari), persis (garisnya sudah tepat, dipakai apa adanya), penuh (tokoh yang disambung utuh di balik lapisan depannya)."""
+garis (langkah mengambil garis tepi gelap; kecil untuk malam hari), tetap (juga dibiarkan di latar, untuk damar yang bergerak di atas dirinya sendiri), persis (garisnya sudah tepat, dipakai apa adanya), penuh (tokoh yang disambung utuh di balik lapisan depannya)."""
 import hashlib, inspect, json, os
 os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
 import cv2, numpy as np
 from PIL import Image
 import lapis as lp
+cv2.setNumThreads(1)  # kalau tidak, pembagian proses untuk halaman berikutnya bisa macet
 UK = (1024, 1536)
 
 def simpan(L, nama, a, m, pad=16):
@@ -33,11 +34,14 @@ def potong_panel(o):
             garis = lp.poli(UK, q) & ~lp.kurus(lp.poli(UK, q), 7) | lp.gemuk(lp.poli(UK, q), 3) & ~lp.poli(UK, q); navy = (asli.astype(int).sum(2) < 200) & (asli[..., 2] > asli[..., 0]); t = KP & ~krem & ~(garis & navy); t = cv2.morphologyEx(t.astype('uint8'), cv2.MORPH_OPEN, lp.bulat(2)) > 0; mm = topeng[nm] & ~(lp.gemuk(KP, 16) & ~panel) | t & ~sudah
             mm = (cv2.morphologyEx(mm.astype('uint8'), cv2.MORPH_CLOSE, lp.bulat(5)) > 0) & (panel | lp.gemuk(KP, 2)) & ~krem & ~sudah; lab, n_ = lp.nd.label(mm); u = lp.nd.sum(mm, lab, range(1, n_ + 1)); topeng[nm] = np.isin(lab, 1 + np.nonzero(u > 350)[0])
         sudah |= topeng[nm]
-    kotak = {}; lubang = sudah.copy(); tepi = lp.gemuk(panel, 16) & ~panel
+    kotak = {}; lubang = sudah.copy()
+    for nm in o.get('tetap', ()): lubang &= ~topeng[nm]
+    if o.get('tetap'): lubang = lp.gemuk(np.any([topeng[n] for n in topeng if n not in o['tetap']], 0), 1) if len(topeng) > len(o['tetap']) else lubang
+    tepi = lp.gemuk(panel, 16) & ~panel
     if 'hapus' in o: lubang |= lp.poli(UK, *o['hapus'])
     if o.get('latar'): kotak |= o['latar'](k, L, asli, panel, tepi)
     else:
-        lubang = lp.gemuk(lubang, o.get('celah', 12)) & panel if 'kaca' not in P else np.zeros(UK, bool); c = lp.isi_latar(hal, lubang, panel, lp.poli(UK, *o['tanpa']) if 'tanpa' in o else None)
+        lubang = lp.gemuk(lubang, o.get('celah', 12)) & panel if 'kaca' not in P else np.zeros(UK, bool); c = lp.isi_latar(hal, lubang, panel, lp.poli(UK, *o['tanpa']) if 'tanpa' in o else None, batas=o.get('batas'))
         if 'matahari' in o: x, y, r, w = o['matahari']; yy, xx = np.mgrid[0:1024, 0:1536] // 3 * 3 + 1; c[lubang & (np.hypot(xx - x, yy - y) < r)] = w
         c, m = lp.tumbuh(c, panel, tepi); kotak['latar'] = simpan(L, f'{k}-L-latar', c, m, 0)
     depan = np.zeros(UK, bool)
@@ -49,7 +53,7 @@ def potong_panel(o):
         if nm in o.get('penuh', ()) and 'kain_badan' in o: q = asli.astype(int); s = m & (q[..., 0] < 150) & (q.sum(2) > 260) & (q[..., 2] > q[..., 1] + 20); d, _ = lp.tumbuh(asli, s, ke); c[ke & ~m] = d[ke & ~m]  # yang tertutup lengan diisi warna bajunya saja
         kotak[nm] = simpan(L, f'{k}-L-{nm}', c, mm); depan |= m
     for nm, (induk, v) in o.get('anak', {}).items():
-        m = lp.poli(UK, v) & topeng[induk]; c, mm = lp.tumbuh(asli, m, lp.gemuk(m, 8)) if nm.startswith('kaca') else (asli, m); kotak[nm] = simpan(L, f'{k}-L-{nm}', c, mm)
+        m = lp.poli(UK, v) & topeng.get(induk, panel); c, mm = lp.tumbuh(asli, m, lp.gemuk(m, 8)) if nm.startswith('kaca') else (asli, m); kotak[nm] = simpan(L, f'{k}-L-{nm}', c, mm)
     buka = None
     if K: m = lp.poli(UK, q) | lp.gemuk(lp.poli(UK, *K), 12); g, _ = cv2.findContours(m.astype('uint8'), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_TC89_L1); g = cv2.approxPolyDP(max(g, key=cv2.contourArea), 1.2, True)[:, 0]; buka = [[float(x - 768), float(y - 512)] for x, y in g]
     return k, kotak, buka

@@ -35,7 +35,7 @@ def sewarna(a, daerah, w):
     """topeng benda yang dikenali dari warnanya di dalam satu daerah. w = 'damar'"""
     r, g, b = (a[..., i].astype(int) for i in range(3)); m = daerah & (r > 120) & (r - b > 70) & (g > 45); m = cv2.morphologyEx(m.astype('uint8'), cv2.MORPH_CLOSE, bulat(4)) > 0; lab, n = nd.label(m & daerah); u = nd.sum(m, lab, range(1, n + 1)) if n else []; return np.isin(lab, 1 + np.nonzero(np.array(u) > 400)[0])
 
-def isi_latar(a, lubang, panel, tanpa=None, K=3, tegak=2.2):
+def isi_latar(a, lubang, panel, tanpa=None, K=3, tegak=2.2, batas=None):
     """isi lubang dari petak latar yang paling mirip, kasar dulu lalu halus. Petak dipilih yang setinggi (tegak), jadi langit tetap langit dan laut tetap laut.
     tanpa = bagian yang tidak boleh ditiru, misalnya tokoh kecil atau tulisan"""
     ys, xs = np.nonzero(panel); y0, x0 = ys.min(), xs.min(); h, w = (ys.max() + 1 - y0) // K, (xs.max() + 1 - x0) // K; k = np.s_[y0:y0 + h * K, x0:x0 + w * K]
@@ -45,7 +45,9 @@ def isi_latar(a, lubang, panel, tanpa=None, K=3, tegak=2.2):
         H, W = h // f, w // f; B = cv2.resize(A, (W, H), interpolation=cv2.INTER_AREA); L_ = cv2.resize(lub.astype('uint8') * 255, (W, H), interpolation=cv2.INTER_AREA) > 0; T = cv2.resize(larang.astype('uint8') * 255, (W, H), interpolation=cv2.INTER_AREA) > 0
         if src is None: i = nd.distance_transform_edt(L_, return_distances=False, return_indices=True); B = B[i[0], i[1]]
         else: g = cv2.resize(src.astype('float32'), (W, H), interpolation=cv2.INTER_NEAREST) * 2; g[..., 0] += np.arange(H)[:, None] % 2; g[..., 1] += np.arange(W)[None] % 2; g = g.astype(int); g[..., 0] = g[..., 0].clip(0, H - 1); g[..., 1] = g[..., 1].clip(0, W - 1); B[L_] = B[g[L_][:, 0], g[L_][:, 1]]
-        R = 2; tepi = np.zeros((H, W), bool); tepi[R:H - R, R:W - R] = True; ok = tepi & ~gemuk(T, 1) if (tepi & ~gemuk(T, 1)).sum() > 60 else tepi & ~T; Sy, Sx = np.nonzero(ok); hy, hx = np.nonzero(L_)
+        R = 2; tepi = np.zeros((H, W), bool); tepi[R:H - R, R:W - R] = True; ok = tepi & ~gemuk(T, 1) if (tepi & ~gemuk(T, 1)).sum() > 60 else tepi & ~T; Sy, Sx = np.nonzero(ok)
+        if batas and len(Sy) > batas: q = np.sort(np.random.default_rng(1).choice(len(Sy), batas, replace=False)); Sy, Sx = Sy[q], Sx[q]  # cukup sebagian petak contoh, jauh lebih cepat
+        hy, hx = np.nonzero(L_)
         def fitur(C, y, x): P = np.pad(C, ((R, R), (R, R), (0, 0)), 'edge'); d = np.stack([P[y + R + u, x + R + v] for u in range(-R, R + 1) for v in range(-R, R + 1)], 1).reshape(len(y), -1); return np.concatenate([d / 5, (y * f * K * tegak)[:, None].astype('float32') / 2, (x * f * K * .12)[:, None].astype('float32')], 1).astype('float32')
         FS = fitur(B, Sy, Sx); n2 = (FS ** 2).sum(1); src = np.stack(np.mgrid[0:H, 0:W], 2)
         for _ in range(4 if f > 1 else 2):

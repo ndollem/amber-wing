@@ -10,7 +10,7 @@ import manga as mg
 M, LAJU = mg.M, 8000
 MASUK = {'reveal', 'geser', 'potong', 'banting', 'zoom-cepat'}
 NAMA = {'prolog': '', 'pembuka': '-buka', 'penutup': '-tutup'}
-BELUM_DISETUJUI = set()  # cutscene yang gambar dan suaranya lengkap, tetapi belum disetujui pemilik game, misalnya {'1.2-buka'}
+BELUM_DISETUJUI = {'2.1-tengah'}  # cutscene yang gambar dan suaranya lengkap, tetapi belum disetujui pemilik game, misalnya {'1.2-buka'}
 JEDA_REKAMAN = 1.1  # antara dua rekaman dalam satu cutscene
 
 def ukur(png, bentuk):
@@ -109,7 +109,7 @@ def bergerak(d, lama, berkas='gerak.json'):
     """cutscene dengan gerak.json: digambar PemutarGerak dari folder lapisan/. `lama` = isi yang sudah dihitung dari adegan.json, kalau ada"""
     j = json.load(open(f'{d}/{berkas}')); rel = f'manga/{os.path.relpath(d, M)}'; nama = {n for p in j['panel'] for l in p['isi'] if 'g' in l for n in [l['g'], l.get('peta')] if n} | {p['transisi']['air'] for p in j['panel'] if p.get('transisi', {}).get('air')} | {'daun' for p in j['panel'] for l in p['isi'] if l.get('jenis') == 'daun'}
     g = [{'berkas': f'{rel}/lapisan/{n}.png', 'ada': os.path.exists(f'{d}/lapisan/{n}.png')} for n in sorted(nama)]
-    if lama: c = lama; [p.pop(k, None) for p in c['panel'] for k in ('gambar', 'bentuk', 'kotak', 'masuk', 'gerak', 'layar_hitam')]
+    if lama and 'suara' not in j: c = lama; [p.pop(k, None) for p in c['panel'] for k in ('gambar', 'bentuk', 'kotak', 'masuk', 'gerak', 'layar_hitam')]
     else:
         ada = os.path.exists(f'{M}/../{j["suara"]}'); c = {'waktu_dari_suara': ada, 'lama': j['panel'][-1]['selesai'], 'catatan': [], 'audio': [{'berkas': j['suara'], 'ada': ada, 'mulai': 0.0}], 'panel': [{k: p[k] for k in ('kode', 'mulai', 'selesai', 'subtitle')} for p in j['panel']]}
     lengkap, suara = all(x['ada'] for x in g), all(x['ada'] for x in c['audio'])
