@@ -121,6 +121,14 @@ def susun(gambar, urut, L, BENTUK, P, LAIN, H, batas=6000):
         u = j.utuh(b); x = dict(kode=k, mulai=m, selesai=s, unit_per_meter=100, halaman=dict(bentuk=[[round(x, 1), round(y, 1)] for x, y in b], pusat=[u['x'], u['y'], u['lebar']]), kamera=dict(kunci=ks), isi=[dict(g=gambar, tinggi=1024), *isi_panel({q2: H[k]}, q2, L, *lapis[q2], s - m)], subtitle=[dict(mulai=t, id=a, en=c) for t, a, c in sub])
         if tr[0] != 'potong': x['transisi'] = dict(jenis=tr[0], lama=tr[1])
         if guncang: x['momen'] = [dict(t=a, jenis='guncang', kuat=c, lama=d) for a, c, d in guncang]
+        K = LAIN.get(q2, {}).get('keluar')
+        if K and not P.get(q2):  # gambar utuh: bagian yang melewati garis ikut terang, tanpa sela kremnya
+            h = np.array(Image.open(f'{L}/{gambar}.png').convert('RGB')); dalam = lp.kurus(lp.poli(UK, BENTUK[q2]), 9); m = lp.poli(UK, *K) & ~dalam & ~((h[..., 0] > 236) & (h[..., 1] > 226) & (h[..., 2] > 205)); g, _ = cv2.findContours(m.astype('uint8'), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_TC89_L1)
+            x['halaman']['keluar'] = [[[float(u - 768), float(v - 512)] for u, v in cv2.approxPolyDP(c, .8, True)[:, 0]] for c in g if cv2.contourArea(c) > 60]
+        if not P.get(q2):  # topeng sedikit lebih kecil, supaya sela krem di tepi miring tidak ikut
+            from shapely.geometry import Polygon
+            x['halaman']['bentuk'] = [[round(u, 1), round(v, 1)] for u, v in Polygon(b).buffer(-4, join_style=2).exterior.coords[:-1]]
+        if not P.get(q2) and len(x['isi']) > 1 and x['isi'][1].get('g', '').endswith('-L-latar') and 'peta' not in x['isi'][1]: x['isi'].pop(1)  # gambar utuh: halaman aslinya sudah cukup
         if lain: x |= lain[0]
         out.append(x)
     return out

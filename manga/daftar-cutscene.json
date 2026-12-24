@@ -1962,70 +1962,6 @@
    ],
    "gambar": [
     {
-     "berkas": "manga/fase-1/1.2/lapisan/G1-L-jangkrik.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/G1-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/G1-L-rumput.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/G2-L-besar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/G2-L-kurus.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/G2-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/G2-L-rak.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/G3-L-bahu.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/G3-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/G3-L-misil.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/G4-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/G4-L-peti.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/G4-L-sosok.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/G4-L-teman.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/G5-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/G5-L-pelari.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-1/1.2/lapisan/G6-L-kanan.png",
      "ada": true
     },
@@ -2038,23 +1974,7 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-1/1.2/lapisan/G6-L-sosok.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/G7-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/G7-L-tangan.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-1/1.2/lapisan/halaman-gudang.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/peta-G1-L-rumput.png",
      "ada": true
     }
    ]
@@ -2410,43 +2330,11 @@
    ],
    "gambar": [
     {
-     "berkas": "manga/fase-1/1.2/lapisan/A1-L-bayu.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/A1-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/A1-L-wulan.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-1/1.2/lapisan/A2-L-latar.png",
      "ada": true
     },
     {
      "berkas": "manga/fase-1/1.2/lapisan/A2-L-wulan.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/A3-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/A3-L-tangan.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/A4-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/A4-L-sepatu.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/A4-L-wulan.png",
      "ada": true
     },
     {
@@ -2462,74 +2350,6 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-1/1.2/lapisan/A6-L-bayu.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/A6-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/A6-L-tangan.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/A7-L-gilang.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/A7-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/A7-L-lengan.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/A8-L-foto.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/A8-L-jari.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/A8-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/A9-L-gilang.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/A9-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/A9-L-p1.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/A9-L-p2.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/A9-L-p3.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/A9-L-p4.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/G8-L-bayu.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/G8-L-latar.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-1/1.2/lapisan/G9-L-bayu.png",
      "ada": true
     },
@@ -2538,119 +2358,11 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-1/1.2/lapisan/K1-L-bayu.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/K1-L-kanan.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/K1-L-kiri.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/K1-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/K1-L-raka.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/K2-L-bayu.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/K2-L-kanan.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/K2-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/K2-L-tangan.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/K3-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/K3-L-raka.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/K3-L-sepatu.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/K3-L-tangan1.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/K3-L-tangan2.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-1/1.2/lapisan/K4-L-gilang.png",
      "ada": true
     },
     {
      "berkas": "manga/fase-1/1.2/lapisan/K4-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/K5-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/K5-L-raka.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/K5-L-tangan.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/K5-L-togar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/K6-L-foto.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/K6-L-kanan.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/K6-L-kiri.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/K6-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/K6-L-raka.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/K7-L-bayu.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/K7-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/K7-L-raka.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/K7-L-tangan.png",
      "ada": true
     },
     {
@@ -2667,10 +2379,6 @@
     },
     {
      "berkas": "manga/fase-1/1.2/lapisan/peta-G9-L-bayu.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/peta-K3-L-raka.png",
      "ada": true
     }
    ]
@@ -7688,71 +7396,11 @@
    ],
    "gambar": [
     {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/A1-L-depan.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/A1-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/A2-L-berdua.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/A2-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/A2-L-tangan.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/A3-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/A4-L-damar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/A4-L-lampu.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-2/2.1-tengah/lapisan/A4-L-latar.png",
      "ada": true
     },
     {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/A4-L-mobil.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/A5-L-gilang.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/A5-L-kepalan.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/A5-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/A6-L-atap.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/A6-L-jet.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-2/2.1-tengah/lapisan/A6-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/A6-L-tiga.png",
      "ada": true
     },
     {
@@ -7761,22 +7409,6 @@
     },
     {
      "berkas": "manga/fase-2/2.1-tengah/lapisan/A7-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/A7-L-raka.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/A7-L-syal.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/A8-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/A9-L-bayu.png",
      "ada": true
     },
     {
@@ -7789,10 +7421,6 @@
     },
     {
      "berkas": "manga/fase-2/2.1-tengah/lapisan/A9-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/M1-L-ibu.png",
      "ada": true
     },
     {
@@ -7812,14 +7440,6 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/M2-L-pot.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/M3-L-handuk.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-2/2.1-tengah/lapisan/M3-L-jet.png",
      "ada": true
     },
@@ -7828,15 +7448,7 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/M3-L-tangan.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-2/2.1-tengah/lapisan/M4-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/M5-L-handuk.png",
      "ada": true
     },
     {
@@ -7852,22 +7464,6 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/M5-L-pot.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/M6-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/M6-L-raka.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/M6-L-tangan.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-2/2.1-tengah/lapisan/N1-L-ibu.png",
      "ada": true
     },
@@ -7877,30 +7473,6 @@
     },
     {
      "berkas": "manga/fase-2/2.1-tengah/lapisan/N1-L-lengan.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/N2-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/N2-L-tangan.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/N3-L-gilang.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/N3-L-hidung.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/N3-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/N3-L-tangan.png",
      "ada": true
     },
     {
@@ -7920,18 +7492,6 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/N5-L-gilang.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/N5-L-ibu.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/N5-L-latar.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-2/2.1-tengah/lapisan/N6-L-latar.png",
      "ada": true
     },
@@ -7940,31 +7500,11 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/R1-L-togar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/R2-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/R2-L-raka.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/R2-L-tangan.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-2/2.1-tengah/lapisan/R3-L-kaca1.png",
      "ada": true
     },
     {
      "berkas": "manga/fase-2/2.1-tengah/lapisan/R3-L-kaca2.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/R3-L-latar.png",
      "ada": true
     },
     {
@@ -8004,11 +7544,7 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/peta-A2-L-berdua.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/peta-A4-L-damar.png",
+     "berkas": "manga/fase-2/2.1-tengah/lapisan/peta-A4-L-latar.png",
      "ada": true
     },
     {
@@ -8016,19 +7552,7 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/peta-A7-L-syal.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/peta-A9-L-bayu.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-2/2.1-tengah/lapisan/peta-A9-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/peta-M1-L-ibu.png",
      "ada": true
     },
     {
@@ -8040,15 +7564,7 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/peta-M3-L-handuk.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-2/2.1-tengah/lapisan/peta-M4-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/peta-M5-L-handuk.png",
      "ada": true
     },
     {
@@ -8060,15 +7576,7 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/peta-M5-L-pot.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-2/2.1-tengah/lapisan/peta-N1-L-ibu.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/peta-N3-L-latar.png",
      "ada": true
     },
     {
@@ -8085,10 +7593,6 @@
     },
     {
      "berkas": "manga/fase-2/2.1-tengah/lapisan/peta-R1-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1-tengah/lapisan/peta-R2-L-raka.png",
      "ada": true
     },
     {

@@ -123,3 +123,12 @@ Permintaan pemilik game, 2026-12-24: cutscene tidak boleh hanya zoom dan geser. 
 3. **Orang tertawa** memakai `TAWA`: satu garis kasar per orang, tiap orang naik turun utuh dengan waktu berbeda dan jeda menarik napas.
 4. **Angin** harus terlihat di luar ruangan: `garis(...)` (goresan angin) dan `daun(...)`, termasuk beberapa daun besar di depan tokoh. Arahnya sama dengan arah rambut (`arah=-1` ke kiri), dan semuanya mengikuti hembusan yang sama.
 5. **Tangan dan lengan** dipotong menjadi lapisan sendiri dan berputar dari siku (`piv`). Selalu ada ancang-ancang, gerak utama, lalu diam. Tepukan dan sentuhan berhenti sebentar saat menyentuh. Kalau warna kulit mirip latar, tulis garisnya persis dan daftarkan di `PERSIS`.
+
+### Kapan TIDAK memotong gambar (masukan pemilik game, 2026-12-24)
+Potongan yang bergerak hanya dipakai kalau hasilnya bersih dan masuk akal. Selain itu gambarnya tetap utuh, dan kamera yang bercerita.
+1. **Jangan memotong** tangan yang memegang atau menyentuh sesuatu, foto yang sedang dipegang, siluet di dinding bergaris, dan benda yang menutupi latar rumit. Celahnya akan berbercak.
+2. **Jangan menggeser** tokoh berpose jalan atau lari. Satu pose yang digeser terlihat meluncur.
+3. **Jangan mengosongkan** tempat yang tadinya tertutup benda besar, misalnya damar yang surut memperlihatkan jalan kosong.
+4. **Yang aman:** benda di langit polos (jet), pantulan di kacamata, air dan damar yang beriak di tempatnya, cahaya, tetes, cipratan, angin.
+5. **Kamera menggantikan gerak:** mulai dari tangan lalu naik ke wajah, atau dari dekat lalu mundur saat kejadiannya terungkap.
+6. Kalau gambarnya sendiri janggal, tulis permintaan CX. Jangan ditutup dengan gerakan.

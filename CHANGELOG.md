@@ -40,6 +40,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Cutscene 1.1 (pembuka dan penutup) disetujui dan ditandai siap. Daftarnya kini menunjuk ke versi bergerak, bukan lembar diam.
 - Adegan Gilang utuh, 73 detik, 25 adegan gerak dari empat halaman gambar (`manga/fase-2/2.1-tengah/gerak.py`). Menunggu penilaian.
 - Misi 1.2 bergerak, pembuka dan penutup lengkap, sekitar 3 menit (`manga/fase-1/1.2/gerak.py`). Memakai gambar CX versi terakhir; ban lengan Bayu di panel papan nilai dipindah ke lengan kiri lewat kode. Menunggu penilaian.
+- Misi 1.2 dan adegan Gilang diperbaiki: potongan tangan, foto, dan tokoh yang aneh dibuang. Gambarnya kembali utuh dan kamera yang bercerita. Gambar Raka mengikat tali sepatu perlu dibuat ulang (`manga/fase-1/1.2/panel-sepatu-prompt.txt`).
 - Tiga usulan logo baru dari ide "menembus cincin", sebagai vektor halus yang digambar kode (`manga/logo/vektor.py`, hasil SVG di `manga/logo/vektor/`). Belum dipilih, belum dipasang.
 - Teks gambar misi 1.2 ditulis ulang menjadi tiga halaman manga dinamis dengan kamera dan ekspresi per panel (`tools/halaman_cx.py`). Menunggu lembar Mayor Wulan.
 

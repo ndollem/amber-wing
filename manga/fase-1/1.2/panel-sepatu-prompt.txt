@@ -1,0 +1,23 @@
+Amber Wing, misi 1.2 "Nilai Amber": SATU gambar pengganti untuk panel "Raka mengikat tali sepatu".
+
+Buat SATU gambar dengan alat pembuat gambar bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+Simpan sebagai manga/fase-1/1.2/panel-sepatu.png, 1536x1024, commit dan push ke branch codex/manga. Jangan mengubah berkas lain. Lalu BERHENTI dan tunjukkan gambarnya.
+
+ALASAN: di halaman-loker.png, tangan Raka tidak memegang talinya, dan sepatunya tidak tersambung ke kakinya sendiri.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/desain/raka.png : RAKA. Tanpa syal di sini.
+- manga/fase-1/1.2/halaman-loker.png : gaya gambar, cahaya, uap, rambut basah, kaus dalam, dan celana yang harus sama.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dark navy outlines. One single full-bleed picture, no panel border, no gutters, no text.
+
+SCENE: a steamy locker room at night, warm lamp light from the upper right. RAKA sits on a low wooden bench, seen from the front and slightly to the side, camera at knee height. His right foot, in a brown lace-up boot, stands flat on the same bench in front of him, so his right knee is bent up close to his chest. The leg reads clearly as HIS: hip, violet trouser thigh, knee, shin, boot, one unbroken line.
+HANDS: he is tying the bow of that boot. Both hands meet at the top of the laces, just above the ankle. The left hand pinches one loop between thumb and index finger; the right hand pinches the loose lace end between thumb and index finger and has just stopped pulling. Both laces run visibly from the top eyelets into his fingers. Each hand has four fingers and one thumb, natural size, joined to forearms that lead to his own shoulders.
+FACE: head bent over the knee, wet dark hair, white undershirt, no scarf. He has frozen: eyes lifted under the brows toward something across the room at the right, jaw set, lips just parted.
+COMPOSITION: boot, hands and face form one compact group in the inner three quarters of the picture. Plain dark lockers and soft steam behind him, nobody else in the picture.
+Never a blue sky, never green trees.
+"""
+
+PERIKSA SEBELUM MENYIMPAN: talinya benar-benar terjepit jari, kaki dan sepatunya tersambung ke badan Raka, tiap tangan lima jari. Kalau salah satu gagal, ulangi satu kali saja.
