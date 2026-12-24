@@ -27,6 +27,8 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Ukuran petak dunia, jarak kabut, dan cahaya pantul sekarang bisa berbeda per mode. Sandbox tidak berubah: gambar dan angkanya identik dengan build sebelumnya pada 7 situasi uji.
 
 ### Cerita dan dokumen
+- Usulan teks narator untuk delapan cutscene Fase 2, pembuka dan penutup 2.1 sampai 2.4 (`docs/naskah/vo/`). Dialog tidak berubah.
+- Misi 2.4 dicatat sesuai versi game: satu tugas per babak, syarat gagal, dan bintang. Tombol Rem dan angka Kadet terbaru 2.3 ikut dicatat.
 - Misi 2.3: tambahan dari versi game dicatat di naskah dan gameplay, yaitu lampu sorot, sulur damar, jembatan batu, tiga pengejar waktu pulang, dan bintang meter Terlihat.
 - Misi 1.2: ucapan radio baru Mayor Wulan (`1.2-04b`) tentang terbang rendah dan sasaran bergerak.
 - Misi 2.2: dua aturan dari versi game dicatat di naskah dan gameplay, yaitu Bayu bisa terbungkus dan uap kawah membuat musuh kehilangan jejak.

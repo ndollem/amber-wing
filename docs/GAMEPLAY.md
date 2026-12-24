@@ -130,16 +130,30 @@ Rincian dan angka lengkap misi yang sudah dibuat ada di dokumen gameplay branch 
 - **Uap kawah menyembunyikan Bayu.** Pengejar yang masuk ke uap saat menyembur kehilangan jejak dan pergi. Lima sekaligus memberi bintang.
 
 ### 2.3 Labirin Batu, tambahan di luar naskah (disetujui 2026-12-24)
-Angka dari kode, commit `21416d7`.
+Angka dari branch game sesudah Kadet dimudahkan.
 
 | | Kadet | Pilot | Ace |
 |---|---|---|---|
-| Batas radar (m) | 62 | 54 | 47 |
-| Meter Terlihat di lampu sorot, dibanding terbang terlalu tinggi | 1,7x | 2,1x | 2,6x |
-| Menyentuh sulur menambah meter Terlihat (detik) | 1,1 | 1,5 | 2 |
+| Laju jelajah, dan saat Rem (m/detik) | 106, 61 | 122, 71 | 122, 71 |
+| Batas radar (m) | 82 | 54 | 47 |
+| Meter Terlihat di lampu sorot, dibanding terbang terlalu tinggi | 1x | 2,1x | 2,6x |
+| Menyentuh sulur menambah meter Terlihat (detik) | 0,6 | 1,5 | 2 |
 | Jeda tembakan pengejar (detik) | 3,2 | 3,3 | 2,6 |
-| Kondisi jet, terbang bersih sampai pulih satu (detik) | 3, 10 | 3, 10 | 3, 14 |
+| Kondisi jet, terbang bersih sampai pulih satu (detik) | 4, 8 | 3, 10 | 3, 14 |
 
 - **Lampu sorot, sulur damar, dan jembatan batu** ada di jalur pergi dan pulang. Sebagian hanya muncul di salah satunya.
+- **Rem** ditahan: laju turun 42%, belokan 22% lebih tajam, meter Terlihat terisi 35% lebih lambat, dan tembakan pengejar lebih jarang. Di Kadet dan Pilot tombolnya menyala saat dibutuhkan.
 - **Tiga kapal** mengejar dan menembak, hanya waktu pulang.
 - **Meter Terlihat** penuh setelah lima detik, dan itu berarti gagal. Bintang kedua: tidak pernah lewat separuh.
+
+### 2.4 Elang (disetujui 2026-12-25)
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Jet pemain terbungkus setelah kena (kali) | 5 | 4 | 4 |
+| Detik satu kapal besar membungkus feri penuh | 71 | 56 | 45 |
+| Detik dikejar sampai Raka tertangkap | 38 | 28 | 20 |
+
+- **Satu tugas per babak:** A melindungi kapal, B melindungi Raka, C pergi. Tugas dan satu meternya selalu tertulis di layar. Tiap babak adalah titik ulang.
+- **Raka tertangkap** berarti babak B diulang. **Feri terbungkus** berarti babak A diulang.
+- **Bintang kedua:** meter kapal dan meter Raka tidak pernah lewat separuh.
+- **Adegan akhir Raka** tetap 3D.

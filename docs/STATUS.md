@@ -69,6 +69,8 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 | 2026-12-24 | Ucapan baru Mayor Wulan di 1.2 (`1.2-04b`) disetujui, teks radio saja |
 | 2026-12-24 | Misi 2.3 disetujui seperti di game: rintangan di jalur, tiga pengejar waktu pulang, bintang meter Terlihat. Adegan laguna tetap 3D |
 | 2026-12-24 | Cutscene bergerak 1.1 disetujui dan terpasang di game |
+| 2026-12-25 | Misi 2.4 disetujui seperti di game: satu tugas per babak, dan adegan akhir Raka tetap 3D |
+| 2026-12-25 | Fase 1 dan 2 diselesaikan dulu, dari cutscene sampai game, sebelum Fase 3 |
 
 ## Tantangan ngarai di misi cerita
 | Misi | Tantangan |
@@ -93,6 +95,7 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 - 2.3: batas ketinggian terbang dipakai sebagai batas radar musuh.
 
 ## Pertanyaan terbuka
+- Teks narator pembuka dan penutup 2.1 sampai 2.4 (`naskah/vo/2.1.md` sampai `2.4.md`): menunggu dibaca pemilik game sebelum direkam.
 - Dua prompt desain karakter beredar (`codex/PROMPT-KARAKTER-MANGA.md`).
 - Pemeriksaan penutur asli, hanya untuk ucapan asing yang ditampilkan (4.4 dan 6.3).
 - Cara mendapatkan pengisi suara dan lagu keroncong asli.
