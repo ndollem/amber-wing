@@ -6,8 +6,8 @@ GAMBAR ACUAN GAYA: manga/desain/raka.png (juga acuan wajah untuk ayahnya). Gaya 
 
 """
 Character reference sheet, landscape 1536x1024, plain light cream background, no text, authentic pixel art in exactly the same style as the attached sheet.
-LEFT HALF: MAYOR WULAN, about 40, Indonesian air force instructor, tan skin, strict composed face with hidden warmth, black hair in a very tight bun, neat dark violet officer's uniform, clipboard. Full body front view, then three heads: stern, one eyebrow raised, eyes shining with held-back tears.
-RIGHT HALF: THE MARSHAL, about 58, Indonesian, Raka's father. He has the same nose, chin, height and shoulders as Raka, aged, grey at the temples, deep lines. Peaked officer's cap, dark violet dress uniform with dark red (#8f2540) trim, black gloves, a cane. Chin raised, never smiles. Full body front view, then three heads: cold, looking down in judgement, half of the face in shadow.
+LEFT HALF: MAYOR WULAN, about 40, Indonesian air force instructor, tan skin, strict composed face with hidden warmth, black hair in a very tight bun, neat dark violet officer's uniform, clipboard. Full body front view, then four heads: stern, one eyebrow raised, shouting an order with her whole face, eyes shining with held-back tears.
+RIGHT HALF: THE MARSHAL, about 58, Indonesian, Raka's father. He has the same nose, chin, height and shoulders as Raka, aged, grey at the temples, deep lines. Peaked officer's cap, dark violet dress uniform with dark red (#8f2540) trim, black gloves, a cane. Chin raised, never smiles. Full body front view, then four heads: cold, looking down in judgement, half of the face in shadow, jaw clenched in hidden grief.
 """
 
 HEMAT: satu kali pembuatan. Ulangi satu kali saja kalau ada kesalahan besar. Simpan ke manga/desain/wulan-marsekal.png, commit dan push ke codex/manga, tunjukkan kepadaku, lalu berhenti.

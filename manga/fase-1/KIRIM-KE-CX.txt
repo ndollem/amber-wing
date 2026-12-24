@@ -1,0 +1,19 @@
+Amber Wing, cutscene Fase 1: dua gambar yang dibutuhkan sekarang.
+
+Sesi ini boleh berjalan bersamaan dengan sesi CX misi 2.1. Jangan menyentuh apa pun di manga/fase-2/.
+
+BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+Kalau push ditolak karena sesi lain sudah lebih dulu, gabungkan origin/codex/manga lalu push lagi. Jangan force push.
+
+GAMBAR A, kerjakan sekarang: manga/desain/3-wulan-marsekal-prompt.txt -> manga/desain/wulan-marsekal.png
+Lembar tokoh Mayor Wulan dan Marsekal. Dibutuhkan sebelum misi 1.2.
+Lalu BERHENTI dan tunjukkan gambarnya. Tunggu penilaianku.
+
+GAMBAR B, setelah aku menulis "lanjut": manga/fase-1/1.1/tambalan-prompt.txt -> manga/fase-1/1.1/tambalan.png
+Empat panel pengganti untuk misi 1.1.
+Lalu BERHENTI.
+
+ATURAN
+- Satu gambar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.
+- Kalau membuat ulang, simpan KEDUA versinya dan push keduanya: yang terbaru dengan nama di atas, yang lama dengan akhiran -versi-1.png. Aku yang memilih.
+- Jangan mengubah berkas lain, jangan membuat pull request.
