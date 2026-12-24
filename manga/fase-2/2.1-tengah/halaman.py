@@ -133,9 +133,9 @@ if __name__ == '__main__':
         a.save(f'{D}/tata-letak-{n}.png'); s.save(f'{D}/sketsa-{n}.png'); open(f'{D}/halaman-{n}-prompt.txt', 'w').write(teks(n)); print(n, [round(muat(p['b'])[0]) for p in h['panel']], len(teks(n)), 'huruf')
     open(f'{D}/KIRIM-KE-CX.txt', 'w').write(f'''Amber Wing, misi 2.1, cutscene tengah "Balkon lantai dua belas": 5 halaman manga dinamis.
 
-STATUS: RANCANGAN. Naskahnya belum disetujui. Kalau baris STATUS ini masih tertulis RANCANGAN, jangan membuat gambar apa pun. Berhenti dan katakan.
+STATUS: DISETUJUI pemilik game, 2026-12-24. Boleh dikerjakan, satu halaman saja setiap kali.
 
-BERUBAH: utuh-1, utuh-2, dan utuh-3 DITOLAK. Jangan diperbaiki, jangan ditiru, jangan dipakai sebagai acuan.
+BERUBAH: utuh-1, utuh-2, dan utuh-3 DITOLAK. Jangan diperbaiki, jangan ditiru, jangan dipakai sebagai acuan. Berkas barunya bernama halaman-*.png, jadi yang lama tidak tertimpa dan tidak dianggap sudah selesai.
 
 BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
 

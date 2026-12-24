@@ -1,8 +1,8 @@
 Amber Wing, misi 2.1, cutscene tengah "Balkon lantai dua belas": 5 halaman manga dinamis.
 
-STATUS: RANCANGAN. Naskahnya belum disetujui. Kalau baris STATUS ini masih tertulis RANCANGAN, jangan membuat gambar apa pun. Berhenti dan katakan.
+STATUS: DISETUJUI pemilik game, 2026-12-24. Boleh dikerjakan, satu halaman saja setiap kali.
 
-BERUBAH: utuh-1, utuh-2, dan utuh-3 DITOLAK. Jangan diperbaiki, jangan ditiru, jangan dipakai sebagai acuan.
+BERUBAH: utuh-1, utuh-2, dan utuh-3 DITOLAK. Jangan diperbaiki, jangan ditiru, jangan dipakai sebagai acuan. Berkas barunya bernama halaman-*.png, jadi yang lama tidak tertimpa dan tidak dianggap sudah selesai.
 
 BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
 
