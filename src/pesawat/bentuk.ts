@@ -113,6 +113,6 @@ export const USULAN = {
   angkutBadan: { skin: 'angkut', geo: () => angkut(false), engines: [] },
 } satisfies Record<string, Usulan>
 /** Warna ujung ekor Alap: satu-satunya pembeda antarpilot, dipakai semua misi, label nama, Hanggar, dan lembar acuan. Ganti di sini saja */
-export const EKOR = { bayu: '#e0341f', raka: '#e0341f', gilang: '#f2c230', togar: '#3f93c9' }
+export const EKOR = { bayu: '#f58220', raka: '#e0341f', gilang: '#f2c230', togar: '#3f93c9' }
 /** warna sayap luar dan ujung sirip Walet */
 export const WALET = { bayu: '#ffb03a', raka: '#e0341f' }

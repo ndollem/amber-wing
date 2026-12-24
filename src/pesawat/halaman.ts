@@ -11,7 +11,7 @@ const gl = new THREE.WebGLRenderer({ antialias: false }); gl.setPixelRatio(1)
 interface Plane { id: string; name: string; who: string; ref?: [string, string]; change: string[]; why: string }
 const LIST: Plane[] = [
   { id: 'alap', name: 'Alap', who: 'Tempur ringan. Bayu dan tiga senior', ref: [refAlap, 'Halaman manga 2.1 yang disetujui'],
-    why: 'Alap asli dari game, bentuk dan catnya tidak diubah.', change: ['Bayu: loreng abu, ujung sirip merah.', 'Raka, Gilang, dan Togar: loreng yang sama. Pembedanya hanya warna ujung ekor: Raka merah, Gilang kuning, Togar biru.'] },
+    why: 'Alap asli dari game, bentuk dan catnya tidak diubah.', change: ['Bayu: loreng abu, ujung ekor amber.', 'Raka, Gilang, dan Togar: loreng yang sama. Pembedanya hanya warna ujung ekor: Raka merah, Gilang kuning, Togar biru.'] },
   { id: 'pipit', name: 'Pipit', who: 'Jet latih tua. Bayu', ref: [refPipit, 'Gambar Pipit yang disetujui'],
     why: 'Mengikuti gambar yang disetujui.', change: ['Hidung dan pita sayap ungu, kanopi dua gelembung bening, kedua kursi terlihat.', 'Badan gempal krem, tambalan abu, karat.', 'Roda hanya tampil saat parkir dan lepas landas.'] },
   { id: 'walet', name: 'Walet', who: 'Pengintai berpelampung. Bayu dan Raka',
