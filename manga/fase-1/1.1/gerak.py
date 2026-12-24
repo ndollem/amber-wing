@@ -6,12 +6,12 @@ import numpy as np
 from PIL import Image, ImageDraw
 D = os.path.dirname(os.path.abspath(__file__)); M = f'{D}/../..'; sys.path.insert(0, f'{M}/gerak')
 import jalur as j
-J, J2 = 'jauh', 'lebih jauh'; TUNGGU = 'Gambar tangan sedang diperbaiki'
+J, J2 = 'jauh', 'lebih jauh'
 # kode: (peralihan, [(detik, J atau (x, y, perbesaran))], tambahan)
 daun = lambda n, upm: dict(jenis='daun', n=n, unit=upm)
 sinar = lambda x, y, r, k=.22: dict(jenis='cahaya', x=x - 768, y=y - 512, jari=r, kuat=k, denyut=.25, tempo=.2, warna='#ffd766')
 G = {
-'L1P1': (('gelap', 1.0), [(0, J), (1.5, J), (8, (270, 170, .92))], dict(catatan=TUNGGU)),
+'L1P1': (('gelap', 1.0), [(0, J), (1.5, J), (8, (270, 170, .92))], {}),
 'L1P2': (('larut', .8), [(0, (770, 80, .85)), (3, (770, 80, .85)), (7.5, (700, 190, .8))], {}),
 'L1P3': (('terbang', .7), [(0, J), (1.4, J), (4.3, (1210, 240, .8))], {}),
 'L1P4': (('larut', .8), [(0, J), (1.6, J), (6, (450, 510, .6))], dict(isi=[daun(7, 65), sinar(597, 416, 90)])),
@@ -46,9 +46,9 @@ G = {
 'L5P2': (('larut', .5), [(0, (690, 160, .8)), (3, (700, 170, .8)), (6.5, J)], {}),
 'L5P3': (('larut', .4), [(0, J), (2.6, J), (5.3, (1260, 170, .85))], {}),
 'L5P4': (('larut', .5), [(0, J), (1.4, J), (3.4, (240, 490, .8)), (5.1, (420, 480, .75))], {}),
-'L5P5': (('larut', .4), [(0, J), (1.4, J), (4.5, (730, 470, .85))], dict(catatan=TUNGGU)),
-'L5P6': (('terbang', .5), [(0, J2), (4.2, J)], dict(catatan=TUNGGU)),
-'L5P7': (('potong', 0), [(0, J2), (2.1, J)], dict(catatan=TUNGGU)),
+'L5P5': (('larut', .4), [(0, J), (1.4, J), (4.5, (720, 560, .92))], {}),
+'L5P6': (('terbang', .5), [(0, J), (1, J), (4.2, (1230, 590, .92))], {}),
+'L5P7': (('potong', 0), [(0, J2), (2.1, J)], {}),
 'L5P8': (('larut', .8), [(0, (690, 860, .8)), (1.6, (690, 860, .8)), (6.6, J)], dict(isi=[sinar(825, 770, 90)])),
 'L5P9': (('larut', 1.4), [(0, (1270, 930, .5)), (3, (1270, 930, .5)), (9.5, J)], dict(gelap=[dict(t=0, a=0), dict(t=9.2, a=0), dict(t=10.3, a=1)])),
 }
@@ -65,6 +65,23 @@ KELUAR = {
 'L5P3': [[(1036, 335), (1254, 335), (1248, 440), (1214, 472), (1108, 470), (1092, 392), (1046, 368)]],
 }
 
+# tambalan.png: empat kotak pengganti. kode: (kotak di tambalan, geser tegak 0 = atas .. 1 = bawah, geser mendatar)
+TAMBAL = {'L1P1': ((31, 32, 752, 497), .35, .5), 'L5P5': ((785, 32, 1505, 497), .5, .35), 'L5P6': ((31, 528, 752, 993), .9, .5), 'L5P7': ((785, 528, 1505, 993), .75, .5)}
+
+def halaman(n, panel):
+    """halaman dengan panel tangan yang sudah diganti. Lembar aslinya tidak diubah"""
+    a = Image.open(f'{D}/lembar-{n}.png').convert('RGB'); t = Image.open(f'{D}/tambalan.png').convert('RGB'); b = {k: [(x * 15.36, y * 10.24) for x, y in v] for k, v in panel.items() if k[1] == str(n)}
+    def topeng(q, tepi=0): m = Image.new('L', a.size); d = ImageDraw.Draw(m); d.polygon(q, fill=255); tepi and d.line(q + q[:2], fill=255, width=tepi, joint='curve'); return np.array(m) > 0
+    if n == 5:  # bekas jari lama yang keluar garis: sela kembali krem, langit panel 8 disalin dari sebelahnya
+        v = np.array(a); a.paste(a.crop((950, 712, 1010, 730)), (890, 712)); v = np.array(a); semua = np.any([topeng(q, 7) for q in b.values()] + [topeng(q) for q in KELUAR['L5P3']], 0); m = np.zeros_like(semua); m[355:712, 780:1040] = True; v[m & ~semua] = (254, 246, 230); a = Image.fromarray(v)
+    for k, (kotak, gy, gx) in TAMBAL.items():
+        if k not in b: continue
+        q = b[k]; xs, ys = zip(*q); w, h = round(max(xs) - min(xs)), round(max(ys) - min(ys)); p = t.crop(kotak); z = max(w / p.width, h / p.height); p = p.resize((round(p.width * z), round(p.height * z)), Image.LANCZOS); x, y = round((p.width - w) * gx), round((p.height - h) * gy)
+        a.paste(p.crop((x, y, x + w, y + h)), (round(min(xs)), round(min(ys))), Image.fromarray((topeng(q) * 255).astype('uint8')).crop((round(min(xs)), round(min(ys)), round(min(xs)) + w, round(min(ys)) + h)))
+    d = ImageDraw.Draw(a)
+    for k in [k for k in b if k in TAMBAL or k == 'L5P8']: d.line(b[k] + b[k][:2], fill=(28, 20, 78), width=5, joint='curve')
+    return a
+
 def potong_keluar(kode, L):
     n = kode[1]; a = np.array(Image.open(f'{D}/lembar-{n}.png').convert('RGB')).astype(int); m = Image.new('L', (1536, 1024)); d = ImageDraw.Draw(m)
     for q in KELUAR[kode]: d.polygon(q, fill=255)
@@ -73,7 +90,8 @@ def potong_keluar(kode, L):
 
 if __name__ == '__main__':
     L = f'{D}/lapisan'; os.makedirs(L, exist_ok=True); c = json.load(open(f'{M}/daftar-cutscene.json'))['cutscene']
-    for i in range(1, 6): Image.open(f'{D}/lembar-{i}.png').convert('RGB').save(f'{L}/lembar-{i}.png')
+    bentuk = {p['kode']: p['bentuk'] for m in ('buka', 'tutup') for p in c[f'1.1-{m}']['panel']}
+    for i in range(1, 6): halaman(i, bentuk).save(f'{L}/lembar-{i}.png')
     for nama in ('buka', 'tutup'):
         out = []
         for p in c[f'1.1-{nama}']['panel']:
