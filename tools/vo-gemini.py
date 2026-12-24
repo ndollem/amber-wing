@@ -4,7 +4,9 @@ Pakai: python3 tools/vo-gemini.py fase-1/0-prolog 1-3 --versi=a          paragra
        python3 tools/vo-gemini.py fase-1/0-prolog 2 --versi=a --ulang    buat ulang paragraf 2 saja, rekaman lama disimpan sebagai .lama.wav
        python3 tools/vo-gemini.py fase-1/0-prolog --versi=a              semua yang belum ada
        python3 tools/vo-gemini.py fase-2/2.1-tengah --naskah=<berkas.md> --daftar   misi tanpa VO.md: bagian dan gayanya
-           diambil dari docs/naskah/vo/, disimpan ke vo-paragraf.json, dan dipakai seterusnya tanpa --naskah
+           diambil dari docs/naskah/vo/, disimpan ke vo-paragraf.json, dan dipakai seterusnya tanpa --naskah.
+           --revisi=v3 menamai rekamannya tengah-v3-pNN supaya yang lama tidak tertimpa, --jeda=0.1 mengatur jeda antarbagian (detik);
+           bagian yang diakhiri <long pause> selalu diikuti hening 1,8 detik
        tambah --daftar untuk hanya menulis pembagian paragraf, tanpa memanggil API
 Model, gaya, dan suara tiap versi diatur di manga/vo-suara.json: ciri suara di suaranya, gaya pendek hanya untuk suasana.
 Kunci API hanya dari GEMINI_API_KEY. Keluaran: vo-paragraf.json (pembagian dan panelnya), vo/<versi>/wav/<berkas>.wav,
@@ -55,16 +57,17 @@ def paragraf(d):
             out.append({'berkas': f'{nama}-p{no:02d}_{panel[0]}-{panel[-1]}', 'cutscene': nama, 'panel': panel, 'teks': isi, 'jeda_sesudah': jeda, 'kira_kira_detik': round(kira)})
     return {'potongan': out}
 
-def dari_naskah(d, f):
+def dari_naskah(d, f, revisi, sela):
     """bagian '### n. Judul' dari docs/naskah/vo/, masing-masing dengan gayanya: gaya dasar ditambah baris Gaya"""
     md = open(f).read(); kepala, *isi = re.split(r'^### ', md, flags=re.M); dasar = re.search(r'```text\n(.*?)\n```', kepala, re.S)[1].strip(); cs = os.path.basename(d).split('-')[-1]; out = []
-    revisi = '-v2' if 'TETAP, rekaman `' in md else ''  # naskah revisi: bagian baru tidak menimpa rekaman lama yang masih dipakai
+    revisi = f'-{revisi}' if revisi else ''
+    if not revisi and os.path.exists(f'{d}/vo-paragraf.json'): sys.exit('sudah ada pembagian sebelumnya, beri --revisi= supaya rekaman lama tidak tertimpa')
     for no, b in enumerate(isi, 1):
         judul = re.match(r'(\d+)\. (.+)', b); teks = re.search(r'\*\*Teks\*\* \((?:kira-kira|rekaman) (\d+) detik\)\s*```text\n(.*?)\n```', b, re.S)
         if int(judul[1]) != no: sys.exit(f'nomor bagian tidak urut: {judul[0]}')
         tetap = re.search(r'TETAP, rekaman `(.+?)`', b)
         out.append({'berkas': tetap[1] if tetap else f'{cs}{revisi}-p{no:02d}', 'cutscene': cs, 'panel': [f'B{no}'], 'judul': judul[2].strip(), 'gaya': f'{dasar} {re.search(r"[*][*]Gaya[.][*][*] (.+)", b)[1].strip()}',
-                    'teks': ' '.join(teks[2].split()), 'jeda_sesudah': 0 if no == len(isi) else 1.1, 'kira_kira_detik': int(teks[1])})
+                    'teks': re.sub(r'\s*<long pause>$', '', ' '.join(teks[2].split())), 'jeda_sesudah': 0 if no == len(isi) else 1.8 if teks[2].strip().endswith('<long pause>') else sela, 'kira_kira_detik': int(teks[1])})
     return {'potongan': out}
 
 def panggil(model, suara, gaya, teks):
@@ -98,12 +101,12 @@ def ucapkan(model, nama, gaya, teks):
 
 if __name__ == '__main__':
     arg = [a for a in sys.argv[1:] if not a.startswith('--')]; ulang = '--ulang' in sys.argv
-    if not 1 <= len(arg) <= 2 or {a for a in sys.argv[1:] if a.startswith('--') and not a.startswith(('--versi=', '--naskah='))} - {'--ulang', '--daftar'}: sys.exit(__doc__)
+    if not 1 <= len(arg) <= 2 or {a for a in sys.argv[1:] if a.startswith('--') and not a.startswith(('--versi=', '--naskah=', '--revisi=', '--jeda='))} - {'--ulang', '--daftar'}: sys.exit(__doc__)
     S = json.load(open(f'{mg.M}/vo-suara.json')); versi = next((a[8:] for a in sys.argv if a.startswith('--versi=')), ''); MODEL, gaya = S['model'], S['gaya']
     if '--daftar' not in sys.argv and versi not in S['versi']: sys.exit(f'sebutkan --versi=, pilihannya: {", ".join(S["versi"])}')
     if ulang and len(arg) < 2: sys.exit('--ulang harus menyebut paragrafnya, misalnya: 2 --ulang')
-    d = f'{mg.M}/{arg[0]}'; naskah = next((a[9:] for a in sys.argv if a.startswith('--naskah=')), None); os.makedirs(d, exist_ok=True)
-    j = dari_naskah(d, naskah) if naskah else paragraf(d) if os.path.exists(f'{d}/VO.md') else json.load(open(f'{d}/vo-paragraf.json')); semua = j['potongan']; json.dump(j, open(f'{d}/vo-paragraf.json', 'w'), ensure_ascii=False, indent=1)
+    d = f'{mg.M}/{arg[0]}'; opsi = dict(a[2:].split('=', 1) for a in sys.argv if a.startswith('--') and '=' in a); naskah = opsi.get('naskah'); os.makedirs(d, exist_ok=True)
+    j = dari_naskah(d, naskah, opsi.get('revisi'), float(opsi.get('jeda', 1.1))) if naskah else paragraf(d) if os.path.exists(f'{d}/VO.md') else json.load(open(f'{d}/vo-paragraf.json')); semua = j['potongan']; json.dump(j, open(f'{d}/vo-paragraf.json', 'w'), ensure_ascii=False, indent=1)
     awal, _, akhir = (arg[1] if len(arg) > 1 else f'1-{len(semua)}').partition('-'); awal, akhir = int(awal), int(akhir or awal)
     if not 1 <= awal <= akhir <= len(semua): sys.exit(f'paragraf harus antara 1 dan {len(semua)}')
     if '--daftar' in sys.argv: sys.exit(print(*[f'{n}. {o["berkas"]}: {o["teks"]}' for n, o in enumerate(semua, 1)], sep='\n'))
