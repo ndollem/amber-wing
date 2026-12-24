@@ -32,6 +32,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Tiga usulan logo Amber Wing di `manga/logo/`, pixel art yang digambar dengan kode. Belum dipasang, menunggu pilihan pemilik game.
 - Cutscene tengah misi 2.1: tiga gambar pertama ditolak pemilik game karena kaku. Rancangan baru: lima halaman manga dinamis dengan sudut kamera per panel, dan damar mengikuti tampilan di game (`manga/acuan/`). Naskah dan sketsanya disetujui, halaman pertama sedang digambar.
 - Pemutar cutscene bisa memutar halaman manga utuh dengan panel miring: kamera terbang antar panel dan tidak pernah keluar dari halamannya. Prolog tidak berubah.
+- Misi 1.1 (pembuka dan penutup, 40 panel) dirakit bergerak dengan pemutar itu. Belum disetujui, dan empat panel tangan menunggu gambar tambalan.
 
 ### Tokoh
 - Bentuk Raka dan Bayu yang pertama ditolak karena kaku dan kotak. Desain ulangnya dimulai dari gambar konsep 2D (`docs/gambar/konsep/`), modelnya belum diganti.

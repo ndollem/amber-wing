@@ -512,12 +512,14 @@
    ]
   },
   "1.1-buka": {
-   "siap": true,
+   "siap": false,
    "gambar_lengkap": true,
    "audio_lengkap": true,
    "waktu_dari_suara": true,
    "lama": 167.81,
-   "catatan": [],
+   "catatan": [
+    "belum disetujui pemilik game"
+   ],
    "gambar": [
     {
      "berkas": "manga/fase-1/1.1/lembar-1.png",
@@ -2030,12 +2032,14 @@
    ]
   },
   "1.1-tutup": {
-   "siap": true,
+   "siap": false,
    "gambar_lengkap": true,
    "audio_lengkap": true,
    "waktu_dari_suara": true,
    "lama": 70.38,
-   "catatan": [],
+   "catatan": [
+    "belum disetujui pemilik game"
+   ],
    "gambar": [
     {
      "berkas": "manga/fase-1/1.1/lembar-4.png",
