@@ -13,6 +13,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ### Radio dan cutscene
 - Cutscene bergerak misi 1.1, pembuka dan penutup, disetujui pemilik game dan sekarang dipasang. Pemutar baru dari sesi manga ikut dipakai.
 - Di HP yang gambarnya tersendat (di bawah 24 gambar per detik), cutscene bergerak otomatis digambar lebih kecil lalu dibesarkan. Suara dan waktunya tetap. Di HP yang kuat tidak ada yang berubah.
+- Cutscene bergerak menampilkan persen muatannya dan menunggu selama unduhannya maju. Bahan berikutnya diambil lebih awal: pembuka 1.1 selama Prolog, penutup selama terbang.
 - Pembuka dan penutup satu misi boleh tinggal di satu folder. Sebelumnya bahan penutup menimpa pembuka.
 - Ucapan radio baru Mayor Wulan di awal lintasan rendah 1.2 (1.2-04b).
 - Kalimat baru 2.1-13 sudah ada di naskah, tetapi radio tetap memakai yang lama sampai cutscene tengah 2.1 dipasang (`TUNDA` di `tools/naskah.mjs`).

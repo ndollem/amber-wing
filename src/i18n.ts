@@ -36,7 +36,7 @@ const TEXT = {
   'title.story': ['Cerita', 'Story'], 'load.story': ['Menyiapkan akademi…', 'Preparing the academy…'],
   'story.phase1': ['Fase 1: Amber', 'Phase One: Amber'], 'story.phase2': ['Fase 2: Langit Jatuh', 'Phase Two: The Falling Sky'], 'story.tab': ['Fase {n}', 'Phase {n}'], 'story.soon': ['Sedang dibuat', 'In the making'], 'story.locked': ['Terkunci', 'Locked'], 'story.new': ['Belum dimainkan', 'Not played yet'],
   'story.best': ['Terbaik {t}', 'Best {t}'], 'story.prolog': ['Tonton prolog', 'Watch the prologue'], 'story.back': ['Kembali', 'Back'], 'story.fly': ['Terbang', 'Fly'], 'story.watch': ['Tonton pembuka', 'Watch the opening'],
-  'story.skip': ['Lewati', 'Skip'], 'story.tap': ['Sentuh untuk lanjut', 'Tap to continue'], 'story.pause': ['Jeda', 'Pause'], 'story.resume': ['Lanjut terbang', 'Keep flying'],
+  'story.loading': ['Memuat adegan', 'Loading scene'], 'story.skip': ['Lewati', 'Skip'], 'story.tap': ['Sentuh untuk lanjut', 'Tap to continue'], 'story.pause': ['Jeda', 'Pause'], 'story.resume': ['Lanjut terbang', 'Keep flying'],
   'story.gate': ['Ulang dari gerbang {n}', 'Restart from gate {n}'], 'story.restart': ['Ulang dari awal', 'Start over'], 'story.quit': ['Ke daftar misi', 'Mission list'],
   'story.fail': ['Waktu habis', 'Time is up'], 'story.done': ['Misi selesai', 'Mission complete'], 'story.record': ['Rekor baru', 'New record'], 'story.time': ['Waktu {t}', 'Time {t}'], 'story.rank': ['urutan {n} dari 4', 'placed {n} of 4'],
   'story.phaseEnd': ['Akhir Fase 1', 'End of Phase One'], 'story.finished': ['Tamat', 'Completed'], 'story.again': ['Main lagi', 'Play again'], 'story.next': ['Lanjut', 'Continue'], 'story.radio': ['Radio', 'Radio'],

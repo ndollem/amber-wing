@@ -61,7 +61,7 @@ export function startStory(signal: AbortSignal, leave: () => void) {
   async function enter() {
     if (!(await open())) return
     const first = BEFORE[mission.id], opening = `${mission.id}-buka`
-    if (first && !seen(first) && !(await scene(first))) return
+    if (first && !seen(first)) { setTimeout(() => warmManga(opening), 8000); if (!(await scene(first))) return } // bahan pembuka diambil selama Prolog diputar
     if (!seen(opening) && !(await scene(opening))) return
     briefing()
   }
@@ -76,7 +76,7 @@ export function startStory(signal: AbortSignal, leave: () => void) {
         row('ms-acts', button(t('story.back'), board), button(t('story.watch'), async () => { if (await scene(`${mission.id}-buka`)) briefing() }), button(t('story.fly'), () => fly(false), 'go'))),
     ])
   }
-  function fly(quick: boolean) { stage?.start(level(), quick); show('', null) }
+  function fly(quick: boolean) { warmManga(`${mission.id}-tutup`); stage?.start(level(), quick); show('', null) }
   function pause() {
     if (!flying || !$('ms-hud').classList.contains('on')) return // sesudah finis tidak ada jeda, supaya hasilnya pasti tersimpan
     stage?.pause(true)

@@ -1,11 +1,11 @@
 // Pemutar panel bergerak: satu ilustrasi per panel dengan kamera, hujan, cahaya, dan transisi.
 // Mesin gambarnya milik sesi manga (manga/gerak/pemutar.js) dan dipakai apa adanya. Ia diambil bersama bahannya oleh tools/ambil-manga.py,
 // jadi gerak atau transisi baru di sana langsung berlaku tanpa mengubah game. Berkas ini hanya mengurus waktu, suara, teks, dan kegagalan.
-import { currentLang } from '../i18n'
+import { currentLang, t } from '../i18n'
 import { hiss, hush } from '../sound'
 import { logo } from '../logo'
 import type { CutsceneHost } from './cutscene'
-import { late, makeClock, sound } from './manga-jam'
+import { makeClock, sound } from './manga-jam'
 
 interface PanelGerak { kode: string; mulai: number; selesai: number; subtitle: { mulai: number; id: string; en: string }[]; /** judul besar mulai detik t sejak panel mulai */ judul?: { t: number; teks: string }; /** desis siaran radio: kerasnya pada detik t. pilihan = hanya percobaan di halaman contoh, tidak dibunyikan di game */ desis?: { kunci: { t: number; v: number }[]; pilihan?: boolean }; [k: string]: unknown }
 /** dibuat tools/ambil-manga.py dari gerak.json dan daftar-cutscene.json */
@@ -43,11 +43,21 @@ export function hissAt(panel: PanelGerak[], t: number) {
 export async function showGerak({ root, signal, free }: CutsceneHost, src: string) {
   const canvas = document.createElement('canvas'), text = document.createElement('p'), title = document.createElement('p')
   canvas.className = 'mg-gerak'; text.className = 'mg-text'; title.className = 'mg-title'; root.className += ' mg'; logo(title); title.style.opacity = '0'; root.append(canvas, title, text)
+  let files: string[] = []
   const load = async () => {
-    const r = await fetch(src, { signal }); if (!r.ok) throw new Error(src); const p = await r.json() as Paket
+    const r = await fetch(src, { signal }); if (!r.ok) throw new Error(src); const p = await r.json() as Paket; files = [...Object.values(p.gambar), ...p.audio.map(a => a.berkas)]
     const make = await engine(p.mesin), m = make(canvas, p.gambar, p.amplop), [voices] = await Promise.all([Promise.all(p.audio.map(a => sound(a.berkas, signal))), m.siap]); return { p, m, voices }
   }
-  const { p, m, voices } = await Promise.race([load(), late(15000)]); if (signal.aborted) return
+  // bahannya bisa puluhan MB: tunggu selama unduhannya masih maju, dan menyerah hanya kalau 20 detik tidak ada kemajuan
+  let watch = 0; const stuck = new Promise<never>((_, no) => {
+    let done = -1, at = performance.now(); performance.setResourceTimingBufferSize?.(2000); const t0 = at
+    watch = window.setInterval(() => {
+      const now = performance.now(), n = files.filter(f => performance.getEntriesByName(new URL(f, document.baseURI).href).length).length; if (n !== done) { done = n; at = now }
+      if (now - t0 > 1200) text.textContent = `${t('story.loading')} ${files.length ? Math.round((n / files.length) * 100) : 0}%`
+      if (now - at > 20000) no(new Error('unduhan berhenti'))
+    }, 250)
+  })
+  const { p, m, voices } = await Promise.race([load(), stuck]).finally(() => clearInterval(watch)); if (signal.aborted) return; text.textContent = ''
   hush(true); document.body.classList.add('ms-manga')
   signal.addEventListener('abort', () => { hush(false); hiss(0); document.body.classList.remove('ms-manga'); canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext() })
   let lost = false; canvas.addEventListener('webglcontextlost', () => { lost = true }, { signal })
