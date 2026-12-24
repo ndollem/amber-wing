@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Adegan menyatu dengan permainan
+- Permintaan pemilik game: adegan Gilang punya tombol Lewati sejak pertama kali ditonton. Sentuhan di layar baru melompati panel mulai kali kedua, karena jempol pemain masih di layar saat adegannya mulai.
 - Cutscene 1.2 dan adegan Gilang memakai versi terakhir yang disetujui pemilik game (commit 1532fca), termasuk gambar baru Raka mengikat tali sepatu.
 - Adegan bergerak sekarang melebur masuk dan keluar dari gambar permainan. Tidak ada lagi layar hitam: selama menunggu, yang terlihat adalah permainan yang berhenti.
 - Bahan dan mesin gambarnya disiapkan selama terbang, jadi adegan Gilang mulai seketika.

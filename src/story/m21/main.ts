@@ -16,7 +16,7 @@ import { inMirror, makeMirror } from '../mirror'
 import type { MissionHost, MissionStage } from '../missions'
 import { PipitEngine } from '../pipit'
 import { makeRig } from '../rig'
-import { markSeen, seen } from '../save'
+import { markSeen } from '../save'
 import { BALCONY, S, at, capital, paved, type Surge } from './capital'
 import { Escape } from './escape'
 import { makeFilm } from './film'
@@ -42,8 +42,7 @@ export function load(host: MissionHost): MissionStage | null {
   radio.patient = true
 
   const film = makeFilm(rig.camera), FILM = '2.1-gilang', PANEL = '2.1-tengah'; run.panel = host.scene.ready(PANEL); run.busy = () => radio.busy
-  // adegan bisa dilewati kalau sudah pernah ditonton
-  const skip = document.createElement('button'); skip.type = 'button'; skip.className = 'ms-skip'; skip.hidden = true; const jump = () => { if (run.phase === 'adegan' && seen(FILM) && !rig.paused) { radio.clear(); run.skip() } }
+  const skip = document.createElement('button'); skip.type = 'button'; skip.className = 'ms-skip'; skip.hidden = true; const jump = () => { if (run.phase === 'adegan' && !rig.paused) { radio.clear(); run.skip() } }
   skip.addEventListener('click', jump, { signal }); addEventListener('keydown', e => { if (e.code === 'Enter' && !e.repeat) jump() }, { signal })
 
   // --- HUD
@@ -114,7 +113,7 @@ export function load(host: MissionHost): MissionStage | null {
     const on = mode === 'main', live = on && run.phase === 'terbang', { f } = run, { pin } = rig!
     const cut = on && run.phase === 'adegan' && !run.panel
     if (on) { if (cut) { film.frame(run, rig!.time); rig!.lens(); rig!.reticle(false) } else { rig!.chase(); rig!.reticle(live && !run.shot?.live) } }
-    document.body.classList.toggle('ms-film', cut); skip.hidden = !cut || !seen(FILM); if (!skip.hidden) { const w = t('story.skip'); if (skip.textContent !== w) skip.textContent = w }
+    document.body.classList.toggle('ms-film', cut); skip.hidden = !cut; if (!skip.hidden) { const w = t('story.skip'); if (skip.textContent !== w) skip.textContent = w }
     document.body.classList.toggle('ms-hunted', live && run.hunter.on)
     if (hearts.length !== run.tune.hp) { hearts = Array.from({ length: run.tune.hp }, () => document.createElement('i')); $('hp').replaceChildren(...hearts) }
     hearts.forEach((h, i) => { h.className = i < run.hp ? 'on' : '' })

@@ -44,7 +44,7 @@ const DARK = ['0-prolog', '1.2-buka', '1.3-tutup', '1.4-tutup', '2.1-tutup', '2.
 
 const HOLD = 700
 /** selesai saat adegan habis atau dilewati (tombol Lewati, atau tahan layar). Hasilnya false kalau pemutarnya gagal dan `strict`; tanpa strict adegannya diulang sebagai teks */
-export function playCutscene(id: CutsceneId, layer: HTMLElement, life: AbortSignal, { free = true, strict = false, stay = false } = {}): Promise<boolean> {
+export function playCutscene(id: CutsceneId, layer: HTMLElement, life: AbortSignal, { free = true, /** tombol Lewati tampil, walaupun sentuhan di layar belum boleh melompati apa pun */ skippable = free, strict = false, stay = false }: { free?: boolean; skippable?: boolean; strict?: boolean; stay?: boolean } = {}): Promise<boolean> {
   return new Promise(done => {
     const stop = new AbortController(), root = document.createElement('div'), skip = document.createElement('button'), { signal } = stop
     let timer = 0, good = true
@@ -52,8 +52,9 @@ export function playCutscene(id: CutsceneId, layer: HTMLElement, life: AbortSign
     life.addEventListener('abort', end)
     root.className = 'cs-root'; skip.className = 'cs-skip'; skip.type = 'button'; skip.textContent = t('story.skip'); skip.addEventListener('click', e => { e.stopPropagation(); end() })
     layer.replaceChildren(root); layer.classList.add('on')
+    if (skippable) layer.append(skip)
     if (free) {
-      layer.append(skip); layer.addEventListener('pointerdown', () => { clearTimeout(timer); timer = window.setTimeout(end, HOLD) }, { signal })
+      layer.addEventListener('pointerdown', () => { clearTimeout(timer); timer = window.setTimeout(end, HOLD) }, { signal })
       for (const e of ['pointerup', 'pointercancel']) layer.addEventListener(e, () => clearTimeout(timer), { signal })
     }
     const host = { id, root, signal, free, stay }, inner = new AbortController(); signal.addEventListener('abort', () => inner.abort())

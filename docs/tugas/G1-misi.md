@@ -298,3 +298,21 @@ Bahannya dijelaskan di `manga/GERAK.md` branch sesi manga. `tools/ambil-manga.py
 **Diuji.** `mulus` di `tools/misi.cjs`, dan rekaman bingkai ketiga peralihan di ukuran HP. Adegan Gilang mulai dalam 0,4 detik di mesin tanpa kartu grafis.
 
 **Belum beres.** Belum dicoba di HP sungguhan: memori dua mesin gambar yang hidup bersama selama sekitar 24 detik sebelum adegan Gilang, dan halusnya peralihan suara.
+
+### Yang masih kurang di sisi game untuk Fase 1 dan 2 (2026-12-25)
+Semua sembilan misi bisa dimainkan dari awal sampai tamat. 2.4 dinilai ok oleh pemilik game.
+
+**Menunggu bahan dari sesi manga.**
+- Cutscene bergerak: 1.3, 1.4, 1.5 (suaranya sudah ada), dan 2.1 sampai 2.4 pembuka dan penutup (belum ada di daftar). Sampai saat itu dipakai teks.
+- Logo resmi (`docs/LOGO.md`).
+
+**Bisa dikerjakan di sesi game.**
+1. Sambungan mulus dan lembar misi yang dilewati untuk 1.3 sampai 2.4, bersamaan dengan cutscene-nya. Sekarang hanya 1.2 (`seamless`).
+2. Tombol "Tonton penutup" di lembar misi. Penutup sekarang hanya terputar sekali.
+3. Tombol Lewati pertama kali untuk adegan laguna 2.3 dan adegan akhir 2.4, supaya sama dengan Gilang.
+4. Uji dengan pilot yang bereaksi terlambat seperti jempol untuk 1.1 sampai 1.5, 2.1, dan 2.2. Baru 2.3 dan 2.4 yang diuji begitu, dan di 2.3 hasilnya mengubah kesulitan.
+5. Bunyi: burung dan air di 2.3, dan mesin Pipit yang masih sama dengan jet lain.
+6. Ukuran unduhan cutscene (93 MB sekarang, sebelum tujuh misi lainnya masuk).
+7. Sebelum rilis: `OPEN_ALL` kembali ke false, dan uji urutan buka misi.
+
+**Hanya bisa dinilai di HP.** Kelancaran gambar tiap misi, memori saat adegan Gilang disiapkan, dan halusnya peralihan suara.

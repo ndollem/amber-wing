@@ -37,9 +37,9 @@ export function startStory(signal: AbortSignal, leave: () => void) {
   const letGo = () => dispatchEvent(new Event('blur'))
   const scene = async (id: string, stay = false) => { show('cut', () => []); letGo(); await playCutscene(id, layer, signal, { stay }); letGo(); if (!signal.aborted) markSeen(key(id)); return !signal.aborted }
 
-  /** adegan di tengah misi: baru bisa dilewati kalau sudah pernah ditonton */
+  /** adegan di tengah misi: tombol Lewati selalu ada. Sentuhan di layar baru melompati panel kalau sudah pernah ditonton, karena jempol pemain masih di layar saat adegannya mulai */
   async function middle(id: string) {
-    const own = life.signal; stage?.pause(true); show('cut', () => []); letGo(); const ok = await playCutscene(id, layer, signal, { free: seen(id), strict: true })
+    const own = life.signal; stage?.pause(true); show('cut', () => []); letGo(); const ok = await playCutscene(id, layer, signal, { free: seen(id), skippable: true, strict: true })
     if (signal.aborted || own.aborted) return false
     if (ok) markSeen(id); letGo(); stage?.pause(false); show('', null); return ok
   }
