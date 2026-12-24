@@ -93,13 +93,13 @@ Ditetapkan pemilik game 24 Desember 2026, catnya diperbarui hari yang sama. Berl
 
 | Pesawat | Misi | Ketetapan | Lembar |
 |---|---|---|---|
-| Alap | 1.1, 1.3, 1.4, 1.5, 2.1, 2.2, 2.4 | Alap asli di game. **Keempat pilot memakai loreng abu yang sama.** Pembedanya hanya warna ujung sirip: Gilang kuning `#f2c230`, Togar biru `#3f93c9`. **Bayu dan Raka belum diputuskan**, sekarang sama-sama merah `#e0341f` | `alap.png` untuk loreng dan bentuk. `empat-jet.png` **sudah usang** (tiga jet senior masih polos), jangan dilampirkan sampai diganti |
+| Alap | 1.1, 1.3, 1.4, 1.5, 2.1, 2.2, 2.4 | Alap asli di game. **Keempat pilot memakai loreng abu yang sama.** Pembedanya hanya warna ujung sirip: Bayu amber `#ffb03a` (sama dengan Waletnya), Raka merah `#e0341f`, Gilang kuning `#f2c230`, Togar biru `#3f93c9` | `alap.png` untuk loreng dan bentuk (ujung sirip merah di lembar itu milik Raka). `empat-jet.png` **sudah usang** (tiga jet senior masih polos), jangan dilampirkan sampai diganti |
 | Pipit | 1.1, 1.2 | Mengikuti `manga/desain/pipit.png`, roda hanya saat parkir. Kaca kokpit bening, kedua kursi terlihat | `manga/desain/pipit.png`. Di `pipit.png` kacanya masih buram, tunggu versi baru |
 | Walet | 2.3 | Abu polos. Sayap luar dan ujung sirip: Bayu amber, Raka merah. **Akan diberi ornamen**, contohnya menyusul | `walet.png` (Bayu), belum final |
 | Pesawat angkut | 2.2 | Pita badan dan ujung ekor: pertama merah, kedua kuning, ketiga biru | `angkut.png` (pertama) |
 
-Kalimat Inggris untuk prompt (warna Bayu dan Raka disesuaikan setelah diputuskan):
-- ALAP: `twin-engine light fighter, long pointed nose, amber bubble canopy, square side intakes, two outward-slanted tail fins with coloured tips, one slim white missile under each wing. All four wear exactly the same grey camouflage as the attached sheet; only the fin tips differ. GILANG: yellow. TOGAR: blue. BAYU and RAKA: red.`
+Kalimat Inggris untuk prompt:
+- ALAP: `twin-engine light fighter, long pointed nose, amber bubble canopy, square side intakes, two outward-slanted tail fins with coloured tips, one slim white missile under each wing. All four wear exactly the same grey camouflage as the attached sheet; only the fin tips differ. BAYU: amber orange. RAKA: red. GILANG: lemon yellow. TOGAR: blue.`
 - PIPIT: `very old, small, stubby two-seat trainer jet, clear transparent double bubble canopy with both seats visible inside, faded cream paint, violet nose tip, rust and riveted patches.`
 - WALET: `slim long-nosed scout jet, one engine, amber canopy, swept wings, two white floats under the belly, no missiles, plain light grey. BAYU: amber outer wings and fin tips. RAKA: red outer wings and fin tips.`
 - ANGKUT: `fat olive-khaki transport plane, high straight tapered wing with four propellers, violet cockpit glass, a row of small lit windows, upswept tail, one coloured band around the body and the same colour on the fin tip.`
