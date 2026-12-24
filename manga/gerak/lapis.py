@@ -46,6 +46,7 @@ def isi_latar(a, lubang, panel, tanpa=None, K=3, tegak=2.2, batas=None):
         if src is None: i = nd.distance_transform_edt(L_, return_distances=False, return_indices=True); B = B[i[0], i[1]]
         else: g = cv2.resize(src.astype('float32'), (W, H), interpolation=cv2.INTER_NEAREST) * 2; g[..., 0] += np.arange(H)[:, None] % 2; g[..., 1] += np.arange(W)[None] % 2; g = g.astype(int); g[..., 0] = g[..., 0].clip(0, H - 1); g[..., 1] = g[..., 1].clip(0, W - 1); B[L_] = B[g[L_][:, 0], g[L_][:, 1]]
         R = 2; tepi = np.zeros((H, W), bool); tepi[R:H - R, R:W - R] = True; ok = tepi & ~gemuk(T, 1) if (tepi & ~gemuk(T, 1)).sum() > 60 else tepi & ~T; Sy, Sx = np.nonzero(ok)
+        if not len(Sy): continue  # latarnya terlalu sedikit di ukuran ini, coba yang lebih halus
         if batas and len(Sy) > batas: q = np.sort(np.random.default_rng(1).choice(len(Sy), batas, replace=False)); Sy, Sx = Sy[q], Sx[q]  # cukup sebagian petak contoh, jauh lebih cepat
         hy, hx = np.nonzero(L_)
         def fitur(C, y, x): P = np.pad(C, ((R, R), (R, R), (0, 0)), 'edge'); d = np.stack([P[y + R + u, x + R + v] for u in range(-R, R + 1) for v in range(-R, R + 1)], 1).reshape(len(y), -1); return np.concatenate([d / 5, (y * f * K * tegak)[:, None].astype('float32') / 2, (x * f * K * .12)[:, None].astype('float32')], 1).astype('float32')
@@ -59,6 +60,7 @@ def isi_latar(a, lubang, panel, tanpa=None, K=3, tegak=2.2, batas=None):
             for u in range(-1, 2):
                 for v in range(-1, 2): Y, X = (hy + u).clip(0, H - 1), (hx + v).clip(0, W - 1); np.add.at(jml, (Y, X), B[(Sy[best] + u).clip(0, H - 1), (Sx[best] + v).clip(0, W - 1)]); np.add.at(byk, (Y, X), 1)
             B[hy, hx] = (jml / np.maximum(byk, 1))[hy, hx]
+    if src is None: i = nd.distance_transform_edt(lubang | ~panel, return_distances=False, return_indices=True); return np.where((lubang & panel)[..., None], a[i[0], i[1]], a)
     # hasil akhir selalu pixel asli dari petak sumbernya, jadi tetap tajam
     o = a.copy(); y, x = np.nonzero(isi)
     for u in range(K):
