@@ -116,3 +116,15 @@ Kalau sengaja tidak menghindar: semua rentetan kena di semua tingkat. Terbang di
 - `?mode=ngarai&uji=bagian`: pilot uji tanpa gambar, hasil di `data-ready` pada `body`. Bagiannya tercantum di `tools/uji-ngarai.cjs`.
 - `?mode=ngarai&tantangan=longsor&tingkat=ace`: langsung main. Tambah `&bahasa=en` untuk memaksa bahasa.
 - `...&s=6300&sim=3.6&pilot=1`: bekukan gambar 3,6 detik setelah jarak 6300 m. Tambahan: `sx`, `sy`, `ab=1`, `rem=1`, `roll=detik`, `miring=detik`, `lalai=1` (tidak menghindar), `stop=aim` atau `stop=fire` dengan `lewat=detik` (berhenti di fase tembak pengejar).
+
+## Aturan misi cerita yang disetujui
+Rincian dan angka lengkap misi yang sudah dibuat ada di dokumen gameplay branch game, dan ikut masuk ke sini saat digabung.
+
+### 2.2 Jembatan Udara, dua aturan tambahan (disetujui 2026-12-24)
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Bayu terbungkus setelah kena (kali) | 4 | 3 | 3 |
+| Uap kawah menyembur, reda (detik) | 7, 6 | 5,5, 7,5 | 4,5, 8,5 |
+
+- **Bayu bisa terbungkus.** Kalau terjadi, misi mengulang dari gelombang terakhir.
+- **Uap kawah menyembunyikan Bayu.** Pengejar yang masuk ke uap saat menyembur kehilangan jejak dan pergi. Lima sekaligus memberi bintang.
