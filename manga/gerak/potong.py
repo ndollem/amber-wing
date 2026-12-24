@@ -19,4 +19,7 @@ def semua(d, out):
     os.makedirs(out, exist_ok=True); n = 1
     while os.path.exists(f'{d}/utuh-{n}.png'): potong(f'{d}/utuh-{n}.png', (n - 1) * 9 + 1, out); print(f'utuh-{n}: panel {n * 9 - 8} sampai {n * 9}'); n += 1
 
+    for f in sorted(os.listdir(d)):  # halaman manga utuh tidak dipotong
+        if f.startswith('halaman-') and f.endswith('.png'): Image.open(f'{d}/{f}').convert('RGB').save(f'{out}/{f}'); print(f)
+
 if __name__ == '__main__': semua(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else f'{sys.argv[1]}/lapisan')
