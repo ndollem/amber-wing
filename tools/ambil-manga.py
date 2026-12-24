@@ -7,6 +7,7 @@ Membaca manga/daftar-cutscene.json dari branch sesi manga, tanpa mengubah apa pu
 - Panel bergerak: kalau folder cutscene punya gerak.json, bahannya dijadikan satu paket.json bersama mesin manga/gerak/pemutar.js. Dipakai kalau daftarnya
   menulis `"gerak": "manga/fase-N/<nama>/gerak.json"` dan `siap`, atau kalau namanya disebut di --gerak (untuk mencoba yang belum ditandai).
 - --uji: untuk menguji pemutar. Lembar atau suara yang belum ada diganti tiruan, dan adegannya ditandai siap. Nama yang tidak ada di daftar (misalnya 2.1-tengah) dibuatkan paket gerak tiruan. Pakai hanya dengan --ke dist/manga, jangan diterbitkan."""
+from concurrent.futures import ThreadPoolExecutor
 import argparse, io, json, math, os, shutil, subprocess, sys
 from PIL import Image, ImageDraw
 
@@ -46,8 +47,9 @@ def paket(nama, c, f):
     if kurang: sys.exit(f"{nama}: panel {', '.join(kurang)} ada di gerak.json tetapi tidak di daftar")
     dari_daftar = {os.path.basename(x['berkas'])[:-4] for x in c.get('gambar', []) if '/lapisan/' in x['berkas']}
     pakai = sorted(dari_daftar) or sorted({n for q in gerak for l in q['isi'] if 'g' in l for n in [l['g'], *([l['peta']] if 'peta' in l else []), *[x for h in l.get('hidup', []) for x in h.get('gambar', [])]]}); berat = 0; gambar = {}; rel = os.path.relpath(folder, 'manga')
-    for n in pakai:
-        isi = baca(f'{folder}/lapisan/{n}.png') or sys.exit(f'{nama}: lapisan {n}.png belum ada'); gambar[n] = f'manga/{rel}/lapisan/{n}.webp'; berat += simpan(f'{rel}/lapisan/{n}.webp', lossless(isi))
+    def satu(n): isi = baca(f'{folder}/lapisan/{n}.png'); return n, simpan(f'{rel}/lapisan/{n}.webp', lossless(isi)) if isi else 0
+    with ThreadPoolExecutor() as kerja: hasil = list(kerja.map(satu, pakai))
+    for n, b in hasil: gambar[n] = f'manga/{rel}/lapisan/{n}.webp'; berat += b or sys.exit(f'{nama}: lapisan {n}.png belum ada')
     suara = [baca(x['berkas']) or sys.exit(f"{nama}: {x['berkas']} belum ada") for x in c['audio']]
     for x, isi in zip(c['audio'], suara): berat += simpan(os.path.relpath(x['berkas'], 'manga'), isi)
     for q in gerak: q |= {k: waktu[q['kode']][k] for k in ('mulai', 'selesai', 'subtitle')}

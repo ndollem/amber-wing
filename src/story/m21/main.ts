@@ -51,15 +51,14 @@ export function load(host: MissionHost): MissionStage | null {
   const amber = el('ms-amber'), white = el('ms-flash'), tags = run.mates.map(m => { const n = el('ms-tag', NAME[m.who]); n.style.setProperty('--who', PAINT[m.who]); return n }); $('ms-world').replaceChildren(amber, white, ...tags, skip)
   /** aba-aba tiap jenis rintangan, sekali saja */
   const warned = new Set<string>(), once = (k: string, key: Key) => { if (!warned.has(k)) { warned.add(k); msg(t(key), false, 2.6) } }
-  const hud = $('ms-hud'); let hearts: HTMLElement[] = [], glare = 0
+  const hud = $('ms-hud'); let hearts: HTMLElement[] = [], glare = 0, warmed = false
   /** versi panel: kalimat yang diucapkan narator di adegannya tidak diulang di radio. Yang tidak ada di sana tetap di radio, supaya tidak ada yang hilang */
-  const heard = (codes: Code[]) => (run.panel ? codes.filter(c => c !== '2.1-13' && !host.scene.says(PANEL, c)) : codes)
+  const heard = (codes: Code[]) => (run.panel ? codes.filter(c => !host.scene.says(PANEL, c)) : codes)
   const silence = (on: boolean) => { if (on !== silent) hush((silent = on)) }
 
   run.on = {
     mark: k => {
-      if (k === 'naik' && run.panel) host.scene.warm(PANEL)
-      if (k === 'jatuh') say(['2.1-08'], true); if (k === 'naik') { say(['2.1-09', '2.1-10']); msg(t('m21.rise'), false, 3) } if (k === 'rumah') say(heard(['2.1-11', '2.1-12', '2.1-13']), true)
+      if (k === 'jatuh') say(['2.1-08'], true); if (k === 'naik') { say(['2.1-09', '2.1-10']); msg(t('m21.rise'), false, 3) } if (k === 'rumah') say(run.panel ? heard(['2.1-11', '2.1-12']) : ['2.1-11', '2.1-12', '2.1-12d', '2.1-13'], true)
       if (k === 'celah') say(['2.1-19', '2.1-20'])
     },
     surge: (g: Surge) => { beep(150, 0.7, 0.06, 300); buzz(50); if (g.b - g.a > 150) once('naik', 'm21.surgeUp'); else once('semburan', 'm21.surge') },
@@ -136,6 +135,7 @@ export function load(host: MissionHost): MissionStage | null {
 
   function begin(quick: boolean, from = 0) {
     mode = 'main'; rig!.paused = false; out = 0; warn = glare = 0; run.reset(savedLevel(), from); city.settle(run.s); silence(false); if (!from) failed = false; input.top = false; input.used = false; if (!quick) warned.clear(); home = from ? 1 : 0
+    run.panel = host.scene.ready(PANEL); if (run.panel && from < 2 && !warmed) { warmed = true; host.scene.warm(PANEL) } // puluhan MB: ambil sejak misi dimulai
     rig!.snap(); rig!.clear(); if (!quick) rig!.forget(); for (const j of jets) j.trailReset(); hud.classList.add('on'); startMusic(); buzz(20); if (!from) say(['2.1-06', '2.1-07'])
   }
   const api: MissionStage = {

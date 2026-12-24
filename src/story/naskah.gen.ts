@@ -130,7 +130,7 @@ export const LINES = {
   "2.1-12b": ["GILANG","Kalau aku lulus, Bu, aku terbang lewat depan jendela.","When I graduate, Mom, I'll fly right past your window."],
   "2.1-12c": ["RAKA","Lang, mau ke mana?!","Lang, where are you going?!"],
   "2.1-12d": ["GILANG","Sekali ini saja, Ka. Biar Ibu tahu aku di sini.","Just this once, Raka. So she knows I'm here."],
-  "2.1-13": ["GILANG","Aku cuma mau lewat depan jendelanya, Ka. Biar Ibu tahu aku di sini. // Karam... soal foto itu. Maaf, ya. Fotonya bagus, kok.","I'm just going to fly past her window, Raka. So she knows I'm here. // Karam... about that photo. I'm sorry, okay? It's a nice photo."],
+  "2.1-13": ["GILANG","Karam, soal foto itu... maaf, ya!","Karam, about that photo... I'm sorry, okay!"],
   "2.1-13b": ["RAKA","Lang, naik! Naik sekarang! // Lang, tolong!","Lang, climb! Climb, now! // Lang, please!"],
   "2.1-14": ["TOGAR","Lang? Lang, sudah, jangan bercanda. Lang...?","Lang? Lang, come on, quit joking. Lang...?"],
   "2.1-15": ["BAYU","...Kamu.","...You."],

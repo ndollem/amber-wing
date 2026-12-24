@@ -2,10 +2,6 @@
 // Naskah tetap satu-satunya sumber. Jangan mengedit hasilnya. Hanya fase yang sudah dibuat misinya yang ikut, supaya spoiler tidak masuk ke game.
 import { readFileSync, writeFileSync } from 'node:fs'
 const phases = process.argv.slice(2).length ? process.argv.slice(2) : ['1'], lines = {}, scenes = {}, bad = []
-/** kalimat lama yang masih dipakai game: naskahnya sudah berubah, tetapi cutscene yang mengucapkan kalimat barunya belum dipasang. Hapus barisnya saat cutscene itu masuk */
-const TUNDA = { '2.1-13': [ // menunggu cutscene 2.1-tengah
-  'Aku cuma mau lewat depan jendelanya, Ka. Biar Ibu tahu aku di sini. // Karam... soal foto itu. Maaf, ya. Fotonya bagus, kok.',
-  "I'm just going to fly past her window, Raka. So she knows I'm here. // Karam... about that photo. I'm sorry, okay? It's a nice photo."] }
 for (const p of phases) {
   let mission = '', part = ''
   const src = readFileSync(new URL(`../docs/naskah/fase-${p}.md`, import.meta.url), 'utf8').split('\n')
@@ -21,7 +17,7 @@ for (const p of phases) {
     if (cut < 0 || !id || !en) { bad.push(`${say[2]}: teks tidak lengkap`); continue }
     if (split(id).length !== split(en).length) bad.push(`${say[2]}: jumlah subtitle Indonesia dan Inggris berbeda`)
     for (const t of [...split(id), ...split(en)]) if (t.length > 100) bad.push(`${say[2]}: ${t.length} huruf, batasnya 100`)
-    lines[say[2]] = [say[1], ...(TUNDA[say[2]] ?? [id, en])]
+    lines[say[2]] = [say[1], id, en]
     if (part !== 'terbang') (scenes[part ? `${mission}-${part}` : mission] ??= []).push(say[2])
   }
 }
