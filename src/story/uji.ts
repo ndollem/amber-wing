@@ -127,8 +127,9 @@ for (const level of LEVELS) for (const [name, habit] of Object.entries(H15)) {
 }
 
 { // baris radio yang juga diucapkan di cutscene 2.1-tengah
-  const scene = ['"Lang, jangan! Jet nggak bisa mendarat di situ, kamu juga tahu."', '"Aku cuma mau lewat depan jendelanya, Ka. Biar Ibu tahu aku di sini."', '"Lang, sudah, jangan bercanda."'], line = (c: '2.1-11' | '2.1-12' | '2.1-13' | '2.1-14') => LINES[c][1]
-  const ok = !spokenIn(line('2.1-11'), scene) && spokenIn(line('2.1-12'), scene) && spokenIn(line('2.1-13'), scene) && spokenIn(line('2.1-14'), scene) && !spokenIn(line('2.1-12'), scene.slice(1))
+  // subtitle dari cutscene yang dipasang: 2.1-11 dan 2.1-12 tetap di radio, 2.1-13 dan 2.1-14 tidak diulang
+  const scene = ['Gedung biru. Lantai dua belas.', 'Ibunya di sana!', '"Lang, mau ke mana?!"', '"Sekali ini saja, Ka. Biar Ibu tahu aku di sini."', '"Karam, soal foto itu... maaf, ya!"', '"Lang?" Suara Togar mengecil.', '"Lang, sudah, jangan bercanda. Lang...?"'], line = (c: '2.1-11' | '2.1-12' | '2.1-12d' | '2.1-13' | '2.1-14') => LINES[c][1]
+  const ok = !spokenIn(line('2.1-11'), scene) && !spokenIn(line('2.1-12'), scene) && spokenIn(line('2.1-12d'), scene) && spokenIn(line('2.1-13'), scene) && spokenIn(line('2.1-14'), scene) && !spokenIn(line('2.1-13'), scene.slice(0, 4))
   console.log(`${ok ? 'OK   ' : 'GAGAL'} baris radio hanya dilewati kalau kalimatnya ada di cutscene`)
 }
 buildWorld(capital)

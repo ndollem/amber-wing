@@ -273,3 +273,10 @@ Bahannya dijelaskan di `manga/GERAK.md` branch sesi manga. `tools/ambil-manga.py
 - Raka yang tertangkap di babak B berarti mengulang babak B. Ini tambahan di luar naskah.
 - Bintang kedua menjadi "meter kapal dan Raka tidak lewat separuh", karena ketiga feri sekarang selalu selamat kalau misinya tamat.
 - Dialog tidak berubah. Semua baris 2.4-05 sampai 2.4-24 terdengar di pemicu yang sama.
+
+### Cutscene bergerak 1.2 dan adegan Gilang (2026-12-24)
+**Yang dibuat.** Dipasang dari sesi manga, commit 1e45f4a: `1.2-buka` (47 detik, 4 MB), `1.2-tutup` (125 detik, 15 MB), dan `2.1-tengah` (73 detik, 27 MB). `TUNDA` di `tools/naskah.mjs` sudah dihapus. Bahan diambil paralel, sekitar 30 detik untuk semuanya.
+
+**Diuji.** `tengah` dan `tengahUlang` di `tools/misi.cjs` sekarang memakai bahan asli: balasan Roll, tidak ada Lewati pertama kali, terbang lagi di titik ulang 2, radio tidak mengulang, dan adegan 3D kalau gambarnya gagal. `gilang` dan `gilangUlang` tetap menguji adegan 3D.
+
+**Belum beres.** Belum dicoba di HP sungguhan. Semua bahan cutscene sekarang 91 MB.
