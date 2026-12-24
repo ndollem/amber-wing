@@ -13,6 +13,9 @@ export interface Paket { mesin: string; lama: number; gambar: Record<string, str
 interface Mesin { siap: Promise<unknown>; /** mengembalikan nomor panel yang digambar */ gambar(panel: PanelGerak[], t: number): number }
 type BuatMesin = (kanvas: HTMLCanvasElement, gambar: Record<string, string>, amplop: number[]) => Mesin
 
+/** bagian ukuran kanvas saat gambarnya tersendat, bertahap */
+const SOFT = [0.7, 0.5]
+
 const engines = new Map<string, Promise<BuatMesin>>()
 /** isi berkasnya dijalankan sebagai skrip sebaris, sama seperti game ini sendiri */
 function engine(src: string) {
@@ -55,13 +58,20 @@ export async function showGerak({ root, signal, free }: CutsceneHost, src: strin
     const line = u >= 0 ? '' : q.subtitle.filter(s => s.mulai <= t).pop()?.[currentLang()] ?? ''; if (text.textContent !== line) text.textContent = line
   }
   const still = new URLSearchParams(location.search).get('detik'); if (still !== null) { clock.freeze(Number(still)); draw(); document.body.dataset.ready = JSON.stringify({ t: Number(still) }); return new Promise<void>(() => {}) }
+  // HP yang tidak kuat: gambar di kanvas yang lebih kecil lalu dibesarkan. Mesinnya mengikuti ukuran kanvas, jadi susunan gambarnya tetap sama
+  let soft = 0, last = 0, count = 0, from = 0; const pace = (now: number) => {
+    if (now - last > 400) { from = now; count = 0 } last = now; count++ // layar baru menyala lagi, atau baru mulai
+    if (now - from < 1500) return
+    const fps = ((count - 1) * 1000) / (now - from); from = now; count = 1; if (fps < 24 && soft < SOFT.length) { const k = SOFT[soft++]; canvas.style.width = `${111 * k}%`; canvas.style.height = `${114 * k}%`; canvas.style.transform = `translate(-50%, -50%) scale(${1 / k})` }
+    root.dataset.fps = `${Math.round(fps)}/${soft}`
+  }
   clock.seek(0)
   await new Promise<void>((done, fail) => {
     signal.addEventListener('abort', () => done())
     requestAnimationFrame(function frame(now) {
       if (signal.aborted) return; clock.tick(now); hiss(document.hidden ? 0 : hissAt(p.panel, clock.t)); root.dataset.t = clock.t.toFixed(2); if (clock.t >= p.lama + 0.4) return done()
       // kartu grafis kehabisan memori di tengah jalan: suara tetap jalan, dan adegan tidak pernah membuat pemain terjebak
-      try { if (!lost) draw() } catch (e) { return fail(e) }
+      try { if (!lost) draw(); pace(now) } catch (e) { return fail(e) }
       requestAnimationFrame(frame)
     })
   })

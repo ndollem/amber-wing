@@ -41,6 +41,7 @@ def amplop(mp3, mulai, lama):
     return [round(float(x), 2) for x in out]
 def paket(nama, c, f):
     """satukan gerak, waktu, subtitle, gambar, dan suara satu cutscene. Mengembalikan jalur paket dan beratnya"""
+    keluar = os.path.basename(f).replace('gerak', 'paket')  # pembuka dan penutup satu misi bisa tinggal di folder yang sama
     folder = os.path.dirname(f); gerak = json.loads(baca(f))['panel']; waktu = {q['kode']: q for q in c['panel']}; kurang = [q['kode'] for q in gerak if q['kode'] not in waktu]
     if kurang: sys.exit(f"{nama}: panel {', '.join(kurang)} ada di gerak.json tetapi tidak di daftar")
     dari_daftar = {os.path.basename(x['berkas'])[:-4] for x in c.get('gambar', []) if '/lapisan/' in x['berkas']}
@@ -51,7 +52,7 @@ def paket(nama, c, f):
     for x, isi in zip(c['audio'], suara): berat += simpan(os.path.relpath(x['berkas'], 'manga'), isi)
     for q in gerak: q |= {k: waktu[q['kode']][k] for k in ('mulai', 'selesai', 'subtitle')}
     lama = gerak[-1]['selesai']; isi = {'mesin': f'manga/{MESIN}', 'lama': lama, 'gambar': gambar, 'audio': [{k: x[k] for k in ('berkas', 'mulai')} for x in c['audio'] if x['mulai'] < lama], 'amplop': amplop(suara, [x['mulai'] for x in c['audio']], lama), 'panel': gerak}
-    berat += simpan(MESIN, baca('manga/' + MESIN) or sys.exit('mesin pemutar.js tidak ada')) + simpan(f'{rel}/paket.json', json.dumps(isi, ensure_ascii=False, separators=(',', ':')).encode()); return f'manga/{rel}/paket.json', berat
+    berat += simpan(MESIN, baca('manga/' + MESIN) or sys.exit('mesin pemutar.js tidak ada')) + simpan(f'{rel}/{keluar}', json.dumps(isi, ensure_ascii=False, separators=(',', ':')).encode()); return f'manga/{rel}/{keluar}', berat
 def paket_tiruan(nama):
     """enam panel warna polos dengan nama panelnya, nada tiap pergantian: untuk menguji tempatnya di permainan sebelum bahannya ada"""
     rel = f'uji/{nama}'; gambar = {}; panel = []; berat = 0

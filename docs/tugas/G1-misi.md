@@ -237,3 +237,10 @@ Bahannya dijelaskan di `manga/GERAK.md` branch sesi manga. `tools/ambil-manga.py
 **Belum beres.** Belum dicoba di HP atau Mac sungguhan. Belum ada bunyi burung dan air di labirin. Kaca spion menggambar tebing juga, jadi perlu dilihat fps-nya di HP.
 
 **Usulan untuk sesi orkestrator.** Adegan laguna 3D bisa diganti panel manga ber-ID `2.3-tengah`, seperti `2.1-tengah`. Titik masuknya sudah ada.
+
+### Cutscene 1.1 bergerak dan radio 1.2-04b (2026-12-24)
+**Yang dibuat.** `1.1-buka` (168 detik) dan `1.1-tutup` (70 detik) dipasang dari sesi manga, commit ff98e72. Mayor Wulan mengucapkan 1.2-04b sesudah 1.2-04; keduanya selesai sebelum lapangan dibuka.
+
+**Berat.** Bahannya 34 MB (Prolog 6 MB). Di mesin tanpa kartu grafis: 4 sampai 7 gambar per detik menurut sesi manga, menjadi 18 setelah kanvasnya mengecil sendiri. HP sungguhan belum diukur.
+
+**Diuji.** `satu` di `tools/misi.cjs` memakai bahan asli: paket terpisah, waktu, Lewati, tahan layar, dan pengganti teks.

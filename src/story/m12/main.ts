@@ -129,7 +129,7 @@ export function load(host: MissionHost): MissionStage | null {
   function begin(quick: boolean, open = false) {
     mode = 'main'; rig!.paused = false; look = focus = topT = out = calm = nagged = 0; fled = -1; coached = coachedLow = quick
     range.reset(savedLevel(), open); view.gates(open ? LOWS.length : 0); missiles.reset(LOADED); input.top = false; input.x = input.y = input.ax = input.ay = 0; rig!.snap(); rig!.clear(); if (!quick) rig!.forget()
-    hud.classList.add('on'); startMusic(); buzz(20); say(['1.2-04'])
+    hud.classList.add('on'); startMusic(); buzz(20); say(['1.2-04', '1.2-04b'])
   }
   const api: MissionStage = {
     idle() {

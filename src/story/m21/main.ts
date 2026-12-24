@@ -53,7 +53,7 @@ export function load(host: MissionHost): MissionStage | null {
   const warned = new Set<string>(), once = (k: string, key: Key) => { if (!warned.has(k)) { warned.add(k); msg(t(key), false, 2.6) } }
   const hud = $('ms-hud'); let hearts: HTMLElement[] = [], glare = 0
   /** versi panel: kalimat yang diucapkan narator di adegannya tidak diulang di radio. Yang tidak ada di sana tetap di radio, supaya tidak ada yang hilang */
-  const heard = (codes: Code[]) => (run.panel ? codes.filter(c => !host.scene.says(PANEL, c)) : codes)
+  const heard = (codes: Code[]) => (run.panel ? codes.filter(c => c !== '2.1-13' && !host.scene.says(PANEL, c)) : codes)
   const silence = (on: boolean) => { if (on !== silent) hush((silent = on)) }
 
   run.on = {
