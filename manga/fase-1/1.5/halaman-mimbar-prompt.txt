@@ -1,0 +1,65 @@
+Amber Wing, misi 1.5 "Ujian Akhir": halaman 4 dari 5, "Pidato yang dilipat", 8 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-1/1.5/halaman-mimbar.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/desain/raka.png : RAKA.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/sekar.png : SEKAR.
+- manga/fase-1/1.2/halaman-aula.png : GAYA GAMBAR dan energi halamannya. Tempatnya tidak dipakai.
+- manga/fase-1/1.5/tata-letak-mimbar.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- RAKA: exactly his sheet, but in an immaculate dark violet dress uniform with a stiff high collar, red scarf, bare hands. No scar on his face.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet uniform, amber band on his LEFT upper arm, bare hands. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- SEKAR: exactly her sheet, but in a violet dress uniform buttoned one button wrong, round glasses.
+- THE PARADE GROUND: a clear morning after the storm, smooth amber sky without clouds, violet shadows, hundreds of cadets in violet dress uniform in perfect rows, drawn as calm simple shapes. Never a blue sky.
+
+MOOD OF THIS PAGE: A splendid clean morning in which one person tells the truth. Every panel gets quieter and more exposed, until only two pairs of boots are left.
+
+PANEL 1 (left, top, slanted panel). GRADUATION. The biggest panel. Camera high above, wide lens: the whole parade ground, perfectly symmetrical. Dead straight rows of cadets, seen as small calm shapes with even gaps; the wooden podium with one tiny figure in a red scarf in the exact centre; the full grandstand behind it; four tall flagpoles, two on each side, each flag complete against the plain amber sky. Smooth empty ground around the rows.
+MOVES: each of the four flags; the tiny figure on the podium; light and one huge shadow will later travel over the smooth ground.
+
+PANEL 2 (right, top, slanted panel). THE LAST ROW. Camera at chest height, slightly from below. BAYU stands at attention in uniform and his old cap, chin tucked in, mouth small. Beside him SEKAR in a violet dress uniform buttoned one button wrong, so that the collar sits crooked, hair forced into a knot that is already coming loose; she squints at him from the side, worried. A clear gap between the two. Plain amber sky.
+MOVES: SEKAR's head; BAYU's head with flaps; one loose lock of her hair.
+
+PANEL 3 (left, middle, slanted panel). MY NAME IS ON IT. Camera at the foot of the podium looking up, extreme wide lens, tilted 10 degrees. RAKA holds up a large certificate for everyone to see, his bare right hand closed around its lower edge, whole arm stretched; only its blank back faces us, the sun glows through the paper. His face below it is not proud: eyebrows drawn together, lips open. On his chest a golden graduate's ribbon. Plain amber sky.
+MOVES: the arm with the certificate, as one piece from the shoulder; his head; the ribbon.
+
+PANEL 4 (centre, middle, slanted panel). THE TRUTH. Camera on the podium just behind the microphone, wide lens. FRONT: one round old microphone at the left, and RAKA's bare left hand lying flat on his folded speech, fingers spread, trembling, forearm complete; no readable text. ABOVE: his face close, leaning toward us, honest and frightened, eyes wet, mouth open in the middle of a sentence, the tight collar pressing into his neck. Plain amber sky.
+MOVES: his head with shoulders; the hand with forearm, as one piece, over the plain paper; the paper.
+
+PANEL 5 (right, middle, round panel). THERE HE IS. Round panel. RAKA's view across hundreds of heads, long lens: rows of dark hair and shoulders, all blurred into one calm surface; far away in the last row, tiny and perfectly sharp, one old leather cap and two glints of goggles.
+MOVES: the small sharp figure; the blurred rows in front of it, as two separate bands; the two glints.
+
+PANEL 6 (left, bottom, slanted panel). NOT THIS TIME. Close-up of RAKA from below, turned to the RIGHT, collar open at last, scarf loose and blowing, chin up, lips trembling, eyes full, shaking and not looking down. Morning wind in his hair. Plain amber sky.
+MOVES: his head; both sides of the open collar; the free end of the scarf; three strands of hair.
+
+PANEL 7 (centre, bottom, slanted panel). HE WALKS. Camera on the podium. FRONT, large and complete: the golden ribbon with its small medal lies alone on the smooth wood beside the edge. BACK, below: RAKA from behind with his red scarf walks away down the middle; to his left and to his right the rows of cadets have stepped aside, two solid blocks with one wide empty lane of plain ground between them.
+MOVES: RAKA, complete, on the plain lane; the left block; the right block; the end of the ribbon.
+
+PANEL 8 (right, bottom, slanted panel). THE BOOTS. Camera on the ground, wide lens. RIGHT: BAYU's two old scuffed brown boots, side by side, trouser legs up to the knee. LEFT: RAKA's two tall polished boots, trouser legs up to the knee, stopping in front of them, the front boot one finger's width above the ground, about to be set down. Smooth plain ground with long violet shadows.
+MOVES: RAKA's front leg with boot, as one piece from the knee; his other leg; the shadows.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 8, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, tangan atau kaki salah atau tidak tersambung ke badannya, mata Bayu terlihat, ada tulisan yang terbaca, atau langitnya biru. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/1.5/halaman-mimbar.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

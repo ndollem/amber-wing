@@ -1,0 +1,55 @@
+Amber Wing, misi 1.4 "Malam Tanpa Lampu": halaman 1 dari 2, "Malam tanpa bulan", 5 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-1/1.4/halaman-malam.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/desain/wulan-marsekal.png : MAYOR WULAN, separuh kiri. Marsekal tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/fase-1/1.2/halaman-aula.png : GAYA GAMBAR dan energi halamannya. Tempatnya tidak dipakai.
+- manga/fase-1/1.4/tata-letak-malam.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- MAYOR WULAN: exactly her sheet, dark violet uniform, very tight bun, bare hands.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet uniform, amber band on his LEFT upper arm, bare hands. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- NO AIRCRAFT SHAPE: the aircraft is never shown from outside, not even as a silhouette. Only a ladder, a harness, dials and one edge of glass.
+- DARKNESS: large areas of plain violet-black. No moon, no stars, no clouds, no city lights.
+
+MOOD OF THIS PAGE: A moonless, starless night, damp and silent. The only light is a flashlight, small amber runway lamps and green dials. Strict words that hide a worry.
+
+PANEL 1 (left, top, slanted panel). NO MOON. The biggest panel. Camera low on the runway, extreme wide lens, looking straight down it. Almost everything is black. Two rows of small amber runway lamps run away from us and meet in one point in the middle. LEFT, near us: a narrow boarding ladder stands in the dark, lit only by the beam of one small flashlight; the aircraft it leans on is completely swallowed by the night, no shape of it can be seen. MAYOR WULAN, small, stands on the ladder with the flashlight.
+MOVES: WULAN with her flashlight, against plain black; the beam; the lamps (each a separate round point of light on plain black).
+
+PANEL 2 (right, top, slanted panel). SHE PULLS IT TIGHT. Camera in BAYU's lap looking up, wide lens, tilted 10 degrees. FRONT, large: WULAN's two bare hands reach in from the TOP border, forearms complete, both fists closed around the two ends of his shoulder harness and yanking them toward her. BEHIND the hands BAYU's chest is pulled forward, shoulders up, chin tucked in, mouth squeezed in surprise. A cold light from the flashlight above, darkness around.
+MOVES: both hands with forearms and strap ends, as one piece, over his smooth uniform; BAYU's head and shoulders.
+
+PANEL 3 (left, bottom, slanted panel). NOT ONE STAR. Tall panel. In the lower half: close-up of WULAN's face from below, lit from underneath by her flashlight, tight bun, strict, in the middle of a sentence, and under the strictness worried; she glances up. The whole upper half is nothing but enormous empty sky: dull violet-black, smooth, not one star, only a faint veil of ash.
+MOVES: her head; the light on her face; the veil of ash, on the empty sky.
+
+PANEL 4 (centre, bottom, slanted panel). TRUST THESE. Extreme close-up along the instrument panel, camera almost touching the glass, tilted 12 degrees. Five round dials glow soft green, each with one white needle and simple tick marks, no numbers, no letters. From the RIGHT border comes WULAN's bare hand, wrist and forearm complete, holding a metal flashlight by its body; its round end is one finger's width in front of the largest dial. Everything else black.
+MOVES: the hand with the flashlight, as one piece, over plain dark metal; each needle.
+
+PANEL 5 (right, bottom, slanted panel). READY. Close-up of BAYU through the closed canopy glass, camera just outside and slightly below. Green light of the dials from below on his chin, one green spark in each goggle lens. His bare right hand is held up beside his face, thumb up, whole hand and forearm visible, not touching the face. Mouth brave and small. Around him only black; of the aircraft nothing but one curved edge of glass.
+MOVES: the hand with forearm, as one piece, over plain black; his head; the reflection on the glass.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 5, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, mata Bayu terlihat, tangan atau kaki salah atau tidak tersambung ke badannya, ada bintang atau bulan, atau bentuk pesawatnya terlihat. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/1.4/halaman-malam.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

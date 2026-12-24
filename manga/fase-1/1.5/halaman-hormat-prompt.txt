@@ -1,0 +1,68 @@
+Amber Wing, misi 1.5 "Ujian Akhir": halaman 5 dari 5, "Hormat untuk Karam, lalu langit", 8 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-1/1.5/halaman-hormat.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/desain/raka.png : RAKA.
+- manga/desain/gilang.png : GILANG.
+- manga/desain/togar.png : TOGAR.
+- manga/desain/wulan-marsekal.png : MAYOR WULAN, separuh kiri. Marsekal tidak dipakai.
+- manga/desain/sekar.png : SEKAR.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/fase-1/1.2/halaman-aula.png : GAYA GAMBAR dan energi halamannya. Tempatnya tidak dipakai.
+- manga/fase-1/1.5/tata-letak-hormat.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- RAKA: exactly his sheet, but in an immaculate dark violet dress uniform with a stiff high collar, red scarf, bare hands. No scar on his face. Here the collar is open.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet uniform, amber band on his LEFT upper arm, bare hands. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- GILANG, TOGAR, MAYOR WULAN and SEKAR: exactly their sheets, violet dress uniforms; SEKAR buttoned one button wrong.
+- THE PARADE GROUND: a clear morning after the storm, smooth amber sky without clouds, violet shadows, hundreds of cadets in violet dress uniform in perfect rows, drawn as calm simple shapes. Never a blue sky.
+
+MOOD OF THIS PAGE: Panels 1 to 5: warm, loud, overwhelming, the happiest moment of the story. Panels 6 to 8: in one second the light turns dull, the wind dies and nobody breathes.
+
+PANEL 1 (left, top, slanted panel). SALUTE. At eye level, close. RAKA stands straight, his bare right hand at his temple in a perfect salute, whole arm from shoulder to fingertips, elbow high; mouth wide open in a shout, eyes wet and proud, collar open, scarf loose. Plain amber sky.
+MOVES: the saluting arm, as one piece from the shoulder; his head; the scarf.
+
+PANEL 2 (centre, top, slanted panel). ONE AFTER THE OTHER. Three people staggered in depth, camera slightly below: TOGAR large in FRONT at the left, GILANG in the middle, MAYOR WULAN at the right, with clear gaps of plain sky between them. Each salutes with the right hand, whole arm visible. TOGAR firm, chin trembling; GILANG crying openly, nose running; WULAN with a tight jaw and shining eyes.
+MOVES: each person separately; each saluting arm, as one piece from the shoulder.
+
+PANEL 3 (right, top, slanted panel). HER ELBOW. Close two-shot, tilted 9 degrees. SEKAR laughs with wet cheeks, glasses crooked, and pushes her elbow into BAYU's side; the bent arm complete. BAYU, shoulders pulled up, mouth open, does not know where to look. Plain amber sky.
+MOVES: SEKAR's head; her bent arm, as one piece from the shoulder; BAYU's head and shoulders.
+
+PANEL 4 (left, middle, slanted panel). WHAT HE SEES. The biggest panel. Camera close behind BAYU's old cap, which fills the lower middle in FRONT, dark, the two ear flaps hanging. BEFORE him the whole field: hundreds of cadets turned toward him, rank behind rank, every one saluting, mouths open in one shout, drawn as calm repeating shapes in three clear depth bands. Low morning sun, long shadows, plain amber sky with two flags.
+MOVES: BAYU's cap with head; the front band, the middle band and the far band of cadets, each as one piece; the two flags.
+
+PANEL 5 (right, middle, slanted panel). SLOWLY, HE ANSWERS. Hero portrait of BAYU at eye level. His bare right hand rises to his cap, whole arm from shoulder to fingertips; the fingertips are one finger's width from the rim. The bright field is reflected in both goggle lenses. Mouth pressed together and trembling, one tear running out under the goggles. Plain amber sky.
+MOVES: the arm with hand, as one piece from the shoulder; his head; the reflections; the ear flaps.
+
+PANEL 6 (left, bottom, slanted panel). HIS SMILE FADES. Close-up of RAKA from the front. The mouth still remembers the smile, the eyes do not: they slide up, past us, over our shoulder, pupils small. The light on his face has gone dull. Scarf hanging still. Leave a band of plain skin between eyebrows and eyes. Plain dull amber sky.
+MOVES: his head; both pupils inside clean white eyes; the eyebrows.
+
+PANEL 7 (centre, bottom, slanted panel). EVERYBODY LOOKS UP. Camera at chest height, wide lens, tilted 5 degrees. A sea of faces in three depth bands, cadets, officers, mothers, all tilted upward, mouths half open, silent, dull light. At the left a flag hangs limp on its pole, complete. What they see is NEVER shown: no object, no edge, no shadow in the sky.
+MOVES: each of the three bands of people, as one piece; the limp flag.
+
+PANEL 8 (right, bottom, round panel). THAT IS NO CLOUD. Round panel, very close. SEKAR's hand grips BAYU's sleeve, fingers complete, her whispering mouth near his ear flap, eyes turned up behind the glasses. BAYU's face tilted upward, lips parted, both goggle lenses completely dark. Plain dull sky.
+MOVES: SEKAR's head; the hand on the sleeve; BAYU's head.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 8, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, tangan atau kaki salah atau tidak tersambung ke badannya, mata Bayu terlihat, atau benda di langit yang mereka lihat ikut digambar. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/1.5/halaman-hormat.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

@@ -1,0 +1,63 @@
+Amber Wing, misi 1.4 "Malam Tanpa Lampu": halaman 2 dari 2, "Rekaman yang kosong", 8 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-1/1.4/halaman-pagi.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/desain/sekar.png : SEKAR.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/fase-1/1.2/halaman-aula.png : GAYA GAMBAR dan energi halamannya. Tempatnya tidak dipakai.
+- manga/fase-1/1.4/tata-letak-pagi.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- SEKAR: exactly her sheet, round glasses, yesterday's work clothes, oil on her hands, dark rings under her eyes. Her glasses are on her nose in every panel except panel 5.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet uniform, amber band on his LEFT upper arm, bare hands. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- THE WORKSHOP: small, cluttered at the edges only; behind faces, hands and moving things plain dusty wall or shadow. Tyres, three empty coffee cups, one old monitor. No text, no numbers, no posters.
+
+MOOD OF THIS PAGE: Early morning, slanted amber sunlight full of dust, sleepy and warm. From panel 5 on the warmth leaves: they are whispering, and somebody may be listening.
+
+PANEL 1 (left, top, slanted panel). WAKE UP. Camera on the workshop floor, wide lens. FRONT, large: the soles of BAYU's two brown boots, side by side, clearly at the end of his own stretched legs. From the LEFT border comes SEKAR's leg up to the knee; the toe of her canvas sneaker is one finger's width away from his nearer sole. BACK, smaller but sharp: BAYU asleep on a pile of tyres, mouth a little open, cap crooked, goggles tilted but still covering his eyes, one arm hanging down. Slanted amber morning light, dust.
+MOVES: SEKAR's leg with sneaker, as one piece, over the plain floor; BAYU's boots; his head; his hanging arm.
+
+PANEL 2 (right, top, slanted panel). SHE NEVER SLEPT. Camera on the workbench between three empty coffee cups, very large and cut by the border in FRONT. BEHIND them SEKAR's face, close, chin heavy on her fist, elbow on the bench, forearm complete; eyelids half down, mouth pulled crooked by the fist, a pale green light from the right on her cheek. Behind her plain dark wall.
+MOVES: her head with fist and forearm, as one piece; each eyelid (leave a band of plain skin between eyebrow and eye); one loose strand of hair.
+
+PANEL 3 (left, middle, slanted panel). EMPTY. The biggest panel. Camera where BAYU sits, wide lens, tilted 6 degrees. FRONT, large: a small old round-cornered monitor; on its dark screen one single perfectly flat green line, nothing else, no text, no numbers. SEKAR stands behind it and holds it with both hands, one on each side, thumbs in front, turning it toward us; her face above it, not joking this time, tired, straight at us. Behind her soft dusty light on a plain wall.
+MOVES: the monitor with both hands and forearms, as one piece, over her smooth shirt; her head; the green line on the empty screen.
+
+PANEL 4 (centre, middle, round panel). HOPE. Round panel. BAYU's face very close, leaning in. In each goggle lens the same flat green line. One bare index finger is one finger's width below the rim of the right lens, about to push the goggles straight, hand and wrist complete, coming from below. Mouth half open, hopeful.
+MOVES: the hand with wrist, as one piece; his head; the line in each lens.
+
+PANEL 5 (right, middle, slanted panel). THE DOOR FIRST. Close-up of SEKAR from slightly above, tilted 10 degrees. Her glasses hang from the fingers of her left hand, low in FRONT. With the back of her oily right hand she rubs one eye; the other eye is wide awake and looks sideways, out of the panel to the LEFT. Shoulders high. Behind her plain shadow.
+MOVES: the rubbing hand with forearm; the left hand with the glasses, as one piece; her head.
+
+PANEL 6 (left, bottom, slanted panel). SHUT IT. Camera flat on the floor, wide lens, tilted 8 degrees. RIGHT: a tall plain metal door, one smooth slab, half closed. SEKAR from behind the knee down: standing on one leg, the other leg stretched backward, sole of the sneaker flat against the door. A long bright strip of sunlight falls through the gap over the smooth empty floor toward us and grows narrower.
+MOVES: the door, hinged on its right edge; the stretched leg with sneaker; the strip of light.
+
+PANEL 7 (centre, bottom, slanted panel). SOMEBODY DID IT. Very close two-shot from slightly below, heads almost touching, dim light, one thin line of sun across both faces. LEFT: SEKAR whispering behind her raised hand, eyes frightened behind the round glasses. RIGHT: BAYU listening, goggles dark, mouth no longer hopeful. A clear gap of plain darkness between the two heads.
+MOVES: SEKAR's head with raised hand, as one piece; BAYU's head; the line of light.
+
+PANEL 8 (right, bottom, slanted panel). WHO HAS THE KEY? Camera inside the dark workshop behind two heads. FRONT: the black outlines of SEKAR and BAYU from behind, left and right, close, cut by the bottom border. Between them one large dusty window without bars. Outside: pale amber mist, and in it an official black car seen from the side, complete, on plain misty ground, dark windows, nobody visible.
+MOVES: the car, complete, in front of plain mist; each of the two outlines; dust in the light.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 8, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, mata Bayu terlihat, tangan atau kaki salah atau tidak tersambung ke badannya, garis di layarnya tidak datar, atau ada tulisan. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/1.4/halaman-pagi.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

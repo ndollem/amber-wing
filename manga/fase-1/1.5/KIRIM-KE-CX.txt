@@ -1,22 +1,17 @@
-STATUS: TAHAN DULU. Teks ini masih pola lama dan akan ditulis ulang seperti 1.3. Jangan dikerjakan.
-
-Amber Wing, 1.5 Ujian Akhir: semua gambar untuk misi ini, 6 lembar.
+Amber Wing, misi 1.5 "Ujian Akhir": 5 halaman manga dinamis, 41 panel. Tidak ada bentuk pesawat di dalamnya, jadi tidak perlu menunggu apa pun.
 
 BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+Kalau push ditolak karena sesi lain sudah lebih dulu, gabungkan origin/codex/manga lalu push lagi. Jangan force push. Jangan menyentuh folder misi lain.
 
-Kerjakan berkas berikut satu per satu, sesuai urutan. Tiap berkas sudah lengkap dengan acuan, isi panel, dan tempat simpannya:
-1. manga/fase-1/1.5/lembar-1-prompt.txt -> manga/fase-1/1.5/lembar-1.png
-2. manga/fase-1/1.5/lembar-2-prompt.txt -> manga/fase-1/1.5/lembar-2.png
-3. manga/fase-1/1.5/lembar-3-prompt.txt -> manga/fase-1/1.5/lembar-3.png
-4. manga/fase-1/1.5/lembar-4-prompt.txt -> manga/fase-1/1.5/lembar-4.png
-5. manga/fase-1/1.5/lembar-5-prompt.txt -> manga/fase-1/1.5/lembar-5.png
-6. manga/fase-1/1.5/lembar-6-prompt.txt -> manga/fase-1/1.5/lembar-6.png
+GAMBAR 1, kerjakan ini saja: manga/fase-1/1.5/halaman-cermin-prompt.txt -> manga/fase-1/1.5/halaman-cermin.png
+Lalu BERHENTI dan tunjukkan gambarnya. Tunggu penilaianku.
+
+Gambar berikutnya satu per satu, dan berhenti lagi sesudah tiap gambar:
+GAMBAR 2, setelah aku menulis "lanjut": manga/fase-1/1.5/halaman-hanggar-prompt.txt -> manga/fase-1/1.5/halaman-hanggar.png
+GAMBAR 3, setelah aku menulis "lanjut": manga/fase-1/1.5/halaman-hujan-prompt.txt -> manga/fase-1/1.5/halaman-hujan.png
+GAMBAR 4, setelah aku menulis "lanjut": manga/fase-1/1.5/halaman-mimbar-prompt.txt -> manga/fase-1/1.5/halaman-mimbar.png
+GAMBAR 5, setelah aku menulis "lanjut": manga/fase-1/1.5/halaman-hormat-prompt.txt -> manga/fase-1/1.5/halaman-hormat.png
 
 ATURAN
-- Lembar yang gambarnya sudah ada dilewati. Jangan membuat ulang.
-- Satu lembar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.
-- Commit dan push setiap satu lembar selesai, supaya tidak hilang kalau terputus.
-- Berhenti di tengah kalau acuannya kurang, atau kalau dua lembar berturut-turut gagal pada kesalahan besar. Katakan sebabnya.
-- Jangan mengubah berkas lain, jangan membuat pull request.
-
-Setelah semua selesai, tunjukkan gambarnya berurutan dan sebutkan kekurangan tiap lembar dalam satu kalimat.
+- Satu gambar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.
+- Baca hanya berkas ini, berkas prompt gambar yang dikerjakan, dan gambar acuannya.
