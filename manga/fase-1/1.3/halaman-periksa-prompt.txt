@@ -1,0 +1,67 @@
+Amber Wing, misi 1.3 "Tiga Lawan Satu": halaman 1 dari 2, "Ruang periksa, dan orang di balik cermin", 9 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-1/1.3/halaman-periksa.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/wulan-marsekal.png : MARSEKAL, separuh kanan. Mayor Wulan tidak dipakai.
+- manga/fase-1/1.2/halaman-aula.png : GAYA GAMBAR dan energi halamannya. Tempat dan tokohnya tidak dipakai.
+- manga/fase-1/1.3/tata-letak-periksa.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet uniform, amber band on his LEFT upper arm, bare hands. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- THE DOCTOR: long white coat, thin, bare hands, thin glasses. His full face is NEVER shown: it is always cut by the border or turned away.
+- THE MARSHAL: exactly his sheet, dark uniform with red piping, peaked cap, dark glove, cane with a round metal head. Only in panels 8 and 9.
+- THE ROOM: white, cold, tidy, large blank surfaces. Violet shadows, never blue light. No posters, no machines with screens, no text, no numbers.
+
+MOOD OF THIS PAGE: Night. Silence and white light, everything a little too clean. Panels 1 to 7 are bright and cold; panels 8 and 9 are almost black. It grows more threatening the calmer it gets.
+
+PANEL 1 (left, top, slanted panel). THE ROOM. Camera high in the corner of the ceiling, very wide lens, looking down; the only symmetrical room of the story. White, cold, almost empty. In the exact middle BAYU sits on a high examination bed, tiny, shoulders up, both boots dangling well above the blank floor. Beside him the DOCTOR, white coat, head cut off by the TOP border. The whole back wall is one single dark mirror without reflections. A round clock without numerals.
+MOVES: BAYU's two lower legs with boots (hanging free over blank floor); the DOCTOR; the second hand of the clock.
+
+PANEL 2 (centre, top, slanted panel). THE WIRES. Close-up straight at BAYU's face, lens low, tilted 6 degrees, his face large in the middle. The cap and goggles stubbornly on. Four thin wires are taped into the gap between ear flap and cheek and hang down in loose arcs past his chin, two on each side. Mouth crooked: polite, embarrassed, a little defiant. Two white lamps shine in the goggle lenses. Behind him only blank pale wall.
+MOVES: his whole head with cap and flaps; each of the four wires; the lamp reflections. Leave free space on both sides of the head, so it can turn left and right.
+
+PANEL 3 (right, top, slanted panel). THREE TIMES THE SAME. Camera at the DOCTOR's chest looking down along his arms, wide lens. FRONT: his two bare hands. The left hand holds two long strips of recorder paper hanging side by side, pinched at the top between thumb and fingers. The right hand brings a third strip next to them, not yet touching. On all three strips the same jagged line with the same single tall peak at the same height. The strips curl freely at the lower end. BEHIND: only the smooth white coat. No letters, no numbers.
+MOVES: the right hand with its strip, as one piece, forearm up to the right border; the left hand with its two strips, as one piece, forearm up to the left border.
+
+PANEL 4 (left, middle, slanted panel). THE FILE. Camera straight above a smooth steel table, tilted 10 degrees. LEFT: a very thick old folder lies open, stuffed with yellowed papers, a loose string beside it; its brown cover is turned fully to the left and lies flat on the empty table, complete, with all four corners visible. RIGHT: a clean blank sheet; above it the DOCTOR's right hand comes in from the RIGHT border, whole hand and forearm, holding a pen correctly between thumb, index and middle finger, the tip a finger's width above the paper. No readable text anywhere.
+MOVES: the cover, hinged on its right edge; the top paper; the hand with the pen, as one piece.
+
+PANEL 5 (centre, middle, slanted panel). ADRIFT. Camera at BAYU's belt looking up, wide lens, tilted 8 degrees. FRONT, large: his bare right hand and forearm rise across his body, open, palm toward him, fingertips one finger's width BELOW the buttoned chest pocket on his left side. The pocket is whole and uncovered. ABOVE: his face looking down and aside, a small laugh at himself, one corner of the mouth up, one shoulder pulled up; two wires swing beside his chin. Behind him blank pale wall.
+MOVES: the right hand with forearm up to the elbow, as one piece, over smooth cloth; his head; the two wires.
+
+PANEL 6 (right, middle, slanted panel). TOO FAST. Camera in BAYU's lap looking up, extreme wide lens, tilted 14 degrees. The DOCTOR leans in from the RIGHT border and fills more than half of the panel: white coat, collar, chin and a mouth already open in the next question; the TOP border cuts his face just above the upper lip. FRONT, lower left: his other hand presses a pen onto a small clipboard, knuckles tight. Between them empty pale wall.
+MOVES: the DOCTOR's upper body, as one piece; the hand with pen and clipboard, as one piece, forearm up to the bottom border.
+
+PANEL 7 (left, bottom, round panel). A GLANCE. Round panel. Camera close behind the DOCTOR's shoulder. FRONT: the back of his head, his ear and one white shoulder, the head turned a little to the right, just enough to show the edge of his glasses with one hard spark of light. BEHIND: the smooth dark mirror, and in it only BAYU, small, bright and alone on the bed, looking straight at us.
+MOVES: the DOCTOR's head; his shoulder; the spark; BAYU's reflection.
+
+PANEL 8 (centre, bottom, slanted panel). BEHIND THE MIRROR. The biggest panel. We have passed through the glass: a dark, narrow, empty room. Camera low near the floor, wide lens, tilted 5 degrees. In the middle one large window without any bars; through it, far away, the bright white examination room with tiny BAYU on his bed, legs dangling, and nothing else. RIGHT, in front of the window's edge and much larger: the MARSHAL from behind, upright, peaked cap, both hands on the head of his cane, a black figure with one thin white edge of light. LEFT, half lost in the dark: the flat outline of an AIDE. The cold light falls through the window onto the floor in one long pale shape full of slow dust.
+MOVES: the MARSHAL with his cane, as one piece, against plain dark wall and glass; the AIDE; BAYU's legs; the dust in the light.
+
+PANEL 9 (right, bottom, slanted panel). HIS CHIN. Tall close-up of the MARSHAL from below his chin, tilted 10 degrees. Exactly his sheet: peaked cap, grey temples, hard mouth. The light from the window cuts his face down the middle: one half white, one half black. The chin is raised, proud and cold, lips just parted, one eye glinting in the dark half. FRONT, at the bottom: his gloved right hand closes around the round metal head of the cane. Behind him plain darkness. BREAKOUT: the peak of his cap crosses the TOP border.
+MOVES: the head with cap; the gloved hand with the cane, as one piece; the edge of light on the face.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 9, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, mata Bayu terlihat, wajah dokter terlihat utuh, tangan salah atau tidak tersambung ke badannya, atau penanya tidak dipegang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/1.3/halaman-periksa.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

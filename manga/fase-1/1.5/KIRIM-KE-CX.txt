@@ -1,3 +1,5 @@
+STATUS: TAHAN DULU. Teks ini masih pola lama dan akan ditulis ulang seperti 1.3. Jangan dikerjakan.
+
 Amber Wing, 1.5 Ujian Akhir: semua gambar untuk misi ini, 6 lembar.
 
 BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.

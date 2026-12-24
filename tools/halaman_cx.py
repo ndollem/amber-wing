@@ -16,6 +16,14 @@ FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands
 SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
 Every hand has four fingers and one thumb. Never a blue sky, never green trees.'''
 
+# dipakai kalau halamannya punya 'gerak': True. Pelajaran dari 1.1, 1.2, dan adegan Gilang: potongan yang bergerak hanya bersih kalau gambarnya disiapkan untuk itu
+GERAK = '''BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.'''
+
 def garis(kiri, kanan): return lambda x: kiri + (kanan - kiri) * (x - 2) / 96
 def baris(atas, bawah, sekat, kiri=(2, 2), kanan=(98, 98), sela=1.7):
     """satu baris panel di antara dua garis miring. sekat = [(x di atas, x di bawah)]"""
@@ -39,7 +47,7 @@ GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
 
 PROMPT GAMBAR:
 """
-{GAYA.format(huruf=h.get('huruf', ''))}
+{GAYA.format(huruf=h.get('huruf', ''))}{chr(10) * 2 + GERAK if h.get('gerak') else ''}
 
 {chr(10).join('- ' + f for f in h['fakta'])}
 

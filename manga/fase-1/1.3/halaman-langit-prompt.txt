@@ -1,0 +1,71 @@
+Amber Wing, misi 1.3 "Tiga Lawan Satu": halaman 2 dari 2, "Tiga di belakang, satu di depan", 9 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-1/1.3/halaman-langit.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/desain/gilang.png : GILANG, hanya wajahnya. Di sini memakai helm.
+- manga/desain/togar.png : TOGAR, hanya wajahnya. Di sini memakai helm.
+- manga/desain/raka.png : RAKA. Di sini memakai helm.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/fase-2/2.1-tengah/halaman-berangkat.png : HELM, kokpit, dan bentuk JET yang harus sama. Di sini waktunya senja dan tidak ada cahaya emas cair.
+- manga/fase-2/2.1-tengah/halaman-reaksi.png : helm TOGAR, panel pertama.
+- manga/fase-1/1.2/halaman-aula.png : GAYA GAMBAR dan energi halamannya. Tempat dan tokohnya tidak dipakai.
+- manga/fase-1/1.3/tata-letak-langit.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet uniform, amber band on his LEFT upper arm, bare hands. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- GILANG, TOGAR and RAKA wear the helmets of the attached page: GILANG white with a maroon band, TOGAR plain grey, RAKA white with a red band and his red scarf. Bare hands.
+- THE JETS: all four are the same model, exactly the jet of the attached page: long pointed nose, slim body, two slanted tail fins with red tips.
+- SUNSET over a strait: amber and orange sky, violet shadows, orange sea. No clouds behind aircraft or heads. No glowing flood, no buildings.
+
+MOOD OF THIS PAGE: Sunset, wide and beautiful, and wrong. The seniors enjoy it; BAYU is alone. Panels 1 to 3 beat like a drum: eyes, eyes, eyes.
+
+PANEL 1 (left, top, slanted panel). GILANG'S EYES. Extreme close-up through a clear helmet visor, tilted 6 degrees: only two eyes, eyebrows and the bridge of the nose. Narrowed with glee, laughter lines, one eyebrow higher than the other, orange light from the left. The eyes sit in the middle of the panel, wide open to the camera. Between each eyebrow and its eye there is a band of plain skin as high as the eye itself. No hair in front of the eyes.
+MOVES: each eyebrow; each upper lid; the curved light reflection on the visor.
+
+PANEL 2 (centre, top, slanted panel). TOGAR'S EYES. Extreme close-up through a clear helmet visor, tilted the other way: two round frightened eyes, thick eyebrows pushed up in the middle, one heavy drop of sweat on the temple. The eyes sit in the middle of the panel, wide open to the camera. Between each eyebrow and its eye there is a band of plain skin as high as the eye itself. No hair in front of the eyes.
+MOVES: each upper lid, he will blink very often; the drop of sweat.
+
+PANEL 3 (right, top, slanted panel). RAKA'S EYES. Extreme close-up through a clear helmet visor, dead level and still: two steady dark eyes under straight eyebrows, unblinking, the low sun as one small sharp disc in each pupil. The eyes sit in the middle of the panel, wide open to the camera. Between each eyebrow and its eye there is a band of plain skin as high as the eye itself. No hair in front of the eyes.
+MOVES: the two sun discs; the light reflection on the visor.
+
+PANEL 4 (left, middle, slanted panel). FOUR DOTS. Camera just above the waves, extreme wide lens. The lower third: orange sea without end, with one broad path of sunlight. Above it a huge empty amber sky, smooth, without clouds behind the aircraft. High up four small jets, all flying to the RIGHT: one alone in front, three close together well behind it. Each is a complete little silhouette with its own short vapour trail and clear sky all around.
+MOVES: each of the four jets with its trail; the glitter on the water; one wave crest in front.
+
+PANEL 5 (right, middle, slanted panel). ON HIS TAIL. The biggest panel. Camera hangs in the air beside and below the jets, wide lens, tilted 14 degrees, everything rushing to the RIGHT. RIGHT: the tail and engine of BAYU's jet, close, cut by the RIGHT border. LEFT, enormous and almost touching it: RAKA's jet, its long nose pushed toward BAYU's engine, RAKA's helmet and red scarf small but clear under the canopy. The gap between nose and engine is one hand wide and shows only plain sky. Low sun behind them, bellies in violet shadow, edges burning orange. BREAKOUT: the tail fins of RAKA's jet cross the TOP border.
+MOVES: RAKA's jet, complete; BAYU's jet; two streaming vapour trails.
+
+PANEL 6 (left, bottom, slanted panel). HIS HAND TIGHTENS. Camera at BAYU's knee looking up, wide lens, tilted 8 degrees. FRONT, large: his bare right hand closed around the control stick, all four fingers in front and the thumb over the top, the forearm running to his elbow. ABOVE: his face, corners of the mouth tense, lips parted for a careful question, sunset in both goggle lenses, the two ear flap straps hanging free. BACK: smooth canopy glass and empty amber sky.
+MOVES: hand, stick and forearm, as one piece; his head; the two straps; the light in the lenses.
+
+PANEL 7 (centre, bottom, round panel). THE MIRROR. Round panel, filled completely by a round cockpit mirror with a thin metal rim. In it three black jet silhouettes seen exactly from the front, one large in the middle, two smaller beside it, not touching each other, and exactly behind them the huge low sun as one smooth disc.
+MOVES: each of the three silhouettes, in front of the smooth disc and plain sky.
+
+PANEL 8 (centre, bottom, slanted panel). VISOR UP. Close-up of RAKA in his cockpit, camera slightly below his chin. White helmet with the red band, red scarf, head leaning back, smiling with one side of his mouth, eyebrows relaxed, the sun behind his right shoulder. The dark sun visor is pushed up on the helmet, completely visible above his forehead. Two bare fingertips touch the small lever at its left end. Behind him smooth amber sky.
+MOVES: the dark visor; the head; the free end of the scarf.
+
+PANEL 9 (right, bottom, slanted panel). VISOR DOWN. The TWIN of panel 8: the same panel shape and size, the same camera, the same head, helmet, scarf, fingertips, sun and sky in exactly the same place and size. Only one thing has changed: the dark visor is down. His eyes and nose are gone behind it; only the mouth shows, no longer smiling. In the curved dark visor the whole orange sea is reflected, and in its middle one tiny lonely jet.
+MOVES: the reflection with the tiny jet; the free end of the scarf.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 9, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, mata Bayu terlihat, tangan salah, panel 8 dan 9 tidak kembar, atau bentuk jetnya berbeda-beda. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/1.3/halaman-langit.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

@@ -46,6 +46,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Gerak 1.2 dan adegan Gilang ditala lagi menurut arahan per panel: skala diganti putaran dari sendi, handuk ibu Gilang tersambar jet, asap menyusul jet, dan kepala tokoh ikut menoleh.
 - Misi 1.2 (pembuka dan penutup) dan adegan Gilang (2.1 tengah) disetujui pemilik game dan ditandai siap.
 - Misi 1.2: gambar baru Raka mengikat tali sepatu dari CX dipasang dengan gerakan (tangan menarik tali, berhenti, kepala terangkat). Sisa cacat dirapikan: dinding hanggar, papan lampu, serah terima foto, kaca helm Raka, dan hidung jet.
+- Misi 1.3: teks CX ditulis ulang menjadi dua halaman dinamis dengan rencana gerak per panel (`manga/fase-1/1.3/RENCANA-GERAK.md`). Teks lama 1.4 dan 1.5 ditahan sampai ditulis ulang.
 - Tiga usulan logo baru dari ide "menembus cincin", sebagai vektor halus yang digambar kode (`manga/logo/vektor.py`, hasil SVG di `manga/logo/vektor/`). Belum dipilih, belum dipasang.
 - Teks gambar misi 1.2 ditulis ulang menjadi tiga halaman manga dinamis dengan kamera dan ekspresi per panel (`tools/halaman_cx.py`). Menunggu lembar Mayor Wulan.
 
