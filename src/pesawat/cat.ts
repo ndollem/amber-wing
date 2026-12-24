@@ -25,6 +25,18 @@ const BODY: Record<Skin, string> = {
   angkut: `col = N.y < -0.4 ? ${r4(['#5b4f5e', '#8b7a77', '#c4b093', '#e2d2ac'], 't + 0.6')} : ${r4(['#4c5058', '#77785f', '#a9a682', '#d2cda4'])};
     float q = 9.0; for (int i = 0; i < 5; i++) q = min(q, abs(op.z - (float[5](-10.8, -6.0, -1.0, 6.0, 11.0))[i])); if (q < 0.08 && abs(op.x) < 3.9 && op.y < 4.0) col *= 0.78;`,
 }
+/** contoh: kaca tembus pandang bernada ungu, dengan pantulan senja dan garis tepi di siluetnya */
+export const kacaBening = (u: Uniforms) => new THREE.ShaderMaterial({
+  glslVersion: THREE.GLSL3, uniforms: u, transparent: true, depthWrite: false,
+  vertexShader: COMMON + /* glsl */ `in vec3 aSoft; out vec3 n, s, wp; void main(){ n = mat3(modelMatrix) * normal; s = mat3(modelMatrix) * aSoft; wp = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0); }`,
+  fragmentShader: COMMON + FRAG + /* glsl */ `in vec3 n, s, wp; out vec4 o;
+  void main(){
+    vec3 N = normalize(n), V = normalize(uCam - wp); float rim = dot(normalize(s), V), g = dot(reflect(-V, N), normalize(vec3(-0.3, 0.8, -0.4)));
+    if (rim < 0.2) o = vec4(${c('#15132a')}, 1.0);
+    else if (g > 0.93) o = vec4(${c('#fff0c4')}, 0.8);
+    else o = vec4(N.y > 0.35 ? ${c('#cdb6d2')} : ${c('#9a86ae')}, rim < 0.45 ? 0.55 : 0.3);
+  }`,
+})
 /** wrap = damar yang merambat di badannya 0..1, sekaligus ikut kabut dunia (untuk pesawat besar yang dilihat dari jauh) */
 export function cat(u: Uniforms & Record<string, THREE.IUniform>, p: Usulan, accent: string, wrap?: { value: number }) {
   const [nx, ny, nz, nr] = (p.engines[0] ?? [0, 0, 1e3, 1]).map(x => Math.abs(x).toFixed(3))
@@ -37,7 +49,7 @@ export function cat(u: Uniforms & Record<string, THREE.IUniform>, p: Usulan, acc
     void main(){
       vec3 N = normalize(n), V = normalize(uCam - wp), col; float t = (dot(N, L) * 0.6 + 0.4 + 0.18 * N.y) * 3.0 - 0.1;
       vec4 b = textureLod(uBrush, vec2(op.x + op.y * 0.9, op.z * 0.62) / 34.0 + 0.13, 0.0);
-      if (m < 0.5) { ${BODY[p.skin]} }
+      if (m < 0.5) { ${BODY[p.skin]} ${p.bening ? `if (abs(op.x) < 0.8 && op.y > 1.0 && op.z > -3.25 && op.z < 1.15) col = ${r4(['#1f1730', '#2d2140', '#43314f', '#5d4660'])};` : ''} }
       else if (m < 1.5) ${dye(accent)}
       else if (m < 2.5) col = ${p.skin === 'angkut' ? hot('#ffd98a') : r4(['#7a4a3a', '#c98a35', '#f3c54f', '#fff0b0'], 't + 0.3')};
       else if (m < 3.5) { col = ${p.skin === 'pipit' ? r4(['#3b2438', '#6a4048', '#96655a', '#c08e6c']) : r4(['#23223a', '#34334d', '#55536d', '#7a7790'])};

@@ -4,7 +4,7 @@ import { gambar, panggung, putar, type Model, type Shot } from './panggung'
 import refAlap from '../../docs/pesawat/ref-alap.webp?inline'
 import refPipit from '../../docs/pesawat/ref-pipit.webp?inline'
 
-const { list, shoot, blueprint } = panggung(), of = (id: string) => list.find(p => p.id === id)!
+const { list, shoot, blueprint, pipitBening } = panggung(), of = (id: string) => list.find(p => p.id === id)!
 const gl = new THREE.WebGLRenderer({ antialias: false }); gl.setPixelRatio(1)
 
 // --- isi halaman
@@ -32,10 +32,13 @@ for (const p of LIST) {
   tabs.forEach((b, i) => b.addEventListener('click', () => { s.shot.models = [made[i] ??= of(p.id).looks[i][1]()]; tabs.forEach((x, k) => x.setAttribute('aria-pressed', String(k === i))); s.dirty = true }))
   blueprint(gl, $('.sheet canvas', root), of(p.id).geo(), ['Atas', 'Samping', 'Depan'])
 }
+// dua kaca Pipit, berputar bersama
+const putarKaca: Shot = { models: [of('pipit').looks[0][1]()], yaw: 0.75, pitch: 0.3, zoom: 1.18 }, ungu = stage($('[data-id=kaca-ungu]'), putarKaca), bening = stage($('[data-id=kaca-bening]'), { ...putarKaca, models: [pipitBening()] })
 stage($('[data-id=penjaga]'), { models: [of('penjaga').looks[0][1]()], yaw: 0.6, pitch: 0.2 })
 let last = performance.now(), turn = 0
 requestAnimationFrame(function frame(now) {
   requestAnimationFrame(frame); const dt = Math.min(0.1, (now - last) / 1000); if (dt < 1 / 32) return; last = now; turn += dt
+  const [from, to] = bening.idle < ungu.idle ? [bening, ungu] : [ungu, bening]; to.shot.yaw = from.shot.yaw; to.shot.pitch = from.shot.pitch; to.idle = from.idle; to.dirty ||= from.dirty
   for (const s of stages) gambar(gl, s, dt, turn)
 })
 

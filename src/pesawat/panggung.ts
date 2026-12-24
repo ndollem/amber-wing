@@ -6,8 +6,8 @@ import { RES, jetGeometry, makeJet, soloOutline, type Skin } from '../jet'
 import { hullMat, seed } from '../story/m21/view'
 import { hauler } from '../story/m22/view'
 import { buildBrush, type World } from '../world'
-import { EKOR, USULAN, type Usulan } from './bentuk'
-import { cat } from './cat'
+import { EKOR, USULAN, kacaPipit, type Usulan } from './bentuk'
+import { cat, kacaBening } from './cat'
 
 export type Model = { root: THREE.Group; tick?: (t: number) => void }
 export interface Shot { models: Model[]; yaw: number; pitch: number; gap?: number; bg?: 'sky' | 'paper'; zoom?: number; /** belum terbuka: hanya siluet */ dark?: boolean }
@@ -76,6 +76,11 @@ function build() {
 
   // --- isi halaman
 
+  /** contoh untuk dibandingkan: Pipit parkir dengan kaca tembus pandang */
+  function pipitBening(): Model {
+    const root = new THREE.Group(), g = geoOf(USULAN.pipitBening), glass = new THREE.Mesh(kacaPipit(), kacaBening(U)); glass.renderOrder = 2
+    root.add(new THREE.Mesh(g, cat(U, USULAN.pipitBening, RED)), new THREE.Mesh(g, soloOutline(U)), glass); return { root: center(root, geoOf(USULAN.pipit), 1) }
+  }
   const list: Pesawat[] = [
     { id: 'pipit', misi: ['1.1', '1.2'], terbang: true, geo: () => geoOf(USULAN.pipit), looks: [['Bayu', () => jet('pipit', RED, true)]] },
     { id: 'alap', misi: ['1.3', '1.4', '1.5', '2.1', '2.2', '2.4'], terbang: true, geo: jetGeometry, looks: [['Bayu', () => jet('alap')], ['Raka', () => jet('senior', EKOR.Raka)], ['Gilang', () => jet('senior', EKOR.Gilang)], ['Togar', () => jet('senior', EKOR.Togar)]] },
@@ -83,7 +88,7 @@ function build() {
     { id: 'angkut', misi: ['2.2'], terbang: false, geo: () => geoOf(USULAN.angkut), looks: [['1', () => angkut('#cf4a3a')], ['2', () => angkut('#e9a93b')], ['3', () => angkut('#3f93c9')]] },
     { id: 'penjaga', misi: ['2.1', '2.2', '2.3', '2.4'], terbang: false, geo: () => seedGeo(), looks: [['', penjaga]] },
   ]
-  return { list, shoot, blueprint, jet }
+  return { list, shoot, blueprint, pipitBening }
 }
 
 export interface Stage { cv: HTMLCanvasElement; shot: Shot; seen: boolean; idle: number; dirty: boolean }

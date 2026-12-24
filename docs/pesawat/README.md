@@ -20,3 +20,5 @@ Di `acuan-empat-jet.png` urutannya dari kiri: Bayu, Raka, Gilang, Togar. Baris a
 - ANGKUT: `fat olive-khaki transport plane, high straight tapered wing with four propellers, violet cockpit glass, a row of small lit windows, upswept tail, one coloured band around the body and the same colour on the fin tip.`
 
 Bentuk usulan yang dipakai ada di `src/pesawat/bentuk.ts`, catnya di `src/pesawat/cat.ts`. Alap tetap di `src/jet.ts`. Hanggar di game (`src/story/hanggar.ts`) dan halaman bentuk pesawat memakai model yang sama lewat `src/pesawat/panggung.ts`. Lembar acuan dibuat ulang dengan `npm run pesawat` lalu `node tools/acuan.cjs docs/pesawat`.
+
+Contoh kaca Pipit yang tembus pandang (`pipitBening` di `src/pesawat/panggung.ts`) hanya ada di halaman bentuk pesawat, menunggu pilihan pemilik game. Game tetap memakai kaca ungu pekat.
