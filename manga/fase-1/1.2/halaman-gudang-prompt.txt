@@ -1,0 +1,51 @@
+Amber Wing, misi 1.2 "Nilai Amber": halaman 1 dari 3, "Tengah malam di hanggar, lalu papan nilai", 9 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-1/1.2/halaman-gudang.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/gilang.png : GILANG. Hanya untuk bentuk bayangannya: kurus, topi terbalik.
+- manga/desain/togar.png : TOGAR. Hanya untuk bentuk bayangannya: paling besar.
+- manga/fase-1/1.1/lembar-2.png : GAYA GAMBAR dan energi halamannya.
+- manga/fase-1/1.2/tata-letak-gudang.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+- BAYU: patched leather cap, big round goggles, violet uniform of his sheet, bare hands. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- THE TWO THIEVES in panels 2 to 7 are seen ONLY as black shadows, hands or boots. Never a face, never a coloured figure.
+- THE MISSILES: slim harmless training missiles, light grey with one orange ring.
+
+MOOD OF THIS PAGE: Panels 1 to 7: a crime at midnight, cold neon light, black shadows, funny and tense at once. Panels 8 and 9: the next day at sunset, huge, warm and lonely.
+
+PANEL 1 (left, top, slanted panel). MIDNIGHT. Camera lies in the grass outside, a cricket's eye view, wide lens, tilted 6 degrees. FRONT: huge dark crimson grass blades and one cricket. MIDDLE: a hangar door half open like a mouth, a hard slice of cold neon light falling out of it onto the ground. BACK: black night.
+
+PANEL 2 (centre, top, slanted panel). TWO SHADOWS. Camera on the hangar floor looking up a corrugated metal wall, wide lens, tilted 10 degrees. The whole wall is a stage for two black shadows bent by the ribs of the metal: one skinny with a backwards cap brim, one enormous, whose head bends over onto the ceiling. FRONT: the lower edge of a missile rack. Above: one buzzing neon tube, half dead.
+
+PANEL 3 (right, top, slanted panel). THE THEFT. Extreme close-up along the rail of the rack, camera right at the nose of a slim training missile coming at us. FRONT: the missile tip, huge. MIDDLE: skinny fingers easing it off its hooks, tense, two still on the hook. BACK: the thin shadow bent over it. No face.
+
+PANEL 4 (left, middle, slanted panel). THE BIG ONE IS AFRAID. Camera low behind a stack of crates. On the wall the enormous shadow holds a missile in both arms like a baby, shoulders pulled up to the ears, head twisted toward the door. A drop of sweat flies off the shadow. FRONT: only the tip of a very big boot, toes turned inward.
+
+PANEL 5 (centre, middle, slanted panel). THE THIN ONE LAUGHS. Camera on the floor at one end of the wall, extreme wide lens, so the shadow stretches diagonally across the whole panel like rubber: the skinny figure strides away, missile on its shoulder, head thrown back in a snort of laughter, cap brim pointing backwards. BREAKOUT: the shadow of the missile pokes out over the RIGHT border.
+
+PANEL 6 (right, middle, slanted panel). ALONE. Camera inside the rack looking out between the hooks. FRONT: two empty hooks, still swinging, sharp and large. BACK: on the wall the enormous shadow all alone, arms hanging, head sunk, very still, small under the big wall.
+
+PANEL 7 (left, bottom, round panel). LIGHTS OUT. Round panel. Extreme close-up of a very large hand on an old round light switch, thumb hesitating, the last cold light on the knuckles, everything else already black.
+
+PANEL 8 (centre, bottom, slanted panel). TWENTY GREEN, ONE AMBER. The biggest panel. Camera on the floor of a gigantic empty assembly hall, behind BAYU's heels, looking steeply up, extreme wide lens. BACK: a scoreboard as high as a house leans over us: a full row of twenty small green lamps, and at the very end one amber lamp, larger and warmer. MIDDLE: BAYU from behind, small, head bent back, his long shadow running toward us. Sunset light cuts through tall windows in slanted bars full of dust.
+
+PANEL 9 (right, bottom, slanted panel). HIS LAMP. Close-up from below his chin, tilted 12 degrees. The single amber lamp burns twice, once in each goggle lens, all the green lamps are only a blur at the rim. Mouth pressed thin, jaw tight, he swallows.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 9, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, wajah pencurinya terlihat, lampu ambernya lebih dari satu, mata Bayu terlihat, atau tangan salah. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/1.2/halaman-gudang.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

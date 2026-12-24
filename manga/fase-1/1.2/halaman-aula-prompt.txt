@@ -1,0 +1,54 @@
+Amber Wing, misi 1.2 "Nilai Amber": halaman 2 dari 3, "Mayor Wulan, dan sebuah foto", 9 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-1/1.2/halaman-aula.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/desain/wulan-marsekal.png : MAYOR WULAN, separuh kiri. Marsekal tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/gilang.png : GILANG.
+- manga/fase-1/1.1/lembar-1.png : hanya foto lama di panel pertama. Fotonya harus sama.
+- manga/fase-1/1.1/lembar-2.png : GAYA GAMBAR dan energi halamannya.
+- manga/fase-1/1.2/tata-letak-aula.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering except the handwriting in panel 8.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+- MAYOR WULAN: exactly her sheet, dark violet officer's uniform, very tight bun, clipboard.
+- BAYU: patched leather cap, big round goggles, violet uniform of his sheet, bare hands. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- GILANG: exactly his sheet, backwards cap, undershirt in the locker room, bare hands.
+- THE PHOTO: small, old, water-stained, only the blurred shape of a small child, torn white edge.
+- THE LOCKER ROOM: night, metal lockers, wooden benches, one row of warm yellow lamps, steam rolling in from the showers, wet towels, half a dozen cadets in undershirts and uniform trousers.
+
+MOOD OF THIS PAGE: Panels 1 to 4: the gigantic empty assembly hall at sunset, few words, restrained feelings. Panels 5 to 9: the noisy locker room at night; a private moment is stolen.
+
+PANEL 1 (left, top, slanted panel). HE STANDS IN HER WAY. Camera at hip height right behind MAYOR WULAN, wide lens, tilted 8 degrees. FRONT: her clipboard and dark sleeve, cut by the border, stopping abruptly, papers still swinging. MIDDLE: BAYU has stepped into her path, feet apart, fists closed at his sides, chin up, mouth open in the middle of a question, one eyebrow edge raised above the goggles. BACK: the endless hall, slanted bars of sunset light.
+
+PANEL 2 (centre, top, slanted panel). SHE LOOKS AT THE LAMP. Close-up from below, one half of WULAN's face green from the scoreboard, a thin amber edge on the other. Eyes fixed on something above us, not on BAYU; brow drawn together, lips just parted, the sentence not coming. For one second the strict face is worried.
+
+PANEL 3 (right, top, slanted panel). ALMOST. Extreme close-up at shoulder height. FRONT: the stitched shoulder of BAYU's uniform, huge, like a landscape. ABOVE it WULAN's hand hangs in the air a finger's width away, fingers beginning to close again. Dust glitters in the gap between them.
+
+PANEL 4 (left, middle, slanted panel). GO AND REST. Camera on the floor behind BAYU's boots. FRONT: one boot. BACK: WULAN walks out through a tall blinding doorway, a black figure with one hand deep in her pocket, head turned back over the shoulder, the hint of a smile on the lit cheek.
+
+PANEL 5 (centre, middle, slanted panel). WHAT HE KEEPS. Camera inside the open locker looking out, wide lens. FRONT: a hanging scarf and the locker's edge, dark. MIDDLE: BAYU bent close over his cupped palm, in it the small PHOTO catching the lamp light; his mouth is soft, almost smiling. BACK: the noisy steamy room, blurred, nobody looks at him.
+
+PANEL 6 (right, middle, slanted panel). SNATCHED. Camera straight above, looking down. A skinny arm shoots into the panel from the top and tears the PHOTO out of BAYU's open palm; his fingers close on nothing; his cap and shoulders jerk back. Speed lines of steam. BREAKOUT: the thin wrist and hand with the photo cross the TOP border.
+
+PANEL 7 (left, bottom, slanted panel). HELD TO THE LIGHT. Camera on the floor beside a bench looking up, wide lens. FRONT: GILANG's bare foot and the wood of the bench. ABOVE: GILANG balancing on the bench, arm stretched high, the PHOTO glowing against the yellow lamp, one eye squeezed shut, tongue between his teeth, delighted.
+
+PANEL 8 (centre, bottom, round panel). THE BACK OF THE PHOTO. Round panel. Extreme close-up of yellowed paper between two fingertips. In neat, slightly slanted old-fashioned handwriting it reads exactly: Baju, 6 tahun. Nothing else, no date.
+
+PANEL 9 (right, bottom, slanted panel). THE AUCTIONEER. Camera low in the crowd, between the dark heads and raised fists of laughing cadets in the FRONT. ABOVE them GILANG performs on the bench, mouth wide open, head tilted, one hand on his heart, the other waving the PHOTO; steam and lamp light behind him like a stage.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 9, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, tulisan di foto bukan "Baju, 6 tahun", mata Bayu terlihat, tangan salah, atau ada wajah datar. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/1.2/halaman-aula.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

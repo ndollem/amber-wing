@@ -1,17 +1,16 @@
-Amber Wing, 1.2 Nilai Amber: semua gambar untuk misi ini, 3 lembar.
+Amber Wing, misi 1.2 "Nilai Amber": 3 halaman manga dinamis, 25 panel.
+
+SYARAT: manga/desain/wulan-marsekal.png harus sudah ada di branch codex/manga dan sudah kusetujui. Kalau belum ada, berhenti dan katakan.
 
 BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+Kalau push ditolak karena sesi lain sudah lebih dulu, gabungkan origin/codex/manga lalu push lagi. Jangan force push. Jangan menyentuh manga/fase-2/.
 
-Kerjakan berkas berikut satu per satu, sesuai urutan. Tiap berkas sudah lengkap dengan acuan, isi panel, dan tempat simpannya:
-1. manga/fase-1/1.2/lembar-1-prompt.txt -> manga/fase-1/1.2/lembar-1.png
-2. manga/fase-1/1.2/lembar-2-prompt.txt -> manga/fase-1/1.2/lembar-2.png
-3. manga/fase-1/1.2/lembar-3-prompt.txt -> manga/fase-1/1.2/lembar-3.png
+HALAMAN 1, kerjakan ini saja: manga/fase-1/1.2/halaman-gudang-prompt.txt -> manga/fase-1/1.2/halaman-gudang.png
+Lalu BERHENTI dan tunjukkan gambarnya. Tunggu penilaianku.
+
+Halaman berikutnya, satu per satu, masing-masing hanya setelah aku menulis "lanjut", dan berhenti lagi sesudahnya:
+HALAMAN 2: manga/fase-1/1.2/halaman-aula-prompt.txt -> manga/fase-1/1.2/halaman-aula.png
+HALAMAN 3: manga/fase-1/1.2/halaman-loker-prompt.txt -> manga/fase-1/1.2/halaman-loker.png
 
 ATURAN
-- Lembar yang gambarnya sudah ada dilewati. Jangan membuat ulang.
-- Satu lembar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.
-- Commit dan push setiap satu lembar selesai, supaya tidak hilang kalau terputus.
-- Berhenti di tengah kalau acuannya kurang, atau kalau dua lembar berturut-turut gagal pada kesalahan besar. Katakan sebabnya.
-- Jangan mengubah berkas lain, jangan membuat pull request.
-
-Setelah semua selesai, tunjukkan gambarnya berurutan dan sebutkan kekurangan tiap lembar dalam satu kalimat.
+- Satu gambar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.

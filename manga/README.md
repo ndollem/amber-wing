@@ -34,7 +34,7 @@ Ambil perubahan terbaru dari branch claude/dazzling-ritchie-0w5tpo. Baca manga/f
 |---|---|---|---|---|
 | Prolog | 2 (utuh) ✓ | 18 | [kirim](fase-1/0-prolog/KIRIM-KE-CX.txt) | [suara](fase-1/0-prolog/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/0-prolog/VO.md) |
 | 1.1 Sayap Pinjaman | 5 ✓ | 40 | [kirim](fase-1/1.1/KIRIM-KE-CX.txt) | [suara](fase-1/1.1/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/1.1/VO.md) |
-| 1.2 Nilai Amber | 3 | 29 | [kirim](fase-1/1.2/KIRIM-KE-CX.txt) | [suara](fase-1/1.2/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/1.2/VO.md) |
+| 1.2 Nilai Amber | 3 halaman dinamis | 25 | [kirim](fase-1/1.2/KIRIM-KE-CX.txt) | [suara](fase-1/1.2/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/1.2/VO.md) |
 | 1.3 Tiga Lawan Satu | 3 | 24 | [kirim](fase-1/1.3/KIRIM-KE-CX.txt) | [suara](fase-1/1.3/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/1.3/VO.md) |
 | 1.4 Malam Tanpa Lampu | 2 | 18 | [kirim](fase-1/1.4/KIRIM-KE-CX.txt) | [suara](fase-1/1.4/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/1.4/VO.md) |
 | 1.5 Ujian Akhir | 6 | 56 | [kirim](fase-1/1.5/KIRIM-KE-CX.txt) | [suara](fase-1/1.5/KIRIM-KE-ANTIGRAVITY.txt) · [teks](fase-1/1.5/VO.md) |

@@ -1,0 +1,52 @@
+Amber Wing, misi 1.2 "Nilai Amber": halaman 3 dari 3, "Kembalikan", 7 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-1/1.2/halaman-loker.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/raka.png : RAKA. Tanpa syal di sini.
+- manga/desain/gilang.png : GILANG.
+- manga/desain/togar.png : TOGAR.
+- manga/fase-1/1.1/lembar-1.png : hanya foto lama di panel pertama. Fotonya harus sama.
+- manga/fase-1/1.1/lembar-2.png : GAYA GAMBAR dan energi halamannya.
+- manga/fase-1/1.2/halaman-aula.png : ruang loker, Gilang, dan foto yang harus sama.
+- manga/fase-1/1.2/tata-letak-loker.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+- BAYU: patched leather cap, big round goggles, violet uniform of his sheet, bare hands. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- RAKA: exactly his sheet, but without the scarf, wet hair, undershirt, bare hands.
+- GILANG and TOGAR: exactly their sheets, undershirts.
+- THE PHOTO: small, old, water-stained, only the blurred shape of a small child, torn white edge.
+- THE LOCKER ROOM: night, metal lockers, wooden benches, one row of warm yellow lamps, steam rolling in from the showers, wet towels, half a dozen cadets in undershirts and uniform trousers.
+
+MOOD OF THIS PAGE: It starts at full volume and gets quieter with every panel, until only a dripping tap is left.
+
+PANEL 1 (left, top, slanted panel). EVERYBODY LAUGHS. Camera pushed into the crowd, wide lens, tilted 16 degrees. FRONT: a fist banging a locker door, the metal shaking, and an open laughing mouth cut by the border. MIDDLE: cadets bent double, a towel flying. BACK, small and still between them: BAYU, the only one not moving.
+
+PANEL 2 (right, top, slanted panel). GIVE IT BACK. The biggest panel. Extreme foreshortening, wide lens, camera just above and in front of BAYU: his open right palm reaches up toward us, gigantic, every line of the skin visible, the fingers trembling. BEHIND it, much smaller but sharp, his face: lips barely apart, lower lip unsteady, a hard swallow, the yellow lamp in both lenses. Around him the laughing figures have begun to freeze. BREAKOUT: two fingertips cross the TOP border.
+
+PANEL 3 (left, middle, slanted panel). THE LACES. Camera on the floor in front of a boot, wide lens. FRONT: RAKA's hands on the bootlaces, large, the loop half pulled and frozen. ABOVE, bent over them: RAKA's face in shadow, no scarf, wet hair, jaw set, eyes lifted under the brows toward something across the room. He speaks without raising his head.
+
+PANEL 4 (centre, middle, round panel). HIS SMILE SLIPS. Round panel. GILANG's face very close, tilted: the grin still hangs on one side only, eyes darting to the other side for help, eyebrows up in the middle, a drop of sweat.
+
+PANEL 5 (right, bottom, slanted panel). RAKA STANDS UP. Tall panel. Camera on the wet floor looking steeply up, extreme wide lens, tilted 8 degrees. RAKA towers to the ceiling, his open palm pushed toward us in the FRONT, demanding, steady. His face far above: brows low, nostrils wide, mouth closed hard; he is angry and ashamed at once. BACK: silent cadets in the steam; TOGAR among them stares at his own feet. One drop falls from a tap.
+
+PANEL 6 (left, bottom, slanted panel). RETURNED. Extreme close-up from below: two bare hands meet on the small PHOTO, one gives, one takes, neither lets go yet. BEHIND, out of focus between the wrists, RAKA's face turned hard away, a muscle jumping in his cheek.
+
+PANEL 7 (centre, bottom, slanted panel). TWICE. Camera behind BAYU's elbow. FRONT: his hand pressed flat over the chest pocket, the cloth creased. BACK: down the row of lockers RAKA walks away into the glowing steam, towel over the shoulder, head low. Nobody laughs now.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 7, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, tangan salah, mata Bayu terlihat, Raka memakai syal, atau ada wajah datar. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/1.2/halaman-loker.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
