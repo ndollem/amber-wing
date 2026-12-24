@@ -20,6 +20,8 @@ Aturan: bisa dilewati dengan tahan layar, adegan pendek mulai kurang dari satu d
 
 Aturan kamera dan storyboard di bawah tetap berlaku, sekarang sebagai komposisi panel dan gerak kamera di atasnya. "Potong" berarti pindah panel.
 
+Cutscene biasanya membuka dan menutup misi. Kejadian besar di tengah misi juga boleh memakai panel manga, lalu permainan berlanjut. Yang pertama: 2.1, balkon lantai dua belas (`naskah/vo/2.1-tengah.md`). Saat mengulang dari titik ulang sesudahnya, cutscene ini tidak diputar lagi.
+
 Narator tidak mengubah dialog naskah, tidak menerangkan yang sudah terlihat, dan **tidak pernah berbohong atau membocorkan twist**. Kalau tokoh salah paham, narator hanya mengatakan apa yang terlihat atau apa kata mereka.
 
 ## 2. Tiga aturan kamera

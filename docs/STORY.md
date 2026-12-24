@@ -113,7 +113,7 @@ Kekalahan dan kehilangan.
 | Misi | Lokasi dan suasana | Pesawat | Target | Cerita |
 |---|---|---|---|---|
 | 2.1 Upacara | Ibu kota pesisir, gedung tinggi | Alap tanpa senjata | Lolos hidup-hidup | Kota terbungkus damar dalam semalam. **Cincin pertama muncul** |
-| 2.2 Jembatan Udara | Kaldera Bromo, lautan pasir | Alap bersenjata | Kawal pesawat pengungsi | Musuh lebih mengejar Bayu daripada pesawat pengungsi |
+| 2.2 Jembatan Udara | Kaldera Bromo, lautan pasir | Alap bersenjata | Kawal pesawat pengungsi | Musuh lebih mengejar Bayu daripada pesawat pengungsi. Uap kawah membuat mereka kehilangan jejaknya |
 | 2.3 Labirin Batu | Pulau karst Raja Ampat | Walet (pengintai cepat) | Terbang rendah, jangan terdeteksi | Raka dan Bayu berdua. Raka mengajarkan salam sayap: goyang tiga kali |
 | 2.4 Elang | Akademi terbakar, senja | Alap | Tahan musuh sampai kadet terakhir pergi | Raka bertahan sendirian dan kena |
 

@@ -12,7 +12,7 @@ Spoiler. Cara baca, singkatan, dan tokoh pendukung sama dengan `fase-1.md`. Musu
 
 **Mengajarkan:** cincin dan roll tepat waktu. **Pesawat:** Alap, tanpa senjata. **Tempat:** ibu kota di tepi laut, senja sampai malam.
 **Target:** lolos dari kota hidup-hidup.
-**Jalannya:** babak A terbang menyusuri gedung tinggi menuju pangkalan. Babak B kota mulai terbungkus dari jalanan ke atas, dan ketinggian aman makin tinggi. Babak C keluar lewat celah antargedung sambil dikejar.
+**Jalannya:** babak A terbang menyusuri gedung tinggi menuju pangkalan. Babak B kota mulai terbungkus dari jalanan ke atas, dan ketinggian aman makin tinggi. Di antara babak B dan C ada cutscene manga. Babak C keluar lewat celah antargedung sambil dikejar.
 **Cincin pertama:** waktu melambat, suara lain hilang, dan jendela rollnya dua kali lebih panjang dari biasa. Tidak ada petunjuk tertulis. Kalau gagal, ulang dari situ. Setelah roll berhasil, pengejar mundur beberapa detik.
 **Gagal:** kena, atau tersentuh damar. **Bintang:** semua roll berhasil; terbang di bawah jembatan layang.
 
@@ -102,17 +102,53 @@ Siaran itu tidak terputus dengan bunyi apa pun. Cuma berhenti, seperti orang yan
 >
 > *Lang, don't. You can't land a jet there, and you know it.*
 
-**GILANG** `2.1-13` **[Babak B]** *(tersenyum ke kamera, senyum paling buruk yang pernah ia buat)*
-> Aku cuma mau lewat depan jendelanya, Ka. Biar Ibu tahu aku di sini. // Karam... soal foto itu. Maaf, ya. Fotonya bagus, kok.
+Jet Gilang mulai menjauh di depan pemain. Lalu permainan berhenti, dan halaman manga terbuka.
+
+### Tengah: balkon lantai dua belas (cutscene)
+
+*Sepuluh bagian dengan narator, temponya mendesak. Teks lengkapnya, gaya, dan gambarnya ada di `vo/2.1-tengah.md`.*
+
+Malam. Dari kokpitnya, Gilang cuma melihat satu gedung biru. Ibunya di sana, di lantai dua belas, dan Gilang pernah berjanji.
+
+**GILANG** `2.1-12b` *(kilas balik di balkon, tangannya membentuk pesawat, ibunya tertawa)*
+> Kalau aku lulus, Bu, aku terbang lewat depan jendela.
 >
-> *I'm just going to fly past her window, Raka. So she knows I'm here. // Karam... about that photo. I'm sorry, okay? It's a nice photo.*
+> *When I graduate, Mom, I'll fly right past your window.*
 
-Jet Gilang membelok ke arah gedung biru. Di balkon lantai dua belas berdiri seorang perempuan kecil dengan handuk dapur di bahu. Ia mendongak. Ia melambai. Cahaya amber menyala dari bawah dan menutup keduanya dalam waktu yang sama. Tidak ada ledakan. Jet itu tergantung di udara, terbungkus, tepat di depan balkon.
+Hari ini, ia lulus. Cahaya menyembur dari jalanan dan melompat antar lantai. Tidak ada tempat mendarat. Jet Gilang patah dari barisan.
 
-**TOGAR** `2.1-14` **[Gilang terbungkus]** *(memanggil dengan suara yang makin kecil)*
+**RAKA** `2.1-12c` *(menoleh cepat, matanya membesar)*
+> Lang, mau ke mana?!
+>
+> *Lang, where are you going?!*
+
+**GILANG** `2.1-12d` *(tersenyum, bibirnya gemetar)*
+> Sekali ini saja, Ka. Biar Ibu tahu aku di sini.
+>
+> *Just this once, Raka. So she knows I'm here.*
+
+**GILANG** `2.1-13` *(terburu-buru, seperti takut radionya putus)*
+> Karam, soal foto itu... maaf, ya!
+>
+> *Karam, about that photo... I'm sorry, okay!*
+
+Tangan Bayu mencengkeram saku dadanya. Ia tidak sempat menjawab.
+
+Di balkon lantai dua belas berdiri seorang perempuan kecil dengan handuk dapur di bahu. Ia mendengar jet itu, dan mendongak. Jet itu jauh, lalu dekat, lalu makin dekat. Di bawah balkon, cahaya melompat ke lantai enam, delapan, sepuluh.
+
+**RAKA** `2.1-13b` *(wajahnya memucat, telapak tangannya menghantam kaca, lalu suaranya pecah)*
+> Lang, naik! Naik sekarang! // Lang, tolong!
+>
+> *Lang, climb! Climb, now! // Lang, please!*
+
+Ibunya tidak lari. Ia melambai dengan tangan kanan. Di balik kaca, Gilang mengangkat tangan kirinya. Tepat di depan balkon, cahaya itu menerjang dan menutup keduanya pada saat yang sama. Tidak ada ledakan. Jet itu tergantung di udara, keemasan, dan tangan mereka masih terangkat.
+
+**TOGAR** `2.1-14` *(cahaya itu memantul di kaca kokpitnya, suaranya makin kecil)*
 > Lang? Lang, sudah, jangan bercanda. Lang...?
 >
 > *Lang? Lang, come on, quit joking. Lang...?*
+
+Air mata Raka jatuh, dan ia tidak menyekanya. Di sampingnya, Bayu gemetar. Di barisan mereka sekarang ada satu tempat kosong. Cahaya itu belum berhenti. Permainan berlanjut.
 
 ### Babak C: cincin
 
@@ -169,8 +205,10 @@ Bayu menoleh ke belakang sekali lagi. Di kaca kokpitnya, pantulan kota yang meny
 **Mengajarkan:** mengawal dan memancing musuh. **Pesawat:** Alap bersenjata. **Tempat:** kaldera Bromo, lautan pasir, fajar berkabut.
 **Target:** tiga pesawat angkut berisi pengungsi menyeberangi kaldera. Minimal dua harus sampai.
 **Jalannya:** gelombang pertama menyerang seperti biasa. Lalu terlihat polanya: musuh selalu berbelok ke arah Bayu. Makin dekat Bayu dengan pesawat angkut, makin besar bahayanya. Pemain harus menjauh dan memancing mereka ke kawah.
+**Uap kawah:** kawah menyemburkan uap berkala. Musuh yang mengejar Bayu ke dalam uap kehilangan jejaknya dan pergi. Itulah "petak umpet" yang disebut Laras di `2.2-14`.
+**Bayu bisa terbungkus:** tembakan musuh yang tidak dihindari membungkus jetnya sedikit demi sedikit, sampai ia berhenti di udara.
 **Kalau satu pesawat hilang,** selalu pesawat ketiga. Kapten Laras dan Sekar ada di pesawat pertama.
-**Gagal:** dua pesawat angkut terbungkus. **Bintang:** ketiganya selamat; memancing lima musuh sekaligus.
+**Gagal:** dua pesawat angkut terbungkus, atau Bayu sendiri terbungkus (Kadet kena 4 kali, Pilot dan Ace 3 kali). **Bintang:** ketiganya selamat; memancing lima musuh sekaligus.
 
 ### Buka: landasan darurat di kaki gunung, sebelum fajar
 

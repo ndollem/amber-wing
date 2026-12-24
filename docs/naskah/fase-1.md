@@ -251,6 +251,11 @@ Pantai panjang dengan bangkai truk dan menara kayu bercat putih merah. Kabut tip
 >
 > *Five targets, and you have six missiles. That means you get to miss once. // Don't make me regret being generous.*
 
+**WULAN** `1.2-04b` **[Mulai, lintasan rendah]** *(matanya sudah kembali ke catatan, seolah hal itu sudah jelas)*
+> Masuknya terbang rendah, lewati gerbangnya satu per satu. // Dua sasaran bergerak. Musuh juga tidak akan diam menunggu kalian.
+>
+> *Come in low, and take the gates one by one. // Two of the targets move. The enemy won't sit still for you either.*
+
 **SEKAR** `1.2-05` **[Kamera atas]** *(di layar, bayangan Pipit meluncur di atas pasir seperti ikan)*
 > Coba lihat dari atas, lebih gampang. Geser bidikannya pelan-pelan, lalu lepas jarimu.
 >
