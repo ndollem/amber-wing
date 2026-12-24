@@ -1,4 +1,4 @@
-// Uji sentuh mode cerita di viewport HP, dari layar judul sampai layar hasil: node tools/misi.cjs <outDir> [awal gagal tamat dua duaTamat tiga tigaTamat empat empatTamat lima limaTamat meja kota kotaTamat udara udaraTamat batu batuTamat elang elangPilih elangHP elangGagal elangBalik elangAkhir elangTamat gilang gilangUlang tengah tengahUlang prolog manga satu]
+// Uji sentuh mode cerita di viewport HP, dari layar judul sampai layar hasil: node tools/misi.cjs <outDir> [awal gagal tamat dua duaTamat tiga tigaGagal tigaTamat empat empatTamat lima limaTamat meja kota kotaTamat udara udaraTamat batu batuTamat elang elangPilih elangHP elangGagal elangBalik elangAkhir elangTamat gilang gilangUlang tengah tengahUlang prolog manga satu]
 // Bagian-bagiannya berjalan bersamaan di halaman terpisah: alur awal, gagal lalu ulang, dan tamat.
 const { chromium, devices } = require('playwright')
 ;(async () => {
@@ -68,10 +68,13 @@ const { chromium, devices } = require('playwright')
   }
   // 1.3 dengan jari: roll jalan saat ditekan ketika misil dekat, flare menipu misil, lalu diam sampai kena tiga kali
   const tiga = async () => {
-  const { p, shot, check, loaded, touch, read, until, btn } = await page()
-  await p.goto(`${srv.url}?misi=1.3&langsung=1&cepat=3`); await loaded(); await until('1.3 mulai, misil pertama datang', s => s.shots === 1 && s.hp === 3); check('tidak ada misil dan kamera atas', !(await p.locator('#missile').isVisible()) && !(await p.locator('#view').isVisible())); await shot('21-spion')
+  const { p, shot, check, loaded, touch, until } = await page() // laju normal: jendela lampu hijau harus cukup untuk jempol
+  await p.goto(`${srv.url}?misi=1.3&langsung=1`); await loaded(); await until('1.3 mulai, misil pertama datang', s => s.shots === 1 && s.hp === 3); check('tidak ada misil dan kamera atas', !(await p.locator('#missile').isVisible()) && !(await p.locator('#view').isVisible())); await shot('21-spion')
   await p.waitForSelector('#fire.now', { timeout: 60000 }); const r = await p.locator('#fire').boundingBox(); await touch('touchStart', [{ x: r.x + 40, y: r.y + 40, id: 2 }]); await until('Roll saat lampu hijau = lolos', s => s.dodged === 1); await touch('touchEnd', [])
-  await until('misil kedua datang', s => s.tti < 9, 60000); await p.tap('#flare'); await until('flare menipu misil', s => s.flares === 2 && s.hits === 0 && s.tti === 9)
+  await until('misil kedua datang', s => s.tti < 9, 60000); await p.tap('#flare'); await until('flare menipu misil', s => s.flares === 2 && s.hits === 0 && s.tti === 9); await p.close()
+  }
+  const tigaGagal = async () => {
+  const { p, shot, check, loaded } = await page(); await p.goto(`${srv.url}?misi=1.3&langsung=1&cepat=3`); await loaded()
   await p.waitForSelector('#ms-screen.bad', { timeout: 100000 }); check('gagal setelah kena tiga kali', /Kena tiga kali/.test(await p.textContent('#ms-screen'))); await shot('22-kena'); await p.close()
   }
   const tigaTamat = async () => {
@@ -270,7 +273,7 @@ const { chromium, devices } = require('playwright')
   await p.goto(`${srv.url}?mode=cerita&cs=1.1-buka`); await p.waitForFunction(() => /Memuat adegan [1-9]/.test(document.querySelector('.mg-text')?.textContent), null, { timeout: 30000 }); await shot('92-memuat'); await p.waitForFunction(() => Number(document.querySelector('.cs-root')?.dataset.t) > 0.5, null, { timeout: 60000 }); check('jaringan 10 Mbps: tetap diputar, bukan teks', await p.locator('.cs-box').count() === 0); await net.send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 })
   await p.route('**/lembar-1.webp', q => q.abort()); await p.goto(`${srv.url}?mode=cerita&cs=1.1-buka`); await loaded(); await p.waitForSelector('.cs-box', { timeout: 30000 }); check('gambar gagal dimuat = teks', /paling ujung|Karam/.test(await p.textContent('.cs-box'))); await p.close()
   }
-  const semua = { awal, gagal, tamat, dua, duaTamat, tiga, tigaTamat, empat, empatTamat, lima, limaTamat, meja, kota, kotaTamat, udara, udaraTamat, batu, batuTamat, elang, elangPilih, elangHP, elangGagal, elangBalik, elangAkhir, elangTamat, gilang, gilangUlang, tengah, tengahUlang, prolog, manga, satu }, pilih = process.argv.slice(3)
+  const semua = { awal, gagal, tamat, dua, duaTamat, tiga, tigaGagal, tigaTamat, empat, empatTamat, lima, limaTamat, meja, kota, kotaTamat, udara, udaraTamat, batu, batuTamat, elang, elangPilih, elangHP, elangGagal, elangBalik, elangAkhir, elangTamat, gilang, gilangUlang, tengah, tengahUlang, prolog, manga, satu }, pilih = process.argv.slice(3)
   await Promise.all((pilih.length ? pilih.map(n => semua[n]) : Object.values(semua).filter(f => ![manga, tengah, tengahUlang, prolog, satu].includes(f))).map(f => f().catch(e => { console.log('GAGAL', f.name, e.message); bad.push(f.name) })))
   console.log('galat:', bad); await b.close(); srv.close(); process.exit(bad.length ? 1 : 0)
 })()
