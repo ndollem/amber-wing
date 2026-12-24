@@ -1,0 +1,64 @@
+Amber Wing, misi 1.5 "Ujian Akhir": halaman 1 dari 5, "Kerah yang terlalu sempit", 8 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-1/1.5/halaman-cermin.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/desain/raka.png : RAKA.
+- manga/desain/wulan-marsekal.png : MARSEKAL, separuh kanan. Mayor Wulan tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang. Hanya untuk topi dan kacamatanya di panel 7.
+- manga/fase-1/1.2/halaman-aula.png : GAYA GAMBAR dan energi halamannya. Tempatnya tidak dipakai.
+- manga/fase-1/1.5/tata-letak-cermin.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- RAKA: exactly his sheet, but in an immaculate dark violet dress uniform with a stiff high collar, red scarf, bare hands. No scar on his face.
+- THE MARSHAL: exactly his sheet, dark uniform with red piping, peaked cap, one dark glove, cane. Same nose and same chin as RAKA.
+- THE DRESSING ROOM: dark smooth wood, one tall mirror, cold morning light. No text.
+
+MOOD OF THIS PAGE: Panels 1 to 6: a cold elegant room in the morning; a son who wants to be seen. Panels 7 and 8: two silent pictures at night after the rain, nobody there.
+
+PANEL 1 (left, top, slanted panel). THE COLLAR. Camera flat on the floor of the officers' dressing room, extreme wide lens. The MARSHAL towers up to the ceiling, seen half from behind; both his arms, complete from shoulder to fingers, reach forward to the collar of RAKA, who stands facing us in his dress uniform, chin forced up, swallowing, and for the first time looks small. The gloved and the bare hand touch only the collar. BEHIND: plain dark wood and one tall window with cold morning light at the side.
+MOVES: the MARSHAL with both arms, as one piece; RAKA's head; RAKA's body.
+
+PANEL 2 (right, top, slanted panel). HE LOOKS AT THE COLLAR. Close two-shot from slightly below, tilted 8 degrees. RIGHT, larger: the MARSHAL's head and shoulders, chin raised, eyes lowered to the collar like a man checking a machine. LEFT: RAKA smiling openly, almost like a boy, eyebrows up, eyes searching for his father's eyes and not finding them. A clear gap of plain dark wall between the two faces.
+MOVES: the MARSHAL's head and shoulders, as one piece, he will step back; RAKA's head.
+
+PANEL 3 (left, middle, slanted panel). CALL ME MARSHAL. Camera behind RAKA's shoulder, which fills the lower left corner in FRONT, dark. BACK: a tall doorway full of blinding plain light; in it the MARSHAL from behind, black, upright, cane in hand, already leaving, head not turned.
+MOVES: the MARSHAL with his cane, as one piece, in front of the plain light; the door, one smooth slab at the right edge of the light; RAKA's shoulder.
+
+PANEL 4 (centre, middle, slanted panel). THE SMILE STAYS. RAKA's face and shoulders in the tall mirror, straight from the front, very close, plain dark room behind. One half of the smile is still on his mouth; the eyes are already empty. Collar buttoned too tight.
+MOVES: his head; his shoulders.
+
+PANEL 5 (right, middle, slanted panel). THE SMILE IS GONE. The TWIN of panel 4: the same panel shape and size, the same camera, the same head, hair, scarf, collar and light in exactly the same place and size. Only the face has changed: the mouth has fallen, the lips pressed together, the lids half lowered, the lower lip not quite steady.
+MOVES: his head; his shoulders.
+
+PANEL 6 (left, bottom, slanted panel). TOO TIGHT. Extreme close-up of RAKA's throat and stiff collar from slightly below, plain shadow behind. The round metal button and its buttonhole are clearly visible, still closed. A thin red mark on the skin above the collar edge. From below comes his own bare right hand, whole hand and wrist, thumb and index finger one finger's width in front of the button.
+MOVES: the hand with wrist, as one piece; the two sides of the collar; the button.
+
+PANEL 7 (centre, bottom, slanted panel). THE CAP. A silent still life at night after the rain, camera at bench height. BAYU's old leather cap with the goggles lies on the end of an empty wooden bench, both ear flaps hanging over the edge, one drop swelling at the tip of a flap; far below a small round puddle on the smooth floor. Plain cold violet dark behind. Nobody there.
+MOVES: each hanging ear flap; the drop; the rings in the puddle.
+
+PANEL 8 (right, bottom, slanted panel). THE BUCKET. A silent still life at night after the rain, camera just above the rim. The dented metal bucket once used for washing an old plane stands alone on wet empty ground, filled to the brim; on the round water surface one last ring is spreading. Plain dark ground around it. Nobody there.
+MOVES: the rings on the smooth water; the reflection of one lamp.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 8, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, tangan atau kaki salah atau tidak tersambung ke badannya, panel 4 dan 5 tidak kembar, atau kancing kerahnya tidak terlihat. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/1.5/halaman-cermin.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

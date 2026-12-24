@@ -1,0 +1,67 @@
+Amber Wing, misi 1.5 "Ujian Akhir": halaman 3 dari 5, "Dua bayangan yang sama besar", 9 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-1/1.5/halaman-hujan.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/desain/raka.png : RAKA.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/fase-1/1.2/halaman-aula.png : GAYA GAMBAR dan energi halamannya. Tempatnya tidak dipakai.
+- manga/fase-1/1.5/tata-letak-hujan.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet uniform, amber band on his LEFT upper arm, bare hands. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- RAKA: exactly his sheet, soaked violet flight uniform, wet messy hair, soot on his cheeks, red scarf, bare hands. No scar on his face.
+- NO AIRCRAFT SHAPE: only landing lights and smoke in the rain.
+- RAIN: heavy, slanted, drawn as separate thin strokes over plain dark violet sky; smooth black puddles.
+
+MOOD OF THIS PAGE: Night-dark afternoon, heavy rain, shame and relief. It begins loud and ends with two hands.
+
+PANEL 1 (left, top, slanted panel). TWO CAME BACK. Camera lying on the wet runway, a puddle in FRONT. Heavy slanted rain, almost dark. Two pairs of landing lights come toward us side by side, very low, blurred by rain; thick black smoke drags behind them. The aircraft themselves are swallowed by rain and glare: no wings, no tails, no recognisable shape. Their light lies as long trembling strips on the smooth wet ground.
+MOVES: each pair of lights; each cloud of smoke, over plain dark sky; the reflections.
+
+PANEL 2 (centre, top, slanted panel). HIS KNEES GIVE IN. Camera in a puddle, wide lens, tilted 12 degrees. RAKA, soaked, soot on his cheeks, red scarf half undone and hanging, is just falling to his knees toward us: one knee already in the water, the other leg bending under him, both complete, one open hand reaching for the ground. Water bursts up in clean separate drops. Plain rain-dark sky.
+MOVES: RAKA, complete; the hanging scarf; the splash.
+
+PANEL 3 (right, top, slanted panel). RUNNING. Camera on the ground, wide lens. BAYU runs straight toward us through the rain, one boot huge in FRONT just above the water, the other leg behind him, both legs complete to the hip, arms pumping, ear flaps flying, mouth open calling. Plain rain-dark sky behind him.
+MOVES: BAYU, complete; the two ear flaps; the splash under his boot.
+
+PANEL 4 (left, middle, slanted panel). THE SAME SIZE. The biggest panel, and the only level shot of the page. Lightning turns the whole sky into one plain pale violet-white surface. In front of it two pure black silhouettes kneel face to face in the water, exactly the same size: LEFT one with messy hair and a hanging scarf, head bowed; RIGHT one with cap and goggles. A clear gap of light between them. Their reflections lie in the smooth black water.
+MOVES: each silhouette; the reflections; the rain.
+
+PANEL 5 (centre, middle, slanted panel). BECAUSE OF ME. Close-up from the puddle straight up into RAKA's bowed face. Wet hair hangs down toward us, rain runs off his nose and chin, soot, eyes red and lowered, mouth twisted by the words. Plain dark sky.
+MOVES: his head; three hanging strands of hair; the drops.
+
+PANEL 6 (right, middle, slanted panel). IN THE WATER. Camera straight above a puddle. In the dark smooth water RAKA's reflected face, broken by rings of rain. Across it floats the red scarf, complete, in one long loose curve. From the TOP border comes BAYU's bare hand with forearm; thumb and fingers are one finger's width from the end of the scarf.
+MOVES: the scarf, over the smooth water; the hand with forearm, as one piece; the rings.
+
+PANEL 7 (left, bottom, slanted panel). CROOKED AND MESSY. Close two-shot from slightly below, tilted 7 degrees. RIGHT: BAYU, leaning in, lays the dripping red scarf around RAKA's neck with both bare hands, forearms complete, fingers closed around the two ends; mouth busy and gentle, as if dressing a child. LEFT: RAKA, stunned, lips parted, looking at him for the first time. Plain rain-dark sky between and behind them.
+MOVES: BAYU's two hands with the scarf ends, as one piece; each head; water running from the scarf.
+
+PANEL 8 (centre, bottom, slanted panel). COME INSIDE. Camera at RAKA's eyes, looking up from the ground, extreme foreshortening. FRONT, gigantic: BAYU's open bare right hand reaches down to us, palm up, whole hand and forearm, rain bouncing off the fingers. ABOVE it, much smaller: BAYU standing, bent toward us, a small tired smile. Plain rain-dark sky.
+MOVES: the arm with hand, as one piece from the shoulder; BAYU's head; the rain.
+
+PANEL 9 (right, bottom, round panel). HE TAKES IT. Round panel, extreme close-up against plain darkness. Two wet bare right hands meet: BAYU's from the upper right, RAKA's with a violet dress cuff from the lower left, both with wrist and forearm up to the border, thumbs open, one finger's width before they close around each other.
+MOVES: each hand with forearm, as one piece.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 9, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, tangan atau kaki salah atau tidak tersambung ke badannya, mata Bayu terlihat, dua siluet di panel 4 tidak sama besar, atau bentuk pesawatnya terlihat. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/1.5/halaman-hujan.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

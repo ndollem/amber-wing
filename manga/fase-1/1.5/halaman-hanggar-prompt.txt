@@ -1,0 +1,67 @@
+Amber Wing, misi 1.5 "Ujian Akhir": halaman 2 dari 5, "Lelucon yang salah pesawat", 8 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-1/1.5/halaman-hanggar.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/desain/gilang.png : GILANG.
+- manga/desain/togar.png : TOGAR.
+- manga/desain/raka.png : RAKA. Di sini memakai helm.
+- manga/desain/wulan-marsekal.png : MAYOR WULAN (kiri) dan MARSEKAL (kanan).
+- manga/fase-2/2.1-tengah/halaman-berangkat.png : hanya helm RAKA. Tempat dan jetnya tidak dipakai.
+- manga/fase-1/1.2/halaman-aula.png : GAYA GAMBAR dan energi halamannya. Tempatnya tidak dipakai.
+- manga/fase-1/1.5/tata-letak-hanggar.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- GILANG and TOGAR: exactly their sheets, violet work uniforms in panels 1 to 5, bare hands.
+- NO AIRCRAFT SHAPE: the aircraft is never shown from outside, not even as a silhouette. Only the inside of the cockpit glass and the glow of the exhaust.
+- MAYOR WULAN and THE MARSHAL: exactly their sheets, dress uniform.
+- THE PARADE GROUND: a clear morning after the storm, smooth amber sky without clouds, violet shadows, hundreds of cadets in violet dress uniform in perfect rows, drawn as calm simple shapes. Never a blue sky. Only panels 6 to 8.
+
+MOOD OF THIS PAGE: Panels 1 to 5: a busy dark hangar before a storm; a joke that turns into horror in one second. Panels 6 to 8: the next morning on the parade ground, a silence nobody dares to break.
+
+PANEL 1 (left, top, slanted panel). THE JOKE. GILANG close, chest to cap, camera slightly below his chin, leaning toward us: laughing before the joke has even happened, eyes squeezed small with joy, mouth wide open, shoulders up. Low in FRONT his bare right hand slides a pair of pliers into his breast pocket, fingers closed around the red handles, the pocket still open. Plain dark hangar wall behind.
+MOVES: his head; the hand with the pliers, as one piece; his shoulders.
+
+PANEL 2 (centre, top, slanted panel). THE JOKE IS OVER. The TWIN of panel 1: the same panel shape and size, the same camera, the same body, cap, hand and pliers in exactly the same place and size. The mouth is still open from the laugh, but the eyes are now wide open, pupils tiny, eyebrows pushed up in the middle, all colour gone from the cheeks.
+MOVES: his head; his shoulders.
+
+PANEL 3 (right, top, slanted panel). READ IT AGAIN. Camera below, looking up past a sheet of paper, wide lens, tilted 8 degrees. FRONT, large: TOGAR's two big bare hands hold one torn sheet of paper by its lower corners, thumbs in front, both forearms complete; only the blank back of the paper faces us. ABOVE it his broad pale face, eyebrows up in the middle, lips parted, hardly able to say it. Plain dark roof behind.
+MOVES: the paper with both hands, as one piece, over his smooth uniform; his head.
+
+PANEL 4 (left, middle, slanted panel). HE IS IN IT. Camera inside the cockpit behind RAKA's seat, wide lens. FRONT: the back of his white helmet with the red band and his red scarf; his bare right hand raised beside it in a cheerful two-finger wave, whole hand and forearm. Through the smooth clear glass, far below on the plain hangar floor, two tiny figures: GILANG and TOGAR staring up at him. Nothing of the aircraft's outside is visible.
+MOVES: the hand with forearm, as one piece; the helmet; the two tiny figures, together.
+
+PANEL 5 (right, middle, slanted panel). TOO LATE. The biggest panel. Camera in the hot air of the engine blast, looking BACK, extreme wide lens, tilted 12 degrees. GILANG sprints straight toward us, one arm stretched out to us with an open hand, enormous in FRONT, whole arm to the shoulder; mouth screaming, eyes full of tears; his cap has just flown off and hangs in the air behind him. LEFT and RIGHT border: only a glowing orange haze of the exhaust, no aircraft. BACK: the huge open hangar door as one plain shape of black storm sky. BREAKOUT: the fingertips cross the LOWER border.
+MOVES: GILANG, complete; his stretched arm; the flying cap; the orange haze.
+
+PANEL 6 (left, bottom, slanted panel). THE CLAPPING STOPS. Parade ground, morning. Camera at chest height along the front row. FRONT: three pairs of bare hands frozen in the middle of clapping, palms a hand's width apart, each pair with both forearms complete. BEHIND them, sharp in the gap, GILANG with his head bowed low, eyes closed. Plain amber sky.
+MOVES: each pair of hands, over smooth uniforms and sky; GILANG's head.
+
+PANEL 7 (centre, bottom, slanted panel). SHE DOES NOT BLINK. Close-up of MAYOR WULAN from slightly below, at attention in dress uniform, looking straight ahead past us, jaw tight. Her eyes are brim-full of tears that do not fall. Plain amber sky behind.
+MOVES: the light in her wet eyes; her chin and throat; one loose strand of hair.
+
+PANEL 8 (right, bottom, slanted panel). THAT IS ENOUGH. Camera low at the foot of the grandstand, wide lens, tilted 9 degrees. Between rows of seated officers, dark and simple, one man has risen: the MARSHAL, upright, chin raised, one hand on the cane planted in front of him, sun behind his cap, his face half in shadow, mouth just open. Plain amber sky behind his head and shoulders.
+MOVES: the MARSHAL with his cane, as one piece; the seated officers in front of him, as one dark row.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 8, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, tangan atau kaki salah atau tidak tersambung ke badannya, panel 1 dan 2 tidak kembar, atau bentuk pesawatnya terlihat. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/1.5/halaman-hanggar.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
