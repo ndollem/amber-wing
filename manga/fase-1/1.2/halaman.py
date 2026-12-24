@@ -60,7 +60,7 @@ if __name__ == '__main__':
     buat(D, HAL); R = 'manga/fase-1/1.2'
     open(f'{D}/KIRIM-KE-CX.txt', 'w').write(f'''Amber Wing, misi 1.2 "Nilai Amber": 3 halaman manga dinamis, 25 panel.
 
-SYARAT: manga/desain/wulan-marsekal.png harus sudah ada di branch codex/manga dan sudah kusetujui. Kalau belum ada, berhenti dan katakan.
+STATUS: DISETUJUI pemilik game, 2026-12-24, termasuk lembar tokoh manga/desain/wulan-marsekal.png. Boleh dikerjakan, satu halaman saja setiap kali.
 
 BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
 Kalau push ditolak karena sesi lain sudah lebih dulu, gabungkan origin/codex/manga lalu push lagi. Jangan force push. Jangan menyentuh manga/fase-2/.
