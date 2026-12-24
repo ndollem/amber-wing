@@ -244,3 +244,16 @@ Bahannya dijelaskan di `manga/GERAK.md` branch sesi manga. `tools/ambil-manga.py
 **Berat.** Bahannya 34 MB (Prolog 6 MB). Di mesin tanpa kartu grafis: 4 sampai 7 gambar per detik menurut sesi manga, menjadi 18 setelah kanvasnya mengecil sendiri. HP sungguhan belum diukur.
 
 **Diuji.** `satu` di `tools/misi.cjs` memakai bahan asli: paket terpisah, waktu, Lewati, tahan layar, dan pengganti teks.
+
+### 2.4 (2026-12-24)
+**Yang dibuat.** Misi 2.4 utuh dalam tiga babak, dan adegan akhir 3D. Semua baris 2.4-05 sampai 2.4-24 ada di radio sesuai pemicunya. Pembuka dan penutup masih teks.
+
+**Penyesuaian terhadap naskah.**
+- Feri terakhir yang terbungkus juga berarti gagal, karena babak C membutuhkannya.
+- Sekar, Togar, dan Wulan ada di tiga feri yang berbeda. Kalau satu feri terbungkus, penumpangnya sempat pindah, supaya penutupnya tetap benar.
+- Bintangnya disembunyikan sampai tamat, seperti 1.5, karena menyebut salam sayap.
+- Kalau feri pertama atau kedua terbungkus, baris keberangkatannya (2.4-08 atau 2.4-11) tidak terdengar.
+
+**Yang ditemukan tes.** Terbang lurus menjauh sempat dibelokkan kembali ke Raka di tepi peta, sehingga salamnya tertunda. Petanya ternyata menyambung, jadi batasnya sekarang 8 km.
+
+**Belum beres.** Belum dicoba di HP atau Mac sungguhan.

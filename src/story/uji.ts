@@ -25,6 +25,8 @@ import { HABITS as H22, makePilot as pilot22 } from './m22/pilot'
 import { LONG as L23, karst } from './m23/karst'
 import { HABITS as H23, makePilot as pilot23 } from './m23/pilot'
 import { FROM as F23, Sneak } from './m23/sneak'
+import { HABITS as H24, makePilot as pilot24 } from './m24/pilot'
+import { Hold } from './m24/hold'
 import { HABITS as H15, makePilot as pilot15 } from './m15/pilot'
 import { HABITS as H14, makePilot as pilot14 } from './m14/pilot'
 import { HABITS as H13, makePilot as pilot13 } from './m13/pilot'
@@ -186,4 +188,21 @@ for (const level of LEVELS) for (const [name, habit] of Object.entries(H23)) {
     return { ok: e.phase === 'selesai', all, fails, worst: e.worst, hits: e.hits, missed: e.missed, salute: e.replied.filter(Boolean).length, why, bumps }
   }), n = (f: (r: typeof runs[0]) => number) => avg(runs.map(f)).toFixed(1), c = (f: (r: typeof runs[0]) => boolean) => `${runs.filter(f).length}/${runs.length}`
   console.log(pad(level, 7), pad(name, 7), 'pulang', c(r => r.ok), ' lama', n(r => r.all), ' gagal', n(r => r.fails), ' terlihat', n(r => r.worst), ' senggol', n(r => r.hits), ' kena', n(r => r.missed), ' salam', n(r => r.salute), ' ', [...new Set(runs.flatMap(r => r.why))].slice(0, 6).join(' '), '|', [...new Set(runs.flatMap(r => r.bumps))].slice(0, 9).join(' '))
+}
+
+buildWorld(academy)
+console.log('2.4: menahan musuh di atas akademi')
+{
+  const bad: string[] = []; for (const level of LEVELS) for (const from of [0, 1, 2]) { const e = new Hold(level); e.reset(level, from); for (let i = 0; i < 60 * 8; i++) e.step(1 / 60, { x: 0, y: 0, ax: 0, ay: 0, burner: false, top: false, cockpit: false }); if (e.phase !== 'ABC'[from]) bad.push(`${level}/${from}:${e.phase}`) }
+  const e = new Hold('kadet'); e.reset('kadet', 2); for (let i = 0; i < 60 * 230; i++) { e.step(1 / 60, { x: 0, y: 0, ax: 0, ay: 0, burner: false, top: false, cockpit: false }); for (const s of e.ships) if (s.gone && heightAt(s.pos.x, s.pos.z) > -12) bad.push(`kapal kandas ${Math.round(s.pos.x)},${Math.round(s.pos.z)}`) }
+  console.log(`${bad.length ? 'GAGAL' : 'OK   '} mengulang dari tiap babak, dan jalur kapal di air dalam ${[...new Set(bad)].slice(0, 5).join(' ')}`)
+}
+for (const level of LEVELS) for (const [name, habit] of Object.entries(H24)) {
+  const runs = Array.from({ length: ['biasa', 'goyah', 'sendiri'].includes(name) ? 8 : 1 }, (_, k) => {
+    const e = new Hold(level); let fails = 0, near = 1e9; const why: string[] = [], pilot = pilot24(e, habit, { roll: () => { if (e.f.roll()) e.rolled() }, fire: () => { e.fire() } }, k + 1)
+    let bruised = 0, covered = 0; const lostAt: string[] = []; e.on = { lost: n => { lostAt.push(`${n + 1}:${Math.round(e.time)}`) }, fail: () => { fails++; why.push(`${e.phase}@${'ABC'[e.checkpoint]}${Math.round(e.time)}`) }, bruised: () => { bruised++ }, covered: () => { covered++ } }
+    for (let i = 0; i < 60 * 1500 && e.phase !== 'selesai' && fails < 8; i++) { e.step(1 / 60, pilot(1 / 60)); if (e.phase === 'C' && e.time > 40) near = Math.min(near, e.f.pos.distanceTo(e.raka.pos)); if ((e.phase === 'terbungkus' || e.phase === 'habis') && e.t > 1) e.reset(level, e.checkpoint) }
+    return { ok: e.phase === 'selesai', clock: e.clock, fails, lostAt: lostAt, lost: e.lost, wrap: Math.max(...e.ships.map(s => s.wrap)), hits: e.hits, downed: e.downed, saved: e.saved, bruised, covered, replied: e.replied ? 1 : 0, near, why }
+  }), n = (f: (r: typeof runs[0]) => number) => avg(runs.map(f)).toFixed(1), c = (f: (r: typeof runs[0]) => boolean) => `${runs.filter(f).length}/${runs.length}`
+  console.log(pad(level, 7), pad(name, 8), 'selesai', c(r => r.ok), ' lama', n(r => r.clock), ' gagal', n(r => r.fails), ' kapal hilang', n(r => r.lost), ' bungkus', n(r => r.wrap), ' kena', n(r => r.hits), ' jatuh', n(r => r.downed), ' tolong', n(r => r.saved), ' Raka kena', n(r => r.bruised), ' ditutup', n(r => r.covered), ' salam', n(r => r.replied), ' dekat', n(r => Math.min(9999, r.near)), ' ', [...new Set(runs.flatMap(r => r.why))].slice(0, 5).join(' '), '|', [...new Set(runs.flatMap(r => r.lostAt))].slice(0, 6).join(' '))
 }

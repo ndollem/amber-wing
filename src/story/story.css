@@ -218,3 +218,23 @@
 .mode-cerita.ms-sneak.ms-fly #msg { top: auto; bottom: 14px; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 460px); padding: 4px 14px; font-size: 19px; background: #1c1e39e0 }
 .mode-cerita.ms-sneak.ms-fly #msg:empty, .mode-cerita.ms-sneak.ms-ring #msg { display: none }
 .mode-cerita.ms-sneak.ms-film.ms-fly :is(#hp, #bank, #fire, #msg, #rear) { display: none }
+
+/* 2.4: seperti 2.2, ditambah ajakan belok, pengejar Raka, dan kaca spion besar untuk salam terakhir */
+.mode-cerita.ms-hold.ms-fly #ms-hud.on { visibility: hidden }
+.mode-cerita.ms-hold.ms-fly #missile { display: block }
+.mode-cerita.ms-hold.ms-last #missile { display: none }
+.mode-cerita.ms-hold.ms-fly #hp { display: flex; top: 14px }
+.mode-cerita.ms-hold.ms-hunted #rear { display: block; left: 12px; top: 92px; margin: 0; width: 164px; height: 66px }
+.mode-cerita.ms-hold.ms-look #rear { display: block; left: 50%; top: 82px; margin: 0 0 0 -156px; width: 312px; height: 126px }
+.mode-cerita.ms-hold.ms-fly #msg { top: auto; bottom: 14px; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 420px); padding: 4px 14px; font-size: 19px; background: #1c1e39e0 }
+.mode-cerita.ms-hold.ms-fly #msg:empty, .mode-cerita.ms-hold.ms-ring #msg { display: none }
+.ms-convoy i.gone { border-color: #5fe39a; color: #8ff5bb }
+.ms-foe.big { width: 17px; height: 17px; border-width: 3px } .ms-foe.big.harm { background: #ff4a32; box-shadow: 0 0 0 3px #ff4a3260 } .ms-foe.raka { border-color: #ffd766 }
+.ms-tag.help { color: #ffd766; font-size: 15px; font-weight: 700 }
+.ms-tag b { display: block; width: 54px; height: 6px; margin: 2px auto 0; border: 1px solid #f6e7d8; background: linear-gradient(90deg, #ff4326 var(--k, 0%), #1c1e39c0 var(--k, 0%)) } .ms-tag:not(.help) b { display: none }
+.ms-call { position: absolute; left: 27%; top: 62%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 6px 16px; font-size: 26px; font-weight: 700; color: #1c1e39; background: #ffd766; border: 3px solid #1c1e39; animation: ms-nudge .5s infinite alternate }
+.ms-call[hidden] { display: none }
+.mode-cerita.ms-hold .ms-wag { top: 214px }
+@keyframes ms-nudge { to { transform: translate(calc(-50% - 12px), -50%) } }
+.mode-cerita.ms-hold.ms-film.ms-fly :is(#hp, #fire, #missile, #msg, #rear) { display: none }
+.ms-black { position: absolute; inset: 0; background: #0d0c18; opacity: 0 }

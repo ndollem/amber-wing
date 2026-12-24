@@ -6,6 +6,7 @@ import { load as loadM15 } from './m15/main'
 import { load as loadM21 } from './m21/main'
 import { load as loadM22 } from './m22/main'
 import { load as loadM23 } from './m23/main'
+import { load as loadM24 } from './m24/main'
 import type { Key } from '../i18n'
 import type { Level } from '../difficulty'
 import { load as loadM11 } from './m11/main'
@@ -39,7 +40,7 @@ export const MISSIONS: Mission[] = [
   { id: '1.2', load: loadM12 },
   { id: '1.3', load: loadM13 },
   { id: '1.4', load: loadM14 }, { id: '1.5', load: loadM15, secret: true },
-  { id: '2.1', load: loadM21 }, { id: '2.2', load: loadM22 }, { id: '2.3', load: loadM23 }, { id: '2.4' },
+  { id: '2.1', load: loadM21 }, { id: '2.2', load: loadM22 }, { id: '2.3', load: loadM23 }, { id: '2.4', load: loadM24, secret: true },
 ]
 export const phaseOf = (id: MissionId) => id[0] as '1' | '2'
 /** masa uji: semua misi bisa dibuka tanpa menamatkan misi sebelumnya. Kembalikan ke false sebelum rilis */

@@ -4,6 +4,13 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Mode cerita: misi 2.4, penutup Fase 2
+- Misi 2.4 Elang: menahan musuh di atas akademi sampai tiga kapal evakuasi pergi, bersama Raka, lalu meninggalkannya. Fase 2 sekarang bisa dimainkan utuh.
+- Babak A: kapal besar menuju dermaga dan membungkus feri yang sedang diisi. Menara, aula, dan hanggar akademi ikut terbungkus.
+- Babak B: saling menutupi. Kalau Raka dikejar, pemain menembak pengejarnya. Kalau pemain dikejar, Raka meminta belok kiri lalu mengurus pengejarnya.
+- Babak C: tanpa tembakan. Pemain menjauh, Raka memberi salam sayap di kaca spion, dan pemain bisa membalas. Berbalik tidak bisa: jalannya ditutup.
+- Adegan akhir 3D tanpa ledakan. Pertama kali tidak bisa dilewati.
+
 ### Mode cerita: misi 2.3
 - Misi 2.3 Labirin Batu: Bayu dan Raka menyelinap berdua di antara pulau batu, tanpa radio. Batas tingginya adalah radar musuh, dan di bawahnya ada lampu sorot, sulur damar, jembatan batu, serta satu celah yang hanya muat kalau jet miring.
 - Salam sayap: Raka menggoyang sayap di tiap persimpangan, pemain membalas kiri, kanan, kiri. Tidak ada hukuman kalau salah.

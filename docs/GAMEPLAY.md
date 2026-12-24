@@ -321,6 +321,35 @@ Sekitar 4 menit: 16 km pergi, adegan laguna 33 detik, 9 km pulang. Medan di `src
 
 Alamat uji: `?mode=cerita&misi=2.3&langsung=1`. `&jarak=2300` membekukan jalur pergi, `&pulang=11500&cincin=1` jalur pulang saat cincin tampil, `&adegan=16` detik ke-16 di laguna, `&dari=3` mulai dari jalan pulang.
 
+### 2.4 Elang
+Sekitar 5 menit. Medannya pulau akademi dari Fase 1, aturan di `src/story/m24/hold.ts`, bagian per tingkat di kolom `hold` `src/difficulty.ts`. Tiap babak menjadi titik ulang.
+
+| Babak | Lama | Isi |
+|---|---|---|
+| A | 100 detik | Kapal besar (pembungkus) menuju feri yang sedang diisi; yang kecil mengejar Bayu. Kapal pertama berangkat di akhir |
+| B | 104 detik, lalu sekitar 46 detik percakapan Marsekal | Raka dua kali dikejar, dan ia mengajak pemain belok kiri. Kapal kedua berangkat di detik 104 |
+| C | sampai salam selesai | Tidak ada tembakan. Kaca spion membesar setelah 1.500 m dari Raka, lalu adegan akhir 33 detik |
+
+- **Pembungkus** butuh dua misil. Dalam 250 m dari feri, ia membungkusnya sedikit demi sedikit. Setelah satu feri berangkat, yang sudah dekat dermaga mundur.
+- **Raka dikejar:** kalau pengejarnya tidak ditembak tepat waktu, ia kena dan tidak membantu selama 24 detik.
+- **"Kiri!":** belok kiri tegas 0,75 detik, lalu Raka menembak dua pengejar terdekat. Selama ajakan itu tidak ada tembakan baru.
+- **Gagal:** dua feri terbungkus, feri terakhir terbungkus, atau jet pemain terbungkus.
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Feri terbungkus per detik tiap pembungkus | 2,3% | 2,4% | 2,4% |
+| Detik sampai Raka kena | 13 | 13 | 12 |
+| Isi ulang satu misil (detik) | 4 | 3,6 | 3,6 |
+| Jendela roll, sisa waktu (detik) | 0,14-0,95 | 0,18-0,82 | 0,2-0,68 |
+
+| Pilot uji (selesai, rata-rata gagal) | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Biasa | 8/8, 0,5 | 8/8, 0,5 | 4/8, 6,8 |
+| Goyah: reaksi lambat, jarang menembak | 8/8, 0,8 | 1/8, 7,9 | 0/8 |
+| Tanpa menembak, atau tanpa roll | tidak lolos | tidak lolos | tidak lolos |
+
+Alamat uji: `?mode=cerita&misi=2.4&langsung=1`. `&dari=2` mulai dari babak C, `&dari=1&sim=6&tunggu=raka` membekukan gambar saat Raka dikejar (juga `kiri`, `cincin`, `salam`, `balik`), `&dari=2&sim=1&adegan=15` detik ke-15 adegan akhir.
+
 ## Mode ngarai
 
 Angka rasa ada di `src/canyon/tune.ts`. Dibuka lewat tombol "Tantangan ngarai" di layar judul, atau `?mode=ngarai`.
