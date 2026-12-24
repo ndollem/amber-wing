@@ -291,7 +291,15 @@ const { chromium, devices } = require('playwright')
   await card('alap').tap(); await p.waitForTimeout(500); check('ketukan setelah memutar tidak hilang', await teks('.hg-stage > b') === 'Terkunci'); check('blueprint yang terkunci tidak tampil', !await p.locator('.hg-sheet').isVisible()); check('siluet saja', await warna() < 9); await shot('121-terkunci')
   await p.locator('.ms-back').tap(); check('kembali ke daftar misi', await p.locator('.ms-card').count() === 5 && !await p.evaluate(() => document.body.classList.contains('ms-hanggar')))
   await p.goto(`${srv.url}?misi=1.3&langsung=1`); await loaded(); await p.waitForTimeout(500); await p.goto(`${srv.url}?mode=cerita&hanggar=1`); await loaded(); await card('alap').tap(); await p.waitForTimeout(600); check('Alap terbuka setelah 1.3', await teks('.hg-stage > b') === 'Alap' && /2\/3/.test(await teks('.hg-count')))
-  await p.locator('.hg-paints button', { hasText: 'Gilang' }).tap(); await p.waitForTimeout(500); await shot('122-alap'); await p.close()
+  await p.locator('.hg-paints button', { hasText: 'Gilang' }).tap(); await p.waitForTimeout(500); await shot('122-alap')
+  // semua terbuka: tiap pesawat dan tiap pilot punya model 3D dan blueprint
+  await p.evaluate(k => localStorage.setItem(k, JSON.stringify({ v: 1, m: {}, seen: [], flown: { '1.1': 2, '1.3': 1, '2.1': 1, '2.2': 1, '2.3': 1 } })), KEY); await p.goto(`${srv.url}?mode=cerita&hanggar=1`); await loaded(); await card('pipit').waitFor()
+  const garis = () => p.evaluate(() => { const c = document.querySelector('.hg-sheet'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 220 && d[i + 1] > 230) n++; return n })
+  for (const [id, pilot] of [['pipit', 0], ['alap', 4], ['walet', 2], ['angkut', 3], ['penjaga', 0]]) {
+    await card(id).tap(); await p.waitForTimeout(500); const cat = p.locator('.hg-paints button'), jumlah = await cat.count(); const w = await warna(), g = await garis(); check(`${id}: ${pilot || 1} cat, 3D (${w} warna), dan blueprint (${g} titik garis)`, jumlah === pilot && w > (id === 'penjaga' ? 9 : 12) && g > 300)
+    await shot(`123-${id}`); for (let i = 1; i < jumlah; i++) { await cat.nth(i).tap(); await p.waitForTimeout(250); check(`${id} cat ${i + 1}`, await cat.nth(i).getAttribute('aria-pressed') === 'true' && await warna() > 12) }
+  }
+  await p.close()
   }
   // cutscene bergerak 1.1 dengan bahan asli (python3 tools/ambil-manga.py, lalu npm run build)
   const satu = async () => {

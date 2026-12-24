@@ -4,6 +4,7 @@ import { level as savedLevel, type Level } from '../../difficulty'
 import type { Input } from '../../flight'
 import { t } from '../../i18n'
 import { makeJet } from '../../jet'
+import { EKOR } from '../../pesawat/bentuk'
 import { beep, buzz, flyby, hurtSound, startMusic } from '../../sound'
 import { $ } from '../../stage'
 import { heightAt } from '../../world'
@@ -15,7 +16,7 @@ import { HABITS, makePilot } from './pilot'
 import { Race, type Rival } from './race'
 import { makeScenery } from './view'
 
-const TAIL: Record<Rival, string> = { raka: '#e0341f', togar: '#3f93c9', gilang: '#f2c230' }
+const TAIL: Record<Rival, string> = EKOR
 const NAME: Record<Rival, string> = { raka: 'Raka', togar: 'Togar', gilang: 'Gilang' }
 
 export function load(host: MissionHost): MissionStage | null {

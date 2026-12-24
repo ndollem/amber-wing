@@ -2,6 +2,11 @@
 
 Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
+## Cat Alap dan kaca Pipit
+
+- Keputusan pemilik game: Raka, Gilang, dan Togar memakai loreng yang sama dengan Bayu, dan pembedanya hanya warna ujung ekor. Kaca Pipit sekarang bening, kedua kursinya terlihat, di misi dan di Hanggar.
+- Contoh cat Walet yang berhias ada di halaman bentuk pesawat, belum dipasang di misi.
+
 ## Contoh bangunan pulau
 
 - Kampung, kota, kincir angin, kapal, dan hanggar akademi yang baru bisa dilihat dengan `?bangunan=1`. Belum dipasang, menunggu penilaian. Foto sebelum dan sesudah di `docs/bangunan/`.

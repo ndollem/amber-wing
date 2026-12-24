@@ -1,7 +1,7 @@
 // Jet prosedural + outline 1 pixel, api mesin, jejak sayap, bayangan, reticle.
 import * as THREE from 'three'
-import { USULAN, rodaPipit } from './pesawat/bentuk'
-import { cat } from './pesawat/cat'
+import { EKOR, USULAN, kacaPipit, rodaPipit } from './pesawat/bentuk'
+import { cat, kacaBening } from './pesawat/cat'
 import { COMMON, FRAG, c, hot, type Uniforms } from './glsl'
 
 type V = [number, number, number]
@@ -96,16 +96,18 @@ const TRAIL = 110, TRAIL_DT = 1 / 40
 export const RES = new THREE.Vector2(640, 360)
 let sharedGeo: THREE.BufferGeometry | undefined
 const own = new Map<string, THREE.BufferGeometry>()
-/** pemain (Alap), musuh, Pipit tua, atau jet senior akademi dengan warna ekor sendiri */
+/** pemain (Alap), musuh, Pipit tua, atau Alap pilot lain: loreng yang sama, hanya beda warna ujung ekor */
+const RED = '#e0341f'
 export type Skin = 'alap' | 'musuh' | 'pipit' | 'senior' | 'walet'
 
-export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | Skin = false, tail = '#e0341f') {
+export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | Skin = false, tail = EKOR.bayu) {
   const skin: Skin = look === true ? 'musuh' : look || 'alap', enemy = skin === 'musuh' || skin === 'senior'
   // Pipit dan Walet: bentuk, cat, dan mesinnya dari pesawat/bentuk.ts. Sisanya Alap
   const shape = skin === 'pipit' ? USULAN.pipit : skin === 'walet' ? USULAN.walet : null, noz: V[] = shape ? shape.engines.map(([x, y, z]) => [x, y, z - 0.1]) : [[-1.1, 0, 8.2], [1.1, 0, 8.2]]
   const group = new THREE.Group(); group.scale.setScalar(SCALE); group.rotation.order = 'YXZ'
   let geo = shape ? own.get(skin) : (sharedGeo ??= jetGeometry()); if (!geo) own.set(skin, geo = shape!.geo())
   const tip: V = shape?.tip ?? TIP
+  const enemyFoe = skin === 'musuh'
   const u = { ...uniforms, uRes: { value: RES }, uSkin: { value: ['alap', 'musuh', 'senior'].indexOf(skin) }, uTail: { value: new THREE.Vector3(...[1, 3, 5].map(i => parseInt(tail.slice(i, i + 2), 16) / 255)) }, uBurn: { value: 0 }, uGround: { value: new THREE.Vector3() } }
 
   const body = new THREE.Mesh(geo, shape ? cat(u, shape, tail) : new THREE.ShaderMaterial({
@@ -116,7 +118,7 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | 
     fragmentShader: COMMON + FRAG + /* glsl */ `
     uniform float uSkin; uniform vec3 uTail; in vec3 op, n; flat in float m; out vec4 o;
     void main(){
-      bool foe = uSkin > 0.5 && uSkin < 1.5, grey = uSkin > 1.5;
+      bool foe = uSkin > 0.5 && uSkin < 1.5;
       vec3 N = normalize(n);
       float lit = dot(N, L) * 0.6 + 0.4 + 0.18 * N.y;
       float t = lit * 3.0 - 0.1;
@@ -130,8 +132,7 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | 
         if (foe) // camo toska supaya kontras dengan hutan dan langit
           col = pale ? ramp(${c('#2c4a63')}, ${c('#4f8a98')}, ${c('#9fd0cb')}, ${c('#dcf3e6')}, t)
                      : ramp(${c('#1f2c4c')}, ${c('#27506e')}, ${c('#327d8f')}, ${c('#55a6ab')}, t);
-        if (grey) col = N.y < -0.25 ? ramp(${c('#37364f')}, ${c('#55536d')}, ${c('#77758e')}, ${c('#a5a1b5')}, t + 0.7) : ramp(${c('#4a4a66')}, ${c('#83839c')}, ${c('#c3c2d0')}, ${c('#f2eff2')}, t);
-      } else if (m < 1.5 && uSkin > 1.5) { vec3 k = uTail; col = ramp(k * 0.42, k * 0.68, k, mix(k, vec3(1.0), 0.35), t + 0.2); }
+      } else if (m < 1.5 && ${!enemyFoe && tail !== RED}) { vec3 k = uTail; col = ramp(k * 0.42, k * 0.68, k, mix(k, vec3(1.0), 0.35), t + 0.2); }
       else if (m < 1.5 && foe) col = ramp(${c('#6b3c44')}, ${c('#b9602f')}, ${c('#f0a02c')}, ${c('#ffd766')}, t + 0.2);
       else if (m < 1.5) col = ramp(${c('#5c1f3c')}, ${c('#8f2540')}, ${c('#e0341f')}, ${c('#ff5a30')}, t + 0.2);
       else if (m < 2.5) col = ramp(${c('#7a4a3a')}, ${c('#c98a35')}, ${c('#f3c54f')}, ${c('#fff0b0')}, t + 0.3);
@@ -186,6 +187,7 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | 
   const coreMat = flameMat.clone(); coreMat.uniforms = u; coreMat.polygonOffset = true; coreMat.polygonOffsetFactor = -6; coreMat.polygonOffsetUnits = -400
   for (const at of noz) { const f = new THREE.Mesh(flameGeo, flameMat); f.position.set(...at); f.scale.setScalar(0.85); const inner = f.clone(); inner.material = coreMat; inner.scale.setScalar(0.5); inner.renderOrder = 1; group.add(f, inner) }
 
+  if (skin === 'pipit') { let g = own.get('kaca'); if (!g) own.set('kaca', g = kacaPipit()); const m = new THREE.Mesh(g, kacaBening(uniforms)); m.renderOrder = 2; m.frustumCulled = false; group.add(m) }
   // roda Pipit: hanya saat parkir dan lepas landas
   const gear = new THREE.Group(); gear.visible = false; group.add(gear)
   if (skin === 'pipit') { let g = own.get('roda'); if (!g) own.set('roda', g = rodaPipit()); gear.add(new THREE.Mesh(g, body.material), new THREE.Mesh(g, outline.material)); for (const m of gear.children) m.frustumCulled = false }

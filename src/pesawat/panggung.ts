@@ -6,8 +6,8 @@ import { RES, jetGeometry, makeJet, soloOutline, type Skin } from '../jet'
 import { hullMat, seed } from '../story/m21/view'
 import { hauler } from '../story/m22/view'
 import { buildBrush, type World } from '../world'
-import { EKOR, USULAN, kacaPipit, type Usulan } from './bentuk'
-import { cat, kacaBening } from './cat'
+import { EKOR, USULAN, WALET, type Usulan } from './bentuk'
+import { cat } from './cat'
 
 export type Model = { root: THREE.Group; tick?: (t: number) => void }
 export interface Shot { models: Model[]; yaw: number; pitch: number; gap?: number; bg?: 'sky' | 'paper'; zoom?: number; /** belum terbuka: hanya siluet */ dark?: boolean }
@@ -31,7 +31,7 @@ function build() {
   function jet(skin: Skin, tail?: string, park = false): Model {
     const j = makeJet(new THREE.Scene(), U, skin, tail); j.u.uBurn.value = 0; j.gear.visible = park; for (const m of j.group.children) if (m.renderOrder === 3 || (park && (m as THREE.Mesh).geometry?.type === 'LatheGeometry')) m.visible = false
     if (park) (j.group.children[0] as THREE.Mesh).material = cat(U, USULAN.pipitParkir, RED) // mesin mati, knalpotnya gelap
-    j.group.scale.setScalar(1); return { root: center(j.group, (j.group.children[0] as THREE.Mesh).geometry, 1) }
+    j.group.scale.setScalar(1); return { root: center(j.group, skin === 'pipit' ? geoOf(USULAN.pipitUtuh) : (j.group.children[0] as THREE.Mesh).geometry, 1) }
   }
   function angkut(band: string): Model { const h = hauler(new THREE.Scene(), U, band); h.root.removeFromParent(); const g = geoOf(USULAN.angkut), root = center(h.root, g, 1); return { root, tick: t => h.props.forEach((p, i) => { p.rotation.z = t * 9 + i }) } }
   let seeded: THREE.BufferGeometry | undefined; const seedGeo = () => { if (!seeded) { seeded = seed().scale(8.5, 8.5, 8.5).toNonIndexed(); seeded.setAttribute('aSoft', seeded.getAttribute('normal')) } return seeded }
@@ -76,19 +76,16 @@ function build() {
 
   // --- isi halaman
 
-  /** contoh untuk dibandingkan: Pipit parkir dengan kaca tembus pandang */
-  function pipitBening(): Model {
-    const root = new THREE.Group(), g = geoOf(USULAN.pipitBening), glass = new THREE.Mesh(kacaPipit(), kacaBening(U)); glass.renderOrder = 2
-    root.add(new THREE.Mesh(g, cat(U, USULAN.pipitBening, RED)), new THREE.Mesh(g, soloOutline(U)), glass); return { root: center(root, geoOf(USULAN.pipit), 1) }
-  }
+  /** contoh cat Walet untuk dinilai, belum dipakai di misi */
+  function waletHias(tail: string): Model { const g = geoOf(USULAN.waletHias), root = new THREE.Group(); root.add(new THREE.Mesh(g, cat(U, USULAN.waletHias, tail)), new THREE.Mesh(g, soloOutline(U))); return { root: center(root, g, 1) } }
   const list: Pesawat[] = [
-    { id: 'pipit', misi: ['1.1', '1.2'], terbang: true, geo: () => geoOf(USULAN.pipit), looks: [['Bayu', () => jet('pipit', RED, true)]] },
-    { id: 'alap', misi: ['1.3', '1.4', '1.5', '2.1', '2.2', '2.4'], terbang: true, geo: jetGeometry, looks: [['Bayu', () => jet('alap')], ['Raka', () => jet('senior', EKOR.Raka)], ['Gilang', () => jet('senior', EKOR.Gilang)], ['Togar', () => jet('senior', EKOR.Togar)]] },
-    { id: 'walet', misi: ['2.3'], terbang: true, geo: () => geoOf(USULAN.walet), looks: [['Bayu', () => jet('walet', '#ffb03a')], ['Raka', () => jet('walet', RED)]] },
+    { id: 'pipit', misi: ['1.1', '1.2'], terbang: true, geo: () => geoOf(USULAN.pipitUtuh), looks: [['Bayu', () => jet('pipit', RED, true)]] },
+    { id: 'alap', misi: ['1.3', '1.4', '1.5', '2.1', '2.2', '2.4'], terbang: true, geo: jetGeometry, looks: [['Bayu', () => jet('alap')], ['Raka', () => jet('senior', EKOR.raka)], ['Gilang', () => jet('senior', EKOR.gilang)], ['Togar', () => jet('senior', EKOR.togar)]] },
+    { id: 'walet', misi: ['2.3'], terbang: true, geo: () => geoOf(USULAN.walet), looks: [['Bayu', () => jet('walet', WALET.bayu)], ['Raka', () => jet('walet', WALET.raka)]] },
     { id: 'angkut', misi: ['2.2'], terbang: false, geo: () => geoOf(USULAN.angkut), looks: [['1', () => angkut('#cf4a3a')], ['2', () => angkut('#e9a93b')], ['3', () => angkut('#3f93c9')]] },
     { id: 'penjaga', misi: ['2.1', '2.2', '2.3', '2.4'], terbang: false, geo: () => seedGeo(), looks: [['', penjaga]] },
   ]
-  return { list, shoot, blueprint, pipitBening }
+  return { list, shoot, blueprint, waletHias: { bayu: () => waletHias(WALET.bayu), raka: () => waletHias(WALET.raka) } }
 }
 
 export interface Stage { cv: HTMLCanvasElement; shot: Shot; seen: boolean; idle: number; dirty: boolean }

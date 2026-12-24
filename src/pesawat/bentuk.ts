@@ -19,7 +19,7 @@ function gelembung(b: Builder) {
   b.loft([ring(0, 1.02, -4.25, 0.3, 0.12, 12), ring(0, 1.2, -3.6, 0.82, 0.78, 12), ring(0, 1.38, -2.6, 1.06, 1.24, 12), ring(0, 1.42, -1.6, 1.1, 1.34, 12), ring(0, 1.3, -0.95, 0.94, 0.98, 12)], M.Glass)
   b.loft([ring(0, 1.3, -0.8, 0.94, 1, 12), ring(0, 1.46, -0.1, 1.08, 1.36, 12), ring(0, 1.42, 0.7, 1, 1.2, 12), ring(0, 1.3, 1.4, 0.7, 0.8, 12)], M.Glass)
 }
-/** contoh kaca bening: gelembungnya terpisah dari badan, dan di dalamnya ada dua kursi */
+/** gelembung kaca Pipit, terpisah dari badannya karena tembus pandang */
 export function kacaPipit() { const b = new Builder(); gelembung(b); return b.geometry() }
 function kursi(b: Builder) {
   for (const z of [-1.75, 0.15]) {
@@ -97,17 +97,22 @@ export function angkut(blades: boolean) {
   return b.geometry()
 }
 
-export type Skin = 'pipit' | 'abu' | 'angkut'
+export type Skin = 'pipit' | 'abu' | 'hias' | 'angkut'
 export interface Usulan { skin: Skin; geo: () => THREE.BufferGeometry; /** mulut nozzle x, y, z, radius */ engines: [number, number, number, number][]; /** mesin mati */ cold?: boolean; /** kokpitnya terlihat dari balik kaca */ bening?: boolean; /** ujung sayap kanan, pangkal jejak putih */ tip?: V }
 export const USULAN = {
-  pipit: { skin: 'pipit', geo: () => pipit(false), engines: [[0, 0.22, 7.4, 0.7]], tip: [7.1, -0.64, 1.6] },
-  pipitParkir: { skin: 'pipit', geo: () => pipit(true), engines: [[0, 0.22, 7.4, 0.7]], cold: true },
-  /** contoh kaca bening, belum dipakai di game */
-  pipitBening: { skin: 'pipit', geo: () => pipit(true, false), engines: [[0, 0.22, 7.4, 0.7]], cold: true, bening: true },
+  /** kacanya terpisah (kacaPipit), supaya kedua kursi terlihat */
+  pipit: { skin: 'pipit', geo: () => pipit(false, false), engines: [[0, 0.22, 7.4, 0.7]], bening: true, tip: [7.1, -0.64, 1.6] },
+  pipitParkir: { skin: 'pipit', geo: () => pipit(true, false), engines: [[0, 0.22, 7.4, 0.7]], cold: true, bening: true },
+  /** badan dan kaca menyatu, untuk blueprint dan ukuran */
+  pipitUtuh: { skin: 'pipit', geo: () => pipit(false), engines: [] },
   walet: { skin: 'abu', geo: waletGeometry, engines: [[0, 0, 8.4, 0.62]], tip: [6.6, 0.35, 6.2] },
+  /** contoh cat berhias, belum dipakai di misi */
+  waletHias: { skin: 'hias', geo: waletGeometry, engines: [[0, 0, 8.4, 0.62]] },
   angkut: { skin: 'angkut', geo: () => angkut(true), engines: [] },
   /** untuk misi: baling-balingnya terpisah supaya bisa berputar */
   angkutBadan: { skin: 'angkut', geo: () => angkut(false), engines: [] },
 } satisfies Record<string, Usulan>
-/** warna ujung sirip Alap para senior; Bayu memakai Alap loreng */
-export const EKOR = { Raka: '#e0341f', Gilang: '#f2c230', Togar: '#3f93c9' }
+/** Warna ujung ekor Alap: satu-satunya pembeda antarpilot, dipakai semua misi, label nama, Hanggar, dan lembar acuan. Ganti di sini saja */
+export const EKOR = { bayu: '#e0341f', raka: '#e0341f', gilang: '#f2c230', togar: '#3f93c9' }
+/** warna sayap luar dan ujung sirip Walet */
+export const WALET = { bayu: '#ffb03a', raka: '#e0341f' }

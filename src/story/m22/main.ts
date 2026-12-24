@@ -5,6 +5,7 @@ import { onScreen } from '../../enemies'
 import type { Input } from '../../flight'
 import { t } from '../../i18n'
 import { makeJet } from '../../jet'
+import { EKOR } from '../../pesawat/bentuk'
 import { makeRing } from '../../ring'
 import { beep, boom, buzz, danger, flyby, hurtSound, launch, startMusic } from '../../sound'
 import { $ } from '../../stage'
@@ -18,7 +19,7 @@ import { CRATER, LONG, RIM, barren, caldera } from './caldera'
 import { HABITS, makePilot } from './pilot'
 import { makeCaldera } from './view'
 
-const PAINT = { raka: '#e0341f', togar: '#3f93c9' }, NAME = { raka: 'Raka', togar: 'Togar' }
+const PAINT = EKOR, NAME = { raka: 'Raka', togar: 'Togar' }
 /** penanda di tepi layar tidak boleh menimpa panel kiri dan tombol kanan */
 const SIDE: [number, number] = [150, 84]
 

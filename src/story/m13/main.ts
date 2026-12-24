@@ -5,6 +5,7 @@ import { level as savedLevel } from '../../difficulty'
 import type { Input } from '../../flight'
 import { t } from '../../i18n'
 import { makeJet } from '../../jet'
+import { EKOR } from '../../pesawat/bentuk'
 import { beep, buzz, danger, flareSound, flyby, hurtSound, launch, startMusic } from '../../sound'
 import { $ } from '../../stage'
 import { heightAt } from '../../world'
@@ -20,7 +21,7 @@ import { makeRig, put } from '../rig'
 import { Duel, HP, LAST, TURN } from './duel'
 import { HABITS, makePilot } from './pilot'
 
-const PAINT: Record<Rival, string> = { raka: '#e0341f', togar: '#3f93c9', gilang: '#f2c230' }, NAME: Record<Rival, string> = { raka: 'Raka', togar: 'Togar', gilang: 'Gilang' }
+const PAINT: Record<Rival, string> = EKOR, NAME: Record<Rival, string> = { raka: 'Raka', togar: 'Togar', gilang: 'Gilang' }
 
 export function load(host: MissionHost): MissionStage | null {
   const { radio, signal } = host, q = new URLSearchParams(location.search), num = (k: string, d: number) => Number(q.get(k) ?? d)

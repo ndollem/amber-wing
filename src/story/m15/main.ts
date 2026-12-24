@@ -4,6 +4,7 @@ import { level as savedLevel } from '../../difficulty'
 import type { Input } from '../../flight'
 import { t, type Key } from '../../i18n'
 import { makeJet } from '../../jet'
+import { EKOR } from '../../pesawat/bentuk'
 import { beep, boom, buzz, hurtSound, startMusic } from '../../sound'
 import { $ } from '../../stage'
 import { heightAt } from '../../world'
@@ -24,7 +25,7 @@ export function load(host: MissionHost): MissionStage | null {
   const rig = makeRig(host, { shape: volcano, bare: bareRock, skin: 'alap', size: 1.75, theme: 'badai', flight: () => exam.f, canRoll: () => mode === 'main' && ['ujian', 'pilih', 'cari', 'tuntun'].includes(exam.phase) })
   if (!rig) return null
   const { scene, uniforms, jet, fx, input, msg, say } = rig, hud = $('ms-hud'), cold = new PipitEngine(), mirror = makeMirror(scene, uniforms, [scene.children[0], scene.children.find(o => o.renderOrder === 2)!])
-  const storm = makeStorm(scene, uniforms, fx), raka = makeJet(scene, uniforms, 'senior', '#e0341f'), mates = ['#6f9f7a', '#9a7fc0'].map(k => makeJet(scene, uniforms, 'senior', k)); raka.group.scale.setScalar(2.1); inMirror(raka.group); for (const m of mates) m.group.scale.setScalar(2.05)
+  const storm = makeStorm(scene, uniforms, fx), raka = makeJet(scene, uniforms, 'senior', EKOR.raka), mates = ['#6f9f7a', '#9a7fc0'].map(k => makeJet(scene, uniforms, 'senior', k)); raka.group.scale.setScalar(2.1); inMirror(raka.group); for (const m of mates) m.group.scale.setScalar(2.05)
   // lampu ekor Bayu: satu-satunya warna di dalam abu
   const tail = makeProps(scene, uniforms, [{ x: -2.85, y: 4.3, z: 7.4, w: 0.7, h: 0.6, d: 0.9, color: '#ff3a22', lit: true }, { x: 2.85, y: 4.3, z: 7.4, w: 0.7, h: 0.6, d: 0.9, color: '#ff3a22', lit: true }]); jet.group.add(tail)
   radio.patient = true
@@ -35,7 +36,7 @@ export function load(host: MissionHost): MissionStage | null {
   // --- HUD
   const el = (cls: string, text = '') => { const n = document.createElement('span'); n.className = cls; n.textContent = text; return n }
   const ash = el('ms-ash2'), flash = el('ms-flash'), grade = el('ms-grade'), lampDot = document.createElement('i'), word = document.createElement('b'), bar = el('ms-gapbar'), pin1 = document.createElement('i'), far = document.createElement('b'), mark = el('ms-mark'), tag = el('ms-tag', 'Raka')
-  grade.append(word, lampDot); bar.append(pin1, far); tag.style.setProperty('--who', '#e0341f'); $('ms-world').replaceChildren(ash, flash, tag, mark, grade, bar)
+  grade.append(word, lampDot); bar.append(pin1, far); tag.style.setProperty('--who', EKOR.raka); $('ms-world').replaceChildren(ash, flash, tag, mark, grade, bar)
 
   let hearts: HTMLElement[] = []
   const zones = new Set<string>()
