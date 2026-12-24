@@ -106,9 +106,26 @@ Jet Gilang mulai menjauh di depan pemain. Lalu permainan berhenti, dan halaman m
 
 ### Tengah: balkon lantai dua belas (cutscene)
 
-*Sembilan panel dengan narator. Teks lengkapnya, gaya, dan gambarnya ada di `vo/2.1-tengah.md`.*
+*Dua belas bagian dengan narator. Teks lengkapnya, gaya, dan gambarnya ada di `vo/2.1-tengah.md`.*
 
-Satu jet keluar dari barisan, pelan sekali. Di bawahnya kota sudah diam, dan cahaya keemasan merayap naik lantai demi lantai.
+Malam. Dari kokpitnya, Gilang cuma melihat satu gedung biru. Ibunya tidak kuat lagi naik kapal ke upacara, dan dulu Gilang pernah berjanji.
+
+**GILANG** `2.1-12b` *(kilas balik di balkon, tangannya membentuk pesawat, ibunya tertawa)*
+> Nanti kalau aku lulus, Bu, aku terbang lewat depan jendela. // Tunggu di balkon, ya.
+>
+> *When I graduate, Mom, I'll fly right past your window. // Wait on the balcony, okay?*
+
+Hari ini, ia lulus. Cahaya menyembur dari jalanan dan melompat antar lantai. Tidak ada tempat mendarat. Jet Gilang patah dari barisan.
+
+**RAKA** `2.1-12c` *(menoleh cepat, matanya membesar)*
+> Lang, mau ke mana?!
+>
+> *Lang, where are you going?!*
+
+**GILANG** `2.1-12d` *(menatap lurus ke depan, lembut, seperti meminta hal kecil)*
+> Aku nggak pernah minta apa-apa, kan, Ka? Sekali ini saja.
+>
+> *I've never asked you for anything, have I, Raka? Just this once.*
 
 **GILANG** `2.1-13` *(di kokpitnya, tersenyum, senyum paling buruk yang pernah ia buat)*
 > Aku cuma mau lewat depan jendelanya, Ka. Biar Ibu tahu aku di sini. // Karam... soal foto itu. Maaf, ya. Fotonya bagus, kok.
@@ -117,16 +134,21 @@ Satu jet keluar dari barisan, pelan sekali. Di bawahnya kota sudah diam, dan cah
 
 Tangan Bayu berhenti di saku dadanya. Ia mau menjawab. Tidak ada kata yang keluar.
 
-Di balkon lantai dua belas gedung biru berdiri seorang perempuan kecil dengan handuk dapur di bahu. Ia mendengar jet itu, dan mendongak. Dari balik kaca, Gilang melihatnya, dan melihat cahaya yang naik di bawahnya. Lantai delapan. Sembilan. Sepuluh.
+Di balkon lantai dua belas berdiri seorang perempuan kecil dengan handuk dapur di bahu. Ia mendengar jet itu, dan mendongak. Jet itu jauh, lalu dekat, lalu makin dekat. Di bawah balkon, cahaya melompat ke lantai enam, delapan, sepuluh.
 
-Ibunya tidak lari. Ia melambai. Di balik kaca, Gilang membalasnya. Cahaya itu sampai, dan menutup keduanya pada saat yang sama. Tidak ada ledakan. Jet itu tergantung di udara, keemasan, tepat di depan balkon, dan tangan mereka masih terangkat.
+**RAKA** `2.1-13b` *(wajahnya memucat, telapak tangannya menghantam kaca, lalu suaranya pecah)*
+> Lang, naik! Naik sekarang! // Lang... tolong.
+>
+> *Lang, climb! Climb, now! // Lang... please.*
+
+Ibunya tidak lari. Ia melambai. Di balik kaca, Gilang membalasnya. Tepat di depan balkon, cahaya itu menerjang dan menutup keduanya pada saat yang sama. Tidak ada ledakan. Jet itu tergantung di udara, keemasan, dan tangan mereka masih terangkat.
 
 **TOGAR** `2.1-14` *(cahaya itu memantul di kaca kokpitnya, suaranya makin kecil)*
 > Lang? Lang, sudah, jangan bercanda. Lang...?
 >
 > *Lang? Lang, come on, quit joking. Lang...?*
 
-Raka tidak menjawab. Di barisan mereka sekarang ada satu tempat kosong. Di bawah, cahaya itu belum berhenti. Permainan berlanjut.
+Air mata Raka jatuh, dan ia tidak menyekanya. Di sampingnya, Bayu gemetar. Di barisan mereka sekarang ada satu tempat kosong. Cahaya itu belum berhenti. Permainan berlanjut.
 
 ### Babak C: cincin
 
