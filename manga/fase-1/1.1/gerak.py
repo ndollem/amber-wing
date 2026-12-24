@@ -173,14 +173,14 @@ def isi_foto(L, b):
 if __name__ == '__main__':
     from multiprocessing import Pool
     L = f'{D}/lapisan'; os.makedirs(L, exist_ok=True); c = json.load(open(f'{M}/daftar-cutscene.json'))['cutscene']
-    bentuk = {p['kode']: p['bentuk'] for m in ('buka', 'tutup') for p in c[f'1.1-{m}']['panel']}
+    bentuk = json.load(open(f'{D}/bentuk.json'))  # garis tiap panel, persen lebar dan tinggi halaman
     for i in range(1, 6): halaman(i, bentuk).save(f'{L}/lembar-{i}.png')
     Image.open(f'{M}/contoh-gerak/lapisan/daun.png').save(f'{L}/daun.png')
     with Pool(4) as po: lapis = {k: (a, b) for k, a, b in po.map(potong_sekali, [pilihan(k, L, bentuk[k]) for k in H], chunksize=1)}
     for nama in ('buka', 'tutup'):
         out = []
         for p in c[f'1.1-{nama}']['panel']:
-            k = p['kode']; tr, kam, lain = G[k]; b = j.titik([(x, y) for x, y in p['bentuk']]); lama = p['selesai'] - p['mulai']; xs, ys = zip(*b); ks = []
+            k = p['kode']; tr, kam, lain = G[k]; b = j.titik([(x, y) for x, y in bentuk[k]]); lama = p['selesai'] - p['mulai']; xs, ys = zip(*b); ks = []
             for t, *q in kam:
                 q = q[0]; ks.append(dict(t=t, **(j.utuh(b + [(u - 768, v - 512) for z in KELUAR[k] for u, v in z], 0, 1.18) if q == J3 else j.utuh(b, 0, 1.05 if q == J else 1.24) if q in (J, J2) else j.dekat(b, (q[0] - 768 - min(xs)) / (max(xs) - min(xs)), (q[1] - 512 - min(ys)) / (max(ys) - min(ys)), q[2], 0))))
             keluar = j.periksa(b, ks)
