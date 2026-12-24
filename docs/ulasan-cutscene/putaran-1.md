@@ -1,5 +1,7 @@
 # Ulasan cutscene, putaran 1
 
+> **24 Des 19.44: versi 6959591 ditolak pemilik game.** Ia mau gerak objek versi f96691b dikembalikan dan ditala, bukan diganti gerak kamera. Bagian "Supaya tidak terlalu diam" di bawah ditarik. Pakai `arahan-gerak-objek.md`.
+
 Diulas: commit `6959591` (Misi 1.2 bergerak versi 1798114848-affa, Adegan Gilang versi 1798114850-3dba), layar 844 x 390, 5 gambar per detik, 52 panel dilihat semua.
 Temuan dari versi lama (`f96691b`) yang sudah hilang di versi ini tidak dicantumkan lagi: dinding berantakan di hanggar, tangan Wulan melayang, foto dan tangan meluncur, bercak di serah terima foto, saku luntur, gedung kacau di "menyembur dari jalanan", kepalan, telapak Raka, jejak jet, tepi bawah damar.
 Kode panel = kode di gerak.py. Detik = detik di halaman tonton. Berat: PARAH / SEDANG / RINGAN.
