@@ -3,7 +3,7 @@
 Empat halaman: berangkat (A, bagian 1-4), mendekat (M, 5-6), puncak (N, 7-8), reaksi (R, 9-10). Hasilnya satu gerak.json. Titik pandang dalam pixel halaman."""
 import json, os, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f'{D}/../../gerak')
-import jalur as j, lapis as lp
+import cat, jalur as j, lapis as lp
 from panel import *
 
 J, J2 = 'jauh', 'lebih jauh'
@@ -138,6 +138,16 @@ REAKSI = [
  ('R3', 68.02, 69.5, ('potong', 0), [(0, J), (1.48, (170, 780, 1.0))], [], [(68.05, 'Tapi cahaya itu belum berhenti.', 'But the light had not stopped.')]),
  ('R4b', 69.5, 73.2, ('potong', 0), [(0, (930, 720, .9)), (1.6, J), (3.7, J)], [(1.9, .9, 1.8)], [(69.55, 'Mereka harus terus terbang. Sekarang!', 'They had to keep flying. Now!')]),
 ]
+# cat jet menurut ketetapan: Gilang abu polos bersirip kuning, Togar biru, Bayu dan Raka merah. Kotak dan garis dalam pixel halaman
+def cat_berangkat(a): return cat.ujung(cat.ujung(a, [(1092, 350, 1112, 374), (1152, 432, 1176, 455), (410, 794, 427, 808), (1095, 727, 1106, 737), (1200, 690, 1212, 706)], cat.GILANG), [(1358, 421, 1373, 433)], cat.TOGAR)
+def cat_puncak(a): return cat.polos(cat.polos(a, lp.poli(UK, [(893, 396), (960, 410), (1000, 470), (1040, 470), (1100, 395), (1190, 440), (1508, 518), (1508, 663), (990, 690)])), lp.poli(UK, [(170, 1003), (290, 930), (420, 880), (436, 900), (415, 1003)]), 18)
+def cat_mendekat(a):
+    a = cat.ujung(a, [(1126, 85, 1150, 107), (1227, 80, 1243, 101), (1053, 444, 1088, 488), (1350, 492, 1398, 528)], cat.GILANG)
+    return cat.polos(a, lp.poli(UK, [(400, 430), (560, 466), (900, 505), (1050, 440), (1090, 440), (1110, 530), (1290, 610), (1340, 480), (1400, 480), (1400, 560), (1290, 640), (1508, 680), (1508, 720), (1200, 660), (1170, 820), (900, 740), (660, 650), (520, 560), (400, 480)]))
+def cat_reaksi(a):
+    a = cat.ujung(a, [(608, 146, 624, 184), (576, 180, 590, 214), (661, 585, 675, 612), (633, 594, 648, 618)], cat.GILANG); a = cat.ujung(a, [(886, 480, 912, 508)], cat.TOGAR)
+    return cat.ujung(a, [(735, 560, 756, 582), (948, 560, 970, 582), (1082, 552, 1104, 574), (1338, 560, 1360, 582)], cat.ABU)
+
 def berangkat():
     """panel Raka berteriak (A7): dua helai rambut yang menembus kaca helmnya dihapus, kacanya tetap utuh"""
     a = np.array(Image.open(f'{D}/halaman-berangkat.png').convert('RGB')); f = a.astype(int); m = lp.poli(UK, [(334, 766), (362, 766), (372, 800), (372, 832), (352, 842), (346, 812), (342, 805), (340, 790), (336, 778)]) & (f[..., 0] - f[..., 2] > 8); m = lp.gemuk(m, 1) & (np.mgrid[0:1024, 0:1536][1] > 334); return Image.fromarray(lp.isi_halus(a, m, lp.gemuk(m, 9) & (f[..., 0] < 90) | m))
@@ -154,6 +164,10 @@ HALAMAN = [('halaman-berangkat', BERANGKAT), ('halaman-mendekat', URUT), ('halam
 
 if __name__ == '__main__':
     L = f'{D}/lapisan'; os.makedirs(L, exist_ok=True); Image.open(f'{D}/../../contoh-gerak/lapisan/daun.png').save(f'{L}/daun.png'); out = []
-    for n, urut in HALAMAN: (puncak() if n == 'halaman-puncak' else berangkat() if n == 'halaman-berangkat' else Image.open(f'{D}/{n}.png').convert('RGB')).save(f'{L}/{n}.png'); out += susun(n, urut, L, BENTUK, P, LAIN, H)
+    CAT = {'halaman-berangkat': cat_berangkat, 'halaman-mendekat': cat_mendekat, 'halaman-puncak': cat_puncak, 'halaman-reaksi': cat_reaksi}
+    for n, urut in HALAMAN:
+        g = puncak() if n == 'halaman-puncak' else berangkat() if n == 'halaman-berangkat' else Image.open(f'{D}/{n}.png').convert('RGB'); g.save(f'{L}/{n}.png'); out += susun(n, urut, L, BENTUK, P, LAIN, H)
+        lama = np.array(g); baru = CAT[n](lama); cat.ke_lapisan(L, sorted({u[0].rstrip('b') for u in urut}), lama, baru); Image.fromarray(baru).save(f'{L}/{n}.png')
+        if n == 'halaman-reaksi': cat.ujung_ikut(L, 'R4', 'jet1', [(888, 480, 912, 508)], baru); cat.ujung_ikut(L, 'R4', 'jet2', [(1198, 458, 1220, 486), (1160, 497, 1186, 526), (1236, 456, 1266, 500)], baru)
     for a, b in zip(out, out[1:]): assert abs(a['selesai'] - b['mulai']) < .01, (a['kode'], b['kode'])
     open(f'{D}/gerak.json', 'w').write('{"suara":"manga/fase-2/2.1-tengah/vo/tengah.mp3","panel":[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False, default=float) for x in out) + '\n]}\n'); print(len(out), 'panel,', out[0]['mulai'], 'sampai', out[-1]['selesai'])

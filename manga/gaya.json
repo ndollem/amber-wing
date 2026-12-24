@@ -51,5 +51,5 @@
     "papan": "THE SCOREBOARD, a gigantic dark wooden board on the assembly hall wall with a single long row of round lamps and no lettering.",
     "bayangan": "TWO CULPRITS as shadows only: one skinny with a backwards cap, one very large and broad."
   },
-  "acuan": { "wulan": "manga/desain/wulan-marsekal.png", "marsekal": "manga/desain/wulan-marsekal.png", "alap": "docs/codex/acuan/jet-diperbesar-6x.png", "dokter": null, "papan": null, "bayangan": null }
+  "acuan": { "wulan": "manga/desain/wulan-marsekal.png", "marsekal": "manga/desain/wulan-marsekal.png", "alap": "manga/acuan/pesawat/alap.png", "dokter": null, "papan": null, "bayangan": null }
 }

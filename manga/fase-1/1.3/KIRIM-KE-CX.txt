@@ -6,8 +6,8 @@ Kalau push ditolak karena sesi lain sudah lebih dulu, gabungkan origin/codex/man
 GAMBAR 1, kerjakan ini saja: manga/fase-1/1.3/halaman-periksa-prompt.txt -> manga/fase-1/1.3/halaman-periksa.png
 Lalu BERHENTI dan tunjukkan gambarnya. Tunggu penilaianku.
 
-GAMBAR 2, TAHAN DULU: manga/fase-1/1.3/halaman-langit-prompt.txt -> manga/fase-1/1.3/halaman-langit.png
-Hanya setelah aku menulis "lanjut langit". Halaman ini berisi empat jet, dan bentuk pesawatnya sedang ditetapkan.
+GAMBAR 2, SUDAH ADA, jangan dibuat ulang tanpa diminta: manga/fase-1/1.3/halaman-langit-prompt.txt -> manga/fase-1/1.3/halaman-langit.png
+Dikerjakan ulang hanya kalau aku menulis "ulang langit". Bentuk dan cat pesawatnya sudah ditetapkan, lihat berkas promptnya.
 
 ATURAN
 - Satu gambar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.
