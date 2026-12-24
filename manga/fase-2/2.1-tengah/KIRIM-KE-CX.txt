@@ -1,6 +1,6 @@
-Amber Wing, misi 2.1, cutscene tengah "Balkon lantai dua belas": 5 halaman manga dinamis.
+Amber Wing, misi 2.1, cutscene tengah "Balkon lantai dua belas": 4 halaman manga dinamis.
 
-STATUS: HALAMAN 1 SELESAI (versi pertama, dipilih pemilik game). HALAMAN 2 sampai 5 DITUNDA, karena naskahnya sedang dipendekkan. Kalau baris STATUS ini masih menulis DITUNDA, jangan membuat gambar apa pun. Berhenti dan katakan.
+STATUS: HALAMAN 1 SELESAI. HALAMAN 2 boleh dikerjakan sekarang. Naskah pendeknya sudah final.
 
 BERUBAH: utuh-1, utuh-2, dan utuh-3 DITOLAK. Jangan diperbaiki, jangan ditiru, jangan dipakai sebagai acuan. Berkas barunya bernama halaman-*.png, jadi yang lama tidak tertimpa dan tidak dianggap sudah selesai.
 
@@ -8,12 +8,14 @@ BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritch
 
 HALAMAN 1 sudah jadi: manga/fase-2/2.1-tengah/halaman-mendekat.png. Jangan dibuat ulang.
 
+HALAMAN 2, kerjakan ini saja: manga/fase-2/2.1-tengah/halaman-puncak-prompt.txt -> manga/fase-2/2.1-tengah/halaman-puncak.png
+Lalu BERHENTI dan tunjukkan gambarnya. Tunggu penilaianku.
+
 Halaman berikutnya, satu per satu, masing-masing hanya setelah aku menulis "lanjut", dan berhenti lagi sesudahnya:
-HALAMAN 2: manga/fase-2/2.1-tengah/halaman-puncak-prompt.txt -> manga/fase-2/2.1-tengah/halaman-puncak.png
-HALAMAN 3: manga/fase-2/2.1-tengah/halaman-janji-prompt.txt -> manga/fase-2/2.1-tengah/halaman-janji.png
-HALAMAN 4: manga/fase-2/2.1-tengah/halaman-barisan-prompt.txt -> manga/fase-2/2.1-tengah/halaman-barisan.png
-HALAMAN 5: manga/fase-2/2.1-tengah/halaman-reaksi-prompt.txt -> manga/fase-2/2.1-tengah/halaman-reaksi.png
+HALAMAN 3: manga/fase-2/2.1-tengah/halaman-berangkat-prompt.txt -> manga/fase-2/2.1-tengah/halaman-berangkat.png
+HALAMAN 4: manga/fase-2/2.1-tengah/halaman-reaksi-prompt.txt -> manga/fase-2/2.1-tengah/halaman-reaksi.png
 
 ATURAN
 - Satu gambar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.
+- Sesi CX lain mungkin berjalan bersamaan. Kalau push ditolak, gabungkan origin/codex/manga lalu push lagi. Jangan force push, jangan menyentuh manga/fase-1/ dan manga/desain/.
 - Commit dan push setiap satu halaman selesai. Jangan mengubah berkas lain, jangan membuat pull request.

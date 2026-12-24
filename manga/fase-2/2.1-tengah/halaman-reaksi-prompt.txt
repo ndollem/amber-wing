@@ -1,4 +1,4 @@
-Amber Wing, misi 2.1, cutscene tengah: halaman "Satu tempat kosong" (bagian narasi 11 dan 12), 4 panel dalam satu halaman manga.
+Amber Wing, misi 2.1, cutscene tengah: halaman "Satu tempat kosong" (bagian narasi 9 dan 10), 4 panel dalam satu halaman manga.
 
 Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
 CEK DULU: kalau manga/fase-2/2.1-tengah/halaman-reaksi.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
@@ -39,9 +39,9 @@ PANEL 2 (right, top, 4-sided slanted panel). RAKA BREAKS. Close-up from the side
 
 PANEL 3 (left, bottom, round panel). BAYU. Round panel. Tight on both goggles from slightly below, the lenses completely filled with golden light, no eyes. Tears run out under the rims, lips pressed and shaking, nose wrinkled.
 
-PANEL 4 (centre, middle, 6-sided slanted panel). ONE EMPTY PLACE. The biggest panel. Camera low in the street between towers, looking up, extreme wide lens, tilted 8 degrees. HIGH ABOVE: three jets from below in a formation made for four, the empty place clear and wide, only night sky in it. LEFT: the blue tower, golden to the roof, with the small hanging jet at its side. FRONT: the flood is not finished: a new wave rises between the towers toward the camera and toward the jets, spikes and ropes grasping upward, lighting everything from below. BREAKOUT: one rope reaches over the LEFT border toward the round panel, without touching the face.
+PANEL 4 (centre, middle, 6-sided slanted panel). ONE EMPTY PLACE. The biggest panel. Camera low in the street between towers, looking up, extreme wide lens, tilted 8 degrees. HIGH ABOVE: three jets from below in a formation made for four, the empty place clear and wide, only night sky in it. LEFT: the blue tower, golden to the roof, with the small golden jet hanging at its side. FRONT: the flood is not finished: a new wave rises between the towers toward the camera and toward the jets, spikes and ropes grasping upward, lighting everything from below. BREAKOUT: one rope reaches over the LEFT border toward the round panel, without touching the face.
 """
 
 HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 4, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, cahayanya banjir tebal yang bergolak, wajahnya kuat.
-Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, cahayanya menjadi garis tipis atau kabut, langitnya senja, jet yang datang terlihat dari belakang, tangan salah, mata Bayu terlihat, atau ada wajah netral. Kekurangan lain cukup sebutkan.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, cahayanya menjadi garis tipis atau kabut, langitnya senja, jet yang datang terlihat dari belakang, tangan salah, mata Bayu terlihat, atau ada wajah netral. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
 SIMPAN hasil asli tanpa diperkecil ke manga/fase-2/2.1-tengah/halaman-reaksi.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

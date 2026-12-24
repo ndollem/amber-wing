@@ -1,4 +1,4 @@
-Amber Wing, misi 2.1, cutscene tengah: halaman "Jauh, dekat, makin dekat" (bagian narasi 7 dan 8), 6 panel dalam satu halaman manga.
+Amber Wing, misi 2.1, cutscene tengah: halaman "Jauh, dekat, makin dekat" (bagian narasi 5 dan 6), 6 panel dalam satu halaman manga.
 
 Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
 CEK DULU: kalau manga/fase-2/2.1-tengah/halaman-mendekat.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
@@ -44,5 +44,5 @@ PANEL 6 (left, bottom, 4-sided slanted panel). RAKA SCREAMS. Extreme close-up th
 """
 
 HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 6, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, cahayanya banjir tebal yang bergolak, wajahnya kuat.
-Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, cahayanya menjadi garis tipis atau kabut, langitnya senja, jet yang datang terlihat dari belakang, tangan salah, mata Bayu terlihat, atau ada wajah netral. Kekurangan lain cukup sebutkan.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, cahayanya menjadi garis tipis atau kabut, langitnya senja, jet yang datang terlihat dari belakang, tangan salah, mata Bayu terlihat, atau ada wajah netral. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
 SIMPAN hasil asli tanpa diperkecil ke manga/fase-2/2.1-tengah/halaman-mendekat.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
