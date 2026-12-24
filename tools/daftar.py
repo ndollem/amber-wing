@@ -10,7 +10,7 @@ import manga as mg
 M, LAJU = mg.M, 8000
 MASUK = {'reveal', 'geser', 'potong', 'banting', 'zoom-cepat'}
 NAMA = {'prolog': '', 'pembuka': '-buka', 'penutup': '-tutup'}
-BELUM_DISETUJUI = {'1.2-buka', '1.2-tutup', '2.1-tengah'}  # cutscene yang gambar dan suaranya lengkap, tetapi belum disetujui pemilik game, misalnya {'1.2-buka'}
+BELUM_DISETUJUI = set()  # cutscene yang gambar dan suaranya lengkap, tetapi belum disetujui pemilik game, misalnya {'1.2-buka'}
 JEDA_REKAMAN = 1.1  # antara dua rekaman dalam satu cutscene
 
 def ukur(png, bentuk):
@@ -112,6 +112,7 @@ def bergerak(d, lama, berkas='gerak.json'):
     if lama and 'suara' not in j: c = lama; [p.pop(k, None) for p in c['panel'] for k in ('gambar', 'bentuk', 'kotak', 'masuk', 'gerak', 'layar_hitam')]
     else:
         ada = os.path.exists(f'{M}/../{j["suara"]}'); c = {'waktu_dari_suara': ada, 'lama': j['panel'][-1]['selesai'], 'catatan': [], 'audio': [{'berkas': j['suara'], 'ada': ada, 'mulai': 0.0}], 'panel': [{k: p[k] for k in ('kode', 'mulai', 'selesai', 'subtitle')} for p in j['panel']]}
+    if lama and 'suara' not in j and {p['kode'] for p in j['panel']} != {p['kode'] for p in c['panel']}: c['panel'] = [{k: p[k] for k in ('kode', 'mulai', 'selesai', 'subtitle')} for p in j['panel']]; c['lama'] = j['panel'][-1]['selesai']  # susunan panelnya berubah sejak adegan.json
     lengkap, suara = all(x['ada'] for x in g), all(x['ada'] for x in c['audio'])
     return {'siap': lengkap and suara, 'gambar_lengkap': lengkap, 'audio_lengkap': suara, 'gerak': f'{rel}/{berkas}', **{k: v for k, v in c.items() if k not in ('siap', 'gambar_lengkap', 'audio_lengkap', 'gambar')}, 'gambar': g}
 

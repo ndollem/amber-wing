@@ -44,6 +44,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Hasil ulasan adegan per adegan (putaran 1): bingkai wajah dibetulkan, gerak di tempat ditambahkan (gemetar, tawa, tekanan di saku, uap), tangan Gilang tidak lagi menembus kaca, dan bekas luka Raka dihapus. Menunggu pengecekan ulang.
 - Misi 1.2 dan adegan Gilang: gerakan objek dikembalikan di semua panel yang dulu punya dan disetel ulang (poros di sendi, ancang-ancang, urutan dengan narasi), dengan latar di baliknya yang diisi lebih bersih.
 - Gerak 1.2 dan adegan Gilang ditala lagi menurut arahan per panel: skala diganti putaran dari sendi, handuk ibu Gilang tersambar jet, asap menyusul jet, dan kepala tokoh ikut menoleh.
+- Misi 1.2 (pembuka dan penutup) dan adegan Gilang (2.1 tengah) disetujui pemilik game dan ditandai siap.
 - Tiga usulan logo baru dari ide "menembus cincin", sebagai vektor halus yang digambar kode (`manga/logo/vektor.py`, hasil SVG di `manga/logo/vektor/`). Belum dipilih, belum dipasang.
 - Teks gambar misi 1.2 ditulis ulang menjadi tiga halaman manga dinamis dengan kamera dan ekspresi per panel (`tools/halaman_cx.py`). Menunggu lembar Mayor Wulan.
 

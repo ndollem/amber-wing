@@ -1810,15 +1810,13 @@
    ]
   },
   "1.2-buka": {
-   "siap": false,
+   "siap": true,
    "gambar_lengkap": true,
    "audio_lengkap": true,
    "gerak": "manga/fase-1/1.2/gerak-buka.json",
    "waktu_dari_suara": true,
    "lama": 47.37,
-   "catatan": [
-    "belum disetujui pemilik game"
-   ],
+   "catatan": [],
    "audio": [
     {
      "berkas": "manga/fase-1/1.2/vo/pembuka.mp3",
@@ -1859,19 +1857,19 @@
    ],
    "panel": [
     {
-     "kode": "L1P1",
-     "mulai": 0.0,
+     "kode": "G1",
+     "mulai": 0,
      "selesai": 5.75,
      "subtitle": [
       {
-       "mulai": 0.0,
+       "mulai": 0,
        "id": "Tengah malam, di hanggar senjata. Satu lampu neon berkedip.",
        "en": "Midnight, in the weapons hangar. A single neon light flickered."
       }
      ]
     },
     {
-     "kode": "L1P2",
+     "kode": "G2",
      "mulai": 5.75,
      "selesai": 15.23,
      "subtitle": [
@@ -1888,7 +1886,7 @@
      ]
     },
     {
-     "kode": "L1P3",
+     "kode": "G3",
      "mulai": 15.23,
      "selesai": 20.94,
      "subtitle": [
@@ -1900,7 +1898,7 @@
      ]
     },
     {
-     "kode": "L1P4",
+     "kode": "G4",
      "mulai": 20.94,
      "selesai": 26.16,
      "subtitle": [
@@ -1912,7 +1910,7 @@
      ]
     },
     {
-     "kode": "L1P5",
+     "kode": "G5",
      "mulai": 26.16,
      "selesai": 31.1,
      "subtitle": [
@@ -1924,7 +1922,7 @@
      ]
     },
     {
-     "kode": "L1P6",
+     "kode": "G5b",
      "mulai": 31.1,
      "selesai": 35.71,
      "subtitle": [
@@ -1936,7 +1934,7 @@
      ]
     },
     {
-     "kode": "L1P7",
+     "kode": "G6",
      "mulai": 35.71,
      "selesai": 42.9,
      "subtitle": [
@@ -1948,7 +1946,7 @@
      ]
     },
     {
-     "kode": "L1P8",
+     "kode": "G7",
      "mulai": 42.9,
      "selesai": 47.37,
      "subtitle": [
@@ -2068,15 +2066,13 @@
    ]
   },
   "1.2-tutup": {
-   "siap": false,
+   "siap": true,
    "gambar_lengkap": true,
    "audio_lengkap": true,
    "gerak": "manga/fase-1/1.2/gerak-tutup.json",
    "waktu_dari_suara": true,
    "lama": 124.81,
-   "catatan": [
-    "belum disetujui pemilik game"
-   ],
+   "catatan": [],
    "audio": [
     {
      "berkas": "manga/fase-1/1.2/vo/penutup.mp3",
@@ -2144,12 +2140,12 @@
    ],
    "panel": [
     {
-     "kode": "L1P9",
-     "mulai": 0.0,
+     "kode": "G8",
+     "mulai": 0,
      "selesai": 6.58,
      "subtitle": [
       {
-       "mulai": 0.0,
+       "mulai": 0,
        "id": "Senja itu, di papan nilai, dua puluh lampu hijau menyala sebaris penuh.",
        "en": "That evening, on the scoreboard, a full row of twenty green lamps."
       },
@@ -2161,7 +2157,7 @@
      ]
     },
     {
-     "kode": "L1P10",
+     "kode": "G9",
      "mulai": 6.58,
      "selesai": 12.27,
      "subtitle": [
@@ -2173,7 +2169,7 @@
      ]
     },
     {
-     "kode": "L2P1",
+     "kode": "A1",
      "mulai": 12.27,
      "selesai": 19.04,
      "subtitle": [
@@ -2185,22 +2181,15 @@
      ]
     },
     {
-     "kode": "L2P2",
+     "kode": "A2",
      "mulai": 19.04,
-     "selesai": 24.75,
+     "selesai": 32.13,
      "subtitle": [
       {
        "mulai": 19.04,
        "id": "Mayor Wulan berhenti. Yang ia tatap lampunya, bukan Bayu.",
        "en": "Major Wulan stopped. It was the lamp she looked at, not Bayu."
-      }
-     ]
-    },
-    {
-     "kode": "L2P3",
-     "mulai": 24.75,
-     "selesai": 32.13,
-     "subtitle": [
+      },
       {
        "mulai": 24.75,
        "id": "\"Hijau itu untuk pilot yang bisa saya tebak. Kamu, saya belum tahu kamu ini apa.\"",
@@ -2209,9 +2198,9 @@
      ]
     },
     {
-     "kode": "L2P4",
+     "kode": "A3",
      "mulai": 32.13,
-     "selesai": 39.12,
+     "selesai": 37.45,
      "subtitle": [
       {
        "mulai": 32.13,
@@ -2226,8 +2215,8 @@
      ]
     },
     {
-     "kode": "L2P5",
-     "mulai": 39.12,
+     "kode": "A4",
+     "mulai": 37.45,
      "selesai": 42.73,
      "subtitle": [
       {
@@ -2238,7 +2227,7 @@
      ]
     },
     {
-     "kode": "L2P6",
+     "kode": "A5",
      "mulai": 42.73,
      "selesai": 49.82,
      "subtitle": [
@@ -2250,7 +2239,7 @@
      ]
     },
     {
-     "kode": "L2P7",
+     "kode": "A6",
      "mulai": 49.82,
      "selesai": 53.31,
      "subtitle": [
@@ -2262,7 +2251,7 @@
      ]
     },
     {
-     "kode": "L2P8",
+     "kode": "A7",
      "mulai": 53.31,
      "selesai": 62.67,
      "subtitle": [
@@ -2274,7 +2263,7 @@
      ]
     },
     {
-     "kode": "L2P9",
+     "kode": "A8",
      "mulai": 62.67,
      "selesai": 67.22,
      "subtitle": [
@@ -2286,7 +2275,7 @@
      ]
     },
     {
-     "kode": "L2P10",
+     "kode": "A9",
      "mulai": 67.22,
      "selesai": 75.92,
      "subtitle": [
@@ -2303,7 +2292,7 @@
      ]
     },
     {
-     "kode": "L3P1",
+     "kode": "K1",
      "mulai": 75.92,
      "selesai": 78.72,
      "subtitle": [
@@ -2315,22 +2304,15 @@
      ]
     },
     {
-     "kode": "L3P2",
+     "kode": "K2",
      "mulai": 78.72,
-     "selesai": 85.02,
+     "selesai": 91.31,
      "subtitle": [
       {
        "mulai": 78.72,
        "id": "Bayu sudah berdiri. Tangannya terulur, terbuka, dan sedikit gemetar.",
        "en": "Bayu was on his feet. His hand was held out, open, trembling a little."
-      }
-     ]
-    },
-    {
-     "kode": "L3P3",
-     "mulai": 85.02,
-     "selesai": 91.31,
-     "subtitle": [
+      },
       {
        "mulai": 85.02,
        "id": "\"Kembalikan, Lang. Aku serius. Cuma itu yang aku punya.\"",
@@ -2339,22 +2321,15 @@
      ]
     },
     {
-     "kode": "L3P4",
+     "kode": "K3",
      "mulai": 91.31,
-     "selesai": 97.84,
+     "selesai": 101.89,
      "subtitle": [
       {
        "mulai": 91.31,
        "id": "Di ujung ruangan, Raka sedang mengikat tali sepatu. Tangannya berhenti.",
        "en": "At the end of the room, Raka was tying his boot. His hands went still."
-      }
-     ]
-    },
-    {
-     "kode": "L3P5",
-     "mulai": 97.84,
-     "selesai": 101.89,
-     "subtitle": [
+      },
       {
        "mulai": 97.84,
        "id": "\"Lang, sudah. Kembalikan fotonya.\"",
@@ -2363,7 +2338,7 @@
      ]
     },
     {
-     "kode": "L3P6",
+     "kode": "K4",
      "mulai": 101.89,
      "selesai": 107.52,
      "subtitle": [
@@ -2375,7 +2350,7 @@
      ]
     },
     {
-     "kode": "L3P7",
+     "kode": "K5",
      "mulai": 107.52,
      "selesai": 110.94,
      "subtitle": [
@@ -2387,7 +2362,7 @@
      ]
     },
     {
-     "kode": "L3P8",
+     "kode": "K6",
      "mulai": 110.94,
      "selesai": 115.45,
      "subtitle": [
@@ -2399,7 +2374,7 @@
      ]
     },
     {
-     "kode": "L3P9",
+     "kode": "K7",
      "mulai": 115.45,
      "selesai": 124.81,
      "subtitle": [
@@ -7278,15 +7253,13 @@
    ]
   },
   "2.1-tengah": {
-   "siap": false,
+   "siap": true,
    "gambar_lengkap": true,
    "audio_lengkap": true,
    "gerak": "manga/fase-2/2.1-tengah/gerak.json",
    "waktu_dari_suara": true,
    "lama": 73.2,
-   "catatan": [
-    "belum disetujui pemilik game"
-   ],
+   "catatan": [],
    "audio": [
     {
      "berkas": "manga/fase-2/2.1-tengah/vo/tengah.mp3",
