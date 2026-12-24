@@ -124,14 +124,15 @@ Permintaan pemilik game, 2026-12-24: cutscene tidak boleh hanya zoom dan geser. 
 4. **Angin** harus terlihat di luar ruangan: `garis(...)` (goresan angin) dan `daun(...)`, termasuk beberapa daun besar di depan tokoh. Arahnya sama dengan arah rambut (`arah=-1` ke kiri), dan semuanya mengikuti hembusan yang sama.
 5. **Tangan dan lengan** dipotong menjadi lapisan sendiri dan berputar dari siku (`piv`). Selalu ada ancang-ancang, gerak utama, lalu diam. Tepukan dan sentuhan berhenti sebentar saat menyentuh. Kalau warna kulit mirip latar, tulis garisnya persis dan daftarkan di `PERSIS`.
 
-### Kapan TIDAK memotong gambar (masukan pemilik game, 2026-12-24)
-Potongan yang bergerak hanya dipakai kalau hasilnya bersih dan masuk akal. Selain itu gambarnya tetap utuh, dan kamera yang bercerita.
-1. **Jangan memotong** tangan yang memegang atau menyentuh sesuatu, foto yang sedang dipegang, siluet di dinding bergaris, dan benda yang menutupi latar rumit. Celahnya akan berbercak.
-2. **Jangan menggeser** tokoh berpose jalan atau lari. Satu pose yang digeser terlihat meluncur.
-3. **Jangan mengosongkan** tempat yang tadinya tertutup benda besar, misalnya damar yang surut memperlihatkan jalan kosong.
-4. **Yang aman:** benda di langit polos (jet), pantulan di kacamata, air dan damar yang beriak di tempatnya, cahaya, tetes, cipratan, angin.
-5. **Kamera menggantikan gerak:** mulai dari tangan lalu naik ke wajah, atau dari dekat lalu mundur saat kejadiannya terungkap.
-6. Kalau gambarnya sendiri janggal, tulis permintaan CX. Jangan ditutup dengan gerakan.
-7. **Gerak di tempat** tanpa memotong gambar adalah pilihan pertama: `Lt(..., badan=(garis, poros, dict(gemetar=3)))` untuk gemetar, `dict(kunci=...)` untuk satu hentakan atau tekanan, `TAWA` untuk orang tertawa, `tiup` untuk rumput, dan `alun` pelan untuk uap yang memang ada di gambar.
-8. **Wajah yang bicara harus utuh sampai mata.** Pakai bingkai bebas `(x, y, lebar)` di tabel kamera. Bentuk `(x, y, perbesaran)` selalu digeser ke dalam panel, jadi bisa memotong wajah di dekat tepi.
-9. Gerak dan kamera mengikuti kata narator: kalau narator bilang "dua kali", harus terlihat dua kali.
+### Memotong gambar supaya geraknya masuk akal (keputusan pemilik game, 2026-12-24)
+Gerakan objek adalah inti cutscene. Kamera hanya pendamping. Kalau sebuah gerakan terlihat aneh, cari penyebabnya dan setel, jangan diganti dengan zoom.
+1. **Porosnya di sendi:** `piv` di siku atau bahu, juga kalau sendinya di luar panel. Tangan yang digeser tanpa poros terlihat melayang.
+2. **Ancang-ancang, gerak utama, diam.** Lengan yang datang sedikit kelewatan lalu kembali.
+3. **Benda yang dipegang ikut tangannya**, dengan kunci waktu yang sama, dan baru berpisah saat dilepas.
+4. **Pose lari atau lompat** datang dari luar panel melewati lengkungan, mendarat, lalu diam. Jangan meluncur datar.
+5. **Bayangan di dinding** membesar dan naik dari balik benda di depannya, bukan bergeser dari samping.
+6. **Latar di balik potongan** (`isi`): `halus` untuk uap, langit, dan latar kabur; `searah` dengan `alur` untuk dinding seng; `tetap` untuk damar yang bergerak di atas dirinya sendiri; `polos` untuk langit satu warna. `sambung` untuk tubuh yang tertutup tangan. Jarak geser disesuaikan dengan bersihnya latar.
+7. **Gerak di tempat** tanpa memotong (`badan`, `TAWA`, `tiup`, `alun` pelan) dipakai bersama potongan, untuk gemetar, tawa, rambut, kain, dan uap.
+8. **Wajah yang bicara harus utuh sampai mata.** Pakai bingkai bebas `(x, y, lebar)` di tabel kamera.
+9. **Mengikuti kata narator:** kalau narator bilang "dua kali", harus terlihat dua kali.
+10. Kalau gambarnya sendiri janggal, tulis permintaan CX.

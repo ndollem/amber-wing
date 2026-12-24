@@ -67,6 +67,40 @@ def isi_latar(a, lubang, panel, tanpa=None, K=3, tegak=2.2, batas=None):
         for v in range(K): Y, X = y0 + y * K + u, x0 + x * K + v; m = lubang[Y, X]; o[Y[m], X[m]] = a[y0 + src[y, x, 0][m] * K + u, x0 + src[y, x, 1][m] * K + v]
     return o
 
+def isi_halus(a, lubang, panel):
+    """isi lubang dengan peralihan warna yang mulus, untuk latar yang kabur: uap, langit, cahaya. Diberi sedikit butir supaya tetap seperti pixel"""
+    ys, xs = np.nonzero(panel); k = np.s_[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; A = a[k].astype('float32'); L_ = (lubang | ~panel)[k]; h, w = L_.shape; isi = None
+    for f in (16, 8, 4, 2, 1):
+        H, W = max(2, h // f), max(2, w // f); t = cv2.resize((~L_).astype('float32'), (W, H), interpolation=cv2.INTER_AREA); B = cv2.resize(A * (~L_)[..., None], (W, H), interpolation=cv2.INTER_AREA) / np.maximum(t, 1e-3)[..., None]; tahu = t > .5
+        if not tahu.any(): continue
+        if isi is None: i = nd.distance_transform_edt(~tahu, return_distances=False, return_indices=True); isi = B[i[0], i[1]]
+        else: isi = cv2.resize(isi, (W, H), interpolation=cv2.INTER_LINEAR)
+        for _ in range(60 if f > 2 else 12): isi[tahu] = B[tahu]; isi = cv2.blur(isi, (3, 3), borderType=cv2.BORDER_REPLICATE)
+    r = np.random.default_rng(3).normal(0, 3.5, (h // 2 + 1, w // 2 + 1)); isi = isi + np.kron(r, np.ones((2, 2)))[:h, :w, None]; o = a.copy(); q = (lubang & panel)[k]; o[k][q] = np.clip(isi, 0, 255)[q]; return o
+
+def isi_searah(a, lubang, panel, tanpa=None, alur=None):
+    """isi lubang di dinding beralur: warna diteruskan sepanjang alurnya dari atas dan bawah lubang. Kemiringan alur di kiri dan kanan dicari sendiri"""
+    H, W = lubang.shape; tahu = panel & ~lubang & (~tanpa if tanpa is not None else True); g = a.astype('float32').sum(2); g = g - cv2.GaussianBlur(g, (0, 0), 9); ys, xs = np.nonzero(panel); xa, xb = xs.min(), xs.max(); y, x = np.nonzero(kurus(tahu, 3)); p = np.random.default_rng(2).choice(len(y), min(9000, len(y)), replace=False); y, x = y[p], x[p]; u = (x - xa) / (xb - xa); best = (1e9, 0, 0)
+    for m0 in np.arange(-.6, .61, .04):
+        for m1 in np.arange(-.6, .61, .04):
+            m = m0 + (m1 - m0) * u; e = 0; n = 0
+            for d in (10, 22): Y, X = y + d, np.round(x + m * d).astype(int); ok = (Y < H) & (X >= 0) & (X < W); ok[ok] &= tahu[Y[ok], X[ok]]; e += np.abs(g[Y[ok], X[ok]] - g[y[ok], x[ok]]).sum(); n += ok.sum()
+            if n > 500 and e / n < best[0]: best = (e / n, m0, m1)
+    _, m0, m1 = best; o = a.astype('float32').copy(); y, x = np.nonzero(lubang & panel); m = m0 + (m1 - m0) * (x - xa) / (xb - xa); hasil = []
+    for arah in (-1, 1):
+        jauh = np.full(len(y), 999.); w = np.zeros((len(y), 3), 'float32'); aktif = np.ones(len(y), bool)
+        for d in range(1, 420):
+            Y = y + arah * d; X = np.round(x + m * arah * d).astype(int); ok = aktif & (Y >= 0) & (Y < H) & (X >= 0) & (X < W); i = np.nonzero(ok)[0]; i = i[tahu[Y[i], X[i]]]
+            Y2 = np.clip(Y[i] + arah * 2, 0, H - 1); w[i] = a[Y2, np.clip(np.round(X[i] + m[i] * arah * 2).astype(int), 0, W - 1)]; jauh[i] = d; aktif[i] = False
+            if not aktif.any(): break
+        hasil.append((jauh, w))
+    (da, wa), (db, wb) = hasil; t = (da / (da + db))[:, None]; o[y, x] = wa * (1 - t) + wb * t; o = o.astype('uint8'); buta = np.zeros_like(lubang); buta[y, x] = (da > 900) & (db > 900)  # yang alurnya tidak menemukan contoh diisi mulus dari samping
+    if not buta.any(): return o
+    o = isi_halus(o, buta, panel)
+    if alur:  # alur dinding digambar lagi: jarak, tebal, kemiringan di tepi kiri dan kanan, gelapnya
+        jr, tb, k0, k1, gl = alur; y, x = np.nonzero(buta); y3, x3 = y // 2 * 2, x // 2 * 2; m = k0 + (k1 - k0) * (x3 - xa) / (xb - xa); u = (x3 - m * (y3 - ys.min())) % jr; o[y[u < tb], x[u < tb]] = o[y[u < tb], x[u < tb]] * gl
+    return o
+
 def tumbuh(a, m, ke):
     """lanjutkan warna lapisan belakang ke bawah lapisan di depannya"""
     i = nd.distance_transform_edt(~m, return_distances=False, return_indices=True); o = a.copy(); q = ke & ~m; o[q] = a[i[0][q], i[1][q]]; return o, m | ke

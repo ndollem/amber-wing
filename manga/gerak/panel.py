@@ -2,7 +2,7 @@
 """Lapisan dan gerak isi panel untuk halaman manga, dipakai gerak.py tiap misi. Semua koordinat pixel halaman 1536 x 1024.
 Pilihan potong_panel (dict): k, L (folder lapisan), gambar, bentuk, P (garis kasar tiap tokoh, terdepan lebih dulu), dan bila perlu
 keluar (bagian yang melewati garis), asli, inti, warna (tokoh yang dicari dari warnanya, misalnya damar), hapus, tanpa, matahari, anak, celah, lebih, latar, diam (latar yang tidak digeser: berhenti di dalam garis panel, tidak ditumbuhkan),
-polos (lubangnya diisi satu warna, untuk langit), garis (langkah mengambil garis tepi gelap; kecil untuk malam hari), tetap (juga dibiarkan di latar, untuk damar yang bergerak di atas dirinya sendiri), persis (garisnya sudah tepat, dipakai apa adanya), penuh (tokoh yang disambung utuh di balik lapisan depannya)."""
+isi ('halus' untuk uap dan latar kabur, 'searah' untuk dinding beralur), sambung (seperti penuh, tetapi diisi mulus), polos (lubangnya diisi satu warna, untuk langit), garis (langkah mengambil garis tepi gelap; kecil untuk malam hari), tetap (juga dibiarkan di latar, untuk damar yang bergerak di atas dirinya sendiri), persis (garisnya sudah tepat, dipakai apa adanya), penuh (tokoh yang disambung utuh di balik lapisan depannya)."""
 import hashlib, inspect, json, os
 os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
 import cv2, numpy as np
@@ -43,7 +43,7 @@ def potong_panel(o):
     if 'hapus' in o: lubang |= lp.poli(UK, *o['hapus'])
     if o.get('latar'): kotak |= o['latar'](k, L, asli, panel, tepi)
     else:
-        lubang = lp.gemuk(lubang, o.get('celah', 12)) & panel if 'kaca' not in P else np.zeros(UK, bool); c = lp.isi_latar(hal, lubang, panel, lp.poli(UK, *o['tanpa']) if 'tanpa' in o else None, batas=o.get('batas'))
+        lubang = lp.gemuk(lubang, o.get('celah', 12)) & panel if 'kaca' not in P else np.zeros(UK, bool); tp = lp.poli(UK, *o['tanpa']) if 'tanpa' in o else None; c = lp.isi_halus(hal, lubang, panel) if o.get('isi') == 'halus' else lp.isi_searah(hal, lubang, panel, tp, o.get('alur')) if o.get('isi') == 'searah' else lp.isi_latar(hal, lubang, panel, tp, batas=o.get('batas'))
         if o.get('polos'): c[lubang] = np.median(hal[lp.gemuk(lubang, 8) & panel & ~lubang], 0)  # langit polos: satu warna, tanpa bekas bendanya
         if 'matahari' in o: x, y, r, w = o['matahari']; yy, xx = np.mgrid[0:1024, 0:1536] // 3 * 3 + 1; c[lubang & (np.hypot(xx - x, yy - y) < r)] = w
         c, m = (c, panel) if o.get('diam') else lp.tumbuh(c, panel, tepi); kotak['latar'] = simpan(L, f'{k}-L-latar', c, m, 0)
@@ -52,7 +52,10 @@ def potong_panel(o):
         # sambung ke bawah lapisan di depannya, dan sedikit melewati garis panel supaya tidak ada celah saat bergerak
         ke = (lp.gemuk(m, 14) & depan) | (lp.gemuk(m, 16) & ~panel & ~boleh & ~lp.gemuk(KP, 22) & lp.gemuk(m & panel & ~lp.kurus(panel, 5), 17)) if nm != 'kaca' else lp.gemuk(m, 14)
         if nm in o.get('penuh', ()): v = P[nm]; ke |= lp.poli(UK, *(v if isinstance(v[0], list) else [v])) & lp.gemuk(depan, 3)  # terus utuh di balik lapisan depannya
+        if nm in o.get('tetap', ()): ke &= False  # masih ada di latar, jadi tidak perlu disambung
         c, mm = lp.tumbuh(asli, m, ke)
+        if nm in o.get('sambung', ()):  # bagian yang tertutup lapisan depannya diisi mulus dari warna tokoh itu sendiri
+            v = P[nm]; ke |= lp.poli(UK, *(v if isinstance(v[0], list) else [v])) & lp.gemuk(depan, 3); inti_ = lp.kurus(m, 3); c = lp.isi_halus(asli, (ke | m) & ~inti_, ke | m); c[m] = asli[m]; mm = m | ke
         if nm in o.get('penuh', ()) and 'kain_badan' in o: q = asli.astype(int); s = m & (q[..., 0] < 150) & (q.sum(2) > 260) & (q[..., 2] > q[..., 1] + 20); d, _ = lp.tumbuh(asli, s, ke); c[ke & ~m] = d[ke & ~m]  # yang tertutup lengan diisi warna bajunya saja
         kotak[nm] = simpan(L, f'{k}-L-{nm}', c, mm); depan |= m
     for nm, (induk, v) in o.get('anak', {}).items():
@@ -129,7 +132,7 @@ def susun(gambar, urut, L, BENTUK, P, LAIN, H, batas=6000):
         if K and not P.get(q2):  # gambar utuh: bagian yang melewati garis ikut terang, tanpa sela kremnya
             h = np.array(Image.open(f'{L}/{gambar}.png').convert('RGB')); dalam = lp.kurus(lp.poli(UK, BENTUK[q2]), 9); m = lp.poli(UK, *K) & ~dalam & ~((h[..., 0] > 236) & (h[..., 1] > 226) & (h[..., 2] > 205)); m = lp.kurus(m, 1); g, _ = cv2.findContours(m.astype('uint8'), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_TC89_L1)
             x['halaman']['keluar'] = [[[float(u - 768), float(v - 512)] for u, v in cv2.approxPolyDP(c, .8, True)[:, 0]] for c in g if cv2.contourArea(c) > 60]
-        if not P.get(q2) or H[k][0][1].get('mundur') == (1.0, 1.0) and not K:  # topeng sedikit lebih kecil, supaya sela krem di tepi miring tidak ikut
+        if not P.get(q2) or H[k][0][1].get('mundur') == (1.0, 1.0):  # topeng sedikit lebih kecil, supaya sela krem di tepi miring tidak ikut
             from shapely.geometry import Polygon
             x['halaman']['bentuk'] = [[round(u, 1), round(v, 1)] for u, v in Polygon(b).buffer(-6, join_style=2).exterior.coords[:-1]]
         if not P.get(q2) and len(x['isi']) > 1 and x['isi'][1].get('g', '').endswith('-L-latar') and 'peta' not in x['isi'][1]: x['isi'].pop(1)  # gambar utuh: halaman aslinya sudah cukup
