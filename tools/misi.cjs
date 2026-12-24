@@ -1,4 +1,4 @@
-// Uji sentuh mode cerita di viewport HP, dari layar judul sampai layar hasil: node tools/misi.cjs <outDir> [awal gagal tamat dua duaTamat tiga tigaTamat empat empatTamat lima limaTamat meja kota kotaTamat udara udaraTamat gilang tengah tengahUlang prolog manga]
+// Uji sentuh mode cerita di viewport HP, dari layar judul sampai layar hasil: node tools/misi.cjs <outDir> [awal gagal tamat dua duaTamat tiga tigaTamat empat empatTamat lima limaTamat meja kota kotaTamat udara udaraTamat gilang gilangUlang tengah tengahUlang prolog manga]
 // Bagian-bagiannya berjalan bersamaan di halaman terpisah: alur awal, gagal lalu ulang, dan tamat.
 const { chromium, devices } = require('playwright')
 ;(async () => {
@@ -142,7 +142,12 @@ const { chromium, devices } = require('playwright')
   await p.goto(`${srv.url}?misi=2.1&langsung=1&dari=1&pilot=rapi&cepat=3`); await loaded(); await until('adegan Gilang mulai', s => s.phase === 'adegan', 60000); check('belum pernah ditonton = tidak ada Lewati', !(await p.locator('.ms-skip').isVisible()))
   const r = await p.locator('#fire').boundingBox(); await until('jet lewat di depan balkon', s => s.film > 10.5); await touch('touchStart', [{ x: r.x + 30, y: r.y + 30, id: 5 }]); await touch('touchEnd', []); await until('Roll membalas', s => s.replied); await shot('55-gilang')
   await until('kendali kembali sesudah gedung biru', s => s.phase === 'terbang' && s.checkpoint === 2 && s.s >= 9000 && s.hp >= 3, 40000)
-  await p.goto(`${srv.url}?misi=2.1&langsung=1&dari=1&pilot=rapi&cepat=3`); await loaded(); await until('adegan lagi', s => s.phase === 'adegan', 60000); await p.locator('.ms-skip').tap(); await until('Lewati = langsung terbang lagi', s => s.phase === 'terbang' && s.checkpoint === 2, 8000); await p.close()
+  await p.close()
+  }
+  const gilangUlang = async () => {
+  const { p, loaded, until } = await page()
+  await p.goto(srv.url); await p.evaluate(() => localStorage.setItem('amber-wing.cerita', JSON.stringify({ v: 1, m: {}, seen: ['2.1-gilang'] })))
+  await p.goto(`${srv.url}?misi=2.1&langsung=1&dari=1&pilot=rapi&cepat=5`); await loaded(); await until('adegan lagi', s => s.phase === 'adegan', 60000); await p.locator('.ms-skip').tap(); await until('Lewati = langsung terbang lagi', s => s.phase === 'terbang' && s.checkpoint === 2, 8000); await p.close()
   }
   // Prolog bergerak yang asli, dari layar judul. Butuh python3 tools/ambil-manga.py sebelum build
   const prolog = async () => {
@@ -197,7 +202,7 @@ const { chromium, devices } = require('playwright')
   await p.route('**/lembar-1.webp', r => r.abort()); await p.goto(url); await loaded(); await p.waitForSelector('.cs-box', { timeout: 60000 }); check('gambar gagal dimuat = tampil sebagai teks', /paling ujung/.test(await p.textContent('.cs-box')) && await p.locator('.mg-page').count() === 0); await p.unroute('**/lembar-1.webp')
   await p.goto(`${srv.url}?mode=cerita&cs=1.2-buka`); await loaded(); await p.waitForSelector('.cs-box', { timeout: 60000 }); check('adegan yang belum siap tetap memakai teks', /Ambil dua/.test(await p.textContent('.cs-box'))); await p.close()
   }
-  const semua = { awal, gagal, tamat, dua, duaTamat, tiga, tigaTamat, empat, empatTamat, lima, limaTamat, meja, kota, kotaTamat, udara, udaraTamat, gilang, tengah, tengahUlang, prolog, manga }, pilih = process.argv.slice(3)
+  const semua = { awal, gagal, tamat, dua, duaTamat, tiga, tigaTamat, empat, empatTamat, lima, limaTamat, meja, kota, kotaTamat, udara, udaraTamat, gilang, gilangUlang, tengah, tengahUlang, prolog, manga }, pilih = process.argv.slice(3)
   await Promise.all((pilih.length ? pilih.map(n => semua[n]) : Object.values(semua).filter(f => ![manga, tengah, tengahUlang, prolog].includes(f))).map(f => f().catch(e => { console.log('GAGAL', f.name, e.message); bad.push(f.name) })))
   console.log('galat:', bad); await b.close(); srv.close(); process.exit(bad.length ? 1 : 0)
 })()

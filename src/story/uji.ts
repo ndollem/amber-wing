@@ -14,6 +14,8 @@ import { Range, coast } from './m12/range'
 import { Duel } from './m13/duel'
 import { BEACONS, Night, makeRocks } from './m14/night'
 import { Exam, volcano } from './m15/exam'
+import { LINES } from './naskah.gen'
+import { spokenIn } from './ucapan'
 import { S as S21, capital, locate, towerAt, towers } from './m21/capital'
 import { Escape, FROM } from './m21/escape'
 import { HABITS as H21, makePilot as pilot21 } from './m21/pilot'
@@ -119,6 +121,11 @@ for (const level of LEVELS) for (const [name, habit] of Object.entries(H15)) {
   console.log(pad(level, 7), pad(name, 8), 'pulang', c(r => r.ok), ' lama', n(r => r.all), ' gagal', n(r => r.fails), ' goresan', n(r => r.scratches), ' tanpa goresan', c(r => r.ok && !r.scratches && !r.fails), ' jarak', n(r => r.gap), ' hilang', n(r => r.lost), ' terbentur', n(r => r.bumps), ' di bukit', n(r => r.inside), ' ', Object.entries(runs[0].at).map(([a, b]) => `${a} ${b.toFixed(0)}`).join(' '), ' ', [...new Set(runs.flatMap(r => r.why))].join(' '), [...new Set(runs.flatMap(r => r.sc))].join(' '))
 }
 
+{ // baris radio yang juga diucapkan di cutscene 2.1-tengah
+  const scene = ['"Lang, jangan! Jet nggak bisa mendarat di situ, kamu juga tahu."', '"Aku cuma mau lewat depan jendelanya, Ka. Biar Ibu tahu aku di sini."', '"Lang, sudah, jangan bercanda."'], line = (c: '2.1-11' | '2.1-12' | '2.1-13' | '2.1-14') => LINES[c][1]
+  const ok = !spokenIn(line('2.1-11'), scene) && spokenIn(line('2.1-12'), scene) && spokenIn(line('2.1-13'), scene) && spokenIn(line('2.1-14'), scene) && !spokenIn(line('2.1-12'), scene.slice(1))
+  console.log(`${ok ? 'OK   ' : 'GAGAL'} baris radio hanya dilewati kalau kalimatnya ada di cutscene`)
+}
 buildWorld(capital)
 console.log(`2.1: ${towers.filter(Boolean).length} gedung, jalur ${S21.end.toFixed(0)} m`)
 {

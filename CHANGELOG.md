@@ -4,6 +4,9 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Radio dan cutscene
+- Kalau cutscene tengah 2.1 sudah dipasang, baris radio yang diucapkan narator di sana tidak diulang di radio. Baris yang tidak ada di cutscene tetap terdengar.
+
 ### Mode cerita: misi 2.2
 - Misi 2.2 Jembatan Udara: mengawal tiga pesawat pengungsi menyeberangi kaldera Bromo saat fajar. Musuh selalu membelok ke arah Bayu, jadi yang membahayakan pengungsi adalah tempat Bayu berada.
 - Alap bersenjata: arahkan ke musuh sampai terkunci, lalu Misil. Musuh juga bisa dipancing lewat uap kawah yang menyembur berkala, dan mereka akan kehilangan jejak.

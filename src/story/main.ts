@@ -5,7 +5,7 @@ import { onLang, t, type Key } from '../i18n'
 import { beep } from '../sound'
 import { $, wirePanel } from '../stage'
 import { cutsceneReady, playCutscene } from './cutscene'
-import { loadManga, warmManga } from './manga'
+import { loadManga, saidInManga, warmManga } from './manga'
 import { BEFORE, MISSIONS, OPEN_ALL, phaseOf, type Mission, type MissionStage, type Outcome } from './missions'
 import { makeRadio } from './radio'
 import { markSeen, progress, saveResult, seen } from './save'
@@ -107,7 +107,7 @@ export function startStory(signal: AbortSignal, leave: () => void) {
     $('load').textContent = t(`m${mission.id}` as Key); show('cut', () => [])
     await new Promise(ok => requestAnimationFrame(() => setTimeout(ok, 30))) // beri kesempatan judulnya tampil
     if (signal.aborted) return false
-    stage = mission.load!({ signal: life.signal, radio, scene: { ready: cutsceneReady, warm: warmManga, play: middle }, win: o => void won(o), fail: failed })
+    stage = mission.load!({ signal: life.signal, radio, scene: { ready: cutsceneReady, warm: warmManga, says: saidInManga, play: middle }, win: o => void won(o), fail: failed })
     if (stage) document.getElementById('load')?.remove()
     return !!stage
   }

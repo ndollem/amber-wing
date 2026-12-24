@@ -3,6 +3,8 @@ import { currentLang } from '../i18n'
 import { logo } from '../logo'
 import { hush } from '../sound'
 import { setCutscenePlayer, type CutsceneHost } from './cutscene'
+import { LINES, type Code } from './naskah.gen'
+import { spokenIn } from './ucapan'
 import { showGerak, warmGerak } from './manga-gerak'
 import { late, makeClock, sound } from './manga-jam'
 import { covers, panelAt, shotAt, subtitleAt, type Daftar, type Panel, type Titik } from './manga-kamera'
@@ -18,6 +20,9 @@ export async function loadManga() {
 
 /** siapkan adegan yang sebentar lagi diputar */
 export const warmManga = (id: string) => { const a = list?.cutscene[id]; if (a?.siap && a.paket) void warmGerak(a.paket) }
+
+/** baris radio ini sudah diucapkan di adegan itu, jadi tidak perlu terdengar dua kali */
+export const saidInManga = (id: string, code: Code) => { const a = list?.cutscene[id]; return !!a && spokenIn(LINES[code][1], a.panel.flatMap(p => p.subtitle.map(s => s.id))) }
 
 const url = (png: string) => png.replace(/\.png$/, '.webp')
 const image = (src: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(src)); i.src = src })

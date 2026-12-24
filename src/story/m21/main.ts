@@ -11,6 +11,7 @@ import { beep, boom, buzz, flyby, hurtSound, hush, startMusic } from '../../soun
 import { $ } from '../../stage'
 import { heightAt, smooth } from '../../world'
 import type { Rival } from '../m11/race'
+import type { Code } from '../naskah.gen'
 import { inMirror, makeMirror } from '../mirror'
 import type { MissionHost, MissionStage } from '../missions'
 import { PipitEngine } from '../pipit'
@@ -51,12 +52,14 @@ export function load(host: MissionHost): MissionStage | null {
   /** aba-aba tiap jenis rintangan, sekali saja */
   const warned = new Set<string>(), once = (k: string, key: Key) => { if (!warned.has(k)) { warned.add(k); msg(t(key), false, 2.6) } }
   const hud = $('ms-hud'); let hearts: HTMLElement[] = [], glare = 0
+  /** versi panel: kalimat yang diucapkan narator di adegannya tidak diulang di radio. Yang tidak ada di sana tetap di radio, supaya tidak ada yang hilang */
+  const heard = (codes: Code[]) => (run.panel ? codes.filter(c => !host.scene.says(PANEL, c)) : codes)
   const silence = (on: boolean) => { if (on !== silent) hush((silent = on)) }
 
   run.on = {
     mark: k => {
       if (k === 'naik' && run.panel) host.scene.warm(PANEL)
-      if (k === 'jatuh') say(['2.1-08'], true); if (k === 'naik') { say(['2.1-09', '2.1-10']); msg(t('m21.rise'), false, 3) } if (k === 'rumah') say(run.panel ? ['2.1-11', '2.1-12'] : ['2.1-11', '2.1-12', '2.1-13'], true) // versi panel: 2.1-13 dan 2.1-14 diucapkan di dalam adegannya
+      if (k === 'jatuh') say(['2.1-08'], true); if (k === 'naik') { say(['2.1-09', '2.1-10']); msg(t('m21.rise'), false, 3) } if (k === 'rumah') say(heard(['2.1-11', '2.1-12', '2.1-13']), true)
       if (k === 'celah') say(['2.1-19', '2.1-20'])
     },
     surge: (g: Surge) => { beep(150, 0.7, 0.06, 300); buzz(50); if (g.b - g.a > 150) once('naik', 'm21.surgeUp'); else once('semburan', 'm21.surge') },
@@ -69,7 +72,7 @@ export function load(host: MissionHost): MissionStage | null {
     },
     reply: () => { buzz(30) },
     caught: () => { beep(196, 2.6, 0.03, 98); buzz([30, 60, 200]) },
-    back: () => { if (!run.panel) markSeen(FILM); silence(false); rig.snap(); rig.clear(); for (const j of jets) j.trailReset(); glare = 0.12; if (!run.panel) say(['2.1-14']) },
+    back: () => { if (!run.panel) markSeen(FILM); silence(false); rig.snap(); rig.clear(); for (const j of jets) j.trailReset(); glare = 0.12; say(heard(['2.1-14'])) },
     under: () => { beep(1200, 0.12, 0.04, 1800); flyby(); msg(t('m21.under'), true, 1.6) },
     bump: why => { hurtSound(); rig.shake = 1; buzz([90, 40, 90]); fx.scrape(run.f.pos, new THREE.Vector3(Math.cos(run.f.yaw), 0, -Math.sin(run.f.yaw)), run.f.vel, 24); if (run.hp > 0) msg(t(why === 'titian' ? 'm21.bridge' : why === 'beku' ? 'm21.frozen' : why === 'derek' ? 'm21.crane' : why === 'sulur' ? 'm21.vine' : 'm21.wall'), false, 1.2) },
     mote: () => { beep(660, 0.5, 0.05, 330); buzz(60); rig.shake = Math.max(rig.shake, 0.3); glare = 0.25 },

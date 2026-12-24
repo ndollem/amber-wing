@@ -57,7 +57,7 @@ Bahannya dijelaskan di `manga/GERAK.md` branch sesi manga. `tools/ambil-manga.py
 | Bahan tiruan adegan tengah misi | `python3 tools/ambil-manga.py --uji 2.1-tengah --ke dist/manga` |
 | Uji | `node tools/misi.cjs <dir> tengah tengahUlang` |
 
-**Adegan di tengah misi.** Nama: `<misi>-tengah`. Misi memeriksa `host.scene.ready(nama)`, memuat bahannya lebih dulu dengan `warm`, lalu `play` menghentikan permainan, memutar adegan, dan melanjutkan. Hasil `false` = gagal diputar, dan misi memakai penggantinya sendiri. Pertama kali ditonton tidak bisa dilewati atau dipercepat.
+**Adegan di tengah misi.** Nama: `<misi>-tengah`. Misi memeriksa `host.scene.ready(nama)`, memuat bahannya lebih dulu dengan `warm`, lalu `play` menghentikan permainan, memutar adegan, dan melanjutkan. Hasil `false` = gagal diputar, dan misi memakai penggantinya sendiri. Baris radio yang kalimatnya diucapkan di adegan itu dilewati otomatis (`host.scene.says`, dari subtitle di daftar); yang tidak ada di sana tetap di radio. Pertama kali ditonton tidak bisa dilewati atau dipercepat.
 
 ## Hasil
 
@@ -73,7 +73,7 @@ Bahannya dijelaskan di `manga/GERAK.md` branch sesi manga. `tools/ambil-manga.py
 **Belum beres.** Memegang jarak saja tanpa memancing ke kawah sudah cukup untuk tamat; kawah hanya untuk bintang dan mengurangi pengejar.
 
 ### Prolog bergerak dan satu sumber logo (2026-12-23)
-**Yang dibuat.** Prolog asli lewat `tools/ambil-manga.py` (6,3 MB, 43 berkas), desis radio (`hiss` di `sound.ts`; yang bertanda `pilihan` tidak dibunyikan), `src/logo.ts`, dan `docs/LOGO.md`. Di versi panel 2.1, baris 2.1-13 dan 2.1-14 tidak lagi muncul di radio.
+**Yang dibuat.** Prolog asli lewat `tools/ambil-manga.py` (6,3 MB, 43 berkas), desis radio (`hiss` di `sound.ts`; yang bertanda `pilihan` tidak dibunyikan), `src/logo.ts`, dan `docs/LOGO.md`. Di versi panel 2.1, baris radio yang diucapkan narator tidak diulang.
 
 **Belum beres.** 1.1 menunggu jawaban pemilik game: lembar lama sekarang, atau panel bergerak nanti.
 
