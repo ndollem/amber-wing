@@ -69,5 +69,5 @@ export const USULAN = {
   walet: { skin: 'abu', geo: waletGeometry, engines: [[0, 0, 8.4, 0.62]] },
   angkut: { skin: 'angkut', geo: angkut, engines: [] },
 } satisfies Record<string, Usulan>
-/** tanda pribadi di ujung sayap */
-export const TANDA = { Bayu: undefined, Raka: '#e0341f', Gilang: '#f7e04a', Togar: '#3f93c9' }
+/** warna ujung sirip Alap para senior; Bayu memakai Alap loreng */
+export const EKOR = { Raka: '#e0341f', Gilang: '#f2c230', Togar: '#3f93c9' }

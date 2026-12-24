@@ -5,7 +5,7 @@ import { RES, makeJet, soloOutline } from '../jet'
 import { hullMat, seed } from '../story/m21/view'
 import { hauler } from '../story/m22/view'
 import { buildBrush, type World } from '../world'
-import { TANDA, USULAN, type Usulan } from './bentuk'
+import { EKOR, USULAN, type Usulan } from './bentuk'
 import { cat } from './cat'
 import refAlap from '../../docs/pesawat/ref-alap.webp?inline'
 import refPipit from '../../docs/pesawat/ref-pipit.webp?inline'
@@ -70,7 +70,7 @@ function blueprint(cv: HTMLCanvasElement, geo: THREE.BufferGeometry) {
 // --- isi halaman
 interface Plane { id: string; name: string; who: string; p: Usulan; now: () => Model; next: () => Model; ref?: [string, string]; change: string[]; why: string }
 const LIST: Plane[] = [
-  { id: 'alap', name: 'Alap', who: 'Tempur ringan. Bayu dan tiga senior', p: USULAN.alap, now: () => lama('alap'), next: () => baru(USULAN.alap), ref: [refAlap, 'Acuan: halaman manga 2.1 yang disetujui'],
+  { id: 'alap', name: 'Alap', who: 'Tempur ringan. Bayu dan tiga senior', p: USULAN.alap, now: () => lama('alap'), next: () => lama('alap'), ref: [refAlap, 'Acuan: halaman manga 2.1 yang disetujui'],
     why: 'Bentuknya tidak diubah, karena halaman manga 2.1 yang disetujui digambar dari jet ini. Yang ditetapkan catnya.',
     change: ['Badan abu polos untuk keempat jet, sama dengan manga. Corak loreng tinggal di mode bebas.', 'Ujung kedua sirip merah untuk semua. Sekarang Gilang kuning dan Togar biru, berbeda dengan manga.', 'Tanda pribadi di ujung sayap: Raka merah, Gilang kuning, Togar biru. Bayu polos, supaya langsung terlihat mana jetnya.'] },
   { id: 'pipit', name: 'Pipit', who: 'Jet latih tua. Bayu', p: USULAN.pipit, now: () => lama('pipit'), next: () => baru(USULAN.pipitParkir), ref: [refPipit, 'Acuan: gambar Pipit yang disetujui'],
@@ -95,7 +95,7 @@ function stage(el: HTMLElement, shot: Shot) {
   for (const n of ['pointerup', 'pointercancel']) el.addEventListener(n, () => { id = -1 })
   new IntersectionObserver(l => { s.seen = l[0].isIntersecting; s.dirty = true }).observe(el); stages.push(s); return s
 }
-const four = Object.values(TANDA).map(t => baru(USULAN.alap, t))
+const four = [lama('alap'), ...Object.values(EKOR).map(k => lama('senior', k))]
 stage($('#hero'), { models: four, yaw: 0.45, pitch: 0.24, gap: 14 })
 for (const p of LIST) {
   const root = $<HTMLElement>('#' + p.id), s = stage($('.stage', root), { models: [p.next()], yaw: 0.75, pitch: 0.26 }), next = s.shot.models, [a, z] = root.querySelectorAll('button'); let now: Model[] | undefined
