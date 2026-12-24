@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Lapisan dan gerak isi panel untuk halaman manga, dipakai gerak.py tiap misi. Semua koordinat pixel halaman 1536 x 1024.
 Pilihan potong_panel (dict): k, L (folder lapisan), gambar, bentuk, P (garis kasar tiap tokoh, terdepan lebih dulu), dan bila perlu
-keluar (bagian yang melewati garis), asli, inti, warna (tokoh yang dicari dari warnanya, misalnya damar), hapus, tanpa, matahari, anak, celah, lebih, latar,
-garis (langkah mengambil garis tepi gelap; kecil untuk malam hari), tetap (juga dibiarkan di latar, untuk damar yang bergerak di atas dirinya sendiri), persis (garisnya sudah tepat, dipakai apa adanya), penuh (tokoh yang disambung utuh di balik lapisan depannya)."""
+keluar (bagian yang melewati garis), asli, inti, warna (tokoh yang dicari dari warnanya, misalnya damar), hapus, tanpa, matahari, anak, celah, lebih, latar, diam (latar yang tidak digeser: berhenti di dalam garis panel, tidak ditumbuhkan),
+polos (lubangnya diisi satu warna, untuk langit), garis (langkah mengambil garis tepi gelap; kecil untuk malam hari), tetap (juga dibiarkan di latar, untuk damar yang bergerak di atas dirinya sendiri), persis (garisnya sudah tepat, dipakai apa adanya), penuh (tokoh yang disambung utuh di balik lapisan depannya)."""
 import hashlib, inspect, json, os
 os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
 import cv2, numpy as np
@@ -31,7 +31,9 @@ def potong_panel(o):
     for nm, v in P.items():
         v = v if isinstance(v[0], list) else [v]; ks = lp.poli(UK, *v); topeng[nm] = (ks & boleh) if nm == 'kaca' else lp.sewarna(asli, ks & boleh & ~sudah, warna[nm]) if nm in warna else lp.gemuk(ks, 1) & boleh & ~sudah if nm in o.get('persis', ()) else lp.potong(asli, ks, boleh & ~sudah, dalam=16 if ks.sum() > 9000 else 6, lebih=o.get('lebih', 2), garis=o.get('garis', 14), inti=lp.poli(UK, *inti[nm]) if nm in inti else None)
         if K and nm == o.get('keluar_dari', list(P)[0]):  # bagian yang keluar garis diambil utuh, tanpa garis panel dan sela kremnya
-            garis = lp.poli(UK, q) & ~lp.kurus(lp.poli(UK, q), 7) | lp.gemuk(lp.poli(UK, q), 3) & ~lp.poli(UK, q); navy = (asli.astype(int).sum(2) < 200) & (asli[..., 2] > asli[..., 0]); t = KP & ~krem & ~(garis & navy); t = cv2.morphologyEx(t.astype('uint8'), cv2.MORPH_OPEN, lp.bulat(2)) > 0; mm = topeng[nm] & ~(lp.gemuk(KP, 16) & ~panel) | t & ~sudah
+            garis = lp.poli(UK, q) & ~lp.kurus(lp.poli(UK, q), 7) | lp.gemuk(lp.poli(UK, q), 3) & ~lp.poli(UK, q); navy = (asli.astype(int).sum(2) < 200) & (asli[..., 2] > asli[..., 0]); t = KP & ~krem & ~(garis & navy)
+            if nm in warna: t &= asli[..., 0].astype(int) - asli[..., 2] > 25  # langit di sela damar tidak ikut keluar garis
+            t = cv2.morphologyEx(t.astype('uint8'), cv2.MORPH_OPEN, lp.bulat(2)) > 0; mm = topeng[nm] & ~(lp.gemuk(KP, 16) & ~panel) | t & ~sudah
             mm = (cv2.morphologyEx(mm.astype('uint8'), cv2.MORPH_CLOSE, lp.bulat(5)) > 0) & (panel | lp.gemuk(KP, 2)) & ~krem & ~sudah; lab, n_ = lp.nd.label(mm); u = lp.nd.sum(mm, lab, range(1, n_ + 1)); topeng[nm] = np.isin(lab, 1 + np.nonzero(u > 350)[0])
         sudah |= topeng[nm]
     kotak = {}; lubang = sudah.copy()
@@ -42,8 +44,9 @@ def potong_panel(o):
     if o.get('latar'): kotak |= o['latar'](k, L, asli, panel, tepi)
     else:
         lubang = lp.gemuk(lubang, o.get('celah', 12)) & panel if 'kaca' not in P else np.zeros(UK, bool); c = lp.isi_latar(hal, lubang, panel, lp.poli(UK, *o['tanpa']) if 'tanpa' in o else None, batas=o.get('batas'))
+        if o.get('polos'): c[lubang] = np.median(hal[lp.gemuk(lubang, 8) & panel & ~lubang], 0)  # langit polos: satu warna, tanpa bekas bendanya
         if 'matahari' in o: x, y, r, w = o['matahari']; yy, xx = np.mgrid[0:1024, 0:1536] // 3 * 3 + 1; c[lubang & (np.hypot(xx - x, yy - y) < r)] = w
-        c, m = lp.tumbuh(c, panel, tepi); kotak['latar'] = simpan(L, f'{k}-L-latar', c, m, 0)
+        c, m = (c, panel) if o.get('diam') else lp.tumbuh(c, panel, tepi); kotak['latar'] = simpan(L, f'{k}-L-latar', c, m, 0)
     depan = np.zeros(UK, bool)
     for nm, m in topeng.items():
         # sambung ke bawah lapisan di depannya, dan sedikit melewati garis panel supaya tidak ada celah saat bergerak
@@ -87,7 +90,7 @@ def isi_panel(H, k, L, kotak, buka, lama):
         if ks: l['kunci'] = [{**q, **({'x': q['x'] + l['x']} if 'x' in q else {}), **({'y': q['y'] + l['y']} if 'y' in q else {})} for q in ks]
         if kain and alun or badan:
             peta(L, g, kotak[nm], kain if alun else (), badan, o.pop('hanya', None), (alun or {}).get('gaya')); l['peta'] = f'peta-{g}'; l['alun'] = alun or dict(kuat=0)
-            if badan: l['badan'] = [dict(titik=[badan[1][0] - x0, badan[1][1] - y0], ikut=0, ayun=badan[2])]
+            if badan: l['badan'] = [dict(titik=[badan[1][0] - x0, badan[1][1] - y0], ikut=0, **(badan[2] if badan[2].keys() & {'gemetar', 'kunci'} else dict(ayun=badan[2])))]
         if o.get('dalam') == 0: o.pop('dalam')
         if ling: l['buka'] = [[round(x - 768, 1), round(y - 512, 1)] for x, y in lp.elips(*ling)]
         elif buka and nm != 'latar' and nm not in ('berdua',) or buka and k == 'L3P2' and nm != 'latar': l['buka'] = buka
@@ -107,15 +110,16 @@ kilau = lambda x0, y0, x1, y1, n=30, **o: J_('kilau', kotak=[x0, y0, x1, y1], n=
 kt = lambda *v: [dict(t=t, **o) for t, o in v]
 
 def susun(gambar, urut, L, BENTUK, P, LAIN, H, batas=6000):
-    """satu halaman: potong semua panelnya, lalu rangkai kamera, lapisan, dan subtitle. urut = (kode, mulai, selesai, peralihan, kamera, guncangan, subtitle[, tambahan]). Kode dengan huruf tambahan (R4b) memakai potongan panel yang sama"""
+    """satu halaman: potong semua panelnya, lalu rangkai kamera, lapisan, dan subtitle. urut = (kode, mulai, selesai, peralihan, kamera, guncangan, subtitle[, tambahan]). Kode dengan huruf tambahan (R4b) memakai potongan panel yang sama.
+    Kamera: J, J2, angka (panel utuh dengan kelonggaran itu), (x, y, <= 9) = perbesaran yang selalu di dalam panel, (x, y, lebar) = bingkai bebas dalam pixel halaman"""
     from multiprocessing import Pool
     import sys, jalur as j
     J, J2 = 'jauh', 'lebih jauh'
-    with Pool(4) as po: lapis = {k: (a, b) for k, a, b in po.map(potong_sekali, [dict(k=k, L=L, gambar=f'{L}/{gambar}.png', bentuk=BENTUK[k], P=P.get(k, {}), batas=batas, **LAIN.get(k, {})) for k in {k[:2] for k, *_ in urut}], chunksize=1)}
+    with Pool(4) as po: lapis = {k: (a, b) for k, a, b in po.map(potong_sekali, [dict(k=k, L=L, gambar=f'{L}/{gambar}.png', bentuk=BENTUK[k], P=P.get(k, {}), batas=batas, **(dict(diam=True) if all(q[1].get('mundur') in (None, (1.0, 1.0)) for kk in H if kk[:2] == k for q in H[kk][:1]) else {}), **LAIN.get(k, {})) for k in {k[:2] for k, *_ in urut}], chunksize=1)}
     out = []
     for k, m, s, tr, kam, guncang, sub, *lain in urut:
         q2 = k[:2]; b = [(x - 768, y - 512) for x, y in BENTUK[q2]]; xs, ys = zip(*b); ks = []
-        for t, q in kam: ks.append(dict(t=t, **(j.utuh(b, 0, 1.05 if q == J else 1.24) if q in (J, J2) else j.dekat(b, (q[0] - 768 - min(xs)) / (max(xs) - min(xs)), (q[1] - 512 - min(ys)) / (max(ys) - min(ys)), q[2], 0))))
+        for t, q in kam: ks.append(dict(t=t, **(dict(x=q[0] - 768, y=q[1] - 512, r=0, lebar=q[2], isi=0) if q not in (J, J2) and not isinstance(q, float) and q[2] > 9 else j.utuh(b, 0, q) if isinstance(q, float) else j.utuh(b, 0, 1.05 if q == J else 1.24) if q in (J, J2) else j.dekat(b, (q[0] - 768 - min(xs)) / (max(xs) - min(xs)), (q[1] - 512 - min(ys)) / (max(ys) - min(ys)), q[2], 0))))
         keluar = j.periksa(b, ks)
         if keluar: sys.exit(f'{k}: kamera keluar dari panel di detik {keluar}')
         u = j.utuh(b); x = dict(kode=k, mulai=m, selesai=s, unit_per_meter=100, halaman=dict(bentuk=[[round(x, 1), round(y, 1)] for x, y in b], pusat=[u['x'], u['y'], u['lebar']]), kamera=dict(kunci=ks), isi=[dict(g=gambar, tinggi=1024), *isi_panel({q2: H[k]}, q2, L, *lapis[q2], s - m)], subtitle=[dict(mulai=t, id=a, en=c) for t, a, c in sub])
@@ -123,11 +127,11 @@ def susun(gambar, urut, L, BENTUK, P, LAIN, H, batas=6000):
         if guncang: x['momen'] = [dict(t=a, jenis='guncang', kuat=c, lama=d) for a, c, d in guncang]
         K = LAIN.get(q2, {}).get('keluar')
         if K and not P.get(q2):  # gambar utuh: bagian yang melewati garis ikut terang, tanpa sela kremnya
-            h = np.array(Image.open(f'{L}/{gambar}.png').convert('RGB')); dalam = lp.kurus(lp.poli(UK, BENTUK[q2]), 9); m = lp.poli(UK, *K) & ~dalam & ~((h[..., 0] > 236) & (h[..., 1] > 226) & (h[..., 2] > 205)); g, _ = cv2.findContours(m.astype('uint8'), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_TC89_L1)
+            h = np.array(Image.open(f'{L}/{gambar}.png').convert('RGB')); dalam = lp.kurus(lp.poli(UK, BENTUK[q2]), 9); m = lp.poli(UK, *K) & ~dalam & ~((h[..., 0] > 236) & (h[..., 1] > 226) & (h[..., 2] > 205)); m = lp.kurus(m, 1); g, _ = cv2.findContours(m.astype('uint8'), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_TC89_L1)
             x['halaman']['keluar'] = [[[float(u - 768), float(v - 512)] for u, v in cv2.approxPolyDP(c, .8, True)[:, 0]] for c in g if cv2.contourArea(c) > 60]
-        if not P.get(q2):  # topeng sedikit lebih kecil, supaya sela krem di tepi miring tidak ikut
+        if not P.get(q2) or H[k][0][1].get('mundur') == (1.0, 1.0) and not K:  # topeng sedikit lebih kecil, supaya sela krem di tepi miring tidak ikut
             from shapely.geometry import Polygon
-            x['halaman']['bentuk'] = [[round(u, 1), round(v, 1)] for u, v in Polygon(b).buffer(-4, join_style=2).exterior.coords[:-1]]
+            x['halaman']['bentuk'] = [[round(u, 1), round(v, 1)] for u, v in Polygon(b).buffer(-6, join_style=2).exterior.coords[:-1]]
         if not P.get(q2) and len(x['isi']) > 1 and x['isi'][1].get('g', '').endswith('-L-latar') and 'peta' not in x['isi'][1]: x['isi'].pop(1)  # gambar utuh: halaman aslinya sudah cukup
         if lain: x |= lain[0]
         out.append(x)

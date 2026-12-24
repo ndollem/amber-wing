@@ -1,9 +1,12 @@
-Amber Wing, misi 1.2 "Nilai Amber": SATU gambar pengganti untuk panel "Raka mengikat tali sepatu".
+Amber Wing, misi 1.2 "Nilai Amber": SATU gambar berisi 2 panel Raka, pengganti panel "Raka mengikat tali sepatu".
 
-Buat SATU gambar dengan alat pembuat gambar bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
-Simpan sebagai manga/fase-1/1.2/panel-sepatu.png, 1536x1024, commit dan push ke branch codex/manga. Jangan mengubah berkas lain. Lalu BERHENTI dan tunjukkan gambarnya.
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-1/1.2/panel-sepatu.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+Simpan sebagai manga/fase-1/1.2/panel-sepatu.png, commit dan push ke branch codex/manga. Jangan mengubah berkas lain, jangan membuat pull request. Lalu BERHENTI dan tunjukkan gambarnya.
 
-ALASAN: di halaman-loker.png, tangan Raka tidak memegang talinya, dan sepatunya tidak tersambung ke kakinya sendiri.
+HEMAT TOKEN: satu kali pembuatan, tanpa variasi. Pakai gambar acuan apa adanya, jangan membuat ulang tokohnya atau halamannya. Jangan membaca berkas lain selain yang disebut di sini.
+
+ALASAN: di halaman-loker.png tangan Raka tidak memegang talinya, dan sepatunya tidak tersambung ke kakinya sendiri.
 
 GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
 - manga/desain/raka.png : RAKA. Tanpa syal di sini.
@@ -11,13 +14,17 @@ GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
 
 PROMPT GAMBAR:
 """
-STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dark navy outlines. One single full-bleed picture, no panel border, no gutters, no text.
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dark navy outlines. No text, no speech bubbles, no sound effects.
 
-SCENE: a steamy locker room at night, warm lamp light from the upper right. RAKA sits on a low wooden bench, seen from the front and slightly to the side, camera at knee height. His right foot, in a brown lace-up boot, stands flat on the same bench in front of him, so his right knee is bent up close to his chest. The leg reads clearly as HIS: hip, violet trouser thigh, knee, shin, boot, one unbroken line.
-HANDS: he is tying the bow of that boot. Both hands meet at the top of the laces, just above the ankle. The left hand pinches one loop between thumb and index finger; the right hand pinches the loose lace end between thumb and index finger and has just stopped pulling. Both laces run visibly from the top eyelets into his fingers. Each hand has four fingers and one thumb, natural size, joined to forearms that lead to his own shoulders.
-FACE: head bent over the knee, wet dark hair, white undershirt, no scarf. He has frozen: eyes lifted under the brows toward something across the room at the right, jaw set, lips just parted.
-COMPOSITION: boot, hands and face form one compact group in the inner three quarters of the picture. Plain dark lockers and soft steam behind him, nobody else in the picture.
-Never a blue sky, never green trees.
+LAYOUT: one landscape image, 1536x1024, with exactly two wide panels stacked one above the other, each as wide as the whole image and about 480 high. Dark navy border lines, one cream gutter between them. Both panels show the same moment, the same bench, the same light: a steamy locker room at night, warm lamp from the upper right, plain dark lockers and soft steam behind. Nobody else is in the picture.
+
+THE POSE, true for both panels: RAKA sits on a low wooden bench. His own right foot, in a brown lace-up boot, stands flat on the bench in front of him, so his right knee is bent up. Hip, violet trouser thigh, knee, shin and boot read as one unbroken leg that is clearly HIS.
+
+PANEL 1 (top), HE TIES THE LACE: close-up of the boot and both hands, camera at bench height, slightly from the side. The boot fills the left half, toes pointing left; the shin and bent knee rise out of it to the upper right. Both hands meet in the middle, just above the ankle. The left hand pinches one loop between thumb and index finger; the right hand pinches the loose lace end between thumb and index finger and pulls it tight. Both laces run visibly from the top eyelets into his fingers. Each hand has four fingers and one thumb, natural size, and its forearm leads back toward his body on the right. Only his chin and wet undershirt are visible above, cut by the border.
+
+PANEL 2 (bottom), HE STOPS: medium close-up, camera a little lower than his face. His face is in the centre, fully inside the panel with space above the hair: head just lifted, wet dark hair, eyes looking to the right across the room, eyebrows low, jaw set, lips just parted to speak. In the lower part his bent knee and both hands are still there, holding the same two laces, frozen. No scarf. No scar and no marks on his face.
+
+Everything important stays inside the middle three quarters of each panel. Never a blue sky, never green trees.
 """
 
-PERIKSA SEBELUM MENYIMPAN: talinya benar-benar terjepit jari, kaki dan sepatunya tersambung ke badan Raka, tiap tangan lima jari. Kalau salah satu gagal, ulangi satu kali saja.
+PERIKSA SEBELUM MENYIMPAN: kedua tali benar-benar terjepit jari, kaki dan sepatunya tersambung ke badan Raka, tiap tangan lima jari, wajahnya utuh dan tanpa bekas luka. Kalau salah satu gagal, ulangi satu kali saja.

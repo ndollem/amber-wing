@@ -132,3 +132,6 @@ Potongan yang bergerak hanya dipakai kalau hasilnya bersih dan masuk akal. Selai
 4. **Yang aman:** benda di langit polos (jet), pantulan di kacamata, air dan damar yang beriak di tempatnya, cahaya, tetes, cipratan, angin.
 5. **Kamera menggantikan gerak:** mulai dari tangan lalu naik ke wajah, atau dari dekat lalu mundur saat kejadiannya terungkap.
 6. Kalau gambarnya sendiri janggal, tulis permintaan CX. Jangan ditutup dengan gerakan.
+7. **Gerak di tempat** tanpa memotong gambar adalah pilihan pertama: `Lt(..., badan=(garis, poros, dict(gemetar=3)))` untuk gemetar, `dict(kunci=...)` untuk satu hentakan atau tekanan, `TAWA` untuk orang tertawa, `tiup` untuk rumput, dan `alun` pelan untuk uap yang memang ada di gambar.
+8. **Wajah yang bicara harus utuh sampai mata.** Pakai bingkai bebas `(x, y, lebar)` di tabel kamera. Bentuk `(x, y, perbesaran)` selalu digeser ke dalam panel, jadi bisa memotong wajah di dekat tepi.
+9. Gerak dan kamera mengikuti kata narator: kalau narator bilang "dua kali", harus terlihat dua kali.

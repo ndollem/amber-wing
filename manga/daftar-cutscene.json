@@ -1962,6 +1962,18 @@
    ],
    "gambar": [
     {
+     "berkas": "manga/fase-1/1.2/lapisan/G1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/G4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/G5-L-latar.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-1/1.2/lapisan/G6-L-kanan.png",
      "ada": true
     },
@@ -1975,6 +1987,18 @@
     },
     {
      "berkas": "manga/fase-1/1.2/lapisan/halaman-gudang.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/peta-G1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/peta-G4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/peta-G5-L-latar.png",
      "ada": true
     }
    ]
@@ -2350,6 +2374,14 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-1/1.2/lapisan/A7-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/A9-L-latar.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-1/1.2/lapisan/G9-L-bayu.png",
      "ada": true
     },
@@ -2358,11 +2390,27 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-1/1.2/lapisan/K1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/K2-L-latar.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-1/1.2/lapisan/K4-L-gilang.png",
      "ada": true
     },
     {
      "berkas": "manga/fase-1/1.2/lapisan/K4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/K5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/K7-L-latar.png",
      "ada": true
     },
     {
@@ -2378,7 +2426,31 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-1/1.2/lapisan/peta-A7-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/peta-A9-L-latar.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-1/1.2/lapisan/peta-G9-L-bayu.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/peta-K1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/peta-K2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/peta-K5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/peta-K7-L-latar.png",
      "ada": true
     }
    ]
@@ -7276,22 +7348,15 @@
      ]
     },
     {
-     "kode": "N3",
+     "kode": "N4",
      "mulai": 46.82,
-     "selesai": 48.72,
+     "selesai": 50.55,
      "subtitle": [
       {
        "mulai": 46.86,
        "id": "Tepat di depan balkon.",
        "en": "Right in front of the balcony."
-      }
-     ]
-    },
-    {
-     "kode": "N4",
-     "mulai": 48.72,
-     "selesai": 50.55,
-     "subtitle": [
+      },
       {
        "mulai": 48.85,
        "id": "Lalu cahaya itu menerjang!",
@@ -7561,6 +7626,10 @@
     },
     {
      "berkas": "manga/fase-2/2.1-tengah/lapisan/peta-M2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.1-tengah/lapisan/peta-M3-L-latar.png",
      "ada": true
     },
     {

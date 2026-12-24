@@ -14,12 +14,12 @@ BENTUK = {
 P = {
 'M1': dict(jet=[(360, 88), (408, 88), (408, 106), (360, 106)]),
 'M2': dict(damar=[(432, 441), (455, 370), (520, 310), (600, 300), (640, 290), (690, 240), (760, 270), (800, 255), (850, 235), (900, 190), (980, 130), (1036, 411)]),
-'M3': dict(jet=[(1080, 158), (1140, 140), (1150, 125), (1134, 95), (1146, 88), (1165, 120), (1185, 120), (1200, 118), (1222, 125), (1230, 84), (1240, 84), (1236, 130), (1246, 145), (1306, 146), (1306, 152), (1240, 172), (1210, 188), (1195, 188), (1165, 172), (1085, 166)]),
+'M3': dict(jet=[(1078, 162), (1148, 145), (1165, 138), (1152, 112), (1132, 88), (1144, 88), (1164, 118), (1180, 134), (1186, 117), (1204, 117), (1212, 132), (1220, 132), (1229, 82), (1241, 82), (1235, 138), (1301, 145), (1301, 153), (1248, 157), (1240, 172), (1214, 172), (1205, 190), (1198, 190), (1184, 175), (1160, 176), (1148, 163), (1080, 167)]),
 'M5': dict(ibu=[(478, 690), (490, 640), (540, 625), (600, 640), (600, 690), (625, 700), (650, 740), (690, 725), (700, 690), (728, 685), (725, 715), (700, 750), (650, 760), (650, 775), (720, 770), (765, 815), (720, 880), (670, 890), (655, 950), (682, 970), (670, 985), (605, 985), (605, 960), (560, 950), (560, 968), (518, 965), (530, 900), (515, 885), (545, 830), (540, 760), (515, 810), (520, 840), (488, 830), (500, 770), (530, 700)], jet=[[(420, 535), (490, 480), (515, 425), (560, 412), (610, 430), (632, 478), (612, 484), (590, 465), (560, 485), (490, 530), (440, 560), (422, 556)], [(338, 460), (390, 448), (600, 456), (850, 500), (950, 478), (1010, 490), (1045, 520), (1055, 445), (1080, 455), (1090, 540), (1180, 565), (1270, 600), (1385, 495), (1398, 502), (1330, 625), (1508, 668), (1508, 695), (1330, 680), (1230, 705), (1190, 790), (1130, 800), (950, 750), (840, 745), (780, 690), (600, 610), (420, 535)]]),
 }
 LAIN = {
 'M1': dict(celah=8, garis=2), 'M2': dict(garis=1, lebih=1, tetap=['damar'], warna=dict(damar='damar'), celah=6, tanpa=[[(600, 180), (830, 180), (830, 320), (600, 320)]]),
-'M3': dict(celah=8, garis=2  , tanpa=[[(1260, 27), (1508, 27), (1508, 414), (1180, 414)]]),
+'M3': dict(polos=True, persis=['jet'], celah=3, garis=2  , tanpa=[[(1260, 27), (1508, 27), (1508, 414), (1180, 414)]]),
 'M5': dict(keluar=[[(338, 440), (640, 452), (640, 475), (440, 545), (420, 530)], [(480, 500), (520, 418), (560, 410), (625, 440), (632, 480), (420, 560)]], keluar_dari='jet', inti=dict(jet=[[(1058, 450), (1078, 460), (1086, 530), (1052, 530)], [(1384, 500), (1394, 504), (1330, 610), (1290, 612)]]), celah=6, garis=2, penuh=['jet'], tanpa=[[(780, 740), (1508, 690), (1508, 1003), (780, 1003)]]),
 'M6': dict(celah=6, garis=3),
 }
@@ -33,7 +33,7 @@ H = {
 # damar menerjang ke arah kamera
 'M2': [Lt([([(570, 100), (700, 110), (690, 205), (570, 200)], (630, 100)), ([(700, 50), (890, 40), (880, 120), (820, 165), (700, 165)], (790, 50))], KAIN, mundur=(1.0, 1.0)), Lp('damar', 0, [([(430, 230), (1040, 100), (1040, 445), (430, 445)], None)], DAMAR, piv=(740, 440), kunci=kt((0, dict(s=1.0)), (1.05, dict(s=1.09, lengkung='jatuh')))), cipratan(560, 330, 160), cipratan(880, 290, 220)],
 # jet jauh lebih besar, handuk mulai terangkat
-'M3': [Lt(mundur=(1.0, 1.0)), Lp('jet', 0, piv=(1200, 150), kunci=kt((0, dict(s=.42, y=-22)), (2.1, dict(s=1.2, y=4, lengkung='jatuh'))), hidup=[dict(jenis='putar', kuat=1.6, tempo=.8)])],
+'M3': [Lt(mundur=(1.0, 1.0), badan=([(1318, 158), (1420, 118), (1440, 135), (1400, 300), (1370, 414), (1265, 414)], (1350, 270), dict(gemetar=3.2))), Lp('jet', 0, piv=(1200, 150), kunci=kt((0, dict(s=.42, y=-22)), (2.1, dict(s=1.12, y=4, lengkung='jatuh'))), hidup=[dict(jenis='putar', kuat=1.6, tempo=.8)])],
 # lurus ke bawah: damar mendidih tepat di bawah kaki
 'M4': [Lt([([(40, 450), (350, 450), (350, 620), (300, 600), (150, 610), (60, 640), (40, 620)], None)], dict(kuat=3.6, panjang=110, tempo=.9), hanya='damar', mundur=(1.0, 1.12)), cipratan(200, 590, 190, 22, 150)],
 # hidung jet melintas di atas ibu
@@ -65,7 +65,7 @@ P |= {
 ANAK = {'A9': dict(kaca1=('panel', lp.elips(1101, 746, 36)), kaca2=('panel', lp.elips(1208, 714, 40))), 'R3': dict(kaca1=('panel', lp.elips(103, 776, 42)), kaca2=('panel', lp.elips(225, 746, 47)))}
 LAIN |= {
 'A1': dict(celah=6, garis=2, tanpa=[[(395, 19), (520, 19), (520, 300), (395, 300)]]), 'A2': dict(celah=6), 'A4': dict(celah=6, garis=2, lebih=1, warna=dict(damar='damar')), 'A5': dict(celah=6, penuh=['gilang']), 'A6': dict(celah=6, garis=2, keluar=[[(931, 284), (945, 279), (1012, 313), (1050, 336), (958, 342)]], keluar_dari='jet', warna=dict()), 'A7': dict(celah=6, garis=3), 'A9': dict(celah=6, garis=3, anak=ANAK['A9']),
-'N1': dict(celah=7, garis=2), 'N2': dict(celah=6, tanpa=[[(222, 520), (372, 520), (372, 660), (222, 660)], [(150, 440), (372, 440), (372, 530), (150, 530)]]), 'N3': dict(celah=6, garis=3), 'N4': dict(celah=6, garis=2, lebih=1, warna=dict(atas='damar', bawah='damar'), tetap=['atas', 'bawah'], keluar=[[(424, 300), (430, 225), (500, 170), (545, 60), (570, 0), (1405, 0), (1405, 34), (560, 34), (490, 245)], [(384, 655), (392, 600), (435, 540), (446, 546), (425, 630)]], keluar_dari='atas', tanpa=[[(620, 100), (1060, 100), (1060, 480), (620, 480)]]),
+'N1': dict(celah=7, garis=2), 'N2': dict(celah=6, tanpa=[[(222, 520), (372, 520), (372, 660), (222, 660)], [(150, 440), (372, 440), (372, 530), (150, 530)]]), 'N3': dict(celah=6, garis=3), 'N4': dict(celah=6, garis=2, lebih=1, warna=dict(atas='damar', bawah='damar'), tetap=['atas', 'bawah', 'jet'], keluar=[[(424, 300), (430, 225), (500, 170), (545, 60), (570, 0), (1405, 0), (1405, 34), (560, 34), (490, 245)], [(384, 655), (392, 600), (435, 540), (446, 546), (425, 630)]], keluar_dari='atas', tanpa=[[(620, 100), (1060, 100), (1060, 480), (620, 480)]]),
 'N5': dict(celah=6), 'R1': dict(celah=6), 'R2': dict(celah=6, keluar=[[(745, 290), (752, 180), (800, 30), (825, 0), (1290, 0), (1305, 34), (800, 34), (748, 300)]], keluar_dari='raka'), 'R3': dict(celah=6, anak=ANAK['R3']), 'R4': dict(celah=6, garis=2, lebih=1, tetap=['damar'], warna=dict(damar='damar'), keluar=[[(305, 698), (310, 645), (345, 602), (400, 598), (425, 610), (415, 660), (345, 645), (318, 698)]], keluar_dari='damar'),
 }
 tetes = lambda x, y, jatuh, tiap=1.5, **o: J_('titik', x=x, y=y, jatuh=jatuh, tiap=tiap, warna='#f3e9ff', **o)
@@ -91,7 +91,7 @@ H |= {
 'N2': [Lt(mundur=(1.0, 1.0))],
 'N3': [Lt(mundur=(1.0, 1.0))],
 # damar menutup dari atas dan bawah
-'N4': [Lt(mundur=(1.0, 1.05)), Lp('atas', .2, [([(420, 0), (1508, 0), (1508, 520), (420, 520)], None)], DAMAR, piv=(1000, 0), kunci=kt((0, dict(s=1)), (.45, dict(s=1.01)), (1.05, dict(s=1.1, lengkung='jatuh')), (1.85, dict(s=1.3)))), Lp('bawah', .26, [([(385, 460), (1000, 460), (1000, 718), (385, 718)], None)], DAMAR, piv=(700, 718), kunci=kt((0, dict(s=1)), (.45, dict(s=1.01)), (1.05, dict(s=1.1, lengkung='jatuh')), (1.85, dict(s=1.35)))), cipratan(700, 640, 500, 46, 380), Lp('jet', .12, hidup=[GETAR(1.1)])],
+'N4': [Lt(mundur=(1.0, 1.05)), Lp('atas', .2, [([(420, 0), (1508, 0), (1508, 520), (420, 520)], None)], DAMAR, piv=(1000, 0), kunci=kt((0, dict(s=1)), (2.35, dict(s=1.01)), (2.95, dict(s=1.1, lengkung='jatuh')), (3.75, dict(s=1.3)))), Lp('bawah', .26, [([(385, 460), (1000, 460), (1000, 718), (385, 718)], None)], DAMAR, piv=(700, 718), kunci=kt((0, dict(s=1)), (2.35, dict(s=1.01)), (2.95, dict(s=1.1, lengkung='jatuh')), (3.75, dict(s=1.35)))), cipratan(700, 640, 500, 46, 380), Lp('jet', 0)],
 # senyap: semuanya tertahan, hanya dua cahaya kecil yang berdenyut
 'N5': [Lt(mundur=(1.0, 1.0)), J_('cahaya', x=-112, y=428, jari=46, kuat=.4, denyut=.5, tempo=.45, warna='#ffe08a'), J_('cahaya', x=247, y=450, jari=52, kuat=.4, denyut=.5, tempo=.45, warna='#ffe08a')],
 'N6': [Lt([([(1069, 760), (1508, 760), (1508, 1003), (1069, 1003)], None)], dict(kuat=1, panjang=70, tempo=.3), hanya='damar', mundur=(1.1, 1.0)), J_('cahaya', x=520, y=338, jari=34, kuat=.4, denyut=.4, tempo=.4, warna='#ffd873')],
@@ -104,10 +104,10 @@ H |= {
 }
 BERANGKAT = [
  ('A1', 0, 3.37, ('gelap', .3), [(0, J), (1.7, J), (3.37, (480, 150, .9))], [(0, .5, 3)], [(0, 'Gedung biru. Lantai dua belas.', 'The blue building. The twelfth floor.'), (2.2, 'Ibunya di sana!', 'His mother was in there!')]),
- ('A2', 3.37, 8.12, ('larut', .3), [(0, J), (4.75, (800, 165, 1.0))], [], [(3.37, 'Dan Gilang pernah berjanji.', 'And Gilang had made a promise.'), (4.9, '"Kalau aku lulus, Bu, aku terbang lewat depan jendela."', '"When I graduate, Mom, I\'ll fly right past your window."')]),
+ ('A2', 3.37, 8.12, ('larut', .3), [(0, J), (4.75, (802, 132, 440))], [], [(3.37, 'Dan Gilang pernah berjanji.', 'And Gilang had made a promise.'), (4.9, '"Kalau aku lulus, Bu, aku terbang lewat depan jendela."', '"When I graduate, Mom, I\'ll fly right past your window."')]),
  ('A3', 8.12, 9.45, ('potong', 0), [(0, J), (1.33, (1240, 160, .85))], [], [(8.12, 'Hari ini, ia lulus.', 'Today, he had graduated.')]),
  ('A4', 9.45, 15.2, ('potong', 0), [(0, (170, 610, .8)), (2.6, (190, 590, .8)), (3.1, (250, 540, .8)), (3.9, (250, 540, .8)), (4.3, (290, 470, .75)), (5.75, (300, 440, .75))], [(.1, .8, 1.4), (2.75, .5, .6), (3.95, .5, .6), (4.8, .8, .8)], [(9.45, 'Cahaya itu menyembur dari jalanan.', 'The light burst up from the street.'), (12.2, 'Lantai satu. Tiga. Lima!', 'The first floor. The third. The fifth!')]),
- ('A5', 15.2, 17.87, ('potong', 0), [(0, J), (1.45, J), (1.75, (570, 540, .95)), (2.67, (570, 540, .9))], [(1.68, .8, .7)], [(15.35, 'Tidak ada tempat mendarat.', 'Nowhere to land.'), (16.8, 'Tidak ada waktu.', 'No time.')]),
+ ('A5', 15.2, 17.87, ('potong', 0), [(0, (612, 455, 520)), (1.45, (612, 455, 510)), (1.75, (590, 487, 560)), (2.67, (590, 487, 545))], [(1.6, .7, .9)], [(15.35, 'Tidak ada tempat mendarat.', 'Nowhere to land.'), (16.8, 'Tidak ada waktu.', 'No time.')]),
  ('A6', 17.87, 19.8, ('potong', 0), [(0, (1330, 410, .7)), (.5, (1330, 410, .7)), (1.1, (1090, 440, .85)), (1.93, J)], [(.6, .8, 1.0)], [(17.95, 'Jet Gilang patah dari barisan!', "Gilang's jet broke from the formation!")]),
  ('A7', 19.8, 21.45, ('kilat', .2), [(0, J), (.4, J), (1.65, (240, 830, .9))], [(.3, .5, .6)], [(20.1, '"Lang, mau ke mana?!"', '"Lang, where are you going?!"')]),
  ('A8', 21.45, 24.13, ('potong', 0), [(0, J), (2.68, (770, 800, .9))], [], [(21.6, '"Sekali ini saja, Ka. Biar Ibu tahu aku di sini."', '"Just this once, Raka. So she knows I\'m here."')]),
@@ -116,8 +116,7 @@ BERANGKAT = [
 PUNCAK = [
  ('N1', 42.63, 45.38, ('larut', .3), [(0, (220, 230, .95)), (.9, J), (2.75, J)], [], [(42.63, 'Ibunya tidak lari. Ia melambai!', "His mother didn't run. She waved!")]),
  ('N2', 45.38, 46.82, ('potong', 0), [(0, (150, 610, .9)), (.5, (150, 610, .85)), (1.44, J)], [], [(45.42, 'Gilang mengangkat tangan.', 'Gilang raised his hand.')]),
- ('N3', 46.82, 48.72, ('potong', 0), [(0, J), (.7, J), (1.9, (400, 850, .85))], [(0, .4, 1.8)], [(46.86, 'Tepat di depan balkon.', 'Right in front of the balcony.')]),
- ('N4', 48.72, 50.55, ('potong', 0), [(0, J), (1.83, J)], [(.3, 1.4, 1.5)], [(48.85, 'Lalu cahaya itu menerjang!', 'Then the light struck!')]),
+ ('N4', 46.82, 50.55, ('potong', 0), [(0, (925, 365, 660)), (1.85, (930, 370, 600)), (2.35, J), (3.73, J)], [(0, .35, 1.9), (2.2, 1.4, 1.5)], [(46.86, 'Tepat di depan balkon.', 'Right in front of the balcony.'), (48.85, 'Lalu cahaya itu menerjang!', 'Then the light struck!')]),
  ('N6', 50.55, 53.5, ('kilat', .9), [(0, (1290, 850, .9)), (2.95, J)], [], [(51.64, 'Tidak ada ledakan.', 'No explosion.')]),
  ('N5', 53.5, 57.85, ('larut', .7), [(0, J), (2.0, J), (4.35, (840, 870, .85))], [], [(53.68, 'Ibu dan anak, berhadapan.', 'Mother and son, face to face.'), (55.95, 'Tangan mereka masih terangkat.', 'Their hands still raised.')]),
 ]
@@ -128,10 +127,15 @@ REAKSI = [
  ('R3', 68.02, 69.5, ('potong', 0), [(0, J), (1.48, (170, 780, 1.0))], [], [(68.05, 'Tapi cahaya itu belum berhenti.', 'But the light had not stopped.')]),
  ('R4b', 69.5, 73.2, ('potong', 0), [(0, (930, 720, .9)), (1.6, J), (3.7, J)], [(1.9, .9, 1.8)], [(69.55, 'Mereka harus terus terbang. Sekarang!', 'They had to keep flying. Now!')]),
 ]
+def puncak():
+    """panel hening (N5): di gambar CX dua jari Gilang menembus kaca. Jari di luar kaca diganti amber di sekitarnya, jadi seluruh tangannya ada di dalam"""
+    a = np.array(Image.open(f'{D}/halaman-puncak.png').convert('RGB')); luar = lp.poli(UK, [(808, 850), (818, 822), (824, 806), (842, 806), (852, 838), (850, 851), (845, 866), (839, 884), (833, 902), (828, 920), (823, 939), (816, 938), (814, 900)]); daerah = lp.poli(UK, [(806, 730), (890, 730), (870, 790), (853, 842), (838, 890), (822, 942), (812, 990), (800, 990), (806, 900)]) | luar
+    return Image.fromarray(lp.isi_latar(a, luar, daerah, tegak=.4, K=2))
+
 HALAMAN = [('halaman-berangkat', BERANGKAT), ('halaman-mendekat', URUT), ('halaman-puncak', PUNCAK), ('halaman-reaksi', REAKSI)]
 
 if __name__ == '__main__':
     L = f'{D}/lapisan'; os.makedirs(L, exist_ok=True); Image.open(f'{D}/../../contoh-gerak/lapisan/daun.png').save(f'{L}/daun.png'); out = []
-    for n, urut in HALAMAN: Image.open(f'{D}/{n}.png').convert('RGB').save(f'{L}/{n}.png'); out += susun(n, urut, L, BENTUK, P, LAIN, H)
+    for n, urut in HALAMAN: (puncak() if n == 'halaman-puncak' else Image.open(f'{D}/{n}.png').convert('RGB')).save(f'{L}/{n}.png'); out += susun(n, urut, L, BENTUK, P, LAIN, H)
     for a, b in zip(out, out[1:]): assert abs(a['selesai'] - b['mulai']) < .01, (a['kode'], b['kode'])
     open(f'{D}/gerak.json', 'w').write('{"suara":"manga/fase-2/2.1-tengah/vo/tengah.mp3","panel":[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False, default=float) for x in out) + '\n]}\n'); print(len(out), 'panel,', out[0]['mulai'], 'sampai', out[-1]['selesai'])
