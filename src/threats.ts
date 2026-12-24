@@ -151,6 +151,12 @@ export function makeThreats(scene: THREE.Scene, uniforms: Uniforms, fx: Fx, enem
       else if (m.t > LIFE) { fx.air(p.x, p.y, p.z); end() }
     },
 
+    /** penerbangan baru dengan kondisi penuh */
+    restart() {
+      if (m.on) end()
+      if (shooter) { shooter.aiming = false; shooter = null }
+      down = 0; api.hp = HP; api.flares = FLARES; api.flareT = 0; safe = 3; wait = 9; calm = 0; enemies.downs = 0; flight.recover()
+    },
     /** pemain jatuh terbakar, meledak, lalu mulai lagi */
     fall(dt: number) {
       if (m.on) end()
@@ -164,8 +170,7 @@ export function makeThreats(scene: THREE.Scene, uniforms: Uniforms, fx: Fx, enem
           ui.shake(1); down = 3
         }
       } else if (down > 4.6) {
-        down = 0; api.hp = HP; api.flares = FLARES; api.flareT = 0; safe = 3; wait = 9; calm = 0; enemies.downs = 0
-        flight.recover(); ui.say('Terbang lagi', true)
+        api.restart(); ui.say('Terbang lagi', true)
       }
     },
 

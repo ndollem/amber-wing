@@ -1,5 +1,6 @@
 // Data dunia: satu petak kepulauan yang berulang mulus (tileable), dihitung sekali saat start.
 import * as THREE from 'three'
+import { clearing, makePlaces } from './places'
 
 export const WORLD = 12288
 export const N = 1024
@@ -73,6 +74,7 @@ function buildMaps() {
     } else h = -75 * (1 - Math.exp(c * 7))
     H[j * N + i] = h
   }
+  const places = makePlaces(heightAt, rng(23), WORLD), open = clearing(places, N, CELL)
   const nrm = new Uint8Array(N * N * 4), hgt = new Uint16Array(N * N)
   const step = CELL * 1.5, len = Math.hypot(LIGHT.x, LIGHT.z), lx = (LIGHT.x / len) * step, lz = (LIGHT.z / len) * step, ly = (LIGHT.y / len) * step
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
@@ -82,7 +84,7 @@ function buildMaps() {
     const l = Math.hypot(nx, 2 * CELL, nz), ny = (2 * CELL) / l
     const u = i / N, v = j / N
     // hutan: gerombolan besar + bukaan padang; tidak di pantai atau tebing
-    const f = smooth(-0.06, 0.1, fbm(u, v, 14, 4, 60) + 0.055) * smooth(5, 14, h) * smooth(0.76, 0.86, ny) * (1 - smooth(270, 380, h))
+    const f = smooth(-0.06, 0.1, fbm(u, v, 14, 4, 60) + 0.055) * smooth(5, 14, h) * smooth(0.76, 0.86, ny) * (1 - smooth(270, 380, h)) * open[k]
     FOREST[k] = f
     SPECIES[k] = clamp01(0.5 + 1.55 * fbm(u, v, 9, 3, 70))
     // bayangan gunung yang dibakar ke peta
@@ -104,7 +106,7 @@ function buildMaps() {
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearFilter; t.needsUpdate = true
   }
   info.minFilter = THREE.LinearMipmapLinearFilter; info.generateMipmaps = true
-  return { height, info, species }
+  return { height, info, species, places, open }
 }
 
 /** R = sapuan kuas, G = awan halus, B = noise halus, A = noise butir. Semua tileable. */
@@ -135,7 +137,7 @@ function buildBrush() {
 
 /** Pohon per chunk, diurutkan menurut rank: menggambar n pertama = hutan yang lebih jarang. */
 export interface TreeChunk { pos: Float32Array; attr: Uint8Array; count: number }
-function buildTrees(): TreeChunk[] {
+function buildTrees(open: Float32Array): TreeChunk[] {
   const r = rng(77), SP = 15.36, per = Math.round(CHUNK / SP), res: TreeChunk[] = []
   for (let cz = 0; cz < CHUNKS; cz++) for (let cx = 0; cx < CHUNKS; cx++) {
     const list: number[][] = []
@@ -143,7 +145,7 @@ function buildTrees(): TreeChunk[] {
       const x = (i + 0.1 + r() * 0.8) * SP, z = (j + 0.1 + r() * 0.8) * SP, wx = cx * CHUNK + x, wz = cz * CHUNK + z
       const f = bilinear(FOREST, wx, wz), h = heightAt(wx, wz), q = r(), q2 = r(), q3 = r()
       const flat = Math.abs(heightAt(wx + 12, wz) - h) + Math.abs(heightAt(wx, wz + 12) - h) < 11
-      const lone = h > 7 && h < 260 && q2 < 0.03 && flat
+      const lone = h > 7 && h < 260 && q2 < 0.03 && flat && bilinear(open, wx, wz) > 0.6
       if (q > f * 0.97 && !lone) continue
       const sp = clamp01(bilinear(SPECIES, wx, wz) + (q2 - 0.5) * 0.24)
       // cemara muncul bergerombol, plus beberapa tersebar
@@ -159,6 +161,7 @@ function buildTrees(): TreeChunk[] {
 }
 
 export function buildWorld() {
-  return { ...buildMaps(), brush: buildBrush(), trees: buildTrees() }
+  const maps = buildMaps()
+  return { ...maps, brush: buildBrush(), trees: buildTrees(maps.open) }
 }
 export type World = ReturnType<typeof buildWorld>

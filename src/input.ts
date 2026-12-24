@@ -7,7 +7,7 @@ const HOLD_MS = 180
 const AIM_GAIN = 0.75
 export function makeInput(canvas: HTMLElement, fire: HTMLElement, view: HTMLElement, missile: HTMLElement, flare: HTMLElement,
   on: { roll: () => void; missile: () => void; flare: () => void; heading: () => number; urgent: () => boolean }) {
-  const inp: Input & { used: boolean } = { x: 0, y: 0, ax: 0, ay: 0, burner: false, top: false, cockpit: false, used: false }
+  const inp: Input & { used: boolean; /** menu terbuka: semua kontrol diabaikan */ off: boolean } = { off: true, x: 0, y: 0, ax: 0, ay: 0, burner: false, top: false, cockpit: false, used: false }
   let id = -1, ox = 0, oy = 0, px = 0, py = 0, timer = 0, fresh = true
   const aimTo = (x: number, y: number) => { const w = (innerWidth / innerHeight) * 0.85; inp.ax = clamp(x, -w, w); inp.ay = clamp(y, -0.8, 0.8) }
 
@@ -16,11 +16,13 @@ export function makeInput(canvas: HTMLElement, fire: HTMLElement, view: HTMLElem
   const lift = (tap: boolean) => { if (timer) { clearTimeout(timer); timer = 0; if (tap && fresh) on.roll() } inp.burner = false }
 
   const mouse = (e: PointerEvent) => {
+    if (inp.off) return
     const r = Math.min(innerWidth, innerHeight) * 0.42
     inp.x = clamp((e.clientX - innerWidth / 2) / r, -1, 1); inp.y = clamp((e.clientY - innerHeight / 2) / r, -1, 1); inp.used = true
     if (inp.top) aimTo((e.clientX * 2 - innerWidth) / innerHeight, (e.clientY * 2) / innerHeight - 1) // tepat di bawah kursor
   }
   canvas.addEventListener('pointerdown', e => {
+    if (inp.off) return
     if (e.pointerType === 'mouse') { if (e.button === 2) { inp.used = true; on.missile() }
       if (e.button === 0) { canvas.setPointerCapture(e.pointerId); press() } return }
     if (id < 0) { id = e.pointerId; ox = px = e.clientX; oy = py = e.clientY; canvas.setPointerCapture(id); inp.used = true }
@@ -58,7 +60,7 @@ export function makeInput(canvas: HTMLElement, fire: HTMLElement, view: HTMLElem
     if (inp.top) { inp.x = inp.y = 0; const h = on.heading(); aimTo(-Math.sin(h) * 0.5, -Math.cos(h) * 0.5) }
   }
   view.addEventListener('pointerdown', toggle)
-  addEventListener('keydown', e => { if (e.repeat) return; if (e.code === 'Space') { e.preventDefault(); toggle() } if (e.code === 'KeyF') { inp.used = true; on.missile() } if (e.code === 'KeyG') { inp.used = true; on.flare() } if (e.code === 'ShiftLeft') press() })
+  addEventListener('keydown', e => { if (e.repeat || inp.off) return; if (e.code === 'Space') { e.preventDefault(); toggle() } if (e.code === 'KeyF') { inp.used = true; on.missile() } if (e.code === 'KeyG') { inp.used = true; on.flare() } if (e.code === 'ShiftLeft') press() })
   addEventListener('keyup', e => { if (e.code === 'ShiftLeft') lift(true) })
   addEventListener('contextmenu', e => e.preventDefault())
   addEventListener('blur', () => { id = -1; inp.x = inp.y = 0; lift(false) })

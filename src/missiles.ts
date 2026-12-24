@@ -2,6 +2,7 @@
 import * as THREE from 'three'
 import type { Enemies, Enemy } from './enemies'
 import type { Fx } from './fx'
+import type { V } from './shape'
 import { launch } from './sound'
 import { heightAt } from './world'
 
@@ -21,12 +22,12 @@ export function makeMissiles(scene: THREE.Scene, fx: Fx, enemies: Enemies, build
   let side = 1, gap = 0
   const api = {
     ammo: AMMO, reload: 0, hits: 0, fired: 0, /** meleset terjauh dari titik bidik (mode darat), dan jumlah yang meleset > 12 */ miss: 0, over12: 0,
-    fire(jet: THREE.Object3D, speed: number, target: THREE.Vector3, ground: boolean, prey: Enemy | null) {
+    fire(jet: THREE.Object3D, speed: number, target: THREE.Vector3, ground: boolean, prey: Enemy | null, mount: V) {
       const m = pool.find(p => !p.on)
       if (!m || api.ammo <= 0 || gap > 0) return false
       launch(); api.ammo--; api.fired++; gap = GAP; side = -side
       m.on = m.mesh.visible = true; m.t = 0; m.puff = 0; m.speed = speed + 25
-      m.mesh.position.copy(jet.localToWorld(v.set(4.2 * side, -0.9, 1)))
+      m.mesh.position.copy(jet.localToWorld(v.set(mount[0] * side, mount[1], mount[2])))
       m.dir.set(0, 0, -1).applyQuaternion(jet.quaternion); m.target.copy(target)
       m.prey = prey; m.ground = ground; m.top = m.mesh.position.y; m.mark.visible = ground; m.mark.position.copy(target)
       return true

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Amber Wing</title>
-<meta name="claude:search" content="A low-resolution pixel-art 3D flight over an autumn archipelago at sunset. Drag to steer a fighter jet over islands, forests, sea and clouds, tap to barrel roll, hold for afterburner, lock on to enemy jets and shoot them down with air missiles, dodge incoming missiles with a well-timed barrel roll or flares, bomb ground targets from the top-down view, and switch between a chase view, a cockpit with working instruments and radar, and a top-down view. A work-in-progress arcade jet flying game.">
+<meta name="claude:search" content="A low-resolution pixel-art 3D flight over an autumn archipelago at sunset. Pick one of four jets in a hangar with 3D models and blueprints. Drag to steer a fighter jet over islands, forests, sea and clouds, tap to barrel roll, hold for afterburner, lock on to enemy jets and shoot them down with air missiles, dodge incoming missiles with a well-timed barrel roll or flares, bomb ground targets from the top-down view, and switch between a chase view, a cockpit with working instruments and radar, and a top-down view. A work-in-progress arcade jet flying game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#1c1e39;color:#f6e7d8;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;overscroll-behavior:none}
@@ -40,20 +40,58 @@ button:focus-visible{outline:3px solid #f6c767}
 #panel .row>button:first-child:not([aria-label]){width:152px;flex:none}
 #panel input{flex:1;min-width:0;height:44px;accent-color:#ffd766;margin:0}
 #track{flex:1;text-align:center}
+#panel #to-hangar{width:100%;margin-bottom:12px}
 #panel #panel-close{width:100%;background:#2fae6a;color:#fff}
-#title{position:fixed;left:0;right:0;top:9%;text-align:center;pointer-events:none;text-shadow:3px 3px #1c1e39;transition:opacity .5s}
-#title.off{opacity:0}
-#title h1{margin:0;font-size:clamp(38px,9vw,76px);line-height:1.05;color:#ffd766;letter-spacing:.04em}
-#title p{display:inline-block;margin:10px 0 0;padding:4px 12px;font-size:17px;background:#1c1e39c0;text-shadow:none}
+#title{position:fixed;inset:0;display:block;width:100%;border:0;background:none;padding:9vh 0 0;text-align:center;text-shadow:3px 3px #1c1e39;z-index:3;cursor:pointer}
+#title:active{background:none}
+#title:focus-visible{outline:none}
+#title:focus-visible span{outline:3px solid #f6c767}
+#title{align-content:start}
+#title b{display:block;font-size:clamp(38px,9vw,76px);line-height:1.05;color:#ffd766;letter-spacing:.04em}
+#title span{display:inline-block;margin:10px 0 0;padding:4px 12px;font-size:17px;background:#1c1e39c0;text-shadow:none}
+.menu>button:not(#title),.menu>#hp,.menu>#downs,.menu>#fps{display:none}
+#hangar{position:fixed;inset:0;z-index:4;display:grid;grid:44px minmax(0,1fr) 64px/minmax(0,5fr) minmax(0,6fr);gap:8px;padding:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left));box-sizing:border-box}
+#hangar[hidden]{display:none}
+/* bingkai: menutup game di belakang, kecuali dua jendela tempat model digambar */
+#stage,#sheet{box-shadow:0 0 0 8px #1c1e39;outline:2px solid #f6e7d8;outline-offset:-1px;min-width:0;min-height:0}
+#stage{position:relative;touch-action:none;cursor:grab;grid-area:2/1}
+#stage p{position:absolute;left:10px;right:10px;margin:0;pointer-events:none;text-shadow:1px 1px #1c1e39}
+#h-name{top:6px;font-size:22px;font-weight:700;color:#ffd766}
+#stage #h-role{bottom:1px;left:1px;right:1px;padding:4px 9px;background:#1c1e39d0;text-shadow:none}
+#sheet{position:static;width:100%;height:100%;grid-area:2/2;image-rendering:auto}
+#hangar header,#hangar footer{grid-column:1/-1;display:flex;gap:8px;align-items:center;background:#1c1e39;box-shadow:0 0 0 8px #1c1e39;min-width:0}
+#hangar button{position:static;height:100%;flex:none;padding:0 14px;background:#3b3853}
+#hangar button[aria-pressed=true]{border-color:#ffd766;background:#5a4a4e}
+#h-count{margin-left:auto;font-size:15px;color:#ffd766}
+#strip{flex:1;display:flex;gap:6px;height:100%;overflow-x:auto;min-width:0;scrollbar-width:none}
+#hangar #strip button{display:flex;gap:6px;align-items:center;padding:0 10px 0 6px;text-align:left;touch-action:pan-x}
+#strip img{width:40px;height:40px;opacity:.35}
+#strip .known img{opacity:1}
+#strip small{display:block;font-size:12px;color:#c9bfd0}
+#hangar #fly{background:#2fae6a;color:#fff;font-size:16px;min-width:118px}
+#fly small{display:block;font-size:13px}
+#hangar #fly:active{background:#e0341f}
+@media (orientation:portrait){
+#hangar{grid:44px minmax(0,1fr) minmax(0,1fr) 124px/minmax(0,1fr)}
+#sheet{grid-area:3/1}
+#hangar footer{flex-direction:column;align-items:stretch}
+#hangar #strip,#hangar #fly{height:58px;flex:none}
+}
 #ammo{display:flex;gap:5px;justify-content:center;margin-top:6px}
 #ammo i{width:7px;height:16px;border:1px solid #f6e7d8}
 #ammo i.on{background:linear-gradient(#e0341f 5px,#f6e7d8 5px)}
 </style>
 </head>
-<body>
+<body class="menu">
 <div id="load">Menyusun kepulauan…</div>
 <canvas id="cockpit"></canvas>
-<div id="title"><h1>AMBER WING</h1><p>Sentuh dan geser untuk terbang</p></div>
+<button id="title" type="button"><b>AMBER WING</b><span>Sentuh untuk pilih pesawat</span></button>
+<main id="hangar" hidden>
+<header><button id="tab-plane" type="button">Pesawat</button><button id="tab-thing" type="button">Objek</button><span id="h-count"></span></header>
+<div id="stage"><p id="h-name"></p><p id="h-role"></p></div>
+<canvas id="sheet" role="img" aria-label="Blueprint tampak atas, samping, dan depan"></canvas>
+<footer><div id="strip"></div><button id="fly" type="button"></button></footer>
+</main>
 <div id="fps"></div>
 <div id="downs">Musuh jatuh 0</div>
 <div id="hp" aria-label="Kondisi jet"></div>
@@ -61,11 +99,12 @@ button:focus-visible{outline:3px solid #f6c767}
 <button id="fire" type="button">Roll<small>tahan: burner</small></button>
 <button id="missile" type="button">Misil<div id="ammo"></div></button>
 <button id="flare" type="button">Flare<div id="flares"></div></button>
-<button id="sound" type="button">Suara</button>
-<div id="panel" role="dialog" aria-label="Pengaturan suara" hidden>
+<button id="sound" type="button">Menu</button>
+<div id="panel" role="dialog" aria-label="Menu: suara dan hangar" hidden>
 <div class="row"><button id="music-on" type="button"></button><input id="music-vol" type="range" min="0" max="100" aria-label="Volume musik"></div>
 <div class="row"><button id="sfx-on" type="button"></button><input id="sfx-vol" type="range" min="0" max="100" aria-label="Volume efek"></div>
 <div class="row"><button id="track-prev" type="button" aria-label="Lagu sebelumnya">&lt;</button><span id="track"></span><button id="track-next" type="button" aria-label="Lagu berikutnya">&gt;</button></div>
+<button id="to-hangar" type="button">Buka hangar</button>
 <button id="panel-close" type="button">Lanjut terbang</button>
 </div>
 <button id="view" type="button">Kamera</button>

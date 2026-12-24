@@ -5,9 +5,12 @@ import { VIEW_LOW, makeEnemies } from './enemies'
 import { Flight, damp, lerp } from './flight'
 import { makeFx } from './fx'
 import { makeUniforms } from './glsl'
+import { lastPlane, makeHangar } from './hangar'
 import { makeInput } from './input'
 import { RES, makeJet } from './jet'
 import { AMMO, castGround, makeMissiles } from './missiles'
+import { planeById } from './planes'
+import { makeProps } from './props'
 import { makeSea } from './sea'
 import { makeSky } from './sky'
 import { TRACKS, applyPrefs, beep, buzz, engine, listen, nextTrack, prefs, songTime, startMusic, whoosh } from './sound'
@@ -28,7 +31,7 @@ function start() {
   const world = buildWorld(), uniforms = makeUniforms(world), scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(FOV, 16 / 9, 4, 20000)
   makeSky(scene, uniforms); makeSea(scene, uniforms)
-  const updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms)
+  const updateTerrain = makeTerrain(scene, world, uniforms), updateProps = makeProps(scene, world.places, uniforms), jet = makeJet(scene, uniforms, lastPlane())
   const flight = new Flight(), input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), {
     roll: () => { if (!threats.down && flight.roll()) { whoosh(); threats.rolled() } },
     missile: shoot, flare: () => threats.flare(), heading: () => flight.yaw, urgent: () => threats.urgent,
@@ -44,6 +47,13 @@ function start() {
     say: (text, good) => { const m = $('msg'); m.textContent = text; m.className = good ? 'good' : 'bad'; sayT = 1.1 },
     shake: s => { shake = Math.max(shake, s) },
   })
+  // hangar: pesawat ditetapkan di sini sebelum masuk ke permainan. Ganti pesawat di tengah jalan = penerbangan baru
+  const hangar = makeHangar(renderer, uniforms, world.places, (plane, fresh) => {
+    input.off = false; input.used = true
+    if (fresh) { jet.setPlane(plane); if (playing) threats.restart() }
+  })
+  const openHangar = () => { panel.hidden = true; input.off = true; document.getElementById('title')?.remove(); hangar.show() }
+  $('title').addEventListener('click', openHangar); $('to-hangar').addEventListener('click', openHangar); $('title').focus({ preventScroll: true })
   // panel suara; permainan berhenti selama panel terbuka
   const panel = $('panel'), slide = (id: string) => $(id) as HTMLInputElement
   const showPrefs = () => {
@@ -56,7 +66,7 @@ function start() {
   $('music-vol').addEventListener('input', change(() => { prefs.music = Number(slide('music-vol').value) / 100; prefs.musicOn = true }))
   $('sfx-vol').addEventListener('input', change(() => { prefs.sfx = Number(slide('sfx-vol').value) / 100; prefs.sfxOn = true })); $('sfx-vol').addEventListener('change', () => beep(880, 0.08))
   $('track-prev').addEventListener('click', () => { nextTrack(-1); showPrefs() }); $('track-next').addEventListener('click', () => { nextTrack(1); showPrefs() })
-  addEventListener('keydown', e => { if (e.code === 'KeyM' && !e.repeat) change(() => { prefs.musicOn = !prefs.musicOn })() })
+  addEventListener('keydown', e => { if (e.code === 'KeyM' && !e.repeat && playing) change(() => { prefs.musicOn = !prefs.musicOn })() })
   const hearts = Array.from({ length: HP }, () => $('hp').appendChild(document.createElement('i')))
   const flarePips = Array.from({ length: FLARES }, () => $('flares').appendChild(document.createElement('i')))
   const pips = Array.from({ length: AMMO }, () => $('ammo').appendChild(document.createElement('i')))
@@ -66,7 +76,7 @@ function start() {
     // darat: titik yang ditunjuk pointer. Udara: jauh di sepanjang garis kamera -> reticle
     if (input.top) aim.copy(aimTop)
     else aim.copy(camera.position).addScaledVector(ray.subVectors(jet.reticle.position, camera.position).normalize(), AIR_RANGE)
-    missiles.fire(jet.group, flight.speed, aim, input.top, input.top ? null : enemies.locked)
+    missiles.fire(jet.group, flight.speed, aim, input.top, input.top ? null : enemies.locked, jet.plane.mount)
   }
 
   // ~360 baris pixel, dibesarkan dengan kelipatan bulat supaya grid pixelnya rata
@@ -87,7 +97,7 @@ function start() {
   function step(dt: number) {
     time += dt; uniforms.uTime.value = time
     // sebelum disentuh, jet melenggang sendiri di belakang layar judul
-    if (input.used && !playing) { playing = true; startMusic(); document.getElementById('title')?.classList.add('off'); beep(660, 0.09, 0.03); buzz(20) }
+    if (input.used && !playing) { playing = true; startMusic(); document.body.classList.remove('menu'); beep(660, 0.09, 0.03); buzz(20) }
     if (!input.used) { idle += dt; input.x = Math.sin(idle * 0.5) * 0.35; input.y = Math.sin(idle * 0.37) * 0.12 }
     if (!threats.down) flight.step(dt, input); else if (threats.down < 3) flight.fall(dt)
     const f = flight, g = jet.group
@@ -168,7 +178,7 @@ function start() {
     hearts.forEach((p, i) => { p.className = i < threats.hp ? 'on' : '' }); flarePips.forEach((p, i) => { p.className = i < threats.flares ? 'on' : '' })
     $('fire').className = threats.now && !flight.rollWait ? 'now' : flight.rollWait ? 'wait' : ''
     if (enemies.downs !== shown) $('downs').textContent = `Musuh jatuh ${(shown = enemies.downs)}`
-    updateTerrain(camera.position)
+    updateTerrain(camera.position); updateProps(camera.position)
     renderer.render(scene, camera)
   }
 
@@ -176,9 +186,12 @@ function start() {
   const q = new URLSearchParams(location.search), num = (k: string, d: number) => Number(q.get(k) ?? d)
   flight.pos.set(num('x', 2600), num('y', 280), num('z', 9000)); flight.yaw = camYaw = num('yaw', 0.4)
   $('load').remove()
+  if (q.has('plane')) jet.setPlane(planeById(q.get('plane')))
   if (q.has('q')) setQuality(num('q', 2))
+  // ?hangar=id : langsung ke halaman hangar, untuk screenshot
+  if (q.has('hangar')) { openHangar(); hangar.view(q.get('hangar')!); hangar.render(0); document.body.dataset.ready = JSON.stringify({ calls: renderer.info.render.calls }); if (q.has('still')) return }
   if (q.has('sim')) {
-    $('title').remove()
+    $('title').remove(); document.body.classList.remove('menu'); input.off = false
     input.used = true; input.x = num('sx', 0); input.y = num('sy', 0); input.burner = num('ab', 0) > 0; input.top = num('top', 0) > 0; input.cockpit = num('cock', 0) > 0; input.ax = flight.ax = num('ax', -Math.sin(flight.yaw) * 0.5); input.ay = flight.ay = num('ay', -Math.cos(flight.yaw) * 0.5)
     const n = Math.round(num('sim', 0) * 60), rollAt = n - Math.round(num('roll', -1) * 60)
     // fire=2.5,1 : tembak pada 2.5 dan 1 detik sebelum gambar diambil
@@ -213,20 +226,21 @@ function start() {
     place(); track(1 / 60); draw()
     const t0 = performance.now(); for (let i = 0; i < 90; i++) if (cock) instruments(1 / 60) // satu sapuan radar penuh
     const dashMs = (performance.now() - t0) / 90
-    document.body.dataset.ready = JSON.stringify({ clear: +clear.toFixed(1), maxY: +maxY.toFixed(0), maxPitch: +maxTurn.toFixed(2), speed: +flight.speed.toFixed(0), fired: missiles.fired, hits: missiles.hits, miss: +missiles.miss.toFixed(1), over12: missiles.over12, foe: threats.stats, hp: threats.hp, downs: enemies.downs, enemyClear: +enemyClear.toFixed(0), dashMs: +dashMs.toFixed(2), yaw: +flight.yaw.toFixed(2) })
+    document.body.dataset.ready = JSON.stringify({ props: Object.entries(world.places).map(([k, l]) => `${k} ${l.length}`).join(', '), at: q.has('near') ? world.places[q.get('near') as 'rumah'].filter((_, i) => i % 9 === 0).slice(0, 8).map(p => [p.x | 0, p.z | 0, p.y | 0]) : 0, tris: renderer.info.render.triangles, calls: renderer.info.render.calls, clear: +clear.toFixed(1), maxY: +maxY.toFixed(0), maxPitch: +maxTurn.toFixed(2), speed: +flight.speed.toFixed(0), fired: missiles.fired, hits: missiles.hits, miss: +missiles.miss.toFixed(1), over12: missiles.over12, foe: threats.stats, hp: threats.hp, downs: enemies.downs, enemyClear: +enemyClear.toFixed(0), dashMs: +dashMs.toFixed(2), yaw: +flight.yaw.toFixed(2) })
     return
   }
   let slow = 0, quality = 2, last = performance.now(), frames = 0, mark = last
   requestAnimationFrame(function frame(now) {
-    const dt = panel.hidden ? Math.min(0.05, Math.max(0, now - last) / 1000) : 0; last = now
+    const paused = !panel.hidden || hangar.open, raw = Math.min(0.05, Math.max(0, now - last) / 1000), dt = paused ? 0 : raw; last = now
     if (q.has('foe')) threats.hurry()
     if (dt) step(dt)
-    place(); track(dt); draw(); instruments(dt); frames++
-    listen(camera); engine(flight.burn, flight.turn, cock * (1 - topT), topT, threats.down > 0 || !panel.hidden)
+    if (hangar.open) { uniforms.uTime.value = time += raw; hangar.render(raw) } else { place(); track(dt); draw(); instruments(dt) }
+    frames++
+    listen(camera); engine(flight.burn, flight.turn, cock * (1 - topT), topT, threats.down > 0 || paused)
     if (now - mark > 1000) {
       const fps = Math.round((frames * 1000) / (now - mark)); frames = 0; mark = now
       // HP tidak kuat? kurangi pohon. Tiga detik berturut-turut supaya tidak bereaksi pada sendatan sesaat
-      slow = fps < 40 && playing ? slow + 1 : 0
+      slow = fps < 40 && playing && !hangar.open ? slow + 1 : 0
       if (slow >= 3 && quality > 0) { setQuality(--quality); slow = 0 }
       $('fps').textContent = `${fps} fps${quality < 2 ? ` / ringan ${2 - quality}` : ''}`
       el.dataset.state = JSON.stringify({ tris: renderer.info.render.triangles, calls: renderer.info.render.calls, sx: flight.sx, yaw: flight.yaw, speed: flight.speed, top: topT, ax: flight.ax, ay: flight.ay, ammo: missiles.ammo, hits: missiles.hits, downs: enemies.downs, foe: threats.stats, hp: threats.hp, song: songTime() })
