@@ -250,3 +250,5 @@
 .ms-arrow.edge[data-side=kiri]::before { content: '◀ '; border: 0; transform: none; display: inline; width: auto; height: auto; margin: 0; outline: 0 } .ms-arrow.edge[data-side=kanan]::before { content: '▶ '; border: 0; transform: none; display: inline; width: auto; height: auto; margin: 0; outline: 0 }
 .ms-tag u { text-decoration: none }
 .ms-big:not(.edge) { margin-top: -44px } .ms-big.under:not(.edge) { margin-top: 40px }
+.ms-picks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; width: max-content; max-width: calc(100vw - 32px) } .ms-parts span { align-self: center; font-size: 14px } .ms-parts button { min-width: 48px }
+.ms-big.under.edge { margin-top: 38px }

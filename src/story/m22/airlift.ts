@@ -168,12 +168,13 @@ export class Airlift {
     if (n) {
       n.t += dt
       if (n.live) {
+        n.pos.addScaledVector(f.vel, dt) // ikut maju bersama jet dulu, baru diukur: kalau terbalik, tembakannya bisa menempel di belakang jet selamanya
         const d = n.pos.distanceTo(f.pos), close = n.close * (1 - 0.25 * f.burn); n.tti = d / close
         if (d < close * dt || n.tti < 0.04) {
           n.live = false; this.shot = null; this.missed++; this.next = this.tune.rest + 1.2; if (this.safe) return
           this.hp--; this.hits++; this.safe = 1.5; this.heavy = 2.6; this.on.hit?.(); if (this.hp <= 0) { this.phase = 'terbungkus'; this.t = 0; this.on.fail?.() } return
         }
-        n.pos.addScaledVector(f.vel, dt).addScaledVector(v.subVectors(f.pos, n.pos).normalize(), close * dt); n.vel.copy(f.vel).addScaledVector(v, close)
+        n.pos.addScaledVector(v.subVectors(f.pos, n.pos).normalize(), close * dt); n.vel.copy(f.vel).addScaledVector(v, close)
       } else {
         // yang dijawab "tidak" terus melayang; kalau ada pesawat angkut di jalurnya, pesawat itu yang kena
         n.pos.addScaledVector(n.vel, dt); for (const h of this.haulers) if (!h.lost && h.pos.distanceTo(n.pos) < 62) { this.shot = null; this.harm(this.tune.stray); this.on.stray?.(h); return }

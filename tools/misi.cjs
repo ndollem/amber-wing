@@ -1,4 +1,4 @@
-// Uji sentuh mode cerita di viewport HP, dari layar judul sampai layar hasil: node tools/misi.cjs <outDir> [awal gagal tamat dua duaTamat tiga tigaTamat empat empatTamat lima limaTamat meja kota kotaTamat udara udaraTamat batu batuTamat elang elangGagal elangBalik elangAkhir elangTamat gilang gilangUlang tengah tengahUlang prolog manga satu]
+// Uji sentuh mode cerita di viewport HP, dari layar judul sampai layar hasil: node tools/misi.cjs <outDir> [awal gagal tamat dua duaTamat tiga tigaTamat empat empatTamat lima limaTamat meja kota kotaTamat udara udaraTamat batu batuTamat elang elangPilih elangHP elangGagal elangBalik elangAkhir elangTamat gilang gilangUlang tengah tengahUlang prolog manga satu]
 // Bagian-bagiannya berjalan bersamaan di halaman terpisah: alur awal, gagal lalu ulang, dan tamat.
 const { chromium, devices } = require('playwright')
 ;(async () => {
@@ -207,6 +207,19 @@ const { chromium, devices } = require('playwright')
   await p.goto(`${srv.url}?misi=2.4&langsung=1&dari=2`); await loaded(); await touch('touchStart', [S]); await go(330); await until('jari: menjauh ke timur', s => s.yaw < -1.2, 20000); await go(260); await until('Raka memberi salam di kaca spion', s => s.greet > 1.2, 75000); check('kaca spion besar', (await p.locator('#rear').boundingBox()).width > 280)
   for (const [n, x] of [[1, 170], [2, 350], [3, 170]]) { await go(x); await until(`ayunan ${n}`, s => s.steps >= n || s.replied, 6000) } await shot('103-salam'); await until('salam terbalas', s => s.replied); await touch('touchEnd', []); await until('adegan akhir', s => s.phase === 'adegan', 30000); check('pertama kali: tidak ada Lewati', !(await p.locator('.ms-skip').isVisible())); await p.close()
   }
+  // 2.4: memilih babak di lembar misi
+  const elangPilih = async () => {
+  const { p, shot, check, loaded, until, btn } = await page(); await p.goto(srv.url); await p.evaluate(() => localStorage.setItem('amber-wing.cerita', JSON.stringify({ v: 1, m: {}, seen: ['2.4-buka', '2.4-tutup', '2.4-elang'] })))
+  await p.goto(`${srv.url}?misi=2.4`); await loaded(); await btn('Terbang').waitFor(); await p.locator('.ms-parts button').nth(1).tap(); check('babak 2 terpilih, bintangnya dijelaskan', await p.locator('.ms-parts button').nth(1).getAttribute('aria-pressed') === 'true' && /babak 1/.test(await p.textContent('.ms-tip'))); await shot('106-pilih-babak')
+  const box = await btn('Terbang').boundingBox(); check('tombol Terbang tetap di dalam layar', box.y + box.height <= await p.evaluate(() => innerHeight)); await btn('Terbang').tap(); await until('langsung babak B', s => s.phase === 'B' && s.time < 6); check('tujuan babak B', /Lindungi Raka/.test(await p.textContent('.ms-task')))
+  await p.tap('#ms-pause'); await btn('Ulang').first().tap(); await until('ulang dari awal = babak A', s => s.phase === 'A'); await p.close()
+  }
+  // 2.4: babak A ke B seperti di HP: pindah aplikasi, layar mati, dan kartu grafis yang dilepas Android
+  const elangHP = async () => {
+  const { p, shot, check, loaded, read, until, btn } = await page(), hide = h => p.evaluate(h => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => h }); document.dispatchEvent(new Event('visibilitychange')) }, h)
+  await p.goto(`${srv.url}?misi=2.4&langsung=1&pilot=rapi&cepat=5`); await loaded(); await until('serangan 4 babak A', s => s.wave === 4 || s.phase === 'B', 60000); await hide(true); await p.waitForTimeout(1500); const a = (await read()).time; await p.waitForTimeout(1500); check('pindah aplikasi = jeda', await p.locator('#ms-screen.stop').isVisible() && (await read()).time === a); await hide(false); await btn('Lanjut terbang').tap()
+  await until('masuk babak B', s => s.phase === 'B', 40000); await p.evaluate(() => { const x = document.querySelector('canvas').getContext('webgl2').getExtension('WEBGL_lose_context'); x.loseContext(); setTimeout(() => x.restoreContext(), 700) }); await p.waitForTimeout(2500); await shot('107-kembali'); await until('kartu grafis dilepas lalu kembali: permainan berlanjut', s => s.phase !== 'B' || s.wave >= 3, 60000); await p.close()
+  }
   const elangTamat = async () => {
   const { p, shot, check, loaded, until, btn } = await page()
   await p.goto(`${srv.url}?misi=2.4`); await loaded(); await p.waitForSelector('.cs-box'); await p.tap('.cs-skip'); await btn('Terbang').waitFor(); await shot('104-lembar-2.4')
@@ -257,7 +270,7 @@ const { chromium, devices } = require('playwright')
   await p.goto(`${srv.url}?mode=cerita&cs=1.1-buka`); await p.waitForFunction(() => /Memuat adegan [1-9]/.test(document.querySelector('.mg-text')?.textContent), null, { timeout: 30000 }); await shot('92-memuat'); await p.waitForFunction(() => Number(document.querySelector('.cs-root')?.dataset.t) > 0.5, null, { timeout: 60000 }); check('jaringan 10 Mbps: tetap diputar, bukan teks', await p.locator('.cs-box').count() === 0); await net.send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 })
   await p.route('**/lembar-1.webp', q => q.abort()); await p.goto(`${srv.url}?mode=cerita&cs=1.1-buka`); await loaded(); await p.waitForSelector('.cs-box', { timeout: 30000 }); check('gambar gagal dimuat = teks', /paling ujung|Karam/.test(await p.textContent('.cs-box'))); await p.close()
   }
-  const semua = { awal, gagal, tamat, dua, duaTamat, tiga, tigaTamat, empat, empatTamat, lima, limaTamat, meja, kota, kotaTamat, udara, udaraTamat, batu, batuTamat, elang, elangGagal, elangBalik, elangAkhir, elangTamat, gilang, gilangUlang, tengah, tengahUlang, prolog, manga, satu }, pilih = process.argv.slice(3)
+  const semua = { awal, gagal, tamat, dua, duaTamat, tiga, tigaTamat, empat, empatTamat, lima, limaTamat, meja, kota, kotaTamat, udara, udaraTamat, batu, batuTamat, elang, elangPilih, elangHP, elangGagal, elangBalik, elangAkhir, elangTamat, gilang, gilangUlang, tengah, tengahUlang, prolog, manga, satu }, pilih = process.argv.slice(3)
   await Promise.all((pilih.length ? pilih.map(n => semua[n]) : Object.values(semua).filter(f => ![manga, tengah, tengahUlang, prolog, satu].includes(f))).map(f => f().catch(e => { console.log('GAGAL', f.name, e.message); bad.push(f.name) })))
   console.log('galat:', bad); await b.close(); srv.close(); process.exit(bad.length ? 1 : 0)
 })()

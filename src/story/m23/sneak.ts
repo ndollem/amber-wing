@@ -175,9 +175,10 @@ export class Sneak {
     if (n) {
       n.t += dt
       if (n.live) {
+        n.pos.addScaledVector(f.vel, dt) // ikut maju bersama jet dulu, baru diukur: kalau terbalik, tembakannya bisa menempel di belakang jet selamanya
         const d = n.pos.distanceTo(f.pos), close = n.close * (1 - 0.25 * f.burn); n.tti = d / close
         if (d < close * dt || n.tti < 0.04) { this.shot = null; this.missed++; this.next = this.tune.rest + 1; if (!this.safe) { this.safe = 1.4; this.hp--; this.hits++; this.heal = 0; this.seen = Math.min(SEEN - 0.4, this.seen + 1.8); if (this.hp <= 0) { this.why = 'kena'; this.phase = 'ketahuan'; this.t = 0; this.on.caught?.() } else this.on.hit?.() } return }
-        n.pos.addScaledVector(f.vel, dt).addScaledVector(v.subVectors(f.pos, n.pos).normalize(), close * dt); n.vel.copy(f.vel).addScaledVector(v, close)
+        n.pos.addScaledVector(v.subVectors(f.pos, n.pos).normalize(), close * dt); n.vel.copy(f.vel).addScaledVector(v, close)
       } else { n.pos.addScaledVector(n.vel, dt); if (n.t > 2) this.shot = null }
       return
     }

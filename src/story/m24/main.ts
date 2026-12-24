@@ -24,7 +24,7 @@ const FILM = '2.4-elang', SIDE: [number, number] = [178, 118], WAG = ['â—€', 'â–
 
 export function load(host: MissionHost): MissionStage | null {
   const { radio, signal } = host, q = new URLSearchParams(location.search), num = (k: string, d: number) => Number(q.get(k) ?? d)
-  let mode: 'latar' | 'main' = 'latar', out = 0, beepT = 0, inside = false, failed = false, alarm = false, amberT = 0, lockT = 0, harmT = 0, nice = 0, silent = false, trailT = 0, noise = 0, brief = 0
+  let mode: 'latar' | 'main' = 'latar', out = 0, beepT = 0, inside = false, failed = false, alarm = false, amberT = 0, lockT = 0, harmT = 0, nice = 0, silent = false, trailT = 0, noise = 0, brief = 0, partial = false
   const g = new Hold(savedLevel()), cold = new PipitEngine()
   const rig = makeRig(host, { shape: academy, bare: cleared, skin: 'alap', size: 1.75, theme: 'petang', flight: () => g.f, canRoll: () => mode === 'main' && (g.fighting || g.phase === 'C'), rolled: () => g.rolled(), missile, urgent: () => (g.shot?.live ? g.shot.tti < 2.6 : false) })
   if (!rig) return null
@@ -50,7 +50,9 @@ export function load(host: MissionHost): MissionStage | null {
   /** sudut ke suatu tempat dilihat dari hidung jet: + = di kiri */
   const turnTo = (at: THREE.Vector3) => { const a = Math.atan2(-(at.x - g.f.pos.x), -(at.z - g.f.pos.z)) - g.f.yaw; return Math.atan2(Math.sin(a), Math.cos(a)) }
   /** penanda yang menempel di tepi layar mendapat panah ke arah bendanya */
-  const mark = (n: HTMLElement, at: THREE.Vector3, up: number) => { rig.pin(n, p.copy(at).setY(at.y + up), true, SIDE); n.dataset.side = turnTo(at) > 0 ? 'kiri' : 'kanan' }
+  const mark = (n: HTMLElement, at: THREE.Vector3, up: number) => {
+    rig.pin(n, p.copy(at).setY(at.y + up), true, SIDE); n.style.transform = n.style.transform.replace(/, ?(-?[\d.]+)px\)/, (_, y) => `,${Math.min(innerHeight - 56, Math.max(96, Number(y)))}px)`) // jangan sampai tertutup kotak radio atau keluar layar
+    n.dataset.side = turnTo(at) > 0 ? 'kiri' : 'kanan' }
   const put = (n: HTMLElement, w: string) => { if (n.textContent !== w) n.textContent = w }
   g.busy = () => radio.busy
   g.on = {
@@ -65,8 +67,8 @@ export function load(host: MissionHost): MissionStage | null {
     hit: () => { hurtSound(); amberT = 1; rig.shake = 0.8; buzz([120, 50, 160]); if (g.hp > 0) msg(t('m22.hit'), false, 1.6) },
     stalk: first => { if (first) say(['2.4-09'], true) }, freed: () => { beep(784, 0.14, 0.05, 1175) },
     call: first => { beep(1175, 0.1, 0.05, 1568); buzz([30, 30, 30]); if (first) say(['2.4-10'], true) }, covered: () => { launch(); msg(t('m24.cover'), true, 1.6) },
-    sail: n => { beep(196, 1.6, 0.05, 185); say([n ? '2.4-11' : '2.4-08']); brief = n ? 0 : 3 },
-    marshal: () => say(['2.4-12', '2.4-13', '2.4-14', '2.4-15', '2.4-16', '2.4-17']), last: () => { if (alarm) danger((alarm = false)); beep(196, 1.6, 0.05, 185); say(['2.4-18']) },
+    sail: n => { beep(196, 1.6, 0.05, 185); say([n ? '2.4-11' : '2.4-08']); brief = n ? 0 : 3; if (!n) host.part(1) },
+    marshal: () => say(['2.4-12', '2.4-13', '2.4-14', '2.4-15', '2.4-16', '2.4-17']), last: () => { host.part(2); if (alarm) danger((alarm = false)); beep(196, 1.6, 0.05, 185); say(['2.4-18']) },
     empty: () => { silence(true); beep(740, 0.9, 0.035, 370); say(['2.4-19', '2.4-20', '2.4-21']) },
     go: () => { msg(t('m24.go'), true, 4) }, turn: () => { say(['2.4-22'], true); beep(180, 0.5, 0.03, 120) }, greet: () => { input.top = false }, step: n => { beep(520 + n * 130, 0.09, 0.04); buzz(18) }, reply: () => { nice = 1.8; beep(784, 0.14, 0.05, 1175); buzz([25, 40, 25]); say(['2.4-23']) },
     film: () => { raka.trailReset(); rig.clear(); silence(true) },
@@ -94,7 +96,7 @@ export function load(host: MissionHost): MissionStage | null {
     if (brief > 0 && (brief -= dt) <= 0) msg(t(g.phase === 'A' ? 'm24.briefA' : 'm24.briefB'), true, 5) // petunjuk di awal babak
     amberT = Math.max(0, amberT - dt / 2.4); nice = Math.max(0, nice - dt)
     if (out < 0 && (out += dt) >= 0) { out = 0; radio.clear(); hud.classList.remove('on'); host.fail(0, g.phase === 'habis' ? (g.caught ? 'm24.caught' : 'm24.fail') : 'm21.wrapped', g.checkpoint ? 'm24.retry' : undefined) }
-    else if (out > 0 && (out += dt) > 0.6) { out = 0; radio.clear(); host.win({ stars: [true, g.clean, g.replied] }) }
+    else if (out > 0 && (out += dt) > 0.6) { out = 0; radio.clear(); host.win({ stars: [true, g.clean && !partial, g.replied] }) }
   }
 
   function draw() {
@@ -135,7 +137,7 @@ export function load(host: MissionHost): MissionStage | null {
   }
   const api: MissionStage = {
     idle() { mode = 'latar'; rig.paused = false; hud.classList.remove('on'); rig.clear(); silence(false); hiss(0); g.reset(savedLevel()); out = 0; uniforms.uClear.value = DUSK; if (alarm) danger((alarm = false)); rig.snap(); rig.orbit(0, g.f.pos.y - 6) },
-    start: (_, quick) => begin(quick, num('dari', 0)), retry: () => begin(true, g.checkpoint), pause(on) { rig.paused = on; if (on) hiss(0) },
+    start: (_, quick, from) => { partial = !!from; begin(quick, from || num('dari', 0)) }, retry: () => begin(true, g.checkpoint), pause(on) { rig.paused = on; if (on) hiss(0) },
   }
   const bot = (name: string | null) => makePilot(g, HABITS[name ?? 'biasa'] ?? HABITS.biasa, { roll: () => { if (g.f.roll()) g.rolled() }, fire: missile })
   // ?misi=2.4&langsung=1&dari=2 : mulai dari babak C.

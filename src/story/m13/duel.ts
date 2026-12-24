@@ -111,6 +111,7 @@ export class Duel {
   private guide(s: Shot, dt: number) {
     const { f } = this; s.t += dt
     if (s.live) {
+      s.pos.addScaledVector(f.vel, dt) // ikut maju bersama jet dulu, baru diukur: kalau terbalik, misilnya bisa menempel di belakang jet selamanya
       const d = s.pos.distanceTo(f.pos), close = s.close * (1 - 0.3 * f.burn) // burner hanya mengulur waktu
       s.tti = d / close
       if (d < close * dt || s.tti < 0.04) {
@@ -122,7 +123,7 @@ export class Duel {
       }
       s.dir.lerp(v.copy(f.pos).addScaledVector(f.vel, Math.min(0.35, s.tti * 0.3)).sub(s.pos).normalize(), damp(5 + s.t * 2, dt)).normalize()
       // mendekat dengan laju tetap terhadap pemain, jadi nada peringatannya selalu jujur
-      s.pos.addScaledVector(f.vel, dt).addScaledVector(v.subVectors(f.pos, s.pos).normalize(), close * dt)
+      s.pos.addScaledVector(v.subVectors(f.pos, s.pos).normalize(), close * dt)
       if (s.pos.y < Math.max(0, heightAt(s.pos.x, s.pos.z)) + 2 && s.t > 0.3) { s.live = false; s.gone = true; this.on.terrain?.(s) }
     } else {
       if (s.lure) s.dir.lerp(v.subVectors(s.lure, s.pos).normalize(), damp(9, dt)).normalize()

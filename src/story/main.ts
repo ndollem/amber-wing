@@ -8,7 +8,7 @@ import { cutsceneReady, playCutscene } from './cutscene'
 import { loadManga, saidInManga, warmManga } from './manga'
 import { BEFORE, MISSIONS, OPEN_ALL, phaseOf, type Mission, type MissionStage, type Outcome } from './missions'
 import { makeRadio } from './radio'
-import { markSeen, progress, saveResult, seen } from './save'
+import { markPart, reached, markSeen, progress, saveResult, seen } from './save'
 import './story.css'
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`
@@ -65,18 +65,21 @@ export function startStory(signal: AbortSignal, leave: () => void) {
     if (!seen(opening) && !(await scene(opening))) return
     briefing()
   }
+  /** babak yang dipilih di lembar misi */
+  let part = 0
+  const parts = () => { const r = row('ms-levels ms-parts', el('span', '', t('story.from')), ...Array.from({ length: mission.parts ?? 0 }, (_, i) => { const b = button(String(i + 1), () => { part = i; paint?.() }) as HTMLButtonElement; b.disabled = !OPEN_ALL && i > reached(mission.id); b.setAttribute('aria-pressed', String(i === part)); b.setAttribute('aria-label', t('story.part', { n: i + 1 })); return b })); r.setAttribute('role', 'group'); r.setAttribute('aria-label', t('story.from')); return r }
   function briefing() {
-    stage?.idle()
+    stage?.idle(); part = 0
     const k = (s: string) => t(`m${mission.id}.${s}` as Key), p = progress(mission.id)
     show('brief', () => [
       row('ms-sheet',
         el('h2', '', `${mission.id}  ${t(`m${mission.id}` as Key)}`), el('p', 'ms-where', k('where')), el('p', 'ms-goal', k('goal')),
         row('ms-goals', ...[0, 1, 2].map(i => { const n = el('p', (p?.stars ?? 0) & (1 << i) ? 'on' : ''); n.append(el('i', '', '★'), el('span', '', mission.secret && !p ? '?' : k(`star${i}`))); return n })),
-        el('p', 'ms-tip', k('tip')), levels(),
-        row('ms-acts', button(t('story.back'), board), button(t('story.watch'), async () => { if (await scene(`${mission.id}-buka`)) briefing() }), button(t('story.fly'), () => fly(false), 'go'))),
+        el('p', 'ms-tip', part ? t('story.partNote') : k('tip')), mission.parts ? row('ms-picks', levels(), parts()) : levels(),
+        row('ms-acts', button(t('story.back'), board), button(t('story.watch'), async () => { if (await scene(`${mission.id}-buka`)) briefing() }), button(t('story.fly'), () => fly(false, part), 'go'))),
     ])
   }
-  function fly(quick: boolean) { warmManga(`${mission.id}-tutup`); stage?.start(level(), quick); show('', null) }
+  function fly(quick: boolean, from = 0) { warmManga(`${mission.id}-tutup`); stage?.start(level(), quick, from); show('', null) }
   function pause() {
     if (!flying || !$('ms-hud').classList.contains('on')) return // sesudah finis tidak ada jeda, supaya hasilnya pasti tersimpan
     stage?.pause(true)
@@ -107,7 +110,7 @@ export function startStory(signal: AbortSignal, leave: () => void) {
     $('load').textContent = t(`m${mission.id}` as Key); show('cut', () => [])
     await new Promise(ok => requestAnimationFrame(() => setTimeout(ok, 30))) // beri kesempatan judulnya tampil
     if (signal.aborted) return false
-    stage = mission.load!({ signal: life.signal, radio, scene: { ready: cutsceneReady, warm: warmManga, says: saidInManga, play: middle }, win: o => void won(o), fail: failed })
+    stage = mission.load!({ signal: life.signal, radio, scene: { ready: cutsceneReady, warm: warmManga, says: saidInManga, play: middle }, win: o => void won(o), fail: failed, part: n => markPart(mission.id, n) })
     if (stage) document.getElementById('load')?.remove()
     return !!stage
   }

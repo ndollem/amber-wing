@@ -280,3 +280,12 @@ Bahannya dijelaskan di `manga/GERAK.md` branch sesi manga. `tools/ambil-manga.py
 **Diuji.** `tengah` dan `tengahUlang` di `tools/misi.cjs` sekarang memakai bahan asli: balasan Roll, tidak ada Lewati pertama kali, terbang lagi di titik ulang 2, radio tidak mengulang, dan adegan 3D kalau gambarnya gagal. `gilang` dan `gilangUlang` tetap menguji adegan 3D.
 
 **Belum beres.** Belum dicoba di HP sungguhan. Semua bahan cutscene sekarang 91 MB.
+
+### 2.4: macet di babak B, dan memilih babak (2026-12-25)
+**Alasan.** Pemilik game: babak pertama 2.4 ok, babak kedua belum bisa dicoba.
+
+**Yang ditemukan.** Jarak tembakan diukur sesudah jet maju tetapi sebelum tembakannya ikut maju. Tembakan yang tidak dijawab bisa berhenti beberapa meter di belakang jet. Selama itu Raka tidak memanggil "Kiri!", sehingga serangan "Kamu dikejar" tidak pernah selesai. Di 180 penerbangan uji, 27 macet, semuanya pada laju tetap 20 gambar per detik. Belum diketahui apakah ini yang dialami pemilik game.
+
+**Diuji.** Tes permanen di `uji.ts` untuk lima misi di tiga laju gambar; gagal di kode lama. `elangHP` di `tools/misi.cjs`: pindah aplikasi, dan kartu grafis yang dilepas lalu kembali di awal babak B. `elangPilih`: memilih babak.
+
+**Akibat.** Kesulitan Kadet praktis tetap. Untuk pemain yang sering terlambat menjawab, 1.3 di Ace menjadi lebih berat (pilot goyah 14 dari 20 menjadi 9 dari 20).

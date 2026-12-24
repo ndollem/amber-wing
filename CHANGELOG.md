@@ -4,6 +4,11 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Macet karena tembakan yang tersangkut, dan memilih babak di 2.4
+- Tembakan musuh yang tidak dijawab bisa menempel di belakang jet selamanya. Di 2.4 babak B itu membuat misi macet, terutama di HP yang gambarnya lambat. Dibetulkan juga di 1.3, 2.2, dan 2.3. Sekarang tembakan selalu sampai, dan lamanya sama di 60, 30, maupun 20 gambar per detik.
+- Lembar misi 2.4 punya pilihan "Mulai dari babak". Babak terjauh yang pernah dicapai tersimpan di perangkat. Bintang kedua hanya bisa didapat kalau mulai dari babak 1.
+- Penanda Raka dan pengejarnya tidak lagi tertutup kotak radio.
+
 ### Misi 2.3: Rem, dan Kadet dimudahkan
 - Permintaan pemilik game: di Kadet, menghindari radar sambil melewati tebing sempit terlalu sulit, dan pemain butuh cara melambat. Tombol Rem ditambahkan di atas Roll (S di komputer), dan menyala hijau sebelum bagian sempit.
 - Kadet: jet lebih pelan, batas radar lebih tinggi, lampu sorot lebih kecil dan lambat, sayap lebih sempit untuk tabrakan, dan ada bantuan halus menjauhi tebing. Angka Pilot dan Ace tidak diubah, tetapi keduanya juga mendapat Rem.

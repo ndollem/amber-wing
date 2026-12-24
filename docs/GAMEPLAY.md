@@ -361,6 +361,8 @@ Sekitar 4 menit. Medannya pulau akademi dari Fase 1, aturan di `src/story/m24/ho
 | Kikuk: 0,42 detik terlambat dan goyah | 8/8, 0 | 8/8, 0 | 2/8, 6,9 |
 | Tidak menembak | tidak lolos | tidak lolos | tidak lolos |
 
+**Mulai dari babak.** Lembar misi 2.4 bisa memulai dari babak 1, 2, atau 3 (`parts` di `missions.ts`). Selama masa uji semuanya terbuka; sesudah rilis hanya yang pernah dicapai. Bintang kedua hanya dari babak 1.
+
 Alamat uji: `?mode=cerita&misi=2.4&langsung=1`. `&dari=2` mulai dari babak C, `&dari=1&sim=5&tunggu=raka` membekukan gambar saat Raka dikejar (juga `kapal`, `datang`, `kiri`, `cincin`, `salam`, `balik`), `&dari=2&sim=1&adegan=15` detik ke-15 adegan akhir.
 
 ## Mode ngarai

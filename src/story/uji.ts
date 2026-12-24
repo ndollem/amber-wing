@@ -207,3 +207,14 @@ for (const level of LEVELS) for (const [name, habit] of Object.entries(H24)) {
   }), n = (f: (r: typeof runs[0]) => number) => avg(runs.map(f)).toFixed(1), c = (f: (r: typeof runs[0]) => boolean) => `${runs.filter(f).length}/${runs.length}`
   console.log(pad(level, 7), pad(name, 8), 'selesai', c(r => r.ok), ' lama', n(r => r.clock), ' gagal', n(r => r.fails), ' meter', avg(runs.map(r => r.worst)).toFixed(2), ' kena', n(r => r.hits), ' jatuh', n(r => r.downed), ' tolong', n(r => r.saved), ' ditutup', n(r => r.covered), ' salam', n(r => r.replied), ' dekat', n(r => Math.min(9999, r.near)), ' ', [...new Set(runs.flatMap(r => r.why))].slice(0, 6).join(' '), runs.some(r => r.both) ? 'GAGAL dua tujuan sekaligus' : '')
 }
+
+{ // tembakan yang tidak dijawab harus selalu sampai, juga di HP yang gambarnya lambat. Dulu bisa menempel di belakang jet selamanya dan misinya macet
+  const bad: string[] = [], still = { x: 0, y: 0, ax: 0, ay: 0, burner: false, top: false, cockpit: false }
+  const run = (name: string, make: (l: typeof LEVELS[number]) => { step(dt: number, i: typeof still, real: number): void; phase: string; t: number }, shots: (g: never) => ({ live: boolean; t: number } | null)[], again: (g: never) => void) => { for (const fps of [60, 30, 20]) for (const l of LEVELS) { const g = make(l); let worst = 0, n = 0; for (let w = 0; w < 150; w += 1 / fps) { g.step(1 / fps, { ...still, x: 0.5 * Math.sin(w * 0.7) }, 1 / fps); for (const s of shots(g as never)) if (s?.live) { n++; worst = Math.max(worst, s.t) } if (['jatuh', 'ketahuan', 'terbungkus', 'habis', 'selesai'].includes(g.phase) && g.t > 1) again(g as never) } if (worst > 10.5 || !n) bad.push(`${name}/${l}/${fps}: ${worst.toFixed(1)}`) } }
+  buildWorld(academy); run('1.3', l => new Duel(l) as never, (g: Duel) => g.shots, (g: Duel) => g.reset(g.level))
+  run('2.4', l => { const g = new Hold(l); g.reset(l, 1); g.wave = 1; return g as never }, (g: Hold) => [g.shot], (g: Hold) => { g.reset(g.level, 1); g.wave = 1 })
+  buildWorld(caldera); run('2.2', l => new Airlift(l) as never, (g: Airlift) => [g.shot], (g: Airlift) => g.reset(g.level))
+  buildWorld(karst); run('2.3', l => { const g = new Sneak(l); g.reset(l, 3); return g as never }, (g: Sneak) => [g.shot], (g: Sneak) => g.reset(g.level, 3))
+  buildWorld(capital); run('2.1', l => { const g = new Escape(l); g.reset(l, 3); return g as never }, (g: Escape) => [g.shot], (g: Escape) => g.reset(g.level, 3))
+  console.log(`${bad.length ? 'GAGAL' : 'OK   '} tembakan selalu sampai di 60, 30, dan 20 gambar per detik ${bad.join(' ')}`)
+}
