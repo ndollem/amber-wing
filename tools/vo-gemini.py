@@ -58,10 +58,12 @@ def paragraf(d):
 def dari_naskah(d, f):
     """bagian '### n. Judul' dari docs/naskah/vo/, masing-masing dengan gayanya: gaya dasar ditambah baris Gaya"""
     md = open(f).read(); kepala, *isi = re.split(r'^### ', md, flags=re.M); dasar = re.search(r'```text\n(.*?)\n```', kepala, re.S)[1].strip(); cs = os.path.basename(d).split('-')[-1]; out = []
+    revisi = '-v2' if 'TETAP, rekaman `' in md else ''  # naskah revisi: bagian baru tidak menimpa rekaman lama yang masih dipakai
     for no, b in enumerate(isi, 1):
-        judul = re.match(r'(\d+)\. (.+)', b); teks = re.search(r'\*\*Teks\*\* \(kira-kira (\d+) detik\)\s*```text\n(.*?)\n```', b, re.S)
+        judul = re.match(r'(\d+)\. (.+)', b); teks = re.search(r'\*\*Teks\*\* \((?:kira-kira|rekaman) (\d+) detik\)\s*```text\n(.*?)\n```', b, re.S)
         if int(judul[1]) != no: sys.exit(f'nomor bagian tidak urut: {judul[0]}')
-        out.append({'berkas': f'{cs}-p{no:02d}', 'cutscene': cs, 'panel': [f'B{no}'], 'judul': judul[2].strip(), 'gaya': f'{dasar} {re.search(r"[*][*]Gaya[.][*][*] (.+)", b)[1].strip()}',
+        tetap = re.search(r'TETAP, rekaman `(.+?)`', b)
+        out.append({'berkas': tetap[1] if tetap else f'{cs}{revisi}-p{no:02d}', 'cutscene': cs, 'panel': [f'B{no}'], 'judul': judul[2].strip(), 'gaya': f'{dasar} {re.search(r"[*][*]Gaya[.][*][*] (.+)", b)[1].strip()}',
                     'teks': ' '.join(teks[2].split()), 'jeda_sesudah': 0 if no == len(isi) else 1.1, 'kira_kira_detik': int(teks[1])})
     return {'potongan': out}
 

@@ -1,112 +1,148 @@
 {
  "potongan": [
   {
-   "berkas": "tengah-p01",
+   "berkas": "tengah-v2-p01",
    "cutscene": "tengah",
    "panel": [
     "B1"
    ],
-   "judul": "Dari kokpit Bayu",
-   "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Hushed and uneasy, almost holding the breath.",
-   "teks": "Satu jet keluar dari barisan. Pelan sekali, seperti orang yang berjalan dalam tidurnya. <short pause> Di bawahnya, kota sudah diam. Tidak ada lagi klakson. Tidak ada lagi orang yang berlari. <short pause> Cuma cahaya keemasan itu, merayap naik, lantai demi lantai.",
+   "judul": "Gedung biru, dan sebuah janji",
+   "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Quiet and focused, then warm like a family story. The last sentence lands softly and heavily.",
+   "teks": "Gilang cuma melihat satu gedung. Catnya biru. Ibunya di sana, di lantai dua belas. <short pause> Kakinya tidak kuat lagi naik kapal ke upacara. Jadi Gilang pernah berjanji. <short pause> \"Nanti kalau aku lulus, Bu, aku terbang lewat depan jendela. Tunggu di balkon, ya.\" <long pause> Hari ini, ia lulus.",
    "jeda_sesudah": 1.1,
-   "kira_kira_detik": 16
+   "kira_kira_detik": 27
+  },
+  {
+   "berkas": "tengah-v2-p02",
+   "cutscene": "tengah",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Cahaya itu melompat",
+   "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Fast and frightening, short breathless phrases, each floor closer than the last. Stop dead at the long pause, then low and helpless.",
+   "teks": "Lalu cahaya itu menyembur dari jalanan. Lantai satu. Tiga. Lima! <short pause> Lebih cepat daripada orang bisa berlari. <long pause> Tidak ada tempat mendarat. Tidak ada cara menolongnya.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 15
+  },
+  {
+   "berkas": "tengah-v2-p03",
+   "cutscene": "tengah",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Keluar dari barisan",
+   "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Urgent. Raka is sharp and already afraid. Gilang answers gently, like someone asking a very small favour.",
+   "teks": "Jet Gilang patah dari barisan. <short pause> \"Lang, mau ke mana?!\" <short pause> <breath> \"Aku nggak pernah minta apa-apa, kan, Ka? Sekali ini saja.\"",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 12
   },
   {
    "berkas": "tengah-p02",
    "cutscene": "tengah",
    "panel": [
-    "B2"
+    "B4"
    ],
    "judul": "Gilang di kokpitnya",
    "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Low and close. Gilang's line is light and shaky, pretending everything is fine.",
    "teks": "Di dalam kokpit itu, Gilang tersenyum. Senyum paling buruk yang pernah ia buat. <short pause> <breath> \"Aku cuma mau lewat depan jendelanya, Ka. Biar Ibu tahu aku di sini.\"",
    "jeda_sesudah": 1.1,
-   "kira_kira_detik": 11
+   "kira_kira_detik": 13
   },
   {
    "berkas": "tengah-p03",
    "cutscene": "tengah",
    "panel": [
-    "B3"
+    "B5"
    ],
    "judul": "Bayu di kokpitnya",
    "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Tender. Gilang drops the joking for the first time. Leave room after the apology.",
    "teks": "<breath> \"Karam... soal foto itu. Maaf, ya.\" <short pause> \"Fotonya bagus, kok.\" <long pause> Tangan Bayu berhenti di saku dadanya. Ia mau menjawab. Tidak ada kata yang keluar.",
    "jeda_sesudah": 1.1,
-   "kira_kira_detik": 11
+   "kira_kira_detik": 16
   },
   {
    "berkas": "tengah-p04",
    "cutscene": "tengah",
    "panel": [
-    "B4"
+    "B6"
    ],
    "judul": "Ibu Gilang, dari belakang",
    "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Warm and simple, a pocket of ordinary life. The dread stays underneath.",
    "teks": "Gedung biru di dekat jembatan. Lantai dua belas. <short pause> Seorang perempuan kecil berdiri di balkonnya, handuk dapur masih tersampir di bahu. Di belakangnya, lampu dapur masih menyala. <short pause> Lalu ia mendengar suara jet itu. Dan ia mendongak.",
    "jeda_sesudah": 1.1,
-   "kira_kira_detik": 15
+   "kira_kira_detik": 21
   },
   {
-   "berkas": "tengah-p05",
+   "berkas": "tengah-v2-p07",
    "cutscene": "tengah",
    "panel": [
-    "B5"
+    "B7"
    ],
-   "judul": "Gilang melihat ibunya",
-   "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. The tension rises. Count the floors slowly and evenly, each one heavier than the last.",
-   "teks": "Dari balik kaca, Gilang melihatnya. Sekecil ibu jari. <short pause> Lalu ia melihat apa yang ada di bawah balkon itu. <short pause> Lantai delapan. <short pause> Lantai sembilan. <short pause> Lantai sepuluh. <long pause> Cahaya itu naik lebih cepat daripada jetnya.",
+   "judul": "Jauh, dekat, makin dekat",
+   "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. A race. Cut between the two like a film: short, tight phrases, accelerating to the end, never shouted.",
+   "teks": "Jauh. Cuma setitik di langit. <short pause> Lantai enam. Lantai delapan. <short pause> Dekat. Kaca jendela bergetar. <short pause> Lantai sepuluh. <short pause> Makin dekat. Jet itu, dan cahaya itu, menuju balkon yang sama.",
    "jeda_sesudah": 1.1,
-   "kira_kira_detik": 15
+   "kira_kira_detik": 16
+  },
+  {
+   "berkas": "tengah-v2-p08",
+   "cutscene": "tengah",
+   "panel": [
+    "B8"
+   ],
+   "judul": "Raka memanggil",
+   "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Raka breaks. First a desperate command, then his voice cracks and it becomes a plea, barely audible.",
+   "teks": "Wajah Raka memucat. <short pause> \"Lang, naik! Naik sekarang!\" <short pause> Suaranya pecah. <breath> \"Lang... tolong.\"",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 7
   },
   {
    "berkas": "tengah-p06",
    "cutscene": "tengah",
    "panel": [
-    "B6"
+    "B9"
    ],
    "judul": "Ibu dan anak saling melambai",
    "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Heartbreakingly gentle, slower than everything before it.",
    "teks": "Ibunya tidak lari. Ia tidak melihat ke bawah. <short pause> Ia cuma melihat jet itu, dan ia tahu siapa yang ada di dalamnya. <long pause> Ia mengangkat tangan, dan melambai. <short pause> Di balik kaca, Gilang membalasnya.",
    "jeda_sesudah": 1.1,
-   "kira_kira_detik": 14
+   "kira_kira_detik": 18
   },
   {
-   "berkas": "tengah-p07",
+   "berkas": "tengah-v2-p10",
    "cutscene": "tengah",
    "panel": [
-    "B7"
+    "B10"
    ],
-   "judul": "Cahaya menutup keduanya",
-   "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. The peak. Full weight on every phrase, intense but never shouted, then fall to near silence after 'jeritan'.",
-   "teks": "Lalu cahaya itu sampai. <long pause> Ia menutup balkon itu, dan jet yang lewat di depannya. Pada saat yang sama. <short pause> Tidak ada ledakan. Tidak ada jeritan. <long pause> Jet itu berhenti di udara, keemasan. Ibu dan anak, berhadapan. Tangan mereka masih terangkat.",
+   "judul": "Tepat di depan balkon",
+   "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. The peak. Hold the breath, then the light strikes hard and fast, then sudden silence. The last lines are almost whispered.",
+   "teks": "Tepat di depan balkon. Mereka bisa melihat mata satu sama lain. <long pause> Lalu cahaya itu menerjang. <short pause> Menutup balkon itu, dan jet di depannya. Pada saat yang sama. <long pause> Tidak ada ledakan. Tidak ada jeritan. <short pause> Ibu dan anak, berhadapan. Tangan mereka masih terangkat.",
    "jeda_sesudah": 1.1,
-   "kira_kira_detik": 18
+   "kira_kira_detik": 25
   },
   {
    "berkas": "tengah-p08",
    "cutscene": "tengah",
    "panel": [
-    "B8"
+    "B11"
    ],
    "judul": "Togar di kokpitnya",
    "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Togar's voice gets smaller with every call. The last one is barely a whisper.",
    "teks": "Di kaca kokpit Togar, cahaya itu memantul. Ia memanggil, dan suaranya makin lama makin kecil. <short pause> \"Lang?\" <short pause> \"Lang, sudah, jangan bercanda.\" <long pause> <breath> \"Lang...?\"",
    "jeda_sesudah": 1.1,
-   "kira_kira_detik": 11
+   "kira_kira_detik": 18
   },
   {
-   "berkas": "tengah-p09",
+   "berkas": "tengah-v2-p12",
    "cutscene": "tengah",
    "panel": [
-    "B9"
+    "B12"
    ],
-   "judul": "Raka, dan tempat yang kosong",
-   "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Numb and restrained. The last two lines tighten again and hand the story back to the player.",
-   "teks": "Raka mendengarnya. Ia tidak menjawab. Ia tidak bisa mengalihkan matanya. <short pause> Di barisan mereka, sekarang ada satu tempat kosong. <long pause> Dan di bawah, cahaya itu belum berhenti. <short pause> Mereka harus terus terbang.",
+   "judul": "Satu tempat kosong",
+   "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Numb grief, hollow and slow. The last two lines tighten again and push the story forward.",
+   "teks": "Air mata Raka jatuh. Ia tidak menyekanya. Di sampingnya, Bayu gemetar. <short pause> Di barisan mereka, sekarang ada satu tempat kosong. <long pause> Dan cahaya itu belum berhenti. <short pause> Mereka harus terus terbang.",
    "jeda_sesudah": 0,
-   "kira_kira_detik": 13
+   "kira_kira_detik": 17
   }
  ]
 }

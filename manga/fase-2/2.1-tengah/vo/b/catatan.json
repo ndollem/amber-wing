@@ -97,5 +97,82 @@
   "usd": 0.002734,
   "rekaman_ke": 1,
   "usd_semua_rekaman": 0.002734
+ },
+ "tengah-v2-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Quiet and focused, then warm like a family story. The last sentence lands softly and heavily.",
+  "teks": "Gilang cuma melihat satu gedung. Catnya biru. Ibunya di sana, di lantai dua belas. <short pause> Kakinya tidak kuat lagi naik kapal ke upacara. Jadi Gilang pernah berjanji. <short pause> \"Nanti kalau aku lulus, Bu, aku terbang lewat depan jendela. Tunggu di balkon, ya.\" <long pause> Hari ini, ia lulus.",
+  "token_masuk": 82,
+  "token_audio": 600,
+  "usd": 0.003641,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003641
+ },
+ "tengah-v2-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Fast and frightening, short breathless phrases, each floor closer than the last. Stop dead at the long pause, then low and helpless.",
+  "teks": "Lalu cahaya itu menyembur dari jalanan. Lantai satu. Tiga. Lima! <short pause> Lebih cepat daripada orang bisa berlari. <long pause> Tidak ada tempat mendarat. Tidak ada cara menolongnya.",
+  "token_masuk": 51,
+  "token_audio": 387,
+  "usd": 0.002348,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002348
+ },
+ "tengah-v2-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Urgent. Raka is sharp and already afraid. Gilang answers gently, like someone asking a very small favour.",
+  "teks": "Jet Gilang patah dari barisan. <short pause> \"Lang, mau ke mana?!\" <short pause> <breath> \"Aku nggak pernah minta apa-apa, kan, Ka? Sekali ini saja.\"",
+  "token_masuk": 46,
+  "token_audio": 223,
+  "usd": 0.001361,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.003046
+ },
+ "tengah-v2-p07": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. A race. Cut between the two like a film: short, tight phrases, accelerating to the end, never shouted.",
+  "teks": "Jauh. Cuma setitik di langit. <short pause> Lantai enam. Lantai delapan. <short pause> Dekat. Kaca jendela bergetar. <short pause> Lantai sepuluh. <short pause> Makin dekat. Jet itu, dan cahaya itu, menuju balkon yang sama.",
+  "token_masuk": 66,
+  "token_audio": 498,
+  "usd": 0.003021,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003021
+ },
+ "tengah-v2-p08": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Raka breaks. First a desperate command, then his voice cracks and it becomes a plea, barely audible.",
+  "teks": "Wajah Raka memucat. <short pause> \"Lang, naik! Naik sekarang!\" <short pause> Suaranya pecah. <breath> \"Lang... tolong.\"",
+  "token_masuk": 40,
+  "token_audio": 248,
+  "usd": 0.001508,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001508
+ },
+ "tengah-v2-p10": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. The peak. Hold the breath, then the light strikes hard and fast, then sudden silence. The last lines are almost whispered.",
+  "teks": "Tepat di depan balkon. Mereka bisa melihat mata satu sama lain. <long pause> Lalu cahaya itu menerjang. <short pause> Menutup balkon itu, dan jet di depannya. Pada saat yang sama. <long pause> Tidak ada ledakan. Tidak ada jeritan. <short pause> Ibu dan anak, berhadapan. Tangan mereka masih terangkat.",
+  "token_masuk": 78,
+  "token_audio": 680,
+  "usd": 0.004119,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.004119
+ },
+ "tengah-v2-p12": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone. This scene is the most intense of the mission: keep the voice low and close, let the weight come from slowness and silence, never from shouting. Numb grief, hollow and slow. The last two lines tighten again and push the story forward.",
+  "teks": "Air mata Raka jatuh. Ia tidak menyekanya. Di sampingnya, Bayu gemetar. <short pause> Di barisan mereka, sekarang ada satu tempat kosong. <long pause> Dan cahaya itu belum berhenti. <short pause> Mereka harus terus terbang.",
+  "token_masuk": 56,
+  "token_audio": 475,
+  "usd": 0.002878,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002878
  }
 }
