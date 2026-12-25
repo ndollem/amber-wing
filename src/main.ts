@@ -16,6 +16,7 @@ import { startSheet } from './people/sheet'
 import { AMMO, castGround, makeMissiles } from './missiles'
 import { makeSea } from './sea'
 import { makeSky } from './sky'
+import { cincin, pasangTombol } from './tombol'
 import { beep, buzz, engine, listen, songTime, startMusic, whoosh } from './sound'
 import { $, makeStage, wirePanel } from './stage'
 import { startStory } from './story/main'
@@ -51,8 +52,7 @@ function start(signal: AbortSignal) {
   })
   const panel = wirePanel(signal)
   const hearts = makePips('hp', HP)
-  const flarePips = makePips('flares', FLARES)
-  const pips = makePips('ammo', AMMO)
+  const isiFlare = cincin('flare', FLARES), isiMisil = cincin('missile', AMMO), tenaga = cincin('fire', 1)
   const aim = new THREE.Vector3(), ray = new THREE.Vector3()
   function shoot() {
     if (threats.down) return
@@ -148,8 +148,8 @@ function start(signal: AbortSignal) {
     const f = flight
     jet.u.uBurn.value = f.burn; jet.u.uGround.value.y = Math.max(0, heightAt(f.pos.x, f.pos.z))
     uniforms.uCam.value.copy(camera.position)
-    pips.forEach((p, i) => { p.className = i < missiles.ammo ? 'on' : '' })
-    hearts.forEach((p, i) => { p.className = i < threats.hp ? 'on' : '' }); flarePips.forEach((p, i) => { p.className = i < threats.flares ? 'on' : '' })
+    isiMisil(missiles.ammo, missiles.reload); isiFlare(threats.flares, threats.flareT); tenaga(0, f.burn); $('missile').className = missiles.ammo ? '' : 'wait'; $('flare').className = threats.flares ? '' : 'wait'
+    hearts.forEach((p, i) => { p.className = i < threats.hp ? 'on' : '' })
     $('fire').className = threats.now && !flight.rollWait ? 'now' : flight.rollWait ? 'wait' : ''
     if (enemies.downs !== shown) { shown = enemies.downs; showDowns() }
     updateTerrain(camera.position); updateHouses(camera.position)
@@ -236,7 +236,7 @@ function open(mode: Mode) {
   // beri browser kesempatan menampilkan teks loading sebelum dunia dihitung
   requestAnimationFrame(() => setTimeout(() => { if (!signal.aborted) canyon ? startCanyon(signal, home) : story ? startStory(signal, home) : start(signal) }, 30))
 }
-translate()
+pasangTombol(); translate()
 const asked = new URLSearchParams(location.search)
 if (asked.get('mode') === 'tokoh') startSheet() // lembar tokoh, hanya untuk uji
 else open(asked.get('mode') === 'ngarai' ? 'ngarai' : asked.get('mode') === 'cerita' || asked.has('misi') ? 'cerita' : 'bebas')

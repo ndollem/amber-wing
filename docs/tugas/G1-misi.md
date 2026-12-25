@@ -373,3 +373,10 @@ Semua sembilan misi bisa dimainkan dari awal sampai tamat. 2.4 dinilai ok oleh p
 **Diuji.** `tools/logo.cjs` di 863x360, 640x320, 1440x810, dan 1920x1080. Tes awal, prolog, cutscene, hasil 1.5 dan 2.4, serta Hanggar lolos.
 
 **Belum beres.** Layar kredit belum ada, jadi logonya belum punya tempat di sana.
+
+### Tombol ikon (2026-12-25)
+**Yang dibuat.** Commit 8c4c34c dari `claude/peaceful-fermi-dek7kz` digabungkan. Logo resmi tidak berubah. Cutscene 1.3 sampai 1.5 belum dipasang.
+
+**Diuji.** Tombol (11 pemeriksaan: area sentuh, nama yang hilang, cincin misil), semua misi, ngarai, cutscene dengan tombol Lewati, layar jeda, dan `tools/logo.cjs`. Semuanya lolos di browser komputer.
+
+**Belum diuji.** Di HP sungguhan: apakah Rem dan Miring yang lebih kecil tetap enak dipakai di 2.3, dan apakah ikonnya dikenali setelah namanya hilang.

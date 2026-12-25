@@ -8,6 +8,7 @@ import { denah } from '../m11/bangunan'
 import { makeJet } from '../../jet'
 import { EKOR } from '../../pesawat/bentuk'
 import { makeRing } from '../../ring'
+import { cincin, tombolKecil } from '../../tombol'
 import { beep, boom, buzz, danger, flyby, hiss, hurtSound, hush, launch, startMusic } from '../../sound'
 import { $ } from '../../stage'
 import { heightAt } from '../../world'
@@ -43,10 +44,10 @@ export function load(host: MissionHost): MissionStage | null {
   // --- HUD
   const el = (cls: string, text = '') => { const n = document.createElement('span'); n.className = cls; n.textContent = text; return n }
   const amber = el('ms-amber'), black = el('ms-black'), panel = el('ms-task'), title = document.createElement('b'), meter = document.createElement('i'), level = document.createElement('span'), count = document.createElement('small'), bigs = Array.from({ length: 4 }, () => el('ms-big ms-arrow')), tag = el('ms-tag ms-arrow'), who = document.createElement('u'), press = document.createElement('b'), foes = Array.from({ length: 16 }, () => el('ms-foe')), lock = el('ms-lock'), goal = el('ms-mark ms-arrow'), call = el('ms-call'), wag = el('ms-wag'), skip = document.createElement('button')
-  tag.style.setProperty('--who', EKOR.raka); who.textContent = 'Raka'; tag.append(who, press); meter.append(level); panel.append(title, meter, count); lock.append(document.createElement('b')); const pips = WAG.map(w => { const n = document.createElement('i'); n.textContent = w; wag.append(n); return n }); skip.type = 'button'; skip.className = 'ms-skip'; skip.hidden = true
+  tag.style.setProperty('--who', EKOR.raka); who.textContent = 'Raka'; tag.append(who, press); meter.append(level); panel.append(title, meter, count); lock.append(document.createElement('b')); const pips = WAG.map(w => { const n = document.createElement('i'); n.textContent = w; wag.append(n); return n }); skip.type = 'button'; skip.className = 'ms-skip'; tombolKecil(skip, 'lewati', 'story.skip'); skip.hidden = true
   $('ms-world').replaceChildren(amber, black, ...foes, ...bigs, tag, lock, goal, call, panel, wag, skip)
   const jump = () => { if (g.phase === 'adegan' && !rig.paused) { radio.clear(); g.skip() } }; skip.addEventListener('click', jump, { signal }); addEventListener('keydown', e => { if (e.code === 'Enter' && !e.repeat) jump() }, { signal })
-  const hud = $('ms-hud'), film = makeFilm(rig.camera), ammo = Array.from({ length: MISSILES }, () => document.createElement('i')); $('ammo').replaceChildren(...ammo); let hearts: HTMLElement[] = []
+  const hud = $('ms-hud'), film = makeFilm(rig.camera), isi = cincin('missile', MISSILES); let hearts: HTMLElement[] = []
 
   function missile() { if (mode !== 'main' || rig!.paused) return; if (!g.fire() && g.fighting) beep(220, 0.1, 0.04) }
   /** sudut ke suatu tempat dilihat dari hidung jet: + = di kiri */
@@ -105,7 +106,7 @@ export function load(host: MissionHost): MissionStage | null {
     const on = mode === 'main', live = on && (g.fighting || g.phase === 'C'), fight = on && g.fighting, { f } = g, { pin } = rig!, ringing = fight && !!g.shot?.live && g.shot.tti < 2.6, cut = on && (g.phase === 'adegan' || g.phase === 'selesai'), look = live && g.greet >= 0
     if (on) { if (cut) { film.frame(g, rig!.time); rig!.lens(); rig!.reticle(false) } else { rig!.chase(); rig!.reticle(live && !ringing) } }
     const cls = document.body.classList; cls.toggle('ms-film', cut); cls.toggle('ms-hunted', fight && g.tail > 0); cls.toggle('ms-ring', ringing); cls.toggle('ms-look', look); cls.toggle('ms-last', on && !g.fighting)
-    skip.hidden = !cut || g.phase !== 'adegan'; if (!skip.hidden) { const w = t('story.skip'); if (skip.textContent !== w) skip.textContent = w }
+    skip.hidden = !cut || g.phase !== 'adegan';
     black.style.opacity = cut ? (g.phase === 'selesai' ? 1 : film.dark(g.film)).toFixed(3) : '0'
     if (hearts.length !== g.tune.hp) { hearts = Array.from({ length: g.tune.hp }, () => document.createElement('i')); $('hp').replaceChildren(...hearts) } hearts.forEach((h, i) => { h.className = i < g.hp ? 'on' : '' })
     const full = g.phase === 'terbungkus' ? Math.min(1, g.t * 0.55) : 0; amber.style.opacity = on && !cut ? Math.min(1, amberT * 0.8 + full).toFixed(3) : '0'; amber.style.setProperty('--in', `${Math.round(66 - full * 40)}%`)
@@ -126,7 +127,7 @@ export function load(host: MissionHost): MissionStage | null {
     goal.hidden = !(live && (g.phase === 'A' || (g.phase === 'C' && g.leave && !look))); if (!goal.hidden) { put(goal, t(g.phase === 'C' ? 'm24.ship' : 'm24.dock')); const s = g.ships[g.phase === 'C' ? 2 : 0].pos; mark(goal, v.set(s.x, 0, s.z), 62) }
     call.hidden = !(fight && g.call.left > 0 && !ringing); if (!call.hidden) { const w = `◀ ${t('m24.left')}`; if (call.textContent !== w) call.textContent = w }
     const greeting = look && (nice > 0 || (!g.replied && g.greet > 0.8)); wag.hidden = !greeting; if (greeting) pips.forEach((n, i) => { n.className = nice > 0 || i < g.steps ? 'on' : i === g.steps ? 'next' : '' })
-    ammo.forEach((a, i) => { a.className = i < g.ammo ? 'on' : '' }); $('missile').className = g.ammo ? (prey && g.lock >= 1 ? 'now' : '') : 'wait'
+    isi(g.ammo, g.reload); $('missile').className = g.ammo ? (prey && g.lock >= 1 ? 'now' : '') : 'wait'
     const r = ringOf(); for (const k in rings) rings[k].ring.visible = false; if (ringing) { r.ring.visible = true; onScreen(rig!.camera, f.pos, p); r.uniforms.uAt.value.set(p.x, p.y); r.uniforms.uTti.value = Math.max(0, g.shot!.tti) }
     rig!.draw(cold)
     if (fight && failed && g.tune.cue && g.now && !f.rollWait) $('fire').className = 'now'; else if (live && f.rollWait > 0) $('fire').className = 'wait'

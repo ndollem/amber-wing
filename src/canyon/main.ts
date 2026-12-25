@@ -9,6 +9,7 @@ import { makeInput } from '../input'
 import { makeJet } from '../jet'
 import { makeSea } from '../sea'
 import { makeSky } from '../sky'
+import { cincin } from '../tombol'
 import { beep, boom, buzz, engine, guns, hurtSound, listen, startMusic, whoosh } from '../sound'
 import { $, makeStage, wirePanel } from '../stage'
 import { makeTerrain, setQuality } from '../terrain'
@@ -39,7 +40,7 @@ export function startCanyon(signal: AbortSignal, leave: () => void) {
   const run = new Run(), f = run.f, panel = wirePanel(signal)
   /** menu = pilih tantangan (jet terbang sendiri di belakangnya), main, akhir = layar hasil */
   let state: 'menu' | 'main' | 'akhir' = 'menu', challenge: Challenge = 'latihan'
-  const input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), {
+  const tenaga = cincin('fire', 1), input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), {
     roll: () => { if (state === 'main' && f.roll()) whoosh() }, missile: () => {}, flare: () => {}, heading: () => f.yaw,
     urgent: () => !!run.chaser && run.chaser.tti < 1, // saat ditembak, Roll langsung jalan begitu tombol ditekan
   }, signal)
@@ -211,7 +212,7 @@ export function startCanyon(signal: AbortSignal, leave: () => void) {
 
   const put = (id: string, text: string) => { const n = $(id); if (n.textContent !== text) n.textContent = text }
   function draw() {
-    jet.u.uBurn.value = f.burn * 0.9 + 0.1 * (1 - f.braking); jet.u.uGround.value.y = solid(f.pos.x, f.pos.z); uniforms.uCam.value.copy(camera.position)
+    jet.u.uBurn.value = f.burn * 0.9 + 0.1 * (1 - f.braking); tenaga(0, f.burn); jet.u.uGround.value.y = solid(f.pos.x, f.pos.z); uniforms.uCam.value.copy(camera.position)
     hearts.forEach((h, i) => { h.className = i < f.hp ? 'on' : '' })
     const on = state === 'main', d = run.slot, h = run.chaser
     $('fire').className = on && h?.cue && f.rollReady ? 'now' : f.rollReady ? '' : 'wait'; $('brake').className = `ngarai${stick.brake ? ' on' : ''}`

@@ -4,6 +4,12 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Tombol terbang bergambar ikon
+- Permintaan pemilik game: tombolnya terlalu standar dan memakan layar. Kotak bertulisan diganti cakram piksel dengan ikon. Kamera pindah ke tepi atas bersama Jeda dan Suara, jadi pandangan di sekitar jet lebih lega.
+- Jumlah misil dan flare sekarang cincin di tepi tombolnya. Ruas yang terpakai terisi memutar saat dimuat ulang; sebelumnya lamanya tidak terlihat.
+- Panas mesin di misi pindah dari isian tombol Roll ke cincinnya.
+- Nama tombol tampil sampai tombolnya pernah dipakai. Fungsi, kotak sentuh Roll, dan tombol papan ketik tidak berubah.
+
 ### Logo resmi
 - Logo resmi menggantikan tulisan AMBER WING sementara di layar judul, penutup Prolog, layar muat, serta akhir Fase 1 dan 2. Lambangnya ada di layar jeda dan di ikon tab halaman.
 - Logonya bergaris tepi biru malam, karena WING yang jingga kurang menonjol di langit jingga.

@@ -7,6 +7,7 @@ import { t } from '../../i18n'
 import { makeJet } from '../../jet'
 import { WALET } from '../../pesawat/bentuk'
 import { makeRing } from '../../ring'
+import { tombolKecil } from '../../tombol'
 import { beep, boom, buzz, danger, flyby, hurtSound, bird, hush, startMusic, water } from '../../sound'
 import { $ } from '../../stage'
 import { heightAt, smooth } from '../../world'
@@ -49,7 +50,7 @@ export function load(host: MissionHost): MissionStage | null {
   // --- HUD: meter terlihat, balasan salam, nama Raka, sisa jalan
   const el = (cls: string, text = '') => { const n = document.createElement('span'); n.className = cls; n.textContent = text; return n }
   const amber = el('ms-amber'), eye = el('ms-eye'), fill = document.createElement('i'), label = document.createElement('b'), road = el('ms-road'), here = document.createElement('i'), tag = el('ms-tag', 'Raka'), wag = el('ms-wag'), skip = document.createElement('button'); tag.style.setProperty('--who', '#e0341f'); eye.append(fill, label); road.append(here)
-  const pips = WAG.map(w => { const n = document.createElement('i'); n.textContent = w; wag.append(n); return n }); skip.type = 'button'; skip.className = 'ms-skip'; skip.hidden = true; $('ms-world').replaceChildren(amber, tag, eye, road, wag, skip)
+  const pips = WAG.map(w => { const n = document.createElement('i'); n.textContent = w; wag.append(n); return n }); skip.type = 'button'; skip.className = 'ms-skip'; tombolKecil(skip, 'lewati', 'story.skip'); skip.hidden = true; $('ms-world').replaceChildren(amber, tag, eye, road, wag, skip)
   const jump = () => { if (run.phase === 'laguna' && !panel && !rig.paused) { radio.clear(); run.skip() } }; skip.addEventListener('click', jump, { signal }); addEventListener('keydown', e => { if (e.code === 'Enter' && !e.repeat) jump() }, { signal })
   const hud = $('ms-hud'), film = makeFilm(rig.camera); let hearts: HTMLElement[] = []
   const heard = (codes: Code[]) => (panel ? codes.filter(c => !host.scene.says(PANEL, c)) : codes), v = new THREE.Vector3(), p = new THREE.Vector3()
@@ -106,7 +107,7 @@ export function load(host: MissionHost): MissionStage | null {
     const on = mode === 'main', live = on && run.phase === 'terbang', { f } = run, { pin } = rig!, ringing = live && !!run.shot?.live && run.shot.tti < 2.6, cut = on && run.phase === 'laguna' && !panel
     if (on) { if (cut) { film.frame(run, view); rig!.lens(); rig!.reticle(false) } else { rig!.chase(); rig!.reticle(live && !ringing) } }
     document.body.classList.toggle('ms-film', cut); document.body.classList.toggle('ms-hunted', live && run.dir < 0); document.body.classList.toggle('ms-ring', ringing)
-    skip.hidden = !cut; if (!skip.hidden) { const w = t('story.skip'); if (skip.textContent !== w) skip.textContent = w }
+    skip.hidden = !cut;
     if (hearts.length !== run.tune.hp) { hearts = Array.from({ length: run.tune.hp }, () => document.createElement('i')); $('hp').replaceChildren(...hearts) } hearts.forEach((h, i) => { h.className = i < run.hp ? 'on' : '' })
     const full = run.phase === 'ketahuan' && run.why === 'kena' ? Math.min(1, run.t * 0.55) : 0; amber.style.opacity = on ? Math.min(1, amberT * 0.8 + full).toFixed(3) : '0'; amber.style.setProperty('--in', `${Math.round(66 - full * 40)}%`)
     eye.hidden = road.hidden = !live; const way = run.dir > 0 ? (run.s / LONG) * 0.6 : 0.6 + ((LONG - run.s) / (LONG - AWAY)) * 0.4; here.style.left = `${Math.min(100, way * 100).toFixed(1)}%`
