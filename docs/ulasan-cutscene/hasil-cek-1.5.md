@@ -23,3 +23,19 @@ A13 hormat bergiliran: bersih begitu tangan sampai. Tambalannya tinggal sekitar 
 - Raka sudah berlutut sejak awal di hujan (5 sampai 8,7). Bingkainya dekat di wajah, jadi masih bisa diterima.
 
 Ketujuh sisa itu bisa dicoba dengan kode, tanpa gambar baru. Belum dicek: ditonton utuh dengan suara, dan di HP sungguhan. Penerimaan tetap oleh Agus.
+
+## Cek versi e8ee769 (25 Des, sesudah "Rapikan dulu")
+Ketiga halaman dirender ulang (pembuka 1798187906-7e50, hujan 1798187907-51d2, upacara 1798187909-1ee5) dan dibandingkan dengan 9fcb35f. Yang berubah hanya panel yang diminta, ditambah C6 yang memakai kerah yang sama. Selisih di H5 dan BB hanya bintik acak kecil.
+
+| No | Hasil cek | Sisa kecil |
+|---|---|---|
+| 1 Bayu membalas hormat | Beres: lengan bajunya ikut sejak awal | Celah tipis di dekat bahu sampai 128,8 |
+| 2 Tang Gilang | Beres: masuk saku dan tidak muncul lagi | Tambalan kain di bawah tang, pembuka 46 sampai 48 |
+| 3 Raka jatuh berlutut | Beres | Tidak ada |
+| 4 Syal dipungut | Beres | Tidak ada |
+| 5 Bayu di barisan | Beres: leher dan kerahnya wajar, bahunya tertutup dua kepala | Bawah kerah agak bergaris |
+| 6 Kerah Raka | Beres | Tidak ada |
+| 7 Kertas pidato | Sebagian: petak abu dan segitiga lepas hilang | Tepi kertas di bawah jari tampak sobek, upacara 18,7 sampai 19,5 dan 22 sampai 23 |
+
+Tidak ada lagi yang jelas mengganggu cerita. Belum dicek: ditonton utuh dengan suara, dan di HP sungguhan. Penerimaan tetap oleh Agus.
+Gambar: hasil-cek-1.5/3-tujuh-sisa-sebelum-sesudah.jpg
