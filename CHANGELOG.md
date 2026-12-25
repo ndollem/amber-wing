@@ -6,6 +6,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ### Cutscene lengkap sampai 1.5, layar awal yang jelas, dan jalan kembali di mana-mana
 - Cutscene bergerak Prolog sampai penutup 1.5 terpasang (sesi manga, 9194bd1), dan bersambung tanpa layar muat di antaranya. Prolog tidak lagi ditutup dengan logo, atas catatan pemilik game.
+- Gambar tiap adegan digabung menjadi beberapa berkas sekitar 8 MB, dari 686 berkas menjadi 51. Halaman game hanya boleh berisi 512 berkas, dan HP tidak perlu lagi mengunduh puluhan berkas kecil per adegan.
 - Layar judul sekarang hanya berisi pilihan. Satu tombol hijau selalu menunjuk langkah berikutnya: "Mulai cerita" untuk pemain baru, "Lanjutkan cerita" dengan nama misinya, lalu "Cerita" kalau semuanya tamat. Di bawahnya Daftar misi, Terbang bebas, dan Tantangan ngarai. Tombol terbang baru muncul sesudah memilih.
 - Tujuan misi tampil di sudut layar saat mulai terbang di alur pertama, dan bisa dibaca lagi di layar jeda.
 - Misi 1.1 mengajari satu per satu: geser jari (dengan contoh geraknya), ke penanda kuning, lalu tahan Roll bersamaan dengan saran Sekar. Tiap petunjuk hilang begitu dilakukan. Kesulitannya tidak berubah.

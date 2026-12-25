@@ -427,4 +427,6 @@ Tidak ada percakapan lain yang sama persis. Yang tersisa hanya potongan umum sep
 
 **Belum diuji di HP sungguhan.** Kelancaran cutscene baru, tombol dan geser kembali Android di aplikasi Claude, dan apakah orang yang belum pernah main benar-benar paham.
 
-**Belum beres.** Bahan cutscene 162,7 MB, 135 MB di antaranya untuk Prolog sampai 1.5. Diunduh per adegan, jadi tidak sekaligus.
+**Berkas cutscene.** Halaman game hanya boleh berisi 512 berkas, jadi `tools/ambil-manga.py` menggabungkan gambar tiap adegan ke `gambar-*.bin` sekitar 8 MB. Daftar isinya ada di `paket*.json` (`kotak`). Kalau halaman melarang alamat blob untuk gambar, pemutarnya memakai alamat data. Di halaman game masih ada berkas gambar satuan dari versi lama yang tidak dipakai lagi. Berkas itu tidak ikut diunduh pemain.
+
+**Belum beres.** Bahan cutscene 162 MB, 135 MB di antaranya untuk Prolog sampai 1.5. Diunduh per adegan, jadi tidak sekaligus.

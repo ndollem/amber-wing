@@ -27,7 +27,7 @@ def tiruan(f):  # lembar tiruan: panel sesuai rancangan, dengan kodenya
             t = [(x * 15.36, y * 10.24) for x, y in q['bentuk']]; g.polygon(t, fill=warna[n % 6], outline='#1c1e39', width=5); x, y, w, h = q['kotak']; g.text(((x + w / 2) * 15.36, (y + h / 2) * 10.24), f"{q['kode']}\nTIRUAN", fill='#fff6e6', anchor='mm', font_size=44, align='center'); n += 1
     b = io.BytesIO(); im.save(b, 'PNG'); return b.getvalue()
 
-MESIN = 'gerak/pemutar.js'
+MESIN = 'gerak/pemutar.js'; KOTAK = 8_000_000  # gambar satu adegan digabung ke berkas sebesar ini: puluhan unduhan kecil menjadi beberapa saja, dan halaman game hanya boleh berisi 512 berkas
 def simpan(f, isi):
     keluar = os.path.join(ke, f); os.makedirs(os.path.dirname(keluar), exist_ok=True); open(keluar, 'wb').write(isi); return len(isi)
 def lossless(isi):  # panelnya kecil (sekitar 490 pixel) dan sebagian berisi peta data, jadi tidak boleh ada mutu yang hilang
@@ -47,13 +47,21 @@ def paket(nama, c, f):
     if kurang: sys.exit(f"{nama}: panel {', '.join(kurang)} ada di gerak.json tetapi tidak di daftar")
     dari_daftar = {os.path.basename(x['berkas'])[:-4] for x in c.get('gambar', []) if '/lapisan/' in x['berkas']}
     pakai = sorted(dari_daftar) or sorted({n for q in gerak for l in q['isi'] if 'g' in l for n in [l['g'], *([l['peta']] if 'peta' in l else []), *[x for h in l.get('hidup', []) for x in h.get('gambar', [])]]}); berat = 0; gambar = {}; rel = os.path.relpath(folder, 'manga')
-    def satu(n): isi = baca(f'{folder}/lapisan/{n}.png'); return n, simpan(f'{rel}/lapisan/{n}.webp', lossless(isi)) if isi else 0
+    def satu(n): isi = baca(f'{folder}/lapisan/{n}.png'); return n, lossless(isi) if isi else None
     with ThreadPoolExecutor() as kerja: hasil = list(kerja.map(satu, pakai))
-    for n, b in hasil: gambar[n] = f'manga/{rel}/lapisan/{n}.webp'; berat += b or sys.exit(f'{nama}: lapisan {n}.png belum ada')
+    kotak = []; isi_kotak = []; tag = keluar[:-5].replace('paket', 'gambar')
+    def tutup():
+        nonlocal berat
+        if isi_kotak: f = f'{rel}/{tag}-{len(kotak)}.bin'; berat += simpan(f, b''.join(isi_kotak)); kotak[-1]['berkas'] = f'manga/{f}'; kotak[-1]['besar'] = sum(map(len, isi_kotak)); isi_kotak.clear()
+    for n, b in hasil:
+        if b is None: sys.exit(f'{nama}: lapisan {n}.png belum ada')
+        if not isi_kotak or sum(map(len, isi_kotak)) + len(b) > KOTAK: tutup(); kotak.append({'isi': []})
+        kotak[-1]['isi'].append([n, sum(map(len, isi_kotak)), len(b)]); isi_kotak.append(b); gambar[n] = ''  # alamatnya diisi game sesudah kotaknya diambil
+    tutup()
     suara = [baca(x['berkas']) or sys.exit(f"{nama}: {x['berkas']} belum ada") for x in c['audio']]
     for x, isi in zip(c['audio'], suara): berat += simpan(os.path.relpath(x['berkas'], 'manga'), isi)
     for q in gerak: q |= {k: waktu[q['kode']][k] for k in ('mulai', 'selesai', 'subtitle')}
-    lama = gerak[-1]['selesai']; isi = {'mesin': f'manga/{MESIN}', 'lama': lama, 'gambar': gambar, 'audio': [{k: x[k] for k in ('berkas', 'mulai')} for x in c['audio'] if x['mulai'] < lama], 'amplop': amplop(suara, [x['mulai'] for x in c['audio']], lama), 'panel': gerak}
+    lama = gerak[-1]['selesai']; isi = {'mesin': f'manga/{MESIN}', 'lama': lama, 'gambar': gambar, 'kotak': kotak, 'audio': [{k: x[k] for k in ('berkas', 'mulai')} for x in c['audio'] if x['mulai'] < lama], 'amplop': amplop(suara, [x['mulai'] for x in c['audio']], lama), 'panel': gerak}
     berat += simpan(MESIN, baca('manga/' + MESIN) or sys.exit('mesin pemutar.js tidak ada')) + simpan(f'{rel}/{keluar}', json.dumps(isi, ensure_ascii=False, separators=(',', ':')).encode()); return f'manga/{rel}/{keluar}', berat
 def paket_tiruan(nama):
     """enam panel warna polos dengan nama panelnya, nada tiap pergantian: untuk menguji tempatnya di permainan sebelum bahannya ada"""

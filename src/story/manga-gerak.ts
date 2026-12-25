@@ -9,7 +9,7 @@ import { blobs, makeClock, sound } from './manga-jam'
 
 interface PanelGerak { kode: string; mulai: number; selesai: number; subtitle: { mulai: number; id: string; en: string }[]; /** judul besar mulai detik t sejak panel mulai */ judul?: { t: number; teks: string }; /** desis siaran radio: kerasnya pada detik t. pilihan = hanya percobaan di halaman contoh, tidak dibunyikan di game */ desis?: { kunci: { t: number; v: number }[]; pilihan?: boolean }; [k: string]: unknown }
 /** dibuat tools/ambil-manga.py dari gerak.json dan daftar-cutscene.json */
-export interface Paket { mesin: string; lama: number; gambar: Record<string, string>; audio: { berkas: string; mulai: number }[]; /** keras suara narator, 20 angka per detik */ amplop: number[]; panel: PanelGerak[] }
+export interface Paket { mesin: string; lama: number; gambar: Record<string, string>; /** gambar-gambarnya digabung: tiap isi = [nama, mulai, panjang] di dalam berkasnya */ kotak?: { berkas: string; besar: number; isi: [string, number, number][] }[]; audio: { berkas: string; mulai: number }[]; /** keras suara narator, 20 angka per detik */ amplop: number[]; panel: PanelGerak[] }
 interface Mesin { siap: Promise<unknown>; /** mengembalikan nomor panel yang digambar */ gambar(panel: PanelGerak[], t: number): number }
 type BuatMesin = (kanvas: HTMLCanvasElement, gambar: Record<string, string>, amplop: number[]) => Mesin
 
@@ -27,18 +27,44 @@ function engine(src: string) {
   return p
 }
 
+/** seberapa jauh kotak gambar sebuah adegan sudah diambil, dalam byte */
+const progress = new Map<string, { got: number; all: number }>()
+const asData = (b: Blob) => new Promise<string>((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result as string); r.onerror = () => no(r.error); r.readAsDataURL(b) })
+const load = (url: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('gambar')); i.src = url })
+async function bytes(src: string, on: (n: number) => void) {
+  const r = await fetch(src); if (!r.ok) throw new Error(src); if (!r.body) { const b = await r.blob(); on(b.size); return b }
+  const parts: Uint8Array<ArrayBuffer>[] = [], read = r.body.getReader(); for (;;) { const { done, value } = await read.read(); if (done) return new Blob(parts); parts.push(value); on(value.length) }
+}
+/** ambil kotak-kotaknya, lalu beri alamat ke tiap gambar. Potongannya menunjuk ke kotak yang sama, jadi memorinya tidak dobel */
+async function unbox(src: string, p: Paket, list: HTMLImageElement[]) {
+  const bar = { got: 0, all: p.kotak!.reduce((n, k) => n + k.besar, 0) }; progress.set(src, bar); let plain = true
+  await Promise.all(p.kotak!.map(async k => {
+    let mine = 0; const get = () => bytes(k.berkas, n => { mine += n; bar.got += n }), all = await get().catch(() => { bar.got -= mine; mine = 0; return get() }); if (all.size !== k.besar) throw new Error(`${k.berkas} tidak utuh`)
+    await Promise.all(k.isi.map(async ([name, from, long]) => {
+      const cut = all.slice(from, from + long, 'image/webp'); let url = plain ? URL.createObjectURL(cut) : await asData(cut), i = await load(url).catch(() => null)
+      if (!i) { plain = false; URL.revokeObjectURL(url); url = await asData(cut); i = await load(url) } // halaman yang melarang alamat blob untuk gambar
+      p.gambar[name] = url; list.push(i)
+    }))
+  }))
+}
+/** lepaskan gambar sebuah adegan. Kalau diputar lagi, diambil lagi (biasanya dari simpanan browser) */
+function forgetImages(src: string, p: Paket) { images.delete(src); warm.delete(src); progress.delete(src); if (p.kotak) for (const k in p.gambar) { if (p.gambar[k].startsWith('blob:')) URL.revokeObjectURL(p.gambar[k]); p.gambar[k] = '' } }
+
 /** gambar yang sudah diambil. Disimpan supaya browser memakainya lagi tanpa mengunduh ulang, apa pun aturan tembolok servernya */
 const images = new Map<string, HTMLImageElement[]>()
 const packs = new Map<string, Promise<Paket>>()
 const pack = (src: string) => { let p = packs.get(src); if (!p) { p = fetch(src).then(r => { if (!r.ok) throw new Error(src); return r.json() as Promise<Paket> }); packs.set(src, p); p.catch(() => packs.delete(src)) } return p }
-/** tahap 1, jauh sebelum adegannya: ambil semua berkasnya */
-export async function warmGerak(src: string) {
-  if (images.has(src)) return
-  try {
+const warm = new Map<string, Promise<void>>()
+/** tahap 1, jauh sebelum adegannya: ambil semua berkasnya. Yang gagal dicoba lagi saat adegannya diputar */
+export const warmGerak = (src: string) => fetchAll(src).catch(() => {})
+function fetchAll(src: string) {
+  let w = warm.get(src); if (w) return w
+  w = (async () => {
     const p = await pack(src), list: HTMLImageElement[] = []; images.set(src, list); void engine(p.mesin).catch(() => {})
     for (const a of p.audio) if (!blobs.has(a.berkas)) { const b = fetch(a.berkas).then(r => { if (!r.ok) throw new Error(a.berkas); return r.blob() }); blobs.set(a.berkas, b); b.catch(() => blobs.delete(a.berkas)) }
-    await Promise.all(Object.values(p.gambar).map(f => new Promise<void>((ok, no) => { const i = new Image(); i.onload = () => ok(); i.onerror = () => no(new Error(f)); i.src = f; list.push(i) })))
-  } catch { images.delete(src) /* nanti dicoba lagi saat diputar */ }
+    if (p.kotak) await unbox(src, p, list); else await Promise.all(Object.values(p.gambar).map(async f => { list.push(await load(f)) }))
+  })()
+  warm.set(src, w); w.catch(() => { if (warm.get(src) === w) { warm.delete(src); images.delete(src) } }); return w
 }
 interface Siap { p: Paket; m: Mesin; voices: HTMLAudioElement[]; canvas: HTMLCanvasElement; life: AbortController }
 let next: { src: string; life: AbortController; made: Promise<Siap> } | null = null
@@ -47,7 +73,7 @@ export function prepareGerak(src: string) {
   if (next?.src === src) return next.made
   dropGerak(); const life = new AbortController(), canvas = document.createElement('canvas'); canvas.className = 'mg-gerak'
   const made = (async () => {
-    const p = await pack(src); await Promise.all((images.get(src) ?? []).map(i => i.decode().catch(() => {}))) // diurai di luar jalur utama, supaya jet tidak tersendat
+    const p = await pack(src); await fetchAll(src); await Promise.all((images.get(src) ?? []).map(i => i.decode().catch(() => {}))) // diurai di luar jalur utama, supaya jet tidak tersendat
     const make = await engine(p.mesin); if (life.signal.aborted) throw new Error('dibatalkan')
     const m = make(canvas, p.gambar, p.amplop), [voices] = await Promise.all([Promise.all(p.audio.map(a => sound(a.berkas, life.signal))), m.siap]); return { p, m, voices, canvas, life }
   })()
@@ -76,12 +102,12 @@ export async function showGerak({ root, signal, free, stay }: CutsceneHost, src:
   const stage = document.createElement('div'), text = document.createElement('p'), title = document.createElement('p'), wait = document.createElement('p')
   stage.className = 'mg-stage'; text.className = 'mg-text'; wait.className = 'mg-text mg-wait'; title.className = 'mg-title'; root.className += ' mg'; title.append(logo()); title.style.opacity = '0'; root.append(stage, wait)
   // bahannya bisa puluhan MB: tunggu selama unduhannya masih maju, dan menyerah hanya kalau 20 detik tidak ada kemajuan
-  let watch = 0, files: string[] = []; void pack(src).then(p => { files = [...Object.values(p.gambar), ...p.audio.map(a => a.berkas)] }, () => {})
+  let watch = 0, files: string[] = []; void pack(src).then(p => { files = [...(p.kotak ? [] : Object.values(p.gambar)), ...p.audio.map(a => a.berkas)] }, () => {})
   const stuck = new Promise<never>((_, no) => {
     let done = -1, at = performance.now(); performance.setResourceTimingBufferSize?.(2000); const t0 = at
     watch = window.setInterval(() => {
-      const now = performance.now(), n = files.filter(f => performance.getEntriesByName(new URL(f, document.baseURI).href).length).length; if (n !== done) { done = n; at = now }
-      if (now - t0 > 1200) wait.textContent = `${t('story.loading')} ${files.length ? Math.round((n / files.length) * 100) : 0}%`
+      const now = performance.now(), bar = progress.get(src), part = files.filter(f => performance.getEntriesByName(new URL(f, document.baseURI).href).length).length, n = part + (bar?.got ?? 0); if (n !== done) { done = n; at = now }
+      if (now - t0 > 1200) wait.textContent = `${t('story.loading')} ${bar ? Math.min(100, Math.round((bar.got / bar.all) * 100)) : files.length ? Math.round((part / files.length) * 100) : 0}%`
       if (now - at > 20000) no(new Error('unduhan berhenti'))
     }, 250)
   })
@@ -95,7 +121,7 @@ export async function showGerak({ root, signal, free, stay }: CutsceneHost, src:
       draw(); const g = document.createElement('div'), c = document.createElement('canvas'); c.width = canvas.width; c.height = canvas.height; c.getContext('2d')!.drawImage(canvas, 0, 0); c.className = 'mg-gerak'; c.style.cssText = canvas.style.cssText
       ghost?.remove(); g.className = 'mg-ghost'; g.append(c); ghost = g; root.parentElement?.before(g); if (!stay) melt(); else setTimeout(() => { if (ghost === g) melt() }, 30000)
     } catch { /* tanpa peleburan */ }
-    life.abort(); free3D(canvas); images.delete(src); for (const a of p.audio) blobs.delete(a.berkas)
+    life.abort(); free3D(canvas); forgetImages(src, p); for (const a of p.audio) blobs.delete(a.berkas)
   })
   let lost = false; canvas.addEventListener('webglcontextlost', () => { lost = true }, { signal })
   const clock = makeClock({ root, signal, voices, audio: p.audio, panel: p.panel, lama: p.lama, free })
