@@ -24,6 +24,8 @@ def potong_sekali(o):
         from tutup import tutup
         tutup(o['L'], k, kotak['latar'], np.array(Image.open(o['gambar']).convert('RGB')), o['tutup'])
         for n, v in o.get('tutup_', {}).items(): tutup(o['L'], k, kotak[n], np.array(Image.open(o['gambar']).convert('RGB')), v, n)  # lapisan tokoh atau benda
+    if 'lapis_' in o:  # lapisan tambahan yang digambar kode, misalnya mulut: {nama: fungsi(L, halaman asli) -> kotak}
+        for n, f in o['lapis_'].items(): kotak[n] = f(o['L'], np.array(Image.open(o['gambar']).convert('RGB')))
     json.dump(dict(sidik=sidik, kotak={q: [int(z) for z in v] for q, v in kotak.items()}, buka=buka), open(c, 'w')); return k, kotak, buka
 
 def potong_panel(o):
