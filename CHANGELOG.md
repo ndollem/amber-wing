@@ -7,6 +7,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ### Bangunan pulau yang bisa ditabrak, cat Walet, Alap, dan kaca Pipit
 - Pulau berisi kampung, kota, gudang, menara air, pos radar, kincir angin, kapal, dan (di mode bebas) mercusuar. Hanggar dan menara akademi dibentuk ulang. Berlaku di mode bebas, 1.1 sampai 1.4, dan 2.4; di 1.5 hanya bangunan akademinya. Lampunya padam di 1.4 dan 2.4.
 - Jet membentur bangunan: terdorong menyusuri dinding, melambat, percikan dan getar. Tambahannya mengikuti misi: bahan bakar berkurang di 1.4, kondisi jet berkurang di 1.5 dan mode bebas. Bilah kincir tidak menabrak, dan bangunan tidak hancur oleh misil.
+- Di mode bebas jet boleh terbang lebih rendah (45 m, tadinya 95 m dari tanah), supaya bangunan bisa tertabrak. Misi tidak berubah.
 - Letaknya dijauhkan dari jalur balap, jalur malam, landasan, selat, dan lapangan tembak. Kesulitan misi diukur ulang dan tidak naik.
 - Walet memakai cat berhias: punggung gelap bergerigi, dagu berwarna, bulu di tepi sayap. Bayu amber, Raka merah.
 - Raka, Gilang, dan Togar memakai loreng yang sama dengan Bayu. Pembedanya hanya ujung ekor: Bayu amber, Raka merah, Gilang kuning, Togar biru.

@@ -4,7 +4,7 @@ import { startCanyon } from './canyon/main'
 import { HAZE_AT, MAP, SHADE } from './canyon/tune'
 import { LAYOUT, makeCockpit, type Dash } from './cockpit'
 import { VIEW_LOW, makeEnemies } from './enemies'
-import { Flight, damp, lerp } from './flight'
+import { BEBAS, Flight, damp, lerp } from './flight'
 import { makeFx } from './fx'
 import { kampung, rencana } from './bangunan'
 import { makeUniforms, setMapSize, setTheme } from './glsl'
@@ -35,7 +35,7 @@ function start(signal: AbortSignal) {
   const plan = rencana(kampung() ? {} : { ok: () => false }), world = buildWorld(undefined, plan.bare), uniforms = makeUniforms(world), scene = new THREE.Scene()
   makeSky(scene, uniforms); makeSea(scene, uniforms)
   const updateHouses = plan.pasang(scene, uniforms), updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms)
-  const flight = new Flight(), input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), {
+  const flight = new Flight({ ...BEBAS }), input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), {
     roll: () => { if (!threats.down && flight.roll()) { whoosh(); threats.rolled() } },
     missile: shoot, flare: () => threats.flare(), heading: () => flight.yaw, urgent: () => threats.urgent,
   }, signal)

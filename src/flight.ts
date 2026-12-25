@@ -19,8 +19,10 @@ export interface Frame {
   /** batas atas, jarak aman yang dijaga otomatis, dan jarak terdekat ke permukaan (m) */ ceiling: number; margin: number; floor: number
   /** selama stick ditekan turun penuh, tanjakan otomatis untuk medan jauh ditunda sampai lereng yang dibutuhkan securam ini. 0 = selalu menanjak sejak jauh */ brave: number
 }
-/** tempur ringan: jet yang dipakai di mode bebas */
+/** tempur ringan */
 export const ALAP: Frame = { cruise: 130, burner: 205, turn: 0.72, climb: 0, ceiling: 620, margin: 95, floor: 40, brave: 0 }
+/** Alap di mode bebas: selama stick ditekan turun boleh terbang serendah atap, jadi bangunan bisa tertabrak */
+export const BEBAS: Frame = { ...ALAP, margin: 45, floor: 16, brave: 0.5 }
 /** latih: lambat, tetapi menikung jauh lebih tajam dan berani terbang rendah */
 export const PIPIT: Frame = { cruise: 112, burner: 166, turn: 0.98, climb: 0.55, ceiling: 330, margin: 46, floor: 13, brave: 0.5 }
 
