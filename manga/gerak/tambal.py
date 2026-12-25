@@ -24,7 +24,7 @@ def periksa():
 def langit():
     """1.3 panel 5: loreng di kedua jet, ujung sirip Bayu amber. Panel 9: kepala Raka digeser ke tempatnya di panel 8 (sisanya dibereskan kamera)"""
     a = buka('1.3/halaman-langit'); raka = lp.poli(UK, [(540, 580), (560, 540), (600, 372), (660, 345), (636, 262), (690, 262), (735, 335), (712, 270), (750, 270), (790, 330), (870, 336), (965, 440), (1175, 527), (1100, 540), (700, 560), (620, 580)]) & ~lp.poli(UK, [(728, 400), (742, 336), (870, 338), (912, 362), (968, 446), (900, 446)])
-    bayu = lp.poli(UK, [(1230, 480), (1295, 440), (1330, 300), (1508, 300), (1508, 655), (1300, 640), (1290, 500)]); a = cat.loreng(a, raka, 14, 25, 5, ambang=.15); a = cat.loreng(a, bayu, -8, 32, 8, ambang=.1); a = cat.ujung(a, [(1335, 298, 1425, 340)], cat.BAYU)
+    bayu = lp.poli(UK, [(1230, 480), (1295, 440), (1330, 300), (1508, 300), (1508, 655), (1300, 640), (1290, 500)]); a = cat.loreng(a, raka, 14, 25, 5, ambang=.15); a = cat.loreng(a, bayu, -8, 32, 8, ambang=.1); u = cat.ujung(a, [(1325, 298, 1425, 340)], cat.BAYU); m = lp.poli(UK, [(1336, 300), (1409, 300), (1418, 328), (1330, 332)]); a[m] = u[m]
     b = a.copy(); k9 = lp.kurus(lp.poli(UK, [(1163, 683), (1510, 677), (1510, 1004), (1120, 1004)]), 7); q = geser(a, (1208, 738, 1400, 925), 16, -8, (52, 22, 30, 74)); b[k9] = q[k9]; return b
 
 def malam():

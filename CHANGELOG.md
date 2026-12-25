@@ -50,6 +50,8 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Misi 1.4 dan 1.5: teks CX ditulis ulang dengan pola yang sama, dua dan lima halaman. Tidak ada bentuk pesawat di dalamnya, jadi tidak menunggu desain pesawat.
 - Bentuk dan cat pesawat Fase 1 dan 2 ditetapkan. Panduan di `manga/README.md`, lembar acuan di `manga/acuan/pesawat/`, dan teks CX 1.3 sudah mengikutinya.
 - Panduan pesawat diperbarui: semua Alap memakai loreng yang sama dan dibedakan ujung sirip (Bayu amber, Raka merah, Gilang kuning, Togar biru), kaca Pipit bening. Gambar yang sudah jadi belum diubah.
+- Perbaikan gambar lewat kode (`manga/gerak/tambal.py`, gambar CX aslinya utuh): ajudan 1.3 tidak lagi mirip Mayor Wulan, jet 1.3 loreng dengan sirip Bayu amber, kepala Raka sejajar di dua panel kembar, jari dan lampu mobil di 1.4, syal Raka di 1.5. Adegan Gilang memakai loreng yang sama.
+- Misi 1.3 bergerak: pembuka 48 detik dan penutup 82 detik di `manga/fase-1/1.3/gerak.py`. Belum dinilai pemilik game.
 - Adegan Gilang: cat jetnya disamakan dengan game (Gilang abu polos bersirip kuning, Togar biru) lewat `manga/gerak/cat.py`. Gerakannya tetap. Ujung sirip yang tertinggal di langit pada panel terakhir kini ikut terbang.
 - Tiga usulan logo baru dari ide "menembus cincin", sebagai vektor halus yang digambar kode (`manga/logo/vektor.py`, hasil SVG di `manga/logo/vektor/`). Belum dipilih, belum dipasang.
 - Teks gambar misi 1.2 ditulis ulang menjadi tiga halaman manga dinamis dengan kamera dan ekspresi per panel (`tools/halaman_cx.py`). Menunggu lembar Mayor Wulan.
