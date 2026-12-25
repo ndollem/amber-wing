@@ -1,0 +1,44 @@
+Amber Wing: SATU gambar berisi 4 panel pengganti, untuk cutscene 1.3 dan 1.5.
+
+BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+Kalau push ditolak karena sesi lain sudah lebih dulu, gabungkan origin/codex/manga lalu push lagi. Jangan force push.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-1/tambahan/tambahan-1.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+SUDAH JADI, JANGAN DIBUAT ULANG DAN JANGAN DIUBAH: semua halaman di manga/fase-1/1.3/ dan manga/fase-1/1.5/, semua gambar di manga/desain/, dan semua isi folder lapisan/.
+
+GAMBAR ACUAN (sertakan semua):
+- manga/fase-1/1.3/halaman-periksa.png : gaya gambar, ruang, dan cahaya untuk panel 1 sampai 3. Panel bulat di kiri bawahnya menentukan rupa DOKTER.
+- manga/fase-1/1.5/halaman-hanggar.png : gaya gambar dan cahaya untuk panel 4, dan rupa RAKA, GILANG, dan TOGAR.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga pages: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape sheet, 1536x1024, with exactly 4 equal panels in a plain 2 x 2 grid, straight borders, dark navy border lines, cream gutters about 20 pixels wide. These are replacement panels for finished pages: match the light and colour of the page each one belongs to. No speech bubbles, no sound effects, no numbers, no lettering, no text of any kind.
+
+SAFE FOR ZOOM: nothing important within 40 pixels of a border. Nothing breaks out of its panel.
+BUILT TO MOVE: in every panel the line MOVES names what will be cut out and moved. Draw each as one complete shape with an unbroken dark outline, with only a calm plain surface directly behind it. A limb is drawn whole, with wrist and sleeve, up to the elbow or up to the border, and belongs to a visible body.
+Every hand has four fingers and one thumb. What is held is really held, with fingers on both sides. Never a blue sky, never green trees.
+
+THE DOCTOR (panels 1 to 3) is ONE man and looks the same every time, exactly like the round panel of the attached examination page: swept-back wavy dark hair with grey-violet highlights reaching the collar, thin round-rimmed glasses, thin face, long open white coat, white shirt and a narrow dark violet tie. Bare hands. Not short hair, never without glasses.
+
+PANEL 1 (top left). THE ROOM. The same view as panel 1 of the examination page: a white, cold, almost empty room, high wide camera. BAYU sits small in the middle on the high examination bed, shoulders up, both boots dangling above the blank floor; patched leather cap, goggles, violet uniform, amber band on his LEFT upper arm. On the left beside the bed the DOCTOR stands complete from head to shoes, turned three quarters toward BAYU, one hand in his coat pocket. His swept-back hair, glasses, shirt and tie are recognisable even at this small size. The back wall is one large dark mirror; in it, dim and bluish, the reflections of BAYU, the DOCTOR and the ceiling lamps. A round clock without numerals on the left wall.
+MOVES: BAYU's two lower legs; the DOCTOR as one piece.
+
+PANEL 2 (top right). THREE TIMES THE SAME. The same view as panel 3 of the examination page: the DOCTOR's chest close up, his face outside the panel. White shirt collar and dark violet tie clearly visible inside the open coat. His left hand holds two long strips of recorder paper side by side, pinched at the top between thumb and fingers. His right hand holds a third strip next to them, with a clear gap between. On all three strips the same jagged line with the same single tall peak at the same height. The strips curl freely at the lower end.
+MOVES: the left hand with its two strips, as one piece; the right hand with its strip, as one piece. Behind both only the smooth white coat.
+
+PANEL 3 (bottom left). TOO FAST. Seen from below, from BAYU's place on the bed. The DOCTOR leans in from the right and fills more than half of the panel, asking a question: mouth open, brows raised, eyes keen behind the glasses. His whole head is inside the panel, with swept-back hair, glasses, ear, shirt and tie. In front at the lower left his hand presses a pen onto a small clipboard, knuckles tight. Pale empty wall behind.
+MOVES: the DOCTOR's head and upper body, as one piece; the hand with pen and clipboard, as one piece.
+
+PANEL 4 (bottom right). TOO LATE. The same place and light as the panel with the two waving fingers on the hangar page: open hangar door, amber runway light. FRONT left, large: RAKA in his cockpit, cheerful and careless, looking away from the others, two fingers raised in a lazy goodbye. He notices nothing. BEHIND him on the right, smaller but clear, both from head to shoes: GILANG, slim, red cap turned backwards, and TOGAR, big, very short hair, both in violet work uniforms, running toward us in panic. Both arms of each are thrown up high with open palms, waving STOP; mouths wide open shouting, eyes wide, brows up. NOBODY salutes, nobody smiles behind RAKA. A clear plain gap between RAKA and the two, and between GILANG and TOGAR.
+MOVES: RAKA's raised hand with forearm, as one piece; GILANG as one piece; TOGAR as one piece.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: panelnya 4 dan sama besar, dokternya orang yang sama di panel 1 dan 3, Gilang dan Togar melambai panik dan tidak memberi hormat, mata Bayu tidak terlihat, dan tidak ada tulisan.
+Ulangi SATU kali saja, dan hanya kalau salah satu hal itu salah. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-1/tambahan/tambahan-1.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
+Sesudah itu BERHENTI dan tunjukkan gambarnya. Tunggu penilaianku.

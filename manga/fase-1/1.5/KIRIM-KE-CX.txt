@@ -1,13 +1,17 @@
-Amber Wing, misi 1.5: SATU lembar panel pengganti.
+Amber Wing, misi 1.5 "Ujian Akhir": 5 halaman manga dinamis, 41 panel. Tidak ada bentuk pesawat di dalamnya, jadi tidak perlu menunggu apa pun.
 
 BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
 Kalau push ditolak karena sesi lain sudah lebih dulu, gabungkan origin/codex/manga lalu push lagi. Jangan force push. Jangan menyentuh folder misi lain.
 
-KERJAKAN INI SAJA: manga/fase-1/1.5/tambahan-prompt.txt -> manga/fase-1/1.5/tambahan.png
+GAMBAR 1, kerjakan ini saja: manga/fase-1/1.5/halaman-cermin-prompt.txt -> manga/fase-1/1.5/halaman-cermin.png
 Lalu BERHENTI dan tunjukkan gambarnya. Tunggu penilaianku.
 
-SUDAH JADI, JANGAN DIBUAT ULANG DAN JANGAN DIUBAH: 5 halaman yang sudah ada (halaman-cermin.png, halaman-hanggar.png, halaman-hujan.png, halaman-mimbar.png, halaman-hormat.png), semua gambar di manga/desain/, dan semua isi folder lapisan/.
+Gambar berikutnya satu per satu, dan berhenti lagi sesudah tiap gambar:
+GAMBAR 2, setelah aku menulis "lanjut": manga/fase-1/1.5/halaman-hanggar-prompt.txt -> manga/fase-1/1.5/halaman-hanggar.png
+GAMBAR 3, setelah aku menulis "lanjut": manga/fase-1/1.5/halaman-hujan-prompt.txt -> manga/fase-1/1.5/halaman-hujan.png
+GAMBAR 4, setelah aku menulis "lanjut": manga/fase-1/1.5/halaman-mimbar-prompt.txt -> manga/fase-1/1.5/halaman-mimbar.png
+GAMBAR 5, setelah aku menulis "lanjut": manga/fase-1/1.5/halaman-hormat-prompt.txt -> manga/fase-1/1.5/halaman-hormat.png
 
 ATURAN
-- Satu gambar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di berkas promptnya.
-- Baca hanya berkas ini, berkas promptnya, dan gambar acuannya.
+- Satu gambar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.
+- Baca hanya berkas ini, berkas prompt gambar yang dikerjakan, dan gambar acuannya.
