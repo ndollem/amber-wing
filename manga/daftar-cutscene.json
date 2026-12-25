@@ -4172,7 +4172,23 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-1/1.5/lapisan/C6-L-kanan.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-1/1.5/lapisan/C6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.5/lapisan/C6-L-syal.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.5/lapisan/C6-L-tangan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.5/lapisan/C6-L-tombol.png",
      "ada": true
     },
     {
@@ -4665,12 +4681,24 @@
      ]
     },
     {
-     "kode": "BC",
+     "kode": "BBr",
      "mulai": 89.0,
-     "selesai": 96.34,
+     "selesai": 91.35,
      "subtitle": [
       {
        "mulai": 89.0,
+       "id": "Raka naik ke mimbar. Ia membuka kertas pidatonya, melihatnya, lalu melipatnya lagi.",
+       "en": "Raka stepped up to the podium. He opened his speech, looked at it, and folded it again."
+      }
+     ]
+    },
+    {
+     "kode": "BC",
+     "mulai": 91.35,
+     "selesai": 96.34,
+     "subtitle": [
+      {
+       "mulai": 91.35,
        "id": "Raka naik ke mimbar. Ia membuka kertas pidatonya, melihatnya, lalu melipatnya lagi.",
        "en": "Raka stepped up to the podium. He opened his speech, looked at it, and folded it again."
       }
@@ -4862,7 +4890,7 @@
     {
      "kode": "BD",
      "mulai": 172.42,
-     "selesai": 178.99,
+     "selesai": 178.62,
      "subtitle": [
       {
        "mulai": 172.42,
@@ -4873,11 +4901,11 @@
     },
     {
      "kode": "S1",
-     "mulai": 178.99,
+     "mulai": 178.62,
      "selesai": 181.49,
      "subtitle": [
       {
-       "mulai": 179.29,
+       "mulai": 178.62,
        "id": "Hormat untuk Karam!\"",
        "en": "Salute, for Karam!\""
       }
@@ -5056,7 +5084,27 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-1/1.5/lapisan/B3-L-utuh.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-1/1.5/lapisan/B4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.5/lapisan/B4-L-mik.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.5/lapisan/B5-L-depan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.5/lapisan/B5-L-kanan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.5/lapisan/B5-L-kiri.png",
      "ada": true
     },
     {
@@ -5065,6 +5113,10 @@
     },
     {
      "berkas": "manga/fase-1/1.5/lapisan/B6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.5/lapisan/B7-L-bayang.png",
      "ada": true
     },
     {
@@ -5081,10 +5133,6 @@
     },
     {
      "berkas": "manga/fase-1/1.5/lapisan/B7-L-meja.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.5/lapisan/B7-L-pita.png",
      "ada": true
     },
     {
@@ -5109,6 +5157,14 @@
     },
     {
      "berkas": "manga/fase-1/1.5/lapisan/BB-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.5/lapisan/BB-L-mimbar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.5/lapisan/BB-L-raka.png",
      "ada": true
     },
     {
@@ -5140,11 +5196,35 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-1/1.5/lapisan/CK-L-kanan.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-1/1.5/lapisan/CK-L-latar.png",
      "ada": true
     },
     {
+     "berkas": "manga/fase-1/1.5/lapisan/CK-L-syal.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.5/lapisan/CK-L-tangan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.5/lapisan/CK-L-tombol.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-1/1.5/lapisan/H6-L-gilang.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.5/lapisan/H6-L-ka.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.5/lapisan/H6-L-ki.png",
      "ada": true
     },
     {
@@ -5232,6 +5312,10 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-1/1.5/lapisan/J9-L-ibu_jari.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-1/1.5/lapisan/J9-L-latar.png",
      "ada": true
     },
@@ -5248,6 +5332,10 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-1/1.5/lapisan/S1-L-utuh.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-1/1.5/lapisan/S2-L-gilang.png",
      "ada": true
     },
@@ -5257,6 +5345,10 @@
     },
     {
      "berkas": "manga/fase-1/1.5/lapisan/S2-L-togar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.5/lapisan/S2-L-utuh.png",
      "ada": true
     },
     {
@@ -5277,6 +5369,10 @@
     },
     {
      "berkas": "manga/fase-1/1.5/lapisan/S5-L-lengan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.5/lapisan/S5-L-utuh.png",
      "ada": true
     },
     {
@@ -5340,15 +5436,19 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-1/1.5/lapisan/peta-B3-L-utuh.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-1/1.5/lapisan/peta-B4-L-latar.png",
      "ada": true
     },
     {
-     "berkas": "manga/fase-1/1.5/lapisan/peta-B5-L-latar.png",
+     "berkas": "manga/fase-1/1.5/lapisan/peta-B6-L-latar.png",
      "ada": true
     },
     {
-     "berkas": "manga/fase-1/1.5/lapisan/peta-B6-L-latar.png",
+     "berkas": "manga/fase-1/1.5/lapisan/peta-B7-L-meja.png",
      "ada": true
     },
     {
@@ -5373,10 +5473,6 @@
     },
     {
      "berkas": "manga/fase-1/1.5/lapisan/peta-CK-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.5/lapisan/peta-H6-L-latar.png",
      "ada": true
     },
     {
@@ -5428,7 +5524,15 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-1/1.5/lapisan/peta-S1-L-utuh.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-1/1.5/lapisan/peta-S2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.5/lapisan/peta-S2-L-utuh.png",
      "ada": true
     },
     {
@@ -5441,6 +5545,10 @@
     },
     {
      "berkas": "manga/fase-1/1.5/lapisan/peta-S5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.5/lapisan/peta-S5-L-utuh.png",
      "ada": true
     },
     {

@@ -15,6 +15,10 @@ PUTAR = lambda kuat, tempo, fase=0: dict(jenis='putar', kuat=kuat, tempo=tempo, 
 DIAM = ([([(-9, -9), (-8, -9), (-8, -8)], None)], dict(kuat=.01))
 def BD(garis, poros, *k, **o): return (garis, poros, dict(kunci=kt(*k), **o) if k else o)  # satu daerah kaku di dalam gambar
 def bergetar(k0, k1, lama, n=9): return [(round(i * lama / n, 2), k0 + (k1 - k0) * i / n) for i in range(n + 1)]
+def bicara_rahang(mp3, mulai, lama, kepala, GK, poros, GR, turun=6, dt=.08):
+    """kepala dan rahangnya: rahang turun saat suara narator keras, dan menutup saat ia berhenti"""
+    v = keras(f'{D}/vo/{mp3}.mp3'); K = kt(*kepala); t = np.arange(0, lama + dt, dt); T = [q['t'] for q in K]; w = lambda s: np.interp(t, T, [q.get(s, 0) for q in K]); a = np.clip(np.array([v[min(len(v) - 1, int((mulai + z) * 20))] for z in t]) * 1.5, 0, 1); a = np.convolve(np.pad(a, 1, 'edge'), [.25, .5, .25], 'valid'); x, y, r = w('x'), w('y'), w('r')
+    g = lambda dy: [dict(t=round(float(q), 2), x=float(i), y=float(j), r=float(h), lengkung='lurus') for q, i, j, h in zip(t, x, y + dy, r)]; return [(GK, poros, dict(kunci=g(0))), (GR, poros, dict(kunci=g(turun * a)))]
 from halaman_cermin import *
 from halaman_hanggar import *
 from halaman_hujan import *

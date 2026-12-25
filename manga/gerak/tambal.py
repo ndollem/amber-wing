@@ -46,34 +46,32 @@ def cermin():
     a = buka('1.5/halaman-cermin'); b = a.copy(); G, M1, M2, M3 = (34, 18, 42), (112, 30, 54), (164, 44, 64), (206, 70, 76)
     tangan = lp.poli(UK, [(350, 185), (402, 178), (420, 168), (455, 172), (464, 186), (450, 192), (446, 206), (408, 204), (410, 236), (350, 260)], [(498, 218), (500, 200), (520, 184), (536, 188), (542, 184), (554, 200), (550, 220), (538, 236), (524, 262), (360, 352), (350, 270), (480, 238)]); kerah = lp.poli(UK, [(454, 178), (512, 178), (512, 212), (490, 220), (456, 212)])
     c = b.copy(); K = lambda *q: np.stack(__import__('scipy.interpolate', fromlist=['x']).splev(np.linspace(0, 1, 40), __import__('scipy.interpolate', fromlist=['x']).splprep(np.array(q, float).T, s=0, k=2)[0]), 1)
-    def bidang(w, atas, bawah): g = np.zeros(UK, np.uint8); cv2.fillPoly(g, [np.round(np.vstack([atas, bawah[::-1]])).astype(np.int32)], 1); c[g > 0] = w
-    a0, a1 = K((424, 206), (448, 212), (488, 219), (526, 210), (556, 204)), K((416, 222), (444, 234), (488, 240), (532, 232), (564, 216)); g0 = lambda t: a0 * (1 - t) + a1 * t
-    bidang(G, a0 - [0, 2], a1 + [0, 2]); bidang(M2, a0, a1); bidang(M3, g0(.06), g0(.3)); bidang(G, g0(.42), g0(.5)); bidang(M3, g0(.5), g0(.62)); bidang(M1, g0(.8), a1)  # dua lipatan kain yang melingkar
+    yy, xx = np.mgrid[0:1024, 0:1536] // 2 * 2; X = np.arange(396, 566); atas = K((396, 190), (430, 197), (458, 208), (486, 217), (512, 212), (540, 198), (566, 186)); bawah = K((396, 214), (424, 234), (458, 247), (490, 252), (520, 243), (546, 226), (566, 204)); A = np.interp(xx, atas[:, 0], atas[:, 1]); B = np.interp(xx, bawah[:, 0], bawah[:, 1]); t = (yy - A) / np.maximum(B - A, 1); m = (t >= 0) & (t <= 1) & (xx >= 396) & (xx < 548)
+    lekuk = lambda pusat, lebar, naik: np.abs(t - pusat - naik * np.sin((xx - 396) / 34.) - .10 * np.sin((xx - 420) / 13.)) < lebar  # lipatan yang tidak sejajar, menyempit dan melebar seperti kain
+    c[m] = M2; w = m & lekuk(.16, .09, .05); c[w] = M3; w = m & lekuk(.62, .07, -.08) & (xx < 500); c[w] = M3; w = m & lekuk(.36, .07, .06); c[w] = M1; w = m & (lekuk(.86, .12, -.03)); c[w] = M1; w = m & ((xx // 2 + yy // 2) % 2 == 0) & (lekuk(.29, .03, .05) | lekuk(.73, .04, -.03)); c[w] = M1; w = m & ((t < .055) | (t > .945) | lekuk(.41, .022, .06)); c[w] = G
     boleh = ~tangan & ~kerah & lp.poli(UK, [(27, 27), (757, 27), (675, 356), (27, 356)]); b[boleh] = c[boleh]
     f = b.astype(np.float32); d = lp.poli(UK, [(400, 28), (757, 28), (676, 356), (520, 356)]); L_ = f.mean(2, keepdims=True); biru = np.clip((f[..., 2] - f[..., 0]) / 60 - .15, 0, 1)[..., None] * np.clip((L_ - 62) / 60, 0, 1) * d[..., None]; return np.clip(f * (1 - biru) + L_ * np.array([1.12, 1.0, .9]) * biru, 0, 255).astype(np.uint8)
 
 def hujan():
     """1.5 hujan: lengan Bayu yang keluar garis panel 6 dihapus dari halaman, karena tangannya bergerak sebagai lapisan sendiri"""
-    a = buka('1.5/halaman-hujan'); a[356:367, 1380:1534] = a[361, 1300]; N = (16, 10, 58); cv2.line(a, (1010, 356), (1511, 350), N, 5); cv2.line(a, (1112, 376), (1511, 370), N, 5); a[344:374, 1513:] = a[361, 1300]; return a
+    a = buka('1.5/halaman-hujan'); a[356:367, 1380:1534] = a[361, 1300]; N = (16, 10, 58); cv2.line(a, (1010, 356), (1511, 350), N, 5); cv2.line(a, (1112, 376), (1511, 370), N, 5); a[344:374, 1513:] = a[361, 1300]
+    t = lp.gemuk(lp.poli(UK, [(332, 506), (342, 506), (342, 536), (332, 536)], [(345, 506), (354, 506), (354, 542), (345, 542)]), 2) & (a.astype(int).sum(2) < 420) & (np.mgrid[0:1024, 0:1536][0] > 507) & (np.mgrid[0:1024, 0:1536][1] < 355); a = lp.isi_halus(a, lp.gemuk(t, 2) & (np.mgrid[0:1024, 0:1536][1] < 356), lp.poli(UK, [(300, 509), (356, 509), (356, 548), (300, 548)])); return a  # panel 4: dua penutup telinga yang terbaca seperti tetesan di depan wajah Bayu dihapus
 
 def papan():
     """1.5 papan nilai: panel papan dari misi 1.2 tanpa Bayu, malam hari, dan lampu amber miliknya sekarang merah. Mengembalikan juga letak dua puluh lampu hijau"""
     a = buka('1.2/halaman-gudang'); k = __import__('json').load(open(f'{F1}/1.2/lapisan/G8.json'))['kotak']['latar']; g = np.array(Image.open(f'{F1}/1.2/lapisan/G8-L-latar.png').convert('RGBA')); m = g[..., 3] > 0; a[k[1]:k[3], k[0]:k[2]][m] = g[..., :3][m]
     v = a[650:820, 560:985].astype(int); h = (v[..., 1] > 190) & (v[..., 1] - v[..., 0] > 40) & (v[..., 1] - v[..., 2] > 60); lab, n = lp.nd.label(h); u = lp.nd.sum(h, lab, range(1, n + 1)); titik = sorted((round(q[1]) + 560, round(q[0]) + 650) for q, w in zip(lp.nd.center_of_mass(h, lab, range(1, n + 1)), u) if w > 25)
-    f = a.astype(np.float32); yy, xx = np.mgrid[0:1024, 0:1536]; r = np.hypot(xx - 1007, yy - 690); hijau = lp.gemuk((f[..., 1] > f[..., 0] + 25) & (f[..., 1] > f[..., 2] + 25), 2); d = (np.clip((66 - r) / 22, 0, 1) * np.clip((f[..., 0] - f[..., 2] - 6) / 60, 0, 1) * ~hijau)[..., None]; L_ = f.mean(2, keepdims=True); malam = (f * .35 + L_ * np.array([.62, .55, .9]) * .65) * .86; malam = np.where(hijau[..., None], f, malam)  # sinar senja di dinding menjadi cahaya malam
+    f = a.astype(np.float32); yy, xx = np.mgrid[0:1024, 0:1536]; r = np.hypot(xx - 1007, yy - 690); hijau = lp.gemuk((f[..., 1] > f[..., 0] + 25) & (f[..., 1] > f[..., 2] + 25), 2); d = (np.clip((66 - r) / 22, 0, 1) * np.clip((f[..., 0] - f[..., 2] - 6) / 60, 0, 1) * ~hijau)[..., None]; L_ = f.mean(2, keepdims=True); rata = cv2.GaussianBlur(L_[..., 0], (0, 0), 11)[..., None]; L2 = np.clip((L_ - rata) * .8 + 54, 14, 100); malam = L2 * np.array([.86, .74, 1.22]); kaca = lp.poli(UK, [(300, 690), (402, 690), (402, 1003), (262, 1003)]) & (cv2.GaussianBlur(L_[..., 0], (0, 0), 2) > 112); malam[kaca] = np.array([30, 28, 66.]) + (L_[kaca] - 150) * .03; malam = np.where(kaca[..., None], __import__('rapi').hujan_diam(malam, kaca, 4, 60, -.3, (96, 92, 150)).astype(float), malam); malam = np.where(hijau[..., None], f, malam)  # sinar senja di dinding menjadi cahaya malam
     b = lp.poli(UK, [(325, 672), (1139, 647), (1063, 1003), (267, 1003)])[..., None]; f = np.where(b, malam * (1 - d) + f * [.7, .2, .26] * d, f); return np.clip(f, 0, 255).astype(np.uint8), titik
 
 def mimbar():
     """1.5 panel bulat: barisan kadet dikaburkan menjadi satu bidang tenang, jadi hanya topi tua Bayu yang tajam"""
-    a = buka('1.5/halaman-mimbar'); f = a.astype(np.float32); yy, xx = np.mgrid[0:1024, 0:1536]; bulat = np.hypot(xx - 1332, yy - 538) < 158; w = (bulat & (yy > 452)).astype(np.float32); isi = f.copy(); isi[~(bulat & (yy > 452))] = 0
-    kabur = lambda s: cv2.GaussianBlur(isi, (0, 0), s) / np.maximum(cv2.GaussianBlur(w, (0, 0), s), .02)[..., None]; dekat = np.clip((yy - 480) / 90, 0, 1)[..., None]; k = kabur(9) * (1 - dekat) + kabur(26) * dekat; rata = np.median(f[bulat & (yy > 540)], 0); k = k * .55 + rata * .45
-    bayu = cv2.GaussianBlur(lp.poli(UK, [(1301, 494), (1301, 480), (1308, 462), (1328, 453), (1348, 462), (1355, 480), (1355, 496), (1344, 505), (1314, 505)]).astype(np.float32), (0, 0), 1.5); atas = np.clip((yy - 462) / 26, 0, 1); m = (cv2.GaussianBlur(w, (0, 0), 1) * atas * (1 - bayu))[..., None] * bulat[..., None]
-    k = np.clip(k * (1 + .02 * (((xx // 2 + yy // 2) % 2) * 2 - 1))[..., None], 0, 255); return np.clip(f * (1 - m) + k * m, 0, 255).astype(np.uint8)
+    return buka('1.5/halaman-mimbar')
 
 def hormat():
     """1.5 hormat panel 3: ban amber di lengan kanan Bayu menjadi ungu seperti lengannya (bannya di lengan kiri)"""
-    a = buka('1.5/halaman-hormat'); f = a.astype(np.float32); m = lp.poli(UK, [(1322, 268), (1345, 252), (1385, 250), (1424, 262), (1426, 300), (1400, 296), (1360, 298), (1330, 312)]) & (f[..., 0] > 95) & (f[..., 0] - f[..., 2] > 45); m = lp.gemuk(m, 1); t = f.mean(2); u = (t - 150) / 60; yy, xx = np.mgrid[0:1024, 0:1536] // 2 * 2
-    c = np.array([88, 52, 104.]) * (1 + .1 * np.clip(u, -1, 1))[..., None]; lipat = ((xx - 1322) * .5 + (yy - 250)) % 34 < 9; c[lipat] = c[lipat] * .74; c = np.where((((xx + yy) // 2) % 2 == 0)[..., None], c, c * .95); a[m] = np.clip(c, 0, 255)[m]; return a
+    a = buka('1.5/halaman-hormat'); f = a.astype(int); m = lp.poli(UK, [(1318, 268), (1345, 248), (1385, 248), (1428, 262), (1428, 306), (1400, 300), (1360, 300), (1330, 316), (1318, 316)]) & (f[..., 0] > 95) & (f[..., 0] - f[..., 2] > 45); m = lp.gemuk(m, 4) & lp.poli(UK, [(1331, 230), (1412, 230), (1417, 330), (1331, 330)]); d = lp.poli(UK, [(1331, 205), (1412, 205), (1417, 348), (1331, 348)])
+    b = lp.isi_arah(a, m, d, lambda y, x: (.03, 1), 120); a[m] = b[m]; return a  # lipatan lengannya diteruskan dari atas ke bawah
 
 def kerah():
     """1.5 kerah di mimbar: panel 6 halaman cermin dipakai lagi di lapangan upacara, dengan langit amber di belakangnya"""
