@@ -46,18 +46,21 @@ def tanpa_tang(a, geser=0):
 def hanggar():
     """1.5 hanggar: jari Gilang yang keluar garis dihapus dari halaman, karena tangannya bergerak sebagai lapisan sendiri"""
     a = tanpa_tang(buka('1.5/halaman-hanggar'), 453); a[695:716, 716:1106] = a[704, 690]; N = (16, 10, 58)
+    # pengumuman nomor pesawat: barisnya tembus samar dari sisi depan kertas, satu baris dicoret dan diganti
+    R = np.random.default_rng(5); kertas = lp.poli(UK, [(1086, 180), (1130, 190), (1200, 200), (1240, 206), (1320, 196), (1396, 180), (1384, 240), (1320, 262), (1306, 300), (1304, 356), (1140, 356), (1126, 300), (1130, 262), (1090, 236)]) & (a[..., 0] > 200) & (a[..., 2] > 130)
+    for i, y in enumerate(range(212, 346, 17)):
+        x = 1152 + R.integers(0, 8)
+        while x < 1290:
+            w = int(R.integers(8, 26)); z = np.zeros(UK, bool); z[y:y + 5, x:min(x + w, 1294)] = True; z &= kertas; a[z] = (np.array((196, 142, 126)) if i != 4 else np.array((172, 88, 92))); x += w + 6
+        if i == 4: z = np.zeros(UK, bool); z[y - 5:y - 3, 1146:1298] = True; z[y + 8:y + 10, 1146:1298] = True; z[y - 5:y + 10, 1146:1148] = True; z[y - 5:y + 10, 1296:1298] = True; a[z & kertas] = (172, 88, 92)
     for p, q in (((570, 694), (1512, 686)), ((626, 716), (940, 715)), ((964, 714), (1512, 711))): cv2.line(a, p, q, N, 5)
     return a
 
 def cermin():
-    """1.5 panel 1: syal merah Raka digambar rapi melingkari pangkal kerah, di balik kedua tangan ayahnya, dengan warna syal di panel 2. Cahaya jendela dari biru menjadi krem"""
-    a = buka('1.5/halaman-cermin'); b = a.copy(); G, M1, M2, M3 = (34, 18, 42), (112, 30, 54), (164, 44, 64), (206, 70, 76)
-    tangan = lp.poli(UK, [(350, 185), (402, 178), (420, 168), (455, 172), (464, 186), (450, 192), (446, 206), (408, 204), (410, 236), (350, 260)], [(498, 218), (500, 200), (520, 184), (536, 188), (542, 184), (554, 200), (550, 220), (538, 236), (524, 262), (360, 352), (350, 270), (480, 238)]); kerah = lp.poli(UK, [(454, 178), (512, 178), (512, 212), (490, 220), (456, 212)])
-    c = b.copy(); K = lambda *q: np.stack(__import__('scipy.interpolate', fromlist=['x']).splev(np.linspace(0, 1, 40), __import__('scipy.interpolate', fromlist=['x']).splprep(np.array(q, float).T, s=0, k=2)[0]), 1)
-    yy, xx = np.mgrid[0:1024, 0:1536] // 2 * 2; X = np.arange(396, 566); atas = K((396, 190), (430, 197), (458, 208), (486, 217), (512, 212), (540, 198), (566, 186)); bawah = K((396, 214), (424, 234), (458, 247), (490, 252), (520, 243), (546, 226), (566, 204)); A = np.interp(xx, atas[:, 0], atas[:, 1]); B = np.interp(xx, bawah[:, 0], bawah[:, 1]); t = (yy - A) / np.maximum(B - A, 1); m = (t >= 0) & (t <= 1) & (xx >= 396) & (xx < 548)
-    lekuk = lambda pusat, lebar, naik: np.abs(t - pusat - naik * np.sin((xx - 396) / 34.) - .10 * np.sin((xx - 420) / 13.)) < lebar  # lipatan yang tidak sejajar, menyempit dan melebar seperti kain
-    c[m] = M2; w = m & lekuk(.16, .09, .05); c[w] = M3; w = m & lekuk(.62, .07, -.08) & (xx < 500); c[w] = M3; w = m & lekuk(.36, .07, .06); c[w] = M1; w = m & (lekuk(.86, .12, -.03)); c[w] = M1; w = m & ((xx // 2 + yy // 2) % 2 == 0) & (lekuk(.29, .03, .05) | lekuk(.73, .04, -.03)); c[w] = M1; w = m & ((t < .055) | (t > .945) | lekuk(.41, .022, .06)); c[w] = G
-    boleh = ~tangan & ~kerah & lp.poli(UK, [(27, 27), (757, 27), (675, 356), (27, 356)]); b[boleh] = c[boleh]
+    """1.5 panel 1: kedua tangan Marsekal sama-sama telanjang; syal merah tidak dipakai di seragam upacara. Cahaya jendela dari biru menjadi krem"""
+    b = buka('1.5/halaman-cermin').copy()
+    # sarung tangan kiri Marsekal menjadi tangan telanjang, sama dengan tangan kanannya
+    sarung = lp.poli(UK, [(496, 222), (500, 200), (512, 190), (524, 184), (536, 186), (541, 195), (548, 199), (550, 207), (553, 212), (552, 219), (545, 224), (530, 240), (516, 256), (508, 236)]); f = b.astype(int); s_ = sarung & (f.max(2) - f.min(2) < 46) & (f[..., 0] < 130); s_ = lp.kurus(lp.gemuk(s_, 1), 1) & sarung; t = np.clip((f.mean(2) - 34) / 44, 0, 1)[..., None]; gelap = f.mean(2) < 33; b[s_] = (np.array((168, 90, 72)) * (1 - t) + np.array((248, 154, 100)) * t)[s_]; b[s_ & gelap] = (44, 24, 50)
     f = b.astype(np.float32); d = lp.poli(UK, [(400, 28), (757, 28), (676, 356), (520, 356)]); L_ = f.mean(2, keepdims=True); biru = np.clip((f[..., 2] - f[..., 0]) / 60 - .15, 0, 1)[..., None] * np.clip((L_ - 62) / 60, 0, 1) * d[..., None]; return np.clip(f * (1 - biru) + L_ * np.array([1.12, 1.0, .9]) * biru, 0, 255).astype(np.uint8)
 
 def hujan():

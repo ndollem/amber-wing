@@ -6,7 +6,7 @@ import json, os, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f'{D}/../../gerak')
 import lapis as lp, tambal
 from panel import *
-from rapi import RAPI, halus, keras, polos, potong_rapi
+from rapi import RAPI, bicara as ucap, halus, keras, polos, potong_rapi
 
 J, J2 = 'jauh', 'lebih jauh'
 BENTUK, P, LAIN, H = {}, {}, {}, {}
