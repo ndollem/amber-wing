@@ -1,4 +1,4 @@
-// Foto dan ukur logo di semua tempatnya, di tiga ukuran layar: node tools/logo.cjs <outDir> [judul muat jeda prolog lama fase1 fase2 ikon]
+// Foto dan ukur logo di semua tempatnya, di tiga ukuran layar: node tools/logo.cjs <outDir> [judul muat jeda lama fase1 fase2 ikon]
 // DSF=2 = foto setajam layar HP. Bagian "lama" (Prolog format lembar) butuh bahan tiruan: BAHAN=<folder manga tiruan>
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path')
 const LAYAR = { hp: [863, 360], kecil: [640, 320], lebar: process.env.DSF ? [1440, 810] : [1920, 1080] }
@@ -18,7 +18,6 @@ const LAYAR = { hp: [863, 360], kecil: [640, 320], lebar: process.env.DSF ? [144
     judul: async () => { const p = await baru(); await p.goto(srv.url); await siap(p); await foto(p, 'judul', '#title') },
     muat: async () => { const p = await baru(); await p.addInitScript(() => { window.requestAnimationFrame = () => 0 }); await p.goto(srv.url); await p.waitForSelector('#load .logo'); await foto(p, 'muat', '#load') },
     jeda: async () => { const p = await baru(); await p.goto(`${srv.url}?misi=1.1&langsung=1`); await siap(p); await p.waitForTimeout(3000); await p.click('#ms-pause'); await foto(p, 'jeda', '#ms-screen') },
-    prolog: async () => { const p = await baru(), d = JSON.parse(await (await p.request.get(`${srv.url}manga/daftar-cutscene.json`)).text()).cutscene['0-prolog']; await prolog('prolog', p, d.lama - 0.05) },
     lama: async () => { const dir = process.env.BAHAN, d = JSON.parse(fs.readFileSync(`${dir}/daftar-cutscene.json`)).cutscene['0-prolog'], p = await baru(); await p.route('**/manga/**', q => { const f = path.join(dir, decodeURIComponent(new URL(q.request().url()).pathname).split('/manga/')[1]); if (f.endsWith('daftar-cutscene.json')) return q.fulfill({ json: { ...JSON.parse(fs.readFileSync(f)), cutscene: { '0-prolog': { ...d, siap: true, paket: undefined, gambar: d.gambar.map(g => ({ ...g, ada: true })) } } } }); const g = fs.existsSync(f) ? f : /0-prolog.lembar/.test(f) ? `${dir}/fase-1/1.1/lembar-1.webp` : null; return g ? q.fulfill({ body: fs.readFileSync(g) }) : q.abort() }); await prolog('lama', p, d.lama - 0.05); },
     fase1: () => tamat('fase1', '1.5', 10), fase2: () => tamat('fase2', '2.4', 9),
     ikon: async () => { const p = await baru(); await p.goto(srv.url); await siap(p); const l = await p.evaluate(() => Promise.all([...document.querySelectorAll('link[rel*=icon]')].map(e => new Promise(ok => { const i = new Image(); i.onload = () => ok([e.rel, i.naturalWidth, i.naturalHeight, e.href]); i.onerror = () => ok([e.rel, 0, 0, '']); i.src = e.href })))); for (const x of l) { if (!x[1]) bad++; console.log(x[1] ? 'OK   ' : 'GAGAL', x[0], x[1], 'x', x[2]) }

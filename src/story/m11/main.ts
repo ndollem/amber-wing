@@ -2,7 +2,7 @@
 import * as THREE from 'three'
 import { level as savedLevel, type Level } from '../../difficulty'
 import type { Input } from '../../flight'
-import { t } from '../../i18n'
+import { t, type Key } from '../../i18n'
 import { makeJet } from '../../jet'
 import { EKOR } from '../../pesawat/bentuk'
 import { beep, buzz, flyby, hurtSound, startMusic } from '../../sound'
@@ -37,7 +37,7 @@ export function load(host: MissionHost): MissionStage | null {
   const boltOff = () => { bolt = 0.9; rig.shake = Math.max(rig.shake, 0.45); buzz(40); beep(2100, 0.04, 0.04, 700) }
   race.motor.onCough = rig.cough
   race.on = {
-    lift: () => { if (!race.retries) hint = 5 },
+    lift: () => { if (!race.retries) hint = 1 },
     gate: (n, bonus) => {
       scenery.show(race.next); beep(990, 0.07, 0.035, 1320); buzz(15); msg(t('m11.plus', { t: bonus.toFixed(0) }), true, 0.9); triggers(n)
     },
@@ -52,11 +52,21 @@ export function load(host: MissionHost): MissionStage | null {
   }
   function triggers(n: number) {
     if (n === 0) say(['1.1-11']); if (n === 1) say(['1.1-12'])
-    if (n === 3) { say(['1.1-13'], true); boltOff() }
+    if (n === 3) { say(['1.1-13'], true); boltOff(); if (hint === 0.5) hint = 3 }
     if (n === 4) say(['1.1-14'], true) // pilihan jalan sudah di depan mata
     if (n === 5 && !race.strait) say(['1.1-16'], true)
   }
 
+  /** Pelajaran pertama, satu per satu, dan tiap petunjuk hilang begitu dilakukan: 1 = geser jari, 2 = ke penanda kuning, 3 = tahan Roll (bersamaan dengan saran Sekar) */
+  const finger = document.createElement('i'), mouse = matchMedia('(hover: hover) and (pointer: fine)').matches; finger.className = 'ms-finger'; finger.hidden = true; $('ms-world').append(finger); let held = 0, wait = 0
+  function coach(dt: number, inp: Input) {
+    if (hint < 1) return
+    const tell = (key: Key) => { if ((wait -= dt) <= 0) { wait = 2.5; msg(t(key), true, 2.7) } }, next = (n: number) => { hint = n; held = wait = 0 }; held += (hint === 1 && Math.hypot(inp.x, inp.y) > 0.3) || (hint === 3 && inp.burner) ? dt : 0
+    finger.hidden = hint !== 1 || mouse
+    if (hint === 1) { tell(mouse ? 'm11.steerMouse' : 'm11.steer'); if (held > 0.7 || race.next > 0) next(2) }
+    else if (hint === 2) { held += dt; tell('m11.toMark'); if (held > 4 || race.next > 0) next(0.5) }
+    else if (hint === 3) { tell(mouse ? 'm11.boostMouse' : 'm11.boost'); $('fire').classList.add('now'); if (held > 0.8 || race.next > 4) next(0) }
+  }
   // --- satu langkah
   function snap() { rig!.snap(); for (const r of rivals) r.jet.trailReset(); pose(0) }
   function pose(dt: number) {
@@ -69,7 +79,7 @@ export function load(host: MissionHost): MissionStage | null {
     const f = race.f, before = rivals.map(o => o.r.s - race.s)
     race.step(dt, inp); pose(dt); radio.hold = race.inStrait; rig!.tick(dt); rig!.exhaust(dt, race.motor, race.phase === 'antre')
     rivals.forEach((o, i) => { const now = o.r.s - race.s; if (now * before[i] < 0 && race.phase === 'terbang' && o.r.pos.distanceTo(f.pos) < 160) flyby() }) // saling menyalip dari dekat
-    if (hint > 0 && race.phase === 'terbang') { hint -= dt; if (hint > 3.6 && !rig!.talking) msg(t('m11.steer'), true, 3.6) }
+    if (race.phase === 'terbang') coach(dt, inp)
     if (race.phase === 'terbang' && race.left < 6 && Math.ceil(race.left) !== tick) { tick = Math.ceil(race.left); beep(760, 0.07, 0.05) }
     if (bolt > 0) { bolt -= dt; if (Math.random() < 0.5) fx.pebble(f.pos.x, f.pos.y, f.pos.z, f.vel.x * 0.5, f.vel.z * 0.5) } // bautnya benar-benar lepas
     if (out > 0) { out -= dt; if (out <= 0 || (out < 3.2 && !radio.busy)) { out = 0; host.win({ time: race.time, rank: race.rank, stars: [true, race.beatGilang, race.strait] }) } }
@@ -92,7 +102,8 @@ export function load(host: MissionHost): MissionStage | null {
       const enter = split && f.pos.z < STRAIT.from - 60
       if (enter) { cut.textContent = t('m11.cut'); pin(cut, spot.set(STRAIT.x, 90, STRAIT.from - 100), true) } else cut.hidden = true
     } else { mark.hidden = cut.hidden = true; for (const n of tags) n.hidden = true }
-    rig!.draw(race.motor)
+    if (mode !== 'main' || race.phase !== 'terbang') finger.hidden = true
+    rig!.draw(race.motor); if (hint === 3 && !race.motor.cough) $('fire').classList.add('now')
   }
 
   const api: MissionStage = {

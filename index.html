@@ -26,7 +26,7 @@ button:focus-visible{outline:3px solid #f6c767}
 #missile,#brake{right:28px;bottom:120px;width:72px;height:72px}
 #flare{right:112px;bottom:86px;width:68px;height:68px}
 #bank{right:118px;bottom:26px;width:78px;height:78px}
-#view,#sound,#menu,#ms-pause,.ms-skip,.cs-skip{top:6px;width:48px;height:48px}
+#view,#sound,#menu,#ms-pause,.ms-skip,.cs-skip,.cs-back{top:6px;width:48px;height:48px}
 #sound{right:10px}#view{right:62px}#menu{right:62px}
 /* tombol terbang: cakram piksel. Kotak sentuhnya tetap persegi, jadi lebih luas daripada gambarnya. Gambar dan ikonnya di src/tombol.ts */
 [data-tb]{border:0;background:none;--dasar:#1c1e39;--isi:.62;--cincin:#f6e7d8}
@@ -43,8 +43,8 @@ button:focus-visible{outline:3px solid #f6c767}
 [data-tb].wait .tb-ikon{opacity:.35}
 .tb-label{position:absolute;inset:0;pointer-events:none}
 .tb-nama{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);padding:0 5px;background:#1c1e39e6;color:#f6e7d8;font-size:12px;line-height:15px;white-space:nowrap;transition:opacity .6s .5s}
-#fire .tb-nama{bottom:auto;top:0}#fire .tb-nama+.tb-nama{top:auto;bottom:-12px;color:#ffd766}:is(#view,#sound,#menu,#ms-pause,.ms-skip,.cs-skip) .tb-nama{bottom:-11px}
-:is(#missile,#brake) .tb-nama{bottom:auto;top:-8px}:is(#view,#sound,#menu,#ms-pause,.ms-skip,.cs-skip){--isi:.78}
+#fire .tb-nama{bottom:auto;top:0}#fire .tb-nama+.tb-nama{top:auto;bottom:-12px;color:#ffd766}:is(#view,#sound,#menu,#ms-pause,.ms-skip,.cs-skip,.cs-back) .tb-nama{bottom:-11px}
+:is(#missile,#brake) .tb-nama{bottom:auto;top:-8px}:is(#view,#sound,#menu,#ms-pause,.ms-skip,.cs-skip,.cs-back){--isi:.78}
 .tb-nama.kenal{opacity:0}#view.now .tb-nama{opacity:1;transition:none}
 @media (prefers-reduced-motion:reduce){.tb-nama{transition:none}}
 #hp{position:fixed;left:12px;top:36px;display:flex;gap:4px;pointer-events:none}
@@ -68,11 +68,20 @@ button:focus-visible{outline:3px solid #f6c767}
 .logo{display:block;width:auto;height:auto;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-select:none}
 #title h1{margin:0}
 /* sisa tinggi sesudah teks dan dua tombol, supaya tombolnya tidak pernah keluar layar */
-#title .logo{height:clamp(56px,calc(100vh - 236px),min(25vw,230px));max-width:92vw;margin:0 auto}
-#title p{display:inline-block;margin:10px 0 0;padding:4px 12px;font-size:17px;background:#1c1e39c0;text-shadow:none}
-#title button{position:static;display:block;margin:14px auto 0;height:52px;padding:0 20px;font-size:17px;background:#3b3853;pointer-events:auto}
+#title .logo{height:clamp(56px,calc(100vh - 200px),min(25vw,230px,(100vw - 350px)/3.43));max-width:92vw;margin:0 auto}
+#title button{position:static;display:block;margin:0;background:#3b3853;pointer-events:auto;text-shadow:none}
+#title button b,#title button small{display:block;line-height:1.25}
+#title button small{font-size:12px;opacity:.9}
+#title #to-story{width:min(420px,86vw);height:66px;margin:14px auto 0;background:#2fae6a;color:#fff;font-size:20px}
+#title-more{display:flex;gap:10px;justify-content:center;margin:10px auto 0;width:min(680px,94vw)}
+#title-more button{flex:1;height:58px;font-size:15px}
+#title-more button small{font-size:11px}
+/* di layar judul hanya ada pilihan: tombol dan angka terbang baru muncul sesudah memilih */
+.di-judul :is(#fire,#missile,#flare,#view,#hp,#downs,#msg){display:none}
+.bebas #menu{display:block;right:114px}
+@media (orientation:portrait){#title .logo{height:22vw;margin-top:60px}#title-more{flex-direction:column;width:min(420px,86vw)}#title-more button{flex:none}}
 #title.off button{visibility:hidden}
-#pick-lang{position:fixed;left:12px;top:60px;display:flex}
+#pick-lang{position:fixed;left:12px;top:10px;display:flex}
 #title #pick-lang button{width:78px;height:48px;margin:0 -2px 0 0;padding:0;font-size:12px}
 #title #pick-lang button[aria-pressed=true]{background:#ffd766;color:#1c1e39;border-color:#ffd766;font-weight:700}
 .ngarai,.mode-ngarai #title,.mode-ngarai #missile,.mode-ngarai #flare,.mode-ngarai #view,.mode-ngarai #downs{display:none}
@@ -118,7 +127,7 @@ button:focus-visible{outline:3px solid #f6c767}
 <div id="ms-cut"></div>
 <div id="load" data-t="load.islands">Menyusun kepulauan…</div>
 <canvas id="cockpit"></canvas>
-<div id="title"><h1 id="logo"></h1><div id="pick-lang" role="group" data-t-label="lang.pick"><button type="button" data-lang="id" lang="id">Indonesia</button><button type="button" data-lang="en" lang="en">English</button></div><p data-t="title.touch"></p><button id="to-story" type="button" data-t="title.story"></button><button id="to-canyon" type="button" data-t="title.canyon"></button></div>
+<div id="title"><h1 id="logo"></h1><div id="pick-lang" role="group" data-t-label="lang.pick"><button type="button" data-lang="id" lang="id">Indonesia</button><button type="button" data-lang="en" lang="en">English</button></div><button id="to-story" type="button"><b></b><small></small></button><div id="title-more"><button id="to-list" type="button"><b data-t="title.list"></b><small data-t="title.list.d"></small></button><button id="to-free" type="button"><b data-t="title.free"></b><small data-t="title.free.d"></small></button><button id="to-canyon" type="button"><b data-t="title.canyon"></b><small data-t="title.canyon.d"></small></button></div></div>
 <div id="lapbox" class="ngarai"><div id="lap"></div><div id="count"></div></div>
 <div id="clock" class="ngarai"></div>
 <div id="rear" class="ngarai"><span data-t="hud.rear"></span></div>

@@ -1,6 +1,5 @@
 /* Mode cerita: warna dan bingkai mengikuti tombol dan panel yang sudah ada */
 #ms-hud, #ms-radio, #ms-pause, #ms-screen, #ms-cut, #ms-world { display: none }
-#to-story { background: #2fae6a !important; min-width: 220px }
 .mode-cerita #title, .mode-cerita #missile, .mode-cerita #flare, .mode-cerita #view, .mode-cerita #downs, .mode-cerita #hp { display: none }
 .mode-cerita.ms-arm.ms-fly #missile, .mode-cerita.ms-arm.ms-fly #view { display: block }
 .mode-cerita.ms-arm.ms-low.ms-fly #missile, .mode-cerita.ms-arm.ms-low.ms-fly #view { display: none }
@@ -284,3 +283,17 @@ canvas.hg-sheet { position: absolute; inset: 0; width: 100%; height: 100%; image
 /* bahasa di cutscene, dan pita hasil saat adegan menyambung ke misi berikutnya */
 .cs-lang { right: 62px; top: 6px; width: 48px; height: 48px; z-index: 1; border-radius: 50%; background: #1c1e39c8; font-size: 14px; font-weight: 700 }
 .ms-ribbon { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 10; display: flex; gap: 10px; align-items: center; padding: 6px 14px; background: #1c1e39e0; border: 2px solid #ffd766; color: #f6e7d8; font-size: 15px; pointer-events: none }
+
+/* keluar dari cutscene ke daftar misi */
+.cs-back { left: 10px; z-index: 1 } .cs-back .tb-nama { left: 0; transform: none }
+.cs-back, .cs-back:active { top: 6px; width: 48px; height: 48px }
+/* tujuan misi, sebentar saja di alur pertama */
+.ms-card-aim { position: fixed; left: 12px; bottom: 30px; z-index: 2; width: min(310px, 35vw); box-sizing: border-box; padding: 8px 12px; background: #1c1e39e0; border-left: 4px solid #ffd766; font-size: 13px; line-height: 1.35; pointer-events: none; transition: opacity .5s }
+.ms-card-aim small { display: block; color: #ffd766 } .ms-card-aim b { display: block; font-size: 14px } .ms-card-aim p { margin: 4px 0 0; color: #d8cfe0; font-size: 12px }
+.ms-card-aim.off, body:not(.ms-fly) .ms-card-aim { opacity: 0 }
+#ms-screen .ms-aim { max-width: min(560px, 86vw); text-align: center }
+/* contoh gerak jari di misi pertama */
+.ms-finger { position: absolute; left: 24%; top: 52%; width: 34px; height: 34px; margin: -17px; border-radius: 50%; border: 3px solid #f6e7d8; background: #ffd76670; animation: ms-geser 1.6s ease-in-out infinite alternate }
+.ms-finger[hidden] { display: none }
+@keyframes ms-geser { from { transform: translateX(-46px) } to { transform: translateX(46px) } }
+@media (prefers-reduced-motion: reduce) { .ms-finger { animation: none } }

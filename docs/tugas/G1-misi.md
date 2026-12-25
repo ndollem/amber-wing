@@ -402,3 +402,29 @@ Tidak ada percakapan lain yang sama persis. Yang tersisa hanya potongan umum sep
 **Diuji.** `tools/putaran.cjs` memainkan Prolog sampai penutup 1.5 dalam bahasa Indonesia, Inggris, dan dengan bahasa diganti di tengah. Tidak ada kalimat yang terdengar dua kali, tidak ada teks bahasa lain, dan tidak ada lembar atau layar hasil di tengah jalan. 1.3 sampai 1.5 masih versi teks, jadi di sana layar muat masih muncul di antara misi.
 
 **Untuk tahap 2.** Pasang bahannya, jalankan `node tools/ulang.mjs` dan `node tools/putaran.cjs` dalam dua bahasa, lalu perbarui halamannya. Angka `@3` di `story/main.ts` membuat semua adegan Prolog sampai 1.5 diputar lagi sekali.
+
+### Prolog sampai 1.5 tanpa putus, tahap 2, dan pemain baru (2026-12-25)
+**Yang dibuat.** Bahan cutscene dari sesi manga 9194bd1, semuanya bertanda `siap`. Layar judul baru, petunjuk di 1.1, kartu tujuan, dan jalan kembali di setiap layar.
+
+**Jalan kembali.**
+
+| Layar | Tombol di layar | Tombol kembali HP |
+|---|---|---|
+| Judul | layar paling depan | keluar dari game |
+| Terbang bebas | Menu | menu awal |
+| Ngarai, terbang dan hasil | Menu, Pilih tantangan | pilihan tantangan |
+| Ngarai, pilihan tantangan | Menu awal | menu awal |
+| Daftar misi | Menu awal | menu awal |
+| Lembar misi, Hanggar | Kembali | daftar misi |
+| Cutscene | Daftar misi, Lewati | daftar misi |
+| Adegan di tengah misi 2.1 | Lewati | lanjut terbang |
+| Terbang di misi | Jeda | jeda |
+| Jeda | Lanjut terbang, Daftar misi, Menu awal | lanjut terbang |
+| Gagal, hasil | Daftar misi | daftar misi |
+| Panel Suara dan bahasa | Tutup | tutup panel |
+
+**Diuji.** Tiga putaran penuh dari layar judul sampai Akhir Fase 1: Indonesia, Inggris, dan bahasa diganti di tengah. Tidak ada kalimat yang terdengar dua kali, tidak ada bahasa tercampur, dan tidak ada layar muat di antara misi. Tombol kembali HP juga dicoba di dalam bingkai terkunci seperti di claude.ai.
+
+**Belum diuji di HP sungguhan.** Kelancaran cutscene baru, tombol dan geser kembali Android di aplikasi Claude, dan apakah orang yang belum pernah main benar-benar paham.
+
+**Belum beres.** Bahan cutscene 162,7 MB, 135 MB di antaranya untuk Prolog sampai 1.5. Diunduh per adegan, jadi tidak sekaligus.

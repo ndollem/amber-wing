@@ -10,6 +10,7 @@ import { makeJet } from '../jet'
 import { makeSea } from '../sea'
 import { makeSky } from '../sky'
 import { cincin } from '../tombol'
+import { onBack } from '../kembali'
 import { beep, boom, buzz, engine, guns, hurtSound, listen, startMusic, whoosh } from '../sound'
 import { $, makeStage, wirePanel } from '../stage'
 import { makeTerrain, setQuality } from '../terrain'
@@ -104,6 +105,8 @@ export function startCanyon(signal: AbortSignal, leave: () => void) {
     run.setup(l, rules, s); listenChaser(); gates.setup(TUNING[l].slot.use); gates.show(run.next); rubble.setup(); hunter.reset(); again()
   }
   function demo() { load(level(), { endless: true }, f.at * route.step) }
+  onBack(() => { if (!$('panel').hidden) { $('panel').hidden = true; return true } if (state === 'menu') leave(); else toBoard(); return true }, signal)
+  addEventListener('keydown', e => { if (e.code === 'Escape' && !e.repeat && state !== 'menu') toBoard() }, { signal })
   function toBoard() { show('menu'); showBoard(); demo() }
   function begin(ch: Challenge) {
     challenge = ch; (document.activeElement as HTMLElement | null)?.blur(); show('main'); load(level(), CHALLENGES[ch]); startMusic(); buzz(20)

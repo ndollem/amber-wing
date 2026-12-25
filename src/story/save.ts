@@ -27,3 +27,5 @@ export const flown = (id: MissionId) => data.flown?.[id] ?? (data.m[id] ? 1 : 0)
 export function markFlown(id: MissionId) { (data.flown ??= {})[id] = flown(id) + 1; store() }
 export const reached = (id: MissionId) => data.part?.[id] ?? 0
 export function markPart(id: MissionId, n: number) { if (n > reached(id)) { (data.part ??= {})[id] = n; store() } }
+/** pemain ini sudah pernah menonton atau memainkan sesuatu di cerita */
+export const progressed = () => data.seen.length > 0 || Object.keys(data.m).length > 0

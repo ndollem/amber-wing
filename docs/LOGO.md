@@ -4,8 +4,7 @@ Logo resmi terpasang sejak 2026-12-25. Sumbernya `manga/logo/resmi/` di branch `
 
 | Tempat | Aturan tinggi | Di HP 863 x 360 | Foto |
 |---|---|---|---|
-| Layar judul | sisa tinggi sesudah teks dan dua tombol, 56 sampai 230 px | 425 x 124 | [HP](logo/judul-hp.webp), [kecil](logo/judul-kecil.webp), [lebar](logo/judul-lebar.webp) |
-| Penutup Prolog | 38% tinggi layar atau 20% lebarnya | 468 x 137 | [HP](logo/prolog-hp.webp), [kecil](logo/prolog-kecil.webp), [lebar](logo/prolog-lebar.webp) |
+| Layar judul | sisa tinggi sesudah tombol, 56 sampai 230 px | 512 x 150 | [HP](logo/judul-hp.webp), [kecil](logo/judul-kecil.webp), [lebar](logo/judul-lebar.webp) |
 | Penutup Prolog format lembar lama | sama | 468 x 137 | [HP](logo/lama-hp.webp), [kecil](logo/lama-kecil.webp), [lebar](logo/lama-lebar.webp) |
 | Layar muat | 24% tinggi layar, 64 sampai 170 px | 296 x 86 | [HP](logo/muat-hp.webp), [kecil](logo/muat-kecil.webp), [lebar](logo/muat-lebar.webp) |
 | Akhir Fase 1 (hasil 1.5) | 44 sampai 110 px | 226 x 66 | [HP](logo/fase1-hp.webp), [kecil](logo/fase1-kecil.webp), [lebar](logo/fase1-lebar.webp) |
@@ -14,6 +13,8 @@ Logo resmi terpasang sejak 2026-12-25. Sumbernya `manga/logo/resmi/` di branch `
 | Ikon tab halaman | 32 x 32 dan SVG, ditambah 180 x 180 untuk layar utama iPhone | | [contoh](logo/ikon-tab.webp) |
 | Kredit | Layarnya belum ada. Kalau dibuat, pakai `logo()` | | |
 | Ikon aplikasi Android | Aplikasinya belum dibuat. Berkasnya disimpan di `android/ikon/` | | |
+
+Penutup Prolog tidak lagi memakai logo sejak versi cutscene 2026-12-25, atas catatan pemilik game. Pemutar format lembar lama masih bisa menampilkannya.
 
 ## Aturan
 - Kode memakainya lewat `src/logo.ts`: `logo()` untuk yang mendatar, `emblem()` untuk lambang di tempat yang lebih sempit dari 160 px. Besarnya hanya diatur lewat tinggi di CSS, supaya proporsinya tetap.

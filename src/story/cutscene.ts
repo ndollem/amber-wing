@@ -46,7 +46,7 @@ const DARK = ['0-prolog', '1.2-buka', '1.3-tutup', '1.4-tutup', '2.1-tutup', '2.
 
 const HOLD = 700
 /** selesai saat adegan habis atau dilewati (tombol Lewati, atau tahan layar). Hasilnya false kalau pemutarnya gagal dan `strict`; tanpa strict adegannya diulang sebagai teks */
-export function playCutscene(id: CutsceneId, layer: HTMLElement, life: AbortSignal, { free = true, /** tombol Lewati tampil, walaupun sentuhan di layar belum boleh melompati apa pun */ skippable = free, strict = false, stay = false }: { free?: boolean; skippable?: boolean; strict?: boolean; stay?: boolean } = {}): Promise<boolean> {
+export function playCutscene(id: CutsceneId, layer: HTMLElement, life: AbortSignal, { free = true, /** tombol Lewati tampil, walaupun sentuhan di layar belum boleh melompati apa pun */ skippable = free, strict = false, stay = false, /** tombol keluar dari cerita ke daftar misi */ leave }: { free?: boolean; skippable?: boolean; strict?: boolean; stay?: boolean; leave?: () => void } = {}): Promise<boolean> {
   return new Promise(done => {
     const stop = new AbortController(), root = document.createElement('div'), skip = document.createElement('button'), { signal } = stop
     let timer = 0, good = true
@@ -58,6 +58,7 @@ export function playCutscene(id: CutsceneId, layer: HTMLElement, life: AbortSign
     lang.addEventListener('pointerdown', e => e.stopPropagation(), { signal }); lang.addEventListener('click', e => { e.stopPropagation(); setLang(currentLang() === 'id' ? 'en' : 'id'); lang.blur() })
     layer.replaceChildren(root, lang); layer.classList.add('on')
     if (skippable) layer.append(skip)
+    if (leave) { const b = document.createElement('button'); b.className = 'cs-back'; b.type = 'button'; tombolKecil(b, 'menu', 'story.list'); b.addEventListener('pointerdown', e => e.stopPropagation(), { signal }); b.addEventListener('click', e => { e.stopPropagation(); leave() }); layer.append(b) }
     if (free) {
       layer.addEventListener('pointerdown', () => { clearTimeout(timer); timer = window.setTimeout(end, HOLD) }, { signal })
       for (const e of ['pointerup', 'pointercancel']) layer.addEventListener(e, () => clearTimeout(timer), { signal })

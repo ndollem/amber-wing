@@ -11,6 +11,9 @@ import { makeUniforms, setMapSize, setTheme } from './glsl'
 import { onLang, setLang, t, translate, type Lang } from './i18n'
 import { makeInput } from './input'
 import { loading, logo } from './logo'
+import { onBack } from './kembali'
+import { nextMission } from './story/missions'
+import { progressed } from './story/save'
 import { RES, makeJet } from './jet'
 import { startSheet } from './people/sheet'
 import { AMMO, castGround, makeMissiles } from './missiles'
@@ -62,13 +65,21 @@ function start(signal: AbortSignal) {
     missiles.fire(jet.group, flight.speed, aim, input.top, input.top ? null : enemies.locked)
   }
 
+  let free = false
+  /** mulai terbang bebas, atau kembali ke layar judul tanpa memuat ulang dunianya */
+  const go = (on: boolean) => {
+    free = input.used = on; if (!on) { playing = false; $('title').classList.remove('off'); input.top = input.cockpit = input.burner = false }
+    document.body.classList.toggle('di-judul', !on); document.body.classList.toggle('bebas', on)
+    if (on) { const m = $('msg'); m.textContent = t(matchMedia('(hover: hover) and (pointer: fine)').matches ? 'free.hintMouse' : 'free.hint'); m.className = 'good'; sayT = 3.5 }
+  }
   let playing = false, shown = 0, time = 0, topT = 0, cockT = 0, cock = 0, camYaw = 0, camPitch = 0, camRoll = 0, idle = 0
   const sight = new THREE.Vector2(), cockQ = new THREE.Quaternion(), cockP = new THREE.Vector3(), chaseQ = new THREE.Quaternion(), topQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0))
   const eul = new THREE.Euler(0, 0, 0, 'YXZ'), off = new THREE.Vector3(), chaseP = new THREE.Vector3(), topP = new THREE.Vector3(), aimTop = new THREE.Vector3(), crashP = new THREE.Vector3()
 
   function step(dt: number) {
     time += dt; uniforms.uTime.value = time
-    // sebelum disentuh, jet melenggang sendiri di belakang layar judul
+    // selama di layar judul, jet melenggang sendiri. Terbang bebas baru mulai lewat tombolnya
+    if (!free) input.used = false
     if (input.used && !playing) { playing = true; startMusic(); document.getElementById('title')?.classList.add('off'); beep(660, 0.09, 0.03); buzz(20) }
     if (!input.used) { idle += dt; input.x = Math.sin(idle * 0.5) * 0.35; input.y = Math.sin(idle * 0.37) * 0.12 }
     if (!threats.down) { flight.step(dt, input); if (flight.knocked) threats.bump() } else if (threats.down < 3) flight.fall(dt)
@@ -162,7 +173,7 @@ function start(signal: AbortSignal) {
   $('load').remove()
   if (q.has('q')) setQuality(num('q', 2))
   if (q.has('sim')) {
-    $('title').remove()
+    $('title').remove(); free = true; document.body.classList.remove('di-judul')
     input.used = true; input.x = num('sx', 0); input.y = num('sy', 0); input.burner = num('ab', 0) > 0; input.top = num('top', 0) > 0; input.cockpit = num('cock', 0) > 0; input.ax = flight.ax = num('ax', -Math.sin(flight.yaw) * 0.5); input.ay = flight.ay = num('ay', -Math.cos(flight.yaw) * 0.5)
     const n = Math.round(num('sim', 0) * 60), rollAt = n - Math.round(num('roll', -1) * 60)
     // fire=2.5,1 : tembak pada 2.5 dan 1 detik sebelum gambar diambil
@@ -200,6 +211,9 @@ function start(signal: AbortSignal) {
     document.body.dataset.ready = JSON.stringify({ clear: +clear.toFixed(1), maxY: +maxY.toFixed(0), maxPitch: +maxTurn.toFixed(2), speed: +flight.speed.toFixed(0), fired: missiles.fired, hits: missiles.hits, miss: +missiles.miss.toFixed(1), over12: missiles.over12, foe: threats.stats, hp: threats.hp, downs: enemies.downs, enemyClear: +enemyClear.toFixed(0), dashMs: +dashMs.toFixed(2), yaw: +flight.yaw.toFixed(2) })
     return
   }
+  go(false); $('to-free').addEventListener('click', () => go(true), { signal }); $('menu').addEventListener('click', () => go(false), { signal })
+  const back = () => { if (!panel.hidden) { panel.hidden = true; return true } if (!free) return false; go(false); return true }
+  onBack(back, signal); addEventListener('keydown', e => { if (e.code === 'Escape' && !e.repeat) back() }, { signal }); signal.addEventListener('abort', () => document.body.classList.remove('di-judul', 'bebas'))
   let slow = 0, quality = 2, last = performance.now(), frames = 0, mark = last
   requestAnimationFrame(function frame(now) {
     if (signal.aborted) return
@@ -223,18 +237,21 @@ function start(signal: AbortSignal) {
 /** buka satu mode; mode sebelumnya dilepas dulu. Tanpa muat ulang halaman, supaya jalan juga dari berkas lokal */
 let life = new AbortController()
 type Mode = 'bebas' | 'ngarai' | 'cerita'
-function open(mode: Mode) {
+function open(mode: Mode, how?: 'lanjut' | 'daftar') {
   life.abort(); life = new AbortController()
   const canyon = mode === 'ngarai', story = mode === 'cerita', { signal } = life, home = () => open('bebas')
   loading(t(canyon ? 'load.canyon' : story ? 'load.story' : 'load.islands'))
   document.body.classList.toggle('mode-ngarai', canyon); document.body.classList.toggle('mode-cerita', story)
   $('logo').firstChild ?? $('logo').append(logo()); $('title').classList.remove('off'); $('msg').textContent = ''; $('panel').hidden = true; $('cockpit').style.display = 'none'
-  $('to-canyon').addEventListener('click', () => open('ngarai'), { signal }); $('to-story').addEventListener('click', () => open('cerita'), { signal })
+  $('to-canyon').addEventListener('click', () => open('ngarai'), { signal }); $('to-list').addEventListener('click', () => open('cerita', 'daftar'), { signal })
+  // tombol utama selalu menunjuk langkah berikutnya: pemain baru, pemain yang di tengah cerita, atau yang sudah tamat
+  const next = nextMission(), fresh = !progressed(), start1 = $('to-story'); start1.addEventListener('click', () => open('cerita', next ? 'lanjut' : 'daftar'), { signal })
+  onLang(() => { start1.children[0].textContent = t(!next ? 'title.all' : fresh ? 'title.new' : 'title.next'); start1.children[1].textContent = !next ? t('title.all.d') : fresh ? t('title.new.d') : `${next.id} ${t(`m${next.id}`)}` }, signal)
   setTheme('senja')
   if (canyon) setMapSize(MAP, HAZE_AT, SHADE); else setMapSize(12288)
   setQuality(2); setDune(0)
   // beri browser kesempatan menampilkan teks loading sebelum dunia dihitung
-  requestAnimationFrame(() => setTimeout(() => { if (!signal.aborted) canyon ? startCanyon(signal, home) : story ? startStory(signal, home) : start(signal) }, 30))
+  requestAnimationFrame(() => setTimeout(() => { if (!signal.aborted) canyon ? startCanyon(signal, home) : story ? startStory(signal, home, how) : start(signal) }, 30))
 }
 pasangTombol(); translate()
 for (const b of document.querySelectorAll<HTMLElement>('#pick-lang button')) b.addEventListener('click', () => setLang(b.dataset.lang as Lang))

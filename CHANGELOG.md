@@ -4,6 +4,13 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Cutscene lengkap sampai 1.5, layar awal yang jelas, dan jalan kembali di mana-mana
+- Cutscene bergerak Prolog sampai penutup 1.5 terpasang (sesi manga, 9194bd1), dan bersambung tanpa layar muat di antaranya. Prolog tidak lagi ditutup dengan logo, atas catatan pemilik game.
+- Layar judul sekarang hanya berisi pilihan. Satu tombol hijau selalu menunjuk langkah berikutnya: "Mulai cerita" untuk pemain baru, "Lanjutkan cerita" dengan nama misinya, lalu "Cerita" kalau semuanya tamat. Di bawahnya Daftar misi, Terbang bebas, dan Tantangan ngarai. Tombol terbang baru muncul sesudah memilih.
+- Tujuan misi tampil di sudut layar saat mulai terbang di alur pertama, dan bisa dibaca lagi di layar jeda.
+- Misi 1.1 mengajari satu per satu: geser jari (dengan contoh geraknya), ke penanda kuning, lalu tahan Roll bersamaan dengan saran Sekar. Tiap petunjuk hilang begitu dilakukan. Kesulitannya tidak berubah.
+- Setiap layar punya jalan kembali: tombol Menu di terbang bebas, tombol Daftar misi di cutscene dan layar hasil, serta Menu awal di jeda, daftar misi, dan ngarai. Tombol kembali HP mundur satu langkah: menutup panel Suara, menjeda penerbangan, atau kembali ke layar sebelumnya.
+
 ### Cerita tanpa putus, dua bahasa, tanpa kalimat berulang
 - Pertama kali dimainkan, cerita berjalan terus: Prolog, pembuka 1.1, terbang, penutup, pembuka 1.2, sampai penutup 1.5. Tidak ada lembar misi atau layar hasil di tengahnya. Bintang tiap misi tampil sebagai pita kecil, dan gambar terakhir penutup menutupi pergantian ke misi berikutnya. Lembar misi dan layar hasil tetap ada saat misi dipilih lagi dari daftar.
 - Prolog sampai 1.5 dihitung sebagai adegan baru setelah versi bergeraknya terpasang, jadi diputar lagi walaupun versi lamanya pernah ditonton.

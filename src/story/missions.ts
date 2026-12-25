@@ -9,6 +9,7 @@ import { load as loadM23 } from './m23/main'
 import { load as loadM24 } from './m24/main'
 import type { Key } from '../i18n'
 import type { Level } from '../difficulty'
+import { progress } from './save'
 import { load as loadM11 } from './m11/main'
 import { load as loadM12 } from './m12/main'
 import type { Code } from './naskah.gen'
@@ -44,6 +45,8 @@ export const MISSIONS: Mission[] = [
   { id: '1.4', load: loadM14, seamless: true }, { id: '1.5', load: loadM15, seamless: true, secret: true },
   { id: '2.1', load: loadM21 }, { id: '2.2', load: loadM22 }, { id: '2.3', load: loadM23 }, { id: '2.4', load: loadM24, secret: true, parts: 3 },
 ]
+/** misi pertama yang belum tamat */
+export const nextMission = () => MISSIONS.find(m => m.load && !progress(m.id)) ?? null
 export const phaseOf = (id: MissionId) => id[0] as '1' | '2'
 /** masa uji: semua misi bisa dibuka tanpa menamatkan misi sebelumnya. Kembalikan ke false sebelum rilis */
 export const OPEN_ALL = true
