@@ -359,3 +359,10 @@ Semua sembilan misi bisa dimainkan dari awal sampai tamat. 2.4 dinilai ok oleh p
 **Beban gambar.** Segitiga naik 8 sampai 9% (1.1: 253 ribu menjadi 276 ribu) dan panggilan gambar naik sekitar 12. Kelancaran di browser uji hampir sama (mode bebas dan 2.4: 9,3 menjadi 9,0 gambar per detik; 1.1 dan 1.4 tetap). Belum diukur di HP.
 
 **Tes.** Langkah Roll di tes `gilang` kadang gagal di mesin yang sibuk, karena ketukannya datang sesudah kesempatan membalas habis. Ketukannya dimajukan. Kode 2.1 tidak berubah.
+
+### Hanggar satu lembar blueprint (2026-12-25)
+**Yang dibuat.** Commit 8040384 dari `claude/peaceful-fermi-dek7kz` digabungkan. Hanya halaman Hanggar yang berubah, kode misi tidak.
+
+**Diuji.** Hanggar (18 pemeriksaan, termasuk pesawat yang terbuka sesudah diterbangkan) dan awal semua misi, 1.1 sampai 2.4. Tata letaknya dilihat di 863x360, 667x330, 1440x860, dan layar tegak. Di layar kecil daftar pesawat di bawah digeser ke samping.
+
+**Belum beres.** Isi spesifikasi dan keunggulan masih teks contoh, belum disetujui sebagai fakta cerita.

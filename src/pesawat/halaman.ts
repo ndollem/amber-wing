@@ -5,7 +5,7 @@ import refAlap from '../../docs/pesawat/ref-alap.webp?inline'
 import refPipit from '../../docs/pesawat/ref-pipit.webp?inline'
 
 const { list, shoot, blueprint } = panggung(), of = (id: string) => list.find(p => p.id === id)!
-const gl = new THREE.WebGLRenderer({ antialias: false }); gl.setPixelRatio(1)
+const gl = new THREE.WebGLRenderer({ antialias: false, alpha: true }); gl.setPixelRatio(1)
 
 // --- isi halaman
 interface Plane { id: string; name: string; who: string; ref?: [string, string]; change: string[]; why: string }
