@@ -178,13 +178,38 @@ LANGIT_ = [
  ('L0', 44.32, 44.74, ('potong', 0), [(0, (961, 836, 660)), (.42, (961, 836, 660))], [], [(44.32, 'Klik. Visornya menutup.', '')]),
  ('L9', 44.74, 48.35, ('potong', 0), [(0, (1329, 836, 660)), (.8, (1329, 836, 660)), (3.61, (1322, 830, 540))], [(0, .5, .35)], [(44.74, 'Klik. Visornya menutup.', '')]),
 ]
+# ---------- panel pengganti dari CX: dokternya satu orang yang sama, dan Bayu bercerita dengan mulut kecil ----------
+def tambahan():
+    """satu halaman dari dua lembar CX: panel 1 sampai 3 dari tambahan/tambahan-1.png, panel 4 dari 1.3/tambahan.png"""
+    a = np.array(Image.open(f'{D}/../tambahan/tambahan-1.png').convert('RGB')); b = np.array(Image.open(f'{D}/tambahan.png').convert('RGB')); a[510:, 768:] = b[510:, 768:]; return a
+BENTUK |= {'T1': [(25, 23), (757, 23), (757, 499), (25, 499)], 'T2': [(780, 23), (1512, 23), (1512, 499), (780, 499)], 'T3': [(25, 523), (757, 523), (757, 1000), (25, 1000)], 'T4': [(780, 523), (1512, 523), (1512, 1000), (780, 1000)]}
+P |= {
+'T1': dict(jarum=[(114, 111), (119, 112), (103, 141), (98, 140)], dokter=[(300, 145), (303, 135), (314, 128), (326, 129), (335, 140), (335, 156), (328, 172), (334, 186), (341, 230), (349, 340), (346, 348), (334, 352), (334, 394), (346, 400), (340, 422), (298, 420), (296, 400), (298, 354), (285, 346), (288, 262), (274, 225), (277, 200), (290, 178), (304, 168)]),
+'T2': dict(kanan=[(1239, 141), (1290, 146), (1304, 135), (1335, 108), (1405, 76), (1428, 82), (1436, 96), (1451, 106), (1453, 130), (1465, 160), (1467, 178), (1507, 215), (1507, 440), (1478, 420), (1412, 366), (1390, 345), (1376, 236), (1330, 214), (1322, 222), (1324, 330), (1350, 400), (1346, 440), (1330, 464), (1262, 464), (1240, 445), (1222, 400), (1213, 320), (1213, 270), (1226, 190)], kiri=[(822, 175), (822, 150), (845, 125), (880, 70), (905, 45), (950, 32), (1000, 46), (1040, 72), (1049, 110), (1044, 136), (1127, 138), (1118, 320), (1116, 390), (1106, 436), (1085, 464), (1000, 464), (990, 420), (985, 440), (965, 462), (850, 462), (838, 420), (872, 340), (890, 205), (836, 260), (826, 220)]),
+'T3': dict(papan=[(58, 990), (64, 966), (135, 962), (138, 915), (152, 878), (178, 856), (204, 850), (196, 812), (204, 800), (222, 802), (238, 845), (262, 888), (290, 892), (298, 912), (280, 938), (305, 918), (340, 916), (355, 940), (385, 948), (392, 944), (470, 942), (494, 996), (58, 996)], dokter=[(226, 680), (224, 660), (240, 640), (240, 600), (280, 560), (340, 535), (450, 540), (520, 580), (548, 620), (566, 660), (560, 700), (640, 690), (700, 700), (752, 720), (752, 996), (120, 996), (130, 940), (270, 850), (290, 800), (350, 770), (320, 730), (290, 725), (250, 715)]),
+'T4': dict(tangan=[(846, 996), (852, 978), (880, 960), (930, 948), (985, 950), (1030, 936), (1066, 940), (1098, 934), (1120, 905), (1150, 882), (1180, 868), (1184, 878), (1210, 876), (1254, 882), (1260, 890), (1270, 898), (1268, 908), (1270, 920), (1262, 928), (1256, 934), (1254, 942), (1200, 966), (1160, 975), (1125, 984), (1100, 996)])}
+LAIN |= {'T1': dict(celah=2, garis=3, persis=['jarum'], lebih=1, tutup=[('mulus', [(94, 108), (122, 108), (122, 146), (94, 146)], (96, 72, 112, 84))]),
+'T2': dict(celah=3, garis=3, persis=['kanan'], tutup=[('warna', [(1200, 60), (1510, 60), (1510, 470), (1200, 470)], (184, 158, 200)), ('warna', [(1300, 60), (1510, 60), (1510, 215), (1440, 190), (1330, 150)], (232, 208, 224))]),
+'T3': dict(celah=6, garis=3, isi='halus', garis_luar=['dokter']),
+'T4': dict(celah=2, garis=3, persis=['tangan'], garis_luar=['tangan'], tutup=[('ubin', [(1000, 860), (1290, 860), (1290, 996), (1000, 996)], (1010, 905, 1070, 932)), ('mulus', [(1140, 868), (1290, 868), (1290, 968), (1140, 968)], (1300, 850, 1312, 862)), ('ubin', [(840, 930), (1000, 930), (1000, 996), (840, 996)], (900, 925, 950, 940)), ('gores', [(1188, 870), (1190, 962)], (34, 22, 58), 3), ('salin', [(1112, 890), (1138, 890), (1138, 996), (1112, 996)], (2, -44)), ('gores', [(1000, 930), (1003, 960), (1076, 948)], (34, 22, 58), 3)])}
+KEPALA_T4 = [(940, 527), (1270, 527), (1270, 700), (1256, 756), (1190, 745), (1130, 758), (1080, 735), (1000, 806), (970, 800), (975, 690)]
+H |= {
+# dokter berpindah tumpuan, kaki Bayu berayun, detik jam berjalan
+'T1': [Lt(mundur=(1.0, 1.0), badan=[([(408, 326), (437, 326), (437, 388), (408, 388)], (424, 326), dict(r=6, tempo=.5)), ([(442, 326), (478, 326), (478, 388), (442, 388)], (456, 326), dict(r=-5, tempo=.43))]), Lp('jarum', 0, piv=(116.5, 109), kunci=[q for i in range(8) for q in (dict(t=round(i + .0, 2), r=6 * i), dict(t=round(i + .85, 2), r=6 * i), dict(t=round(i + .93, 2), r=6 * i + 6, lengkung='cepat'))]), Lp('dokter', 0, piv=(322, 420), kunci=kt((0, dict(r=-.8)), (1.6, dict(r=-.8)), (2.6, dict(r=1.0)), (4.6, dict(r=1.0)), (5.6, dict(r=-.4)), (7.72, dict(r=-.4))), hidup=[dict(jenis='napas', kuat=.3, tempo=.25)])],
+# lembar ketiga baru datang di "tiga kali"
+'T2': [Lt(mundur=(1.0, 1.0)), Lp('kiri', 0, piv=(800, 300), kunci=kt((0, dict(y=8, r=1.2)), (.7, dict(y=-2, r=-.4)), (1.1, dict(y=0, r=0)), (5.4, dict(y=0, r=0)), (5.8, dict(y=-2, r=-.4)), (7.81, dict(y=0, r=0))), hidup=[PUTAR(.3, .3)]), Lp('kanan', 0, piv=(1540, 330), kunci=kt((0, dict(x=95, y=10, r=2)), (4.3, dict(x=95, y=10, r=2)), (4.85, dict(x=-3, y=-2, r=-.6, lengkung='cepat')), (5.2, dict(x=0, y=0, r=0)), (7.81, dict(x=0, y=0, r=0))), hidup=[PUTAR(.3, .27, 1)])],
+# mencondong terlalu cepat; penanya menekan papan
+'T3': [Lt(mundur=(1.0, 1.0)), Lp('dokter', 0, piv=(700, 1040), kunci=kt((0, dict(r=4, x=20)), (.35, dict(r=4, x=20)), (.85, dict(r=-1.2, x=2, lengkung='cepat')), (1.2, dict(r=0, x=5)), (2.7, dict(r=0, x=5)), (3.0, dict(r=-1.3, x=3)), (3.6, dict(r=-.6, x=4)), (5.81, dict(r=-1, x=4))), hidup=[ay(.9, .3)]), Lp('papan', 0, piv=(120, 1040), kunci=kt((0, dict(y=16)), (.4, dict(y=16)), (.9, dict(y=0)), (3.0, dict(y=0)), (3.12, dict(y=5, lengkung='jatuh')), (3.4, dict(y=1)), (5.81, dict(y=1))), hidup=[GETAR(.3)])],
+# tangannya bergerak sendiri ke saku, dan berhenti di sana selama ia bercerita
+'T4': [Lt([([(940, 690), (1010, 690), (1000, 806), (970, 806)], (995, 690)), ([(1215, 690), (1252, 690), (1252, 760), (1215, 760)], (1230, 690))], tiup(3, 1, .1, .4), mundur=(1.0, 1.0), badan=(KEPALA_T4, (1130, 800), dict(kunci=kt((0, dict(r=2.5, y=-3)), (1.6, dict(r=2.5, y=-3)), (2.6, dict(r=0, y=0)), (4.6, dict(r=-.8, y=1)), (6.4, dict(r=.4, y=0)), (8.0, dict(r=1.4, y=-1)), (9.2, dict(r=-1, y=2)), (10.31, dict(r=-1.4, y=3)))))), Lp('tangan', 0, piv=(800, 1030), kunci=kt((0, dict(r=11, x=-10)), (.3, dict(r=11, x=-10)), (.6, dict(r=11.6, x=-10)), (1.7, dict(r=-.8, x=1)), (2.1, dict(r=.3, x=0)), (2.5, dict(r=0, x=0)), (7.2, dict(r=0)), (7.6, dict(r=-.7)), (8.1, dict(r=0)), (10.31, dict(r=0))), hidup=[PUTAR(.18, .28)])],
+}
 PERIKSA_ = [
- ('P1', 0, 7.72, ('gelap', .8), [(0, J), (3.9, J), (7.72, (330, 170, .85))], [], [(0, 'Malamnya, Bayu didudukkan di ruang periksa.', ''), (3.91, 'Putih, dingin, dan satu dindingnya cermin.', '')]),
+ ('T1', 0, 7.72, ('gelap', .8), [(0, 1.0), (3.9, 1.0), (7.72, (400, 230, .8))], [], [(0, 'Malamnya, Bayu didudukkan di ruang periksa.', ''), (3.91, 'Putih, dingin, dan satu dindingnya cermin.', '')]),
  ('P2', 7.72, 14.75, ('potong', 0), [(0, J), (3.6, J), (7.03, (790, 200, .8))], [], [(7.72, 'Topi dan kacamatanya tidak mau ia lepas. Jadi kabelnya ditempel di sela-sela.', '')]),
- ('P3', 14.75, 22.56, ('potong', 0), [(0, (1190, 172, 380)), (4.3, (1188, 176, 366)), (5.4, J), (7.81, J)], [], [(14.75, '"Aneh. Kamu sudah bergerak sebelum alarmnya berbunyi.', ''), (19.35, 'Saya ulang tiga kali, hasilnya sama."', '')]),
+ ('T2', 14.75, 22.56, ('potong', 0), [(0, (985, 235, 330)), (4.3, (990, 230, 330)), (5.1, 1.0), (7.81, J)], [], [(14.75, '"Aneh. Kamu sudah bergerak sebelum alarmnya berbunyi.', ''), (19.35, 'Saya ulang tiga kali, hasilnya sama."', '')]),
  ('P4', 22.56, 38.41, ('larut', .3), [(0, J), (2.6, J), (5.0, (190, 520, .8)), (6.0, (210, 520, .8)), (7.4, J), (15.85, (380, 520, .85))], [(1.75, .35, .35)], [(22.56, 'Dokter membuka sebuah map. Terlalu tebal untuk kadet umur dua puluh tahun.', ''), (28.27, '"Di berkasmu ada catatan lama. Katanya, waktu kecil kamu pernah melihat cincin cahaya?"', '')]),
- ('P5', 38.41, 48.72, ('potong', 0), [(0, J), (3.4, J), (5.6, (800, 500, .85)), (10.31, (795, 480, .78))], [], [(38.41, 'Tangan Bayu bergerak sendiri ke saku dadanya.', ''), (40.99, '"Itu waktu saya hanyut, Dok. Umur saya baru enam tahun.', ''), (45.82, 'Orang bilang saya cuma mengigau."', '')]),
- ('P6', 48.72, 54.53, ('potong', 0), [(0, J), (.6, J), (1.3, 1.0), (5.81, (1290, 480, .85))], [], [(48.72, '"Kalau sekarang? Masih suka kelihatan?"', '')]),
+ ('T4', 38.41, 48.72, ('potong', 0), [(0, (1146, 829, .985)), (2.8, (1146, 829, .985)), (5.0, (1100, 700, .72)), (10.31, (1095, 690, .62))], [], [(38.41, 'Tangan Bayu bergerak sendiri ke saku dadanya.', ''), (40.99, '"Itu waktu saya hanyut, Dok. Umur saya baru enam tahun.', ''), (45.82, 'Orang bilang saya cuma mengigau."', '')]),
+ ('T3', 48.72, 54.53, ('potong', 0), [(0, (380, 740, 1.0)), (1.2, (380, 740, .98)), (5.81, (380, 690, .8))], [], [(48.72, '"Kalau sekarang? Masih suka kelihatan?"', '')]),
  ('P2b', 54.53, 57.97, ('potong', 0), [(0, (815, 190, .9)), (3.44, (800, 170, .75))], [], [(54.53, '"Nggak pernah lagi, Dok. Memangnya kenapa?"', '')]),
  ('P7', 57.97, 63.08, ('potong', 0), [(0, J), (2.3, J), (5.11, 1.0)], [], [(57.97, 'Dokter tidak menjawab. Ia melirik cermin, sekejap saja.', '')]),
  ('P8', 63.08, 69.72, ('larut', .7), [(0, (690, 800, .72)), (2.6, (700, 805, .75)), (4.6, J), (6.64, J)], [], [(63.08, 'Di balik cermin itu ada ruangan gelap.', ''), (66.08, 'Dan seseorang yang sejak tadi berdiri di sana.', '')]),
@@ -194,10 +219,10 @@ PERIKSA_ = [
 
 if __name__ == '__main__':
     L = f'{D}/lapisan'; os.makedirs(L, exist_ok=True); [os.remove(f'{L}/{k}.json') for k in BENTUK if LAIN[k].get('latar') and os.path.exists(f'{L}/{k}.json')]  # potongan sendiri selalu dibuat ulang
-    Image.fromarray(LANGIT).save(f'{L}/halaman-langit.png'); Image.fromarray(PERIKSA).save(f'{L}/halaman-periksa.png')
+    Image.fromarray(LANGIT).save(f'{L}/halaman-langit.png'); Image.fromarray(PERIKSA).save(f'{L}/halaman-periksa.png'); Image.fromarray(tambahan()).save(f'{L}/halaman-tambahan.png')
     en = {(m, q['id']): q['en'] for m in ('buka', 'tutup') for p in json.load(open(f'{D}/../../daftar-cutscene.json'))['cutscene'][f'1.3-{m}']['panel'] for q in p['subtitle']}
     for bagian, n, urut in (('buka', 'halaman-langit', LANGIT_), ('tutup', 'halaman-periksa', PERIKSA_)):
-        out = susun(n, urut, L, BENTUK, P, LAIN, H)
+        out = susun(n, [q for q in urut if q[0][0] != 'T'], L, BENTUK, P, LAIN, H) + (susun('halaman-tambahan', [q for q in urut if q[0][0] == 'T'], L, BENTUK, P, LAIN, H) if any(q[0][0] == 'T' for q in urut) else []); out.sort(key=lambda p: p['mulai'])
         for p in out:
             for q in p['subtitle']: q['en'] = en[bagian, q['id']]
         for a, b in zip(out, out[1:]): assert abs(a['selesai'] - b['mulai']) < .01, (a['kode'], b['kode'])
