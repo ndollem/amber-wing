@@ -1,14 +1,13 @@
-Amber Wing, misi 1.3 "Tiga Lawan Satu": 2 halaman manga dinamis, 18 panel.
+Amber Wing, misi 1.3: SATU lembar panel pengganti.
 
 BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
 Kalau push ditolak karena sesi lain sudah lebih dulu, gabungkan origin/codex/manga lalu push lagi. Jangan force push. Jangan menyentuh folder misi lain.
 
-GAMBAR 1, kerjakan ini saja: manga/fase-1/1.3/halaman-periksa-prompt.txt -> manga/fase-1/1.3/halaman-periksa.png
+KERJAKAN INI SAJA: manga/fase-1/1.3/tambahan-prompt.txt -> manga/fase-1/1.3/tambahan.png
 Lalu BERHENTI dan tunjukkan gambarnya. Tunggu penilaianku.
 
-GAMBAR 2, SUDAH ADA, jangan dibuat ulang tanpa diminta: manga/fase-1/1.3/halaman-langit-prompt.txt -> manga/fase-1/1.3/halaman-langit.png
-Dikerjakan ulang hanya kalau aku menulis "ulang langit". Bentuk dan cat pesawatnya sudah ditetapkan, lihat berkas promptnya.
+SUDAH JADI, JANGAN DIBUAT ULANG DAN JANGAN DIUBAH: 2 halaman yang sudah ada (halaman-langit.png dan halaman-periksa.png), semua gambar di manga/desain/, dan semua isi folder lapisan/.
 
 ATURAN
-- Satu gambar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.
-- Baca hanya berkas ini, berkas prompt gambar yang dikerjakan, dan gambar acuannya.
+- Satu gambar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di berkas promptnya.
+- Baca hanya berkas ini, berkas promptnya, dan gambar acuannya.

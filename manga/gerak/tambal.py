@@ -96,12 +96,24 @@ def mimbar():
 def hormat():
     """1.5 hormat panel 3: ban amber di lengan kanan Bayu menjadi ungu seperti lengannya (bannya di lengan kiri)"""
     a = buka('1.5/halaman-hormat'); f = a.astype(int); m = lp.poli(UK, [(1318, 268), (1345, 248), (1385, 248), (1428, 262), (1428, 306), (1400, 300), (1360, 300), (1330, 316), (1318, 316)]) & (f[..., 0] > 95) & (f[..., 0] - f[..., 2] > 45); m = lp.gemuk(m, 4) & lp.poli(UK, [(1331, 230), (1412, 230), (1417, 330), (1331, 330)]); d = lp.poli(UK, [(1331, 205), (1412, 205), (1417, 348), (1331, 348)])
-    b = lp.isi_arah(a, m, d, lambda y, x: (.03, 1), 120); a[m] = b[m]; return a  # lipatan lengannya diteruskan dari atas ke bawah
+    b = lp.isi_arah(a, m, d, lambda y, x: (.03, 1), 120); a[m] = b[m]; return kain_sekar(np.array(a))  # lipatan lengannya diteruskan dari atas ke bawah
+
+def kain_sekar(a):
+    """jas dan dasi Sekar di halaman hormat menjadi jaket lapangan yang salah kancing, sama dengan panel 2 halaman mimbar"""
+    f = a.astype(int); R = np.random.default_rng(4).integers(-3, 4, UK)[..., None]
+    for q, kancing in (([(1147, 226), (1157, 230), (1163, 257), (1200, 240), (1174, 292), (1160, 312), (1146, 334), (1136, 322), (1140, 262)], [(1151, 268), (1163, 283), (1147, 305)]), ([(1232, 936), (1262, 960), (1276, 934), (1296, 926), (1286, 950), (1276, 975), (1270, 1022), (1250, 1022), (1244, 975)], [(1262, 975), (1255, 994)])):
+        d = lp.poli(UK, q); baju = d & ((f[..., 2] > 140) & (f[..., 0] > 170) & (f[..., 1] > 110)); dasi = d & (f.sum(2) < 175) & lp.gemuk(baju, 14); dasi = cv2.morphologyEx(dasi.astype(np.uint8), cv2.MORPH_OPEN, lp.bulat(3)) > 0; m = lp.gemuk(baju, 1) & d | dasi; a[m] = np.clip(np.array((116, 62, 108)) + R[m] + np.where(((np.mgrid[0:1024, 0:1536].sum(0) // 2) % 2)[m][:, None] == 0, 5, -5), 0, 255)
+        for x, y in kancing: cv2.circle(a, (x, y), 4, (36, 20, 52), -1); cv2.circle(a, (x, y), 3, (240, 172, 66), -1); a[y - 2:y, x - 2:x] = (255, 224, 140)
+    return a
 
 def kerah():
     """1.5 kerah di mimbar: panel 6 halaman cermin dipakai lagi di lapangan upacara, dengan langit amber di belakangnya"""
     a = buka('1.5/halaman-cermin'); f = a.astype(np.float32); p = lp.poli(UK, [(26, 699), (564, 691), (496, 1001), (26, 1002)]); w = np.median(f[715:790, 40:90].reshape(-1, 3), 0); m = p & (np.abs(f - w).max(2) < 15); lab, n = lp.nd.label(m); u = lp.nd.sum(m, lab, range(1, n + 1)); m = np.isin(lab, 1 + np.nonzero(u > 500)[0]) & ~lp.poli(UK, [(200, 780), (520, 780), (520, 1002), (200, 1002)]); m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, lp.bulat(2)) > 0
-    yy = np.mgrid[0:1024, 0:1536][0]; langit = np.array([246, 196, 128.]) + (yy[..., None] - 700) / 300 * np.array([4, 6, 8.]); f[p & ~m] *= [1.06, 1.0, .92]; f[m] = langit[m]; return np.clip(f, 0, 255).astype(np.uint8)
+    yy = np.mgrid[0:1024, 0:1536][0]; langit = np.array([246, 196, 128.]) + (yy[..., None] - 700) / 300 * np.array([4, 6, 8.]); f[p & ~m] *= [1.06, 1.0, .92]; f[m] = langit[m]; f = np.clip(f, 0, 255).astype(np.uint8)
+    tangan = p & ~m & (f[..., 0] > 190) & (f[..., 1] < 235) & lp.poli(UK, [(26, 790), (300, 790), (300, 1004), (26, 1004)]); f[m & lp.gemuk(tangan, 2)] = (34, 20, 46)  # garis tepi tangan utuh di depan langit terang
+    # seragam upacara Raka: ungu bertepi emas, tanpa daun
+    q = lp.poli(UK, [(256, 816), (300, 822), (326, 828), (331, 840), (350, 825), (390, 811), (430, 800), (480, 788), (540, 786), (538, 812), (512, 899), (430, 916), (350, 938), (331, 944), (312, 950), (310, 846), (256, 836)]); g = f.astype(int); merah = q & (g[..., 0] - g[..., 1] > 70) & (g[..., 1] < 125); t = np.clip((g[..., 0] - 120) / 130, 0, 1)[..., None]; f[merah] = (np.array((150, 92, 44)) * (1 - t) + np.array((250, 190, 84)) * t)[merah]
+    daun = lp.poli(UK, [(374, 824), (482, 824), (482, 920), (374, 920)]) & (g[..., 0] > 150) & (g[..., 1] > 90); daun = lp.gemuk(daun, 4) & q; y, x = np.nonzero(daun); w = f[lp.poli(UK, [(355, 850), (385, 850), (385, 868), (355, 868)])].reshape(-1, 3); f[y, x] = w[(y * 7 + x * 3) % len(w)]; return f
 
 if __name__ == '__main__':
     H = sys.argv[1]
