@@ -384,7 +384,7 @@ Semua sembilan misi bisa dimainkan dari awal sampai tamat. 2.4 dinilai ok oleh p
 ### Prolog sampai 1.5 tanpa putus, tahap 1 (2026-12-25)
 Belum diterbitkan. Tahap 2 menunggu 1.3, 1.4, dan 1.5 bertanda `siap` di `claude/dazzling-ritchie-0w5tpo`.
 
-**Kalimat berulang yang ditemukan.** Dibandingkan: 49 baris radio 1.1 sampai 1.5, lembar misi, versi teks cutscene, dan subtitle cutscene di 9f743c0 (termasuk 1.3 sampai 1.5 yang belum `siap`), dalam dua bahasa.
+**Kalimat berulang yang ditemukan.** Dibandingkan: 58 baris radio 1.1 sampai 1.5, lembar misi, versi teks cutscene, dan subtitle cutscene di 9f743c0 (termasuk 1.3 sampai 1.5 yang belum `siap`), dalam dua bahasa.
 
 | Kalimat | Berulang dengan | Yang dilakukan |
 |---|---|---|
