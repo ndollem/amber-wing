@@ -58,6 +58,8 @@ const POINTS: [x: number, z: number, y: number, tag?: number | 'F'][] = [
   [9620, 3620, 120, 3], [8900, 3060, 140], [8330, 2800, 115, 4], [7760, 2880, 110], [7370, 3330, 95], [7120, 3900, 88], [7015, 4400, 85], [7090, 4900, 88],
   [7560, 5560, 86, 5], [7730, 6060, 95], [7570, 6640, 100, 6], [7650, 7230, 85], [8220, 7560, 80, 7], [8800, 7560, 62], [9350, 7530, 55, 'F'], [10000, 7480, 90], [10700, 7450, 150], [11600, 7450, 180],
 ]
+/** jarak mendatar ke garis balap */
+export const raceGap = (x: number, z: number) => toPath(x, z, POINTS.map(p => [p[0], p[1]]))
 
 export const STEP = 10
 export interface Line { n: number; x: Float32Array; y: Float32Array; z: Float32Array; yaw: Float32Array; /** kelengkungan bertanda: + = ke kiri */ bend: Float32Array; /** 0 lurus .. 1 tikungan */ corner: Float32Array; gates: Gate[]; finish: number }

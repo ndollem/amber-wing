@@ -5,11 +5,13 @@ import { level as savedLevel } from '../../difficulty'
 import type { Input } from '../../flight'
 import { t } from '../../i18n'
 import { makeJet } from '../../jet'
+import { EKOR } from '../../pesawat/bentuk'
 import { beep, buzz, danger, flareSound, flyby, hurtSound, launch, startMusic } from '../../sound'
 import { $ } from '../../stage'
 import { heightAt } from '../../world'
 import { RUNWAY, academy, cleared } from '../m11/course'
 import type { Rival } from '../m11/race'
+import { denah } from '../m11/bangunan'
 import { airfield } from '../m11/view'
 import { inMirror, makeMirror } from '../mirror'
 import type { MissionHost, MissionStage } from '../missions'
@@ -19,16 +21,16 @@ import { makeRig, put } from '../rig'
 import { Duel, HP, LAST, TURN } from './duel'
 import { HABITS, makePilot } from './pilot'
 
-const PAINT: Record<Rival, string> = { raka: '#e0341f', togar: '#3f93c9', gilang: '#f2c230' }, NAME: Record<Rival, string> = { raka: 'Raka', togar: 'Togar', gilang: 'Gilang' }
+const PAINT: Record<Rival, string> = EKOR, NAME: Record<Rival, string> = { raka: 'Raka', togar: 'Togar', gilang: 'Gilang' }
 
 export function load(host: MissionHost): MissionStage | null {
   const { radio, signal } = host, q = new URLSearchParams(location.search), num = (k: string, d: number) => Number(q.get(k) ?? d)
   let mode: 'latar' | 'main' = 'latar', out = 0, beepT = 0, lit = 0, inside = false, half = false, taught = false, alarm = false
   const duel = new Duel(savedLevel()), cold = new PipitEngine() // Alap baru: mesinnya tidak kepanasan
-  const rig = makeRig(host, { shape: academy, bare: cleared, skin: 'alap', size: 1.75, flight: () => duel.f, canRoll: () => mode === 'main' && duel.phase === 'terbang', rolled: () => duel.rolled(), flare, urgent: () => (duel.near?.tti ?? 9) < 2.4 })
+  const plan = denah(cleared), rig = makeRig(host, { shape: academy, bare: cleared, plan, skin: 'alap', size: 1.75, flight: () => duel.f, canRoll: () => mode === 'main' && duel.phase === 'terbang', rolled: () => duel.rolled(), flare, urgent: () => (duel.near?.tti ?? 9) < 2.4 })
   if (!rig) return null
   const { scene, uniforms, jet, fx, input, msg, say } = rig, hud = $('ms-hud'), mirror = makeMirror(scene, uniforms, [scene.children[0], scene.children.find(o => o.renderOrder === 2)!]) // langit, laut
-  makeProps(scene, uniforms, airfield())
+  makeProps(scene, uniforms, airfield(!!plan))
   const jets = duel.seniors.map(s => { const j = makeJet(scene, uniforms, 'senior', PAINT[s.who]); j.group.scale.setScalar(2.3); inMirror(j.group); return j })
   const pool = Array.from({ length: 4 }, () => { const m = jet.buildMissile(); m.scale.setScalar(2.6); m.visible = false; inMirror(m); scene.add(m); return { m, id: -1, puff: 0 } })
   let sparks: { pos: THREE.Vector3; vel: THREE.Vector3; t: number }[] = []

@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { onScreen } from '../enemies'
 import { damp, lerp, type Flight } from '../flight'
 import { makeFx } from '../fx'
+import type { Rencana } from '../bangunan'
 import { makeUniforms, setMapSize, setTheme, type Theme } from '../glsl'
 import { t } from '../i18n'
 import { makeInput } from '../input'
@@ -21,7 +22,7 @@ export const FOV = 58
 export const put = (id: string, text: string) => { const n = $(id); if (n.textContent !== text) n.textContent = text }
 
 export interface RigSetup {
-  shape: Shape; bare?: Bare; skin?: Skin; /** warna ekor */ tail?: string; size?: number; theme?: Theme; /** tinggi lautan pasir kelabu, misi 2.2 */ dune?: { h: number; x: number; z: number; r: number }
+  shape: Shape; bare?: Bare; /** bangunan pulau (contoh) */ plan?: Rencana; skin?: Skin; /** warna ekor */ tail?: string; size?: number; theme?: Theme; /** tinggi lautan pasir kelabu, misi 2.2 */ dune?: { h: number; x: number; z: number; r: number }
   /** jet pemain sekarang; berganti tiap percobaan */
   flight(): Flight
   /** true = pemain boleh roll */
@@ -40,9 +41,10 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
   if (!stage) return null
   const { renderer, el } = stage
   setTheme(set.theme ?? 'senja'); setMapSize(12288); setQuality(2); setDune(set.dune?.h ?? 0, set.dune ?? null)
-  const world = buildWorld(set.shape, set.bare), uniforms = makeUniforms(world), scene = new THREE.Scene()
+  const world = buildWorld(set.shape, set.plan?.bare ?? set.bare), uniforms = makeUniforms(world), scene = new THREE.Scene()
   makeSky(scene, uniforms); makeSea(scene, uniforms)
   const updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms, set.skin ?? 'pipit', set.tail), fx = makeFx(scene, uniforms)
+  const updateHouses = set.plan?.pasang(scene, uniforms)
   jet.group.scale.setScalar(set.size ?? 1.9); let coughing = false; setVoice((set.skin ?? 'pipit') === 'pipit' ? 'pipit' : 'jet'); signal.addEventListener('abort', () => setVoice('jet'))
   const input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), { roll: () => { if (set.canRoll() && set.flight().roll()) { whoosh(); set.rolled?.() } }, missile: () => set.missile?.(), flare: () => set.flare?.(), heading: () => set.flight().yaw, urgent: () => set.urgent?.() ?? false, noCockpit: true, noTop: !set.top }, signal)
   const eul = new THREE.Euler(0, 0, 0, 'YXZ'), off = new THREE.Vector3(), v = new THREE.Vector3(), camP = new THREE.Vector3(), camQ = new THREE.Quaternion(), said = new Set<Code>()
@@ -106,7 +108,7 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
       const f = set.flight(), fire = $('fire'); coughing = m.cough > 0
       jet.u.uBurn.value = m.cough ? 0.05 + 0.4 * Math.random() : f.burn * 0.9; jet.u.uGround.value.y = Math.max(0, heightAt(f.pos.x, f.pos.z)); uniforms.uCam.value.copy(camera.position)
       fire.className = m.cough ? 'cough' : ''; fire.style.setProperty('--heat', `${Math.round((m.cough ? 1 : m.heat) * 100)}%`)
-      updateTerrain(camera.position); renderer.render(scene, camera)
+      updateTerrain(camera.position); updateHouses?.(camera.position); renderer.render(scene, camera)
     },
     /** state: isi data-state untuk alat uji. quiet = mesin tidak berbunyi. main = turunkan kualitas kalau berat */
     run(o: { step(dt: number): void; frame(): void; quiet(): boolean; playing(): boolean; burn(): number; top?(): number; state(): object; speed: number }) {

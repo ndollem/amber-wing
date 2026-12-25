@@ -6,6 +6,7 @@ import { LAYOUT, makeCockpit, type Dash } from './cockpit'
 import { VIEW_LOW, makeEnemies } from './enemies'
 import { Flight, damp, lerp } from './flight'
 import { makeFx } from './fx'
+import { bangunan, rencana } from './bangunan'
 import { makeUniforms, setMapSize, setTheme } from './glsl'
 import { onLang, t, translate } from './i18n'
 import { makeInput } from './input'
@@ -31,9 +32,9 @@ function start(signal: AbortSignal) {
   const stage = makeStage(camera, signal, (w, h, el) => { const o = $('cockpit') as HTMLCanvasElement; o.style.width = el.style.width; o.style.height = el.style.height; cockpit.resize(w, h) })
   if (!stage) return
   const { renderer, el } = stage
-  const world = buildWorld(), uniforms = makeUniforms(world), scene = new THREE.Scene()
+  const plan = bangunan() ? rencana() : undefined, world = buildWorld(undefined, plan?.bare), uniforms = makeUniforms(world), scene = new THREE.Scene()
   makeSky(scene, uniforms); makeSea(scene, uniforms)
-  const updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms)
+  const updateHouses = plan?.pasang(scene, uniforms), updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms)
   const flight = new Flight(), input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), {
     roll: () => { if (!threats.down && flight.roll()) { whoosh(); threats.rolled() } },
     missile: shoot, flare: () => threats.flare(), heading: () => flight.yaw, urgent: () => threats.urgent,
@@ -151,7 +152,7 @@ function start(signal: AbortSignal) {
     hearts.forEach((p, i) => { p.className = i < threats.hp ? 'on' : '' }); flarePips.forEach((p, i) => { p.className = i < threats.flares ? 'on' : '' })
     $('fire').className = threats.now && !flight.rollWait ? 'now' : flight.rollWait ? 'wait' : ''
     if (enemies.downs !== shown) { shown = enemies.downs; showDowns() }
-    updateTerrain(camera.position)
+    updateTerrain(camera.position); updateHouses?.(camera.position)
     renderer.render(scene, camera)
   }
 

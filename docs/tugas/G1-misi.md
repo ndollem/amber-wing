@@ -345,3 +345,8 @@ Semua sembilan misi bisa dimainkan dari awal sampai tamat. 2.4 dinilai ok oleh p
 - Pembanding mode bebas dengan `Math.random` terkunci akan beda kalau ada objek Three.js baru, karena Three.js memakai angka acak yang sama untuk menomori objek. Pisahkan penomorannya dulu sebelum menyimpulkan ada yang berubah.
 - Langkah salam di tes `batu` gagal kalau mesinnya lambat, karena mengambil gambar di antara dua jentikan. Gambarnya sekarang diambil sesudah salam selesai.
 - Tes `manga` butuh bahan tiruan. `ambil-manga.py --uji` tidak lagi membuatnya untuk adegan yang sudah siap, jadi perlu adegan contoh yang tetap tiruan.
+
+### Loreng Alap, kaca bening Pipit, dan ekor amber Bayu (2026-12-25)
+**Yang dibuat.** Commit d0ce1c9 dari `claude/peaceful-fermi-dek7kz` digabungkan, tepat commit itu. Ekor amber Bayu berlaku juga di mode bebas dan ngarai. Contoh bangunan pulau ikut di kode, tetapi hanya tampil dengan `?bangunan=1`.
+
+**Diuji.** Tes sentuh kesembilan misi, Hanggar, dan cutscene lolos. Hasil pilot uji semua misi sama persis dengan sebelumnya. Di mode bebas dan ngarai angka terbangnya sama, hanya gambarnya yang beda karena warna ekor.

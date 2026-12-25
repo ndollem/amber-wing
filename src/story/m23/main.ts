@@ -5,6 +5,7 @@ import { onScreen } from '../../enemies'
 import type { Input } from '../../flight'
 import { t } from '../../i18n'
 import { makeJet } from '../../jet'
+import { WALET } from '../../pesawat/bentuk'
 import { makeRing } from '../../ring'
 import { beep, boom, buzz, danger, flyby, hurtSound, bird, hush, startMusic, water } from '../../sound'
 import { $ } from '../../stage'
@@ -28,11 +29,11 @@ export function load(host: MissionHost): MissionStage | null {
   const { radio, signal } = host, q = new URLSearchParams(location.search), num = (k: string, d: number) => Number(q.get(k) ?? d)
   let mode: 'latar' | 'main' = 'latar', out = 0, beepT = 0, inside = false, alarm = false, failed = false, amberT = 0, tickT = 0, warmed = false, silent = false, bank = false, brake = false, tipped = false, panel = host.scene.ready(PANEL), nice = 0, birdT = 1.5
   const run = new Sneak(savedLevel()), cold = new PipitEngine()
-  const rig = makeRig(host, { shape: karst, skin: 'walet', tail: '#ffb03a', size: 1.75, theme: 'petang', tight: true, flight: () => run.f, canRoll: () => mode === 'main' && run.phase === 'terbang' && run.tilt < 0.3, rolled: () => run.rolled(), urgent: () => (run.shot?.live ? run.shot.tti < 2.6 : false) })
+  const rig = makeRig(host, { shape: karst, skin: 'walet', tail: WALET.bayu, size: 1.75, theme: 'petang', tight: true, flight: () => run.f, canRoll: () => mode === 'main' && run.phase === 'terbang' && run.tilt < 0.3, rolled: () => run.rolled(), urgent: () => (run.shot?.live ? run.shot.tti < 2.6 : false) })
   if (!rig) return null
   const { scene, uniforms, jet, fx, input, msg, say } = rig, view = makeLabyrinth(scene, uniforms, fx), mirror = makeMirror(scene, uniforms, [scene.children[0], scene.children.find(o => o.renderOrder === 2)!]); uniforms.uClear.value = 1; for (const s of view.ships) inMirror(s)
   scene.traverse(o => { if (o.renderOrder === 1) inMirror(o) }) // tebing ikut di kaca spion: di labirin, laut lepas di belakang jet tidak masuk akal
-  const raka = makeJet(scene, uniforms, 'walet', '#e0341f'); raka.group.scale.setScalar(1.75); raka.reticle.visible = false
+  const raka = makeJet(scene, uniforms, 'walet', WALET.raka); raka.group.scale.setScalar(1.75); raka.reticle.visible = false
   const rings: Record<string, ReturnType<typeof makeRing>> = {}, ringOf = () => (rings[run.level] ??= (() => { const r = makeRing(uniforms, run.tune); r.ring.frustumCulled = false; r.ring.renderOrder = 12; r.ring.visible = false; scene.add(r.ring); return r })())
   const glow = (a: number, b: number, c: number) => new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(a, b, c, THREE.LinearSRGBColorSpace), toneMapped: false }), orb = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 2), glow(1, 0.93, 0.7)), halo = new THREE.Mesh(orb.geometry, glow(0.95, 0.62, 0.17)); halo.material.side = THREE.BackSide; halo.scale.setScalar(1.7); orb.scale.setScalar(3.2); orb.add(halo); orb.visible = false; inMirror(orb); scene.add(orb)
   const silence = (on: boolean) => { if (on !== silent) hush((silent = on)) }

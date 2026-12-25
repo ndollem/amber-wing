@@ -4,6 +4,12 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Cat Alap dan kaca Pipit
+- Keputusan pemilik game: Raka, Gilang, dan Togar memakai loreng yang sama dengan Bayu, dan pembedanya hanya warna ujung ekor: Bayu amber, Raka merah, Gilang kuning, Togar biru. Ekor amber Bayu berlaku juga di mode bebas dan ngarai.
+- Kaca Pipit sekarang bening, kedua kursinya terlihat, di misi dan di Hanggar.
+- Contoh cat Walet yang berhias ada di halaman bentuk pesawat, belum dipasang di misi.
+- Contoh bangunan pulau (kampung, kota, kincir angin, kapal, hanggar akademi) hanya tampil dengan `?bangunan=1`. Belum dipasang, menunggu penilaian. Foto sebelum dan sesudah di `docs/bangunan/`.
+
 ### Bentuk tetap pesawat dan Hanggar
 - Bentuk pesawat Fase 1 dan 2 disetujui pemilik game. Pipit di 1.1 dan 1.2 sekarang sama dengan gambar manganya, dan rodanya keluar saat parkir. Walet Bayu berwarna amber supaya beda dari Raka. Pesawat angkut di 2.2 lebih utuh bentuknya. Alap tidak diubah. Cara terbang, ukuran tabrakan, dan kesulitan tidak berubah.
 - Hanggar di daftar misi: model 3D yang bisa diputar, blueprint berukuran, dan jumlah penerbangan. Pesawat yang belum pernah diterbangkan atau ditemui hanya tampak sebagai siluet.

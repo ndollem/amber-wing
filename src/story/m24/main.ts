@@ -5,6 +5,7 @@ import { onScreen } from '../../enemies'
 import type { Input } from '../../flight'
 import { t } from '../../i18n'
 import { makeJet } from '../../jet'
+import { EKOR } from '../../pesawat/bentuk'
 import { makeRing } from '../../ring'
 import { beep, boom, buzz, danger, flyby, hiss, hurtSound, hush, launch, startMusic } from '../../sound'
 import { $ } from '../../stage'
@@ -30,7 +31,7 @@ export function load(host: MissionHost): MissionStage | null {
   if (!rig) return null
   const { scene, uniforms, jet, fx, input, msg, say } = rig, view = makeAcademy(scene, uniforms, fx), mirror = makeMirror(scene, uniforms, [scene.children[0], scene.children.find(o => o.renderOrder === 2)!]), DUSK = 0.62; uniforms.uClear.value = DUSK
   for (const s of [...view.small, ...view.large, ...view.wall, ...view.light]) inMirror(s)
-  const raka = makeJet(scene, uniforms, 'senior', '#e0341f'); raka.group.scale.setScalar(1.95); raka.reticle.visible = false; inMirror(raka.group)
+  const raka = makeJet(scene, uniforms, 'senior', EKOR.raka); raka.group.scale.setScalar(1.95); raka.reticle.visible = false; inMirror(raka.group)
   const pool = Array.from({ length: 9 }, () => { const m = jet.buildMissile(); m.scale.setScalar(2.4); m.visible = false; scene.add(m); return { m, puff: 0 } })
   const rings: Record<string, ReturnType<typeof makeRing>> = {}, ringOf = () => (rings[g.level] ??= (() => { const r = makeRing(uniforms, g.tune); r.ring.frustumCulled = false; r.ring.renderOrder = 12; r.ring.visible = false; scene.add(r.ring); return r })())
   const glow = (a: number, b: number, c: number) => new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(a, b, c, THREE.LinearSRGBColorSpace), toneMapped: false }), orb = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 2), glow(1, 0.93, 0.7)), halo = new THREE.Mesh(orb.geometry, glow(0.95, 0.62, 0.17)); halo.material.side = THREE.BackSide; halo.scale.setScalar(1.7); orb.scale.setScalar(3.2); orb.add(halo); orb.visible = false; inMirror(orb); scene.add(orb)
@@ -41,7 +42,7 @@ export function load(host: MissionHost): MissionStage | null {
   // --- HUD
   const el = (cls: string, text = '') => { const n = document.createElement('span'); n.className = cls; n.textContent = text; return n }
   const amber = el('ms-amber'), black = el('ms-black'), panel = el('ms-task'), title = document.createElement('b'), meter = document.createElement('i'), level = document.createElement('span'), count = document.createElement('small'), bigs = Array.from({ length: 4 }, () => el('ms-big ms-arrow')), tag = el('ms-tag ms-arrow'), who = document.createElement('u'), press = document.createElement('b'), foes = Array.from({ length: 16 }, () => el('ms-foe')), lock = el('ms-lock'), goal = el('ms-mark ms-arrow'), call = el('ms-call'), wag = el('ms-wag'), skip = document.createElement('button')
-  tag.style.setProperty('--who', '#e0341f'); who.textContent = 'Raka'; tag.append(who, press); meter.append(level); panel.append(title, meter, count); lock.append(document.createElement('b')); const pips = WAG.map(w => { const n = document.createElement('i'); n.textContent = w; wag.append(n); return n }); skip.type = 'button'; skip.className = 'ms-skip'; skip.hidden = true
+  tag.style.setProperty('--who', EKOR.raka); who.textContent = 'Raka'; tag.append(who, press); meter.append(level); panel.append(title, meter, count); lock.append(document.createElement('b')); const pips = WAG.map(w => { const n = document.createElement('i'); n.textContent = w; wag.append(n); return n }); skip.type = 'button'; skip.className = 'ms-skip'; skip.hidden = true
   $('ms-world').replaceChildren(amber, black, ...foes, ...bigs, tag, lock, goal, call, panel, wag, skip)
   const jump = () => { if (g.phase === 'adegan' && !rig.paused) { radio.clear(); g.skip() } }; skip.addEventListener('click', jump, { signal }); addEventListener('keydown', e => { if (e.code === 'Enter' && !e.repeat) jump() }, { signal })
   const hud = $('ms-hud'), film = makeFilm(rig.camera), ammo = Array.from({ length: MISSILES }, () => document.createElement('i')); $('ammo').replaceChildren(...ammo); let hearts: HTMLElement[] = []

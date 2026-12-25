@@ -4,16 +4,16 @@ import { gambar, panggung, putar, type Model, type Shot } from './panggung'
 import refAlap from '../../docs/pesawat/ref-alap.webp?inline'
 import refPipit from '../../docs/pesawat/ref-pipit.webp?inline'
 
-const { list, shoot, blueprint } = panggung(), of = (id: string) => list.find(p => p.id === id)!
+const { list, shoot, blueprint, waletHias } = panggung(), of = (id: string) => list.find(p => p.id === id)!
 const gl = new THREE.WebGLRenderer({ antialias: false }); gl.setPixelRatio(1)
 
 // --- isi halaman
 interface Plane { id: string; name: string; who: string; ref?: [string, string]; change: string[]; why: string }
 const LIST: Plane[] = [
   { id: 'alap', name: 'Alap', who: 'Tempur ringan. Bayu dan tiga senior', ref: [refAlap, 'Halaman manga 2.1 yang disetujui'],
-    why: 'Alap asli dari game, bentuk dan catnya tidak diubah.', change: ['Bayu: loreng abu, ujung sirip merah.', 'Senior: abu polos. Ujung sirip Raka merah, Gilang kuning, Togar biru.'] },
+    why: 'Alap asli dari game, bentuk dan catnya tidak diubah.', change: ['Bayu: loreng abu, ujung ekor amber.', 'Raka, Gilang, dan Togar: loreng yang sama. Pembedanya hanya warna ujung ekor: Raka merah, Gilang kuning, Togar biru.'] },
   { id: 'pipit', name: 'Pipit', who: 'Jet latih tua. Bayu', ref: [refPipit, 'Gambar Pipit yang disetujui'],
-    why: 'Mengikuti gambar yang disetujui.', change: ['Hidung dan pita sayap ungu, kanopi dua gelembung.', 'Badan gempal krem, tambalan abu, karat.', 'Roda hanya tampil saat parkir dan lepas landas.'] },
+    why: 'Mengikuti gambar yang disetujui.', change: ['Hidung dan pita sayap ungu, kanopi dua gelembung bening, kedua kursi terlihat.', 'Badan gempal krem, tambalan abu, karat.', 'Roda hanya tampil saat parkir dan lepas landas.'] },
   { id: 'walet', name: 'Walet', who: 'Pengintai berpelampung. Bayu dan Raka',
     why: 'Ramping, berpelampung, tanpa misil.', change: ['Sayap luar dan ujung sirip Bayu amber, Raka merah.'] },
   { id: 'angkut', name: 'Pesawat angkut', who: 'Kapten Laras dan dua lainnya',
@@ -32,10 +32,13 @@ for (const p of LIST) {
   tabs.forEach((b, i) => b.addEventListener('click', () => { s.shot.models = [made[i] ??= of(p.id).looks[i][1]()]; tabs.forEach((x, k) => x.setAttribute('aria-pressed', String(k === i))); s.dirty = true }))
   blueprint(gl, $('.sheet canvas', root), of(p.id).geo(), ['Atas', 'Samping', 'Depan'])
 }
+// contoh cat Walet: sebelum dan sesudah berputar bersama
+const W = { yaw: 0.75, pitch: 0.5 }, duo = (id: string, i: number, baru: Model) => [stage($(`[data-id=walet-${id}-lama]`), { ...W, models: [of('walet').looks[i][1]()] }), stage($(`[data-id=walet-${id}-baru]`), { ...W, models: [baru] })], pairs = [duo('bayu', 0, waletHias.bayu()), duo('raka', 1, waletHias.raka())]
 stage($('[data-id=penjaga]'), { models: [of('penjaga').looks[0][1]()], yaw: 0.6, pitch: 0.2 })
 let last = performance.now(), turn = 0
 requestAnimationFrame(function frame(now) {
   requestAnimationFrame(frame); const dt = Math.min(0.1, (now - last) / 1000); if (dt < 1 / 32) return; last = now; turn += dt
+  for (const [a, b] of pairs) { const [from, to] = b.idle < a.idle ? [b, a] : [a, b]; to.shot.yaw = from.shot.yaw; to.shot.pitch = from.shot.pitch; to.idle = from.idle; to.dirty ||= from.dirty }
   for (const s of stages) gambar(gl, s, dt, turn)
 })
 

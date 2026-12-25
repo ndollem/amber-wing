@@ -6,6 +6,7 @@ import { onScreen } from '../../enemies'
 import type { Input } from '../../flight'
 import { t, type Key } from '../../i18n'
 import { makeJet } from '../../jet'
+import { EKOR } from '../../pesawat/bentuk'
 import { makeRing } from '../../ring'
 import { beep, boom, buzz, flyby, hurtSound, hush, startMusic } from '../../sound'
 import { $ } from '../../stage'
@@ -23,7 +24,7 @@ import { makeFilm } from './film'
 import { HABITS, makePilot } from './pilot'
 import { makeCapital } from './view'
 
-const PAINT: Record<Rival, string> = { raka: '#e0341f', togar: '#3f93c9', gilang: '#f2c230' }, NAME: Record<Rival, string> = { raka: 'Raka', togar: 'Togar', gilang: 'Gilang' }
+const PAINT: Record<Rival, string> = EKOR, NAME: Record<Rival, string> = { raka: 'Raka', togar: 'Togar', gilang: 'Gilang' }
 const AGAIN: (Key | undefined)[] = [undefined, 'm21.fromB', 'm21.fromG', 'm21.fromC', 'm21.fromC', 'm21.fromD']
 
 export function load(host: MissionHost): MissionStage | null {

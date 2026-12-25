@@ -4,24 +4,26 @@ import { level as savedLevel, type Level } from '../../difficulty'
 import type { Input } from '../../flight'
 import { t } from '../../i18n'
 import { makeJet } from '../../jet'
+import { EKOR } from '../../pesawat/bentuk'
 import { beep, buzz, flyby, hurtSound, startMusic } from '../../sound'
 import { $ } from '../../stage'
 import { heightAt } from '../../world'
 import type { MissionHost, MissionStage } from '../missions'
 import { makeRig, put } from '../rig'
+import { denah } from './bangunan'
 import { RUNWAY, STRAIT, academy, cleared, makeLine } from './course'
 import { HABITS, makePilot } from './pilot'
 import { Race, type Rival } from './race'
 import { makeScenery } from './view'
 
-const TAIL: Record<Rival, string> = { raka: '#e0341f', togar: '#3f93c9', gilang: '#f2c230' }
+const TAIL: Record<Rival, string> = EKOR
 const NAME: Record<Rival, string> = { raka: 'Raka', togar: 'Togar', gilang: 'Gilang' }
 
 export function load(host: MissionHost): MissionStage | null {
   const { radio } = host, q = new URLSearchParams(location.search), num = (k: string, d: number) => Number(q.get(k) ?? d)
   let mode: 'latar' | 'main' = 'latar', out = 0, bolt = 0, tick = 0, hint = 0
   // race dibuat sesudah dunia, karena garis balap mengikuti tanah
-  const rig = makeRig(host, { shape: academy, bare: cleared, flight: () => race.f, canRoll: () => mode === 'main' && race.phase === 'terbang' })
+  const rig = makeRig(host, { shape: academy, bare: cleared, plan: denah(cleared), flight: () => race.f, canRoll: () => mode === 'main' && race.phase === 'terbang' })
   if (!rig) return null
   const { scene, uniforms, jet, fx, input, msg, say } = rig, line = makeLine(), scenery = makeScenery(scene, uniforms, line), race = new Race(line, savedLevel())
   const rivals = race.rivals.map(r => ({ r, jet: makeJet(scene, uniforms, 'senior', TAIL[r.who]) }))
