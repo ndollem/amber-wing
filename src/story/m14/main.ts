@@ -41,7 +41,7 @@ export function load(host: MissionHost): MissionStage | null {
     coast: () => say(['1.4-13'], true),
     lights: () => { lit = 0; beep(180, 0.2, 0.05, 90); say(['1.4-14'], true); msg(t('m14.land'), true, 3) },
     land: () => { hud.classList.remove('on') },
-    done: () => { out = 0.01; beep(880, 0.2, 0.05, 1760); buzz([40, 40, 80]) },
+    done: () => { host.scene.warm('1.4-tutup', true); out = 0.01; beep(880, 0.2, 0.05, 1760); buzz([40, 40, 80]) },
     scrape: (at, nx, nz) => { fx.scrape(at, new THREE.Vector3(nx, 0, nz), night.f.vel, 20); rig.shake = Math.max(rig.shake, 0.7); hurtSound(); buzz([60, 30, 40]) },
     crash: () => { const p = night.f.pos; out = -1.5; if (night.why === 'karang') { fx.kill(p); boom('land', [p.x, p.y, p.z]); rig.shake = 1; jet.group.visible = false } else beep(200, 0.6, 0.05, 60); buzz([120, 50, 200]) },
   }

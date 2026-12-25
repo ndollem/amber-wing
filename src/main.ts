@@ -8,7 +8,7 @@ import { BEBAS, Flight, damp, lerp } from './flight'
 import { makeFx } from './fx'
 import { kampung, rencana } from './bangunan'
 import { makeUniforms, setMapSize, setTheme } from './glsl'
-import { onLang, t, translate } from './i18n'
+import { onLang, setLang, t, translate, type Lang } from './i18n'
 import { makeInput } from './input'
 import { loading, logo } from './logo'
 import { RES, makeJet } from './jet'
@@ -237,6 +237,7 @@ function open(mode: Mode) {
   requestAnimationFrame(() => setTimeout(() => { if (!signal.aborted) canyon ? startCanyon(signal, home) : story ? startStory(signal, home) : start(signal) }, 30))
 }
 pasangTombol(); translate()
+for (const b of document.querySelectorAll<HTMLElement>('#pick-lang button')) b.addEventListener('click', () => setLang(b.dataset.lang as Lang))
 const asked = new URLSearchParams(location.search)
 if (asked.get('mode') === 'tokoh') startSheet() // lembar tokoh, hanya untuk uji
 else open(asked.get('mode') === 'ngarai' ? 'ngarai' : asked.get('mode') === 'cerita' || asked.has('misi') ? 'cerita' : 'bebas')

@@ -67,7 +67,7 @@ export function load(host: MissionHost): MissionStage | null {
     terrain: s => { msg(t('say.terrain'), true, 1.2); fx.dust(s.pos.x, s.pos.y, s.pos.z, 0, 0, 16) },
     turn: () => { say(['1.3-09'], true) },
     lock: () => { beep(1320, 0.05, 0.03); beep(1760, 0.2, 0.04); buzz([40, 30, 80]); msg(t('m13.locked'), true, 2); say(['1.3-10', '1.3-11'], true) },
-    done: () => { out = 0.01; beep(880, 0.2, 0.05, 1760); msg(t('m13.done'), true, 2); say(['1.3-12'], true); hud.classList.remove('on') },
+    done: () => { host.scene.warm('1.3-tutup', true); out = 0.01; beep(880, 0.2, 0.05, 1760); msg(t('m13.done'), true, 2); say(['1.3-12'], true); hud.classList.remove('on') },
     out: () => { out = -1.8; beep(330, 0.4, 0.06, 110) },
   }
 

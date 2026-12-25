@@ -5,12 +5,12 @@ import { onLang, t, type Key } from '../i18n'
 import { beep } from '../sound'
 import { $, wirePanel } from '../stage'
 import { cutsceneReady, playCutscene } from './cutscene'
-import { dropManga, loadManga, saidInManga, warmManga } from './manga'
+import { dropManga, holding, loadManga, melt, saidInManga, warmManga } from './manga'
 import { BEFORE, MISSIONS, OPEN_ALL, phaseOf, type Mission, type MissionStage, type Outcome } from './missions'
 import { emblem, loading, logo } from '../logo'
 import { makeHangar } from './hanggar'
 import { makeRadio } from './radio'
-import { markFlown, markPart, reached, markSeen, progress, saveResult, seen } from './save'
+import { forget, markFlown, markPart, reached, markSeen, progress, saveResult, seen } from './save'
 import './story.css'
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`
@@ -27,17 +27,18 @@ export function startStory(signal: AbortSignal, leave: () => void) {
   const button = (text: string, f: () => void, cls = '') => { const b = el('button', cls, text) as HTMLButtonElement; b.type = 'button'; b.addEventListener('click', () => { beep(700, 0.06); f() }); return b }
   const row = (cls: string, ...kids: Node[]) => { const n = el('div', cls); n.append(...kids); return n }
   function show(cls: string, build: (() => Node[]) | null) {
+    if (cls !== 'cut') melt() // tidak ada adegan yang menyusul: lepaskan gambar yang ditahan
     paint = build && (() => { screen.className = `on ${cls}`; screen.replaceChildren(...build()) })
     if (paint) paint(); else { screen.className = ''; screen.replaceChildren() }
     flying = !build; document.body.classList.toggle('ms-fly', flying); (document.activeElement as HTMLElement | null)?.blur()
   }
   const levels = () => { const r = row('ms-levels', ...LEVELS.map(l => { const b = button(t(`level.${l}`), () => { setLevel(l); paint?.() }); b.setAttribute('aria-pressed', String(l === level())); return b })); r.setAttribute('role', 'group'); r.setAttribute('aria-label', t('level')); return r }
   const stars = (mask: number) => { const n = el('span', 'ms-stars'); for (let i = 0; i < 3; i++) n.append(el('i', mask & (1 << i) ? 'on' : '', '★')); return n }
-  /** adegan yang sudah diganti versi bergerak dihitung sebagai adegan baru, walaupun versi teksnya pernah ditonton */
-  const REMADE = ['1.2-buka', '1.2-tutup'], key = (id: string) => (REMADE.includes(id) && cutsceneReady(id) ? `${id}@2` : id), watched = (id: string) => seen(key(id))
+  /** adegan Prolog sampai 1.5 yang sudah diganti versi bergerak dihitung sebagai adegan baru, walaupun versi lamanya pernah ditonton. Naikkan angkanya kalau semuanya diganti lagi */
+  const REMADE = /^(0-|1\.)/, key = (id: string) => (REMADE.test(id) && cutsceneReady(id) ? `${id}@3` : id), watched = (id: string) => seen(key(id))
   /** lepaskan jempol yang masih menempel, supaya jet tidak langsung berbelok saat kendali kembali */
   const letGo = () => dispatchEvent(new Event('blur'))
-  const scene = async (id: string, stay = false) => { show('cut', () => []); letGo(); await playCutscene(id, layer, signal, { stay }); letGo(); if (!signal.aborted) markSeen(key(id)); return !signal.aborted }
+  const scene = async (id: string, stay = false) => { show('cut', () => []); letGo(); if (!cutsceneReady(id)) melt(); await playCutscene(id, layer, signal, { stay }); letGo(); if (!signal.aborted) markSeen(key(id)); return !signal.aborted }
 
   /** adegan di tengah misi: tombol Lewati selalu ada. Sentuhan di layar baru melompati panel kalau sudah pernah ditonton, karena jempol pemain masih di layar saat adegannya mulai */
   async function middle(id: string) {
@@ -61,17 +62,18 @@ export function startStory(signal: AbortSignal, leave: () => void) {
       row('ms-acts',
         ...(['1', '2'] as const).map(n => { const b = button(t('story.tab', { n }), () => { if (n === phase) return; mission = MISSIONS.find(m => phaseOf(m.id) === n)!; board() }); b.setAttribute('aria-pressed', String(n === phase)); return b }),
         button(t('story.hangar'), hangar),
-        ...(phase === '1' && seen('0-prolog') ? [button(t('story.prolog'), async () => { if (await scene('0-prolog')) board() })] : [])),
+        ...(phase === '1' && (seen('0-prolog') || watched('0-prolog')) ? [button(t('story.replay'), () => { forget(/^(0-|1\.)/); mission = MISSIONS[0]; void enter() })] : []),
+        ...(phase === '1' && (seen('0-prolog') || watched('0-prolog')) ? [button(t('story.prolog'), async () => { if (await scene('0-prolog')) board() })] : [])),
     ])
   }
   /** koleksi pesawat: model 3D dan blueprint */
   function hangar() { let close = () => {}; show('hanggar', () => { close(); const h = makeHangar(button, () => { close(); board() }, signal); close = h.close; return h.nodes }) }
   /** pilih misi: cutscene diputar sendiri pertama kali, sesudahnya lewat tombol di lembar misi */
   async function enter() {
-    const first = BEFORE[mission.id], opening = `${mission.id}-buka`; if (!watched(opening) && !(first && !seen(first))) warmManga(opening, true) // selagi dunianya dimuat
+    const first = BEFORE[mission.id], opening = `${mission.id}-buka`; if (!watched(opening) && !(first && !watched(first))) warmManga(opening, true) // selagi dunianya dimuat
     if (!(await open())) return
-    if (first && !seen(first)) { setTimeout(() => warmManga(opening), 8000); if (!(await scene(first, !watched(opening) && cutsceneReady(opening)))) return } // bahan pembuka diambil selama Prolog diputar
-    if (!watched(opening)) { if (!(await scene(opening))) return; if (mission.seamless && cutsceneReady(opening)) return fly(false) }
+    if (first && !watched(first)) { setTimeout(() => warmManga(opening), 8000); if (!(await scene(first, !watched(opening) && cutsceneReady(opening)))) return } // bahan pembuka diambil selama Prolog diputar
+    if (!watched(opening)) { if (!(await scene(opening))) return; if (mission.seamless) return fly(false) }
     briefing()
   }
   /** babak yang dipilih di lembar misi */
@@ -97,14 +99,19 @@ export function startStory(signal: AbortSignal, leave: () => void) {
   function failed(checkpoint: number, reason: Key = 'story.fail', again?: Key) {
     show(reason === 'm15.passed' ? 'stop pass' : 'stop bad', () => [el('h2', '', t(reason)), row('ms-col', button(again ? t(again) : checkpoint ? t('story.gate', { n: checkpoint }) : t('story.restart'), () => { stage?.retry(); show('', null) }, 'go'), ...(checkpoint || again ? [button(t('story.restart'), () => fly(true))] : []), button(t('story.quit'), board))])
   }
+  /** pita hasil di atas pergantian adegan */
+  function ribbon(id: string, got: boolean[]) { const n = el('div', 'ms-ribbon', t('story.over', { n: id })); n.setAttribute('role', 'status'); n.append(stars(got.reduce((m, s, i) => m | (s ? 1 << i : 0), 0))); document.body.append(n)
+    let left = 4.5, last = performance.now(); requestAnimationFrame(function tick(now) { left -= Math.min(0.1, (now - last) / 1000); last = now; if (left > 0 && n.isConnected) requestAnimationFrame(tick); else n.remove() }) } // selama dunia berikutnya dimuat, waktunya tidak berjalan
   async function won(o: Outcome) {
     const close = `${mission.id}-tutup`, record = saveResult(mission.id, o.stars, o.time)
     // penutup bergerak menyambung dari gambar terakhir misinya; latar menu baru dipasang di baliknya
     const moving = !watched(close) && cutsceneReady(close); if (moving) stage?.pause(true); else stage?.idle()
     const after = MISSIONS[MISSIONS.indexOf(mission) + 1]; if (after?.load && !watched(`${after.id}-buka`)) setTimeout(() => warmManga(`${after.id}-buka`), 4000)
-    if (!watched(close) && !(await scene(close))) return
+    // pertama kali: penutup langsung disambung pembuka misi berikutnya. Hasilnya cukup pita kecil, dan lengkapnya ada di daftar misi
+    const next = after, chain = !watched(close) && !!next?.load && !!next.seamless && !watched(`${next.id}-buka`)
+    if (!watched(close) && !(await scene(close, chain && cutsceneReady(`${next!.id}-buka`)))) return
+    if (chain) { ribbon(mission.id, o.stars); mission = next!; return void enter() }
     if (moving) stage?.idle()
-    const at = MISSIONS.indexOf(mission), next = MISSIONS[at + 1]
     const phase = mission.id === '1.5' ? 'story.phaseEnd' : mission.id === '2.4' ? 'story.phaseEnd2' : null
     show('done', () => [
       ...(phase ? [logo()] : []), el('h2', '', t(phase ?? 'story.done')), el('p', '', `${mission.id}  ${t(`m${mission.id}` as Key)}, ${t(`level.${level()}`)}`),
@@ -119,7 +126,7 @@ export function startStory(signal: AbortSignal, leave: () => void) {
   async function open() {
     if (loaded === mission) return true
     life.abort(); life = new AbortController(); loaded = mission; stage = null
-    loading(t(`m${mission.id}` as Key)); show('cut', () => [])
+    if (!holding()) loading(t(`m${mission.id}` as Key)); show('cut', () => []) // gambar terakhir penutup menutupi pergantian dunianya
     await new Promise(ok => requestAnimationFrame(() => setTimeout(ok, 30))) // beri kesempatan judulnya tampil
     if (signal.aborted) return false
     stage = mission.load!({ signal: life.signal, radio, scene: { ready: cutsceneReady, warm: warmManga, says: saidInManga, play: middle }, win: o => void won(o), fail: failed, part: n => markPart(mission.id, n) })
@@ -127,7 +134,7 @@ export function startStory(signal: AbortSignal, leave: () => void) {
     return !!stage
   }
 
-  signal.addEventListener('abort', () => { dropManga(); document.querySelectorAll('.mg-ghost').forEach(n => n.remove()); life.abort(); radio.clear(); show('', null); document.body.classList.remove('ms-fly'); layer.replaceChildren(); layer.className = ''; $('ms-world').replaceChildren(); $('ms-hud').className = '' })
+  signal.addEventListener('abort', () => { dropManga(); document.querySelectorAll('.mg-ghost, .ms-ribbon').forEach(n => n.remove()); life.abort(); radio.clear(); show('', null); document.body.classList.remove('ms-fly'); layer.replaceChildren(); layer.className = ''; $('ms-world').replaceChildren(); $('ms-hud').className = '' })
   pauseBtn.addEventListener('click', pause, { signal })
   addEventListener('keydown', e => { if (e.code === 'Escape' && !e.repeat) pause() }, { signal })
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause() }, { signal }) // telepon masuk atau pindah aplikasi

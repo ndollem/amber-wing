@@ -38,10 +38,10 @@ export interface MissionStage {
 }
 export interface Mission { id: MissionId; /** bintangnya disembunyikan sampai tamat, karena akan membocorkan cerita */ secret?: boolean; /** jumlah babak yang bisa dipilih di lembar misi */ parts?: number; /** pembuka langsung menyambung ke terbang, tanpa lembar misi di antaranya */ seamless?: boolean; load?: (host: MissionHost) => MissionStage | null }
 export const MISSIONS: Mission[] = [
-  { id: '1.1', load: loadM11 },
+  { id: '1.1', load: loadM11, seamless: true },
   { id: '1.2', load: loadM12, seamless: true },
-  { id: '1.3', load: loadM13 },
-  { id: '1.4', load: loadM14 }, { id: '1.5', load: loadM15, secret: true },
+  { id: '1.3', load: loadM13, seamless: true },
+  { id: '1.4', load: loadM14, seamless: true }, { id: '1.5', load: loadM15, seamless: true, secret: true },
   { id: '2.1', load: loadM21 }, { id: '2.2', load: loadM22 }, { id: '2.3', load: loadM23 }, { id: '2.4', load: loadM24, secret: true, parts: 3 },
 ]
 export const phaseOf = (id: MissionId) => id[0] as '1' | '2'

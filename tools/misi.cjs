@@ -1,4 +1,4 @@
-// Uji sentuh mode cerita di viewport HP, dari layar judul sampai layar hasil: node tools/misi.cjs <outDir> [awal gagal tamat dua duaTamat tiga tigaGagal tigaTamat empat empatTamat lima limaTamat meja kota kotaTamat udara udaraTamat batu batuTamat batuLewat elang elangPilih elangHP elangGagal elangBalik elangAkhir elangTamat gilang gilangUlang tengah tengahLewat tengahUlang prolog manga satu mulus hanggar tombol]
+// Uji sentuh mode cerita di viewport HP, dari layar judul sampai layar hasil: node tools/misi.cjs <outDir> [awal gagal tamat dua duaTamat tiga tigaGagal tigaTamat empat empatTamat lima limaTamat meja kota kotaTamat udara udaraTamat batu batuTamat batuLewat bahasa elang elangPilih elangHP elangGagal elangBalik elangAkhir elangTamat gilang gilangUlang tengah tengahLewat tengahUlang prolog manga satu mulus hanggar tombol]
 // Bagian-bagiannya berjalan bersamaan di halaman terpisah: alur awal, gagal lalu ulang, dan tamat.
 const { chromium, devices } = require('playwright')
 ;(async () => {
@@ -13,6 +13,8 @@ const { chromium, devices } = require('playwright')
     const btn = text => p.locator('#ms-screen button', { hasText: text })
     return { p, shot, check, loaded, touch, read, until, btn }
   }
+  /** kalimat pertama sebuah cutscene, bergerak maupun teks */
+  const ucapan = async p => { await p.waitForFunction(() => { const c = document.querySelector('#ms-cut.on .cs-root'); return c && (c.querySelector('.cs-box p')?.textContent || (Number(c.dataset.t) > 0.1 && c.querySelector('.mg-text:not(.mg-wait)')?.textContent)) }, null, { timeout: 110000 }); return p.evaluate(() => document.querySelector('.cs-root .cs-box p, .cs-root .mg-text:not(.mg-wait)').textContent) }
   const awal = async () => {
   const { p, shot, check, loaded, touch, read, until, btn } = await page(); await p.route('**/daftar-cutscene.json', q => q.abort()) // alur dengan cutscene teks
   await p.goto(srv.url); await loaded(); await p.waitForTimeout(800); await shot('01-judul')
@@ -22,8 +24,8 @@ const { chromium, devices } = require('playwright')
   for (let i = 0; i < 5; i++) { await p.waitForTimeout(260); await p.touchscreen.tap(400, 250) }
   await p.waitForTimeout(500); await shot('04-pembuka'); check('prolog disambung pembuka 1.1', /Karam/.test(await p.textContent('.cs-box')))
   await touch('touchStart', [{ x: 400, y: 250, id: 1 }]); await p.waitForTimeout(1000); await touch('touchEnd', []); await p.waitForTimeout(400)
-  check('tahan layar melewati cutscene', await btn('Terbang').isVisible()); await shot('05-lembar')
-  await btn('Terbang').tap(); await until('lepas landas sendiri', s => s.phase === 'terbang', 60000); await p.waitForTimeout(900); await shot('06-terbang')
+  check('tahan layar melewati cutscene, langsung ke misi tanpa lembar', await p.locator('.cs-box').count() === 0 && !await btn('Terbang').isVisible())
+  await until('lepas landas sendiri', s => s.phase === 'terbang', 60000); await p.waitForTimeout(900); await shot('06-terbang')
   const s0 = await read(), S = { x: 220, y: 220, id: 1 }; await touch('touchStart', [S]); await touch('touchMove', [{ ...S, x: 285 }]); await until('geser kanan = belok kanan', s => s.yaw < s0.yaw - 0.15); await touch('touchEnd', [])
   const r = await p.locator('#fire').boundingBox(), F = { x: r.x + 40, y: r.y + 40, id: 2 }
   await touch('touchStart', [S]); await touch('touchStart', [S, F]); await until('tahan Roll = burner, mesin memanas', s => s.heat > 0.3); await shot('07-burner'); await touch('touchEnd', [])
@@ -43,8 +45,8 @@ const { chromium, devices } = require('playwright')
   const S = { x: 220, y: 220, id: 1 }
   // pilot uji menyelesaikan misi, dari alur yang sama
   await p.goto(`${srv.url}?misi=1.1&langsung=1&pilot=rapi&cepat=12`); await loaded(); await p.waitForSelector('.mg-gerak', { timeout: 240000 }); await p.waitForFunction(() => Number(document.querySelector('.cs-root')?.dataset.t) > 0.3, null, { timeout: 30000 }); await shot('10-penutup'); await p.tap('.cs-skip')
-  await p.waitForSelector('#ms-screen.done'); await p.waitForTimeout(1000); await shot('11-hasil'); console.log(await p.textContent('.ms-time')); check('tiga bintang', await p.locator('.ms-goals .on').count() === 3)
-  await btn('Lanjut').tap(); await p.waitForSelector('.mg-gerak', { timeout: 60000 }); await p.waitForFunction(() => Number(document.querySelector('.cs-root')?.dataset.t) > 0.3, null, { timeout: 40000 }); check('Lanjut membuka 1.2 bergerak', await p.locator('.cs-root .mg-gerak').count() === 1); await shot('15-pembuka-1.2'); await p.tap('.cs-skip'); await until('pembuka 1.2 langsung menyambung ke terbang', s => s.phase === 'masuk' && s.ammo === 4 && s.mode === 'main', 15000); await shot('16-langsung-1.2'); await p.tap('#ms-pause'); await btn('Ke daftar misi').tap(); await p.locator('.ms-card').nth(1).tap(); await btn('Terbang').waitFor(); await shot('16-lembar-1.2'); await btn('Kembali').tap(); await p.waitForTimeout(500); await shot('12-daftar-akhir'); check('bintang tersimpan', await p.locator('.ms-stars .on').count() === 3)
+  await p.waitForSelector('.ms-ribbon', { timeout: 15000 }); check('pita hasil, tanpa layar hasil dan tanpa layar muat', /1\.1 selesai/.test(await p.textContent('.ms-ribbon')) && await p.locator('.ms-ribbon .on').count() === 3 && await p.locator('#ms-screen.done, #load').count() === 0); await shot('11-hasil')
+  await p.waitForFunction(() => Number(document.querySelector('.cs-root')?.dataset.t) > 0.3, null, { timeout: 60000 }); check('disambung pembuka 1.2 bergerak', await p.locator('.cs-root .mg-gerak').count() === 1); await shot('15-pembuka-1.2'); await p.tap('.cs-skip'); await until('pembuka 1.2 langsung menyambung ke terbang', s => s.phase === 'masuk' && s.ammo === 4 && s.mode === 'main', 15000); await shot('16-langsung-1.2'); await p.tap('#ms-pause'); await btn('Ke daftar misi').tap(); await p.locator('.ms-card').nth(1).tap(); await btn('Terbang').waitFor(); await shot('16-lembar-1.2'); await btn('Kembali').tap(); await p.waitForTimeout(500); await shot('12-daftar-akhir'); check('bintang tersimpan', await p.locator('.ms-stars .on').count() === 3)
   await p.tap('#sound'); await p.tap('#lang'); await p.waitForTimeout(200); check('bahasa Inggris', /Borrowed Wings/.test(await p.textContent('#ms-screen'))); await p.tap('#panel-close'); await p.waitForTimeout(200); await shot('13-inggris')
   await btn('Back').tap(); await loaded(); await p.waitForTimeout(1200); await touch('touchStart', [S]); await touch('touchEnd', []); await p.waitForTimeout(1500); check('kembali ke mode bebas', (await read()).ammo === 4); await shot('14-bebas')
   await p.close()
@@ -64,7 +66,7 @@ const { chromium, devices } = require('playwright')
   const duaTamat = async () => {
   const { p, shot, check, loaded, btn } = await page()
   await p.goto(`${srv.url}?misi=1.2&langsung=1&pilot=biasa&cepat=8`); await loaded(); await p.waitForSelector('.mg-gerak', { timeout: 100000 }); await p.waitForFunction(() => Number(document.querySelector('.cs-root')?.dataset.t) > 0.3, null, { timeout: 40000 }); check('penutup 1.2 bergerak', true); await shot('18-penutup-1.2'); await p.tap('.cs-skip')
-  await p.waitForSelector('#ms-screen.done'); await p.waitForTimeout(900); await shot('19-hasil-1.2'); check('tiga bintang 1.2', await p.locator('.ms-goals .on').count() === 3); await btn('Lanjut').tap(); await p.waitForTimeout(400); await p.waitForSelector('.cs-box', { timeout: 60000 }); check('Lanjut membuka 1.3', /latihan tambahan/.test(await p.textContent('.cs-box'))); await p.close()
+  await p.waitForSelector('.ms-ribbon', { timeout: 15000 }); await shot('19-hasil-1.2'); check('tiga bintang 1.2', await p.evaluate(() => JSON.parse(localStorage.getItem('amber-wing.cerita')).m['1.2'].stars === 7)); const buka = await ucapan(p); check('disambung pembuka 1.3', /latihan tambahan|Sepasang mata/.test(buka), buka); await p.close()
   }
   // 1.3 dengan jari: roll jalan saat ditekan ketika misil dekat, flare menipu misil, lalu diam sampai kena tiga kali
   const tiga = async () => {
@@ -79,7 +81,8 @@ const { chromium, devices } = require('playwright')
   }
   const tigaTamat = async () => {
   const { p, shot, check, loaded } = await page()
-  await p.goto(`${srv.url}?misi=1.3&langsung=1&pilot=rapi&cepat=8`); await loaded(); await p.waitForSelector('.cs-box', { timeout: 100000 }); check('penutup 1.3', /sebelum alarmnya/.test(await p.textContent('.cs-box'))); await p.tap('.cs-skip')
+  await p.goto(srv.url); await p.evaluate(() => localStorage.setItem('amber-wing.cerita', JSON.stringify({ v: 1, m: {}, seen: ['1.4-buka', '1.4-buka@3'] }))); // pembuka berikutnya pernah ditonton: hasilnya tampil lengkap
+  await p.goto(`${srv.url}?misi=1.3&langsung=1&pilot=rapi&cepat=8`); await loaded(); check('penutup 1.3', /sebelum alarmnya|ruang periksa/.test(await ucapan(p))); await p.tap('.cs-skip')
   await p.waitForSelector('#ms-screen.done'); await p.waitForTimeout(900); await shot('23-hasil-1.3'); check('tiga bintang 1.3', await p.locator('.ms-goals .on').count() === 3); await p.close()
   }
   // 1.4: instrumen hidup lalu padam, salah arah, dan pulang
@@ -90,7 +93,8 @@ const { chromium, devices } = require('playwright')
   }
   const empatTamat = async () => {
   const { p, shot, check, loaded } = await page()
-  await p.goto(`${srv.url}?misi=1.4&langsung=1&pilot=rapi&cepat=8`); await loaded(); await p.waitForSelector('.cs-box', { timeout: 100000 }); check('penutup 1.4', /rekaman terbangmu/.test(await p.textContent('.cs-box'))); await p.tap('.cs-skip')
+  await p.goto(srv.url); await p.evaluate(() => localStorage.setItem('amber-wing.cerita', JSON.stringify({ v: 1, m: {}, seen: ['1.5-buka', '1.5-buka@3'] }))); // pembuka berikutnya pernah ditonton: hasilnya tampil lengkap
+  await p.goto(`${srv.url}?misi=1.4&langsung=1&pilot=rapi&cepat=8`); await loaded(); check('penutup 1.4', /rekaman terbangmu|tumpukan ban/.test(await ucapan(p))); await p.tap('.cs-skip')
   await p.waitForSelector('#ms-screen.done'); await p.waitForTimeout(900); await shot('26-hasil-1.4'); check('tiga bintang 1.4', await p.locator('.ms-goals .on').count() === 3); await p.close()
   }
   // 1.5: tidak membelok = "LULUS" dan ulang dari gerbang kedua; Rem dengan jari; lalu tamat
@@ -107,8 +111,8 @@ const { chromium, devices } = require('playwright')
   }
   const limaTamat = async () => {
   const { p, shot, check, loaded, btn } = await page()
-  await p.goto(`${srv.url}?misi=1.5`); await loaded(); await p.waitForSelector('.cs-box'); await p.tap('.cs-skip'); await btn('Terbang').waitFor(); check('bintang disembunyikan sebelum tamat', (await p.textContent('.ms-goals')).replace(/[★\s]/g, '') === '???'); await shot('29-lembar-1.5')
-  await p.goto(`${srv.url}?misi=1.5&langsung=1&pilot=rapi&cepat=10`); await loaded(); await p.waitForSelector('.cs-box', { timeout: 110000 }); check('penutup 1.5', /tinggal dua gerbang lagi/.test(await p.textContent('.cs-box'))); await p.tap('.cs-skip')
+  await p.goto(srv.url); await p.evaluate(() => localStorage.setItem('amber-wing.cerita', JSON.stringify({ v: 1, m: {}, seen: ['1.5-buka', '1.5-buka@3'] }))); await p.goto(`${srv.url}?misi=1.5`); await loaded(); await btn('Terbang').waitFor(); check('bintang disembunyikan sebelum tamat', (await p.textContent('.ms-goals')).replace(/[★\s]/g, '') === '???'); await shot('29-lembar-1.5')
+  await p.goto(`${srv.url}?misi=1.5&langsung=1&pilot=rapi&cepat=10`); await loaded(); check('penutup 1.5', /tinggal dua gerbang lagi|Dua jet mendarat/.test(await ucapan(p))); await p.tap('.cs-skip')
   await p.waitForSelector('#ms-screen.done'); await p.waitForTimeout(900); await shot('30-hasil-1.5'); check('Akhir Fase 1, tiga bintang', /Akhir Fase 1/.test(await p.textContent('#ms-screen')) && await p.locator('.ms-goals .on').count() === 3); await p.close()
   }
   // komputer: mouse dan papan tombol, tanpa layar sentuh. Kemajuan lama di perangkat harus utuh
@@ -119,7 +123,7 @@ const { chromium, devices } = require('playwright')
   await p.goto(srv.url); await loaded(); await p.evaluate(([k, v]) => localStorage.setItem(k, v), [KEY, old]); await p.reload(); await loaded()
   await p.click('#to-story'); await loaded(); await p.waitForSelector('.ms-card'); check('mouse: semua misi terbuka', await p.locator('.ms-card:enabled').count() === 5)
   check('bintang dan waktu lama utuh', await p.locator('.ms-card').first().locator('.ms-stars .on').count() === 2 && await p.evaluate(k => localStorage.getItem(k), KEY) === old); await p.screenshot({ path: `${out}/40-meja-daftar.png` })
-  await p.locator('.ms-card').nth(4).click(); await p.waitForSelector('.cs-box'); await p.click('.cs-skip'); await p.locator('#ms-screen button', { hasText: 'Terbang' }).click()
+  await p.locator('.ms-card').nth(4).click(); await p.click('.cs-skip')
   await p.mouse.move(640, 360); const a = await until('mouse: 1.5 langsung terbang', s => s.phase === 'ujian' && s.t > 0.5)
   await p.mouse.move(900, 360); const r = await until('mouse ke kanan = belok kanan', s => s.yaw < a.yaw - 0.1); await p.mouse.move(640, 360)
   await p.keyboard.press('Space'); await p.mouse.move(380, 360); await until('spasi tidak mengacaukan kemudi, mouse ke kiri = belok kiri', s => s.yaw > r.yaw + 0.05); await p.mouse.move(640, 360)
@@ -157,7 +161,7 @@ const { chromium, devices } = require('playwright')
   // Prolog bergerak yang asli, dari layar judul. Butuh python3 tools/ambil-manga.py sebelum build
   const prolog = async () => {
   const { p, shot, check, loaded, btn } = await page()
-  await p.goto(srv.url); await loaded(); await p.waitForTimeout(500); await shot('60-judul'); check('logo di layar judul', await p.evaluate(() => { const i = document.querySelector('#title .logo'), r = i.getBoundingClientRect(), b = [...document.querySelectorAll('#title button')].map(e => e.getBoundingClientRect()); return i.naturalWidth > 0 && i.alt === 'Amber Wing' && b.every(o => o.top >= r.bottom && o.bottom <= innerHeight) }))
+  await p.goto(srv.url); await loaded(); await p.waitForTimeout(500); await shot('60-judul'); check('logo di layar judul', await p.evaluate(() => { const i = document.querySelector('#title .logo'), r = i.getBoundingClientRect(), b = [...document.querySelectorAll('#title > button')].map(e => e.getBoundingClientRect()); return i.naturalWidth > 0 && i.alt === 'Amber Wing' && b.every(o => o.top >= r.bottom && o.bottom <= innerHeight) }))
   await p.tap('#to-story'); await loaded(); await p.locator('.ms-card').first().tap(); await p.waitForSelector('.mg-gerak', { timeout: 30000 }); await p.waitForFunction(() => Number(document.querySelector('.cs-root')?.dataset.t) > 1.2, null, { timeout: 30000 }); check('Prolog bergerak diputar', true); await shot('61-prolog'); check('subtitle', /laut sedang mengamuk/.test(await p.textContent('.mg-text')))
   for (let i = 0; i < 18; i++) { await p.touchscreen.tap(400, 180); await p.waitForTimeout(160) } const at = Number(await p.getAttribute('.cs-root', 'data-t')); check('sentuh sampai panel penutup', at >= 117.9)
   await p.waitForFunction(() => Number(document.querySelector('.mg-title')?.style.opacity) > 0.9, null, { timeout: 30000 }); await shot('62-penutup'); check('logo di penutup Prolog', await p.evaluate(() => { const i = document.querySelector('.mg-title .logo'); return i.naturalWidth > 0 && i.getBoundingClientRect().height > 60 }))
@@ -213,8 +217,17 @@ const { chromium, devices } = require('playwright')
   // Lewati di laguna 2.3 pertama kali, dan menonton ulang penutup dari lembar misi
   const batuLewat = async () => {
   const { p, shot, check, loaded, until, btn } = await page(); await p.goto(`${srv.url}?misi=2.3&langsung=1&pilot=rapi&cepat=8`); await loaded(); await until('laguna', s => s.phase === 'laguna', 60000); check('tombol Lewati terlihat pertama kali', await p.locator('.ms-skip').isVisible()); await shot('86-lewati'); await p.locator('.ms-skip').tap(); await until('langsung lari pulang', s => s.dir < 0 && s.phase === 'terbang', 8000)
-  await p.evaluate(() => localStorage.setItem('amber-wing.cerita', JSON.stringify({ v: 1, m: { '1.2': { stars: 1, best: {} } }, seen: ['1.2-buka@2', '1.2-tutup@2', '1.3-buka'] }))); await p.goto(`${srv.url}?misi=1.3`); await loaded(); await btn('Terbang').waitFor(); check('belum tamat: tidak ada Tonton penutup', await btn('Tonton penutup').count() === 0)
+  await p.evaluate(() => localStorage.setItem('amber-wing.cerita', JSON.stringify({ v: 1, m: { '1.2': { stars: 1, best: {} } }, seen: ['1.2-buka@3', '1.2-tutup@3', '1.3-buka'] }))); await p.goto(`${srv.url}?misi=1.3`); await loaded(); await btn('Terbang').waitFor(); check('belum tamat: tidak ada Tonton penutup', await btn('Tonton penutup').count() === 0)
   await p.goto(`${srv.url}?misi=1.2`); await loaded(); await btn('Tonton penutup').waitFor(); await shot('87-lembar-1.2'); const b = await btn('Terbang').boundingBox(); check('tombol Terbang tetap di dalam layar', b.y + b.height <= await p.evaluate(() => innerHeight) && b.x + b.width <= await p.evaluate(() => innerWidth)); await btn('Tonton penutup').tap(); await p.waitForFunction(() => Number(document.querySelector('.cs-root')?.dataset.t) > 0.5, null, { timeout: 30000 }); check('penutup 1.2 diputar lagi', true); await p.tap('.cs-skip'); await btn('Terbang').waitFor(); await p.close()
+  }
+  // satu pilihan bahasa di mana-mana, ganti di tengah cutscene, ulangi cerita, dan cutscene yang gagal di tengah tidak mengulang kalimat
+  const bahasa = async () => {
+  const { p, shot, check, loaded, btn } = await page(), KEY = 'amber-wing.cerita', main = d => p.waitForFunction(d => Number(document.querySelector('.cs-root')?.dataset.t) > d, d, { timeout: 60000 }), teks = () => p.textContent('.cs-root .mg-text:not(.mg-wait)')
+  await p.goto(srv.url); await loaded(); await p.tap('#pick-lang [data-lang=en]'); check('layar judul berganti', await p.textContent('#to-canyon') === 'Canyon challenges' && await p.getAttribute('#fire', 'aria-label') !== null); await p.reload(); await loaded(); check('pilihan diingat', await p.textContent('#to-story') === 'Story')
+  await p.goto(`${srv.url}?mode=cerita&cs=1.1-buka`); await main(0.6); const en = await teks(); await p.tap('.cs-lang'); await p.waitForTimeout(500); const id = await teks(); check('subtitle berganti di tengah cutscene', /Years later/.test(en) && /Bertahun-tahun/.test(id)); check('tombol ikut berganti, adegan tidak melompat', /Lewati/.test(await p.getAttribute('.cs-skip', 'aria-label')) && Number(await p.getAttribute('.cs-root', 'data-t')) < 12); await shot('140-bahasa')
+  await p.evaluate(k => localStorage.setItem(k, JSON.stringify({ v: 1, m: { '1.1': { stars: 5, best: {} } }, seen: ['0-prolog', '0-prolog@3', '1.1-buka@3', '1.2-buka@3'] })), KEY); await p.goto(`${srv.url}?mode=cerita`); await loaded(); await btn('Ulangi cerita').waitFor(); await shot('141-ulangi'); await btn('Ulangi cerita').tap(); await main(0.4); check('Ulangi cerita mulai dari Prolog', /laut sedang mengamuk/.test(await teks())); check('bintang tetap', await p.evaluate(k => JSON.parse(localStorage.getItem(k)).m['1.1'].stars === 5, KEY))
+  await p.route('**/gerak/pemutar.js', async q => { const r = await q.fetch(); await q.fulfill({ response: r, body: (await r.text()).replace(/gambar\(([^)]*)\)\s*\{/, m => `${m} if (window.__rusak) throw new Error('uji: gambar gagal');`) }) })
+  await p.goto(`${srv.url}?mode=cerita&cs=1.1-buka`); await main(0.6); for (let i = 0; i < 12; i++) { await p.touchscreen.tap(420, 200); await p.waitForTimeout(160) } const t0 = Number(await p.getAttribute('.cs-root', 'data-t')); await p.evaluate(() => { window.__rusak = true }); const gagal = await p.waitForSelector('.cs-box', { timeout: 6000 }).then(() => true, () => false); if (gagal) check(`gagal di detik ${t0.toFixed(0)}: sisanya sebagai teks, tanpa mengulang`, !/paling ujung/.test(await p.textContent('.cs-box'))); else console.log('      kegagalan di tengah tidak bisa ditiru di mesin gambar ini'); await p.close()
   }
   // 2.4: memilih babak di lembar misi
   const elangPilih = async () => {
@@ -324,7 +337,7 @@ const { chromium, devices } = require('playwright')
   await p.goto(`${srv.url}?mode=cerita&cs=1.1-buka`); await p.waitForFunction(() => /Memuat adegan [1-9]/.test(document.querySelector('.mg-text')?.textContent), null, { timeout: 30000 }); await shot('92-memuat'); await p.waitForFunction(() => Number(document.querySelector('.cs-root')?.dataset.t) > 0.5, null, { timeout: 60000 }); check('jaringan 10 Mbps: tetap diputar, bukan teks', await p.locator('.cs-box').count() === 0); await net.send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 })
   await p.route('**/lembar-1.webp', q => q.abort()); await p.goto(`${srv.url}?mode=cerita&cs=1.1-buka`); await loaded(); await p.waitForSelector('.cs-box', { timeout: 30000 }); check('gambar gagal dimuat = teks', /paling ujung|Karam/.test(await p.textContent('.cs-box'))); await p.close()
   }
-  const semua = { awal, gagal, tamat, dua, duaTamat, tiga, tigaGagal, tigaTamat, empat, empatTamat, lima, limaTamat, meja, kota, kotaTamat, udara, udaraTamat, batu, batuTamat, batuLewat, elang, elangPilih, elangHP, elangGagal, elangBalik, elangAkhir, elangTamat, gilang, gilangUlang, tengah, tengahLewat, tengahUlang, prolog, manga, satu, mulus, hanggar, tombol }, pilih = process.argv.slice(3)
+  const semua = { awal, gagal, tamat, dua, duaTamat, tiga, tigaGagal, tigaTamat, empat, empatTamat, lima, limaTamat, meja, kota, kotaTamat, udara, udaraTamat, batu, batuTamat, batuLewat, bahasa, elang, elangPilih, elangHP, elangGagal, elangBalik, elangAkhir, elangTamat, gilang, gilangUlang, tengah, tengahLewat, tengahUlang, prolog, manga, satu, mulus, hanggar, tombol }, pilih = process.argv.slice(3)
   await Promise.all((pilih.length ? pilih.map(n => semua[n]) : Object.values(semua).filter(f => ![manga, tengah, tengahLewat, tengahUlang, prolog, satu, mulus].includes(f))).map(f => f().catch(e => { console.log('GAGAL', f.name, e.message); bad.push(f.name) })))
   console.log('galat:', bad); await b.close(); srv.close(); process.exit(bad.length ? 1 : 0)
 })()

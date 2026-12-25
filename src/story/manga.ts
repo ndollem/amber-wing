@@ -5,7 +5,7 @@ import { hush } from '../sound'
 import { setCutscenePlayer, type CutsceneHost } from './cutscene'
 import { LINES, type Code } from './naskah.gen'
 import { spokenIn } from './ucapan'
-import { dropGerak, prepareGerak, showGerak, warmGerak } from './manga-gerak'
+import { prepareGerak, showGerak, warmGerak } from './manga-gerak'
 import { late, makeClock, sound } from './manga-jam'
 import { covers, panelAt, shotAt, subtitleAt, type Daftar, type Panel, type Titik } from './manga-kamera'
 
@@ -20,7 +20,7 @@ export async function loadManga() {
 
 /** siapkan adegan yang akan diputar: ambil bahannya. soon = sebentar lagi, jadi mesin gambarnya juga disiapkan */
 export const warmManga = (id: string, soon = false) => { const a = list?.cutscene[id]; if (a?.siap && a.paket) void warmGerak(a.paket).then(() => { if (soon) prepareGerak(a.paket!).catch(() => {}) }) }
-export { dropGerak as dropManga }
+export { dropGerak as dropManga, holding, melt } from './manga-gerak'
 
 /** baris radio ini sudah diucapkan di adegan itu, jadi tidak perlu terdengar dua kali */
 export const saidInManga = (id: string, code: Code) => { const a = list?.cutscene[id]; return !!a && spokenIn(LINES[code][1], a.panel.flatMap(p => p.subtitle.map(s => s.id))) }
@@ -79,5 +79,5 @@ async function show({ id, root, signal, free }: CutsceneHost, d: Daftar) {
   const still = new URLSearchParams(location.search).get('detik'); if (still !== null) { const t = Number(still); clock.freeze(t); await Promise.all(loading.map(p => p.catch(() => {}))); draw(); document.body.dataset.ready = JSON.stringify({ panel: a.panel[panelAt(a, t)].kode }); return new Promise<void>(() => {}) }
   clock.seek(0)
   // gagal menggambar: janji ditolak dan adegannya tampil sebagai teks, supaya pemain tidak terjebak di layar hitam
-  await new Promise<void>((done, fail) => { signal.addEventListener('abort', () => done()); requestAnimationFrame(function frame(now) { if (signal.aborted) return; clock.tick(now); root.dataset.t = clock.t.toFixed(2); if (clock.t >= a.lama + 0.5) return done(); try { draw() } catch (e) { return fail(e) } requestAnimationFrame(frame) }) })
+  await new Promise<void>((done, fail) => { signal.addEventListener('abort', () => done()); requestAnimationFrame(function frame(now) { if (signal.aborted) return; clock.tick(now); root.dataset.t = clock.t.toFixed(2); if (clock.t >= a.lama + 0.5) return done(); try { draw() } catch (e) { return fail(Object.assign(new Error(String(e)), { heard: a.panel.flatMap(q => q.subtitle).filter(s => s.mulai <= clock.t).map(s => s.id) })) } requestAnimationFrame(frame) }) })
 }

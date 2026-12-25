@@ -12,6 +12,8 @@ const store = () => { try { localStorage.setItem(KEY, JSON.stringify(data)) } ca
 export const progress = (id: MissionId) => data.m[id]
 export const seen = (scene: string) => data.seen.includes(scene)
 export function markSeen(scene: string) { if (!seen(scene)) { data.seen.push(scene); store() } }
+/** anggap adegan-adegan ini belum ditonton. Bintang dan rekor tetap */
+export function forget(which: RegExp) { data.seen = data.seen.filter(s => !which.test(s)); store() }
 /** bintang dikumpulkan dari semua percobaan; bit 0..2. Hasilnya true kalau waktunya rekor baru di tingkat ini */
 export function saveResult(id: MissionId, stars: boolean[], time?: number) {
   const e = (data.m[id] ??= { stars: 0, best: {} }), old = e.best[level()], record = time !== undefined && (old === undefined || time < old)

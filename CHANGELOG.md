@@ -4,6 +4,14 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Cerita tanpa putus, dua bahasa, tanpa kalimat berulang
+- Pertama kali dimainkan, cerita berjalan terus: Prolog, pembuka 1.1, terbang, penutup, pembuka 1.2, sampai penutup 1.5. Tidak ada lembar misi atau layar hasil di tengahnya. Bintang tiap misi tampil sebagai pita kecil, dan gambar terakhir penutup menutupi pergantian ke misi berikutnya. Lembar misi dan layar hasil tetap ada saat misi dipilih lagi dari daftar.
+- Prolog sampai 1.5 dihitung sebagai adegan baru setelah versi bergeraknya terpasang, jadi diputar lagi walaupun versi lamanya pernah ditonton.
+- Tombol "Ulangi cerita" di daftar misi Fase 1 mengulang dari Prolog. Bintang dan rekor tidak hilang.
+- Bahasa awal selalu Indonesia, tidak lagi ikut setelan HP. Pilihan bahasa ada di layar judul, di panel Suara, dan di tiap cutscene. Satu pilihan berlaku untuk menu, tombol, radio, dan subtitle, dan langsung berganti di tengah kalimat. Suara narator tetap Indonesia.
+- Ucapan Mayor Wulan di akhir 1.2 ("Lima sasaran, habis semua. Tapi nilaimu tetap amber.") tidak lagi terdengar di radio kalau penutup bergeraknya terpasang, karena isinya langsung diulang di sana.
+- Cutscene yang gagal di tengah jalan melanjutkan sisanya sebagai teks, tidak lagi mengulang dari awal.
+
 ### Tombol terbang bergambar ikon
 - Permintaan pemilik game: tombolnya terlalu standar dan memakan layar. Kotak bertulisan diganti cakram piksel dengan ikon. Kamera pindah ke tepi atas bersama Jeda dan Suara, jadi pandangan di sekitar jet lebih lega.
 - Jumlah misil dan flare sekarang cincin di tepi tombolnya. Ruas yang terpakai terisi memutar saat dimuat ulang; sebelumnya lamanya tidak terlihat.

@@ -67,7 +67,9 @@ export function hissAt(panel: PanelGerak[], t: number) {
 
 /** gambar terakhir sebuah adegan, dilebur ke permainan yang sudah berjalan di bawahnya */
 let ghost: HTMLElement | null = null
-const melt = () => { const g = ghost; ghost = null; if (!g) return; requestAnimationFrame(() => requestAnimationFrame(() => g.classList.add('off'))); setTimeout(() => g.remove(), 1100) }
+/** gambar terakhir sebuah adegan masih ditahan, menutup pergantian dunia ke misi berikutnya */
+export const holding = () => !!ghost
+export const melt = () => { const g = ghost; ghost = null; if (!g) return; requestAnimationFrame(() => requestAnimationFrame(() => g.classList.add('off'))); setTimeout(() => g.remove(), 1100) }
 
 export async function showGerak({ root, signal, free, stay }: CutsceneHost, src: string) {
   // panggungnya tembus pandang sampai gambar pertama siap: yang terlihat selama menunggu adalah permainan yang berhenti, bukan layar hitam
@@ -91,7 +93,7 @@ export async function showGerak({ root, signal, free, stay }: CutsceneHost, src:
     // salin gambar terakhir ke atas permainan, lalu lebur. Mesinnya baru dilepas sesudah itu
     if (!failed && !lost && canvas.width) try {
       draw(); const g = document.createElement('div'), c = document.createElement('canvas'); c.width = canvas.width; c.height = canvas.height; c.getContext('2d')!.drawImage(canvas, 0, 0); c.className = 'mg-gerak'; c.style.cssText = canvas.style.cssText
-      ghost?.remove(); g.className = 'mg-ghost'; g.append(c); ghost = g; root.parentElement?.before(g); if (!stay) melt(); else setTimeout(() => { if (ghost === g) melt() }, 8000)
+      ghost?.remove(); g.className = 'mg-ghost'; g.append(c); ghost = g; root.parentElement?.before(g); if (!stay) melt(); else setTimeout(() => { if (ghost === g) melt() }, 30000)
     } catch { /* tanpa peleburan */ }
     life.abort(); free3D(canvas); images.delete(src); for (const a of p.audio) blobs.delete(a.berkas)
   })
@@ -116,7 +118,7 @@ export async function showGerak({ root, signal, free, stay }: CutsceneHost, src:
     requestAnimationFrame(function frame(now) {
       if (signal.aborted) return; clock.tick(now); hiss(document.hidden ? 0 : hissAt(p.panel, clock.t)); root.dataset.t = clock.t.toFixed(2); if (clock.t >= p.lama + 0.4) return done()
       // kartu grafis kehabisan memori di tengah jalan: suara tetap jalan, dan adegan tidak pernah membuat pemain terjebak
-      try { if (!lost) draw(); pace(now) } catch (e) { failed = true; return fail(e) }
+      try { if (!lost) draw(); pace(now) } catch (e) { failed = true; return fail(Object.assign(new Error(String(e)), { heard: p.panel.flatMap(q => q.subtitle).filter(s => s.mulai <= clock.t).map(s => s.id) })) }
       requestAnimationFrame(frame)
     })
   })

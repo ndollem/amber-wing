@@ -72,6 +72,9 @@ button:focus-visible{outline:3px solid #f6c767}
 #title p{display:inline-block;margin:10px 0 0;padding:4px 12px;font-size:17px;background:#1c1e39c0;text-shadow:none}
 #title button{position:static;display:block;margin:14px auto 0;height:52px;padding:0 20px;font-size:17px;background:#3b3853;pointer-events:auto}
 #title.off button{visibility:hidden}
+#pick-lang{position:fixed;left:12px;top:60px;display:flex}
+#title #pick-lang button{width:78px;height:48px;margin:0 -2px 0 0;padding:0;font-size:12px}
+#title #pick-lang button[aria-pressed=true]{background:#ffd766;color:#1c1e39;border-color:#ffd766;font-weight:700}
 .ngarai,.mode-ngarai #title,.mode-ngarai #missile,.mode-ngarai #flare,.mode-ngarai #view,.mode-ngarai #downs{display:none}
 .mode-ngarai .ngarai{display:block}
 #lapbox{position:fixed;left:12px;top:32px;pointer-events:none;text-shadow:1px 1px #1c1e39;white-space:pre-line}
@@ -115,7 +118,7 @@ button:focus-visible{outline:3px solid #f6c767}
 <div id="ms-cut"></div>
 <div id="load" data-t="load.islands">Menyusun kepulauan…</div>
 <canvas id="cockpit"></canvas>
-<div id="title"><h1 id="logo"></h1><p data-t="title.touch"></p><button id="to-story" type="button" data-t="title.story"></button><button id="to-canyon" type="button" data-t="title.canyon"></button></div>
+<div id="title"><h1 id="logo"></h1><div id="pick-lang" role="group" data-t-label="lang.pick"><button type="button" data-lang="id" lang="id">Indonesia</button><button type="button" data-lang="en" lang="en">English</button></div><p data-t="title.touch"></p><button id="to-story" type="button" data-t="title.story"></button><button id="to-canyon" type="button" data-t="title.canyon"></button></div>
 <div id="lapbox" class="ngarai"><div id="lap"></div><div id="count"></div></div>
 <div id="clock" class="ngarai"></div>
 <div id="rear" class="ngarai"><span data-t="hud.rear"></span></div>

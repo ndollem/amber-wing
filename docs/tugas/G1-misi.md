@@ -380,3 +380,25 @@ Semua sembilan misi bisa dimainkan dari awal sampai tamat. 2.4 dinilai ok oleh p
 **Diuji.** Tombol (11 pemeriksaan: area sentuh, nama yang hilang, cincin misil), semua misi, ngarai, cutscene dengan tombol Lewati, layar jeda, dan `tools/logo.cjs`. Semuanya lolos di browser komputer.
 
 **Belum diuji.** Di HP sungguhan: apakah Rem dan Miring yang lebih kecil tetap enak dipakai di 2.3, dan apakah ikonnya dikenali setelah namanya hilang.
+
+### Prolog sampai 1.5 tanpa putus, tahap 1 (2026-12-25)
+Belum diterbitkan. Tahap 2 menunggu 1.3, 1.4, dan 1.5 bertanda `siap` di `claude/dazzling-ritchie-0w5tpo`.
+
+**Kalimat berulang yang ditemukan.** Dibandingkan: 49 baris radio 1.1 sampai 1.5, lembar misi, versi teks cutscene, dan subtitle cutscene di 9f743c0 (termasuk 1.3 sampai 1.5 yang belum `siap`), dalam dua bahasa.
+
+| Kalimat | Berulang dengan | Yang dilakukan |
+|---|---|---|
+| Radio 1.2-10, Wulan: "Lima sasaran, habis semua. Tapi nilaimu tetap amber." | 1.2-tutup: lampu amber di papan nilai, lalu Bayu "sasarannya kena semua... Kenapa masih amber?" | Tidak diucapkan kalau penutup bergeraknya terpasang. Tetap ada di versi teks, yang tidak menceritakan lampunya |
+| Seluruh awal adegan, kalau cutscene bergerak gagal di tengah jalan | versi teks adegan yang sama | Versi teksnya melanjutkan sisanya saja |
+| Radio 1.4-10, Bayu: "Sekar... kok lautnya menyala?" | Prolog, anak: "Bu... kok lautnya menyala?" | Dibiarkan. Gema yang disengaja: Bayu mengulang kata-katanya sendiri |
+| Radio 1.5-08, Wulan: "nilaimu... hijau... tinggal dua gerbang lagi" | 1.5-tutup, Raka: "Kamu tinggal dua gerbang lagi, Karam. Kamu sudah hijau." | Dibiarkan. Yang pertama memberi tahu pemain nilainya, yang kedua Raka menyesalinya |
+| Radio 1.5-15, Bayu: "Siap gugur, Mayor. Maaf." | 1.5-tutup, Raka: "Sekarang kamu gugur, dan itu gara-gara aku." | Dibiarkan. Yang pertama keputusan Bayu saat bermain, yang kedua akibatnya |
+| Radio 1.5-22, Raka: "yang menyalakan itu aku" | 1.5-tutup, Raka: "ternyata aku yang menerbangkannya" | Dibiarkan. Isinya berbeda: lampu landasan di 1.4, dan pesawat yang dirusak |
+| Radio 1.2-06, Bayu: "Misil saya kurang dua" | 1.2-tutup: "Dengan misil yang kurang dua" | Dibiarkan. Dibutuhkan saat bermain, supaya pemain tahu misilnya kurang |
+| Radio 1.5-06, Wulan: "ujian terakhir... empat gerbang mengelilingi gunung" | Lembar misi 1.5 | Lembarnya tidak lagi tampil di alur pertama |
+
+Tidak ada percakapan lain yang sama persis. Yang tersisa hanya potongan umum seperti "nggak apa-apa" dan "Siap, Mayor".
+
+**Diuji.** `tools/putaran.cjs` memainkan Prolog sampai penutup 1.5 dalam bahasa Indonesia, Inggris, dan dengan bahasa diganti di tengah. Tidak ada kalimat yang terdengar dua kali, tidak ada teks bahasa lain, dan tidak ada lembar atau layar hasil di tengah jalan. 1.3 sampai 1.5 masih versi teks, jadi di sana layar muat masih muncul di antara misi.
+
+**Untuk tahap 2.** Pasang bahannya, jalankan `node tools/ulang.mjs` dan `node tools/putaran.cjs` dalam dua bahasa, lalu perbarui halamannya. Angka `@3` di `story/main.ts` membuat semua adegan Prolog sampai 1.5 diputar lagi sekali.

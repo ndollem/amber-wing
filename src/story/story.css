@@ -280,3 +280,7 @@ canvas.hg-sheet { position: absolute; inset: 0; width: 100%; height: 100%; image
 #ms-screen .hg-paints button { flex: 1; min-height: 38px; padding: 0; font-size: 12px }
 @media (orientation: portrait) { .hg-spec { width: 190px } .hg-paints { right: auto; left: 0; bottom: auto; top: 4px; flex-wrap: wrap; width: 150px } }
 @media (max-height: 350px) and (orientation: landscape) { .hg-paints { right: 212px; width: 176px } .hg-spec h3 { margin-top: 3px } }
+
+/* bahasa di cutscene, dan pita hasil saat adegan menyambung ke misi berikutnya */
+.cs-lang { right: 62px; top: 6px; width: 48px; height: 48px; z-index: 1; border-radius: 50%; background: #1c1e39c8; font-size: 14px; font-weight: 700 }
+.ms-ribbon { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 10; display: flex; gap: 10px; align-items: center; padding: 6px 14px; background: #1c1e39e0; border: 2px solid #ffd766; color: #f6e7d8; font-size: 15px; pointer-events: none }

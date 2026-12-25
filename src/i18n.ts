@@ -50,7 +50,7 @@ const TEXT = {
   'plane.walet': ['Walet', 'Walet'], 'plane.walet.d': ['Pengintai berpelampung. Cepat, tanpa misil.', 'Scout on floats. Fast, no missiles.'],
   'plane.angkut': ['Pesawat angkut', 'Transport'], 'plane.angkut.d': ['Membawa pengungsi. Tidak bisa menghindar.', 'Carries evacuees. It cannot dodge.'],
   'plane.penjaga': ['Kapal mereka', 'Their ship'], 'plane.penjaga.d': ['Tanpa jendela, tanpa suara.', 'No windows, no sound.'],
-  'story.best': ['Terbaik {t}', 'Best {t}'], 'story.prolog': ['Tonton prolog', 'Watch the prologue'], 'story.back': ['Kembali', 'Back'], 'story.fly': ['Terbang', 'Fly'], 'story.watchEnd': ['Tonton penutup', 'Watch ending'], 'story.watch': ['Tonton pembuka', 'Watch the opening'],
+  'story.best': ['Terbaik {t}', 'Best {t}'], 'story.replay': ['Ulangi cerita', 'Replay story'], 'story.over': ['{n} selesai', '{n} complete'], 'lang.pick': ['Bahasa', 'Language'], 'story.prolog': ['Tonton prolog', 'Watch the prologue'], 'story.back': ['Kembali', 'Back'], 'story.fly': ['Terbang', 'Fly'], 'story.watchEnd': ['Tonton penutup', 'Watch ending'], 'story.watch': ['Tonton pembuka', 'Watch the opening'],
   'story.from': ['Mulai dari babak', 'Start from part'], 'story.part': ['Babak {n}', 'Part {n}'], 'story.partNote': ['Langsung ke babak ini. Bintang kedua hanya bisa didapat kalau mulai dari babak 1.', 'Straight to this part. The second star can only be earned from part 1.'], 'story.loading': ['Memuat adegan', 'Loading scene'], 'story.skip': ['Lewati', 'Skip'], 'story.tap': ['Sentuh untuk lanjut', 'Tap to continue'], 'story.pause': ['Jeda', 'Pause'], 'story.resume': ['Lanjut terbang', 'Keep flying'],
   'story.gate': ['Ulang dari gerbang {n}', 'Restart from gate {n}'], 'story.restart': ['Ulang dari awal', 'Start over'], 'story.quit': ['Ke daftar misi', 'Mission list'],
   'story.fail': ['Waktu habis', 'Time is up'], 'story.done': ['Misi selesai', 'Mission complete'], 'story.record': ['Rekor baru', 'New record'], 'story.time': ['Waktu {t}', 'Time {t}'], 'story.rank': ['urutan {n} dari 4', 'placed {n} of 4'],
@@ -147,8 +147,8 @@ export type Key = keyof typeof TEXT
 export type Lang = 'id' | 'en'
 
 const KEY = 'amber-wing.bahasa'
-let lang: Lang = typeof navigator !== 'undefined' && /^(id|in)\b/i.test(navigator.language) ? 'id' : 'en'
-try { const v = localStorage.getItem(KEY); if (v === 'id' || v === 'en') lang = v } catch { /* ikut setelan HP */ }
+let lang: Lang = 'id' // bahasa awal selalu Indonesia; pilihan pemain diingat
+try { const v = localStorage.getItem(KEY); if (v === 'id' || v === 'en') lang = v } catch { /* bahasa awal */ }
 if (typeof location !== 'undefined') { const v = new URLSearchParams(location.search).get('bahasa'); if (v === 'id' || v === 'en') lang = v }
 
 export const t = (key: Key, vars: Record<string, string | number> = {}) => TEXT[key][lang === 'id' ? 0 : 1].replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''))
@@ -161,6 +161,7 @@ export function setLang(v: Lang) { lang = v; try { localStorage.setItem(KEY, v) 
 /** isi semua elemen bertanda data-t */
 export function translate() {
   document.documentElement.lang = lang
-  for (const n of document.querySelectorAll<HTMLElement>('[data-t]')) n.textContent = t(n.dataset.t as Key)
+  for (const n of document.querySelectorAll<HTMLElement>('[data-t]')) if (n.dataset.t! in TEXT) /* cutscene juga memakai data-t, untuk jamnya */ n.textContent = t(n.dataset.t as Key)
   for (const n of document.querySelectorAll<HTMLElement>('[data-t-label]')) n.setAttribute('aria-label', t(n.dataset.tLabel as Key))
+  for (const n of document.querySelectorAll<HTMLElement>('[data-lang]')) n.setAttribute('aria-pressed', String(n.dataset.lang === lang))
 }

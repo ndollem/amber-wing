@@ -46,7 +46,7 @@ export function load(host: MissionHost): MissionStage | null {
     scrape: (at, nx, nz) => { fx.scrape(at, new THREE.Vector3(nx, 0, nz), race.f.vel, 20); rig.shake = Math.max(rig.shake, 0.7); hurtSound(); buzz([60, 30, 40]) },
     timeout: () => { beep(330, 0.4, 0.06, 110); buzz([120, 60, 120]); radio.clear(); hud.classList.remove('on'); host.fail(race.next) },
     finish: () => {
-      out = 6.5; beep(880, 0.2, 0.05, 1760); buzz([40, 40, 80]); msg(t('m11.finish', { n: race.rank }), race.beatGilang, 3)
+      host.scene.warm('1.1-tutup', true); out = 6.5; beep(880, 0.2, 0.05, 1760); buzz([40, 40, 80]); msg(t('m11.finish', { n: race.rank }), race.beatGilang, 3)
       radio.hold = false; say([race.beatGilang ? '1.1-17' : '1.1-18'], true); hud.classList.remove('on')
     },
   }

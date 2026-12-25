@@ -1,10 +1,11 @@
 // TITIK MASUK CUTSCENE. Mode cerita memanggil playCutscene('1.1-buka', ...) di awal dan akhir tiap misi.
 // Pemutar halaman manga dipasang lewat setCutscenePlayer(). Selama halaman sebuah adegan belum ada, dialog naskahnya ditampilkan sebagai teks,
 // jadi cerita tetap utuh dan game bisa dimainkan dari awal sampai akhir.
-import { currentLang, t } from '../i18n'
+import { currentLang, onLang, setLang, t } from '../i18n'
 import { tombolKecil } from '../tombol'
 import { beep } from '../sound'
-import { SCENES } from './naskah.gen'
+import { LINES, SCENES } from './naskah.gen'
+import { spokenIn } from './ucapan'
 import { read } from './radio'
 
 /** nama adegan = nama folder di manga/: '0-prolog', '1.1-buka', '1.1-tutup', dan seterusnya */
@@ -52,7 +53,10 @@ export function playCutscene(id: CutsceneId, layer: HTMLElement, life: AbortSign
     const end = () => { if (signal.aborted) return; stop.abort(); clearTimeout(timer); layer.classList.remove('on'); layer.replaceChildren(); life.removeEventListener('abort', end); done(good) }
     life.addEventListener('abort', end)
     root.className = 'cs-root'; skip.className = 'cs-skip'; skip.type = 'button'; tombolKecil(skip, 'lewati', 'story.skip'); skip.addEventListener('click', e => { e.stopPropagation(); end() })
-    layer.replaceChildren(root); layer.classList.add('on')
+    // ganti bahasa di tengah adegan: subtitle langsung ikut. Sentuhannya tidak boleh dianggap melompati panel
+    const lang = document.createElement('button'); lang.className = 'cs-lang'; lang.type = 'button'; onLang(() => { lang.textContent = currentLang().toUpperCase(); lang.setAttribute('aria-label', t('panel.lang')) }, signal)
+    lang.addEventListener('pointerdown', e => e.stopPropagation(), { signal }); lang.addEventListener('click', e => { e.stopPropagation(); setLang(currentLang() === 'id' ? 'en' : 'id'); lang.blur() })
+    layer.replaceChildren(root, lang); layer.classList.add('on')
     if (skippable) layer.append(skip)
     if (free) {
       layer.addEventListener('pointerdown', () => { clearTimeout(timer); timer = window.setTimeout(end, HOLD) }, { signal })
@@ -60,25 +64,26 @@ export function playCutscene(id: CutsceneId, layer: HTMLElement, life: AbortSign
     }
     const host = { id, root, signal, free, stay }, inner = new AbortController(); signal.addEventListener('abort', () => inner.abort())
     // pemutar yang gagal (berkas tidak termuat) tidak boleh menghilangkan adegannya
-    ;(player({ ...host, signal: inner.signal })?.catch(() => { if (signal.aborted) return; inner.abort(); if (strict) { good = false; return } root.replaceChildren(); root.className = 'cs-root'; return standIn(host) }) ?? standIn(host)).then(end, end)
+    ;(player({ ...host, signal: inner.signal })?.catch((e: { heard?: string[] }) => { if (signal.aborted) return; inner.abort(); if (strict) { good = false; return } root.replaceChildren(); root.className = 'cs-root'; return standIn(host, e?.heard) }) ?? standIn(host)).then(end, end)
   })
 }
 
 /** pengganti sementara: dialog naskah satu per satu, sentuh untuk lanjut */
-function standIn({ id, root, signal }: CutsceneHost): Promise<void> {
-  const pages = (SCENES[id] ?? []).flatMap(code => read(code).parts.map((_, part) => ({ code, part })))
+/** heard = kalimat yang sudah terdengar sebelum adegannya gagal di tengah jalan; tidak diulang */
+function standIn({ id, root, signal }: CutsceneHost, heard: string[] = []): Promise<void> {
+  const pages = (SCENES[id] ?? []).filter(code => !heard.length || !spokenIn(LINES[code][1], heard)).flatMap(code => read(code).parts.map((_, part) => ({ code, part })))
   if (!pages.length) return Promise.resolve()
   return new Promise(done => {
     const el = (tag: string, cls: string) => { const n = document.createElement(tag); n.className = cls; root.appendChild(n); return n }
     root.classList.toggle('cs-dark', DARK.includes(id))
     const place = el('p', 'cs-place'), box = el('div', 'cs-box'), name = document.createElement('b'), text = document.createElement('p'), more = el('p', 'cs-more')
-    box.append(name, text); more.textContent = t('story.tap')
-    const where = (k: string) => { if (PLACE[k]) place.textContent = PLACE[k][currentLang() === 'id' ? 0 : 1] }; where(id)
-    let at = -1, shown = 0
+    box.append(name, text)
+    let at = -1, shown = 0, spot = id; const where = (k: string) => { if (PLACE[k]) { spot = k; place.textContent = PLACE[k][currentLang() === 'id' ? 0 : 1] } }
+    const write = () => { more.textContent = t('story.tap'); where(spot); if (!pages[at]) return; const l = read(pages[at].code); name.textContent = l.name; name.style.color = l.color; text.textContent = l.parts[pages[at].part] ?? '' }; onLang(write, signal)
     const next = () => {
       if (++at >= pages.length) return done()
-      const { code, part } = pages[at], l = read(code); shown = performance.now(); if (!part) where(code)
-      name.textContent = l.name; name.style.color = l.color; text.textContent = l.parts[part]; box.style.animation = 'none'; void box.offsetWidth; box.style.animation = ''
+      const { code, part } = pages[at]; shown = performance.now(); if (!part) where(code)
+      write(); box.style.animation = 'none'; void box.offsetWidth; box.style.animation = ''
     }
     // sentuhan singkat = lanjut; jeda kecil supaya sentuhan ganda tidak melompati baris
     root.addEventListener('click', () => { if (performance.now() - shown > 180) { beep(900, 0.03, 0.02); next() } }, { signal })

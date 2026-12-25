@@ -54,7 +54,7 @@ export function load(host: MissionHost): MissionStage | null {
     strike: b => { white = Math.max(white, 0.7); uniforms.uFlash.value.set(b.x, 200, b.z, 1.4); boom('kill', [b.x, 200, b.z]); rig.shake = Math.max(rig.shake, 0.4) },
     land: () => { hud.classList.remove('on'); bar.hidden = true },
     touch: () => { const p = exam.raka.pos; for (let i = 0; i < 3; i++) fx.scrape(p, new THREE.Vector3(0, 0, i - 1), exam.f.vel, 26); beep(120, 0.4, 0.05, 60); buzz(60) },
-    done: () => { out = 0.01; beep(880, 0.2, 0.05, 1760); buzz([40, 40, 80]) },
+    done: () => { host.scene.warm('1.5-tutup', true); out = 0.01; beep(880, 0.2, 0.05, 1760); buzz([40, 40, 80]) },
     fail: () => { out = -1.6; radio.clear(); if (exam.why === 'rusak') fx.kill(exam.f.pos); if (exam.why !== 'lulus') beep(330, 0.4, 0.06, 110) },
   }
   /** petir: seisi langit terang sekejap, gunturnya menyusul */
