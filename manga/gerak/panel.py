@@ -2,7 +2,7 @@
 """Lapisan dan gerak isi panel untuk halaman manga, dipakai gerak.py tiap misi. Semua koordinat pixel halaman 1536 x 1024.
 Pilihan potong_panel (dict): k, L (folder lapisan), gambar, bentuk, P (garis kasar tiap tokoh, terdepan lebih dulu), dan bila perlu
 keluar (bagian yang melewati garis), asli, inti, warna (tokoh yang dicari dari warnanya, misalnya damar), hapus, tanpa, matahari, anak, celah, lebih, latar, diam (latar yang tidak digeser: berhenti di dalam garis panel, tidak ditumbuhkan),
-isi ('halus' untuk uap dan latar kabur, 'searah' untuk dinding beralur), lepas (tanpa sambungan di luar garis, untuk tokoh yang terangkat), sambung (seperti penuh, tetapi diisi mulus), dinding + bayangan (dinding seng di balik bayangan, dipulihkan), arah (daftar garis dan arah penerusan warna), kabur (melunakkan hasil arah), sambung_arah, rapi, bibir (lebar bukaan di luar garis), polos (lubangnya diisi satu warna, untuk langit), garis (langkah mengambil garis tepi gelap; kecil untuk malam hari), tetap (juga dibiarkan di latar, untuk damar yang bergerak di atas dirinya sendiri), persis (garisnya sudah tepat, dipakai apa adanya), penuh (tokoh yang disambung utuh di balik lapisan depannya)."""
+isi ('halus' untuk uap dan latar kabur, 'searah' untuk dinding beralur), lepas (tanpa sambungan di luar garis, untuk tokoh yang terangkat), sambung (seperti penuh, tetapi diisi mulus), dinding + bayangan (dinding seng di balik bayangan, dipulihkan), arah (daftar garis dan arah penerusan warna), kabur (melunakkan hasil arah), sambung_arah, rapi, bibir (lebar bukaan di luar garis), polos (lubangnya diisi satu warna, untuk langit), garis (langkah mengambil garis tepi gelap; kecil untuk malam hari), tutup (daftar cara menutup lubang latar, lihat tutup.py), tetap (juga dibiarkan di latar, untuk damar yang bergerak di atas dirinya sendiri), persis (garisnya sudah tepat, dipakai apa adanya), penuh (tokoh yang disambung utuh di balik lapisan depannya)."""
 import hashlib, inspect, json, os
 os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
 import cv2, numpy as np
@@ -19,7 +19,14 @@ def potong_sekali(o):
     """potong_panel, tetapi dilewati kalau gambar, garis kasar, dan kodenya belum berubah"""
     c = f"{o['L']}/{o['k']}.json"; sidik = hashlib.md5(repr([{a: v for a, v in o.items() if a not in ('L', 'gambar', 'asli', 'latar', 'arah', 'sambung_arah')}, inspect.getsource(potong_panel), inspect.getsource(lp), [(p_, inspect.getsource(f_)) for p_, f_ in [*o.get('arah', ()), *o.get('sambung_arah', {}).items()]], inspect.getsource(o['latar']) if o.get('latar') else '']).encode() + open(o['gambar'], 'rb').read()).hexdigest()
     if os.path.exists(c) and (q := json.load(open(c)))['sidik'] == sidik: return o['k'], q['kotak'], q['buka']
-    cv2.setNumThreads(1); k, kotak, buka = potong_panel(o); json.dump(dict(sidik=sidik, kotak={q: [int(z) for z in v] for q, v in kotak.items()}, buka=buka), open(c, 'w')); return k, kotak, buka
+    cv2.setNumThreads(1); k, kotak, buka = potong_panel(o); 
+    if 'tutup' in o:
+        from tutup import tutup
+        tutup(o['L'], k, kotak['latar'], np.array(Image.open(o['gambar']).convert('RGB')), o['tutup'])
+        for n, v in o.get('tutup_', {}).items(): tutup(o['L'], k, kotak[n], np.array(Image.open(o['gambar']).convert('RGB')), v, n)  # lapisan tokoh atau benda
+    if 'lapis_' in o:  # lapisan tambahan yang digambar kode, misalnya mulut: {nama: fungsi(L, halaman asli) -> kotak}
+        for n, f in o['lapis_'].items(): kotak[n] = f(o['L'], np.array(Image.open(o['gambar']).convert('RGB')))
+    json.dump(dict(sidik=sidik, kotak={q: [int(z) for z in v] for q, v in kotak.items()}, buka=buka), open(c, 'w')); return k, kotak, buka
 
 def potong_panel(o):
     """lapisan satu panel: latar yang lubangnya terisi, dan tiap tokoh. Mengembalikan kotak tiap lapisan dan garis bukaannya"""

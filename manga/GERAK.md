@@ -73,6 +73,7 @@ Dua gambar, masing-masing 9 ilustrasi utuh (`utuh-1.png`, `utuh-2.png`). `latar-
 git merge origin/codex/manga
 python3 manga/gerak/potong.py manga/fase-1/0-prolog
 python3 manga/gerak/topeng.py manga/fase-1/0-prolog
+python3 manga/fase-1/0-prolog/geladak.py
 python3 manga/gerak/bangun.py fase-1/0-prolog keluar.html --judul="Prolog bergerak" --ket="..."
 ```
 

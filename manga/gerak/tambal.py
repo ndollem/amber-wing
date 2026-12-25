@@ -35,14 +35,85 @@ def pagi():
     """1.4 panel 8: lampu atap mobil dinas dihapus"""
     a = buka('1.4/halaman-pagi'); m = lp.poli(UK, [(1266, 798), (1290, 798), (1290, 814), (1266, 814)]); a[m] = a[np.nonzero(m)[0], np.nonzero(m)[1] - 34]; return a
 
+def tang(a, geser=0):
+    """topeng tang di tangan Gilang: gagang merah dan kepala logamnya, tanpa jari dan tanpa saku"""
+    f = a.astype(int); g = lambda *q: lp.poli(UK, [(x + geser, y) for x, y in q]); d = g((236, 290), (250, 288), (262, 264), (284, 262), (294, 296), (300, 318), (296, 330), (258, 340), (246, 324), (234, 306)) & ~g((254, 341), (358, 312), (378, 365), (260, 367)); kulit = (f[..., 0] > 150) & (f[..., 1] > f[..., 0] * .42) & (f[..., 2] < f[..., 1] * .85); kulit = lp.nd.binary_opening(kulit, iterations=2)
+    return d & ~lp.gemuk(kulit, 3)
+def tanpa_tang(a, geser=0):
+    """tangan Gilang setelah tangnya masuk saku: bekas tang diisi kain"""
+    t = lp.gemuk(tang(a, geser), 1) & ~lp.poli(UK, [(254 + geser, 342), (358 + geser, 313), (378 + geser, 365), (260 + geser, 367)]); y, x = np.nonzero(t); c = a.copy(); c[y, x] = a[y - 8, x + 62]; return c
+
+def hanggar():
+    """1.5 hanggar: jari Gilang yang keluar garis dihapus dari halaman, karena tangannya bergerak sebagai lapisan sendiri"""
+    a = tanpa_tang(buka('1.5/halaman-hanggar'), 453); a[695:716, 716:1106] = a[704, 690]; N = (16, 10, 58)
+    # pengumuman nomor pesawat: barisnya tembus samar dari sisi depan kertas, satu baris dicoret dan diganti
+    R = np.random.default_rng(5); kertas = lp.poli(UK, [(1086, 180), (1130, 190), (1200, 200), (1240, 206), (1320, 196), (1396, 180), (1384, 240), (1320, 262), (1306, 300), (1304, 356), (1140, 356), (1126, 300), (1130, 262), (1090, 236)]) & (a[..., 0] > 200) & (a[..., 2] > 130)
+    for i, y in enumerate(range(212, 346, 17)):
+        x = 1152 + R.integers(0, 8)
+        while x < 1290:
+            w = int(R.integers(8, 26)); z = np.zeros(UK, bool); z[y:y + 5, x:min(x + w, 1294)] = True; z &= kertas; a[z] = (np.array((196, 142, 126)) if i != 4 else np.array((172, 88, 92))); x += w + 6
+        if i == 4: z = np.zeros(UK, bool); z[y - 5:y - 3, 1146:1298] = True; z[y + 8:y + 10, 1146:1298] = True; z[y - 5:y + 10, 1146:1148] = True; z[y - 5:y + 10, 1296:1298] = True; a[z & kertas] = (172, 88, 92)
+    for p, q in (((570, 694), (1512, 686)), ((626, 716), (940, 715)), ((964, 714), (1512, 711))): cv2.line(a, p, q, N, 5)
+    return a
+
 def cermin():
-    """1.5 panel 1: syal merah Raka, diambil dari panel 4 dan dikecilkan, di balik kedua tangan ayahnya. Cahaya jendela dari biru menjadi krem"""
-    a = buka('1.5/halaman-cermin'); b = a.copy(); z = .54; sx, sy, tx, ty = 810, 640, 486, 232; m = lp.poli(UK, [(636, 642), (690, 598), (744, 588), (760, 612), (800, 634), (822, 634), (858, 608), (872, 588), (926, 602), (968, 642), (960, 654), (900, 644), (828, 660), (792, 660), (720, 644)])
-    f = a.astype(int); m &= lp.gemuk(cv2.morphologyEx((m & (f[..., 0] > f[..., 1] * 1.7) & (f[..., 0] > f[..., 2] * 1.25)).astype(np.uint8), cv2.MORPH_CLOSE, lp.bulat(5)) > 0, 2) & ~((f[..., 1] > f[..., 2] * 1.3) & (f[..., 0] > 170))
-    yy, xx = np.mgrid[0:1024, 0:1536].astype(np.float32); mx, my = (xx - tx) / z + sx, (yy - ty) / z + sy; kecil = cv2.GaussianBlur(a, (0, 0), .8); c = cv2.remap(kecil, mx, my, cv2.INTER_LINEAR); t = cv2.remap(m.astype(np.uint8), mx, my, cv2.INTER_NEAREST) > 0
-    tangan = lp.poli(UK, [(350, 185), (402, 178), (420, 168), (455, 172), (464, 186), (450, 192), (446, 206), (408, 204), (410, 236), (350, 260)], [(498, 218), (500, 200), (520, 184), (536, 188), (542, 184), (554, 200), (550, 220), (538, 236), (524, 262), (360, 352), (350, 270), (480, 238)]); kerah = lp.poli(UK, [(456, 180), (512, 180), (510, 214), (490, 222), (456, 214)])
-    t &= ~tangan & ~kerah & lp.poli(UK, [(27, 27), (757, 27), (675, 356), (27, 356)]); b[t] = c[t]; tepi = lp.gemuk(t, 1) & ~t & ~tangan & ~kerah; b[tepi] = (24, 16, 40)
+    """1.5 panel 1: kedua tangan Marsekal sama-sama telanjang; syal merah tidak dipakai di seragam upacara. Cahaya jendela dari biru menjadi krem"""
+    b = buka('1.5/halaman-cermin').copy()
+    # sarung tangan kiri Marsekal menjadi tangan telanjang, sama dengan tangan kanannya
+    sarung = lp.poli(UK, [(496, 222), (500, 200), (512, 190), (524, 184), (536, 186), (541, 195), (548, 199), (550, 207), (553, 212), (552, 219), (545, 224), (530, 240), (516, 256), (508, 236)]); f = b.astype(int); s_ = sarung & (f.max(2) - f.min(2) < 46) & (f[..., 0] < 130); s_ = lp.kurus(lp.gemuk(s_, 1), 1) & sarung; t = np.clip((f.mean(2) - 34) / 44, 0, 1)[..., None]; gelap = f.mean(2) < 33; b[s_] = (np.array((168, 90, 72)) * (1 - t) + np.array((248, 154, 100)) * t)[s_]; b[s_ & gelap] = (44, 24, 50)
     f = b.astype(np.float32); d = lp.poli(UK, [(400, 28), (757, 28), (676, 356), (520, 356)]); L_ = f.mean(2, keepdims=True); biru = np.clip((f[..., 2] - f[..., 0]) / 60 - .15, 0, 1)[..., None] * np.clip((L_ - 62) / 60, 0, 1) * d[..., None]; return np.clip(f * (1 - biru) + L_ * np.array([1.12, 1.0, .9]) * biru, 0, 255).astype(np.uint8)
+
+def jet_hujan(a):
+    """dua jet terlihat dari depan di balik lampunya: moncong, sayap, dan sirip ekor"""
+    im = a[::2, ::2].copy(); n = im.shape; lampu = np.zeros(n[:2], bool); yy, xx = np.mgrid[0:n[0], 0:n[1]]
+    BADAN, TERANG, TEPI = (30, 23, 56), (58, 46, 92), (128, 108, 164)
+    for cx, z in ((223, 1.0), (421, 1.0)):
+        P = lambda *v: np.array([((cx + x * z) / 2, y / 2) for x, y in v], 'float64').round().astype('int32')
+        for q in (P((-9, 196), (-25, 160), (-17, 158), (-3, 190)), P((9, 196), (25, 160), (17, 158), (3, 190))): cv2.fillPoly(im, [q], BADAN); cv2.polylines(im, [q[1:3]], False, TEPI, 1)
+        for q in (P((-12, 214), (-88, 226), (-88, 229), (-12, 226)), P((12, 214), (88, 226), (88, 229), (12, 226))): cv2.fillPoly(im, [q], BADAN); cv2.polylines(im, [q[:2]], False, TEPI, 1)
+        c = tuple(int(v) for v in P((0, 212))[0]); cv2.ellipse(im, c, (11, 12), 0, 0, 360, BADAN, -1); cv2.ellipse(im, c, (11, 12), 0, 190, 350, TEPI, 1); cv2.ellipse(im, (c[0], c[1] - 5), (6, 6), 0, 180, 360, TERANG, -1); cv2.ellipse(im, (c[0], c[1] - 5), (6, 6), 0, 200, 340, (150, 130, 186), 1); cv2.ellipse(im, (c[0], c[1] + 3), (3, 3), 0, 0, 360, (16, 12, 34), -1)
+        for x in (-14, 14): cv2.line(im, tuple(int(v) for v in P((x, 226))[0]), tuple(int(v) for v in P((x, 246))[0]), BADAN, 1)
+    im = im.repeat(2, 0).repeat(2, 1); b = a.copy(); r = np.hypot(*[(np.mgrid[0:1024, 0:1536][i][..., None] - np.array(v)) for i, v in ((1, (204, 242, 403, 439)), (0, (229, 229, 229, 229)))]).min(-1); ubah = (np.abs(im.astype(int) - a.repeat(1, 0)).max(2) > 0) & lp.poli(UK, [(100, 150), (560, 150), (560, 250), (100, 250)]); kuat = np.clip((r - 9) / 16, 0, 1)[..., None]  # lampunya tetap di depan badan jet
+    m = np.zeros(UK, bool); gambar = np.zeros((512, 768), np.uint8); beda = np.abs(im[::2, ::2].astype(int) - a[::2, ::2]).max(2) > 0; m = beda.repeat(2, 0).repeat(2, 1) & lp.poli(UK, [(100, 150), (560, 150), (560, 250), (100, 250)]); garis = (a.astype(int).sum(2) > 430) & (r > 24); m &= ~garis; b = np.where(m[..., None], a * (1 - kuat) + im * kuat, b).astype(np.uint8)
+    return b
+
+def hujan():
+    """1.5 hujan: lengan Bayu yang keluar garis panel 6 dihapus dari halaman, karena tangannya bergerak sebagai lapisan sendiri"""
+    a = buka('1.5/halaman-hujan'); a[356:367, 1380:1534] = a[361, 1300]; N = (16, 10, 58); cv2.line(a, (1010, 356), (1511, 350), N, 5); cv2.line(a, (1112, 376), (1511, 370), N, 5); a[344:374, 1513:] = a[361, 1300]
+    t = lp.gemuk(lp.poli(UK, [(332, 506), (342, 506), (342, 536), (332, 536)], [(345, 506), (354, 506), (354, 542), (345, 542)]), 2) & (a.astype(int).sum(2) < 420) & (np.mgrid[0:1024, 0:1536][0] > 507) & (np.mgrid[0:1024, 0:1536][1] < 355); a = lp.isi_halus(a, lp.gemuk(t, 2) & (np.mgrid[0:1024, 0:1536][1] < 356), lp.poli(UK, [(300, 509), (356, 509), (356, 548), (300, 548)])); return jet_hujan(a)  # panel 4: dua penutup telinga yang terbaca seperti tetesan di depan wajah Bayu dihapus
+
+def papan():
+    """1.5 papan nilai: panel papan dari misi 1.2 tanpa Bayu, malam hari, dan lampu amber miliknya sekarang merah. Mengembalikan juga letak dua puluh lampu hijau"""
+    a = buka('1.2/halaman-gudang'); k = __import__('json').load(open(f'{F1}/1.2/lapisan/G8.json'))['kotak']['latar']; g = np.array(Image.open(f'{F1}/1.2/lapisan/G8-L-latar.png').convert('RGBA')); m = g[..., 3] > 0; a[k[1]:k[3], k[0]:k[2]][m] = g[..., :3][m]
+    v = a[650:820, 560:985].astype(int); h = (v[..., 1] > 190) & (v[..., 1] - v[..., 0] > 40) & (v[..., 1] - v[..., 2] > 60); lab, n = lp.nd.label(h); u = lp.nd.sum(h, lab, range(1, n + 1)); titik = sorted((round(q[1]) + 560, round(q[0]) + 650) for q, w in zip(lp.nd.center_of_mass(h, lab, range(1, n + 1)), u) if w > 25)
+    f = a.astype(np.float32); yy, xx = np.mgrid[0:1024, 0:1536]; r = np.hypot(xx - 1007, yy - 690); hijau = lp.gemuk((f[..., 1] > f[..., 0] + 25) & (f[..., 1] > f[..., 2] + 25), 2); d = (np.clip((66 - r) / 22, 0, 1) * np.clip((f[..., 0] - f[..., 2] - 6) / 60, 0, 1) * ~hijau)[..., None]; L_ = f.mean(2, keepdims=True); rata = cv2.GaussianBlur(L_[..., 0], (0, 0), 11)[..., None]; L2 = np.clip((L_ - rata) * .8 + 54, 14, 100); malam = L2 * np.array([.86, .74, 1.22]); kaca = lp.poli(UK, [(300, 690), (402, 690), (402, 1003), (262, 1003)]) & (cv2.GaussianBlur(L_[..., 0], (0, 0), 2) > 112); malam[kaca] = np.array([30, 28, 66.]) + (L_[kaca] - 150) * .03; malam = np.where(kaca[..., None], __import__('rapi').hujan_diam(malam, kaca, 4, 60, -.3, (96, 92, 150)).astype(float), malam); malam = np.where(hijau[..., None], f, malam)  # sinar senja di dinding menjadi cahaya malam
+    b = lp.poli(UK, [(325, 672), (1139, 647), (1063, 1003), (267, 1003)])[..., None]; f = np.where(b, malam * (1 - d) + f * [.7, .2, .26] * d, f); return np.clip(f, 0, 255).astype(np.uint8), titik
+
+def mimbar():
+    """1.5 panel bulat: barisan kadet dikaburkan menjadi satu bidang tenang, jadi hanya topi tua Bayu yang tajam"""
+    return buka('1.5/halaman-mimbar')
+
+def hormat():
+    """1.5 hormat panel 3: ban amber di lengan kanan Bayu menjadi ungu seperti lengannya (bannya di lengan kiri)"""
+    a = buka('1.5/halaman-hormat'); f = a.astype(int); m = lp.poli(UK, [(1318, 268), (1345, 248), (1385, 248), (1428, 262), (1428, 306), (1400, 300), (1360, 300), (1330, 316), (1318, 316)]) & (f[..., 0] > 95) & (f[..., 0] - f[..., 2] > 45); m = lp.gemuk(m, 4) & lp.poli(UK, [(1331, 230), (1412, 230), (1417, 330), (1331, 330)]); d = lp.poli(UK, [(1331, 205), (1412, 205), (1417, 348), (1331, 348)])
+    b = lp.isi_arah(a, m, d, lambda y, x: (.03, 1), 120); a[m] = b[m]; return kain_sekar(np.array(a))  # lipatan lengannya diteruskan dari atas ke bawah
+
+def kain_sekar(a):
+    """jas dan dasi Sekar di halaman hormat menjadi jaket lapangan yang salah kancing, sama dengan panel 2 halaman mimbar"""
+    f = a.astype(int); R = np.random.default_rng(4).integers(-3, 4, UK)[..., None]
+    for q, kancing in (([(1147, 226), (1157, 230), (1163, 257), (1200, 240), (1174, 292), (1160, 312), (1146, 334), (1136, 322), (1140, 262)], [(1151, 268), (1163, 283), (1147, 305)]), ([(1232, 936), (1262, 960), (1276, 934), (1296, 926), (1286, 950), (1276, 975), (1270, 1022), (1250, 1022), (1244, 975)], [(1262, 975), (1255, 994)])):
+        d = lp.poli(UK, q); baju = d & ((f[..., 2] > 140) & (f[..., 0] > 170) & (f[..., 1] > 110)); dasi = d & (f.sum(2) < 175) & lp.gemuk(baju, 14); dasi = cv2.morphologyEx(dasi.astype(np.uint8), cv2.MORPH_OPEN, lp.bulat(3)) > 0; m = lp.gemuk(baju, 1) & d | dasi; a[m] = np.clip(np.array((116, 62, 108)) + R[m] + np.where(((np.mgrid[0:1024, 0:1536].sum(0) // 2) % 2)[m][:, None] == 0, 5, -5), 0, 255)
+        for x, y in kancing: cv2.circle(a, (x, y), 4, (36, 20, 52), -1); cv2.circle(a, (x, y), 3, (240, 172, 66), -1); a[y - 2:y, x - 2:x] = (255, 224, 140)
+    return a
+
+def kerah():
+    """1.5 kerah di mimbar: panel 6 halaman cermin dipakai lagi di lapangan upacara, dengan langit amber di belakangnya"""
+    a = buka('1.5/halaman-cermin'); f = a.astype(np.float32); p = lp.poli(UK, [(26, 699), (564, 691), (496, 1001), (26, 1002)]); w = np.median(f[715:790, 40:90].reshape(-1, 3), 0); m = p & (np.abs(f - w).max(2) < 15); lab, n = lp.nd.label(m); u = lp.nd.sum(m, lab, range(1, n + 1)); m = np.isin(lab, 1 + np.nonzero(u > 500)[0]) & ~lp.poli(UK, [(200, 780), (520, 780), (520, 1002), (200, 1002)]); m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, lp.bulat(2)) > 0
+    yy = np.mgrid[0:1024, 0:1536][0]; langit = np.array([246, 196, 128.]) + (yy[..., None] - 700) / 300 * np.array([4, 6, 8.]); f[p & ~m] *= [1.06, 1.0, .92]; f[m] = langit[m]; f = np.clip(f, 0, 255).astype(np.uint8)
+    tangan = p & ~m & (f[..., 0] > 190) & (f[..., 1] < 235) & lp.poli(UK, [(26, 790), (300, 790), (300, 1004), (26, 1004)]); f[m & lp.gemuk(tangan, 2)] = (34, 20, 46)  # garis tepi tangan utuh di depan langit terang
+    # seragam upacara Raka: ungu bertepi emas, tanpa daun
+    q = lp.poli(UK, [(256, 816), (300, 822), (326, 828), (331, 840), (350, 825), (390, 811), (430, 800), (480, 788), (540, 786), (538, 812), (512, 899), (430, 916), (350, 938), (331, 944), (312, 950), (310, 846), (256, 836)]); g = f.astype(int); merah = q & (g[..., 0] - g[..., 1] > 70) & (g[..., 1] < 125); t = np.clip((g[..., 0] - 120) / 130, 0, 1)[..., None]; f[merah] = (np.array((150, 92, 44)) * (1 - t) + np.array((250, 190, 84)) * t)[merah]
+    daun = lp.poli(UK, [(374, 824), (482, 824), (482, 920), (374, 920)]) & (g[..., 0] > 150) & (g[..., 1] > 90); daun = lp.gemuk(daun, 4) & q; y, x = np.nonzero(daun); w = f[lp.poli(UK, [(355, 850), (385, 850), (385, 868), (355, 868)])].reshape(-1, 3); f[y, x] = w[(y * 7 + x * 3) % len(w)]; return f
 
 if __name__ == '__main__':
     H = sys.argv[1]
