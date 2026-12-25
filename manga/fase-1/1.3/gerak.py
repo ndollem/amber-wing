@@ -56,7 +56,6 @@ GETAR = lambda k=.8, **o: dict(jenis='gemetar', kuat=k, **o)
 PUTAR = lambda kuat, tempo, fase=0: dict(jenis='putar', kuat=kuat, tempo=tempo, fase=fase)
 langkah = lambda x0, x1, t1, n, b=5: [dict(t=round(t1 * i / n, 2), x=x0 + (x1 - x0) * i / n, y=-b * (i % 2)) for i in range(n + 1)]
 def kaki(*q, kuat=9, tempo=.55): return [([(x - w, y0), (x + w, y0), (x + w, y1), (x - w, y1)], (x, y0), dict(r=kuat * s, tempo=tempo)) for x, y0, y1, w, s in q]
-DEBU = lambda x0, y0, x1, y1, n=22: kilau(x0, y0, x1, y1, n)
 TALI6 = [([(120, 870), (125, 825), (190, 785), (222, 795), (170, 860)], (218, 782)), ([(395, 780), (430, 790), (478, 890), (430, 900), (398, 845)], (405, 785))]
 KEPALA6 = [(205, 740), (240, 692), (400, 692), (430, 740), (425, 830), (385, 850), (300, 860), (235, 840)]
 NAPAS6 = lambda lama, tempo, y: [dict(t=round(i * tempo / 2, 2), y=y * (i % 2), r=.4 * (-1) ** i) for i in range(int(lama / tempo * 2) + 2)]
@@ -96,10 +95,10 @@ H = {
 'P6': [Lt(mundur=(1.0, 1.0), badan=([(1190, 378), (1505, 378), (1505, 600), (1380, 640), (1240, 560), (1185, 440)], (1420, 700), dict(kunci=kt((0, dict(r=5, y=-10)), (.5, dict(r=5, y=-10)), (.95, dict(r=-2, y=5, lengkung='cepat')), (1.3, dict(r=0, y=0)), (2.9, dict(r=0, y=0)), (3.2, dict(r=-1.6, y=3)), (5.8, dict(r=-1.6, y=3)))))), Lp('papan', 0, piv=(1100, 720), kunci=kt((0, dict(y=16, r=-2)), (.5, dict(y=16, r=-2)), (1.0, dict(y=-3, r=.6)), (1.35, dict(y=0, r=0)), (5.81, dict(y=0, r=0))), hidup=[GETAR(.35)])],
 # melirik cermin sekejap; kilat di kacamatanya
 'P7': [Lt(mundur=(1.0, 1.0), badan=[([(216, 878), (264, 878), (264, 922), (216, 922)], (240, 878), dict(r=7, tempo=.5)), ([(10, 830), (30, 710), (110, 675), (166, 690), (194, 775), (192, 830), (150, 860), (128, 915), (60, 900)], (85, 940), dict(kunci=kt((0, dict(r=-4.5)), (2.3, dict(r=-4.5)), (2.6, dict(r=1, lengkung='cepat')), (2.9, dict(r=0)), (3.55, dict(r=0)), (3.95, dict(r=-4.5)), (5.11, dict(r=-4.5)))))]), J_('cahaya', x=180 - 768, y=803 - 512, jari=34, warna='#ffffff', kunci=kt((0, dict(kuat=0)), (2.55, dict(kuat=0)), (2.7, dict(kuat=.9)), (3.3, dict(kuat=.15)), (3.6, dict(kuat=0))))],
-'P8': [Lt(mundur=(1.0, 1.0), badan=kaki((689, 854, 878, 5, 1), (701, 854, 878, 5, -1), kuat=8)), DEBU(560, 880, 800, 990), Lp('ajudan', 0, hidup=[ay(1, .22)], kunci=kt((0, dict(x=6)), (3.2, dict(x=6)), (4.0, dict(x=0)), (6.64, dict(x=0)))), Lp('marsekal', 0, hidup=[ay(.8, .24)])],
+'P8': [Lt(mundur=(1.0, 1.0), badan=kaki((689, 854, 878, 5, 1), (701, 854, 878, 5, -1), kuat=8)), Lp('ajudan', 0, hidup=[ay(1, .22)], kunci=kt((0, dict(x=6)), (3.2, dict(x=6)), (4.0, dict(x=0)), (6.64, dict(x=0)))), Lp('marsekal', 0, hidup=[ay(.8, .24)])],
 # dagunya terangkat; jarinya meremas kepala tongkat
 'P9': [Lt(mundur=(1.0, 1.0), badan=([(1240, 965), (1285, 880), (1440, 868), (1470, 960), (1400, 1003), (1250, 1003)], (1335, 1010), dict(kunci=kt((0, dict(y=0)), (4.3, dict(y=0)), (4.55, dict(y=5)), (5.6, dict(y=4)), (6.47, dict(y=4)))))), Lp('kepala', 0, piv=(1215, 890), kunci=kt((0, dict(r=6, y=5)), (.6, dict(r=6, y=5)), (1.7, dict(r=-.8, y=-1)), (2.1, dict(r=0, y=0)), (4.2, dict(r=0, y=0)), (4.6, dict(r=1, y=1)), (5.2, dict(r=0, y=0)), (6.47, dict(r=0, y=0))), hidup=[ay(.8, .2)])],
-'P8b': [Lt(mundur=(1.0, 1.0), badan=kaki((689, 854, 878, 5, 1), (701, 854, 878, 5, -1), kuat=9)), Lp('ajudan', 0), DEBU(560, 880, 800, 990), Lp('marsekal', 0, hidup=NAPAS)],
+'P8b': [Lt(mundur=(1.0, 1.0), badan=kaki((689, 854, 878, 5, 1), (701, 854, 878, 5, -1), kuat=9)), Lp('ajudan', 0), Lp('marsekal', 0, hidup=NAPAS)],
 }
 LANGIT_ = [
  ('L1', 0, 4.02, ('gelap', .5), [(0, (285, 165, 500)), (4.02, (290, 165, 470))], [], [(0, 'Sepasang mata di balik visor, menyipit senang.', '')]),
