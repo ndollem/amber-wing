@@ -3,11 +3,7 @@ from __main__ import *
 from rapi import bicara as ucap, per_baris
 from functools import partial
 from halaman_cermin import blok
-def harmonik(c, lub, contoh, tekstur):
-    """isi langit yang bertepi halus: warna diteruskan dari seluruh pinggir lubang, jadi cahaya di sekitarnya menyambung tanpa bekas bentuk"""
-    k = 4; h = lambda v: cv2.resize(v, (384, 256), interpolation=cv2.INTER_AREA); w = h((contoh & ~lub).astype(np.float32)); a = h(c.astype(np.float32) * (contoh & ~lub)[..., None]) / np.maximum(w, .02)[..., None]; tahu = w > .6; q = np.where(tahu[..., None], a, a[tahu].mean(0)); d = cv2.dilate(h(lub.astype(np.float32)), np.ones((3, 3))) > .05; bebas = d & ~tahu
-    for _ in range(1500): b = cv2.blur(q, (3, 3)); q[bebas] = b[bebas]
-    q = cv2.resize(cv2.GaussianBlur(q, (0, 0), 1), (1536, 1024), interpolation=cv2.INTER_LINEAR); x0, y0, x1, y1 = tekstur; T = c[y0:y1, x0:x1].astype(np.float32); T = T - cv2.GaussianBlur(T, (0, 0), 6); yy, xx = np.nonzero(lub); o = c.copy(); o[yy, xx] = np.clip(q[yy, xx] + T[yy % (y1 - y0), xx % (x1 - x0)], 0, 255); return o
+from tutup import mulus as harmonik
 def isi_kulit(a, m, kulit):
     """tiap pixel memakai kulit terdekat, tanpa bayangan di pinggirnya"""
     _, ix = lp.nd.distance_transform_edt(~(kulit & ~m), return_indices=True); c = a.copy(); c[m] = cv2.medianBlur(a[ix[0], ix[1]], 7)[m]; return c
