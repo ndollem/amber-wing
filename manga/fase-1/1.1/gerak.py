@@ -75,6 +75,8 @@ def halaman(n, panel):
     def topeng(q, tepi=0): m = Image.new('L', a.size); d = ImageDraw.Draw(m); d.polygon(q, fill=255); tepi and d.line(q + q[:2], fill=255, width=tepi, joint='curve'); return np.array(m) > 0
     if n == 5:  # bekas jari lama yang keluar garis: sela kembali krem, langit panel 8 disalin dari sebelahnya
         v = np.array(a); a.paste(a.crop((950, 712, 1010, 730)), (890, 712)); v = np.array(a); semua = np.any([topeng(q, 7) for q in b.values()] + [topeng(q) for q in KELUAR['L5P3']], 0); m = np.zeros_like(semua); m[355:712, 780:1040] = True; v[m & ~semua] = (254, 246, 230); a = Image.fromarray(v)
+    if n == 3:  # kaki Sekar di kolong Pipit dihapus: ia baru muncul saat meluncur keluar di lembar 4
+        v = np.array(a); yy, xx = np.mgrid[0:1024, 0:1536]; asal = v.copy(); m = np.zeros((1024, 1536), bool); m[904:951, 1276:1333] = True; m &= ~((xx < 1282) & (yy < 938)); d = (xx - 1333) % 24; sx = 1333 + np.where(d < 12, d, 23 - d); v[m] = asal[yy, sx][m]; g = m & (yy < 906); v[g] = (52, 34, 66); a = Image.fromarray(v)
     for k, (kotak, gy, gx) in TAMBAL.items():
         if k not in b: continue
         q = b[k]; xs, ys = zip(*q); w, h = round(max(xs) - min(xs)), round(max(ys) - min(ys)); p = t.crop(kotak); z = max(w / p.width, h / p.height); p = p.resize((round(p.width * z), round(p.height * z)), Image.LANCZOS); x, y = round((p.width - w) * gx), round((p.height - h) * gy)
@@ -137,6 +139,7 @@ def foto_panel(L):
     mk = lp.potong(t, ki, semua, dalam=12); mn = lp.potong(t, ka, semua, dalam=12); f = lp.potong(t, pol(g((232, 95), (255, 82), (350, 72), (440, 58), (545, 46), (552, 110), (575, 300), (572, 390), (440, 412), (270, 434), (262, 380), (240, 230))), ~(mk | mn), dalam=14)
     daun = pol(g((36, 40), (225, 50), (225, 140), (60, 140)), g((625, 85), (752, 80), (752, 168), (625, 168))); lub = lp.gemuk(mk | mn | f | daun, 4); c = lp.isi_latar(t, lub, semua, tegak=.5); w = Image.fromarray(c); w.save(f'{L}/L1P1-L-tanah.png')
     def s(nm, m, c): ys, xs = np.nonzero(m); y0, y1, x0, x1 = max(0, ys.min() - 14), min(H, ys.max() + 15), max(0, xs.min() - 14), min(W, xs.max() + 15); Image.fromarray(np.dstack([c, m * 255]).astype('uint8')[y0:y1, x0:x1]).save(f'{L}/L1P1-L-{nm}.png'); return (x0, y0, x1, y1)
+    f |= (cv2.morphologyEx((mk | mn | f).astype('uint8'), cv2.MORPH_CLOSE, lp.bulat(9)) > 0) & ~(mk | mn)  # garis tepi di sela foto dan tangan ikut, jadi tidak ada celah
     c, m = lp.tumbuh(t, f, lp.gemuk(f, 16) & (mk | mn)); return dict(foto=s('foto', m, c), kiri=s('kiri', mk, t), kanan=s('kanan', mn, t)), (W, H)
 
 RAMBUT_46 = [([(828, 380), (890, 380), (890, 440), (870, 510), (828, 510)], (900, 430))]
@@ -186,13 +189,13 @@ def isi_foto(L, b):
     """L1P1: semua gerak dari contoh yang disetujui"""
     kotak, (W, H_) = foto_panel(L); xs, ys = zip(*b); X, Y = min(xs), min(ys); z = max((max(xs) - X) / W, (max(ys) - Y) / H_); ox, oy = X + ((max(xs) - X) - W * z) * .5, Y + ((max(ys) - Y) - H_ * z) * .35; pus = (X + 239, Y + 150)
     def l(nm, piv, **o): x0, y0, x1, y1 = kotak[nm]; return dict(g=f'L1P1-L-{nm}', tinggi=(y1 - y0) * z, x=piv[0], y=piv[1], pivot=[((piv[0] - ox) / z - x0) / (x1 - x0), ((piv[1] - oy) / z - y0) / (y1 - y0)], **o)
-    maju = [dict(t=0, s=1), dict(t=7.4, s=1.2)]; gelap = [dict(t=0, terang=1), dict(t=5.9, terang=1), dict(t=6.6, terang=.72), dict(t=8.5, terang=.72), dict(t=9.2, terang=1)]
+    maju = [dict(t=0, s=1.02), dict(t=7.4, s=1.2)]; gelap = [dict(t=0, terang=1), dict(t=5.9, terang=1), dict(t=6.6, terang=.72), dict(t=8.5, terang=.72), dict(t=9.2, terang=1)]
     goyang = [dict(jenis='putar', kuat=.7, tempo=.127), ay(3, .1, 'x'), ay(1.6, .247)]; bk = [[X, Y - 40], [X + 440, Y - 40], *[[u, v] for u, v in b][2:]]
-    ki, ka = (X + 30, Y + 287), (X + 450, Y + 287)
     return [dict(g='L1P1-L-tanah', tinggi=H_ * z, x=pus[0], y=pus[1], pivot=[(pus[0] - ox) / z / W, (pus[1] - oy) / z / H_], kunci=[dict(t=0, s=1.5), dict(t=7.4, s=1.04)] + [], hidup=[dict(jenis='putar', kuat=.6, tempo=.127, fase=3.1), ay(1.5, .1, 'x', 3.1)], terang=.95),
         dict(jenis='daun', kotak=[X, Y + 10, X + 479, Y + 230], n=7, besar=20, laju=62, terang=.72), dict(jenis='debu', n=34, kuat=1, warna='#ffd473'),
-        l('foto', pus, buka=bk, kunci=maju, lengkung=.55, hidup=[*goyang, dict(jenis='condong', sumbu='x', kuat=2.6, tempo=.143), dict(jenis='condong', sumbu='y', kuat=5, tempo=.111)], basah=0) | dict(kunci=maju + [dict(t=6.05, basah=.0011), dict(t=6.06, basah=.002), dict(t=8.95, basah=1, lengkung='lurus')]),
-        *[l(nm, p, kunci=[dict(t=0, s=1.0, r=0), dict(t=2.6, r=0), dict(t=2.95, r=q), dict(t=3.4, r=q), dict(t=4.1, r=0), dict(t=7.4, s=1.17)], hidup=[ay(1.6, .247), ay(3, .1, 'x'), dict(jenis='putar', kuat=.45 * q / abs(q), tempo=.247, fase=.6)]) for nm, p, q in (('kiri', ki, 1.4), ('kanan', ka, -1.4))],
+        # foto dan kedua tangan satu benda: titik tumpu, besar, dan ayunannya sama persis, jadi ibu jari tidak pernah bergeser terhadap foto
+        l('foto', pus, buka=bk, hidup=goyang, basah=0) | dict(kunci=maju + [dict(t=6.05, basah=.0011), dict(t=6.06, basah=.002), dict(t=8.95, basah=1, lengkung='lurus')]),
+        *[l(nm, pus, kunci=maju, hidup=goyang) for nm in ('kiri', 'kanan')],
         dict(jenis='gelembung', t=5.9, lama=2.8, n=26, kotak=[X + 40, Y - 5, X + 440, Y + 285])]
 
 if __name__ == '__main__':

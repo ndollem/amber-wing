@@ -2448,19 +2448,11 @@
    ],
    "gambar": [
     {
-     "berkas": "manga/fase-1/1.2/lapisan/A1-L-bayu.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-1/1.2/lapisan/A1-L-latar.png",
      "ada": true
     },
     {
      "berkas": "manga/fase-1/1.2/lapisan/A1-L-utuh.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.2/lapisan/A1-L-wulan.png",
      "ada": true
     },
     {
