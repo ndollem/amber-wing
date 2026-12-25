@@ -143,7 +143,7 @@ def susun(gambar, urut, L, BENTUK, P, LAIN, H, batas=6000):
         if not P.get(q2) or H[k][0][1].get('mundur') == (1.0, 1.0):  # topeng sedikit lebih kecil, supaya sela krem di tepi miring tidak ikut
             from shapely.geometry import Polygon
             x['halaman']['bentuk'] = [[round(u, 1), round(v, 1)] for u, v in Polygon(b).buffer(-6, join_style=2).exterior.coords[:-1]]
-        if not P.get(q2) and len(x['isi']) > 1 and x['isi'][1].get('g', '').endswith('-L-latar') and 'peta' not in x['isi'][1]: x['isi'].pop(1)  # gambar utuh: halaman aslinya sudah cukup
+        if not P.get(q2) and len(x['isi']) > 1 and x['isi'][1].get('g', '').endswith('-L-latar') and 'peta' not in x['isi'][1] and not LAIN.get(q2, {}).get('sendiri'): x['isi'].pop(1)  # gambar utuh: halaman aslinya sudah cukup
         if lain: x |= lain[0]
         out.append(x)
     return out

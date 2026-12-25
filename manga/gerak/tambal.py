@@ -15,11 +15,11 @@ def geser(a, kotak, dx, dy, lunak):
     w = s((xx - x0 + lx0) / lx0) * s((x1 + lx1 - xx) / lx1) * s((yy - y0 + ly0) / ly0) * s((y1 + ly1 - yy) / ly1); return cv2.remap(a, xx - dx * w, yy - dy * w, cv2.INTER_NEAREST)
 
 def periksa():
-    """1.3 panel 8: ajudan tanpa sanggul, rambut pendek yang rapi, supaya tidak terbaca sebagai Mayor Wulan"""
-    a = buka('1.3/halaman-periksa'); kepala = lp.poli(UK, lp.elips(414, 736, 29, 40)) & lp.poli(UK, [(380, 690), (450, 690), (450, 790), (396, 790), (392, 768), (380, 762)]); sanggul = lp.poli(UK, [(352, 690), (420, 690), (412, 712), (408, 740), (404, 764), (390, 774), (376, 772), (352, 760)]); buang = sanggul & ~kepala
-    o = a.copy(); q = lp.gemuk(buang, 2) & ~kepala & lp.poli(UK, [(340, 696), (420, 696), (420, 768), (398, 768), (390, 775), (330, 775)]); yq, xq = np.nonzero(q); o[yq, xq] = (32, 29, 61); r = np.random.default_rng(4).random((512, 768))[yq // 2, xq // 2] > .7; o[yq[r], xq[r]] = (34, 31, 64); rambut = sanggul & kepala; f = a.astype(int)
-    yy, xx = np.mgrid[0:1024, 0:1536]; u, v = xx // 2 * 2, yy // 2 * 2; helai = ((u - 386) * .8 + 9 * np.sin((v - 700) / 26) + v * .16) % 11 < 2.4  # helai pendek yang turun mengikuti tengkuk
-    o[rambut] = (31, 27, 57); o[rambut & helai] = (56, 41, 74); o[rambut & (v > 756)] = (28, 24, 52); tepi = lp.gemuk(kepala, 2) & ~kepala & (xx < 416) & (yy < 772); o[tepi] = (20, 15, 38); terang = kepala & ~lp.kurus(kepala, 2) & (xx < 412) & (yy < 758); o[terang] = (146, 92, 98); return o
+    """1.3 panel 8: ajudan tanpa sanggul, kepala bulat berambut pendek, supaya tidak terbaca sebagai Mayor Wulan. Panel 9: goresan putih di kanan hidung Marsekal dihapus"""
+    a = buka('1.3/halaman-periksa'); yy, xx = np.mgrid[0:1024, 0:1536]; u, v = xx // 2 * 2, yy // 2 * 2; kepala = ((u - 414) / 28.5) ** 2 + ((v - 737) / 37.) ** 2 < 1; daerah = lp.poli(UK, [(352, 692), (424, 692), (424, 706), (416, 730), (412, 756), (404, 772), (390, 776), (376, 774), (352, 762)]); leher = lp.poli(UK, [(394, 766), (420, 766), (420, 780), (394, 780)])
+    o = a.copy(); buang = lp.gemuk(daerah, 2) & ~kepala & ~leher & (yy > 693); o[buang] = (32, 29, 61); o[buang & ((xx // 2 * 7 + yy // 2 * 13) % 10 < 3)] = (34, 31, 64); r = daerah & kepala & ~leher; o[r] = (31, 27, 57)
+    d = np.sqrt(((u - 432) / 28.5) ** 2 + ((v - 742) / 37.) ** 2); helai = r & (np.abs((d * 5) % 1 - .5) < .1) & (v > 706) & (v < 756); o[helai] = (46, 36, 68)  # helai pendek yang melengkung mengikuti tengkorak
+    luar = r & ~(((u - 415) / 26.5) ** 2 + ((v - 738) / 35.) ** 2 < 1) & (v < 752); o[luar] = (120, 78, 88); g = lp.poli(UK, [(1364, 741), (1372, 741), (1392, 756), (1390, 764), (1366, 752)]); o[g] = np.median(a[lp.poli(UK, [(1380, 730), (1398, 740), (1398, 752), (1388, 748)])], 0); return o
 
 def langit():
     """1.3 panel 5: loreng di kedua jet, ujung sirip Bayu amber. Panel 9: kepala Raka digeser ke tempatnya di panel 8 (sisanya dibereskan kamera)"""
