@@ -8,8 +8,7 @@ GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
 - manga/desain/togar.png : TOGAR, hanya wajahnya. Di sini memakai helm.
 - manga/desain/raka.png : RAKA. Di sini memakai helm.
 - manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
-- manga/acuan/pesawat/empat-jet.png : BENTUK dan CAT keempat jet. Dari kiri: Bayu, Raka, Gilang, Togar.
-- manga/acuan/pesawat/alap.png : jet BAYU dari empat sisi.
+- manga/acuan/pesawat/alap.png : BENTUK dan LORENG keempat jet, dari empat sisi. Yang berbeda hanya warna ujung siripnya.
 - manga/fase-2/2.1-tengah/halaman-berangkat.png : HELM dan kokpit yang harus sama. Jetnya mengikuti lembar pesawat. Di sini waktunya senja dan tidak ada cahaya emas cair.
 - manga/fase-2/2.1-tengah/halaman-reaksi.png : helm TOGAR, panel pertama.
 - manga/fase-1/1.2/halaman-aula.png : GAYA GAMBAR dan energi halamannya. Tempat dan tokohnya tidak dipakai.
@@ -35,7 +34,7 @@ BUILT TO MOVE: this page will be animated. In every panel the line MOVES names t
 
 - BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet uniform, amber band on his LEFT upper arm, bare hands. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
 - GILANG, TOGAR and RAKA wear the helmets of the attached page: GILANG white with a maroon band, TOGAR plain grey, RAKA white with a red band and his red scarf. Bare hands.
-- THE JETS: all four are the same model, exactly the attached game sheets: twin-engine light fighter, long pointed nose, amber bubble canopy, square side intakes, two outward-slanted tail fins with coloured tips, one slim white missile under each wing. BAYU: grey camouflage, red fin tips. RAKA: plain light grey, red fin tips. GILANG: plain light grey, yellow fin tips. TOGAR: plain light grey, blue fin tips.
+- THE JETS: all four are the same model, exactly the attached game sheets: twin-engine light fighter, long pointed nose, amber bubble canopy, square side intakes, two outward-slanted tail fins with coloured tips, one slim white missile under each wing. All four wear exactly the same grey camouflage as the attached sheet; only the fin tips differ. BAYU: amber orange. RAKA: red. GILANG: lemon yellow. TOGAR: blue.
 - SUNSET over a strait: amber and orange sky, violet shadows, orange sea. No clouds behind aircraft or heads. No glowing flood, no buildings.
 
 MOOD OF THIS PAGE: Sunset, wide and beautiful, and wrong. The seniors enjoy it; BAYU is alone. Panels 1 to 3 beat like a drum: eyes, eyes, eyes.

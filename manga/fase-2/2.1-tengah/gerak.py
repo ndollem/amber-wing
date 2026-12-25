@@ -138,15 +138,17 @@ REAKSI = [
  ('R3', 68.02, 69.5, ('potong', 0), [(0, J), (1.48, (170, 780, 1.0))], [], [(68.05, 'Tapi cahaya itu belum berhenti.', 'But the light had not stopped.')]),
  ('R4b', 69.5, 73.2, ('potong', 0), [(0, (930, 720, .9)), (1.6, J), (3.7, J)], [(1.9, .9, 1.8)], [(69.55, 'Mereka harus terus terbang. Sekarang!', 'They had to keep flying. Now!')]),
 ]
-# cat jet menurut ketetapan: Gilang abu polos bersirip kuning, Togar biru, Bayu dan Raka merah. Kotak dan garis dalam pixel halaman
-def cat_berangkat(a): return cat.ujung(cat.ujung(a, [(1092, 350, 1112, 374), (1152, 432, 1176, 455), (410, 794, 427, 808), (1095, 727, 1106, 737), (1200, 690, 1212, 706)], cat.GILANG), [(1358, 421, 1373, 433)], cat.TOGAR)
-def cat_puncak(a): return cat.polos(cat.polos(a, lp.poli(UK, [(893, 396), (960, 410), (1000, 470), (1040, 470), (1100, 395), (1190, 440), (1508, 518), (1508, 663), (990, 690)])), lp.poli(UK, [(170, 1003), (290, 930), (420, 880), (436, 900), (415, 1003)]), 18)
-def cat_mendekat(a):
-    a = cat.ujung(a, [(1126, 85, 1150, 107), (1227, 80, 1243, 101), (1053, 444, 1088, 488), (1350, 492, 1398, 528)], cat.GILANG)
-    return cat.polos(a, lp.poli(UK, [(400, 430), (560, 466), (900, 505), (1050, 440), (1090, 440), (1110, 530), (1290, 610), (1340, 480), (1400, 480), (1400, 560), (1290, 640), (1508, 680), (1508, 720), (1200, 660), (1170, 820), (900, 740), (660, 650), (520, 560), (400, 480)]))
+# cat jet menurut ketetapan: semua loreng, ujung sirip Gilang kuning, Togar biru, Raka merah, Bayu amber. Kotak dan garis dalam pixel halaman
+def cat_berangkat(a):
+    a = cat.loreng(cat.loreng(a, lp.poli(UK, P['A6']['jet']), 52, 15, 6), lp.poli(UK, *(P['A6']['tiga'] if isinstance(P['A6']['tiga'][0], list) else [P['A6']['tiga']])), -22, 6, 4)
+    for k, w in (([(1092, 350, 1112, 374), (1152, 432, 1176, 455), (410, 794, 427, 808), (1095, 727, 1106, 737), (1200, 690, 1212, 706)], cat.GILANG), ([(1358, 421, 1373, 433)], cat.TOGAR), ([(1300, 361, 1316, 373)], cat.BAYU)): a = cat.ujung(a, k, w)
+    return a
+def cat_puncak(a): return a  # jet Gilang di panel ini memang sudah loreng
+def cat_mendekat(a): return cat.ujung(cat.loreng(a, lp.poli(UK, P['M3']['jet']), 0, 8, 3), [(1126, 85, 1150, 107), (1227, 80, 1243, 101), (1053, 444, 1088, 488), (1350, 492, 1398, 528)], cat.GILANG)
 def cat_reaksi(a):
-    a = cat.ujung(a, [(608, 146, 624, 184), (576, 180, 590, 214), (661, 585, 675, 612), (633, 594, 648, 618)], cat.GILANG); a = cat.ujung(a, [(886, 480, 912, 508)], cat.TOGAR)
-    return cat.ujung(a, [(735, 560, 756, 582), (948, 560, 970, 582), (1082, 552, 1104, 574), (1338, 560, 1360, 582)], cat.ABU)
+    for q, r in (('jet1', 50), ('jet2', -45), ('jet3', 90)): a = cat.loreng(a, lp.poli(UK, P['R4'][q]), r, 9, 7 + r % 5)
+    for k, w in (([(608, 146, 624, 184), (576, 180, 590, 214), (661, 585, 675, 612), (633, 594, 648, 618)], cat.GILANG), ([(886, 480, 912, 508)], cat.TOGAR), ([(988, 606, 1006, 632), (1062, 604, 1082, 632)], cat.BAYU), ([(735, 560, 756, 582), (948, 560, 970, 582), (1082, 552, 1104, 574), (1338, 560, 1360, 582), (956, 644, 974, 664), (1086, 644, 1104, 664)], cat.ABU)): a = cat.ujung(a, k, w)
+    return a
 
 def berangkat():
     """panel Raka berteriak (A7): dua helai rambut yang menembus kaca helmnya dihapus, kacanya tetap utuh"""
