@@ -17,6 +17,8 @@ def BD(garis, poros, *k, **o): return (garis, poros, dict(kunci=kt(*k), **o) if 
 def bergetar(k0, k1, lama, n=9): return [(round(i * lama / n, 2), k0 + (k1 - k0) * i / n) for i in range(n + 1)]
 from halaman_cermin import *
 from halaman_hanggar import *
+from halaman_hujan import *
+from halaman_upacara import *
 
 if __name__ == '__main__':
     L = f'{D}/lapisan'; os.makedirs(L, exist_ok=True); minta = sys.argv[1:] or ['buka', 'tutup']; [LAIN.setdefault(k, dict(celah=6, garis=3)) for k in BENTUK]
@@ -24,7 +26,7 @@ if __name__ == '__main__':
     for k in BENTUK:
         if LAIN[k].get('latar') and os.path.exists(f'{L}/{k}.json'): os.remove(f'{L}/{k}.json')
     en = {(m, q['id']): q['en'] for m in ('buka', 'tutup') for p in json.load(open(f'{D}/../../daftar-cutscene.json'))['cutscene'][f'1.5-{m}']['panel'] for q in p['subtitle']}
-    SUSUN = dict(buka=[('halaman-cermin', tambal.cermin, CERMIN), ('halaman-hanggar', tambal.hanggar, HANGGAR)])
+    SUSUN = dict(buka=[('halaman-cermin', tambal.cermin, CERMIN), ('halaman-hanggar', tambal.hanggar, HANGGAR)], tutup=[('halaman-hujan', tambal.hujan, HUJAN), ('halaman-cermin', tambal.cermin, DIAM_), ('halaman-papan', lambda: PAPAN_G, PAPAN), ('halaman-mimbar', tambal.mimbar, MIMBAR), ('halaman-hanggar', tambal.hanggar, WAJAH), ('halaman-kerah', tambal.kerah, KERAH), ('halaman-hormat', tambal.hormat, HORMAT)])
     for bagian in minta:
         out = []
         for n, f, urut in SUSUN[bagian]: g = f(); Image.fromarray(g).save(f'{L}/{n}.png') if not os.path.exists(f'{L}/{n}.png') or (np.array(Image.open(f'{L}/{n}.png')) != g).any() else 0; out += susun(n, urut, L, BENTUK, P, LAIN, H)
