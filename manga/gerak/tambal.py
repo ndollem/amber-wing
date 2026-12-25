@@ -35,9 +35,17 @@ def pagi():
     """1.4 panel 8: lampu atap mobil dinas dihapus"""
     a = buka('1.4/halaman-pagi'); m = lp.poli(UK, [(1266, 798), (1290, 798), (1290, 814), (1266, 814)]); a[m] = a[np.nonzero(m)[0], np.nonzero(m)[1] - 34]; return a
 
+def tang(a, geser=0):
+    """topeng tang di tangan Gilang: gagang merah dan kepala logamnya, tanpa jari dan tanpa saku"""
+    f = a.astype(int); g = lambda *q: lp.poli(UK, [(x + geser, y) for x, y in q]); d = g((236, 290), (250, 288), (262, 264), (284, 262), (294, 296), (300, 318), (296, 330), (258, 340), (246, 324), (234, 306)) & ~g((254, 341), (358, 312), (378, 365), (260, 367)); kulit = (f[..., 0] > 150) & (f[..., 1] > f[..., 0] * .42) & (f[..., 2] < f[..., 1] * .85); kulit = lp.nd.binary_opening(kulit, iterations=2)
+    return d & ~lp.gemuk(kulit, 3)
+def tanpa_tang(a, geser=0):
+    """tangan Gilang setelah tangnya masuk saku: bekas tang diisi kain"""
+    t = lp.gemuk(tang(a, geser), 1) & ~lp.poli(UK, [(254 + geser, 342), (358 + geser, 313), (378 + geser, 365), (260 + geser, 367)]); y, x = np.nonzero(t); c = a.copy(); c[y, x] = a[y - 8, x + 62]; return c
+
 def hanggar():
     """1.5 hanggar: jari Gilang yang keluar garis dihapus dari halaman, karena tangannya bergerak sebagai lapisan sendiri"""
-    a = buka('1.5/halaman-hanggar'); a[695:716, 716:1106] = a[704, 690]; N = (16, 10, 58)
+    a = tanpa_tang(buka('1.5/halaman-hanggar'), 453); a[695:716, 716:1106] = a[704, 690]; N = (16, 10, 58)
     for p, q in (((570, 694), (1512, 686)), ((626, 716), (940, 715)), ((964, 714), (1512, 711))): cv2.line(a, p, q, N, 5)
     return a
 

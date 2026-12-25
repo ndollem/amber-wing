@@ -31,6 +31,9 @@ def lengan(a, m, p0, p1, arah, jenis):
     else:  # kulit: warnanya diteruskan dari pinggir lengan yang digambar
         e = v / np.linalg.norm(v); T = np.linspace(0, 1, 60); prof = np.array([np.median([a[int(z[1]), int(z[0])] for z in (p0 + t * (p1 - p0) - e * k for k in range(4, 13))], 0) for t in T]); w = prof[(np.clip(s, 0, 1) * 59).astype(int)]
     w = w * np.where((xx // 2 + yy // 2) % 2 == 0, 1.02, .97)[..., None]; w = np.where(((s < 3 / lebar) | (s > 1 - 3 / lebar))[..., None], (26, 17, 46), w); q &= ~m; a[q] = np.clip(w, 0, 255)[q]; return a, m | q
+def tanpa_langit(a, m, w, beda=26):
+    """buang langit yang ikut terpotong: yang sewarna w dan tersambung ke tepi potongan. Garis tepi gelap menahannya, jadi kulit yang terang tetap utuh"""
+    mirip = m & (np.abs(a.astype(int) - np.array(w)).max(2) < beda); lab, n = lp.nd.label(mirip); tepi = np.unique(lab[mirip & lp.gemuk(~m, 1)]); r = m & ~np.isin(lab, tepi[tepi > 0]); lab, n = lp.nd.label(r); u = np.bincount(lab.ravel()); u[0] = 0; return lab == u.argmax()
 def isian(c, o, lub, panel):
     """isian menurut daerahnya. Tiap butir: (cara, daerah, contoh atau angka). tekstur = petak tajam yang ditiru dari contoh"""
     d = lambda v: v if isinstance(v[0], list) else [v]
@@ -48,8 +51,8 @@ def potong_rapi(k, L, asli, panel, tepi):
     RAPI[k]: lapis = {nama: garis kasar atau daftar garis}, persis = nama yang garisnya sudah tepat, contoh = daerah latar yang boleh ditiru, bukan = daerah yang tidak boleh ditiru, celah, garis, lunak, inti"""
     o = RAPI[k]; daftar = lambda v: v if isinstance(v[0], list) else [v]; sudah = np.zeros(UK, bool); kotak, t = {}, {}
     for n, v in o['lapis'].items():
-        ks = lp.poli(UK, *daftar(v)); t[n] = (ks if n in o.get('persis', ()) else lp.potong(asli, ks, panel & ~sudah, garis=o.get('garis', 3), dalam=o.get('dalam', 12), lebih=o.get('lebih', 1), inti=lp.poli(UK, *o['inti'][n]) if n in o.get('inti', {}) else None)) & panel & ~sudah; t[n] = lp.nd.binary_fill_holes(t[n]) & ~sudah; t[n] = t[n] & lp.gemuk(ks, o['batas'][n]) if n in o.get('batas', {}) else t[n]; t[n] = t[n] & lp.poli(UK, o['iris'][n]) if n in o.get('iris', {}) else t[n]; t[n] = t[n] | lp.gemuk(t[n], 4) & (asli.astype(int).sum(2) < 200) & panel & ~sudah if n in o.get('garis_luar', ()) else t[n]; sudah |= t[n]
-    lub = lp.gemuk(sudah, o.get('celah', 6)) & panel
+        ks = lp.poli(UK, *daftar(v)); t[n] = (ks if n in o.get('persis', ()) else lp.potong(asli, ks, panel & ~sudah, garis=o.get('garis', 3), dalam=o.get('dalam', 12), lebih=o.get('lebih', 1), inti=lp.poli(UK, *o['inti'][n]) if n in o.get('inti', {}) else None)) & panel & ~sudah; t[n] = lp.nd.binary_fill_holes(t[n]) & ~sudah; t[n] = t[n] & lp.gemuk(ks, o['batas'][n]) if n in o.get('batas', {}) else t[n]; t[n] = t[n] & lp.poli(UK, o['iris'][n]) if n in o.get('iris', {}) else t[n]; t[n] = t[n] | lp.gemuk(t[n], 4) & (asli.astype(int).sum(2) < 200) & panel & ~sudah if n in o.get('garis_luar', ()) else t[n]; t[n] = tanpa_langit(asli, t[n], *o['langit'][n]) if n in o.get('langit', {}) else t[n]; sudah |= t[n]
+    lub = lp.gemuk(np.any([m for n, m in t.items() if n not in o.get('diam_', ())], 0), o.get('celah', 6)) & panel  # diam_ = benda yang tetap juga ada di latar
     if 'hapus' in o: lub |= lp.poli(UK, *daftar(o['hapus'])) & panel
     contoh = panel & ~lp.gemuk(lub, 1)
     if 'contoh' in o: contoh &= lp.poli(UK, *daftar(o['contoh']))
@@ -72,6 +75,10 @@ def potong_rapi(k, L, asli, panel, tepi):
             kotak[n] = simpan(L, f'{k}-L-{n}', a, mm); depan |= m; continue
         if n in o.get('bawah', {}):  # bidang polos yang tertutup benda di depannya
             q = lp.poli(UK, o['bawah'][n]); u = lp.gemuk(depan, 3) & q; kotak[n] = simpan(L, f'{k}-L-{n}', halus(asli, u, m & q & ~lp.gemuk(depan, 5) & (asli.astype(int).sum(2) > 520), 3), m | u | ke & ~q & ~panel); depan |= m; continue
+        if n in o.get('sejajar', {}):  # diteruskan ke luar garis menurut kemiringannya sendiri
+            q, k_ = o['sejajar'][n]; ke = lp.poli(UK, q) & (~panel | lp.gemuk(~panel, 5)); inti = m & ~lp.gemuk(~panel, 5); kotak[n] = simpan(L, f'{k}-L-{n}', lp.isi_arah(asli, ke, inti | ke, lambda y, x: (1, k_), 200), inti | ke); depan |= m; continue
+        if n in o.get('kertas', {}):  # selembar kertas polos: bekas jari di atasnya dibuang
+            a = asli.copy(); b_ = m & lp.gemuk((asli.astype(int).sum(2) < 560) | (asli[..., 2] < 150), 1); a[b_] = o['kertas'][n]; kotak[n] = simpan(L, f'{k}-L-{n}', a, m); depan |= m; continue
         if n in o.get('lengan', {}): a, mm = lengan(asli.copy(), lp.kurus(m, 1) | (t[o['utuh'][n]] if n in o.get('utuh', {}) else False), *o['lengan'][n]); kotak[n] = simpan(L, f'{k}-L-{n}', a, mm); depan |= m; continue
         if n in o.get('terus', {}): ke = lp.poli(UK, o['terus'][n]) & ~panel  # lengan yang dilanjutkan ke luar garis menurut arahnya sendiri
         kotak[n] = simpan(L, f'{k}-L-{n}', *lp.tumbuh(asli, lp.kurus(m, 1) if n in o.get('terus', {}) else m, ke | m)); depan |= m
