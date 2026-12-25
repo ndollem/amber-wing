@@ -404,7 +404,7 @@ Tidak ada percakapan lain yang sama persis. Yang tersisa hanya potongan umum sep
 **Untuk tahap 2.** Pasang bahannya, jalankan `node tools/ulang.mjs` dan `node tools/putaran.cjs` dalam dua bahasa, lalu perbarui halamannya. Angka `@3` di `story/main.ts` membuat semua adegan Prolog sampai 1.5 diputar lagi sekali.
 
 ### Prolog sampai 1.5 tanpa putus, tahap 2, dan pemain baru (2026-12-25)
-**Yang dibuat.** Bahan cutscene dari sesi manga 9194bd1, semuanya bertanda `siap`. Layar judul baru, petunjuk di 1.1, kartu tujuan, dan jalan kembali di setiap layar.
+**Yang dibuat.** Bahan cutscene dari sesi manga 2d5e323, semuanya bertanda `siap`. Layar judul baru, petunjuk di 1.1, kartu tujuan, dan jalan kembali di setiap layar.
 
 **Jalan kembali.**
 
