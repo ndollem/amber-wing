@@ -2,7 +2,6 @@
 import * as THREE from 'three'
 import { COMMON, FRAG, c, type Uniforms } from '../../glsl'
 import { heightAt, rng } from '../../world'
-import { bangunan } from '../../bangunan'
 import { airfield, makeGate } from '../m11/view'
 import { makeProps, type Box } from '../props'
 import { BEACH, FOG, LOW, LOWS, SHED, fogX, type Target } from './range'
@@ -59,7 +58,7 @@ function shore(): Box[] {
 }
 
 export function makeRange(scene: THREE.Scene, uniforms: Uniforms, targets: Target[]) {
-  makeProps(scene, uniforms, [...airfield(bangunan()), ...shore(), ...targets.filter(o => !o.moving).flatMap(ringOf), ...rail(targets[4])])
+  makeProps(scene, uniforms, [...airfield(), ...shore(), ...targets.filter(o => !o.moving).flatMap(ringOf), ...rail(targets[4])])
   const at = (m: THREE.Mesh, x: number, z: number) => { m.position.set(x, heightAt(x, z), z); m.rotation.order = 'YXZ'; return m }
   const models = targets.map((o, i) => at(makeProps(scene, uniforms, { menara: tower, truk: truck, rakit: raft, kereta: cart }[o.kind]()), o.x, o.z)), store = at(makeProps(scene, uniforms, shed()), SHED.x, SHED.z)
   const scorch = [...targets, SHED].map((o, i) => { const m = at(makeProps(scene, uniforms, Array.from({ length: 7 }, (_, k) => ({ x: Math.sin(k * 2.4) * (i === 5 ? 17 : 8), y: 0.7, z: Math.cos(k * 2.4) * (i === 5 ? 14 : 8), w: 7 + (k % 3) * 3, h: 1.6, d: 6, yaw: k, color: k % 2 ? '#4a3f55' : '#382f45' }))), o.x, o.z); m.visible = false; return m })

@@ -1,5 +1,6 @@
 // Model terbang arcade: jet selalu maju, mengejar stick/reticle, dan otomatis menanjak menghindari tanah.
 import * as THREE from 'three'
+import { benturan } from './bangunan/padat'
 import { heightAt } from './world'
 
 export const clamp = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x))
@@ -18,8 +19,10 @@ export interface Frame {
   /** batas atas, jarak aman yang dijaga otomatis, dan jarak terdekat ke permukaan (m) */ ceiling: number; margin: number; floor: number
   /** selama stick ditekan turun penuh, tanjakan otomatis untuk medan jauh ditunda sampai lereng yang dibutuhkan securam ini. 0 = selalu menanjak sejak jauh */ brave: number
 }
-/** tempur ringan: jet yang dipakai di mode bebas */
+/** tempur ringan */
 export const ALAP: Frame = { cruise: 130, burner: 205, turn: 0.72, climb: 0, ceiling: 620, margin: 95, floor: 40, brave: 0 }
+/** Alap di mode bebas: selama stick ditekan turun boleh terbang serendah atap, jadi bangunan bisa tertabrak */
+export const BEBAS: Frame = { ...ALAP, margin: 45, floor: 16, brave: 0.5 }
 /** latih: lambat, tetapi menikung jauh lebih tajam dan berani terbang rendah */
 export const PIPIT: Frame = { cruise: 112, burner: 166, turn: 0.98, climb: 0.55, ceiling: 330, margin: 46, floor: 13, brave: 0.5 }
 
@@ -55,6 +58,9 @@ export class Flight {
   sheer = false
   /** pengali kecepatan, misalnya mesin sedang batuk */
   power = 1
+  /** baru saja membentur bangunan (hanya di langkah itu), arah menjauhnya */
+  knocked: { nx: number; ny: number; nz: number } | null = null
+  private knockT = 0
   constructor(public frame: Frame = ALAP) { this.speed = frame.cruise }
 
   /** true kalau roll benar-benar dimulai */
@@ -76,6 +82,20 @@ export class Flight {
   }
   /** sudut barrel roll, terpisah dari bank supaya kamera tidak ikut berputar */
   get spin() { const t = this.rollT; return this.rollDir * Math.PI * 2 * t * t * (3 - 2 * t) }
+
+  /** Membentur bangunan: jet terdorong keluar, hidungnya dibelokkan menyusuri dinding, dan melambat. Tidak pernah tembus dan tidak pernah tersangkut */
+  private bump(dt: number) {
+    this.knocked = null; this.knockT = Math.max(0, this.knockT - dt)
+    const p = this.pos, b = benturan(p.x, p.y, p.z); if (!b) return
+    // bangunan bisa berimpit: keluar dari satu bisa masuk ke sebelahnya. Kalau tetap terjepit, keluar lewat atas
+    for (let i = 0, o: typeof b | null = b; o && i < 6; i++, o = benturan(p.x, p.y, p.z)) { if (i < 4) { p.x += o.nx * o.push; p.y += o.ny * o.push; p.z += o.nz * o.push } else p.y += o.up }
+    if (b.ny) this.pitch = Math.max(this.pitch, 0.18)
+    else {
+      const hx = -Math.sin(this.yaw), hz = -Math.cos(this.yaw), into = hx * b.nx + hz * b.nz
+      if (into < 0.2) { const d = Math.atan2(-(hx - b.nx * (into - 0.35)), -(hz - b.nz * (into - 0.35))) - this.yaw; this.yaw += clamp(Math.atan2(Math.sin(d), Math.cos(d)), -5 * dt, 5 * dt) }
+    }
+    if (!this.knockT) { this.speed *= 0.72; this.knocked = b } this.knockT = 0.9
+  }
 
   step(dt: number, inp: Input) {
     this.sx = lerp(this.sx, inp.x, damp(9, dt)); this.sy = lerp(this.sy, inp.y, damp(9, dt))
@@ -109,5 +129,6 @@ export class Flight {
     this.pos.x += fx * c; this.pos.z += fz * c; this.pos.y += Math.sin(this.pitch) * this.speed * dt
     this.vel.set(fx * c, Math.sin(this.pitch) * this.speed * dt, fz * c).divideScalar(dt || 1)
     this.pos.y = Math.max(this.pos.y, (this.sheer ? 0 : Math.max(0, heightAt(this.pos.x, this.pos.z))) + F.floor)
+    this.bump(dt)
   }
 }

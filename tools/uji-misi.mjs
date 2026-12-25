@@ -1,4 +1,5 @@
-// Terbangkan pilot uji di semua misi cerita, tanpa browser: node tools/uji-misi.mjs
+// Terbangkan pilot uji di semua misi cerita, tanpa browser: node tools/uji-misi.mjs [--tanpa-bangunan]
+if (process.argv.includes('--tanpa-bangunan')) globalThis.TANPA_BANGUNAN = true // pulau tanpa kampung, untuk membandingkan kesulitan
 import { rolldown } from 'rolldown'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'

@@ -1,7 +1,7 @@
 // Blueprint bangunan dan objek dunia + penggambarannya. Ukuran dalam meter, depan menghadap -Z, tanah di y = 0.
 // Semua objek satu jenis digambar sekali jalan (instancing); yang jauh tidak diproses sama sekali.
 import * as THREE from 'three'
-import { COMMON, FRAG, c, hot, type Uniforms } from '../glsl'
+import { COMMON, FRAG, HOT_AMBER, c, hot, type Uniforms } from '../glsl'
 import { KINDS, type Kind, type Places } from './letak'
 import { Builder, box, join, plate, prism, solid, tube, type V } from '../shape'
 import { HAZE, WORLD } from '../world'
@@ -130,7 +130,7 @@ vec3 place(vec3 v, bool dir){
 }`
 
 /** many = ribuan salinan di dunia (kena kabut dan bayangan awan); tidak = satu contoh di hangar */
-export const propMaterial = (uniforms: Uniforms, many: boolean) => new THREE.ShaderMaterial({
+export const propMaterial = (uniforms: Uniforms & Record<string, THREE.IUniform>, many: boolean) => new THREE.ShaderMaterial({
   glslVersion: THREE.GLSL3, uniforms, defines: many ? { MANY: 1 } : {},
   vertexShader: COMMON + INST + /* glsl */ `
   out vec3 op, on, n, wp; flat out float m, seed, sun;
@@ -142,7 +142,8 @@ export const propMaterial = (uniforms: Uniforms, many: boolean) => new THREE.Sha
 #endif
     gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0);
   }`,
-  fragmentShader: COMMON + FRAG + /* glsl */ `
+  fragmentShader: COMMON + FRAG + HOT_AMBER + /* glsl */ `
+  uniform float uLit, uWrap; // lampu menyala, dan damar yang merambat 0..1
   in vec3 op, on, n, wp; flat in float m, seed, sun; out vec4 o;
   void main(){
     vec3 N = normalize(n), col;
@@ -153,7 +154,7 @@ export const propMaterial = (uniforms: Uniforms, many: boolean) => new THREE.Sha
       col = wall;
       vec2 q = vec2(abs(on.x) > abs(on.z) ? op.z : op.x, op.y - 0.7) / vec2(2.7, 3.2), f = fract(q); vec2 w = fwidth(q);
       if (abs(on.y) < 0.5) {
-        bool lit = fract(sin(dot(floor(q), vec2(12.9, 78.2)) + seed * 91.0 + on.x * 5.0) * 4375.5) < 0.3;
+        bool lit = fract(sin(dot(floor(q), vec2(12.9, 78.2)) + seed * 91.0 + on.x * 5.0) * 4375.5) < 0.3 * uLit;
         if (max(w.x, w.y) > 0.6) { if (bayer() < 0.28) col = ${c('#6b6688')}; }
         else if (f.x > 0.24 && f.x < 0.76 && f.y > 0.3 && f.y < 0.78) col = lit ? ${hot('#ffd766')} : N.x + N.z < -0.4 ? ${c('#7c9cc0')} : ${c('#3d3f62')};
       }
@@ -165,13 +166,14 @@ export const propMaterial = (uniforms: Uniforms, many: boolean) => new THREE.Sha
     else if (m < 3.5) col = ramp(${c('#48435f')}, ${c('#6d6680')}, ${c('#9d93a5')}, ${c('#cfc3c4')}, t);
     else if (m < 4.5) col = ramp(${c('#5c1f3c')}, ${c('#8f2540')}, ${c('#d83a2c')}, ${c('#ff6a45')}, t + 0.2);
     else if (m < 5.5) col = ramp(${c('#34334d')}, ${c('#55536d')}, ${c('#8a87a0')}, ${c('#bdb9c8')}, t);
-    else if (m < 6.5) col = fract(uTime * 0.4 + seed) < 0.5 ? ${hot('#fff8d2')} : ${hot('#ffcf5a')};
+    else if (m < 6.5) col = uLit < 0.5 ? ${c('#6a6478')} : fract(uTime * 0.4 + seed) < 0.5 ? ${hot('#fff8d2')} : ${hot('#ffcf5a')};
     else if (m < 7.5) col = ramp(${c('#40294a')}, ${c('#6e4350')}, ${c('#a86d55')}, ${c('#d6a072')}, t);
     else if (m < 8.5) col = ramp(${c('#8a7f9c')}, ${c('#c3b7c4')}, ${c('#f1e8e6')}, ${c('#ffffff')}, t);
     else if (m > 9.5) col = m < 10.5 ? ramp(${c('#1f1a33')}, ${c('#2b2743')}, ${c('#37334c')}, ${c('#4c465e')}, t) : N.x + N.z < -0.3 ? ${c('#a9d3cf')} : ramp(${c('#27506e')}, ${c('#327d8f')}, ${c('#4f8a98')}, ${c('#9fd0cb')}, t);
     else col = op.y > 1.35 ? ramp(${c('#8a7f9c')}, ${c('#c3b7c4')}, ${c('#f1e8e6')}, ${c('#ffffff')}, t) : seed < 0.5 ? ramp(${c('#1d2850')}, ${c('#2c4480')}, ${c('#3f76b0')}, ${c('#7fb4d6')}, t) : ramp(${c('#4e2740')}, ${c('#8f2540')}, ${c('#d8502f')}, ${c('#ff8a4c')}, t);
+    if (uWrap > 0.0) { float w = texture(uBrush, vec2(op.x + op.y * 0.7, op.z) / 26.0).g * 0.75 + 0.25 * texture(uBrush, op.zy / 9.7).b, e = uWrap * 1.15 - w; if (e > 0.0) col = e < 0.025 ? ${hot('#fff0b8')} : amber(t + 0.4); }
 #ifdef MANY
-    if (m < 5.5 || m > 6.5) col = haze(col, wp, ${HAZE}.0);
+    if (m < 5.5 || m > 6.5 || uLit < 0.5) col = haze(col, wp, ${HAZE}.0);
 #endif
     o = vec4(col, 1.0);
   }`,
@@ -194,19 +196,20 @@ const shadowMaterial = (uniforms: Uniforms) => new THREE.ShaderMaterial({
 })
 
 const SHADOW_FAR = 1200, REFRESH = 60
-export function makeProps(scene: THREE.Scene, places: Places, uniforms: Uniforms) {
-  const mat = propMaterial(uniforms, true), sMat = shadowMaterial(uniforms)
+export function makeProps(scene: THREE.Scene, places: Places, uniforms: Uniforms, gelap = false) {
+  const lit = { value: gelap ? 0 : 1 }, sMat = shadowMaterial(uniforms)
   const sets = KINDS.map(k => {
     const prop = PROPS.find(p => p.id === k)!, list = places[k], src = propGeometry(prop)
     const attr = (size: number) => new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1, list.length) * size), size).setUsage(THREE.DynamicDrawUsage)
-    const P = attr(4), V = attr(2)
+    const P = attr(4), V = attr(2), wrap = { value: 0 }
     const geo = () => { const g = new THREE.InstancedBufferGeometry(); for (const n of ['position', 'normal', 'aMat']) g.setAttribute(n, src.getAttribute(n)); g.setAttribute('aP', P); g.setAttribute('aV', V); return g }
-    const body = new THREE.Mesh(geo(), mat), shade = new THREE.Mesh(geo(), sMat)
+    const body = new THREE.Mesh(geo(), propMaterial({ ...uniforms, uLit: lit, uWrap: wrap }, true)), shade = new THREE.Mesh(geo(), sMat)
     body.frustumCulled = shade.frustumCulled = false; body.renderOrder = 0; shade.renderOrder = 3; scene.add(body, shade)
-    return { prop, list, P, V, body, shade }
+    return { prop, list, P, V, body, shade, wrap }
   })
   const last = new THREE.Vector3(1e9, 0, 0), near = (a: number, b: number) => a + Math.round((b - a) / WORLD) * WORLD
-  return (cam: THREE.Vector3) => {
+  const wrap = Object.fromEntries(sets.map(s => [s.prop.id, s.wrap])) as Record<Kind, { value: number }>
+  return Object.assign((cam: THREE.Vector3) => {
     if (last.distanceTo(cam) < REFRESH) return
     last.copy(cam)
     for (const s of sets) {
@@ -224,5 +227,5 @@ export function makeProps(scene: THREE.Scene, places: Places, uniforms: Uniforms
       ;(s.body.geometry as THREE.InstancedBufferGeometry).instanceCount = n; s.body.visible = n > 0
       ;(s.shade.geometry as THREE.InstancedBufferGeometry).instanceCount = close; s.shade.visible = close > 0
     }
-  }
+  }, { /** damar yang merambat di tiap jenis bangunan */ wrap })
 }

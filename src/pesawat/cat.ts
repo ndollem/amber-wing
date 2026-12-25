@@ -20,10 +20,8 @@ const BODY: Record<Skin, string> = {
     if (abs(op.x) > 0.95 && abs(op.x) < 2.0 && op.y < 1.1 && op.y > -0.9) { // karat menetes dari sambungan
       float s = floor(op.z * 9.0), h = fract(sin(s * 12.99) * 437.58), top = 0.4 + h * 0.7; if (h > 0.92 && op.y < top && op.y > top - 0.5 - h * 0.4) col = ${r4(['#5a2f35', '#8f4630', '#c4642f', '#dd8a45'])};
     }`,
-  abu: `col = N.y < -0.25 ? ${r4(['#37364f', '#55536d', '#77758e', '#a5a1b5'], 't + 0.7')} : ${r4(['#45435f', '#74718c', '#aaa6bb', '#dbd6de'])};
-    if (abs(op.x) < 1.7 && min(abs(op.z + 2.6), abs(op.z - 4.6)) < 0.05) col *= 0.75;`,
   // burung walet: punggung gelap bergerigi, dagu berwarna, bulu di tepi belakang sayap
-  hias: `float ax = abs(op.x); col = N.y < -0.25 ? ${r4(['#4d4358', '#7f7480', '#c9bcb4', '#efe4d4'], 't + 0.7')} : ${r4(['#45435f', '#74718c', '#b4b0c2', '#e6e1e6'])};
+  walet: `float ax = abs(op.x); col = N.y < -0.25 ? ${r4(['#4d4358', '#7f7480', '#c9bcb4', '#efe4d4'], 't + 0.7')} : ${r4(['#45435f', '#74718c', '#b4b0c2', '#e6e1e6'])};
     vec3 ink = ${r4(['#1d2145', '#2c3565', '#43528a', '#6d80b4'])}, tint = accent(t);
     if (ax < 1.35 && op.z > -8.2) { float saw = abs(fract(op.z * 0.55) - 0.5), edge = 0.2 + saw * 0.55; if (op.y > edge) col = ink; else if (op.y > edge - 0.13) col = tint; }
     if (ax < 1.0 && op.z < -6.9) { if (op.z < -9.7) col = ink; else if (op.z < -9.35 || op.y < -0.12 - (op.z + 8.2) * 0.12) col = tint; }
@@ -55,7 +53,7 @@ export function cat(u: Uniforms & Record<string, THREE.IUniform>, p: Usulan, acc
     glslVersion: THREE.GLSL3, uniforms: wrap ? { ...u, uWrap: wrap } : u,
     vertexShader: COMMON + /* glsl */ `in float aMat; out vec3 op, n, wp; flat out float m;
     void main(){ op = position; m = aMat; n = normalize(mat3(modelMatrix) * normal); wp = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0); }`,
-    fragmentShader: COMMON + FRAG + HOT_AMBER + /* glsl */ `${wrap ? 'uniform float uWrap; ' : ''}${p.skin === 'hias' ? `vec3 accent(float t){ vec3 col; ${dye(accent)} return col; }` : ''}
+    fragmentShader: COMMON + FRAG + HOT_AMBER + /* glsl */ `${wrap ? 'uniform float uWrap; ' : ''}${p.skin === 'walet' ? `vec3 accent(float t){ vec3 col; ${dye(accent)} return col; }` : ''}
     in vec3 op, n, wp; flat in float m; out vec4 o;
     void main(){
       vec3 N = normalize(n), V = normalize(uCam - wp), col; float t = (dot(N, L) * 0.6 + 0.4 + 0.18 * N.y) * 3.0 - 0.1;
@@ -64,9 +62,9 @@ export function cat(u: Uniforms & Record<string, THREE.IUniform>, p: Usulan, acc
       else if (m < 1.5) ${dye(accent)}
       else if (m < 2.5) col = ${p.skin === 'angkut' ? hot('#ffd98a') : r4(['#7a4a3a', '#c98a35', '#f3c54f', '#fff0b0'], 't + 0.3')};
       else if (m < 3.5) { col = ${p.skin === 'pipit' ? r4(['#3b2438', '#6a4048', '#96655a', '#c08e6c']) : r4(['#23223a', '#34334d', '#55536d', '#7a7790'])};
-        ${p.skin === 'abu' || p.skin === 'hias' ? `if (op.z > ${nz} - 0.6) col = mix(col, ${c('#a8322c')}, 0.8);` : ''}
+        ${p.skin === 'walet' ? `if (op.z > ${nz} - 0.6) col = mix(col, ${c('#a8322c')}, 0.8);` : ''}
         if (op.z > ${nz} - 0.01) { float r = length(vec2(abs(op.x) - ${nx}, op.y - ${ny})) / ${nr}; ${p.cold ? `col = r < 0.9 ? ${c('#2d1b30')} : r < 1.05 ? ${c('#5a3a42')} : col;` : `col = r < 0.42 ? ${hot('#fffbe6')} : r < 0.68 ? ${hot('#ffc24a')} : r < 0.88 ? ${hot('#f0672a')} : ${hot('#7c2238')};`} } }
-      else if (m < 4.5) { col = ${r4(['#6f6d88', '#a5a1b5', '#e6e0e4', '#ffffff'])}; ${p.skin === 'hias' ? `if (op.z < -3.3) col = accent(t); else if (op.z > -2.9 && op.z < -2.6 || op.z > 2.5) col = ${r4(['#1d2145', '#2c3565', '#43528a', '#6d80b4'])}; else if (op.z > 2.1) col = accent(t);` : ''} }
+      else if (m < 4.5) { col = ${r4(['#6f6d88', '#a5a1b5', '#e6e0e4', '#ffffff'])}; ${p.skin === 'walet' ? `if (op.z < -3.3) col = accent(t); else if (op.z > -2.9 && op.z < -2.6 || op.z > 2.5) col = ${r4(['#1d2145', '#2c3565', '#43528a', '#6d80b4'])}; else if (op.z > 2.1) col = accent(t);` : ''} }
       else if (m < 5.5) { // kaca ungu dengan pantulan senja di sisi atas
         float g = dot(reflect(-V, N), normalize(vec3(-0.3, 0.8, -0.4))); col = ${r4(['#4c3a5e', '#75628c', '#a48fb0', '#d9c4cf'], '1.1 + N.y * 1.3')}; if (g > 0.86) col = ${c('#ffe6b0')}; }
       else if (m < 6.5) col = ${r4(['#4a3352', '#69506f', '#8d7190', '#b79bb0'])};

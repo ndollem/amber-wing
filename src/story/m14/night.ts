@@ -85,6 +85,7 @@ export class Night {
     this.time += dt
     this.shy(dt)
     flyStrait(f, dt, inp, this.next === 4 ? Math.max(0.35, TUNING[this.level].race.strait) : 0, this.bump, (at, nx, nz) => { this.fuel -= 2; this.on.scrape?.(at, nx, nz) })
+    if (f.knocked) this.fuel -= 2 // membentur bangunan: sama dengan menyenggol tebing
     this.amber(dt)
     this.fuel -= dt * (1 + f.burn * 0.8) * (1 - this.calm * 1.25)
     for (const r of this.rocks) if (f.pos.y < r.h + 4 && Math.hypot(f.pos.x - r.x, f.pos.z - r.z) < r.r + 8) return this.crash('karang')

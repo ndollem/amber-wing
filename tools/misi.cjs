@@ -145,7 +145,7 @@ const { chromium, devices } = require('playwright')
   const gilang = async () => {
   const { p, shot, check, loaded, touch, until } = await page(); await p.route('**/daftar-cutscene.json', q => q.abort())
   await p.goto(`${srv.url}?misi=2.1&langsung=1&dari=1&pilot=rapi&cepat=3`); await loaded(); await until('adegan Gilang mulai', s => s.phase === 'adegan', 60000); check('tombol Lewati terlihat juga pertama kali', await p.locator('.ms-skip').isVisible())
-  const r = await p.locator('#fire').boundingBox(); await until('jet lewat di depan balkon', s => s.film > 10.5); await touch('touchStart', [{ x: r.x + 30, y: r.y + 30, id: 5 }]); await touch('touchEnd', []); await until('Roll membalas', s => s.replied); await shot('55-gilang')
+  const r = await p.locator('#fire').boundingBox(); await until('jet lewat di depan balkon', s => s.film > 9); await touch('touchStart', [{ x: r.x + 30, y: r.y + 30, id: 5 }]); await touch('touchEnd', []); await until('Roll membalas', s => s.replied); await shot('55-gilang')
   await until('kendali kembali sesudah gedung biru', s => s.phase === 'terbang' && s.checkpoint === 2 && s.s >= 9000 && s.hp >= 3, 40000)
   await p.close()
   }

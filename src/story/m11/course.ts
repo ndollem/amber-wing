@@ -12,7 +12,7 @@ export const STRAIT = { x: 7850, from: 4180, to: 4920, half: 38, rim: 265 }
 /** lembah lebar yang dilewati jalan biasa */
 const VALLEY: [number, number][] = [[7420, 3420], [7120, 3900], [7010, 4400], [7090, 4900], [7350, 5350]]
 
-function toPath(x: number, z: number, path: [number, number][]) {
+export function toPath(x: number, z: number, path: [number, number][]) {
   let best = 1e9
   for (let i = 0; i + 1 < path.length; i++) {
     const [ax, az] = path[i], [bx, bz] = path[i + 1], ux = bx - ax, uz = bz - az, t = clamp(((x - ax) * ux + (z - az) * uz) / (ux * ux + uz * uz), 0, 1)

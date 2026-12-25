@@ -1,5 +1,6 @@
 // Data dunia: satu petak kepulauan yang berulang mulus (tileable), dihitung sekali saat start.
 import * as THREE from 'three'
+import { setPadat } from './bangunan/padat'
 
 export const N = 1024
 export const CHUNKS = 16
@@ -178,6 +179,7 @@ function buildTrees(bare?: Bare): TreeChunk[] {
 }
 
 export function buildWorld(shape: Shape = islands, bare?: Bare) {
+  setPadat(null) // bangunan dunia sebelumnya; yang baru dipasang oleh rencana() lewat `bare`
   return { ...buildMaps(shape, bare), brush: buildBrush(), trees: buildTrees(bare) }
 }
 export type World = ReturnType<typeof buildWorld>

@@ -4,9 +4,9 @@ import { startCanyon } from './canyon/main'
 import { HAZE_AT, MAP, SHADE } from './canyon/tune'
 import { LAYOUT, makeCockpit, type Dash } from './cockpit'
 import { VIEW_LOW, makeEnemies } from './enemies'
-import { Flight, damp, lerp } from './flight'
+import { BEBAS, Flight, damp, lerp } from './flight'
 import { makeFx } from './fx'
-import { bangunan, rencana } from './bangunan'
+import { kampung, rencana } from './bangunan'
 import { makeUniforms, setMapSize, setTheme } from './glsl'
 import { onLang, t, translate } from './i18n'
 import { makeInput } from './input'
@@ -32,10 +32,10 @@ function start(signal: AbortSignal) {
   const stage = makeStage(camera, signal, (w, h, el) => { const o = $('cockpit') as HTMLCanvasElement; o.style.width = el.style.width; o.style.height = el.style.height; cockpit.resize(w, h) })
   if (!stage) return
   const { renderer, el } = stage
-  const plan = bangunan() ? rencana() : undefined, world = buildWorld(undefined, plan?.bare), uniforms = makeUniforms(world), scene = new THREE.Scene()
+  const plan = rencana(kampung() ? {} : { ok: () => false }), world = buildWorld(undefined, plan.bare), uniforms = makeUniforms(world), scene = new THREE.Scene()
   makeSky(scene, uniforms); makeSea(scene, uniforms)
-  const updateHouses = plan?.pasang(scene, uniforms), updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms)
-  const flight = new Flight(), input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), {
+  const updateHouses = plan.pasang(scene, uniforms), updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms)
+  const flight = new Flight({ ...BEBAS }), input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), {
     roll: () => { if (!threats.down && flight.roll()) { whoosh(); threats.rolled() } },
     missile: shoot, flare: () => threats.flare(), heading: () => flight.yaw, urgent: () => threats.urgent,
   }, signal)
@@ -71,7 +71,7 @@ function start(signal: AbortSignal) {
     // sebelum disentuh, jet melenggang sendiri di belakang layar judul
     if (input.used && !playing) { playing = true; startMusic(); document.getElementById('title')?.classList.add('off'); beep(660, 0.09, 0.03); buzz(20) }
     if (!input.used) { idle += dt; input.x = Math.sin(idle * 0.5) * 0.35; input.y = Math.sin(idle * 0.37) * 0.12 }
-    if (!threats.down) flight.step(dt, input); else if (threats.down < 3) flight.fall(dt)
+    if (!threats.down) { flight.step(dt, input); if (flight.knocked) threats.bump() } else if (threats.down < 3) flight.fall(dt)
     const f = flight, g = jet.group
     g.position.copy(f.pos); g.rotation.set(f.pitch, f.yaw - f.turn * 0.12, f.bank + f.spin); jet.trailStep(dt)
     jet.trail.visible = threats.down < 3
@@ -152,7 +152,7 @@ function start(signal: AbortSignal) {
     hearts.forEach((p, i) => { p.className = i < threats.hp ? 'on' : '' }); flarePips.forEach((p, i) => { p.className = i < threats.flares ? 'on' : '' })
     $('fire').className = threats.now && !flight.rollWait ? 'now' : flight.rollWait ? 'wait' : ''
     if (enemies.downs !== shown) { shown = enemies.downs; showDowns() }
-    updateTerrain(camera.position); updateHouses?.(camera.position)
+    updateTerrain(camera.position); updateHouses(camera.position)
     renderer.render(scene, camera)
   }
 

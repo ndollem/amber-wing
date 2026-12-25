@@ -4,6 +4,7 @@ import { level as savedLevel } from '../../difficulty'
 import { onScreen } from '../../enemies'
 import type { Input } from '../../flight'
 import { t } from '../../i18n'
+import { denah } from '../m11/bangunan'
 import { makeJet } from '../../jet'
 import { EKOR } from '../../pesawat/bentuk'
 import { makeRing } from '../../ring'
@@ -27,9 +28,9 @@ export function load(host: MissionHost): MissionStage | null {
   const { radio, signal } = host, q = new URLSearchParams(location.search), num = (k: string, d: number) => Number(q.get(k) ?? d)
   let mode: 'latar' | 'main' = 'latar', out = 0, beepT = 0, inside = false, failed = false, alarm = false, amberT = 0, lockT = 0, harmT = 0, nice = 0, silent = false, trailT = 0, noise = 0, brief = 0, partial = false
   const g = new Hold(savedLevel()), cold = new PipitEngine()
-  const rig = makeRig(host, { shape: academy, bare: cleared, skin: 'alap', size: 1.75, theme: 'petang', flight: () => g.f, canRoll: () => mode === 'main' && (g.fighting || g.phase === 'C'), rolled: () => g.rolled(), missile, urgent: () => (g.shot?.live ? g.shot.tti < 2.6 : false) })
+  const rig = makeRig(host, { shape: academy, bare: cleared, plan: denah(cleared), gelap: true, skin: 'alap', size: 1.75, theme: 'petang', flight: () => g.f, canRoll: () => mode === 'main' && (g.fighting || g.phase === 'C'), rolled: () => g.rolled(), missile, urgent: () => (g.shot?.live ? g.shot.tti < 2.6 : false) })
   if (!rig) return null
-  const { scene, uniforms, jet, fx, input, msg, say } = rig, view = makeAcademy(scene, uniforms, fx), mirror = makeMirror(scene, uniforms, [scene.children[0], scene.children.find(o => o.renderOrder === 2)!]), DUSK = 0.62; uniforms.uClear.value = DUSK
+  const { scene, uniforms, jet, fx, input, msg, say } = rig, view = makeAcademy(scene, uniforms, fx, rig.wrap!), mirror = makeMirror(scene, uniforms, [scene.children[0], scene.children.find(o => o.renderOrder === 2)!]), DUSK = 0.62; uniforms.uClear.value = DUSK
   for (const s of [...view.small, ...view.large, ...view.wall, ...view.light]) inMirror(s)
   const raka = makeJet(scene, uniforms, 'senior', EKOR.raka); raka.group.scale.setScalar(1.95); raka.reticle.visible = false; inMirror(raka.group)
   const pool = Array.from({ length: 9 }, () => { const m = jet.buildMissile(); m.scale.setScalar(2.4); m.visible = false; scene.add(m); return { m, puff: 0 } })

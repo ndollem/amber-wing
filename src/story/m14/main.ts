@@ -1,5 +1,6 @@
 // Misi 1.4 Malam Tanpa Lampu: instrumen yang mati satu per satu, mercusuar, cahaya di bawah laut, dan landasan yang gelap. Aturannya di night.ts.
 import * as THREE from 'three'
+import { denah } from '../m11/bangunan'
 import { level as savedLevel } from '../../difficulty'
 import type { Input } from '../../flight'
 import { t } from '../../i18n'
@@ -17,7 +18,7 @@ import { lampY, makeScenery } from './view'
 export function load(host: MissionHost): MissionStage | null {
   const { radio, signal } = host, q = new URLSearchParams(location.search), num = (k: string, d: number) => Number(q.get(k) ?? d)
   let mode: 'latar' | 'main' = 'latar', out = 0, quiet = 0, told = false, dead = 0, lit = -1, beepT = 0, inAsh = 0
-  const rig = makeRig(host, { shape: academy, bare: cleared, skin: 'alap', size: 1.75, theme: 'malam', flight: () => night.f, canRoll: () => mode === 'main' && night.phase === 'terbang' })
+  const rig = makeRig(host, { shape: academy, bare: cleared, plan: denah(cleared), gelap: true, skin: 'alap', size: 1.75, theme: 'malam', flight: () => night.f, canRoll: () => mode === 'main' && night.phase === 'terbang' })
   if (!rig) return null
   const { scene, uniforms, jet, fx, input, msg, say } = rig, rocks = makeRocks(), night = new Night(rocks, savedLevel()), view = makeScenery(scene, uniforms, rocks), cold = new PipitEngine(), hud = $('ms-hud')
   radio.patient = true // tiap baris di misi ini membawa cerita; tidak ada yang boleh basi

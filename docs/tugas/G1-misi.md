@@ -350,3 +350,12 @@ Semua sembilan misi bisa dimainkan dari awal sampai tamat. 2.4 dinilai ok oleh p
 **Yang dibuat.** Commit d0ce1c9 dari `claude/peaceful-fermi-dek7kz` digabungkan, tepat commit itu. Ekor amber Bayu berlaku juga di mode bebas dan ngarai. Contoh bangunan pulau ikut di kode, tetapi hanya tampil dengan `?bangunan=1`.
 
 **Diuji.** Tes sentuh kesembilan misi, Hanggar, dan cutscene lolos. Hasil pilot uji semua misi sama persis dengan sebelumnya. Di mode bebas dan ngarai angka terbangnya sama, hanya gambarnya yang beda karena warna ekor.
+
+### Bangunan pulau, cat Walet, dan terbang rendah di mode bebas (2026-12-25)
+**Yang dibuat.** Commit 416bb56 dari `claude/peaceful-fermi-dek7kz` digabungkan, tepat commit itu.
+
+**Kesulitan, sebelum dan sesudah.** Pilot uji dan pilot jempol lambat: tidak ada misi yang jadi lebih sulit. Hanya 1.4 yang berbeda: pilot uji kadang menyenggol bangunan, dan terbangnya paling banyak 0,5 detik lebih lama. Jumlah yang tamat dan mengulang sama. Pilot jempol lambat dijalankan untuk 1.1 sampai 1.5; 2.4 hanya dengan pilot uji biasa.
+
+**Beban gambar.** Segitiga naik 8 sampai 9% (1.1: 253 ribu menjadi 276 ribu) dan panggilan gambar naik sekitar 12. Kelancaran di browser uji hampir sama (mode bebas dan 2.4: 9,3 menjadi 9,0 gambar per detik; 1.1 dan 1.4 tetap). Belum diukur di HP.
+
+**Tes.** Langkah Roll di tes `gilang` kadang gagal di mesin yang sibuk, karena ketukannya datang sesudah kesempatan membalas habis. Ketukannya dimajukan. Kode 2.1 tidak berubah.

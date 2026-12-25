@@ -1,11 +1,17 @@
 // Pilot uji mode cerita, dijalankan di Node lewat tools/uji-misi.mjs: tanpa browser dan tanpa gambar.
 import * as THREE from 'three'
+import { KINDS } from '../bangunan/letak'
+import { benturan } from '../bangunan/padat'
+import { denah, lapangan } from './m11/bangunan'
+import { cleared } from './m11/course'
+import { sandy } from './m12/range'
+import { bareRock } from './m15/exam'
 import { LEVELS } from '../difficulty'
 import type { Enemies } from '../enemies'
 import type { Fx } from '../fx'
 import { makeMissiles } from '../missiles'
 import { heightAt, buildWorld } from '../world'
-import { Flight, PIPIT, clamp } from '../flight'
+import { ALAP, Flight, PIPIT, clamp } from '../flight'
 import { GATE, STRAIT, academy, makeLine, wrap } from './m11/course'
 import { HABITS, makePilot } from './m11/pilot'
 import { Race } from './m11/race'
@@ -31,8 +37,20 @@ import { HABITS as H15, makePilot as pilot15 } from './m15/pilot'
 import { HABITS as H14, makePilot as pilot14 } from './m14/pilot'
 import { HABITS as H13, makePilot as pilot13 } from './m13/pilot'
 
-buildWorld(academy)
+// hitung benturan dengan bangunan di semua misi: dicetak di akhir tiap baris lewat console.log yang dibungkus
+let knocks = 0; { const step = Flight.prototype.step, say = console.log; Flight.prototype.step = function (dt, inp) { step.call(this, dt, inp); if (this.knocked) knocks++ }; console.log = (...a: unknown[]) => { say(...a, knocks ? ` benturan bangunan ${knocks}` : ''); knocks = 0 } }
+declare const process: { argv: string[]; exit(n: number): never }
+buildWorld(academy, denah(cleared).bare)
 const line = makeLine(), pad = (v: unknown, n: number) => String(v).padEnd(n), avg = (a: number[]) => a.reduce((s, x) => s + x, 0) / (a.length || 1)
+{ // jet diarahkan lurus ke tiap jenis bangunan dari delapan arah dan beberapa ketinggian: tidak pernah tembus, tidak tersangkut, dan selalu lolos lagi
+  const r = denah(cleared); buildWorld(academy, r.bare); let runs = 0, hits = 0, stuck = 0, deep = 0; const kena: string[] = [], macet: string[] = []
+  for (const kind of KINDS) { let k = 0; for (const p of r.places[kind].slice(0, 12)) for (let a = 0; a < 8; a++) for (const up of [6, 16, 34, 60]) for (const frame of [PIPIT, ALAP]) {
+    const f = new Flight({ ...frame, margin: -900, floor: 4, ceiling: 2000 }), yaw = a * 0.785 + 0.1; f.pos.set(p.x + Math.sin(yaw) * 190, p.y + up, p.z + Math.cos(yaw) * 190); f.yaw = yaw; if (heightAt(f.pos.x, f.pos.z) > p.y + up - 5) continue
+    let n = 0; for (let i = 0; i < 60 * 6; i++) { f.pos.y = Math.max(f.pos.y, 1); f.step(1 / 60, { x: 0, y: 0, ax: 0, ay: 0, burner: a % 2 > 0, top: false, cockpit: false }); if (f.knocked) n++; const b = benturan(f.pos.x, f.pos.y, f.pos.z); if (b) deep = Math.max(deep, b.push) }
+    runs++; if (n) { hits++; k++ } if (Math.hypot(f.pos.x - p.x, f.pos.z - p.z) < 60 || n > 5) { stuck++; if (macet.length < 4) macet.push(`${kind} arah ${a} tinggi ${up} jarak ${Math.hypot(f.pos.x - p.x, f.pos.z - p.z).toFixed(0)} kena ${n}`) }
+  } if (k) kena.push(`${kind} ${k}`) }
+  console.log(`${stuck || deep > 4 ? 'GAGAL' : 'OK   '} tabrakan: ${hits} dari ${runs} membentur (${kena.join(', ')}), tersangkut ${stuck}, sisa tembus ${deep.toFixed(1)} m ${macet.join('; ')}`); if (process.argv.includes('--tabrakan')) process.exit(stuck || deep > 4 ? 1 : 0)
+}
 console.log(`1.1: garis ${line.finish} m, gerbang di ${line.gates.map(g => g.s).join(' ')}`)
 for (const level of LEVELS) for (const [name, habit] of Object.entries(HABITS)) {
   const runs = Array.from({ length: name === 'rapi' ? 1 : 6 }, (_, k) => {
@@ -60,7 +78,7 @@ const into = LEVELS.flatMap(l => [115, 230, 330].flatMap(y => [-30, 0, 30].flatM
   return { l, y, dx, z, s: r.strait, m: r.missed, ok: r.strait && r.missed === 0, up: max - Math.max(y, z < 3000 ? 0 : 230), deep, sc: r.scrapes } }))))
 console.log(`${into.every(r => r.ok && r.up < 8 && r.deep > 0) ? 'OK   ' : 'GAGAL'} selat dari ketinggian 115-330 m: masuk ${into.filter(r => r.ok).length}/${into.length}, terangkat paling banyak ${Math.max(...into.map(r => r.up)).toFixed(0)} m, senggolan ${into.reduce((s, r) => s + r.sc, 0)}, jarak batu ${Math.min(...into.map(r => r.deep)).toFixed(0)} m`)
 
-buildWorld(coast)
+buildWorld(coast, denah(sandy).bare)
 { // 1.2 tidak punya gerbang; cukup pastikan jet bisa turun di atas pantai dari kamera belakang
   const f = new Flight({ ...PIPIT }); f.pos.set(8300, 118, 7120); f.yaw = -Math.PI / 2; let low = 1e9; for (let k = 0; k < 900; k++) { f.step(1 / 60, { x: 0, y: 1, ax: 0, ay: 0, burner: false, top: false, cockpit: false }); low = Math.min(low, f.pos.y) }
   console.log(`${low < 60 ? 'OK   ' : 'GAGAL'} 1.2 terbang rendah di atas pantai: ${low.toFixed(0)} m`)
@@ -82,7 +100,7 @@ for (const level of LEVELS) for (const [name, habit] of Object.entries(H12)) {
   console.log(pad(level, 7), pad(name, 8), `selesai ${won.length}/${runs.length}`, ' seluruhnya', avg(won.map(r => r.all)).toFixed(0), ' gerbang rendah terlewat', avg(runs.map(r => r.grazed)).toFixed(1), ' di bawah 90', `${won.filter(r => r.time <= 90).length}`, ' waktu', avg(won.map(r => r.time)).toFixed(1), ' misil', avg(won.map(r => r.shots)).toFixed(1), ' tanpa meleset', `${won.filter(r => r.clean).length}/${runs.length}`, ' sisa sasaran', avg(runs.map(r => r.left)).toFixed(1), ' terendah', Math.min(...runs.map(r => r.low)).toFixed(0))
 }
 
-buildWorld(academy)
+buildWorld(academy, denah(cleared).bare)
 console.log('1.3: bertahan 120 detik, kena 3 kali = gagal')
 for (const level of LEVELS) for (const [name, habit] of Object.entries(H13)) {
   const runs = Array.from({ length: name === 'rapi' || name === 'diam' ? 1 : 20 }, (_, k) => {
@@ -110,7 +128,7 @@ for (const level of LEVELS) for (const [name, habit] of Object.entries(H13)) {
   }
 }
 
-buildWorld(volcano)
+buildWorld(volcano, lapangan(bareRock).bare)
 console.log('1.5: ujian, pilihan, menuntun, mendarat')
 { // mengulang dari titik mana pun tidak boleh langsung gagal lagi, walaupun pemain belum menyentuh apa-apa
   const bad: string[] = []; for (const level of LEVELS) for (const from of [0, 1, 2, 3]) { const e = new Exam(level); e.raka.pos.set(8420, 49, 6700); e.reset(level, from); for (let i = 0; i < 60 * 8; i++) e.step(1 / 60, { x: 0, y: 0, ax: 0, ay: 0, burner: false, top: false, cockpit: false }); if (e.phase === 'gagal') bad.push(`${level}/${from}:${e.why}`) }
@@ -191,7 +209,7 @@ for (const level of LEVELS) for (const [name, habit] of Object.entries(H23)) {
   console.log(pad(level, 7), pad(name, 7), 'pulang', c(r => r.ok), ' lama', n(r => r.all), ' gagal', n(r => r.fails), ' terlihat', n(r => r.worst), ' senggol', n(r => r.hits), ' kena', n(r => r.missed), ' salam', n(r => r.salute), ' ', [...new Set(runs.flatMap(r => r.why))].slice(0, 6).join(' '), '|', [...new Set(runs.flatMap(r => r.bumps))].slice(0, 9).join(' '))
 }
 
-buildWorld(academy)
+buildWorld(academy, denah(cleared).bare)
 console.log('2.4: menahan musuh di atas akademi')
 {
   const bad: string[] = []; for (const level of LEVELS) for (const from of [0, 1, 2]) { const e = new Hold(level); e.reset(level, from); for (let i = 0; i < 60 * 8; i++) e.step(1 / 60, { x: 0, y: 0, ax: 0, ay: 0, burner: false, top: false, cockpit: false }); if (e.phase !== 'ABC'[from]) bad.push(`${level}/${from}:${e.phase}`) }
@@ -211,7 +229,7 @@ for (const level of LEVELS) for (const [name, habit] of Object.entries(H24)) {
 { // tembakan yang tidak dijawab harus selalu sampai, juga di HP yang gambarnya lambat. Dulu bisa menempel di belakang jet selamanya dan misinya macet
   const bad: string[] = [], still = { x: 0, y: 0, ax: 0, ay: 0, burner: false, top: false, cockpit: false }
   const run = (name: string, make: (l: typeof LEVELS[number]) => { step(dt: number, i: typeof still, real: number): void; phase: string; t: number }, shots: (g: never) => ({ live: boolean; t: number } | null)[], again: (g: never) => void) => { for (const fps of [60, 30, 20]) for (const l of LEVELS) { const g = make(l); let worst = 0, n = 0; for (let w = 0; w < 60; w += 1 / fps) { g.step(1 / fps, { ...still, x: 0.5 * Math.sin(w * 0.7) }, 1 / fps); for (const s of shots(g as never)) if (s?.live) { n++; worst = Math.max(worst, s.t) } if (['jatuh', 'ketahuan', 'terbungkus', 'habis', 'selesai'].includes(g.phase) && g.t > 1) again(g as never) } if (worst > 10.5 || !n) bad.push(`${name}/${l}/${fps}: ${worst.toFixed(1)}`) } }
-  buildWorld(academy); run('1.3', l => new Duel(l) as never, (g: Duel) => g.shots, (g: Duel) => g.reset(g.level))
+  buildWorld(academy, denah(cleared).bare); run('1.3', l => new Duel(l) as never, (g: Duel) => g.shots, (g: Duel) => g.reset(g.level))
   run('2.4', l => { const g = new Hold(l); g.reset(l, 1); g.wave = 1; return g as never }, (g: Hold) => [g.shot], (g: Hold) => { g.reset(g.level, 1); g.wave = 1 })
   buildWorld(caldera); run('2.2', l => new Airlift(l) as never, (g: Airlift) => [g.shot], (g: Airlift) => g.reset(g.level))
   buildWorld(karst); run('2.3', l => { const g = new Sneak(l); g.reset(l, 3); return g as never }, (g: Sneak) => [g.shot], (g: Sneak) => g.reset(g.level, 3))

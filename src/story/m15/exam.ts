@@ -50,7 +50,7 @@ export interface Bolt { x: number; z: number; t: number; done: boolean }
 export const GEYSER = { warn: 1, on: 1.7, all: 4.4, r: 44 }, BOLT = { warn: 1.8, r: 34 }
 type Phase = 'ujian' | 'pilih' | 'cari' | 'tuntun' | 'mendarat' | 'selesai' | 'gagal'
 export type Why = 'lulus' | 'hilang' | 'rendah' | 'rusak'
-export type Harm = 'batu' | 'tiang' | 'lava' | 'petir'
+export type Harm = 'gedung' | 'batu' | 'tiang' | 'lava' | 'petir'
 export type Zone = 'batu' | 'abu' | 'tiang' | 'lava' | 'petir'
 interface Mark { x: number; y: number; z: number; yaw: number; pitch: number; bank: number; s: number; vy: number; hot: boolean }
 const v = new THREE.Vector3()
@@ -130,7 +130,7 @@ export class Exam {
     const lead = this.phase === 'tuntun'
     f.power = lead && this.hold ? 0.76 : 1
     if (lead && this.hot(f.pos) && this.way <= 2 && f.pos.y < DECK + 210) { f.pos.y += 46 * dt; f.frame.ceiling = 760 }
-    f.step(dt, inp)
+    f.step(dt, inp); if (f.knocked) this.hurt('gedung')
     if (this.phase === 'gagal') return
     if (this.phase === 'ujian' || this.phase === 'pilih') this.course()
     if (this.phase === 'pilih') this.choice()
