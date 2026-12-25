@@ -20,3 +20,16 @@ Gerak objek tidak berkurang di panel mana pun. Yang bertambah: kelopak Raka, map
 
 ## Selesai
 A3, A4, A5, A6, A8, A9, A10, B1, B3, B5, B6, B7, C1, C4, C5, C6, C8, C9. Sebagian: A1, A2, A7, B2, B4, C2, C3, C7, C10.
+
+## Cek versi 2a5dee2 (25 Des, sesudah "Rapikan dulu")
+Halaman yang tayang dirender ulang dan dibandingkan dengan c13366a pada 6 gambar per detik. Yang berubah hanya L7, L0, P3, P4, P5 (1.3) serta M4, B8 (1.4); panel lain, waktu, dan mesinnya sama. Gerak objek tidak berkurang.
+
+| Adegan | Hasil cek | Sisa kecil |
+|---|---|---|
+| 1.3 P5 tangan ke saku | Beres: lengan baju ikut terangkat, jari di saku | Lengan baju bergaris tegak dan bidang polos di bawah tangan, detik 88 sampai 91 |
+| 1.3 L0 visor | Beres: turun rata menutup kedua mata | Ujung jari terputus di kiri atas helm, di bawah setengah detik |
+| 1.4 M4 dial | Beres: lengkungnya menyambung | Undakan tipis di titik sambungnya |
+| 1.3 P3, P5 awal, L7, P4; 1.4 B8 | Beres semua | Tidak ada |
+
+Belum dicek: ditonton utuh dengan suara, dan di HP sungguhan. Penerimaan tetap oleh Agus.
+Gambar: hasil-cek-1.3-1.4/4-tiga-adegan-sebelum-sesudah.jpg
