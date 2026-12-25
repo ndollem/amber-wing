@@ -10,7 +10,7 @@ import { makeInput } from '../input'
 import { makeJet, type Skin } from '../jet'
 import { makeSea } from '../sea'
 import { makeSky } from '../sky'
-import { beep, buzz, engine, listen, setVoice, whoosh } from '../sound'
+import { beep, buzz, engine, hurtSound, listen, setVoice, whoosh } from '../sound'
 import { $, makeStage } from '../stage'
 import { makeTerrain, setDune, setQuality } from '../terrain'
 import { buildWorld, heightAt, type Bare, type Shape } from '../world'
@@ -22,7 +22,7 @@ export const FOV = 58
 export const put = (id: string, text: string) => { const n = $(id); if (n.textContent !== text) n.textContent = text }
 
 export interface RigSetup {
-  shape: Shape; bare?: Bare; /** bangunan pulau (contoh) */ plan?: Rencana; skin?: Skin; /** warna ekor */ tail?: string; size?: number; theme?: Theme; /** tinggi lautan pasir kelabu, misi 2.2 */ dune?: { h: number; x: number; z: number; r: number }
+  shape: Shape; bare?: Bare; /** bangunan pulau dan akademi */ plan?: Rencana; /** semua lampu bangunan padam */ gelap?: boolean; skin?: Skin; /** warna ekor */ tail?: string; size?: number; theme?: Theme; /** tinggi lautan pasir kelabu, misi 2.2 */ dune?: { h: number; x: number; z: number; r: number }
   /** jet pemain sekarang; berganti tiap percobaan */
   flight(): Flight
   /** true = pemain boleh roll */
@@ -44,7 +44,7 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
   const world = buildWorld(set.shape, set.plan?.bare ?? set.bare), uniforms = makeUniforms(world), scene = new THREE.Scene()
   makeSky(scene, uniforms); makeSea(scene, uniforms)
   const updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms, set.skin ?? 'pipit', set.tail), fx = makeFx(scene, uniforms)
-  const updateHouses = set.plan?.pasang(scene, uniforms)
+  const updateHouses = set.plan?.pasang(scene, uniforms, set.gelap)
   jet.group.scale.setScalar(set.size ?? 1.9); let coughing = false; setVoice((set.skin ?? 'pipit') === 'pipit' ? 'pipit' : 'jet'); signal.addEventListener('abort', () => setVoice('jet'))
   const input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), { roll: () => { if (set.canRoll() && set.flight().roll()) { whoosh(); set.rolled?.() } }, missile: () => set.missile?.(), flare: () => set.flare?.(), heading: () => set.flight().yaw, urgent: () => set.urgent?.() ?? false, noCockpit: true, noTop: !set.top }, signal)
   const eul = new THREE.Euler(0, 0, 0, 'YXZ'), off = new THREE.Vector3(), v = new THREE.Vector3(), camP = new THREE.Vector3(), camQ = new THREE.Quaternion(), said = new Set<Code>()
@@ -52,6 +52,7 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
 
   const rig = {
     camera, renderer, el, scene, uniforms, jet, fx, input, time: 0, shake: 0, paused: false,
+    /** damar yang merambat di tiap jenis bangunan */ wrap: updateHouses?.wrap,
     /** 1..0: permainan mulai pelan lalu ke laju biasa, sesudah adegan di tengah misi */ ease: 0,
     /** tulisan besar sesaat di tengah atas */
     msg(text: string, good: boolean, sec = 1.2) { const m = $('msg'); m.textContent = text; m.className = good ? 'good' : 'bad'; sayT = sec },
@@ -74,6 +75,7 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
     /** bagian langkah yang sama di semua misi: waktu, pesan, efek, dan kamera */
     tick(dt: number) {
       const f = set.flight()
+      const k = f.knocked; if (k) { fx.scrape(f.pos, v.set(k.nx, k.ny, k.nz).clone(), f.vel, 20); rig.shake = Math.max(rig.shake, 0.7); hurtSound(); buzz([60, 30, 40]) } // membentur bangunan
       radio.step(dt); fx.step(dt); rig.shake = Math.max(0, rig.shake - dt * 1.9)
       if (sayT > 0 && (sayT -= dt) <= 0) $('msg').textContent = ''
       camYaw += Math.atan2(Math.sin(f.yaw - camYaw), Math.cos(f.yaw - camYaw)) * damp(4.6, dt); camPitch = lerp(camPitch, f.pitch * 0.75, damp(3.5, dt)); camRoll = lerp(camRoll, f.bank * 0.42, damp(3.5, dt))

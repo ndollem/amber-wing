@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { level as savedLevel } from '../../difficulty'
 import type { Input } from '../../flight'
 import { t, type Key } from '../../i18n'
+import { lapangan } from '../m11/bangunan'
 import { makeJet } from '../../jet'
 import { EKOR } from '../../pesawat/bentuk'
 import { beep, boom, buzz, hurtSound, startMusic } from '../../sound'
@@ -22,7 +23,7 @@ export function load(host: MissionHost): MissionStage | null {
   const { radio, signal } = host, q = new URLSearchParams(location.search), num = (k: string, d: number) => Number(q.get(k) ?? d)
   let mode: 'latar' | 'main' = 'latar', out = 0, bolt = 4, white = 0, smoke = 0, seen = 0, down = 0, brake = false
   const exam = new Exam(savedLevel())
-  const rig = makeRig(host, { shape: volcano, bare: bareRock, skin: 'alap', size: 1.75, theme: 'badai', flight: () => exam.f, canRoll: () => mode === 'main' && ['ujian', 'pilih', 'cari', 'tuntun'].includes(exam.phase) })
+  const rig = makeRig(host, { shape: volcano, bare: bareRock, plan: lapangan(bareRock), skin: 'alap', size: 1.75, theme: 'badai', flight: () => exam.f, canRoll: () => mode === 'main' && ['ujian', 'pilih', 'cari', 'tuntun'].includes(exam.phase) })
   if (!rig) return null
   const { scene, uniforms, jet, fx, input, msg, say } = rig, hud = $('ms-hud'), cold = new PipitEngine(), mirror = makeMirror(scene, uniforms, [scene.children[0], scene.children.find(o => o.renderOrder === 2)!])
   const storm = makeStorm(scene, uniforms, fx), raka = makeJet(scene, uniforms, 'senior', EKOR.raka), mates = ['#6f9f7a', '#9a7fc0'].map(k => makeJet(scene, uniforms, 'senior', k)); raka.group.scale.setScalar(2.1); inMirror(raka.group); for (const m of mates) m.group.scale.setScalar(2.05)

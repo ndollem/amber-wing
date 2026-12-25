@@ -2,14 +2,13 @@
 import * as THREE from 'three'
 import { COMMON, FRAG, c, hot, type Uniforms } from '../../glsl'
 import { HAZE, heightAt, rng } from '../../world'
-import { bangunan } from '../../bangunan'
 import { makeProps, type Box } from '../props'
 import { GATE, RUNWAY as R, STRAIT, type Gate, type Line } from './course'
 
 const CREAM = '#efe2c4', RED = '#d8452f', DARK = '#4c465e', TIN = '#9b93a6'
 
-/** rapi = hanggar dan menaranya digambar terpisah (bangunan/gambar.ts) */
-export function airfield(rapi = false): Box[] {
+/** landasan, apron, tiang bendera, dan truk. Hanggar dan menaranya ada di bangunan/gambar.ts, letaknya di bangunan.ts */
+export function airfield(): Box[] {
   const y = R.y, out: Box[] = [
     { x: R.x, y: y - 1.6, z: R.z, w: R.half * 2, h: 4, d: R.wide * 2, color: '#6a6478' },
     { x: R.x - 300, y: y - 1.8, z: R.z - 74, w: 460, h: 4, d: 62, color: '#776f80' }, { x: R.x - 480, y: y - 1.8, z: R.z - 36, w: 34, h: 4, d: 40, color: '#776f80' }, { x: R.x - 120, y: y - 1.8, z: R.z - 36, w: 34, h: 4, d: 40, color: '#776f80' },
@@ -17,13 +16,6 @@ export function airfield(rapi = false): Box[] {
   for (let x = -R.half + 70; x < R.half - 40; x += 42) out.push({ x: R.x + x, y: y + 0.45, z: R.z, w: 20, h: 0.3, d: 1.5, color: CREAM })
   for (const e of [-1, 1]) for (let k = -3; k <= 3; k++) out.push({ x: R.x + e * (R.half - 24), y: y + 0.45, z: R.z + k * 5.2, w: 24, h: 0.3, d: 2.4, color: CREAM })
   for (let x = -R.half; x <= R.half; x += 64) for (const s of [-1, 1]) out.push({ x: R.x + x, y: y + 1.2, z: R.z + s * (R.wide + 2), w: 1.3, h: 1.6, d: 1.3, color: '#ffd766', lit: true })
-  if (!rapi) for (let i = 0; i < 4; i++) {
-    const x = R.x - 470 + i * 88, z = R.z - 132
-    out.push({ x, y: y + 9, z, w: 66, h: 19, d: 46, color: i === 3 ? '#a8795f' : '#b7aeb6' }, { x, y: y + 23, z, w: 72, h: 11, d: 50, taper: 0.34, color: i === 3 ? '#8a4b3f' : '#8d4a4d' }, { x, y: y + 7, z: z + 23.4, w: 46, h: 14, d: 1, color: '#37334c' })
-  }
-  // menara, tiang bendera, truk bensin
-  const tx = R.x - 90, tz = R.z - 128
-  if (!rapi) out.push({ x: tx, y: y + 20, z: tz, w: 15, h: 42, d: 15, color: CREAM }, { x: tx, y: y + 45, z: tz, w: 26, h: 10, d: 26, color: '#4f8a98' }, { x: tx, y: y + 52, z: tz, w: 29, h: 4, d: 29, color: RED }, { x: tx, y: y + 62, z: tz, w: 1.2, h: 18, d: 1.2, color: DARK })
   for (let i = 0; i < 3; i++) { const x = R.x - 30 + i * 20; out.push({ x, y: y + 13, z: R.z - 96, w: 0.9, h: 26, d: 0.9, color: TIN }, { x: x + 5.6, y: y + 23, z: R.z - 96, w: 10, h: 6, d: 0.6, color: i === 1 ? '#ffd766' : RED, wave: true }) }
   out.push({ x: R.x - 380, y: y + 3.4, z: R.z - 62, w: 13, h: 5, d: 5.4, color: '#c9a34a' }, { x: R.x - 370, y: y + 3, z: R.z - 62, w: 5, h: 4.4, d: 5, color: DARK })
   return out
@@ -64,7 +56,7 @@ function fishers(L: Line): Box[] {
 }
 
 export function makeScenery(scene: THREE.Scene, uniforms: Uniforms, line: Line) {
-  makeProps(scene, uniforms, [...airfield(bangunan()), ...boats(line), ...straitPoles(), ...fishers(line)])
+  makeProps(scene, uniforms, [...airfield(), ...boats(line), ...straitPoles(), ...fishers(line)])
   const gates = line.gates.map((g, i) => makeGate(scene, uniforms, g, line.gates[i + 1]))
   return {
     /** gerbang berikutnya menyala, sesudahnya redup, yang sudah lewat hilang */

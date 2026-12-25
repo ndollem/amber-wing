@@ -108,7 +108,7 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | 
   let geo = shape ? own.get(skin) : (sharedGeo ??= jetGeometry()); if (!geo) own.set(skin, geo = shape!.geo())
   const tip: V = shape?.tip ?? TIP
   const enemyFoe = skin === 'musuh'
-  const u = { ...uniforms, uRes: { value: RES }, uSkin: { value: ['alap', 'musuh', 'senior'].indexOf(skin) }, uTail: { value: new THREE.Vector3(...[1, 3, 5].map(i => parseInt(tail.slice(i, i + 2), 16) / 255)) }, uBurn: { value: 0 }, uGround: { value: new THREE.Vector3() } }
+  const u = { ...uniforms, uRes: { value: RES }, uSkin: { value: ['alap', 'musuh', 'senior'].indexOf(skin) }, uBurn: { value: 0 }, uGround: { value: new THREE.Vector3() } }
 
   const body = new THREE.Mesh(geo, shape ? cat(u, shape, tail) : new THREE.ShaderMaterial({
     glslVersion: THREE.GLSL3, uniforms: u,
@@ -116,7 +116,7 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | 
     in float aMat; out vec3 op, n; flat out float m;
     void main(){ op = position; m = aMat; n = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: COMMON + FRAG + /* glsl */ `
-    uniform float uSkin; uniform vec3 uTail; in vec3 op, n; flat in float m; out vec4 o;
+    uniform float uSkin; in vec3 op, n; flat in float m; out vec4 o;
     void main(){
       bool foe = uSkin > 0.5 && uSkin < 1.5;
       vec3 N = normalize(n);
@@ -132,7 +132,8 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | 
         if (foe) // camo toska supaya kontras dengan hutan dan langit
           col = pale ? ramp(${c('#2c4a63')}, ${c('#4f8a98')}, ${c('#9fd0cb')}, ${c('#dcf3e6')}, t)
                      : ramp(${c('#1f2c4c')}, ${c('#27506e')}, ${c('#327d8f')}, ${c('#55a6ab')}, t);
-      } else if (m < 1.5 && ${!enemyFoe && tail !== RED}) { vec3 k = uTail; col = ramp(k * 0.42, k * 0.68, k, mix(k, vec3(1.0), 0.35), t + 0.2); }
+      } else if (m < 1.5 && ${!enemyFoe && tail !== RED}) { vec3 k = ${c(tail)}; // ikut gelap di malam hari
+        col = ramp(k * 0.42, k * 0.68, k, mix(k, vec3(1.0), 0.35), t + 0.2); }
       else if (m < 1.5 && foe) col = ramp(${c('#6b3c44')}, ${c('#b9602f')}, ${c('#f0a02c')}, ${c('#ffd766')}, t + 0.2);
       else if (m < 1.5) col = ramp(${c('#5c1f3c')}, ${c('#8f2540')}, ${c('#e0341f')}, ${c('#ff5a30')}, t + 0.2);
       else if (m < 2.5) col = ramp(${c('#7a4a3a')}, ${c('#c98a35')}, ${c('#f3c54f')}, ${c('#fff0b0')}, t + 0.3);

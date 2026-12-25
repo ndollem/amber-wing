@@ -97,7 +97,7 @@ export function angkut(blades: boolean) {
   return b.geometry()
 }
 
-export type Skin = 'pipit' | 'abu' | 'hias' | 'angkut'
+export type Skin = 'pipit' | 'walet' | 'angkut'
 export interface Usulan { skin: Skin; geo: () => THREE.BufferGeometry; /** mulut nozzle x, y, z, radius */ engines: [number, number, number, number][]; /** mesin mati */ cold?: boolean; /** kokpitnya terlihat dari balik kaca */ bening?: boolean; /** ujung sayap kanan, pangkal jejak putih */ tip?: V }
 export const USULAN = {
   /** kacanya terpisah (kacaPipit), supaya kedua kursi terlihat */
@@ -105,9 +105,7 @@ export const USULAN = {
   pipitParkir: { skin: 'pipit', geo: () => pipit(true, false), engines: [[0, 0.22, 7.4, 0.7]], cold: true, bening: true },
   /** badan dan kaca menyatu, untuk blueprint dan ukuran */
   pipitUtuh: { skin: 'pipit', geo: () => pipit(false), engines: [] },
-  walet: { skin: 'abu', geo: waletGeometry, engines: [[0, 0, 8.4, 0.62]], tip: [6.6, 0.35, 6.2] },
-  /** contoh cat berhias, belum dipakai di misi */
-  waletHias: { skin: 'hias', geo: waletGeometry, engines: [[0, 0, 8.4, 0.62]] },
+  walet: { skin: 'walet', geo: waletGeometry, engines: [[0, 0, 8.4, 0.62]], tip: [6.6, 0.35, 6.2] },
   angkut: { skin: 'angkut', geo: () => angkut(true), engines: [] },
   /** untuk misi: baling-balingnya terpisah supaya bisa berputar */
   angkutBadan: { skin: 'angkut', geo: () => angkut(false), engines: [] },

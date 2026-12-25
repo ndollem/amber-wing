@@ -10,7 +10,6 @@ import { makeProps, type Box } from '../props'
 import { box, toon, type Part } from '../toon'
 import { BERTH, FILM, LOST, STAND, type Foe, type Hold } from './hold'
 
-const isHangar = (b: Box) => b.x < R.x - 150 && b.z < R.z - 100, isTower = (b: Box) => Math.abs(b.x - (R.x - 90)) < 16 && b.z < R.z - 100
 /** balok lapangan terbang menjadi bagian yang bisa terbungkus */
 const solid = (b: Box): Part => { const g = box(b.w, b.h, b.d), p = g.getAttribute('position'), t = b.taper ?? 1; for (let i = 0; i < p.count; i++) if (p.getY(i) > 0) p.setX(i, p.getX(i) * t); g.computeVertexNormals(); return { g, color: b.color, at: [b.x, b.y, b.z] } }
 
@@ -37,12 +36,12 @@ function ferry(scene: THREE.Scene, uniforms: Uniforms, band: string, n: number) 
   return toon(scene, uniforms, p, 2)
 }
 
-export function makeAcademy(scene: THREE.Scene, uniforms: Uniforms, fx: Fx) {
-  const field = airfield(), r = rng(24); makeProps(scene, uniforms, field.filter(b => !isHangar(b) && !isTower(b)).map(b => (b.lit ? { ...b, lit: false, color: '#4c465e' } : b)))
+export function makeAcademy(scene: THREE.Scene, uniforms: Uniforms, fx: Fx, wrap: Record<'hanggar' | 'menara', { value: number }>) {
+  const field = airfield(), r = rng(24); makeProps(scene, uniforms, field.map(b => (b.lit ? { ...b, lit: false, color: '#4c465e' } : b)))
   // aula: gedung panjang bertiang tempat papan nilai berdiri
   const ax = R.x + 210, az = R.z - 134, hall: Part[] = [{ g: box(130, 24, 40), color: '#c9b49c', at: [ax, R.y + 11, az] }, solid({ x: ax, y: R.y + 30, z: az, w: 140, h: 15, d: 48, taper: 0.55, color: '#8d4a4d' }), { g: box(132, 2.4, 52), color: '#8f8494', at: [ax, R.y + 0.6, az + 4] }, { g: box(16, 15, 1), color: '#4a3548', at: [ax, R.y + 8, az + 20.4] }]
   for (let i = 0; i < 9; i++) hall.push({ g: new THREE.CylinderGeometry(1.7, 2, 22, 8), color: '#efe2c4', at: [ax - 60 + i * 15, R.y + 11, az + 25] })
-  const built = { menara: toon(scene, uniforms, field.filter(isTower).map(solid), 2), aula: toon(scene, uniforms, hall, 2), hanggar: toon(scene, uniforms, field.filter(isHangar).map(solid), 2) }
+  const built = { menara: { wrap: wrap.menara }, aula: toon(scene, uniforms, hall, 2), hanggar: { wrap: wrap.hanggar } }
   // dermaga
   const pier: Part[] = [{ g: box(330, 3, 16), color: '#a37a58', at: [8560, 8, 7150] }]; for (const [x, z] of BERTH) { const at = x + 21; pier.push({ g: box(13, 3, 130), color: '#a37a58', at: [at, 8, z - 22] }); for (let i = 0; i < 6; i++) for (const k of [-5, 5]) pier.push({ g: new THREE.CylinderGeometry(1, 1.1, 40, 6), color: '#6d4c40', at: [at + k, -10, z - 80 + i * 23] }) }
   for (let i = 0; i < 40; i++) { const x = 8430 + r() * 270, h = 3 + r() * 1.4; pier.push({ g: box(1.3, h, 1.3), color: ['#6a5a90', '#d9a0a8', '#8fc4c0'][(r() * 3) | 0], at: [x, 9.6 + h / 2, 7145 + r() * 10] }, { g: new THREE.SphereGeometry(0.8, 6, 5), color: '#a9705a', at: [x, 10.2 + h, 7150] }) }

@@ -20,6 +20,8 @@ Kadet / Pilot / Ace (Inggris: Cadet / Pilot / Ace). Semua angka yang berbeda per
 
 ## Mode cerita
 
+Membentur bangunan (1.1 sampai 1.5 dan 2.4): laju tinggal 72%, jet terdorong menyusuri dinding, paling sering sekali tiap 0,9 detik. 1.4: bahan bakar berkurang 2. 1.5: kondisi jet berkurang 1. Mode bebas: sama dengan kena misil.
+
 Dibuka lewat tombol "Cerita" di layar judul. Alurnya: daftar misi, cutscene pembuka, lembar misi, terbang, cutscene penutup, hasil. Bintang dikumpulkan dari semua percobaan, waktu terbaik disimpan per tingkat. Jeda otomatis saat pindah aplikasi. Cara menambah misi: `tugas/G1-misi.md`.
 
 ### 1.1 Sayap Pinjaman

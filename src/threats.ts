@@ -57,6 +57,8 @@ export function makeThreats(scene: THREE.Scene, uniforms: Uniforms, fx: Fx, enem
   }
 
   const api = {
+    /** membentur bangunan: sama dengan kena misil, termasuk jeda kebal sesudahnya */
+    bump() { if (!safe && !down) hurt() },
     hp: HP, flares: FLARES, flareT: 0, stats,
     get tti() { return chasing() ? m.tti : 9 },
     /** saat yang tepat untuk roll */

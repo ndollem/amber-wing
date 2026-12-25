@@ -76,8 +76,6 @@ function build() {
 
   // --- isi halaman
 
-  /** contoh cat Walet untuk dinilai, belum dipakai di misi */
-  function waletHias(tail: string): Model { const g = geoOf(USULAN.waletHias), root = new THREE.Group(); root.add(new THREE.Mesh(g, cat(U, USULAN.waletHias, tail)), new THREE.Mesh(g, soloOutline(U))); return { root: center(root, g, 1) } }
   const list: Pesawat[] = [
     { id: 'pipit', misi: ['1.1', '1.2'], terbang: true, geo: () => geoOf(USULAN.pipitUtuh), looks: [['Bayu', () => jet('pipit', RED, true)]] },
     { id: 'alap', misi: ['1.3', '1.4', '1.5', '2.1', '2.2', '2.4'], terbang: true, geo: jetGeometry, looks: [['Bayu', () => jet('alap')], ['Raka', () => jet('senior', EKOR.raka)], ['Gilang', () => jet('senior', EKOR.gilang)], ['Togar', () => jet('senior', EKOR.togar)]] },
@@ -85,7 +83,7 @@ function build() {
     { id: 'angkut', misi: ['2.2'], terbang: false, geo: () => geoOf(USULAN.angkut), looks: [['1', () => angkut('#cf4a3a')], ['2', () => angkut('#e9a93b')], ['3', () => angkut('#3f93c9')]] },
     { id: 'penjaga', misi: ['2.1', '2.2', '2.3', '2.4'], terbang: false, geo: () => seedGeo(), looks: [['', penjaga]] },
   ]
-  return { list, shoot, blueprint, waletHias: { bayu: () => waletHias(WALET.bayu), raka: () => waletHias(WALET.raka) } }
+  return { list, shoot, blueprint }
 }
 
 export interface Stage { cv: HTMLCanvasElement; shot: Shot; seen: boolean; idle: number; dirty: boolean }
