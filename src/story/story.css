@@ -275,3 +275,17 @@ canvas.hg-sheet { position: absolute; inset: 0; width: 100%; height: 100%; image
 .hg-strip b, .hg-strip small { display: block }
 .hg-strip .shut { opacity: .65 }
 #ms-screen.hanggar .hg-strip button[aria-pressed=true], #ms-screen.hanggar .hg-paints button[aria-pressed=true] { background: #ffd766; color: #1c1e39; border-color: #ffd766; opacity: 1 }
+/* contoh ?gaya=2: kolom spesifikasi di kanan */
+.hg-spec { position: absolute; right: 0; top: 0; width: 206px; pointer-events: none; font-size: 12px; line-height: 1.3; color: #dce8fb }
+.hg-spec > b { display: block; font-size: 22px; line-height: 1.2; color: #ffd766 }
+.hg-spec dl { display: grid; grid-template-columns: auto 1fr; gap: 0 8px; margin: 4px 0 }
+.hg-spec dt { color: #9dbdea }
+.hg-spec dd { margin: 0; text-align: right }
+.hg-spec dt, .hg-spec dd { border-bottom: 1px solid #3a62a6; padding: 1px 0 }
+.hg-spec h3 { margin: 6px 0 1px; font-size: 12px; color: #ffd766 }
+.hg-spec ul { margin: 0; padding-left: 14px }
+.spek .hg-paints { right: 0; bottom: 0; width: 206px; gap: 4px }
+#ms-screen .spek .hg-paints button { flex: 1; min-height: 38px; padding: 0; font-size: 12px }
+/* contoh ?gaya=1 */
+.penuh .hg-paints:has(:nth-child(4)) { display: grid; grid-template-columns: auto auto }
+@media (orientation: portrait) { .hg-spec { width: 190px } #ms-screen .spek .hg-paints { right: auto; left: 0; bottom: auto; top: 4px; flex-wrap: wrap; width: 150px } }

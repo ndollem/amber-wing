@@ -64,28 +64,40 @@ function build() {
     vertexShader: `${back ? 'in vec3 aSoft; uniform vec2 uRes;' : ''} void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); ${back ? 'vec2 d = mat3(modelViewMatrix)[0].xy * aSoft.x + mat3(modelViewMatrix)[1].xy * aSoft.y + mat3(modelViewMatrix)[2].xy * aSoft.z; gl_Position.xy += d / max(length(d), 1e-4) * 3.4 / uRes;' : ''} }`, fragmentShader: `precision highp float; out vec4 o; void main(){ o = vec4(${c(hex)}, 1.0); }` })
   const face = new THREE.Mesh(new THREE.BufferGeometry(), plain('#2a4f8f')), rim = new THREE.Mesh(new THREE.BufferGeometry(), plain('#f2f7ff', true)), fold = new THREE.LineSegments(new THREE.BufferGeometry(), plain('#8fb4e6')); for (const m of [face, rim, fold]) { m.frustumCulled = false; draft.add(m) }
   /** Tanpa `layar`: satu lembar 960x600, gambarnya di tengah. Dengan `layar`: kertasnya seluas layar, gambarnya di satu sisi `area`, dan hasilnya sisa area yang kosong untuk model 3D (semua dalam pixel CSS). geo null = kertas kosong */
-  function blueprint(gl: THREE.WebGLRenderer, cv: HTMLCanvasElement, geo: THREE.BufferGeometry | null, name: [string, string, string], comma = ',', layar?: { w: number; h: number; area: Kotak }): Kotak {
+  function blueprint(gl: THREE.WebGLRenderer, cv: HTMLCanvasElement, geo: THREE.BufferGeometry | null, name: [string, string, string], comma = ',', layar?: { w: number; h: number; area: Kotak; /** penuh = gambar sebesar mungkin sampai lembarnya penuh, model 3D boleh menimpanya */ penuh?: boolean; /** lebar kolom teks di kanan yang harus dikosongkan */ teks?: number }): Kotak {
     const Q = 2, W = layar ? Math.round(layar.w * Q) : 960, H = layar ? Math.round(layar.h * Q) : 600, g = cv.getContext('2d')!; cv.width = W; cv.height = H; g.fillStyle = PAPER; g.fillRect(0, 0, W, H)
     for (const big of [false, true]) for (let i = 0; i < Math.max(W, H); i += big ? 100 : 20) { g.fillStyle = big ? '#2f5392' : '#234480'; g.fillRect(i, 0, 1, H); g.fillRect(0, i, W, 1) }
     if (!geo) return layar!.area
     geo.computeBoundingBox(); const b = geo.boundingBox!, s = b.getSize(new THREE.Vector3()), mid = b.getCenter(new THREE.Vector3()), a = layar?.area, wide = !!a && a.w > a.h * 1.3
     // bagian lembar untuk ketiga tampak: kiri di layar mendatar, bawah di layar tegak
-    const P = a ? { x: a.x * Q, y: (a.y + (wide ? 0 : a.h * 0.5)) * Q, w: a.w * Q * (wide ? 0.54 : 1), h: a.h * Q * (wide ? 1 : 0.5) } : { x: 0, y: 0, w: W, h: H }, GX = a ? 56 : 90, GY = a ? 58 : 74, font = a ? 22 : 20
-    const k = Math.min((P.w - GX - (a ? 80 : 120)) / (s.z + s.x), (P.h - GY - (a ? 92 : 116)) / (s.x + s.y)), L = s.z * k, S = s.x * k, T = s.y * k, x0 = wide ? P.x + 64 : P.x + (P.w - L - S - GX) / 2 + 16, y0 = P.y + (P.h - S - T - GY) / 2
+    const P = a ? { x: a.x * Q, y: (a.y + (wide ? 0 : a.h * 0.5)) * Q, w: a.w * Q * (wide ? 0.54 : 1), h: a.h * Q * (wide ? 1 : 0.5) } : { x: 0, y: 0, w: W, h: H }, GX = a ? 56 : 90, GY = a ? (layar!.teks ? 50 : 58) : 74, font = a ? 22 : 20
+    const k0 = Math.min((P.w - GX - (a ? 80 : 120)) / (s.z + s.x), (P.h - GY - (a ? 92 : 116)) / (s.x + s.y)), L = s.z * k0, S = s.x * k0, T = s.y * k0, x0 = wide ? P.x + 64 : P.x + (P.w - L - S - GX) / 2 + 16, y0 = P.y + (P.h - S - T - GY) / 2
     face.geometry = rim.geometry = geo; fold.geometry.dispose(); fold.geometry = new THREE.EdgesGeometry(geo, 26)
-    const X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1), view = (x: number, y: number, w: number, h: number, dir: THREE.Vector3, up: THREE.Vector3, title: string) => {
+    const X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1), view = (x: number, y: number, w: number, h: number, dir: THREE.Vector3, up: THREE.Vector3, title: string, k = k0) => {
       const m = 8, pw = Math.round((w + m * 2) / INK), ph = Math.round((h + m * 2) / INK); gl.setSize(pw, ph, false); gl.setClearColor(0, 0); rim.material.uniforms.uRes.value.set(pw, ph)
       ortho.left = -(pw * INK) / 2 / k; ortho.right = -ortho.left; ortho.top = (ph * INK) / 2 / k; ortho.bottom = -ortho.top; ortho.near = 0.1; ortho.far = 200; ortho.up.copy(up); ortho.position.copy(mid).addScaledVector(dir, 80); ortho.lookAt(mid); ortho.updateProjectionMatrix(); gl.render(draft, ortho)
       g.imageSmoothingEnabled = false; g.drawImage(gl.domElement, x - m, y - m, pw * INK, ph * INK); g.font = `${font}px ui-monospace,Menlo,Consolas,monospace`; g.textAlign = 'center'; g.fillStyle = '#cfe0fa'; g.fillText(title, x + w / 2, y - 16)
       g.strokeStyle = '#6f97d0'; g.lineWidth = 1; g.setLineDash([14, 5, 3, 5]); g.beginPath(); if (dir.x) { /* tampak samping tanpa sumbu */ } else if (dir.y) { g.moveTo(x - 12, y + h / 2); g.lineTo(x + w + 12, y + h / 2) } else { g.moveTo(x + w / 2, y - 8); g.lineTo(x + w / 2, y + h + 10) } g.stroke(); g.setLineDash([])
     }
-    view(x0, y0, L, S, Y, X, name[0]); view(x0, y0 + S + GY, L, T, X.clone().negate(), Y, name[1]); view(x0 + L + GX, y0 + S + GY, S, T, Z.clone().negate(), Y, name[2])
     const say = (v: number) => `${v.toFixed(1).replace('.', comma)} m`, rule = (ax: number, ay: number, len: number, across: boolean, v: number) => {
       g.save(); g.translate(ax, ay); if (!across) g.rotate(-Math.PI / 2); g.strokeStyle = '#f6c767'; g.lineWidth = 2; g.beginPath(); const e = across ? len : -len; g.moveTo(0, 0); g.lineTo(e, 0); g.moveTo(0, -6); g.lineTo(0, 6); g.moveTo(e, -6); g.lineTo(e, 6); g.stroke()
       const w = g.measureText(say(v)).width + 12, dy = len > w + 24 ? 0 : across ? 20 : -20; g.fillStyle = PAPER; g.fillRect(e / 2 - w / 2, dy - 12, w, 24); g.fillStyle = '#f6c767'; g.textBaseline = 'middle'; g.fillText(say(v), e / 2, dy); g.textBaseline = 'alphabetic'; g.restore() }
+    if (a && wide && layar!.penuh) {
+      // kiri: tampak atas setinggi lembar (hidung ke atas kalau sayapnya lebih lebar daripada badannya). Tengah: samping di atas depan. Kanan: 3D, menimpa sebagian gambar tengah
+      const tegak = s.x > s.z * 1.15, u = tegak ? s.x : s.z, v = tegak ? s.z : s.x, k1 = Math.min((P.h - 88) / v, (a.w * Q * 0.4) / u), k2 = Math.min((P.h - 176) / (s.y * 2), (a.w * Q * 0.4) / Math.max(s.z, s.x))
+      const ax = P.x + 60, ay = P.y + 38 + (P.h - 88 - v * k1) / 2, bx = ax + u * k1 + 110, hy = s.y * k2, by = P.y + 38 + (P.h - 176 - hy * 2) / 2, cy = by + hy + 88, bw = Math.max(s.z, s.x) * k2
+      const lx = bx + (bw - s.z * k2) / 2, fx = bx + (bw - s.x * k2) / 2
+      view(ax, ay, u * k1, v * k1, Y, tegak ? Z.clone().negate() : X, name[0], k1); view(lx, by, s.z * k2, hy, X.clone().negate(), Y, name[1], k2); view(fx, cy, s.x * k2, hy, Z.clone().negate(), Y, name[2], k2)
+      const room = { x: (bx + bw * 0.4) / Q, y: a.y, w: 0, h: a.h }; room.w = a.x + a.w - room.x
+      // garis di belakang model diredupkan supaya pesawatnya menonjol
+      g.save(); g.translate((room.x + room.w / 2) * Q, (room.y + room.h * 0.55) * Q); g.scale(room.w * Q * 0.5, room.h * Q * 0.52); const f = g.createRadialGradient(0, 0, 0.35, 0, 0, 1); f.addColorStop(0, '#1d3a6ed8'); f.addColorStop(1, '#1d3a6e00'); g.fillStyle = f; g.fillRect(-1, -1, 2, 2); g.restore()
+      rule(ax, ay + v * k1 + 20, u * k1, true, u); rule(ax - 22, ay, v * k1, false, v); rule(lx, by + hy + 18, s.z * k2, true, s.z); rule(lx - 22, by, hy, false, s.y); rule(fx, cy + hy + 18, s.x * k2, true, s.x)
+      return room
+    }
+    view(x0, y0, L, S, Y, X, name[0]); view(x0, y0 + S + GY, L, T, X.clone().negate(), Y, name[1]); view(x0 + L + GX, y0 + S + GY, S, T, Z.clone().negate(), Y, name[2])
     const yb = y0 + S + GY; rule(x0, yb + T + 22, L, true, s.z); rule(x0 + L + GX, yb + T + 22, S, true, s.x); rule(x0 - 24, y0, S, false, s.x); rule(x0 - 24, yb, T, false, s.y)
     if (!a) return { x: 0, y: 0, w: 0, h: 0 }
-    const right = (x0 + L + GX + S) / Q + 14; return wide ? { x: right, y: a.y, w: a.x + a.w - right, h: a.h } : { x: a.x, y: a.y, w: a.w, h: a.h * 0.5 }
+    const right = (x0 + L + GX + S) / Q + 14; return wide ? { x: right, y: a.y, w: a.x + a.w - right - (layar!.teks ?? 0), h: a.h } : { x: a.x, y: a.y, w: a.w, h: a.h * 0.5 }
   }
 
   // --- isi halaman
