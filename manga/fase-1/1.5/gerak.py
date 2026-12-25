@@ -30,7 +30,7 @@ if __name__ == '__main__':
     for k in BENTUK:
         if LAIN[k].get('latar') and os.path.exists(f'{L}/{k}.json'): os.remove(f'{L}/{k}.json')
     en = {(m, q['id']): q['en'] for m in ('buka', 'tutup') for p in json.load(open(f'{D}/../../daftar-cutscene.json'))['cutscene'][f'1.5-{m}']['panel'] for q in p['subtitle']}
-    SUSUN = dict(buka=[('halaman-cermin', tambal.cermin, CERMIN), ('halaman-hanggar', tambal.hanggar, HANGGAR)], tutup=[('halaman-hujan', tambal.hujan, HUJAN), ('halaman-cermin', tambal.cermin, DIAM_), ('halaman-papan', lambda: PAPAN_G, PAPAN), ('halaman-mimbar', tambal.mimbar, MIMBAR), ('halaman-hanggar', tambal.hanggar, WAJAH), ('halaman-kerah', tambal.kerah, KERAH), ('halaman-hormat', tambal.hormat, HORMAT)])
+    SUSUN = dict(buka=[('halaman-cermin', tambal.cermin, CERMIN), ('halaman-hanggar', tambal.hanggar, HANGGAR), ('halaman-panik', panik, PANIK)], tutup=[('halaman-hujan', tambal.hujan, HUJAN), ('halaman-cermin', tambal.cermin, DIAM_), ('halaman-papan', lambda: PAPAN_G, PAPAN), ('halaman-mimbar', tambal.mimbar, MIMBAR), ('halaman-hanggar', tambal.hanggar, WAJAH), ('halaman-kerah', tambal.kerah, KERAH), ('halaman-hormat', tambal.hormat, HORMAT)])
     for bagian in minta:
         out = []
         for n, f, urut in SUSUN[bagian]: g = f(); Image.fromarray(g).save(f'{L}/{n}.png') if not os.path.exists(f'{L}/{n}.png') or (np.array(Image.open(f'{L}/{n}.png')) != g).any() else 0; out += susun(n, urut, L, BENTUK, P, LAIN, H)

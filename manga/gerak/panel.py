@@ -105,6 +105,7 @@ def isi_panel(H, k, L, kotak, buka, lama):
         if nm is None:
             for a, b in (('x', 768), ('y', 512)):
                 if a in o and o['jenis'] != 'cahaya': o[a] -= b
+            if 'batas' in o: o['batas'] = [o['batas'][0] - 768, o['batas'][1] - 512, *o['batas'][2:]]
             if 'kotak' in o: x0, y0, x1, y1 = o['kotak']; o['kotak'] = [x0 - 768, y0 - 512, x1 - 768, y1 - 512]
             out.append(o); continue
         x0, y0, x1, y1 = kotak[nm]; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; px, py = o.pop('piv', None) or ((cx, cy) if nm == 'latar' else (cx, y1)); g = f'{k}-L-{nm}'; l = dict(g=g, tinggi=y1 - y0, x=px - 768, y=py - 512, pivot=[round((px - x0) / (x1 - x0), 4), round((py - y0) / (y1 - y0), 4)])

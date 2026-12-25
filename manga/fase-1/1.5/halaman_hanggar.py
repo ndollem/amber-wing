@@ -22,7 +22,25 @@ P['H5'] = dict(gilang=[(712, 600), (740, 580), (800, 590), (850, 600), (862, 592
 LAIN['H5'] = dict(celah=6, garis=4, latar=isi_hanggar, sendiri=True, inti=dict(gilang=[[(1072, 440), (1150, 430), (1180, 500), (1150, 575), (1090, 560), (1066, 500)]]))
 KEPALA1 = [(100, 26), (330, 26), (330, 130), (300, 195), (250, 205), (190, 195), (150, 205), (95, 200)]
 def tertawa(lama, mulai=0, henti=99, y=6, r=1.6): return [q for i in range(int(lama / .2) + 2) for q in [(round(i * .2, 2), dict(y=(-y if i % 2 else 0) * (1 if mulai <= i * .2 <= henti else .12), r=r * (1 if (i // 2) % 2 else -.6) * (1 if mulai <= i * .2 <= henti else .2)))]]
+# panel pengganti dari CX: Raka melambai santai, dua temannya berlari panik di belakang jet
+def panik():
+    a = np.array(Image.open(f'{D}/../tambahan/tambahan-1.png').convert('RGB')); b = np.empty_like(a); b[:] = a[510, 768]; b[519:1004, 776:1516] = a[519:1004, 776:1516]; return b
+BENTUK['T5'] = [(780, 523), (1512, 523), (1512, 1000), (780, 1000)]
+P['T5'] = dict(jari=[(1118, 852), (1100, 830), (1098, 798), (1112, 770), (1130, 752), (1144, 690), (1150, 668), (1160, 668), (1166, 678), (1160, 730), (1184, 690), (1198, 682), (1208, 692), (1196, 730), (1180, 760), (1194, 772), (1194, 800), (1180, 826), (1172, 850)], gilang=[(1238, 660), (1244, 646), (1254, 650), (1268, 662), (1262, 690), (1272, 680), (1290, 670), (1306, 680), (1318, 684), (1314, 656), (1326, 646), (1344, 660), (1334, 690), (1322, 726), (1308, 736), (1308, 775), (1296, 810), (1280, 850), (1282, 874), (1262, 874), (1266, 836), (1246, 836), (1250, 800), (1258, 770), (1258, 736), (1244, 716)], togar=[(1354, 672), (1370, 658), (1388, 672), (1386, 694), (1404, 704), (1406, 684), (1422, 672), (1440, 684), (1442, 700), (1464, 690), (1462, 668), (1476, 660), (1492, 676), (1482, 700), (1470, 730), (1444, 746), (1448, 780), (1424, 820), (1416, 876), (1390, 876), (1392, 842), (1364, 826), (1366, 790), (1376, 750), (1362, 720)])
+LAIN['T5'] = dict(celah=4, garis=3, garis_luar=['gilang', 'togar'], tutup=[('mulus', [(1220, 635), (1505, 635), (1505, 885), (1220, 885)], (1130, 640, 1160, 660))])
+def lari_panik(nm, cx, cy, fase, lama=6.15, dt=.2):
+    """langkah lari: gambar dan cerminnya bergantian, badan naik turun, dan makin tertinggal di belakang jet"""
+    out = []
+    for b in (0, 1):
+        k = []; n = int(lama / dt) + 2
+        for i in range(n):
+            u = min(1, i * dt / lama); s = 1.1 - .3 * u; y = -26 * u; on = int((i + fase) % 2 == b); t = round(i * dt, 3)
+            k += [dict(t=t, a=on, y=y, s=s, x=-8 * u, lengkung='lurus'), dict(t=round(t + dt / 2, 3), y=y - 7), dict(t=round(t + dt - .002, 3), a=on, lengkung='lurus')]
+        o = dict(piv=(cx, cy), kunci=k)
+        out.append(Lp(nm, 0, **(o | dict(balik=True) if b else o)))
+    return out
 H |= {
+'T5': [Lt(mundur=(1.0, 1.0)), *lari_panik('togar', 1422, 876, 1), *lari_panik('gilang', 1290, 874, 0), Lp('jari', 0, piv=(1144, 862), kunci=kt((0, dict(r=0)), (.5, dict(r=-7)), (.9, dict(r=6)), (1.3, dict(r=-6)), (1.7, dict(r=5)), (2.1, dict(r=0)), (3.6, dict(r=0)), (3.9, dict(r=-6)), (4.3, dict(r=5)), (4.7, dict(r=0)), (6.15, dict(r=0))), hidup=[GETAR(.3)])],
 # tang meluncur masuk ke saku; ia puas sekali
 'H1': [Lt(mundur=(1.0, 1.0), badan=BD(KEPALA1, (235, 260), (0, dict(r=3, y=4)), (3.9, dict(r=3, y=4)), (4.7, dict(r=-1, y=0)), (5.1, dict(r=0, y=-4)), (5.3, dict(r=0, y=0)), (5.5, dict(r=0, y=-4)), (5.7, dict(r=0, y=0)), (6.48, dict(r=0, y=0)))), Lp('tang', 0, piv=(70, 330), kunci=kt((0, dict(r=-.6, y=-2)), (1.1, dict(r=-.6, y=-2)), (1.5, dict(r=.4, y=1)), (1.8, dict(r=0, y=0)), (2.5, dict(r=0, y=0)), (2.75, dict(r=.6, y=2)), (3.0, dict(r=0, y=0)), (3.55, dict(r=0, y=0)), (4.0, dict(r=0, y=44, lengkung='jatuh')), (6.48, dict(r=0, y=44)))), Lp('saku', 0), Lp('tangan', 0, piv=(70, 330), kunci=kt((0, dict(r=-.6, y=-2)), (1.1, dict(r=-.6, y=-2)), (1.5, dict(r=.4, y=1)), (1.8, dict(r=0, y=0)), (2.5, dict(r=0, y=0)), (2.75, dict(r=.6, y=2)), (3.0, dict(r=0, y=0)), (3.55, dict(r=0, y=0)), (3.9, dict(r=.8, y=3)), (4.15, dict(r=-.4, y=-2)), (4.35, dict(r=.6, y=3, lengkung='jatuh')), (4.65, dict(r=-.4, y=-2)), (4.95, dict(r=.6, y=3, lengkung='jatuh')), (5.2, dict(r=0, y=0)), (6.48, dict(r=0, y=0)))), Lp('utuh', 0, badan=BD(KEPALA1, (235, 260), (0, dict(r=3, y=4)), (3.9, dict(r=3, y=4)), (4.7, dict(r=-1, y=0)), (5.1, dict(r=0, y=-4)), (5.3, dict(r=0, y=0)), (5.5, dict(r=0, y=-4)), (5.7, dict(r=0, y=0)), (6.48, dict(r=0, y=0))), kunci=kt((0, dict(a=0)), (5.24, dict(a=0)), (5.25, dict(a=1)), (7, dict(a=1))))],
 'HA': [Lt(mundur=(1.0, 1.0), badan=[BD(KEPALA1, (235, 260), *tertawa(9.1, .5)), BD([(20, 210), (100, 195), (190, 210), (300, 190), (440, 200), (440, 300), (330, 310), (300, 230), (200, 215), (100, 260), (20, 280)], (230, 400), *[(round(i * .2, 2), dict(y=-3.4 * (i % 2))) for i in range(47)])])],
@@ -50,6 +68,8 @@ HANGGAR = [
  ('H3c', 78.3, 81.39, ('potong', 0), [(0, (1225, 172, 500)), (3.09, (1225, 130, 400))], [], [(78.38, '"Itu yang dipakai Raka."', '')]),
  ('HA2', 81.39, 82.7, ('potong', 0), [(0, (232, 125, 400)), (1.31, (232, 125, 385))], [], [(81.39, 'Tawa Gilang masih tertinggal di mulutnya. Di matanya sudah tidak.', '')]),
  ('H2', 82.7, 87.65, ('potong', 0), [(0, (685, 125, 400)), (2.4, (685, 122, 370)), (4.95, (685, 112, 270))], [], [(82.7, 'Tawa Gilang masih tertinggal di mulutnya. Di matanya sudah tidak.', '')]),
- ('H4', 87.65, 93.8, ('potong', 0), [(0, J), (1.6, J), (6.15, 1.0)], [(.2, .35, 5.8)], [(87.65, 'Di belakang mereka, jet itu mulai bergerak. Raka ada di dalamnya.', '')]),
+ ('T5', 87.65, 93.8, ('potong', 0), [(0, (1146, 760, 1.0)), (1.5, (1146, 760, 1.0)), (3.0, (1290, 735, .72)), (4.4, (1290, 735, .72)), (6.15, (1146, 760, 1.0))], [(.2, .35, 5.8)], [(87.65, 'Di belakang mereka, jet itu mulai bergerak. Raka ada di dalamnya.', '')]),
  ('H5', 93.8, 101.09, ('potong', 0), [(0, (1090, 545, .8)), (2.4, (1040, 545, .9)), (4.2, J), (7.29, J2)], [(.05, .7, 3.4), (3.5, .9, 3.6)], [(93.8, 'Gilang berlari mengejar sambil berteriak.', ''), (97.48, 'Suara mesin menelan semuanya.', '')], dict(gelap=[dict(t=0, a=0), dict(t=6.3, a=0), dict(t=7.2, a=1)])),
 ]
+
+PANIK = [q for q in HANGGAR if q[0] == 'T5']; HANGGAR = [q for q in HANGGAR if q[0] != 'T5']
