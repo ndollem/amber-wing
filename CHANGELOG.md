@@ -13,11 +13,13 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Bentuk tetap pesawat dan Hanggar
 
+## Belum dirilis
+
+### Bentuk tetap pesawat dan Hanggar
 - Bentuk pesawat Fase 1 dan 2 disetujui pemilik game. Pipit di 1.1 dan 1.2 sekarang sama dengan gambar manganya, dan rodanya keluar saat parkir. Walet Bayu berwarna amber supaya beda dari Raka. Pesawat angkut di 2.2 lebih utuh bentuknya. Alap tidak diubah. Cara terbang, ukuran tabrakan, dan kesulitan tidak berubah.
 - Hanggar di daftar misi: model 3D yang bisa diputar, blueprint berukuran, dan jumlah penerbangan. Pesawat yang belum pernah diterbangkan atau ditemui hanya tampak sebagai siluet.
 - Lembar acuan untuk gambar cutscene dan kalimat promptnya di `docs/pesawat/`.
-
-## Belum dirilis
+- Adegan Gilang di 2.1 memakai warna jet yang sama dengan game: sirip Gilang kuning, Togar biru, Raka merah. Gerak dan suaranya tidak berubah.
 
 ### Tonton penutup, Lewati, dan bunyi baru
 - Lembar misi yang sudah tamat punya tombol "Tonton penutup".
