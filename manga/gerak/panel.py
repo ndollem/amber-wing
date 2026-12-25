@@ -63,6 +63,7 @@ def potong_panel(o):
         if 'dinding' in o: by = np.any([topeng[n] for n in o['bayangan']], 0); c = lp.pulih_bayangan(hal, by, lp.poli(UK, *o['dinding']) & panel & ~np.any([topeng[n] for n in topeng if n not in o['bayangan']], 0), lp.gemuk(by, 12) & panel, panel)
         for pl, ar in o.get('arah', ()): q3 = lubang & lp.poli(UK, pl); d3 = lp.isi_arah(hal, lubang, panel, ar); d3 = cv2.GaussianBlur(d3, (0, 0), o['kabur']) if 'kabur' in o else d3; c[q3] = d3[q3]  # bagian lubang yang diteruskan menurut arah bendanya
         if 'matahari' in o: x, y, r, w = o['matahari']; yy, xx = np.mgrid[0:1024, 0:1536] // 3 * 3 + 1; c[lubang & (np.hypot(xx - x, yy - y) < r)] = w
+        if 'rapat' in o: r_ = lubang & ~sudah & lp.poli(UK, *o['rapat']); c[r_] = hal[r_]  # tepat di pinggir tokoh ini latarnya tetap gambar asli
         c, m = (c, panel) if o.get('diam') else lp.tumbuh(c, panel, tepi); kotak['latar'] = simpan(L, f'{k}-L-latar', c, m, 0)
     depan = np.zeros(UK, bool)
     for nm, m in topeng.items():

@@ -97,8 +97,9 @@ def mimbar():
 
 def hormat():
     """1.5 hormat panel 3: ban amber di lengan kanan Bayu menjadi ungu seperti lengannya (bannya di lengan kiri)"""
-    a = buka('1.5/halaman-hormat'); f = a.astype(int); m = lp.poli(UK, [(1318, 268), (1345, 248), (1385, 248), (1428, 262), (1428, 306), (1400, 300), (1360, 300), (1330, 316), (1318, 316)]) & (f[..., 0] > 95) & (f[..., 0] - f[..., 2] > 45); m = lp.gemuk(m, 4) & lp.poli(UK, [(1331, 230), (1412, 230), (1417, 330), (1331, 330)]); d = lp.poli(UK, [(1331, 205), (1412, 205), (1417, 348), (1331, 348)])
-    b = lp.isi_arah(a, m, d, lambda y, x: (.03, 1), 120); a[m] = b[m]; return kain_sekar(np.array(a))  # lipatan lengannya diteruskan dari atas ke bawah
+    a = buka('1.5/halaman-hormat'); f = a.astype(int); m = lp.poli(UK, [(1318, 268), (1345, 248), (1385, 248), (1428, 262), (1428, 306), (1400, 300), (1360, 300), (1330, 316), (1318, 316)]) & (f[..., 0] > 95) & (f[..., 0] - f[..., 2] > 45); m = lp.gemuk(m, 4) & lp.poli(UK, [(1331, 230), (1412, 230), (1417, 330), (1326, 330), (1326, 280)]); d = lp.poli(UK, [(1331, 205), (1412, 205), (1417, 348), (1326, 348), (1326, 280)])
+    from tetangga import tutup_garis
+    a = tutup_garis(a, m, d, 'tegak', 40); return kain_sekar(np.array(a))  # kain di atas dan di bawah bannya diteruskan sampai bertemu
 
 def kain_sekar(a):
     """jas dan dasi Sekar di halaman hormat menjadi jaket lapangan yang salah kancing, sama dengan panel 2 halaman mimbar"""

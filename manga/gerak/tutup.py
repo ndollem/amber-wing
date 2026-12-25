@@ -15,6 +15,8 @@ tutup(L, k, kotak, asli, daftar): daftar cara, dikerjakan berurutan, koordinat p
  ('tempel', garis sumber, matriks[, berkas])   benda dari halaman yang sama atau lain, dipindah dengan matriks
  ('kain', garis, petak contoh)       kain polos berbintik dua warna
  ('deret', garis, (dx, dy), y awal)  bagian di atas y awal diulang ke bawah tiap dy, misalnya ritsleting
+ ('lembut', garis, sigma)            isian yang berbintik dilembutkan
+ ('senglembut', ...)                 seperti seng, terangnya disamakan dengan dinding di sekelilingnya
  ('gores', titik, warna, tebal)      garis tepi yang diteruskan
 Tambahkan '!' di belakang namanya supaya juga berlaku di luar lubang."""
 import cv2, numpy as np
@@ -77,6 +79,9 @@ def tutup(L, k, kotak, asli, daftar, nama='latar'):
         elif cara == 'bercak': c[yy, xx] = bercak(asli, z[0], z[1] if len(z) > 1 else 1)[yy, xx]
         elif cara == 'dekat': _, ix = lp.nd.distance_transform_edt(lub | ~luas(m, kotak), return_indices=True); e = cv2.medianBlur(asli[ix[0], ix[1]], 3); c[yy, xx] = e[yy, xx]
         elif cara == 'seng': t = lp.poli(UK, z[0]) & luas(m, kotak) & (asli[..., 1].astype(int) + asli[..., 2] > z[1]); c[yy, xx] = seng(asli, lp.kurus(lp.gemuk(t, z[2]), z[2]) & ~lp.poli(UK, *z[3:]))[yy, xx]
+        elif cara == 'senglembut':
+            t = lp.poli(UK, z[0]) & luas(m, kotak) & (asli[..., 1].astype(int) + asli[..., 2] > z[1]); t = lp.kurus(lp.gemuk(t, z[2]), z[2]) & ~lp.poli(UK, *z[3:]); S_ = seng(asli, t).astype(np.float32); w = (t & ~lp.gemuk(lub, 1)).astype(np.float32); d = (asli.astype(np.float32).mean(2) - S_.mean(2)) * w; e = sum(cv2.GaussianBlur(d, (0, 0), q_) / np.maximum(cv2.GaussianBlur(w, (0, 0), q_), .04) for q_ in (10, 24)) / 2; c[yy, xx] = np.clip(S_ + np.clip(e, -40, 60)[..., None] * np.array((.7, 1.1, 1.05)), 0, 255)[yy, xx]
+        elif cara == 'lembut': c[yy, xx] = np.clip(cv2.GaussianBlur(c.astype(np.float32), (0, 0), z[0])[yy, xx] * (1 + .015 * (((xx // 2 + yy // 2) % 2) * 2 - 1))[:, None], 0, 255)
         elif cara == 'ubin': a, e, d, h = z[0]; c[yy, xx] = asli[e + cermin(yy - e, h - e), a + cermin(xx - a, d - a)]
         elif cara == 'baris': a, d = z[0]; c[yy, xx] = asli[yy, a + cermin(xx - a, d - a)]
         elif cara == 'langit':
