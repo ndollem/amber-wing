@@ -5,6 +5,9 @@ tutup(L, k, kotak, asli, daftar): daftar cara, dikerjakan berurutan, koordinat p
  ('ubin', garis, (x0, y0, x1, y1))   tekstur satu petak, dicerminkan berulang
  ('baris', garis, (x0, x1))          tiap baris dari kolom x0..x1 pada baris yang sama, dicerminkan
  ('langit', garis, (x0, y0, x1, y1)[, (xa, xb)]) seperti ubin, warnanya disamakan dengan baris di kiri dan kanannya, atau dengan kolom xa..xb
+ ('dekat', garis)                    diteruskan dari pixel terdekat di luar lubang; untuk celah sempit
+ ('seng', garis, dinding, terang, sambung[, buang]) dinding seng: alurnya menyebar dari satu titik, dibaca dari bagian yang terlihat
+  ('tambah', garis)                  bagian tokoh yang tidak ikut terpotong, diambil dari halaman asli
  ('gores', titik, warna, tebal)      garis tepi yang diteruskan
 Tambahkan '!' di belakang namanya supaya juga berlaku di luar lubang."""
 import cv2, numpy as np
@@ -13,6 +16,28 @@ import lapis as lp
 UK = (1024, 1536)
 def cermin(n, p): q = n % (2 * p); return np.where(q < p, q, 2 * p - 1 - q)
 
+def luas(m, kotak): x0, y0, x1, y1 = kotak; return np.pad(m, ((y0, 1024 - y1), (x0, 1536 - x1)))
+def seng(a, ada):
+    """dinding seng utuh. ada = dinding yang terlihat dan terang. Titik temu alurnya dicari sendiri: yang membuat gelap terang tiap alur paling tajam"""
+    f = a.astype(np.float32); L = f.mean(2); w = ada.astype(np.float32); rata = lambda v, s: cv2.GaussianBlur(v * w, (0, 0), s) / np.maximum(cv2.GaussianBlur(w, (0, 0), s), 1e-3)
+    R = np.where(ada, L / np.maximum(rata(L, 9), 1), 1); yy, xx = np.nonzero(ada); pil = np.random.default_rng(1).choice(len(yy), min(60000, len(yy)), False); Y, X, V = yy[pil].astype(float), xx[pil].astype(float), R[yy, xx][pil]; ym = Y.mean()
+    def nilai(vx, vy): u = vx + (X - vx) * (ym - vy) / (Y - vy); i = np.round(u - u.min()).astype(int); n = np.bincount(i); m = np.bincount(i, V) / np.maximum(n, 1); return ((m - V.mean()) ** 2 * n).sum()
+    t = max((nilai(vx, vy), vx, vy) for vx in range(-200, 1800, 50) for vy in [-6000, -3000, -2000, -1500, -1200, -1000, -800, -650, -500, -400, -300, -200])
+    for d in (20, 8, 3): t = max((nilai(vx, vy), vx, vy) for vx in np.arange(t[1] - 3 * d, t[1] + 3.1 * d, d) for vy in t[2] * np.linspace(.85, 1.15, 13))
+    _, vx, vy = t; gy, gx = np.mgrid[0:1024, 0:1536].astype(float); u = np.round(vx + (gx - vx) * (ym - vy) / np.maximum(gy - vy, 1)).astype(int) + 3000; u = u.clip(0, 7999); prof = np.ones(8000, np.float32); v = R[ada]; q = u[ada]; o = np.argsort(q, kind='stable'); q, v = q[o], v[o]; b = np.searchsorted(q, np.arange(8001))
+    for i in range(8000):
+        if b[i + 1] - b[i] > 6: prof[i] = np.median(v[b[i]:b[i + 1]])
+        elif i > 3000 and i < 4600: prof[i] = np.nan
+    ok = np.nonzero(~np.isnan(prof) & (prof != 1))[0]; gelap = [i for i in ok if prof[i] < .82]; jarak = np.median([d for d in np.diff([g for k, g in enumerate(gelap) if k == 0 or g - gelap[k - 1] > 3]) if d < 60] or [18]); prof = np.nan_to_num(prof, nan=1.0)
+    for i in np.nonzero(prof == 1)[0]:  # bagian yang tidak pernah terlihat: ulangi alur di sebelahnya
+        for k in (1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7, 8, -8):
+            j = int(round(i + k * jarak))
+            if 0 <= j < 8000 and j in set_ok(ok): prof[i] = prof[j]; break
+    dasar = np.stack([sum(rata(f[..., i], s) * k for s, k in ((40, .5), (90, .5))) for i in range(3)], -1); B = np.random.default_rng(2).normal(0, .022, (512, 768)).repeat(2, 0).repeat(2, 1); print('seng', [round(float(z), 1) for z in t], 'jarak', jarak)
+    return np.clip(dasar * (prof[u] + B)[..., None], 0, 255).astype(np.uint8)
+_ok = {}
+def set_ok(ok): k = id(ok); _ok.setdefault(k, set(ok.tolist())); return _ok[k]
+
 def tutup(L, k, kotak, asli, daftar, nama='latar'):
     x0, y0, x1, y1 = kotak; f = f'{L}/{k}-L-{nama}.png'; b = np.array(Image.open(f)); c = asli.copy(); v = c[y0:y1, x0:x1]; m = b[..., 3] > 0; v[m] = b[m][:, :3]
     lub = (np.abs(c.astype(int) - asli).max(2) > 0) & np.pad(m, ((y0, 1024 - y1), (x0, 1536 - x1))); tokoh = lp.gemuk(lub, 1)
@@ -20,11 +45,14 @@ def tutup(L, k, kotak, asli, daftar, nama='latar'):
         paksa = cara.endswith('!'); cara = cara.rstrip('!')
         if cara == 'gores':
             g = np.zeros(UK, 'uint8'); cv2.polylines(g, [np.array(q, 'int32')], False, 1, z[1]); c[(g > 0) & (lub | paksa)] = z[0]; continue
+        if cara == 'tambah': t = lp.poli(UK, q)[y0:y1, x0:x1]; b[t] = np.dstack([asli, np.full(UK, 255, np.uint8)])[y0:y1, x0:x1][t]; m = b[..., 3] > 0; c[y0:y1, x0:x1][t] = b[t][:, :3]; continue
         r = lp.poli(UK, *(q if isinstance(q[0], list) else [q])) & (True if paksa else lub); yy, xx = np.nonzero(r)
         if not len(yy): continue
         if cara == 'asli': c[yy, xx] = asli[yy, xx]
         elif cara == 'salin':
             dx, dy = z[0]; sy, sx = (yy + dy).clip(0, 1023), (xx + dx).clip(0, 1535); ada = ~tokoh[sy, sx]; c[yy[ada], xx[ada]] = asli[sy[ada], sx[ada]]
+        elif cara == 'dekat': _, ix = lp.nd.distance_transform_edt(lub | ~luas(m, kotak), return_indices=True); e = cv2.medianBlur(asli[ix[0], ix[1]], 3); c[yy, xx] = e[yy, xx]
+        elif cara == 'seng': t = lp.poli(UK, z[0]) & luas(m, kotak) & (asli[..., 1].astype(int) + asli[..., 2] > z[1]); c[yy, xx] = seng(asli, lp.kurus(lp.gemuk(t, z[2]), z[2]) & ~lp.poli(UK, *z[3:]))[yy, xx]
         elif cara == 'ubin': a, e, d, h = z[0]; c[yy, xx] = asli[e + cermin(yy - e, h - e), a + cermin(xx - a, d - a)]
         elif cara == 'baris': a, d = z[0]; c[yy, xx] = asli[yy, a + cermin(xx - a, d - a)]
         elif cara == 'langit':
