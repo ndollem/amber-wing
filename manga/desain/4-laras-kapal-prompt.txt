@@ -1,0 +1,22 @@
+Satu gambar acuan untuk Fase 2 game "Amber Wing": kapal raksasa, Kapten Laras, dan anak perempuan dengan toples. Buat SATU gambar saja, dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode.
+
+BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+CEK DULU: kalau manga/desain/laras-kapal.png sudah ada, berhenti. Jangan membuat gambar apa pun.
+GAMBAR ACUAN, sertakan keduanya sebagai gambar masukan:
+1. manga/desain/wulan-marsekal.png : gaya pixel, garis, proporsi, dan cahaya. Jangan tiru tokohnya.
+2. manga/desain/acuan-kapal-mereka.png : bentuk dan warna kapal raksasa, diambil dari game: dari jauh, dan dari bawah. Kotanya jangan digambar.
+JANGAN menggambar ulang yang sudah punya acuan: Raka, Bayu, Sekar, Gilang, Togar, Mayor Wulan, Marsekal, dan semua pesawat.
+
+"""
+Reference sheet, landscape 1536x1024, plain light cream background, no text, no labels, no frames, authentic pixel art in exactly the same style as the first attached sheet: same pixel size, same dark outlines, same warm amber rim light. Three separate subjects with clear empty space between them, nothing overlapping, nothing cut off.
+
+TOP, full width, about one third of the height: THE GIANT SHIP, seen from the side and slightly from below, exactly the shape in the second attached image: one enormous, very wide and very thin shallow bowl, a smooth curved hull like the bottom of a boat, with a low, flattened top. Deep teal (#1b3550, #245468, #327d8f) with pale teal light (#9fd0cb) along the rim. A few very thin curved seams that follow the hull. No windows, no lights, no doors, no engines, no antennas, no weapons, no sharp corners. It looks calm and silent, not like a flying saucer from a cartoon. Its size: a row of tiny people standing far below it, each only a few pixels tall.
+
+BOTTOM LEFT: CAPTAIN LARAS, about 45, Indonesian transport pilot, motherly and stubborn, tan skin, sturdy build, kind tired eyes with laugh lines, black hair with a little grey tied in a loose low bun. Dark grey-violet flight suit (#37364f, #55536d) with rolled sleeves and work boots, and over it a brown and cream Indonesian batik cloth worn as a sling across one shoulder. One small muted red (#cf4a3a) patch on her sleeve. Full body front view, one hand reaching out gently at child-head height, as if counting passengers. Beside her two heads only: counting with raised eyebrows, and a warm tired smile.
+
+BOTTOM RIGHT: A LITTLE GIRL, about 6, Indonesian, tan skin, two short black braids, serious curious face. Faded dusty pink dress, a worn grey cardigan that is too big, sandals. She hugs a round glass jar with both arms; inside is clear water and one small silver fish. Full body front view. Beside her one head only: studying something very closely, wide eyes. Her head reaches only to Captain Laras's waist.
+
+Do not use blue sky, green trees, bright green, or amber clothing. No teal on the people: teal belongs only to the ship.
+"""
+
+HEMAT: satu kali pembuatan. Ulangi satu kali saja kalau ada kesalahan besar, misalnya kapalnya berjendela atau ada subjek yang hilang. Simpan ke manga/desain/laras-kapal.png, commit dan push ke codex/manga, tunjukkan kepadaku, lalu berhenti.
