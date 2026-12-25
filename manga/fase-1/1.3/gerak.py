@@ -95,7 +95,10 @@ def ruang_periksa():
     # mulut kecil yang tertutup, kepalanya sudah menunduk sedikit
     m = lp.gemuk(lp.poli(UK, [(790, 470), (793, 460), (812, 450), (828, 441), (833, 446), (830, 456), (816, 468), (800, 475)]), 4); a = halus(a, m | lp.poli(UK, [(810, 470), (826, 462), (832, 468), (814, 478)]), lp.gemuk(m, 12) & ~lp.gemuk(m, 3) & (f[..., 0] > 225), 5); garis_(a, [(800, 464), (808, 461), (818, 456), (824, 455)], (52, 26, 46)); garis_(a, [(808, 472), (816, 469)], (214, 116, 84))
     return a
-LANGIT = tambal.langit(); PERIKSA = ruang_periksa()
+def langit_bersih(a):
+    """syal dan sirip jet Raka yang keluar garis panel 5 tidak lagi menempel di panel mata Togar"""
+    a = a.copy(); m = lp.poli(UK, [(628, 252), (760, 252), (764, 298), (628, 298)]) & lp.poli(UK, BENTUK['L2']); y, x = np.nonzero(m & (np.mgrid[0:1024, 0:1536][0] > 261)); d = (x - 704) % 16; a[y, x] = a[y, 704 + np.where(d < 8, d, 15 - d)]; return a
+LANGIT_ASAL = tambal.langit(); LANGIT = langit_bersih(LANGIT_ASAL); PERIKSA = ruang_periksa()
 MATA = {k: [np.array(q, float) for q in v] for k, v in {'L1': ([(72, 238), (62, 210), (80, 190), (100, 178), (125, 173), (150, 173), (175, 182), (192, 196), (209, 211), (190, 210), (150, 211), (120, 216), (100, 225)], [(304, 200), (318, 180), (340, 156), (360, 142), (385, 134), (410, 135), (430, 145), (446, 162), (452, 175), (444, 190), (420, 186), (395, 184), (360, 189), (330, 196)]),
  'L2': ([(594, 197), (602, 180), (625, 160), (655, 148), (685, 144), (705, 150), (718, 165), (724, 185), (723, 200), (715, 206), (690, 210), (660, 217), (630, 219), (612, 212), (600, 204)], [(821, 195), (826, 178), (840, 165), (858, 158), (880, 161), (900, 172), (918, 190), (928, 210), (927, 222), (915, 234), (900, 236), (880, 228), (855, 217), (822, 212)])}.items()}
 KULIT = (249, 126, 79)
@@ -219,7 +222,7 @@ PERIKSA_ = [
 
 if __name__ == '__main__':
     L = f'{D}/lapisan'; os.makedirs(L, exist_ok=True); [os.remove(f'{L}/{k}.json') for k in BENTUK if LAIN[k].get('latar') and os.path.exists(f'{L}/{k}.json')]  # potongan sendiri selalu dibuat ulang
-    Image.fromarray(LANGIT).save(f'{L}/halaman-langit.png'); Image.fromarray(PERIKSA).save(f'{L}/halaman-periksa.png'); Image.fromarray(tambahan()).save(f'{L}/halaman-tambahan.png')
+    import tempfile; asal = os.path.join(tempfile.gettempdir(), 'amber-1.3-langit.png'); Image.fromarray(LANGIT_ASAL).save(asal); LAIN['L5']['asli'] = asal; Image.fromarray(LANGIT).save(f'{L}/halaman-langit.png'); Image.fromarray(PERIKSA).save(f'{L}/halaman-periksa.png'); Image.fromarray(tambahan()).save(f'{L}/halaman-tambahan.png')
     en = {(m, q['id']): q['en'] for m in ('buka', 'tutup') for p in json.load(open(f'{D}/../../daftar-cutscene.json'))['cutscene'][f'1.3-{m}']['panel'] for q in p['subtitle']}
     for bagian, n, urut in (('buka', 'halaman-langit', LANGIT_), ('tutup', 'halaman-periksa', PERIKSA_)):
         out = susun(n, [q for q in urut if q[0][0] != 'T'], L, BENTUK, P, LAIN, H) + (susun('halaman-tambahan', [q for q in urut if q[0][0] == 'T'], L, BENTUK, P, LAIN, H) if any(q[0][0] == 'T' for q in urut) else []); out.sort(key=lambda p: p['mulai'])

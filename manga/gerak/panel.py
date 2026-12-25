@@ -46,7 +46,7 @@ def potong_panel(o):
             mm = (cv2.morphologyEx(mm.astype('uint8'), cv2.MORPH_CLOSE, lp.bulat(5)) > 0) & (panel | lp.gemuk(KP, 2)) & ~krem & ~sudah; lab, n_ = lp.nd.label(mm); u = lp.nd.sum(mm, lab, range(1, n_ + 1)); topeng[nm] = np.isin(lab, 1 + np.nonzero(u > 350)[0])
         t = topeng[nm]
         if nm in o.get('garis_luar', ()): t = t | lp.gemuk(t, 4) & (asli.astype(int).sum(2) < 215) & boleh & ~sudah  # garis tepi gelapnya ikut, tidak tertinggal di latar
-        for v, terang in [o[z_][nm] for z_ in ('ikut', 'ikut2') if nm in o.get(z_, {})]: t = t | lp.poli(UK, *(v if isinstance(v[0], list) else [v])) & (asli.astype(int).sum(2) < terang) & boleh & ~sudah  # helai rambut dan bagian gelap lain di daerah ini
+        for v, terang in [o[z_][nm] for z_ in ('ikut', 'ikut2', 'ikut3') if nm in o.get(z_, {})]: t = t | lp.poli(UK, *(v if isinstance(v[0], list) else [v])) & (asli.astype(int).sum(2) < terang) & boleh & ~sudah  # helai rambut dan bagian gelap lain di daerah ini
         if nm in o.get('tambah', {}): v = o['tambah'][nm]; t = t | lp.poli(UK, *(v if isinstance(v[0], list) else [v])) & boleh & ~sudah
         if nm in o.get('kurang', {}): v = o['kurang'][nm]; t = t & ~lp.poli(UK, *(v if isinstance(v[0], list) else [v]))
         if nm in o.get('tanpa_tanah', {}): v = o['tanpa_tanah'][nm]; f_ = asli.astype(int); t = t & ~(lp.poli(UK, *(v if isinstance(v[0], list) else [v])) & (f_.sum(2) > 330) & (f_[..., 2] > f_[..., 0] * .72))  # tanah ungu di sela sepatu tidak ikut

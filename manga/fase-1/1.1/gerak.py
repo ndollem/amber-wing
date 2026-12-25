@@ -12,7 +12,7 @@ J, J2, J3 = 'jauh', 'lebih jauh', 'termasuk yang keluar garis'
 daun = lambda n, upm: dict(jenis='daun', n=n, unit=upm)
 sinar = lambda x, y, r, k=.22: dict(jenis='cahaya', x=x - 768, y=y - 512, jari=r, kuat=k, denyut=.25, tempo=.2, warna='#ffd766')
 G = {
-'L1P1': (('gelap', 1.0), [(0, J), (1.5, J), (8, (270, 170, .92))], {}),
+'L1P1': (('gelap', 1.0), [(0, J), (1.2, J), (5.6, (270, 170, .92)), (9.2, (270, 168, .88))], {}),
 'L1P2': (('larut', .8), [(0, (770, 80, .85)), (1.2, (770, 80, .85)), (3.6, (715, 122, 1.0)), (7.5, (715, 122, .97))], {}),
 'L1P3': (('terbang', .7), [(0, J), (1.4, J), (4.3, (1210, 240, .8))], {}),
 'L1P4': (('larut', .8), [(0, J), (1.6, J), (6, (450, 510, .6))], dict(isi=[daun(7, 65), sinar(597, 416, 90)])),
@@ -69,6 +69,10 @@ KELUAR = {
 # tambalan.png: empat kotak pengganti. kode: (kotak di tambalan, geser tegak 0 = atas .. 1 = bawah, geser mendatar)
 TAMBAL = {'L1P1': ((31, 32, 752, 497), .35, .5), 'L5P5': ((785, 32, 1505, 497), .5, .35), 'L5P6': ((31, 528, 752, 993), .9, .5), 'L5P7': ((785, 528, 1505, 993), .75, .5)}
 
+ASAL = {}  # halaman sebelum bagian yang keluar garis dibersihkan, untuk lapisan pemiliknya
+SISA_TETANGGA = [('L3P8', [(710, 690), (777, 690), (777, 712), (752, 718), (712, 721)]), ('L1P7', [(508, 824), (546, 824), (577, 836), (602, 860), (618, 893), (606, 896), (575, 880), (550, 875), (508, 888)]), ('L3P3', [(936, 68), (960, 68), (988, 80), (1007, 107), (1030, 110), (1028, 124), (1000, 128), (973, 124), (950, 112), (936, 110)]),
+ ('L1P5', [(1000, 362), (1102, 362), (1086, 372), (1060, 379), (1035, 380), (1010, 375)]), ('L1P5', [(1250, 362), (1400, 362), (1396, 378), (1372, 392), (1345, 398), (1300, 396), (1268, 396), (1254, 382)])]
+SISA_DATAR = [('L4P9', [(496, 832), (520, 838), (528, 850), (528, 878), (496, 878)]), ('L4P5', [(470, 576), (485, 576), (497, 600), (495, 626), (486, 652), (470, 662)])]
 def halaman(n, panel):
     """halaman dengan panel tangan yang sudah diganti. Lembar aslinya tidak diubah"""
     a = Image.open(f'{D}/lembar-{n}.png').convert('RGB'); t = Image.open(f'{D}/tambalan.png').convert('RGB'); b = {k: [(x * 15.36, y * 10.24) for x, y in v] for k, v in panel.items() if k[1] == str(n)}
@@ -81,6 +85,11 @@ def halaman(n, panel):
         if k not in b: continue
         q = b[k]; xs, ys = zip(*q); w, h = round(max(xs) - min(xs)), round(max(ys) - min(ys)); p = t.crop(kotak); z = max(w / p.width, h / p.height); p = p.resize((round(p.width * z), round(p.height * z)), Image.LANCZOS); x, y = round((p.width - w) * gx), round((p.height - h) * gy)
         a.paste(p.crop((x, y, x + w, y + h)), (round(min(xs)), round(min(ys))), Image.fromarray((topeng(q) * 255).astype('uint8')).crop((round(min(xs)), round(min(ys)), round(min(xs)) + w, round(min(ys)) + h)))
+    if n < 5:
+        import tetangga; ASAL[n] = a.copy(); v = np.array(a); kena = [(k, q) for k, q in SISA_TETANGGA if k in b]
+        w = tetangga.bersih(v, b, {k: q for k, q in KELUAR.items() if k in b}, kena, [(k, q) for k, q in SISA_DATAR if k in b], lewati=(('L2P1', 'L2P2'), ('L3P5', 'L3P8'), ('L4P4', 'L4P5'))); w = np.array(w)
+        if n == 1: w[362:396, 1316:1343] = w[362:396, 1236:1263]  # sela di antara dua kaki tertutup celana, tidak melebar ke atas
+        a = Image.fromarray(w)
     d = ImageDraw.Draw(a)
     for k in [k for k in b if k in TAMBAL or k == 'L5P8']: d.line(b[k] + b[k][:2], fill=(28, 20, 78), width=5, joint='curve')
     return a
@@ -103,9 +112,9 @@ TUTUP = {
 'L3P5': [('mulus!', [(898, 606), (922, 606), (922, 632), (898, 632)], (1000, 640, 1020, 655))],
 'L3P3': [('baris', [(1195, 199), (1275, 199), (1275, 275), (1195, 275)], (1236, 1262)), ('salin', [(1200, 150), (1290, 150), (1290, 199), (1200, 199)], (46, 6)), ('mulus!', [(1296, 60), (1338, 60), (1338, 108), (1296, 108)], (1400, 60, 1430, 90)), ('salin!', [(1250, 188), (1282, 188), (1282, 206), (1250, 206)], (52, -8))],
 'L5P6': [('bercak', [(966, 512), (1000, 496), (1100, 500), (1236, 470), (1300, 440), (1470, 440), (1504, 540), (1504, 600), (1262, 632), (1180, 628), (966, 616)], (1300, 440, 1400, 500))],
-'L2P3': [('baris', [(560, 560), (724, 560), (724, 692), (560, 692)], (713, 731)), ('ubin', [(560, 692), (735, 692), (735, 770), (560, 770)], (712, 700, 726, 716)), ('ubin', [(905, 690), (1000, 690), (1000, 800), (905, 800)], (950, 714, 972, 724)), ('mulus!', [(707, 658), (718, 658), (718, 682), (707, 682)], (700, 585, 712, 597))],
+'L2P3': [('baris', [(560, 560), (724, 560), (724, 692), (560, 692)], (713, 731)), ('ubin', [(560, 692), (735, 692), (735, 770), (560, 770)], (712, 700, 726, 716)), ('ubin', [(905, 690), (1000, 690), (1000, 800), (905, 800)], (950, 714, 972, 724)), ('mulus!', [(707, 658), (718, 658), (718, 682), (707, 682)], (700, 585, 712, 597)), ('mulus!', [(488, 896), (628, 896), (628, 948), (482, 948)], (560, 860, 580, 880)), ('mulus!', [(622, 886), (780, 886), (780, 984), (622, 984)], (640, 850, 660, 870)), ('mulus!', [(570, 722), (603, 722), (603, 742), (570, 742)], (560, 700, 575, 715)), ('warna!', [(692, 757), (772, 757), (772, 784), (692, 784)], (148, 104, 138))],
 'L4P4': [('ubin', [(28, 484), (510, 484), (510, 692), (28, 692)], (365, 262, 465, 312)), ('asli', [(366, 476), (414, 476), (412, 589), (380, 590), (372, 556), (366, 540)]), ('tempel', [(884, 624), (905, 628), (918, 652), (942, 658), (966, 652), (980, 664), (976, 682), (930, 704), (908, 702), (896, 672), (884, 648)], ((-.82, .36, 885), (.36, .82, -260)), f'{D}/lapisan/lembar-3.png')],
-'L4P1': [('salin', [(258, 170), (290, 170), (290, 192), (258, 192)], (-26, 0)), ('salin', [(258, 188), (290, 188), (290, 246), (258, 246)], (25, 0)), ('salin', [(296, 150), (475, 150), (475, 204), (296, 204)], (0, 9))],
+'L4P1': [('salin', [(258, 170), (290, 170), (290, 192), (258, 192)], (-34, 0)), ('salin', [(258, 188), (296, 188), (296, 246), (258, 246)], (38, 0)), ('salin', [(296, 150), (475, 150), (475, 204), (296, 204)], (0, 9))],
 'L4P6': [('asli', [(760, 340), (1230, 340), (1230, 700), (760, 700)]), ('ubin', [(1000, 406), (1080, 406), (1080, 514), (1018, 520), (1017, 487), (1000, 484)], (1064, 462, 1082, 500))],
 'L4P9': [('langit', [(650, 740), (1052, 700), (1052, 824), (650, 824)], (700, 712, 860, 742), (630, 662)), ('salin', [(664, 740), (790, 740), (790, 806), (664, 806)], (-122, 0)), ('salin', [(790, 740), (880, 740), (880, 806), (790, 806)], (-245, 0))],
 'L5P4': [('ubin', [(258, 474), (342, 474), (342, 550), (258, 550)], (300, 512, 345, 524)), ('ubin', [(334, 470), (372, 470), (372, 560), (334, 560)], (300, 512, 345, 524)), ('ubin', [(258, 452), (300, 462), (300, 474), (258, 474)], (300, 512, 345, 524))],
@@ -114,11 +123,16 @@ TUTUP = {
 
 BETUL = {k: dict(garis_luar=v) for k, v in dict(L3P3=['raka', 'bayu'], L3P4=['gilang'], L4P9=['pipit']).items()}
 BETUL['L3P3'] |= dict(ikut=dict(raka=([[(1262, 100), (1311, 100), (1311, 148), (1290, 166), (1262, 172)]], 330)), ikut2=dict(raka=([[(1290, 60), (1334, 60), (1334, 106), (1290, 106)], [(1236, 176), (1302, 176), (1302, 226), (1236, 226)], [(1284, 130), (1316, 130), (1316, 172), (1284, 172)]], 215)))
+BETUL['L3P3'] |= dict(tambah=dict(raka=[(1097, 82), (1138, 82), (1140, 142), (1107, 142), (1097, 112)]), ikut3=dict(raka=([(1080, 56), (1106, 56), (1106, 92), (1080, 92)], 330)))
+BETUL['L2P3'] = dict(tambah=dict(togar=[(717, 745), (775, 745), (775, 770), (764, 784), (735, 785), (717, 776)]), kurang=dict(gilang=[(484, 866), (500, 866), (500, 892), (484, 892)]))
+BETUL['L4P1'] = dict(kurang=dict(perut=[(261, 168), (290, 168), (290, 192), (261, 192)]))
 BETUL['L3P4'] |= dict(tambah=dict(gilang=[(80, 592), (87, 583), (89, 569), (93, 563), (101, 552), (106, 542), (111, 536), (131, 531), (139, 523), (147, 518), (148, 511), (153, 500), (160, 489), (167, 478), (180, 478), (166, 512), (150, 536), (120, 552), (104, 590)]))
 BETUL['L4P9'] |= dict(tambah=dict(pipit=[[(667, 797), (675, 788), (690, 781), (706, 777), (722, 775), (722, 792), (690, 806), (676, 804)], [(720, 778), (729, 767), (741, 759), (757, 757), (757, 774)], [(823, 779), (848, 745), (857, 745), (838, 779)]]), ikut=dict(pipit=([(670, 779), (694, 779), (694, 797), (670, 797)], 330)))
 BETUL['L3P5'] = dict(tanpa_tanah=dict(bayu=[[(690, 650), (800, 650), (800, 725), (690, 725)], [(870, 650), (1000, 650), (1000, 725), (870, 725)]]))
 BETUL['L4P6'] = dict(tambah=dict(sekar=[(981, 499), (986, 491), (995, 487), (1004, 490), (1009, 495), (1014, 506), (1017, 519), (1017, 536), (1008, 546), (992, 546), (990, 520)]))
 BETUL['L4P4'] = dict(kurang=dict(sekar=[[(371, 476), (414, 476), (412, 588), (402, 591), (384, 591), (378, 560), (370, 545)], [(495, 560), (560, 560), (560, 710), (446, 710), (446, 684), (464, 658), (480, 641), (492, 623), (495, 600)]]))
+import tempfile
+ASALI = os.path.join(tempfile.gettempdir(), 'amber-1.1-asal'); os.makedirs(ASALI, exist_ok=True)
 def pilihan(k, L, bentuk):
     o = dict(k=k, L=L, gambar=f'{L}/lembar-{k[1]}.png', bentuk=[(x * 15.36, y * 10.24) for x, y in bentuk], P=pt.P.get(k, {}), inti=pt.INTI.get(k, {}), anak=pt.ANAK.get(k, {}), celah=6 if k in ('L5P5', 'L3P4', 'L5P6', 'L5P4') else 4 if k in RAPAT else 5 if k == 'L4P2' else 7 if k == 'L4P10' else 12, lebih=1 if k in ('L2P3', 'L1P7', 'L2P1', 'L5P4') else 2)
     for a, d in (('keluar', KELUAR), ('hapus', pt.HAPUS), ('tanpa', pt.TANPA), ('matahari', pt.MATAHARI), ('keluar_dari', pt.KELUAR_DARI)):
@@ -127,6 +141,7 @@ def pilihan(k, L, bentuk):
     if k in pt.PERSIS: o['persis'] = pt.PERSIS[k]
     if k in pt.PENUH: o['penuh'] = pt.PENUH[k]; o['kain_badan'] = True
     if k == 'L5P3': o['asli'] = f'{D}/lembar-5.png'
+    elif k in KELUAR: o['asli'] = f'{ASALI}/lembar-{k[1]}.png'
     o |= BETUL.get(k, {})
     if k == 'L5P1': o['latar'] = latar_pipa
     return o
@@ -139,7 +154,7 @@ def foto_panel(L):
     mk = lp.potong(t, ki, semua, dalam=12); mn = lp.potong(t, ka, semua, dalam=12); f = lp.potong(t, pol(g((232, 95), (255, 82), (350, 72), (440, 58), (545, 46), (552, 110), (575, 300), (572, 390), (440, 412), (270, 434), (262, 380), (240, 230))), ~(mk | mn), dalam=14)
     daun = pol(g((36, 40), (225, 50), (225, 140), (60, 140)), g((625, 85), (752, 80), (752, 168), (625, 168))); lub = lp.gemuk(mk | mn | f | daun, 4); c = lp.isi_latar(t, lub, semua, tegak=.5); w = Image.fromarray(c); w.save(f'{L}/L1P1-L-tanah.png')
     def s(nm, m, c): ys, xs = np.nonzero(m); y0, y1, x0, x1 = max(0, ys.min() - 14), min(H, ys.max() + 15), max(0, xs.min() - 14), min(W, xs.max() + 15); Image.fromarray(np.dstack([c, m * 255]).astype('uint8')[y0:y1, x0:x1]).save(f'{L}/L1P1-L-{nm}.png'); return (x0, y0, x1, y1)
-    f |= (cv2.morphologyEx((mk | mn | f).astype('uint8'), cv2.MORPH_CLOSE, lp.bulat(9)) > 0) & ~(mk | mn)  # garis tepi di sela foto dan tangan ikut, jadi tidak ada celah
+    f |= (cv2.morphologyEx((mk | mn | f).astype('uint8'), cv2.MORPH_CLOSE, lp.bulat(9)) > 0) & ~(mk | mn) & lp.gemuk(f, 12)  # garis tepi di sela foto dan tangan ikut, jadi tidak ada celah
     c, m = lp.tumbuh(t, f, lp.gemuk(f, 16) & (mk | mn)); return dict(foto=s('foto', m, c), kiri=s('kiri', mk, t), kanan=s('kanan', mn, t)), (W, H)
 
 RAMBUT_46 = [([(828, 380), (890, 380), (890, 440), (870, 510), (828, 510)], (900, 430))]
@@ -164,7 +179,7 @@ H = {
 'L3P7': [Lt(mundur=(1.13, 1.02)), Lp('gilang', .16, [([(235, 700), (278, 700), (278, 790), (235, 790)], (238, 740))], dict(RAMBUT, kuat=4), maju=1.08, hidup=[ay(1, .3)])],
 'L3P8': [Lt(mundur=(1.0, 1.06)), daun(480, 860, 720, 985, 5, 9, 70), Lp('togar', .2, hidup=NAPAS), Lp('gilang', .2, [([(585, 760), (606, 760), (606, 805), (585, 805)], (586, 780))], dict(RAMBUT, kuat=4), hidup=[ay(1.4, .3, fase=2)])],
 'L3P9': [Lt([([(930, 805), (1500, 805), (1500, 845), (930, 845)], None)], LAUT, mundur=(1.05, 1.02)), kilau(985, 808, 1062, 870, 30), kilau(935, 808, 1100, 842, 18), daun(940, 930, 1500, 985, 4, 13, 90), Lp('pipit', .1)],
-'L4P1': [Lt([([(30, 222), (480, 222), (480, 256), (30, 256)], None)], LAUT), kilau(150, 224, 480, 254, 34), Lp('perut', .05), J_('titik', x=274, y=176, jatuh=84, tiap=1.5, dalam=.05, lonjong=True, besar=1.25), Lp('ember', .08)],
+'L4P1': [Lt([([(30, 222), (480, 222), (480, 256), (30, 256)], None)], LAUT), kilau(150, 224, 480, 254, 34), Lp('perut', .05), J_('titik', x=274, y=168, jatuh=92, tiap=1.5, dalam=.05, lonjong=True, besar=1.25), Lp('ember', .08)],
 'L4P2': [Lt(mundur=(1.03, 1.01)), J_('serpih', x=745, y=225, n=26, lebar=34, sebar=50, berat=170, lama=1.1, besar=2.4, warna='#8d7564'), Lp('kepala', .16, [([(605, 110), (640, 110), (640, 160), (605, 160)], (608, 135))], dict(RAMBUT, kuat=4)), Lp('lengan', .16, piv=(560, 330), kunci=kt((0, dict(x=-12, y=5, r=2)), (.25, dict(x=-15, y=6, r=2.6)), (1.0, dict(x=11, y=-4, r=-1.4)), (1.25, dict(x=11, y=-4, r=-1.4)), (1.95, dict(x=-11, y=5, r=1.8)), (2.1, dict(x=-12, y=5, r=2)), (2.95, dict(x=13, y=-5, r=-1.7)), (3.8, dict(x=10, y=-4, r=-1.3))))],
 'L4P3': [Lt([([(910, 192), (1400, 192), (1400, 236), (910, 236)], None)], LAUT, mundur=(1.12, 1.02)), kilau(950, 195, 1060, 232, 16), kilau(1320, 195, 1390, 232, 8), Lp('bayu', .15, [([(1040, 270), (1100, 270), (1100, 318), (1040, 318)], (1080, 268)), ([(1238, 200), (1268, 200), (1268, 262), (1238, 262)], (1252, 200))], dict(TALI, kuat=5), maju=1.06, hidup=NAPAS), Lp('tangan', .15, piv=(1342, 306), maju=1.06, kunci=kt((0, dict(r=9)), (.35, dict(r=10)), (1.15, dict(r=-2)), (1.5, dict(r=0)), (3.3, dict(r=0)), (3.8, dict(r=3.5)), (4.4, dict(r=-1)), (4.8, dict(r=0))), hidup=NAPAS)],
 'L4P4': [Lt([([(130, 452), (480, 452), (480, 480), (130, 480)], None)], LAUT, mundur=(1.03, 1.02)), kilau(160, 454, 350, 478, 20), Lp('sekar', .14, [([(20, 475), (130, 475), (150, 520), (90, 600), (20, 610)], (150, 530))], RAMBUT, kunci=kt((0, dict(x=-300)), (.45, dict(x=14, lengkung='cepat')), (.9, dict(x=0))))],
@@ -189,7 +204,7 @@ def isi_foto(L, b):
     """L1P1: semua gerak dari contoh yang disetujui"""
     kotak, (W, H_) = foto_panel(L); xs, ys = zip(*b); X, Y = min(xs), min(ys); z = max((max(xs) - X) / W, (max(ys) - Y) / H_); ox, oy = X + ((max(xs) - X) - W * z) * .5, Y + ((max(ys) - Y) - H_ * z) * .35; pus = (X + 239, Y + 150)
     def l(nm, piv, **o): x0, y0, x1, y1 = kotak[nm]; return dict(g=f'L1P1-L-{nm}', tinggi=(y1 - y0) * z, x=piv[0], y=piv[1], pivot=[((piv[0] - ox) / z - x0) / (x1 - x0), ((piv[1] - oy) / z - y0) / (y1 - y0)], **o)
-    maju = [dict(t=0, s=1.02), dict(t=7.4, s=1.2)]; gelap = [dict(t=0, terang=1), dict(t=5.9, terang=1), dict(t=6.6, terang=.72), dict(t=8.5, terang=.72), dict(t=9.2, terang=1)]
+    maju = [dict(t=0, s=.985), dict(t=4.4, s=1.0), dict(t=8.6, s=1.2)]; gelap = [dict(t=0, terang=1), dict(t=5.9, terang=1), dict(t=6.6, terang=.72), dict(t=8.5, terang=.72), dict(t=9.2, terang=1)]
     goyang = [dict(jenis='putar', kuat=.7, tempo=.127), ay(3, .1, 'x'), ay(1.6, .247)]; bk = [[X, Y - 40], [X + 440, Y - 40], *[[u, v] for u, v in b][2:]]
     return [dict(g='L1P1-L-tanah', tinggi=H_ * z, x=pus[0], y=pus[1], pivot=[(pus[0] - ox) / z / W, (pus[1] - oy) / z / H_], kunci=[dict(t=0, s=1.5), dict(t=7.4, s=1.04)] + [], hidup=[dict(jenis='putar', kuat=.6, tempo=.127, fase=3.1), ay(1.5, .1, 'x', 3.1)], terang=.95),
         dict(jenis='daun', kotak=[X, Y + 10, X + 479, Y + 230], n=7, besar=20, laju=62, terang=.72), dict(jenis='debu', n=34, kuat=1, warna='#ffd473'),
@@ -202,7 +217,9 @@ if __name__ == '__main__':
     from multiprocessing import Pool
     L = f'{D}/lapisan'; os.makedirs(L, exist_ok=True); c = json.load(open(f'{M}/daftar-cutscene.json'))['cutscene']
     bentuk = json.load(open(f'{D}/bentuk.json'))  # garis tiap panel, persen lebar dan tinggi halaman
+    bentuk['L2P2'] = [[round(x / 15.36, 3), round(y / 10.24, 3)] for x, y in lp.elips(200, 802, 166)]  # tepat di dalam garis lingkarannya, supaya kaki Raka di sebelahnya tidak ikut
     for i in range(1, 6): halaman(i, bentuk).save(f'{L}/lembar-{i}.png')
+    for i, a in ASAL.items(): a.save(f'{ASALI}/lembar-{i}.png')
     Image.open(f'{M}/contoh-gerak/lapisan/daun.png').save(f'{L}/daun.png')
     with Pool(4) as po: lapis = {k: (a, b) for k, a, b in po.map(potong_sekali, [pilihan(k, L, bentuk[k]) for k in H], chunksize=1)}
     for k, v in TUTUP.items(): tutup(L, k, lapis[k][0]['latar'], np.array(Image.open(f'{L}/lembar-{k[1]}.png').convert('RGB')), v)
