@@ -1,8 +1,8 @@
 # Tata letak Hanggar
 
-Tata letak yang terpasang: `pipit.webp`, `alap.webp`, `walet.webp`, `angkut.webp`, `penjaga.webp`, `terkunci.webp`.
+Dipilih pemilik game, 2026-12-25: satu kertas blueprint seluas layar, dengan spesifikasi di kanan. Tangkapan layar HP mendatar ada di folder ini.
 
-**Dua contoh menunggu pilihan pemilik game** (`opsi1-*.webp`, `opsi2-*.webp`). Di game: `?mode=cerita&hanggar=1&gaya=1` atau `&gaya=2`.
-
-- `gaya=1`: gambar blueprint sebesar mungkin sampai lembarnya penuh. Pesawat 3D menimpa sebagian gambar tengah, dan garis di belakangnya diredupkan.
-- `gaya=2`: tata letak sekarang ditambah spesifikasi dan keunggulan. Angka dan teksnya **contoh**, bukan aturan permainan (kunci `spec.*`, `plane.*.s`, `plane.*.u` di `src/i18n.ts`).
+- Layar mendatar: tampak atas setinggi lembar di kiri, samping dan depan berjajar di samping judul, pesawat 3D di bawahnya, spesifikasi dan pilihan cat di kanan. Pesawat yang sayapnya lebih lebar daripada badannya digambar dengan hidung ke atas.
+- Layar tegak: spesifikasi di atas, lalu pesawat 3D, lalu ketiga gambar.
+- Susunannya dihitung di `blueprint()` (`src/pesawat/panggung.ts`), halamannya di `src/story/hanggar.ts`.
+- Angka dan keunggulan di kolom kanan adalah **teks contoh**, bukan aturan permainan. Ubah di `src/i18n.ts`: `spec.*`, `plane.*.s`, `plane.*.u`.
