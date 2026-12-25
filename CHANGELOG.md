@@ -7,6 +7,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ### Hanggar menjadi satu lembar blueprint
 - Permintaan pemilik game: halamannya terlalu kaku. Kertas blueprint sekarang menjadi latar seluruh layar, dan pesawat 3D berdiri langsung di bagian kertas yang kosong. Tidak ada lagi dua kotak berbingkai.
 - Gambar tampak diperbesar dan ditata ulang supaya lembarnya terisi: tampak atas setinggi lembar, samping dan depan berjajar di atas pesawat 3D.
+- Tampak atas semua pesawat berhidung ke atas, supaya seragam. Ruang yang kosong dipakai untuk membesarkan tampak samping, tampak depan, dan pesawat 3D.
 - Kolom kanan berisi spesifikasi dan keunggulan tiap pesawat. Isinya masih teks contoh. Pesawat terkunci tidak menampilkannya.
 
 ### Bangunan pulau yang bisa ditabrak, cat Walet, Alap, dan kaca Pipit
