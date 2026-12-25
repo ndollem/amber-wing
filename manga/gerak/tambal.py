@@ -35,13 +35,21 @@ def pagi():
     """1.4 panel 8: lampu atap mobil dinas dihapus"""
     a = buka('1.4/halaman-pagi'); m = lp.poli(UK, [(1266, 798), (1290, 798), (1290, 814), (1266, 814)]); a[m] = a[np.nonzero(m)[0], np.nonzero(m)[1] - 34]; return a
 
+def hanggar():
+    """1.5 hanggar: jari Gilang yang keluar garis dihapus dari halaman, karena tangannya bergerak sebagai lapisan sendiri"""
+    a = buka('1.5/halaman-hanggar'); a[695:716, 716:1106] = a[704, 690]; N = (16, 10, 58)
+    for p, q in (((570, 694), (1512, 686)), ((626, 716), (940, 715)), ((964, 714), (1512, 711))): cv2.line(a, p, q, N, 5)
+    return a
+
 def cermin():
-    """1.5 panel 1: syal merah Raka, diambil dari panel 4 dan dikecilkan, di balik kedua tangan ayahnya. Cahaya jendela dari biru menjadi krem"""
-    a = buka('1.5/halaman-cermin'); b = a.copy(); z = .54; sx, sy, tx, ty = 810, 640, 486, 232; m = lp.poli(UK, [(636, 642), (690, 598), (744, 588), (760, 612), (800, 634), (822, 634), (858, 608), (872, 588), (926, 602), (968, 642), (960, 654), (900, 644), (828, 660), (792, 660), (720, 644)])
-    f = a.astype(int); m &= lp.gemuk(cv2.morphologyEx((m & (f[..., 0] > f[..., 1] * 1.7) & (f[..., 0] > f[..., 2] * 1.25)).astype(np.uint8), cv2.MORPH_CLOSE, lp.bulat(5)) > 0, 2) & ~((f[..., 1] > f[..., 2] * 1.3) & (f[..., 0] > 170))
-    yy, xx = np.mgrid[0:1024, 0:1536].astype(np.float32); mx, my = (xx - tx) / z + sx, (yy - ty) / z + sy; kecil = cv2.GaussianBlur(a, (0, 0), .8); c = cv2.remap(kecil, mx, my, cv2.INTER_LINEAR); t = cv2.remap(m.astype(np.uint8), mx, my, cv2.INTER_NEAREST) > 0
-    tangan = lp.poli(UK, [(350, 185), (402, 178), (420, 168), (455, 172), (464, 186), (450, 192), (446, 206), (408, 204), (410, 236), (350, 260)], [(498, 218), (500, 200), (520, 184), (536, 188), (542, 184), (554, 200), (550, 220), (538, 236), (524, 262), (360, 352), (350, 270), (480, 238)]); kerah = lp.poli(UK, [(456, 180), (512, 180), (510, 214), (490, 222), (456, 214)])
-    t &= ~tangan & ~kerah & lp.poli(UK, [(27, 27), (757, 27), (675, 356), (27, 356)]); b[t] = c[t]; tepi = lp.gemuk(t, 1) & ~t & ~tangan & ~kerah; b[tepi] = (24, 16, 40)
+    """1.5 panel 1: syal merah Raka digambar rapi melingkari pangkal kerah, di balik kedua tangan ayahnya, dengan warna syal di panel 2. Cahaya jendela dari biru menjadi krem"""
+    a = buka('1.5/halaman-cermin'); b = a.copy(); G, M1, M2, M3 = (34, 18, 42), (112, 30, 54), (164, 44, 64), (206, 70, 76)
+    tangan = lp.poli(UK, [(350, 185), (402, 178), (420, 168), (455, 172), (464, 186), (450, 192), (446, 206), (408, 204), (410, 236), (350, 260)], [(498, 218), (500, 200), (520, 184), (536, 188), (542, 184), (554, 200), (550, 220), (538, 236), (524, 262), (360, 352), (350, 270), (480, 238)]); kerah = lp.poli(UK, [(454, 178), (512, 178), (512, 212), (490, 220), (456, 212)])
+    c = b.copy(); K = lambda *q: np.stack(__import__('scipy.interpolate', fromlist=['x']).splev(np.linspace(0, 1, 40), __import__('scipy.interpolate', fromlist=['x']).splprep(np.array(q, float).T, s=0, k=2)[0]), 1)
+    def bidang(w, atas, bawah): g = np.zeros(UK, np.uint8); cv2.fillPoly(g, [np.round(np.vstack([atas, bawah[::-1]])).astype(np.int32)], 1); c[g > 0] = w
+    a0, a1 = K((424, 206), (448, 212), (488, 219), (526, 210), (556, 204)), K((416, 222), (444, 234), (488, 240), (532, 232), (564, 216)); g0 = lambda t: a0 * (1 - t) + a1 * t
+    bidang(G, a0 - [0, 2], a1 + [0, 2]); bidang(M2, a0, a1); bidang(M3, g0(.06), g0(.3)); bidang(G, g0(.42), g0(.5)); bidang(M3, g0(.5), g0(.62)); bidang(M1, g0(.8), a1)  # dua lipatan kain yang melingkar
+    boleh = ~tangan & ~kerah & lp.poli(UK, [(27, 27), (757, 27), (675, 356), (27, 356)]); b[boleh] = c[boleh]
     f = b.astype(np.float32); d = lp.poli(UK, [(400, 28), (757, 28), (676, 356), (520, 356)]); L_ = f.mean(2, keepdims=True); biru = np.clip((f[..., 2] - f[..., 0]) / 60 - .15, 0, 1)[..., None] * np.clip((L_ - 62) / 60, 0, 1) * d[..., None]; return np.clip(f * (1 - biru) + L_ * np.array([1.12, 1.0, .9]) * biru, 0, 255).astype(np.uint8)
 
 if __name__ == '__main__':

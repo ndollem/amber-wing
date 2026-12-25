@@ -14,3 +14,19 @@ def redup(a, daerah, w, tepi=6, kuat=90):
 def keras(mp3):
     """keras suara 0..1, 20 angka per detik, sama dengan bangun.py"""
     v = np.abs(np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', mp3, '-ac', '1', '-ar', '8000', '-f', 's16le', '-'], capture_output=True, check=True).stdout, '<i2').astype(float)); v = v[:len(v) // 400 * 400].reshape(-1, 400).mean(1); v = np.convolve(v, [.25, .5, .25], 'same'); return np.clip(v / max(1, np.percentile(v, 97)), 0, 1)
+
+def potong_rapi(k, L, asli, panel, tepi):
+    """potongan umum: tiap benda di RAPI[k]['lapis'] (terdepan lebih dulu) dipotong utuh, dan lubangnya diisi mulus dari latar di sekitarnya, tanpa bintik.
+    RAPI[k]: lapis = {nama: garis kasar atau daftar garis}, persis = nama yang garisnya sudah tepat, contoh = daerah latar yang boleh ditiru, bukan = daerah yang tidak boleh ditiru, celah, garis, lunak, inti"""
+    o = RAPI[k]; daftar = lambda v: v if isinstance(v[0], list) else [v]; sudah = np.zeros(UK, bool); kotak, t = {}, {}
+    for n, v in o['lapis'].items():
+        ks = lp.poli(UK, *daftar(v)); t[n] = (ks if n in o.get('persis', ()) else lp.potong(asli, ks, panel & ~sudah, garis=o.get('garis', 3), dalam=o.get('dalam', 12), lebih=o.get('lebih', 1), inti=lp.poli(UK, *o['inti'][n]) if n in o.get('inti', {}) else None)) & panel & ~sudah; t[n] = lp.nd.binary_fill_holes(t[n]) & ~sudah; sudah |= t[n]
+    lub = lp.gemuk(sudah, o.get('celah', 6)) & panel; contoh = panel & ~lp.gemuk(lub, 1)
+    if 'contoh' in o: contoh &= lp.poli(UK, *daftar(o['contoh']))
+    if 'bukan' in o: contoh &= ~lp.poli(UK, *daftar(o['bukan']))
+    kotak['latar'] = simpan(L, f'{k}-L-latar', o['isi'](asli, lub, contoh) if 'isi' in o else halus(asli, lub, contoh, o.get('lunak', 4)), panel, 0); depan = np.zeros(UK, bool)
+    for n, m in t.items():
+        ke = lp.gemuk(m, 20) & ~panel & lp.gemuk(m & ~lp.kurus(panel, 5), 21) | (lp.gemuk(m, 10) & depan if n not in o.get('lepas', ()) else False)  # lanjut ke luar garis panel, dan sedikit ke balik benda di depannya
+        kotak[n] = simpan(L, f'{k}-L-{n}', *lp.tumbuh(asli, m, ke)); depan |= m
+    return kotak
+RAPI = {}
