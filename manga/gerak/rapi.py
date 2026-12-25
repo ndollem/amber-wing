@@ -72,6 +72,7 @@ def potong_rapi(k, L, asli, panel, tepi):
     for q, (dx, dy) in o.get('salin', ()): yy, xx = np.nonzero(lp.poli(UK, q) & lub); c[yy, xx] = asli[yy + dy, xx + dx]  # bagian yang disalin dari tekstur di sebelahnya
     for q, w, tebal in o.get('gores', ()): g = np.zeros(UK, np.uint8); cv2.polylines(g, [np.array(q, np.int32)], False, 1, tebal); c[(g > 0) & lub] = w  # garis tepi yang tadinya tertutup
     c = isian(c, {'isian': [z for z in o.get('isian', ()) if z[0] != 'gores']}, lub, panel); [cv2.polylines(c, [np.array(q, np.int32)], False, w, t_) for _, q, (w, t_) in (z for z in o.get('isian', ()) if z[0] == 'gores')]
+    if 'akhir' in o: c = o['akhir'](c)  # sentuhan terakhir pada latar
     if o.get('utuh_'): kotak['utuh'] = simpan(L, f'{k}-L-utuh', asli, panel, 0)  # gambar aslinya, untuk ditampilkan begitu bendanya sampai di tempatnya
     lt = panel
     if 'atap' in o: u = lp.poli(UK, o['atap']) & ~panel; c = halus(c, u, contoh, 6); lt = panel | u  # ruang di atas garis panel, supaya kepala yang turun tidak menarik garisnya

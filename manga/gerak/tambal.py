@@ -63,10 +63,24 @@ def cermin():
     sarung = lp.poli(UK, [(496, 222), (500, 200), (512, 190), (524, 184), (536, 186), (541, 195), (548, 199), (550, 207), (553, 212), (552, 219), (545, 224), (530, 240), (516, 256), (508, 236)]); f = b.astype(int); s_ = sarung & (f.max(2) - f.min(2) < 46) & (f[..., 0] < 130); s_ = lp.kurus(lp.gemuk(s_, 1), 1) & sarung; t = np.clip((f.mean(2) - 34) / 44, 0, 1)[..., None]; gelap = f.mean(2) < 33; b[s_] = (np.array((168, 90, 72)) * (1 - t) + np.array((248, 154, 100)) * t)[s_]; b[s_ & gelap] = (44, 24, 50)
     f = b.astype(np.float32); d = lp.poli(UK, [(400, 28), (757, 28), (676, 356), (520, 356)]); L_ = f.mean(2, keepdims=True); biru = np.clip((f[..., 2] - f[..., 0]) / 60 - .15, 0, 1)[..., None] * np.clip((L_ - 62) / 60, 0, 1) * d[..., None]; return np.clip(f * (1 - biru) + L_ * np.array([1.12, 1.0, .9]) * biru, 0, 255).astype(np.uint8)
 
+def jet_hujan(a):
+    """dua jet terlihat dari depan di balik lampunya: moncong, sayap, dan sirip ekor"""
+    im = a[::2, ::2].copy(); n = im.shape; lampu = np.zeros(n[:2], bool); yy, xx = np.mgrid[0:n[0], 0:n[1]]
+    BADAN, TERANG, TEPI = (30, 23, 56), (58, 46, 92), (128, 108, 164)
+    for cx, z in ((223, 1.0), (421, 1.0)):
+        P = lambda *v: np.array([((cx + x * z) / 2, y / 2) for x, y in v], 'float64').round().astype('int32')
+        for q in (P((-9, 196), (-25, 160), (-17, 158), (-3, 190)), P((9, 196), (25, 160), (17, 158), (3, 190))): cv2.fillPoly(im, [q], BADAN); cv2.polylines(im, [q[1:3]], False, TEPI, 1)
+        for q in (P((-12, 214), (-88, 226), (-88, 229), (-12, 226)), P((12, 214), (88, 226), (88, 229), (12, 226))): cv2.fillPoly(im, [q], BADAN); cv2.polylines(im, [q[:2]], False, TEPI, 1)
+        c = tuple(int(v) for v in P((0, 212))[0]); cv2.ellipse(im, c, (11, 12), 0, 0, 360, BADAN, -1); cv2.ellipse(im, c, (11, 12), 0, 190, 350, TEPI, 1); cv2.ellipse(im, (c[0], c[1] - 5), (6, 6), 0, 180, 360, TERANG, -1); cv2.ellipse(im, (c[0], c[1] - 5), (6, 6), 0, 200, 340, (150, 130, 186), 1); cv2.ellipse(im, (c[0], c[1] + 3), (3, 3), 0, 0, 360, (16, 12, 34), -1)
+        for x in (-14, 14): cv2.line(im, tuple(int(v) for v in P((x, 226))[0]), tuple(int(v) for v in P((x, 246))[0]), BADAN, 1)
+    im = im.repeat(2, 0).repeat(2, 1); b = a.copy(); r = np.hypot(*[(np.mgrid[0:1024, 0:1536][i][..., None] - np.array(v)) for i, v in ((1, (204, 242, 403, 439)), (0, (229, 229, 229, 229)))]).min(-1); ubah = (np.abs(im.astype(int) - a.repeat(1, 0)).max(2) > 0) & lp.poli(UK, [(100, 150), (560, 150), (560, 250), (100, 250)]); kuat = np.clip((r - 9) / 16, 0, 1)[..., None]  # lampunya tetap di depan badan jet
+    m = np.zeros(UK, bool); gambar = np.zeros((512, 768), np.uint8); beda = np.abs(im[::2, ::2].astype(int) - a[::2, ::2]).max(2) > 0; m = beda.repeat(2, 0).repeat(2, 1) & lp.poli(UK, [(100, 150), (560, 150), (560, 250), (100, 250)]); garis = (a.astype(int).sum(2) > 430) & (r > 24); m &= ~garis; b = np.where(m[..., None], a * (1 - kuat) + im * kuat, b).astype(np.uint8)
+    return b
+
 def hujan():
     """1.5 hujan: lengan Bayu yang keluar garis panel 6 dihapus dari halaman, karena tangannya bergerak sebagai lapisan sendiri"""
     a = buka('1.5/halaman-hujan'); a[356:367, 1380:1534] = a[361, 1300]; N = (16, 10, 58); cv2.line(a, (1010, 356), (1511, 350), N, 5); cv2.line(a, (1112, 376), (1511, 370), N, 5); a[344:374, 1513:] = a[361, 1300]
-    t = lp.gemuk(lp.poli(UK, [(332, 506), (342, 506), (342, 536), (332, 536)], [(345, 506), (354, 506), (354, 542), (345, 542)]), 2) & (a.astype(int).sum(2) < 420) & (np.mgrid[0:1024, 0:1536][0] > 507) & (np.mgrid[0:1024, 0:1536][1] < 355); a = lp.isi_halus(a, lp.gemuk(t, 2) & (np.mgrid[0:1024, 0:1536][1] < 356), lp.poli(UK, [(300, 509), (356, 509), (356, 548), (300, 548)])); return a  # panel 4: dua penutup telinga yang terbaca seperti tetesan di depan wajah Bayu dihapus
+    t = lp.gemuk(lp.poli(UK, [(332, 506), (342, 506), (342, 536), (332, 536)], [(345, 506), (354, 506), (354, 542), (345, 542)]), 2) & (a.astype(int).sum(2) < 420) & (np.mgrid[0:1024, 0:1536][0] > 507) & (np.mgrid[0:1024, 0:1536][1] < 355); a = lp.isi_halus(a, lp.gemuk(t, 2) & (np.mgrid[0:1024, 0:1536][1] < 356), lp.poli(UK, [(300, 509), (356, 509), (356, 548), (300, 548)])); return jet_hujan(a)  # panel 4: dua penutup telinga yang terbaca seperti tetesan di depan wajah Bayu dihapus
 
 def papan():
     """1.5 papan nilai: panel papan dari misi 1.2 tanpa Bayu, malam hari, dan lampu amber miliknya sekarang merah. Mengembalikan juga letak dua puluh lampu hijau"""
