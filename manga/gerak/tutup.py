@@ -8,6 +8,8 @@ tutup(L, k, kotak, asli, daftar): daftar cara, dikerjakan berurutan, koordinat p
  ('dekat', garis)                    diteruskan dari pixel terdekat di luar lubang; untuk celah sempit
  ('seng', garis, dinding, terang, sambung[, buang]) dinding seng: alurnya menyebar dari satu titik, dibaca dari bagian yang terlihat
   ('tambah', garis)                  bagian tokoh yang tidak ikut terpotong, diambil dari halaman asli
+ ('buang', garis)                    pixel lapisan ini dihapus
+ ('bercak', garis, (x0, y0, x1, y1)[, benih])  bercak acak dengan warna dan ukuran bercak petak contoh, tanpa pola berulang
  ('gores', titik, warna, tebal)      garis tepi yang diteruskan
 Tambahkan '!' di belakang namanya supaya juga berlaku di luar lubang."""
 import cv2, numpy as np
@@ -16,6 +18,9 @@ import lapis as lp
 UK = (1024, 1536)
 def cermin(n, p): q = n % (2 * p); return np.where(q < p, q, 2 * p - 1 - q)
 
+def bercak(a, contoh, benih=1):
+    x0, y0, x1, y1 = contoh; v = a[y0:y1, x0:x1].astype(np.float32); besar = cv2.GaussianBlur(v.mean(2), (0, 0), 4); w = [np.median(v[(besar >= lo) & (besar <= hi)], 0) for lo, hi in ((-1, np.percentile(besar, 40)), (np.percentile(besar, 40), np.percentile(besar, 60)), (np.percentile(besar, 60), 999))]
+    r = np.random.default_rng(benih); n = lambda s: (lambda q: (q - q.mean()) / q.std())(cv2.GaussianBlur(r.normal(size=(512, 768)).astype(np.float32), (0, 0), s)); f = .7 * n(8) + .55 * n(3) + .5 * n(.8); yy, xx = np.mgrid[0:512, 0:768]; f = f + ((xx + yy) % 2 - .5) * .9; k = np.digitize(f, (-.4, .4)); return np.stack(w)[k].repeat(2, 0).repeat(2, 1).clip(0, 255).astype(np.uint8)
 def luas(m, kotak): x0, y0, x1, y1 = kotak; return np.pad(m, ((y0, 1024 - y1), (x0, 1536 - x1)))
 def seng(a, ada):
     """dinding seng utuh. ada = dinding yang terlihat dan terang. Titik temu alurnya dicari sendiri: yang membuat gelap terang tiap alur paling tajam"""
@@ -46,11 +51,14 @@ def tutup(L, k, kotak, asli, daftar, nama='latar'):
         if cara == 'gores':
             g = np.zeros(UK, 'uint8'); cv2.polylines(g, [np.array(q, 'int32')], False, 1, z[1]); c[(g > 0) & (lub | paksa)] = z[0]; continue
         if cara == 'tambah': t = lp.poli(UK, q)[y0:y1, x0:x1]; b[t] = np.dstack([asli, np.full(UK, 255, np.uint8)])[y0:y1, x0:x1][t]; m = b[..., 3] > 0; c[y0:y1, x0:x1][t] = b[t][:, :3]; continue
+        if cara == 'buang': t = lp.poli(UK, q)[y0:y1, x0:x1]; b[t, 3] = 0; m = b[..., 3] > 0; continue
         r = lp.poli(UK, *(q if isinstance(q[0], list) else [q])) & (True if paksa else lub); yy, xx = np.nonzero(r)
         if not len(yy): continue
         if cara == 'asli': c[yy, xx] = asli[yy, xx]
         elif cara == 'salin':
             dx, dy = z[0]; sy, sx = (yy + dy).clip(0, 1023), (xx + dx).clip(0, 1535); ada = ~tokoh[sy, sx]; c[yy[ada], xx[ada]] = asli[sy[ada], sx[ada]]
+        elif cara == 'warna': c[yy, xx] = np.clip(np.array(z[0], float) * (1 + .04 * (((xx // 2 + yy // 2) % 2) * 2 - 1))[:, None], 0, 255)
+        elif cara == 'bercak': c[yy, xx] = bercak(asli, z[0], z[1] if len(z) > 1 else 1)[yy, xx]
         elif cara == 'dekat': _, ix = lp.nd.distance_transform_edt(lub | ~luas(m, kotak), return_indices=True); e = cv2.medianBlur(asli[ix[0], ix[1]], 3); c[yy, xx] = e[yy, xx]
         elif cara == 'seng': t = lp.poli(UK, z[0]) & luas(m, kotak) & (asli[..., 1].astype(int) + asli[..., 2] > z[1]); c[yy, xx] = seng(asli, lp.kurus(lp.gemuk(t, z[2]), z[2]) & ~lp.poli(UK, *z[3:]))[yy, xx]
         elif cara == 'ubin': a, e, d, h = z[0]; c[yy, xx] = asli[e + cermin(yy - e, h - e), a + cermin(xx - a, d - a)]

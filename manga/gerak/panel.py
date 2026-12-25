@@ -2,7 +2,7 @@
 """Lapisan dan gerak isi panel untuk halaman manga, dipakai gerak.py tiap misi. Semua koordinat pixel halaman 1536 x 1024.
 Pilihan potong_panel (dict): k, L (folder lapisan), gambar, bentuk, P (garis kasar tiap tokoh, terdepan lebih dulu), dan bila perlu
 keluar (bagian yang melewati garis), asli, inti, warna (tokoh yang dicari dari warnanya, misalnya damar), hapus, tanpa, matahari, anak, celah, lebih, latar, diam (latar yang tidak digeser: berhenti di dalam garis panel, tidak ditumbuhkan),
-isi ('halus' untuk uap dan latar kabur, 'searah' untuk dinding beralur), lepas (tanpa sambungan di luar garis, untuk tokoh yang terangkat), sambung (seperti penuh, tetapi diisi mulus), dinding + bayangan (dinding seng di balik bayangan, dipulihkan), arah (daftar garis dan arah penerusan warna), kabur (melunakkan hasil arah), sambung_arah, rapi, bibir (lebar bukaan di luar garis), polos (lubangnya diisi satu warna, untuk langit), garis (langkah mengambil garis tepi gelap; kecil untuk malam hari), tutup (daftar cara menutup lubang latar, lihat tutup.py), tetap (juga dibiarkan di latar, untuk damar yang bergerak di atas dirinya sendiri), persis (garisnya sudah tepat, dipakai apa adanya), penuh (tokoh yang disambung utuh di balik lapisan depannya)."""
+isi ('halus' untuk uap dan latar kabur, 'searah' untuk dinding beralur), lepas (tanpa sambungan di luar garis, untuk tokoh yang terangkat), sambung (seperti penuh, tetapi diisi mulus), dinding + bayangan (dinding seng di balik bayangan, dipulihkan), arah (daftar garis dan arah penerusan warna), kabur (melunakkan hasil arah), sambung_arah, rapi, bibir (lebar bukaan di luar garis), polos (lubangnya diisi satu warna, untuk langit), garis (langkah mengambil garis tepi gelap; kecil untuk malam hari), garis_luar, ikut, tambah, kurang (membetulkan potongan tokoh tertentu), tutup (daftar cara menutup lubang latar, lihat tutup.py), tetap (juga dibiarkan di latar, untuk damar yang bergerak di atas dirinya sendiri), persis (garisnya sudah tepat, dipakai apa adanya), penuh (tokoh yang disambung utuh di balik lapisan depannya)."""
 import hashlib, inspect, json, os
 os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
 import cv2, numpy as np
@@ -44,7 +44,13 @@ def potong_panel(o):
             if nm in warna: t &= asli[..., 0].astype(int) - asli[..., 2] > 25  # langit di sela damar tidak ikut keluar garis
             t = cv2.morphologyEx(t.astype('uint8'), cv2.MORPH_OPEN, lp.bulat(2)) > 0; mm = topeng[nm] & ~(lp.gemuk(KP, 16) & ~panel) | t & ~sudah
             mm = (cv2.morphologyEx(mm.astype('uint8'), cv2.MORPH_CLOSE, lp.bulat(5)) > 0) & (panel | lp.gemuk(KP, 2)) & ~krem & ~sudah; lab, n_ = lp.nd.label(mm); u = lp.nd.sum(mm, lab, range(1, n_ + 1)); topeng[nm] = np.isin(lab, 1 + np.nonzero(u > 350)[0])
-        sudah |= topeng[nm]
+        t = topeng[nm]
+        if nm in o.get('garis_luar', ()): t = t | lp.gemuk(t, 4) & (asli.astype(int).sum(2) < 215) & boleh & ~sudah  # garis tepi gelapnya ikut, tidak tertinggal di latar
+        for v, terang in [o[z_][nm] for z_ in ('ikut', 'ikut2') if nm in o.get(z_, {})]: t = t | lp.poli(UK, *(v if isinstance(v[0], list) else [v])) & (asli.astype(int).sum(2) < terang) & boleh & ~sudah  # helai rambut dan bagian gelap lain di daerah ini
+        if nm in o.get('tambah', {}): v = o['tambah'][nm]; t = t | lp.poli(UK, *(v if isinstance(v[0], list) else [v])) & boleh & ~sudah
+        if nm in o.get('kurang', {}): v = o['kurang'][nm]; t = t & ~lp.poli(UK, *(v if isinstance(v[0], list) else [v]))
+        if nm in o.get('tanpa_tanah', {}): v = o['tanpa_tanah'][nm]; f_ = asli.astype(int); t = t & ~(lp.poli(UK, *(v if isinstance(v[0], list) else [v])) & (f_.sum(2) > 330) & (f_[..., 2] > f_[..., 0] * .72))  # tanah ungu di sela sepatu tidak ikut
+        topeng[nm] = t; sudah |= topeng[nm]
     kotak = {}; lubang = sudah.copy()
     for nm in o.get('tetap', ()): lubang &= ~topeng[nm]
     if o.get('tetap'): lubang = lp.gemuk(np.any([topeng[n] for n in topeng if n not in o['tetap']], 0), 1) if len(topeng) > len(o['tetap']) else lubang
