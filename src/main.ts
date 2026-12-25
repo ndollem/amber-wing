@@ -10,7 +10,7 @@ import { kampung, rencana } from './bangunan'
 import { makeUniforms, setMapSize, setTheme } from './glsl'
 import { onLang, t, translate } from './i18n'
 import { makeInput } from './input'
-import { logo } from './logo'
+import { loading, logo } from './logo'
 import { RES, makeJet } from './jet'
 import { startSheet } from './people/sheet'
 import { AMMO, castGround, makeMissiles } from './missiles'
@@ -226,10 +226,9 @@ type Mode = 'bebas' | 'ngarai' | 'cerita'
 function open(mode: Mode) {
   life.abort(); life = new AbortController()
   const canyon = mode === 'ngarai', story = mode === 'cerita', { signal } = life, home = () => open('bebas')
-  if (!document.getElementById('load')) document.body.appendChild(Object.assign(document.createElement('div'), { id: 'load' }))
-  $('load').textContent = t(canyon ? 'load.canyon' : story ? 'load.story' : 'load.islands')
+  loading(t(canyon ? 'load.canyon' : story ? 'load.story' : 'load.islands'))
   document.body.classList.toggle('mode-ngarai', canyon); document.body.classList.toggle('mode-cerita', story)
-  logo($('logo')); $('title').classList.remove('off'); $('msg').textContent = ''; $('panel').hidden = true; $('cockpit').style.display = 'none'
+  $('logo').firstChild ?? $('logo').append(logo()); $('title').classList.remove('off'); $('msg').textContent = ''; $('panel').hidden = true; $('cockpit').style.display = 'none'
   $('to-canyon').addEventListener('click', () => open('ngarai'), { signal }); $('to-story').addEventListener('click', () => open('cerita'), { signal })
   setTheme('senja')
   if (canyon) setMapSize(MAP, HAZE_AT, SHADE); else setMapSize(12288)

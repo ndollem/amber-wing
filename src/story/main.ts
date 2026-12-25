@@ -7,6 +7,7 @@ import { $, wirePanel } from '../stage'
 import { cutsceneReady, playCutscene } from './cutscene'
 import { dropManga, loadManga, saidInManga, warmManga } from './manga'
 import { BEFORE, MISSIONS, OPEN_ALL, phaseOf, type Mission, type MissionStage, type Outcome } from './missions'
+import { emblem, loading, logo } from '../logo'
 import { makeHangar } from './hanggar'
 import { makeRadio } from './radio'
 import { markFlown, markPart, reached, markSeen, progress, saveResult, seen } from './save'
@@ -91,7 +92,7 @@ export function startStory(signal: AbortSignal, leave: () => void) {
   function pause() {
     if (!flying || !$('ms-hud').classList.contains('on')) return // sesudah finis tidak ada jeda, supaya hasilnya pasti tersimpan
     stage?.pause(true)
-    show('stop', () => [el('h2', '', t('story.pause')), row('ms-col', button(t('story.resume'), () => { stage?.pause(false); show('', null) }, 'go'), button(t('story.restart'), () => fly(true)), button(t('story.quit'), board))])
+    show('stop', () => [emblem(), el('h2', '', t('story.pause')), row('ms-col', button(t('story.resume'), () => { stage?.pause(false); show('', null) }, 'go'), button(t('story.restart'), () => fly(true)), button(t('story.quit'), board))])
   }
   function failed(checkpoint: number, reason: Key = 'story.fail', again?: Key) {
     show(reason === 'm15.passed' ? 'stop pass' : 'stop bad', () => [el('h2', '', t(reason)), row('ms-col', button(again ? t(again) : checkpoint ? t('story.gate', { n: checkpoint }) : t('story.restart'), () => { stage?.retry(); show('', null) }, 'go'), ...(checkpoint || again ? [button(t('story.restart'), () => fly(true))] : []), button(t('story.quit'), board))])
@@ -104,8 +105,9 @@ export function startStory(signal: AbortSignal, leave: () => void) {
     if (!watched(close) && !(await scene(close))) return
     if (moving) stage?.idle()
     const at = MISSIONS.indexOf(mission), next = MISSIONS[at + 1]
+    const phase = mission.id === '1.5' ? 'story.phaseEnd' : mission.id === '2.4' ? 'story.phaseEnd2' : null
     show('done', () => [
-      el('h2', '', t(mission.id === '1.5' ? 'story.phaseEnd' : 'story.done')), el('p', '', `${mission.id}  ${t(`m${mission.id}` as Key)}, ${t(`level.${level()}`)}`),
+      ...(phase ? [logo()] : []), el('h2', '', t(phase ?? 'story.done')), el('p', '', `${mission.id}  ${t(`m${mission.id}` as Key)}, ${t(`level.${level()}`)}`),
       row('ms-goals', ...o.stars.map((s, i) => { const n = el('p', s ? 'on' : ''); n.style.animationDelay = `${i * 0.18}s`; n.append(el('i', '', '★'), el('span', '', t(`m${mission.id}.star${i}` as Key))); return n })),
       el('p', 'ms-time', `${o.time === undefined ? '' : t('story.time', { t: clock(o.time) })}${o.rank ? `, ${t('story.rank', { n: o.rank })}` : ''}${record ? `. ${t('story.record')}!` : ''}`),
       row('ms-acts', button(t('story.again'), () => fly(true)), button(t('story.next'), () => { if (next?.load) { mission = next; void enter() } else board() }, 'go')),
@@ -117,8 +119,7 @@ export function startStory(signal: AbortSignal, leave: () => void) {
   async function open() {
     if (loaded === mission) return true
     life.abort(); life = new AbortController(); loaded = mission; stage = null
-    if (!document.getElementById('load')) document.body.appendChild(Object.assign(document.createElement('div'), { id: 'load' }))
-    $('load').textContent = t(`m${mission.id}` as Key); show('cut', () => [])
+    loading(t(`m${mission.id}` as Key)); show('cut', () => [])
     await new Promise(ok => requestAnimationFrame(() => setTimeout(ok, 30))) // beri kesempatan judulnya tampil
     if (signal.aborted) return false
     stage = mission.load!({ signal: life.signal, radio, scene: { ready: cutsceneReady, warm: warmManga, says: saidInManga, play: middle }, win: o => void won(o), fail: failed, part: n => markPart(mission.id, n) })

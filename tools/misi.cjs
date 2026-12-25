@@ -157,10 +157,10 @@ const { chromium, devices } = require('playwright')
   // Prolog bergerak yang asli, dari layar judul. Butuh python3 tools/ambil-manga.py sebelum build
   const prolog = async () => {
   const { p, shot, check, loaded, btn } = await page()
-  await p.goto(srv.url); await loaded(); await p.waitForTimeout(500); await shot('60-judul'); check('logo di layar judul', (await p.textContent('#title .logo')) === 'AMBER WING')
+  await p.goto(srv.url); await loaded(); await p.waitForTimeout(500); await shot('60-judul'); check('logo di layar judul', await p.evaluate(() => { const i = document.querySelector('#title .logo'), r = i.getBoundingClientRect(), b = [...document.querySelectorAll('#title button')].map(e => e.getBoundingClientRect()); return i.naturalWidth > 0 && i.alt === 'Amber Wing' && b.every(o => o.top >= r.bottom && o.bottom <= innerHeight) }))
   await p.tap('#to-story'); await loaded(); await p.locator('.ms-card').first().tap(); await p.waitForSelector('.mg-gerak', { timeout: 30000 }); await p.waitForFunction(() => Number(document.querySelector('.cs-root')?.dataset.t) > 1.2, null, { timeout: 30000 }); check('Prolog bergerak diputar', true); await shot('61-prolog'); check('subtitle', /laut sedang mengamuk/.test(await p.textContent('.mg-text')))
   for (let i = 0; i < 18; i++) { await p.touchscreen.tap(400, 180); await p.waitForTimeout(160) } const at = Number(await p.getAttribute('.cs-root', 'data-t')); check('sentuh sampai panel penutup', at >= 117.9)
-  await p.waitForFunction(() => Number(document.querySelector('.mg-title')?.style.opacity) > 0.9, null, { timeout: 30000 }); await shot('62-penutup'); check('logo di penutup Prolog', (await p.textContent('.mg-title')) === 'AMBER WING')
+  await p.waitForFunction(() => Number(document.querySelector('.mg-title')?.style.opacity) > 0.9, null, { timeout: 30000 }); await shot('62-penutup'); check('logo di penutup Prolog', await p.evaluate(() => { const i = document.querySelector('.mg-title .logo'); return i.naturalWidth > 0 && i.getBoundingClientRect().height > 60 }))
   await p.waitForFunction(() => /sebuah foto/.test(document.querySelector('.mg-text')?.textContent), null, { timeout: 40000 }); check('disambung pembuka 1.1 bergerak', await p.locator('.mg-stage .mg-gerak').count() === 1); await shot('63-sambung-1.1'); await p.close()
   }
   // 2.2: mengunci dan menembak, gelombang datang, gagal, lalu ulang dari gelombang yang sama

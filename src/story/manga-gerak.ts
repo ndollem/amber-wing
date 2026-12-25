@@ -72,7 +72,7 @@ const melt = () => { const g = ghost; ghost = null; if (!g) return; requestAnima
 export async function showGerak({ root, signal, free, stay }: CutsceneHost, src: string) {
   // panggungnya tembus pandang sampai gambar pertama siap: yang terlihat selama menunggu adalah permainan yang berhenti, bukan layar hitam
   const stage = document.createElement('div'), text = document.createElement('p'), title = document.createElement('p'), wait = document.createElement('p')
-  stage.className = 'mg-stage'; text.className = 'mg-text'; wait.className = 'mg-text mg-wait'; title.className = 'mg-title'; root.className += ' mg'; logo(title); title.style.opacity = '0'; root.append(stage, wait)
+  stage.className = 'mg-stage'; text.className = 'mg-text'; wait.className = 'mg-text mg-wait'; title.className = 'mg-title'; root.className += ' mg'; title.append(logo()); title.style.opacity = '0'; root.append(stage, wait)
   // bahannya bisa puluhan MB: tunggu selama unduhannya masih maju, dan menyerah hanya kalau 20 detik tidak ada kemajuan
   let watch = 0, files: string[] = []; void pack(src).then(p => { files = [...Object.values(p.gambar), ...p.audio.map(a => a.berkas)] }, () => {})
   const stuck = new Promise<never>((_, no) => {

@@ -366,3 +366,10 @@ Semua sembilan misi bisa dimainkan dari awal sampai tamat. 2.4 dinilai ok oleh p
 **Diuji.** Hanggar (18 pemeriksaan, termasuk pesawat yang terbuka sesudah diterbangkan) dan awal semua misi, 1.1 sampai 2.4. Tata letaknya dilihat di 863x360, 667x330, 1440x860, dan layar tegak. Di layar kecil daftar pesawat di bawah digeser ke samping.
 
 **Belum beres.** Isi spesifikasi dan keunggulan masih teks contoh, belum disetujui sebagai fakta cerita.
+
+### Logo resmi (2026-12-25)
+**Yang dibuat.** Logo dari `codex/manga` 90cbfc0 terpasang di semua tempat di `docs/LOGO.md`. PNG yang disetujui dipakai, karena versi vektornya terlihat berbeda.
+
+**Diuji.** `tools/logo.cjs` di 863x360, 640x320, 1440x810, dan 1920x1080. Tes awal, prolog, cutscene, hasil 1.5 dan 2.4, serta Hanggar lolos.
+
+**Belum beres.** Layar kredit belum ada, jadi logonya belum punya tempat di sana.

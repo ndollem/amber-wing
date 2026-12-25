@@ -30,7 +30,7 @@ const image = (src: string) => new Promise<HTMLImageElement>((ok, no) => { const
 /** lembar berisi banyak panel, dibuka satu per satu */
 async function show({ id, root, signal, free }: CutsceneHost, d: Daftar) {
   const a = d.cutscene[id], canvas = document.createElement('canvas'), text = document.createElement('p'), title = document.createElement('p'), g = canvas.getContext('2d')!
-  canvas.className = 'mg-page'; text.className = 'mg-text'; root.className += ' mg'; title.className = 'mg-title'; logo(title); title.style.opacity = '0'; root.append(canvas, title, text)
+  canvas.className = 'mg-page'; text.className = 'mg-text'; root.className += ' mg'; title.className = 'mg-title'; title.append(logo()); title.style.opacity = '0'; root.append(canvas, title, text)
   // lembar pertama dan semua suara ditunggu; lembar lain menyusul. Gagal = janji ditolak, dan adegan tampil sebagai teks
   const sheets: (HTMLImageElement | undefined)[] = [], loading = a.gambar.map(s => image(url(s.berkas)))
   loading.forEach((p, i) => p.then(m => { sheets[i] = m }, () => {}))

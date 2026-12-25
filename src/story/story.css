@@ -179,7 +179,10 @@
 
 /* cutscene panel bergerak: kanvas dibuat lebih besar dari layar karena mesinnya menyisakan tepi, supaya panelnya sepenuh mungkin di HP */
 .mg-gerak { position: absolute; left: 50%; top: 50%; width: 111%; height: 114%; transform: translate(-50%, -50%) }
-.mg-title { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; font-size: min(10vw, 20vh); font-weight: 700; color: #ffd766; pointer-events: none }
+.mg-title { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; pointer-events: none }
+.mg-title .logo { height: min(38vh, 20vw); max-width: 88vw }
+#ms-screen .logo-datar { height: clamp(44px, calc(40vh - 78px), 110px); max-width: 86vw; flex: none }
+#ms-screen .logo-lambang { height: 44px; flex: none }
 
 /* 2.1: peringatan di bawah tengah, jauh dari nama jet dan radio; disembunyikan selama cincin tampil */
 .mode-cerita.ms-city.ms-fly #msg { top: auto; bottom: 14px; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 300px); padding: 4px 14px; font-size: 20px; background: #1c1e39e0 }

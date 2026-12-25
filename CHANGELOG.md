@@ -4,6 +4,12 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Logo resmi
+- Logo resmi menggantikan tulisan AMBER WING sementara di layar judul, penutup Prolog, layar muat, serta akhir Fase 1 dan 2. Lambangnya ada di layar jeda dan di ikon tab halaman.
+- Logonya bergaris tepi biru malam, karena WING yang jingga kurang menonjol di langit jingga.
+- Hasil misi 2.4 sekarang berjudul "Akhir Fase 2", sama seperti 1.5 yang berjudul "Akhir Fase 1".
+- Layar muat sekarang menutup semua yang lain. Tadinya teksnya bertumpuk dengan judul dan tombol.
+
 ### Hanggar menjadi satu lembar blueprint
 - Permintaan pemilik game: halamannya terlalu kaku. Kertas blueprint sekarang menjadi latar seluruh layar, dan pesawat 3D berdiri langsung di bagian kertas yang kosong. Tidak ada lagi dua kotak berbingkai.
 - Gambar tampak diperbesar dan ditata ulang supaya lembarnya terisi: tampak atas setinggi lembar, samping dan depan berjajar di atas pesawat 3D.

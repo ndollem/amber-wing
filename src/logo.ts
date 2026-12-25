@@ -1,8 +1,18 @@
-// Satu-satunya sumber nama dan logo game. Kalau logo resminya sudah dipilih, ganti isi `logo()` di sini; semua tempat ikut berubah.
-// Tempat yang memakainya: docs/LOGO.md
+// Satu-satunya sumber nama dan logo game. Gambarnya disiapkan tools/logo.py dari logo resmi; tempat dan ukurannya di docs/LOGO.md
+import mendatar from './logo/mendatar.webp?inline'
+import lambang from './logo/lambang.webp?inline'
 export const NAME = 'Amber Wing'
-/** isi sebuah elemen dengan logo. Ukurannya mengikuti font-size elemen itu, jadi tiap tempat mengatur besarnya sendiri */
-export function logo(el: HTMLElement) {
-  if (el.dataset.logo) return
-  el.dataset.logo = '1'; el.classList.add('logo'); el.setAttribute('aria-label', NAME); el.textContent = NAME.toUpperCase()
+function gambar(src: string, w: number, h: number, kind: string) {
+  const i = new Image(w, h); i.decoding = 'sync'; i.src = src; i.alt = NAME; i.className = `logo ${kind}`; i.draggable = false
+  return i
+}
+/** logo mendatar. Besarnya diatur CSS tiap tempat lewat tinggi; lebarnya mengikuti */
+export const logo = () => gambar(mendatar, 1815, 530, 'logo-datar')
+/** lambang saja, untuk tempat yang lebih sempit dari 160 px */
+export const emblem = () => gambar(lambang, 640, 227, 'logo-lambang')
+/** layar muat: logo di atas satu baris teks */
+export function loading(text: string) {
+  let e = document.getElementById('load'); if (!e) { e = document.createElement('div'); e.id = 'load'; document.body.appendChild(e) }
+  const p = document.createElement('p'); p.textContent = text
+  e.replaceChildren(e.querySelector('.logo') ?? logo(), p)
 }
