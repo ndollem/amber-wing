@@ -4,6 +4,10 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Hanggar menjadi satu lembar blueprint
+- Permintaan pemilik game: halamannya terlalu kaku. Kertas blueprint sekarang menjadi latar seluruh layar, dan pesawat 3D berdiri langsung di bagian kertas yang kosong. Tidak ada lagi dua kotak berbingkai.
+- Gambar tampak dan ukurannya tetap terbaca dan tidak tertutup pesawat saat diputar. Tangkapan layar tiap pesawat di `docs/hanggar/`.
+
 ### Bangunan pulau yang bisa ditabrak, cat Walet, Alap, dan kaca Pipit
 - Pulau berisi kampung, kota, gudang, menara air, pos radar, kincir angin, kapal, dan (di mode bebas) mercusuar. Hanggar dan menara akademi dibentuk ulang. Berlaku di mode bebas, 1.1 sampai 1.4, dan 2.4; di 1.5 hanya bangunan akademinya. Lampunya padam di 1.4 dan 2.4.
 - Jet membentur bangunan: terdorong menyusuri dinding, melambat, percikan dan getar. Tambahannya mengikuti misi: bahan bakar berkurang di 1.4, kondisi jet berkurang di 1.5 dan mode bebas. Bilah kincir tidak menabrak, dan bangunan tidak hancur oleh misil.

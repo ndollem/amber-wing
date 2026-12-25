@@ -256,24 +256,22 @@
 .ms-big.under.edge { margin-top: 38px }
 .ms-sheet .ms-acts { width: max-content; max-width: calc(100vw - 32px) }
 
-/* hanggar */
-.mode-cerita #ms-screen.hanggar { background: #1c1e39; justify-content: flex-start; gap: 8px }
+/* hanggar: satu kertas blueprint seluas layar; semua yang lain diletakkan di atasnya tanpa kotak */
+.mode-cerita #ms-screen.hanggar { background: #1d3a6e; justify-content: flex-start; gap: 6px }
+canvas.hg-sheet { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: auto; pointer-events: none }
+.hanggar .ms-head, .hg-stage, .hg-strip { position: relative; width: 100%; max-width: 1240px }
 .hg-count { font-size: 14px; color: #ffd766; text-align: right }
-.hanggar .ms-head, .hg-body, .hg-strip { width: 100%; max-width: 1240px }
-.hg-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px }
-.hg-body.locked { grid-template-columns: minmax(0, 1fr) }
-.hg-body.locked .hg-sheet { display: none }
-.hg-stage { position: relative; min-height: 0; border: 2px solid #f6e7d8; overflow: hidden; touch-action: none; cursor: grab }
-.hg-stage canvas { position: static; display: block; width: 100%; height: 100%; image-rendering: pixelated }
-.hg-stage > b, .hg-stage > p { position: absolute; left: 10px; pointer-events: none; text-shadow: 1px 1px #1c1e39, -1px 1px #1c1e39, 1px -1px #1c1e39 }
-.hg-stage > b { top: 4px; font-size: 22px; color: #ffd766 }
-.hg-stage > p { top: 34px; right: 10px }
-.hg-paints { position: absolute; left: 8px; bottom: 8px; display: flex; gap: 6px }
+.hg-stage { flex: 1; min-height: 0; touch-action: none; cursor: grab }
+.hg-room { position: absolute }
+.hg-room canvas { position: static; display: block; width: 100%; height: 100%; image-rendering: pixelated }
+.hg-room > b, .hg-room > p { position: absolute; right: 4px; text-align: right; pointer-events: none; text-shadow: 1px 1px #1d3a6e, -1px 1px #1d3a6e, 1px -1px #1d3a6e }
+.hg-room > b { top: 0; font-size: 24px; line-height: 1.2; color: #ffd766 }
+.hg-room > p { top: 30px; max-width: 24ch; font-size: 13px; color: #cfe0fa }
+.hg-paints { position: absolute; right: 4px; bottom: 4px; display: flex; gap: 6px }
+#ms-screen.hanggar button { background: #1d3a6ed0; border-color: #8fb4e6 }
 #ms-screen .hg-paints button { padding: 4px 10px }
-canvas.hg-sheet { position: static; width: 100%; height: 100%; min-height: 0; object-fit: contain; background: #1d3a6e; border: 2px solid #f6e7d8; box-sizing: border-box; image-rendering: auto }
 .hg-strip { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; flex: none }
 #ms-screen .hg-strip button { flex: 1 0 136px; min-height: 52px; text-align: left; touch-action: pan-x }
 .hg-strip b, .hg-strip small { display: block }
-.hg-strip .shut { opacity: .6 }
-#ms-screen .hg-strip button[aria-pressed=true], #ms-screen .hg-paints button[aria-pressed=true] { background: #ffd766; color: #1c1e39; border-color: #ffd766; opacity: 1 }
-@media (orientation: portrait) { .hg-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) } .hg-body.locked { grid-template-rows: minmax(0, 1fr) } }
+.hg-strip .shut { opacity: .65 }
+#ms-screen.hanggar .hg-strip button[aria-pressed=true], #ms-screen.hanggar .hg-paints button[aria-pressed=true] { background: #ffd766; color: #1c1e39; border-color: #ffd766; opacity: 1 }
