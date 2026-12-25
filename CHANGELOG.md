@@ -4,6 +4,12 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Tombol terbang bergambar ikon
+- Permintaan pemilik game: tombolnya terlalu standar dan memakan layar. Kotak bertulisan diganti cakram piksel dengan ikon. Kamera pindah ke tepi atas bersama Jeda dan Suara, jadi pandangan di sekitar jet lebih lega.
+- Jumlah misil dan flare sekarang cincin di tepi tombolnya. Ruas yang terpakai terisi memutar saat dimuat ulang; sebelumnya lamanya tidak terlihat.
+- Panas mesin di misi pindah dari isian tombol Roll ke cincinnya.
+- Nama tombol tampil sampai tombolnya pernah dipakai. Fungsi, kotak sentuh Roll, dan tombol papan ketik tidak berubah.
+
 ### Hanggar menjadi satu lembar blueprint
 - Permintaan pemilik game: halamannya terlalu kaku. Kertas blueprint sekarang menjadi latar seluruh layar, dan pesawat 3D berdiri langsung di bagian kertas yang kosong. Tidak ada lagi dua kotak berbingkai.
 - Gambar tampak diperbesar dan ditata ulang supaya lembarnya terisi: tampak atas setinggi lembar, samping dan depan berjajar di atas pesawat 3D.

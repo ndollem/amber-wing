@@ -2,6 +2,7 @@
 // Pemutar halaman manga dipasang lewat setCutscenePlayer(). Selama halaman sebuah adegan belum ada, dialog naskahnya ditampilkan sebagai teks,
 // jadi cerita tetap utuh dan game bisa dimainkan dari awal sampai akhir.
 import { currentLang, t } from '../i18n'
+import { tombolKecil } from '../tombol'
 import { beep } from '../sound'
 import { SCENES } from './naskah.gen'
 import { read } from './radio'
@@ -50,7 +51,7 @@ export function playCutscene(id: CutsceneId, layer: HTMLElement, life: AbortSign
     let timer = 0, good = true
     const end = () => { if (signal.aborted) return; stop.abort(); clearTimeout(timer); layer.classList.remove('on'); layer.replaceChildren(); life.removeEventListener('abort', end); done(good) }
     life.addEventListener('abort', end)
-    root.className = 'cs-root'; skip.className = 'cs-skip'; skip.type = 'button'; skip.textContent = t('story.skip'); skip.addEventListener('click', e => { e.stopPropagation(); end() })
+    root.className = 'cs-root'; skip.className = 'cs-skip'; skip.type = 'button'; tombolKecil(skip, 'lewati', 'story.skip'); skip.addEventListener('click', e => { e.stopPropagation(); end() })
     layer.replaceChildren(root); layer.classList.add('on')
     if (skippable) layer.append(skip)
     if (free) {

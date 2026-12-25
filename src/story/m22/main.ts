@@ -7,6 +7,7 @@ import { t } from '../../i18n'
 import { makeJet } from '../../jet'
 import { EKOR } from '../../pesawat/bentuk'
 import { makeRing } from '../../ring'
+import { cincin } from '../../tombol'
 import { beep, boom, buzz, danger, flyby, hurtSound, launch, startMusic } from '../../sound'
 import { $ } from '../../stage'
 import { heightAt } from '../../world'
@@ -40,7 +41,7 @@ export function load(host: MissionHost): MissionStage | null {
   const amber = el('ms-amber'), panel = el('ms-convoy'), road = el('ms-road'), here = document.createElement('i'), tags = [...lift.mates.map(m => { const n = el('ms-tag', NAME[m.who]); n.style.setProperty('--who', PAINT[m.who]); return n })], plane = el('ms-tag', 'Laras'), foes = Array.from({ length: 12 }, () => el('ms-foe')), lock = el('ms-lock'), crater = el('ms-mark ms-cut'), come = el('ms-mark ms-come')
   plane.style.setProperty('--who', '#f3b27a'); lock.append(document.createElement('b')); road.append(here)
   const cells = lift.haulers.map((_, i) => { const n = document.createElement('i'); n.textContent = String(i + 1); panel.append(n); return n }); $('ms-world').replaceChildren(amber, ...foes, ...tags, plane, lock, crater, come, panel, road)
-  const hud = $('ms-hud'), ammo = Array.from({ length: MISSILES }, () => document.createElement('i')); $('ammo').replaceChildren(...ammo); let hearts: HTMLElement[] = [], arrive = 0; const from = new THREE.Vector3()
+  const hud = $('ms-hud'), isi = cincin('missile', MISSILES); let hearts: HTMLElement[] = [], arrive = 0; const from = new THREE.Vector3()
 
   function missile() { if (mode !== 'main' || rig!.paused) return; if (!lift.fire()) beep(220, 0.1, 0.04) }
   lift.on = {
@@ -91,7 +92,7 @@ export function load(host: MissionHost): MissionStage | null {
     // kawah ditunjukkan setelah Bayu tahu mereka mengejarnya
     const st = lift.steam, showC = live && !ringing && lift.tail >= 2 && lift.checkpoint >= 1 && Math.hypot(f.pos.x - CRATER.x, f.pos.z - CRATER.z) > 260; crater.hidden = !showC; if (showC) { const s = t(st.k > 0.4 ? 'm22.steamOn' : st.soon ? 'm22.steamSoon' : 'm22.crater'); if (crater.textContent !== s) crater.textContent = s; crater.classList.toggle('hot', st.k > 0.4 || st.soon); pin(crater, p.set(CRATER.x, 330, CRATER.z), true, SIDE) }
     come.hidden = !(live && arrive > 0 && !lift.foes.some(e => e.state === 'kejar')); if (!come.hidden) { const s = t('m22.come'); if (come.textContent !== s) come.textContent = s; pin(come, lift.foes.length ? p.copy(lift.foes[lift.foes.length - 1].pos) : from, true, SIDE) }
-    ammo.forEach((a, i) => { a.className = i < lift.ammo ? 'on' : '' }); $('missile').className = lift.ammo ? (prey && lift.lock >= 1 ? 'now' : '') : 'wait'
+    isi(lift.ammo, lift.reload); $('missile').className = lift.ammo ? (prey && lift.lock >= 1 ? 'now' : '') : 'wait'
     const r = ringOf(); for (const k in rings) rings[k].ring.visible = false; if (ringing) { r.ring.visible = true; onScreen(rig!.camera, f.pos, p); r.uniforms.uAt.value.set(p.x, p.y); r.uniforms.uTti.value = Math.max(0, lift.shot!.tti) }
     rig!.draw(cold)
     if (live && failed && lift.tune.cue && lift.now && !f.rollWait) $('fire').className = 'now'; else if (live && f.rollWait > 0) $('fire').className = 'wait'

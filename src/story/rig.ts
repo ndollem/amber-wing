@@ -10,6 +10,7 @@ import { makeInput } from '../input'
 import { makeJet, type Skin } from '../jet'
 import { makeSea } from '../sea'
 import { makeSky } from '../sky'
+import { cincin } from '../tombol'
 import { beep, buzz, engine, hurtSound, listen, setVoice, whoosh } from '../sound'
 import { $, makeStage } from '../stage'
 import { makeTerrain, setDune, setQuality } from '../terrain'
@@ -46,7 +47,7 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
   const updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms, set.skin ?? 'pipit', set.tail), fx = makeFx(scene, uniforms)
   const updateHouses = set.plan?.pasang(scene, uniforms, set.gelap)
   jet.group.scale.setScalar(set.size ?? 1.9); let coughing = false; setVoice((set.skin ?? 'pipit') === 'pipit' ? 'pipit' : 'jet'); signal.addEventListener('abort', () => setVoice('jet'))
-  const input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), { roll: () => { if (set.canRoll() && set.flight().roll()) { whoosh(); set.rolled?.() } }, missile: () => set.missile?.(), flare: () => set.flare?.(), heading: () => set.flight().yaw, urgent: () => set.urgent?.() ?? false, noCockpit: true, noTop: !set.top }, signal)
+  const panas = cincin('fire', 1), input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), { roll: () => { if (set.canRoll() && set.flight().roll()) { whoosh(); set.rolled?.() } }, missile: () => set.missile?.(), flare: () => set.flare?.(), heading: () => set.flight().yaw, urgent: () => set.urgent?.() ?? false, noCockpit: true, noTop: !set.top }, signal)
   const eul = new THREE.Euler(0, 0, 0, 'YXZ'), off = new THREE.Vector3(), v = new THREE.Vector3(), camP = new THREE.Vector3(), camQ = new THREE.Quaternion(), said = new Set<Code>()
   let camYaw = 0, camPitch = 0, camRoll = 0, sayT = 0, orbit = 0, smoke = 0
 
@@ -109,7 +110,7 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
     draw(m: PipitEngine) {
       const f = set.flight(), fire = $('fire'); coughing = m.cough > 0
       jet.u.uBurn.value = m.cough ? 0.05 + 0.4 * Math.random() : f.burn * 0.9; jet.u.uGround.value.y = Math.max(0, heightAt(f.pos.x, f.pos.z)); uniforms.uCam.value.copy(camera.position)
-      fire.className = m.cough ? 'cough' : ''; fire.style.setProperty('--heat', `${Math.round((m.cough ? 1 : m.heat) * 100)}%`)
+      fire.className = m.cough ? 'cough' : ''; panas(0, m.cough ? 1 : m.heat)
       updateTerrain(camera.position); updateHouses?.(camera.position); renderer.render(scene, camera)
     },
     /** state: isi data-state untuk alat uji. quiet = mesin tidak berbunyi. main = turunkan kualitas kalau berat */

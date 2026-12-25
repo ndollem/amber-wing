@@ -5,6 +5,7 @@ import type { Enemies } from '../../enemies'
 import type { Input } from '../../flight'
 import { t } from '../../i18n'
 import { makeMissiles } from '../../missiles'
+import { cincin } from '../../tombol'
 import { beep, boom, buzz, startMusic } from '../../sound'
 import { $ } from '../../stage'
 import { heightAt } from '../../world'
@@ -28,7 +29,7 @@ export function load(host: MissionHost): MissionStage | null {
   const none = { list: [] } as unknown as Enemies // tidak ada musuh di misi ini
   const missiles = makeMissiles(scene, fx, none, jet.buildMissile, jet.buildMark, p => { rig.shake = Math.max(rig.shake, 0.35); range.land(p) }, false)
   document.body.classList.add('ms-arm'); signal.addEventListener('abort', () => document.body.classList.remove('ms-arm', 'ms-low'))
-  const pips = Array.from({ length: PROMISED }, () => document.createElement('i')); $('ammo').replaceChildren(...pips)
+  const isi = cincin('missile', PROMISED)
 
   function fire() {
     if (mode !== 'main' || rig!.paused) return
@@ -120,7 +121,7 @@ export function load(host: MissionHost): MissionStage | null {
       const g = LOWS[range.next], d = Math.hypot(g.x - f.pos.x, g.z - f.pos.z); put('ms-clock', `${range.next}/${LOWS.length}`); $('ms-clock').classList.remove('low'); put('ms-rank', ''); put('ms-gate', t('m12.run'))
       mark.textContent = `${Math.round(d / 10) * 10} m`; pin(mark, p.set(g.x, g.y, g.z), true); if (d < 150) mark.hidden = true
     }
-    pips.forEach((n, i) => { n.className = i < missiles.ammo ? 'on' : i >= LOADED ? 'dead' : '' })
+    isi(missiles.ammo, 0, LOADED)
     $('missile').className = on && top > 0.6 && range.locked ? 'now' : missiles.ammo ? '' : 'wait'
     $('view').className = on && !input.top && (nagged > 0 || range.time > 2) && range.time % 0.8 < 0.45 ? 'now' : ''
     rig!.draw(range.motor)

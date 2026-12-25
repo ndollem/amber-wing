@@ -40,7 +40,7 @@ Balapan 15,4 km, 8 gerbang, sekitar 2 menit. Angka di `src/story/m11/`, bagian p
 | Laju para senior | 0,95 | 1,02 | 1,055 |
 | Bantuan tetap di tengah selat | penuh | setengah | seperlima |
 
-- **Burner memanaskan mesin.** Kepanasan = batuk 2,6 detik dan melambat. Isian merah di tombol Roll adalah panasnya.
+- **Burner memanaskan mesin.** Kepanasan = batuk 2,6 detik dan melambat. Cincin merah di tombol Roll adalah panasnya.
 - **Gerbang terlewat** kurang dari 460 m tetap dihitung, dengan denda. Tidak perlu berputar balik.
 - **Selat** di kiri setelah gerbang 5 lebih pendek sekitar 550 m. Tercatat kalau disusuri di bawah bibir tebing.
 - **Menekan turun didahulukan.** Pengaman ketinggian melihat medan sampai 1.100 m di depan. Selama stick ditekan turun, bukit yang jauh diabaikan sampai lereng yang dibutuhkan securam 0,5 (`brave` di `flight.ts`), jadi jet bisa turun sampai 46 m di depan tebing. Tanpa menekan turun, dan di mode bebas, perilakunya tidak berubah.

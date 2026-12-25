@@ -4,9 +4,6 @@
 .mode-cerita #title, .mode-cerita #missile, .mode-cerita #flare, .mode-cerita #view, .mode-cerita #downs, .mode-cerita #hp { display: none }
 .mode-cerita.ms-arm.ms-fly #missile, .mode-cerita.ms-arm.ms-fly #view { display: block }
 .mode-cerita.ms-arm.ms-low.ms-fly #missile, .mode-cerita.ms-arm.ms-low.ms-fly #view { display: none }
-.mode-cerita #missile.now, .mode-cerita #view.now { background: #2fae6a; box-shadow: 0 0 0 4px #5fe39a }
-.mode-cerita #missile.wait { opacity: .45 }
-#ammo i.dead { border-color: #7c2238; background: #2b1426 }
 .ms-target.lock { color: #8ff5bb }
 .mode-cerita:not(.ms-fly) #fire, .mode-cerita:not(.ms-fly) #msg { display: none }
 .mode-cerita #ms-world { display: block; position: fixed; inset: 0; overflow: hidden; pointer-events: none }
@@ -16,12 +13,13 @@
 #ms-clock.low { color: #ff8a5c }
 #ms-rank { font-size: 22px; margin-right: 6px }
 .mode-cerita.ms-hanggar #sound, .mode-cerita:has(#ms-cut.on) #sound { display: none }
-.mode-cerita.ms-fly #ms-hud.on ~ #ms-pause { display: block; position: fixed; right: 90px; top: 10px; height: 44px; padding: 0 12px }
+.mode-cerita.ms-fly #ms-hud.on ~ #ms-pause { display: block; right: 62px }
 .mode-cerita #msg { font-size: 22px; top: 92px }
 
-/* burner: isian tombol = panas mesin */
-.mode-cerita #fire { background: linear-gradient(to top, #e0341fc0 var(--heat, 0%), #1c1e3990 var(--heat, 0%)) }
-.mode-cerita #fire.cough { background: #7c2238; opacity: .6 }
+/* burner: cincin tombol = panas mesin */
+.mode-cerita #fire.cough { --dasar: #7c2238; --isi: .9 } .mode-cerita #fire.cough .tb-ikon { opacity: .5 }
+/* kamera hanya dipakai di 1.2, di sebelah kiri Jeda */
+.mode-cerita #view { right: 114px }
 
 /* penanda di dunia */
 .ms-tag, .ms-mark { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 12px; text-shadow: 1px 1px #1c1e39, -1px 1px #1c1e39, 1px -1px #1c1e39, -1px -1px #1c1e39; will-change: transform }
@@ -75,7 +73,7 @@
 /* cutscene: wadah untuk pemutar manga, dan pengganti sementaranya */
 .mode-cerita #ms-cut.on { position: fixed; inset: 0; z-index: 4; display: block; touch-action: none; user-select: none; -webkit-user-select: none }
 .cs-root { position: absolute; inset: 0; overflow: hidden }
-.cs-skip { right: 14px; top: 10px; height: 44px; padding: 0 14px; z-index: 1 }
+.cs-skip { right: 10px; z-index: 1 }
 .cs-root:has(.cs-box) { background: linear-gradient(#1c1e39 0 9%, transparent 9% 62%, #1c1e39e8 72%) }
 .cs-root.cs-dark { background: radial-gradient(120% 70% at 50% 120%, #8a5a2a 0, #2a2038 45%, #0d0c18 80%) }
 .cs-place { position: absolute; left: 16px; top: 14px; margin: 0; font-size: 15px; text-shadow: 1px 1px #1c1e39 }
@@ -96,11 +94,9 @@
 .ms-lead[hidden] { display: none }
 
 /* 1.3: kaca spion, lampu peringatan, kunci, cat di kaca. Tanpa cincin: ini misil manusia */
-.mode-cerita.ms-duel.ms-fly #flare { display: block; right: 130px; bottom: 22px }
+.mode-cerita.ms-duel.ms-fly #flare { display: block }
 .mode-cerita.ms-duel.ms-fly #ms-hud.on ~ #hp, .mode-cerita.ms-duel.ms-fly #hp { display: flex; top: 74px }
 .mode-cerita.ms-duel.ms-fly #rear { display: block; left: 12px; top: 92px; margin: 0; width: 164px; height: 68px }
-.mode-cerita #flare.now, .mode-cerita #fire.now { background: #2fae6a; color: #fff; box-shadow: 0 0 0 4px #5fe39a }
-.mode-cerita #flare.wait, .mode-cerita #fire.wait { opacity: .45 }
 .ms-lamp { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); min-width: 92px; padding: 6px 12px; text-align: center; font-size: 18px; font-weight: 700; border: 2px solid #7c2238; background: #2b1426d0; color: #a8576a }
 .ms-lamp.lit { background: #e0341f; border-color: #ffb8a0; color: #fff }
 .ms-lamp.now.lit { background: #2fae6a; border-color: #b8ffd6 }
@@ -108,7 +104,7 @@
 .ms-lock.on { border-color: #ff4326 }
 .ms-lock.edge { width: 20px; height: 20px; background: #ffd766 }
 .ms-lock b { position: absolute; left: -3px; bottom: -12px; height: 6px; width: 58px; background: linear-gradient(90deg, #ff4326 var(--k, 0%), #1c1e39c0 var(--k, 0%)) }
-.ms-lock.edge b, .ms-lock[hidden], .ms-lamp[hidden], #flares i[hidden] { display: none }
+.ms-lock.edge b, .ms-lock[hidden], .ms-lamp[hidden] { display: none }
 .ms-paint { position: absolute; inset: 0 }
 .ms-paint i { position: absolute; background: #f2c230; box-shadow: inset 0 0 0 99px #f2c230; animation: ms-fade 5s linear forwards }
 @keyframes ms-fade { 0%, 25% { opacity: .92; transform: none } to { opacity: 0; transform: translateY(26px) } }
@@ -158,7 +154,6 @@
 .mg-page { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated }
 .mg-text { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 34px 8vw 14px; text-align: center; font-size: 18px; line-height: 1.35; font-weight: 700; pointer-events: none; background: linear-gradient(transparent, #0d0c18d8 55%); text-shadow: 1px 1px #0d0c18, -1px 1px #0d0c18, 1px -1px #0d0c18, -1px -1px #0d0c18 }
 .mg-text:empty { display: none }
-.mode-cerita .mg ~ .cs-skip { background: #1c1e39e0 }
 
 /* 2.1: kondisi jet, kaca spion saat dikejar, dan cahaya yang merambat di kaca */
 .mode-cerita.ms-city.ms-fly #ms-hud.on { visibility: hidden }
@@ -172,9 +167,9 @@
 .mode-cerita.ms-film.ms-fly :is(#hp, #rear, #sound, #msg) { display: none }
 .mode-cerita.ms-film #ms-world::before, .mode-cerita.ms-film #ms-world::after { content: ''; position: absolute; left: 0; right: 0; height: 8vh; background: #0d0c18; z-index: -1; animation: ms-bar .6s }
 .mode-cerita.ms-film #ms-world::before { top: 0 } .mode-cerita.ms-film #ms-world::after { bottom: 0 }
-.mode-cerita.ms-film.ms-fly #ms-hud.on ~ #ms-pause { right: 14px }
+.mode-cerita.ms-film.ms-fly #ms-hud.on ~ #ms-pause { right: 10px }
 @keyframes ms-bar { from { height: 0 } }
-.ms-skip { right: 90px; top: 10px; height: 44px; padding: 0 14px; pointer-events: auto; background: #1c1e39e0 }
+.ms-skip { right: 62px; pointer-events: auto }
 .ms-skip[hidden] { display: none }
 
 /* cutscene panel bergerak: kanvas dibuat lebih besar dari layar karena mesinnya menyisakan tepi, supaya panelnya sepenuh mungkin di HP */
@@ -207,9 +202,8 @@
 /* 2.3: meter terlihat, balasan salam, dan tombol Miring */
 .mode-cerita.ms-sneak.ms-fly #ms-hud.on { visibility: hidden }
 .mode-cerita.ms-sneak.ms-fly #hp { display: flex; top: 14px }
-.mode-cerita.ms-sneak.ms-fly #bank { display: block; right: 128px }
+.mode-cerita.ms-sneak.ms-fly #bank { display: block }
 .mode-cerita.ms-sneak.ms-fly #brake { display: block }
-.mode-cerita.ms-sneak #brake.now { background: #2fae6a; color: #fff; box-shadow: 0 0 0 4px #5fe39a }
 .mode-cerita.ms-sneak.ms-hunted #rear { display: block; left: 12px; top: 92px; margin: 0; width: 164px; height: 66px }
 .ms-eye { position: absolute; left: 12px; top: 36px; width: 136px; height: 24px; box-sizing: border-box; border: 2px solid #f6e7d8; background: #1c1e39c0; overflow: hidden }
 .ms-eye i { position: absolute; left: 0; top: 0; bottom: 0; background: #d9822a }

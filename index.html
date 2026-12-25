@@ -17,22 +17,36 @@ button{position:fixed;border:2px solid #f6e7d8;background:#1c1e3990;color:inheri
 button:active{background:#e0341fb0}
 button:focus-visible{outline:3px solid #f6c767}
 #fire{right:22px;bottom:22px;width:92px;height:92px}
-#fire small{display:block;font-size:13px}
-#view{right:130px;bottom:22px;width:76px;height:52px}
-#missile{right:22px;bottom:126px;width:92px;height:76px}
-#flare{right:130px;bottom:86px;width:76px;height:64px}
-#fire.now{background:#2fae6a;color:#fff;box-shadow:0 0 0 4px #5fe39a}
-#fire.wait{opacity:.45}
+#missile,#brake{right:28px;bottom:120px;width:72px;height:72px}
+#flare{right:112px;bottom:86px;width:68px;height:68px}
+#bank{right:118px;bottom:26px;width:78px;height:78px}
+#view,#sound,#menu,#ms-pause,.ms-skip,.cs-skip{top:6px;width:48px;height:48px}
+#sound{right:10px}#view{right:62px}#menu{right:62px}
+/* tombol terbang: cakram piksel. Kotak sentuhnya tetap persegi, jadi lebih luas daripada gambarnya. Gambar dan ikonnya di src/tombol.ts */
+[data-tb]{border:0;background:none;--dasar:#1c1e39;--isi:.62;--cincin:#f6e7d8}
+[data-tb]:active,[data-tb].on{background:none;--dasar:#c8461f;--isi:.85}
+.tb-muka{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);shape-rendering:crispEdges;pointer-events:none}
+[data-tb] .garis{fill:#1c1e39}
+[data-tb] .dasar{fill:var(--dasar);fill-opacity:var(--isi)}
+[data-tb] .tepi{fill:var(--cincin)}
+[data-tb] .krem{fill:#f6e7d8}[data-tb] .amber{fill:#ffd766}[data-tb] .merah{fill:#ff5a32}[data-tb] .gelap{fill:#1c1e39}
+[data-tb] .ruas{fill:#f6e7d8;fill-opacity:.24}[data-tb] .ruas.on{fill:#ffd766;fill-opacity:1}[data-tb] .ruas.mati{fill:#7c2238;fill-opacity:.8}
+[data-tb] .muat{fill:#ff8a3c}
+#fire .ruas.on{fill:#f6e7d8;fill-opacity:.24}#fire .muat{fill:#ff5a32}
+[data-tb].now{--dasar:#2fae6a;--isi:1;--cincin:#b8ffd6}[data-tb].now .garis{fill:#5fe39a;stroke:#5fe39a;stroke-width:3}[data-tb].now .merah{fill:#ffd766}
+[data-tb].wait .tb-ikon{opacity:.35}
+.tb-label{position:absolute;inset:0;pointer-events:none}
+.tb-nama{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);padding:0 5px;background:#1c1e39e6;color:#f6e7d8;font-size:12px;line-height:15px;white-space:nowrap;transition:opacity .6s .5s}
+#fire .tb-nama{bottom:auto;top:0}#fire .tb-nama+.tb-nama{top:auto;bottom:-12px;color:#ffd766}:is(#view,#sound,#menu,#ms-pause,.ms-skip,.cs-skip) .tb-nama{bottom:-11px}
+:is(#missile,#brake) .tb-nama{bottom:auto;top:-8px}:is(#view,#sound,#menu,#ms-pause,.ms-skip,.cs-skip){--isi:.78}
+.tb-nama.kenal{opacity:0}#view.now .tb-nama{opacity:1;transition:none}
+@media (prefers-reduced-motion:reduce){.tb-nama{transition:none}}
 #hp{position:fixed;left:12px;top:36px;display:flex;gap:4px;pointer-events:none}
 #hp i{width:22px;height:9px;border:1px solid #f6e7d8}
 #hp i.on{background:#5fe39a}
 #msg{position:fixed;left:0;right:0;top:20%;text-align:center;font-size:30px;font-weight:700;pointer-events:none;text-shadow:2px 2px #1c1e39,-2px 2px #1c1e39,2px -2px #1c1e39,-2px -2px #1c1e39}
 #msg.good{color:#8ff5bb}
 #msg.bad{color:#ff8a5c}
-#flares{display:flex;gap:6px;justify-content:center;margin-top:5px}
-#flares i{width:9px;height:9px;border:1px solid #f6e7d8}
-#flares i.on{background:#ffd766}
-#sound{right:14px;top:10px;height:44px;padding:0 12px}
 #panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,92vw);box-sizing:border-box;padding:16px;background:#1c1e39f2;border:2px solid #f6e7d8;z-index:5;font-size:15px}
 #panel[hidden]{display:none}
 #panel button{position:static;height:44px;padding:0 12px;background:#3b3853}
@@ -52,12 +66,6 @@ button:focus-visible{outline:3px solid #f6c767}
 #title.off button{visibility:hidden}
 .ngarai,.mode-ngarai #title,.mode-ngarai #missile,.mode-ngarai #flare,.mode-ngarai #view,.mode-ngarai #downs{display:none}
 .mode-ngarai .ngarai{display:block}
-#brake{right:22px;bottom:126px;width:92px;height:76px}
-#bank{right:128px;bottom:22px;width:92px;height:92px}
-#bank small{display:block;font-size:13px}
-#brake.on,#bank.on{background:#e0341fb0}
-#bank.now{background:#2fae6a;color:#fff;box-shadow:0 0 0 4px #5fe39a}
-#menu{right:90px;top:10px;height:44px;padding:0 12px}
 #lapbox{position:fixed;left:12px;top:32px;pointer-events:none;text-shadow:1px 1px #1c1e39;white-space:pre-line}
 #lap{font-size:26px;line-height:1.2}
 #clock{position:fixed;left:0;right:0;top:8px;text-align:center;font-size:40px;line-height:1;font-weight:700;pointer-events:none;color:#ffd766;text-shadow:2px 2px #1c1e39,-2px 2px #1c1e39,2px -2px #1c1e39,-2px -2px #1c1e39}
@@ -88,16 +96,13 @@ button:focus-visible{outline:3px solid #f6c767}
 #result.bad h2{color:#ff8a5c}
 #result button{min-width:150px;height:56px;font-size:17px}
 #result #again{background:#2fae6a;color:#fff}
-#ammo{display:flex;gap:5px;justify-content:center;margin-top:6px}
-#ammo i{width:7px;height:16px;border:1px solid #f6e7d8}
-#ammo i.on{background:linear-gradient(#e0341f 5px,#f6e7d8 5px)}
 </style>
 </head>
 <body>
 <div id="ms-world" aria-hidden="true"></div>
 <div id="ms-hud"><div id="ms-clock"></div><div><b id="ms-rank"></b> <span id="ms-gate"></span></div></div>
 <div id="ms-radio" role="status" data-t-label="story.radio"></div>
-<button id="ms-pause" type="button" data-t="story.pause"></button>
+<button id="ms-pause" type="button" data-t-label="story.pause"></button>
 <div id="ms-screen"></div>
 <div id="ms-cut"></div>
 <div id="load" data-t="load.islands">Menyusun kepulauan…</div>
@@ -106,19 +111,19 @@ button:focus-visible{outline:3px solid #f6c767}
 <div id="lapbox" class="ngarai"><div id="lap"></div><div id="count"></div></div>
 <div id="clock" class="ngarai"></div>
 <div id="rear" class="ngarai"><span data-t="hud.rear"></span></div>
-<button id="brake" class="ngarai" type="button" data-t="btn.brake"></button>
-<button id="bank" class="ngarai" type="button"><span data-t="btn.bank"></span><small data-t="btn.hold"></small></button>
-<button id="menu" class="ngarai" type="button" data-t="btn.menu"></button>
+<button id="brake" class="ngarai" type="button" data-t-label="btn.brake"></button>
+<button id="bank" class="ngarai" type="button" data-t-label="btn.bank"></button>
+<button id="menu" class="ngarai" type="button" data-t-label="btn.menu"></button>
 <div id="fps"></div>
 <div id="downs"></div>
 <div id="hp" data-t-label="hud.hp"></div>
 <div id="msg" role="status"></div>
-<button id="fire" type="button"><span data-t="btn.roll"></span><small data-t="btn.burner"></small></button>
-<button id="missile" type="button"><span data-t="btn.missile"></span><div id="ammo"></div></button>
-<button id="flare" type="button"><span data-t="btn.flare"></span><div id="flares"></div></button>
+<button id="fire" type="button" data-t-label="btn.fire"></button>
+<button id="missile" type="button" data-t-label="btn.missile"></button>
+<button id="flare" type="button" data-t-label="btn.flare"></button>
 <div id="board"><h2 data-t="menu.title"></h2><div id="levels" role="group" data-t-label="level"></div><p id="level-d"></p><div id="cards"></div><div class="acts"><button id="exit" type="button" data-t="menu.exit"></button></div></div>
 <div id="result" role="dialog" aria-labelledby="result-t"><h2 id="result-t"></h2><p id="result-d"></p><div class="acts"><button id="again" type="button" data-t="end.again"></button><button id="to-board" type="button" data-t="end.menu"></button></div></div>
-<button id="sound" type="button" data-t="btn.sound"></button>
+<button id="sound" type="button" data-t-label="btn.sound"></button>
 <div id="panel" role="dialog" data-t-label="panel.title" hidden>
 <div class="row"><button id="music-on" type="button"></button><input id="music-vol" type="range" min="0" max="100" data-t-label="panel.musicVol"></div>
 <div class="row"><button id="sfx-on" type="button"></button><input id="sfx-vol" type="range" min="0" max="100" data-t-label="panel.sfxVol"></div>
@@ -126,7 +131,7 @@ button:focus-visible{outline:3px solid #f6c767}
 <div class="row"><button id="lang" type="button" data-t="panel.lang"></button></div>
 <button id="panel-close" type="button" data-t="panel.close"></button>
 </div>
-<button id="view" type="button" data-t="btn.view"></button>
+<button id="view" type="button" data-t-label="btn.view"></button>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

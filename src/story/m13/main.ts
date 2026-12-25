@@ -6,6 +6,7 @@ import type { Input } from '../../flight'
 import { t } from '../../i18n'
 import { makeJet } from '../../jet'
 import { EKOR } from '../../pesawat/bentuk'
+import { cincin } from '../../tombol'
 import { beep, buzz, danger, flareSound, flyby, hurtSound, launch, startMusic } from '../../sound'
 import { $ } from '../../stage'
 import { heightAt } from '../../world'
@@ -37,7 +38,7 @@ export function load(host: MissionHost): MissionStage | null {
   document.body.classList.add('ms-duel'); signal.addEventListener('abort', () => { document.body.classList.remove('ms-duel'); $('rear').className = 'ngarai'; danger(false) })
 
   // --- HUD
-  const pips = Array.from({ length: 3 }, () => document.createElement('i')), hearts = Array.from({ length: HP }, () => document.createElement('i')); $('flares').replaceChildren(...pips); $('hp').replaceChildren(...hearts)
+  let ruas = 0, isi: ReturnType<typeof cincin>; const hearts = Array.from({ length: HP }, () => document.createElement('i')); $('hp').replaceChildren(...hearts)
   const el = (cls: string, text = '') => { const n = document.createElement('span'); n.className = cls; n.textContent = text; return n }
   const tags = duel.seniors.map(s => { const n = el('ms-tag', NAME[s.who]); n.style.setProperty('--who', PAINT[s.who]); return n }), lock = el('ms-lock'), lamp = el('ms-lamp'), glass = el('ms-paint')
   lock.append(document.createElement('b')); $('ms-world').replaceChildren(glass, ...tags, lock, lamp)
@@ -101,7 +102,7 @@ export function load(host: MissionHost): MissionStage | null {
       const aim = duel.time > TURN && !duel.locked && duel.ahead; lock.hidden = !aim
       if (aim) { pin(lock, p.copy(duel.raka.pos), true); lock.classList.toggle('on', duel.off < duel.tune.cone); lock.style.setProperty('--k', `${Math.round(duel.lock * 100)}%`) }
     } else { lock.hidden = true; for (const n of tags) n.hidden = true }
-    hearts.forEach((h, i) => { h.className = i < duel.hp ? 'on' : '' }); pips.forEach((h, i) => { h.hidden = i >= duel.tune.flares; h.className = i < duel.flares ? 'on' : '' })
+    hearts.forEach((h, i) => { h.className = i < duel.hp ? 'on' : '' }); if (ruas !== duel.tune.flares) isi = cincin('flare', ruas = duel.tune.flares); isi!(duel.flares, duel.refill)
     $('flare').className = on && duel.flares && duel.shots.filter(s => s.live).length > 1 ? 'now' : duel.flares ? '' : 'wait'
     rig!.draw(cold)
     if (on && duel.now && duel.tune.cue && !duel.f.rollWait) $('fire').className = 'now'; else if (duel.f.rollWait > 0 && on) $('fire').className = 'wait'

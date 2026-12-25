@@ -1,4 +1,4 @@
-// Uji sentuh mode cerita di viewport HP, dari layar judul sampai layar hasil: node tools/misi.cjs <outDir> [awal gagal tamat dua duaTamat tiga tigaGagal tigaTamat empat empatTamat lima limaTamat meja kota kotaTamat udara udaraTamat batu batuTamat batuLewat elang elangPilih elangHP elangGagal elangBalik elangAkhir elangTamat gilang gilangUlang tengah tengahLewat tengahUlang prolog manga satu mulus]
+// Uji sentuh mode cerita di viewport HP, dari layar judul sampai layar hasil: node tools/misi.cjs <outDir> [awal gagal tamat dua duaTamat tiga tigaGagal tigaTamat empat empatTamat lima limaTamat meja kota kotaTamat udara udaraTamat batu batuTamat batuLewat elang elangPilih elangHP elangGagal elangBalik elangAkhir elangTamat gilang gilangUlang tengah tengahLewat tengahUlang prolog manga satu mulus hanggar tombol]
 // Bagian-bagiannya berjalan bersamaan di halaman terpisah: alur awal, gagal lalu ulang, dan tamat.
 const { chromium, devices } = require('playwright')
 ;(async () => {
@@ -301,6 +301,17 @@ const { chromium, devices } = require('playwright')
   }
   await p.close()
   }
+  // tombol ikon: area sentuh, nama yang hilang setelah dipakai, dan cincin misil
+  const tombol = async () => {
+  const { p, shot, check, loaded, touch, read, until } = await page(), nama = q => p.locator(`${q} .tb-nama:not(.kenal)`).count(), ruas = () => p.locator('#missile .ruas.on').count()
+  const luas = async (l, ids) => { const kecil = []; for (const q of ids) { const r = await p.locator(q).boundingBox(); if (!r || r.width < 48 || r.height < 48 || !(await p.locator(q).getAttribute('aria-label'))) kecil.push(q) } check(`${l}: tombol minimal 48 px dan berlabel`, !kecil.length) }
+  await p.goto(srv.url); await loaded(); await luas('mode bebas', ['#fire', '#missile', '#flare', '#view', '#sound']); check('nama tombol tampil sebelum dipakai', await nama('#missile') === 1 && await nama('#fire') === 2)
+  const penuh = await ruas(); await p.tap('#missile'); await p.waitForFunction(() => document.querySelectorAll('#missile .ruas.on').length === 3); check('cincin misil berkurang satu ruas', penuh === 4); await p.waitForFunction(() => document.querySelector('#missile .muat').getAttribute('d')); check('ruas kosong terisi memutar', true); await p.waitForFunction(() => document.querySelectorAll('#missile .ruas.on').length === 4, null, { timeout: 30000 }); check('cincin penuh lagi', true)
+  const r = await p.locator('#fire').boundingBox(), F = { x: r.x + 40, y: r.y + 40, id: 2 }; await touch('touchStart', [F]); await until('tahan Roll = burner', s => s.speed > 0); await p.waitForFunction(() => document.querySelector('#fire .muat').getAttribute('d')); await touch('touchEnd', []); check('burner dikenal, Roll belum', await nama('#fire') === 1)
+  await p.tap('#fire'); await p.reload(); await loaded(); check('nama yang sudah dikenal tidak muncul lagi', await nama('#missile') === 0 && await nama('#fire') === 0 && await nama('#flare') === 1); await shot('130-tombol')
+  await p.goto(`${srv.url}?misi=2.3&langsung=1&dari=1`); await loaded(); await until('2.3 mulai', s => s.phase === 'terbang'); await luas('2.3', ['#fire', '#bank', '#brake', '#ms-pause', '#sound'])
+  await p.goto(`${srv.url}?misi=1.2&langsung=1&dari=1`); await loaded(); check('1.2: enam ruas, dua di antaranya kosong sejak awal', await p.locator('#missile .ruas').count() === 6 && await p.locator('#missile .ruas.mati').count() === 2); await p.close()
+  }
   // cutscene bergerak 1.1 dengan bahan asli (python3 tools/ambil-manga.py, lalu npm run build)
   const satu = async () => {
   const { p, shot, check, loaded, touch } = await page(), t = async () => Number(await p.getAttribute('.cs-root', 'data-t')), go = async id => { await p.goto(`${srv.url}?mode=cerita&cs=${id}`); await loaded(); await p.waitForSelector('.mg-gerak', { timeout: 30000 }); await p.waitForFunction(() => Number(document.querySelector('.cs-root')?.dataset.t) > 0.5, null, { timeout: 30000 }) }, end = () => p.waitForSelector('body[data-cs=selesai]', { timeout: 15000, state: 'attached' })
@@ -313,7 +324,7 @@ const { chromium, devices } = require('playwright')
   await p.goto(`${srv.url}?mode=cerita&cs=1.1-buka`); await p.waitForFunction(() => /Memuat adegan [1-9]/.test(document.querySelector('.mg-text')?.textContent), null, { timeout: 30000 }); await shot('92-memuat'); await p.waitForFunction(() => Number(document.querySelector('.cs-root')?.dataset.t) > 0.5, null, { timeout: 60000 }); check('jaringan 10 Mbps: tetap diputar, bukan teks', await p.locator('.cs-box').count() === 0); await net.send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 })
   await p.route('**/lembar-1.webp', q => q.abort()); await p.goto(`${srv.url}?mode=cerita&cs=1.1-buka`); await loaded(); await p.waitForSelector('.cs-box', { timeout: 30000 }); check('gambar gagal dimuat = teks', /paling ujung|Karam/.test(await p.textContent('.cs-box'))); await p.close()
   }
-  const semua = { awal, gagal, tamat, dua, duaTamat, tiga, tigaGagal, tigaTamat, empat, empatTamat, lima, limaTamat, meja, kota, kotaTamat, udara, udaraTamat, batu, batuTamat, batuLewat, elang, elangPilih, elangHP, elangGagal, elangBalik, elangAkhir, elangTamat, gilang, gilangUlang, tengah, tengahLewat, tengahUlang, prolog, manga, satu, mulus, hanggar }, pilih = process.argv.slice(3)
+  const semua = { awal, gagal, tamat, dua, duaTamat, tiga, tigaGagal, tigaTamat, empat, empatTamat, lima, limaTamat, meja, kota, kotaTamat, udara, udaraTamat, batu, batuTamat, batuLewat, elang, elangPilih, elangHP, elangGagal, elangBalik, elangAkhir, elangTamat, gilang, gilangUlang, tengah, tengahLewat, tengahUlang, prolog, manga, satu, mulus, hanggar, tombol }, pilih = process.argv.slice(3)
   await Promise.all((pilih.length ? pilih.map(n => semua[n]) : Object.values(semua).filter(f => ![manga, tengah, tengahLewat, tengahUlang, prolog, satu, mulus].includes(f))).map(f => f().catch(e => { console.log('GAGAL', f.name, e.message); bad.push(f.name) })))
   console.log('galat:', bad); await b.close(); srv.close(); process.exit(bad.length ? 1 : 0)
 })()
