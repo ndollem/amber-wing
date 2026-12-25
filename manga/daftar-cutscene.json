@@ -771,7 +771,7 @@
     {
      "kode": "L2P3",
      "mulai": 67.24,
-     "selesai": 77.89,
+     "selesai": 80.84,
      "subtitle": [
       {
        "mulai": 67.24,
@@ -782,16 +782,21 @@
        "mulai": 74.73,
        "id": "Eh, dia sendiri yang mengapung.\"",
        "en": "And he's the one who floated.\""
+      },
+      {
+       "mulai": 77.89,
+       "id": "Semua tertawa. Togar juga, setengah detik.",
+       "en": "Everyone laughed. Togar too, for half a second."
       }
      ]
     },
     {
      "kode": "L2P4",
-     "mulai": 77.89,
+     "mulai": 80.84,
      "selesai": 86.69,
      "subtitle": [
       {
-       "mulai": 77.89,
+       "mulai": 80.84,
        "id": "Semua tertawa. Togar juga, setengah detik.",
        "en": "Everyone laughed. Togar too, for half a second."
       },
@@ -1250,19 +1255,11 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-1/1.1/lapisan/L4P6-L-bayu.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-1/1.1/lapisan/L4P6-L-latar.png",
      "ada": true
     },
     {
      "berkas": "manga/fase-1/1.1/lapisan/L4P6-L-lengan.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.1/lapisan/L4P6-L-sekar.png",
      "ada": true
     },
     {
@@ -1398,7 +1395,7 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-1/1.1/lapisan/peta-L4P6-L-sekar.png",
+     "berkas": "manga/fase-1/1.1/lapisan/peta-L4P6-L-latar.png",
      "ada": true
     },
     {
@@ -2459,6 +2456,10 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-1/1.2/lapisan/A1-L-utuh.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-1/1.2/lapisan/A1-L-wulan.png",
      "ada": true
     },
@@ -2660,6 +2661,10 @@
     },
     {
      "berkas": "manga/fase-1/1.2/lapisan/halaman-sepatu.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.2/lapisan/peta-A1-L-utuh.png",
      "ada": true
     },
     {
@@ -3194,7 +3199,7 @@
      ]
     },
     {
-     "kode": "P2b",
+     "kode": "T4b",
      "mulai": 54.53,
      "selesai": 57.97,
      "subtitle": [
@@ -3267,10 +3272,6 @@
    "gambar": [
     {
      "berkas": "manga/fase-1/1.3/lapisan/P2-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.3/lapisan/P2-L-mulut.png",
      "ada": true
     },
     {
@@ -3363,10 +3364,6 @@
     },
     {
      "berkas": "manga/fase-1/1.3/lapisan/peta-P2-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-1/1.3/lapisan/peta-P2-L-mulut.png",
      "ada": true
     },
     {
@@ -4102,15 +4099,51 @@
     {
      "kode": "W3",
      "mulai": 10.33,
-     "selesai": 19.2,
+     "selesai": 13.2,
      "subtitle": [
       {
        "mulai": 10.33,
        "id": "\"Semua petinggi angkatan ada di tribun hari ini.\"",
        "en": "\"Every senior commander is in the stands today.\""
+      }
+     ]
+    },
+    {
+     "kode": "C2",
+     "mulai": 13.2,
+     "selesai": 14.12,
+     "subtitle": [
+      {
+       "mulai": 13.2,
+       "id": "\"Semua petinggi angkatan ada di tribun hari ini.\"",
+       "en": "\"Every senior commander is in the stands today.\""
       },
       {
        "mulai": 13.68,
+       "id": "\"Ayah sudah bilang ke mereka kamu yang terbaik, jadi jangan bikin malu.\"",
+       "en": "\"I've already told them you're the best we have, so don't embarrass me.\""
+      }
+     ]
+    },
+    {
+     "kode": "W3b",
+     "mulai": 14.12,
+     "selesai": 18.2,
+     "subtitle": [
+      {
+       "mulai": 14.12,
+       "id": "\"Ayah sudah bilang ke mereka kamu yang terbaik, jadi jangan bikin malu.\"",
+       "en": "\"I've already told them you're the best we have, so don't embarrass me.\""
+      }
+     ]
+    },
+    {
+     "kode": "C2k",
+     "mulai": 18.2,
+     "selesai": 19.2,
+     "subtitle": [
+      {
+       "mulai": 18.2,
        "id": "\"Ayah sudah bilang ke mereka kamu yang terbaik, jadi jangan bikin malu.\"",
        "en": "\"I've already told them you're the best we have, so don't embarrass me.\""
       }
@@ -4129,7 +4162,7 @@
      ]
     },
     {
-     "kode": "W3b",
+     "kode": "C2c",
      "mulai": 22.71,
      "selesai": 29.32,
      "subtitle": [
@@ -4473,6 +4506,10 @@
     },
     {
      "berkas": "manga/fase-1/1.5/lapisan/peta-C1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.5/lapisan/peta-C2-L-ayah.png",
      "ada": true
     },
     {

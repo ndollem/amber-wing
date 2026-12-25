@@ -12,6 +12,9 @@ tutup(L, k, kotak, asli, daftar): daftar cara, dikerjakan berurutan, koordinat p
  ('mulus', garis, (x0, y0, x1, y1))  warna diteruskan halus dari seluruh pinggir lubang, dengan butir dari petak contoh; untuk langit, dinding, dan lantai polos
  ('lubang', garis)                   lubang di dalam lapisan tokoh atau benda, diisi warna terdekat di lapisan itu
  ('bercak', garis, (x0, y0, x1, y1)[, benih])  bercak acak dengan warna dan ukuran bercak petak contoh, tanpa pola berulang
+ ('tempel', garis sumber, matriks[, berkas])   benda dari halaman yang sama atau lain, dipindah dengan matriks
+ ('kain', garis, petak contoh)       kain polos berbintik dua warna
+ ('deret', garis, (dx, dy), y awal)  bagian di atas y awal diulang ke bawah tiap dy, misalnya ritsleting
  ('gores', titik, warna, tebal)      garis tepi yang diteruskan
 Tambahkan '!' di belakang namanya supaya juga berlaku di luar lubang."""
 import cv2, numpy as np
@@ -58,6 +61,8 @@ def tutup(L, k, kotak, asli, daftar, nama='latar'):
         if cara == 'gores':
             g = np.zeros(UK, 'uint8'); cv2.polylines(g, [np.array(q, 'int32')], False, 1, z[1]); c[(g > 0) & (lub | paksa)] = z[0]; continue
         if cara == 'tambah': t = lp.poli(UK, q)[y0:y1, x0:x1]; b[t] = np.dstack([asli, np.full(UK, 255, np.uint8)])[y0:y1, x0:x1][t]; m = b[..., 3] > 0; c[y0:y1, x0:x1][t] = b[t][:, :3]; continue
+        if cara == 'tempel':  # (garis sumber, matriks 2 x 3[, halaman lain])
+            src = np.array(Image.open(z[1]).convert('RGB')) if len(z) > 1 else asli; M = np.float32(z[0]); t = lp.poli(UK, q).astype(np.uint8); w = cv2.warpAffine(src, M, (1536, 1024), flags=cv2.INTER_NEAREST); t = cv2.warpAffine(t, M, (1536, 1024), flags=cv2.INTER_NEAREST) > 0; t &= ~((w[..., 0] > 236) & (w[..., 1] > 226) & (w[..., 2] > 205)); c[t] = w[t]; continue
         if cara == 'lubang': t = lp.poli(UK, q)[y0:y1, x0:x1] & (b[..., 3] == 0); _, ix = lp.nd.distance_transform_edt(b[..., 3] == 0, return_indices=True); b[t] = b[ix[0], ix[1]][t]; m = b[..., 3] > 0; c[y0:y1, x0:x1][t] = b[t][:, :3]; continue
         if cara == 'buang': t = lp.poli(UK, q)[y0:y1, x0:x1]; b[t, 3] = 0; m = b[..., 3] > 0; continue
         r = lp.poli(UK, *(q if isinstance(q[0], list) else [q])) & (True if paksa else lub); yy, xx = np.nonzero(r)
@@ -67,6 +72,8 @@ def tutup(L, k, kotak, asli, daftar, nama='latar'):
             dx, dy = z[0]; sy, sx = (yy + dy).clip(0, 1023), (xx + dx).clip(0, 1535); ada = ~tokoh[sy, sx]; c[yy[ada], xx[ada]] = asli[sy[ada], sx[ada]]
         elif cara == 'warna': c[yy, xx] = np.clip(np.array(z[0], float) * (1 + .04 * (((xx // 2 + yy // 2) % 2) * 2 - 1))[:, None], 0, 255)
         elif cara == 'mulus': c = mulus(c, r & (lub if not paksa else True), luas(m, kotak) & ~tokoh & ~lp.gemuk(r, 1), z[0])
+        elif cara == 'kain': a, e, d, h = z[0]; v = asli[e:h, a:d].reshape(-1, 3); g = v.sum(1); c[yy, xx] = np.where(((xx // 2 + yy // 2) % 2 == 0)[:, None], np.median(v[g <= np.median(g)], 0), np.median(v[g > np.median(g)], 0))
+        elif cara == 'deret': dx, dy = z[0]; n = np.ceil((yy - z[1]) / dy).astype(int).clip(0); c[yy, xx] = asli[(yy - n * dy).clip(0), (xx + n * dx).clip(0, 1535)]
         elif cara == 'bercak': c[yy, xx] = bercak(asli, z[0], z[1] if len(z) > 1 else 1)[yy, xx]
         elif cara == 'dekat': _, ix = lp.nd.distance_transform_edt(lub | ~luas(m, kotak), return_indices=True); e = cv2.medianBlur(asli[ix[0], ix[1]], 3); c[yy, xx] = e[yy, xx]
         elif cara == 'seng': t = lp.poli(UK, z[0]) & luas(m, kotak) & (asli[..., 1].astype(int) + asli[..., 2] > z[1]); c[yy, xx] = seng(asli, lp.kurus(lp.gemuk(t, z[2]), z[2]) & ~lp.poli(UK, *z[3:]))[yy, xx]

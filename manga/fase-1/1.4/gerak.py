@@ -140,15 +140,15 @@ H |= {
 'W2': [Lt(RAMBUT_W2, tiup(3, -1, 0, .35), mundur=(1.0, 1.0), badan=(KEPALA_W2, (800, 300), dict(kunci=kt((0, dict(r=0)), (.7, dict(r=1.6, y=2)), (1.2, dict(r=0)), (2.0, dict(r=-1.6, y=2)), (2.7, dict(r=.6)), (3.6, dict(r=0)))))), J_('cahaya', x=768 - 768, y=372 - 512, jari=100, kuat=.16, denyut=.4, tempo=.6, warna='#8dff4a')],
 'W2b': [Lt(RAMBUT_W2, tiup(3, -1, 0, .35), mundur=(1.0, 1.0), badan=(KEPALA_W2, (800, 300), dict(kunci=kt((0, dict(r=0)), (.35, dict(r=0)), (.65, dict(r=-3, x=-4)), (1.05, dict(r=3, x=4)), (1.45, dict(r=-2.4, x=-3)), (1.85, dict(r=1, x=1)), (2.3, dict(r=0, y=3)), (3.42, dict(r=0, y=4)))))), J_('cahaya', x=768 - 768, y=372 - 512, jari=100, kuat=.16, denyut=.4, tempo=.6, warna='#8dff4a')],
 }
-WAJAH_ = dict(buka=[('W1', 17.95, 19.0, ('potong', 0), [(0, (235, 235, .84)), (1.05, (235, 232, .8))], [], [(17.95, '"Malam ini kamu terbang sendirian. Tidak ada bulan, tidak ada teman."', '')])],
+WAJAH_ = dict(buka=[('W1', 17.95, 19.0, ('potong', 0), [(0, (264, 210, 474)), (1.05, (264, 210, 470))], [], [(17.95, '"Malam ini kamu terbang sendirian. Tidak ada bulan, tidak ada teman."', '')])],
  tutup=[('W2', 19.71, 23.3, ('potong', 0), [(0, (768, 260, 1.0)), (1.4, (768, 260, 1.0)), (3.59, (768, 175, .78))], [], [(19.71, '"Tadi aku mau lihat rekaman terbangmu, penasaran sama cahaya itu. Tapi kosong.', '')]),
   ('W2b', 27.8, 31.22, ('potong', 0), [(0, (775, 160, .78)), (3.42, (775, 160, .68))], [], [(27.8, 'Semalam penuh, nggak ada isinya."', '')])])
 MALAM_ = [
  ('M1', 0, 9.09, ('gelap', .9), [(0, (240, 210, .75)), (2.4, (260, 220, .78)), (4.6, J), (9.09, J)], [], [(0, 'Malam itu tidak ada bulan.', ''), (2.63, 'Yang terlihat cuma lampu landasan, dan ujung senter Mayor Wulan.', '')]),
  ('M2', 9.09, 11.95, ('potong', 0), [(0, J), (2.86, 1.0)], [(.9, .5, .45), (1.88, .35, .35)], [(9.09, 'Ia menarik sabuk Bayu keras-keras, sampai yakin.', '')]),
- ('M3', 11.95, 17.95, ('potong', 0), [(0, (230, 800, 500)), (6.0, (222, 785, 450))], [], [(11.95, '"Malam ini kamu terbang sendirian. Tidak ada bulan, tidak ada teman."', '')]),
- ('M3c', 19.0, 20.15, ('potong', 0), [(0, (222, 783, 440)), (1.15, (220, 780, 430))], [], [(19.0, '"Malam ini kamu terbang sendirian. Tidak ada bulan, tidak ada teman."', '')]),
- ('M3b', 20.15, 25.23, ('potong', 0), [(0, (240, 790, 470)), (.9, (245, 780, 470)), (3.4, (300, 632, 480)), (5.08, (305, 622, 470))], [], [(20.15, '"Bintang juga tidak ada. Sudah dua tahun langit kita tertutup abu gunung."', '')]),
+ ('M3', 11.95, 17.95, ('potong', 0), [(0, (230, 800, 500)), (6.0, (210, 772, 390))], [], [(11.95, '"Malam ini kamu terbang sendirian. Tidak ada bulan, tidak ada teman."', '')]),
+ ('M3c', 19.0, 20.15, ('potong', 0), [(0, (210, 772, 388)), (1.15, (212, 774, 400))], [], [(19.0, '"Malam ini kamu terbang sendirian. Tidak ada bulan, tidak ada teman."', '')]),
+ ('M3b', 20.15, 25.23, ('potong', 0), [(0, (212, 774, 400)), (.9, (225, 776, 430)), (3.4, (300, 632, 480)), (5.08, (305, 622, 470))], [], [(20.15, '"Bintang juga tidak ada. Sudah dua tahun langit kita tertutup abu gunung."', '')]),
  ('M4', 25.23, 30.34, ('potong', 0), [(0, (760, 780, .9)), (1.4, (690, 810, .8)), (3.0, (690, 800, .8)), (5.11, (700, 750, .9))], [(1.5, .25, .25), (2.08, .25, .25)], [(25.23, '"Kalau ragu, percaya pada instrumenmu, jangan pada matamu."', '')]),
  ('M5', 30.34, 31.97, ('potong', 0), [(0, (1290, 750, 480)), (1.63, (1300, 750, 455))], [], [(30.34, '"Siap, Mayor."', '')]),
  ('M0', 31.97, 35.86, ('potong', 0), [(0, (472, 330, 460)), (3.89, (472, 330, 420))], [(.05, .5, 2.8)], [(31.97, 'Lampu landasan melesat lewat, lalu habis.', '')]),
