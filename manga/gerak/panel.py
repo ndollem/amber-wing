@@ -20,9 +20,9 @@ def potong_sekali(o):
     c = f"{o['L']}/{o['k']}.json"; sidik = hashlib.md5(repr([{a: v for a, v in o.items() if a not in ('L', 'gambar', 'asli', 'latar', 'arah', 'sambung_arah')}, inspect.getsource(potong_panel), inspect.getsource(lp), [(p_, inspect.getsource(f_)) for p_, f_ in [*o.get('arah', ()), *o.get('sambung_arah', {}).items()]], inspect.getsource(o['latar']) if o.get('latar') else '']).encode() + open(o['gambar'], 'rb').read()).hexdigest()
     if os.path.exists(c) and (q := json.load(open(c)))['sidik'] == sidik: return o['k'], q['kotak'], q['buka']
     cv2.setNumThreads(1); k, kotak, buka = potong_panel(o); 
-    if 'tutup' in o:
+    if 'tutup' in o or 'tutup_' in o:
         from tutup import tutup
-        tutup(o['L'], k, kotak['latar'], np.array(Image.open(o['gambar']).convert('RGB')), o['tutup'])
+        tutup(o['L'], k, kotak['latar'], np.array(Image.open(o['gambar']).convert('RGB')), o.get('tutup', []))
         for n, v in o.get('tutup_', {}).items(): tutup(o['L'], k, kotak[n], np.array(Image.open(o['gambar']).convert('RGB')), v, n)  # lapisan tokoh atau benda
     if 'lapis_' in o:  # lapisan tambahan yang digambar kode, misalnya mulut: {nama: fungsi(L, halaman asli[, kotak]) -> kotak}
         for n, f in o['lapis_'].items(): kotak[n] = f(o['L'], np.array(Image.open(o['gambar']).convert('RGB')), *([kotak] if 'kotak' in getattr(f, '__code__', f.func.__code__ if hasattr(f, 'func') else None).co_varnames else []))
