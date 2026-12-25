@@ -15,6 +15,15 @@ def keras(mp3):
     """keras suara 0..1, 20 angka per detik, sama dengan bangun.py"""
     v = np.abs(np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', mp3, '-ac', '1', '-ar', '8000', '-f', 's16le', '-'], capture_output=True, check=True).stdout, '<i2').astype(float)); v = v[:len(v) // 400 * 400].reshape(-1, 400).mean(1); v = np.convolve(v, [.25, .5, .25], 'same'); return np.clip(v / max(1, np.percentile(v, 97)), 0, 1)
 
+def bicara(mp3, mulai, awal, akhir, ambang=.32, tutup=0, buka=1):
+    """kunci 'a' untuk lapisan mulut terbuka, mengikuti keras suara. mulai = detik panel di rekaman, awal..akhir = kapan ucapannya di dalam panel"""
+    v = keras(mp3); k = [dict(t=0, a=tutup)]; kini, t = tutup, awal
+    while t < akhir:
+        i = int((mulai + t) * 20); u = buka if v[i:i + 3].mean() > ambang * (1.25 if kini == tutup else .8) and int(t / .13) % 5 != 4 else tutup
+        if u != kini: k += [dict(t=round(t - .001, 3), a=kini), dict(t=round(t, 3), a=u, lengkung='lurus')]; kini = u
+        t += .13
+    return k + [dict(t=round(akhir, 3) - .001, a=kini), dict(t=round(akhir, 3), a=tutup, lengkung='lurus')]
+
 def per_baris(a, lubang, contoh):
     """tiap baris lubang memakai warna tengah baris yang sama di daerah contoh: untuk langit dan tanah yang berlapis mendatar"""
     c = a.copy(); w = np.zeros((1024, 3)); ada = contoh.any(1); w[ada] = [np.median(a[y][contoh[y]], 0) for y in np.nonzero(ada)[0]]; i = np.interp(np.arange(1024), np.nonzero(ada)[0], np.nonzero(ada)[0]).round().astype(int); yy, xx = np.nonzero(lubang); c[yy, xx] = np.clip(w[i][yy] * (1 + .01 * (((xx // 2 + yy // 2) % 2) * 2 - 1))[:, None], 0, 255); return c
