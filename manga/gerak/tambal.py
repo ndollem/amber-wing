@@ -1,0 +1,50 @@
+"""Perbaikan kecil di atas gambar CX, lewat kode. Gambar aslinya (halaman-*.png) tidak pernah diubah; hasilnya dipakai gerak.py. Koordinat pixel halaman 1536 x 1024.
+Lihat sebelum dan sesudahnya: python3 manga/gerak/tambal.py <folder hasil>"""
+import os, sys
+import cv2, numpy as np
+from PIL import Image
+import cat, lapis as lp
+UK = (1024, 1536); F1 = os.path.dirname(os.path.abspath(__file__)) + '/../fase-1'
+buka = lambda p: np.array(Image.open(f'{F1}/{p}.png').convert('RGB'))
+def cat_poli(a, w, *p):
+    """bidang warna, digambar per 2 pixel supaya sama kotaknya dengan gambar aslinya"""
+    m = np.zeros((512, 768), np.uint8); [cv2.fillPoly(m, [np.round(np.array(q) / 2).astype(np.int32)], 1) for q in p]; a[np.repeat(np.repeat(m, 2, 0), 2, 1) > 0] = w
+def geser(a, kotak, dx, dy, lunak):
+    """geser isi kotak dengan peralihan mulus ke nol di luarnya, tanpa lubang dan tanpa sambungan"""
+    x0, y0, x1, y1 = kotak; yy, xx = np.mgrid[0:1024, 0:1536].astype(np.float32); lx0, ly0, lx1, ly1 = lunak; s = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
+    w = s((xx - x0 + lx0) / lx0) * s((x1 + lx1 - xx) / lx1) * s((yy - y0 + ly0) / ly0) * s((y1 + ly1 - yy) / ly1); return cv2.remap(a, xx - dx * w, yy - dy * w, cv2.INTER_NEAREST)
+
+def periksa():
+    """1.3 panel 8: ajudan tanpa sanggul, rambut pendek yang rapi, supaya tidak terbaca sebagai Mayor Wulan"""
+    a = buka('1.3/halaman-periksa'); kepala = lp.poli(UK, lp.elips(414, 736, 29, 40)) & lp.poli(UK, [(380, 690), (450, 690), (450, 790), (396, 790), (392, 768), (380, 762)]); sanggul = lp.poli(UK, [(352, 690), (420, 690), (412, 712), (408, 740), (404, 764), (390, 774), (376, 772), (352, 760)]); buang = sanggul & ~kepala
+    o = a.copy(); q = lp.gemuk(buang, 2) & ~kepala & lp.poli(UK, [(340, 696), (420, 696), (420, 768), (398, 768), (390, 775), (330, 775)]); yq, xq = np.nonzero(q); o[yq, xq] = (32, 29, 61); r = np.random.default_rng(4).random((512, 768))[yq // 2, xq // 2] > .7; o[yq[r], xq[r]] = (34, 31, 64); rambut = sanggul & kepala; f = a.astype(int)
+    yy, xx = np.mgrid[0:1024, 0:1536]; u, v = xx // 2 * 2, yy // 2 * 2; helai = ((u - 386) * .8 + 9 * np.sin((v - 700) / 26) + v * .16) % 11 < 2.4  # helai pendek yang turun mengikuti tengkuk
+    o[rambut] = (31, 27, 57); o[rambut & helai] = (56, 41, 74); o[rambut & (v > 756)] = (28, 24, 52); tepi = lp.gemuk(kepala, 2) & ~kepala & (xx < 416) & (yy < 772); o[tepi] = (20, 15, 38); terang = kepala & ~lp.kurus(kepala, 2) & (xx < 412) & (yy < 758); o[terang] = (146, 92, 98); return o
+
+def langit():
+    """1.3 panel 5: loreng di kedua jet, ujung sirip Bayu amber. Panel 9: kepala Raka digeser ke tempatnya di panel 8 (sisanya dibereskan kamera)"""
+    a = buka('1.3/halaman-langit'); raka = lp.poli(UK, [(540, 580), (560, 540), (600, 372), (660, 345), (636, 262), (690, 262), (735, 335), (712, 270), (750, 270), (790, 330), (870, 336), (965, 440), (1175, 527), (1100, 540), (700, 560), (620, 580)]) & ~lp.poli(UK, [(728, 400), (742, 336), (870, 338), (912, 362), (968, 446), (900, 446)])
+    bayu = lp.poli(UK, [(1230, 480), (1295, 440), (1330, 300), (1508, 300), (1508, 655), (1300, 640), (1290, 500)]); a = cat.loreng(a, raka, 14, 25, 5, ambang=.15); a = cat.loreng(a, bayu, -8, 32, 8, ambang=.1); a = cat.ujung(a, [(1335, 298, 1425, 340)], cat.BAYU)
+    b = a.copy(); k9 = lp.kurus(lp.poli(UK, [(1163, 683), (1510, 677), (1510, 1004), (1120, 1004)]), 7); q = geser(a, (1208, 738, 1400, 925), 16, -8, (52, 22, 30, 74)); b[k9] = q[k9]; return b
+
+def malam():
+    """1.4 panel 4: satu ujung jari yang kelebihan di bawah senter dihapus"""
+    a = buka('1.4/halaman-malam'); m = lp.poli(UK, [(684, 940), (706, 940), (710, 950), (709, 968), (690, 970), (684, 958)]); f = a.astype(int); m &= f[..., 0] > 60; m = lp.gemuk(m, 2) & lp.poli(UK, [(680, 938), (708, 938), (709, 972), (680, 972)]); return lp.isi_halus(a, m, lp.poli(UK, [(640, 938), (708, 942), (708, 990), (640, 990)]))
+
+def pagi():
+    """1.4 panel 8: lampu atap mobil dinas dihapus"""
+    a = buka('1.4/halaman-pagi'); m = lp.poli(UK, [(1266, 798), (1290, 798), (1290, 814), (1266, 814)]); a[m] = a[np.nonzero(m)[0], np.nonzero(m)[1] - 34]; return a
+
+def cermin():
+    """1.5 panel 1: syal merah Raka, diambil dari panel 4 dan dikecilkan, di balik kedua tangan ayahnya. Cahaya jendela dari biru menjadi krem"""
+    a = buka('1.5/halaman-cermin'); b = a.copy(); z = .54; sx, sy, tx, ty = 810, 640, 486, 232; m = lp.poli(UK, [(636, 642), (690, 598), (744, 588), (760, 612), (800, 634), (822, 634), (858, 608), (872, 588), (926, 602), (968, 642), (960, 654), (900, 644), (828, 660), (792, 660), (720, 644)])
+    f = a.astype(int); m &= lp.gemuk(cv2.morphologyEx((m & (f[..., 0] > f[..., 1] * 1.7) & (f[..., 0] > f[..., 2] * 1.25)).astype(np.uint8), cv2.MORPH_CLOSE, lp.bulat(5)) > 0, 2) & ~((f[..., 1] > f[..., 2] * 1.3) & (f[..., 0] > 170))
+    yy, xx = np.mgrid[0:1024, 0:1536].astype(np.float32); mx, my = (xx - tx) / z + sx, (yy - ty) / z + sy; kecil = cv2.GaussianBlur(a, (0, 0), .8); c = cv2.remap(kecil, mx, my, cv2.INTER_LINEAR); t = cv2.remap(m.astype(np.uint8), mx, my, cv2.INTER_NEAREST) > 0
+    tangan = lp.poli(UK, [(350, 185), (402, 178), (420, 168), (455, 172), (464, 186), (450, 192), (446, 206), (408, 204), (410, 236), (350, 260)], [(498, 218), (500, 200), (520, 184), (536, 188), (542, 184), (554, 200), (550, 220), (538, 236), (524, 262), (360, 352), (350, 270), (480, 238)]); kerah = lp.poli(UK, [(456, 180), (512, 180), (510, 214), (490, 222), (456, 214)])
+    t &= ~tangan & ~kerah & lp.poli(UK, [(27, 27), (757, 27), (675, 356), (27, 356)]); b[t] = c[t]; tepi = lp.gemuk(t, 1) & ~t & ~tangan & ~kerah; b[tepi] = (24, 16, 40)
+    f = b.astype(np.float32); d = lp.poli(UK, [(400, 28), (757, 28), (676, 356), (520, 356)]); L_ = f.mean(2, keepdims=True); biru = np.clip((f[..., 2] - f[..., 0]) / 60 - .15, 0, 1)[..., None] * np.clip((L_ - 62) / 60, 0, 1) * d[..., None]; return np.clip(f * (1 - biru) + L_ * np.array([1.12, 1.0, .9]) * biru, 0, 255).astype(np.uint8)
+
+if __name__ == '__main__':
+    H = sys.argv[1]
+    for n, f, src, kotak in (('ajudan', periksa, '1.3/halaman-periksa', [(310, 688, 610, 1006)]), ('langit-jet', langit, '1.3/halaman-langit', [(510, 258, 1512, 668)]), ('langit-kembar', langit, '1.3/halaman-langit', [(778, 678, 1512, 1008)]), ('senter', malam, '1.4/halaman-malam', [(560, 780, 1000, 1008)]), ('mobil', pagi, '1.4/halaman-pagi', [(1000, 725, 1518, 1008)]), ('syal', cermin, '1.5/halaman-cermin', [(25, 25, 760, 360)])):
+        x0, y0, x1, y1 = kotak[0]; A, B = buka(src)[y0:y1, x0:x1], f()[y0:y1, x0:x1]; s = max(1, 900 // (x1 - x0)); g = np.full((A.shape[0], 14, 3), 255, np.uint8); Image.fromarray(np.hstack([A, g, B])).resize(((2 * (x1 - x0) + 14) * s, (y1 - y0) * s), 0).save(f'{H}/{n}.png')
