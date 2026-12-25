@@ -19,6 +19,9 @@ def bicara_rahang(mp3, mulai, lama, kepala, GK, poros, GR, turun=6, dt=.08):
     """kepala dan rahangnya: rahang turun saat suara narator keras, dan menutup saat ia berhenti"""
     v = keras(f'{D}/vo/{mp3}.mp3'); K = kt(*kepala); t = np.arange(0, lama + dt, dt); T = [q['t'] for q in K]; w = lambda s: np.interp(t, T, [q.get(s, 0) for q in K]); a = np.clip(np.array([v[min(len(v) - 1, int((mulai + z) * 20))] for z in t]) * 1.5, 0, 1); a = np.convolve(np.pad(a, 1, 'edge'), [.25, .5, .25], 'valid'); x, y, r = w('x'), w('y'), w('r')
     g = lambda dy: [dict(t=round(float(q), 2), x=float(i), y=float(j), r=float(h), lengkung='lurus') for q, i, j, h in zip(t, x, y + dy, r)]; return [(GK, poros, dict(kunci=g(0))), (GR, poros, dict(kunci=g(turun * a)))]
+# enam wajah dari CX (tambahan/tambahan-2.png), satu ekspresi satu gambar
+def wajah_cx(): return np.array(Image.open(f'{D}/../tambahan/tambahan-2.png').convert('RGB'))
+BENTUK |= {'W3': [(1031, 19), (1515, 19), (1515, 501), (1031, 501)], 'W4': [(21, 521), (507, 521), (507, 1005), (21, 1005)], 'W5': [(527, 521), (1011, 521), (1011, 1005), (527, 1005)], 'W6': [(1031, 521), (1515, 521), (1515, 1005), (1031, 1005)]}
 from halaman_cermin import *
 from halaman_hanggar import *
 from halaman_hujan import *
@@ -30,7 +33,7 @@ if __name__ == '__main__':
     for k in BENTUK:
         if LAIN[k].get('latar') and os.path.exists(f'{L}/{k}.json'): os.remove(f'{L}/{k}.json')
     en = {(m, q['id']): q['en'] for m in ('buka', 'tutup') for p in json.load(open(f'{D}/../../daftar-cutscene.json'))['cutscene'][f'1.5-{m}']['panel'] for q in p['subtitle']}
-    SUSUN = dict(buka=[('halaman-cermin', tambal.cermin, CERMIN), ('halaman-hanggar', tambal.hanggar, HANGGAR), ('halaman-panik', panik, PANIK)], tutup=[('halaman-hujan', tambal.hujan, HUJAN), ('halaman-cermin', tambal.cermin, DIAM_), ('halaman-papan', lambda: PAPAN_G, PAPAN), ('halaman-mimbar', tambal.mimbar, MIMBAR), ('halaman-hanggar', tambal.hanggar, WAJAH), ('halaman-kerah', tambal.kerah, KERAH), ('halaman-hormat', tambal.hormat, HORMAT)])
+    SUSUN = dict(buka=[('halaman-cermin', tambal.cermin, CERMIN), ('halaman-hanggar', tambal.hanggar, HANGGAR), ('halaman-panik', panik, PANIK), ('halaman-wajah', wajah_cx, WAJAH_A)], tutup=[('halaman-hujan', tambal.hujan, HUJAN), ('halaman-cermin', tambal.cermin, DIAM_), ('halaman-papan', lambda: PAPAN_G, PAPAN), ('halaman-mimbar', tambal.mimbar, MIMBAR), ('halaman-hanggar', tambal.hanggar, WAJAH), ('halaman-kerah', tambal.kerah, KERAH), ('halaman-hormat', tambal.hormat, HORMAT), ('halaman-wajah', wajah_cx, WAJAH_B)])
     for bagian in minta:
         out = []
         for n, f, urut in SUSUN[bagian]: g = f(); Image.fromarray(g).save(f'{L}/{n}.png') if not os.path.exists(f'{L}/{n}.png') or (np.array(Image.open(f'{L}/{n}.png')) != g).any() else 0; out += susun(n, urut, L, BENTUK, P, LAIN, H)
