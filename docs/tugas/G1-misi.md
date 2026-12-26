@@ -458,3 +458,5 @@ Totalnya 225 MB, 62 MB di antaranya delapan cutscene baru. Diunduh per adegan.
 **Diuji.** Putaran penuh dari 1.5, lewat Akhir Fase 1, sampai Akhir Fase 2, dalam bahasa Indonesia dan Inggris. Semua tes misi 2.1 sampai 2.4 disesuaikan dengan alur baru.
 
 **Belum diuji.** HP sungguhan, dan kecocokan suara narator dengan gambarnya di dalam game.
+
+**Batas halaman.** Halaman game hanya boleh berisi 256 MiB (268 MB) dan 512 berkas. Game dengan Fase 1 dan 2 memakai 236 MB, jadi cutscene Fase 3 tidak akan muat tanpa memperkecil gambarnya atau memindahkannya. 65 gambar satuan versi lama sudah dibuang dari halaman; sisa sekitar 300 yang tidak terpakai boleh dibuang kapan saja.
