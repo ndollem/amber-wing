@@ -1,0 +1,134 @@
+{
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Open and calm morning, relaxed voice, with one small shadow on the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Pagi di Raja Ampat. Airnya sebening kaca, di antara ratusan pulau batu. <short pause> Dua jet ramping terapung di ujung dermaga. <short pause> Tenang sekali. Terlalu tenang untuk masa perang.",
+  "token_masuk": 51,
+  "token_audio": 331,
+  "usd": 0.002011,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002011
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Friendly and light. Raka's quoted lines are quick and sure. Bayu's last line is practical and dry. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Raka jongkok, menggambar peta dengan arang. <short pause> \"Radar mereka nggak bisa melihat di bawah puncak pulau. Jadi kita terbang di sela-selanya.\" <short pause> \"Radio dimatikan. Ngomong sedikit saja, mereka tahu.\" <short pause> Bayu menunjuk peta itu dengan ubinya. <short pause> \"Kalau radionya mati, terus aku tahu dari mana kamu mau belok atau mau berhenti?\"",
+  "token_masuk": 96,
+  "token_audio": 501,
+  "usd": 0.003054,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003054
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Playful with a smile in the voice. The last two sentences turn quietly sincere. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Raka berdiri, lalu merentangkan kedua lengannya, seperti anak kecil main pesawat-pesawatan. <short pause> Miring ke kiri. Ke kanan. Ke kiri lagi. <short pause> \"Begini. Goyang tiga kali. Artinya, 'aku di sini'.\" <short pause> \"Cuma itu. Apa pun yang terjadi, kalau kamu lihat ini, berarti aku masih ada.\"",
+  "token_masuk": 82,
+  "token_audio": 613,
+  "usd": 0.003719,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003719
+ },
+ "pembuka-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Laughing under the breath, teasing and warm. Ends bright. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu menaruh ubinya, dan ikut merentangkan tangan. <short pause> \"Kiri, kanan... begini?\" <short pause> Ia miring ke arah yang salah. <short pause> <laugh> \"Ya ampun, Karam. Kamu bisa menerbangkan jet menembus badai, tapi begini saja salah.\" <short pause> Raka membetulkan lengannya. Dan mereka mengulang dari awal.",
+  "token_masuk": 92,
+  "token_audio": 561,
+  "usd": 0.003412,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003412
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Low and tired, safe for the moment, like talk beside a campfire. Natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Malamnya, mereka terdampar di sebuah pantai kecil, menunggu mesin Bayu dingin. <short pause> Api unggunnya ditutup batu, supaya tidak terlihat. <short pause> Tangan kiri Bayu berdarah. Raka membersihkannya, dengan air minum mereka.",
+  "token_masuk": 60,
+  "token_audio": 444,
+  "usd": 0.002694,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002694
+ },
+ "penutup-p02a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A soft, fond memory told beside a fire. Low, intimate and warm. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "\"Rumahku dulu di atas bukit.\" <short pause> \"Kalau aku main sampai malam, Ibu menyalakan lampu teras tiga kali.\" <short pause> \"Nyala, mati, nyala, mati, nyala. Artinya, 'Ibu di sini, ayo pulang.'\" <short pause> Bayu menatap api. <short pause> \"Jadi salam sayapnya dari situ.\"",
+  "token_masuk": 85,
+  "token_audio": 605,
+  "usd": 0.003672,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003672
+ },
+ "penutup-p02b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "The warmth quietly leaves. The quoted line is flat, as if it no longer hurts. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Raka tersenyum sedikit. Lalu senyum itu hilang. <short pause> \"Setelah Ibu meninggal, Ayah mencabut lampunya. Boros, katanya.\"",
+  "token_masuk": 35,
+  "token_audio": 237,
+  "usd": 0.00144,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00144
+ },
+ "penutup-p03a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and careful, with a small shock at the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Raka mencari kain, dan tidak menemukannya. <short pause> Ia melepas syal merahnya. Memandanginya sebentar. Lalu merobeknya menjadi dua.",
+  "token_masuk": 37,
+  "token_audio": 357,
+  "usd": 0.002161,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002161
+ },
+ "penutup-p03b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Low and quiet beside the fire. A soft protest first, then gentle, a promise disguised as a joke. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "\"Ka, jangan. Itu syalmu. Itu kan nggak pernah kamu lepas.\" <short pause> Separuh untuk tangan Bayu. Separuh lagi ia ikat kembali di lehernya. <short pause> \"Makanya jangan sampai hilang. Aku minta lagi nanti, kalau semua ini sudah selesai.\"",
+  "token_masuk": 62,
+  "token_audio": 476,
+  "usd": 0.002887,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.005402
+ },
+ "penutup-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A plain, unguarded confession. Low and honest, natural pace, no weeping. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Raka berbaring di pasir. Yang ini lebih mudah dikatakan sambil menatap langit. <short pause> \"Aku jahat ke kamu karena kamu nggak pernah kelihatan takut.\" <short pause> \"Semua orang takut gagal. Aku takut setengah mati.\" <short pause> \"Kamu dapat amber tiap minggu, dan besoknya datang lagi, seperti nggak ada apa-apa.\"",
+  "token_masuk": 78,
+  "token_audio": 606,
+  "usd": 0.003675,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003675
+ },
+ "penutup-p05a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Dry and soft in the quoted line, then warm shared laughter in the voice. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu merapikan ikatan di tangannya. <short pause> \"Aku takut terus, kok. Makanya aku pakai kacamata ini.\" <short pause> Raka tertawa, sampai harus menutup mulutnya sendiri. Bayu ikut tertawa.",
+  "token_masuk": 54,
+  "token_audio": 296,
+  "usd": 0.001803,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001803
+ },
+ "penutup-p05b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, distant and cold. Quiet menace, clear and steady. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Dari tempat yang sangat tinggi, ada yang melihat titik api itu. <short pause> Dan membiarkannya.",
+  "token_masuk": 24,
+  "token_audio": 206,
+  "usd": 0.001248,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001248
+ }
+}

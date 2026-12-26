@@ -1,0 +1,160 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Terlalu tenang",
+   "emosi": "tenang",
+   "gaya": "Open and calm morning, relaxed voice, with one small shadow on the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Pagi di Raja Ampat. Airnya sebening kaca, di antara ratusan pulau batu. <short pause> Dua jet ramping terapung di ujung dermaga. <short pause> Tenang sekali. Terlalu tenang untuk masa perang.",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 14
+  },
+  {
+   "berkas": "pembuka-p02",
+   "cutscene": "pembuka",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Peta arang",
+   "emosi": "akrab",
+   "gaya": "Friendly and light. Raka's quoted lines are quick and sure. Bayu's last line is practical and dry. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Raka jongkok, menggambar peta dengan arang. <short pause> \"Radar mereka nggak bisa melihat di bawah puncak pulau. Jadi kita terbang di sela-selanya.\" <short pause> \"Radio dimatikan. Ngomong sedikit saja, mereka tahu.\" <short pause> Bayu menunjuk peta itu dengan ubinya. <short pause> \"Kalau radionya mati, terus aku tahu dari mana kamu mau belok atau mau berhenti?\"",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 25
+  },
+  {
+   "berkas": "pembuka-p03",
+   "cutscene": "pembuka",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Aku di sini",
+   "emosi": "bermain, lalu tulus",
+   "gaya": "Playful with a smile in the voice. The last two sentences turn quietly sincere. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Raka berdiri, lalu merentangkan kedua lengannya, seperti anak kecil main pesawat-pesawatan. <short pause> Miring ke kiri. Ke kanan. Ke kiri lagi. <short pause> \"Begini. Goyang tiga kali. Artinya, 'aku di sini'.\" <short pause> \"Cuma itu. Apa pun yang terjadi, kalau kamu lihat ini, berarti aku masih ada.\"",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 22
+  },
+  {
+   "berkas": "pembuka-p04",
+   "cutscene": "pembuka",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Begini saja salah",
+   "emosi": "menahan tawa",
+   "gaya": "Laughing under the breath, teasing and warm. Ends bright. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu menaruh ubinya, dan ikut merentangkan tangan. <short pause> \"Kiri, kanan... begini?\" <short pause> Ia miring ke arah yang salah. <short pause> <laugh> \"Ya ampun, Karam. Kamu bisa menerbangkan jet menembus badai, tapi begini saja salah.\" <short pause> Raka membetulkan lengannya. Dan mereka mengulang dari awal.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 20
+  },
+  {
+   "berkas": "penutup-p01",
+   "cutscene": "penutup",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Pantai kecil",
+   "emosi": "lelah, aman",
+   "gaya": "Low and tired, safe for the moment, like talk beside a campfire. Natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Malamnya, mereka terdampar di sebuah pantai kecil, menunggu mesin Bayu dingin. <short pause> Api unggunnya ditutup batu, supaya tidak terlihat. <short pause> Tangan kiri Bayu berdarah. Raka membersihkannya, dengan air minum mereka.",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 16
+  },
+  {
+   "berkas": "penutup-p02a",
+   "cutscene": "penutup",
+   "panel": [
+    "B2a"
+   ],
+   "judul": "Lampu teras",
+   "emosi": "kenangan hangat",
+   "gaya": "A soft, fond memory told beside a fire. Low, intimate and warm. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "\"Rumahku dulu di atas bukit.\" <short pause> \"Kalau aku main sampai malam, Ibu menyalakan lampu teras tiga kali.\" <short pause> \"Nyala, mati, nyala, mati, nyala. Artinya, 'Ibu di sini, ayo pulang.'\" <short pause> Bayu menatap api. <short pause> \"Jadi salam sayapnya dari situ.\"",
+   "jeda_sesudah": 0.6,
+   "kira_kira_detik": 19
+  },
+  {
+   "berkas": "penutup-p02b",
+   "cutscene": "penutup",
+   "panel": [
+    "B2b"
+   ],
+   "judul": "Lampu teras",
+   "emosi": "datar menahan luka",
+   "gaya": "The warmth quietly leaves. The quoted line is flat, as if it no longer hurts. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Raka tersenyum sedikit. Lalu senyum itu hilang. <short pause> \"Setelah Ibu meninggal, Ayah mencabut lampunya. Boros, katanya.\"",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 9
+  },
+  {
+   "berkas": "penutup-p03a",
+   "cutscene": "penutup",
+   "panel": [
+    "B3a"
+   ],
+   "judul": "Syal merah",
+   "emosi": "hening, terkejut",
+   "gaya": "Quiet and careful, with a small shock at the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Raka mencari kain, dan tidak menemukannya. <short pause> Ia melepas syal merahnya. Memandanginya sebentar. Lalu merobeknya menjadi dua.",
+   "jeda_sesudah": 0.5,
+   "kira_kira_detik": 10
+  },
+  {
+   "berkas": "penutup-p03b",
+   "cutscene": "penutup",
+   "panel": [
+    "B3b"
+   ],
+   "judul": "Syal merah",
+   "emosi": "janji berkedok canda",
+   "gaya": "Low and quiet beside the fire. A soft protest first, then gentle, a promise disguised as a joke. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "\"Ka, jangan. Itu syalmu. Itu kan nggak pernah kamu lepas.\" <short pause> Separuh untuk tangan Bayu. Separuh lagi ia ikat kembali di lehernya. <short pause> \"Makanya jangan sampai hilang. Aku minta lagi nanti, kalau semua ini sudah selesai.\"",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 18
+  },
+  {
+   "berkas": "penutup-p04",
+   "cutscene": "penutup",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Pengakuan",
+   "emosi": "mengaku",
+   "gaya": "A plain, unguarded confession. Low and honest, natural pace, no weeping. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Raka berbaring di pasir. Yang ini lebih mudah dikatakan sambil menatap langit. <short pause> \"Aku jahat ke kamu karena kamu nggak pernah kelihatan takut.\" <short pause> \"Semua orang takut gagal. Aku takut setengah mati.\" <short pause> \"Kamu dapat amber tiap minggu, dan besoknya datang lagi, seperti nggak ada apa-apa.\"",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 25
+  },
+  {
+   "berkas": "penutup-p05a",
+   "cutscene": "penutup",
+   "panel": [
+    "B5a"
+   ],
+   "judul": "Titik api",
+   "emosi": "tertawa bersama",
+   "gaya": "Dry and soft in the quoted line, then warm shared laughter in the voice. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu merapikan ikatan di tangannya. <short pause> \"Aku takut terus, kok. Makanya aku pakai kacamata ini.\" <short pause> Raka tertawa, sampai harus menutup mulutnya sendiri. Bayu ikut tertawa.",
+   "jeda_sesudah": 1.6,
+   "kira_kira_detik": 15
+  },
+  {
+   "berkas": "penutup-p05b",
+   "cutscene": "penutup",
+   "panel": [
+    "B5b"
+   ],
+   "judul": "Titik api",
+   "emosi": "dingin, jauh",
+   "gaya": "Calm, distant and cold. Quiet menace, clear and steady. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Dari tempat yang sangat tinggi, ada yang melihat titik api itu. <short pause> Dan membiarkannya.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 7
+  }
+ ]
+}

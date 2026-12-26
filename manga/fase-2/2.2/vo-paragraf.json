@@ -1,0 +1,121 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Landasan desa",
+   "emosi": "hening, hormat",
+   "gaya": "Soft and respectful, cold dawn air in the voice. Calm, natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Belum fajar, di kaki gunung. Sebuah jalan desa dijadikan landasan, diterangi lampu minyak dan senter. <short pause> Ratusan orang antre, dengan tas, kasur gulung, kandang ayam. Tidak ada yang mendorong. <short pause> Seorang anak perempuan memeluk toples. Di dalamnya, seekor ikan kecil.",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 22
+  },
+  {
+   "berkas": "pembuka-p02",
+   "cutscene": "pembuka",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Helm Gilang",
+   "emosi": "menyesal",
+   "gaya": "Tired sadness in a low voice. The quoted lines are full of regret, spoken half to himself. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Raka duduk di atas ban jetnya. Kopinya dingin, matanya bengkak. Di sebelahnya, helm Gilang. <short pause> Bayu melihat helm itu. Ia memilih duduk di tanah. <short pause> \"Tiga tahun dia ikut aku terus. Semua yang aku suruh, dia kerjakan. Yang nggak aku suruh juga.\" <short pause> \"Aku nggak pernah tanya dia maunya apa.\"",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 27
+  },
+  {
+   "berkas": "pembuka-p03",
+   "cutscene": "pembuka",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Gelas yang ditukar",
+   "emosi": "lembut",
+   "gaya": "Gentle and plain, a friend's kindness without pity. Natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu mengambil gelas dingin itu, dan menukarnya dengan miliknya yang masih panas. <short pause> \"Tadi malam dia sempat ketemu ibunya, Ka. Beliau melambai. Aku lihat sendiri.\" <short pause> Raka mengangguk. Berkali-kali, cepat. Supaya ia tidak perlu bicara.",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 19
+  },
+  {
+   "berkas": "pembuka-p04",
+   "cutscene": "pembuka",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Sekar",
+   "emosi": "lucu",
+   "gaya": "Sudden lively energy and light humour. The quoted lines are out of breath, stubborn, funny without trying. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Lalu, dari arah pesawat angkut, sesuatu jatuh. Disusul omelan panjang. <short pause> Sekar turun, menyeret kotak alat yang lebih besar dari badannya. <short pause> \"Sebelum kalian tanya: ya, aku ikut terbang, dan nggak, aku nggak mau dilarang.\" <short pause> \"Mesin nomor dua cuma mau hidup kalau aku yang marahi.\"",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 24
+  },
+  {
+   "berkas": "pembuka-p05",
+   "cutscene": "pembuka",
+   "panel": [
+    "B5"
+   ],
+   "judul": "Kapten Laras",
+   "emosi": "keibuan",
+   "gaya": "Warm and brisk. The quoted lines are motherly and teasing. Ends with a small lift of hope. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Di pintu pesawat, Kapten Laras menghitung penumpangnya, dengan menyentuh kepala mereka satu per satu. <short pause> \"Seratus dua belas, seratus tiga belas... Kalian yang mengawal? Masih muda-muda begini?\" <short pause> \"Ya sudah. Sarapan dulu, baru jadi pahlawan.\" <short pause> Di balik kawah, langit mulai terang.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 22
+  },
+  {
+   "berkas": "penutup-p01",
+   "cutscene": "penutup",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Dua bayangan",
+   "emosi": "ringan, ingin tahu",
+   "gaya": "Light and gently curious, as if seen through a child's eyes. Easy pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Siang itu, di lapangan rumput dekat laut, para pengungsi turun. Ada yang berlutut, dan mencium tanah. <short pause> Anak perempuan dengan toples itu menemukan Bayu, bersandar di roda jetnya. <short pause> Lama ia mengamati kacamata bulat itu. Di sana ada dirinya sendiri. Dua.",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 22
+  },
+  {
+   "berkas": "penutup-p02",
+   "cutscene": "penutup",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Tawa pertama",
+   "emosi": "hangat",
+   "gaya": "Warm and tender. The child's quoted line is serious and kind. A smile in the voice on the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Ia menyodorkan toplesnya. <short pause> \"Om sembunyi di balik kacamata itu, ya? Ikanku juga begitu kalau takut. Nggak apa-apa, kok.\" <short pause> Bayu mengetuk kaca itu, pelan. Ikannya mendekat. <short pause> Dan untuk pertama kalinya sejak ibu kota, Bayu tertawa.",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 19
+  },
+  {
+   "berkas": "penutup-p03a",
+   "cutscene": "penutup",
+   "panel": [
+    "B3a"
+   ],
+   "judul": "Satu titik",
+   "emosi": "waswas",
+   "gaya": "Quiet worry in a low voice, watchful, steady pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Beberapa langkah dari situ, Raka dan Sekar tidak ikut tertawa. <short pause> Sekar memegang gambar arah terbang musuh. Garisnya banyak sekali. Semuanya bertemu di satu titik.",
+   "jeda_sesudah": 0.5,
+   "kira_kira_detik": 12
+  },
+  {
+   "berkas": "penutup-p03b",
+   "cutscene": "penutup",
+   "panel": [
+    "B3b"
+   ],
+   "judul": "Satu titik",
+   "emosi": "berbisik",
+   "gaya": "A worried whisper, close and clear. The last question hangs unanswered. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "\"Jangan bilang siapa-siapa dulu soal gambar ini. Terutama ke orang-orangnya Ayah.\" <short pause> Sekar melipat kertas itu, kecil sekali, dan menyelipkannya ke sepatu. <short pause> \"Ka... kenapa cuma dia?\"",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 15
+  }
+ ]
+}

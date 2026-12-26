@@ -1,0 +1,101 @@
+{
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Soft and respectful, cold dawn air in the voice. Calm, natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Belum fajar, di kaki gunung. Sebuah jalan desa dijadikan landasan, diterangi lampu minyak dan senter. <short pause> Ratusan orang antre, dengan tas, kasur gulung, kandang ayam. Tidak ada yang mendorong. <short pause> Seorang anak perempuan memeluk toples. Di dalamnya, seekor ikan kecil.",
+  "token_masuk": 73,
+  "token_audio": 554,
+  "usd": 0.003361,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003361
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Tired sadness in a low voice. The quoted lines are full of regret, spoken half to himself. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Raka duduk di atas ban jetnya. Kopinya dingin, matanya bengkak. Di sebelahnya, helm Gilang. <short pause> Bayu melihat helm itu. Ia memilih duduk di tanah. <short pause> \"Tiga tahun dia ikut aku terus. Semua yang aku suruh, dia kerjakan. Yang nggak aku suruh juga.\" <short pause> \"Aku nggak pernah tanya dia maunya apa.\"",
+  "token_masuk": 88,
+  "token_audio": 590,
+  "usd": 0.003584,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003584
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Gentle and plain, a friend's kindness without pity. Natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu mengambil gelas dingin itu, dan menukarnya dengan miliknya yang masih panas. <short pause> \"Tadi malam dia sempat ketemu ibunya, Ka. Beliau melambai. Aku lihat sendiri.\" <short pause> Raka mengangguk. Berkali-kali, cepat. Supaya ia tidak perlu bicara.",
+  "token_masuk": 69,
+  "token_audio": 405,
+  "usd": 0.002465,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002465
+ },
+ "pembuka-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Sudden lively energy and light humour. The quoted lines are out of breath, stubborn, funny without trying. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Lalu, dari arah pesawat angkut, sesuatu jatuh. Disusul omelan panjang. <short pause> Sekar turun, menyeret kotak alat yang lebih besar dari badannya. <short pause> \"Sebelum kalian tanya: ya, aku ikut terbang, dan nggak, aku nggak mau dilarang.\" <short pause> \"Mesin nomor dua cuma mau hidup kalau aku yang marahi.\"",
+  "token_masuk": 82,
+  "token_audio": 456,
+  "usd": 0.002777,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002777
+ },
+ "pembuka-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Warm and brisk. The quoted lines are motherly and teasing. Ends with a small lift of hope. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di pintu pesawat, Kapten Laras menghitung penumpangnya, dengan menyentuh kepala mereka satu per satu. <short pause> \"Seratus dua belas, seratus tiga belas... Kalian yang mengawal? Masih muda-muda begini?\" <short pause> \"Ya sudah. Sarapan dulu, baru jadi pahlawan.\" <short pause> Di balik kawah, langit mulai terang.",
+  "token_masuk": 87,
+  "token_audio": 522,
+  "usd": 0.003175,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003175
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Light and gently curious, as if seen through a child's eyes. Easy pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Siang itu, di lapangan rumput dekat laut, para pengungsi turun. Ada yang berlutut, dan mencium tanah. <short pause> Anak perempuan dengan toples itu menemukan Bayu, bersandar di roda jetnya. <short pause> Lama ia mengamati kacamata bulat itu. Di sana ada dirinya sendiri. Dua.",
+  "token_masuk": 72,
+  "token_audio": 562,
+  "usd": 0.003408,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003408
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Warm and tender. The child's quoted line is serious and kind. A smile in the voice on the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Ia menyodorkan toplesnya. <short pause> \"Om sembunyi di balik kacamata itu, ya? Ikanku juga begitu kalau takut. Nggak apa-apa, kok.\" <short pause> Bayu mengetuk kaca itu, pelan. Ikannya mendekat. <short pause> Dan untuk pertama kalinya sejak ibu kota, Bayu tertawa.",
+  "token_masuk": 79,
+  "token_audio": 483,
+  "usd": 0.002938,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002938
+ },
+ "penutup-p03a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet worry in a low voice, watchful, steady pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Beberapa langkah dari situ, Raka dan Sekar tidak ikut tertawa. <short pause> Sekar memegang gambar arah terbang musuh. Garisnya banyak sekali. Semuanya bertemu di satu titik.",
+  "token_masuk": 44,
+  "token_audio": 325,
+  "usd": 0.001972,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001972
+ },
+ "penutup-p03b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A worried whisper, close and clear. The last question hangs unanswered. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "\"Jangan bilang siapa-siapa dulu soal gambar ini. Terutama ke orang-orangnya Ayah.\" <short pause> Sekar melipat kertas itu, kecil sekali, dan menyelipkannya ke sepatu. <short pause> \"Ka... kenapa cuma dia?\"",
+  "token_masuk": 55,
+  "token_audio": 348,
+  "usd": 0.002116,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002116
+ }
+}
