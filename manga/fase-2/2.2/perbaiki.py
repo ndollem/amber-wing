@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Membetulkan halaman ikan misi 2.2 lewat kode, tanpa CX: Bayu kecil di panel 4 dan 7 memakai kacamata terbang, dan anak di panel 4 memegang toplesnya.
-Pakai: python3 manga/fase-2/2.2/perbaiki.py -> halaman-ikan-gabungan.png. Toplesnya disalin dari panel 7."""
+Pakai: python3 manga/fase-2/2.2/perbaiki.py -> halaman-ikan-gabungan.png. Toplesnya disalin dari panel 7. Kertas Sekar di panel 5 digambar ulang sebagai peta situasi (denah.py)."""
 import os
 import numpy as np
+import denah
 from PIL import Image
 D = os.path.dirname(os.path.abspath(__file__)); GELAP, EMAS, EMAS_TUA = (30, 20, 48), (232, 160, 62), (158, 92, 48)
 
@@ -27,7 +28,7 @@ def toples(a):
     H, W = 24, 20; iy, ix = (np.arange(H) * h / H).astype(int), (np.arange(W) * w / W).astype(int); t, m = t[iy][:, ix], m[iy][:, ix]; y0, x0 = 635, 1070
     f = a[y0:y0 + H, x0:x0 + W].astype(int); yy, xx = np.mgrid[y0:y0 + H, x0:x0 + W]; tangan = (np.hypot((xx - 1085.5) / 5.6, (yy - 645.5) / 6) < 1) | (yy > 650) & (xx >= 1081); a[y0:y0 + H, x0:x0 + W][m & ~tangan] = t[m & ~tangan]
 
-def ikan():
-    a = np.array(Image.open(f'{D}/halaman-ikan.png').convert('RGB')); toples(a); kacamata(a, 1066, 624, 5, (1047, 622)); kacamata(a, 1221, 846, 7, (1190, 843)); return a
+def ikan(denah_=True):
+    a = np.array(Image.open(f'{D}/halaman-ikan.png').convert('RGB')); toples(a); kacamata(a, 1066, 624, 5, (1047, 622)); kacamata(a, 1221, 846, 7, (1190, 843)); return denah.tempel(a) if denah_ else a
 
 if __name__ == '__main__': Image.fromarray(ikan()).save(f'{D}/halaman-ikan-gabungan.png')

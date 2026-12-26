@@ -3,7 +3,7 @@
 Hasilnya gerak-buka.json dan gerak-tutup.json. Titik dalam pixel halaman, waktu dari rekaman final di vo/."""
 import json, os, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [f'{D}/../../gerak', D]
-import cv2, perbaiki, lapis as lp
+import cv2, denah, perbaiki, lapis as lp
 from panel import *
 from rapi import RAPI, keras, potong_rapi
 J = 'jauh'
@@ -81,11 +81,19 @@ RAPI['I3'] = dict(lanjut=1, lapis=dict(bayu=[(122, 706), (150, 640), (130, 655),
 TANGAN_S = [(543, 729), (625, 729), (652, 741), (681, 749), (689, 760), (693, 780), (699, 796), (706, 812), (704, 826), (702, 840), (697, 850), (694, 857), (690, 863), (686, 864), (681, 863), (679, 861), (677, 866), (675, 873), (672, 878), (668, 880), (661, 880), (655, 874), (653, 866), (652, 850), (651, 846), (646, 860), (636, 868), (622, 867), (615, 863), (610, 866), (602, 863), (599, 852), (601, 845), (591, 836), (569, 827), (551, 813), (540, 801)]
 def lipatan(L, asli):
     """kertas yang sudah dilipat kecil, utuh segi empat"""
-    q = [(676, 848), (709, 844), (723, 896), (689, 900)]; m = lp.poli(UK, q); yy, xx = np.mgrid[0:1024, 0:1536] // 2; c = asli.copy(); c[m] = (246, 214, 186); c[m & ((xx + yy) % 2 == 0)] = (241, 207, 180); c[lp.poli(UK, [(676, 848), (692, 846), (706, 898), (689, 900)])] = (226, 188, 168); [cv2.line(c, u, v, (176, 134, 132), 1) for u, v in (((692, 846), (706, 898)), ((682, 872), (716, 868)))]; cv2.polylines(c, [np.array(q, np.int32)], True, (34, 24, 56), 2); return simpan(L, 'I6-L-kertas', c, lp.gemuk(m, 1))
+    q = [(676, 848), (709, 844), (723, 896), (689, 900)]; m = lp.poli(UK, q); yy, xx = np.mgrid[0:1024, 0:1536] // 2; c = asli.copy(); c[m] = (246, 214, 186); c[m & ((xx + yy) % 2 == 0)] = (241, 207, 180); c[lp.poli(UK, [(676, 848), (692, 846), (706, 898), (689, 900)])] = (226, 188, 168); [cv2.line(c, u, v, (176, 134, 132), 1) for u, v in (((692, 846), (706, 898)), ((682, 872), (716, 868)))]; [cv2.polylines(c, [np.array(z, np.int32)], False, w, 1) for z, w in (([(680, 853), (690, 862), (694, 876), (697, 894)], (58, 46, 70)), ([(698, 848), (703, 862), (702, 880), (708, 894)], (58, 46, 70)), ([(684, 884), (698, 876), (716, 879)], (58, 46, 70)), ([(694, 850), (701, 858), (711, 860)], (190, 44, 48)))]; cv2.polylines(c, [np.array(q, np.int32)], True, (34, 24, 56), 2); return simpan(L, 'I6-L-kertas', c, lp.gemuk(m, 1))
 LAIN['I6']['lapis_'] = dict(kertas=lipatan)
 RAPI['I6'] = dict(lapis=dict(sepatu=[(640, 884), (660, 889), (690, 894), (724, 897), (756, 899), (756, 1003), (614, 1003), (616, 988), (636, 920)], tangan=TANGAN_S), persis=['sepatu', 'tangan'], diam_=('sepatu',), lepas=('sepatu', 'tangan'), hapus=[(664, 846), (713, 845), (728, 884), (727, 897), (690, 893), (664, 887)], celah=4, lunak=5, contoh=[[(706, 742), (716, 742), (709, 790), (707, 800)], [(712, 838), (734, 842), (726, 876), (718, 868)], [(560, 850), (596, 866), (634, 874), (636, 900), (580, 900)]], isian=[('warna', [(662, 881), (694, 882), (729, 886), (729, 899), (690, 895), (655, 888)], (34, 27, 58)), ('gores', [(652, 879), (694, 880), (729, 885)], ((150, 108, 116), 2))])
 for k in RAPI:
     if k in BENTUK: LAIN[k] |= dict(latar=potong_rapi, sendiri=True)
+
+def kertas(k, L, asli, panel, tepi):
+    """kertas Sekar yang kosong, dan tiap bagian gambarnya sebagai lapisan sendiri"""
+    kotak = {'latar': simpan(L, f'{k}-L-latar', denah.bersih(perbaiki.ikan(False)), panel, 0)}
+    for n in denah.LAPIS:
+        a = denah.lembar(n); ys, xs = np.nonzero(a[..., 3]); y0, y1, x0, x1 = ys.min() // 2 * 2, ys.max() // 2 * 2 + 2, xs.min() // 2 * 2, xs.max() // 2 * 2 + 2; Image.fromarray(a[y0:y1, x0:x1]).save(f'{L}/{k}-L-{n}.png'); kotak[n] = (denah.X0 + x0 // 2, denah.Y0 + y0 // 2, denah.X0 + x1 // 2, denah.Y0 + y1 // 2)
+    return kotak
+LAIN['I5'] |= dict(latar=kertas, sendiri=True)
 
 # ---------- waktu ----------
 URUT_K = [
@@ -115,7 +123,7 @@ URUT_I = [
  ('I2', 33.2, 38.2, ('potong', 0), [(0, J), (2.6, J), (5.0, (1250, 205, .8))], [], [(33.4, 'Bayu mengetuk kaca itu, pelan. Ikannya mendekat.', 'Bayu tapped the glass, gently. The fish swam closer.')]),
  ('I3', 38.2, 43.4, ('potong', 0), [(0, (316, 482, 200)), (3.0, (316, 482, 190)), (3.6, J), (5.2, J)], [], [(38.4, 'Dan untuk pertama kalinya sejak ibu kota, Bayu tertawa.', 'And for the first time since the capital, Bayu laughed.')]),
  ('I4', 43.4, 48.3, ('larut', .4), [(0, (1078, 645, 260)), (1.6, (1078, 640, 290)), (3.2, J), (4.9, J)], [], [(43.65, 'Beberapa langkah dari situ, Raka dan Sekar tidak ikut tertawa.', "A few steps away, Raka and Sekar weren't laughing.")]),
- ('I5', 48.3, 56.9, ('potong', 0), [(0, J), (4.0, J), (6.9, (340, 868, .62)), (8.6, (345, 868, .5))], [], [(48.55, 'Sekar memegang gambar arah terbang musuh. Garisnya banyak sekali. Semuanya bertemu di satu titik.', "Sekar held a drawing of the enemy's flight paths. So many lines. All of them met at one point.")]),
+ ('I5', 48.3, 56.9, ('potong', 0), [(0, J), (3.9, J), (6.4, (320, 868, .84)), (8.6, (342, 868, .66))], [], [(48.55, 'Sekar memegang gambar arah terbang musuh. Garisnya banyak sekali. Semuanya bertemu di satu titik.', "Sekar held a drawing of the enemy's flight paths. So many lines. All of them met at one point.")]),
  ('I4b', 56.9, 62.9, ('potong', 0), [(0, (870, 560, .92)), (6.0, (875, 565, .8))], [], [(57.1, '"Jangan bilang siapa-siapa dulu soal gambar ini. Terutama ke orang-orangnya Ayah."', '"Don\'t tell anyone about this drawing yet. Especially not my father\'s people."')]),
  ('I6', 62.9, 68.6, ('potong', 0), [(0, J), (2.0, J), (5.7, (690, 860, .88))], [], [(63.2, 'Sekar melipat kertas itu, kecil sekali, dan menyelipkannya ke sepatu.', 'Sekar folded the paper very small, and slipped it into her shoe.')]),
  ('I7', 68.6, 73.6, ('larut', .5), [(0, J), (1.0, J), (5.0, (1210, 860, .84))], [], [(68.85, '"Ka... kenapa cuma dia?"', '"Raka... why only him?"')]),
@@ -168,7 +176,7 @@ H = {
 'I3': [Lt(mundur=(1.09, 1.0)), Lp('bayu', 0, [([(62, 600), (150, 565), (225, 540), (215, 590), (110, 655), (62, 645)], (228, 545)), ([(410, 500), (480, 520), (540, 610), (535, 645), (500, 630), (490, 590), (415, 520)], (405, 505))], tiup(9, 1, .5, .3, kibar=1.0, tempo=1.8), piv=(320, 705), badan=BD([(130, 424), (410, 424), (420, 560), (400, 620), (330, 640), (230, 610), (140, 580)], (330, 640), (0, dict(r=2, y=2)), (2.9, dict(r=2, y=2)), *[(round(3.1 + i * .16, 2), dict(r=-2 - (i % 2) * 1.6, y=-(i % 2) * 5)) for i in range(13)]), kunci=kt((0, dict(s=1.0, y=0)), (3.0, dict(s=1.0, y=0)), *[(round(3.1 + i * .16, 2), dict(s=1.02 + i * .002, y=(i % 2) * 3)) for i in range(13)]))],
 'I4': I4('penutup', 43.4, 4.9, []), 'I4b': I4('penutup', 56.9, 6.0, [(.3, 5.2)]),
 # semua garis bertemu di titik itu
-'I5': [Lt([([(88, 735), (465, 735), (460, 1000), (100, 1000)], None)], dict(kuat=1.2, panjang=170, tempo=.35), mundur=(1.0, 1.0)), CH(348, 868, 60, .1, .9, .4, '#ff5a3c', kunci=kt((0, dict(kuat=0)), (4.4, dict(kuat=0)), (6.6, dict(kuat=.45)), (8.6, dict(kuat=.55))))],
+'I5': [Lt(mundur=(1.0, 1.0)), Lp('dasar', 0), Lp('kawan', 0), *[Lp(f'{g}{i}', 0, kunci=kt((0, dict(a=0)), (t0 + i * .2, dict(a=0)), (t0 + i * .2 + .1, dict(a=1, lengkung='lurus')))) for g, t0 in (('a', .7), ('b', 1.9), ('c', 4.3), ('d', 5.3)) for i in range(5)], Lp('titik', 0), *[Lp(f'o{i}', 0, kunci=kt((0, dict(a=0)), (t, dict(a=0)), (t + .08, dict(a=1, lengkung='lurus')))) for i, t in enumerate((6.75, 7.1, 7.45))], CH(348, 868, 46, .1, .9, .4, '#ff5a3c', kunci=kt((0, dict(kuat=0)), (6.7, dict(kuat=0)), (7.6, dict(kuat=.3)), (8.6, dict(kuat=.34))))],
 # lipatan kertas didorong masuk ke sepatunya
 'I6': [Lt(mundur=(1.0, 1.0)), Lp('kertas', 0, piv=(696, 860), kunci=kt((0, dict(x=-14, y=-44, r=-8)), (2.2, dict(x=-10, y=-40, r=-7)), (3.4, dict(x=0, y=0, r=0)), (3.8, dict(x=0, y=0, r=0)), (4.6, dict(x=2, y=56, r=1)), (5.7, dict(x=2, y=56, r=1)))), Lp('tangan', 0, piv=(620, 800), kunci=kt((0, dict(x=-14, y=-44, r=-4)), (2.2, dict(x=-10, y=-40, r=-4)), (3.4, dict(x=0, y=0, r=0)), (3.8, dict(x=0, y=0, r=0)), (4.6, dict(x=3, y=24, r=1)), (5.0, dict(x=3, y=24, r=1)), (5.7, dict(x=-10, y=-16, r=-3)))), Lp('sepatu', 0)],
 'I7': [Lt([([(918, 940), (985, 800), (1080, 742), (1090, 800), (1060, 900), (1130, 950), (1130, 1000), (918, 1000)], None), ([(1300, 1000), (1360, 940), (1470, 890), (1505, 850), (1505, 1000)], None)], dict(kuat=4, panjang=110, tempo=.45), mundur=(1.0, 1.0), badan=[BD([(1180, 818), (1238, 818), (1238, 872), (1190, 868)], (1205, 875), (0, dict(r=0)), *[(round(.2 + i * .22, 2), dict(r=-4 * (i % 2), y=-2 * (i % 2))) for i in range(9)], (2.4, dict(r=0)), (5.0, dict(r=0))), BD([(1254, 838), (1302, 838), (1302, 880), (1256, 880)], (1280, 885), (0, dict(r=0)), *[(round(.3 + i * .24, 2), dict(r=4 * (i % 2), y=-2 * (i % 2))) for i in range(9)], (2.8, dict(r=0)), (5.0, dict(r=0)))])],
