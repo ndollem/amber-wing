@@ -78,6 +78,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Pembuka dan penutup misi 2.1 bergerak: 24 panel mengikuti rekaman final (`manga/fase-2/2.1/gerak.py`). Pita lengan Raka di halaman 2 dibetulkan lewat kode. Belum ditandai siap, menunggu penilaian pemilik game.
 - Teks CX misi 2.3 (dua halaman, 19 panel) dan 2.4 (tiga halaman, 30 panel). Gambar yang bisa dibuat dari gambar lain lewat kode tidak diminta ke CX.
 - Pembuka dan penutup misi 2.2 bergerak: 24 bidikan dari 23 panel mengikuti rekaman final (`manga/fase-2/2.2/gerak.py`). Belum ditandai siap, menunggu penilaian pemilik game.
+- Delapan cutscene pembuka dan penutup Fase 2 (2.1 sampai 2.4) diterima pemilik game dan ditandai siap di `manga/daftar-cutscene.json`, jadi bisa dipasang ke game.
 - Dua perbaikan terakhir Fase 2: garis tambahan di jari sesudah syal robek (penutup 2.3) dihapus, dan tiang serta atap aula di balik tepi keemasan (pembuka 2.4) diteruskan lurus.
 - Misi 2.4 dan penutup 2.3 dibetulkan sesudah pemeriksaan: lengan Mayor Wulan saat mencoret nama, pagar kapal yang tidak lagi ikut bergelombang, jari Bayu yang utuh, tutup pena, tangga kokpit, syal, telapak, dan ambang pintu. Bekas benda kini diisi langit atau kain yang mulus, bukan pixel terdekat.
 - Kertas Sekar di penutup misi 2.2 digambar ulang lewat kode sebagai peta situasi kaldera (`manga/fase-2/2.2/denah.py`): tiga pesawat angkut, tiga jet, dan 17 jalur musuh yang semuanya membelok ke Bayu. Jalurnya tergambar berkelompok mengikuti narator.
