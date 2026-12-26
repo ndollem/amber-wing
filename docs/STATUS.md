@@ -25,8 +25,8 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 | T3b | Desain ulang Raka dan Bayu | Opus | dikerjakan sesi T8 | **Ditolak dan dihentikan** |
 | X1 | Gaya karakter pixel, tahap 1 | Codex | `codex/karakter` | **Ditolak** |
 | X2 | Desain Raka dan Bayu, delapan gambar | Codex | `codex/desain` | **Terpilih: Raka 1 (`raka-1.png`) dan Bayu 3 (`bayu-b-1.png`)**. Disalin ke `gambar/desain/`. Berikutnya lembar acuan |
-| M1 | Cutscene manga: rencana, prompt halaman, teks narator | Sesi manga, dibuka pemilik game | `claude/dazzling-ritchie-0w5tpo` | Berjalan. Prolog dan 1.1 sudah ditulis |
-| G1 | Game per misi, di luar cutscene | Sesi terpisah, dibuka pemilik game | `claude/magical-fermat-294xt9` | Berjalan. Misi 1.2 dinilai cukup OK oleh pemilik game |
+| M1 | Cutscene manga: rencana, prompt halaman, teks narator | Sesi manga, dibuka pemilik game | `claude/dazzling-ritchie-0w5tpo` | Berjalan. Pembuka dan penutup 2.1 sampai 2.4 diterima pemilik game, sedang dipasang sesi game |
+| G1 | Game per misi, di luar cutscene | Sesi terpisah, dibuka pemilik game | `claude/magical-fermat-294xt9` | Berjalan. Misi 1.1, 1.2, 1.5, dan 2.2 sampai 2.4 diterima pemilik game. Sedang memasang cutscene Fase 2 |
 | B1 | Raka di Blender | | | **Dihentikan** |
 | T4 | Pemutar halaman manga: kamera, panel, subtitle, suara | Bagian dari M1 | | Setelah gambar uji disetujui |
 | T9 | Desain tokoh Fase 1 lain dan Pipit | Codex, prompt dari M1 | | Setelah X2 dipilih |
@@ -71,6 +71,7 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 | 2026-12-24 | Cutscene bergerak 1.1 disetujui dan terpasang di game |
 | 2026-12-25 | Misi 2.4 disetujui seperti di game: satu tugas per babak, dan adegan akhir Raka tetap 3D |
 | 2026-12-25 | Fase 1 dan 2 diselesaikan dulu, dari cutscene sampai game, sebelum Fase 3 |
+| 2026-12-26 | Kedelapan cutscene Fase 2 (pembuka dan penutup 2.1 sampai 2.4) diterima, teks naratornya final |
 
 ## Tantangan ngarai di misi cerita
 | Misi | Tantangan |
@@ -95,7 +96,6 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 - 2.3: batas ketinggian terbang dipakai sebagai batas radar musuh.
 
 ## Pertanyaan terbuka
-- Teks narator pembuka dan penutup 2.1 sampai 2.4 (`naskah/vo/2.1.md` sampai `2.4.md`): menunggu dibaca pemilik game sebelum direkam.
 - Dua prompt desain karakter beredar (`codex/PROMPT-KARAKTER-MANGA.md`).
 - Pemeriksaan penutur asli, hanya untuk ucapan asing yang ditampilkan (4.4 dan 6.3).
 - Cara mendapatkan pengisi suara dan lagu keroncong asli.
