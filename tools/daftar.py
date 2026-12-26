@@ -10,7 +10,7 @@ import manga as mg
 M, LAJU = mg.M, 8000
 MASUK = {'reveal', 'geser', 'potong', 'banting', 'zoom-cepat'}
 NAMA = {'prolog': '', 'pembuka': '-buka', 'penutup': '-tutup'}
-BELUM_DISETUJUI = {'2.1-buka', '2.1-tutup', '2.2-buka', '2.2-tutup', '2.3-buka', '2.3-tutup'}  # cutscene yang gambar dan suaranya lengkap, tetapi belum disetujui pemilik game, misalnya {'1.2-buka'}
+BELUM_DISETUJUI = {'2.1-buka', '2.1-tutup', '2.2-buka', '2.2-tutup', '2.3-buka', '2.3-tutup', '2.4-buka', '2.4-tutup'}  # cutscene yang gambar dan suaranya lengkap, tetapi belum disetujui pemilik game, misalnya {'1.2-buka'}
 JEDA_REKAMAN = 1.1  # antara dua rekaman dalam satu cutscene
 
 def ukur(png, bentuk):
