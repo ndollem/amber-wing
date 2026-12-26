@@ -8809,6 +8809,14 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-2/2.3/lapisan/A5-L-jari_kanan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A5-L-jari_kiri.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-2/2.3/lapisan/A5-L-kain.png",
      "ada": true
     },
@@ -9263,6 +9271,10 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-2/2.4/lapisan/M5-L-tetes.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-2/2.4/lapisan/M6-L-abu.png",
      "ada": true
     },
@@ -9308,6 +9320,10 @@
     },
     {
      "berkas": "manga/fase-2/2.4/lapisan/M9-L-papan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.4/lapisan/M9-L-tetes.png",
      "ada": true
     },
     {
@@ -9454,27 +9470,22 @@
     {
      "kode": "T8",
      "mulai": 12.2,
-     "selesai": 22.7,
+     "selesai": 20.3,
      "subtitle": [
       {
        "mulai": 12.5,
        "id": "Di cakrawala, pulau akademi menyala keemasan. Makin lama, makin kecil.",
        "en": "On the horizon, the academy island glowed golden. Smaller, and smaller."
-      },
-      {
-       "mulai": 20.3,
-       "id": "Sekar berdiri di samping Bayu, dan membuka telapak tangannya.",
-       "en": "Sekar stood beside Bayu, and opened her hand."
       }
      ]
     },
     {
      "kode": "T7",
-     "mulai": 22.7,
+     "mulai": 20.3,
      "selesai": 27.6,
      "subtitle": [
       {
-       "mulai": 22.7,
+       "mulai": 20.35,
        "id": "Sekar berdiri di samping Bayu, dan membuka telapak tangannya.",
        "en": "Sekar stood beside Bayu, and opened her hand."
       },
@@ -9853,6 +9864,10 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-2/2.4/lapisan/T5-L-tetes.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-2/2.4/lapisan/T6-L-latar.png",
      "ada": true
     },
@@ -9869,11 +9884,19 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-2/2.4/lapisan/T8-L-pagar.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-2/2.4/lapisan/T8-L-pulau.png",
      "ada": true
     },
     {
      "berkas": "manga/fase-2/2.4/lapisan/T9-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.4/lapisan/T9-L-tetes.png",
      "ada": true
     },
     {
