@@ -1,0 +1,72 @@
+Amber Wing, misi 2.2 "Jembatan Udara": halaman 2 dari 3, "Sarapan dulu, baru jadi pahlawan", 8 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-2/2.2/halaman-laras.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/desain/laras-kapal.png : KAPTEN LARAS (kiri bawah) dan ANAK PEREMPUAN dengan toples (kanan bawah). Kapal di bagian atas tidak dipakai.
+- manga/desain/sekar.png : SEKAR.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/raka.png : RAKA.
+- manga/acuan/pesawat/angkut.png : PESAWAT ANGKUT, dari empat sisi.
+- manga/acuan/pesawat/alap.png : JET. Hanya roda, perut, dan loreng abunya yang terlihat di sini.
+- manga/fase-1/1.5/halaman-hormat.png : GAYA GAMBAR dan energi halamannya. Tempatnya tidak dipakai.
+- manga/fase-2/2.2/tata-letak-laras.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Panels 1 to 5 are BEFORE DAWN: cold, still almost night. Smooth dark brown-violet sky without stars, thin mist near the ground, warm small lights of oil lamps. Warm light always comes from below or from the side. Never a blue sky, never a green plant.
+- Panels 6 to 8 are NOON BY THE SEA: a wide field of dry pale-gold grass, a thin strip of sea far behind it, smooth warm amber sky. Trees only far away and only with crimson leaves. Never a blue sky, never green grass.
+- CAPTAIN LARAS: exactly her sheet: about 45, sturdy, plain dark grey-violet flight suit with rolled sleeves, black hair with one grey strand in a loose low bun held by a brown claw clip. NO batik, no shawl, no cap.
+- SEKAR: exactly her sheet: round glasses, high ponytail with a green tie, red screwdriver behind her ear, violet work clothes with the green-edged tool apron. Pale sawdust in her hair.
+- THE GIRL: exactly her sheet: about 6, two short black braids, dusty pink dress, too big grey cardigan, sandals, a round glass jar with a cork lid; in the clear water one small silver fish.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, bare hands without any bandage. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- RAKA: exactly his sheet, violet flight uniform, complete red scarf, bare head, bare hands. No scar on his face. He has not slept: swollen red eyelids, messy hair.
+- THE TRANSPORT PLANE: exactly its sheet: fat olive-khaki body, a row of small lit windows, one red band around the body. No letters, no numbers.
+
+MOOD OF THIS PAGE: Panels 1 to 5: noise, warmth and stubborn humour break into the sad dark morning. Panels 6 to 8: hours later, bright, still, people who cannot believe that they have arrived.
+
+PANEL 1 (left, top, round panel). CLANG. Round panel. Camera on the asphalt under the open cargo door of the transport plane, looking straight up, extreme wide lens, tilted 12 degrees. A heavy steel wrench falls directly toward us, huge and complete, turning. Far above it, small, SEKAR's startled face and one open hand, stretched after it, leaning out of the bright warm doorway. Dark olive smooth hull around the door.
+MOVES: the wrench, complete, over plain dark; SEKAR's head with the arm, as one piece.
+
+PANEL 2 (centre, top, slanted panel). BIGGER THAN SHE IS. Camera at the foot of a short metal ladder, wide lens, looking up, tilted 9 degrees. SEKAR comes down backwards and drags a dented steel toolbox, bigger than her own body, with both hands on its handle, arms complete and stretched, one foot on a step, one in the air. She looks at us over her shoulder: out of breath, hair full of pale sawdust, glasses crooked, mouth open in the middle of a scolding, not to be stopped. Behind her the warm light of the cabin as one plain bright surface.
+MOVES: SEKAR, complete; the toolbox with both hands; her ponytail; some flakes of sawdust.
+
+PANEL 3 (right, top, slanted panel). ONE HUNDRED TWELVE. Camera high over the queue at the plane's door, close, looking down along the row. CAPTAIN LARAS's bare hand and forearm with rolled sleeve reach in from the upper right; her flat palm is one finger's width above the hair of a small boy who squints up at it, half afraid, half pleased. Before him an old woman in a headscarf, already counted; behind him THE GIRL with her two braids and the jar. Clear gaps of dark between the three heads.
+MOVES: LARAS's hand with forearm, as one piece; each of the three heads, separately.
+
+PANEL 4 (left, middle, slanted panel). MOTHER HEN. The biggest and warmest panel. Camera on the ground in front of the open side door of the transport plane, looking up, wide lens. CAPTAIN LARAS stands in the door, one hand on the frame, whole arm, the other hand still flat in the air at child height because she must not lose count. She has just turned her face down to us: one eyebrow up, amused and worried at the same time, mouth open in the middle of a sentence. Behind her the cabin as one plain bright golden surface with a few dark heads of seated passengers at the bottom. LEFT: olive hull with one red band. In the lower left corner in FRONT, dark, seen from behind: RAKA's hair and scarf and BAYU's cap, looking up to her.
+MOVES: LARAS's head; her counting hand with forearm, as one piece; her body; the two dark heads in FRONT, separately.
+
+PANEL 5 (right, middle, slanted panel). THE FIRST LINE OF LIGHT. Very wide, far and calm. The black smooth outline of a volcano's crater rim, long and low, with a thin plume of steam on one side; exactly along the rim runs one thin glowing orange line, above it plain dark brown-violet sky. In FRONT, tiny, three fat transport planes and a handful of lamp points in the mist.
+MOVES: the glowing line along the rim; the plume of steam, with a free end; two flat bands of mist.
+
+PANEL 6 (left, bottom, slanted panel). GROUND. A jump in time: noon by the sea. Camera flat in dry pale-gold grass, extreme close-up. An old wrinkled hand with a plain ring is about to touch the ground, palm down, fingers spread, one finger's width above short dry grass, whole hand and wrist in a worn sleeve. Behind it, blurred and plain, the knees of someone kneeling. Bright warm light.
+MOVES: the hand with wrist, as one piece; the blades of grass in FRONT, separately.
+
+PANEL 7 (centre, bottom, slanted panel). SHE FINDS HIM. Camera at the eye height of a six-year-old, over THE GIRL's shoulder: her two braids and one ear in FRONT at the right, blurred and dark. BEFORE her BAYU sits in the grass leaning against the big black wheel of his jet, legs stretched, arms hanging over his knees, both hands complete, chin on his chest, mouth tired. He has not noticed her yet. Above him only the smooth grey belly of the jet with camouflage. Plain amber sky at the side.
+MOVES: THE GIRL's head with braids; BAYU's head with cap; the two ear flaps; his body.
+
+PANEL 8 (right, bottom, slanted panel). TWO OF HER. Extreme close-up of BAYU's two big round goggle lenses, straight from the front; worn brass rims, leather, the bridge of his nose, a little sweat on smooth skin. In EACH lens the same small bent reflection: THE GIRL with her two braids, leaning close, serious and curious, jar in her arms, warm sky behind her. The lenses show only these reflections: his eyes are NOT visible.
+MOVES: the reflection of the girl in each lens, each complete with plain sky around it.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 8, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, tangan atau kaki salah atau tidak tersambung ke badannya, mata Bayu terlihat, Kapten Laras memakai batik, atau langitnya biru. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-2/2.2/halaman-laras.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
