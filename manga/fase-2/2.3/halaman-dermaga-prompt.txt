@@ -1,0 +1,68 @@
+Amber Wing, misi 2.3 "Labirin Batu": halaman 1 dari 2, "Goyang tiga kali", 9 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-2/2.3/halaman-dermaga.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/desain/raka.png : RAKA.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/acuan/pesawat/walet.png : JET pelampung, dari empat sisi. Ini milik BAYU. Milik RAKA sama persis, hanya warna aksen ambernya menjadi merah.
+- manga/fase-2/2.2/halaman-laras.png : GAYA GAMBAR dan energi halamannya. Tempat dan tokohnya tidak dipakai.
+- manga/fase-2/2.3/tata-letak-dermaga.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- THE ISLANDS: Raja Ampat, hundreds of steep pale-grey stone islands like teeth, tops covered with crimson leaves, never green. Smooth clear teal water. Smooth warm amber morning sky without clouds, never blue.
+- RAKA: exactly his sheet, violet flight uniform, messy hair, bare hands. No scar on his face. Complete long red scarf.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform with amber collar edge, amber band on his LEFT upper arm. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands. Bare hands, no bandage.
+- THE JETS: exactly the aircraft of the sheet: slim, long pointed nose, dark blue back with a zigzag lower edge, two white floats under the belly, no missiles. BAYU accent colour amber, RAKA accent colour red. No letters, no numbers.
+
+MOOD OF THIS PAGE: A quiet morning between two friends in the middle of a war. Light, funny, open; only panel 6 is serious.
+
+PANEL 1 (left, top, slanted panel). HALF UNDER WATER. Camera exactly at the water line, wide lens. The LOWER half is under water: three small silver-violet fish in FRONT, separate from each other, and the smooth white float of a jet hanging down from above, clear teal water behind. The UPPER half is above water: two steep stone islands with crimson tops, plain amber sky. One wavy clean line of water runs across the middle.
+MOVES: each fish, over plain water; the float; the water line.
+
+PANEL 2 (centre, top, slanted panel). TOO PEACEFUL. The biggest panel. Camera low at the end of a wooden pier, wide lens. The planks run from the lower border into the depth. At the end, LEFT and RIGHT of the pier, float the two slim jets on their floats, each complete: LEFT the red one, RIGHT the amber one, noses toward the open water. Behind them a gate of stone islands with crimson tops. The amber sky lies as one smooth mirror on the teal water. Nobody there.
+MOVES: each jet, complete, over smooth water; its reflection below it.
+
+PANEL 3 (right, top, slanted panel). THE CHARCOAL MAP. Camera straight above the pale planks. RAKA's bare right hand with forearm comes in from the RIGHT border, a stub of charcoal between thumb and two fingers. On the wood: one long winding black line between small rough ovals and, at its end, three circles; the charcoal touches the third circle, which is not quite closed. No letters, no numbers. One end of the red scarf hangs in at the upper corner.
+MOVES: the hand with charcoal and forearm, as one piece, over smooth wood; the scarf end.
+
+PANEL 4 (left, middle, slanted panel). HE POINTS WITH HIS BREAKFAST. Camera close to the planks, looking up, tilted 8 degrees. In FRONT, large: BAYU's bare right hand holds a half eaten violet sweet potato like a pointer, its tip one finger's width above the drawing, hand and forearm complete, two crumbs falling. ABOVE it BAYU's face, cheeks full, one side of the mouth chewing, a crumb on the amber collar edge, honestly puzzled. Plain amber sky.
+MOVES: the hand with the potato, as one piece; his head with cap; his jaw, so keep smooth skin around the mouth; the two ear flaps.
+
+PANEL 5 (centre, middle, slanted panel). I'M HERE. This composition returns later in the story, so follow it exactly. Camera on the planks looking up, wide lens, NOT tilted. RAKA stands LEFT of the centre, facing us, seen down to the knees, both arms stretched out straight to the sides like the wings of an airplane, hands flat and open, both arms complete from shoulder to fingertips. The low sun stands directly behind his right shoulder, which is the shoulder on OUR left. Red scarf blowing to our right. Half a grin, a little embarrassed. The whole right half behind his arm is plain amber sky.
+MOVES: RAKA, complete, with both arms and scarf as one piece, he will tilt left, right, left; the scarf end.
+
+PANEL 6 (right, middle, slanted panel). SUDDENLY SERIOUS. Extreme close-up of RAKA, straight from the front, forehead to chin. The grin is gone. Steady eyes looking directly at us, eyebrows slightly raised in the middle, lips just closing after a promise. Wind in three strands of hair. Red scarf at the lower border. Plain amber sky.
+MOVES: his head; the three strands of hair; his lower jaw.
+
+PANEL 7 (left, bottom, slanted panel). THE WRONG WAY. Camera above the planks, looking down at the ground only. Two long clean violet shadows of two people with outstretched arms lie side by side on the pale smooth wood, both complete, with a clear gap between them: the LEFT one with messy hair and a scarf leans to the left, the RIGHT one with a cap and two flaps leans to the right. At the lower border only the tips of two pairs of boots.
+MOVES: each shadow, complete, over smooth wood.
+
+PANEL 8 (centre, bottom, round panel). LIKE THIS. Round panel, close, from slightly below. RAKA, biting back a laugh, cheeks puffed, eyes narrow, taps BAYU's outstretched arm from below with his flat bare right hand, whole hand and forearm, one finger's width before the touch. BAYU, arms still spread, head turned to him, mouth a small offended line. Plain amber sky between them.
+MOVES: RAKA's hand with forearm, as one piece; RAKA's head; BAYU's outstretched arm, as one piece from the shoulder; BAYU's head.
+
+PANEL 9 (right, bottom, slanted panel). TWO AIRPLANES. Very far, level, calm. The thin line of the pier over the wide smooth water; at its end, tiny and complete, two people with outstretched arms, now both tilted the same way, and beside them the two jets. Huge stone islands with crimson tops left and right, much plain amber sky.
+MOVES: each of the two tiny people, over plain sky; the two jets; the ripples around the floats.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 9, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, tangan atau kaki salah atau tidak tersambung ke badannya, mata Bayu terlihat, di panel 5 Raka tidak di kiri atau mataharinya tidak di balik bahu yang di kiri kita, atau langitnya biru. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-2/2.3/halaman-dermaga.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

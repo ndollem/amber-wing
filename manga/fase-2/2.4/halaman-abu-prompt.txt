@@ -1,0 +1,75 @@
+Amber Wing, misi 2.4 "Elang": halaman 1 dari 3, "Empat puluh menit", 10 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-2/2.4/halaman-abu.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/desain/wulan-marsekal.png : MAYOR WULAN, separuh kiri. Marsekal tidak dipakai.
+- manga/desain/raka.png : RAKA.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/togar.png : TOGAR.
+- manga/acuan/damar-dari-game.png : rupa DAMAR, zat keemasan itu.
+- manga/fase-2/2.2/halaman-laras.png : GAYA GAMBAR dan energi halamannya. Tempatnya tidak dipakai.
+- manga/fase-2/2.4/tata-letak-abu.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- ASH AT DUSK: the academy pier in the evening, all lamps out. Smooth dull red-brown sky, soft pale ash flakes falling like snow, drawn as separate small flakes. The light is orange and comes from the shore. No fire, no flames. Never a blue sky, never green plants.
+- MAYOR WULAN: exactly her sheet, uniform dusty with ash, one strand loose from her tight bun, the same brown clipboard.
+- RAKA: exactly his sheet, violet flight uniform, only a SHORT red scarf around his neck, messy hair, no helmet. No scar on his face.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm. His LEFT hand is wrapped in a strip of red scarf, in every panel where it is visible. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- TOGAR: exactly his sheet, violet uniform.
+- THE AMBER: exactly the substance of the attached game picture, but here slow and creeping, not a wave.
+
+MOOD OF THIS PAGE: Everyone races against a clock nobody can hear. Short breaths, crowded, orange and grey. Panels 5 and 9 stand still.
+
+PANEL 1 (left, top, slanted panel). ASH. Camera flat on the smooth boards of the pier, extreme close-up. In FRONT two small children's sandals with bare feet and the striped hem of pajama trousers, dusted with pale ash, one foot half a step ahead, both complete to the shin. Three large ash flakes in the air. Behind, blurred and plain, more small legs in a row.
+MOVES: the front foot with leg, as one piece from the shin; each ash flake; the blurred row.
+
+PANEL 2 (centre, top, slanted panel). THE HALL. The biggest panel. Camera low at the foot of the hill, steep wide lens, tilted 8 degrees. The tall academy hall with its wide roof towers against the plain red-brown sky. Its LEFT half is already covered by thick glowing amber that has crept up from the ground, clear like honey, with bright veins and a few sharp upper points; its RIGHT half is still dark grey-violet stone with dead windows. The edge between both runs crooked and clean through the middle. Ash flakes. In FRONT at the lower border the dark heads of small cadets in a row.
+MOVES: the creeping front edge of the amber; the row of heads, as one piece; the ash.
+
+PANEL 3 (right, top, slanted panel). ONE ON EACH ARM. Camera in front of him at chest height, wide lens, tilted 9 degrees. TOGAR pushes toward us through the crowd, a small child in pajamas on each arm, his big arms complete around them, both children complete to the feet: one clings to his collar, the other sleeps on his shoulder. TOGAR's mouth is open, telling them something cheerful, while his eyes are full of fear. Dark blurred cadets at both borders, plain sky behind.
+MOVES: TOGAR with both children, as one piece; the head of the waking child; the blurred cadets left and right, each as one piece.
+
+PANEL 4 (left, middle, slanted panel). CROSSED OUT. Extreme close-up. MAYOR WULAN's bare right hand, whole hand and wrist, draws a pen through a line on a list; above it five lines already crossed out, below it four still clean. The names are only thin wavy unreadable strokes, never letters. One flake of ash on the paper.
+MOVES: the hand with the pen, as one piece, over plain paper; the ash flake.
+
+PANEL 5 (left, middle, round panel). SHE DOES NOT LOOK UP. Round panel, close, camera just below the upper edge of the clipboard, which fills the lower third as one plain brown board. Above it MAYOR WULAN's eyes and forehead: lids lowered to the list, eyebrows tight; at the inner corner of one eye the shine of a tear she would never admit. Plain dull sky.
+MOVES: her head; the clipboard with four fingertips on its edge, as one piece; the loose strand.
+
+PANEL 6 (centre, middle, slanted panel). TWO HOURS LATE. Camera low on the pier, extreme wide lens, tilted 11 degrees. RAKA and BAYU run straight toward us, a clear gap between them, both complete: RAKA LEFT and closer, one arm pumping huge in FRONT, mouth gasping; BAYU RIGHT, ear flaps flying, his LEFT hand with the red bandage swinging forward, clearly visible. Behind them the straight empty pier and the plain red-brown sky with ash.
+MOVES: RAKA, complete; BAYU, complete; the ear flaps; the ash.
+
+PANEL 7 (right, middle, slanted panel). THEY'RE COMING. Camera at the height of his knees looking up. RAKA bent double, both hands on his knees, arms complete, sweat and ash on his face, looking up from under his hair, mouth wide open between two breaths. Short red scarf hanging straight down. Plain sky.
+MOVES: his head; his shoulders with arms, breathing; the scarf end; two drops of sweat.
+
+PANEL 8 (left, bottom, slanted panel). FORTY MINUTES. Extreme wide lens. FRONT LEFT, huge: MAYOR WULAN's raised left wrist with a plain old steel wristwatch, whole hand and forearm; the dial has only strokes and two hands, no numbers. BACK, small, along the pier: three grey ferries, each with a half empty deck and one row of tiny children climbing a gangway. Smooth dark water, plain sky.
+MOVES: the wrist with the watch, as one piece; each of the three ferries; the row of tiny children.
+
+PANEL 9 (centre, bottom, slanted panel). SHE LOWERS THE CLIPBOARD. Portrait at eye level, close, only the horizon tilted 5 degrees. MAYOR WULAN has lowered the clipboard to her chest, both hands on it, complete. For the first time we see her whole face without the mask: tired, honest, eyes wet and steady, mouth open to say something no officer may say. Ash in her hair. Plain sky.
+MOVES: her head; the clipboard with both hands, as one piece; the loose strand; the ash.
+
+PANEL 10 (right, bottom, slanted panel). NO ORDER NEEDED. Camera behind and beside RAKA, wide lens, tilted 8 degrees. FRONT RIGHT, large, cut by the border: RAKA's shoulder and turned head; he is already walking away toward the right, half a grin over his shoulder, eyes warm. BACK LEFT, smaller: BAYU standing on the pier, chin up, red bandage on his LEFT hand, about to follow, and MAYOR WULAN beside him.
+MOVES: RAKA's head and shoulder, as one piece; BAYU; MAYOR WULAN; the short scarf end.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 10, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, tangan atau kaki salah atau tidak tersambung ke badannya, mata Bayu terlihat, ada tulisan atau angka yang terbaca, balutan merahnya di tangan kanan Bayu, atau langitnya biru. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-2/2.4/halaman-abu.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

@@ -76,6 +76,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Teks CX halaman manga misi 2.1, pembuka dan penutup: tiga halaman, 24 panel (`manga/fase-2/2.1/KIRIM-KE-CX.txt`).
 - Halaman 1 misi 2.1 digabung lewat kode (`manga/fase-2/2.1/perbaiki.py`), teks CX misi 2.2 siap: tiga halaman, 23 panel (`manga/fase-2/2.2/KIRIM-KE-CX.txt`), dan semua lembar acuan pesawat disamakan dengan versi terbaru dari game.
 - Pembuka dan penutup misi 2.1 bergerak: 24 panel mengikuti rekaman final (`manga/fase-2/2.1/gerak.py`). Pita lengan Raka di halaman 2 dibetulkan lewat kode. Belum ditandai siap, menunggu penilaian pemilik game.
+- Teks CX misi 2.3 (dua halaman, 19 panel) dan 2.4 (tiga halaman, 30 panel). Gambar yang bisa dibuat dari gambar lain lewat kode tidak diminta ke CX.
 - Adegan Gilang: cat jetnya disamakan dengan game (Gilang abu polos bersirip kuning, Togar biru) lewat `manga/gerak/cat.py`. Gerakannya tetap. Ujung sirip yang tertinggal di langit pada panel terakhir kini ikut terbang.
 - Tiga usulan logo baru dari ide "menembus cincin", sebagai vektor halus yang digambar kode (`manga/logo/vektor.py`, hasil SVG di `manga/logo/vektor/`). Belum dipilih, belum dipasang.
 - Teks gambar misi 1.2 ditulis ulang menjadi tiga halaman manga dinamis dengan kamera dan ekspresi per panel (`tools/halaman_cx.py`). Menunggu lembar Mayor Wulan.

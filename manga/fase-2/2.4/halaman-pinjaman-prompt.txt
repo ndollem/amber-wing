@@ -1,0 +1,75 @@
+Amber Wing, misi 2.4 "Elang": halaman 3 dari 3, "Lampu yang tetap menyala", 10 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-2/2.4/halaman-pinjaman.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/sekar.png : SEKAR.
+- manga/desain/wulan-marsekal.png : MAYOR WULAN, separuh kiri. Marsekal tidak dipakai.
+- manga/fase-1/1.2/halaman-gudang.png : AULA dengan papan nilai (panel lebar di baris bawah): sederet lampu hijau bulat dan satu lampu amber besar di ujung kanan.
+- manga/acuan/damar-dari-game.png : rupa DAMAR, zat keemasan itu.
+- manga/fase-2/2.2/halaman-kopi.png : GAYA GAMBAR, malam, dan wajah yang lelah. Tempatnya tidak dipakai.
+- manga/fase-2/2.4/tata-letak-pinjaman.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Panels 1 to 8 are THE DECK AT NIGHT: the wide dark flight deck of a warship on the open sea, smooth deck, plain rail, near-black violet sky without stars, black smooth water. Only weak warm light. No aircraft in the picture.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm. His LEFT hand is wrapped in a strip of red scarf, in every panel where it is visible. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- SEKAR: exactly her sheet: round glasses, high ponytail with a green tie, violet work clothes with the green-edged tool apron.
+- MAYOR WULAN: exactly her sheet, uniform dusty with ash, one strand loose from her tight bun, the same brown clipboard.
+- THE BADGE: a small golden eagle-wing pin, the one on the chest in RAKA's sheet.
+- THE HALL (panels 9 and 10): the hall and the board of the attached page, now abandoned and enclosed in still, clear, dark amber.
+
+MOOD OF THIS PAGE: Grief held in with great restraint, small gestures, much darkness. The last two panels are hushed and mysterious, with one quiet promise.
+
+PANEL 1 (left, top, slanted panel). ONE DROP. Extreme close-up of BAYU from below and the side: worn rim of one goggle, cheek, closed mouth pulled down at the corner. One clear drop has run from under the rim and hangs at his chin. The lens shows only one far golden point. His eye is NOT visible. Plain dark sky.
+MOVES: the drop, over smooth skin; the corner of his mouth; one ear flap.
+
+PANEL 2 (centre, top, slanted panel). THREE TRIES. Extreme close-up of BAYU's chest: smooth violet cloth, the closed photo pocket below. SEKAR's two bare hands, oil under the nails, whole hands and wrists, hold the golden eagle badge above the pocket; the open needle points at the cloth, one finger's width away. The fingers shake.
+MOVES: SEKAR's right hand with the badge and needle, as one piece, over smooth cloth; her left hand with a fold of cloth; his chest, breathing.
+
+PANEL 3 (right, top, slanted panel). HE SAW THE RING. Close view of BAYU from the side and slightly behind, wide lens: cap, ear flap, goggles turned away, mouth barely open, almost whispering. The golden badge now shines on his chest. RIGHT, a wide plain dark sea with nothing in it.
+MOVES: his head with cap; his lower jaw; the ear flap; the badge's highlight.
+
+PANEL 4 (left, middle, slanted panel). WHEN IT IS THE END. From behind, medium. SEKAR leans her head against BAYU's right upper arm; both from the waist up, complete, close together. Her ponytail falls over his sleeve. Before them only the dark sea and far away one tiny golden point.
+MOVES: SEKAR's head; the ponytail; BAYU's head, he will shake it once; the golden point.
+
+PANEL 5 (centre, middle, round panel). THE CAP OF THE PEN. Round panel, extreme close-up. MAYOR WULAN's two bare hands, whole hands with wrists: the right one holds the pen, the left one its cap, one finger's width before it closes. Behind them, blurred, the pale paper on her knees.
+MOVES: the left hand with the cap, as one piece; the right hand with the pen, as one piece.
+
+PANEL 6 (centre, middle, slanted panel). ONE NAME. Camera straight above the clipboard on her knees. A full list: every line is crossed out except ONE in the middle. The names are only thin wavy unreadable strokes, never letters. The tip of the pen, held by her right hand, whole hand and wrist from the lower right, touches the beginning of the clean line; a small round spot of ink has begun to spread there.
+MOVES: the hand with the pen, as one piece, over plain paper; the spot of ink, which will grow, so keep plain paper around it.
+
+PANEL 7 (right, middle, slanted panel). SHE DOES NOT TURN AROUND. Medium shot from the side, camera low, tilted 6 degrees. MAYOR WULAN sits on a wooden crate, straight back, clipboard closed on her lap, both hands on it, eyes on the dark sea before her, mouth dry and formal, speaking. The light of one weak lamp behind her. LEFT of her much plain dark sky.
+MOVES: her head; her lower jaw; the loose strand; her shoulders, breathing.
+
+PANEL 8 (left, bottom, slanted panel). EXACTLY AS IT IS. Portrait of BAYU at eye level, from the chest up. He has turned his head toward us: mouth closed, not smiling, but no longer lost; the golden eagle badge on his chest catches one bright spark. Red bandage on the LEFT hand resting at the badge, whole hand. Plain dark sky.
+MOVES: his head with cap; the ear flaps; the hand, as one piece; the spark on the badge.
+
+PANEL 9 (centre, bottom, slanted panel). THE HALL REMEMBERS. The biggest panel. Camera flat on the floor in the middle of the dark hall, wide lens, perfectly symmetrical, absolutely still. The whole room is filled with clear dark amber like honey-coloured glass; floating motionless inside it: a fallen chair, sheets of paper, dust. At the far end, straight on, the wide grade board: ONE straight row of exactly twenty round green lamps, all lit, evenly spaced with plain dark board around each, and at the RIGHT end, a little apart, ONE single RED lamp. No letters, no numbers, nobody.
+MOVES: each green lamp with its small glow, one by one, so keep plain dark board between them; the red lamp; the dust.
+
+PANEL 10 (right, bottom, round panel). ONE LIGHT. Round panel, extreme close-up of the single RED lamp on the board: a round glass dome in a worn brass ring, glowing deep red, one crack in the glass, clear amber in front of it like thick glass, plain dark board around it. LEFT border: the edge of a green lamp that is already dark.
+MOVES: the red glass, which will change its colour, so give it one smooth round shape; its glow on the dark board.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 10, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, tangan atau kaki salah atau tidak tersambung ke badannya, mata Bayu terlihat, jumlah lampu hijaunya jauh dari dua puluh, lampu merahnya tidak ada, atau ada tulisan yang terbaca. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-2/2.4/halaman-pinjaman.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

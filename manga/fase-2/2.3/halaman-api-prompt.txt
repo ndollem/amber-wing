@@ -1,0 +1,71 @@
+Amber Wing, misi 2.3 "Labirin Batu": halaman 2 dari 2, "Syal yang dibelah dua", 10 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-2/2.3/halaman-api.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/desain/raka.png : RAKA.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/acuan/pesawat/walet.png : JET pelampung, dari empat sisi. Ini milik BAYU. Milik RAKA sama persis, hanya warna aksen ambernya menjadi merah.
+- manga/fase-2/2.2/halaman-kopi.png : GAYA GAMBAR, malam yang hangat, dan rupa RAKA serta BAYU yang lelah. Tempatnya tidak dipakai.
+- manga/fase-2/2.3/tata-letak-api.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- THE BEACH AT NIGHT: a tiny pale sand beach between two black rocks. Smooth golden-brown night sky without a single star. The only light is a small campfire behind a half ring of stones, warm from below. Never a blue sky, never green plants. Panel 4 is the only exception: a memory at dusk.
+- RAKA: exactly his sheet, violet flight uniform, messy hair, bare hands. No scar on his face. Red scarf complete until panel 5; from panel 7 on only a SHORT half of it around his neck.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform with amber collar edge, amber band on his LEFT upper arm. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands. Bare hands. The wound is in his LEFT palm; from panel 7 on the LEFT hand is wrapped in the other half of the red scarf.
+- THE JETS: exactly the aircraft of the sheet: slim, long pointed nose, dark blue back with a zigzag lower edge, two white floats under the belly, no missiles. BAYU accent colour amber, RAKA accent colour red. No letters, no numbers. Only panel 1, tiny.
+
+MOOD OF THIS PAGE: A campfire talk at the end of a dangerous day: low voices, warm faces, much darkness. The last picture is calm and cold.
+
+PANEL 1 (left, top, slanted panel). A BEACH AS BIG AS A VOLLEYBALL COURT. Camera in the air, rather low, looking steeply down. Between black rocks one small pale beach like a coin; on it one tiny point of fire behind stones, two tiny people beside it, and at the edge of the water BAYU's slim jet with amber accents on its floats. Black smooth water all around.
+MOVES: the point of fire with its glow, over plain sand; the jet; one line of foam along the beach.
+
+PANEL 2 (centre, top, slanted panel). THEIR LAST WATER. Close-up at the height of the hands. BAYU's LEFT hand, palm up, a cut across the palm with a little blood, whole hand and forearm from the LEFT border. From the RIGHT RAKA's bare hand tilts a dented metal bottle; one clean thin stream of water falls into the palm. Firelight from below on skin and metal. Plain dark behind.
+MOVES: RAKA's hand with the bottle, as one piece; the stream; BAYU's hand, as one piece; three drops.
+
+PANEL 3 (right, top, slanted panel). HE REMEMBERS. Extreme close-up of RAKA's eyes and the bridge of his nose, turned a little to the LEFT, hair hanging in front. In both eyes the same small flame is mirrored. Lids slightly lowered, a sad softness; the skin warm from below. Plain dark behind.
+MOVES: the flame in each eye, over the plain dark iris; two strands of hair; his head.
+
+PANEL 4 (left, middle, slanted panel). COME HOME. A memory in warmer, softer colours. Camera below a hill at dusk, looking up a narrow path. On top one simple wooden house with a red tiled roof, dark violet against a plain orange-brown evening sky. Beside its door one single bright porch lamp on a small bracket, round and complete, the brightest thing in the picture, its light lying on the wall and the steps. In FRONT, small, from behind, a boy of eight with messy hair who has stopped running. No other light, no person in the door.
+MOVES: the lamp with its light, it will be switched off and on, so keep the wall around it plain; the boy, complete.
+
+PANEL 5 (left, middle, round panel). THE TEAR. Round panel, extreme close-up. RAKA's two bare hands, whole hands with wrists, pull a red woollen scarf apart in the middle; the tear is half way through, a jagged gap of plain dark between the halves, seven single threads still stretched across it, two already snapped. Firelight from below.
+MOVES: the left half with hand, as one piece; the right half with hand, as one piece; the threads.
+
+PANEL 6 (centre, middle, slanted panel). DON'T. Camera at RAKA's eyes, looking at BAYU across the fire, tilted 9 degrees. BAYU pulls his wounded LEFT hand back to his chest, whole hand and forearm, fingers curled; the other hand is raised against us, palm open. Mouth open, shoulders up, really shocked. Firelight fills both goggle lenses; his eyes are NOT visible. Plain dark behind him.
+MOVES: the raised hand with forearm, as one piece; the wounded hand with forearm, as one piece; his head with cap; the ear flaps.
+
+PANEL 7 (right, middle, slanted panel). TWO HALVES. Medium two-shot across the campfire, camera low, wide lens. LEFT BAYU, his LEFT hand wrapped in one half of the red scarf, his right fingers just pulling the knot straight, both hands complete. RIGHT RAKA, sitting cross-legged, ties the other half, now short, around his own neck with both hands, looking down at it with half a smile. Between them the small fire behind stones, plain dark above it.
+MOVES: BAYU's right hand at the knot, as one piece; RAKA's two hands with the scarf ends; each head; the fire.
+
+PANEL 8 (left, bottom, slanted panel). EASIER TO SAY TO THE SKY. Camera straight above. RAKA lies on his back in the pale sand, seen from the waist up, both hands under his head, elbows wide, short red scarf half on the sand, eyes open and looking straight up past us, unguarded, lips parted in the middle of a confession. Warm firelight only from the RIGHT border, where two stones and the edge of the fire are visible. Smooth sand around him.
+MOVES: his head; his chest, breathing; his lower jaw; the firelight at the edge.
+
+PANEL 9 (centre, bottom, slanted panel). NOT SO LOUD. Close two-shot, tilted 7 degrees. RIGHT RAKA has sat up and presses his own bare hand over his mouth, whole hand and forearm, eyes squeezed shut, tears of laughter, shoulders shaking. LEFT BAYU laughs too, quiet and crooked, chin down, his bandaged red LEFT hand held against his ribs. Firelight on both, plain dark between and behind them.
+MOVES: RAKA's head with the hand, as one piece; RAKA's shoulders; BAYU's head with cap; BAYU's shoulders.
+
+PANEL 10 (right, bottom, slanted panel). SOMETHING SEES THEM. The last picture. Camera extremely high, looking straight down, perfectly level and still, everything bathed in calm translucent amber. A dark smooth sea with many black islands like crumbs; in the exact centre one pale speck of beach with one tiny warm point of fire and two dots beside it. Beautiful and very cold. Nothing explains who is watching: no object, no shadow, no frame.
+MOVES: the point of fire; two thin flat veils of haze, which will drift over the sea.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 10, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, tangan atau kaki salah atau tidak tersambung ke badannya, mata Bayu terlihat, balutan merahnya di tangan kanan Bayu, ada bintang di langit, atau ada benda yang mengintip di panel terakhir. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-2/2.3/halaman-api.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

@@ -73,3 +73,23 @@ def buat(folder, halaman):
             for g, w in ((d, '#b9b6c4'), (e, '#ffd766' if luas[i] == max(luas) else ('#8fb7c9', '#a99bc9')[i % 2])): g.polygon(q, fill=w); g.line(q + q[:2], fill='#1c1e39', width=6, joint='curve')
             x, y = sum(z for z, _ in q) / len(q), sum(z for _, z in q) / len(q); e.text((x, y - 34), str(i + 1), font=F(46), fill='#1c1e39', anchor='mm'); e.multiline_text((x, y + 34), f'{cat}\n[HP {round(luas[i])} px]', font=F(17), fill='#1c1e39', anchor='mm', align='center')
         a.save(f'{folder}/tata-letak-{nama}.png'); s.save(f'{folder}/sketsa-{nama}.png'); t = teks(jalan, nama, h, f'halaman {no} dari {len(halaman)}'); open(f'{folder}/halaman-{nama}-prompt.txt', 'w').write(t); print(nama, len(h['panel']), 'panel', [round(x) for x in luas], len(t), 'huruf')
+
+def kirim(folder, hal, judul):
+    """KIRIM-KE-CX.txt: pengantar, urutan gambar, dan aturan hemat"""
+    R = os.path.relpath(folder, AKAR); k = list(hal); n = [f'GAMBAR {i}, setelah aku menulis "lanjut": {R}/halaman-{q}-prompt.txt -> {R}/halaman-{q}.png' for i, q in enumerate(k, 1)][1:]
+    open(f'{folder}/KIRIM-KE-CX.txt', 'w').write(f'''Amber Wing, {judul}: {len(hal)} halaman manga dinamis, {sum(len(h['panel']) for h in hal.values())} panel.
+
+BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+Kalau push ditolak karena sesi lain sudah lebih dulu, gabungkan origin/codex/manga lalu push lagi. Jangan force push. Jangan menyentuh folder misi lain.
+
+GAMBAR 1, kerjakan ini saja: {R}/halaman-{k[0]}-prompt.txt -> {R}/halaman-{k[0]}.png
+Lalu BERHENTI dan tunjukkan gambarnya. Tunggu penilaianku.
+
+Gambar berikutnya satu per satu, dan berhenti lagi sesudah tiap gambar:
+{chr(10).join(n)}
+
+ATURAN
+- Jangan buang token untuk membuat gambar yang sudah ada sumber atau acuannya. Semua tokoh dan pesawat sudah punya acuan: pakai, jangan dibuat ulang.
+- Satu gambar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.
+- Baca hanya berkas ini, berkas prompt gambar yang dikerjakan, dan gambar acuannya.
+''')
