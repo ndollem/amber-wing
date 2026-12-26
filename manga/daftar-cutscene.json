@@ -6723,7 +6723,7 @@
     {
      "kode": "K2",
      "mulai": 55.9,
-     "selesai": 63.65,
+     "selesai": 64.7,
      "subtitle": [
       {
        "mulai": 56.1,
@@ -6734,16 +6734,21 @@
        "mulai": 59.75,
        "id": "\"Mayor, saya kan sudah gugur. Saya belum boleh...\"",
        "en": "\"Major, I failed, remember? I'm not cleared to...\""
+      },
+      {
+       "mulai": 63.7,
+       "id": "Mayor Wulan merobek map itu menjadi dua. Tanpa berkedip.",
+       "en": "Major Wulan tore the folder in two. She didn't even blink."
       }
      ]
     },
     {
      "kode": "K3",
-     "mulai": 63.65,
+     "mulai": 64.7,
      "selesai": 67.6,
      "subtitle": [
       {
-       "mulai": 63.7,
+       "mulai": 64.7,
        "id": "Mayor Wulan merobek map itu menjadi dua. Tanpa berkedip.",
        "en": "Major Wulan tore the folder in two. She didn't even blink."
       }
@@ -6870,6 +6875,10 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-2/2.1/lapisan/K2-L-bayu.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-2/2.1/lapisan/K2-L-latar.png",
      "ada": true
     },
@@ -6878,23 +6887,11 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-2/2.1/lapisan/K3-L-ka.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1/lapisan/K3-L-ki.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-2/2.1/lapisan/K3-L-latar.png",
      "ada": true
     },
     {
      "berkas": "manga/fase-2/2.1/lapisan/K3-L-serpih.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1/lapisan/K3-L-tengah.png",
      "ada": true
     },
     {
@@ -6994,6 +6991,10 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-2/2.1/lapisan/S3-L-bayang.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-2/2.1/lapisan/S3-L-kapal.png",
      "ada": true
     },
@@ -7050,7 +7051,7 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-2/2.1/lapisan/peta-K2-L-latar.png",
+     "berkas": "manga/fase-2/2.1/lapisan/peta-K2-L-bayu.png",
      "ada": true
     },
     {
@@ -7099,6 +7100,10 @@
     },
     {
      "berkas": "manga/fase-2/2.1/lapisan/peta-S2-L-kakek.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.1/lapisan/peta-S3-L-latar.png",
      "ada": true
     },
     {
@@ -7309,6 +7314,10 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-2/2.1/lapisan/L6-L-bayu.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-2/2.1/lapisan/L6-L-latar.png",
      "ada": true
     },
@@ -7322,6 +7331,10 @@
     },
     {
      "berkas": "manga/fase-2/2.1/lapisan/L8-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.1/lapisan/L8-L-tangkai.png",
      "ada": true
     },
     {
@@ -7345,7 +7358,7 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-2/2.1/lapisan/peta-L6-L-latar.png",
+     "berkas": "manga/fase-2/2.1/lapisan/peta-L6-L-bayu.png",
      "ada": true
     },
     {
