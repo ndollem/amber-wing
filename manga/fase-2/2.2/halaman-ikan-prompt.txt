@@ -1,0 +1,65 @@
+Amber Wing, misi 2.2 "Jembatan Udara": halaman 3 dari 3, "Ikan di dalam toples", 7 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-2/2.2/halaman-ikan.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/desain/laras-kapal.png : hanya ANAK PEREMPUAN dengan toples, kanan bawah. Kapten Laras dan kapalnya tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/raka.png : RAKA.
+- manga/desain/sekar.png : SEKAR.
+- manga/acuan/pesawat/alap.png : JET. Hanya roda, perut, dan loreng abunya yang terlihat di sini.
+- manga/fase-1/1.5/halaman-hormat.png : GAYA GAMBAR dan energi halamannya. Tempatnya tidak dipakai.
+- manga/fase-2/2.2/tata-letak-ikan.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- NOON BY THE SEA: a wide field of dry pale-gold grass, a thin strip of sea far behind it, smooth warm amber sky. Trees only far away and only with crimson leaves. Never a blue sky, never green grass.
+- THE GIRL: exactly her sheet: about 6, two short black braids, dusty pink dress, too big grey cardigan, sandals, a round glass jar with a cork lid; in the clear water one small silver fish.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, bare hands without any bandage. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- RAKA: exactly his sheet, violet flight uniform, complete red scarf, bare head, bare hands. No scar on his face. He has not slept: swollen red eyelids, messy hair.
+- SEKAR: exactly her sheet: round glasses, high ponytail with a green tie, red screwdriver behind her ear, violet work clothes with the green-edged tool apron. Pale sawdust in her hair.
+
+MOOD OF THIS PAGE: Panels 1 to 3: warm, playful, the first laugh in days. Panels 4 to 7: a few steps away the warmth drains out, whispers, a secret; the last picture is peaceful and uneasy at once.
+
+PANEL 1 (left, top, slanted panel). HE HIDES TOO WHEN HE IS SCARED. The biggest panel. The round glass jar is pushed straight toward us, enormous, held by THE GIRL's two small hands from left and right, fingers complete. In FRONT in the clear water the small silver fish, large and sharp, half hidden behind one little brown stone. Through glass and water, on the other side of the jar, BAYU's face with cap and goggles, big, bent and stretched by the round glass, head tilted, mouth slightly open in surprise. Outside the jar: dry pale-gold grass and plain amber sky.
+MOVES: the fish, over plain water; BAYU's bent face behind the glass, as one piece; the jar with both hands, as one piece; three small bubbles.
+
+PANEL 2 (right, top, round panel). TAP. Round panel. Extreme close-up from the side. From the RIGHT BAYU's bare hand, whole hand and forearm with violet sleeve; the stretched index finger is one finger's width in front of the glass of the jar. LEFT, inside the clear water, the silver fish has turned and comes toward the fingertip, nose first. One clean highlight on the round glass. Plain amber sky behind.
+MOVES: the hand with forearm, as one piece; the fish, over plain water; one ring of ripples on the surface.
+
+PANEL 3 (left, middle, slanted panel). HE LAUGHS. Close-up of BAYU from slightly below, tilted 10 degrees. It has taken him by surprise: mouth open in a real, short, crooked laugh, higher on one side, teeth visible, chin up, shoulders jumping, ear flaps swinging. Both goggle lenses are full of warm sky; his eyes are NOT visible. A little dirt on his cheek. Plain amber sky.
+MOVES: his head with cap; his lower jaw, so leave smooth skin around the mouth; the two ear flaps; his shoulders.
+
+PANEL 4 (right, middle, slanted panel). TWO WHO DO NOT LAUGH. Camera close in front of them, wide lens, tilted 6 degrees. FRONT, large, in the violet shadow of a wing we do not see: LEFT RAKA, RIGHT SEKAR, heads close together, turned to each other, backs to the scene behind. RAKA looks sideways over his shoulder, eyes narrow, jaw tight. SEKAR looks down, eyebrows drawn together, glasses slipping, sawdust still in her hair. A clear gap between the two heads; exactly in this gap, far away, tiny and bright in the sun: BAYU and THE GIRL with the jar.
+MOVES: RAKA's head; SEKAR's head; the tiny bright pair, together.
+
+PANEL 5 (left, bottom, slanted panel). ALL OF THEM MEET. Camera straight above. SEKAR's two bare hands, dirty with oil, whole hands and forearms, hold a creased sheet of paper flat, thumbs in front. On the pale paper only pencil lines: more than twenty thin arrows from every side, curved and straight, and all of them end in ONE small dark point a little right of the centre. No letters, no numbers, no map, no face. Plain dark violet shadow around the paper.
+MOVES: the paper with both hands, as one piece; the single point, which will be marked later, so keep plain paper close around it.
+
+PANEL 6 (centre, bottom, slanted panel). INTO HER SHOE. Extreme close-up at ground height, tilted 8 degrees. SEKAR's bare hand, whole hand and wrist, pushes a paper, folded very small, into the side of her high dark canvas shoe; the paper is still half visible between two fingers, the shoe collar stands open. Trouser leg rolled up, a green stripe on the shoe, dry grass. Plain violet shadow behind.
+MOVES: the hand with the folded paper, as one piece; the shoe; two blades of grass in FRONT.
+
+PANEL 7 (right, bottom, slanted panel). WHY ONLY HIM. The last picture, far and quiet. Camera hidden low behind tall dry grass, which stands dark and blurred in FRONT along the lower border. Far away in the bright field, small and complete: BAYU sitting at the wheel, still laughing, bent over the jar with THE GIRL. A wide empty space of plain grass and plain amber sky around them. It looks peaceful, and as if somebody were watching him.
+MOVES: BAYU; THE GIRL with the jar; the dark blades of grass in FRONT, in two separate groups.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 7, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, tangan atau kaki salah atau tidak tersambung ke badannya, mata Bayu terlihat, ada tulisan di kertasnya, garisnya tidak bertemu di satu titik, atau langitnya biru. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-2/2.2/halaman-ikan.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

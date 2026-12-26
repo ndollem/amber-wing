@@ -1,0 +1,70 @@
+Amber Wing, misi 2.2 "Jembatan Udara": halaman 1 dari 3, "Kopi yang dingin", 8 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-2/2.2/halaman-kopi.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/desain/raka.png : RAKA.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/laras-kapal.png : hanya ANAK PEREMPUAN dengan toples, kanan bawah. Kapten Laras dan kapalnya tidak dipakai.
+- manga/fase-2/2.1-tengah/halaman-berangkat.png : hanya HELM GILANG di panel pertama: abu terang dengan pita merah marun. Tempat dan malamnya tidak dipakai.
+- manga/acuan/pesawat/alap.png : JET. Hanya roda, perut, dan loreng abunya yang terlihat di sini.
+- manga/acuan/pesawat/angkut.png : PESAWAT ANGKUT, dari empat sisi.
+- manga/fase-1/1.5/halaman-hormat.png : GAYA GAMBAR dan energi halamannya. Tempatnya tidak dipakai.
+- manga/fase-2/2.2/tata-letak-kopi.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- BEFORE DAWN: cold, still almost night. Smooth dark brown-violet sky without stars, thin mist near the ground, warm small lights of oil lamps. Warm light always comes from below or from the side. Never a blue sky, never a green plant.
+- RAKA: exactly his sheet, violet flight uniform, complete red scarf, bare head, bare hands. No scar on his face. He has not slept: swollen red eyelids, messy hair.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, bare hands without any bandage. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- THE GIRL: exactly her sheet: about 6, two short black braids, dusty pink dress, too big grey cardigan, sandals, a round glass jar with a cork lid; in the clear water one small silver fish.
+- THE CUPS: two plain thick glass cups without handles, black coffee. No text on them.
+- GILANG'S SPARE HELMET: light grey with a maroon band, clean, empty, visor up. GILANG himself is not in the picture.
+
+MOOD OF THIS PAGE: A cold quiet hour before dawn, the morning after the capital. People are gentle with each other because nobody has the strength for more. Small warm lights in much darkness.
+
+PANEL 1 (left, top, slanted panel). A ROAD BECOMES A RUNWAY. The biggest panel. Camera lying on the cold asphalt of a village road, extreme wide lens. FRONT LEFT, large and complete: one old oil lamp with a glass chimney and a small flame, standing on the smooth road. From it a row of the same lamps runs in one straight line into the depth, smaller and smaller, until the mist swallows them; a second row on the right side. BACK: through the mist only the huge dark shape of a fat transport plane, two rows of warm small windows, and above it the black smooth outline of a mountain. Smooth dark road, plain dark brown-violet sky.
+MOVES: the flame of the front lamp, free above its wick; the glow on the road; three long flat bands of mist, with soft free ends.
+
+PANEL 2 (right, top, slanted panel). NOBODY PUSHES. Camera beside the queue at hip height, wide lens, tilted 7 degrees, the line of people running diagonally into the depth. FRONT: an old man with a rolled mattress on his shoulder, both hands holding it; MIDDLE: a woman with a baby in a cloth and a big bag; BACK: a boy carrying a bamboo cage with one hen. Clear gaps of dark mist between the three. Tired, patient faces lit from below by a lamp, small clouds of breath in front of their mouths. All of them look forward, nobody at us.
+MOVES: each of the three people, separately; the hen in the cage; each small cloud of breath, free over plain dark.
+
+PANEL 3 (left, middle, round panel). THE FISH. Round panel. Close-up from slightly above. THE GIRL's two small hands and forearms in the grey sleeves close completely around the round glass jar; in the clear water one small silver fish in the middle, seen from the side, with plain water all around it. Of the girl we see only chin, one braid and the pink dress. The warm lamp makes one clean highlight on the glass.
+MOVES: the fish, over plain water; the jar with both hands, as one piece; the braid.
+
+PANEL 4 (centre, middle, slanted panel). THE HELMET BESIDE HIM. Camera low and very close to the helmet, wide lens, tilted 6 degrees. FRONT RIGHT, huge and complete: GILANG's spare helmet, light grey with a maroon band, visor up, empty, standing on the big black tyre of a jet. BEHIND it, to the LEFT, smaller but clear: RAKA sits on the same tyre, bent forward, elbows on his knees, a glass cup in both hands, staring into it with swollen eyes, lips pressed together. An empty place between him and the helmet. Above them only the smooth grey belly of the jet, dark.
+MOVES: RAKA's head; his shoulders with both arms and the cup, as one piece; the red scarf end; the helmet.
+
+PANEL 5 (right, middle, slanted panel). HE CHOOSES THE GROUND. Camera flat on the asphalt, wide lens. BAYU is just letting himself down onto the bare road: one hand flat on the ground behind him, whole arm, knees bent, both legs complete, a steaming glass cup held level in the other hand. His face is turned up to the left toward the helmet we no longer see: mouth small and careful. At the left border in FRONT, dark, the round edge of the big tyre. Plain dark mist behind him.
+MOVES: BAYU, complete; his head with cap; the two ear flaps; the arm with the cup, as one piece.
+
+PANEL 6 (left, bottom, slanted panel). COLD. Extreme close-up straight at the rim of RAKA's glass cup, between his two hands, fingers complete and closed around the glass. The black coffee lies perfectly still, like a dark mirror; in it, small, the reflection of his lowered face. One last thin thread of steam rises and tears off. Plain dark behind.
+MOVES: the thread of steam, with a free end over plain dark; the reflection in the coffee; both hands with the cup, as one piece.
+
+PANEL 7 (centre, bottom, slanted panel). THE SWAP. Close-up from above, tilted 9 degrees. Two hands meet over plain dark ground: from the LEFT BAYU's bare right hand with violet sleeve holds out a full steaming glass cup, thumb and fingers closed around it; from the RIGHT RAKA's bare hand is about to take it, open, one finger's width away from the glass. Lower, BAYU's other hand already carries away the cold cup, which does not steam. All hands with wrist and forearm up to the border.
+MOVES: BAYU's hand with the hot cup, as one piece; RAKA's open hand; BAYU's other hand with the cold cup, as one piece; the steam.
+
+PANEL 8 (right, bottom, slanted panel). SO HE NEED NOT SPEAK. Close-up of RAKA from below, tilted 8 degrees. Head lowered in the middle of a quick nod, shoulders pulled up to his ears, eyes squeezed shut with wet lashes, lips pressed together so hard that the chin wrinkles. Both hands hold the steaming cup against his chest, fingers complete. The steam runs past his face. Plain dark behind.
+MOVES: his head; his shoulders; both hands with the cup, as one piece; the steam.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 8, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, tangan atau kaki salah atau tidak tersambung ke badannya, mata Bayu terlihat, helm Gilang tidak ada, atau langitnya biru. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-2/2.2/halaman-kopi.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
