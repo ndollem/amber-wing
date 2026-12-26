@@ -1,0 +1,134 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Benda di langit",
+   "emosi": "terpana",
+   "gaya": "Hushed awe at something impossibly large. Quiet voice, steady pace, the sentences keep moving. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayangan itu bergeser, dan cahaya kembali masuk ke lapangan. <short pause> Baru sekarang terlihat apa yang ada di atas mereka. <short pause> Benda itu memenuhi langit, dari cakrawala ke cakrawala. Tanpa jendela. Tanpa suara. <short pause> Ia tidak berhenti. Ia cuma lewat, ke arah ibu kota.",
+   "jeda_sesudah": 0.6,
+   "kira_kira_detik": 20
+  },
+  {
+   "berkas": "pembuka-p02",
+   "cutscene": "pembuka",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Bagian dari acara",
+   "emosi": "cemas",
+   "gaya": "Uneasy stillness. The quoted line is small and hopeful, almost a plea. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Tidak ada yang berteriak. Justru itu yang aneh. <short pause> Gilang mendongak, pipinya masih basah. <short pause> \"Itu... itu bagian dari acara, kan? Kejutan buat wisudawan?\" <long pause> Tidak ada yang menjawab.",
+   "jeda_sesudah": 0.5,
+   "kira_kira_detik": 14
+  },
+  {
+   "berkas": "pembuka-p03",
+   "cutscene": "pembuka",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Bergerak!",
+   "emosi": "mendesak",
+   "gaya": "Sudden alarm. Fast and commanding, short breaths, a strong voice that never yells. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Mayor Wulan sudah berlari ke mimbar. Mikrofonnya ia singkirkan. Ia berteriak saja! <short pause> \"Semua yang bisa terbang, bawa jetnya keluar dari sini! Ke pangkalan ibu kota!\" <short pause> \"Kita tidak akan kehilangan pesawat di atas tanah. Bergerak!\"",
+   "jeda_sesudah": 0.25,
+   "kira_kira_detik": 18
+  },
+  {
+   "berkas": "pembuka-p04",
+   "cutscene": "pembuka",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Map merah",
+   "emosi": "tegang",
+   "gaya": "Rushed and tense. The quoted line is polite and lost. The ending is dry and final. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Semua orang berlari. Cuma Bayu yang tidak. Di tangannya ada map merah, bertuliskan GUGUR. <short pause> \"Mayor, saya kan sudah gugur. Saya belum boleh...\" <short pause> Mayor Wulan merobek map itu menjadi dua. Tanpa berkedip.",
+   "jeda_sesudah": 0.3,
+   "kira_kira_detik": 16
+  },
+  {
+   "berkas": "pembuka-p05",
+   "cutscene": "pembuka",
+   "panel": [
+    "B5"
+   ],
+   "judul": "Kunci jet",
+   "emosi": "tegas",
+   "gaya": "Firm and fast, with trust hidden underneath. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "\"Nilaimu bisa menyusul. Kamu yang membawa Raka turun dari badai kemarin, bukan?\" <short pause> Ia menekan kunci sebuah jet ke dada Bayu. <short pause> \"Bawa mereka sampai ke sana.\"",
+   "jeda_sesudah": 0.35,
+   "kira_kira_detik": 13
+  },
+  {
+   "berkas": "pembuka-p06a",
+   "cutscene": "pembuka",
+   "panel": [
+    "B6a"
+   ],
+   "judul": "Tepukan yang sama",
+   "emosi": "hangat sekejap",
+   "gaya": "A brief brotherly warmth in the middle of the hurry. Brisk, with a light tease in the quoted line. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Raka lewat sambil berlari, dan menepuk bahu Bayu. Tepukan yang sama dengan hari pertama. Tapi kali ini tidak keras. <short pause> \"Ayo, Karam. Kali ini kamu dapat pesawat yang rodanya nggak kempis.\"",
+   "jeda_sesudah": 0.35,
+   "kira_kira_detik": 15
+  },
+  {
+   "berkas": "pembuka-p06b",
+   "cutscene": "pembuka",
+   "panel": [
+    "B6b"
+   ],
+   "judul": "Tepukan yang sama",
+   "emosi": "lepas landas",
+   "gaya": "Quick and driving, full of energy, with an uneasy edge on the last words. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Empat jet lepas landas. Ke arah yang sama dengan benda itu.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 5
+  },
+  {
+   "berkas": "penutup-p01",
+   "cutscene": "penutup",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Lentera raksasa",
+   "emosi": "hampa",
+   "gaya": "Numb and hollow after a disaster. Low and unhurried, never drowsy. The beauty is spoken as if ashamed of it. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Tiga jet terbang menjauh dari kota. Yang keempat tidak ada. <short pause> Tapi di barisan itu, tempatnya masih mereka sisakan. <short pause> Di belakang mereka, seluruh kota menyala, seperti lentera raksasa di tepi laut. <short pause> Indah sekali. Dan tidak ada yang berani mengatakannya.",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 23
+  },
+  {
+   "berkas": "penutup-p02",
+   "cutscene": "penutup",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Kamera yang dimatikan",
+   "emosi": "kehilangan",
+   "gaya": "Quiet and lost. The quoted line is small and bewildered. Afterwards very still. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Togar menatap tempat kosong di sebelahnya. <short pause> \"Kita bilang apa ke yang lain? Dia tadi masih ngajak bercanda...\" <long pause> Raka tidak menjawab. Ia mematikan kameranya. <short pause> Yang terdengar cuma napasnya, tertahan-tahan.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 18
+  },
+  {
+   "berkas": "penutup-p03",
+   "cutscene": "penutup",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Satu denyut",
+   "emosi": "berbisik",
+   "gaya": "Almost a whisper, slow but clear, with quiet wonder and held-back tears. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu menoleh ke belakang, sekali lagi. <short pause> Di kaca kokpitnya, pantulan kota itu berdenyut. Pelan sekali. <long pause> Lalu sekali lagi. <short pause> Ia mengira itu matanya yang basah.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 16
+  }
+ ]
+}

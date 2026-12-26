@@ -1,0 +1,160 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Abu",
+   "emosi": "mendesak",
+   "gaya": "Tight and hurried, racing the clock. Short breaths, brisk pace, facts and no drama. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Abu turun seperti hujan di atas akademi. Lampu padam. Aula papan nilai sudah separuh keemasan. <short pause> Ratusan kadet kecil berbaris ke kapal. Ada yang masih memakai piama. Togar menggendong dua orang sekaligus!",
+   "jeda_sesudah": 0.25,
+   "kira_kira_detik": 15
+  },
+  {
+   "berkas": "pembuka-p02",
+   "cutscene": "pembuka",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Nama yang dicoret",
+   "emosi": "tegas, takut tersembunyi",
+   "gaya": "Brisk and stern. In the very last sentence the fear underneath slips out. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Raka dan Bayu berlari ke dermaga. Di ujungnya, Mayor Wulan mencoret nama, satu per satu. <short pause> \"Kalian terlambat dua jam. Saya sudah mencoret nama kalian.\" <short pause> \"...Jangan pernah buat saya mencoret nama kalian lagi.\"",
+   "jeda_sesudah": 0.35,
+   "kira_kira_detik": 16
+  },
+  {
+   "berkas": "pembuka-p03a",
+   "cutscene": "pembuka",
+   "panel": [
+    "B3a"
+   ],
+   "judul": "Empat puluh menit",
+   "emosi": "terengah",
+   "gaya": "Breathless and urgent, very fast, restrained. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "\"Mereka datang, Mayor. Semuanya. Paling lama setengah jam lagi.\" <short pause> Tiga kapal, dan baru separuh terisi.",
+   "jeda_sesudah": 0.5,
+   "kira_kira_detik": 7
+  },
+  {
+   "berkas": "pembuka-p03b",
+   "cutscene": "pembuka",
+   "panel": [
+    "B3b"
+   ],
+   "judul": "Empat puluh menit",
+   "emosi": "teguh",
+   "gaya": "Suddenly still and steady. The first quoted line is grave. The last one is light-hearted and sure. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Untuk pertama kalinya, Mayor Wulan menurunkan papan catatannya. <short pause> \"Saya butuh empat puluh menit. Saya tidak akan memerintahkan kalian.\" <short pause> Raka sudah berbalik ke jetnya. <short pause> \"Nggak perlu, Mayor. Karam juga nggak pernah menunggu perintah.\"",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 16
+  },
+  {
+   "berkas": "pembuka-p04",
+   "cutscene": "pembuka",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Yang dititipkan",
+   "emosi": "lembut, tertahan",
+   "gaya": "Tender and held back, slower, as if watching a farewell from far away. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Di samping jetnya, Raka melepas sesuatu dari dadanya. Ia menaruhnya di telapak tangan Sekar, dan melipat jari-jarinya sampai tertutup. <short pause> Ia mengatakan sesuatu. Sekar menggeleng. <long pause> Raka mengacak rambut Sekar. Lalu ia naik ke kokpit.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 17
+  },
+  {
+   "berkas": "penutup-p01",
+   "cutscene": "penutup",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Satu terpal",
+   "emosi": "lelah",
+   "gaya": "Exhausted quiet, plain words, low voice, clear and never drowsy. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Malam, di geladak sebuah kapal induk. Anak-anak tertidur berjejer, di bawah satu terpal. <short pause> Togar menutup wajahnya dengan topi Gilang. <short pause> Di cakrawala, pulau akademi menyala keemasan. Makin lama, makin kecil.",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 18
+  },
+  {
+   "berkas": "penutup-p02",
+   "cutscene": "penutup",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Lencana elang",
+   "emosi": "menahan duka",
+   "gaya": "Restrained grief. The quoted words are repeated carefully, like a promise being kept. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Sekar berdiri di samping Bayu, dan membuka telapak tangannya. Lencana sayap elang. <short pause> \"Dia titip ini. Katanya, 'Bilang ke Karam, ini bukan hadiah. Ini pinjaman.'\" <short pause> \"'Kapan-kapan aku ambil lagi.'\"",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 17
+  },
+  {
+   "berkas": "penutup-p03",
+   "cutscene": "penutup",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Peniti",
+   "emosi": "berbisik",
+   "gaya": "Barely above a whisper, tender and clear. Each small action has its weight. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Tangan Bayu terangkat. Lalu turun lagi. <short pause> Dari bawah kacamatanya, setetes air jatuh ke dagu. <short pause> Akhirnya Sekar yang menyematkannya, di atas saku tempat foto itu. Tangannya gemetar. <short pause> Perlu tiga kali, sampai peniti itu masuk.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 20
+  },
+  {
+   "berkas": "penutup-p04",
+   "cutscene": "penutup",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Cincin",
+   "emosi": "rapuh",
+   "gaya": "Fragile and very quiet. The first quoted line is almost inaudible. The second is kind and unsure. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "\"Tadi, sebelum putus... dia bilang dia lihat cincinnya.\" <short pause> Sekar menyandarkan kepalanya ke lengan Bayu. <short pause> \"Orang kalau sudah di ujung... kadang bicara apa saja, Yu.\" <short pause> Bayu menggeleng, kecil sekali. Tapi ia tidak membantah.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 20
+  },
+  {
+   "berkas": "penutup-p05",
+   "cutscene": "penutup",
+   "panel": [
+    "B5"
+   ],
+   "judul": "Satu nama",
+   "emosi": "hening, tepat",
+   "gaya": "Very slow, low and quiet, almost holding the breath. A long silence when the pen stops. Weight on the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Tak jauh dari situ, Mayor Wulan sampai pada satu nama di daftarnya. <short pause> Penanya menyentuh kertas, dan berhenti. <long pause> Lalu ia menutup pena itu. Nama itu tidak ia coret.",
+   "jeda_sesudah": 1.2,
+   "kira_kira_detik": 18
+  },
+  {
+   "berkas": "penutup-p06",
+   "cutscene": "penutup",
+   "panel": [
+    "B6"
+   ],
+   "judul": "Surat pengantar",
+   "emosi": "kering, resmi",
+   "gaya": "Dry and formal, a commander hiding her care. The last sentence softens only slightly. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "\"Semua angkatan udara sedang dikumpulkan.\" <short pause> \"Ada satu skuadron yang menerima siapa saja yang diragukan negaranya.\" <short pause> \"Saya akan menulis surat pengantar untukmu. Nilaimu akan saya biarkan apa adanya.\"",
+   "jeda_sesudah": 1.3,
+   "kira_kira_detik": 17
+  },
+  {
+   "berkas": "penutup-p07",
+   "cutscene": "penutup",
+   "panel": [
+    "B7"
+   ],
+   "judul": "Lampu yang tetap menyala",
+   "emosi": "misterius, berharap",
+   "gaya": "Hushed and mysterious, slow and clear. The final sentence is a quiet promise. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Di akademi yang gelap, di dalam lapisan keemasan itu, papan nilai masih menempel di dinding. <short pause> Dua puluh lampu hijau padam, satu per satu. <short pause> Lampu merah milik Bayu ikut berkedip. Tapi ia tidak padam. <long pause> Ia berubah menjadi amber. Dan tetap menyala.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 26
+  }
+ ]
+}
