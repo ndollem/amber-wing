@@ -233,7 +233,7 @@ Raka mengangguk beberapa kali, cepat, supaya tidak perlu bicara. Dari arah pesaw
 >
 > *Before you ask: yes, I'm coming along, and no, you can't stop me. // Engine two only runs if I'm the one yelling at it.*
 
-Kapten Laras muncul di pintu pesawat, berselempang kain batik di atas baju terbang. Ia menghitung orang yang naik dengan menyentuh kepala mereka satu per satu.
+Kapten Laras muncul di pintu pesawat, berbaju terbang polos, rambutnya disanggul longgar dengan jepit jedai cokelat. Ia menghitung orang yang naik dengan menyentuh kepala mereka satu per satu.
 
 **LARAS** `2.2-04` *(tidak berhenti menghitung)*
 > Seratus dua belas, seratus tiga belas... Kalian yang mengawal? Masih muda-muda begini? // Ya sudah. Sarapan dulu, baru jadi pahlawan.
