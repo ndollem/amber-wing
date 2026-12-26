@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Perbaikan halaman CX misi 2.1 lewat kode. Pakai: python3 manga/fase-2/2.1/gabung.py
-halaman-bayangan-gabungan.png = versi terbaru CX, dengan panel 3 dari versi-1 (langit di atas kapalnya amber) dan pantulan tipis kapal di mata Gilang. Kedua gambar asli CX tidak diubah."""
+"""Perbaikan halaman CX misi 2.1 lewat kode. Pakai: python3 manga/fase-2/2.1/perbaiki.py
+halaman-bayangan-gabungan.png = versi terbaru CX, dengan panel 3 dari versi-1 (langit di atas kapalnya amber) dan pantulan tipis kapal di mata Gilang. 
+halaman-kunci-gabungan.png = versi terbaru CX, dengan pita lengan Raka yang merah di panel 7. Semua gambar asli CX tidak diubah."""
 import os, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f'{D}/../../gerak')
 import cv2, numpy as np
@@ -23,4 +24,13 @@ def bayangan(pantul=True):
             yy, xx = np.mgrid[0:1024, 0:1536] // 2 * 2; d = np.hypot(xx - cx, (yy - cy)); busur = (np.abs(np.hypot(xx - cx, yy - cy - 12) - r * 1.42) < 1.1) & (d < r - 2) & iris; a[busur] = (a[busur] * .45 + np.array((62, 150, 164)) * .55).astype(np.uint8)
     return a
 MATA = [(1124, 537, 19), (1229, 533, 16)]
-if __name__ == '__main__': Image.fromarray(bayangan()).save(f'{D}/halaman-bayangan-gabungan.png')
+def kunci():
+    """panel 7: pita lengan Raka merah seperti di lembarnya, dan tempelan merah putih di atasnya menjadi kain"""
+    a = buka('halaman-kunci'); f = a.astype(int); yy, xx = np.mgrid[0:1024, 0:1536]
+    pita = lp.poli(UK, [(290, 815), (290, 799), (297, 792.6), (304, 792.6), (318, 794), (318, 797), (308, 799), (300, 805), (295, 815)]) & (f[..., 0] > 150) & (f[..., 0] - f[..., 2] > 60)
+    tempel = lp.poli(UK, [(301, 781), (318, 781), (326, 795), (324, 797), (316, 793), (303, 792)]) & ~pita & ((f[..., 0] > 135) | (yy > 789) & (f.sum(2) > 150))
+    k = np.clip(f[pita].sum(1) / 420, .55, 1.1)[:, None]; a[pita] = np.clip(np.array((206, 48, 52)) * k, 0, 255)
+    y, x = np.nonzero(tempel); terang = np.median(a[772:780, 302:316].reshape(-1, 3), 0); gelap = terang * .74; a[y, x] = np.where((x < 315 + (y - 782) * .3)[:, None], terang, gelap) + np.where(((x // 2 + y // 2) % 2 == 0)[:, None], 3, -3)
+    return a
+if __name__ == '__main__':
+    Image.fromarray(bayangan()).save(f'{D}/halaman-bayangan-gabungan.png'); Image.fromarray(kunci()).save(f'{D}/halaman-kunci-gabungan.png')

@@ -47,7 +47,7 @@ def lengan(a, m, p0, p1, arah, jenis):
         e = v / np.linalg.norm(v); T = np.linspace(0, 1, 60); prof = np.array([np.median([a[int(z[1]), int(z[0])] for z in (p0 + t * (p1 - p0) - e * k for k in range(4, 13))], 0) for t in T]); w = prof[(np.clip(s, 0, 1) * 59).astype(int)]
     w = w * np.where((xx // 2 + yy // 2) % 2 == 0, 1.02, .97)[..., None]; w = np.where(((s < 3 / lebar) | (s > 1 - 3 / lebar))[..., None], (26, 17, 46), w); q &= ~m; a[q] = np.clip(w, 0, 255)[q]; return a, m | q
 def tanpa_langit(a, m, w, beda=26):
-    """buang langit yang ikut terpotong: yang sewarna w dan tersambung ke tepi potongan. Garis tepi gelap menahannya, jadi kulit yang terang tetap utuh"""
+    """buang langit yang ikut terpotong: yang sewarna w (satu warna atau daftar warna) dan tersambung ke tepi potongan. Garis tepi gelap menahannya, jadi kulit yang terang tetap utuh"""
     mirip = m & (np.abs(a.astype(int) - np.array(w)).max(2) < beda); lab, n = lp.nd.label(mirip); tepi = np.unique(lab[mirip & lp.gemuk(~m, 1)]); r = m & ~np.isin(lab, tepi[tepi > 0]); lab, n = lp.nd.label(r); u = np.bincount(lab.ravel()); u[0] = 0; return lab == u.argmax()
 def isian(c, o, lub, panel):
     """isian menurut daerahnya. Tiap butir: (cara, daerah, contoh atau angka). tekstur = petak tajam yang ditiru dari contoh"""
@@ -63,8 +63,8 @@ def isian(c, o, lub, panel):
     return c
 
 def bersihkan(a, m, w, beda):
-    """garis kasar yang dikosongkan dari langit dan lantai polosnya: yang sewarna w dan tersambung ke tepi garis dibuang, garis tepi gelap menahannya"""
-    mirip = m & (np.abs(a.astype(int) - np.array(w)).max(2) < beda); lab, _ = lp.nd.label(mirip); tepi = np.unique(lab[mirip & lp.gemuk(~m, 1)]); r = m & ~np.isin(lab, tepi[tepi > 0]); r = cv2.morphologyEx(r.astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)) > 0; terang = a.astype(int).sum(2) > 400
+    """garis kasar yang dikosongkan dari langit dan lantai polosnya: yang sewarna w (satu warna atau daftar warna) dan tersambung ke tepi garis dibuang, garis tepi gelap menahannya"""
+    mirip = m & np.any([np.abs(a.astype(int) - np.array(z)).max(2) < beda for z in (w if isinstance(w[0], (tuple, list)) else [w])], 0); lab, _ = lp.nd.label(mirip); tepi = np.unique(lab[mirip & lp.gemuk(~m, 1)]); r = m & ~np.isin(lab, tepi[tepi > 0]); r = cv2.morphologyEx(r.astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)) > 0; terang = a.astype(int).sum(2) > 400
     for _ in range(2): r &= ~(terang & lp.gemuk(~r & m | mirip & ~r, 1))  # pinggiran pucat di luar garis tepi gelapnya
     lab, n = lp.nd.label(r); u = np.bincount(lab.ravel()); return r & (u[lab] > 40)
 def samakan(c, a, lub, contoh, s=22, jauh=70):
