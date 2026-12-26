@@ -78,6 +78,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Pembuka dan penutup misi 2.1 bergerak: 24 panel mengikuti rekaman final (`manga/fase-2/2.1/gerak.py`). Pita lengan Raka di halaman 2 dibetulkan lewat kode. Belum ditandai siap, menunggu penilaian pemilik game.
 - Teks CX misi 2.3 (dua halaman, 19 panel) dan 2.4 (tiga halaman, 30 panel). Gambar yang bisa dibuat dari gambar lain lewat kode tidak diminta ke CX.
 - Pembuka dan penutup misi 2.2 bergerak: 24 bidikan dari 23 panel mengikuti rekaman final (`manga/fase-2/2.2/gerak.py`). Belum ditandai siap, menunggu penilaian pemilik game.
+- Sembilan perbaikan dari pemeriksaan ulang misi 2.1 dan 2.2: uap di kopi dingin Raka dihapus, bekas di balik kunci inggris, jari, kertas, dan anak itu digambar ulang mengikuti bentuk aslinya, dan sepatu yang berlari menjadi lapisan kaku bersendi.
 - Misi 2.1 dibetulkan sesudah pemeriksaan per adegan: 14 temuan di pembuka dan penutup, di antaranya map GUGUR yang robek memakai halaman aslinya, kunci yang benar-benar menyentuh dada Bayu, dan jari Mayor Wulan yang utuh melewati garis panel.
 - Halaman ikan misi 2.2 dibetulkan lewat kode (`manga/fase-2/2.2/perbaiki.py`): kacamata terbang Bayu di panel 4 dan 7, toples di panel 4.
 - Adegan Gilang: cat jetnya disamakan dengan game (Gilang abu polos bersirip kuning, Togar biru) lewat `manga/gerak/cat.py`. Gerakannya tetap. Ujung sirip yang tertinggal di langit pada panel terakhir kini ikut terbang.
