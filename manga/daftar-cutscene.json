@@ -8049,6 +8049,762 @@
      "ada": true
     }
    ]
+  },
+  "2.3-buka": {
+   "siap": false,
+   "gambar_lengkap": true,
+   "audio_lengkap": true,
+   "gerak": "manga/fase-2/2.3/gerak-buka.json",
+   "waktu_dari_suara": true,
+   "lama": 85.6,
+   "catatan": [
+    "belum disetujui pemilik game"
+   ],
+   "audio": [
+    {
+     "berkas": "manga/fase-2/2.3/vo/pembuka.mp3",
+     "ada": true,
+     "mulai": 0.0
+    }
+   ],
+   "panel": [
+    {
+     "kode": "D1",
+     "mulai": 0,
+     "selesai": 5.95,
+     "subtitle": [
+      {
+       "mulai": 0.15,
+       "id": "Pagi di Raja Ampat. Airnya sebening kaca, di antara ratusan pulau batu.",
+       "en": "Morning in Raja Ampat. Water clear as glass, among hundreds of stone islands."
+      }
+     ]
+    },
+    {
+     "kode": "D2",
+     "mulai": 5.95,
+     "selesai": 13.6,
+     "subtitle": [
+      {
+       "mulai": 6.4,
+       "id": "Dua jet ramping terapung di ujung dermaga.",
+       "en": "Two slender jets floated at the end of the dock."
+      },
+      {
+       "mulai": 9.8,
+       "id": "Tenang sekali. Terlalu tenang untuk masa perang.",
+       "en": "So peaceful. Too peaceful for wartime."
+      }
+     ]
+    },
+    {
+     "kode": "D3",
+     "mulai": 13.6,
+     "selesai": 27.1,
+     "subtitle": [
+      {
+       "mulai": 14.0,
+       "id": "Raka jongkok, menggambar peta dengan arang.",
+       "en": "Raka squatted down, drawing a map in charcoal."
+      },
+      {
+       "mulai": 17.5,
+       "id": "\"Radar mereka nggak bisa melihat di bawah puncak pulau. Jadi kita terbang di sela-selanya.\"",
+       "en": "\"Their radar can't see below the tops of the islands. So we fly in between.\""
+      },
+      {
+       "mulai": 22.75,
+       "id": "\"Radio dimatikan. Ngomong sedikit saja, mereka tahu.\"",
+       "en": "\"Radios off. Say one word and they'll know.\""
+      }
+     ]
+    },
+    {
+     "kode": "D4",
+     "mulai": 27.1,
+     "selesai": 34.3,
+     "subtitle": [
+      {
+       "mulai": 27.35,
+       "id": "Bayu menunjuk peta itu dengan ubinya.",
+       "en": "Bayu pointed at it with his sweet potato."
+      },
+      {
+       "mulai": 29.7,
+       "id": "\"Kalau radionya mati, terus aku tahu dari mana kamu mau belok atau mau berhenti?\"",
+       "en": "\"If the radios are off, how will I know when you're turning, or stopping?\""
+      }
+     ]
+    },
+    {
+     "kode": "D5",
+     "mulai": 34.3,
+     "selesai": 46.2,
+     "subtitle": [
+      {
+       "mulai": 34.55,
+       "id": "Raka berdiri, lalu merentangkan kedua lengannya, seperti anak kecil main pesawat-pesawatan.",
+       "en": "Raka stood up and spread his arms, like a little boy playing airplane."
+      },
+      {
+       "mulai": 41.4,
+       "id": "Miring ke kiri. Ke kanan. Ke kiri lagi.",
+       "en": "Tilt left. Right. Left again."
+      }
+     ]
+    },
+    {
+     "kode": "D5b",
+     "mulai": 46.2,
+     "selesai": 52.2,
+     "subtitle": [
+      {
+       "mulai": 46.35,
+       "id": "\"Begini. Goyang tiga kali. Artinya, 'aku di sini'.\"",
+       "en": "\"Like this. Rock three times. It means 'I'm here'.\""
+      }
+     ]
+    },
+    {
+     "kode": "D6",
+     "mulai": 52.2,
+     "selesai": 59.7,
+     "subtitle": [
+      {
+       "mulai": 52.4,
+       "id": "\"Cuma itu. Apa pun yang terjadi, kalau kamu lihat ini, berarti aku masih ada.\"",
+       "en": "\"That's all. Whatever happens, if you see this, it means I'm still around.\""
+      }
+     ]
+    },
+    {
+     "kode": "D7",
+     "mulai": 59.7,
+     "selesai": 71.7,
+     "subtitle": [
+      {
+       "mulai": 60.0,
+       "id": "Bayu menaruh ubinya, dan ikut merentangkan tangan.",
+       "en": "Bayu put down his sweet potato, and spread his arms too."
+      },
+      {
+       "mulai": 65.5,
+       "id": "\"Kiri, kanan... begini?\"",
+       "en": "\"Left, right... like this?\""
+      },
+      {
+       "mulai": 69.15,
+       "id": "Ia miring ke arah yang salah.",
+       "en": "He tilted the wrong way."
+      }
+     ]
+    },
+    {
+     "kode": "D8",
+     "mulai": 71.7,
+     "selesai": 80.5,
+     "subtitle": [
+      {
+       "mulai": 71.95,
+       "id": "\"Ya ampun, Karam. Kamu bisa menerbangkan jet menembus badai, tapi begini saja salah.\"",
+       "en": "\"Good grief, Karam. You can fly a jet through a storm, but you can't get this right.\""
+      },
+      {
+       "mulai": 78.85,
+       "id": "Raka membetulkan lengannya.",
+       "en": "Raka fixed his arms for him."
+      }
+     ]
+    },
+    {
+     "kode": "D9",
+     "mulai": 80.5,
+     "selesai": 85.6,
+     "subtitle": [
+      {
+       "mulai": 80.75,
+       "id": "Dan mereka mengulang dari awal.",
+       "en": "And they started over."
+      }
+     ]
+    }
+   ],
+   "gambar": [
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D1-L-ikan1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D1-L-ikan2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D1-L-ikan3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D2-L-dermaga.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D3-L-l0.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D3-L-l1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D3-L-l2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D3-L-l3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D3-L-l4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D3-L-l5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D3-L-tangan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D4-L-ubi.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D5-L-raka.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D6-L-raka.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D7-L-bayu.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D7-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D7-L-raka.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D7-L-sepatu.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D8-L-bayu.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D8-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D8-L-raka.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D8-L-tangan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D9-L-dua.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D9-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/D9-L-satu.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/halaman-dermaga.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/peta-D1-L-ikan1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/peta-D1-L-ikan2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/peta-D1-L-ikan3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/peta-D1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/peta-D2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/peta-D4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/peta-D5-L-raka.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/peta-D6-L-raka.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/peta-D8-L-bayu.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/peta-D9-L-latar.png",
+     "ada": true
+    }
+   ]
+  },
+  "2.3-tutup": {
+   "siap": false,
+   "gambar_lengkap": true,
+   "audio_lengkap": true,
+   "gerak": "manga/fase-2/2.3/gerak-tutup.json",
+   "waktu_dari_suara": true,
+   "lama": 138.6,
+   "catatan": [
+    "belum disetujui pemilik game"
+   ],
+   "audio": [
+    {
+     "berkas": "manga/fase-2/2.3/vo/penutup.mp3",
+     "ada": true,
+     "mulai": 0.0
+    }
+   ],
+   "panel": [
+    {
+     "kode": "A1",
+     "mulai": 0,
+     "selesai": 11.75,
+     "subtitle": [
+      {
+       "mulai": 0,
+       "id": "Malamnya, mereka terdampar di sebuah pantai kecil, menunggu mesin Bayu dingin.",
+       "en": "That night they were stranded on a tiny beach, waiting for Bayu's engine to cool."
+      },
+      {
+       "mulai": 7.6,
+       "id": "Api unggunnya ditutup batu, supaya tidak terlihat.",
+       "en": "They hid the campfire behind stones, so it couldn't be seen."
+      }
+     ]
+    },
+    {
+     "kode": "A2",
+     "mulai": 11.75,
+     "selesai": 18.25,
+     "subtitle": [
+      {
+       "mulai": 12.0,
+       "id": "Tangan kiri Bayu berdarah. Raka membersihkannya, dengan air minum mereka.",
+       "en": "Bayu's left hand was bleeding. Raka cleaned it with their drinking water."
+      }
+     ]
+    },
+    {
+     "kode": "A3",
+     "mulai": 18.25,
+     "selesai": 21.3,
+     "subtitle": [
+      {
+       "mulai": 18.5,
+       "id": "\"Rumahku dulu di atas bukit.\"",
+       "en": "\"Our house was up on a hill.\""
+      }
+     ]
+    },
+    {
+     "kode": "A4",
+     "mulai": 21.3,
+     "selesai": 37.1,
+     "subtitle": [
+      {
+       "mulai": 21.5,
+       "id": "\"Kalau aku main sampai malam, Ibu menyalakan lampu teras tiga kali.\"",
+       "en": "\"When I stayed out late, my mom would flash the porch light three times.\""
+      },
+      {
+       "mulai": 27.1,
+       "id": "\"Nyala, mati, nyala, mati, nyala. Artinya, 'Ibu di sini, ayo pulang.'\"",
+       "en": "\"On, off, on, off, on. It meant 'I'm here, come on home.'\""
+      }
+     ]
+    },
+    {
+     "kode": "A1b",
+     "mulai": 37.1,
+     "selesai": 43.2,
+     "subtitle": [
+      {
+       "mulai": 37.3,
+       "id": "Bayu menatap api.",
+       "en": "Bayu gazed at the fire."
+      },
+      {
+       "mulai": 39.6,
+       "id": "\"Jadi salam sayapnya dari situ.\"",
+       "en": "\"So that's where the wing thing comes from.\""
+      }
+     ]
+    },
+    {
+     "kode": "A3b",
+     "mulai": 43.2,
+     "selesai": 47.3,
+     "subtitle": [
+      {
+       "mulai": 43.3,
+       "id": "Raka tersenyum sedikit. Lalu senyum itu hilang.",
+       "en": "Raka smiled a little. Then the smile was gone."
+      }
+     ]
+    },
+    {
+     "kode": "A4b",
+     "mulai": 47.3,
+     "selesai": 53.5,
+     "subtitle": [
+      {
+       "mulai": 47.5,
+       "id": "\"Setelah Ibu meninggal, Ayah mencabut lampunya. Boros, katanya.\"",
+       "en": "\"After she died, Dad took the lamp out. He said it was a waste of electricity.\""
+      }
+     ]
+    },
+    {
+     "kode": "A2b",
+     "mulai": 53.5,
+     "selesai": 58.7,
+     "subtitle": [
+      {
+       "mulai": 53.95,
+       "id": "Raka mencari kain, dan tidak menemukannya.",
+       "en": "Raka looked for a cloth, and found none."
+      }
+     ]
+    },
+    {
+     "kode": "A5",
+     "mulai": 58.7,
+     "selesai": 68.55,
+     "subtitle": [
+      {
+       "mulai": 59.4,
+       "id": "Ia melepas syal merahnya. Memandanginya sebentar. Lalu merobeknya menjadi dua.",
+       "en": "He took off his red scarf. Looked at it a moment. Then tore it in two."
+      }
+     ]
+    },
+    {
+     "kode": "A6",
+     "mulai": 68.55,
+     "selesai": 75.05,
+     "subtitle": [
+      {
+       "mulai": 68.7,
+       "id": "\"Ka, jangan. Itu syalmu. Itu kan nggak pernah kamu lepas.\"",
+       "en": "\"Raka, don't. That's your scarf. You never take it off.\""
+      }
+     ]
+    },
+    {
+     "kode": "A7",
+     "mulai": 75.05,
+     "selesai": 88.3,
+     "subtitle": [
+      {
+       "mulai": 75.2,
+       "id": "Separuh untuk tangan Bayu. Separuh lagi ia ikat kembali di lehernya.",
+       "en": "Half for Bayu's hand. The other half he tied back around his own neck."
+      },
+      {
+       "mulai": 81.25,
+       "id": "\"Makanya jangan sampai hilang. Aku minta lagi nanti, kalau semua ini sudah selesai.\"",
+       "en": "\"So don't you lose it. I'll want it back when all this is over.\""
+      }
+     ]
+    },
+    {
+     "kode": "A8",
+     "mulai": 88.3,
+     "selesai": 101.4,
+     "subtitle": [
+      {
+       "mulai": 88.8,
+       "id": "Raka berbaring di pasir. Yang ini lebih mudah dikatakan sambil menatap langit.",
+       "en": "Raka lay back on the sand. This was easier to say while looking at the sky."
+      },
+      {
+       "mulai": 96.2,
+       "id": "\"Aku jahat ke kamu karena kamu nggak pernah kelihatan takut.\"",
+       "en": "\"I was cruel to you because you never looked scared.\""
+      }
+     ]
+    },
+    {
+     "kode": "A8b",
+     "mulai": 101.4,
+     "selesai": 113.5,
+     "subtitle": [
+      {
+       "mulai": 101.9,
+       "id": "\"Semua orang takut gagal. Aku takut setengah mati.\"",
+       "en": "\"Everybody's scared of failing. I was scared to death.\""
+      },
+      {
+       "mulai": 107.0,
+       "id": "\"Kamu dapat amber tiap minggu, dan besoknya datang lagi, seperti nggak ada apa-apa.\"",
+       "en": "\"You'd get amber every single week, and the next day you'd show up again like it was nothing.\""
+      }
+     ]
+    },
+    {
+     "kode": "A7b",
+     "mulai": 113.5,
+     "selesai": 116.4,
+     "subtitle": [
+      {
+       "mulai": 113.9,
+       "id": "Bayu merapikan ikatan di tangannya.",
+       "en": "Bayu straightened the knot on his hand."
+      }
+     ]
+    },
+    {
+     "kode": "A9",
+     "mulai": 116.4,
+     "selesai": 126.7,
+     "subtitle": [
+      {
+       "mulai": 116.6,
+       "id": "\"Aku takut terus, kok. Makanya aku pakai kacamata ini.\"",
+       "en": "\"I'm scared all the time. Why do you think I wear these goggles?\""
+      },
+      {
+       "mulai": 119.9,
+       "id": "Raka tertawa, sampai harus menutup mulutnya sendiri. Bayu ikut tertawa.",
+       "en": "Raka laughed until he had to cover his own mouth. Bayu laughed too."
+      }
+     ]
+    },
+    {
+     "kode": "AX",
+     "mulai": 126.7,
+     "selesai": 138.6,
+     "subtitle": [
+      {
+       "mulai": 127.2,
+       "id": "Dari tempat yang sangat tinggi, ada yang melihat titik api itu.",
+       "en": "From somewhere very high above, something saw that point of fire."
+      },
+      {
+       "mulai": 133.1,
+       "id": "Dan membiarkannya.",
+       "en": "And let it be."
+      }
+     ]
+    }
+   ],
+   "gambar": [
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A2-L-air.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A2-L-botol.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A4-L-cabut.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A4-L-padam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A5-L-b0.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A5-L-b1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A5-L-b2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A5-L-b3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A5-L-b4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A5-L-b5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A5-L-kain.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A5-L-kanan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A5-L-kiri.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A5-L-lepas_.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A6-L-tangan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A7-L-api.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A7-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A8-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A9-L-bayu.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A9-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/A9-L-raka.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/AX-L-kabut.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/halaman-api.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/peta-A1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/peta-A2-L-air.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/peta-A2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/peta-A3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/peta-A6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/peta-A7-L-api.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/peta-A7-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/peta-A8-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.3/lapisan/peta-A9-L-bayu.png",
+     "ada": true
+    }
+   ]
   }
  }
 }
