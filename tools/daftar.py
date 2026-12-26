@@ -10,7 +10,7 @@ import manga as mg
 M, LAJU = mg.M, 8000
 MASUK = {'reveal', 'geser', 'potong', 'banting', 'zoom-cepat'}
 NAMA = {'prolog': '', 'pembuka': '-buka', 'penutup': '-tutup'}
-BELUM_DISETUJUI = set()  # cutscene yang gambar dan suaranya lengkap, tetapi belum disetujui pemilik game, misalnya {'1.2-buka'}
+BELUM_DISETUJUI = {'2.1-buka', '2.1-tutup'}  # cutscene yang gambar dan suaranya lengkap, tetapi belum disetujui pemilik game, misalnya {'1.2-buka'}
 JEDA_REKAMAN = 1.1  # antara dua rekaman dalam satu cutscene
 
 def ukur(png, bentuk):
@@ -128,7 +128,7 @@ if __name__ == '__main__':
     for f in sorted(glob.glob(f'{M}/fase-*/*/gerak.json')): d = os.path.dirname(f); out[os.path.basename(d)] = bergerak(d, out.get(os.path.basename(d)))
     for f in sorted(glob.glob(f'{M}/fase-*/*/gerak-*.json')):  # satu berkas gerak per cutscene, misalnya 1.1/gerak-buka.json
         d, b = os.path.split(f); n = f'{os.path.basename(d)}-{b[6:-5]}'
-        if n in out: out[n] = bergerak(d, out[n], b)
+        if n in out or 'suara' in json.load(open(f)): out[n] = bergerak(d, out.get(n), b)  # misi tanpa adegan.json menyebut rekamannya sendiri di berkas gerak
     for n in BELUM_DISETUJUI & set(out): out[n] |= {'siap': False, 'catatan': out[n]['catatan'] + ['belum disetujui pemilik game']}
     json.dump({'versi': 1, 'satuan': 'waktu dalam detik sejak cutscene mulai; bentuk dan kotak dalam persen lebar dan tinggi gambar', 'cutscene': out}, open(f'{M}/daftar-cutscene.json', 'w'), ensure_ascii=False, indent=1)
     for k, c in out.items(): print(f"{k:10} {'SIAP ' if c['siap'] else 'belum'} gambar {sum(x['ada'] for x in c['gambar'])}/{len(c['gambar'])}, suara {sum(x['ada'] for x in c['audio'])}/{len(c['audio'])}, {len(c['panel'])} panel, {c['lama']:.0f} detik", *c['catatan'], sep='\n  ' if c['catatan'] else ' ')

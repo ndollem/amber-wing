@@ -7,6 +7,8 @@ Pakai: python3 tools/vo-gemini.py fase-1/0-prolog 1-3 --versi=a          paragra
            diambil dari docs/naskah/vo/, disimpan ke vo-paragraf.json, dan dipakai seterusnya tanpa --naskah.
            --revisi=v3 menamai rekamannya tengah-v3-pNN supaya yang lama tidak tertimpa, --jeda=0.1 mengatur jeda antarbagian (detik);
            bagian yang diakhiri <long pause> selalu diikuti hening 1,8 detik
+       python3 tools/vo-gemini.py fase-2/2.1 --naskah=<2.1.md> --arahan=manga/fase-2/arahan-vo.json --daftar   satu berkas berisi beberapa adegan:
+           emosi, gaya, jeda, dan titik pecah tiap bagian dari arahan-vo.json; gaya dasar naskah tidak dipakai karena menceritakan satu adegan penuh
        tambah --daftar untuk hanya menulis pembagian paragraf, tanpa memanggil API
 Model, gaya, dan suara tiap versi diatur di manga/vo-suara.json: ciri suara di suaranya, gaya pendek hanya untuk suasana.
 Kunci API hanya dari GEMINI_API_KEY. Keluaran: vo-paragraf.json (pembagian dan panelnya), vo/<versi>/wav/<berkas>.wav,
@@ -70,6 +72,23 @@ def dari_naskah(d, f, revisi, sela):
                     'teks': re.sub(r'\s*<long pause>$', '', ' '.join(teks[2].split())), 'jeda_sesudah': 0 if no == len(isi) else 1.8 if teks[2].strip().endswith('<long pause>') else sela, 'kira_kira_detik': int(teks[1])})
     return {'potongan': out}
 
+def dari_arahan(d, f, arahan):
+    """adegan '## Pembuka: ...' dan '## Penutup: ...' dari satu naskah. Bagian dipecah hanya di tempat emosinya berbalik, menurut 'mulai' di arahan"""
+    A = json.load(open(arahan)); out = []
+    for cs, daftar in A['adegan'][os.path.basename(d)].items():
+        blok = re.search(rf'^## {cs.capitalize()}: .*?(?=^## |\Z)', open(f).read(), re.M | re.S)[0]; naskah = {}
+        for b in re.split(r'^### ', blok, flags=re.M)[1:]:
+            no, judul = re.match(r'(\d+)\. (.+)', b).groups(); detik, teks = re.search(r'\*\*Teks\*\* \(kira-kira (\d+) detik\)\s*```text\n(.*?)\n```', b, re.S).groups(); naskah[int(no)] = (judul.strip(), int(detik), ' '.join(teks.split()))
+        if sorted({x['bagian'] for x in daftar}) != sorted(naskah): sys.exit(f'{cs}: arahan tidak mencakup semua bagian')
+        for no, (judul, detik, teks) in sorted(naskah.items()):
+            x = [a for a in daftar if a['bagian'] == no]; awal = [0] + [teks.index(a['mulai']) for a in x[1:]] + [len(teks)]
+            for k, a in enumerate(x):
+                isi = re.sub(r'(\s*<(short|long) pause>)+$', '', teks[awal[k]:awal[k + 1]].strip()); huruf = 'abc'[k] if len(x) > 1 else ''
+                out.append({'berkas': f'{cs}-p{no:02d}{huruf}', 'cutscene': cs, 'panel': [f'B{no}{huruf}'], 'judul': judul, 'emosi': a['emosi'], 'gaya': f'{a["gaya"]} {A["sifat"]}', 'teks': isi, 'jeda_sesudah': a['jeda_sesudah'], 'kira_kira_detik': max(1, round(detik * len(isi) / len(teks)))})
+        kata = lambda s: ' '.join(re.sub(r'<[^>]+>', ' ', s).split())
+        if kata(' '.join(o['teks'] for o in out if o['cutscene'] == cs)) != kata(' '.join(naskah[n][2] for n in sorted(naskah))): sys.exit(f'{cs}: kata berubah')
+    return {'potongan': out}
+
 def panggil(model, suara, gaya, teks):
     """satu permintaan TTS, hasilnya isi berkas WAV dan usageMetadata"""
     kunci = os.environ.get('GEMINI_API_KEY') or sys.exit('GEMINI_API_KEY belum diisi')
@@ -101,12 +120,12 @@ def ucapkan(model, nama, gaya, teks):
 
 if __name__ == '__main__':
     arg = [a for a in sys.argv[1:] if not a.startswith('--')]; ulang = '--ulang' in sys.argv
-    if not 1 <= len(arg) <= 2 or {a for a in sys.argv[1:] if a.startswith('--') and not a.startswith(('--versi=', '--naskah=', '--revisi=', '--jeda='))} - {'--ulang', '--daftar'}: sys.exit(__doc__)
+    if not 1 <= len(arg) <= 2 or {a for a in sys.argv[1:] if a.startswith('--') and not a.startswith(('--versi=', '--naskah=', '--revisi=', '--jeda=', '--arahan='))} - {'--ulang', '--daftar'}: sys.exit(__doc__)
     S = json.load(open(f'{mg.M}/vo-suara.json')); versi = next((a[8:] for a in sys.argv if a.startswith('--versi=')), ''); MODEL, gaya = S['model'], S['gaya']
     if '--daftar' not in sys.argv and versi not in S['versi']: sys.exit(f'sebutkan --versi=, pilihannya: {", ".join(S["versi"])}')
     if ulang and len(arg) < 2: sys.exit('--ulang harus menyebut paragrafnya, misalnya: 2 --ulang')
     d = f'{mg.M}/{arg[0]}'; opsi = dict(a[2:].split('=', 1) for a in sys.argv if a.startswith('--') and '=' in a); naskah = opsi.get('naskah'); os.makedirs(d, exist_ok=True)
-    j = dari_naskah(d, naskah, opsi.get('revisi'), float(opsi.get('jeda', 1.1))) if naskah else paragraf(d) if os.path.exists(f'{d}/VO.md') else json.load(open(f'{d}/vo-paragraf.json')); semua = j['potongan']; json.dump(j, open(f'{d}/vo-paragraf.json', 'w'), ensure_ascii=False, indent=1)
+    j = dari_arahan(d, naskah, opsi['arahan']) if 'arahan' in opsi else dari_naskah(d, naskah, opsi.get('revisi'), float(opsi.get('jeda', 1.1))) if naskah else paragraf(d) if os.path.exists(f'{d}/VO.md') else json.load(open(f'{d}/vo-paragraf.json')); semua = j['potongan']; json.dump(j, open(f'{d}/vo-paragraf.json', 'w'), ensure_ascii=False, indent=1)
     awal, _, akhir = (arg[1] if len(arg) > 1 else f'1-{len(semua)}').partition('-'); awal, akhir = int(awal), int(akhir or awal)
     if not 1 <= awal <= akhir <= len(semua): sys.exit(f'paragraf harus antara 1 dan {len(semua)}')
     if '--daftar' in sys.argv: sys.exit(print(*[f'{n}. {o["berkas"]}: {o["teks"]}' for n, o in enumerate(semua, 1)], sep='\n'))
