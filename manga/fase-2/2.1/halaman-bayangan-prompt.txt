@@ -1,0 +1,66 @@
+Amber Wing, misi 2.1 "Upacara": halaman 1 dari 3, "Benda di langit", 8 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-2/2.1/halaman-bayangan.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/desain/laras-kapal.png : KAPAL RAKSASA di bagian atas. Kapten Laras dan anak perempuan di bawahnya tidak dipakai.
+- manga/desain/gilang.png : GILANG.
+- manga/desain/wulan-marsekal.png : MAYOR WULAN, separuh kiri. Marsekal tidak dipakai.
+- manga/fase-1/1.5/halaman-hormat.png : GAYA GAMBAR, seragam, dan tempatnya. Halaman ini melanjutkannya, pada menit yang sama.
+- manga/fase-1/1.5/halaman-mimbar.png : hanya mimbar kayu, mikrofon, dan tribunnya.
+- manga/fase-2/2.1/tata-letak-bayangan.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- THE GIANT SHIP: exactly the hull of its sheet, deep teal, one smooth curved hull like the bottom of a boat, a few very thin curved seams. No windows, no lights, no doors, no engines, no weapons, no sharp corners. Teal belongs only to the ship. The tiny people under it on the sheet are only a scale.
+- GILANG: exactly his sheet, cap backwards, violet uniform, bare hands.
+- MAYOR WULAN: exactly her sheet, bareheaded, black hair in a very tight bun, neat dark violet officer's uniform, black boots.
+- THE PARADE GROUND: the field of the attached page, smooth pale grass and a smooth amber-gold morning sky without clouds, long violet shadows. Never a blue sky.
+
+MOOD OF THIS PAGE: First a silence so deep that nobody dares to scream, then in one second somebody breaks it. Panels 1 to 5 are still and hushed, panels 6 to 8 explode.
+
+PANEL 1 (left, top, slanted panel). CAPS IN THE GRASS. Camera flat on the ground, extreme wide lens, tilted 6 degrees. FRONT, large: two dropped dark violet berets lying on short smooth pale grass, each complete, with clear grass between them; one leans on its rim. MIDDLE: three more, smaller. BACK: a few dark boots standing still at the far edge, cut by the border. The whole grass lies in clear warm sunlight with NO large shadow on it: the shadow will be added later.
+MOVES: each of the two front berets, on smooth grass.
+
+PANEL 2 (left, top, slanted panel). WHAT DO THEY SEE. Camera on the ground looking steeply up, wide lens. Four people lean over us in a loose ring, seen from below, chins and nostrils large, all staring straight up past the picture: at the left an old grandfather in a songkok, in the middle a young cadet with a violet beret, at the right a mother in a headscarf and a small boy on her arm, pointing with one finger. Mouths half open, nobody screams. Clear gaps of plain amber sky between all of them. What they see is NOT shown.
+MOVES: each of the four heads with shoulders, separately, over plain sky; the boy's arm with the pointing finger, as one piece.
+
+PANEL 3 (right, top, slanted panel). IT FILLS THE SKY. The biggest panel. Camera far away and low, extreme wide lens, level and very calm. The giant teal hull covers the upper two thirds of the panel from the left border to the right border, seen from below, its smooth curved belly huge and heavy; ONE front edge, a long clean pale teal curve, ends inside the panel at the LEFT, with plain amber sky beyond it. Under the hull runs a narrow bright strip of amber sky along the whole horizon. BELOW: the parade ground, tiny: the grandstand like a matchbox, flagpoles like needles, and hundreds of people as grains of salt, each two or three pixels tall.
+MOVES: the whole hull, as one piece, very slowly over plain sky, so its lower edge and its front edge are clean unbroken lines and nothing on the ground touches it.
+
+PANEL 4 (left, middle, slanted panel). HELD TIGHT. Camera behind a mother's shoulder in the grandstand, close, slightly from above. FRONT: her back and headscarf, both her arms closed around a small child, both hands complete and spread on the child's back. Over her arm we see half of the child's face, one wide wet eye looking up. BACK: only a plain dark blur of the grandstand, no faces.
+MOVES: the mother with both arms, as one piece; the child's head; one loose end of her headscarf.
+
+PANEL 5 (right, middle, slanted panel). PART OF THE SHOW. Extreme close-up of GILANG from slightly below, turned three quarters to the LEFT, cap backwards. His cheeks are still wet from happy tears, his mouth hangs open in half a smile that is begging for somebody to say yes; eyebrows high in the middle, lower lip unsteady. In both wide eyes the dark teal curve of the ship is mirrored as one clean line under a bright strip of amber. Plain dull amber sky behind.
+MOVES: his head; his lower jaw, so leave smooth skin around the mouth; the mirrored curve inside each clear eye; one tear on smooth cheek.
+
+PANEL 6 (left, bottom, slanted panel). SHE RUNS. Camera on the wooden steps of the podium, extreme wide lens, tilted 12 degrees. MAYOR WULAN's black boot is enormous in FRONT, one finger's width above the step, about to hit it; whole leg up to the hip, the other leg stretched behind her, uniform jacket flying. Smooth plain wood of the steps in front, plain amber sky behind her legs.
+MOVES: the front leg with boot, as one piece from the hip; the other leg; small splinters of dust under the sole.
+
+PANEL 7 (centre, bottom, round panel). OUT OF THE WAY. Round panel. The old round microphone on its short stand flies straight toward us, tumbling, huge and complete, its loose cable whipping behind it in one free curve. Behind it, much smaller, the open right hand and forearm that has just pushed it away. Plain amber sky.
+MOVES: the microphone, complete; the cable; the hand with forearm, as one piece.
+
+PANEL 8 (right, bottom, slanted panel). MOVE! Camera at the foot of the podium looking steeply up, extreme wide lens, tilted 10 degrees. MAYOR WULAN leans far out over the edge of the podium toward us, bareheaded, two strands torn out of her bun; mouth wide open in a shout that uses her whole face, eyes blazing, neck tight. Her RIGHT arm is thrown out to the right, whole arm from shoulder to fingertips, pointing with a flat open hand; her left hand grips the smooth edge of the wood. BEHIND her, filling the upper part of the panel, only the smooth dark teal belly of the giant ship, and below it one strip of plain amber sky. BREAKOUT: her pointing fingertips cross the RIGHT border.
+MOVES: her head with the two loose strands; the pointing arm, as one piece from the shoulder; her body; the ship behind her.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 8, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, tangan atau kaki salah atau tidak tersambung ke badannya, kapalnya berjendela atau berlampu, atau langitnya biru. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-2/2.1/halaman-bayangan.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

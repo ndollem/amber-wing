@@ -1,0 +1,67 @@
+Amber Wing, misi 2.1 "Upacara": halaman 3 dari 3, "Tempat yang disisakan", 8 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-2/2.1/halaman-lentera.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/desain/raka.png : RAKA. Di sini memakai helm.
+- manga/desain/togar.png : TOGAR. Di sini memakai helm.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/acuan/pesawat/empat-jet.png : bentuk dan warna JET. Dari kiri: BAYU, RAKA, GILANG, TOGAR; baris atas dari depan, baris bawah dari belakang. Rudalnya tidak dipakai.
+- manga/fase-2/2.1-tengah/halaman-reaksi.png : GAYA GAMBAR, helm RAKA dan TOGAR, kaca kokpit, dan malamnya. Halaman ini melanjutkannya beberapa menit kemudian.
+- manga/fase-2/2.1/tata-letak-lentera.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet uniform, amber band on his LEFT upper arm, bare hands. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- RAKA and TOGAR: the faces of their sheets, helmets and violet flight uniforms exactly as on the attached night page; RAKA with red scarf. Bare hands.
+- THE JETS: exactly the aircraft of the attached jet sheet: long pointed nose, small amber canopy, square side intakes, two outward-slanted tail fins, light and dark grey camouflage. The only difference is the colour of the two fin tips: BAYU deep amber orange, RAKA red, GILANG lemon yellow, TOGAR blue. No missiles, no letters, no numbers. GILANG's jet with the yellow fin tips is NOT on this page: only three jets.
+- THE GOLDEN CITY: here the amber no longer moves. It has become still, smooth and clear like honey-coloured glass over every tower, and shines from inside. No flood, no spikes, no veins of lightning, no fire.
+- NIGHT: near-black teal and violet sky, black smooth sea. Never daylight, never a sunset, never a bright blue sky.
+
+MOOD OF THIS PAGE: The numbness after a disaster. Very quiet, wide dark surfaces, small people, one warm light far behind them. Nobody in the picture says what has happened.
+
+PANEL 1 (left, top, slanted panel). HIS PLACE. Camera in the air in front of the formation, slightly below, long calm lens. Three jets fly toward us through the night with exactly equal spacing as if there were four, in one slanted line: from our left to our right RAKA (red fin tips), BAYU (amber orange fin tips), then a GAP exactly one jet wide, completely empty dark sky, then TOGAR (blue fin tips). Noses and intakes face us, no engines visible. The golden glow of the city behind them draws a thin warm edge along wings and fins. The gap must be noticed at once.
+MOVES: each of the three jets, complete, over plain night sky.
+
+PANEL 2 (right, top, slanted panel). THE GIANT LANTERN. The biggest panel, and the only level shot of the page. Camera far out over the black sea, extreme wide lens, silent. At the LEFT and in the centre the whole city stands on the shore, every tower wrapped in smooth clear amber that glows from inside, like one enormous lantern; at the edges the towers are clean dark-gold shapes. Its light lies as long still golden strips on the smooth black water. RIGHT: a wide empty night sky, near-black teal and violet, and in it, tiny and sharp, three points of light in one slanted line with one empty place between the second and the third, already far from the city and leaving to the right. No ship, no waves of amber, no fire, no smoke, no people. It is beautiful and terribly quiet.
+MOVES: the three points of light, over plain sky; the golden strips on the water; the glow of the city, so keep a plain dark sky around it.
+
+PANEL 3 (left, middle, slanted panel). THE EMPTY PLACE. Camera outside in the empty place itself, looking at TOGAR through his curved canopy glass, close, tilted 6 degrees. TOGAR in helmet, big shoulders folded in, face turned to the window and to us, but his eyes look past us at nothing: eyebrows up in the middle, lips open in a very small question, dried tear lines on his cheek. One big bare hand rests flat on the inside of the glass, whole hand and wrist. Warm golden light on one half of his face, plain darkness behind him.
+MOVES: his head with helmet; the hand on the glass, as one piece; his lower lip, on smooth skin; one curved reflection on the glass.
+
+PANEL 4 (centre, middle, slanted panel). OFF. Extreme close-up from above on a small part of the dark cockpit panel, wide lens, tilted 10 degrees. RAKA's bare right hand comes from the lower right, whole hand and forearm up to the border; the index finger is one finger's width in front of one single round button that glows soft red. Beside the button one small round black camera lens. The knuckles tremble, a wet spot shines on the back of the hand. The end of his red scarf lies in the lower corner. The rest of the panel is smooth and dark: no other buttons near the finger, no letters.
+MOVES: the hand with forearm, as one piece, over the smooth panel; the glowing button; the drop on the hand.
+
+PANEL 5 (right, middle, slanted panel). THE SMALL SCREEN. Straight view of a small square screen set in a smooth dark cockpit frame, seen from BAYU's seat, close. On the screen: RAKA's face with helmet and red scarf, very close to his camera, head lowered, eyes closed, lips pressed together so that no sound comes out, wet cheeks, pale bluish-violet light. The screen has one clean unbroken rectangular edge, plain dark frame around it, one tiny lamp beside it. In the lower left corner in FRONT, blurred and dark, the edge of BAYU's sleeve with the amber armband.
+MOVES: RAKA's head and shoulders inside the screen; the whole picture inside the frame, which will turn black later.
+
+PANEL 6 (left, bottom, slanted panel). ONE MORE LOOK. Camera outside behind the cockpit, a little above, wide lens, tilted 9 degrees. BAYU has turned his whole upper body in the narrow seat to look BACK over his left shoulder, toward us and the city behind us: cap, two ear flaps, goggles filled with small golden light, mouth closed and helpless, one bare hand on the seat edge, whole hand. The curved canopy glass over him is smooth and clear. The grey back of the jet runs out of the picture below. Plain night sky.
+MOVES: his head with cap; the two ear flaps; his shoulders with the hand, as one piece.
+
+PANEL 7 (centre, bottom, slanted panel). IT BEATS. Extreme close-up of the curved canopy glass from outside. The glass fills the panel, dark and smooth, one strong metal frame edge at the left. In the middle of the glass, bent by its curve, hangs the reflection of the whole golden city, small, complete and clean, warm amber on deep violet-black, with plain dark glass all around it. Behind the glass, very faint and dark, only the outline of BAYU's cap and the rims of his two goggles.
+MOVES: the mirrored city, as one piece; its light will be made weaker and stronger later, so draw it evenly bright, without rays or sparkles.
+
+PANEL 8 (right, bottom, round panel). A DROP. Round panel, extreme close-up from below. The lower rim of one of BAYU's round goggles, worn brass and leather, his cheek and the corner of his closed mouth. One heavy clear drop hangs from the lowest point of the rim, just about to fall, with a tiny golden point of light inside. The lens above shows only golden reflections: the eye is NOT visible. Smooth cheek, plain darkness behind.
+MOVES: the drop, over smooth skin; the golden reflection in the lens; the corner of the mouth.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 8, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, tangan atau kaki salah atau tidak tersambung ke badannya, mata Bayu terlihat, ada empat jet atau celahnya hilang, kotanya terbakar, atau malamnya hilang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-2/2.1/halaman-lentera.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

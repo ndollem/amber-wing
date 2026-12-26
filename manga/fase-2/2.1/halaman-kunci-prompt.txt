@@ -1,0 +1,69 @@
+Amber Wing, misi 2.1 "Upacara": halaman 2 dari 3, "Satu orang yang diam", 8 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-2/2.1/halaman-kunci.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/raka.png : RAKA.
+- manga/desain/wulan-marsekal.png : MAYOR WULAN, separuh kiri. Marsekal tidak dipakai.
+- manga/desain/laras-kapal.png : KAPAL RAKSASA di bagian atas. Kapten Laras dan anak perempuan di bawahnya tidak dipakai.
+- manga/acuan/pesawat/empat-jet.png : bentuk dan warna JET. Dari kiri: BAYU, RAKA, GILANG, TOGAR; baris atas dari depan, baris bawah dari belakang. Rudalnya tidak dipakai.
+- manga/fase-1/1.5/halaman-hormat.png : GAYA GAMBAR, seragam, dan tempatnya. Halaman ini melanjutkannya, pada menit yang sama.
+- manga/fase-2/2.1/tata-letak-kunci.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering except the one word GUGUR on the folder in panel 2.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet uniform, amber band on his LEFT upper arm, bare hands. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- RAKA: exactly his sheet, violet uniform with open collar, red scarf, bare hands, no helmet. No scar on his face.
+- MAYOR WULAN: exactly her sheet, bareheaded, black hair in a very tight bun, neat dark violet officer's uniform, black boots.
+- THE JETS: exactly the aircraft of the attached jet sheet: long pointed nose, small amber canopy, square side intakes, two outward-slanted tail fins, light and dark grey camouflage. The only difference is the colour of the two fin tips: BAYU deep amber orange, RAKA red, GILANG lemon yellow, TOGAR blue. No missiles, no letters, no numbers.
+- THE GIANT SHIP: exactly the hull of its sheet, deep teal, one smooth curved hull like the bottom of a boat, a few very thin curved seams. No windows, no lights, no doors, no engines, no weapons, no sharp corners. Teal belongs only to the ship. The tiny people under it on the sheet are only a scale. It appears only in panel 8, far away.
+- THE PARADE GROUND: the field of the attached page, smooth pale grass and a smooth amber-gold morning sky without clouds, long violet shadows. Never a blue sky.
+
+MOOD OF THIS PAGE: Everybody runs, one stands still, until somebody trusts him. Fast and crowded at first, warm for one breath in panel 6, then a mighty lift-off.
+
+PANEL 1 (left, top, slanted panel). ONE STANDS STILL. Camera straight above the field, looking down. In the exact centre on an empty circle of plain grass stands BAYU, small and sharp, seen from above: old cap, two ear flaps, amber armband, one red folder in his hand. All around him cadets and guests burst away in every direction like a ring of sparks, each one a small complete running figure with a long violet shadow and clear grass around it; none touches another.
+MOVES: BAYU; the runners, each separately, outward over plain grass.
+
+PANEL 2 (centre, top, slanted panel). THE RED FOLDER. Camera at the height of his hands, close, tilted 7 degrees. FRONT, large: BAYU's two bare hands hold a closed plain dark red cardboard folder in front of his chest, all fingers and both forearms complete, thumbs on the front. On the folder, in one single line of big plain worn black stamped capital letters: GUGUR. ABOVE it only his chin and mouth: lips parted, polite and lost. Smooth violet uniform behind the folder. On both sides blurred running shapes, plain and dark.
+MOVES: the folder with both hands, as one piece, over the smooth uniform; his chin and mouth; the blurred runners behind him.
+
+PANEL 3 (right, top, slanted panel). TORN IN TWO. Camera right below the folder looking up, wide lens, tilted 12 degrees. MAYOR WULAN's two bare hands have just torn the red folder through the middle: the LEFT half in her left hand, the RIGHT half in her right hand, a clear jagged gap of plain amber sky between the halves; fists closed, both forearms complete to the elbow. No letters on the halves, their blank inner side faces us. ABOVE and between them, smaller, her face looking down at us, not blinking, jaw set. Small red scraps fly toward us. BREAKOUT: two scraps cross the LOWER border.
+MOVES: the left half with hand and forearm, as one piece; the right half with hand and forearm, as one piece; each scrap; her head.
+
+PANEL 4 (left, middle, slanted panel). THE KEY. Extreme close-up from the side at chest height. From the RIGHT comes MAYOR WULAN's bare right hand, whole hand, wrist and dark violet cuff up to the border; between thumb and the flat fingers a heavy steel key with a round blank metal tag on a short ring, one finger's width in front of BAYU's chest. LEFT: his chest, smooth violet cloth, one brass button, clear stitching, the closed photo pocket, the edge of the amber armband. Plain amber sky in the gap.
+MOVES: her hand with the key, as one piece; the round tag, hanging free; his chest.
+
+PANEL 5 (centre, middle, slanted panel). ONE STEP BACK. Medium shot, camera at BAYU's eye level but tilted 9 degrees, wide lens. BAYU, pushed by surprise, stumbles half a step back: shoulders up, both bare hands clasped over the key on his chest, fingers complete, ear flaps swinging forward, mouth open without a word. The small steel key looks out between his fingers. In the right corner in FRONT, dark and cut by the border, MAYOR WULAN's shoulder and tight bun from behind. Both goggle lenses mirror a strip of amber sky. Plain amber sky behind him.
+MOVES: BAYU's head with cap; the two ear flaps; his body with both hands, as one piece; WULAN's shoulder and head.
+
+PANEL 6 (right, middle, round panel). THE SAME CLAP. Round panel, close, from behind BAYU's shoulder. RAKA's bare right hand comes down on BAYU's violet shoulder, one finger's width above the cloth, fingers open and gentle, whole hand and forearm up to the border, sleeve with a loose cuff. One end of the red scarf flies through behind it. Plain amber sky.
+MOVES: the hand with forearm, as one piece; BAYU's shoulder with the edge of his cap; the scarf end.
+
+PANEL 7 (left, bottom, slanted panel). COME ON, KARAM. Camera low and moving in front of him, wide lens, tilted 11 degrees. RAKA runs BACKWARDS, away from us, his face turned to us: half a smile, one corner of the mouth up, so that nobody panics, and above it eyes that are not smiling at all. His LEFT arm waves us to follow, whole arm from shoulder to fingers; legs complete in the running step, hair and red scarf blown forward. Smooth concrete below, plain amber sky behind.
+MOVES: the waving arm, as one piece from the shoulder; his head; both scarf ends; his body with legs.
+
+PANEL 8 (right, bottom, slanted panel). FOUR TAKE OFF. The biggest panel. Camera lying on the end of the runway looking up along the direction in which the jets fly away, extreme wide lens, tilted 14 degrees. The four jets have just roared over our heads and climb away from us, seen from behind and below, in one long staggered diagonal with clear sky between them. In FRONT, enormous, cut a little by the upper border: the jet with RED fin tips. Then smaller and smaller: AMBER ORANGE, LEMON YELLOW, BLUE. Two bright engine flames under each, wheels already folded away. BACK, far away at the lower right above a thin amber horizon: the giant teal hull, now small enough to be seen whole, as one calm curve. Smooth runway with dry grass at the lower border bent flat by the wind. BREAKOUT: one wing tip of the red-tipped jet crosses the LEFT border.
+MOVES: each jet, complete, over plain sky; each pair of flames; the far hull; the blades of grass.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 8, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, tangan atau kaki salah atau tidak tersambung ke badannya, mata Bayu terlihat, kata GUGUR salah tulis, warna ujung ekor jetnya tertukar, atau langitnya biru. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-2/2.1/halaman-kunci.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
