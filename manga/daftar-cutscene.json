@@ -6923,6 +6923,14 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-2/2.1/lapisan/K7-L-belakang.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.1/lapisan/K7-L-depan.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-2/2.1/lapisan/K7-L-latar.png",
      "ada": true
     },
@@ -7015,6 +7023,14 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-2/2.1/lapisan/S6-L-belakang.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-2/2.1/lapisan/S6-L-depan.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-2/2.1/lapisan/S6-L-latar.png",
      "ada": true
     },
@@ -7071,10 +7087,6 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-2/2.1/lapisan/peta-K7-L-raka.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-2/2.1/lapisan/peta-K7-L-syal.png",
      "ada": true
     },
@@ -7112,10 +7124,6 @@
     },
     {
      "berkas": "manga/fase-2/2.1/lapisan/peta-S5-L-gilang.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.1/lapisan/peta-S6-L-wulan.png",
      "ada": true
     },
     {
@@ -7632,6 +7640,10 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-2/2.2/lapisan/K7-L-dingin.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-2/2.2/lapisan/K7-L-latar.png",
      "ada": true
     },
@@ -7709,10 +7721,6 @@
     },
     {
      "berkas": "manga/fase-2/2.2/lapisan/peta-K6-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.2/lapisan/peta-K7-L-latar.png",
      "ada": true
     },
     {
@@ -7933,6 +7941,10 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-2/2.2/lapisan/I2-L-riak.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-2/2.2/lapisan/I3-L-bayu.png",
      "ada": true
     },
@@ -8006,10 +8018,6 @@
     },
     {
      "berkas": "manga/fase-2/2.2/lapisan/peta-I2-L-ikan.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-2/2.2/lapisan/peta-I2-L-latar.png",
      "ada": true
     },
     {
