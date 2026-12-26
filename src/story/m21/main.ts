@@ -80,7 +80,7 @@ export function load(host: MissionHost): MissionStage | null {
     fire: s => { beepT = 0; inside = false; if (s.first) { silence(true); radio.clear(); say(['2.1-15'], true) } else beep(392, 0.4, 0.05, 523) },
     dodge: s => { silence(false); flyby(); beep(880, 0.16, 0.05, 1760); buzz(30); rig.shake = Math.max(rig.shake, s.first ? 0.7 : 0.25); if (s.first) { glare = 0.6; boom('kill', [run.f.pos.x, run.f.pos.y, run.f.pos.z]); say(['2.1-16', '2.1-17', '2.1-18']) } },
     fail: () => { failed = true; radio.clear(); if (run.why === 'rusak') { silence(false); beep(330, 0.4, 0.06, 110) } else { silence(true); beep(262, 1.8, 0.05, 131); buzz([200, 80, 300]) } out = run.why === 'rusak' ? -1.8 : -3 },
-    out: () => { out = 0.01; hud.classList.remove('on'); beep(880, 0.2, 0.05, 1760); buzz([40, 40, 80]) },
+    out: () => { host.scene.warm('2.1-tutup', true); out = 0.01; hud.classList.remove('on'); beep(880, 0.2, 0.05, 1760); buzz([40, 40, 80]) },
   }
 
   const p = new THREE.Vector3()

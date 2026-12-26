@@ -36,8 +36,8 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
   }
   const levels = () => { const r = row('ms-levels', ...LEVELS.map(l => { const b = button(t(`level.${l}`), () => { setLevel(l); paint?.() }); b.setAttribute('aria-pressed', String(l === level())); return b })); r.setAttribute('role', 'group'); r.setAttribute('aria-label', t('level')); return r }
   const stars = (mask: number) => { const n = el('span', 'ms-stars'); for (let i = 0; i < 3; i++) n.append(el('i', mask & (1 << i) ? 'on' : '', '★')); return n }
-  /** adegan Prolog sampai 1.5 yang sudah diganti versi bergerak dihitung sebagai adegan baru, walaupun versi lamanya pernah ditonton. Naikkan angkanya kalau semuanya diganti lagi */
-  const REMADE = /^(0-|1\.)/, key = (id: string) => (REMADE.test(id) && cutsceneReady(id) ? `${id}@3` : id), watched = (id: string) => seen(key(id))
+  /** pembuka dan penutup yang sudah diganti versi bergerak dihitung sebagai adegan baru, walaupun versi lamanya pernah ditonton. Naikkan angkanya kalau semuanya diganti lagi */
+  const REMADE = /^(0-|\d\.\d-(buka|tutup))/, key = (id: string) => (REMADE.test(id) && cutsceneReady(id) ? `${id}@3` : id), watched = (id: string) => seen(key(id))
   /** lepaskan jempol yang masih menempel, supaya jet tidak langsung berbelok saat kendali kembali */
   const letGo = () => dispatchEvent(new Event('blur'))
   const scene = async (id: string, stay = false) => { show('cut', () => []); letGo(); if (!cutsceneReady(id)) melt(); 
@@ -80,7 +80,7 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
       row('ms-acts',
         ...(['1', '2'] as const).map(n => { const b = button(t('story.tab', { n }), () => { if (n === phase) return; mission = MISSIONS.find(m => phaseOf(m.id) === n)!; board() }); b.setAttribute('aria-pressed', String(n === phase)); return b }),
         button(t('story.hangar'), hangar),
-        ...(phase === '1' && (seen('0-prolog') || watched('0-prolog')) ? [button(t('story.replay'), () => { forget(/^(0-|1\.)/); mission = MISSIONS[0]; void enter() })] : []),
+        ...(MISSIONS.some(m => phaseOf(m.id) === phase && watched(`${m.id}-buka`)) ? [button(t('story.replay'), () => { forget(phase === '1' ? /^(0-|1\.)/ : /^2\./); mission = MISSIONS.find(m => phaseOf(m.id) === phase)!; void enter() })] : []),
         ...(phase === '1' && (seen('0-prolog') || watched('0-prolog')) ? [button(t('story.prolog'), async () => { if (await scene('0-prolog')) board() })] : [])),
     ])
   }
@@ -132,7 +132,7 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
     const moving = !watched(close) && cutsceneReady(close); if (moving) stage?.pause(true); else stage?.idle()
     const after = MISSIONS[MISSIONS.indexOf(mission) + 1]; if (after?.load && !watched(`${after.id}-buka`)) setTimeout(() => warmManga(`${after.id}-buka`), 4000)
     // pertama kali: penutup langsung disambung pembuka misi berikutnya. Hasilnya cukup pita kecil, dan lengkapnya ada di daftar misi
-    const next = after, chain = !watched(close) && !!next?.load && !!next.seamless && !watched(`${next.id}-buka`)
+    const next = after, chain = !watched(close) && !!next?.load && !!next.seamless && phaseOf(next.id) === phaseOf(mission.id) /* akhir fase tetap punya layarnya sendiri */ && !watched(`${next.id}-buka`)
     if (!watched(close) && !(await scene(close, chain && cutsceneReady(`${next!.id}-buka`)))) return
     if (chain) { ribbon(mission.id, o.stars); mission = next!; return void enter() }
     if (moving) stage?.idle()

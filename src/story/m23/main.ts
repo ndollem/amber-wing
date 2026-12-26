@@ -74,7 +74,7 @@ export function load(host: MissionHost): MissionStage | null {
     fire: () => { beepT = 0; inside = false; beep(392, 0.4, 0.05, 523) },
     dodge: () => { flyby(); beep(880, 0.16, 0.05, 1760); buzz(30); rig.shake = Math.max(rig.shake, 0.25) },
     hit: () => { hurtSound(); amberT = 1; rig.shake = 0.8; buzz([120, 50, 160]) },
-    out: () => { out = 0.01; hud.classList.remove('on'); beep(880, 0.2, 0.05, 1760); buzz([40, 40, 80]) },
+    out: () => { host.scene.warm('2.3-tutup', true); out = 0.01; hud.classList.remove('on'); beep(880, 0.2, 0.05, 1760); buzz([40, 40, 80]) },
   }
 
   function step(dt: number, inp: Input) {

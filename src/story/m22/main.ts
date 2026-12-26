@@ -56,7 +56,7 @@ export function load(host: MissionHost): MissionStage | null {
     launch: () => { launch() },
     follow: () => say(['2.2-10', '2.2-11']), far: () => { say(['2.2-12']); msg(t('m22.goal'), true, 4) }, crater: () => say(['2.2-13', '2.2-14']),
     fail: () => { failed = true; radio.clear(); out = -2.8; if (lift.phase === 'terbungkus') beep(262, 1.8, 0.05, 131) },
-    out: () => { out = 0.01; hud.classList.remove('on'); beep(880, 0.2, 0.05, 1760); buzz([40, 40, 80]); say([lift.lost ? '2.2-16' : '2.2-15'], true) },
+    out: () => { host.scene.warm('2.2-tutup', true); out = 0.01; hud.classList.remove('on'); beep(880, 0.2, 0.05, 1760); buzz([40, 40, 80]); say([lift.lost ? '2.2-16' : '2.2-15'], true) },
   }
 
   const p = new THREE.Vector3(), v = new THREE.Vector3()

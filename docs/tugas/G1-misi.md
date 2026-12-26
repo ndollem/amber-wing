@@ -430,3 +430,31 @@ Tidak ada percakapan lain yang sama persis. Yang tersisa hanya potongan umum sep
 **Berkas cutscene.** Halaman game hanya boleh berisi 512 berkas, jadi `tools/ambil-manga.py` menggabungkan gambar tiap adegan ke `gambar-*.webp` sekitar 8 MB (beberapa WebP berurutan dalam satu berkas). Daftar isinya ada di `paket*.json` (`kotak`). Kalau halaman melarang alamat blob untuk gambar, pemutarnya memakai alamat data. Di halaman game masih ada berkas gambar satuan dari versi lama yang tidak dipakai lagi. Berkas itu tidak ikut diunduh pemain.
 
 **Belum beres.** Bahan cutscene 162 MB, 135 MB di antaranya untuk Prolog sampai 1.5. Diunduh per adegan, jadi tidak sekaligus.
+
+### Cutscene Fase 2 (2026-12-26)
+**Yang dibuat.** Pembuka dan penutup 2.1 sampai 2.4 dari sesi manga f1d7e66, disambung seperti Fase 1.
+
+**Ukuran unduhan (MB).**
+
+| Misi | Pembuka | Tengah | Penutup |
+|---|---|---|---|
+| Prolog | 7,4 | | |
+| 1.1 | 25,9 | | 11,6 |
+| 1.2 | 4,3 | | 17,0 |
+| 1.3 | 5,2 | | 7,8 |
+| 1.4 | 6,3 | | 7,8 |
+| 1.5 | 12,5 | | 29,2 |
+| 2.1 | 10,1 | 27,2 | 4,3 |
+| 2.2 | 9,5 | | 7,9 |
+| 2.3 | 6,0 | | 6,6 |
+| 2.4 | 8,8 | | 9,2 |
+
+Totalnya 225 MB, 62 MB di antaranya delapan cutscene baru. Diunduh per adegan.
+
+**Kalimat berulang.** Tidak ada dialog radio, lembar misi, atau cutscene Fase 2 yang sama. Satu narasi Inggris muncul di dua misi: "Then the smile was gone" di penutup 1.5 dan penutup 2.3. Kalimat Indonesianya berbeda. Itu urusan naskah, jadi tidak diubah di sini.
+
+**Tumpang tindih.** Adegan danau 2.3 (3D) dan penutup 2.3 (pantai, malam) berbeda isinya. Adegan akhir 2.4 (3D, Raka) dan penutup 2.4 (geladak kapal induk) juga berbeda. Keduanya dipertahankan.
+
+**Diuji.** Putaran penuh dari 1.5, lewat Akhir Fase 1, sampai Akhir Fase 2, dalam bahasa Indonesia dan Inggris. Semua tes misi 2.1 sampai 2.4 disesuaikan dengan alur baru.
+
+**Belum diuji.** HP sungguhan, dan kecocokan suara narator dengan gambarnya di dalam game.

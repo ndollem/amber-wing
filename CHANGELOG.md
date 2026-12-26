@@ -4,6 +4,13 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Cutscene Fase 2
+- Delapan cutscene bergerak Fase 2 terpasang: pembuka dan penutup 2.1 sampai 2.4, diterima pemilik game (sesi manga, f1d7e66).
+- Fase 2 sekarang berjalan terus seperti Fase 1: pembuka langsung masuk ke penerbangan, dan penutup langsung disambung pembuka misi berikutnya. Tiap fase tetap berakhir di layarnya sendiri, jadi 1.5 ditutup layar "Akhir Fase 1" sebelum 2.1.
+- Tujuan misi tampil di sudut layar saat mulai terbang, karena lembar misinya dilewati di alur pertama.
+- "Ulangi cerita" juga ada di Fase 2.
+- Adegan danau di 2.3 dan adegan akhir 2.4 tetap 3D. Isinya berbeda dari penutup barunya, jadi tidak ada yang tampil dua kali.
+
 ### Cutscene lengkap sampai 1.5, layar awal yang jelas, dan jalan kembali di mana-mana
 - Cutscene bergerak Prolog sampai penutup 1.5 terpasang (sesi manga, 2d5e323), dan bersambung tanpa layar muat di antaranya. Prolog tidak lagi ditutup dengan logo, atas catatan pemilik game.
 - Gambar tiap adegan digabung menjadi beberapa berkas sekitar 8 MB, dari 686 berkas menjadi 51. Halaman game hanya boleh berisi 512 berkas, dan HP tidak perlu lagi mengunduh puluhan berkas kecil per adegan.

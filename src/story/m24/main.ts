@@ -76,7 +76,7 @@ export function load(host: MissionHost): MissionStage | null {
     go: () => { msg(t('m24.go'), true, 4) }, turn: () => { say(['2.4-22'], true); beep(180, 0.5, 0.03, 120) }, greet: () => { input.top = false }, step: n => { beep(520 + n * 130, 0.09, 0.04); buzz(18) }, reply: () => { nice = 1.8; beep(784, 0.14, 0.05, 1175); buzz([25, 40, 25]); say(['2.4-23']) },
     film: () => { raka.trailReset(); rig.clear(); silence(true) },
     fail: () => { failed = true; radio.clear(); out = -2.8; if (g.phase === 'terbungkus') beep(262, 1.8, 0.05, 131) },
-    out: () => { markSeen(FILM); hiss(0); out = 0.01; hud.classList.remove('on') },
+    out: () => { host.scene.warm('2.4-tutup', true); markSeen(FILM); hiss(0); out = 0.01; hud.classList.remove('on') },
   }
 
   const v = new THREE.Vector3()

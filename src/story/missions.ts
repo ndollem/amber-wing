@@ -43,7 +43,7 @@ export const MISSIONS: Mission[] = [
   { id: '1.2', load: loadM12, seamless: true },
   { id: '1.3', load: loadM13, seamless: true },
   { id: '1.4', load: loadM14, seamless: true }, { id: '1.5', load: loadM15, seamless: true, secret: true },
-  { id: '2.1', load: loadM21 }, { id: '2.2', load: loadM22 }, { id: '2.3', load: loadM23 }, { id: '2.4', load: loadM24, secret: true, parts: 3 },
+  { id: '2.1', load: loadM21, seamless: true }, { id: '2.2', load: loadM22, seamless: true }, { id: '2.3', load: loadM23, seamless: true }, { id: '2.4', load: loadM24, seamless: true, secret: true, parts: 3 },
 ]
 /** misi pertama yang belum tamat */
 export const nextMission = () => MISSIONS.find(m => m.load && !progress(m.id)) ?? null
