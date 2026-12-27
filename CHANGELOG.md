@@ -78,6 +78,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Pembuka dan penutup misi 2.1 bergerak: 24 panel mengikuti rekaman final (`manga/fase-2/2.1/gerak.py`). Pita lengan Raka di halaman 2 dibetulkan lewat kode. Belum ditandai siap, menunggu penilaian pemilik game.
 - Teks CX misi 2.3 (dua halaman, 19 panel) dan 2.4 (tiga halaman, 30 panel). Gambar yang bisa dibuat dari gambar lain lewat kode tidak diminta ke CX.
 - Pembuka dan penutup misi 2.2 bergerak: 24 bidikan dari 23 panel mengikuti rekaman final (`manga/fase-2/2.2/gerak.py`). Belum ditandai siap, menunggu penilaian pemilik game.
+- Halaman desa cutscene laguna 2.3 dibetulkan lewat kode (`manga/fase-2/2.3-tengah/perbaiki.py`: jari anak, ibu jari sosok kaca, telapak di lutut, titik gelap) dan mulai bergerak: 10 panel, bagian 2 sampai 4 narasi (`gerak.py`, `gerak-desa.json`). Belum masuk daftar cutscene; halaman mendarat dan armada menyusul.
 - Teks CX untuk cutscene tengah misi 2.3, Laguna: tiga halaman, 26 panel (`manga/fase-2/2.3-tengah/`), dengan lembar acuan sosok kaca, letak desa, dan bantalan udara Walet di `manga/acuan/laguna/`.
 - Delapan cutscene pembuka dan penutup Fase 2 (2.1 sampai 2.4) diterima pemilik game dan ditandai siap di `manga/daftar-cutscene.json`, jadi bisa dipasang ke game.
 - Dua perbaikan terakhir Fase 2: garis tambahan di jari sesudah syal robek (penutup 2.3) dihapus, dan tiang serta atap aula di balik tepi keemasan (pembuka 2.4) diteruskan lurus.
