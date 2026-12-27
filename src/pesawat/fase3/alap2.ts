@@ -4,7 +4,7 @@ import { hot } from '../../glsl'
 import { EKOR } from '../bentuk'
 import { Builder, mix3, plate, ring, type V } from '../../shape'
 import { tabung } from '../../laguna/loft'
-import { B, SAMPING, TOSKA, licinkan, misil, nada, roda, type Rancangan } from './alat'
+import { B, SAMPING, licinkan, misil, nada, roda, type Rancangan } from './alat'
 import { TEPI, menyatu, mulut, tutup, type Irisan } from './menyatu'
 import { antena, insang, kelopak, mata } from './teknologi'
 
@@ -59,6 +59,8 @@ const HIDUP = `uniform float uNyala, uKilat, uPelat;
 const NYALA = HIDUP + `
   void nyalakan(inout vec3 col, float s, bool garis, float muka){ if (bayer() < hidup(s)) col = garis ? ${hot('#ffffff')} : muka > 0.5 ? ${hot('#b4fff2')} : ${hot('#45f2de')}; if (bayer() < pita(s)) col = ${hot('#ffffff')}; }
   void pendar(inout vec3 col, float s, float jarak){ if (jarak < 0.8 && bayer() < hidup(s) * (0.95 - jarak * 1.2)) col = ${hot('#1fa7a4')}; float p = pita(s); if (bayer() < p * (jarak < 1.0 ? 0.9 : 0.5)) col = p > 0.8 ? ${hot('#d8fff8')} : ${hot('#45f2de')}; }`
+/** pelat yang padam: toska tua yang redup, tanpa kilap, supaya bedanya dengan menyala langsung terasa */
+const PADAM = `col = ${GELAP2('#143640', '#1e4d57', '#2c6a70', '#3f8584')};`
 /** sesudah pelat dilepas: cat aslinya, dengan bekas sambungan dan lubang baut yang samar */
 const BEKAS = (garis: string) => `if (${garis}) col *= 0.72; if (length(fract(op.xz * vec2(2.2, 2.2)) - 0.5) < 0.09) col = ${warna('#a98f78')};`
 /** arang hangat dua nada berpola loreng Alap, pita amber lebar, hidung krem. Semua ambernya cat; hanya pelat toska yang bisa menyala */
@@ -75,9 +77,9 @@ const CAT_ALAP2 = { aksen: EKOR.bayu, kedua: '#ffb03a', fungsi: TEPI(DENAH) + NY
       // kulit alien: sisik rata di sepanjang tepi belakang dan satu bidang di pangkal
       float q = (X - 2.35) / 1.36, i = floor(q), f = fract(q) - 0.5; float lebar = 1.05 - 0.14 * i + 0.22 * (0.25 - f * f) * 4.0; bool kulit = X > 2.35 && X < 7.75 && k < lebar; float a = 0.95 + 0.5 * abs(X - 2.9), z = a + 1.35, sisik = z - d; bool pangkal = X > 2.4 && X < 3.4 && d > a && d < z; if (pangkal) kulit = true;
       bool garis = k < lebar && (abs(f) > 0.475 || lebar - k < 0.06) || pangkal && (abs(sisik - 0.68) < 0.035 || sisik < 0.06 || d - a < 0.06 || abs(X - 2.9) > 0.45); float s = clamp((X - 2.35) / 5.4, 0.0, 1.0);
-      if (kulit && uPelat < 0.5) { ${BEKAS('garis')} } else if (kulit) { ${TOSKA} if (garis) col = ${warna('#1f3f5c')}; nyalakan(col, s, garis, f + 0.75); } else if (X > 2.35 && X < 7.8) pendar(col, s, min(k - lebar, max(max(a - d, d - z), abs(X - 2.9) - 0.5))); }
+      if (kulit && uPelat < 0.5) { ${BEKAS('garis')} } else if (kulit) { ${PADAM} if (garis) col = ${warna('#0f2632')}; nyalakan(col, s, garis, f + 0.75); } else if (X > 2.35 && X < 7.8) pendar(col, s, min(k - lebar, max(max(a - d, d - z), abs(X - 2.9) - 0.5))); }
     // sirip: pita yang sama, dan sepotong kulit alien di pangkal tepi belakangnya
-    if (op.y > 1.0 && op.z > 3.0 && ax > 1.3 && ax < 2.7 && abs(on.x) > 0.6) { float u = op.y - (op.z - 5.0) * 0.22, kb = 6.9 + (op.y - 0.4) * 0.343 - op.z; if (u > 1.6 && u < 2.35) col = ${nada('#f58220', 't + 0.25')}; else if (u > 1.42 && u < 1.52) col = ${nada('#ffc766', 't + 0.3')}; else if (u < 1.42) { float tepi = 0.9 + 0.3 * sin(op.y * 2.6) - kb; if (tepi > 0.0 && uPelat < 0.5) { ${BEKAS('tepi < 0.07')} } else if (tepi > 0.0) { ${TOSKA} nyalakan(col, (op.y - 0.6) * 0.45, tepi < 0.07, 0.0); } else pendar(col, (op.y - 0.6) * 0.45, -tepi); } }
+    if (op.y > 1.0 && op.z > 3.0 && ax > 1.3 && ax < 2.7 && abs(on.x) > 0.6) { float u = op.y - (op.z - 5.0) * 0.22, kb = 6.9 + (op.y - 0.4) * 0.343 - op.z; if (u > 1.6 && u < 2.35) col = ${nada('#f58220', 't + 0.25')}; else if (u > 1.42 && u < 1.52) col = ${nada('#ffc766', 't + 0.3')}; else if (u < 1.42) { float tepi = 0.9 + 0.3 * sin(op.y * 2.6) - kb; if (tepi > 0.0 && uPelat < 0.5) { ${BEKAS('tepi < 0.07')} } else if (tepi > 0.0) { ${PADAM} nyalakan(col, (op.y - 0.6) * 0.45, tepi < 0.07, 0.0); } else pendar(col, (op.y - 0.6) * 0.45, -tepi); } }
     if (op.y < -0.7 && ax > 2.0 && op.z > 4.0 && abs(ax - 3.6) < 0.22 && abs(on.y) > 0.5) col = ${nada('#ffc766', 't + 0.2')};
     // garis tipis di bahu, dan sambungan panel halus yang lebih terang dari badannya
     if (ax < 2.3 && abs(d - 0.5) < 0.05 && op.z > -4.2 && op.z < 0.6 && on.y > 0.4) col = ${nada('#f58220', 't + 0.3')};
