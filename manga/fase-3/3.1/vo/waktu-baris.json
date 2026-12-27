@@ -1,0 +1,710 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 18.28
+   },
+   {
+    "kode": "B2",
+    "mulai": 19.08,
+    "selesai": 36.66
+   },
+   {
+    "kode": "B3",
+    "mulai": 37.46,
+    "selesai": 54.42
+   },
+   {
+    "kode": "B4",
+    "mulai": 55.12,
+    "selesai": 78.46
+   },
+   {
+    "kode": "B5",
+    "mulai": 79.16,
+    "selesai": 105.52
+   },
+   {
+    "kode": "B6",
+    "mulai": 106.12,
+    "selesai": 127.51
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 6.35,
+    "id": "Tiga minggu sesudah akademi jatuh. Jarum radio berputar, mencari suara.",
+    "en": "Three weeks after the academy fell. A radio needle turned, searching for voices."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 7.59,
+    "selesai": 12.18,
+    "id": "Setiap kali berhenti, ada kota lain, dengan bahasa lain.",
+    "en": "Each time it stopped, there was another city, in another language."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 13.44,
+    "selesai": 18.23,
+    "id": "Tapi langitnya sama. Dan cahaya di jalanannya juga sama.",
+    "en": "But the sky was the same. And so was the light in the streets."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 19.35,
+    "selesai": 21.53,
+    "id": "Dunia sudah memberi mereka nama.",
+    "en": "By now the world had given them names."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 22.33,
+    "selesai": 24.34,
+    "id": "Getah keemasan itu disebut damar.",
+    "en": "The golden resin was called damar."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 25.21,
+    "selesai": 29.62,
+    "id": "Yang membawanya disebut Kolektor, karena mereka mengumpulkan kota.",
+    "en": "Those who brought it were called the Collectors, because they collected cities."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 30.63,
+    "selesai": 36.57,
+    "id": "Dan ada satu kata lagi, yang terdengar dengan logat berbeda-beda. Bersatu.",
+    "en": "And there was one more word, heard in many different accents. United."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 37.46,
+    "selesai": 40.97,
+    "id": "Di kapal induk Meridian, puluhan bendera berkibar di satu tali.",
+    "en": "On the aircraft carrier Meridian, dozens of flags flew from a single line."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 41.6,
+    "selesai": 45.13,
+    "id": "Di bawahnya, dua pelaut bertengkar, bendera siapa yang lebih tinggi.",
+    "en": "Below them, two sailors argued over whose flag was higher."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 45.84,
+    "selesai": 49.6,
+    "id": "Bayu berdiri di geladak, dengan satu tas dan sebuah amplop.",
+    "en": "Bayu stood on the deck, with one bag and an envelope."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 50.07,
+    "selesai": 54.33,
+    "id": "Di sampingnya, Sekar menarik kotak alat yang rodanya tinggal tiga.",
+    "en": "Beside him, Sekar was pulling a toolbox with only three wheels left."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 55.12,
+    "selesai": 61.03,
+    "id": "Seorang perempuan jangkung membaca surat itu sampai habis. Baru ia mengangkat wajah.",
+    "en": "A tall woman read the letter to the end. Only then did she look up."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 61.8,
+    "selesai": 66.8,
+    "id": "Ia berbicara dalam bahasa Hausa. Kotak kecil di telinga Bayu yang menerjemahkannya.",
+    "en": "She spoke in Hausa. A small box in Bayu's ear translated for her."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 67.73,
+    "selesai": 71.42,
+    "id": "\"Selamat datang. Saya Kapten Zainab Bello.\"",
+    "en": "\"Welcome. I'm Captain Zainab Bello.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 72.42,
+    "selesai": 78.37,
+    "id": "\"Di sini kami tidak bertanya kalian dari mana. Kami bertanya apakah kalian akan pulang.\"",
+    "en": "\"We don't ask where you come from here. We ask whether you'll come back.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 79.16,
+    "selesai": 85.38,
+    "id": "Dari atas sayap sebuah jet, Cole menunjuk topi Bayu dengan tusuk giginya. Dalam bahasa Inggris.",
+    "en": "From the wing of a jet, Cole pointed his toothpick at Bayu's hat. In English."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 86.18,
+    "selesai": 91.91,
+    "id": "\"Itu kiriman mereka? Kita minta pilot, yang datang anak kecil pakai topi kakeknya.\"",
+    "en": "\"That's what they sent us? We asked for a pilot and got a kid in his grandpa's hat.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 92.81,
+    "selesai": 97.33,
+    "id": "Lalu ada yang memeluk bahu Bayu dari belakang. Mateo. Dalam bahasa Spanyol.",
+    "en": "Then someone hugged Bayu's shoulders from behind. Mateo. In Spanish."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 98.08,
+    "selesai": 102.64,
+    "id": "\"Jangan didengarkan. Aku dipanggilnya 'si gendut bertopi' selama sebulan.\"",
+    "en": "\"Ignore him. He called me 'the chubby one in the hat' for a month.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 103.43,
+    "selesai": 104.02,
+    "id": "\"Kamu sudah makan? Kelihatannya belum.\"",
+    "en": "\"Have you eaten? You look like you haven't.\""
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 106.33,
+    "selesai": 112.53,
+    "id": "Terjemahannya datang terlambat. Bayu baru mengangguk dua detik kemudian. Mateo tertawa.",
+    "en": "The translation arrived late. Bayu nodded two seconds behind. Mateo laughed."
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 113.27,
+    "selesai": 118.8,
+    "id": "Di ujung barisan, Hana menutup jam sakunya, dan membungkuk. Dalam bahasa Jepang.",
+    "en": "At the end of the line, Hana closed her pocket watch, and bowed. In Japanese."
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 119.59,
+    "selesai": 121.7,
+    "id": "\"Kurose. Mohon kerja samanya.\"",
+    "en": "\"Kurose. I look forward to working with you.\""
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 122.48,
+    "selesai": 127.47,
+    "id": "Lima pilot. Lima bahasa. Dan sebuah kotak kecil di telinga masing-masing.",
+    "en": "Five pilots. Five languages. And a small box in every ear."
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Hausa",
+    "mulai": 67.28,
+    "ucapan": 67.73
+   },
+   {
+    "bahasa": "Inggris",
+    "mulai": 85.73,
+    "ucapan": 86.18
+   },
+   {
+    "bahasa": "Spanyol",
+    "mulai": 97.63,
+    "ucapan": 98.08
+   },
+   {
+    "bahasa": "Jepang",
+    "mulai": 119.14,
+    "ucapan": 119.59
+   }
+  ]
+ },
+ "tenda": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 18.94
+   },
+   {
+    "kode": "B2a",
+    "mulai": 19.44,
+    "selesai": 22.68
+   },
+   {
+    "kode": "B2b",
+    "mulai": 23.13,
+    "selesai": 32.49
+   },
+   {
+    "kode": "B2c",
+    "mulai": 32.99,
+    "selesai": 35.24
+   },
+   {
+    "kode": "B3a",
+    "mulai": 36.04,
+    "selesai": 49.9
+   },
+   {
+    "kode": "B3b",
+    "mulai": 50.8,
+    "selesai": 54.23
+   },
+   {
+    "kode": "B3c",
+    "mulai": 54.63,
+    "selesai": 55.66
+   },
+   {
+    "kode": "B4",
+    "mulai": 56.56,
+    "selesai": 73.0
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 3.73,
+    "id": "Pagi berikutnya, di kaki gunung. Angin memukul-mukul tenda.",
+    "en": "The next morning, at the foot of the mountain. The wind beat against the tent."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 4.49,
+    "selesai": 9.44,
+    "id": "Cole memimpin pengarahan. Bukan karena disuruh, tapi karena ia yang paling dulu berdiri.",
+    "en": "Cole led the briefing. Not because he was told to, but because he stood up first."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 10.18,
+    "selesai": 14.21,
+    "id": "\"Karam, kamu jaga pintu belakang. Jangan bergerak sampai aku bersiul.\"",
+    "en": "\"Karam, you've got the back door. Sit tight till I whistle.\""
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 14.91,
+    "selesai": 18.92,
+    "id": "\"Kalau kamu maju duluan, gunungnya rontok ke atas konvoi. Paham?\"",
+    "en": "\"Jump the gun, and that mountain comes down on the convoy. We clear?\""
+   },
+   {
+    "panel": [
+     "B2a"
+    ],
+    "mulai": 19.73,
+    "selesai": 22.64,
+    "id": "Tapi inilah yang sampai ke telinga Bayu.",
+    "en": "But this is what reached Bayu's ear."
+   },
+   {
+    "panel": [
+     "B2b"
+    ],
+    "mulai": 23.13,
+    "selesai": 32.36,
+    "id": "\"Karam, kamu punya pintu belakang. Duduk ketat sampai saya bersiul. Lompati pistolnya, dan...\"",
+    "en": "\"Karam, you possess the rear door. Sit tightly until I whistle. Leap over the gun, and...\""
+   },
+   {
+    "panel": [
+     "B2c"
+    ],
+    "mulai": 32.99,
+    "selesai": 35.11,
+    "id": "Lalu angin menelan sisanya.",
+    "en": "Then the wind swallowed the rest."
+   },
+   {
+    "panel": [
+     "B3a"
+    ],
+    "mulai": 36.04,
+    "selesai": 40.24,
+    "id": "Bayu menatap peta itu. Tidak ada pintu di situ.",
+    "en": "Bayu stared at the map. There was no door on it."
+   },
+   {
+    "panel": [
+     "B3a"
+    ],
+    "mulai": 41.29,
+    "selesai": 47.8,
+    "id": "Ia melihat ke kiri, lalu ke kanan. Semua orang tampak paham.",
+    "en": "He looked left, then right. Everyone seemed to understand."
+   },
+   {
+    "panel": [
+     "B3a"
+    ],
+    "mulai": 49.39,
+    "selesai": 49.73,
+    "id": "\"Siap.\"",
+    "en": "\"Ready.\""
+   },
+   {
+    "panel": [
+     "B3b"
+    ],
+    "mulai": 51.03,
+    "selesai": 53.77,
+    "id": "Di layar kecil di pergelangan Cole, muncul satu kata.",
+    "en": "On the small screen on Cole's wrist, a single word appeared."
+   },
+   {
+    "panel": [
+     "B3c"
+    ],
+    "mulai": 54.63,
+    "selesai": 55.63,
+    "id": "\"Mengerti.\"",
+    "en": "\"Understood.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 56.56,
+    "selesai": 59.26,
+    "id": "Cole mengangguk, dan menggulung petanya.",
+    "en": "Cole nodded, and rolled up the map."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 60.21,
+    "selesai": 63.77,
+    "id": "Cuma satu orang yang masih melihat Bayu. Hana.",
+    "en": "Only one person was still looking at Bayu. Hana."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 64.63,
+    "selesai": 69.14,
+    "id": "Bibirnya terbuka sedikit. Lalu tertutup lagi.",
+    "en": "Her lips parted slightly. Then closed again."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 70.15,
+    "selesai": 72.89,
+    "id": "Ia menunduk, dan memeriksa jam sakunya.",
+    "en": "She lowered her head, and checked her pocket watch."
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Inggris",
+    "mulai": 9.73,
+    "ucapan": 10.18
+   }
+  ]
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 24.05
+   },
+   {
+    "kode": "B2",
+    "mulai": 24.75,
+    "selesai": 36.59
+   },
+   {
+    "kode": "B3",
+    "mulai": 37.59,
+    "selesai": 60.6
+   },
+   {
+    "kode": "B4",
+    "mulai": 61.6,
+    "selesai": 81.82
+   },
+   {
+    "kode": "B5",
+    "mulai": 82.72,
+    "selesai": 107.2
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 7.76,
+    "id": "Sorenya, salju berhenti turun. Dan itu lebih buruk, karena sekarang semuanya terlihat.",
+    "en": "By afternoon, the snow had stopped. And that was worse, because now you could see everything."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 9.55,
+    "selesai": 11.89,
+    "id": "Sembilan truk selamat. Tiga tidak.",
+    "en": "Nine trucks were safe. Three were not."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 12.97,
+    "selesai": 17.56,
+    "id": "Orang-orang menggali, dengan sekop, dengan papan, dengan tangan.",
+    "en": "People dug with shovels, with boards, with their hands."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 18.42,
+    "selesai": 21.86,
+    "id": "Di pinggir jalan, kotak-kotak obat bertumpuk rapi. Utuh semua.",
+    "en": "By the roadside, the boxes of medicine were neatly stacked. Not one was broken."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 24.94,
+    "selesai": 28.31,
+    "id": "Cole menarik bahu Bayu, dan memutarnya di depan semua orang.",
+    "en": "Cole grabbed Bayu's shoulder, and spun him around in front of everyone."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 29.14,
+    "selesai": 33.55,
+    "id": "\"Aku tanya kamu paham atau nggak, dan kamu bilang paham! Aku lihat sendiri!\"",
+    "en": "\"I asked if you understood, and you said you did! I saw it!\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 34.32,
+    "selesai": 36.55,
+    "id": "\"Dua orang mati, Karam. Kenapa kamu bohong?\"",
+    "en": "\"Two people are dead, Karam. Why did you lie to me?\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 37.86,
+    "selesai": 43.33,
+    "id": "Sekop itu masih di tangan Bayu. Ia tidak tahu harus menaruhnya di mana.",
+    "en": "The shovel was still in Bayu's hands. He didn't know where to put it."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 44.47,
+    "selesai": 49.88,
+    "id": "\"Aku nggak bohong. Di tempatku, kalau atasan tanya, jawabnya memang 'siap'.\"",
+    "en": "\"I didn't lie. Where I'm from, when a superior asks, you say 'ready'.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 50.69,
+    "selesai": 54.03,
+    "id": "\"Itu bukan berarti... aku malu bilang aku nggak ngerti.\"",
+    "en": "\"It doesn't mean... I was ashamed to say I didn't understand.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 55.05,
+    "selesai": 57.29,
+    "id": "Alat di telinga Cole menerjemahkannya.",
+    "en": "The box in Cole's ear translated it."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 58.14,
+    "selesai": 60.22,
+    "id": "Cole melempar sekopnya, dan pergi.",
+    "en": "Cole threw down his shovel, and walked away."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 61.94,
+    "selesai": 67.11,
+    "id": "Malamnya, di samping api, Hana berdiri di depan Bayu.",
+    "en": "That night, beside the fire, Hana stood before Bayu."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 68.31,
+    "selesai": 73.32,
+    "id": "Ia membungkuk. Jauh lebih dalam daripada waktu mereka berkenalan.",
+    "en": "She bowed. Far more deeply than on the day they met."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 75.09,
+    "selesai": 77.17,
+    "id": "\"Saya tahu Anda tidak paham waktu itu.\"",
+    "en": "\"I noticed that you didn't understand.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 78.45,
+    "selesai": 81.61,
+    "id": "\"Saya tidak mengatakannya. Maafkan saya.\"",
+    "en": "\"I said nothing. I am so sorry.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 82.94,
+    "selesai": 88.3,
+    "id": "Zainab menunggu sampai Hana pergi. Lalu ia menggeser duduknya, supaya ada tempat.",
+    "en": "Zainab waited until Hana had gone. Then she shifted over, to make room."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 89.14,
+    "selesai": 94.05,
+    "id": "\"Di skuadron ini, 'saya tidak paham' adalah kalimat orang berani.\"",
+    "en": "\"In this squadron, 'I don't understand' is what brave people say.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 94.96,
+    "selesai": 97.81,
+    "id": "\"Belajarlah mengucapkannya, Karam. Sebelum besok.\"",
+    "en": "\"Learn to say it, Karam. Before tomorrow.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 98.66,
+    "selesai": 104.59,
+    "id": "Bayu duduk. Di seberang api, di tempat Cole seharusnya, cuma ada baretnya.",
+    "en": "Bayu sat down. Across the fire, where Cole should have been, there was only his beret."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 104.59,
+    "selesai": 107.01,
+    "id": "Berapa lama tim ini bisa bertahan?",
+    "en": "How long could this team hold together?"
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Inggris",
+    "mulai": 28.69,
+    "ucapan": 29.14
+   },
+   {
+    "bahasa": "Jepang",
+    "mulai": 74.64,
+    "ucapan": 75.09
+   },
+   {
+    "bahasa": "Hausa",
+    "mulai": 88.69,
+    "ucapan": 89.14
+   }
+  ]
+ }
+}
