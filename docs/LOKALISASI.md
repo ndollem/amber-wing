@@ -51,7 +51,7 @@ Narator bahasa Inggris (suara A) sudah terpasang di 21 cutscene Fase 1 dan 2, da
 - Di dalam cerita tiap pilot tetap **berbicara dalam bahasanya sendiri**. Zainab: Hausa. Cole: Inggris. Hana: Jepang. Mateo: Spanyol Peru. Solheim: Norwegia. Rosa: Quechua. Leyla: Turki. Bayu dan Sekar: Indonesia.
 - Yang terdengar tetap satu narator, dan yang terbaca tetap bahasa pilihan pemain. **Kalimat aslinya hanya ditampilkan di momen yang membutuhkannya**, seperti 4.4. Ucapan asing lain di naskah disimpan sebagai rasa bagi penulis.
 - Mereka saling paham lewat **alat penerjemah** di telinga. Alat itu menerjemahkan kata, bukan maksud: kiasan jadi kacau, dan "siap" dari Bayu tampil sebagai "mengerti" / "UNDERSTOOD" di alat orang lain. Subtitle pemain tetap "Siap" / "Ready".
-- **Supaya bahasa yang berbeda tetap terasa di cutscene (usulan, 2026-12-27).** Kalimat aslinya tidak diucapkan.
+- **Supaya bahasa yang berbeda tetap terasa di cutscene (dipakai mulai Fase 3).** Kalimat aslinya tidak diucapkan.
   1. Narator menyebut bahasanya saat seorang tokoh asing pertama kali berbicara: "Ia berbicara dalam bahasa Hausa."
   2. Sebelum tiap ucapan asing terdengar bunyi alat penerjemah: satu klik dan dengung tipis, sekitar 0,3 detik, selalu sama. Ucapan Bayu dan Sekar tidak memakainya.
   3. Nama bahasanya tampil kecil di subtitle, misalnya "Zainab · Hausa".

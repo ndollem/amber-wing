@@ -215,7 +215,8 @@ Keduanya akhir yang sah. Tidak ada yang "salah".
 Tiap misi menentukan rangka atau variannya, jadi pesawat terus berganti. **Upgrade melekat pada Bayu**, tidak hilang saat ganti rangka: mesin, misil, perisai, radar, flare.
 
 - **Jalur manusia** (Fase 1 sampai 3): peningkatan biasa, misalnya misil bertambah dan jeda roll lebih pendek.
-- **Jalur damar** (Fase 4 ke atas): melompat jauh tetapi ada harganya. Mesin damar sangat kencang, tetapi menarik lebih banyak musuh. Harga itu sekaligus petunjuk cerita.
+- **Percobaan pertama** (3.3, Alap Mk II): sesudah 3.2, bengkel Direktorat memasang beberapa potong kulit bangkai kapal itu di jet Bayu. Yang diambil hanya bahannya: pelat toska tanpa baut dan las di tepi sayap dan sirip, yang melentur sendiri mengikuti angin. Itu sebabnya jet ini sanggup terbang di dalam topan. **Pelatnya mati**: tidak menyala, tidak berdenyut, tidak berdengung, dan tidak memanggil musuh. Direktorat tidak menjelaskan asalnya.
+- **Jalur damar** (Fase 4 ke atas): melompat jauh tetapi ada harganya. Inti amber yang hidup baru dipasang di Alap Damar (4.1). Mesin damar sangat kencang, tetapi menarik lebih banyak musuh. Harga itu sekaligus petunjuk cerita.
 - **Pelepasan** (Fase 6): kekuatan dikorbankan satu per satu.
 
 ## 7. Variasi permainan

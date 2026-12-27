@@ -27,8 +27,9 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Ukuran petak dunia, jarak kabut, dan cahaya pantul sekarang bisa berbeda per mode. Sandbox tidak berubah: gambar dan angkanya identik dengan build sebelumnya pada 7 situasi uji.
 
 ### Cerita dan dokumen
-- Usulan teks narator Fase 3 dalam dua bahasa, 13 cutscene dari 3.1 sampai 3.6 (`docs/naskah/vo/`). Dialog tidak berubah.
-- `LOKALISASI.md`: narator sekarang dua bahasa, dan usulan cara memperdengarkan pilot yang berbahasa asing.
+- `STORY.md`: alasan Alap Mk II punya bagian dari bahan alien, sebelum mesin damar di Fase 4.
+- Teks narator final Fase 3 dalam dua bahasa, 13 cutscene dari 3.1 sampai 3.6 (`docs/naskah/vo/`). Dialog tidak berubah.
+- `LOKALISASI.md`: narator sekarang dua bahasa, dan cara memperdengarkan pilot yang berbahasa asing.
 - Teks narator untuk cutscene laguna di tengah misi 2.3 (`docs/naskah/vo/2.3-tengah.md`), termasuk pendaratan Walet di atas air. Dialog tidak berubah.
 - Tampilan Kapten Laras di naskah 2.2 disamakan dengan gambar yang disetujui: baju terbang polos dan jepit jedai cokelat, tanpa batik.
 - Teks narator final untuk delapan cutscene Fase 2, pembuka dan penutup 2.1 sampai 2.4 (`docs/naskah/vo/`). Dialog tidak berubah.
