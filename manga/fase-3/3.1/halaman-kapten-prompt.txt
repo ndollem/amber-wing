@@ -1,5 +1,3 @@
-JANGAN DIKERJAKAN DULU. Desain jet Zainab dan Mateo (sedikit sentuhan modern) sedang diubah. Berhenti dan beri tahu aku; jangan membuat gambar apa pun sampai baris ini hilang.
-
 Amber Wing, misi 3.1 "Siap", pembuka: halaman 2 dari 5, "Lima bahasa: lima pilot", 10 panel dalam satu halaman manga.
 
 Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
@@ -10,7 +8,7 @@ GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
 - manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
 - manga/desain/zainab-cole.png : ZAINAB (kiri) dan COLE (kanan). Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
 - manga/desain/mateo-hana-solheim.png : MATEO dan HANA. Solheim tidak dipakai.
-- manga/acuan/fase-3/skuadron.png : LIMA JET. Dari kiri: milik Zainab, Cole, Bayu, Hana, Mateo. Bentuk dan warnanya saja.
+- manga/acuan/fase-3/skuadron.png : LIMA JET. Dari kiri: milik Zainab, Cole, Bayu, Hana, Mateo; baris atas dari depan, baris bawah dari belakang. Bentuk dan warnanya saja.
 - manga/fase-3/3.1/tata-letak-kapten.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
 
 PROMPT GAMBAR:
@@ -38,35 +36,41 @@ BUILT TO MOVE: this page will be animated. In every panel the line MOVES names t
 - COLE: exactly his sheet: broad, plain sea-blue beret, rolled sleeves, round longhorn patch, small square screen on his LEFT wrist.
 - MATEO: exactly his sheet: short and round, moustache, faded orange knitted cap with ear flaps, canvas shoulder bag.
 - HANA: exactly her sheet: exact chin-length black bob with fringe, high off-white collar, silver pocket watch.
+- THE FIVE JETS, exactly the attached sheet, all with a round dark indigo badge with a glowing amber oil lamp:
+  1 ZAINAB'S: old delta-wing interceptor, sand-coloured, round nose intake with a dark cone, indigo spine and one tall swept indigo fin, gold trims, petal engine nozzle, small dark sensor ball in front of the clear canopy.
+  2 COLE'S: stocky, two tones of navy blue, straight wings with drooped red tips, two big round engines on top of the rear body, twin square tail fins, six-barrel gun in a cream nose with two cream bull horns along the sides.
+  3 BAYU'S: slim swallow-painted scout, pale lavender-grey wings flowing out of the body, dark indigo zigzag back, large amber canopy, very long slender wings with forked upturned amber ends, twin slanted fins with amber tips, long thin nose.
+  4 HANA'S: very smooth ivory white, needle nose with an indigo tip, forward-swept wings with slim white pods, big slate-blue foreplanes, TWO engines set apart under long dark grey ridges, one fin with an indigo wave band.
+  5 MATEO'S: chubby and round, patchwork of tan and brown panels, orange nose, broad high wings ending in four finger-like black and white feathers, V-shaped tail, two orange engines under the wings, white collar ring behind the big clear canopy.
 - THE MERIDIAN: a modern aircraft carrier, exactly the attached sheet: the bow splits into TWO parallel launch ramps like a tuning fork, each with a dark rail between two glowing amber lines; a faceted pale grey island tower on the right side with flat dark radar panels, white radar domes and a big glowing amber beacon on the mast; hull plates in different greys. THE DECK is wide, smooth, plain dark grey, with a few painted lines, sea and sky behind it.
 
 MOOD OF THIS PAGE: Awkward first meeting, dry humour, wind on an open deck.
 
-PANEL 1 (left, top, slanted panel). FIVE LEFTOVERS. Camera flat on the deck, very wide, tilted 6 degrees. The FIVE JETS of the attached sheet parked in one uneven row that runs from FRONT LEFT, very large, to BACK RIGHT, small: sand-coloured delta, stocky navy-blue one with two engines on its back, slim blue one with long wings, needle-nosed ivory one, round patchwork orange one. Each complete, each a different shape, with clear gaps. One loose canvas cover flaps on the last. Plain amber sky.
+PANEL 1 (left, top, slanted panel). FIVE LEFTOVERS. Camera flat on the deck, very wide, tilted 6 degrees. The FIVE JETS of the attached sheet parked in one uneven row that runs from FRONT LEFT, very large, to BACK RIGHT, small, in this order: ZAINAB'S sand-coloured delta, COLE'S stocky navy-blue one, BAYU'S slim swallow with the long wings, HANA'S ivory needle, MATEO'S round patchwork one. Each complete, each a different shape, with clear gaps. One loose canvas cover flaps on the last. Plain amber sky.
 MOVES: the canvas cover; heat haze; two loose straps under a wing.
 
 PANEL 2 (centre, top, slanted panel). TO THE LAST LINE. Extreme close-up. ZAINAB's two dark brown hands fold a cream letter along its middle; the lines on it are only thin wavy strokes, never letters. On her LEFT wrist the two small bracelets. Both hands complete with wrists and dark coat sleeves. Plain dark behind.
 MOVES: the right hand with the upper half of the letter, as one piece; the left hand with the lower half; the two bracelets.
 
-PANEL 3 (right, top, slanted panel). CAPTAIN BELLO. Low angle from knee height, wide lens, tilted 8 degrees. ZAINAB, complete from the boots up, the folded letter in one hand, very tall against the plain sky; her long coat blown open to the RIGHT. She has just raised her face and looks straight at us, from shoes to hat: no smile, no contempt, a real question in her eyes, mouth opening to speak.
+PANEL 3 (right, top, slanted panel). CAPTAIN BELLO. Low angle from knee height, wide lens, tilted 8 degrees. ZAINAB, complete from the boots up, the folded letter in one hand, very tall against the plain sky; her long coat blown open to the RIGHT. She has just raised her face and looks straight at us, from shoes to hat: no smile, no contempt, a real question in her eyes, mouth opening to speak. The TRANSLATOR on her RIGHT ear, its light on.
 MOVES: her head; the coat end; the end of the headscarf; the hand with the letter.
 
 PANEL 4 (left, middle, round panel). THE LITTLE BOX. Round panel, extreme close-up from the side. The RIGHT ear flap of BAYU's leather cap with the small grey TRANSLATOR clipped on it, large, sharp and complete, its tiny round light on; beside it the rim of a goggle and a strand of hair. Plain blurred sky.
 MOVES: the light; the ear flap with the box, as one piece; the strand of hair.
 
-PANEL 5 (centre, middle, slanted panel). A KID IN HIS GRANDPA'S HAT. The biggest panel. Camera on the deck below the wing of the stocky navy-blue jet, extreme foreshortening, tilted 11 degrees. COLE sits on the wing edge above us, complete: the soles of his two boots dangle huge in FRONT, one lower than the other; far above them his grin under the beret, one eye half closed; his RIGHT arm stretched down toward us, a wooden toothpick between thumb and finger pointing exactly at the camera. The wing a plain dark shape, plain sky.
+PANEL 5 (centre, middle, slanted panel). A KID IN HIS GRANDPA'S HAT. The biggest panel. Camera on the deck below the wing of the stocky navy-blue jet, extreme foreshortening, tilted 11 degrees. COLE sits on the wing edge above us, complete: the soles of his two boots dangle huge in FRONT, one lower than the other; far above them his grin under the beret, one eye half closed, the TRANSLATOR on his RIGHT ear; his RIGHT arm stretched down toward us, a wooden toothpick between thumb and finger pointing exactly at the camera. The wing a plain dark shape, plain sky.
 MOVES: the left leg with boot, as one piece from the knee; the right leg with boot; the pointing arm with toothpick, as one piece from the shoulder; his head.
 
-PANEL 6 (right, middle, slanted panel). THE HAT. Looking steeply down as COLE does. BAYU's huge patched old cap fills the middle like a brown mushroom, two flaps hanging, under it only the round goggles turned up toward us, reflecting the sky, and a small mouth that does not know whether to smile. Bag and envelope far below, plain dark deck.
+PANEL 6 (right, middle, slanted panel). THE HAT. Looking steeply down as COLE does. BAYU's huge patched old cap fills the middle like a brown mushroom, two flaps hanging, the TRANSLATOR on the RIGHT one, under it only the round goggles turned up toward us, reflecting the sky, and a small mouth that does not know whether to smile. Bag and envelope far below, plain dark deck.
 MOVES: BAYU, complete; the two ear flaps.
 
-PANEL 7 (left, bottom, slanted panel). HAVE YOU EATEN? Close two-shot, wide lens much too close, tilted 9 degrees. MATEO has come from behind and thrown his thick RIGHT arm in its violet sleeve around BAYU's shoulders, whole arm and hand visible across BAYU's chest; his round laughing face with the orange cap is pressed almost cheek to cheek, eyes crinkled, talking. BAYU, half a head taller, is pulled off balance, shoulders up to his ears, mouth a surprised O. Plain sky.
+PANEL 7 (left, bottom, slanted panel). HAVE YOU EATEN? Close two-shot, wide lens much too close, tilted 9 degrees. MATEO has come from behind and thrown his thick RIGHT arm in its violet sleeve around BAYU's shoulders, whole arm and hand visible across BAYU's chest; his round laughing face with the orange cap is pressed almost cheek to cheek, eyes crinkled, talking; the TRANSLATOR on his RIGHT ear and on BAYU's RIGHT ear flap. BAYU, no scarf, open collar, half a head taller, is pulled off balance, shoulders up to his ears, mouth a surprised O. Plain sky.
 MOVES: MATEO's head; BAYU's head; MATEO's arm; the cords of the cap.
 
 PANEL 8 (centre, bottom, slanted panel). TWO SECONDS LATE. Close-up from below his chin. BAYU's bare RIGHT hand, whole hand and wrist, presses the TRANSLATOR on his ear flap with two fingers; he listens with his whole face, mouth half open, head a little to the side, politely lost. Blurred behind his shoulder MATEO bent over with laughter. Plain sky.
 MOVES: BAYU's head with hand, as one piece; his lower jaw; blurred MATEO, as one piece.
 
-PANEL 9 (centre, bottom, slanted panel). FIFTEEN DEGREES. Camera low and slightly from the front, tilted 5 degrees against her straight line. HANA, complete to the boots, bows from the hip with a perfectly straight back, bob falling forward in one clean edge, LEFT hand flat at her side, RIGHT hand just closing the lid of the silver pocket watch at her waist. Eyes down, lips pressed, careful. Long empty deck and plain sky around her.
+PANEL 9 (centre, bottom, slanted panel). FIFTEEN DEGREES. Camera low and slightly from the front, tilted 5 degrees against her straight line. HANA, complete to the boots, bows from the hip with a perfectly straight back, bob falling forward in one clean edge, LEFT hand flat at her side, RIGHT hand just closing the lid of the silver pocket watch at her waist. Eyes down, lips pressed, careful. The TRANSLATOR on her RIGHT ear. Long empty deck and plain sky around her.
 MOVES: her upper body with head, as one piece from the hip; the hair; the lid of the watch.
 
 PANEL 10 (right, bottom, slanted panel). FIVE BOXES. Straight down from very high. The plain grey deck with one painted line; five small complete figures seen from above, much too far apart to be a team, each with a long shadow to the RIGHT: gold headscarf, blue beret, brown cap, orange cap, black bob. On each head one tiny point of light.

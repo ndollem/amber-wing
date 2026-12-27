@@ -10,14 +10,12 @@ Gambar berikutnya satu per satu, dan berhenti lagi sesudah tiap gambar:
 GAMBAR 2, setelah aku menulis "lanjut": manga/fase-3/3.1/halaman-api-prompt.txt -> manga/fase-3/3.1/halaman-api.png
 GAMBAR 3, setelah aku menulis "lanjut": manga/fase-3/3.1/halaman-geladak-prompt.txt -> manga/fase-3/3.1/halaman-geladak.png
 GAMBAR 4, setelah aku menulis "lanjut": manga/fase-3/3.1/halaman-gali-prompt.txt -> manga/fase-3/3.1/halaman-gali.png
-
-TUNGGU: gambar 5 belum boleh dikerjakan, walau aku menulis "lanjut". Lembar acuannya sedang diubah: jet Zainab dan Mateo (sedikit sentuhan modern).
 GAMBAR 5, setelah aku menulis "lanjut": manga/fase-3/3.1/halaman-kapten-prompt.txt -> manga/fase-3/3.1/halaman-kapten.png
 
 ATURAN
 - Jangan buang token untuk membuat gambar yang sudah ada sumber atau acuannya. Semua tokoh dan pesawat sudah punya acuan: pakai, jangan dibuat ulang.
 - Satu gambar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.
 - Baca hanya berkas ini, berkas prompt gambar yang dikerjakan, dan gambar acuannya.
-- Urutan di sini urutan pembuatan, bukan urutan cerita. Gambar 1 dan 2 sudah jadi: jangan diulang.
+- Urutan di sini urutan pembuatan, bukan urutan cerita. Gambar 1, 2, dan 3 sudah jadi: jangan diulang.
 - Lembar pesawat, kapal, truk, dan peti (manga/acuan/fase-3/) hanya acuan bentuk dan warna. Gaya gambarnya tetap halaman manga.
 - Layar di pergelangan Cole di halaman tenda sengaja kosong. Tulisannya dipasang lewat kode.
