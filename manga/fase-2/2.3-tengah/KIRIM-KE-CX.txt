@@ -1,4 +1,4 @@
-Amber Wing, misi 2.3 "Labirin Batu", cutscene tengah "Laguna": 2 halaman manga dinamis, 19 panel.
+Amber Wing, misi 2.3 "Labirin Batu", cutscene tengah "Laguna": 3 halaman manga dinamis, 26 panel.
 
 BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
 Kalau push ditolak karena sesi lain sudah lebih dulu, gabungkan origin/codex/manga lalu push lagi. Jangan force push. Jangan menyentuh folder misi lain.
@@ -8,9 +8,10 @@ Lalu BERHENTI dan tunjukkan gambarnya. Tunggu penilaianku.
 
 Gambar berikutnya satu per satu, dan berhenti lagi sesudah tiap gambar:
 GAMBAR 2, setelah aku menulis "lanjut": manga/fase-2/2.3-tengah/halaman-armada-prompt.txt -> manga/fase-2/2.3-tengah/halaman-armada.png
+GAMBAR 3, setelah aku menulis "lanjut": manga/fase-2/2.3-tengah/halaman-mendarat-prompt.txt -> manga/fase-2/2.3-tengah/halaman-mendarat.png
 
 ATURAN
 - Jangan buang token untuk membuat gambar yang sudah ada sumber atau acuannya. Semua tokoh dan pesawat sudah punya acuan: pakai, jangan dibuat ulang.
 - Satu gambar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.
 - Baca hanya berkas ini, berkas prompt gambar yang dikerjakan, dan gambar acuannya.
-- Pendaratan jet di air belum ada di sini. Gambarnya menyusul sebagai halaman ketiga sesudah desain pelampung barunya disetujui. Jangan menggambar pelampung dulu.
+- Gambar 3 adalah awal ceritanya, tetapi dibuat terakhir. Bantalan udara di perut jet hanya ada di gambar 3; di gambar 2 bagian bawah jetnya tetap tersembunyi dalam gelap.

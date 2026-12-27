@@ -1,0 +1,66 @@
+Amber Wing, misi 2.3 "Labirin Batu", cutscene tengah "Laguna": halaman 3 dari 3, "Bantalan yang menggembung sendiri", 7 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-2/2.3-tengah/halaman-mendarat.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/acuan/pesawat/walet.png : JET, dari empat sisi. Milik BAYU beraksen amber, milik RAKA sama persis dengan aksen merah.
+- manga/acuan/laguna/walet-bantalan.png : BANTALAN UDARA di perut jet, tiga keadaan: penuh di udara, menyentuh air, terapung. Hanya bentuk dan letak bantalannya. Tebing dan gumpalan buihnya kaku, JANGAN ditiru.
+- manga/desain/raka.png : RAKA.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/fase-2/2.1-tengah/halaman-mendekat.png : HELM TERBANG RAKA yang bening (panel kiri bawah). Selebihnya tidak dipakai.
+- manga/fase-2/2.3/halaman-dermaga.png : GAYA GAMBAR, dan tempat yang sama: langit amber, air toska, batu pucat berpuncak merah.
+- manga/fase-2/2.3-tengah/tata-letak-mendarat.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- THE PLACE: a wide quiet lagoon between tall steep pale-grey stone islands whose tops carry crimson leaves, never green. Cloudy daylight, smooth warm amber sky, never blue. Clear calm teal water, almost a mirror.
+- THE JETS: exactly the aircraft of the sheet: slim, very long pointed nose, dark blue back with a zigzag lower edge, two slanted fins with coloured tips, no missiles. No letters, no numbers.
+- THE AIR CUSHION: before landing one thick rubber cushion swells out of the belly by itself. It is as long as the body without the nose, swallows the two white floats completely and merges with the fuselage without any gap, like the hull of a boat or an amphibious vehicle: eleven plump ribs like an air mattress, light grey above, dark blue below the waterline, one thin stripe in the pilot colour between them (BAYU amber, RAKA red). Strong and heavy. NO legs, NO struts, NO wheels, NO skis. Panel 1 is before that: there the jets fly with the two slim white floats of the sheet and no cushion.
+- WATER: spray is drawn as natural fine fans of droplets with soft foam that thins out into lace, never as white lumps or blocks.
+- RAKA: exactly his sheet, violet flight uniform, complete long red scarf, and the clear flying helmet with red stripe of the attached page. No scar on his face.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform with amber collar edge, amber band on his LEFT upper arm. Bare hands, no wound, no bandage. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+
+MOOD OF THIS PAGE: Panels 1 to 4 fast and tense, everything leans. From panel 5 on it becomes softer and quieter with every picture, until the last one is completely silent.
+
+PANEL 1 (left, top, slanted panel). THE WALLS OPEN. Camera very low over the water close behind the two jets, extreme wide lens, tilted 10 degrees. Dark steep stone walls lean in from the LEFT and RIGHT border and come together into a narrow gap; exactly there the canyon opens into a wide bright lagoon full of amber light. RAKA's jet FRONT LEFT, large, BAYU's jet further ahead on the RIGHT, both seen from behind and below, complete, engines glowing, two thin white lines on the water under them.
+MOVES: each jet, complete, over plain haze or plain water; the left wall and the right wall, each as one piece; the white lines.
+
+PANEL 2 (right, top, slanted panel). BRAKE! Close-up inside RAKA's cockpit, camera low beside his knee, tilted 13 degrees. In FRONT, large, his bare right hand pulls a worn metal lever all the way back, whole hand and forearm, fingers closed around it. Behind it his upper body is thrown forward into the belts, red scarf flying past his chin toward the glass, teeth clenched, eyes narrowed behind the clear helmet. Plain amber light outside the canopy.
+MOVES: the hand with lever and forearm, as one piece; his head with helmet; the scarf end.
+
+PANEL 3 (left, middle, round panel). BY ITSELF. Round panel, extreme close-up of BAYU's instrument panel: one round amber signal lamp has just lit up, beside it a small gauge with a needle and no numbers. BAYU's bare left index finger has stopped one finger's width above a switch, because the jet did it without him; whole hand and wrist. Dark plain metal around.
+MOVES: the lamp with its glow; the needle; the hand, as one piece.
+
+PANEL 4 (centre, middle, slanted panel). IT SWELLS. The biggest panel. Camera just above the water, looking up at BAYU's jet, which flies toward the LEFT very low over us, seen from the side and slightly below, complete from nose to fins. Its AIR CUSHION is full and round under the whole belly, taut ribs, amber stripe, a few drops flying off, a narrow open panel edge still visible where it came out. The belly above it is plain. Smooth amber sky and haze behind, the teal water close below with the jet's soft shadow.
+MOVES: the CUSHION, as one complete piece with an unbroken outline, it will be shown flat first and then swell; the jet without it, as one piece; the shadow on the water; drops.
+
+PANEL 5 (right, middle, slanted panel). ALMOST WITHOUT A SOUND. Extreme close-up at water level, wide lens, tilted 6 degrees. From the RIGHT border the round front of RAKA's cushion comes in, huge, grey ribs, thin red stripe, dark blue underside; its lowest rib just touches the smooth teal mirror. A thin layer of air presses one fine curved wave ahead of it, and only two delicate white lines and a small fan of drops run back along its side. Calm empty water in FRONT.
+MOVES: the cushion, as one piece; the curved wave; the two white lines; each larger drop.
+
+PANEL 6 (left, bottom, slanted panel). SITTING ON THE WATER. Camera low over the water, three quarters from the front, tilted 5 degrees. BAYU's jet in FRONT, large and complete, has almost stopped; it sits deep and safe on its cushion like a boat, the lower ribs a little flattened under the weight. Behind it to the RIGHT, smaller, RAKA's jet with a red stripe, still gliding, a low lace of foam behind it. Under the clear canopies only the two small heads. Pale stone walls with crimson tops in plain haze behind.
+MOVES: BAYU's jet with cushion, complete, sinking a little and rocking; RAKA's jet with cushion, complete; the foam; the mirror image of each jet.
+
+PANEL 7 (right, bottom, slanted panel). HOLD YOUR BREATH. Camera deep inside a low dark cave at water level, level and still. The jagged mouth of the cave is a black frame around the picture. In it, side by side with a clear gap, the two jets glide in toward us as plain dark silhouettes on their cushions, wing tips almost touching the stone, only a thin rim of light on canopy and fins, engines off, no foam. Outside, small and very bright, the empty silent lagoon under an amber sky; far away in the haze only a hint of small roofs with a golden shine.
+MOVES: each jet, complete silhouette, over the plain bright lagoon; the rings of water in front of them; the haze outside.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 7, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, tangan salah atau tidak tersambung ke badannya, jetnya memakai kaki, roda, atau ski, bantalannya terpisah dari badan jet, mata Bayu terlihat, atau langitnya biru. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-2/2.3-tengah/halaman-mendarat.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
