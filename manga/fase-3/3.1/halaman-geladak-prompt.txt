@@ -1,5 +1,3 @@
-JANGAN DIKERJAKAN DULU. Desain Meridian (dua peluncur) sedang diubah. Berhenti dan beri tahu aku; jangan membuat gambar apa pun sampai baris ini hilang.
-
 Amber Wing, misi 3.1 "Siap", pembuka: halaman 1 dari 5, "Lima bahasa: radio dan geladak", 10 panel dalam satu halaman manga.
 
 Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
@@ -9,6 +7,7 @@ GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
 - manga/fase-2/2.2/halaman-laras.png : GAYA GAMBAR dan energi halamannya. Tempat dan orangnya tidak dipakai.
 - manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
 - manga/desain/sekar.png : SEKAR.
+- manga/desain/zainab-cole.png : ZAINAB (kiri) dan COLE (kanan). Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
 - manga/acuan/fase-3/meridian.png : KAPAL INDUK MERIDIAN. Bentuk dan warnanya saja; gaya gambarnya ikut halaman manga.
 - manga/desain/laras-kapal.png : KAPAL RAKSASA di bagian atas saja. Orang-orangnya tidak dipakai.
 - manga/acuan/damar-dari-game.png : rupa DAMAR, zat keemasan itu.
@@ -33,9 +32,10 @@ BUILT TO MOVE: this page will be animated. In every panel the line MOVES names t
 - smoke, steam, hair, straps and cloth end in free tips over a plain background.
 
 - SKY: warm amber and cream in every panel, by day and by dusk; at night dull violet-brown. Never blue, not even the snow: snow is cream with soft violet shadows.
-- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, a small golden eagle-wing pin on his chest, a strip of red cloth tied around his LEFT wrist. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap, the LEFT side of the picture when he faces us. SEKAR has none.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, a small golden eagle-wing pin on his chest, a strip of red cloth tied around his LEFT wrist. The collar of his uniform is open over a bare neck: NO scarf, nothing around the neck. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
 - SEKAR: exactly her sheet: round glasses, high ponytail with a green tie, violet work clothes with the green-edged tool apron.
-- THE DECK: the wide smooth dark grey flight deck of the carrier in the attached sheet, plain, a few painted lines, sea and sky behind it.
+- THE MERIDIAN: a modern aircraft carrier, exactly the attached sheet: the bow splits into TWO parallel launch ramps like a tuning fork, each with a dark rail between two glowing amber lines; a faceted pale grey island tower on the right side with flat dark radar panels, white radar domes and a big glowing amber beacon on the mast; hull plates in different greys. THE DECK is wide, smooth, plain dark grey, with a few painted lines, sea and sky behind it.
 - FLAGS: small plain cloths in one or two flat colours. None of them is the flag of a real country.
 - DAMAR: thick clear honey-coloured amber with bright veins that has crept over buildings from the ground, exactly the attached sheet. No people inside it on this page.
 
@@ -59,13 +59,13 @@ MOVES: the ship, as one piece; the thread of damar; the three people, as one pie
 PANEL 6 (centre, middle, round panel). UNITED. Round panel, close-up over a plain dark table. Four bare hands of four very different people, from four sides, whole hands with wrists: dark brown, pale and old, tan with a ring of dirt, a child's. The two in the middle push the two copper ends of ONE cable together, one finger's width apart; the other two hold the cable. Warm light where the ends will meet.
 MOVES: the left hand with its cable end, as one piece; the right hand with its cable end, as one piece; the glow between them.
 
-PANEL 7 (right, middle, slanted panel). ONE LINE. The biggest panel. Camera flat on the deck of the MERIDIAN, widest lens, tilted 9 degrees. One long rope runs from the FRONT RIGHT corner, huge and close, up to the top of the grey island tower BACK LEFT with its glowing amber beacon; dozens of small flags hang on it, the nearest ones as big as bedsheets, the last ones like specks, every flag separate with sky between them. The low amber sun stands behind the rope. The deck runs away to the sea.
+PANEL 7 (right, middle, slanted panel). ONE LINE. The biggest panel. Camera flat on the deck of the MERIDIAN, widest lens, tilted 9 degrees. One long rope runs from the FRONT RIGHT corner, huge and close, up to the top of the grey island tower BACK LEFT with its glowing amber beacon; dozens of small flags hang on it, the nearest ones as big as bedsheets, the last ones like specks, every flag separate with sky between them. The low amber sun stands behind the rope. Behind the rope the deck runs away to the two parallel launch ramps of the bow, each with two thin glowing amber lines, and the sea.
 MOVES: the five nearest flags, each complete, hanging from the rope; the far flags, as one piece; the beacon; the sea.
 
 PANEL 8 (left, bottom, slanted panel). WHOSE IS HIGHER? Camera at waist height close to them, tilted 7 degrees. Two sailors in plain grey work clothes, both complete to the knees: LEFT a very tall thin one, RIGHT a short stout one on tiptoe. Each points straight up with one arm at his own flag and pulls the same rope with the other hand, mouths open, talking at the same time, noses almost touching. Funny, not hateful. Plain sky behind.
 MOVES: the left sailor; the right sailor; each raised arm, as one piece from the shoulder; the rope between their hands.
 
-PANEL 9 (centre, bottom, slanted panel). THE NEW ONE. Camera on the deck directly in front of his boots, extreme wide lens looking up. BAYU, complete: huge boots in FRONT, one small worn bag hanging from his RIGHT hand, a sealed cream envelope pressed to his chest with the LEFT hand, red cloth on that wrist, eagle pin beside it, far above the old cap and the goggles full of flags. Mouth small, chin tucked in. Plain amber sky behind.
+PANEL 9 (centre, bottom, slanted panel). THE NEW ONE. Camera on the deck directly in front of his boots, extreme wide lens looking up. BAYU, complete: huge boots in FRONT, one small worn bag hanging from his RIGHT hand, a sealed cream envelope pressed to his chest with the LEFT hand, red cloth on that wrist, eagle pin beside it, far above the open collar, the old cap with the TRANSLATOR on its RIGHT ear flap, and the goggles full of flags. Mouth small, chin tucked in. Plain amber sky behind.
 MOVES: BAYU, complete; his ear flaps; the hand with the envelope; the bag.
 
 PANEL 10 (right, bottom, slanted panel). THREE WHEELS. Camera low behind the toolbox, wide lens, tilted 10 degrees. In FRONT, huge: a battered metal toolbox on wheels, leaning hard to one corner where the fourth wheel is missing, that corner scraping a bright line into the deck. Beyond it SEKAR, complete, pulling the handle with both arms, leaning away with her whole weight, tongue between her teeth, looking back over her shoulder at it. Plain deck and sky.
