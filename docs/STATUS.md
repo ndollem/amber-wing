@@ -73,6 +73,7 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 | 2026-12-25 | Fase 1 dan 2 diselesaikan dulu, dari cutscene sampai game, sebelum Fase 3 |
 | 2026-12-26 | Kedelapan cutscene Fase 2 (pembuka dan penutup 2.1 sampai 2.4) diterima, teks naratornya final |
 | 2026-12-27 | Adegan laguna 2.3 juga dibuat sebagai cutscene. Menggantikan catatan "tetap 3D" tanggal 2026-12-24 |
+| 2026-12-27 | Narasi cutscene laguna 2.3 disetujui. Pendaratan Walet di atas air diperlihatkan dengan mekanisme yang masuk akal. Tampilan sosok kaca dan rumah panggung diperbaiki di cutscene dan di game |
 
 ## Tantangan ngarai di misi cerita
 | Misi | Tantangan |
@@ -97,7 +98,7 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 - 2.3: batas ketinggian terbang dipakai sebagai batas radar musuh.
 
 ## Pertanyaan terbuka
-- Teks narator cutscene laguna (`naskah/vo/2.3-tengah.md`): menunggu dibaca pemilik game. Usulnya menggantikan adegan 3D di titik yang sama.
+- Cutscene laguna 2.3 (`naskah/vo/2.3-tengah.md`): bunyi kalimat pendaratan Walet di bagian 1, desain Walet, sosok kaca, dan desa, serta usulan 3D pendek sebelum cutscene.
 - Dua prompt desain karakter beredar (`codex/PROMPT-KARAKTER-MANGA.md`).
 - Pemeriksaan penutur asli, hanya untuk ucapan asing yang ditampilkan (4.4 dan 6.3).
 - Cara mendapatkan pengisi suara dan lagu keroncong asli.
