@@ -215,7 +215,12 @@ Keduanya akhir yang sah. Tidak ada yang "salah".
 Tiap misi menentukan rangka atau variannya, jadi pesawat terus berganti. **Upgrade melekat pada Bayu**, tidak hilang saat ganti rangka: mesin, misil, perisai, radar, flare.
 
 - **Jalur manusia** (Fase 1 sampai 3): peningkatan biasa, misalnya misil bertambah dan jeda roll lebih pendek.
-- **Percobaan pertama** (3.3, Alap Mk II): sesudah 3.2, bengkel Direktorat memasang beberapa potong kulit bangkai kapal itu di jet Bayu. Yang diambil hanya bahannya: pelat toska tanpa baut dan las di tepi sayap dan sirip, yang melentur sendiri mengikuti angin. Itu sebabnya jet ini sanggup terbang di dalam topan. **Pelatnya mati**: tidak menyala, tidak berdenyut, tidak berdengung, dan tidak memanggil musuh. Direktorat tidak menjelaskan asalnya.
+- **Percobaan pertama** (3.3, Alap Mk II): sesudah 3.2, bengkel Direktorat memasang beberapa potong kulit bangkai kapal itu di jet Bayu. Yang diambil hanya bahannya: pelat toska tanpa baut dan las di tepi sayap dan sirip, yang melentur sendiri mengikuti angin. Itu sebabnya jet ini sanggup terbang di dalam topan. Direktorat tidak menjelaskan asalnya.
+  - **Sayapnya bergerak mengikuti laju:** naik saat pelan, mendatar saat kencang.
+  - **Pelatnya biasanya padam, dan menyala toska di kondisi tertentu.** Nyala amber baru ada di 4.1, bersama inti yang hidup. Pelat ini tidak memanggil musuh.
+  - **Usulan, menunggu pemilik game:** pelat menyala saat angin kencang dan menahan dorongan ke samping. Sesaat sebelum Kolektor muncul, pelat berkedip, dan tidak ada tokoh di 3.3 yang bisa menjelaskannya.
+  - **Usulan:** kedipnya satu kilatan yang merambat dari ujung sayap ke badan, bukan denyut seperti jantung. Denyut pelan yang berulang hanya milik orang di dalam damar (2.1, 6.1, 6.2).
+  - **Usulan:** pelat dilepas lagi oleh Direktorat sesudah 3.3, supaya penyergapan di 4.2 tidak terbaca lebih dulu.
 - **Jalur damar** (Fase 4 ke atas): melompat jauh tetapi ada harganya. Inti amber yang hidup baru dipasang di Alap Damar (4.1). Mesin damar sangat kencang, tetapi menarik lebih banyak musuh. Harga itu sekaligus petunjuk cerita.
 - **Pelepasan** (Fase 6): kekuatan dikorbankan satu per satu.
 

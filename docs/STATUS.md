@@ -79,6 +79,7 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 | 2026-12-27 | Teks narator Fase 3 final (`naskah/vo/3.1.md` sampai `3.6.md`) |
 | 2026-12-27 | Alap Mk II memakai beberapa potong kulit bangkai dari 3.2 sebagai percobaan pertama, dan bagian itu harus terlihat asing. Inti amber yang hidup baru ada di Alap Damar 4.1 (`STORY.md` bagian 6) |
 | 2026-12-27 | Desain Zainab dan Cole disetujui. Walet tinggi, Walet serbu, Alap Mk II, dan Meridian dibuat lebih canggih. Jet Hana bermesin ganda, Meridian berpeluncur ganda, dan kepala truk obat lebih rinci |
+| 2026-12-28 | Alap Mk II: moncong tetap, sayap naik turun mengikuti laju, dan pelat aliennya bisa menyala di kondisi tertentu |
 
 ## Tantangan ngarai di misi cerita
 | Misi | Tantangan |
@@ -103,6 +104,7 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 - 2.3: batas ketinggian terbang dipakai sebagai batas radar musuh.
 
 ## Pertanyaan terbuka
+- Alap Mk II: efek tahan angin, kedip sebelum Kolektor muncul, dan close-up pesawat (3.1 sesudah pilot dikenalkan, empat jet masing-masing 3 detik; awal 3.3, Alap Mk II 8 detik; tanpa narasi baru, bisa dilewati). Menunggu konfirmasi pemilik game, lalu masuk ke lembar misi 3.1 dan 3.3.
 - Desain Walet dengan pelampung yang menggembung otomatis, untuk game dan cutscene laguna 2.3.
 - Dua prompt desain karakter beredar (`codex/PROMPT-KARAKTER-MANGA.md`).
 - Pemeriksaan penutur asli, hanya untuk ucapan asing yang ditampilkan (4.4 dan 6.3).
