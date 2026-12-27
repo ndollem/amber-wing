@@ -108,7 +108,7 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | 
   let geo = shape ? own.get(skin) : (sharedGeo ??= jetGeometry()); if (!geo) own.set(skin, geo = shape!.geo())
   const tip: V = shape?.tip ?? TIP
   const enemyFoe = skin === 'musuh'
-  const u = { ...uniforms, uRes: { value: RES }, uSkin: { value: ['alap', 'musuh', 'senior'].indexOf(skin) }, uBurn: { value: 0 }, uGround: { value: new THREE.Vector3() } }
+  const u = { ...uniforms, uRes: { value: RES }, uSkin: { value: ['alap', 'musuh', 'senior'].indexOf(skin) }, uBurn: { value: 0 }, uGround: { value: new THREE.Vector3() }, uRapat: { value: 0 } }
 
   const body = new THREE.Mesh(geo, shape ? cat(u, shape, tail) : new THREE.ShaderMaterial({
     glslVersion: THREE.GLSL3, uniforms: u,
@@ -199,17 +199,19 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | 
     blending: THREE.CustomBlending, blendEquation: THREE.MinEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
     polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -10,
     vertexShader: COMMON + /* glsl */ `
-    uniform vec3 uGround; out float sea;
+    uniform vec3 uGround; uniform float uRapat; out float sea;
     void main(){
       vec3 w = (modelMatrix * vec4(position, 1.0)).xyz;
       vec2 p = w.xz - L.xz / L.y * (w.y - uGround.y);
       float h = hAt(p); sea = step(h, 0.0);
       float f = textureLod(uInfo, mapUV(p), 0.0).b;
-      gl_Position = projectionMatrix * viewMatrix * vec4(p.x, max(h, 0.0) + 1.5 + 15.0 * smoothstep(0.3, 0.6, f), p.y, 1.0);
+      gl_Position = projectionMatrix * viewMatrix * vec4(p.x, max(h, 0.0) + mix(1.5, 0.08, uRapat) + 15.0 * smoothstep(0.3, 0.6, f), p.y, 1.0);
     }`,
     fragmentShader: COMMON + /* glsl */ `in float sea; out vec4 o; void main(){ o = vec4(sea > 0.5 ? ${c('#18204a')} : ${c('#4a4660')}, 1.0); }`,
   }))
   shadow.renderOrder = 3; group.add(shadow)
+  /** jet di permukaan air: bayangan menempel di air, jadi tertutup buih dan badan jet. Saat terbang ia sedikit terangkat, supaya tidak tenggelam di tanah yang bergelombang */
+  const rapat = (on: boolean) => { if (u.uRapat.value === Number(on)) return; u.uRapat.value = Number(on); const m = shadow.material; m.polygonOffsetFactor = on ? -1 : -4; m.polygonOffsetUnits = on ? -2 : -10 }
 
   // Jejak ujung sayap: garis 1 pixel
   const buf = new Float32Array(TRAIL * 2 * 3), age = new Float32Array(TRAIL * 2), idx: number[] = []
@@ -252,7 +254,7 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | 
   }
   const tipAt = (s: number) => group.localToWorld(tmp.set(tip[0] * (s ? 1 : -1), tip[1], tip[2]))
   return {
-    group, trail, reticle, u, gear, uSize, buildMissile, buildMark: () => makeReticle('#ff7a2e'),
+    group, trail, reticle, u, gear, rapat, uSize, buildMissile, buildMark: () => makeReticle('#ff7a2e'),
     /** mulai jejak baru (setelah pindah tempat) */
     trailReset() { started = false },
     /** panggil setelah transform group diset untuk frame ini */

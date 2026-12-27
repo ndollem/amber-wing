@@ -475,6 +475,8 @@ Totalnya 225 MB, 62 MB di antaranya delapan cutscene baru. Diunduh per adegan.
 
 **Saat cutscene `2.3-tengah` datang.** Cukup masuk ke `daftar-cutscene.json` dengan nama itu. Ia diputar di detik 11, dan dialog `2.3-06` sampai `2.3-08` serta armada 3D otomatis tidak tampil. Lewati saat mendarat langsung membuka cutscenenya.
 
+**Dibetulkan sesudahnya.** Bayangan jet melayang 1,5 satuan di atas air dan tampak di depan bantalan. Sekarang menempel di air selama adegan (`jet.rapat`).
+
 **Diuji.** Pilot uji semua tingkat (hasilnya setara dengan sebelumnya), sentuh, Lewati, tamat, dan `laguna` di `tools/misi.cjs`, yang meminjam adegan 2.1-tengah untuk menguji tempat cutscenenya dan keadaan gagal dimuat.
 
 **Belum diuji.** HP sungguhan, dan cutscene `2.3-tengah` yang asli karena gambarnya belum ada.

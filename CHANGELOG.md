@@ -7,6 +7,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ### Laguna 2.3 terpasang di game
 - Kedua Walet mendarat dilihat dekat dari samping: bantalannya mengembang, menyentuh air, lalu terapung dengan mesin diredam. Setelah itu desa terlihat dari jauh, dari bawah ceruk.
 - Sesudah armada naik, keduanya lepas landas dan bantalannya mengempis masuk ke badan. Kalau adegannya dilewati, bantalannya mengempis di awal pelarian.
+- Bayangan kedua Walet jatuh di permukaan air selama adegan ini. Tadinya ia digambar sedikit di atas air, jadi menutupi bantalan dan buih seperti goresan hitam. Bayangan saat terbang tidak berubah.
 - Gubuk, anak, dan sosok kaca dari dekat tidak lagi ada di adegan 3D. Dialognya tetap di radio, di atas desa dari jauh, sampai cutscene `2.3-tengah` jadi.
 - Tempat `2.3-tengah` sudah disiapkan: ia diputar sesudah desa dari jauh, menggantikan dialog radio dan naiknya armada, lalu permainan langsung lanjut ke pelarian. Kalau gagal dimuat, adegan 3D diteruskan.
 - Adegan laguna menjadi 28 detik, dari 33. Aturan dan kesulitan misi tidak berubah.

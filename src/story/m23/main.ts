@@ -41,7 +41,7 @@ export function load(host: MissionHost): MissionStage | null {
   // bantalan udara dan percikan airnya: satu untuk pemain, satu untuk Raka
   const alas = ([[jet, WALET.bayu], [raka, WALET.raka]] as const).map(([j, color]) => { const w = waletAir(uniforms, color, false), c = ciprat(scene, uniforms); j.group.add(w.root); c.scale.setScalar(BESAR); c.visible = w.root.visible = false; return { w, c, at: j.group } }); rig.renderer.compile(scene, rig.camera) // disusun sekarang, supaya tidak tersendat saat bantalan pertama kali muncul
   function mendarat(dt: number) {
-    const at = run.phase === 'laguna'; lift = Math.max(0, lift - dt / 2.6);
+    const at = run.phase === 'laguna'; jet.rapat(at); raka.rapat(at); lift = Math.max(0, lift - dt / 2.6);
     alas.forEach(({ w, c, at: g }, i) => {
       const k = run.turun[i], p = sikap(at ? k : 0); if (!at) p.kembang = p.pintu = smooth(0, 1, lift); w.root.visible = p.kembang > 0.01; if (w.root.visible) w.atur(p)
       c.visible = at && p.ciprat > 0.02; if (!c.visible) return

@@ -38,5 +38,5 @@ Hanya untuk dilihat dari jauh: 10 rumah, titian, jemuran, perahu, dan damar beni
 - Letak rumah dan tinggi lantai sama dengan `src/story/m23/view.ts`.
 - Gambar `game-*` dan `sesudah-*` berasal dari salinan game untuk uji: tinggi jet = `sikap().tinggi` kali 1,75, pendaratan mulai di detik 0,9 dan selesai sebelum detik 5, kamera 36 sampai 40 satuan di samping jet dan sedikit di depannya, setinggi 5,5 dari air.
 - Percikan (`ciprat`) terdiri dari semburan, tetes, dan buih di permukaan, semuanya bidang datar dua segitiga. Beri skala yang sama dengan jet dan letakkan di permukaan air. Perbandingannya: `percikan-sebelum`, `percikan-sesudah`.
-- Belum ada di salinan uji: bayangan jet.
+- Bayangan jet: panggil `jet.rapat(true)` selama jet di air, supaya bayangannya menempel di permukaan dan tertutup buih serta badan jet. Kembalikan ke `false` saat terbang.
 - Berat adegan, sebelum dan sesudah: mendarat 269 dan 265 sampai 267 ribu segitiga, desa dari jauh 247 dan 264 ribu. Kali gambar 210 menjadi 183, dan 167 menjadi 160. Belum diuji di HP asli.
