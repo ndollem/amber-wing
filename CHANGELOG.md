@@ -10,7 +10,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Unduhan menampilkan persen dan MB. Kalau lambat atau putus, pemain bisa mencoba lagi, membaca teksnya, atau melewati. Unduhan yang terpotong diteruskan, tidak diulang dari awal.
 - Alamat bahannya satu pengaturan (`VITE_BAHAN`). Bawaannya tetap di samping halaman game.
 - Batas tunggu jaringan tidak berjalan saat HP sibuk menyusun dunia misi. Tadinya di HP lambat cutscene bisa jatuh ke teks walau berkasnya sudah datang.
-- Halaman game memakai gambar versi Setia: 200 MB menjadi 118 MB, dengan selisih warna paling banyak 2 dari 255. File asli tetap di `public/manga` dan di cabang manga. Perbandingannya di `docs/bahan/`.
+- Halaman game memakai gambar versi Setia: 200 MB menjadi 118 MB, dengan selisih warna paling banyak 2 dari 255. File asli tetap di cabang manga (commit f1d7e66), dan disalin lagi dengan `tools/ambil-manga.py`. Perbandingannya di `docs/bahan/`.
 - Kemajuan misi, bintang, dan bahasa pemain lama tidak berubah.
 
 ### Cutscene Fase 2
