@@ -204,6 +204,9 @@
 /* 2.3: meter terlihat, balasan salam, dan tombol Miring */
 .mode-cerita.ms-sneak.ms-fly #ms-hud.on { visibility: hidden }
 .mode-cerita.ms-sneak.ms-fly #hp { display: flex; top: 14px }
+.mode-cerita.ms-pass.ms-fly #hp { top: 30px } .ms-obat { position: absolute; left: 12px; top: 10px; font-size: 13px; font-weight: 700; text-shadow: 1px 1px #1c1e39, -1px -1px #1c1e39 }
+.mode-cerita.ms-pass .ms-task { top: 84px } .ms-mark.maju { color: #5dffa0; font-size: 18px } .ms-mark.maju::before { width: 17px; height: 17px; background: currentColor; animation: ms-maju .7s steps(2) infinite }
+@keyframes ms-maju { 50% { opacity: .35 } }
 .mode-cerita.ms-sneak.ms-fly #bank { display: block }
 .mode-cerita.ms-sneak.ms-fly #brake { display: block }
 .mode-cerita.ms-sneak.ms-hunted #rear { display: block; left: 12px; top: 92px; margin: 0; width: 164px; height: 66px }

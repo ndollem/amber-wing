@@ -34,6 +34,8 @@ export interface Tuning {
   sneak: { cruise: number; wing: number; guard: number; ease: number; guide: number; lampu: number; gap: number; hp: number; /** detik terbang bersih sampai kondisi jet pulih satu */ heal: number; radar: number; beam: number; calm: number; sweep: number; rope: number; ropeT: number; pull: number; wag: number; early: number; late: number; eta: number; rest: number; cue: boolean }
   /** akademi (misi 2.4): a = serangan ke kapal [pembungkus, pengejar Bayu], b = giliran saling menutupi ['r' = pengejar Raka atau 'p' = pengejar Bayu, jumlah]; tough = misil untuk menjatuhkan pembungkus, crawl = lajunya, harm = kapal terbungkus per detik tiap pembungkus, mend = pulihnya per detik kalau tidak ada yang membungkus, cover = detik dikejar sampai Raka tertangkap, help = jeda bantuan Raka */
   hold: { hp: number; a: [number, number][]; b: ['r' | 'p', number][]; tough: number; crawl: number; harm: number; mend: number; cover: number; help: number; early: number; late: number; eta: number; rest: number; cone: number; lock: number; reload: number; wag: number; cue: boolean }
+  /** celah salju (misi 3.1): hp = senggolan sampai obatnya rusak, wait = detik menunggu sebelum ada bunyi di radio, free = lebar jalan yang tersisa di samping longsor (m) */
+  pass: { hp: number; wait: number; free: number; /** hidung lurus ke jalur saat jari dilepas, dan dorongan halus menjauhi dinding (m/detik), seperti di 2.3 */ guide: number; guard: number }
   range: { magnet: number; splash: number; chain: number; /** setengah lebar gumpalan kabut (m), dan apakah titik bidik di depan sasaran bergerak ditunjukkan */ fog: number; lead: boolean }
 }
 
@@ -53,6 +55,7 @@ export const TUNING: Record<Level, Tuning> = {
     haul: { hp: 4, waves: [3, 4, 6, 7], harm: 0.017, stray: 0.2, early: 0.95, late: 0.14, eta: 2.9, rest: 5.2, cone: 0.29, lock: 0.6, reload: 5, steam: { on: 7, off: 6 }, cue: true },
     sneak: { cruise: 106, wing: 0.65, guard: 34, ease: 0.6, guide: 0.9, lampu: 0.8, gap: 1, hp: 4, heal: 8, radar: 82, beam: 1, calm: 0.9, sweep: 0.55, rope: 0.6, ropeT: 9, pull: 22, wag: 0.55, early: 0.95, late: 0.14, eta: 2.8, rest: 3.2, cue: true },
     hold: { hp: 5, a: [[1, 0], [1, 1], [2, 0], [2, 1]], b: [['r', 1], ['p', 2], ['r', 2], ['p', 2], ['r', 2]], tough: 2, crawl: 58, harm: 0.014, mend: 0.04, cover: 38, help: 30, early: 0.95, late: 0.14, eta: 2.9, rest: 5, cone: 0.32, lock: 0.5, reload: 3, wag: 0.5, cue: true },
+    pass: { hp: 6, wait: 34, free: 74, guide: 0.9, guard: 34 },
     range: { magnet: 26, splash: 32, chain: 62, fog: 85, lead: true },
   },
   pilot: {
@@ -70,6 +73,7 @@ export const TUNING: Record<Level, Tuning> = {
     haul: { hp: 3, waves: [3, 5, 7, 8], harm: 0.023, stray: 0.27, early: 0.82, late: 0.18, eta: 2.5, rest: 4, cone: 0.25, lock: 0.7, reload: 6.5, steam: { on: 5.5, off: 7.5 }, cue: true },
     sneak: { cruise: 122, wing: 1, guard: 0, ease: 0, guide: 0, lampu: 1, gap: 2, hp: 3, heal: 10, radar: 54, beam: 2.1, calm: 0.32, sweep: 1, rope: 1.5, ropeT: 5.8, pull: 6, wag: 0.6, early: 0.82, late: 0.18, eta: 2.5, rest: 3.3, cue: true },
     hold: { hp: 4, a: [[1, 1], [2, 1], [2, 1], [3, 1]], b: [['r', 2], ['p', 2], ['r', 2], ['p', 3], ['r', 3]], tough: 2, crawl: 70, harm: 0.018, mend: 0.03, cover: 28, help: 24, early: 0.82, late: 0.18, eta: 2.5, rest: 4, cone: 0.27, lock: 0.6, reload: 3.6, wag: 0.55, cue: true },
+    pass: { hp: 4, wait: 34, free: 64, guide: 0.45, guard: 20 },
     range: { magnet: 15, splash: 25, chain: 62, fog: 105, lead: true },
   },
   ace: {
@@ -87,6 +91,7 @@ export const TUNING: Record<Level, Tuning> = {
     haul: { hp: 3, waves: [4, 5, 7, 8], harm: 0.026, stray: 0.3, early: 0.68, late: 0.2, eta: 2.1, rest: 3.2, cone: 0.21, lock: 0.75, reload: 8, steam: { on: 4.5, off: 8.5 }, cue: false },
     sneak: { cruise: 122, wing: 1, guard: 0, ease: 0, guide: 0, lampu: 1, gap: 2, hp: 3, heal: 14, radar: 47, beam: 2.6, calm: 0.22, sweep: 1.2, rope: 2, ropeT: 4.8, pull: 0, wag: 0.65, early: 0.68, late: 0.2, eta: 2.1, rest: 2.6, cue: false },
     hold: { hp: 4, a: [[2, 1], [2, 1], [3, 1], [3, 2]], b: [['r', 2], ['p', 3], ['r', 3], ['p', 3], ['r', 3]], tough: 2, crawl: 80, harm: 0.022, mend: 0.02, cover: 20, help: 28, early: 0.68, late: 0.2, eta: 2.1, rest: 3.3, cone: 0.23, lock: 0.7, reload: 4, wag: 0.6, cue: false },
+    pass: { hp: 3, wait: 34, free: 56, guide: 0, guard: 0 },
     range: { magnet: 0, splash: 18, chain: 0, fog: 120, lead: false },
   },
 }

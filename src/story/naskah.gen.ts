@@ -203,6 +203,22 @@ export const LINES = {
   "2.4-26": ["BAYU","Tadi, sebelum putus... dia bilang dia lihat cincinnya.","Just now, before we lost him... he said he saw the ring."],
   "2.4-27": ["SEKAR","Orang kalau sudah di ujung... kadang bicara apa saja, Yu.","People say all kinds of things, Bayu... when it's the end."],
   "2.4-28": ["WULAN","Semua angkatan udara sedang dikumpulkan. // Ada satu skuadron yang menerima siapa saja yang diragukan negaranya. // Saya akan menulis surat pengantar untukmu. Nilaimu akan saya biarkan apa adanya.","Every air force is being brought together. // There's a squadron that takes anyone their own country has doubts about. // I'll write you a letter. And I'm leaving your grade exactly as it is."],
+  "3.1-01": ["ZAINAB","Selamat datang. Saya Kapten Zainab Bello. // Di sini kami tidak bertanya kalian dari mana. Kami bertanya apakah kalian akan pulang.","Welcome. I'm Captain Zainab Bello. // We don't ask where you come from here. We ask whether you'll come back."],
+  "3.1-02": ["COLE","Itu kiriman mereka? Kita minta pilot, yang datang anak kecil pakai topi kakeknya.","That's what they sent us? We asked for a pilot and got a kid in his grandpa's hat."],
+  "3.1-03": ["MATEO","Jangan didengarkan. Aku dipanggilnya \"si gendut bertopi\" selama sebulan. // Kamu sudah makan? Kelihatannya belum.","Ignore him. He called me \"the chubby one in the hat\" for a month. // Have you eaten? You look like you haven't."],
+  "3.1-04": ["HANA","Kurose. Mohon kerja samanya.","Kurose. I look forward to working with you."],
+  "3.1-05": ["COLE","Karam, kamu jaga pintu belakang. Jangan bergerak sampai aku bersiul. // Kalau kamu maju duluan, gunungnya rontok ke atas konvoi. Paham?","Karam, you've got the back door. Sit tight till I whistle. // Jump the gun, and that mountain comes down on the convoy. We clear?"],
+  "3.1-06": ["BAYU","Siap.","Ready."],
+  "3.1-07": ["MATEO","Permisi, Apu. Kami cuma lewat, dan kami bawa obat.","Excuse us, Apu. We're only passing through, and we're bringing medicine."],
+  "3.1-08": ["SEKAR","Yu, tadi dia bilang apa, sih, soal pintu? Di sini nggak ada pintu sama sekali.","Bayu, what was that about a door? There's no door anywhere around here."],
+  "3.1-09": ["BAYU","Aku juga nggak tahu. Kukira nanti kelihatan sendiri.","I don't know either. I figured it'd become obvious."],
+  "3.1-10": ["COLE","Jangan, belum! Itu bukan aku! Karam, matikan mesinmu, MATIKAN!","No, not yet! That wasn't me! Karam, cut your engine, CUT IT!"],
+  "3.1-11": ["BAYU","Truknya... ada truk di bawah! Ada orang di bawah!","The trucks... there are trucks down there! There are people down there!"],
+  "3.1-12": ["ZAINAB","Karam, jangan berhenti! Ikuti celah di depan, miringkan jetmu!","Karam, don't stop! Follow the gap ahead of you, and tilt!"],
+  "3.1-13": ["COLE","Aku tanya kamu paham atau nggak, dan kamu bilang paham! Aku lihat sendiri! // Dua orang mati, Karam. Kenapa kamu bohong?","I asked if you understood, and you said you did! I saw it! // Two people are dead, Karam. Why did you lie to me?"],
+  "3.1-14": ["BAYU","Aku nggak bohong. Di tempatku, kalau atasan tanya, jawabnya memang \"siap\". // Itu bukan berarti... aku malu bilang aku nggak ngerti.","I didn't lie. Where I'm from, when a superior asks, you say \"ready\". // It doesn't mean... I was ashamed to say I didn't understand."],
+  "3.1-15": ["HANA","Saya tahu Anda tidak paham waktu itu. // Saya tidak mengatakannya. Maafkan saya.","I noticed that you didn't understand. // I said nothing. I am so sorry."],
+  "3.1-16": ["ZAINAB","Di skuadron ini, \"saya tidak paham\" adalah kalimat orang berani. // Belajarlah mengucapkannya, Karam. Sebelum besok.","In this squadron, \"I don't understand\" is what brave people say. // Learn to say it, Karam. Before tomorrow."],
 } satisfies Record<string, [who: string, id: string, en: string]>
 export type Code = keyof typeof LINES
 /** baris dialog tiap cutscene, menurut urutan naskah */
@@ -226,4 +242,6 @@ export const SCENES: Record<string, Code[]> = {
   "2.3-tutup": ["2.3-10","2.3-11","2.3-12","2.3-13","2.3-14","2.3-15","2.3-16"],
   "2.4-buka": ["2.4-01","2.4-02","2.4-03","2.4-04"],
   "2.4-tutup": ["2.4-25","2.4-26","2.4-27","2.4-28"],
+  "3.1-buka": ["3.1-01","3.1-02","3.1-03","3.1-04","3.1-05","3.1-06"],
+  "3.1-tutup": ["3.1-13","3.1-14","3.1-15","3.1-16"],
 }

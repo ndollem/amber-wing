@@ -4,6 +4,13 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Fase 3 dimulai: misi 3.1 Siap
+- Misi baru di celah salju Himalaya: terbang beriringan dengan skuadron, menunggu aba-aba Cole yang tidak pernah jelas, longsor yang pasti terjadi, lalu celah miring. Layar hasilnya tetap "berhasil", seperti di naskah.
+- Selama menunggu, jet berputar sendiri. Panel menulis apa yang ditunggu, sudah berapa lama, dan sisa bahan bakar, supaya pemain tidak mengira game-nya macet. Sesudah ada bunyi di radio, penanda hijau menunjuk celahnya. Kalau layar tidak disentuh, jet akhirnya masuk sendiri.
+- Tiap senggolan merusak satu kotak obat: enam di Kadet, empat di Pilot, tiga di Ace. Longsor memberi tahu sisi yang aman.
+- Medan bersalju, truk obat di jalan tebing, dan bendera doa. Jet Zainab, Cole, Mateo, dan Hana masih pengganti sementara (`src/story/skuadron.ts`).
+- Pembuka, tenda pengarahan, dan penutupnya masih berupa teks sampai cutscenenya jadi. Tab Fase 3 ada di daftar misi, dan "Lanjut" sesudah 2.4 membuka 3.1.
+
 ### Narator bahasa Inggris (untuk dicoba, belum dinilai pemilik game)
 - Kalau game memakai bahasa Inggris, ke-21 cutscene bersuara Inggris dengan subtitle Inggris. Bahasa Indonesia tidak berubah.
 - Gambarnya sama persis. Jam suara Inggris dipetakan ke jam gambar di tiap panel dan kalimat, dan lajunya berubah halus, jadi gerak yang sudah disetujui tidak diubah.
