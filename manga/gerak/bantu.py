@@ -18,6 +18,38 @@ def potong(a, q, dalam=8, luar=5, garis=130):
 def potong_beda(a, c, daerah, ambang=26, kecil=6, isi=True):
     """yang berbeda dari latar terisi c di dalam daerah: tepi, helai rambut, dan tali tipis ikut utuh"""
     m = daerah & (np.abs(a.astype(int) - c.astype(int)).max(2) > ambang); m = lp.nd.binary_closing(m, np.ones((3, 3))) & daerah; m = lp.nd.binary_fill_holes(m) if isi else m; lab, _ = lp.nd.label(m, np.ones((3, 3))); u = np.bincount(lab.ravel()); u[0] = 0; return u[lab] >= kecil
+def rendah(a, boleh, s):
+    """warna dasar dari pixel boleh saja, melebar bertahap sampai semua lubang terisi"""
+    f = a.astype(np.float32); d, w0 = np.zeros_like(f), np.zeros(UK, np.float32); ok = boleh.astype(np.float32)
+    for t in (s, s * 3, s * 9, s * 22): b = cv2.GaussianBlur(ok, (0, 0), t); v = cv2.GaussianBlur(f * ok[..., None], (0, 0), t) / np.maximum(b, 1e-6)[..., None]; w = np.clip(b * 7, 0, 1) * (1 - w0); d += v * w[..., None]; w0 += w
+    return d / np.maximum(w0, 1e-3)[..., None]
+def bintik(a, contoh, blok=12, benih=1):
+    """bintik asli dari daerah contoh, disusun acak per blok supaya tidak ada bentuk yang berulang"""
+    r = a.astype(np.float32) - rendah(a, contoh, 4); out = np.zeros((*UK, 3), np.float32)
+    for blok in (blok, 8, 6, 4, 2):  # contoh yang sempit memakai blok yang lebih kecil
+        u = cv2.erode(contoh.astype(np.uint8), np.ones((blok, blok), np.uint8), anchor=(0, 0), borderType=cv2.BORDER_CONSTANT, borderValue=0); u[1024 - blok:] = 0; u[:, 1536 - blok:] = 0; ys, xs = np.nonzero(u); k = (ys % 2 == 0) & (xs % 2 == 0); ys, xs = ys[k], xs[k]
+        if len(ys) >= 12:  # hanya blok yang tenang: tepi benda tidak ikut
+            e = cv2.boxFilter(np.abs(r).max(2) ** 2, -1, (blok, blok), anchor=(0, 0))[ys, xs]; k = e <= np.quantile(e, .45); ys, xs = ys[k], xs[k]; break
+    if not len(ys): return out
+    r = np.clip(r, -26, 26)
+    g = np.random.default_rng(benih)
+    for y in range(0, 1024 - blok, blok):
+        for x in range(0, 1536 - blok, blok): i = g.integers(len(ys)); out[y:y + blok, x:x + blok] = r[ys[i]:ys[i] + blok, xs[i]:xs[i] + blok]
+    return out
+def isi_bintik(a, m, boleh, s=9, contoh=None, benih=1):
+    """lubang m diisi warna dasar sekitarnya ditambah bintik asli"""
+    boleh = boleh & ~m; c = a.copy(); c[m] = np.clip(rendah(a, boleh, s) + bintik(a, boleh if contoh is None else contoh & ~m, benih=benih), 0, 255)[m]; return c
+def isi_miring(a, m, naik, contoh=None):
+    """lubang diteruskan dari kiri dan kanannya menurut garis miring (naik = pixel tegak per pixel mendatar), misalnya pita aurora dan punggung gunung"""
+    x0 = np.arange(1536); peta = lambda t: (np.broadcast_to(x0.astype(np.float32), UK).copy(), (np.arange(1024)[:, None] + t * naik * (x0 - 768)[None]).astype(np.float32)); b = cv2.remap(a, *peta(1), cv2.INTER_NEAREST).astype(np.float32); q = cv2.remap(m.astype(np.uint8), *peta(1), cv2.INTER_NEAREST) > 0; o = b.copy()
+    for y in np.nonzero(q.any(1))[0]:
+        xs = np.nonzero(q[y])[0]
+        for r in np.split(xs, np.nonzero(np.diff(xs) > 1)[0] + 1):
+            ki = b[max(0, y - 1):y + 2, max(0, r[0] - 9):r[0]][~q[max(0, y - 1):y + 2, max(0, r[0] - 9):r[0]]]; ka = b[max(0, y - 1):y + 2, r[-1] + 1:r[-1] + 10][~q[max(0, y - 1):y + 2, r[-1] + 1:r[-1] + 10]]; k = np.median(ki, 0) if len(ki) else np.median(ka, 0); n = np.median(ka, 0) if len(ka) else k; w = np.linspace(0, 1, len(r) + 2)[1:-1, None]; w = w * w * (3 - 2 * w); o[y, r] = k * (1 - w) + n * w
+    o = cv2.remap(o, *peta(-1), cv2.INTER_NEAREST); c = a.copy(); c[m] = np.clip(o + (bintik(a, contoh & ~m) if contoh is not None else 0), 0, 255)[m]; return c
+def bayangan(L, nama, m, warna, kuat):
+    """bayangan lembut berbentuk m, lapisan sendiri"""
+    ys, xs = np.nonzero(m); y0, y1, x0, x1 = max(0, ys.min() - 8), min(1024, ys.max() + 9), max(0, xs.min() - 8), min(1536, xs.max() + 9); a = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.6)[y0:y1, x0:x1] * kuat; o = np.zeros((y1 - y0, x1 - x0, 4), np.uint8); o[..., :3] = warna; o[..., 3] = a * 255; Image.fromarray(o).save(f'{L}/{nama}.png'); return (int(x0), int(y0), int(x1), int(y1))
 def terus(a, m, arah, n=30, semua=0):
     """lapisan diteruskan n pixel ke luar tepinya: 'bawah', 'kiri' (dicerminkan), atau 'kanan'"""
     a, m = a.copy(), m.copy(); ujung = np.nonzero(m.any(1))[0][-1]
