@@ -341,7 +341,7 @@ Beberapa langkah dari situ, Raka berdiri bersama Sekar. Mereka tidak ikut tertaw
 **Rintangan di jalur:** lampu sorot dari kapal penjaga, sulur damar yang naik turun di antara dinding, dan jembatan batu yang harus dilewati dari bawah. Ada waktu pergi dan waktu pulang.
 **Rem:** ditahan untuk melambat dan berbelok lebih tajam di lorong sempit. Meter Terlihat juga terisi lebih lambat.
 **Jalan pulang:** jalur yang sama dibalik, hari makin gelap, dan tiga kapal mengejar sambil menembak. Roll menjawab cincinnya.
-**Laguna:** adegan 3D di dalam game, sekitar setengah menit, bukan panel manga.
+**Laguna:** cutscene manga di tengah misi, `vo/2.3-tengah.md` (usulan, menunggu pemilik game). Selama belum jadi, adegan 3D di dalam game tetap dipakai.
 **Gagal:** meter Terlihat penuh (lima detik), atau kondisi jet habis karena menabrak dan tertembak. **Bintang:** misi selesai; meter Terlihat tidak pernah lewat separuh; menirukan salam sayap dengan benar.
 
 ### Buka: dermaga kayu, pagi
