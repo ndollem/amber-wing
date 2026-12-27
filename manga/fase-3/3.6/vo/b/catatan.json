@@ -1,0 +1,90 @@
+{
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Vast and quiet awe, then a shadow. The quoted lines are unguarded and a little hoarse. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Grand Canyon. Terlalu luas untuk satu pandangan. <short pause> Di bibirnya berdiri lima orang, kecil seperti lima batu. <short pause> Dan di atas ngarai itu melayang kapal induk musuh. Sebesar kota. <short pause> Cole melepas baretnya. <short pause> \"Kakekku bawa aku ke sini waktu umurku tujuh tahun. Aku muntah di sepatu beliau.\" <short pause> \"Rumah kami dua jam dari sini. Dulu.\"",
+  "token_masuk": 103,
+  "token_audio": 773,
+  "usd": 0.00469,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00469
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Light and easy at first, as if talking about home. The later quoted lines are eager and slightly uneasy. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Mateo menyipitkan mata, ke perut kapal yang menggembung itu. <short pause> \"Mirip lumbung. Lumbung yang penuh, habis panen.\" <short pause> Nama itu menempel. <short pause> Sekar menggambarnya di tanah, dengan ranting. Lalu memberi tiga tanda silang. <short pause> \"Kalau tiga ini putus, dia jatuh karena beratnya sendiri.\" <short pause> \"Yang aku nggak ngerti, isinya apa, sih? Kenapa berat banget?\"",
+  "token_masuk": 110,
+  "token_audio": 576,
+  "usd": 0.003511,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003511
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Short and hard, low voice. No triumph, only decision. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Tidak ada yang menjawab. <short pause> Zainab menghapus gambar itu, dengan sepatunya. <short pause> \"Apa pun isinya, hari ini ia jatuh.\"",
+  "token_masuk": 36,
+  "token_audio": 244,
+  "usd": 0.001482,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001482
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Bright, fast and breathless with happiness, the whole world celebrating. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Malam itu, seluruh dunia turun ke jalan! Lonceng gereja. Beduk masjid. Petasan. Orang-orang asing saling berpelukan. <short pause> Jarum radio berputar lagi. Dan sekarang, semua bahasa mengatakan satu kata yang sama. <short pause> Menang.",
+  "token_masuk": 62,
+  "token_audio": 390,
+  "usd": 0.002371,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002371
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Glowing and warm. The quoted lines are kind, with a rare small smile. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di gurun, skuadron itu membuat api. Mateo pincang, tapi menari. <short pause> Dan untuk pertama kalinya, Zainab tersenyum. Kecil saja. <short pause> \"Hari ini kita menang. Bersenang-senanglah. Kalian pantas mendapatkannya.\"",
+  "token_masuk": 64,
+  "token_audio": 449,
+  "usd": 0.002726,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002726
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Sincere and a little clumsy, warm. The last sentence laughs. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole berdiri di depan Bayu, dan mengulurkan tangan. Di depan semua orang. Sama seperti waktu ia memarahinya. <short pause> \"Waktu itu aku salah ngomong, dan aku salah soal kamu.\" <short pause> \"Kapan pun kamu bilang 'siap', aku ikut.\" <short pause> Bayu menjabat tangan itu. <short pause> \"Aku bakal bilang kalau aku nggak ngerti.\" <short pause> Cole tertawa, dan memeluknya.",
+  "token_masuk": 102,
+  "token_audio": 593,
+  "usd": 0.003609,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003609
+ },
+ "penutup-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Slow and curious, stepping away from a party into silence, then very quiet. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Agak jauh dari api, Sekar menyusuri bangkai Lumbung dengan senternya. <short pause> Cahayanya melewati sesuatu. Berhenti. Lalu kembali. <long pause> Di atas pasir tergeletak sebuah sepatu anak. Cuma sebelah. Bersih. Sama sekali tidak terbakar.",
+  "token_masuk": 64,
+  "token_audio": 606,
+  "usd": 0.003668,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.007906
+ },
+ "penutup-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Puzzled and small, low voice. The last sentence closes like a lid. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Ia melihat ke sekelilingnya. Tidak ada rumah. Tidak ada jalan. Cuma gurun. <short pause> \"Kok ada sepatu di sini...?\" <long pause> Dari arah api, terdengar nyanyian. <short pause> Sekar memasukkan sepatu itu ke tasnya. <short pause> Malam itu, ia tidak menceritakannya kepada siapa pun.",
+  "token_masuk": 79,
+  "token_audio": 516,
+  "usd": 0.003135,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.006588
+ }
+}

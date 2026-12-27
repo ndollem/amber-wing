@@ -1,0 +1,90 @@
+{
+ "penutup-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm and watchful. The quoted lines are gentle and polite, like a doctor with bad news. The kindness is the threat. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Then came the sound of clapping. Slow. <short pause> In the doorway stood Director Solheim, head of the United Skies Directorate. She spoke in Norwegian. <short pause> \"Good work. The Directorate will take it from here.\" <short pause> \"And whatever you saw tonight, you did not see.\"",
+  "token_masuk": 66,
+  "token_audio": 465,
+  "usd": 0.002823,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002823
+ },
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Hushed and wide, cold clear night air. Calm pace, the size of the wreck arrives last. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Norway, at night. The water of the fjord was black, and smooth as glass. Above it, the aurora moved slowly, like a curtain. <short pause> From the middle rose a piece of a Collector ship, as tall as a church. <short pause> The fishermen had tied it down with their nets, so it wouldn't drift away.",
+  "token_masuk": 74,
+  "token_audio": 539,
+  "usd": 0.003271,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003271
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Dry and amused with a small sadness underneath. Natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The squadron stood on the dock. Too far apart to be called a team. <short pause> Mateo set two bowls of soup side by side, so that Cole and Bayu would have to come closer. <short pause> Cole took his bowl, and went back to the far left. <short pause> \"Oh well. At least they're eating the same soup.\"",
+  "token_masuk": 78,
+  "token_audio": 453,
+  "usd": 0.002757,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002757
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Breathless and delighted, like a child at a shop window. Quick and bright. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Only Sekar didn't care about distance. She gazed at the wreck like someone who had just fallen in love. <short pause> \"No bolts, no welds. It looks like it was grown, not built.\" <short pause> \"Zainab, please, can I touch it, just for a second?\"",
+  "token_masuk": 68,
+  "token_audio": 422,
+  "usd": 0.002566,
+  "rekaman_ke": 3,
+  "usd_semua_rekaman": 0.007824
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Easy late-night small talk between two friends, relaxed, natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Before dawn, in the Meridian's lower hangar. Sekar played back Bayu's cockpit recording. She stopped it. Then she played it again. <short pause> Bayu was nearly asleep on his feet. <short pause> \"Bayu, your timing was perfect back there. What do you look at?\" <short pause> \"The ring, of course. The one that shrinks. On the HUD.\"",
+  "token_masuk": 87,
+  "token_audio": 547,
+  "usd": 0.003325,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003325
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Slowing down, the warmth draining away. Each item stated flatly. The quoted lines are almost whispered. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sekar's fingers stopped typing. She turned the screen toward Bayu. <short pause> Night. The cliffs. An enemy ship. The light coming in. <long pause> That was all. <short pause> \"What ring? I built your HUD, Bayu.\" <short pause> \"There has never been a ring on it.\"",
+  "token_masuk": 73,
+  "token_audio": 527,
+  "usd": 0.003198,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003198
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Barely breathing, hushed but clear, long space around each sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu opened his mouth. No sound came out. <long pause> His hand rose, and touched his goggles. As if the answer were there.",
+  "token_masuk": 32,
+  "token_audio": 262,
+  "usd": 0.001588,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001588
+ },
+ "penutup-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Watchful and quiet. The last sentences are a secret shared with the listener. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The guards covered the wreck with a tarp. <short pause> Solheim passed Bayu, and paused for half a step. She looked at that old hat, a little too long. <short pause> Then she walked on. <long pause> Sekar's screwdriver fell. When she picked it up, something else went into her pocket. <short pause> Behind the cloth, its light pulsed. Once.",
+  "token_masuk": 86,
+  "token_audio": 655,
+  "usd": 0.003973,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003973
+ }
+}

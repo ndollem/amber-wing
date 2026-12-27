@@ -25,7 +25,7 @@ U|={'zainab':(['Z AY N AA B','Z AY N AH B','Z EY N AA B'],['Z EY N AE B','Z AY N
 import os
 for w in ('zainab','cole','hana','mateo'): U[w+"'s"]=tuple([p+' Z' for p in x] for x in U[w])
 for w in ('bayu','raka','karam','gilang','sekar','wulan','togar'): U[w+"'s"]=tuple([p+' Z' for p in x] for x in U[w])
-for w,p in {'gaped':'G EY P T','hummed':'HH AH M D',"graduate's":'G R AE JH UW AH T S','squatted':'S K W AA T IH D'}.items(): U[w]=([p],[])
+for w,p in {'gaped':'G EY P T','hummed':'HH AH M D',"graduate's":'G R AE JH UW AH T S','squatted':'S K W AA T IH D','handprint':'HH AE N D P R IH N T','squinted':'S K W IH N T IH D','granary':'G R EY N ER IY',"granary's":'G R EY N ER IY Z'}.items(): U[w]=([p],[])
 KAMUS=os.path.join(tempfile.mkdtemp(),'kamus.dict');DAF={};ADA=set()
 for l in open(MP+'cmudict-en-us.dict'):
     ADA.add(l.split(' ',1)[0].split('(')[0])

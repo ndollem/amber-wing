@@ -1,0 +1,349 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 19.04
+   },
+   {
+    "kode": "B2",
+    "mulai": 19.74,
+    "selesai": 33.16
+   },
+   {
+    "kode": "B3",
+    "mulai": 33.86,
+    "selesai": 42.96
+   },
+   {
+    "kode": "B4",
+    "mulai": 43.86,
+    "selesai": 56.06
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 2.18,
+    "id": "Malam, di ruang rapat Meridian.",
+    "en": "Night, in the Meridian's meeting room."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 2.86,
+    "selesai": 6.78,
+    "id": "Topan sedang menuju Jepang, dan Kolektor datang di belakangnya.",
+    "en": "A typhoon was heading for Japan, and the Collectors were coming behind it."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 7.73,
+    "selesai": 11.73,
+    "id": "Semua orang duduk, kecuali Hana. Tidak ada yang mempersilakannya.",
+    "en": "Everyone was seated but Hana. No one had offered her a chair."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 12.4,
+    "selesai": 15.87,
+    "id": "\"Pesawat kita cukup untuk membela satu tempat. Pelabuhan.\"",
+    "en": "\"We have enough aircraft to defend one place. The harbor.\""
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 16.74,
+    "selesai": 18.98,
+    "id": "\"Lembah di utara harus bertahan sendiri.\"",
+    "en": "\"The valley to the north will have to manage alone.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 20.0,
+    "selesai": 26.49,
+    "id": "Hana melihat lembah di utara itu. Cuma sekejap. Tangannya menutup jam sakunya.",
+    "en": "Hana looked at the valley to the north. Only for an instant. Her hand closed her pocket watch."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 27.41,
+    "selesai": 29.41,
+    "id": "\"Hana. Kamu kenal lembah itu?\"",
+    "en": "\"Hana. Do you know that valley?\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 30.14,
+    "selesai": 31.36,
+    "id": "\"Nenek saya tinggal di sana.\"",
+    "en": "\"My grandmother lives there.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 32.06,
+    "selesai": 33.14,
+    "id": "\"Tetapi saya memahami perintahnya.\"",
+    "en": "\"But I understand the order.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 34.04,
+    "selesai": 36.83,
+    "id": "Semua orang menunggu Hana mengatakan sesuatu lagi.",
+    "en": "Everyone waited for Hana to say something more."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 38.08,
+    "selesai": 38.72,
+    "id": "Ia tidak mengatakannya.",
+    "en": "She didn't."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 39.81,
+    "selesai": 42.9,
+    "id": "\"Ya sudah, kalau dia sendiri nggak keberatan, kita jalan.\"",
+    "en": "\"Well, if she's fine with it, let's roll.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 43.86,
+    "selesai": 44.8,
+    "id": "Mereka semua keluar.",
+    "en": "They all went out."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 45.91,
+    "selesai": 52.86,
+    "id": "Di meja itu, di tempat Hana berdiri tadi, masih ada bekas telapak tangannya. Basah oleh keringat.",
+    "en": "On the table, where Hana had been standing, her handprint remained. Damp with sweat."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 54.16,
+    "selesai": 56.03,
+    "id": "Pelan-pelan, bekas itu menguap.",
+    "en": "Slowly, it faded away."
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Norwegia",
+    "mulai": 11.95,
+    "ucapan": 12.4
+   },
+   {
+    "bahasa": "Hausa",
+    "mulai": 26.96,
+    "ucapan": 27.41
+   },
+   {
+    "bahasa": "Jepang",
+    "mulai": 29.69,
+    "ucapan": 30.14
+   },
+   {
+    "bahasa": "Inggris",
+    "mulai": 39.36,
+    "ucapan": 39.81
+   }
+  ]
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 18.84
+   },
+   {
+    "kode": "B2",
+    "mulai": 20.04,
+    "selesai": 38.21
+   },
+   {
+    "kode": "B3",
+    "mulai": 39.41,
+    "selesai": 44.67
+   },
+   {
+    "kode": "B4",
+    "mulai": 46.27,
+    "selesai": 64.86
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 7.65,
+    "id": "Lorong kabin Meridian, malam itu. Sepatu bot Hana tersusun rapi di depan pintunya. Tumitnya sejajar.",
+    "en": "The Meridian's cabin corridor, that night. Hana's boots stood neatly outside her door. Heels aligned."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 8.71,
+    "selesai": 12.81,
+    "id": "Dari balik pintu cuma terdengar bunyi jam saku yang diputar.",
+    "en": "From behind the door came only the sound of a pocket watch being wound."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 13.62,
+    "selesai": 16.67,
+    "id": "Terus diputar. Jauh melewati penuh.",
+    "en": "Wound, and wound. Far past full."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 17.72,
+    "selesai": 18.8,
+    "id": "Sampai pegasnya patah.",
+    "en": "Until the spring broke."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 20.04,
+    "selesai": 25.74,
+    "id": "Cole datang membawa dua kaleng minuman, mau merayakan. Tangannya sudah terangkat untuk mengetuk.",
+    "en": "Cole came with two cans of drink, ready to celebrate. His hand was already raised to knock."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 26.47,
+    "selesai": 28.07,
+    "id": "Lalu ia mendengar bunyi itu.",
+    "en": "Then he heard that sound."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 29.11,
+    "selesai": 33.33,
+    "id": "Zainab bersandar di dinding seberang. Entah sudah berapa lama.",
+    "en": "Zainab was leaning against the opposite wall. Who knows how long she had been there."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 34.49,
+    "selesai": 38.17,
+    "id": "\"Dia nggak bilang apa-apa. Kukira dia setuju.\"",
+    "en": "\"She didn't say anything. I thought she was okay with it.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 39.76,
+    "selesai": 41.44,
+    "id": "Zainab tidak menaikkan suaranya.",
+    "en": "Zainab didn't raise her voice."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 42.45,
+    "selesai": 44.65,
+    "id": "\"Diam bukan berarti setuju, Cole.\"",
+    "en": "\"Silence isn't consent, Cole.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 46.45,
+    "selesai": 52.99,
+    "id": "Cole duduk di lantai, di depan pintu itu. Satu kaleng ia taruh di samping sepatu Hana.",
+    "en": "Cole sat down on the floor, in front of that door. He placed one can beside Hana's boots."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 54.08,
+    "selesai": 59.49,
+    "id": "Tak lama kemudian, Bayu datang dan duduk juga. Lalu Mateo, dengan serulingnya.",
+    "en": "After a while, Bayu came and sat down too. Then Mateo, with his flute."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 60.59,
+    "selesai": 62.11,
+    "id": "Pintu itu tidak terbuka.",
+    "en": "The door did not open."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 62.92,
+    "selesai": 64.71,
+    "id": "Tapi lampu di bawahnya menyala.",
+    "en": "But the light beneath it came on."
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Inggris",
+    "mulai": 34.04,
+    "ucapan": 34.49
+   },
+   {
+    "bahasa": "Hausa",
+    "mulai": 42.0,
+    "ucapan": 42.45
+   }
+  ]
+ }
+}

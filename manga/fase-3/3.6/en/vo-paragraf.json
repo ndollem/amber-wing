@@ -1,0 +1,275 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Bibir ngarai",
+   "emosi": "takjub, lalu berat",
+   "gaya": "Vast and quiet awe, then a shadow. The quoted lines are unguarded and a little hoarse. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "The Grand Canyon. Too vast for a single look. <short pause> On its rim stood five people, small as five stones. <short pause> And above the canyon hung the enemy's mothership. As big as a city. <short pause> Cole took off his beret. <short pause> \"My granddad brought me here when I was seven. I threw up on his boots.\" <short pause> \"We lived two hours from here. Used to.\"",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 28,
+   "baris": [
+    {
+     "id": "Grand Canyon. Terlalu luas untuk satu pandangan.",
+     "en": "The Grand Canyon. Too vast for a single look."
+    },
+    {
+     "id": "Di bibirnya berdiri lima orang, kecil seperti lima batu.",
+     "en": "On its rim stood five people, small as five stones."
+    },
+    {
+     "id": "Dan di atas ngarai itu melayang kapal induk musuh. Sebesar kota.",
+     "en": "And above the canyon hung the enemy's mothership. As big as a city."
+    },
+    {
+     "id": "Cole melepas baretnya.",
+     "en": "Cole took off his beret."
+    },
+    {
+     "id": "\"Kakekku bawa aku ke sini waktu umurku tujuh tahun. Aku muntah di sepatu beliau.\"",
+     "en": "\"My granddad brought me here when I was seven. I threw up on his boots.\""
+    },
+    {
+     "id": "\"Rumah kami dua jam dari sini. Dulu.\"",
+     "en": "\"We lived two hours from here. Used to.\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p02",
+   "cutscene": "pembuka",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Nama yang menempel",
+   "emosi": "ringan, lalu penasaran",
+   "gaya": "Light and easy at first, as if talking about home. The later quoted lines are eager and slightly uneasy. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Mateo squinted up at the ship's swollen belly. <short pause> \"It looks like a granary. A full one, after the harvest.\" <short pause> The name stuck. <short pause> Sekar drew it in the dirt with a twig. Then she marked three crosses. <short pause> \"If these three go, it'll fall under its own weight.\" <short pause> \"What I don't get is, what's inside? Why is it so heavy?\"",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 27,
+   "baris": [
+    {
+     "id": "Mateo menyipitkan mata, ke perut kapal yang menggembung itu.",
+     "en": "Mateo squinted up at the ship's swollen belly."
+    },
+    {
+     "id": "\"Mirip lumbung. Lumbung yang penuh, habis panen.\"",
+     "en": "\"It looks like a granary. A full one, after the harvest.\""
+    },
+    {
+     "id": "Nama itu menempel.",
+     "en": "The name stuck."
+    },
+    {
+     "id": "Sekar menggambarnya di tanah, dengan ranting. Lalu memberi tiga tanda silang.",
+     "en": "Sekar drew it in the dirt with a twig. Then she marked three crosses."
+    },
+    {
+     "id": "\"Kalau tiga ini putus, dia jatuh karena beratnya sendiri.\"",
+     "en": "\"If these three go, it'll fall under its own weight.\""
+    },
+    {
+     "id": "\"Yang aku nggak ngerti, isinya apa, sih? Kenapa berat banget?\"",
+     "en": "\"What I don't get is, what's inside? Why is it so heavy?\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p03",
+   "cutscene": "pembuka",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Hari ini ia jatuh",
+   "emosi": "keras, singkat",
+   "gaya": "Short and hard, low voice. No triumph, only decision. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "No one answered. <short pause> Zainab wiped the drawing away with her boot. <short pause> \"Whatever it is, it falls today.\"",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 10,
+   "baris": [
+    {
+     "id": "Tidak ada yang menjawab.",
+     "en": "No one answered."
+    },
+    {
+     "id": "Zainab menghapus gambar itu, dengan sepatunya.",
+     "en": "Zainab wiped the drawing away with her boot."
+    },
+    {
+     "id": "\"Apa pun isinya, hari ini ia jatuh.\"",
+     "en": "\"Whatever it is, it falls today.\""
+    }
+   ],
+   "lafal": {
+    "Zainab": "Zynahb"
+   }
+  },
+  {
+   "berkas": "penutup-p01",
+   "cutscene": "penutup",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Menang",
+   "emosi": "gembira",
+   "gaya": "Bright, fast and breathless with happiness, the whole world celebrating. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "That night, the whole world took to the streets! Church bells. Mosque drums. Firecrackers. Strangers hugging each other. <short pause> The radio needle turned again. And now, every language was saying the same word. <short pause> Victory.",
+   "jeda_sesudah": 0.6,
+   "kira_kira_detik": 17,
+   "baris": [
+    {
+     "id": "Malam itu, seluruh dunia turun ke jalan!",
+     "en": "That night, the whole world took to the streets!"
+    },
+    {
+     "id": "Lonceng gereja. Beduk masjid. Petasan. Orang-orang asing saling berpelukan.",
+     "en": "Church bells. Mosque drums. Firecrackers. Strangers hugging each other."
+    },
+    {
+     "id": "Jarum radio berputar lagi. Dan sekarang, semua bahasa mengatakan satu kata yang sama.",
+     "en": "The radio needle turned again. And now, every language was saying the same word."
+    },
+    {
+     "id": "Menang.",
+     "en": "Victory."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p02",
+   "cutscene": "penutup",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Senyum kecil",
+   "emosi": "berseri",
+   "gaya": "Glowing and warm. The quoted lines are kind, with a rare small smile. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "In the desert, the squadron lit a fire. Mateo was limping, but he danced. <short pause> And for the first time, Zainab smiled. Just a little. <short pause> \"Today, we won. Go on, celebrate. You've earned it.\"",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 15,
+   "baris": [
+    {
+     "id": "Di gurun, skuadron itu membuat api. Mateo pincang, tapi menari.",
+     "en": "In the desert, the squadron lit a fire. Mateo was limping, but he danced."
+    },
+    {
+     "id": "Dan untuk pertama kalinya, Zainab tersenyum. Kecil saja.",
+     "en": "And for the first time, Zainab smiled. Just a little."
+    },
+    {
+     "id": "\"Hari ini kita menang. Bersenang-senanglah. Kalian pantas mendapatkannya.\"",
+     "en": "\"Today, we won. Go on, celebrate. You've earned it.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p03",
+   "cutscene": "penutup",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Kapan pun",
+   "emosi": "tulus, kikuk",
+   "gaya": "Sincere and a little clumsy, warm. The last sentence laughs. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Cole stood before Bayu, and held out his hand. In front of everyone. Just like the day he had yelled at him. <short pause> \"I said it wrong back then, and I was wrong about you.\" <short pause> \"Anytime you say you're ready, I'm with you.\" <short pause> Bayu shook it. <short pause> \"I'll tell you if I don't understand.\" <short pause> Cole laughed, and pulled him into a hug.",
+   "jeda_sesudah": 1.2,
+   "kira_kira_detik": 27,
+   "baris": [
+    {
+     "id": "Cole berdiri di depan Bayu, dan mengulurkan tangan.",
+     "en": "Cole stood before Bayu, and held out his hand."
+    },
+    {
+     "id": "Di depan semua orang. Sama seperti waktu ia memarahinya.",
+     "en": "In front of everyone. Just like the day he had yelled at him."
+    },
+    {
+     "id": "\"Waktu itu aku salah ngomong, dan aku salah soal kamu.\"",
+     "en": "\"I said it wrong back then, and I was wrong about you.\""
+    },
+    {
+     "id": "\"Kapan pun kamu bilang 'siap', aku ikut.\"",
+     "en": "\"Anytime you say you're ready, I'm with you.\""
+    },
+    {
+     "id": "Bayu menjabat tangan itu.",
+     "en": "Bayu shook it."
+    },
+    {
+     "id": "\"Aku bakal bilang kalau aku nggak ngerti.\"",
+     "en": "\"I'll tell you if I don't understand.\""
+    },
+    {
+     "id": "Cole tertawa, dan memeluknya.",
+     "en": "Cole laughed, and pulled him into a hug."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p04",
+   "cutscene": "penutup",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Cuma sebelah",
+   "emosi": "penasaran, menyepi",
+   "gaya": "Slow and curious, stepping away from a party into silence, then very quiet. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Some way from the fire, Sekar searched the Granary's wreck with her flashlight. <short pause> Its beam passed over something. Stopped. Then came back. <long pause> On the sand lay a child's shoe. Just one. Clean. Not burned at all.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 17,
+   "baris": [
+    {
+     "id": "Agak jauh dari api, Sekar menyusuri bangkai Lumbung dengan senternya.",
+     "en": "Some way from the fire, Sekar searched the Granary's wreck with her flashlight."
+    },
+    {
+     "id": "Cahayanya melewati sesuatu. Berhenti. Lalu kembali.",
+     "en": "Its beam passed over something. Stopped. Then came back."
+    },
+    {
+     "id": "Di atas pasir tergeletak sebuah sepatu anak. Cuma sebelah. Bersih. Sama sekali tidak terbakar.",
+     "en": "On the sand lay a child's shoe. Just one. Clean. Not burned at all."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p05",
+   "cutscene": "penutup",
+   "panel": [
+    "B5"
+   ],
+   "judul": "Tidak ia ceritakan",
+   "emosi": "heran, menyimpan rahasia",
+   "gaya": "Puzzled and small, low voice. The last sentence closes like a lid. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "She looked around her. No houses. No road. Only desert. <short pause> \"What's a shoe doing out here...?\" <long pause> From the fire came the sound of singing. <short pause> Sekar put the shoe in her bag. <short pause> That night, she told no one about it.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 20,
+   "baris": [
+    {
+     "id": "Ia melihat ke sekelilingnya. Tidak ada rumah. Tidak ada jalan. Cuma gurun.",
+     "en": "She looked around her. No houses. No road. Only desert."
+    },
+    {
+     "id": "\"Kok ada sepatu di sini...?\"",
+     "en": "\"What's a shoe doing out here...?\""
+    },
+    {
+     "id": "Dari arah api, terdengar nyanyian.",
+     "en": "From the fire came the sound of singing."
+    },
+    {
+     "id": "Sekar memasukkan sepatu itu ke tasnya.",
+     "en": "Sekar put the shoe in her bag."
+    },
+    {
+     "id": "Malam itu, ia tidak menceritakannya kepada siapa pun.",
+     "en": "That night, she told no one about it."
+    }
+   ]
+  }
+ ]
+}

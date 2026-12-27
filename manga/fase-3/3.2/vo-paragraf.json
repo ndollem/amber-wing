@@ -1,0 +1,256 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Lengkungan di fjord",
+   "emosi": "hening, luas",
+   "gaya": "Hushed and wide, cold clear night air. Calm pace, the size of the wreck arrives last. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Norwegia, malam hari. Air fjord hitam, sehalus kaca. Di atasnya, aurora bergerak pelan seperti tirai. <short pause> Di tengah air itu mencuat sepotong bangkai kapal Kolektor, setinggi gereja. <short pause> Para nelayan sudah mengikatnya dengan jala, supaya tidak hanyut.",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 20,
+   "baris": [
+    {
+     "id": "Norwegia, malam hari. Air fjord hitam, sehalus kaca.",
+     "en": "Norway, at night. The water of the fjord was black, and smooth as glass."
+    },
+    {
+     "id": "Di atasnya, aurora bergerak pelan seperti tirai.",
+     "en": "Above it, the aurora moved slowly, like a curtain."
+    },
+    {
+     "id": "Di tengah air itu mencuat sepotong bangkai kapal Kolektor, setinggi gereja.",
+     "en": "From the middle rose a piece of a Collector ship, as tall as a church."
+    },
+    {
+     "id": "Para nelayan sudah mengikatnya dengan jala, supaya tidak hanyut.",
+     "en": "The fishermen had tied it down with their nets, so it wouldn't drift away."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p02",
+   "cutscene": "pembuka",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Jarak",
+   "emosi": "humor kering",
+   "gaya": "Dry and amused with a small sadness underneath. Natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Skuadron itu berdiri di dermaga. Jaraknya terlalu jauh untuk disebut tim. <short pause> Mateo menaruh dua mangkuk sup berdampingan, supaya Cole dan Bayu terpaksa mendekat. <short pause> Cole mengambil mangkuknya, dan kembali ke ujung kiri. <short pause> \"Ya sudah. Setidaknya supnya sama.\"",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 20,
+   "baris": [
+    {
+     "id": "Skuadron itu berdiri di dermaga. Jaraknya terlalu jauh untuk disebut tim.",
+     "en": "The squadron stood on the dock. Too far apart to be called a team."
+    },
+    {
+     "id": "Mateo menaruh dua mangkuk sup berdampingan, supaya Cole dan Bayu terpaksa mendekat.",
+     "en": "Mateo set two bowls of soup side by side, so that Cole and Bayu would have to come closer."
+    },
+    {
+     "id": "Cole mengambil mangkuknya, dan kembali ke ujung kiri.",
+     "en": "Cole took his bowl, and went back to the far left."
+    },
+    {
+     "id": "\"Ya sudah. Setidaknya supnya sama.\"",
+     "en": "\"Oh well. At least they're eating the same soup.\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p03",
+   "cutscene": "pembuka",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Jatuh cinta",
+   "emosi": "girang",
+   "gaya": "Breathless and delighted, like a child at a shop window. Quick and bright. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Cuma Sekar yang tidak peduli soal jarak. Ia menatap bangkai itu, seperti orang yang baru jatuh cinta. <short pause> \"Nggak ada baut, nggak ada las. Kayak tumbuh, bukan dibuat.\" <short pause> \"Zainab, tolong, aku boleh pegang sebentar saja, ya?\"",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 20,
+   "baris": [
+    {
+     "id": "Cuma Sekar yang tidak peduli soal jarak.",
+     "en": "Only Sekar didn't care about distance."
+    },
+    {
+     "id": "Ia menatap bangkai itu, seperti orang yang baru jatuh cinta.",
+     "en": "She gazed at the wreck like someone who had just fallen in love."
+    },
+    {
+     "id": "\"Nggak ada baut, nggak ada las. Kayak tumbuh, bukan dibuat.\"",
+     "en": "\"No bolts, no welds. It looks like it was grown, not built.\""
+    },
+    {
+     "id": "\"Zainab, tolong, aku boleh pegang sebentar saja, ya?\"",
+     "en": "\"Zainab, please, can I touch it, just for a second?\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p01",
+   "cutscene": "penutup",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Dini hari",
+   "emosi": "santai, mengantuk",
+   "gaya": "Easy late-night small talk between two friends, relaxed, natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Dini hari, di hanggar bawah Meridian. Sekar memutar rekaman kokpit Bayu. Berhenti. Lalu memutarnya lagi. <short pause> Bayu hampir tertidur sambil berdiri. <short pause> \"Yu, tadi kamu menghindarnya pas banget. Kamu lihat apa, sih?\" <short pause> \"Ya lihat cincinnya. Yang mengecil itu. Yang di HUD.\"",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 23,
+   "baris": [
+    {
+     "id": "Dini hari, di hanggar bawah Meridian. Sekar memutar rekaman kokpit Bayu.",
+     "en": "Before dawn, in the Meridian's lower hangar. Sekar played back Bayu's cockpit recording."
+    },
+    {
+     "id": "Berhenti. Lalu memutarnya lagi.",
+     "en": "She stopped it. Then she played it again."
+    },
+    {
+     "id": "Bayu hampir tertidur sambil berdiri.",
+     "en": "Bayu was nearly asleep on his feet."
+    },
+    {
+     "id": "\"Yu, tadi kamu menghindarnya pas banget. Kamu lihat apa, sih?\"",
+     "en": "\"Bayu, your timing was perfect back there. What do you look at?\""
+    },
+    {
+     "id": "\"Ya lihat cincinnya. Yang mengecil itu. Yang di HUD.\"",
+     "en": "\"The ring, of course. The one that shrinks. On the HUD.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p02",
+   "cutscene": "penutup",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Tidak ada apa-apa",
+   "emosi": "dingin perlahan",
+   "gaya": "Slowing down, the warmth draining away. Each item stated flatly. The quoted lines are almost whispered. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Jari Sekar berhenti mengetik. Ia memutar layarnya ke arah Bayu. <short pause> Malam. Tebing. Kapal musuh. Cahaya yang datang. <long pause> Cuma itu. <short pause> \"Cincin apa? Aku yang memasang HUD-mu, Yu.\" <short pause> \"Di situ nggak pernah ada cincin.\"",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 19,
+   "baris": [
+    {
+     "id": "Jari Sekar berhenti mengetik. Ia memutar layarnya ke arah Bayu.",
+     "en": "Sekar's fingers stopped typing. She turned the screen toward Bayu."
+    },
+    {
+     "id": "Malam. Tebing. Kapal musuh. Cahaya yang datang.",
+     "en": "Night. The cliffs. An enemy ship. The light coming in."
+    },
+    {
+     "id": "Cuma itu.",
+     "en": "That was all."
+    },
+    {
+     "id": "\"Cincin apa? Aku yang memasang HUD-mu, Yu.\"",
+     "en": "\"What ring? I built your HUD, Bayu.\""
+    },
+    {
+     "id": "\"Di situ nggak pernah ada cincin.\"",
+     "en": "\"There has never been a ring on it.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p03",
+   "cutscene": "penutup",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Hanggar yang meregang",
+   "emosi": "menahan napas",
+   "gaya": "Barely breathing, hushed but clear, long space around each sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu membuka mulut. Tidak ada suara yang keluar. <long pause> Tangannya naik, menyentuh kacamatanya. Seolah jawabannya ada di sana.",
+   "jeda_sesudah": 1.4,
+   "kira_kira_detik": 10,
+   "baris": [
+    {
+     "id": "Bayu membuka mulut. Tidak ada suara yang keluar.",
+     "en": "Bayu opened his mouth. No sound came out."
+    },
+    {
+     "id": "Tangannya naik, menyentuh kacamatanya. Seolah jawabannya ada di sana.",
+     "en": "His hand rose, and touched his goggles. As if the answer were there."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p04",
+   "cutscene": "penutup",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Direktur Solheim",
+   "emosi": "sopan, mengancam",
+   "gaya": "Calm and watchful. The quoted lines are gentle and polite, like a doctor with bad news. The kindness is the threat. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Lalu terdengar tepuk tangan. Pelan. <short pause> Di pintu berdiri Direktur Solheim, pemimpin Direktorat Langit Bersatu. Ia berbicara dalam bahasa Norwegia. <short pause> \"Kerja bagus. Selebihnya diurus Direktorat.\" <short pause> \"Dan semua yang kalian lihat malam ini, tidak pernah kalian lihat.\"",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 20,
+   "baris": [
+    {
+     "id": "Lalu terdengar tepuk tangan. Pelan.",
+     "en": "Then came the sound of clapping. Slow."
+    },
+    {
+     "id": "Di pintu berdiri Direktur Solheim, pemimpin Direktorat Langit Bersatu. Ia berbicara dalam bahasa Norwegia.",
+     "en": "In the doorway stood Director Solheim, head of the United Skies Directorate. She spoke in Norwegian."
+    },
+    {
+     "id": "\"Kerja bagus. Selebihnya diurus Direktorat.\"",
+     "en": "\"Good work. The Directorate will take it from here.\""
+    },
+    {
+     "id": "\"Dan semua yang kalian lihat malam ini, tidak pernah kalian lihat.\"",
+     "en": "\"And whatever you saw tonight, you did not see.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p05",
+   "cutscene": "penutup",
+   "panel": [
+    "B5"
+   ],
+   "judul": "Sedikit terlalu lama",
+   "emosi": "waspada",
+   "gaya": "Watchful and quiet. The last sentences are a secret shared with the listener. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Para pengawal menutup bangkai itu dengan terpal. <short pause> Solheim lewat di depan Bayu, dan berhenti setengah langkah. Ia menatap topi tua itu, sedikit terlalu lama. <short pause> Lalu ia berjalan lagi. <long pause> Obeng Sekar jatuh. Waktu ia memungutnya, ada yang ikut masuk ke sakunya. <short pause> Di balik kain, cahayanya berdenyut. Sekali.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 27,
+   "baris": [
+    {
+     "id": "Para pengawal menutup bangkai itu dengan terpal.",
+     "en": "The guards covered the wreck with a tarp."
+    },
+    {
+     "id": "Solheim lewat di depan Bayu, dan berhenti setengah langkah. Ia menatap topi tua itu, sedikit terlalu lama.",
+     "en": "Solheim passed Bayu, and paused for half a step. She looked at that old hat, a little too long."
+    },
+    {
+     "id": "Lalu ia berjalan lagi.",
+     "en": "Then she walked on."
+    },
+    {
+     "id": "Obeng Sekar jatuh. Waktu ia memungutnya, ada yang ikut masuk ke sakunya.",
+     "en": "Sekar's screwdriver fell. When she picked it up, something else went into her pocket."
+    },
+    {
+     "id": "Di balik kain, cahayanya berdenyut. Sekali.",
+     "en": "Behind the cloth, its light pulsed. Once."
+    }
+   ]
+  }
+ ]
+}

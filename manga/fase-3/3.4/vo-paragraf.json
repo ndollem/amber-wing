@@ -1,0 +1,182 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Sebelum subuh",
+   "emosi": "khidmat",
+   "gaya": "Still, reverent and simple, before dawn. Unhurried and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Sebelum subuh, Zainab salat sendirian di ujung geladak. <short pause> Dari jauh, skuadronnya menunggu. Tidak ada yang bersuara. Cole melepas baretnya. <short pause> Selesai salat, Zainab melipat sajadahnya kecil-kecil. Dan tetap duduk di sana.",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 19,
+   "baris": [
+    {
+     "id": "Sebelum subuh, Zainab salat sendirian di ujung geladak.",
+     "en": "Before dawn, Zainab prayed alone at the end of the deck."
+    },
+    {
+     "id": "Dari jauh, skuadronnya menunggu. Tidak ada yang bersuara. Cole melepas baretnya.",
+     "en": "From a distance, her squadron waited. No one made a sound. Cole took off his beret."
+    },
+    {
+     "id": "Selesai salat, Zainab melipat sajadahnya kecil-kecil. Dan tetap duduk di sana.",
+     "en": "When she had finished, Zainab folded her prayer mat small. And stayed sitting there."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p02",
+   "cutscene": "pembuka",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Amina dan Yusuf",
+   "emosi": "tenang, rindu",
+   "gaya": "Calm, intimate. The quoted lines are precise, as if describing a photograph, without tears. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu yang akhirnya mendekat, membawa dua gelas teh. <short pause> Zainab menatap cakrawala. Jarinya di gelang kecil yang pertama. <short pause> \"Rumah saya di belakang pasar. Ada pohon mangga di halamannya.\" <short pause> \"Amina sembilan tahun. Yusuf enam.\"",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 20,
+   "baris": [
+    {
+     "id": "Bayu yang akhirnya mendekat, membawa dua gelas teh.",
+     "en": "In the end it was Bayu who came closer, carrying two glasses of tea."
+    },
+    {
+     "id": "Zainab menatap cakrawala. Jarinya di gelang kecil yang pertama.",
+     "en": "Zainab was watching the horizon. Her finger rested on the first small bracelet."
+    },
+    {
+     "id": "\"Rumah saya di belakang pasar. Ada pohon mangga di halamannya.\"",
+     "en": "\"My house is behind the market. There's a mango tree in the courtyard.\""
+    },
+    {
+     "id": "\"Amina sembilan tahun. Yusuf enam.\"",
+     "en": "\"Amina is nine. Yusuf is six.\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p03",
+   "cutscene": "pembuka",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Bukan orang asing",
+   "emosi": "teguh, menahan",
+   "gaya": "Resolved and low. The strength costs her, and only the last quoted sentence shows it. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu tidak tahu harus menjawab apa. Jadi ia cuma menyodorkan teh itu. <short pause> \"Direktorat bilang damar itu menyebar. Kalau tidak dibakar, kota lain menyusul.\" <short pause> \"Kalau memang harus dilakukan, biar saya yang melakukan. Bukan orang asing.\"",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 21,
+   "baris": [
+    {
+     "id": "Bayu tidak tahu harus menjawab apa. Jadi ia cuma menyodorkan teh itu.",
+     "en": "Bayu didn't know how to answer. So he simply held out the tea."
+    },
+    {
+     "id": "\"Direktorat bilang damar itu menyebar. Kalau tidak dibakar, kota lain menyusul.\"",
+     "en": "\"The Directorate says the damar is spreading. If we don't burn it, another town is next.\""
+    },
+    {
+     "id": "\"Kalau memang harus dilakukan, biar saya yang melakukan. Bukan orang asing.\"",
+     "en": "\"If it has to be done, then I'll do it. Not a stranger.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p01",
+   "cutscene": "penutup",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Mencuci sayap",
+   "emosi": "kosong, lelah",
+   "gaya": "Drained and quiet, flat and tired, plain words without comment. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Zainab turun dari jetnya, dan berjalan lurus melewati semua orang. <short pause> Ia mencuci jetnya sendiri. Pasir cokelat mengalir di lantai. <short pause> Ia menyikat sayap yang sama. Berkali-kali.",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 16,
+   "baris": [
+    {
+     "id": "Zainab turun dari jetnya, dan berjalan lurus melewati semua orang.",
+     "en": "Zainab climbed down from her jet, and walked straight past everyone."
+    },
+    {
+     "id": "Ia mencuci jetnya sendiri. Pasir cokelat mengalir di lantai.",
+     "en": "She washed the jet herself. Brown sand ran across the floor."
+    },
+    {
+     "id": "Ia menyikat sayap yang sama. Berkali-kali.",
+     "en": "She scrubbed the same wing. Over and over."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p02",
+   "cutscene": "penutup",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Bersih seratus persen",
+   "emosi": "teliti, ganjil",
+   "gaya": "Careful and exact, low voice, two facts that contradict each other. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Di ruang rapat, layar menampilkan peta hasilnya. Hana berdiri sendirian di depannya. <short pause> Sektor empat, bagiannya, masih keemasan. <short pause> Di sebelahnya tertulis, \"bersih, seratus persen.\"",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 14,
+   "baris": [
+    {
+     "id": "Di ruang rapat, layar menampilkan peta hasilnya. Hana berdiri sendirian di depannya.",
+     "en": "In the meeting room, the screen showed the map of results. Hana stood before it, alone."
+    },
+    {
+     "id": "Sektor empat, bagiannya, masih keemasan.",
+     "en": "Sector four, her sector, was still golden."
+    },
+    {
+     "id": "Di sebelahnya tertulis, \"bersih, seratus persen.\"",
+     "en": "Beside it was written, \"clear, one hundred percent.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p03",
+   "cutscene": "penutup",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Tidak ada masalah",
+   "emosi": "tegang tertahan",
+   "gaya": "Held-breath tension under a calm surface. The answer in quotes is perfectly smooth. The final sentence is hushed. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Terdengar langkah kaki di lorong. Hana mematikan layarnya. <short pause> \"Semua beres?\" <short pause> Hana tidak menoleh. Tangannya menggenggam jam saku yang rusak itu, erat sekali. <short pause> \"Ya. Tidak ada masalah.\" <long pause> Lampu dimatikan. <short pause> Untuk pertama kalinya dalam hidupnya, Hana berbohong.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 22,
+   "baris": [
+    {
+     "id": "Terdengar langkah kaki di lorong. Hana mematikan layarnya.",
+     "en": "Footsteps sounded in the corridor. Hana switched off the screen."
+    },
+    {
+     "id": "\"Semua beres?\"",
+     "en": "\"Everything good?\""
+    },
+    {
+     "id": "Hana tidak menoleh. Tangannya menggenggam jam saku yang rusak itu, erat sekali.",
+     "en": "Hana didn't turn around. She was gripping that broken pocket watch, very tightly."
+    },
+    {
+     "id": "\"Ya. Tidak ada masalah.\"",
+     "en": "\"Yes. No problems.\""
+    },
+    {
+     "id": "Lampu dimatikan.",
+     "en": "The lights went out."
+    },
+    {
+     "id": "Untuk pertama kalinya dalam hidupnya, Hana berbohong.",
+     "en": "For the first time in her life, Hana had lied."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,365 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 22.37
+   },
+   {
+    "kode": "B2",
+    "mulai": 23.17,
+    "selesai": 40.85
+   },
+   {
+    "kode": "B3",
+    "mulai": 41.55,
+    "selesai": 57.38
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.22,
+    "selesai": 6.7,
+    "id": "Norwegia, malam hari. Air fjord hitam, sehalus kaca.",
+    "en": "Norway, at night. The water of the fjord was black, and smooth as glass."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 7.79,
+    "selesai": 11.09,
+    "id": "Di atasnya, aurora bergerak pelan seperti tirai.",
+    "en": "Above it, the aurora moved slowly, like a curtain."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 11.98,
+    "selesai": 17.27,
+    "id": "Di tengah air itu mencuat sepotong bangkai kapal Kolektor, setinggi gereja.",
+    "en": "From the middle rose a piece of a Collector ship, as tall as a church."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 18.46,
+    "selesai": 22.22,
+    "id": "Para nelayan sudah mengikatnya dengan jala, supaya tidak hanyut.",
+    "en": "The fishermen had tied it down with their nets, so it wouldn't drift away."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 23.17,
+    "selesai": 27.53,
+    "id": "Skuadron itu berdiri di dermaga. Jaraknya terlalu jauh untuk disebut tim.",
+    "en": "The squadron stood on the dock. Too far apart to be called a team."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 28.46,
+    "selesai": 33.59,
+    "id": "Mateo menaruh dua mangkuk sup berdampingan, supaya Cole dan Bayu terpaksa mendekat.",
+    "en": "Mateo set two bowls of soup side by side, so that Cole and Bayu would have to come closer."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 34.72,
+    "selesai": 37.63,
+    "id": "Cole mengambil mangkuknya, dan kembali ke ujung kiri.",
+    "en": "Cole took his bowl, and went back to the far left."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 38.4,
+    "selesai": 40.83,
+    "id": "\"Ya sudah. Setidaknya supnya sama.\"",
+    "en": "\"Oh well. At least they're eating the same soup.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 41.55,
+    "selesai": 43.83,
+    "id": "Cuma Sekar yang tidak peduli soal jarak.",
+    "en": "Only Sekar didn't care about distance."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 44.42,
+    "selesai": 47.69,
+    "id": "Ia menatap bangkai itu, seperti orang yang baru jatuh cinta.",
+    "en": "She gazed at the wreck like someone who had just fallen in love."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 49.34,
+    "selesai": 53.5,
+    "id": "\"Nggak ada baut, nggak ada las. Kayak tumbuh, bukan dibuat.\"",
+    "en": "\"No bolts, no welds. It looks like it was grown, not built.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 54.65,
+    "selesai": 56.8,
+    "id": "\"Zainab, tolong, aku boleh pegang sebentar saja, ya?\"",
+    "en": "\"Zainab, please, can I touch it, just for a second?\""
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Spanyol",
+    "mulai": 37.95,
+    "ucapan": 38.4
+   }
+  ]
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 22.33
+   },
+   {
+    "kode": "B2",
+    "mulai": 23.13,
+    "selesai": 44.49
+   },
+   {
+    "kode": "B3",
+    "mulai": 45.49,
+    "selesai": 56.1
+   },
+   {
+    "kode": "B4",
+    "mulai": 57.5,
+    "selesai": 79.77
+   },
+   {
+    "kode": "B5",
+    "mulai": 80.67,
+    "selesai": 107.46
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.21,
+    "selesai": 6.09,
+    "id": "Dini hari, di hanggar bawah Meridian. Sekar memutar rekaman kokpit Bayu.",
+    "en": "Before dawn, in the Meridian's lower hangar. Sekar played back Bayu's cockpit recording."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 6.79,
+    "selesai": 9.13,
+    "id": "Berhenti. Lalu memutarnya lagi.",
+    "en": "She stopped it. Then she played it again."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 9.97,
+    "selesai": 12.07,
+    "id": "Bayu hampir tertidur sambil berdiri.",
+    "en": "Bayu was nearly asleep on his feet."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 12.92,
+    "selesai": 16.99,
+    "id": "\"Yu, tadi kamu menghindarnya pas banget. Kamu lihat apa, sih?\"",
+    "en": "\"Bayu, your timing was perfect back there. What do you look at?\""
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 17.74,
+    "selesai": 21.76,
+    "id": "\"Ya lihat cincinnya. Yang mengecil itu. Yang di HUD.\"",
+    "en": "\"The ring, of course. The one that shrinks. On the HUD.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 23.43,
+    "selesai": 28.16,
+    "id": "Jari Sekar berhenti mengetik. Ia memutar layarnya ke arah Bayu.",
+    "en": "Sekar's fingers stopped typing. She turned the screen toward Bayu."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 29.23,
+    "selesai": 35.02,
+    "id": "Malam. Tebing. Kapal musuh. Cahaya yang datang.",
+    "en": "Night. The cliffs. An enemy ship. The light coming in."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 36.06,
+    "selesai": 36.68,
+    "id": "Cuma itu.",
+    "en": "That was all."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 37.69,
+    "selesai": 41.47,
+    "id": "\"Cincin apa? Aku yang memasang HUD-mu, Yu.\"",
+    "en": "\"What ring? I built your HUD, Bayu.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 42.69,
+    "selesai": 44.43,
+    "id": "\"Di situ nggak pernah ada cincin.\"",
+    "en": "\"There has never been a ring on it.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 45.77,
+    "selesai": 49.37,
+    "id": "Bayu membuka mulut. Tidak ada suara yang keluar.",
+    "en": "Bayu opened his mouth. No sound came out."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 50.19,
+    "selesai": 56.07,
+    "id": "Tangannya naik, menyentuh kacamatanya. Seolah jawabannya ada di sana.",
+    "en": "His hand rose, and touched his goggles. As if the answer were there."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 57.77,
+    "selesai": 61.24,
+    "id": "Lalu terdengar tepuk tangan. Pelan.",
+    "en": "Then came the sound of clapping. Slow."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 62.4,
+    "selesai": 70.69,
+    "id": "Di pintu berdiri Direktur Solheim, pemimpin Direktorat Langit Bersatu. Ia berbicara dalam bahasa Norwegia.",
+    "en": "In the doorway stood Director Solheim, head of the United Skies Directorate. She spoke in Norwegian."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 71.51,
+    "selesai": 74.56,
+    "id": "\"Kerja bagus. Selebihnya diurus Direktorat.\"",
+    "en": "\"Good work. The Directorate will take it from here.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 75.43,
+    "selesai": 79.75,
+    "id": "\"Dan semua yang kalian lihat malam ini, tidak pernah kalian lihat.\"",
+    "en": "\"And whatever you saw tonight, you did not see.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 80.67,
+    "selesai": 84.18,
+    "id": "Para pengawal menutup bangkai itu dengan terpal.",
+    "en": "The guards covered the wreck with a tarp."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 85.01,
+    "selesai": 93.5,
+    "id": "Solheim lewat di depan Bayu, dan berhenti setengah langkah. Ia menatap topi tua itu, sedikit terlalu lama.",
+    "en": "Solheim passed Bayu, and paused for half a step. She looked at that old hat, a little too long."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 94.41,
+    "selesai": 96.21,
+    "id": "Lalu ia berjalan lagi.",
+    "en": "Then she walked on."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 96.92,
+    "selesai": 102.52,
+    "id": "Obeng Sekar jatuh. Waktu ia memungutnya, ada yang ikut masuk ke sakunya.",
+    "en": "Sekar's screwdriver fell. When she picked it up, something else went into her pocket."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 103.49,
+    "selesai": 107.44,
+    "id": "Di balik kain, cahayanya berdenyut. Sekali.",
+    "en": "Behind the cloth, its light pulsed. Once."
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Norwegia",
+    "mulai": 71.06,
+    "ucapan": 71.51
+   }
+  ]
+ }
+}

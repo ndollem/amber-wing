@@ -1,0 +1,90 @@
+{
+ "penutup-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm and watchful. The quoted lines are gentle and polite, like a doctor with bad news. The kindness is the threat. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Lalu terdengar tepuk tangan. Pelan. <short pause> Di pintu berdiri Direktur Solheim, pemimpin Direktorat Langit Bersatu. Ia berbicara dalam bahasa Norwegia. <short pause> \"Kerja bagus. Selebihnya diurus Direktorat.\" <short pause> \"Dan semua yang kalian lihat malam ini, tidak pernah kalian lihat.\"",
+  "token_masuk": 74,
+  "token_audio": 557,
+  "usd": 0.003379,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003379
+ },
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Hushed and wide, cold clear night air. Calm pace, the size of the wreck arrives last. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Norwegia, malam hari. Air fjord hitam, sehalus kaca. Di atasnya, aurora bergerak pelan seperti tirai. <short pause> Di tengah air itu mencuat sepotong bangkai kapal Kolektor, setinggi gereja. <short pause> Para nelayan sudah mengikatnya dengan jala, supaya tidak hanyut.",
+  "token_masuk": 73,
+  "token_audio": 560,
+  "usd": 0.003397,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003397
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Dry and amused with a small sadness underneath. Natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Skuadron itu berdiri di dermaga. Jaraknya terlalu jauh untuk disebut tim. <short pause> Mateo menaruh dua mangkuk sup berdampingan, supaya Cole dan Bayu terpaksa mendekat. <short pause> Cole mengambil mangkuknya, dan kembali ke ujung kiri. <short pause> \"Ya sudah. Setidaknya supnya sama.\"",
+  "token_masuk": 75,
+  "token_audio": 442,
+  "usd": 0.00269,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00269
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Breathless and delighted, like a child at a shop window. Quick and bright. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cuma Sekar yang tidak peduli soal jarak. Ia menatap bangkai itu, seperti orang yang baru jatuh cinta. <short pause> \"Nggak ada baut, nggak ada las. Kayak tumbuh, bukan dibuat.\" <short pause> \"Zainab, tolong, aku boleh pegang sebentar saja, ya?\"",
+  "token_masuk": 69,
+  "token_audio": 396,
+  "usd": 0.00241,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00241
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Easy late-night small talk between two friends, relaxed, natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Dini hari, di hanggar bawah Meridian. Sekar memutar rekaman kokpit Bayu. Berhenti. Lalu memutarnya lagi. <short pause> Bayu hampir tertidur sambil berdiri. <short pause> \"Yu, tadi kamu menghindarnya pas banget. Kamu lihat apa, sih?\" <short pause> \"Ya lihat cincinnya. Yang mengecil itu. Yang di HUD.\"",
+  "token_masuk": 84,
+  "token_audio": 559,
+  "usd": 0.003396,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003396
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Slowing down, the warmth draining away. Each item stated flatly. The quoted lines are almost whispered. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Jari Sekar berhenti mengetik. Ia memutar layarnya ke arah Bayu. <short pause> Malam. Tebing. Kapal musuh. Cahaya yang datang. <long pause> Cuma itu. <short pause> \"Cincin apa? Aku yang memasang HUD-mu, Yu.\" <short pause> \"Di situ nggak pernah ada cincin.\"",
+  "token_masuk": 79,
+  "token_audio": 534,
+  "usd": 0.003243,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003243
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Barely breathing, hushed but clear, long space around each sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu membuka mulut. Tidak ada suara yang keluar. <long pause> Tangannya naik, menyentuh kacamatanya. Seolah jawabannya ada di sana.",
+  "token_masuk": 35,
+  "token_audio": 266,
+  "usd": 0.001613,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001613
+ },
+ "penutup-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Watchful and quiet. The last sentences are a secret shared with the listener. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Para pengawal menutup bangkai itu dengan terpal. <short pause> Solheim lewat di depan Bayu, dan berhenti setengah langkah. Ia menatap topi tua itu, sedikit terlalu lama. <short pause> Lalu ia berjalan lagi. <long pause> Obeng Sekar jatuh. Waktu ia memungutnya, ada yang ikut masuk ke sakunya. <short pause> Di balik kain, cahayanya berdenyut. Sekali.",
+  "token_masuk": 93,
+  "token_audio": 670,
+  "usd": 0.004066,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.004066
+ }
+}

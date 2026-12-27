@@ -1,0 +1,240 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Satu tempat",
+   "emosi": "dingin, resmi",
+   "gaya": "Controlled and cool, precise pace. The quoted lines are formal and even, a loss read out like arithmetic. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Malam, di ruang rapat Meridian. Topan sedang menuju Jepang, dan Kolektor datang di belakangnya. <short pause> Semua orang duduk, kecuali Hana. Tidak ada yang mempersilakannya. <short pause> \"Pesawat kita cukup untuk membela satu tempat. Pelabuhan.\" <short pause> \"Lembah di utara harus bertahan sendiri.\"",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 20,
+   "baris": [
+    {
+     "id": "Malam, di ruang rapat Meridian.",
+     "en": "Night, in the Meridian's meeting room."
+    },
+    {
+     "id": "Topan sedang menuju Jepang, dan Kolektor datang di belakangnya.",
+     "en": "A typhoon was heading for Japan, and the Collectors were coming behind it."
+    },
+    {
+     "id": "Semua orang duduk, kecuali Hana. Tidak ada yang mempersilakannya.",
+     "en": "Everyone was seated but Hana. No one had offered her a chair."
+    },
+    {
+     "id": "\"Pesawat kita cukup untuk membela satu tempat. Pelabuhan.\"",
+     "en": "\"We have enough aircraft to defend one place. The harbor.\""
+    },
+    {
+     "id": "\"Lembah di utara harus bertahan sendiri.\"",
+     "en": "\"The valley to the north will have to manage alone.\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p02",
+   "cutscene": "pembuka",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Sekejap",
+   "emosi": "tertahan",
+   "gaya": "Quiet and careful. The first quoted line is soft and direct, the answers are perfectly polite and hide the hurt. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Hana melihat lembah di utara itu. Cuma sekejap. Tangannya menutup jam sakunya. <short pause> \"Hana. Kamu kenal lembah itu?\" <short pause> \"Nenek saya tinggal di sana.\" <short pause> \"Tetapi saya memahami perintahnya.\"",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 15,
+   "baris": [
+    {
+     "id": "Hana melihat lembah di utara itu. Cuma sekejap. Tangannya menutup jam sakunya.",
+     "en": "Hana looked at the valley to the north. Only for an instant. Her hand closed her pocket watch."
+    },
+    {
+     "id": "\"Hana. Kamu kenal lembah itu?\"",
+     "en": "\"Hana. Do you know that valley?\""
+    },
+    {
+     "id": "\"Nenek saya tinggal di sana.\"",
+     "en": "\"My grandmother lives there.\""
+    },
+    {
+     "id": "\"Tetapi saya memahami perintahnya.\"",
+     "en": "\"But I understand the order.\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p03",
+   "cutscene": "pembuka",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Semua menunggu",
+   "emosi": "canggung",
+   "gaya": "An uncomfortable silence, low voice. The quoted line is relieved and careless. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Semua orang menunggu Hana mengatakan sesuatu lagi. <long pause> Ia tidak mengatakannya. <short pause> \"Ya sudah, kalau dia sendiri nggak keberatan, kita jalan.\"",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 11,
+   "baris": [
+    {
+     "id": "Semua orang menunggu Hana mengatakan sesuatu lagi.",
+     "en": "Everyone waited for Hana to say something more."
+    },
+    {
+     "id": "Ia tidak mengatakannya.",
+     "en": "She didn't."
+    },
+    {
+     "id": "\"Ya sudah, kalau dia sendiri nggak keberatan, kita jalan.\"",
+     "en": "\"Well, if she's fine with it, let's roll.\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p04",
+   "cutscene": "pembuka",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Ruangan kosong",
+   "emosi": "sepi",
+   "gaya": "Quiet and exact, the voice fading gently toward the end but always clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Mereka semua keluar. <short pause> Di meja itu, di tempat Hana berdiri tadi, masih ada bekas telapak tangannya. Basah oleh keringat. <short pause> Pelan-pelan, bekas itu menguap.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 13,
+   "baris": [
+    {
+     "id": "Mereka semua keluar.",
+     "en": "They all went out."
+    },
+    {
+     "id": "Di meja itu, di tempat Hana berdiri tadi, masih ada bekas telapak tangannya. Basah oleh keringat.",
+     "en": "On the table, where Hana had been standing, her handprint remained. Damp with sweat."
+    },
+    {
+     "id": "Pelan-pelan, bekas itu menguap.",
+     "en": "Slowly, it faded away."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p01",
+   "cutscene": "penutup",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Jam yang diputar",
+   "emosi": "sangat sunyi",
+   "gaya": "Low, bare and tender, listening in an empty corridor. The pace tightens a little, then the last sentence snaps. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Lorong kabin Meridian, malam itu. Sepatu bot Hana tersusun rapi di depan pintunya. Tumitnya sejajar. <short pause> Dari balik pintu cuma terdengar bunyi jam saku yang diputar. <short pause> Terus diputar. Jauh melewati penuh. <long pause> Sampai pegasnya patah.",
+   "jeda_sesudah": 1.2,
+   "kira_kira_detik": 21,
+   "baris": [
+    {
+     "id": "Lorong kabin Meridian, malam itu. Sepatu bot Hana tersusun rapi di depan pintunya. Tumitnya sejajar.",
+     "en": "The Meridian's cabin corridor, that night. Hana's boots stood neatly outside her door. Heels aligned."
+    },
+    {
+     "id": "Dari balik pintu cuma terdengar bunyi jam saku yang diputar.",
+     "en": "From behind the door came only the sound of a pocket watch being wound."
+    },
+    {
+     "id": "Terus diputar. Jauh melewati penuh.",
+     "en": "Wound, and wound. Far past full."
+    },
+    {
+     "id": "Sampai pegasnya patah.",
+     "en": "Until the spring broke."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p02",
+   "cutscene": "penutup",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Dua kaleng minuman",
+   "emosi": "kaget, menyesal",
+   "gaya": "Cheerful for one moment, then hushed. The quoted line is whispered like a boy who broke something. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Cole datang membawa dua kaleng minuman, mau merayakan. Tangannya sudah terangkat untuk mengetuk. <short pause> Lalu ia mendengar bunyi itu. <short pause> Zainab bersandar di dinding seberang. Entah sudah berapa lama. <short pause> \"Dia nggak bilang apa-apa. Kukira dia setuju.\"",
+   "jeda_sesudah": 1.2,
+   "kira_kira_detik": 22,
+   "baris": [
+    {
+     "id": "Cole datang membawa dua kaleng minuman, mau merayakan. Tangannya sudah terangkat untuk mengetuk.",
+     "en": "Cole came with two cans of drink, ready to celebrate. His hand was already raised to knock."
+    },
+    {
+     "id": "Lalu ia mendengar bunyi itu.",
+     "en": "Then he heard that sound."
+    },
+    {
+     "id": "Zainab bersandar di dinding seberang. Entah sudah berapa lama.",
+     "en": "Zainab was leaning against the opposite wall. Who knows how long she had been there."
+    },
+    {
+     "id": "\"Dia nggak bilang apa-apa. Kukira dia setuju.\"",
+     "en": "\"She didn't say anything. I thought she was okay with it.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p03",
+   "cutscene": "penutup",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Bukan berarti setuju",
+   "emosi": "rendah, tegas",
+   "gaya": "Low, even and very calm. One quoted sentence with silence before it, soft but unshakable. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Zainab tidak menaikkan suaranya. <long pause> \"Diam bukan berarti setuju, Cole.\"",
+   "jeda_sesudah": 1.6,
+   "kira_kira_detik": 6,
+   "baris": [
+    {
+     "id": "Zainab tidak menaikkan suaranya.",
+     "en": "Zainab didn't raise her voice."
+    },
+    {
+     "id": "\"Diam bukan berarti setuju, Cole.\"",
+     "en": "\"Silence isn't consent, Cole.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p04",
+   "cutscene": "penutup",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Lampu di bawah pintu",
+   "emosi": "pelan-pelan hangat",
+   "gaya": "Quiet, growing slowly warmer. The last sentence is small and hopeful. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Cole duduk di lantai, di depan pintu itu. Satu kaleng ia taruh di samping sepatu Hana. <short pause> Tak lama kemudian, Bayu datang dan duduk juga. Lalu Mateo, dengan serulingnya. <long pause> Pintu itu tidak terbuka. <short pause> Tapi lampu di bawahnya menyala.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 24,
+   "baris": [
+    {
+     "id": "Cole duduk di lantai, di depan pintu itu. Satu kaleng ia taruh di samping sepatu Hana.",
+     "en": "Cole sat down on the floor, in front of that door. He placed one can beside Hana's boots."
+    },
+    {
+     "id": "Tak lama kemudian, Bayu datang dan duduk juga. Lalu Mateo, dengan serulingnya.",
+     "en": "After a while, Bayu came and sat down too. Then Mateo, with his flute."
+    },
+    {
+     "id": "Pintu itu tidak terbuka.",
+     "en": "The door did not open."
+    },
+    {
+     "id": "Tapi lampu di bawahnya menyala.",
+     "en": "But the light beneath it came on."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,330 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 20.06
+   },
+   {
+    "kode": "B2",
+    "mulai": 20.76,
+    "selesai": 41.02
+   },
+   {
+    "kode": "B3",
+    "mulai": 41.72,
+    "selesai": 61.48
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 7.5,
+    "id": "Tepi Sungai Nil, siang hari. Hujan menetes dari atap tenda, tepat ke tengah meja.",
+    "en": "The banks of the Nile, midday. Rain dripped through the tent roof, right onto the middle of the table."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 8.44,
+    "selesai": 15.25,
+    "id": "Di kiri dan kanannya duduk dua delegasi. Satu dari hulu, satu dari hilir. Dua-duanya kehujanan.",
+    "en": "On either side sat a delegation. One from upstream, one from downstream. Both getting wet."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 16.08,
+    "selesai": 20.02,
+    "id": "Dan dua-duanya tidak mau menggeser kursi. Karena itu berarti mengalah.",
+    "en": "And neither would move a chair. Because that would mean giving in."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 20.95,
+    "selesai": 24.61,
+    "id": "Di luar, skuadron itu menunggu, berbagi satu terpal.",
+    "en": "Outside, the squadron waited, sharing a single tarp."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 25.47,
+    "selesai": 28.93,
+    "id": "\"Dunia mau kiamat, dan mereka ribut soal siapa yang dijaga duluan.\"",
+    "en": "\"World's ending, and they're fighting over who gets guarded first.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 30.01,
+    "selesai": 32.24,
+    "id": "\"Seperti waktu kamu ribut sama Karam soal ranjang atas?\"",
+    "en": "\"You mean like when you fought Karam over the top bunk?\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 33.49,
+    "selesai": 35.98,
+    "id": "Cole mau menjawab, lalu tidak jadi.",
+    "en": "Cole was about to answer, then thought better of it."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 36.94,
+    "selesai": 40.97,
+    "id": "Bayu pura-pura batuk, supaya tidak ketahuan tertawa. Tidak berhasil.",
+    "en": "Bayu pretended to cough, to hide his laugh. It didn't work."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 41.72,
+    "selesai": 48.94,
+    "id": "Mateo masuk membawa panci teh. Tanpa diminta, ia menarik meja itu. Setengah meter saja.",
+    "en": "Mateo came in with a pot of tea. Without being asked, he pulled the table aside. Just half a meter."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 49.7,
+    "selesai": 51.5,
+    "id": "Sekarang hujannya jatuh ke lantai.",
+    "en": "Now the rain fell on the floor."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 52.23,
+    "selesai": 56.77,
+    "id": "Kedua delegasi menatap meja yang kering. Lalu saling menatap.",
+    "en": "Both delegations stared at the dry table. Then at each other."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 57.55,
+    "selesai": 61.45,
+    "id": "\"Air nggak pernah tanya sungainya punya siapa. Pakai gula?\"",
+    "en": "\"Water never asks whose river it is. Sugar?\""
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Inggris",
+    "mulai": 25.02,
+    "ucapan": 25.47
+   },
+   {
+    "bahasa": "Spanyol",
+    "mulai": 29.56,
+    "ucapan": 30.01
+   },
+   {
+    "bahasa": "Spanyol",
+    "mulai": 57.1,
+    "ucapan": 57.55
+   }
+  ]
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 20.23
+   },
+   {
+    "kode": "B2",
+    "mulai": 21.13,
+    "selesai": 41.16
+   },
+   {
+    "kode": "B3",
+    "mulai": 42.06,
+    "selesai": 60.11
+   },
+   {
+    "kode": "B4",
+    "mulai": 61.01,
+    "selesai": 74.34
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 5.64,
+    "id": "Hujan sudah berhenti. Kali ini, mereka duduk rapat mengelilingi api.",
+    "en": "The rain had stopped. This time, they sat close together around the fire."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 6.7,
+    "selesai": 11.56,
+    "id": "Pakaian basah dijemur di laras senapan jet Cole. Dan Cole membiarkannya.",
+    "en": "Wet clothes hung from the gun barrels of Cole's jet. And Cole let them."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 12.73,
+    "selesai": 16.23,
+    "id": "Hana mengajari Mateo melipat burung dari kertas peta.",
+    "en": "Hana was teaching Mateo to fold a bird out of map paper."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 17.16,
+    "selesai": 20.08,
+    "id": "Zainab mendengarkan mereka, sambil memejamkan mata.",
+    "en": "Zainab listened to them, with her eyes closed."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 21.33,
+    "selesai": 28.42,
+    "id": "Cole mengeluarkan sebuah foto. Ia dan seorang pilot lain, tertawa, saling merangkul.",
+    "en": "Cole took out a photo. Himself and another pilot, laughing, arms around each other."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 29.54,
+    "selesai": 31.35,
+    "id": "\"Danny. Rekan sayapku.\"",
+    "en": "\"That's Danny. My wingman.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 32.61,
+    "selesai": 38.42,
+    "id": "\"Aku kasih aba-aba, dia jawab 'copy', padahal radionya rusak dan dia nggak dengar jelas.\"",
+    "en": "\"I gave him a call, he said 'copy', but his radio was shot and he hadn't heard me right.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 39.57,
+    "selesai": 41.13,
+    "id": "\"Dia nggak mau kelihatan bodoh di depanku.\"",
+    "en": "\"He didn't want to look dumb in front of me.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 42.06,
+    "selesai": 44.14,
+    "id": "Kayu di api meletup.",
+    "en": "The wood popped in the fire."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 45.89,
+    "selesai": 52.98,
+    "id": "Sekarang Bayu mengerti. Sekop yang dilempar itu. Wajah yang merah itu. Semuanya.",
+    "en": "Now Bayu understood. That shovel, thrown down. That red face. All of it."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 54.13,
+    "selesai": 56.75,
+    "id": "Ia mengembalikan foto itu, dengan dua tangan.",
+    "en": "He gave the photo back, with both hands."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 58.07,
+    "selesai": 60.07,
+    "id": "\"Dia pasti senang terbang sama kamu.\"",
+    "en": "\"I'm sure he was glad to be flying with you.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 61.01,
+    "selesai": 64.32,
+    "id": "Cole menunjuk lencana elang di dada Bayu.",
+    "en": "Cole nodded at the eagle badge on Bayu's chest."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 65.4,
+    "selesai": 65.91,
+    "id": "\"Yang itu punya siapa?\"",
+    "en": "\"Whose is that?\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 67.09,
+    "selesai": 69.84,
+    "id": "\"Kakakku. Cuma dipinjamkan.\"",
+    "en": "\"My big brother's. It's only a loan.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 70.77,
+    "selesai": 74.32,
+    "id": "Mereka berdua duduk di sana, sampai apinya tinggal bara.",
+    "en": "The two of them sat there, until the fire was only embers."
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Inggris",
+    "mulai": 29.09,
+    "ucapan": 29.54
+   },
+   {
+    "bahasa": "Inggris",
+    "mulai": 64.95,
+    "ucapan": 65.4
+   }
+  ]
+ }
+}

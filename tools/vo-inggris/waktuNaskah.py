@@ -1,9 +1,13 @@
 """Waktu tiap baris, tiap bagian, dan bunyi alat penerjemah untuk misi dari siapNaskah.py: python3 waktuNaskah.py fase-3/3.1 ...
 Menulis <misi>/vo/waktu-baris.json dan <misi>/en/vo/waktu-baris.json, sesudah tools/vo.py --rata. 'alat': bunyi mulai di 'mulai', ucapannya di 'ucapan'."""
-import difflib,json,os,re,sys
+import difflib,json,os,re,subprocess,sys
 from selaras import selaras,selaras_id,bersih
 M=os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),'manga')+'/'
 SEBELUM=.45  # detik dari awal bunyi alat (0,3 detik) sampai ucapan
+def ujung(mp3,lama):
+    """potongan suara terakhir sesudah jeda, untuk ucapan satu kata yang luput dari penyelaras"""
+    e=subprocess.run(['ffmpeg','-hide_banner','-i',mp3,'-af','silencedetect=n=-36dB:d=0.3','-f','null','-'],capture_output=True,text=True).stderr
+    return max(float(x) for x in re.findall(r'silence_end: ([\d.]+)',e) if float(x)<lama-.15),lama
 def waktu(misi,en):
     d=M+misi+('/en' if en else '');P=json.load(open(d+'/vo-paragraf.json'))['potongan'];W=json.load(open(d+'/vo/waktu.json'));A=json.load(open(M+misi.split('/')[0]+'/arahan-vo.json'))['adegan'][misi.split('/')[1]];res={};catat=[]
     for cs,L in W.items():
@@ -14,7 +18,9 @@ def waktu(misi,en):
                 for k in range(n): t[i+k]=r[j+k][1:3]
             i=0;Y=[];X['panel'].append({'kode':w['panel'][0],'mulai':w['mulai'],'selesai':w['selesai']})
             for b,k in zip(o['baris'],kata):
-                z=[x for x in t[i:i+len(k)] if x];i+=len(k);assert z,(o['berkas'],b)
+                z=[x for x in t[i:i+len(k)] if x];i+=len(k)
+                if not z and b is o['baris'][-1]: z=[ujung(f'{d}/vo/potongan/{o["berkas"]}.mp3',w['selesai']-w['mulai'])]
+                assert z,(o['berkas'],b)
                 Y.append({'panel':w['panel'],'mulai':round(w['mulai']+z[0][0],2),'selesai':round(min(w['mulai']+z[-1][1],w['selesai']),2),'id':b['id'],'en':b['en']})
             kutipan=[k for k,b in enumerate(K) if b.lstrip().startswith('"')]
             for q in a.get('alat',[]):

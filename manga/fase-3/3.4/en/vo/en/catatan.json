@@ -1,0 +1,68 @@
+{
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, intimate. The quoted lines are precise, as if describing a photograph, without tears. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "In the end it was Bayu who came closer, carrying two glasses of tea. <short pause> Zainab was watching the horizon. Her finger rested on the first small bracelet. <short pause> \"My house is behind the market. There's a mango tree in the courtyard.\" <short pause> \"Amina is nine. Yusuf is six.\"",
+  "token_masuk": 74,
+  "token_audio": 548,
+  "usd": 0.003325,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003325
+ },
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Still, reverent and simple, before dawn. Unhurried and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Before dawn, Zainab prayed alone at the end of the deck. <short pause> From a distance, her squadron waited. No one made a sound. Cole took off his beret. <short pause> When she had finished, Zainab folded her prayer mat small. And stayed sitting there.",
+  "token_masuk": 62,
+  "token_audio": 512,
+  "usd": 0.003103,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003103
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Resolved and low. The strength costs her, and only the last quoted sentence shows it. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu didn't know how to answer. So he simply held out the tea. <short pause> \"The Directorate says the damar is spreading. If we don't burn it, another town is next.\" <short pause> \"If it has to be done, then I'll do it. Not a stranger.\"",
+  "token_masuk": 69,
+  "token_audio": 425,
+  "usd": 0.002584,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002584
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Drained and quiet, flat and tired, plain words without comment. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Zainab climbed down from her jet, and walked straight past everyone. <short pause> She washed the jet herself. Brown sand ran across the floor. <short pause> She scrubbed the same wing. Over and over.",
+  "token_masuk": 48,
+  "token_audio": 443,
+  "usd": 0.002682,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002682
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Careful and exact, low voice, two facts that contradict each other. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "In the meeting room, the screen showed the map of results. Hana stood before it, alone. <short pause> Sector four, her sector, was still golden. <short pause> Beside it was written, \"clear, one hundred percent.\"",
+  "token_masuk": 51,
+  "token_audio": 441,
+  "usd": 0.002671,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002671
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Held-breath tension under a calm surface. The answer in quotes is perfectly smooth. The final sentence is hushed. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Footsteps sounded in the corridor. Hana switched off the screen. <short pause> \"Everything good?\" <short pause> Hana didn't turn around. She was gripping that broken pocket watch, very tightly. <short pause> \"Yes. No problems.\" <long pause> The lights went out. <short pause> For the first time in her life, Hana had lied.",
+  "token_masuk": 79,
+  "token_audio": 540,
+  "usd": 0.003279,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003279
+ }
+}
