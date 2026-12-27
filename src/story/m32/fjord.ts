@@ -10,7 +10,7 @@ import type { Shot } from '../m23/sneak'
 const J = makePath([[2200, 10300], [2900, 9600], [3900, 9250], [4500, 8450], [4350, 7500], [4900, 6700], [5800, 6250], [6700, 5700], [7500, 5050], [8200, 4300], [8900, 3500], [9300, 2500], [9500, 1400]])
 export const { at, locate, long: LONG, path, step: STEP } = J
 /** musuh datang, dan bagian yang mereka jaga; lalu Meridian di laut lepas */
-export const ENEMY = 4300, CALM = 8300, SHIP = { s: LONG - 900, deck: 26 }
+export const ENEMY = 4300, CALM = 8300, SHIP = { s: LONG - 900, deck: 19 }
 /** titik ulang */
 export const FROM = [500, ENEMY - 60, CALM - 150]
 /** tiang karang: terlalu rendah untuk pesawat, tetapi bebannya bisa tersangkut */
@@ -87,7 +87,7 @@ export class Tow {
   private touch(dt: number) {
     const { f, load } = this, p = f.pos, T = this.tune, rx = Math.cos(f.yaw), rz = -Math.sin(f.yaw)
     if (T.guard) for (const k of [-1, 1]) for (const d of [26, 40, 58]) if (heightAt(p.x + rx * d * k, p.z + rz * d * k) > load.y - 6) { const m = T.guard * (1.2 - d / 70) * dt; p.x -= rx * k * m; p.z -= rz * k * m; break }
-    let push = 0; for (const k of [-1, 1]) if (heightAt(p.x + rx * 17 * k, p.z + rz * 17 * k) > p.y - 4) push -= k
+    let push = 0; for (const k of [-1, 1]) if (heightAt(p.x + rx * 21 * k, p.z + rz * 21 * k) > p.y - 4) push -= k
     if (push || heightAt(p.x - Math.sin(f.yaw) * 24, p.z - Math.cos(f.yaw) * 24) > p.y - 4) { if (!push) push = this.lat > 0 ? -1 : 1; const m = 60 * dt * push; p.x += rx * m; p.z += rz * m; f.yaw -= push * 0.7 * dt; this.hurt('dinding') }
     // beban: jari-jarinya di empat arah
     for (const [a, b] of [[SIZE, 0], [-SIZE, 0], [0, SIZE], [0, -SIZE]]) if (heightAt(load.x + a, load.z + b) > load.y - SIZE * 0.6) { const q = locate(load.x, load.z, this.s), rock = ROCKS.some(c => Math.hypot(q.lat - c.lat, q.s - c.s) < c.r * 1.5), away = rock ? Math.sign(this.sway || 1) : -Math.sign(q.lat); this.swayV = away * Math.max(0.9, Math.abs(this.swayV) * 0.6); this.hurt(rock ? 'karang' : 'dinding'); break }

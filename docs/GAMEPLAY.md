@@ -523,7 +523,7 @@ Tiga babak: **fjord berkarang**, **musuh dari depan**, lalu **jalan ke Meridian*
 | Tembakan | 3 | 4 | 5 |
 | Jendela Ayun (detik sisa) | 0,95 sampai 0,14 | 0,82 sampai 0,18 | 0,68 sampai 0,2 |
 
-- Kabelnya 44 m. Tujuh karang setinggi 66 m berdiri berselang-seling: pesawatnya lewat di atasnya, bebannya tidak.
+- Camar berskala 1,15 (rentang 44 m); batas tabrakan sayapnya 21 m ke tiap sisi. Kabelnya 44 m. Tujuh karang setinggi 66 m berdiri berselang-seling: pesawatnya lewat di atasnya, bebannya tidak.
 - **Ayun** menggantikan Roll. Ditekan di luar cincin, bebannya hanya bergoyang. Terlambat atau tidak ditekan = kena satu.
 - Kapal pertama ditembak Hana, kapal kedua menyusul. Kapal terakhir melambat, memandangi bangkai temannya, lalu pergi. Tidak bisa ditembak pemain.
 - Titik ulang: kedatangan musuh, dan jalan ke Meridian.

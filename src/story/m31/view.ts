@@ -3,9 +3,13 @@ import * as THREE from 'three'
 import type { Fx } from '../../fx'
 import { COMMON, FRAG, c, type Uniforms } from '../../glsl'
 import { HAZE, heightAt, rng } from '../../world'
+import { bentukDari, catBaru, type Cat } from '../../pesawat/fase3/alat'
+import { TRUK } from '../../pesawat/fase3/benda31'
 import { box, toon, type Part } from '../toon'
 import { BOWL, CRACK, GAP, ROAD, SLIDES, at, half, type Heap, type Pass } from './pass'
 
+/** sedikit lebih besar dari aslinya, supaya terbaca dari atas */
+const BESAR = 1.9
 const TRUCKS = 12, FIRST = SLIDES[0].s - 250
 /** letak truk ke-i: berjalan pelan, lalu berhenti. Tiga di antaranya tepat di bawah longsor pertama */
 const truckAt = (i: number, clock: number) => FIRST + i * 62 - 300 * Math.exp(-clock / 45)
@@ -14,13 +18,8 @@ export const buried = (i: number) => { const s = FIRST + i * 62; return s > SLID
 export function makePass(scene: THREE.Scene, uniforms: Uniforms, fx: Fx) {
   const r = rng(41), road = (s: number) => half(s) + ROAD.from + ROAD.wide * 0.5
   const put = (m: THREE.Object3D, s: number, lat: number, y: number) => { const p = at(s, lat); m.position.set(p.x, y, p.z); m.rotation.y = p.yaw }
-  // truk: kabin jingga, bak bertenda dengan palang obat
-  const body: Part[] = [{ g: box(5, 4.4, 4.6), color: '#e08a3a', at: [0, 3.6, -6.4] }, { g: box(4.6, 1.8, 0.4), color: '#3a4a6a', at: [0, 4.4, -8.8] }, { g: box(5.6, 5.6, 11.5), color: '#e9dcc4', at: [0, 4.4, 2] }, { g: box(5.8, 0.8, 18), color: '#4a3f52', at: [0, 1.4, -1] }]
-  for (const x of [-2.95, 2.95]) body.push({ g: box(0.2, 3.4, 1.1), color: '#c93f3a', at: [x, 4.6, 2] }, { g: box(0.2, 1.1, 3.4), color: '#c93f3a', at: [x, 4.6, 2] })
-  body.push({ g: box(1.1, 0.2, 3.4), color: '#c93f3a', at: [0, 7.3, 2] }, { g: box(3.4, 0.2, 1.1), color: '#c93f3a', at: [0, 7.3, 2] })
-  for (const z of [-6, 1, 5.5]) for (const x of [-2.4, 2.4]) body.push({ g: new THREE.CylinderGeometry(1.3, 1.3, 1, 8).rotateZ(Math.PI / 2), color: '#2b2743', at: [x, 1.3, z] })
-  const first = toon(scene, uniforms, body), trucks = [first, ...Array.from({ length: TRUCKS - 1 }, () => { const m = new THREE.Mesh(first.geometry, first.material); m.frustumCulled = false; m.renderOrder = first.renderOrder; scene.add(m); return m })]
-  for (const t of trucks) t.scale.setScalar(1.25)
+  // dua belas truk obat dari satu bentuk, tanpa garis tepi karena selalu dilihat dari jauh
+  const shape = bentukDari(TRUK).g, paint = catBaru(uniforms, TRUK.cat as Cat, true), trucks = Array.from({ length: TRUCKS }, () => { const m = new THREE.Mesh(shape, paint); m.renderOrder = 2; m.scale.setScalar(BESAR); scene.add(m); return m })
 
   // bendera doa di antara dua dinding, dan pohon merah berselimut salju di kaki tebing
   const FLAG = ['#4a7fc0', '#f3ead8', '#d04a3a', '#4f9a62', '#f0c040'], hung: Part[] = []

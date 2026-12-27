@@ -548,3 +548,14 @@ Pilot lama yang menggeser terus-menerus hasilnya setara dengan sebelumnya, kecua
 **Yang belum.** HP sungguhan. Misi 3.3 utuh. Jet Zainab, Cole, dan Mateo di misi.
 
 **Usulan untuk sesi cerita.** `STORY.md` bagian 6 menulis pelat ini mati. Sesuaikan: di 3.3 ia menyala toska saat berangin dan berkilat sekali sebelum musuh muncul, lalu dilepas sesudahnya.
+
+### Pesawat Fase 3 di misi (2026-12-27)
+**Yang dipasang.** Jet skuadron (`story/skuadron.ts`), truk (`m31/view.ts`, satu bentuk dipakai dua belas kali tanpa garis tepi), Camar dan Meridian (`m32/`). Hanggar: `pesawat/panggung.ts`.
+
+**Meridian di 3.1.** Misi 3.1 berlangsung di celah Himalaya, jadi kapalnya tidak tampil di sana. Bentuk sementaranya memang hanya ada di 3.2, dan di situlah diganti.
+
+**Diuji.** 3.1 dan 3.2 67 milidetik per gambar di browser uji, 2.3 83. Pilot uji 3.2, tujuh kebiasaan di tiga tingkat: angkanya sama persis dengan sebelum Camar dipasang.
+
+**Masih sementara.** Bangkai kapal di kabel 3.2 masih bentuk buatan sesi game. Rancangan `BANGKAI_GANTUNG` sudah ada, belum diminta dipasang.
+
+**Belum dipasang.** Feri, perahu nelayan, bom.

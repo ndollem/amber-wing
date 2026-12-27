@@ -1,8 +1,11 @@
-// Benda khas 3.2: aurora, bangkai kapal di ujung kabel, desa nelayan merah, lampu karang, tiga kapal pengejar, dan Meridian (sementara).
+// Benda khas 3.2: aurora, bangkai kapal di ujung kabel, desa nelayan merah, lampu karang, tiga kapal pengejar, dan Meridian.
 import * as THREE from 'three'
 import type { Fx } from '../../fx'
 import { COMMON, FRAG, hot, type Uniforms } from '../../glsl'
 import { heightAt, rng } from '../../world'
+import { soloOutline } from '../../jet'
+import { bentukDari, catBaru, type Cat } from '../../pesawat/fase3/alat'
+import { MERIDIAN } from '../../pesawat/fase3/benda31'
 import { hullMat, seed } from '../m21/view'
 import { box, toon, type Part } from '../toon'
 import { CABLE, ROCKS, SHIP, at, half, type Tow } from './fjord'
@@ -19,16 +22,14 @@ function aurora(scene: THREE.Scene, uniforms: Uniforms) {
   m.frustumCulled = false; m.renderOrder = -9; scene.add(m)
 }
 
-/** SEMENTARA: kapal induk Meridian dari balok, menunggu desainnya disetujui. Tukar isi fungsi ini saja */
+/** kapal induk Meridian, memudar ke cakrawala dari jauh */
 export function meridian(scene: THREE.Scene, uniforms: Uniforms) {
-  const p: Part[] = [{ g: box(62, 16, 330), color: '#6f7390', at: [0, 12, 0] }, { g: box(70, 3, 340), color: '#4c4f6c', at: [0, 21.5, 0] }, { g: box(1.4, 0.4, 300), color: '#f3ead8', at: [0, 23.2, 0] }, { g: box(15, 26, 54), color: '#8a8da8', at: [26, 36, 20] }, { g: box(9, 12, 26), color: '#a5a8bd', at: [26, 55, 18] }, { g: box(1.2, 26, 1.2), color: '#4c4f6c', at: [26, 72, 18] }]
-  for (let k = -7; k <= 7; k++) for (const x of [-33, 33]) p.push({ g: box(1.6, 1.6, 1.6), color: '#ffd77a', glow: 2, at: [x, 24, k * 22] }); for (let k = 0; k < 9; k++) p.push({ g: box(0.4, 2, 2), color: '#ffe9a8', glow: 2, at: [18.2, 40 + (k % 3) * 6, 4 + Math.floor(k / 3) * 14] })
-  return toon(scene, uniforms, p)
+  const g = bentukDari(MERIDIAN).g, root = new THREE.Group(), badan = new THREE.Mesh(g, catBaru(uniforms, MERIDIAN.cat as Cat, true)), tepi = new THREE.Mesh(g, soloOutline(uniforms)); badan.renderOrder = tepi.renderOrder = 2; root.add(badan, tepi); scene.add(root); return root
 }
 
 export function makeFjord(scene: THREE.Scene, uniforms: Uniforms, fx: Fx) {
   aurora(scene, uniforms); const r = rng(77), ship = meridian(scene, uniforms), sp = at(SHIP.s, 88); ship.position.set(sp.x, 0, sp.z); ship.rotation.y = sp.yaw + 0.55 // sedikit menyerong, supaya bentuknya terbaca dari jauh
-  ship.updateMatrixWorld(); const pad = ship.localToWorld(new THREE.Vector3(-6, SHIP.deck + 3, -78))
+  ship.updateMatrixWorld(); const pad = ship.localToWorld(new THREE.Vector3(-13, SHIP.deck + 5, 40))
   // rumah merah di tepi air, air terjun tipis, dan lampu merah di puncak karang
   const homes: Part[] = [], falls: Part[] = [], lamps: Part[] = []
   for (let k = 0; k < 26; k++) { const s = 380 + r() * 900, side = r() < 0.5 ? -1 : 1; let lat = 0; for (let d = half(s) - 40; d < half(s) + 90; d += 4) { const q = at(s, d * side); if (heightAt(q.x, q.z) > 3) { lat = d * side; break } } if (!lat) continue; const q = at(s, lat), y = Math.min(16, heightAt(q.x, q.z)), a = q.yaw + (r() - 0.5) * 0.5; homes.push({ g: box(9, 7, 11), color: r() < 0.75 ? '#b8443a' : '#e6d8c0', at: [q.x, y + 3.5, q.z], turn: [0, a, 0] }, { g: new THREE.CylinderGeometry(0.1, 7.2, 5, 4).rotateY(Math.PI / 4), color: '#3f3a55', at: [q.x, y + 9, q.z], turn: [0, a, 0] }, { g: box(2, 2, 11.3), color: '#ffd77a', glow: 2, at: [q.x, y + 4, q.z], turn: [0, a, 0] }) }
@@ -44,13 +45,13 @@ export function makeFjord(scene: THREE.Scene, uniforms: Uniforms, fx: Fx) {
   const down = new THREE.Vector3(0, -1, 0), v = new THREE.Vector3(), fall = new THREE.Vector3(), still = new THREE.Vector3(); let loose = 0, vy = 0
   return {
     foes, wreck, pad,
-    step(e: Tow | null, dt: number, time: number) {
+    step(e: Tow | null, dt: number, time: number, /** pangkal kabel di perut pesawat */ hook: THREE.Vector3) {
       wreck.visible = rope.visible = !!e; for (const m of foes) m.visible = false; if (!e) return
       const cut = e.phase === 'putus', home = e.phase === 'selesai'
       if (cut) { if (!loose) { vy = 0; fall.copy(e.load); still.copy(e.f.vel) } loose += dt; vy -= 34 * dt; fall.addScaledVector(still, dt).setY(Math.max(-18, fall.y + vy * dt)); if (fall.y > -17 && fall.y < 2 && vy < -10) { fx.water(fall.x, fall.z); vy = -8 } wreck.position.copy(fall); rope.visible = false }
-      else if (home && e.t > 1.2) { wreck.position.lerp(pad, Math.min(1, dt * 1.9)); rope.visible = e.t < 1.7 } // diturunkan di geladak
+      else if (home) { if (e.t < 2.3) wreck.position.set(hook.x, hook.y - 24, hook.z); if (e.t > 1.7) wreck.position.lerp(pad, Math.min(1, dt * 6)); rope.visible = e.t < 2.6 } // diturunkan di geladak, lalu kabelnya dilepas
       else { loose = 0; wreck.position.copy(e.load) }
-      wreck.rotation.set(e.fore * 0.8, e.f.yaw + 0.5 + Math.sin(time * 0.35) * 0.25, e.sway * 0.9 + (cut ? loose : 0)); if (rope.visible) { v.copy(e.f.pos).setY(e.f.pos.y - 3).sub(wreck.position); const long = v.length(); rope.position.copy(wreck.position).add(v); rope.scale.set(1, long - 8, 1); rope.quaternion.setFromUnitVectors(down, v.negate().normalize()) }
+      wreck.rotation.set(e.fore * 0.8, e.f.yaw + 0.5 + Math.sin(time * 0.35) * 0.25, e.sway * 0.9 + (cut ? loose : 0)); if (rope.visible) { v.copy(hook).sub(wreck.position); const long = v.length(); rope.position.copy(wreck.position).add(v); rope.scale.set(1, long - 8, 1); rope.quaternion.setFromUnitVectors(down, v.negate().normalize()) }
       if (!cut && Math.sin(time * 2.1) > 0.97) fx.flare(wreck.position)
       if (e.phase === 'musuh' || (e.phase === 'pulang' && e.t < 4)) e.foes.forEach((q, i) => { const m = foes[i]; m.visible = q.gone === 0; m.position.copy(q.pos); m.rotation.set(0, q.yaw, Math.sin(time * 0.9 + i) * 0.12) })
     },

@@ -3,6 +3,7 @@
 import * as THREE from 'three'
 import { COMMON, FRAG, c, hot, ikutTema, type Uniforms } from '../../glsl'
 import { soloOutline } from '../../jet'
+import { HAZE } from '../../world'
 import { kacaBening } from '../cat'
 import { Builder, plate, ring, type V } from '../../shape'
 
@@ -13,15 +14,18 @@ export const ATAS: V = [0, 1, 0], SAMPING: V = [1, 0, 0]
 const nada = (hex: string, t = 't') => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)), k = (a: number, d: number, e: number, w = 0) => '#' + [r * a, g * d, b * e].map((v, i) => Math.min(255, Math.round(v + ([255, 246, 226][i] - v) * w)).toString(16).padStart(2, '0')).join(''); return `ramp(${c(k(0.42, 0.36, 0.5))}, ${c(k(0.7, 0.62, 0.7))}, ${c(hex)}, ${c(k(1, 1, 1, 0.4))}, ${t})` }
 export { nada }
 
-export interface Cat { /** GLSL untuk badan: isi `col`; tersedia op, on = arah bidang di badan, N = arah di dunia, t, ax = |x|, b = kuas */ badan: string; aksen: string; kedua: string; putih?: string; /** GLSL tambahan di atas warna kedua, misalnya garis geladak */ garis?: string; /** GLSL pengganti untuk bahan Lampu, misalnya kanopi amber Alap */ kanopi?: string; /** fungsi GLSL tambahan */ fungsi?: string }
-export function catBaru(u: U, p: Cat) {
+export interface Cat { /** GLSL untuk badan: isi `col`; tersedia op, on = arah bidang di badan, N = arah di dunia, t, ax = |x|, b = kuas */ badan: string; aksen: string; kedua: string; putih?: string; /** GLSL tambahan di atas warna kedua, misalnya garis geladak */ garis?: string; /** GLSL pengganti untuk bahan Lampu, misalnya kanopi amber Alap */ kanopi?: string; /** fungsi GLSL tambahan */ fungsi?: string; /** GLSL paling awal, misalnya bahan khusus yang menulis o lalu selesai */ awal?: string }
+/** jendela dan lampu di dalam cat badan ditulis sebagai kuning hangat; tandai supaya tetap menyala saat malam */
+const nyala = (glsl: string) => glsl.replace(/vec3\(1\.0, 0\.8[25], 0\.(47|54)\)/g, k => `menyala(${k})`)
+export function catBaru(u: U, p: Cat, /** untuk benda jauh: ikut memudar ke cakrawala */ kabut = false) {
   const redup = ikutTema(), tema = redup && `if (terang < 0.5) { ${redup} }` // badan, kanopi, dan putih dirakit saat berkas dimuat, jadi masih berwarna senja
   return new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: u,
     vertexShader: COMMON + /* glsl */ `in float aMat; out vec3 op, on, n, wp; flat out float m; void main(){ op = position; m = aMat; on = normal; n = normalize(mat3(modelMatrix) * normal); wp = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0); }`,
-    fragmentShader: COMMON + FRAG + /* glsl */ `in vec3 op, on, n, wp; flat in float m; out vec4 o; float terang = 0.0; /* 1 = bagian ini menyala sendiri, jangan ikut redup */ ${p.fungsi ?? ''}
+    fragmentShader: COMMON + FRAG + /* glsl */ `in vec3 op, on, n, wp; flat in float m; out vec4 o; float terang = 0.0; /* 1 = bagian ini menyala sendiri, jangan ikut redup */ vec3 menyala(vec3 k){ terang = 1.0; return k; } ${p.fungsi ?? ''}
     void main(){
       vec3 N = normalize(n), V = normalize(uCam - wp), col; float t = (dot(N, L) * 0.6 + 0.4 + 0.18 * N.y) * 3.0 - 0.1, ax = abs(op.x); vec4 b = textureLod(uBrush, vec2(op.x + op.y * 0.9, op.z * 0.62) / 34.0 + 0.13, 0.0);
-      if (m < 0.5) { ${p.badan} ${tema} }
+      ${p.awal ?? ''}
+      if (m < 0.5) { ${nyala(p.badan)} ${tema} }
       else if (m < 1.5) col = ${nada(p.aksen, 't + 0.2')};
       else if (m < 2.5) { ${p.kanopi ? p.kanopi + tema : `col = ${hot('#ffd98a')};`} }
       else if (m < 3.5) col = ramp(${c('#23223a')}, ${c('#3a3950')}, ${c('#5d5b74')}, ${c('#8b88a0')}, t);
@@ -34,7 +38,7 @@ export function catBaru(u: U, p: Cat) {
       else if (m < 10.5) col = ${hot('#ffb03a')};
       else if (m < 11.5) { ${TOSKA} }
       else ${SARANG('(abs(on.x) > 0.6 ? op.zy : op.xz)', '0.34')}
-      o = vec4(col, 1.0);
+      o = vec4(${kabut ? `haze(col, wp, ${HAZE}.0)` : 'col'}, 1.0);
     }` })
 }
 
@@ -93,8 +97,8 @@ export interface Rancangan { geo: () => THREE.BufferGeometry; kaca?: () => THREE
 const simpan = new Map<Rancangan, { g: THREE.BufferGeometry; k?: THREE.BufferGeometry }>()
 export function bentukDari(r: Rancangan) { let s = simpan.get(r); if (!s) simpan.set(r, s = { g: r.geo(), k: r.kaca?.() }); return s }
 /** pasang gerakan rancangan ke satu bahan: titik dan arahnya digeser di shader. tepi = bahan garis tepi, yang warnanya boleh ikut berubah */
-export function gerakkan(m: THREE.ShaderMaterial, g: NonNullable<Rancangan['gerak']>, tepi = false) {
-  m.vertexShader = m.vertexShader.replace('void main()', g.vertex + ' void main()').replaceAll('vec4(position, 1.0)', 'vec4(letak(position), 1.0)').replace('mat3(modelMatrix) * normal', 'mat3(modelMatrix) * arah(normal)').replace('mat3(modelViewMatrix) * aSoft', 'mat3(modelViewMatrix) * arah(aSoft)')
+export function gerakkan(m: THREE.ShaderMaterial, g: NonNullable<Rancangan['gerak']>, tepi = false, /** garis tepi dan bayangan: tanpa bagian tembus pandang seperti cakram baling-baling */ polos = tepi) {
+  m.vertexShader = m.vertexShader.replace('void main()', `${polos ? '\n#define TEPI\n' : ''}${g.vertex} void main()`).replaceAll('vec4(position, 1.0)', 'vec4(letak(position), 1.0)').replace('mat3(modelMatrix) * normal', 'mat3(modelMatrix) * arah(normal)').replace('mat3(modelViewMatrix) * aSoft', 'mat3(modelViewMatrix) * arah(aSoft)')
   const T = tepi && g.tepi; if (T) { m.vertexShader = m.vertexShader.replace('void main(){', 'out vec3 op; void main(){ op = position;'); m.fragmentShader = m.fragmentShader.replace('out vec4 o; void main(){', `in vec3 op; out vec4 o; ${T.fungsi} void main(){`).replace(/\}\s*$/, T.isi + ' }') }
 }
 export function rakit(u: U, r: Rancangan) {

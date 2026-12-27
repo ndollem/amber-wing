@@ -216,7 +216,7 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | 
     fragmentShader: COMMON + /* glsl */ `in float sea; out vec4 o; void main(){ o = vec4(sea > 0.5 ? ${c('#18204a')} : ${c('#4a4660')}, 1.0); }`,
   }))
   shadow.renderOrder = 3; group.add(shadow)
-  if (baru?.gerak) { group.userData.gerak = u; for (const m of [body, outline, shadow]) gerakkan(m.material as THREE.ShaderMaterial, baru.gerak, m === outline) }
+  if (baru?.gerak) { group.userData.gerak = u; for (const m of [body, outline, shadow]) gerakkan(m.material as THREE.ShaderMaterial, baru.gerak, m === outline, m !== body) }
   /** jet di permukaan air: bayangan menempel di air, jadi tertutup buih dan badan jet. Saat terbang ia sedikit terangkat, supaya tidak tenggelam di tanah yang bergelombang */
   const rapat = (on: boolean) => { if (u.uRapat.value === Number(on)) return; u.uRapat.value = Number(on); const m = shadow.material; m.polygonOffsetFactor = on ? -1 : -4; m.polygonOffsetUnits = on ? -2 : -10 }
 

@@ -20,3 +20,7 @@ export function bilah(b: Builder, a: V, c: V, n: number, lebar: number, mat: num
 export function insang(b: Builder, x: number, y: number, z: number, w: number, L: number, n: number) { box(b, x, y - 0.05, z + L / 2, w, 0.07, L, B.Gelap); for (let i = 0; i < n; i++) { const q = z + ((i + 0.5) / n) * L; plate(b, [x - w / 2, y + 0.02, q - 0.05], [x - w / 2, y + 0.12, q + 0.09], [x + w / 2, y + 0.02, q - 0.05], [x + w / 2, y + 0.12, q + 0.09], ATAS, 0.02, 0.02, B.Logam) } }
 /** bilah antena */
 export const antena = (b: Builder, x: number, y: number, z: number, h: number, mat = B.Gelap) => plate(b, [x, y, z], [x, y, z + Math.abs(h) * 1.1], [x, y + h, z + Math.abs(h) * 0.8], [x, y + h, z + Math.abs(h) * 1.3], [1, 0, 0], 0.045, 0.025, mat)
+/** bibir mulut udara yang serong: sisi atasnya lebih maju */
+export const serong = (r: V[], y: number, k: number): V[] => r.map(([x, q, z]) => [x, q, z - (q - y) * k])
+/** GLSL: sambungan panel bergerigi halus yang melingkari badan di beberapa z, untuk ax di bawah batas */
+export const PANEL = (z: number[], batas: number, gelap = 0.8) => `for (int i = 0; i < ${z.length}; i++) { float g = abs(fract(atan(op.y, op.x) * 1.6) - 0.5) * 0.36; if (ax < ${batas.toFixed(2)} && abs(op.z - (float[${z.length}](${z.map(v => v.toFixed(2)).join(', ')}))[i] - g) < 0.035) col *= ${gelap}; }`

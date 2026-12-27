@@ -4,6 +4,7 @@ import { level as savedLevel } from '../../difficulty'
 import { onScreen } from '../../enemies'
 import type { Input } from '../../flight'
 import { onLang, t } from '../../i18n'
+import { CAMAR_ANGKAT, KILI, gerakCamar } from '../../pesawat/fase3/camar'
 import { beep, boom, buzz, danger, flyby, hurtSound, startMusic, water } from '../../sound'
 import { $ } from '../../stage'
 import { heightAt, smooth } from '../../world'
@@ -24,10 +25,11 @@ export function load(host: MissionHost): MissionStage | null {
   const { radio, signal } = host, q = new URLSearchParams(location.search), num = (k: string, d: number) => Number(q.get(k) ?? d)
   let mode: 'latar' | 'main' = 'latar', out = 0, amberT = 0, brake = false, beepT = 0, inside = false, alarm = false, failed = false, warned = ''
   const run = new Tow(savedLevel()), cold = new PipitEngine(), swing = () => mode === 'main' && run.swing()
-  // SEMENTARA: Camar memakai badan Alap yang diperbesar, menunggu desainnya disetujui
-  const rig = makeRig(host, { shape: fjord, bare: () => true, snow: true, skin: 'alap', size: 2.7, theme: 'petang', flight: () => run.f, canRoll: () => false, swing, urgent: () => !!run.shot?.live && run.shot.tti < 2.6 })
+  const rig = makeRig(host, { shape: fjord, bare: () => true, snow: true, skin: CAMAR_ANGKAT, size: 1.15, theme: 'petang', flight: () => run.f, canRoll: () => false, swing, urgent: () => !!run.shot?.live && run.shot.tti < 2.6 })
   if (!rig) return null
-  const { scene, uniforms, jet, fx, input, msg, say } = rig, view = makeFjord(scene, uniforms, fx), team = TEAM.map(k => kawan(scene, uniforms, k)); uniforms.uClear.value = 0.42
+  const { scene, uniforms, jet, fx, input, msg, say } = rig, view = makeFjord(scene, uniforms, fx), team = TEAM.map(k => kawan(scene, uniforms, k)); uniforms.uClear.value = 0.42; const camar = gerakCamar(jet.group), hook = new THREE.Vector3(), hover = new THREE.Vector3(); camar.set(1, 1)
+  /** mesin Camar: menengadah saat mengangkat dan menurunkan beban, sedikit menengadah saat mengerem, selebihnya mendatar */
+  const engines = (dt: number) => camar.ikuti(mode === 'latar' || run.phase === 'selesai' || (run.checkpoint === 0 && run.time < 1.2) ? 1 : 0.4 * run.slow, 1, dt), rope = () => { jet.group.updateMatrixWorld(true); return jet.group.localToWorld(hook.fromArray(KILI)) }
   const rings: Record<string, ReturnType<typeof makeRing>> = {}, ringOf = () => (rings[run.level] ??= (() => { const r = makeRing(uniforms, run.tune); r.ring.frustumCulled = false; r.ring.renderOrder = 12; r.ring.visible = false; scene.add(r.ring); return r })())
   const glow = (a: number, b: number, c: number) => new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(a, b, c, THREE.LinearSRGBColorSpace), toneMapped: false }), orb = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 2), glow(1, 0.93, 0.7)), halo = new THREE.Mesh(orb.geometry, glow(0.95, 0.62, 0.17)); halo.material.side = THREE.BackSide; halo.scale.setScalar(1.7); orb.scale.setScalar(3.4); orb.add(halo); orb.visible = false; scene.add(orb)
   document.body.classList.add('ms-sneak', 'ms-pass', 'ms-tow'); radio.patient = true
@@ -55,10 +57,12 @@ export function load(host: MissionHost): MissionStage | null {
     const time = rig!.time, war = run.phase === 'musuh' && run.fired < run.tune.shots
     team.forEach((j, i) => { const s = run.s + (war ? 210 + i * 45 + 70 * Math.sin(time * 0.5 + i * 2) : 120 + (i >> 1) * 50), a = at(s, (i % 2 ? 1 : -1) * (war ? 60 + 30 * Math.sin(time * 0.7 + i) : 52)), b = at(s + 60), turn = Math.atan2(Math.sin(b.yaw - a.yaw), Math.cos(b.yaw - a.yaw)); j.group.visible = run.phase !== 'putus' && run.phase !== 'selesai'; j.trail.visible = false; j.group.position.set(a.x, 128 + i * 6 + Math.sin(time + i * 1.7) * 4, a.z); j.group.rotation.copy(eul.set(0, a.yaw, THREE.MathUtils.clamp(turn * 3, -0.8, 0.8) + (war ? Math.sin(time * 1.1 + i) * 0.5 : 0.04 * Math.sin(time + i)))); j.trailStep(dt); j.u.uBurn.value = war ? 0.7 : 0.25; j.u.uGround.value.y = Math.max(0, heightAt(a.x, a.z)); if (war && Math.random() < dt * 1.2) fx.flare(j.group.position) })
   }
+  /** di atas geladak: Camar meluncur masuk, melayang, menurunkan bebannya, lalu naik pelan */
+  function lower() { const s = at(SHIP.s), k = 1 - smooth(0, 1.6, run.t), up = smooth(3.1, 6, run.t); hover.copy(view.pad); hover.y += 34 - 7 * smooth(1.2, 2.3, run.t) + 40 * up; hover.x += Math.sin(s.yaw) * 95 * k; hover.z += Math.cos(s.yaw) * 95 * k; jet.group.position.copy(hover); jet.group.rotation.set(0.12 * k * (1 - k) * 4, s.yaw, 0.015 * Math.sin(run.t * 1.4)) }
   function step(dt: number, inp: Input) {
-    if (mode === 'latar') { rig!.orbit(dt, run.f.pos.y - 6); rig!.pose(dt); jet.trail.visible = false; view.step(run, dt, rig!.time); squad(dt); fx.step(dt); return }
+    if (mode === 'latar') { rig!.orbit(dt, run.f.pos.y - 6); rig!.pose(dt); engines(dt); jet.trail.visible = false; view.step(run, dt, rig!.time, rope()); squad(dt); fx.step(dt); return }
     if (!auto && !q.has('sim')) run.brake = brake
-    run.step(dt, inp); const { f } = run; rig!.pose(dt); jet.trail.visible = false; rig!.tick(dt); view.step(run, dt, rig!.time); squad(dt); water(0.07)
+    run.step(dt, inp); const { f } = run; rig!.pose(dt); engines(dt); if (run.phase === 'selesai') lower(); jet.trail.visible = false; rig!.tick(dt); view.step(run, dt, rig!.time, rope()); squad(dt); water(0.07)
     if (run.phase === 'jalan') { if (run.time > 3) say(['3.2-03']); if (run.s > LEFT) { say(['3.2-04', '3.2-05']); if (warned !== 'kiri') { warned = 'kiri'; msg(t('m32.left'), true, 3) } } }
     const n = run.shot; orb.visible = !!n; if (n) { orb.position.copy(n.pos); if (Math.random() < 0.6) fx.flare(n.pos) } if (!!n?.live !== alarm) danger((alarm = !!n?.live))
     if (n?.live) { if ((beepT -= dt) < 0) { beepT = run.now ? 0.075 : Math.min(0.5, Math.max(0.11, n.tti * 0.2)); if (run.now) beep(1760, 0.055, 0.06); else beep(880, 0.05, 0.035) } if (run.now && !inside) { inside = true; buzz(70) } }
@@ -71,8 +75,8 @@ export function load(host: MissionHost): MissionStage | null {
   }
   function draw() {
     const on = mode === 'main', live = on && run.flying, { f } = run, { pin } = rig!, ringing = live && !!run.shot?.live && run.shot.tti < 2.6
-    if (on && run.phase === 'selesai') { const c = rig!.camera, s = at(SHIP.s); c.position.set(view.pad.x - Math.cos(s.yaw) * 105 + Math.sin(s.yaw) * 70, 62 + run.t * 1.5, view.pad.z + Math.sin(s.yaw) * 105 + Math.cos(s.yaw) * 70); c.lookAt(p.copy(view.pad).setY(48)); c.fov = 52; rig!.lens(); rig!.reticle(false) }
-    else if (on) { rig!.chase(); const c = rig!.camera; back.set(0, 0, 1).applyQuaternion(c.quaternion); c.position.addScaledVector(back, 52); c.position.y = Math.max(c.position.y - 2, heightAt(c.position.x, c.position.z) + 6); c.rotateX(-0.09); rig!.lens(); rig!.reticle(live && !ringing) }
+    if (on && run.phase === 'selesai') { const c = rig!.camera, s = at(SHIP.s); c.position.set(view.pad.x - Math.cos(s.yaw) * 68 - Math.sin(s.yaw) * 46, 50 + run.t * 1.5, view.pad.z + Math.sin(s.yaw) * 68 - Math.cos(s.yaw) * 46); c.lookAt(p.copy(view.pad).setY(40)); c.fov = 52; rig!.lens(); rig!.reticle(false) }
+    else if (on) { rig!.chase(); const c = rig!.camera; back.set(0, 0, 1).applyQuaternion(c.quaternion); c.position.addScaledVector(back, 48); c.position.y = Math.max(c.position.y + 13, heightAt(c.position.x, c.position.z) + 6); c.rotateX(-0.215); rig!.lens(); rig!.reticle(live && !ringing) }
     document.body.classList.toggle('ms-ring', ringing); document.body.classList.toggle('ms-film', on && run.phase === 'selesai')
     if (hearts.length !== run.tune.hp) { hearts = Array.from({ length: run.tune.hp }, () => document.createElement('i')); $('hp').replaceChildren(...hearts) } hearts.forEach((h, i) => { h.className = i < run.hp ? 'on' : '' })
     cable.hidden = bob.hidden = !live; cable.textContent = t('m32.cable'); dot.style.left = `${50 + THREE.MathUtils.clamp(run.sway / 0.9, -1, 1) * 46}%`; bob.classList.toggle('hot', Math.abs(run.sway) > 0.42); amber.style.opacity = on ? (amberT * 0.8).toFixed(3) : '0'
