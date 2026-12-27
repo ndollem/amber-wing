@@ -1,0 +1,318 @@
+{
+ "prolog": {
+  "panel": [
+   {
+    "kode": "L1P1",
+    "mulai": 0.0
+   },
+   {
+    "kode": "L1P2",
+    "mulai": 3.83
+   },
+   {
+    "kode": "L1P3",
+    "mulai": 10.5
+   },
+   {
+    "kode": "L1P4",
+    "mulai": 20.48
+   },
+   {
+    "kode": "L1P5",
+    "mulai": 25.64
+   },
+   {
+    "kode": "L1P6",
+    "mulai": 35.02
+   },
+   {
+    "kode": "L1P7",
+    "mulai": 41.59
+   },
+   {
+    "kode": "L1P8",
+    "mulai": 44.39
+   },
+   {
+    "kode": "L1P9",
+    "mulai": 48.2
+   },
+   {
+    "kode": "L2P1",
+    "mulai": 55.0
+   },
+   {
+    "kode": "L2P2",
+    "mulai": 61.4
+   },
+   {
+    "kode": "L2P3",
+    "mulai": 66.93
+   },
+   {
+    "kode": "L2P4",
+    "mulai": 74.19
+   },
+   {
+    "kode": "L2P5",
+    "mulai": 77.66
+   },
+   {
+    "kode": "L2P6",
+    "mulai": 85.78
+   },
+   {
+    "kode": "L2P7",
+    "mulai": 89.99
+   },
+   {
+    "kode": "L2P8",
+    "mulai": 98.91
+   },
+   {
+    "kode": "L2P9",
+    "mulai": 106.56
+   },
+   {
+    "kode": "L2P10",
+    "mulai": 112.22
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "L1P1"
+    ],
+    "mulai": 0.0,
+    "selesai": 3.17,
+    "en": "That night, the sea was raging.",
+    "id": "Malam itu laut sedang mengamuk."
+   },
+   {
+    "panel": [
+     "L1P2"
+    ],
+    "mulai": 3.83,
+    "selesai": 7.86,
+    "en": "Water crept up onto the deck and carried off a child's shoe.",
+    "id": "Air merayap naik ke geladak, dan membawa pergi sepatu seorang anak."
+   },
+   {
+    "panel": [
+     "L1P2"
+    ],
+    "mulai": 8.94,
+    "selesai": 9.65,
+    "en": "Just the one.",
+    "id": "Cuma sebelah."
+   },
+   {
+    "panel": [
+     "L1P3"
+    ],
+    "mulai": 10.5,
+    "selesai": 14.42,
+    "en": "Strangely, the old radio on the wall was still playing.",
+    "id": "Yang aneh, radio tua di dinding masih saja menyala."
+   },
+   {
+    "panel": [
+     "L1P3"
+    ],
+    "mulai": 15.29,
+    "selesai": 19.52,
+    "en": "Such a calm song, as if there were no storm outside.",
+    "id": "Lagunya tenang sekali, seolah di luar tidak ada badai."
+   },
+   {
+    "panel": [
+     "L1P4"
+    ],
+    "mulai": 20.48,
+    "selesai": 24.52,
+    "en": "\"The sea will keep a name, the wind will bring it...\"",
+    "id": "\"Laut menyimpan nama, angin membawanya...\""
+   },
+   {
+    "panel": [
+     "L1P5"
+    ],
+    "mulai": 25.64,
+    "selesai": 30.36,
+    "en": "In a corner of the deck, a mother tied her child to her own body",
+    "id": "Di sudut geladak, seorang ibu mengikat anaknya ke tubuhnya sendiri,"
+   },
+   {
+    "panel": [
+     "L1P5"
+    ],
+    "mulai": 30.36,
+    "selesai": 34.05,
+    "en": "with her shawl. Wrapped twice, then knotted.",
+    "id": "dengan selendang. Dua lilitan, lalu disimpul."
+   },
+   {
+    "panel": [
+     "L1P6"
+    ],
+    "mulai": 35.02,
+    "selesai": 40.57,
+    "en": "\"Come here, hold on to me tight. Don't let go, all right? Whatever happens.\"",
+    "id": "\"Sini, pegang Ibu yang kuat. Jangan lepas, ya, apa pun yang terjadi.\""
+   },
+   {
+    "panel": [
+     "L1P7"
+    ],
+    "mulai": 41.59,
+    "selesai": 43.6,
+    "en": "Then the ship tilted...",
+    "id": "Lalu kapal itu miring..."
+   },
+   {
+    "panel": [
+     "L1P8"
+    ],
+    "mulai": 44.39,
+    "selesai": 47.07,
+    "en": "...and the sea stood up before them like a wall.",
+    "id": "...dan laut berdiri tegak di depan mereka, seperti dinding."
+   },
+   {
+    "panel": [
+     "L1P9"
+    ],
+    "mulai": 48.2,
+    "selesai": 49.05,
+    "en": "They floated.",
+    "id": "Mereka terapung."
+   },
+   {
+    "panel": [
+     "L1P9"
+    ],
+    "mulai": 49.9,
+    "selesai": 53.95,
+    "en": "One arm around her child, the other gripping a plank.",
+    "id": "Sebelah tangan ibu mendekap anaknya, sebelah lagi menggenggam sebilah papan."
+   },
+   {
+    "panel": [
+     "L2P1"
+    ],
+    "mulai": 55.0,
+    "selesai": 60.27,
+    "en": "Each time the child's head went under, the storm vanished. Silence.",
+    "id": "Tiap kali kepala anak itu tenggelam, badainya hilang. Senyap."
+   },
+   {
+    "panel": [
+     "L2P2"
+    ],
+    "mulai": 61.4,
+    "selesai": 65.81,
+    "en": "Then he came up, and it all roared back.",
+    "id": "Lalu ia muncul lagi, dan semuanya kembali menderu."
+   },
+   {
+    "panel": [
+     "L2P3"
+    ],
+    "mulai": 66.93,
+    "selesai": 70.57,
+    "en": "Far beneath his feet, where it should have been darkest,",
+    "id": "Jauh di bawah kakinya, di tempat yang seharusnya paling gelap,"
+   },
+   {
+    "panel": [
+     "L2P3"
+    ],
+    "mulai": 71.85,
+    "selesai": 72.69,
+    "en": "there was light.",
+    "id": "ada cahaya."
+   },
+   {
+    "panel": [
+     "L2P4"
+    ],
+    "mulai": 74.19,
+    "selesai": 76.91,
+    "en": "\"Mama... why is the sea glowing?\"",
+    "id": "\"Bu... kok lautnya menyala?\""
+   },
+   {
+    "panel": [
+     "L2P5"
+    ],
+    "mulai": 77.66,
+    "selesai": 79.58,
+    "en": "She pulled his head to her chest.",
+    "id": "Ibu menarik kepala anak itu ke dadanya."
+   },
+   {
+    "panel": [
+     "L2P5"
+    ],
+    "mulai": 79.96,
+    "selesai": 85.01,
+    "en": "\"It's all right, don't look over there. Just look at me. Look at me.\"",
+    "id": "\"Nggak apa-apa, jangan lihat ke sana. Lihat Ibu saja. Lihat Ibu.\""
+   },
+   {
+    "panel": [
+     "L2P6"
+    ],
+    "mulai": 85.78,
+    "selesai": 89.32,
+    "en": "The ship's lights went out. Now there was only that glow.",
+    "id": "Lampu kapal padam. Sekarang tinggal cahaya itu."
+   },
+   {
+    "panel": [
+     "L2P7"
+    ],
+    "mulai": 89.99,
+    "selesai": 92.55,
+    "en": "Then a bright ring appeared around the two of them,",
+    "id": "Lalu sebuah cincin terang muncul, mengelilingi mereka berdua,"
+   },
+   {
+    "panel": [
+     "L2P7"
+    ],
+    "mulai": 92.94,
+    "selesai": 97.45,
+    "en": "and began to close. So slowly. Almost politely.",
+    "id": "dan mengecil. Pelan sekali. Hampir sopan."
+   },
+   {
+    "panel": [
+     "L2P8"
+    ],
+    "mulai": 98.91,
+    "selesai": 105.57,
+    "en": "Her fingers, which had been trembling, were still now. She whispered.",
+    "id": "Jari ibu yang tadi gemetar, sekarang tenang. Ia berbisik."
+   },
+   {
+    "panel": [
+     "L2P9"
+    ],
+    "mulai": 106.56,
+    "selesai": 111.09,
+    "en": "\"Be still, little one. I'm right here.\"",
+    "id": "\"Diam saja, Nak. Ibu di sini.\""
+   },
+   {
+    "panel": [
+     "L2P10"
+    ],
+    "mulai": 112.22,
+    "selesai": 119.53,
+    "en": "The ship's radio could still be heard. Farther away... and farther... and then...",
+    "id": "Radio di kapal masih terdengar. Makin jauh... makin jauh... lalu..."
+   }
+  ]
+ }
+}

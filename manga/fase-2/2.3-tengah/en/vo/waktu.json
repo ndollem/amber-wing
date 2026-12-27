@@ -1,0 +1,53 @@
+{
+ "tengah": [
+  {
+   "panel": [
+    "B1"
+   ],
+   "mulai": 0.0,
+   "selesai": 19.87
+  },
+  {
+   "panel": [
+    "B2"
+   ],
+   "mulai": 20.67,
+   "selesai": 43.54
+  },
+  {
+   "panel": [
+    "B3"
+   ],
+   "mulai": 44.44,
+   "selesai": 57.85
+  },
+  {
+   "panel": [
+    "B4"
+   ],
+   "mulai": 58.75,
+   "selesai": 75.07
+  },
+  {
+   "panel": [
+    "B5"
+   ],
+   "mulai": 76.07,
+   "selesai": 88.31
+  },
+  {
+   "panel": [
+    "B6"
+   ],
+   "mulai": 89.31,
+   "selesai": 104.74
+  },
+  {
+   "panel": [
+    "B7"
+   ],
+   "mulai": 105.84,
+   "selesai": 122.12
+  }
+ ]
+}

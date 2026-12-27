@@ -19,6 +19,11 @@
    "nama": "Narator dokumenter Inggris",
    "suara": "en-gb-storyteller-4",
    "deskripsi": "56-year-old Nature Documentary Narrator from Bristol. Voice is deep, velvety, and unhurried."
+  },
+  "en": {
+   "nama": "Narator Tenang, bahasa Inggris (dipilih)",
+   "suara": "voice_jumhcavhs7v1",
+   "lafal": "lafal-inggris.json"
   }
  }
 }

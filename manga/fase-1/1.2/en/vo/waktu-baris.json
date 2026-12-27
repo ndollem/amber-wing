@@ -1,0 +1,444 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "G1",
+    "mulai": 0.26
+   },
+   {
+    "kode": "G2",
+    "mulai": 6.27
+   },
+   {
+    "kode": "G3",
+    "mulai": 14.46
+   },
+   {
+    "kode": "G4",
+    "mulai": 19.97
+   },
+   {
+    "kode": "G5",
+    "mulai": 27.16
+   },
+   {
+    "kode": "G5b",
+    "mulai": 32.99
+   },
+   {
+    "kode": "G6",
+    "mulai": 38.42
+   },
+   {
+    "kode": "G7",
+    "mulai": 46.72
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "G1"
+    ],
+    "mulai": 0.26,
+    "selesai": 5.58,
+    "en": "Midnight, in the weapons hangar. A single neon light flickered.",
+    "id": "Tengah malam, di hanggar senjata. Satu lampu neon berkedip."
+   },
+   {
+    "panel": [
+     "G2"
+    ],
+    "mulai": 6.27,
+    "selesai": 11.62,
+    "en": "On the metal wall, two shadows. One thin, with a backwards cap.",
+    "id": "Di dinding seng ada dua bayangan. Yang satu kurus, topinya terbalik."
+   },
+   {
+    "panel": [
+     "G2"
+    ],
+    "mulai": 12.19,
+    "selesai": 13.77,
+    "en": "The other one, enormous.",
+    "id": "Yang satu lagi besar sekali."
+   },
+   {
+    "panel": [
+     "G3"
+    ],
+    "mulai": 14.46,
+    "selesai": 18.78,
+    "en": "\"Just take two, not all of them. That way it looks like he can't count.\"",
+    "id": "\"Ambil dua saja, jangan semua. Biar kelihatannya dia yang salah hitung.\""
+   },
+   {
+    "panel": [
+     "G4"
+    ],
+    "mulai": 19.97,
+    "selesai": 26.03,
+    "en": "\"Lang, what if we get caught? These are missiles, not somebody's flip-flops.\"",
+    "id": "\"Lang, kalau ketahuan gimana? Ini misil, lho, bukan sandal.\""
+   },
+   {
+    "panel": [
+     "G5"
+    ],
+    "mulai": 27.16,
+    "selesai": 31.9,
+    "en": "The thin one stopped. A little laugh, through the nose.",
+    "id": "Yang kurus berhenti. Terdengar tawa kecil, lewat hidung."
+   },
+   {
+    "panel": [
+     "G5b"
+    ],
+    "mulai": 32.99,
+    "selesai": 37.33,
+    "en": "\"Caught by who? You think anybody's going to take Karam's word for it?\"",
+    "id": "\"Ketahuan sama siapa? Memangnya ada yang mau percaya omongan Karam?\""
+   },
+   {
+    "panel": [
+     "G6"
+    ],
+    "mulai": 38.42,
+    "selesai": 45.59,
+    "en": "Only the big shadow was left. It stood a long time before the rack with two empty slots.",
+    "id": "Tinggal bayangan yang besar. Lama ia berdiri di depan rak yang kosong dua."
+   },
+   {
+    "panel": [
+     "G7"
+    ],
+    "mulai": 46.72,
+    "selesai": 49.27,
+    "en": "Then he turned off the light.",
+    "id": "Lalu ia mematikan lampu."
+   }
+  ]
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "G8",
+    "mulai": 0.0
+   },
+   {
+    "kode": "G9",
+    "mulai": 8.31
+   },
+   {
+    "kode": "A1",
+    "mulai": 10.58
+   },
+   {
+    "kode": "A2",
+    "mulai": 16.13
+   },
+   {
+    "kode": "G8b",
+    "mulai": 21.91
+   },
+   {
+    "kode": "A2b",
+    "mulai": 25.03,
+    "perkiraan": true
+   },
+   {
+    "kode": "A3",
+    "mulai": 29.18
+   },
+   {
+    "kode": "A4",
+    "mulai": 36.37
+   },
+   {
+    "kode": "A5",
+    "mulai": 40.41
+   },
+   {
+    "kode": "A6",
+    "mulai": 47.93
+   },
+   {
+    "kode": "A7",
+    "mulai": 51.15
+   },
+   {
+    "kode": "A8",
+    "mulai": 59.97
+   },
+   {
+    "kode": "A9",
+    "mulai": 64.96
+   },
+   {
+    "kode": "K1",
+    "mulai": 75.37
+   },
+   {
+    "kode": "K2",
+    "mulai": 78.76
+   },
+   {
+    "kode": "K2b",
+    "mulai": 85.97
+   },
+   {
+    "kode": "K2c",
+    "mulai": 87.65,
+    "perkiraan": true
+   },
+   {
+    "kode": "S1",
+    "mulai": 90.37
+   },
+   {
+    "kode": "K4",
+    "mulai": 101.2
+   },
+   {
+    "kode": "K5",
+    "mulai": 105.86
+   },
+   {
+    "kode": "K6",
+    "mulai": 109.78
+   },
+   {
+    "kode": "K7",
+    "mulai": 114.37
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "G8"
+    ],
+    "mulai": 0.0,
+    "selesai": 5.52,
+    "en": "That evening, on the scoreboard, a full row of twenty green lamps.",
+    "id": "Senja itu, di papan nilai, dua puluh lampu hijau menyala sebaris penuh."
+   },
+   {
+    "panel": [
+     "G8"
+    ],
+    "mulai": 6.4,
+    "selesai": 7.38,
+    "en": "And one amber.",
+    "id": "Dan satu lampu amber."
+   },
+   {
+    "panel": [
+     "G9"
+    ],
+    "mulai": 8.31,
+    "selesai": 9.66,
+    "en": "The amber one was his.",
+    "id": "Yang amber itu miliknya."
+   },
+   {
+    "panel": [
+     "A1"
+    ],
+    "mulai": 10.58,
+    "selesai": 15.44,
+    "en": "\"Major, I hit every one of them. Two missiles short. Why is it still amber?\"",
+    "id": "\"Mayor, sasarannya kena semua. Dengan misil yang kurang dua. Kenapa masih amber?\""
+   },
+   {
+    "panel": [
+     "A2"
+    ],
+    "mulai": 16.13,
+    "selesai": 20.81,
+    "en": "Major Wulan stopped. It was the lamp she looked at, not Bayu.",
+    "id": "Mayor Wulan berhenti. Yang ia tatap lampunya, bukan Bayu."
+   },
+   {
+    "panel": [
+     "G8b",
+     "A2b"
+    ],
+    "mulai": 21.91,
+    "selesai": 28.21,
+    "en": "\"Green is for pilots I can predict. You, I still don't know what you are.\"",
+    "id": "\"Hijau itu untuk pilot yang bisa saya tebak. Kamu, saya belum tahu kamu ini apa.\""
+   },
+   {
+    "panel": [
+     "A3"
+    ],
+    "mulai": 29.18,
+    "selesai": 31.15,
+    "en": "Her hand almost patted his shoulder.",
+    "id": "Tangannya hampir menepuk bahu Bayu."
+   },
+   {
+    "panel": [
+     "A3"
+    ],
+    "mulai": 32.0,
+    "selesai": 35.42,
+    "en": "It stopped in mid-air, then went back in her pocket.",
+    "id": "Berhenti di udara, lalu masuk kembali ke saku."
+   },
+   {
+    "panel": [
+     "A4"
+    ],
+    "mulai": 36.37,
+    "selesai": 39.63,
+    "en": "\"That's not an insult, Karam. Go get some rest.\"",
+    "id": "\"Itu bukan hinaan, Karam. Istirahat sana.\""
+   },
+   {
+    "panel": [
+     "A5"
+    ],
+    "mulai": 40.41,
+    "selesai": 46.49,
+    "en": "That night, in the locker room, Bayu was looking at something small in his palm.",
+    "id": "Malamnya, di ruang loker, Bayu memandangi sesuatu yang kecil di telapak tangannya."
+   },
+   {
+    "panel": [
+     "A6"
+    ],
+    "mulai": 47.93,
+    "selesai": 49.9,
+    "en": "A hand snatched it from above.",
+    "id": "Sebuah tangan menyambarnya dari atas."
+   },
+   {
+    "panel": [
+     "A7"
+    ],
+    "mulai": 51.15,
+    "selesai": 58.55,
+    "en": "\"Ooh, what's this you're hiding? There's writing on the back. 'Baju, six years.'\"",
+    "id": "\"Wah, apa ini, disimpan-simpan segala? Ada tulisannya. 'Baju, enam tahun.'\""
+   },
+   {
+    "panel": [
+     "A8"
+    ],
+    "mulai": 59.97,
+    "selesai": 62.79,
+    "en": "Neat handwriting, slightly slanted.",
+    "id": "Tulisan tangan yang rapi, sedikit miring."
+   },
+   {
+    "panel": [
+     "A9"
+    ],
+    "mulai": 64.96,
+    "selesai": 70.49,
+    "en": "\"'Clothes, age six'! Oh my god, it's a laundry label!",
+    "id": "\"Baju ukuran enam tahun! Ya ampun, ini label pakaian!"
+   },
+   {
+    "panel": [
+     "A9"
+    ],
+    "mulai": 71.3,
+    "selesai": 72.95,
+    "en": "Did they throw you out with the washing?\"",
+    "id": "Kamu dulu dibuang bareng cucian, ya?\""
+   },
+   {
+    "panel": [
+     "K1"
+    ],
+    "mulai": 75.37,
+    "selesai": 77.83,
+    "en": "The whole room exploded with laughter.",
+    "id": "Seisi ruangan meledak oleh tawa."
+   },
+   {
+    "panel": [
+     "K2"
+    ],
+    "mulai": 78.76,
+    "selesai": 84.37,
+    "en": "Bayu was on his feet. His hand was held out, open, trembling a little.",
+    "id": "Bayu sudah berdiri. Tangannya terulur, terbuka, dan sedikit gemetar."
+   },
+   {
+    "panel": [
+     "K2b",
+     "K2c"
+    ],
+    "mulai": 85.97,
+    "selesai": 89.2,
+    "en": "\"Give it back, Lang. I mean it. It's the only thing I have.\"",
+    "id": "\"Kembalikan, Lang. Aku serius. Cuma itu yang aku punya.\""
+   },
+   {
+    "panel": [
+     "S1"
+    ],
+    "mulai": 90.37,
+    "selesai": 96.43,
+    "en": "At the end of the room, Raka was tying his boot. His hands went still.",
+    "id": "Di ujung ruangan, Raka sedang mengikat tali sepatu. Tangannya berhenti."
+   },
+   {
+    "panel": [
+     "S1"
+    ],
+    "mulai": 97.31,
+    "selesai": 100.4,
+    "en": "\"Lang, that's enough. Give him the photo.\"",
+    "id": "\"Lang, sudah. Kembalikan fotonya.\""
+   },
+   {
+    "panel": [
+     "K4"
+    ],
+    "mulai": 101.2,
+    "selesai": 105.13,
+    "en": "\"Come on, Raka, it's only a joke. You usually laugh along.\"",
+    "id": "\"Yah, Ka, kan cuma bercanda. Biasanya kamu juga ikut ketawa.\""
+   },
+   {
+    "panel": [
+     "K5"
+    ],
+    "mulai": 105.86,
+    "selesai": 109.1,
+    "en": "\"Well, I'm not laughing now. Give it back.\"",
+    "id": "\"Aku nggak ketawa sekarang. Kembalikan.\""
+   },
+   {
+    "panel": [
+     "K6"
+    ],
+    "mulai": 109.78,
+    "selesai": 113.7,
+    "en": "He handed the photo to Bayu without looking at his face.",
+    "id": "Ia menyerahkan foto itu ke Bayu, tanpa melihat wajahnya."
+   },
+   {
+    "panel": [
+     "K7"
+    ],
+    "mulai": 114.37,
+    "selesai": 118.54,
+    "en": "Bayu put it away, then pressed the pocket. Twice.",
+    "id": "Bayu menyimpannya, lalu menekan saku itu. Dua kali."
+   },
+   {
+    "panel": [
+     "K7"
+    ],
+    "mulai": 119.22,
+    "selesai": 120.76,
+    "en": "Why didn't Raka laugh this time?",
+    "id": "Kenapa kali ini Raka tidak ikut tertawa?"
+   }
+  ]
+ }
+}

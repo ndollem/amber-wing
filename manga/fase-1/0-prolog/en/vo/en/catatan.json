@@ -1,0 +1,79 @@
+{
+ "prolog-p01_L1P1-L1P4": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "That night, the sea was raging. <short pause> Water crept up onto the deck and carried off a child's shoe. Just the one. <short pause> Strangely, the old radio on the wall was still playing. Such a calm song, as if there were no storm outside. <short pause> \"The sea will keep a name, the wind will bring it...\"",
+  "token_masuk": 80,
+  "token_audio": 614,
+  "usd": 0.003724,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003724
+ },
+ "prolog-p02_L1P5-L1P8": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "In a corner of the deck, a mother tied her child to her own body with her shawl. Wrapped twice, then knotted. <short pause> \"Come here, hold on to me tight. Don't let go, all right? Whatever happens.\" <short pause> Then the ship tilted... ...and the sea stood up before them like a wall.",
+  "token_masuk": 74,
+  "token_audio": 537,
+  "usd": 0.003259,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003259
+ },
+ "prolog-p03_L1P9-L2P1": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "<breath> They floated. One arm around her child, the other gripping a plank. <short pause> Each time the child's head went under, the storm vanished. Silence.",
+  "token_masuk": 39,
+  "token_audio": 303,
+  "usd": 0.001837,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001837
+ },
+ "prolog-p04_L2P2-L2P3": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Then he came up, and it all roared back. <short pause> Far beneath his feet, where it should have been darkest, <short pause> there was light.",
+  "token_masuk": 36,
+  "token_audio": 285,
+  "usd": 0.001728,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001728
+ },
+ "prolog-p05_L2P4-L2P7": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "\"Mama... why is the sea glowing?\" <short pause> She pulled his head to her chest. \"It's all right, don't look over there. Just look at me. Look at me.\" <short pause> The ship's lights went out. Now there was only that glow. <short pause> Then a bright ring appeared around the two of them, and began to close. So slowly. Almost politely.",
+  "token_masuk": 90,
+  "token_audio": 591,
+  "usd": 0.003591,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003591
+ },
+ "prolog-p06_L2P8-L2P9": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Her fingers, which had been trembling, were still now. She whispered. <short pause> \"Be still, little one. I'm right here.\"",
+  "token_masuk": 33,
+  "token_audio": 314,
+  "usd": 0.001901,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001901
+ },
+ "prolog-p07_L2P10-L2P10": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "The ship's radio could still be heard. Farther away... and farther... and then...",
+  "token_masuk": 21,
+  "token_audio": 185,
+  "usd": 0.00112,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00112
+ }
+}

@@ -111,6 +111,10 @@ def panggil(model, suara, gaya, teks):
     with wave.open(b, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(int(laju[1]) if laju else 24000); w.writeframes(mentah)
     return b.getvalue(), j.get('usageMetadata', {})
 
+def lafal(teks, daftar):
+    """ganti nama dengan ejaan bantu, hanya untuk teks yang dikirim ke TTS. Subtitle, naskah, dan vo-paragraf.json tetap ejaan asli"""
+    return re.sub(r'\b(' + '|'.join(map(re.escape, daftar)) + r')\b', lambda m: daftar[m[1]], teks) if daftar else teks
+
 def ucapkan(model, nama, gaya, teks):
     """suara menurut namanya. Bentuk kedua hanya dipakai kalau yang pertama ditolak, dan suaranya tetap sama"""
     try: return panggil(model, {'prebuiltVoiceConfig': {'voiceName': nama}}, gaya, teks)
@@ -130,13 +134,14 @@ if __name__ == '__main__':
     if not 1 <= awal <= akhir <= len(semua): sys.exit(f'paragraf harus antara 1 dan {len(semua)}')
     if '--daftar' in sys.argv: sys.exit(print(*[f'{n}. {o["berkas"]}: {o["teks"]}' for n, o in enumerate(semua, 1)], sep='\n'))
     suara, v = S['versi'][versi]['suara'], f'{d}/vo/{versi}'; os.makedirs(f'{v}/wav', exist_ok=True); c = f'{v}/catatan.json'; catatan = json.load(open(c)) if os.path.exists(c) else {}
+    f = S['versi'][versi].get('lafal'); bantu = json.load(open(f'{mg.M}/{f}'))['ejaan_bantu'] if f else {}  # daftar pelafalan, dan 'lafal' per bagian untuk yang masih meleset
     kerja, gagal = [], []; kolam = ThreadPoolExecutor(3)
     for n, o in list(enumerate(semua, 1))[awal - 1:akhir]:
         # WAV tidak ikut ke repo; di komputer baru mp3 potongannya sudah cukup sebagai tanda sudah ada
         if not ulang and (os.path.exists(f'{v}/wav/{o["berkas"]}.wav') or os.path.exists(f'{v}/potongan/{o["berkas"]}.mp3')):
             x = catatan.get(o['berkas'], {}); beda = x and (x['teks'], x['gaya'], x['suara'], x['model']) != (o['teks'], o.get('gaya', gaya), suara, MODEL)
             print(f'{n}. {o["berkas"]}: sudah ada, dilewati' + ('. PERIKSA: teks, gaya, suara, atau modelnya sudah berubah sejak direkam, pakai --ulang' if beda else '')); continue
-        kerja.append((n, o, kolam.submit(ucapkan, MODEL, suara, o.get('gaya', gaya), o['teks'])))
+        kerja.append((n, o, kolam.submit(ucapkan, MODEL, suara, o.get('gaya', gaya), lafal(o['teks'], bantu | o.get('lafal', {})))))
     for n, o, tugas in kerja:
         wav = f'{v}/wav/{o["berkas"]}.wav'
         try: isi, pakai = tugas.result()

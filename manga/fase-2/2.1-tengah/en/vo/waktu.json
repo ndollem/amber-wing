@@ -1,0 +1,74 @@
+{
+ "tengah": [
+  {
+   "panel": [
+    "B1"
+   ],
+   "mulai": 0.0,
+   "selesai": 11.71
+  },
+  {
+   "panel": [
+    "B2"
+   ],
+   "mulai": 11.81,
+   "selesai": 17.17
+  },
+  {
+   "panel": [
+    "B3"
+   ],
+   "mulai": 17.27,
+   "selesai": 23.23
+  },
+  {
+   "panel": [
+    "B4"
+   ],
+   "mulai": 23.33,
+   "selesai": 28.21
+  },
+  {
+   "panel": [
+    "B5"
+   ],
+   "mulai": 28.31,
+   "selesai": 38.51
+  },
+  {
+   "panel": [
+    "B6"
+   ],
+   "mulai": 38.61,
+   "selesai": 44.55
+  },
+  {
+   "panel": [
+    "B7"
+   ],
+   "mulai": 44.65,
+   "selesai": 52.01
+  },
+  {
+   "panel": [
+    "B8"
+   ],
+   "mulai": 53.81,
+   "selesai": 58.14
+  },
+  {
+   "panel": [
+    "B9"
+   ],
+   "mulai": 58.24,
+   "selesai": 64.44
+  },
+  {
+   "panel": [
+    "B10"
+   ],
+   "mulai": 64.54,
+   "selesai": 73.63
+  }
+ ]
+}

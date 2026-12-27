@@ -1,0 +1,644 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "L1P1",
+    "mulai": 0.23
+   },
+   {
+    "kode": "L1P2",
+    "mulai": 9.84
+   },
+   {
+    "kode": "L1P3",
+    "mulai": 17.42
+   },
+   {
+    "kode": "L1P4",
+    "mulai": 21.48
+   },
+   {
+    "kode": "L1P5",
+    "mulai": 26.28
+   },
+   {
+    "kode": "L1P6",
+    "mulai": 31.4
+   },
+   {
+    "kode": "L1P7",
+    "mulai": 37.72
+   },
+   {
+    "kode": "L1P8",
+    "mulai": 41.91
+   },
+   {
+    "kode": "L2P1",
+    "mulai": 44.69
+   },
+   {
+    "kode": "L2P2",
+    "mulai": 53.98
+   },
+   {
+    "kode": "L2P3",
+    "mulai": 63.93
+   },
+   {
+    "kode": "L2P4",
+    "mulai": 76.74,
+    "perkiraan": true
+   },
+   {
+    "kode": "L3P1",
+    "mulai": 80.38
+   },
+   {
+    "kode": "L3P2",
+    "mulai": 84.57
+   },
+   {
+    "kode": "L3P3",
+    "mulai": 88.92
+   },
+   {
+    "kode": "L3P4",
+    "mulai": 95.04
+   },
+   {
+    "kode": "L3P5",
+    "mulai": 102.24
+   },
+   {
+    "kode": "L3P6",
+    "mulai": 105.23
+   },
+   {
+    "kode": "L3P7",
+    "mulai": 109.01
+   },
+   {
+    "kode": "L3P8",
+    "mulai": 113.06
+   },
+   {
+    "kode": "L3P9",
+    "mulai": 115.99
+   },
+   {
+    "kode": "L4P1",
+    "mulai": 119.19
+   },
+   {
+    "kode": "L4P2",
+    "mulai": 123.54
+   },
+   {
+    "kode": "L4P3",
+    "mulai": 126.96
+   },
+   {
+    "kode": "L4P4",
+    "mulai": 133.01
+   },
+   {
+    "kode": "L4P5",
+    "mulai": 136.1
+   },
+   {
+    "kode": "L4P6",
+    "mulai": 144.63
+   },
+   {
+    "kode": "L4P7",
+    "mulai": 150.46
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "L1P1"
+    ],
+    "mulai": 0.23,
+    "selesai": 5.32,
+    "en": "Years later, there was a photograph that went everywhere with its owner.",
+    "id": "Bertahun-tahun kemudian, ada sebuah foto yang selalu dibawa ke mana-mana."
+   },
+   {
+    "panel": [
+     "L1P1"
+    ],
+    "mulai": 6.41,
+    "selesai": 8.97,
+    "en": "Sea water had long since washed it out.",
+    "id": "Gambarnya sudah luntur kena air laut."
+   },
+   {
+    "panel": [
+     "L1P2"
+    ],
+    "mulai": 9.84,
+    "selesai": 14.14,
+    "en": "He hummed a tune, then stopped. At the very same word,",
+    "id": "Pemiliknya bersenandung, lalu berhenti. Di kata yang sama,"
+   },
+   {
+    "panel": [
+     "L1P2"
+    ],
+    "mulai": 14.78,
+    "selesai": 16.53,
+    "en": "the one that was lost that night.",
+    "id": "kata yang hilang malam itu."
+   },
+   {
+    "panel": [
+     "L1P3"
+    ],
+    "mulai": 17.42,
+    "selesai": 20.6,
+    "en": "The child is grown now. His name is Bayu.",
+    "id": "Anak itu sudah besar sekarang. Namanya Bayu."
+   },
+   {
+    "panel": [
+     "L1P4"
+    ],
+    "mulai": 21.48,
+    "selesai": 25.79,
+    "en": "That morning, at the Wirasakti Air Academy, he stood alone.",
+    "id": "Pagi itu, di Akademi Udara Wirasakti, ia berdiri sendirian."
+   },
+   {
+    "panel": [
+     "L1P5"
+    ],
+    "mulai": 26.28,
+    "selesai": 30.4,
+    "en": "Before him, the seniors' boots lined up like pillars.",
+    "id": "Di depannya, sepatu bot para senior berjajar seperti pilar."
+   },
+   {
+    "panel": [
+     "L1P6"
+    ],
+    "mulai": 31.4,
+    "selesai": 35.04,
+    "en": "In front, Raka. They call him Elang.",
+    "id": "Yang paling depan, Raka. Panggilannya Elang."
+   },
+   {
+    "panel": [
+     "L1P6"
+    ],
+    "mulai": 35.71,
+    "selesai": 36.63,
+    "en": "A marshal's son.",
+    "id": "Anak seorang marsekal."
+   },
+   {
+    "panel": [
+     "L1P7"
+    ],
+    "mulai": 37.72,
+    "selesai": 41.13,
+    "en": "Beside him Gilang, the loudest.",
+    "id": "Di sebelahnya Gilang, yang paling berisik."
+   },
+   {
+    "panel": [
+     "L1P8"
+    ],
+    "mulai": 41.91,
+    "selesai": 43.89,
+    "en": "And Togar, the biggest.",
+    "id": "Dan Togar, yang paling besar."
+   },
+   {
+    "panel": [
+     "L2P1"
+    ],
+    "mulai": 44.69,
+    "selesai": 46.32,
+    "en": "Raka pointed with his chin.",
+    "id": "Raka menunjuk dengan dagunya."
+   },
+   {
+    "panel": [
+     "L2P1"
+    ],
+    "mulai": 47.2,
+    "selesai": 53.17,
+    "en": "\"See the one at the far end, Karam? That's yours. We saved it just for you.\"",
+    "id": "\"Nah, yang paling ujung itu pesawatmu, Karam. Sengaja kami sisakan.\""
+   },
+   {
+    "panel": [
+     "L2P2"
+    ],
+    "mulai": 53.98,
+    "selesai": 57.77,
+    "en": "Bayu turned. A row of freshly painted jets.",
+    "id": "Bayu menoleh. Sederet jet yang baru dicat."
+   },
+   {
+    "panel": [
+     "L2P2"
+    ],
+    "mulai": 58.41,
+    "selesai": 62.96,
+    "en": "And at the far end, a rusty one. With slightly flat tyres.",
+    "id": "Lalu di ujung sana, satu pesawat berkarat. Bannya agak kempis."
+   },
+   {
+    "panel": [
+     "L2P3"
+    ],
+    "mulai": 63.93,
+    "selesai": 70.02,
+    "en": "\"Know why we call him Karam? It means sunk. His ship went down with everyone on it.",
+    "id": "\"Tahu nggak kenapa dipanggil Karam? Kapalnya karam, satu kapal hilang semua."
+   },
+   {
+    "panel": [
+     "L2P3"
+    ],
+    "mulai": 71.53,
+    "selesai": 72.64,
+    "en": "And he's the one who floated.\"",
+    "id": "Eh, dia sendiri yang mengapung.\""
+   },
+   {
+    "panel": [
+     "L2P3",
+     "L2P4"
+    ],
+    "mulai": 73.85,
+    "selesai": 77.03,
+    "en": "Everyone laughed. Togar too, for half a second.",
+    "id": "Semua tertawa. Togar juga, setengah detik."
+   },
+   {
+    "panel": [
+     "L2P4"
+    ],
+    "mulai": 77.84,
+    "selesai": 79.39,
+    "en": "Then he looked down at his own boots.",
+    "id": "Lalu ia menunduk, melihat sepatunya sendiri."
+   },
+   {
+    "panel": [
+     "L3P1"
+    ],
+    "mulai": 80.38,
+    "selesai": 83.63,
+    "en": "Bayu didn't answer. He only pressed a hand to his chest pocket.",
+    "id": "Bayu tidak menjawab. Tangannya cuma menekan saku dadanya."
+   },
+   {
+    "panel": [
+     "L3P2"
+    ],
+    "mulai": 84.57,
+    "selesai": 88.04,
+    "en": "Raka clapped him on the shoulder. Too hard to be friendly.",
+    "id": "Raka menepuk bahunya. Terlalu keras untuk disebut ramah."
+   },
+   {
+    "panel": [
+     "L3P3"
+    ],
+    "mulai": 88.92,
+    "selesai": 94.31,
+    "en": "\"Go easy on it. It's old, bits fall off. A lot like that ship of yours.\"",
+    "id": "\"Hati-hati bawanya. Sudah tua, gampang rontok. Ya, mirip-mirip kapalmu dulu.\""
+   },
+   {
+    "panel": [
+     "L3P4"
+    ],
+    "mulai": 95.04,
+    "selesai": 96.43,
+    "en": "Gilang wasn't done.",
+    "id": "Gilang belum puas."
+   },
+   {
+    "panel": [
+     "L3P4"
+    ],
+    "mulai": 97.27,
+    "selesai": 101.45,
+    "en": "\"Do you ever take off that cap and goggles? Don't tell me you sleep in them.\"",
+    "id": "\"Itu topi sama kacamata nggak pernah dilepas, ya? Jangan-jangan tidur juga dipakai?\""
+   },
+   {
+    "panel": [
+     "L3P5"
+    ],
+    "mulai": 102.24,
+    "selesai": 104.31,
+    "en": "Bayu picked up his bag and kept walking.",
+    "id": "Bayu mengangkat tasnya, dan tetap berjalan."
+   },
+   {
+    "panel": [
+     "L3P6"
+    ],
+    "mulai": 105.23,
+    "selesai": 107.86,
+    "en": "\"Sometimes. When you lot are being loud.\"",
+    "id": "\"Kadang-kadang. Kalau kalian lagi berisik.\""
+   },
+   {
+    "panel": [
+     "L3P7"
+    ],
+    "mulai": 109.01,
+    "selesai": 112.4,
+    "en": "Gilang stopped laughing. He glanced at Togar.",
+    "id": "Tawa Gilang berhenti. Ia melirik Togar."
+   },
+   {
+    "panel": [
+     "L3P8"
+    ],
+    "mulai": 113.06,
+    "selesai": 115.14,
+    "en": "Wait... was that an insult?",
+    "id": "Yang tadi itu... ejekan, bukan?"
+   },
+   {
+    "panel": [
+     "L3P9"
+    ],
+    "mulai": 115.99,
+    "selesai": 118.52,
+    "en": "Up close, the plane was even worse.",
+    "id": "Dari dekat, pesawat itu ternyata lebih parah."
+   },
+   {
+    "panel": [
+     "L4P1"
+    ],
+    "mulai": 119.19,
+    "selesai": 122.81,
+    "en": "Patches everywhere, and a bucket to catch the dripping oil.",
+    "id": "Tambalan di mana-mana, dan ember untuk menampung oli yang menetes."
+   },
+   {
+    "panel": [
+     "L4P2"
+    ],
+    "mulai": 123.54,
+    "selesai": 125.58,
+    "en": "Bayu wiped the dust off its tail.",
+    "id": "Bayu mengusap debu di ekornya."
+   },
+   {
+    "panel": [
+     "L4P3"
+    ],
+    "mulai": 126.96,
+    "selesai": 131.75,
+    "en": "\"Hey, is this a typo on the tail? 'Sajap Nusantara'?\"",
+    "id": "\"Eh, ini ekornya salah tulis, ya? 'Sajap Nusantara'?\""
+   },
+   {
+    "panel": [
+     "L4P4"
+    ],
+    "mulai": 133.01,
+    "selesai": 135.1,
+    "en": "A mechanic rolled out from underneath.",
+    "id": "Dari kolong pesawat meluncur seorang teknisi."
+   },
+   {
+    "panel": [
+     "L4P5"
+    ],
+    "mulai": 136.1,
+    "selesai": 143.75,
+    "en": "\"It's not a typo. It says 'sayap', wings. They used to write Y as a J, way back.\"",
+    "id": "\"Bukan salah tulis. Itu 'sayap'. Zaman dulu huruf Y memang ditulis pakai J.\""
+   },
+   {
+    "panel": [
+     "L4P6"
+    ],
+    "mulai": 144.63,
+    "selesai": 147.9,
+    "en": "\"So yes, this plane is older than the way we spell.\"",
+    "id": "\"Jadi, ya, pesawat ini lebih tua dari ejaan kita.\""
+   },
+   {
+    "panel": [
+     "L4P7"
+    ],
+    "mulai": 150.46,
+    "selesai": 154.47,
+    "en": "\"Be nice to it. I was up three nights getting that engine to turn over.\"",
+    "id": "\"Tolong disayang. Aku begadang tiga malam buat menghidupkan mesinnya.\""
+   }
+  ]
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "L4P8",
+    "mulai": 0.24
+   },
+   {
+    "kode": "L4P9",
+    "mulai": 4.45
+   },
+   {
+    "kode": "L4P10",
+    "mulai": 10.84
+   },
+   {
+    "kode": "L5P1",
+    "mulai": 18.28
+   },
+   {
+    "kode": "L5P2",
+    "mulai": 24.87
+   },
+   {
+    "kode": "L5P3",
+    "mulai": 32.07
+   },
+   {
+    "kode": "L5P4",
+    "mulai": 38.43
+   },
+   {
+    "kode": "L5P5",
+    "mulai": 44.9
+   },
+   {
+    "kode": "L5P6",
+    "mulai": 49.56
+   },
+   {
+    "kode": "L5P7",
+    "mulai": 54.56
+   },
+   {
+    "kode": "L5P8",
+    "mulai": 56.46
+   },
+   {
+    "kode": "L5P9",
+    "mulai": 64.12
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "L4P8"
+    ],
+    "mulai": 0.24,
+    "selesai": 3.32,
+    "en": "By late afternoon the field was empty.",
+    "id": "Sore itu lapangan sudah kosong."
+   },
+   {
+    "panel": [
+     "L4P9"
+    ],
+    "mulai": 4.45,
+    "selesai": 7.82,
+    "en": "The old Pipit had made it to the finish line,",
+    "id": "Pipit tua itu ternyata sampai di garis finis,"
+   },
+   {
+    "panel": [
+     "L4P9"
+    ],
+    "mulai": 8.42,
+    "selesai": 9.99,
+    "en": "and hardly anyone knew.",
+    "id": "dan hampir tidak ada yang tahu."
+   },
+   {
+    "panel": [
+     "L4P10"
+    ],
+    "mulai": 10.84,
+    "selesai": 13.47,
+    "en": "The mechanic came by with two glasses of tea.",
+    "id": "Teknisi yang tadi datang membawa dua gelas teh."
+   },
+   {
+    "panel": [
+     "L4P10"
+    ],
+    "mulai": 14.37,
+    "selesai": 17.35,
+    "en": "Then she saw the engine, and gaped.",
+    "id": "Lalu ia melihat mesinnya, dan melongo."
+   },
+   {
+    "panel": [
+     "L5P1"
+    ],
+    "mulai": 18.28,
+    "selesai": 23.96,
+    "en": "\"How did you even finish? By my math, that engine should've died at the third turn.\"",
+    "id": "\"Kok bisa sampai finis, sih? Hitunganku, mesin itu mati di tikungan ketiga.\""
+   },
+   {
+    "panel": [
+     "L5P2"
+    ],
+    "mulai": 24.87,
+    "selesai": 30.65,
+    "en": "\"Hang on. So you knew the engine was going to die, and you just kept quiet?\"",
+    "id": "\"Sebentar. Jadi kamu tahu mesinnya bakal mati, dan kamu diam saja?\""
+   },
+   {
+    "panel": [
+     "L5P3"
+    ],
+    "mulai": 32.07,
+    "selesai": 37.27,
+    "en": "She winced, and held out the tea. An apology, of sorts.",
+    "id": "Ia meringis, lalu menyodorkan tehnya. Semacam permintaan maaf."
+   },
+   {
+    "panel": [
+     "L5P4"
+    ],
+    "mulai": 38.43,
+    "selesai": 43.92,
+    "en": "\"If I'd told you, you'd have flown scared. And look, you made it.\"",
+    "id": "\"Kalau kubilang, kamu pasti terbangnya sambil takut. Buktinya sampai, kan?\""
+   },
+   {
+    "panel": [
+     "L5P5"
+    ],
+    "mulai": 44.9,
+    "selesai": 48.46,
+    "en": "\"I'm Sekar, by the way. The one who was up three nights.\"",
+    "id": "\"Aku Sekar, omong-omong. Yang begadang tiga malam itu.\""
+   },
+   {
+    "panel": [
+     "L5P6"
+    ],
+    "mulai": 49.56,
+    "selesai": 53.51,
+    "en": "Her hand was covered in oil. Bayu's glove was clean.",
+    "id": "Tangannya penuh oli. Sarung tangan Bayu masih bersih."
+   },
+   {
+    "panel": [
+     "L5P7"
+    ],
+    "mulai": 54.56,
+    "selesai": 55.52,
+    "en": "He shook it anyway.",
+    "id": "Bayu tetap menjabatnya."
+   },
+   {
+    "panel": [
+     "L5P8"
+    ],
+    "mulai": 56.46,
+    "selesai": 58.86,
+    "en": "They drank their tea, facing the sea.",
+    "id": "Mereka minum teh menghadap laut."
+   },
+   {
+    "panel": [
+     "L5P8"
+    ],
+    "mulai": 59.65,
+    "selesai": 62.76,
+    "en": "That day, Bayu had one friend.",
+    "id": "Hari itu, Bayu punya satu teman."
+   },
+   {
+    "panel": [
+     "L5P9"
+    ],
+    "mulai": 64.12,
+    "selesai": 68.97,
+    "en": "And from somewhere very far away, and very high up...",
+    "id": "Dan dari tempat yang sangat jauh, sangat tinggi..."
+   },
+   {
+    "panel": [
+     "L5P9"
+    ],
+    "mulai": 69.85,
+    "selesai": 71.43,
+    "en": "someone was watching them.",
+    "id": "ada yang sedang memperhatikan mereka."
+   }
+  ]
+ }
+}

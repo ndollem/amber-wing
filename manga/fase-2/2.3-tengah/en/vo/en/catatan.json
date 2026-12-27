@@ -1,0 +1,79 @@
+{
+ "tengah-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Tense and hushed. Brisk at first, then softer and slower as the jets touch the water, ending with held breath. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Past the last bend, the stone walls opened. Raka braked hard. <short pause> From the belly of each jet, floats swelled out and touched the water. Almost without a sound. <short pause> They glided beneath a rock ledge, and hid there. <short pause> Before them lay a lagoon. Completely silent.",
+  "token_masuk": 70,
+  "token_audio": 497,
+  "usd": 0.003017,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003017
+ },
+ "tengah-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet wonder that turns uneasy. Hushed but clear. The last sentence stands alone. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Over the water stood a fishing village. Houses on stilts. Laundry. Boats still tied up. <short pause> All of it sealed in golden light. <short pause> At the end of the walkway, a boy was leaping into the water. <long pause> He had stopped in midair.",
+  "token_masuk": 63,
+  "token_audio": 572,
+  "usd": 0.003463,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003463
+ },
+ "tengah-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A clear, close whisper, slow and careful, as if a sound could give them away. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Then something moved. <short pause> Tall, slender figures, clear as glass. They were walking among the houses. <short pause> Very slowly. Without a sound.",
+  "token_masuk": 36,
+  "token_audio": 336,
+  "usd": 0.002034,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002034
+ },
+ "tengah-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Hushed dread, slow and close, turning into puzzled stillness. Only describing, never explaining. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "One of them stopped in front of the boy. Then it bent down. <short pause> Its long hand reached out. <long pause> It adjusted something, at the edge of that golden layer. <short pause> Ever so carefully.",
+  "token_masuk": 50,
+  "token_audio": 410,
+  "usd": 0.002485,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002485
+ },
+ "tengah-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Whispered and close. The first quoted line is confused. After a real silence, the second is soft, almost to himself. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "\"What are they doing? It's like... I don't even know what it's like.\" <short pause> For a long time, Bayu didn't answer. <long pause> \"Like they're afraid of waking someone up.\"",
+  "token_masuk": 55,
+  "token_audio": 306,
+  "usd": 0.001863,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.003726
+ },
+ "tengah-p06": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A low, hushed speaking voice, voiced and clear, not a breathy whisper. Very slow, as if holding the breath, each sentence a little softer. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The hand went still. <short pause> The figure turned. Straight toward the ledge. <short pause> It had no face. <long pause> It didn't attack. It only looked at them. For a very long time.",
+  "token_masuk": 50,
+  "token_audio": 386,
+  "usd": 0.002341,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002341
+ },
+ "tengah-p07": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Sudden shock. Very fast and breathless, almost no gaps between sentences, rising to the end. The quoted line is terrified and rushed, never yelling. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Then, behind the village, the sea rose up! <short pause> One ship. Five. Dozens! Rising from the water. All of them facing the same way. <short pause> \"That's the way to the academy. Karam, they're all headed for the academy!\"",
+  "token_masuk": 63,
+  "token_audio": 407,
+  "usd": 0.002474,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.00469
+ }
+}

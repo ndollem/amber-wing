@@ -2,11 +2,13 @@
 """Sambung potongan suara narator satu misi menjadi satu berkas per cutscene.
 Pakai: python3 tools/vo.py fase-1/1.2          semua potongan harus sudah ada
        python3 tools/vo.py fase-1/0-prolog --uji   potongan yang sudah ada saja, sambungannya bernama uji-*
+       tambah --rata untuk menyeragamkan volume: potongan di luar rentang RATA digeser ke tepi rentangnya, dinamikanya tetap
        tambah --versi=a untuk mengambil dari vo/a/ (lihat tools/vo-gemini.py). Tanpa --uji, hasil akhirnya tetap ke vo/
 Pembagiannya dari vo-paragraf.json (tools/vo-gemini.py) kalau ada, selain itu vo-potongan.json.
 Masukan: vo/wav/<berkas>.wav, atau vo/potongan/<berkas>.mp3 kalau WAV-nya tidak ada. Keluaran di vo/: potongan/<berkas>.mp3, <cutscene>.mp3, waktu.json. Butuh ffmpeg."""
-import array, json, os, shutil, subprocess, sys, tempfile, wave
+import array, json, os, re, shutil, subprocess, sys, tempfile, wave
 
+RATA = (-21, -17)  # LUFS
 LAJU, AMBANG, SISA = 24000, 260, .06  # hening di ujung dipotong sampai tersisa SISA detik
 
 def ff(*a): subprocess.run(['ffmpeg', '-v', 'error', '-y', *a], check=True)
@@ -19,6 +21,16 @@ def baca(p):
     n = LAJU // 100; keras = [i for i in range(0, len(x), n) if max(map(abs, x[i:i + n])) > AMBANG]
     if not keras: sys.exit(f'{p}: tidak ada suara')
     s = int(SISA * LAJU); return x[max(0, keras[0] - s):keras[-1] + n + s]
+
+def ratakan(x):
+    with tempfile.TemporaryDirectory() as t:
+        def wav(p, y):
+            with wave.open(p, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(LAJU); w.writeframes(y.tobytes())
+        wav(f'{t}/a.wav', x); e = subprocess.run(['ffmpeg', '-hide_banner', '-i', f'{t}/a.wav', '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+        l = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', e)[-1]); g = min(max(l, RATA[0]), RATA[1]) - l
+        if abs(g) < .1 or l < -60: return x
+        ff('-i', f'{t}/a.wav', '-af', f'volume={g:.2f}dB,alimiter=limit=0.89:level=false:latency=true', '-ar', str(LAJU), '-ac', '1', '-c:a', 'pcm_s16le', f'{t}/b.wav')
+        with wave.open(f'{t}/b.wav') as w: return array.array('h', w.readframes(w.getnframes()))
 
 def tulis(x, mp3):
     with tempfile.TemporaryDirectory() as t:
@@ -43,6 +55,7 @@ if __name__ == '__main__':
         gabung = array.array('h'); daftar = []
         for o in (o for o in pot if o['cutscene'] == c):
             f = sumber(o); x = baca(f)
+            if '--rata' in sys.argv and f.endswith('.wav'): x = ratakan(x)  # mp3 potongan sudah diratakan saat dibuat
             if f.endswith('.wav'): tulis(x, f'{v}/potongan/{o["berkas"]}.mp3')
             if akhir != v: shutil.copyfile(f'{v}/potongan/{o["berkas"]}.mp3', f'{akhir}/potongan/{o["berkas"]}.mp3')
             mulai = len(gabung) / LAJU; gabung.extend(x)

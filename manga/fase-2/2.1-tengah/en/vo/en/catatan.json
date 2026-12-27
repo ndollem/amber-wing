@@ -1,0 +1,112 @@
+{
+ "tengah-v3-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Urgent, breathless storytelling, close to the listener. Fast pace, short breaths, no gaps between sentences. The tension climbs with every line. Intense but never shouted like an announcer. Quoted lines are lightly acted by the same narrator. Urgent from the first word, already short of breath. The promise is quick and warm, not nostalgic.",
+  "teks": "The blue building. The twelfth floor. His mother was in there! And Gilang had made a promise. \"When I graduate, Mom, I'll fly right past your window.\" Today, he had graduated.",
+  "token_masuk": 45,
+  "token_audio": 293,
+  "usd": 0.00178,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00178
+ },
+ "tengah-v3-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Urgent, breathless storytelling, close to the listener. Fast pace, short breaths, no gaps between sentences. The tension climbs with every line. Intense but never shouted like an announcer. Quoted lines are lightly acted by the same narrator. Fast and frightened. Each floor louder and closer than the last.",
+  "teks": "The light burst up from the street. The first floor. The third. The fifth! Nowhere to land. No time.",
+  "token_masuk": 26,
+  "token_audio": 134,
+  "usd": 0.000817,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.00206
+ },
+ "tengah-v3-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Urgent, breathless storytelling, close to the listener. Fast pace, short breaths, no gaps between sentences. The tension climbs with every line. Intense but never shouted like an announcer. Quoted lines are lightly acted by the same narrator. Raka snaps, already afraid. Gilang answers fast and soft, his mind made up.",
+  "teks": "Gilang's jet broke from the formation! \"Lang, where are you going?!\" \"Just this once, Raka. So she knows I'm here.\"",
+  "token_masuk": 36,
+  "token_audio": 173,
+  "usd": 0.001056,
+  "rekaman_ke": 3,
+  "usd_semua_rekaman": 0.002928
+ },
+ "tengah-v3-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Urgent, breathless storytelling, close to the listener. Fast pace, short breaths, no gaps between sentences. The tension climbs with every line. Intense but never shouted like an announcer. Quoted lines are lightly acted by the same narrator. One quick breath of tenderness, spoken in a hurry, as if the radio may cut out.",
+  "teks": "\"Karam, about that photo... I'm sorry, okay!\" Bayu had no time to answer.",
+  "token_masuk": 25,
+  "token_audio": 148,
+  "usd": 0.000901,
+  "rekaman_ke": 3,
+  "usd_semua_rekaman": 0.002461
+ },
+ "tengah-v3-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Urgent, breathless storytelling, close to the listener. Fast pace, short breaths, no gaps between sentences. The tension climbs with every line. Intense but never shouted like an announcer. Quoted lines are lightly acted by the same narrator. A race. Clipped phrases, each one faster than the one before, almost no air between them.",
+  "teks": "On the balcony, his mother looked up. The jet was far away. Just a speck. The sixth floor! Closer. The windows shook. The eighth floor! Closer still!",
+  "token_masuk": 37,
+  "token_audio": 256,
+  "usd": 0.001554,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001554
+ },
+ "tengah-v3-p06": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Urgent, breathless storytelling, close to the listener. Fast pace, short breaths, no gaps between sentences. The tension climbs with every line. Intense but never shouted like an announcer. Quoted lines are lightly acted by the same narrator. A desperate command, then the voice cracks into a plea. Do not slow down.",
+  "teks": "\"Lang, climb! Climb, now!\" The tenth floor! Raka's voice broke. \"Lang, please!\"",
+  "token_masuk": 26,
+  "token_audio": 151,
+  "usd": 0.000919,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.000919
+ },
+ "tengah-v3-p07": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Urgent, breathless storytelling, close to the listener. Fast pace, short breaths, no gaps between sentences. The tension climbs with every line. Intense but never shouted like an announcer. Quoted lines are lightly acted by the same narrator. The peak. Breathless and rising to the very last word, then cut off dead. Hold the silence.",
+  "teks": "His mother didn't run. She waved! Gilang raised his hand. Right in front of the balcony. Then the light struck!",
+  "token_masuk": 29,
+  "token_audio": 184,
+  "usd": 0.001118,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.002279
+ },
+ "tengah-v3-p08": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Urgent, breathless storytelling, close to the listener. Fast pace, short breaths, no gaps between sentences. The tension climbs with every line. Intense but never shouted like an announcer. Quoted lines are lightly acted by the same narrator. Out of the silence, very quiet and close, but without dragging.",
+  "teks": "No explosion. Mother and son, face to face. Their hands still raised.",
+  "token_masuk": 17,
+  "token_audio": 109,
+  "usd": 0.000663,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.000663
+ },
+ "tengah-v3-p09": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Urgent, breathless storytelling, close to the listener. Fast pace, short breaths, no gaps between sentences. The tension climbs with every line. Intense but never shouted like an announcer. Quoted lines are lightly acted by the same narrator. Three calls, each smaller than the last. Natural pace, no long gaps.",
+  "teks": "\"Lang?\" Togar's voice was shrinking. \"Lang, come on, quit joking. Lang...?\"",
+  "token_masuk": 24,
+  "token_audio": 155,
+  "usd": 0.000942,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.000942
+ },
+ "tengah-v3-p10": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Urgent, breathless storytelling, close to the listener. Fast pace, short breaths, no gaps between sentences. The tension climbs with every line. Intense but never shouted like an announcer. Quoted lines are lightly acted by the same narrator. Grief for one sentence, then the urgency slams back and throws the player into the game.",
+  "teks": "Raka's tears fell. In the formation, one empty place. But the light had not stopped. They had to keep flying. Now!",
+  "token_masuk": 31,
+  "token_audio": 242,
+  "usd": 0.001468,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.002851
+ }
+}

@@ -1,0 +1,432 @@
+{
+ "tengah": {
+  "panel": [
+   {
+    "kode": "A1",
+    "mulai": 0.22
+   },
+   {
+    "kode": "A2",
+    "mulai": 4.26
+   },
+   {
+    "kode": "A3",
+    "mulai": 10.17
+   },
+   {
+    "kode": "A4",
+    "mulai": 11.81
+   },
+   {
+    "kode": "A5",
+    "mulai": 15.76
+   },
+   {
+    "kode": "A6",
+    "mulai": 17.27
+   },
+   {
+    "kode": "A7",
+    "mulai": 19.05
+   },
+   {
+    "kode": "A8",
+    "mulai": 20.9
+   },
+   {
+    "kode": "A9",
+    "mulai": 23.33
+   },
+   {
+    "kode": "M1",
+    "mulai": 28.31
+   },
+   {
+    "kode": "M2",
+    "mulai": 32.97
+   },
+   {
+    "kode": "M3",
+    "mulai": 34.29
+   },
+   {
+    "kode": "M4",
+    "mulai": 36.52
+   },
+   {
+    "kode": "M5",
+    "mulai": 37.83
+   },
+   {
+    "kode": "M6",
+    "mulai": 38.89
+   },
+   {
+    "kode": "N1",
+    "mulai": 44.65
+   },
+   {
+    "kode": "N2",
+    "mulai": 47.41
+   },
+   {
+    "kode": "N4",
+    "mulai": 48.69
+   },
+   {
+    "kode": "N6",
+    "mulai": 53.81
+   },
+   {
+    "kode": "N5",
+    "mulai": 55.23
+   },
+   {
+    "kode": "R1",
+    "mulai": 58.43
+   },
+   {
+    "kode": "R2",
+    "mulai": 65.16
+   },
+   {
+    "kode": "R4",
+    "mulai": 66.85
+   },
+   {
+    "kode": "R3",
+    "mulai": 69.33
+   },
+   {
+    "kode": "R4b",
+    "mulai": 71.26
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "A1"
+    ],
+    "mulai": 0.22,
+    "selesai": 2.32,
+    "en": "The blue building. The twelfth floor.",
+    "id": "Gedung biru. Lantai dua belas."
+   },
+   {
+    "panel": [
+     "A1"
+    ],
+    "mulai": 2.89,
+    "selesai": 3.83,
+    "en": "His mother was in there!",
+    "id": "Ibunya di sana!"
+   },
+   {
+    "panel": [
+     "A2"
+    ],
+    "mulai": 4.26,
+    "selesai": 5.44,
+    "en": "And Gilang had made a promise.",
+    "id": "Dan Gilang pernah berjanji."
+   },
+   {
+    "panel": [
+     "A2"
+    ],
+    "mulai": 6.02,
+    "selesai": 9.31,
+    "en": "\"When I graduate, Mom, I'll fly right past your window.\"",
+    "id": "\"Kalau aku lulus, Bu, aku terbang lewat depan jendela.\""
+   },
+   {
+    "panel": [
+     "A3"
+    ],
+    "mulai": 10.17,
+    "selesai": 11.66,
+    "en": "Today, he had graduated.",
+    "id": "Hari ini, ia lulus."
+   },
+   {
+    "panel": [
+     "A4"
+    ],
+    "mulai": 11.81,
+    "selesai": 13.45,
+    "en": "The light burst up from the street.",
+    "id": "Cahaya itu menyembur dari jalanan."
+   },
+   {
+    "panel": [
+     "A4"
+    ],
+    "mulai": 13.45,
+    "selesai": 15.44,
+    "en": "The first floor. The third. The fifth!",
+    "id": "Lantai satu. Tiga. Lima!"
+   },
+   {
+    "panel": [
+     "A5"
+    ],
+    "mulai": 15.76,
+    "selesai": 16.47,
+    "en": "Nowhere to land.",
+    "id": "Tidak ada tempat mendarat."
+   },
+   {
+    "panel": [
+     "A5"
+    ],
+    "mulai": 16.47,
+    "selesai": 17.01,
+    "en": "No time.",
+    "id": "Tidak ada waktu."
+   },
+   {
+    "panel": [
+     "A6"
+    ],
+    "mulai": 17.27,
+    "selesai": 18.68,
+    "en": "Gilang's jet broke from the formation!",
+    "id": "Jet Gilang patah dari barisan!"
+   },
+   {
+    "panel": [
+     "A7"
+    ],
+    "mulai": 19.05,
+    "selesai": 20.19,
+    "en": "\"Lang, where are you going?!\"",
+    "id": "\"Lang, mau ke mana?!\""
+   },
+   {
+    "panel": [
+     "A8"
+    ],
+    "mulai": 20.9,
+    "selesai": 23.01,
+    "en": "\"Just this once, Raka. So she knows I'm here.\"",
+    "id": "\"Sekali ini saja, Ka. Biar Ibu tahu aku di sini.\""
+   },
+   {
+    "panel": [
+     "A9"
+    ],
+    "mulai": 23.33,
+    "selesai": 25.95,
+    "en": "\"Karam, about that photo... I'm sorry, okay!\"",
+    "id": "\"Karam, soal foto itu... maaf, ya!\""
+   },
+   {
+    "panel": [
+     "A9"
+    ],
+    "mulai": 26.68,
+    "selesai": 27.73,
+    "en": "Bayu had no time to answer.",
+    "id": "Bayu tidak sempat menjawab."
+   },
+   {
+    "panel": [
+     "M1"
+    ],
+    "mulai": 28.31,
+    "selesai": 29.69,
+    "en": "On the balcony, his mother looked up.",
+    "id": "Di balkon, ibunya mendongak."
+   },
+   {
+    "panel": [
+     "M1"
+    ],
+    "mulai": 30.14,
+    "selesai": 32.54,
+    "en": "The jet was far away. Just a speck.",
+    "id": "Jet itu jauh. Cuma setitik."
+   },
+   {
+    "panel": [
+     "M2"
+    ],
+    "mulai": 32.97,
+    "selesai": 33.68,
+    "en": "The sixth floor!",
+    "id": "Lantai enam!"
+   },
+   {
+    "panel": [
+     "M3"
+    ],
+    "mulai": 34.29,
+    "selesai": 36.01,
+    "en": "Closer. The windows shook.",
+    "id": "Dekat. Kaca jendela bergetar."
+   },
+   {
+    "panel": [
+     "M4"
+    ],
+    "mulai": 36.52,
+    "selesai": 37.12,
+    "en": "The eighth floor!",
+    "id": "Lantai delapan!"
+   },
+   {
+    "panel": [
+     "M5"
+    ],
+    "mulai": 37.83,
+    "selesai": 38.47,
+    "en": "Closer still!",
+    "id": "Makin dekat!"
+   },
+   {
+    "panel": [
+     "M6"
+    ],
+    "mulai": 38.89,
+    "selesai": 40.52,
+    "en": "\"Lang, climb! Climb, now!\"",
+    "id": "\"Lang, naik! Naik sekarang!\""
+   },
+   {
+    "panel": [
+     "M6"
+    ],
+    "mulai": 41.14,
+    "selesai": 41.78,
+    "en": "The tenth floor!",
+    "id": "Lantai sepuluh!"
+   },
+   {
+    "panel": [
+     "M6"
+    ],
+    "mulai": 42.31,
+    "selesai": 44.3,
+    "en": "Raka's voice broke. \"Lang, please!\"",
+    "id": "Suara Raka pecah. \"Lang, tolong!\""
+   },
+   {
+    "panel": [
+     "N1"
+    ],
+    "mulai": 44.65,
+    "selesai": 46.76,
+    "en": "His mother didn't run. She waved!",
+    "id": "Ibunya tidak lari. Ia melambai!"
+   },
+   {
+    "panel": [
+     "N2"
+    ],
+    "mulai": 47.41,
+    "selesai": 48.33,
+    "en": "Gilang raised his hand.",
+    "id": "Gilang mengangkat tangan."
+   },
+   {
+    "panel": [
+     "N4"
+    ],
+    "mulai": 48.69,
+    "selesai": 49.94,
+    "en": "Right in front of the balcony.",
+    "id": "Tepat di depan balkon."
+   },
+   {
+    "panel": [
+     "N4"
+    ],
+    "mulai": 51.0,
+    "selesai": 51.96,
+    "en": "Then the light struck!",
+    "id": "Lalu cahaya itu menerjang!"
+   },
+   {
+    "panel": [
+     "N6"
+    ],
+    "mulai": 53.81,
+    "selesai": 54.78,
+    "en": "No explosion.",
+    "id": "Tidak ada ledakan."
+   },
+   {
+    "panel": [
+     "N5"
+    ],
+    "mulai": 55.23,
+    "selesai": 56.5,
+    "en": "Mother and son, face to face.",
+    "id": "Ibu dan anak, berhadapan."
+   },
+   {
+    "panel": [
+     "N5"
+    ],
+    "mulai": 57.01,
+    "selesai": 57.99,
+    "en": "Their hands still raised.",
+    "id": "Tangan mereka masih terangkat."
+   },
+   {
+    "panel": [
+     "R1"
+    ],
+    "mulai": 58.43,
+    "selesai": 61.22,
+    "en": "\"Lang?\" Togar's voice was shrinking.",
+    "id": "\"Lang?\" Suara Togar mengecil."
+   },
+   {
+    "panel": [
+     "R1"
+    ],
+    "mulai": 61.91,
+    "selesai": 63.41,
+    "en": "\"Lang, come on, quit joking. Lang...?\"",
+    "id": "\"Lang, sudah, jangan bercanda. Lang...?\""
+   },
+   {
+    "panel": [
+     "R2"
+    ],
+    "mulai": 65.16,
+    "selesai": 66.24,
+    "en": "Raka's tears fell.",
+    "id": "Air mata Raka jatuh."
+   },
+   {
+    "panel": [
+     "R4"
+    ],
+    "mulai": 66.85,
+    "selesai": 68.96,
+    "en": "In the formation, one empty place.",
+    "id": "Di barisan, satu tempat kosong."
+   },
+   {
+    "panel": [
+     "R3"
+    ],
+    "mulai": 69.33,
+    "selesai": 71.26,
+    "en": "But the light had not stopped.",
+    "id": "Tapi cahaya itu belum berhenti."
+   },
+   {
+    "panel": [
+     "R4b"
+    ],
+    "mulai": 71.26,
+    "selesai": 72.18,
+    "en": "They had to keep flying. Now!",
+    "id": "Mereka harus terus terbang. Sekarang!"
+   }
+  ]
+ }
+}

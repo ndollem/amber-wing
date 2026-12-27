@@ -1,0 +1,972 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "C1",
+    "mulai": 0.0
+   },
+   {
+    "kode": "C1b",
+    "mulai": 6.86
+   },
+   {
+    "kode": "W3",
+    "mulai": 10.12
+   },
+   {
+    "kode": "C2",
+    "mulai": 12.41,
+    "perkiraan": true
+   },
+   {
+    "kode": "W3b",
+    "mulai": 14.41,
+    "perkiraan": true
+   },
+   {
+    "kode": "C2k",
+    "mulai": 17.32,
+    "perkiraan": true
+   },
+   {
+    "kode": "C2b",
+    "mulai": 18.96
+   },
+   {
+    "kode": "C2c",
+    "mulai": 21.89
+   },
+   {
+    "kode": "C3",
+    "mulai": 28.66
+   },
+   {
+    "kode": "C4",
+    "mulai": 32.38
+   },
+   {
+    "kode": "C5",
+    "mulai": 37.69,
+    "perkiraan": true
+   },
+   {
+    "kode": "C6",
+    "mulai": 40.36
+   },
+   {
+    "kode": "H1",
+    "mulai": 44.98
+   },
+   {
+    "kode": "HA",
+    "mulai": 52.24
+   },
+   {
+    "kode": "H3",
+    "mulai": 61.07
+   },
+   {
+    "kode": "H3b",
+    "mulai": 68.51
+   },
+   {
+    "kode": "HA3",
+    "mulai": 74.49,
+    "perkiraan": true
+   },
+   {
+    "kode": "H3c",
+    "mulai": 76.26
+   },
+   {
+    "kode": "HA2",
+    "mulai": 78.99
+   },
+   {
+    "kode": "H2",
+    "mulai": 80.0,
+    "perkiraan": true
+   },
+   {
+    "kode": "T5",
+    "mulai": 84.63
+   },
+   {
+    "kode": "H5",
+    "mulai": 90.46
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "C1"
+    ],
+    "mulai": 0.0,
+    "selesai": 6.01,
+    "en": "The day of the final exam. Before the mirror, Raka's father straightened his collar.",
+    "id": "Hari ujian akhir. Di depan cermin, kerah Raka dirapikan oleh ayahnya."
+   },
+   {
+    "panel": [
+     "C1b"
+    ],
+    "mulai": 6.86,
+    "selesai": 8.92,
+    "en": "One hole tighter than it should be.",
+    "id": "Satu lubang lebih sempit dari seharusnya."
+   },
+   {
+    "panel": [
+     "W3",
+     "C2"
+    ],
+    "mulai": 10.12,
+    "selesai": 12.79,
+    "en": "\"Every senior commander is in the stands today.\"",
+    "id": "\"Semua petinggi angkatan ada di tribun hari ini.\""
+   },
+   {
+    "panel": [
+     "C2",
+     "W3b",
+     "C2k"
+    ],
+    "mulai": 13.75,
+    "selesai": 18.03,
+    "en": "\"I've already told them you're the best we have, so don't embarrass me.\"",
+    "id": "\"Ayah sudah bilang ke mereka kamu yang terbaik, jadi jangan bikin malu.\""
+   },
+   {
+    "panel": [
+     "C2b"
+    ],
+    "mulai": 18.96,
+    "selesai": 21.32,
+    "en": "\"Ready, Dad. I won't let you down.\"",
+    "id": "\"Siap, Yah. Raka nggak akan bikin malu.\""
+   },
+   {
+    "panel": [
+     "C2c"
+    ],
+    "mulai": 21.89,
+    "selesai": 27.77,
+    "en": "His father stepped back to check the result. As one checks an object.",
+    "id": "Ayahnya mundur selangkah, memeriksa hasilnya. Seperti memeriksa barang."
+   },
+   {
+    "panel": [
+     "C3"
+    ],
+    "mulai": 28.66,
+    "selesai": 31.53,
+    "en": "\"When we're in uniform, you call me Marshal.\"",
+    "id": "\"Kalau sedang berseragam, panggil saya Marsekal.\""
+   },
+   {
+    "panel": [
+     "C4",
+     "C5"
+    ],
+    "mulai": 32.38,
+    "selesai": 39.53,
+    "en": "The door closed. Raka's smile lasted two more seconds in the mirror, then it was gone.",
+    "id": "Pintu tertutup. Senyum Raka bertahan dua detik lagi di cermin, lalu habis."
+   },
+   {
+    "panel": [
+     "C6"
+    ],
+    "mulai": 40.36,
+    "selesai": 41.49,
+    "en": "He loosened his collar.",
+    "id": "Ia melonggarkan kerahnya."
+   },
+   {
+    "panel": [
+     "C6"
+    ],
+    "mulai": 42.31,
+    "selesai": 43.85,
+    "en": "Then he tightened it again.",
+    "id": "Lalu mengencangkannya lagi."
+   },
+   {
+    "panel": [
+     "H1"
+    ],
+    "mulai": 44.98,
+    "selesai": 50.75,
+    "en": "In the hangar, Gilang climbed down from a jet, slipping a pair of pliers in his pocket.",
+    "id": "Di hanggar, Gilang turun dari tangga sebuah jet, sambil mengantongi tang."
+   },
+   {
+    "panel": [
+     "HA"
+    ],
+    "mulai": 52.24,
+    "selesai": 57.95,
+    "en": "\"All set. Around gate three, Karam's engine will cough and cut out for a bit.",
+    "id": "\"Beres. Nanti di gerbang tiga mesin Karam batuk-batuk, terus mati sebentar."
+   },
+   {
+    "panel": [
+     "HA"
+    ],
+    "mulai": 58.78,
+    "selesai": 60.58,
+    "en": "I can't wait to see his face.\"",
+    "id": "Mukanya pasti lucu banget.\""
+   },
+   {
+    "panel": [
+     "H3"
+    ],
+    "mulai": 61.07,
+    "selesai": 62.69,
+    "en": "Togar wasn't laughing.",
+    "id": "Togar tidak ikut tertawa."
+   },
+   {
+    "panel": [
+     "H3"
+    ],
+    "mulai": 63.52,
+    "selesai": 67.43,
+    "en": "He held a sheet of paper, and read it for the third time.",
+    "id": "Ia memegang selembar kertas, dan membacanya untuk ketiga kali."
+   },
+   {
+    "panel": [
+     "H3b"
+    ],
+    "mulai": 68.51,
+    "selesai": 71.92,
+    "en": "\"Lang... you haven't seen the notice board, have you?",
+    "id": "\"Lang... kamu belum lihat papan pengumuman, ya?"
+   },
+   {
+    "panel": [
+     "H3b",
+     "HA3"
+    ],
+    "mulai": 73.18,
+    "selesai": 75.09,
+    "en": "They swapped the plane numbers this morning.\"",
+    "id": "Nomor pesawatnya ditukar tadi pagi.\""
+   },
+   {
+    "panel": [
+     "H3c"
+    ],
+    "mulai": 76.26,
+    "selesai": 77.79,
+    "en": "\"That's the one Raka's flying.\"",
+    "id": "\"Itu yang dipakai Raka.\""
+   },
+   {
+    "panel": [
+     "HA2",
+     "H2"
+    ],
+    "mulai": 78.99,
+    "selesai": 83.8,
+    "en": "The laugh was still on Gilang's mouth. It had already left his eyes.",
+    "id": "Tawa Gilang masih tertinggal di mulutnya. Di matanya sudah tidak."
+   },
+   {
+    "panel": [
+     "T5"
+    ],
+    "mulai": 84.63,
+    "selesai": 89.51,
+    "en": "Behind them, the jet began to move. Raka was inside.",
+    "id": "Di belakang mereka, jet itu mulai bergerak. Raka ada di dalamnya."
+   },
+   {
+    "panel": [
+     "H5"
+    ],
+    "mulai": 90.46,
+    "selesai": 92.54,
+    "en": "Gilang ran after it, screaming.",
+    "id": "Gilang berlari mengejar sambil berteriak."
+   },
+   {
+    "panel": [
+     "H5"
+    ],
+    "mulai": 93.44,
+    "selesai": 95.78,
+    "en": "The engines swallowed every word.",
+    "id": "Suara mesin menelan semuanya."
+   }
+  ]
+ },
+ "penutup-1": {
+  "panel": [
+   {
+    "kode": "J1",
+    "mulai": 0.27
+   },
+   {
+    "kode": "J2",
+    "mulai": 6.31
+   },
+   {
+    "kode": "J3",
+    "mulai": 12.88
+   },
+   {
+    "kode": "J4",
+    "mulai": 15.27
+   },
+   {
+    "kode": "J5",
+    "mulai": 26.58
+   },
+   {
+    "kode": "J6",
+    "mulai": 31.03
+   },
+   {
+    "kode": "J6b",
+    "mulai": 34.61
+   },
+   {
+    "kode": "J7",
+    "mulai": 38.66
+   },
+   {
+    "kode": "J8",
+    "mulai": 43.83
+   },
+   {
+    "kode": "J8b",
+    "mulai": 49.89
+   },
+   {
+    "kode": "J7b",
+    "mulai": 51.02,
+    "perkiraan": true
+   },
+   {
+    "kode": "J9",
+    "mulai": 53.37
+   },
+   {
+    "kode": "C7",
+    "mulai": 55.79
+   },
+   {
+    "kode": "C8",
+    "mulai": 61.98
+   },
+   {
+    "kode": "G8",
+    "mulai": 66.21
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "J1"
+    ],
+    "mulai": 0.27,
+    "selesai": 4.96,
+    "en": "Two jets landed in the rain. Both of them smoking.",
+    "id": "Dua jet mendarat dalam hujan. Dua-duanya berasap."
+   },
+   {
+    "panel": [
+     "J2"
+    ],
+    "mulai": 6.31,
+    "selesai": 11.5,
+    "en": "Raka climbed down, took two steps, and his knees gave way.",
+    "id": "Raka turun, melangkah dua kali, lalu lututnya menyerah."
+   },
+   {
+    "panel": [
+     "J3"
+    ],
+    "mulai": 12.88,
+    "selesai": 13.67,
+    "en": "Bayu ran to him.",
+    "id": "Bayu berlari menghampirinya."
+   },
+   {
+    "panel": [
+     "J4"
+    ],
+    "mulai": 15.27,
+    "selesai": 18.8,
+    "en": "He knelt down too, instead of standing over him.",
+    "id": "Ia ikut berlutut, bukan berdiri di depannya."
+   },
+   {
+    "panel": [
+     "J4"
+    ],
+    "mulai": 20.05,
+    "selesai": 25.29,
+    "en": "For a moment they were just two shadows, the same size.",
+    "id": "Sesaat, mereka cuma dua bayangan yang sama besar."
+   },
+   {
+    "panel": [
+     "J5"
+    ],
+    "mulai": 26.58,
+    "selesai": 30.21,
+    "en": "\"You had two gates left, Karam. You were green.\"",
+    "id": "\"Kamu tinggal dua gerbang lagi, Karam. Kamu sudah hijau.\""
+   },
+   {
+    "panel": [
+     "J6"
+    ],
+    "mulai": 31.03,
+    "selesai": 33.83,
+    "en": "\"Now you've failed, and it's because of me.\"",
+    "id": "\"Sekarang kamu gugur, dan itu gara-gara aku.\""
+   },
+   {
+    "panel": [
+     "J6b"
+    ],
+    "mulai": 34.61,
+    "selesai": 37.9,
+    "en": "Bayu picked the red scarf out of the water and wrung it out.",
+    "id": "Bayu memungut syal merah itu dari air, dan memerasnya."
+   },
+   {
+    "panel": [
+     "J7"
+    ],
+    "mulai": 38.66,
+    "selesai": 43.01,
+    "en": "Then he put it back around Raka's neck. Crooked, a mess.",
+    "id": "Lalu mengalungkannya kembali. Miring, berantakan."
+   },
+   {
+    "panel": [
+     "J8"
+    ],
+    "mulai": 43.83,
+    "selesai": 49.12,
+    "en": "\"I can take the exam again, Raka. Come on, let's get inside. You're shaking.\"",
+    "id": "\"Ujian bisa diulang, Ka. Sudah, ayo masuk. Kamu gemetaran begitu.\""
+   },
+   {
+    "panel": [
+     "J8b",
+     "J7b"
+    ],
+    "mulai": 49.89,
+    "selesai": 52.64,
+    "en": "Raka looked at that hand for a long time.",
+    "id": "Raka menatap tangan itu lama sekali."
+   },
+   {
+    "panel": [
+     "J9"
+    ],
+    "mulai": 53.37,
+    "selesai": 54.53,
+    "en": "Then he took it.",
+    "id": "Lalu menyambutnya."
+   },
+   {
+    "panel": [
+     "C7"
+    ],
+    "mulai": 55.79,
+    "selesai": 60.83,
+    "en": "That night, an old cap dripped on an empty bench.",
+    "id": "Malam itu, sebuah topi tua menetes di bangku kosong."
+   },
+   {
+    "panel": [
+     "C8"
+    ],
+    "mulai": 61.98,
+    "selesai": 65.06,
+    "en": "The wash bucket was full of rain.",
+    "id": "Ember bekas mencuci pesawat penuh air hujan."
+   },
+   {
+    "panel": [
+     "G8"
+    ],
+    "mulai": 66.21,
+    "selesai": 69.67,
+    "en": "And on the scoreboard, twenty green lamps.",
+    "id": "Dan di papan nilai, dua puluh lampu hijau."
+   },
+   {
+    "panel": [
+     "G8"
+    ],
+    "mulai": 70.69,
+    "selesai": 71.87,
+    "en": "One red.",
+    "id": "Satu merah."
+   }
+  ]
+ },
+ "penutup-2": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0
+   },
+   {
+    "kode": "B2",
+    "mulai": 6.8
+   },
+   {
+    "kode": "B1s",
+    "mulai": 15.43
+   },
+   {
+    "kode": "W4e",
+    "mulai": 17.47,
+    "perkiraan": true
+   },
+   {
+    "kode": "B3",
+    "mulai": 22.44
+   },
+   {
+    "kode": "W4",
+    "mulai": 26.34
+   },
+   {
+    "kode": "H6",
+    "mulai": 31.15
+   },
+   {
+    "kode": "W5",
+    "mulai": 39.31
+   },
+   {
+    "kode": "W5c",
+    "mulai": 48.87
+   },
+   {
+    "kode": "H7",
+    "mulai": 53.93
+   },
+   {
+    "kode": "B4d",
+    "mulai": 59.82
+   },
+   {
+    "kode": "B5",
+    "mulai": 65.98
+   },
+   {
+    "kode": "H8",
+    "mulai": 68.62
+   },
+   {
+    "kode": "CK",
+    "mulai": 73.46
+   },
+   {
+    "kode": "B6",
+    "mulai": 80.81
+   },
+   {
+    "kode": "B7",
+    "mulai": 84.72
+   },
+   {
+    "kode": "B7b",
+    "mulai": 90.17
+   },
+   {
+    "kode": "B8",
+    "mulai": 93.36
+   },
+   {
+    "kode": "B8b",
+    "mulai": 98.78
+   },
+   {
+    "kode": "B2b",
+    "mulai": 100.86,
+    "perkiraan": true
+   },
+   {
+    "kode": "S1",
+    "mulai": 104.24
+   },
+   {
+    "kode": "S2",
+    "mulai": 107.54
+   },
+   {
+    "kode": "S2b",
+    "mulai": 109.31,
+    "perkiraan": true
+   },
+   {
+    "kode": "S2c",
+    "mulai": 111.71,
+    "perkiraan": true
+   },
+   {
+    "kode": "S2d",
+    "mulai": 112.41,
+    "perkiraan": true
+   },
+   {
+    "kode": "S4",
+    "mulai": 114.7
+   },
+   {
+    "kode": "S3",
+    "mulai": 119.01
+   },
+   {
+    "kode": "S5",
+    "mulai": 124.64
+   },
+   {
+    "kode": "W6",
+    "mulai": 129.02
+   },
+   {
+    "kode": "S6",
+    "mulai": 130.93
+   },
+   {
+    "kode": "S7",
+    "mulai": 134.03
+   },
+   {
+    "kode": "S8",
+    "mulai": 143.1
+   },
+   {
+    "kode": "BB",
+    "mulai": 149.58
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 5.92,
+    "en": "The next day, the graduation ceremony. The rows of cadets were perfectly straight.",
+    "id": "Keesokan harinya, upacara kelulusan. Barisan kadet lurus sempurna."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 6.8,
+    "selesai": 10.59,
+    "en": "Bayu stood at the very back, with those who had failed.",
+    "id": "Bayu berdiri paling belakang, di tempat mereka yang gugur."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 11.41,
+    "selesai": 14.68,
+    "en": "Sekar was beside him, her uniform buttoned wrong.",
+    "id": "Sekar di sampingnya, seragamnya salah kancing."
+   },
+   {
+    "panel": [
+     "B1s",
+     "W4e"
+    ],
+    "mulai": 15.43,
+    "selesai": 21.8,
+    "en": "Raka stepped up to the podium. He opened his speech, looked at it, and folded it again.",
+    "id": "Raka naik ke mimbar. Ia membuka kertas pidatonya, melihatnya, lalu melipatnya lagi."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 22.44,
+    "selesai": 25.84,
+    "en": "\"This piece of paper says I'm this year's top graduate.\"",
+    "id": "\"Di kertas ini tertulis lulusan terbaik tahun ini namaku.\""
+   },
+   {
+    "panel": [
+     "W4"
+    ],
+    "mulai": 26.34,
+    "selesai": 30.35,
+    "en": "\"Everyone on this field knows that isn't true. So do I.\"",
+    "id": "\"Semua yang ada di lapangan ini tahu itu nggak benar. Aku juga tahu.\""
+   },
+   {
+    "panel": [
+     "H6"
+    ],
+    "mulai": 31.15,
+    "selesai": 34.32,
+    "en": "The applause stopped, not all at once.",
+    "id": "Tepuk tangan berhenti, tidak serempak."
+   },
+   {
+    "panel": [
+     "H6"
+    ],
+    "mulai": 35.06,
+    "selesai": 38.09,
+    "en": "In the front row, Gilang lowered his head.",
+    "id": "Di barisan depan, Gilang menunduk."
+   },
+   {
+    "panel": [
+     "W5"
+    ],
+    "mulai": 39.31,
+    "selesai": 44.47,
+    "en": "\"Since day one we made Karam's life hell, and I let it happen.",
+    "id": "\"Sejak hari pertama kami mengerjai Karam, dan aku membiarkannya."
+   },
+   {
+    "panel": [
+     "W5"
+    ],
+    "mulai": 45.34,
+    "selesai": 48.06,
+    "en": "Yesterday we sabotaged his plane.\"",
+    "id": "Kemarin pesawatnya kami rusak.\""
+   },
+   {
+    "panel": [
+     "W5c"
+    ],
+    "mulai": 48.87,
+    "selesai": 52.95,
+    "en": "\"Only it turned out I was the one flying it.\"",
+    "id": "\"Cuma, ternyata aku yang menerbangkannya.\""
+   },
+   {
+    "panel": [
+     "H7"
+    ],
+    "mulai": 53.93,
+    "selesai": 58.56,
+    "en": "Major Wulan stared straight ahead. Her eyes were shining.",
+    "id": "Mayor Wulan menatap lurus ke depan. Matanya berkaca-kaca."
+   },
+   {
+    "panel": [
+     "B4d"
+    ],
+    "mulai": 59.82,
+    "selesai": 64.82,
+    "en": "\"Karam knew all of that when he turned around. He knew it would cost him everything.\"",
+    "id": "\"Karam tahu semua itu waktu dia belok. Dia tahu dia bakal gugur.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 65.98,
+    "selesai": 67.47,
+    "en": "\"And he still came to get me.\"",
+    "id": "\"Dan dia tetap datang menjemputku.\""
+   },
+   {
+    "panel": [
+     "H8"
+    ],
+    "mulai": 68.62,
+    "selesai": 71.8,
+    "en": "\"That's enough, Raka. Come down from there.\"",
+    "id": "\"Cukup, Raka. Turun dari situ.\""
+   },
+   {
+    "panel": [
+     "CK"
+    ],
+    "mulai": 73.46,
+    "selesai": 77.59,
+    "en": "Raka's hand went up to that collar, always too tight,",
+    "id": "Tangan Raka naik ke kerah yang terlalu kencang itu,"
+   },
+   {
+    "panel": [
+     "CK"
+    ],
+    "mulai": 78.35,
+    "selesai": 79.4,
+    "en": "and undid the button.",
+    "id": "dan membuka kancingnya."
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 80.81,
+    "selesai": 83.28,
+    "en": "\"I'm sorry, Dad. Not this time.\"",
+    "id": "\"Maaf, Yah. Kali ini nggak bisa.\""
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 84.72,
+    "selesai": 89.19,
+    "en": "He laid the top graduate's ribbon on the podium, and stepped down.",
+    "id": "Ia menaruh pita lulusan terbaik itu di mimbar, lalu turun."
+   },
+   {
+    "panel": [
+     "B7b"
+    ],
+    "mulai": 90.17,
+    "selesai": 92.21,
+    "en": "The cadets stepped aside to let him through.",
+    "id": "Kadet-kadet menyingkir, membuka jalan."
+   },
+   {
+    "panel": [
+     "B8"
+    ],
+    "mulai": 93.36,
+    "selesai": 97.75,
+    "en": "Those boots that once stood like pillars stopped in front of Bayu's.",
+    "id": "Sepatu bot yang dulu berjajar seperti pilar itu, berhenti di depan sepatu Bayu."
+   },
+   {
+    "panel": [
+     "B8b",
+     "B2b"
+    ],
+    "mulai": 98.78,
+    "selesai": 103.42,
+    "en": "\"If anyone deserves a salute today, he's standing right there at the back.",
+    "id": "\"Kalau ada yang pantas diberi hormat hari ini, orangnya berdiri di belakang sana."
+   },
+   {
+    "panel": [
+     "S1"
+    ],
+    "mulai": 104.24,
+    "selesai": 106.14,
+    "en": "Salute, for Karam!\"",
+    "id": "Hormat untuk Karam!\""
+   },
+   {
+    "panel": [
+     "S2",
+     "S2b",
+     "S2c",
+     "S2d"
+    ],
+    "mulai": 107.54,
+    "selesai": 113.75,
+    "en": "Togar saluted. Then Gilang, in tears. Then Major Wulan.",
+    "id": "Togar memberi hormat. Lalu Gilang, sambil menangis. Lalu Mayor Wulan."
+   },
+   {
+    "panel": [
+     "S4"
+    ],
+    "mulai": 114.7,
+    "selesai": 115.18,
+    "en": "\"Karam! Karam! Karam!\"",
+    "id": "\"Karam! Karam! Karam!\""
+   },
+   {
+    "panel": [
+     "S3"
+    ],
+    "mulai": 119.01,
+    "selesai": 123.69,
+    "en": "Sekar elbowed him, laughing. Her cheeks were wet.",
+    "id": "Sekar menyikutnya sambil tertawa. Pipinya basah."
+   },
+   {
+    "panel": [
+     "S5"
+    ],
+    "mulai": 124.64,
+    "selesai": 127.82,
+    "en": "Slowly, Bayu returned the salute.",
+    "id": "Pelan-pelan, Bayu membalas hormat itu."
+   },
+   {
+    "panel": [
+     "W6"
+    ],
+    "mulai": 129.02,
+    "selesai": 130.19,
+    "en": "Raka smiled.",
+    "id": "Raka tersenyum."
+   },
+   {
+    "panel": [
+     "S6"
+    ],
+    "mulai": 130.93,
+    "selesai": 132.94,
+    "en": "Then the smile was gone.",
+    "id": "Lalu senyumnya hilang."
+   },
+   {
+    "panel": [
+     "S7"
+    ],
+    "mulai": 134.03,
+    "selesai": 137.45,
+    "en": "The shouting stopped. The wind died.",
+    "id": "Teriakan berhenti. Angin mati."
+   },
+   {
+    "panel": [
+     "S7"
+    ],
+    "mulai": 138.43,
+    "selesai": 141.65,
+    "en": "One by one, every face looked up.",
+    "id": "Satu per satu, semua wajah mendongak."
+   },
+   {
+    "panel": [
+     "S8"
+    ],
+    "mulai": 143.1,
+    "selesai": 147.9,
+    "en": "\"Bayu... look up. That's not a cloud, is it?\"",
+    "id": "\"Yu... coba lihat ke atas. Itu bukan awan, kan?\""
+   },
+   {
+    "panel": [
+     "BB"
+    ],
+    "mulai": 149.58,
+    "selesai": 151.83,
+    "en": "A shadow crept across the field,",
+    "id": "Sebuah bayangan merayap melintasi lapangan,"
+   },
+   {
+    "panel": [
+     "BB"
+    ],
+    "mulai": 152.8,
+    "selesai": 155.12,
+    "en": "swallowing row after row.",
+    "id": "menelan barisan demi barisan."
+   }
+  ]
+ }
+}
