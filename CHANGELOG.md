@@ -4,6 +4,12 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Narator bahasa Inggris (untuk dicoba, belum dinilai pemilik game)
+- Kalau game memakai bahasa Inggris, ke-21 cutscene bersuara Inggris dengan subtitle Inggris. Bahasa Indonesia tidak berubah.
+- Gambarnya sama persis. Jam suara Inggris dipetakan ke jam gambar di tiap panel dan kalimat, dan lajunya berubah halus, jadi gerak yang sudah disetujui tidak diubah.
+- Hanya suara bahasa yang dipilih yang diunduh. Mengganti bahasa di tengah cutscene langsung mengubah teksnya; suaranya ikut mulai cutscene berikutnya.
+- Satu adegan bisa diganti rekamannya tanpa menyentuh yang lain: `python3 tools/suara-en.py --dari <branch> 1.2-buka`.
+
 ### Bidikan 1.2 yang mudah dilihat dan tidak lepas, dan layar penuh di HP
 - Pointer kamera atas di 1.2 digambar ulang: lebih besar, tebal, dan bergaris tepi gelap. Hijau dengan garis silang saat mengunci, jingga saat sasarannya tertutup kabut. Yang lama tidak kelihatan di pasir dan kabut.
 - Bidikan menempel ke tanah, bukan ke layar. Saat jari diam atau dilepas ia tinggal di tempatnya, dan mengikuti sasaran yang terkunci (rakit dan kereta juga) sampai pemain menggesernya. Di Ace ia ikut bergerak tanpa ditarik ke tengah.

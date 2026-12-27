@@ -497,3 +497,12 @@ Totalnya 225 MB, 62 MB di antaranya delapan cutscene baru. Diunduh per adegan.
 Pilot lama yang menggeser terus-menerus hasilnya setara dengan sebelumnya, kecuali "gegabah" (menembak menembus kabut) yang di Pilot turun dari 9 menjadi 0 dari 12. Layar penuh, keluar, masuk lagi, ditolak, tegak, dan ukuran 800x280 serta 740x235 diuji otomatis. Di tiruan claude.ai layar penuh jalan, pengunci arah ditolak.
 
 **Belum diuji.** HP sungguhan: layar penuh di Chrome Android dan di aplikasi Claude, poni kamera, dan rasa geseran jari.
+
+### Narator bahasa Inggris (2026-12-27)
+**Yang dibuat.** `tools/suara-en.py`, pemetaan jam di `manga-gerak.ts`, dan `tools/suara.cjs`. Cara kerja dan cara mengganti satu kalimat ada di `docs/bahan/README.md`. Rekamannya dari d6e64b6.
+
+**Diuji.** Ke-21 cutscene diputar sampai habis dalam kedua bahasa: rekaman terdengar sampai ujung, subtitle di kalimatnya, gambar tidak mundur atau melompat, dan hanya suara satu bahasa yang diunduh. Halaman menjadi 433 berkas dan 220 MB.
+
+**Tempo paling berbeda.** Panel G9 di penutup 1.2 ("The amber one was his.") bergerak 2,5 kali lebih cepat, karena kalimat Inggrisnya 2,3 detik dan aslinya 5,7. Panel N6 di tengah 2.1 dua kali lebih cepat.
+
+**Belum.** Penilaian pemilik game atas rekamannya, dan uji di HP sungguhan.

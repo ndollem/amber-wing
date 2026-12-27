@@ -31,6 +31,7 @@ for (const [nama, c] of Object.entries(d.cutscene)) {
   for (const x of p.audio) { mkdirSync(dirname(join(ke, x.berkas)), { recursive: true }); cpSync(join(asal, x.berkas), join(ke, x.berkas)) }
   tulis(c.paket, JSON.stringify(p)); lama += a; baru += b; console.log(nama.padEnd(11), mb(a), '->', mb(b), 'MB')
 }
+for (const f of Object.keys(d.bahan)) if (f.includes('/en/') || f === d.suara?.en) { mkdirSync(dirname(join(ke, f)), { recursive: true }); cpSync(join(asal, f), join(ke, f)) } // narator bahasa lain
 mkdirSync(join(ke, 'manga/gerak'), { recursive: true }); cpSync(join(asal, 'manga/gerak/pemutar.js'), join(ke, 'manga/gerak/pemutar.js'))
 const semua = f => readdirSync(f).flatMap(x => (statSync(join(f, x)).isDirectory() ? semua(join(f, x)) : [join(f, x)]))
 d.bahan = Object.fromEntries(semua(ke).map(f => [relative(ke, f), [createHash('sha256').update(readFileSync(f)).digest('hex'), statSync(f).size]])); tulis('manga/daftar-cutscene.json', JSON.stringify(d))

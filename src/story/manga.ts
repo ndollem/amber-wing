@@ -6,7 +6,7 @@ import { setCutscenePlayer, type CutsceneHost } from './cutscene'
 import { LINES, type Code } from './naskah.gen'
 import { spokenIn } from './ucapan'
 import { at, readList, type Versi } from './bahan'
-import { fetchGerak, prepareGerak, showGerak, warmGerak } from './manga-gerak'
+import { fetchGerak, prepareGerak, showGerak, warmGerak, setSuara } from './manga-gerak'
 import { late, makeClock, sound } from './manga-jam'
 import { covers, panelAt, shotAt, subtitleAt, type Daftar, type Panel, type Titik } from './manga-kamera'
 
@@ -16,8 +16,8 @@ let list: Daftar | null = null
 /** baca daftarnya sekali; tanpa daftar (atau dibuka dari berkas lokal) semua adegan memakai teks */
 export async function loadManga() {
   if (list) return
-  const d = await readList<Daftar & { bahan?: Versi }>(LIST); if (d?.versi !== 1) return
-  list = d; const at = (id: string) => { const a = d.cutscene[id]; return a?.siap && (a.paket || !a.gerak) ? a : null }; setCutscenePlayer(h => { const a = at(h.id); return !a ? null : a.paket ? showGerak(h, a.paket) : show(h, d) }, id => !!at(id))
+  const d = await readList<Daftar & { bahan?: Versi; suara?: { en?: string } }>(LIST); if (d?.versi !== 1) return
+  list = d; setSuara(d.suara); const at = (id: string) => { const a = d.cutscene[id]; return a?.siap && (a.paket || !a.gerak) ? a : null }; setCutscenePlayer(h => { const a = at(h.id); return !a ? null : a.paket ? showGerak(h, a.paket) : show(h, d) }, id => !!at(id))
 }
 
 /** unduh ke HP saja, untuk adegan yang masih jauh. Selesai saat semuanya ada */

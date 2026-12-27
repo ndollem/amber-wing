@@ -63,3 +63,10 @@ Suara dan data tidak ikut dipadatkan (24 MB). Diukur pada 10 panel yang paling r
 Contoh: `banding-wajah.webp`, `banding-garis.webp`, dan `banding-gelap.webp`, diambil di dalam game (`tools/banding-padat.cjs`) lalu diperbesar dua kali. Kolomnya asli, setia, halus.
 
 Kenapa **setia**: warna garis tipis tetap sama, dan tempatnya cukup untuk Fase 3. Pada **halus** dan **padat**, garis tepi biru tua menjadi kecokelatan dan garis jingga tipis memudar, karena WebP bermutu biasa menyimpan warna pada separuh ukuran gambar.
+
+## Narator bahasa Inggris
+- Rekamannya di cabang `claude/keen-heisenberg-2cgkxw` (d6e64b6), folder `en/vo` tiap misi. Belum dinilai pemilik game.
+- `python3 tools/suara-en.py --dari <branch>` dijalankan sesudah `tools/ambil-manga.py`. Hasilnya 22 mp3 dan satu `manga/suara-en.json`: rekaman, panjang, keras suara, waktu tiap kalimat, dan `waktu`, yaitu pasangan detik suara dan detik gambar.
+- Pemutarnya (`petakan()` di `src/story/manga-gerak.ts`) memutar jam Inggris dan mencari detik gambarnya. Panel mulai tepat di kalimatnya. Titik kalimat yang membuat gambar bergerak di bawah 0,6 atau di atas 1,7 kali laju asli dibuang; subtitle tetap memakai waktu rekamannya.
+- **Mengganti satu kalimat:** perbarui mp3 dan `waktu-baris.json` di cabang rekaman, jalankan `python3 tools/suara-en.py --dari <branch> 1.2-buka`, lalu `node tools/padatkan.mjs setia` dan `npm run halaman`. Yang berubah di HP pemain hanya mp3 itu dan `suara-en.json`. Alatnya menolak kalau kalimat rekaman tidak sama dengan subtitle.
+- Uji: `node tools/suara.cjs en` dan `node tools/suara.cjs id` memutar semua cutscene sampai habis. `node tools/misi.cjs <dir> narator` menguji ganti bahasa, lompat, dan jeda.

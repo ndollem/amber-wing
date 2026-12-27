@@ -2,7 +2,7 @@
 // Mesin gambarnya milik sesi manga (manga/gerak/pemutar.js) dan dipakai apa adanya. Ia diambil bersama bahannya oleh tools/ambil-manga.py,
 // jadi gerak atau transisi baru di sana langsung berlaku tanpa mengubah game. Berkas ini hanya mengurus waktu, suara, teks, dan kegagalan.
 import { tertahan } from '../layar'
-import { currentLang, t } from '../i18n'
+import { currentLang, t, type Lang } from '../i18n'
 import { hiss, hush } from '../sound'
 import { logo } from '../logo'
 import type { CutsceneHost } from './cutscene'
@@ -13,6 +13,8 @@ interface PanelGerak { kode: string; mulai: number; selesai: number; subtitle: {
 /** dibuat tools/ambil-manga.py dari gerak.json dan daftar-cutscene.json */
 export interface Paket { mesin: string; lama: number; gambar: Record<string, string>; /** gambar-gambarnya digabung: tiap isi = [nama, mulai, panjang] di dalam berkasnya */ kotak?: { berkas: string; besar: number; isi: [string, number, number][] }[]; audio: { berkas: string; mulai: number }[]; /** keras suara narator, 20 angka per detik */ amplop: number[]; panel: PanelGerak[] }
 interface Mesin { siap: Promise<unknown>; /** mengembalikan nomor panel yang digambar */ gambar(panel: PanelGerak[], t: number): number }
+/** narator bahasa lain untuk adegan yang sama. Gambarnya tidak berubah: `waktu` memetakan detik suara ke detik gambar. Dibuat tools/suara-en.py */
+interface Suara { audio: { berkas: string; mulai: number }[]; lama: number; amplop: number[]; /** [detik suara, id, en] */ baris: [number, string, string][]; waktu: [number, number][] }
 type BuatMesin = (kanvas: HTMLCanvasElement, gambar: Record<string, string>, amplop: number[]) => Mesin
 
 /** bagian ukuran kanvas saat gambarnya tersendat, bertahap */
@@ -29,6 +31,21 @@ function engine(src: string) {
   return p
 }
 
+// --- suara menurut bahasa. Hanya bahasa yang sedang dipilih yang diunduh; ganti bahasa berlaku di adegan berikutnya
+let lain: Partial<Record<Lang, string>> = {}, others: Partial<Record<Lang, Promise<Record<string, Suara>>>> = {}; const ready = new Map<string, Suara>()
+/** letak daftar suara tiap bahasa, dari daftar cutscene. Bahasa yang tidak ada di sini memakai suara Indonesia */
+export const setSuara = (s: Partial<Record<Lang, string>> = {}) => { lain = s; others = {}; ready.clear() }
+async function voiceOf(src: string, lang: Lang, now: boolean) {
+  const f = lain[lang]; if (!f) return null
+  const all = await (others[lang] ??= get(f, now).then(async b => JSON.parse(await b.text()) as Record<string, Suara>).catch(e => { delete others[lang]; throw e })), v = all[src]; if (v) ready.set(`${lang} ${src}`, v); return v ?? null
+}
+/** jam suara ke jam gambar: lewat semua titik, dan lajunya berubah halus di antara titik, supaya gerak tidak tersentak di batas panel */
+export function petakan(titik: [number, number][]) {
+  const n = titik.length, d = titik.slice(1).map((p, i) => (p[1] - titik[i][1]) / (p[0] - titik[i][0])), m = titik.map((_, i) => { if (!i) return d[0]; if (i === n - 1) return d[n - 2]; const a = titik[i][0] - titik[i - 1][0], b = titik[i + 1][0] - titik[i][0]; return (3 * (a + b)) / ((2 * b + a) / d[i - 1] + (b + 2 * a) / d[i]) }) // rata-rata harmonik: tidak pernah mundur
+  const ke = (t: number) => { if (t <= titik[0][0]) return titik[0][1]; if (t >= titik[n - 1][0]) return titik[n - 1][1] + t - titik[n - 1][0]; let i = 0; while (titik[i + 1][0] <= t) i++; const h = titik[i + 1][0] - titik[i][0], u = (t - titik[i][0]) / h, v = u * u, w = v * u; return (2 * w - 3 * v + 1) * titik[i][1] + (w - 2 * v + u) * h * m[i] + (3 * v - 2 * w) * titik[i + 1][1] + (w - v) * h * m[i + 1] }
+  return { ke, /** detik suara saat gambarnya sampai di g */ dari(g: number) { let a = titik[0][0], b = titik[n - 1][0]; if (g <= titik[0][1]) return a; for (let k = 0; k < 40; k++) { const c = (a + b) / 2; if (ke(c) < g) a = c; else b = c } return b } }
+}
+
 const asData = (b: Blob) => new Promise<string>((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result as string); r.onerror = () => no(r.error); r.readAsDataURL(b) })
 const load = (url: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('gambar')); i.src = url })
 const packs = new Map<string, Paket>()
@@ -39,10 +56,10 @@ function pack(src: string, now: boolean) {
   w = get(src, now).then(async b => { const p = JSON.parse(await b.text()) as Paket; if (reading.get(src) === w) packs.set(src, p); return p }); reading.set(src, w); w.catch(() => reading.delete(src)); return w
 }
 /** semua berkas sebuah adegan, sejauh yang sudah diketahui */
-const files = (src: string) => { const p = packs.get(src); return p ? [src, p.mesin, ...p.audio.map(a => a.berkas), ...(p.kotak?.map(k => k.berkas) ?? [])] : [src] }
+const files = (src: string, lang: Lang = currentLang()) => { const p = packs.get(src), v = ready.get(`${lang} ${src}`), f = lain[lang]; return p ? [src, p.mesin, ...(f ? [f] : []), ...(v ?? (f ? { audio: [] } : p)).audio.map(a => a.berkas), ...(p.kotak?.map(k => k.berkas) ?? [])] : [src] }
 
 /** unduh saja, lalu lepaskan dari memori: untuk adegan yang masih jauh */
-export async function fetchGerak(src: string) { await pack(src, false); for (const f of files(src)) await get(f, false); release(files(src), true) }
+export async function fetchGerak(src: string) { await pack(src, false); await voiceOf(src, currentLang(), false); for (const f of files(src)) await get(f, false); release(files(src), true) }
 
 /** gambar yang sudah dibongkar. Disimpan supaya browser tidak mengurainya dua kali */
 const images = new Map<string, HTMLImageElement[]>(), warm = new Map<string, Promise<void>>()
@@ -62,33 +79,35 @@ async function unbox(src: string, p: Paket, list: HTMLImageElement[]) {
   }))
 }
 /** lepaskan sebuah adegan dari memori. Kalau diputar lagi, diambil dari simpanan HP */
-function forgetImages(src: string, p: Paket) { release(files(src).filter(f => f !== p.mesin)); images.delete(src); warm.delete(src); hot.delete(src); packs.delete(src); reading.delete(src); if (p.kotak) for (const k in p.gambar) { if (p.gambar[k].startsWith('blob:')) URL.revokeObjectURL(p.gambar[k]); p.gambar[k] = '' } }
+function forgetImages(src: string, p: Paket) { release([...files(src, 'id'), ...files(src, 'en')].filter(f => f !== p.mesin && !Object.values(lain).includes(f))); images.delete(src); warm.delete(src); hot.delete(src); packs.delete(src); reading.delete(src); if (p.kotak) for (const k in p.gambar) { if (p.gambar[k].startsWith('blob:')) URL.revokeObjectURL(p.gambar[k]); p.gambar[k] = '' } }
 
 /** tahap 1, jauh sebelum adegannya: ambil semua berkasnya */
 export const warmGerak = (src: string) => fetchAll(src).catch(() => {})
 function fetchAll(src: string) {
   let w = warm.get(src); if (w) return w
   w = (async () => {
-    const p = await pack(src, hot.has(src)), list: HTMLImageElement[] = []; images.set(src, list); for (const f of files(src)) void get(f, hot.has(src))
+    const p = await pack(src, hot.has(src)); await voiceOf(src, currentLang(), hot.has(src)); const list: HTMLImageElement[] = []; images.set(src, list); for (const f of files(src)) void get(f, hot.has(src))
     if (p.kotak) await unbox(src, p, list); else await Promise.all(Object.values(p.gambar).map(async f => { list.push(await load(f)) }))
   })()
   warm.set(src, w); w.catch(() => { if (warm.get(src) === w) { warm.delete(src); images.delete(src) } }); return w
 }
 /** pemain akan segera melihat adegan ini: dahulukan */
 function hurry(src: string) { hot.add(src); for (const f of files(src)) void get(f) }
-interface Siap { p: Paket; m: Mesin; voices: HTMLAudioElement[]; canvas: HTMLCanvasElement; life: AbortController }
-let next: { src: string; life: AbortController; made: Promise<Siap> } | null = null
+interface Siap { p: Paket; /** null = suara Indonesia, jam gambar dan jam suara sama */ v: Suara | null; m: Mesin; voices: HTMLAudioElement[]; canvas: HTMLCanvasElement; life: AbortController }
+let next: { src: string; lang: Lang; life: AbortController; made: Promise<Siap> } | null = null
 /** tahap 2, sesaat sebelum adegannya: mesin gambar dan suaranya disiapkan, supaya adegan bisa dimulai seketika. Hanya satu yang disiapkan pada satu waktu */
 export function prepareGerak(src: string) {
-  if (next?.src === src) return next.made
+  const lang = currentLang(); if (next?.src === src && next.lang === lang) return next.made
   dropGerak(); const life = new AbortController(), canvas = document.createElement('canvas'); canvas.className = 'mg-gerak'
   const made = (async () => {
-    hurry(src); const p = await pack(src, true); hurry(src); await fetchAll(src); await Promise.all((images.get(src) ?? []).map(i => i.decode().catch(() => {}))) // diurai di luar jalur utama, supaya jet tidak tersendat
+    hurry(src); const p = await pack(src, true), v = await voiceOf(src, lang, true); hurry(src); await fetchAll(src); await Promise.all((images.get(src) ?? []).map(i => i.decode().catch(() => {}))) // diurai di luar jalur utama, supaya jet tidak tersendat
     const make = await engine(p.mesin); if (life.signal.aborted) throw new Error('dibatalkan')
-    const m = make(canvas, p.gambar, p.amplop), [voices] = await Promise.all([Promise.all(p.audio.map(a => sound(a.berkas, life.signal))), m.siap]); return { p, m, voices, canvas, life }
+    const m = make(canvas, p.gambar, v ? amplopGambar(v, p.lama) : p.amplop), [voices] = await Promise.all([Promise.all((v ?? p).audio.map(a => sound(a.berkas, life.signal))), m.siap]); return { p, v, m, voices, canvas, life }
   })()
-  const mine = { src, life, made }; next = mine; made.catch(() => { if (next === mine) next = null }); return made
+  const mine = { src, lang, life, made }; next = mine; made.catch(() => { if (next === mine) next = null }); return made
 }
+/** keras suara bahasa lain, disusun menurut jam gambar: mulut dan cahaya yang mengikutinya tetap pas */
+function amplopGambar(v: Suara, lama: number) { const { dari } = petakan(v.waktu); return Array.from({ length: Math.ceil(lama * 20) + 2 }, (_, k) => v.amplop[Math.round(dari(k / 20) * 20)] ?? 0) }
 const free3D = (c: HTMLCanvasElement) => c.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext()
 /** lepaskan yang sudah disiapkan tetapi tidak jadi diputar */
 export function dropGerak() { const n = next; next = null; if (!n) return; n.life.abort(); n.made.then(s => free3D(s.canvas), () => {}) }
@@ -112,7 +131,7 @@ export async function showGerak({ root, signal, free, stay, strict, skip }: Cuts
   const stage = document.createElement('div'), text = document.createElement('p'), title = document.createElement('p'), wait = document.createElement('p')
   stage.className = 'mg-stage'; text.className = 'mg-text'; wait.className = 'mg-text mg-wait'; title.className = 'mg-title'; root.className += ' mg'; title.append(logo()); title.style.opacity = '0'; root.append(stage, wait)
   // bahannya bisa puluhan MB: tunggu selama unduhannya masih maju. Kalau putus, pemain yang memilih: coba lagi, baca teksnya, atau lewati
-  const { p, m, voices, canvas, life } = await new Promise<Siap>((ok, no) => {
+  const { p, v, m, voices, canvas, life } = await new Promise<Siap>((ok, no) => {
     const t0 = performance.now(), bar = document.createElement('i'), note = document.createElement('div'), says = document.createElement('p'), row = document.createElement('div'), label = document.createElement('span'); bar.className = 'mg-bar'; note.className = 'mg-net'; note.hidden = true; row.className = 'mg-row'; let mood = '', lang = ''
     const button = (f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.addEventListener('pointerdown', e => e.stopPropagation()); b.addEventListener('click', e => { e.stopPropagation(); f() }); row.append(b); return b }
     const redo = button(() => { retry(files(src)); mood = '' }), read = button(() => no(new Error('pemain memilih teks'))), pass = button(skip); redo.className = 'go'; note.append(says, row); wait.append(label, bar)
@@ -140,11 +159,12 @@ export async function showGerak({ root, signal, free, stay, strict, skip }: Cuts
     life.abort(); free3D(canvas); forgetImages(src, p)
   })
   let lost = false; canvas.addEventListener('webglcontextlost', () => { lost = true }, { signal })
-  const clock = makeClock({ root, signal, voices, audio: p.audio, panel: p.panel, lama: p.lama, free })
+  const jam = v && petakan(v.waktu), lama = v?.lama ?? p.lama, clock = makeClock({ root, signal, voices, audio: (v ?? p).audio, panel: jam ? p.panel.map(q => ({ mulai: q.mulai ? jam.dari(q.mulai) + 0.005 : 0 })) : p.panel, lama, free })
+  /** detik gambar sekarang */ const detik = () => (jam ? jam.ke(clock.t) : clock.t)
   const draw = () => {
-    const t = clock.t, i = m.gambar(p.panel, Math.min(t, p.lama - 0.01)), q = p.panel[i], u = q.judul ? t - q.mulai - q.judul.t : -1
+    const t = detik(), i = m.gambar(p.panel, Math.min(t, p.lama - 0.01)), q = p.panel[i], u = q.judul ? t - q.mulai - q.judul.t : -1
     title.style.opacity = String(Math.min(1, Math.max(0, u / 0.9)))
-    const line = u >= 0 ? '' : q.subtitle.filter(s => s.mulai <= t).pop()?.[currentLang()] ?? ''; if (text.textContent !== line) text.textContent = line
+    const line = u >= 0 || !q.subtitle.length ? '' : v ? v.baris.filter(s => s[0] <= clock.t + 0.02).pop()?.[currentLang() === 'id' ? 1 : 2] ?? '' : q.subtitle.filter(s => s.mulai <= t).pop()?.[currentLang()] ?? ''; if (text.textContent !== line) text.textContent = line
   }
   const still = new URLSearchParams(location.search).get('detik'); if (still !== null) { clock.freeze(Number(still)); stage.style.transition = 'none'; stage.classList.add('on'); draw(); document.body.dataset.ready = JSON.stringify({ t: Number(still) }); return new Promise<void>(() => {}) }
   // HP yang tidak kuat: gambar di kanvas yang lebih kecil lalu dibesarkan. Mesinnya mengikuti ukuran kanvas, jadi susunan gambarnya tetap sama
@@ -158,9 +178,9 @@ export async function showGerak({ root, signal, free, stay, strict, skip }: Cuts
   await new Promise<void>((done, fail) => {
     signal.addEventListener('abort', () => done())
     requestAnimationFrame(function frame(now) {
-      if (signal.aborted) return; clock.tick(now); hiss(document.hidden || tertahan() ? 0 : hissAt(p.panel, clock.t)); root.dataset.t = clock.t.toFixed(2); if (clock.t >= p.lama + 0.4) return done()
+      if (signal.aborted) return; clock.tick(now); hiss(document.hidden || tertahan() ? 0 : hissAt(p.panel, detik())); root.dataset.t = clock.t.toFixed(2); root.dataset.g = detik().toFixed(2); if (clock.t >= lama + 0.4) return done()
       // kartu grafis kehabisan memori di tengah jalan: suara tetap jalan, dan adegan tidak pernah membuat pemain terjebak
-      try { if (!lost) draw(); pace(now) } catch (e) { failed = true; return fail(Object.assign(new Error(String(e)), { heard: p.panel.flatMap(q => q.subtitle).filter(s => s.mulai <= clock.t).map(s => s.id) })) }
+      try { if (!lost) draw(); pace(now) } catch (e) { failed = true; return fail(Object.assign(new Error(String(e)), { heard: p.panel.flatMap(q => q.subtitle).filter(s => s.mulai <= detik()).map(s => s.id) })) }
       requestAnimationFrame(frame)
     })
   })
