@@ -40,14 +40,12 @@ export function load(host: MissionHost): MissionStage | null {
   const raka = makeJet(scene, uniforms, 'walet', WALET.raka); raka.group.scale.setScalar(BESAR); raka.reticle.visible = false
   // bantalan udara dan percikan airnya: satu untuk pemain, satu untuk Raka
   const alas = ([[jet, WALET.bayu], [raka, WALET.raka]] as const).map(([j, color]) => { const w = waletAir(uniforms, color, false), c = ciprat(scene, uniforms); j.group.add(w.root); c.scale.setScalar(BESAR); c.visible = w.root.visible = false; return { w, c, at: j.group } }); rig.renderer.compile(scene, rig.camera) // disusun sekarang, supaya tidak tersendat saat bantalan pertama kali muncul
-  let wakeT = 0
   function mendarat(dt: number) {
-    const at = run.phase === 'laguna'; lift = Math.max(0, lift - dt / 2.6); const puff = at && (wakeT -= dt) < 0; if (puff) wakeT = 0.11
+    const at = run.phase === 'laguna'; lift = Math.max(0, lift - dt / 2.6);
     alas.forEach(({ w, c, at: g }, i) => {
       const k = run.turun[i], p = sikap(at ? k : 0); if (!at) p.kembang = p.pintu = smooth(0, 1, lift); w.root.visible = p.kembang > 0.01; if (w.root.visible) w.atur(p)
       c.visible = at && p.ciprat > 0.02; if (!c.visible) return
       const y = i ? run.raka.yaw : run.f.yaw; c.position.set(g.position.x, 0, g.position.z); c.rotation.y = y; c.u.uKuat.value = p.ciprat; c.u.uTitik.value.set(1.9, 0, p.ciprat > 0.8 ? 2.2 : -3, 1)
-      if (puff) for (const s of [-1, 1]) fx.wake(g.position.x + Math.cos(y) * 3 * s + Math.sin(y) * 12, g.position.z - Math.sin(y) * 3 * s + Math.cos(y) * 12)
     })
   }
   const rings: Record<string, ReturnType<typeof makeRing>> = {}, ringOf = () => (rings[run.level] ??= (() => { const r = makeRing(uniforms, run.tune); r.ring.frustumCulled = false; r.ring.renderOrder = 12; r.ring.visible = false; scene.add(r.ring); return r })())

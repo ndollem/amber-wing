@@ -4,7 +4,14 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
-### Desain laguna 2.3 (disetujui, belum dipasang di game)
+### Laguna 2.3 terpasang di game
+- Kedua Walet mendarat dilihat dekat dari samping: bantalannya mengembang, menyentuh air, lalu terapung dengan mesin diredam. Setelah itu desa terlihat dari jauh, dari bawah ceruk.
+- Sesudah armada naik, keduanya lepas landas dan bantalannya mengempis masuk ke badan. Kalau adegannya dilewati, bantalannya mengempis di awal pelarian.
+- Gubuk, anak, dan sosok kaca dari dekat tidak lagi ada di adegan 3D. Dialognya tetap di radio, di atas desa dari jauh, sampai cutscene `2.3-tengah` jadi.
+- Tempat `2.3-tengah` sudah disiapkan: ia diputar sesudah desa dari jauh, menggantikan dialog radio dan naiknya armada, lalu permainan langsung lanjut ke pelarian. Kalau gagal dimuat, adegan 3D diteruskan.
+- Adegan laguna menjadi 28 detik, dari 33. Aturan dan kesulitan misi tidak berubah.
+
+### Desain laguna 2.3
 - Permintaan pemilik game: tunjukkan cara Walet mendarat di air dengan teknologi yang masuk akal, dan perbaiki bentuk alien serta desanya.
 - Walet: bantalan karet di perut menggembung sendiri saat mendekati air dan menyatu dengan badan, seperti kendaraan amfibi. Usulan pertama dengan kaki dan ski ditolak. Bentuk saat terbang tidak berubah.
 - Percikan air berupa semburan, tetes, dan buih piksel, menggantikan bongkahan yang mirip es. Lebih ringan dari sebelumnya.

@@ -469,3 +469,12 @@ Totalnya 225 MB, 62 MB di antaranya delapan cutscene baru. Diunduh per adegan.
 **Temuan.** Halaman claude.ai memblokir unduhan dari alamat luar. Versi "setia" (selisih warna paling banyak 2 dari 255) mengecilkan gambar dari 200 menjadi 118 MB, jadi Fase 3 bisa muat tanpa alamat luar.
 
 **Belum diuji.** HP sungguhan: simpanan di aplikasi Claude, dan kelancaran terbang saat mengunduh di jaringan seluler.
+
+### Laguna 2.3: pendaratan Walet, desa dari jauh, dan tempat cutscene tengah (2026-12-27)
+**Yang dibuat.** Desain `docs/laguna/` (b633396) dipasang di misi 2.3. Urutan detiknya: mendarat 0 sampai 6, desa dari jauh sampai 18, armada naik sampai 25, lepas landas sampai 28. Tahap mendaratnya dipisah ke `src/laguna/sikap.ts`, supaya aturan misi tetap tanpa DOM.
+
+**Saat cutscene `2.3-tengah` datang.** Cukup masuk ke `daftar-cutscene.json` dengan nama itu. Ia diputar di detik 11, dan dialog `2.3-06` sampai `2.3-08` serta armada 3D otomatis tidak tampil. Lewati saat mendarat langsung membuka cutscenenya.
+
+**Diuji.** Pilot uji semua tingkat (hasilnya setara dengan sebelumnya), sentuh, Lewati, tamat, dan `laguna` di `tools/misi.cjs`, yang meminjam adegan 2.1-tengah untuk menguji tempat cutscenenya dan keadaan gagal dimuat.
+
+**Belum diuji.** HP sungguhan, dan cutscene `2.3-tengah` yang asli karena gambarnya belum ada.

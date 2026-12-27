@@ -1,6 +1,6 @@
 # Laguna, misi 2.3
 
-**Disetujui pemilik game, 2026-12-27.** Berlaku untuk game dan gambar cutscene. Pemasangannya di game dikerjakan di `claude/magical-fermat-294xt9`.
+**Disetujui pemilik game, 2026-12-27.** Berlaku untuk game dan gambar cutscene. Terpasang di misi 2.3: urutannya di `src/story/m23/sneak.ts` (`FILM`), kameranya di `film.ts`.
 
 Penilaian atas usulan pertama: pelampung berkaki ditolak ("kurang canggih dan terlalu ringkih"), diminta pelampung seperti kendaraan amfibi yang menyatu dengan badan dan menggembung otomatis. Gubuk dan anak dari dekat "terlalu kaku" sebagai 3D, dan lebih cocok lewat cutscene. Konsepnya tetap pixel art.
 
