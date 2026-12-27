@@ -64,8 +64,7 @@ export function load(host: MissionHost): MissionStage | null {
   const el = (cls: string, text = '') => { const n = document.createElement('span'); n.className = cls; n.textContent = text; return n }
   const amber = el('ms-amber'), eye = el('ms-eye'), fill = document.createElement('i'), label = document.createElement('b'), road = el('ms-road'), here = document.createElement('i'), tag = el('ms-tag', 'Raka'), wag = el('ms-wag'), skip = document.createElement('button'); tag.style.setProperty('--who', '#e0341f'); eye.append(fill, label); road.append(here)
   const pips = WAG.map(w => { const n = document.createElement('i'); n.textContent = w; wag.append(n); return n }); skip.type = 'button'; skip.className = 'ms-skip'; tombolKecil(skip, 'lewati', 'story.skip'); skip.hidden = true; $('ms-world').replaceChildren(amber, tag, eye, road, wag, skip)
-  // dengan cutscene tengah, Lewati membuka cutscenenya lebih cepat; cutscenenya punya tombol Lewati sendiri
-  const jump = () => { if (run.phase !== 'laguna' || showing || rig.paused) return; radio.clear(); if (panel && run.film < BABAK.panel) run.film = BABAK.panel; else run.skip() }; skip.addEventListener('click', jump, { signal }); addEventListener('keydown', e => { if (e.code === 'Enter' && !e.repeat) jump() }, { signal })
+  const jump = () => { if (run.phase !== 'laguna' || showing || rig.paused) return; radio.clear(); run.skip() }; skip.addEventListener('click', jump, { signal }); addEventListener('keydown', e => { if (e.code === 'Enter' && !e.repeat) jump() }, { signal })
   const hud = $('ms-hud'), film = makeFilm(rig.camera); let hearts: HTMLElement[] = []
   const heard = (codes: Code[]) => (panel ? codes.filter(c => !host.scene.says(PANEL, c)) : codes), v = new THREE.Vector3(), p = new THREE.Vector3()
   const fail = (sec: number) => { failed = true; out = -sec; radio.clear() }
@@ -82,7 +81,7 @@ export function load(host: MissionHost): MissionStage | null {
     lagoon: () => {
       silence(true); radio.clear(); film.begin(run.f.pos); bank = brake = false; input.top = false
     },
-    run: k => { if (panel) rig.ease = 1; else markSeen(FILM); lift = k; silence(false); startMusic(); raka.trailReset(); rig.snap(); rig.clear(); hud.classList.add('on'); say(['2.3-09'], true); msg(t('m23.run'), false, 2.4) },
+    run: k => { if (!panel) markSeen(FILM); lift = k; silence(false); startMusic(); raka.trailReset(); rig.snap(); rig.clear(); hud.classList.add('on'); say(['2.3-09'], true); msg(t('m23.run'), false, 2.4) },
     fire: () => { beepT = 0; inside = false; beep(392, 0.4, 0.05, 523) },
     dodge: () => { flyby(); beep(880, 0.16, 0.05, 1760); buzz(30); rig.shake = Math.max(rig.shake, 0.25) },
     hit: () => { hurtSound(); amberT = 1; rig.shake = 0.8; buzz([120, 50, 160]) },
@@ -102,8 +101,8 @@ export function load(host: MissionHost): MissionStage | null {
     // dua garis putih di air, seperti di naskah
     if ((tickT -= dt) < 0) { tickT = 0.05; if (f.pos.y < 34 && run.phase === 'terbang') for (const [j, y] of [[f.pos, f.yaw], [r.pos, r.yaw]] as const) for (const s of [-1, 1]) fx.wake(j.x + Math.cos(y) * 8 * s, j.z - Math.sin(y) * 8 * s) }
     if (run.phase === 'laguna' && !panel) { if (run.film > BABAK.rem + 2) say(['2.3-06', '2.3-07']); if (run.film > BABAK.toleh + 1) say(['2.3-08'], true) }
-    // cutscene tengah menggantikan dialog dan naiknya armada. Kalau gagal diputar, adegan 3D-nya diteruskan dari sini
-    else if (run.phase === 'laguna' && run.film >= BABAK.panel) { showing = true; void host.scene.play(PANEL).then(ok => { showing = false; if (signal.aborted || run.phase !== 'laguna') return; if (ok) run.skip(); else panel = false }) }
+    // cutscene tengah memuat pendaratan, desa, dialog, dan naiknya armada, jadi di 3D tinggal lepas landasnya. Kalau gagal diputar, seluruh adegan 3D-nya yang tampil
+    else if (run.phase === 'laguna' && run.film < BABAK.armada) { showing = true; void host.scene.play(PANEL).then(ok => { showing = false; if (signal.aborted || run.phase !== 'laguna') return; if (ok) run.lepas(); else panel = false }) }
     const n = run.shot; orb.visible = !!n; if (n) { orb.position.copy(n.pos); if (Math.random() < 0.6) fx.flare(n.pos) }
     if (!!n?.live !== alarm) danger((alarm = !!n?.live))
     if (n?.live) { if ((beepT -= dt) < 0) { beepT = run.now ? 0.075 : Math.min(0.5, Math.max(0.11, n.tti * 0.2)); if (run.now) beep(1760, 0.055, 0.06); else beep(880, 0.05, 0.035) } if (run.now && !inside) { inside = true; buzz(70) } }

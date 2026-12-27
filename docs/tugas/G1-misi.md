@@ -473,10 +473,10 @@ Totalnya 225 MB, 62 MB di antaranya delapan cutscene baru. Diunduh per adegan.
 ### Laguna 2.3: pendaratan Walet, desa dari jauh, dan tempat cutscene tengah (2026-12-27)
 **Yang dibuat.** Desain `docs/laguna/` (b633396) dipasang di misi 2.3. Urutan detiknya: mendarat 0 sampai 6, desa dari jauh sampai 18, armada naik sampai 25, lepas landas sampai 28. Tahap mendaratnya dipisah ke `src/laguna/sikap.ts`, supaya aturan misi tetap tanpa DOM.
 
-**Saat cutscene `2.3-tengah` datang.** Cukup masuk ke `daftar-cutscene.json` dengan nama itu. Ia diputar di detik 11, dan dialog `2.3-06` sampai `2.3-08` serta armada 3D otomatis tidak tampil. Lewati saat mendarat langsung membuka cutscenenya.
+**Cutscene `2.3-tengah` (terpasang, bdec770).** Diputar begitu fase laguna mulai (`film` 0), bukan lagi di detik 11, karena cutscenenya sendiri dibuka dengan pendaratan. Sesudahnya `Sneak.lepas()` melompat ke detik 25,4: lepas landas 3 detik, lalu pelarian. Detik 0 sampai 25 hanya tampil kalau cutscenenya gagal dimuat.
 
 **Dibetulkan sesudahnya.** Bayangan jet melayang 1,5 satuan di atas air dan tampak di depan bantalan. Sekarang menempel di air selama adegan (`jet.rapat`).
 
-**Diuji.** Pilot uji semua tingkat (hasilnya setara dengan sebelumnya), sentuh, Lewati, tamat, dan `laguna` di `tools/misi.cjs`, yang meminjam adegan 2.1-tengah untuk menguji tempat cutscenenya dan keadaan gagal dimuat.
+**Diuji.** Pilot uji semua tingkat (hasilnya setara dengan sebelumnya), sentuh, Lewati, tamat, dan `laguna` di `tools/misi.cjs`, yang menguji cutscene aslinya, sambungan ke lepas landas, dan keadaan gagal dimuat.
 
-**Belum diuji.** HP sungguhan, dan cutscene `2.3-tengah` yang asli karena gambarnya belum ada.
+**Belum diuji.** HP sungguhan.

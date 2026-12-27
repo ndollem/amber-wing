@@ -28,7 +28,7 @@ Kodenya di `src/story/bahan.ts`. Isi cutscenenya tetap gambar, gerak, dan suara,
 `tools/jaringan.cjs` menjalankan server bahan di alamat lain, lalu memperlambat, memutus, dan mengganti versinya. Cara menyiapkannya ada di awal berkas itu.
 
 ## Pemadatan
-**Halaman game memakai versi setia**, dipilih pemilik game pada 2026-12-27. Cara membuatnya: `node tools/padatkan.mjs setia`, lalu `npm run halaman`, yang mengganti isi `dist/manga` saja. `node tools/padatkan.mjs <utuh|setia|halus|padat>` menulis ke `padat/<versi>/`, folder terpisah yang tidak ikut ke git. File asli di cabang manga (commit f1d7e66) tidak disentuh. `public/manga` hanya salinannya, tidak ikut ke git, dan dibuat lagi dengan `tools/ambil-manga.py`.
+**Halaman game memakai versi setia**, dipilih pemilik game pada 2026-12-27. Cara membuatnya: `node tools/padatkan.mjs setia`, lalu `npm run halaman`, yang mengganti isi `dist/manga` saja. `node tools/padatkan.mjs <utuh|setia|halus|padat>` menulis ke `padat/<versi>/`, folder terpisah yang tidak ikut ke git. File asli di cabang manga (commit bdec770) tidak disentuh. `public/manga` hanya salinannya, tidak ikut ke git, dan dibuat lagi dengan `tools/ambil-manga.py`.
 
 | Gambar (MB) | Asli | Utuh | Setia | Halus | Padat |
 |---|---|---|---|---|---|

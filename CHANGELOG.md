@@ -4,12 +4,17 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Cutscene tengah 2.3 Laguna
+- Cutscene Laguna (28 panel, 1 menit 59 detik) terpasang di misi 2.3, diterima pemilik game (sesi manga, bdec770). Ia diputar begitu jet sampai di mulut laguna.
+- Pendaratan, desa, dialog, dan naiknya armada sekarang hanya ada di cutscene. Sesudahnya cuma lepas landas sekitar 3 detik di 3D, lalu pelarian, jadi tidak ada yang tampil dua kali.
+- Adegan 3D yang lengkap, dengan dialog radionya, tetap disimpan sebagai pengganti kalau cutscene gagal dimuat.
+- Halaman game bertambah 13 MB menjadi 196 MB.
+
 ### Laguna 2.3 terpasang di game
 - Kedua Walet mendarat dilihat dekat dari samping: bantalannya mengembang, menyentuh air, lalu terapung dengan mesin diredam. Setelah itu desa terlihat dari jauh, dari bawah ceruk.
 - Sesudah armada naik, keduanya lepas landas dan bantalannya mengempis masuk ke badan. Kalau adegannya dilewati, bantalannya mengempis di awal pelarian.
 - Bayangan kedua Walet jatuh di permukaan air selama adegan ini. Tadinya ia digambar sedikit di atas air, jadi menutupi bantalan dan buih seperti goresan hitam. Bayangan saat terbang tidak berubah.
 - Gubuk, anak, dan sosok kaca dari dekat tidak lagi ada di adegan 3D. Dialognya tetap di radio, di atas desa dari jauh, sampai cutscene `2.3-tengah` jadi.
-- Tempat `2.3-tengah` sudah disiapkan: ia diputar sesudah desa dari jauh, menggantikan dialog radio dan naiknya armada, lalu permainan langsung lanjut ke pelarian. Kalau gagal dimuat, adegan 3D diteruskan.
 - Adegan laguna menjadi 28 detik, dari 33. Aturan dan kesulitan misi tidak berubah.
 
 ### Desain laguna 2.3

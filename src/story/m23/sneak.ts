@@ -15,8 +15,8 @@ export const SEEN = 5
 export const HIDE = { s: LONG - 560, lat: 38 }, AWAY = 7700
 /** titik ulang: s dan arah (1 pergi, -1 pulang) */
 export const FROM: [s: number, dir: 1 | -1][] = [[120, 1], [4900, 1], [8480, 1], [HIDE.s, -1], [10050, -1]]
-/** adegan laguna, detik: kedua Walet terapung, kamera pindah ke desa, cutscene tengah diputar di atasnya (kalau sudah ada), laut mulai terangkat, lepas landas, selesai */
-export const FILM = { apung: 5, rem: 6.2, panel: 11, toleh: 18, armada: 25.4, naik: 28.4 }
+/** adegan laguna, detik: kedua Walet terapung, kamera pindah ke desa, laut mulai terangkat, lepas landas, selesai. Dengan cutscene 2.3-tengah, yang tampil di 3D hanya lepas landasnya: sisanya sudah ada di cutscene */
+export const FILM = { apung: 5, rem: 6.2, toleh: 18, armada: 25.4, naik: 28.4 }
 /** besar jet di gambar */
 export const BESAR = 1.75
 /** salam: Raka mulai mengayun di sini, dan pemain boleh menjawab sampai sebelum persimpangan */
@@ -179,6 +179,8 @@ export class Sneak {
     r.yaw += wrap(b.yaw - r.yaw) * damp(3, dt); r.bank = lerp(r.bank, 0, damp(3, dt)); r.pitch = lerp(r.pitch, b.pitch, damp(4, dt)); r.nod = r.tilt = 0; r.burn = off; this.tilt = lerp(this.tilt, 0, damp(4, dt)); this.seen = Math.max(0, this.seen - dt)
     this.armada = smooth(FILM.toleh, FILM.armada, this.film)
   }
+  /** sesudah cutscene tengah: langsung ke lepas landas */
+  lepas() { if (this.phase === 'laguna') { this.film = FILM.armada + 1e-3; this.turun = [4, 4]; this.armada = 1 } }
   skip() { if (this.phase !== 'laguna') return; const keep = [this.time, this.worst, this.hits, this.missed, this.dodged] as const, k = this.turun[0]; this.reset(this.level, 3); [this.time, this.worst, this.hits, this.missed, this.dodged] = keep; this.safe = 1.5; this.on.run?.(k / 4) }
 
   // --- pulang: tiga kapal mengejar dan bertanya
