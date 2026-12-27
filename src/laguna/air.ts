@@ -21,16 +21,33 @@ export function air(ke: THREE.Object3D, uniforms: Uniforms) {
   return Object.assign(m, { u })
 }
 
-const BUTIR = 190
-/** cipratan dari dua titik sentuh. Tanpa simpanan keadaan: letaknya dihitung dari waktu, jadi bisa digeser maju mundur */
+const BUTIR = 260
+/** Percikan pendaratan: semburan rendah ke samping dan belakang, tetes kecil, dan buih yang tertinggal di permukaan. Semuanya bidang datar menghadap kamera, dua segitiga per butir.
+ * Tanpa simpanan keadaan: letaknya dihitung dari waktu, jadi bisa digeser maju mundur. uTitik = jarak ke samping, tinggi, letak pangkal, ukuran */
 export function ciprat(ke: THREE.Object3D, uniforms: Uniforms) {
-  const g = new THREE.InstancedBufferGeometry(), dasar = new THREE.IcosahedronGeometry(1, 0), biji = new Float32Array(BUTIR * 4); g.setAttribute('position', dasar.getAttribute('position')); g.setAttribute('normal', dasar.getAttribute('normal'))
-  for (let i = 0; i < BUTIR * 4; i++) biji[i] = (Math.sin(i * 127.1 + 3.7) * 43758.5453) % 1; for (let i = 0; i < biji.length; i++) biji[i] = Math.abs(biji[i]); g.setAttribute('aBiji', new THREE.InstancedBufferAttribute(biji, 4)); g.instanceCount = BUTIR
-  const u = { ...uniforms, uKuat: { value: 0 }, uTitik: { value: new THREE.Vector4(2.75, 0, 0, 1) } }, m = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: u,
-    vertexShader: COMMON + /* glsl */ `in vec4 aBiji; uniform float uKuat; uniform vec4 uTitik; out vec3 n, wp, op; out float umur;
-    void main(){ float s = aBiji.x < 0.5 ? -1.0 : 1.0, t = fract(uTime * (0.9 + aBiji.y * 0.5) + aBiji.z); umur = t; float keluar = (0.4 + aBiji.w * 1.7) * s * (aBiji.y > 0.35 ? 1.0 : -0.5);
-      vec3 p = vec3(uTitik.x * s + keluar * t * 2.6, (2.6 + aBiji.w * 3.4) * t * 1.3 * (1.0 - t), uTitik.z + aBiji.z * 1.4 + t * (9.0 + 8.0 * aBiji.y)) * vec3(1.0, uKuat, 1.0); p.y += uTitik.y;
-      float r = (0.12 + 0.75 * sin(t * 2.9)) * (0.35 + aBiji.y * 0.85) * smoothstep(0.0, 0.25, uKuat) * uTitik.w; op = position + aBiji.xyz * 7.0; n = mat3(modelMatrix) * normal; wp = (modelMatrix * vec4(p + position * r * vec3(1.0, 0.8, 1.7), 1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0); }`,
-    fragmentShader: COMMON + FRAG + /* glsl */ `in vec3 n, wp, op; in float umur; out vec4 o; void main(){ if (texture(uBrush, op.xy * 0.03 + op.z * 0.021).g < 0.34 + umur * 0.34) discard; o = vec4(ramp(${c('#7fb9c4')}, ${c('#b9e0dc')}, ${c('#f1f6ec')}, ${c('#ffffff')}, dot(normalize(n), L) * 1.6 + 1.7), 1.0); }` })); m.frustumCulled = false; m.renderOrder = 5; ke.add(m)
-  return Object.assign(m, { u, segitiga: BUTIR * 20 })
+  const g = new THREE.InstancedBufferGeometry(), biji = new Float32Array(BUTIR * 4); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3])
+  for (let i = 0; i < biji.length; i++) biji[i] = Math.abs((Math.sin(i * 127.1 + 3.7) * 43758.5453) % 1)
+  g.setAttribute('aBiji', new THREE.InstancedBufferAttribute(biji, 4)); g.instanceCount = BUTIR
+  const u = { ...uniforms, uKuat: { value: 0 }, uTitik: { value: new THREE.Vector4(1.9, 0, 0, 1) } }, m = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: u, side: THREE.DoubleSide,
+    vertexShader: COMMON + /* glsl */ `in vec4 aBiji; uniform float uKuat; uniform vec4 uTitik; out vec2 q; flat out vec2 acak; flat out float umur, jenis;
+    void main(){
+      float s = fract(aBiji.x * 7.0) < 0.5 ? -1.0 : 1.0; jenis = aBiji.x < 0.3 ? 2.0 : aBiji.x < 0.52 ? 1.0 : 0.0; q = position.xy; acak = aBiji.yz;
+      float t = fract(uTime * (jenis > 1.5 ? 0.55 : 1.0 + aBiji.y * 0.5) + aBiji.z), w = aBiji.w, k = smoothstep(0.0, 0.3, uKuat); umur = t; vec3 p, sisi, atas;
+      if (jenis > 1.5) p = vec3(uTitik.x * s + (w - 0.35) * 2.6 * s * (0.5 + t), 0.12, uTitik.z + 1.0 + t * 17.0); // buih mengapung
+      else if (jenis > 0.5) p = vec3(uTitik.x * s + s * (0.5 + w * 3.4) * t, (3.4 + w * 3.2) * t * (1.0 - t) * 1.5 * uKuat, uTitik.z + t * (5.0 + 7.0 * aBiji.y)); // tetes
+      else p = vec3(uTitik.x * s + s * (0.25 + w * 1.9) * t, (1.5 + w * 2.3) * t * (1.0 - t) * 1.6 * uKuat, uTitik.z + w * 1.6 + t * (7.0 + 6.0 * aBiji.y)); // semburan
+      p.y += uTitik.y; float r = uTitik.w * k * (jenis > 1.5 ? 0.7 + 0.8 * t : jenis > 0.5 ? 0.1 + 0.08 * w : (0.3 + 1.0 * t) * (0.6 + 0.5 * aBiji.y)), besar = length(modelMatrix[0].xyz); vec3 c = (modelMatrix * vec4(p, 1.0)).xyz;
+      if (jenis > 1.5) { sisi = normalize(modelMatrix[0].xyz); atas = normalize(modelMatrix[2].xyz) * 1.9; } else { sisi = vec3(viewMatrix[0].x, viewMatrix[1].x, viewMatrix[2].x) * (jenis > 0.5 ? 1.0 : 1.45); atas = vec3(viewMatrix[0].y, viewMatrix[1].y, viewMatrix[2].y) * (jenis > 0.5 ? 1.0 : 0.8); }
+      gl_Position = projectionMatrix * viewMatrix * vec4(c + (sisi * position.x + atas * position.y) * r * besar, 1.0);
+    }`,
+    fragmentShader: COMMON + FRAG + /* glsl */ `in vec2 q; flat in vec2 acak; flat in float umur, jenis; out vec4 o;
+    void main(){
+      float d = length(q), n = texture(uBrush, q * 0.075 + acak * 5.0).g, m = texture(uBrush, q * 0.16 + acak.yx * 3.0).b, isi;
+      if (jenis > 0.5 && jenis < 1.5) { if (d > 1.0 - umur * 0.3) discard; o = vec4(${c('#f1f6ec')}, 1.0); return; }
+      // makin tua makin berlubang, sampai tinggal serpih buih
+      isi = 1.12 - d * 0.75 - umur * (jenis > 1.5 ? 0.62 : 0.72) + (n - 0.5) * 1.7 + (m - 0.5) * 0.7; if (d > 1.0 || isi < 0.34) discard;
+      float t = jenis > 1.5 ? 0.9 + isi * 1.3 : 1.25 + q.y * 0.95 + (n - 0.5) * 1.6 + isi * 0.5; // atas terang, bawah teduh
+      o = vec4(t < 1.0 ? ${c('#8cc3cb')} : t < 1.75 ? ${c('#c3e3de')} : ${c('#f6faf0')}, 1.0);
+    }` })); m.frustumCulled = false; m.renderOrder = 5; ke.add(m)
+  return Object.assign(m, { u, segitiga: BUTIR * 2 })
 }

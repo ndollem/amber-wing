@@ -4,10 +4,11 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
-### Usulan laguna 2.3 (belum dipasang di game)
+### Desain laguna 2.3 (disetujui, belum dipasang di game)
 - Permintaan pemilik game: tunjukkan cara Walet mendarat di air dengan teknologi yang masuk akal, dan perbaiki bentuk alien serta desanya.
 - Walet: bantalan karet di perut menggembung sendiri saat mendekati air dan menyatu dengan badan, seperti kendaraan amfibi. Usulan pertama dengan kaki dan ski ditolak. Bentuk saat terbang tidak berubah.
-- Sosok kaca disetujui. Desa dibuat ringan dan hanya untuk dilihat dari jauh; rumah dan anak dari dekat masuk cutscene.
+- Percikan air berupa semburan, tetes, dan buih piksel, menggantikan bongkahan yang mirip es. Lebih ringan dari sebelumnya.
+- Desa dibuat ringan dan hanya untuk dilihat dari jauh; rumah dan anak dari dekat masuk cutscene.
 - Halaman yang bisa diputar: `npm run laguna`. Penjelasan dan gambar di `docs/laguna/`.
 
 ### Bahan cutscene: disimpan di HP, dan tahan jaringan putus
