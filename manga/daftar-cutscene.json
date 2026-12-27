@@ -6570,15 +6570,13 @@
    ]
   },
   "2.3-tengah": {
-   "siap": false,
+   "siap": true,
    "gambar_lengkap": true,
    "audio_lengkap": true,
    "gerak": "manga/fase-2/2.3-tengah/gerak.json",
    "waktu_dari_suara": true,
    "lama": 118.6,
-   "catatan": [
-    "belum disetujui pemilik game"
-   ],
+   "catatan": [],
    "audio": [
     {
      "berkas": "manga/fase-2/2.3-tengah/vo/tengah.mp3",
