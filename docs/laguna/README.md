@@ -1,6 +1,6 @@
 # Laguna, misi 2.3
 
-**Usulan kedua, menunggu penilaian pemilik game (2026-12-27).** Belum dipasang di game. Sosok kaca sudah disetujui.
+**Disetujui pemilik game, 2026-12-27.** Berlaku untuk game dan gambar cutscene. Pemasangannya di game dikerjakan di `claude/magical-fermat-294xt9`.
 
 Penilaian atas usulan pertama: pelampung berkaki ditolak ("kurang canggih dan terlalu ringkih"), diminta pelampung seperti kendaraan amfibi yang menyatu dengan badan dan menggembung otomatis. Gubuk dan anak dari dekat "terlalu kaku" sebagai 3D, dan lebih cocok lewat cutscene. Konsepnya tetap pixel art.
 
@@ -27,7 +27,7 @@ Mengikuti `CHARACTERS.md` bagian 4: sembilan kepala, ramping, tanpa wajah, kaca 
 ## 3. Desa
 Hanya untuk dilihat dari jauh: 10 rumah, titian, jemuran, perahu, dan damar bening tanpa bercak putih. Rumah dan anak dari dekat digambar di cutscene, tidak ada model 3D-nya.
 
-## Urutan adegan yang diusulkan
+## Urutan adegan
 1. Di dalam misi: kedua Walet mendarat, kamera dekat dari samping.
 2. Di dalam misi: desa dari jauh, dari bawah ceruk.
 3. Cutscene `2.3-tengah`: rumah di dalam damar, anak yang melompat, sosok yang merapikan damar lalu menoleh.
@@ -37,5 +37,6 @@ Hanya untuk dilihat dari jauh: 10 rumah, titian, jemuran, perahu, dan damar beni
 - Kode di `src/laguna/`: `walet.ts` (`waletAir`, `sikap`), `sosok.ts` (`sosok`, `pose`; `jauh` = versi ringan), `desa.ts` (`desa`), `air.ts` (`ciprat`; `air` hanya untuk halaman).
 - Letak rumah dan tinggi lantai sama dengan `src/story/m23/view.ts`.
 - Gambar `game-*` dan `sesudah-*` berasal dari salinan game untuk uji: tinggi jet = `sikap().tinggi` kali 1,75, pendaratan mulai di detik 0,9 dan selesai sebelum detik 5, kamera 36 sampai 40 satuan di samping jet dan sedikit di depannya, setinggi 5,5 dari air.
-- Belum ada di salinan uji: jejak buih di laut game dan bayangan jet.
-- Berat adegan, sebelum dan sesudah: mendarat 269 dan 268 sampai 273 ribu segitiga, desa dari jauh 247 dan 264 ribu. Kali gambar 210 menjadi 183, dan 167 menjadi 160. Belum diuji di HP asli.
+- Percikan (`ciprat`) terdiri dari semburan, tetes, dan buih di permukaan, semuanya bidang datar dua segitiga. Beri skala yang sama dengan jet dan letakkan di permukaan air. Perbandingannya: `percikan-sebelum`, `percikan-sesudah`.
+- Belum ada di salinan uji: bayangan jet.
+- Berat adegan, sebelum dan sesudah: mendarat 269 dan 265 sampai 267 ribu segitiga, desa dari jauh 247 dan 264 ribu. Kali gambar 210 menjadi 183, dan 167 menjadi 160. Belum diuji di HP asli.
