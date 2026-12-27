@@ -111,7 +111,7 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
     const k = (s: string) => t(`m${mission.id}.${s}` as Key), p = progress(mission.id)
     show('brief', () => [
       row('ms-sheet',
-        el('h2', '', `${mission.id}  ${t(`m${mission.id}` as Key)}`), el('p', 'ms-where', k('where')), el('p', 'ms-goal', k('goal')),
+        el('h2', '', `${mission.uji ? t('uji.label') : mission.id}  ${t(`m${mission.id}` as Key)}`), el('p', 'ms-where', k('where')), el('p', 'ms-goal', k('goal')),
         row('ms-goals', ...[0, 1, 2].map(i => { const n = el('p', (p?.stars ?? 0) & (1 << i) ? 'on' : ''); n.append(el('i', '', '★'), el('span', '', mission.secret && !p ? '?' : k(`star${i}`))); return n })),
         el('p', 'ms-tip', part ? t('story.partNote') : k('tip')), mission.parts ? row('ms-picks', levels(), parts()) : levels(),
         row('ms-acts', button(t('story.back'), board), ...(mission.uji?.adegan ?? []).map(a => button(t(a.nama), async () => { if (await scene(a.id)) briefing() })), ...(mission.uji ? [] : [button(t('story.watch'), async () => { const lagi = AFTER[mission.id]; if (await scene(`${mission.id}-buka`) && (!lagi || !cutsceneReady(lagi) || await scene(lagi))) briefing() }), ...(p || watched(`${mission.id}-tutup`) ? [button(t('story.watchEnd'), async () => { if (await scene(`${mission.id}-tutup`)) briefing() })] : [])]), button(t('story.fly'), () => fly(false, part), 'go'))),
@@ -143,7 +143,7 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
     if (moving) stage?.idle()
     const phase = mission.id === '1.5' ? 'story.phaseEnd' : mission.id === '2.4' ? 'story.phaseEnd2' : null
     show('done', () => [
-      ...(phase ? [logo()] : []), el('h2', '', t(phase ?? 'story.done')), el('p', '', `${mission.id}  ${t(`m${mission.id}` as Key)}, ${t(`level.${level()}`)}`),
+      ...(phase ? [logo()] : []), el('h2', '', t(phase ?? 'story.done')), el('p', '', `${mission.uji ? t('uji.label') : mission.id}  ${t(`m${mission.id}` as Key)}, ${t(`level.${level()}`)}`),
       row('ms-goals', ...o.stars.map((s, i) => { const n = el('p', s ? 'on' : ''); n.style.animationDelay = `${i * 0.18}s`; n.append(el('i', '', '★'), el('span', '', t(`m${mission.id}.star${i}` as Key))); return n })),
       el('p', 'ms-time', `${o.time === undefined ? '' : t('story.time', { t: clock(o.time) })}${o.rank ? `, ${t('story.rank', { n: o.rank })}` : ''}${record ? `. ${t('story.record')}!` : ''}`),
       row('ms-acts', button(t('story.list'), board), button(t('story.again'), () => fly(true)), button(t('story.next'), () => { if (next?.load) { mission = next; void enter() } else board() }, 'go')),

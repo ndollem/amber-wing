@@ -43,7 +43,7 @@ export function load(host: MissionHost): MissionStage | null {
     hit: () => { hurtSound(); amberT = 1; rig.shake = 1; buzz([90, 40, 90]); msg(t('topan.kena'), false, 1.6) },
     done: () => { out = 0.01; hud.classList.remove('on'); beep(880, 0.2, 0.05, 1760); buzz([40, 40, 80]) },
   }
-  function wings() { const u = jet.u as typeof jet.u & Record<'uSayap' | 'uNyala' | 'uKilat', { value: number }>, k = run.kilat; u.uSayap.value = run.sayap; if (u.uKilat) { u.uKilat.value = 1 - k; u.uNyala.value = run.nyala } else u.uNyala.value = Math.max(run.nyala, k ? Math.sin(Math.PI * k) : 0); const e = titikSayap(ALAP2.ujung!, run.sayap); for (let i = 0; i < 3; i++) jet.tip[i] = e[i] }
+  function wings() { const u = jet.u as typeof jet.u & Record<'uSayap' | 'uNyala' | 'uKilat', { value: number }>; u.uSayap.value = run.sayap; u.uNyala.value = run.nyala; u.uKilat.value = run.kilat ? 1 - run.kilat : 0; const e = titikSayap(ALAP2.ujung!, run.sayap); for (let i = 0; i < 3; i++) jet.tip[i] = e[i] }
   let bolt = 4
   function step(dt: number, inp: Input) {
     const { f } = run; if ((bolt -= dt) < 0) { bolt = 6 + Math.random() * 7; const a = Math.random() * 6.28; uniforms.uFlash.value.set(f.pos.x + Math.cos(a) * 700, 420, f.pos.z + Math.sin(a) * 700, 0.9); boom('kill', [f.pos.x + Math.cos(a) * 1500, 300, f.pos.z + Math.sin(a) * 1500]) }

@@ -4,6 +4,14 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Alap Mk II: tempat uji berangin dan close-up pesawat
+- Daftar misi Fase 3 punya kartu **UJI**: Alap Mk II di tengah topan. Bukan misi cerita, dan hilang saat masa uji selesai.
+- **Sayap mengikuti kecepatan.** Tanpa burner sayapnya naik dan belokannya tajam. Dengan burner sayapnya rata, jetnya melesat, dan beloknya lebar.
+- **Tahan angin.** Saat angin kencang pelatnya menyala toska terang tetap, dan menahan 55% dorongan ke samping.
+- **Firasat.** Satu kilatan lewat di sayap 1,5 detik sebelum musuh muncul. Tidak ada tulisan yang menjelaskannya.
+- **Close-up pesawat** dari model game, bisa dilewati: empat jet skuadron (13 detik) dan Alap Mk II di geladak (8,6 detik). Ditonton dari kartu UJI; belum disambungkan ke misi 3.1 dan 3.3.
+- Alap Mk II ada di Hanggar, terbuka sesudah diterbangkan di tempat uji.
+
 ### Walet Fase 3 dan jet Hana dipasang
 - Misi 3.1: Bayu menerbangkan Walet ketinggian dengan enam peti obat di perutnya. Aturan dan tingkat kesulitannya tidak berubah.
 - Jet Hana memakai bentuknya sendiri di 3.1 dan 3.2. Jet Zainab, Cole, dan Mateo masih pengganti.
@@ -13,7 +21,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ### Bentuk pesawat dan benda besar Fase 3 (usulan, belum dipasang di game)
 - Misi 3.1: Walet ketinggian, jet Zainab, Cole, Hana, dan Mateo, kapal induk Meridian, truk konvoi, dan peti obat. Setiap jet skuadron memakai lencana lampu amber sesuai naskah.
 - Misi 3.2 sampai 3.6: Camar bermesin menengadah, bangkai kapal, Alap Mk II, kereta evakuasi, kapal pengungsi, Rajawali, Walet serbu, dan Lumbung. Varian Alap dan Walet dibangun di atas bentuk aslinya, yang tidak diubah.
-- Sesudah penilaian pemilik game: Walet ketinggian, Walet serbu, dan Meridian dibuat lebih hi-tech, Meridian mendapat peluncur ganda, jet Hana bermesin ganda, kepala truk lebih rinci, dan Alap Mk II dirancang ulang: badan arang, pita amber, siluet X, dan pelat mati dari bangkai kapal mereka. Kedua Walet dan jet Hana mendapat badan yang menyatu dengan sayap, tepi belakang bergerigi, dan nosel datar. Walet Fase 2 tidak berubah. Sayap Alap Mk II naik turun menurut kecepatan dan pelat aliennya bisa menyala toska (`gerakAlap2`), belum dipasang di game. Jet Zainab dan Cole disetujui.
+- Sesudah penilaian pemilik game: Walet ketinggian, Walet serbu, dan Meridian dibuat lebih hi-tech, Meridian mendapat peluncur ganda, jet Hana bermesin ganda, kepala truk lebih rinci, dan Alap Mk II dirancang ulang: badan arang, pita amber, siluet X, dan pelat mati dari bangkai kapal mereka. Kedua Walet dan jet Hana mendapat badan yang menyatu dengan sayap, tepi belakang bergerigi, dan nosel datar. Walet Fase 2 tidak berubah. Sayap Alap Mk II naik turun menurut kecepatan dan pelat aliennya bisa menyala toska, berkilat sekali sebagai firasat, atau dilepas (saat padam warnanya toska tua yang redup); sayap luarnya bisa membuka dari terlipat dan rodanya masuk (`gerakAlap2`). Lencana Alap Mk II, Zainab, dan Mateo digeser supaya tidak tertembus bagian lain. Belum dipasang di game. Jet Zainab dan Cole disetujui.
 - Halaman yang bisa diputar: `npm run fase3`. Ketetapan, kalimat prompt, dan lembar acuannya di `docs/pesawat/fase-3.md`.
 
 ### Misi 3.2 Bangkai

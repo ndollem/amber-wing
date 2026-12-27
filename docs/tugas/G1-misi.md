@@ -537,3 +537,14 @@ Pilot lama yang menggeser terus-menerus hasilnya setara dengan sebelumnya, kecua
 **Tes diperbarui.** `siapTamat` menunggu layar hasil 3.1, padahal sejak 3.2 ada, 3.1 langsung menyambung. Pemeriksaan layar pendek pindah ke `bangkaiTamat`.
 
 **Belum diuji.** HP sungguhan.
+
+### Alap Mk II dan close-up (2026-12-27)
+**Yang dibuat.** `src/story/m33/topan.ts` (aturan sayap, angin, firasat, dan pilot uji), `m33/uji.ts` (tempat uji), `src/story/dekat.ts` (close-up `3.1-jet` dan `3.3-alap`). Tempat uji ada di `UJI` `missions.ts`, di luar urutan cerita.
+
+**Cara menyambungkan close-up.** Keduanya terdaftar sebagai adegan biasa, jadi cukup diputar dengan `scene('3.1-jet')` sesudah pilot dikenalkan dan `scene('3.3-alap')` di awal 3.3. Rekaman MP4: `node tools/rekam-dekat.cjs <folder>`.
+
+**Diuji.** Enam pilot uji, 6 kali tiap pasang, dengan dan tanpa pelat. Gerbang yang lolos dari 15: jempol di Pilot 13,2 dengan pelat dan 8,8 tanpa pelat; di Ace 11 dan 7,8. Menahan burner terus hanya lolos sekitar 9 di semua tingkat. Kilatan selalu mendahului musuh. 83 milidetik per gambar di browser uji, sama dengan 2.3.
+
+**Yang belum.** HP sungguhan. Misi 3.3 utuh. Jet Zainab, Cole, dan Mateo di misi.
+
+**Usulan untuk sesi cerita.** `STORY.md` bagian 6 menulis pelat ini mati. Sesuaikan: di 3.3 ia menyala toska saat berangin dan berkilat sekali sebelum musuh muncul, lalu dilepas sesudahnya.

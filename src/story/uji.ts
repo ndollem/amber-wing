@@ -34,6 +34,7 @@ import { FROM as F23, Sneak } from './m23/sneak'
 import { FROM as F31, Pass, pass } from './m31/pass'
 import { HABITS as H31, makePilot as pilot31 } from './m31/pilot'
 import { FROM as F32, Tow, fjord } from './m32/fjord'
+import { GATES as G33, HABITS as H33, Topan, makePilot as pilot33, sea } from './m33/topan'
 import { HABITS as H32, makePilot as pilot32 } from './m32/pilot'
 import { HABITS as H24, makePilot as pilot24 } from './m24/pilot'
 import { Hold } from './m24/hold'
@@ -267,4 +268,11 @@ console.log('3.2: fjord malam, bangkai di kabel 44 m, tujuh karang')
 for (const level of LEVELS) for (const [name, habit] of Object.entries(H32)) {
   const runs = Array.from({ length: 8 }, (_, k) => { const e = new Tow(level), p = pilot32(e, habit, () => e.swing(), k + 1); let fails = 0, all = 0; for (let i = 0; i < 60 * 600 && e.phase !== 'selesai' && fails < 8; i++) { e.step(1 / 60, p(1 / 60)); all += 1 / 60; if (e.phase === 'putus' && e.t > 1.5) { fails++; e.reset(level, e.checkpoint) } } return { ok: e.phase === 'selesai', fails, all, knocks: e.knocks, taken: e.taken } }), ok = runs.filter(r => r.ok).length
   console.log(level === 'kadet' && ok < 8 ? 'GAGAL' : '     ', '3.2', pad(level, 6), pad(name, 7), `sampai ${ok}/8`, ' lama', avg(runs.map(r => r.all)).toFixed(0), ' gagal', avg(runs.map(r => r.fails)).toFixed(1), ' beban membentur', avg(runs.map(r => r.knocks)).toFixed(1), ' kena', avg(runs.map(r => r.taken)).toFixed(1))
+}
+
+buildWorld(sea, () => true)
+console.log('3.3 tempat uji: Alap Mk II di topan, dengan dan tanpa pelat')
+for (const level of LEVELS) for (const [name, habit] of Object.entries(H33)) for (const pelat of [true, false]) {
+  const runs = Array.from({ length: 6 }, (_, k) => { const e = new Topan(level, pelat), p = pilot33(e, habit, () => { if (e.f.roll()) e.rolled() }, k + 1); let kilat = 0, duluan = true; e.on.omen = () => { kilat++; if (e.foe) duluan = false }; for (let i = 0; i < 60 * 300 && e.phase !== 'selesai'; i++) e.step(1 / 60, p(1 / 60)); return { ok: e.phase === 'selesai', time: e.time, passed: e.passed, hits: e.hits, kilat: pelat ? kilat === e.tune.shots && duluan : kilat === 0 } })
+  const bad = runs.some(q => !q.ok || !q.kilat); console.log(bad ? 'GAGAL' : '     ', '3.3', pad(level, 6), pad(name, 7), pelat ? 'berpelat   ' : 'tanpa pelat', ` waktu ${avg(runs.map(q => q.time)).toFixed(0)}  gerbang ${avg(runs.map(q => q.passed)).toFixed(1)}/${G33.length}  kena ${avg(runs.map(q => q.hits)).toFixed(1)}`)
 }

@@ -18,9 +18,9 @@ export interface Gate { s: number; lat: number; y: number }
 /** rapat berselang-seling = ditempuh pelan; jauh dan lurus = ditempuh dengan burner */
 export const GATES: Gate[] = [[1150, 0, 150], [1500, 85, 140], [1850, -85, 150], [2200, 85, 165], [3300, 0, 150], [4300, 20, 140], [4650, -80, 150], [5000, 85, 150], [5350, -80, 160], [6500, 0, 150], [7500, 30, 140], [7850, -85, 150], [8200, 85, 150], [9300, 0, 160], [10400, 0, 150]].filter(g => g[0] < END - 150).map(([s, lat, y]) => ({ s, lat, y }))
 /** hembusan: dari s sampai s, dan arahnya (1 = ke kanan) */
-export const GUSTS = [{ from: 1300, to: 2150, dir: 1 }, { from: 3000, to: 3600, dir: -1 }, { from: 4450, to: 5250, dir: 1 }, { from: 6150, to: 6900, dir: 1 }, { from: 7650, to: 8300, dir: -1 }, { from: 9150, to: 10000, dir: 1 }]
+export const GUSTS = [{ from: 1300, to: 2150, dir: 1 }, { from: 3180, to: 3650, dir: -1 }, { from: 4450, to: 5250, dir: 1 }, { from: 6150, to: 6900, dir: 1 }, { from: 7650, to: 8300, dir: -1 }, { from: 9150, to: 10000, dir: 1 }]
 /** tempat musuh muncul: selalu di luar hembusan, supaya kilatannya terbaca */
-export const FOES = [{ s: 2300, side: -1 }, { s: 5400, side: 1 }, { s: 8400, side: -1 }, { s: 3750, side: 1 }]
+export const FOES = [{ s: 2520, side: -1 }, { s: 5400, side: 1 }, { s: 8400, side: -1 }, { s: 3850, side: 1 }]
 /** kilatan mendahului musuh sekian detik */
 export const OMEN = 1.5
 export const PEAK = { x: 10600, z: 700 }
@@ -35,7 +35,7 @@ export const sea: Shape = H => {
 const v = new THREE.Vector3()
 export class Topan {
   f = new Flight({ ...ALAP }); phase: 'terbang' | 'selesai' = 'terbang'; time = 0; s = 0; lat = 0; road = 0
-  /** 0 = sayap naik, 1 = rata */ sayap = 0; /** nyala pelat 0..1 */ nyala = 0; /** 0..1 sisa kilatan firasat yang merambat; 0 = tidak ada */ kilat = 0
+  /** 0 = sayap naik, 1 = rata */ sayap = 0; /** nyala pelat 0..1 */ nyala = 0; /** 0..1 sisa kilatan firasat: SATU pita yang lewat sekali di sayap, 0,6 detik. Tidak pernah diulang beruntun */ kilat = 0
   /** dorongan angin sekarang (m/detik, + = ke kanan), sebelum dan sesudah ditahan pelat */ wind = 0; push = 0
   next = 0; passed = 0; missed = 0; hits = 0; dodged = 0; shot: Shot | null = null
   foe: { pos: THREE.Vector3; yaw: number; t: number; side: number; fired: boolean; gone: number } | null = null
@@ -63,7 +63,7 @@ export class Topan {
     const g = GUSTS.findIndex(q => this.s > q.from && this.s < q.to), q = GUSTS[g], k = q ? smooth(q.from, q.from + 130, this.s) * (1 - smooth(q.to - 130, q.to, this.s)) : 0
     if (g !== this.inGust) { this.inGust = g; if (q) this.on.gust?.(q.dir) }
     this.wind = q ? q.dir * k * T.gust * (1 + 0.28 * Math.sin(this.time * 1.7) + 0.14 * Math.sin(this.time * 4.3)) : 0
-    this.nyala = lerp(this.nyala, this.pelat && k > 0.2 ? 1 : 0, damp(k > 0.2 ? 5 : 2.2, dt)); this.push = this.wind * (1 - R.tahan * this.nyala)
+    this.nyala = lerp(this.nyala, this.pelat && k > 0.2 ? 1 : 0, damp(k > 0.2 ? 5 : 4, dt)); this.push = this.wind * (1 - R.tahan * this.nyala)
     this.ox = lerp(this.ox, this.push, damp(3, dt)); f.pos.x += Math.cos(this.road) * this.ox * dt; f.pos.z -= Math.sin(this.road) * this.ox * dt; f.bank += -this.ox * 0.004 * dt * 60 * 0.12
     const w = locate(f.pos.x, f.pos.z, this.s); this.s = w.s; this.lat = w.lat; this.road = w.yaw
     if (!fly) return
@@ -73,7 +73,7 @@ export class Topan {
 
   private hunt(dt: number) {
     const { f, tune: T } = this, list = this.foes, i = this.wave + 1, c = list[i]
-    this.kilat = Math.max(0, this.kilat - dt / 0.7)
+    this.kilat = Math.max(0, this.kilat - dt / 0.6)
     if (!this.foe && c && this.s > c.s - OMEN * f.speed && this.warned < i) { this.warned = i; if (this.pelat) { this.kilat = 1; this.on.omen?.() } }
     if (!this.foe && c && this.s > c.s) { this.wave = i; this.foe = { pos: new THREE.Vector3(), yaw: 0, t: 0, side: c.side, fired: false, gone: 0 }; this.on.foe?.() }
     const e = this.foe; if (e) {

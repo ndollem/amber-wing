@@ -528,3 +528,23 @@ Tiga babak: **fjord berkarang**, **musuh dari depan**, lalu **jalan ke Meridian*
 - Kapal pertama ditembak Hana, kapal kedua menyusul. Kapal terakhir melambat, memandangi bangkai temannya, lalu pergi. Tidak bisa ditembak pemain.
 - Titik ulang: kedatangan musuh, dan jalan ke Meridian.
 - Alamat uji: `?misi=3.2&langsung=1&dari=1`, `&jarak=2900`, `&tembak=0.6`, atau `&akhir=3` membekukan gambar.
+
+### Alap Mk II (tempat uji berangin, dipakai misi 3.3 nanti)
+Angka rasanya di `ALAP2_RASA` `src/story/m33/topan.ts`, anginnya di kolom `topan` `src/difficulty.ts`.
+
+| | Sayap naik (tanpa burner) | Sayap rata (burner) |
+|---|---|---|
+| Kecepatan (m/detik) | 112 | 218 |
+| Laju belok (rad/detik) | 1,12 | 0,46 |
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Dorongan angin (m/detik) | 34 | 48 | 62 |
+| Setengah lebar gerbang (m) | 46 | 38 | 32 |
+| Tembakan | 2 | 3 | 4 |
+
+- Sayap mulai turun di 126 m/detik dan rata di 196.
+- Pelat menahan 55% angin saat menyala penuh. Nyalanya terang tetap: denyut pelan adalah tanda di cerita.
+- Firasat: satu kilatan 0,6 detik, 1,5 detik sebelum musuh muncul. Tidak pernah beruntun.
+- Tahan angin dan firasat hanya ada di 3.3. Sesudahnya pelat dilepas (`ALAP2_POLOS`).
+- Alamat uji: `?misi=3.3-uji&langsung=1`, dengan `&jarak=1750`, `&kilat=0.55`, atau `&tembak=0.6` membekukan gambar.
