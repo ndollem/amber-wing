@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Enam bidikan halaman cincin 3.2 dirapikan lewat kode: bibir kacamata dan pergelangan Bayu, garis rahang dan dinding di belakangnya, jari Sekar, papan ketik di tengah bingkai, mulut Sekar yang mengikuti suara, dan mulut Bayu yang membuka di hanggar.
 - Teks CX halaman kapten 3.1 dilepas: kelima jet mengikuti desain terbaru, dan tiap panel menyebut kotak penerjemah serta Bayu tanpa syal.
 - Lima bidikan tenda dan api unggun 3.1 dirapikan lagi lewat kode: tangan Cole membawa bayangan aslinya, anggukan Zainab dan berdirinya Bayu dikecilkan supaya puncak kepalanya utuh, ujung jari Bayu tidak terpotong, dan celana Hana bersih.
 - Delapan bidikan pembuka 3.2 dirapikan lewat kode: bangkai di kacamata Sekar, tong dan sup, dayung, Cole yang berjalan, tangan dan bayangannya di lambung, denyut damar, dan palang ikan. Latar di balik potongan kini diisi menurut arah gambar dengan bintik aslinya (`isi_bintik` dan `isi_miring` di `manga/gerak/bantu.py`), juga di halaman cincin.
