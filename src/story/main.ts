@@ -6,7 +6,7 @@ import { beep } from '../sound'
 import { $, wirePanel } from '../stage'
 import { cutsceneReady, playCutscene } from './cutscene'
 import { dropManga, fetchManga, holding, loadManga, melt, saidInManga, warmManga } from './manga'
-import { BEFORE, MISSIONS, OPEN_ALL, nextMission, phaseOf, type Mission, type MissionStage, type Outcome } from './missions'
+import { AFTER, BEFORE, MISSIONS, OPEN_ALL, nextMission, phaseOf, type Mission, type MissionStage, type Outcome } from './missions'
 import { emblem, loading, logo } from '../logo'
 import { onBack } from '../kembali'
 import { makeHangar } from './hanggar'
@@ -78,9 +78,9 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
         return b
       }).filter(b => !!b)),
       row('ms-acts',
-        ...(['1', '2'] as const).map(n => { const b = button(t('story.tab', { n }), () => { if (n === phase) return; mission = MISSIONS.find(m => phaseOf(m.id) === n)!; board() }); b.setAttribute('aria-pressed', String(n === phase)); return b }),
+        ...(['1', '2', '3'] as const).map(n => { const b = button(t('story.tab', { n }), () => { if (n === phase) return; mission = MISSIONS.find(m => phaseOf(m.id) === n)!; board() }); b.setAttribute('aria-pressed', String(n === phase)); return b }),
         button(t('story.hangar'), hangar),
-        ...(MISSIONS.some(m => phaseOf(m.id) === phase && watched(`${m.id}-buka`)) ? [button(t('story.replay'), () => { forget(phase === '1' ? /^(0-|1\.)/ : /^2\./); mission = MISSIONS.find(m => phaseOf(m.id) === phase)!; void enter() })] : []),
+        ...(MISSIONS.some(m => phaseOf(m.id) === phase && watched(`${m.id}-buka`)) ? [button(t('story.replay'), () => { forget(phase === '1' ? /^(0-|1\.)/ : phase === '2' ? /^2\./ : /^3\./); mission = MISSIONS.find(m => phaseOf(m.id) === phase)!; void enter() })] : []),
         ...(phase === '1' && (seen('0-prolog') || watched('0-prolog')) ? [button(t('story.prolog'), async () => { if (await scene('0-prolog')) board() })] : [])),
     ])
   }
@@ -92,7 +92,7 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
     const first = BEFORE[mission.id], opening = `${mission.id}-buka`; if (!watched(opening) && !(first && !watched(first))) warmManga(opening, true) // selagi dunianya dimuat
     if (!(await open())) return
     if (first && !watched(first)) { setTimeout(() => warmManga(opening), 8000); if (!(await scene(first, !watched(opening) && cutsceneReady(opening)))) return } // bahan pembuka diambil selama Prolog diputar
-    if (!watched(opening)) { if (!(await scene(opening))) return; if (mission.seamless) { fly(false); return aim() } }
+    if (!watched(opening)) { const lagi = AFTER[mission.id], tenda = !!lagi && cutsceneReady(lagi); if (tenda) setTimeout(() => warmManga(lagi), 6000); if (!(await scene(opening, tenda))) return; if (tenda && !(await scene(lagi))) return; if (mission.seamless) { fly(false); return aim() } }
     briefing()
   }
   /** lembar misinya dilewati di alur pertama, jadi tujuannya ditulis sebentar di sudut layar saat mulai terbang. Selalu bisa dibaca lagi di layar jeda */
@@ -112,7 +112,7 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
         el('h2', '', `${mission.id}  ${t(`m${mission.id}` as Key)}`), el('p', 'ms-where', k('where')), el('p', 'ms-goal', k('goal')),
         row('ms-goals', ...[0, 1, 2].map(i => { const n = el('p', (p?.stars ?? 0) & (1 << i) ? 'on' : ''); n.append(el('i', '', '★'), el('span', '', mission.secret && !p ? '?' : k(`star${i}`))); return n })),
         el('p', 'ms-tip', part ? t('story.partNote') : k('tip')), mission.parts ? row('ms-picks', levels(), parts()) : levels(),
-        row('ms-acts', button(t('story.back'), board), button(t('story.watch'), async () => { if (await scene(`${mission.id}-buka`)) briefing() }), ...(p || watched(`${mission.id}-tutup`) ? [button(t('story.watchEnd'), async () => { if (await scene(`${mission.id}-tutup`)) briefing() })] : []), button(t('story.fly'), () => fly(false, part), 'go'))),
+        row('ms-acts', button(t('story.back'), board), button(t('story.watch'), async () => { const lagi = AFTER[mission.id]; if (await scene(`${mission.id}-buka`) && (!lagi || !cutsceneReady(lagi) || await scene(lagi))) briefing() }), ...(p || watched(`${mission.id}-tutup`) ? [button(t('story.watchEnd'), async () => { if (await scene(`${mission.id}-tutup`)) briefing() })] : []), button(t('story.fly'), () => fly(false, part), 'go'))),
     ])
   }
   /** selama terbang: siapkan adegan tengah dan penutup misi ini, lalu unduh pembuka misi berikutnya. Bergiliran, jadi yang lebih dulu diputar juga lebih dulu selesai */

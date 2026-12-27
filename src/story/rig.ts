@@ -13,7 +13,7 @@ import { makeSky } from '../sky'
 import { cincin } from '../tombol'
 import { beep, buzz, engine, hurtSound, listen, setVoice, whoosh } from '../sound'
 import { $, makeStage } from '../stage'
-import { makeTerrain, setDune, setQuality } from '../terrain'
+import { makeTerrain, setDune, setQuality, setSnow } from '../terrain'
 import { buildWorld, heightAt, type Bare, type Shape } from '../world'
 import type { MissionHost } from './missions'
 import type { Code } from './naskah.gen'
@@ -24,7 +24,7 @@ export const FOV = 58
 export const put = (id: string, text: string) => { const n = $(id); if (n.textContent !== text) n.textContent = text }
 
 export interface RigSetup {
-  shape: Shape; bare?: Bare; /** bangunan pulau dan akademi */ plan?: Rencana; /** semua lampu bangunan padam */ gelap?: boolean; skin?: Skin; /** warna ekor */ tail?: string; size?: number; theme?: Theme; /** tinggi lautan pasir kelabu, misi 2.2 */ dune?: { h: number; x: number; z: number; r: number }
+  shape: Shape; bare?: Bare; /** bangunan pulau dan akademi */ plan?: Rencana; /** semua lampu bangunan padam */ gelap?: boolean; skin?: Skin; /** warna ekor */ tail?: string; size?: number; theme?: Theme; /** medan bersalju */ snow?: boolean; /** tinggi lautan pasir kelabu, misi 2.2 */ dune?: { h: number; x: number; z: number; r: number }
   /** jet pemain sekarang; berganti tiap percobaan */
   flight(): Flight
   /** true = pemain boleh roll */
@@ -33,6 +33,8 @@ export interface RigSetup {
   /** jalur sempit: kamera maju mendekati jet kalau ada batu di belakang, tidak naik ke atasnya */ tight?: boolean
   missile?(): void
   flare?(): void
+  /** tombol Roll dipakai untuk hal lain di misi ini, misalnya mengayun beban */
+  swing?(): boolean
   /** roll benar-benar dimulai */
   rolled?(): void
   /** true = Roll jalan begitu tombol ditekan, tidak menunggu jari diangkat */
@@ -42,13 +44,13 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
   const camera = new THREE.PerspectiveCamera(FOV, 16 / 9, 3, 20000), stage = makeStage(camera, signal)
   if (!stage) return null
   const { renderer, el } = stage
-  setTheme(set.theme ?? 'senja'); setMapSize(12288); setQuality(2); setDune(set.dune?.h ?? 0, set.dune ?? null)
+  setTheme(set.theme ?? 'senja'); setMapSize(12288); setQuality(2); setDune(set.dune?.h ?? 0, set.dune ?? null); setSnow(!!set.snow)
   const world = buildWorld(set.shape, set.plan?.bare ?? set.bare), uniforms = makeUniforms(world), scene = new THREE.Scene()
   makeSky(scene, uniforms); makeSea(scene, uniforms)
   const updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms, set.skin ?? 'pipit', set.tail), fx = makeFx(scene, uniforms)
   const updateHouses = set.plan?.pasang(scene, uniforms, set.gelap)
   jet.group.scale.setScalar(set.size ?? 1.9); let coughing = false; setVoice((set.skin ?? 'pipit') === 'pipit' ? 'pipit' : 'jet'); signal.addEventListener('abort', () => setVoice('jet'))
-  const panas = cincin('fire', 1), input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), { roll: () => { if (set.canRoll() && set.flight().roll()) { whoosh(); set.rolled?.() } }, missile: () => set.missile?.(), flare: () => set.flare?.(), heading: () => set.flight().yaw, urgent: () => set.urgent?.() ?? false, noCockpit: true, noTop: !set.top }, signal)
+  const panas = cincin('fire', 1), input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), { roll: () => { if (set.swing) { if (set.swing()) whoosh(); return } if (set.canRoll() && set.flight().roll()) { whoosh(); set.rolled?.() } }, missile: () => set.missile?.(), flare: () => set.flare?.(), heading: () => set.flight().yaw, urgent: () => set.urgent?.() ?? false, noCockpit: true, noTop: !set.top }, signal)
   const eul = new THREE.Euler(0, 0, 0, 'YXZ'), off = new THREE.Vector3(), v = new THREE.Vector3(), camP = new THREE.Vector3(), camQ = new THREE.Quaternion(), said = new Set<Code>()
   let camYaw = 0, camPitch = 0, camRoll = 0, sayT = 0, orbit = 0, smoke = 0
 

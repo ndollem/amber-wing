@@ -506,3 +506,23 @@ Pilot lama yang menggeser terus-menerus hasilnya setara dengan sebelumnya, kecua
 **Tempo paling berbeda.** Panel G9 di penutup 1.2 ("The amber one was his.") bergerak 2,5 kali lebih cepat, karena kalimat Inggrisnya 2,3 detik dan aslinya 5,7. Panel N6 di tengah 2.1 dua kali lebih cepat.
 
 **Belum.** Penilaian pemilik game atas rekamannya, dan uji di HP sungguhan.
+
+### Fase 3, misi 3.1 Siap (2026-12-27)
+**Yang dibuat.** `src/story/m31/` (`pass` aturan, `view` benda, `pilot`, `main`), `src/story/jalur.ts` (jalur untuk misi ngarai berikutnya), `src/story/skuadron.ts` (jet kawan, sementara), medan bersalju di `terrain.ts`. `tools/naskah.mjs` membaca naskah tiga lapis dan bisa mengambil satu misi saja: `node tools/naskah.mjs 1 2 3.1`. Gambar: `docs/misi/3.1.webp`.
+
+**Tempat cutscene.** `3.1-buka`, `3.1-tenda` (diputar sesudah pembuka kalau bahannya sudah ada, `AFTER` di `missions.ts`), dan `3.1-tutup`. Selama belum ada, dialog pembuka dan tenda tampil sebagai teks di `3.1-buka`.
+
+**Diuji.** Pilot uji delapan kebiasaan di tiga tingkat, 8 kali tiap pasang: Kadet selalu sampai; jempol di Pilot 8 dari 8 dan di Ace 7 dari 8. Sentuhan, menunggu tanpa menyentuh layar, tamat, dan layar 800x280 serta 740x235. Di browser uji 67 milidetik per gambar, sedangkan 2.3 83.
+
+**Ukuran cutscene Fase 3.** 21 cutscene yang ada rata-rata 8,5 MB (gambar Setia 6,2, dua suara 2,3). Fase 3 butuh sedikitnya 13, jadi sekitar 110 MB. Sisa halaman 48 MB, atau 77 MB kalau salinan gambar lama dibuang. **Tidak muat** sebagai satu halaman.
+
+**Perlu dipastikan.** Nama fase dalam bahasa Inggris, "Phase Three: Joint Wing", belum ada di dokumen. **Belum diuji:** HP sungguhan.
+
+### Misi 3.2 Bangkai (2026-12-27)
+**Yang dibuat.** `src/story/m32/` (`fjord` aturan dan bandul, `view`, `pilot`, `main`). `rig.ts` menerima `swing`, supaya tombol Roll bisa berarti lain di satu misi. Gambar: `docs/misi/3.2.webp`.
+
+**Sementara, menunggu desain disetujui.** Badan Camar (`skin` dan `size` di `m32/main.ts`), Meridian (`meridian()` di `m32/view.ts`), dan jet kawan (`skuadron.ts`).
+
+**Diuji.** Pilot uji tujuh kebiasaan, 8 kali tiap pasang: Kadet selalu sampai, juga yang tidak pernah menekan Ayun. Jempol sampai 8 dari 8 di ketiga tingkat. Yang tidak pernah menghindar gagal di Pilot dan Ace. Sentuhan dan tamat diuji otomatis. 67 milidetik per gambar di browser uji, 2.3 83.
+
+**Belum diuji.** HP sungguhan.

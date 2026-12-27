@@ -5,7 +5,7 @@ import { COMMON, FRAG, c, hot, type Uniforms } from './glsl'
 import { boom } from './sound'
 import { HAZE } from './world'
 
-export const enum P { Trail, Fire, Smoke, Foam, Spark, Flash, Drop, Pebble, Dust }
+export const enum P { Trail, Fire, Smoke, Foam, Spark, Flash, Drop, Pebble, Dust, Snow }
 const enum R { Ground, Air, Foam }
 const MAX = 1800, RINGS = 24
 const rnd = (a: number, b: number) => a + Math.random() * (b - a)
@@ -60,9 +60,10 @@ export function makeFx(scene: THREE.Scene, uniforms: Uniforms) {
       }
       else if (k == 2.0) col = ramp(${c('#453c63')}, ${c('#655a83')}, ${c('#8a769c')}, ${c('#c193ab')}, t - 0.1);
       else if (k == 3.0) col = ramp(${c('#8fc3c6')}, ${c('#c9e6e0')}, ${c('#f1f8f2')}, ${c('#ffffff')}, t + 0.3);
+      else if (k == 9.0) col = ramp(${c('#8f88b8')}, ${c('#c6bfdc')}, ${c('#f0e8ee')}, ${c('#fffaf0')}, t + 0.25);
       else if (k == 8.0) col = ramp(${c('#7d5a68')}, ${c('#a97f78')}, ${c('#cfa585')}, ${c('#ecca9c')}, t);
       else col = r < 0.62 ? ${hot('#fffdf0')} : ${hot('#ffeaa0')};
-      if (k == 0.0 || k == 2.0 || k == 3.0 || k == 8.0) col = haze(col, wp, ${HAZE}.0);
+      if (k == 0.0 || k == 2.0 || k == 3.0 || k >= 8.0) col = haze(col, wp, ${HAZE}.0);
       o = vec4(col, 1.0);
     }`,
   }))
@@ -175,6 +176,8 @@ export function makeFx(scene: THREE.Scene, uniforms: Uniforms) {
     },
     /** debu tebing: mengembang ke arah (vx, vz) */
     dust: (x: number, y: number, z: number, vx: number, vz: number, size: number) => puff(P.Dust, x + rnd(-6, 6), y + rnd(-3, 3), z + rnd(-6, 6), vx + rnd(-6, 6), rnd(-8, 6), vz + rnd(-6, 6), rnd(1.1, 2), size * 0.35, size * rnd(0.8, 1.3)),
+    /** serbuk salju: mengembang ke arah (vx, vz) */
+    snow: (x: number, y: number, z: number, vx: number, vz: number, size: number) => puff(P.Snow, x + rnd(-6, 6), y + rnd(-3, 3), z + rnd(-6, 6), vx + rnd(-6, 6), rnd(-6, 8), vz + rnd(-6, 6), rnd(1.2, 2.2), size * 0.4, size * rnd(0.9, 1.4)),
     /** kerikil yang mendahului batu besar */
     pebble: (x: number, y: number, z: number, vx: number, vz: number) => puff(P.Pebble, x + rnd(-8, 8), y, z + rnd(-8, 8), vx * rnd(0.5, 1.4), rnd(-5, 14), vz * rnd(0.5, 1.4), rnd(1, 1.7), rnd(0.7, 1.5), 0.6),
     water(x: number, z: number) {

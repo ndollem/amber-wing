@@ -493,3 +493,38 @@ Angka dari kode, commit `21416d7`.
 - **Lampu sorot, sulur damar, dan jembatan batu** ada di jalur pergi dan pulang. Sebagian hanya muncul di salah satunya.
 - **Tiga kapal** mengejar dan menembak, hanya waktu pulang.
 - **Meter Terlihat** penuh setelah lima detik, dan itu berarti gagal. Bintang kedua: tidak pernah lewat separuh.
+
+### 3.1 Siap
+Tiga babak: **beriringan**, **menunggu**, lalu **celah** dengan tiga longsor dan satu celah miring. Angka di `src/story/m31/pass.ts`, bagian per tingkat di kolom `pass` `src/difficulty.ts`.
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Kotak obat (senggolan sampai gagal) | 6 | 4 | 3 |
+| Lebar jalan di samping longsor (m) | 74 | 64 | 56 |
+| Hidung lurus ke jalur sendiri | 0,9 | 0,45 | tidak |
+| Dorongan menjauhi dinding (m/detik) | 34 | 20 | tidak |
+
+- **Menunggu 34 detik** (12 detik saat mengulang). Jet berputar sendiri di cekungan; pemain boleh mengemudi. Bunyi di radio terdengar seperti siulan, lalu penanda hijau menyala. Masuk celah sebelum bunyi itu juga boleh, dan akibatnya sama.
+- Kalau tidak masuk juga, bunyinya berulang tiap 8 detik, dan sesudah tiga kali jet diarahkan ke celah.
+- **Longsor** selalu terjadi dan bukan kegagalan. Yang pertama menimpa tiga dari dua belas truk. Tandanya sekitar 480 m di depan, dengan tulisan sisi yang aman.
+- **Celah miring** melewati batas kalau jetnya tidak dimiringkan: satu senggolan, dan bintang ketiga hilang.
+- Titik ulang: tempat menunggu, mulut celah, sebelum celah miring.
+- Alamat uji: `?misi=3.1&langsung=1&dari=1`, `&jarak=5200` atau `&tunggu=12` membekukan gambar.
+
+### 3.2 Bangkai
+Tiga babak: **fjord berkarang**, **musuh dari depan**, lalu **jalan ke Meridian**. Angka di `src/story/m32/fjord.ts`, bagian per tingkat di kolom `tow` `src/difficulty.ts`.
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Kabel (benturan sampai putus) | 6 | 4 | 3 |
+| Pulih satu setelah (detik) | 9 | 12 | 16 |
+| Kuatnya belokan mengayun beban | 0,3 | 0,38 | 0,45 |
+| Redaman ayunan | 0,5 | 0,32 | 0,22 |
+| Tembakan | 3 | 4 | 5 |
+| Jendela Ayun (detik sisa) | 0,95 sampai 0,14 | 0,82 sampai 0,18 | 0,68 sampai 0,2 |
+
+- Kabelnya 44 m. Tujuh karang setinggi 66 m berdiri berselang-seling: pesawatnya lewat di atasnya, bebannya tidak.
+- **Ayun** menggantikan Roll. Ditekan di luar cincin, bebannya hanya bergoyang. Terlambat atau tidak ditekan = kena satu.
+- Kapal pertama ditembak Hana, kapal kedua menyusul. Kapal terakhir melambat, memandangi bangkai temannya, lalu pergi. Tidak bisa ditembak pemain.
+- Titik ulang: kedatangan musuh, dan jalan ke Meridian.
+- Alamat uji: `?misi=3.2&langsung=1&dari=1`, `&jarak=2900`, `&tembak=0.6`, atau `&akhir=3` membekukan gambar.

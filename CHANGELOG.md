@@ -9,6 +9,20 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Misi 3.2 sampai 3.6: Camar bermesin menengadah, bangkai kapal, Alap Mk II, kereta evakuasi, kapal pengungsi, Rajawali, Walet serbu, dan Lumbung. Varian Alap dan Walet dibangun di atas bentuk aslinya, yang tidak diubah.
 - Halaman yang bisa diputar: `npm run fase3`. Ketetapan, kalimat prompt, dan lembar acuannya di `docs/pesawat/fase-3.md`.
 
+### Misi 3.2 Bangkai
+- Membawa bangkai kapal musuh di ujung kabel lewat fjord Norwegia, di bawah aurora, sampai ke Meridian. Bebannya bandul sungguhan: belokan keras mengayunnya jauh, dan karang berlampu merah cukup tinggi untuk disenggolnya.
+- Camar tidak bisa Roll. Tombolnya menjadi **Ayun**: di dalam cincin, beban dilempar ke samping dan cahayanya lewat di antara kabel dan pesawat.
+- Meter kecil di kiri atas menunjukkan ayunan. Peringatan karang menyebut sisi yang aman di Kadet dan Pilot.
+- Camar, Meridian, dan jet kawan masih pengganti sementara. Pembuka dan penutupnya masih teks.
+- Bayangan jet tidak lagi memanjang naik di dinding tebing yang curam, di semua misi.
+
+### Fase 3 dimulai: misi 3.1 Siap
+- Misi baru di celah salju Himalaya: terbang beriringan dengan skuadron, menunggu aba-aba Cole yang tidak pernah jelas, longsor yang pasti terjadi, lalu celah miring. Layar hasilnya tetap "berhasil", seperti di naskah.
+- Selama menunggu, jet berputar sendiri. Panel menulis apa yang ditunggu, sudah berapa lama, dan sisa bahan bakar, supaya pemain tidak mengira game-nya macet. Sesudah ada bunyi di radio, penanda hijau menunjuk celahnya. Kalau layar tidak disentuh, jet akhirnya masuk sendiri.
+- Tiap senggolan merusak satu kotak obat: enam di Kadet, empat di Pilot, tiga di Ace. Longsor memberi tahu sisi yang aman.
+- Medan bersalju, truk obat di jalan tebing, dan bendera doa. Jet Zainab, Cole, Mateo, dan Hana masih pengganti sementara (`src/story/skuadron.ts`).
+- Pembuka, tenda pengarahan, dan penutupnya masih berupa teks sampai cutscenenya jadi. Tab Fase 3 ada di daftar misi, dan "Lanjut" sesudah 2.4 membuka 3.1.
+
 ### Narator bahasa Inggris (untuk dicoba, belum dinilai pemilik game)
 - Kalau game memakai bahasa Inggris, ke-21 cutscene bersuara Inggris dengan subtitle Inggris. Bahasa Indonesia tidak berubah.
 - Gambarnya sama persis. Jam suara Inggris dipetakan ke jam gambar di tiap panel dan kalimat, dan lajunya berubah halus, jadi gerak yang sudah disetujui tidak diubah.

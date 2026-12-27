@@ -31,6 +31,10 @@ import { HABITS as H22, makePilot as pilot22 } from './m22/pilot'
 import { LONG as L23, karst } from './m23/karst'
 import { HABITS as H23, makePilot as pilot23 } from './m23/pilot'
 import { FROM as F23, Sneak } from './m23/sneak'
+import { FROM as F31, Pass, pass } from './m31/pass'
+import { HABITS as H31, makePilot as pilot31 } from './m31/pilot'
+import { FROM as F32, Tow, fjord } from './m32/fjord'
+import { HABITS as H32, makePilot as pilot32 } from './m32/pilot'
 import { HABITS as H24, makePilot as pilot24 } from './m24/pilot'
 import { Hold } from './m24/hold'
 import { HABITS as H15, makePilot as pilot15 } from './m15/pilot'
@@ -247,4 +251,20 @@ for (const level of LEVELS) for (const [name, habit] of Object.entries(H24)) {
   buildWorld(karst); run('2.3', l => { const g = new Sneak(l); g.reset(l, 3); return g as never }, (g: Sneak) => [g.shot], (g: Sneak) => g.reset(g.level, 3))
   buildWorld(capital); run('2.1', l => { const g = new Escape(l); g.reset(l, 3); return g as never }, (g: Escape) => [g.shot], (g: Escape) => g.reset(g.level, 3))
   console.log(`${bad.length ? 'GAGAL' : 'OK   '} tembakan selalu sampai di 60, 30, dan 20 gambar per detik ${bad.join(' ')}`)
+}
+
+buildWorld(pass, () => true)
+console.log('3.1: celah salju, 34 detik menunggu, tiga longsor, satu celah miring')
+{ const bad: string[] = []; for (const level of LEVELS) for (let from = 0; from < F31.length; from++) { const e = new Pass(level); e.reset(level, from); for (let i = 0; i < 180; i++) e.step(1 / 60, { x: 0, y: 0, ax: 0, ay: 0, burner: false, top: false, cockpit: false }); if (!e.flying || e.hits) bad.push(`${level}/${from}`) } console.log(bad.length ? 'GAGAL' : 'OK   ', '3.1 mengulang dari tiap titik bertahan 3 detik tanpa disentuh', bad.join(' ')) }
+for (const level of LEVELS) for (const [name, habit] of Object.entries(H31)) {
+  const runs = Array.from({ length: 8 }, (_, k) => { const e = new Pass(level), p = pilot31(e, habit, k + 1); let fails = 0, all = 0; for (let i = 0; i < 60 * 600 && e.phase !== 'selesai' && fails < 8; i++) { e.step(1 / 60, p(1 / 60)); all += 1 / 60; if ((e.phase === 'jatuh' || e.phase === 'rusak') && e.t > 1.5) { fails++; e.reset(level, e.checkpoint); e.again() } } return { ok: e.phase === 'selesai', fails, all, hits: e.hits, clean: e.clean } }), ok = runs.filter(r => r.ok).length
+  console.log(level === 'kadet' && ok < 8 ? 'GAGAL' : '     ', '3.1', pad(level, 6), pad(name, 9), `sampai ${ok}/8`, ' lama', avg(runs.map(r => r.all)).toFixed(0), ' gagal', avg(runs.map(r => r.fails)).toFixed(1), ' senggol', avg(runs.map(r => r.hits)).toFixed(1), ' celah bersih', `${runs.filter(r => r.clean && r.ok).length}/8`)
+}
+
+buildWorld(fjord, () => true)
+console.log('3.2: fjord malam, bangkai di kabel 44 m, tujuh karang')
+{ const bad: string[] = []; for (const level of LEVELS) for (let from = 0; from < F32.length; from++) { const e = new Tow(level); e.reset(level, from); for (let i = 0; i < 180; i++) e.step(1 / 60, { x: 0, y: 0, ax: 0, ay: 0, burner: false, top: false, cockpit: false }); if (!e.flying || e.knocks) bad.push(`${level}/${from}`) } console.log(bad.length ? 'GAGAL' : 'OK   ', '3.2 mengulang dari tiap titik bertahan 3 detik tanpa disentuh', bad.join(' ')) }
+for (const level of LEVELS) for (const [name, habit] of Object.entries(H32)) {
+  const runs = Array.from({ length: 8 }, (_, k) => { const e = new Tow(level), p = pilot32(e, habit, () => e.swing(), k + 1); let fails = 0, all = 0; for (let i = 0; i < 60 * 600 && e.phase !== 'selesai' && fails < 8; i++) { e.step(1 / 60, p(1 / 60)); all += 1 / 60; if (e.phase === 'putus' && e.t > 1.5) { fails++; e.reset(level, e.checkpoint) } } return { ok: e.phase === 'selesai', fails, all, knocks: e.knocks, taken: e.taken } }), ok = runs.filter(r => r.ok).length
+  console.log(level === 'kadet' && ok < 8 ? 'GAGAL' : '     ', '3.2', pad(level, 6), pad(name, 7), `sampai ${ok}/8`, ' lama', avg(runs.map(r => r.all)).toFixed(0), ' gagal', avg(runs.map(r => r.fails)).toFixed(1), ' beban membentur', avg(runs.map(r => r.knocks)).toFixed(1), ' kena', avg(runs.map(r => r.taken)).toFixed(1))
 }
