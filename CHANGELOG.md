@@ -6,6 +6,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ### Bentuk pesawat dan benda besar Fase 3 (usulan, belum dipasang di game)
 - Misi 3.1: Walet ketinggian, jet Zainab, Cole, Hana, dan Mateo, kapal induk Meridian, truk konvoi, dan peti obat. Setiap jet skuadron memakai lencana lampu amber sesuai naskah.
+- Misi 3.2 sampai 3.6: Camar bermesin menengadah, bangkai kapal, Alap Mk II, kereta evakuasi, kapal pengungsi, Rajawali, Walet serbu, dan Lumbung. Varian Alap dan Walet dibangun di atas bentuk aslinya, yang tidak diubah.
 - Halaman yang bisa diputar: `npm run fase3`. Ketetapan, kalimat prompt, dan lembar acuannya di `docs/pesawat/fase-3.md`.
 
 ### Narator bahasa Inggris (untuk dicoba, belum dinilai pemilik game)

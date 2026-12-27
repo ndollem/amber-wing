@@ -25,4 +25,19 @@ function tinggi() {
   b.loft([ring(0, -1.1, -4.5, 0.05, 0.05, 8), ring(0, -1.35, -3.5, 0.95, 0.4, 8, 0.7), ring(0, -1.4, -2.72, 1.2, 0.72, 8, 0.6)], M.Body)
   return b.geometry()
 }
+/** 3.6: ringan dan galak, untuk lorong sempit. Pelampung diganti empat misil dan senapan perut */
+function serbu() {
+  const b = new Builder(); badanWalet(b)
+  for (const s of [-1, 1]) {
+    for (const [x, z] of [[2.5, -0.4], [4.1, 1.5]]) { plate(b, [x * s, 0, z + 0.6], [x * s, 0, z + 2.2], [x * s, -0.42, z + 0.7], [x * s, -0.42, z + 2.1], [1, 0, 0], 0.06, 0.06, M.Metal); b.loft([ring(x * s, -0.6, z - 0.4, 0.03, 0.03, 6), ring(x * s, -0.6, z + 0.1, 0.16, 0.16, 6), ring(x * s, -0.6, z + 2.9, 0.16, 0.16, 6)], M.Accent); for (const [a, d] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) plate(b, [x * s + a * 0.12, -0.6 + d * 0.12, z + 2.2], [x * s + a * 0.12, -0.6 + d * 0.12, z + 2.9], [x * s + a * 0.45, -0.6 + d * 0.45, z + 2.6], [x * s + a * 0.45, -0.6 + d * 0.45, z + 2.95], [d, a, 0], 0.03, 0.02, M.Metal) }
+    // pelat pelindung di pipi, dan sirip kecil di hidung untuk belok tajam
+    plate(b, [1.12 * s, -0.55, -4.1], [1.46 * s, -0.55, -2.4], [1.1 * s, 0.45, -3.8], [1.46 * s, 0.35, -2.4], [1, 0, 0], 0.07, 0.07, M.Metal); plate(b, [0.68 * s, 0.05, -7.6], [0.85 * s, 0.05, -6], [2.2 * s, 0.12, -6.3], [2.2 * s, 0.12, -5.6], UP, 0.07, 0.03, M.Accent)
+    plate(b, [0.6 * s, -0.7, 3.8], [0.6 * s, -0.7, 6.4], [1.2 * s, -1.7, 5], [1.2 * s, -1.7, 6.4], [0.85, 0.5 * s, 0], 0.08, 0.04, M.Accent)
+    b.loft([ring(0.2 * s, -1.28, -5.4, 0.08, 0.08, 6), ring(0.2 * s, -1.28, -3.2, 0.08, 0.08, 6)], M.Metal)
+  }
+  b.loft([ring(0, -1.1, -4, 0.16, 0.12, 8, 0.7), ring(0, -1.2, -3.2, 0.42, 0.3, 8, 0.7), ring(0, -1.15, -0.4, 0.42, 0.3, 8, 0.7), ring(0, -0.95, 1, 0.1, 0.1, 8, 0.7)], M.Metal)
+  return b.geometry()
+}
+export const WALET_SERBU: Rancangan = { geo: serbu, cat: (u: U) => cat(u, { ...USULAN.walet, geo: serbu }, WALET.bayu), lampu: [-5.1, 0.02, 0.95, 1.2], mesin: [[0, 0, 8.4, 0.62]], ujung: [6.6, 0.35, 6.2] }
+
 export const WALET_TINGGI: Rancangan = { geo: tinggi, cat: (u: U) => cat(u, { ...USULAN.walet, geo: tinggi }, WALET.bayu), lampu: [-4.9, 0.02, 0.95], mesin: [[0, 0, 8.4, 0.62]], ujung: [11, 1.75, 7.8] }

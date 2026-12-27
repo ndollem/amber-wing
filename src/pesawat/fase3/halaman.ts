@@ -3,26 +3,25 @@ import * as THREE from 'three'
 import { jetGeometry } from '../../jet'
 import { USULAN } from '../bentuk'
 import { gambar, panggung, putar, senja, type Model, type Shot } from '../panggung'
-import { bentukDari, rakit } from './alat'
 import { FASE3, geoUtuh, pasang, segitiga, type Isi } from './daftar'
 
 const { shoot, blueprint, U, center } = panggung(), gl = new THREE.WebGLRenderer({ antialias: false, alpha: true }); gl.setPixelRatio(1)
 const $ = <T extends Element>(q: string, r: ParentNode = document) => r.querySelector(q) as unknown as T
 /** benda besar dikecilkan supaya garis tepinya setebal pesawat */
 const skala = (g: THREE.BufferGeometry) => { g.computeBoundingBox(); const s = g.boundingBox!.getSize(new THREE.Vector3()); return 20 / Math.max(20, s.x, s.z) || 1 }
-const model = (i: Isi): Model => senja(() => { const g = geoUtuh(i); return { root: center(pasang(U, i), g, skala(g)) } }), modelLain = (i: Isi): Model => senja(() => { const g = bentukDari(i.lain!.r).g; return { root: center(rakit(U, i.lain!.r), g, skala(g)) } })
+const model = (i: Isi, k: number): Model => senja(() => { const q = k ? i.lain![k - 1] : i, g = geoUtuh(q); return { root: center(pasang(U, q), g, skala(g)) } })
 const JUDUL: Record<string, string> = { '3.1': 'Himalaya', '3.2': 'Fjord Norwegia', '3.3': 'Topan di Jepang', '3.4': 'Kano dan Sungai Nil', '3.6': 'Grand Canyon' }
 const misi = [...new Set(FASE3.map(i => i.misi))]
-$('#daftar').innerHTML = misi.map(m => `<h2 class="misi" id="m${m.replace('.', '-')}">Misi ${m}${m === '3.4' ? ' dan 3.5' : ''}: ${JUDUL[m]}</h2>` + FASE3.filter(i => i.misi === m).map(i => `<section id="${i.id}"><div class="head"><h3>${i.nama}</h3><span>${i.siapa}</span></div><div class="row"><div><div class="stage"><canvas></canvas></div>${i.lain ? `<div class="pick"><button type="button" aria-pressed="true">${i.nama}</button><button type="button" aria-pressed="false">${i.lain.nama}</button></div>` : ''}</div><div class="sheet"><canvas role="img" aria-label="Blueprint ${i.nama}"></canvas></div></div><p class="cerita">${i.cerita}</p><ul>${i.ciri.map(x => `<li>${x}</li>`).join('')}</ul></section>`).join('')).join('')
+$('#daftar').innerHTML = misi.map(m => `<h2 class="misi" id="m${m.replace('.', '-')}">Misi ${m}${m === '3.4' ? ' dan 3.5' : ''}: ${JUDUL[m]}</h2>` + FASE3.filter(i => i.misi === m).map(i => `<section id="${i.id}"><div class="head"><h3>${i.nama}</h3><span>${i.siapa}</span></div><div class="row"><div><div class="stage"><canvas></canvas></div>${i.lain ? `<div class="pick">${[i, ...i.lain].map((q, k) => `<button type="button" aria-pressed="${!k}">${k ? q.nama : i.id === 'camar' ? 'Terbang' : i.id === 'rajawali' ? 'Tertutup' : i.id === 'bangkai' ? 'Di fjord' : i.id === 'feri' ? 'Feri' : i.id === 'kereta' ? 'Rangkaian' : i.nama}</button>`).join('')}</div>` : ''}</div><div class="sheet"><canvas role="img" aria-label="Blueprint ${i.nama}"></canvas></div></div><p class="cerita">${i.cerita}</p><ul>${i.ciri.map(x => `<li>${x}</li>`).join('')}</ul></section>`).join('')).join('')
 $('#pintas').innerHTML = FASE3.map(i => `<a href="#${i.id}">${i.nama}</a>`).join('')
 
-const stages: ReturnType<typeof putar>[] = [], made = new Map<string, Model>(), ambil = (i: Isi, lain = false) => { const k = i.id + (lain ? '+' : ''); let m = made.get(k); if (!m) made.set(k, m = lain ? modelLain(i) : model(i)); return m }
+const stages: ReturnType<typeof putar>[] = [], made = new Map<string, Model>(), ambil = (i: Isi, n = 0) => { const k = i.id + n; let m = made.get(k); if (!m) made.set(k, m = model(i, n)); return m }
 function stage(el: HTMLElement, isi: () => Model[], p: Partial<Shot>) { const s = putar(el, { models: [], yaw: 0.75, pitch: 0.26, ...p }); new IntersectionObserver(l => { s.seen = l[0].isIntersecting; if (s.seen && !s.shot.models.length) s.shot.models = isi(); s.dirty = true }, { rootMargin: '200px' }).observe(el); stages.push(s); return s }
 const lima = ['zainab', 'cole', 'walet-tinggi', 'hana', 'mateo'].map(n => FASE3.find(i => i.id === n)!)
 stage($('#hero'), () => lima.map(i => ambil(i)), { yaw: 0.5, pitch: 0.3, gap: 20, zoom: 1.1 })
 for (const i of FASE3) {
   const root = $<HTMLElement>('#' + i.id), s = stage($('.stage', root), () => [ambil(i)], { yaw: i.yaw ?? 0.75, pitch: i.pitch ?? 0.26 }), tabs = [...root.querySelectorAll('button')]
-  tabs.forEach((b, k) => b.addEventListener('click', () => { s.shot.models = [ambil(i, k > 0)]; tabs.forEach((x, q) => x.setAttribute('aria-pressed', String(q === k))); s.dirty = true }))
+  tabs.forEach((b, k) => b.addEventListener('click', () => { s.shot.models = [ambil(i, k)]; tabs.forEach((x, q) => x.setAttribute('aria-pressed', String(q === k))); s.dirty = true }))
   const cv = $<HTMLCanvasElement>('.sheet canvas', root), o = new IntersectionObserver(l => { if (!l[0].isIntersecting) return; o.disconnect(); senja(() => blueprint(gl, cv, geoUtuh(i), ['Atas', 'Samping', 'Depan'])) }, { rootMargin: '300px' }); o.observe(cv)
 }
 let last = performance.now(), waktu = 0
@@ -30,12 +29,14 @@ requestAnimationFrame(function kali(now) { requestAnimationFrame(kali); const dt
 Object.assign(window, { /** pembanding: Alap, Walet, dan Pipit yang sekarang, dengan garis tepi */ banding: () => [jetGeometry(), USULAN.walet.geo(), USULAN.pipitUtuh.geo(), USULAN.angkut.geo()].map(g => (g.getAttribute('position').count / 3) * 2), daftarFase3: () => FASE3.map(i => ({ id: i.id, segitiga: Math.round(segitiga(i)) })),
   /** lembar acuan 1536x1024 berlatar polos: samping, serong depan, serong belakang, atas */
   acuan(id: string) {
-    const cv = document.createElement('canvas'), kecil = document.createElement('canvas'), g = kecil.getContext('2d', { willReadFrequently: true })!; kecil.width = 768; kecil.height = 512; cv.width = 1536; cv.height = 1024; const Q = Math.PI / 2
+    const cv = document.createElement('canvas'), kecil = document.createElement('canvas'), g = kecil.getContext('2d', { willReadFrequently: true })!; const T = FASE3.find(x => x.id === id)?.lain ? 768 : 512; kecil.width = 768; kecil.height = T; cv.width = 1536; cv.height = T * 2; const Q = Math.PI / 2
     /** gambar sekali, ukur, lalu besarkan sampai memenuhi petaknya */
     const pas = (x: number, y: number, w: number, h: number, s: Shot) => { let zoom = 1; for (let k = 0; k < 3; k++) { shoot(gl, g, x, y, w, h, { ...s, bg: 'paper', zoom }, 0); const d = g.getImageData(x, y, w, h).data; let q = 0; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const n = (j * w + i) * 4; if (d[n] < 250 || d[n + 2] < 220) q = Math.max(q, Math.abs(i - w / 2) / (w / 2), Math.abs(j - h / 2) / (h / 2)) } if (k < 2) zoom *= Math.min(1.8, 0.9 / Math.max(0.1, q)) } }
     if (id === 'skuadron') { const m = lima.map(i => ambil(i)); pas(0, 0, 768, 256, { models: m, yaw: 0.6, pitch: 0.22, gap: 18 }); pas(0, 256, 768, 256, { models: m, yaw: Math.PI + 0.35, pitch: 0.42, gap: 18 }) }
-    else { const i = FASE3.find(x => x.id === id)!, m = [ambil(i)], l = i.lain ? [ambil(i, true)] : m; [[Q, 0.04], [i.yaw ?? 0.75, i.pitch ?? 0.2], [Math.PI + 0.55, 0.25], [i.lain ? 0.6 : Q, i.lain ? 0.1 : 1.35]].forEach(([yaw, pitch], k) => pas((k % 2) * 384, (k >> 1) * 256, 384, 256, { models: k === 3 ? l : m, yaw, pitch })) }
-    const o = cv.getContext('2d')!; o.imageSmoothingEnabled = false; o.drawImage(kecil, 0, 0, 1536, 1024); return cv.toDataURL('image/png')
+    else { const i = FASE3.find(x => x.id === id)!, serong = [i.yaw ?? 0.75, i.pitch ?? 0.2]; [[Q, 0.04], serong, [Math.PI + 0.55, 0.25], [Q, 1.35]].forEach(([yaw, pitch], k) => pas((k % 2) * 384, (k >> 1) * 256, 384, 256, { models: [ambil(i)], yaw, pitch }))
+      // baris ketiga: tampilan lain
+      if (i.lain) { const n = i.lain.length; for (const [k, m, yaw, pitch] of n > 1 ? [[0, 1, ...serong], [1, n, ...serong]] : [[0, 1, ...serong], [1, 1, Math.PI + 0.6, 0.15]]) pas(k * 384, 512, 384, 256, { models: [ambil(i, m)], yaw, pitch: id === 'rajawali' ? -0.25 : pitch }) } }
+    const o = cv.getContext('2d')!; o.imageSmoothingEnabled = false; o.drawImage(kecil, 0, 0, 1536, T * 2); return cv.toDataURL('image/png')
   },
   potret(id: string, yaw: number, pitch: number, w: number, h: number, zoom = 1.2) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; shoot(gl, cv.getContext('2d')!, 0, 0, w, h, { models: [ambil(FASE3.find(x => x.id === id)!)], yaw, pitch, zoom }, 0); return cv.toDataURL('image/png') } })
 document.body.dataset.ready = '1'

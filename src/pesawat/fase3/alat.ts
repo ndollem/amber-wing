@@ -13,16 +13,16 @@ export const ATAS: V = [0, 1, 0], SAMPING: V = [1, 0, 0]
 const nada = (hex: string, t = 't') => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)), k = (a: number, d: number, e: number, w = 0) => '#' + [r * a, g * d, b * e].map((v, i) => Math.min(255, Math.round(v + ([255, 246, 226][i] - v) * w)).toString(16).padStart(2, '0')).join(''); return `ramp(${c(k(0.42, 0.36, 0.5))}, ${c(k(0.7, 0.62, 0.7))}, ${c(hex)}, ${c(k(1, 1, 1, 0.4))}, ${t})` }
 export { nada }
 
-export interface Cat { /** GLSL untuk badan: isi `col`; tersedia op, N, t, ax = |x|, b = kuas */ badan: string; aksen: string; kedua: string; putih?: string; /** GLSL tambahan di atas warna kedua, misalnya garis geladak */ garis?: string }
+export interface Cat { /** GLSL untuk badan: isi `col`; tersedia op, on = arah bidang di badan, N = arah di dunia, t, ax = |x|, b = kuas */ badan: string; aksen: string; kedua: string; putih?: string; /** GLSL tambahan di atas warna kedua, misalnya garis geladak */ garis?: string; /** GLSL pengganti untuk bahan Lampu, misalnya kanopi amber Alap */ kanopi?: string }
 export function catBaru(u: U, p: Cat) {
   return new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: u,
-    vertexShader: COMMON + /* glsl */ `in float aMat; out vec3 op, n, wp; flat out float m; void main(){ op = position; m = aMat; n = normalize(mat3(modelMatrix) * normal); wp = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0); }`,
-    fragmentShader: COMMON + FRAG + /* glsl */ `in vec3 op, n, wp; flat in float m; out vec4 o;
+    vertexShader: COMMON + /* glsl */ `in float aMat; out vec3 op, on, n, wp; flat out float m; void main(){ op = position; m = aMat; on = normal; n = normalize(mat3(modelMatrix) * normal); wp = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0); }`,
+    fragmentShader: COMMON + FRAG + /* glsl */ `in vec3 op, on, n, wp; flat in float m; out vec4 o;
     void main(){
       vec3 N = normalize(n), V = normalize(uCam - wp), col; float t = (dot(N, L) * 0.6 + 0.4 + 0.18 * N.y) * 3.0 - 0.1, ax = abs(op.x); vec4 b = textureLod(uBrush, vec2(op.x + op.y * 0.9, op.z * 0.62) / 34.0 + 0.13, 0.0);
       if (m < 0.5) { ${p.badan} }
       else if (m < 1.5) col = ${nada(p.aksen, 't + 0.2')};
-      else if (m < 2.5) col = ${hot('#ffd98a')};
+      else if (m < 2.5) { ${p.kanopi ?? `col = ${hot('#ffd98a')};`} }
       else if (m < 3.5) col = ramp(${c('#23223a')}, ${c('#3a3950')}, ${c('#5d5b74')}, ${c('#8b88a0')}, t);
       else if (m < 4.5) col = ${p.putih ?? nada('#e6e0e4', 't + 0.2')};
       else if (m < 5.5) col = ${nada('#b9a1cb', '1.1 + N.y * 1.3')};
@@ -34,6 +34,22 @@ export function catBaru(u: U, p: Cat) {
       o = vec4(col, 1.0);
     }` })
 }
+
+/** salin bagian yang dibuat di titik nol ke letaknya sendiri */
+export function tempel(b: Builder, src: Builder, m: THREE.Matrix4) {
+  const v = new THREE.Vector3(), r = new THREE.Matrix3().setFromMatrix4(m)
+  for (let i = 0; i < src.mat.length; i++) { v.fromArray(src.pos, i * 3).applyMatrix4(m); b.pos.push(v.x, v.y, v.z); v.fromArray(src.nrm, i * 3).applyMatrix3(r).normalize(); b.nrm.push(v.x, v.y, v.z); v.fromArray(src.soft, i * 3).applyMatrix3(r).normalize(); b.soft.push(v.x, v.y, v.z); b.mat.push(src.mat[i]) }
+}
+/** permukaan licin dari geometri three.js, dengan normal halusnya; buang = lewati segitiga yang pusatnya memenuhi syarat */
+export function licinkan(b: Builder, geo: THREE.BufferGeometry, mat: number, buang?: (c: THREE.Vector3) => boolean, balik = false) {
+  const g = geo.index ? geo.toNonIndexed() : geo, P = g.getAttribute('position'), N = g.getAttribute('normal'), c = new THREE.Vector3(), v = new THREE.Vector3()
+  for (let i = 0; i < P.count; i += 3) { c.set(0, 0, 0); for (let k = 0; k < 3; k++) c.add(v.fromBufferAttribute(P, i + k)); if (buang?.(c.multiplyScalar(1 / 3))) continue
+    for (const k of balik ? [0, 2, 1] : [0, 1, 2]) { b.pos.push(P.getX(i + k), P.getY(i + k), P.getZ(i + k)); v.fromBufferAttribute(N, i + k); if (balik) v.negate(); b.nrm.push(v.x, v.y, v.z); b.soft.push(v.x, v.y, v.z); b.mat.push(mat) } }
+}
+/** warna kapal mereka: sama dengan hullMat di misi 2.1 */
+export const TOSKA = `float tt = dot(N, L) * 1.35 + 0.72 + N.y * 0.5 + pow(1.0 - max(0.0, dot(N, V)), 3.0) * 1.6; col = ramp(${c('#1f3f5c')}, ${c('#327d8f')}, ${c('#9fd0cb')}, ${c('#eafaf0')}, tt);`
+/** sarang lebah amber: sel rapi dengan bayangan kecil di tengahnya. p = koordinat, besar = ukuran sel */
+export const SARANG = (p: string, besar: string, isi = '#7a3a12') => `{ vec2 h = ${p} / ${besar}, r = vec2(1.0, 1.7320508), a = mod(h, r) - r * 0.5, q = mod(h - r * 0.5, r) - r * 0.5, g = dot(a, a) < dot(q, q) ? a : q; vec2 s = abs(g); float e = max(dot(s, normalize(r)), s.x), k = 0.55 + 0.45 * abs(dot(N, V)); col = ramp(${hot('#a85a1c')}, ${hot('#eb9a32')}, ${hot('#ffc95e')}, ${hot('#fff0b8')}, k * 2.1 + (b.g - 0.5) * 0.9); if (e > 0.445) col = ${hot('#8a4716')}; else if (length(g * vec2(1.7, 0.8)) < 0.2) col = ${hot('#7a3a12')}; }`.replace(hot('#7a3a12'), hot(isi))
 
 /** mesin: tabung logam dengan mulut menyala bertingkat */
 export function mesin(b: Builder, x: number, y: number, z: number, r: number, panjang = 1.3, n = 12) {

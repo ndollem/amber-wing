@@ -67,7 +67,7 @@ export const MERIDIAN: Rancangan = { geo: meridian, mesin: [], cat: { aksen: '#f
   badan: `float blok = floor(op.z / 27.0 + 0.4), h = fract(sin(blok * 41.3 + floor(op.y / 9.0) * 17.0) * 437.5); col = h < 0.3 ? ${nada('#8e8fa6')} : h < 0.55 ? ${nada('#7a8b9c')} : h < 0.8 ? ${nada('#a39a9c')} : ${nada('#6f7f86')};
     if (op.y < 0.6) col = ${nada('#7c2f42')}; else if (op.y < 2.0) col = ${nada('#e9dcc8')};
     if (abs(fract(op.z / 27.0 + 0.4) - 0.5) > 0.488) col *= 0.72; if (b.g > 0.66 && op.y > 0.6 && op.y < 14.0) col = mix(col, ${nada('#a8664a')}, 0.55);
-    if (abs(N.x) > 0.5 && op.y > 8.0) { vec2 q = vec2(op.z / 4.2, op.y / 3.2), f = fract(q); if (f.x > 0.34 && f.x < 0.66 && f.y > 0.36 && f.y < 0.7) col = fract(sin(dot(floor(q), vec2(12.9, 78.2))) * 437.5) > 0.42 ? vec3(1.0, 0.82, 0.47) : ${nada('#2b2743')}; }
+    if (abs(on.x) > 0.5 && op.y > 8.0) { vec2 q = vec2(op.z / 4.2, op.y / 3.2), f = fract(q); if (f.x > 0.34 && f.x < 0.66 && f.y > 0.36 && f.y < 0.7) col = fract(sin(dot(floor(q), vec2(12.9, 78.2))) * 437.5) > 0.42 ? vec3(1.0, 0.82, 0.47) : ${nada('#2b2743')}; }
     if (op.y < 8.0 && op.y > 5.0 && op.z < -118.0 && op.z > -132.0) col = ${nada('#ffb03a')};`,
   // geladak: landasan miring, garis tengah putus-putus, tepi kuning, dan lingkaran pendaratan berlambang lampu
   garis: `if (N.y > 0.5) { float s = 0.1405, z = op.z * 0.9903 - (op.x + 12.0) * -s, x = (op.x + 12.0) * 0.9903 + (op.z - 40.0) * s; if (b.b > 0.62) col *= 0.9;

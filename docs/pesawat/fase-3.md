@@ -20,6 +20,22 @@ Halaman yang bisa diputar: `npm run fase3`, lalu buka `dist-fase3/fase3.html`. L
 | Truk konvoi | Enam roda, kabin hijau laut, papan mahkota merah bermotif bunga, terpal krem dengan tanda tambah hijau | `acuan-truk.png` |
 | Peti obat | Kotak krem berbingkai kayu, tanda tambah hijau, payung amber terlipat di atasnya | `acuan-peti.png` |
 
+## Misi 3.2 sampai 3.6
+
+Lembar bertampilan ganda punya baris ketiga: bentuk lain dari benda yang sama.
+
+| Misi | Benda | Ketetapan | Lembar acuan |
+|---|---|---|---|
+| 3.2 | Camar | Perahu terbang 34 m, rentang 38 m. Sayap melengkung seperti camar dengan ujung hitam, paruh kuning bertitik merah, badan putih, perut biru tua. Empat mesin yang bisa menengadah: menengadah untuk mengangkat beban, mendatar untuk terbang. Kabel turun dari kerekan di titik berat. Dua belas tabung suar di tiap sisi | `acuan-camar.png` |
+| 3.2 | Bangkai kapal | Satu sayap "Kapal mereka" yang patah, melengkung seperti taring setinggi sekitar 25 m. Toska licin tanpa baut dan las, sarang amber dan sisa inti di patahannya. Di fjord diikat jala; saat diangkat dibelit sabuk ke satu cincin | `acuan-bangkai.png` |
+| 3.3 | Alap Mk II | Alap asli utuh dengan loreng yang sama, ditambah sayap depan kecil amber, tangki punggung, misil di ujung sayap, batang penangkal petir, dan dua pita amber di sayap | `acuan-alap2.png` |
+| 3.3 | Kereta evakuasi | Putih, hidung panjang, garis amber dan nila, setiap jendela berisi wajah | `acuan-kereta.png` |
+| 3.3 | Kapal pengungsi | Feri 94 m: putih, hijau laut, garis amber, dua cerobong jingga, geladak penuh orang, pintu muat di buritan. Perahu nelayan kecil ikut mengangkut | `acuan-feri.png` |
+| 3.4, 3.5 | Rajawali | Pengebom 44 m, rentang 52 m, empat mesin. Berwatak elang bondol: kepala putih, badan cokelat merah, paruh kuning di atas hidung kaca, ekor kipas lima bulu, dua sirip. Ruang bom di perut | `acuan-rajawali.png` |
+| 3.4 | Bom pembakar | 2,4 m, merah tua, satu pita amber, empat sirip | `acuan-bom.png` |
+| 3.6 | Walet serbu | Walet tanpa pelampung: empat misil amber, sepasang senapan perut, sirip kecil di hidung dan perut, pelat pelindung di pipi. Sayap dan catnya tetap | `acuan-walet-serbu.png` |
+| 3.6 | Lumbung | Kapal induk mereka, 1,2 km. Toska licin tanpa sudut, perut amber menggembung berisi sarang rapi dengan ribuan bayangan kecil, tiga penopang melingkari perut dengan simpul amber di bawahnya | `acuan-lumbung.png` |
+
 ### Kalimat untuk prompt gambar
 
 - LENCANA: `on both sides of the fuselage a round dark indigo badge with a thin gold rim and a glowing amber oil lamp in the middle.`
@@ -32,8 +48,21 @@ Halaman yang bisa diputar: `npm run fase3`, lalu buka `dist-fase3/fase3.html`. L
 - TRUK: `six-wheeled mountain truck, teal cab, red crown board painted with cream flowers above the windscreen, red flower-painted side boards, ribbed cream canvas cover with a green plus sign, amber headlights.`
 - PETI: `cream insulated crate with wooden corner frame, green plus sign on the long sides, an amber parachute pack strapped on top with two dark belts.`
 
+- CAMAR: `large white flying boat with gull-shaped wings and black wingtips, yellow beak-like nose with a small red spot, dark blue boat hull with an amber waterline, round lit windows, clear cockpit, twin tail fins with black tips, two amber wing floats, four engines with big dark propellers that can tilt from forward to straight up.` Tambahkan `propellers tilted up, two cables hanging from the belly` kalau sedang mengangkat.
+- BANGKAI: `a broken-off curved fang of smooth teal alien hull, 25 metres tall, no bolts or seams, brown stains, the broken end shows glowing amber honeycomb between teal ribs, wrapped in a cream rope net with small lit floats.`
+- ALAP MK II: kalimat ALAP di `README.md`, ditambah `small amber foreplanes beside the intakes, a raised spine, a slim missile on each wingtip, two amber stripes across each wing.`
+- KERETA: `white high-speed train with a long smooth nose, one amber stripe and one thin indigo line, warm lit windows full of faces.`
+- KAPAL PENGUNGSI: `white and teal ferry with an amber stripe, two orange funnels, orange lifeboats, decks crowded with people; beside it a small teal fishing boat with an orange roof.`
+- RAJAWALI: `heavy four-engine bomber painted like a white-headed brown kite: white head with ragged feather edge, red-brown body and wings with feather scallops, yellow hooked beak above a clear glass nose, clear two-seat cockpit, white wing tips, two tail fins with white tips and a five-feather fan tail.`
+- BOM: `short fat dark red bomb with one amber band and four grey fins.`
+- WALET SERBU: `the same slim swallow-painted scout jet (dark blue back with zigzag lower edge, amber canopy, amber accents), no floats, four slim amber missiles under the wings, twin gun barrels under the belly, small amber fins on the nose.`
+- LUMBUNG: `city-sized smooth curved teal alien ship with no windows, a huge bulging translucent amber belly full of neat honeycomb cells with tiny dark shapes inside, held by three giant curved teal ribs that wrap under the belly, a glowing amber knot at the lowest point of each rib.`
+
 ## Untuk pemasangan di game
-- `src/pesawat/fase3/`: `skuadron.ts`, `walet3.ts`, `benda31.ts`. `rakit(uniforms, rancangan)` di `alat.ts` memberi satu grup berisi badan, garis tepi, lencana, dan kaca. Tiap rancangan juga memuat letak mulut mesin (`mesin`) dan ujung sayap (`ujung`) untuk api dan jejak.
+- `src/pesawat/fase3/`: `skuadron.ts`, `walet3.ts`, `benda31.ts`, `besar.ts` (Camar, bangkai, Rajawali), `lain3.ts` (Alap Mk II, kereta, feri, Lumbung). `rakit(uniforms, rancangan)` di `alat.ts` memberi satu grup berisi badan, garis tepi, lencana, dan kaca. Tiap rancangan juga memuat letak mulut mesin (`mesin`) dan ujung sayap (`ujung`) untuk api dan jejak.
 - `RAK` di `walet3.ts` adalah letak enam peti; sembunyikan satu per satu saat dijatuhkan, lalu munculkan `PETI_TURUN`.
-- Segitiga termasuk garis tepi: Zainab 2,3 ribu, Cole 3,8 ribu, Hana 1,7 ribu, Mateo 2,9 ribu, Walet ketinggian dengan peti 4,3 ribu, Meridian 3,2 ribu, truk 2,4 ribu, peti 0,4 ribu. Pembanding yang sekarang: Alap 1,2 ribu, Pipit 2,1 ribu, pesawat angkut 2,7 ribu. Satu adegan game sekitar 250 ribu.
+- Camar: `ENGSEL` adalah letak empat mesin dan `KILI` pangkal kabel. `CAMAR_BADAN` tanpa bilah kalau baling-balingnya mau diputar. `KABEL(panjang)` dan `BANGKAI_GANTUNG` berpangkal di titik nol, jadi tinggal diayun dari pangkalnya.
+- Rajawali: `RUANG_BOM` adalah letak delapan bom. Lumbung: `PENOPANG` adalah titik lemah ketiga penopang, dalam meter.
+- Kereta: sambung `GERBONG` berulang, jaraknya 25,2 m.
+- Segitiga termasuk garis tepi: Zainab 2,3 ribu, Cole 3,8 ribu, Hana 1,7 ribu, Mateo 2,9 ribu, Walet ketinggian dengan peti 4,3 ribu, Meridian 3,2 ribu, truk 2,4 ribu, peti 0,4 ribu, Camar 4,1 ribu, bangkai 4,6 ribu, Alap Mk II 2,3 ribu, kereta tiga gerbong 2,2 ribu, feri 4,1 ribu, Rajawali 4,5 ribu, Walet serbu 2 ribu, Lumbung 11,7 ribu. Pembanding yang sekarang: Alap 1,2 ribu, Pipit 2,1 ribu, pesawat angkut 2,7 ribu. Satu adegan game sekitar 250 ribu.
 - Dua belas truk sebaiknya digambar berulang dari satu bentuk (instancing), tanpa garis tepi kalau jauh.

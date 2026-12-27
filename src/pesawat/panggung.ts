@@ -75,7 +75,7 @@ function build() {
     face.geometry = rim.geometry = geo; fold.geometry.dispose(); fold.geometry = new THREE.EdgesGeometry(geo, 26)
     const X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1), /** semua tampak atas berhidung ke atas */ NOSE = new THREE.Vector3(0, 0, -1), view = (x: number, y: number, w: number, h: number, dir: THREE.Vector3, up: THREE.Vector3, title: string, k = k0) => {
       const m = 8, pw = Math.round((w + m * 2) / INK), ph = Math.round((h + m * 2) / INK); gl.setSize(pw, ph, false); gl.setClearColor(0, 0); rim.material.uniforms.uRes.value.set(pw, ph)
-      ortho.left = -(pw * INK) / 2 / k; ortho.right = -ortho.left; ortho.top = (ph * INK) / 2 / k; ortho.bottom = -ortho.top; ortho.near = 0.1; ortho.far = 200; ortho.up.copy(up); ortho.position.copy(mid).addScaledVector(dir, 80); ortho.lookAt(mid); ortho.updateProjectionMatrix(); gl.render(draft, ortho)
+      ortho.left = -(pw * INK) / 2 / k; ortho.right = -ortho.left; ortho.top = (ph * INK) / 2 / k; ortho.bottom = -ortho.top; ortho.near = 0.1; ortho.far = Math.max(200, s.length() * 2.2); ortho.up.copy(up); ortho.position.copy(mid).addScaledVector(dir, Math.max(80, s.length())); ortho.lookAt(mid); ortho.updateProjectionMatrix(); gl.render(draft, ortho)
       g.imageSmoothingEnabled = false; g.drawImage(gl.domElement, x - m, y - m, pw * INK, ph * INK); g.font = `${font}px ui-monospace,Menlo,Consolas,monospace`; g.textAlign = 'center'; g.fillStyle = '#cfe0fa'; g.fillText(title, x + w / 2, y - 16)
       g.strokeStyle = '#6f97d0'; g.lineWidth = 1; g.setLineDash([14, 5, 3, 5]); g.beginPath(); if (!dir.x) { /* tampak samping tanpa sumbu */ g.moveTo(x + w / 2, y - 8); g.lineTo(x + w / 2, y + h + 10) } g.stroke(); g.setLineDash([])
     }
