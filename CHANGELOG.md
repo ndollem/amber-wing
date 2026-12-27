@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Sepuluh bidikan tenda dan api unggun 3.1 dirapikan lewat kode: punggung saat peta digulung, topi dan tali Bayu, tiga kertas, bayangan tangan di peta, anggukan Zainab, uap napas dan jam saku Hana, Bayu yang duduk, kedua tangannya, dan Hana yang membungkuk.
 - Halaman fjord 3.2 dibetulkan lewat kode (topi dan kain merah Bayu, kaki Cole, lirikan dan lampu penerjemah Mateo, tali jala), lalu digerakkan menjadi pembuka 3.2 mengikuti rekaman narator. Menunggu penilaian. Alat gerak bersama ada di `manga/gerak/bantu.py`.
 - Halaman tenda dan api unggun 3.1 dibetulkan lewat kode (kotak penerjemah, mata Cole, layar di pergelangannya, baret di seberang api), lalu digerakkan mengikuti rekaman narator. `gerak-tenda.json` adalah cutscene utuh yang menunggu penilaian; `gerak-api.json` paruh kedua penutup, menunggu halaman menggali salju.
 - Teks CX misi 3.2: tiga halaman, 24 panel. Antrean 3.1 diurutkan ulang: tenda dan api lebih dulu, sedangkan geladak, kapten, dan gali menunggu desain baru Meridian, jet Hana, dan truk.

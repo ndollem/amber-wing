@@ -15,6 +15,9 @@ def potong(a, q, dalam=8, luar=5, garis=130):
     """tokoh di dalam garis kasar q, tepinya dicari dari gambarnya (grabCut), lalu garis luar gelapnya diikutkan"""
     p = lp.poli(UK, q); b = lp.gemuk(p, luar); ys, xs = np.nonzero(b); y0, y1, x0, x1 = max(0, ys.min() - 30), min(1024, ys.max() + 30), max(0, xs.min() - 30), min(1536, xs.max() + 30); m = np.where(lp.kurus(p, dalam), 1, np.where(p, 3, np.where(b, 2, 0))).astype(np.uint8)[y0:y1, x0:x1].copy(); cv2.setRNGSeed(1); cv2.grabCut(a[y0:y1, x0:x1][..., ::-1].copy(), m, None, np.zeros((1, 65)), np.zeros((1, 65)), 4, cv2.GC_INIT_WITH_MASK); r = np.zeros(UK, bool); r[y0:y1, x0:x1] = (m == 1) | (m == 3)
     r = lp.nd.binary_opening(r, np.ones((3, 3))); r |= lp.gemuk(r, 3) & b & (a.astype(int).sum(2) < garis); lab, _ = lp.nd.label(r); u = np.bincount(lab.ravel()); u[0] = 0; return lp.nd.binary_fill_holes(lab == u.argmax())
+def potong_beda(a, c, daerah, ambang=26, kecil=6, isi=True):
+    """yang berbeda dari latar terisi c di dalam daerah: tepi, helai rambut, dan tali tipis ikut utuh"""
+    m = daerah & (np.abs(a.astype(int) - c.astype(int)).max(2) > ambang); m = lp.nd.binary_closing(m, np.ones((3, 3))) & daerah; m = lp.nd.binary_fill_holes(m) if isi else m; lab, _ = lp.nd.label(m, np.ones((3, 3))); u = np.bincount(lab.ravel()); u[0] = 0; return u[lab] >= kecil
 def terus(a, m, arah, n=30, semua=0):
     """lapisan diteruskan n pixel ke luar tepinya: 'bawah', 'kiri' (dicerminkan), atau 'kanan'"""
     a, m = a.copy(), m.copy(); ujung = np.nonzero(m.any(1))[0][-1]
