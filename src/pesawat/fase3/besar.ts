@@ -46,7 +46,7 @@ export const KABEL = (L: number): Rancangan => ({ mesin: [], cat: CAT_BANGKAI, g
 
 // --- Rajawali: pengebom berat berwatak elang bondol. Kepala putih, badan cokelat merah, ekor kipas
 export const RUANG_BOM: V[] = [-3.6, -1.2, 1.2, 3.6].flatMap(z => [-0.72, 0.72].map((x): V => [x, -2.1, z]))
-/** bom pembakar 2,4 m. rinci = untuk dilihat dekat; yang di ruang bom dan yang jatuh berderet memakai bentuk ringannya */
+/** bom pembakar 2,6 m. rinci = untuk dilihat dekat; yang di ruang bom dan yang jatuh berderet memakai bentuk ringannya */
 function bom(b: Builder, x: number, y: number, z: number, rinci = false) {
   const n = rinci ? 16 : 10, R = (Z: number, r: number): Ruas => [x, y, z + Z, r], putar = (l: Ruas[], m: number, k = n) => licinkan(b, licin(l, k), m)
   putar(rinci ? [R(-1.06, 0.13), R(-1.0, 0.2), R(-0.88, 0.28), R(-0.7, 0.34), R(-0.45, 0.365), R(0.25, 0.365), R(0.45, 0.33), R(0.68, 0.23), R(0.92, 0.13), R(1.14, 0.085)] : [R(-1.06, 0.13), R(-0.86, 0.29), R(-0.5, 0.365), R(0.25, 0.365), R(0.66, 0.24), R(1.12, 0.085)], B.Kedua)
