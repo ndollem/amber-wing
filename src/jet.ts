@@ -203,7 +203,7 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | 
     void main(){
       vec3 w = (modelMatrix * vec4(position, 1.0)).xyz;
       vec2 p = w.xz - L.xz / L.y * (w.y - uGround.y);
-      float h = hAt(p); sea = step(h, 0.0);
+      float h = min(hAt(p), uGround.y + 34.0); sea = step(h, 0.0); // di dinding tebing bayangannya masuk ke balik batu, tidak memanjang ke atas
       float f = textureLod(uInfo, mapUV(p), 0.0).b;
       gl_Position = projectionMatrix * viewMatrix * vec4(p.x, max(h, 0.0) + mix(1.5, 0.08, uRapat) + 15.0 * smoothstep(0.3, 0.6, f), p.y, 1.0);
     }`,

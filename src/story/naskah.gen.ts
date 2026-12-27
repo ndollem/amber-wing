@@ -219,6 +219,19 @@ export const LINES = {
   "3.1-14": ["BAYU","Aku nggak bohong. Di tempatku, kalau atasan tanya, jawabnya memang \"siap\". // Itu bukan berarti... aku malu bilang aku nggak ngerti.","I didn't lie. Where I'm from, when a superior asks, you say \"ready\". // It doesn't mean... I was ashamed to say I didn't understand."],
   "3.1-15": ["HANA","Saya tahu Anda tidak paham waktu itu. // Saya tidak mengatakannya. Maafkan saya.","I noticed that you didn't understand. // I said nothing. I am so sorry."],
   "3.1-16": ["ZAINAB","Di skuadron ini, \"saya tidak paham\" adalah kalimat orang berani. // Belajarlah mengucapkannya, Karam. Sebelum besok.","In this squadron, \"I don't understand\" is what brave people say. // Learn to say it, Karam. Before tomorrow."],
+  "3.2-01": ["MATEO","Ya sudah. Setidaknya supnya sama.","Oh well. At least they're eating the same soup."],
+  "3.2-02": ["SEKAR","Nggak ada baut, nggak ada las. Kayak tumbuh, bukan dibuat. // Zainab, tolong, aku boleh pegang sebentar saja, ya?","No bolts, no welds. It looks like it was grown, not built. // Zainab, please, can I touch it, just for a second?"],
+  "3.2-03": ["ZAINAB","Cole, kamu mata Karam. Karam, kamu tangan Cole. // Bicaralah satu sama lain. Itu perintah.","Cole, you're Karam's eyes. Karam, you're Cole's hands. // Talk to each other. That's an order."],
+  "3.2-04": ["COLE","Tikungan ke kiri. Kiri beneran. Bukan kiasan.","Left turn coming up. An actual left. Not a figure of speech."],
+  "3.2-05": ["BAYU","Paham. Beneran paham.","Understood. I actually understand."],
+  "3.2-06": ["HANA","Di depan, tiga. Yang tengah bagian saya.","Three ahead. The middle one is mine."],
+  "3.2-07": ["COLE","Ada yang datang ke arahmu, aku nggak tahu kapan sampainya! Karam!","Something's coming at you, I can't tell when it hits! Karam!"],
+  "3.2-08": ["BAYU","Aku tahu kapan. Tunggu... tunggu... sekarang.","I know when. Wait... wait... now."],
+  "3.2-09": ["COLE","...Gimana caranya kamu melakukan itu?","...How in the hell did you do that?"],
+  "3.2-10": ["SEKAR","Yu, tadi kamu menghindarnya pas banget. Kamu lihat apa, sih?","Bayu, your timing was perfect back there. What do you look at?"],
+  "3.2-11": ["BAYU","Ya lihat cincinnya. Yang mengecil itu. Yang di HUD.","The ring, of course. The one that shrinks. On the HUD."],
+  "3.2-12": ["SEKAR","Cincin apa? Aku yang memasang HUD-mu, Yu. // Di situ nggak pernah ada cincin.","What ring? I built your HUD, Bayu. // There has never been a ring on it."],
+  "3.2-13": ["SOLHEIM","Kerja bagus. Selebihnya diurus Direktorat. // Dan semua yang kalian lihat malam ini, tidak pernah kalian lihat.","Good work. The Directorate will take it from here. // And whatever you saw tonight, you did not see."],
 } satisfies Record<string, [who: string, id: string, en: string]>
 export type Code = keyof typeof LINES
 /** baris dialog tiap cutscene, menurut urutan naskah */
@@ -244,4 +257,6 @@ export const SCENES: Record<string, Code[]> = {
   "2.4-tutup": ["2.4-25","2.4-26","2.4-27","2.4-28"],
   "3.1-buka": ["3.1-01","3.1-02","3.1-03","3.1-04","3.1-05","3.1-06"],
   "3.1-tutup": ["3.1-13","3.1-14","3.1-15","3.1-16"],
+  "3.2-buka": ["3.2-01","3.2-02"],
+  "3.2-tutup": ["3.2-10","3.2-11","3.2-12","3.2-13"],
 }

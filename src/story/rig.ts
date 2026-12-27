@@ -33,6 +33,8 @@ export interface RigSetup {
   /** jalur sempit: kamera maju mendekati jet kalau ada batu di belakang, tidak naik ke atasnya */ tight?: boolean
   missile?(): void
   flare?(): void
+  /** tombol Roll dipakai untuk hal lain di misi ini, misalnya mengayun beban */
+  swing?(): boolean
   /** roll benar-benar dimulai */
   rolled?(): void
   /** true = Roll jalan begitu tombol ditekan, tidak menunggu jari diangkat */
@@ -48,7 +50,7 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
   const updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms, set.skin ?? 'pipit', set.tail), fx = makeFx(scene, uniforms)
   const updateHouses = set.plan?.pasang(scene, uniforms, set.gelap)
   jet.group.scale.setScalar(set.size ?? 1.9); let coughing = false; setVoice((set.skin ?? 'pipit') === 'pipit' ? 'pipit' : 'jet'); signal.addEventListener('abort', () => setVoice('jet'))
-  const panas = cincin('fire', 1), input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), { roll: () => { if (set.canRoll() && set.flight().roll()) { whoosh(); set.rolled?.() } }, missile: () => set.missile?.(), flare: () => set.flare?.(), heading: () => set.flight().yaw, urgent: () => set.urgent?.() ?? false, noCockpit: true, noTop: !set.top }, signal)
+  const panas = cincin('fire', 1), input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), { roll: () => { if (set.swing) { if (set.swing()) whoosh(); return } if (set.canRoll() && set.flight().roll()) { whoosh(); set.rolled?.() } }, missile: () => set.missile?.(), flare: () => set.flare?.(), heading: () => set.flight().yaw, urgent: () => set.urgent?.() ?? false, noCockpit: true, noTop: !set.top }, signal)
   const eul = new THREE.Euler(0, 0, 0, 'YXZ'), off = new THREE.Vector3(), v = new THREE.Vector3(), camP = new THREE.Vector3(), camQ = new THREE.Quaternion(), said = new Set<Code>()
   let camYaw = 0, camPitch = 0, camRoll = 0, sayT = 0, orbit = 0, smoke = 0
 

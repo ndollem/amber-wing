@@ -4,6 +4,13 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Misi 3.2 Bangkai
+- Membawa bangkai kapal musuh di ujung kabel lewat fjord Norwegia, di bawah aurora, sampai ke Meridian. Bebannya bandul sungguhan: belokan keras mengayunnya jauh, dan karang berlampu merah cukup tinggi untuk disenggolnya.
+- Camar tidak bisa Roll. Tombolnya menjadi **Ayun**: di dalam cincin, beban dilempar ke samping dan cahayanya lewat di antara kabel dan pesawat.
+- Meter kecil di kiri atas menunjukkan ayunan. Peringatan karang menyebut sisi yang aman di Kadet dan Pilot.
+- Camar, Meridian, dan jet kawan masih pengganti sementara. Pembuka dan penutupnya masih teks.
+- Bayangan jet tidak lagi memanjang naik di dinding tebing yang curam, di semua misi.
+
 ### Fase 3 dimulai: misi 3.1 Siap
 - Misi baru di celah salju Himalaya: terbang beriringan dengan skuadron, menunggu aba-aba Cole yang tidak pernah jelas, longsor yang pasti terjadi, lalu celah miring. Layar hasilnya tetap "berhasil", seperti di naskah.
 - Selama menunggu, jet berputar sendiri. Panel menulis apa yang ditunggu, sudah berapa lama, dan sisa bahan bakar, supaya pemain tidak mengira game-nya macet. Sesudah ada bunyi di radio, penanda hijau menunjuk celahnya. Kalau layar tidak disentuh, jet akhirnya masuk sendiri.
