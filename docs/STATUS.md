@@ -98,7 +98,7 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 - 2.3: batas ketinggian terbang dipakai sebagai batas radar musuh.
 
 ## Pertanyaan terbuka
-- Cutscene laguna 2.3 (`naskah/vo/2.3-tengah.md`): bunyi kalimat pendaratan Walet di bagian 1, desain Walet, sosok kaca, dan desa, serta usulan 3D pendek sebelum cutscene.
+- Cutscene laguna 2.3 (`naskah/vo/2.3-tengah.md`): narasinya final. Yang terbuka: desain Walet, sosok kaca, dan desa, serta usulan 3D pendek sebelum cutscene.
 - Dua prompt desain karakter beredar (`codex/PROMPT-KARAKTER-MANGA.md`).
 - Pemeriksaan penutur asli, hanya untuk ucapan asing yang ditampilkan (4.4 dan 6.3).
 - Cara mendapatkan pengisi suara dan lagu keroncong asli.
