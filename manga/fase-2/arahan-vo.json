@@ -288,6 +288,52 @@
      "jeda_sesudah": 0
     }
    ]
+  },
+  "2.3-tengah": {
+   "tengah": [
+    {
+     "bagian": 1,
+     "emosi": "tegang, lalu menahan napas",
+     "gaya": "Tense and hushed. Brisk at first, then softer and slower as the jets touch the water, ending with held breath.",
+     "jeda_sesudah": 0.8
+    },
+    {
+     "bagian": 2,
+     "emosi": "takjub, lalu ganjil",
+     "gaya": "Quiet wonder that turns uneasy. Hushed but clear. The last sentence stands alone.",
+     "jeda_sesudah": 0.9
+    },
+    {
+     "bagian": 3,
+     "emosi": "berbisik",
+     "gaya": "A clear, close whisper, slow and careful, as if a sound could give them away.",
+     "jeda_sesudah": 0.9
+    },
+    {
+     "bagian": 4,
+     "emosi": "ngeri, lalu bingung",
+     "gaya": "Hushed dread, slow and close, turning into puzzled stillness. Only describing, never explaining.",
+     "jeda_sesudah": 1.0
+    },
+    {
+     "bagian": 5,
+     "emosi": "bisikan dua sahabat",
+     "gaya": "Whispered and close. The first quoted line is confused. After a real silence, the second is soft, almost to himself.",
+     "jeda_sesudah": 1.0
+    },
+    {
+     "bagian": 6,
+     "emosi": "menahan napas",
+     "gaya": "A low, hushed speaking voice, voiced and clear, not a breathy whisper. Very slow, as if holding the breath, each sentence a little softer.",
+     "jeda_sesudah": 1.1
+    },
+    {
+     "bagian": 7,
+     "emosi": "pecah, panik",
+     "gaya": "Sudden shock. Very fast and breathless, almost no gaps between sentences, rising to the end. The quoted line is terrified and rushed, never yelling.",
+     "jeda_sesudah": 0
+    }
+   ]
   }
  }
 }
