@@ -68,7 +68,7 @@ MOVES: the light; the ear flap with the box, as one piece; the strand of hair.''
 MOVES: the left leg with boot, as one piece from the knee; the right leg with boot; the pointing arm with toothpick, as one piece from the shoulder; his head.'''),
  (B[2], 'tepat dari atas, mata Cole\ntopi Bayu yang kebesaran', '''THE HAT. Looking steeply down as COLE does. BAYU's huge patched old cap fills the middle like a brown mushroom, two flaps hanging, under it only the round goggles turned up toward us, reflecting the sky, and a small mouth that does not know whether to smile. Bag and envelope far below, plain dark deck.
 MOVES: BAYU, complete; the two ear flaps.'''),
- (C[0], 'dekat, sejajar bahu, miring\nMateo memeluk dari belakang', '''HAVE YOU EATEN? Close two-shot, wide lens much too close, tilted 9 degrees. MATEO has come from behind and thrown his thick RIGHT arm around BAYU's shoulders, whole arm and hand visible across BAYU's chest; his round laughing face with the orange cap is pressed almost cheek to cheek, eyes crinkled, talking. BAYU, half a head taller, is pulled off balance, shoulders up to his ears, mouth a surprised O. Plain sky.
+ (C[0], 'dekat, sejajar bahu, miring\nMateo memeluk dari belakang', '''HAVE YOU EATEN? Close two-shot, wide lens much too close, tilted 9 degrees. MATEO has come from behind and thrown his thick RIGHT arm in its violet sleeve around BAYU's shoulders, whole arm and hand visible across BAYU's chest; his round laughing face with the orange cap is pressed almost cheek to cheek, eyes crinkled, talking. BAYU, half a head taller, is pulled off balance, shoulders up to his ears, mouth a surprised O. Plain sky.
 MOVES: MATEO's head; BAYU's head; MATEO's arm; the cords of the cap.'''),
  (C[1], 'sangat dekat, dari bawah dagu\nBayu menunggu terjemahan', '''TWO SECONDS LATE. Close-up from below his chin. BAYU's bare RIGHT hand, whole hand and wrist, presses the TRANSLATOR on his ear flap with two fingers; he listens with his whole face, mouth half open, head a little to the side, politely lost. Blurred behind his shoulder MATEO bent over with laughter. Plain sky.
 MOVES: BAYU's head with hand, as one piece; his lower jaw; blurred MATEO, as one piece.'''),
@@ -150,8 +150,12 @@ HAL = {
  'gali': dict(misi=MISI + ', penutup', judul='Tiga truk', gerak=True, acuan=[GY, BY, ZC, MH, TR, PT], fakta=[F_LG, F_KT, F_BY, F_CL, F_MT, F_SJ], panel=GALI, suasana='The quiet after an accident, heavy and honest, one burst of anger.', ulang='ada korban yang diperlihatkan, langitnya biru, mata Bayu terlihat, atau panelnya kurang.'),
  'api': dict(misi=MISI + ', penutup', judul='Kalimat orang berani', gerak=True, acuan=[GM, BY, ZC, MH, PT], fakta=[F_LG, F_KT, F_BY, F_ZN, F_HN, F_AP], panel=API, suasana='Low firelight, few words, room for one more.', ulang='mata Bayu terlihat, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang.'),
 }
+# halaman yang menunggu lembar acuan baru dari sesi desain (docs/pesawat/ di claude/peaceful-fermi-dek7kz). Kosongkan kalau lembarnya sudah disalin ke manga/acuan/fase-3/
+TUNGGU = {'geladak': 'Meridian (dua peluncur)', 'kapten': 'jet Hana (dua mesin)', 'gali': 'truk (kepala lebih detail)'}
 if __name__ == '__main__':
-    buat(D, HAL); kirim(D, HAL, 'misi 3.1 "Siap"'); f = f'{D}/KIRIM-KE-CX.txt'; t = open(f).read()
-    a = 'Gambar berikutnya satu per satu, dan berhenti lagi sesudah tiap gambar:\n'; assert a in t
-    t = t.replace(a, a + 'SEBELUM GAMBAR 2: manga/desain/mateo-hana-solheim.png harus sudah ada. Kalau belum, berhenti dan beri tahu aku; kerjakan dulu manga/desain/6-mateo-hana-solheim-prompt.txt.\n')
-    open(f, 'w').write(t + '- Lembar pesawat, kapal, truk, dan peti (manga/acuan/fase-3/) hanya acuan bentuk dan warna. Gaya gambarnya tetap halaman manga.\n- Layar di pergelangan Cole di gambar 3 sengaja kosong. Tulisannya dipasang lewat kode.\n')
+    buat(D, HAL)
+    for k, v in TUNGGU.items():
+        f = f'{D}/halaman-{k}-prompt.txt'; t = open(f).read(); open(f, 'w').write(f'JANGAN DIKERJAKAN DULU. Desain {v} sedang diubah. Berhenti dan beri tahu aku; jangan membuat gambar apa pun sampai baris ini hilang.\n\n' + t)
+    urut = [k for k in ('tenda', 'api', 'geladak', 'kapten', 'gali') if k not in TUNGGU] + [k for k in HAL if k in TUNGGU]; kirim(D, {k: HAL[k] for k in urut}, 'misi 3.1 "Siap"'); f = f'{D}/KIRIM-KE-CX.txt'; t = open(f).read()
+    if TUNGGU: n = len(HAL) - len(TUNGGU) + 1; a = f'GAMBAR {n}, setelah'; assert a in t; t = t.replace(a, f'\nTUNGGU: gambar {n} sampai {len(HAL)} belum boleh dikerjakan, walau aku menulis "lanjut". Lembar acuannya sedang diubah: {"; ".join(TUNGGU.values())}.\n' + a)
+    open(f, 'w').write(t + '- Urutan di sini urutan pembuatan, bukan urutan cerita.\n- Lembar pesawat, kapal, truk, dan peti (manga/acuan/fase-3/) hanya acuan bentuk dan warna. Gaya gambarnya tetap halaman manga.\n- Layar di pergelangan Cole di halaman tenda sengaja kosong. Tulisannya dipasang lewat kode.\n')

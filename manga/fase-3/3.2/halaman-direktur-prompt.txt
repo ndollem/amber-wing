@@ -1,0 +1,70 @@
+Amber Wing, misi 3.2 "Bangkai", penutup: halaman 3 dari 3, "Direktur Solheim", 8 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-3/3.2/halaman-direktur.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-2/2.2/halaman-kopi.png : GAYA GAMBAR dan cahaya malam. Tempat dan orangnya tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/sekar.png : SEKAR.
+- manga/desain/zainab-cole.png : ZAINAB (kiri) dan COLE (kanan). Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
+- manga/desain/mateo-hana-solheim.png : MATEO, HANA, dan DIREKTUR SOLHEIM.
+- manga/acuan/fase-3/bangkai.png : BANGKAI KAPAL MUSUH, bentuk dan warnanya saja. Baris atas dan tengah: berdiri di air, dililit jala. Gambar kanan bawah: isi patahannya.
+- manga/fase-3/3.2/tata-letak-direktur.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- THE LOWER HANGAR: a low wide steel hall deep inside a ship, plain dark walls, wet smooth floor, a few hanging work lamps with warm light. The WRECK now lies on its side behind a plain steel fence, dark, with a faint amber glow at its broken end.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap. SEKAR and SOLHEIM have none.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, a small golden eagle-wing pin on his chest, a strip of red cloth tied around his LEFT wrist. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- SEKAR: exactly her sheet: round glasses, high ponytail with a green tie, violet work clothes with the green-edged tool apron with one big front pocket.
+- ZAINAB: exactly her sheet: very tall, plain muted gold headscarf, long dark coat.
+- COLE: exactly his sheet: broad, plain sea-blue beret, rolled sleeves.
+- SOLHEIM: exactly her sheet: tall, about 60, short silver hair, long plain grey coat closed to the neck, a glass of water full to the brim in her hand. She never drinks.
+
+MOOD OF THIS PAGE: Polite menace, very quiet; everyone watches one woman.
+
+PANEL 1 (left, top, slanted panel). CLAPPING. Extreme close-up. Two old pale bare hands with fine wrinkles and grey coat cuffs, complete with wrists, one a hand's width above the other, about to clap once more, slowly; polite, exact. Plain dark behind.
+MOVES: the upper hand with cuff, as one piece; the lower hand with cuff, as one piece.
+
+PANEL 2 (centre, top, slanted panel). THE DIRECTOR. The biggest panel, perfectly symmetrical and level, the camera on the floor. A wide open steel doorway full of pale light; exactly in the middle SOLHEIM, complete, small under a ceiling that presses down over the whole upper half; one step behind her LEFT and RIGHT two guards in plain dark coats, faces in shadow, alike. She holds the full glass in front of her chest and smiles like a kind doctor with bad news. Her long shadow reaches the lower border. Her lips are open: she is speaking.
+MOVES: SOLHEIM, complete; her head; the left guard; the right guard; the shadow.
+
+PANEL 3 (right, top, slanted panel). ZAINAB SAYS NOTHING. Close-up from below, tilted 10 degrees. ZAINAB behind somebody's blurred grey shoulder at the LEFT border: jaw set hard, lips pressed, eyes narrowed and fixed on the woman in front of her. TRANSLATOR on her ear, its light on. Plain dark.
+MOVES: her head; the muscle of her jaw; the blurred shoulder.
+
+PANEL 4 (left, middle, slanted panel). COVERED. Camera low, wide lens, tilted 8 degrees. The two guards in dark coats, both complete, pull one huge plain grey tarp over the broken end of the WRECK; half of the amber honeycomb still glows out from under the edge, the light shrinking on the wet floor.
+MOVES: the left guard; the right guard; the edge of the tarp; the glow.
+
+PANEL 5 (centre, middle, slanted panel). A LITTLE TOO LONG. Close, camera beside BAYU's shoulder, tilted 6 degrees. LEFT, large, cut by the border: BAYU's old patched cap from the side with one hanging ear flap, his head lowered. RIGHT SOLHEIM's face, half a step away, turned to him: the kind smile has been forgotten; she looks at the cap, not at him, eyebrows a little raised, as if at somebody she once knew. The full glass at the lower border. A clear dark gap between them.
+MOVES: SOLHEIM's head; her eyes; BAYU's cap, as one piece; the ear flap.
+
+PANEL 6 (right, middle, round panel). THE SCREWDRIVER. Round panel, extreme close-up, camera on the wet floor. SEKAR's screwdriver with its red handle hangs in the air a finger's width above the floor, complete, tilted; its small mirror image below it. Far behind, blurred, the tips of her shoes.
+MOVES: the screwdriver, as one piece; its reflection.
+
+PANEL 7 (left, bottom, slanted panel). SOMETHING ELSE GOES IN. Extreme close-up from the floor. SEKAR kneels; her RIGHT hand, whole hand and forearm, slips into the big front pocket of her apron, and between the red screwdriver and her palm sits one glowing amber splinter, no bigger than a walnut, half hidden by her fingers. Her LEFT hand holds the pocket open. Only her chin at the upper border, lips pressed together.
+MOVES: the right hand with screwdriver and splinter, as one piece; the pocket edge with the left hand; the glow.
+
+PANEL 8 (right, bottom, slanted panel). NOBODY SAW. Eye level, wide lens, tilted 5 degrees. In the middle distance SOLHEIM and the two guards, small, from behind, walk out through the pale doorway; LEFT ZAINAB, COLE and BAYU in a loose row look after them. In FRONT RIGHT, large and close to us, SEKAR has just stood up, both hands pressed flat over the plain dark front pocket of her apron, eyes wide behind the glasses looking straight at us, holding her breath. The pocket cloth is large, smooth and complete.
+MOVES: SEKAR; SEKAR's hands on the pocket, as one piece; the group at the door, as one piece; ZAINAB, COLE and BAYU, each as one piece.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 8, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau mata Bayu terlihat, wajah Solheim tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-3/3.2/halaman-direktur.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

@@ -1,0 +1,75 @@
+Amber Wing, misi 3.2 "Bangkai", pembuka: halaman 1 dari 3, "Dua mangkuk sup", 9 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-3/3.2/halaman-fjord.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-2/2.2/halaman-kopi.png : GAYA GAMBAR dan cahaya malam. Tempat dan orangnya tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/sekar.png : SEKAR.
+- manga/desain/zainab-cole.png : ZAINAB (kiri) dan COLE (kanan). Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
+- manga/desain/mateo-hana-solheim.png : MATEO, HANA, dan DIREKTUR SOLHEIM.
+- manga/acuan/fase-3/bangkai.png : BANGKAI KAPAL MUSUH, bentuk dan warnanya saja. Baris atas dan tengah: berdiri di air, dililit jala. Gambar kanan bawah: isi patahannya.
+- manga/fase-3/3.2/tata-letak-fjord.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- THE FJORD AT NIGHT: black water smooth as glass between two high dark cliffs. Sky dull violet-brown with a slow aurora like a curtain, only GOLD and pale TEAL, never green, never blue. The aurora is the main light.
+- THE WRECK: one curved broken-off piece of smooth teal hull, like a fang, as tall as a church, no bolts, no welds, no windows; at the broken lower end glowing amber honeycomb; wrapped in fishermen's rope nets with a few small lit floats.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap. SEKAR and SOLHEIM have none.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, a small golden eagle-wing pin on his chest, a strip of red cloth tied around his LEFT wrist. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- SEKAR: exactly her sheet: round glasses, high ponytail with a green tie, violet work clothes with the green-edged tool apron with one big front pocket.
+- ZAINAB: exactly her sheet: very tall, plain muted gold headscarf, long dark coat.
+- COLE: exactly his sheet: broad, plain sea-blue beret, rolled sleeves.
+- MATEO: exactly his sheet: short and round, moustache, faded orange knitted cap with ear flaps, violet flight suit, canvas shoulder bag.
+- HANA: exactly her sheet: exact chin-length black bob with fringe, high off-white collar.
+
+MOOD OF THIS PAGE: Cold clear night, hushed, an awkward silence between people, dry humour.
+
+PANEL 1 (left, top, slanted panel). BLACK GLASS. Camera a finger's width above the water, tilted 6 degrees. The black surface shows the aurora upside down, two long soft curtains of gold and pale teal, without a ripple. In FRONT one single drop hangs in the air just above the surface, sharp and complete. Far back the dark line of a cliff.
+MOVES: the drop; the reflected curtains.
+
+PANEL 2 (left, top, slanted panel). THE FISHING VILLAGE. Camera low behind a wooden drying rack, wide lens, tilted 8 degrees. In FRONT large: five dried fish hanging in a row from a pole, dark against the sky, clear gaps. Beyond them, small, four plain dark red wooden houses with one warm window each on the black shore, above them the aurora.
+MOVES: each of the five fish, swinging; the aurora; the light in the windows.
+
+PANEL 3 (right, top, slanted panel). AS TALL AS A CHURCH. The biggest panel. Extreme low angle from a rowing boat, whose dark bow with one fisherman, seen from behind, fills the lower LEFT corner. The WRECK rises out of the black water like a giant curved fang and leans over us, complete from the waterline to its tip, nets and little lit floats around its foot, aurora behind the tip, its own mirror image in the water. The man is tiny against it. Silent.
+MOVES: the boat with the fisherman, as one piece; the floats; the aurora; the amber glow at the waterline.
+
+PANEL 4 (left, middle, slanted panel). TOO FAR APART. Very wide, camera low on the water, looking at a long plain wooden dock that runs across the whole panel, tilted 4 degrees. Five small complete figures with far too much empty dock between them, each alone: COLE at the far LEFT end, arms folded, back half turned; ZAINAB; MATEO in the middle with a steaming pot; HANA, upright; BAYU at the far RIGHT end, looking at his boots. Dark cliff behind, their reflections in black water.
+MOVES: each of the five figures; the steam from the pot; the reflections.
+
+PANEL 5 (right, middle, slanted panel). SIDE BY SIDE. Extreme close-up from above. MATEO's two thick brown hands, whole hands with violet cuffs, set two plain bowls of fish soup down on an upturned barrel, so close that they almost touch; steam rises from both and joins in the middle. Plain dark behind. He does it on purpose.
+MOVES: the left hand with its bowl, as one piece; the right hand with its bowl; the two trails of steam.
+
+PANEL 6 (left, bottom, slanted panel). BACK TO THE LEFT. Camera at waist height beside the barrel, wide lens, tilted 9 degrees. In FRONT RIGHT one bowl alone on the barrel, steaming. LEFT COLE, complete, already walking away from us along the dock, the other bowl in one hand, shoulders up, not looking round. Plain dark and aurora.
+MOVES: COLE; the steam; the lonely bowl.
+
+PANEL 7 (centre, bottom, round panel). IN LOVE. Round panel, extreme close-up of SEKAR from the front: the round glasses, in each lens the small curved teal WRECK, complete; behind it wide shining eyes, mouth open in a breathless smile, cheeks pushed up. Plain dark behind.
+MOVES: her head; the reflection in each lens; loose strands of hair.
+
+PANEL 8 (centre, bottom, slanted panel). THE SAME SOUP. Close-up from the side and slightly below. MATEO holds his own bowl in both hands in front of his chin and talks into it, eyebrows raised, a crooked half smile, sad eyes sliding to the LEFT. TRANSLATOR on his ear. Steam in front of his moustache. Plain dark.
+MOVES: his head; his lower jaw; the steam.
+
+PANEL 9 (right, bottom, slanted panel). CAN I TOUCH IT? Camera behind SEKAR's shoulder, wide lens. Her bare oil-stained hand, whole hand and forearm, fingers spread, stops a hand's width before the smooth teal hull that fills the RIGHT half, without one bolt or seam, with her small blurred mirror image in it. Net ropes far to the side. LEFT, at the border, half of her face, begging someone behind her.
+MOVES: the hand with forearm, as one piece; her head; the glow inside the hull.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 9, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau langit atau auroranya biru atau hijau, mata Bayu terlihat, bangkainya bukan sepotong lambung melengkung, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-3/3.2/halaman-fjord.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

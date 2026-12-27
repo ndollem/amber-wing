@@ -1,0 +1,18 @@
+Amber Wing, misi 3.2 "Bangkai": 3 halaman manga dinamis, 24 panel.
+
+BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+Kalau push ditolak karena sesi lain sudah lebih dulu, gabungkan origin/codex/manga lalu push lagi. Jangan force push. Jangan menyentuh folder misi lain.
+
+GAMBAR 1, kerjakan ini saja: manga/fase-3/3.2/halaman-fjord-prompt.txt -> manga/fase-3/3.2/halaman-fjord.png
+Lalu BERHENTI dan tunjukkan gambarnya. Tunggu penilaianku.
+
+Gambar berikutnya satu per satu, dan berhenti lagi sesudah tiap gambar:
+GAMBAR 2, setelah aku menulis "lanjut": manga/fase-3/3.2/halaman-cincin-prompt.txt -> manga/fase-3/3.2/halaman-cincin.png
+GAMBAR 3, setelah aku menulis "lanjut": manga/fase-3/3.2/halaman-direktur-prompt.txt -> manga/fase-3/3.2/halaman-direktur.png
+
+ATURAN
+- Jangan buang token untuk membuat gambar yang sudah ada sumber atau acuannya. Semua tokoh dan pesawat sudah punya acuan: pakai, jangan dibuat ulang.
+- Satu gambar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.
+- Baca hanya berkas ini, berkas prompt gambar yang dikerjakan, dan gambar acuannya.
+- Lembar bangkai dan kapal musuh hanya acuan bentuk dan warna. Gaya gambarnya tetap halaman manga.
+- Tidak boleh ada cincin atau lingkaran di layar mana pun.

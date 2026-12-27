@@ -1,0 +1,64 @@
+Amber Wing, misi 3.2 "Bangkai", penutup: halaman 2 dari 3, "Cincin apa?", 7 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-3/3.2/halaman-cincin.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-2/2.2/halaman-kopi.png : GAYA GAMBAR dan cahaya malam. Tempat dan orangnya tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/sekar.png : SEKAR.
+- manga/acuan/fase-3/bangkai.png : BANGKAI KAPAL MUSUH, bentuk dan warnanya saja. Baris atas dan tengah: berdiri di air, dililit jala. Gambar kanan bawah: isi patahannya.
+- manga/acuan/laguna/kapal-segitiga.png : KAPAL MUSUH yang kecil, bentuknya saja.
+- manga/fase-3/3.2/tata-letak-cincin.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- THERE IS NO RING, no circle, no target mark and no symbol anywhere on any screen or in any lens.
+- THE LOWER HANGAR: a low wide steel hall deep inside a ship, plain dark walls, wet smooth floor, a few hanging work lamps with warm light. The WRECK now lies on its side behind a plain steel fence, dark, with a faint amber glow at its broken end.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap. SEKAR and SOLHEIM have none.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, a small golden eagle-wing pin on his chest, a strip of red cloth tied around his LEFT wrist. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- SEKAR: exactly her sheet: round glasses, high ponytail with a green tie, violet work clothes with the green-edged tool apron with one big front pocket.
+
+MOOD OF THIS PAGE: Sleepy late-night small talk, then the floor drops away: a chill, near silence.
+
+PANEL 1 (left, top, slanted panel). TWO SCREENS. Camera flat on the wet hangar floor, wide lens, tilted 7 degrees. SEKAR sits cross-legged on the floor, complete, between two plain work screens on crates that light her face from both sides; hair falling out of its tie, chin on one fist, the other hand on a key. Behind her the steel fence and the dark WRECK with its faint amber glow. We see only the BACK of the left screen; the right one shows a dark blur.
+MOVES: SEKAR's head; the hand on the key; the light of the screens; the amber glow.
+
+PANEL 2 (right, top, slanted panel). ASLEEP ON HIS FEET. Camera at hip height, tilted 11 degrees. BAYU, complete from the knees up, leans with one shoulder against a plain steel post, arms hanging, head sinking to his chest, mouth half open in the middle of a yawn, cap slipped to one side. One warm work lamp above. Plain dark wall behind him.
+MOVES: his head; his chest, breathing; his ear flaps; the lamp.
+
+PANEL 3 (left, middle, slanted panel). THE FINGERS STOP. Extreme close-up at the height of a plain keyboard without any signs on the keys. SEKAR's two oil-stained hands, complete with wrists: all fingers frozen in the air a finger's width above the keys, one of them bent. Cold pale light of the screen from the LEFT, plain dark behind.
+MOVES: the left hand; the right hand; the light.
+
+PANEL 4 (centre, middle, round panel). SHE TURNS IT ROUND. Round panel, close-up of BAYU's face from the front, suddenly awake: chin up, mouth just closing, pale light of a screen sweeping over him from the LEFT; both lenses show one small empty pale rectangle and nothing else.
+MOVES: his head; the band of light; the rectangle in each lens.
+
+PANEL 5 (right, middle, slanted panel). THAT IS ALL. The picture on the screen itself, seen from a cockpit, slightly grainy, tilted 5 degrees. Night. Two high dark cliffs LEFT and RIGHT with thin waterfalls, black water below, dull violet-brown sky with a little gold aurora. In the middle, small and complete, one smooth teal triangular enemy ship, front view; from it one long soft ball of pale amber light flies straight at us. NOTHING else: no ring, no circle, no lines, no numbers, no instruments.
+MOVES: the enemy ship; the ball of light with its tail, as one piece; the cliffs, each as one piece.
+
+PANEL 6 (left, bottom, slanted panel). THE FLOOR DROPS AWAY. The biggest panel. Perfectly level, symmetrical. BAYU's head and shoulders, sharp and complete, in the exact middle, large, from the front: mouth open and no sound coming out, chin a little back, absolutely still. Behind him the hangar is stretched like a tunnel: floor, ceiling, two walls and two rows of small work lamps all run to one far point behind his head, much too long for any ship, empty. A clear calm gap of dark around his outline.
+MOVES: BAYU, complete with shoulders, as one piece; his lower lip; the tunnel behind him, as one piece; the lamps.
+
+PANEL 7 (right, bottom, slanted panel). AS IF THE ANSWER WERE THERE. Extreme close-up from the side. BAYU's bare RIGHT hand, whole hand and wrist, two fingertips on the metal rim of his goggle, not pressing. The lens shows only one empty pale rectangle. His eye is NOT visible. Below it his open mouth. Plain dark.
+MOVES: the hand, as one piece; the rectangle in the lens; the lower lip.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 7, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau ada cincin atau lingkaran di layar atau di kacamata, mata Bayu terlihat, lorong di panel 6 tidak meregang ke satu titik, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-3/3.2/halaman-cincin.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
