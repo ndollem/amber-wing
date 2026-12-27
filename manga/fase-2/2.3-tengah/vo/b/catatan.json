@@ -1,0 +1,79 @@
+{
+ "tengah-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Tense and hushed. Brisk at first, then softer and slower as the jets touch the water, ending with held breath. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di balik tikungan terakhir, dinding batu itu terbuka. Raka mengerem mendadak. <short pause> Dari perut kedua jet, pelampung turun, dan menyentuh air. Hampir tanpa suara. <short pause> Mereka meluncur ke bawah ceruk tebing, dan bersembunyi di sana. <short pause> Di depan mereka, sebuah laguna. Sunyi sekali.",
+  "token_masuk": 82,
+  "token_audio": 506,
+  "usd": 0.003077,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003077
+ },
+ "tengah-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet wonder that turns uneasy. Hushed but clear. The last sentence stands alone. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di atas airnya berdiri sebuah desa nelayan. Rumah-rumah tiang. Jemuran. Perahu yang masih terikat. <short pause> Semuanya terbungkus cahaya keemasan. <short pause> Di ujung titian, seorang anak sedang melompat ke air. <long pause> Ia berhenti di udara.",
+  "token_masuk": 68,
+  "token_audio": 468,
+  "usd": 0.002842,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002842
+ },
+ "tengah-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A clear, close whisper, slow and careful, as if a sound could give them away. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Lalu ada yang bergerak. <short pause> Sosok-sosok tinggi, ramping, bening seperti kaca. Mereka berjalan di antara rumah-rumah itu. <short pause> Pelan sekali. Tanpa suara.",
+  "token_masuk": 46,
+  "token_audio": 359,
+  "usd": 0.002177,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002177
+ },
+ "tengah-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Hushed dread, slow and close, turning into puzzled stillness. Only describing, never explaining. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Satu dari mereka berhenti di depan anak itu. Lalu membungkuk. <short pause> Tangannya yang panjang terulur. <long pause> Ia membetulkan sesuatu, di tepi lapisan keemasan itu. <short pause> Hati-hati sekali.",
+  "token_masuk": 56,
+  "token_audio": 442,
+  "usd": 0.00268,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00268
+ },
+ "tengah-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Whispered and close. The first quoted line is confused. After a real silence, the second is soft, almost to himself. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "\"Mereka ngapain, sih? Itu kayak... aku nggak tahu itu kayak apa.\" <short pause> Lama Bayu tidak menjawab. <long pause> \"Kayak takut membangunkan orang tidur.\"",
+  "token_masuk": 42,
+  "token_audio": 268,
+  "usd": 0.001629,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001629
+ },
+ "tengah-p06": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A low, hushed speaking voice, voiced and clear, not a breathy whisper. Very slow, as if holding the breath, each sentence a little softer. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Tangan itu berhenti. <short pause> Sosok itu menoleh. Tepat ke arah ceruk. <short pause> Ia tidak punya wajah. <long pause> Ia tidak menyerang. Ia cuma memandang. Lama sekali.",
+  "token_masuk": 49,
+  "token_audio": 405,
+  "usd": 0.002455,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.00488
+ },
+ "tengah-p07": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Sudden shock. Very fast and breathless, almost no gaps between sentences, rising to the end. The quoted line is terrified and rushed, never yelling. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Lalu, di belakang desa itu, laut terangkat! <short pause> Satu kapal. Lima. Puluhan! Naik dari dalam air. Semuanya menghadap ke arah yang sama. <short pause> \"Itu arah akademi. Karam, mereka semua mau ke akademi!\"",
+  "token_masuk": 59,
+  "token_audio": 321,
+  "usd": 0.001956,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.004512
+ }
+}

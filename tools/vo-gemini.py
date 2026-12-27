@@ -76,7 +76,7 @@ def dari_arahan(d, f, arahan):
     """adegan '## Pembuka: ...' dan '## Penutup: ...' dari satu naskah. Bagian dipecah hanya di tempat emosinya berbalik, menurut 'mulai' di arahan"""
     A = json.load(open(arahan)); out = []
     for cs, daftar in A['adegan'][os.path.basename(d)].items():
-        blok = re.search(rf'^## {cs.capitalize()}: .*?(?=^## |\Z)', open(f).read(), re.M | re.S)[0]; naskah = {}
+        md = open(f).read(); blok = re.search(rf'^## {cs.capitalize()}: .*?(?=^## |\Z)', md, re.M | re.S); blok = blok[0] if blok else md; naskah = {}  # tanpa judul adegan: seluruh berkas satu adegan
         for b in re.split(r'^### ', blok, flags=re.M)[1:]:
             no, judul = re.match(r'(\d+)\. (.+)', b).groups(); detik, teks = re.search(r'\*\*Teks\*\* \(kira-kira (\d+) detik\)\s*```text\n(.*?)\n```', b, re.S).groups(); naskah[int(no)] = (judul.strip(), int(detik), ' '.join(teks.split()))
         if sorted({x['bagian'] for x in daftar}) != sorted(naskah): sys.exit(f'{cs}: arahan tidak mencakup semua bagian')
