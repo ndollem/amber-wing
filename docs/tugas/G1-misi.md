@@ -526,3 +526,14 @@ Pilot lama yang menggeser terus-menerus hasilnya setara dengan sebelumnya, kecua
 **Diuji.** Pilot uji tujuh kebiasaan, 8 kali tiap pasang: Kadet selalu sampai, juga yang tidak pernah menekan Ayun. Jempol sampai 8 dari 8 di ketiga tingkat. Yang tidak pernah menghindar gagal di Pilot dan Ace. Sentuhan dan tamat diuji otomatis. 67 milidetik per gambar di browser uji, 2.3 83.
 
 **Belum diuji.** HP sungguhan.
+
+### Walet Fase 3 dan jet Hana (2026-12-27)
+**Yang dibuat.** `makeJet` dan `makeRig` menerima rancangan Fase 3 langsung (`skin: WALET_OBAT`), lengkap dengan api, kaca, lencana, dan muatannya. Untuk 3.6 cukup `skin: WALET_SERBU`. Cat rancangan dirakit saat berkas dimuat, jadi `ikutTema()` menggelapkannya di misi petang dan malam.
+
+**Ukuran.** Walet ketinggian di 3.1 berskala 1,35 (rentang 32 m). Sayapnya lebih lebar daripada batas tabrakan, yang tidak diubah supaya kesulitannya tetap.
+
+**Diuji.** 3.1 dan 3.2 67 milidetik per gambar di browser uji, 2.3 83. Hanggar, sentuhan, dan tamat lolos.
+
+**Tes diperbarui.** `siapTamat` menunggu layar hasil 3.1, padahal sejak 3.2 ada, 3.1 langsung menyambung. Pemeriksaan layar pendek pindah ke `bangkaiTamat`.
+
+**Belum diuji.** HP sungguhan.

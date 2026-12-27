@@ -3,7 +3,7 @@ import * as THREE from 'three'
 import { level as savedLevel } from '../../difficulty'
 import type { Input } from '../../flight'
 import { t } from '../../i18n'
-import { WALET } from '../../pesawat/bentuk'
+import { WALET_OBAT } from '../../pesawat/fase3/walet3'
 import { beep, boom, buzz, flyby, hurtSound, startMusic, water } from '../../sound'
 import { $ } from '../../stage'
 import { heightAt } from '../../world'
@@ -21,7 +21,7 @@ export function load(host: MissionHost): MissionStage | null {
   const { radio, signal } = host, q = new URLSearchParams(location.search), num = (k: string, d: number) => Number(q.get(k) ?? d)
   let mode: 'latar' | 'main' = 'latar', out = 0, amberT = 0, roar = 0, bank = false, brake = false, tickT = 0
   const run = new Pass(savedLevel()), cold = new PipitEngine()
-  const rig = makeRig(host, { shape: pass, bare: () => true, snow: true, skin: 'walet', tail: WALET.bayu, size: 1.75, tight: true, flight: () => run.f, canRoll: () => mode === 'main' && run.flying && run.tilt < 0.3 })
+  const rig = makeRig(host, { shape: pass, bare: () => true, snow: true, skin: WALET_OBAT, size: 1.35, tight: true, flight: () => run.f, canRoll: () => mode === 'main' && run.flying && run.tilt < 0.3 })
   if (!rig) return null
   const { scene, uniforms, jet, fx, input, msg, say } = rig, view = makePass(scene, uniforms, fx), team = TEAM.map(k => kawan(scene, uniforms, k))
   document.body.classList.add('ms-sneak', 'ms-pass'); signal.addEventListener('abort', () => { document.body.classList.remove('ms-sneak', 'ms-pass'); $('bank').className = $('brake').className = 'ngarai'; water(0); radio.patient = false }); radio.patient = true

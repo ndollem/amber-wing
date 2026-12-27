@@ -124,6 +124,6 @@ const CAT_MATEO = `
 export const SKUADRON = {
   zainab: { geo: zainab, kaca: tetes(-6.7, -3.2, 0.98, 0.56, 0.78), cat: { badan: CAT_ZAINAB, aksen: '#ffd766', kedua: '#39427c' }, lampu: [-1.0, 0.02, 1.35], mesin: [[0, 0.02, 8.5, 0.84]], ujung: [5.5, -0.2, 5.2] },
   cole: { geo: cole, kaca: tetes(-6.5, -2.7, 1.05, 0.72, 0.92), cat: { badan: CAT_COLE, aksen: '#c0392f', kedua: '#f6e7d8', putih: nada('#f6e7d8', 't + 0.2') }, lampu: [-1.0, 0.52, 1.25, 1.3], mesin: [[-1.75, 1.6, 6.1, 0.66], [1.75, 1.6, 6.1, 0.66]], ujung: [8.75, -0.4, 0.8] },
-  hana: { geo: hana, kaca: tetes(-8.1, -4.5, 0.58, 0.48, 0.66), cat: { badan: CAT_HANA, aksen: '#f6e7d8', kedua: '#3c4a86', fungsi: TEPI(SAYAP_HANA) }, lampu: [5.3, 1.32, 1.15, 0.5], mesin: [[-1.45, 0.08, 7.2, 0.42], [1.45, 0.08, 7.2, 0.42]], ujung: [6.86, 0.26, -1.4] },
+  hana: { geo: hana, kaca: tetes(-8.1, -4.5, 0.58, 0.48, 0.66), cat: { badan: CAT_HANA, aksen: '#f6e7d8', kedua: '#3c4a86', fungsi: TEPI(SAYAP_HANA) }, lampu: [5.3, 1.32, 1.15, 0.5], mesin: [[-1.45, 0.08, 7.2, 0.42], [1.45, 0.08, 7.2, 0.42]], datar: true, ujung: [6.86, 0.26, -1.4] },
   mateo: { geo: mateo, kaca: tetes(-5.9, -2.1, 1.1, 0.86, 1.02), cat: { badan: CAT_MATEO, aksen: '#ff8a3c', kedua: '#7c2f42' }, lampu: [-3.7, -0.1, 1.7, 1.75], mesin: [[-3.1, 0.9, 2.5, 0.48], [3.1, 0.9, 2.5, 0.48]], ujung: [9.3, 2.6, 0] },
 } satisfies Record<string, Rancangan>

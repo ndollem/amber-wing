@@ -7,6 +7,7 @@ import type { Rencana } from '../bangunan'
 import { makeUniforms, setMapSize, setTheme, type Theme } from '../glsl'
 import { t } from '../i18n'
 import { makeInput } from '../input'
+import type { Rancangan } from '../pesawat/fase3/alat'
 import { makeJet, type Skin } from '../jet'
 import { makeSea } from '../sea'
 import { makeSky } from '../sky'
@@ -24,7 +25,7 @@ export const FOV = 58
 export const put = (id: string, text: string) => { const n = $(id); if (n.textContent !== text) n.textContent = text }
 
 export interface RigSetup {
-  shape: Shape; bare?: Bare; /** bangunan pulau dan akademi */ plan?: Rencana; /** semua lampu bangunan padam */ gelap?: boolean; skin?: Skin; /** warna ekor */ tail?: string; size?: number; theme?: Theme; /** medan bersalju */ snow?: boolean; /** tinggi lautan pasir kelabu, misi 2.2 */ dune?: { h: number; x: number; z: number; r: number }
+  shape: Shape; bare?: Bare; /** bangunan pulau dan akademi */ plan?: Rencana; /** semua lampu bangunan padam */ gelap?: boolean; /** pesawat pemain: nama lama, atau rancangan Fase 3 */ skin?: Skin | Rancangan; /** warna ekor */ tail?: string; size?: number; theme?: Theme; /** medan bersalju */ snow?: boolean; /** tinggi lautan pasir kelabu, misi 2.2 */ dune?: { h: number; x: number; z: number; r: number }
   /** jet pemain sekarang; berganti tiap percobaan */
   flight(): Flight
   /** true = pemain boleh roll */

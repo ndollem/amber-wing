@@ -4,6 +4,7 @@ import { c } from '../../glsl'
 import { Builder, box, mix3, plate, ring, type V } from '../../shape'
 import { WALET } from '../bentuk'
 import { B, nada, type Cat, type Rancangan } from './alat'
+import { PETI } from './benda31'
 import { TEPI, menyatu, mulut, noselDatar, type Irisan } from './menyatu'
 import { antena, insang, mata } from './teknologi'
 
@@ -68,5 +69,7 @@ const catWalet = (st: Irisan[], luar: number): Cat => { const tinta = nada('#3a4
       float u = ax + 0.18 * abs(fract(op.z * 0.8) - 0.5); if (u > ${luar.toFixed(2)}) col = ${tinta}; else if (u > ${(luar - 0.34).toFixed(2)}) col = ${aksen}; if (ax > ${(st[st.length - 1][0] - 0.7).toFixed(2)}) col = ${aksen};
       if (abs(d - 0.5) < 0.045 || abs(k - 1.75) < 0.04 && d > 0.5 || abs(fract(ax * 0.62) - 0.5) < 0.018 && k > 1.75 && d > 0.5) col *= 0.74; }
     if (op.y > 1.05 && ax > 1.2) { float q = fract((op.z - op.y * 0.9) * 0.55); col = ${nada('#c3bfd0')}; if (op.y < 2.1) q = 1.0; if (q < 0.45) col = ${tinta}; else if (q < 0.56) col = ${aksen}; }` } }
-export const WALET_TINGGI: Rancangan = { geo: tinggi, cat: catWalet(SAYAP_TINGGI, 8.1), lampu: [6.1, 1.3, 1.1, 2.6], mesin: [[0, 0.05, 8, 0.62]], ujung: [11.95, 1.95, 8.5] }
-export const WALET_SERBU: Rancangan = { geo: serbu, cat: catWalet(SAYAP_SERBU, 4.9), lampu: [6.1, 1.3, 1.1, 2.6], mesin: [[0, 0.05, 8, 0.62]], ujung: [6.7, 0.4, 6.8] }
+export const WALET_TINGGI: Rancangan = { geo: tinggi, cat: catWalet(SAYAP_TINGGI, 8.1), lampu: [6.1, 1.3, 1.1, 2.6], mesin: [[0, 0.05, 8, 0.62]], datar: true, ujung: [11.95, 1.95, 8.5] }
+export const WALET_SERBU: Rancangan = { geo: serbu, cat: catWalet(SAYAP_SERBU, 4.9), lampu: [6.1, 1.3, 1.1, 2.6], mesin: [[0, 0.05, 8, 0.62]], datar: true, ujung: [6.7, 0.4, 6.8] }
+/** untuk game: Walet ketinggian dengan enam peti obat di raknya */
+export const WALET_OBAT: Rancangan = { ...WALET_TINGGI, muatan: { r: PETI, di: RAK } }

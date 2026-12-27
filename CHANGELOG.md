@@ -4,6 +4,12 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Walet Fase 3 dan jet Hana dipasang
+- Misi 3.1: Bayu menerbangkan Walet ketinggian dengan enam peti obat di perutnya. Aturan dan tingkat kesulitannya tidak berubah.
+- Jet Hana memakai bentuknya sendiri di 3.1 dan 3.2. Jet Zainab, Cole, dan Mateo masih pengganti.
+- Hanggar memuat Walet ketinggian, Walet serbu, dan jet Hana. Walet serbu baru terbuka lewat misi 3.6 yang belum dibuat, jadi sekarang tampil sebagai siluet.
+- Walet Fase 2 tidak berubah. Alap Mk II, truk, dan Meridian belum dipasang karena belum disetujui.
+
 ### Bentuk pesawat dan benda besar Fase 3 (usulan, belum dipasang di game)
 - Misi 3.1: Walet ketinggian, jet Zainab, Cole, Hana, dan Mateo, kapal induk Meridian, truk konvoi, dan peti obat. Setiap jet skuadron memakai lencana lampu amber sesuai naskah.
 - Misi 3.2 sampai 3.6: Camar bermesin menengadah, bangkai kapal, Alap Mk II, kereta evakuasi, kapal pengungsi, Rajawali, Walet serbu, dan Lumbung. Varian Alap dan Walet dibangun di atas bentuk aslinya, yang tidak diubah.

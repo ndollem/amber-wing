@@ -1,7 +1,7 @@
 // Alat bersama untuk pesawat dan benda besar Fase 3: bahan cat, kaca bening, dan lencana lampu amber.
 // Hidung -Z, 1 satuan = 1 meter. Pesawat Fase 1 dan 2 (bentuk.ts, cat.ts, jet.ts) tidak disentuh.
 import * as THREE from 'three'
-import { COMMON, FRAG, c, hot, type Uniforms } from '../../glsl'
+import { COMMON, FRAG, c, hot, ikutTema, type Uniforms } from '../../glsl'
 import { soloOutline } from '../../jet'
 import { kacaBening } from '../cat'
 import { Builder, plate, ring, type V } from '../../shape'
@@ -15,16 +15,17 @@ export { nada }
 
 export interface Cat { /** GLSL untuk badan: isi `col`; tersedia op, on = arah bidang di badan, N = arah di dunia, t, ax = |x|, b = kuas */ badan: string; aksen: string; kedua: string; putih?: string; /** GLSL tambahan di atas warna kedua, misalnya garis geladak */ garis?: string; /** GLSL pengganti untuk bahan Lampu, misalnya kanopi amber Alap */ kanopi?: string; /** fungsi GLSL tambahan */ fungsi?: string }
 export function catBaru(u: U, p: Cat) {
+  const tema = ikutTema() // badan, kanopi, dan putih dirakit saat berkas dimuat, jadi masih berwarna senja
   return new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: u,
     vertexShader: COMMON + /* glsl */ `in float aMat; out vec3 op, on, n, wp; flat out float m; void main(){ op = position; m = aMat; on = normal; n = normalize(mat3(modelMatrix) * normal); wp = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0); }`,
     fragmentShader: COMMON + FRAG + /* glsl */ `in vec3 op, on, n, wp; flat in float m; out vec4 o; ${p.fungsi ?? ''}
     void main(){
       vec3 N = normalize(n), V = normalize(uCam - wp), col; float t = (dot(N, L) * 0.6 + 0.4 + 0.18 * N.y) * 3.0 - 0.1, ax = abs(op.x); vec4 b = textureLod(uBrush, vec2(op.x + op.y * 0.9, op.z * 0.62) / 34.0 + 0.13, 0.0);
-      if (m < 0.5) { ${p.badan} }
+      if (m < 0.5) { ${p.badan} ${tema} }
       else if (m < 1.5) col = ${nada(p.aksen, 't + 0.2')};
-      else if (m < 2.5) { ${p.kanopi ?? `col = ${hot('#ffd98a')};`} }
+      else if (m < 2.5) { ${p.kanopi ? p.kanopi + tema : `col = ${hot('#ffd98a')};`} }
       else if (m < 3.5) col = ramp(${c('#23223a')}, ${c('#3a3950')}, ${c('#5d5b74')}, ${c('#8b88a0')}, t);
-      else if (m < 4.5) col = ${p.putih ?? nada('#e6e0e4', 't + 0.2')};
+      else if (m < 4.5) { col = ${p.putih ?? nada('#e6e0e4', 't + 0.2')}; ${p.putih ? tema : ''} }
       else if (m < 5.5) col = ${nada('#b9a1cb', '1.1 + N.y * 1.3')};
       else if (m < 6.5) { col = ${nada(p.kedua, 't + 0.2')}; ${p.garis ?? ''} }
       else if (m < 7.5) col = ${nada('#c0a288')};
@@ -88,7 +89,7 @@ export function lencana(g: THREE.BufferGeometry, u: U, z: number, y: number, bes
 }
 
 /** satu benda: badan bercat, garis tepi, kaca bening, lencana */
-export interface Rancangan { geo: () => THREE.BufferGeometry; kaca?: () => THREE.BufferGeometry; cat: Cat | ((u: U) => THREE.Material); /** z, y, besar, batas lebar lambung */ lampu?: [number, number, number, number?]; /** mulut mesin x, y, z, jari-jari; untuk api di game */ mesin: [number, number, number, number][]; /** ujung sayap kanan */ ujung?: V }
+export interface Rancangan { geo: () => THREE.BufferGeometry; kaca?: () => THREE.BufferGeometry; cat: Cat | ((u: U) => THREE.Material); /** z, y, besar, batas lebar lambung */ lampu?: [number, number, number, number?]; /** mulut mesin x, y, z, jari-jari; untuk api di game */ mesin: [number, number, number, number][]; /** ujung sayap kanan */ ujung?: V; /** nosel datar: apinya ikut gepeng */ datar?: boolean; /** muatan yang ikut terpasang, dan letaknya */ muatan?: { r: Rancangan; di: V[] } }
 const simpan = new Map<Rancangan, { g: THREE.BufferGeometry; k?: THREE.BufferGeometry }>()
 export function bentukDari(r: Rancangan) { let s = simpan.get(r); if (!s) simpan.set(r, s = { g: r.geo(), k: r.kaca?.() }); return s }
 export function rakit(u: U, r: Rancangan) {
@@ -96,5 +97,10 @@ export function rakit(u: U, r: Rancangan) {
   if (r.lampu) root.add(lencana(g, u, ...r.lampu)); if (k) { const m = new THREE.Mesh(k, kacaBening(u)); m.renderOrder = 2; root.add(m) }
   for (const m of root.children) m.frustumCulled = false; return root
 }
+/** semua muatan digabung menjadi satu bentuk, supaya sekali gambar */
+const muat = new Map<Rancangan, THREE.BufferGeometry>()
+export function muatanDari(r: Rancangan) { if (!r.muatan) return; let g = muat.get(r); if (!g) { const { r: m, di } = r.muatan; muat.set(r, g = gabung(...di.map(p => bentukDari(m).g.clone().translate(...p)))) } return g }
+/** badan, kaca, dan muatan menjadi satu, untuk blueprint di Hanggar */
+export function utuh(r: Rancangan) { const { g, k } = bentukDari(r), m = muatanDari(r); return gabung(g, ...(k ? [k] : []), ...(m ? [m] : [])) }
 /** badan dan kaca menyatu, untuk blueprint */
 export function gabung(...l: THREE.BufferGeometry[]) { const o = new THREE.BufferGeometry(); for (const n of ['position', 'normal', 'aSoft', 'aMat']) { const a = l.flatMap(g => [...(g.getAttribute(n).array as Float32Array)]); o.setAttribute(n, new THREE.Float32BufferAttribute(a, n === 'aMat' ? 1 : 3)) } return o }
