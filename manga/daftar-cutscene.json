@@ -10892,6 +10892,375 @@
      "ada": true
     }
    ]
+  },
+  "3.1-tenda": {
+   "siap": false,
+   "gambar_lengkap": true,
+   "audio_lengkap": true,
+   "gerak": "manga/fase-3/3.1/gerak-tenda.json",
+   "waktu_dari_suara": true,
+   "lama": 74.4,
+   "catatan": [
+    "belum disetujui pemilik game"
+   ],
+   "audio": [
+    {
+     "berkas": "manga/fase-3/3.1/vo/tenda.mp3",
+     "ada": true,
+     "mulai": 0.0
+    }
+   ],
+   "panel": [
+    {
+     "kode": "T1",
+     "mulai": 0,
+     "selesai": 4.2,
+     "subtitle": [
+      {
+       "mulai": 0.1,
+       "id": "Pagi berikutnya, di kaki gunung. Angin memukul-mukul tenda.",
+       "en": "The next morning, at the foot of the mountain. The wind beat against the tent."
+      }
+     ]
+    },
+    {
+     "kode": "T2",
+     "mulai": 4.2,
+     "selesai": 9.7,
+     "subtitle": [
+      {
+       "mulai": 4.5,
+       "id": "Cole memimpin pengarahan. Bukan karena disuruh, tapi karena ia yang paling dulu berdiri.",
+       "en": "Cole led the briefing. Not because he was told to, but because he stood up first."
+      }
+     ]
+    },
+    {
+     "kode": "T3",
+     "mulai": 9.7,
+     "selesai": 14.6,
+     "subtitle": [
+      {
+       "mulai": 10.2,
+       "id": "\"Karam, kamu jaga pintu belakang. Jangan bergerak sampai aku bersiul.\"",
+       "en": "\"Karam, you've got the back door. Sit tight till I whistle.\""
+      }
+     ]
+    },
+    {
+     "kode": "T2b",
+     "mulai": 14.6,
+     "selesai": 17.7,
+     "subtitle": [
+      {
+       "mulai": 14.9,
+       "id": "\"Kalau kamu maju duluan, gunungnya rontok ke atas konvoi. Paham?\"",
+       "en": "\"Jump the gun, and that mountain comes down on the convoy. We clear?\""
+      }
+     ]
+    },
+    {
+     "kode": "T3b",
+     "mulai": 17.7,
+     "selesai": 19.4,
+     "subtitle": [
+      {
+       "mulai": 17.7,
+       "id": "\"Kalau kamu maju duluan, gunungnya rontok ke atas konvoi. Paham?\"",
+       "en": "\"Jump the gun, and that mountain comes down on the convoy. We clear?\""
+      }
+     ]
+    },
+    {
+     "kode": "T7b",
+     "mulai": 19.4,
+     "selesai": 22.9,
+     "subtitle": [
+      {
+       "mulai": 19.75,
+       "id": "Tapi inilah yang sampai ke telinga Bayu.",
+       "en": "But this is what reached Bayu's ear."
+      }
+     ]
+    },
+    {
+     "kode": "T4",
+     "mulai": 22.9,
+     "selesai": 36.0,
+     "subtitle": [
+      {
+       "mulai": 23.1,
+       "id": "\"Karam, kamu punya pintu belakang. Duduk ketat sampai saya bersiul. Lompati pistolnya, dan...\"",
+       "en": "\"Karam, you possess the rear door. Sit tightly until I whistle. Leap over the gun, and...\""
+      },
+      {
+       "mulai": 33.0,
+       "id": "Lalu angin menelan sisanya.",
+       "en": "Then the wind swallowed the rest."
+      }
+     ]
+    },
+    {
+     "kode": "T5",
+     "mulai": 36.0,
+     "selesai": 41.1,
+     "subtitle": [
+      {
+       "mulai": 36.05,
+       "id": "Bayu menatap peta itu. Tidak ada pintu di situ.",
+       "en": "Bayu stared at the map. There was no door on it."
+      }
+     ]
+    },
+    {
+     "kode": "T6",
+     "mulai": 41.1,
+     "selesai": 48.1,
+     "subtitle": [
+      {
+       "mulai": 41.3,
+       "id": "Ia melihat ke kiri, lalu ke kanan. Semua orang tampak paham.",
+       "en": "He looked left, then right. Everyone seemed to understand."
+      }
+     ]
+    },
+    {
+     "kode": "T7",
+     "mulai": 48.1,
+     "selesai": 50.9,
+     "subtitle": [
+      {
+       "mulai": 49.35,
+       "id": "\"Siap.\"",
+       "en": "\"Ready.\""
+      }
+     ]
+    },
+    {
+     "kode": "T8",
+     "mulai": 50.9,
+     "selesai": 56.4,
+     "subtitle": [
+      {
+       "mulai": 51.0,
+       "id": "Di layar kecil di pergelangan Cole, muncul satu kata.",
+       "en": "On the small screen on Cole's wrist, a single word appeared."
+      },
+      {
+       "mulai": 54.6,
+       "id": "\"Mengerti.\"",
+       "en": "\"Understood.\""
+      }
+     ]
+    },
+    {
+     "kode": "T9",
+     "mulai": 56.4,
+     "selesai": 64.4,
+     "subtitle": [
+      {
+       "mulai": 56.55,
+       "id": "Cole mengangguk, dan menggulung petanya.",
+       "en": "Cole nodded, and rolled up the map."
+      },
+      {
+       "mulai": 60.2,
+       "id": "Cuma satu orang yang masih melihat Bayu. Hana.",
+       "en": "Only one person was still looking at Bayu. Hana."
+      }
+     ]
+    },
+    {
+     "kode": "TX",
+     "mulai": 64.4,
+     "selesai": 69.6,
+     "subtitle": [
+      {
+       "mulai": 64.6,
+       "id": "Bibirnya terbuka sedikit. Lalu tertutup lagi.",
+       "en": "Her lips parted slightly. Then closed again."
+      }
+     ]
+    },
+    {
+     "kode": "T9b",
+     "mulai": 69.6,
+     "selesai": 74.4,
+     "subtitle": [
+      {
+       "mulai": 70.15,
+       "id": "Ia menunduk, dan memeriksa jam sakunya.",
+       "en": "She lowered her head, and checked her pocket watch."
+      }
+     ]
+    }
+   ],
+   "gambar": [
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T1-L-salju.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T1-L-tali.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T2-L-bayang.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T2-L-lengan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T3-L-lampu.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T4-L-kursi.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T4-L-pintu.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T4-L-pistol.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T4-L-sobek.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T5-L-k1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T5-L-k2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T6-L-tentara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T7-L-bayu.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T7-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T7-L-mulut.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T8-L-kata.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T8-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T8-L-mati.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T9-L-depan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T9-L-kanan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T9-L-kiri.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T9-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/T9-L-pejam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/TX-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/TX-L-mulut.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/TX-L-uap.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/halaman-tenda.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/peta-T1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/peta-T1-L-tali.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/peta-T3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/peta-T5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/peta-T6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/peta-T6-L-tentara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/peta-T9-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.1/lapisan/peta-T9-L-pejam.png",
+     "ada": true
+    }
+   ]
   }
  }
 }
