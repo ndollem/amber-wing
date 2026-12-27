@@ -1,0 +1,75 @@
+Amber Wing, misi 3.1 "Siap", penutup: halaman 4 dari 5, "Tiga truk", 10 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-3/3.1/halaman-gali.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-2/2.2/halaman-laras.png : GAYA GAMBAR dan energi halamannya. Tempat dan orangnya tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/zainab-cole.png : ZAINAB (kiri) dan COLE (kanan). Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
+- manga/desain/mateo-hana-solheim.png : MATEO dan HANA. Solheim tidak dipakai.
+- manga/acuan/fase-3/truk.png : TRUK konvoi. Bentuk dan warnanya saja.
+- manga/acuan/fase-3/peti.png : PETI OBAT.
+- manga/fase-3/3.1/tata-letak-gali.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- SKY: warm amber and cream in every panel, by day and by dusk; at night dull violet-brown. Never blue, not even the snow: snow is cream with soft violet shadows.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, a small golden eagle-wing pin on his chest, a strip of red cloth tied around his LEFT wrist. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- COLE: exactly his sheet: broad, plain sea-blue beret, rolled sleeves, round longhorn patch, small square screen on his LEFT wrist.
+- MATEO: exactly his sheet: short and round, moustache, faded orange knitted cap with ear flaps, canvas shoulder bag.
+- THE MOUNTAIN ROAD, AFTERNOON: deep smooth cream snow after an avalanche, one narrow road on a slope, plain hazy amber sky. No dead or injured person is ever shown.
+
+MOOD OF THIS PAGE: The quiet after an accident, heavy and honest, one burst of anger.
+
+PANEL 1 (left, top, slanted panel). DIGGING. Camera flat on the snow, extreme close-up, tilted 13 degrees. Three things strike into the snow toward us: LEFT a steel shovel blade, MIDDLE a broken board held by two gloves, RIGHT two bare red hands, each complete to the elbow, snow flying up in single lumps. Plain hazy sky.
+MOVES: the shovel; the board with gloves, as one piece; the bare hands; the lumps of snow.
+
+PANEL 2 (centre, top, slanted panel). NOW YOU CAN SEE EVERYTHING. High wide shot down on the mountain road, tilted 5 degrees. LEFT nine trucks of the attached sheet, small, standing safe in a line. RIGHT the slope has come down over the road: one broad smooth white tongue of snow with three long mounds in it; from the nearest mound only the edge of a cream canvas roof sticks out. Many tiny dark people dig around the mounds. No bodies. Low amber sun, long shadows.
+MOVES: groups of tiny people, each as one piece; drifting snow dust; the shadows.
+
+PANEL 3 (right, top, slanted panel). NO GLOVES. Camera above him, close, wide lens. MATEO stands to the waist in the snow and digs with bare red hands, both arms complete; bareheaded, hair wet, the orange cap hanging at his neck by its cords; crying without noticing, teeth clenched, still going. Plain snow around him.
+MOVES: his two arms with a load of snow, as one piece; his head; the cap on its cords.
+
+PANEL 4 (left, middle, slanted panel). NOT ONE BROKEN. Camera low in the snow. In FRONT, large and sharp, a perfectly neat stack of six medicine crates of the attached sheet, clean, not a scratch, a little fresh snow on top, warm light on them. Behind, small, blurred and dark, bent people digging. The neatness hurts.
+MOVES: the blurred diggers, each as one piece; loose snow sliding from the top crate.
+
+PANEL 5 (left, middle, slanted panel). TURN AROUND. Extreme close-up from behind BAYU, tilted 14 degrees. COLE's big bare LEFT hand, whole hand and forearm with the small wrist screen, coming from the RIGHT border, digs into the violet cloth of BAYU's shoulder and pulls it round; folds run from the fingers; the ear flap of the cap flies. Plain snow haze.
+MOVES: the hand with forearm and shoulder, as one piece; the ear flap; snow falling from the sleeve.
+
+PANEL 6 (right, middle, slanted panel). WHY DID YOU LIE TO ME? The biggest panel. Low angle from BAYU's chest, wide lens very close, tilted 15 degrees. COLE's face and shoulders fill the RIGHT two thirds: beret crooked and full of snow, face dark red from cold and from more than cold, no toothpick, mouth torn open, eyes wet, breath like steam; he is not cruel, he is terrified. BAYU's cap and shoulder dark in the lower LEFT corner. Far behind, small, four diggers have stopped and stare at us. Plain amber haze.
+MOVES: COLE's head; his lower jaw; the breath; BAYU's shoulder and cap, as one piece; the four diggers.
+
+PANEL 7 (left, bottom, slanted panel). WHERE TO PUT IT. Close-up from above. BAYU's two bare hands, complete with wrists, red cloth on the LEFT one, hold a wooden shovel handle across his body, too tight, knuckles pale; one thumb rubs the wood. Below them trampled snow and the tips of his boots.
+MOVES: both hands with the handle, as one piece; the thumb; the end of the red cloth.
+
+PANEL 8 (centre, bottom, round panel). ASHAMED. Round panel, extreme close-up of BAYU's mouth and chin from the side: the lower rim of one goggle covered with frost, one drop running out below it, chin trembling, mouth open on a word he cannot finish. His eye is NOT visible. Plain haze.
+MOVES: his chin and lower lip, as one piece; the drop; the breath.
+
+PANEL 9 (centre, bottom, slanted panel). THE BOX TRANSLATES. Close-up of COLE from the side and below, tilted 7 degrees. The TRANSLATOR on his RIGHT ear is large and sharp near the middle, its light on. His mouth is still open, but the shout has gone out of it; eyebrows uneven, eyes sliding down and away. Snow on his lashes. Plain haze.
+MOVES: his head; his lower jaw; the light of the box; the breath.
+
+PANEL 10 (right, bottom, slanted panel). HE WALKS AWAY. Camera flat on the snow, wide lens, tilted 9 degrees. In FRONT, huge, a shovel hangs in the air a hand's width above the snow, complete, blade first. Beyond it a line of deep footprints leads to COLE, complete, small, from behind, walking off with hunched shoulders, fists closed. Plain empty snow and sky.
+MOVES: the shovel, as one piece; COLE; lumps of snow.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 10, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau ada korban yang diperlihatkan, langitnya biru, mata Bayu terlihat, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-3/3.1/halaman-gali.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

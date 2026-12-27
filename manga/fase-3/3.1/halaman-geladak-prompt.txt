@@ -1,0 +1,75 @@
+Amber Wing, misi 3.1 "Siap", pembuka: halaman 1 dari 5, "Lima bahasa: radio dan geladak", 10 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-3/3.1/halaman-geladak.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-2/2.2/halaman-laras.png : GAYA GAMBAR dan energi halamannya. Tempat dan orangnya tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/sekar.png : SEKAR.
+- manga/acuan/fase-3/meridian.png : KAPAL INDUK MERIDIAN. Bentuk dan warnanya saja; gaya gambarnya ikut halaman manga.
+- manga/desain/laras-kapal.png : KAPAL RAKSASA di bagian atas saja. Orang-orangnya tidak dipakai.
+- manga/acuan/damar-dari-game.png : rupa DAMAR, zat keemasan itu.
+- manga/fase-3/3.1/tata-letak-geladak.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- SKY: warm amber and cream in every panel, by day and by dusk; at night dull violet-brown. Never blue, not even the snow: snow is cream with soft violet shadows.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, a small golden eagle-wing pin on his chest, a strip of red cloth tied around his LEFT wrist. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- SEKAR: exactly her sheet: round glasses, high ponytail with a green tie, violet work clothes with the green-edged tool apron.
+- THE DECK: the wide smooth dark grey flight deck of the carrier in the attached sheet, plain, a few painted lines, sea and sky behind it.
+- FLAGS: small plain cloths in one or two flat colours. None of them is the flag of a real country.
+- DAMAR: thick clear honey-coloured amber with bright veins that has crept over buildings from the ground, exactly the attached sheet. No people inside it on this page.
+
+MOOD OF THIS PAGE: Curious and restless, a whole world in one breath; on the deck light, windy and a little funny.
+
+PANEL 1 (left, top, slanted panel). SEARCHING. Extreme close-up of an old radio dial in the dark, tilted 12 degrees. A curved glowing cream dial with thin strokes of different length, no numbers and no letters; one long thin red needle stands across it, complete from its hub to its tip. Warm light only from the dial, all around it plain dark.
+MOVES: the needle, turning around its hub; the glow.
+
+PANEL 2 (centre, top, slanted panel). A CITY OF TOWERS. Narrow panel, camera low on the water of a wide river, looking up. Tall slim old towers and one bridge on the bank; the LEFT half of the city is covered by thick glowing honey-coloured damar with bright veins, the right half has dark windows. A small empty boat in FRONT.
+MOVES: the boat; the light inside the damar; the water.
+
+PANEL 3 (centre, top, slanted panel). A CITY OF CANVAS. Narrow panel, camera high above the roofs, looking steeply down into a market lane under sagging canvas roofs in faded colours. The far half of the lane is filled with glowing damar; in the near half one hanging lamp and three abandoned baskets.
+MOVES: the nearest canvas roof, in the wind; the lamp; the light inside the damar.
+
+PANEL 4 (right, top, slanted panel). A CITY IN SNOW. Narrow panel, camera between the rails, wide lens. A long railway station with a round clock without numbers and one dark snow-covered train at the platform; damar has climbed over the last wagons and half the roof, glowing. Large single snowflakes in front of a plain amber sky.
+MOVES: the snowflakes; the light inside the damar.
+
+PANEL 5 (left, middle, slanted panel). THE COLLECTORS. Extreme low angle from a street between dark houses, tilted 14 degrees. The smooth dark teal belly of the GIANT SHIP covers almost the whole sky; along its edge only a thin strip of amber light. One thread of glowing honey-coloured damar hangs from it down to the roofs. In FRONT at the lower border three tiny people, seen from behind, looking up.
+MOVES: the ship, as one piece; the thread of damar; the three people, as one piece.
+
+PANEL 6 (centre, middle, round panel). UNITED. Round panel, close-up over a plain dark table. Four bare hands of four very different people, from four sides, whole hands with wrists: dark brown, pale and old, tan with a ring of dirt, a child's. The two in the middle push the two copper ends of ONE cable together, one finger's width apart; the other two hold the cable. Warm light where the ends will meet.
+MOVES: the left hand with its cable end, as one piece; the right hand with its cable end, as one piece; the glow between them.
+
+PANEL 7 (right, middle, slanted panel). ONE LINE. The biggest panel. Camera flat on the deck of the MERIDIAN, widest lens, tilted 9 degrees. One long rope runs from the FRONT RIGHT corner, huge and close, up to the top of the grey island tower BACK LEFT with its glowing amber beacon; dozens of small flags hang on it, the nearest ones as big as bedsheets, the last ones like specks, every flag separate with sky between them. The low amber sun stands behind the rope. The deck runs away to the sea.
+MOVES: the five nearest flags, each complete, hanging from the rope; the far flags, as one piece; the beacon; the sea.
+
+PANEL 8 (left, bottom, slanted panel). WHOSE IS HIGHER? Camera at waist height close to them, tilted 7 degrees. Two sailors in plain grey work clothes, both complete to the knees: LEFT a very tall thin one, RIGHT a short stout one on tiptoe. Each points straight up with one arm at his own flag and pulls the same rope with the other hand, mouths open, talking at the same time, noses almost touching. Funny, not hateful. Plain sky behind.
+MOVES: the left sailor; the right sailor; each raised arm, as one piece from the shoulder; the rope between their hands.
+
+PANEL 9 (centre, bottom, slanted panel). THE NEW ONE. Camera on the deck directly in front of his boots, extreme wide lens looking up. BAYU, complete: huge boots in FRONT, one small worn bag hanging from his RIGHT hand, a sealed cream envelope pressed to his chest with the LEFT hand, red cloth on that wrist, eagle pin beside it, far above the old cap and the goggles full of flags. Mouth small, chin tucked in. Plain amber sky behind.
+MOVES: BAYU, complete; his ear flaps; the hand with the envelope; the bag.
+
+PANEL 10 (right, bottom, slanted panel). THREE WHEELS. Camera low behind the toolbox, wide lens, tilted 10 degrees. In FRONT, huge: a battered metal toolbox on wheels, leaning hard to one corner where the fourth wheel is missing, that corner scraping a bright line into the deck. Beyond it SEKAR, complete, pulling the handle with both arms, leaning away with her whole weight, tongue between her teeth, looking back over her shoulder at it. Plain deck and sky.
+MOVES: the toolbox, as one piece; SEKAR; her ponytail; one wheel; three sparks.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 10, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau langitnya biru, ada bendera negara sungguhan, mata Bayu terlihat, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-3/3.1/halaman-geladak.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

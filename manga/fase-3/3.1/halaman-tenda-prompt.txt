@@ -1,0 +1,76 @@
+Amber Wing, misi 3.1 "Siap", tenda: halaman 3 dari 5, "Pintu belakang", 10 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-3/3.1/halaman-tenda.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-2/2.2/halaman-laras.png : GAYA GAMBAR dan energi halamannya. Tempat dan orangnya tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/zainab-cole.png : ZAINAB (kiri) dan COLE (kanan). Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
+- manga/desain/mateo-hana-solheim.png : MATEO dan HANA. Solheim tidak dipakai.
+- manga/acuan/fase-3/peti.png : PETI OBAT.
+- manga/fase-3/3.1/tata-letak-tenda.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- SKY: warm amber and cream in every panel, by day and by dusk; at night dull violet-brown. Never blue, not even the snow: snow is cream with soft violet shadows.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, a small golden eagle-wing pin on his chest, a strip of red cloth tied around his LEFT wrist. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- ZAINAB: exactly her sheet: very tall, plain muted gold headscarf, long dark coat, two thin small gold bracelets on her LEFT wrist.
+- COLE: exactly his sheet: broad, plain sea-blue beret, rolled sleeves, round longhorn patch, small square screen on his LEFT wrist.
+- MATEO: exactly his sheet: short and round, moustache, faded orange knitted cap with ear flaps, canvas shoulder bag.
+- HANA: exactly her sheet: exact chin-length black bob with fringe, high off-white collar, silver pocket watch.
+- THE TENT: a plain worn canvas tent, sand-coloured, almost empty, one hanging lamp. The table is a stack of medicine crates with a paper map on it.
+
+MOOD OF THIS PAGE: Fast and confident, then confused, then suddenly very still.
+
+PANEL 1 (left, top, slanted panel). WIND. Camera low outside in the snow, wide lens, tilted 12 degrees. A sand-coloured canvas tent blown up like a lung on one side, one loose rope whipping, warm lamplight through the cloth with the shadows of six people. Behind it one huge plain mountain wall, cream snow, a thin strip of amber sky. Snow blows flat across in single flakes.
+MOVES: the canvas; the loose rope; the snowflakes.
+
+PANEL 2 (centre, top, slanted panel). THE BRIEFING. Straight down on the table of crates. A plain paper map: one winding mountain road, a narrow gap between two slopes, a row of tiny truck marks, NO words and no door anywhere. COLE's two bare forearms come in from the lower border, whole hands: one flat on the paper, the other sweeping fast over the gap, its shadow covering the road. Around the edge the tops of three heads: gold headscarf, orange cap, black bob.
+MOVES: the sweeping arm with its shadow, as one piece from the elbow; the other hand; each of the three heads.
+
+PANEL 3 (right, top, slanted panel). HE NEVER REPEATS HIMSELF. Low angle from the map, tilted 9 degrees. COLE leans over us on one fist, mouth open in the middle of a fast sentence, toothpick in the corner, but his eyes and head are already turned away to the RIGHT, to the next thing. A hanging lamp swings behind him, plain canvas.
+MOVES: his head; his lower jaw; the lamp.
+
+PANEL 4 (left, middle, slanted panel). A DOOR, A CHAIR, A GUN. Not a real place: plain dark violet background. Three separate torn paper pictures float in it, tilted differently, with clear gaps, each complete: LEFT a lonely wooden door standing in deep snow with nothing behind it; MIDDLE a chair much too small, squeezed between two walls; RIGHT an old pistol lying on the ground like a hurdle to jump over. Puzzled, a little silly.
+MOVES: each of the three pictures, as one piece; small torn paper scraps.
+
+PANEL 5 (centre, middle, slanted panel). THERE IS NO DOOR. Extreme close-up of BAYU's goggles from slightly below. Both round lenses show the same small map with its road and gap, clear and complete, no door on it. Under them his mouth, lower lip caught between his teeth. His eyes are NOT visible.
+MOVES: his head; the reflection of the map in each lens; his mouth.
+
+PANEL 6 (right, middle, slanted panel). EVERYONE UNDERSTANDS. Camera low at the edge of the table looking along the row, wide lens, tilted 8 degrees. From large in FRONT LEFT to small BACK RIGHT three faces lit from below by the lamp, clear gaps between them: ZAINAB, chin lowered in a short nod; MATEO, nodding with raised eyebrows; one bearded soldier in a plain parka, nodding. All sure of themselves. Plain dark canvas.
+MOVES: each of the three heads.
+
+PANEL 7 (left, bottom, slanted panel). READY. The biggest panel, perfectly level and still, the only straight one on the page. BAYU from the hips up in the exact middle, seen from the front: back snapped straight out of old habit, chin up, arms pressed to his sides, mouth open on one short word; but his shoulders are too high and a drop of sweat runs from under the goggles. In the lenses only two small lamps. Around him plain dark canvas and a lot of emptiness.
+MOVES: his body, straightening, as one piece from the hip; his lower jaw; the drop of sweat; the ear flaps.
+
+PANEL 8 (centre, bottom, slanted panel). ONE WORD. Extreme close-up. COLE's thick bare LEFT forearm and closed fist, complete from the elbow, with the small scratched square screen on its strap turned to us, large in the picture. The screen glows pale cream and is completely EMPTY: no letters, no signs. Plain dark behind.
+MOVES: the forearm, as one piece; the glow of the screen.
+
+PANEL 9 (right, bottom, slanted panel). ONLY ONE. Camera at BAYU's height. In FRONT at both borders two big dark backs already turning to leave, and at the lower border COLE's two hands rolling up the map, complete with wrists. Between them, small, sharp and complete to the hips in the last lamplight: HANA, the only one facing us, standing very straight, looking right at us. She knows.
+MOVES: the left back; the right back; the hands with the map, as one piece; HANA.
+
+PANEL 10 (right, bottom, round panel). ALMOST. Round panel, extreme close-up of HANA's lower face, three quarters to the LEFT: lips parted by a finger's width of a word, breath like a tiny cloud, the clean edge of her bob, the high off-white collar. At the upper border her lowered eyes, ashamed. Plain dark behind.
+MOVES: her lower lip and chin, as one piece; the hair edge; the breath.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 10, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau ada tulisan di peta atau di layar Cole, mata Bayu terlihat, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-3/3.1/halaman-tenda.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

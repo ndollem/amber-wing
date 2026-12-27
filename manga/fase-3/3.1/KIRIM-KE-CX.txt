@@ -1,0 +1,21 @@
+Amber Wing, misi 3.1 "Siap": 5 halaman manga dinamis, 48 panel.
+
+BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+Kalau push ditolak karena sesi lain sudah lebih dulu, gabungkan origin/codex/manga lalu push lagi. Jangan force push. Jangan menyentuh folder misi lain.
+
+GAMBAR 1, kerjakan ini saja: manga/fase-3/3.1/halaman-geladak-prompt.txt -> manga/fase-3/3.1/halaman-geladak.png
+Lalu BERHENTI dan tunjukkan gambarnya. Tunggu penilaianku.
+
+Gambar berikutnya satu per satu, dan berhenti lagi sesudah tiap gambar:
+SEBELUM GAMBAR 2: manga/desain/mateo-hana-solheim.png harus sudah ada. Kalau belum, berhenti dan beri tahu aku; kerjakan dulu manga/desain/6-mateo-hana-solheim-prompt.txt.
+GAMBAR 2, setelah aku menulis "lanjut": manga/fase-3/3.1/halaman-kapten-prompt.txt -> manga/fase-3/3.1/halaman-kapten.png
+GAMBAR 3, setelah aku menulis "lanjut": manga/fase-3/3.1/halaman-tenda-prompt.txt -> manga/fase-3/3.1/halaman-tenda.png
+GAMBAR 4, setelah aku menulis "lanjut": manga/fase-3/3.1/halaman-gali-prompt.txt -> manga/fase-3/3.1/halaman-gali.png
+GAMBAR 5, setelah aku menulis "lanjut": manga/fase-3/3.1/halaman-api-prompt.txt -> manga/fase-3/3.1/halaman-api.png
+
+ATURAN
+- Jangan buang token untuk membuat gambar yang sudah ada sumber atau acuannya. Semua tokoh dan pesawat sudah punya acuan: pakai, jangan dibuat ulang.
+- Satu gambar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.
+- Baca hanya berkas ini, berkas prompt gambar yang dikerjakan, dan gambar acuannya.
+- Lembar pesawat, kapal, truk, dan peti (manga/acuan/fase-3/) hanya acuan bentuk dan warna. Gaya gambarnya tetap halaman manga.
+- Layar di pergelangan Cole di gambar 3 sengaja kosong. Tulisannya dipasang lewat kode.

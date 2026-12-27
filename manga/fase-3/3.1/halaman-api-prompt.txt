@@ -1,0 +1,68 @@
+Amber Wing, misi 3.1 "Siap", penutup: halaman 5 dari 5, "Kalimat orang berani", 8 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-3/3.1/halaman-api.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-2/2.2/halaman-kopi.png : GAYA GAMBAR dan cahaya malam. Tempat dan orangnya tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/zainab-cole.png : ZAINAB (kiri) dan COLE (kanan). Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
+- manga/desain/mateo-hana-solheim.png : MATEO dan HANA. Solheim tidak dipakai.
+- manga/acuan/fase-3/peti.png : PETI OBAT.
+- manga/fase-3/3.1/tata-letak-api.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- SKY: warm amber and cream in every panel, by day and by dusk; at night dull violet-brown. Never blue, not even the snow: snow is cream with soft violet shadows.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, a small golden eagle-wing pin on his chest, a strip of red cloth tied around his LEFT wrist. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- ZAINAB: exactly her sheet: very tall, plain muted gold headscarf, long dark coat, two thin small gold bracelets on her LEFT wrist.
+- HANA: exactly her sheet: exact chin-length black bob with fringe, high off-white collar, silver pocket watch.
+- THE FIRE AT NIGHT: one small campfire on trampled snow, low warm light from the fire only, everything behind it a plain dark violet-brown. Medicine crates serve as seats.
+
+MOOD OF THIS PAGE: Low firelight, few words, room for one more.
+
+PANEL 1 (left, top, slanted panel). NIGHT. Camera low on the trampled snow, wide lens, tilted 6 degrees. One small campfire in the LEFT third, sparks rising high as single glowing points into a plain dark violet-brown sky. RIGHT, small and complete, BAYU alone on a medicine crate, knees together, hands between them. Everything else is dark.
+MOVES: the flames; the sparks; BAYU.
+
+PANEL 2 (right, top, slanted panel). MUCH DEEPER. Camera on the ground, wide lens, tilted 5 degrees. HANA, complete, stands in front of the fire's light and bows so deeply that her straight hair falls forward and hides her whole face; back flat as a table, both hands pressed to her thighs, fingers trembling. RIGHT, cut by the border, only BAYU's knees and boots on his crate. Plain dark behind, firelight along her back.
+MOVES: her upper body with hair, as one piece from the hip; the tips of her hair; the flicker of light.
+
+PANEL 3 (left, middle, slanted panel). HE DOES NOT KNOW HOW. Camera low in front of him, tilted 9 degrees. BAYU half risen from his crate, knees bent, both open hands raised toward her to stop her, not daring to touch, arms complete; mouth open, helpless, head tilted. Two small fires in the lenses. Plain dark behind.
+MOVES: BAYU, complete; both hands with forearms; the fires in the lenses.
+
+PANEL 4 (centre, middle, round panel). TWO BRACELETS. Round panel, extreme close-up. ZAINAB's LEFT wrist with the two small gold bracelets, much too small to be her own; thumb and first finger of her RIGHT hand turn one of them. Both hands complete with coat sleeves, firelight on the gold, plain dark.
+MOVES: the two turning fingers, as one piece; the bracelet; the highlight.
+
+PANEL 5 (right, middle, slanted panel). THERE IS ROOM. Camera at the height of the crate, wide lens. ZAINAB sits on a long row of two crates, complete, coat around her; she has just moved to the RIGHT end, weight on one hand, and looks at the empty place she has made on the LEFT, a warm patch of firelight exactly there. She does not smile; her eyes are kind. Plain dark behind.
+MOVES: ZAINAB, complete; her coat end; the patch of light.
+
+PANEL 6 (left, bottom, slanted panel). SAY IT BEFORE TOMORROW. Portrait at eye level, close, tilted 4 degrees. ZAINAB three quarters to the RIGHT, half her face in firelight, half dark; steady eyes on someone beside her, mouth open in the middle of a quiet sentence, one eyebrow a little raised: a dare, not comfort. TRANSLATOR on her ear. Plain dark.
+MOVES: her head; her lower jaw; the flicker of light.
+
+PANEL 7 (centre, bottom, slanted panel). TWO BACKS. The biggest panel, quiet, very wide, almost level. From behind, in the LEFT half: BAYU and ZAINAB sit side by side on the crates, complete, dark shapes with a glowing edge, a clear gap between them, her head higher than his. Beyond them in the middle the campfire. On the far side of the fire, RIGHT, one single empty crate stands in the light. Snow, darkness, nothing else.
+MOVES: BAYU; ZAINAB; the flames; the sparks.
+
+PANEL 8 (right, bottom, slanted panel). ONLY HIS BERET. Close, camera low, looking past blurred flame tips at the lower border. On an empty medicine crate lies COLE's sea-blue beret, alone, complete, with melting snow on it, firelight on one side. Behind it plain darkness and the beginning of one line of footprints leading away.
+MOVES: the flame tips; the beret, one edge lifting in the wind; the light on it.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 8, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau mata Bayu terlihat, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-3/3.1/halaman-api.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

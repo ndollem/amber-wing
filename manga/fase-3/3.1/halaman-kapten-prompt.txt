@@ -1,0 +1,76 @@
+Amber Wing, misi 3.1 "Siap", pembuka: halaman 2 dari 5, "Lima bahasa: lima pilot", 10 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-3/3.1/halaman-kapten.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-2/2.2/halaman-laras.png : GAYA GAMBAR dan energi halamannya. Tempat dan orangnya tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/zainab-cole.png : ZAINAB (kiri) dan COLE (kanan). Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
+- manga/desain/mateo-hana-solheim.png : MATEO dan HANA. Solheim tidak dipakai.
+- manga/acuan/fase-3/skuadron.png : LIMA JET. Dari kiri: milik Zainab, Cole, Bayu, Hana, Mateo. Bentuk dan warnanya saja.
+- manga/fase-3/3.1/tata-letak-kapten.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- SKY: warm amber and cream in every panel, by day and by dusk; at night dull violet-brown. Never blue, not even the snow: snow is cream with soft violet shadows.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, a small golden eagle-wing pin on his chest, a strip of red cloth tied around his LEFT wrist. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- ZAINAB: exactly her sheet: very tall, plain muted gold headscarf, long dark coat, two thin small gold bracelets on her LEFT wrist.
+- COLE: exactly his sheet: broad, plain sea-blue beret, rolled sleeves, round longhorn patch, small square screen on his LEFT wrist.
+- MATEO: exactly his sheet: short and round, moustache, faded orange knitted cap with ear flaps, canvas shoulder bag.
+- HANA: exactly her sheet: exact chin-length black bob with fringe, high off-white collar, silver pocket watch.
+- THE DECK: the wide smooth dark grey flight deck of the carrier in the attached sheet, plain, a few painted lines, sea and sky behind it.
+
+MOOD OF THIS PAGE: Awkward first meeting, dry humour, wind on an open deck.
+
+PANEL 1 (left, top, slanted panel). FIVE LEFTOVERS. Camera flat on the deck, very wide, tilted 6 degrees. The FIVE JETS of the attached sheet parked in one uneven row that runs from FRONT LEFT, very large, to BACK RIGHT, small: sand-coloured delta, stocky navy-blue one with two engines on its back, slim blue one with long wings, needle-nosed ivory one, round patchwork orange one. Each complete, each a different shape, with clear gaps. One loose canvas cover flaps on the last. Plain amber sky.
+MOVES: the canvas cover; heat haze; two loose straps under a wing.
+
+PANEL 2 (centre, top, slanted panel). TO THE LAST LINE. Extreme close-up. ZAINAB's two dark brown hands fold a cream letter along its middle; the lines on it are only thin wavy strokes, never letters. On her LEFT wrist the two small bracelets. Both hands complete with wrists and dark coat sleeves. Plain dark behind.
+MOVES: the right hand with the upper half of the letter, as one piece; the left hand with the lower half; the two bracelets.
+
+PANEL 3 (right, top, slanted panel). CAPTAIN BELLO. Low angle from knee height, wide lens, tilted 8 degrees. ZAINAB, complete from the boots up, the folded letter in one hand, very tall against the plain sky; her long coat blown open to the RIGHT. She has just raised her face and looks straight at us, from shoes to hat: no smile, no contempt, a real question in her eyes, mouth opening to speak.
+MOVES: her head; the coat end; the end of the headscarf; the hand with the letter.
+
+PANEL 4 (left, middle, round panel). THE LITTLE BOX. Round panel, extreme close-up from the side. The RIGHT ear flap of BAYU's leather cap with the small grey TRANSLATOR clipped on it, large, sharp and complete, its tiny round light on; beside it the rim of a goggle and a strand of hair. Plain blurred sky.
+MOVES: the light; the ear flap with the box, as one piece; the strand of hair.
+
+PANEL 5 (centre, middle, slanted panel). A KID IN HIS GRANDPA'S HAT. The biggest panel. Camera on the deck below the wing of the stocky navy-blue jet, extreme foreshortening, tilted 11 degrees. COLE sits on the wing edge above us, complete: the soles of his two boots dangle huge in FRONT, one lower than the other; far above them his grin under the beret, one eye half closed; his RIGHT arm stretched down toward us, a wooden toothpick between thumb and finger pointing exactly at the camera. The wing a plain dark shape, plain sky.
+MOVES: the left leg with boot, as one piece from the knee; the right leg with boot; the pointing arm with toothpick, as one piece from the shoulder; his head.
+
+PANEL 6 (right, middle, slanted panel). THE HAT. Looking steeply down as COLE does. BAYU's huge patched old cap fills the middle like a brown mushroom, two flaps hanging, under it only the round goggles turned up toward us, reflecting the sky, and a small mouth that does not know whether to smile. Bag and envelope far below, plain dark deck.
+MOVES: BAYU, complete; the two ear flaps.
+
+PANEL 7 (left, bottom, slanted panel). HAVE YOU EATEN? Close two-shot, wide lens much too close, tilted 9 degrees. MATEO has come from behind and thrown his thick RIGHT arm around BAYU's shoulders, whole arm and hand visible across BAYU's chest; his round laughing face with the orange cap is pressed almost cheek to cheek, eyes crinkled, talking. BAYU, half a head taller, is pulled off balance, shoulders up to his ears, mouth a surprised O. Plain sky.
+MOVES: MATEO's head; BAYU's head; MATEO's arm; the cords of the cap.
+
+PANEL 8 (centre, bottom, slanted panel). TWO SECONDS LATE. Close-up from below his chin. BAYU's bare RIGHT hand, whole hand and wrist, presses the TRANSLATOR on his ear flap with two fingers; he listens with his whole face, mouth half open, head a little to the side, politely lost. Blurred behind his shoulder MATEO bent over with laughter. Plain sky.
+MOVES: BAYU's head with hand, as one piece; his lower jaw; blurred MATEO, as one piece.
+
+PANEL 9 (centre, bottom, slanted panel). FIFTEEN DEGREES. Camera low and slightly from the front, tilted 5 degrees against her straight line. HANA, complete to the boots, bows from the hip with a perfectly straight back, bob falling forward in one clean edge, LEFT hand flat at her side, RIGHT hand just closing the lid of the silver pocket watch at her waist. Eyes down, lips pressed, careful. Long empty deck and plain sky around her.
+MOVES: her upper body with head, as one piece from the hip; the hair; the lid of the watch.
+
+PANEL 10 (right, bottom, slanted panel). FIVE BOXES. Straight down from very high. The plain grey deck with one painted line; five small complete figures seen from above, much too far apart to be a team, each with a long shadow to the RIGHT: gold headscarf, blue beret, brown cap, orange cap, black bob. On each head one tiny point of light.
+MOVES: each of the five figures with its shadow; the five points of light.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 10, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau langitnya biru, mata Bayu terlihat, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-3/3.1/halaman-kapten.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
