@@ -1,6 +1,7 @@
 // Misi 3.1: jet milik empat pilot Amber Wing. Lima bentuk berbeda "seperti barang sisa"; yang kelima adalah Walet ketinggian Bayu (walet3.ts).
 import { Builder, mix3, plate, ring, type V } from '../../shape'
 import { ATAS, B, SAMPING, kokpit, mesin, misil, nada, type Rancangan } from './alat'
+import { kelopak } from './teknologi'
 
 /** kaca tetes: z awal, z akhir, y dasar, lebar, tinggi */
 const tetes = (z0: number, z1: number, y: number, w: number, h: number, n = 12) => () => { const b = new Builder(), L = z1 - z0; b.loft([ring(0, y - 0.1, z0, 0.12, 0.08, n), ring(0, y, z0 + L * 0.18, w * 0.75, h * 0.6, n), ring(0, y, z0 + L * 0.42, w, h, n), ring(0, y, z0 + L * 0.7, w * 0.85, h * 0.85, n), ring(0, y - 0.05, z1, w * 0.25, h * 0.3, n)], B.Kaca); return b.geometry() }
@@ -64,19 +65,18 @@ function c0(h: string) { const n = parseInt(h.slice(1), 16); return `vec3(${[n >
 // --- Hana, "Shiro": sayap menyapu ke depan, sayap kecil di belakang kokpit, hidung jarum. Putih bersih, nila tipis
 function hana() {
   const b = new Builder(), N = 12
-  b.loft([ring(0, -0.2, -11.6, 0.03, 0.03, N), ring(0, -0.16, -9.6, 0.34, 0.3, N), ring(0, -0.05, -7, 0.68, 0.62, N), ring(0, 0.05, -4, 0.86, 0.8, N), ring(0, 0.08, 1, 0.98, 0.82, N, 0.85), ring(0, 0.05, 5.4, 0.86, 0.74, N, 0.8)], B.Badan)
-  // mulut udara di bawah dagu
-  b.loft([ring(0, -0.98, -4.6, 0.6, 0.34, N, 0.6), ring(0, -0.95, -3, 0.7, 0.42, N, 0.6), ring(0, -0.6, 1.8, 0.74, 0.44, N, 0.7), ring(0, -0.2, 4.6, 0.6, 0.4, N, 0.8)], B.Badan); b.loft([ring(0, -0.98, -4.66, 0.5, 0.25, N, 0.6), ring(0, -0.98, -4.5, 0.5, 0.25, N, 0.6)], B.Gelap)
+  b.loft([ring(0, -0.2, -11.6, 0.03, 0.03, N), ring(0, -0.16, -9.6, 0.34, 0.3, N), ring(0, -0.05, -7, 0.68, 0.62, N), ring(0, 0.05, -4, 0.86, 0.8, N), ring(0, 0.08, 0.6, 1.0, 0.8, N, 0.85), ring(0, 0.12, 4.6, 0.62, 0.52, N, 0.85), ring(0, 0.14, 7, 0.16, 0.2, N)], B.Badan)
+  // dua mulut udara berdampingan di bawah dagu, masing-masing menuju mesinnya sendiri
+  for (const s of [-1, 1]) { b.loft([ring(0.5 * s, -0.86, -4.7, 0.42, 0.34, N, 0.6), ring(0.52 * s, -0.84, -3, 0.5, 0.44, N, 0.6), ring(0.66 * s, -0.42, 1, 0.66, 0.62, N, 0.75), ring(0.74 * s, -0.06, 4.2, 0.74, 0.7, N, 0.9), ring(0.74 * s, 0, 5.8, 0.68, 0.68, N)], B.Badan); b.loft([ring(0.5 * s, -0.86, -4.76, 0.34, 0.26, N, 0.6), ring(0.5 * s, -0.86, -4.6, 0.34, 0.26, N, 0.6)], B.Gelap); kelopak(b, 0.74 * s, 0, 5.75, 0.6, 1.45) }
   kokpit(b, -5.9, 0.62, 0.92); b.loft([ring(0, 0.6, -4.5, 0.46, 0.52, 10), ring(0, 0.62, -2, 0.4, 0.42, 10), ring(0, 0.6, 3, 0.2, 0.26, 10)], B.Badan)
-  mesin(b, 0, 0.05, 6.9, 0.66, 1.5)
   for (const s of [-1, 1]) {
     plate(b, [0.75 * s, 0.35, -4.4], [0.75 * s, 0.35, -2.7], [2.9 * s, 0.5, -3], [2.9 * s, 0.5, -2.2], ATAS, 0.1, 0.04, B.Kedua)
-    const r0: V = [0.85 * s, 0, -0.4], r1: V = [0.85 * s, 0, 5], t0: V = [6.6 * s, 0.25, -2.5], t1: V = [6.6 * s, 0.25, -1.1]
+    const r0: V = [1.1 * s, 0, -0.4], r1: V = [1.1 * s, 0, 4.8], t0: V = [6.6 * s, 0.25, -2.5], t1: V = [6.6 * s, 0.25, -1.1]
     plate(b, r0, r1, mix3(r0, t0, 0.82), mix3(r1, t1, 0.82), ATAS, 0.2, 0.08, B.Badan); plate(b, mix3(r0, t0, 0.82), mix3(r1, t1, 0.82), t0, t1, ATAS, 0.08, 0.04, B.Kedua)
     b.loft([ring(6.66 * s, 0.25, -3.9, 0.03, 0.03, 6), ring(6.66 * s, 0.25, -3.3, 0.14, 0.14, 6), ring(6.66 * s, 0.25, -0.7, 0.14, 0.14, 6)], B.Putih)
-    plate(b, [0.55 * s, -0.45, 3.6], [0.55 * s, -0.45, 6], [1.25 * s, -1.35, 4.8], [1.25 * s, -1.35, 6.1], [0.8 * s, 0.5, 0], 0.08, 0.04, B.Kedua)
+    plate(b, [1.0 * s, -0.55, 3.5], [1.0 * s, -0.55, 5.7], [1.75 * s, -1.4, 4.6], [1.75 * s, -1.4, 5.8], [0.8 * s, 0.5, 0], 0.08, 0.04, B.Kedua)
   }
-  const f0: V = [0, 0.7, 2.6], f1: V = [0, 0.7, 6.4], g0: V = [0, 3.9, 5.9], g1: V = [0, 3.9, 7.3]
+  const f0: V = [0, 0.5, 2.4], f1: V = [0, 0.4, 6.6], g0: V = [0, 3.9, 5.9], g1: V = [0, 3.9, 7.4]
   plate(b, f0, f1, mix3(f0, g0, 0.72), mix3(f1, g1, 0.72), SAMPING, 0.16, 0.1, B.Badan); plate(b, mix3(f0, g0, 0.72), mix3(f1, g1, 0.72), g0, g1, SAMPING, 0.1, 0.06, B.Kedua)
   return b.geometry()
 }
@@ -84,9 +84,9 @@ function hana() {
 const OMBAK = (u: string, v: string) => `{ vec2 q = vec2(${u}, ${v}); float baris = floor(q.y), x = fract(q.x + mod(baris, 2.0) * 0.5) - 0.5, r = length(vec2(x, fract(q.y))); if (q.y > 0.0 && q.y < 3.0) col = r < 0.2 || r > 0.36 ? ${nada('#3c4a86')} : ${nada('#f3ece2', 't + 0.3')}; }`
 const CAT_HANA = `
   col = ${nada('#efe6da', 't + 0.15')}; if (N.y < -0.3) col = ${nada('#cfd4de', 't + 0.6')};
-  if (ax > 1.1) { float z1 = 5.0 - (ax - 0.85) * 1.061; ${OMBAK('ax * 0.8', '(z1 - op.z) * 1.35')} }
+  if (ax > 1.45) { float z1 = 4.8 - (ax - 1.1) * 1.073; ${OMBAK('ax * 0.8', '(z1 - op.z) * 1.35')} }
   if (ax > 5.0) { if (op.z < -1.1 - (6.6 - ax) * 0.15 && fract(ax * 1.6) < 0.45) col = ${nada('#3c4a86')}; }
-  if (ax < 1.05 && op.y > -0.06 && op.y < 0.08 && op.z > -9.4 && op.z < 5.0) col = ${nada('#3c4a86')};
+  if (ax < 1.05 && op.y > -0.06 && op.y < 0.08 && op.z > -9.4 && op.z < -0.6) col = ${nada('#3c4a86')};
   if (ax < 0.45 && op.z < -9.5) col = ${nada('#3c4a86')};
   if (ax < 0.3 && op.y > 1.5) ${OMBAK('(op.z - op.y) * 0.95', '(3.1 - op.y) * 1.5')}
   if (ax < 1.1 && op.y < 1.2) for (int i = 0; i < 4; i++) if (abs(op.z - (float[4](-7.6, -3.2, 0.2, 3.4))[i]) < 0.035) col *= 0.78;`
@@ -122,6 +122,6 @@ const CAT_MATEO = `
 export const SKUADRON = {
   zainab: { geo: zainab, kaca: tetes(-6.7, -3.2, 0.98, 0.56, 0.78), cat: { badan: CAT_ZAINAB, aksen: '#ffd766', kedua: '#39427c' }, lampu: [-1.0, 0.02, 1.35], mesin: [[0, 0.02, 8.5, 0.84]], ujung: [5.5, -0.2, 5.2] },
   cole: { geo: cole, kaca: tetes(-6.5, -2.7, 1.05, 0.72, 0.92), cat: { badan: CAT_COLE, aksen: '#c0392f', kedua: '#f6e7d8', putih: nada('#f6e7d8', 't + 0.2') }, lampu: [-1.0, 0.52, 1.25, 1.3], mesin: [[-1.75, 1.6, 6.1, 0.66], [1.75, 1.6, 6.1, 0.66]], ujung: [8.75, -0.4, 0.8] },
-  hana: { geo: hana, kaca: tetes(-7.7, -4.1, 0.6, 0.48, 0.66), cat: { badan: CAT_HANA, aksen: '#f6e7d8', kedua: '#3c4a86' }, lampu: [-2.0, 0.14, 1.2, 1.1], mesin: [[0, 0.05, 6.9, 0.66]], ujung: [6.66, 0.25, -1.6] },
+  hana: { geo: hana, kaca: tetes(-7.7, -4.1, 0.6, 0.48, 0.66), cat: { badan: CAT_HANA, aksen: '#f6e7d8', kedua: '#3c4a86' }, lampu: [-2.3, 0.3, 1.05, 1.0], mesin: [[-0.74, 0, 6.9, 0.5], [0.74, 0, 6.9, 0.5]], ujung: [6.66, 0.25, -1.6] },
   mateo: { geo: mateo, kaca: tetes(-5.9, -2.1, 1.1, 0.86, 1.02), cat: { badan: CAT_MATEO, aksen: '#ff8a3c', kedua: '#7c2f42' }, lampu: [-3.7, -0.1, 1.7, 1.75], mesin: [[-3.1, 0.9, 2.5, 0.48], [3.1, 0.9, 2.5, 0.48]], ujung: [9.3, 2.6, 0] },
 } satisfies Record<string, Rancangan>

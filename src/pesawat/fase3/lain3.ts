@@ -3,27 +3,42 @@ import * as THREE from 'three'
 import { EKOR } from '../bentuk'
 import { jetGeometry } from '../../jet'
 import { Builder, box, plate, ring, type V } from '../../shape'
-import { ATAS, B, SAMPING, SARANG, TOSKA, licinkan, misil, nada, type Rancangan } from './alat'
+import { licin, tabung, type Ruas } from '../../laguna/loft'
+import { ATAS, B, SAMPING, SARANG, TOSKA, licinkan, misil, nada, tempel, type Rancangan } from './alat'
+import { GERIGI, antena, bilah, insang, mata } from './teknologi'
 
-// --- Alap Mk II: Alap asli utuh, ditambah perlengkapan badai. Tidak ada bagian lama yang diubah
+// --- Alap Mk II: badan, sayap, ekor, dan loreng Alap yang sama, dengan tiga bagian yang diambil dari bangkai kapal mereka (3.2):
+// punggung penyimpan tenaga, sepasang sayap depan, dan cincin nosel. Kacanya licin tanpa baut; yang berbaut hanya penjepit buatan manusia.
 function alap2() {
-  const b = new Builder(), g = jetGeometry(); for (const [k, n] of [['pos', 'position'], ['nrm', 'normal'], ['soft', 'aSoft'], ['mat', 'aMat']] as const) b[k].push(...(g.getAttribute(n).array as Float32Array))
-  // punggung berisi bahan bakar tambahan
-  b.loft([ring(0, 1.0, -2.6, 0.3, 0.2, 10), ring(0, 1.08, -1.4, 0.5, 0.44, 10), ring(0, 1.02, 2.4, 0.46, 0.4, 10), ring(0, 0.7, 5.6, 0.16, 0.2, 10)], B.Badan)
+  const b = new Builder(), g = jetGeometry(), P = g.getAttribute('position'), T = g.getAttribute('aMat'), kaca = (r: Ruas[], n = 10, m = B.Toska) => licinkan(b, licin(r, n), m)
+  // Alap asli, tanpa nosel lamanya
+  for (let i = 0; i < P.count; i += 3) { if (T.getX(i) === 3 && P.getZ(i) > 6) continue; for (let k = i; k < i + 3; k++) { b.pos.push(P.getX(k), P.getY(k), P.getZ(k)); for (const [d, n] of [['nrm', 'normal'], ['soft', 'aSoft']] as const) { const q = g.getAttribute(n); b[d].push(q.getX(k), q.getY(k), q.getZ(k)) } b.mat.push(T.getX(i)) } }
+  // 1. punggung: satu taring kaca dari belakang kanopi sampai di antara kedua sirip, dengan dua jendela sarang amber
+  kaca([[0, 0.86, -2.3, 0.05, 0.04], [0, 1.02, -1.7, 0.3, 0.22], [0, 1.16, -0.6, 0.52, 0.4], [0, 1.2, 1.2, 0.6, 0.46], [0, 1.12, 3.2, 0.52, 0.42], [0, 1.02, 5.2, 0.34, 0.34], [0, 1.2, 7, 0.17, 0.22], [0, 1.62, 8.6, 0.03, 0.04]], 12)
+  for (const s of [-1, 1]) licinkan(b, new THREE.SphereGeometry(1, 14, 8).scale(0.16, 0.24, 1.9).translate(0.5 * s, 1.26, 1.1), B.Sarang)
+  // penjepit logam berbaut yang menahan kaca itu di badan Alap
+  for (const z of [-0.9, 1.1, 3.1, 4.7]) { const w = z < 0 ? 0.56 : z < 2 ? 0.66 : z < 4 ? 0.6 : 0.46, h = z < 0 ? 1.58 : z < 2 ? 1.72 : z < 4 ? 1.62 : 1.44; for (const s of [-1, 1]) { plate(b, [w * s * 1.3, 0.72, z - 0.1], [w * s * 1.3, 0.72, z + 0.1], [w * s * 0.92, h - 0.24, z - 0.1], [w * s * 0.92, h - 0.24, z + 0.1], [1, 0.3 * s, 0], 0.05, 0.05, B.Logam); plate(b, [w * s * 0.92, h - 0.24, z - 0.1], [w * s * 0.92, h - 0.24, z + 0.1], [0, h, z - 0.1], [0, h, z + 0.1], [0.4 * s, 1, 0], 0.05, 0.05, B.Logam); box(b, w * s * 1.36, 0.68, z, 0.18, 0.12, 0.34, B.Bingkai) } }
   for (const s of [-1, 1]) {
-    // sayap depan kecil dan bahu sayap yang memanjang: pegangan di angin kencang
-    plate(b, [1.75 * s, 0.5, -3.4], [1.75 * s, 0.5, -2.1], [3.7 * s, 0.75, -2.5], [3.7 * s, 0.75, -1.7], ATAS, 0.1, 0.04, B.Aksen); plate(b, [1.0 * s, 0.42, -6.2], [1.6 * s, 0.42, -1.9], [1.25 * s, 0.42, -5.2], [2.35 * s, 0.4, -1.6], ATAS, 0.08, 0.04, B.Badan)
-    b.loft([ring(1.62 * s, 0.98, -1.6, 0.05, 0.05, 8), ring(1.6 * s, 0.98, -0.6, 0.42, 0.34, 8), ring(1.45 * s, 0.95, 3.2, 0.42, 0.34, 8), ring(1.35 * s, 0.85, 4.6, 0.08, 0.1, 8)], B.Badan)
-    // misil di ujung sayap, dan batang penangkal petir di tepi belakang
-    misil(b, 6.66 * s, 0.3, 1.2, 3.1); for (const x of [3.4, 4.4, 5.4]) plate(b, [x * s, 0.33, 4.3], [(x + 0.05) * s, 0.33, 4.3], [x * s, 0.33, 5.25], [(x + 0.03) * s, 0.33, 5.25], ATAS, 0.03, 0.02, B.Gelap)
-    b.loft([ring(1.1 * s, 0, 8.24, 0.42, 0.42, 10), ring(1.1 * s, 0, 8.36, 0.38, 0.38, 10)], B.Semburan)
+    // 2. sayap depan: taring kecil melengkung ke atas, keluar dari dudukan logam
+    kaca([[1.7 * s, 0.5, -2.75, 0.12, 0.5], [2.4 * s, 0.54, -2.6, 0.09, 0.52], [3.2 * s, 0.68, -2.2, 0.07, 0.42], [3.9 * s, 0.98, -1.6, 0.05, 0.27], [4.35 * s, 1.42, -0.95, 0.02, 0.06]].map(([x, y, z, tebal, panjang]) => [x, y, z, panjang, tebal] as Ruas), 10); box(b, 1.72 * s, 0.34, -2.72, 0.36, 0.34, 1.35, B.Logam); for (const q of [-0.5, 0.5]) box(b, 1.93 * s, 0.42, -2.72 + q, 0.08, 0.16, 0.16, B.Bingkai)
+    // 3. nosel: cincin kaca yang tumbuh dari badan mesin, bermulut tiga taring, sarang amber di dalamnya
+    b.loft([ring(1.1 * s, 0, 6.5, 0.86, 0.86, 12), ring(1.1 * s, 0, 6.95, 0.9, 0.9, 12)], B.Logam); for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; box(b, 1.1 * s + Math.cos(a) * 0.9, Math.sin(a) * 0.9 - 0.05, 6.72, 0.13, 0.1, 0.22, B.Bingkai) }
+    { const n = 14, L = (z: number, r: number, m = 1): V[] => ring(1.1 * s, 0, z, r * m, r * m, n), t = new Builder(); t.loft([L(6.9, 0.84), L(7.3, 0.92), L(7.8, 0.84), L(8.15, 0.7)], B.Toska); for (let i = 0; i < t.nrm.length; i++) t.nrm[i] = t.soft[i]; tempel(b, t, new THREE.Matrix4()) }
+    for (let i = 0; i < 3; i++) { const a = Math.PI / 2 + (i / 3) * Math.PI * 2, c = Math.cos(a), d = Math.sin(a), p = (r: number, z: number, w: number): Ruas => [1.1 * s + c * r, d * r, z, w, 0.09]; kaca([p(0.74, 7.6, 0.2), p(0.8, 8.2, 0.24), p(0.76, 8.8, 0.15), p(0.6, 9.4, 0.02)], 8) }
+    b.loft([ring(1.1 * s, 0, 8.1, 0.6, 0.6, 12), ring(1.1 * s, 0, 8.2, 0.56, 0.56, 12)], B.Sarang); b.loft([ring(1.1 * s, 0, 8.18, 0.36, 0.36, 10), ring(1.1 * s, 0, 8.26, 0.32, 0.32, 10)], B.Lampu)
+    // urat amber: tenaga mengalir dari punggung ke nosel dan ke sayap depan
+    const urat = (t: V[]) => licinkan(b, tabung(t, 0.055, 5), B.Semburan); urat([[0.4 * s, 1.12, 4.4], [0.75 * s, 0.92, 5.2], [1.05 * s, 0.86, 6.1], [1.1 * s, 0.94, 6.95]]); urat([[0.42 * s, 1.06, -0.9], [0.9 * s, 0.98, -1.5], [1.35 * s, 0.86, -2.2], [1.72 * s, 0.7, -2.6]])
+    // perlengkapan manusia: insang di bahu, permukaan kendali bersegmen, misil ujung sayap, penangkal petir
+    insang(b, 1.5 * s, 0.9, 0.2, 0.62, 1.7, 5); bilah(b, [2.4 * s, 0.37, 4.3], [6 * s, 0.31, 4.4], 3, 0.42, B.Logam); misil(b, 6.66 * s, 0.3, 1.2, 3.1); for (const x of [3.05, 4.25, 5.45]) plate(b, [x * s, 0.33, 4.8], [(x + 0.05) * s, 0.33, 4.8], [x * s, 0.33, 5.5], [(x + 0.03) * s, 0.33, 5.5], ATAS, 0.03, 0.02, B.Gelap)
   }
+  mata(b, 0, -0.72, -6.4, 0.34); antena(b, 0, -0.66, 0.6, -0.42)
   return b.geometry()
 }
-/** loreng Alap yang sama persis, dengan pita amber di bahu sayap */
-export const ALAP2: Rancangan = { geo: alap2, mesin: [[-1.1, 0, 8.2, 0.56], [1.1, 0, 8.2, 0.56]], ujung: [6.66, 0.3, 3.8], lampu: [-3.0, 0.02, 1.0, 2.3], cat: { aksen: EKOR.bayu, kedua: '#3b5a7a', kanopi: `col = ${nada('#f3c54f', 't + 0.3')};`,
+/** loreng Alap yang sama, sambungan panel bergerigi, dan dua pita amber di sayap */
+export const ALAP2: Rancangan = { geo: alap2, mesin: [[-1.1, 0, 8.4, 0.56], [1.1, 0, 8.4, 0.56]], ujung: [6.66, 0.3, 3.8], lampu: [-1.2, -0.12, 1.05, 2.25], cat: { aksen: EKOR.bayu, kedua: '#3b5a7a', kanopi: `col = ${nada('#f3c54f', 't + 0.3')};`,
   badan: `vec4 q = textureLod(uBrush, mat2(0.8, 0.6, -0.6, 0.8) * vec2(op.x + op.y * 0.9, op.z * 0.62) / 44.0 + 0.13, 0.0); bool pucat = q.b + (q.g - 0.5) * 0.3 > 0.5;
     col = pucat ? ramp(${warna('#4d4b66')}, ${warna('#8e8aa3')}, ${warna('#d6cfd8')}, ${warna('#f4eeee')}, t) : ramp(${warna('#37364f')}, ${warna('#55536d')}, ${warna('#6f6d88')}, ${warna('#8f8ca4')}, t); if (N.y < -0.25) col = ramp(${warna('#37364f')}, ${warna('#55536d')}, ${warna('#6f6d88')}, ${warna('#a5a1b5')}, t + 0.7);
+    ${GERIGI([-7.2, -4.9, 1.2, 4.9], '2.5')}
     if (ax > 2.6 && ax < 6.6 && op.y > 0.2 && op.y < 0.6) { float u = ax + op.z * 0.5; if (abs(u - 5.6) < 0.2 || abs(u - 6.25) < 0.1) col = ${nada(EKOR.bayu, 't + 0.2')}; }` } }
 function warna(h: string) { const n = parseInt(h.slice(1), 16); return `vec3(${[n >> 16, (n >> 8) & 255, n & 255].map(v => (v / 255).toFixed(3)).join(',')})` }
 

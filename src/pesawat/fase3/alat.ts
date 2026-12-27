@@ -6,18 +6,18 @@ import { soloOutline } from '../../jet'
 import { kacaBening } from '../cat'
 import { Builder, plate, ring, type V } from '../../shape'
 
-export enum B { Badan, Aksen, Lampu, Logam, Putih, Kaca, Kedua, Bingkai, Gelap, Ban, Semburan }
+export enum B { Badan, Aksen, Lampu, Logam, Putih, Kaca, Kedua, Bingkai, Gelap, Ban, Semburan, Toska, Sarang }
 export type U = Uniforms & Record<string, THREE.IUniform>
 export const ATAS: V = [0, 1, 0], SAMPING: V = [1, 0, 0]
 /** empat nada dari satu warna dasar */
 const nada = (hex: string, t = 't') => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)), k = (a: number, d: number, e: number, w = 0) => '#' + [r * a, g * d, b * e].map((v, i) => Math.min(255, Math.round(v + ([255, 246, 226][i] - v) * w)).toString(16).padStart(2, '0')).join(''); return `ramp(${c(k(0.42, 0.36, 0.5))}, ${c(k(0.7, 0.62, 0.7))}, ${c(hex)}, ${c(k(1, 1, 1, 0.4))}, ${t})` }
 export { nada }
 
-export interface Cat { /** GLSL untuk badan: isi `col`; tersedia op, on = arah bidang di badan, N = arah di dunia, t, ax = |x|, b = kuas */ badan: string; aksen: string; kedua: string; putih?: string; /** GLSL tambahan di atas warna kedua, misalnya garis geladak */ garis?: string; /** GLSL pengganti untuk bahan Lampu, misalnya kanopi amber Alap */ kanopi?: string }
+export interface Cat { /** GLSL untuk badan: isi `col`; tersedia op, on = arah bidang di badan, N = arah di dunia, t, ax = |x|, b = kuas */ badan: string; aksen: string; kedua: string; putih?: string; /** GLSL tambahan di atas warna kedua, misalnya garis geladak */ garis?: string; /** GLSL pengganti untuk bahan Lampu, misalnya kanopi amber Alap */ kanopi?: string; /** fungsi GLSL tambahan */ fungsi?: string }
 export function catBaru(u: U, p: Cat) {
   return new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: u,
     vertexShader: COMMON + /* glsl */ `in float aMat; out vec3 op, on, n, wp; flat out float m; void main(){ op = position; m = aMat; on = normal; n = normalize(mat3(modelMatrix) * normal); wp = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0); }`,
-    fragmentShader: COMMON + FRAG + /* glsl */ `in vec3 op, on, n, wp; flat in float m; out vec4 o;
+    fragmentShader: COMMON + FRAG + /* glsl */ `in vec3 op, on, n, wp; flat in float m; out vec4 o; ${p.fungsi ?? ''}
     void main(){
       vec3 N = normalize(n), V = normalize(uCam - wp), col; float t = (dot(N, L) * 0.6 + 0.4 + 0.18 * N.y) * 3.0 - 0.1, ax = abs(op.x); vec4 b = textureLod(uBrush, vec2(op.x + op.y * 0.9, op.z * 0.62) / 34.0 + 0.13, 0.0);
       if (m < 0.5) { ${p.badan} }
@@ -30,7 +30,9 @@ export function catBaru(u: U, p: Cat) {
       else if (m < 7.5) col = ${nada('#c0a288')};
       else if (m < 8.5) col = ramp(${c('#171328')}, ${c('#241d38')}, ${c('#372b48')}, ${c('#4d3d58')}, t);
       else if (m < 9.5) col = ramp(${c('#2b1c30')}, ${c('#402b3d')}, ${c('#5f434d')}, ${c('#80605f')}, t);
-      else col = ${hot('#ffb03a')};
+      else if (m < 10.5) col = ${hot('#ffb03a')};
+      else if (m < 11.5) { ${TOSKA} }
+      else ${SARANG('(abs(on.x) > 0.6 ? op.zy : op.xz)', '0.34')}
       o = vec4(col, 1.0);
     }` })
 }

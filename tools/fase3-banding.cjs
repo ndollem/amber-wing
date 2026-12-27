@@ -1,0 +1,5 @@
+// Foto satu sudut untuk pembanding sebelum dan sesudah: node tools/fase3-banding.cjs <folder> <awalan> id ...
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), [out, awal, ...ids] = process.argv.slice(2)
+const SUDUT = { 'walet-tinggi': [0.75, 0.3], hana: [2.6, 0.38], truk: [0.55, 0.14], meridian: [0.6, 0.42], alap2: [2.5, 0.5], 'walet-serbu': [0.65, 0.22] }
+;(async () => { const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files'] }), p = await b.newPage(); p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => m.type() === 'error' && console.log(m.text().slice(0, 1500))); await p.goto('file://' + path.join(__dirname, '../dist-fase3/fase3.html')); await p.waitForSelector('body[data-ready]')
+  for (const id of ids) fs.writeFileSync(`${out}/${awal}-${id}.png`, Buffer.from((await p.evaluate(([i, y, k]) => window.potret(i, y, k, 640, 360, 1.3), [id, ...SUDUT[id]])).split(',')[1], 'base64')); await b.close() })()
