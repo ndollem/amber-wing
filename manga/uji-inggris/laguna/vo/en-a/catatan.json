@@ -1,0 +1,35 @@
+{
+ "laguna-en-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Whispered and close. The first quoted line is confused. After a real silence, the second is soft, almost to himself. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "\"What are they doing? It's like... I don't even know what it's like.\" <short pause> For a long time, Bayu didn't answer. <long pause> \"Like they're afraid of waking someone up.\"",
+  "token_masuk": 55,
+  "token_audio": 314,
+  "usd": 0.001912,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001912
+ },
+ "laguna-en-p06": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A low, hushed speaking voice, voiced and clear, not a breathy whisper. Very slow, as if holding the breath, each sentence a little softer. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The hand went still. <short pause> The figure turned. Straight toward the ledge. <short pause> It had no face. <long pause> It didn't attack. It only looked at them. For a very long time.",
+  "token_masuk": 50,
+  "token_audio": 383,
+  "usd": 0.002323,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002323
+ },
+ "laguna-en-p07": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Sudden shock. Very fast and breathless, almost no gaps between sentences, rising to the end. The quoted line is terrified and rushed, never yelling. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Then, behind the village, the sea rose up! <short pause> One ship. Five. Dozens! Rising from the water. All of them facing the same way. <short pause> \"That's the way to the academy. Karam, they're all headed for the academy!\"",
+  "token_masuk": 62,
+  "token_audio": 337,
+  "usd": 0.002053,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002053
+ }
+}

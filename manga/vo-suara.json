@@ -10,6 +10,15 @@
    "nama": "Narator Tenang",
    "suara": "voice_jumhcavhs7v1",
    "deskripsi": "Narator pria, penutur asli bahasa Indonesia, dengan nada rendah dan artikulasi jernih. Pembawaannya tenang dan terasa dekat dengan pendengar."
+  },
+  "en-a": {
+   "nama": "Narator Tenang, berbahasa Inggris",
+   "suara": "voice_jumhcavhs7v1"
+  },
+  "en-b": {
+   "nama": "Narator dokumenter Inggris",
+   "suara": "en-gb-storyteller-4",
+   "deskripsi": "56-year-old Nature Documentary Narrator from Bristol. Voice is deep, velvety, and unhurried."
   }
  }
 }
