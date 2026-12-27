@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Lima bidikan tenda dan api unggun 3.1 dirapikan lagi lewat kode: tangan Cole membawa bayangan aslinya, anggukan Zainab dan berdirinya Bayu dikecilkan supaya puncak kepalanya utuh, ujung jari Bayu tidak terpotong, dan celana Hana bersih.
 - Delapan bidikan pembuka 3.2 dirapikan lewat kode: bangkai di kacamata Sekar, tong dan sup, dayung, Cole yang berjalan, tangan dan bayangannya di lambung, denyut damar, dan palang ikan. Latar di balik potongan kini diisi menurut arah gambar dengan bintik aslinya (`isi_bintik` dan `isi_miring` di `manga/gerak/bantu.py`), juga di halaman cincin.
 - Halaman "Cincin apa?" 3.2 dibetulkan lewat kode (papan ketik di pangkuan Sekar, kotak penerjemah dan kerah Bayu), lalu digerakkan: `gerak-cincin.json`, paruh pertama penutup, menunggu halaman direktur. Hanggar meregang di belakang Bayu yang diam. Teks CX halaman geladak dan gali mengikuti Meridian berpeluncur ganda dan truk bermoncong bulat.
 - Sepuluh bidikan tenda dan api unggun 3.1 dirapikan lewat kode: punggung saat peta digulung, topi dan tali Bayu, tiga kertas, bayangan tangan di peta, anggukan Zainab, uap napas dan jam saku Hana, Bayu yang duduk, kedua tangannya, dan Hana yang membungkuk.
