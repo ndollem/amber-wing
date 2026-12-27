@@ -40,6 +40,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;p
 h2.misi{margin:48px 0 0;padding-top:12px;border-top:2px solid #57547a;font-size:clamp(22px,4.6vw,30px)}
 section{padding-top:24px;scroll-margin-top:8px}section h3{font-size:clamp(20px,4vw,26px);margin:0;color:var(--ink)}
 .banding{display:grid;gap:8px 16px;margin-top:14px;max-width:900px;grid-template-columns:1fr 1fr}.banding img,.banding canvas{border:2px solid var(--ink);image-rendering:pixelated;width:100%;display:block}
+@media(max-width:600px){.banding{grid-template-columns:1fr}}
 section h3 em{font-style:normal;font-size:13px;margin-left:10px;padding:2px 7px;background:var(--gold);color:#1c1e39;vertical-align:middle}
 .cerita{margin:14px 0 6px}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}nav a{padding:10px 12px;background:var(--slab);color:var(--ink);text-decoration:none;border:2px solid #57547a}nav a:focus-visible{outline:3px solid #ff8a5c}
@@ -48,7 +49,7 @@ nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}nav a{padding:10px 12px;
 <body>
 <main>
 <h1>Pesawat Fase 3</h1>
-<p>Enam rancangan diubah sesuai catatanmu, ditandai "Diubah". Belum dipasang di game. Geser gambar untuk memutar.</p>
+<p><a href="#alap2" style="color:var(--gold)">Alap Mk II</a> dirancang ulang. Lima rancangan lain yang diubah ditandai "Diubah". Belum dipasang di game. Geser gambar untuk memutar.</p>
 <div class="stage" id="hero"><canvas></canvas><div class="names"><span>Zainab</span><span>Cole</span><span>Bayu</span><span>Hana</span><span>Mateo</span></div></div>
 <nav id="pintas" aria-label="Pintasan"></nav>
 <div id="daftar"></div>
