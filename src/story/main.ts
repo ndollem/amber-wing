@@ -5,7 +5,7 @@ import { onLang, t, type Key } from '../i18n'
 import { beep } from '../sound'
 import { $, wirePanel } from '../stage'
 import { cutsceneReady, playCutscene } from './cutscene'
-import { dropManga, holding, loadManga, melt, saidInManga, warmManga } from './manga'
+import { dropManga, fetchManga, holding, loadManga, melt, saidInManga, warmManga } from './manga'
 import { BEFORE, MISSIONS, OPEN_ALL, nextMission, phaseOf, type Mission, type MissionStage, type Outcome } from './missions'
 import { emblem, loading, logo } from '../logo'
 import { onBack } from '../kembali'
@@ -88,6 +88,7 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
   function hangar() { let close = () => {}; show('hanggar', () => { close(); const h = makeHangar(button, () => { close(); board() }, signal); close = h.close; return h.nodes }) }
   /** pilih misi: cutscene diputar sendiri pertama kali, sesudahnya lewat tombol di lembar misi */
   async function enter() {
+    await loadManga() // jaringannya mungkin baru kembali
     const first = BEFORE[mission.id], opening = `${mission.id}-buka`; if (!watched(opening) && !(first && !watched(first))) warmManga(opening, true) // selagi dunianya dimuat
     if (!(await open())) return
     if (first && !watched(first)) { setTimeout(() => warmManga(opening), 8000); if (!(await scene(first, !watched(opening) && cutsceneReady(opening)))) return } // bahan pembuka diambil selama Prolog diputar
@@ -114,7 +115,9 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
         row('ms-acts', button(t('story.back'), board), button(t('story.watch'), async () => { if (await scene(`${mission.id}-buka`)) briefing() }), ...(p || watched(`${mission.id}-tutup`) ? [button(t('story.watchEnd'), async () => { if (await scene(`${mission.id}-tutup`)) briefing() })] : []), button(t('story.fly'), () => fly(false, part), 'go'))),
     ])
   }
-  function fly(quick: boolean, from = 0) { if (!watched(`${mission.id}-tutup`)) warmManga(`${mission.id}-tutup`); if (!quick) markFlown(mission.id); stage?.start(level(), quick, from); show('', null) }
+  /** selama terbang: siapkan adegan tengah dan penutup misi ini, lalu unduh pembuka misi berikutnya. Bergiliran, jadi yang lebih dulu diputar juga lebih dulu selesai */
+  async function ahead() { const id = mission.id, next = MISSIONS[MISSIONS.indexOf(mission) + 1]; await warmManga(`${id}-tengah`); if (!watched(`${id}-tutup`)) await warmManga(`${id}-tutup`); if (mission.id === id && next?.load && !watched(`${next.id}-buka`)) await fetchManga(`${next.id}-buka`) }
+  function fly(quick: boolean, from = 0) { void ahead(); if (!quick) markFlown(mission.id); stage?.start(level(), quick, from); show('', null) }
   function pause() {
     if (!flying || !$('ms-hud').classList.contains('on')) return // sesudah finis tidak ada jeda, supaya hasilnya pasti tersimpan
     stage?.pause(true)

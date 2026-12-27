@@ -4,6 +4,14 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Bahan cutscene: disimpan di HP, dan tahan jaringan putus (belum di halaman game)
+- Cutscene yang sudah diunduh disimpan di HP. Diunduh lagi hanya kalau versinya berubah, dan bisa diputar tanpa jaringan.
+- Selama misi, penutup misi itu dan pembuka misi berikutnya diunduh di latar, satu berkas pada satu waktu.
+- Unduhan menampilkan persen dan MB. Kalau lambat atau putus, pemain bisa mencoba lagi, membaca teksnya, atau melewati. Unduhan yang terpotong diteruskan, tidak diulang dari awal.
+- Alamat bahannya satu pengaturan (`VITE_BAHAN`). Bawaannya tetap di samping halaman game.
+- Batas tunggu jaringan tidak berjalan saat HP sibuk menyusun dunia misi. Tadinya di HP lambat cutscene bisa jatuh ke teks walau berkasnya sudah datang.
+- Contoh pemadatan gambar ada di `docs/bahan/`, menunggu penilaian pemilik game. Bahan yang terpasang belum diganti.
+
 ### Cutscene Fase 2
 - Delapan cutscene bergerak Fase 2 terpasang: pembuka dan penutup 2.1 sampai 2.4, diterima pemilik game (sesi manga, f1d7e66).
 - Fase 2 sekarang berjalan terus seperti Fase 1: pembuka langsung masuk ke penerbangan, dan penutup langsung disambung pembuka misi berikutnya. Tiap fase tetap berakhir di layarnya sendiri, jadi 1.5 ditutup layar "Akhir Fase 1" sebelum 2.1.

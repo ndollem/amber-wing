@@ -1,14 +1,13 @@
 // Jam cutscene: mengikuti rekaman narator yang sedang diputar, dan berjalan sendiri di jeda antar rekaman atau kalau suara tidak boleh diputar.
 // Dipakai pemutar lembar (manga.ts) dan pemutar panel bergerak (manga-gerak.ts).
 import { prefs } from '../sound'
+import { get } from './bahan'
 
-/** suara yang sudah diambil lebih awal */
-export const blobs = new Map<string, Promise<Blob>>()
 /** pelankan sampai diam, supaya kalimat narator tidak terpotong kasar */
 const fade = (v: HTMLAudioElement) => { if (v.paused) return; const from = v.volume; let k = 1; const id = setInterval(() => { k -= 0.1; if (k <= 0) { clearInterval(id); v.pause() } else v.volume = from * k }, 30) }
 /** dimuat utuh dulu sebagai blob: melompat ke tengah rekaman gagal kalau servernya tidak mendukung permintaan sebagian */
 export async function sound(src: string, signal: AbortSignal) {
-  const b = await (blobs.get(src) ?? fetch(src, { signal }).then(r => { if (!r.ok) throw new Error(src); return r.blob() }))
+  const b = await get(src)
   const u = URL.createObjectURL(b), v = new Audio(); signal.addEventListener('abort', () => setTimeout(() => URL.revokeObjectURL(u), 2000))
   await new Promise<void>((ok, no) => { v.addEventListener('loadedmetadata', () => ok(), { once: true }); v.onerror = () => no(new Error(src)); v.src = u; v.load() }); return v
 }

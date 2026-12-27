@@ -460,3 +460,12 @@ Totalnya 225 MB, 62 MB di antaranya delapan cutscene baru. Diunduh per adegan.
 **Belum diuji.** HP sungguhan, dan kecocokan suara narator dengan gambarnya di dalam game.
 
 **Batas halaman.** Halaman game hanya boleh berisi 256 MiB (268 MB) dan 512 berkas. Game dengan Fase 1 dan 2 memakai 236 MB, jadi cutscene Fase 3 tidak akan muat tanpa memperkecil gambarnya atau memindahkannya. 65 gambar satuan versi lama sudah dibuang dari halaman; sisa sekitar 300 yang tidak terpakai boleh dibuang kapan saja.
+
+### Bahan cutscene: alamat, simpanan di HP, jaringan, dan contoh pemadatan (2026-12-27)
+**Yang dibuat.** `src/story/bahan.ts`, `tools/jaringan.cjs`, `tools/padatkan.mjs`, `tools/banding-padat.cjs`. Penjelasan dan tabel ukurannya di `docs/bahan/README.md`. Halaman game belum diperbarui, dan bahan yang terpasang belum diganti.
+
+**Diuji.** 18 pemeriksaan jaringan dengan server bahan di alamat lain: tersimpan di HP, server mati, coba lagi, terpotong di tengah, lambat, versi berubah, dan unduhan di latar selama terbang. Prolog sampai Akhir Fase 2 diputar lagi dengan pemuat baru.
+
+**Temuan.** Halaman claude.ai memblokir unduhan dari alamat luar. Versi "setia" (selisih warna paling banyak 2 dari 255) mengecilkan gambar dari 200 menjadi 118 MB, jadi Fase 3 bisa muat tanpa alamat luar.
+
+**Belum diuji.** HP sungguhan: simpanan di aplikasi Claude, dan kelancaran terbang saat mengunduh di jaringan seluler.

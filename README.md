@@ -27,6 +27,8 @@ Mode cerita: tombol "Cerita" di layar judul. Fase 1 (misi 1.1 sampai 1.5) bisa d
 
 Cutscene manga: jalankan `python3 tools/ambil-manga.py` sebelum `npm run build`. Tanpa itu, cutscene tampil sebagai teks. Rinciannya di `docs/tugas/G1-misi.md`.
 
+Bahan cutscene (alamat, simpanan di HP, jaringan, pemadatan): `docs/bahan/README.md`. Ujinya `node tools/jaringan.cjs <dir>`.
+
 Tombol kembali HP: tiap mode mendaftarkan satu langkah mundurnya lewat `onBack` di `src/kembali.ts`. Ujinya `node tools/misi.cjs <dir> kembali baru`.
 
 Alur cerita: `node tools/putaran.cjs <dir> <id|en> [ganti]` memainkan Prolog sampai penutup 1.5 sekali jalan (`FASE=2` = dari 1.5 sampai Akhir Fase 2) dan mencatat semua kalimatnya. `node tools/ulang.mjs [daftar-cutscene.json]` mencari kalimat yang berulang antara radio, lembar misi, dan cutscene.

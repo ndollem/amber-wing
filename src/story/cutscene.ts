@@ -20,6 +20,10 @@ export interface CutsceneHost {
   free: boolean
   /** true = adegan lain langsung menyusul: gambar terakhirnya ditahan sampai adegan itu mulai */
   stay?: boolean
+  /** adegan ini punya pengganti sendiri di permainan: kalau bahannya gagal, langsung ditolak */
+  strict?: boolean
+  /** sama dengan tombol Lewati */
+  skip: () => void
 }
 /** kembalikan janji yang selesai saat adegan habis, atau null kalau adegan ini belum punya halaman. Janji yang ditolak = adegan diulang sebagai teks */
 export type CutscenePlayer = (host: CutsceneHost) => Promise<void> | null
@@ -63,7 +67,7 @@ export function playCutscene(id: CutsceneId, layer: HTMLElement, life: AbortSign
       layer.addEventListener('pointerdown', () => { clearTimeout(timer); timer = window.setTimeout(end, HOLD) }, { signal })
       for (const e of ['pointerup', 'pointercancel']) layer.addEventListener(e, () => clearTimeout(timer), { signal })
     }
-    const host = { id, root, signal, free, stay }, inner = new AbortController(); signal.addEventListener('abort', () => inner.abort())
+    const host = { id, root, signal, free, stay, strict, skip: end }, inner = new AbortController(); signal.addEventListener('abort', () => inner.abort())
     // pemutar yang gagal (berkas tidak termuat) tidak boleh menghilangkan adegannya
     ;(player({ ...host, signal: inner.signal })?.catch((e: { heard?: string[] }) => { if (signal.aborted) return; inner.abort(); if (strict) { good = false; return } root.replaceChildren(); root.className = 'cs-root'; return standIn(host, e?.heard) }) ?? standIn(host)).then(end, end)
   })

@@ -297,3 +297,8 @@ canvas.hg-sheet { position: absolute; inset: 0; width: 100%; height: 100%; image
 .ms-finger[hidden] { display: none }
 @keyframes ms-geser { from { transform: translateX(-46px) } to { transform: translateX(46px) } }
 @media (prefers-reduced-motion: reduce) { .ms-finger { animation: none } }
+
+/* unduhan cutscene: kemajuan, dan pilihan kalau jaringannya bermasalah */
+.mg-wait .mg-bar { display: block; width: min(260px, 60vw); height: 6px; margin: 8px auto 0; background: linear-gradient(to right, #ffd766 var(--isi, 0%), #f6e7d840 var(--isi, 0%)) } .mg-wait:not(:has(span:not(:empty))) { display: none }
+.mg-net { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); width: min(460px, 88vw); box-sizing: border-box; padding: 14px 16px; background: #1c1e39f2; border: 2px solid #ffd766; text-align: center; font-size: 15px } .mg-net[hidden], .mg-net button[hidden] { display: none } .mg-net p { margin: 0 0 12px }
+.mg-row { display: flex; gap: 8px; justify-content: center } .mode-cerita .mg-net button { position: static; min-height: 48px; padding: 6px 14px; background: #3b3853; font-size: 14px } .mode-cerita .mg-net button.go { background: #2fae6a; color: #fff; font-weight: 700 }

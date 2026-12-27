@@ -8,7 +8,7 @@ Membaca manga/daftar-cutscene.json dari branch sesi manga, tanpa mengubah apa pu
   menulis `"gerak": "manga/fase-N/<nama>/gerak.json"` dan `siap`, atau kalau namanya disebut di --gerak (untuk mencoba yang belum ditandai).
 - --uji: untuk menguji pemutar. Lembar atau suara yang belum ada diganti tiruan, dan adegannya ditandai siap. Nama yang tidak ada di daftar (misalnya 2.1-tengah) dibuatkan paket gerak tiruan. Pakai hanya dengan --ke dist/manga, jangan diterbitkan."""
 from concurrent.futures import ThreadPoolExecutor
-import argparse, io, json, math, os, shutil, subprocess, sys
+import argparse, hashlib, io, json, math, os, shutil, subprocess, sys
 from PIL import Image, ImageDraw
 
 p = argparse.ArgumentParser(); p.add_argument('--dari', default='origin/claude/dazzling-ritchie-0w5tpo'); p.add_argument('--ke', default='public/manga'); p.add_argument('--tajam', action='store_true'); p.add_argument('--gerak', nargs='*', default=[]); p.add_argument('--lembar', action='store_true'); p.add_argument('--uji', nargs='*', default=[]); a = p.parse_args()
@@ -96,6 +96,8 @@ for nama, c in d['cutscene'].items():
 for nama in a.uji:
     if nama not in d['cutscene']: x, n = paket_tiruan(nama); d['cutscene'][nama] = {'siap': True, 'lama': 15, 'gambar': [], 'audio': [], 'panel': [], 'paket': x}; berat += n; jumlah += 1
 if not (a.lembar or a.uji): d['cutscene'] = {k: c for k, c in d['cutscene'].items() if c['siap']}  # yang belum siap tidak usah ikut: berat dan spoiler
+# versi tiap berkas: game menyimpannya di HP, dan mengunduh ulang hanya yang sidik jarinya berubah
+d['bahan'] = {f'manga/{os.path.relpath(f, ke)}': [hashlib.sha256(isi).hexdigest(), len(isi)] for r, _, ff in sorted(os.walk(ke)) for f in sorted(os.path.join(r, x) for x in ff) for isi in [open(f, 'rb').read()]}
 json.dump(d, open(os.path.join(ke, 'daftar-cutscene.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 siap = [k for k, c in d['cutscene'].items() if c['siap']]
 print(f"siap: {', '.join(siap) or 'belum ada, game memakai teks'}. {jumlah} berkas, {berat / 1e6:.1f} MB ke {a.ke}")

@@ -5,7 +5,8 @@ import { hush } from '../sound'
 import { setCutscenePlayer, type CutsceneHost } from './cutscene'
 import { LINES, type Code } from './naskah.gen'
 import { spokenIn } from './ucapan'
-import { prepareGerak, showGerak, warmGerak } from './manga-gerak'
+import { at, readList, type Versi } from './bahan'
+import { fetchGerak, prepareGerak, showGerak, warmGerak } from './manga-gerak'
 import { late, makeClock, sound } from './manga-jam'
 import { covers, panelAt, shotAt, subtitleAt, type Daftar, type Panel, type Titik } from './manga-kamera'
 
@@ -15,18 +16,21 @@ let list: Daftar | null = null
 /** baca daftarnya sekali; tanpa daftar (atau dibuka dari berkas lokal) semua adegan memakai teks */
 export async function loadManga() {
   if (list) return
-  try { const r = await fetch(LIST); if (!r.ok) return; const d = await r.json() as Daftar; if (d.versi === 1) { list = d; const at = (id: string) => { const a = d.cutscene[id]; return a?.siap && (a.paket || !a.gerak) ? a : null }; setCutscenePlayer(h => { const a = at(h.id); return !a ? null : a.paket ? showGerak(h, a.paket) : show(h, d) }, id => !!at(id)) } } catch { /* pakai teks */ }
+  const d = await readList<Daftar & { bahan?: Versi }>(LIST); if (d?.versi !== 1) return
+  list = d; const at = (id: string) => { const a = d.cutscene[id]; return a?.siap && (a.paket || !a.gerak) ? a : null }; setCutscenePlayer(h => { const a = at(h.id); return !a ? null : a.paket ? showGerak(h, a.paket) : show(h, d) }, id => !!at(id))
 }
 
+/** unduh ke HP saja, untuk adegan yang masih jauh. Selesai saat semuanya ada */
+export const fetchManga = async (id: string) => { const a = list?.cutscene[id]; if (a?.siap && a.paket) await fetchGerak(a.paket) }
 /** siapkan adegan yang akan diputar: ambil bahannya. soon = sebentar lagi, jadi mesin gambarnya juga disiapkan */
-export const warmManga = (id: string, soon = false) => { const a = list?.cutscene[id]; if (a?.siap && a.paket) void warmGerak(a.paket).then(() => { if (soon) prepareGerak(a.paket!).catch(() => {}) }) }
+export const warmManga = (id: string, soon = false) => { const a = list?.cutscene[id]; if (!a?.siap || !a.paket) return Promise.resolve(); if (soon) prepareGerak(a.paket).catch(() => {}); return warmGerak(a.paket) }
 export { dropGerak as dropManga, holding, melt } from './manga-gerak'
 
 /** baris radio ini sudah diucapkan di adegan itu, jadi tidak perlu terdengar dua kali */
 export const saidInManga = (id: string, code: Code) => { const a = list?.cutscene[id]; return !!a && spokenIn(LINES[code][1], a.panel.flatMap(p => p.subtitle.map(s => s.id))) }
 
 const url = (png: string) => png.replace(/\.png$/, '.webp')
-const image = (src: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(src)); i.src = src })
+const image = (src: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(src)); i.src = at(src) })
 /** lembar berisi banyak panel, dibuka satu per satu */
 async function show({ id, root, signal, free }: CutsceneHost, d: Daftar) {
   const a = d.cutscene[id], canvas = document.createElement('canvas'), text = document.createElement('p'), title = document.createElement('p'), g = canvas.getContext('2d')!
