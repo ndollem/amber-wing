@@ -71,7 +71,7 @@ def mendarat():
         dl = .42 * b; [K.garis([(x + b * u, y), (x + b * u, y + 9)], (168, 120, 112), 1.3) for u in (.08, .5, .92)]; K.isi([(x, y - h * .5), (x + b, y - h * .5), (x + b, y), (x, y)], (190, 118, 80)); K.isi([(x + b * .3, y - h * .42), (x + b * .5, y - h * .42), (x + b * .5, y), (x + b * .3, y)], (128, 78, 74)); q = [(x - 2, y - h * .45), (x + dl * .55, y - h * 1.05), (x + b - dl * .3, y - h * 1.05), (x + b + 2, y - h * .45)]; K.isi(q, (214, 136, 74)); K.garis([(x + dl * .55 + 2, y - h * .8), (x + b - dl * .3, y - h * .8)], (188, 112, 72), .8); K.garis([*q, q[0]], (255, 226, 142), 1.1)
     K.garis([(1120, 854), (1236, 854)], (156, 104, 98), 1.6)
     for i in range(6): K.garis([(1124 + i * 19, 865 + (i % 3) * 3), (1136 + i * 19, 865 + (i % 3) * 3)], (214, 152, 104), 1)
-    K.jadi(); return a
+    K.jadi(); g = (asal.astype(int).sum(2) < 260) & (yy > 857) & (yy < 892) & (xx > 1100) & (xx < 1245); a[g] = asal[g]; return a  # sirip jet tetap di depan air
 def akhir():
     """panel 3: bayangan melintang di pipi Raka dihapus"""
     a = np.array(Image.open(f'{D}/halaman-armada-akhir.png').convert('RGB')); f = a.astype(int); t = f.sum(2); m = daerah([(1222, 683), (1250, 682), (1272, 686), (1300, 706), (1314, 722), (1318, 736), (1310, 748), (1298, 748), (1268, 714), (1240, 696), (1222, 691)]) & (t > 235) & (t < 455) & (f[..., 0] < 200); m = nd.binary_dilation(m, iterations=2) & (t > 215); kulit = daerah([(1215, 678), (1290, 678), (1322, 735), (1316, 790), (1272, 790), (1256, 730), (1215, 712)]) & (f[..., 0] > 236) & (f[..., 2] < 135) & (f[..., 1] > 140); return mulus(a, m, kulit, 6)
