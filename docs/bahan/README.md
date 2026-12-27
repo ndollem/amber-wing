@@ -28,7 +28,7 @@ Kodenya di `src/story/bahan.ts`. Isi cutscenenya tetap gambar, gerak, dan suara,
 `tools/jaringan.cjs` menjalankan server bahan di alamat lain, lalu memperlambat, memutus, dan mengganti versinya. Cara menyiapkannya ada di awal berkas itu.
 
 ## Pemadatan
-Bahan yang terpasang belum diganti. `node tools/padatkan.mjs <utuh|setia|halus|padat>` menulis ke `padat/<versi>/`, folder terpisah yang tidak ikut ke git. File asli di `public/manga` dan di cabang manga tidak disentuh.
+**Halaman game memakai versi setia**, dipilih pemilik game pada 2026-12-27. Cara membuatnya: `node tools/padatkan.mjs setia`, lalu `npm run halaman`, yang mengganti isi `dist/manga` saja. `node tools/padatkan.mjs <utuh|setia|halus|padat>` menulis ke `padat/<versi>/`, folder terpisah yang tidak ikut ke git. File asli di `public/manga` dan di cabang manga tidak disentuh.
 
 | Gambar (MB) | Asli | Utuh | Setia | Halus | Padat |
 |---|---|---|---|---|---|
@@ -62,4 +62,4 @@ Suara dan data tidak ikut dipadatkan (24 MB). Diukur pada 10 panel yang paling r
 
 Contoh: `banding-wajah.webp`, `banding-garis.webp`, dan `banding-gelap.webp`, diambil di dalam game (`tools/banding-padat.cjs`) lalu diperbesar dua kali. Kolomnya asli, setia, halus.
 
-Saran: **setia**. Warna garis tipis tetap sama, dan tempatnya cukup untuk Fase 3. Pada **halus** dan **padat**, garis tepi biru tua menjadi kecokelatan dan garis jingga tipis memudar, karena WebP bermutu biasa menyimpan warna pada separuh ukuran gambar.
+Kenapa **setia**: warna garis tipis tetap sama, dan tempatnya cukup untuk Fase 3. Pada **halus** dan **padat**, garis tepi biru tua menjadi kecokelatan dan garis jingga tipis memudar, karena WebP bermutu biasa menyimpan warna pada separuh ukuran gambar.

@@ -27,7 +27,7 @@ Mode cerita: tombol "Cerita" di layar judul. Fase 1 (misi 1.1 sampai 1.5) bisa d
 
 Cutscene manga: jalankan `python3 tools/ambil-manga.py` sebelum `npm run build`. Tanpa itu, cutscene tampil sebagai teks. Rinciannya di `docs/tugas/G1-misi.md`.
 
-Bahan cutscene (alamat, simpanan di HP, jaringan, pemadatan): `docs/bahan/README.md`. Ujinya `node tools/jaringan.cjs <dir>`.
+Bahan cutscene (alamat, simpanan di HP, jaringan, pemadatan): `docs/bahan/README.md`. Ujinya `node tools/jaringan.cjs <dir>`. Halaman game dibuat dengan `node tools/padatkan.mjs setia` (sekali, tiap kali bahannya berubah), lalu `npm run halaman`.
 
 Tombol kembali HP: tiap mode mendaftarkan satu langkah mundurnya lewat `onBack` di `src/kembali.ts`. Ujinya `node tools/misi.cjs <dir> kembali baru`.
 

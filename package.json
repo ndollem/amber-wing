@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
-    "pesawat": "tsc --noEmit && vite build -c vite.pesawat.ts"
+    "pesawat": "tsc --noEmit && vite build -c vite.pesawat.ts",
+    "halaman": "npm run build && node tools/pasang-padat.mjs setia"
   },
   "dependencies": {
     "three": "^0.188.0"
