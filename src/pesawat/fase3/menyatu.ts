@@ -12,6 +12,8 @@ export function menyatu(b: Builder, st: Irisan[], mat: number = B.Badan, /** sat
   const at = (i: number, muka: number, j: number) => i * n * 2 + muka * n + j; for (let i = 0; i < semua.length - 1; i++) for (let j = 0; j < n - 1; j++) { const a = at(i, 0, j), c = at(i, 0, j + 1), d = at(i + 1, 0, j), e = at(i + 1, 0, j + 1); idx.push(a, c, d, d, c, e); const p = at(i, 1, j), q = at(i, 1, j + 1), r = at(i + 1, 1, j), s = at(i + 1, 1, j + 1); idx.push(p, r, q, r, s, q) }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); licinkan(b, g, mat)
 }
+/** tutup ujung satu penampang; arah = sisi luar tutupnya (+1 ke kanan) */
+export function tutup(b: Builder, [x, d, k, y, t]: Irisan, s: number, arah: number, mat: number) { const p = PROFIL.map((q): V => [x * s, y + q[1] * t, d + (k - d) * q[0]]), w = [...p, ...PROFIL.slice(1, -1).reverse().map((q): V => [x * s, y + q[2] * t, d + (k - d) * q[0]])]; b.part([arah > 0 ? w.reverse() : w], mat) }
 /** fungsi GLSL depan(x) dan belakang(x) dari penampang yang sama, supaya cat mengikuti tepi sayap persis */
 export const TEPI = (st: Irisan[]) => { const f = (nama: string, k: 1 | 2) => `float ${nama}(float x){ ${st.slice(0, -1).map((s, i) => `if (x < ${st[i + 1][0].toFixed(3)}) return mix(${s[k].toFixed(3)}, ${st[i + 1][k].toFixed(3)}, (x - ${s[0].toFixed(3)}) / ${(st[i + 1][0] - s[0]).toFixed(3)});`).join(' ')} return ${st[st.length - 1][k].toFixed(3)}; }`; return f('depan', 1) + f('belakang', 2) }
 /** nosel datar: dua bibir bergerigi yang bisa menengadah, dinding samping, dan celah api */
