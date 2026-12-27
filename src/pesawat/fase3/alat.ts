@@ -88,11 +88,13 @@ export function lencana(g: THREE.BufferGeometry, u: U, z: number, y: number, bes
 }
 
 /** satu benda: badan bercat, garis tepi, kaca bening, lencana */
-export interface Rancangan { geo: () => THREE.BufferGeometry; kaca?: () => THREE.BufferGeometry; cat: Cat | ((u: U) => THREE.Material); /** z, y, besar, batas lebar lambung */ lampu?: [number, number, number, number?]; /** mulut mesin x, y, z, jari-jari; untuk api di game */ mesin: [number, number, number, number][]; /** ujung sayap kanan */ ujung?: V }
+export interface Rancangan { geo: () => THREE.BufferGeometry; kaca?: () => THREE.BufferGeometry; cat: Cat | ((u: U) => THREE.Material); /** z, y, besar, batas lebar lambung */ lampu?: [number, number, number, number?]; /** mulut mesin x, y, z, jari-jari; untuk api di game */ mesin: [number, number, number, number][]; /** ujung sayap kanan */ ujung?: V; /** bagian yang bergerak: angka yang diatur dari luar, dan fungsi GLSL letak(p) serta arah(v). Angkanya ada di root.userData.gerak */ gerak?: { angka: () => Record<string, THREE.IUniform>; vertex: string; /** GLSL tambahan untuk warna garis tepi; tersedia op */ tepi?: { fungsi: string; isi: string } } }
 const simpan = new Map<Rancangan, { g: THREE.BufferGeometry; k?: THREE.BufferGeometry }>()
 export function bentukDari(r: Rancangan) { let s = simpan.get(r); if (!s) simpan.set(r, s = { g: r.geo(), k: r.kaca?.() }); return s }
 export function rakit(u: U, r: Rancangan) {
-  const { g, k } = bentukDari(r), root = new THREE.Group(); root.add(new THREE.Mesh(g, typeof r.cat === 'function' ? r.cat(u) : catBaru(u, r.cat)), new THREE.Mesh(g, soloOutline(u)))
+  const { g, k } = bentukDari(r), root = new THREE.Group(), angka = r.gerak?.angka(), v = angka ? { ...u, ...angka } : u, kulit = typeof r.cat === 'function' ? r.cat(v) : catBaru(v, r.cat), tepi = soloOutline(v); root.add(new THREE.Mesh(g, kulit), new THREE.Mesh(g, tepi))
+  if (r.gerak) { root.userData.gerak = angka; for (const m of [kulit, tepi] as THREE.ShaderMaterial[]) m.vertexShader = m.vertexShader.replace('void main()', r.gerak.vertex + ' void main()').replaceAll('vec4(position, 1.0)', 'vec4(letak(position), 1.0)').replace('mat3(modelMatrix) * normal', 'mat3(modelMatrix) * arah(normal)').replace('mat3(modelViewMatrix) * aSoft', 'mat3(modelViewMatrix) * arah(aSoft)')
+    const T = r.gerak.tepi; if (T) { tepi.vertexShader = tepi.vertexShader.replace('void main(){', 'out vec3 op; void main(){ op = position;'); tepi.fragmentShader = tepi.fragmentShader.replace('out vec4 o; void main(){', `in vec3 op; out vec4 o; ${T.fungsi} void main(){`).replace(/\}\s*$/, T.isi + ' }') } }
   if (r.lampu) root.add(lencana(g, u, ...r.lampu)); if (k) { const m = new THREE.Mesh(k, kacaBening(u)); m.renderOrder = 2; root.add(m) }
   for (const m of root.children) m.frustumCulled = false; return root
 }
