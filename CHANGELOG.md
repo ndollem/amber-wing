@@ -27,6 +27,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Ukuran petak dunia, jarak kabut, dan cahaya pantul sekarang bisa berbeda per mode. Sandbox tidak berubah: gambar dan angkanya identik dengan build sebelumnya pada 7 situasi uji.
 
 ### Cerita dan dokumen
+- Draf cutscene penyambung Fase 2 ke Fase 3, "Surat Mayor Wulan" (`docs/naskah/vo/3.0-surat.md`).
 - Alap Mk II (3.3): sayap bergerak mengikuti laju, pelat alien yang menahan angin, dan kilatan sebelum Kolektor muncul. Close-up pesawat ditambahkan di 3.1 dan 3.3.
 - `STORY.md`: alasan Alap Mk II punya bagian dari bahan alien, sebelum mesin damar di Fase 4.
 - Teks narator final Fase 3 dalam dua bahasa, 13 cutscene dari 3.1 sampai 3.6 (`docs/naskah/vo/`). Dialog tidak berubah.
