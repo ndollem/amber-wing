@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Halaman fjord 3.2 dibetulkan lewat kode (topi dan kain merah Bayu, kaki Cole, lirikan dan lampu penerjemah Mateo, tali jala), lalu digerakkan menjadi pembuka 3.2 mengikuti rekaman narator. Menunggu penilaian. Alat gerak bersama ada di `manga/gerak/bantu.py`.
 - Halaman tenda dan api unggun 3.1 dibetulkan lewat kode (kotak penerjemah, mata Cole, layar di pergelangannya, baret di seberang api), lalu digerakkan mengikuti rekaman narator. `gerak-tenda.json` adalah cutscene utuh yang menunggu penilaian; `gerak-api.json` paruh kedua penutup, menunggu halaman menggali salju.
 - Teks CX misi 3.2: tiga halaman, 24 panel. Antrean 3.1 diurutkan ulang: tenda dan api lebih dulu, sedangkan geladak, kapten, dan gali menunggu desain baru Meridian, jet Hana, dan truk.
 - Fase 3 dimulai: teks CX untuk dua lembar tokoh baru (Zainab dan Cole; Mateo, Hana, dan Solheim) termasuk kotak penerjemah di telinga, dan teks CX lima halaman 3.1 (48 panel) mengikuti usulan narasinya. Acuan Meridian, jet skuadron, truk, dan peti obat dari sesi desain disimpan di `manga/acuan/fase-3/`.

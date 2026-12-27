@@ -3,57 +3,9 @@
 Titik dalam pixel halaman; waktu T dari vo/tenda.mp3, waktu F dari vo/penutup.mp3. gerak-api.json sengaja tanpa "suara": ia paruh kedua penutup dan menunggu halaman menggali salju."""
 import functools, json, os, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [f'{D}/../../gerak', D]
-import cv2, perbaiki, lapis as lp
-from shapely.geometry import Polygon
-from panel import *
-from rapi import keras
-J = 'jauh'; YY, XX = np.mgrid[0:1024, 0:1536]; BUTIR = (1 + .012 * (((YY // 2 + XX // 2) % 2) * 2 - 1))[..., None]; mulus = perbaiki.mulus; Kuas = perbaiki.Kuas
-def BD(garis, poros, *k, **o): return (garis, poros, dict(kunci=kt(*k), **o) if k else o)
-def telea(a, m, r=3): return cv2.inpaint(a, m.astype(np.uint8), r, cv2.INPAINT_TELEA)
-def ikut_suara(mp3, mulai, lama, ucap, *dasar, y=0., r=0., dt=.1):
-    """kunci dasar ditambah gerak yang mengikuti keras suara, hanya selama ucapan tokoh itu (detik panel)"""
-    v = keras(f'{D}/vo/{mp3}.mp3'); t = np.arange(0, lama + dt, dt); a = np.convolve(np.pad([v[min(len(v) - 1, int((mulai + z) * 20))] for z in t], 1, 'edge'), [.25, .5, .25], 'valid') * np.any([(t >= p) & (t <= q) for p, q in ucap], 0); K = kt(*dasar); T = [q['t'] for q in K]; w = lambda s: np.interp(t, T, [q.get(s, 0) for q in K])
-    return [(round(float(q), 2), dict(x=float(i), y=float(j + y * b), r=float(h + r * b), lengkung='lurus')) for q, i, j, h, b in zip(t, w('x'), w('y'), w('r'), a)]
-def potong(a, q, dalam=8, luar=5, garis=130):
-    """tokoh di dalam garis kasar q, tepinya dicari dari gambarnya (grabCut), lalu garis luar gelapnya diikutkan"""
-    p = lp.poli(UK, q); b = lp.gemuk(p, luar); ys, xs = np.nonzero(b); y0, y1, x0, x1 = max(0, ys.min() - 30), min(1024, ys.max() + 30), max(0, xs.min() - 30), min(1536, xs.max() + 30); m = np.where(lp.kurus(p, dalam), 1, np.where(p, 3, np.where(b, 2, 0))).astype(np.uint8)[y0:y1, x0:x1].copy(); cv2.setRNGSeed(1); cv2.grabCut(a[y0:y1, x0:x1][..., ::-1].copy(), m, None, np.zeros((1, 65)), np.zeros((1, 65)), 4, cv2.GC_INIT_WITH_MASK); r = np.zeros(UK, bool); r[y0:y1, x0:x1] = (m == 1) | (m == 3)
-    r = lp.nd.binary_opening(r, np.ones((3, 3))); r |= lp.gemuk(r, 3) & b & (a.astype(int).sum(2) < garis); lab, _ = lp.nd.label(r); u = np.bincount(lab.ravel()); u[0] = 0; return lp.nd.binary_fill_holes(lab == u.argmax())
-def terus(a, m, arah, n=30, semua=0):
-    """lapisan diteruskan n pixel ke luar tepinya: 'bawah', 'kiri' (dicerminkan), atau 'kanan'"""
-    a, m = a.copy(), m.copy(); ujung = np.nonzero(m.any(1))[0][-1]
-    if arah == 'bawah':  # hanya kolom yang terpotong garis panel, kecuali semua = batas y terendahnya
-        for x in np.nonzero(m[semua:].any(0) if semua else m[ujung - 3:ujung + 1].any(0))[0]: y = 1023 - m[::-1, x].argmax(); z = min(1024, y + 1 + n); a[y:z, x] = a[max(0, y - 2), x]; m[y:z, x] = True
-    else:
-        for y in np.nonzero(m.any(1))[0]:
-            x = m[y].argmax() if arah == 'kiri' else 1535 - m[y, ::-1].argmax(); i = np.arange(1, n + 1); s, t = (x + 3 + i, x + 2 - i) if arah == 'kiri' else (x - 3 - i, x - 2 + i); k = (t >= 0) & (t < 1536); a[y, t[k]] = a[y, s[k].clip(0, 1535)]; m[y, t[k]] = True
-    return a, m
-def salin(c, m, geser):
-    o = c.copy(); sisa = m.copy()
-    for dx, dy in geser: ys, xs = np.nonzero(sisa); y, x = (ys + dy).clip(0, 1023), (xs + dx).clip(0, 1535); ok = ~m[y, x]; o[ys[ok], xs[ok]] = c[y[ok], x[ok]]; sisa[ys[ok], xs[ok]] = False
-    return telea(o, sisa) if sisa.any() else o
-def simpan_besar(L, nama, o, kotak): Image.fromarray(o).save(f'{L}/{nama}.png'); return kotak
-def nyala(k, L, asli, nama, kotak, tinggi=1., n=5, topeng=None):
-    """n gambar api: tiap baris digeser makin besar ke ujung lidahnya, dasarnya diam"""
-    x0, y0, x1, y1 = kotak; h, w = y1 - y0, x1 - x0; y, x = np.mgrid[0:h, 0:w].astype(np.float32); u = 1 - y / h; tepi = np.clip(np.minimum(x, w - 1 - x) / 8, 0, 1) * np.clip(y / 8, 0, 1); out = {}
-    for i in range(n):
-        f = 2 * np.pi * i / n; dx = tinggi * tepi * u * (5 * np.sin(y / 11 + f) + 2.5 * np.sin(x / 9 - 2 * f)); dy = tinggi * tepi * u * 6 * np.sin(x / 13 + f); q = cv2.remap(asli[y0:y1, x0:x1], x + dx, y + dy, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE)
-        if topeng is not None: t = cv2.remap(topeng[y0:y1, x0:x1].astype(np.uint8), x + dx, y + dy, cv2.INTER_NEAREST); q = np.dstack([q, t * 255])
-        Image.fromarray(q).save(f'{L}/{k}-L-{nama}{i}.png'); out[f'{nama}{i}'] = kotak
-    return out
-def NY(nama, lama, dt=.12, n=5):
-    """api yang berganti gambar terus; gambar pertama selalu di bawah supaya tidak ada kedipan kosong"""
-    out = [Lp(f'{nama}0', 0)]
-    for i in range(1, n):
-        K = [(0, dict(a=0))]; t = i * dt
-        while t < lama: K += [(round(t - .005, 3), dict(a=0, lengkung='lurus')), (round(t, 3), dict(a=1, lengkung='lurus')), (round(t + dt, 3), dict(a=1, lengkung='lurus')), (round(t + dt + .005, 3), dict(a=0, lengkung='lurus'))]; t += n * dt
-        out.append(Lp(f'{nama}{i}', 0, kunci=kt(*K)))
-    return out
-def NAIK(lama, awal=0., putaran=2.4, tinggi=90, x=8):
-    """bunga api yang naik dan padam, berulang"""
-    K = [(0, dict(a=0, x=0, y=30))]; t = awal
-    while t < lama: K += [(round(t + .01, 2), dict(a=0, x=0, y=34, lengkung='lurus')), (round(t + .4, 2), dict(a=1, x=x * .3, y=14, lengkung='lurus')), (round(t + putaran * .7, 2), dict(a=.9, x=x, y=34 - tinggi * .75, lengkung='lurus')), (round(t + putaran, 2), dict(a=0, x=x * .6, y=34 - tinggi, lengkung='lurus'))]; t += putaran + .02
-    return kt(*K)
-CH = lambda x, y, jari, kuat, tempo=.4, denyut=.4, warna='#ffc65a', **o: J_('cahaya', x=x - 768, y=y - 512, jari=jari, kuat=kuat, denyut=denyut, tempo=tempo, warna=warna, **o)
+import perbaiki
+from bantu import *
+mulus, Kuas = perbaiki.mulus, perbaiki.Kuas
 
 BENTUK = {
 'T1': [(25, 27), (530, 27), (433, 390), (25, 390)], 'T2': [(552, 27), (1088, 27), (1005, 393), (458, 393)], 'T3': [(1112, 27), (1511, 27), (1511, 391), (1019, 391)], 'T4': [(25, 411), (562, 411), (509, 661), (25, 661)], 'T5': [(587, 411), (967, 411), (913, 662), (530, 662)], 'T6': [(991, 411), (1511, 411), (1511, 661), (935, 661)],
@@ -62,7 +14,6 @@ BENTUK = {
 P, H = {}, {}
 
 # ---------- potongan halaman tenda ----------
-def dasar(k, L, c, panel, **t): return {'latar': simpan(L, f'{k}-L-latar', c, panel, 0), **{n: simpan(L, f'{k}-L-{n}', a, m) for n, (a, m) in t.items()}}
 def badai(k, L, asli, panel, tepi):
     """salju yang ditiup angin dan tali yang lepas"""
     f = asli.astype(int); atas = lp.poli(UK, [(20, 20), (535, 20), (460, 290), (400, 294), (330, 306), (250, 318), (150, 336), (90, 322), (20, 330)]); s = atas & (f.sum(2) > 610) & (f[..., 2] > 150); s = lp.gemuk(s, 1) & atas; lab, _ = lp.nd.label(s); u = np.bincount(lab.ravel()); u[0] = 0; s = (u[lab] > 5) & (u[lab] < 260); tali = lp.poli(UK, [(36, 100), (60, 96), (62, 102), (100, 106), (130, 108), (152, 118), (176, 142), (205, 153), (236, 148), (243, 155), (222, 163), (200, 163), (172, 150), (146, 126), (124, 117), (96, 118), (52, 140), (36, 126)]) & ((f[..., 0] > 120) | (f.sum(2) < 120)); tali = lp.nd.binary_closing(tali & lp.gemuk(tali & (f[..., 0] > 150), 2)); tali &= ~s; c = telea(asli, lp.gemuk(s, 1) | lp.gemuk(tali, 2)); kotak = dasar(k, L, c, panel, tali=(asli, lp.gemuk(tali, 1)))
@@ -165,10 +116,9 @@ URUT_F = [
  ('F7b', 104.5, 110.0, ('larut', .6), [(0, 1.0), (5.5, 1.0)], [], [s_(104.6, 'f9')]),
 ]
 # ---------- isi yang bergerak ----------
-AYUN = lambda lama, r, putaran=2.6, fase=0: kt(*[(round(t, 2), dict(r=float(r * np.sin(2 * np.pi * t / putaran + fase)))) for t in np.arange(0, lama + .3, putaran / 4)])
 def coles(lama, *k): return kt(*[(min(t, lama), dict(r=r, x=x, y=y)) for t, r, x, y in k])
 SAPU = coles(5.5, (0, 5, 8, 6), (.5, 5, 8, 6), (1.1, -3, -4, 0), (1.7, 3, 6, 3), (2.4, -4, -6, -2), (3.1, 0, 0, 0), (3.9, 4, 7, 4), (4.6, -2, -3, 0), (5.5, 0, 0, 0)); SAPU2 = coles(3.1, (0, -1, -2, 0), (.5, 2, 4, 2), (.8, 6, 10, 10), (1.0, -5, -8, -3), (1.6, 0, 0, 0), (3.1, 1, 1, 1))
-def cole_(kode, mulai, lama, ucap, *k): return [Lt(mundur=(1.0, 1.0), badan=[BD([(1222, 30), (1420, 30), (1420, 195), (1340, 195), (1290, 170), (1222, 150)], (1310, 200), *k), BD([(1352, 146), (1420, 142), (1420, 175), (1392, 194), (1362, 192), (1330, 172)], (1318, 150), *ikut_suara('tenda', mulai, lama, ucap, (0, dict(y=-3)), (lama, dict(y=-3)), y=6))]), Lp('lampu', 0, piv=(1157, 0), kunci=AYUN(lama, 3.6)), CH(1140, 150, 90, .22, .6, .3)]
+def cole_(kode, mulai, lama, ucap, *k): return [Lt(mundur=(1.0, 1.0), badan=[BD([(1222, 30), (1420, 30), (1420, 195), (1340, 195), (1290, 170), (1222, 150)], (1310, 200), *k), BD([(1352, 146), (1420, 142), (1420, 175), (1392, 194), (1362, 192), (1330, 172)], (1318, 150), *ikut_suara(f'{D}/vo/tenda.mp3', mulai, lama, ucap, (0, dict(y=-3)), (lama, dict(y=-3)), y=6))]), Lp('lampu', 0, piv=(1157, 0), kunci=AYUN(lama, 3.6)), CH(1140, 150, 90, .22, .6, .3)]
 def bayu_(k): return dict(piv=(262, 1010), kunci=k)
 TEGAK = kt((0, dict(y=17, s=.985)), (.6, dict(y=18, s=.985)), (.86, dict(y=-6, s=1.004, lengkung='cepat')), (1.1, dict(y=0, s=1)), (2.8, dict(y=-1, s=1))); DIAM = kt((0, dict(y=17, s=.985)), (1.6, dict(y=15.5, s=.985)), (3.5, dict(y=17, s=.985)))
 def kertas(datang, x, y, r, pergi): return kt((0, dict(a=0, x=0, y=-26, r=r * .5)), (datang, dict(a=0, x=0, y=-26, r=r * .5)), (datang + .12, dict(a=1, x=0, y=-20, r=r * .4, lengkung='lurus')), (datang + .55, dict(a=1, x=0, y=0, r=0, lengkung='cepat')), (datang + 2.2, dict(a=1, y=-3, r=.8)), (pergi, dict(a=1, y=0, r=0)), (pergi + .3, dict(a=1, x=-10, y=5, r=-r * .2)), (pergi + 1.25, dict(a=1, x=x, y=y, r=r, lengkung='jatuh')), (13.1, dict(a=0, x=x, y=y, r=r)))
@@ -196,7 +146,7 @@ H |= {
 'F3': [Lt(mundur=(1.0, 1.0), badan=[BD([(98, 482), (245, 482), (255, 630), (98, 630)], (150, 640), (0, dict(y=26, r=-8)), (.35, dict(y=26, r=-8)), (.8, dict(y=-3, r=1.5, lengkung='cepat')), (1.3, dict(y=0, r=0)), (2.2, dict(y=4, r=-2)), (3.7, dict(y=1, r=0))), BD([(362, 445), (512, 445), (512, 570), (440, 600), (362, 575)], (395, 600), (0, dict(y=22, r=9)), (.5, dict(y=22, r=9)), (.95, dict(y=-3, r=-2, lengkung='cepat')), (1.4, dict(y=0, r=0)), (2.4, dict(y=3, r=2)), (3.7, dict(y=0, r=0)))]), Lp('kepala', 0, badan=[BD([(265, 440), (310, 440), (312, 482), (268, 482)], (285, 436), gemetar=.8)]), *NY('m', 3.7), *NY('n', 3.7), CH(300, 640, 200, .16, 1.7, .5, '#ff9a3c')],
 'F4': [Lt(mundur=(1.0, 1.0), badan=[BD([(610, 385), (720, 385), (712, 478), (650, 480), (600, 440)], (600, 400), (0, dict(y=0)), (.7, dict(y=5, x=3, r=1.5)), (1.4, dict(y=0, x=0)), (2.1, dict(y=5, x=3, r=1.5)), (2.8, dict(y=0)), (3.3, dict(y=2))), BD([(690, 455), (762, 455), (762, 552), (690, 552)], (725, 500), (0, dict(r=0)), (.75, dict(r=5)), (1.45, dict(r=0)), (2.15, dict(r=5)), (2.85, dict(r=0)), (3.3, dict(r=2)))]), CH(725, 500, 40, .35, .9, .9, '#ffe08a')],
 'F5': [Lt(mundur=(1.0, 1.0)), CH(980, 575, 150, .3, 1.7, .3, '#ff9a3c'), Lp('zainab', 0, piv=(1290, 659), kunci=kt((0, dict(x=-108, y=0)), (.55, dict(x=-108, y=0)), (.8, dict(x=-92, y=-5, r=.6)), (1.05, dict(x=-54, y=0, r=0)), (1.3, dict(x=-54, y=0)), (1.55, dict(x=-34, y=-5, r=.6)), (1.85, dict(x=0, y=0, r=0)), (3.2, dict(x=0, y=0))))],
-'F6': [Lt(mundur=(1.0, 1.0), badan=[BD([(60, 680), (360, 680), (350, 860), (270, 945), (180, 900), (80, 860)], (190, 950), (0, dict(r=-1.5)), (1.6, dict(r=.5)), (3.4, dict(r=-.8)), (5.4, dict(r=0)), (6.0, dict(r=0)), (6.6, dict(r=2, y=3)), (7.6, dict(r=.5)), (9.3, dict(r=0))), BD([(232, 872), (320, 872), (312, 910), (268, 945), (228, 925)], (190, 880), *ikut_suara('penutup', 88.9, 9.3, [(.2, 5.2), (6.0, 9.0)], (0, dict(y=-3.5)), (9.3, dict(y=-3.5)), y=7))]), CH(330, 900, 150, .3, 1.7, .5, '#ff9a3c'), CH(152, 798, 20, .4, .5, .4, '#e8f6e0')],
+'F6': [Lt(mundur=(1.0, 1.0), badan=[BD([(60, 680), (360, 680), (350, 860), (270, 945), (180, 900), (80, 860)], (190, 950), (0, dict(r=-1.5)), (1.6, dict(r=.5)), (3.4, dict(r=-.8)), (5.4, dict(r=0)), (6.0, dict(r=0)), (6.6, dict(r=2, y=3)), (7.6, dict(r=.5)), (9.3, dict(r=0))), BD([(232, 872), (320, 872), (312, 910), (268, 945), (228, 925)], (190, 880), *ikut_suara(f'{D}/vo/penutup.mp3', 88.9, 9.3, [(.2, 5.2), (6.0, 9.0)], (0, dict(y=-3.5)), (9.3, dict(y=-3.5)), y=7))]), CH(330, 900, 150, .3, 1.7, .5, '#ff9a3c'), CH(152, 798, 20, .4, .5, .4, '#e8f6e0')],
 'F7': [Lt(mundur=(1.0, 1.0)), Lp('bayu', 0, piv=(508, 906), kunci=kt((0, dict(x=-8, y=-13, s=1.015)), (.45, dict(x=-8, y=-13, s=1.015)), (1.05, dict(x=0, y=3, s=.995, lengkung='jatuh')), (1.4, dict(x=0, y=0, s=1)), (3.0, dict(x=0, y=0, s=1)))), *NY('api', 3.0), Lp('bunga', 0, kunci=NAIK(3.0, tinggi=60)), CH(822, 850, 130, .35, 1.7, .35, '#ff9a3c')],
 'F7b': [Lt(mundur=(1.0, 1.0)), Lp('bayu', 0), *NY('api', 5.5), Lp('bunga', 0, kunci=NAIK(5.5, tinggi=60)), Lp('bunga', 0, kunci=NAIK(5.5, 1.3, tinggi=60, x=-7)), CH(822, 850, 130, .35, 1.7, .35, '#ff9a3c')],
 'F8': [Lt(mundur=(1.0, 1.0), badan=[BD([(1300, 765), (1396, 775), (1396, 860), (1350, 872), (1310, 850)], (1270, 880), (0, dict(r=0)), (.6, dict(r=0)), (1.0, dict(r=-2.5)), (1.5, dict(r=0)), (1.8, dict(r=-1.8)), (2.4, dict(r=0)), (3.3, dict(r=0)))]), J_('titik', x=1204 - 768, y=906 - 512, jatuh=60, tiap=1.5, warna='#f4d9b8', lonjong=True, besar=1.0), *NY('api', 3.3), CH(1160, 950, 170, .3, 1.7, .4, '#ff9a3c')],

@@ -11261,6 +11261,341 @@
      "ada": true
     }
    ]
+  },
+  "3.2-buka": {
+   "siap": false,
+   "gambar_lengkap": true,
+   "audio_lengkap": true,
+   "gerak": "manga/fase-3/3.2/gerak-buka.json",
+   "waktu_dari_suara": true,
+   "lama": 58.4,
+   "catatan": [
+    "belum disetujui pemilik game"
+   ],
+   "audio": [
+    {
+     "berkas": "manga/fase-3/3.2/vo/pembuka.mp3",
+     "ada": true,
+     "mulai": 0.0
+    }
+   ],
+   "panel": [
+    {
+     "kode": "J1",
+     "mulai": 0,
+     "selesai": 7.3,
+     "subtitle": [
+      {
+       "mulai": 0.25,
+       "id": "Norwegia, malam hari. Air fjord hitam, sehalus kaca.",
+       "en": "Norway, at night. The water of the fjord was black, and smooth as glass."
+      }
+     ]
+    },
+    {
+     "kode": "J2",
+     "mulai": 7.3,
+     "selesai": 11.6,
+     "subtitle": [
+      {
+       "mulai": 7.8,
+       "id": "Di atasnya, aurora bergerak pelan seperti tirai.",
+       "en": "Above it, the aurora moved slowly, like a curtain."
+      }
+     ]
+    },
+    {
+     "kode": "J3",
+     "mulai": 11.6,
+     "selesai": 18.0,
+     "subtitle": [
+      {
+       "mulai": 12.0,
+       "id": "Di tengah air itu mencuat sepotong bangkai kapal Kolektor, setinggi gereja.",
+       "en": "From the middle rose a piece of a Collector ship, as tall as a church."
+      }
+     ]
+    },
+    {
+     "kode": "J3b",
+     "mulai": 18.0,
+     "selesai": 22.9,
+     "subtitle": [
+      {
+       "mulai": 18.5,
+       "id": "Para nelayan sudah mengikatnya dengan jala, supaya tidak hanyut.",
+       "en": "The fishermen had tied it down with their nets, so it wouldn't drift away."
+      }
+     ]
+    },
+    {
+     "kode": "J4",
+     "mulai": 22.9,
+     "selesai": 28.2,
+     "subtitle": [
+      {
+       "mulai": 23.2,
+       "id": "Skuadron itu berdiri di dermaga. Jaraknya terlalu jauh untuk disebut tim.",
+       "en": "The squadron stood on the dock. Too far apart to be called a team."
+      }
+     ]
+    },
+    {
+     "kode": "J5",
+     "mulai": 28.2,
+     "selesai": 34.3,
+     "subtitle": [
+      {
+       "mulai": 28.5,
+       "id": "Mateo menaruh dua mangkuk sup berdampingan, supaya Cole dan Bayu terpaksa mendekat.",
+       "en": "Mateo set two bowls of soup side by side, so that Cole and Bayu would have to come closer."
+      }
+     ]
+    },
+    {
+     "kode": "J6",
+     "mulai": 34.3,
+     "selesai": 38.0,
+     "subtitle": [
+      {
+       "mulai": 34.75,
+       "id": "Cole mengambil mangkuknya, dan kembali ke ujung kiri.",
+       "en": "Cole took his bowl, and went back to the far left."
+      }
+     ]
+    },
+    {
+     "kode": "J8",
+     "mulai": 38.0,
+     "selesai": 41.3,
+     "subtitle": [
+      {
+       "mulai": 38.4,
+       "id": "\"Ya sudah. Setidaknya supnya sama.\"",
+       "en": "\"Oh well. At least they're eating the same soup.\""
+      }
+     ]
+    },
+    {
+     "kode": "J7",
+     "mulai": 41.3,
+     "selesai": 48.6,
+     "subtitle": [
+      {
+       "mulai": 41.6,
+       "id": "Cuma Sekar yang tidak peduli soal jarak.",
+       "en": "Only Sekar didn't care about distance."
+      },
+      {
+       "mulai": 44.45,
+       "id": "Ia menatap bangkai itu, seperti orang yang baru jatuh cinta.",
+       "en": "She gazed at the wreck like someone who had just fallen in love."
+      }
+     ]
+    },
+    {
+     "kode": "J9",
+     "mulai": 48.6,
+     "selesai": 54.2,
+     "subtitle": [
+      {
+       "mulai": 49.35,
+       "id": "\"Nggak ada baut, nggak ada las. Kayak tumbuh, bukan dibuat.\"",
+       "en": "\"No bolts, no welds. It looks like it was grown, not built.\""
+      }
+     ]
+    },
+    {
+     "kode": "J9b",
+     "mulai": 54.2,
+     "selesai": 58.4,
+     "subtitle": [
+      {
+       "mulai": 54.65,
+       "id": "\"Zainab, tolong, aku boleh pegang sebentar saja, ya?\"",
+       "en": "\"Zainab, please, can I touch it, just for a second?\""
+      }
+     ]
+    }
+   ],
+   "gambar": [
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J1-L-atas.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J1-L-bawah.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J1-L-riak.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J2-L-i1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J2-L-i2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J2-L-i3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J2-L-i4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J2-L-i5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J4-L-bayu.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J4-L-cole.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J4-L-hana.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J4-L-mateo.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J4-L-zainab.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J5-L-kanan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J5-L-kiri.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J5-L-uap.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J6-L-cole.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J7-L-k1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J7-L-k2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J7-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J8-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J9-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/J9-L-lengan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/halaman-fjord.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/peta-J1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/peta-J2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/peta-J3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/peta-J4-L-bayu.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/peta-J4-L-cole.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/peta-J4-L-hana.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/peta-J4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/peta-J4-L-mateo.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/peta-J4-L-zainab.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/peta-J5-L-uap.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/peta-J6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/peta-J7-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/peta-J8-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.2/lapisan/peta-J9-L-latar.png",
+     "ada": true
+    }
+   ]
   }
  }
 }
