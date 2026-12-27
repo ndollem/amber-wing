@@ -53,7 +53,7 @@ export function pipit(gear: boolean, kaca = true) {
 }
 
 /** Walet: pengintai ramping, hidung panjang, sayap menyapu ke belakang, satu mesin besar, dua pelampung yang bisa dilipat */
-export function waletGeometry(/** false = tanpa pelampung, dipasang terpisah supaya bisa bergerak (usulan laguna) */ pelampung = true) {
+export function waletGeometry() {
   const b = new Builder()
   b.loft([ring(0, -0.1, -11.4, 0.04, 0.04), ring(0, -0.06, -9.6, 0.36, 0.32), ring(0, 0, -6.8, 0.72, 0.64), ring(0, 0.1, -3.4, 0.98, 0.86), ring(0, 0.1, 1, 1.12, 0.92), ring(0, 0, 5, 0.95, 0.9), ring(0, 0, 7, 0.84, 0.84)], M.Body)
   b.loft([ring(0, 0.6, -8, 0.08, 0.08), ring(0, 0.8, -7, 0.44, 0.44), ring(0, 0.96, -5.6, 0.52, 0.58), ring(0, 0.92, -4.2, 0.42, 0.44), ring(0, 0.8, -2.8, 0.1, 0.14)], M.Amber)
@@ -61,7 +61,7 @@ export function waletGeometry(/** false = tanpa pelampung, dipasang terpisah sup
   for (const s of [-1, 1]) {
     plate(b, [0.9 * s, 0.1, -2.4], [0.9 * s, 0.1, 3.6], [4.4 * s, 0.1, 3], [4.4 * s, 0.1, 5.6], UP, 0.22, 0.1, M.Body); plate(b, [4.4 * s, 0.1, 3], [4.4 * s, 0.1, 5.6], [6.6 * s, 0.35, 5.6], [6.6 * s, 0.35, 6.7], UP, 0.1, 0.05, M.Accent)
     b.loft([ring(1.15 * s, -0.2, -2.2, 0.3, 0.5, 8, 0.6), ring(1.2 * s, -0.2, -0.6, 0.38, 0.56, 8, 0.6), ring(1 * s, -0.1, 3, 0.2, 0.36, 8)], M.Body)
-    if (pelampung) b.loft([ring(1.7 * s, -1.3, -4.6, 0.05, 0.05, 8), ring(1.7 * s, -1.35, -3.4, 0.34, 0.34, 8), ring(1.7 * s, -1.35, 2.4, 0.38, 0.36, 8), ring(1.7 * s, -1.2, 4.8, 0.08, 0.1, 8)], M.White); plate(b, [1.1 * s, -0.4, -1.6], [1.1 * s, -0.4, 0.8], [1.7 * s, -1.1, -1.4], [1.7 * s, -1.1, 0.6], [1, 0, 0], 0.08, 0.08, M.Metal)
+    b.loft([ring(1.7 * s, -1.3, -4.6, 0.05, 0.05, 8), ring(1.7 * s, -1.35, -3.4, 0.34, 0.34, 8), ring(1.7 * s, -1.35, 2.4, 0.38, 0.36, 8), ring(1.7 * s, -1.2, 4.8, 0.08, 0.1, 8)], M.White); plate(b, [1.1 * s, -0.4, -1.6], [1.1 * s, -0.4, 0.8], [1.7 * s, -1.1, -1.4], [1.7 * s, -1.1, 0.6], [1, 0, 0], 0.08, 0.08, M.Metal)
     const f0: V = [0.6 * s, 0.6, 4.2], f1: V = [0.6 * s, 0.6, 7.4], g0: V = [1.9 * s, 3.5, 6.8], g1: V = [1.9 * s, 3.5, 8.3], n: V = [0.95 * s, -0.4, 0]
     plate(b, f0, f1, mix3(f0, g0, 0.7), mix3(f1, g1, 0.7), n, 0.17, 0.13, M.Body); plate(b, mix3(f0, g0, 0.7), mix3(f1, g1, 0.7), g0, g1, n, 0.17, 0.11, M.Accent)
   }
@@ -105,7 +105,7 @@ export const USULAN = {
   pipitParkir: { skin: 'pipit', geo: () => pipit(true, false), engines: [[0, 0.22, 7.4, 0.7]], cold: true, bening: true },
   /** badan dan kaca menyatu, untuk blueprint dan ukuran */
   pipitUtuh: { skin: 'pipit', geo: () => pipit(false), engines: [] },
-  walet: { skin: 'walet', geo: () => waletGeometry(), engines: [[0, 0, 8.4, 0.62]], tip: [6.6, 0.35, 6.2] },
+  walet: { skin: 'walet', geo: waletGeometry, engines: [[0, 0, 8.4, 0.62]], tip: [6.6, 0.35, 6.2] },
   angkut: { skin: 'angkut', geo: () => angkut(true), engines: [] },
   /** untuk misi: baling-balingnya terpisah supaya bisa berputar */
   angkutBadan: { skin: 'angkut', geo: () => angkut(false), engines: [] },

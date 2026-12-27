@@ -2,9 +2,9 @@
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs'), [out, ...pilih] = process.argv.slice(2)
 const W = 640, H = 360, S = {
   'walet-1': ['walet', { t: 0, sudut: 0 }], 'walet-2': ['walet', { t: 1, sudut: 1 }], 'walet-3': ['walet', { t: 2, sudut: 2 }], 'walet-4': ['walet', { t: 3, sudut: 3 }], 'walet-5': ['walet', { t: 4, sudut: 4 }],
-  'walet-depan': ['walet', { t: 4, sudut: 4, yaw: Math.PI, pitch: 0.02, jauh: 23 }], 'walet-kaki': ['walet', { t: 2, sudut: 2, yaw: 2.1, pitch: -0.02, jauh: 15, tuju: [1, 1.6, 0] }], 'walet-samping': ['walet', { t: 3, sudut: 3, yaw: Math.PI / 2, pitch: 0.03 }],
+  'walet-samping': ['walet', { t: 2, sudut: 2, yaw: Math.PI / 2, pitch: 0.02 }], 'walet-depan': ['walet', { t: 4, sudut: 4, yaw: Math.PI, pitch: 0.03, jauh: 20 }], 'walet-bawah': ['walet', { t: 1.5, sudut: 1, yaw: 2.3, pitch: -0.35, jauh: 24 }], 'walet-setengah': ['walet', { t: 0.85, sudut: 1, yaw: 1.9, pitch: -0.1 }],
   'sosok-berdiri': ['sosok', { sudut: 0 }], 'sosok-berjalan': ['sosok', { sudut: 1, pose: { jalan: 1 }, waktu: 4.4 }], 'sosok-merapikan': ['sosok', { sudut: 2, pose: { bungkuk: 1 } }], 'sosok-menoleh': ['sosok', { sudut: 3, pose: { toleh: 0.9 } }], 'sosok-tangan': ['sosok', { sudut: 0, jauh: 5, tuju: [-1.2, 3.1, 0] }],
-  'desa-semua': ['desa', { sudut: 0 }], 'desa-rumah': ['desa', { sudut: 1 }], 'desa-anak': ['desa', { sudut: 2 }], 'desa-titian': ['desa', { sudut: 3 }], 'desa-belakang': ['desa', { sudut: 0, yaw: 2.9, pitch: 0.1, jauh: 170 }],
+  'desa-jauh': ['desa', { sudut: 0 }], 'desa-agak-dekat': ['desa', { sudut: 0, jauh: 230 }],
 }
 ;(async () => {
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files'] }), p = await b.newPage(); p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => m.type() === 'error' && console.log(m.text().slice(0, 1200)))

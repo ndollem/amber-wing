@@ -1,5 +1,5 @@
 // Sosok kaca (Penjaga): sembilan kepala, ramping, tanpa wajah, kaca toska dengan inti amber (docs/CHARACTERS.md bagian 4).
-// Satu mesh per sosok; sendinya digerakkan lewat matriks di shader, jadi empat sosok hanya delapan kali gambar.
+// Satu mesh per sosok; sendinya digerakkan lewat matriks di shader, jadi satu sosok hanya dua kali gambar, atau sekali kalau jauh.
 import * as THREE from 'three'
 import { COMMON, FRAG, HOT_AMBER, c, hot, type Uniforms } from '../glsl'
 import { RES } from '../jet'
@@ -10,10 +10,10 @@ export const TINGGI = 9.6
 const S = { pinggul: 0, dada: 1, kepala: 2, bahu: 3, siku: 5, tangan: 7, jari: 9, paha: 11, lutut: 13, kaki: 15 }, JUMLAH = 17
 const LENGAN = 1.95, HASTA = 1.85, PAHA = 2.45, BETIS = 2.4
 
-function bentuk() {
+function bentuk(jauh: boolean) {
   const pos: number[] = [], nrm: number[] = [], tulang: number[] = [], jenis: number[] = []
-  const isi = (t: number, r: Ruas[], /** 0 kaca gelap, 1 kaca pucat */ k = 0, n = 10) => { const g = licin(r, n).toNonIndexed(), p = g.getAttribute('position'), q = g.getAttribute('normal'); for (let i = 0; i < p.count; i++) { pos.push(p.getX(i), p.getY(i), p.getZ(i)); nrm.push(q.getX(i), q.getY(i), q.getZ(i)); tulang.push(t); jenis.push(k) } }
-  const manik = (t: number, x: number, y: number, z: number, r: number) => isi(t, [[x, y + r, z, r * 0.2], [x, y + r * 0.75, z, r * 0.7], [x, y, z, r], [x, y - r * 0.75, z, r * 0.7], [x, y - r, z, r * 0.2]], 1, 8)
+  const isi = (t: number, r: Ruas[], /** 0 kaca gelap, 1 kaca pucat */ k = 0, n = 10) => { const g = licin(r, jauh ? 5 : n).toNonIndexed(), p = g.getAttribute('position'), q = g.getAttribute('normal'); for (let i = 0; i < p.count; i++) { pos.push(p.getX(i), p.getY(i), p.getZ(i)); nrm.push(q.getX(i), q.getY(i), q.getZ(i)); tulang.push(t); jenis.push(k) } }
+  const manik = (t: number, x: number, y: number, z: number, r: number) => jauh ? undefined : isi(t, [[x, y + r, z, r * 0.2], [x, y + r * 0.75, z, r * 0.7], [x, y, z, r], [x, y - r * 0.75, z, r * 0.7], [x, y - r, z, r * 0.2]], 1, 8)
   // pinggul: mangkuk kecil, pinggangnya sangat ramping
   isi(S.pinggul, [[0, -0.42, 0.02, 0.1, 0.12], [0, -0.28, 0.02, 0.38, 0.27], [0, 0, 0.02, 0.46, 0.31], [0, 0.32, 0, 0.33, 0.24], [0, 0.62, -0.02, 0.23, 0.18], [0, 0.8, -0.02, 0.2, 0.16]], 0, 12)
   // dada seperti tetes air terbalik, bahunya turun
@@ -41,11 +41,11 @@ function bentuk() {
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3)); g.setAttribute('aTulang', new THREE.Float32BufferAttribute(tulang, 1)); g.setAttribute('aJenis', new THREE.Float32BufferAttribute(jenis, 1)); return g
 }
-let geo: THREE.BufferGeometry | undefined
-export const segitigaSosok = () => ((geo ??= bentuk()).getAttribute('position').count / 3) * 2
+const geos: (THREE.BufferGeometry | undefined)[] = [], ambil = (jauh: boolean) => (geos[+jauh] ??= bentuk(jauh))
+export const segitigaSosok = (jauh = false) => (ambil(jauh).getAttribute('position').count / 3) * (jauh ? 1 : 2)
 
-export function sosok(ke: THREE.Object3D, uniforms: Uniforms) {
-  geo ??= bentuk(); const root = new THREE.Group(), j = Array.from({ length: JUMLAH }, () => new THREE.Object3D()), M4 = j.map(() => new THREE.Matrix4()), inti = new THREE.Vector3(), rantai = (induk: number, anak: number, x: number, y: number, z = 0) => { j[anak].position.set(x, y, z); j[induk].add(j[anak]) }
+export function sosok(ke: THREE.Object3D, uniforms: Uniforms, /** untuk dilihat dari jauh: bentuk sama, tanpa manik dan garis tepi */ jauh = false) {
+  const geo = ambil(jauh), root = new THREE.Group(), j = Array.from({ length: JUMLAH }, () => new THREE.Object3D()), M4 = j.map(() => new THREE.Matrix4()), inti = new THREE.Vector3(), rantai = (induk: number, anak: number, x: number, y: number, z = 0) => { j[anak].position.set(x, y, z); j[induk].add(j[anak]) }
   j[0].position.y = PAHA + BETIS + 0.33; root.add(j[0]); rantai(0, S.dada, 0, 0.82); rantai(S.dada, S.kepala, 0, 2.1, 0.03)
   for (const i of [0, 1]) { const s = i ? 1 : -1; rantai(S.dada, S.bahu + i, 0.93 * s, 1.42, 0.02); rantai(S.bahu + i, S.siku + i, 0, -LENGAN); rantai(S.siku + i, S.tangan + i, 0, -HASTA); rantai(S.tangan + i, S.jari + i, 0, -1.02 + 0.0); rantai(0, S.paha + i, 0.24 * s, -0.12); rantai(S.paha + i, S.lutut + i, 0, -PAHA); rantai(S.lutut + i, S.kaki + i, 0, -BETIS) }
   j[S.jari].position.y = j[S.jari + 1].position.y = -1.02 // ruas kedua dibuat relatif terhadap sendi ini
@@ -72,7 +72,7 @@ export function sosok(ke: THREE.Object3D, uniforms: Uniforms) {
   const garis = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: { ...u, uRes: { value: RES } }, side: THREE.BackSide,
     vertexShader: COMMON + /* glsl */ `${V} uniform vec2 uRes; void main(){ mat4 b = uTulang[int(aTulang + 0.5)]; gl_Position = projectionMatrix * modelViewMatrix * b * vec4(position, 1.0); vec2 d = (projectionMatrix * vec4(mat3(modelViewMatrix) * (mat3(b) * normal), 0.0)).xy * uRes; gl_Position.xy += d / max(length(d), 1e-4) * 2.3 * clamp(260.0 / gl_Position.w, 0.0, 1.0) / uRes * gl_Position.w; }`,
     fragmentShader: COMMON + /* glsl */ `out vec4 o; void main(){ o = vec4(${c('#12303f')}, 1.0); }` })
-  for (const m of [kaca, garis]) { const q = new THREE.Mesh(geo, m); q.frustumCulled = false; q.renderOrder = 3; root.add(q) }
+  for (const m of jauh ? [kaca] : [kaca, garis]) { const q = new THREE.Mesh(geo, m); q.frustumCulled = false; q.renderOrder = 3; root.add(q) }
   ke.add(root)
   const balik = new THREE.Matrix4()
   return {

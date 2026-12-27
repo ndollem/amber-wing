@@ -53,32 +53,33 @@ li b{color:var(--gold)}
 <body>
 <main>
 <h1>Laguna, misi 2.3</h1>
-<p>Usulan untuk dinilai, belum dipasang di game. Geser gambar untuk memutar. Bentuk yang disetujui dipakai di game dan di gambar cutscene.</p>
+<p>Usulan kedua, belum dipasang di game. Geser gambar untuk memutar.</p>
 
-<section><div class="head"><h2>Walet mendarat di air</h2><span>Bentuk dan cat Walet tidak berubah</span></div>
+<section><div class="head"><h2>Walet mendarat di air</h2><span>Tanpa kaki. Bentuk saat terbang tidak berubah</span></div>
 <div class="stage" id="walet"><canvas></canvas><b id="angka"></b></div>
 <div id="tahap"></div>
 <div class="kendali"><button type="button" id="main">Putar</button><input id="geser" type="range" min="0" max="400" value="0" aria-label="Tahap pendaratan"></div>
 <p id="ket" aria-live="polite"></p>
-<div class="row"><div><h3>Kenapa masuk akal</h3><ul>
-<li><b>Ski air.</b> Jet Convair Sea Dart sungguh lepas landas dan mendarat memakai ski air pada 1950-an.</li>
-<li><b>Pintu saluran udara.</b> MiG-29 menutup lubang udaranya di landasan kotor dan mengisap lewat kisi di atas. Di sini gunanya menahan cipratan.</li>
-<li><b>Kantong apung.</b> Helikopter laut membawa kantong yang mengembang dengan gas.</li>
-<li><b>Kemudi air.</b> Pesawat apung berbelok di air dengan kemudi kecil di buritan pelampung.</li></ul></div>
-<div><h3>Hitungan kasar</h3><p>Berat Walet diandaikan 6,5 ton. Dua pelampung saja hanya mengangkat sekitar 6 ton, jadi tidak cukup. Dengan kantong menjadi sekitar 15 ton, sehingga Walet terapung dengan kurang dari separuh pelampungnya di dalam air.</p><p>Saat lepas landas urutannya dibalik: kantong kempis, ski turun, jet meluncur, lalu semuanya terlipat.</p></div></div>
-<div class="banding"><figure><img src="docs/laguna/sebelum-2-walet.webp" alt="Sebelum: Walet melayang rendah, pelampungnya tetap menempel"><figcaption>Sebelum</figcaption></figure><figure><img src="docs/laguna/sesudah-2-walet.webp" alt="Sesudah: Walet terapung di atas pelampung yang turun"><figcaption>Sesudah, dari kamera yang sama</figcaption></figure></div></section>
+<div class="row"><div><h3>Kenapa masuk akal</h3><p>Pada 1960-an dan 1970-an, Bell menguji pesawat dengan bantalan karet berlubang di perutnya. Udara yang keluar dari lubang itu membuat pesawat meluncur di atas air, salju, atau lumpur tanpa roda.</p></div>
+<div><h3>Hitungan kasar</h3><p>Berat Walet diandaikan 6,5 ton. Bantalan penuh sanggup mengangkat lebih dari 25 ton, jadi Walet terapung tinggi dan tidak mudah terguling.</p></div></div>
+<h3 style="margin-top:20px">Di dalam misi, dengan kamera dekat dari samping</h3>
+<div class="banding"><figure><img src="docs/laguna/game-1-terbang.webp" alt="1. Terbang"><figcaption>1. Terbang</figcaption></figure><figure><img src="docs/laguna/game-2-mendekat.webp" alt="2. Menggembung sendiri saat mendekati air"><figcaption>2. Menggembung sendiri saat mendekati air</figcaption></figure><figure><img src="docs/laguna/game-3-menyentuh.webp" alt="3. Menyentuh"><figcaption>3. Menyentuh</figcaption></figure><figure><img src="docs/laguna/game-4-melambat.webp" alt="4. Melambat"><figcaption>4. Melambat</figcaption></figure></div></section>
 
-<section><div class="head"><h2>Sosok kaca</h2><span>Penjaga, tanpa senjata</span></div>
-<div class="stage" id="sosok"><canvas></canvas></div><div class="pick" id="pose"></div>
-<div class="row"><ul><li><b>Siluet.</b> Tinggi sembilan kepala, pinggang sangat ramping, bahu turun, kepala licin tanpa wajah.</li><li><b>Sendi.</b> Setiap ruas meruncing dan bertemu di manik kaca kecil.</li></ul><ul><li><b>Tangan.</b> Empat jari panjang beruas dua dan satu ibu jari. Ujungnya menyala saat merapikan damar.</li><li><b>Kaca.</b> Tepinya terang, tengahnya dalam, langit terbias di dalamnya. Inti amber terlihat dari segala arah.</li></ul></div>
-<div class="banding"><figure><img src="docs/laguna/sebelum-4-menoleh.webp" alt="Sebelum: sosok seperti boneka"><figcaption>Sebelum</figcaption></figure><figure><img src="docs/laguna/sesudah-4-menoleh.webp" alt="Sesudah: sosok kaca dengan inti amber"><figcaption>Sesudah, saat ia menoleh</figcaption></figure></div></section>
+<section><div class="head"><h2>Sosok kaca</h2><span>Sudah kamu setujui, tidak diubah</span></div>
+<div class="stage" id="sosok"><canvas></canvas></div><div class="pick" id="pose"></div></section>
 
-<section><div class="head"><h2>Desa di atas air</h2><span>Letak rumah dan titian sama dengan sekarang</span></div>
-<div class="stage" id="desa"><canvas></canvas></div><div class="pick" id="sudut"></div>
-<div class="row"><ul><li><b>Rumah.</b> Dinding papan, atap rumbia atau seng yang melengkung, jendela berdaun, beranda, tangga ke air.</li><li><b>Kehidupan.</b> Jemuran, jala, ikan asin di para-para, perahu cadik.</li></ul><ul><li><b>Damar.</b> Lapisan bening menyelimuti tiap rumah dan menetes ke air. Isinya masih terlihat, seperti serangga di dalam batu amber.</li><li><b>Anak.</b> Kaus biru, celana pendek merah, mata terpejam, tertawa di tengah lompatan.</li></ul></div>
-<div class="banding"><figure><img src="docs/laguna/sebelum-1-desa.webp" alt="Sebelum: desa dari jauh"><figcaption>Sebelum</figcaption></figure><figure><img src="docs/laguna/sesudah-1-desa.webp" alt="Sesudah: desa dari jauh"><figcaption>Sesudah</figcaption></figure><figure><img src="docs/laguna/sebelum-3-anak.webp" alt="Sebelum: sosok dan anak"><figcaption>Sebelum</figcaption></figure><figure><img src="docs/laguna/sesudah-3-anak.webp" alt="Sesudah: sosok merapikan damar di dekat anak"><figcaption>Sesudah</figcaption></figure></div></section>
+<section><div class="head"><h2>Desa, hanya dari jauh</h2><span>Bercak putih di damarnya sudah hilang</span></div>
+<p>Rumah dan anak dari dekat tidak lagi dibuat 3D. Bagian itu digambar sebagai cutscene. Di dalam misi, desanya hanya terlihat dari kejauhan seperti ini.</p>
+<div class="stage" id="desa"><canvas></canvas></div>
+<div class="banding"><figure><img src="docs/laguna/sebelum-1-desa.webp" alt="Sebelum"><figcaption>Sebelum</figcaption></figure><figure><img src="docs/laguna/sesudah-1-desa.webp" alt="Sesudah, dari kamera yang sama"><figcaption>Sesudah, dari kamera yang sama</figcaption></figure></div></section>
 
-<section><h2>Beratnya di HP</h2><p id="berat"></p><p>Diukur di salinan game: gambar di laguna naik dari sekitar 242 ribu menjadi 326 ribu segitiga, dan dari 176 menjadi 214 kali gambar. Itu setara mode bebas, dan hanya selama adegan laguna. Kelancaran di HP asli belum diuji.</p></section>
+<section><h2>Urutan adegannya</h2><ol style="margin-top:10px">
+<li><b>Di dalam misi:</b> kedua Walet mendarat, dilihat dekat dari samping.</li>
+<li><b>Di dalam misi:</b> desa terlihat dari jauh, dari bawah ceruk.</li>
+<li><b>Cutscene:</b> rumah-rumah di dalam damar, anak yang melompat, sosok yang merapikan damar lalu menoleh.</li>
+<li><b>Di dalam misi:</b> armada naik dari laut.</li></ol></section>
+
+<section><h2>Beratnya di HP</h2><p id="berat"></p><p>Diukur di salinan game: saat mendarat beratnya sama dengan sekarang, dan saat desa terlihat naik sekitar 7 persen. Jumlah kali gambarnya malah sedikit berkurang. Belum diuji di HP asli.</p></section>
 </main>
 <script type="module" src="/src/laguna/halaman.ts"></script>
 </body>
