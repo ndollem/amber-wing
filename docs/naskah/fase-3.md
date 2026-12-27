@@ -19,6 +19,7 @@ Spoiler. Cara baca dasar sama dengan `fase-1.md`.
 **Mengajarkan:** celah wajib miring, longsor. **Pesawat:** Walet ketinggian. **Tempat:** Himalaya, celah salju, pagi.
 **Target:** antar kotak obat lewat celah gunung, mendahului konvoi truk di jalan di bawahnya.
 **Jalannya:** babak A terbang beriringan. Babak B Bayu menunggu di mulut celah. Tidak ada tanda jelas kapan harus maju, dan pemain memang dibuat bingung. Babak C longsor dan celah miring.
+**Close-up pesawat:** sesudah pembuka mengenalkan para pilot dan sebelum tenda, jet Zainab, Cole, Mateo, dan Hana diperlihatkan dari dekat, sekitar 3 detik masing-masing. Tanpa narasi, bisa dilewati.
 **Yang tidak bisa dihindari:** longsor selalu terjadi. Ini cerita, bukan kegagalan pemain. Layar hasil tetap "berhasil", dan justru itu yang menyakitkan.
 **Gagal:** menabrak, atau obat rusak karena terlalu banyak senggolan. **Bintang:** tanpa senggolan; celah miring sekali coba.
 
@@ -289,6 +290,8 @@ Saat semua orang memandang Solheim, Sekar menjatuhkan obengnya, memungutnya, dan
 **Mengajarkan:** terbang dalam angin kencang. **Pesawat:** Alap Mk II. **Tempat:** Jepang, di dalam dan di atas topan, puncak Fuji menembus awan.
 **Target:** lindungi pelabuhan evakuasi sampai kapal terakhir berangkat, lalu kawal kereta evakuasi.
 **Jalannya:** angin mendorong jet ke samping. Mata topan adalah satu-satunya tempat tenang. Di tepi peta ada penanda kecil: sebuah desa. Kalau pemain terbang ke sana, Hana sendiri yang memintanya kembali.
+**Alap Mk II:** sayapnya naik saat pelan (belok lebih tajam) dan mendatar saat kencang (lebih cepat, belok lebih lebar). Pelat asing di tepi sayap menyala toska saat angin kencang dan menahan dorongan ke samping. Sesaat sebelum Kolektor muncul, satu kilatan merambat di sayap. Tidak ada tulisan atau ucapan yang menjelaskannya. Pelat ini dilepas lagi sesudah misi ini.
+**Close-up pesawat:** di awal misi, sebelum terbang, sekitar 8 detik: dari moncong, sayap membuka, lalu pelatnya menyala. Tanpa narasi, bisa dilewati.
 **Gagal:** pelabuhan terbungkus. **Bintang:** kereta tidak tersentuh.
 
 ### Buka: ruang rapat Meridian, malam
