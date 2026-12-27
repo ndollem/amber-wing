@@ -1,0 +1,82 @@
+// Alat bersama untuk pesawat dan benda besar Fase 3: bahan cat, kaca bening, dan lencana lampu amber.
+// Hidung -Z, 1 satuan = 1 meter. Pesawat Fase 1 dan 2 (bentuk.ts, cat.ts, jet.ts) tidak disentuh.
+import * as THREE from 'three'
+import { COMMON, FRAG, c, hot, type Uniforms } from '../../glsl'
+import { soloOutline } from '../../jet'
+import { kacaBening } from '../cat'
+import { Builder, plate, ring, type V } from '../../shape'
+
+export enum B { Badan, Aksen, Lampu, Logam, Putih, Kaca, Kedua, Bingkai, Gelap, Ban, Semburan }
+export type U = Uniforms & Record<string, THREE.IUniform>
+export const ATAS: V = [0, 1, 0], SAMPING: V = [1, 0, 0]
+/** empat nada dari satu warna dasar */
+const nada = (hex: string, t = 't') => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)), k = (a: number, d: number, e: number, w = 0) => '#' + [r * a, g * d, b * e].map((v, i) => Math.min(255, Math.round(v + ([255, 246, 226][i] - v) * w)).toString(16).padStart(2, '0')).join(''); return `ramp(${c(k(0.42, 0.36, 0.5))}, ${c(k(0.7, 0.62, 0.7))}, ${c(hex)}, ${c(k(1, 1, 1, 0.4))}, ${t})` }
+export { nada }
+
+export interface Cat { /** GLSL untuk badan: isi `col`; tersedia op, N, t, ax = |x|, b = kuas */ badan: string; aksen: string; kedua: string; putih?: string; /** GLSL tambahan di atas warna kedua, misalnya garis geladak */ garis?: string }
+export function catBaru(u: U, p: Cat) {
+  return new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: u,
+    vertexShader: COMMON + /* glsl */ `in float aMat; out vec3 op, n, wp; flat out float m; void main(){ op = position; m = aMat; n = normalize(mat3(modelMatrix) * normal); wp = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0); }`,
+    fragmentShader: COMMON + FRAG + /* glsl */ `in vec3 op, n, wp; flat in float m; out vec4 o;
+    void main(){
+      vec3 N = normalize(n), V = normalize(uCam - wp), col; float t = (dot(N, L) * 0.6 + 0.4 + 0.18 * N.y) * 3.0 - 0.1, ax = abs(op.x); vec4 b = textureLod(uBrush, vec2(op.x + op.y * 0.9, op.z * 0.62) / 34.0 + 0.13, 0.0);
+      if (m < 0.5) { ${p.badan} }
+      else if (m < 1.5) col = ${nada(p.aksen, 't + 0.2')};
+      else if (m < 2.5) col = ${hot('#ffd98a')};
+      else if (m < 3.5) col = ramp(${c('#23223a')}, ${c('#3a3950')}, ${c('#5d5b74')}, ${c('#8b88a0')}, t);
+      else if (m < 4.5) col = ${p.putih ?? nada('#e6e0e4', 't + 0.2')};
+      else if (m < 5.5) col = ${nada('#b9a1cb', '1.1 + N.y * 1.3')};
+      else if (m < 6.5) { col = ${nada(p.kedua, 't + 0.2')}; ${p.garis ?? ''} }
+      else if (m < 7.5) col = ${nada('#c0a288')};
+      else if (m < 8.5) col = ramp(${c('#171328')}, ${c('#241d38')}, ${c('#372b48')}, ${c('#4d3d58')}, t);
+      else if (m < 9.5) col = ramp(${c('#2b1c30')}, ${c('#402b3d')}, ${c('#5f434d')}, ${c('#80605f')}, t);
+      else col = ${hot('#ffb03a')};
+      o = vec4(col, 1.0);
+    }` })
+}
+
+/** mesin: tabung logam dengan mulut menyala bertingkat */
+export function mesin(b: Builder, x: number, y: number, z: number, r: number, panjang = 1.3, n = 12) {
+  b.loft([ring(x, y, z - panjang, r * 1.18, r * 1.18, n), ring(x, y, z - panjang * 0.4, r * 1.12, r * 1.12, n), ring(x, y, z, r * 0.9, r * 0.9, n)], B.Logam)
+  b.loft([ring(x, y, z - 0.05, r * 0.72, r * 0.72, n), ring(x, y, z + 0.03, r * 0.66, r * 0.66, n)], B.Semburan); b.loft([ring(x, y, z, r * 0.34, r * 0.34, n), ring(x, y, z + 0.06, r * 0.3, r * 0.3, n)], B.Lampu)
+}
+/** kursi dan helm pilot, terlihat dari balik kaca bening */
+export function kokpit(b: Builder, z: number, y: number, k = 1) {
+  b.loft([ring(0, y - 0.35 * k, z + 0.62 * k, 0.3 * k, 0.32 * k, 6, 0.6), ring(0, y + 0.42 * k, z + 0.78 * k, 0.24 * k, 0.46 * k, 6, 0.6)], B.Gelap)
+  b.loft([ring(0, y - 0.1 * k, z - 0.05 * k, 0.32 * k, 0.26 * k, 8), ring(0, y - 0.02 * k, z + 0.42 * k, 0.34 * k, 0.34 * k, 8)], B.Bingkai)
+  b.loft([ring(0, y + 0.44 * k, z - 0.14 * k, 0.1 * k, 0.1 * k, 8), ring(0, y + 0.46 * k, z, 0.25 * k, 0.26 * k, 8), ring(0, y + 0.46 * k, z + 0.2 * k, 0.27 * k, 0.28 * k, 8), ring(0, y + 0.42 * k, z + 0.36 * k, 0.12 * k, 0.12 * k, 8)], B.Aksen)
+}
+export const roda = (b: Builder, x: number, y: number, z: number, r: number, w: number, n = 12) => { const q = (X: number, k: number): V[] => Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2; return [X, y + Math.sin(a) * r * k, z + Math.cos(a) * r * k] }); b.loft([q(x + w, 0.86), q(x + w * 0.6, 1), q(x - w * 0.6, 1), q(x - w, 0.86)], B.Ban); b.loft([q(x + w * 1.1, 0.5), q(x - w * 1.1, 0.5)], B.Bingkai) }
+export const misil = (b: Builder, x: number, y: number, z: number, L = 3) => { b.loft([ring(x, y, z, 0.03, 0.03, 6), ring(x, y, z + 0.5, 0.14, 0.14, 6), ring(x, y, z + L, 0.14, 0.14, 6)], B.Putih); for (const [a, d] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) plate(b, [x + a * 0.1, y + d * 0.1, z + L - 0.7], [x + a * 0.1, y + d * 0.1, z + L], [x + a * 0.42, y + d * 0.42, z + L - 0.25], [x + a * 0.42, y + d * 0.42, z + L], [d, a, 0], 0.03, 0.02, B.Aksen) }
+
+// --- lencana skuadron: lampu minyak amber di cakram gelap, dilukis mengikuti lengkung lambung
+
+const LAMPU = ['....aaa....', '...a...a...', '..a.kkk.a..', '..a.kak.a..', '..akkkkka..', '...kaaak...', '..kaallaak.', '..kallllak.', '..kallllak.', '..kaallaak.', '...kaaak...', '..kkkkkkk..', '...aaaaa...']
+let gambar: THREE.DataTexture | undefined
+function lukisan() {
+  if (gambar) return gambar; const n = 21, d = new Uint8Array(n * n * 4), W: Record<string, number[]> = { a: [255, 176, 58], k: [246, 231, 216], l: [255, 240, 184], g: [43, 39, 67], t: [255, 215, 102] }
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const r = Math.hypot(x - 10, y - 10), q = LAMPU[y - 4]?.[x - 5], w = r > 10.4 ? null : r > 9.2 ? W.t : q && q !== '.' ? W[q] : W.g, i = ((n - 1 - y) * n + x) * 4; if (w) { d[i] = w[0]; d[i + 1] = w[1]; d[i + 2] = w[2]; d[i + 3] = 255 } }
+  gambar = new THREE.DataTexture(d, n, n); gambar.magFilter = gambar.minFilter = THREE.NearestFilter; gambar.needsUpdate = true; return gambar
+}
+/** tempelkan di kedua sisi: z, y pusatnya dan garis tengahnya. Bentuknya dicari dengan menyinari lambung, jadi pas di badan apa pun */
+export function lencana(g: THREE.BufferGeometry, u: U, z: number, y: number, besar: number, /** lebar setengah lambung; sayap dan mesin di luar ini diabaikan */ batas = 1.9) {
+  const n = 7, pos: number[] = [], uv: number[] = [], P = g.getAttribute('position'), t = new THREE.Triangle(), ray = new THREE.Ray(), kena = new THREE.Vector3(), idx: number[] = []
+  const tri: THREE.Triangle[] = []; for (let i = 0; i < P.count; i += 3) { t.a.fromBufferAttribute(P, i); t.b.fromBufferAttribute(P, i + 1); t.c.fromBufferAttribute(P, i + 2); if (Math.min(t.a.z, t.b.z, t.c.z) < z + besar && Math.max(t.a.z, t.b.z, t.c.z) > z - besar) tri.push(t.clone()) }
+  for (const s of [1, -1]) { const dasar = pos.length / 3; let akhir = 0
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const Z = z + (i / (n - 1) - 0.5) * besar, Y = y + (j / (n - 1) - 0.5) * besar; ray.origin.set(s * 60, Y, Z); ray.direction.set(-s, 0, 0); let x = -1e9; for (const q of tri) if (ray.intersectTriangle(q.a, q.b, q.c, false, kena) && kena.x * s < batas) x = Math.max(x, kena.x * s); if (x < -1e8) x = akhir; akhir = x; pos.push(s * (x + 0.035), Y, Z); uv.push(s > 0 ? 1 - i / (n - 1) : i / (n - 1), j / (n - 1)) }
+    for (let j = 0; j < n - 1; j++) for (let i = 0; i < n - 1; i++) { const a = dasar + j * n + i; idx.push(a, a + 1, a + n, a + 1, a + n + 1, a + n) } }
+  const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); q.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); q.setIndex(idx)
+  const m = new THREE.Mesh(q, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: { ...u, uLukis: { value: lukisan() } }, side: THREE.DoubleSide, vertexShader: COMMON + 'in vec2 uv; out vec2 q; void main(){ q = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }'.replace('in vec2 uv; ', ''), fragmentShader: COMMON + FRAG + `uniform sampler2D uLukis; in vec2 q; out vec4 o; void main(){ vec4 k = texture(uLukis, q); if (k.a < 0.5) discard; o = vec4(k.rgb, 1.0); }` })); m.renderOrder = 1; return m
+}
+
+/** satu benda: badan bercat, garis tepi, kaca bening, lencana */
+export interface Rancangan { geo: () => THREE.BufferGeometry; kaca?: () => THREE.BufferGeometry; cat: Cat | ((u: U) => THREE.Material); /** z, y, besar, batas lebar lambung */ lampu?: [number, number, number, number?]; /** mulut mesin x, y, z, jari-jari; untuk api di game */ mesin: [number, number, number, number][]; /** ujung sayap kanan */ ujung?: V }
+const simpan = new Map<Rancangan, { g: THREE.BufferGeometry; k?: THREE.BufferGeometry }>()
+export function bentukDari(r: Rancangan) { let s = simpan.get(r); if (!s) simpan.set(r, s = { g: r.geo(), k: r.kaca?.() }); return s }
+export function rakit(u: U, r: Rancangan) {
+  const { g, k } = bentukDari(r), root = new THREE.Group(); root.add(new THREE.Mesh(g, typeof r.cat === 'function' ? r.cat(u) : catBaru(u, r.cat)), new THREE.Mesh(g, soloOutline(u)))
+  if (r.lampu) root.add(lencana(g, u, ...r.lampu)); if (k) { const m = new THREE.Mesh(k, kacaBening(u)); m.renderOrder = 2; root.add(m) }
+  for (const m of root.children) m.frustumCulled = false; return root
+}
+/** badan dan kaca menyatu, untuk blueprint */
+export function gabung(...l: THREE.BufferGeometry[]) { const o = new THREE.BufferGeometry(); for (const n of ['position', 'normal', 'aSoft', 'aMat']) { const a = l.flatMap(g => [...(g.getAttribute(n).array as Float32Array)]); o.setAttribute(n, new THREE.Float32BufferAttribute(a, n === 'aMat' ? 1 : 3)) } return o }

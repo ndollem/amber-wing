@@ -107,7 +107,7 @@ function build() {
     { id: 'angkut', misi: ['2.2'], terbang: false, geo: () => geoOf(USULAN.angkut), looks: [['1', () => angkut('#cf4a3a')], ['2', () => angkut('#e9a93b')], ['3', () => angkut('#3f93c9')]] },
     { id: 'penjaga', misi: ['2.1', '2.2', '2.3', '2.4'], terbang: false, geo: () => seedGeo(), looks: [['', penjaga]] },
   ]
-  return { list, shoot, blueprint }
+  return { list, shoot, blueprint, U, center }
 }
 
 export interface Stage { cv: HTMLCanvasElement; shot: Shot; seen: boolean; idle: number; dirty: boolean }

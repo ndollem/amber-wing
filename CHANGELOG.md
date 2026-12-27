@@ -4,6 +4,10 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Bentuk pesawat dan benda besar Fase 3 (usulan, belum dipasang di game)
+- Misi 3.1: Walet ketinggian, jet Zainab, Cole, Hana, dan Mateo, kapal induk Meridian, truk konvoi, dan peti obat. Setiap jet skuadron memakai lencana lampu amber sesuai naskah.
+- Halaman yang bisa diputar: `npm run fase3`. Ketetapan, kalimat prompt, dan lembar acuannya di `docs/pesawat/fase-3.md`.
+
 ### Narator bahasa Inggris (untuk dicoba, belum dinilai pemilik game)
 - Kalau game memakai bahasa Inggris, ke-21 cutscene bersuara Inggris dengan subtitle Inggris. Bahasa Indonesia tidak berubah.
 - Gambarnya sama persis. Jam suara Inggris dipetakan ke jam gambar di tiap panel dan kalimat, dan lajunya berubah halus, jadi gerak yang sudah disetujui tidak diubah.

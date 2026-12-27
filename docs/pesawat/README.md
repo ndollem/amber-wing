@@ -1,5 +1,7 @@
 # Bentuk tetap pesawat, Fase 1 dan 2
 
+Fase 3 ada di `fase-3.md`.
+
 **Disetujui pemilik game, 2026-12-24.** Berlaku di game dan di semua gambar cutscene. Selalu sertakan lembar acuannya; jangan menggambar pesawat dari ingatan.
 
 | Pesawat | Misi | Ketetapan | Lembar acuan |
