@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Usulan laguna 2.3</title>
+<meta name="claude:search" content="Design proposal for a lagoon scene in a pixel-art jet game. A seaplane jet lands on water in five steps you can scrub, a tall faceless glass figure with four poses, and a fishing village on stilts encased in amber, each as a 3D model you turn with a finger, with before and after pictures from the game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--ink:#f6e7d8;--dim:#c9bfd0;--gold:#ffd766;--bg:#1c1e39;--slab:#2b2a4a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 ui-monospace,Menlo,Consolas,monospace;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:0 16px 48px}
+h1{font-size:clamp(30px,7vw,48px);line-height:1.05;margin:24px 0 8px;color:var(--gold)}
+h2{font-size:clamp(24px,5vw,34px);line-height:1.1;margin:0;color:var(--gold)}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+section{padding:32px 0 0}
+canvas{display:block;width:100%;image-rendering:pixelated}
+.stage{position:relative;touch-action:pan-y;cursor:grab;border:2px solid var(--ink)}
+.stage>canvas{aspect-ratio:16/9}
+.stage#hero>canvas{aspect-ratio:2.2}
+.names{position:absolute;inset:auto 0 8px;display:flex;justify-content:space-around;pointer-events:none;text-shadow:1px 1px #1c1e39,-1px 1px #1c1e39}
+.row{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:12px}
+@media(min-width:800px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.head{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:10px}
+.head span{color:var(--dim)}
+.pick{display:flex;margin-top:-2px}
+button{flex:1;min-height:44px;font:inherit;color:inherit;background:var(--slab);border:2px solid var(--ink);cursor:pointer}
+button+button{border-left:0}
+button[aria-pressed=true]{background:var(--gold);color:#1c1e39;font-weight:700}
+button:focus-visible{outline:3px solid #ff8a5c;outline-offset:2px}
+.sheet{position:relative;border:2px solid var(--ink)}
+.sheet canvas{image-rendering:auto;aspect-ratio:16/10}
+figure{margin:0}figure img{display:block;width:100%;border:2px solid var(--ink)}
+figcaption{color:var(--dim);font-size:14px;margin-top:4px}
+ul,ol{margin:0;padding-left:1.3em;max-width:68ch}li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid #57547a;vertical-align:top}
+.stage>canvas{aspect-ratio:2}
+@media(max-width:600px){.stage>canvas{aspect-ratio:4/3}}
+.stage b{position:absolute;right:10px;top:8px;font-size:18px;color:var(--gold);text-shadow:1px 1px #1c1e39,-1px 1px #1c1e39,1px -1px #1c1e39;pointer-events:none;font-variant-numeric:tabular-nums}
+.pick{flex-wrap:wrap}.pick button{flex:1 1 130px;margin:0 0 -2px -2px;border-left:2px solid var(--ink)}
+#tahap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:-2px}
+#tahap button{padding:0;display:flex;flex-direction:column}#tahap span{padding:6px 4px;font-size:13px;line-height:1.25}
+#tahap canvas{aspect-ratio:1.6}
+@media(max-width:600px){#tahap span{font-size:11px}}
+.kendali{display:flex;gap:12px;align-items:center;margin:12px 0}.kendali button{flex:0 0 96px}.kendali input{flex:1;height:44px;accent-color:#ffd766;margin:0}
+#ket{min-height:6.2em}#ket b{color:var(--gold)}
+.banding{display:grid;gap:8px 16px;margin-top:16px}@media(min-width:700px){.banding{grid-template-columns:1fr 1fr}}
+.banding img{image-rendering:pixelated}
+li b{color:var(--gold)}
+</style>
+</head>
+<body>
+<main>
+<h1>Laguna, misi 2.3</h1>
+<p>Usulan untuk dinilai, belum dipasang di game. Geser gambar untuk memutar. Bentuk yang disetujui dipakai di game dan di gambar cutscene.</p>
+
+<section><div class="head"><h2>Walet mendarat di air</h2><span>Bentuk dan cat Walet tidak berubah</span></div>
+<div class="stage" id="walet"><canvas></canvas><b id="angka"></b></div>
+<div id="tahap"></div>
+<div class="kendali"><button type="button" id="main">Putar</button><input id="geser" type="range" min="0" max="400" value="0" aria-label="Tahap pendaratan"></div>
+<p id="ket" aria-live="polite"></p>
+<div class="row"><div><h3>Kenapa masuk akal</h3><ul>
+<li><b>Ski air.</b> Jet Convair Sea Dart sungguh lepas landas dan mendarat memakai ski air pada 1950-an.</li>
+<li><b>Pintu saluran udara.</b> MiG-29 menutup lubang udaranya di landasan kotor dan mengisap lewat kisi di atas. Di sini gunanya menahan cipratan.</li>
+<li><b>Kantong apung.</b> Helikopter laut membawa kantong yang mengembang dengan gas.</li>
+<li><b>Kemudi air.</b> Pesawat apung berbelok di air dengan kemudi kecil di buritan pelampung.</li></ul></div>
+<div><h3>Hitungan kasar</h3><p>Berat Walet diandaikan 6,5 ton. Dua pelampung saja hanya mengangkat sekitar 6 ton, jadi tidak cukup. Dengan kantong menjadi sekitar 15 ton, sehingga Walet terapung dengan kurang dari separuh pelampungnya di dalam air.</p><p>Saat lepas landas urutannya dibalik: kantong kempis, ski turun, jet meluncur, lalu semuanya terlipat.</p></div></div>
+<div class="banding"><figure><img src="docs/laguna/sebelum-2-walet.webp" alt="Sebelum: Walet melayang rendah, pelampungnya tetap menempel"><figcaption>Sebelum</figcaption></figure><figure><img src="docs/laguna/sesudah-2-walet.webp" alt="Sesudah: Walet terapung di atas pelampung yang turun"><figcaption>Sesudah, dari kamera yang sama</figcaption></figure></div></section>
+
+<section><div class="head"><h2>Sosok kaca</h2><span>Penjaga, tanpa senjata</span></div>
+<div class="stage" id="sosok"><canvas></canvas></div><div class="pick" id="pose"></div>
+<div class="row"><ul><li><b>Siluet.</b> Tinggi sembilan kepala, pinggang sangat ramping, bahu turun, kepala licin tanpa wajah.</li><li><b>Sendi.</b> Setiap ruas meruncing dan bertemu di manik kaca kecil.</li></ul><ul><li><b>Tangan.</b> Empat jari panjang beruas dua dan satu ibu jari. Ujungnya menyala saat merapikan damar.</li><li><b>Kaca.</b> Tepinya terang, tengahnya dalam, langit terbias di dalamnya. Inti amber terlihat dari segala arah.</li></ul></div>
+<div class="banding"><figure><img src="docs/laguna/sebelum-4-menoleh.webp" alt="Sebelum: sosok seperti boneka"><figcaption>Sebelum</figcaption></figure><figure><img src="docs/laguna/sesudah-4-menoleh.webp" alt="Sesudah: sosok kaca dengan inti amber"><figcaption>Sesudah, saat ia menoleh</figcaption></figure></div></section>
+
+<section><div class="head"><h2>Desa di atas air</h2><span>Letak rumah dan titian sama dengan sekarang</span></div>
+<div class="stage" id="desa"><canvas></canvas></div><div class="pick" id="sudut"></div>
+<div class="row"><ul><li><b>Rumah.</b> Dinding papan, atap rumbia atau seng yang melengkung, jendela berdaun, beranda, tangga ke air.</li><li><b>Kehidupan.</b> Jemuran, jala, ikan asin di para-para, perahu cadik.</li></ul><ul><li><b>Damar.</b> Lapisan bening menyelimuti tiap rumah dan menetes ke air. Isinya masih terlihat, seperti serangga di dalam batu amber.</li><li><b>Anak.</b> Kaus biru, celana pendek merah, mata terpejam, tertawa di tengah lompatan.</li></ul></div>
+<div class="banding"><figure><img src="docs/laguna/sebelum-1-desa.webp" alt="Sebelum: desa dari jauh"><figcaption>Sebelum</figcaption></figure><figure><img src="docs/laguna/sesudah-1-desa.webp" alt="Sesudah: desa dari jauh"><figcaption>Sesudah</figcaption></figure><figure><img src="docs/laguna/sebelum-3-anak.webp" alt="Sebelum: sosok dan anak"><figcaption>Sebelum</figcaption></figure><figure><img src="docs/laguna/sesudah-3-anak.webp" alt="Sesudah: sosok merapikan damar di dekat anak"><figcaption>Sesudah</figcaption></figure></div></section>
+
+<section><h2>Beratnya di HP</h2><p id="berat"></p><p>Diukur di salinan game: gambar di laguna naik dari sekitar 242 ribu menjadi 326 ribu segitiga, dan dari 176 menjadi 214 kali gambar. Itu setara mode bebas, dan hanya selama adegan laguna. Kelancaran di HP asli belum diuji.</p></section>
+</main>
+<script type="module" src="/src/laguna/halaman.ts"></script>
+</body>
+</html>

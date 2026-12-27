@@ -4,6 +4,12 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Usulan laguna 2.3 (belum dipasang di game)
+- Permintaan pemilik game: tunjukkan cara Walet mendarat di air dengan teknologi yang masuk akal, dan perbaiki bentuk alien serta gubuknya, di game maupun cutscene.
+- Walet: pelampung turun, ski air, kantong apung, dan pintu saluran udara, dalam lima tahap. Bentuk dan catnya tidak berubah.
+- Sosok kaca dan desa di atas air dirancang ulang. Damarnya sekarang bening, isinya terlihat.
+- Halaman yang bisa diputar: `npm run laguna`. Penjelasan dan gambar di `docs/laguna/`.
+
 ### Bahan cutscene: disimpan di HP, dan tahan jaringan putus
 - Cutscene yang sudah diunduh disimpan di HP. Diunduh lagi hanya kalau versinya berubah, dan bisa diputar tanpa jaringan.
 - Selama misi, penutup misi itu dan pembuka misi berikutnya diunduh di latar, satu berkas pada satu waktu.

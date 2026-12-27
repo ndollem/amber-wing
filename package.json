@@ -6,6 +6,7 @@
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
     "pesawat": "tsc --noEmit && vite build -c vite.pesawat.ts",
+    "laguna": "tsc --noEmit && vite build -c vite.laguna.ts",
     "halaman": "npm run build && node tools/pasang-padat.mjs setia"
   },
   "dependencies": {

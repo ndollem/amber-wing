@@ -47,6 +47,8 @@ Bahasa Indonesia dan Inggris, mengikuti setelan HP; diganti di panel Suara.
 
 Hanggar (tombol di daftar misi): model 3D, blueprint, dan jumlah penerbangan tiap pesawat. Bentuk Pipit, Walet, dan pesawat angkut ada di `src/pesawat/`, ketetapan dan lembar acuannya di `docs/pesawat/`. `npm run pesawat` membuat halaman peninjauannya, `?mode=cerita&hanggar=1` langsung membukanya di game, `tools/misi.cjs <dir> hanggar` mengujinya.
 
+Usulan laguna misi 2.3 (Walet mendarat di air, sosok kaca, desa di atas air): `npm run laguna`, penjelasan di `docs/laguna/`. Belum dipasang di game.
+
 Logo: `src/logo.ts`, disiapkan `python3 tools/logo.py`, diperiksa `node tools/logo.cjs <dir>`. Tempat dan ukurannya di `docs/LOGO.md`. Ikon aplikasi Android menunggu di `android/ikon/`.
 
 Bangunan pulau dan tabrakannya: `src/bangunan/`, penjelasan di `docs/bangunan/README.md`.
