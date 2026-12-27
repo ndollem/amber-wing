@@ -3,12 +3,12 @@
   "model": "gemini-3.8-flash-lite-tts",
   "suara": "voice_jumhcavhs7v1",
   "gaya": "Tense and hushed. Brisk at first, then softer and slower as the jets touch the water, ending with held breath. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
-  "teks": "Di balik tikungan terakhir, dinding batu itu terbuka. Raka mengerem mendadak. <short pause> Dari perut kedua jet, pelampung turun, dan menyentuh air. Hampir tanpa suara. <short pause> Mereka meluncur ke bawah ceruk tebing, dan bersembunyi di sana. <short pause> Di depan mereka, sebuah laguna. Sunyi sekali.",
-  "token_masuk": 82,
-  "token_audio": 506,
-  "usd": 0.003077,
-  "rekaman_ke": 1,
-  "usd_semua_rekaman": 0.003077
+  "teks": "Di balik tikungan terakhir, dinding batu itu terbuka. Raka mengerem mendadak. <short pause> Dari perut kedua jet, pelampung menggembung, dan menyentuh air. Hampir tanpa suara. <short pause> Mereka meluncur ke bawah ceruk tebing, dan bersembunyi di sana. <short pause> Di depan mereka, sebuah laguna. Sunyi sekali.",
+  "token_masuk": 84,
+  "token_audio": 542,
+  "usd": 0.003294,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.006371
  },
  "tengah-p02": {
   "model": "gemini-3.8-flash-lite-tts",
