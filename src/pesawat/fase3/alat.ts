@@ -13,13 +13,14 @@ export const ATAS: V = [0, 1, 0], SAMPING: V = [1, 0, 0]
 const nada = (hex: string, t = 't') => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)), k = (a: number, d: number, e: number, w = 0) => '#' + [r * a, g * d, b * e].map((v, i) => Math.min(255, Math.round(v + ([255, 246, 226][i] - v) * w)).toString(16).padStart(2, '0')).join(''); return `ramp(${c(k(0.42, 0.36, 0.5))}, ${c(k(0.7, 0.62, 0.7))}, ${c(hex)}, ${c(k(1, 1, 1, 0.4))}, ${t})` }
 export { nada }
 
-export interface Cat { /** GLSL untuk badan: isi `col`; tersedia op, on = arah bidang di badan, N = arah di dunia, t, ax = |x|, b = kuas */ badan: string; aksen: string; kedua: string; putih?: string; /** GLSL tambahan di atas warna kedua, misalnya garis geladak */ garis?: string; /** GLSL pengganti untuk bahan Lampu, misalnya kanopi amber Alap */ kanopi?: string; /** fungsi GLSL tambahan */ fungsi?: string }
+export interface Cat { /** GLSL untuk badan: isi `col`; tersedia op, on = arah bidang di badan, N = arah di dunia, t, ax = |x|, b = kuas */ badan: string; aksen: string; kedua: string; putih?: string; /** GLSL tambahan di atas warna kedua, misalnya garis geladak */ garis?: string; /** GLSL pengganti untuk bahan Lampu, misalnya kanopi amber Alap */ kanopi?: string; /** fungsi GLSL tambahan */ fungsi?: string; /** GLSL paling awal, misalnya bahan khusus yang menulis o lalu selesai */ awal?: string }
 export function catBaru(u: U, p: Cat) {
   return new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: u,
     vertexShader: COMMON + /* glsl */ `in float aMat; out vec3 op, on, n, wp; flat out float m; void main(){ op = position; m = aMat; on = normal; n = normalize(mat3(modelMatrix) * normal); wp = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0); }`,
     fragmentShader: COMMON + FRAG + /* glsl */ `in vec3 op, on, n, wp; flat in float m; out vec4 o; ${p.fungsi ?? ''}
     void main(){
       vec3 N = normalize(n), V = normalize(uCam - wp), col; float t = (dot(N, L) * 0.6 + 0.4 + 0.18 * N.y) * 3.0 - 0.1, ax = abs(op.x); vec4 b = textureLod(uBrush, vec2(op.x + op.y * 0.9, op.z * 0.62) / 34.0 + 0.13, 0.0);
+      ${p.awal ?? ''}
       if (m < 0.5) { ${p.badan} }
       else if (m < 1.5) col = ${nada(p.aksen, 't + 0.2')};
       else if (m < 2.5) { ${p.kanopi ?? `col = ${hot('#ffd98a')};`} }
@@ -93,7 +94,7 @@ const simpan = new Map<Rancangan, { g: THREE.BufferGeometry; k?: THREE.BufferGeo
 export function bentukDari(r: Rancangan) { let s = simpan.get(r); if (!s) simpan.set(r, s = { g: r.geo(), k: r.kaca?.() }); return s }
 export function rakit(u: U, r: Rancangan) {
   const { g, k } = bentukDari(r), root = new THREE.Group(), angka = r.gerak?.angka(), v = angka ? { ...u, ...angka } : u, kulit = typeof r.cat === 'function' ? r.cat(v) : catBaru(v, r.cat), tepi = soloOutline(v); root.add(new THREE.Mesh(g, kulit), new THREE.Mesh(g, tepi))
-  if (r.gerak) { root.userData.gerak = angka; for (const m of [kulit, tepi] as THREE.ShaderMaterial[]) m.vertexShader = m.vertexShader.replace('void main()', r.gerak.vertex + ' void main()').replaceAll('vec4(position, 1.0)', 'vec4(letak(position), 1.0)').replace('mat3(modelMatrix) * normal', 'mat3(modelMatrix) * arah(normal)').replace('mat3(modelViewMatrix) * aSoft', 'mat3(modelViewMatrix) * arah(aSoft)')
+  if (r.gerak) { root.userData.gerak = angka; for (const m of [kulit, tepi] as THREE.ShaderMaterial[]) m.vertexShader = m.vertexShader.replace('void main()', (m === tepi ? '\n#define TEPI\n' : '') + r.gerak.vertex + ' void main()').replaceAll('vec4(position, 1.0)', 'vec4(letak(position), 1.0)').replace('mat3(modelMatrix) * normal', 'mat3(modelMatrix) * arah(normal)').replace('mat3(modelViewMatrix) * aSoft', 'mat3(modelViewMatrix) * arah(aSoft)')
     const T = r.gerak.tepi; if (T) { tepi.vertexShader = tepi.vertexShader.replace('void main(){', 'out vec3 op; void main(){ op = position;'); tepi.fragmentShader = tepi.fragmentShader.replace('out vec4 o; void main(){', `in vec3 op; out vec4 o; ${T.fungsi} void main(){`).replace(/\}\s*$/, T.isi + ' }') } }
   if (r.lampu) root.add(lencana(g, u, ...r.lampu)); if (k) { const m = new THREE.Mesh(k, kacaBening(u)); m.renderOrder = 2; root.add(m) }
   for (const m of root.children) m.frustumCulled = false; return root
