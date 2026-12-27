@@ -1,5 +1,6 @@
 // Aturan misi 2.3 tanpa DOM: menyelinap di bawah radar mengikuti Raka, salam sayap, celah miring, laguna, lalu lari. Bisa diterbangkan pilot uji di Node.
 import * as THREE from 'three'
+import { sikap } from '../../laguna/sikap'
 import { TUNING, type Level } from '../../difficulty'
 import { ALAP, Flight, clamp, damp, lerp, type Input } from '../../flight'
 import { heightAt, smooth } from '../../world'
@@ -14,7 +15,10 @@ export const SEEN = 5
 export const HIDE = { s: LONG - 560, lat: 38 }, AWAY = 7700
 /** titik ulang: s dan arah (1 pergi, -1 pulang) */
 export const FROM: [s: number, dir: 1 | -1][] = [[120, 1], [4900, 1], [8480, 1], [HIDE.s, -1], [10050, -1]]
-export const FILM = { rem: 5, intip: 12, dekat: 20, toleh: 25, armada: 33 }
+/** adegan laguna, detik: kedua Walet terapung, kamera pindah ke desa, cutscene tengah diputar di atasnya (kalau sudah ada), laut mulai terangkat, lepas landas, selesai */
+export const FILM = { apung: 5, rem: 6.2, panel: 11, toleh: 18, armada: 25.4, naik: 28.4 }
+/** besar jet di gambar */
+export const BESAR = 1.75
 /** salam: Raka mulai mengayun di sini, dan pemain boleh menjawab sampai sebelum persimpangan */
 const GREET = 1150, REPLY = 330
 export interface Beam { s: number; amp: number; w: number; ph: number; r: number; dir: 0 | 1 | -1; lat: number; pos: THREE.Vector3 }
@@ -40,8 +44,8 @@ export class Sneak {
   raka = { pos: new THREE.Vector3(), yaw: 0, pitch: 0, bank: 0, burn: 0.3, nod: 0, tilt: 0 }
   hunters = [0, 1, 2].map(() => ({ pos: new THREE.Vector3(), yaw: 0, bank: 0 })); shot: Shot | null = null; next = 0
   film = 0; armada = 0
-  on: { bump?: () => void; crash?: () => void; spotted?: (w: 'radar' | 'sorot') => void; caught?: () => void; rope?: () => void; greet?: (n: number) => void; step?: (n: number) => void; reply?: (n: number) => void; crack?: () => void; through?: () => void; lagoon?: () => void; look?: (k: 'intip' | 'dekat' | 'toleh' | 'armada') => void; run?: () => void; fire?: (s: Shot) => void; dodge?: () => void; bad?: () => void; hit?: () => void; out?: () => void } = {}
-  private told = new Set<string>(); private heal = 0; private from = new THREE.Vector3(); private greetT = 0; private stepT = 0; private rakaS = 0; private lastSpot = -9
+  on: { bump?: () => void; crash?: () => void; spotted?: (w: 'radar' | 'sorot') => void; caught?: () => void; rope?: () => void; greet?: (n: number) => void; step?: (n: number) => void; reply?: (n: number) => void; crack?: () => void; through?: () => void; lagoon?: () => void; /** kembang = sisa bantalan yang masih harus dikempiskan */ run?: (kembang: number) => void; fire?: (s: Shot) => void; dodge?: () => void; bad?: () => void; hit?: () => void; out?: () => void } = {}
+  private told = new Set<string>(); private heal = 0; /** tahap mendarat 0..4 pemain dan Raka, lihat laguna/sikap.ts */ turun: [number, number] = [0, 0]; private from = [0, 1].map(() => ({ pos: new THREE.Vector3(), s: 0, lat: 0 })); private greetT = 0; private stepT = 0; private rakaS = 0; private lastSpot = -9
   constructor(public level: Level) { this.reset() }
 
   get tune() { return TUNING[this.level].sneak }
@@ -57,7 +61,7 @@ export class Sneak {
 
   reset(level = this.level, from = 0) {
     this.level = level; const [s, dir] = FROM[from], f = (this.f = new Flight({ ...FRAME })), p = at(s, dir < 0 && from === 3 ? HIDE.lat : 0)
-    this.phase = 'terbang'; this.t = this.safe = this.seen = this.tilt = this.film = 0; this.hold = this.brake = false; this.slow = 0; this.spot = ''; this.shot = null; this.next = 3.4; this.hp = this.tune.hp; this.dir = dir; this.s = s; this.lat = 0; this.checkpoint = from; this.fork = -1; this.steps = 0; this.armada = dir < 0 ? 1 : 0; this.lastSpot = -9; this.told.clear(); f.slot = f.sheer = true
+    this.phase = 'terbang'; this.t = this.safe = this.seen = this.tilt = this.film = 0; this.turun = [0, 0]; this.hold = this.brake = false; this.slow = 0; this.spot = ''; this.shot = null; this.next = 3.4; this.hp = this.tune.hp; this.dir = dir; this.s = s; this.lat = 0; this.checkpoint = from; this.fork = -1; this.steps = 0; this.armada = dir < 0 ? 1 : 0; this.lastSpot = -9; this.told.clear(); f.slot = f.sheer = true
     if (!from) { this.time = this.worst = this.hits = this.missed = this.dodged = 0; this.replied = [false, false, false] }
     f.pos.set(p.x, 26, p.z); f.yaw = p.yaw + (dir < 0 ? Math.PI : 0); this.road = f.yaw; for (const r of this.ropes) r.hit = false; if (from >= 2) this.told.add('celah1'); this.rakaS = s + dir * 150; this.lead(0); this.chase(0)
   }
@@ -92,7 +96,7 @@ export class Sneak {
     if (this.crack < 420 && this.once('celah' + this.dir)) this.on.crack?.()
     if (this.crack === 1e9 && this.told.has('celah' + this.dir) && (this.s - CRACK.s) * this.dir > CRACK.long && this.once('lewat' + this.dir)) this.on.through?.()
     for (let i = FROM.length - 1; i > this.checkpoint; i--) { const [s, d] = FROM[i]; if (i !== 3 && d === this.dir && (this.s - s) * d >= 0) { this.checkpoint = i; break } }
-    if (this.dir > 0 && this.s > HIDE.s - 260) { this.phase = 'laguna'; this.t = this.film = 0; this.from.copy(f.pos); this.on.lagoon?.() }
+    if (this.dir > 0 && this.s > HIDE.s - 260) { this.phase = 'laguna'; this.t = this.film = 0; this.moor(); this.on.lagoon?.() }
     if (this.dir < 0 && this.s < AWAY) { this.phase = 'selesai'; this.t = 0; if (this.shot) this.shot.live = false; this.on.out?.() }
   }
 
@@ -156,15 +160,26 @@ export class Sneak {
     r.bank = lerp(r.bank, clamp(e * 3, -0.9, 0.9), damp(3.5, dt))
   }
 
-  // --- laguna: kedua Walet mengerem, mendarat di pelampungnya, dan mengintip dari bawah ceruk
+  // --- laguna: bantalan mengembang, kedua Walet mendarat di air, lalu mengintip dari bawah ceruk
+  private moor() { [this.f.pos, this.raka.pos].forEach((p, i) => { const q = locate(p.x, p.z, this.s), a = at(q.s, q.lat), o = this.from[i]; o.s = q.s; o.lat = q.lat; o.pos.set(p.x - a.x, 0, p.z - a.z) }) }
   private play(dt: number) {
-    const { f, raka: r } = this, old = this.film; this.film += dt; const k = smooth(0, FILM.rem, this.film), a = at(lerp(this.from.x === 0 ? HIDE.s : HIDE.s - 260, HIDE.s, 1 - (1 - k) ** 2), HIDE.lat * k), b = at(HIDE.s + 46, HIDE.lat + 30)
-    const oy = f.pos.y; f.pos.set(lerp(this.from.x, a.x, Math.min(1, k * 3)), lerp(this.from.y, 3.2, smooth(0, 0.9, k)) + 0.35 * Math.sin(this.time * 1.3) * k, lerp(this.from.z, a.z, Math.min(1, k * 3))); f.yaw += wrap(a.yaw - f.yaw) * damp(3, dt); f.bank = lerp(f.bank, 0, damp(3, dt)); f.pitch = lerp(f.pitch, f.pos.y < oy - 0.05 ? -0.03 : 0.04, damp(3, dt)); f.speed = 122 * (1 - k); f.burn = 0; f.vel.set(0, 0, 0)
-    r.pos.lerp(v.set(b.x, 3.2 + 0.35 * Math.sin(this.time * 1.2 + 1), b.z), damp(1.3, dt)); r.yaw += wrap(b.yaw - r.yaw) * damp(2, dt); r.bank = lerp(r.bank, 0, damp(3, dt)); r.pitch = r.nod = r.tilt = r.burn = 0; this.tilt = lerp(this.tilt, 0, damp(4, dt)); this.seen = Math.max(0, this.seen - dt)
-    for (const [k, t] of [['intip', FILM.rem], ['dekat', FILM.intip], ['toleh', FILM.dekat], ['armada', FILM.toleh]] as const) if (old < t && this.film >= t) this.on.look?.(k)
-    this.armada = smooth(FILM.toleh, FILM.armada, this.film); if (this.film >= FILM.armada) this.skip()
+    const { f, raka: r } = this; this.film += dt
+    // lepas landas ke arah pulang: meluncur di atas bantalan, terangkat, lalu bantalannya mengempis dan masuk ke badan
+    if (this.film > FILM.armada) {
+      const up = (i: 0 | 1, p: THREE.Vector3, s1: number, lat: number, wait: number) => { const u = clamp((this.film - FILM.armada - wait) / (FILM.naik - FILM.armada - 0.2), 0, 1), a = at(s1 - 25 * u - 150 * u * u, lat), k = (this.turun[i] = 4 - 4 * Math.min(1, u * 1.25)), q = sikap(k); p.set(a.x, q.tinggi * BESAR + 14 * Math.max(0, u - 0.8), a.z); return { yaw: a.yaw + Math.PI, pitch: ((q.angguk + 5 * smooth(0.3, 0.7, u)) * Math.PI) / 180 } }
+      const a = up(0, f.pos, HIDE.s - 20, HIDE.lat, 0.2), b = up(1, r.pos, HIDE.s - 66, HIDE.lat + 26, 0); f.yaw = a.yaw; f.pitch = a.pitch; r.yaw = b.yaw; r.pitch = b.pitch; f.bank = r.bank = 0; f.burn = r.burn = 0.8; this.armada = 1; if (this.film >= FILM.naik) this.skip(); return
+    }
+    // laju awalnya sama dengan laju terbang, lalu direm sampai diam
+    const land = (i: 0 | 1, p: THREE.Vector3, long: number, s1: number, lat1: number) => {
+      const o = this.from[i], u = Math.min(1, this.film / long), way = Math.max(20, s1 - o.s), v0 = Math.min(122 * long, way * 2.9), s = o.s + way * u * u * (3 - 2 * u) + v0 * u * (1 - u) ** 2, a = at(s, lerp(o.lat, lat1, smooth(0, 1, u))), fade = 1 - smooth(0, 1.5, this.film), k = (this.turun[i] = 4 * clamp((this.film - 0.7) / (long - 0.7), 0, 1)), q = sikap(k)
+      const rock = k >= 4 ? 0.12 * Math.sin(this.time * 1.1 + i) : 0, yaw = a.yaw; p.set(a.x + o.pos.x * fade, lerp(p.y, q.tinggi * BESAR + rock, damp(2 + 7 * smooth(0, 2, this.film), dt)), a.z + o.pos.z * fade); return { yaw, pitch: (q.angguk * Math.PI) / 180, speed: q.laju }
+    }
+    const a = land(0, f.pos, FILM.apung, HIDE.s, HIDE.lat), b = land(1, r.pos, FILM.apung - 0.9, HIDE.s + 46, HIDE.lat + 30)
+    f.yaw += wrap(a.yaw - f.yaw) * damp(3, dt); f.bank = lerp(f.bank, 0, damp(3, dt)); f.pitch = lerp(f.pitch, a.pitch, damp(4, dt)); f.speed = a.speed / 3.6; const off = -0.21 * smooth(FILM.apung - 1.8, FILM.apung, this.film); f.burn = off / 0.9; /* mesin diredam: apinya padam */ f.vel.set(0, 0, 0)
+    r.yaw += wrap(b.yaw - r.yaw) * damp(3, dt); r.bank = lerp(r.bank, 0, damp(3, dt)); r.pitch = lerp(r.pitch, b.pitch, damp(4, dt)); r.nod = r.tilt = 0; r.burn = off; this.tilt = lerp(this.tilt, 0, damp(4, dt)); this.seen = Math.max(0, this.seen - dt)
+    this.armada = smooth(FILM.toleh, FILM.armada, this.film)
   }
-  skip() { if (this.phase !== 'laguna') return; const keep = [this.time, this.worst, this.hits, this.missed, this.dodged] as const; this.reset(this.level, 3); [this.time, this.worst, this.hits, this.missed, this.dodged] = keep; this.safe = 1.5; this.on.run?.() }
+  skip() { if (this.phase !== 'laguna') return; const keep = [this.time, this.worst, this.hits, this.missed, this.dodged] as const, k = this.turun[0]; this.reset(this.level, 3); [this.time, this.worst, this.hits, this.missed, this.dodged] = keep; this.safe = 1.5; this.on.run?.(k / 4) }
 
   // --- pulang: tiga kapal mengejar dan bertanya
   private chase(dt: number) {

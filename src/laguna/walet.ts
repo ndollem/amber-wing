@@ -7,24 +7,9 @@ import { USULAN, WALET, M, waletGeometry } from '../pesawat/bentuk'
 import { cat } from '../pesawat/cat'
 import { Builder, plate, ring } from '../shape'
 import { licin, type Ruas } from './loft'
+import { TAHAP, type Sikap } from './sikap'
 
-export interface Sikap { /** bantalan 0 = terlipat rata, 1 = penuh */ kembang: number; /** pintu saluran udara */ pintu: number; /** derajat, hidung naik */ angguk: number; /** titik tengah jet di atas air, meter */ tinggi: number; /** km/jam */ laju: number; /** cipratan 0..1 */ ciprat: number }
-export const TAHAP: { nama: string; ket: string; s: Sikap }[] = [
-  { nama: 'Terbang', ket: 'Bentuknya persis Walet yang sudah kamu setujui. Bantalan karetnya terlipat rata di perut, di bawah panel tipis.', s: { kembang: 0, pintu: 0, angguk: 0, tinggi: 13, laju: 420, ciprat: 0 } },
-  { nama: 'Mendekati air', ket: 'Di ketinggian sekitar 8 meter, pengukur ketinggian memicu bantalan. Udara dari mesin mengisinya mulai dari tengah ke hidung dan ekor. Kedua pelampung ikut terbungkus, dan pintu menutup saluran udara.', s: { kembang: 0.55, pintu: 0.6, angguk: 3, tinggi: 6.2, laju: 260, ciprat: 0 } },
-  { nama: 'Menyentuh', ket: 'Udara keluar lewat ribuan lubang kecil di dasar bantalan. Walet meluncur di atas lapisan udara tipis, jadi tidak terbanting dan tidak tersangkut ombak.', s: { kembang: 1, pintu: 1, angguk: 5, tinggi: 2.25, laju: 200, ciprat: 1 } },
-  { nama: 'Melambat', ket: 'Aliran udara ke lubang dikurangi. Dasar bantalan mulai menggesek air dan mengerem, hidung turun perlahan.', s: { kembang: 1, pintu: 1, angguk: 2, tinggi: 1.85, laju: 70, ciprat: 0.5 } },
-  { nama: 'Terapung', ket: 'Lubangnya menutup dan bantalan menjadi lambung perahu. Badan jet duduk rendah dan stabil, sayapnya sekitar satu setengah meter di atas air.', s: { kembang: 1, pintu: 1, angguk: 0, tinggi: 1.65, laju: 0, ciprat: 0 } },
-]
-const halus = (k: number) => k * k * (3 - 2 * k)
-/** sikap di antara dua tahap; t = 0..4 */
-export function sikap(t: number): Sikap {
-  const i = Math.min(TAHAP.length - 2, Math.max(0, Math.floor(t))), k = Math.min(1, Math.max(0, t - i)), a = TAHAP[i].s, b = TAHAP[i + 1].s, o = {} as Sikap
-  for (const n of Object.keys(a) as (keyof Sikap)[]) o[n] = a[n] + (b[n] - a[n]) * (n === 'tinggi' || n === 'laju' ? k : halus(k))
-  if (i === 0) o.kembang = 0.55 * halus(Math.max(0, (k - 0.45) / 0.55)) // baru terpicu saat sudah rendah
-  if (i === 1) o.ciprat = k > 0.93 ? (k - 0.93) / 0.07 : 0
-  return o
-}
+export { TAHAP, sikap, type Sikap } from './sikap'
 
 /** garis tengah tabung kanan: z, x, y, jari-jari. Kedua pelampung Walet (x 1,7) seluruhnya berada di dalamnya */
 const GARIS: [number, number, number, number][] = [[-8.1, 0.2, -0.62, 0.05], [-7.8, 0.34, -0.72, 0.24], [-7, 0.62, -0.9, 0.42], [-5.8, 1.0, -1.1, 0.56], [-4.4, 1.32, -1.22, 0.65], [-2.6, 1.46, -1.27, 0.69], [0, 1.48, -1.27, 0.7], [2.6, 1.46, -1.25, 0.69], [4.4, 1.36, -1.16, 0.62], [5.8, 1.14, -0.98, 0.47], [6.7, 0.96, -0.82, 0.28], [7, 0.9, -0.76, 0.05]]
@@ -49,10 +34,10 @@ const kisi = (s: number) => { const b = new Builder(); for (let i = 0; i < 4; i+
 const KEMBANG = /* glsl */ `uniform float uKembang; vec3 kembang(vec3 p, out float k){ k = clamp(uKembang * 1.7 - abs(p.z + 0.4) / 7.6 * 0.7, 0.0, 1.0); k = k * k * (3.0 - 2.0 * k); float goyang = sin(uTime * 23.0 + p.z * 1.7) * 0.035 * k * (1.0 - k) * 4.0; return mix(vec3(p.x * 0.4, -0.25 + (p.y + 1.2) * 0.12, p.z * 0.86), p, k + goyang); }`
 
 /** Walet yang bisa mendarat. `atur` memasang semua bagian; letak badan jet digerakkan pemanggilnya */
-export function waletAir(u: Uniforms & Record<string, THREE.IUniform>, warna: string = WALET.bayu) {
+export function waletAir(u: Uniforms & Record<string, THREE.IUniform>, warna: string = WALET.bayu, /** false = hanya bantalan dan pintunya, untuk ditempel ke jet game yang badannya sudah ada */ badan = true) {
   const root = new THREE.Group(), kulit = cat(u, USULAN.walet, warna), tepi = soloOutline(u), geos: THREE.BufferGeometry[] = []
   const pasang = (g: THREE.BufferGeometry, a: THREE.Material = kulit, b: THREE.Material = tepi) => { geos.push(g); const o = new THREE.Group(); o.add(new THREE.Mesh(g, a), new THREE.Mesh(g, b)); for (const m of o.children) m.frustumCulled = false; root.add(o); return o }
-  pasang(waletGeometry())
+  if (badan) pasang(waletGeometry())
   const v = { ...u, uKembang: { value: 0 } }
   const karet = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: v,
     vertexShader: COMMON + KEMBANG + /* glsl */ `out vec3 op, n; void main(){ float k; op = position; n = mat3(modelMatrix) * normal; vec3 p = kembang(position, k); gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }`,
@@ -67,7 +52,7 @@ export function waletAir(u: Uniforms & Record<string, THREE.IUniform>, warna: st
     vertexShader: COMMON + KEMBANG + /* glsl */ `uniform vec2 uRes; void main(){ float k; vec3 p = kembang(position, k); gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); vec2 d = (projectionMatrix * vec4(mat3(modelViewMatrix) * normal, 0.0)).xy * uRes; gl_Position.xy += d / max(length(d), 1e-4) * 2.3 * clamp(330.0 / gl_Position.w, 0.0, 1.0) / uRes * gl_Position.w; }`,
     fragmentShader: COMMON + /* glsl */ `out vec4 o; void main(){ o = vec4(${c('#15132a')}, 1.0); }` })
   const perut = pasang(bantalan(), karet, garis), sisi = [-1, 1].map(s => ({ pintu: pasang(pintu(s)), kisi: pasang(kisi(s)) }))
-  const atur = (p: Sikap) => { root.rotation.x = (p.angguk * Math.PI) / 180; v.uKembang.value = p.kembang; perut.visible = p.kembang > 0.01; for (const q of sisi) { q.pintu.visible = p.pintu > 0.05; q.pintu.position.y = (1 - p.pintu) * -0.5; q.kisi.visible = p.pintu > 0.5 } }
+  const atur = (p: Sikap) => { if (badan) root.rotation.x = (p.angguk * Math.PI) / 180; v.uKembang.value = p.kembang; perut.visible = p.kembang > 0.01; for (const q of sisi) { q.pintu.visible = p.pintu > 0.05; q.pintu.position.y = (1 - p.pintu) * -0.5; q.kisi.visible = p.pintu > 0.5 } }
   atur(TAHAP[0].s)
   return { root, atur, /** jumlah segitiga, dengan garis tepinya */ segitiga: () => geos.reduce((n, g) => n + g.getAttribute('position').count / 3, 0) * 2 }
 }

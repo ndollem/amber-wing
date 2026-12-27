@@ -1,29 +1,20 @@
-// Benda khas 2.3: jembatan batu, sulur damar, kapal penjaga dan lampu sorotnya, batas radar, desa terbungkus, sosok kaca, dan armada.
+// Benda khas 2.3: jembatan batu, sulur damar, kapal penjaga dan lampu sorotnya, batas radar, dan armada. Desa dan sosok kacanya di src/laguna.
 import * as THREE from 'three'
 import type { Fx } from '../../fx'
 import { COMMON, FRAG, hot, type Uniforms } from '../../glsl'
+import { desa } from '../../laguna/desa'
+import { pose, sosok } from '../../laguna/sosok'
 import { rng, smooth } from '../../world'
 import { hullMat, seed } from '../m21/view'
 import { box, strand, toon, type Part } from '../toon'
 import { ARCHES, LONG, at, half } from './karst'
-import { FILM, HIDE, type Sneak } from './sneak'
+import { HIDE, type Sneak } from './sneak'
 
 export const VILLAGE = at(LONG - 300, 30), DECK = 9
 /** semua kapal armada menghadap ke barat daya, ke akademi */
 const SW = Math.PI * 0.75
-const ROCK = '#b7a6a0', SHADE = '#8d7f8a', LEAF = '#c93f3a', WOOD = '#8a6248'
+const ROCK = '#b7a6a0', SHADE = '#8d7f8a', LEAF = '#c93f3a'
 const lump = (g: THREE.BufferGeometry, k: number, s: number) => { const p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = Math.sin(x * 0.21 + s) * Math.sin(z * 0.27 + s * 2) + Math.sin(y * 0.33 + x * 0.09 + s * 3); p.setXYZ(i, x, y + (y > 0 ? n * k : 0), z + n * k * 0.7) } g.computeVertexNormals(); return g }
-
-/** sosok tinggi seperti kaca toska, tanpa wajah, inti amber di dada. Tingginya sekitar satu setengah kali orang */
-function figure(scene: THREE.Scene, uniforms: Uniforms) {
-  const glass = '#327d8f', pale = '#9fd0cb', root = new THREE.Group(), hip = new THREE.Group(), head = new THREE.Group(), arms = [new THREE.Group(), new THREE.Group()], legs = [new THREE.Group(), new THREE.Group()], tube = (a: number, b: number, l: number) => new THREE.CylinderGeometry(a, b, l, 9)
-  toon(hip, uniforms, [{ g: tube(0.72, 0.42, 2.5), color: glass, at: [0, 1.45, 0] }, { g: new THREE.SphereGeometry(0.74, 12, 8).scale(1, 0.5, 0.72), color: pale, at: [0, 2.7, 0] }, { g: tube(0.15, 0.2, 0.7), color: glass, at: [0, 3.15, 0] }, { g: new THREE.IcosahedronGeometry(0.36, 1), color: '#ffd77a', glow: 2, at: [0, 2.05, -0.58] }, { g: new THREE.SphereGeometry(0.44, 10, 7), color: glass, at: [0, 0.2, 0] }], 3)
-  toon(head, uniforms, [{ g: new THREE.SphereGeometry(0.44, 12, 10).scale(0.82, 1.28, 0.95), color: pale, at: [0, 0.5, 0] }], 3); head.position.y = 3.42; hip.add(head)
-  arms.forEach((a, i) => { toon(a, uniforms, [{ g: tube(0.17, 0.13, 1.9), color: glass, at: [0, -0.95, 0] }, { g: tube(0.13, 0.08, 1.9), color: pale, at: [0, -2.6, -0.16], turn: [0.16, 0, 0] }, { g: new THREE.ConeGeometry(0.13, 0.9, 6).rotateX(Math.PI), color: pale, at: [0, -3.9, -0.32], turn: [0.16, 0, 0] }], 3); a.position.set(i ? 0.82 : -0.82, 2.65, 0); hip.add(a) })
-  legs.forEach((l, i) => { toon(l, uniforms, [{ g: tube(0.27, 0.19, 2.6), color: glass, at: [0, -1.3, 0] }, { g: tube(0.19, 0.1, 2.7), color: pale, at: [0, -3.85, 0] }], 3); l.position.set(i ? 0.28 : -0.28, 5.2, 0); root.add(l) })
-  hip.position.y = 5.2; root.add(hip); root.visible = false; scene.add(root)
-  return { root, hip, head, arms, legs }
-}
 
 export function makeLabyrinth(scene: THREE.Scene, uniforms: Uniforms, fx: Fx) {
   const r = rng(17), place = (m: THREE.Object3D, s: number, lat: number, y: number) => { const p = at(s, lat); m.position.set(p.x, y, p.z); m.rotation.y = p.yaw; return m }
@@ -62,27 +53,14 @@ export function makeLabyrinth(scene: THREE.Scene, uniforms: Uniforms, fx: Fx) {
   // sulur damar: sekumpulan kecil yang dipakai bergantian, dua untai yang saling melilit
   const ropes = Array.from({ length: 4 }, (_, i) => { const m = toon(scene, uniforms, [{ g: strand([-105, 9, 0], [105, 9, 0], 2.6, 9), glow: 1 }, { g: strand([-105, 2, 5], [105, 14, -4], 1.7, 8), glow: 1 }, ...[-46, -17, 21, 52].map((x, k): Part => ({ g: new THREE.ConeGeometry(1.5, 9 + ((k + i) % 3) * 4, 6).rotateX(Math.PI), glow: 1, at: [x, -5 - k % 2, 0] }))], 3); m.visible = false; return m })
 
-  // desa nelayan di atas tiang. Orang setinggi 5, rumah setinggi 17
-  const deck: Part[] = [], solid: Part[] = [], homes = [[-58, -34, 0.1], [-20, -44, -0.1], [22, -40, 0.15], [62, -30, -0.2], [-66, 14, 1.5], [68, 16, 1.6], [-30, 48, 3.2], [20, 52, 3.05], [-96, -14, 1.4], [98, -4, 1.7]]
-  for (const [x, z, a] of homes) { const t = (v: number, y: number, w: number): [number, number, number] => [x + Math.cos(a) * v + Math.sin(a) * w, y, z - Math.sin(a) * v + Math.cos(a) * w]
-    deck.push({ g: box(22, 10, 17), color: WOOD, at: t(0, 6, 0), turn: [0, a, 0] }, { g: new THREE.ConeGeometry(18, 9, 4).rotateY(Math.PI / 4).scale(1, 1, 0.78), color: '#7a5a50', at: t(0, 15, 0), turn: [0, a, 0] }, { g: box(4, 7, 0.6), color: '#4a3548', at: t(0, 4.5, 8.7), turn: [0, a, 0] }, { g: box(26, 1.2, 22), color: '#a37a58', at: t(0, 0.2, 0), turn: [0, a, 0] })
-    for (const [u, w] of [[-10, -8], [10, -8], [-10, 8], [10, 8]]) deck.push({ g: new THREE.CylinderGeometry(0.8, 0.9, 30, 6), color: '#6d4c40', at: t(u, -15, w) }) }
-  for (const [x, z, w, d] of [[0, 4, 176, 9], [0, -18, 9, 50], [0, 30, 9, 46], [-62, -10, 8, 40], [64, -8, 8, 40]]) { solid.push({ g: box(w, 1.1, d), color: '#a37a58', at: [x, 0, z] }); const n = Math.ceil(Math.max(w, d) / 22); for (let i = 0; i <= n; i++) solid.push({ g: new THREE.CylinderGeometry(0.7, 0.8, 30, 6), color: '#6d4c40', at: [x + (w > d ? (i / n - 0.5) * w * 0.96 : 0), -15, z + (w > d ? 0 : (i / n - 0.5) * d * 0.96)] }) }
-  for (const [x, z] of [[-34, 20], [40, 26], [-8, 62]]) solid.push({ g: new THREE.SphereGeometry(1, 10, 6).scale(4, 2.4, 13), color: '#c96a4a', at: [x, -7.4, z] })
-  const town = new THREE.Group(); town.position.set(VILLAGE.x, DECK, VILLAGE.z); town.rotation.y = VILLAGE.yaw; scene.add(town); const homesMesh = toon(town, uniforms, deck, 2); homesMesh.wrap.value = 0.86; toon(town, uniforms, solid, 2).wrap.value = 0.5
-  // anak yang terbungkus saat melompat ke air: damar menahannya dari dermaga dan dari bawah
-  const kid: Part[] = [{ g: new THREE.CylinderGeometry(0.42, 0.5, 1.5, 8), color: '#5fb4d8', at: [0, 2.3, 0], turn: [0.25, 0, 0] }, { g: new THREE.SphereGeometry(0.48, 10, 8), color: '#b9785a', at: [0, 3.6, 0.25] }, { g: new THREE.SphereGeometry(0.52, 10, 6, 0, 6.3, 0, 1.5), color: '#2b2743', at: [0, 3.68, 0.22] }]
-  for (const s of [-1, 1]) kid.push({ g: new THREE.CylinderGeometry(0.15, 0.17, 1.6, 6), color: '#b9785a', at: [s * 0.85, 3.7, 0.2], turn: [0, 0, s * -0.7] }, { g: new THREE.CylinderGeometry(0.19, 0.15, 1.5, 6), color: '#b9785a', at: [s * 0.36, 1.2, -0.35 * s], turn: [0.6 * s, 0, s * 0.15] })
-  kid.push({ g: strand([0, 1.4, 0], [0, -11, -2], 1.1, 0), glow: 1 }, { g: strand([0.2, 1.8, 0.3], [0.6, -1.4, 5.4], 0.6, 0.4), glow: 1 }, { g: strand([-0.4, 2.2, 0.2], [-2.6, -1.4, 5.4], 0.45, 0.5), glow: 1 }); const child = toon(town, uniforms, kid, 3); child.position.set(18, 2.6, -6.4); child.wrap.value = 0.42
-  const walkers = [0, 1, 2, 3].map(() => { const f = figure(scene, uniforms); town.add(f.root); return f })
+  // desa nelayan yang terbungkus damar, dan tiga sosok kaca. Hanya untuk dilihat dari jauh: rumah, anak, dan sosok dari dekat ada di cutscene 2.3-tengah
+  const town = new THREE.Group(); town.position.set(VILLAGE.x, DECK, VILLAGE.z); town.rotation.y = VILLAGE.yaw; scene.add(town); desa(town, uniforms); const walkers = [0, 1, 2].map(() => sosok(town, uniforms, true))
   // armada: naik dari dalam air di belakang desa
   const fleet = Array.from({ length: 34 }, (_, i) => { const row = Math.floor(i / 9), k = (i % 9) - 4, big = i % 11 === 4 ? 2 : 1, m = hull(34 * big + r() * 8), a = at(LONG - 130 + row * 110 + r() * 40, k * 112 + (row % 2) * 55 + r() * 30); return { m, x: a.x, z: a.z, y: 74 + row * 44 + r() * 30 + (big > 1 ? 60 : 0), at: 0.02 + r() * 0.42 + row * 0.07, wet: false } })
   const hunters = [0, 1, 2].map(i => hull(i ? 11 : 13)); let foam = 0
 
-  /** satu sosok: berjalan sangat pelan, kaki nyaris tidak menghentak */
-  const walk = (f: typeof walkers[0], x: number, z: number, yaw: number, time: number, go: number) => { f.root.position.set(x, 0.6, z); f.root.rotation.y = yaw; const k = Math.sin(time * 1.1) * 0.24 * go; f.legs[0].rotation.x = k; f.legs[1].rotation.x = -k; f.arms[0].rotation.x = -k * 0.5; f.arms[1].rotation.x = k * 0.5; f.arms[0].rotation.z = -0.07; f.arms[1].rotation.z = 0.07; f.hip.rotation.x = 0; f.head.rotation.set(0, 0, 0) }
   return {
-    village: town, child, hero: walkers[0],
+    village: town,
     step(e: Sneak | null, dt: number, time: number) {
       const p = e?.f.pos, fly = e?.phase === 'terbang' || e?.phase === 'ketahuan'
       sheet.visible = !!fly; if (e && p) { net.uJet.value.copy(p); net.uLimit.value = e.radar; net.uShow.value += (smooth(e.radar - 20, e.radar - 5, p.y) - net.uShow.value) * Math.min(1, dt * 8); if (net.uShow.value < 0.03) sheet.visible = false }
@@ -91,13 +69,7 @@ export function makeLabyrinth(scene: THREE.Scene, uniforms: Uniforms, fx: Fx) {
       const lines = e ? e.ropes.filter(q => (q.dir === 0 || q.dir === e.dir) && Math.abs(q.s - e.s) < 1300) : []
       ropes.forEach((m, i) => { const q = lines[i]; m.visible = !!q; if (q) place(m, q.s, 0, q.y) })
       const show = !!e && (e.phase === 'laguna' || e.s > LONG - 3200); town.visible = show
-      const t = e?.film ?? 0, w = walkers; for (const f of w) f.root.visible = show; if (show) {
-        walk(w[1], -70 + ((time * 1.3) % 60), 6, -Math.PI / 2, time, 1); walk(w[2], 2, 44 - ((time * 1.1) % 34), 0, time + 2, 1); walk(w[3], 78 - ((time * 1.2) % 44), 2, Math.PI / 2, time + 4, 1)
-        // yang satu ini berhenti di depan anak itu, membungkuk, merapikan tepi damarnya, lalu menoleh ke ceruk
-        const arrive = smooth(0, FILM.intip + 1.4, t), bow = smooth(FILM.intip + 1.6, FILM.intip + 4, t) * (1 - smooth(FILM.dekat - 1.4, FILM.dekat + 0.6, t)), look = smooth(FILM.dekat + 0.8, FILM.dekat + 3, t), f = w[0]
-        walk(f, 62 - 39.5 * arrive, 1.4, 1.57 - 0.35 * smooth(FILM.intip, FILM.intip + 1.4, t), time, 1 - smooth(FILM.intip, FILM.intip + 1.4, t)); f.hip.rotation.x = -0.85 * bow; f.head.rotation.x = -0.35 * bow; f.arms[1].rotation.x = 0.9 * bow + 0.09 * Math.sin(time * 2.1) * bow; f.arms[0].rotation.x = 0.55 * bow
-        f.root.updateWorldMatrix(true, true); const c = at(HIDE.s, HIDE.lat), wx = VILLAGE.x - c.x, wz = VILLAGE.z - c.z; let turn = Math.atan2(wx, wz) - VILLAGE.yaw - f.root.rotation.y; turn = Math.atan2(Math.sin(turn), Math.cos(turn)); f.hip.rotation.y = turn * 0.75 * look; f.head.rotation.y = turn * 0.25 * look
-      }
+      if (show) { const [a, b, c] = walkers; a.root.position.set(-70 + ((time * 1.3) % 60), 0.25, 5); a.root.rotation.y = -Math.PI / 2; pose(a, time, { jalan: 1 }); b.root.position.set(1, 0.25, 44 - ((time * 1.1) % 34)); pose(b, time + 2, { jalan: 1 }); c.root.position.set(19.6, 0.25, 1.4); c.root.rotation.y = 0.16; pose(c, time, { bungkuk: 0.8 }) } // yang ketiga merapikan damar
       const up = e && (e.phase === 'laguna' || e.s > LONG - 3200) ? e.armada : 0; foam -= dt
       for (const s of fleet) { const k = smooth(s.at, s.at + 0.5, up); s.m.visible = k > 0; if (!s.m.visible) { s.wet = false; continue } s.m.position.set(s.x, -46 + (s.y + 46) * k + Math.sin(time * 0.7 + s.x) * 2, s.z); s.m.rotation.y = SW; if (!s.wet && k > 0.18) { s.wet = true; if (k < 0.7) fx.water(s.x, s.z) } }
       hunters.forEach((m, i) => { const h = e?.hunters[i]; m.visible = !!h && e!.dir < 0 && fly; if (m.visible) { m.position.copy(h!.pos); m.rotation.set(0, h!.yaw, h!.bank) } })

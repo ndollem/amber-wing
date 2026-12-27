@@ -5,6 +5,9 @@ import { onScreen } from '../../enemies'
 import type { Input } from '../../flight'
 import { t } from '../../i18n'
 import { makeJet } from '../../jet'
+import { ciprat } from '../../laguna/air'
+import { sikap } from '../../laguna/sikap'
+import { waletAir } from '../../laguna/walet'
 import { WALET } from '../../pesawat/bentuk'
 import { makeRing } from '../../ring'
 import { tombolKecil } from '../../tombol'
@@ -20,7 +23,7 @@ import { markSeen } from '../save'
 import { makeFilm } from './film'
 import { FORKS, LONG, karst } from './karst'
 import { HABITS, makePilot } from './pilot'
-import { AWAY, SEEN, Sneak } from './sneak'
+import { AWAY, BESAR, FILM as BABAK, SEEN, Sneak } from './sneak'
 import { makeLabyrinth } from './view'
 
 const FILM = '2.3-laguna', /** versi panel dari adegan laguna, dipakai kalau sudah ada */ PANEL = '2.3-tengah'
@@ -28,13 +31,25 @@ const SIDE: [number, number] = [150, 84], WAG = ['◀', '▶', '◀']
 
 export function load(host: MissionHost): MissionStage | null {
   const { radio, signal } = host, q = new URLSearchParams(location.search), num = (k: string, d: number) => Number(q.get(k) ?? d)
-  let mode: 'latar' | 'main' = 'latar', out = 0, beepT = 0, inside = false, alarm = false, failed = false, amberT = 0, tickT = 0, warmed = false, silent = false, bank = false, brake = false, tipped = false, panel = host.scene.ready(PANEL), nice = 0, birdT = 1.5
+  let mode: 'latar' | 'main' = 'latar', out = 0, beepT = 0, inside = false, alarm = false, failed = false, amberT = 0, tickT = 0, warmed = false, silent = false, bank = false, brake = false, tipped = false, panel = host.scene.ready(PANEL), /** cutscene tengah sedang diputar */ showing = false, /** 1..0: bantalan mengempis saat lepas landas */ lift = 0, nice = 0, birdT = 1.5
   const run = new Sneak(savedLevel()), cold = new PipitEngine()
-  const rig = makeRig(host, { shape: karst, skin: 'walet', tail: WALET.bayu, size: 1.75, theme: 'petang', tight: true, flight: () => run.f, canRoll: () => mode === 'main' && run.phase === 'terbang' && run.tilt < 0.3, rolled: () => run.rolled(), urgent: () => (run.shot?.live ? run.shot.tti < 2.6 : false) })
+  const rig = makeRig(host, { shape: karst, skin: 'walet', tail: WALET.bayu, size: BESAR, theme: 'petang', tight: true, flight: () => run.f, canRoll: () => mode === 'main' && run.phase === 'terbang' && run.tilt < 0.3, rolled: () => run.rolled(), urgent: () => (run.shot?.live ? run.shot.tti < 2.6 : false) })
   if (!rig) return null
   const { scene, uniforms, jet, fx, input, msg, say } = rig, view = makeLabyrinth(scene, uniforms, fx), mirror = makeMirror(scene, uniforms, [scene.children[0], scene.children.find(o => o.renderOrder === 2)!]); uniforms.uClear.value = 1; for (const s of view.ships) inMirror(s)
   scene.traverse(o => { if (o.renderOrder === 1) inMirror(o) }) // tebing ikut di kaca spion: di labirin, laut lepas di belakang jet tidak masuk akal
-  const raka = makeJet(scene, uniforms, 'walet', WALET.raka); raka.group.scale.setScalar(1.75); raka.reticle.visible = false
+  const raka = makeJet(scene, uniforms, 'walet', WALET.raka); raka.group.scale.setScalar(BESAR); raka.reticle.visible = false
+  // bantalan udara dan percikan airnya: satu untuk pemain, satu untuk Raka
+  const alas = ([[jet, WALET.bayu], [raka, WALET.raka]] as const).map(([j, color]) => { const w = waletAir(uniforms, color, false), c = ciprat(scene, uniforms); j.group.add(w.root); c.scale.setScalar(BESAR); c.visible = w.root.visible = false; return { w, c, at: j.group } }); rig.renderer.compile(scene, rig.camera) // disusun sekarang, supaya tidak tersendat saat bantalan pertama kali muncul
+  let wakeT = 0
+  function mendarat(dt: number) {
+    const at = run.phase === 'laguna'; lift = Math.max(0, lift - dt / 2.6); const puff = at && (wakeT -= dt) < 0; if (puff) wakeT = 0.11
+    alas.forEach(({ w, c, at: g }, i) => {
+      const k = run.turun[i], p = sikap(at ? k : 0); if (!at) p.kembang = p.pintu = smooth(0, 1, lift); w.root.visible = p.kembang > 0.01; if (w.root.visible) w.atur(p)
+      c.visible = at && p.ciprat > 0.02; if (!c.visible) return
+      const y = i ? run.raka.yaw : run.f.yaw; c.position.set(g.position.x, 0, g.position.z); c.rotation.y = y; c.u.uKuat.value = p.ciprat; c.u.uTitik.value.set(1.9, 0, p.ciprat > 0.8 ? 2.2 : -3, 1)
+      if (puff) for (const s of [-1, 1]) fx.wake(g.position.x + Math.cos(y) * 3 * s + Math.sin(y) * 12, g.position.z - Math.sin(y) * 3 * s + Math.cos(y) * 12)
+    })
+  }
   const rings: Record<string, ReturnType<typeof makeRing>> = {}, ringOf = () => (rings[run.level] ??= (() => { const r = makeRing(uniforms, run.tune); r.ring.frustumCulled = false; r.ring.renderOrder = 12; r.ring.visible = false; scene.add(r.ring); return r })())
   const glow = (a: number, b: number, c: number) => new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(a, b, c, THREE.LinearSRGBColorSpace), toneMapped: false }), orb = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 2), glow(1, 0.93, 0.7)), halo = new THREE.Mesh(orb.geometry, glow(0.95, 0.62, 0.17)); halo.material.side = THREE.BackSide; halo.scale.setScalar(1.7); orb.scale.setScalar(3.2); orb.add(halo); orb.visible = false; inMirror(orb); scene.add(orb)
   const silence = (on: boolean) => { if (on !== silent) hush((silent = on)) }
@@ -51,7 +66,8 @@ export function load(host: MissionHost): MissionStage | null {
   const el = (cls: string, text = '') => { const n = document.createElement('span'); n.className = cls; n.textContent = text; return n }
   const amber = el('ms-amber'), eye = el('ms-eye'), fill = document.createElement('i'), label = document.createElement('b'), road = el('ms-road'), here = document.createElement('i'), tag = el('ms-tag', 'Raka'), wag = el('ms-wag'), skip = document.createElement('button'); tag.style.setProperty('--who', '#e0341f'); eye.append(fill, label); road.append(here)
   const pips = WAG.map(w => { const n = document.createElement('i'); n.textContent = w; wag.append(n); return n }); skip.type = 'button'; skip.className = 'ms-skip'; tombolKecil(skip, 'lewati', 'story.skip'); skip.hidden = true; $('ms-world').replaceChildren(amber, tag, eye, road, wag, skip)
-  const jump = () => { if (run.phase === 'laguna' && !panel && !rig.paused) { radio.clear(); run.skip() } }; skip.addEventListener('click', jump, { signal }); addEventListener('keydown', e => { if (e.code === 'Enter' && !e.repeat) jump() }, { signal })
+  // dengan cutscene tengah, Lewati membuka cutscenenya lebih cepat; cutscenenya punya tombol Lewati sendiri
+  const jump = () => { if (run.phase !== 'laguna' || showing || rig.paused) return; radio.clear(); if (panel && run.film < BABAK.panel) run.film = BABAK.panel; else run.skip() }; skip.addEventListener('click', jump, { signal }); addEventListener('keydown', e => { if (e.code === 'Enter' && !e.repeat) jump() }, { signal })
   const hud = $('ms-hud'), film = makeFilm(rig.camera); let hearts: HTMLElement[] = []
   const heard = (codes: Code[]) => (panel ? codes.filter(c => !host.scene.says(PANEL, c)) : codes), v = new THREE.Vector3(), p = new THREE.Vector3()
   const fail = (sec: number) => { failed = true; out = -sec; radio.clear() }
@@ -67,10 +83,8 @@ export function load(host: MissionHost): MissionStage | null {
     crack: () => { msg(t('m23.crack'), true, 2.6); beep(660, 0.12, 0.04) }, through: () => { flyby() },
     lagoon: () => {
       silence(true); radio.clear(); film.begin(run.f.pos); bank = brake = false; input.top = false
-      if (!panel) return
-      void host.scene.play(PANEL).then(ok => { if (signal.aborted) return; if (ok) run.skip(); else { panel = false; hud.classList.add('on') } })
     },
-    run: () => { if (!panel) markSeen(FILM); silence(false); startMusic(); raka.trailReset(); rig.snap(); rig.clear(); hud.classList.add('on'); say(['2.3-09'], true); msg(t('m23.run'), false, 2.4) },
+    run: k => { if (panel) rig.ease = 1; else markSeen(FILM); lift = k; silence(false); startMusic(); raka.trailReset(); rig.snap(); rig.clear(); hud.classList.add('on'); say(['2.3-09'], true); msg(t('m23.run'), false, 2.4) },
     fire: () => { beepT = 0; inside = false; beep(392, 0.4, 0.05, 523) },
     dodge: () => { flyby(); beep(880, 0.16, 0.05, 1760); buzz(30); rig.shake = Math.max(rig.shake, 0.25) },
     hit: () => { hurtSound(); amberT = 1; rig.shake = 0.8; buzz([120, 50, 160]) },
@@ -80,15 +94,18 @@ export function load(host: MissionHost): MissionStage | null {
   function step(dt: number, inp: Input) {
     if (mode === 'latar') { rig!.orbit(dt, run.f.pos.y - 6); rig!.pose(dt); jet.trail.visible = false; raka.group.visible = raka.trail.visible = false; view.step(null, dt, rig!.time); fx.step(dt); return }
     if (!auto && !q.has('sim')) { run.hold = bank; run.brake = brake }
-    if (panel && run.phase === 'laguna') { fx.step(dt); return } // panel sedang diputar di atasnya
+    if (showing) { fx.step(dt); return } // cutscene tengah sedang diputar di atasnya
     run.step(dt, inp); const { f, raka: r } = run, shown = jet.group.visible
     rig!.pose(dt); jet.group.visible = shown; if (run.tilt > 0.01) jet.group.rotation.z += run.tilt * 1.4; jet.trail.visible = run.phase === 'terbang' && f.burn > 0.3; rig!.tick(dt); view.step(run, dt, rig!.time)
     raka.group.visible = true; raka.group.position.copy(r.pos); raka.group.rotation.set(r.pitch, r.yaw, r.bank + r.nod + r.tilt * 1.4); raka.trailStep(dt); raka.trail.visible = false; raka.u.uBurn.value = r.burn; raka.u.uGround.value.y = Math.max(0, heightAt(r.pos.x, r.pos.z))
+    mendarat(dt)
     // siang yang berawan menjadi malam selama perjalanan pulang
     uniforms.uClear.value = run.dir > 0 && run.phase !== 'laguna' ? 1 - 0.18 * smooth(9000, LONG, run.s) : run.phase === 'laguna' ? 0.82 - 0.12 * run.armada : 0.7 - 0.42 * smooth(1000, 7000, LONG - run.s)
     // dua garis putih di air, seperti di naskah
     if ((tickT -= dt) < 0) { tickT = 0.05; if (f.pos.y < 34 && run.phase === 'terbang') for (const [j, y] of [[f.pos, f.yaw], [r.pos, r.yaw]] as const) for (const s of [-1, 1]) fx.wake(j.x + Math.cos(y) * 8 * s, j.z - Math.sin(y) * 8 * s) }
-    if (run.phase === 'laguna') { if (run.film > 15.2) say(['2.3-06', '2.3-07']); if (run.film > 28.4) say(['2.3-08'], true) }
+    if (run.phase === 'laguna' && !panel) { if (run.film > BABAK.rem + 2) say(['2.3-06', '2.3-07']); if (run.film > BABAK.toleh + 1) say(['2.3-08'], true) }
+    // cutscene tengah menggantikan dialog dan naiknya armada. Kalau gagal diputar, adegan 3D-nya diteruskan dari sini
+    else if (run.phase === 'laguna' && run.film >= BABAK.panel) { showing = true; void host.scene.play(PANEL).then(ok => { showing = false; if (signal.aborted || run.phase !== 'laguna') return; if (ok) run.skip(); else panel = false }) }
     const n = run.shot; orb.visible = !!n; if (n) { orb.position.copy(n.pos); if (Math.random() < 0.6) fx.flare(n.pos) }
     if (!!n?.live !== alarm) danger((alarm = !!n?.live))
     if (n?.live) { if ((beepT -= dt) < 0) { beepT = run.now ? 0.075 : Math.min(0.5, Math.max(0.11, n.tti * 0.2)); if (run.now) beep(1760, 0.055, 0.06); else beep(880, 0.05, 0.035) } if (run.now && !inside) { inside = true; buzz(70) } }
@@ -104,10 +121,10 @@ export function load(host: MissionHost): MissionStage | null {
   }
 
   function draw() {
-    const on = mode === 'main', live = on && run.phase === 'terbang', { f } = run, { pin } = rig!, ringing = live && !!run.shot?.live && run.shot.tti < 2.6, cut = on && run.phase === 'laguna' && !panel
+    const on = mode === 'main', live = on && run.phase === 'terbang', { f } = run, { pin } = rig!, ringing = live && !!run.shot?.live && run.shot.tti < 2.6, cut = on && run.phase === 'laguna'
     if (on) { if (cut) { film.frame(run, view); rig!.lens(); rig!.reticle(false) } else { rig!.chase(); rig!.reticle(live && !ringing) } }
     document.body.classList.toggle('ms-film', cut); document.body.classList.toggle('ms-hunted', live && run.dir < 0); document.body.classList.toggle('ms-ring', ringing)
-    skip.hidden = !cut;
+    skip.hidden = !cut || showing;
     if (hearts.length !== run.tune.hp) { hearts = Array.from({ length: run.tune.hp }, () => document.createElement('i')); $('hp').replaceChildren(...hearts) } hearts.forEach((h, i) => { h.className = i < run.hp ? 'on' : '' })
     const full = run.phase === 'ketahuan' && run.why === 'kena' ? Math.min(1, run.t * 0.55) : 0; amber.style.opacity = on ? Math.min(1, amberT * 0.8 + full).toFixed(3) : '0'; amber.style.setProperty('--in', `${Math.round(66 - full * 40)}%`)
     eye.hidden = road.hidden = !live; const way = run.dir > 0 ? (run.s / LONG) * 0.6 : 0.6 + ((LONG - run.s) / (LONG - AWAY)) * 0.4; here.style.left = `${Math.min(100, way * 100).toFixed(1)}%`
@@ -124,11 +141,11 @@ export function load(host: MissionHost): MissionStage | null {
   }
 
   function begin(quick: boolean, from = 0) {
-    mode = 'main'; rig!.paused = false; out = amberT = nice = 0; bank = brake = tipped = false; if (!from) failed = false; panel = host.scene.ready(PANEL); run.reset(savedLevel(), from); input.top = false; input.used = false; jet.group.visible = true
+    mode = 'main'; lift = 0; showing = false; rig!.paused = false; out = amberT = nice = 0; bank = brake = tipped = false; if (!from) failed = false; panel = host.scene.ready(PANEL); run.reset(savedLevel(), from); input.top = false; input.used = false; jet.group.visible = true
     rig!.snap(); rig!.clear(); raka.trailReset(); if (!quick) rig!.forget(); hud.classList.add('on'); silence(run.dir > 0); startMusic(); buzz(20); if (!from) msg(t('m23.first'), true, 4)
   }
   const api: MissionStage = {
-    idle() { mode = 'latar'; water(0); rig.paused = false; hud.classList.remove('on'); rig.clear(); silence(false); run.reset(savedLevel()); out = 0; uniforms.uClear.value = 1; jet.group.visible = true; if (alarm) danger((alarm = false)); rig.snap(); rig.orbit(0, run.f.pos.y - 6) },
+    idle() { mode = 'latar'; water(0); rig.paused = false; hud.classList.remove('on'); rig.clear(); silence(false); run.reset(savedLevel()); lift = 0; mendarat(0); out = 0; uniforms.uClear.value = 1; jet.group.visible = true; if (alarm) danger((alarm = false)); rig.snap(); rig.orbit(0, run.f.pos.y - 6) },
     start: (_, quick) => begin(quick, num('dari', 0)), retry: () => begin(true, run.checkpoint), pause(on) { rig.paused = on; if (on) water(0); if (on) bank = brake = false },
   }
   const bot = (name: string | null) => makePilot(run, HABITS[name ?? 'biasa'] ?? HABITS.biasa, () => { if (run.f.roll()) run.rolled() })
