@@ -15,10 +15,10 @@ export { nada }
 
 export interface Cat { /** GLSL untuk badan: isi `col`; tersedia op, on = arah bidang di badan, N = arah di dunia, t, ax = |x|, b = kuas */ badan: string; aksen: string; kedua: string; putih?: string; /** GLSL tambahan di atas warna kedua, misalnya garis geladak */ garis?: string; /** GLSL pengganti untuk bahan Lampu, misalnya kanopi amber Alap */ kanopi?: string; /** fungsi GLSL tambahan */ fungsi?: string }
 export function catBaru(u: U, p: Cat) {
-  const tema = ikutTema() // badan, kanopi, dan putih dirakit saat berkas dimuat, jadi masih berwarna senja
+  const redup = ikutTema(), tema = redup && `if (terang < 0.5) { ${redup} }` // badan, kanopi, dan putih dirakit saat berkas dimuat, jadi masih berwarna senja
   return new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: u,
     vertexShader: COMMON + /* glsl */ `in float aMat; out vec3 op, on, n, wp; flat out float m; void main(){ op = position; m = aMat; on = normal; n = normalize(mat3(modelMatrix) * normal); wp = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0); }`,
-    fragmentShader: COMMON + FRAG + /* glsl */ `in vec3 op, on, n, wp; flat in float m; out vec4 o; ${p.fungsi ?? ''}
+    fragmentShader: COMMON + FRAG + /* glsl */ `in vec3 op, on, n, wp; flat in float m; out vec4 o; float terang = 0.0; /* 1 = bagian ini menyala sendiri, jangan ikut redup */ ${p.fungsi ?? ''}
     void main(){
       vec3 N = normalize(n), V = normalize(uCam - wp), col; float t = (dot(N, L) * 0.6 + 0.4 + 0.18 * N.y) * 3.0 - 0.1, ax = abs(op.x); vec4 b = textureLod(uBrush, vec2(op.x + op.y * 0.9, op.z * 0.62) / 34.0 + 0.13, 0.0);
       if (m < 0.5) { ${p.badan} ${tema} }
@@ -89,11 +89,17 @@ export function lencana(g: THREE.BufferGeometry, u: U, z: number, y: number, bes
 }
 
 /** satu benda: badan bercat, garis tepi, kaca bening, lencana */
-export interface Rancangan { geo: () => THREE.BufferGeometry; kaca?: () => THREE.BufferGeometry; cat: Cat | ((u: U) => THREE.Material); /** z, y, besar, batas lebar lambung */ lampu?: [number, number, number, number?]; /** mulut mesin x, y, z, jari-jari; untuk api di game */ mesin: [number, number, number, number][]; /** ujung sayap kanan */ ujung?: V; /** nosel datar: apinya ikut gepeng */ datar?: boolean; /** muatan yang ikut terpasang, dan letaknya */ muatan?: { r: Rancangan; di: V[] } }
+export interface Rancangan { geo: () => THREE.BufferGeometry; kaca?: () => THREE.BufferGeometry; cat: Cat | ((u: U) => THREE.Material); /** z, y, besar, batas lebar lambung */ lampu?: [number, number, number, number?]; /** mulut mesin x, y, z, jari-jari; untuk api di game */ mesin: [number, number, number, number][]; /** ujung sayap kanan */ ujung?: V; /** nosel datar: apinya ikut gepeng */ datar?: boolean; /** muatan yang ikut terpasang, dan letaknya */ muatan?: { r: Rancangan; di: V[] }; /** bagian yang bergerak: angka yang diatur dari luar, dan fungsi GLSL letak(p) serta arah(v). Angkanya ada di root.userData.gerak */ gerak?: { angka: () => Record<string, THREE.IUniform>; vertex: string; /** GLSL tambahan untuk warna garis tepi; tersedia op */ tepi?: { fungsi: string; isi: string } } }
 const simpan = new Map<Rancangan, { g: THREE.BufferGeometry; k?: THREE.BufferGeometry }>()
 export function bentukDari(r: Rancangan) { let s = simpan.get(r); if (!s) simpan.set(r, s = { g: r.geo(), k: r.kaca?.() }); return s }
+/** pasang gerakan rancangan ke satu bahan: titik dan arahnya digeser di shader. tepi = bahan garis tepi, yang warnanya boleh ikut berubah */
+export function gerakkan(m: THREE.ShaderMaterial, g: NonNullable<Rancangan['gerak']>, tepi = false) {
+  m.vertexShader = m.vertexShader.replace('void main()', g.vertex + ' void main()').replaceAll('vec4(position, 1.0)', 'vec4(letak(position), 1.0)').replace('mat3(modelMatrix) * normal', 'mat3(modelMatrix) * arah(normal)').replace('mat3(modelViewMatrix) * aSoft', 'mat3(modelViewMatrix) * arah(aSoft)')
+  const T = tepi && g.tepi; if (T) { m.vertexShader = m.vertexShader.replace('void main(){', 'out vec3 op; void main(){ op = position;'); m.fragmentShader = m.fragmentShader.replace('out vec4 o; void main(){', `in vec3 op; out vec4 o; ${T.fungsi} void main(){`).replace(/\}\s*$/, T.isi + ' }') }
+}
 export function rakit(u: U, r: Rancangan) {
-  const { g, k } = bentukDari(r), root = new THREE.Group(); root.add(new THREE.Mesh(g, typeof r.cat === 'function' ? r.cat(u) : catBaru(u, r.cat)), new THREE.Mesh(g, soloOutline(u)))
+  const { g, k } = bentukDari(r), root = new THREE.Group(), angka = r.gerak?.angka(), v = angka ? { ...u, ...angka } : u, kulit = typeof r.cat === 'function' ? r.cat(v) : catBaru(v, r.cat), tepi = soloOutline(v); root.add(new THREE.Mesh(g, kulit), new THREE.Mesh(g, tepi))
+  if (r.gerak) { root.userData.gerak = angka; gerakkan(kulit as THREE.ShaderMaterial, r.gerak); gerakkan(tepi, r.gerak, true) }
   if (r.lampu) root.add(lencana(g, u, ...r.lampu)); if (k) { const m = new THREE.Mesh(k, kacaBening(u)); m.renderOrder = 2; root.add(m) }
   for (const m of root.children) m.frustumCulled = false; return root
 }

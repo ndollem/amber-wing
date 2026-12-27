@@ -2,7 +2,7 @@
 import * as THREE from 'three'
 import { EKOR, USULAN, kacaPipit, rodaPipit } from './pesawat/bentuk'
 import { cat, kacaBening } from './pesawat/cat'
-import { bentukDari, catBaru, lencana, muatanDari, type Rancangan } from './pesawat/fase3/alat'
+import { bentukDari, catBaru, gerakkan, lencana, muatanDari, type Rancangan } from './pesawat/fase3/alat'
 import { COMMON, FRAG, c, hot, type Uniforms } from './glsl'
 
 type V = [number, number, number]
@@ -108,9 +108,9 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | 
   const shape = skin === 'pipit' ? USULAN.pipit : skin === 'walet' ? USULAN.walet : null, noz: V[] = baru ? baru.mesin.map(([x, y, z]) => [x, y, z - 0.1]) : shape ? shape.engines.map(([x, y, z]) => [x, y, z - 0.1]) : [[-1.1, 0, 8.2], [1.1, 0, 8.2]]
   const group = new THREE.Group(); group.scale.setScalar(SCALE); group.rotation.order = 'YXZ'
   let geo = baru ? bentukDari(baru).g : shape ? own.get(skin) : (sharedGeo ??= jetGeometry()); if (!geo) own.set(skin, geo = shape!.geo())
-  const tip: V = baru?.ujung ?? shape?.tip ?? TIP
+  const tip: V = [...(baru?.ujung ?? shape?.tip ?? TIP)]
   const enemyFoe = skin === 'musuh'
-  const u = { ...uniforms, uRes: { value: RES }, uSkin: { value: ['alap', 'musuh', 'senior'].indexOf(skin) }, uBurn: { value: 0 }, uGround: { value: new THREE.Vector3() }, uRapat: { value: 0 }, /** di bawah ukuran ini, api digambar sebagai inti putih */ uInti: { value: baru ? 0.75 : 1.2 } }
+  const u = { ...uniforms, uRes: { value: RES }, uSkin: { value: ['alap', 'musuh', 'senior'].indexOf(skin) }, uBurn: { value: 0 }, uGround: { value: new THREE.Vector3() }, uRapat: { value: 0 }, /** di bawah ukuran ini, api digambar sebagai inti putih */ uInti: { value: baru ? 0.75 : 1.2 }, ...baru?.gerak?.angka() }
 
   const body = new THREE.Mesh(geo, baru ? (typeof baru.cat === 'function' ? baru.cat(u) : catBaru(u, baru.cat)) : shape ? cat(u, shape, tail) : new THREE.ShaderMaterial({
     glslVersion: THREE.GLSL3, uniforms: u,
@@ -216,6 +216,7 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | 
     fragmentShader: COMMON + /* glsl */ `in float sea; out vec4 o; void main(){ o = vec4(sea > 0.5 ? ${c('#18204a')} : ${c('#4a4660')}, 1.0); }`,
   }))
   shadow.renderOrder = 3; group.add(shadow)
+  if (baru?.gerak) { group.userData.gerak = u; for (const m of [body, outline, shadow]) gerakkan(m.material as THREE.ShaderMaterial, baru.gerak, m === outline) }
   /** jet di permukaan air: bayangan menempel di air, jadi tertutup buih dan badan jet. Saat terbang ia sedikit terangkat, supaya tidak tenggelam di tanah yang bergelombang */
   const rapat = (on: boolean) => { if (u.uRapat.value === Number(on)) return; u.uRapat.value = Number(on); const m = shadow.material; m.polygonOffsetFactor = on ? -1 : -4; m.polygonOffsetUnits = on ? -2 : -10 }
 
@@ -273,7 +274,7 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | 
   }
   const tipAt = (s: number) => group.localToWorld(tmp.set(tip[0] * (s ? 1 : -1), tip[1], tip[2]))
   return {
-    group, trail, reticle, u, gear, rapat, uSize, buildMissile, buildSight, buildMark: () => makeReticle('#ff7a2e'),
+    group, trail, reticle, u, gear, /** ujung sayap kanan; bisa digeser untuk sayap yang bergerak */ tip, rapat, uSize, buildMissile, buildSight, buildMark: () => makeReticle('#ff7a2e'),
     /** mulai jejak baru (setelah pindah tempat) */
     trailReset() { started = false },
     /** panggil setelah transform group diset untuk frame ini */

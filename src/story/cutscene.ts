@@ -27,10 +27,12 @@ export interface CutsceneHost {
 }
 /** kembalikan janji yang selesai saat adegan habis, atau null kalau adegan ini belum punya halaman. Janji yang ditolak = adegan diulang sebagai teks */
 export type CutscenePlayer = (host: CutsceneHost) => Promise<void> | null
+/** adegan yang digambar langsung oleh game, tanpa halaman manga; diisi dekat.ts */
+export const ADEGAN: Record<CutsceneId, (host: CutsceneHost) => Promise<void>> = {}
 let player: CutscenePlayer = () => null, ready: (id: CutsceneId) => boolean = () => false
 export const setCutscenePlayer = (p: CutscenePlayer, has: (id: CutsceneId) => boolean) => { player = p; ready = has }
 /** halaman adegan ini sudah ada. Dipakai adegan di tengah misi, yang punya penggantinya sendiri */
-export const cutsceneReady = (id: CutsceneId) => ready(id)
+export const cutsceneReady = (id: CutsceneId) => !!ADEGAN[id] || ready(id)
 
 /** tempat dan waktu, hanya untuk pengganti sementara. Prolog sengaja tanpa keterangan */
 /** kunci berupa nama adegan, atau kode baris kalau tempatnya berpindah di tengah adegan */
@@ -69,7 +71,7 @@ export function playCutscene(id: CutsceneId, layer: HTMLElement, life: AbortSign
     }
     const host = { id, root, signal, free, stay, strict, skip: end }, inner = new AbortController(); signal.addEventListener('abort', () => inner.abort())
     // pemutar yang gagal (berkas tidak termuat) tidak boleh menghilangkan adegannya
-    ;(player({ ...host, signal: inner.signal })?.catch((e: { heard?: string[] }) => { if (signal.aborted) return; inner.abort(); if (strict) { good = false; return } root.replaceChildren(); root.className = 'cs-root'; return standIn(host, e?.heard) }) ?? standIn(host)).then(end, end)
+    ;((ADEGAN[id] ?? player)({ ...host, signal: inner.signal })?.catch((e: { heard?: string[] }) => { if (signal.aborted) return; inner.abort(); if (strict) { good = false; return } root.replaceChildren(); root.className = 'cs-root'; return standIn(host, e?.heard) }) ?? standIn(host)).then(end, end)
   })
 }
 

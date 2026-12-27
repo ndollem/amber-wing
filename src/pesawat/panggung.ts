@@ -10,11 +10,12 @@ import { EKOR, USULAN, WALET, type Usulan } from './bentuk'
 import { cat } from './cat'
 import { utuh, type Rancangan } from './fase3/alat'
 import { SKUADRON } from './fase3/skuadron'
+import { ALAP2, gerakAlap2 } from './fase3/alap2'
 import { WALET_OBAT, WALET_SERBU } from './fase3/walet3'
 
 export type Model = { root: THREE.Group; tick?: (t: number) => void }
 export interface Shot { models: Model[]; yaw: number; pitch: number; gap?: number; bg?: 'sky' | 'paper' | /** tembus: pesawat berdiri di atas kertas blueprint */ 'kertas'; zoom?: number; /** belum terbuka: hanya siluet */ dark?: boolean }
-export interface Pesawat { id: 'pipit' | 'alap' | 'walet' | 'angkut' | 'penjaga' | 'waletTinggi' | 'waletSerbu' | 'hana'; /** misi tempat ia muncul */ misi: string[]; /** diterbangkan pemain */ terbang: boolean; geo: () => THREE.BufferGeometry; /** cat per pilot */ looks: [string, () => Model][] }
+export interface Pesawat { id: 'pipit' | 'alap' | 'walet' | 'angkut' | 'penjaga' | 'waletTinggi' | 'waletSerbu' | 'hana' | 'alap2'; /** misi tempat ia muncul */ misi: string[]; /** diterbangkan pemain */ terbang: boolean; geo: () => THREE.BufferGeometry; /** cat per pilot */ looks: [string, () => Model][] }
 
 export interface Kotak { x: number; y: number; w: number; h: number }
 /** semuanya dibuat sekali dan dengan warna senja, apa pun tema misi yang sedang dimuat */
@@ -38,6 +39,8 @@ function build() {
     if (park) (j.group.children[0] as THREE.Mesh).material = cat(U, USULAN.pipitParkir, RED) // mesin mati, knalpotnya gelap
     j.group.scale.setScalar(1); return { root: center(j.group, skin === 'pipit' ? geoOf(USULAN.pipitUtuh) : (j.group.children[0] as THREE.Mesh).geometry, 1) }
   }
+  /** di Hanggar sayapnya bergerak pelan, supaya cirinya terlihat */
+  function alap2(): Model { const m = jet(ALAP2), g = gerakAlap2(m.root.children[0]); return { root: m.root, tick: t => g.set(0.5 - 0.5 * Math.cos(t * 0.7), 0) } }
   function angkut(band: string): Model { const h = hauler(new THREE.Scene(), U, band); h.root.removeFromParent(); const g = geoOf(USULAN.angkut), root = center(h.root, g, 1); return { root, tick: t => h.props.forEach((p, i) => { p.rotation.z = t * 9 + i }) } }
   let seeded: THREE.BufferGeometry | undefined; const seedGeo = () => { if (!seeded) { seeded = seed().scale(8.5, 8.5, 8.5).toNonIndexed(); seeded.setAttribute('aSoft', seeded.getAttribute('normal')) } return seeded }
   function penjaga(): Model { const g = seed(), root = new THREE.Group(); root.add(new THREE.Mesh(g, hullMat(U, false)), new THREE.Mesh(g, soloOutline(U, true))); return { root: center(root, g, 8.5) } }
@@ -110,6 +113,7 @@ function build() {
     { id: 'walet', misi: ['2.3'], terbang: true, geo: () => geoOf(USULAN.walet), looks: [['Bayu', () => jet('walet', WALET.bayu)], ['Raka', () => jet('walet', WALET.raka)]] },
     { id: 'angkut', misi: ['2.2'], terbang: false, geo: () => geoOf(USULAN.angkut), looks: [['1', () => angkut('#cf4a3a')], ['2', () => angkut('#e9a93b')], ['3', () => angkut('#3f93c9')]] },
     { id: 'waletTinggi', misi: ['3.1'], terbang: true, geo: () => utuhDari(WALET_OBAT), looks: [['Bayu', () => jet(WALET_OBAT)]] },
+    { id: 'alap2', misi: ['3.3', '3.3-uji'], terbang: true, geo: () => utuhDari(ALAP2), looks: [['Bayu', alap2]] },
     { id: 'waletSerbu', misi: ['3.6'], terbang: true, geo: () => utuhDari(WALET_SERBU), looks: [['Bayu', () => jet(WALET_SERBU)]] },
     { id: 'hana', misi: ['3.1', '3.2'], terbang: false, geo: () => utuhDari(SKUADRON.hana), looks: [['Hana', () => jet(SKUADRON.hana)]] },
     { id: 'penjaga', misi: ['2.1', '2.2', '2.3', '2.4'], terbang: false, geo: () => seedGeo(), looks: [['', penjaga]] },

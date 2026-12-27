@@ -6,10 +6,10 @@ import { ATAS, B, licinkan } from './alat'
 /** satu penampang: jarak dari tengah, tepi depan, tepi belakang, tinggi, setengah tebal */
 export type Irisan = [x: number, depan: number, belakang: number, y: number, tebal: number]
 const PROFIL: [number, number, number][] = [[0, 0, 0], [0.06, 0.5, -0.34], [0.2, 0.86, -0.6], [0.42, 1, -0.7], [0.66, 0.78, -0.56], [0.86, 0.38, -0.3], [1, 0.03, -0.03]]
-export function menyatu(b: Builder, st: Irisan[], mat: number = B.Badan) {
-  const n = PROFIL.length, semua = [...st.slice(1).reverse().map(([x, ...r]) => [-x, ...r] as Irisan), ...st], pos: number[] = [], idx: number[] = []
-  for (const [x, d, k, y, t] of semua) for (const sisi of [1, 2]) for (const p of PROFIL) pos.push(x, y + p[sisi] * t, d + (k - d) * p[0])
-  const at = (i: number, sisi: number, j: number) => i * n * 2 + sisi * n + j; for (let i = 0; i < semua.length - 1; i++) for (let j = 0; j < n - 1; j++) { const a = at(i, 0, j), c = at(i, 0, j + 1), d = at(i + 1, 0, j), e = at(i + 1, 0, j + 1); idx.push(a, c, d, d, c, e); const p = at(i, 1, j), q = at(i, 1, j + 1), r = at(i + 1, 1, j), s = at(i + 1, 1, j + 1); idx.push(p, r, q, r, s, q) }
+export function menyatu(b: Builder, st: Irisan[], mat: number = B.Badan, /** satu sisi saja, untuk sayap yang bisa dilipat */ sisi?: 1 | -1) {
+  const n = PROFIL.length, semua = sisi ? (sisi > 0 ? st : [...st].reverse().map(([x, ...r]) => [-x, ...r] as Irisan)) : [...st.slice(1).reverse().map(([x, ...r]) => [-x, ...r] as Irisan), ...st], pos: number[] = [], idx: number[] = []
+  for (const [x, d, k, y, t] of semua) for (const muka of [1, 2]) for (const p of PROFIL) pos.push(x, y + p[muka] * t, d + (k - d) * p[0])
+  const at = (i: number, muka: number, j: number) => i * n * 2 + muka * n + j; for (let i = 0; i < semua.length - 1; i++) for (let j = 0; j < n - 1; j++) { const a = at(i, 0, j), c = at(i, 0, j + 1), d = at(i + 1, 0, j), e = at(i + 1, 0, j + 1); idx.push(a, c, d, d, c, e); const p = at(i, 1, j), q = at(i, 1, j + 1), r = at(i + 1, 1, j), s = at(i + 1, 1, j + 1); idx.push(p, r, q, r, s, q) }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); licinkan(b, g, mat)
 }
 /** fungsi GLSL depan(x) dan belakang(x) dari penampang yang sama, supaya cat mengikuti tepi sayap persis */

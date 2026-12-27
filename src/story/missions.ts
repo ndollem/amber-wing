@@ -9,6 +9,7 @@ import { load as loadM23 } from './m23/main'
 import { load as loadM24 } from './m24/main'
 import { load as loadM31 } from './m31/main'
 import { load as loadM32 } from './m32/main'
+import { load as loadUji } from './m33/uji'
 import type { Key } from '../i18n'
 import type { Level } from '../difficulty'
 import { progress } from './save'
@@ -17,7 +18,7 @@ import { load as loadM12 } from './m12/main'
 import type { Code } from './naskah.gen'
 import type { Radio } from './radio'
 
-export type MissionId = '1.1' | '1.2' | '1.3' | '1.4' | '1.5' | '2.1' | '2.2' | '2.3' | '2.4' | '3.1' | '3.2'
+export type MissionId = '1.1' | '1.2' | '1.3' | '1.4' | '1.5' | '2.1' | '2.2' | '2.3' | '2.4' | '3.1' | '3.2' | '3.3-uji'
 /** hasil misi yang tamat. stars[0] selalu true */
 export interface Outcome { /** kosong = lama misinya selalu sama */ time?: number; rank?: number; stars: [boolean, boolean, boolean] }
 export interface MissionHost {
@@ -39,7 +40,7 @@ export interface MissionStage {
   retry(): void
   pause(on: boolean): void
 }
-export interface Mission { id: MissionId; /** bintangnya disembunyikan sampai tamat, karena akan membocorkan cerita */ secret?: boolean; /** jumlah babak yang bisa dipilih di lembar misi */ parts?: number; /** pembuka langsung menyambung ke terbang, tanpa lembar misi di antaranya */ seamless?: boolean; load?: (host: MissionHost) => MissionStage | null }
+export interface Mission { id: MissionId; /** bintangnya disembunyikan sampai tamat, karena akan membocorkan cerita */ secret?: boolean; /** jumlah babak yang bisa dipilih di lembar misi */ parts?: number; /** pembuka langsung menyambung ke terbang, tanpa lembar misi di antaranya */ seamless?: boolean; /** bukan misi cerita: tempat mencoba, dengan adegan yang bisa ditonton dari lembarnya */ uji?: { adegan: { id: string; nama: Key }[] }; load?: (host: MissionHost) => MissionStage | null }
 export const MISSIONS: Mission[] = [
   { id: '1.1', load: loadM11, seamless: true },
   { id: '1.2', load: loadM12, seamless: true },
@@ -48,6 +49,8 @@ export const MISSIONS: Mission[] = [
   { id: '2.1', load: loadM21, seamless: true }, { id: '2.2', load: loadM22, seamless: true }, { id: '2.3', load: loadM23, seamless: true }, { id: '2.4', load: loadM24, seamless: true, secret: true, parts: 3 },
   { id: '3.1', load: loadM31, seamless: true }, { id: '3.2', load: loadM32, seamless: true },
 ]
+/** tempat mencoba Alap Mk II dan close-up pesawat, tampil di daftar misi selama masa uji. Di luar MISSIONS, jadi tidak ikut urutan cerita */
+export const UJI: Mission[] = [{ id: '3.3-uji', load: loadUji, uji: { adegan: [{ id: '3.1-jet', nama: 'uji.jet' }, { id: '3.3-alap', nama: 'uji.alap' }] } }]
 /** misi pertama yang belum tamat */
 export const nextMission = () => MISSIONS.find(m => m.load && !progress(m.id)) ?? null
 export const phaseOf = (id: MissionId) => id[0] as '1' | '2' | '3'

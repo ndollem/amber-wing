@@ -38,6 +38,8 @@ export interface Tuning {
   pass: { hp: number; wait: number; free: number; /** hidung lurus ke jalur saat jari dilepas, dan dorongan halus menjauhi dinding (m/detik), seperti di 2.3 */ guide: number; guard: number }
   /** membawa bangkai (misi 3.2): hp = benturan sampai kabelnya putus, heal = detik sampai pulih satu, pull = kuatnya belokan mengayun beban, damp = redaman ayunan, shots = tembakan, early, late, eta, rest = cincin seperti di 2.3 */
   tow: { hp: number; heal: number; pull: number; damp: number; shots: number; early: number; late: number; eta: number; rest: number; cue: boolean }
+  /** topan (misi 3.3 dan tempat ujinya): gust = dorongan angin (m/detik), guide = laju hidung lurus kembali, gate = setengah lebar gerbang (m), shots = tembakan, sisanya cincin seperti di 2.3 */
+  topan: { gust: number; guide: number; gate: number; shots: number; early: number; late: number; eta: number; cue: boolean }
   range: { magnet: number; splash: number; chain: number; /** setengah lebar gumpalan kabut (m), dan apakah titik bidik di depan sasaran bergerak ditunjukkan */ fog: number; lead: boolean }
 }
 
@@ -59,6 +61,7 @@ export const TUNING: Record<Level, Tuning> = {
     hold: { hp: 5, a: [[1, 0], [1, 1], [2, 0], [2, 1]], b: [['r', 1], ['p', 2], ['r', 2], ['p', 2], ['r', 2]], tough: 2, crawl: 58, harm: 0.014, mend: 0.04, cover: 38, help: 30, early: 0.95, late: 0.14, eta: 2.9, rest: 5, cone: 0.32, lock: 0.5, reload: 3, wag: 0.5, cue: true },
     pass: { hp: 6, wait: 34, free: 74, guide: 0.9, guard: 34 },
     tow: { hp: 6, heal: 9, pull: 0.3, damp: 0.5, shots: 3, early: 0.95, late: 0.14, eta: 2.9, rest: 5, cue: true },
+    topan: { gust: 34, guide: 0.5, gate: 46, shots: 2, early: 0.95, late: 0.14, eta: 2.9, cue: true },
     range: { magnet: 26, splash: 32, chain: 62, fog: 85, lead: true },
   },
   pilot: {
@@ -78,6 +81,7 @@ export const TUNING: Record<Level, Tuning> = {
     hold: { hp: 4, a: [[1, 1], [2, 1], [2, 1], [3, 1]], b: [['r', 2], ['p', 2], ['r', 2], ['p', 3], ['r', 3]], tough: 2, crawl: 70, harm: 0.018, mend: 0.03, cover: 28, help: 24, early: 0.82, late: 0.18, eta: 2.5, rest: 4, cone: 0.27, lock: 0.6, reload: 3.6, wag: 0.55, cue: true },
     pass: { hp: 4, wait: 34, free: 64, guide: 0.45, guard: 20 },
     tow: { hp: 4, heal: 12, pull: 0.38, damp: 0.32, shots: 4, early: 0.82, late: 0.18, eta: 2.5, rest: 4, cue: true },
+    topan: { gust: 48, guide: 0.15, gate: 38, shots: 3, early: 0.82, late: 0.18, eta: 2.5, cue: true },
     range: { magnet: 15, splash: 25, chain: 62, fog: 105, lead: true },
   },
   ace: {
@@ -97,6 +101,7 @@ export const TUNING: Record<Level, Tuning> = {
     hold: { hp: 4, a: [[2, 1], [2, 1], [3, 1], [3, 2]], b: [['r', 2], ['p', 3], ['r', 3], ['p', 3], ['r', 3]], tough: 2, crawl: 80, harm: 0.022, mend: 0.02, cover: 20, help: 28, early: 0.68, late: 0.2, eta: 2.1, rest: 3.3, cone: 0.23, lock: 0.7, reload: 4, wag: 0.6, cue: false },
     pass: { hp: 3, wait: 34, free: 56, guide: 0, guard: 0 },
     tow: { hp: 3, heal: 16, pull: 0.45, damp: 0.22, shots: 5, early: 0.68, late: 0.2, eta: 2.1, rest: 3.2, cue: false },
+    topan: { gust: 62, guide: 0, gate: 32, shots: 4, early: 0.68, late: 0.2, eta: 2.1, cue: false },
     range: { magnet: 0, splash: 18, chain: 0, fog: 120, lead: false },
   },
 }

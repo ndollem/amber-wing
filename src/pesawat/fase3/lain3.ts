@@ -1,73 +1,7 @@
-// Misi 3.3 (Alap Mk II, kereta evakuasi, kapal pengungsi) dan 3.6 (Lumbung).
+// Misi 3.3 (kereta evakuasi, kapal pengungsi) dan 3.6 (Lumbung). Alap Mk II ada di alap2.ts.
 import * as THREE from 'three'
-import { EKOR } from '../bentuk'
-import { Builder, box, mix3, plate, ring, type V } from '../../shape'
-import { licin, tabung, type Ruas } from '../../laguna/loft'
-import { ATAS, B, SAMPING, SARANG, TOSKA, licinkan, misil, nada, roda, tempel, type Rancangan } from './alat'
-import { antena, bilah, insang, kelopak, mata } from './teknologi'
-
-// --- Alap Mk II: rancangan ulang menurut arah yang diminta pemilik game. Hidung panjang krem, kokpit jauh di depan, badan arang yang menyatu dengan sayap,
-// dan siluet X dari depan: sayap serong ke atas, bidang belakang serong ke bawah. Yang menandainya sebagai Alap: dua mesin, dua sirip miring berujung amber, kanopi amber.
-// Pelat toska di tepi sayap dan sirip adalah kulit bangkai 3.2 (STORY.md bagian 6): mati, tidak menyala, dan melentur mengikuti angin.
-const ENGSEL_SAYAP: V = [3.75, 0.56, 0]
-function sayap(b: Builder, s: number, lipat: number) {
-  const di = (t: number): [V, V] => [[(2 + 5.3 * t) * s, 0.06 + 1.52 * t, -2.1 + 5.5 * t], [(2 + 5.3 * t) * s, 0.06 + 1.52 * t, 3.3 + 2.5 * t]], tebal = (t: number) => 0.34 - 0.26 * t, up: V = [-0.27 * s, 0.96, 0]
-  const ruas = (q: Builder, t0: number, t1: number, m: number) => { const [a, c] = di(t0), [d, e] = di(t1); plate(q, a, c, d, e, up, tebal(t0), tebal(t1), m) }
-  /** pelat kulit alien: sisik licin bertumpuk di tepi depan atau belakang, ujungnya terangkat */
-  const pelat = (q: Builder, t0: number, t1: number, depan: boolean, naik: number) => { const [a0, c0] = di(t0), [a1, c1] = di(t1), p = depan ? a0 : c0, r = depan ? a1 : c1, d = depan ? -1 : 1; licinkan(q, licin([0, 0.3, 0.7, 1].map((t): Ruas => [p[0] + (r[0] - p[0]) * t, p[1] + (r[1] - p[1]) * t + naik * t * t, p[2] + (r[2] - p[2]) * t + d * (0.1 + 0.1 * Math.sin(t * Math.PI)), 0.34 * (1 - 0.72 * t * t) + 0.03, 0.09 * (1 - 0.6 * t) + 0.02]), 8), B.Toska) }
-  ruas(b, 0, 0.33, B.Badan); pelat(b, 0.04, 0.36, true, 0.06)
-  const q = new Builder(); ruas(q, 0.33, 0.94, B.Badan); ruas(q, 0.94, 1, B.Aksen); pelat(q, 0.36, 0.7, true, 0.09); pelat(q, 0.67, 1.03, true, 0.26); pelat(q, 0.72, 1.04, false, 0.2)
-  { const [, c] = di(0.36), [, e] = di(0.7); bilah(q, c, e, 2, 0.42, B.Logam) } const [mx, my, mz] = [5.1 * s, 0.62, 0.9]; plate(q, [mx, 0.86, 1.6], [mx, 0.86, 3], [mx, my, 1.5], [mx, my, 2.9], SAMPING, 0.06, 0.06, B.Logam); misil(q, mx, my - 0.14, mz, 3)
-  // engsel lipat: batang logam di garis sambungan, supaya muat di lift Meridian
-  const [h0, h1] = di(0.33); licinkan(b, tabung([[h0[0], h0[1], h0[2] + 0.5], [h1[0], h1[1], h1[2] - 0.3]], 0.17, 6), B.Logam)
-  const G = new THREE.Vector3(ENGSEL_SAYAP[0] * s, ENGSEL_SAYAP[1], 0), poros = new THREE.Vector3(0, 0, 1); tempel(b, q, new THREE.Matrix4().makeTranslation(G.x, G.y, G.z).multiply(new THREE.Matrix4().makeRotationAxis(poros, lipat * 1.32 * s)).multiply(new THREE.Matrix4().makeTranslation(-G.x, -G.y, -G.z)))
-}
-function alap2(parkir = false) {
-  const b = new Builder(), N = 12
-  b.loft([ring(0, -0.32, -12.6, 0.03, 0.03, N), ring(0, -0.26, -10.8, 0.3, 0.24, N, 0.85), ring(0, -0.14, -8.4, 0.62, 0.5, N, 0.8), ring(0, 0, -5.6, 0.95, 0.78, N, 0.75), ring(0, 0.05, -2, 1.3, 0.92, N, 0.75), ring(0, 0.05, 2, 1.45, 0.9, N, 0.75), ring(0, 0.05, 5.6, 1.3, 0.72, N, 0.8), ring(0, 0.05, 7.4, 0.55, 0.34, N)], B.Badan)
-  // bahu pipih yang mengalir ke sayap tanpa sudut
-  b.loft([ring(0, 0.02, -6.4, 0.85, 0.12, N), ring(0, 0.04, -4.2, 1.5, 0.28, N), ring(0, 0.06, -1.4, 2.35, 0.42, N), ring(0, 0.06, 1.6, 2.75, 0.44, N), ring(0, 0.04, 4.4, 2.3, 0.36, N), ring(0, 0, 6.6, 1.8, 0.24, N)], B.Badan)
-  // kanopi panjang dan rendah, menyambung ke punggung
-  b.loft([ring(0, 0.3, -9.1, 0.08, 0.05, 10), ring(0, 0.42, -8.2, 0.36, 0.28, 10), ring(0, 0.6, -6.8, 0.52, 0.5, 10), ring(0, 0.72, -5.2, 0.55, 0.54, 10), ring(0, 0.78, -3.4, 0.48, 0.44, 10), ring(0, 0.8, -2.5, 0.4, 0.34, 10)], B.Lampu); b.loft([ring(0, 0.8, -2.6, 0.5, 0.42, 10, 0.85), ring(0, 0.84, -0.6, 0.6, 0.4, 10, 0.85), ring(0, 0.78, 2.6, 0.5, 0.32, 10, 0.85), ring(0, 0.6, 6, 0.2, 0.16, 10)], B.Badan)
-  insang(b, 0, 1.2, 0, 0.6, 1.6, 5); antena(b, 0, 1.1, 2.6, 0.45); mata(b, 0, -0.62, -8.6, 0.3); b.loft([ring(0, -0.33, -14, 0.025, 0.025, 5), ring(0, -0.33, -12.5, 0.045, 0.045, 5)], B.Logam)
-  for (const s of [-1, 1]) {
-    // mulut udara bersudut di bawah badan, bibir bawahnya mundur
-    const M = (z: number, x0: number, x1: number, y0: number, y1: number, geser = 0): V[] => { const p: V[] = [[x0, y1, z], [x0, y0, z + geser], [x1 - 0.16, y0, z + geser], [x1, y0 + 0.22, z + geser * 0.7], [x1, y1, z]]; return s > 0 ? p : p.map(([x, y, q]): V => [-x, y, q]).reverse() }
-    b.loft([M(-4.9, 0.38, 1.5, -1.12, -0.26, 0.9), M(-3, 0.34, 1.68, -1.2, -0.1), M(1.5, 0.24, 1.74, -1.08, 0), M(5, 0.2, 1.72, -0.86, 0.4), M(6.9, 0.22, 1.66, -0.8, 0.5)], B.Badan); b.loft([M(-4.94, 0.48, 1.4, -1.02, -0.34, 0.9), M(-4.6, 0.48, 1.4, -1.02, -0.34, 0.9)], B.Gelap); b.loft([M(-5.02, 0.36, 1.52, -1.15, -1.02, 0.92), M(-4.4, 0.36, 1.56, -1.17, -1.02, 0.5)], B.Aksen)
-    kelopak(b, 0.94 * s, -0.14, 6.85, 0.72, 1.8, 10)
-    // sayap kecil serong ke atas di belakang kokpit
-    plate(b, [0.95 * s, 0.4, -4.9], [1.2 * s, 0.4, -3.1], [2.55 * s, 1.42, -3.5], [2.6 * s, 1.44, -2.5], [-0.5 * s, 0.85, 0], 0.12, 0.05, B.Badan); plate(b, [2.2 * s, 1.17, -3.86], [2.24 * s, 1.18, -2.66], [2.75 * s, 1.56, -3.3], [2.8 * s, 1.58, -2.4], [-0.5 * s, 0.85, 0], 0.085, 0.04, B.Aksen)
-    sayap(b, s, parkir ? 1 : 0)
-    // bidang belakang serong ke bawah: kaki X
-    const r0: V = [1.62 * s, -0.42, 3.9], r1: V = [1.62 * s, -0.42, 7.2], t0: V = [4.1 * s, -1.95, 6.7], t1: V = [4.1 * s, -1.95, 8.3], up: V = [0.52 * s, 0.85, 0]; plate(b, r0, r1, mix3(r0, t0, 0.84), mix3(r1, t1, 0.84), up, 0.17, 0.08, B.Badan); plate(b, mix3(r0, t0, 0.84), mix3(r1, t1, 0.84), t0, t1, up, 0.08, 0.04, B.Aksen)
-    // dua sirip miring berujung amber, tanda Alap, dengan pelat alien di tepi belakangnya
-    const f0: V = [1.5 * s, 0.4, 2.6], f1: V = [1.5 * s, 0.4, 6.7], g0: V = [2.75 * s, 3.9, 6.1], g1: V = [2.75 * s, 3.9, 8], n: V = [0.94 * s, -0.33, 0]; plate(b, f0, f1, mix3(f0, g0, 0.76), mix3(f1, g1, 0.76), n, 0.18, 0.12, B.Badan); plate(b, mix3(f0, g0, 0.76), mix3(f1, g1, 0.76), g0, g1, n, 0.12, 0.07, B.Aksen)
-    licinkan(b, licin([0.2, 0.42, 0.66, 0.84].map((t, i): Ruas => { const p = mix3(f1, g1, t); return [p[0], p[1], p[2] + 0.1 + i * 0.05, 0.08, [0.1, 0.26, 0.27, 0.06][i]] }), 8), B.Toska)
-    if (parkir) { roda(b, 1.35 * s, -2.05, 2.4, 0.5, 0.18); plate(b, [1.25 * s, -0.9, 2.3], [1.25 * s, -0.9, 2.5], [1.3 * s, -2.05, 2.3], [1.3 * s, -2.05, 2.5], SAMPING, 0.08, 0.08, B.Logam) }
-  }
-  if (parkir) { roda(b, 0, -2.12, -5.2, 0.42, 0.14); plate(b, [-0.06, -0.6, -5.3], [-0.06, -0.6, -5.1], [-0.06, -2.1, -5.3], [-0.06, -2.1, -5.1], SAMPING, 0.09, 0.09, B.Logam) }
-  return b.geometry()
-}
-const GELAP2 = (a: string, d: string, e: string, f: string, t = 't') => `ramp(${warna(a)}, ${warna(d)}, ${warna(e)}, ${warna(f)}, ${t})`
-/** arang hangat dua nada berpola loreng Alap, pita amber lebar, hidung krem. Semua ambernya cat, tidak ada yang menyala */
-const CAT_ALAP2 = { aksen: EKOR.bayu, kedua: '#ffb03a', kanopi: `float g = dot(reflect(-V, N), normalize(vec3(-0.3, 0.8, -0.4))); col = ${nada('#e8a23a', 't + 0.2')}; if (g > 0.93) col = ${warna('#fff0c4')}; if (abs(op.z + 7.2) < 0.06 || abs(op.z + 4.4) < 0.05 || op.y < 0.44) col = ${warna('#2b2230')};`,
-  badan: `vec4 q = textureLod(uBrush, mat2(0.8, 0.6, -0.6, 0.8) * vec2(op.x + op.y * 0.9, op.z * 0.62) / 44.0 + 0.13, 0.0); bool muda = q.b + (q.g - 0.5) * 0.3 > 0.52;
-    col = muda ? ${GELAP2('#1f1a28', '#383039', '#51454b', '#7a625c')} : ${GELAP2('#15121d', '#26202b', '#39313a', '#57474a')}; if (N.y < -0.25) col = ${GELAP2('#241e2a', '#3b323b', '#584a4d', '#846a5e', 't + 0.7')};
-    // hidung krem dengan tepi serong dan satu garis amber
-    { float u = op.z + op.y * 0.9; if (ax < 1.0 && u < -8.0) col = ${nada('#f0dfc0', 't + 0.25')}; else if (ax < 1.0 && u < -7.65) col = ${nada(EKOR.bayu, 't + 0.3')}; }
-    // pita amber lebar di sayap, dengan garis krem tipis di sisi dalamnya
-    if (ax > 2.4 && op.y > -0.1 && op.z < 6.2 && abs(on.y) > 0.5) { float u = ax + (op.z - 1.0) * 0.32; if (u > 5.2 && u < 6.5) col = ${nada('#f58220', 't + 0.25')}; else if (u > 6.5 && u < 6.72 || u > 4.92 && u < 5.02) col = ${nada('#ffc766', 't + 0.3')}; }
-    // sirip dan bidang bawah: pita yang sama
-    if (op.y > 1.3 && op.z > 3.5 && ax > 1.4 && ax < 3.0) { float u = op.y - (op.z - 5.0) * 0.22; if (u > 1.55 && u < 2.3) col = ${nada('#f58220', 't + 0.25')}; else if (u > 1.36 && u < 1.46) col = ${nada('#ffc766', 't + 0.3')}; }
-    if (op.y < -0.9 && ax > 2.0 && op.z > 4.5 && abs(ax - 2.75) < 0.2) col = ${nada('#ffc766', 't + 0.2')};
-    // garis tipis sepanjang bahu, dan sambungan panel halus yang lebih terang dari badannya
-    if (ax < 2.8 && abs(ax - (1.45 + 0.62 * smoothstep(-4.0, 1.0, op.z))) < 0.05 && op.z > -4.4 && op.z < 4.2 && on.y > 0.4) col = ${nada('#f58220', 't + 0.3')};
-    for (int i = 0; i < 5; i++) { float g = abs(fract(atan(op.y, op.x) * 1.9) - 0.5) * 0.4; if (ax < 2.7 && abs(op.z - (float[5](-6.4, -3.4, -0.4, 3.2, 5.6))[i] - g) < 0.035) col = mix(col, ${warna('#b98a5e')}, 0.5); }` }
-const DASAR2 = { mesin: [[-0.94, -0.14, 8.4, 0.5], [0.94, -0.14, 8.4, 0.5]] as [number, number, number, number][], ujung: [7.3, 1.6, 4.8] as V, lampu: [-5.75, 0.02, 0.95, 1.2] as [number, number, number, number], cat: CAT_ALAP2 }
-export const ALAP2: Rancangan = { geo: () => alap2(), ...DASAR2 }
-/** di geladak: sayap luar terlipat ke atas, roda turun */
-export const ALAP2_PARKIR: Rancangan = { geo: () => alap2(true), ...DASAR2 }
-function warna(h: string) { const n = parseInt(h.slice(1), 16); return `vec3(${[n >> 16, (n >> 8) & 255, n & 255].map(v => (v / 255).toFixed(3)).join(',')})` }
+import { Builder, box, plate, ring, type V } from '../../shape'
+import { ATAS, B, SAMPING, SARANG, TOSKA, licinkan, nada, type Rancangan } from './alat'
 
 // --- kereta evakuasi: putih, hidung panjang, jendela penuh wajah. Rel di y = 0
 const LEBAR = 1.7
