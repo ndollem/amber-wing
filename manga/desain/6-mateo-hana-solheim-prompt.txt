@@ -1,0 +1,33 @@
+Lembar tokoh Fase 3 game "Amber Wing", gambar 2 dari 2: Mateo, Hana, dan Direktur Solheim. Buat SATU gambar saja, dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode.
+
+BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+CEK DULU: kalau manga/desain/mateo-hana-solheim.png sudah ada, berhenti. Jangan membuat gambar apa pun. Kalau manga/desain/zainab-cole.png BELUM ada, berhenti juga dan beri tahu aku.
+GAMBAR ACUAN, sertakan keduanya sebagai gambar masukan:
+1. manga/desain/zainab-cole.png : gaya pixel, garis, cahaya, susunan lembar, baju terbang, dan KOTAK PENERJEMAH di telinga. Jangan tiru orangnya.
+2. manga/desain/wulan-marsekal.png : gaya pixel dan cara menggambar wajah. Jangan tiru orangnya.
+JANGAN menggambar ulang yang sudah punya acuan: Zainab, Cole, Raka, Bayu, Sekar, Laras, Wulan, Marsekal, dan semua pesawat.
+
+"""
+Character reference sheet, landscape 1536x1024, plain light cream background, no text, no labels, no frames, authentic pixel art in exactly the same style as the attached sheets: same pixel size, same dark outlines, same flat two-tone shading, same warm amber rim light from the left. Three people side by side, each in one third of the sheet: one full body figure almost as tall as the sheet, and beside it a column of large heads. Clear empty space between everything, nothing overlapping, nothing cut off by the sheet.
+
+These are real people in ordinary worn clothes, not costumes and not types. Give each a particular, believable face. Mateo and Hana wear the same plain dusty purple flight suit and brown lace-up boots as in the first attached sheet, and the same small grey TRANSLATOR box hooked over the right ear, visible in every head.
+
+LEFT THIRD: LIEUTENANT MATEO QUISPE, 29, from the mountains of Peru. Short, round and solid, warm brown skin, broad friendly face, round cheeks, small moustache, thick black hair. A worn hand-knitted wool cap with ear flaps and two short plain cords, orange (#ff8a3c, a little faded) with one single darker stripe; the flap on the right side is folded up behind the translator. A plain brown canvas shoulder bag, always a little too full.
+Full body: open hands, about to put an arm around somebody.
+Three heads: 1 a big warm laugh; 2 crying while he keeps working, bareheaded, the cap hanging at his neck by its cords; 3 serious and gentle, refusing something, looking straight at you.
+Beside the heads, one close-up: his hands holding a small plain wooden flute with six finger holes, like a short stick of cane.
+
+MIDDLE THIRD: LIEUTENANT HANA KUROSE, 25, from Japan. Slim, of medium height, light skin, straight black hair cut in an exact chin-length bob with a fringe, narrow quiet face. Under the flight suit a high plain off-white (#f6e7d8) collar, buttoned to the top. Everything on her is clean and exactly straight.
+Full body: standing exactly upright, heels together, one hand holding a small open pocket watch at waist height.
+Three heads: 1 perfectly polite, nothing shows; 2 lips a little open, about to say something, and not saying it, guilty eyes; 3 head lowered, eyes wet, the face still controlled.
+Beside the heads, one close-up: her palm with the open pocket watch, plain silver, round, white dial with simple marks and no numbers, short chain.
+
+RIGHT THIRD: DIRECTOR MARGIT SOLHEIM, about 60, from Norway, a civilian. Tall and straight, pale skin with fine wrinkles, short silver hair combed back, clear light grey eyes. A long straight plain grey (#a5a1b5) coat-suit closed to the neck, dark trousers, simple black shoes. No translator, no badge, no jewellery.
+Full body: standing calmly, one hand holding a plain glass of water, full to the brim, at chest height. She never drinks it.
+Two heads: 1 kind, like a doctor who brings bad news; 2 looking a moment too long at someone she seems to know, the kindness forgotten.
+Beside the heads, one close-up: her hand around the full glass, the water perfectly still.
+
+Do not use blue sky, green, sea blue or teal. No batik, no embroidery, no patterned cloth except the one stripe on the cap, no weapons, no flags. No other people.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Ulangi satu kali saja kalau ada kesalahan besar: tokohnya kurang, tokohnya terpotong, atau wajahnya karikatur. Simpan ke manga/desain/mateo-hana-solheim.png, commit dan push ke codex/manga, tunjukkan kepadaku, lalu berhenti.
