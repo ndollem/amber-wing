@@ -2,7 +2,8 @@
 import * as THREE from 'three'
 import { Builder, box, mix3, plate, ring, type V } from '../../shape'
 import { seed } from '../../story/m21/view'
-import { ATAS, B, SAMPING, SARANG, TOSKA, kokpit, licinkan, nada, tempel, type Rancangan } from './alat'
+import { ATAS, B, SAMPING, SARANG, TOSKA, kokpit, licinkan, nada, tempel, type Cat, type Rancangan } from './alat'
+import { licin, type Ruas } from '../../laguna/loft'
 import { PANEL, antena, bilah, insang, kelopak, mata, serong } from './teknologi'
 
 // --- bangkai kapal: potongan "Kapal mereka" yang sudah ada, patah di tengah. Bagian dalamnya sarang amber
@@ -45,7 +46,20 @@ export const KABEL = (L: number): Rancangan => ({ mesin: [], cat: CAT_BANGKAI, g
 
 // --- Rajawali: pengebom berat berwatak elang bondol. Kepala putih, badan cokelat merah, ekor kipas
 export const RUANG_BOM: V[] = [-3.6, -1.2, 1.2, 3.6].flatMap(z => [-0.72, 0.72].map((x): V => [x, -2.1, z]))
-function bom(b: Builder, x: number, y: number, z: number) { b.loft([ring(x, y, z - 1.15, 0.06, 0.06, 8), ring(x, y, z - 0.8, 0.36, 0.36, 8), ring(x, y, z + 0.5, 0.36, 0.36, 8), ring(x, y, z + 1.05, 0.12, 0.12, 8)], B.Kedua); b.loft([ring(x, y, z - 0.45, 0.385, 0.385, 8), ring(x, y, z - 0.2, 0.385, 0.385, 8)], B.Aksen); for (const [a, d] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) plate(b, [x + a * 0.1, y + d * 0.1, z + 0.6], [x + a * 0.1, y + d * 0.1, z + 1.15], [x + a * 0.36, y + d * 0.36, z + 0.85], [x + a * 0.36, y + d * 0.36, z + 1.25], [a, -d, 0], 0.03, 0.03, B.Logam) }
+/** bom pembakar 2,4 m. rinci = untuk dilihat dekat; yang di ruang bom dan yang jatuh berderet memakai bentuk ringannya */
+function bom(b: Builder, x: number, y: number, z: number, rinci = false) {
+  const n = rinci ? 16 : 10, R = (Z: number, r: number): Ruas => [x, y, z + Z, r], putar = (l: Ruas[], m: number, k = n) => licinkan(b, licin(l, k), m)
+  putar(rinci ? [R(-1.06, 0.13), R(-1.0, 0.2), R(-0.88, 0.28), R(-0.7, 0.34), R(-0.45, 0.365), R(0.25, 0.365), R(0.45, 0.33), R(0.68, 0.23), R(0.92, 0.13), R(1.14, 0.085)] : [R(-1.06, 0.13), R(-0.86, 0.29), R(-0.5, 0.365), R(0.25, 0.365), R(0.66, 0.24), R(1.12, 0.085)], B.Kedua)
+  // pita amber rata dengan kulit
+  putar([R(-0.46, 0.34), R(-0.455, 0.374), R(-0.2, 0.376), R(-0.195, 0.34)], B.Aksen)
+  // sumbu kuningan dengan baling-baling kecil
+  putar([R(-1.3, 0.03), R(-1.26, 0.07), R(-1.14, 0.1), R(-1.05, 0.14)], B.Aksen, 8); if (rinci) { for (const a of [0.4, 2.5, 4.6]) { const C = Math.cos(a), D = Math.sin(a); plate(b, [x + C * 0.03, y + D * 0.03, z - 1.28], [x + C * 0.03, y + D * 0.03, z - 1.22], [x + C * 0.2 - D * 0.05, y + D * 0.2 + C * 0.05, z - 1.3], [x + C * 0.2 + D * 0.05, y + D * 0.2 - C * 0.05, z - 1.22], [0, 0, 1], 0.012, 0.012, B.Logam) } putar([R(-1.06, 0.15), R(-1.02, 0.155)], B.Logam, 10) }
+  // empat sirip tipis yang disatukan cincin di ekor
+  for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + i * Math.PI / 2, C = Math.cos(a), D = Math.sin(a); plate(b, [x + C * 0.26, y + D * 0.26, z + 0.42], [x + C * 0.07, y + D * 0.07, z + 1.16], [x + C * 0.41, y + D * 0.41, z + 0.78], [x + C * 0.41, y + D * 0.41, z + 1.22], [-D, C, 0], 0.024, 0.018, B.Logam) }
+  const m = rinci ? 20 : 10, L = (Z: number, r: number): V[] => Array.from({ length: m }, (_, i) => [x + Math.cos((i / m) * 6.28319) * r, y + Math.sin((i / m) * 6.28319) * r, z + Z]), l0 = L(1.02, 0.43), l1 = L(1.26, 0.42), d0 = L(1.02, 0.4), d1 = L(1.26, 0.39); b.part(l0.flatMap((_, i) => { const j = (i + 1) % m; return [[l0[i], l0[j], l1[j], l1[i]], [d0[j], d0[i], d1[i], d1[j]], [l0[j], l0[i], d0[i], d0[j]], [l1[i], l1[j], d1[j], d1[i]]] }), B.Logam)
+  // dua kait gantungan di punggung, dengan pelat penguatnya
+  if (rinci) for (const q of [-0.32, 0.32]) { box(b, x, y + 0.35, z + q, 0.13, 0.04, 0.24, B.Logam); licinkan(b, new THREE.TorusGeometry(0.065, 0.02, 5, 10).rotateY(Math.PI / 2).translate(x, y + 0.44, z + q), B.Logam) }
+}
 function rajawali(buka: boolean) {
   const b = new Builder(), N = 14
   b.loft([ring(0, -0.1, -17.4, 1.35, 1.25, N), ring(0, 0, -15.4, 1.85, 1.8, N), ring(0, 0.1, -11, 2.25, 2.3, N), ring(0, 0.15, -4, 2.4, 2.4, N), ring(0, 0.15, 7, 2.35, 2.35, N), ring(0, 0.6, 14, 1.6, 1.65, N), ring(0, 1.1, 20, 0.7, 0.7, N)], B.Badan)
@@ -84,4 +98,8 @@ const CAT_RAJAWALI = {
   aksen: '#ffb03a', kedua: '#5f3346', putih: nada('#f3e8da', 't + 0.2'), kanopi: `col = ${nada('#ffc95e', 't + 0.4')};` }
 export const RAJAWALI: Rancangan = { geo: () => rajawali(false), kaca: kacaRajawali, cat: CAT_RAJAWALI, lampu: [-6.9, 0.3, 2.3, 2.7], mesin: [[-15.6, -0.7, 3.3, 0.7], [-8.4, -0.7, -0.1, 0.7], [8.4, -0.7, -0.1, 0.7], [15.6, -0.7, 3.3, 0.7]], ujung: [27.6, 2.9, 8.2] }
 export const RAJAWALI_BUKA: Rancangan = { ...RAJAWALI, geo: () => rajawali(true) }
-export const BOM: Rancangan = { geo: () => { const b = new Builder(); bom(b, 0, 0, 0); return b.geometry() }, cat: CAT_RAJAWALI, mesin: [] }
+/** kulit bom: sambungan pelat, deretan baut, goresan, dan garis tua di hidung */
+const CAT_BOM: Cat = { ...CAT_RAJAWALI, garis: `float a = atan(op.y, op.x); for (int i = 0; i < 3; i++) { float s = (float[3](-0.72, 0.02, 0.56))[i]; if (abs(op.z - s) < 0.008) col *= 0.62; if (length(vec2((fract(a * 2.546) - 0.5) * 0.39, op.z - s - 0.045)) < 0.016) col = ${nada('#b98a92')}; } if (abs(abs(a) - 1.5708) > 1.55 && op.z > -0.7 && op.z < 0.55) col *= 0.66; if (op.z < -0.8 && op.z > -0.86) col *= 0.6; if (b.g > 0.74) col = mix(col, ${nada('#8b5a66')}, 0.5);` }
+export const BOM: Rancangan = { geo: () => { const b = new Builder(); bom(b, 0, 0, 0, true); return b.geometry() }, cat: CAT_BOM, mesin: [] }
+/** bentuk ringan untuk yang jatuh berderet */
+export const BOM_JAUH: Rancangan = { geo: () => { const b = new Builder(); bom(b, 0, 0, 0); return b.geometry() }, cat: CAT_BOM, mesin: [] }

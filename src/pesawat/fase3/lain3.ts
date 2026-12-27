@@ -1,7 +1,7 @@
-// Misi 3.3 (kereta evakuasi, kapal pengungsi) dan 3.6 (Lumbung). Alap Mk II ada di alap2.ts.
+// Misi 3.3 (kereta evakuasi) dan 3.6 (Lumbung). Alap Mk II ada di alap2.ts, kapal di kapal.ts.
 import * as THREE from 'three'
 import { Builder, box, plate, ring, type V } from '../../shape'
-import { ATAS, B, SAMPING, SARANG, TOSKA, licinkan, nada, type Rancangan } from './alat'
+import { B, SAMPING, SARANG, TOSKA, licinkan, nada, type Rancangan } from './alat'
 
 // --- kereta evakuasi: putih, hidung panjang, jendela penuh wajah. Rel di y = 0
 const LEBAR = 1.7
@@ -20,28 +20,6 @@ const CAT_KERETA = { aksen: '#ff9a3c', kedua: '#3a3358', badan: `col = ${nada('#
 /** satu gerbong tengah, untuk disambung sebanyak yang perlu; panjangnya 25,2 m dengan sambungan */
 export const GERBONG: Rancangan = { geo: () => { const b = new Builder(); gerbong(b, -12.2); return b.geometry() }, cat: CAT_KERETA, mesin: [] }
 export const KERETA: Rancangan = { geo: () => { const b = new Builder(); lokomotif(b, -38.6); gerbong(b, -11.8); gerbong(b, 13.4); pantograf(b, 2); return b.geometry() }, cat: CAT_KERETA, mesin: [] }
-
-// --- kapal pengungsi terakhir di pelabuhan: feri 94 m, geladaknya penuh orang
-function feri() {
-  const b = new Builder(), H = (z: number, w: number, d: number): V[] => [[-w, 7, z], [-w * 0.9, 1, z], [-w * 0.62, -d, z], [w * 0.62, -d, z], [w * 0.9, 1, z], [w, 7, z]]
-  b.loft([H(-47, 1.4, 0.6), H(-42, 5, 2.4), H(-32, 8, 3.4), H(36, 8.4, 3.4), H(46, 7.6, 2)], B.Badan); box(b, 0, 7, 2, 16.4, 0.5, 86, B.Bingkai); box(b, 0, 7, -36, 11, 1.2, 10, B.Badan)
-  box(b, 0, 7.5, 4, 14.4, 3, 62, B.Badan); box(b, 0, 10.5, 2, 15.4, 0.35, 64, B.Putih); box(b, 0, 10.8, -2, 12.8, 2.8, 44, B.Badan); box(b, 0, 13.6, -2, 14, 0.35, 47, B.Putih); box(b, 0, 13.9, -17, 11.4, 2.7, 10, B.Badan); box(b, 0, 14.8, -22.1, 10.6, 1.3, 0.4, B.Kedua); box(b, 0, 16.6, -17, 13.4, 0.35, 11, B.Putih); box(b, 0, 16.9, -16, 0.5, 6, 0.5, B.Logam); box(b, 0, 20.6, -16, 4.4, 0.3, 0.4, B.Logam)
-  for (const s of [-1, 1]) { b.loft([[13.9, 1], [18.6, 0.86]].map(([y, k]) => Array.from({ length: 8 }, (_, i): V => { const a = -(i / 8) * Math.PI * 2; return [s * 4.2 + Math.cos(a) * 1.5 * k, y, 13 + (y - 13.9) * 0.25 + Math.sin(a) * 2.4 * k] })), B.Aksen); box(b, s * 4.2, 18.4, 14.2, 2.4, 0.8, 3.6, B.Gelap); for (const z of [-10, -1, 8, 24]) b.loft([ring(8.1 * s, 11.6, z - 3.2, 0.15, 0.2, 6), ring(8.2 * s, 11.4, z - 2, 0.95, 0.9, 6), ring(8.2 * s, 11.4, z + 2, 0.95, 0.9, 6), ring(8.1 * s, 11.6, z + 3.2, 0.15, 0.2, 6)], B.Aksen) }
-  // orang di geladak: kelompok kecil warna-warni
-  let r = 7; const acak = () => (r = (r * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 80; i++) { const atas = i % 2, x = (acak() - 0.5) * 11, z = atas ? 4 + acak() * 16 : 36 + acak() * 7, y = atas ? 13.95 : 7.5; if (atas && Math.abs(Math.abs(x) - 4.2) < 2) continue; box(b, x, y, z, 0.55, 1.15, 0.4, [B.Aksen, B.Kedua, B.Putih, B.Bingkai][i % 4]); box(b, x, y + 1.15, z, 0.34, 0.36, 0.34, B.Gelap) }
-  plate(b, [-5, 1.6, 46], [5, 1.6, 46], [-5, 0.2, 55], [5, 0.2, 55], ATAS, 0.3, 0.2, B.Logam)
-  return b.geometry()
-}
-const CAT_FERI = { aksen: '#ff9a3c', kedua: '#2f7f8f', putih: nada('#f3ece4', 't + 0.2'), badan: `col = op.y < 7.0 ? ${nada('#f0e8de', 't + 0.2')} : ${nada('#e6dfe0', 't + 0.2')}; if (op.y < 0.6) col = ${nada('#8f2f3a')}; else if (op.y < 4.2) { col = ${nada('#2f7f8f')}; if (op.y > 3.5) col = ${nada('#ffb03a')}; if (b.g > 0.7) col = mix(col, ${nada('#a8664a')}, 0.5); }
-    if (op.y > 7.6 && abs(on.y) < 0.5) { float d = op.y < 10.5 ? op.y - 7.6 : op.y < 13.6 ? op.y - 10.8 : op.y - 13.9; float u = (abs(on.x) > 0.5 ? op.z : op.x) / 1.8; if (d > 0.9 && d < 2.0 && abs(fract(u) - 0.5) < 0.32) col = fract(sin(floor(u) * 12.9 + op.y * 0.0) * 437.5) > 0.3 ? vec3(1.0, 0.85, 0.54) : ${nada('#3a3358')}; }` }
-export const FERI: Rancangan = { geo: feri, cat: CAT_FERI, mesin: [] }
-/** perahu nelayan yang ikut mengangkut */
-export const NELAYAN: Rancangan = { cat: CAT_FERI, mesin: [], geo: () => {
-  const b = new Builder(), H = (z: number, w: number, a: number, d: number): V[] => [[-w, a, z], [-w * 0.7, -d * 0.3, z], [0, -d, z], [w * 0.7, -d * 0.3, z], [w, a, z]]
-  b.loft([H(-8.4, 0.25, 4.6, 0.1), H(-6, 1.4, 3.7, 0.7), H(-2, 2.2, 2.9, 1), H(4, 2.2, 2.7, 1), H(7.6, 1.7, 3.1, 0.6)], B.Badan); box(b, 0, 2.5, 0.4, 3.9, 0.25, 11, B.Bingkai); box(b, 0, 2.7, 3.2, 2.7, 2.5, 3, B.Putih); box(b, 0, 4, 1.62, 2.3, 0.8, 0.1, B.Kedua); box(b, 0, 5.2, 3.1, 3.2, 0.22, 3.7, B.Aksen); box(b, 0, 2.6, -1.4, 0.24, 7, 0.24, B.Bingkai); plate(b, [0, 4, -1.4], [0, 4.2, -1.4], [0, 7.6, -5.6], [0, 7.8, -5.6], SAMPING, 0.1, 0.07, B.Bingkai)
-  for (const [x, z, y] of [[-1.7, -5.4, 4], [1.7, -5.4, 4], [-2.25, -1, 3], [2.25, -1, 3], [2.25, 3, 2.9], [-2.25, 3, 2.9]]) b.loft([ring(x, y - 0.7, z - 0.3, 0.12, 0.12, 6), ring(x, y - 0.7, z, 0.36, 0.36, 6), ring(x, y - 0.7, z + 0.3, 0.12, 0.12, 6)], B.Lampu)
-  for (const [x, z, m] of [[-0.9, -3.4, 1], [0.6, -3.9, 6], [0.9, -2.6, 4], [-0.5, -2.3, 6], [0.2, -4.8, 1], [-1.1, 0.5, 4], [1.1, 0.4, 1]]) { box(b, x, 2.75, z, 0.5, 1.05, 0.36, m); box(b, x, 3.8, z, 0.32, 0.34, 0.32, B.Gelap) }
-  return b.geometry() } }
 
 // --- Lumbung: kapal induk mereka. Lengkung yang sama dengan "Kapal mereka", tetapi perutnya menggembung dan ditahan tiga penopang. Panjang 1,2 km
 /** titik lemah ketiga penopang, tepat di bawah perut: x, y, z */
