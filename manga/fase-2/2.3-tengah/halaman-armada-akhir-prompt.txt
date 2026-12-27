@@ -1,0 +1,53 @@
+Amber Wing, misi 2.3 "Labirin Batu", cutscene tengah "Laguna": tambalan untuk halaman 2, tiga panel terakhirnya, "Laut yang terangkat", 3 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-2/2.3-tengah/halaman-armada-akhir.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/acuan/laguna/kapal-segitiga.png : KAPAL MEREKA dari tujuh sudut: atas, samping, depan, dan dari bawah. Bentuknya sudah tetap, ikuti persis.
+- manga/acuan/laguna/kapal-armada.png : SUSUNAN ARMADA dilihat dari bawah: arah, sudut, dan perbandingan besarnya. Hanya sketsa kasar, bukan gaya gambar.
+- manga/fase-2/2.3-tengah/halaman-desa-gabungan.png : DESA dan LAPISAN KEEMASAN yang benar (panel kiri atas): menempel rapat di tiap rumah, bukan kubah.
+- manga/desain/raka.png : RAKA.
+- manga/fase-2/2.3-tengah/halaman-armada.png : GAYA GAMBAR dan WAJAH RAKA di balik helmnya. Bentuk kapal, kubah di atas rumah, dan susunan panelnya SALAH, jangan ditiru.
+- manga/fase-2/2.3-tengah/tata-letak-armada-akhir.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- THE PLACE: a wide quiet lagoon between tall steep pale-grey stone islands whose tops carry crimson leaves, never green. Cloudy daylight, smooth warm amber sky, never blue. Clear calm teal water, almost a mirror.
+- THEIR SHIPS: exactly the attached sheet: a broad smooth teal TRIANGLE with rounded corners like a manta ray, thick in the middle, both wing tips curving UP, one small stubby tail in the centre of the back edge. No windows, no lines, no engines, no lights. Never a leaf, never a long surfboard, never a fish.
+- THE VILLAGE: about ten small fishermen's houses on wooden stilts over the water, joined by plank walkways. Weathered boards, sagging thatch or rusty tin roofs, no two houses alike, everything a little crooked and lived in, drawn by hand with soft irregular lines, never like boxes or 3D models. Laundry, fishing nets, clay pots, narrow outrigger boats still tied up. No people except the boy.
+- THE GOLDEN LAYER: a thin clear honey-coloured skin that follows the outline of every single house closely, roof edge by roof edge, like varnish. NEVER a dome, bubble or ball, no empty air between house and layer.
+- RAKA: exactly his sheet, violet flight uniform, complete long red scarf, and the clear flying helmet with red stripe of the attached page. No scar on his face.
+- Never a round panel on this page: all three panels are slanted.
+
+MOOD OF THIS PAGE: The silence shatters: huge, loud, breathless.
+
+PANEL 1 (centre, top, slanted panel). DOZENS. The biggest panel, as wide as the page. Extreme low angle from the lagoon, widest lens. Dozens of THEIR SHIPS rise out of the sea behind the village in layer above layer up into the clouds; we see their triangular undersides with the raised wing tips. Two or three are huge and cut by the UPPER and RIGHT border, a middle row is clear and complete, far rows shrink to specks. ALL noses point to the LEFT, every one, exactly parallel. Thin white waterfalls pour from their back edges. The whole golden village lies tiny in the lower LEFT third, foam around its stilts. Clear gaps of plain amber sky between the ships.
+MOVES: the three nearest ships, each as one piece; five ships of the middle row, each complete over plain sky; the far rows, as one piece; each waterfall; the village.
+
+PANEL 2 (left, bottom, slanted panel). THE SEA RISES. Camera low between the stilts under a house at the LEFT border, steep wide lens, tilted 12 degrees. The water has run away from the stilts: dark wet wood, mud, shells. Two outrigger boats, each complete, tip over to one side on their ropes. BEHIND the village the sea lifts into one huge smooth teal hill of water with a white torn crest; deep inside it, dark and enormous, the shadow of ONE triangular ship with raised wing tips, nose to the LEFT. The houses wear their golden layer like a tight skin. Amber sky only at the very top.
+MOVES: each boat, complete; the hill of water, as one piece over plain sky; the dark shadow inside it; the crest; drops.
+
+PANEL 3 (right, bottom, slanted panel). THE ACADEMY. RAKA from the chest up, camera at the height of his chin, tilted 10 degrees. His FACE is the centre of the picture, large, fully visible and three quarters to the LEFT: eyes huge, eyebrows high, mouth wide open in a scream, spit on the inside of the clear helmet. Both shoulders are visible. From his shoulder on the LEFT side of the picture his arm goes out clearly, upper arm, bent elbow, forearm, to a bare hand that points out to the LEFT border: hand clearly SMALLER than his face, index finger straight, the other fingers closed, a wide gap between hand and helmet. Nothing covers the helmet or the face. Long red scarf flying to the RIGHT. Hard teal light from the left, plain dark cave behind.
+MOVES: his head with helmet, as one piece; his lower jaw; the pointing arm with hand, as one piece from the shoulder; the scarf end.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 3, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau kapalnya bukan segitiga atau tidak semua menghadap ke kiri, rumahnya di dalam kubah, tangan Raka menutupi helmnya atau tidak tersambung ke bahunya, atau langitnya biru. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-2/2.3-tengah/halaman-armada-akhir.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
