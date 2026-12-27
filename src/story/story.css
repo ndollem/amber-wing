@@ -164,7 +164,7 @@
 
 /* 2.1: adegan Gilang. Pita hitam, HUD disembunyikan; tombol Roll tetap ada untuk membalas */
 .mode-cerita.ms-film.ms-fly :is(#hp, #rear, #sound, #msg) { display: none }
-.mode-cerita.ms-film #ms-world::before, .mode-cerita.ms-film #ms-world::after { content: ''; position: absolute; left: 0; right: 0; height: 8vh; background: #0d0c18; z-index: -1; animation: ms-bar .6s }
+.mode-cerita.ms-film #ms-world::before, .mode-cerita.ms-film #ms-world::after { content: ''; position: absolute; left: 0; right: 0; height: 8vh; height: 8dvh; background: #0d0c18; z-index: -1; animation: ms-bar .6s }
 .mode-cerita.ms-film #ms-world::before { top: 0 } .mode-cerita.ms-film #ms-world::after { bottom: 0 }
 .mode-cerita.ms-film.ms-fly #ms-hud.on ~ #ms-pause { right: 10px }
 @keyframes ms-bar { from { height: 0 } }
@@ -174,8 +174,8 @@
 /* cutscene panel bergerak: kanvas dibuat lebih besar dari layar karena mesinnya menyisakan tepi, supaya panelnya sepenuh mungkin di HP */
 .mg-gerak { position: absolute; left: 50%; top: 50%; width: 111%; height: 114%; transform: translate(-50%, -50%) }
 .mg-title { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; pointer-events: none }
-.mg-title .logo { height: min(38vh, 20vw); max-width: 88vw }
-#ms-screen .logo-datar { height: clamp(44px, calc(40vh - 78px), 110px); max-width: 86vw; flex: none }
+.mg-title .logo { height: min(38vh, 20vw); height: min(38dvh, 20vw); max-width: 88vw }
+#ms-screen .logo-datar { height: clamp(44px, calc(40vh - 78px), 110px); height: clamp(44px, calc(40dvh - 78px), 110px); max-width: 86vw; flex: none }
 #ms-screen .logo-lambang { height: 44px; flex: none }
 
 /* 2.1: peringatan di bawah tengah, jauh dari nama jet dan radio; disembunyikan selama cincin tampil */
@@ -302,3 +302,17 @@ canvas.hg-sheet { position: absolute; inset: 0; width: 100%; height: 100%; image
 .mg-wait .mg-bar { display: block; width: min(260px, 60vw); height: 6px; margin: 8px auto 0; background: linear-gradient(to right, #ffd766 var(--isi, 0%), #f6e7d840 var(--isi, 0%)) } .mg-wait:not(:has(span:not(:empty))) { display: none }
 .mg-net { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); width: min(460px, 88vw); box-sizing: border-box; padding: 14px 16px; background: #1c1e39f2; border: 2px solid #ffd766; text-align: center; font-size: 15px } .mg-net[hidden], .mg-net button[hidden] { display: none } .mg-net p { margin: 0 0 12px }
 .mg-row { display: flex; gap: 8px; justify-content: center } .mode-cerita .mg-net button { position: static; min-height: 48px; padding: 6px 14px; background: #3b3853; font-size: 14px } .mode-cerita .mg-net button.go { background: #2fae6a; color: #fff; font-weight: 700 }
+
+/* HP mendatar dengan bilah browser: isi dirapatkan, dan tombol utama lembar misi pindah ke kanan supaya selalu terlihat */
+@media (max-height: 330px) and (orientation: landscape) {
+  .hg-spec :is(h3, ul) { display: none }
+  .mode-cerita #ms-screen.on { gap: 7px; padding-top: 6px; padding-bottom: 6px }
+  #ms-screen .logo-datar, #ms-screen .emblem { display: none }
+  .ms-sheet { gap: 5px; font-size: 13px } #ms-screen .ms-sheet h2 { font-size: 22px } .ms-goal { font-size: 14px }
+  #ms-screen.brief .ms-sheet > .ms-acts { position: fixed; right: 16px; bottom: 12px; width: 300px; max-width: 34vw; justify-content: flex-end } #ms-screen.brief .ms-sheet > .ms-acts .go { order: 9; width: 100% }
+  #ms-screen .ms-card { min-height: 104px; padding: 7px 9px; gap: 3px } .ms-card b { font-size: 15px } .ms-card .ms-no { font-size: 16px }
+}
+@media (max-height: 250px) and (orientation: landscape) { .ms-where { display: none } #ms-screen .ms-sheet p { line-height: 1.25 } #ms-screen button { min-height: 38px } #ms-screen .ms-card { min-height: 92px } .ms-card b { font-size: 14px } .mode-cerita #msg { top: 76px } }
+/* 1.2: pesan pindah ke bawah, supaya tidak menutupi bidikan */
+.mode-cerita.ms-arm.ms-fly:not(.ms-low) #msg { top: auto; bottom: 12px; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 300px); padding: 4px 14px; font-size: 19px; background: #1c1e39e0 }
+.mode-cerita.ms-arm.ms-fly:not(.ms-low) #msg:empty { display: none }

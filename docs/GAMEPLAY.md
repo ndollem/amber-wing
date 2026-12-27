@@ -93,6 +93,7 @@ Hasil pilot uji (selesai, lalu lama seluruh misi). Pilot uji tidak pernah salah 
 | Gegabah, menembus kabut dan tidak mendahului | 9/12, 146 | 9/12, 82 | 1/12, 109 |
 
 Alamat uji: `?misi=1.2`, dengan tambahan yang sama. `&lapangan=1` melewati lintasan rendah, `&sim=90&ledak=0.4` membekukan gambar 0,4 detik setelah gudang meledak.
+- **Bidikan menempel ke tanah.** Pointer tinggal di tempatnya saat jari dilepas dan mengikuti sasaran yang terkunci, sampai pemain menggesernya. Kadet dan Pilot juga ditarik ke tengah sasaran, Ace tidak. Kalau sasarannya keluar layar, pointer menunggu di tepi dan jet berbalik ke sana.
 
 ### 1.3 Tiga Lawan Satu
 Bertahan 2 menit dari misil latihan dengan Alap. Kendalinya sama dengan mode bebas. Kena 3 kali = gagal. Angka di `src/story/m13/duel.ts`, bagian per tingkat di kolom `duel` `src/difficulty.ts`.

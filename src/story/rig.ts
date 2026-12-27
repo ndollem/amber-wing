@@ -17,6 +17,7 @@ import { makeTerrain, setDune, setQuality } from '../terrain'
 import { buildWorld, heightAt, type Bare, type Shape } from '../world'
 import type { MissionHost } from './missions'
 import type { Code } from './naskah.gen'
+import { tertahan } from '../layar'
 import type { PipitEngine } from './pipit'
 
 export const FOV = 58
@@ -118,7 +119,7 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
       let last = performance.now(), frames = 0, mark = last, slow = 0, quality = 2
       requestAnimationFrame(function frame(now) {
         if (signal.aborted) return
-        const stop = rig.paused || !$('panel').hidden, real = stop ? 0 : Math.min(0.05, Math.max(0, now - last) / 1000), dt = real * (1 - 0.7 * rig.ease); last = now; rig.ease = Math.max(0, rig.ease - real / 1.6)
+        const stop = rig.paused || !$('panel').hidden || tertahan(), real = stop ? 0 : Math.min(0.05, Math.max(0, now - last) / 1000), dt = real * (1 - 0.7 * rig.ease); last = now; rig.ease = Math.max(0, rig.ease - real / 1.6)
         if (dt) for (let k = 0; k < o.speed; k++) { rig.time += dt; uniforms.uTime.value = rig.time; o.step(dt) }
         if (document.body.classList.contains('ms-manga') || document.body.classList.contains('ms-hanggar')) { requestAnimationFrame(frame); return } // tertutup penuh oleh cutscene atau hanggar: jangan menguras baterai
         o.frame(); frames++

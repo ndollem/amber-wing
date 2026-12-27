@@ -480,3 +480,20 @@ Totalnya 225 MB, 62 MB di antaranya delapan cutscene baru. Diunduh per adegan.
 **Diuji.** Pilot uji semua tingkat (hasilnya setara dengan sebelumnya), sentuh, Lewati, tamat, dan `laguna` di `tools/misi.cjs`, yang menguji cutscene aslinya, sambungan ke lepas landas, dan keadaan gagal dimuat.
 
 **Belum diuji.** HP sungguhan.
+
+### Bidikan 1.2 dan layar HP (2026-12-27)
+**Diminta pemilik game.** Pointer 1.2 kurang terlihat, bidikan lepas karena jet bergerak, dan layar terpotong bilah Chrome.
+
+**Yang dibuat.** `Range.sight()` dan `Range.steer()` di `m12/range.ts`, `buildSight()` di `jet.ts`, `src/layar.ts`, dan `makeThumb()` di `m12/pilot.ts`: pilot yang menggeser, melepas jari, melihat, lalu baru menembak. Penjelasan dan gambarnya di `docs/layar/`.
+
+**Diuji.** Pilot jempol (biasa, lambat, kikuk), 12 kali tiap tingkat, dari lapangan tembak:
+
+| | Sebelum | Sesudah |
+|---|---|---|
+| Kadet | 0 dari 36 | 36 dari 36 |
+| Pilot | 0 dari 36 | 34 dari 36 |
+| Ace | 0 dari 36 | 31 dari 36 |
+
+Pilot lama yang menggeser terus-menerus hasilnya setara dengan sebelumnya, kecuali "gegabah" (menembak menembus kabut) yang di Pilot turun dari 9 menjadi 0 dari 12. Layar penuh, keluar, masuk lagi, ditolak, tegak, dan ukuran 800x280 serta 740x235 diuji otomatis. Di tiruan claude.ai layar penuh jalan, pengunci arah ditolak.
+
+**Belum diuji.** HP sungguhan: layar penuh di Chrome Android dan di aplikasi Claude, poni kamera, dan rasa geseran jari.

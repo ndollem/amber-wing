@@ -1,5 +1,6 @@
 // Jam cutscene: mengikuti rekaman narator yang sedang diputar, dan berjalan sendiri di jeda antar rekaman atau kalau suara tidak boleh diputar.
 // Dipakai pemutar lembar (manga.ts) dan pemutar panel bergerak (manga-gerak.ts).
+import { tertahan } from '../layar'
 import { prefs } from '../sound'
 import { get } from './bahan'
 
@@ -27,7 +28,7 @@ export function makeClock({ root, signal, voices, audio, panel, lama, free, wait
     v.currentTime = pos; v.volume = prefs.sfxOn ? Math.min(1, prefs.sfx * 1.1) : 0; playing = k; v.play().catch(() => { if (!signal.aborted) { mute = true; playing = -1 } })
   }
   signal.addEventListener('abort', () => voices.forEach(fade))
-  document.addEventListener('visibilitychange', () => { if (document.hidden) voices.forEach(v => v.pause()); else { last = performance.now(); seek(t) } }, { signal })
+  for (const e of ['visibilitychange', 'amber-tahan']) document.addEventListener(e, () => { if (document.hidden || tertahan()) voices.forEach(v => v.pause()); else { last = performance.now(); seek(t) } }, { signal })
   // sentuhan singkat = panel berikutnya; tahan = lewati semuanya (diurus cutscene.ts)
   let down = 0; const next = () => { const i = panelAt(t); if (i + 1 < panel.length) seek(panel[i + 1].mulai); else t = lama + 9 }
   if (free) {
@@ -38,7 +39,7 @@ export function makeClock({ root, signal, voices, audio, panel, lama, free, wait
   return {
     get t() { return t }, seek, /** bekukan di satu saat, untuk screenshot */ freeze(at: number) { mute = true; t = at },
     tick(now: number) {
-      const dt = Math.min(0.25, (now - last) / 1000); last = now; if (document.hidden || held) return
+      const dt = Math.min(0.25, (now - last) / 1000); last = now; if (document.hidden || held || tertahan()) return
       const v = playing >= 0 ? voices[playing] : null
       if (v && !v.ended) { if (!v.paused) t = audio[playing].mulai + v.currentTime } else { t += dt; const k = voiceAt(t); if (!mute && k !== playing && k >= 0 && t - audio[k].mulai < 0.5) seek(audio[k].mulai) }
       const load = wait?.(t); if (load) { const from = panel[panelAt(t)].mulai; held = true; v?.pause(); t = from; const go = () => { held = false; last = performance.now(); if (!signal.aborted) seek(from) }; load.then(go, go) }

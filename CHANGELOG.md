@@ -4,6 +4,14 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Bidikan 1.2 yang mudah dilihat dan tidak lepas, dan layar penuh di HP
+- Pointer kamera atas di 1.2 digambar ulang: lebih besar, tebal, dan bergaris tepi gelap. Hijau dengan garis silang saat mengunci, jingga saat sasarannya tertutup kabut. Yang lama tidak kelihatan di pasir dan kabut.
+- Bidikan menempel ke tanah, bukan ke layar. Saat jari diam atau dilepas ia tinggal di tempatnya, dan mengikuti sasaran yang terkunci (rakit dan kereta juga) sampai pemain menggesernya. Di Ace ia ikut bergerak tanpa ditarik ke tengah.
+- Sesudah melewati sasaran yang dipegang, jet terbang lurus dulu lalu berbalik. Tadinya ia terus berputar mengejar pointer. Pointer menunggu di tepi layar, dan tidak lagi tertutup tombol, radio, atau pesan.
+- HP: sentuhan pertama membuka layar penuh, dan ada tombol "Penuh" di layar judul, menu, jeda, dan cutscene untuk masuk lagi. Arah dikunci mendatar kalau browser mengizinkan.
+- HP yang dipegang tegak mendapat ajakan memutar HP. Permainan dan cutscene menunggu selama ajakan itu tampil, dan pemain boleh tetap main tegak.
+- Layar mendatar yang pendek karena bilah browser dirapikan: tombol Terbang di lembar misi tidak lagi di bawah layar, dan tombol terbang tidak saling menutupi.
+
 ### Cutscene tengah 2.3 Laguna
 - Cutscene Laguna (28 panel, 1 menit 59 detik) terpasang di misi 2.3, diterima pemilik game (sesi manga, bdec770). Ia diputar begitu jet sampai di mulut laguna.
 - Pendaratan, desa, dialog, dan naiknya armada sekarang hanya ada di cutscene. Sesudahnya cuma lepas landas sekitar 3 detik di 3D, lalu pelarian, jadi tidak ada yang tampil dua kali.

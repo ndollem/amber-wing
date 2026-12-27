@@ -15,7 +15,7 @@ canvas{position:fixed;left:0;top:0;image-rendering:pixelated;touch-action:none}
 /* menutup semua yang lain, termasuk layar judul */
 #load{position:fixed;inset:0;z-index:9;display:grid;place-content:center;place-items:center;gap:18px;background:#1c1e39;font-size:16px;text-align:center;padding:16px}
 #load p{margin:0}
-#load .logo{height:clamp(64px,24vh,170px);max-width:86vw}
+#load .logo{height:clamp(64px,24vh,170px);height:clamp(64px,24dvh,170px);max-width:86vw}
 #downs{top:10px;font-size:15px}
 #fps{bottom:8px}
 #fps,#downs{position:fixed;left:12px;pointer-events:none;text-shadow:1px 1px #1c1e39}
@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid #f6c767}
 .logo{display:block;width:auto;height:auto;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-select:none}
 #title h1{margin:0}
 /* sisa tinggi sesudah teks dan dua tombol, supaya tombolnya tidak pernah keluar layar */
-#title .logo{height:clamp(56px,calc(100vh - 200px),min(25vw,230px,(100vw - 350px)/3.43));max-width:92vw;margin:0 auto}
+#title .logo{height:clamp(56px,calc(100vh - 200px),min(25vw,230px,(100vw - 350px)/3.43));height:clamp(48px,calc(100dvh - 200px),min(25vw,230px,(100vw - 350px)/3.43));max-width:92vw;margin:0 auto}
 #title button{position:static;display:block;margin:0;background:#3b3853;pointer-events:auto;text-shadow:none}
 #title button b,#title button small{display:block;line-height:1.25}
 #title button small{font-size:12px;opacity:.9}
@@ -116,6 +116,22 @@ button:focus-visible{outline:3px solid #f6c767}
 #result.bad h2{color:#ff8a5c}
 #result button{min-width:150px;height:56px;font-size:17px}
 #result #again{background:#2fae6a;color:#fff}
+/* layar penuh dan ajakan memutar HP: src/layar.ts */
+#penuh{display:none;top:6px;right:62px;width:48px;height:48px;z-index:6}
+.bisa-penuh:is(.di-judul,.di-menu) #penuh,.bisa-penuh:has(#ms-screen.on:not(.cut)) #penuh,.bisa-penuh:has(#ms-cut.on) #penuh{display:block}
+.bisa-penuh:has(#ms-cut.on) #penuh{right:114px}.bisa-penuh:has(#ms-screen.board) #penuh{top:auto;right:10px;bottom:16px}body.ms-hanggar #penuh{display:none!important}
+#penuh .tb-nama{bottom:-11px}
+#putar{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;background:#1c1e39f5;text-align:center;font-size:16px}
+#putar[hidden]{display:none}#putar b{font-size:26px;color:#ffd766}#putar p{margin:0;max-width:320px}
+#putar button{position:static;min-width:220px;min-height:52px;background:#3b3853;font-size:16px}#putar button.go{background:#2fae6a;color:#fff;font-weight:700}#putar button[hidden]{display:none}
+#putar i{width:46px;height:82px;margin:16px 0 26px;box-sizing:border-box;border:4px solid #f6e7d8;border-bottom-width:12px;background:#e0341f;animation:putar 2.4s steps(6) infinite}
+@keyframes putar{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media (prefers-reduced-motion:reduce){#putar i{animation:none;transform:rotate(-90deg)}}
+/* HP mendatar dengan bilah browser: tingginya bisa tinggal 230 sampai 300 piksel */
+@media (max-height:300px) and (orientation:landscape){:is(#fire,#missile,#flare,#brake,#bank){zoom:.82}
+#board,#result{gap:5px;padding:5px 16px}#board h2{font-size:18px}#board p{display:none}#board button,#result button{min-height:38px;padding:4px 14px}#board #cards button{min-height:88px;padding:6px 9px;gap:2px}#cards small{line-height:1.2}#result h2{font-size:26px}#result button{height:44px}
+#title{top:2%}#title #to-story{height:58px;margin-top:8px}#title-more{margin-top:8px}#title-more button{height:52px}#fps{display:none}#msg{font-size:22px}
+#title .logo{height:clamp(48px,calc(100dvh - 150px),min(25vw,230px,(100vw - 350px)/3.43))}}
 </style>
 </head>
 <body>

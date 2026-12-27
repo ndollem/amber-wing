@@ -15,7 +15,7 @@ import { ALAP, Flight, PIPIT, clamp } from '../flight'
 import { GATE, STRAIT, academy, makeLine, wrap } from './m11/course'
 import { HABITS, makePilot } from './m11/pilot'
 import { Race } from './m11/race'
-import { HABITS as H12, makePilot as pilot12 } from './m12/pilot'
+import { HABITS as H12, THUMBS as T12, makePilot as pilot12, makeThumb } from './m12/pilot'
 import { Range, coast } from './m12/range'
 import { Duel } from './m13/duel'
 import { BEACONS, Night, makeRocks } from './m14/night'
@@ -98,6 +98,18 @@ for (const level of LEVELS) for (const [name, habit] of Object.entries(H12)) {
   })
   const won = runs.filter(r => r.ok)
   console.log(pad(level, 7), pad(name, 8), `selesai ${won.length}/${runs.length}`, ' seluruhnya', avg(won.map(r => r.all)).toFixed(0), ' gerbang rendah terlewat', avg(runs.map(r => r.grazed)).toFixed(1), ' di bawah 90', `${won.filter(r => r.time <= 90).length}`, ' waktu', avg(won.map(r => r.time)).toFixed(1), ' misil', avg(won.map(r => r.shots)).toFixed(1), ' tanpa meleset', `${won.filter(r => r.clean).length}/${runs.length}`, ' sisa sasaran', avg(runs.map(r => r.left)).toFixed(1), ' terendah', Math.min(...runs.map(r => r.low)).toFixed(0))
+}
+
+// jempol sungguhan: geser, lepas, lihat, baru tekan Misil. Bidikan harus tetap di sasaran walau jetnya bergerak
+for (const level of LEVELS) for (const [name, habit] of Object.entries(T12)) {
+  let win = 0, time = 0, miss = 0, lost = 0, turn = 0, all = 0; const N = 12
+  for (let k = 1; k <= N; k++) {
+    const r = new Range(level), jet = new THREE.Object3D(), m = makeMissiles(new THREE.Scene(), fx, { list: [] } as unknown as Enemies, () => new THREE.Group(), () => new THREE.Object3D(), p => r.land(p), false); r.reset(level, true); r.hinted = false
+    const thumb = makeThumb(r, habit, () => { if (!(r.veiled && level === 'kadet') && m.fire(jet, r.f.speed, r.aim, true, null)) r.shots++ }, k)
+    for (let i = 0, y = r.f.yaw; i < 60 * 400 && r.phase === 'terbang'; i++, all++) { if (r.shots >= 2 && r.shed) r.hinted = true; r.step(1 / 60, thumb(1 / 60), m); jet.position.copy(r.f.pos); jet.rotation.set(r.f.pitch, r.f.yaw, 0, 'YXZ'); jet.updateMatrixWorld(); m.step(1 / 60); turn += Math.abs(wrap(r.f.yaw - y)); y = r.f.yaw }
+    if (r.phase === 'selesai') { win++; time += r.time } miss += r.sloppy; lost += thumb.stat.lepas
+  }
+  console.log(win >= N * 0.75 ? 'OK   ' : 'GAGAL', '1.2', pad(level, 6), pad(name, 7), `selesai ${win}/${N}`, ' waktu', avg([time / Math.max(1, win)]).toFixed(0), ' meleset', (miss / N).toFixed(1), ' bidikan lepas', (lost / N).toFixed(1), ' putaran per menit', (turn / 6.2832 / (all / 3600)).toFixed(1))
 }
 
 buildWorld(academy, denah(cleared).bare)

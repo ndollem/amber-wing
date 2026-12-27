@@ -11,6 +11,7 @@ import { makeSea } from '../sea'
 import { makeSky } from '../sky'
 import { cincin } from '../tombol'
 import { onBack } from '../kembali'
+import { tertahan } from '../layar'
 import { beep, boom, buzz, engine, guns, hurtSound, listen, startMusic, whoosh } from '../sound'
 import { $, makeStage, wirePanel } from '../stage'
 import { makeTerrain, setQuality } from '../terrain'
@@ -252,7 +253,7 @@ export function startCanyon(signal: AbortSignal, leave: () => void) {
   let last = performance.now(), frames = 0, mark = last, slow = 0, quality = 2
   requestAnimationFrame(function frame(now) {
     if (signal.aborted) return
-    const dt = panel.hidden ? Math.min(0.05, Math.max(0, now - last) / 1000) : 0; last = now
+    const dt = panel.hidden && !tertahan() ? Math.min(0.05, Math.max(0, now - last) / 1000) : 0; last = now
     if (dt) step(dt)
     place(); draw(); frames++
     listen(camera); engine(f.burn, f.turn, 0, 0, f.down > 0 || !panel.hidden || state === 'akhir')

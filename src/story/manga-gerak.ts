@@ -1,6 +1,7 @@
 // Pemutar panel bergerak: satu ilustrasi per panel dengan kamera, hujan, cahaya, dan transisi.
 // Mesin gambarnya milik sesi manga (manga/gerak/pemutar.js) dan dipakai apa adanya. Ia diambil bersama bahannya oleh tools/ambil-manga.py,
 // jadi gerak atau transisi baru di sana langsung berlaku tanpa mengubah game. Berkas ini hanya mengurus waktu, suara, teks, dan kegagalan.
+import { tertahan } from '../layar'
 import { currentLang, t } from '../i18n'
 import { hiss, hush } from '../sound'
 import { logo } from '../logo'
@@ -157,7 +158,7 @@ export async function showGerak({ root, signal, free, stay, strict, skip }: Cuts
   await new Promise<void>((done, fail) => {
     signal.addEventListener('abort', () => done())
     requestAnimationFrame(function frame(now) {
-      if (signal.aborted) return; clock.tick(now); hiss(document.hidden ? 0 : hissAt(p.panel, clock.t)); root.dataset.t = clock.t.toFixed(2); if (clock.t >= p.lama + 0.4) return done()
+      if (signal.aborted) return; clock.tick(now); hiss(document.hidden || tertahan() ? 0 : hissAt(p.panel, clock.t)); root.dataset.t = clock.t.toFixed(2); if (clock.t >= p.lama + 0.4) return done()
       // kartu grafis kehabisan memori di tengah jalan: suara tetap jalan, dan adegan tidak pernah membuat pemain terjebak
       try { if (!lost) draw(); pace(now) } catch (e) { failed = true; return fail(Object.assign(new Error(String(e)), { heard: p.panel.flatMap(q => q.subtitle).filter(s => s.mulai <= clock.t).map(s => s.id) })) }
       requestAnimationFrame(frame)

@@ -9,6 +9,7 @@ const TEXT = {
   'title.list': ['Daftar misi', 'Missions'], 'title.list.d': ['Pilih misi, Hanggar', 'Pick a mission, Hangar'], 'title.free': ['Terbang bebas', 'Free flight'], 'title.free.d': ['Tanpa misi, tanpa akhir', 'No mission, no ending'], 'title.canyon.d': ['Adu cepat di antara tebing', 'Race between the cliffs'],
   'free.hint': ['Geser jari untuk mengarahkan', 'Drag to steer'], 'free.hintMouse': ['Gerakkan mouse untuk mengarahkan', 'Move the mouse to steer'],
   'title.canyon': ['Tantangan ngarai', 'Canyon challenges'],
+  'layar.penuh': ['Layar penuh', 'Full screen'], 'layar.ikon': ['Penuh', 'Full'], 'layar.tolak': ['Ditolak', 'Refused'], 'layar.putar': ['Putar HP-mu', 'Turn your phone'], 'layar.mendatar': ['Amber Wing dimainkan mendatar.', 'Amber Wing is played sideways.'], 'layar.otomatis': ['Kalau gambarnya tidak ikut berputar, nyalakan putar otomatis di HP-mu.', 'If the picture does not turn, switch on auto-rotate on your phone.'], 'layar.tegak': ['Lanjut tegak', 'Stay upright'],
   'btn.roll': ['Roll', 'Roll'], 'btn.fire': ['Roll, tahan untuk burner', 'Roll, hold for burner'], 'btn.burner': ['tahan: burner', 'hold: burner'],
   'btn.missile': ['Misil', 'Missile'], 'btn.flare': ['Flare', 'Flare'], 'btn.view': ['Kamera', 'Camera'], 'btn.sound': ['Suara', 'Sound'],
   'btn.brake': ['Rem', 'Brake'], 'btn.bank': ['Miring', 'Bank'], 'btn.menu': ['Menu', 'Menu'],

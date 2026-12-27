@@ -237,6 +237,19 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | 
       if (!corner && !dot0) discard;
       o = vec4(${hot(color)}, 1.0); }`,
   })); p.frustumCulled = false; p.renderOrder = 10; return p }
+  /** pointer bidik kamera atas: siku tebal bergaris tepi gelap di kedua sisi, jadi terbaca di pasir, laut, dan kabut. uMode: 0 = bebas, 1 = mengunci (hijau, rapat, dengan garis silang), 2 = sasaran tertutup kabut (jingga) */
+  const buildSight = () => { const uMode = { value: 0 }, size = { value: 43 }, p = new THREE.Points(rg, new THREE.ShaderMaterial({
+    glslVersion: THREE.GLSL3, uniforms: { ...u, uSize: size, uMode }, depthTest: false, depthWrite: false, transparent: true,
+    vertexShader: COMMON + /* glsl */ `uniform float uSize; void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_PointSize = uSize; }`,
+    fragmentShader: COMMON + /* glsl */ `uniform float uSize, uMode; out vec4 o;
+    // isi pola di piksel p: siku setebal 4, titik tengah 3x3, dan garis silang saat mengunci
+    bool isi(vec2 p, float h){ float a = max(p.x, p.y), b = min(p.x, p.y); if (a < 1.5) return true; if (a > h - 1.5 || a < 0.0) return false; bool siku = a > h - 5.5 && b > h * (uMode > 0.5 && uMode < 1.5 ? 0.2 : 0.46); return siku || (uMode > 0.5 && uMode < 1.5 && b < 0.5 && a > 4.5 && a < h - 7.5); }
+    void main(){
+      float h = (uSize - 1.0) * 0.5; vec2 q = floor(gl_PointCoord * uSize) - h; vec3 k = uMode < 0.5 ? ${hot('#fff6e6')} : uMode < 1.5 ? ${hot('#5dffa0')} : ${hot('#ff9a3c')};
+      if (isi(abs(q), h)) { o = vec4(k, 1.0); return; }
+      for (int x = -1; x < 2; x++) for (int y = -1; y < 2; y++) if (isi(abs(q + vec2(x, y)), h)) { o = vec4(${hot('#14122b')}, 1.0); return; }
+      discard; }`,
+  })); p.frustumCulled = false; p.renderOrder = 11; p.visible = false; scene.add(p); return Object.assign(p, { mode: uMode, size }) }
   const reticle = makeReticle('#fff6e6')
   for (const m of group.children) m.frustumCulled = false
   scene.add(group, trail); if (!enemy) scene.add(reticle)
@@ -254,7 +267,7 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | 
   }
   const tipAt = (s: number) => group.localToWorld(tmp.set(tip[0] * (s ? 1 : -1), tip[1], tip[2]))
   return {
-    group, trail, reticle, u, gear, rapat, uSize, buildMissile, buildMark: () => makeReticle('#ff7a2e'),
+    group, trail, reticle, u, gear, rapat, uSize, buildMissile, buildSight, buildMark: () => makeReticle('#ff7a2e'),
     /** mulai jejak baru (setelah pindah tempat) */
     trailReset() { started = false },
     /** panggil setelah transform group diset untuk frame ini */

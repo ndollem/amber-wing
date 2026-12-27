@@ -1,7 +1,7 @@
 // Aturan misi 1.2 tanpa DOM: lapangan tembak, lima sasaran, gudang tua, dan jatah misil. Bisa diterbangkan pilot uji di Node.
 import * as THREE from 'three'
 import { TUNING, type Level } from '../../difficulty'
-import { Flight, PIPIT, type Input } from '../../flight'
+import { Flight, PIPIT, clamp, damp, type Input } from '../../flight'
 import { castGround, type makeMissiles } from '../../missiles'
 import { CELL, N, heightAt, smooth, type Shape } from '../../world'
 import { RUNWAY, academy, type Gate } from '../m11/course'
@@ -60,6 +60,12 @@ export class Range {
   targets: Target[] = []; shed = true; private fuse = 0
   /** titik jatuh misil sekarang, dan sasaran yang sedang dibidik (6 = gudang) */
   aim = new THREE.Vector3(); locked = 0
+  /** bidikan menempel ke tanah: titik yang dibidik pemain, dan sasaran yang diikuti (0 = tidak ada). Lepas begitu pemain menggesernya */
+  spot = new THREE.Vector3(); kept = 0
+  /** bagian layar yang boleh dipakai pointer, satuan setengah tinggi layar: kiri, kanan, atas, bawah. Diisi misinya supaya pointer tidak tertutup tombol dan radio */
+  view = { l: -1.75, r: 1.75, t: -0.8, b: 0.8 }
+  /** sudah digeser pemain sejak kamera atas dibuka; sebelum itu pointer ikut maju bersama jet */ private touched = false
+  private idle = 0; private sx = NaN; private sy = NaN; /** arah terbang terakhir yang diminta pemain */ private head = 0; /** baru melewati sasaran: lurus dulu, baru berbalik */ private past = false; private back = false; private lead = [0, 0]
   /** pointer dekat sasaran yang sedang tertutup kabut */
   veiled = false
   /** gudang baru ditandai setelah Sekar menyebutnya */
@@ -74,7 +80,7 @@ export class Range {
   /** open = langsung dari lapangan tembak, tanpa lintasan rendah */
   reset(level = this.level, open = false) {
     this.next = this.grazed = 0
-    this.level = level; this.phase = open ? 'terbang' : 'masuk'; this.time = this.t = this.shots = this.sloppy = this.fuse = this.locked = 0; this.shed = true; this.hinted = open; this.motor.reset()
+    this.level = level; this.phase = open ? 'terbang' : 'masuk'; this.time = this.t = this.shots = this.sloppy = this.fuse = this.locked = this.kept = 0; this.touched = this.past = this.back = false; this.sx = NaN; this.shed = true; this.hinted = open; this.motor.reset()
     this.targets = PLAN.map(([x, z, kind], i) => ({ n: i + 1, x, z, kind, up: true, t: 0, lx: x, lz: z, yaw: 0, moving: kind === 'rakit' || kind === 'kereta', fog: false })); this.clock = 0; this.move()
     this.f = new Flight({ ...PIPIT }); if (open) { this.f.pos.set(OPEN.x, 118, OPEN.z); this.f.yaw = -Math.PI / 2 } else { this.f.pos.set(START.x, 150, START.z); this.f.yaw = LOWS[0].yaw }
   }
@@ -83,10 +89,10 @@ export class Range {
     const { f } = this
     if (this.phase === 'terbang') this.time += dt; else this.t += dt
     if (this.phase === 'masuk') this.enter()
-    f.step(dt, { ...inp, burner: this.motor.step(dt, inp.burner, TUNING[this.level].race.heat, f) })
+    f.step(dt, { ...inp, ...(inp.top ? this.steer(inp) : {}), burner: this.motor.step(dt, inp.burner, TUNING[this.level].race.heat, f) })
     this.clock += dt; this.move(); for (const o of this.targets) if (!o.up) o.t += dt
     if (this.fuse > 0 && (this.fuse -= dt) <= 0) this.explode()
-    this.sight()
+    this.sight(dt, inp)
     // misil habis dan semuanya sudah mendarat, tetapi masih ada yang berdiri
     if (this.phase === 'terbang' && m.ammo <= 0 && this.shots <= m.hits && this.fuse <= 0) { this.phase = 'habis'; this.t = 0; this.on.empty?.() }
   }
@@ -113,17 +119,59 @@ export class Range {
   }
   foggy(x: number, z: number, half = TUNING[this.level].range.fog) { if (Math.abs(z - FOG.z) > 110) return false; for (let k = 0; k < FOG.count; k++) if (Math.abs(x - fogX(k, this.clock)) < half) return true; return false }
 
-  /** titik di tanah di bawah pointer kamera atas; di dekat sasaran ditarik ke tengahnya, tergantung tingkat */
-  private sight() {
-    const { f } = this, pull = TUNING[this.level].range.magnet
-    top.copy(f.pos); top.y += HIGH
-    castGround(top, ray.set(f.ax * K, -1, f.ay * K).normalize(), 2500, this.aim)
+  /** letak yang harus dibidik untuk sasaran n (6 = gudang), null kalau sudah tidak ada */
+  private at(n: number) { if (n === 6) return this.shed && this.hinted ? { lx: SHED.x, lz: SHED.z } : null; const o = this.targets[n - 1]; return o?.up ? o : null }
+  /** titik layar ke tanah, memakai kamera yang sama dengan yang digambar */
+  private cast(x: number, y: number, out: THREE.Vector3) { top.copy(this.f.pos); top.y += HIGH; return castGround(top, ray.set(x * K, -1, y * K).normalize(), 2500, out) }
+
+  /**
+   * Pointer kamera atas menempel ke TANAH, bukan ke layar. Saat jari diam atau dilepas, ia tinggal di tempatnya; kalau di atas sasaran, ia mengikuti sasaran itu.
+   * inp.ax/ay ditulis balik dengan letaknya di layar sekarang, jadi geseran berikutnya selalu mulai dari tempat pointer terlihat.
+   */
+  private sight(dt: number, inp: Input) {
+    const { f, spot, view } = this, pull = TUNING[this.level].range.magnet
+    if (!inp.top) { this.touched = false; this.kept = 0; this.sx = NaN; this.cast(inp.ax, inp.ay, spot); this.aim.copy(spot); this.lock(pull); return }
+    const first = Number.isNaN(this.sx), moved = !first && (Math.abs(inp.ax - this.sx) > 1e-6 || Math.abs(inp.ay - this.sy) > 1e-6)
+    if (moved) { this.touched = true; this.idle = this.kept = 0; this.past = this.back = false; this.cast(inp.ax, inp.ay, spot) }
+    else if (!this.touched) this.cast(inp.ax, inp.ay, spot)
+    else {
+      this.idle += dt; const o = this.kept && this.at(this.kept)
+      if (o) { // ikut sasaran; Kadet dan Pilot juga ditarik ke tengahnya
+        spot.x += o.lx - this.lead[0]; spot.z += o.lz - this.lead[1]; if (pull) { const k = damp(9, dt); spot.x += (o.lx - spot.x) * k; spot.z += (o.lz - spot.z) * k }
+      } else this.kept = 0
+      spot.y = Math.max(0, heightAt(spot.x, spot.z))
+    }
+    // letaknya di layar. Kalau tanahnya sudah lewat, pointer menunggu di tepi layar dan tidak pernah hilang
+    const h = K * (f.pos.y + HIGH - spot.y), x = (spot.x - f.pos.x) / h, y = (spot.z - f.pos.z) / h, cx = clamp(x, view.l, view.r), cy = clamp(y, view.t, view.b), out = Math.abs(cx - x) + Math.abs(cy - y) > 0.004
+    if (out) { this.cast(cx, cy, this.aim); if (!this.kept) spot.copy(this.aim) } else this.aim.copy(spot)
+    inp.ax = this.sx = cx; inp.ay = this.sy = cy
+    if (moved || !this.touched) this.head = Math.hypot(cx, cy) > 0.12 ? Math.atan2(-cx, -cy) : f.yaw
+    this.lock(pull)
+    if (this.touched && this.locked && !this.kept && this.idle > 0.12) this.kept = this.locked
+    const o = this.kept && this.at(this.kept); if (o) this.lead = [o.lx, o.lz]
+  }
+  private lock(pull: number) {
     this.locked = 0; this.veiled = false; let best = Math.max(pull, DIRECT)
     // sasaran yang tertutup kabut tidak bisa dikunci; boleh ditembak dengan mengira-ngira
     for (const o of this.targets) if (o.up && o.fog && Math.hypot(o.lx - this.aim.x, o.lz - this.aim.z) < 60) this.veiled = true
     for (const o of [...this.targets.filter(o => o.up && !o.fog), ...(this.shed && this.hinted && !this.foggy(SHED.x, SHED.z) ? [{ n: 6, lx: SHED.x, lz: SHED.z }] : [])]) { const d = Math.hypot(o.lx - this.aim.x, o.lz - this.aim.z); if (d < best) { best = d; this.locked = o.n } }
-    if (this.locked && pull) { const o = this.locked === 6 ? { lx: SHED.x, lz: SHED.z } : this.targets[this.locked - 1]; this.aim.set(o.lx, Math.max(0, heightAt(o.lx, o.lz)), o.lz) }
+    if (this.locked && pull) { const o = this.at(this.locked)!; this.aim.set(o.lx, Math.max(0, heightAt(o.lx, o.lz)), o.lz) }
   }
+
+  /** arah terbang di kamera atas. Pointer yang sedang digeser diikuti seperti biasa. Sesudah dilepas: jet lurus terus, kecuali ada sasaran yang dipegang. Sasaran itu dilewati, lalu jet terbang lurus dulu sebelum berbalik, jadi tidak berputar di tempat */
+  private steer(inp: Input) {
+    const { f } = this, go = (yaw: number) => ({ ax: -Math.sin(yaw) * 0.5, ay: -Math.cos(yaw) * 0.5 })
+    if (!this.touched || this.idle < 0.25) return { ax: inp.ax, ay: inp.ay }
+    if (!this.kept) return go(this.head)
+    const dx = this.spot.x - f.pos.x, dz = this.spot.z - f.pos.z, d = Math.hypot(dx, dz), to = Math.atan2(-dx, -dz), off = Math.abs(Math.atan2(Math.sin(to - f.yaw), Math.cos(to - f.yaw)))
+    if (this.past && d > 330) { this.past = false; this.back = true }
+    if (this.back && off < 0.35) this.back = false
+    if (!this.past && !this.back && off > 1.2 && d < 280) { this.past = true; this.head = f.yaw }
+    return go(this.past || (off < 1.2 && d < 40) ? (this.past ? this.head : f.yaw) : to)
+  }
+
+  /** letak sasaran terdekat di layar kamera atas, untuk alat uji */
+  nearest() { const { f } = this, h = K * (f.pos.y + HIGH - 3), o = this.targets.filter(o => o.up).sort((a, b) => Math.hypot(a.x - f.pos.x, a.z - f.pos.z) - Math.hypot(b.x - f.pos.x, b.z - f.pos.z))[0]; return o ? [+((o.lx - f.pos.x) / h).toFixed(3), +((o.lz - f.pos.z) / h).toFixed(3)] : [0, 0] }
 
   /** misil mendarat di p */
   land(p: THREE.Vector3) {

@@ -13,7 +13,7 @@ import { denah } from '../m11/bangunan'
 import { RUNWAY } from '../m11/course'
 import type { MissionHost, MissionStage } from '../missions'
 import { FOV, makeRig, put } from '../rig'
-import { HABITS, makePilot } from './pilot'
+import { HABITS, THUMBS, makePilot, makeThumb } from './pilot'
 import { FAST, HIGH, LOADED, LOW, LOWS, PROMISED, Range, SHED, coast, sandy } from './range'
 import { makeRange } from './view'
 
@@ -28,6 +28,7 @@ export function load(host: MissionHost): MissionStage | null {
   const { scene, uniforms, jet, fx, input, msg, say, camera } = rig, view = makeRange(scene, uniforms, range.targets), hud = $('ms-hud')
   const none = { list: [] } as unknown as Enemies // tidak ada musuh di misi ini
   const missiles = makeMissiles(scene, fx, none, jet.buildMissile, jet.buildMark, p => { rig.shake = Math.max(rig.shake, 0.35); range.land(p) }, false)
+  const sight = jet.buildSight(); let pop = 0, was = 0
   document.body.classList.add('ms-arm'); signal.addEventListener('abort', () => document.body.classList.remove('ms-arm', 'ms-low'))
   const isi = cincin('missile', PROMISED)
 
@@ -71,6 +72,11 @@ export function load(host: MissionHost): MissionStage | null {
 
   // --- satu langkah
   const p = new THREE.Vector3(), eye = new THREE.Vector3(), chaseP = new THREE.Vector3(), chaseQ = new THREE.Quaternion(), topQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0))
+  /** tempat pointer boleh berada: tidak di bawah tombol kanan, dan tidak di bawah kotak radio */
+  function room() {
+    const W = innerWidth, H = innerHeight, half = H / 2, a = W / H, tb = $('fire').getBoundingClientRect().left || W - 114, r = $('ms-radio'), atas = r.classList.contains('on') ? r.offsetTop + r.offsetHeight + 24 : 34
+    range.view.l = -a + 24 / half; range.view.r = Math.min(a, tb / half - a) - 24 / half; range.view.t = Math.min(-0.3, atas / half - 1); range.view.b = 1 - 26 / half
+  }
   function step(dt: number, inp: Input) {
     const f = range.f
     if (fled >= 0) fled += dt
@@ -78,7 +84,7 @@ export function load(host: MissionHost): MissionStage | null {
     if (mode === 'latar') { rig!.orbit(dt, RUNWAY.y); rig!.pose(dt); jet.trail.visible = false; fx.step(dt); return }
     if (range.phase === 'masuk' && inp.top) { input.top = inp.top = false; msg(t('m12.closed'), false, 1.4) }
     if (range.phase === 'masuk' && range.clock > 1.2 && !coachedLow) { coachedLow = true; msg(t('m12.dive'), true, 3.4) }
-    range.step(dt, inp, missiles); rig!.pose(dt); jet.trail.visible = true; missiles.step(dt)
+    room(); range.step(dt, inp, missiles); rig!.pose(dt); jet.trail.visible = true; missiles.step(dt)
     topT = Math.min(1, Math.max(0, topT + (inp.top ? dt : -dt) / SWITCH)); nagged = Math.max(0, nagged - dt); calm += dt
     look = Math.max(0, look - dt); focus += ((look > 0 ? 1 : 0) - focus) * (1 - Math.exp(-(look > 0 ? 9 : 3.5) * dt)) // kamera menoleh ke gudang selama hening dan ledakan
     if (range.phase === 'selesai' && !look && range.t > 1.4) input.top = false
@@ -97,15 +103,17 @@ export function load(host: MissionHost): MissionStage | null {
   }
 
   function draw() {
+    if (mode !== 'main') sight.visible = false
     const on = mode === 'main' && range.phase === 'terbang', enter = mode === 'main' && range.phase === 'masuk', f = range.f, top = topT * topT * (3 - 2 * topT), { pin } = rig!
     if (mode === 'main') {
       rig!.chase(range.motor.heat > 0.7 ? 0.18 : 0); rig!.reticle(on || enter)
       if (top > 0) {
         chaseP.copy(camera.position); chaseQ.copy(camera.quaternion); const s = rig!.shake * rig!.shake * 5
         camera.position.lerpVectors(chaseP, p.set(f.pos.x + Math.sin(rig!.time * 61) * s, f.pos.y + HIGH, f.pos.z + Math.sin(rig!.time * 73) * s).lerp(eye.set(SHED.x + Math.sin(rig!.time * 61) * s, f.pos.y + HIGH - 40, SHED.z + 20 + Math.sin(rig!.time * 73) * s), focus), top); camera.quaternion.slerpQuaternions(chaseQ, topQ, top)
-        camera.fov = FOV + (56 - FOV) * top; rig!.lens(); jet.reticle.position.lerp(range.aim, top)
+        camera.fov = FOV + (56 - FOV) * top; rig!.lens(); jet.reticle.visible = false
       }
-      jet.uSize.value = top > 0.5 ? (range.locked ? 25 : 19) : 13
+      jet.uSize.value = 13; const bidik = range.phase === 'terbang' && top > 0.5 && look < 0.1; sight.visible = bidik
+      if (bidik) { sight.position.copy(range.aim); sight.mode.value = range.locked ? 1 : range.veiled ? 2 : 0; if (range.locked && range.locked !== was) { pop = 1; buzz(12) } was = range.locked; pop = Math.max(0, pop - 0.09); sight.size.value = (range.locked ? 47 : 43) + Math.round(pop * 8) * 2 }
     }
     if (on) {
       put('ms-clock', range.time.toFixed(1)); $('ms-clock').classList.toggle('low', range.time > FAST)
@@ -141,11 +149,13 @@ export function load(host: MissionHost): MissionStage | null {
     start: (_, quick) => begin(quick, q.has('lapangan')), retry: () => begin(true, true), pause(v) { rig.paused = v },
   }
 
-  const bot = (name: string | null) => { const b = makePilot(range, HABITS[name ?? 'biasa'] ?? HABITS.biasa, fire); return (dt: number) => { if (range.phase === 'masuk') return b(dt); if (range.phase === 'terbang') input.top = range.t > 0.5 || range.time > 1.5; const v = b(dt); if (range.phase !== 'terbang') return { ...input, x: 0, y: 0 }; return { ...v, top: input.top } } }
+  const bot = (name: string | null) => { if (name && THUMBS[name]) { const j = makeThumb(range, THUMBS[name], fire); return (dt: number) => { const v = j(dt); input.top = v.top; return v } } const b = makePilot(range, HABITS[name ?? 'biasa'] ?? HABITS.biasa, fire); return (dt: number) => { if (range.phase === 'masuk') return b(dt); if (range.phase === 'terbang') input.top = range.t > 0.5 || range.time > 1.5; const v = b(dt); if (range.phase !== 'terbang') return { ...input, x: 0, y: 0 }; return { ...v, top: input.top } } }
+  // &bidik=x,z : bekukan kamera atas dengan pointer di titik itu; &kunci=1 dan &kabut=1 = keadaannya
   // ?misi=1.2&sim=detik&pilot=rapi : bekukan gambar. &ledak=0.4 = berhenti sekian detik sesudah gudang meledak
   if (q.has('sim')) {
     begin(false, q.has('lapangan')); const pilot = bot(q.get('pilot'))
     for (let i = 0; i < 60 * num('sim', 0); i++) { rig.time = uniforms.uTime.value += 1 / 60; step(1 / 60, pilot(1 / 60)); if (q.has('ledak') && fled >= num('ledak', 0)) break }
+    if (q.has('bidik')) { const [x, z] = q.get('bidik')!.split(',').map(Number); range.f.pos.set(x - num('geser', 70), 118, z + 30); range.aim.set(x, Math.max(0, heightAt(x, z)), z); range.locked = num('kunci', 0); range.veiled = q.has('kabut'); topT = 1; look = focus = 0; $('msg').textContent = ''; radio.clear(); rig.pose(0) }
     draw(); document.body.dataset.ready = JSON.stringify({ phase: range.phase, time: +range.time.toFixed(1), left: range.left, ammo: missiles.ammo, tris: rig.renderer.info.render.triangles, calls: rig.renderer.info.render.calls })
     return { idle() {}, start() {}, retry() {}, pause() {} }
   }
@@ -153,7 +163,7 @@ export function load(host: MissionHost): MissionStage | null {
   api.idle()
   rig.run({
     speed: num('cepat', 1), step: dt => step(dt, auto && mode === 'main' ? auto(dt) : input), frame: draw, playing: () => mode === 'main', quiet: () => mode === 'latar' || range.phase === 'habis', burn: () => (range.motor.cough ? 0 : range.f.burn), top: () => topT,
-    state: () => ({ misi: '1.2', mode, phase: range.phase, time: +range.time.toFixed(1), left: range.left, ammo: missiles.ammo, shots: range.shots, gate: range.next, y: Math.round(range.f.pos.y), top: topT, ax: +range.f.ax.toFixed(2), locked: range.locked, hinted: range.hinted, shed: range.shed, x: Math.round(range.f.pos.x), z: Math.round(range.f.pos.z) }),
+    state: () => ({ misi: '1.2', mode, phase: range.phase, time: +range.time.toFixed(1), left: range.left, ammo: missiles.ammo, shots: range.shots, gate: range.next, y: Math.round(range.f.pos.y), top: topT, ax: +input.ax.toFixed(3), ay: +input.ay.toFixed(3), locked: range.locked, kept: range.kept, near: range.nearest(), hinted: range.hinted, shed: range.shed, x: Math.round(range.f.pos.x), z: Math.round(range.f.pos.z) }),
   })
   return api
 }

@@ -12,6 +12,7 @@ import { onLang, setLang, t, translate, type Lang } from './i18n'
 import { makeInput } from './input'
 import { loading, logo } from './logo'
 import { onBack } from './kembali'
+import { pasangLayar, tertahan } from './layar'
 import { nextMission } from './story/missions'
 import { progressed } from './story/save'
 import { RES, makeJet } from './jet'
@@ -217,7 +218,7 @@ function start(signal: AbortSignal) {
   let slow = 0, quality = 2, last = performance.now(), frames = 0, mark = last
   requestAnimationFrame(function frame(now) {
     if (signal.aborted) return
-    const dt = panel.hidden ? Math.min(0.05, Math.max(0, now - last) / 1000) : 0; last = now
+    const dt = panel.hidden && !tertahan() ? Math.min(0.05, Math.max(0, now - last) / 1000) : 0; last = now
     if (q.has('foe')) threats.hurry()
     if (dt) step(dt)
     place(); track(dt); draw(); instruments(dt); frames++
@@ -253,7 +254,7 @@ function open(mode: Mode, how?: 'lanjut' | 'daftar') {
   // beri browser kesempatan menampilkan teks loading sebelum dunia dihitung
   requestAnimationFrame(() => setTimeout(() => { if (!signal.aborted) canyon ? startCanyon(signal, home) : story ? startStory(signal, home, how) : start(signal) }, 30))
 }
-pasangTombol(); translate()
+pasangTombol(); pasangLayar(); translate()
 for (const b of document.querySelectorAll<HTMLElement>('#pick-lang button')) b.addEventListener('click', () => setLang(b.dataset.lang as Lang))
 const asked = new URLSearchParams(location.search)
 if (asked.get('mode') === 'tokoh') startSheet() // lembar tokoh, hanya untuk uji
