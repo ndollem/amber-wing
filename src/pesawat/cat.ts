@@ -33,8 +33,6 @@ const BODY: Record<Skin, string> = {
   angkut: `col = N.y < -0.4 ? ${r4(['#5b4f5e', '#8b7a77', '#c4b093', '#e2d2ac'], 't + 0.6')} : ${r4(['#4c5058', '#77785f', '#a9a682', '#d2cda4'])};
     float q = 9.0; for (int i = 0; i < 5; i++) q = min(q, abs(op.z - (float[5](-10.8, -6.0, -1.0, 6.0, 11.0))[i])); if (q < 0.08 && abs(op.x) < 3.9 && op.y < 4.0) col *= 0.78;`,
 }
-/** motif burung walet, dipakai juga oleh varian Fase 3. Butuh fungsi accent(t) */
-export const CAT_WALET = BODY.walet
 /** kaca Pipit: tembus pandang bernada ungu, dengan pantulan senja dan garis tepi di siluetnya */
 export const kacaBening = (u: Uniforms) => new THREE.ShaderMaterial({
   glslVersion: THREE.GLSL3, uniforms: u, transparent: true, depthWrite: false,
