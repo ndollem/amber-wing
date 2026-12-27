@@ -2,7 +2,8 @@
  "keterangan": "Pelafalan nama dan istilah Indonesia untuk narator bahasa Inggris. a selalu \"ah\", r digetar ringan. ejaan_bantu hanya dipakai di teks yang dikirim ke TTS; subtitle dan naskah tidak berubah. Nama yang tidak ada di ejaan_bantu sudah benar dengan ejaan aslinya.",
  "ejaan_bantu": {
   "Karam": "Kahrahm",
-  "Pipit": "Peepeet"
+  "Pipit": "Peepeet",
+  "Hausa": "Howsah"
  },
  "bunyi": {
   "Bayu": "BAH-yoo",
@@ -21,6 +22,15 @@
   "Raja Ampat": "RAH-jah AHM-paht",
   "Baju": "BAH-joo",
   "Sajap": "SAH-jahp, dengan bunyi J, karena itu leluconnya",
-  "sayap": "SAH-yahp"
+  "sayap": "SAH-yahp",
+  "Zainab Bello": "ZAY-nahb BEL-loh",
+  "Cole": "KOHL",
+  "Mateo": "mah-TAY-oh",
+  "Hana Kurose": "HAH-nah koo-ROH-seh",
+  "Solheim": "SOHL-hime",
+  "Hausa": "HOW-sah",
+  "Amina": "ah-MEE-nah",
+  "Yusuf": "YOO-soof",
+  "damar": "DAH-mar"
  }
 }

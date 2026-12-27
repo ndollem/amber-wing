@@ -84,7 +84,7 @@ def dari_arahan(d, f, arahan):
             x = [a for a in daftar if a['bagian'] == no]; awal = [0] + [teks.index(a['mulai']) for a in x[1:]] + [len(teks)]
             for k, a in enumerate(x):
                 isi = re.sub(r'(\s*<(short|long) pause>)+$', '', teks[awal[k]:awal[k + 1]].strip()); huruf = 'abc'[k] if len(x) > 1 else ''
-                out.append({'berkas': f'{cs}-p{no:02d}{huruf}', 'cutscene': cs, 'panel': [f'B{no}{huruf}'], 'judul': judul, 'emosi': a['emosi'], 'gaya': f'{a["gaya"]} {A["sifat"]}', 'teks': isi, 'jeda_sesudah': a['jeda_sesudah'], 'kira_kira_detik': max(1, round(detik * len(isi) / len(teks)))})
+                out.append({'berkas': f'{cs}-p{no:02d}{huruf}', 'cutscene': cs, 'panel': [f'B{no}{huruf}'], 'judul': judul, 'emosi': a['emosi'], 'gaya': a['gaya'] if a.get('mesin') else f'{a["gaya"]} {A["sifat"]}', 'teks': isi, 'jeda_sesudah': a['jeda_sesudah'], 'kira_kira_detik': max(1, round(detik * len(isi) / len(teks)))})
         kata = lambda s: ' '.join(re.sub(r'<[^>]+>', ' ', s).split())
         if kata(' '.join(o['teks'] for o in out if o['cutscene'] == cs)) != kata(' '.join(naskah[n][2] for n in sorted(naskah))): sys.exit(f'{cs}: kata berubah')
     return {'potongan': out}

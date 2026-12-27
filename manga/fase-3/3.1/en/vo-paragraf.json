@@ -1,0 +1,536 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Jarum radio",
+   "emosi": "mencari-cari",
+   "gaya": "Curious and searching, like someone turning a radio dial in the dark. Low voice, steady pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Three weeks after the academy fell. A radio needle turned, searching for voices. <short pause> Each time it stopped, there was another city, in another language. <short pause> But the sky was the same. And so was the light in the streets.",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 15,
+   "baris": [
+    {
+     "id": "Tiga minggu sesudah akademi jatuh. Jarum radio berputar, mencari suara.",
+     "en": "Three weeks after the academy fell. A radio needle turned, searching for voices."
+    },
+    {
+     "id": "Setiap kali berhenti, ada kota lain, dengan bahasa lain.",
+     "en": "Each time it stopped, there was another city, in another language."
+    },
+    {
+     "id": "Tapi langitnya sama. Dan cahaya di jalanannya juga sama.",
+     "en": "But the sky was the same. And so was the light in the streets."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p02",
+   "cutscene": "pembuka",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Nama",
+   "emosi": "serius",
+   "gaya": "Plain and serious, each name given its own weight, a small lift on the last word. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "By now the world had given them names. <short pause> The golden resin was called damar. Those who brought it were called the Collectors, because they collected cities. <short pause> And there was one more word, heard in many different accents. United.",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 15,
+   "baris": [
+    {
+     "id": "Dunia sudah memberi mereka nama.",
+     "en": "By now the world had given them names."
+    },
+    {
+     "id": "Getah keemasan itu disebut damar.",
+     "en": "The golden resin was called damar."
+    },
+    {
+     "id": "Yang membawanya disebut Kolektor, karena mereka mengumpulkan kota.",
+     "en": "Those who brought it were called the Collectors, because they collected cities."
+    },
+    {
+     "id": "Dan ada satu kata lagi, yang terdengar dengan logat berbeda-beda. Bersatu.",
+     "en": "And there was one more word, heard in many different accents. United."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p03",
+   "cutscene": "pembuka",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Meridian",
+   "emosi": "hidup, geli",
+   "gaya": "Lively and amused, natural conversational pace, then a little smaller at the two newcomers. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "On the aircraft carrier Meridian, dozens of flags flew from a single line. Below them, two sailors argued over whose flag was higher. <short pause> Bayu stood on the deck, with one bag and an envelope. <short pause> Beside him, Sekar was pulling a toolbox with only three wheels left.",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 21,
+   "baris": [
+    {
+     "id": "Di kapal induk Meridian, puluhan bendera berkibar di satu tali.",
+     "en": "On the aircraft carrier Meridian, dozens of flags flew from a single line."
+    },
+    {
+     "id": "Di bawahnya, dua pelaut bertengkar, bendera siapa yang lebih tinggi.",
+     "en": "Below them, two sailors argued over whose flag was higher."
+    },
+    {
+     "id": "Bayu berdiri di geladak, dengan satu tas dan sebuah amplop.",
+     "en": "Bayu stood on the deck, with one bag and an envelope."
+    },
+    {
+     "id": "Di sampingnya, Sekar menarik kotak alat yang rodanya tinggal tiga.",
+     "en": "Beside him, Sekar was pulling a toolbox with only three wheels left."
+    }
+   ],
+   "lafal": {
+    "Sekar": "Suhkar"
+   }
+  },
+  {
+   "berkas": "pembuka-p04",
+   "cutscene": "pembuka",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Kapten Zainab",
+   "emosi": "terukur",
+   "gaya": "Measured and calm. The quoted lines are spoken by a commander who never wastes a word. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "A tall woman read the letter to the end. Only then did she look up. <short pause> She spoke in Hausa. A small box in Bayu's ear translated for her. <short pause> \"Welcome. I'm Captain Zainab Bello.\" <short pause> \"We don't ask where you come from here. We ask whether you'll come back.\"",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 23,
+   "baris": [
+    {
+     "id": "Seorang perempuan jangkung membaca surat itu sampai habis. Baru ia mengangkat wajah.",
+     "en": "A tall woman read the letter to the end. Only then did she look up."
+    },
+    {
+     "id": "Ia berbicara dalam bahasa Hausa. Kotak kecil di telinga Bayu yang menerjemahkannya.",
+     "en": "She spoke in Hausa. A small box in Bayu's ear translated for her."
+    },
+    {
+     "id": "\"Selamat datang. Saya Kapten Zainab Bello.\"",
+     "en": "\"Welcome. I'm Captain Zainab Bello.\""
+    },
+    {
+     "id": "\"Di sini kami tidak bertanya kalian dari mana. Kami bertanya apakah kalian akan pulang.\"",
+     "en": "\"We don't ask where you come from here. We ask whether you'll come back.\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p05",
+   "cutscene": "pembuka",
+   "panel": [
+    "B5"
+   ],
+   "judul": "Cole dan Mateo",
+   "emosi": "mengejek, lalu hangat",
+   "gaya": "Easy and lively. The first quoted line is lazy and mocking, the later ones are warm and friendly. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "From the wing of a jet, Cole pointed his toothpick at Bayu's hat. In English. <short pause> \"That's what they sent us? We asked for a pilot and got a kid in his grandpa's hat.\" <short pause> Then someone hugged Bayu's shoulders from behind. Mateo. In Spanish. <short pause> \"Ignore him. He called me 'the chubby one in the hat' for a month.\" <short pause> \"Have you eaten? You look like you haven't.\"",
+   "jeda_sesudah": 0.6,
+   "kira_kira_detik": 28,
+   "baris": [
+    {
+     "id": "Dari atas sayap sebuah jet, Cole menunjuk topi Bayu dengan tusuk giginya. Dalam bahasa Inggris.",
+     "en": "From the wing of a jet, Cole pointed his toothpick at Bayu's hat. In English."
+    },
+    {
+     "id": "\"Itu kiriman mereka? Kita minta pilot, yang datang anak kecil pakai topi kakeknya.\"",
+     "en": "\"That's what they sent us? We asked for a pilot and got a kid in his grandpa's hat.\""
+    },
+    {
+     "id": "Lalu ada yang memeluk bahu Bayu dari belakang. Mateo. Dalam bahasa Spanyol.",
+     "en": "Then someone hugged Bayu's shoulders from behind. Mateo. In Spanish."
+    },
+    {
+     "id": "\"Jangan didengarkan. Aku dipanggilnya 'si gendut bertopi' selama sebulan.\"",
+     "en": "\"Ignore him. He called me 'the chubby one in the hat' for a month.\""
+    },
+    {
+     "id": "\"Kamu sudah makan? Kelihatannya belum.\"",
+     "en": "\"Have you eaten? You look like you haven't.\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p06",
+   "cutscene": "pembuka",
+   "panel": [
+    "B6"
+   ],
+   "judul": "Terlambat dua detik",
+   "emosi": "kikuk, lucu",
+   "gaya": "Light, dry comedy. The quoted line is polite and exact. The last sentences are quiet, with a small question inside. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "The translation arrived late. Bayu nodded two seconds behind. Mateo laughed. <short pause> At the end of the line, Hana closed her pocket watch, and bowed. In Japanese. <short pause> \"Kurose. I look forward to working with you.\" <short pause> Five pilots. Five languages. And a small box in every ear.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 20,
+   "baris": [
+    {
+     "id": "Terjemahannya datang terlambat. Bayu baru mengangguk dua detik kemudian. Mateo tertawa.",
+     "en": "The translation arrived late. Bayu nodded two seconds behind. Mateo laughed."
+    },
+    {
+     "id": "Di ujung barisan, Hana menutup jam sakunya, dan membungkuk. Dalam bahasa Jepang.",
+     "en": "At the end of the line, Hana closed her pocket watch, and bowed. In Japanese."
+    },
+    {
+     "id": "\"Kurose. Mohon kerja samanya.\"",
+     "en": "\"Kurose. I look forward to working with you.\""
+    },
+    {
+     "id": "Lima pilot. Lima bahasa. Dan sebuah kotak kecil di telinga masing-masing.",
+     "en": "Five pilots. Five languages. And a small box in every ear."
+    }
+   ]
+  },
+  {
+   "berkas": "tenda-p01",
+   "cutscene": "tenda",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Pengarahan",
+   "emosi": "cepat, yakin",
+   "gaya": "Quick, brisk and offhand. The quoted lines are confident, from a man who never repeats himself. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "The next morning, at the foot of the mountain. The wind beat against the tent. <short pause> Cole led the briefing. Not because he was told to, but because he stood up first. <short pause> \"Karam, you've got the back door. Sit tight till I whistle.\" <short pause> \"Jump the gun, and that mountain comes down on the convoy. We clear?\"",
+   "jeda_sesudah": 0.5,
+   "kira_kira_detik": 22,
+   "baris": [
+    {
+     "id": "Pagi berikutnya, di kaki gunung. Angin memukul-mukul tenda.",
+     "en": "The next morning, at the foot of the mountain. The wind beat against the tent."
+    },
+    {
+     "id": "Cole memimpin pengarahan. Bukan karena disuruh, tapi karena ia yang paling dulu berdiri.",
+     "en": "Cole led the briefing. Not because he was told to, but because he stood up first."
+    },
+    {
+     "id": "\"Karam, kamu jaga pintu belakang. Jangan bergerak sampai aku bersiul.\"",
+     "en": "\"Karam, you've got the back door. Sit tight till I whistle.\""
+    },
+    {
+     "id": "\"Kalau kamu maju duluan, gunungnya rontok ke atas konvoi. Paham?\"",
+     "en": "\"Jump the gun, and that mountain comes down on the convoy. We clear?\""
+    }
+   ]
+  },
+  {
+   "berkas": "tenda-p02a",
+   "cutscene": "tenda",
+   "panel": [
+    "B2a"
+   ],
+   "judul": "Yang sampai ke telinga Bayu",
+   "emosi": "heran",
+   "gaya": "Low and puzzled, a short warm sentence that sets up something odd. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "But this is what reached Bayu's ear.",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 3,
+   "baris": [
+    {
+     "id": "Tapi inilah yang sampai ke telinga Bayu.",
+     "en": "But this is what reached Bayu's ear."
+    }
+   ]
+  },
+  {
+   "berkas": "tenda-p02b",
+   "cutscene": "tenda",
+   "panel": [
+    "B2b"
+   ],
+   "judul": "Yang sampai ke telinga Bayu",
+   "emosi": "suara mesin",
+   "gaya": "A monotone machine voice. Every word on exactly the same pitch, steady brisk pace, no pauses between words, no emotion at all.",
+   "teks": "\"Karam, you possess the rear door. Sit tightly until I whistle. Leap over the gun, and...\"",
+   "jeda_sesudah": 0.5,
+   "kira_kira_detik": 6,
+   "baris": [
+    {
+     "id": "\"Karam, kamu punya pintu belakang. Duduk ketat sampai saya bersiul. Lompati pistolnya, dan...\"",
+     "en": "\"Karam, you possess the rear door. Sit tightly until I whistle. Leap over the gun, and...\""
+    }
+   ]
+  },
+  {
+   "berkas": "tenda-p02c",
+   "cutscene": "tenda",
+   "panel": [
+    "B2c"
+   ],
+   "judul": "Yang sampai ke telinga Bayu",
+   "emosi": "terputus",
+   "gaya": "Quiet and warm, the sentence trails off as if carried away by wind. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Then the wind swallowed the rest.",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 2,
+   "baris": [
+    {
+     "id": "Lalu angin menelan sisanya.",
+     "en": "Then the wind swallowed the rest."
+    }
+   ]
+  },
+  {
+   "berkas": "tenda-p03a",
+   "cutscene": "tenda",
+   "panel": [
+    "B3a"
+   ],
+   "judul": "Siap",
+   "emosi": "bingung, malu",
+   "gaya": "Confused and a little ashamed, slow, with a real silence before the single quoted word, which is small and brave. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu stared at the map. There was no door on it. <short pause> He looked left, then right. Everyone seemed to understand. <long pause> \"Ready.\"",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 10,
+   "baris": [
+    {
+     "id": "Bayu menatap peta itu. Tidak ada pintu di situ.",
+     "en": "Bayu stared at the map. There was no door on it."
+    },
+    {
+     "id": "Ia melihat ke kiri, lalu ke kanan. Semua orang tampak paham.",
+     "en": "He looked left, then right. Everyone seemed to understand."
+    },
+    {
+     "id": "\"Siap.\"",
+     "en": "\"Ready.\""
+    }
+   ]
+  },
+  {
+   "berkas": "tenda-p03b",
+   "cutscene": "tenda",
+   "panel": [
+    "B3b"
+   ],
+   "judul": "Siap",
+   "emosi": "dingin",
+   "gaya": "Cool and even, plain statement of fact. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "On the small screen on Cole's wrist, a single word appeared.",
+   "jeda_sesudah": 0.4,
+   "kira_kira_detik": 4,
+   "baris": [
+    {
+     "id": "Di layar kecil di pergelangan Cole, muncul satu kata.",
+     "en": "On the small screen on Cole's wrist, a single word appeared."
+    }
+   ]
+  },
+  {
+   "berkas": "tenda-p03c",
+   "cutscene": "tenda",
+   "panel": [
+    "B3c"
+   ],
+   "judul": "Siap",
+   "emosi": "suara mesin",
+   "gaya": "A monotone machine voice. Every word on exactly the same pitch, steady brisk pace, no pauses between words, no emotion at all.",
+   "teks": "\"Understood.\"",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 1,
+   "baris": [
+    {
+     "id": "\"Mengerti.\"",
+     "en": "\"Understood.\""
+    }
+   ]
+  },
+  {
+   "berkas": "tenda-p04",
+   "cutscene": "tenda",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Hana melihat",
+   "emosi": "menahan",
+   "gaya": "Held back and very still. Only what is seen, quietly, with weight on the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Cole nodded, and rolled up the map. <short pause> Only one person was still looking at Bayu. Hana. <short pause> Her lips parted slightly. Then closed again. <short pause> She lowered her head, and checked her pocket watch.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 14,
+   "baris": [
+    {
+     "id": "Cole mengangguk, dan menggulung petanya.",
+     "en": "Cole nodded, and rolled up the map."
+    },
+    {
+     "id": "Cuma satu orang yang masih melihat Bayu. Hana.",
+     "en": "Only one person was still looking at Bayu. Hana."
+    },
+    {
+     "id": "Bibirnya terbuka sedikit. Lalu tertutup lagi.",
+     "en": "Her lips parted slightly. Then closed again."
+    },
+    {
+     "id": "Ia menunduk, dan memeriksa jam sakunya.",
+     "en": "She lowered her head, and checked her pocket watch."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p01",
+   "cutscene": "penutup",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Semuanya terlihat",
+   "emosi": "muram",
+   "gaya": "Bleak and plain, unhurried, clear. The last sentence is quietly bitter. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "By afternoon, the snow had stopped. And that was worse, because now you could see everything. <short pause> Nine trucks were safe. Three were not. <short pause> People dug with shovels, with boards, with their hands. <short pause> By the roadside, the boxes of medicine were neatly stacked. Not one was broken.",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 21,
+   "baris": [
+    {
+     "id": "Sorenya, salju berhenti turun. Dan itu lebih buruk, karena sekarang semuanya terlihat.",
+     "en": "By afternoon, the snow had stopped. And that was worse, because now you could see everything."
+    },
+    {
+     "id": "Sembilan truk selamat. Tiga tidak.",
+     "en": "Nine trucks were safe. Three were not."
+    },
+    {
+     "id": "Orang-orang menggali, dengan sekop, dengan papan, dengan tangan.",
+     "en": "People dug with shovels, with boards, with their hands."
+    },
+    {
+     "id": "Di pinggir jalan, kotak-kotak obat bertumpuk rapi. Utuh semua.",
+     "en": "By the roadside, the boxes of medicine were neatly stacked. Not one was broken."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p02",
+   "cutscene": "penutup",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Kenapa kamu bohong?",
+   "emosi": "marah, terluka",
+   "gaya": "Sudden anger, loud with hurt and not hate, fast. The last quoted line breaks and stops abruptly. Never yelling. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Cole grabbed Bayu's shoulder, and spun him around in front of everyone. <short pause> \"I asked if you understood, and you said you did! I saw it!\" <short pause> \"Two people are dead, Karam. Why did you lie to me?\"",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 19,
+   "baris": [
+    {
+     "id": "Cole menarik bahu Bayu, dan memutarnya di depan semua orang.",
+     "en": "Cole grabbed Bayu's shoulder, and spun him around in front of everyone."
+    },
+    {
+     "id": "\"Aku tanya kamu paham atau nggak, dan kamu bilang paham! Aku lihat sendiri!\"",
+     "en": "\"I asked if you understood, and you said you did! I saw it!\""
+    },
+    {
+     "id": "\"Dua orang mati, Karam. Kenapa kamu bohong?\"",
+     "en": "\"Two people are dead, Karam. Why did you lie to me?\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p03",
+   "cutscene": "penutup",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Bukan berarti",
+   "emosi": "malu",
+   "gaya": "Small and ashamed. The quoted lines search for each word. Low voice, natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "The shovel was still in Bayu's hands. He didn't know where to put it. <short pause> \"I didn't lie. Where I'm from, when a superior asks, you say 'ready'.\" <short pause> \"It doesn't mean... I was ashamed to say I didn't understand.\" <short pause> The box in Cole's ear translated it. <short pause> Cole threw down his shovel, and walked away.",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 27,
+   "baris": [
+    {
+     "id": "Sekop itu masih di tangan Bayu. Ia tidak tahu harus menaruhnya di mana.",
+     "en": "The shovel was still in Bayu's hands. He didn't know where to put it."
+    },
+    {
+     "id": "\"Aku nggak bohong. Di tempatku, kalau atasan tanya, jawabnya memang 'siap'.\"",
+     "en": "\"I didn't lie. Where I'm from, when a superior asks, you say 'ready'.\""
+    },
+    {
+     "id": "\"Itu bukan berarti... aku malu bilang aku nggak ngerti.\"",
+     "en": "\"It doesn't mean... I was ashamed to say I didn't understand.\""
+    },
+    {
+     "id": "Alat di telinga Cole menerjemahkannya.",
+     "en": "The box in Cole's ear translated it."
+    },
+    {
+     "id": "Cole melempar sekopnya, dan pergi.",
+     "en": "Cole threw down his shovel, and walked away."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p04",
+   "cutscene": "penutup",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Lebih dalam",
+   "emosi": "menyesal",
+   "gaya": "Very quiet and formal, a slight trembling underneath the quoted lines. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "That night, beside the fire, Hana stood before Bayu. <short pause> She bowed. Far more deeply than on the day they met. <short pause> \"I noticed that you didn't understand.\" <short pause> \"I said nothing. I am so sorry.\"",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 19,
+   "baris": [
+    {
+     "id": "Malamnya, di samping api, Hana berdiri di depan Bayu.",
+     "en": "That night, beside the fire, Hana stood before Bayu."
+    },
+    {
+     "id": "Ia membungkuk. Jauh lebih dalam daripada waktu mereka berkenalan.",
+     "en": "She bowed. Far more deeply than on the day they met."
+    },
+    {
+     "id": "\"Saya tahu Anda tidak paham waktu itu.\"",
+     "en": "\"I noticed that you didn't understand.\""
+    },
+    {
+     "id": "\"Saya tidak mengatakannya. Maafkan saya.\"",
+     "en": "\"I said nothing. I am so sorry.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p05",
+   "cutscene": "penutup",
+   "panel": [
+    "B5"
+   ],
+   "judul": "Kalimat orang berani",
+   "emosi": "tegas, memberi ruang",
+   "gaya": "Low and steady beside a fire. The quoted lines are firm and kind. The last sentence is an open question, not a sad one. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Zainab waited until Hana had gone. Then she shifted over, to make room. <short pause> \"In this squadron, 'I don't understand' is what brave people say.\" <short pause> \"Learn to say it, Karam. Before tomorrow.\" <short pause> Bayu sat down. Across the fire, where Cole should have been, there was only his beret. <long pause> How long could this team hold together?",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 28,
+   "baris": [
+    {
+     "id": "Zainab menunggu sampai Hana pergi. Lalu ia menggeser duduknya, supaya ada tempat.",
+     "en": "Zainab waited until Hana had gone. Then she shifted over, to make room."
+    },
+    {
+     "id": "\"Di skuadron ini, 'saya tidak paham' adalah kalimat orang berani.\"",
+     "en": "\"In this squadron, 'I don't understand' is what brave people say.\""
+    },
+    {
+     "id": "\"Belajarlah mengucapkannya, Karam. Sebelum besok.\"",
+     "en": "\"Learn to say it, Karam. Before tomorrow.\""
+    },
+    {
+     "id": "Bayu duduk. Di seberang api, di tempat Cole seharusnya, cuma ada baretnya.",
+     "en": "Bayu sat down. Across the fire, where Cole should have been, there was only his beret."
+    },
+    {
+     "id": "Berapa lama tim ini bisa bertahan?",
+     "en": "How long could this team hold together?"
+    }
+   ]
+  }
+ ]
+}

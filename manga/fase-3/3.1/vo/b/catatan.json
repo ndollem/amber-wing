@@ -1,0 +1,211 @@
+{
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Plain and serious, each name given its own weight, a small lift on the last word. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Dunia sudah memberi mereka nama. <short pause> Getah keemasan itu disebut damar. Yang membawanya disebut Kolektor, karena mereka mengumpulkan kota. <short pause> Dan ada satu kata lagi, yang terdengar dengan logat berbeda-beda. Bersatu.",
+  "token_masuk": 59,
+  "token_audio": 445,
+  "usd": 0.0027,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.0027
+ },
+ "pembuka-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Measured and calm. The quoted lines are spoken by a commander who never wastes a word. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Seorang perempuan jangkung membaca surat itu sampai habis. Baru ia mengangkat wajah. <short pause> Ia berbicara dalam bahasa Hausa. Kotak kecil di telinga Bayu yang menerjemahkannya. <short pause> \"Selamat datang. Saya Kapten Zainab Bello.\" <short pause> \"Di sini kami tidak bertanya kalian dari mana. Kami bertanya apakah kalian akan pulang.\"",
+  "token_masuk": 79,
+  "token_audio": 584,
+  "usd": 0.003544,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003544
+ },
+ "pembuka-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Easy and lively. The first quoted line is lazy and mocking, the later ones are warm and friendly. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Dari atas sayap sebuah jet, Cole menunjuk topi Bayu dengan tusuk giginya. Dalam bahasa Inggris. <short pause> \"Itu kiriman mereka? Kita minta pilot, yang datang anak kecil pakai topi kakeknya.\" <short pause> Lalu ada yang memeluk bahu Bayu dari belakang. Mateo. Dalam bahasa Spanyol. <short pause> \"Jangan didengarkan. Aku dipanggilnya 'si gendut bertopi' selama sebulan.\" <short pause> \"Kamu sudah makan? Kelihatannya belum.\"",
+  "token_masuk": 112,
+  "token_audio": 660,
+  "usd": 0.004016,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.004016
+ },
+ "pembuka-p06": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Light, dry comedy. The quoted line is polite and exact. The last sentences are quiet, with a small question inside. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Terjemahannya datang terlambat. Bayu baru mengangguk dua detik kemudian. Mateo tertawa. <short pause> Di ujung barisan, Hana menutup jam sakunya, dan membungkuk. Dalam bahasa Jepang. <short pause> \"Kurose. Mohon kerja samanya.\" <short pause> Lima pilot. Lima bahasa. Dan sebuah kotak kecil di telinga masing-masing.",
+  "token_masuk": 83,
+  "token_audio": 535,
+  "usd": 0.003252,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003252
+ },
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Curious and searching, like someone turning a radio dial in the dark. Low voice, steady pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Tiga minggu sesudah akademi jatuh. Jarum radio berputar, mencari suara. <short pause> Setiap kali berhenti, ada kota lain, dengan bahasa lain. <short pause> Tapi langitnya sama. Dan cahaya di jalanannya juga sama.",
+  "token_masuk": 52,
+  "token_audio": 462,
+  "usd": 0.002798,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002798
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Lively and amused, natural conversational pace, then a little smaller at the two newcomers. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di kapal induk Meridian, puluhan bendera berkibar di satu tali. Di bawahnya, dua pelaut bertengkar, bendera siapa yang lebih tinggi. <short pause> Bayu berdiri di geladak, dengan satu tas dan sebuah amplop. <short pause> Di sampingnya, Sekar menarik kotak alat yang rodanya tinggal tiga.",
+  "token_masuk": 73,
+  "token_audio": 424,
+  "usd": 0.00258,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00258
+ },
+ "tenda-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quick, brisk and offhand. The quoted lines are confident, from a man who never repeats himself. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Pagi berikutnya, di kaki gunung. Angin memukul-mukul tenda. <short pause> Cole memimpin pengarahan. Bukan karena disuruh, tapi karena ia yang paling dulu berdiri. <short pause> \"Karam, kamu jaga pintu belakang. Jangan bergerak sampai aku bersiul.\" <short pause> \"Kalau kamu maju duluan, gunungnya rontok ke atas konvoi. Paham?\"",
+  "token_masuk": 87,
+  "token_audio": 474,
+  "usd": 0.002887,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.005732
+ },
+ "tenda-p02a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Low and puzzled, a short warm sentence that sets up something odd. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Tapi inilah yang sampai ke telinga Bayu.",
+  "token_masuk": 11,
+  "token_audio": 81,
+  "usd": 0.000491,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.000491
+ },
+ "tenda-p02b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A monotone machine voice. Every word on exactly the same pitch, steady brisk pace, no pauses between words, no emotion at all.",
+  "teks": "\"Karam, kamu punya pintu belakang. Duduk ketat sampai saya bersiul. Lompati pistolnya, dan...\"",
+  "token_masuk": 27,
+  "token_audio": 234,
+  "usd": 0.001417,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.003081
+ },
+ "tenda-p02c": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and warm, the sentence trails off as if carried away by wind. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Lalu angin menelan sisanya.",
+  "token_masuk": 9,
+  "token_audio": 57,
+  "usd": 0.000347,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.000347
+ },
+ "tenda-p03a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Confused and a little ashamed, slow, with a real silence before the single quoted word, which is small and brave. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu menatap peta itu. Tidak ada pintu di situ. <short pause> Ia melihat ke kiri, lalu ke kanan. Semua orang tampak paham. <long pause> \"Siap.\"",
+  "token_masuk": 40,
+  "token_audio": 347,
+  "usd": 0.002102,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002102
+ },
+ "tenda-p03b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Cool and even, plain statement of fact. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di layar kecil di pergelangan Cole, muncul satu kata.",
+  "token_masuk": 14,
+  "token_audio": 86,
+  "usd": 0.000523,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.000523
+ },
+ "tenda-p03c": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A flat, even, emotionless machine voice reading one word after another at a constant pace. No feeling, no melody.",
+  "teks": "\"Mengerti.\"",
+  "token_masuk": 5,
+  "token_audio": 26,
+  "usd": 0.000159,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.000159
+ },
+ "tenda-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Held back and very still. Only what is seen, quietly, with weight on the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole mengangguk, dan menggulung petanya. <short pause> Cuma satu orang yang masih melihat Bayu. Hana. <short pause> Bibirnya terbuka sedikit. Lalu tertutup lagi. <short pause> Ia menunduk, dan memeriksa jam sakunya.",
+  "token_masuk": 58,
+  "token_audio": 412,
+  "usd": 0.002501,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002501
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Bleak and plain, unhurried, clear. The last sentence is quietly bitter. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sorenya, salju berhenti turun. Dan itu lebih buruk, karena sekarang semuanya terlihat. <short pause> Sembilan truk selamat. Tiga tidak. <short pause> Orang-orang menggali, dengan sekop, dengan papan, dengan tangan. <short pause> Di pinggir jalan, kotak-kotak obat bertumpuk rapi. Utuh semua.",
+  "token_masuk": 78,
+  "token_audio": 602,
+  "usd": 0.003651,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003651
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Sudden anger, loud with hurt and not hate, fast. The last quoted line breaks and stops abruptly. Never yelling. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole menarik bahu Bayu, dan memutarnya di depan semua orang. <short pause> \"Aku tanya kamu paham atau nggak, dan kamu bilang paham! Aku lihat sendiri!\" <short pause> \"Dua orang mati, Karam. Kenapa kamu bohong?\"",
+  "token_masuk": 56,
+  "token_audio": 296,
+  "usd": 0.001804,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001804
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Small and ashamed. The quoted lines search for each word. Low voice, natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sekop itu masih di tangan Bayu. Ia tidak tahu harus menaruhnya di mana. <short pause> \"Aku nggak bohong. Di tempatku, kalau atasan tanya, jawabnya memang 'siap'.\" <short pause> \"Itu bukan berarti... aku malu bilang aku nggak ngerti.\" <short pause> Alat di telinga Cole menerjemahkannya. <short pause> Cole melempar sekopnya, dan pergi.",
+  "token_masuk": 93,
+  "token_audio": 576,
+  "usd": 0.003502,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003502
+ },
+ "penutup-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Very quiet and formal, a slight trembling underneath the quoted lines. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Malamnya, di samping api, Hana berdiri di depan Bayu. <short pause> Ia membungkuk. Jauh lebih dalam daripada waktu mereka berkenalan. <short pause> \"Saya tahu Anda tidak paham waktu itu.\" <short pause> \"Saya tidak mengatakannya. Maafkan saya.\"",
+  "token_masuk": 64,
+  "token_audio": 506,
+  "usd": 0.003068,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003068
+ },
+ "penutup-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Low and steady beside a fire. The quoted lines are firm and kind. The last sentence is an open question, not a sad one. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Zainab menunggu sampai Hana pergi. Lalu ia menggeser duduknya, supaya ada tempat. <short pause> \"Di skuadron ini, 'saya tidak paham' adalah kalimat orang berani.\" <short pause> \"Belajarlah mengucapkannya, Karam. Sebelum besok.\" <short pause> Bayu duduk. Di seberang api, di tempat Cole seharusnya, cuma ada baretnya. <long pause> Berapa lama tim ini bisa bertahan?",
+  "token_masuk": 100,
+  "token_audio": 612,
+  "usd": 0.003722,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003722
+ }
+}
