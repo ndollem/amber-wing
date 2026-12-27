@@ -1,0 +1,75 @@
+Amber Wing, misi 2.3 "Labirin Batu", cutscene tengah "Laguna": halaman 2 dari 2, "Laut yang terangkat", 9 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-2/2.3-tengah/halaman-armada.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/acuan/laguna/sosok-kaca.png : SOSOK KACA, lima sudut: berdiri, berjalan, membungkuk, badan atas, tangan. Bentuknya sudah disetujui, ikuti persis. Latar dan papannya tidak dipakai.
+- manga/desain/laras-kapal.png : KAPAL MEREKA, hanya gambar di baris atas. Tokoh-tokohnya tidak dipakai.
+- manga/acuan/pesawat/walet.png : JET. Hanya bentuk hidung dan kokpitnya. Milik BAYU beraksen amber, milik RAKA beraksen merah.
+- manga/desain/raka.png : RAKA.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/fase-2/2.1-tengah/halaman-mendekat.png : HELM TERBANG RAKA yang bening (panel kiri bawah). Selebihnya tidak dipakai.
+- manga/fase-2/2.3/halaman-dermaga.png : GAYA GAMBAR, dan tempat yang sama: langit amber, air toska, batu pucat berpuncak merah.
+- manga/fase-2/2.3-tengah/tata-letak-armada.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- THE PLACE: a wide quiet lagoon between tall steep pale-grey stone islands whose tops carry crimson leaves, never green. Cloudy daylight, smooth warm amber sky, never blue. Clear calm teal water, almost a mirror.
+- THE FIGURES: exactly the attached sheet: as tall as a roof, nine heads high, extremely slender, clear teal glass you can see through, smooth oval head with NO face at all, glass beads at the joints, one small amber light in the chest, four very long fingers and a thumb. No clothes, no weapon, no ring, no halo. They move slowly and carefully. Never monstrous, never cute.
+- EXCEPTION TO THE CAMERA RULE: where a panel says level or still, it really is level, calm and straight on. This stillness belongs to the glass figures. Only pictures of humans are tilted.
+- RAKA: exactly his sheet, violet flight uniform, complete long red scarf, and the clear flying helmet with red stripe of the attached page. No scar on his face.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform with amber collar edge, amber band on his LEFT upper arm. Bare hands, no wound, no bandage. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- THE HIDING PLACE: a low dark cave under a stone overhang at water level. The two jets lie in deep shadow. If a jet is visible, show only its nose and cockpit; everything below stays hidden in the dark, no floats, no legs.
+- THEIR SHIPS: exactly the ship of the sheet: a long smooth teal shell like a leaf or a surfboard, no windows, no engines, no lights, each one many times bigger than the whole village.
+- THE VILLAGE (panels 7 and 8, small in panel 8): crooked wooden fishermen's houses on stilts with thatched or tin roofs, each sealed in its own clear honey-coloured layer. THE BOY (only in the lenses of panel 2, tiny): pale blue T-shirt, red shorts, hanging in the air, golden.
+
+MOOD OF THIS PAGE: Panels 1 to 6: whispering, then complete silence, one long look. Panels 7 to 9: the silence shatters, huge, loud, breathless.
+
+PANEL 1 (left, top, slanted panel). WHAT ARE THEY DOING? Extreme close-up of RAKA, three quarters from below, tilted 8 degrees. Behind the clear helmet his eyebrows are drawn together, one higher than the other, eyes fixed on something far to the RIGHT, lips barely open in a whisper that fogs a small spot of the visor. Red scarf at the lower border. Teal light on his cheek, plain darkness behind.
+MOVES: his head with helmet; his lower jaw, so keep smooth skin around the mouth; the fogged spot.
+
+PANEL 2 (centre, top, slanted panel). TWICE. Extreme close-up of BAYU's goggles, straight from the front, filling the picture from border to border. In EACH of the two round lenses the same tiny clear scene is mirrored: the tall bent glass FIGURE and the small golden BOY in the air, amber sky behind them. Worn metal rims, leather, the bridge of his nose. His eyes are NOT visible. At the lower border his closed mouth just about to say something.
+MOVES: the mirrored scene in each lens, over plain amber; his head; his lower jaw.
+
+PANEL 3 (right, top, round panel). WHITE KNUCKLES. Round panel, close-up from above. BAYU's bare right hand, whole hand and wrist, grips the metal edge of the cockpit much too hard: knuckles pale, fingertips flat, one drop of sweat on the back of the hand. Plain darkness around it.
+MOVES: the hand, trembling, as one piece; the drop of sweat.
+
+PANEL 4 (left, middle, slanted panel). IT TURNS. Camera absolutely still, level. The upper body of the FIGURE, still bent, seen from its side; only the head has begun to turn away from the BOY toward us, now in three quarter view: a smooth oval of clear teal glass with no face, a band of amber light sliding slowly through its inside. The golden glow of the BOY only as a soft light at the LEFT border. Plain warm haze behind.
+MOVES: the head, as one piece from the neck; the band of light inside it; the amber light in the chest.
+
+PANEL 5 (centre, middle, slanted panel). SEEN BY IT. The picture is what the FIGURE sees: very high, perfectly level and still, everything bathed in calm translucent amber. Across the smooth lagoon the foot of a stone cliff with the black mouth of a low cave; in this black, small but clear, the long pointed noses of two jets side by side, one with a red mark, one with an amber mark. Nothing else, no people visible. Beautiful, quiet, and very cold.
+MOVES: two thin flat veils of haze; the glint on each nose; the water before the cave.
+
+PANEL 6 (right, middle, slanted panel). NO FACE. Straight from the front, no tilt. The FIGURE's faceless glass head fills the panel from top to bottom, neck and glass shoulders at the lower border. No eyes, no nose, no mouth, no dents that suggest them. On its smooth surface, tiny and curved, the mirror image of a dark cave mouth with two jet noses. Deep inside, a slow warm amber glow. Plain haze behind.
+MOVES: the head, as one piece; the mirror image; the inner glow.
+
+PANEL 7 (left, bottom, slanted panel). THE SEA RISES. Camera low between the stilts under a sealed house, steep wide lens, tilted 12 degrees. The water is running away from the stilts, dark wet wood and shells suddenly bare; two outrigger boats, each complete, tip over to one side on their ropes. BEHIND the village, filling the upper half, the sea lifts into one huge smooth teal hill of water with a white torn crest about to break, something enormous and dark inside it. Amber sky only at the very top.
+MOVES: each boat, complete; the hill of water, as one piece over plain sky; its crest; drops.
+
+PANEL 8 (centre, bottom, slanted panel). DOZENS. The biggest panel. Extreme low angle from the lagoon, widest lens. Dozens of THEIR SHIPS rise out of the sea behind the village in layer above layer, up into the clouds, the nearest ones cut by the UPPER and RIGHT border, the far ones as small as leaves, until they almost cover the amber sky. ALL of them point to the LEFT, every one, exactly parallel. White waterfalls pour from their bellies. The whole golden village lies tiny at the lower border, foaming water around it. Gaps of plain amber sky between the layers.
+MOVES: the three nearest ships, each complete or cut only by the border; the next row of ships, as one piece; the far rows, as one piece; each waterfall; the village.
+
+PANEL 9 (right, bottom, slanted panel). THE ACADEMY. Extreme close-up of RAKA, camera very near and low, tilted 14 degrees. He has torn his head up out of hiding and screams to BAYU, who is not in the picture: eyes huge, eyebrows high, mouth wide open, spit on the inside of the visor, one bare hand pointing past us to the LEFT, whole hand and forearm in FRONT. Hard teal light over his face, the shadow of a ship moving across the helmet. Red scarf flying.
+MOVES: his head with helmet; his lower jaw; the pointing hand with forearm, as one piece; the scarf end; the shadow.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 9, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, tangan atau kaki salah atau tidak tersambung ke badannya, sosok kacanya punya wajah atau senjata, mata Bayu terlihat, kapalnya tidak semua menghadap ke kiri, atau langitnya biru. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-2/2.3-tengah/halaman-armada.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

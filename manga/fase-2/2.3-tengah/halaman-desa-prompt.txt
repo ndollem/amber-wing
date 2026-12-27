@@ -1,0 +1,78 @@
+Amber Wing, misi 2.3 "Labirin Batu", cutscene tengah "Laguna": halaman 1 dari 2, "Ia berhenti di udara", 10 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-2/2.3-tengah/halaman-desa.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/acuan/laguna/sosok-kaca.png : SOSOK KACA, lima sudut: berdiri, berjalan, membungkuk, badan atas, tangan. Bentuknya sudah disetujui, ikuti persis. Latar dan papannya tidak dipakai.
+- manga/acuan/laguna/desa-letak.png : hanya ISI dan LETAK desa (rumah, titian, jemuran, jala, perahu cadik, anak yang melompat). Gayanya kaku, JANGAN ditiru: rumah, kain, dan anaknya digambar luwes dan alami.
+- manga/desain/raka.png : RAKA.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/fase-2/2.1-tengah/halaman-mendekat.png : HELM TERBANG RAKA yang bening (panel kiri bawah). Selebihnya tidak dipakai.
+- manga/fase-2/2.3/halaman-dermaga.png : GAYA GAMBAR, dan tempat yang sama: langit amber, air toska, batu pucat berpuncak merah.
+- manga/fase-2/2.3-tengah/tata-letak-desa.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- THE PLACE: a wide quiet lagoon between tall steep pale-grey stone islands whose tops carry crimson leaves, never green. Cloudy daylight, smooth warm amber sky, never blue. Clear calm teal water, almost a mirror.
+- THE VILLAGE: about ten small fishermen's houses on wooden stilts over the water, joined by plank walkways. Weathered boards, sagging thatch or rusty tin roofs, no two houses alike, everything a little crooked and lived in, drawn by hand with soft irregular lines, never like boxes or 3D models. Laundry, fishing nets, clay pots, narrow outrigger boats still tied up. No people except the boy.
+- THE GOLDEN LAYER: every house, boat, piece of laundry and the boy is sealed in its own smooth, clear, honey-coloured layer, like thick transparent resin. What is inside stays clearly visible. It follows the shape closely, drips from the eaves and runs down the stilts into the water. Its edge is a thin bright line; highlights are few, thin and small, never big white patches. Everything inside is frozen in the middle of a movement.
+- THE BOY: about eight, a real lively Indonesian fisherman's child, slim, brown skin, short tousled black hair, pale blue T-SHIRT with two cream stripes, faded red SHORTS, bare feet. Frozen in the middle of a jump into the water: knees pulled up, one arm high, one arm out for balance, chin up, eyes squeezed shut, mouth wide open in a laugh. Loose natural body, cloth and hair blown upward by the fall. A tiny soft point of light on his chest. He looks happy, not hurt.
+- THE FIGURES: exactly the attached sheet: as tall as a roof, nine heads high, extremely slender, clear teal glass you can see through, smooth oval head with NO face at all, glass beads at the joints, one small amber light in the chest, four very long fingers and a thumb. No clothes, no weapon, no ring, no halo. They move slowly and carefully. Never monstrous, never cute.
+- EXCEPTION TO THE CAMERA RULE: where a panel says level or still, it really is level, calm and straight on. This stillness belongs to the glass figures. Only pictures of humans are tilted.
+- Panel 7: THE HIDING PLACE: a low dark cave under a stone overhang at water level. The two jets lie in deep shadow. If a jet is visible, show only its nose and cockpit; everything below stays hidden in the dark, no floats, no legs.
+- Panel 7: RAKA: exactly his sheet, violet flight uniform, complete long red scarf, and the clear flying helmet with red stripe of the attached page. No scar on his face.
+- Panel 7: BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform with amber collar edge, amber band on his LEFT upper arm. Bare hands, no wound, no bandage. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+
+MOOD OF THIS PAGE: Hushed and slow, like holding your breath. First wonder, then unease. The pictures with the figures are always level and still; only the human picture (panel 7) is restless. Nothing explains what the figures want.
+
+PANEL 1 (left, top, slanted panel). A VILLAGE THAT STANDS STILL. Wide shot from far away, camera just above the water, level and silent. The houses on stilts with their walkways stand in one loose, uneven group in the middle distance, each glowing softly inside its golden layer, mirrored in the smooth water. Huge pale stone islands with crimson tops rise left and right in the haze. The lower third is only calm empty water. Nobody moves, no smoke, no birds.
+MOVES: the reflection of the village; two flat veils of haze over the water; one outrigger boat in front, complete, over plain water.
+
+PANEL 2 (centre, top, slanted panel). THE LAUNDRY STOPPED. Close to a clothes line on the walkway, camera low, tilted 8 degrees. In FRONT three pieces of washing, a checked sarong, a child's shirt, a towel, frozen in the middle of a hard flap, corners flung up, sealed in the thin golden layer; from the lowest corner hangs one golden drop that never falls. BEHIND, small: a clay pot whose steam stands still as a golden curl, and the bow of a boat with its rope. Plain amber sky behind the cloth.
+MOVES: a thin line of light that runs over each piece of cloth, so keep the surfaces calm; the golden drop.
+
+PANEL 3 (right, top, slanted panel). HE STOPPED IN MIDAIR. Camera at the water looking steeply up, wide lens. The BOY hangs in the air, large, complete from hair to toes, one bare sole big in FRONT; above and behind him the end of the plank walkway he has just left. The golden layer lies close around him like a clear skin, and one thin golden strand joins his heel to the walkway. Some splashless empty air below his feet. Plain amber sky directly behind him.
+MOVES: the BOY with his layer, complete, as one piece; the point of light on his chest; the walkway end.
+
+PANEL 4 (left, middle, round panel). SOMETHING IS WALKING. Round panel. Camera looking straight down on smooth teal water. Upside down in it the pale, long reflection of one FIGURE, thin as a reed, the small amber light in its chest; from the edge three fine rings of ripples spread toward it. We do not see the figure itself, only one plank of the walkway at the UPPER border.
+MOVES: the reflection, complete, over plain water; each ring of ripples.
+
+PANEL 5 (left, middle, slanted panel). BEHIND THE CLOTH. Camera hidden close behind one large hanging bedsheet in its golden layer that fills most of the panel. Through the thin cloth shines the tall narrow shadow of a FIGURE passing from left to right, head above the clothes line: there, over the edge of the sheet, the upper half of its glass head is seen directly, light bending inside it. Plain amber sky above.
+MOVES: the FIGURE with shadow and head, complete, as one piece behind the sheet; the light on the sheet.
+
+PANEL 6 (centre, middle, slanted panel). THREE OF THEM. Camera low over the water, perfectly level, absolutely still. On the long walkway three FIGURES walk in single file toward the RIGHT, wide gaps between them, each in a different moment of a very slow step, arms hanging long, heads as high as the roofs beside them. The amber light shines through their bodies. Behind them only plain bright haze; two sealed houses only at the far left and right border.
+MOVES: each FIGURE, complete, over plain haze; the reflection of each in the water.
+
+PANEL 7 (right, middle, slanted panel). DON'T BREATHE. Inside the dark cave, camera in front of the two cockpits, wide lens, tilted 9 degrees. FRONT LEFT, large: RAKA has ducked deep behind the cockpit edge, only helmet, wide eyes and the fingers of both hands above it, mouth pressed shut. BACK RIGHT, smaller: BAYU in the other cockpit, neck pulled in, mouth a little open. Cold teal light from the lagoon on their faces, everything else plain darkness.
+MOVES: RAKA's head with helmet; BAYU's head with cap; the ear flaps; the light on both faces.
+
+PANEL 8 (left, bottom, slanted panel). THE MAIN PICTURE. The biggest panel. Exactly from the side, level, absolutely still. RIGHT, at the end of the walkway, one FIGURE bends down incredibly deep, one knee on the planks, back curved like a reed, until its faceless head is at the same height as the face of the BOY, who hangs in the air at the LEFT, complete, laughing, sealed in gold. One long arm reaches toward the opening of the golden layer at his feet, the hand still one hand's width away. A clear gap between the two. Behind them only plain warm haze and calm water.
+MOVES: the FIGURE's upper body with head, as one piece from the waist; its reaching arm with hand, as one piece from the shoulder; the BOY, complete; the amber light in its chest.
+
+PANEL 9 (centre, bottom, slanted panel). IT LOOKS LIKE A THREAT. Camera behind the BOY's shoulder and ear, which stand dark and cut at the LEFT border. From the RIGHT the FIGURE's enormous open glass hand comes straight toward us, four long two-jointed fingers and a thumb spread, whole hand with wrist and forearm, nearly filling the picture. Behind it, blurred and plain, the faceless head. Tilted 7 degrees.
+MOVES: the hand with forearm, as one piece, coming nearer; each finger may bend a little, so leave gaps between them; the head behind.
+
+PANEL 10 (right, bottom, slanted panel). EVER SO CAREFULLY. Extreme close-up, no tilt. The BOY's bare foot and ankle inside the golden layer; at his heel the layer stands open by a finger's width, its soft edge curled like the corner of a page. Two long glass fingertips and the thumb of the FIGURE, whole fingers up to the knuckles from the RIGHT border, are just about to take this edge, one finger's width before the touch, their tips glowing faintly amber. Plain haze behind.
+MOVES: the two fingers with thumb, as one piece; the curled edge, which will be drawn closed and smoothed, so keep the surface around it calm.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 10, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau panelnya menjadi kotak-kotak rata, tangan atau kaki salah atau tidak tersambung ke badannya, sosok kacanya punya wajah atau senjata, anaknya kaku seperti boneka atau memakai baju lain selain kaus dan celana pendek, rumahnya kaku seperti kotak, atau langitnya biru. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-2/2.3-tengah/halaman-desa.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
