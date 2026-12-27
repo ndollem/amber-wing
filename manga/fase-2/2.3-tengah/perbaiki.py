@@ -3,7 +3,8 @@
 halaman-desa-gabungan.png dan halaman-armada-gabungan.png; file asli CX tidak diubah.
 Panel 3: titik gelap di antara jari anak dihapus. Panel 8: tangan anak yang terangkat menjadi lima jari (bentuknya dari tangan yang sama di panel 3),
 tangan terulur sosok kaca mendapat ibu jari, dan lengan dekatnya mendapat telapak yang bertumpu di lutut, dari gambar tangan CX itu sendiri.
-Halaman armada: cahaya di pipi Raka (panel 1), anak yang melompat di kedua lensa Bayu (panel 2, dari halaman desa), dan pantulan ceruk di kepala sosok yang tidak lagi mirip mata (panel 6)."""
+Halaman armada: cahaya di pipi Raka (panel 1), anak yang melompat di kedua lensa Bayu (panel 2, dari halaman desa), dan pantulan ceruk di kepala sosok yang tidak lagi mirip mata (panel 6).
+Halaman mendarat dan armada-akhir: lihat mendarat() dan akhir()."""
 import os
 import cv2, numpy as np
 from PIL import Image
@@ -51,6 +52,29 @@ def armada():
         t = np.arange(len(x)) / 30.; sx = np.round(640 + t * 210).astype(int).clip(0, 1535); sy = int(round(np.interp(y, [408, 470, 512, 544], [380, 500, 566, 615]))); o = (.62 * np.clip((1.05 - t) * 3, 0, 1) * min(1, (y - 408) / 14, (544 - y) / 12))[:, None]; a[y, x] = np.clip(n[y, x] * (1 - o) + (asal[sy, sx] * .8 + np.array((46, 98, 112)) * .2) * o, 0, 255)
     kilau = kepala & (f.min(2) > 196) & (xx > 1296) & (yy < 440); kilau = nd.binary_dilation(kilau); a[kilau] = asal[kilau]
     return a
+def jembatan(c, m):
+    """tiap baris lubang diteruskan dari warna di kiri dan kanannya"""
+    a = c.astype(float); o = c.copy()
+    for y in np.nonzero(m.any(1))[0]:
+        x = np.nonzero(m[y])[0]
+        for r in np.split(x, np.nonzero(np.diff(x) > 1)[0] + 1): k = np.median(a[y, max(0, r[0] - 6):max(1, r[0])], 0); n = np.median(a[y, r[-1] + 1:r[-1] + 7], 0) if r[-1] < 1512 else k; w = np.linspace(0, 1, len(r))[:, None]; o[y, r] = np.clip((k * (1 - w) + n * w) * (1 + .012 * (((r // 2 + y // 2) % 2) * 2 - 1))[:, None], 0, 255)
+    return o
+def mendarat():
+    """panel 1: sirip ekor kedua di jet Bayu. Panel 6: Raka memakai helm bening. Panel 7: desa di kejauhan menjadi gubuk"""
+    a = np.array(Image.open(f'{D}/halaman-mendarat.png').convert('RGB')); asal = a.copy(); f = asal.astype(int); yy, xx = np.mgrid[0:1024, 0:1536]
+    sirip = daerah([(693, 176), (710, 176), (714, 181), (729, 208), (729, 211), (706, 213), (703, 206), (697, 190)]); badan = daerah([(700, 213), (729, 209), (743, 206), (756, 196), (767, 196), (781, 210), (803, 214), (780, 226), (700, 240)]) | nd.binary_dilation(sirip); ys, xs = np.nonzero(sirip); ada = ~badan[ys - 1, xs + 21]; a[ys[ada] - 1, xs[ada] + 21] = asal[ys[ada], xs[ada]]
+    kaca = (((xx - 650) / 40.) ** 2 + ((yy - 874) / 24.) ** 2 < 1) & (yy < 870); lama = daerah([(636, 853), (644, 850), (655, 850), (661, 857), (661, 870), (636, 870)]); a = mulus(a, lama, kaca & (f.sum(2) > 470) & (yy > 853), 5)
+    e = ((xx - 1256) / 122.) ** 2 + ((yy - 108) / 96.) ** 2 < 1; e &= yy > 21; kotak = (slice(12, 206), slice(1132, 1380)); wm = e[kotak][:, ::-1].astype(np.float32); W, H = 25, 20; w = cv2.resize(wm, (W, H), interpolation=cv2.INTER_AREA); c = cv2.resize(asal[kotak][:, ::-1].astype(np.float32) * wm[..., None], (W, H), interpolation=cv2.INTER_AREA) / np.maximum(w, 1e-3)[..., None]; t = a[851:851 + H, 637:637 + W]; w = np.clip(w * 1.3, 0, 1)[..., None]; t[:] = np.clip(t * (1 - w) + c * w, 0, 255)
+    k = Kuas(a, (632, 846, 670, 874)); u = np.radians(np.arange(150, 392, 6)); k.garis(np.stack([649.5 + 13 * np.cos(u), 861 + 10.6 * np.sin(u)], 1), (250, 244, 226), 1.5); u = np.radians(np.arange(222, 262, 6)); k.garis(np.stack([649.5 + 11.4 * np.cos(u), 861 + 9 * np.sin(u)], 1), (206, 44, 52), 2.6); k.jadi()  # tepi helm bening dan garis merahnya
+    m = daerah([(1114, 822), (1232, 822), (1232, 860), (1114, 860)]); a = jembatan(a, m); air = daerah([(1122, 861), (1224, 861), (1230, 875), (1116, 875)]) & (f.sum(2) > 330); ys, xs = np.nonzero(air); a[ys, xs] = asal[876 + (ys - 861) % 12, 1130 + (xs - 1130) % 84]; K = Kuas(a, (1110, 822, 1240, 880))
+    for i, (x, y, b, h) in enumerate(((1126, 853, 17, 9), (1146, 852, 24, 12), (1173, 853, 19, 10), (1195, 853, 22, 11), (1219, 854, 14, 8))):  # gubuk bertiang di dalam cahaya keemasan, kabur oleh jarak
+        dl = .42 * b; [K.garis([(x + b * u, y), (x + b * u, y + 9)], (168, 120, 112), 1.3) for u in (.08, .5, .92)]; K.isi([(x, y - h * .5), (x + b, y - h * .5), (x + b, y), (x, y)], (190, 118, 80)); K.isi([(x + b * .3, y - h * .42), (x + b * .5, y - h * .42), (x + b * .5, y), (x + b * .3, y)], (128, 78, 74)); q = [(x - 2, y - h * .45), (x + dl * .55, y - h * 1.05), (x + b - dl * .3, y - h * 1.05), (x + b + 2, y - h * .45)]; K.isi(q, (214, 136, 74)); K.garis([(x + dl * .55 + 2, y - h * .8), (x + b - dl * .3, y - h * .8)], (188, 112, 72), .8); K.garis([*q, q[0]], (255, 226, 142), 1.1)
+    K.garis([(1120, 854), (1236, 854)], (156, 104, 98), 1.6)
+    for i in range(6): K.garis([(1124 + i * 19, 865 + (i % 3) * 3), (1136 + i * 19, 865 + (i % 3) * 3)], (214, 152, 104), 1)
+    K.jadi(); return a
+def akhir():
+    """panel 3: bayangan melintang di pipi Raka dihapus"""
+    a = np.array(Image.open(f'{D}/halaman-armada-akhir.png').convert('RGB')); f = a.astype(int); t = f.sum(2); m = daerah([(1222, 683), (1250, 682), (1272, 686), (1300, 706), (1314, 722), (1318, 736), (1310, 748), (1298, 748), (1268, 714), (1240, 696), (1222, 691)]) & (t > 235) & (t < 455) & (f[..., 0] < 200); m = nd.binary_dilation(m, iterations=2) & (t > 215); kulit = daerah([(1215, 678), (1290, 678), (1322, 735), (1316, 790), (1272, 790), (1256, 730), (1215, 712)]) & (f[..., 0] > 236) & (f[..., 2] < 135) & (f[..., 1] > 140); return mulus(a, m, kulit, 6)
 def desa():
     a = np.array(Image.open(f'{D}/halaman-desa.png').convert('RGB')); asal = a.copy(); b = butir()
     for x in range(1387, 1393): r = np.arange(15, 23); r = r[(asal[r, x].astype(int).sum(1) < 590) & (np.hypot(x - 1389.5, r - 19.2) < 4.6)]; a[r, x] = asal[r, 1386]  # titik gelap di antara jarinya
@@ -64,4 +88,4 @@ def desa():
     t = a.copy(); d = daerah([(254, 834), (262, 816), (288, 822), (306, 832), (327, 849), (327, 866), (312, 868), (292, 882), (280, 880), (264, 868), (257, 854)]); m = tangan(t, d); tempel(a, t, m, (325, 857), (445, 899), 62, .94, cermin=True); return a
 
 if __name__ == '__main__':
-    for n, h in (('desa', desa), ('armada', armada)): Image.fromarray(h()).save(f'{D}/halaman-{n}-gabungan.png')
+    for n, h in (('desa', desa), ('armada', armada), ('mendarat', mendarat), ('armada-akhir', akhir)): Image.fromarray(h()).save(f'{D}/halaman-{n}-gabungan.png')
