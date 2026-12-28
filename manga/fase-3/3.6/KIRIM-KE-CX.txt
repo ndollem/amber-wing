@@ -1,0 +1,23 @@
+Amber Wing, misi 3.6 "Lumbung": 3 halaman manga dinamis, 30 panel.
+
+BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+Kalau push ditolak karena sesi lain sudah lebih dulu, gabungkan origin/codex/manga lalu push lagi. Jangan force push. Jangan menyentuh folder misi lain.
+
+GAMBAR 1: manga/fase-3/3.6/halaman-ngarai-prompt.txt -> manga/fase-3/3.6/halaman-ngarai.png
+GAMBAR 2: manga/fase-3/3.6/halaman-pesta-prompt.txt -> manga/fase-3/3.6/halaman-pesta.png
+GAMBAR 3: manga/fase-3/3.6/halaman-sepatu-prompt.txt -> manga/fase-3/3.6/halaman-sepatu.png
+
+Kerjakan semuanya berurutan tanpa menunggu jawabanku. Push setiap gambar begitu jadi, lalu tunjukkan semuanya di akhir.
+
+ATURAN
+- jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+- Jangan buang token untuk membuat gambar yang sudah ada sumber atau acuannya. Semua tokoh dan pesawat sudah punya acuan: pakai, jangan dibuat ulang.
+- Satu gambar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.
+- Baca hanya berkas ini, berkas prompt gambar yang dikerjakan, dan gambar acuannya.
+- Kotak penerjemah digambar di telinga kanan setiap pilot, bentuknya sama dengan milik Zainab. Untuk Bayu letaknya di penutup telinga kanan topinya.
+- Cole memakai satu jam tangan saja, di pergelangan KIRI. Gelang Zainab hanya di pergelangan KIRI.
+- Tidak ada tulisan, angka, atau lambang di mana pun. Tulisan dipasang lewat kode.
+- Tidak ada bagian yang diburamkan, dan tidak ada panel yang mengulang gambar panel lain.
+- Lembar Lumbung dan Walet serbu hanya acuan bentuk dan warna. Keduanya mesin: kapal dan pesawat, bukan hewan. Gaya gambarnya tetap halaman manga pixel art.
+- Sepatu anak: persis lembarnya, cuma sebelah, bersih dan kering.
+- Sekar tidak memakai kotak penerjemah.

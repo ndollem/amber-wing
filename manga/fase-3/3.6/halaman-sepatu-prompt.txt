@@ -1,0 +1,69 @@
+Amber Wing, misi 3.6 "Lumbung", penutup bagian dua: halaman 3 dari 3, "Cuma sebelah", 8 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-3/3.6/halaman-sepatu.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-3/3.1/halaman-api-gabungan.png : GAYA GAMBAR dan cahaya api di malam hari. Salju dan peti obatnya tidak dipakai.
+- manga/desain/sekar.png : SEKAR.
+- manga/acuan/fase-3/sepatu-anak.png : SEPATU ANAK. Bentuk, tali, dan warnanya persis ini, tetapi bersih dan kering.
+- manga/acuan/fase-3/lumbung.png : LUMBUNG, kapal induk musuh. Bentuk dan warnanya saja; gaya gambarnya ikut halaman manga.
+- manga/fase-3/3.6/tata-letak-sepatu.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- SKY: warm amber and cream in every panel, by day and by dusk; at night dull violet-brown. Never blue, not even the snow: snow is cream with soft violet shadows.
+- THE DESERT AT NIGHT: flat plain sand, plain dark violet-brown sky without a moon. Among the five friends one campfire is the only light.
+- THE WRECK OF THE GRANARY: gigantic broken curved teal hull plates and one snapped rib sticking out of the sand, dark, cold, some edges with a last faint amber glow. Nothing is burning. No body, no person and no shape of a person is ever inside it.
+- THE SHOE, exactly the attached sheet: ONE small child's brown leather lace-up boot with a thick sole and light brown laces tied in a bow. It is clean, dry and whole: no water, no burn marks, no sand on it. There is never a second one.
+- SEKAR: exactly her sheet: round glasses, high ponytail with a green tie, violet work clothes with the green-edged tool apron.
+- SEKAR wears NO translator. She carries a small plain round flashlight and a plain violet-brown canvas shoulder bag with a flap.
+
+MOOD OF THIS PAGE: A step away from the party into silence: curious, then very quiet, then puzzled and small.
+
+PANEL 1 (left, top, slanted panel). AWAY FROM THE FIRE. The biggest panel. Very wide and low, tilted 4 degrees. Gigantic dark curved hull plates of THE WRECK rise out of the flat sand like cliffs; at their foot, tiny and complete, SEKAR walks to the RIGHT, bag on her shoulder, the beam of her flashlight one clean pale cone on the sand in front of her. Far away LEFT, very small, the orange dot of the campfire with five tiny figures around it.
+MOVES: SEKAR, complete; the cone of light; the small fire; the faint glow on one broken edge.
+
+PANEL 2 (right, top, slanted panel). IT CRUNCHES. Extreme close-up at ground level, tilted 10 degrees. SEKAR's canvas sneaker with the white toe cap, complete to the rolled trouser leg, comes down on thin broken pieces of amber glass; a few splinters jump up, each complete, glowing faintly in the light of the flashlight from the LEFT.
+MOVES: the sneaker with leg, as one piece; each jumping splinter.
+
+PANEL 3 (left, middle, slanted panel). SOMETHING WAS THERE. Close-up of SEKAR from below in three-quarter view, tilted 8 degrees: she has already walked on to the RIGHT, but her head turns back over her shoulder to the LEFT, eyebrows together, lips parted; the flashlight in her raised hand, whole hand, lights her chin from below. Black hull plate behind.
+MOVES: her head; the hand with the flashlight, as one piece; her ponytail.
+
+PANEL 4 (centre, middle, round panel). THE BEAM CAME BACK. Round panel, looking down at smooth empty sand by night with only a few flat dark hull splinters at the border; exactly in the middle one single round pool of pale light, and in it, small but clear, THE SHOE, standing upright with its short shadow. No footprints around it.
+MOVES: the pool of light; the shadow of the shoe.
+
+PANEL 5 (right, middle, slanted panel). JUST ONE. Camera flat on the sand, extreme close-up, almost no tilt. THE SHOE, complete, very large, standing upright a little RIGHT of the middle on smooth clean sand, laces tied in a bow, the leather whole and shining softly in pale flashlight from the LEFT; its long shadow falls to the RIGHT. Behind it only plain dark desert. Nothing else in the picture.
+MOVES: the light on the leather; the shadow; a few grains of sand in the wind.
+
+PANEL 6 (left, bottom, slanted panel). ONLY DESERT. Very high camera looking almost straight down, wide lens, tilted 9 degrees. SEKAR crouches, small and complete, in the middle of an enormous empty plain of sand, head raised, looking around; beside her the pool of light with THE SHOE, tiny. Her own footprints lead in from the lower LEFT, and there are no others. No house, no road, no tree.
+MOVES: SEKAR's head; the pool of light; sand blowing over the plain.
+
+PANEL 7 (centre, bottom, slanted panel). WHAT IS A SHOE DOING OUT HERE? Close-up from slightly below, tilted 7 degrees. In FRONT, large, THE SHOE stands on SEKAR's open palm, whole hand and wrist; behind it her face, complete, lit from below, puzzled and suddenly very young, mouth just open on a quiet question, THE SHOE mirrored small in one lens of the glasses.
+MOVES: the hand with the shoe, as one piece; her lower jaw; her eyelids.
+
+PANEL 8 (right, bottom, slanted panel). SHE TOLD NO ONE. Seen from INSIDE the canvas bag looking up, wide lens, tilted 5 degrees. At the lower border in FRONT, large, THE SHOE lies next to one glowing amber splinter the size of a walnut that lights it from the side; above, the round opening of the bag, and in it SEKAR's face against the dark sky, looking down, lips pressed together, one hand, whole hand, already pulling the flap over the opening from the RIGHT. The inside walls of the bag are smooth dark cloth.
+MOVES: the flap with her hand, as one piece; the glow of the splinter; her eyelids.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 8, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau sepatunya lebih dari satu, sepatunya kotor atau terbakar, ada orang atau tubuh di dalam puing, ada tulisan, wajah Sekar tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-3/3.6/halaman-sepatu.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

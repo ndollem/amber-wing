@@ -1,0 +1,84 @@
+Amber Wing, misi 3.6 "Lumbung", pembuka: halaman 1 dari 3, "Lima batu kecil", 10 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-3/3.6/halaman-ngarai.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-3/3.4/halaman-subuh-gabungan.png : GAYA GAMBAR dan cahaya amber di luar ruangan. Tempatnya tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/zainab-cole.png : ZAINAB (kiri) dan COLE (kanan). Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
+- manga/desain/mateo-hana-solheim.png : MATEO dan HANA. Solheim tidak dipakai.
+- manga/desain/sekar.png : SEKAR.
+- manga/acuan/fase-3/lumbung.png : LUMBUNG, kapal induk musuh. Bentuk dan warnanya saja; gaya gambarnya ikut halaman manga.
+- manga/acuan/fase-3/walet-serbu.png : JET BAYU (Walet serbu). Bentuk dan warnanya saja; gaya gambarnya ikut halaman manga.
+- manga/fase-3/3.6/tata-letak-ngarai.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- SKY: warm amber and cream in every panel, by day and by dusk; at night dull violet-brown. Never blue, not even the snow: snow is cream with soft violet shadows.
+- THE GRAND CANYON, MIDDAY: endless stepped rock walls in flat layers of red, violet and gold, a river thin as a thread at the very bottom, a plain bare rocky rim, plain hazy amber sky. No trees.
+- THE GRANARY (the enemy mothership), exactly the attached sheet: as big as a city, smooth curved teal hull without windows or bolts, a huge bulging translucent amber belly filled with neat honeycomb cells, held by THREE giant curved teal ribs that wrap under the belly, with a glowing amber knot at the lowest point of each rib. It is a ship, never an animal.
+- BAYU'S JET, exactly the attached sheet: an AIRCRAFT painted like a swallow, never a bird: pale lavender-grey blended wings, short and sharp like a sickle, dark indigo back with an amber zigzag edge, long slim nose, large amber glass canopy, twin slanted fins with amber tips.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap, the LEFT side of the picture when he faces us. SEKAR has none. IMPORTANT: draw the box on BAYU'S cap in EVERY panel where his head is visible.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, a small golden eagle-wing pin on his chest, a strip of red cloth tied around his LEFT wrist. The collar of his uniform is open over a bare neck: NO scarf, nothing around the neck. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- ZAINAB: exactly her sheet: very tall, plain muted gold headscarf that covers her hair and neck in every panel, long dark coat. Two thin SMALL gold bracelets, made for a child's wrist, on her LEFT wrist, and nothing on the right.
+- COLE: exactly his sheet: broad, plain sea-blue beret, rolled sleeves, stubble, round patch with the head of a longhorn bull on his upper arm. He wears exactly ONE watch: the small square screen on his LEFT wrist. His RIGHT wrist is always bare.
+- MATEO: exactly his sheet: short and round, moustache, faded orange knitted cap with ear flaps, canvas shoulder bag.
+- HANA: exactly her sheet: exact chin-length black bob with fringe, high off-white collar, violet uniform. Her silver POCKET WATCH is broken: the glass has one crack, and one thin bent end of the spring sticks out at the rim.
+- SEKAR: exactly her sheet: round glasses, high ponytail with a green tie, violet work clothes with the green-edged tool apron.
+- SEKAR wears NO translator. She carries a small plain round flashlight and a plain violet-brown canvas shoulder bag with a flap.
+
+MOOD OF THIS PAGE: Awe first: small people before something enormous. Then resolve, growing quietly.
+
+PANEL 1 (left, top, slanted panel). TOO VAST FOR A SINGLE LOOK. The biggest and widest picture of the whole chapter. High camera, very wide lens, tilted 4 degrees: layer behind layer of red, violet and gold rock steps down and away from us to a river like a thread. In the lower LEFT on one bare flat rim stand five people in a loose row, tiny but complete, seen from behind, with clear gaps: ZAINAB, COLE, BAYU, HANA, MATEO. Everything else is only rock, haze and plain amber sky.
+MOVES: each of the five figures, alone; the haze between the rock layers; the glitter of the river.
+
+PANEL 2 (right, top, slanted panel). AS BIG AS A CITY. Extreme low angle from deep in the canyon, tilted 13 degrees: two dark red rock walls LEFT and RIGHT leave a strip of amber sky, and into this strip from the top border comes THE GRANARY, seen from below, so big that only half of it fits: the teal edge, the amber belly and all three ribs with their glowing knots. Its shadow lies on the LEFT wall with one clean edge.
+MOVES: THE GRANARY, complete as one piece; the glow of the three knots; the edge of the shadow.
+
+PANEL 3 (left, middle, slanted panel). HE TAKES OFF HIS BERET. Close-up of COLE from below in three-quarter view, tilted 7 degrees, hair blown by the wind, looking far out to the RIGHT; his RIGHT hand, whole hand and bare forearm without a watch, holds the beret against his chest at the lower border. Throat tight, lips just open, eyes wet and far away, no toothpick. TRANSLATOR on his RIGHT ear. Plain amber sky behind.
+MOVES: his lower jaw; his hair; the hand with the beret, as one piece.
+
+PANEL 4 (left, middle, slanted panel). SEVEN YEARS OLD. A memory, brighter and paler than the page. Camera low, at the height of a child, tilted 9 degrees. A chubby seven-year-old boy with messy brown hair, seen from the side and bent forward with both hands on his knees, cheeks puffed and green-pale; in front of him two huge old brown riding boots and the lower half of blue-grey work trousers of a grown man, one toe lifted in alarm; one big wrinkled hand pats the boy's back. Nothing disgusting is visible. The canyon only as two flat pale stripes behind.
+MOVES: the boy; the lifted boot; the patting hand with forearm, as one piece.
+
+PANEL 5 (centre, middle, round panel). IT LOOKS LIKE A GRANARY. Round panel, extreme close-up of MATEO's upper face from the front: one eye squeezed shut against the light, the other open and large with the tiny complete reflection of THE GRANARY in it, bushy eyebrows, the edge of the orange knitted cap, laugh lines.
+MOVES: the open eyelid; the eyebrows; the tiny reflection.
+
+PANEL 6 (right, middle, slanted panel). FULL, AFTER THE HARVEST. Looking straight up at the underside of THE GRANARY from close by, tilted 10 degrees: the swollen amber belly fills the panel from border to border, light shining through it from inside, hundreds of neat honeycomb cells, each with one tiny soft dark dot like a seed; one giant teal rib crosses the panel from the lower LEFT to the upper RIGHT with its glowing amber knot.
+MOVES: the light wandering inside the belly; the glow of the knot.
+
+PANEL 7 (left, bottom, slanted panel). THREE CROSSES. Steep high angle over SEKAR's shoulder, tilted 8 degrees. On smooth reddish dust her RIGHT hand, whole hand and forearm, draws with a thin twig: a simple line drawing of the ship from the side, one long flat curve with a round belly and three curved lines around it. The drawing is complete, large and clear, with NO crosses yet; there is free smooth dust all around it. Her ponytail and glasses at the upper border, her LEFT hand flat on the ground.
+MOVES: the hand with the twig, as one piece; her ponytail.
+
+PANEL 8 (centre, bottom, slanted panel). WHY IS IT SO HEAVY? Close-up of SEKAR in three-quarter view, looking up past us to the LEFT, twig behind her ear, forehead wrinkled, one corner of the mouth excited, the other one queasy, one dust-covered finger on her chin; THE GRANARY as a tiny shape in both round lenses.
+MOVES: her lower jaw; her head; the loose hair; the finger with hand.
+
+PANEL 9 (centre, bottom, slanted panel). WIPED AWAY. Camera flat on the ground, extreme close-up, tilted 11 degrees. ZAINAB's laced boot, complete to the ankle, and the hem of her long dark coat sweep from LEFT to RIGHT; behind the sole the smooth dust is wiped clean, in front of it the last curved line of the drawing is still there; one flat cloud of dust rises.
+MOVES: the boot with the hem, as one piece; the cloud of dust.
+
+PANEL 10 (right, bottom, slanted panel). TODAY IT FALLS. Low angle from the ground, wide lens, tilted 6 degrees, the round pale amber sun low behind them. Five dark silhouettes with a thin bright edge, complete, clear gaps, have just turned away from the rim and walk toward the RIGHT: ZAINAB in front, coat flying, then BAYU, COLE, HANA, MATEO. RIGHT, large and cut by the border, the long nose and amber canopy of BAYU'S JET waits.
+MOVES: each of the five silhouettes, alone; the coat; the dust at their feet.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 10, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau Lumbung atau jet Bayu digambar sebagai hewan, mata Bayu terlihat, rambut Zainab terlihat, ada tulisan, langitnya biru, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-3/3.6/halaman-ngarai.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

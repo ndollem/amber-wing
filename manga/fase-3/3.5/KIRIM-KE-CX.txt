@@ -1,0 +1,21 @@
+Amber Wing, misi 3.5 "Hujan di Sungai Nil": 2 halaman manga dinamis, 23 panel.
+
+BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+Kalau push ditolak karena sesi lain sudah lebih dulu, gabungkan origin/codex/manga lalu push lagi. Jangan force push. Jangan menyentuh folder misi lain.
+
+GAMBAR 1: manga/fase-3/3.5/halaman-tenda-prompt.txt -> manga/fase-3/3.5/halaman-tenda.png
+GAMBAR 2: manga/fase-3/3.5/halaman-api-prompt.txt -> manga/fase-3/3.5/halaman-api.png
+
+Kerjakan semuanya berurutan tanpa menunggu jawabanku. Push setiap gambar begitu jadi, lalu tunjukkan semuanya di akhir.
+
+ATURAN
+- jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+- Jangan buang token untuk membuat gambar yang sudah ada sumber atau acuannya. Semua tokoh dan pesawat sudah punya acuan: pakai, jangan dibuat ulang.
+- Satu gambar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.
+- Baca hanya berkas ini, berkas prompt gambar yang dikerjakan, dan gambar acuannya.
+- Kotak penerjemah digambar di telinga kanan setiap pilot, bentuknya sama dengan milik Zainab. Untuk Bayu letaknya di penutup telinga kanan topinya.
+- Cole memakai satu jam tangan saja, di pergelangan KIRI. Gelang Zainab hanya di pergelangan KIRI.
+- Tidak ada tulisan, angka, atau lambang di mana pun. Tulisan dipasang lewat kode.
+- Tidak ada bagian yang diburamkan, dan tidak ada panel yang mengulang gambar panel lain.
+- Lembar jet hanya acuan bentuk dan warna. Gaya gambarnya tetap halaman manga pixel art.
+- Kedua delegasi sama-sama berwibawa. Tidak ada yang digambar sebagai bahan ejekan.

@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Teks CX untuk misi 3.5 (dua halaman, 23 panel) dan 3.6 (tiga halaman, 30 panel), dengan acuan baru: jet Cole, Walet serbu, Lumbung, dan sepatu anak dari Prolog.
 - Pembuka dan penutup 3.3 serta 3.4 disetujui pemilik game dan ditandai siap di `manga/daftar-cutscene.json`.
 - Empat sisa di cutscene 3.3 dan 3.4 dirapikan: pelabuhan mendapat gudang, derek, dan kapal barang; cahaya lembah menjadi garis emas di tepi jam saku Hana; Rajawali terlihat dengan kedua sayapnya; dan lengan Cole utuh saat ia mundur dari pintu.
 - Pembuka 3.4: Rajawali di panel terakhir memakai model 3D yang sudah disetujui (`manga/fase-3/3.4/rajawali-terbang.png`), bukan burung sungguhan, dan melintas di atas Zainab dan Bayu.

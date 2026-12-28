@@ -1,0 +1,86 @@
+Amber Wing, misi 3.5 "Hujan di Sungai Nil", penutup: halaman 2 dari 2, "Danny", 12 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-3/3.5/halaman-api.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-3/3.1/halaman-api-gabungan.png : GAYA GAMBAR dan cahaya api di malam hari. Salju dan peti obatnya tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/zainab-cole.png : ZAINAB (kiri) dan COLE (kanan). Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
+- manga/desain/mateo-hana-solheim.png : MATEO dan HANA. Solheim tidak dipakai.
+- manga/acuan/fase-3/cole.png : JET COLE. Bentuk dan warnanya saja; gaya gambarnya ikut halaman manga.
+- manga/fase-3/3.5/tata-letak-api.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, 2 round panels. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- SKY: warm amber and cream in every panel, by day and by dusk; at night dull violet-brown. Never blue, not even the snow: snow is cream with soft violet shadows.
+- THE RIVER BANK AT DUSK AFTER RAIN: flat wet sand, one campfire of a few thick logs, plain violet-brown sky with a last thin band of deep amber at the horizon. The fire is the main light. No tents, no crates, no snow.
+- DANNY: a young pilot of about 25 seen ONLY in the photograph: short curly dark hair, freckles, a wide gap-toothed laugh, the same violet uniform as COLE, NO translator, no beret. In the photograph COLE is a few years younger, without stubble, with his plain sea-blue beret.
+- COLE'S JET, exactly the attached sheet: stocky, two tones of navy blue, straight wings with drooped red tips, two big round engines on top of the rear body, twin square tail fins with cream tops, cream nose with two curved bull horns, and a thick six-barrel gun sticking out of the nose.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap, the LEFT side of the picture when he faces us. SEKAR has none. IMPORTANT: draw the box on BAYU'S cap in EVERY panel where his head is visible.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, a small golden eagle-wing pin on his chest, a strip of red cloth tied around his LEFT wrist. The collar of his uniform is open over a bare neck: NO scarf, nothing around the neck. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- ZAINAB: exactly her sheet: very tall, plain muted gold headscarf that covers her hair and neck in every panel, long dark coat. Two thin SMALL gold bracelets, made for a child's wrist, on her LEFT wrist, and nothing on the right.
+- COLE: exactly his sheet: broad, plain sea-blue beret, rolled sleeves, stubble, round patch with the head of a longhorn bull on his upper arm. He wears exactly ONE watch: the small square screen on his LEFT wrist. His RIGHT wrist is always bare.
+- MATEO: exactly his sheet: short and round, moustache, faded orange knitted cap with ear flaps, canvas shoulder bag.
+- HANA: exactly her sheet: exact chin-length black bob with fringe, high off-white collar, violet uniform. Her silver POCKET WATCH is broken: the glass has one crack, and one thin bent end of the spring sticks out at the rim.
+
+MOOD OF THIS PAGE: Warm firelight, people at ease with each other for the first time; then one honest confession, told simply.
+
+PANEL 1 (left, top, slanted panel). CLOSE TOGETHER THIS TIME. The biggest panel. Camera flat on the wet sand, wide lens, tilted 5 degrees. In FRONT, large, the soles and toes of two pairs of wet laced boots; behind them the fire; around it, shoulder to shoulder in one close half circle, all five complete and small: ZAINAB, HANA, MATEO, COLE, BAYU sitting on the sand in this order from LEFT to RIGHT, warm light on their faces, relaxed. Steam rises from the boots.
+MOVES: the flames; the steam; one boot, toes wiggling; the head of each of the five, alone.
+
+PANEL 2 (centre, top, slanted panel). HE LETS THEM. Low angle right below the nose of COLE'S JET, tilted 12 degrees: the thick six-barrel gun points out over us to the LEFT like a clothes rail, and on it hang, with clear gaps, one violet flight jacket, one pair of socks with a hole, and one faded orange scarf, all dripping. The cream nose with the bull horn behind. Violet-brown sky.
+MOVES: the jacket; each sock; the scarf; the drops.
+
+PANEL 3 (right, top, slanted panel). FOLD IT LIKE THIS. Extreme close-up from above, tilted 7 degrees. HANA's two slim pale hands, whole hands with off-white cuffs, hold a finished small paper bird folded out of map paper, with thin river lines on its wings; opposite, MATEO's two thick brown hands hold his own bird, crooked and fat, one wing too big. Fire light from the LEFT, plain dark sand below.
+MOVES: HANA's hands with the bird, as one piece; the wings of her bird; MATEO's hands with his bird, as one piece.
+
+PANEL 4 (left, middle, slanted panel). SHE LISTENS. Narrow close-up of ZAINAB from slightly below, face turned a little to the RIGHT, eyes closed, forehead smooth for the first time, chin on her folded LEFT hand; the two small gold bracelets lie still on that wrist. Fire light from the right.
+MOVES: her breathing shoulders; the fire light on her face; the end of the headscarf.
+
+PANEL 5 (left, middle, slanted panel). DANNY. Extreme close-up from COLE's own point of view, tilted 6 degrees: his two thick hands, whole hands with wrists, the ONE square watch on the LEFT one, hold a photograph with a white border and one folded corner. In the photograph, complete and large: young COLE and DANNY, arms around each other's shoulders, both laughing with their eyes shut in front of a plain pale sky. Behind the photo only the dark sand and a warm glow.
+MOVES: both hands with the photograph, as one piece; the fire light on it.
+
+PANEL 6 (centre, middle, round panel). HE DIDN'T HEAR ME RIGHT. Round panel, extreme close-up of COLE from the front, from the eyebrows to the chin: no swagger left, eyebrows tilted up in the middle, eyes on the fire with one tiny flame mirrored in each, lips just open, no toothpick.
+MOVES: his lower jaw; the eyelids; the two small flames.
+
+PANEL 7 (right, middle, slanted panel). COPY. The memory, a little paler than the page. In the air at sunset, wide lens, horizon tilted 14 degrees. LEFT, large, COLE'S JET, complete, seen from behind and above, flying away from us; RIGHT, a little farther and smaller, a second jet of exactly the same type, complete, in plain grey-blue without horns, wing almost beside his wing. Between and around them a wide clear gap of plain cream and amber sky, a few flat clouds far below.
+MOVES: COLE'S JET, complete; the second jet, complete; the clouds.
+
+PANEL 8 (left, bottom, round panel). THE WOOD POPS. Round panel, close-up of the heart of the fire: one thick log splits open with a bright crack, and a burst of round sparks flies up against the plain dark sky, clearly separated.
+MOVES: the sparks; the flames; the two halves of the log.
+
+PANEL 9 (left, bottom, slanted panel). WITH BOTH HANDS. Extreme close-up at chest height, tilted 8 degrees. From the RIGHT BAYU's two hands, whole hands, red cloth on the LEFT wrist, amber band on the sleeve at the border, hold out the photograph flat like something precious, its white BACK to us; from the LEFT COLE's one open hand waits below it, one finger's width away.
+MOVES: BAYU's two hands with the photograph, as one piece; COLE's hand.
+
+PANEL 10 (centre, bottom, slanted panel). HE MUST HAVE BEEN GLAD. Close-up of BAYU in three-quarter view, head bowed a little toward the LEFT, a small shy warm smile, mouth just open on a quiet sentence; one flame mirrored in each round lens of the goggles; box on his RIGHT ear flap. Dark sky behind.
+MOVES: his lower jaw; his head; the ear flaps; the two flames in the lenses.
+
+PANEL 11 (right, bottom, slanted panel). WHOSE IS THAT? Narrow panel, extreme close-up of BAYU's chest: the small golden eagle-wing pin, complete, large and sharp, fire light moving on it; from the LEFT COLE's thick forefinger, whole hand and wrist, points at it from one finger's width away; from below BAYU's own hand rises toward it, fingertips almost there.
+MOVES: COLE's hand; BAYU's hand, as one piece; the shine on the pin.
+
+PANEL 12 (right, bottom, slanted panel). UNTIL ONLY EMBERS. Wide, camera behind and above, tilted 4 degrees. COLE and BAYU sit side by side from behind, complete, shoulders almost touching, COLE LEFT, broad, BAYU RIGHT, smaller; in front of them the fire has burnt down to a low heap of red embers with one thin thread of smoke; far away on the flat horizon, very small, three plain pyramids against the last amber line.
+MOVES: COLE, complete; BAYU, complete; the glow of the embers; the thread of smoke.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 12, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau mata Bayu terlihat, rambut Zainab terlihat, ada tulisan, langitnya biru, jetnya tidak seperti lembarnya, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-3/3.5/halaman-api.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

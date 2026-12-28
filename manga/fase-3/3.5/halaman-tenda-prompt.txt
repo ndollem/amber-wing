@@ -1,0 +1,82 @@
+Amber Wing, misi 3.5 "Hujan di Sungai Nil", pembuka: halaman 1 dari 2, "Meja yang kehujanan", 11 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-3/3.5/halaman-tenda.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-3/3.1/halaman-tenda-gabungan.png : GAYA GAMBAR, cahaya di dalam tenda, dan kotak penerjemah. Tempat dan benda di mejanya tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/zainab-cole.png : ZAINAB (kiri) dan COLE (kanan). Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
+- manga/desain/mateo-hana-solheim.png : MATEO dan HANA. Solheim tidak dipakai.
+- manga/fase-3/3.5/tata-letak-tenda.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, 2 round panels. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- SKY: warm amber and cream in every panel, by day and by dusk; at night dull violet-brown. Never blue, not even the snow: snow is cream with soft violet shadows.
+- THE TENT BY THE RIVER, MIDDAY RAIN: one large plain sand-coloured canvas tent, open on one side to a flat hazy amber river bank, almost empty: one long plain wooden table with a paper map on it, simple wooden chairs, bare wet earth floor. The roof leaks in exactly ONE spot, above the table.
+- THE TWO DELEGATIONS: three people on each side, ordinary dignified men and women between 40 and 70, equally likeable and equally stubborn, all wet from the rain. LEFT side: plain long cream robes and one plain white head cloth. RIGHT side: plain dark brown suits and one woman in a plain ochre shawl. No flags, no badges, no writing, nothing that names a country. The leader of the left side is an old man with a short white beard; the leader of the right side is an old woman with grey hair.
+- THE TARP: one single square of plain olive-grey canvas, held up by hand, with a smooth free edge from which the water runs in separate threads.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap, the LEFT side of the picture when he faces us. SEKAR has none. IMPORTANT: draw the box on BAYU'S cap in EVERY panel where his head is visible.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, a small golden eagle-wing pin on his chest, a strip of red cloth tied around his LEFT wrist. The collar of his uniform is open over a bare neck: NO scarf, nothing around the neck. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- ZAINAB: exactly her sheet: very tall, plain muted gold headscarf that covers her hair and neck in every panel, long dark coat. Two thin SMALL gold bracelets, made for a child's wrist, on her LEFT wrist, and nothing on the right.
+- COLE: exactly his sheet: broad, plain sea-blue beret, rolled sleeves, stubble, round patch with the head of a longhorn bull on his upper arm. He wears exactly ONE watch: the small square screen on his LEFT wrist. His RIGHT wrist is always bare.
+- MATEO: exactly his sheet: short and round, moustache, faded orange knitted cap with ear flaps, canvas shoulder bag.
+- HANA: exactly her sheet: exact chin-length black bob with fringe, high off-white collar, violet uniform. Her silver POCKET WATCH is broken: the glass has one crack, and one thin bent end of the spring sticks out at the rim.
+
+MOOD OF THIS PAGE: A small dry comedy in the rain: stubborn people, a leaking roof, and five friends who tease each other. Kind to everyone.
+
+PANEL 1 (left, top, slanted panel). RIGHT IN THE MIDDLE. Extreme close-up, camera almost flat on the table, tilted 9 degrees. One big raindrop, complete, hangs a hand's width above the paper map; below it the wet spot where the last one hit: a small crown of water, and the ink of one river line on the map running out into the paper like a flower. The map shows only a plain branching river, no signs, no words. Far behind, dark and simple, the edge of the table.
+MOVES: the drop; the crown of water; the ink spot.
+
+PANEL 2 (right, top, slanted panel). NOBODY MOVES A CHAIR. The biggest panel, perfectly symmetrical, wide lens, camera at the end of the table just above its edge, no tilt. LEFT the three of one delegation, RIGHT the three of the other, sitting bolt upright on their chairs close to the table, arms folded, soaked, water running down their noses, each side glaring past the other; every head complete with a clear gap. In the exact middle, between them, a single thin line of drops falls from the roof to the table.
+MOVES: each of the six heads, alone; the falling drops; the drip at two noses.
+
+PANEL 3 (left, middle, slanted panel). THIS WAY. NO, THAT WAY. Straight down on the map, tilted 12 degrees. Four hands with complete forearms come in from both sides, two in wet cream sleeves from the LEFT, two in dark brown sleeves from the RIGHT; every forefinger points in a different direction, none of them touch. Between them the plain wet map with its branching river.
+MOVES: each of the four hands, as one piece from the elbow; the drop on the map.
+
+PANEL 4 (centre, middle, slanted panel). ONE TARP FOR FIVE. Outside in the rain, camera a little low, wide lens, tilted 6 degrees. COLE and ZAINAB at the two ends hold the corners of THE TARP above everybody's heads; squeezed shoulder to shoulder below it from LEFT to RIGHT: COLE, BAYU, HANA, MATEO with a covered teapot under his arm, ZAINAB, all from the knees up, all complete, looking patient and damp. Water runs in separate threads from the free edge in front of them. Plain hazy amber rain behind.
+MOVES: the edge of the tarp; the threads of water; the head of each of the five, alone.
+
+PANEL 5 (right, middle, slanted panel). THE WORLD IS ENDING. Close-up of COLE in three-quarter view from below, tilted 8 degrees, looking to the RIGHT at the tent we do not see: one eyebrow up, mouth crooked and open on a grumble, a toothpick in the corner of it, rain dripping from the edge of the tarp in front of his beret. TRANSLATOR on his RIGHT ear. Plain rain behind.
+MOVES: his head; his lower jaw; the toothpick; the drops.
+
+PANEL 6 (right, middle, round panel). LIKE YOU AND THE TOP BUNK? Round panel, close-up of MATEO, chin lowered, looking up sideways out of the corners of his eyes with an innocent grin under the moustache, eyebrows high; TRANSLATOR on his RIGHT ear, its light on.
+MOVES: his eyebrows; his lower jaw; the ear flaps of the cap; the light of the box.
+
+PANEL 7 (left, bottom, slanted panel). HE THINKS BETTER OF IT. Close-up of COLE straight from the side, facing LEFT, one forefinger already raised, whole hand and forearm; but the mouth has just closed again, lips pressed, cheeks and ear red, eyes sliding away. Plain rain behind.
+MOVES: the hand with raised finger, as one piece; his eyes; his lips.
+
+PANEL 8 (left, bottom, slanted panel). THAT IS NOT A COUGH. Close-up of BAYU from slightly above, tilted 7 degrees, bent forward, LEFT fist in front of his mouth, red cloth on the wrist, but the corners of a big laugh show on both sides of the fist; shoulders pulled up, cheeks round. Box on his RIGHT ear flap.
+MOVES: his head; the fist with forearm, as one piece; both shoulders; the ear flaps.
+
+PANEL 9 (centre, bottom, slanted panel). TEA FIRST. From inside the dim tent at table height, wide lens, tilted 6 degrees. The canvas flap is pushed aside and through the bright gap comes first a big round dented teapot, huge in FRONT, its steam blowing back, then MATEO's smiling face under the knitted cap, small behind it, rain on his shoulders, two empty glasses hooked on the fingers of his other hand.
+MOVES: the teapot with his hand, as one piece; MATEO; the flap; the steam.
+
+PANEL 10 (right, bottom, round panel). HALF A METRE. Round panel, camera flat on the wet earth floor. One thick wooden table leg, complete to its foot, has just been dragged from LEFT to RIGHT and has left one clean straight furrow in the mud, with a small ridge of mud piled up at the foot; behind it MATEO's two laced boots, heels dug in.
+MOVES: the table leg; the two boots; the ridge of mud.
+
+PANEL 11 (right, bottom, slanted panel). WHOSE RIVER IS IT. High camera under the canvas roof, looking down steeply, wide lens, tilted 10 degrees. The table now stands to the RIGHT of the leak and is DRY; the line of drops falls past its LEFT edge into a small puddle on the floor. At the table MATEO, seen from above, pours tea with one hand; on the map stand two glasses filled to exactly the same height; the OLD MAN and the OLD WOMAN have leaned forward and look at each other over them for the first time, surprised, faces complete. The others only as calm dark shoulders at the borders.
+MOVES: the falling drops and the puddle; the teapot with the thread of tea; the head of the old man and of the old woman, each alone; the steam of the two glasses.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 11, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau mata Bayu terlihat, rambut Zainab terlihat, ada bendera atau tulisan, langitnya biru, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-3/3.5/halaman-tenda.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

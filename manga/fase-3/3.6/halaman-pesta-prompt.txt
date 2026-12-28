@@ -1,0 +1,84 @@
+Amber Wing, misi 3.6 "Lumbung", penutup bagian satu: halaman 2 dari 3, "Menang", 12 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-3/3.6/halaman-pesta.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-3/3.1/halaman-api-gabungan.png : GAYA GAMBAR dan cahaya api di malam hari. Salju dan peti obatnya tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/zainab-cole.png : ZAINAB (kiri) dan COLE (kanan). Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
+- manga/desain/mateo-hana-solheim.png : MATEO dan HANA. Solheim tidak dipakai.
+- manga/fase-3/3.6/tata-letak-pesta.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, 2 round panels. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- SKY: warm amber and cream in every panel, by day and by dusk; at night dull violet-brown. Never blue, not even the snow: snow is cream with soft violet shadows.
+- THE WORLD CELEBRATES AT NIGHT: warm lamp and lantern light, plain dark violet-brown sky, people of every age and skin colour in ordinary plain clothes, all truly happy. No flags, no banners, no lettering, no soldiers.
+- THE DESERT AT NIGHT: flat plain sand, plain dark violet-brown sky without a moon. Among the five friends one campfire is the only light.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap, the LEFT side of the picture when he faces us. SEKAR has none. IMPORTANT: draw the box on BAYU'S cap in EVERY panel where his head is visible.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, a small golden eagle-wing pin on his chest, a strip of red cloth tied around his LEFT wrist. The collar of his uniform is open over a bare neck: NO scarf, nothing around the neck. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- ZAINAB: exactly her sheet: very tall, plain muted gold headscarf that covers her hair and neck in every panel, long dark coat. Two thin SMALL gold bracelets, made for a child's wrist, on her LEFT wrist, and nothing on the right.
+- COLE: exactly his sheet: broad, plain sea-blue beret, rolled sleeves, stubble, round patch with the head of a longhorn bull on his upper arm. He wears exactly ONE watch: the small square screen on his LEFT wrist. His RIGHT wrist is always bare.
+- MATEO: exactly his sheet: short and round, moustache, faded orange knitted cap with ear flaps, canvas shoulder bag.
+- HANA: exactly her sheet: exact chin-length black bob with fringe, high off-white collar, violet uniform. Her silver POCKET WATCH is broken: the glass has one crack, and one thin bent end of the spring sticks out at the rim.
+
+MOOD OF THIS PAGE: Pure joy at last, bright and breathless; then warm among friends. No hint that anything is wrong.
+
+PANEL 1 (left, top, slanted panel). THE WHOLE WORLD TOOK TO THE STREETS. The biggest panel. Wide lens on a flat city roof at night, horizon tilted 13 degrees. In FRONT, large and complete, an old woman in a plain red dress and a boy of ten whirl hand in hand, mouths wide open with laughter; behind them on two more flat roofs, small, other dancing people with their arms in the air, clear gaps, strings of round lanterns above. Below, only a warm glow from the streets.
+MOVES: the old woman and the boy, as one piece; each small dancer, alone; the lanterns.
+
+PANEL 2 (centre, top, slanted panel). CHURCH BELL. Extreme low angle inside an open bell tower, tilted 15 degrees: one huge plain bronze bell swings toward us, its clapper just away from the rim; one thick rope hangs down LEFT with two hands, whole hands, pulling on it at the lower border. Night sky through the arch.
+MOVES: the bell; the clapper; the two hands with the rope.
+
+PANEL 3 (right, top, slanted panel). MOSQUE DRUM. Close-up, tilted 8 degrees: the round pale skin of a very big wooden drum fills the RIGHT; from the LEFT an old man's hand with forearm in a plain white sleeve swings a thick wooden beater, one finger's width before the skin; his laughing bearded face half behind his arm.
+MOVES: the hand with the beater, as one piece from the elbow; the drum skin.
+
+PANEL 4 (right, top, slanted panel). FIRECRACKERS. Camera flat on a street of plain stones, tilted 12 degrees. A string of red paper firecrackers jumps and bursts in bright round sparks in FRONT, shreds of red paper in the air; behind, three pairs of children's legs hop away laughing.
+MOVES: the sparks; the paper shreds; each pair of legs.
+
+PANEL 5 (left, middle, round panel). STRANGERS. Round panel, close-up: a big bald man with a baker's apron and a thin young woman with braids and a rucksack hug each other with all their strength, eyes squeezed shut, tears on both faces, cheeks pressed together. Their arms are complete.
+MOVES: the two of them, as one piece; one tear.
+
+PANEL 6 (left, middle, slanted panel). ALL THE SAME WORD. Wide strip divided by four thin slanted lines into five narrow slices; in every slice the lower half of a different face, very close, from the nose to the chin: an old man with a white moustache, a dark-skinned girl with a missing tooth, a woman with red lipstick, a freckled teenager, a man with a black beard. Every mouth is wide open on the same happy shout.
+MOVES: the lower jaw of each of the five, alone.
+
+PANEL 7 (right, middle, slanted panel). LIMPING, BUT DANCING. In the desert, camera low behind the campfire, wide lens, tilted 9 degrees. MATEO, complete, one leg stiff in a white bandage, dances on the other one, both arms up, knitted cap flying, singing with his whole face; his giant shadow dances on a smooth sand dune behind him. HANA, small, sits LEFT and claps the rhythm, her face serious, her eyes smiling.
+MOVES: MATEO, complete; his shadow; HANA's two hands; the flames.
+
+PANEL 8 (right, middle, slanted panel). THE FIRST SMILE. Close-up of ZAINAB from the front, fire light from below, a plain glass of tea raised beside her cheek in her LEFT hand, the two small bracelets on that wrist: a small, real smile, only the corners of the mouth, and warm tired eyes. TRANSLATOR on her RIGHT ear.
+MOVES: her lower jaw; the hand with the glass, as one piece; the eyelids.
+
+PANEL 9 (left, bottom, slanted panel). HE NEVER DOES THAT. Extreme close-up at the height of the sand, tilted 7 degrees. One wooden toothpick, complete, falls and is a hand's width above the smooth sand; behind it the toes of COLE's two big laced boots, planted firmly, and opposite them the toes of BAYU's smaller patched boots.
+MOVES: the toothpick; COLE's boots; BAYU's boots.
+
+PANEL 10 (left, bottom, slanted panel). IN FRONT OF EVERYONE. Exactly at the eye level of both, wide lens, tilted 5 degrees. LEFT COLE, from the hips up, upright, serious, beret in his LEFT hand with the ONE watch, his RIGHT hand, whole hand and forearm, held out into the middle between them; RIGHT BAYU, from the hips up, facing him, shoulders pulled up in surprise, mouth a little open, his hands still at his sides. Between and behind them only plain night and the glow of the fire from below.
+MOVES: COLE's right hand with forearm, as one piece; COLE's lower jaw; BAYU's head; BAYU's right arm.
+
+PANEL 11 (centre, bottom, round panel). DEAL. Round panel, extreme close-up of the handshake: COLE's thick freckled RIGHT hand and BAYU's smaller RIGHT hand grip each other firmly, all fingers and thumbs clear, both wrists with sleeves complete, no watch and no red cloth on either wrist. Fire glow behind.
+MOVES: both hands together, as one piece; the glow.
+
+PANEL 12 (right, bottom, slanted panel). THE HUG. Close, from slightly below, tilted 11 degrees. COLE, head thrown back, laughs with his mouth wide open and squeezes BAYU with both arms, complete arms and hands on BAYU's back; BAYU's big round goggles bump against COLE's chin and sit crooked, still covering his eyes completely, his mouth squashed into a big grin, one boot off the ground at the lower border. Sparks and night behind.
+MOVES: COLE with BAYU, as one piece; COLE's lower jaw; one ear flap; the sparks.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 12, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau mata Bayu terlihat, rambut Zainab terlihat, ada bendera atau tulisan, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-3/3.6/halaman-pesta.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
