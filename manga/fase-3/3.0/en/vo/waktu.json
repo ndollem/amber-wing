@@ -1,0 +1,39 @@
+{
+ "surat": [
+  {
+   "panel": [
+    "B1"
+   ],
+   "mulai": 0.0,
+   "selesai": 16.41
+  },
+  {
+   "panel": [
+    "B2"
+   ],
+   "mulai": 17.11,
+   "selesai": 29.75
+  },
+  {
+   "panel": [
+    "B3"
+   ],
+   "mulai": 30.45,
+   "selesai": 48.59
+  },
+  {
+   "panel": [
+    "B4"
+   ],
+   "mulai": 49.39,
+   "selesai": 64.17
+  },
+  {
+   "panel": [
+    "B5"
+   ],
+   "mulai": 64.97,
+   "selesai": 82.98
+  }
+ ]
+}

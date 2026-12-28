@@ -1,0 +1,95 @@
+{
+ "potongan": [
+  {
+   "berkas": "tengah-p01",
+   "cutscene": "tengah",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Mendarat di atas air",
+   "emosi": "tegang, lalu menahan napas",
+   "gaya": "Tense and hushed. Brisk at first, then softer and slower as the jets touch the water, ending with held breath. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Past the last bend, the stone walls opened. Raka braked hard. <short pause> From the belly of each jet, floats swelled out and touched the water. Almost without a sound. <short pause> They glided beneath a rock ledge, and hid there. <short pause> Before them lay a lagoon. Completely silent.",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 24
+  },
+  {
+   "berkas": "tengah-p02",
+   "cutscene": "tengah",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Desa di atas air",
+   "emosi": "takjub, lalu ganjil",
+   "gaya": "Quiet wonder that turns uneasy. Hushed but clear. The last sentence stands alone. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Over the water stood a fishing village. Houses on stilts. Laundry. Boats still tied up. <short pause> All of it sealed in golden light. <short pause> At the end of the walkway, a boy was leaping into the water. <long pause> He had stopped in midair.",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 19
+  },
+  {
+   "berkas": "tengah-p03",
+   "cutscene": "tengah",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Yang berjalan",
+   "emosi": "berbisik",
+   "gaya": "A clear, close whisper, slow and careful, as if a sound could give them away. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Then something moved. <short pause> Tall, slender figures, clear as glass. They were walking among the houses. <short pause> Very slowly. Without a sound.",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 12
+  },
+  {
+   "berkas": "tengah-p04",
+   "cutscene": "tengah",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Tangan yang panjang",
+   "emosi": "ngeri, lalu bingung",
+   "gaya": "Hushed dread, slow and close, turning into puzzled stillness. Only describing, never explaining. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "One of them stopped in front of the boy. Then it bent down. <short pause> Its long hand reached out. <long pause> It adjusted something, at the edge of that golden layer. <short pause> Ever so carefully.",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 14
+  },
+  {
+   "berkas": "tengah-p05",
+   "cutscene": "tengah",
+   "panel": [
+    "B5"
+   ],
+   "judul": "Bisikan",
+   "emosi": "bisikan dua sahabat",
+   "gaya": "Whispered and close. The first quoted line is confused. After a real silence, the second is soft, almost to himself. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "\"What are they doing? It's like... I don't even know what it's like.\" <short pause> For a long time, Bayu didn't answer. <long pause> \"Like they're afraid of waking someone up.\"",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 12
+  },
+  {
+   "berkas": "tengah-p06",
+   "cutscene": "tengah",
+   "panel": [
+    "B6"
+   ],
+   "judul": "Yang memandang",
+   "emosi": "menahan napas",
+   "gaya": "A low, hushed speaking voice, voiced and clear, not a breathy whisper. Very slow, as if holding the breath, each sentence a little softer. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "The hand went still. <short pause> The figure turned. Straight toward the ledge. <short pause> It had no face. <long pause> It didn't attack. It only looked at them. For a very long time.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 13
+  },
+  {
+   "berkas": "tengah-p07",
+   "cutscene": "tengah",
+   "panel": [
+    "B7"
+   ],
+   "judul": "Laut yang terangkat",
+   "emosi": "pecah, panik",
+   "gaya": "Sudden shock. Very fast and breathless, almost no gaps between sentences, rising to the end. The quoted line is terrified and rushed, never yelling. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Then, behind the village, the sea rose up! <short pause> One ship. Five. Dozens! Rising from the water. All of them facing the same way. <short pause> \"That's the way to the academy. Karam, they're all headed for the academy!\"",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 15
+  }
+ ]
+}

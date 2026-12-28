@@ -1,0 +1,578 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "M1",
+    "mulai": 0.12
+   },
+   {
+    "kode": "M2",
+    "mulai": 3.05
+   },
+   {
+    "kode": "M1b",
+    "mulai": 7.9
+   },
+   {
+    "kode": "M3",
+    "mulai": 9.53
+   },
+   {
+    "kode": "M6",
+    "mulai": 11.44
+   },
+   {
+    "kode": "M4",
+    "mulai": 13.65
+   },
+   {
+    "kode": "M5",
+    "mulai": 18.02
+   },
+   {
+    "kode": "M7",
+    "mulai": 24.86
+   },
+   {
+    "kode": "M8",
+    "mulai": 29.53
+   },
+   {
+    "kode": "M9",
+    "mulai": 31.97
+   },
+   {
+    "kode": "MX",
+    "mulai": 40.66
+   },
+   {
+    "kode": "T2",
+    "mulai": 47.99
+   },
+   {
+    "kode": "T1",
+    "mulai": 52.79
+   },
+   {
+    "kode": "T2b",
+    "mulai": 58.73
+   },
+   {
+    "kode": "T3",
+    "mulai": 62.76
+   },
+   {
+    "kode": "T4",
+    "mulai": 65.05
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "M1"
+    ],
+    "mulai": 0.12,
+    "selesai": 3.05,
+    "en": "Ash fell like rain over the academy. The lights were out.",
+    "id": "Abu turun seperti hujan di atas akademi. Lampu padam."
+   },
+   {
+    "panel": [
+     "M2"
+    ],
+    "mulai": 3.05,
+    "selesai": 5.21,
+    "en": "The hall with the grade board was already half golden.",
+    "id": "Aula papan nilai sudah separuh keemasan."
+   },
+   {
+    "panel": [
+     "M2"
+    ],
+    "mulai": 5.64,
+    "selesai": 7.61,
+    "en": "Hundreds of young cadets lined up for the ships.",
+    "id": "Ratusan kadet kecil berbaris ke kapal."
+   },
+   {
+    "panel": [
+     "M1b"
+    ],
+    "mulai": 7.9,
+    "selesai": 9.1,
+    "en": "Some were still in pajamas.",
+    "id": "Ada yang masih memakai piama."
+   },
+   {
+    "panel": [
+     "M3"
+    ],
+    "mulai": 9.53,
+    "selesai": 10.78,
+    "en": "Togar carried two at once!",
+    "id": "Togar menggendong dua orang sekaligus!"
+   },
+   {
+    "panel": [
+     "M6"
+    ],
+    "mulai": 11.44,
+    "selesai": 13.26,
+    "en": "Raka and Bayu ran down the dock.",
+    "id": "Raka dan Bayu berlari ke dermaga."
+   },
+   {
+    "panel": [
+     "M4"
+    ],
+    "mulai": 13.65,
+    "selesai": 17.28,
+    "en": "At the end, Major Wulan was crossing out names, one by one.",
+    "id": "Di ujungnya, Mayor Wulan mencoret nama, satu per satu."
+   },
+   {
+    "panel": [
+     "M5"
+    ],
+    "mulai": 18.02,
+    "selesai": 21.07,
+    "en": "\"You're two hours late. I'd already crossed your names out.\"",
+    "id": "\"Kalian terlambat dua jam. Saya sudah mencoret nama kalian.\""
+   },
+   {
+    "panel": [
+     "M5"
+    ],
+    "mulai": 22.08,
+    "selesai": 24.43,
+    "en": "\"...Don't you ever make me cross your names out again.\"",
+    "id": "\"...Jangan pernah buat saya mencoret nama kalian lagi.\""
+   },
+   {
+    "panel": [
+     "M7"
+    ],
+    "mulai": 24.86,
+    "selesai": 28.36,
+    "en": "\"They're coming, Major. All of them. Half an hour, at most.\"",
+    "id": "\"Mereka datang, Mayor. Semuanya. Paling lama setengah jam lagi.\""
+   },
+   {
+    "panel": [
+     "M8"
+    ],
+    "mulai": 29.53,
+    "selesai": 31.14,
+    "en": "Three ships, and only half full.",
+    "id": "Tiga kapal, dan baru separuh terisi."
+   },
+   {
+    "panel": [
+     "M9"
+    ],
+    "mulai": 31.97,
+    "selesai": 35.72,
+    "en": "For the first time, Major Wulan lowered her clipboard.",
+    "id": "Untuk pertama kalinya, Mayor Wulan menurunkan papan catatannya."
+   },
+   {
+    "panel": [
+     "M9"
+    ],
+    "mulai": 36.61,
+    "selesai": 39.86,
+    "en": "\"I need forty minutes. I won't order you to do it.\"",
+    "id": "\"Saya butuh empat puluh menit. Saya tidak akan memerintahkan kalian.\""
+   },
+   {
+    "panel": [
+     "MX"
+    ],
+    "mulai": 40.66,
+    "selesai": 42.69,
+    "en": "Raka had already turned toward his jet.",
+    "id": "Raka sudah berbalik ke jetnya."
+   },
+   {
+    "panel": [
+     "MX"
+    ],
+    "mulai": 43.49,
+    "selesai": 47.07,
+    "en": "\"You don't have to, Major. Karam never waits for orders anyway.\"",
+    "id": "\"Nggak perlu, Mayor. Karam juga nggak pernah menunggu perintah.\""
+   },
+   {
+    "panel": [
+     "T2"
+    ],
+    "mulai": 47.99,
+    "selesai": 51.94,
+    "en": "Beside his jet, Raka took something off his chest.",
+    "id": "Di samping jetnya, Raka melepas sesuatu dari dadanya."
+   },
+   {
+    "panel": [
+     "T1"
+    ],
+    "mulai": 52.79,
+    "selesai": 57.81,
+    "en": "He placed it in Sekar's palm, and folded her fingers closed over it.",
+    "id": "Ia menaruhnya di telapak tangan Sekar, dan melipat jari-jarinya sampai tertutup."
+   },
+   {
+    "panel": [
+     "T2b"
+    ],
+    "mulai": 58.73,
+    "selesai": 61.92,
+    "en": "He said something. Sekar shook her head.",
+    "id": "Ia mengatakan sesuatu. Sekar menggeleng."
+   },
+   {
+    "panel": [
+     "T3"
+    ],
+    "mulai": 62.76,
+    "selesai": 64.1,
+    "en": "Raka ruffled her hair.",
+    "id": "Raka mengacak rambut Sekar."
+   },
+   {
+    "panel": [
+     "T4"
+    ],
+    "mulai": 65.05,
+    "selesai": 66.8,
+    "en": "Then he climbed into the cockpit.",
+    "id": "Lalu ia naik ke kokpit."
+   }
+  ]
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "T6",
+    "mulai": 0.21
+   },
+   {
+    "kode": "T5",
+    "mulai": 9.38
+   },
+   {
+    "kode": "T8",
+    "mulai": 13.62
+   },
+   {
+    "kode": "T7",
+    "mulai": 22.08
+   },
+   {
+    "kode": "T9",
+    "mulai": 29.98
+   },
+   {
+    "kode": "TX",
+    "mulai": 42.61
+   },
+   {
+    "kode": "P1",
+    "mulai": 47.45
+   },
+   {
+    "kode": "P2",
+    "mulai": 53.68
+   },
+   {
+    "kode": "P3",
+    "mulai": 65.08
+   },
+   {
+    "kode": "P4",
+    "mulai": 70.83
+   },
+   {
+    "kode": "P6",
+    "mulai": 85.48
+   },
+   {
+    "kode": "P5",
+    "mulai": 95.97
+   },
+   {
+    "kode": "P6b",
+    "mulai": 99.1
+   },
+   {
+    "kode": "P7",
+    "mulai": 102.55
+   },
+   {
+    "kode": "P8",
+    "mulai": 109.57
+   },
+   {
+    "kode": "P9",
+    "mulai": 114.69
+   },
+   {
+    "kode": "PX",
+    "mulai": 126.85
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "T6"
+    ],
+    "mulai": 0.21,
+    "selesai": 3.69,
+    "en": "Night, on the deck of an aircraft carrier.",
+    "id": "Malam, di geladak sebuah kapal induk."
+   },
+   {
+    "panel": [
+     "T6"
+    ],
+    "mulai": 4.61,
+    "selesai": 8.06,
+    "en": "The children slept in a row, under one tarp.",
+    "id": "Anak-anak tertidur berjejer, di bawah satu terpal."
+   },
+   {
+    "panel": [
+     "T5"
+    ],
+    "mulai": 9.38,
+    "selesai": 12.81,
+    "en": "Togar had covered his face with Gilang's cap.",
+    "id": "Togar menutup wajahnya dengan topi Gilang."
+   },
+   {
+    "panel": [
+     "T8"
+    ],
+    "mulai": 13.62,
+    "selesai": 20.8,
+    "en": "On the horizon, the academy island glowed golden. Smaller, and smaller.",
+    "id": "Di cakrawala, pulau akademi menyala keemasan. Makin lama, makin kecil."
+   },
+   {
+    "panel": [
+     "T7"
+    ],
+    "mulai": 22.08,
+    "selesai": 25.11,
+    "en": "Sekar stood beside Bayu, and opened her hand.",
+    "id": "Sekar berdiri di samping Bayu, dan membuka telapak tangannya."
+   },
+   {
+    "panel": [
+     "T7"
+    ],
+    "mulai": 26.46,
+    "selesai": 27.92,
+    "en": "The eagle-wing badge.",
+    "id": "Lencana sayap elang."
+   },
+   {
+    "panel": [
+     "T9"
+    ],
+    "mulai": 29.98,
+    "selesai": 38.33,
+    "en": "\"He asked me to give you this. He said, 'Tell Karam it's not a gift, it's a loan.'\"",
+    "id": "\"Dia titip ini. Katanya, 'Bilang ke Karam, ini bukan hadiah. Ini pinjaman.'\""
+   },
+   {
+    "panel": [
+     "T9"
+    ],
+    "mulai": 40.14,
+    "selesai": 41.46,
+    "en": "\"'I'll be back for it someday.'\"",
+    "id": "\"'Kapan-kapan aku ambil lagi.'\""
+   },
+   {
+    "panel": [
+     "TX"
+    ],
+    "mulai": 42.61,
+    "selesai": 45.87,
+    "en": "Bayu's hand rose. Then fell again.",
+    "id": "Tangan Bayu terangkat. Lalu turun lagi."
+   },
+   {
+    "panel": [
+     "P1"
+    ],
+    "mulai": 47.45,
+    "selesai": 51.7,
+    "en": "From under his goggles, a single drop ran down to his chin.",
+    "id": "Dari bawah kacamatanya, setetes air jatuh ke dagu."
+   },
+   {
+    "panel": [
+     "P2"
+    ],
+    "mulai": 53.68,
+    "selesai": 58.82,
+    "en": "In the end it was Sekar who pinned it on, above the pocket with the photo.",
+    "id": "Akhirnya Sekar yang menyematkannya, di atas saku tempat foto itu."
+   },
+   {
+    "panel": [
+     "P2"
+    ],
+    "mulai": 59.8,
+    "selesai": 61.08,
+    "en": "Her hands shook.",
+    "id": "Tangannya gemetar."
+   },
+   {
+    "panel": [
+     "P2"
+    ],
+    "mulai": 61.7,
+    "selesai": 63.9,
+    "en": "It took three tries before the pin went in.",
+    "id": "Perlu tiga kali, sampai peniti itu masuk."
+   },
+   {
+    "panel": [
+     "P3"
+    ],
+    "mulai": 65.08,
+    "selesai": 69.95,
+    "en": "\"Just now, before we lost him... he said he saw the ring.\"",
+    "id": "\"Tadi, sebelum putus... dia bilang dia lihat cincinnya.\""
+   },
+   {
+    "panel": [
+     "P4"
+    ],
+    "mulai": 70.83,
+    "selesai": 73.71,
+    "en": "Sekar leaned her head against Bayu's arm.",
+    "id": "Sekar menyandarkan kepalanya ke lengan Bayu."
+   },
+   {
+    "panel": [
+     "P4"
+    ],
+    "mulai": 75.01,
+    "selesai": 78.58,
+    "en": "\"People say all kinds of things, Bayu... when it's the end.\"",
+    "id": "\"Orang kalau sudah di ujung... kadang bicara apa saja, Yu.\""
+   },
+   {
+    "panel": [
+     "P4"
+    ],
+    "mulai": 79.38,
+    "selesai": 84.14,
+    "en": "Bayu shook his head, ever so slightly. But he didn't argue.",
+    "id": "Bayu menggeleng, kecil sekali. Tapi ia tidak membantah."
+   },
+   {
+    "panel": [
+     "P6"
+    ],
+    "mulai": 85.48,
+    "selesai": 90.87,
+    "en": "Not far away, Major Wulan came to one name on her list.",
+    "id": "Tak jauh dari situ, Mayor Wulan sampai pada satu nama di daftarnya."
+   },
+   {
+    "panel": [
+     "P6"
+    ],
+    "mulai": 91.76,
+    "selesai": 95.18,
+    "en": "Her pen touched the paper, and stopped.",
+    "id": "Penanya menyentuh kertas, dan berhenti."
+   },
+   {
+    "panel": [
+     "P5"
+    ],
+    "mulai": 95.97,
+    "selesai": 98.14,
+    "en": "Then she capped the pen.",
+    "id": "Lalu ia menutup pena itu."
+   },
+   {
+    "panel": [
+     "P6b"
+    ],
+    "mulai": 99.1,
+    "selesai": 101.02,
+    "en": "She did not cross out the name.",
+    "id": "Nama itu tidak ia coret."
+   },
+   {
+    "panel": [
+     "P7"
+    ],
+    "mulai": 102.55,
+    "selesai": 104.44,
+    "en": "\"Every air force is being brought together.\"",
+    "id": "\"Semua angkatan udara sedang dikumpulkan.\""
+   },
+   {
+    "panel": [
+     "P7"
+    ],
+    "mulai": 105.52,
+    "selesai": 108.63,
+    "en": "\"There's a squadron that takes anyone their own country has doubts about.\"",
+    "id": "\"Ada satu skuadron yang menerima siapa saja yang diragukan negaranya.\""
+   },
+   {
+    "panel": [
+     "P8"
+    ],
+    "mulai": 109.57,
+    "selesai": 113.36,
+    "en": "\"I'll write you a letter. And I'm leaving your grade exactly as it is.\"",
+    "id": "\"Saya akan menulis surat pengantar untukmu. Nilaimu akan saya biarkan apa adanya.\""
+   },
+   {
+    "panel": [
+     "P9"
+    ],
+    "mulai": 114.69,
+    "selesai": 121.4,
+    "en": "In the dark academy, inside that golden layer, the grade board still hung on the wall.",
+    "id": "Di akademi yang gelap, di dalam lapisan keemasan itu, papan nilai masih menempel di dinding."
+   },
+   {
+    "panel": [
+     "P9"
+    ],
+    "mulai": 122.37,
+    "selesai": 125.85,
+    "en": "Twenty green lights went out, one by one.",
+    "id": "Dua puluh lampu hijau padam, satu per satu."
+   },
+   {
+    "panel": [
+     "PX"
+    ],
+    "mulai": 126.85,
+    "selesai": 130.77,
+    "en": "Bayu's red light flickered too. But it did not go out.",
+    "id": "Lampu merah milik Bayu ikut berkedip. Tapi ia tidak padam."
+   },
+   {
+    "panel": [
+     "PX"
+    ],
+    "mulai": 131.61,
+    "selesai": 135.13,
+    "en": "It turned amber. And it kept on shining.",
+    "id": "Ia berubah menjadi amber. Dan tetap menyala."
+   }
+  ]
+ }
+}

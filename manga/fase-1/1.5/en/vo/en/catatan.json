@@ -1,0 +1,211 @@
+{
+ "pembuka-p01_L1P1-L1P5": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "The day of the final exam. Before the mirror, Raka's father straightened his collar. <short pause> One hole tighter than it should be. <short pause> \"Every senior commander is in the stands today.\" <short pause> \"I've already told them you're the best we have, so don't embarrass me.\" <short pause> \"Ready, Dad. I won't let you down.\"",
+  "token_masuk": 90,
+  "token_audio": 541,
+  "usd": 0.003291,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003291
+ },
+ "pembuka-p02_L1P6-L1P9": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "His father stepped back to check the result. As one checks an object. <short pause> \"When we're in uniform, you call me Marshal.\" <short pause> The door closed. Raka's smile lasted two more seconds in the mirror, then it was gone. <short pause> He loosened his collar. Then he tightened it again.",
+  "token_masuk": 74,
+  "token_audio": 550,
+  "usd": 0.003337,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003337
+ },
+ "pembuka-p03_L2P1-L2P2": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "In the hangar, Gilang climbed down from a jet, slipping a pair of pliers in his pocket. <short pause> <laugh> \"All set. Around gate three, Karam's engine will cough and cut out for a bit. I can't wait to see his face.\"",
+  "token_masuk": 62,
+  "token_audio": 400,
+  "usd": 0.002431,
+  "rekaman_ke": 3,
+  "usd_semua_rekaman": 0.007119
+ },
+ "pembuka-p04_L2P3-L2P5": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Togar wasn't laughing. He held a sheet of paper, and read it for the third time. <short pause> \"Lang... you haven't seen the notice board, have you? They swapped the plane numbers this morning.\" <short pause> \"That's the one Raka's flying.\"",
+  "token_masuk": 66,
+  "token_audio": 422,
+  "usd": 0.002565,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002565
+ },
+ "pembuka-p05_L2P6-L2P8": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "The laugh was still on Gilang's mouth. It had already left his eyes. <short pause> Behind them, the jet began to move. Raka was inside. <short pause> Gilang ran after it, screaming. The engines swallowed every word.",
+  "token_masuk": 55,
+  "token_audio": 421,
+  "usd": 0.002554,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002554
+ },
+ "penutup-1-p01_L3P1-L3P4": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Two jets landed in the rain. Both of them smoking. <short pause> Raka climbed down, took two steps, and his knees gave way. <short pause> Bayu ran to him. <short pause> He knelt down too, instead of standing over him. For a moment they were just two shadows, the same size.",
+  "token_masuk": 70,
+  "token_audio": 637,
+  "usd": 0.003857,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003857
+ },
+ "penutup-1-p02_L3P5-L3P10": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "<breath> \"You had two gates left, Karam. You were green.\" <short pause> \"Now you've failed, and it's because of me.\" <short pause> Bayu picked the red scarf out of the water and wrung it out. <short pause> Then he put it back around Raka's neck. Crooked, a mess. <short pause> \"I can take the exam again, Raka. Come on, let's get inside. You're shaking.\" <short pause> Raka looked at that hand for a long time. Then he took it.",
+  "token_masuk": 128,
+  "token_audio": 703,
+  "usd": 0.004282,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.004282
+ },
+ "penutup-1-p03_L4P1-L4P1": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "That night, an old cap dripped on an empty bench.",
+  "token_masuk": 14,
+  "token_audio": 128,
+  "usd": 0.000775,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.000775
+ },
+ "penutup-1-p04_L4P2-L4P2": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "The wash bucket was full of rain.",
+  "token_masuk": 9,
+  "token_audio": 79,
+  "usd": 0.000478,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.000478
+ },
+ "penutup-1-p05_L4P3-L4P3": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "And on the scoreboard, twenty green lamps. One red.",
+  "token_masuk": 13,
+  "token_audio": 143,
+  "usd": 0.000865,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.000865
+ },
+ "penutup-2-p01_L4P4-L4P7": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "The next day, the graduation ceremony. The rows of cadets were perfectly straight. <short pause> Bayu stood at the very back, with those who had failed. Sekar was beside him, her uniform buttoned wrong. <short pause> Raka stepped up to the podium. He opened his speech, looked at it, and folded it again. <short pause> \"This piece of paper says I'm this year's top graduate.\"",
+  "token_masuk": 93,
+  "token_audio": 650,
+  "usd": 0.003947,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003947
+ },
+ "penutup-2-p02_L4P8-L5P1": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "\"Everyone on this field knows that isn't true. So do I.\" <short pause> The applause stopped, not all at once. In the front row, Gilang lowered his head. <short pause> <breath> \"Since day one we made Karam's life hell, and I let it happen. Yesterday we sabotaged his plane.\"",
+  "token_masuk": 74,
+  "token_audio": 545,
+  "usd": 0.003307,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003307
+ },
+ "penutup-2-p03_L5P2-L5P5": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "\"Only it turned out I was the one flying it.\" <short pause> Major Wulan stared straight ahead. Her eyes were shining. <short pause> \"Karam knew all of that when he turned around. He knew it would cost him everything.\" <short pause> \"And he still came to get me.\"",
+  "token_masuk": 66,
+  "token_audio": 480,
+  "usd": 0.002913,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.005544
+ },
+ "penutup-2-p04_L5P6-L5P8": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "\"That's enough, Raka. Come down from there.\" <short pause> Raka's hand went up to that collar, always too tight, and undid the button. <short pause> <breath> \"I'm sorry, Dad. Not this time.\"",
+  "token_masuk": 59,
+  "token_audio": 375,
+  "usd": 0.002279,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002279
+ },
+ "penutup-2-p05_L5P9-L6P2": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "He laid the top graduate's ribbon on the podium, and stepped down. <short pause> The cadets stepped aside to let him through. <short pause> Those boots that once stood like pillars stopped in front of Bayu's. <short pause> \"If anyone deserves a salute today, he's standing right there at the back. Salute, for Karam!\"",
+  "token_masuk": 78,
+  "token_audio": 537,
+  "usd": 0.003261,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003261
+ },
+ "penutup-2-p06_L6P3-L6P4": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Togar saluted. Then Gilang, in tears. Then Major Wulan. <short pause> \"Karam! Karam! Karam!\"",
+  "token_masuk": 32,
+  "token_audio": 266,
+  "usd": 0.001612,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.003344
+ },
+ "penutup-2-p07_L6P5-L6P6": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Sekar elbowed him, laughing. Her cheeks were wet. <short pause> Slowly, Bayu returned the salute.",
+  "token_masuk": 26,
+  "token_audio": 223,
+  "usd": 0.001351,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001351
+ },
+ "penutup-2-p08_L6P7-L6P8": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "Raka smiled. Then the smile was gone. <short pause> The shouting stopped. The wind died. One by one, every face looked up.",
+  "token_masuk": 32,
+  "token_audio": 334,
+  "usd": 0.00202,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00202
+ },
+ "penutup-2-p09_L6P9-L6P10": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "\"Bayu... look up. That's not a cloud, is it?\" <short pause> A shadow crept across the field, swallowing row after row.",
+  "token_masuk": 34,
+  "token_audio": 302,
+  "usd": 0.001829,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001829
+ }
+}

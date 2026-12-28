@@ -1,0 +1,134 @@
+{
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Open and calm morning, relaxed voice, with one small shadow on the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Morning in Raja Ampat. Water clear as glass, among hundreds of stone islands. <short pause> Two slender jets floated at the end of the dock. <short pause> So peaceful. Too peaceful for wartime.",
+  "token_masuk": 46,
+  "token_audio": 436,
+  "usd": 0.002639,
+  "rekaman_ke": 3,
+  "usd_semua_rekaman": 0.007233
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Friendly and light. Raka's quoted lines are quick and sure. Bayu's last line is practical and dry. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Raka squatted down, drawing a map in charcoal. <short pause> \"Their radar can't see below the tops of the islands. So we fly in between.\" <short pause> \"Radios off. Say one word and they'll know.\" <short pause> Bayu pointed at it with his sweet potato. <short pause> \"If the radios are off, how will I know when you're turning, or stopping?\"",
+  "token_masuk": 93,
+  "token_audio": 489,
+  "usd": 0.002981,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002981
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Playful with a smile in the voice. The last two sentences turn quietly sincere. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Raka stood up and spread his arms, like a little boy playing airplane. <short pause> Tilt left. Right. Left again. <short pause> \"Like this. Rock three times. It means 'I'm here'.\" <short pause> \"That's all. Whatever happens, if you see this, it means I'm still around.\"",
+  "token_masuk": 75,
+  "token_audio": 487,
+  "usd": 0.002959,
+  "rekaman_ke": 3,
+  "usd_semua_rekaman": 0.008805
+ },
+ "pembuka-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Laughing under the breath, teasing and warm. Ends bright. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu put down his sweet potato, and spread his arms too. <short pause> \"Left, right... like this?\" <short pause> He tilted the wrong way. <short pause> <laugh> \"Good grief, Karam. You can fly a jet through a storm, but you can't get this right.\" <short pause> Raka fixed his arms for him. And they started over.",
+  "token_masuk": 86,
+  "token_audio": 479,
+  "usd": 0.002917,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002917
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Low and tired, safe for the moment, like talk beside a campfire. Natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "That night they were stranded on a tiny beach, waiting for Bayu's engine to cool. <short pause> They hid the campfire behind stones, so it couldn't be seen. <short pause> Bayu's left hand was bleeding. Raka cleaned it with their drinking water.",
+  "token_masuk": 62,
+  "token_audio": 432,
+  "usd": 0.002623,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002623
+ },
+ "penutup-p02a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A soft, fond memory told beside a fire. Low, intimate and warm. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "\"Our house was up on a hill.\" <short pause> \"When I stayed out late, my mom would flash the porch light three times.\" <short pause> \"On, off, on, off, on. It meant 'I'm here, come on home.'\" <short pause> Bayu gazed at the fire. <short pause> \"So that's where the wing thing comes from.\"",
+  "token_masuk": 85,
+  "token_audio": 557,
+  "usd": 0.003384,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003384
+ },
+ "penutup-p02b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "The warmth quietly leaves. The quoted line is flat, as if it no longer hurts. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Raka smiled a little. Then the smile was gone. <short pause> \"After she died, Dad took the lamp out. He said it was a waste of electricity.\"",
+  "token_masuk": 37,
+  "token_audio": 297,
+  "usd": 0.001801,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001801
+ },
+ "penutup-p03a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and careful, with a small shock at the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Raka looked for a cloth, and found none. <short pause> He took off his red scarf. Looked at it a moment. Then tore it in two.",
+  "token_masuk": 36,
+  "token_audio": 253,
+  "usd": 0.001536,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001536
+ },
+ "penutup-p03b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Low and quiet beside the fire. A soft protest first, then gentle, a promise disguised as a joke. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "\"Raka, don't. That's your scarf. You never take it off.\" <short pause> Half for Bayu's hand. The other half he tied back around his own neck. <short pause> \"So don't you lose it. I'll want it back when all this is over.\"",
+  "token_masuk": 69,
+  "token_audio": 453,
+  "usd": 0.002753,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.005385
+ },
+ "penutup-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A plain, unguarded confession. Low and honest, natural pace, no weeping. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Raka lay back on the sand. This was easier to say while looking at the sky. <short pause> \"I was cruel to you because you never looked scared.\" <short pause> \"Everybody's scared of failing. I was scared to death.\" <short pause> \"You'd get amber every single week, and the next day you'd show up again like it was nothing.\"",
+  "token_masuk": 83,
+  "token_audio": 516,
+  "usd": 0.003138,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003138
+ },
+ "penutup-p05a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Dry and soft in the quoted line, then warm shared laughter in the voice. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu straightened the knot on his hand. <short pause> \"I'm scared all the time. Why do you think I wear these goggles?\" <short pause> Raka laughed until he had to cover his own mouth. Bayu laughed too.",
+  "token_masuk": 53,
+  "token_audio": 302,
+  "usd": 0.001839,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001839
+ },
+ "penutup-p05b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, distant and cold. Quiet menace, clear and steady. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "From somewhere very high above, something saw that point of fire. <short pause> And let it be.",
+  "token_masuk": 23,
+  "token_audio": 225,
+  "usd": 0.001362,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001362
+ }
+}

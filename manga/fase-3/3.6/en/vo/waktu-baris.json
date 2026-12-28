@@ -1,0 +1,416 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 25.97
+   },
+   {
+    "kode": "B2",
+    "mulai": 26.77,
+    "selesai": 50.09
+   },
+   {
+    "kode": "B3",
+    "mulai": 50.79,
+    "selesai": 58.24
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.2,
+    "selesai": 4.05,
+    "id": "Grand Canyon. Terlalu luas untuk satu pandangan.",
+    "en": "The Grand Canyon. Too vast for a single look."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 5.03,
+    "selesai": 8.98,
+    "id": "Di bibirnya berdiri lima orang, kecil seperti lima batu.",
+    "en": "On its rim stood five people, small as five stones."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 10.0,
+    "selesai": 15.05,
+    "id": "Dan di atas ngarai itu melayang kapal induk musuh. Sebesar kota.",
+    "en": "And above the canyon hung the enemy's mothership. As big as a city."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 15.92,
+    "selesai": 17.43,
+    "id": "Cole melepas baretnya.",
+    "en": "Cole took off his beret."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 18.33,
+    "selesai": 22.43,
+    "id": "\"Kakekku bawa aku ke sini waktu umurku tujuh tahun. Aku muntah di sepatu beliau.\"",
+    "en": "\"My granddad brought me here when I was seven. I threw up on his boots.\""
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 23.21,
+    "selesai": 25.87,
+    "id": "\"Rumah kami dua jam dari sini. Dulu.\"",
+    "en": "\"We lived two hours from here. Used to.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 26.77,
+    "selesai": 29.31,
+    "id": "Mateo menyipitkan mata, ke perut kapal yang menggembung itu.",
+    "en": "Mateo squinted up at the ship's swollen belly."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 30.25,
+    "selesai": 34.0,
+    "id": "\"Mirip lumbung. Lumbung yang penuh, habis panen.\"",
+    "en": "\"It looks like a granary. A full one, after the harvest.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 34.9,
+    "selesai": 35.66,
+    "id": "Nama itu menempel.",
+    "en": "The name stuck."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 36.42,
+    "selesai": 40.93,
+    "id": "Sekar menggambarnya di tanah, dengan ranting. Lalu memberi tiga tanda silang.",
+    "en": "Sekar drew it in the dirt with a twig. Then she marked three crosses."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 41.89,
+    "selesai": 44.86,
+    "id": "\"Kalau tiga ini putus, dia jatuh karena beratnya sendiri.\"",
+    "en": "\"If these three go, it'll fall under its own weight.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 45.77,
+    "selesai": 50.06,
+    "id": "\"Yang aku nggak ngerti, isinya apa, sih? Kenapa berat banget?\"",
+    "en": "\"What I don't get is, what's inside? Why is it so heavy?\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 51.08,
+    "selesai": 51.93,
+    "id": "Tidak ada yang menjawab.",
+    "en": "No one answered."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 52.66,
+    "selesai": 55.1,
+    "id": "Zainab menghapus gambar itu, dengan sepatunya.",
+    "en": "Zainab wiped the drawing away with her boot."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 55.8,
+    "selesai": 58.2,
+    "id": "\"Apa pun isinya, hari ini ia jatuh.\"",
+    "en": "\"Whatever it is, it falls today.\""
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Inggris",
+    "mulai": 17.88,
+    "ucapan": 18.33
+   },
+   {
+    "bahasa": "Spanyol",
+    "mulai": 29.8,
+    "ucapan": 30.25
+   },
+   {
+    "bahasa": "Hausa",
+    "mulai": 55.35,
+    "ucapan": 55.8
+   }
+  ]
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 13.83
+   },
+   {
+    "kode": "B2",
+    "mulai": 14.43,
+    "selesai": 31.43
+   },
+   {
+    "kode": "B3",
+    "mulai": 32.13,
+    "selesai": 56.14
+   },
+   {
+    "kode": "B4",
+    "mulai": 57.34,
+    "selesai": 79.91
+   },
+   {
+    "kode": "B5",
+    "mulai": 81.01,
+    "selesai": 99.21
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 2.51,
+    "id": "Malam itu, seluruh dunia turun ke jalan!",
+    "en": "That night, the whole world took to the streets!"
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 2.85,
+    "selesai": 7.24,
+    "id": "Lonceng gereja. Beduk masjid. Petasan. Orang-orang asing saling berpelukan.",
+    "en": "Church bells. Mosque drums. Firecrackers. Strangers hugging each other."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 7.9,
+    "selesai": 12.55,
+    "id": "Jarum radio berputar lagi. Dan sekarang, semua bahasa mengatakan satu kata yang sama.",
+    "en": "The radio needle turned again. And now, every language was saying the same word."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 13.27,
+    "selesai": 13.81,
+    "id": "Menang.",
+    "en": "Victory."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 14.69,
+    "selesai": 20.14,
+    "id": "Di gurun, skuadron itu membuat api. Mateo pincang, tapi menari.",
+    "en": "In the desert, the squadron lit a fire. Mateo was limping, but he danced."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 20.98,
+    "selesai": 25.11,
+    "id": "Dan untuk pertama kalinya, Zainab tersenyum. Kecil saja.",
+    "en": "And for the first time, Zainab smiled. Just a little."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 25.76,
+    "selesai": 31.39,
+    "id": "\"Hari ini kita menang. Bersenang-senanglah. Kalian pantas mendapatkannya.\"",
+    "en": "\"Today, we won. Go on, celebrate. You've earned it.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 32.13,
+    "selesai": 35.43,
+    "id": "Cole berdiri di depan Bayu, dan mengulurkan tangan.",
+    "en": "Cole stood before Bayu, and held out his hand."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 36.37,
+    "selesai": 40.12,
+    "id": "Di depan semua orang. Sama seperti waktu ia memarahinya.",
+    "en": "In front of everyone. Just like the day he had yelled at him."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 41.13,
+    "selesai": 44.97,
+    "id": "\"Waktu itu aku salah ngomong, dan aku salah soal kamu.\"",
+    "en": "\"I said it wrong back then, and I was wrong about you.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 45.9,
+    "selesai": 48.6,
+    "id": "\"Kapan pun kamu bilang 'siap', aku ikut.\"",
+    "en": "\"Anytime you say you're ready, I'm with you.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 49.57,
+    "selesai": 50.17,
+    "id": "Bayu menjabat tangan itu.",
+    "en": "Bayu shook it."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 51.19,
+    "selesai": 52.68,
+    "id": "\"Aku bakal bilang kalau aku nggak ngerti.\"",
+    "en": "\"I'll tell you if I don't understand.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 53.72,
+    "selesai": 56.0,
+    "id": "Cole tertawa, dan memeluknya.",
+    "en": "Cole laughed, and pulled him into a hug."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 57.57,
+    "selesai": 62.79,
+    "id": "Agak jauh dari api, Sekar menyusuri bangkai Lumbung dengan senternya.",
+    "en": "Some way from the fire, Sekar searched the Granary's wreck with her flashlight."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 63.88,
+    "selesai": 69.91,
+    "id": "Cahayanya melewati sesuatu. Berhenti. Lalu kembali.",
+    "en": "Its beam passed over something. Stopped. Then came back."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 71.53,
+    "selesai": 79.82,
+    "id": "Di atas pasir tergeletak sebuah sepatu anak. Cuma sebelah. Bersih. Sama sekali tidak terbakar.",
+    "en": "On the sand lay a child's shoe. Just one. Clean. Not burned at all."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 81.32,
+    "selesai": 87.24,
+    "id": "Ia melihat ke sekelilingnya. Tidak ada rumah. Tidak ada jalan. Cuma gurun.",
+    "en": "She looked around her. No houses. No road. Only desert."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 88.16,
+    "selesai": 89.86,
+    "id": "\"Kok ada sepatu di sini...?\"",
+    "en": "\"What's a shoe doing out here...?\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 90.68,
+    "selesai": 93.38,
+    "id": "Dari arah api, terdengar nyanyian.",
+    "en": "From the fire came the sound of singing."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 94.31,
+    "selesai": 95.98,
+    "id": "Sekar memasukkan sepatu itu ke tasnya.",
+    "en": "Sekar put the shoe in her bag."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 96.71,
+    "selesai": 99.04,
+    "id": "Malam itu, ia tidak menceritakannya kepada siapa pun.",
+    "en": "That night, she told no one about it."
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Hausa",
+    "mulai": 25.31,
+    "ucapan": 25.76
+   },
+   {
+    "bahasa": "Inggris",
+    "mulai": 40.68,
+    "ucapan": 41.13
+   }
+  ]
+ }
+}

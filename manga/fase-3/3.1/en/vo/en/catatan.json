@@ -1,0 +1,211 @@
+{
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Plain and serious, each name given its own weight, a small lift on the last word. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "By now the world had given them names. <short pause> The golden resin was called damar. Those who brought it were called the Collectors, because they collected cities. <short pause> And there was one more word, heard in many different accents. United.",
+  "token_masuk": 55,
+  "token_audio": 448,
+  "usd": 0.002716,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002716
+ },
+ "pembuka-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Measured and calm. The quoted lines are spoken by a commander who never wastes a word. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Captain Zainab read Major Wulan's letter to the end. Only then did she look up. <short pause> She spoke in Hausa. A small box in Bayu's ear translated for her. <short pause> \"Welcome. I'm Captain Zainab Bello.\" <short pause> \"We don't ask where you come from here. We ask whether you'll come back.\"",
+  "token_masuk": 85,
+  "token_audio": 485,
+  "usd": 0.002952,
+  "rekaman_ke": 4,
+  "usd_semua_rekaman": 0.011537
+ },
+ "pembuka-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Easy and lively. The first quoted line is lazy and mocking, the later ones are warm and friendly. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "From the wing of a jet, Cole pointed his toothpick at Bayu's hat. In English. <short pause> \"That's what they sent us? We asked for a pilot and got a kid in his grandpa's hat.\" <short pause> Then someone hugged Bayu's shoulders from behind. Mateo. In Spanish. <short pause> \"Ignore him. He called me 'the chubby one in the hat' for a month.\" <short pause> \"Have you eaten? You look like you haven't.\"",
+  "token_masuk": 111,
+  "token_audio": 522,
+  "usd": 0.003187,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003187
+ },
+ "pembuka-p06": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Light, dry comedy. The quoted line is polite and exact. The last sentences are quiet, with a small question inside. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The translation arrived late. Bayu nodded two seconds behind. Mateo laughed. <short pause> At the end of the line, Hana closed her pocket watch, and bowed. In Japanese. <short pause> \"Kurose. I look forward to working with you.\" <short pause> Five pilots. Five languages. And a small box in every ear.",
+  "token_masuk": 74,
+  "token_audio": 498,
+  "usd": 0.003025,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003025
+ },
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Curious and searching, like someone turning a radio dial in the dark. Low voice, steady pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Three weeks after the academy fell. A radio needle turned, searching for voices. <short pause> Each time it stopped, there was another city, in another language. <short pause> But the sky was the same. And so was the light in the streets.",
+  "token_masuk": 55,
+  "token_audio": 410,
+  "usd": 0.002488,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002488
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Lively and amused, natural conversational pace, then a little smaller at the two newcomers. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "On the aircraft carrier Meridian, dozens of flags flew from a single line. Below them, two sailors argued over whose flag was higher. <short pause> Bayu stood on the deck, with one bag and an envelope. <short pause> Beside him, Sekar was pulling a toolbox with only three wheels left.",
+  "token_masuk": 65,
+  "token_audio": 456,
+  "usd": 0.002769,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.005502
+ },
+ "tenda-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quick, brisk and offhand. The quoted lines are confident, from a man who never repeats himself. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The next morning, at the foot of the mountain. The wind beat against the tent. <short pause> Cole led the briefing. Not because he was told to, but because he stood up first. <short pause> \"Karam, you've got the back door. Sit tight till I whistle.\" <short pause> \"Jump the gun, and that mountain comes down on the convoy. We clear?\"",
+  "token_masuk": 85,
+  "token_audio": 395,
+  "usd": 0.002413,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002413
+ },
+ "tenda-p02a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Low and puzzled, a short warm sentence that sets up something odd. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "But this is what reached Bayu's ear.",
+  "token_masuk": 12,
+  "token_audio": 72,
+  "usd": 0.000438,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.000438
+ },
+ "tenda-p02b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A monotone machine voice. Every word on exactly the same pitch, steady brisk pace, no pauses between words, no emotion at all.",
+  "teks": "\"Karam, you possess the rear door. Sit tightly until I whistle. Leap over the gun, and...\"",
+  "token_masuk": 24,
+  "token_audio": 245,
+  "usd": 0.001482,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.00312
+ },
+ "tenda-p02c": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and warm, the sentence trails off as if carried away by wind. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Then the wind swallowed the rest.",
+  "token_masuk": 8,
+  "token_audio": 88,
+  "usd": 0.000532,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.000532
+ },
+ "tenda-p03a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Confused and a little ashamed, slow, with a real silence before the single quoted word, which is small and brave. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu stared at the map. There was no door on it. <short pause> He looked left, then right. Everyone seemed to understand. <long pause> \"Ready.\"",
+  "token_masuk": 38,
+  "token_audio": 321,
+  "usd": 0.001945,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001945
+ },
+ "tenda-p03b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Cool and even, plain statement of fact. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "On the small screen on Cole's wrist, a single word appeared.",
+  "token_masuk": 16,
+  "token_audio": 115,
+  "usd": 0.000698,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.000698
+ },
+ "tenda-p03c": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A flat, even, emotionless machine voice reading one word after another at a constant pace. No feeling, no melody.",
+  "teks": "\"Understood.\"",
+  "token_masuk": 5,
+  "token_audio": 27,
+  "usd": 0.000164,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.000164
+ },
+ "tenda-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Held back and very still. Only what is seen, quietly, with weight on the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole nodded, and rolled up the map. <short pause> Only one person was still looking at Bayu. Hana. <short pause> Her lips parted slightly. Then closed again. <short pause> She lowered her head, and checked her pocket watch.",
+  "token_masuk": 54,
+  "token_audio": 400,
+  "usd": 0.002427,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002427
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Bleak and plain, unhurried, clear. The last sentence is quietly bitter. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "By afternoon, the snow had stopped. And that was worse, because now you could see everything. <short pause> Nine trucks were safe. Three were not. <short pause> People dug with shovels, with boards, with their hands. <short pause> By the roadside, the boxes of medicine were neatly stacked. Not one was broken.",
+  "token_masuk": 72,
+  "token_audio": 574,
+  "usd": 0.00348,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00348
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Sudden anger, loud with hurt and not hate, fast. The last quoted line breaks and stops abruptly. Never yelling. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole grabbed Bayu's shoulder, and spun him around in front of everyone. <short pause> \"I asked if you understood, and you said you did! I saw it!\" <short pause> \"Two people are dead, Karam. Why did you lie to me?\"",
+  "token_masuk": 59,
+  "token_audio": 286,
+  "usd": 0.001746,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001746
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Small and ashamed. The quoted lines search for each word. Low voice, natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The shovel was still in Bayu's hands. He didn't know where to put it. <short pause> \"I didn't lie. Where I'm from, when a superior asks, you say 'ready'.\" <short pause> \"It doesn't mean... I was ashamed to say I didn't understand.\" <short pause> The box in Cole's ear translated it. <short pause> Cole threw down his shovel, and walked away.",
+  "token_masuk": 99,
+  "token_audio": 617,
+  "usd": 0.003752,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003752
+ },
+ "penutup-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Very quiet and formal, a slight trembling underneath the quoted lines. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "That night, beside the fire, Hana stood before Bayu. <short pause> She bowed. Far more deeply than on the day they met. <short pause> \"I noticed that you didn't understand.\" <short pause> \"I said nothing. I am so sorry.\"",
+  "token_masuk": 59,
+  "token_audio": 444,
+  "usd": 0.002694,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002694
+ },
+ "penutup-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Low and steady beside a fire. The quoted lines are firm and kind. The last sentence is an open question, not a sad one. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Zainab waited until Hana had gone. Then she shifted over, to make room. <short pause> \"In this squadron, 'I don't understand' is what brave people say.\" <short pause> \"Learn to say it, Karam. Before tomorrow.\" <short pause> Bayu sat down. Across the fire, where Cole should have been, there was only his beret. <long pause> How long could this team hold together?",
+  "token_masuk": 95,
+  "token_audio": 611,
+  "usd": 0.003713,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003713
+ }
+}

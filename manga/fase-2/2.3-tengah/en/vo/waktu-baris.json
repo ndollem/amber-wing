@@ -1,0 +1,409 @@
+{
+ "tengah": {
+  "panel": [
+   {
+    "kode": "M1",
+    "mulai": 0.0
+   },
+   {
+    "kode": "M2",
+    "mulai": 3.49
+   },
+   {
+    "kode": "M3",
+    "mulai": 5.26
+   },
+   {
+    "kode": "M4",
+    "mulai": 6.4,
+    "perkiraan": true
+   },
+   {
+    "kode": "M5",
+    "mulai": 8.24,
+    "perkiraan": true
+   },
+   {
+    "kode": "M6",
+    "mulai": 12.31
+   },
+   {
+    "kode": "M7",
+    "mulai": 13.78,
+    "perkiraan": true
+   },
+   {
+    "kode": "D1",
+    "mulai": 20.96
+   },
+   {
+    "kode": "D2",
+    "mulai": 26.64,
+    "perkiraan": true
+   },
+   {
+    "kode": "D3",
+    "mulai": 35.48
+   },
+   {
+    "kode": "D4",
+    "mulai": 44.44
+   },
+   {
+    "kode": "D5",
+    "mulai": 47.42
+   },
+   {
+    "kode": "D6",
+    "mulai": 52.44
+   },
+   {
+    "kode": "D7",
+    "mulai": 56.73,
+    "perkiraan": true
+   },
+   {
+    "kode": "D8",
+    "mulai": 58.75
+   },
+   {
+    "kode": "D9",
+    "mulai": 65.15
+   },
+   {
+    "kode": "DX",
+    "mulai": 68.57
+   },
+   {
+    "kode": "A1",
+    "mulai": 76.07
+   },
+   {
+    "kode": "A3",
+    "mulai": 81.85
+   },
+   {
+    "kode": "A2",
+    "mulai": 85.9
+   },
+   {
+    "kode": "DXb",
+    "mulai": 89.31
+   },
+   {
+    "kode": "A4",
+    "mulai": 91.93
+   },
+   {
+    "kode": "A5",
+    "mulai": 94.59
+   },
+   {
+    "kode": "A6",
+    "mulai": 97.21
+   },
+   {
+    "kode": "A5b",
+    "mulai": 101.38
+   },
+   {
+    "kode": "E2",
+    "mulai": 105.84
+   },
+   {
+    "kode": "E1",
+    "mulai": 109.6
+   },
+   {
+    "kode": "E3",
+    "mulai": 117.16
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "M1"
+    ],
+    "mulai": 0.0,
+    "selesai": 2.93,
+    "en": "Past the last bend, the stone walls opened.",
+    "id": "Di balik tikungan terakhir, dinding batu itu terbuka."
+   },
+   {
+    "panel": [
+     "M2"
+    ],
+    "mulai": 3.49,
+    "selesai": 4.5,
+    "en": "Raka braked hard.",
+    "id": "Raka mengerem mendadak."
+   },
+   {
+    "panel": [
+     "M3",
+     "M4",
+     "M5"
+    ],
+    "mulai": 5.26,
+    "selesai": 9.55,
+    "en": "From the belly of each jet, floats swelled out and touched the water.",
+    "id": "Dari perut kedua jet, pelampung menggembung, dan menyentuh air."
+   },
+   {
+    "panel": [
+     "M5"
+    ],
+    "mulai": 10.13,
+    "selesai": 11.38,
+    "en": "Almost without a sound.",
+    "id": "Hampir tanpa suara."
+   },
+   {
+    "panel": [
+     "M6",
+     "M7"
+    ],
+    "mulai": 12.31,
+    "selesai": 14.91,
+    "en": "They glided beneath a rock ledge, and hid there.",
+    "id": "Mereka meluncur ke bawah ceruk tebing, dan bersembunyi di sana."
+   },
+   {
+    "panel": [
+     "M7"
+    ],
+    "mulai": 15.76,
+    "selesai": 19.67,
+    "en": "Before them lay a lagoon. Completely silent.",
+    "id": "Di depan mereka, sebuah laguna. Sunyi sekali."
+   },
+   {
+    "panel": [
+     "D1",
+     "D2"
+    ],
+    "mulai": 20.96,
+    "selesai": 29.88,
+    "en": "Over the water stood a fishing village. Houses on stilts. Laundry. Boats still tied up.",
+    "id": "Di atas airnya berdiri sebuah desa nelayan. Rumah-rumah tiang. Jemuran. Perahu yang masih terikat."
+   },
+   {
+    "panel": [
+     "D2"
+    ],
+    "mulai": 31.44,
+    "selesai": 33.85,
+    "en": "All of it sealed in golden light.",
+    "id": "Semuanya terbungkus cahaya keemasan."
+   },
+   {
+    "panel": [
+     "D3"
+    ],
+    "mulai": 35.48,
+    "selesai": 40.02,
+    "en": "At the end of the walkway, a boy was leaping into the water.",
+    "id": "Di ujung titian, seorang anak sedang melompat ke air."
+   },
+   {
+    "panel": [
+     "D3"
+    ],
+    "mulai": 41.68,
+    "selesai": 43.52,
+    "en": "He had stopped in midair.",
+    "id": "Ia berhenti di udara."
+   },
+   {
+    "panel": [
+     "D4"
+    ],
+    "mulai": 44.44,
+    "selesai": 46.42,
+    "en": "Then something moved.",
+    "id": "Lalu ada yang bergerak."
+   },
+   {
+    "panel": [
+     "D5"
+    ],
+    "mulai": 47.42,
+    "selesai": 51.64,
+    "en": "Tall, slender figures, clear as glass.",
+    "id": "Sosok-sosok tinggi, ramping, bening seperti kaca."
+   },
+   {
+    "panel": [
+     "D6"
+    ],
+    "mulai": 52.44,
+    "selesai": 54.09,
+    "en": "They were walking among the houses.",
+    "id": "Mereka berjalan di antara rumah-rumah itu."
+   },
+   {
+    "panel": [
+     "D6",
+     "D7"
+    ],
+    "mulai": 54.67,
+    "selesai": 57.83,
+    "en": "Very slowly. Without a sound.",
+    "id": "Pelan sekali. Tanpa suara."
+   },
+   {
+    "panel": [
+     "D8"
+    ],
+    "mulai": 58.75,
+    "selesai": 64.11,
+    "en": "One of them stopped in front of the boy. Then it bent down.",
+    "id": "Satu dari mereka berhenti di depan anak itu. Lalu membungkuk."
+   },
+   {
+    "panel": [
+     "D9"
+    ],
+    "mulai": 65.15,
+    "selesai": 67.2,
+    "en": "Its long hand reached out.",
+    "id": "Tangannya yang panjang terulur."
+   },
+   {
+    "panel": [
+     "DX"
+    ],
+    "mulai": 68.57,
+    "selesai": 72.83,
+    "en": "It adjusted something, at the edge of that golden layer.",
+    "id": "Ia membetulkan sesuatu, di tepi lapisan keemasan itu."
+   },
+   {
+    "panel": [
+     "DX"
+    ],
+    "mulai": 73.94,
+    "selesai": 75.03,
+    "en": "Ever so carefully.",
+    "id": "Hati-hati sekali."
+   },
+   {
+    "panel": [
+     "A1"
+    ],
+    "mulai": 76.07,
+    "selesai": 80.97,
+    "en": "\"What are they doing? It's like... I don't even know what it's like.\"",
+    "id": "\"Mereka ngapain, sih? Itu kayak... aku nggak tahu itu kayak apa.\""
+   },
+   {
+    "panel": [
+     "A3"
+    ],
+    "mulai": 81.85,
+    "selesai": 84.34,
+    "en": "For a long time, Bayu didn't answer.",
+    "id": "Lama Bayu tidak menjawab."
+   },
+   {
+    "panel": [
+     "A2"
+    ],
+    "mulai": 85.9,
+    "selesai": 88.25,
+    "en": "\"Like they're afraid of waking someone up.\"",
+    "id": "\"Kayak takut membangunkan orang tidur.\""
+   },
+   {
+    "panel": [
+     "DXb"
+    ],
+    "mulai": 89.31,
+    "selesai": 91.19,
+    "en": "The hand went still.",
+    "id": "Tangan itu berhenti."
+   },
+   {
+    "panel": [
+     "A4"
+    ],
+    "mulai": 91.93,
+    "selesai": 93.65,
+    "en": "The figure turned.",
+    "id": "Sosok itu menoleh."
+   },
+   {
+    "panel": [
+     "A5"
+    ],
+    "mulai": 94.59,
+    "selesai": 96.0,
+    "en": "Straight toward the ledge.",
+    "id": "Tepat ke arah ceruk."
+   },
+   {
+    "panel": [
+     "A6"
+    ],
+    "mulai": 97.21,
+    "selesai": 98.49,
+    "en": "It had no face.",
+    "id": "Ia tidak punya wajah."
+   },
+   {
+    "panel": [
+     "A6"
+    ],
+    "mulai": 99.47,
+    "selesai": 100.51,
+    "en": "It didn't attack.",
+    "id": "Ia tidak menyerang."
+   },
+   {
+    "panel": [
+     "A5b"
+    ],
+    "mulai": 101.38,
+    "selesai": 104.68,
+    "en": "It only looked at them. For a very long time.",
+    "id": "Ia cuma memandang. Lama sekali."
+   },
+   {
+    "panel": [
+     "E2"
+    ],
+    "mulai": 105.84,
+    "selesai": 109.6,
+    "en": "Then, behind the village, the sea rose up!",
+    "id": "Lalu, di belakang desa itu, laut terangkat!"
+   },
+   {
+    "panel": [
+     "E1"
+    ],
+    "mulai": 109.6,
+    "selesai": 113.49,
+    "en": "One ship. Five. Dozens! Rising from the water.",
+    "id": "Satu kapal. Lima. Puluhan! Naik dari dalam air."
+   },
+   {
+    "panel": [
+     "E1"
+    ],
+    "mulai": 114.26,
+    "selesai": 115.79,
+    "en": "All of them facing the same way.",
+    "id": "Semuanya menghadap ke arah yang sama."
+   },
+   {
+    "panel": [
+     "E3"
+    ],
+    "mulai": 117.16,
+    "selesai": 122.1,
+    "en": "\"That's the way to the academy. Karam, they're all headed for the academy!\"",
+    "id": "\"Itu arah akademi. Karam, mereka semua mau ke akademi!\""
+   }
+  ]
+ }
+}

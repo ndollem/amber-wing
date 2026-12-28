@@ -1,0 +1,318 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "M1",
+    "mulai": 0.0
+   },
+   {
+    "kode": "M2",
+    "mulai": 8.25
+   },
+   {
+    "kode": "M3",
+    "mulai": 12.76
+   },
+   {
+    "kode": "W1",
+    "mulai": 15.88,
+    "perkiraan": true
+   },
+   {
+    "kode": "M3c",
+    "mulai": 16.43,
+    "perkiraan": true
+   },
+   {
+    "kode": "M3b",
+    "mulai": 17.76
+   },
+   {
+    "kode": "M4",
+    "mulai": 24.59
+   },
+   {
+    "kode": "M5",
+    "mulai": 29.04
+   },
+   {
+    "kode": "M0",
+    "mulai": 31.02
+   },
+   {
+    "kode": "M9",
+    "mulai": 35.0
+   },
+   {
+    "kode": "M5b",
+    "mulai": 36.36,
+    "perkiraan": true
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "M1"
+    ],
+    "mulai": 0.0,
+    "selesai": 1.91,
+    "en": "There was no moon that night.",
+    "id": "Malam itu tidak ada bulan."
+   },
+   {
+    "panel": [
+     "M1"
+    ],
+    "mulai": 2.75,
+    "selesai": 7.09,
+    "en": "Only the runway lamps, and the tip of Major Wulan's flashlight.",
+    "id": "Yang terlihat cuma lampu landasan, dan ujung senter Mayor Wulan."
+   },
+   {
+    "panel": [
+     "M2"
+    ],
+    "mulai": 8.25,
+    "selesai": 11.62,
+    "en": "She pulled Bayu's harness hard, until she was sure.",
+    "id": "Ia menarik sabuk Bayu keras-keras, sampai yakin."
+   },
+   {
+    "panel": [
+     "M3",
+     "W1",
+     "M3c"
+    ],
+    "mulai": 12.76,
+    "selesai": 17.03,
+    "en": "\"You're flying alone tonight. No moon, no company.\"",
+    "id": "\"Malam ini kamu terbang sendirian. Tidak ada bulan, tidak ada teman.\""
+   },
+   {
+    "panel": [
+     "M3b"
+    ],
+    "mulai": 17.76,
+    "selesai": 23.83,
+    "en": "\"No stars, either. Two years now, and the volcanic ash still hasn't cleared.\"",
+    "id": "\"Bintang juga tidak ada. Sudah dua tahun langit kita tertutup abu gunung.\""
+   },
+   {
+    "panel": [
+     "M4"
+    ],
+    "mulai": 24.59,
+    "selesai": 28.22,
+    "en": "\"When in doubt, trust your instruments, not your eyes.\"",
+    "id": "\"Kalau ragu, percaya pada instrumenmu, jangan pada matamu.\""
+   },
+   {
+    "panel": [
+     "M5"
+    ],
+    "mulai": 29.04,
+    "selesai": 30.11,
+    "en": "\"Ready, Major.\"",
+    "id": "\"Siap, Mayor.\""
+   },
+   {
+    "panel": [
+     "M0"
+    ],
+    "mulai": 31.02,
+    "selesai": 34.23,
+    "en": "The runway lights streaked past, then ran out.",
+    "id": "Lampu landasan melesat lewat, lalu habis."
+   },
+   {
+    "panel": [
+     "M9",
+     "M5b"
+    ],
+    "mulai": 35.0,
+    "selesai": 38.93,
+    "en": "Black above, black below. Not even a horizon.",
+    "id": "Hitam di atas, hitam di bawah. Garis cakrawala pun tidak ada."
+   }
+  ]
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0
+   },
+   {
+    "kode": "B2",
+    "mulai": 6.44
+   },
+   {
+    "kode": "B3",
+    "mulai": 8.77
+   },
+   {
+    "kode": "B1b",
+    "mulai": 13.88
+   },
+   {
+    "kode": "W2",
+    "mulai": 17.84
+   },
+   {
+    "kode": "B4f",
+    "mulai": 20.25,
+    "perkiraan": true
+   },
+   {
+    "kode": "B3c",
+    "mulai": 21.73,
+    "perkiraan": true
+   },
+   {
+    "kode": "W2b",
+    "mulai": 24.1
+   },
+   {
+    "kode": "B4",
+    "mulai": 26.85
+   },
+   {
+    "kode": "B5",
+    "mulai": 30.83
+   },
+   {
+    "kode": "B6",
+    "mulai": 38.45
+   },
+   {
+    "kode": "B7",
+    "mulai": 44.15
+   },
+   {
+    "kode": "B8",
+    "mulai": 47.43
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 5.62,
+    "en": "In the morning, Bayu was asleep on a pile of tyres in the workshop, his goggles crooked.",
+    "id": "Paginya, Bayu tertidur di atas tumpukan ban di bengkel. Kacamatanya miring."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 6.44,
+    "selesai": 7.87,
+    "en": "Sekar hadn't slept at all.",
+    "id": "Sekar belum tidur sama sekali."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 8.77,
+    "selesai": 12.88,
+    "en": "On her small screen, last night's flight recording was just a flat line.",
+    "id": "Di layar kecilnya, rekaman terbang semalam cuma garis datar."
+   },
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 13.88,
+    "selesai": 16.39,
+    "en": "She gave Bayu's boot a gentle kick to wake him.",
+    "id": "Ia menendang pelan sepatu Bayu supaya bangun."
+   },
+   {
+    "panel": [
+     "W2",
+     "B4f",
+     "B3c"
+    ],
+    "mulai": 17.84,
+    "selesai": 23.27,
+    "en": "\"I went to pull your flight recording, I wanted to see that light. But it's blank.",
+    "id": "\"Tadi aku mau lihat rekaman terbangmu, penasaran sama cahaya itu. Tapi kosong."
+   },
+   {
+    "panel": [
+     "W2b"
+    ],
+    "mulai": 24.1,
+    "selesai": 26.34,
+    "en": "The whole night, there's nothing there.\"",
+    "id": "Semalam penuh, nggak ada isinya.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 26.85,
+    "selesai": 29.12,
+    "en": "\"Maybe it broke when the power went out?\"",
+    "id": "\"Mungkin ikut rusak waktu listriknya mati?\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 30.83,
+    "selesai": 33.72,
+    "en": "Sekar took off her glasses and rubbed her eyes.",
+    "id": "Sekar melepas kacamatanya dan mengusap mata."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 34.53,
+    "selesai": 36.36,
+    "en": "She checked the door before she spoke.",
+    "id": "Ia melihat ke pintu dulu, baru bicara."
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 38.45,
+    "selesai": 43.12,
+    "en": "\"I wish I could believe that. But this was erased, Bayu.\"",
+    "id": "\"Aku juga maunya percaya begitu. Tapi ini dihapus, Yu.\""
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 44.15,
+    "selesai": 46.06,
+    "en": "\"Somebody erased it on purpose.\"",
+    "id": "\"Ada orang yang sengaja menghapusnya.\""
+   },
+   {
+    "panel": [
+     "B8"
+    ],
+    "mulai": 47.43,
+    "selesai": 52.19,
+    "en": "Outside, an official car stopped, then drove off again.",
+    "id": "Di luar, sebuah mobil dinas berhenti, lalu pergi lagi."
+   },
+   {
+    "panel": [
+     "B8"
+    ],
+    "mulai": 53.12,
+    "selesai": 55.4,
+    "en": "Who had the key to the recording room?",
+    "id": "Siapa yang punya kunci ke ruang rekaman?"
+   }
+  ]
+ }
+}

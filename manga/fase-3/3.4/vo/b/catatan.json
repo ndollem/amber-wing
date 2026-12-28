@@ -1,0 +1,68 @@
+{
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, intimate. The quoted lines are precise, as if describing a photograph, without tears. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu yang akhirnya mendekat, membawa dua gelas teh. <short pause> Zainab menatap cakrawala. Jarinya di gelang kecil yang pertama. <short pause> \"Rumah saya di belakang pasar. Ada pohon mangga di halamannya.\" <short pause> \"Amina sembilan tahun. Yusuf enam.\"",
+  "token_masuk": 69,
+  "token_audio": 468,
+  "usd": 0.002842,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002842
+ },
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Still, reverent and simple, before dawn. Unhurried and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sebelum subuh, Zainab salat sendirian di ujung geladak. <short pause> Dari jauh, skuadronnya menunggu. Tidak ada yang bersuara. Cole melepas baretnya. <short pause> Selesai salat, Zainab melipat sajadahnya kecil-kecil. Dan tetap duduk di sana.",
+  "token_masuk": 72,
+  "token_audio": 486,
+  "usd": 0.002952,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002952
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Resolved and low. The strength costs her, and only the last quoted sentence shows it. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu tidak tahu harus menjawab apa. Jadi ia cuma menyodorkan teh itu. <short pause> \"Direktorat bilang damar itu menyebar. Kalau tidak dibakar, kota lain menyusul.\" <short pause> \"Kalau memang harus dilakukan, biar saya yang melakukan. Bukan orang asing.\"",
+  "token_masuk": 63,
+  "token_audio": 484,
+  "usd": 0.002936,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002936
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Drained and quiet, flat and tired, plain words without comment. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Zainab turun dari jetnya, dan berjalan lurus melewati semua orang. <short pause> Ia mencuci jetnya sendiri. Pasir cokelat mengalir di lantai. <short pause> Ia menyikat sayap yang sama. Berkali-kali.",
+  "token_masuk": 54,
+  "token_audio": 403,
+  "usd": 0.002445,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002445
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Careful and exact, low voice, two facts that contradict each other. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di ruang rapat, layar menampilkan peta hasilnya. Hana berdiri sendirian di depannya. <short pause> Sektor empat, bagiannya, masih keemasan. <short pause> Di sebelahnya tertulis, \"bersih, seratus persen.\"",
+  "token_masuk": 52,
+  "token_audio": 422,
+  "usd": 0.002558,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002558
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Held-breath tension under a calm surface. The answer in quotes is perfectly smooth. The final sentence is hushed. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Terdengar langkah kaki di lorong. Hana mematikan layarnya. <short pause> \"Semua beres?\" <short pause> Hana tidak menoleh. Tangannya menggenggam jam saku yang rusak itu, erat sekali. <short pause> \"Ya. Tidak ada masalah.\" <long pause> Lampu dimatikan. <short pause> Untuk pertama kalinya dalam hidupnya, Hana berbohong.",
+  "token_masuk": 89,
+  "token_audio": 537,
+  "usd": 0.003266,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003266
+ }
+}

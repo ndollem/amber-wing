@@ -1,0 +1,118 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01_L1P1-L1P3",
+   "cutscene": "pembuka",
+   "panel": [
+    "L1P1",
+    "L1P2",
+    "L1P3"
+   ],
+   "teks": "Midnight, in the weapons hangar. A single neon light flickered. <short pause> On the metal wall, two shadows. One thin, with a backwards cap. The other one, enormous. <short pause> \"Just take two, not all of them. That way it looks like he can't count.\"",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 17
+  },
+  {
+   "berkas": "pembuka-p02_L1P4-L1P7",
+   "cutscene": "pembuka",
+   "panel": [
+    "L1P4",
+    "L1P5",
+    "L1P6",
+    "L1P7"
+   ],
+   "teks": "\"Lang, what if we get caught? These are missiles, not somebody's flip-flops.\" <short pause> The thin one stopped. A little laugh, through the nose. <short pause> \"Caught by who? You think anybody's going to take Karam's word for it?\" <short pause> Only the big shadow was left. It stood a long time before the rack with two empty slots.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 20,
+   "lafal": {
+    "Lang": "Lahng",
+    "Karam": "Kaarahm"
+   }
+  },
+  {
+   "berkas": "pembuka-p03_L1P8-L1P8",
+   "cutscene": "pembuka",
+   "panel": [
+    "L1P8"
+   ],
+   "teks": "Then he turned off the light.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 2
+  },
+  {
+   "berkas": "penutup-p01_L1P9-L2P1",
+   "cutscene": "penutup",
+   "panel": [
+    "L1P9",
+    "L1P10",
+    "L2P1"
+   ],
+   "teks": "That evening, on the scoreboard, a full row of twenty green lamps. And one amber. <short pause> The amber one was his. <short pause> \"Major, I hit every one of them. Two missiles short. Why is it still amber?\"",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 15
+  },
+  {
+   "berkas": "penutup-p02_L2P2-L2P5",
+   "cutscene": "penutup",
+   "panel": [
+    "L2P2",
+    "L2P3",
+    "L2P4",
+    "L2P5"
+   ],
+   "teks": "Major Wulan stopped. It was the lamp she looked at, not Bayu. <short pause> \"Green is for pilots I can predict. You, I still don't know what you are.\" <short pause> Her hand almost patted his shoulder. It stopped in mid-air, then went back in her pocket. <short pause> \"That's not an insult, Karam. Go get some rest.\"",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 21
+  },
+  {
+   "berkas": "penutup-p03_L2P6-L2P9",
+   "cutscene": "penutup",
+   "panel": [
+    "L2P6",
+    "L2P7",
+    "L2P8",
+    "L2P9"
+   ],
+   "teks": "That night, in the locker room, Bayu was looking at something small in his palm. <short pause> A hand snatched it from above. <short pause> \"Ooh, what's this you're hiding? There's writing on the back. 'Baju, six years.'\" <short pause> Neat handwriting, slightly slanted.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 16,
+   "lafal": {
+    "Baju": "Bahjoo"
+   }
+  },
+  {
+   "berkas": "penutup-p04_L2P10-L3P3",
+   "cutscene": "penutup",
+   "panel": [
+    "L2P10",
+    "L3P1",
+    "L3P2",
+    "L3P3"
+   ],
+   "teks": "<laugh> \"'Clothes, age six'! Oh my god, it's a laundry label! Did they throw you out with the washing?\" <short pause> The whole room exploded with laughter. <short pause> Bayu was on his feet. His hand was held out, open, trembling a little. <short pause> <breath> \"Give it back, Lang. I mean it. It's the only thing I have.\"",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 19,
+   "lafal": {
+    "Lang": "Lahng"
+   }
+  },
+  {
+   "berkas": "penutup-p05_L3P4-L3P9",
+   "cutscene": "penutup",
+   "panel": [
+    "L3P4",
+    "L3P5",
+    "L3P6",
+    "L3P7",
+    "L3P8",
+    "L3P9"
+   ],
+   "teks": "At the end of the room, Raka was tying his boot. His hands went still. <short pause> \"Lang, that's enough. Give him the photo.\" <short pause> \"Come on, Raka, it's only a joke. You usually laugh along.\" <short pause> \"Well, I'm not laughing now. Give it back.\" <short pause> He handed the photo to Bayu without looking at his face. <short pause> Bayu put it away, then pressed the pocket. Twice. Why didn't Raka laugh this time?",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 26,
+   "lafal": {
+    "Lang": "Lahng"
+   }
+  }
+ ]
+}

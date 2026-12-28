@@ -1,0 +1,67 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01_L1P1-L1P3",
+   "cutscene": "pembuka",
+   "panel": [
+    "L1P1",
+    "L1P2",
+    "L1P3"
+   ],
+   "teks": "There was no moon that night. Only the runway lamps, and the tip of Major Wulan's flashlight. <short pause> She pulled Bayu's harness hard, until she was sure. <short pause> \"You're flying alone tonight. No moon, no company.\"",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 16
+  },
+  {
+   "berkas": "pembuka-p02_L1P4-L1P8",
+   "cutscene": "pembuka",
+   "panel": [
+    "L1P4",
+    "L1P5",
+    "L1P6",
+    "L1P7",
+    "L1P8"
+   ],
+   "teks": "\"No stars, either. Two years now, and the volcanic ash still hasn't cleared.\" <short pause> \"When in doubt, trust your instruments, not your eyes.\" <short pause> \"Ready, Major.\" <short pause> The runway lights streaked past, then ran out. <short pause> Black above, black below. Not even a horizon.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 20
+  },
+  {
+   "berkas": "penutup-p01_L1P9-L2P4",
+   "cutscene": "penutup",
+   "panel": [
+    "L1P9",
+    "L2P1",
+    "L2P2",
+    "L2P3",
+    "L2P4"
+   ],
+   "teks": "In the morning, Bayu was asleep on a pile of tyres in the workshop, his goggles crooked. <short pause> Sekar hadn't slept at all. <short pause> On her small screen, last night's flight recording was just a flat line. <short pause> She gave Bayu's boot a gentle kick to wake him. <short pause> \"I went to pull your flight recording, I wanted to see that light. But it's blank. The whole night, there's nothing there.\"",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 24
+  },
+  {
+   "berkas": "penutup-p02_L2P5-L2P8",
+   "cutscene": "penutup",
+   "panel": [
+    "L2P5",
+    "L2P6",
+    "L2P7",
+    "L2P8"
+   ],
+   "teks": "\"Maybe it broke when the power went out?\" <short pause> Sekar took off her glasses and rubbed her eyes. She checked the door before she spoke. <short pause> <sigh> \"I wish I could believe that. But this was erased, Bayu.\" <short pause> \"Somebody erased it on purpose.\"",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 16
+  },
+  {
+   "berkas": "penutup-p03_L2P9-L2P9",
+   "cutscene": "penutup",
+   "panel": [
+    "L2P9"
+   ],
+   "teks": "Outside, an official car stopped, then drove off again. Who had the key to the recording room?",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 7
+  }
+ ]
+}

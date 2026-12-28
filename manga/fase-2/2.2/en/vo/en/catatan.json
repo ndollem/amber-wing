@@ -1,0 +1,101 @@
+{
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Soft and respectful, cold dawn air in the voice. Calm, natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Before dawn, at the foot of the mountain. A village road had become a runway, lit by oil lamps and flashlights. <short pause> Hundreds waited in line, with bags, rolled mattresses, chicken cages. No one pushed. <short pause> A little girl hugged a jar. Inside it was one small fish.",
+  "token_masuk": 67,
+  "token_audio": 586,
+  "usd": 0.00355,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00355
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Tired sadness in a low voice. The quoted lines are full of regret, spoken half to himself. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Raka sat on the wheel of his jet. His coffee was cold, his eyes swollen. Beside him was Gilang's helmet. <short pause> Bayu saw it, and chose to sit on the ground. <short pause> \"Three years he followed me around. Did everything I told him to, and plenty I didn't.\" <short pause> \"I never once asked what he wanted.\"",
+  "token_masuk": 85,
+  "token_audio": 635,
+  "usd": 0.003853,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003853
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Gentle and plain, a friend's kindness without pity. Natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu took the cold cup, and swapped it for his own, still hot. <short pause> \"He got to see his mother last night, Raka. She waved to him. I saw it.\" <short pause> Raka nodded. Again and again, quickly. So he wouldn't have to speak.",
+  "token_masuk": 67,
+  "token_audio": 470,
+  "usd": 0.002854,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002854
+ },
+ "pembuka-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Sudden lively energy and light humour. The quoted lines are out of breath, stubborn, funny without trying. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Then something fell inside the transport plane. A long scolding followed. <short pause> Sekar climbed down, dragging a toolbox bigger than she was. <short pause> \"Before you ask: yes, I'm coming along, and no, you can't stop me.\" <short pause> \"Engine two only runs if I'm the one yelling at it.\"",
+  "token_masuk": 78,
+  "token_audio": 431,
+  "usd": 0.002625,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002625
+ },
+ "pembuka-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Warm and brisk. The quoted lines are motherly and teasing. Ends with a small lift of hope. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "At the plane's door, Captain Laras counted her passengers, touching their heads one by one. <short pause> \"One hundred twelve, one hundred thirteen...\" \"You're our escort? You're all just kids.\" <short pause> \"Oh well. Eat your breakfast first, then be heroes.\" <short pause> Beyond the crater, the sky was growing light.",
+  "token_masuk": 80,
+  "token_audio": 517,
+  "usd": 0.003142,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003142
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Light and gently curious, as if seen through a child's eyes. Easy pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "That afternoon, in a grassy field near the sea, the refugees stepped down. Some knelt and kissed the ground. <short pause> The girl with the jar found Bayu, leaning against his jet's wheel. <short pause> She studied those round goggles for a long time. And there she was. Two of her.",
+  "token_masuk": 68,
+  "token_audio": 515,
+  "usd": 0.003124,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003124
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Warm and tender. The child's quoted line is serious and kind. A smile in the voice on the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "She held out her jar. <short pause> \"Are you hiding behind those goggles, mister? My fish does that too when he's scared. It's okay.\" <short pause> Bayu tapped the glass, gently. The fish swam closer. <short pause> And for the first time since the capital, Bayu laughed.",
+  "token_masuk": 71,
+  "token_audio": 441,
+  "usd": 0.002681,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002681
+ },
+ "penutup-p03a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet worry in a low voice, watchful, steady pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "A few steps away, Raka and Sekar weren't laughing. <short pause> Sekar held a drawing of the enemy's flight paths. So many lines. All of them met at one point.",
+  "token_masuk": 45,
+  "token_audio": 302,
+  "usd": 0.001834,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001834
+ },
+ "penutup-p03b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A worried whisper, close and clear. The last question hangs unanswered. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "\"Don't tell anyone about this drawing yet. Especially not my father's people.\" <short pause> Sekar folded the paper very small, and slipped it into her shoe. <short pause> \"Raka... why only him?\"",
+  "token_masuk": 51,
+  "token_audio": 324,
+  "usd": 0.001969,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001969
+ }
+}

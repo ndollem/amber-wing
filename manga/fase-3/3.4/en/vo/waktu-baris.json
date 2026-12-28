@@ -1,0 +1,266 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 20.45
+   },
+   {
+    "kode": "B2",
+    "mulai": 21.35,
+    "selesai": 43.27
+   },
+   {
+    "kode": "B3",
+    "mulai": 44.27,
+    "selesai": 61.24
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.31,
+    "selesai": 4.54,
+    "id": "Sebelum subuh, Zainab salat sendirian di ujung geladak.",
+    "en": "Before dawn, Zainab prayed alone at the end of the deck."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 5.59,
+    "selesai": 13.29,
+    "id": "Dari jauh, skuadronnya menunggu. Tidak ada yang bersuara. Cole melepas baretnya.",
+    "en": "From a distance, her squadron waited. No one made a sound. Cole took off his beret."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 14.16,
+    "selesai": 20.14,
+    "id": "Selesai salat, Zainab melipat sajadahnya kecil-kecil. Dan tetap duduk di sana.",
+    "en": "When she had finished, Zainab folded her prayer mat small. And stayed sitting there."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 21.35,
+    "selesai": 26.57,
+    "id": "Bayu yang akhirnya mendekat, membawa dua gelas teh.",
+    "en": "In the end it was Bayu who came closer, carrying two glasses of tea."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 27.96,
+    "selesai": 34.01,
+    "id": "Zainab menatap cakrawala. Jarinya di gelang kecil yang pertama.",
+    "en": "Zainab was watching the horizon. Her finger rested on the first small bracelet."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 35.34,
+    "selesai": 39.32,
+    "id": "\"Rumah saya di belakang pasar. Ada pohon mangga di halamannya.\"",
+    "en": "\"My house is behind the market. There's a mango tree in the courtyard.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 40.3,
+    "selesai": 43.25,
+    "id": "\"Amina sembilan tahun. Yusuf enam.\"",
+    "en": "\"Amina is nine. Yusuf is six.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 44.51,
+    "selesai": 49.22,
+    "id": "Bayu tidak tahu harus menjawab apa. Jadi ia cuma menyodorkan teh itu.",
+    "en": "Bayu didn't know how to answer. So he simply held out the tea."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 50.38,
+    "selesai": 55.91,
+    "id": "\"Direktorat bilang damar itu menyebar. Kalau tidak dibakar, kota lain menyusul.\"",
+    "en": "\"The Directorate says the damar is spreading. If we don't burn it, another town is next.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 57.41,
+    "selesai": 61.19,
+    "id": "\"Kalau memang harus dilakukan, biar saya yang melakukan. Bukan orang asing.\"",
+    "en": "\"If it has to be done, then I'll do it. Not a stranger.\""
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Hausa",
+    "mulai": 34.89,
+    "ucapan": 35.34
+   },
+   {
+    "bahasa": "Hausa",
+    "mulai": 49.93,
+    "ucapan": 50.38
+   }
+  ]
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 17.7
+   },
+   {
+    "kode": "B2",
+    "mulai": 18.7,
+    "selesai": 36.34
+   },
+   {
+    "kode": "B3",
+    "mulai": 37.14,
+    "selesai": 58.72
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.25,
+    "selesai": 6.01,
+    "id": "Zainab turun dari jetnya, dan berjalan lurus melewati semua orang.",
+    "en": "Zainab climbed down from her jet, and walked straight past everyone."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 7.11,
+    "selesai": 12.17,
+    "id": "Ia mencuci jetnya sendiri. Pasir cokelat mengalir di lantai.",
+    "en": "She washed the jet herself. Brown sand ran across the floor."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 13.0,
+    "selesai": 17.64,
+    "id": "Ia menyikat sayap yang sama. Berkali-kali.",
+    "en": "She scrubbed the same wing. Over and over."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 18.7,
+    "selesai": 26.78,
+    "id": "Di ruang rapat, layar menampilkan peta hasilnya. Hana berdiri sendirian di depannya.",
+    "en": "In the meeting room, the screen showed the map of results. Hana stood before it, alone."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 27.84,
+    "selesai": 31.5,
+    "id": "Sektor empat, bagiannya, masih keemasan.",
+    "en": "Sector four, her sector, was still golden."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 32.42,
+    "selesai": 36.29,
+    "id": "Di sebelahnya tertulis, \"bersih, seratus persen.\"",
+    "en": "Beside it was written, \"clear, one hundred percent.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 37.14,
+    "selesai": 41.59,
+    "id": "Terdengar langkah kaki di lorong. Hana mematikan layarnya.",
+    "en": "Footsteps sounded in the corridor. Hana switched off the screen."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 42.46,
+    "selesai": 43.16,
+    "id": "\"Semua beres?\"",
+    "en": "\"Everything good?\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 44.07,
+    "selesai": 49.57,
+    "id": "Hana tidak menoleh. Tangannya menggenggam jam saku yang rusak itu, erat sekali.",
+    "en": "Hana didn't turn around. She was gripping that broken pocket watch, very tightly."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 50.46,
+    "selesai": 52.38,
+    "id": "\"Ya. Tidak ada masalah.\"",
+    "en": "\"Yes. No problems.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 53.21,
+    "selesai": 54.02,
+    "id": "Lampu dimatikan.",
+    "en": "The lights went out."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 55.1,
+    "selesai": 58.7,
+    "id": "Untuk pertama kalinya dalam hidupnya, Hana berbohong.",
+    "en": "For the first time in her life, Hana had lied."
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Inggris",
+    "mulai": 42.01,
+    "ucapan": 42.46
+   },
+   {
+    "bahasa": "Jepang",
+    "mulai": 50.01,
+    "ucapan": 50.46
+   }
+  ]
+ }
+}

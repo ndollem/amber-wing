@@ -1,0 +1,90 @@
+{
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Controlled and cool, precise pace. The quoted lines are formal and even, a loss read out like arithmetic. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Night, in the Meridian's meeting room. A typhoon was heading for Japan, and the Collectors were coming behind it. <short pause> Everyone was seated but Hana. No one had offered her a chair. <short pause> \"We have enough aircraft to defend one place. The harbor.\" <short pause> \"The valley to the north will have to manage alone.\"",
+  "token_masuk": 77,
+  "token_audio": 476,
+  "usd": 0.002894,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002894
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and careful. The first quoted line is soft and direct, the answers are perfectly polite and hide the hurt. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Hana looked at the valley to the north. Only for an instant. Her hand closed her pocket watch. <short pause> \"Hana. Do you know that valley?\" <short pause> \"My grandmother lives there.\" <short pause> \"But I understand the order.\"",
+  "token_masuk": 58,
+  "token_audio": 336,
+  "usd": 0.002045,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002045
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "An uncomfortable silence, low voice. The quoted line is relieved and careless. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Everyone waited for Hana to say something more. <long pause> She didn't. <short pause> \"Well, if she's fine with it, let's roll.\"",
+  "token_masuk": 39,
+  "token_audio": 232,
+  "usd": 0.001411,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001411
+ },
+ "pembuka-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and exact, the voice fading gently toward the end but always clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "They all went out. <short pause> On the table, where Hana had been standing, her handprint remained. Damp with sweat. <short pause> Slowly, it faded away.",
+  "token_masuk": 39,
+  "token_audio": 305,
+  "usd": 0.00185,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00185
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Low, bare and tender, listening in an empty corridor. The pace tightens a little, then the last sentence snaps. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The Meridian's cabin corridor, that night. Hana's boots stood neatly outside her door. Heels aligned. <short pause> From behind the door came only the sound of a pocket watch being wound. <short pause> Wound, and wound. Far past full. <long pause> Until the spring broke.",
+  "token_masuk": 65,
+  "token_audio": 471,
+  "usd": 0.002858,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002858
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Cheerful for one moment, then hushed. The quoted line is whispered like a boy who broke something. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole came with two cans of drink, ready to celebrate. His hand was already raised to knock. <short pause> Then he heard that sound. <short pause> Zainab was leaning against the opposite wall. Who knows how long she had been there. <short pause> \"She didn't say anything. I thought she was okay with it.\"",
+  "token_masuk": 73,
+  "token_audio": 458,
+  "usd": 0.002785,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002785
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Low, even and very calm. One quoted sentence with silence before it, soft but unshakable. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Zainab didn't raise her voice. <long pause> \"Silence isn't consent, Cole.\"",
+  "token_masuk": 25,
+  "token_audio": 119,
+  "usd": 0.000727,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.001531
+ },
+ "penutup-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet, growing slowly warmer. The last sentence is small and hopeful. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole sat down on the floor, in front of that door. He placed one can beside Hana's boots. <short pause> After a while, Bayu came and sat down too. Then Mateo, with his flute. <long pause> The door did not open. <short pause> But the light beneath it came on.",
+  "token_masuk": 69,
+  "token_audio": 466,
+  "usd": 0.002831,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002831
+ }
+}

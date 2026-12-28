@@ -1,0 +1,166 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Terlalu tenang",
+   "emosi": "tenang",
+   "gaya": "Open and calm morning, relaxed voice, with one small shadow on the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Morning in Raja Ampat. Water clear as glass, among hundreds of stone islands. <short pause> Two slender jets floated at the end of the dock. <short pause> So peaceful. Too peaceful for wartime.",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 14
+  },
+  {
+   "berkas": "pembuka-p02",
+   "cutscene": "pembuka",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Peta arang",
+   "emosi": "akrab",
+   "gaya": "Friendly and light. Raka's quoted lines are quick and sure. Bayu's last line is practical and dry. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Raka squatted down, drawing a map in charcoal. <short pause> \"Their radar can't see below the tops of the islands. So we fly in between.\" <short pause> \"Radios off. Say one word and they'll know.\" <short pause> Bayu pointed at it with his sweet potato. <short pause> \"If the radios are off, how will I know when you're turning, or stopping?\"",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 25
+  },
+  {
+   "berkas": "pembuka-p03",
+   "cutscene": "pembuka",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Aku di sini",
+   "emosi": "bermain, lalu tulus",
+   "gaya": "Playful with a smile in the voice. The last two sentences turn quietly sincere. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Raka stood up and spread his arms, like a little boy playing airplane. <short pause> Tilt left. Right. Left again. <short pause> \"Like this. Rock three times. It means 'I'm here'.\" <short pause> \"That's all. Whatever happens, if you see this, it means I'm still around.\"",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 22,
+   "lafal": {
+    "Raka": "Raaka"
+   }
+  },
+  {
+   "berkas": "pembuka-p04",
+   "cutscene": "pembuka",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Begini saja salah",
+   "emosi": "menahan tawa",
+   "gaya": "Laughing under the breath, teasing and warm. Ends bright. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu put down his sweet potato, and spread his arms too. <short pause> \"Left, right... like this?\" <short pause> He tilted the wrong way. <short pause> <laugh> \"Good grief, Karam. You can fly a jet through a storm, but you can't get this right.\" <short pause> Raka fixed his arms for him. And they started over.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 20
+  },
+  {
+   "berkas": "penutup-p01",
+   "cutscene": "penutup",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Pantai kecil",
+   "emosi": "lelah, aman",
+   "gaya": "Low and tired, safe for the moment, like talk beside a campfire. Natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "That night they were stranded on a tiny beach, waiting for Bayu's engine to cool. <short pause> They hid the campfire behind stones, so it couldn't be seen. <short pause> Bayu's left hand was bleeding. Raka cleaned it with their drinking water.",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 16
+  },
+  {
+   "berkas": "penutup-p02a",
+   "cutscene": "penutup",
+   "panel": [
+    "B2a"
+   ],
+   "judul": "Lampu teras",
+   "emosi": "kenangan hangat",
+   "gaya": "A soft, fond memory told beside a fire. Low, intimate and warm. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "\"Our house was up on a hill.\" <short pause> \"When I stayed out late, my mom would flash the porch light three times.\" <short pause> \"On, off, on, off, on. It meant 'I'm here, come on home.'\" <short pause> Bayu gazed at the fire. <short pause> \"So that's where the wing thing comes from.\"",
+   "jeda_sesudah": 0.6,
+   "kira_kira_detik": 19
+  },
+  {
+   "berkas": "penutup-p02b",
+   "cutscene": "penutup",
+   "panel": [
+    "B2b"
+   ],
+   "judul": "Lampu teras",
+   "emosi": "datar menahan luka",
+   "gaya": "The warmth quietly leaves. The quoted line is flat, as if it no longer hurts. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Raka smiled a little. Then the smile was gone. <short pause> \"After she died, Dad took the lamp out. He said it was a waste of electricity.\"",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 9
+  },
+  {
+   "berkas": "penutup-p03a",
+   "cutscene": "penutup",
+   "panel": [
+    "B3a"
+   ],
+   "judul": "Syal merah",
+   "emosi": "hening, terkejut",
+   "gaya": "Quiet and careful, with a small shock at the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Raka looked for a cloth, and found none. <short pause> He took off his red scarf. Looked at it a moment. Then tore it in two.",
+   "jeda_sesudah": 0.5,
+   "kira_kira_detik": 10
+  },
+  {
+   "berkas": "penutup-p03b",
+   "cutscene": "penutup",
+   "panel": [
+    "B3b"
+   ],
+   "judul": "Syal merah",
+   "emosi": "janji berkedok canda",
+   "gaya": "Low and quiet beside the fire. A soft protest first, then gentle, a promise disguised as a joke. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "\"Raka, don't. That's your scarf. You never take it off.\" <short pause> Half for Bayu's hand. The other half he tied back around his own neck. <short pause> \"So don't you lose it. I'll want it back when all this is over.\"",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 18,
+   "lafal": {
+    "Raka": "Rahkah"
+   }
+  },
+  {
+   "berkas": "penutup-p04",
+   "cutscene": "penutup",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Pengakuan",
+   "emosi": "mengaku",
+   "gaya": "A plain, unguarded confession. Low and honest, natural pace, no weeping. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Raka lay back on the sand. This was easier to say while looking at the sky. <short pause> \"I was cruel to you because you never looked scared.\" <short pause> \"Everybody's scared of failing. I was scared to death.\" <short pause> \"You'd get amber every single week, and the next day you'd show up again like it was nothing.\"",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 25
+  },
+  {
+   "berkas": "penutup-p05a",
+   "cutscene": "penutup",
+   "panel": [
+    "B5a"
+   ],
+   "judul": "Titik api",
+   "emosi": "tertawa bersama",
+   "gaya": "Dry and soft in the quoted line, then warm shared laughter in the voice. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu straightened the knot on his hand. <short pause> \"I'm scared all the time. Why do you think I wear these goggles?\" <short pause> Raka laughed until he had to cover his own mouth. Bayu laughed too.",
+   "jeda_sesudah": 1.6,
+   "kira_kira_detik": 15
+  },
+  {
+   "berkas": "penutup-p05b",
+   "cutscene": "penutup",
+   "panel": [
+    "B5b"
+   ],
+   "judul": "Titik api",
+   "emosi": "dingin, jauh",
+   "gaya": "Calm, distant and cold. Quiet menace, clear and steady. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "From somewhere very high above, something saw that point of fire. <short pause> And let it be.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 7
+  }
+ ]
+}

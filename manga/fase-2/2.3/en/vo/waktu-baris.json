@@ -1,0 +1,496 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "D1",
+    "mulai": 0.34
+   },
+   {
+    "kode": "D2",
+    "mulai": 8.6
+   },
+   {
+    "kode": "D3",
+    "mulai": 17.24
+   },
+   {
+    "kode": "D4",
+    "mulai": 29.83
+   },
+   {
+    "kode": "D5",
+    "mulai": 37.24
+   },
+   {
+    "kode": "D5b",
+    "mulai": 46.44
+   },
+   {
+    "kode": "D6",
+    "mulai": 51.51
+   },
+   {
+    "kode": "D7",
+    "mulai": 57.51
+   },
+   {
+    "kode": "D8",
+    "mulai": 67.33
+   },
+   {
+    "kode": "D9",
+    "mulai": 75.58
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "D1"
+    ],
+    "mulai": 0.34,
+    "selesai": 7.37,
+    "en": "Morning in Raja Ampat. Water clear as glass, among hundreds of stone islands.",
+    "id": "Pagi di Raja Ampat. Airnya sebening kaca, di antara ratusan pulau batu."
+   },
+   {
+    "panel": [
+     "D2"
+    ],
+    "mulai": 8.6,
+    "selesai": 11.55,
+    "en": "Two slender jets floated at the end of the dock.",
+    "id": "Dua jet ramping terapung di ujung dermaga."
+   },
+   {
+    "panel": [
+     "D2"
+    ],
+    "mulai": 12.77,
+    "selesai": 16.14,
+    "en": "So peaceful. Too peaceful for wartime.",
+    "id": "Tenang sekali. Terlalu tenang untuk masa perang."
+   },
+   {
+    "panel": [
+     "D3"
+    ],
+    "mulai": 17.24,
+    "selesai": 20.23,
+    "en": "Raka squatted down, drawing a map in charcoal.",
+    "id": "Raka jongkok, menggambar peta dengan arang."
+   },
+   {
+    "panel": [
+     "D3"
+    ],
+    "mulai": 21.2,
+    "selesai": 25.44,
+    "en": "\"Their radar can't see below the tops of the islands. So we fly in between.\"",
+    "id": "\"Radar mereka nggak bisa melihat di bawah puncak pulau. Jadi kita terbang di sela-selanya.\""
+   },
+   {
+    "panel": [
+     "D3"
+    ],
+    "mulai": 26.4,
+    "selesai": 29.06,
+    "en": "\"Radios off. Say one word and they'll know.\"",
+    "id": "\"Radio dimatikan. Ngomong sedikit saja, mereka tahu.\""
+   },
+   {
+    "panel": [
+     "D4"
+    ],
+    "mulai": 29.83,
+    "selesai": 31.92,
+    "en": "Bayu pointed at it with his sweet potato.",
+    "id": "Bayu menunjuk peta itu dengan ubinya."
+   },
+   {
+    "panel": [
+     "D4"
+    ],
+    "mulai": 32.63,
+    "selesai": 36.46,
+    "en": "\"If the radios are off, how will I know when you're turning, or stopping?\"",
+    "id": "\"Kalau radionya mati, terus aku tahu dari mana kamu mau belok atau mau berhenti?\""
+   },
+   {
+    "panel": [
+     "D5"
+    ],
+    "mulai": 37.24,
+    "selesai": 41.6,
+    "en": "Raka stood up and spread his arms, like a little boy playing airplane.",
+    "id": "Raka berdiri, lalu merentangkan kedua lengannya, seperti anak kecil main pesawat-pesawatan."
+   },
+   {
+    "panel": [
+     "D5"
+    ],
+    "mulai": 42.38,
+    "selesai": 45.33,
+    "en": "Tilt left. Right. Left again.",
+    "id": "Miring ke kiri. Ke kanan. Ke kiri lagi."
+   },
+   {
+    "panel": [
+     "D5b"
+    ],
+    "mulai": 46.44,
+    "selesai": 50.15,
+    "en": "\"Like this. Rock three times. It means 'I'm here'.\"",
+    "id": "\"Begini. Goyang tiga kali. Artinya, 'aku di sini'.\""
+   },
+   {
+    "panel": [
+     "D6"
+    ],
+    "mulai": 51.51,
+    "selesai": 56.68,
+    "en": "\"That's all. Whatever happens, if you see this, it means I'm still around.\"",
+    "id": "\"Cuma itu. Apa pun yang terjadi, kalau kamu lihat ini, berarti aku masih ada.\""
+   },
+   {
+    "panel": [
+     "D7"
+    ],
+    "mulai": 57.51,
+    "selesai": 60.65,
+    "en": "Bayu put down his sweet potato, and spread his arms too.",
+    "id": "Bayu menaruh ubinya, dan ikut merentangkan tangan."
+   },
+   {
+    "panel": [
+     "D7"
+    ],
+    "mulai": 61.26,
+    "selesai": 64.09,
+    "en": "\"Left, right... like this?\"",
+    "id": "\"Kiri, kanan... begini?\""
+   },
+   {
+    "panel": [
+     "D7"
+    ],
+    "mulai": 65.07,
+    "selesai": 66.32,
+    "en": "He tilted the wrong way.",
+    "id": "Ia miring ke arah yang salah."
+   },
+   {
+    "panel": [
+     "D8"
+    ],
+    "mulai": 67.33,
+    "selesai": 72.09,
+    "en": "\"Good grief, Karam. You can fly a jet through a storm, but you can't get this right.\"",
+    "id": "\"Ya ampun, Karam. Kamu bisa menerbangkan jet menembus badai, tapi begini saja salah.\""
+   },
+   {
+    "panel": [
+     "D8"
+    ],
+    "mulai": 73.21,
+    "selesai": 74.8,
+    "en": "Raka fixed his arms for him.",
+    "id": "Raka membetulkan lengannya."
+   },
+   {
+    "panel": [
+     "D9"
+    ],
+    "mulai": 75.58,
+    "selesai": 76.42,
+    "en": "And they started over.",
+    "id": "Dan mereka mengulang dari awal."
+   }
+  ]
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "A1",
+    "mulai": 0.37
+   },
+   {
+    "kode": "A2",
+    "mulai": 12.89
+   },
+   {
+    "kode": "A3",
+    "mulai": 18.15
+   },
+   {
+    "kode": "A4",
+    "mulai": 21.42
+   },
+   {
+    "kode": "A1b",
+    "mulai": 35.38
+   },
+   {
+    "kode": "A3b",
+    "mulai": 41.02
+   },
+   {
+    "kode": "A4b",
+    "mulai": 46.92
+   },
+   {
+    "kode": "A2b",
+    "mulai": 53.99
+   },
+   {
+    "kode": "A5",
+    "mulai": 58.26
+   },
+   {
+    "kode": "A6",
+    "mulai": 64.5
+   },
+   {
+    "kode": "A7",
+    "mulai": 71.4
+   },
+   {
+    "kode": "A8",
+    "mulai": 83.75
+   },
+   {
+    "kode": "A8b",
+    "mulai": 95.32
+   },
+   {
+    "kode": "A7b",
+    "mulai": 105.08
+   },
+   {
+    "kode": "A9",
+    "mulai": 108.16
+   },
+   {
+    "kode": "AX",
+    "mulai": 118.55
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "A1"
+    ],
+    "mulai": 0.37,
+    "selesai": 6.9,
+    "en": "That night they were stranded on a tiny beach, waiting for Bayu's engine to cool.",
+    "id": "Malamnya, mereka terdampar di sebuah pantai kecil, menunggu mesin Bayu dingin."
+   },
+   {
+    "panel": [
+     "A1"
+    ],
+    "mulai": 8.18,
+    "selesai": 11.87,
+    "en": "They hid the campfire behind stones, so it couldn't be seen.",
+    "id": "Api unggunnya ditutup batu, supaya tidak terlihat."
+   },
+   {
+    "panel": [
+     "A2"
+    ],
+    "mulai": 12.89,
+    "selesai": 17.2,
+    "en": "Bayu's left hand was bleeding. Raka cleaned it with their drinking water.",
+    "id": "Tangan kiri Bayu berdarah. Raka membersihkannya, dengan air minum mereka."
+   },
+   {
+    "panel": [
+     "A3"
+    ],
+    "mulai": 18.15,
+    "selesai": 20.3,
+    "en": "\"Our house was up on a hill.\"",
+    "id": "\"Rumahku dulu di atas bukit.\""
+   },
+   {
+    "panel": [
+     "A4"
+    ],
+    "mulai": 21.42,
+    "selesai": 25.97,
+    "en": "\"When I stayed out late, my mom would flash the porch light three times.\"",
+    "id": "\"Kalau aku main sampai malam, Ibu menyalakan lampu teras tiga kali.\""
+   },
+   {
+    "panel": [
+     "A4"
+    ],
+    "mulai": 26.62,
+    "selesai": 34.37,
+    "en": "\"On, off, on, off, on. It meant 'I'm here, come on home.'\"",
+    "id": "\"Nyala, mati, nyala, mati, nyala. Artinya, 'Ibu di sini, ayo pulang.'\""
+   },
+   {
+    "panel": [
+     "A1b"
+    ],
+    "mulai": 35.38,
+    "selesai": 36.75,
+    "en": "Bayu gazed at the fire.",
+    "id": "Bayu menatap api."
+   },
+   {
+    "panel": [
+     "A1b"
+    ],
+    "mulai": 37.81,
+    "selesai": 40.36,
+    "en": "\"So that's where the wing thing comes from.\"",
+    "id": "\"Jadi salam sayapnya dari situ.\""
+   },
+   {
+    "panel": [
+     "A3b"
+    ],
+    "mulai": 41.02,
+    "selesai": 45.09,
+    "en": "Raka smiled a little. Then the smile was gone.",
+    "id": "Raka tersenyum sedikit. Lalu senyum itu hilang."
+   },
+   {
+    "panel": [
+     "A4b"
+    ],
+    "mulai": 46.92,
+    "selesai": 52.86,
+    "en": "\"After she died, Dad took the lamp out. He said it was a waste of electricity.\"",
+    "id": "\"Setelah Ibu meninggal, Ayah mencabut lampunya. Boros, katanya.\""
+   },
+   {
+    "panel": [
+     "A2b"
+    ],
+    "mulai": 53.99,
+    "selesai": 57.06,
+    "en": "Raka looked for a cloth, and found none.",
+    "id": "Raka mencari kain, dan tidak menemukannya."
+   },
+   {
+    "panel": [
+     "A5"
+    ],
+    "mulai": 58.26,
+    "selesai": 63.77,
+    "en": "He took off his red scarf. Looked at it a moment. Then tore it in two.",
+    "id": "Ia melepas syal merahnya. Memandanginya sebentar. Lalu merobeknya menjadi dua."
+   },
+   {
+    "panel": [
+     "A6"
+    ],
+    "mulai": 64.5,
+    "selesai": 69.72,
+    "en": "\"Raka, don't. That's your scarf. You never take it off.\"",
+    "id": "\"Ka, jangan. Itu syalmu. Itu kan nggak pernah kamu lepas.\""
+   },
+   {
+    "panel": [
+     "A7"
+    ],
+    "mulai": 71.4,
+    "selesai": 76.35,
+    "en": "Half for Bayu's hand. The other half he tied back around his own neck.",
+    "id": "Separuh untuk tangan Bayu. Separuh lagi ia ikat kembali di lehernya."
+   },
+   {
+    "panel": [
+     "A7"
+    ],
+    "mulai": 77.75,
+    "selesai": 82.42,
+    "en": "\"So don't you lose it. I'll want it back when all this is over.\"",
+    "id": "\"Makanya jangan sampai hilang. Aku minta lagi nanti, kalau semua ini sudah selesai.\""
+   },
+   {
+    "panel": [
+     "A8"
+    ],
+    "mulai": 83.75,
+    "selesai": 88.38,
+    "en": "Raka lay back on the sand. This was easier to say while looking at the sky.",
+    "id": "Raka berbaring di pasir. Yang ini lebih mudah dikatakan sambil menatap langit."
+   },
+   {
+    "panel": [
+     "A8"
+    ],
+    "mulai": 88.38,
+    "selesai": 94.31,
+    "en": "\"I was cruel to you because you never looked scared.\"",
+    "id": "\"Aku jahat ke kamu karena kamu nggak pernah kelihatan takut.\""
+   },
+   {
+    "panel": [
+     "A8b"
+    ],
+    "mulai": 95.32,
+    "selesai": 98.27,
+    "en": "\"Everybody's scared of failing. I was scared to death.\"",
+    "id": "\"Semua orang takut gagal. Aku takut setengah mati.\""
+   },
+   {
+    "panel": [
+     "A8b"
+    ],
+    "mulai": 99.06,
+    "selesai": 104.06,
+    "en": "\"You'd get amber every single week, and the next day you'd show up again like it was nothing.\"",
+    "id": "\"Kamu dapat amber tiap minggu, dan besoknya datang lagi, seperti nggak ada apa-apa.\""
+   },
+   {
+    "panel": [
+     "A7b"
+    ],
+    "mulai": 105.08,
+    "selesai": 106.86,
+    "en": "Bayu straightened the knot on his hand.",
+    "id": "Bayu merapikan ikatan di tangannya."
+   },
+   {
+    "panel": [
+     "A9"
+    ],
+    "mulai": 108.16,
+    "selesai": 111.7,
+    "en": "\"I'm scared all the time. Why do you think I wear these goggles?\"",
+    "id": "\"Aku takut terus, kok. Makanya aku pakai kacamata ini.\""
+   },
+   {
+    "panel": [
+     "A9"
+    ],
+    "mulai": 113.15,
+    "selesai": 116.91,
+    "en": "Raka laughed until he had to cover his own mouth. Bayu laughed too.",
+    "id": "Raka tertawa, sampai harus menutup mulutnya sendiri. Bayu ikut tertawa."
+   },
+   {
+    "panel": [
+     "AX"
+    ],
+    "mulai": 118.55,
+    "selesai": 125.11,
+    "en": "From somewhere very high above, something saw that point of fire.",
+    "id": "Dari tempat yang sangat tinggi, ada yang melihat titik api itu."
+   },
+   {
+    "panel": [
+     "AX"
+    ],
+    "mulai": 126.52,
+    "selesai": 127.49,
+    "en": "And let it be.",
+    "id": "Dan membiarkannya."
+   }
+  ]
+ }
+}

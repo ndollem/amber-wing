@@ -1,0 +1,90 @@
+{
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Vast and quiet awe, then a shadow. The quoted lines are unguarded and a little hoarse. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The Grand Canyon. Too vast for a single look. <short pause> On its rim stood five people, small as five stones. <short pause> And above the canyon hung the enemy's mothership. As big as a city. <short pause> Cole took off his beret. <short pause> \"My granddad brought me here when I was seven. I threw up on his boots.\" <short pause> \"We lived two hours from here. Used to.\"",
+  "token_masuk": 99,
+  "token_audio": 650,
+  "usd": 0.003949,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003949
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Light and easy at first, as if talking about home. The later quoted lines are eager and slightly uneasy. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Mateo squinted up at the ship's swollen belly. <short pause> \"It looks like a granary. A full one, after the harvest.\" <short pause> The name stuck. <short pause> Sekar drew it in the dirt with a twig. Then she marked three crosses. <short pause> \"If these three go, it'll fall under its own weight.\" <short pause> \"What I don't get is, what's inside? Why is it so heavy?\"",
+  "token_masuk": 106,
+  "token_audio": 583,
+  "usd": 0.003551,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003551
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Short and hard, low voice. No triumph, only decision. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "No one answered. <short pause> Zainab wiped the drawing away with her boot. <short pause> \"Whatever it is, it falls today.\"",
+  "token_masuk": 34,
+  "token_audio": 187,
+  "usd": 0.001139,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.002169
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Bright, fast and breathless with happiness, the whole world celebrating. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "That night, the whole world took to the streets! Church bells. Mosque drums. Firecrackers. Strangers hugging each other. <short pause> The radio needle turned again. And now, every language was saying the same word. <short pause> Victory.",
+  "token_masuk": 54,
+  "token_audio": 346,
+  "usd": 0.002103,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002103
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Glowing and warm. The quoted lines are kind, with a rare small smile. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "In the desert, the squadron lit a fire. Mateo was limping, but he danced. <short pause> And for the first time, Zainab smiled. Just a little. <short pause> \"Today, we won. Go on, celebrate. You've earned it.\"",
+  "token_masuk": 59,
+  "token_audio": 432,
+  "usd": 0.002622,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002622
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Sincere and a little clumsy, warm. The last sentence laughs. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole stood before Bayu, and held out his hand. In front of everyone. Just like the day he had yelled at him. <short pause> \"I said it wrong back then, and I was wrong about you.\" <short pause> \"Anytime you say you're ready, I'm with you.\" <short pause> Bayu shook it. <short pause> \"I'll tell you if I don't understand.\" <short pause> Cole laughed, and pulled him into a hug.",
+  "token_masuk": 107,
+  "token_audio": 604,
+  "usd": 0.003678,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.007535
+ },
+ "penutup-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Slow and curious, stepping away from a party into silence, then very quiet. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Some way from the fire, Sekar searched the Granary's wreck with her flashlight. <short pause> Its beam passed over something. Stopped. Then came back. <long pause> On the sand lay a child's shoe. Just one. Clean. Not burned at all.",
+  "token_masuk": 60,
+  "token_audio": 565,
+  "usd": 0.00342,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00342
+ },
+ "penutup-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Puzzled and small, low voice. The last sentence closes like a lid. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "She looked around her. No houses. No road. Only desert. <short pause> \"What's a shoe doing out here...?\" <long pause> From the fire came the sound of singing. <short pause> Sekar put the shoe in her bag. <short pause> That night, she told no one about it.",
+  "token_masuk": 70,
+  "token_audio": 455,
+  "usd": 0.002765,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002765
+ }
+}

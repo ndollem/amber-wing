@@ -1,0 +1,431 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "S1",
+    "mulai": 0.0
+   },
+   {
+    "kode": "S2",
+    "mulai": 4.81
+   },
+   {
+    "kode": "S3",
+    "mulai": 8.25
+   },
+   {
+    "kode": "S4",
+    "mulai": 21.78
+   },
+   {
+    "kode": "S5",
+    "mulai": 25.53
+   },
+   {
+    "kode": "S6",
+    "mulai": 36.2
+   },
+   {
+    "kode": "S7",
+    "mulai": 38.69
+   },
+   {
+    "kode": "S8",
+    "mulai": 39.9,
+    "perkiraan": true
+   },
+   {
+    "kode": "K1",
+    "mulai": 48.79
+   },
+   {
+    "kode": "K2",
+    "mulai": 52.06
+   },
+   {
+    "kode": "K3",
+    "mulai": 61.82,
+    "perkiraan": true
+   },
+   {
+    "kode": "K4",
+    "mulai": 63.11
+   },
+   {
+    "kode": "K5",
+    "mulai": 70.96
+   },
+   {
+    "kode": "K6",
+    "mulai": 72.14
+   },
+   {
+    "kode": "K7",
+    "mulai": 79.54
+   },
+   {
+    "kode": "K8",
+    "mulai": 84.05
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "S1"
+    ],
+    "mulai": 0.0,
+    "selesai": 3.74,
+    "en": "The shadow moved on, and light came back to the field.",
+    "id": "Bayangan itu bergeser, dan cahaya kembali masuk ke lapangan."
+   },
+   {
+    "panel": [
+     "S2"
+    ],
+    "mulai": 4.81,
+    "selesai": 7.15,
+    "en": "Only now could they see what was above them.",
+    "id": "Baru sekarang terlihat apa yang ada di atas mereka."
+   },
+   {
+    "panel": [
+     "S3"
+    ],
+    "mulai": 8.25,
+    "selesai": 15.23,
+    "en": "It filled the sky, from horizon to horizon. No windows. No sound.",
+    "id": "Benda itu memenuhi langit, dari cakrawala ke cakrawala. Tanpa jendela. Tanpa suara."
+   },
+   {
+    "panel": [
+     "S3"
+    ],
+    "mulai": 16.19,
+    "selesai": 21.0,
+    "en": "It didn't stop. It only passed over, heading for the capital.",
+    "id": "Ia tidak berhenti. Ia cuma lewat, ke arah ibu kota."
+   },
+   {
+    "panel": [
+     "S4"
+    ],
+    "mulai": 21.78,
+    "selesai": 24.73,
+    "en": "No one screamed. That was the strange part.",
+    "id": "Tidak ada yang berteriak. Justru itu yang aneh."
+   },
+   {
+    "panel": [
+     "S5"
+    ],
+    "mulai": 25.53,
+    "selesai": 28.32,
+    "en": "Gilang stared up, his cheeks still wet.",
+    "id": "Gilang mendongak, pipinya masih basah."
+   },
+   {
+    "panel": [
+     "S5"
+    ],
+    "mulai": 29.07,
+    "selesai": 33.88,
+    "en": "\"That's... that's part of the ceremony, right? A surprise for the graduates?\"",
+    "id": "\"Itu... itu bagian dari acara, kan? Kejutan buat wisudawan?\""
+   },
+   {
+    "panel": [
+     "S5"
+    ],
+    "mulai": 34.62,
+    "selesai": 35.34,
+    "en": "No one answered.",
+    "id": "Tidak ada yang menjawab."
+   },
+   {
+    "panel": [
+     "S6"
+    ],
+    "mulai": 36.2,
+    "selesai": 38.18,
+    "en": "Major Wulan was already running for the podium.",
+    "id": "Mayor Wulan sudah berlari ke mimbar."
+   },
+   {
+    "panel": [
+     "S7",
+     "S8"
+    ],
+    "mulai": 38.69,
+    "selesai": 41.07,
+    "en": "She shoved the microphone aside and simply shouted!",
+    "id": "Mikrofonnya ia singkirkan. Ia berteriak saja!"
+   },
+   {
+    "panel": [
+     "S8"
+    ],
+    "mulai": 41.23,
+    "selesai": 45.04,
+    "en": "\"Anyone who can fly, get the jets out of here! Head for the base in the capital!\"",
+    "id": "\"Semua yang bisa terbang, bawa jetnya keluar dari sini! Ke pangkalan ibu kota!\""
+   },
+   {
+    "panel": [
+     "S8"
+    ],
+    "mulai": 45.69,
+    "selesai": 48.44,
+    "en": "\"I won't lose a single plane on the ground. Move!\"",
+    "id": "\"Kita tidak akan kehilangan pesawat di atas tanah. Bergerak!\""
+   },
+   {
+    "panel": [
+     "K1"
+    ],
+    "mulai": 48.79,
+    "selesai": 51.3,
+    "en": "Everyone ran. Everyone but Bayu.",
+    "id": "Semua orang berlari. Cuma Bayu yang tidak."
+   },
+   {
+    "panel": [
+     "K2"
+    ],
+    "mulai": 52.06,
+    "selesai": 55.08,
+    "en": "In his hand was a red folder, stamped FAILED.",
+    "id": "Di tangannya ada map merah, bertuliskan GUGUR."
+   },
+   {
+    "panel": [
+     "K2"
+    ],
+    "mulai": 56.29,
+    "selesai": 58.04,
+    "en": "\"Major, I failed, remember? I'm not cleared to...\"",
+    "id": "\"Mayor, saya kan sudah gugur. Saya belum boleh...\""
+   },
+   {
+    "panel": [
+     "K2",
+     "K3"
+    ],
+    "mulai": 58.98,
+    "selesai": 62.77,
+    "en": "Major Wulan tore the folder in two. She didn't even blink.",
+    "id": "Mayor Wulan merobek map itu menjadi dua. Tanpa berkedip."
+   },
+   {
+    "panel": [
+     "K4"
+    ],
+    "mulai": 63.11,
+    "selesai": 67.25,
+    "en": "\"Your grade can wait. You're the one who brought Raka down out of that storm, aren't you?\"",
+    "id": "\"Nilaimu bisa menyusul. Kamu yang membawa Raka turun dari badai kemarin, bukan?\""
+   },
+   {
+    "panel": [
+     "K4"
+    ],
+    "mulai": 67.91,
+    "selesai": 70.3,
+    "en": "She pressed the key to a jet against Bayu's chest.",
+    "id": "Ia menekan kunci sebuah jet ke dada Bayu."
+   },
+   {
+    "panel": [
+     "K5"
+    ],
+    "mulai": 70.96,
+    "selesai": 71.73,
+    "en": "\"Get them there.\"",
+    "id": "\"Bawa mereka sampai ke sana.\""
+   },
+   {
+    "panel": [
+     "K6"
+    ],
+    "mulai": 72.14,
+    "selesai": 75.02,
+    "en": "Raka ran past, and clapped Bayu on the shoulder.",
+    "id": "Raka lewat sambil berlari, dan menepuk bahu Bayu."
+   },
+   {
+    "panel": [
+     "K6"
+    ],
+    "mulai": 75.7,
+    "selesai": 78.87,
+    "en": "The same clap as on the first day. But not so hard this time.",
+    "id": "Tepukan yang sama dengan hari pertama. Tapi kali ini tidak keras."
+   },
+   {
+    "panel": [
+     "K7"
+    ],
+    "mulai": 79.54,
+    "selesai": 83.05,
+    "en": "\"Come on, Karam. This time you get one without a flat tire.\"",
+    "id": "\"Ayo, Karam. Kali ini kamu dapat pesawat yang rodanya nggak kempis.\""
+   },
+   {
+    "panel": [
+     "K8"
+    ],
+    "mulai": 84.05,
+    "selesai": 87.03,
+    "en": "Four jets took off. The same way that thing had gone.",
+    "id": "Empat jet lepas landas. Ke arah yang sama dengan benda itu."
+   }
+  ]
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "L1",
+    "mulai": 0.0
+   },
+   {
+    "kode": "L2",
+    "mulai": 11.45
+   },
+   {
+    "kode": "L3",
+    "mulai": 23.62
+   },
+   {
+    "kode": "L4",
+    "mulai": 31.01
+   },
+   {
+    "kode": "L5",
+    "mulai": 33.31,
+    "perkiraan": true
+   },
+   {
+    "kode": "L6",
+    "mulai": 39.35
+   },
+   {
+    "kode": "L7",
+    "mulai": 43.64
+   },
+   {
+    "kode": "L8",
+    "mulai": 53.7
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "L1"
+    ],
+    "mulai": 0.0,
+    "selesai": 5.5,
+    "en": "Three jets flew away from the city. The fourth was not there.",
+    "id": "Tiga jet terbang menjauh dari kota. Yang keempat tidak ada."
+   },
+   {
+    "panel": [
+     "L1"
+    ],
+    "mulai": 6.63,
+    "selesai": 10.63,
+    "en": "But in the formation, they still left room for him.",
+    "id": "Tapi di barisan itu, tempatnya masih mereka sisakan."
+   },
+   {
+    "panel": [
+     "L2"
+    ],
+    "mulai": 11.45,
+    "selesai": 18.07,
+    "en": "Behind them the whole city glowed, like a giant lantern beside the sea.",
+    "id": "Di belakang mereka, seluruh kota menyala, seperti lentera raksasa di tepi laut."
+   },
+   {
+    "panel": [
+     "L2"
+    ],
+    "mulai": 18.99,
+    "selesai": 22.43,
+    "en": "It was beautiful. And no one dared to say so.",
+    "id": "Indah sekali. Dan tidak ada yang berani mengatakannya."
+   },
+   {
+    "panel": [
+     "L3"
+    ],
+    "mulai": 23.62,
+    "selesai": 26.09,
+    "en": "Togar stared at the empty place beside him.",
+    "id": "Togar menatap tempat kosong di sebelahnya."
+   },
+   {
+    "panel": [
+     "L3"
+    ],
+    "mulai": 26.66,
+    "selesai": 30.46,
+    "en": "\"What do we tell the others? He was still cracking jokes a minute ago...\"",
+    "id": "\"Kita bilang apa ke yang lain? Dia tadi masih ngajak bercanda...\""
+   },
+   {
+    "panel": [
+     "L4",
+     "L5"
+    ],
+    "mulai": 31.01,
+    "selesai": 33.97,
+    "en": "Raka didn't answer. He switched off his camera.",
+    "id": "Raka tidak menjawab. Ia mematikan kameranya."
+   },
+   {
+    "panel": [
+     "L5"
+    ],
+    "mulai": 34.69,
+    "selesai": 37.96,
+    "en": "All they could hear was his breathing, catching in his throat.",
+    "id": "Yang terdengar cuma napasnya, tertahan-tahan."
+   },
+   {
+    "panel": [
+     "L6"
+    ],
+    "mulai": 39.35,
+    "selesai": 42.18,
+    "en": "Bayu looked back, one more time.",
+    "id": "Bayu menoleh ke belakang, sekali lagi."
+   },
+   {
+    "panel": [
+     "L7"
+    ],
+    "mulai": 43.64,
+    "selesai": 49.57,
+    "en": "In the glass of his cockpit, the reflection of the city pulsed. Very slowly.",
+    "id": "Di kaca kokpitnya, pantulan kota itu berdenyut. Pelan sekali."
+   },
+   {
+    "panel": [
+     "L7"
+    ],
+    "mulai": 50.76,
+    "selesai": 51.89,
+    "en": "Then once more.",
+    "id": "Lalu sekali lagi."
+   },
+   {
+    "panel": [
+     "L8"
+    ],
+    "mulai": 53.7,
+    "selesai": 55.83,
+    "en": "He thought it was the tears in his eyes.",
+    "id": "Ia mengira itu matanya yang basah."
+   }
+  ]
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "prolog-en-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "That night, the sea was raging. <short pause> Water crept up onto the deck and carried off a child's shoe. Just the one. <short pause> Strangely, the old radio on the wall was still playing. Such a calm song, as if there were no storm outside. <short pause> \"The sea will keep a name, the wind will bring it...\"",
+  "token_masuk": 80,
+  "token_audio": 555,
+  "usd": 0.00337,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00337
+ },
+ "prolog-en-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, unhurried storytelling with quiet tension and natural pauses. Quoted lines shift only slightly in tone.",
+  "teks": "In a corner of the deck, a mother tied her child to her own body with her shawl. Wrapped twice, then knotted. <short pause> \"Come here, hold on to me tight. Don't let go, all right? Whatever happens.\" <short pause> Then the ship tilted... ...and the sea stood up before them like a wall.",
+  "token_masuk": 74,
+  "token_audio": 589,
+  "usd": 0.003571,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003571
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Hushed awe at something impossibly large. Quiet voice, steady pace, the sentences keep moving. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The shadow moved on, and light came back to the field. <short pause> Only now could they see what was above them. <short pause> It filled the sky, from horizon to horizon. No windows. No sound. <short pause> It didn't stop. It only passed over, heading for the capital.",
+  "token_masuk": 68,
+  "token_audio": 530,
+  "usd": 0.003214,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003214
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Uneasy stillness. The quoted line is small and hopeful, almost a plea. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "No one screamed. That was the strange part. <short pause> Gilang stared up, his cheeks still wet. <short pause> \"That's... that's part of the ceremony, right? A surprise for the graduates?\" <long pause> No one answered.",
+  "token_masuk": 58,
+  "token_audio": 344,
+  "usd": 0.002093,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002093
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Sudden alarm. Fast and commanding, short breaths, a strong voice that never yells. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Major Wulan was already running for the podium. She shoved the microphone aside and simply shouted! <short pause> \"Anyone who can fly, get the jets out of here! Head for the base in the capital!\" <short pause> \"I won't lose a single plane on the ground. Move!\"",
+  "token_masuk": 64,
+  "token_audio": 313,
+  "usd": 0.00191,
+  "rekaman_ke": 3,
+  "usd_semua_rekaman": 0.005748
+ },
+ "pembuka-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Rushed and tense. The quoted line is polite and lost. The ending is dry and final. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Everyone ran. Everyone but Bayu. In his hand was a red folder, stamped FAILED. <short pause> \"Major, I failed, remember? I'm not cleared to...\" <short pause> Major Wulan tore the folder in two. She didn't even blink.",
+  "token_masuk": 61,
+  "token_audio": 351,
+  "usd": 0.002136,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.004206
+ },
+ "pembuka-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Firm and fast, with trust hidden underneath. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "\"Your grade can wait. You're the one who brought Raka down out of that storm, aren't you?\" <short pause> She pressed the key to a jet against Bayu's chest. <short pause> \"Get them there.\"",
+  "token_masuk": 54,
+  "token_audio": 217,
+  "usd": 0.001329,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001329
+ },
+ "pembuka-p06a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A brief brotherly warmth in the middle of the hurry. Brisk, with a light tease in the quoted line. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Raka ran past, and clapped Bayu on the shoulder. The same clap as on the first day. But not so hard this time. <short pause> \"Come on, Karam. This time you get one without a flat tire.\"",
+  "token_masuk": 52,
+  "token_audio": 286,
+  "usd": 0.001742,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001742
+ },
+ "pembuka-p06b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quick and driving, full of energy, with an uneasy edge on the last words. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Four jets took off. The same way that thing had gone.",
+  "token_masuk": 14,
+  "token_audio": 79,
+  "usd": 0.000481,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.000481
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Numb and hollow after a disaster. Low and unhurried, never drowsy. The beauty is spoken as if ashamed of it. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Three jets flew away from the city. The fourth was not there. <short pause> But in the formation, they still left room for him. <short pause> Behind them the whole city glowed, like a giant lantern beside the sea. <short pause> It was beautiful. And no one dared to say so.",
+  "token_masuk": 67,
+  "token_audio": 562,
+  "usd": 0.003406,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003406
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and lost. The quoted line is small and bewildered. Afterwards very still. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Togar stared at the empty place beside him. <short pause> \"What do we tell the others? He was still cracking jokes a minute ago...\" <long pause> Raka didn't answer. He switched off his camera. <short pause> All they could hear was his breathing, catching in his throat.",
+  "token_masuk": 67,
+  "token_audio": 364,
+  "usd": 0.002217,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.004608
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Almost a whisper, slow but clear, with quiet wonder and held-back tears. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu looked back, one more time. <short pause> In the glass of his cockpit, the reflection of the city pulsed. Very slowly. <long pause> Then once more. <short pause> He thought it was the tears in his eyes.",
+  "token_masuk": 53,
+  "token_audio": 419,
+  "usd": 0.00254,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00254
+ }
+}

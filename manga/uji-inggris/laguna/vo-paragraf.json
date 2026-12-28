@@ -1,0 +1,37 @@
+{
+ "potongan": [
+  {
+   "berkas": "laguna-en-p05",
+   "cutscene": "laguna",
+   "panel": [
+    "B5"
+   ],
+   "gaya": "Whispered and close. The first quoted line is confused. After a real silence, the second is soft, almost to himself. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "\"What are they doing? It's like... I don't even know what it's like.\" <short pause> For a long time, Bayu didn't answer. <long pause> \"Like they're afraid of waking someone up.\"",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 12
+  },
+  {
+   "berkas": "laguna-en-p06",
+   "cutscene": "laguna",
+   "panel": [
+    "B6"
+   ],
+   "gaya": "A low, hushed speaking voice, voiced and clear, not a breathy whisper. Very slow, as if holding the breath, each sentence a little softer. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "The hand went still. <short pause> The figure turned. Straight toward the ledge. <short pause> It had no face. <long pause> It didn't attack. It only looked at them. For a very long time.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 13
+  },
+  {
+   "berkas": "laguna-en-p07",
+   "cutscene": "laguna",
+   "panel": [
+    "B7"
+   ],
+   "gaya": "Sudden shock. Very fast and breathless, almost no gaps between sentences, rising to the end. The quoted line is terrified and rushed, never yelling. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Then, behind the village, the sea rose up! <short pause> One ship. Five. Dozens! Rising from the water. All of them facing the same way. <short pause> \"That's the way to the academy. Karam, they're all headed for the academy!\"",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 15
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Abu",
+   "emosi": "mendesak",
+   "gaya": "Tight and hurried, racing the clock. Short breaths, brisk pace, facts and no drama. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Ash fell like rain over the academy. The lights were out. The hall with the grade board was already half golden. <short pause> Hundreds of young cadets lined up for the ships. Some were still in pajamas. Togar carried two at once!",
+   "jeda_sesudah": 0.25,
+   "kira_kira_detik": 15
+  },
+  {
+   "berkas": "pembuka-p02",
+   "cutscene": "pembuka",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Nama yang dicoret",
+   "emosi": "tegas, takut tersembunyi",
+   "gaya": "Brisk and stern. In the very last sentence the fear underneath slips out. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Raka and Bayu ran down the dock. At the end, Major Wulan was crossing out names, one by one. <short pause> \"You're two hours late. I'd already crossed your names out.\" <short pause> \"...Don't you ever make me cross your names out again.\"",
+   "jeda_sesudah": 0.35,
+   "kira_kira_detik": 16,
+   "lafal": {
+    "Wulan": "Woolaan"
+   }
+  },
+  {
+   "berkas": "pembuka-p03a",
+   "cutscene": "pembuka",
+   "panel": [
+    "B3a"
+   ],
+   "judul": "Empat puluh menit",
+   "emosi": "terengah",
+   "gaya": "Breathless and urgent, very fast, restrained. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "\"They're coming, Major. All of them. Half an hour, at most.\" <short pause> Three ships, and only half full.",
+   "jeda_sesudah": 0.5,
+   "kira_kira_detik": 7
+  },
+  {
+   "berkas": "pembuka-p03b",
+   "cutscene": "pembuka",
+   "panel": [
+    "B3b"
+   ],
+   "judul": "Empat puluh menit",
+   "emosi": "teguh",
+   "gaya": "Suddenly still and steady. The first quoted line is grave. The last one is light-hearted and sure. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "For the first time, Major Wulan lowered her clipboard. <short pause> \"I need forty minutes. I won't order you to do it.\" <short pause> Raka had already turned toward his jet. <short pause> \"You don't have to, Major. Karam never waits for orders anyway.\"",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 16,
+   "lafal": {
+    "Wulan": "Woolaan"
+   }
+  },
+  {
+   "berkas": "pembuka-p04",
+   "cutscene": "pembuka",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Yang dititipkan",
+   "emosi": "lembut, tertahan",
+   "gaya": "Tender and held back, slower, as if watching a farewell from far away. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Beside his jet, Raka took something off his chest. He placed it in Sekar's palm, and folded her fingers closed over it. <short pause> He said something. Sekar shook her head. <long pause> Raka ruffled her hair. Then he climbed into the cockpit.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 17
+  },
+  {
+   "berkas": "penutup-p01",
+   "cutscene": "penutup",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Satu terpal",
+   "emosi": "lelah",
+   "gaya": "Exhausted quiet, plain words, low voice, clear and never drowsy. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Night, on the deck of an aircraft carrier. The children slept in a row, under one tarp. <short pause> Togar had covered his face with Gilang's cap. <short pause> On the horizon, the academy island glowed golden. Smaller, and smaller.",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 18
+  },
+  {
+   "berkas": "penutup-p02",
+   "cutscene": "penutup",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Lencana elang",
+   "emosi": "menahan duka",
+   "gaya": "Restrained grief. The quoted words are repeated carefully, like a promise being kept. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Sekar stood beside Bayu, and opened her hand. The eagle-wing badge. <short pause> \"He asked me to give you this. He said, 'Tell Karam it's not a gift, it's a loan.'\" <short pause> \"'I'll be back for it someday.'\"",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 17,
+   "lafal": {
+    "Karam": "Kaarahm"
+   }
+  },
+  {
+   "berkas": "penutup-p03",
+   "cutscene": "penutup",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Peniti",
+   "emosi": "berbisik",
+   "gaya": "Barely above a whisper, tender and clear. Each small action has its weight. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu's hand rose. Then fell again. <short pause> From under his goggles, a single drop ran down to his chin. <short pause> In the end it was Sekar who pinned it on, above the pocket with the photo. Her hands shook. <short pause> It took three tries before the pin went in.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 20
+  },
+  {
+   "berkas": "penutup-p04",
+   "cutscene": "penutup",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Cincin",
+   "emosi": "rapuh",
+   "gaya": "Fragile and very quiet. The first quoted line is almost inaudible. The second is kind and unsure. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "\"Just now, before we lost him... he said he saw the ring.\" <short pause> Sekar leaned her head against Bayu's arm. <short pause> \"People say all kinds of things, Bayu... when it's the end.\" <short pause> Bayu shook his head, ever so slightly. But he didn't argue.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 20
+  },
+  {
+   "berkas": "penutup-p05",
+   "cutscene": "penutup",
+   "panel": [
+    "B5"
+   ],
+   "judul": "Satu nama",
+   "emosi": "hening, tepat",
+   "gaya": "Very slow, low and quiet, almost holding the breath. A long silence when the pen stops. Weight on the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Not far away, Major Wulan came to one name on her list. <short pause> Her pen touched the paper, and stopped. <long pause> Then she capped the pen. She did not cross out the name.",
+   "jeda_sesudah": 1.2,
+   "kira_kira_detik": 18,
+   "lafal": {
+    "Wulan": "Woolaan"
+   }
+  },
+  {
+   "berkas": "penutup-p06",
+   "cutscene": "penutup",
+   "panel": [
+    "B6"
+   ],
+   "judul": "Surat pengantar",
+   "emosi": "kering, resmi",
+   "gaya": "Dry and formal, a commander hiding her care. The last sentence softens only slightly. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "\"Every air force is being brought together.\" <short pause> \"There's a squadron that takes anyone their own country has doubts about.\" <short pause> \"I'll write you a letter. And I'm leaving your grade exactly as it is.\"",
+   "jeda_sesudah": 1.3,
+   "kira_kira_detik": 17
+  },
+  {
+   "berkas": "penutup-p07",
+   "cutscene": "penutup",
+   "panel": [
+    "B7"
+   ],
+   "judul": "Lampu yang tetap menyala",
+   "emosi": "misterius, berharap",
+   "gaya": "Hushed and mysterious, slow and clear. The final sentence is a quiet promise. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "In the dark academy, inside that golden layer, the grade board still hung on the wall. <short pause> Twenty green lights went out, one by one. <short pause> Bayu's red light flickered too. But it did not go out. <long pause> It turned amber. And it kept on shining.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 26
+  }
+ ]
+}

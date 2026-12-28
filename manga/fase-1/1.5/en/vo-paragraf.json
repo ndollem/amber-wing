@@ -1,0 +1,240 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01_L1P1-L1P5",
+   "cutscene": "pembuka",
+   "panel": [
+    "L1P1",
+    "L1P2",
+    "L1P3",
+    "L1P4",
+    "L1P5"
+   ],
+   "teks": "The day of the final exam. Before the mirror, Raka's father straightened his collar. <short pause> One hole tighter than it should be. <short pause> \"Every senior commander is in the stands today.\" <short pause> \"I've already told them you're the best we have, so don't embarrass me.\" <short pause> \"Ready, Dad. I won't let you down.\"",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 22
+  },
+  {
+   "berkas": "pembuka-p02_L1P6-L1P9",
+   "cutscene": "pembuka",
+   "panel": [
+    "L1P6",
+    "L1P7",
+    "L1P8",
+    "L1P9"
+   ],
+   "teks": "His father stepped back to check the result. As one checks an object. <short pause> \"When we're in uniform, you call me Marshal.\" <short pause> The door closed. Raka's smile lasted two more seconds in the mirror, then it was gone. <short pause> He loosened his collar. Then he tightened it again.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 16
+  },
+  {
+   "berkas": "pembuka-p03_L2P1-L2P2",
+   "cutscene": "pembuka",
+   "panel": [
+    "L2P1",
+    "L2P2"
+   ],
+   "teks": "In the hangar, Gilang climbed down from a jet, slipping a pair of pliers in his pocket. <short pause> <laugh> \"All set. Around gate three, Karam's engine will cough and cut out for a bit. I can't wait to see his face.\"",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 12,
+   "lafal": {
+    "Karam": "Kaarahm"
+   }
+  },
+  {
+   "berkas": "pembuka-p04_L2P3-L2P5",
+   "cutscene": "pembuka",
+   "panel": [
+    "L2P3",
+    "L2P4",
+    "L2P5"
+   ],
+   "teks": "Togar wasn't laughing. He held a sheet of paper, and read it for the third time. <short pause> \"Lang... you haven't seen the notice board, have you? They swapped the plane numbers this morning.\" <short pause> \"That's the one Raka's flying.\"",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 14
+  },
+  {
+   "berkas": "pembuka-p05_L2P6-L2P8",
+   "cutscene": "pembuka",
+   "panel": [
+    "L2P6",
+    "L2P7",
+    "L2P8"
+   ],
+   "teks": "The laugh was still on Gilang's mouth. It had already left his eyes. <short pause> Behind them, the jet began to move. Raka was inside. <short pause> Gilang ran after it, screaming. The engines swallowed every word.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 15
+  },
+  {
+   "berkas": "penutup-1-p01_L3P1-L3P4",
+   "cutscene": "penutup-1",
+   "panel": [
+    "L3P1",
+    "L3P2",
+    "L3P3",
+    "L3P4"
+   ],
+   "teks": "Two jets landed in the rain. Both of them smoking. <short pause> Raka climbed down, took two steps, and his knees gave way. <short pause> Bayu ran to him. <short pause> He knelt down too, instead of standing over him. For a moment they were just two shadows, the same size.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 16
+  },
+  {
+   "berkas": "penutup-1-p02_L3P5-L3P10",
+   "cutscene": "penutup-1",
+   "panel": [
+    "L3P5",
+    "L3P6",
+    "L3P7",
+    "L3P8",
+    "L3P9",
+    "L3P10"
+   ],
+   "teks": "<breath> \"You had two gates left, Karam. You were green.\" <short pause> \"Now you've failed, and it's because of me.\" <short pause> Bayu picked the red scarf out of the water and wrung it out. <short pause> Then he put it back around Raka's neck. Crooked, a mess. <short pause> \"I can take the exam again, Raka. Come on, let's get inside. You're shaking.\" <short pause> Raka looked at that hand for a long time. Then he took it.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 24
+  },
+  {
+   "berkas": "penutup-1-p03_L4P1-L4P1",
+   "cutscene": "penutup-1",
+   "panel": [
+    "L4P1"
+   ],
+   "teks": "That night, an old cap dripped on an empty bench.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 4
+  },
+  {
+   "berkas": "penutup-1-p04_L4P2-L4P2",
+   "cutscene": "penutup-1",
+   "panel": [
+    "L4P2"
+   ],
+   "teks": "The wash bucket was full of rain.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 3
+  },
+  {
+   "berkas": "penutup-1-p05_L4P3-L4P3",
+   "cutscene": "penutup-1",
+   "panel": [
+    "L4P3"
+   ],
+   "teks": "And on the scoreboard, twenty green lamps. One red.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 5
+  },
+  {
+   "berkas": "penutup-2-p01_L4P4-L4P7",
+   "cutscene": "penutup-2",
+   "panel": [
+    "L4P4",
+    "L4P5",
+    "L4P6",
+    "L4P7"
+   ],
+   "teks": "The next day, the graduation ceremony. The rows of cadets were perfectly straight. <short pause> Bayu stood at the very back, with those who had failed. Sekar was beside him, her uniform buttoned wrong. <short pause> Raka stepped up to the podium. He opened his speech, looked at it, and folded it again. <short pause> \"This piece of paper says I'm this year's top graduate.\"",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 21
+  },
+  {
+   "berkas": "penutup-2-p02_L4P8-L5P1",
+   "cutscene": "penutup-2",
+   "panel": [
+    "L4P8",
+    "L4P9",
+    "L5P1"
+   ],
+   "teks": "\"Everyone on this field knows that isn't true. So do I.\" <short pause> The applause stopped, not all at once. In the front row, Gilang lowered his head. <short pause> <breath> \"Since day one we made Karam's life hell, and I let it happen. Yesterday we sabotaged his plane.\"",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 17
+  },
+  {
+   "berkas": "penutup-2-p03_L5P2-L5P5",
+   "cutscene": "penutup-2",
+   "panel": [
+    "L5P2",
+    "L5P3",
+    "L5P4",
+    "L5P5"
+   ],
+   "teks": "\"Only it turned out I was the one flying it.\" <short pause> Major Wulan stared straight ahead. Her eyes were shining. <short pause> \"Karam knew all of that when he turned around. He knew it would cost him everything.\" <short pause> \"And he still came to get me.\"",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 15,
+   "lafal": {
+    "Wulan": "Woolaan"
+   }
+  },
+  {
+   "berkas": "penutup-2-p04_L5P6-L5P8",
+   "cutscene": "penutup-2",
+   "panel": [
+    "L5P6",
+    "L5P7",
+    "L5P8"
+   ],
+   "teks": "\"That's enough, Raka. Come down from there.\" <short pause> Raka's hand went up to that collar, always too tight, and undid the button. <short pause> <breath> \"I'm sorry, Dad. Not this time.\"",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 11
+  },
+  {
+   "berkas": "penutup-2-p05_L5P9-L6P2",
+   "cutscene": "penutup-2",
+   "panel": [
+    "L5P9",
+    "L5P10",
+    "L6P1",
+    "L6P2"
+   ],
+   "teks": "He laid the top graduate's ribbon on the podium, and stepped down. <short pause> The cadets stepped aside to let him through. <short pause> Those boots that once stood like pillars stopped in front of Bayu's. <short pause> \"If anyone deserves a salute today, he's standing right there at the back. Salute, for Karam!\"",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 21
+  },
+  {
+   "berkas": "penutup-2-p06_L6P3-L6P4",
+   "cutscene": "penutup-2",
+   "panel": [
+    "L6P3",
+    "L6P4"
+   ],
+   "teks": "Togar saluted. Then Gilang, in tears. Then Major Wulan. <short pause> \"Karam! Karam! Karam!\"",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 6,
+   "lafal": {
+    "Wulan": "Woolaan"
+   }
+  },
+  {
+   "berkas": "penutup-2-p07_L6P5-L6P6",
+   "cutscene": "penutup-2",
+   "panel": [
+    "L6P5",
+    "L6P6"
+   ],
+   "teks": "Sekar elbowed him, laughing. Her cheeks were wet. <short pause> Slowly, Bayu returned the salute.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 5
+  },
+  {
+   "berkas": "penutup-2-p08_L6P7-L6P8",
+   "cutscene": "penutup-2",
+   "panel": [
+    "L6P7",
+    "L6P8"
+   ],
+   "teks": "Raka smiled. Then the smile was gone. <short pause> The shouting stopped. The wind died. One by one, every face looked up.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 7
+  },
+  {
+   "berkas": "penutup-2-p09_L6P9-L6P10",
+   "cutscene": "penutup-2",
+   "panel": [
+    "L6P9",
+    "L6P10"
+   ],
+   "teks": "\"Bayu... look up. That's not a cloud, is it?\" <short pause> A shadow crept across the field, swallowing row after row.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 9
+  }
+ ]
+}

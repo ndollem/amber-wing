@@ -1,0 +1,79 @@
+{
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and honest. The quoted lines are simple and halting, without self-pity. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole took out a photo. Himself and another pilot, laughing, arms around each other. <short pause> \"That's Danny. My wingman.\" <short pause> \"I gave him a call, he said 'copy', but his radio was shot and he hadn't heard me right.\" <short pause> \"He didn't want to look dumb in front of me.\"",
+  "token_masuk": 81,
+  "token_audio": 501,
+  "usd": 0.003047,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003047
+ },
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Deadpan and wry, playful timing, treating a leaking roof as the most important thing in the room. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The banks of the Nile, midday. Rain dripped through the tent roof, right onto the middle of the table. <short pause> On either side sat a delegation. One from upstream, one from downstream. Both getting wet. <short pause> And neither would move a chair. Because that would mean giving in.",
+  "token_masuk": 66,
+  "token_audio": 502,
+  "usd": 0.003045,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003045
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Teasing between friends, light and quick, a smile in the voice. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Outside, the squadron waited, sharing a single tarp. <short pause> \"World's ending, and they're fighting over who gets guarded first.\" <short pause> \"You mean like when you fought Karam over the top bunk?\" <short pause> Cole was about to answer, then thought better of it. <short pause> Bayu pretended to cough, to hide his laugh. It didn't work.",
+  "token_masuk": 88,
+  "token_audio": 507,
+  "usd": 0.003086,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003086
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Unhurried and sly. The quoted line is simple, wise and friendly. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Mateo came in with a pot of tea. Without being asked, he pulled the table aside. Just half a meter. <short pause> Now the rain fell on the floor. <short pause> Both delegations stared at the dry table. Then at each other. <short pause> \"Water never asks whose river it is. Sugar?\"",
+  "token_masuk": 70,
+  "token_audio": 495,
+  "usd": 0.003005,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003005
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Soft and content by the fire, noticing small things with affection. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The rain had stopped. This time, they sat close together around the fire. <short pause> Wet clothes hung from the gun barrels of Cole's jet. And Cole let them. <short pause> Hana was teaching Mateo to fold a bird out of map paper. <short pause> Zainab listened to them, with her eyes closed.",
+  "token_masuk": 73,
+  "token_audio": 496,
+  "usd": 0.003012,
+  "rekaman_ke": 3,
+  "usd_semua_rekaman": 0.008994
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet understanding arriving slowly. The quoted line is a gentle gift. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The wood popped in the fire. <short pause> Now Bayu understood. That shovel, thrown down. That red face. All of it. <short pause> He gave the photo back, with both hands. <short pause> \"I'm sure he was glad to be flying with you.\"",
+  "token_masuk": 63,
+  "token_audio": 452,
+  "usd": 0.002743,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002743
+ },
+ "penutup-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A careful question and a tender answer, low and warm, settling like embers. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole nodded at the eagle badge on Bayu's chest. <short pause> \"Whose is that?\" <short pause> \"My big brother's. It's only a loan.\" <long pause> The two of them sat there, until the fire was only embers.",
+  "token_masuk": 60,
+  "token_audio": 334,
+  "usd": 0.002034,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002034
+ }
+}

@@ -1,0 +1,425 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "K1",
+    "mulai": 0.28
+   },
+   {
+    "kode": "K2",
+    "mulai": 9.95
+   },
+   {
+    "kode": "K3",
+    "mulai": 18.38
+   },
+   {
+    "kode": "K4",
+    "mulai": 25.77
+   },
+   {
+    "kode": "K5",
+    "mulai": 36.13
+   },
+   {
+    "kode": "K6",
+    "mulai": 40.16
+   },
+   {
+    "kode": "K7",
+    "mulai": 50.61
+   },
+   {
+    "kode": "K8",
+    "mulai": 56.42
+   },
+   {
+    "kode": "L1",
+    "mulai": 70.11
+   },
+   {
+    "kode": "L2",
+    "mulai": 75.02
+   },
+   {
+    "kode": "L3",
+    "mulai": 87.96
+   },
+   {
+    "kode": "L4",
+    "mulai": 97.97
+   },
+   {
+    "kode": "L5",
+    "mulai": 106.23
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "K1"
+    ],
+    "mulai": 0.28,
+    "selesai": 3.16,
+    "en": "Before dawn, at the foot of the mountain.",
+    "id": "Belum fajar, di kaki gunung."
+   },
+   {
+    "panel": [
+     "K1"
+    ],
+    "mulai": 3.97,
+    "selesai": 9.06,
+    "en": "A village road had become a runway, lit by oil lamps and flashlights.",
+    "id": "Sebuah jalan desa dijadikan landasan, diterangi lampu minyak dan senter."
+   },
+   {
+    "panel": [
+     "K2"
+    ],
+    "mulai": 9.95,
+    "selesai": 17.45,
+    "en": "Hundreds waited in line, with bags, rolled mattresses, chicken cages. No one pushed.",
+    "id": "Ratusan orang antre, dengan tas, kasur gulung, kandang ayam. Tidak ada yang mendorong."
+   },
+   {
+    "panel": [
+     "K3"
+    ],
+    "mulai": 18.38,
+    "selesai": 23.38,
+    "en": "A little girl hugged a jar. Inside it was one small fish.",
+    "id": "Seorang anak perempuan memeluk toples. Di dalamnya, seekor ikan kecil."
+   },
+   {
+    "panel": [
+     "K4"
+    ],
+    "mulai": 25.77,
+    "selesai": 32.82,
+    "en": "Raka sat on the wheel of his jet. His coffee was cold, his eyes swollen.",
+    "id": "Raka duduk di atas ban jetnya. Kopinya dingin, matanya bengkak."
+   },
+   {
+    "panel": [
+     "K4"
+    ],
+    "mulai": 33.72,
+    "selesai": 35.26,
+    "en": "Beside him was Gilang's helmet.",
+    "id": "Di sebelahnya, helm Gilang."
+   },
+   {
+    "panel": [
+     "K5"
+    ],
+    "mulai": 36.13,
+    "selesai": 39.16,
+    "en": "Bayu saw it, and chose to sit on the ground.",
+    "id": "Bayu melihat helm itu. Ia memilih duduk di tanah."
+   },
+   {
+    "panel": [
+     "K6"
+    ],
+    "mulai": 40.16,
+    "selesai": 46.57,
+    "en": "\"Three years he followed me around. Did everything I told him to, and plenty I didn't.\"",
+    "id": "\"Tiga tahun dia ikut aku terus. Semua yang aku suruh, dia kerjakan. Yang nggak aku suruh juga.\""
+   },
+   {
+    "panel": [
+     "K6"
+    ],
+    "mulai": 46.57,
+    "selesai": 49.67,
+    "en": "\"I never once asked what he wanted.\"",
+    "id": "\"Aku nggak pernah tanya dia maunya apa.\""
+   },
+   {
+    "panel": [
+     "K7"
+    ],
+    "mulai": 50.61,
+    "selesai": 54.6,
+    "en": "Bayu took the cold cup, and swapped it for his own, still hot.",
+    "id": "Bayu mengambil gelas dingin itu, dan menukarnya dengan miliknya yang masih panas."
+   },
+   {
+    "panel": [
+     "K8"
+    ],
+    "mulai": 56.42,
+    "selesai": 60.94,
+    "en": "\"He got to see his mother last night, Raka. She waved to him. I saw it.\"",
+    "id": "\"Tadi malam dia sempat ketemu ibunya, Ka. Beliau melambai. Aku lihat sendiri.\""
+   },
+   {
+    "panel": [
+     "K8"
+    ],
+    "mulai": 63.21,
+    "selesai": 69.39,
+    "en": "Raka nodded. Again and again, quickly. So he wouldn't have to speak.",
+    "id": "Raka mengangguk. Berkali-kali, cepat. Supaya ia tidak perlu bicara."
+   },
+   {
+    "panel": [
+     "L1"
+    ],
+    "mulai": 70.11,
+    "selesai": 74.37,
+    "en": "Then something fell inside the transport plane. A long scolding followed.",
+    "id": "Lalu, dari arah pesawat angkut, sesuatu jatuh. Disusul omelan panjang."
+   },
+   {
+    "panel": [
+     "L2"
+    ],
+    "mulai": 75.02,
+    "selesai": 78.8,
+    "en": "Sekar climbed down, dragging a toolbox bigger than she was.",
+    "id": "Sekar turun, menyeret kotak alat yang lebih besar dari badannya."
+   },
+   {
+    "panel": [
+     "L2"
+    ],
+    "mulai": 79.7,
+    "selesai": 83.71,
+    "en": "\"Before you ask: yes, I'm coming along, and no, you can't stop me.\"",
+    "id": "\"Sebelum kalian tanya: ya, aku ikut terbang, dan nggak, aku nggak mau dilarang.\""
+   },
+   {
+    "panel": [
+     "L2"
+    ],
+    "mulai": 84.58,
+    "selesai": 87.07,
+    "en": "\"Engine two only runs if I'm the one yelling at it.\"",
+    "id": "\"Mesin nomor dua cuma mau hidup kalau aku yang marahi.\""
+   },
+   {
+    "panel": [
+     "L3"
+    ],
+    "mulai": 87.96,
+    "selesai": 94.1,
+    "en": "At the plane's door, Captain Laras counted her passengers, touching their heads one by one.",
+    "id": "Di pintu pesawat, Kapten Laras menghitung penumpangnya, dengan menyentuh kepala mereka satu per satu."
+   },
+   {
+    "panel": [
+     "L3"
+    ],
+    "mulai": 94.89,
+    "selesai": 97.33,
+    "en": "\"One hundred twelve, one hundred thirteen...\"",
+    "id": "\"Seratus dua belas, seratus tiga belas...\""
+   },
+   {
+    "panel": [
+     "L4"
+    ],
+    "mulai": 97.97,
+    "selesai": 100.88,
+    "en": "\"You're our escort? You're all just kids.\"",
+    "id": "\"Kalian yang mengawal? Masih muda-muda begini?\""
+   },
+   {
+    "panel": [
+     "L4"
+    ],
+    "mulai": 101.85,
+    "selesai": 105.39,
+    "en": "\"Oh well. Eat your breakfast first, then be heroes.\"",
+    "id": "\"Ya sudah. Sarapan dulu, baru jadi pahlawan.\""
+   },
+   {
+    "panel": [
+     "L5"
+    ],
+    "mulai": 106.23,
+    "selesai": 108.6,
+    "en": "Beyond the crater, the sky was growing light.",
+    "id": "Di balik kawah, langit mulai terang."
+   }
+  ]
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "L6",
+    "mulai": 0.0
+   },
+   {
+    "kode": "L7",
+    "mulai": 9.46
+   },
+   {
+    "kode": "L8",
+    "mulai": 14.49
+   },
+   {
+    "kode": "I1",
+    "mulai": 21.38
+   },
+   {
+    "kode": "I2",
+    "mulai": 30.16
+   },
+   {
+    "kode": "I3",
+    "mulai": 35.29
+   },
+   {
+    "kode": "I4",
+    "mulai": 40.27
+   },
+   {
+    "kode": "I5",
+    "mulai": 45.03
+   },
+   {
+    "kode": "I4b",
+    "mulai": 52.59
+   },
+   {
+    "kode": "I6",
+    "mulai": 58.69
+   },
+   {
+    "kode": "I7",
+    "mulai": 63.66
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "L6"
+    ],
+    "mulai": 0.0,
+    "selesai": 5.7,
+    "en": "That afternoon, in a grassy field near the sea, the refugees stepped down.",
+    "id": "Siang itu, di lapangan rumput dekat laut, para pengungsi turun."
+   },
+   {
+    "panel": [
+     "L6"
+    ],
+    "mulai": 6.44,
+    "selesai": 8.34,
+    "en": "Some knelt and kissed the ground.",
+    "id": "Ada yang berlutut, dan mencium tanah."
+   },
+   {
+    "panel": [
+     "L7"
+    ],
+    "mulai": 9.46,
+    "selesai": 13.6,
+    "en": "The girl with the jar found Bayu, leaning against his jet's wheel.",
+    "id": "Anak perempuan dengan toples itu menemukan Bayu, bersandar di roda jetnya."
+   },
+   {
+    "panel": [
+     "L8"
+    ],
+    "mulai": 14.49,
+    "selesai": 17.4,
+    "en": "She studied those round goggles for a long time.",
+    "id": "Lama ia mengamati kacamata bulat itu."
+   },
+   {
+    "panel": [
+     "L8"
+    ],
+    "mulai": 18.22,
+    "selesai": 20.34,
+    "en": "And there she was. Two of her.",
+    "id": "Di sana ada dirinya sendiri. Dua."
+   },
+   {
+    "panel": [
+     "I1"
+    ],
+    "mulai": 21.38,
+    "selesai": 22.71,
+    "en": "She held out her jar.",
+    "id": "Ia menyodorkan toplesnya."
+   },
+   {
+    "panel": [
+     "I1"
+    ],
+    "mulai": 23.44,
+    "selesai": 29.56,
+    "en": "\"Are you hiding behind those goggles, mister? My fish does that too when he's scared. It's okay.\"",
+    "id": "\"Om sembunyi di balik kacamata itu, ya? Ikanku juga begitu kalau takut. Nggak apa-apa, kok.\""
+   },
+   {
+    "panel": [
+     "I2"
+    ],
+    "mulai": 30.16,
+    "selesai": 34.64,
+    "en": "Bayu tapped the glass, gently. The fish swam closer.",
+    "id": "Bayu mengetuk kaca itu, pelan. Ikannya mendekat."
+   },
+   {
+    "panel": [
+     "I3"
+    ],
+    "mulai": 35.29,
+    "selesai": 38.96,
+    "en": "And for the first time since the capital, Bayu laughed.",
+    "id": "Dan untuk pertama kalinya sejak ibu kota, Bayu tertawa."
+   },
+   {
+    "panel": [
+     "I4"
+    ],
+    "mulai": 40.27,
+    "selesai": 43.98,
+    "en": "A few steps away, Raka and Sekar weren't laughing.",
+    "id": "Beberapa langkah dari situ, Raka dan Sekar tidak ikut tertawa."
+   },
+   {
+    "panel": [
+     "I5"
+    ],
+    "mulai": 45.03,
+    "selesai": 52.06,
+    "en": "Sekar held a drawing of the enemy's flight paths. So many lines. All of them met at one point.",
+    "id": "Sekar memegang gambar arah terbang musuh. Garisnya banyak sekali. Semuanya bertemu di satu titik."
+   },
+   {
+    "panel": [
+     "I4b"
+    ],
+    "mulai": 52.59,
+    "selesai": 57.7,
+    "en": "\"Don't tell anyone about this drawing yet. Especially not my father's people.\"",
+    "id": "\"Jangan bilang siapa-siapa dulu soal gambar ini. Terutama ke orang-orangnya Ayah.\""
+   },
+   {
+    "panel": [
+     "I6"
+    ],
+    "mulai": 58.69,
+    "selesai": 62.59,
+    "en": "Sekar folded the paper very small, and slipped it into her shoe.",
+    "id": "Sekar melipat kertas itu, kecil sekali, dan menyelipkannya ke sepatu."
+   },
+   {
+    "panel": [
+     "I7"
+    ],
+    "mulai": 63.66,
+    "selesai": 65.5,
+    "en": "\"Raka... why only him?\"",
+    "id": "\"Ka... kenapa cuma dia?\""
+   }
+  ]
+ }
+}

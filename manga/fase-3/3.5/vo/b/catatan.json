@@ -1,0 +1,79 @@
+{
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and honest. The quoted lines are simple and halting, without self-pity. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole mengeluarkan sebuah foto. Ia dan seorang pilot lain, tertawa, saling merangkul. <short pause> \"Danny. Rekan sayapku.\" <short pause> \"Aku kasih aba-aba, dia jawab 'copy', padahal radionya rusak dan dia nggak dengar jelas.\" <short pause> \"Dia nggak mau kelihatan bodoh di depanku.\"",
+  "token_masuk": 78,
+  "token_audio": 524,
+  "usd": 0.003183,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003183
+ },
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Deadpan and wry, playful timing, treating a leaking roof as the most important thing in the room. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Tepi Sungai Nil, siang hari. Hujan menetes dari atap tenda, tepat ke tengah meja. <short pause> Di kiri dan kanannya duduk dua delegasi. Satu dari hulu, satu dari hilir. Dua-duanya kehujanan. <short pause> Dan dua-duanya tidak mau menggeser kursi. Karena itu berarti mengalah.",
+  "token_masuk": 78,
+  "token_audio": 588,
+  "usd": 0.003567,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003567
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Teasing between friends, light and quick, a smile in the voice. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di luar, skuadron itu menunggu, berbagi satu terpal. <short pause> \"Dunia mau kiamat, dan mereka ribut soal siapa yang dijaga duluan.\" <short pause> \"Seperti waktu kamu ribut sama Karam soal ranjang atas?\" <short pause> Cole mau menjawab, lalu tidak jadi. <short pause> Bayu pura-pura batuk, supaya tidak ketahuan tertawa. Tidak berhasil.",
+  "token_masuk": 90,
+  "token_audio": 491,
+  "usd": 0.002991,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.005808
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Unhurried and sly. The quoted line is simple, wise and friendly. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Mateo masuk membawa panci teh. Tanpa diminta, ia menarik meja itu. Setengah meter saja. <short pause> Sekarang hujannya jatuh ke lantai. <short pause> Kedua delegasi menatap meja yang kering. Lalu saling menatap. <short pause> \"Air nggak pernah tanya sungainya punya siapa. Pakai gula?\"",
+  "token_masuk": 70,
+  "token_audio": 544,
+  "usd": 0.003299,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003299
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Soft and content by the fire, noticing small things with affection. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Hujan sudah berhenti. Kali ini, mereka duduk rapat mengelilingi api. <short pause> Pakaian basah dijemur di laras senapan jet Cole. Dan Cole membiarkannya. <short pause> Hana mengajari Mateo melipat burung dari kertas peta. <short pause> Zainab mendengarkan mereka, sambil memejamkan mata.",
+  "token_masuk": 77,
+  "token_audio": 530,
+  "usd": 0.003219,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003219
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet understanding arriving slowly. The quoted line is a gentle gift. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Kayu di api meletup. <short pause> Sekarang Bayu mengerti. Sekop yang dilempar itu. Wajah yang merah itu. Semuanya. <short pause> Ia mengembalikan foto itu, dengan dua tangan. <short pause> \"Dia pasti senang terbang sama kamu.\"",
+  "token_masuk": 62,
+  "token_audio": 418,
+  "usd": 0.002539,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002539
+ },
+ "penutup-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A careful question and a tender answer, low and warm, settling like embers. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole menunjuk lencana elang di dada Bayu. <short pause> \"Yang itu punya siapa?\" <short pause> \"Kakakku. Cuma dipinjamkan.\" <long pause> Mereka berdua duduk di sana, sampai apinya tinggal bara.",
+  "token_masuk": 56,
+  "token_audio": 322,
+  "usd": 0.00196,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00196
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Tepat di tengah",
+   "emosi": "jenaka, datar",
+   "gaya": "Deadpan and wry, playful timing, treating a leaking roof as the most important thing in the room. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "The banks of the Nile, midday. Rain dripped through the tent roof, right onto the middle of the table. <short pause> On either side sat a delegation. One from upstream, one from downstream. Both getting wet. <short pause> And neither would move a chair. Because that would mean giving in.",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 20,
+   "baris": [
+    {
+     "id": "Tepi Sungai Nil, siang hari. Hujan menetes dari atap tenda, tepat ke tengah meja.",
+     "en": "The banks of the Nile, midday. Rain dripped through the tent roof, right onto the middle of the table."
+    },
+    {
+     "id": "Di kiri dan kanannya duduk dua delegasi. Satu dari hulu, satu dari hilir. Dua-duanya kehujanan.",
+     "en": "On either side sat a delegation. One from upstream, one from downstream. Both getting wet."
+    },
+    {
+     "id": "Dan dua-duanya tidak mau menggeser kursi. Karena itu berarti mengalah.",
+     "en": "And neither would move a chair. Because that would mean giving in."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p02",
+   "cutscene": "pembuka",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Satu terpal",
+   "emosi": "saling menggoda",
+   "gaya": "Teasing between friends, light and quick, a smile in the voice. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Outside, the squadron waited, sharing a single tarp. <short pause> \"World's ending, and they're fighting over who gets guarded first.\" <short pause> \"You mean like when you fought Karam over the top bunk?\" <short pause> Cole was about to answer, then thought better of it. <short pause> Bayu pretended to cough, to hide his laugh. It didn't work.",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 23,
+   "baris": [
+    {
+     "id": "Di luar, skuadron itu menunggu, berbagi satu terpal.",
+     "en": "Outside, the squadron waited, sharing a single tarp."
+    },
+    {
+     "id": "\"Dunia mau kiamat, dan mereka ribut soal siapa yang dijaga duluan.\"",
+     "en": "\"World's ending, and they're fighting over who gets guarded first.\""
+    },
+    {
+     "id": "\"Seperti waktu kamu ribut sama Karam soal ranjang atas?\"",
+     "en": "\"You mean like when you fought Karam over the top bunk?\""
+    },
+    {
+     "id": "Cole mau menjawab, lalu tidak jadi.",
+     "en": "Cole was about to answer, then thought better of it."
+    },
+    {
+     "id": "Bayu pura-pura batuk, supaya tidak ketahuan tertawa. Tidak berhasil.",
+     "en": "Bayu pretended to cough, to hide his laugh. It didn't work."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p03",
+   "cutscene": "pembuka",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Setengah meter",
+   "emosi": "santai, cerdik",
+   "gaya": "Unhurried and sly. The quoted line is simple, wise and friendly. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Mateo came in with a pot of tea. Without being asked, he pulled the table aside. Just half a meter. <short pause> Now the rain fell on the floor. <short pause> Both delegations stared at the dry table. Then at each other. <short pause> \"Water never asks whose river it is. Sugar?\"",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 19,
+   "baris": [
+    {
+     "id": "Mateo masuk membawa panci teh. Tanpa diminta, ia menarik meja itu. Setengah meter saja.",
+     "en": "Mateo came in with a pot of tea. Without being asked, he pulled the table aside. Just half a meter."
+    },
+    {
+     "id": "Sekarang hujannya jatuh ke lantai.",
+     "en": "Now the rain fell on the floor."
+    },
+    {
+     "id": "Kedua delegasi menatap meja yang kering. Lalu saling menatap.",
+     "en": "Both delegations stared at the dry table. Then at each other."
+    },
+    {
+     "id": "\"Air nggak pernah tanya sungainya punya siapa. Pakai gula?\"",
+     "en": "\"Water never asks whose river it is. Sugar?\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p01",
+   "cutscene": "penutup",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Duduk rapat",
+   "emosi": "nyaman",
+   "gaya": "Soft and content by the fire, noticing small things with affection. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "The rain had stopped. This time, they sat close together around the fire. <short pause> Wet clothes hung from the gun barrels of Cole's jet. And Cole let them. <short pause> Hana was teaching Mateo to fold a bird out of map paper. <short pause> Zainab listened to them, with her eyes closed.",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 21,
+   "baris": [
+    {
+     "id": "Hujan sudah berhenti. Kali ini, mereka duduk rapat mengelilingi api.",
+     "en": "The rain had stopped. This time, they sat close together around the fire."
+    },
+    {
+     "id": "Pakaian basah dijemur di laras senapan jet Cole. Dan Cole membiarkannya.",
+     "en": "Wet clothes hung from the gun barrels of Cole's jet. And Cole let them."
+    },
+    {
+     "id": "Hana mengajari Mateo melipat burung dari kertas peta.",
+     "en": "Hana was teaching Mateo to fold a bird out of map paper."
+    },
+    {
+     "id": "Zainab mendengarkan mereka, sambil memejamkan mata.",
+     "en": "Zainab listened to them, with her eyes closed."
+    }
+   ],
+   "lafal": {
+    "Zainab": "Zynahb"
+   }
+  },
+  {
+   "berkas": "penutup-p02",
+   "cutscene": "penutup",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Rekan sayap",
+   "emosi": "jujur, terbata",
+   "gaya": "Quiet and honest. The quoted lines are simple and halting, without self-pity. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Cole took out a photo. Himself and another pilot, laughing, arms around each other. <short pause> \"That's Danny. My wingman.\" <short pause> \"I gave him a call, he said 'copy', but his radio was shot and he hadn't heard me right.\" <short pause> \"He didn't want to look dumb in front of me.\"",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 22,
+   "baris": [
+    {
+     "id": "Cole mengeluarkan sebuah foto. Ia dan seorang pilot lain, tertawa, saling merangkul.",
+     "en": "Cole took out a photo. Himself and another pilot, laughing, arms around each other."
+    },
+    {
+     "id": "\"Danny. Rekan sayapku.\"",
+     "en": "\"That's Danny. My wingman.\""
+    },
+    {
+     "id": "\"Aku kasih aba-aba, dia jawab 'copy', padahal radionya rusak dan dia nggak dengar jelas.\"",
+     "en": "\"I gave him a call, he said 'copy', but his radio was shot and he hadn't heard me right.\""
+    },
+    {
+     "id": "\"Dia nggak mau kelihatan bodoh di depanku.\"",
+     "en": "\"He didn't want to look dumb in front of me.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p03",
+   "cutscene": "penutup",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Dua tangan",
+   "emosi": "mengerti",
+   "gaya": "Quiet understanding arriving slowly. The quoted line is a gentle gift. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "The wood popped in the fire. <short pause> Now Bayu understood. That shovel, thrown down. That red face. All of it. <short pause> He gave the photo back, with both hands. <short pause> \"I'm sure he was glad to be flying with you.\"",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 18,
+   "baris": [
+    {
+     "id": "Kayu di api meletup.",
+     "en": "The wood popped in the fire."
+    },
+    {
+     "id": "Sekarang Bayu mengerti. Sekop yang dilempar itu. Wajah yang merah itu. Semuanya.",
+     "en": "Now Bayu understood. That shovel, thrown down. That red face. All of it."
+    },
+    {
+     "id": "Ia mengembalikan foto itu, dengan dua tangan.",
+     "en": "He gave the photo back, with both hands."
+    },
+    {
+     "id": "\"Dia pasti senang terbang sama kamu.\"",
+     "en": "\"I'm sure he was glad to be flying with you.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p04",
+   "cutscene": "penutup",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Cuma dipinjamkan",
+   "emosi": "lembut",
+   "gaya": "A careful question and a tender answer, low and warm, settling like embers. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Cole nodded at the eagle badge on Bayu's chest. <short pause> \"Whose is that?\" <short pause> \"My big brother's. It's only a loan.\" <long pause> The two of them sat there, until the fire was only embers.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 14,
+   "baris": [
+    {
+     "id": "Cole menunjuk lencana elang di dada Bayu.",
+     "en": "Cole nodded at the eagle badge on Bayu's chest."
+    },
+    {
+     "id": "\"Yang itu punya siapa?\"",
+     "en": "\"Whose is that?\""
+    },
+    {
+     "id": "\"Kakakku. Cuma dipinjamkan.\"",
+     "en": "\"My big brother's. It's only a loan.\""
+    },
+    {
+     "id": "Mereka berdua duduk di sana, sampai apinya tinggal bara.",
+     "en": "The two of them sat there, until the fire was only embers."
+    }
+   ]
+  }
+ ]
+}

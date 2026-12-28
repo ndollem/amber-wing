@@ -1,0 +1,121 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Landasan desa",
+   "emosi": "hening, hormat",
+   "gaya": "Soft and respectful, cold dawn air in the voice. Calm, natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Before dawn, at the foot of the mountain. A village road had become a runway, lit by oil lamps and flashlights. <short pause> Hundreds waited in line, with bags, rolled mattresses, chicken cages. No one pushed. <short pause> A little girl hugged a jar. Inside it was one small fish.",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 22
+  },
+  {
+   "berkas": "pembuka-p02",
+   "cutscene": "pembuka",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Helm Gilang",
+   "emosi": "menyesal",
+   "gaya": "Tired sadness in a low voice. The quoted lines are full of regret, spoken half to himself. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Raka sat on the wheel of his jet. His coffee was cold, his eyes swollen. Beside him was Gilang's helmet. <short pause> Bayu saw it, and chose to sit on the ground. <short pause> \"Three years he followed me around. Did everything I told him to, and plenty I didn't.\" <short pause> \"I never once asked what he wanted.\"",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 27
+  },
+  {
+   "berkas": "pembuka-p03",
+   "cutscene": "pembuka",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Gelas yang ditukar",
+   "emosi": "lembut",
+   "gaya": "Gentle and plain, a friend's kindness without pity. Natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu took the cold cup, and swapped it for his own, still hot. <short pause> \"He got to see his mother last night, Raka. She waved to him. I saw it.\" <short pause> Raka nodded. Again and again, quickly. So he wouldn't have to speak.",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 19
+  },
+  {
+   "berkas": "pembuka-p04",
+   "cutscene": "pembuka",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Sekar",
+   "emosi": "lucu",
+   "gaya": "Sudden lively energy and light humour. The quoted lines are out of breath, stubborn, funny without trying. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Then something fell inside the transport plane. A long scolding followed. <short pause> Sekar climbed down, dragging a toolbox bigger than she was. <short pause> \"Before you ask: yes, I'm coming along, and no, you can't stop me.\" <short pause> \"Engine two only runs if I'm the one yelling at it.\"",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 24
+  },
+  {
+   "berkas": "pembuka-p05",
+   "cutscene": "pembuka",
+   "panel": [
+    "B5"
+   ],
+   "judul": "Kapten Laras",
+   "emosi": "keibuan",
+   "gaya": "Warm and brisk. The quoted lines are motherly and teasing. Ends with a small lift of hope. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "At the plane's door, Captain Laras counted her passengers, touching their heads one by one. <short pause> \"One hundred twelve, one hundred thirteen...\" \"You're our escort? You're all just kids.\" <short pause> \"Oh well. Eat your breakfast first, then be heroes.\" <short pause> Beyond the crater, the sky was growing light.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 22
+  },
+  {
+   "berkas": "penutup-p01",
+   "cutscene": "penutup",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Dua bayangan",
+   "emosi": "ringan, ingin tahu",
+   "gaya": "Light and gently curious, as if seen through a child's eyes. Easy pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "That afternoon, in a grassy field near the sea, the refugees stepped down. Some knelt and kissed the ground. <short pause> The girl with the jar found Bayu, leaning against his jet's wheel. <short pause> She studied those round goggles for a long time. And there she was. Two of her.",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 22
+  },
+  {
+   "berkas": "penutup-p02",
+   "cutscene": "penutup",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Tawa pertama",
+   "emosi": "hangat",
+   "gaya": "Warm and tender. The child's quoted line is serious and kind. A smile in the voice on the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "She held out her jar. <short pause> \"Are you hiding behind those goggles, mister? My fish does that too when he's scared. It's okay.\" <short pause> Bayu tapped the glass, gently. The fish swam closer. <short pause> And for the first time since the capital, Bayu laughed.",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 19
+  },
+  {
+   "berkas": "penutup-p03a",
+   "cutscene": "penutup",
+   "panel": [
+    "B3a"
+   ],
+   "judul": "Satu titik",
+   "emosi": "waswas",
+   "gaya": "Quiet worry in a low voice, watchful, steady pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "A few steps away, Raka and Sekar weren't laughing. <short pause> Sekar held a drawing of the enemy's flight paths. So many lines. All of them met at one point.",
+   "jeda_sesudah": 0.5,
+   "kira_kira_detik": 12
+  },
+  {
+   "berkas": "penutup-p03b",
+   "cutscene": "penutup",
+   "panel": [
+    "B3b"
+   ],
+   "judul": "Satu titik",
+   "emosi": "berbisik",
+   "gaya": "A worried whisper, close and clear. The last question hangs unanswered. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "\"Don't tell anyone about this drawing yet. Especially not my father's people.\" <short pause> Sekar folded the paper very small, and slipped it into her shoe. <short pause> \"Raka... why only him?\"",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 15
+  }
+ ]
+}

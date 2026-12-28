@@ -1,0 +1,86 @@
+{
+ "potongan": [
+  {
+   "berkas": "prolog-p01_L1P1-L1P4",
+   "cutscene": "prolog",
+   "panel": [
+    "L1P1",
+    "L1P2",
+    "L1P3",
+    "L1P4"
+   ],
+   "teks": "That night, the sea was raging. <short pause> Water crept up onto the deck and carried off a child's shoe. Just the one. <short pause> Strangely, the old radio on the wall was still playing. Such a calm song, as if there were no storm outside. <short pause> \"The sea will keep a name, the wind will bring it...\"",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 20
+  },
+  {
+   "berkas": "prolog-p02_L1P5-L1P8",
+   "cutscene": "prolog",
+   "panel": [
+    "L1P5",
+    "L1P6",
+    "L1P7",
+    "L1P8"
+   ],
+   "teks": "In a corner of the deck, a mother tied her child to her own body with her shawl. Wrapped twice, then knotted. <short pause> \"Come here, hold on to me tight. Don't let go, all right? Whatever happens.\" <short pause> Then the ship tilted... ...and the sea stood up before them like a wall.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 20
+  },
+  {
+   "berkas": "prolog-p03_L1P9-L2P1",
+   "cutscene": "prolog",
+   "panel": [
+    "L1P9",
+    "L2P1"
+   ],
+   "teks": "<breath> They floated. One arm around her child, the other gripping a plank. <short pause> Each time the child's head went under, the storm vanished. Silence.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 10
+  },
+  {
+   "berkas": "prolog-p04_L2P2-L2P3",
+   "cutscene": "prolog",
+   "panel": [
+    "L2P2",
+    "L2P3"
+   ],
+   "teks": "Then he came up, and it all roared back. <short pause> Far beneath his feet, where it should have been darkest, <short pause> there was light.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 10
+  },
+  {
+   "berkas": "prolog-p05_L2P4-L2P7",
+   "cutscene": "prolog",
+   "panel": [
+    "L2P4",
+    "L2P5",
+    "L2P6",
+    "L2P7"
+   ],
+   "teks": "\"Mama... why is the sea glowing?\" <short pause> She pulled his head to her chest. \"It's all right, don't look over there. Just look at me. Look at me.\" <short pause> The ship's lights went out. Now there was only that glow. <short pause> Then a bright ring appeared around the two of them, and began to close. So slowly. Almost politely.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 21
+  },
+  {
+   "berkas": "prolog-p06_L2P8-L2P9",
+   "cutscene": "prolog",
+   "panel": [
+    "L2P8",
+    "L2P9"
+   ],
+   "teks": "Her fingers, which had been trembling, were still now. She whispered. <short pause> \"Be still, little one. I'm right here.\"",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 7
+  },
+  {
+   "berkas": "prolog-p07_L2P10-L2P10",
+   "cutscene": "prolog",
+   "panel": [
+    "L2P10"
+   ],
+   "teks": "The ship's radio could still be heard. Farther away... and farther... and then...",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 5
+  }
+ ]
+}
