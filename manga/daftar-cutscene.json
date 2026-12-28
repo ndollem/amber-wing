@@ -14877,7 +14877,7 @@
       {
        "mulai": 2.23,
        "id": "Tapi jauh di utara, lembah tempat nenek Hana tinggal menyala keemasan.",
-       "en": "But far to the north, the valley where Hana's grandmother lived was glowing gold."
+       "en": "But far to the north, the valley that was home to Hana's grandmother was glowing gold."
       }
      ]
     },
@@ -14889,7 +14889,7 @@
       {
        "mulai": 9.32,
        "id": "Tapi jauh di utara, lembah tempat nenek Hana tinggal menyala keemasan.",
-       "en": "But far to the north, the valley where Hana's grandmother lived was glowing gold."
+       "en": "But far to the north, the valley that was home to Hana's grandmother was glowing gold."
       }
      ]
     },
@@ -15815,7 +15815,15 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-3/3.4/lapisan/UC-L-jet.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-3/3.4/lapisan/UC-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.4/lapisan/UC-L-orang.png",
      "ada": true
     },
     {
@@ -15919,7 +15927,7 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-3/3.4/lapisan/peta-UC-L-latar.png",
+     "berkas": "manga/fase-3/3.4/lapisan/peta-UC-L-orang.png",
      "ada": true
     }
    ]

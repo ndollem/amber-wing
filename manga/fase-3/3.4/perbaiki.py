@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Perbaikan halaman 3.4 lewat kode. Pakai: python3 manga/fase-3/3.4/perbaiki.py -> halaman-subuh-gabungan.png dan halaman-sektor-gabungan.png; file asli CX tidak diubah.
-subuh(): gelang Zainab di pergelangan kiri (panel 4), kotak penerjemah Bayu dari belakang (panel 6), langit kilas balik krem hangat (panel 9), dan kerudung utuh di sisi kiri kepala Zainab, tanpa kotak (panel 11).
+subuh(): gelang Zainab di pergelangan kiri (panel 4), kotak penerjemah Bayu dari belakang (panel 6), langit kilas balik krem hangat (panel 9), dan kerudung utuh di sisi kiri kepala Zainab, tanpa kotak (panel 11), dan Rajawali dari model yang disetujui menggantikan burung raksasa (panel 12).
 sektor(): kerudung Zainab utuh di sisi kirinya, lengan kanan Bayu tanpa pita dan kain merah (panel 1), langit malam ungu hangat di luar hanggar (panel 3), warna tangan Zainab sama dengan wajahnya (panel 4), dan satu jam tangan Cole (panel 10)."""
 import importlib.util, os, sys
 import numpy as np
@@ -9,7 +9,19 @@ D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [f'{D}/../../gera
 s = importlib.util.spec_from_file_location('perbaiki33', f'{D}/../3.3/perbaiki.py'); p3 = importlib.util.module_from_spec(s); s.loader.exec_module(p3)
 from bantu import isi_bintik, rendah, YY, XX
 Kuas, daerah, gemuk = p3.Kuas, p3.daerah, p3.gemuk; NAVY = (22, 20, 46)
-def subuh():
+def rajawali(a, x, y):
+    """Rajawali dari model 3D yang disetujui (rajawali-terbang.png, dirender dari bawah), diberi warna senja, cahaya tepi, dan garis luar seperti tokoh di panelnya. Mengembalikan gambar dan topengnya"""
+    r = np.array(Image.open(f'{D}/rajawali-terbang.png').convert('RGBA')); h, w = r.shape[:2]; m = np.zeros((1024, 1536), bool); g = np.zeros((1024, 1536, 3)); Y, X = np.nonzero(r[..., 3] > 0); ok = (Y + y >= 0) & (X + x >= 0) & (Y + y < 1024) & (X + x < 1536); Y, X = Y[ok], X[ok]; m[Y + y, X + x] = True; g[Y + y, X + x] = r[Y, X, :3]
+    for _ in range(2): tepi_ = m & ~(np.roll(m, 1, 0) & np.roll(m, -1, 0) & np.roll(m, 1, 1) & np.roll(m, -1, 1)); m &= ~(tepi_ & (g.sum(2) > 200) & gemuk(m & (g.sum(2) < 130), 1))  # tepi pucat di luar garis modelnya dibuang
+    b = a.astype(float); lum = g.mean(2, keepdims=True); hangat = g * np.array((1.02, .84, .82)) + np.array((10, 2, 14)); hangat = np.where(lum > 175, hangat * np.array((.93, .98, .98)), hangat); b[m] = np.clip(hangat * (1 + .012 * (((YY // 2 + XX // 2) % 2)[..., None] * 2 - 1)), 0, 255)[m]
+    kanan = m & ~np.roll(m, -3, 1); bawah = m & ~np.roll(m, -3, 0); tepi = (np.roll(kanan, -1, 1) | np.roll(bawah, -1, 0)) & m & (lum[..., 0] > 60); b[tepi] = b[tepi] * .35 + np.array((255, 176, 84)) * .65; luar = gemuk(m, 1) & ~m; b[luar] = NAVY; return np.clip(b, 0, 255).astype(np.uint8), m | luar
+def langit_uc(a):
+    """panel 12 tanpa burung raksasanya: langit senja diteruskan dari sisi kanan panel, dengan awan yang warnanya sama"""
+    f = a.astype(int); burung = daerah([(1100, 828), (1364, 828), (1384, 841), (1400, 840), (1418, 846), (1430, 862), (1452, 864), (1466, 876), (1468, 904), (1456, 902), (1446, 899), (1420, 908), (1380, 918), (1352, 924), (1344, 952), (1332, 976), (1314, 974), (1312, 950), (1296, 952), (1284, 946), (1258, 946), (1244, 952), (1214, 956), (1190, 948), (1174, 956), (1140, 954), (1112, 936)]); orang = daerah([(1178, 1004), (1180, 978), (1190, 968), (1188, 958), (1194, 950), (1204, 948), (1214, 951), (1219, 964), (1224, 976), (1230, 1004)]) | daerah([(1246, 1004), (1246, 980), (1256, 970), (1256, 958), (1262, 948), (1272, 944), (1284, 948), (1290, 962), (1300, 976), (1304, 1004)]); panel = daerah([(1141, 830), (1520, 830), (1520, 1007), (1094, 1007)]); m = burung & ~orang & panel & (YY > 832)
+    cerah = lambda y0, y1, x0, x1: np.median(a[y0:y1, x0:x1].reshape(-1, 3), 0); titik_ = np.array([cerah(834, 842, 1440, 1500), cerah(866, 876, 1476, 1512), cerah(888, 898, 1476, 1500), cerah(912, 922, 1360, 1400), cerah(944, 952, 1310, 1340)]); w = np.stack([np.interp(YY, [838, 871, 893, 917, 948], titik_[:, i]) for i in range(3)], -1)
+    r = np.random.default_rng(8); import cv2; n = sum(cv2.resize(r.random((int(180 / (12 / 2 ** i)) + 3, int(440 / (60 / 2 ** i)) + 3)).astype(np.float32), (440, 180), interpolation=cv2.INTER_CUBIC) * .5 ** i for i in range(4)); n = (n - n.min()) / np.ptp(n); N = np.zeros((1024, 1536)); N[830:1010, 1090:1530] = n; awan = N * np.clip((1352 - XX) / 40., 0, 1) > .60 + (((YY // 2 + XX // 2) % 2) * .02); awan_ = cerah(930, 945, 1420, 1450); w = np.where(awan[..., None], w * .35 + awan_ * .65, w); c = a.copy(); c[m] = np.clip(w * (1 + .014 * (((YY // 2 + XX // 2) % 2)[..., None] * 2 - 1)), 0, 255)[m]; return c
+PESAWAT = (1151, 845)  # sudut kiri atas Rajawali di halaman
+def subuh(pesawat=True):
     a = np.array(Image.open(f'{D}/halaman-subuh.png').convert('RGB')); asal = a.copy(); f = asal.astype(int); emas = [(136, 74, 34), (246, 196, 66), (255, 238, 130)]
     # panel 4: pergelangan kanan tanpa gelang, lalu dua gelang di pergelangan kiri
     z = daerah([(519, 480), (524, 470), (534, 460), (548, 454), (562, 453), (572, 462), (577, 470), (577, 475), (584, 483), (566, 483), (548, 492), (541, 506), (536, 510), (528, 506), (526, 494), (520, 490)]); kulit = daerah([(490, 425), (548, 425), (556, 450), (525, 468), (500, 455)]) & (f[..., 0] > 190) & (f[..., 2] < 120); a[z] = isi_bintik(asal, z, kulit, 14, kulit)[z]
@@ -29,7 +41,11 @@ def subuh():
     # panel 11: ini sisi kiri kepalanya, jadi kotaknya hilang dan lipatan kerudungnya menyambung
     z = daerah([(1023, 922), (1025, 905), (1028, 893), (1034, 889), (1042, 888), (1056, 892), (1067, 897), (1068, 906), (1063, 924), (1060, 934), (1046, 940), (1028, 932)]); muka = daerah([(985, 860), (1030, 890), (1020, 930), (985, 950)]) & (f[..., 0] > 150) & (f[..., 0] < 200); kain = gemuk(z, 14) & ~gemuk(z, 1) & (r > 195) & (g > 105) & (b < 90) & (XX > 1024)
     tepi = np.interp(YY, [886, 896, 906, 916, 926, 936, 942], [1038, 1037.4, 1036, 1033.6, 1031, 1028.6, 1027.4]); q = z & (XX < tepi); a[q] = isi_bintik(asal, z, muka, 12, muka)[q]; q = z & (XX >= tepi); a[q] = isi_bintik(asal, z, kain, 12, kain)[q]
-    K = Kuas(a, (1012, 876, 1082, 950)); K.garis([(1036.6, 882), (1038.4, 890), (1037.6, 900), (1035, 912), (1031.6, 924), (1028.8, 936), (1027.6, 942)], NAVY, 3.4); lipat = (62, 32, 44); K.garis([(1055.6, 884), (1056.4, 893), (1055.4, 905), (1052, 918), (1048, 930), (1044.4, 940)], lipat, 3); K.garis([(1066, 884), (1066.6, 896), (1065.6, 908), (1062, 922), (1057, 934), (1053, 942)], lipat, 3); K.jadi(); return a
+    K = Kuas(a, (1012, 876, 1082, 950)); K.garis([(1036.6, 882), (1038.4, 890), (1037.6, 900), (1035, 912), (1031.6, 924), (1028.8, 936), (1027.6, 942)], NAVY, 3.4); lipat = (62, 32, 44); K.garis([(1055.6, 884), (1056.4, 893), (1055.4, 905), (1052, 918), (1048, 930), (1044.4, 940)], lipat, 3); K.garis([(1066, 884), (1066.6, 896), (1065.6, 908), (1062, 922), (1057, 934), (1053, 942)], lipat, 3); K.jadi()
+    # panel 12: Rajawali yang disetujui, bukan burung sungguhan
+    a = langit_uc(a)
+    if pesawat: panel = daerah([(1144, 833), (1517, 833), (1517, 1004), (1100, 1004)]); orang = (YY > 944) & (XX > 1176) & (XX < 1306); b, m = rajawali(a, *PESAWAT); m &= panel & ~orang; a[m] = b[m]
+    return a
 def sektor():
     a = np.array(Image.open(f'{D}/halaman-sektor.png').convert('RGB')); asal = a.copy(); f = asal.astype(int); r, g, b = f[..., 0], f[..., 1], f[..., 2]
     # panel 1: yang terlihat sisi kiri kepala Zainab
