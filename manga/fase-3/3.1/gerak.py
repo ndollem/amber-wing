@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Gerak misi 3.1 "Siap". G = geladak, T = tenda, F = api unggun. Pakai: python3 manga/fase-3/3.1/gerak.py -> gerak-geladak.json, gerak-tenda.json, dan gerak-api.json
-Titik dalam pixel halaman; waktu T dari vo/tenda.mp3, waktu F dari vo/penutup.mp3. gerak-api.json sengaja tanpa "suara": ia paruh kedua penutup dan menunggu halaman menggali salju. gerak-geladak.json juga tanpa "suara": ia paruh pertama pembuka dan menunggu halaman kapten."""
+"""Gerak misi 3.1 "Siap". G = geladak dan K = kapten (pembuka), T = tenda, L = gali dan F = api unggun (penutup). Pakai: python3 manga/fase-3/3.1/gerak.py -> gerak-buka.json, gerak-tenda.json, dan gerak-tutup.json
+Titik dalam pixel halaman. Waktu G dan K dari vo/pembuka.mp3, T dari vo/tenda.mp3, L dan F dari vo/penutup.mp3. Waktu mulai tiap baris dibaca dari vo/waktu-baris.json."""
 import functools, json, os, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [f'{D}/../../gerak', D]
 import perbaiki
@@ -14,6 +14,11 @@ BENTUK = {
 BENTUK |= {
 'G1': [(27, 28), (309, 28), (235, 304), (27, 304)], 'G2': [(331, 28), (729, 28), (646, 304), (255, 304)], 'G3': [(749, 28), (1104, 28), (1033, 304), (669, 304)], 'G4': [(1129, 28), (1508, 28), (1508, 304), (1058, 304)], 'G5': [(27, 329), (514, 329), (435, 619), (27, 619)], 'G6': lp.elips(626, 474, 139, 146),
 'G7': [(757, 329), (1510, 329), (1510, 619), (756, 619), (774, 560), (781, 470), (774, 390)], 'G8': [(27, 642), (481, 642), (399, 1002), (27, 1002)], 'G9': [(502, 642), (969, 642), (888, 1002), (420, 1002)], 'GX': [(990, 642), (1510, 642), (1510, 1002), (912, 1002)]}
+BENTUK |= {
+'K1': [(26, 24), (851, 24), (778, 350), (26, 350)], 'K2': [(871, 24), (1135, 24), (1066, 350), (795, 350)], 'K3': [(1155, 24), (1512, 24), (1512, 350), (1090, 350)], 'K4': lp.elips(167, 527, 149, 158), 'K5': [(334, 374), (1074, 374), (1007, 688), (278, 688), (292, 630), (306, 594), (315, 572), (322, 548), (325, 520), (325, 498), (321, 474), (319, 455)], 'K6': [(1097, 374), (1512, 374), (1512, 688), (1029, 688)],
+'K7': [(26, 708), (442, 708), (388, 1004), (26, 1004)], 'K8': [(463, 708), (834, 708), (784, 1004), (409, 1004)], 'K9': [(855, 708), (1159, 708), (1104, 1004), (805, 1004)], 'KX': [(1180, 708), (1512, 708), (1512, 1004), (1122, 1004)],
+'L1': [(27, 30), (387, 30), (474, 318), (27, 318)], 'L2': [(410, 30), (1031, 30), (968, 318), (498, 318)], 'L3': [(1057, 30), (1510, 30), (1510, 320), (994, 320)], 'L4': [(27, 344), (401, 344), (336, 687), (27, 687)], 'L5': [(427, 344), (793, 344), (698, 687), (359, 687)], 'L6': [(819, 344), (1510, 344), (1510, 687), (721, 687)],
+'L7': [(27, 713), (444, 713), (381, 1003), (27, 1003)], 'L8': lp.elips(562, 856, 134, 142), 'L9': [(697, 713), (1043, 713), (996, 1003), (688, 1003), (704, 950), (716, 880), (714, 800)], 'LX': [(1068, 713), (1510, 713), (1510, 1003), (1018, 1003)]}
 P, H = {}, {}
 
 # ---------- potongan halaman geladak ----------
@@ -53,6 +58,31 @@ TARIK = [(905, 990), (920, 960), (950, 930), (952, 900), (972, 870), (984, 845),
 def menarik(k, L, asli, panel, tepi):
     """Sekar dan kotak alatnya satu potongan yang tersentak maju; percikan di sudut yang menggesek lapisan sendiri"""
     b = perbaiki.geladak.tanpa_percik; f = b.astype(int); kasar = (lp.gemuk(lp.poli(UK, TARIK), 6) | (XX > 1140) & (YY > 940)) & panel; langit = panel & ~kasar & (YY < 940); geladak = panel & ~kasar & (YY > 952); c = b.copy(); q = kasar & (YY < 951); c[q] = isi_bintik(b, q, langit, 14)[q]; ys, xs = np.nonzero(kasar & (YY >= 951)); c[ys, xs] = b[ys, 1012 + np.abs((xs - 1012) % 100 - 50)]; m = potong(b, TARIK, 5, 4) & panel; a, m = ke_tepi(b, m, panel, 'kanan', 24); p = perbaiki.geladak.percik; return dasar(k, L, c, panel, tarik=(a, m), percik=(asli, p & panel))
+# ---------- potongan halaman kapten dan gali ----------
+COLE5 = [(610, 420), (606, 396), (622, 376), (660, 362), (700, 362), (732, 372), (736, 384), (750, 400), (746, 432), (724, 440), (716, 462), (700, 474), (676, 470), (656, 452), (640, 436), (622, 432)]
+TUNJUK5 = [(540, 500), (548, 484), (570, 474), (606, 470), (640, 484), (642, 500), (626, 520), (640, 540), (650, 572), (642, 590), (674, 634), (668, 638), (632, 600), (614, 628), (590, 642), (566, 640), (544, 616), (538, 596), (548, 560), (546, 530)]
+def menunjuk(k, L, asli, panel, tepi):
+    """kepala dan lengan yang menunjuk: lengannya hanya membesar ke arah kita, jadi tidak ada yang terbuka di baliknya"""
+    f = asli.astype(int); m = potong(asli, COLE5, 3, 4) & panel; t = potong(asli, TUNJUK5, 3, 3) & panel; langit = panel & (f[..., 0] > 225) & (f[..., 1] > 150) & (YY < 462); m &= ~((XX > 704) & (YY > 461)); g = lp.gemuk(m, 3) & panel; c = telea(asli, g, 4); q = g & (XX > 640) & (YY < np.interp(XX, [640, 700, 701, 760], [380, 380, 463, 455])) | g & (YY < np.interp(XX, [600, 612, 628, 640], [418, 426, 420, 410])) & (XX <= 660); c[q] = isi_bintik(asli, q, langit, 12)[q]; q = lp.poli(UK, [(646, 440), (690, 448), (704, 466), (700, 472), (684, 474), (660, 466)]); c[q] = np.clip(np.array((214, 122, 84)) * BUTIR, 0, 255)[q]; a, m = asli.copy(), m.copy()
+    for x in range(600, 760):
+        y = m[:, x].argmax()
+        if m[y, x] and y < 380: a[y - 14:y + 2, x] = a[y + 2, x]; m[y - 14:y + 2, x] = True
+    return dasar(k, L, c, panel, kepala=(a, m), lengan=(asli, t))
+HANA9 = [(918, 840), (912, 806), (912, 780), (918, 764), (936, 744), (960, 734), (996, 728), (1004, 716), (1030, 710), (1052, 718), (1064, 746), (1070, 776), (1064, 800), (1050, 808), (1040, 800), (1028, 800), (1012, 798), (1002, 812), (1000, 840), (984, 846), (950, 846)]
+def membungkuk9(k, L, asli, panel, tepi):
+    """badan atas Hana dari pinggang; langit di baliknya polos"""
+    f = asli.astype(int); m = potong(asli, HANA9, 3, 4) & panel & (YY < 838); langit = panel & (f[..., 0] > 225) & (f[..., 1] > 150) & (YY < 846) & ~lp.gemuk(m, 4); c = asli.copy(); q = lp.gemuk(m, 6) & panel & (YY < 806) | lp.gemuk(m, 3) & panel & (YY < 824); c[q] = isi_bintik(asli, q, langit, 14)[q]; q = lp.poli(UK, [(918, 812), (926, 804), (990, 804), (1000, 812), (1000, 842), (918, 842)]); c[q] = asli[q]; return dasar(k, L, c, panel, atas=(asli, m))
+def air_mata(k, L, asli, panel, tepi):
+    """tetes di bawah kacamata Bayu jatuh sendiri"""
+    f = asli.astype(int); t = lp.poli(UK, [(486, 814), (504, 814), (502, 840), (505, 858), (496, 868), (486, 858), (490, 840)]); m = t & (f[..., 2] > 130); m = lp.nd.binary_fill_holes(lp.gemuk(m, 1)); g = lp.gemuk(m, 2); c = asli.copy(); q = g & (YY > 822); c[q] = isi_bintik(asli, q, lp.gemuk(m, 14) & ~lp.gemuk(m, 3) & (YY > 822) & (f[..., 0] > 150), 5)[q]; return dasar(k, L, c, panel, air=(asli, m & (YY > 818)))
+SEKOPX = [(1104, 713), (1166, 713), (1166, 786), (1210, 782), (1220, 790), (1240, 836), (1260, 894), (1268, 930), (1271, 966), (1266, 975), (1244, 975), (1190, 962), (1150, 945), (1110, 918), (1098, 906), (1088, 886), (1078, 852), (1066, 812), (1068, 802), (1080, 792), (1122, 788)]
+COLEX = [(1392, 748), (1406, 744), (1422, 748), (1426, 762), (1440, 776), (1444, 802), (1440, 840), (1430, 848), (1422, 842), (1420, 880), (1410, 914), (1390, 914), (1378, 880), (1376, 842), (1362, 842), (1358, 806), (1362, 776), (1384, 764)]
+def membuang(k, L, asli, panel, tepi):
+    """sekop yang jatuh dan Cole yang menjauh"""
+    f = asli.astype(int); s, o = potong(asli, SEKOPX, 4, 4) & panel, potong(asli, COLEX, 2, 3) & panel; s = lp.poli(UK, SEKOPX) & panel; s |= lp.gemuk(s, 2) & panel & (f.sum(2) < 260); luas = s.copy()
+    for _ in range(14): s &= ~(lp.gemuk(~s, 1) & (f.sum(2) > 400))  # langit dan salju di luar garis tintanya bukan sekop
+    luar = lp.gemuk(luas, 5) & panel; g = (lp.gemuk(s | o, 4) | luar) & panel; kaki = np.interp(XX, [1018, 1200, 1300, 1390, 1510], [886, 882, 880, 882, 896]); langit = panel & ~g & (f[..., 0] > 225) & (YY < kaki - 6); c = asli.copy(); q = g & (YY < kaki); c[q] = isi_bintik(asli, q, langit, 14)[q]; ys, xs = np.nonzero(g & (YY >= kaki)); x2 = np.where(xs < 1300, 1290 + np.abs((xs - 1290) % 120 - 60), 1440 + np.abs((xs - 1440) % 80 - 40)); c[ys, xs] = asli[ys, x2]
+    a, m = terus(asli[::-1], s[::-1], 'bawah', 200); a, m = a[::-1].copy(), m[::-1].copy(); return dasar(k, L, c, panel, cole=(asli, o), sekop=(a, m))
 # ---------- potongan halaman tenda ----------
 def badai(k, L, asli, panel, tepi):
     """salju yang ditiup angin dan tali yang lepas"""
@@ -146,7 +176,7 @@ def dua_punggung(k, L, asli, panel, tepi):
     ys, xs = np.nonzero(lp.poli(UK, [(446, 897), (560, 897), (564, 903), (564, 911), (436, 911), (438, 903)])); c[ys, xs] = np.where((ys < 899)[:, None], np.array((24, 20, 48)), np.stack([np.interp(xs, (436, 456, 500, 566), v) for v in ((246, 206, 178, 186), (158, 128, 110, 116), (88, 112, 114, 118))], 1) * BUTIR[ys, xs]); kotak = {'bayu': simpan(L, f'{k}-L-bayu', asli, m)}; c = bunga(k, L, c, c, [(770, 696), (870, 696), (876, 850), (862, 850), (842, 830), (828, 804), (812, 806), (800, 822), (770, 850)], kotak); kotak |= nyala(k, L, c, 'api', (780, 796, 868, 882), .7); return {'latar': simpan(L, f'{k}-L-latar', c, panel, 0), **kotak}
 def baret(k, L, asli, panel, tepi):
     f = asli.astype(int); q = lp.poli(UK, [(1060, 1010), (1078, 880), (1100, 876), (1110, 940), (1150, 960), (1178, 922), (1212, 930), (1232, 906), (1262, 906), (1268, 950), (1252, 1010)]); t = q & (f[..., 0] > 205) & (f[..., 0] - f[..., 2] > 95) & panel; t = lp.nd.binary_closing(t, np.ones((5, 5))); return {**dasar(k, L, asli, panel), **nyala(k, L, asli, 'api', (1062, 872, 1276, 1004), 1.3, topeng=t)}
-KHUSUS = {'G1': jarum, 'G4': turun_salju, 'G5': kapal_lewat, 'G6': menyambung, 'G7': berkibar, 'GX': menarik, 'T1': badai, 'T2': pengarahan, 'T3': cole, 'T4': khayal, 'T5': kacamata, 'T6': mengangguk, 'T7': siap, 'T8': jam, 'T9': gulung, 'TX': bibir, 'F1': malam, 'F2': membungkuk, 'F3': menahan, 'F5': bergeser, 'F7': dua_punggung, 'F8': baret}
+KHUSUS = {'G1': jarum, 'G4': turun_salju, 'G5': kapal_lewat, 'G6': menyambung, 'G7': berkibar, 'K5': menunjuk, 'K9': membungkuk9, 'L8': air_mata, 'LX': membuang, 'GX': menarik, 'T1': badai, 'T2': pengarahan, 'T3': cole, 'T4': khayal, 'T5': kacamata, 'T6': mengangguk, 'T7': siap, 'T8': jam, 'T9': gulung, 'TX': bibir, 'F1': malam, 'F2': membungkuk, 'F3': menahan, 'F5': bergeser, 'F7': dua_punggung, 'F8': baret}
 def utuh(k, L, asli, panel, tepi): return dasar(k, L, asli, panel)
 def khusus(k, L, asli, panel, tepi): return KHUSUS.get(k, utuh)(k, L, asli, panel, tepi)
 LAIN = {k: dict(celah=6, garis=3, isi='halus', latar=khusus, sendiri=True) for k in BENTUK}
@@ -189,6 +219,21 @@ URUT_G = [
  ('G9', 45.6, 49.8, ('potong', 0), [(0, (502, 934, 150)), (1.0, (504, 930, 150)), (2.4, (690, 806, 185)), (4.0, (698, 700, 240)), (4.2, (698, 700, 240))], [], [g_(45.85, 9)]),
  ('GX', 49.8, 54.6, ('potong', 0), [(0, J), (4.8, 1.0)], [], [g_(50.05, 10)]),
 ]
+AKHIR = json.load(open(f'{D}/vo/waktu-baris.json'))['penutup']['baris']; l_ = lambda t, n: (t, AKHIR[n]['id'], AKHIR[n]['en']); A_ = lambda n: AWAL[n]['mulai']; Z_ = lambda n: AKHIR[n]['mulai']
+def rangkai(mulai, isi, akhir):
+    """[(kode, mulai, masuk, kamera dengan waktu 0..1, [nomor baris])] -> urutan yang waktunya ikut rekaman; ganti rekaman, waktunya ikut bergeser"""
+    T = [mulai, *[x[1] for x in isi[1:]], akhir]; B = AWAL if isi[0][0][0] == 'K' else AKHIR; return [(k, round(a, 2), round(z, 2), masuk, [(round(t * (z - a), 2), v) for t, v in kam], [], [(round(max(a + .05, B[n]['mulai'] - .25), 2), B[n]['id'], B[n]['en']) for n in baris]) for (k, _, masuk, kam, baris), a, z in zip(isi, T, T[1:])]
+PT, LR, MJ = ('potong', 0), ('larut', .4), [(0, J), (1, 1.0)]
+URUT_K = rangkai(54.6, [
+ ('K2', 0, PT, MJ, [11]), ('K3', A_(11) + 3.3, PT, MJ, [11]), ('K3b', A_(12) - .2, PT, [(0, (1288, 74, 190)), (1, (1286, 70, 165))], [12]), ('K4', A_(12) + 2.3, PT, MJ, [12]), ('K3c', A_(13) - .2, PT, [(0, (1286, 66, 150)), (1, (1286, 64, 135))], [13]),
+ ('K1', A_(14) - .3, PT, [(0, (420, 200, 800)), (1, (470, 180, 700))], [14]), ('K5', A_(15) - .3, PT, MJ, [15]), ('K5b', A_(16) - .3, PT, [(0, (690, 428, 250)), (1, (690, 424, 225))], [16]), ('K6', A_(16) + 2.7, PT, MJ, [16]),
+ ('K7', A_(17) - .3, PT, MJ, [17]), ('K7b', A_(18) - .3, PT, [(0, (165, 800, 270)), (1, (160, 796, 240))], [18]), ('K7c', A_(19) - .3, PT, [(0, (270, 805, 330)), (1, (285, 805, 300))], [19]), ('K8', A_(20) - .3, PT, MJ, [20]),
+ ('K9', A_(21) - .3, PT, MJ, [21]), ('K9b', A_(22) - .3, PT, [(0, (1042, 790, 180)), (1, (1042, 791, 160))], [22]), ('KX', A_(23) - .3, PT, MJ, [23])], A_(23) + 6.0)
+URUT_L = rangkai(0, [
+ ('L2', 0, ('gelap', .8), MJ, [0]), ('L2b', Z_(1) - .3, PT, [(0, (680, 175, 330)), (.35, (680, 175, 330)), (.75, (890, 240, 250)), (1, (892, 242, 235))], [1]), ('L1', Z_(2) - .3, PT, MJ, [2]), ('L3', Z_(2) + 2.5, PT, MJ, [2]), ('L4', Z_(3) - .3, PT, MJ, [3]), ('L5', Z_(4) - .4, PT, MJ, [4]),
+ ('L6', Z_(5) - .3, PT, MJ, [5]), ('L6b', Z_(6) - .3, PT, [(0, (1210, 460, 380)), (1, (1205, 462, 330))], [6]), ('L7', Z_(7) - .5, PT, MJ, [7]), ('L8', Z_(8) - .5, PT, [(0, J), (1, (540, 884, 230))], [8]), ('L8b', Z_(9) - .4, PT, [(0, (520, 902, 165)), (1, (518, 904, 150))], [9]),
+ ('L9', Z_(10) - .4, PT, MJ, [10]), ('LX', Z_(11) - .3, PT, MJ, [11])], 61.2)
+LAMA = {x[0]: round(x[2] - x[1], 2) for x in URUT_K + URUT_L}; MULAI = {x[0]: x[1] for x in URUT_K + URUT_L}
 URUT_F = [
  ('F1', 61.2, 67.6, ('larut', .8), [(0, J), (6.4, 1.0)], [], [s_(61.95, 'f1')]),
  ('F2', 67.6, 74.4, ('potong', 0), [(0, J), (6.8, 1.0)], [], [s_(68.3, 'f2')]),
@@ -262,15 +307,57 @@ H |= {
 'G9': [Lt(mundur=(1.0, 1.0), badan=[BD([(626, 700), (664, 676), (668, 730), (610, 752), (588, 746), (592, 728)], (652, 696), *[(round(i * .5, 2), dict(r=(5 if i % 2 else -3))) for i in range(10)]), BD([(734, 690), (748, 700), (784, 722), (788, 752), (770, 752), (746, 730)], (742, 700), *[(round(i * .5 + .15, 2), dict(r=(5 if i % 2 else -4))) for i in range(10)])])],
 'GX': [Lt(mundur=(1.0, 1.0)), Lp('tarik', 0, kunci=kt(*[(t, dict(x=x)) for t, x in SENTAK]), badan=[BD([(976, 640), (1160, 640), (1190, 770), (1130, 800), (1060, 790), (980, 760)], (1100, 800), *[(t, dict(r=r)) for t, r in ((0, 3), (.35, 3), (.7, -2.5), (1.3, 2.5), (1.65, -2.5), (2.3, 2.5), (2.65, -2), (3.3, 2), (3.6, -1), (4.8, 0))]), BD([(1420, 890), (1500, 890), (1500, 1003), (1420, 1003)], (1441, 940), gemetar=1.2)]), Lp('percik', 0, piv=(1170, 992), kunci=kt(*[q for a, b, x0, x1 in ((.35, .8, 16, 10), (1.3, 1.75, 10, 5), (2.3, 2.75, 5, 1), (3.3, 3.8, 1, 0)) for q in ((a - .01, dict(a=0, x=x0, s=.5)), (a, dict(a=1, x=x0, s=.5, lengkung='lurus')), (a + .12, dict(a=1, x=(x0 + x1) / 2, s=1.0)), (a + .22, dict(a=1, x=x1, s=.8)), (a + .34, dict(a=1, x=x1, s=1.1)), (b, dict(a=0, x=x1, s=1.2, lengkung='lurus')))]))],
 }
+BUKA, TUTUP = f'{D}/vo/pembuka.mp3', f'{D}/vo/penutup.mp3'
+def suara_(k, mp3, garis, poros, *K, y=0., r=0., dari=.2): return BD(garis, poros, *ikut_suara(mp3, MULAI[k], LAMA[k], [(dari, LAMA[k])], *K, y=y, r=r))
+def goyang(lama, tiap, *nilai): return [(round(i * tiap, 2), nilai[i % len(nilai)]) for i in range(int(lama / tiap) + 2)]
+ZKEP, MKEP, BKEP = [(1244, 26), (1312, 26), (1314, 84), (1300, 100), (1252, 96), (1244, 60)], [(28, 710), (210, 710), (228, 800), (216, 868), (160, 880), (60, 880), (28, 860)], [(228, 712), (396, 712), (398, 800), (372, 870), (300, 884), (236, 850)]
+CAP8, CH5 = [(470, 712), (722, 712), (724, 800), (690, 880), (600, 900), (520, 960), (440, 980), (440, 860), (476, 800)], ((1229, 745), (1384, 748), (1313, 836), (1229, 916), (1403, 916))
+H |= {
+'K1': [Lt([([(700, 164), (770, 160), (806, 216), (760, 222), (742, 190)], (720, 168))], tiup(4, 1, -.1, .5, kibar=2.4, panjang=70, tempo=1.1), mundur=(1.0, 1.0)), CH(740, 42, 40, .6, .5, .8), *[CH(x, y, 16, .5, .9, .4, '#ff9a4a') for x, y in ((342, 190), (386, 190))]],
+# surat dilipat dengan kedua tangan
+'K2': [Lt(mundur=(1.0, 1.0), badan=[BD([(878, 108), (950, 60), (1030, 46), (1108, 130), (1086, 210), (1026, 152), (940, 160)], (1080, 150), (0, dict(y=-7, r=-2)), (.8, dict(y=-7, r=-2)), (2.4, dict(y=9, r=3)), (LAMA['K2'], dict(y=9, r=3))), BD([(812, 330), (830, 260), (860, 200), (930, 176), (944, 200), (900, 250), (890, 300)], (840, 320), (0, dict(y=3)), (.8, dict(y=3)), (2.4, dict(y=-4, r=-1.5)), (LAMA['K2'], dict(y=-4, r=-1.5)))])],
+'K3': [Lt([([(1330, 180), (1470, 210), (1492, 240), (1410, 260), (1380, 330), (1340, 260)], (1330, 200)), ([(1310, 80), (1400, 76), (1442, 126), (1380, 118), (1320, 110)], (1310, 92))], tiup(7, 1, -.15, .6, kibar=3, panjang=100, tempo=1.0), mundur=(1.0, 1.0), badan=[BD(ZKEP, (1278, 98), (0, dict(r=9, y=3)), (.7, dict(r=9, y=3)), (1.6, dict(r=0, y=0)), (LAMA['K3'], dict(r=0)))])],
+'K3b': [Lt([([(1310, 80), (1400, 76), (1442, 126), (1380, 118), (1320, 110)], (1310, 92))], tiup(5, 1, -.15, .6, kibar=3, panjang=100, tempo=1.0), mundur=(1.0, 1.0), badan=[suara_('K3b', BUKA, ZKEP, (1278, 98), (0, dict(r=0)), (1.2, dict(r=-2)), (LAMA['K3b'], dict(r=1)), y=1.4)]), CH(1262, 52, 10, .8, 1.6, .6, '#fff0b0')],
+'K3c': [Lt([([(1310, 80), (1400, 76), (1442, 126), (1380, 118), (1320, 110)], (1310, 92))], tiup(5, 1, -.15, .6, kibar=3, panjang=100, tempo=1.0), mundur=(1.0, 1.0), badan=[suara_('K3c', BUKA, ZKEP, (1278, 98), (0, dict(r=-1)), (1.8, dict(r=2)), (LAMA['K3c'], dict(r=0)), y=1.6), suara_('K3c', BUKA, [(1274, 64), (1300, 60), (1302, 78), (1284, 84), (1272, 76)], (1282, 62), (0, dict(y=0)), (LAMA['K3c'], dict(y=0)), y=1.8)]), CH(1262, 52, 10, .8, 1.6, .6, '#fff0b0')],
+'K4': [Lt(mundur=(1.0, 1.0), badan=[BD([(80, 510), (190, 500), (210, 620), (150, 684), (76, 640)], (150, 500), *goyang(LAMA['K4'], .9, dict(r=1.2), dict(r=-1.4))), BD([(184, 590), (214, 580), (240, 640), (200, 650)], (190, 590), *goyang(LAMA['K4'], .6, dict(r=4), dict(r=-4)))]), CH(133, 547, 30, .9, 0, 0, '#fff0b0', kunci=kt(*[(t, dict(kuat=v, lengkung='lurus')) for t, v in ((0, .1), (.5, .1), (.52, 1), (.7, 1), (.72, .2), (.95, .2), (.97, 1), (1.4, .7), (LAMA['K4'], .9))]))],
+'K5': [Lt(mundur=(1.0, 1.0), badan=[BD([(392, 690), (384, 590), (440, 530), (460, 480), (530, 500), (516, 610), (470, 690)], (480, 470), *goyang(LAMA['K5'], 1.1, dict(r=2.6), dict(r=-2.2))), BD([(790, 690), (820, 610), (850, 540), (880, 470), (990, 520), (992, 600), (950, 690)], (900, 460), *goyang(LAMA['K5'], 1.3, dict(r=-2.2), dict(r=2.4)))]), Lp('kepala', 0, piv=(692, 472), kunci=kt(*goyang(LAMA['K5'], 1.2, dict(r=-1.5), dict(r=2)))), Lp('lengan', 0, piv=(590, 480), kunci=kt((0, dict(s=1)), (.8, dict(s=1)), (1.15, dict(s=1.09, y=3, lengkung='cepat')), (1.6, dict(s=1.05)), (3.4, dict(s=1.05)), (3.7, dict(s=1.1, y=4, lengkung='cepat')), (LAMA['K5'], dict(s=1.06))))],
+'K5b': [Lt(mundur=(1.0, 1.0)), Lp('kepala', 0, piv=(692, 472), kunci=kt(*[(t, dict(y=v['y'], r=v['r'], lengkung='lurus')) for t, v in ikut_suara(BUKA, MULAI['K5b'], LAMA['K5b'], [(.2, 3)], (0, dict(r=-1)), (1.5, dict(r=2)), (LAMA['K5b'], dict(r=-1)), y=2.4, r=-1.5)])), Lp('lengan', 0, piv=(590, 480), kunci=kt((0, dict(s=1.03)), (LAMA['K5b'], dict(s=1.06)))), CH(642, 411, 12, .7, 1.6, .6, '#fff0b0')],
+# kepala Bayu menengadah ke arah Cole
+'K6': [Lt(mundur=(1.0, 1.0), badan=[BD([(1184, 376), (1404, 376), (1414, 560), (1380, 600), (1230, 610), (1184, 570)], (1300, 640), (0, dict(r=-1.5, y=4)), (.6, dict(r=-1.5, y=4)), (1.3, dict(r=1.5, y=-2)), (LAMA['K6'], dict(r=0, y=0)))]), CH(1262, 500, 34, .3, .6, .5), CH(1350, 498, 34, .3, .6, .5), CH(1215, 534, 14, .8, 1.5, .6, '#fff0b0')],
+# dipeluk dari belakang, tersentak
+'K7': [Lt(mundur=(1.0, 1.0), badan=[BD(MKEP, (120, 890), (0, dict(x=-5, r=-4)), (.5, dict(x=-5, r=-4)), (.8, dict(x=2, r=2, lengkung='cepat')), *[(1.1 + i * .3, dict(r=1.4 if i % 2 else -1.4, y=-2 if i % 2 else 1)) for i in range(int((LAMA['K7'] - 1.1) / .3))]), BD(BKEP, (310, 896), (0, dict(r=0)), (.72, dict(r=0)), (.92, dict(r=4.5, x=4, lengkung='cepat')), (1.4, dict(r=2, x=2)), (2.4, dict(r=3, x=2)), (LAMA['K7'], dict(r=1.5, x=1)))])],
+'K7b': [Lt(mundur=(1.0, 1.0), badan=[suara_('K7b', BUKA, MKEP, (120, 890), (0, dict(r=-1)), (2.2, dict(r=2)), (LAMA['K7b'], dict(r=-1)), y=3, r=-1.5), BD(BKEP, (310, 896), *goyang(LAMA['K7b'], 1.4, dict(r=1), dict(r=2.4)))]), CH(98, 804, 18, .8, 1.6, .6, '#fff0b0')],
+'K7c': [Lt(mundur=(1.0, 1.0), badan=[suara_('K7c', BUKA, MKEP, (120, 890), (0, dict(r=-1)), (LAMA['K7c'], dict(r=1)), y=3, r=-1.5), BD(BKEP, (310, 896), (0, dict(r=1)), (1.2, dict(r=-2.4)), (LAMA['K7c'], dict(r=-1.4)))]), CH(236, 838, 14, .8, 1.6, .6, '#fff0b0')],
+# terjemahannya terlambat: lampunya menyala dulu, dua detik kemudian baru ia mengangguk
+'K8': [Lt(mundur=(1.0, 1.0), badan=[BD(CAP8, (600, 960), (0, dict(r=0)), (1.0, dict(r=-1.4)), (3.1, dict(r=-1.4)), (3.4, dict(r=3.2, y=5)), (3.7, dict(r=-.6, y=-2)), (4.0, dict(r=2.6, y=4)), (4.4, dict(r=0, y=0)), (LAMA['K8'], dict(r=0))), BD([(712, 790), (806, 790), (810, 960), (720, 960)], (764, 970), (0, dict(r=0)), (4.6, dict(r=0)), *[(4.8 + i * .24, dict(r=4 if i % 2 else -3, y=3 if i % 2 else -2)) for i in range(int((LAMA['K8'] - 4.8) / .24))])]), CH(547, 822, 24, .9, 0, 0, '#fff0b0', kunci=kt(*[(t, dict(kuat=v, lengkung='lurus')) for t, v in ((0, .1), (2.4, .1), (2.42, 1), (2.6, 1), (2.62, .2), (2.8, .2), (2.82, 1), (LAMA['K8'], .8))]))],
+'K9': [Lt(mundur=(1.0, 1.0)), Lp('atas', 0, piv=(958, 836), kunci=kt((0, dict(r=-2)), (2.2, dict(r=-2)), (4.0, dict(r=11)), (LAMA['K9'], dict(r=11))))],
+'K9b': [Lt(mundur=(1.0, 1.0)), Lp('atas', 0, piv=(958, 836), kunci=kt((0, dict(r=11)), (LAMA['K9b'], dict(r=12)))), CH(1020, 776, 10, .7, 1.6, .5, '#fff0b0')],
+# lima kotak kecil menyala satu per satu
+'KX': [Lt(mundur=(1.0, 1.0), badan=[BD([(1380, 732), (1424, 732), (1424, 806), (1380, 806)], (1402, 806), *goyang(LAMA['KX'], 1.2, dict(r=2), dict(r=-2))), BD([(1224, 898), (1276, 898), (1276, 966), (1224, 966)], (1250, 966), *goyang(LAMA['KX'], .7, dict(r=2.4), dict(r=-2.4)))]), *[CH(x, y, 20, .9, 0, 0, '#fff0b0', kunci=kt((0, dict(kuat=0)), (1.0 + i * .7, dict(kuat=0)), (1.05 + i * .7, dict(kuat=1.3, lengkung='lurus')), (1.6 + i * .7, dict(kuat=.7)), (max(LAMA['KX'], 5), dict(kuat=.8)))) for i, (x, y) in enumerate(CH5)]],
+'L1': [Lt(mundur=(1.0, 1.0), badan=[BD([(136, 30), (322, 30), (318, 150), (300, 230), (200, 236), (140, 160)], (230, 40), *goyang(LAMA['L1'], .45, dict(y=-9, r=-1.5), dict(y=3, r=1))), BD([(330, 60), (400, 60), (440, 220), (430, 300), (300, 280), (320, 220)], (370, 60), *goyang(LAMA['L1'], .38, dict(y=2, r=1.5), dict(y=-8, r=-1.5)))])],
+'L2': [Lt(mundur=(1.0, 1.0), badan=[BD([(810, 270), (870, 270), (872, 316), (810, 316)], (832, 314), *goyang(LAMA['L2'], .7, dict(r=4), dict(r=-5))), BD([(688, 192), (724, 192), (724, 232), (688, 232)], (702, 232), *goyang(LAMA['L2'], .8, dict(r=-4), dict(r=5)))]), CH(943, 53, 60, .35, .2, .3), CH(566, 237, 26, .4, .3, .3), CH(498, 236, 26, .4, .3, .3)],
+'L2b': [Lt(mundur=(1.0, 1.0), badan=[BD([(810, 270), (870, 270), (872, 316), (810, 316)], (832, 314), *goyang(LAMA['L2b'], .7, dict(r=4), dict(r=-5))), BD([(760, 244), (806, 244), (806, 294), (760, 294)], (780, 294), *goyang(LAMA['L2b'], .6, dict(r=-4), dict(r=5)))]), CH(566, 237, 26, .4, .3, .3)],
+'L3': [Lt(mundur=(1.0, 1.0), badan=[BD([(1150, 32), (1380, 32), (1440, 150), (1380, 220), (1140, 230), (1080, 150)], (1240, 270), *goyang(LAMA['L3'], .5, dict(r=-1.6, y=5), dict(r=1.6, y=-3)), gemetar=.6)])],
+'L4': [Lt(mundur=(1.0, 1.0), badan=[BD([(28, 440), (96, 440), (100, 545), (28, 548)], (60, 548), *goyang(LAMA['L4'], .8, dict(r=3, y=2), dict(r=-4))), BD([(338, 446), (376, 446), (372, 490), (330, 486)], (352, 492), *goyang(LAMA['L4'], .7, dict(r=-4), dict(r=4)))])],
+# ditarik dan diputar
+'L5': [Lt(mundur=(1.0, 1.0), badan=[BD([(480, 540), (520, 480), (640, 470), (740, 440), (752, 540), (650, 610), (520, 620)], (700, 500), (0, dict(x=-10)), (.5, dict(x=-10)), (.75, dict(x=9, r=-2, lengkung='cepat')), (1.2, dict(x=5)), (LAMA['L5'], dict(x=6)), gemetar=.8), BD([(392, 346), (580, 346), (590, 470), (560, 500), (430, 520), (388, 470)], (470, 560), (0, dict(r=-4)), (.55, dict(r=-4)), (.95, dict(r=7, x=6, lengkung='cepat')), (1.5, dict(r=3, x=3)), (LAMA['L5'], dict(r=4, x=3)))])],
+'L6': [Lt(mundur=(1.0, 1.0), badan=[suara_('L6', TUTUP, [(1040, 346), (1320, 346), (1330, 470), (1280, 590), (1180, 600), (1110, 520), (1040, 440)], (1270, 620), (0, dict(r=1)), (1.2, dict(r=-2.5, x=-6)), (2.6, dict(r=1)), (3.6, dict(r=-2.5, x=-6)), (LAMA['L6'], dict(r=0)), y=7, r=-2), BD([(800, 346), (896, 346), (904, 520), (880, 612), (800, 560)], (820, 620), (0, dict(r=0)), (.5, dict(r=0)), (.8, dict(r=-4, x=-4, lengkung='cepat')), (LAMA['L6'], dict(r=-3, x=-3)))])],
+'L6b': [Lt(mundur=(1.0, 1.0), badan=[suara_('L6b', TUTUP, [(1040, 346), (1320, 346), (1330, 470), (1280, 590), (1180, 600), (1110, 520), (1040, 440)], (1270, 620), (0, dict(r=-1)), (1.4, dict(r=1)), (LAMA['L6b'], dict(r=2, y=3)), y=4, r=-1)])],
+'L7': [Lt([([(362, 790), (400, 780), (398, 900), (366, 918)], (372, 780))], tiup(6, 1, .05, .5, kibar=3, panjang=70, tempo=1.0), mundur=(1.0, 1.0), badan=[BD([(28, 800), (90, 760), (190, 800), (300, 760), (380, 760), (400, 820), (220, 930), (28, 960)], (200, 740), (0, dict(y=0)), (2.2, dict(y=0)), (3.2, dict(y=-7, r=-1.4)), (4.4, dict(y=-7, r=-1.4)), (5.6, dict(y=1)), (LAMA['L7'], dict(y=1)), gemetar=1.4)])],
+**{k: [Lt(mundur=(1.0, 1.0), badan=[suara_(k, TUTUP, [(512, 906), (560, 900), (622, 884), (640, 930), (600, 984), (550, 984), (512, 936)], (640, 880), (0, dict(y=-3)), (LAMA[k], dict(y=-3)), y=6, r=-1.2), BD([(452, 850), (520, 850), (640, 860), (640, 700), (440, 700)], (640, 860), gemetar=.7)]), Lp('air', 0, piv=(495, 820), kunci=kt(*[q for i in range(int(LAMA[k] // 2.2) + 1) for t in [i * 2.2 + .2] for q in ((round(t - .02, 2), dict(a=0, y=-14, s=.5)), (round(t, 2), dict(a=1, y=-14, s=.5, lengkung='lurus')), (round(t + 1.0, 2), dict(a=1, y=0, s=1)), (round(t + 1.7, 2), dict(a=1, y=70, s=1, lengkung='jatuh')), (round(t + 1.72, 2), dict(a=0, y=70, s=1, lengkung='lurus')))]))] for k in ('L8', 'L8b')},
+'L9': [Lt(mundur=(1.0, 1.0), badan=[BD([(720, 716), (1040, 716), (1010, 860), (960, 990), (870, 990), (780, 920), (720, 820)], (800, 960), (0, dict(r=0)), (.9, dict(r=0)), (1.9, dict(r=-1.8, y=2)), (LAMA['L9'], dict(r=-2.2, y=4)))]), CH(814, 810, 34, .9, 0, 0, '#fff0b0', kunci=kt(*[(t, dict(kuat=v, lengkung='lurus')) for t, v in ((0, .1), (.35, .1), (.37, 1), (.55, 1), (.57, .2), (.8, .2), (.82, 1), (LAMA['L9'], .8))]))],
+# sekopnya dilempar, dan ia pergi
+'LX': [Lt(mundur=(1.0, 1.0)), Lp('cole', 0, piv=(1400, 914), kunci=kt(*[(round(float(t), 2), dict(s=float(1.08 - .2 * t / LAMA['LX']), y=float(4 - 12 * t / LAMA['LX'] - 2.2 * abs(np.sin(np.pi * t / .5))), x=float(6 * t / LAMA['LX']), lengkung='lurus')) for t in np.arange(0, LAMA['LX'] + .12, .125)])), Lp('sekop', 0, piv=(1268, 974), kunci=kt((0, dict(y=-190, r=10)), (.25, dict(y=-180, r=9)), (.7, dict(y=12, r=0, lengkung='jatuh')), (.95, dict(y=4, r=-3)), (1.2, dict(y=13, r=-2, lengkung='jatuh')), (LAMA['LX'], dict(y=13, r=-2))))],
+}
 if __name__ == '__main__':
     L = f'{D}/lapisan'; os.makedirs(L, exist_ok=True)
     for k in BENTUK:
         if os.path.exists(f'{L}/{k}.json'): os.remove(f'{L}/{k}.json')
-    for n, f in (('halaman-geladak', perbaiki.geladak), ('halaman-tenda', perbaiki.tenda), ('halaman-api', perbaiki.api)):
+    for n, f in (('halaman-geladak', perbaiki.geladak), ('halaman-kapten', perbaiki.kapten), ('halaman-gali', perbaiki.gali), ('halaman-tenda', perbaiki.tenda), ('halaman-api', perbaiki.api)):
         g = f(); b = f'{L}/{n}.png'
         if not os.path.exists(b) or (np.array(Image.open(b)) != g).any(): Image.fromarray(g).save(b)
-    for nama, hal, urut, awal in (('geladak', 'halaman-geladak', URUT_G, ''), ('tenda', 'halaman-tenda', URUT_T, '"suara":"manga/fase-3/3.1/vo/tenda.mp3",'), ('api', 'halaman-api', URUT_F, '')):
-        out = susun(hal, urut, L, BENTUK, P, LAIN, H)
+    for nama, isi, vo in (('buka', (('halaman-geladak', URUT_G), ('halaman-kapten', URUT_K)), 'pembuka'), ('tenda', (('halaman-tenda', URUT_T),), 'tenda'), ('tutup', (('halaman-gali', URUT_L), ('halaman-api', URUT_F)), 'penutup')):
+        out = [x for hal, urut in isi for x in susun(hal, urut, L, BENTUK, P, LAIN, H)]; awal = f'"suara":"manga/fase-3/3.1/vo/{vo}.mp3",'
         for x in out: x['halaman'].pop('keluar', None)
         for a, b in zip(out, out[1:]): assert abs(a['selesai'] - b['mulai']) < .01, (a['kode'], b['kode'])
         open(f'{D}/gerak-{nama}.json', 'w').write('{' + awal + '"panel":[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False, default=float) for x in out) + '\n]}\n'); print(nama, len(out), 'panel,', out[0]['mulai'], 'sampai', out[-1]['selesai'], 'detik')

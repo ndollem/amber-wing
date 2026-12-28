@@ -5,6 +5,8 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Pembuka 3.1 (`gerak-buka.json`, 28 panel, 2 menit 8 detik) dan penutup 3.1 (`gerak-tutup.json`, 23 panel, 1 menit 50 detik) utuh dan bersuara. Halaman kapten dan gali kini bergerak, dengan rekaman baru kalimat Kapten Zainab. Belum disetujui, jadi belum ditandai siap.
+- Halaman kapten dan gali 3.1 dibetulkan lewat kode: Meridian tidak lagi terlihat seperti kapal kedua, lampu amber di jet Bayu dan Hana, lencana banteng Cole, kerah Hana, wajah samping Bayu, dan mata biru Cole.
 - Teks CX untuk cutscene baru 3.0 "Surat Mayor Wulan": satu halaman, 10 panel, hanya gambar yang belum ada.
 - Penutup 3.2: tangan kanan Sekar di papan ketik memakai bentuk asli CX sampai garis luarnya, dan alis aslinya dikembalikan.
 - Penutup 3.2 menjadi satu cutscene utuh (`gerak-tutup.json`, 22 panel, 1 menit 48 detik): halaman cincin disambung halaman direktur yang kini bergerak. Belum disetujui, jadi belum ditandai siap.
