@@ -1,7 +1,7 @@
 // Close-up pesawat dari model game: kamera rendah dan dekat, lalu pesawatnya terlihat utuh. Adegan tersendiri di atas lautan awan, diputar lewat playCutscene seperti adegan lain.
 // '3.1-jet' = empat jet skuadron sesudah pilotnya dikenalkan. Diputar sesudah pembuka 3.1 (AFTER di missions.ts). '3.3-alap' = Alap Mk II di awal misi 3.3, belum disambungkan ke misi.
 import * as THREE from 'three'
-import { COMMON, FRAG, c, type Uniforms } from '../glsl'
+import { COMMON, FRAG, c, hot, type Uniforms } from '../glsl'
 import { currentLang, onLang } from '../i18n'
 import { RES, makeJet } from '../jet'
 import { tertahan } from '../layar'
@@ -18,19 +18,20 @@ import { melt, tahan } from './manga-gerak'
 import { WHO } from './radio'
 
 type P3 = [number, number, number]
-/** detik, letak kamera, dan titik yang dipandang; keduanya dari pusat jet, hidung ke -z */
+/** detik, letak kamera, dan titik yang dipandang; keduanya dari pusat jet, hidung ke -z. Kalau `keliling`, letak kameranya [derajat dari hidung ke arah sayap kanan, jarak, tinggi] */
 type Kunci = [t: number, kamera: P3, pandang: P3]
-interface Bidikan { r: Rancangan; nama: [id: string, en: string]; warna: string; lama: number; kamera: Kunci[]; /** detik namanya muncul */ tulis: number; /** kemiringan jet awal dan akhir */ miring?: [number, number]; gerak?: (t: number) => { sayap: number; nyala: number; lipat: number }; /** parkir di geladak, bukan terbang di atas awan */ geladak?: boolean }
+interface Bidikan { r: Rancangan; nama: [id: string, en: string]; warna: string; lama: number; kamera: Kunci[]; /** kamera mengelilingi jet, dan sayapnya meninggalkan asap */ keliling?: boolean; /** detik namanya muncul */ tulis: number; /** kemiringan jet awal dan akhir */ miring?: [number, number]; gerak?: (t: number) => { sayap: number; nyala: number; lipat: number }; /** parkir di geladak, bukan terbang di atas awan */ geladak?: boolean }
 const BIDIKAN: Record<string, Bidikan[]> = {
+  // tiap jet: bagian khasnya dari dekat, lalu kamera mengelilinginya satu putaran. Lewat belakang selalu dari atas, supaya asap sayapnya tidak menutupi badan
   '3.1-jet': [
-    // hidung berkerucut, lalu sayap segitiganya
-    { r: SKUADRON.zainab, nama: ['Kapten Zainab Bello', 'Captain Zainab Bello'], warna: WHO.ZAINAB.color, lama: 3.2, tulis: 0.9, miring: [0, -0.22], kamera: [[0, [2.4, -1.5, -14.5], [0, 0, -7.5]], [1.1, [3.6, -1.7, -15], [0, 0.1, -6.5]], [2.1, [12.5, -2.6, -15], [0, 0.6, 0]], [3.2, [13.6, -2.3, -14], [0, 0.6, 0]]] },
-    // senapan enam laras dan tanduk krem
-    { r: SKUADRON.cole, nama: ['Letnan Cole Whitaker', 'Lieutenant Cole Whitaker'], warna: WHO.COLE.color, lama: 3.2, tulis: 0.9, miring: [0, 0.2], kamera: [[0, [-2.2, -1.9, -12.5], [0, -0.2, -6]], [1.1, [-3.4, -1.9, -13.2], [0, 0.2, -5]], [2.1, [-14, -2.6, -14.5], [0, 0.8, 0]], [3.2, [-15, -2.3, -13.5], [0, 0.8, 0]]] },
-    // ujung sayap seperti jari bulu, lalu badannya yang bulat
-    { r: SKUADRON.mateo, nama: ['Letnan Mateo Quispe', 'Lieutenant Mateo Quispe'], warna: WHO.MATEO.color, lama: 3.2, tulis: 0.9, miring: [0.12, -0.2], kamera: [[0, [13.5, 0.4, -4.5], [8.4, 2, 0.4]], [1.1, [13.8, 0, -6], [7, 1.6, 0]], [2.1, [12.5, -2.6, -14.5], [0, 0.6, 0]], [3.2, [13.6, -2.2, -13.6], [0, 0.6, 0]]] },
+    // hidung berkerucut
+    { r: SKUADRON.zainab, nama: ['Kapten Zainab Bello', 'Captain Zainab Bello'], warna: WHO.ZAINAB.color, lama: 6.8, tulis: 0.9, miring: [0, -0.2], keliling: true, kamera: [[0, [10, 14.6, -1.5], [0, 0, -7.5]], [1.1, [26, 15.4, -1.9], [0, 0.1, -6]], [2.4, [98, 20, 1.4], [0, 0.4, 3]], [3.8, [182, 20, 7.5], [0, 0.2, 1]], [5.2, [270, 20, 4.5], [0, 0.3, 3]], [6.8, [398, 21, 5], [0, 0.2, 2.5]]] },
+    // senapan enam laras dan tanduk krem; berputar ke arah sebaliknya
+    { r: SKUADRON.cole, nama: ['Letnan Cole Whitaker', 'Lieutenant Cole Whitaker'], warna: WHO.COLE.color, lama: 6.8, tulis: 0.9, miring: [0, 0.2], keliling: true, kamera: [[0, [-10, 12.7, -1.9], [0, -0.2, -6]], [1.1, [-26, 14, -1.9], [0, 0.2, -4.6]], [2.4, [-98, 20, 1.6], [0, 0.6, 3]], [3.8, [-182, 20, 7.5], [0, 0.4, 1]], [5.2, [-270, 20.5, 4.5], [0, 0.5, 3]], [6.8, [-398, 21.5, 5.2], [0, 0.4, 2.5]]] },
+    // ujung sayap seperti jari bulu
+    { r: SKUADRON.mateo, nama: ['Letnan Mateo Quispe', 'Lieutenant Mateo Quispe'], warna: WHO.MATEO.color, lama: 6.8, tulis: 0.9, miring: [0.12, -0.16], keliling: true, kamera: [[0, [66, 14.6, 0.6], [8, 2, 0.4]], [1.1, [58, 15.2, -0.4], [5.5, 1.5, 0]], [2.3, [6, 18.5, -1.8], [0, 0.6, 0]], [3.7, [-86, 20.5, 2.6], [0, 0.6, 3]], [5.1, [-180, 19.5, 7.8], [0, 0.5, 0.5]], [6.8, [-322, 21.5, 5.4], [0, 0.6, 2.5]]] },
     // dua mesin terpisah, lalu sayap yang menyapu ke depan
-    { r: SKUADRON.hana, nama: ['Letnan Hana Kurose', 'Lieutenant Hana Kurose'], warna: WHO.HANA.color, lama: 3.2, tulis: 0.9, miring: [0, 0.16], kamera: [[0, [3.2, 1.2, 14], [0, 0.4, 5.5]], [1.1, [1.6, 1.8, 15], [0, 0.4, 4]], [2.1, [-11, 5.8, 14], [0, 0.3, -0.5]], [3.2, [-12.6, 5.6, 12.6], [0, 0.3, -0.5]]] },
+    { r: SKUADRON.hana, nama: ['Letnan Hana Kurose', 'Lieutenant Hana Kurose'], warna: WHO.HANA.color, lama: 6.8, tulis: 0.9, miring: [0, 0.16], keliling: true, kamera: [[0, [168, 14.4, 2.2], [0, 0.4, 5.5]], [1.1, [180, 16, 4.2], [0, 0.4, 3.5]], [2.4, [252, 21, 5.6], [0, 0.3, 0.5]], [3.8, [342, 21, -1.6], [0, 0.4, -2.5]], [5.2, [432, 21.5, 5.6], [0, 0.2, 0.5]], [6.8, [524, 18.5, 6.6], [0, 0.3, -0.3]]] },
   ],
   '3.3-alap': [
     // dari moncong, menyusuri badan, sampai sayapnya naik dan pelatnya menyala
@@ -48,6 +49,26 @@ function jalur(k: Kunci[], t: number, i: 1 | 2, to: THREE.Vector3) {
   const q = [0, 1, 2].map(x => { const p0 = a[i][x], p1 = b[i][x], m0 = laju(n, x) * h, m1 = laju(n + 1, x) * h; return (2 * u ** 3 - 3 * u * u + 1) * p0 + (u ** 3 - 2 * u * u + u) * m0 + (3 * u * u - 2 * u ** 3) * p1 + (u ** 3 - u * u) * m1 }); return to.set(q[0], q[1], q[2])
 }
 
+/** asap panjang dari kedua ujung sayap: dua tabung yang melebar ke belakang, permukaannya digumpalkan coretan kuas. Gumpalannya diam di udara dan jetnya yang meninggalkannya */
+const CINCIN = 110, SISI = 9, PANJANG = 340, LAJU = 95
+function asap(scene: THREE.Scene, u: Uniforms) {
+  const n = 2 * CINCIN * SISI, tengah = new Float32Array(n * 3), arah = new Float32Array(n * 3), jauh = new Float32Array(n), idx: number[] = [], d = (k: number) => PANJANG * (k / (CINCIN - 1)) ** 1.6
+  for (let s = 0; s < 2; s++) for (let k = 0; k < CINCIN; k++) for (let a = 0; a < SISI; a++) { const v = (s * CINCIN + k) * SISI + a, q = (a / SISI) * Math.PI * 2; arah.set([Math.cos(q), Math.sin(q), 0], v * 3); jauh[v] = d(k); if (k < CINCIN - 1) { const w = (s * CINCIN + k) * SISI + ((a + 1) % SISI); idx.push(v, w, v + SISI, w, w + SISI, v + SISI) } }
+  const g = new THREE.BufferGeometry(), at = new THREE.BufferAttribute(tengah, 3).setUsage(THREE.DynamicDrawUsage); g.setAttribute('position', at); g.setAttribute('arah', new THREE.BufferAttribute(arah, 3)); g.setAttribute('jauh', new THREE.BufferAttribute(jauh, 1)); g.setIndex(idx)
+  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: u, side: THREE.DoubleSide,
+    vertexShader: COMMON + /* glsl */ `in vec3 arah; in float jauh; out vec3 n, wp; out float d;
+    void main(){ d = jauh; n = arah; float z = position.z + position.x * 7.0; vec2 k = vec2(arah.x * 0.11 + z / 38.0, arah.y * 0.11 + z / 97.0); float gumpal = textureLod(uBrush, k, 1.0).g + textureLod(uBrush, k * 2.7 + 0.3, 1.0).b - 1.0;
+      float r = 0.13 + 2.7 * (1.0 - exp(-d / 60.0)); vec3 p = position + arah * r * (1.0 + gumpal * 1.9 * smoothstep(1.0, 16.0, d)); p.xy += vec2(textureLod(uBrush, vec2(z / 420.0, 0.2), 2.0).g - 0.5, textureLod(uBrush, vec2(z / 420.0, 0.7), 2.0).g - 0.5) * 7.0 * smoothstep(10.0, 220.0, d);
+      wp = p; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0); }`,
+    fragmentShader: COMMON + FRAG + /* glsl */ `in vec3 n, wp; in float d; out vec4 o;
+    void main(){ vec3 v = uCam - wp; float dekat = length(v), b = texture(uBrush, vec2(wp.z / 34.0, atan(n.y, n.x) * 0.32)).g, tepi = abs(dot(normalize(n), normalize(vec3(v.xy, 0.0001))));
+      if (bayer() > smoothstep(4.0, 11.0, dekat)) discard; // kamera sedang lewat di dekatnya
+      if (tepi < (0.5 - b) * 0.9 || bayer() > (1.25 - d / ${PANJANG}.0 * 1.3) + (b - 0.5) * 1.2) discard;
+      o = vec4(ramp(${hot('#a792bd')}, ${hot('#d9c0d0')}, ${hot('#ffe6cf')}, ${hot('#fffaf0')}, 1.75 + n.y * 1.2 + n.x * 0.3 + (b - 0.5) * 3.2), 1.0); }` })); m.frustumCulled = false; m.visible = false; scene.add(m)
+  return { m, /** ujung = ujung sayap kanan; guling(t) = kemiringan jet pada detik itu, jadi asap lama tetap di tempat sayapnya waktu itu */ ikuti(pusat: THREE.Vector3, ujung: P3, guling: (lalu: number) => number) {
+    for (let k = 0; k < CINCIN; k++) { const jarak = d(k), q = guling(jarak / LAJU), co = Math.cos(q), si = Math.sin(q); for (let s = 0; s < 2; s++) { const x = ujung[0] * (s ? 1 : -1), y = ujung[1], X = pusat.x + x * co - y * si, Y = pusat.y + x * si + y * co, Z = pusat.z + ujung[2] + 0.2 + jarak; for (let a = 0; a < SISI; a++) { const o = ((s * CINCIN + k) * SISI + a) * 3; tengah[o] = X; tengah[o + 1] = Y; tengah[o + 2] = Z } } } at.needsUpdate = true } }
+}
+
 /** geladak polos dan laut sore di sekelilingnya. Bukan Meridian: hanya lantai, garis, dan lampu tepi */
 function geladak(scene: THREE.Scene, u: Uniforms, y: number) {
   const air = new THREE.Mesh(new THREE.PlaneGeometry(24000, 24000).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: u, vertexShader: COMMON + 'out vec3 wp; void main(){ wp = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0); }',
@@ -63,15 +84,16 @@ async function putar({ id, root, signal, stay }: CutsceneHost): Promise<void> {
   signal.addEventListener('abort', selesai)
   const { U } = panggung(), scene = new THREE.Scene(), eye = new THREE.PerspectiveCamera(40, 2, 0.5, 14000), LAUT = 420, diGeladak = BIDIKAN[id].some(b => b.geladak), awan = senja(() => { makeSky(scene, U); if (diGeladak) { geladak(scene, U, LAUT - 3.25); return () => {} } return makeDeck(scene, U, LAUT - 260) })
   const jets = senja(() => BIDIKAN[id].map(b => { const j = makeJet(scene, U, b.r); j.group.scale.setScalar(1); j.reticle.visible = j.trail.visible = false; j.u.uInti.value = 0.42; j.u.uBurn.value = 0.35; for (const m of j.group.children) if (m.renderOrder === 3 || (b.geladak && (m as THREE.Mesh).geometry?.type === 'LatheGeometry')) m.visible = false; j.group.visible = false; return { j, g: b.r.gerak ? gerakAlap2(j.group) : null } }))
+  const jejak = BIDIKAN[id].some(b => b.keliling) ? asap(scene, U) : null
   const ukur = () => { const w = Math.min(760, Math.max(480, Math.round((innerWidth * (devicePixelRatio || 1)) / Math.max(1, Math.round((innerWidth * (devicePixelRatio || 1)) / 640))))), h = Math.round((w * innerHeight) / innerWidth); gl.setPixelRatio(1); gl.setSize(w, h, false); RES.set(w, h); eye.aspect = w / h; eye.updateProjectionMatrix() }; ukur(); addEventListener('resize', ukur, { signal })
   let at = -1; const tulis = () => { if (BIDIKAN[id][at]) nama.textContent = BIDIKAN[id][at].nama[currentLang() === 'id' ? 0 : 1] }; onLang(tulis, signal)
   const kam = new THREE.Vector3(), arah = new THREE.Vector3(), pusat = new THREE.Vector3(), total = lama(id); let jalan = false
   function gambar(t: number) {
     let i = 0, u = t; while (i < BIDIKAN[id].length - 1 && u >= BIDIKAN[id][i].lama) u -= BIDIKAN[id][i++].lama; const b = BIDIKAN[id][i]
     if (i !== at) { if (at >= 0 && jalan) flyby(); at = i; nama.style.setProperty('--who', b.warna); tulis(); jets.forEach((k, n) => { k.j.group.visible = n === i }) }
-    const { j, g } = jets[i], m = b.miring ?? [0, 0]; if (b.geladak) pusat.set(600, LAUT, 9000); else pusat.set(600, LAUT + Math.sin(t * 0.9) * 0.25, 9000 - t * 95); j.group.position.copy(pusat); j.group.rotation.set(0, 0, 0); if (!b.geladak) j.group.rotation.set(0.015 * Math.sin(t * 0.7), 0, m[0] + (m[1] - m[0]) * naik(0.9, b.lama * 0.75, u) + 0.012 * Math.sin(t * 1.3)); U.uTime.value = 40 + t
+    const { j, g } = jets[i], m = b.miring ?? [0, 0], guling = (lalu: number) => m[0] + (m[1] - m[0]) * naik(0.9, b.lama * 0.75, u - lalu) + 0.012 * Math.sin((t - lalu) * 1.3); if (b.geladak) pusat.set(600, LAUT, 9000); else pusat.set(600, LAUT + Math.sin(t * 0.9) * 0.25, 9000 - t * LAJU); j.group.position.copy(pusat); j.group.rotation.set(0, 0, 0); if (!b.geladak) j.group.rotation.set(0.015 * Math.sin(t * 0.7), 0, guling(0)); U.uTime.value = 40 + t; if (jejak && (jejak.m.visible = !!b.keliling)) jejak.ikuti(pusat, b.r.ujung as P3, guling)
     if (g && b.gerak) { const k = b.gerak(u); g.set(k.sayap, k.nyala, k.lipat, 1) } nama.classList.toggle('on', u > b.tulis && (diam >= 0 || total - t > 0.4))
-    jalur(b.kamera, u, 1, kam).add(pusat); jalur(b.kamera, u, 2, arah).add(pusat); eye.position.copy(kam); const sempit = Math.max(1, 1.5 / eye.aspect); if (sempit > 1) eye.position.sub(arah).multiplyScalar(sempit).add(arah); eye.lookAt(arah); eye.updateMatrixWorld(); U.uCam.value.copy(eye.position); awan(eye.position); gl.render(scene, eye)
+    jalur(b.kamera, u, 1, kam); if (b.keliling) { const q = (kam.x * Math.PI) / 180; kam.set(Math.sin(q) * kam.y, kam.z, -Math.cos(q) * kam.y) } kam.add(pusat); jalur(b.kamera, u, 2, arah).add(pusat); eye.position.copy(kam); const sempit = Math.max(1, 1.5 / eye.aspect); if (sempit > 1) eye.position.sub(arah).multiplyScalar(sempit).add(arah); eye.lookAt(arah); eye.updateMatrixWorld(); U.uCam.value.copy(eye.position); awan(eye.position); gl.render(scene, eye)
   }
   if (diam >= 0) { cv.style.transition = 'none'; cv.classList.add('on'); gambar(diam); cv.addEventListener('detik', e => gambar((e as CustomEvent<number>).detail)); /* untuk merekam: node tools/rekam-dekat.cjs */ document.body.dataset.ready = JSON.stringify({ tris: gl.info.render.triangles, calls: gl.info.render.calls }); return new Promise(() => {}) }
   // setiap pesawat digambar sekali selagi kanvasnya masih tembus pandang, supaya pergantiannya tidak tersendat

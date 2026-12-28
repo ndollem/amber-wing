@@ -5,7 +5,8 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Close-up jet skuadron di pembuka 3.1
-- Sesudah para pilot dikenalkan, jet Zainab, Cole, Mateo, dan Hana tampil dari dekat selama 13 detik, lalu cerita berlanjut ke tenda pengarahan. Tanpa narasi, dan bisa dilewati.
+- Sesudah para pilot dikenalkan, jet Zainab, Cole, Mateo, dan Hana tampil dari dekat, masing-masing 7 detik, lalu cerita berlanjut ke tenda pengarahan. Tanpa narasi, dan bisa dilewati.
+- Kamera mengelilingi tiap jet satu putaran, dan asap panjang keluar dari kedua ujung sayapnya.
 - Peralihannya melebur dari gambar ke gambar, tanpa layar hitam.
 - Dialog tenda sekarang selalu diputar sesudah close-up, juga di halaman utama yang masih memakai teks.
 

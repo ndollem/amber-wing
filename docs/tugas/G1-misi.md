@@ -589,6 +589,8 @@ Dipasang sesuai keputusan pemilik game: ke belakang, tidak ke atas. `Pass.rapat`
 **Diuji.** Pilot `rapi` lolos tanpa senggolan di ketiga tingkat; `tegak` (tidak pernah miring) selalu tersenggol di celah miring. Jempol 8 dari 8 di Kadet dan Pilot, 6 dari 8 di Ace.
 
 ### Close-up jet di pembuka 3.1 (2026-12-28)
+**Asap dan putaran (permintaan pemilik game).** Tiap jet 6,8 detik: bagian khasnya dari dekat, lalu kamera mengelilinginya satu putaran. Kuncinya `[derajat, jarak, tinggi]` di `BIDIKAN`. Asap sepanjang 340 m keluar dari `ujung` tiap model (`asap()` di `dekat.ts`). Lewat belakang dan samping selalu dari atas, supaya asapnya tidak menutupi badan. Lembar contoh: `docs/misi/3.1-putaran-jet.webp`, dari `tools/putaran-jet.cjs`.
+
 Urutannya `3.1-buka`, `3.1-jet`, `3.1-tenda`, dari `pembuka()` di `src/story/main.ts`. Gambar terakhir tiap adegan ditahan (`tahan()` di `manga-gerak.ts`) sampai adegan berikutnya menutupinya. Kalau `3.1-buka` versi bergerak dipasang nanti, tidak ada yang perlu diubah.
 
 **Diuji.** `tools/uji-skuadron.cjs` dalam tiga keadaan: halaman utama (teks), halaman Fase 3, dan pembuka bergerak tiruan. `3.3-alap` belum disambungkan.
