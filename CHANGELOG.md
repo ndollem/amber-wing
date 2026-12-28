@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Halaman kapten dan gali 3.1 dirapikan lagi lewat kode: langit di atas jet, kerah dan rambut Hana, baret dan tusuk gigi Cole, mantel dan mulut Zainab, wajah Bayu yang bicara pelan, regu penggali yang mengayun bergantian, dan sekop yang tertanam di salju.
 - Sepuluh bidikan geladak 3.1 dan penutup 3.2 dirapikan lewat kode: tetes damar, kotak Sekar dan percikannya, kabel, jarum radio, terpal satu lembar, tepuk tangan yang bertemu, cahaya di saku, serpihan amber, kerudung Zainab, dan telinga serta lencana Cole.
 - Pembuka 3.2 dan tenda 3.1 disetujui pemilik game dan ditandai siap di `manga/daftar-cutscene.json`.
 - Pembuka 3.1 (`gerak-buka.json`, 28 panel, 2 menit 8 detik) dan penutup 3.1 (`gerak-tutup.json`, 23 panel, 1 menit 50 detik) utuh dan bersuara. Halaman kapten dan gali kini bergerak, dengan rekaman baru kalimat Kapten Zainab. Belum disetujui, jadi belum ditandai siap.
