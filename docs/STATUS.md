@@ -82,6 +82,7 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 | 2026-12-28 | Alap Mk II: moncong tetap, sayap naik turun mengikuti laju, pelat menyala toska dan menahan angin, satu kilatan sebelum Kolektor muncul. Pelat dilepas sesudah 3.3 |
 | 2026-12-28 | Close-up pesawat tanpa narasi dan bisa dilewati: 3.1 (empat jet, 3 detik masing-masing) dan awal 3.3 (Alap Mk II, 8 detik) |
 | 2026-12-28 | Cutscene penyambung "Surat Mayor Wulan" (3.0) dan kalimat baru Kapten Zainab di pembuka 3.1 disetujui |
+| 2026-12-28 | Penutup 3.3 dibuka dengan adegan lembah yang menyala, supaya cutscene-nya dipahami tanpa memainkan misinya |
 
 ## Tantangan ngarai di misi cerita
 | Misi | Tantangan |
