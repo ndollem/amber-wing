@@ -620,3 +620,12 @@ Halaman Fase 3 sekarang 79 MB dari batas 268 MB, tanpa penurunan mutu. **Diuji**
 **Cutscene.** `3.3-buka` dan `3.3-tutup` masih teks. Close-up `3.3-alap` ada di `AFTER` (`missions.ts`); halaman manganya nanti cukup menggantikan namanya di sana.
 
 **Diuji.** Pilot jempol: Kadet dan Pilot 8 dari 8, Ace sebagian kecil. Pilot `tinggi` tidak pernah tamat. Bagian `badai` dan `badaiTamat` di `tools/misi.cjs`. Di browser uji pelabuhannya sedikit lebih berat daripada 2.4.
+
+### Misi 3.4 Ladang Damar (2026-12-28)
+**Yang dibuat.** `src/story/m34/kano.ts`, `ladang.ts`, `pemandangan.ts`, `main.ts`; peta hasil di `src/story/main.ts`; `pilihan` di `save.ts`.
+
+**Pilihan yang tidak ada di naskah.** Pembagian sektor 1, 2, 3, 5 (naskah hanya menyebut utara untuk Zainab dan nomor empat untuk Hana). Pasar dan pohon mangga digambar di sektor empat, sesuai catatan kesinambungan 6.2, dan tidak pernah disebut.
+
+**Cutscene.** `3.4-buka` dan `3.4-tutup` masih teks.
+
+**Diuji.** Bagian `ladang`, `ladangTamat`, `ladangUtuh` di `tools/misi.cjs`; pilot di tiga tingkat, termasuk yang sengaja membiarkan ladangnya.

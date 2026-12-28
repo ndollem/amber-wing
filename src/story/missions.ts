@@ -10,6 +10,7 @@ import { load as loadM24 } from './m24/main'
 import { load as loadM31 } from './m31/main'
 import { load as loadM32 } from './m32/main'
 import { load as loadM33 } from './m33/main'
+import { load as loadM34 } from './m34/main'
 import { load as loadUji } from './m33/uji'
 import { DI_FASE3 } from '../halaman'
 import type { Key } from '../i18n'
@@ -20,9 +21,11 @@ import { load as loadM12 } from './m12/main'
 import type { Code } from './naskah.gen'
 import type { Radio } from './radio'
 
-export type MissionId = '1.1' | '1.2' | '1.3' | '1.4' | '1.5' | '2.1' | '2.2' | '2.3' | '2.4' | '3.1' | '3.2' | '3.3' | '3.3-uji'
+export type MissionId = '1.1' | '1.2' | '1.3' | '1.4' | '1.5' | '2.1' | '2.2' | '2.3' | '2.4' | '3.1' | '3.2' | '3.3' | '3.4' | '3.3-uji'
 /** hasil misi yang tamat. stars[0] selalu true */
-export interface Outcome { /** kosong = lama misinya selalu sama */ time?: number; rank?: number; stars: [boolean, boolean, boolean] }
+export interface Outcome { /** kosong = lama misinya selalu sama */ time?: number; rank?: number; stars: [boolean, boolean, boolean]; /** misi tanpa bintang: peta hasil 3.4 */ peta?: Sektor34[] }
+/** satu sektor di peta hasil 3.4. gosong = keadaan sebenarnya; lapor = angka yang dilaporkan */
+export interface Sektor34 { n: number; x: number; z: number; siapa: string; gosong: boolean; lapor: number; tepat?: number }
 export interface MissionHost {
   signal: AbortSignal; radio: Radio
   /** adegan panel di tengah misi. ready = halamannya sudah ada; play menghentikan permainan, memutarnya, lalu melanjutkan. Hasil play false = gagal diputar, pakai pengganti */
@@ -42,14 +45,14 @@ export interface MissionStage {
   retry(): void
   pause(on: boolean): void
 }
-export interface Mission { id: MissionId; /** bintangnya disembunyikan sampai tamat, karena akan membocorkan cerita */ secret?: boolean; /** jumlah babak yang bisa dipilih di lembar misi */ parts?: number; /** pembuka langsung menyambung ke terbang, tanpa lembar misi di antaranya */ seamless?: boolean; /** bukan misi cerita: tempat mencoba, dengan adegan yang bisa ditonton dari lembarnya */ uji?: { adegan: { id: string; nama: Key }[] }; load?: (host: MissionHost) => MissionStage | null }
+export interface Mission { id: MissionId; /** bintangnya disembunyikan sampai tamat, karena akan membocorkan cerita */ secret?: boolean; /** tanpa bintang sama sekali */ polos?: boolean; /** jumlah babak yang bisa dipilih di lembar misi */ parts?: number; /** pembuka langsung menyambung ke terbang, tanpa lembar misi di antaranya */ seamless?: boolean; /** bukan misi cerita: tempat mencoba, dengan adegan yang bisa ditonton dari lembarnya */ uji?: { adegan: { id: string; nama: Key }[] }; load?: (host: MissionHost) => MissionStage | null }
 export const MISSIONS: Mission[] = [
   { id: '1.1', load: loadM11, seamless: true },
   { id: '1.2', load: loadM12, seamless: true },
   { id: '1.3', load: loadM13, seamless: true },
   { id: '1.4', load: loadM14, seamless: true }, { id: '1.5', load: loadM15, seamless: true, secret: true },
   { id: '2.1', load: loadM21, seamless: true }, { id: '2.2', load: loadM22, seamless: true }, { id: '2.3', load: loadM23, seamless: true }, { id: '2.4', load: loadM24, seamless: true, secret: true, parts: 3 },
-  { id: '3.1', load: loadM31, seamless: true }, { id: '3.2', load: loadM32, seamless: true }, { id: '3.3', load: loadM33, seamless: true },
+  { id: '3.1', load: loadM31, seamless: true }, { id: '3.2', load: loadM32, seamless: true }, { id: '3.3', load: loadM33, seamless: true }, { id: '3.4', load: loadM34, seamless: true, polos: true },
 ]
 /** tempat mencoba Alap Mk II dan close-up pesawat, tampil di daftar misi selama masa uji. Di luar MISSIONS, jadi tidak ikut urutan cerita */
 export const UJI: Mission[] = [{ id: '3.3-uji', load: loadUji, uji: { adegan: [{ id: '3.1-jet', nama: 'uji.jet' }, { id: '3.3-alap', nama: 'uji.alap' }] } }]

@@ -40,6 +40,8 @@ export interface Tuning {
   /** membawa bangkai (misi 3.2): hp = benturan sampai kabelnya putus, heal = detik sampai pulih satu, pull = kuatnya belokan mengayun beban, damp = redaman ayunan, pola = urutan tembakan, early, late, eta, rest = cincin seperti di 2.3 */
   tow: { hp: number; heal: number; pull: number; damp: number; pola: Pola[]; /** kuatnya angin pada bangkai (m/detik²) */ gust: number; early: number; late: number; eta: number; rest: number; cue: boolean }
   /** topan (misi 3.3 dan tempat ujinya): gust = dorongan angin (m/detik), guide = laju hidung lurus kembali, gate = setengah lebar gerbang (m), shots = tembakan, sisanya cincin seperti di 2.3 */
+  /** misi 3.4: hp = kena sampai jatuh, angin = geseran bom (m/detik), tahu = bagian angin yang sudah dihitung bidikan, ledak = jari-jari bom (m), lama = detik di atas satu ladang, isi = detik per bom, bantu = bantuan kemudi, debu = tebal pasir, kapal = pengejar per serangan, mateo = detik sampai Mateo menjatuhkan satu, beruntun = peluang tembakan ganda */
+  ladang: { hp: number; angin: number; tahu: number; ledak: number; lama: number; isi: number; bantu: number; debu: number; kapal: number[]; mateo: number; beruntun: number; rest: number }
   /** misi 3.3, di atas nilai haul dan topan: hp = kena sampai terbungkus, serangan di pelabuhan dan di kereta sebagai [pembungkus, pengejar], harm = bagian yang terbungkus tiap detik per kapal, petir = jeda sambaran (detik), meleset = penyebarannya (rad), hana = detik antar bantuan Hana */
   badai: { hp: number; wavesH: [number, number][]; wavesT: [number, number][]; harm: number; petir: number; meleset: number; hana: number; /** detik sampai satu misil kembali */ reload: number; rest: number }
   topan: { gust: number; guide: number; gate: number; shots: number; early: number; late: number; eta: number; cue: boolean }
@@ -64,6 +66,7 @@ export const TUNING: Record<Level, Tuning> = {
     hold: { hp: 5, a: [[1, 0], [1, 1], [2, 0], [2, 1]], b: [['r', 1], ['p', 2], ['r', 2], ['p', 2], ['r', 2]], tough: 2, crawl: 58, harm: 0.014, mend: 0.04, cover: 38, help: 30, early: 0.95, late: 0.14, eta: 2.9, rest: 5, cone: 0.32, lock: 0.5, reload: 3, wag: 0.5, cue: true },
     pass: { hp: 6, wait: 34, free: 72, guide: 0.8, guard: 24, aim: 0.35, dust: 0.45 },
     tow: { hp: 6, heal: 9, pull: 0.3, damp: 0.42, pola: ['depan', 'samping', 'dua'], gust: 8, early: 0.95, late: 0.24, eta: 2.9, rest: 4, cue: true },
+    ladang: { hp: 6, angin: 12, tahu: 1, ledak: 72, lama: 46, isi: 1.5, bantu: 0.9, debu: 0.4, kapal: [1, 2, 2], mateo: 13, beruntun: 0.15, rest: 5 },
     badai: { hp: 5, wavesH: [[1, 0], [1, 1], [2, 0], [2, 1], [2, 1]], wavesT: [[1, 0], [1, 1], [2, 0], [1, 1], [2, 1]], harm: 0.013, petir: 4, meleset: 0.24, hana: 11, reload: 3.2, rest: 5.2 },
     topan: { gust: 34, guide: 0.5, gate: 46, shots: 2, early: 0.95, late: 0.14, eta: 2.9, cue: true },
     range: { magnet: 26, splash: 32, chain: 62, fog: 85, lead: true },
@@ -85,6 +88,7 @@ export const TUNING: Record<Level, Tuning> = {
     hold: { hp: 4, a: [[1, 1], [2, 1], [2, 1], [3, 1]], b: [['r', 2], ['p', 2], ['r', 2], ['p', 3], ['r', 3]], tough: 2, crawl: 70, harm: 0.018, mend: 0.03, cover: 28, help: 24, early: 0.82, late: 0.18, eta: 2.5, rest: 4, cone: 0.27, lock: 0.6, reload: 3.6, wag: 0.55, cue: true },
     pass: { hp: 5, wait: 34, free: 68, guide: 0.4, guard: 12, aim: 0.7, dust: 0.65 },
     tow: { hp: 4, heal: 12, pull: 0.38, damp: 0.3, pola: ['depan', 'samping', 'dua', 'samping'], gust: 12, early: 0.82, late: 0.26, eta: 2.5, rest: 3.2, cue: true },
+    ladang: { hp: 5, angin: 20, tahu: 0.55, ledak: 56, lama: 44, isi: 1.8, bantu: 0.5, debu: 0.6, kapal: [2, 2, 3], mateo: 15, beruntun: 0.35, rest: 4.2 },
     badai: { hp: 5, wavesH: [[1, 1], [2, 1], [2, 1], [3, 1], [3, 1]], wavesT: [[1, 1], [2, 0], [2, 1], [2, 1], [2, 1]], harm: 0.0125, petir: 2.7, meleset: 0.18, hana: 12, reload: 3.4, rest: 4.6 },
     topan: { gust: 48, guide: 0.15, gate: 38, shots: 3, early: 0.82, late: 0.18, eta: 2.5, cue: true },
     range: { magnet: 15, splash: 25, chain: 62, fog: 105, lead: true },
@@ -106,6 +110,7 @@ export const TUNING: Record<Level, Tuning> = {
     hold: { hp: 4, a: [[2, 1], [2, 1], [3, 1], [3, 2]], b: [['r', 2], ['p', 3], ['r', 3], ['p', 3], ['r', 3]], tough: 2, crawl: 80, harm: 0.022, mend: 0.02, cover: 20, help: 28, early: 0.68, late: 0.2, eta: 2.1, rest: 3.3, cone: 0.23, lock: 0.7, reload: 4, wag: 0.6, cue: false },
     pass: { hp: 4, wait: 34, free: 68, guide: 0.2, guard: 9, aim: 0.9, dust: 0.75 },
     tow: { hp: 3, heal: 16, pull: 0.45, damp: 0.22, pola: ['depan', 'dua', 'samping', 'tiga', 'samping'], gust: 15, early: 0.72, late: 0.28, eta: 2.1, rest: 2.6, cue: false },
+    ladang: { hp: 4, angin: 28, tahu: 0, ledak: 46, lama: 42, isi: 2.1, bantu: 0.25, debu: 0.75, kapal: [2, 3, 3], mateo: 17, beruntun: 0.5, rest: 3.8 },
     badai: { hp: 5, wavesH: [[2, 1], [2, 1], [2, 1], [3, 1], [3, 1]], wavesT: [[2, 1], [2, 1], [2, 1], [3, 1], [3, 1]], harm: 0.0115, petir: 2.1, meleset: 0.13, hana: 13, reload: 3.4, rest: 5.2 },
     topan: { gust: 62, guide: 0, gate: 32, shots: 4, early: 0.68, late: 0.2, eta: 2.1, cue: false },
     range: { magnet: 0, splash: 18, chain: 0, fog: 120, lead: false },

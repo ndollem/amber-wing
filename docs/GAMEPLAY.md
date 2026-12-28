@@ -567,6 +567,29 @@ Empat bagian: **tembus badai**, **di atas awan**, **pelabuhan**, lalu **kereta**
 - **Bintang**: kereta tidak tersentuh, dan pelabuhan tidak pernah separuh terbungkus.
 - Alamat uji: `?misi=3.3&langsung=1&dari=1` (2 = kereta). `&sejak=20`, `&petir=1`, `&atas=3`, `&kilat=0.5`, `&tembak=0.6`, atau `&akhir=1` membekukan gambar.
 
+### 3.4 Ladang Damar
+Pengebom berat Rajawali di atas enam ladang damar. Aturan di `src/story/m34/ladang.ts`, dunia di `kano.ts`, angka per tingkat di kolom `ladang` `src/difficulty.ts`.
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Kena sampai jatuh | 6 | 5 | 4 |
+| Geseran bom oleh angin (m/detik) | 12 | 20 | 28 |
+| Bagian angin yang sudah dihitung bidikan | semua | 55% | tidak ada |
+| Jari-jari bom (m) | 72 | 56 | 46 |
+| Detik di atas satu ladang | 46 | 44 | 42 |
+| Kapal pengejar per serangan | 1, 2, 2 | 2, 2, 3 | 2, 3, 3 |
+| Peluang tembakan ganda | 15% | 35% | 50% |
+
+- **Sektor**: pemain 1, 2, 5; Cole 3 (milik Mateo yang menolak); Hana 4; Zainab 6. Tiap ladang punya lima simpul.
+- **Kamera** turun ke pandangan dari atas saat mendekati ladang pemain. Bidikan menunjukkan titik jatuh bom, sekitar 190 m di depan pesawat.
+- **Elak** menggantikan Roll: badannya rebah dan meluncur 34 m ke samping dalam 1,25 detik. Rajawali tidak bisa membalas; Mateo menjatuhkan pengejar satu per satu.
+- **Tinggi** dijaga sendiri sekitar 215 m, jadi terbang tinggi bukan jalan keluar.
+- **Gagal** hanya kalau jatuh. Titik ulang: sebelum sektor 2, dan sebelum sektor 5.
+- **Bintang** tidak ada. Layar hasilnya peta enam sektor: warnanya keadaan sebenarnya, angkanya yang dilaporkan.
+- Alamat uji: `?misi=3.4&langsung=1&dari=1` (2 = sektor 5). `&sektor=6`, `&lewat=5`, `&tembak=0.6`, atau `&ibu=0.5` membekukan gambar. `&pilot=sengaja` membiarkan ladangnya.
+
+**Spoiler, pilihan tersembunyi.** Ladang pemain dianggap dibiarkan kalau tidak ada bom sama sekali, atau semuanya jatuh di luar ladang. Bom yang jatuh di dalam ladang tanpa mengenai simpul dihitung mencoba, dan sisanya dituntaskan Cole. Nomor sektornya disimpan di `pilihan['3.4'].dibiarkan` (`save.ts`) untuk 6.2 dan epilog, menurut permainan terakhir. Tidak ada tulisan di game yang menyebutnya; Bayu hanya berbisik `3.4-09`.
+
 ### Alap Mk II (tempat uji berangin, dipakai misi 3.3 nanti)
 Angka rasanya di `ALAP2_RASA` `src/story/m33/topan.ts`, anginnya di kolom `topan` `src/difficulty.ts`.
 

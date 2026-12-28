@@ -243,6 +243,18 @@ export const LINES = {
   "3.3-09": ["HANA","Pengawalan kereta dilanjutkan.","Continuing train escort."],
   "3.3-10": ["COLE","Dia nggak bilang apa-apa. Kukira dia setuju.","She didn't say anything. I thought she was okay with it."],
   "3.3-11": ["ZAINAB","Diam bukan berarti setuju, Cole.","Silence isn't consent, Cole."],
+  "3.4-01": ["ZAINAB","Rumah saya di belakang pasar. Ada pohon mangga di halamannya. // Amina sembilan tahun. Yusuf enam.","My house is behind the market. There's a mango tree in the courtyard. // Amina is nine. Yusuf is six."],
+  "3.4-02": ["ZAINAB","Direktorat bilang damar itu menyebar. Kalau tidak dibakar, kota lain menyusul. // Kalau memang harus dilakukan, biar saya yang melakukan. Bukan orang asing.","The Directorate says the damar is spreading. If we don't burn it, another town is next. // If it has to be done, then I'll do it. Not a stranger."],
+  "3.4-03": ["ZAINAB","Hati-hati dengan anginnya. Masing-masing ambil sektornya. // Yang utara bagian saya.","Watch the wind. Everyone take your own sector. // North is mine."],
+  "3.4-04": ["MATEO","Aku... maaf. Aku nggak bisa. Dulu aku pernah menolak, dan hari ini pun nggak bisa.","I... I'm sorry. I can't. I said no once before, and I can't do it today either."],
+  "3.4-05": ["ZAINAB","Saya tahu, Mateo. Naiklah. Jaga kami dari atas.","I know, Mateo. Climb. Watch over us from up there."],
+  "3.4-06": ["COLE","Itu cuma... mereka sudah nggak ada, kan? Sudah lama nggak ada.","It's just... they're already gone, right? They've been gone a while."],
+  "3.4-07": ["HANA","...Sektor empat, bom dijatuhkan. Tepat sasaran, seratus persen.","...Sector four, bombs away. One hundred percent on target."],
+  "3.4-08": ["ZAINAB","Tidur yang nyenyak, anak-anakku.","Sleep well, my children."],
+  "3.4-09": ["BAYU","...Anginnya kencang. Pasti karena angin.","...The wind's strong. It must have been the wind."],
+  "3.4-10": ["ZAINAB","Sudah selesai. Ayo pulang.","It's done. Let's go home."],
+  "3.4-11": ["COLE","Semua beres?","Everything good?"],
+  "3.4-12": ["HANA","Ya. Tidak ada masalah.","Yes. No problems."],
 } satisfies Record<string, [who: string, id: string, en: string]>
 export type Code = keyof typeof LINES
 /** baris dialog tiap cutscene, menurut urutan naskah */
@@ -272,4 +284,6 @@ export const SCENES: Record<string, Code[]> = {
   "3.2-tutup": ["3.2-10","3.2-11","3.2-12","3.2-13"],
   "3.3-buka": ["3.3-01","3.3-02","3.3-03","3.3-04"],
   "3.3-tutup": ["3.3-10","3.3-11"],
+  "3.4-buka": ["3.4-01","3.4-02"],
+  "3.4-tutup": ["3.4-11","3.4-12"],
 }

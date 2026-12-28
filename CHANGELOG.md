@@ -4,6 +4,10 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Misi 3.4 Ladang Damar
+- Misi baru dengan pengebom Rajawali di atas Kano: kamera dari atas, bom yang digeser angin, gelombang pasir, dan kapal pengejar yang dihindari dengan Elak.
+- Layar hasilnya berupa peta enam sektor, tanpa bintang.
+
 ### Misi 3.3 Topan
 - Misi baru dengan Alap Mk II: menembus badai sambil menghindari petir, naik ke atas lautan awan, turun lewat mata topan untuk menjaga pelabuhan evakuasi, lalu mengawal kereta terakhir di tepi pantai.
 - Mata topan yang bergeser adalah satu-satunya tempat tanpa angin. Di luarnya jet terdorong, dan pelat di sayapnya menyala.
