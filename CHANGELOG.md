@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Cutscene 3.3 diperbaiki lagi (18 hal dari pemeriksaan ulang): tutup jam memipih bertahap, mulut tokoh memakai tiga bentuk menurut suaranya, bekas telapak memudar halus, pegas melecut ke satu arah, dan kaleng tetap di kiri sepatu. Pembuka menjadi 1 menit 4 detik.
 - Cutscene misi 3.4 "Ladang Damar" bergerak: pembuka (18 bidikan, 59 detik) dan penutup (19 bidikan, 56 detik), dengan nomor sektor dan tulisan BERSIH / CLEAR 100% dari kode. Halaman sektor empat dibetulkan lewat kode. Menunggu persetujuan pemilik game.
 - Cutscene 3.3 diperbaiki sesudah diperiksa adegan per adegan: jam saku tertutup rapat, lembah menggelap dan lampu rumahnya padam satu per satu, bekas telapak menguap perlahan, pegas jam benar-benar patah, dan mulut Solheim, Zainab, dan Cole bergerak saat berbicara.
 - Halaman subuh 3.4 dibetulkan lewat kode: gelang Zainab di tangan kiri, kotak penerjemah di telinga kanan untuk Bayu dan Zainab, dan langit kilas balik krem hangat.
