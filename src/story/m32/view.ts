@@ -2,10 +2,11 @@
 import * as THREE from 'three'
 import type { Fx } from '../../fx'
 import { COMMON, FRAG, hot, type Uniforms } from '../../glsl'
-import { heightAt, rng } from '../../world'
+import { heightAt, rng, smooth } from '../../world'
 import { soloOutline } from '../../jet'
-import { bentukDari, catBaru, type Cat } from '../../pesawat/fase3/alat'
+import { bentukDari, catBaru, rakit, type Cat, type U } from '../../pesawat/fase3/alat'
 import { MERIDIAN } from '../../pesawat/fase3/benda31'
+import { BANGKAI_GANTUNG } from '../../pesawat/fase3/besar'
 import { hullMat, seed } from '../m21/view'
 import { box, toon, type Part } from '../toon'
 import { CABLE, ROCKS, SHIP, at, half, type Tow } from './fjord'
@@ -37,22 +38,27 @@ export function makeFjord(scene: THREE.Scene, uniforms: Uniforms, fx: Fx) {
   for (const c of ROCKS) { const q = at(c.s, c.lat), y = heightAt(q.x, q.z); lamps.push({ g: box(1.2, 9, 1.2), color: '#e6d8c0', at: [q.x, y + 4, q.z] }, { g: new THREE.IcosahedronGeometry(2.6, 1), color: '#ff5a32', glow: 2, at: [q.x, y + 10, q.z] }) }
   toon(scene, uniforms, [...homes, ...falls, ...lamps])
 
-  // bangkai: lengkungan toska yang patah, inti ambernya masih berdenyut. Dijerat jala
-  const wreck = new THREE.Group(); scene.add(wreck); const arc = new THREE.TorusGeometry(12, 4.6, 7, 16, 3.5), P = arc.getAttribute('position'); for (let i = 0; i < P.count; i++) { const a = Math.atan2(P.getY(i), P.getX(i)), k = 0.45 + 0.55 * Math.sin(Math.max(0, Math.min(3.14, (a < -0.4 ? a + 6.283 : a) * 0.9))); P.setZ(i, P.getZ(i) * (0.5 + k)) } arc.computeVertexNormals()
-  const body = toon(wreck, uniforms, [{ g: arc, color: '#2f7a8c', turn: [0, 0, -0.2] }, { g: new THREE.TorusGeometry(12.6, 1.1, 5, 16, 3.1), color: '#9fd0cb', turn: [0, 0, -0.1] }, { g: new THREE.IcosahedronGeometry(3.6, 1), color: '#ffc45a', glow: 2, at: [0, 8, 0] }, { g: new THREE.IcosahedronGeometry(1.8, 1), color: '#fff0b8', glow: 2, at: [0, 8, 2.6] }, ...[-9, -3, 3, 9].map((x): Part => ({ g: new THREE.TorusGeometry(9 - Math.abs(x) * 0.25, 0.3, 4, 12), color: '#d9c9a8', at: [x, 5, 0], turn: [0, Math.PI / 2, 0] }))]); body.scale.setScalar(1.05)
+  // bangkai: taring toska yang patah, dibelit sabuk ke satu cincin. Titik nolnya di cincin; badannya TALI meter di bawahnya, tepat di beban yang dihitung fjord.ts
+  const TALI = 10, wreck = rakit(uniforms as U, BANGKAI_GANTUNG); scene.add(wreck); for (const m of wreck.children) (m as THREE.Mesh).renderOrder = 2
   const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 1, 5).translate(0, -0.5, 0), new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms, vertexShader: COMMON + 'void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: COMMON + `out vec4 o; void main(){ o = vec4(${hot('#e9dcc4')}, 1.0); }` })); rope.frustumCulled = false; rope.renderOrder = 3; scene.add(rope)
   const geo = seed(), mat = hullMat(uniforms, false), foes = [0, 1, 2].map(() => { const m = new THREE.Mesh(geo, mat); m.scale.setScalar(13); m.renderOrder = 6; m.rotation.order = 'YXZ'; m.frustumCulled = false; m.visible = false; scene.add(m); return m })
+  /** bangkai yang sudah direbahkan di geladak: cincinnya */
+  const rest = pad.clone().setY(SHIP.deck + 20.2), swing = new THREE.Quaternion(), turn = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0)
   const down = new THREE.Vector3(0, -1, 0), v = new THREE.Vector3(), fall = new THREE.Vector3(), still = new THREE.Vector3(); let loose = 0, vy = 0
   return {
     foes, wreck, pad,
     step(e: Tow | null, dt: number, time: number, /** pangkal kabel di perut pesawat */ hook: THREE.Vector3) {
       wreck.visible = rope.visible = !!e; for (const m of foes) m.visible = false; if (!e) return
       const cut = e.phase === 'putus', home = e.phase === 'selesai'
-      if (cut) { if (!loose) { vy = 0; fall.copy(e.load); still.copy(e.f.vel) } loose += dt; vy -= 34 * dt; fall.addScaledVector(still, dt).setY(Math.max(-18, fall.y + vy * dt)); if (fall.y > -17 && fall.y < 2 && vy < -10) { fx.water(fall.x, fall.z); vy = -8 } wreck.position.copy(fall); rope.visible = false }
-      else if (home) { if (e.t < 2.3) wreck.position.set(hook.x, hook.y - 24, hook.z); if (e.t > 1.7) wreck.position.lerp(pad, Math.min(1, dt * 6)); rope.visible = e.t < 2.6 } // diturunkan di geladak, lalu kabelnya dilepas
-      else { loose = 0; wreck.position.copy(e.load) }
-      wreck.rotation.set(e.fore * 0.8, e.f.yaw + 0.5 + Math.sin(time * 0.35) * 0.25, e.sway * 0.9 + (cut ? loose : 0)); if (rope.visible) { v.copy(hook).sub(wreck.position); const long = v.length(); rope.position.copy(wreck.position).add(v); rope.scale.set(1, long - 8, 1); rope.quaternion.setFromUnitVectors(down, v.negate().normalize()) }
-      if (!cut && Math.sin(time * 2.1) > 0.97) fx.flare(wreck.position)
+      if (cut) { if (!loose) { vy = 0; fall.copy(e.load); still.copy(e.f.vel) } loose += dt; vy -= 34 * dt; fall.addScaledVector(still, dt).setY(Math.max(-18, fall.y + vy * dt)); if (fall.y > -17 && fall.y < 2 && vy < -10) { fx.water(fall.x, fall.z); vy = -8 } wreck.position.copy(fall).setY(fall.y + TALI); wreck.rotation.set(loose * 0.35, e.f.yaw, e.sway + loose * 0.5); rope.visible = false }
+      else {
+        // menggantung searah kabel: cincinnya di ujung kabel, badannya ikut miring
+        loose = 0; v.copy(e.load); if (home) v.copy(hook).setY(hook.y - 30 - 12 * smooth(0.9, 2.2, e.t)); const lepas = home && e.t > 2.2
+        if (lepas) { wreck.position.lerp(rest, Math.min(1, dt * 6)); wreck.rotation.set(0, wreck.rotation.y, 0) } // diturunkan di geladak, lalu kabelnya dilepas
+        else { v.sub(hook); const long = v.length(); v.divideScalar(long); swing.setFromUnitVectors(down, v); wreck.position.copy(hook).addScaledVector(v, long - TALI); wreck.quaternion.copy(swing).multiply(turn.setFromAxisAngle(up, e.f.yaw + Math.sin(time * 0.35) * 0.2)) }
+        rope.visible = !home || e.t < 2.6; v.copy(wreck.position).sub(hook); rope.position.copy(hook); rope.scale.set(1, v.length(), 1); rope.quaternion.setFromUnitVectors(down, v.normalize())
+      }
+      if (!cut && Math.sin(time * 2.1) > 0.97) fx.flare(e.load)
       if (e.phase === 'musuh' || (e.phase === 'pulang' && e.t < 4)) e.foes.forEach((q, i) => { const m = foes[i]; m.visible = q.gone === 0; m.position.copy(q.pos); m.rotation.set(0, q.yaw, Math.sin(time * 0.9 + i) * 0.12) })
     },
     long: CABLE,

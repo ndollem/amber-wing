@@ -556,6 +556,11 @@ Pilot lama yang menggeser terus-menerus hasilnya setara dengan sebelumnya, kecua
 
 **Diuji.** 3.1 dan 3.2 67 milidetik per gambar di browser uji, 2.3 83. Pilot uji 3.2, tujuh kebiasaan di tiga tingkat: angkanya sama persis dengan sebelum Camar dipasang.
 
-**Masih sementara.** Bangkai kapal di kabel 3.2 masih bentuk buatan sesi game. Rancangan `BANGKAI_GANTUNG` sudah ada, belum diminta dipasang.
+**Bangkai.** `BANGKAI_GANTUNG` dipasang di kabel 3.2 sesudahnya. Jari-jari sentuhnya dari 12 menjadi 10 m, mengikuti bentuk barunya; semua pilot uji yang dulu sampai tetap sampai.
 
 **Belum dipasang.** Feri, perahu nelayan, bom.
+
+### Halaman kedua untuk cutscene Fase 3 (2026-12-27)
+`tools/halaman.mjs` menggantikan `tools/pasang-padat.mjs` dan membangun kedua halaman; penjelasannya di `docs/bahan/README.md`. Belum ada cutscene Fase 3 yang disetujui, jadi halaman keduanya belum dibuat dan tombolnya belum tampil. Salinan gambar lama di halaman utama dan berkas asli tidak dihapus.
+
+**Tes yang sudah usang.** `misi.cjs manga` menguji pemutar halaman diam (`.mg-page`), padahal semua cutscene sekarang memakai pemutar bergerak. Penggantinya `satu`, `mulus`, `tengah`, dan `narator`.

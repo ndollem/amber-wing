@@ -8,7 +8,8 @@
     "pesawat": "tsc --noEmit && vite build -c vite.pesawat.ts",
     "fase3": "tsc --noEmit && vite build -c vite.fase3.ts",
     "laguna": "tsc --noEmit && vite build -c vite.laguna.ts",
-    "halaman": "npm run build && node tools/pasang-padat.mjs setia"
+    "halaman": "tsc --noEmit && node tools/halaman.mjs utama",
+    "halaman:fase3": "tsc --noEmit && node tools/halaman.mjs fase3"
   },
   "dependencies": {
     "three": "^0.188.0"

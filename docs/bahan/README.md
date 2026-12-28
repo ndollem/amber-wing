@@ -9,6 +9,23 @@ Kodenya di `src/story/bahan.ts`. Isi cutscenenya tetap gambar, gerak, dan suara,
 - Server luarnya harus mengirim `Access-Control-Allow-Origin`. Permintaan sebagian (`Range`) sebaiknya didukung, supaya unduhan yang putus diteruskan.
 - **Halaman claude.ai memblokir unduhan dari alamat luar.** Jadi alamat luar baru bisa dipakai kalau gamenya sendiri dibuka dari luar claude.ai, misalnya situs sendiri atau aplikasi Android.
 
+## Dua halaman selama masa uji
+Satu halaman claude.ai dibatasi 268 MB dan 512 berkas. Halaman itu juga tidak boleh mengunduh dari halaman lain, jadi halaman kedua memuat **game yang sama** dengan cutscene Fase 3 di dalamnya.
+
+| Halaman | Perintah | Hasil | Cutscene | Mutu gambar |
+|---|---|---|---|---|
+| Utama | `npm run halaman` | `dist/` | Fase 1 dan 2 | setia |
+| Fase 3 | `npm run halaman:fase3` | `dist-fase3-halaman/` | Fase 3 yang sudah disetujui | utuh, sama persis dengan aslinya |
+
+- Pengaturannya di `halaman.json`. Cutscene Fase 3 hanya ikut kalau namanya ada di `disetujui`. **Isi daftar itu hanya sesudah pemilik game menyetujui adegannya.**
+- Alatnya (`tools/halaman.mjs`) tidak pernah memotong atau menurunkan mutu. Kalau melewati batas, ia berhenti dengan pesan TIDAK MUAT, lalu bahannya dibagi ke halaman lain.
+- Memasang cutscene pertama: isi `disetujui`, `node tools/padatkan.mjs utuh`, `npm run halaman:fase3`, buat halaman barunya, tulis alamatnya di `fase3.url`, lalu `npm run halaman` supaya tombol "Dengan cutscene" muncul di halaman utama.
+- Halaman Fase 3 mulai dari Fase 3 dan punya tombol ke halaman utama. Misi 3.x tetap bisa dimainkan di halaman utama, dengan adegan teks.
+- Progres, bintang, dan simpanan bahan terpisah di tiap halaman.
+- Perkiraan 13 adegan Fase 3: sekitar 140 MB dengan mutu utuh, jadi muat di satu halaman.
+- Uji: `node tools/uji-halaman.cjs <folder kosong>` memakai cutscene tiruan.
+- Solusi akhirnya (situs sendiri atau aplikasi) dibicarakan nanti.
+
 ## Urutan unduhan
 - Yang sedang ditunggu pemain didahulukan, tiga berkas sekaligus.
 - Selama terbang: adegan tengah misi, penutup misi, lalu pembuka misi berikutnya. Satu berkas pada satu waktu, dan gambarnya dibongkar satu per satu supaya terbangnya tidak tersendat.
@@ -28,7 +45,7 @@ Kodenya di `src/story/bahan.ts`. Isi cutscenenya tetap gambar, gerak, dan suara,
 `tools/jaringan.cjs` menjalankan server bahan di alamat lain, lalu memperlambat, memutus, dan mengganti versinya. Cara menyiapkannya ada di awal berkas itu.
 
 ## Pemadatan
-**Halaman game memakai versi setia**, dipilih pemilik game pada 2026-12-27. Cara membuatnya: `node tools/padatkan.mjs setia`, lalu `npm run halaman`, yang mengganti isi `dist/manga` saja. `node tools/padatkan.mjs <utuh|setia|halus|padat>` menulis ke `padat/<versi>/`, folder terpisah yang tidak ikut ke git. File asli di cabang manga (commit bdec770) tidak disentuh. `public/manga` hanya salinannya, tidak ikut ke git, dan dibuat lagi dengan `tools/ambil-manga.py`.
+**Halaman game memakai versi setia**, dipilih pemilik game pada 2026-12-27. Cara membuatnya: `node tools/padatkan.mjs setia`, lalu `npm run halaman`. `node tools/padatkan.mjs <utuh|setia|halus|padat>` menulis ke `padat/<versi>/`, folder terpisah yang tidak ikut ke git. File asli di cabang manga (commit bdec770) tidak disentuh. `public/manga` hanya salinannya, tidak ikut ke git, dan dibuat lagi dengan `tools/ambil-manga.py`.
 
 | Gambar (MB) | Asli | Utuh | Setia | Halus | Padat |
 |---|---|---|---|---|---|

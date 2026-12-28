@@ -10,6 +10,7 @@ import { load as loadM24 } from './m24/main'
 import { load as loadM31 } from './m31/main'
 import { load as loadM32 } from './m32/main'
 import { load as loadUji } from './m33/uji'
+import { DI_FASE3 } from '../halaman'
 import type { Key } from '../i18n'
 import type { Level } from '../difficulty'
 import { progress } from './save'
@@ -52,7 +53,7 @@ export const MISSIONS: Mission[] = [
 /** tempat mencoba Alap Mk II dan close-up pesawat, tampil di daftar misi selama masa uji. Di luar MISSIONS, jadi tidak ikut urutan cerita */
 export const UJI: Mission[] = [{ id: '3.3-uji', load: loadUji, uji: { adegan: [{ id: '3.1-jet', nama: 'uji.jet' }, { id: '3.3-alap', nama: 'uji.alap' }] } }]
 /** misi pertama yang belum tamat */
-export const nextMission = () => MISSIONS.find(m => m.load && !progress(m.id)) ?? null
+export const nextMission = () => MISSIONS.find(m => m.load && (!DI_FASE3 || phaseOf(m.id) === '3') && !progress(m.id)) ?? null
 export const phaseOf = (id: MissionId) => id[0] as '1' | '2' | '3'
 /** masa uji: semua misi bisa dibuka tanpa menamatkan misi sebelumnya. Kembalikan ke false sebelum rilis */
 export const OPEN_ALL = true

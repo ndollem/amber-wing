@@ -4,6 +4,11 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Bangkai baru di 3.2, dan jalur halaman kedua untuk Fase 3
+- Bangkai di kabel 3.2 memakai rancangan yang rinci: taring toska yang patah, dibelit sabuk ke satu cincin, dengan sarang amber di patahannya. Ia menggantung searah kabel, jadi ayunannya terbaca.
+- Kamera 3.2 mundur sedikit supaya bangkainya selalu terlihat utuh. Batas sentuhnya disesuaikan dengan bentuk barunya.
+- Cutscene Fase 3 akan berada di halaman kedua selama masa uji, supaya tidak dipotong atau diturunkan mutunya. Alatnya siap; halamannya dibuat saat cutscene pertama disetujui.
+
 ### Pesawat dan kendaraan Fase 3 dipasang
 - Misi 3.1: jet Zainab, Cole, dan Mateo memakai bentuknya sendiri, dan konvoinya dua belas truk hias.
 - Misi 3.2: Bayu menerbangkan Camar. Mesinnya menengadah saat mengangkat dan menurunkan beban, mendatar saat terbang, dan sedikit menengadah saat mengerem. Baling-balingnya berputar.

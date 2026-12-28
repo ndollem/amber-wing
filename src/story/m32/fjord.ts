@@ -16,7 +16,7 @@ export const FROM = [500, ENEMY - 60, CALM - 150]
 /** tiang karang: terlalu rendah untuk pesawat, tetapi bebannya bisa tersangkut */
 export const ROCKS: { s: number; lat: number; r: number }[] = [{ s: 1350, lat: 30, r: 32 }, { s: 1950, lat: -34, r: 34 }, { s: 2550, lat: 32, r: 36 }, { s: 3150, lat: -30, r: 36 }, { s: 3750, lat: 28, r: 38 }, { s: CALM + 450, lat: -30, r: 36 }, { s: CALM + 1050, lat: 34, r: 38 }]
 /** panjang kabel dan jari-jari bangkai */
-export const CABLE = 44, SIZE = 12
+export const CABLE = 44, SIZE = 10
 const FLY = 98, G = 30
 
 export const half = (s: number) => 118 + 16 * Math.sin(s / 520) - 14 * smooth(1700, 2100, s) * (1 - smooth(3500, 3900, s)) + 600 * smooth(CALM + 700, SHIP.s - 200, s)

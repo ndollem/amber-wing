@@ -1,6 +1,7 @@
 // Pengambil bahan cutscene: dari mana, bergiliran, disimpan di HP, dan diteruskan kalau jaringannya putus.
 // SATU pengaturan alamat: VITE_BAHAN saat build. Kosong = folder manga/ di samping halaman game. Contoh: VITE_BAHAN=https://bahan.contoh.id npm run build
 // Hanya gambar, suara, dan data yang boleh datang dari luar. Mesin gambarnya (.js) selalu diambil dari samping halaman, karena ia dijalankan sebagai kode.
+import { DI_FASE3 } from '../halaman'
 const BASE = (import.meta.env.VITE_BAHAN ?? '').replace(/\/+$/, '')
 export const at = (path: string) => (BASE && !path.endsWith('.js') ? `${BASE}/${path}` : path)
 
@@ -12,7 +13,7 @@ let versi: Versi = {}
 function patience(ms: number, stop: AbortController) { let left = ms / 500; const id = setInterval(() => { if (--left <= 0) { clearInterval(id); stop.abort() } }, 500); return { alive: () => { left = ms / 500 }, end: () => clearInterval(id) } }
 
 // --- simpanan di HP. Semua kegagalannya diam: tanpa simpanan, game mengunduh seperti biasa
-const DB = 'amber-wing.bahan'
+const DB = DI_FASE3 ? 'amber-wing.bahan.fase3' : 'amber-wing.bahan' // tiap halaman membuang yang tidak ada di daftarnya, jadi simpanannya dipisah
 let db: Promise<IDBDatabase | null> | null = null
 const open = () => (db ??= new Promise(ok => { try { const r = indexedDB.open(DB, 1); r.onupgradeneeded = () => r.result.createObjectStore('berkas'); r.onsuccess = () => ok(r.result); r.onerror = r.onblocked = () => ok(null) } catch { ok(null) } }))
 async function ask<T>(mode: IDBTransactionMode, f: (s: IDBObjectStore) => IDBRequest<T>): Promise<T | undefined> {

@@ -38,6 +38,7 @@ const TEXT = {
   // mode cerita: alur bersama. Dialog tidak di sini, tetapi di story/naskah.gen.ts
   'load.story': ['Menyiapkan akademi…', 'Preparing the academy…'],
   'story.phase1': ['Fase 1: Amber', 'Phase One: Amber'], 'story.phase2': ['Fase 2: Langit Jatuh', 'Phase Two: The Falling Sky'], 'story.phase3': ['Fase 3: Sayap Gabungan', 'Phase Three: Joint Wing'], 'story.tab': ['Fase {n}', 'Phase {n}'], 'story.soon': ['Sedang dibuat', 'In the making'], 'story.locked': ['Terkunci', 'Locked'], 'story.new': ['Belum dimainkan', 'Not played yet'],
+  'story.keUtama': ['Fase 1 dan 2 ↗', 'Phases 1 and 2 ↗'], 'story.keFase3': ['Dengan cutscene ↗', 'With cutscenes ↗'],
   'story.hangar': ['Hanggar', 'Hangar'], 'hangar.count': ['Pernah diterbangkan {n}/{of}', 'Flown {n}/{of}'], 'hangar.flown': ['Terbang {n} kali', 'Flown {n} times'], 'hangar.once': ['Terbang 1 kali', 'Flown once'], 'hangar.met': ['Pernah ditemui', 'Encountered'],
   'hangar.locked': ['Terkunci', 'Locked'], 'hangar.fly': ['Terbangkan di misi {id} untuk membukanya', 'Fly mission {id} to unlock it'], 'hangar.meet': ['Muncul di misi {id}', 'Appears in mission {id}'], 'hangar.sheet': ['Blueprint {n}', '{n} blueprint'],
   'hangar.top': ['Atas', 'Top'], 'hangar.side': ['Samping', 'Side'], 'hangar.front': ['Depan', 'Front'], 'hangar.comma': [',', '.'],
