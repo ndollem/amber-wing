@@ -172,10 +172,9 @@ def jam_hana(L):
     K = json.load(open(f'{L}/R5.json'))['kotak']; h = Image.new('RGBA', (1536, 1024), (40, 28, 52, 255)); taruh = lambda n, g=None: (lambda im: h.alpha_composite(im, (int(K[n][0]), int(K[n][1]))) if g is None else g(im))(Image.open(f'{L}/R5-L-{n}.png').convert('RGBA')); [taruh(n) for n in ('latar', 't11', 'mahkota')]; q = Image.new('RGBA', h.size, (0, 0, 0, 0)); taruh('tangan', lambda im: q.alpha_composite(im, (int(K['tangan'][0]), int(K['tangan'][1])))); q = q.rotate(-5, Image.NEAREST, center=(520, 590), translate=(0, 18)); tangan = np.array(q); h.alpha_composite(q)
     cx, cy = lembah.BENTUK['V3'][:2]; geser = lambda a: np.roll(np.array(a)[..., :3], (cy - 540, cx - 590), (0, 1)); return np.clip(geser(h) * np.array((.60, .54, .78)), 0, 255).astype(np.uint8)
 def jam_(k, L, asli, panel, tepi):
-    """kilau kecil dari lembah yang sama di tutup jam: melengkung mengikuti tutupnya, paling terang di tengah"""
-    cx, cy = lembah.BENTUK['V3'][:2]; ox, oy = cx + 32, cy + 22; b = asli.copy(); m = np.zeros(UK, bool); X, Y = XX - ox, YY - oy; r = np.sqrt((X / 19.) ** 2 + ((Y + 1 + .010 * X ** 2) / 4.2) ** 2) + ((XX + YY) % 2) * .10; gunung = (Y < -1 - .010 * X ** 2 - 1.6 + np.abs(X) * .16) & (r < .62)
-    for batas, w in ((1., (150, 96, 92)), (.80, (206, 128, 66)), (.58, (246, 184, 78)), (.32, (255, 236, 168))): b[r < batas] = w
-    b[gunung & (np.abs(X) > 5)] = (188, 112, 66); m = r < 1.; return dasar(k, L, asli, panel, kilau=(b, m))
+    """cahaya lembah di jam Hana: garis emas tipis sepanjang tepi tutupnya, dan di sisi bawah jari-jarinya"""
+    cx, cy = lembah.BENTUK['V3'][:2]; g = lambda q: [(x + cx - 590, y + cy - 540) for x, y in q]; b = asli.copy(); f = asli.astype(int); K = Kuas(b, (cx - 60, cy - 30, cx + 100, cy + 60)); rim = g([(563, 567.8), (574, 572.8), (592, 576.2), (610, 577.2), (630, 576.2), (650, 573.2), (664, 569.2), (668.6, 563.4)]); K.garis(rim, (214, 128, 58), 2.6); K.garis(rim[2:], (255, 204, 104), 1.6); K.garis(rim[4:7], (255, 244, 200), 1.2); K.jadi(); m = (np.abs(b.astype(int) - f).max(2) > 0) & ~lp.poli(UK, g([(604, 564), (622, 564), (627, 582), (627, 600), (599, 600), (599, 582)]))
+    kulit = (f[..., 0] > 130) & (f[..., 0] - f[..., 2] > 28) & (f[..., 0] - f[..., 1] > 40); kulit = lp.nd.binary_opening(kulit, np.ones((3, 3))); m &= ~kulit; dekat = lp.poli(UK, g([(566, 536), (672, 530), (672, 566), (566, 566)])); bawah = kulit & dekat & ~np.roll(kulit, -4, 0) & (((XX + YY) % 2 == 0) | ~np.roll(kulit, -2, 0)); b[bawah] = np.clip(f[bawah] * .45 + np.array((255, 190, 96)) * .55, 0, 255); return dasar(k, L, asli, panel, kilau=(b, m | bawah))
 KHUSUS = {'V1': pelabuhan_, 'V2': lembah_, 'V3': jam_, 'R1': meja_rapat, 'R2': peta_laut, 'R3': layar, 'R4': melirik, 'R5': menutup, 'R6': zainab6, 'R7': hana7, 'R8': bangkit, 'R9': pamit, 'RA': kosong, 'RB': menguap, 'L1': lorong1, 'L2': gagang, 'L3': pegas, 'L4': kaleng4, 'L5': mengetuk, 'L6': bersandar, 'L7': cole7, 'L8': zainab8, 'L9': menaruh, 'LA': duduk, 'LB': seruling, 'LC': menyala}
 def utuh(k, L, asli, panel, tepi): return dasar(k, L, asli, panel)
 def khusus(k, L, asli, panel, tepi): return KHUSUS.get(k, utuh)(k, L, asli, panel, tepi)
@@ -188,7 +187,7 @@ RAPAT = [
  ('R3', M_(3) - .3, PT, MJ, [3]), ('R2b', M_(4) - .3, PT, [(0, (1010, 128, 300)), (1, (1016, 112, 215))], [4]), ('R4', M_(5) - .35, PT, MJ, [5]), ('R5', M_(5) + 3.6, PT, MJ, [5]),
  ('R6', M_(6) - .35, PT, MJ, [6]), ('R7', M_(7) - .5, PT, MJ, [7]), ('R7b', M_(8) - .3, PT, [(0, (1350, 520, 300)), (1, (1350, 516, 250))], [8]), ('R8', M_(9) - .35, PT, MJ, [9]), ('R1c', M_(9) + 2.3, PT, [(0, (356, 176, 262)), (1, (356, 164, 196))], [9]),
  ('R7c', M_(10) - .35, PT, [(0, (1350, 530, 230)), (1, (1350, 528, 185))], [10]), ('R9', M_(11) - .35, PT, MJ, [11]), ('RA', M_(12) - .4, PT, DM, [12]), ('RB', M_(13) - .4, PT, [(0, (1370, 850, 235)), (1, 1.0)], [13]), ('RBb', M_(14) - .35, PT, DM, [14])]
-LEMBAH = [('V1', 0, ('gelap', .6), [(0, 1.0), (1, (470, 214, 760))], [0]), ('V2', V0[1]['mulai'] - .25, PT, [(0, 1.0), (1, (790, 730, 1010))], [1]), ('V3', V0[1]['selesai'] - .15, PT, [(0, (1286, 214, 262)), (1, (1294, 222, 214))], [1])]
+LEMBAH = [('V1', 0, ('gelap', .6), [(0, 1.0), (1, (512, 208, 930))], [0]), ('V2', V0[1]['mulai'] - .25, PT, [(0, 1.0), (1, (790, 730, 1010))], [1]), ('V3', V0[1]['selesai'] - .15, PT, [(0, (1286, 214, 262)), (1, (1294, 222, 214))], [1])]
 LORONG = [
  ('L1', GESER, ('gelap', .6), MJ, [0]), ('L1b', GESER + 4.75, PT, [(0, (372, 204, 330)), (1, (386, 226, 215))], [0]), ('L2', N_(1) - .35, PT, MJ, [1]), ('L3', N_(2) - .3, PT, MJ, [2]), ('L3b', N_(3) - .4, PT, DM, [3]),
  ('L4', N_(4) - .4, PT, MJ, [4]), ('L5', N_(4) + 3.35, PT, MJ, [4]), ('L5b', N_(5) - .3, PT, [(0, (190, 458, 300)), (1, (154, 466, 262))], [5]), ('L6', N_(6) - .3, PT, [(0, J), (.4, 1.0), (1, (690, 432, 320))], [6]),
@@ -268,7 +267,7 @@ H = {
 'RBb': [bd(), *menguap_('RBb')],
 'V1': [bd(), Lp('feri', 0, piv=(390, 256), kunci=kt(*[(round(t, 2), dict(x=-26 * t, y=-.8 * t + (1.2 if n % 2 else -1.2), s=1 - .025 * t, r=.7 if n % 2 else -.7)) for n, t in enumerate(np.arange(0, LAMA['V1'] + .7, .6))])), Lp('dermaga', 0), CH(863, 125, 60, .5, .5, .5, '#ffe29a'), HUJAN(40)],
 'V2': [bd(), *[tampil(f'd{i}', DAMAR(i), DAMAR(i + 1) + .06 if i < N_DAMAR else 99) for i in range(1, N_DAMAR + 1)], Lp('napas', 0, kunci=kt((0, dict(a=0)), (DAMAR(N_DAMAR), dict(a=0)), (DAMAR(N_DAMAR) + .5, dict(a=1)), (LAMA['V2'] + .4, dict(a=.2)))), HUJAN(110, .5)],
-'V3': [bd(), Lp('kilau', 0, kunci=kt((0, dict(a=0, x=-3)), (.25, dict(a=0, x=-3)), (.6, dict(a=1, x=0)), (LAMA['V3'], dict(a=1, x=2)))), CH(lembah.BENTUK['V3'][0] + 32, lembah.BENTUK['V3'][1] + 22, 42, 0, .8, .4, '#ffb84a', kunci=kt((0, dict(kuat=0)), (.25, dict(kuat=0)), (.7, dict(kuat=.24)), (LAMA['V3'], dict(kuat=.16))))],
+'V3': [bd(), Lp('kilau', 0, kunci=kt((0, dict(a=0)), (.2, dict(a=0)), (1.1, dict(a=1)), (LAMA['V3'], dict(a=.9))))],
 'L1': [bd(), *menetes('L1'), CH(68, 168, 70, .4, 1.3, .4, '#ffb648')],
 'L1b': [bd(), *menetes('L1b'), CH(300, 262, 60, .16, .45, .6, '#ffb648')],
 'L2': [bd(), Lp('sepatu', 0), CH(640, 284, 100, .22, .45, .7, '#ffb648')],

@@ -61,15 +61,12 @@ def lembah(u=0.):
             if k < u * 1.02 - .10: damar |= ((X - q[0]) / (q[2] * 1.35)) ** 2 + ((y - q[1] + q[2] * .7) / (q[2] * 1.5)) ** 2 < 1
         damar = cv2.morphologyEx(damar.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)) > 0; _, lab, st, _ = cv2.connectedComponentsWithStats(damar.astype(np.uint8)); damar &= st[lab, cv2.CC_STAT_AREA] > 300; masuk = cv2.distanceTransform(damar.astype(np.uint8), cv2.DIST_L2, 5)
         # cahayanya mengenai lereng dan awan, makin jauh makin redup, berbutir
-        sinar = cv2.GaussianBlur(damar.astype(np.float32), (0, 0), 30) * 1.5 + cv2.GaussianBlur(damar.astype(np.float32), (0, 0), 9) * .6; langit = np.clip(1 - np.abs(y - 128) / 90., 0, 1) * np.exp(-((X - 392) / 150.) ** 2) * .34 * u; g = np.clip(sinar * .85 + langit, 0, 1); g = np.floor(g * 9 + titik(H2, W2)) / 9.; a = a * (1 + g[..., None] * np.array((1.5, .95, .15))) + g[..., None] * np.array((58, 26, -8))
+        sinar = cv2.GaussianBlur(damar.astype(np.float32), (0, 0), 30) * 1.5 + cv2.GaussianBlur(damar.astype(np.float32), (0, 0), 9) * .6; langit = np.clip(1 - np.abs(y - 128) / 90., 0, 1) * np.exp(-((X - 392) / 150.) ** 2) * .34 * u; g = np.clip(sinar * .85 + langit, 0, 1); g = np.where(lantai & ~damar, g * .45, g); g = np.floor(g * 9 + titik(H2, W2)) / 9.; a = a * (1 + g[..., None] * np.array((1.5, .95, .15))) + g[..., None] * np.array((58, 26, -8))
         inti = np.clip(.50 + .34 * np.exp(-((X - pusat) / (setengah * .55 + 6)) ** 2) + (derau(H2, W2, 26, 12, 91, 4) - .5) * .5 - .12 * np.clip((y - 200) / 60., 0, 1), 0, .999); emas = warnai(inti, [(150, 74, 40), (196, 104, 40), (230, 142, 46), (248, 182, 70), (255, 216, 112)], H2, W2, .5); lum = np.clip(a.mean(2, keepdims=True) / 150., .25, 1.25); isi_ = emas * (.58 + .42 * lum); a[damar] = isi_[damar]
         rr = np.zeros_like(a); 
         for q in RUMAH: rumah(rr, *q)
         ada = (rr.sum(2) > 0) & damar; a[ada] = (rr * np.array((1.25, .92, .55)) + emas * .34)[ada]; jd = ada & (rr[..., 0] > 240) & (rr[..., 1] > 200); a[jd] = (255, 246, 196)
         tepi = damar & (masuk < 1.6); a[tepi] = np.where((naik > 4)[..., None], np.array((222, 138, 54.)), np.array((255, 220, 120.)))[tepi]; kaki = damar & (naik > 0); a[kaki] = (a * np.clip(1 - naik / 130., .55, 1)[..., None])[kaki]; bawah = damar & ~np.roll(damar, -2, 0); a[bawah] = (214, 118, 40)
-        for q in RUMAH:  # kilap di puncak tiap bungkus
-            k = np.clip((q[1] - 166) / 92., 0, 1) * .72
-            if k < u * 1.02 - .10 and q[2] > 6: th = np.radians(np.linspace(205, 262, 9)); garis(a, [(q[0] + np.cos(v) * q[2] * 1.12, q[1] - q[2] * .7 + np.sin(v) * q[2] * 1.26) for v in th], (255, 250, 214))
     x = np.arange(W2); depan = punggung(np.interp(x, [0, 120, 250, 330, 392, 460, 540, 640, 747], [214, 232, 252, 268, 276, 268, 250, 228, 208]), 12, 95, 40); y2 = np.mgrid[0:H2, 0:W2][0]; m = y2 >= depan[None]; r = np.random.default_rng(6); a[m] = (34, 24, 46)
     for i in np.argsort(-np.arange(900)): cx = r.integers(0, W2); cy = depan[cx] + abs(r.normal(0, 26)); b = int(r.integers(3, 7)); w = [(48, 26, 48), (58, 30, 50), (40, 24, 46)][r.integers(0, 3)]; cv2.circle(a, (int(cx), int(cy)), b, w, -1); cv2.ellipse(a, (int(cx), int(cy)), (b, b), 0, 200, 300, (tuple(float(v) for v in ((78 + 90 * u * np.exp(-((cx - 392) / 130.) ** 2)), 38 + 40 * u * np.exp(-((cx - 392) / 130.) ** 2), 52))), 1)
     return np.repeat(np.repeat(np.clip(butir(a), 0, 255).astype(np.uint8), 2, 0), 2, 1)
@@ -85,11 +82,26 @@ def pelabuhan():
     isi(a, [(400, CK + 2), (420, 84), (446, 70), (470, 62), (509, 48), (509, CK + 4)], (58, 38, 60)); r = np.random.default_rng(3)
     for i in range(170): cx = int(r.integers(404, 510)); t_ = np.interp(cx, [400, 420, 446, 470, 509], [106, 84, 70, 62, 48]); cy = int(r.uniform(t_, CK)); b = int(r.integers(2, 5)); cv2.circle(a, (cx, cy), b, [(88, 36, 54), (104, 44, 56), (72, 32, 52)][i % 3], -1); a[cy - b, cx - 1:cx + 1] = (150, 74, 66)
     isi(a, [(414, 88), (417, 58), (425, 58), (428, 88)], (196, 164, 156)); isi(a, [(422, 88), (422, 58), (425, 58), (428, 88)], (138, 106, 116)); isi(a, [(415, 74), (427, 74), (427, 79), (415, 79)], (150, 52, 58)); isi(a, [(416, 50), (426, 50), (426, 58), (416, 58)], (255, 226, 140)); isi(a, [(414, 50), (421, 44), (428, 50)], (92, 46, 60)); garis(a, [(414, 58), (428, 58)], NAVY); a[laut & (y < CK + 1)] = (120, 82, 88)
+    # pelabuhannya: tembok dermaga, gudang berjendela menyala, dua derek, dan kapal barang yang bersandar
+    isi(a, [(292, 100), (509, 100), (509, 108), (292, 108)], (66, 46, 64)); garis(a, [(292, 100), (509, 100)], (214, 150, 104)); garis(a, [(292, 108), (509, 108)], NAVY)
+    for X, w, h, t_ in ((318, 26, 13, 0), (346, 30, 17, 1), (378, 28, 14, 0), (438, 24, 13, 1), (464, 30, 16, 0)):
+        isi(a, [(X, 99), (X, 99 - h), (X + w, 99 - h), (X + w, 99)], (98, 66, 78)); isi(a, [(X - 1, 99 - h), (X + w / 2, 99 - h - 8), (X + w + 1, 99 - h)], (72, 44, 62) if t_ else (112, 56, 62)); garis(a, [(X - 1, 99 - h), (X + w / 2, 99 - h - 8), (X + w + 1, 99 - h)], (216, 146, 104)); garis(a, [(X, 99), (X, 99 - h)], NAVY); garis(a, [(X + w, 99), (X + w, 99 - h)], NAVY); isi(a, [(X + w / 2 - 3, 99), (X + w / 2 - 3, 93), (X + w / 2 + 3, 93), (X + w / 2 + 3, 99)], (46, 32, 52))
+        for u in range(X + 3, X + w - 3, 5):
+            if abs(u - X - w / 2) > 4: isi(a, [(u, 99 - h + 3), (u + 1, 99 - h + 3), (u + 1, 99 - h + 5), (u, 99 - h + 5)], (255, 214, 122))
+    for X in (306, 408):
+        for q in ([(X - 7, 99), (X - 5, 62)], [(X + 7, 99), (X + 5, 62)], [(X - 6, 80), (X + 6, 80)], [(X - 7, 98), (X + 6, 81)], [(X - 30, 62), (X + 14, 62)], [(X - 30, 63), (X + 14, 63)], [(X, 62), (X, 50)], [(X, 50), (X - 28, 62)], [(X, 50), (X + 13, 62)], [(X - 22, 63), (X - 22, 78)]): garis(a, q, (124, 58, 58) if q[0][1] > 62 else (150, 72, 64))
+        isi(a, [(X + 4, 58), (X + 9, 58), (X + 9, 62), (X + 4, 62)], (92, 60, 74)); a[50, X] = (255, 206, 130); a[59:61, X + 6:X + 8] = (255, 220, 140)
+    isi(a, [(232, 104), (229, 95), (300, 95), (296, 109), (238, 109)], (70, 48, 72)); isi(a, [(234, 106), (297, 106), (296, 109), (238, 109)], (132, 52, 56)); garis(a, [(229, 95), (300, 95)], (208, 142, 106)); isi(a, [(284, 95), (284, 80), (296, 80), (296, 95)], (150, 116, 122)); isi(a, [(286, 80), (286, 76), (294, 76), (294, 80)], (176, 140, 138)); isi(a, [(290, 76), (290, 70), (293, 70), (293, 76)], (130, 54, 58))
+    for u in (286, 289, 292): a[83:85, u:u + 2] = (255, 214, 122)
+    for u, k in ((240, (150, 78, 62)), (250, (92, 74, 98)), (260, (166, 110, 74)), (270, (118, 58, 66))): isi(a, [(u, 95), (u, 89), (u + 8, 89), (u + 8, 95)], k); garis(a, [(u, 89), (u + 8, 89)], np.array(k) * 1.35)
+    for u in range(300, 509, 13):  # lampu pelabuhan terpantul di air yang tenang
+        for yy in range(111, 126, 3): b = 2 + (u * yy) % 4; a[yy, u - b // 2:u + b // 2 + 1] = (206, 136, 78)
     a = np.repeat(np.repeat(np.clip(butir(a), 0, 255).astype(np.uint8), 2, 0), 2, 1); s = baca('fase-3/3.2/halaman-fjord-gabungan.png'); X = 0; polos = a.copy()
-    for x0, x1, p, puncak_ in ((116, 250, 204, 534), (302, 412, 381, 548), (524, 632, 561, 534), (676, 770, 721, 531)) * 3:  # dermaga kayu yang kosong dan basah
+    for x0, x1, p, puncak_ in ((116, 250, 204, 534), (302, 412, 381, 548), (524, 632, 561, 534), (676, 770, 721, 531)) * 3:  # dermaga kayu yang kosong dan basah; tiap potongan diratakan ke balok yang sama
+        blok = s[553:572, x0:x1].astype(int).sum(2); tiang = np.abs(np.arange(x0, x1) - p) < 9; turun = 556 - 553 - int(np.median((blok > 330).argmax(0)[~tiang])); kaki_ = 577 - 553 - turun
         for xx in range(x0, x1):
             if X >= 1020: break
-            atas = puncak_ if abs(xx - p) < 8 else 553; kol = s[atas:624, xx].astype(float); a[np.arange(atas, 624) - 240, X] = np.clip(kol, 0, 255); X += 1
+            atas = puncak_ if abs(xx - p) < 8 else 553; kol = s[atas:624, xx].astype(float); Y = np.arange(atas, 624) - 240 + turun; ok = Y < H1 * 2; a[Y[ok], X] = np.clip(kol[ok], 0, 255); X += 1
     return a, polos
 def tempel_feri(a, x, y, skala=.9):
     f, m = feri(); h, w = int(f.shape[0] * skala), int(f.shape[1] * skala); f = cv2.resize(f, (w, h), interpolation=cv2.INTER_NEAREST); m = cv2.resize(m.astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST) > 0; a[y:y + h, x:x + w][m] = f[m]; return a, (x, y, w, h), m
