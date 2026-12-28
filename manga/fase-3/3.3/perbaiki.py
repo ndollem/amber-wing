@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Membetulkan gambar misi 3.3 lewat kode, tanpa CX. Pakai: python3 manga/fase-3/3.3/perbaiki.py -> halaman-rapat-gabungan.png; file asli CX tidak diubah.
-rapat(): Solheim hanya tampil di layar dinding (panel 1), lima kapal musuh segitiga di belakang topan (panel 2), Solheim terpotong rapi di dalam bingkai layar dengan gelas penuh (panel 3), kotak penerjemah Bayu (panel 1 dan 8)."""
+"""Membetulkan gambar misi 3.3 lewat kode, tanpa CX. Pakai: python3 manga/fase-3/3.3/perbaiki.py -> halaman-rapat-gabungan.png dan halaman-lorong-gabungan.png; file asli CX tidak diubah.
+rapat(): Solheim hanya tampil di layar dinding (panel 1), lima kapal musuh segitiga di belakang topan (panel 2), Solheim terpotong rapi di dalam bingkai layar dengan gelas penuh (panel 3), kotak penerjemah Bayu (panel 1 dan 8).
+lorong(): celah pintu gelap (panel 9 dan 10), satu jam tangan Cole, kotak penerjemah dan pita amber Bayu (panel 10), cahaya terang dari celah dan sepatu bertali dari panel 1 (panel 12)."""
 import importlib.util, os, sys
 import cv2, numpy as np
 from PIL import Image
@@ -41,4 +42,30 @@ def rapat():
     tajam = np.clip(rgb + .35 * (rgb - cv2.GaussianBlur(rgb, (0, 0), .9)), 0, 255); t = c[0:tinggi, 1110:1110 + lebar].astype(np.float32); u = np.clip((al - .3) / .4, 0, 1)[..., None]; c[0:tinggi, 1110:1110 + lebar] = t * (1 - u) + tajam * u; a[panel] = c[panel]
     # kotak penerjemah Bayu, disalin dari kotak di halaman ini
     z = daerah([(43, 131), (47, 126), (67, 127), (71, 132), (70, 148), (66, 152), (48, 151), (43, 146)]); tempel(a, asal, z, (57, 139), (131, 201), 4, .66, 1); z = daerah([(226, 735), (229.6, 725), (249, 726), (254, 730), (251, 744), (247, 746.4), (227, 744), (224, 741)]); tempel(a, asal, z, (238, 736), (343, 806), -4, .62, 1.1); return a
-if __name__ == '__main__': Image.fromarray(rapat()).save(f'{D}/halaman-rapat-gabungan.png')
+def lorong():
+    a = np.array(Image.open(f'{D}/halaman-lorong.png').convert('RGB')); asal = a.copy(); f = asal.astype(int); rapat_ = np.array(Image.open(f'{D}/halaman-rapat.png').convert('RGB')); r = np.random.default_rng(5); gelap = (30, 22, 44)
+    def lantai(x0, x1, y0, y1, s0, s1):
+        """pantulan cahaya diganti lantai dari baris yang sama, digeser acak supaya tidak berulang"""
+        for y in range(y0, y1, 2): g = r.integers(0, s1 - s0); x = np.arange(x0, x1); a[y:y + 2, x0:x1] = asal[y:y + 2, s0 + (x + g) % (s1 - s0)]
+    # panel 9: celahnya gelap
+    lantai(118, 214, 925, 1002, 216, 280); K = Kuas(a, (170, 896, 214, 928)); K.isi([(184, 913), (188, 906), (207, 906), (208, 924), (170, 924)], gelap); K.jadi(); q = (XX > 193) & (XX < 207) & (YY >= 899) & (YY < 906); a[q] = asal[YY[q] - 12, XX[q]]
+    # panel 10: celahnya gelap, lampu dinding tetap
+    lantai(802, 832, 953, 1002, 838, 884); a[949:953, 806:834] = gelap; lantai(888, 930, 957, 1002, 838, 884); K = Kuas(a, (880, 938, 946, 962)); K.isi([(887, 945), (939.4, 950), (940, 956), (887, 951)], gelap); K.jadi()
+    # panel 10: satu jam tangan, di pergelangan kiri; pergelangan kanannya kulit lagi
+    K = Kuas(a, (486, 764, 534, 812)); K.isi([(494, 772), (512, 768), (522, 773), (529, 780), (529, 784), (494, 784)], (92, 54, 84)); K.isi([(490, 780), (504, 780.4), (517, 781.4), (528, 782), (529, 793), (520, 797.4), (512, 801), (505, 805), (498, 805)], (250, 148, 92)); K.isi([(496, 802), (506, 798), (518, 794.6), (520, 797.4), (512, 801), (504, 805.6), (497, 806)], (212, 110, 76)); K.garis([(488, 779), (504, 779.4), (518, 780.4), (529, 781)], NAVY, 2); K.garis([(500, 807), (507, 803.6), (514, 800), (521, 797.6)], NAVY, 2); K.garis([(494, 781.6), (508, 782), (524, 783)], (255, 178, 112), 1.4); K.jadi()
+    # panel 10: kotak penerjemah di penutup telinga kanan Bayu, dan pita amber di bahu kirinya yang mengintip di atas tangannya
+    z = daerah([(43, 131), (47, 126), (67, 127), (71, 132), (70, 148), (66, 152), (48, 151), (43, 146)]); tempel(a, rapat_, z, (57, 139), (550, 779), 6, .5, 1); K = Kuas(a, (606, 794, 628, 812)); K.isi([(611, 799.6), (615, 799), (622, 803.4), (620.4, 806.4), (612, 806)], (246, 166, 48)); K.garis([(611, 799), (615, 798.4), (623, 803)], NAVY, 1.2); K.garis([(612, 805.6), (620, 805.8)], (196, 104, 44), 1.2); K.jadi()
+    # panel 12: sepatu bertali yang sama dengan panel 1, lalu cahaya dari celah
+    dalam = daerah([(1207, 660), (1514, 660), (1514, 1001), (1150, 1001), (1186, 890), (1199, 780)]); lama_ = daerah([(1196, 832), (1332, 832), (1342, 900), (1342, 941), (1182, 941), (1190, 890)]) & dalam; pintu = dalam & (YY > 780) & (YY < 930) & (XX > 1344) & (XX < 1418); a[lama_] = isi_bintik(asal, lama_, dalam & ~gemuk(lama_, 2) & (YY < 930) & (XX < 1420) & (f.sum(2) > 190) & (f.sum(2) < 330), 14, pintu)[lama_]
+    sepatu = potong(asal, [(332, 128), (340, 118), (384, 118), (392, 128), (400, 118), (444, 118), (450, 130), (446, 190), (450, 226), (464, 252), (466, 291), (317, 291), (318, 262), (334, 232), (342, 200), (338, 150)], 4, 3); sepatu = cv2.morphologyEx(sepatu.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((13, 13), np.uint8)).astype(bool) & (YY < 292); k = .9; px, py, tx, ty = 392, 290, 1259, 948; ys, xs = np.nonzero(gemuk(np.roll(sepatu, (ty - py, tx - px), (0, 1)), 2)); baru = np.zeros((1024, 1536), bool); baru[ys, xs] = sepatu[np.round(py + (ys - ty) / k).astype(int), np.round(px + (xs - tx) / k).astype(int)]
+    kaleng = daerah([(1427, 826), (1436, 798), (1514, 798), (1514, 958), (1438, 958), (1427, 946)]) & dalam
+    celah = np.zeros(1536); celah[1162:1188] = 1; celah[1329:1426] = 1; b2 = ((YY // 2 + XX // 2 * 2) % 4) / 4.; garis_ = r.random((512, 24)); alur = np.repeat(np.repeat(garis_, 2, 0), 64, 1)[:, :1536]; kuat = np.zeros((1024, 1536))
+    for y in range(944, 1002): w = cv2.GaussianBlur(celah[None].astype(np.float32), (0, 0), 2 + (y - 944) * .55)[0]; kuat[y] = w * (1 - (y - 944) / 58. * .5)
+    for y in range(900, 944): kuat[y] = cv2.GaussianBlur(celah[None].astype(np.float32), (0, 0), 7)[0] * .5 * np.clip((y - 906) / 38., 0, 1) ** 2.2
+    kuat = np.floor(np.clip(kuat * (.86 + .28 * alur * (YY > 944)), 0, 1) * 6 + b2) / 6.; m = dalam & ~kaleng; W = np.array((255, 180, 84)); lantai_ = a.astype(float); ys, xs = np.nonzero(dalam & (YY >= 946)); lantai_[ys, xs] = asal[np.maximum(ys, 952), 1172 + np.abs((xs + 37 * (ys // 2 % 5) - 1172) % 116 - 58)]; dasar_ = np.where((YY >= 946)[..., None], lantai_, a); q = m & (YY >= 900); a[q] = np.clip(dasar_ * (1 - .92 * kuat[..., None]) + W * .92 * kuat[..., None], 0, 255)[q]
+    for y0, y1, w in ((937, 938, (240, 150, 70)), (938, 940, (255, 204, 112)), (940, 945, (255, 246, 206)), (945, 947, (255, 214, 126))): q = m & (YY >= y0) & (YY < y1) & (celah[XX] > 0); a[q] = w
+    q = dalam & (YY > 947) & (YY < 953) & (XX > 1188) & (XX < 1330); a[q] = (26, 19, 40); tempel(a, asal, sepatu, (px, py), (tx, ty), 0, k, .5)
+    # tepi terang di sepatu dan kaleng, paling kuat di dekat celah
+    for m_, sisi in ((baru, 1), (kaleng, -1)): e = cv2.erode(m_.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool); d = cv2.erode(m_.astype(np.uint8), np.ones((7, 7), np.uint8)).astype(bool); t = e & ~d & ((XX > 1259) if sisi == 1 else (XX < 1440)) & (YY > 850) & (YY < (938 if sisi == 1 else 946)); w = np.clip((YY - 850) / 90., 0, 1)[..., None] * .85; terang = a.astype(int).sum(2) > 150; t &= terang; a[t] = np.clip(a * (1 - w) + np.array((255, 206, 118)) * w, 0, 255)[t]
+    return a
+if __name__ == '__main__': [Image.fromarray(g()).save(f'{D}/halaman-{n}-gabungan.png') for n, g in (('rapat', rapat), ('lorong', lorong))]
