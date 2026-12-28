@@ -8,8 +8,8 @@ Gerak dan gambarnya tidak disentuh: game memutar jam Inggris, lalu mencari detik
 Kalau satu kalimat direkam ulang: perbarui mp3 dan waktu-baris.json di branch rekaman, lalu jalankan `python3 tools/suara-en.py --dari REF 1.2-buka`. Adegan lain tidak berubah."""
 import argparse, hashlib, json, os, re, subprocess, sys
 import numpy as np
-p = argparse.ArgumentParser(); p.add_argument('--dari', default='origin/claude/keen-heisenberg-2cgkxw'); p.add_argument('adegan', nargs='*'); a = p.parse_args()
-root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); pub = os.path.join(root, 'public')
+p = argparse.ArgumentParser(); p.add_argument('--dari', default='origin/claude/keen-heisenberg-2cgkxw'); p.add_argument('--ke', default='public'); p.add_argument('adegan', nargs='*'); a = p.parse_args()
+root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); pub = os.path.join(root, a.ke)
 baca = lambda f: subprocess.run(['git', 'show', f'{a.dari}:{f}'], cwd=root, capture_output=True, check=True).stdout
 def pcm(isi):
     v = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', '-', '-ac', '1', '-ar', '8000', '-f', 's16le', '-'], input=isi, capture_output=True, check=True).stdout, '<i2').astype(float); return np.abs(v), len(v) / 8000
@@ -24,11 +24,19 @@ for id, c in d['cutscene'].items():
         nama = os.path.basename(x['berkas'])[:-4]; isi = baca(f'{folder}/en/vo/{nama}.mp3'); v, lama = pcm(isi); _, lama_id = pcm(open(f"{pub}/{x['berkas']}", 'rb').read()); keluar = f'{folder}/en/{nama}.mp3'; os.makedirs(os.path.dirname(f'{pub}/{keluar}'), exist_ok=True); open(f'{pub}/{keluar}', 'wb').write(isi)
         if i: geser += x['mulai'] - akhir_id  # jeda antar rekaman sama dengan versi Indonesia
         audio.append({'berkas': keluar, 'mulai': round(geser, 3)}); amp.append((geser, keras(v)))
-        for y in w[nama]['panel']: titik[panel[y['kode']]['mulai']] = (geser + y['mulai'], not y.get('perkiraan'))
+        # rekaman Fase 3 memakai kode halaman (B1, B2, ...), bukan kode panel: semua panel di rentang rekaman ini dipakai, dan awal panelnya dihitung dari kalimat pertamanya
+        halaman = any(y['kode'] not in panel for y in w[nama]['panel']); batas = q['audio'][i + 1]['mulai'] if i + 1 < len(q['audio']) else 1e9
+        isi_panel = [z for z in q['panel'] if x['mulai'] - 0.01 <= z['mulai'] < batas] if halaman else [panel[y['kode']] for y in w[nama]['panel']]
+        if not halaman:
+            for y in w[nama]['panel']: titik[panel[y['kode']]['mulai']] = (geser + y['mulai'], not y.get('perkiraan'))
         # kalimat di tengah panel: subtitle berturutan yang kalimatnya sama dihitung satu
-        subs = [s for y in w[nama]['panel'] for s in panel[y['kode']]['subtitle']]; unik = [s for k, s in enumerate(subs) if not k or s['en'] != subs[k - 1]['en']]
+        subs = [s for z in isi_panel for s in z['subtitle']]; unik = [s for k, s in enumerate(subs) if not k or s['en'] != subs[k - 1]['en']]
         if [s['en'] for s in unik] != [b['en'] for b in w[nama]['baris']]: sys.exit(f'{id}/{nama}: kalimat rekaman tidak sama dengan subtitle Inggris di game')
         for s, b in zip(unik, w[nama]['baris']): titik.setdefault(s['mulai'], (geser + b['mulai'], False)); baris.append([round(geser + b['mulai'], 2), b['id'], b['en']])
+        if halaman:
+            awal = {s['mulai']: b['mulai'] for s, b in zip(unik, w[nama]['baris'])}
+            for z in isi_panel:
+                if z['subtitle'] and z['subtitle'][0]['mulai'] in awal: titik.setdefault(z['mulai'], (geser + max(0, awal[z['subtitle'][0]['mulai']] - (z['subtitle'][0]['mulai'] - z['mulai'])), False))
         akhir_id = x['mulai'] + lama_id; geser += lama; titik.setdefault(akhir_id, (geser, False))
     lama = geser + max(0.6, q['lama'] - akhir_id); titik[q['lama']] = (lama, True); titik[0.0] = (0.0, True)
     # urut dan selalu maju di kedua jam. Titik panel (tetap) menang atas titik kalimat yang berimpit dengannya

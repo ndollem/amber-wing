@@ -564,3 +564,10 @@ Pilot lama yang menggeser terus-menerus hasilnya setara dengan sebelumnya, kecua
 `tools/halaman.mjs` menggantikan `tools/pasang-padat.mjs` dan membangun kedua halaman; penjelasannya di `docs/bahan/README.md`. Belum ada cutscene Fase 3 yang disetujui, jadi halaman keduanya belum dibuat dan tombolnya belum tampil. Salinan gambar lama di halaman utama dan berkas asli tidak dihapus.
 
 **Tes yang sudah usang.** `misi.cjs manga` menguji pemutar halaman diam (`.mg-page`), padahal semua cutscene sekarang memakai pemutar bergerak. Penggantinya `satu`, `mulus`, `tengah`, dan `narator`.
+
+### Feri, perahu nelayan, bom, dan pembuka 3.2 (2026-12-28)
+**Model.** `m33/armada.ts` menaruh kapal di laut: `makeArmada(scene, uniforms, daftar)`, lalu panggil hasilnya tiap bingkai dengan waktu dan letak kamera. Tempat uji 83 milidetik per gambar, sama dengan 2.3.
+
+**Pembuka 3.2.** Disetujui pemilik game 2026-12-28. Sudah dicoba di game dengan `--gerak 3.2-buka`: gambar, suara, dan dua bahasanya cocok. Dipasang ke halaman kedua sesudah sesi manga menandainya `siap`.
+
+**Rekaman Inggris Fase 3** menandai waktunya per halaman (B1, B2), bukan per panel. `tools/suara-en.py` sekarang mencocokkannya lewat kalimat.

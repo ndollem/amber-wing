@@ -15,11 +15,11 @@ Satu halaman claude.ai dibatasi 268 MB dan 512 berkas. Halaman itu juga tidak bo
 | Halaman | Perintah | Hasil | Cutscene | Mutu gambar |
 |---|---|---|---|---|
 | Utama | `npm run halaman` | `dist/` | Fase 1 dan 2 | setia |
-| Fase 3 | `npm run halaman:fase3` | `dist-fase3-halaman/` | Fase 3 yang sudah disetujui | utuh, sama persis dengan aslinya |
+| Fase 3 | `npm run halaman:fase3` | `dist-fase3-halaman/` | Fase 3 yang sudah disetujui | asli, tanpa pemadatan |
 
 - Pengaturannya di `halaman.json`. Cutscene Fase 3 hanya ikut kalau namanya ada di `disetujui`. **Isi daftar itu hanya sesudah pemilik game menyetujui adegannya.**
 - Alatnya (`tools/halaman.mjs`) tidak pernah memotong atau menurunkan mutu. Kalau melewati batas, ia berhenti dengan pesan TIDAK MUAT, lalu bahannya dibagi ke halaman lain.
-- Memasang cutscene pertama: isi `disetujui`, `node tools/padatkan.mjs utuh`, `npm run halaman:fase3`, buat halaman barunya, tulis alamatnya di `fase3.url`, lalu `npm run halaman` supaya tombol "Dengan cutscene" muncul di halaman utama.
+- Memasang cutscene pertama: isi `disetujui`, `git fetch` cabang manga, `npm run bahan:fase3` (hanya mengambil yang ditandai `siap`), `npm run halaman:fase3`, buat halaman barunya, tulis alamatnya di `fase3.url`, lalu `npm run halaman` supaya tombol "Dengan cutscene" muncul di halaman utama.
 - Halaman Fase 3 mulai dari Fase 3 dan punya tombol ke halaman utama. Misi 3.x tetap bisa dimainkan di halaman utama, dengan adegan teks.
 - Progres, bintang, dan simpanan bahan terpisah di tiap halaman.
 - Perkiraan 13 adegan Fase 3: sekitar 140 MB dengan mutu utuh, jadi muat di satu halaman.

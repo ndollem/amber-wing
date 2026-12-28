@@ -1,6 +1,6 @@
 // Bangun halaman game untuk claude.ai: node tools/halaman.mjs utama   (Fase 1 dan 2, ke dist/)
 //                                      node tools/halaman.mjs fase3   (game yang sama dengan cutscene Fase 3, ke dist-fase3-halaman/)
-// Pengaturannya di docs/bahan/halaman.json. Bahan diambil dari padat/<versi>, dan public/manga (salinan asli) tidak disentuh.
+// Pengaturannya di docs/bahan/halaman.json. Bahan Fase 1 dan 2 dari padat/<versi>, bahan Fase 3 dari bahan-fase3/ (tanpa pemadatan). public/manga (salinan asli) tidak disentuh.
 // Tidak pernah memotong atau menurunkan mutu supaya muat: kalau melewati batas halaman, alat ini berhenti.
 // Untuk uji: --dari <folder manga> --setujui 3.1-buka,3.1-tutup --ke <folder>
 import { spawnSync } from 'node:child_process'
@@ -9,17 +9,17 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statS
 import { dirname, join } from 'node:path'
 const root = new URL('..', import.meta.url).pathname, halaman = process.argv[2], opsi = n => { const i = process.argv.indexOf(`--${n}`); return i < 0 ? undefined : process.argv[i + 1] }, baca = f => JSON.parse(readFileSync(f))
 const atur = baca(join(root, 'docs/bahan/halaman.json')); if (!['utama', 'fase3'].includes(halaman)) throw new Error('pilih: utama atau fase3')
-const tiga = halaman === 'fase3', versi = atur[halaman].versi, dari = opsi('dari') ?? join(root, 'padat', versi, 'manga'), ke = opsi('ke') ?? join(root, tiga ? 'dist-fase3-halaman' : 'dist'), disetujui = opsi('setujui')?.split(',') ?? atur.disetujui
+const tiga = halaman === 'fase3', versi = atur[halaman].versi, dari = opsi('dari') ?? (tiga ? join(root, 'bahan-fase3/manga') : join(root, 'padat', versi, 'manga')), ke = opsi('ke') ?? join(root, tiga ? 'dist-fase3-halaman' : 'dist'), disetujui = opsi('setujui')?.split(',') ?? atur.disetujui
 /** batas satu halaman claude.ai */
 const BATAS = { berkas: 512, byte: 256 * 1024 * 1024, satu: 32 * 1024 * 1024 }
-if (!existsSync(join(dari, 'daftar-cutscene.json'))) throw new Error(`buat dulu: node tools/padatkan.mjs ${versi}`)
+if (!existsSync(join(dari, 'daftar-cutscene.json'))) throw new Error(`buat dulu: ${tiga ? 'npm run bahan:fase3' : `node tools/padatkan.mjs ${versi}`}`)
 
 const r = spawnSync('npx', ['vite', 'build', '--outDir', ke, '--emptyOutDir', '--logLevel', 'warn'], { cwd: root, stdio: 'inherit', env: { ...process.env, VITE_HALAMAN: halaman, VITE_SEBERANG: atur[tiga ? 'utama' : 'fase3'].url } }); if (r.status) process.exit(r.status)
 
 // --- pilih cutscene untuk halaman ini, lalu hanya berkas yang dipakainya
 const daftar = baca(join(dari, 'daftar-cutscene.json')), asli = join(root, 'public/manga/daftar-cutscene.json'), semua = Object.keys(daftar.cutscene), ikut = semua.filter(id => (id.startsWith('3.') ? tiga && disetujui.includes(id) : !tiga)), tanpa = p => JSON.stringify({ ...p, kotak: p.kotak.map(k => k.isi.map(x => x[0])) })
 for (const id of tiga ? disetujui : []) if (!daftar.cutscene[id]) throw new Error(`${id} disetujui, tetapi bahannya belum ada di ${dari}`)
-if (!opsi('dari')) { const a = baca(asli).cutscene; for (const id of ikut) if (!a[id] || tanpa(baca(join(root, 'public', a[id].paket))) !== tanpa(baca(join(dari, '..', daftar.cutscene[id].paket)))) throw new Error(`${id} berbeda dari public/manga. Jalankan lagi: node tools/padatkan.mjs ${versi}`) }
+if (!opsi('dari') && !tiga) { const a = baca(asli).cutscene; for (const id of ikut) if (!a[id] || tanpa(baca(join(root, 'public', a[id].paket))) !== tanpa(baca(join(dari, '..', daftar.cutscene[id].paket)))) throw new Error(`${id} berbeda dari public/manga. Jalankan lagi: node tools/padatkan.mjs ${versi}`) }
 const pakai = new Set(), suaraAsal = daftar.suara?.en && existsSync(join(dari, '..', daftar.suara.en)) ? baca(join(dari, '..', daftar.suara.en)) : {}, suara = {}
 for (const id of ikut) { const { paket } = daftar.cutscene[id], p = baca(join(dari, '..', paket)); for (const f of [paket, p.mesin, ...p.kotak.map(k => k.berkas), ...p.audio.map(a => a.berkas)]) pakai.add(f); if (suaraAsal[paket]) { suara[paket] = suaraAsal[paket]; for (const a of suara[paket].audio) pakai.add(a.berkas) } }
 const out = join(ke, 'manga'); rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true })

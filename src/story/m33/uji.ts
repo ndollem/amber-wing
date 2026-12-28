@@ -15,6 +15,7 @@ import { hullMat, seed } from '../m21/view'
 import type { MissionHost, MissionStage } from '../missions'
 import { PipitEngine } from '../pipit'
 import { makeRig } from '../rig'
+import { makeArmada } from './armada'
 import { GATES, HABITS, Topan, at, makePilot, sea } from './topan'
 
 export function load(host: MissionHost): MissionStage | null {
@@ -27,6 +28,8 @@ export function load(host: MissionHost): MissionStage | null {
   const rings: Record<string, ReturnType<typeof makeRing>> = {}, ringOf = () => (rings[run.level] ??= (() => { const r = makeRing(uniforms, run.tune); r.ring.frustumCulled = false; r.ring.renderOrder = 12; r.ring.visible = false; scene.add(r.ring); return r })())
   const ship = new THREE.Mesh(seed(), hullMat(uniforms, false)); ship.scale.setScalar(13); ship.renderOrder = 6; ship.rotation.order = 'YXZ'; ship.frustumCulled = false; ship.visible = false; scene.add(ship)
   const glow = (a: number, b: number, c: number) => new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(a, b, c, THREE.LinearSRGBColorSpace), toneMapped: false }), orb = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 2), glow(1, 0.93, 0.7)), halo = new THREE.Mesh(orb.geometry, glow(0.95, 0.62, 0.17)); halo.material.side = THREE.BackSide; halo.scale.setScalar(1.7); orb.scale.setScalar(3.4); orb.add(halo); orb.visible = false; scene.add(orb)
+  // feri dan perahu nelayan yang mengungsi: di antara jalur dan pulau batu, tidak menghalangi gerbang
+  const armada = makeArmada(scene, uniforms, ([[2700, -150, true], [2560, 110], [2900, -95], [3080, 150], [6050, 120, true], [5880, -110], [6250, -140], [6330, 95], [8700, -120], [8850, 130]] as [number, number, boolean?][]).map(([s, lat, feri]) => { const q = at(s, lat); return { feri, x: q.x, z: q.z, yaw: q.yaw + Math.PI + (feri ? 0.35 : 0.8 * Math.sin(s)) } }))
   let gates: ReturnType<typeof makeGate>[] = []
   const build = () => { if (built === run.level) return; built = run.level; for (const g of gates) { scene.remove(g.mesh); g.mesh.geometry.dispose() } const all = GATES.map(g => ({ ...at(g.s, g.lat), y: g.y, s: g.s })), w = run.tune.gate; gates = all.map((g, i) => makeGate(scene, uniforms, g as never, all[i + 1] as never, { half: w, high: w })) }
   document.body.classList.add('ms-sneak', 'ms-topan'); signal.addEventListener('abort', () => { document.body.classList.remove('ms-sneak', 'ms-topan', 'ms-ring'); danger(false); water(0) })
@@ -57,7 +60,7 @@ export function load(host: MissionHost): MissionStage | null {
   }
   function draw() {
     const on = mode === 'main', live = on && run.phase === 'terbang', ringing = live && !!run.shot?.live && run.shot.tti < 2.6; if (on) { rig!.chase(); rig!.reticle(live && !ringing) }
-    gates.forEach((g, i) => { g.u.uState.value = live && i === run.next ? 1 : 0; g.mesh.visible = !live || i >= run.next - 1 })
+    armada(rig!.time, rig!.camera.position); gates.forEach((g, i) => { g.u.uState.value = live && i === run.next ? 1 : 0; g.mesh.visible = !live || i >= run.next - 1 })
     document.body.classList.toggle('ms-ring', ringing); amber.style.opacity = on ? (amberT * 0.8).toFixed(3) : '0'
     label.hidden = bob.hidden = count.hidden = !live; label.textContent = t('topan.angin'); dot.style.left = `${50 + THREE.MathUtils.clamp(run.wind / 80, -1, 1) * 46}%`; bob.classList.toggle('hot', Math.abs(run.wind) > run.tune.gust * 0.3); count.textContent = t('topan.gerbang', { n: run.passed, of: GATES.length })
     const r = ringOf(); for (const k in rings) rings[k].ring.visible = false; if (ringing) { r.ring.visible = true; onScreen(rig!.camera, p.copy(run.f.pos), back); r.uniforms.uAt.value.set(back.x, back.y); r.uniforms.uTti.value = Math.max(0, run.shot!.tti) }
