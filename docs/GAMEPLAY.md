@@ -514,7 +514,7 @@ Tiga babak: **beriringan**, **menunggu**, lalu **celah**. Angka di `src/story/m3
 - **Jembatan salju** (`BRIDGE`) 84 sampai 112 m: dilewati dari bawah, sambil menghindari dua bongkahan yang rontok darinya.
 - **Celah miring** melewati batas kalau jetnya tidak dimiringkan: satu senggolan, dan bintang ketiga hilang.
 - Titik ulang: tempat menunggu, mulut celah, sebelum celah miring.
-- Lebar sayap: yang dihitung menabrak 9 m ke tiap sisi (Kadet 5,9), sedangkan sayap Walet ketinggian yang terlihat 16 m. Menunggu usulan sayap melipat.
+- **Sayap** (`rapat`): terbentang sampai mulut celah, merapat ke belakang selama di dalamnya (sekitar 1,5 detik), terbentang lagi sesudah celah miring. Lebar tabrakannya selalu sama dengan yang terlihat (`wing`): 16 m ke tiap sisi terbentang, 7,5 m rapat, 3,4 m saat miring.
 - Alamat uji: `?misi=3.1&langsung=1&dari=1`, `&jarak=5200` atau `&tunggu=12` membekukan gambar.
 
 ### 3.2 Bangkai

@@ -582,3 +582,8 @@ Pilot lama yang menggeser terus-menerus hasilnya setara dengan sebelumnya, kecua
 **Lebar sayap Walet.** Yang terlihat 16 m ke tiap sisi, yang dihitung 9 m (Kadet 5,9). Bentuknya tidak diubah; menunggu usulan sayap melipat dari sesi desain. Sesudah dilipat, samakan `wing` di `walls()`.
 
 **Diuji.** 3.1 dan 3.2 67 milidetik per gambar di browser uji, 2.3 83.
+
+### Sayap Walet merapat (2026-12-28)
+Dipasang sesuai keputusan pemilik game: ke belakang, tidak ke atas. `Pass.rapat` mengatur kapan, `Pass.wing` lebar tabrakannya. Pengali `wing` per tingkat tidak dipakai lagi di 3.1.
+
+**Diuji.** Pilot `rapi` lolos tanpa senggolan di ketiga tingkat; `tegak` (tidak pernah miring) selalu tersenggol di celah miring. Jempol 8 dari 8 di Kadet dan Pilot, 6 dari 8 di Ace.

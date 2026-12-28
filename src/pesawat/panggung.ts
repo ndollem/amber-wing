@@ -13,7 +13,7 @@ import { RAJAWALI } from './fase3/besar'
 import { CAMAR } from './fase3/camar'
 import { SKUADRON } from './fase3/skuadron'
 import { ALAP2, gerakAlap2 } from './fase3/alap2'
-import { WALET_OBAT, WALET_SERBU } from './fase3/walet3'
+import { WALET_OBAT, WALET_SERBU, gerakWalet } from './fase3/walet3'
 
 export type Model = { root: THREE.Group; tick?: (t: number) => void }
 export interface Shot { models: Model[]; yaw: number; pitch: number; gap?: number; bg?: 'sky' | 'paper' | /** tembus: pesawat berdiri di atas kertas blueprint */ 'kertas'; zoom?: number; /** belum terbuka: hanya siluet */ dark?: boolean }
@@ -41,6 +41,8 @@ function build() {
     if (park) (j.group.children[0] as THREE.Mesh).material = cat(U, USULAN.pipitParkir, RED) // mesin mati, knalpotnya gelap
     j.group.scale.setScalar(1); return { root: center(j.group, skin === 'pipit' ? geoOf(USULAN.pipitUtuh) : (j.group.children[0] as THREE.Mesh).geometry, 1) }
   }
+  /** sayap luarnya merapat ke belakang, lalu terbentang lagi */
+  function walet(): Model { const m = jet(WALET_OBAT), g = gerakWalet(m.root.children[0].userData.gerak); return { root: m.root, tick: t => g.set(Math.min(1, Math.max(0, 0.5 - 0.9 * Math.cos(t * 0.6)))) } }
   /** di Hanggar sayapnya bergerak pelan, supaya cirinya terlihat */
   function alap2(): Model { const m = jet(ALAP2), g = gerakAlap2(m.root.children[0]); return { root: m.root, tick: t => g.set(0.5 - 0.5 * Math.cos(t * 0.7), 0) } }
   /** baling-balingnya berputar pelan, dan mesinnya menengadah lalu mendatar */
@@ -116,7 +118,7 @@ function build() {
     { id: 'alap', misi: ['1.3', '1.4', '1.5', '2.1', '2.2', '2.4'], terbang: true, geo: jetGeometry, looks: [['Bayu', () => jet('alap')], ['Raka', () => jet('senior', EKOR.raka)], ['Gilang', () => jet('senior', EKOR.gilang)], ['Togar', () => jet('senior', EKOR.togar)]] },
     { id: 'walet', misi: ['2.3'], terbang: true, geo: () => geoOf(USULAN.walet), looks: [['Bayu', () => jet('walet', WALET.bayu)], ['Raka', () => jet('walet', WALET.raka)]] },
     { id: 'angkut', misi: ['2.2'], terbang: false, geo: () => geoOf(USULAN.angkut), looks: [['1', () => angkut('#cf4a3a')], ['2', () => angkut('#e9a93b')], ['3', () => angkut('#3f93c9')]] },
-    { id: 'waletTinggi', misi: ['3.1'], terbang: true, geo: () => utuhDari(WALET_OBAT), looks: [['Bayu', () => jet(WALET_OBAT)]] },
+    { id: 'waletTinggi', misi: ['3.1'], terbang: true, geo: () => utuhDari(WALET_OBAT), looks: [['Bayu', walet]] },
     { id: 'camar', misi: ['3.2'], terbang: true, geo: () => utuhDari(CAMAR), looks: [['Bayu', camar]] },
     { id: 'alap2', misi: ['3.3', '3.3-uji'], terbang: true, geo: () => utuhDari(ALAP2), looks: [['Bayu', alap2]] },
     { id: 'rajawali', misi: ['3.4', '3.5'], terbang: true, geo: () => utuhDari(RAJAWALI), looks: [['Bayu', () => jet(RAJAWALI)]] },

@@ -54,7 +54,7 @@ const TEXT = {
   'plane.walet': ['Walet', 'Walet'], 'plane.walet.d': ['Pengintai berpelampung. Cepat, tanpa misil.', 'Scout on floats. Fast, no missiles.'],
   'plane.angkut': ['Pesawat angkut', 'Transport'], 'plane.angkut.d': ['Membawa pengungsi. Tidak bisa menghindar.', 'Carries evacuees. It cannot dodge.'],
   'plane.waletTinggi': ['Walet ketinggian', 'High-altitude Walet'], 'plane.waletTinggi.d': ['Pembawa obat untuk udara tipis. Sayapnya panjang.', 'Carries medicine through thin air. Long wings.'],
-  'plane.waletTinggi.s': ['1 kursi|1 turbofan|520 km/jam|880 km/jam|6 peti obat', '1 seat|1 turbofan|520 km/h|880 km/h|6 medicine crates'], 'plane.waletTinggi.u': ['Kuat di udara tipis|Rak obat di perut|Satu keluarga dengan Walet', 'Strong in thin air|Medicine rack under the belly|Same family as the Walet'],
+  'plane.waletTinggi.s': ['1 kursi|1 turbofan|520 km/jam|880 km/jam|6 peti obat', '1 seat|1 turbofan|520 km/h|880 km/h|6 medicine crates'], 'plane.waletTinggi.u': ['Kuat di udara tipis|Sayap merapat di celah|Rak obat di perut', 'Strong in thin air|Wings fold back in gaps|Medicine rack under the belly'],
   'plane.alap2': ['Alap Mk II', 'Alap Mk II'], 'plane.alap2.d': ['Dua mesin, sayap yang naik dan turun.', 'Twin engines, wings that rise and fall.'],
   'plane.alap2.s': ['1 kursi|2 turbofan|450 km/jam|900 km/jam|Misil', '1 seat|2 turbofans|450 km/h|900 km/h|Missiles'], 'plane.alap2.u': ['Pelan: belok tajam|Kencang: melesat lurus|Sayap luarnya bisa dilipat', 'Slow: sharp turns|Fast: straight-line speed|Outer wings fold up'],
   'plane.waletSerbu': ['Walet serbu', 'Strike Walet'], 'plane.waletSerbu.d': ['Sayap pendek dan tajam untuk ngarai sempit.', 'Short, sharp wings for narrow canyons.'],

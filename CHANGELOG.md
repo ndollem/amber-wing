@@ -4,6 +4,12 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Sayap Walet merapat di celah 3.1
+- Sayap luar Walet ketinggian terbentang di lembah dan saat menunggu, lalu merapat ke belakang ketika masuk celah, dan terbentang lagi sesudah keluar.
+- **Lebar tabrakannya sekarang sama dengan yang terlihat** di semua tingkat: 16 m ke tiap sisi saat terbentang, 7,5 m saat rapat.
+- Dinding celah tersempit lebih tegak, jadi jet dengan sayap rapat tetap harus dimiringkan.
+- Di Hanggar sayapnya merapat dan terbentang bergantian.
+
 ### Misi 3.1 dan 3.2 sesudah dicoba pemilik game di HP
 **3.1 Siap**
 - **Longsor tidak bisa lagi dilewati dari atas.** Badai puncak meniup salju melintang di atas celah: di atas 112 m angin menekan jet turun, pandangan memutih, dan layar mengatakan kenapa. Timbunannya sekarang lebih tinggi daripada yang bisa dicapai.

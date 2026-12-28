@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { TUNING, type Level } from '../../difficulty'
 import { ALAP, Flight, clamp, damp, lerp, type Input } from '../../flight'
 import { CELL, N, fbm, heightAt, smooth, type Shape } from '../../world'
+import { setengahLebar } from '../../pesawat/fase3/walet3'
 import { makePath } from '../jalur'
 import { wrap } from '../m11/course'
 
@@ -11,7 +12,7 @@ export const { at, locate, long: LONG, path, step: STEP } = J
 /** cekungan tempat Bayu menunggu */
 export const BOWL = (() => { let k = 0, best = 1e9; path.forEach((p, i) => { const d = Math.hypot(p.x - 4700, p.z - 8150); if (d < best) { best = d; k = i } }); return { s: k * STEP, x: path[k].x, z: path[k].z, r: 350, turn: 190 } })()
 /** mulut celah, celah yang hanya muat kalau miring, dan ujung misi */
-export const GAP = BOWL.s + 400, CRACK = { s: GAP + 4380, half: 3, long: 70 }, END = CRACK.s + 620
+export const GAP = BOWL.s + 400, CRACK = { s: GAP + 4380, half: 6.6, long: 70 }, END = CRACK.s + 620
 /** longsor: sisi yang runtuh (1 kanan, -1 kiri). Yang pertama menimpa jalan truk. susul = longsor susulan dari seberang, datang selagi pemain masih menghindari yang sebelumnya */
 export const SLIDES: { s: number; side: 1 | -1; long: number; susul?: boolean }[] = [{ s: GAP + 820, side: 1, long: 190 }, { s: GAP + 1960, side: -1, long: 150 }, { s: GAP + 2420, side: 1, long: 150, susul: true }, { s: GAP + 3520, side: -1, long: 200 }]
 /** es yang jatuh dari bibir tebing: tempat, dan letak menyampingnya. Di tingkat sulit sebagian mengincar letak jet */
@@ -42,7 +43,7 @@ export const pass: Shape = H => {
       const w = half(S[k]), near = 1 - smooth(CRACK.long + 10, CRACK.long + 110, Math.abs(S[k] - CRACK.s)), d = near && D[k] < 60 ? Math.abs(L[k]) : D[k], e = d - w + rough * 20 * (1 - near) // dinding celah lurus, supaya adil
       const road = L[k] > 0 && S[k] < CRACK.s - 240 ? 1 : 0, foot = road ? ROAD.from + ROAD.wide : 0
       h = 4 + 3 * rough; if (road) h += (ROAD.y - 4) * smooth(-4, 5, e)
-      h += (150 + 34 * rough) * smooth(foot - 3, foot + 24, e) + (top - 170) * smooth(foot + 40, foot + 240, e)
+      h += (150 + 34 * rough + 60 * near) * smooth(foot - 3 + 2 * near, foot + 24 - 13 * near, e) + (top - 170) * smooth(foot + 40, foot + 240, e)
     }
     const lag = Math.hypot(x - BOWL.x, z - BOWL.z) + rough * 40; if (lag < BOWL.r + 90) h = Math.min(h, 4 + 3 * rough + (h - 4) * smooth(BOWL.r - 10, BOWL.r + 60, lag))
     H[k] = Math.max(2, h)
@@ -51,6 +52,8 @@ export const pass: Shape = H => {
 
 const FRAME = { ...ALAP, cruise: 122, burner: 164, turn: 0.98, margin: 26, floor: 9, brave: 0, ceiling: 300 }
 const easy = (t: number) => { const k = clamp(t, 0, 1); return k * k * (3 - 2 * k) }
+/** skala Walet di misi ini; tabrakannya memakai lebar yang sama dengan yang terlihat */
+export const BESAR = 1.35
 /** timbunan salju yang meluncur dari satu dinding dan menutup sebagian jalur */
 export class Heap {
   /** detik sejak tanda pertama; -1 = belum */ t = -1
@@ -83,6 +86,8 @@ export class Pass {
   /** Miring dan Rem: tombol ditahan, dan 0..1 kuatnya */ hold = false; tilt = 0; brake = false; slow = 0
   heaps: Heap[] = []; ices: Ice[] = []
   /** 0..1 kuatnya badai puncak di ketinggian jet, dan debu salju yang menutup pandangan */ storm = 0; dust = 0
+  /** sayap luar: 0 terbentang, 1 rapat ke belakang. Rapat selama di celah, terbentang lagi sesudah keluar */ rapat = 0; private lajuRapat = 0
+  /** setengah lebar yang terlihat sekarang (m); miring menyisakan tebal badannya */ get wing() { return lerp(BESAR * setengahLebar(this.rapat), 3.4, this.tilt) }
   /** skuadron di depan: letak di jalur, tersembunyi sesudah jauh */ lead = 0
   on: { bump?: () => void; crash?: () => void; meds?: () => void; wait?: () => void; blip?: (again: number) => void; /** early = pemain masuk sebelum ada bunyi */ go?: (early: boolean) => void; slide?: (n: number, h: Heap) => void; ice?: (b: Ice) => void; struck?: () => void; high?: () => void; crack?: () => void; through?: (clean: boolean) => void; out?: () => void } = {}
   private told = new Set<string>(); private heal = 0; private nag = 0; private calls = 0
@@ -101,7 +106,7 @@ export class Pass {
     this.phase = from === 0 ? 'iring' : from === 1 ? 'tunggu' : 'celah'; this.t = this.safe = this.tilt = this.slow = this.lat = this.nag = this.calls = 0; this.hold = this.brake = false; this.hp = this.own.hp; this.s = s; this.checkpoint = from; this.told.clear(); f.slot = f.sheer = true
     this.wt = 0; this.blip = from > 1; this.fuel = from > 0 ? 0.8 : 1; if (from < 3) this.clean = true; if (!from) this.time = this.hits = 0
     this.heaps = SLIDES.map(q => new Heap(q.s, q.side, q.long, q.susul ? Math.min(1, T.warn) : T.warn, this.own.free)); for (const h of this.heaps) if (h.s + h.long < s) h.t = 99
-    this.ices = ICE.map(q => new Ice(q.s, q.lat, q.s > BRIDGE.s - 20 && q.s < BRIDGE.s + 200)); for (const b of this.ices) if (b.s < s) b.t = 99; this.storm = this.dust = 0
+    this.ices = ICE.map(q => new Ice(q.s, q.lat, q.s > BRIDGE.s - 20 && q.s < BRIDGE.s + 200)); for (const b of this.ices) if (b.s < s) b.t = 99; this.storm = this.dust = this.lajuRapat = 0; this.rapat = from > 1 ? 1 : 0
     f.pos.set(p.x, 58, p.z); f.yaw = p.yaw; this.road = p.yaw; this.lead = from ? 1e6 : s + 150; f.speed = this.tune.cruise
   }
   private once(k: string) { if (this.told.has(k)) return false; this.told.add(k); return true }
@@ -111,6 +116,7 @@ export class Pass {
   step(dt: number, inp: Input) {
     const { f } = this; this.t += dt; this.time += dt; for (const h of this.heaps) if (h.t >= 0) h.t += dt; for (const b of this.ices) if (b.t >= 0) b.t += dt
     this.lead += (this.phase === 'iring' ? Math.max(0, this.s + 150 + 40 * Math.sin(this.time * 0.35) - this.lead) * damp(1.4, dt) + this.f.speed * dt * 0.96 : 150 * dt)
+    { const mau = this.phase === 'celah' && this.s < CRACK.s + CRACK.long + 60 ? 1 : 0; this.lajuRapat += ((mau - this.rapat) * 9 - 6 * this.lajuRapat) * dt; this.rapat = clamp(this.rapat + this.lajuRapat * dt, 0, 1) }
     if (this.phase === 'jatuh') { f.fall(dt); return }
     const free = this.flying, wait = this.phase === 'tunggu', T = this.tune; let x = free ? inp.x : 0, y = free ? inp.y : 0
     const want = !free ? 0 : this.brake ? 1 : wait ? 0.55 : inp.burner ? 0 : T.ease * this.tight; this.slow = lerp(this.slow, want, damp(this.brake ? 6 : 2.5, dt))
@@ -151,7 +157,7 @@ export class Pass {
     this.heaps.forEach((h, i) => { if (h.t < 0 && (SLIDES[i].susul ? this.s > SLIDES[i - 1].s + 40 : h.s - this.s < h.lead * Math.max(this.f.speed, this.tune.cruise * 0.8))) { h.t = 0; this.on.slide?.(i, h) } })
     // es: yang mengincar jet dikunci saat retaknya mulai, jadi berpindah selalu menolong
     this.ices.forEach(b => { if (b.t < 0 && b.s - this.s < DROP.lead * Math.max(this.f.speed, this.tune.cruise * 0.8)) { b.t = 0; b.lat = lerp(b.lat, clamp(this.lat, -34, 34), this.own.aim); this.on.ice?.(b) }
-      if (b.falling && !b.hit && Math.abs(b.s - this.s) < 16 && Math.abs(b.lat - this.lat) < DROP.r + 7 * this.tune.wing && Math.abs(b.y - this.f.pos.y) < 22) { b.hit = true; this.on.struck?.(); this.hurt(1) } })
+      if (b.falling && !b.hit && Math.abs(b.s - this.s) < 16 && Math.abs(b.lat - this.lat) < DROP.r + this.wing * 0.85 && Math.abs(b.y - this.f.pos.y) < 22) { b.hit = true; this.on.struck?.(); this.hurt(1) } })
     // debu: longsor yang baru turun mengembus ke jalur, menipis sesudah jet melewatinya
     const near = this.heaps.some(h => h.t > h.warn + 0.4 && h.t < 9 && this.s > h.s - 190 && this.s < h.s + h.long * 0.7); this.dust = lerp(this.dust, near ? this.own.dust : 0, damp(near ? 1.8 : 1.3, _dt))
     if (this.s > FROM[3] && this.checkpoint < 3) this.checkpoint = 3
@@ -165,7 +171,7 @@ export class Pass {
 
   private hurt(n = 1) { this.heal = 0; if (this.safe) return; if (this.crack < 1e8) this.clean = false; this.safe = 1.5; this.hp -= n; this.hits++; if (this.hp <= 0) { this.phase = 'rusak'; this.t = 0; this.on.meds?.() } else this.on.bump?.() }
   private walls(dt: number) {
-    const { f } = this, p = f.pos, T = this.tune, wing = 9 * T.wing * (1 - 0.72 * this.tilt), rx = Math.cos(f.yaw), rz = -Math.sin(f.yaw), fx = -Math.sin(f.yaw), fz = -Math.cos(f.yaw); let push = 0
+    const { f } = this, p = f.pos, T = this.tune, wing = this.wing, rx = Math.cos(f.yaw), rz = -Math.sin(f.yaw), fx = -Math.sin(f.yaw), fz = -Math.cos(f.yaw); let push = 0
     if (T.guard) for (const k of [-1, 1]) for (const d of [13, 20, 28]) if (this.solid(p.x + rx * d * k, p.z + rz * d * k) > p.y - 3) { const m = T.guard * (1.25 - d / 32) * dt; p.x -= rx * k * m; p.z -= rz * k * m; break }
     // jembatan salju: menyenggol dari bawah atau samping menurunkan hidungnya
     if (Math.abs(this.s - BRIDGE.s) < BRIDGE.long / 2 + 6 && p.y > BRIDGE.low - 4 && p.y < BRIDGE.high + 4 && this.phase === 'celah') { p.y -= 70 * dt; f.pitch = Math.min(f.pitch, -0.1); this.on.struck?.(); this.hurt(1) }

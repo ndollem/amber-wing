@@ -68,9 +68,9 @@ Keputusan pemilik game: sayap terlipat **ke belakang**, tidak menekuk ke atas, s
 | Rapat | 10,9 m | 14,7 m | 5,5 m | 2,8 m; masih muat di 20 m |
 
 - `WALET_TINGGI` dan `WALET_OBAT` sudah memuat poros, silinder, dan gerakannya. `const g = gerakWalet(grup.userData.gerak)`, lalu tiap bingkai `g.ikuti(rapat, dt)`; 0 = terbentang, 1 = rapat, sekitar 1,5 detik. `WALET_RAPAT` mulai dalam keadaan rapat.
-- Tabrakan: `setengahLebar(rapat)` dikali skala jet. Aturan 3.1 sekarang memakai 9 m, sedangkan yang terlihat 16,2 m saat terbentang dan 7,4 m saat rapat.
+- Tabrakan: `setengahLebar(rapat)` dikali skala jet. Dipasang di 3.1: yang dihitung sama dengan yang terlihat, 16,2 m saat terbentang dan 7,4 m saat rapat.
 - `titikRapat(ujung, rapat)` memberi letak ujung sayap untuk jejak.
-- Dengan sayap rapat, jet yang **tidak** dimiringkan muat di celah miring kalau terbang di atas sekitar 32 m. Supaya Miring tetap wajib, dinding celahnya perlu lebih tegak.
+- Dengan sayap rapat, jet yang **tidak** dimiringkan muat di celah miring kalau terbang di atas sekitar 32 m. Dinding celahnya sudah dibuat lebih tegak, dan Miring tetap wajib.
 
 ## Untuk pemasangan di game
 - `src/pesawat/fase3/`: `skuadron.ts`, `walet3.ts`, `benda31.ts`, `camar.ts`, `besar.ts` (bangkai, Rajawali, bom), `alap2.ts`, `kapal.ts` (feri, perahu nelayan), `lain3.ts` (kereta, Lumbung). `rakit(uniforms, rancangan)` di `alat.ts` memberi satu grup berisi badan, garis tepi, lencana, dan kaca. Tiap rancangan juga memuat letak mulut mesin (`mesin`) dan ujung sayap (`ujung`) untuk api dan jejak.

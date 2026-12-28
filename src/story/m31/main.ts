@@ -3,7 +3,7 @@ import * as THREE from 'three'
 import { level as savedLevel } from '../../difficulty'
 import type { Input } from '../../flight'
 import { t } from '../../i18n'
-import { WALET_OBAT } from '../../pesawat/fase3/walet3'
+import { WALET_OBAT, gerakWalet, titikRapat } from '../../pesawat/fase3/walet3'
 import { beep, boom, buzz, flyby, hurtSound, startMusic, water } from '../../sound'
 import { $ } from '../../stage'
 import { heightAt } from '../../world'
@@ -11,7 +11,7 @@ import type { MissionHost, MissionStage } from '../missions'
 import { PipitEngine } from '../pipit'
 import { makeRig } from '../rig'
 import { kawan, type Kawan } from '../skuadron'
-import { GAP, Pass, at, pass } from './pass'
+import { BESAR, GAP, Pass, at, pass } from './pass'
 import { HABITS, makePilot } from './pilot'
 import { makePass } from './view'
 
@@ -21,7 +21,7 @@ export function load(host: MissionHost): MissionStage | null {
   const { radio, signal } = host, q = new URLSearchParams(location.search), num = (k: string, d: number) => Number(q.get(k) ?? d)
   let mode: 'latar' | 'main' = 'latar', out = 0, amberT = 0, roar = 0, bank = false, brake = false, tickT = 0
   const run = new Pass(savedLevel()), cold = new PipitEngine()
-  const rig = makeRig(host, { shape: pass, bare: () => true, snow: true, skin: WALET_OBAT, size: 1.35, tight: true, flight: () => run.f, canRoll: () => mode === 'main' && run.flying && run.tilt < 0.3 })
+  const rig = makeRig(host, { shape: pass, bare: () => true, snow: true, skin: WALET_OBAT, size: BESAR, tight: true, flight: () => run.f, canRoll: () => mode === 'main' && run.flying && run.tilt < 0.3 })
   if (!rig) return null
   const { scene, uniforms, jet, fx, input, msg, say } = rig, view = makePass(scene, uniforms, fx), team = TEAM.map(k => kawan(scene, uniforms, k))
   document.body.classList.add('ms-sneak', 'ms-pass'); signal.addEventListener('abort', () => { document.body.classList.remove('ms-sneak', 'ms-pass'); $('bank').className = $('brake').className = 'ngarai'; water(0); radio.patient = false }); radio.patient = true
@@ -56,6 +56,9 @@ export function load(host: MissionHost): MissionStage | null {
     out: () => { host.scene.warm('3.1-tutup', true); out = 0.01; hud.classList.remove('on'); water(0) },
   }
 
+  const sayap = gerakWalet(jet.group.userData.gerak); let lipat = 0
+  /** sayap luar merapat saat masuk celah, dengan bunyi silinder yang pendek */
+  function wings() { sayap.set(run.rapat); const e = titikRapat(WALET_OBAT.ujung!, run.rapat); for (let i = 0; i < 3; i++) jet.tip[i] = e[i]; const k = run.rapat > 0.5 ? 1 : 0; if (k !== lipat) { lipat = k; if (mode === 'main' && run.flying) beep(k ? 320 : 520, 0.28, 0.035, k ? 560 : 300) } }
   function fly(dt: number) {
     team.forEach((j, i) => {
       const s = run.lead + (3 - i) * 62, on = s < GAP + 2300 && s < run.s + 2600; j.group.visible = on; j.trail.visible = false; if (!on) return
@@ -63,10 +66,10 @@ export function load(host: MissionHost): MissionStage | null {
     })
   }
   function step(dt: number, inp: Input) {
-    if (mode === 'latar') { rig!.orbit(dt, run.f.pos.y - 6); rig!.pose(dt); jet.trail.visible = false; view.step(null, dt); fly(dt); fx.step(dt); return }
+    if (mode === 'latar') { rig!.orbit(dt, run.f.pos.y - 6); rig!.pose(dt); wings(); jet.trail.visible = false; view.step(null, dt); fly(dt); fx.step(dt); return }
     if (!auto && !q.has('sim')) { run.hold = bank; run.brake = brake }
     run.step(dt, inp); const { f } = run, shown = jet.group.visible
-    rig!.pose(dt); jet.group.visible = shown; if (run.tilt > 0.01) jet.group.rotation.z += run.tilt * 1.4; jet.trail.visible = f.burn > 0.3; rig!.tick(dt); view.step(run, dt); fly(dt)
+    rig!.pose(dt); wings(); jet.group.visible = shown; if (run.tilt > 0.01) jet.group.rotation.z += run.tilt * 1.4; jet.trail.visible = f.burn > 0.3; rig!.tick(dt); view.step(run, dt); fly(dt)
     if (run.phase === 'iring' && run.time > 5) say(['3.1-07'])
     if (run.phase === 'tunggu') { if (run.wt > 7) say(['3.1-08', '3.1-09']) }
     if (run.danger?.moving) { roar = Math.max(roar, 0.9); rig!.shake = Math.max(rig!.shake, 0.32) } roar = Math.max(0, roar - dt * 0.35); if (run.storm > 0.2) rig!.shake = Math.max(rig!.shake, 0.3 * run.storm); water(0.07 + Math.max(roar * 0.5, run.storm * 0.4))
