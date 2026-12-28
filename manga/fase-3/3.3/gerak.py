@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Gerak cutscene misi 3.3 "Topan". Pakai: python3 manga/fase-3/3.3/gerak.py -> gerak-buka.json (ruang rapat) dan gerak-tutup.json (lorong)
-R = halaman rapat, L = halaman lorong. Titik dalam pixel halaman; waktu mulai tiap baris dari vo/waktu-baris.json. petak() = salinan kotak halaman yang sama persis, supaya satu panel bisa punya lebih dari dua gerak badan."""
+R = halaman rapat, L = halaman lorong, V = halaman lembah (lembah.py) di awal penutup. Titik dalam pixel halaman; waktu mulai tiap baris dari vo/waktu-baris.json. petak() = salinan kotak halaman yang sama persis, supaya satu panel bisa punya lebih dari dua gerak badan."""
 import json, os, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [f'{D}/../../gerak', D]
-import perbaiki
+import lembah, perbaiki
 from bantu import *
 from shapely.geometry import Polygon
-Kuas, L_ = perbaiki.Kuas, f'{D}/lapisan'; NAVY = (22, 20, 46); SUARA = {'R': f'{D}/vo/pembuka.mp3', 'L': f'{D}/vo/penutup.mp3'}
+Kuas, L_ = perbaiki.Kuas, f'{D}/lapisan'; NAVY = (22, 20, 46); SUARA = {'V': f'{D}/vo/penutup.mp3', 'R': f'{D}/vo/pembuka.mp3', 'L': f'{D}/vo/penutup.mp3'}
 dalam = lambda q, n=5: [(round(x, 1), round(y, 1)) for x, y in Polygon(q).buffer(-n, join_style=2).exterior.coords[:-1]]
-BENTUK = {'R1': dalam([(20, 15), (742, 15), (645, 400), (20, 400)]), 'R2': dalam([(757, 15), (1184, 15), (1090, 400), (660, 400)]), 'R3': dalam([(1199, 15), (1520, 15), (1520, 400), (1104, 400)]), 'R4': dalam([(18, 415), (497, 415), (437, 664), (18, 664)]), 'R5': lp.elips(590, 540, 111, 121),
+BENTUK = {'V1': dalam(lembah.BENTUK['V1']), 'V2': dalam(lembah.BENTUK['V2']), 'V3': lp.elips(*lembah.BENTUK['V3'][:2], 109, 119), 'R1': dalam([(20, 15), (742, 15), (645, 400), (20, 400)]), 'R2': dalam([(757, 15), (1184, 15), (1090, 400), (660, 400)]), 'R3': dalam([(1199, 15), (1520, 15), (1520, 400), (1104, 400)]), 'R4': dalam([(18, 415), (497, 415), (437, 664), (18, 664)]), 'R5': lp.elips(590, 540, 111, 121),
 'R6': dalam([(688, 415), (1158, 415), (1101, 665), (676, 665), (695, 625), (711, 585), (718, 540), (717, 500), (706, 450)]), 'R7': dalam([(1173, 415), (1521, 415), (1521, 666), (1117, 666)]), 'R8': dalam([(18, 680), (497, 680), (435, 1005), (18, 1005)]), 'R9': dalam([(513, 680), (772, 680), (712, 1006), (452, 1006)]),
 'RA': dalam([(787, 680), (1199, 680), (1147, 1006), (729, 1006)]), 'RB': dalam([(1214, 680), (1520, 680), (1520, 1006), (1161, 1006)]),
 'L1': dalam([(18, 15), (533, 15), (462, 334), (18, 330)]), 'L2': dalam([(549, 15), (821, 15), (747, 337), (475, 335)]), 'L3': lp.elips(936, 172, 141, 150), 'L4': dalam([(1045, 15), (1519, 15), (1519, 344), (1037, 342), (1072, 270), (1086, 180), (1080, 110)]), 'L5': dalam([(18, 347), (394, 350), (324, 642), (18, 642)]), 'L6': dalam([(409, 347), (831, 352), (739, 643), (337, 643)]),
@@ -158,24 +158,44 @@ def menaruh(k, L, asli, panel, tepi):
 def duduk(k, L, asli, panel, tepi): return dasar(k, L, asli, panel, bayu=(asli, kotak_(533, 712, 653, 834)), mateo=(asli, kotak_(653, 734, 780, 880)))
 def seruling(k, L, asli, panel, tepi): return dasar(k, L, asli, panel, ka=(asli, kotak_(1062, 806, 1168, 874)))
 def menyala(k, L, asli, panel, tepi): return dasar(k, L, asli, panel, terang=(bahan('bahan-lorong'), panel))
-KHUSUS = {'R1': meja_rapat, 'R2': peta_laut, 'R3': layar, 'R4': melirik, 'R5': menutup, 'R6': zainab6, 'R7': hana7, 'R8': bangkit, 'R9': pamit, 'RA': kosong, 'RB': menguap, 'L1': lorong1, 'L2': gagang, 'L3': pegas, 'L4': kaleng4, 'L5': mengetuk, 'L6': bersandar, 'L7': cole7, 'L8': zainab8, 'L9': menaruh, 'LA': duduk, 'LB': seruling, 'LC': menyala}
+N_DAMAR = 18
+def pelabuhan_(k, L, asli, panel, tepi):
+    """feri terakhir menjauh di depan langit yang mulai terbuka; dermaganya di depan"""
+    c = np.full_like(asli, 40); a, polos = lembah.pelabuhan(); c[16:400, 20:1040] = polos[:384]; f, (x, y, w, h), m = lembah.tempel_feri(polos.copy(), 330, 146); g = np.zeros(UK, bool); fa = c.copy(); fa[16:400, 20:1040] = f[:384]; g[16 + y:16 + y + h, 20 + x:20 + x + w] = m; d = c.copy(); d[16:400, 20:1040] = a[:384]; return dasar(k, L, c, panel, feri=(fa, g), dermaga=(d, panel & (np.abs(d.astype(int) - c.astype(int)).max(2) > 0) | panel & (YY >= 330)))
+def lembah_(k, L, asli, panel, tepi):
+    """lembah dengan lampu rumahnya, lalu damar yang menutupnya dari ujung utara, tahap demi tahap"""
+    t = {}; c = np.full_like(asli, 30); c[420:1008, 20:1516] = lembah.lembah(0)
+    for i in range(1, N_DAMAR + 1): b = c.copy(); b[420:1008, 20:1516] = lembah.lembah(i / N_DAMAR); t[f'd{i}'] = (b, panel & (np.abs(b.astype(int) - c.astype(int)).max(2) > 1))
+    n = c.copy(); n[420:1008, 20:1516] = np.clip(lembah.lembah(1.) * np.array((1.12, 1.10, 1.06)) + 4, 0, 255); t['napas'] = (n, panel & (n.astype(int).max(2) > 150) & (YY > 700) & (XX > 500) & (XX < 1110)); return dasar(k, L, c, panel, **t)
+def jam_hana(L):
+    """jam saku yang sudah tertutup, dari potongan panel 5 halaman rapat, dalam gelap"""
+    K = json.load(open(f'{L}/R5.json'))['kotak']; h = Image.new('RGBA', (1536, 1024), (40, 28, 52, 255)); taruh = lambda n, g=None: (lambda im: h.alpha_composite(im, (int(K[n][0]), int(K[n][1]))) if g is None else g(im))(Image.open(f'{L}/R5-L-{n}.png').convert('RGBA')); [taruh(n) for n in ('latar', 't11', 'mahkota')]; q = Image.new('RGBA', h.size, (0, 0, 0, 0)); taruh('tangan', lambda im: q.alpha_composite(im, (int(K['tangan'][0]), int(K['tangan'][1])))); q = q.rotate(-5, Image.NEAREST, center=(520, 590), translate=(0, 18)); tangan = np.array(q); h.alpha_composite(q)
+    cx, cy = lembah.BENTUK['V3'][:2]; geser = lambda a: np.roll(np.array(a)[..., :3], (cy - 540, cx - 590), (0, 1)); return np.clip(geser(h) * np.array((.60, .54, .78)), 0, 255).astype(np.uint8)
+def jam_(k, L, asli, panel, tepi):
+    """kilau kecil dari lembah yang sama di tutup jam: melengkung mengikuti tutupnya, paling terang di tengah"""
+    cx, cy = lembah.BENTUK['V3'][:2]; ox, oy = cx + 32, cy + 22; b = asli.copy(); m = np.zeros(UK, bool); X, Y = XX - ox, YY - oy; r = np.sqrt((X / 19.) ** 2 + ((Y + 1 + .010 * X ** 2) / 4.2) ** 2) + ((XX + YY) % 2) * .10; gunung = (Y < -1 - .010 * X ** 2 - 1.6 + np.abs(X) * .16) & (r < .62)
+    for batas, w in ((1., (150, 96, 92)), (.80, (206, 128, 66)), (.58, (246, 184, 78)), (.32, (255, 236, 168))): b[r < batas] = w
+    b[gunung & (np.abs(X) > 5)] = (188, 112, 66); m = r < 1.; return dasar(k, L, asli, panel, kilau=(b, m))
+KHUSUS = {'V1': pelabuhan_, 'V2': lembah_, 'V3': jam_, 'R1': meja_rapat, 'R2': peta_laut, 'R3': layar, 'R4': melirik, 'R5': menutup, 'R6': zainab6, 'R7': hana7, 'R8': bangkit, 'R9': pamit, 'RA': kosong, 'RB': menguap, 'L1': lorong1, 'L2': gagang, 'L3': pegas, 'L4': kaleng4, 'L5': mengetuk, 'L6': bersandar, 'L7': cole7, 'L8': zainab8, 'L9': menaruh, 'LA': duduk, 'LB': seruling, 'LC': menyala}
 def utuh(k, L, asli, panel, tepi): return dasar(k, L, asli, panel)
 def khusus(k, L, asli, panel, tepi): return KHUSUS.get(k, utuh)(k, L, asli, panel, tepi)
 LAIN = {k: dict(celah=6, garis=3, isi='halus', latar=khusus, sendiri=True) for k in BENTUK}
 # ---------- waktu ----------
-W_ = json.load(open(f'{D}/vo/waktu-baris.json')); B, C = W_['pembuka']['baris'], W_['penutup']['baris']; M_, N_ = lambda n: B[n]['mulai'], lambda n: C[n]['mulai']; PT, MJ, DM = ('potong', 0), [(0, J), (1, 1.0)], [(0, 1.0), (1, J)]
+W_ = json.load(open(f'{D}/vo/waktu-baris.json')); B, V0 = W_['pembuka']['baris'], W_['penutup']['baris'][:2]; C = W_['penutup']['baris'][2:]; GESER = round(C[0]['mulai'] - .25, 2);  # adegan lembah menggeser semua adegan lorong sama jauh
+M_, N_ = lambda n: B[n]['mulai'], lambda n: C[n]['mulai']; PT, MJ, DM = ('potong', 0), [(0, J), (1, 1.0)], [(0, 1.0), (1, J)]
 RAPAT = [
  ('R1', 0, ('gelap', .8), MJ, [0]), ('R2', M_(1) - .3, PT, MJ, [1]), ('R1b', M_(2) - .3, PT, [(0, (360, 210, 640)), (.5, (358, 200, 420)), (1, (358, 192, 330))], [2]),
  ('R3', M_(3) - .3, PT, MJ, [3]), ('R2b', M_(4) - .3, PT, [(0, (1010, 128, 300)), (1, (1016, 112, 215))], [4]), ('R4', M_(5) - .35, PT, MJ, [5]), ('R5', M_(5) + 3.6, PT, MJ, [5]),
  ('R6', M_(6) - .35, PT, MJ, [6]), ('R7', M_(7) - .5, PT, MJ, [7]), ('R7b', M_(8) - .3, PT, [(0, (1350, 520, 300)), (1, (1350, 516, 250))], [8]), ('R8', M_(9) - .35, PT, MJ, [9]), ('R1c', M_(9) + 2.3, PT, [(0, (356, 176, 262)), (1, (356, 164, 196))], [9]),
  ('R7c', M_(10) - .35, PT, [(0, (1350, 530, 230)), (1, (1350, 528, 185))], [10]), ('R9', M_(11) - .35, PT, MJ, [11]), ('RA', M_(12) - .4, PT, DM, [12]), ('RB', M_(13) - .4, PT, [(0, (1370, 850, 235)), (1, 1.0)], [13]), ('RBb', M_(14) - .35, PT, DM, [14])]
+LEMBAH = [('V1', 0, ('gelap', .6), [(0, 1.0), (1, (470, 214, 760))], [0]), ('V2', V0[1]['mulai'] - .25, PT, [(0, 1.0), (1, (790, 730, 1010))], [1]), ('V3', V0[1]['selesai'] - .15, PT, [(0, (1286, 214, 262)), (1, (1294, 222, 214))], [1])]
 LORONG = [
- ('L1', 0, ('gelap', .8), MJ, [0]), ('L1b', 4.75, PT, [(0, (372, 204, 330)), (1, (386, 226, 215))], [0]), ('L2', N_(1) - .35, PT, MJ, [1]), ('L3', N_(2) - .3, PT, MJ, [2]), ('L3b', N_(3) - .4, PT, DM, [3]),
+ ('L1', GESER, ('gelap', .6), MJ, [0]), ('L1b', GESER + 4.75, PT, [(0, (372, 204, 330)), (1, (386, 226, 215))], [0]), ('L2', N_(1) - .35, PT, MJ, [1]), ('L3', N_(2) - .3, PT, MJ, [2]), ('L3b', N_(3) - .4, PT, DM, [3]),
  ('L4', N_(4) - .4, PT, MJ, [4]), ('L5', N_(4) + 3.35, PT, MJ, [4]), ('L5b', N_(5) - .3, PT, [(0, (190, 458, 300)), (1, (154, 466, 262))], [5]), ('L6', N_(6) - .3, PT, [(0, J), (.4, 1.0), (1, (690, 432, 320))], [6]),
  ('L7', N_(7) - .4, PT, MJ, [7]), ('L8', N_(8) - .4, PT, MJ, [8]), ('L8b', N_(9) - .35, PT, [(0, (1335, 482, 300)), (1, (1335, 480, 262))], [9]), ('L9', N_(10) - .45, PT, MJ, [10]), ('L9b', N_(10) + 3.75, PT, [(0, (195, 838, 330)), (1, (200, 842, 290))], [10]),
  ('LA', N_(11) - .4, PT, [(0, (462, 750, 290)), (.3, (462, 750, 290)), (.6, (520, 780, 360)), (1, (524, 782, 360))], [11]), ('LAb', N_(11) + 3.0, PT, DM, [11]), ('LB', N_(11) + 5.0, PT, MJ, [11]), ('LC', N_(12) - .3, PT, [(0, J), (.5, 1.0), (.7, 1.0), (1, (1330, 912, 250))], [12, 13])]
 def susun_waktu(ISI, B, akhir): T = [x[1] for x in ISI] + [akhir]; return [(k, round(a, 2), round(z, 2), masuk, [(round(t * (z - a), 2), v) for t, v in kam], [], [(round(max(a + .05, B[n]['mulai'] - .25), 2), B[n]['id'], B[n]['en']) for n in b]) for (k, _, masuk, kam, b), a, z in zip(ISI, T, T[1:])]
-URUT, URUT_L = susun_waktu(RAPAT, B, 63.8), susun_waktu(LORONG, C, 67.45); LAMA = {x[0]: round(x[2] - x[1], 2) for x in URUT + URUT_L}; MULAI = {x[0]: x[1] for x in URUT + URUT_L}
+URUT, URUT_L = susun_waktu(RAPAT, B, 63.8), susun_waktu(LORONG, C, 67.45 + GESER); URUT_V = susun_waktu(LEMBAH, V0, GESER); LAMA = {x[0]: round(x[2] - x[1], 2) for x in URUT + URUT_L + URUT_V}; MULAI = {x[0]: x[1] for x in URUT + URUT_L + URUT_V}
 # ---------- gerak ----------
 S0 = (1.0, 1.0)
 def suara_(k, garis_, poros, *K, ucap=None, y=0., r=0.): a, z = ucap or (0, 99); return BD(garis_, poros, *ikut_suara(SUARA[k[0]], MULAI[k], LAMA[k], [(a - MULAI[k], min(LAMA[k], z - MULAI[k]))], *(K or ((0, dict(y=0)), (LAMA[k], dict(y=0)))), y=y, r=r))
@@ -214,6 +234,8 @@ def menetes(k, tiap=1.7, awal=.5):
     return [Lp('air', 0, piv=(163, 92), kunci=kt(*A)), Lp('pantul', 0, kunci=[{**{a: v for a, v in q.items() if a != 's'}} for q in kt(*R)]), Lp('riak', 0, piv=(171, 294.5), kunci=kt(*R)), Lp('percik', 0, kunci=kt(*P_))]
 lewat = lambda k, *t: Lp('gelap', 0, kunci=kt((0, dict(a=0)), *[q for z in t for q in ((z, dict(a=0)), (z + .25, dict(a=.85)), (z + .6, dict(a=.85)), (z + .85, dict(a=0)))], (LAMA[k] + .1, dict(a=0))))
 DUD = lambda k: [Lp('bayu', 0, badan=[BD([(538, 714), (622, 714), (622, 800), (596, 808), (552, 800), (538, 770)], (584, 810), (0, dict(y=-7, r=-3)), (.9, dict(y=-7, r=-3)), (1.35, dict(y=1, r=0)), (2.0, dict(y=0, r=2)), (LAMA[k] + .1, dict(y=0, r=3))) if k == 'LA' else BD([(538, 714), (622, 714), (622, 800), (596, 808), (552, 800), (538, 770)], (584, 810), (0, dict(r=3)), (LAMA[k], dict(r=-1)))])]
+DAMAR = lambda i: V0[1]['mulai'] - MULAI['V2'] + 3.6 + 2.9 * ((i - 1) / N_DAMAR) ** .85
+HUJAN = lambda n, k=.45: J_('hujan', n=n, kuat=k, arah=-16)
 UAP = [0] + [58.9 + 4.0 * (i / 16.) ** .9 for i in range(1, 17)]
 def menguap_(k):
     """tahap berikutnya selalu ada di bawahnya, jadi tiap tahap memudar halus"""
@@ -244,6 +266,9 @@ H = {
 'RA': [bd(BD([(1022, 886), (1132, 886), (1134, 984), (1022, 990)], (1084, 984), (0, dict(r=-5)), (.3, dict(r=4)), (.6, dict(r=-3)), (.9, dict(r=2)), (1.2, dict(r=-1)), (1.5, d0), (LAMA['RA'], d0)), BD([(1092, 786), (1156, 786), (1154, 846), (1092, 850)], (1122, 866), (0, dict(x=5)), (.6, dict(x=-4)), (1.2, dict(x=2)), (1.8, dict(x=0)), (LAMA['RA'], dict(x=0)))), *[tampil(f'm{i}', .75 + .36 * (3 - i)) for i in range(4)], CH(930, 860, 200, .08, .4, .4, '#ffe2a0')],
 'RB': [bd(), *menguap_('RB')],
 'RBb': [bd(), *menguap_('RBb')],
+'V1': [bd(), Lp('feri', 0, piv=(390, 256), kunci=kt(*[(round(t, 2), dict(x=-26 * t, y=-.8 * t + (1.2 if n % 2 else -1.2), s=1 - .025 * t, r=.7 if n % 2 else -.7)) for n, t in enumerate(np.arange(0, LAMA['V1'] + .7, .6))])), Lp('dermaga', 0), CH(863, 125, 60, .5, .5, .5, '#ffe29a'), HUJAN(40)],
+'V2': [bd(), *[tampil(f'd{i}', DAMAR(i), DAMAR(i + 1) + .06 if i < N_DAMAR else 99) for i in range(1, N_DAMAR + 1)], Lp('napas', 0, kunci=kt((0, dict(a=0)), (DAMAR(N_DAMAR), dict(a=0)), (DAMAR(N_DAMAR) + .5, dict(a=1)), (LAMA['V2'] + .4, dict(a=.2)))), HUJAN(110, .5)],
+'V3': [bd(), Lp('kilau', 0, kunci=kt((0, dict(a=0, x=-3)), (.25, dict(a=0, x=-3)), (.6, dict(a=1, x=0)), (LAMA['V3'], dict(a=1, x=2)))), CH(lembah.BENTUK['V3'][0] + 32, lembah.BENTUK['V3'][1] + 22, 42, 0, .8, .4, '#ffb84a', kunci=kt((0, dict(kuat=0)), (.25, dict(kuat=0)), (.7, dict(kuat=.24)), (LAMA['V3'], dict(kuat=.16))))],
 'L1': [bd(), *menetes('L1'), CH(68, 168, 70, .4, 1.3, .4, '#ffb648')],
 'L1b': [bd(), *menetes('L1b'), CH(300, 262, 60, .16, .45, .6, '#ffb648')],
 'L2': [bd(), Lp('sepatu', 0), CH(640, 284, 100, .22, .45, .7, '#ffb648')],
@@ -274,6 +299,10 @@ if __name__ == '__main__':
         open(cap, 'w').write(sidik)
     for nama, hal, urut, mp3 in (('buka', 'halaman-rapat', URUT, 'pembuka'), ('tutup', 'halaman-lorong', URUT_L, 'penutup')):
         out = susun(hal, urut, L, BENTUK, P, LAIN, H)
+        if nama == 'tutup':  # adegan lembah di depan; sebelum damarnya datang, halaman di sebelahnya masih gelap
+            jam = jam_hana(L); [Image.fromarray(lembah.bingkai(lembah.lembah(u), jam, u)).save(p_) for u, p_ in ((1., f'{L}/halaman-lembah.png'), (0., f'{L}/halaman-lembah-gelap.png'), (1., f'{D}/halaman-lembah.png'))]; depan = susun('halaman-lembah', URUT_V, L, BENTUK, P, LAIN, H)
+            for x in depan[:2]: x['isi'][0]['g'] = 'halaman-lembah-gelap'
+            out = depan + out
         for x in out: x['halaman'].pop('keluar', None)
         if nama == 'buka':  # lampu ruang rapat tetap padam di panel sebelahnya
             g = bahan('halaman-rapat'); K = json.load(open(f'{L}/RA.json'))['kotak']

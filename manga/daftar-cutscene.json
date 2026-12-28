@@ -14845,7 +14845,7 @@
    "audio_lengkap": true,
    "gerak": "manga/fase-3/3.3/gerak-tutup.json",
    "waktu_dari_suara": true,
-   "lama": 67.45,
+   "lama": 78.18,
    "catatan": [
     "belum disetujui pemilik game"
    ],
@@ -14858,12 +14858,48 @@
    ],
    "panel": [
     {
-     "kode": "L1",
+     "kode": "V1",
      "mulai": 0,
-     "selesai": 4.75,
+     "selesai": 2.18,
      "subtitle": [
       {
        "mulai": 0.05,
+       "id": "Pelabuhan selamat.",
+       "en": "The harbor was saved."
+      }
+     ]
+    },
+    {
+     "kode": "V2",
+     "mulai": 2.18,
+     "selesai": 9.27,
+     "subtitle": [
+      {
+       "mulai": 2.23,
+       "id": "Tapi jauh di utara, lembah tempat nenek Hana tinggal menyala keemasan.",
+       "en": "But far to the north, the valley where Hana's grandmother lived was glowing gold."
+      }
+     ]
+    },
+    {
+     "kode": "V3",
+     "mulai": 9.27,
+     "selesai": 10.73,
+     "subtitle": [
+      {
+       "mulai": 9.32,
+       "id": "Tapi jauh di utara, lembah tempat nenek Hana tinggal menyala keemasan.",
+       "en": "But far to the north, the valley where Hana's grandmother lived was glowing gold."
+      }
+     ]
+    },
+    {
+     "kode": "L1",
+     "mulai": 10.73,
+     "selesai": 15.48,
+     "subtitle": [
+      {
+       "mulai": 10.78,
        "id": "Lorong kabin Meridian, malam itu. Sepatu bot Hana tersusun rapi di depan pintunya. Tumitnya sejajar.",
        "en": "The Meridian's cabin corridor, that night. Hana's boots stood neatly outside her door. Heels aligned."
       }
@@ -14871,11 +14907,11 @@
     },
     {
      "kode": "L1b",
-     "mulai": 4.75,
-     "selesai": 9.71,
+     "mulai": 15.48,
+     "selesai": 20.44,
      "subtitle": [
       {
-       "mulai": 4.8,
+       "mulai": 15.53,
        "id": "Lorong kabin Meridian, malam itu. Sepatu bot Hana tersusun rapi di depan pintunya. Tumitnya sejajar.",
        "en": "The Meridian's cabin corridor, that night. Hana's boots stood neatly outside her door. Heels aligned."
       }
@@ -14883,11 +14919,11 @@
     },
     {
      "kode": "L2",
-     "mulai": 9.71,
-     "selesai": 14.51,
+     "mulai": 20.44,
+     "selesai": 25.24,
      "subtitle": [
       {
-       "mulai": 9.81,
+       "mulai": 20.54,
        "id": "Dari balik pintu cuma terdengar bunyi jam saku yang diputar.",
        "en": "From behind the door came only the sound of a pocket watch being wound."
       }
@@ -14895,11 +14931,11 @@
     },
     {
      "kode": "L3",
-     "mulai": 14.51,
-     "selesai": 18.19,
+     "mulai": 25.24,
+     "selesai": 28.92,
      "subtitle": [
       {
-       "mulai": 14.56,
+       "mulai": 25.29,
        "id": "Terus diputar. Jauh melewati penuh.",
        "en": "Wound, and wound. Far past full."
       }
@@ -14907,11 +14943,11 @@
     },
     {
      "kode": "L3b",
-     "mulai": 18.19,
-     "selesai": 21.23,
+     "mulai": 28.92,
+     "selesai": 31.96,
      "subtitle": [
       {
-       "mulai": 18.34,
+       "mulai": 29.07,
        "id": "Sampai pegasnya patah.",
        "en": "Until the spring broke."
       }
@@ -14919,11 +14955,11 @@
     },
     {
      "kode": "L4",
-     "mulai": 21.23,
-     "selesai": 24.98,
+     "mulai": 31.96,
+     "selesai": 35.71,
      "subtitle": [
       {
-       "mulai": 21.38,
+       "mulai": 32.11,
        "id": "Cole datang membawa dua kaleng minuman, mau merayakan. Tangannya sudah terangkat untuk mengetuk.",
        "en": "Cole came with two cans of drink, ready to celebrate. His hand was already raised to knock."
       }
@@ -14931,11 +14967,11 @@
     },
     {
      "kode": "L5",
-     "mulai": 24.98,
-     "selesai": 28.02,
+     "mulai": 35.71,
+     "selesai": 38.75,
      "subtitle": [
       {
-       "mulai": 25.03,
+       "mulai": 35.76,
        "id": "Cole datang membawa dua kaleng minuman, mau merayakan. Tangannya sudah terangkat untuk mengetuk.",
        "en": "Cole came with two cans of drink, ready to celebrate. His hand was already raised to knock."
       }
@@ -14943,11 +14979,11 @@
     },
     {
      "kode": "L5b",
-     "mulai": 28.02,
-     "selesai": 31.01,
+     "mulai": 38.75,
+     "selesai": 41.74,
      "subtitle": [
       {
-       "mulai": 28.07,
+       "mulai": 38.8,
        "id": "Lalu ia mendengar bunyi itu.",
        "en": "Then he heard that sound."
       }
@@ -14955,11 +14991,11 @@
     },
     {
      "kode": "L6",
-     "mulai": 31.01,
-     "selesai": 35.94,
+     "mulai": 41.74,
+     "selesai": 46.67,
      "subtitle": [
       {
-       "mulai": 31.06,
+       "mulai": 41.79,
        "id": "Zainab bersandar di dinding seberang. Entah sudah berapa lama.",
        "en": "Zainab was leaning against the opposite wall. Who knows how long she had been there."
       }
@@ -14967,11 +15003,11 @@
     },
     {
      "kode": "L7",
-     "mulai": 35.94,
-     "selesai": 40.13,
+     "mulai": 46.67,
+     "selesai": 50.86,
      "subtitle": [
       {
-       "mulai": 36.09,
+       "mulai": 46.82,
        "id": "\"Dia nggak bilang apa-apa. Kukira dia setuju.\"",
        "en": "\"She didn't say anything. I thought she was okay with it.\""
       }
@@ -14979,11 +15015,11 @@
     },
     {
      "kode": "L8",
-     "mulai": 40.13,
-     "selesai": 43.04,
+     "mulai": 50.86,
+     "selesai": 53.77,
      "subtitle": [
       {
-       "mulai": 40.28,
+       "mulai": 51.01,
        "id": "Zainab tidak menaikkan suaranya.",
        "en": "Zainab didn't raise her voice."
       }
@@ -14991,11 +15027,11 @@
     },
     {
      "kode": "L8b",
-     "mulai": 43.04,
-     "selesai": 46.69,
+     "mulai": 53.77,
+     "selesai": 57.42,
      "subtitle": [
       {
-       "mulai": 43.14,
+       "mulai": 53.87,
        "id": "\"Diam bukan berarti setuju, Cole.\"",
        "en": "\"Silence isn't consent, Cole.\""
       }
@@ -15003,11 +15039,11 @@
     },
     {
      "kode": "L9",
-     "mulai": 46.69,
-     "selesai": 50.89,
+     "mulai": 57.42,
+     "selesai": 61.62,
      "subtitle": [
       {
-       "mulai": 46.89,
+       "mulai": 57.62,
        "id": "Cole duduk di lantai, di depan pintu itu. Satu kaleng ia taruh di samping sepatu Hana.",
        "en": "Cole sat down on the floor, in front of that door. He placed one can beside Hana's boots."
       }
@@ -15015,11 +15051,11 @@
     },
     {
      "kode": "L9b",
-     "mulai": 50.89,
-     "selesai": 54.19,
+     "mulai": 61.62,
+     "selesai": 64.92,
      "subtitle": [
       {
-       "mulai": 50.94,
+       "mulai": 61.67,
        "id": "Cole duduk di lantai, di depan pintu itu. Satu kaleng ia taruh di samping sepatu Hana.",
        "en": "Cole sat down on the floor, in front of that door. He placed one can beside Hana's boots."
       }
@@ -15027,11 +15063,11 @@
     },
     {
      "kode": "LA",
-     "mulai": 54.19,
-     "selesai": 57.59,
+     "mulai": 64.92,
+     "selesai": 68.32,
      "subtitle": [
       {
-       "mulai": 54.34,
+       "mulai": 65.07,
        "id": "Tak lama kemudian, Bayu datang dan duduk juga. Lalu Mateo, dengan serulingnya.",
        "en": "After a while, Bayu came and sat down too. Then Mateo, with his flute."
       }
@@ -15039,11 +15075,11 @@
     },
     {
      "kode": "LAb",
-     "mulai": 57.59,
-     "selesai": 59.59,
+     "mulai": 68.32,
+     "selesai": 70.32,
      "subtitle": [
       {
-       "mulai": 57.64,
+       "mulai": 68.37,
        "id": "Tak lama kemudian, Bayu datang dan duduk juga. Lalu Mateo, dengan serulingnya.",
        "en": "After a while, Bayu came and sat down too. Then Mateo, with his flute."
       }
@@ -15051,11 +15087,11 @@
     },
     {
      "kode": "LB",
-     "mulai": 59.59,
-     "selesai": 61.87,
+     "mulai": 70.32,
+     "selesai": 72.6,
      "subtitle": [
       {
-       "mulai": 59.64,
+       "mulai": 70.37,
        "id": "Tak lama kemudian, Bayu datang dan duduk juga. Lalu Mateo, dengan serulingnya.",
        "en": "After a while, Bayu came and sat down too. Then Mateo, with his flute."
       }
@@ -15063,16 +15099,16 @@
     },
     {
      "kode": "LC",
-     "mulai": 61.87,
-     "selesai": 67.45,
+     "mulai": 72.6,
+     "selesai": 78.18,
      "subtitle": [
       {
-       "mulai": 61.92,
+       "mulai": 72.65,
        "id": "Pintu itu tidak terbuka.",
        "en": "The door did not open."
       },
       {
-       "mulai": 64.94,
+       "mulai": 75.67,
        "id": "Tapi lampu di bawahnya menyala.",
        "en": "But the light beneath it came on."
       }
@@ -15254,6 +15290,114 @@
     },
     {
      "berkas": "manga/fase-3/3.3/lapisan/LC-L-terang.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/V1-L-dermaga.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/V1-L-feri.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/V1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/V2-L-d1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/V2-L-d10.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/V2-L-d11.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/V2-L-d12.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/V2-L-d13.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/V2-L-d14.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/V2-L-d15.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/V2-L-d16.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/V2-L-d17.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/V2-L-d18.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/V2-L-d2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/V2-L-d3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/V2-L-d4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/V2-L-d5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/V2-L-d6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/V2-L-d7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/V2-L-d8.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/V2-L-d9.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/V2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/V2-L-napas.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/V3-L-kilau.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/V3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/halaman-lembah.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.3/lapisan/halaman-lembah-gelap.png",
      "ada": true
     },
     {
