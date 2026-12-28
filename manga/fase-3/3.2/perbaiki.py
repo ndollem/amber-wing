@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Membetulkan halaman misi 3.2 lewat kode, tanpa CX. Pakai: python3 manga/fase-3/3.2/perbaiki.py -> halaman-fjord-gabungan.png dan halaman-cincin-gabungan.png; file asli CX tidak diubah."""
+"""Membetulkan halaman misi 3.2 lewat kode, tanpa CX. Pakai: python3 manga/fase-3/3.2/perbaiki.py -> halaman-fjord-, halaman-cincin-, dan halaman-direktur-gabungan.png; file asli CX tidak diubah."""
 import importlib.util, os
 import cv2, numpy as np
 from PIL import Image
@@ -52,5 +52,12 @@ def cincin():
     b = a.copy(); kain(b, [(476, 950), (500, 930), (626, 930), (650, 960), (640, 1001), (470, 1001)], GELAP); K = Kuas(b, (500, 910, 626, 1000)); K.isi([(515, 920), (611, 920), (612, 938), (566, 984), (556, 984), (514, 942)], (206, 112, 84)); K.isi([(515, 920), (526, 920), (545, 972), (514, 942)], (246, 150, 108)); K.jadi()
     kain(b, [(479, 940), (490, 929), (506, 927), (514, 936), (561, 985), (534, 1004), (490, 1004), (476, 966)], UNGU, [(478, 944), (490, 931), (506, 929)], (255, 206, 104)); kain(b, [(612, 936), (622, 927), (637, 931), (648, 944), (652, 968), (636, 1004), (588, 1004), (561, 985)], UNGU, [(614, 936), (623, 929), (637, 933), (646, 944)]); K = Kuas(b, (470, 920, 660, 1004)); [K.garis(q, (78, 48, 82), 2.6) for q in ([(490, 948), (500, 970), (516, 990)], [(502, 940), (520, 960), (534, 972)], [(640, 948), (630, 970), (612, 990)], [(620, 944), (604, 962), (592, 972)])]; K.jadi(); K = Kuas(b, (548, 978, 576, 1004)); K.garis([(561, 987), (561, 1003)], NAVY, 7); K.garis([(561, 987), (561, 1003)], (232, 158, 82), 3.4); K.jadi(); g = daerah([(474, 924), (512, 924), (516, 940), (558, 968), (612, 936), (616, 922), (654, 930), (656, 1002), (468, 1002)]); a[g] = b[g]
     a[1002:] = asal[1002:]; return a
+def direktur():
+    """panel 2: Solheim hanya tersenyum tipis. Panel 5 dan 8: kotak penerjemah Bayu dan Cole. Panel 8: syal merah Bayu menjadi kerah seragam"""
+    a = np.array(Image.open(f'{D}/halaman-direktur.png').convert('RGB')); asal = a.copy(); f = asal.astype(int); lain = np.array(Image.open(f'{D}/halaman-cincin.png').convert('RGB')); kotak = daerah([(1113, 906), (1120, 901), (1149, 904), (1153, 911), (1151, 951), (1145, 955), (1110, 949)])
+    K = Kuas(a, (764, 74, 788, 92)); K.isi([(768.4, 80.4), (782.6, 80.4), (782.4, 87.4), (778, 88.4), (772, 88.4), (768.6, 86.6)], (252, 158, 108)); K.garis([(769.8, 82.4), (772, 84), (775.4, 84.8), (778.8, 84), (781, 82.2)], (116, 50, 52), 1.2); K.garis([(773.4, 87.4), (777.4, 87.4)], (226, 126, 88), .9); K.jadi()
+    tempel(a, lain, kotak, (1131, 928), (751, 566), 4, .82)
+    q = daerah([(820, 882), (822, 866), (830, 856), (842, 848), (852, 841), (874, 843), (888, 854), (902, 872), (880, 870), (850, 876)]) & (f[..., 0] - f[..., 1] > 62) & (f[..., 1] < 92) & (f[..., 0] > 96); t = f.sum(2)[q][:, None] / 330.; a[q] = np.clip(np.array(UNGU) * (.45 + .62 * t), 0, 255)
+    K = Kuas(a, (816, 836, 906, 886)); K.garis([(836, 862), (850, 858), (868, 859), (884, 865)], (66, 42, 76), 1.8); K.jadi(); tempel(a, lain, kotak, (1131, 928), (779, 792), -6, .3, 1.1); tempel(a, lain, kotak, (1131, 928), (905, 850), 4, .28, 1.1); return a
 if __name__ == '__main__':
-    for n, h in (('fjord', fjord), ('cincin', cincin)): Image.fromarray(h()).save(f'{D}/halaman-{n}-gabungan.png')
+    for n, h in (('fjord', fjord), ('cincin', cincin), ('direktur', direktur)): Image.fromarray(h()).save(f'{D}/halaman-{n}-gabungan.png')

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Membetulkan halaman misi 3.1 lewat kode, tanpa CX. Pakai: python3 manga/fase-3/3.1/perbaiki.py
-halaman-tenda-gabungan.png dan halaman-api-gabungan.png; file asli CX tidak diubah.
+halaman-tenda-gabungan.png, halaman-api-gabungan.png, dan halaman-geladak-gabungan.png; file asli CX tidak diubah.
 Kotak penerjemah dan layar di pergelangan disalin dari gambar CX itu sendiri (kotak Zainab, layar di panel 8 tenda), jadi garis dan nadanya sama."""
 import importlib.util, os
 import cv2, numpy as np
@@ -39,5 +39,27 @@ def api():
     # panel 1 dan 3: kotak di penutup telinga kanan Bayu
     kotak = daerah([(120, 783), (125, 778), (163, 778), (170, 783), (173, 792), (170, 813), (164, 819), (126, 819), (120, 812)]); tempel(a, asal, kotak, (146, 798), (478, 117), -6, .25); tempel(a, asal, kotak, (146, 798), (206, 461), 8, .55)
     return a
+PERCIK = [(1176, 988), (1300, 938), (1352, 930), (1372, 926), (1410, 950), (1412, 970), (1436, 990), (1442, 1003), (1176, 1003)]
+def geladak():
+    """panel 9: pita amber pindah ke lengan kiri, dan bendera-bendera terpantul di kacamata. Panel 10: roda kiri hilang, sudut kotaknya turun menggesek geladak, dan percikannya di sana"""
+    a = buka('geladak'); asal = a.copy(); f = asal.astype(int); yy, xx = np.mgrid[0:1024, 0:1536]; b2 = ((yy // 2 + xx // 2) % 2)[..., None] * 2 - 1
+    # pita lama menjadi kain lengan
+    q = daerah([(578, 793), (580, 784), (590, 776), (602, 773), (618, 773), (632, 784), (640, 797), (640, 810), (631, 822), (628, 820), (628, 806), (622, 796), (612, 790), (600, 787), (588, 789)]) & (f[..., 0] > 170) & (f[..., 0] - f[..., 2] > 95); q = cv2.dilate(q.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & daerah([(582, 792), (586, 779), (602, 772), (620, 772), (642, 796), (641, 812), (630, 823), (627, 806), (610, 788)]); gelap = np.clip((xx - 612) / 34., 0, 1)[..., None]; w = np.array((142, 80, 106)) * (1 - gelap) + np.array((92, 54, 84)) * gelap; a[q] = np.clip(w * (1 + .035 * b2), 0, 255)[q]; K = Kuas(a, (572, 768, 646, 828)); K.garis([(580, 790), (584, 784), (590, 778.6), (596, 775)], (250, 166, 92), 2.6); K.garis([(606, 774), (616, 782), (622, 792)], (92, 54, 84), 1.6); K.jadi()
+    # pita di lengan kirinya
+    P = [(789, 773.4), (794.6, 780), (801, 789.6), (794.6, 793), (789, 798.6), (784.4, 806), (779.6, 802), (775, 796.4), (778.6, 787), (783, 779)]; K = Kuas(a, (768, 766, 810, 814)); K.isi(P, (244, 156, 40)); K.isi([(778, 789), (783, 795), (788, 800), (784.4, 806), (775, 796.4)], (206, 112, 44)); K.isi([(789, 773.4), (801, 789.6), (797.6, 791.4), (786.6, 776)], (255, 206, 84)); K.garis([(789, 773.4), (783, 779), (778.6, 787), (775, 796.4), (784.4, 806), (789, 798.6), (794.6, 793), (801, 789.6)], NAVY, 1.4); K.jadi()
+    # bendera di kedua lensa
+    for x0, x1, y0, dy in ((671, 691, 669.4, -2.6), (711, 728.6, 667.6, 3.4)):
+        K = Kuas(a, (int(x0) - 3, 656, int(x1) + 5, 684)); W = ((204, 58, 52), (252, 232, 204), (112, 74, 134), (238, 176, 60), (88, 138, 124)); n = 5; t = lambda u: (x0 + (x1 - x0) * u, y0 + dy * u + 1.6 * 4 * u * (1 - u))
+        K.garis([t(u) for u in np.linspace(0, 1, 9)], (70, 40, 56), .9)
+        for i in range(n): u0, u1 = (i + .12) / n, (i + .9) / n; (ax, ay), (bx, by) = t(u0), t(u1); h = 4.6 - .3 * i; K.isi([(ax, ay), (bx, by), (bx - .4, by + h), ((ax + bx) / 2, ay + h - .8), (ax + .3, ay + h + .3)], W[i])
+        K.jadi()
+    # kotak alat: roda kecil dihapus, sudut depannya turun sampai geladak
+    percik = daerah(PERCIK) & (f[..., 0] > 205) & (f[..., 1] > 120) & (f[..., 0] - f[..., 2] > 85) & ~((xx > 1408) & (yy < 975)); percik = cv2.dilate(percik.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool); c = asal.copy(); m = percik & (yy < 972); c[m] = np.clip(np.array((32, 24, 48)) * (1 + .02 * b2), 0, 255)[m]; lantai = lambda ys, xs: asal[ys, 1052 + np.abs((xs - 1052) % 44 - 22)]
+    ys, xs = np.nonzero(percik & (yy >= 972)); c[ys, xs] = lantai(ys, xs); roda = daerah([(1172, 962), (1186, 944), (1216, 944), (1232, 956), (1230, 980), (1214, 1000), (1172, 1000)]); ys, xs = np.nonzero(roda & (yy > 948)); c[ys, xs] = lantai(ys, xs)
+    ys, xs = np.nonzero(daerah([(1196, 962), (1240, 944), (1420, 930), (1412, 966), (1320, 974), (1226, 978)]) & (c.astype(int).sum(2) > 170)); c[ys, xs] = (32, 24, 48); d = c.copy()
+    for x in range(1163, 1412):
+        bawah = np.interp(x, [1163, 1167, 1222, 1223, 1230, 1412], [958, 961, 942, 942, 948, 903]); turun = 30 * (1 - (x - 1163) / 249.) ** 1.1; y0 = int(bawah - 62); y1 = int(round(bawah + turun)); y = np.arange(y0, y1 + 1); d[y, x] = c[np.round(y0 + (y - y0) * (bawah - y0) / max(1, y1 - y0)).astype(int), x]
+    kiri = daerah([(1100, 880), (1172, 880), (1164, 962), (1100, 962)]) & (xx < 1163); d[kiri] = c[kiri]; bay = (((xx - 1205) / 62.) ** 2 + ((yy - 990) / 5.) ** 2 < 1) & (d.astype(int).sum(2) > 150) & (yy > 984); d[bay] = np.clip(d * .5, 0, 255)[bay]
+    a[daerah([(1140, 860), (1420, 860), (1420, 1002), (1140, 1002)])] = d[daerah([(1140, 860), (1420, 860), (1420, 1002), (1140, 1002)])]; sisa = daerah([(1385, 975), (1442, 985), (1452, 1002), (1385, 1002)]) & (a.astype(int).sum(2) > 480); ys, xs = np.nonzero(cv2.dilate(sisa.astype(np.uint8), np.ones((3, 3), np.uint8))); a[ys, xs] = lantai(ys, xs); geladak.tanpa_percik = a.copy(); Y, X = np.nonzero(daerah([(1160, 900), (1420, 900), (1420, 1002), (1160, 1002)])); sx = np.round(1440 - (X - 1168) / .82).astype(int); sy = np.round(1000 - (990 - Y) / .9).astype(int); ok = (sx > 1160) & (sx < 1442) & (sy > 920) & (sy < 1003); Y, X, sx, sy = Y[ok], X[ok], sx[ok], sy[ok]; api = (percik & (f[..., 0] > 190) & (f[..., 0] - f[..., 2] > 70))[sy, sx]; topeng = np.zeros((1024, 1536), bool); a[Y[api], X[api]] = asal[sy[api], sx[api]]; topeng[Y[api], X[api]] = True; geladak.percik = topeng; return a
 if __name__ == '__main__':
-    for n, h in (('tenda', tenda), ('api', api)): Image.fromarray(h()).save(f'{D}/halaman-{n}-gabungan.png')
+    for n, h in (('tenda', tenda), ('api', api), ('geladak', geladak)): Image.fromarray(h()).save(f'{D}/halaman-{n}-gabungan.png')

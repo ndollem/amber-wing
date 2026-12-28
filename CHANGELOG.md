@@ -5,6 +5,9 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Penutup 3.2 menjadi satu cutscene utuh (`gerak-tutup.json`, 22 panel, 1 menit 48 detik): halaman cincin disambung halaman direktur yang kini bergerak. Belum disetujui, jadi belum ditandai siap.
+- Halaman geladak 3.1 bergerak mengikuti narator (`gerak-geladak.json`, 12 panel, 0:00 sampai 0:54). Belum bersuara di daftar: menunggu halaman kapten.
+- Perbaikan gambar lewat kode: pita amber Bayu di lengan kiri, bendera di kacamatanya, kotak alat beroda tiga, senyum tipis Solheim, kotak penerjemah Bayu dan Cole, kerah seragam Bayu, dan uap di mangkuk sup.
 - Enam bidikan halaman cincin 3.2 dirapikan lewat kode: bibir kacamata dan pergelangan Bayu, garis rahang dan dinding di belakangnya, jari Sekar, papan ketik di tengah bingkai, mulut Sekar yang mengikuti suara, dan mulut Bayu yang membuka di hanggar.
 - Teks CX halaman kapten 3.1 dilepas: kelima jet mengikuti desain terbaru, dan tiap panel menyebut kotak penerjemah serta Bayu tanpa syal.
 - Lima bidikan tenda dan api unggun 3.1 dirapikan lagi lewat kode: tangan Cole membawa bayangan aslinya, anggukan Zainab dan berdirinya Bayu dikecilkan supaya puncak kepalanya utuh, ujung jari Bayu tidak terpotong, dan celana Hana bersih.
