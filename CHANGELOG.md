@@ -5,6 +5,8 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Cutscene 3.3 diperbaiki sesudah diperiksa adegan per adegan: jam saku tertutup rapat, lembah menggelap dan lampu rumahnya padam satu per satu, bekas telapak menguap perlahan, pegas jam benar-benar patah, dan mulut Solheim, Zainab, dan Cole bergerak saat berbicara.
+- Halaman subuh 3.4 dibetulkan lewat kode: gelang Zainab di tangan kiri, kotak penerjemah di telinga kanan untuk Bayu dan Zainab, dan langit kilas balik krem hangat.
 - Cutscene misi 3.3 "Topan" bergerak: pembuka di ruang rapat (17 bidikan, 1 menit 2 detik) dan penutup di lorong (18 bidikan, 1 menit 7 detik), dengan suara narator. Menunggu persetujuan pemilik game.
 - Teks CX misi 3.4 "Ladang Damar": dua halaman, 24 panel (sebelum subuh di geladak, dan sektor empat). Nomor dan tulisan di layar hasil dipasang lewat kode. Lembar Rajawali disalin ke `manga/acuan/fase-3/`.
 - Halaman lorong 3.3 dibetulkan lewat kode: celah pintu Hana gelap sampai lampunya menyala terang di panel terakhir, sepatunya bertali di semua panel, Cole memakai satu jam tangan, dan Bayu memakai kotak penerjemah serta pita amber.

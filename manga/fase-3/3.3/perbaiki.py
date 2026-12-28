@@ -13,6 +13,7 @@ def kapal(a, x, y, arah, r):
     """siluet kapal segitiga dari atas (manga/acuan/laguna/kapal-segitiga.png), hidungnya ke arah itu"""
     c, s = np.cos(arah), np.sin(arah); P = lambda q: [(x + r * (u * c - v * s), y + r * (u * s + v * c)) for u, v in q]; badan = [(1.1, 0), (.5, -.42), (-.3, -.92), (-.5, -.98), (-.6, -.86), (-.56, -.34), (-.7, -.16), (-.95, 0), (-.7, .16), (-.56, .34), (-.6, .86), (-.5, .98), (-.3, .92), (.5, .42)]; K = Kuas(a, (int(x - 1.3 * r) - 6, int(y - 1.3 * r) - 6, int(x + 1.3 * r) + 8, int(y + 1.3 * r) + 8))
     K.garis([*P(badan), P(badan)[0]], (238, 206, 200), 5); K.garis([*P(badan), P(badan)[0]], NAVY, 2.6); K.isi(P(badan), (24, 66, 84)); K.isi(P([(.94, -.04), (.42, -.36), (-.32, -.8), (-.36, -.4), (.2, -.1)]), (52, 116, 124)); K.jadi()
+def kotak_(x0, y0, x1, y1): return (XX >= x0) & (XX < x1) & (YY >= y0) & (YY < y1)
 def rapat(musuh=True, solheim=True):
     a = np.array(Image.open(f'{D}/halaman-rapat.png').convert('RGB')); asal = a.copy(); f = asal.astype(int)
     # panel 1: perempuan di meja kecil itu dan mejanya hilang; dinding dan layarnya utuh lagi
@@ -26,6 +27,7 @@ def rapat(musuh=True, solheim=True):
     putih = layar & ~hana & (f.min(2) > 95); putih |= layar & ~hana & buang; terang = np.clip(rendah(a, layar & ~gemuk(hana, 2) & ~buang & (f.min(2) > 95), 9) * np.array((1.30, 1.38, 1.36)) + 8, 0, 255); tepi = cv2.GaussianBlur(putih.astype(np.float32), (0, 0), .5)[..., None]; b2 = ((YY // 2 + XX // 2) % 2)[..., None] * 2 - 1
     kepala = daerah([(236, 180), (250, 178), (266, 186), (266, 210), (236, 210)]) & (f.sum(2) < 330) | gemuk(daerah([(238, 190), (250, 184), (262, 190), (264, 206), (238, 208)]), 1); putih &= ~kepala; a[putih] = np.clip(terang * (1 + .012 * b2), 0, 255)[putih]
     dx, dy = 3, -27; ys, xs = np.nonzero(sosok); y, x = ys + dy, xs + dx; ok = (y < 205) & (y > 108) & (x < 452) & ~hana[y, x]; w = asal[ys, xs].astype(float); abu = w.mean(1, keepdims=True); w = np.clip((w * .55 + abu * .45) * np.array((.96, 1., 1.08)) * .8 + 46, 0, 255); a[y[ok], x[ok]] = w[ok]
+    z = kotak_(438, 168, 452, 204) & ~hana; a[z] = np.clip(terang * (1 + .012 * b2), 0, 255)[z]; K = Kuas(a, (436, 166, 452, 204)); K.isi([(436, 174), (442, 176), (446.4, 179), (448.6, 190), (449.6, 206), (436, 206)], (143, 131, 147)); K.garis([(443.6, 181), (441.4, 190), (440.6, 206)], (92, 88, 106), 1.6); K.garis([(434, 172.6), (440, 174.4), (445.6, 177.4), (448.4, 184), (449.6, 194), (450.2, 206)], (66, 66, 80), 1.4); K.jadi()  # sisi kanan sosok kecilnya satu garis bersih
     # panel 2: laut utuh, lalu lima kapal segitiga di belakang topan
     lama_ = daerah([(796, 270), (850, 270), (900, 284), (948, 312), (946, 340), (890, 366), (810, 366), (766, 344), (768, 312)]) & (f[..., 0] < 90) & (f[..., 2] > f[..., 0] + 8); g = gemuk(lama_, 4); sekitar = gemuk(g, 16) & ~g; terang_ = sekitar & (f.sum(2) > 505); a[g] = isi_bintik(a, g, terang_, 9, terang_)[g]
     d = np.array((-.91, -.42)); n = np.array((-.42, .91)); L = np.array((996., 316.))
