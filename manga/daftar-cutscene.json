@@ -16081,6 +16081,10 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-3/3.4/lapisan/T2-L-langkah.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-3/3.4/lapisan/T2-L-latar.png",
      "ada": true
     },
@@ -16157,10 +16161,6 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-3/3.4/lapisan/T8-L-pintu.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-3/3.4/lapisan/T8-L-s1.png",
      "ada": true
     },
@@ -16197,31 +16197,19 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-3/3.4/lapisan/TA-L-cole.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-3/3.4/lapisan/TA-L-colediam.png",
      "ada": true
     },
     {
-     "berkas": "manga/fase-3/3.4/lapisan/TA-L-daun0.png",
+     "berkas": "manga/fase-3/3.4/lapisan/TA-L-daun.png",
      "ada": true
     },
     {
-     "berkas": "manga/fase-3/3.4/lapisan/TA-L-daun1.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-3/3.4/lapisan/TA-L-daun2.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-3/3.4/lapisan/TA-L-daun3.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-3/3.4/lapisan/TA-L-daun4.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-3/3.4/lapisan/TA-L-daun5.png",
+     "berkas": "manga/fase-3/3.4/lapisan/TA-L-kusen.png",
      "ada": true
     },
     {
@@ -16274,10 +16262,6 @@
     },
     {
      "berkas": "manga/fase-3/3.4/lapisan/peta-T1-L-zainab.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-3/3.4/lapisan/peta-T2-L-latar.png",
      "ada": true
     },
     {
