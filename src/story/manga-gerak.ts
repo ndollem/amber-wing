@@ -167,6 +167,7 @@ export async function showGerak({ root, signal, free, stay, strict, skip }: Cuts
   const jam = v && petakan(v.waktu), lama = v?.lama ?? p.lama, clock = makeClock({ root, signal, voices, audio: (v ?? p).audio, panel: jam ? p.panel.map(q => ({ mulai: q.mulai ? jam.dari(q.mulai) + 0.005 : 0 })) : p.panel, lama, free })
   /** detik gambar sekarang */ const detik = () => (jam ? jam.ke(clock.t) : clock.t)
   const draw = () => {
+    ;(self as never as { bahasaCutscene: string }).bahasaCutscene = currentLang() // tulisan di dalam gambar ikut bahasa yang dipilih
     const t = detik(), i = m.gambar(p.panel, Math.min(t, p.lama - 0.01)), q = p.panel[i], u = q.judul ? t - q.mulai - q.judul.t : -1
     title.style.opacity = String(Math.min(1, Math.max(0, u / 0.9)))
     const line = u >= 0 || !q.subtitle.length ? '' : v ? v.baris.filter(s => s[0] <= clock.t + 0.02).pop()?.[currentLang() === 'id' ? 1 : 2] ?? '' : q.subtitle.filter(s => s.mulai <= t).pop()?.[currentLang()] ?? ''; if (text.textContent !== line) text.textContent = line

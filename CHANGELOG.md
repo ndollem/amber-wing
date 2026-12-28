@@ -4,6 +4,11 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Cutscene 3.3 dan 3.4, dan perapian Fase 3
+- Pembuka dan penutup 3.3 serta 3.4 bergerak, dalam dua bahasa. Tulisan di dalam gambarnya ikut bahasa yang dipilih.
+- Peta hasil 3.4 selalu tampil sebelum lanjut ke 3.5.
+- Penanda Maju di 3.1 tidak lagi tertutup radio atau pesan, dan aurora di 3.2 memantul di air fjord.
+
 ### Misi 3.5 Hujan di Sungai Nil
 - Misi baru: memimpin Cole, Hana, dan Mateo menjaga bendungan dan stasiun pompa di delta Nil. Tiap kawan dipindahkan dengan satu ketukan.
 - Kapal kecil dipancing ke dekat kawan, kapal besar dibom dari atas, dan tombol Ulangi untuk bertanya saat aba-aba Cole membingungkan.

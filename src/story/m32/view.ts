@@ -12,6 +12,14 @@ import { box, toon, type Part } from '../toon'
 import { DUDUK, X, type Darat } from './darat'
 import { ANGIN, BATU, CABLE, ROCKS, SHIP, at, half, type Tow } from './fjord'
 
+/** pantulan aurora di air fjord: tebingnya menutupi hampir seluruh langit, jadi cahayanya terutama terlihat di sini. Bergerak pelan, tidak berdenyut */
+function pantulan(scene: THREE.Scene, uniforms: Uniforms) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(5200, 5200).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms, depthWrite: false, vertexShader: COMMON + 'out vec3 wp; void main(){ wp = position + vec3(uCam.x, 2.2, uCam.z); gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0); }',
+    fragmentShader: COMMON + FRAG + `in vec3 wp; out vec4 o; void main(){ vec3 v = wp - uCam; float d = length(v); vec2 a = v.xz / d; vec4 r = texture(uBrush, wp.xz / vec2(150.0, 46.0) + uTime * vec2(0.006, 0.011));
+      // tirainya memanjang ke arah pemandang, dipecah riak
+      float s = a.x * 5.0 + a.y * 2.0 + (r.g - 0.5) * 0.9 + uTime * 0.025, t = texture(uBrush, vec2(s * 0.31, 0.37 + uTime * 0.0015)).g, k = smoothstep(0.47, 0.66, t) * smoothstep(60.0, 220.0, d) * (1.0 - smoothstep(1700.0, 2500.0, d)); if (bayer() > k * (0.12 + 0.42 * r.b)) discard;
+      float w = fract(s * 0.23 + r.r * 0.12); o = vec4(w < 0.42 ? ${hot('#e9b45c')} : w < 0.55 ? ${hot('#ffe39a')} : ${hot('#4fa39c')}, 1.0); }` })); m.frustumCulled = false; m.renderOrder = 3; scene.add(m)
+}
 /** tirai aurora: emas di bawah, toska di atas, bergerak pelan. Ditempel ke kamera, jadi selalu jauh */
 function aurora(scene: THREE.Scene, uniforms: Uniforms) {
   const pos: number[] = [], uv: number[] = [], idx: number[] = [], M = 90
@@ -30,7 +38,7 @@ export function meridian(scene: THREE.Scene, uniforms: Uniforms) {
 }
 
 export function makeFjord(scene: THREE.Scene, uniforms: Uniforms, fx: Fx) {
-  aurora(scene, uniforms); const r = rng(77), ship = meridian(scene, uniforms), sp = at(SHIP.s, 88); ship.position.set(sp.x, 0, sp.z); ship.rotation.y = sp.yaw + 0.55 // sedikit menyerong, supaya bentuknya terbaca dari jauh
+  aurora(scene, uniforms); pantulan(scene, uniforms); const r = rng(77), ship = meridian(scene, uniforms), sp = at(SHIP.s, 88); ship.position.set(sp.x, 0, sp.z); ship.rotation.y = sp.yaw + 0.55 // sedikit menyerong, supaya bentuknya terbaca dari jauh
   ship.updateMatrixWorld()
   // dudukan Camar: dua balok berbantalan dan empat lampu
   { const d: Part[] = []; for (const s of [-1, 1]) { d.push({ g: box(1.6, 2.2, 15), color: '#5b5a76', at: [X + s * 2.6, SHIP.deck + 1.1, DUDUK] }, { g: box(1.9, 0.6, 15.4), color: '#c98a35', at: [X + s * 2.5, SHIP.deck + 2.4, DUDUK] }); for (const z of [-9, 9]) d.push({ g: box(0.9, 0.9, 0.9), color: '#ffd77a', glow: 2, at: [X + s * 7, SHIP.deck + 0.5, DUDUK + z] }) } toon(ship, uniforms, d) }

@@ -638,3 +638,8 @@ Halaman Fase 3 sekarang 79 MB dari batas 268 MB, tanpa penurunan mutu. **Diuji**
 **Cutscene.** `3.5-buka` dan `3.5-tutup` masih teks.
 
 **Diuji.** Bagian `nil`, `nilTanya`, `nilTamat` di `tools/misi.cjs`. Pilot yang diam saja, dan yang hanya memberi perintah tanpa terbang, selalu kalah.
+
+### Cutscene 3.3 dan 3.4, dan perapian (2026-12-29)
+Dari cabang manga, commit 86d70fb. Pemutar baru membaca `self.bahasaCutscene` untuk lapisan yang hanya untuk satu bahasa; diisi `manga-gerak.ts`. Diuji: `tools/uji-skuadron.cjs` bagian `tiga` dan `empat`, dan `tools/suara.cjs` dua bahasa.
+
+3.4 tidak langsung disambung ke 3.5, supaya peta hasilnya selalu terlihat (`won()` di `main.ts`).

@@ -86,7 +86,7 @@ export function load(host: MissionHost): MissionStage | null {
     const wait = live && run.phase === 'tunggu'; task.hidden = !wait
     if (wait) { const m = Math.floor(run.wt), dots = '.'.repeat(1 + (Math.floor(run.wt * 1.6) % 3)); title.textContent = run.blip ? t('m31.go') : t('m31.wait'); fuel.style.setProperty('--k', `${Math.round(run.fuel * 100)}%`); fuelText.textContent = t('m31.fuel'); note.textContent = run.blip ? t('m31.enter') : `${t('m31.waited', { t: `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}` })}${dots}` }
     tag.hidden = !(live && run.phase === 'iring'); if (!tag.hidden) { tag.textContent = t('m31.follow'); pin(tag, p.copy(team[3].group.position).setY(team[3].group.position.y + 14), true, SIDE) }
-    mark.hidden = !(wait && run.blip); if (!mark.hidden) { const g = at(GAP + 30); mark.textContent = t('m31.go'); pin(mark, p.set(g.x, 74, g.z), true, SIDE) }
+    mark.hidden = !(wait && run.blip); if (!mark.hidden) { const g = at(GAP + 30); mark.textContent = t('m31.go'); pin(mark, p.set(g.x, 74, g.z), true, SIDE); mark.style.transform = mark.style.transform.replace(/, ?(-?[\d.]+)px\)/, (_, y) => `,${Math.min(innerHeight - 96, Math.max(run.wt < 60 ? 128 : 60, Number(y)))}px)`) } // tidak pernah di belakang radio atau pesan
     slow.className = `ngarai${run.brake ? ' on' : ''}`; tilt.className = `ngarai${run.hold ? ' on' : live && run.crack < 380 && run.crack > -70 ? ' now' : ''}`
     rig!.draw(cold)
   }
