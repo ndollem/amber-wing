@@ -49,7 +49,7 @@ def selaras(wav,teks):
     return r
 
 ASING={'zainab':['Z AY N AA B','Z AY N AA P','Z AA IY N AA B'],'bello':['B EH L OW'],'cole':['K OW L','K OW L EH'],'mateo':['M AA T EH OW','M AA T EY OW'],'solheim':['S OW L HH AY M','S OW L HH EY M'],'hud':['HH AA D','HH AH D','HH UW D','HH AA UW D EH'],
-'grand':['G R EH N D','G R AE N D','G R AA N D'],'canyon':['K EH N Y OW N','K AE N Y AH N','K AA N Y OW N'],'fjord':['F Y OW R D','F Y AO R D'],'danny':['D EH N IY','D AE N IY','D AA N IY'],'copy':['K OW P IY','K AA P IY'],'aurora':['AW R OW R AA']}
+'grand':['G R EH N D','G R AE N D','G R AA N D'],'canyon':['K EH N Y OW N','K AE N Y AH N','K AA N Y OW N'],'fjord':['F Y OW R D','F Y AO R D'],'danny':['D EH N IY','D AE N IY','D AA N IY'],'copy':['K OW P IY','K AA P IY'],'amber':['AE M B ER','AA M B EH R','EH M B ER'],'wing':['W IH NG','W IY NG'],'aurora':['AW R OW R AA']}
 SALAH_ID={'cole':['K OW L EH']}
 def bunyi_id(w):
     """ucapan kata Indonesia dengan fonem model Inggris. e pepet dan e taling dicoba dua-duanya"""

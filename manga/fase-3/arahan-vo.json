@@ -1,6 +1,40 @@
 {
  "sifat": "Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
  "adegan": {
+  "3.0": {
+   "surat": [
+    {
+     "bagian": 1,
+     "emosi": "kering, hangat tersembunyi",
+     "gaya": "Quiet, dry and warm, picking up a story where it paused. Moving pace. The quoted line is formal, with a hidden smile.",
+     "jeda_sesudah": 0.7
+    },
+    {
+     "bagian": 2,
+     "emosi": "bangga, sederhana",
+     "gaya": "A name spoken for the first time. Clear and proud, but plain. Natural pace.",
+     "jeda_sesudah": 0.7
+    },
+    {
+     "bagian": 3,
+     "emosi": "empat potret",
+     "gaya": "Four quick portraits, dry and factual, like reading stamps on a file. Brisk, with a tiny pause before each last phrase.",
+     "jeda_sesudah": 0.8
+    },
+    {
+     "bagian": 4,
+     "emosi": "hangat di balik ketegasan",
+     "gaya": "Warm underneath, brisk on top. The first quoted line half jokes out of fear. The answers are steady and certain.",
+     "jeda_sesudah": 0.8
+    },
+    {
+     "bagian": 5,
+     "emosi": "geli, lalu takjub",
+     "gaya": "A small amused smile, then quiet wonder. The last sentence is left open.",
+     "jeda_sesudah": 0
+    }
+   ]
+  },
   "3.1": {
    "pembuka": [
     {

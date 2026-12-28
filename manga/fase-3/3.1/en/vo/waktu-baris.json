@@ -19,17 +19,17 @@
    {
     "kode": "B4",
     "mulai": 54.78,
-    "selesai": 73.84
+    "selesai": 73.04
    },
    {
     "kode": "B5",
-    "mulai": 74.54,
-    "selesai": 95.39
+    "mulai": 73.74,
+    "selesai": 94.59
    },
    {
     "kode": "B6",
-    "mulai": 95.99,
-    "selesai": 115.89
+    "mulai": 95.19,
+    "selesai": 115.09
    }
   ],
   "baris": [
@@ -136,17 +136,17 @@
     "panel": [
      "B4"
     ],
-    "mulai": 54.78,
-    "selesai": 59.37,
-    "id": "Seorang perempuan jangkung membaca surat itu sampai habis. Baru ia mengangkat wajah.",
-    "en": "A tall woman read the letter to the end. Only then did she look up."
+    "mulai": 55.05,
+    "selesai": 59.74,
+    "id": "Kapten Zainab membaca surat Mayor Wulan sampai habis. Baru ia mengangkat wajah.",
+    "en": "Captain Zainab read Major Wulan's letter to the end. Only then did she look up."
    },
    {
     "panel": [
      "B4"
     ],
-    "mulai": 60.22,
-    "selesai": 65.0,
+    "mulai": 60.5,
+    "selesai": 65.02,
     "id": "Ia berbicara dalam bahasa Hausa. Kotak kecil di telinga Bayu yang menerjemahkannya.",
     "en": "She spoke in Hausa. A small box in Bayu's ear translated for her."
    },
@@ -154,8 +154,8 @@
     "panel": [
      "B4"
     ],
-    "mulai": 65.93,
-    "selesai": 68.53,
+    "mulai": 65.83,
+    "selesai": 68.39,
     "id": "\"Selamat datang. Saya Kapten Zainab Bello.\"",
     "en": "\"Welcome. I'm Captain Zainab Bello.\""
    },
@@ -163,8 +163,8 @@
     "panel": [
      "B4"
     ],
-    "mulai": 69.62,
-    "selesai": 73.8,
+    "mulai": 69.16,
+    "selesai": 73.02,
     "id": "\"Di sini kami tidak bertanya kalian dari mana. Kami bertanya apakah kalian akan pulang.\"",
     "en": "\"We don't ask where you come from here. We ask whether you'll come back.\""
    },
@@ -172,8 +172,8 @@
     "panel": [
      "B5"
     ],
-    "mulai": 74.54,
-    "selesai": 79.36,
+    "mulai": 73.74,
+    "selesai": 78.56,
     "id": "Dari atas sayap sebuah jet, Cole menunjuk topi Bayu dengan tusuk giginya. Dalam bahasa Inggris.",
     "en": "From the wing of a jet, Cole pointed his toothpick at Bayu's hat. In English."
    },
@@ -181,8 +181,8 @@
     "panel": [
      "B5"
     ],
-    "mulai": 80.13,
-    "selesai": 84.26,
+    "mulai": 79.33,
+    "selesai": 83.46,
     "id": "\"Itu kiriman mereka? Kita minta pilot, yang datang anak kecil pakai topi kakeknya.\"",
     "en": "\"That's what they sent us? We asked for a pilot and got a kid in his grandpa's hat.\""
    },
@@ -190,8 +190,8 @@
     "panel": [
      "B5"
     ],
-    "mulai": 84.89,
-    "selesai": 88.87,
+    "mulai": 84.09,
+    "selesai": 88.07,
     "id": "Lalu ada yang memeluk bahu Bayu dari belakang. Mateo. Dalam bahasa Spanyol.",
     "en": "Then someone hugged Bayu's shoulders from behind. Mateo. In Spanish."
    },
@@ -199,8 +199,8 @@
     "panel": [
      "B5"
     ],
-    "mulai": 89.51,
-    "selesai": 92.94,
+    "mulai": 88.71,
+    "selesai": 92.14,
     "id": "\"Jangan didengarkan. Aku dipanggilnya 'si gendut bertopi' selama sebulan.\"",
     "en": "\"Ignore him. He called me 'the chubby one in the hat' for a month.\""
    },
@@ -208,8 +208,8 @@
     "panel": [
      "B5"
     ],
-    "mulai": 93.52,
-    "selesai": 95.36,
+    "mulai": 92.72,
+    "selesai": 94.56,
     "id": "\"Kamu sudah makan? Kelihatannya belum.\"",
     "en": "\"Have you eaten? You look like you haven't.\""
    },
@@ -217,8 +217,8 @@
     "panel": [
      "B6"
     ],
-    "mulai": 96.49,
-    "selesai": 101.25,
+    "mulai": 95.69,
+    "selesai": 100.45,
     "id": "Terjemahannya datang terlambat. Bayu baru mengangguk dua detik kemudian. Mateo tertawa.",
     "en": "The translation arrived late. Bayu nodded two seconds behind. Mateo laughed."
    },
@@ -226,8 +226,8 @@
     "panel": [
      "B6"
     ],
-    "mulai": 102.09,
-    "selesai": 107.05,
+    "mulai": 101.29,
+    "selesai": 106.25,
     "id": "Di ujung barisan, Hana menutup jam sakunya, dan membungkuk. Dalam bahasa Jepang.",
     "en": "At the end of the line, Hana closed her pocket watch, and bowed. In Japanese."
    },
@@ -235,8 +235,8 @@
     "panel": [
      "B6"
     ],
-    "mulai": 107.99,
-    "selesai": 110.34,
+    "mulai": 107.19,
+    "selesai": 109.54,
     "id": "\"Kurose. Mohon kerja samanya.\"",
     "en": "\"Kurose. I look forward to working with you.\""
    },
@@ -244,8 +244,8 @@
     "panel": [
      "B6"
     ],
-    "mulai": 111.08,
-    "selesai": 115.87,
+    "mulai": 110.28,
+    "selesai": 115.07,
     "id": "Lima pilot. Lima bahasa. Dan sebuah kotak kecil di telinga masing-masing.",
     "en": "Five pilots. Five languages. And a small box in every ear."
    }
@@ -253,23 +253,23 @@
   "alat": [
    {
     "bahasa": "Hausa",
-    "mulai": 65.48,
-    "ucapan": 65.93
+    "mulai": 65.38,
+    "ucapan": 65.83
    },
    {
     "bahasa": "Inggris",
-    "mulai": 79.68,
-    "ucapan": 80.13
+    "mulai": 78.88,
+    "ucapan": 79.33
    },
    {
     "bahasa": "Spanyol",
-    "mulai": 89.06,
-    "ucapan": 89.51
+    "mulai": 88.26,
+    "ucapan": 88.71
    },
    {
     "bahasa": "Jepang",
-    "mulai": 107.54,
-    "ucapan": 107.99
+    "mulai": 106.74,
+    "ucapan": 107.19
    }
   ]
  },

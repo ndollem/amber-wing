@@ -101,13 +101,13 @@
    "judul": "Kapten Zainab",
    "emosi": "terukur",
    "gaya": "Measured and calm. The quoted lines are spoken by a commander who never wastes a word. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
-   "teks": "A tall woman read the letter to the end. Only then did she look up. <short pause> She spoke in Hausa. A small box in Bayu's ear translated for her. <short pause> \"Welcome. I'm Captain Zainab Bello.\" <short pause> \"We don't ask where you come from here. We ask whether you'll come back.\"",
+   "teks": "Captain Zainab read Major Wulan's letter to the end. Only then did she look up. <short pause> She spoke in Hausa. A small box in Bayu's ear translated for her. <short pause> \"Welcome. I'm Captain Zainab Bello.\" <short pause> \"We don't ask where you come from here. We ask whether you'll come back.\"",
    "jeda_sesudah": 0.7,
    "kira_kira_detik": 23,
    "baris": [
     {
-     "id": "Seorang perempuan jangkung membaca surat itu sampai habis. Baru ia mengangkat wajah.",
-     "en": "A tall woman read the letter to the end. Only then did she look up."
+     "id": "Kapten Zainab membaca surat Mayor Wulan sampai habis. Baru ia mengangkat wajah.",
+     "en": "Captain Zainab read Major Wulan's letter to the end. Only then did she look up."
     },
     {
      "id": "Ia berbicara dalam bahasa Hausa. Kotak kecil di telinga Bayu yang menerjemahkannya.",
@@ -121,7 +121,10 @@
      "id": "\"Di sini kami tidak bertanya kalian dari mana. Kami bertanya apakah kalian akan pulang.\"",
      "en": "\"We don't ask where you come from here. We ask whether you'll come back.\""
     }
-   ]
+   ],
+   "lafal": {
+    "Wulan": "Woolaan"
+   }
   },
   {
    "berkas": "pembuka-p05",

@@ -14,12 +14,12 @@
   "model": "gemini-3.8-flash-lite-tts",
   "suara": "voice_jumhcavhs7v1",
   "gaya": "Measured and calm. The quoted lines are spoken by a commander who never wastes a word. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
-  "teks": "A tall woman read the letter to the end. Only then did she look up. <short pause> She spoke in Hausa. A small box in Bayu's ear translated for her. <short pause> \"Welcome. I'm Captain Zainab Bello.\" <short pause> \"We don't ask where you come from here. We ask whether you'll come back.\"",
-  "token_masuk": 81,
-  "token_audio": 477,
-  "usd": 0.002903,
-  "rekaman_ke": 2,
-  "usd_semua_rekaman": 0.0058
+  "teks": "Captain Zainab read Major Wulan's letter to the end. Only then did she look up. <short pause> She spoke in Hausa. A small box in Bayu's ear translated for her. <short pause> \"Welcome. I'm Captain Zainab Bello.\" <short pause> \"We don't ask where you come from here. We ask whether you'll come back.\"",
+  "token_masuk": 85,
+  "token_audio": 485,
+  "usd": 0.002952,
+  "rekaman_ke": 4,
+  "usd_semua_rekaman": 0.011537
  },
  "pembuka-p05": {
   "model": "gemini-3.8-flash-lite-tts",

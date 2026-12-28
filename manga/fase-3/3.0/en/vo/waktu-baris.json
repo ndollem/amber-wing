@@ -1,0 +1,205 @@
+{
+ "surat": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 16.41
+   },
+   {
+    "kode": "B2",
+    "mulai": 17.11,
+    "selesai": 29.75
+   },
+   {
+    "kode": "B3",
+    "mulai": 30.45,
+    "selesai": 48.59
+   },
+   {
+    "kode": "B4",
+    "mulai": 49.39,
+    "selesai": 64.17
+   },
+   {
+    "kode": "B5",
+    "mulai": 64.97,
+    "selesai": 82.98
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.28,
+    "selesai": 5.57,
+    "id": "Mayor Wulan menepati janjinya. Di sebuah tenda pengungsi, ia menulis surat untuk Bayu.",
+    "en": "Major Wulan kept her promise. In a refugee tent, she wrote a letter for Bayu."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 6.05,
+    "selesai": 8.52,
+    "id": "Berkali-kali ia coret.",
+    "en": "She crossed it out, again and again."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 9.48,
+    "selesai": 16.36,
+    "id": "Di baris terakhir, ia menulis, \"Nilainya selalu amber. Justru itu yang Anda cari.\"",
+    "en": "On the last line she wrote, \"His grade is always amber. That is exactly what you are looking for.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 17.11,
+    "selesai": 23.04,
+    "id": "Surat itu untuk skuadron bernama Amber Wing. Isinya pilot-pilot yang diragukan negaranya sendiri.",
+    "en": "The letter was for a squadron named Amber Wing. Pilots whose own countries doubted them."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 23.99,
+    "selesai": 26.58,
+    "id": "Di akademi, lampu amber berarti meragukan.",
+    "en": "At the academy, an amber light meant doubtful."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 27.43,
+    "selesai": 29.73,
+    "id": "Di sana, mereka melukisnya di setiap jet.",
+    "en": "There, they painted it on every jet."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 30.71,
+    "selesai": 34.58,
+    "id": "Zainab, dari Nigeria. Disuruh mundur, ia menolak.",
+    "en": "Zainab, from Nigeria. Ordered to retreat, she refused."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 35.31,
+    "selesai": 39.48,
+    "id": "Cole, dari Amerika. Terbang terlalu nekat, dan tidak mau membicarakannya.",
+    "en": "Cole, from America. Flew too recklessly, and won't talk about it."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 40.21,
+    "selesai": 43.46,
+    "id": "Mateo, dari Peru. Pernah berkata tidak kepada jenderalnya.",
+    "en": "Mateo, from Peru. Once said no to his general."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 44.22,
+    "selesai": 48.54,
+    "id": "Hana, dari Jepang. Tidak pernah membantah siapa pun. Tetap saja ia yang disalahkan.",
+    "en": "Hana, from Japan. Never argued with anyone. She was blamed all the same."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 49.59,
+    "selesai": 54.62,
+    "id": "Togar tinggal di pelabuhan, menjaga anak-anak. Bayu yang berangkat.",
+    "en": "Togar stayed at the harbor, to look after the children. Bayu was the one leaving."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 55.77,
+    "selesai": 57.6,
+    "id": "\"Kalau di sana saya dapat amber lagi, Mayor?\"",
+    "en": "\"What if I get amber there too, Major?\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 58.41,
+    "selesai": 60.3,
+    "id": "Mayor Wulan membetulkan kerahnya.",
+    "en": "Major Wulan straightened his collar."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 61.12,
+    "selesai": 62.36,
+    "id": "\"Di sana semuanya amber.\"",
+    "en": "\"Everyone there is amber.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 63.21,
+    "selesai": 63.77,
+    "id": "\"Berangkat, Karam.\"",
+    "en": "\"Off you go, Karam.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 65.21,
+    "selesai": 69.34,
+    "id": "Sekar tidak bertanya boleh ikut atau tidak. Kotak alatnya sudah lebih dulu di perahu.",
+    "en": "Sekar didn't ask if she could come. Her toolbox was already in the boat."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 70.43,
+    "selesai": 73.93,
+    "id": "Kapal induk yang dulu menjemput mereka menunggu di tengah laut.",
+    "en": "The carrier that had once picked them up was waiting out at sea."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 74.89,
+    "selesai": 78.51,
+    "id": "Di puncak menaranya, satu lampu menyala. Amber.",
+    "en": "At the top of its tower shone a single light. Amber."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 79.89,
+    "selesai": 82.94,
+    "id": "Sekar menyalakan radio, dan mencari suara.",
+    "en": "Sekar switched on the radio, and searched for a voice."
+   }
+  ],
+  "alat": []
+ }
+}
