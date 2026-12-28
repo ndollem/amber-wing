@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Penutup 3.2: tangan kanan Sekar di papan ketik memakai bentuk asli CX sampai garis luarnya, dan alis aslinya dikembalikan.
 - Penutup 3.2 menjadi satu cutscene utuh (`gerak-tutup.json`, 22 panel, 1 menit 48 detik): halaman cincin disambung halaman direktur yang kini bergerak. Belum disetujui, jadi belum ditandai siap.
 - Halaman geladak 3.1 bergerak mengikuti narator (`gerak-geladak.json`, 12 panel, 0:00 sampai 0:54). Belum bersuara di daftar: menunggu halaman kapten.
 - Perbaikan gambar lewat kode: pita amber Bayu di lengan kiri, bendera di kacamatanya, kotak alat beroda tiga, senyum tipis Solheim, kotak penerjemah Bayu dan Cole, kerah seragam Bayu, dan uap di mangkuk sup.
