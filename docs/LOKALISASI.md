@@ -1,6 +1,6 @@
 # Dua bahasa
 
-Spoiler penuh. Suara cutscene: **satu narator, bahasa Indonesia**. Radio saat terbang: **teks saja**. Subtitle dan semua teks antarmuka: **Indonesia dan Inggris**.
+Spoiler penuh. Suara cutscene: **satu narator, dalam bahasa Indonesia atau Inggris** mengikuti pilihan pemain. Radio saat terbang: **teks saja**. Subtitle dan semua teks antarmuka: **Indonesia dan Inggris**.
 
 ## Aturan
 1. Bahasa mengikuti setelan HP saat pertama dibuka (Indonesia untuk `id`, selain itu Inggris), dan bisa diganti kapan saja. Subtitle menyala secara bawaan di kedua bahasa.
@@ -42,9 +42,19 @@ Keputusan pemilik game, 2026-12-23. Tidak ada rekaman suara.
 - Tanda `//` = teks berikutnya. Lama tampil mengikuti panjang teks, dan berhenti dulu kalau pemain sedang dalam bahaya.
 - Keterangan suara di naskah ("serak", "berbisik") menjadi petunjuk untuk potret, kecepatan ketik, atau getaran teks.
 
+## Suara narator dua bahasa
+Narator bahasa Inggris (suara A) sudah terpasang di 21 cutscene Fase 1 dan 2, dan diterima pemilik game pada 2026-12-27. Fase 3 dan seterusnya ditulis langsung untuk dua bahasa.
+- Teks Inggris di `naskah/vo/` adalah subtitle **dan** teks rekaman, jadi harus enak diucapkan. Jedanya mengikuti teks Indonesia.
+- Laju bicaranya berbeda, jadi panel mengikuti waktu rekaman masing-masing bahasa.
+
 ## Skuadron internasional (mulai Fase 3)
 - Di dalam cerita tiap pilot tetap **berbicara dalam bahasanya sendiri**. Zainab: Hausa. Cole: Inggris. Hana: Jepang. Mateo: Spanyol Peru. Solheim: Norwegia. Rosa: Quechua. Leyla: Turki. Bayu dan Sekar: Indonesia.
 - Yang terdengar tetap satu narator, dan yang terbaca tetap bahasa pilihan pemain. **Kalimat aslinya hanya ditampilkan di momen yang membutuhkannya**, seperti 4.4. Ucapan asing lain di naskah disimpan sebagai rasa bagi penulis.
 - Mereka saling paham lewat **alat penerjemah** di telinga. Alat itu menerjemahkan kata, bukan maksud: kiasan jadi kacau, dan "siap" dari Bayu tampil sebagai "mengerti" / "UNDERSTOOD" di alat orang lain. Subtitle pemain tetap "Siap" / "Ready".
+- **Supaya bahasa yang berbeda tetap terasa di cutscene (dipakai mulai Fase 3).** Kalimat aslinya tidak diucapkan.
+  1. Narator menyebut bahasanya saat seorang tokoh asing pertama kali berbicara: "Ia berbicara dalam bahasa Hausa."
+  2. Sebelum tiap ucapan asing terdengar bunyi alat penerjemah: satu klik dan dengung tipis, sekitar 0,3 detik, selalu sama. Ucapan Bayu dan Sekar tidak memakainya.
+  3. Nama bahasanya tampil kecil di subtitle, misalnya "Zainab · Hausa".
+  4. Di tenda 3.1, narator membacakan terjemahan mesin yang kacau dengan suara datar, sesudah kalimat Cole yang benar. Dalam bahasa Inggris pun kalimatnya ikut kacau, supaya pemain asing merasakan salah paham yang sama.
 - Setiap ucapan asing **yang ditampilkan** wajib diperiksa penutur asli. Yang pasti tampil: Turki di 4.4, dan kata "siap" dalam berbagai bahasa di 6.3.
 - **Salah terjemah yang disengaja di 4.4.** Dr. Leyla berkata "bu bir soru" (itu sebuah pertanyaan). Kalimat Turkinya **ditampilkan di layar**, dan di bawahnya terjemahan alat yang salah: "masalah" ("sorun"). **Jangan dibetulkan.** Pemain yang memperhatikan bisa menemukannya sendiri. Kebenarannya dibuka di pembuka Fase 6.

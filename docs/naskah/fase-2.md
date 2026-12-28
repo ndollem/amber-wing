@@ -233,7 +233,7 @@ Raka mengangguk beberapa kali, cepat, supaya tidak perlu bicara. Dari arah pesaw
 >
 > *Before you ask: yes, I'm coming along, and no, you can't stop me. // Engine two only runs if I'm the one yelling at it.*
 
-Kapten Laras muncul di pintu pesawat, berselempang kain batik di atas baju terbang. Ia menghitung orang yang naik dengan menyentuh kepala mereka satu per satu.
+Kapten Laras muncul di pintu pesawat, berbaju terbang polos, rambutnya disanggul longgar dengan jepit jedai cokelat. Ia menghitung orang yang naik dengan menyentuh kepala mereka satu per satu.
 
 **LARAS** `2.2-04` *(tidak berhenti menghitung)*
 > Seratus dua belas, seratus tiga belas... Kalian yang mengawal? Masih muda-muda begini? // Ya sudah. Sarapan dulu, baru jadi pahlawan.
@@ -339,8 +339,9 @@ Beberapa langkah dari situ, Raka berdiri bersama Sekar. Mereka tidak ikut tertaw
 **Target:** ikuti Raka melewati labirin batu, temukan armada musuh, dan kembali tanpa ketahuan.
 **Jalannya:** batas ketinggian menjadi batas radar musuh. Terlalu tinggi berarti ketahuan. Di tengah jalan ada celah yang cuma muat kalau miring, versi ramah. Salam sayap: miring kiri, kanan, kiri. Pemain menirukan Raka, dan tidak ada hukuman kalau salah.
 **Rintangan di jalur:** lampu sorot dari kapal penjaga, sulur damar yang naik turun di antara dinding, dan jembatan batu yang harus dilewati dari bawah. Ada waktu pergi dan waktu pulang.
+**Rem:** ditahan untuk melambat dan berbelok lebih tajam di lorong sempit. Meter Terlihat juga terisi lebih lambat.
 **Jalan pulang:** jalur yang sama dibalik, hari makin gelap, dan tiga kapal mengejar sambil menembak. Roll menjawab cincinnya.
-**Laguna:** adegan 3D di dalam game, sekitar setengah menit, bukan panel manga.
+**Laguna:** cutscene manga di tengah misi, `vo/2.3-tengah.md`. Selama belum jadi, adegan 3D di dalam game tetap dipakai. Sesudah itu 3D-nya hanya pendaratan Walet dan desa dari jauh.
 **Gagal:** meter Terlihat penuh (lima detik), atau kondisi jet habis karena menabrak dan tertembak. **Bintang:** misi selesai; meter Terlihat tidak pernah lewat separuh; menirukan salam sayap dengan benar.
 
 ### Buka: dermaga kayu, pagi
@@ -454,12 +455,13 @@ Raka menoleh. Lalu ia tertawa, sampai harus menutup mulutnya sendiri supaya tida
 ## 2.4 Elang
 
 **Pesawat:** Alap. **Tempat:** akademi, senja, hujan abu. **Lama:** sekitar 6 menit. Checkpoint di tiap babak.
-**Target:** tahan musuh sampai kapal terakhir pergi.
-- **Babak A.** Bertahan di atas akademi. Menara, hanggar, dan aula yang dikenal pemain dari Fase 1 terbungkus satu per satu.
-- **Babak B.** Tiga kapal evakuasi berangkat bergantian. Pemain dan Raka saling menutupi: siapa yang dikejar, yang lain menembak pengejarnya.
-- **Babak C.** Misil Raka habis. Perintahnya: pergi. Pemain mengendalikan jet yang menjauh, dan bisa membalas salam sayap.
+**Target:** tahan musuh sampai kapal terakhir pergi. Pemain hanya punya satu tugas pada satu waktu.
+- **Babak A, lindungi kapal.** Bertahan di atas akademi selama feri pertama terisi. Menara, hanggar, dan aula yang dikenal pemain dari Fase 1 terbungkus satu per satu.
+- **Babak B, lindungi Raka.** Kapal-kapal evakuasi berangkat bergantian dan tidak lagi terancam. Pemain dan Raka saling menutupi: siapa yang dikejar, yang lain menembak pengejarnya.
+- **Babak C, pergi.** Misil Raka habis. Perintahnya: pergi. Pemain mengendalikan jet yang menjauh, dan bisa membalas salam sayap.
 
-**Gagal:** dua kapal evakuasi terbungkus, atau pemain kena. **Bintang:** ketiga kapal selamat; membalas salam sayap.
+**Gagal:** feri terbungkus (ulang babak A), Raka tertangkap (ulang babak B), atau jet pemain terbungkus. **Bintang:** kapal terakhir pergi; meter kapal dan meter Raka tidak pernah lewat separuh; membalas salam sayap.
+**Adegan akhir Raka:** 3D di dalam game, sekitar setengah menit, bukan panel manga.
 **Catatan:** pemain yang berbalik di babak C tidak bisa mencapai Raka. Kapal-kapal musuh menutup jalan tanpa menembak, dan Raka menyuruhnya pergi.
 
 ### Buka: dermaga akademi, senja

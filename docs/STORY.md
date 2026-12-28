@@ -121,7 +121,7 @@ Radio terakhir Raka: *"Karam... cincinmu. Aku lihat cincinmu."* Semua mengira ia
 
 ### Fase 3: SAYAP GABUNGAN
 
-Dunia bersatu, tetapi egonya belum. Bayu masuk Amber Wing, skuadron berisi pilot buangan dari berbagai negara.
+Dunia bersatu, tetapi egonya belum. Bayu masuk Amber Wing, skuadron berisi pilot buangan dari berbagai negara. Cutscene penyambung "Surat Mayor Wulan" (3.0) mengenalkan skuadron itu dan keempat anggotanya sebelum 3.1.
 
 | Misi | Lokasi dan suasana | Pesawat | Target | Cerita |
 |---|---|---|---|---|
@@ -215,7 +215,12 @@ Keduanya akhir yang sah. Tidak ada yang "salah".
 Tiap misi menentukan rangka atau variannya, jadi pesawat terus berganti. **Upgrade melekat pada Bayu**, tidak hilang saat ganti rangka: mesin, misil, perisai, radar, flare.
 
 - **Jalur manusia** (Fase 1 sampai 3): peningkatan biasa, misalnya misil bertambah dan jeda roll lebih pendek.
-- **Jalur damar** (Fase 4 ke atas): melompat jauh tetapi ada harganya. Mesin damar sangat kencang, tetapi menarik lebih banyak musuh. Harga itu sekaligus petunjuk cerita.
+- **Percobaan pertama** (3.3, Alap Mk II): sesudah 3.2, bengkel Direktorat memasang beberapa potong kulit bangkai kapal itu di jet Bayu. Yang diambil hanya bahannya: pelat toska tanpa baut dan las di tepi sayap dan sirip, yang melentur sendiri mengikuti angin. Itu sebabnya jet ini sanggup terbang di dalam topan. Direktorat tidak menjelaskan asalnya.
+  - **Sayapnya bergerak mengikuti laju:** naik saat pelan, jadi belok lebih tajam. Mendatar saat kencang, jadi lebih cepat tetapi belok lebih lebar.
+  - **Tahan angin:** pelatnya biasanya padam. Saat angin kencang ia menyala toska dan menahan dorongan ke samping.
+  - **Firasat:** sesaat sebelum Kolektor muncul, satu kilatan merambat dari ujung sayap ke badan. Tidak ada tokoh di 3.3 yang bisa menjelaskannya. Ini **bukan denyut seperti jantung**: denyut pelan yang berulang hanya milik orang di dalam damar (2.1, 6.1, 6.2).
+  - **Batasnya:** pelat ini tidak memanggil musuh. Nyala amber baru ada di 4.1, bersama inti yang hidup. Direktorat melepas pelatnya lagi sesudah 3.3, jadi penyergapan di 4.2 tidak terbaca lebih dulu.
+- **Jalur damar** (Fase 4 ke atas): melompat jauh tetapi ada harganya. Inti amber yang hidup baru dipasang di Alap Damar (4.1). Mesin damar sangat kencang, tetapi menarik lebih banyak musuh. Harga itu sekaligus petunjuk cerita.
 - **Pelepasan** (Fase 6): kekuatan dikorbankan satu per satu.
 
 ## 7. Variasi permainan

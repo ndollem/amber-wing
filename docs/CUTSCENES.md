@@ -22,6 +22,8 @@ Aturan kamera dan storyboard di bawah tetap berlaku, sekarang sebagai komposisi 
 
 Cutscene biasanya membuka dan menutup misi. Kejadian besar di tengah misi juga boleh memakai panel manga, lalu permainan berlanjut. Yang pertama: 2.1, balkon lantai dua belas (`naskah/vo/2.1-tengah.md`). Saat mengulang dari titik ulang sesudahnya, cutscene ini tidak diputar lagi.
 
+Pergantian fase boleh punya cutscene penyambung sendiri. Yang pertama: 3.0, "Surat Mayor Wulan" (`naskah/vo/3.0-surat.md`), sekitar 80 detik, sebelum pembuka 3.1.
+
 Narator tidak mengubah dialog naskah, tidak menerangkan yang sudah terlihat, dan **tidak pernah berbohong atau membocorkan twist**. Kalau tokoh salah paham, narator hanya mengatakan apa yang terlihat atau apa kata mereka.
 
 ## 2. Tiga aturan kamera
