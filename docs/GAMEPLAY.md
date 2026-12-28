@@ -590,6 +590,27 @@ Pengebom berat Rajawali di atas enam ladang damar. Aturan di `src/story/m34/lada
 
 **Spoiler, pilihan tersembunyi.** Ladang pemain dianggap dibiarkan kalau tidak ada bom sama sekali, atau semuanya jatuh di luar ladang. Bom yang jatuh di dalam ladang tanpa mengenai simpul dihitung mencoba, dan sisanya dituntaskan Cole. Nomor sektornya disimpan di `pilihan['3.4'].dibiarkan` (`save.ts`) untuk 6.2 dan epilog, menurut permainan terakhir. Tidak ada tulisan di game yang menyebutnya; Bayu hanya berbisik `3.4-09`.
 
+### 3.5 Hujan di Sungai Nil
+Rajawali memimpin Cole, Hana, dan Mateo menjaga dua tempat yang berjarak 3,5 km. Aturan di `src/story/m35/delta.ts`, dunia di `nil.ts`, angka per tingkat di kolom `delta` `src/difficulty.ts`.
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Kapal kecil per serangan | 2 sampai 6 | 2 sampai 6 | 2 sampai 8 |
+| Kapal besar selama misi | 3 | 4 | 4 |
+| Kerusakan tiap detik per kapal kecil | 0,68% | 0,68% | 0,72% |
+| Kapal kecil yang tergoda sekaligus, dari jarak (m) | 2, 360 | 2, 330 | 1, 300 |
+| Bom untuk satu kapal besar | 1 | 2 | 2 |
+| Oleng sesudah kena (detik) | 2,4 | 3 | 3,6 |
+
+- **Kawan**: satu ketukan memindahkannya ke tempat yang satu lagi, 6 detik di jalan. Hana menembak tiap 5,2 detik, Cole tiap 8,5 detik dan menjatuhkan dua sekaligus, Mateo tiap 9,5 detik dan membuat tempat itu terbungkus 45% lebih lambat.
+- **Pemain** tidak menembak. Kapal kecil mengejarnya kalau ia lewat di dekatnya, dan selama mengejar mereka lebih mudah ditembak kawan. **Kapal besar** berlabuh di sungai dan hanya bisa dibom; kameranya turun ke pandangan dari atas.
+- **Kena tembakan** membuat pesawat oleng dan yang mengejar kembali ke sasarannya. Tidak pernah membuat gagal.
+- **Aba-aba Cole** di detik 74: empat sampai enam kapal yang hanya bisa ditembak selama mengejar pemain. Tombol **Ulangi** tampil 14 detik. Kalau ditekan, tempat Cole menunggu ditandai dan ia menembak 3,5 kali lebih cepat di sana. Di pilot uji, gelombang itu habis dalam sekitar 17 detik kalau bertanya, dan 32 sampai 51 detik kalau tidak.
+- **Pengalih** di detik 128: serangan besar ke hulu yang hampir tidak merusak. Bayu memindahkan semuanya ke hilir.
+- **Gagal**: salah satunya terbungkus penuh. Titik ulang: menjelang aba-aba, dan menjelang serangan pengalih.
+- **Bintang**: kerusakan baru terlihat, dan baru dihitung, di atas 25% terbungkus.
+- Alamat uji: `?misi=3.5&langsung=1&dari=1`. `&sejak=30`, `&aba=4`, `&botol=6`, `&sauh=1`, `&tembak=0.6`, atau `&akhir=3` membekukan gambar.
+
 ### Alap Mk II (tempat uji berangin, dipakai misi 3.3 nanti)
 Angka rasanya di `ALAP2_RASA` `src/story/m33/topan.ts`, anginnya di kolom `topan` `src/difficulty.ts`.
 

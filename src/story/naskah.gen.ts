@@ -255,6 +255,21 @@ export const LINES = {
   "3.4-10": ["ZAINAB","Sudah selesai. Ayo pulang.","It's done. Let's go home."],
   "3.4-11": ["COLE","Semua beres?","Everything good?"],
   "3.4-12": ["HANA","Ya. Tidak ada masalah.","Yes. No problems."],
+  "3.5-01": ["COLE","Dunia mau kiamat, dan mereka ribut soal siapa yang dijaga duluan.","World's ending, and they're fighting over who gets guarded first."],
+  "3.5-02": ["MATEO","Seperti waktu kamu ribut sama Karam soal ranjang atas?","You mean like when you fought Karam over the top bunk?"],
+  "3.5-03": ["MATEO","Air nggak pernah tanya sungainya punya siapa. Pakai gula?","Water never asks whose river it is. Sugar?"],
+  "3.5-04": ["ZAINAB","Hari ini Karam yang memimpin. Saya menonton.","Karam leads today. I'll watch."],
+  "3.5-05": ["COLE","...Oke. Kamu mau aku di mana, Bos?","...Okay. Where do you want me, boss?"],
+  "3.5-06": ["COLE","Dua di arah jam tiga, umpankan ke aku, nanti aku tutup botolnya!","Two at three o'clock, feed 'em to me and I'll cork the bottle!"],
+  "3.5-07": ["BAYU","Cole, aku nggak ngerti! Botol apa? Tolong bilang yang biasa saja!","Cole, I don't understand! What bottle? Just say it the normal way!"],
+  "3.5-08": ["COLE","Giring mereka ke arahku. Aku tunggu di belakang bendungan. Aku tembak waktu mereka lewat. // ...Makasih sudah tanya.","Push them toward me. I'll wait behind the dam. I'll shoot when they pass. // ...Thanks for asking."],
+  "3.5-09": ["HANA","Karam, boleh saya sampaikan pendapat? Yang di hulu itu pengalih perhatian.","Karam, may I say what I think? The attack upstream is a decoy."],
+  "3.5-10": ["BAYU","Boleh banget. Semuanya ke hilir, ikuti Hana!","Please do. Everyone downstream, follow Hana!"],
+  "3.5-11": ["MATEO","Dua-duanya! Kita selamatkan dua-duanya! Kalian lihat itu, Bapak-Bapak di meja?","Both of them! We saved both! Did you see that, gentlemen at the table?"],
+  "3.5-12": ["COLE","Danny. Rekan sayapku. // Aku kasih aba-aba, dia jawab \"copy\", padahal radionya rusak dan dia nggak dengar jelas. // Dia nggak mau kelihatan bodoh di depanku.","That's Danny. My wingman. // I gave him a call, he said \"copy\", but his radio was shot and he hadn't heard me right. // He didn't want to look dumb in front of me."],
+  "3.5-13": ["BAYU","Dia pasti senang terbang sama kamu.","I'm sure he was glad to be flying with you."],
+  "3.5-14": ["COLE","Yang itu punya siapa?","Whose is that?"],
+  "3.5-15": ["BAYU","Kakakku. Cuma dipinjamkan.","My big brother's. It's only a loan."],
 } satisfies Record<string, [who: string, id: string, en: string]>
 export type Code = keyof typeof LINES
 /** baris dialog tiap cutscene, menurut urutan naskah */
@@ -286,4 +301,6 @@ export const SCENES: Record<string, Code[]> = {
   "3.3-tutup": ["3.3-10","3.3-11"],
   "3.4-buka": ["3.4-01","3.4-02"],
   "3.4-tutup": ["3.4-11","3.4-12"],
+  "3.5-buka": ["3.5-01","3.5-02","3.5-03"],
+  "3.5-tutup": ["3.5-12","3.5-13","3.5-14","3.5-15"],
 }

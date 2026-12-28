@@ -4,6 +4,10 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Misi 3.5 Hujan di Sungai Nil
+- Misi baru: memimpin Cole, Hana, dan Mateo menjaga bendungan dan stasiun pompa di delta Nil. Tiap kawan dipindahkan dengan satu ketukan.
+- Kapal kecil dipancing ke dekat kawan, kapal besar dibom dari atas, dan tombol Ulangi untuk bertanya saat aba-aba Cole membingungkan.
+
 ### Misi 3.4 Ladang Damar
 - Misi baru dengan pengebom Rajawali di atas Kano: kamera dari atas, bom yang digeser angin, gelombang pasir, dan kapal pengejar yang dihindari dengan Elak.
 - Layar hasilnya berupa peta enam sektor, tanpa bintang.
