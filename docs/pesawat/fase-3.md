@@ -39,7 +39,7 @@ Lembar bertampilan ganda punya baris ketiga: bentuk lain dari benda yang sama.
 ### Kalimat untuk prompt gambar
 
 - LENCANA: `on both sides of the fuselage a round dark indigo badge with a thin gold rim and a glowing amber oil lamp in the middle.`
-- WALET KETINGGIAN: `blended-wing scout jet painted like a swallow: pale lavender-grey wings flowing smoothly out of the body, dark indigo back with a zigzag edge outlined in amber, sawtooth trailing edge with indigo feather scallops and an amber rim, long slim indigo and amber nose, large amber canopy with a dark frame, amber foreplanes beside the cockpit, twin slanted fins with amber tips, two pointed tail booms with a flat serrated engine nozzle between them, a scoop intake on the back, fine panel lines; very long slender outer wings with dark indigo tips and forked upturned amber ends, a dark sensor ball and a long thin probe at the nose, an angular indigo belly fairing holding six cream medicine crates with green plus signs.`
+- WALET KETINGGIAN: `blended-wing scout jet painted like a swallow: pale lavender-grey wings flowing smoothly out of the body, dark indigo back with a zigzag edge outlined in amber, sawtooth trailing edge with indigo feather scallops and an amber rim, long slim indigo and amber nose, large amber canopy with a dark frame, amber foreplanes beside the cockpit, twin slanted fins with amber tips, two pointed tail booms with a flat serrated engine nozzle between them, a scoop intake on the back, fine panel lines; very long slender outer wings with dark indigo tips and forked upturned amber ends, a dark sensor ball and a long thin probe at the nose, an angular indigo belly fairing holding six cream medicine crates with green plus signs.` Terbentang: `outer wings fully spread.` Di celah sempit: `outer wings swept straight back along the body like a diving swallow, round pivot discs with amber rings on the wings.`
 - ZAINAB: `old delta-wing interceptor, round nose air intake with a dark cone in the centre, one tall swept tail fin, clear canopy; sand-coloured body, indigo spine and tail, gold trims, a gold interlaced diamond motif on the fin, one indigo belly tank with two gold rings.` Tambahkan: `petal engine nozzle, small dark sensor ball in front of the canopy, separate flaps, slim rails at the wing tips.`
 - COLE: `stocky ground-attack jet, straight wings with drooped red tips, two big round engines on top of the rear body, twin square tail fins with cream tops, a six-barrel gun sticking out of the nose, clear bubble canopy; two tones of navy blue, cream nose with two cream curved bull horns sweeping back along the sides.`
 - HANA: `very smooth ivory white twin-engine jet, body blending into gracefully curved forward-swept wings with slim white pods at the tips, needle nose with an indigo tip, big slate-blue foreplanes beside the cockpit, clear canopy, two long dark grey engine ridges on the back ending in flat serrated nozzles set apart, a pointed white tail spike between them, one fin with an indigo wave band, indigo wave pattern along the jagged trailing edges, fine panel lines.`
@@ -58,18 +58,18 @@ Lembar bertampilan ganda punya baris ketiga: bentuk lain dari benda yang sama.
 - WALET SERBU: `blended-wing scout jet painted like a swallow: pale lavender-grey wings flowing smoothly out of the body, dark indigo back with a zigzag edge outlined in amber, sawtooth trailing edge with indigo feather scallops and an amber rim, long slim indigo and amber nose, large amber canopy with a dark frame, amber foreplanes beside the cockpit, twin slanted fins with amber tips, two pointed tail booms with a flat serrated engine nozzle between them, a scoop intake on the back, fine panel lines; short sharp crescent wings with indigo and amber tips, a dark band with small amber sensor eyes around the nose, angular intakes with amber lips under the body, amber missile tips peeking out beside them, twin gun barrels under the cockpit.`
 - LUMBUNG: `city-sized smooth curved teal alien ship with no windows, a huge bulging translucent amber belly full of neat honeycomb cells with tiny dark shapes inside, held by three giant curved teal ribs that wrap under the belly, a glowing amber knot at the lowest point of each rib.`
 
-## Usulan: sayap Walet yang merapat (belum disetujui)
-Gambar: `usul-walet-lipat.png`. Kode: `WALET_LIPAT` dan `WALET_TEKUK` di `walet3.ts`; `WALET_TINGGI` dan `WALET_OBAT` tidak berubah. **Jangan dipasang sebelum disetujui pemilik game.**
+## Sayap Walet ketinggian yang merapat (disetujui, 2026-12-28)
+Keputusan pemilik game: sayap terlipat **ke belakang**, tidak menekuk ke atas, supaya jetnya tidak bertambah tebal. Terbentang untuk terbang tinggi, rapat untuk celah sempit misi 3.1. Gambar: `rapat-walet.png`.
 
 | | Lebar | Lebar di 3.1 (skala 1,35) | Tinggi | Sela ke dinding di celah miring, terbang 30 m |
 |---|---|---|---|---|
 | Terbentang | 24,0 m | 32,4 m | 5,5 m | 2,3 m; pada 20 m ujungnya menyentuh dasar |
 | Setengah | 18,2 m | 24,6 m | 5,5 m | 2,8 m |
-| **Rapat (pilihan 1, disarankan)** | 10,9 m | 14,7 m | 5,5 m | 2,8 m; masih muat di 20 m |
-| Menekuk ke atas (pilihan 2) | 12,3 m | 16,6 m | 9,5 m | menembus dinding 3 m |
+| Rapat | 10,9 m | 14,7 m | 5,5 m | 2,8 m; masih muat di 20 m |
 
-- Aturan tabrakan 3.1 memakai setengah lebar 9 m (total 18 m), sedangkan sayap yang terlihat 32,4 m. Itu sebabnya ujungnya tampak menembus dinding.
-- Kalau dipasang, setengah lebar tabrakannya sekitar 16 m saat terbentang dan 7,5 m saat rapat. `titikLipat(titik, rapat)` memberi letak ujung sayap yang tepat.
+- `WALET_TINGGI` dan `WALET_OBAT` sudah memuat poros, silinder, dan gerakannya. `const g = gerakWalet(grup.userData.gerak)`, lalu tiap bingkai `g.ikuti(rapat, dt)`; 0 = terbentang, 1 = rapat, sekitar 1,5 detik. `WALET_RAPAT` mulai dalam keadaan rapat.
+- Tabrakan: `setengahLebar(rapat)` dikali skala jet. Aturan 3.1 sekarang memakai 9 m, sedangkan yang terlihat 16,2 m saat terbentang dan 7,4 m saat rapat.
+- `titikRapat(ujung, rapat)` memberi letak ujung sayap untuk jejak.
 - Dengan sayap rapat, jet yang **tidak** dimiringkan muat di celah miring kalau terbang di atas sekitar 32 m. Supaya Miring tetap wajib, dinding celahnya perlu lebih tegak.
 
 ## Untuk pemasangan di game
@@ -91,5 +91,5 @@ Gambar: `usul-walet-lipat.png`. Kode: `WALET_LIPAT` dan `WALET_TEKUK` di `walet3
 - Rajawali: `RUANG_BOM` adalah letak delapan bom. Lumbung: `PENOPANG` adalah titik lemah ketiga penopang, dalam meter.
 - Perahu dan bom yang berderet memakai bentuk ringan: `NELAYAN_JAUH` dan `BOM_JAUH`. Yang rinci (`NELAYAN`, `BOM`) cukup satu atau dua, yang paling dekat kamera. Pagar feri dan jala adalah pola berlubang, bukan geometri.
 - Kereta: sambung `GERBONG` berulang, jaraknya 25,2 m.
-- Segitiga termasuk garis tepi, dalam ribuan: Zainab 3,5; Cole 3,8; Hana 3,7; Mateo 4,1; Walet ketinggian dengan enam peti 6,3; Meridian 4,4; truk 5,5; peti 0,4; Camar 10,6; bangkai 4,6; Alap Mk II 5,5; kereta tiga gerbong 2,2; feri 12,5; perahu nelayan 8,1 (ringan 2,7); bom 2 (ringan 0,8); Rajawali 6,8 (pintu bom terbuka 12,8); Walet serbu 4; Lumbung 11,7. Pembanding yang sekarang: Alap 1,2, Pipit 2,1, pesawat angkut 2,7. Satu adegan game sekitar 250.
+- Segitiga termasuk garis tepi, dalam ribuan: Zainab 3,5; Cole 3,8; Hana 3,7; Mateo 4,1; Walet ketinggian dengan enam peti 8,2; Meridian 4,4; truk 5,5; peti 0,4; Camar 10,6; bangkai 4,6; Alap Mk II 5,5; kereta tiga gerbong 2,2; feri 12,5; perahu nelayan 8,1 (ringan 2,7); bom 2 (ringan 0,8); Rajawali 6,8 (pintu bom terbuka 12,8); Walet serbu 4; Lumbung 11,7. Pembanding yang sekarang: Alap 1,2, Pipit 2,1, pesawat angkut 2,7. Satu adegan game sekitar 250.
 - Dua belas truk sebaiknya digambar berulang dari satu bentuk (instancing), tanpa garis tepi kalau jauh. Dua belas truk utuh sekitar 33 ribu segitiga tanpa garis tepi.
