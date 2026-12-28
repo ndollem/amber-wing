@@ -121,7 +121,7 @@ Radio terakhir Raka: *"Karam... cincinmu. Aku lihat cincinmu."* Semua mengira ia
 
 ### Fase 3: SAYAP GABUNGAN
 
-Dunia bersatu, tetapi egonya belum. Bayu masuk Amber Wing, skuadron berisi pilot buangan dari berbagai negara.
+Dunia bersatu, tetapi egonya belum. Bayu masuk Amber Wing, skuadron berisi pilot buangan dari berbagai negara. Cutscene penyambung "Surat Mayor Wulan" (3.0) mengenalkan skuadron itu dan keempat anggotanya sebelum 3.1.
 
 | Misi | Lokasi dan suasana | Pesawat | Target | Cerita |
 |---|---|---|---|---|

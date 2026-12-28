@@ -14,6 +14,28 @@ Spoiler. Cara baca dasar sama dengan `fase-1.md`.
 
 ---
 
+## 3.0 Surat Mayor Wulan (cutscene penyambung)
+
+*Diputar di awal Fase 3, sebelum pembuka 3.1. Teks narator, gaya, dan gambarnya ada di `vo/3.0-surat.md`.*
+
+Di sebuah tenda pengungsi, Mayor Wulan menulis surat untuk Bayu, mencoretnya, dan menulis lagi. Surat itu untuk Amber Wing, skuadron berisi pilot-pilot yang diragukan negaranya sendiri. Di akademi, lampu amber berarti meragukan. Di sana, mereka melukisnya di setiap jet. Empat berkas jatuh ke meja: Zainab, Cole, Mateo, Hana.
+
+Dermaga, pagi. Togar tinggal bersama anak-anak.
+
+**BAYU** `3.0-01` *(memegang amplop itu dengan dua tangan, separuh bercanda karena takut)*
+> Kalau di sana saya dapat amber lagi, Mayor?
+>
+> *What if I get amber there too, Major?*
+
+**WULAN** `3.0-02` *(membetulkan kerahnya, tanpa berkedip)*
+> Di sana semuanya amber. // Berangkat, Karam.
+>
+> *Everyone there is amber. // Off you go, Karam.*
+
+Sekar tidak bertanya boleh ikut atau tidak. Kotak alatnya sudah lebih dulu di perahu. Di cakrawala, kapal induk yang dulu menjemput mereka, dengan satu lampu amber di puncak menaranya. Sekar menyalakan radio kecilnya.
+
+---
+
 ## 3.1 Siap
 
 **Mengajarkan:** celah wajib miring, longsor. **Pesawat:** Walet ketinggian. **Tempat:** Himalaya, celah salju, pagi.
@@ -29,7 +51,7 @@ Hitam. Jarum radio berputar mencari gelombang. Setiap berhenti, sebuah kota munc
 
 Jarum berhenti. Gelombang laut. Di geladak Meridian, puluhan bendera berkibar di satu tali yang sama, dan dua pelaut sedang bertengkar soal bendera siapa yang lebih tinggi.
 
-Tiga minggu setelah akademi jatuh. Bayu berdiri dengan satu tas dan sebuah amplop. Lencana elang di dada, kain merah di pergelangan kiri. Sekar di sampingnya, menarik kotak alatnya yang rodanya tinggal tiga. Di depan mereka terparkir lima jet dengan lima bentuk berbeda, seperti barang sisa. Seorang perempuan jangkung bermantel panjang membaca surat itu sampai habis, melipatnya, lalu baru mengangkat wajah.
+Tiga minggu setelah akademi jatuh. Bayu berdiri dengan satu tas dan sebuah amplop. Lencana elang di dada, kain merah di pergelangan kiri. Sekar di sampingnya, menarik kotak alatnya yang rodanya tinggal tiga. Di depan mereka terparkir lima jet dengan lima bentuk berbeda, seperti barang sisa. Kapten Zainab, jangkung dan bermantel panjang, membaca surat Mayor Wulan sampai habis, melipatnya, lalu baru mengangkat wajah.
 
 **ZAINAB** `3.1-01` *(menilai mereka dari sepatu sampai topi, tanpa tersenyum dan tanpa meremehkan)*
 > **Hausa:** Sannu da zuwa. Ni ce Kyaftin Zainab Bello. // A nan, ba ma tambayar daga ina kuka fito. Muna tambayar ko za ku dawo.

@@ -81,6 +81,7 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 | 2026-12-27 | Desain Zainab dan Cole disetujui. Walet tinggi, Walet serbu, Alap Mk II, dan Meridian dibuat lebih canggih. Jet Hana bermesin ganda, Meridian berpeluncur ganda, dan kepala truk obat lebih rinci |
 | 2026-12-28 | Alap Mk II: moncong tetap, sayap naik turun mengikuti laju, pelat menyala toska dan menahan angin, satu kilatan sebelum Kolektor muncul. Pelat dilepas sesudah 3.3 |
 | 2026-12-28 | Close-up pesawat tanpa narasi dan bisa dilewati: 3.1 (empat jet, 3 detik masing-masing) dan awal 3.3 (Alap Mk II, 8 detik) |
+| 2026-12-28 | Cutscene penyambung "Surat Mayor Wulan" (3.0) dan kalimat baru Kapten Zainab di pembuka 3.1 disetujui |
 
 ## Tantangan ngarai di misi cerita
 | Misi | Tantangan |
@@ -105,7 +106,6 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 - 2.3: batas ketinggian terbang dipakai sebagai batas radar musuh.
 
 ## Pertanyaan terbuka
-- Draf penyambung Fase 2 ke Fase 3 (`naskah/vo/3.0-surat.md`): mengenalkan Amber Wing dan anggotanya. Menunggu pemilik game, termasuk satu kalimat di pembuka 3.1.
 - Apakah pelepasan pelat Alap Mk II perlu terlihat pemain. Usul: cukup di halaman koleksi pesawat, tempat pelatnya digambar kosong dengan catatan "Dilepas Direktorat sesudah misi 3.3".
 - Desain Walet dengan pelampung yang menggembung otomatis, untuk game dan cutscene laguna 2.3.
 - Dua prompt desain karakter beredar (`codex/PROMPT-KARAKTER-MANGA.md`).
