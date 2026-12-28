@@ -86,6 +86,8 @@ def lorong(menyala=True):
     c, A = a.copy(), 2710
     for y in np.nonzero(dalam.any(1))[0]:
         x = np.nonzero(dalam[y])[0]; o = A - x; tepi_ = (o > 1513) | (o < x[0] + 9); o = np.where(tepi_, 1344 + (o * 7) % 70, np.maximum(o, x[0] + 3)); a[y, x] = c[y, o]
+    if menyala:  # cahaya di kiri kaleng memudar ke bawah dan ke arah kaleng, berbutir seperti di sebelah kanannya
+        z = dalam & (XX < 1204) & (YY >= 947); w = np.clip(1 - (YY - 947) / 30., 0, 1) ** 1.3 * np.clip((1206 - XX) / 26., 0, 1) * .85; w = np.floor(w * 6 + ((YY // 2 + XX // 2 * 2) % 4) / 4.) / 6.; a[z] = np.clip(lantai_ * (1 - w[..., None]) + W * w[..., None], 0, 255)[z]
     K = Kuas(a, (1184, 790, 1216, 966)); K.garis([(1203, 799), (1198, 806), (1195, 818), (1194.6, 880), (1194.6, 944), (1200, 951), (1207, 957.6)], NAVY, 3.4); K.jadi(); a[~dalam & (YY > 780) & (YY < 970) & (XX > 1140) & (XX < 1216)] = c[~dalam & (YY > 780) & (YY < 970) & (XX > 1140) & (XX < 1216)]
     return a
 if __name__ == '__main__': [Image.fromarray(g()).save(f'{D}/halaman-{n}-gabungan.png') for n, g in (('rapat', rapat), ('lorong', lorong))]
