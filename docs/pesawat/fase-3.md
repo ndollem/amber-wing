@@ -58,6 +58,20 @@ Lembar bertampilan ganda punya baris ketiga: bentuk lain dari benda yang sama.
 - WALET SERBU: `blended-wing scout jet painted like a swallow: pale lavender-grey wings flowing smoothly out of the body, dark indigo back with a zigzag edge outlined in amber, sawtooth trailing edge with indigo feather scallops and an amber rim, long slim indigo and amber nose, large amber canopy with a dark frame, amber foreplanes beside the cockpit, twin slanted fins with amber tips, two pointed tail booms with a flat serrated engine nozzle between them, a scoop intake on the back, fine panel lines; short sharp crescent wings with indigo and amber tips, a dark band with small amber sensor eyes around the nose, angular intakes with amber lips under the body, amber missile tips peeking out beside them, twin gun barrels under the cockpit.`
 - LUMBUNG: `city-sized smooth curved teal alien ship with no windows, a huge bulging translucent amber belly full of neat honeycomb cells with tiny dark shapes inside, held by three giant curved teal ribs that wrap under the belly, a glowing amber knot at the lowest point of each rib.`
 
+## Usulan: sayap Walet yang merapat (belum disetujui)
+Gambar: `usul-walet-lipat.png`. Kode: `WALET_LIPAT` dan `WALET_TEKUK` di `walet3.ts`; `WALET_TINGGI` dan `WALET_OBAT` tidak berubah. **Jangan dipasang sebelum disetujui pemilik game.**
+
+| | Lebar | Lebar di 3.1 (skala 1,35) | Tinggi | Sela ke dinding di celah miring, terbang 30 m |
+|---|---|---|---|---|
+| Terbentang | 24,0 m | 32,4 m | 5,5 m | 2,3 m; pada 20 m ujungnya menyentuh dasar |
+| Setengah | 18,2 m | 24,6 m | 5,5 m | 2,8 m |
+| **Rapat (pilihan 1, disarankan)** | 10,9 m | 14,7 m | 5,5 m | 2,8 m; masih muat di 20 m |
+| Menekuk ke atas (pilihan 2) | 12,3 m | 16,6 m | 9,5 m | menembus dinding 3 m |
+
+- Aturan tabrakan 3.1 memakai setengah lebar 9 m (total 18 m), sedangkan sayap yang terlihat 32,4 m. Itu sebabnya ujungnya tampak menembus dinding.
+- Kalau dipasang, setengah lebar tabrakannya sekitar 16 m saat terbentang dan 7,5 m saat rapat. `titikLipat(titik, rapat)` memberi letak ujung sayap yang tepat.
+- Dengan sayap rapat, jet yang **tidak** dimiringkan muat di celah miring kalau terbang di atas sekitar 32 m. Supaya Miring tetap wajib, dinding celahnya perlu lebih tegak.
+
 ## Untuk pemasangan di game
 - `src/pesawat/fase3/`: `skuadron.ts`, `walet3.ts`, `benda31.ts`, `camar.ts`, `besar.ts` (bangkai, Rajawali, bom), `alap2.ts`, `kapal.ts` (feri, perahu nelayan), `lain3.ts` (kereta, Lumbung). `rakit(uniforms, rancangan)` di `alat.ts` memberi satu grup berisi badan, garis tepi, lencana, dan kaca. Tiap rancangan juga memuat letak mulut mesin (`mesin`) dan ujung sayap (`ujung`) untuk api dan jejak.
 - `menyatu.ts` membuat badan yang menyatu dengan sayap dari daftar penampang; `TEPI` memberi cat fungsi tepi sayap yang sama.
