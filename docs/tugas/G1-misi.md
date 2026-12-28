@@ -617,7 +617,7 @@ Halaman Fase 3 sekarang 79 MB dari batas 268 MB, tanpa penurunan mutu. **Diuji**
 
 **Pilihan yang tidak ada di naskah.** Kereta yang terbungkus penuh juga berarti gagal, dengan ulang dari kereta. Bintang ketiga: pelabuhan tidak pernah separuh terbungkus. Petir ditambahkan supaya babak pertama menantang di semua ketinggian.
 
-**Cutscene.** `3.3-buka` dan `3.3-tutup` masih teks. Close-up `3.3-alap` ada di `AFTER` (`missions.ts`); halaman manganya nanti cukup menggantikan namanya di sana.
+**Cutscene.** `3.3-buka` dan `3.3-tutup` masih teks. Close-up `3.3-alap` ada di `AFTER` (`missions.ts`) dan tetap 3D: 3,4 detik di geladak, lalu 7,2 detik satu putaran di udara. Lembar contoh `docs/misi/3.3-putaran-alap.webp`, deru `docs/misi/deru/alap.mp3`.
 
 **Diuji.** Pilot jempol: Kadet dan Pilot 8 dari 8, Ace sebagian kecil. Pilot `tinggi` tidak pernah tamat. Bagian `badai` dan `badaiTamat` di `tools/misi.cjs`. Di browser uji pelabuhannya sedikit lebih berat daripada 2.4.
 

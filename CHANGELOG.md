@@ -11,7 +11,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ### Misi 3.3 Topan
 - Misi baru dengan Alap Mk II: menembus badai sambil menghindari petir, naik ke atas lautan awan, turun lewat mata topan untuk menjaga pelabuhan evakuasi, lalu mengawal kereta terakhir di tepi pantai.
 - Mata topan yang bergeser adalah satu-satunya tempat tanpa angin. Di luarnya jet terdorong, dan pelat di sayapnya menyala.
-- Close-up Alap Mk II diputar sesudah pembuka 3.3. Sesudah misi ini tamat, pelat asingnya tidak ada lagi di Hanggar.
+- Close-up Alap Mk II diputar sesudah pembuka 3.3: sayapnya membuka di geladak, lalu kamera mengelilinginya di udara, dengan asap sayap, pelat yang menyala toska, dan deru mesinnya sendiri. Sesudah misi ini tamat, pelat asingnya tidak ada lagi di Hanggar.
 
 ### Empat cutscene Fase 3 terpasang
 - **Surat Mayor Wulan** (penyambung dari Fase 2), **pembuka 3.1**, **penutup 3.1**, dan **penutup 3.2** diputar bergerak di halaman Fase 3, dalam dua bahasa.

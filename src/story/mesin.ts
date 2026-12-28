@@ -2,7 +2,7 @@
 // Pengeras HP hampir tidak mengeluarkan nada di bawah 250 Hz, jadi ciri tiap mesin diletakkan di atasnya; yang di bawah hanya menambah berat di headphone.
 import { jalurSuara } from '../sound'
 
-export type Mesin = 'zainab' | 'cole' | 'mateo' | 'hana'
+export type Mesin = 'zainab' | 'cole' | 'mateo' | 'hana' | 'alap'
 /** letak kamera terhadap mesin. belakang: -1 di depan hidung sampai 1 tepat di belakang semburan. dekat: 1 = jarak biasa. sisi: -1 kiri sampai 1 kanan */
 export interface Telinga { belakang: number; dekat: number; sisi: number }
 
@@ -54,6 +54,10 @@ function rakit(jenis: Mesin, { ctx, depan, semburan, hidup }: Bus) {
     loop('denyut', filt('lowpass', 900, 0.8, gain(1.25, semburan))); loop('denyut', filt('bandpass', 560, 1.3, gain(1.1, semburan)), 1.09)
     const serak = kasar(2.4, filt('lowpass', 1300, 0.7, gain(0.13, semburan))); for (const f of [116, 121.7]) { const o = osc('sawtooth', f, gain(0.5, serak)); goyang(1.7 + f / 90, 2.6, o.frequency); goyang(6.1, 1.5, o.frequency) }
     siul(476, 18, 1.0, depan, 0.03); const hangat = gain(0.05, depan); goyang(3.1, 0.018, hangat.gain); for (const f of [233, 243.4, 466]) { const o = osc('triangle', f, hangat); goyang(2.3, 4, o.frequency) } loop('denyut', filt('bandpass', 1900, 3.2, gain(1.0, depan)), 1.31); loop('denyut', filt('bandpass', 470, 1.2, gain(0.7, depan)), 0.93)
+  } else if (jenis === 'alap') { // dua mesin tempur yang kuat: raungan padat di tengah, turbin yang meninggi, dan dengung kaca dari pelat asingnya
+    const k = kasar(1.9, gain(0.4, semburan)); loop('putih', filt('bandpass', 560, 0.8, gain(1.25, k)), 0.75); loop('putih', filt('lowpass', 170, 0.7, gain(1.5, k)), 0.55); loop('putih', filt('bandpass', 1150, 0.7, gain(0.42, semburan)), 1); loop('pecah', filt('bandpass', 900, 0.6, gain(0.4, semburan)), 0.8)
+    for (const [f, q, v] of [[1240, 34, 2.2], [1562, 38, 1.5], [2480, 44, 0.8]]) siul(f, q, v, depan, 0.008); loop('putih', filt('bandpass', 680, 0.9, gain(0.32, depan)), 0.85)
+    const kaca = gain(0.02, depan); goyang(0.31, 0.009, kaca.gain); for (const f of [659, 988.5, 1318.6]) osc('sine', f, kaca)
   } else { // dua mesin baru yang ramping: nada tinggi yang bersih dan rapat, dengan desis tajam
     loop('putih', filt('bandpass', 1500, 0.55, gain(0.27, semburan)), 1); loop('putih', filt('lowpass', 260, 0.6, gain(0.42, semburan)), 0.7); loop('putih', filt('highpass', 4200, 0.6, gain(0.12, semburan)), 1.2)
     for (const [f, q, v] of [[1866, 60, 2.6], [2798, 64, 1.7], [3730, 60, 0.7]]) siul(f, q, v, depan, 0.004)
@@ -63,7 +67,7 @@ function rakit(jenis: Mesin, { ctx, depan, semburan, hidup }: Bus) {
 }
 
 /** penguat akhir, disamakan supaya keempatnya terdengar sama keras (diukur dengan tools/deru.mjs) */
-const SAMA: Record<Mesin, number> = { zainab: 0.72, cole: 1.05, mateo: 0.72, hana: 0.86 }
+const SAMA: Record<Mesin, number> = { zainab: 0.72, cole: 1.05, mateo: 0.72, hana: 0.86, alap: 0.8 }
 
 /** deru untuk satu adegan. null = suara belum diizinkan atau dimatikan */
 export function deru() {
