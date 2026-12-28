@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Surat Mayor Wulan 3.0, pembuka dan penutup 3.1, serta penutup 3.2 disetujui pemilik game dan ditandai siap di `manga/daftar-cutscene.json`.
 - Surat Mayor Wulan 3.0: mulut Mayor Wulan memakai garis bibir aslinya dan tidak lagi berkedip sekejap, dan bayangan berkas Hana mengikuti tepi berkasnya.
 - Surat Mayor Wulan 3.0 dirapikan lewat kode: tepi keempat berkas, mulut Mayor Wulan yang mengikuti suara, jempol Mateo di depan konsol, laut dan kapal induk yang tidak lagi tertarik gerak perahu, lampu menara jingga amber, pelat radio, dan kertas gagal yang jatuh dari balik meja. Kanvas pasar di pembuka 3.1 sekarang berkibar pelan.
 - Mantel dan kerudung Zainab di pembuka 3.1 sekarang benar-benar tertiup angin, dan mulut Bayu di penutup 3.1 kembali dekat garis wajahnya. Sebabnya di alat gerak: kain diam kalau panelnya juga punya gerak badan, dan peta gerak bidikan lanjutan menimpa bidikan sebelumnya. Pilihan baru `utuh=True` di `panel.py` mengatasinya; cutscene lama yang sudah disetujui tidak berubah.
