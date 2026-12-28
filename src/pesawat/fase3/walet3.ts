@@ -1,9 +1,11 @@
 // Dua Walet Fase 3. Hidung, kanopi, sirip, dan motif burung walet diambil dari Walet 2.3 (yang tidak diubah); badannya kini menyatu dengan sayap,
 // tepi belakangnya bergerigi seperti bulu, dan noselnya datar. Keduanya satu keluarga: bagian dalamnya sama persis, yang beda sayap luar dan muatannya.
+import * as THREE from 'three'
 import { c } from '../../glsl'
-import { Builder, box, mix3, plate, ring, type V } from '../../shape'
+import { tabung } from '../../laguna/loft'
+import { Builder, box, join, mix3, plate, ring, type V } from '../../shape'
 import { WALET } from '../bentuk'
-import { B, nada, type Cat, type Rancangan } from './alat'
+import { B, licinkan, nada, type Cat, type Rancangan } from './alat'
 import { PETI } from './benda31'
 import { TEPI, menyatu, mulut, noselDatar, type Irisan } from './menyatu'
 import { antena, insang, mata } from './teknologi'
@@ -18,8 +20,8 @@ const SAYAP_SERBU: Irisan[] = [...DALAM, [3.6, 0.5, 6.9, 0.14, 0.24], [4.6, 2.1,
 /** ketinggian: panjang dan ramping untuk udara tipis */
 const SAYAP_TINGGI: Irisan[] = [...DALAM, [3.6, 0.6, 6.5, 0.14, 0.24], [4.8, 2.4, 5.5, 0.2, 0.17], [6.4, 4.0, 6.6, 0.3, 0.13], [8.2, 5.3, 6.9, 0.44, 0.1], [10, 6.5, 8.1, 0.6, 0.07], [11.4, 7.5, 8.4, 0.76, 0.03]]
 
-function dasar(b: Builder, st: Irisan[]) {
-  menyatu(b, st)
+function dasar(b: Builder, st: Irisan[], /** badan dan pangkal sayap, kalau sayap luarnya dibuat terpisah */ tetap = st) {
+  menyatu(b, tetap)
   // hidung panjang, kanopi, dan punggungan mesin: ukuran hidung dan kanopi sama dengan Walet 2.3
   b.loft([ring(0, -0.1, -11.4, 0.04, 0.04), ring(0, -0.06, -9.6, 0.36, 0.32), ring(0, 0, -6.8, 0.72, 0.64), ring(0, 0.1, -3.4, 0.9, 0.84), ring(0, 0.14, 1, 0.86, 0.86), ring(0, 0.1, 4.6, 0.84, 0.62), ring(0, 0.06, 6.7, 0.86, 0.42)], B.Badan)
   b.loft([ring(0, 0.6, -8, 0.08, 0.08), ring(0, 0.8, -7, 0.44, 0.44), ring(0, 0.96, -5.6, 0.52, 0.58), ring(0, 0.92, -4.2, 0.42, 0.44), ring(0, 0.8, -2.8, 0.1, 0.14)], B.Lampu)
@@ -35,15 +37,38 @@ function dasar(b: Builder, st: Irisan[]) {
   }
   antena(b, 0, 1.12, 0.2, 0.42)
 }
-function tinggi() {
-  const b = new Builder(); dasar(b, SAYAP_TINGGI); mata(b, 0, -0.76, -7.5, 0.34); b.loft([ring(0, -0.1, -13, 0.03, 0.03, 5), ring(0, -0.1, -11.3, 0.05, 0.05, 5)], B.Logam)
+function tinggi(lipat = false) {
+  const b = new Builder(), sendi: number[] = [], tandai = (dari: number, n: number) => { for (let i = dari; i < b.mat.length; i++) sendi[i] = n }; dasar(b, SAYAP_TINGGI, lipat ? SARUNG : SAYAP_TINGGI); mata(b, 0, -0.76, -7.5, 0.34); b.loft([ring(0, -0.1, -13, 0.03, 0.03, 5), ring(0, -0.1, -11.3, 0.05, 0.05, 5)], B.Logam)
   for (const s of [-1, 1]) {
+    let m = b.mat.length; if (lipat) { sayapLuar(b, s); tandai(m, 1); m = b.mat.length }
     // ujung sayap bercabang dua, dan rak muatan berkait
-    plate(b, [11.35 * s, 0.76, 7.45], [11.35 * s, 0.76, 8.4], [11.95 * s, 1.95, 8.2], [11.95 * s, 1.95, 8.8], [0.9 * s, -0.3, 0], 0.05, 0.03, B.Aksen); plate(b, [11.3 * s, 0.74, 7.8], [11.3 * s, 0.74, 8.4], [11.7 * s, 0.05, 8.3], [11.7 * s, 0.05, 8.65], [0.9 * s, 0.4, 0], 0.045, 0.03, B.Logam)
+    plate(b, [11.35 * s, 0.76, 7.45], [11.35 * s, 0.76, 8.4], [11.95 * s, 1.95, 8.2], [11.95 * s, 1.95, 8.8], [0.9 * s, -0.3, 0], 0.05, 0.03, B.Aksen); plate(b, [11.3 * s, 0.74, 7.8], [11.3 * s, 0.74, 8.4], [11.7 * s, 0.05, 8.3], [11.7 * s, 0.05, 8.65], [0.9 * s, 0.4, 0], 0.045, 0.03, B.Logam); if (lipat) { tandai(m, 1); engselWalet(b, s, tandai) }
     box(b, 1.24 * s, -1.02, -0.45, 0.12, 0.16, 4.7, B.Logam); for (const z of [-2.62, -1.18, 0.28, 1.72]) { plate(b, [0.8 * s, -0.4, z - 0.07], [0.8 * s, -0.4, z + 0.07], [1.24 * s, -2.12, z - 0.05], [1.24 * s, -2.12, z + 0.05], [0.9, 0.4, 0], 0.06, 0.05, B.Logam); box(b, 1.2 * s, -2.2, z, 0.22, 0.1, 0.2, B.Aksen) }
   }
   b.loft([ring(0, -1.0, -5.2, 0.12, 0.08, 6), ring(0, -1.25, -4, 0.8, 0.4, 6, 0.8), ring(0, -1.42, -2.78, 1.22, 0.76, 6, 0.7)], B.Kedua); plate(b, [-0.34, -1.36, -4.3], [0.34, -1.36, -4.3], [-0.5, -1.78, -3.5], [0.5, -1.78, -3.5], [0, -1, -0.5], 0.05, 0.05, B.Lampu); b.loft([ring(0, -1.42, 1.86, 1.22, 0.76, 6, 0.7), ring(0, -1.2, 3.2, 0.7, 0.4, 6, 0.8), ring(0, -0.75, 4.6, 0.08, 0.08, 6)], B.Kedua)
-  return b.geometry()
+  const g = b.geometry(); if (lipat) g.setAttribute('aSendi', new THREE.Float32BufferAttribute(Float32Array.from({ length: b.mat.length }, (_, i) => sendi[i] ?? 0), 1)); return g
+}
+// --- USULAN, belum disetujui: sayap luar yang merapat ke belakang saat masuk celah, seperti burung walet menukik. Terbentang bentuknya sama dengan WALET_TINGGI
+/** sarung: pangkal sayap yang diam, ujungnya membulat di sekitar poros dan menutupi pangkal sayap luar */
+const SARUNG: Irisan[] = [...DALAM, [3.6, 0.6, 6.5, 0.14, 0.24], [4.3, 1.65, 5.92, 0.175, 0.205], [4.8, 2.4, 4.3, 0.2, 0.15], [4.98, 2.95, 3.7, 0.2, 0.03]]
+const LUAR: Irisan[] = [[3.3, 3.2, 4.4, 0.15, 0.05], [3.9, 2.5, 5.3, 0.16, 0.12], [4.3, 2.3, 5.9, 0.175, 0.165], ...SAYAP_TINGGI.slice(6)]
+/** poros tegak (x, z); pangkal silinder di badan sayap dan kupingnya di sayap luar (x, z); tinggi silinder; sudut rapat penuh */
+const POROS = [3.9, 3.6], DUDUK = [2.5, 5.2], KUPING = [4.9, 4.2], Y_SILINDER = 0.62, RAPAT = (52 * Math.PI) / 180
+/** pilihan kedua: menekuk ke atas di x ini */
+const TEKUK = 5.05, TEGAK = (82 * Math.PI) / 180
+const sayapLuar = (b: Builder, s: number) => menyatu(b, LUAR, B.Badan, s as 1 | -1)
+function engselWalet(b: Builder, s: number, tandai: (dari: number, n: number) => void) {
+  const cakram = (x: number, z: number, y0: number, y1: number, j: number, mat: number, n = 12) => { const L = (y: number): V[] => Array.from({ length: n }, (_, i) => [x * s + Math.cos((i / n) * 6.28319) * j, y, z + Math.sin((i / n) * 6.28319) * j]); join(b, L(y0), L(y1), mat) }
+  // rumah poros di atas dan di bawah sayap: piringan, gelang amber, dan enam baut
+  cakram(POROS[0], POROS[1], -0.12, 0.43, 0.66, B.Logam); cakram(POROS[0], POROS[1], -0.16, 0.47, 0.5, B.Aksen); cakram(POROS[0], POROS[1], -0.2, 0.52, 0.3, B.Logam, 8); for (let i = 0; i < 6; i++) { const a = i * 1.0472 + 0.3; cakram(POROS[0] + Math.cos(a) * 0.58, POROS[1] + Math.sin(a) * 0.58, 0.42, 0.47, 0.055, B.Gelap, 5) }
+  box(b, DUDUK[0] * s, 0.3, DUDUK[1], 0.42, 0.42, 0.42, B.Logam)
+  // silinder yang memendek untuk merapatkan sayap, batangnya mengilap
+  const dx = KUPING[0] - DUDUK[0], dz = KUPING[1] - DUDUK[1], L = Math.hypot(dx, dz), at = (o: number[], t: number): V => [(o[0] + (dx / L) * t) * s, Y_SILINDER, o[1] + (dz / L) * t]
+  let m = b.mat.length; licinkan(b, tabung([at(DUDUK, 0), at(DUDUK, 1.05)], 0.15, 8), B.Bingkai); licinkan(b, tabung([at(DUDUK, 0.94), at(DUDUK, 1.09)], 0.18, 8), B.Aksen); tandai(m, 2)
+  m = b.mat.length; licinkan(b, tabung([at(KUPING, 0), at(KUPING, -1.58)], 0.075, 6), B.Putih); tandai(m, 3)
+  m = b.mat.length; cakram(KUPING[0], KUPING[1], 0.2, 0.74, 0.13, B.Logam, 8); tandai(m, 1)
+  // engsel memanjang untuk pilihan kedua
+  m = b.mat.length; licinkan(b, tabung([[TEKUK * s, 0.22, 2.75], [TEKUK * s, 0.22, 5.5]], 0.15, 8), B.Logam); tandai(m, 4)
 }
 /** 3.6: hidungnya memindai dinding ngarai, misilnya di dalam badan dengan pintu bergerigi */
 function serbu() {
@@ -69,7 +94,29 @@ const catWalet = (st: Irisan[], luar: number): Cat => { const tinta = nada('#3a4
       float u = ax + 0.18 * abs(fract(op.z * 0.8) - 0.5); if (u > ${luar.toFixed(2)}) col = ${tinta}; else if (u > ${(luar - 0.34).toFixed(2)}) col = ${aksen}; if (ax > ${(st[st.length - 1][0] - 0.7).toFixed(2)}) col = ${aksen};
       if (abs(d - 0.5) < 0.045 || abs(k - 1.75) < 0.04 && d > 0.5 || abs(fract(ax * 0.62) - 0.5) < 0.018 && k > 1.75 && d > 0.5) col *= 0.74; }
     if (op.y > 1.05 && ax > 1.2) { float q = fract((op.z - op.y * 0.9) * 0.55); col = ${nada('#c3bfd0')}; if (op.y < 2.1) q = 1.0; if (q < 0.45) col = ${tinta}; else if (q < 0.56) col = ${aksen}; }` } }
-export const WALET_TINGGI: Rancangan = { geo: tinggi, cat: catWalet(SAYAP_TINGGI, 8.1), lampu: [6.1, 1.3, 1.1, 2.6], mesin: [[0, 0.05, 8, 0.62]], datar: true, ujung: [11.95, 1.95, 8.5] }
+export const WALET_TINGGI: Rancangan = { geo: () => tinggi(), cat: catWalet(SAYAP_TINGGI, 8.1), lampu: [6.1, 1.3, 1.1, 2.6], mesin: [[0, 0.05, 8, 0.62]], datar: true, ujung: [11.95, 1.95, 8.5] }
 export const WALET_SERBU: Rancangan = { geo: serbu, cat: catWalet(SAYAP_SERBU, 4.9), lampu: [6.1, 1.3, 1.1, 2.6], mesin: [[0, 0.05, 8, 0.62]], datar: true, ujung: [6.7, 0.4, 6.8] }
 /** untuk game: Walet ketinggian dengan enam peti obat di raknya */
 export const WALET_OBAT: Rancangan = { ...WALET_TINGGI, muatan: { r: PETI, di: RAK } }
+const f4 = (n: number) => n.toFixed(4), A0 = Math.atan2(KUPING[1] - DUDUK[1], KUPING[0] - DUDUK[0])
+/** uRapat 0 = terbentang, 1 = rapat. uJenis 0 = merapat ke belakang, 1 = menekuk ke atas */
+const GERAK_LIPAT = (jenis: number) => ({ angka: () => ({ uRapat: { value: 0 }, uJenis: { value: jenis } }), vertex: /* glsl */ `in float aSendi; uniform float uRapat, uJenis;
+  vec3 sisi(vec3 v){ v.x *= sign(position.x); return v; }
+  vec3 datar(vec3 v, float a){ float k = cos(a), s = sin(a); return vec3(v.x * k - v.z * s, v.y, v.x * s + v.z * k); }
+  vec3 naik(vec3 v, float a){ float k = cos(a), s = sin(a); return vec3(v.x * k - v.y * s, v.x * s + v.y * k, v.z); }
+  vec2 kuping(){ vec3 q = datar(vec3(${f4(KUPING[0] - POROS[0])}, 0.0, ${f4(KUPING[1] - POROS[1])}), uRapat * ${f4(RAPAT)}); return q.xz + vec2(${f4(POROS[0])}, ${f4(POROS[1])}); }
+  float bidik(){ vec2 q = kuping() - vec2(${f4(DUDUK[0])}, ${f4(DUDUK[1])}); return atan(q.y, q.x) - (${f4(A0)}); }
+  vec3 arah(vec3 v){ if (aSendi < 0.5 || aSendi > 3.5) return v; v = sisi(v); if (uJenis > 0.5) return sisi(aSendi < 1.5 && abs(position.x) > ${TEKUK} ? naik(v, uRapat * ${f4(TEGAK)}) : v); return sisi(datar(v, aSendi < 1.5 ? uRapat * ${f4(RAPAT)} : bidik())); }
+  vec3 letak(vec3 p){ if (aSendi < 0.5) return p; if (aSendi > 3.5) return uJenis > 0.5 ? p : vec3(0.0, 0.1, 0.0); p = sisi(p);
+    if (uJenis > 0.5) { if (aSendi > 1.5) return vec3(0.0, 0.1, 0.0); vec3 e = vec3(${TEKUK}, 0.22, 0.0); return sisi(p.x > e.x ? e + naik(p - e, uRapat * ${f4(TEGAK)}) : p); }
+    if (aSendi < 1.5) { vec3 e = vec3(${f4(POROS[0])}, 0.0, ${f4(POROS[1])}); return sisi(e + datar(p - e, uRapat * ${f4(RAPAT)})); }
+    if (aSendi < 2.5) { vec3 e = vec3(${f4(DUDUK[0])}, 0.0, ${f4(DUDUK[1])}); return sisi(e + datar(p - e, bidik())); }
+    vec3 e = vec3(${f4(KUPING[0])}, 0.0, ${f4(KUPING[1])}); vec2 q = kuping(); return sisi(vec3(q.x, 0.0, q.y) + datar(p - e, bidik())); }` })
+/** satu titik sayap luar sesudah digerakkan, sama dengan letak() di shader; untuk ukuran, ujung sayap, dan tabrakan */
+export function titikLipat([x, y, z]: V, rapat: number, jenis: 0 | 1 = 0): V {
+  const s = Math.sign(x) || 1; x = Math.abs(x); if (jenis) { if (x <= TEKUK) return [x * s, y, z]; const a = rapat * TEGAK, k = Math.cos(a), n = Math.sin(a), dx = x - TEKUK, dy = y - 0.22; return [(TEKUK + dx * k - dy * n) * s, 0.22 + dx * n + dy * k, z] }
+  const a = rapat * RAPAT, k = Math.cos(a), n = Math.sin(a), dx = x - POROS[0], dz = z - POROS[1]; return [(POROS[0] + dx * k - dz * n) * s, y, POROS[1] + dx * n + dz * k]
+}
+/** USULAN untuk misi 3.1, menunggu persetujuan pemilik game */
+export const WALET_LIPAT: Rancangan = { ...WALET_TINGGI, geo: () => tinggi(true), gerak: GERAK_LIPAT(0) }
+export const WALET_TEKUK: Rancangan = { ...WALET_LIPAT, gerak: GERAK_LIPAT(1) }
