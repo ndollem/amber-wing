@@ -85,7 +85,7 @@ def potong_panel(o):
     if K: m = lp.poli(UK, q) | lp.gemuk(lp.poli(UK, *K), o.get('bibir', 12)); g, _ = cv2.findContours(m.astype('uint8'), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_TC89_L1); g = cv2.approxPolyDP(max(g, key=cv2.contourArea), 1.2, True)[:, 0]; buka = [[float(x - 768), float(y - 512)] for x, y in g]
     return k, kotak, buka
 
-def peta(L, nama, kotak, kain, badan, hanya=None, gaya=None):
+def peta(L, nama, kotak, kain, badan, hanya=None, gaya=None, utuh=False):
     x0, y0, x1, y1 = kotak; giliran = np.zeros(UK, 'float32'); lunak = {'tiup': 8, 'tawa': 9}.get(gaya, 5); m = np.zeros((2, 1024, 1536), 'float32'); yy, xx = np.mgrid[0:1024, 0:1536]
     for i, (v, akar) in enumerate(kain):
         q = lp.poli(UK, v); giliran[lp.gemuk(q, 20) & (m[0] < .05)] = (.13 + i * .37) % 1
@@ -93,11 +93,12 @@ def peta(L, nama, kotak, kain, badan, hanya=None, gaya=None):
         else: w = q * 1.
         m[0] = np.maximum(m[0], cv2.GaussianBlur(w.astype('float32'), (0, 0), lunak))
     if hanya: a = np.array(Image.open(f'{L}/{nama}.png').convert('RGB')); d = np.zeros(UK, bool); d[y0:y1, x0:x1] = (a[..., 0] > 130) & (a[..., 0].astype(int) - a[..., 2] > 75); m[0] *= cv2.GaussianBlur((cv2.morphologyEx(d.astype('uint8'), cv2.MORPH_OPEN, lp.bulat(2)) * 1.).astype('float32'), (0, 0), 2.5)  # hanya yang berwarna damar
-    if isinstance(badan, list): m = np.stack([m[0] * 0, *[cv2.GaussianBlur(lp.poli(UK, b[0]).astype('float32'), (0, 0), 7) for b in badan]])
+    if isinstance(badan, list): m = np.stack([m[0] * (1 if utuh else 0), *[cv2.GaussianBlur(lp.poli(UK, b[0]).astype('float32'), (0, 0), 7) for b in badan]])
     elif badan: m[1] = cv2.GaussianBlur(lp.poli(UK, badan[0]).astype('float32'), (0, 0), 4)
     Image.merge('RGB', [Image.fromarray((np.clip(x, 0, 1) * 255).astype('uint8')[y0:y1, x0:x1]) for x in (m if len(m) == 3 else (*m, giliran if gaya == 'tawa' else m[0] * 0))]).save(f'{L}/peta-{nama}.png')
 
-def isi_panel(H, k, L, kotak, buka, lama):
+def isi_panel(H, k, L, kotak, buka, lama, kode=None):
+    """pilihan lapisan utuh=True: kain tetap bergerak walau panelnya juga punya gerak badan, dan petanya milik bidikan ini sendiri (tanpa itu, bidikan lain dari panel yang sama menimpanya)"""
     out = []; besar = [kotak[n] for n, o in H[k] if n and 'maju' in o]; pus = None
     if besar: x0, y0, x1, y1 = max(besar, key=lambda q: (q[2] - q[0]) * (q[3] - q[1])); pus = ((x0 + x1) / 2 - 768, y0 + (y1 - y0) * .8 - 512)  # titik tumpu bersama semua lapisan yang maju
     for nm, o in H[k]:
@@ -111,11 +112,11 @@ def isi_panel(H, k, L, kotak, buka, lama):
             out.append(o); continue
         x0, y0, x1, y1 = kotak[nm]; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; px, py = o.pop('piv', None) or ((cx, cy) if nm == 'latar' else (cx, y1)); g = f'{k}-L-{nm}'; l = dict(g=g, tinggi=y1 - y0, x=px - 768, y=py - 512, pivot=[round((px - x0) / (x1 - x0), 4), round((py - y0) / (y1 - y0), 4)])
         mundur, kain, alun, badan, ling = o.pop('mundur', None), o.pop('kain', ()), o.pop('alun', None), o.pop('badan', None), o.pop('lingkar', None); ks = o.pop('kunci', None)
-        gx = o.pop('kunci_x', (0, 0))
+        gx = o.pop('kunci_x', (0, 0)); utuh = o.pop('utuh', False); gp = f'{kode}-L-{nm}' if utuh and kode else g
         if mundur: ks = [dict(t=0, s=mundur[0], x=gx[0], y=0), dict(t=round(lama, 2), s=mundur[1], x=gx[1], y=0, lengkung='lurus')]
         if ks: l['kunci'] = [{**q, **({'x': q['x'] + l['x']} if 'x' in q else {}), **({'y': q['y'] + l['y']} if 'y' in q else {})} for q in ks]
         if kain and alun or badan:
-            peta(L, g, kotak[nm], kain if alun else (), badan, o.pop('hanya', None), (alun or {}).get('gaya')); l['peta'] = f'peta-{g}'; l['alun'] = alun or dict(kuat=0)
+            peta(L, gp, kotak[nm], kain if alun else (), badan, o.pop('hanya', None), (alun or {}).get('gaya'), utuh); l['peta'] = f'peta-{gp}'; l['alun'] = alun or dict(kuat=0)
             if badan: l['badan'] = [dict(titik=[b[1][0] - x0, b[1][1] - y0], ikut=0, **(b[2] if b[2].keys() & {'gemetar', 'kunci'} else dict(ayun=b[2]))) for b in (badan if isinstance(badan, list) else [badan])]
         if o.get('dalam') == 0: o.pop('dalam')
         if ling: l['buka'] = [[round(x - 768, 1), round(y - 512, 1)] for x, y in lp.elips(*ling)]
@@ -148,7 +149,7 @@ def susun(gambar, urut, L, BENTUK, P, LAIN, H, batas=6000):
         for t, q in kam: ks.append(dict(t=t, **(dict(x=q[0] - 768, y=q[1] - 512, r=0, lebar=q[2], isi=0) if q not in (J, J2) and not isinstance(q, float) and q[2] > 9 else j.utuh(b, 0, q) if isinstance(q, float) else j.utuh(b, 0, 1.05 if q == J else 1.24) if q in (J, J2) else j.dekat(b, (q[0] - 768 - min(xs)) / (max(xs) - min(xs)), (q[1] - 512 - min(ys)) / (max(ys) - min(ys)), q[2], 0))))
         keluar = j.periksa(b, ks)
         if keluar: sys.exit(f'{k}: kamera keluar dari panel di detik {keluar}')
-        u = j.utuh(b); x = dict(kode=k, mulai=m, selesai=s, unit_per_meter=100, halaman=dict(bentuk=[[round(x, 1), round(y, 1)] for x, y in b], pusat=[u['x'], u['y'], u['lebar']]), kamera=dict(kunci=ks), isi=[dict(g=gambar, tinggi=1024), *isi_panel({q2: H[k]}, q2, L, *lapis[q2], s - m)], subtitle=[dict(mulai=t, id=a, en=c) for t, a, c in sub])
+        u = j.utuh(b); x = dict(kode=k, mulai=m, selesai=s, unit_per_meter=100, halaman=dict(bentuk=[[round(x, 1), round(y, 1)] for x, y in b], pusat=[u['x'], u['y'], u['lebar']]), kamera=dict(kunci=ks), isi=[dict(g=gambar, tinggi=1024), *isi_panel({q2: H[k]}, q2, L, *lapis[q2], s - m, k)], subtitle=[dict(mulai=t, id=a, en=c) for t, a, c in sub])
         if tr[0] != 'potong': x['transisi'] = dict(jenis=tr[0], lama=tr[1])
         if guncang: x['momen'] = [dict(t=a, jenis='guncang', kuat=c, lama=d) for a, c, d in guncang]
         K = LAIN.get(q2, {}).get('keluar')
