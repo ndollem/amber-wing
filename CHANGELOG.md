@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Teks CX misi 3.3 "Topan": tiga halaman, 27 panel. Ruang rapat (pembuka), lorong kabin (penutup), dan close-up Alap Mk II sebelum terbang, tanpa narasi. Lembar final Alap Mk II dan pelat toskanya disalin ke `manga/acuan/fase-3/`.
 - Surat Mayor Wulan 3.0, pembuka dan penutup 3.1, serta penutup 3.2 disetujui pemilik game dan ditandai siap di `manga/daftar-cutscene.json`.
 - Surat Mayor Wulan 3.0: mulut Mayor Wulan memakai garis bibir aslinya dan tidak lagi berkedip sekejap, dan bayangan berkas Hana mengikuti tepi berkasnya.
 - Surat Mayor Wulan 3.0 dirapikan lewat kode: tepi keempat berkas, mulut Mayor Wulan yang mengikuti suara, jempol Mateo di depan konsol, laut dan kapal induk yang tidak lagi tertarik gerak perahu, lampu menara jingga amber, pelat radio, dan kertas gagal yang jatuh dari balik meja. Kanvas pasar di pembuka 3.1 sekarang berkibar pelan.

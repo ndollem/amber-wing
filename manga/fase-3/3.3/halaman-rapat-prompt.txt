@@ -1,0 +1,83 @@
+Amber Wing, misi 3.3 "Topan", pembuka: halaman 1 dari 3, "Lembah di utara", 11 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-3/3.3/halaman-rapat.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-3/3.1/halaman-tenda-gabungan.png : GAYA GAMBAR, wajah yang diterangi dari bawah, dan energi halamannya. Tempatnya tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/zainab-cole.png : ZAINAB (kiri) dan COLE (kanan). Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
+- manga/desain/mateo-hana-solheim.png : MATEO (seruling di gambar bawah), HANA (jam saku di gambar bawah), dan DIREKTUR SOLHEIM.
+- manga/acuan/laguna/kapal-segitiga.png : KAPAL MUSUH yang kecil, bentuknya saja, untuk siluet kecil di peta.
+- manga/fase-3/3.3/tata-letak-rapat.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- THE MEETING ROOM AT NIGHT: a low, long, plain dark steel room without windows. One long table with a smooth glass top; under the glass glows a pale cream map, the main light, so every face is lit from BELOW like a mask. Four plain round ceiling lamps in one row above the table. On the far wall one big plain screen.
+- THE MAP: only plain shapes, NO words, no letters, no numbers and no symbols: a long curved chain of islands in warm brown on a pale cream sea; one harbour, a small glowing bay on the coast; far to the north one small narrow valley between two mountains, dark.
+- THE TYPHOON on the map: one big flat spiral of cloud with open ragged arms, like a galaxy. It is never a closed ring, a target or a circle.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap, the LEFT side of the picture when he faces us. SEKAR has none.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, a small golden eagle-wing pin on his chest, a strip of red cloth tied around his LEFT wrist. The collar of his uniform is open over a bare neck: NO scarf, nothing around the neck. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- ZAINAB: exactly her sheet: very tall, plain muted gold headscarf, long dark coat, two thin small gold bracelets on her LEFT wrist.
+- COLE: exactly his sheet: broad, plain sea-blue beret, rolled sleeves, round longhorn patch, small square screen on his LEFT wrist.
+- MATEO: exactly his sheet: short and round, moustache, faded orange knitted cap with ear flaps, canvas shoulder bag.
+- HANA: exactly her sheet: exact chin-length black bob with fringe, high off-white collar, silver pocket watch. Slim, upright, controlled.
+- SOLHEIM: exactly her sheet: tall, about 60, short silver hair, long plain grey coat closed to the neck, a glass of water full to the brim. She never drinks and has no translator box.
+
+MOOD OF THIS PAGE: Everyone is too polite; cold table light, one person breaking without a sound.
+
+PANEL 1 (left, top, slanted panel). EVERYONE SITS BUT ONE. The biggest panel, perfectly level and symmetrical, camera at the near end of the glowing table, one vanishing point in the exact middle. LEFT side seated, from near to far: ZAINAB, BAYU. RIGHT side seated, from near to far: COLE, MATEO. Behind them on both sides two more seated officers in plain dark uniforms, faces like masks. At the far end on the wall the big pale screen with SOLHEIM, small. In front of the screen, exactly in the middle, HANA stands alone, complete to the hips, hands on the edge of the glass, very straight. Every chair is taken.
+MOVES: HANA; the head of ZAINAB, of BAYU, of COLE and of MATEO, each alone; the light of the map; each of the four ceiling lamps.
+
+PANEL 2 (centre, top, slanted panel). IT IS COMING. Straight down on the glowing map, tilted 9 degrees. The chain of islands runs from lower LEFT to upper RIGHT. From the lower RIGHT the TYPHOON rolls toward it, big, one flat spiral of cream and violet cloud; close behind it five small sharp dark teal silhouettes of the enemy ship in a loose wedge, each complete, clear gaps. On the coast the small glowing harbour; far up north the small dark valley, clearly visible, with three tiny roofs. At the upper border the fingertips of two people on the glass.
+MOVES: the typhoon, turning, as one piece; each of the five ships; the glow of the harbour; the valley.
+
+PANEL 3 (right, top, slanted panel). ONE PLACE. Camera low under the big wall screen, looking steeply up, tilted 8 degrees. The screen fills the panel with a thin dark frame: SOLHEIM from the hips up at the end of an empty WHITE room, full glass of water in her LEFT hand, her RIGHT arm stretched forward and down, one finger pointing at one spot, whole hand and forearm. A kind even smile, eyebrows a little raised, as if she were reading out a sum; lips open.
+MOVES: the pointing arm, as one piece from the elbow; her head; her lower jaw; the water in the glass.
+
+PANEL 4 (left, middle, slanted panel). ONLY FOR AN INSTANT. Extreme close-up of HANA's eyes and fringe, slightly from below, tilted 7 degrees. The rest of her face is perfectly calm, but both eyes have jumped to the upper RIGHT, wide, with the small bright map reflected in them. One lock of the clean fringe out of place. Plain dark behind.
+MOVES: both irises together; the eyelids; the fringe.
+
+PANEL 5 (centre, middle, round panel). THE WATCH CLOSES. Round panel, extreme close-up. HANA's slim hand, whole hand and off-white cuff, presses the lid of the silver pocket watch shut, knuckles pale, the lid still a finger's width open; the short chain hangs down. Behind it only her violet uniform.
+MOVES: the hand with the lid, as one piece; the watch; the chain.
+
+PANEL 6 (centre, middle, slanted panel). THE ONE WHO SAW IT. Camera low on the glass, wide lens, tilted 6 degrees. ZAINAB leans forward over the glowing table, one hand flat on the glass, whole hand with the two thin bracelets on her LEFT wrist, face lit from below; she looks straight at us, brows soft and worried, lips open on a quiet question. TRANSLATOR on her ear, its light on. Plain dark behind.
+MOVES: her head; her lower jaw; the hand on the glass; the light of the box.
+
+PANEL 7 (right, middle, slanted panel). PERFECT. Eye level, straight from the front, completely still, the only panel on the page without any tilt. HANA from the chest up in the exact middle: chin level, eyes on us, every hair in place again, mouth just open to speak politely. Nothing is wrong with this face, only one thin drop of sweat runs down beside her ear. TRANSLATOR on her RIGHT ear. Plain dark behind and much emptiness on both sides.
+MOVES: her lower jaw; the eyelids; the drop of sweat; the light of the box.
+
+PANEL 8 (left, bottom, slanted panel). SAY SOMETHING. Camera at table height, wide lens much too close, tilted 11 degrees. In FRONT large MATEO has pushed his chair back, half standing, one hand on the chair back, moustache pulled up in a pained grimace, caught in the noise he made. Beyond him in a slanted row BAYU, mouth a thin worried line, and one officer; all three heads are turned to us, waiting. Lit from below.
+MOVES: MATEO with his chair, as one piece; his head; BAYU's head; the officer's head.
+
+PANEL 9 (centre, bottom, slanted panel). SHE IS FINE WITH IT. Narrow panel, camera at waist height behind him, tilted 9 degrees. COLE walks out through an open steel doorway into paler light, complete from the knees up, seen from behind: both shoulders and both open hands lifted in a relieved shrug, his face turned back over his LEFT shoulder with an easy careless grin, mouth open, already talking. TRANSLATOR on his RIGHT ear. His long shadow falls toward us.
+MOVES: COLE, complete; his head; his lower jaw; the shadow.
+
+PANEL 10 (centre, bottom, slanted panel). THEY ALL WENT OUT. Narrow panel, camera high in a corner of the ceiling, looking steeply down, wide lens, tilted 10 degrees. The same long table, now completely empty: the chairs pushed back at different angles, one lying on its side, the wall screen dark. The four ceiling lamps hang in FRONT in one row, each complete with its own round pool of light on the glass. Only the map still glows. No people.
+MOVES: each of the four ceiling lamps with its light; the glow of the map.
+
+PANEL 11 (right, bottom, slanted panel). WHERE SHE STOOD. Extreme close-up, camera flat on the glass, tilted 8 degrees. On the smooth glowing glass one single complete handprint, large, in FRONT: palm and five slim fingers made only of sweat, a thin wet film with tiny beads along its edge, pale light shining up through it. Around it a wide empty calm surface; far behind the dark edge of the table and nothing more.
+MOVES: the handprint, drying from its edges; the small beads; the glow of the glass.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 11, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau mata Bayu terlihat, ada tulisan di peta, topannya menjadi cincin tertutup, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-3/3.3/halaman-rapat.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

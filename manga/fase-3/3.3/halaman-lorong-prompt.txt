@@ -1,0 +1,84 @@
+Amber Wing, misi 3.3 "Topan", penutup: halaman 2 dari 3, "Diam", 12 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-3/3.3/halaman-lorong.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-3/3.1/halaman-tenda-gabungan.png : GAYA GAMBAR, wajah yang diterangi dari bawah, dan energi halamannya. Tempatnya tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/zainab-cole.png : ZAINAB (kiri) dan COLE (kanan). Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
+- manga/desain/mateo-hana-solheim.png : MATEO dengan serulingnya, dan SEPATU BOT HANA. Solheim tidak dipakai.
+- manga/fase-3/3.3/tata-letak-lorong.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- THE CORRIDOR AT NIGHT: a narrow plain steel cabin corridor deep in a ship, dull violet-brown, one weak warm wall lamp far away, plain walls, one thin pipe along the ceiling. HANA'S DOOR: one plain closed grey steel door with a simple handle, no sign and no number, a finger-wide gap at the bottom. It never opens and HANA is never seen on this page.
+- HANA'S BOOTS: exactly the boots of her sheet: dark brown laced boots, polished, heels exactly side by side, toes pointing at the door.
+- THE TWO CANS: two plain drink cans, dull red with one cream band, no lettering, wet with cold drops.
+- THE FLUTE: exactly the one of MATEO's sheet: a short plain light wooden flute with six finger holes, played straight down in front of the mouth.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap, the LEFT side of the picture when he faces us. SEKAR has none.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, a small golden eagle-wing pin on his chest, a strip of red cloth tied around his LEFT wrist. The collar of his uniform is open over a bare neck: NO scarf, nothing around the neck. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- ZAINAB: exactly her sheet: very tall, plain muted gold headscarf, long dark coat, two thin small gold bracelets on her LEFT wrist.
+- COLE: exactly his sheet: broad, plain sea-blue beret, rolled sleeves, round longhorn patch, small square screen on his LEFT wrist.
+- MATEO: exactly his sheet: short and round, moustache, faded orange knitted cap with ear flaps, canvas shoulder bag.
+
+MOOD OF THIS PAGE: The quietest page of the chapter: a corridor, a door, people who stay.
+
+PANEL 1 (left, top, slanted panel). HEELS ALIGNED. Camera flat on the corridor floor, wide lens, perfectly level. In FRONT RIGHT, large and complete, HANA'S BOOTS in front of the closed door. A thin line of warm light lies on the floor from the gap under the door. The corridor runs away to the LEFT, long and empty, to one weak lamp. From the pipe at the ceiling one drop is just falling, complete; below it a tiny puddle on the smooth floor.
+MOVES: the drop; the puddle; the line of light; the lamp far away.
+
+PANEL 2 (centre, top, slanted panel). BEHIND THE DOOR. Narrow tall panel, camera pressed against the door beside its handle, looking steeply down along the plain grey steel to the floor, tilted 7 degrees. The handle huge and complete in FRONT, the smooth door falling away below it, at the very bottom the thin line of warm light in the gap and the toe caps of the boots, small. Nothing else.
+MOVES: the line of light; the handle, trembling a little.
+
+PANEL 3 (right, top, round panel). PAST FULL. Round panel, plain black-violet background. A flat steel watch spring has just snapped and leaps toward us: one long coil opening like a whip, complete, bright on its edge, one broken-off end, three tiny brass wheels and two screws flying around it, all separate with clear gaps. No hand, no watch case.
+MOVES: the coil, as one piece; the broken end; each wheel and each screw.
+
+PANEL 4 (right, top, slanted panel). TO CELEBRATE. Camera low in front of him, wide lens much too close, tilted 13 degrees. THE TWO CANS huge in FRONT, held together by COLE's thick LEFT hand, whole hand and bare forearm with the small square screen on the wrist, cold drops running down; far above them his big happy grin under the beret, eyebrows up, coming toward us down the corridor. TRANSLATOR on his RIGHT ear.
+MOVES: the hand with the cans, as one piece; two of the drops; his head; his shoulders, walking.
+
+PANEL 5 (left, middle, slanted panel). HE HEARS IT. Narrow panel, extreme close-up from the side, tilted 5 degrees. COLE's RIGHT fist raised to knock, whole hand and forearm with rolled sleeve, frozen a hand's width before the plain door at the RIGHT border. LEFT behind the fist half of his face: the grin still there, but the eyes have already gone wide and look at the door.
+MOVES: the fist with forearm, as one piece; his eye; the corner of his mouth.
+
+PANEL 6 (centre, middle, slanted panel). SHE WAS THERE ALL THE TIME. Camera low behind COLE's shoulder, wide lens, tilted 8 degrees. COLE's back and the back of his beret large and dark at the LEFT border. Beyond him, on the opposite wall where the light is weakest, the dark shape is ZAINAB, complete to the boots: leaning, arms folded, long coat, only one edge of the gold headscarf and one side of her face catching the light. Her eyes are open and on him.
+MOVES: ZAINAB's head; the end of her coat; COLE's shoulder with his head, as one piece.
+
+PANEL 7 (centre, middle, slanted panel). I THOUGHT SHE WAS OKAY. Close-up slightly from above, tilted 10 degrees. COLE, chin lowered, shoulders fallen, the two cans forgotten against his chest in one hand, whole hand; the grin is gone, eyebrows drawn up in the middle like a boy who broke something; lips barely open, whispering. TRANSLATOR on his RIGHT ear, its light on. Plain dark.
+MOVES: his head; his lower jaw; the hand with the cans; the light of the box.
+
+PANEL 8 (right, middle, slanted panel). SILENCE IS NOT CONSENT. Eye level, straight from the front, very still, no tilt. ZAINAB's face large in the exact middle, one half in warm weak light, the other half in plain deep shadow with only the glint of the eye. No anger: a tired, steady, sad look directly at us; lips just parted, calm. TRANSLATOR on her RIGHT ear, its light on. A wide plain dark space around her.
+MOVES: her lower jaw; the eyelids; the light of the box.
+
+PANEL 9 (left, bottom, slanted panel). ONE FOR HER. Camera on the floor, close, tilted 6 degrees. COLE's thick hand, whole hand and forearm, sets one can down beside HANA'S BOOTS, the can still a finger's width above the floor, the boots undisturbed and complete. Behind them the bottom of the door; the gap is DARK. At the LEFT border his bent knee: he is already sitting on the floor.
+MOVES: the hand with the can, as one piece; the can; one drop running down it.
+
+PANEL 10 (centre, bottom, slanted panel). THEY SIT DOWN TOO. The biggest panel, camera flat on the floor at the end of the corridor, wide lens, tilted 4 degrees. The three men sit side by side on the floor with their backs against the wall, facing the closed door on the RIGHT, all complete, clear gaps between them: COLE nearest and largest, arms on his knees, head down, one unopened can in his hand; BAYU in the middle, knees drawn up, chin on them, the red cloth on his LEFT wrist, amber band on his LEFT upper arm; MATEO farthest, legs crossed, lifting his flute to his mouth. Beside the door the boots and one can, small. Nobody speaks.
+MOVES: COLE's head; BAYU, complete; MATEO, complete; MATEO's hands with the flute.
+
+PANEL 11 (right, bottom, round panel). VERY SOFTLY. Round panel, extreme close-up slightly from above. MATEO's two thick brown hands on the wooden flute, whole hands with violet cuffs, two fingers lifted from the holes; at the upper border his lips under the moustache on the end of the flute, eyes closed. Plain dark behind.
+MOVES: each of the two lifted fingers; his head; his cheeks.
+
+PANEL 12 (right, bottom, slanted panel). THE LIGHT COMES ON. Extreme close-up, camera on the floor right in front of the gap, tilted 3 degrees. The bottom edge of the door across the whole upper half, dark; from the gap under it warm cream light pours out toward us over the smooth floor and draws a bright rim around the two boot heels on the LEFT and the wet can on the RIGHT, both complete and dark in front of it.
+MOVES: the light from the gap; the bright rim on the boots; the drops on the can.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 12, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau Hana atau bagian dalam kabinnya terlihat, pintunya terbuka, mata Bayu terlihat, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-3/3.3/halaman-lorong.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

@@ -1,0 +1,21 @@
+Amber Wing, misi 3.3 "Topan": 3 halaman manga dinamis, 27 panel.
+
+BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+Kalau push ditolak karena sesi lain sudah lebih dulu, gabungkan origin/codex/manga lalu push lagi. Jangan force push. Jangan menyentuh folder misi lain.
+
+GAMBAR 1, kerjakan ini saja: manga/fase-3/3.3/halaman-rapat-prompt.txt -> manga/fase-3/3.3/halaman-rapat.png
+Lalu BERHENTI dan tunjukkan gambarnya. Tunggu penilaianku.
+
+Gambar berikutnya satu per satu, dan berhenti lagi sesudah tiap gambar:
+GAMBAR 2, setelah aku menulis "lanjut": manga/fase-3/3.3/halaman-lorong-prompt.txt -> manga/fase-3/3.3/halaman-lorong.png
+GAMBAR 3, setelah aku menulis "lanjut": manga/fase-3/3.3/halaman-alap-prompt.txt -> manga/fase-3/3.3/halaman-alap.png
+
+ATURAN
+- jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+- Jangan buang token untuk membuat gambar yang sudah ada sumber atau acuannya. Semua tokoh dan pesawat sudah punya acuan: pakai, jangan dibuat ulang.
+- Satu gambar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.
+- Baca hanya berkas ini, berkas prompt gambar yang dikerjakan, dan gambar acuannya.
+- Lembar Alap Mk II dan kapal musuh hanya acuan bentuk dan warna. Gaya gambarnya tetap halaman manga pixel art.
+- Cahaya pelat Alap Mk II hanya toska. Tidak ada cahaya amber di pelatnya.
+- Tidak ada tulisan, angka, atau cincin di peta. Pintu Hana tidak pernah terbuka.
+- Tidak ada bagian yang diburamkan, dan tidak ada panel yang mengulang gambar panel lain.
