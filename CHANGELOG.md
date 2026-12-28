@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Surat Mayor Wulan 3.0 dirapikan lewat kode: tepi keempat berkas, mulut Mayor Wulan yang mengikuti suara, jempol Mateo di depan konsol, laut dan kapal induk yang tidak lagi tertarik gerak perahu, lampu menara jingga amber, pelat radio, dan kertas gagal yang jatuh dari balik meja. Kanvas pasar di pembuka 3.1 sekarang berkibar pelan.
 - Mantel dan kerudung Zainab di pembuka 3.1 sekarang benar-benar tertiup angin, dan mulut Bayu di penutup 3.1 kembali dekat garis wajahnya. Sebabnya di alat gerak: kain diam kalau panelnya juga punya gerak badan, dan peta gerak bidikan lanjutan menimpa bidikan sebelumnya. Pilihan baru `utuh=True` di `panel.py` mengatasinya; cutscene lama yang sudah disetujui tidak berubah.
 - Cutscene baru 3.0 "Surat Mayor Wulan" (`manga/fase-3/3.0/gerak-surat.json`, 21 panel, 1 menit 28 detik): menyambung Fase 2 ke Fase 3 dan berakhir di jarum radio pembuka 3.1. Memakai satu halaman baru ditambah gambar lama (pena, lampu amber, Zainab, lima jet, menara Meridian). Kotak penerjemah di foto Zainab dan Mateo serta pita amber di lengan kanan Bayu dihapus lewat kode. Belum disetujui, jadi belum ditandai siap.
 - Halaman kapten dan gali 3.1 dirapikan lagi lewat kode: langit di atas jet, kerah dan rambut Hana, baret dan tusuk gigi Cole, mantel dan mulut Zainab, wajah Bayu yang bicara pelan, regu penggali yang mengayun bergantian, dan sekop yang tertanam di salju.
