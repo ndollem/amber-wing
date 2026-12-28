@@ -86,5 +86,16 @@
   "usd": 0.002831,
   "rekaman_ke": 1,
   "usd_semua_rekaman": 0.002831
+ },
+ "penutup-p00": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm, a brief relief in the first sentence, then slower, low and heavy with quiet sorrow. Restrained, never dramatic. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The harbor was saved. But far to the north, the valley where Hana's grandmother lived was glowing gold.",
+  "token_masuk": 24,
+  "token_audio": 197,
+  "usd": 0.001194,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001194
  }
 }

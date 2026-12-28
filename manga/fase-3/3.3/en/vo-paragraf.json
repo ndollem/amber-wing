@@ -121,6 +121,29 @@
    ]
   },
   {
+   "berkas": "penutup-p00",
+   "cutscene": "penutup",
+   "panel": [
+    "B0"
+   ],
+   "judul": "Lembah yang menyala",
+   "emosi": "lega sebentar, lalu berat",
+   "gaya": "Calm, a brief relief in the first sentence, then slower, low and heavy with quiet sorrow. Restrained, never dramatic. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "The harbor was saved. But far to the north, the valley where Hana's grandmother lived was glowing gold.",
+   "jeda_sesudah": 1.2,
+   "kira_kira_detik": 8,
+   "baris": [
+    {
+     "id": "Pelabuhan selamat.",
+     "en": "The harbor was saved."
+    },
+    {
+     "id": "Tapi jauh di utara, lembah tempat nenek Hana tinggal menyala keemasan.",
+     "en": "But far to the north, the valley where Hana's grandmother lived was glowing gold."
+    }
+   ]
+  },
+  {
    "berkas": "penutup-p01",
    "cutscene": "penutup",
    "panel": [

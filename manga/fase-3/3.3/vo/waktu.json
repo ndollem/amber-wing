@@ -32,31 +32,38 @@
  "penutup": [
   {
    "panel": [
-    "B1"
+    "B0"
    ],
    "mulai": 0.0,
-   "selesai": 20.04
+   "selesai": 9.53
+  },
+  {
+   "panel": [
+    "B1"
+   ],
+   "mulai": 10.73,
+   "selesai": 30.77
   },
   {
    "panel": [
     "B2"
    ],
-   "mulai": 21.24,
-   "selesai": 39.09
+   "mulai": 31.97,
+   "selesai": 49.82
   },
   {
    "panel": [
     "B3"
    ],
-   "mulai": 40.29,
-   "selesai": 45.54
+   "mulai": 51.02,
+   "selesai": 56.27
   },
   {
    "panel": [
     "B4"
    ],
-   "mulai": 47.14,
-   "selesai": 67.42
+   "mulai": 57.87,
+   "selesai": 78.15
   }
  ]
 }
