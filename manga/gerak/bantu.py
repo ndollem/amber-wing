@@ -88,3 +88,18 @@ def NAIK(lama, awal=0., putaran=2.4, tinggi=90, x=8):
 CH = lambda x, y, jari, kuat, tempo=.4, denyut=.4, warna='#ffc65a', **o: J_('cahaya', x=x - 768, y=y - 512, jari=jari, kuat=kuat, denyut=denyut, tempo=tempo, warna=warna, **o)
 def dasar(k, L, c, panel, **t): return {'latar': simpan(L, f'{k}-L-latar', c, panel, 0), **{n: simpan(L, f'{k}-L-{n}', a, m) for n, (a, m) in t.items()}}
 AYUN = lambda lama, r, putaran=2.6, fase=0: kt(*[(round(t, 2), dict(r=float(r * np.sin(2 * np.pi * t / putaran + fase)))) for t in np.arange(0, lama + .3, putaran / 4)])
+def bentuk_mulut(mp3, mulai, lama, awal, akhir, diam=.10, tahan=.17):
+    """kunci a untuk tiga bentuk mulut: [tertutup, setengah, terbuka], menurut keras suara di antara awal dan akhir (detik cutscene). Tiap bentuk bertahan paling sedikit `tahan` detik,
+    mulut menutup hanya di jeda suara, dan bentuknya berganti langsung tanpa memudar"""
+    v = keras(mp3); dt = .05; T = np.arange(0, lama + dt, dt); s = np.array([v[min(len(v) - 1, int(round((mulai + t) * 20)))] for t in T]); ada = (T >= awal - mulai - .03) & (T < akhir - mulai); bunyi = s[ada & (s > diam)]; batas = np.median(bunyi) if len(bunyi) else 1; mau = np.where(~ada, 0, np.where(s <= diam, 0, np.where(s > batas, 2, 1)))
+    lab, n = lp.nd.label(ada & (mau == 0))
+    for i in range(1, n + 1):
+        w = np.nonzero(lab == i)[0]
+        if len(w) * dt < tahan - .01 and T[w[-1]] < akhir - mulai - .1: mau[w] = 1  # jeda yang terlalu pendek: mulutnya cukup setengah
+    out, kini, sejak = [[(0, dict(a=int(mau[0] == b)))] for b in range(3)], mau[0], 0.
+    for t, m in zip(T, mau):
+        if m != kini and (t - sejak >= tahan - .01 or not (awal - mulai - .03 <= t < akhir - mulai)):
+            for b in range(3):
+                if (kini == b) != (m == b): out[b] += [(round(float(t) - .002, 3), dict(a=int(kini == b), lengkung='lurus')), (round(float(t), 3), dict(a=int(m == b), lengkung='lurus'))]
+            kini, sejak = m, t
+    return [kt(*o, (lama + .2, dict(a=int(kini == b), lengkung='lurus'))) for b, o in enumerate(out)]
