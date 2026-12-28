@@ -25,8 +25,11 @@ for (const id of ikut) { const { paket } = daftar.cutscene[id], p = baca(join(da
 const out = join(ke, 'manga'); rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true })
 for (const f of pakai) { const t = join(ke, f); mkdirSync(dirname(t), { recursive: true }); cpSync(join(dari, '..', f), t) }
 const baru = { ...daftar, cutscene: Object.fromEntries(ikut.map(id => [id, daftar.cutscene[id]])), bahan: Object.fromEntries(Object.entries(daftar.bahan).filter(([f]) => pakai.has(f))) }; delete baru.suara
-if (Object.keys(suara).length) { const isi = JSON.stringify(suara); writeFileSync(join(ke, daftar.suara.en), isi); baru.suara = daftar.suara; baru.bahan[daftar.suara.en] = [createHash('sha256').update(isi).digest('hex'), Buffer.byteLength(isi)] }
-writeFileSync(join(out, 'daftar-cutscene.json'), JSON.stringify(baru))
+// tidak ada yang dibuang: salin apa adanya, supaya HP pemain tidak mengunduh ulang isi yang sama
+const utuh = ikut.length === semua.length && Object.keys(daftar.bahan).every(f => pakai.has(f) || f === daftar.suara?.en)
+if (utuh) { if (daftar.suara?.en) cpSync(join(dari, '..', daftar.suara.en), join(ke, daftar.suara.en)); cpSync(join(dari, 'daftar-cutscene.json'), join(out, 'daftar-cutscene.json')) }
+else if (Object.keys(suara).length) { const isi = JSON.stringify(suara); writeFileSync(join(ke, daftar.suara.en), isi); baru.suara = daftar.suara; baru.bahan[daftar.suara.en] = [createHash('sha256').update(isi).digest('hex'), Buffer.byteLength(isi)] }
+if (!utuh) writeFileSync(join(out, 'daftar-cutscene.json'), JSON.stringify(baru))
 
 const isi = (function jalan(f) { return readdirSync(f).flatMap(x => (statSync(join(f, x)).isDirectory() ? jalan(join(f, x)) : [join(f, x)])) })(ke), besar = isi.map(f => statSync(f).size), byte = besar.reduce((a, b) => a + b, 0)
 console.log(`halaman ${halaman}: ${ikut.length} cutscene, ${isi.length} berkas, ${(byte / 1e6).toFixed(1)} MB dari ${(BATAS.byte / 1e6).toFixed(0)} MB`)
