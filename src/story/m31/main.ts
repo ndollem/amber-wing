@@ -35,7 +35,7 @@ export function load(host: MissionHost): MissionStage | null {
 
   // --- HUD: kotak obat, panel menunggu, penanda skuadron dan mulut celah
   const el = (tag: string, cls: string) => { const n = document.createElement(tag); n.className = cls; return n }
-  const amber = el('span', 'ms-amber'), crates = el('span', 'ms-obat'), task = el('div', 'ms-task'), title = el('b', ''), fuel = el('i', ''), fuelText = el('span', ''), note = el('small', ''), tag = el('span', 'ms-tag'), mark = el('span', 'ms-mark maju'); tag.style.setProperty('--who', '#ff8a3c'); fuel.append(fuelText); task.append(title, fuel, note); $('ms-world').replaceChildren(amber, crates, task, tag, mark)
+  const amber = el('span', 'ms-amber'), dust = el('span', 'ms-debu'), crates = el('span', 'ms-obat'), task = el('div', 'ms-task'), title = el('b', ''), fuel = el('i', ''), fuelText = el('span', ''), note = el('small', ''), tag = el('span', 'ms-tag'), mark = el('span', 'ms-mark maju'); tag.style.setProperty('--who', '#ff8a3c'); fuel.append(fuelText); task.append(title, fuel, note); $('ms-world').replaceChildren(dust, amber, crates, task, tag, mark)
   const hud = $('ms-hud'); let hearts: HTMLElement[] = []; const p = new THREE.Vector3(), v = new THREE.Vector3(), eul = new THREE.Euler(0, 0, 0, 'YXZ')
   const fail = (sec: number) => { out = -sec; radio.clear() }
 
@@ -49,6 +49,9 @@ export function load(host: MissionHost): MissionStage | null {
       if (early) beep(2350, 0.32, 0.05, 1180); say(['3.1-10'], true); flyby(); setTimeout(() => { if (!signal.aborted && mode === 'main') flyby() }, 700); setTimeout(() => { if (!signal.aborted && mode === 'main') flyby() }, 1500); msg('', false, 0) // suara jet memantul di dinding, kembali tiga kali
     },
     slide: (n, h) => { roar = 1; const a = at(h.s, h.side * 60); boom('land', [a.x, 60, a.z]); setTimeout(() => { if (!signal.aborted && mode === 'main') boom('land', [a.x, 30, a.z]) }, 900); buzz([80, 40, 160]); rig.shake = Math.max(rig.shake, 0.55); msg(t(h.side > 0 ? 'm31.left' : 'm31.right'), false, 3.4); if (!n) say(['3.1-11']); if (n === 2) say(['3.1-12'], true) },
+    ice: b => { beep(2600, 0.05, 0.05, 1500); beep(1900, 0.09, 0.05, 900); buzz([20, 30, 20]); msg(t(b.lat > run.lat ? 'm31.iceL' : 'm31.iceR'), false, 1.3) },
+    struck: () => { beep(1700, 0.2, 0.06, 500); boom('land', [run.f.pos.x, run.f.pos.y, run.f.pos.z]) },
+    high: () => { msg(t('m31.high'), false, 2.2); beep(170, 0.7, 0.05, 90); buzz([50, 30, 50]) },
     crack: () => { msg(t('m31.crack'), true, 4); beep(880, 0.12, 0.05) }, through: () => { flyby(); beep(880, 0.2, 0.05, 1760) },
     out: () => { host.scene.warm('3.1-tutup', true); out = 0.01; hud.classList.remove('on'); water(0) },
   }
@@ -66,7 +69,7 @@ export function load(host: MissionHost): MissionStage | null {
     rig!.pose(dt); jet.group.visible = shown; if (run.tilt > 0.01) jet.group.rotation.z += run.tilt * 1.4; jet.trail.visible = f.burn > 0.3; rig!.tick(dt); view.step(run, dt); fly(dt)
     if (run.phase === 'iring' && run.time > 5) say(['3.1-07'])
     if (run.phase === 'tunggu') { if (run.wt > 7) say(['3.1-08', '3.1-09']) }
-    if (run.danger?.moving) { roar = Math.max(roar, 0.9); rig!.shake = Math.max(rig!.shake, 0.32) } roar = Math.max(0, roar - dt * 0.35); water(0.07 + roar * 0.5)
+    if (run.danger?.moving) { roar = Math.max(roar, 0.9); rig!.shake = Math.max(rig!.shake, 0.32) } roar = Math.max(0, roar - dt * 0.35); if (run.storm > 0.2) rig!.shake = Math.max(rig!.shake, 0.3 * run.storm); water(0.07 + Math.max(roar * 0.5, run.storm * 0.4))
     // selama menunggu, radio berdesis pendek-pendek: ada yang hidup, tetapi tidak ada yang jelas
     if (run.phase === 'tunggu' && !run.blip && (tickT -= dt) < 0) { tickT = 2.6 + Math.random() * 2.4; beep(420 + Math.random() * 500, 0.05, 0.012, 300) }
     amberT = Math.max(0, amberT - dt / 1.8)
@@ -76,7 +79,7 @@ export function load(host: MissionHost): MissionStage | null {
   function draw() {
     const on = mode === 'main', live = on && run.flying, { pin } = rig!; if (on) { rig!.chase(run.danger?.moving ? 0.25 : 0, run.phase === 'tunggu' ? 0.35 : 0); rig!.reticle(live) }
     if (hearts.length !== run.own.hp) { hearts = Array.from({ length: run.own.hp }, () => document.createElement('i')); $('hp').replaceChildren(...hearts) } hearts.forEach((h, i) => { h.className = i < run.hp ? 'on' : '' })
-    crates.hidden = !live; crates.textContent = t('m31.crates'); amber.style.opacity = on ? (amberT * 0.7).toFixed(3) : '0'
+    dust.style.opacity = live ? Math.min(0.86, Math.max(run.dust, run.storm * 0.8)).toFixed(3) : '0'; crates.hidden = !live; crates.textContent = t('m31.crates'); amber.style.opacity = on ? (amberT * 0.7).toFixed(3) : '0'
     const wait = live && run.phase === 'tunggu'; task.hidden = !wait
     if (wait) { const m = Math.floor(run.wt), dots = '.'.repeat(1 + (Math.floor(run.wt * 1.6) % 3)); title.textContent = run.blip ? t('m31.go') : t('m31.wait'); fuel.style.setProperty('--k', `${Math.round(run.fuel * 100)}%`); fuelText.textContent = t('m31.fuel'); note.textContent = run.blip ? t('m31.enter') : `${t('m31.waited', { t: `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}` })}${dots}` }
     tag.hidden = !(live && run.phase === 'iring'); if (!tag.hidden) { tag.textContent = t('m31.follow'); pin(tag, p.copy(team[3].group.position).setY(team[3].group.position.y + 14), true, SIDE) }
@@ -99,6 +102,7 @@ export function load(host: MissionHost): MissionStage | null {
   if (q.has('jarak') || q.has('tunggu')) {
     document.body.classList.add('ms-fly'); begin(false, num('dari', 0)); const pilot = bot(q.get('pilot') ?? 'rapi'); let since = -1; host.fail = () => {}
     for (let i = 0; i < 60 * 300; i++) { rig.time = uniforms.uTime.value += 1 / 60; auto = pilot; step(1 / 60, pilot(1 / 60)); const hit = q.has('tunggu') ? run.phase === 'tunggu' && run.wt >= num('tunggu', 0) : run.s >= num('jarak', 0) && run.phase !== 'tunggu'; if (since < 0 && hit) since = 0; if (since >= 0 && (since += 1 / 60) >= num('lagi', 0)) break; if (run.s > num('jarak', 1e9) - 250 || run.wt > num('tunggu', 1e9) - 2) rig.chase() }
+    addEventListener('uji-maju', () => { for (let i = 0; i < 3; i++) { rig.time = uniforms.uTime.value += 1 / 60; auto = pilot; step(1 / 60, pilot(1 / 60)) } draw() })
     draw(); if (q.has('atas')) { rig.camera.position.set(run.f.pos.x + 200, num('atas', 600), run.f.pos.z + 420); rig.camera.lookAt(run.f.pos); rig.camera.fov = 60; rig.lens(); rig.draw(cold) }
     document.body.dataset.ready = JSON.stringify({ phase: run.phase, s: Math.round(run.s), lat: Math.round(run.lat), y: Math.round(run.f.pos.y), hp: run.hp, tris: rig.renderer.info.render.triangles, calls: rig.renderer.info.render.calls })
     return { idle() {}, start() {}, retry() {}, pause() {} }

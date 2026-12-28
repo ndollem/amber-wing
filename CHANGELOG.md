@@ -4,6 +4,18 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Misi 3.1 dan 3.2 sesudah dicoba pemilik game di HP
+**3.1 Siap**
+- **Longsor tidak bisa lagi dilewati dari atas.** Badai puncak meniup salju melintang di atas celah: di atas 112 m angin menekan jet turun, pandangan memutih, dan layar mengatakan kenapa. Timbunannya sekarang lebih tinggi daripada yang bisa dicapai.
+- **Lebih bervariasi:** empat longsor, satu di antaranya susulan dari seberang; bongkahan es yang jatuh dari bibir tebing dengan bayangan sebagai tanda; jembatan salju yang rontok; dan debu salju yang menutup pandangan sebentar.
+- Bantuan di Kadet dikurangi. Di Pilot dan Ace, es lebih mengincar letak jet.
+
+**3.2 Bangkai**
+- **Rintangannya beragam:** karang tunggal, karang berpasangan yang dilewati di tengah, lengkungan batu, dan angin fjord yang mendorong bangkai.
+- **Tembakannya berpola:** satu dari depan, dari samping yang datang lebih cepat, dan rentetan dua atau tiga.
+- **Ayunan dimulai dari pesawatnya.** Camar miring dan bergeser, kabelnya menegang, bangkai tertinggal oleh beratnya, menyusul lewat puncak, lalu mereda.
+- **Akhir di Meridian dibuat utuh, 16 detik:** mendekat dari buritan sambil melambat, mesin menengadah, bangkai diturunkan sampai menyentuh, kabel lepas dan pesawat terangkat ringan, lalu Camar mendarat di dudukannya. Bisa dilewati.
+
 ### Halaman kedua: cutscene Fase 3
 - Halaman "Cerita Amber Wing, Fase 3" dibuat, dengan cutscene pertama yang disetujui: tenda di misi 3.1 dan pembuka 3.2, dua bahasa, tanpa pemadatan.
 - Tombol "Dengan cutscene" di Fase 3 halaman utama membukanya, dan tombol "Fase 1 dan 2" di sana kembali ke halaman utama.

@@ -495,39 +495,50 @@ Angka dari kode, commit `21416d7`.
 - **Meter Terlihat** penuh setelah lima detik, dan itu berarti gagal. Bintang kedua: tidak pernah lewat separuh.
 
 ### 3.1 Siap
-Tiga babak: **beriringan**, **menunggu**, lalu **celah** dengan tiga longsor dan satu celah miring. Angka di `src/story/m31/pass.ts`, bagian per tingkat di kolom `pass` `src/difficulty.ts`.
+Tiga babak: **beriringan**, **menunggu**, lalu **celah**. Angka di `src/story/m31/pass.ts`, bagian per tingkat di kolom `pass` `src/difficulty.ts`.
 
 | | Kadet | Pilot | Ace |
 |---|---|---|---|
-| Kotak obat (senggolan sampai gagal) | 6 | 4 | 3 |
-| Lebar jalan di samping longsor (m) | 74 | 64 | 56 |
-| Hidung lurus ke jalur sendiri | 0,9 | 0,45 | tidak |
-| Dorongan menjauhi dinding (m/detik) | 34 | 20 | tidak |
+| Kotak obat (senggolan sampai gagal) | 6 | 5 | 4 |
+| Lebar jalan di samping longsor (m) | 72 | 68 | 68 |
+| Hidung lurus ke jalur sendiri | 0,8 | 0,4 | 0,2 |
+| Dorongan menjauhi dinding (m/detik) | 24 | 12 | 9 |
+| Es mengincar letak jet (0 sampai 1) | 0,35 | 0,7 | 0,9 |
+| Tebal debu salju | 0,45 | 0,65 | 0,75 |
 
 - **Menunggu 34 detik** (12 detik saat mengulang). Jet berputar sendiri di cekungan; pemain boleh mengemudi. Bunyi di radio terdengar seperti siulan, lalu penanda hijau menyala. Masuk celah sebelum bunyi itu juga boleh, dan akibatnya sama.
 - Kalau tidak masuk juga, bunyinya berulang tiap 8 detik, dan sesudah tiga kali jet diarahkan ke celah.
-- **Longsor** selalu terjadi dan bukan kegagalan. Yang pertama menimpa tiga dari dua belas truk. Tandanya sekitar 480 m di depan, dengan tulisan sisi yang aman.
+- **Badai puncak** (`STORM`): mulai 112 m jet ditekan turun, paling tinggi tercapai sekitar 128 m. Timbunan longsor setinggi 160 m.
+- **Longsor** selalu terjadi dan bukan kegagalan. Yang pertama menimpa tiga dari dua belas truk. Yang ketiga susulan: runtuh dari seberang sesudah jet memasuki longsor kedua.
+- **Es** (`ICE`): retak dan serpihnya terlihat 2,6 detik sebelumnya, bayangannya membesar di dasar celah. Letaknya dikunci saat retak, jadi berpindah selalu menolong.
+- **Jembatan salju** (`BRIDGE`) 84 sampai 112 m: dilewati dari bawah, sambil menghindari dua bongkahan yang rontok darinya.
 - **Celah miring** melewati batas kalau jetnya tidak dimiringkan: satu senggolan, dan bintang ketiga hilang.
 - Titik ulang: tempat menunggu, mulut celah, sebelum celah miring.
+- Lebar sayap: yang dihitung menabrak 9 m ke tiap sisi (Kadet 5,9), sedangkan sayap Walet ketinggian yang terlihat 16 m. Menunggu usulan sayap melipat.
 - Alamat uji: `?misi=3.1&langsung=1&dari=1`, `&jarak=5200` atau `&tunggu=12` membekukan gambar.
 
 ### 3.2 Bangkai
-Tiga babak: **fjord berkarang**, **musuh dari depan**, lalu **jalan ke Meridian**. Angka di `src/story/m32/fjord.ts`, bagian per tingkat di kolom `tow` `src/difficulty.ts`.
+Tiga babak: **fjord berkarang**, **musuh**, lalu **jalan ke Meridian**. Angka di `src/story/m32/fjord.ts`, bagian per tingkat di kolom `tow` `src/difficulty.ts`.
 
 | | Kadet | Pilot | Ace |
 |---|---|---|---|
 | Kabel (benturan sampai putus) | 6 | 4 | 3 |
 | Pulih satu setelah (detik) | 9 | 12 | 16 |
 | Kuatnya belokan mengayun beban | 0,3 | 0,38 | 0,45 |
-| Redaman ayunan | 0,5 | 0,32 | 0,22 |
-| Tembakan | 3 | 4 | 5 |
-| Jendela Ayun (detik sisa) | 0,95 sampai 0,14 | 0,82 sampai 0,18 | 0,68 sampai 0,2 |
+| Redaman ayunan | 0,42 | 0,3 | 0,22 |
+| Angin pada bangkai (m/detik²) | 8 | 12 | 15 |
+| Pola tembakan | depan, samping, dua | depan, samping, dua, samping | depan, dua, samping, tiga, samping |
+| Jendela Ayun (detik sisa) | 0,95 sampai 0,24 | 0,82 sampai 0,26 | 0,72 sampai 0,28 |
 
-- Camar berskala 1,15 (rentang 44 m); batas tabrakan sayapnya 21 m ke tiap sisi. Kabelnya 44 m; bangkainya bersentuhan dalam jari-jari 10 m. Tujuh karang setinggi 66 m berdiri berselang-seling: pesawatnya lewat di atasnya, bebannya tidak.
-- **Ayun** menggantikan Roll. Ditekan di luar cincin, bebannya hanya bergoyang. Terlambat atau tidak ditekan = kena satu.
+- Camar berskala 1,15 (rentang 44 m); batas tabrakan sayapnya 21 m ke tiap sisi. Kabelnya 44 m; bangkainya bersentuhan dalam jari-jari 10 m.
+- **Rintangan** (`BATU`): karang tunggal di satu sisi; karang berpasangan dengan sela 46 m; lengkungan batu berpilar setinggi 170 m. Karang setinggi 66 m: pesawatnya lewat di atasnya, bebannya tidak.
+- **Angin** (`ANGIN`): empat tempat. Salju melintang terlihat sebelum terasa.
+- **Ayun** menggantikan Roll. Camar bergeser 24 m dalam 0,95 detik (`DASH`), dan percepatannya yang mengayun bangkai. Arahnya menjauhi dinding terdekat. Ditekan di luar cincin, pesawatnya hanya bergeser.
+- Tembakan beruntun berjarak 1,7 detik; Ayun bisa dipakai lagi sesudah 1 detik. Terlambat atau tidak ditekan = kena satu.
 - Kapal pertama ditembak Hana, kapal kedua menyusul. Kapal terakhir melambat, memandangi bangkai temannya, lalu pergi. Tidak bisa ditembak pemain.
+- **Akhir** (`darat.ts`): 16 detik, tombol Lewati di kanan atas.
 - Titik ulang: kedatangan musuh, dan jalan ke Meridian.
-- Alamat uji: `?misi=3.2&langsung=1&dari=1`, `&jarak=2900`, `&tembak=0.6`, atau `&akhir=3` membekukan gambar.
+- Alamat uji: `?misi=3.2&langsung=1&dari=1`, `&jarak=2900`, `&tembak=0.6`, `&ayun=0.8`, atau `&akhir=3` membekukan gambar. Rekaman: `tools/rekam-misi.cjs`.
 
 ### Alap Mk II (tempat uji berangin, dipakai misi 3.3 nanti)
 Angka rasanya di `ALAP2_RASA` `src/story/m33/topan.ts`, anginnya di kolom `topan` `src/difficulty.ts`.

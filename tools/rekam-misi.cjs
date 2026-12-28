@@ -1,0 +1,7 @@
+// Rekam potongan misi ke MP4 bingkai demi bingkai, jadi mulus walaupun mesinnya lambat: node tools/rekam-misi.cjs <outDir> <nama> <detik> "<alamat uji yang membekukan gambar>"
+// Contoh: node tools/rekam-misi.cjs /tmp/x ayunan 6 "misi=3.2&langsung=1&dari=1&tembak=1.4". Perlu dist/ dan ffmpeg
+const { chromium } = require('playwright'), { spawnSync } = require('child_process'), fs = require('fs'), path = require('path')
+;(async () => { const [, , out, nama, detik, alamat] = process.argv, srv = await require('./serve.cjs')(), b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 854, height: 384 } }), dir = fs.mkdtempSync(path.join(out, 'bingkai-'))
+  await p.goto(`${srv.url}?${alamat}`); await p.waitForSelector('body[data-ready]', { timeout: 90000, state: 'attached' }); const n = Math.round(Number(detik) * 20)
+  for (let i = 0; i < n; i++) { await p.screenshot({ path: path.join(dir, `${String(i).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 92 }); await p.evaluate(() => dispatchEvent(new Event('uji-maju'))) }
+  const f = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '20', '-i', path.join(dir, '%04d.jpg'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '21', path.join(out, `${nama}.mp4`)]); console.log(nama, n, 'gambar', f.status === 0 ? 'jadi' : String(f.stderr || f.error)); process.exit() })()

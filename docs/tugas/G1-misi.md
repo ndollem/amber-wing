@@ -573,3 +573,12 @@ Pilot lama yang menggeser terus-menerus hasilnya setara dengan sebelumnya, kecua
 **Rekaman Inggris Fase 3** menandai waktunya per halaman (B1, B2), bukan per panel. `tools/suara-en.py` sekarang mencocokkannya lewat kalimat.
 
 **Halaman Fase 3 dibuat (2026-12-28).** Isinya tenda 3.1 dan pembuka 3.2, 26 MB. Keduanya diputar sampai habis dalam dua bahasa. Pembuka 3.1, penutup 3.1, dan penutup 3.2 menyusul sesudah disetujui; sampai saat itu tampil sebagai teks.
+
+### Perbaikan 3.1 dan 3.2 dari percobaan di HP (2026-12-28)
+**Longsor dari atas.** Batas terbangnya dulu 300 m, timbunannya 111 m. Sekarang ditutup badai puncak yang terlihat dan dijelaskan di layar. Pilot uji baru `tinggi` terbang setinggi mungkin: dulu lolos, sekarang tersenggol 2 sampai 4 kali di Kadet dan Pilot, dan tidak pernah sampai di Ace.
+
+**Adil.** Pilot `rapi` lolos kedua misi tanpa satu senggolan di ketiga tingkat. Jempol: 3.1 8 dari 8 di Kadet dan Pilot, 5 dari 8 di Ace; 3.2 8 dari 8 di ketiganya.
+
+**Lebar sayap Walet.** Yang terlihat 16 m ke tiap sisi, yang dihitung 9 m (Kadet 5,9). Bentuknya tidak diubah; menunggu usulan sayap melipat dari sesi desain. Sesudah dilipat, samakan `wing` di `walls()`.
+
+**Diuji.** 3.1 dan 3.2 67 milidetik per gambar di browser uji, 2.3 83.
