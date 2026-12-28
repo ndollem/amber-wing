@@ -162,6 +162,7 @@ else{float s=u<.42?u/.42:1.,k=u<.58?0.:(u-.58)/.42;L=mix(-190.,190.,s*s)+g*1.6;f
       topengHalaman(b, k)
       terangKilat = kilat; lebarButir = Math.max(620, view[0] / fit + 40); lapisan({ ...p.isi[0], a }, k, t)
       for (const l of p.isi.slice(1)) {
+        if (l.bahasa && l.bahasa !== (self.bahasaCutscene || 'id')) continue  // tulisan di gambar yang hanya untuk satu bahasa ('id' atau 'en')
         const m = dalamHalaman(p, k, l.dalam); if (l.buka) topengHalaman(l.buka, k)
         if (l.jenis) unsur(p, l, m, t, a); else { const { dalam, ...q } = l; lapisan({ ...q, a: a * kunci(l.kunci, 'a', t, 1), kunci: (l.kunci || []).map(({ a, ...x }) => x) }, m, t) }
         if (l.buka) topengHalaman(b, k)

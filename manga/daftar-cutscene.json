@@ -15331,7 +15331,7 @@
     {
      "kode": "U2",
      "mulai": 4.89,
-     "selesai": 9.59,
+     "selesai": 8.54,
      "subtitle": [
       {
        "mulai": 4.99,
@@ -15342,11 +15342,11 @@
     },
     {
      "kode": "U3",
-     "mulai": 9.59,
+     "mulai": 8.54,
      "selesai": 11.97,
      "subtitle": [
       {
-       "mulai": 9.64,
+       "mulai": 8.59,
        "id": "Dari jauh, skuadronnya menunggu. Tidak ada yang bersuara. Cole melepas baretnya.",
        "en": "From a distance, her squadron waited. No one made a sound. Cole took off his beret."
       }
@@ -15575,15 +15575,19 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-3/3.4/lapisan/U6-L-bayang.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-3/3.4/lapisan/U6-L-bayu.png",
      "ada": true
     },
     {
-     "berkas": "manga/fase-3/3.4/lapisan/U6-L-latar.png",
+     "berkas": "manga/fase-3/3.4/lapisan/U6-L-fajar.png",
      "ada": true
     },
     {
-     "berkas": "manga/fase-3/3.4/lapisan/U6-L-semua.png",
+     "berkas": "manga/fase-3/3.4/lapisan/U6-L-latar.png",
      "ada": true
     },
     {
@@ -15619,11 +15623,11 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-3/3.4/lapisan/UA-L-jari.png",
+     "berkas": "manga/fase-3/3.4/lapisan/UA-L-latar.png",
      "ada": true
     },
     {
-     "berkas": "manga/fase-3/3.4/lapisan/UA-L-latar.png",
+     "berkas": "manga/fase-3/3.4/lapisan/UA-L-tangan.png",
      "ada": true
     },
     {
@@ -15695,7 +15699,7 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-3/3.4/lapisan/peta-U6c-L-semua.png",
+     "berkas": "manga/fase-3/3.4/lapisan/peta-U6c-L-bayu.png",
      "ada": true
     },
     {
@@ -15724,10 +15728,6 @@
     },
     {
      "berkas": "manga/fase-3/3.4/lapisan/peta-U9b-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-3/3.4/lapisan/peta-UA-L-jari.png",
      "ada": true
     },
     {
@@ -15773,7 +15773,7 @@
     {
      "kode": "T1",
      "mulai": 0,
-     "selesai": 2.55,
+     "selesai": 2.35,
      "subtitle": [
       {
        "mulai": 0.05,
@@ -15784,11 +15784,23 @@
     },
     {
      "kode": "T1b",
-     "mulai": 2.55,
-     "selesai": 5.92,
+     "mulai": 2.35,
+     "selesai": 4.77,
      "subtitle": [
       {
-       "mulai": 2.6,
+       "mulai": 2.4,
+       "id": "Zainab turun dari jetnya, dan berjalan lurus melewati semua orang.",
+       "en": "Zainab climbed down from her jet, and walked straight past everyone."
+      }
+     ]
+    },
+    {
+     "kode": "T2",
+     "mulai": 4.77,
+     "selesai": 5.97,
+     "subtitle": [
+      {
+       "mulai": 4.82,
        "id": "Zainab turun dari jetnya, dan berjalan lurus melewati semua orang.",
        "en": "Zainab climbed down from her jet, and walked straight past everyone."
       }
@@ -15796,7 +15808,7 @@
     },
     {
      "kode": "T3",
-     "mulai": 5.92,
+     "mulai": 5.97,
      "selesai": 8.67,
      "subtitle": [
       {
@@ -15807,7 +15819,7 @@
      ]
     },
     {
-     "kode": "T2",
+     "kode": "T2b",
      "mulai": 8.67,
      "selesai": 12.17,
      "subtitle": [
@@ -16005,11 +16017,11 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-3/3.4/lapisan/T1-L-cole.png",
+     "berkas": "manga/fase-3/3.4/lapisan/T1-L-latar.png",
      "ada": true
     },
     {
-     "berkas": "manga/fase-3/3.4/lapisan/T1-L-latar.png",
+     "berkas": "manga/fase-3/3.4/lapisan/T1-L-lengan.png",
      "ada": true
     },
     {
@@ -16018,6 +16030,10 @@
     },
     {
      "berkas": "manga/fase-3/3.4/lapisan/T1-L-tangan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.4/lapisan/T1-L-zainab.png",
      "ada": true
     },
     {
@@ -16093,6 +16109,10 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-3/3.4/lapisan/T5-L-nyala.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-3/3.4/lapisan/T6-L-bersih.png",
      "ada": true
     },
@@ -16109,6 +16129,10 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-3/3.4/lapisan/T6-L-nyala.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-3/3.4/lapisan/T6-L-seratus.png",
      "ada": true
     },
@@ -16118,6 +16142,10 @@
     },
     {
      "berkas": "manga/fase-3/3.4/lapisan/T8-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.4/lapisan/T8-L-pintu.png",
      "ada": true
     },
     {
@@ -16157,11 +16185,31 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-3/3.4/lapisan/TA-L-buka.png",
+     "berkas": "manga/fase-3/3.4/lapisan/TA-L-colediam.png",
      "ada": true
     },
     {
-     "berkas": "manga/fase-3/3.4/lapisan/TA-L-colediam.png",
+     "berkas": "manga/fase-3/3.4/lapisan/TA-L-daun0.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.4/lapisan/TA-L-daun1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.4/lapisan/TA-L-daun2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.4/lapisan/TA-L-daun3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.4/lapisan/TA-L-daun4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.4/lapisan/TA-L-daun5.png",
      "ada": true
     },
     {
@@ -16205,19 +16253,15 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-3/3.4/lapisan/peta-T1-L-cole.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-3/3.4/lapisan/peta-T1-L-latar.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-3/3.4/lapisan/peta-T1-L-mateo.png",
      "ada": true
     },
     {
      "berkas": "manga/fase-3/3.4/lapisan/peta-T1-L-tangan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.4/lapisan/peta-T1-L-zainab.png",
      "ada": true
     },
     {
@@ -16229,19 +16273,11 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-3/3.4/lapisan/peta-T5-L-hana.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-3/3.4/lapisan/peta-T7-L-latar.png",
      "ada": true
     },
     {
      "berkas": "manga/fase-3/3.4/lapisan/peta-T8-L-sepatu.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-3/3.4/lapisan/peta-TA-L-buka.png",
      "ada": true
     },
     {
