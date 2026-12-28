@@ -12,6 +12,9 @@ let snow = false, saljuDari = -99
 /** dari = hanya di atas ketinggian ini (m) */
 export const setSnow = (on: boolean, dari = -99) => { snow = on; saljuDari = dari }
 
+/** ngarai batu berlapis (misi 3.6): potongan GLSL yang mengisi `rock` menurut ketinggian. Kosong = batu biasa */
+let lapis = ''
+export const setLapis = (glsl: string) => { lapis = glsl }
 const terrainMat = (uniforms: Uniforms) => new THREE.ShaderMaterial({
   glslVersion: THREE.GLSL3, uniforms,
   vertexShader: COMMON + /* glsl */ `
@@ -43,7 +46,9 @@ const terrainMat = (uniforms: Uniforms) => new THREE.ShaderMaterial({
     float st = textureLod(uBrush, ruv.yx / 520.0, clamp(log2(dist / 500.0), 0.0, 4.0)).r;
     vec3 rock = ramp(${c('#3f3a5e')}, ${c('#5e5678')}, ${c('#88809a')}, ${c('#c0b0b4')}, lit * 2.0 + (st - 0.5) * 2.2 + (b.g - 0.5) * 2.0 + 0.35);
     vec3 sand = ramp(${c('#7a6276')}, ${c('#a97d7c')}, ${c('#e2b883')}, ${c('#f6dca2')}, lit * 3.2 + rough * 0.8);
-    vec3 col = grass;
+    vec3 col = grass;${lapis ? `
+    ${lapis}
+    col = ramp(${c('#5d3a55')}, ${c('#a5534c')}, ${c('#dd9060')}, ${c('#f9cf90')}, lit * 2.6 + (b.r - 0.5) * 1.1 + (b2.g - 0.5) * 1.2 + 0.25);` : ''}
     // lantai hutan; di kejauhan jadi tajuk bertekstur pengganti pohon
     float sp = texture(uSpecies, mapUV(wp.xz)).r + rough * 0.25;
     float bump = texture(uBrush, wp.xz / 330.0).b;
@@ -53,7 +58,7 @@ const terrainMat = (uniforms: Uniforms) => new THREE.ShaderMaterial({
     if (f > 0.35 + rough * 0.5) col = mix(floorC, can, step(bayer(), smoothstep(500.0, 1700.0, dist)));
     float steep = n.y + rough * 0.14 + (b2.r - 0.5) * 0.05;
     if (steep < 0.79) col = rock;
-    if (wp.y > 300.0 + rough * 160.0 && steep > 0.72) col = ramp(${c('#7d7599')}, ${c('#a79fb8')}, ${c('#e0cfcb')}, ${c('#fbeedd')}, lit * 3.2);
+    if (${lapis ? 'false && ' : ''}wp.y > 300.0 + rough * 160.0 && steep > 0.72) col = ramp(${c('#7d7599')}, ${c('#a79fb8')}, ${c('#e0cfcb')}, ${c('#fbeedd')}, lit * 3.2);
     ${ash ? `if (steep >= 0.79 && distance(wp.xz, vec2(${ash.x.toFixed(1)}, ${ash.z.toFixed(1)})) < ${ash.r.toFixed(1)} + (b2.g - 0.5) * 500.0) col = ramp(${c('#463f5c')}, ${c('#6a5d74')}, ${c('#9a8488')}, ${c('#cfae97')}, lit * 2.7 + 0.2 + (b.r - 0.5) * 1.3 + (b2.r - 0.5) * 0.9);
     ` : ''}if (wp.y < 5.5 + rough * 5.0) col = sand;${dune ? `
     if (wp.y < ${dune.toFixed(1)} + (b2.r - 0.5) * 40.0 && steep > 0.8) { float w = sin((wp.x * 0.8 + wp.z * 0.35 + b2.g * 260.0) * 0.16); col = ramp(${c('#5a5168')}, ${c('#83758a')}, ${c('#b59d9c')}, ${c('#e6c7a6')}, lit * 2.6 + 0.35 + w * 0.28 * smoothstep(1400.0, 200.0, dist) + (b.r - 0.5) * 0.9 + (b2.g - 0.5) * 1.4); }` : ''}

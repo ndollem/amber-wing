@@ -641,3 +641,22 @@ Angka rasanya di `ALAP2_RASA` `src/story/m33/topan.ts`, anginnya di kolom `topan
 - **Raka tertangkap** berarti babak B diulang. **Feri terbungkus** berarti babak A diulang.
 - **Bintang kedua:** meter kapal dan meter Raka tidak pernah lewat separuh.
 - **Adegan akhir Raka** tetap 3D.
+
+### 3.6 Lumbung
+Pesawat Walet serbu, sekitar 95 detik ditambah 18 detik Lumbung jatuh.
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Benturan sampai jatuh | 5 | 4 | 3 |
+| Lebar celah wajib miring | 17 m | 15 m | 13,5 m |
+| Miring sendiri kalau lupa | ya | tidak | tidak |
+| Detik di dalam sorotan sampai ketahuan | 2,6 | 1,7 | 1,1 |
+| Ketinggian yang terlihat musuh | 150 m | 135 m | 120 m |
+| Batu yang jatuh bersamaan | 1 | 2 | 3 |
+| Misil untuk satu penopang | 2 | 2 | 3 |
+
+- **Babak A, menyusup:** tiga kapal pengawas menyorot dasar ngarai. Meter Terlihat penuh = ketahuan, ulang dari awal. Lubang Jarum wajib miring.
+- **Babak B, dikejar:** tiga tembakan bercincin bergantian dengan batu jatuh, dua longsor, dan dua pilar tumbang (naik melewatinya). Terlalu tinggi ditembaki dari bibir ngarai. Mateo meledakkan dinding yang menutup, lalu celah kedua wajib miring.
+- **Babak C, naik:** jempol kiri menggeser jet dan bidikan, Misil saat terkunci. Cahaya datang satu, lalu tiga, lalu dua belas sekaligus. Kalau penopangnya belum habis, jet berputar dan naik lagi; yang sudah patah tetap patah.
+- **Jatuh tiga kali** = gagal. Titik ulang: saat dikejar, tengah kejaran, bawah Lumbung.
+- Alamat uji: `?misi=3.6&langsung=1&dari=1` (2 = tengah kejaran, 3 = naik). `&jarak=5000`, `&tembak=1.2&ke=2`, `&naik=4`, `&patah=1`, atau `&akhir=9` membekukan gambar.

@@ -643,3 +643,16 @@ Halaman Fase 3 sekarang 79 MB dari batas 268 MB, tanpa penurunan mutu. **Diuji**
 Dari cabang manga, commit 86d70fb. Pemutar baru membaca `self.bahasaCutscene` untuk lapisan yang hanya untuk satu bahasa; diisi `manga-gerak.ts`. Diuji: `tools/uji-skuadron.cjs` bagian `tiga` dan `empat`, dan `tools/suara.cjs` dua bahasa.
 
 3.4 tidak langsung disambung ke 3.5, supaya peta hasilnya selalu terlihat (`won()` di `main.ts`).
+
+### Misi 3.6 (2026-12-29)
+Folder `src/story/m36/`: `ngarai.ts` (dunia dan jalur), `lumbung.ts` (aturan dan pilot uji), `pemandangan.ts` (benda), `main.ts` (kamera, HUD, bunyi). Batasan T1 dan T8 dipakai: celah wajib miring 17 / 15 / 13,5 m, pengejar menahan tembakan selama batu runtuh, jarak antar bahaya minimal 350 m.
+
+Pilihan yang diambil, untuk ditinjau:
+- "Tanpa bantuan" di bintang kedua: di Kadet jet miring sendiri kalau tombol Miring lupa ditahan, dan bintangnya hilang. Menyenggol dinding celah juga menghilangkannya.
+- "Jatuh tiga kali": jatuh ke-1 dan ke-2 langsung lanjut dari titik ulang, jatuh ke-3 menampilkan layar gagal.
+- Lumbung digambar 1,45 kali rancangannya (`SKALA`), supaya perutnya menutupi langit saat naik.
+- Cahaya yang datang bersamaan (3, lalu 12) dijawab satu roll. Cincin tambahannya hanya garis.
+
+Hasil pilot uji: Kadet dan Pilot tamat 8/8 dengan pilot jempol, Ace 8/8 dengan rata-rata 0,6 gagal. Terbang tinggi atau tidak menyentuh layar tidak pernah tamat.
+
+Medan berlapis: `setLapis()` di `terrain.ts`, dipakai lewat `lapis` di `makeRig`.

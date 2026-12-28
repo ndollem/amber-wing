@@ -366,3 +366,7 @@ body:has(#ms-cut.on) .ms-lewati { display: none } /* cutscene punya tombol lewat
 .mode-cerita.ms-delta.ms-ring .ms-regu { opacity: .75 }
 @media (max-height: 300px) { .ms-regu button { height: 56px; width: 54px } .ms-regu .gb { width: 18px; height: 18px } .ms-ulangi { bottom: 72px; height: 56px } .ms-dua div { padding: 2px 7px 3px 5px } }
 @media (max-height: 340px) { .mode-cerita.ms-delta.ms-fly #msg { top: 80px; font-size: 15px; max-width: 330px } .ms-ulangi svg { width: 30px; height: 27px } .ms-ulangi { grid-template-columns: 30px auto; min-width: 160px } .ms-ulangi b { font-size: 17px } }
+/* 3.6: di ngarai seperti 3.1; saat naik ke Lumbung tombol Miring dan Rem diganti Misil */
+.mode-cerita.ms-lumbung.ms-fly #hp { top: 30px } .mode-cerita.ms-lumbung .ms-eye { top: 54px } .mode-cerita.ms-lumbung.ms-hunted #rear { top: 54px }
+.mode-cerita.ms-lumbung.ms-naik.ms-fly :is(#bank, #brake) { display: none } .mode-cerita.ms-lumbung.ms-naik.ms-fly:not(.ms-film) #missile { display: block }
+.ms-topang { position: absolute; left: 0; top: 0; width: 30px; height: 30px; box-sizing: border-box; border: 3px solid #5dffa0; border-radius: 50%; outline: 1px solid #1c1e39; will-change: transform } .ms-topang.retak { border-color: #ffd766; border-style: dashed } .ms-topang.edge { width: 18px; height: 18px; background: #5dffa0 } .ms-topang[hidden] { display: none }

@@ -270,6 +270,22 @@ export const LINES = {
   "3.5-13": ["BAYU","Dia pasti senang terbang sama kamu.","I'm sure he was glad to be flying with you."],
   "3.5-14": ["COLE","Yang itu punya siapa?","Whose is that?"],
   "3.5-15": ["BAYU","Kakakku. Cuma dipinjamkan.","My big brother's. It's only a loan."],
+  "3.6-01": ["COLE","Kakekku bawa aku ke sini waktu umurku tujuh tahun. Aku muntah di sepatu beliau. // Rumah kami dua jam dari sini. Dulu.","My granddad brought me here when I was seven. I threw up on his boots. // We lived two hours from here. Used to."],
+  "3.6-02": ["MATEO","Mirip lumbung. Lumbung yang penuh, habis panen.","It looks like a granary. A full one, after the harvest."],
+  "3.6-03": ["SEKAR","Kalau tiga ini putus, dia jatuh karena beratnya sendiri. // Yang aku nggak ngerti, isinya apa, sih? Kenapa berat banget?","If these three go, it'll fall under its own weight. // What I don't get is, what's inside? Why is it so heavy?"],
+  "3.6-04": ["ZAINAB","Apa pun isinya, hari ini ia jatuh.","Whatever it is, it falls today."],
+  "3.6-05": ["COLE","Sebentar lagi ada tikungan sempit namanya Lubang Jarum. Miringkan jetnya. // Itu nama asli, Karam, bukan kiasan.","There's a tight one coming up called Needle's Eye. Tilt it. // That's its real name, Karam, not a figure of speech."],
+  "3.6-06": ["BAYU","Lubang Jarum. Paham, Bos.","Needle's Eye. Understood, boss."],
+  "3.6-07": ["HANA","Di belakang, enam. Mereka datang.","Six behind us. They're coming."],
+  "3.6-08": ["ZAINAB","Saya dan Hana yang menahan mereka. Kalian bertiga, terus!","Hana and I will hold them off. You three, keep going!"],
+  "3.6-09": ["MATEO","Mesinku habis. Kubukakan pintunya buat kalian. Lewat, lewat!","I'm losing my engine. Let me get the door for you boys. Go on, go on!"],
+  "3.6-10": ["COLE","Buat Danny. Buat Kano. Buat akademimu. Ayo, Karam, naik!","For Danny. For Kano. For your academy. Come on, Karam, climb!"],
+  "3.6-11": ["BAYU","Satu lagi... satu lagi...","One more... just one more..."],
+  "3.6-12": ["COLE","Dia jatuh! Ya Tuhan, dia JATUH! Kita bisa menang! Kalian dengar? Kita bisa MENANG!","It's down! Oh my God, it's DOWN! We can win this! You hear me? We can WIN!"],
+  "3.6-13": ["ZAINAB","Hari ini kita menang. Bersenang-senanglah. Kalian pantas mendapatkannya.","Today, we won. Go on, celebrate. You've earned it."],
+  "3.6-14": ["COLE","Waktu itu aku salah ngomong, dan aku salah soal kamu. // Kapan pun kamu bilang \"siap\", aku ikut.","I said it wrong back then, and I was wrong about you. // Anytime you say you're ready, I'm with you."],
+  "3.6-15": ["BAYU","Aku bakal bilang kalau aku nggak ngerti.","I'll tell you if I don't understand."],
+  "3.6-16": ["SEKAR","Kok ada sepatu di sini...?","What's a shoe doing out here...?"],
 } satisfies Record<string, [who: string, id: string, en: string]>
 export type Code = keyof typeof LINES
 /** baris dialog tiap cutscene, menurut urutan naskah */
@@ -303,4 +319,6 @@ export const SCENES: Record<string, Code[]> = {
   "3.4-tutup": ["3.4-11","3.4-12"],
   "3.5-buka": ["3.5-01","3.5-02","3.5-03"],
   "3.5-tutup": ["3.5-12","3.5-13","3.5-14","3.5-15"],
+  "3.6-buka": ["3.6-01","3.6-02","3.6-03","3.6-04"],
+  "3.6-tutup": ["3.6-13","3.6-14","3.6-15","3.6-16"],
 }

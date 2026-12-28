@@ -4,6 +4,12 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Misi 3.6 Lumbung
+- Penutup Fase 3 di Grand Canyon, dengan Walet serbu: menyusup di dasar ngarai, dikejar sambil tebingnya runtuh, lalu naik tegak lurus dan mematahkan tiga penopang.
+- Mateo membuka celah terakhir dan mendarat di tepi sungai. Lumbung jatuh ke gurun, dan ribuan lentera naik dari bangkainya.
+- Tiga kesempatan: jatuh pertama dan kedua langsung lanjut dari titik ulang.
+- Pembuka dan penutupnya masih berupa teks.
+
 ### Cutscene 3.3 dan 3.4, dan perapian Fase 3
 - Pembuka dan penutup 3.3 serta 3.4 bergerak, dalam dua bahasa. Tulisan di dalam gambarnya ikut bahasa yang dipilih.
 - Peta hasil 3.4 selalu tampil sebelum lanjut ke 3.5.
