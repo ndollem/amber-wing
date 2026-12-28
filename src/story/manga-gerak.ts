@@ -126,6 +126,12 @@ let ghost: HTMLElement | null = null
 export const holding = () => !!ghost
 export const melt = () => { const g = ghost; ghost = null; if (!g) return; requestAnimationFrame(() => requestAnimationFrame(() => g.classList.add('off'))); setTimeout(() => g.remove(), 1100) }
 
+/** tahan salinan gambar terakhir sebuah kanvas di atas permainan. stay = sampai adegan berikutnya menutupinya, kalau tidak langsung dilebur. Panggil tepat sesudah kanvasnya digambar */
+export function tahan(canvas: HTMLCanvasElement, root: HTMLElement, stay = false, cls = 'mg-gerak') {
+  const g = document.createElement('div'), c = document.createElement('canvas'); c.width = canvas.width; c.height = canvas.height; c.getContext('2d')!.drawImage(canvas, 0, 0); c.className = cls; c.style.cssText = canvas.style.cssText
+  ghost?.remove(); g.className = 'mg-ghost'; g.append(c); ghost = g; root.parentElement?.before(g); if (!stay) melt(); else setTimeout(() => { if (ghost === g) melt() }, 30000)
+}
+
 export async function showGerak({ root, signal, free, stay, strict, skip }: CutsceneHost, src: string) {
   // panggungnya tembus pandang sampai gambar pertama siap: yang terlihat selama menunggu adalah permainan yang berhenti, bukan layar hitam
   const stage = document.createElement('div'), text = document.createElement('p'), title = document.createElement('p'), wait = document.createElement('p')
@@ -153,8 +159,7 @@ export async function showGerak({ root, signal, free, stay, strict, skip }: Cuts
     clearTimeout(cover); hush(false); hiss(0); document.body.classList.remove('ms-manga')
     // salin gambar terakhir ke atas permainan, lalu lebur. Mesinnya baru dilepas sesudah itu
     if (!failed && !lost && canvas.width) try {
-      draw(); const g = document.createElement('div'), c = document.createElement('canvas'); c.width = canvas.width; c.height = canvas.height; c.getContext('2d')!.drawImage(canvas, 0, 0); c.className = 'mg-gerak'; c.style.cssText = canvas.style.cssText
-      ghost?.remove(); g.className = 'mg-ghost'; g.append(c); ghost = g; root.parentElement?.before(g); if (!stay) melt(); else setTimeout(() => { if (ghost === g) melt() }, 30000)
+      draw(); tahan(canvas, root, stay)
     } catch { /* tanpa peleburan */ }
     life.abort(); free3D(canvas); forgetImages(src, p)
   })

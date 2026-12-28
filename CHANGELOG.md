@@ -4,6 +4,11 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Close-up jet skuadron di pembuka 3.1
+- Sesudah para pilot dikenalkan, jet Zainab, Cole, Mateo, dan Hana tampil dari dekat selama 13 detik, lalu cerita berlanjut ke tenda pengarahan. Tanpa narasi, dan bisa dilewati.
+- Peralihannya melebur dari gambar ke gambar, tanpa layar hitam.
+- Dialog tenda sekarang selalu diputar sesudah close-up, juga di halaman utama yang masih memakai teks.
+
 ### Sayap Walet merapat di celah 3.1
 - Sayap luar Walet ketinggian terbentang di lembah dan saat menunggu, lalu merapat ke belakang ketika masuk celah, dan terbentang lagi sesudah keluar.
 - **Lebar tabrakannya sekarang sama dengan yang terlihat** di semua tingkat: 16 m ke tiap sisi saat terbentang, 7,5 m saat rapat.

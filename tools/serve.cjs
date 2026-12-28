@@ -1,5 +1,5 @@
 // Server statis kecil untuk dist/, dipakai alat uji (fetch audio tidak jalan lewat file://)
-const http = require('http'), fs = require('fs'), path = require('path'), root = path.join(__dirname, '../dist')
+const http = require('http'), fs = require('fs'), path = require('path'), root = path.resolve(__dirname, '..', process.env.AW_DIST || 'dist') // AW_DIST=dist-fase3-halaman untuk halaman Fase 3
 const type = { '.html': 'text/html', '.mp3': 'audio/mpeg' }
 module.exports = () => new Promise(ok => { const s = http.createServer((q, r) => {
   const f = path.join(root, path.normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname)).replace(/\/$/, '/index.html'))

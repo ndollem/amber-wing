@@ -4,7 +4,7 @@
 import { currentLang, onLang, setLang, t } from '../i18n'
 import { tombolKecil } from '../tombol'
 import { beep } from '../sound'
-import { LINES, SCENES } from './naskah.gen'
+import { LINES, SCENES, type Code } from './naskah.gen'
 import { spokenIn } from './ucapan'
 import { read } from './radio'
 
@@ -75,12 +75,13 @@ export function playCutscene(id: CutsceneId, layer: HTMLElement, life: AbortSign
   })
 }
 
-/** baris yang diucapkan di adegan lanjutannya: dilewati di versi teks kalau adegan lanjutan itu sudah ada */
-const LANJUTAN: Record<CutsceneId, { adegan: CutsceneId; baris: string[] }> = { '3.1-buka': { adegan: '3.1-tenda', baris: ['3.1-05', '3.1-06'] } }
+/** satu bagian naskah yang diputar sebagai dua adegan: baris ini diucapkan di adegan lanjutannya, bukan di pembukanya */
+const LANJUTAN: Record<CutsceneId, { dari: CutsceneId; baris: Code[] }> = { '3.1-tenda': { dari: '3.1-buka', baris: ['3.1-05', '3.1-06'] } }
+const barisDari = (id: CutsceneId): Code[] => LANJUTAN[id]?.baris ?? (SCENES[id] ?? []).filter(code => !Object.values(LANJUTAN).some(l => l.dari === id && l.baris.includes(code)))
 /** pengganti sementara: dialog naskah satu per satu, sentuh untuk lanjut */
 /** heard = kalimat yang sudah terdengar sebelum adegannya gagal di tengah jalan; tidak diulang */
 function standIn({ id, root, signal }: CutsceneHost, heard: string[] = []): Promise<void> {
-  const pages = (SCENES[id] ?? []).filter(code => !(LANJUTAN[id] && cutsceneReady(LANJUTAN[id].adegan) && LANJUTAN[id].baris.includes(code))).filter(code => !heard.length || !spokenIn(LINES[code][1], heard)).flatMap(code => read(code).parts.map((_, part) => ({ code, part })))
+  const pages = barisDari(id).filter(code => !heard.length || !spokenIn(LINES[code][1], heard)).flatMap(code => read(code).parts.map((_, part) => ({ code, part })))
   if (!pages.length) return Promise.resolve()
   return new Promise(done => {
     const el = (tag: string, cls: string) => { const n = document.createElement(tag); n.className = cls; root.appendChild(n); return n }

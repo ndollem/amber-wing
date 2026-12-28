@@ -510,7 +510,7 @@ Pilot lama yang menggeser terus-menerus hasilnya setara dengan sebelumnya, kecua
 ### Fase 3, misi 3.1 Siap (2026-12-27)
 **Yang dibuat.** `src/story/m31/` (`pass` aturan, `view` benda, `pilot`, `main`), `src/story/jalur.ts` (jalur untuk misi ngarai berikutnya), `src/story/skuadron.ts` (jet kawan, sementara), medan bersalju di `terrain.ts`. `tools/naskah.mjs` membaca naskah tiga lapis dan bisa mengambil satu misi saja: `node tools/naskah.mjs 1 2 3.1`. Gambar: `docs/misi/3.1.webp`.
 
-**Tempat cutscene.** `3.1-buka`, `3.1-tenda` (diputar sesudah pembuka kalau bahannya sudah ada, `AFTER` di `missions.ts`), dan `3.1-tutup`. Selama belum ada, dialog pembuka dan tenda tampil sebagai teks di `3.1-buka`.
+**Tempat cutscene.** `3.1-buka`, `3.1-jet` lalu `3.1-tenda` (menyusul pembuka, `AFTER` di `missions.ts`), dan `3.1-tutup`. Selama belum ada bahannya, pembuka dan tenda tampil sebagai teks, masing-masing di tempatnya (`LANJUTAN` di `cutscene.ts`).
 
 **Diuji.** Pilot uji delapan kebiasaan di tiga tingkat, 8 kali tiap pasang: Kadet selalu sampai; jempol di Pilot 8 dari 8 dan di Ace 7 dari 8. Sentuhan, menunggu tanpa menyentuh layar, tamat, dan layar 800x280 serta 740x235. Di browser uji 67 milidetik per gambar, sedangkan 2.3 83.
 
@@ -587,3 +587,8 @@ Pilot lama yang menggeser terus-menerus hasilnya setara dengan sebelumnya, kecua
 Dipasang sesuai keputusan pemilik game: ke belakang, tidak ke atas. `Pass.rapat` mengatur kapan, `Pass.wing` lebar tabrakannya. Pengali `wing` per tingkat tidak dipakai lagi di 3.1.
 
 **Diuji.** Pilot `rapi` lolos tanpa senggolan di ketiga tingkat; `tegak` (tidak pernah miring) selalu tersenggol di celah miring. Jempol 8 dari 8 di Kadet dan Pilot, 6 dari 8 di Ace.
+
+### Close-up jet di pembuka 3.1 (2026-12-28)
+Urutannya `3.1-buka`, `3.1-jet`, `3.1-tenda`, dari `pembuka()` di `src/story/main.ts`. Gambar terakhir tiap adegan ditahan (`tahan()` di `manga-gerak.ts`) sampai adegan berikutnya menutupinya. Kalau `3.1-buka` versi bergerak dipasang nanti, tidak ada yang perlu diubah.
+
+**Diuji.** `tools/uji-skuadron.cjs` dalam tiga keadaan: halaman utama (teks), halaman Fase 3, dan pembuka bergerak tiruan. `3.3-alap` belum disambungkan.

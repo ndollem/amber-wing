@@ -328,7 +328,7 @@ canvas.hg-sheet { position: absolute; inset: 0; width: 100%; height: 100%; image
 .mode-cerita.ms-topan.ms-fly :is(#hp, #bank, #brake) { display: none } .ms-topan .ms-bandul { top: 30px } .ms-hitung { position: absolute; left: 12px; top: 48px; font-size: 13px; font-weight: 700; text-shadow: 1px 1px #1c1e39, -1px -1px #1c1e39 } .ms-hitung[hidden] { display: none }
 .ms-card.uji { border-style: dashed }
 /* close-up pesawat */
-.cs-root.dk { background: #0d0c18 } .dk-gambar { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated } .cs-root.dk::after { content: ''; position: absolute; inset: 0; background: #0d0c18; opacity: var(--gelap, 0); pointer-events: none }
+.mode-cerita .cs-root.dk { background: none } .dk-gambar { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; opacity: 0; transition: opacity .6s ease-in-out } .dk-gambar.on { opacity: 1 }
 .dk-nama { position: absolute; left: max(24px, env(safe-area-inset-left)); bottom: 26px; margin: 0; padding: 6px 16px 7px 14px; font-size: 24px; font-weight: 700; color: #fff6e6; background: #1c1e39e0; border-left: 6px solid var(--who, #ffd766); opacity: 0; transform: translateX(-18px); transition: opacity .25s, transform .25s } .dk-nama.on { opacity: 1; transform: none }
 
 /* tautan ke halaman kedua: sama dengan tombol */

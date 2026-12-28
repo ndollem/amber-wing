@@ -1,5 +1,5 @@
 // Close-up pesawat dari model game: kamera rendah dan dekat, lalu pesawatnya terlihat utuh. Adegan tersendiri di atas lautan awan, diputar lewat playCutscene seperti adegan lain.
-// '3.1-jet' = empat jet skuadron sesudah pilotnya dikenalkan. '3.3-alap' = Alap Mk II di awal misi 3.3. Keduanya belum disambungkan ke misi.
+// '3.1-jet' = empat jet skuadron sesudah pilotnya dikenalkan. Diputar sesudah pembuka 3.1 (AFTER di missions.ts). '3.3-alap' = Alap Mk II di awal misi 3.3, belum disambungkan ke misi.
 import * as THREE from 'three'
 import { COMMON, FRAG, c, type Uniforms } from '../glsl'
 import { currentLang, onLang } from '../i18n'
@@ -14,6 +14,7 @@ import { beep, flyby } from '../sound'
 import { makeDeck } from './clouds'
 import { box, toon, type Part } from './toon'
 import { ADEGAN, type CutsceneHost } from './cutscene'
+import { melt, tahan } from './manga-gerak'
 import { WHO } from './radio'
 
 type P3 = [number, number, number]
@@ -56,30 +57,34 @@ function geladak(scene: THREE.Scene, u: Uniforms, y: number) {
   const m = toon(scene, u, p); m.frustumCulled = false
 }
 
-function putar({ id, root, signal }: CutsceneHost): Promise<void> {
+async function putar({ id, root, signal, stay }: CutsceneHost): Promise<void> {
   const cv = document.createElement('canvas'), nama = document.createElement('p'), q = new URLSearchParams(location.search), diam = q.has('detik') ? Number(q.get('detik')) : -1; cv.className = 'dk-gambar'; nama.className = 'dk-nama'; root.classList.add('dk'); root.append(cv, nama)
-  const gl = new THREE.WebGLRenderer({ canvas: cv, antialias: false }), selesai = () => { document.body.classList.remove('ms-manga'); gl.dispose(); gl.forceContextLoss(); dispatchEvent(new Event('resize')) } // ukuran garis tepi dipakai bersama dengan game
-  document.body.classList.add('ms-manga') // dunia misi di baliknya berhenti digambar
+  const gl = new THREE.WebGLRenderer({ canvas: cv, antialias: false }); let tutup = 0, akhir = () => {}; const selesai = () => { clearTimeout(tutup); document.body.classList.remove('ms-manga'); try { akhir() } catch { /* tanpa peleburan */ } gl.dispose(); gl.forceContextLoss(); dispatchEvent(new Event('resize')) } // ukuran garis tepi dipakai bersama dengan game
   signal.addEventListener('abort', selesai)
   const { U } = panggung(), scene = new THREE.Scene(), eye = new THREE.PerspectiveCamera(40, 2, 0.5, 14000), LAUT = 420, diGeladak = BIDIKAN[id].some(b => b.geladak), awan = senja(() => { makeSky(scene, U); if (diGeladak) { geladak(scene, U, LAUT - 3.25); return () => {} } return makeDeck(scene, U, LAUT - 260) })
   const jets = senja(() => BIDIKAN[id].map(b => { const j = makeJet(scene, U, b.r); j.group.scale.setScalar(1); j.reticle.visible = j.trail.visible = false; j.u.uInti.value = 0.42; j.u.uBurn.value = 0.35; for (const m of j.group.children) if (m.renderOrder === 3 || (b.geladak && (m as THREE.Mesh).geometry?.type === 'LatheGeometry')) m.visible = false; j.group.visible = false; return { j, g: b.r.gerak ? gerakAlap2(j.group) : null } }))
   const ukur = () => { const w = Math.min(760, Math.max(480, Math.round((innerWidth * (devicePixelRatio || 1)) / Math.max(1, Math.round((innerWidth * (devicePixelRatio || 1)) / 640))))), h = Math.round((w * innerHeight) / innerWidth); gl.setPixelRatio(1); gl.setSize(w, h, false); RES.set(w, h); eye.aspect = w / h; eye.updateProjectionMatrix() }; ukur(); addEventListener('resize', ukur, { signal })
   let at = -1; const tulis = () => { if (BIDIKAN[id][at]) nama.textContent = BIDIKAN[id][at].nama[currentLang() === 'id' ? 0 : 1] }; onLang(tulis, signal)
-  const kam = new THREE.Vector3(), arah = new THREE.Vector3(), pusat = new THREE.Vector3(), total = lama(id)
+  const kam = new THREE.Vector3(), arah = new THREE.Vector3(), pusat = new THREE.Vector3(), total = lama(id); let jalan = false
   function gambar(t: number) {
     let i = 0, u = t; while (i < BIDIKAN[id].length - 1 && u >= BIDIKAN[id][i].lama) u -= BIDIKAN[id][i++].lama; const b = BIDIKAN[id][i]
-    if (i !== at) { if (at >= 0 && diam < 0) flyby(); at = i; nama.style.setProperty('--who', b.warna); tulis(); jets.forEach((k, n) => { k.j.group.visible = n === i }) }
+    if (i !== at) { if (at >= 0 && jalan) flyby(); at = i; nama.style.setProperty('--who', b.warna); tulis(); jets.forEach((k, n) => { k.j.group.visible = n === i }) }
     const { j, g } = jets[i], m = b.miring ?? [0, 0]; if (b.geladak) pusat.set(600, LAUT, 9000); else pusat.set(600, LAUT + Math.sin(t * 0.9) * 0.25, 9000 - t * 95); j.group.position.copy(pusat); j.group.rotation.set(0, 0, 0); if (!b.geladak) j.group.rotation.set(0.015 * Math.sin(t * 0.7), 0, m[0] + (m[1] - m[0]) * naik(0.9, b.lama * 0.75, u) + 0.012 * Math.sin(t * 1.3)); U.uTime.value = 40 + t
-    if (g && b.gerak) { const k = b.gerak(u); g.set(k.sayap, k.nyala, k.lipat, 1) } nama.classList.toggle('on', u > b.tulis)
+    if (g && b.gerak) { const k = b.gerak(u); g.set(k.sayap, k.nyala, k.lipat, 1) } nama.classList.toggle('on', u > b.tulis && (diam >= 0 || total - t > 0.4))
     jalur(b.kamera, u, 1, kam).add(pusat); jalur(b.kamera, u, 2, arah).add(pusat); eye.position.copy(kam); const sempit = Math.max(1, 1.5 / eye.aspect); if (sempit > 1) eye.position.sub(arah).multiplyScalar(sempit).add(arah); eye.lookAt(arah); eye.updateMatrixWorld(); U.uCam.value.copy(eye.position); awan(eye.position); gl.render(scene, eye)
   }
-  if (diam >= 0) { gambar(diam); cv.addEventListener('detik', e => gambar((e as CustomEvent<number>).detail)); /* untuk merekam: node tools/rekam-dekat.cjs */ document.body.dataset.ready = JSON.stringify({ tris: gl.info.render.triangles, calls: gl.info.render.calls }); return new Promise(() => {}) }
-  return new Promise(done => {
+  if (diam >= 0) { cv.style.transition = 'none'; cv.classList.add('on'); gambar(diam); cv.addEventListener('detik', e => gambar((e as CustomEvent<number>).detail)); /* untuk merekam: node tools/rekam-dekat.cjs */ document.body.dataset.ready = JSON.stringify({ tris: gl.info.render.triangles, calls: gl.info.render.calls }); return new Promise(() => {}) }
+  // setiap pesawat digambar sekali selagi kanvasnya masih tembus pandang, supaya pergantiannya tidak tersendat
+  let mulai = 0; const awal = BIDIKAN[id].map(b => { const m = mulai; mulai += b.lama; return m }); for (const m of awal.reverse()) gambar(m)
+  let kini = 0; akhir = () => { if (gl.getContext().isContextLost()) return; gambar(kini); tahan(cv, root, stay, 'dk-gambar on') }
+  // masuk dengan melebur di atas gambar sebelumnya; sesudah tertutup penuh, dunia misi di baliknya berhenti digambar
+  requestAnimationFrame(() => cv.classList.add('on')); tutup = window.setTimeout(() => { document.body.classList.add('ms-manga'); melt() }, 650); jalan = true
+  return new Promise((done, gagal) => {
     let t = 0, last = performance.now(), pernah = false;
     requestAnimationFrame(function tick(now) {
       if (signal.aborted) return; const dt = document.hidden || tertahan() ? 0 : Math.min(0.1, (now - last) / 1000); last = now; t += dt; if (!pernah) { pernah = true; if (!diGeladak) flyby() }
       if (id === '3.3-alap' && t - dt < 5.7 && t >= 5.7) beep(330, 1.2, 0.03, 990) // pelatnya menyala
-      gambar(Math.min(t, total - 0.001)); root.style.setProperty('--gelap', Math.max(0, 1 - t / 0.35, 1 - (total - t) / 0.35).toFixed(2)); root.dataset.t = t.toFixed(2); if (t >= total) done(); else requestAnimationFrame(tick)
+      try { gambar(kini = Math.min(t, total - 0.001)) } catch (e) { return gagal(e) } root.dataset.t = t.toFixed(2); if (t >= total) done(); else requestAnimationFrame(tick)
     })
   })
 }
