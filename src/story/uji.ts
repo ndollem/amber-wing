@@ -35,6 +35,8 @@ import { FROM as F31, Pass, pass } from './m31/pass'
 import { HABITS as H31, makePilot as pilot31 } from './m31/pilot'
 import { FROM as F32, Tow, fjord } from './m32/fjord'
 import { GATES as G33, HABITS as H33, Topan, makePilot as pilot33, sea } from './m33/topan'
+import { Badai, FROM as F33, HABITS as HB, makePilot as pilotB } from './m33/badai'
+import { pantai } from './m33/pantai'
 import { HABITS as H32, makePilot as pilot32 } from './m32/pilot'
 import { HABITS as H24, makePilot as pilot24 } from './m24/pilot'
 import { Hold } from './m24/hold'
@@ -268,6 +270,14 @@ console.log('3.2: fjord malam, bangkai di kabel 44 m, tujuh karang')
 for (const level of LEVELS) for (const [name, habit] of Object.entries(H32)) {
   const runs = Array.from({ length: 8 }, (_, k) => { const e = new Tow(level), p = pilot32(e, habit, () => e.swing(), k + 1); let fails = 0, all = 0; for (let i = 0; i < 60 * 600 && e.phase !== 'selesai' && fails < 8; i++) { e.step(1 / 60, p(1 / 60)); all += 1 / 60; if (e.phase === 'putus' && e.t > 1.5) { fails++; e.reset(level, e.checkpoint) } } return { ok: e.phase === 'selesai', fails, all, knocks: e.knocks, taken: e.taken } }), ok = runs.filter(r => r.ok).length
   console.log(level === 'kadet' && ok < 8 ? 'GAGAL' : '     ', '3.2', pad(level, 6), pad(name, 7), `sampai ${ok}/8`, ' lama', avg(runs.map(r => r.all)).toFixed(0), ' gagal', avg(runs.map(r => r.fails)).toFixed(1), ' beban membentur', avg(runs.map(r => r.knocks)).toFixed(1), ' kena', avg(runs.map(r => r.taken)).toFixed(1))
+}
+
+buildWorld(pantai, () => true)
+console.log('3.3: menembus topan, lima feri dijaga, lalu kereta dikawal')
+{ const bad: string[] = []; for (const level of LEVELS) for (let from = 0; from < F33.length; from++) { const e = new Badai(level); e.reset(level, from); for (let i = 0; i < 180; i++) e.step(1 / 60, { x: 0, y: 0, ax: 0, ay: 0, burner: false, top: false, cockpit: false }); if (!e.flying || e.hits > 1) bad.push(`${level}/${from}`) } console.log(bad.length ? 'GAGAL' : 'OK   ', '3.3 mengulang dari tiap titik bertahan 3 detik tanpa disentuh', bad.join(' ')) }
+for (const level of LEVELS) for (const [name, habit] of Object.entries(HB)) {
+  const runs = Array.from({ length: 8 }, (_, k) => { const e = new Badai(level), p = pilotB(e, habit, { roll: () => { if (e.f.roll()) e.rolled() }, fire: () => e.fire() }, k + 1); let fails = 0, omen = 0, baik = true; e.on.omen = () => { omen = e.time }; e.on.wave = () => { if (e.time - omen < 1.3 || e.time - omen > 1.8) baik = false }; for (let i = 0; i < 60 * 900 && e.phase !== 'selesai' && fails < 6; i++) { e.step(1 / 60, p(1 / 60)); if ((e.phase === 'gagal' || e.phase === 'terbungkus') && e.t > 1.5) { fails++; e.reset(level, e.checkpoint) } } return { ok: e.phase === 'selesai', fails, baik, h: e.harborMax, t: e.trainMax, hits: e.hits } }), ok = runs.filter(r => r.ok).length
+  const salah = runs.some(r => !r.baik) || (level === 'kadet' && !['tinggi', 'diam'].includes(name) && ok < 8) || (['tinggi', 'diam'].includes(name) && ok > 0); console.log(salah ? 'GAGAL' : '     ', '3.3', pad(level, 6), pad(name, 7), `tamat ${ok}/8`, ' gagal', avg(runs.map(r => r.fails)).toFixed(1), ' pelabuhan', avg(runs.map(r => r.h)).toFixed(2), ' kereta', avg(runs.map(r => r.t)).toFixed(2), ' kena', avg(runs.map(r => r.hits)).toFixed(1))
 }
 
 buildWorld(sea, () => true)

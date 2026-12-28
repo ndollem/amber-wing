@@ -341,3 +341,6 @@ canvas.hg-sheet { position: absolute; inset: 0; width: 100%; height: 100%; image
 /* tombol lewati di film pendek akhir misi */
 .ms-lewati { position: fixed; right: max(10px, env(safe-area-inset-right)); top: 10px; z-index: 6; width: 54px; height: 54px; padding: 0; color: #fff6e6 } .ms-lewati[hidden] { display: none }
 body:has(#ms-cut.on) .ms-lewati { display: none } /* cutscene punya tombol lewatinya sendiri */
+/* 3.3: meter tugas di kiri atas, angin di bawahnya. Penanda musuh yang sedang membungkus lebih mencolok */
+.mode-cerita.ms-badai .ms-bandul { top: 118px } .mode-cerita.ms-badai .ms-foe.kerja { width: 14px; height: 14px; border-color: #ffb03a; background: #ffb03a }
+.mode-cerita.ms-badai .ms-bandul[hidden] { display: none }

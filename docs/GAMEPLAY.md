@@ -542,6 +542,31 @@ Tiga babak: **fjord berkarang**, **musuh**, lalu **jalan ke Meridian**. Angka di
 - Titik ulang: kedatangan musuh, dan jalan ke Meridian.
 - Alamat uji: `?misi=3.2&langsung=1&dari=1`, `&jarak=2900`, `&tembak=0.6`, `&ayun=0.8`, atau `&akhir=3` membekukan gambar. Rekaman: `tools/rekam-misi.cjs`.
 
+### 3.3 Topan
+Empat bagian: **tembus badai**, **di atas awan**, **pelabuhan**, lalu **kereta**. Aturan di `src/story/m33/badai.ts`, dunia di `pantai.ts`, angka per tingkat di kolom `badai` `src/difficulty.ts` (di atas nilai `haul` dan `topan`).
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Kena sampai terbungkus | 5 | 5 | 5 |
+| Angin (m/detik) | 34 | 48 | 62 |
+| Jeda petir (detik) | 4 | 2,7 | 2,1 |
+| Kapal per serangan di pelabuhan | 1 sampai 3 | 2 sampai 4 | 3 sampai 4 |
+| Kapal per serangan di kereta | 1 sampai 3 | 2 sampai 3 | 3 sampai 4 |
+| Bagian terbungkus tiap detik per kapal | 1,3% | 1,25% | 1,15% |
+| Satu misil kembali setelah (detik) | 3,2 | 3,4 | 3,4 |
+| Jeda bantuan Hana (detik) | 11 | 12 | 13 |
+
+- **Petir** (`SAMBAR`): lingkaran di air dan tiang cahaya 1,7 detik lebih dulu, lalu menyambar dari awan sampai ke laut. Tingginya tidak menolong; membelok menolong. Ada di awal dan saat kereta menyeberangi teluk.
+- **Naik**: sesudah 17 detik jet dibantu naik menembus awan. Tanpa disentuh pun ceritanya jalan terus.
+- **Mata topan** (`MATA`): lingkaran 560 m tanpa angin yang bergeser mengitari pelabuhan. Di luarnya angin berputar, makin jauh makin kencang. Selama menjaga, awan menekan jet turun di atas 330 m.
+- **Kapal pembungkus** menurunkan sulur 3 detik sebelum mulai membungkus. **Kapal pengejar** menembak pemain dengan cincin.
+- **Firasat**: satu kilatan di sayap, 1,5 detik sebelum tiap serangan.
+- **Pelabuhan**: lima feri, satu tiap 17 detik. Penuh terbungkus = gagal.
+- **Desa**: penandanya muncul di tengah babak. Terbang ke sana membuat Hana meminta pemain kembali, dan jet dibelokkan pulang.
+- **Kereta** 78 m/detik; angin dari laut paling kencang di dua jembatan. Penuh terbungkus = ulang dari kereta. Di 1,1 km terakhir lembah di utara menyala.
+- **Bintang**: kereta tidak tersentuh, dan pelabuhan tidak pernah separuh terbungkus.
+- Alamat uji: `?misi=3.3&langsung=1&dari=1` (2 = kereta). `&sejak=20`, `&petir=1`, `&atas=3`, `&kilat=0.5`, `&tembak=0.6`, atau `&akhir=1` membekukan gambar.
+
 ### Alap Mk II (tempat uji berangin, dipakai misi 3.3 nanti)
 Angka rasanya di `ALAP2_RASA` `src/story/m33/topan.ts`, anginnya di kolom `topan` `src/difficulty.ts`.
 

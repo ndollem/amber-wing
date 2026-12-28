@@ -36,10 +36,11 @@ export function makePuffs(scene: THREE.Scene, uniforms: Uniforms, max: number, p
 }
 
 /** lapisan awan setinggi y: langit-langit gelap dari bawah, lautan awan keemasan dari atas */
-export function makeDeck(scene: THREE.Scene, uniforms: Uniforms, y: number) {
+/** lubang = mata topan: x, z, jari-jari; awannya tidak ada di sana */
+export function makeDeck(scene: THREE.Scene, uniforms: Uniforms, y: number, lubang?: { value: THREE.Vector3 }) {
   const geo = new THREE.PlaneGeometry(15000, 15000, 110, 110).rotateX(-Math.PI / 2)
   const mat = (below: boolean) => new THREE.ShaderMaterial({
-    glslVersion: THREE.GLSL3, uniforms, side: below ? THREE.BackSide : THREE.FrontSide,
+    glslVersion: THREE.GLSL3, uniforms: lubang ? { ...uniforms, uLubang: lubang } : uniforms, side: below ? THREE.BackSide : THREE.FrontSide,
     vertexShader: COMMON + /* glsl */ `
     out vec3 wp; out float h;
     float lump(vec2 p){ return textureLod(uBrush, p / 5200.0, 1.0).g * 1.3 + textureLod(uBrush, p / 1500.0 + 0.3, 1.0).b * 0.55; }
@@ -47,8 +48,9 @@ export function makeDeck(scene: THREE.Scene, uniforms: Uniforms, y: number) {
       vec2 g = floor(uCam.xz / 136.36) * 136.36; wp = position + vec3(g.x, ${y.toFixed(1)}, g.y); h = lump(wp.xz + uTime * 6.0) - 0.92; wp.y += h * ${below ? '-90.0' : '190.0'}; gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0);
     }`,
     fragmentShader: COMMON + FRAG + /* glsl */ `
-    in vec3 wp; in float h; out vec4 o;
+    in vec3 wp; in float h; out vec4 o; ${lubang ? 'uniform vec3 uLubang;' : ''}
     void main(){
+      ${lubang ? 'float mata = length(wp.xz - uLubang.xy) - uLubang.z + (texture(uBrush, wp.xz / 900.0).g - 0.5) * 320.0; if (mata < 0.0) discard;' : ''}
       vec3 n = normalize(cross(dFdx(wp), dFdy(wp))); if (n.y * ${below ? '-1.0' : '1.0'} < 0.0) n = -n;
       vec4 b = texture(uBrush, wp.xz / 640.0), b2 = texture(uBrush, wp.zx / 210.0); float t;
       ${below ? `t = 1.0 + h * 2.6 + (b.g - 0.5) * 2.4 + (b2.b - 0.5) * 1.2; vec3 col = ramp(${c('#4a3f55')}, ${c('#6d5d70')}, ${c('#94808a')}, ${c('#bba39c')}, t);`

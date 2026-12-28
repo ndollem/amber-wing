@@ -1,5 +1,5 @@
 // Close-up pesawat dari model game: kamera rendah dan dekat, lalu pesawatnya terlihat utuh. Adegan tersendiri di atas lautan awan, diputar lewat playCutscene seperti adegan lain.
-// '3.1-jet' = empat jet skuadron sesudah pilotnya dikenalkan. Diputar sesudah pembuka 3.1 (AFTER di missions.ts). '3.3-alap' = Alap Mk II di awal misi 3.3, belum disambungkan ke misi.
+// '3.1-jet' = empat jet skuadron sesudah pilotnya dikenalkan. Diputar sesudah pembuka 3.1 (AFTER di missions.ts). '3.3-alap' = Alap Mk II, sesudah pembuka 3.3.
 import * as THREE from 'three'
 import { COMMON, FRAG, c, hot, type Uniforms } from '../glsl'
 import { currentLang, onLang } from '../i18n'

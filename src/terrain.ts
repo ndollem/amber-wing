@@ -8,8 +8,9 @@ let dune = 0, ash: { x: number; z: number; r: number } | null = null
 export const setDune = (h: number, area: typeof ash = null) => { dune = h; ash = area }
 
 /** celah pegunungan salju (Fase 3): tanah landai bersalju, dinding batu bergurat salju */
-let snow = false
-export const setSnow = (on: boolean) => { snow = on }
+let snow = false, saljuDari = -99
+/** dari = hanya di atas ketinggian ini (m) */
+export const setSnow = (on: boolean, dari = -99) => { snow = on; saljuDari = dari }
 
 const terrainMat = (uniforms: Uniforms) => new THREE.ShaderMaterial({
   glslVersion: THREE.GLSL3, uniforms,
@@ -56,7 +57,7 @@ const terrainMat = (uniforms: Uniforms) => new THREE.ShaderMaterial({
     ${ash ? `if (steep >= 0.79 && distance(wp.xz, vec2(${ash.x.toFixed(1)}, ${ash.z.toFixed(1)})) < ${ash.r.toFixed(1)} + (b2.g - 0.5) * 500.0) col = ramp(${c('#463f5c')}, ${c('#6a5d74')}, ${c('#9a8488')}, ${c('#cfae97')}, lit * 2.7 + 0.2 + (b.r - 0.5) * 1.3 + (b2.r - 0.5) * 0.9);
     ` : ''}if (wp.y < 5.5 + rough * 5.0) col = sand;${dune ? `
     if (wp.y < ${dune.toFixed(1)} + (b2.r - 0.5) * 40.0 && steep > 0.8) { float w = sin((wp.x * 0.8 + wp.z * 0.35 + b2.g * 260.0) * 0.16); col = ramp(${c('#5a5168')}, ${c('#83758a')}, ${c('#b59d9c')}, ${c('#e6c7a6')}, lit * 2.6 + 0.35 + w * 0.28 * smoothstep(1400.0, 200.0, dist) + (b.r - 0.5) * 0.9 + (b2.g - 0.5) * 1.4); }` : ''}
-    ${snow ? `{ // salju menempel di yang landai dan di undakan batu; bayangannya lembayung, sisi terangnya hangat
+    ${snow ? `${saljuDari > 0 ? `if (wp.y > ${saljuDari.toFixed(1)} + (b.g - 0.5) * 260.0) ` : ''}{ // salju menempel di yang landai dan di undakan batu; bayangannya lembayung, sisi terangnya hangat
       vec3 salju = ramp(${c('#6b6796')}, ${c('#a49fc6')}, ${c('#e3d8e2')}, ${c('#fff4e2')}, lit * 2.9 + (b.r - 0.5) * 0.7 + (b2.g - 0.5) * 0.8 + 0.35);
       float garis = textureLod(uBrush, vec2(ruv.x / 210.0, wp.y / 46.0), 0.0).g + (b2.r - 0.5) * 0.3; bool nempel = steep > 0.62 || garis > 0.6 + 0.10 * smoothstep(0.62, 0.25, n.y);
       col = nempel ? salju : ramp(${c('#3d3a60')}, ${c('#5b5580')}, ${c('#8a7f9e')}, ${c('#c9b3b2')}, lit * 2.0 + (st - 0.5) * 2.2 + 0.4);

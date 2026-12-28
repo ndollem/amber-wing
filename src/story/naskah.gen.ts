@@ -232,6 +232,17 @@ export const LINES = {
   "3.2-11": ["BAYU","Ya lihat cincinnya. Yang mengecil itu. Yang di HUD.","The ring, of course. The one that shrinks. On the HUD."],
   "3.2-12": ["SEKAR","Cincin apa? Aku yang memasang HUD-mu, Yu. // Di situ nggak pernah ada cincin.","What ring? I built your HUD, Bayu. // There has never been a ring on it."],
   "3.2-13": ["SOLHEIM","Kerja bagus. Selebihnya diurus Direktorat. // Dan semua yang kalian lihat malam ini, tidak pernah kalian lihat.","Good work. The Directorate will take it from here. // And whatever you saw tonight, you did not see."],
+  "3.3-01": ["SOLHEIM","Pesawat kita cukup untuk membela satu tempat. Pelabuhan. // Lembah di utara harus bertahan sendiri.","We have enough aircraft to defend one place. The harbor. // The valley to the north will have to manage alone."],
+  "3.3-02": ["ZAINAB","Hana. Kamu kenal lembah itu?","Hana. Do you know that valley?"],
+  "3.3-03": ["HANA","Nenek saya tinggal di sana. // Tetapi saya memahami perintahnya.","My grandmother lives there. // But I understand the order."],
+  "3.3-04": ["COLE","Ya sudah, kalau dia sendiri nggak keberatan, kita jalan.","Well, if she's fine with it, let's roll."],
+  "3.3-05": ["MATEO","Lihat itu. Indah sekali, dan jahat sekali.","Look at that. So beautiful, and so cruel."],
+  "3.3-06": ["BAYU","Hana, desamu cuma empat menit dari sini. Aku bisa ke sana sebentar.","Hana, your village is only four minutes away. I could make a quick run."],
+  "3.3-07": ["HANA","Dalam empat menit, empat ratus anak bisa naik kapal di pelabuhan. // Kembalilah ke posisi, Karam. Saya mohon.","In four minutes, four hundred children can board at the harbor. // Return to your post, Karam. Please."],
+  "3.3-08": ["COLE","Pelabuhan aman! Tinggal keretanya. Kerja bagus, Shiro, kamu nggak meleset sekali pun!","Harbor's clear! Just the train now. Nice shooting, Shiro, you didn't miss once!"],
+  "3.3-09": ["HANA","Pengawalan kereta dilanjutkan.","Continuing train escort."],
+  "3.3-10": ["COLE","Dia nggak bilang apa-apa. Kukira dia setuju.","She didn't say anything. I thought she was okay with it."],
+  "3.3-11": ["ZAINAB","Diam bukan berarti setuju, Cole.","Silence isn't consent, Cole."],
 } satisfies Record<string, [who: string, id: string, en: string]>
 export type Code = keyof typeof LINES
 /** baris dialog tiap cutscene, menurut urutan naskah */
@@ -259,4 +270,6 @@ export const SCENES: Record<string, Code[]> = {
   "3.1-tutup": ["3.1-13","3.1-14","3.1-15","3.1-16"],
   "3.2-buka": ["3.2-01","3.2-02"],
   "3.2-tutup": ["3.2-10","3.2-11","3.2-12","3.2-13"],
+  "3.3-buka": ["3.3-01","3.3-02","3.3-03","3.3-04"],
+  "3.3-tutup": ["3.3-10","3.3-11"],
 }

@@ -12,7 +12,8 @@ import { utuh, type Rancangan } from './fase3/alat'
 import { RAJAWALI } from './fase3/besar'
 import { CAMAR } from './fase3/camar'
 import { SKUADRON } from './fase3/skuadron'
-import { ALAP2, gerakAlap2 } from './fase3/alap2'
+import { ALAP2, ALAP2_POLOS, gerakAlap2 } from './fase3/alap2'
+import { progress } from '../story/save'
 import { WALET_OBAT, WALET_SERBU, gerakWalet } from './fase3/walet3'
 
 export type Model = { root: THREE.Group; tick?: (t: number) => void }
@@ -44,7 +45,8 @@ function build() {
   /** sayap luarnya merapat ke belakang, lalu terbentang lagi */
   function walet(): Model { const m = jet(WALET_OBAT), g = gerakWalet(m.root.children[0].userData.gerak); return { root: m.root, tick: t => g.set(Math.min(1, Math.max(0, 0.5 - 0.9 * Math.cos(t * 0.6)))) } }
   /** di Hanggar sayapnya bergerak pelan, supaya cirinya terlihat */
-  function alap2(): Model { const m = jet(ALAP2), g = gerakAlap2(m.root.children[0]); return { root: m.root, tick: t => g.set(0.5 - 0.5 * Math.cos(t * 0.7), 0) } }
+  /** pelat asingnya dilepas Direktorat sesudah misi 3.3 */
+  function alap2(): Model { const m = jet(progress('3.3') ? ALAP2_POLOS : ALAP2), g = gerakAlap2(m.root.children[0]); return { root: m.root, tick: t => g.set(0.5 - 0.5 * Math.cos(t * 0.7), 0) } }
   /** baling-balingnya berputar pelan, dan mesinnya menengadah lalu mendatar */
   function camar(): Model { const m = jet(CAMAR), n = m.root.children[0].userData.gerak as Record<'uTegak' | 'uPutar', { value: number }>; return { root: m.root, tick: t => { n.uTegak.value = Math.min(1, Math.max(0, 0.5 - 0.8 * Math.cos(t * 0.6))); n.uPutar.value = (t * 5) % (Math.PI * 2) } } }
   function angkut(band: string): Model { const h = hauler(new THREE.Scene(), U, band); h.root.removeFromParent(); const g = geoOf(USULAN.angkut), root = center(h.root, g, 1); return { root, tick: t => h.props.forEach((p, i) => { p.rotation.z = t * 9 + i }) } }

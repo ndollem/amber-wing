@@ -611,3 +611,12 @@ Gambar, asap, putaran, dan durasi close-up sudah disetujui pemilik game dan tida
 Dari cabang manga, commit aa4e01a: `3.0-surat`, `3.1-buka`, `3.1-tutup`, `3.2-tutup`. Surat diputar sebelum pembuka 3.1 lewat `BEFORE` di `missions.ts`. Naskah surat tidak punya versi teks, jadi di halaman utama ia dilewati (`adaAdegan()`).
 
 Halaman Fase 3 sekarang 79 MB dari batas 268 MB, tanpa penurunan mutu. **Diuji** dengan `tools/uji-skuadron.cjs` (teks, fase3, ulang, tamat31, tamat32) dan `AW_DIST=dist-fase3-halaman node tools/suara.cjs id|en`, yang memutar tiap cutscene sampai habis.
+
+### Misi 3.3 Topan (2026-12-28)
+**Yang dibuat.** `src/story/m33/badai.ts`, `pantai.ts`, `pemandangan.ts`, `main.ts`. Tempat uji (`uji.ts`, `topan.ts`) tetap ada di kartu UJI.
+
+**Pilihan yang tidak ada di naskah.** Kereta yang terbungkus penuh juga berarti gagal, dengan ulang dari kereta. Bintang ketiga: pelabuhan tidak pernah separuh terbungkus. Petir ditambahkan supaya babak pertama menantang di semua ketinggian.
+
+**Cutscene.** `3.3-buka` dan `3.3-tutup` masih teks. Close-up `3.3-alap` ada di `AFTER` (`missions.ts`); halaman manganya nanti cukup menggantikan namanya di sana.
+
+**Diuji.** Pilot jempol: Kadet dan Pilot 8 dari 8, Ace sebagian kecil. Pilot `tinggi` tidak pernah tamat. Bagian `badai` dan `badaiTamat` di `tools/misi.cjs`. Di browser uji pelabuhannya sedikit lebih berat daripada 2.4.
