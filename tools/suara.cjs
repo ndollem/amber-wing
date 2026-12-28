@@ -1,6 +1,6 @@
 // Uji narator dua bahasa: node tools/suara.cjs <id|en> [adegan ...]. Tiap cutscene diputar sampai habis di browser, empat sekaligus.
 // Diperiksa: hanya suara bahasa itu yang diunduh, rekamannya terdengar sampai ujung, panel dan subtitle jatuh di kalimat yang benar, dan gambar tidak pernah mundur atau melompat.
-const { chromium, devices } = require('playwright'), fs = require('fs'), path = require('path'), [lang, ...pilih] = process.argv.slice(2), D = path.join(__dirname, '../dist/'), J = f => JSON.parse(fs.readFileSync(D + f))
+const { chromium, devices } = require('playwright'), fs = require('fs'), path = require('path'), [lang, ...pilih] = process.argv.slice(2), D = path.join(__dirname, '..', process.env.AW_DIST || 'dist', '/'), J = f => JSON.parse(fs.readFileSync(D + f))
 ;(async () => {
   const srv = await require('./serve.cjs')(), b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] }), daftar = J('manga/daftar-cutscene.json'), en = J(daftar.suara.en), ids = Object.keys(daftar.cutscene).filter(i => !pilih.length || pilih.includes(i)); let salah = 0
   const satu = async id => {

@@ -33,6 +33,8 @@ let player: CutscenePlayer = () => null, ready: (id: CutsceneId) => boolean = ()
 export const setCutscenePlayer = (p: CutscenePlayer, has: (id: CutsceneId) => boolean) => { player = p; ready = has }
 /** halaman adegan ini sudah ada. Dipakai adegan di tengah misi, yang punya penggantinya sendiri */
 export const cutsceneReady = (id: CutsceneId) => !!ADEGAN[id] || ready(id)
+/** ada yang bisa diputar: halamannya, atau paling tidak teksnya */
+export const adaAdegan = (id: CutsceneId) => cutsceneReady(id) || !!SCENES[id]
 
 /** tempat dan waktu, hanya untuk pengganti sementara. Prolog sengaja tanpa keterangan */
 /** kunci berupa nama adegan, atau kode baris kalau tempatnya berpindah di tengah adegan */
@@ -58,7 +60,7 @@ export function playCutscene(id: CutsceneId, layer: HTMLElement, life: AbortSign
     let timer = 0, good = true
     const end = () => { if (signal.aborted) return; stop.abort(); clearTimeout(timer); layer.classList.remove('on'); layer.replaceChildren(); life.removeEventListener('abort', end); done(good) }
     life.addEventListener('abort', end)
-    root.className = 'cs-root'; skip.className = 'cs-skip'; skip.type = 'button'; tombolKecil(skip, 'lewati', 'story.skip'); skip.addEventListener('click', e => { e.stopPropagation(); end() })
+    root.className = 'cs-root'; root.dataset.adegan = id; skip.className = 'cs-skip'; skip.type = 'button'; tombolKecil(skip, 'lewati', 'story.skip'); skip.addEventListener('click', e => { e.stopPropagation(); end() })
     // ganti bahasa di tengah adegan: subtitle langsung ikut. Sentuhannya tidak boleh dianggap melompati panel
     const lang = document.createElement('button'); lang.className = 'cs-lang'; lang.type = 'button'; onLang(() => { lang.textContent = currentLang().toUpperCase(); lang.setAttribute('aria-label', t('panel.lang')) }, signal)
     lang.addEventListener('pointerdown', e => e.stopPropagation(), { signal }); lang.addEventListener('click', e => { e.stopPropagation(); setLang(currentLang() === 'id' ? 'en' : 'id'); lang.blur() })

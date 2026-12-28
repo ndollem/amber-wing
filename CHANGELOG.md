@@ -4,6 +4,11 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Empat cutscene Fase 3 terpasang
+- **Surat Mayor Wulan** (penyambung dari Fase 2), **pembuka 3.1**, **penutup 3.1**, dan **penutup 3.2** diputar bergerak di halaman Fase 3, dalam dua bahasa.
+- Urutan 3.1: surat, pembuka, close-up jet, tenda, terbang. Tombol Tonton pembuka memutar semuanya.
+- Tombol Lewati milik adegan pendaratan 3.2 tidak lagi tertinggal di atas cutscene penutupnya.
+
 ### Close-up jet skuadron di pembuka 3.1
 - Sesudah para pilot dikenalkan, jet Zainab, Cole, Mateo, dan Hana tampil dari dekat, masing-masing 7 detik, lalu cerita berlanjut ke tenda pengarahan. Tanpa narasi, dan bisa dilewati.
 - Kamera mengelilingi tiap jet satu putaran, dan asap panjang keluar dari kedua ujung sayapnya.

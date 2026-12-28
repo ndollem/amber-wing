@@ -606,3 +606,8 @@ Gambar, asap, putaran, dan durasi close-up sudah disetujui pemilik game dan tida
 | Hana | dua mesin baru: siulan tinggi yang rapat, desis bersih |
 
 `dengar()` di `dekat.ts` menghitung letak telinga dari jalur kamera. Musik diredupkan selama adegan. Ciri tiap mesin ada di atas 250 Hz, karena speaker HP hampir tidak mengeluarkan nada di bawahnya; kerasnya disamakan di sana, sekitar -17,5 LUFS. Contoh: `docs/misi/deru/`, dari `tools/deru.mjs`. Uji: `tools/uji-deru.cjs`.
+
+### Empat cutscene Fase 3 (2026-12-28)
+Dari cabang manga, commit aa4e01a: `3.0-surat`, `3.1-buka`, `3.1-tutup`, `3.2-tutup`. Surat diputar sebelum pembuka 3.1 lewat `BEFORE` di `missions.ts`. Naskah surat tidak punya versi teks, jadi di halaman utama ia dilewati (`adaAdegan()`).
+
+Halaman Fase 3 sekarang 79 MB dari batas 268 MB, tanpa penurunan mutu. **Diuji** dengan `tools/uji-skuadron.cjs` (teks, fase3, ulang, tamat31, tamat32) dan `AW_DIST=dist-fase3-halaman node tools/suara.cjs id|en`, yang memutar tiap cutscene sampai habis.

@@ -4,7 +4,7 @@ import { LEVELS, level, setLevel } from '../difficulty'
 import { onLang, t, type Key } from '../i18n'
 import { beep } from '../sound'
 import { $, wirePanel } from '../stage'
-import { cutsceneReady, playCutscene } from './cutscene'
+import { adaAdegan, cutsceneReady, playCutscene } from './cutscene'
 import { dropManga, fetchManga, holding, loadManga, melt, saidInManga, warmManga } from './manga'
 import './dekat'
 import { AFTER, BEFORE, MISSIONS, OPEN_ALL, UJI, nextMission, phaseOf, type Mission, type MissionStage, type Outcome } from './missions'
@@ -47,9 +47,11 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
     const cut = new AbortController(), stop = () => cut.abort(); let gone = false; signal.addEventListener('abort', stop); quit = () => { gone = true; stop() }
     await playCutscene(id, layer, cut.signal, { stay, leave: quit }); quit = null; signal.removeEventListener('abort', stop); letGo()
     if (signal.aborted) return false; if (gone) { board(); return false } markSeen(key(id)); return true }
-  /** pembuka misi dan adegan yang menyusulnya, tanpa jeda di antaranya: gambar terakhir tiap adegan ditahan sampai yang berikutnya tampil. false = pemain keluar */
-  async function pembuka() {
-    const semua = [`${mission.id}-buka`, ...(AFTER[mission.id] ?? [])]; setTimeout(async () => { for (const id of semua.slice(1)) await warmManga(id) }, 6000)
+  /** yang diputar sebelum pembuka misi ini, kalau halaman ini memilikinya */
+  const sebelum = () => { const id = BEFORE[mission.id]; return id && adaAdegan(id) ? id : null }
+  /** pembuka misi, dengan yang mendahului dan menyusulnya, tanpa jeda di antaranya: gambar terakhir tiap adegan ditahan sampai yang berikutnya tampil. false = pemain keluar */
+  async function pembuka(dari: string | null, tamat = true) {
+    const semua = [...(dari ? [dari] : []), ...(tamat ? [`${mission.id}-buka`, ...(AFTER[mission.id] ?? [])] : [])]; setTimeout(async () => { for (const id of semua.slice(1)) await warmManga(id) }, 6000) // bahan berikutnya diambil selama yang pertama diputar
     for (const id of semua) if (!(await scene(id, id !== semua[semua.length - 1]))) return false
     return true
   }
@@ -101,10 +103,9 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
   async function enter() {
     if (mission.uji) { if (await open()) briefing(); return }
     await loadManga() // jaringannya mungkin baru kembali
-    const first = BEFORE[mission.id], opening = `${mission.id}-buka`; if (!watched(opening) && !(first && !watched(first))) warmManga(opening, true) // selagi dunianya dimuat
+    const opening = `${mission.id}-buka`, b = sebelum(), first = b && !watched(b) ? b : null, baru = !watched(opening); if (first || baru) warmManga(first ?? opening, true) // selagi dunianya dimuat
     if (!(await open())) return
-    if (first && !watched(first)) { setTimeout(() => warmManga(opening), 8000); if (!(await scene(first, !watched(opening) && cutsceneReady(opening)))) return } // bahan pembuka diambil selama Prolog diputar
-    if (!watched(opening)) { if (!(await pembuka())) return; if (mission.seamless) { fly(false); return aim() } }
+    if (first || baru) { if (!(await pembuka(first, baru))) return; if (baru && mission.seamless) { fly(false); return aim() } }
     briefing()
   }
   /** lembar misinya dilewati di alur pertama, jadi tujuannya ditulis sebentar di sudut layar saat mulai terbang. Selalu bisa dibaca lagi di layar jeda */
@@ -124,7 +125,7 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
         el('h2', '', `${mission.uji ? t('uji.label') : mission.id}  ${t(`m${mission.id}` as Key)}`), el('p', 'ms-where', k('where')), el('p', 'ms-goal', k('goal')),
         row('ms-goals', ...[0, 1, 2].map(i => { const n = el('p', (p?.stars ?? 0) & (1 << i) ? 'on' : ''); n.append(el('i', '', '★'), el('span', '', mission.secret && !p ? '?' : k(`star${i}`))); return n })),
         el('p', 'ms-tip', part ? t('story.partNote') : k('tip')), mission.parts ? row('ms-picks', levels(), parts()) : levels(),
-        row('ms-acts', button(t('story.back'), board), ...(mission.uji?.adegan ?? []).map(a => button(t(a.nama), async () => { if (await scene(a.id)) briefing() })), ...(mission.uji ? [] : [button(t('story.watch'), async () => { if (await pembuka()) briefing() }), ...(p || watched(`${mission.id}-tutup`) ? [button(t('story.watchEnd'), async () => { if (await scene(`${mission.id}-tutup`)) briefing() })] : [])]), button(t('story.fly'), () => fly(false, part), 'go'))),
+        row('ms-acts', button(t('story.back'), board), ...(mission.uji?.adegan ?? []).map(a => button(t(a.nama), async () => { if (await scene(a.id)) briefing() })), ...(mission.uji ? [] : [button(t('story.watch'), async () => { if (await pembuka(mission.id === '1.1' ? null : sebelum())) briefing() }), ...(p || watched(`${mission.id}-tutup`) ? [button(t('story.watchEnd'), async () => { if (await scene(`${mission.id}-tutup`)) briefing() })] : [])]), button(t('story.fly'), () => fly(false, part), 'go'))),
     ])
   }
   /** selama terbang: siapkan adegan tengah dan penutup misi ini, lalu unduh pembuka misi berikutnya. Bergiliran, jadi yang lebih dulu diputar juga lebih dulu selesai */
