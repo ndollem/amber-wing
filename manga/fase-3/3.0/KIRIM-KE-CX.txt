@@ -1,0 +1,16 @@
+Amber Wing, cutscene 3.0 "Surat Mayor Wulan": satu halaman manga dinamis, 10 panel.
+
+BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+Kalau push ditolak karena sesi lain sudah lebih dulu, gabungkan origin/codex/manga lalu push lagi. Jangan force push. Jangan menyentuh folder misi lain.
+
+SATU GAMBAR SAJA: manga/fase-3/3.0/halaman-surat-prompt.txt -> manga/fase-3/3.0/halaman-surat.png
+Lalu BERHENTI dan tunjukkan gambarnya. Tunggu penilaianku.
+
+ATURAN
+- Jangan buang token untuk membuat gambar yang sudah ada sumber atau acuannya. Semua tokoh dan pesawat sudah punya acuan: pakai, jangan dibuat ulang.
+- Satu gambar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.
+- Baca hanya berkas ini, berkas prompt gambar yang dikerjakan, dan gambar acuannya.
+- Yang TIDAK digambar karena sudah ada: pena yang mencoret, papan nilai, Zainab di geladak, deretan lima jet, dan menara Meridian.
+- Pita amber Bayu di lengan KIRI dan kain merah di pergelangan KIRI. Matanya selalu tersembunyi.
+- Lencana Cole kepala banteng bertanduk panjang, bukan burung. Kerah Hana putih tulang.
+- Tidak ada bagian yang diburamkan.

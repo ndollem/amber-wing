@@ -1,0 +1,84 @@
+Amber Wing, misi 3.0 "Surat Mayor Wulan": halaman 1 dari 1, "Semuanya amber", 10 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-3/3.0/halaman-surat.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-3/3.1/halaman-geladak-gabungan.png : GAYA GAMBAR, KOTAK ALAT Sekar (panel 10), dan PIRINGAN RADIO (panel 1). Panel lainnya tidak dipakai.
+- manga/fase-3/3.1/halaman-kapten.png : LAMBANG LAMPU AMBER saja (panel 1 dan 5).
+- manga/desain/wulan-marsekal.png : MAYOR WULAN (kiri). Marsekal di kanan tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/sekar.png : SEKAR.
+- manga/desain/togar.png : TOGAR.
+- manga/desain/gilang.png : hanya TOPI MERAH TUA yang dipegang Togar. Orangnya tidak digambar.
+- manga/desain/zainab-cole.png : COLE (kanan), dan wajah ZAINAB untuk satu foto kecil di panel 3. Kotak di telinga mereka TIDAK dipakai di halaman ini.
+- manga/desain/mateo-hana-solheim.png : MATEO dan HANA. Solheim dan kotak di telinga mereka tidak dipakai.
+- manga/fase-3/3.0/tata-letak-surat.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- SKY: warm amber and cream in every panel, by day and by dusk; at night dull violet-brown. Never blue, not even the snow: snow is cream with soft violet shadows.
+- NOBODY on this page wears a translator box: the letter comes before the squadron.
+- Everything is sharp: no blurred background, no blurred foreground. Every hand is complete with wrist and sleeve, nothing important is cut by a border.
+- MAJOR WULAN: exactly her sheet: slim, straight, tight black bun, violet uniform with gold shoulder boards, shirt and tie. Strict face; warmth only in what her hands do.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, a small golden eagle-wing pin on his chest, a strip of red cloth tied around his LEFT wrist. The collar of his uniform is open over a bare neck: NO scarf, nothing around the neck. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands. On this page his cap has NO translator box yet.
+- SEKAR: exactly her sheet: round glasses, high ponytail with a green tie, violet work clothes with the green-edged tool apron.
+- TOGAR: exactly his sheet: very big, short neck, short curly hair, violet work clothes. In his RIGHT hand the dark red baseball cap from the Gilang sheet; Togar himself is bareheaded.
+- COLE: exactly his sheet: broad, plain sea-blue beret, rolled sleeves, stubble. The round patch on his upper arm shows the HEAD OF A LONGHORN BULL seen from the front: one narrow face, two long horns stretching sideways and curling up. It is not a bird and has no wings.
+- MATEO: exactly his sheet: short and round, moustache, faded orange knitted cap with ear flaps, canvas shoulder bag.
+- HANA: exactly her sheet: exact chin-length black bob with fringe, high off-white collar, silver pocket watch. The collar is clearly visible above her violet uniform.
+- THE AMBER LAMP: a round dark indigo badge with a glowing amber oil lamp, exactly the one on the jets in the attached page.
+- THE TOOLBOX: exactly the attached one: a big rusty violet-grey metal trunk with a square latch and a pull handle, four small caster wheels. Here it loses its FIRST wheel, the small one under the handle end.
+
+MOOD OF THIS PAGE: Dry, quick and warm: a stern woman doing something kind. Four portraits like punches, then a farewell that nobody admits is one.
+
+PANEL 1 (left, top, slanted panel). AGAIN AND AGAIN. Night, inside a plain worn refugee tent. Camera flat on the floor under the table, wide lens, tilted 10 degrees. In FRONT, large, five crumpled paper balls and one still falling, each complete with a clear gap; between them MAJOR WULAN's two polished boots. Above, seen past the table edge, MAJOR WULAN bent over a sheet of paper on her clipboard, black fountain pen in her RIGHT hand, chin on her LEFT fist, brows together, angry with the paper and not with anyone. One hanging lamp, plain canvas with thin rain running down outside. On the paper only thin wavy strokes, never letters.
+MOVES: the falling paper ball; the ball in front, rolling; her right hand with the pen, as one piece from the elbow; her head; the lamp.
+
+PANEL 2 (centre, top, round panel). PAINTED ON PURPOSE. Round panel, extreme close-up. THE AMBER LAMP being painted on a plain dark metal jet hull: the round indigo badge fills the middle of the panel exactly in the centre, the oil lamp in it glows, its paint still wet, two thick amber drops run down below it. A flat brush in a rough bare hand comes in from the lower RIGHT border and has just finished the flame. No person beyond the hand.
+MOVES: the hand with the brush, as one piece; each of the two drops; the glow of the lamp.
+
+PANEL 3 (right, top, slanted panel). FOUR FILES. Straight down on a plain dark table, tilted 12 degrees. Four open cream folders thrown down one after another, each at a different angle, overlapping only at the corners so that all four photos stay complete: a woman with a gold headscarf, a laughing man with a blue beret, a round man with a moustache and orange cap, a woman with a black bob and fringe. Each photo is a square head portrait in muted brown tones, held by a clip. On every folder ONE big red stamp: a circle with a thick bar through it, no letters. The fourth folder is still a finger's width above the table with its shadow below it.
+MOVES: each of the four folders with its photo and stamp, as one piece; the shadow of the fourth.
+
+PANEL 4 (left, middle, slanted panel). TOO RECKLESS. Camera on the nose of a flying jet, looking up through a wide open windscreen, very wide lens, tilted 16 degrees. COLE at the stick, head thrown back in a huge laugh, RIGHT fist up; but his eyes look sideways at the seat next to him, on the RIGHT side of the picture: EMPTY, its two loose belts flying in the wind. Both seats complete. Clouds rush past in streaks of cream on amber.
+MOVES: COLE's head; his raised arm, as one piece from the shoulder; the two loose belts; the clouds.
+
+PANEL 5 (centre, middle, slanted panel). NO. Camera just above a big round red button under an open safety cover, extreme foreshortening. The button huge and complete in FRONT; behind it MATEO's thick bare RIGHT hand, all five fingers spread, pulling back from it, whole hand and forearm; far behind the hand his round face with the orange cap, sweating, lips pressed, looking not at the button but straight at us, afraid and completely sure. Plain dark cockpit.
+MOVES: the hand with forearm, as one piece; his head; one drop of sweat; the light in the button.
+
+PANEL 6 (right, middle, slanted panel). THE ONE THEY BLAMED. Perfectly level, very still, the only straight panel on the page. HANA, complete from boots to hair, stands at rigid attention on the LEFT, seen from the side, chin level, mouth closed, face empty. A low light throws her shadow, large and complete, on the plain pale wall on the RIGHT, with a clear gap between her and it: the shadow is hers, same bob, same collar, but it bows deeply with hanging head.
+MOVES: the shadow, as one piece from the hip; HANA's lowered hand closing to a fist; the edge of her hair.
+
+PANEL 7 (left, bottom, slanted panel). SOMEONE HAS TO STAY. Morning, plain amber sky. Camera low at the end of a wooden pier, looking back at it, tilted 9 degrees. TOGAR stands like a tree, complete to the boots, covered with children: one on his shoulders, one hanging on his LEFT arm, three around his legs, all in plain worn clothes, all different, laughing. He waves the dark red cap high over his head and smiles far too wide, his eyes wet.
+MOVES: the waving arm with the cap, as one piece from the shoulder; TOGAR's head; the child on his shoulders; the child on his arm.
+
+PANEL 8 (centre, bottom, slanted panel). EVERYONE THERE IS AMBER. Tight two-shot, camera at chest height looking slightly up, three-quarter view, tilted 6 degrees. BAYU on the LEFT, seen from the hips up, presses the cream envelope with its red seal to his chest with both hands, shoulders up to his ears, a crooked brave little grin; the strip of red cloth on his LEFT wrist and the amber band on his LEFT upper arm are both visible. MAJOR WULAN on the RIGHT, very straight, does not smile; both her hands have just pulled his open collar straight, whole hands with sleeves, her eyes not on his face but on the collar. A hand's width of sky between their faces.
+MOVES: her two hands with forearms, as one piece; BAYU's head; his two hands with the envelope, as one piece; her head.
+
+PANEL 9 (right, bottom, slanted panel). ALREADY ON BOARD. Panel long and flat, camera on the surface of the water, wide lens, tilted 11 degrees. A small open wooden motorboat at the pier, deep in the water under THE TOOLBOX, which sits in the bow like a passenger. SEKAR beside it, arms crossed, chin up, one foot on the trunk, daring anyone to say no. One small caster wheel has just come off: it hangs complete in the air between the boat and the water, above its first splash.
+MOVES: the boat with trunk and SEKAR, as one piece; the falling wheel; the splash; her ponytail.
+
+PANEL 10 (right, bottom, slanted panel). SEARCHING FOR A VOICE. Flat wide panel, extreme close-up of a small old portable radio, seen straight from the front. On the LEFT the curved glowing cream dial with thin strokes, no numbers and no letters, one long red needle, both exactly like the attached radio; on the RIGHT one round metal knob, held by SEKAR's thumb and two fingers with oil stains, whole hand and wrist with violet cuff. Warm light only from the dial, plain dark around it.
+MOVES: the hand with the knob, turning together; the needle, around its hub; the glow of the dial.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 10, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau mata Bayu terlihat, langitnya biru, ada syal di leher Bayu, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-3/3.0/halaman-surat.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
