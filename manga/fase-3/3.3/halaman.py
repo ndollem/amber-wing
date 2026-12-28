@@ -25,7 +25,7 @@ F_SP = 'HANA\'S BOOTS: exactly the boots of her sheet: dark brown laced boots, p
 F_KL = 'THE TWO CANS: two plain drink cans, dull red with one cream band, no lettering, wet with cold drops.'
 F_SL = 'THE FLUTE: exactly the one of MATEO\'s sheet: a short plain light wooden flute with six finger holes, played straight down in front of the mouth.'
 F_A2 = 'THE ALAP MK II, exactly the attached sheet: a sleek twin-engine jet shaped like one big arrowhead; thick smooth cream nose cone without any probe, its top line curving into a long low amber bubble canopy, a slanted orange line where the cream ends; warm charcoal body in two dark tones; broad straight swept wings; wide painted orange bands on wings and on the twin slanted tail fins; angular air intakes under the belly; the small round lamp badge on the side. All orange and amber on this jet is PAINT and never glows.'
-F_PL = 'THE TEAL PLATES: smooth overlapping scales along the rear edge and at the root of the wings and at the foot of the fins, like a bird\'s feathers, without one bolt, weld or seam. Unlit they are dull dark teal. When they glow, the light is ONLY TEAL, steady, exactly the right column of the plate sheet, the seams between them a paler teal. Never amber, orange or gold light on the plates.'
+F_PL = 'THE TEAL PLATES: smooth overlapping scales along the rear edge and at the root of the wings and at the foot of the fins, like a bird\'s feathers, without one bolt, weld or seam. Unlit they are dull dark teal. When they glow, the light is ONLY TEAL, steady, exactly the right column of the plate sheet, the thin lines where they overlap a paler teal. Never amber, orange or gold light on the plates.'
 F_GD = 'THE DECK OF THE MERIDIAN BEFORE THE STORM: we stand ON it, so the ship itself is never seen as a second ship: only wide wet dark grey deck with a painted line, sea and sky. Sky: heavy rolling violet-brown storm clouds with one torn strip of deep amber at the horizon. Rain blows flat across in single clear strokes.'
 
 RAPAT = [
@@ -97,6 +97,6 @@ HAL = {
 if __name__ == '__main__':
     buat(D, HAL); kirim(D, HAL, MISI)
     for k in HAL:  # permintaan hemat dari pemilik game, kata per kata, di setiap teks
-        f = f'{D}/halaman-{k}-prompt.txt'; t = open(f).read(); a = 'HEMAT: satu kali pembuatan'; assert t.count(a) == 1; open(f, 'w').write(t.replace(a, HEMAT + '\n' + a))
+        f = f'{D}/halaman-{k}-prompt.txt'; t = open(f).read(); a = 'HEMAT: satu kali pembuatan'; assert t.count(a) == 1; n = sum(isinstance(b, dict) for b, _, _ in HAL[k]['panel']); q = 'slanted borders, one round panel.'; assert t.count(q) == 1; t = t.replace(q, 'slanted borders' + ('.' if not n else ', one round panel.' if n == 1 else f', {n} round panels.')); open(f, 'w').write(t.replace(a, HEMAT + '\n' + a))
     f = f'{D}/KIRIM-KE-CX.txt'; t = open(f).read(); a = 'ATURAN\n'; assert t.count(a) == 1
     open(f, 'w').write(t.replace(a, a + '- ' + HEMAT + '\n') + '- Lembar Alap Mk II dan kapal musuh hanya acuan bentuk dan warna. Gaya gambarnya tetap halaman manga pixel art.\n- Cahaya pelat Alap Mk II hanya toska. Tidak ada cahaya amber di pelatnya.\n- Tidak ada tulisan, angka, atau cincin di peta. Pintu Hana tidak pernah terbuka.\n- Tidak ada bagian yang diburamkan, dan tidak ada panel yang mengulang gambar panel lain.\n')
