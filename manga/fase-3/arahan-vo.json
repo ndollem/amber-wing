@@ -326,6 +326,12 @@
    ],
    "penutup": [
     {
+     "bagian": 0,
+     "emosi": "lega sebentar, lalu berat",
+     "gaya": "Calm, a brief relief in the first sentence, then slower, low and heavy with quiet sorrow. Restrained, never dramatic.",
+     "jeda_sesudah": 1.2
+    },
+    {
      "bagian": 1,
      "emosi": "sangat sunyi",
      "gaya": "Low, bare and tender, listening in an empty corridor. The pace tightens a little, then the last sentence snaps.",
