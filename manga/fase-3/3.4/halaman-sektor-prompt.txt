@@ -1,0 +1,86 @@
+Amber Wing, misi 3.4 "Ladang Damar", penutup: halaman 2 dari 2, "Sektor empat", 12 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-3/3.4/halaman-sektor.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-3/3.3/halaman-rapat-gabungan.png : GAYA GAMBAR, dan RUANG RAPAT dengan layar dindingnya di panel 1 dan 10. Petanya tidak dipakai.
+- manga/fase-3/3.3/halaman-lorong-gabungan.png : GAYA GAMBAR dan cahaya malam, kotak penerjemah, dan jam tangan Cole di panel 4. Tempatnya tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/zainab-cole.png : ZAINAB (kiri) dan COLE (kanan). Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
+- manga/desain/mateo-hana-solheim.png : MATEO dan HANA (jam saku di gambar bawah). Solheim tidak dipakai.
+- manga/acuan/fase-3/rajawali.png : RAJAWALI, pesawat pengebom. Bentuk dan warnanya saja; gaya gambarnya ikut halaman manga.
+- manga/fase-3/3.4/tata-letak-sektor.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, 2 round panels. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- THE HANGAR AT NIGHT: a wide high plain dark steel hall, wet smooth floor with one narrow drain grate, a few warm work lamps. Brown sand water runs over the floor.
+- THE RESULT SCREEN: one very big flat wall screen with a thin dark frame, and everything on it stays INSIDE that frame. It shows a city seen straight from above as SIX large irregular fields with clear gaps between them, a few plain square roofs and one small dome in each. FIVE fields are burnt: flat black-brown. ONE field, in the lower middle, still glows warm honey gold. NO words, no letters, no numbers, no symbols anywhere: the plain dark strip beside every field stays empty, text is added later.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap, the LEFT side of the picture when he faces us. SEKAR has none. IMPORTANT: draw the box on BAYU'S cap in EVERY panel where his head is visible.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, a small golden eagle-wing pin on his chest, a strip of red cloth tied around his LEFT wrist. The collar of his uniform is open over a bare neck: NO scarf, nothing around the neck. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- ZAINAB: exactly her sheet: very tall, plain muted gold headscarf that covers her hair and neck in every panel, long dark coat. Two thin SMALL gold bracelets, made for a child's wrist, on her LEFT wrist, and nothing on the right.
+- COLE: exactly his sheet: broad, plain sea-blue beret, rolled sleeves, stubble, round patch with the head of a longhorn bull on his upper arm. He wears exactly ONE watch: the small square screen on his LEFT wrist. His RIGHT wrist is always bare.
+- MATEO: exactly his sheet: short and round, moustache, faded orange knitted cap with ear flaps, canvas shoulder bag.
+- HANA: exactly her sheet: exact chin-length black bob with fringe, high off-white collar, violet uniform. Her silver POCKET WATCH is broken: the glass has one crack, and one thin bent end of the spring sticks out at the rim.
+- THE RAJAWALI, exactly the attached sheet: a huge heavy four-engine bomber painted like a white-headed brown kite: white head with a ragged feather edge, yellow hooked beak above a clear glass nose, red-brown body and wings with feather scallops, white upturned wing tips, five-feather fan tail.
+
+MOOD OF THIS PAGE: Drained after something that cannot be undone, then a held breath: nobody has won anything here.
+
+PANEL 1 (left, top, slanted panel). STRAIGHT PAST EVERYONE. Night on the deck, brown sand in the air. Camera at chest height in front of her, wide lens, tilted 8 degrees. ZAINAB, large, complete from the hips up, walks toward us and out of the picture to the LEFT, coat and headscarf brown with dust, face empty, eyes on nothing. Behind her in a loose row, small and complete, clear gaps: COLE, one hand half raised to stop her; MATEO, arms hanging; BAYU, box on his RIGHT ear flap, head turned after her. None of them dares to speak.
+MOVES: ZAINAB; the end of her coat; COLE's raised hand, as one piece from the elbow; the heads of COLE, of MATEO and of BAYU, each alone; the dust.
+
+PANEL 2 (centre, top, slanted panel). BROWN WATER. Camera flat on the wet hangar floor, extreme close-up, tilted 10 degrees. In FRONT brown sandy water runs in three clear streams over the smooth floor into the narrow drain grate; behind it ZAINAB's two laced boots, complete, just walking past, one heel lifted, with a full metal bucket beside them.
+MOVES: each of the three streams; the lifted boot; the bucket; the ripples.
+
+PANEL 3 (right, top, slanted panel). OVER AND OVER. Extremely wide, camera on the floor in the open hangar door, level. THE RAJAWALI fills the whole hall, dark, complete, its huge wing like a roof across the panel; under it, tiny and all alone in the light of ONE work lamp, ZAINAB on a small ladder, coat off, sleeves rolled up, arm stretched up with a brush. Her long shadow and the lamp are mirrored in the wet brown floor.
+MOVES: ZAINAB; her arm with the brush, as one piece from the shoulder; the lamp; the reflections.
+
+PANEL 4 (left, middle, round panel). THE SAME WING. Round panel, extreme close-up. ZAINAB's RIGHT hand, whole hand and bare wet forearm, presses a plain wooden brush against red-brown painted metal with feather scallops; the metal around it is already perfectly clean and shining and shows her small dark mirror image; white foam under the brush, knuckles pale.
+MOVES: the hand with the brush, as one piece; the foam; two drops running down.
+
+PANEL 5 (centre, middle, slanted panel). THE MAP OF WHAT IS LEFT. Camera low behind her, wide lens, tilted 6 degrees. The dark meeting room; THE RESULT SCREEN fills almost the whole panel with its five black fields and the one golden field. In front of it, small, complete, a black silhouette with a thin golden edge: HANA from behind, very straight, arms at her sides. The table and the chairs only as low dark shapes.
+MOVES: HANA; the glow of the golden field; the thin golden edge on her hair and shoulders.
+
+PANEL 6 (right, middle, slanted panel). ONE FIELD STILL GOLDEN. Extreme close-up of the screen, tilted 5 degrees. LEFT and in the middle the one glowing honey-gold field, large, with its plain square roofs, small dome and narrow lanes under a smooth clear layer; at the borders the corners of two black burnt neighbour fields. The RIGHT third of the panel is one smooth plain dark empty strip, for text that is added later. No letters, no numbers.
+MOVES: the glow inside the field; a slow shine passing over it.
+
+PANEL 7 (right, middle, slanted panel). SHE KNOWS. Narrow panel, close-up from slightly below, tilted 7 degrees. HANA's face in the golden light of the screen, one small golden field in each eye, eyebrows drawn together by a hair, lips pressed, throat tight: a person who always obeyed, looking at the one thing she did not do. Plain dark behind.
+MOVES: her eyelids; the two reflections; her throat; the golden light.
+
+PANEL 8 (left, bottom, slanted panel). FOOTSTEPS. Camera on the floor inside the dark room, looking at the closed steel door, tilted 4 degrees. From the gap under the door a flat band of pale corridor light lies on the floor, and in it the long dark shadows of two boots come nearer, one in front of the other. LEFT, large, at the border the heel of HANA's boot, half turned.
+MOVES: the shadow of the left boot; the shadow of the right boot; HANA's heel; the band of light.
+
+PANEL 9 (left, bottom, round panel). THE SCREEN GOES OUT. Round panel, extreme close-up. HANA's slim forefinger, whole hand with off-white cuff, a finger's width before one plain round button at the lower edge of the big screen, hurried, the hand trembling; the last golden light on her nail. Plain dark frame, no signs on it.
+MOVES: the hand, as one piece; the golden light; the button.
+
+PANEL 10 (centre, bottom, slanted panel). EVERYTHING GOOD? Camera close in front of HANA, wide lens, tilted 8 degrees. RIGHT, large, HANA faces us, her back to the door: face smooth and perfect again, eyes wide open and fixed on nothing, one drop of sweat at her temple. LEFT behind her, small and complete in the bright open doorway, COLE leans in with one hand on the frame, beret in the other hand, shoulders sagging, tired, asking. TRANSLATORS on both.
+MOVES: HANA's head; her lower jaw; the drop of sweat; COLE, complete; his head; the light from the corridor.
+
+PANEL 11 (right, bottom, slanted panel). BEHIND HER BACK. Narrow panel, extreme close-up from behind at the height of her belt, tilted 6 degrees. HANA's two hands clasped behind her back, whole hands with cuffs, grip the broken silver pocket watch so hard that the knuckles are white: the cracked glass, the thin bent spring end pressing into her palm, the short chain hanging down and shaking. Pale corridor light from the RIGHT on her violet uniform.
+MOVES: both hands with the watch, as one piece; the chain; the spring end.
+
+PANEL 12 (right, bottom, slanted panel). THE LIGHTS WENT OUT. Narrow panel, straight from the front, no tilt, almost black-violet. Extreme close-up of HANA: only the edge of the fringe, both wide open eyes and the line of the nose can be made out in very dark violet; in each eye one single small round point of light, exactly alike. Her mouth is lost in the dark.
+MOVES: the point of light in each eye; the eyelids.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 12, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau ada tulisan atau angka di layar, bidang emasnya lebih dari satu, isi layarnya keluar dari bingkainya, mata Bayu terlihat, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-3/3.4/halaman-sektor.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

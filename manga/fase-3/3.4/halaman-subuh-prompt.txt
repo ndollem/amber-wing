@@ -1,0 +1,86 @@
+Amber Wing, misi 3.4 "Ladang Damar", pembuka: halaman 1 dari 2, "Pohon mangga", 12 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-3/3.4/halaman-subuh.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-3/3.3/halaman-lorong-gabungan.png : GAYA GAMBAR dan cahaya malam, kotak penerjemah, dan jam tangan Cole di panel 4. Tempatnya tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/zainab-cole.png : ZAINAB (kiri) dan COLE (kanan). Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
+- manga/desain/mateo-hana-solheim.png : MATEO dan HANA (jam saku di gambar bawah). Solheim tidak dipakai.
+- manga/acuan/fase-3/rajawali.png : RAJAWALI, pesawat pengebom. Bentuk dan warnanya saja; gaya gambarnya ikut halaman manga.
+- manga/fase-3/3.4/tata-letak-subuh.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, 2 round panels. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- THE DECK BEFORE DAWN: we stand ON the deck of the big ship, so the ship itself is never seen as a second ship: only a wide empty plain dark deck with one painted line, black calm sea, and a dull violet-brown sky. In panels 1 to 8 only one thin line of deep amber lies on the horizon; in panels 10 to 12 it has grown into a warm amber dawn. No moon.
+- RESPECT: ZAINAB prays correctly and is alone. The prayer mat is small, deep red with a plain cream border and no picture or lettering on it; nobody steps on it and nobody stands in front of her. We never see her face while she prays.
+- THE MEMORY (only panel 9): bright warm afternoon, soft cream and gold, a little paler than the rest of the page. A plain mud-brick courtyard behind a market. THE MANGO TREE has dark RED and amber leaves, never green, and heavy golden mangoes. NO person is visible, no child, no shadow of a child.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap, the LEFT side of the picture when he faces us. SEKAR has none. IMPORTANT: draw the box on BAYU'S cap in EVERY panel where his head is visible.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, a small golden eagle-wing pin on his chest, a strip of red cloth tied around his LEFT wrist. The collar of his uniform is open over a bare neck: NO scarf, nothing around the neck. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- ZAINAB: exactly her sheet: very tall, plain muted gold headscarf that covers her hair and neck in every panel, long dark coat. Two thin SMALL gold bracelets, made for a child's wrist, on her LEFT wrist, and nothing on the right.
+- COLE: exactly his sheet: broad, plain sea-blue beret, rolled sleeves, stubble, round patch with the head of a longhorn bull on his upper arm. He wears exactly ONE watch: the small square screen on his LEFT wrist. His RIGHT wrist is always bare.
+- MATEO: exactly his sheet: short and round, moustache, faded orange knitted cap with ear flaps, canvas shoulder bag.
+- HANA: exactly her sheet: exact chin-length black bob with fringe, high off-white collar, violet uniform. Her silver POCKET WATCH is broken: the glass has one crack, and one thin bent end of the spring sticks out at the rim.
+- THE RAJAWALI, exactly the attached sheet: a huge heavy four-engine bomber painted like a white-headed brown kite: white head with a ragged feather edge, yellow hooked beak above a clear glass nose, red-brown body and wings with feather scallops, white upturned wing tips, five-feather fan tail.
+
+MOOD OF THIS PAGE: Still, intimate and respectful: a mother speaking of home before dawn, without tears.
+
+PANEL 1 (left, top, slanted panel). ALONE AT THE END OF THE DECK. The biggest panel. Extremely wide, camera low and very far behind her, perfectly level. The empty dark deck runs away from us to its square end; there, tiny and complete, ZAINAB bows down on her small red mat with her forehead on the ground, seen from behind and a little from the side, coat spread around her. Beyond her only the huge black sea, the thin amber line and the great empty sky.
+MOVES: ZAINAB, complete; the edge of her coat; the sea; the amber line.
+
+PANEL 2 (right, top, slanted panel). NOBODY MAKES A SOUND. Camera at waist height, wide lens, tilted 7 degrees, looking along the row. From large in FRONT RIGHT to small BACK LEFT, clear gaps between them, all complete to the knees, all looking to the LEFT: COLE, one hand just closing around the edge of his beret on his head; BAYU, hands folded, chin low, box on his RIGHT ear flap; MATEO, cap already pressed to his stomach, eyes wet; HANA, straight, eyes lowered. Faint amber light along one side of their faces.
+MOVES: COLE's hand with the beret, as one piece from the elbow; the head of COLE, of BAYU, of MATEO and of HANA, each alone.
+
+PANEL 3 (left, middle, round panel). HIS BERET. Round panel, extreme close-up of COLE's chest from the front. Both his thick hands hold the sea-blue beret flat against his violet uniform, whole hands and bare forearms, the ONE square watch on the LEFT wrist only; at the upper border only his stubbled chin, lips closed.
+MOVES: both hands with the beret, as one piece; his chest, breathing; his chin.
+
+PANEL 4 (left, middle, slanted panel). FOLDED SMALL. Straight down, close, tilted 8 degrees. ZAINAB's two dark brown hands fold the small red prayer mat, already a neat little square, one last time: whole hands with dark coat sleeves, the two small gold bracelets on the LEFT wrist. Under it only plain dark deck; at the lower border the edge of her coat over her knees.
+MOVES: the right hand with the upper half of the mat, as one piece; the left hand; the two bracelets.
+
+PANEL 5 (centre, middle, slanted panel). TWO GLASSES OF TEA. Camera flat on the deck in front of him, extreme foreshortening, tilted 11 degrees. In FRONT, huge, two small plain glasses of dark amber tea, one in each hand of BAYU, whole hands and wrists, red cloth on the LEFT one; the steam is blown away to the RIGHT. Far above them his lowered face under the cap, lips pressed in concentration so as not to spill, box on his RIGHT ear flap. Behind him, small, the others stay where they are.
+MOVES: the left hand with its glass, as one piece; the right hand with its glass; the two trails of steam; BAYU's head; his legs, walking.
+
+PANEL 6 (right, middle, slanted panel). NOT BESIDE HER. Camera high behind them, looking down, tilted 9 degrees. ZAINAB sits on the edge at the end of the deck, very straight, folded mat on her lap, seen from behind; BAYU has just sat down one full step BEHIND her and to the RIGHT, not level with her, knees drawn up, both glasses still in his hands. A wide piece of empty deck lies between them, black sea in front.
+MOVES: ZAINAB, complete; the end of her headscarf; BAYU, complete; the steam; the sea.
+
+PANEL 7 (left, bottom, slanted panel). THE HORIZON. Close-up in three-quarter view from slightly below, tilted 5 degrees. ZAINAB looks far out to the LEFT, calm and dry-eyed, the thin amber line mirrored in her eyes, lips just open on a quiet word; the TRANSLATOR on her RIGHT ear, its light on. Plain dark sky behind her.
+MOVES: her lower jaw; the eyelids; the end of the headscarf; the light of the box.
+
+PANEL 8 (left, bottom, round panel). THE FIRST BRACELET. Round panel, extreme close-up. ZAINAB's RIGHT forefinger and thumb rest on the first of the two small gold bracelets on her LEFT wrist and have turned it half round; both hands complete with dark sleeves, on the red folded mat. The two bracelets are clearly separate and too small for a grown woman's arm.
+MOVES: the right hand, as one piece; the first bracelet; the second bracelet.
+
+PANEL 9 (centre, bottom, slanted panel). BEHIND THE MARKET. The memory, camera at the height of a child in an open doorway, wide lens, tilted 4 degrees. In FRONT on the clean sandy threshold two pairs of tiny sandals, very neatly side by side: one a little bigger, red; one very small, yellow; each complete. Beyond them the empty sunlit courtyard and THE MANGO TREE, large, heavy with fruit; one mango lies in the sand; one sheet dries on a line. No person.
+MOVES: the branches of the tree; two single falling leaves; the sheet; the shade of the tree on the ground.
+
+PANEL 10 (right, bottom, slanted panel). HE HAS NO ANSWER. Flat wide panel, extreme close-up from slightly below, amber dawn sky behind. LEFT BAYU's bare hand, whole hand and wrist, holds out one glass of tea; RIGHT ZAINAB's two hands, whole hands with sleeves, the bracelets on the LEFT wrist, take it, all fingers around it. Steam rises between them. No faces.
+MOVES: BAYU's hand, as one piece; ZAINAB's two hands with the glass, as one piece; the steam.
+
+PANEL 11 (right, bottom, slanted panel). NOT A STRANGER. Small panel, close-up of ZAINAB straight from the side, looking to the LEFT, dark against the burning amber dawn, one bright thin line along forehead, nose and lips. Jaw set, mouth open on a firm sentence; one single tear stands in the corner of her eye and does not fall.
+MOVES: her lower jaw; the tear; the bright line; the end of the headscarf.
+
+PANEL 12 (right, bottom, slanted panel). THE BIRD ABOVE THEM. Extreme low angle from the deck, wide lens, tilted 14 degrees. The white head and yellow beak of THE RAJAWALI hang over us, dark, enormous, one wing covers half of the amber sky; under it at the lower border, tiny, the two sitting figures of ZAINAB and BAYU from behind.
+MOVES: the clouds; the two figures; one loose strap under the wing.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 12, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau mata Bayu terlihat, rambut Zainab terlihat, ada anak di kilas balik, daun pohonnya hijau, langitnya biru, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-3/3.4/halaman-subuh.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
