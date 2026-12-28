@@ -594,3 +594,15 @@ Dipasang sesuai keputusan pemilik game: ke belakang, tidak ke atas. `Pass.rapat`
 Urutannya `3.1-buka`, `3.1-jet`, `3.1-tenda`, dari `pembuka()` di `src/story/main.ts`. Gambar terakhir tiap adegan ditahan (`tahan()` di `manga-gerak.ts`) sampai adegan berikutnya menutupinya. Kalau `3.1-buka` versi bergerak dipasang nanti, tidak ada yang perlu diubah.
 
 **Diuji.** `tools/uji-skuadron.cjs` dalam tiga keadaan: halaman utama (teks), halaman Fase 3, dan pembuka bergerak tiruan. `3.3-alap` belum disambungkan.
+
+### Deru mesin close-up skuadron (2026-12-28)
+Gambar, asap, putaran, dan durasi close-up sudah disetujui pemilik game dan tidak diubah. Suaranya disintesis di `src/story/mesin.ts`, tanpa berkas.
+
+| Jet | Ciri |
+|---|---|
+| Zainab | satu mesin tua yang besar: raungan pecah, letupan api, isapan melolong |
+| Cole | dua mesin kipas: dengung berat yang berayun, siulan kipas |
+| Mateo | dua mesin bertambal: letupan hangat yang tidak rata, dengung serak |
+| Hana | dua mesin baru: siulan tinggi yang rapat, desis bersih |
+
+`dengar()` di `dekat.ts` menghitung letak telinga dari jalur kamera. Musik diredupkan selama adegan. Ciri tiap mesin ada di atas 250 Hz, karena speaker HP hampir tidak mengeluarkan nada di bawahnya; kerasnya disamakan di sana, sekitar -17,5 LUFS. Contoh: `docs/misi/deru/`, dari `tools/deru.mjs`. Uji: `tools/uji-deru.cjs`.

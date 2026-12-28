@@ -178,6 +178,8 @@ function place(x: number, y: number, z: number, reach: number) {
   g.connect(f).connect(p).connect(out)
   return g
 }
+/** jalur efek untuk suara yang dirakit di tempat lain; ikut pengaturan suara pemain. null = belum ada sentuhan pertama */
+export const jalurSuara = () => (rig ? { ctx: rig.ctx, out: rig.out as AudioNode } : null)
 const ready = () => !!rig && (rig.ctx.state === 'running' || 'startRendering' in rig.ctx) && prefs.sfxOn
 const now = (t?: number) => t ?? rig!.ctx.currentTime
 type Pos = [x: number, y: number, z: number]

@@ -10,28 +10,29 @@ import { ALAP2_PARKIR, gerakAlap2 } from '../pesawat/fase3/alap2'
 import type { Rancangan } from '../pesawat/fase3/alat'
 import { SKUADRON } from '../pesawat/fase3/skuadron'
 import { makeSky } from '../sky'
-import { beep, flyby } from '../sound'
+import { beep, flyby, hush } from '../sound'
 import { makeDeck } from './clouds'
 import { box, toon, type Part } from './toon'
 import { ADEGAN, type CutsceneHost } from './cutscene'
 import { melt, tahan } from './manga-gerak'
+import { deru, type Mesin, type Telinga } from './mesin'
 import { WHO } from './radio'
 
 type P3 = [number, number, number]
 /** detik, letak kamera, dan titik yang dipandang; keduanya dari pusat jet, hidung ke -z. Kalau `keliling`, letak kameranya [derajat dari hidung ke arah sayap kanan, jarak, tinggi] */
 type Kunci = [t: number, kamera: P3, pandang: P3]
-interface Bidikan { r: Rancangan; nama: [id: string, en: string]; warna: string; lama: number; kamera: Kunci[]; /** kamera mengelilingi jet, dan sayapnya meninggalkan asap */ keliling?: boolean; /** detik namanya muncul */ tulis: number; /** kemiringan jet awal dan akhir */ miring?: [number, number]; gerak?: (t: number) => { sayap: number; nyala: number; lipat: number }; /** parkir di geladak, bukan terbang di atas awan */ geladak?: boolean }
+interface Bidikan { r: Rancangan; nama: [id: string, en: string]; warna: string; lama: number; kamera: Kunci[]; /** suara mesinnya */ mesin?: Mesin; /** kamera mengelilingi jet, dan sayapnya meninggalkan asap */ keliling?: boolean; /** detik namanya muncul */ tulis: number; /** kemiringan jet awal dan akhir */ miring?: [number, number]; gerak?: (t: number) => { sayap: number; nyala: number; lipat: number }; /** parkir di geladak, bukan terbang di atas awan */ geladak?: boolean }
 const BIDIKAN: Record<string, Bidikan[]> = {
   // tiap jet: bagian khasnya dari dekat, lalu kamera mengelilinginya satu putaran. Lewat belakang selalu dari atas, supaya asap sayapnya tidak menutupi badan
   '3.1-jet': [
     // hidung berkerucut
-    { r: SKUADRON.zainab, nama: ['Kapten Zainab Bello', 'Captain Zainab Bello'], warna: WHO.ZAINAB.color, lama: 6.8, tulis: 0.9, miring: [0, -0.2], keliling: true, kamera: [[0, [10, 14.6, -1.5], [0, 0, -7.5]], [1.1, [26, 15.4, -1.9], [0, 0.1, -6]], [2.4, [98, 20, 1.4], [0, 0.4, 3]], [3.8, [182, 20, 7.5], [0, 0.2, 1]], [5.2, [270, 20, 4.5], [0, 0.3, 3]], [6.8, [398, 21, 5], [0, 0.2, 2.5]]] },
+    { r: SKUADRON.zainab, mesin: 'zainab', nama: ['Kapten Zainab Bello', 'Captain Zainab Bello'], warna: WHO.ZAINAB.color, lama: 6.8, tulis: 0.9, miring: [0, -0.2], keliling: true, kamera: [[0, [10, 14.6, -1.5], [0, 0, -7.5]], [1.1, [26, 15.4, -1.9], [0, 0.1, -6]], [2.4, [98, 20, 1.4], [0, 0.4, 3]], [3.8, [182, 20, 7.5], [0, 0.2, 1]], [5.2, [270, 20, 4.5], [0, 0.3, 3]], [6.8, [398, 21, 5], [0, 0.2, 2.5]]] },
     // senapan enam laras dan tanduk krem; berputar ke arah sebaliknya
-    { r: SKUADRON.cole, nama: ['Letnan Cole Whitaker', 'Lieutenant Cole Whitaker'], warna: WHO.COLE.color, lama: 6.8, tulis: 0.9, miring: [0, 0.2], keliling: true, kamera: [[0, [-10, 12.7, -1.9], [0, -0.2, -6]], [1.1, [-26, 14, -1.9], [0, 0.2, -4.6]], [2.4, [-98, 20, 1.6], [0, 0.6, 3]], [3.8, [-182, 20, 7.5], [0, 0.4, 1]], [5.2, [-270, 20.5, 4.5], [0, 0.5, 3]], [6.8, [-398, 21.5, 5.2], [0, 0.4, 2.5]]] },
+    { r: SKUADRON.cole, mesin: 'cole', nama: ['Letnan Cole Whitaker', 'Lieutenant Cole Whitaker'], warna: WHO.COLE.color, lama: 6.8, tulis: 0.9, miring: [0, 0.2], keliling: true, kamera: [[0, [-10, 12.7, -1.9], [0, -0.2, -6]], [1.1, [-26, 14, -1.9], [0, 0.2, -4.6]], [2.4, [-98, 20, 1.6], [0, 0.6, 3]], [3.8, [-182, 20, 7.5], [0, 0.4, 1]], [5.2, [-270, 20.5, 4.5], [0, 0.5, 3]], [6.8, [-398, 21.5, 5.2], [0, 0.4, 2.5]]] },
     // ujung sayap seperti jari bulu
-    { r: SKUADRON.mateo, nama: ['Letnan Mateo Quispe', 'Lieutenant Mateo Quispe'], warna: WHO.MATEO.color, lama: 6.8, tulis: 0.9, miring: [0.12, -0.16], keliling: true, kamera: [[0, [66, 14.6, 0.6], [8, 2, 0.4]], [1.1, [58, 15.2, -0.4], [5.5, 1.5, 0]], [2.3, [6, 18.5, -1.8], [0, 0.6, 0]], [3.7, [-86, 20.5, 2.6], [0, 0.6, 3]], [5.1, [-180, 19.5, 7.8], [0, 0.5, 0.5]], [6.8, [-322, 21.5, 5.4], [0, 0.6, 2.5]]] },
+    { r: SKUADRON.mateo, mesin: 'mateo', nama: ['Letnan Mateo Quispe', 'Lieutenant Mateo Quispe'], warna: WHO.MATEO.color, lama: 6.8, tulis: 0.9, miring: [0.12, -0.16], keliling: true, kamera: [[0, [66, 14.6, 0.6], [8, 2, 0.4]], [1.1, [58, 15.2, -0.4], [5.5, 1.5, 0]], [2.3, [6, 18.5, -1.8], [0, 0.6, 0]], [3.7, [-86, 20.5, 2.6], [0, 0.6, 3]], [5.1, [-180, 19.5, 7.8], [0, 0.5, 0.5]], [6.8, [-322, 21.5, 5.4], [0, 0.6, 2.5]]] },
     // dua mesin terpisah, lalu sayap yang menyapu ke depan
-    { r: SKUADRON.hana, nama: ['Letnan Hana Kurose', 'Lieutenant Hana Kurose'], warna: WHO.HANA.color, lama: 6.8, tulis: 0.9, miring: [0, 0.16], keliling: true, kamera: [[0, [168, 14.4, 2.2], [0, 0.4, 5.5]], [1.1, [180, 16, 4.2], [0, 0.4, 3.5]], [2.4, [252, 21, 5.6], [0, 0.3, 0.5]], [3.8, [342, 21, -1.6], [0, 0.4, -2.5]], [5.2, [432, 21.5, 5.6], [0, 0.2, 0.5]], [6.8, [524, 18.5, 6.6], [0, 0.3, -0.3]]] },
+    { r: SKUADRON.hana, mesin: 'hana', nama: ['Letnan Hana Kurose', 'Lieutenant Hana Kurose'], warna: WHO.HANA.color, lama: 6.8, tulis: 0.9, miring: [0, 0.16], keliling: true, kamera: [[0, [168, 14.4, 2.2], [0, 0.4, 5.5]], [1.1, [180, 16, 4.2], [0, 0.4, 3.5]], [2.4, [252, 21, 5.6], [0, 0.3, 0.5]], [3.8, [342, 21, -1.6], [0, 0.4, -2.5]], [5.2, [432, 21.5, 5.6], [0, 0.2, 0.5]], [6.8, [524, 18.5, 6.6], [0, 0.3, -0.3]]] },
   ],
   '3.3-alap': [
     // dari moncong, menyusuri badan, sampai sayapnya naik dan pelatnya menyala
@@ -69,6 +70,13 @@ function asap(scene: THREE.Scene, u: Uniforms) {
     for (let k = 0; k < CINCIN; k++) { const jarak = d(k), q = guling(jarak / LAJU), co = Math.cos(q), si = Math.sin(q); for (let s = 0; s < 2; s++) { const x = ujung[0] * (s ? 1 : -1), y = ujung[1], X = pusat.x + x * co - y * si, Y = pusat.y + x * si + y * co, Z = pusat.z + ujung[2] + 0.2 + jarak; for (let a = 0; a < SISI; a++) { const o = ((s * CINCIN + k) * SISI + a) * 3; tengah[o] = X; tengah[o + 1] = Y; tengah[o + 2] = Z } } } at.needsUpdate = true } }
 }
 
+/** letak kamera terhadap mesin pada detik t, untuk suaranya. keras = pudar di awal dan akhir adegan */
+export function dengar(id: string, t: number): { mesin: Mesin; telinga: Telinga; keras: number } | null {
+  let i = 0, u = t; while (i < BIDIKAN[id].length - 1 && u >= BIDIKAN[id][i].lama) u -= BIDIKAN[id][i++].lama; const b = BIDIKAN[id][i]; if (!b.mesin) return null
+  const [derajat, r, y] = jalur(b.kamera, u, 1, new THREE.Vector3()).toArray(), q = (derajat * Math.PI) / 180, knalpot = b.r.mesin[0][2], x = Math.sin(q) * r, z = -Math.cos(q) * r, dx = -x, dz = knalpot - z, jauh = Math.hypot(dx, y, dz), datar = Math.hypot(x, z)
+  return { mesin: b.mesin, telinga: { belakang: (z - knalpot * 0.4) / Math.hypot(x, y, z - knalpot * 0.4), dekat: Math.min(1.15, Math.max(0.75, (17 / jauh) ** 0.5)), sisi: (dx * z - dz * x) / datar / jauh }, keras: Math.min(1, t / 0.6, Math.max(0, (lama(id) - t) / 0.7)) }
+}
+
 /** geladak polos dan laut sore di sekelilingnya. Bukan Meridian: hanya lantai, garis, dan lampu tepi */
 function geladak(scene: THREE.Scene, u: Uniforms, y: number) {
   const air = new THREE.Mesh(new THREE.PlaneGeometry(24000, 24000).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: u, vertexShader: COMMON + 'out vec3 wp; void main(){ wp = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0); }',
@@ -98,6 +106,7 @@ async function putar({ id, root, signal, stay }: CutsceneHost): Promise<void> {
   if (diam >= 0) { cv.style.transition = 'none'; cv.classList.add('on'); gambar(diam); cv.addEventListener('detik', e => gambar((e as CustomEvent<number>).detail)); /* untuk merekam: node tools/rekam-dekat.cjs */ document.body.dataset.ready = JSON.stringify({ tris: gl.info.render.triangles, calls: gl.info.render.calls }); return new Promise(() => {}) }
   // setiap pesawat digambar sekali selagi kanvasnya masih tembus pandang, supaya pergantiannya tidak tersendat
   let mulai = 0; const awal = BIDIKAN[id].map(b => { const m = mulai; mulai += b.lama; return m }); for (const m of awal.reverse()) gambar(m)
+  const suara = BIDIKAN[id].some(b => b.mesin) ? deru() : null; if (suara) { hush(true); signal.addEventListener('abort', () => { suara.lepas(); hush(false) }) }
   let kini = 0; akhir = () => { if (gl.getContext().isContextLost()) return; gambar(kini); tahan(cv, root, stay, 'dk-gambar on') }
   // masuk dengan melebur di atas gambar sebelumnya; sesudah tertutup penuh, dunia misi di baliknya berhenti digambar
   requestAnimationFrame(() => cv.classList.add('on')); tutup = window.setTimeout(() => { document.body.classList.add('ms-manga'); melt() }, 650); jalan = true
@@ -106,6 +115,7 @@ async function putar({ id, root, signal, stay }: CutsceneHost): Promise<void> {
     requestAnimationFrame(function tick(now) {
       if (signal.aborted) return; const dt = document.hidden || tertahan() ? 0 : Math.min(0.1, (now - last) / 1000); last = now; t += dt; if (!pernah) { pernah = true; if (!diGeladak) flyby() }
       if (id === '3.3-alap' && t - dt < 5.7 && t >= 5.7) beep(330, 1.2, 0.03, 990) // pelatnya menyala
+      if (suara) { const d = dengar(id, Math.min(t, total)); if (d) suara.ikuti(d.mesin, d.telinga, dt > 0 ? d.keras : 0) }
       try { gambar(kini = Math.min(t, total - 0.001)) } catch (e) { return gagal(e) } root.dataset.t = t.toFixed(2); if (t >= total) done(); else requestAnimationFrame(tick)
     })
   })
