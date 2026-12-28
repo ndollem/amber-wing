@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Penutup 3.4: mulut Hana tidak lagi dobel, dan dinding lorong di belakang Cole digambar utuh.
 - Cutscene 3.3: tiga sisa terakhir dirapikan (tutup jam saku menutup dari bentuk aslinya, pita pegas utuh, dan cahaya lantai di kiri kaleng memudar).
 - Cutscene 3.4: lima sisa dirapikan (bibir Zainab, langkah sepatunya, bayangan kaki di bawah pintu, manset Hana, dan Cole mundur sebelum pintu baja menutup).
 - Cutscene 3.3: delapan sisa kecil dirapikan (tutup jam, jaket Solheim, tangan dan kepalan Cole, isi jam, mulut Zainab, kusen pintu, dan pantulan di lantai).
