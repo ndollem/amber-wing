@@ -571,3 +571,5 @@ Pilot lama yang menggeser terus-menerus hasilnya setara dengan sebelumnya, kecua
 **Pembuka 3.2.** Disetujui pemilik game 2026-12-28. Sudah dicoba di game dengan `--gerak 3.2-buka`: gambar, suara, dan dua bahasanya cocok. Dipasang ke halaman kedua sesudah sesi manga menandainya `siap`.
 
 **Rekaman Inggris Fase 3** menandai waktunya per halaman (B1, B2), bukan per panel. `tools/suara-en.py` sekarang mencocokkannya lewat kalimat.
+
+**Halaman Fase 3 dibuat (2026-12-28).** Isinya tenda 3.1 dan pembuka 3.2, 26 MB. Keduanya diputar sampai habis dalam dua bahasa. Pembuka 3.1, penutup 3.1, dan penutup 3.2 menyusul sesudah disetujui; sampai saat itu tampil sebagai teks.

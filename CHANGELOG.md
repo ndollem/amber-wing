@@ -4,6 +4,11 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Halaman kedua: cutscene Fase 3
+- Halaman "Cerita Amber Wing, Fase 3" dibuat, dengan cutscene pertama yang disetujui: tenda di misi 3.1 dan pembuka 3.2, dua bahasa, tanpa pemadatan.
+- Tombol "Dengan cutscene" di Fase 3 halaman utama membukanya, dan tombol "Fase 1 dan 2" di sana kembali ke halaman utama.
+- Pembuka 3.1 yang masih teks tidak lagi mengulang dialog tenda kalau cutscene tendanya sudah ada.
+
 ### Feri, perahu nelayan, dan bom
 - Dua feri dan delapan perahu nelayan terombang-ambing di laut tempat uji berangin, tanpa mengubah jalur atau gerbangnya. Yang sama dipakai misi 3.3 nanti (`m33/armada.ts`).
 - Perahu yang jauh memakai bentuk ringan, jadi kelancarannya tetap sama dengan misi 2.3.
