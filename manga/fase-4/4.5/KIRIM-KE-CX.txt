@@ -1,0 +1,26 @@
+Amber Wing, misi 4.5 "Tanpa Cincin": 3 halaman manga dinamis, 28 panel.
+
+BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+Kalau push ditolak karena sesi lain sudah lebih dulu, gabungkan origin/codex/manga lalu push lagi. Jangan force push. Jangan menyentuh folder misi lain.
+
+GAMBAR 1: manga/fase-4/4.5/halaman-jeruji-prompt.txt -> manga/fase-4/4.5/halaman-jeruji.png
+GAMBAR 2: manga/fase-4/4.5/halaman-kabur-prompt.txt -> manga/fase-4/4.5/halaman-kabur.png
+GAMBAR 3: manga/fase-4/4.5/halaman-gosong-prompt.txt -> manga/fase-4/4.5/halaman-gosong.png
+
+Kerjakan semuanya berurutan tanpa menunggu jawabanku. Push setiap gambar begitu jadi, lalu tunjukkan semuanya di akhir.
+
+ATURAN
+- jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+- Jangan buang token untuk membuat gambar yang sudah ada sumber atau acuannya. Semua tokoh dan pesawat sudah punya acuan: pakai, jangan dibuat ulang.
+- Satu gambar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.
+- Baca hanya berkas ini, berkas prompt gambar yang dikerjakan, dan gambar acuannya.
+- Kotak penerjemah digambar di telinga kanan setiap pilot, bentuknya sama dengan milik Zainab. Untuk Bayu letaknya di penutup telinga kanan topinya.
+- Cole memakai satu jam tangan saja, di pergelangan KIRI. Gelang Zainab hanya di pergelangan KIRI.
+- Tidak ada tulisan, angka, atau lambang di mana pun. Tulisan dipasang lewat kode.
+- Tidak ada bagian yang diburamkan, dan tidak ada panel yang mengulang gambar panel lain.
+- TIDAK ADA PESAWAT di gambar mana pun, juga tidak kecil di kejauhan. Pesawatnya dipasang lewat kode dari model 3D. Panel yang menulis EMPTY STAGE harus benar-benar kosong di tempat itu, dengan latar dan lantai yang lengkap.
+- Proporsi badan wajar: kepala sepertujuh sampai seperdelapan tinggi badan, bahu selebar dua setengah kepala, tangan sepanjang wajah, dan pergelangan tangan lurus.
+- Alat penerjemah hanya di telinga KANAN tokohnya. Kalau yang terlihat telinga kiri, tidak ada kotaknya. Sekar, Solheim, Marsekal, Leyla, dan Mamá Rosa tidak memakainya.
+- Garis damar di sarung tangan Bayu setipis rambut dan tidak menyala.
+- Di halaman Jeruji Bayu tidak memakai lencana dan kain merah. Mulai halaman Kabur keduanya kembali.
+- Kertas gosongnya kosong. Tulisannya dipasang lewat kode.
