@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Perbaikan halaman 3.5 lewat kode. Pakai: python3 manga/fase-3/3.5/perbaiki.py -> halaman-tenda-gabungan.png dan halaman-api-gabungan.png; file asli CX tidak diubah.
 tenda(): kotak penerjemah Bayu dan Zainab (panel 4), kain merah tidak di pergelangan kanan Bayu (panel 8), teh jatuh ke dalam gelas (panel 11).
-api(): kotak penerjemah Cole (panel 1, 6, 12) dan Bayu (panel 12), jaket di jemuran tanpa lencana elang karena lencana itu cuma satu (panel 2), langit di foto krem hangat (panel 5), lengan kanan Bayu tanpa pita amber (panel 12)."""
+api(): kotak penerjemah Cole (panel 1, 6, 12) dan Bayu (panel 12), jaket di jemuran tanpa lencana elang karena lencana itu cuma satu (panel 2), langit di foto krem hangat (panel 5), pita amber Bayu di lengan kirinya (panel 12)."""
 import importlib.util, os, sys
 import numpy as np
 from PIL import Image
@@ -36,5 +36,6 @@ def api():
     m = daerah([(76, 437), (108, 436), (111, 440), (110, 460), (106, 464), (77, 461), (75, 456)]); tempel(a, asal, m, (94, 450), (683, 533), -4, 1.12)
     # panel 12: ini lengan kanan Bayu, pitanya di lengan yang satu lagi
     z = daerah([(1314, 864), (1322, 860), (1328, 850), (1334, 851), (1333, 868), (1324, 878), (1315, 881)]); w = daerah([(1300, 826), (1318, 826), (1318, 850), (1300, 850)]) | daerah([(1318, 884), (1328, 880), (1328, 892), (1318, 892)]); w &= (f.sum(2) > 200); a[z] = isi_bintik(asal, z, w, 8, w)[z]; K = Kuas(a, (1306, 840, 1346, 890)); K.garis([(1326.6, 838), (1328.4, 850), (1331, 862), (1333.6, 874)], (246, 162, 66), 2.4); K.garis([(1328.8, 838), (1330.8, 850), (1333.4, 862), (1336, 874)], NAVY, 2); K.garis([(1317, 850), (1315.4, 866), (1315, 884)], NAVY, 2.2); K.jadi()
+    K = Kuas(a, (1236, 850, 1266, 888)); B_ = [(1243, 860), (1248, 859.6), (1255, 863), (1254, 877), (1248, 874.4), (1243.4, 874)]; K.garis([*B_, B_[0]], NAVY, 3); K.isi(B_, (250, 158, 48)); K.isi([(1251, 861.4), (1255, 863), (1254, 877), (1250.6, 875.4)], (206, 112, 52)); K.jadi()
     kotak_kecil(a, 1304, 797, .95, badan=(120, 98, 122)); kotak_kecil(a, 1206, 777, .9, badan=(120, 98, 122)); return a
 if __name__ == '__main__': [Image.fromarray(g()).save(f'{D}/halaman-{n}-gabungan.png') for n, g in (('tenda', tenda), ('api', api))]

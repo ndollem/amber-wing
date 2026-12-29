@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Penutup 3.5: ban amber Bayu dipasang di lengan kirinya. Lima perbaikan gambar CX 3.5 terlihat di `manga/fase-3/3.5/banding-perbaikan.png`.
 - Cutscene 3.5 (Meja yang kehujanan, Danny) dan 3.6 (Lima batu kecil, Sepatu) bergerak dalam dua bahasa: 90 bidikan dari lima halaman CX, dengan kilas balik dari 3.1 dan jarum radio dari 3.0. Masih menunggu persetujuan pemilik game. Alat bersama untuk misi berikutnya di `manga/gerak/bidikan.py`.
 - Teks CX untuk misi 3.5 (dua halaman, 23 panel) dan 3.6 (tiga halaman, 30 panel), dengan acuan baru: jet Cole, Walet serbu, Lumbung, dan sepatu anak dari Prolog.
 - Pembuka dan penutup 3.3 serta 3.4 disetujui pemilik game dan ditandai siap di `manga/daftar-cutscene.json`.
