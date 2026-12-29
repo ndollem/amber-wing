@@ -1,0 +1,44 @@
+// Misi 4.5, pedalaman Australia: Pipit tua sekolah terbang, dan penjara gurun dengan menara lampu sorotnya. Pengejarnya memakai jet Zainab, Cole, dan Mateo yang sudah ada.
+import { hot } from '../../glsl'
+import { Builder, box, join, plate, ring, type V } from '../../shape'
+import { licin, tabung } from '../../laguna/loft'
+import { kacaPipit, pipit } from '../bentuk'
+import { ATAS, B, licinkan, nada, tempel, type Rancangan } from '../fase3/alat'
+import * as THREE from 'three'
+import { TEMBUS, denganSendi } from './islandia'
+
+// --- Pipit tua: rangka Pipit yang sama, sepupunya. Bedanya sayap ekor di puncak sirip, tangki di ujung sayap, dan cat sekolah yang mengelupas. Dua kursi, tanpa senjata
+const badanTua = (roda: boolean) => () => {
+  const g = pipit(roda, false), b = new Builder(), salin = (a: THREE.BufferGeometry) => { b.pos.push(...a.getAttribute('position').array); b.nrm.push(...a.getAttribute('normal').array); b.soft.push(...a.getAttribute('aSoft').array); b.mat.push(...a.getAttribute('aMat').array) }; salin(g)
+  for (const s of [-1, 1]) { plate(b, [0, 4.5, 5.5], [0, 4.5, 7.3], [3.1 * s, 4.62, 6.1], [3.1 * s, 4.62, 7.3], ATAS, 0.2, 0.1, B.Badan); licinkan(b, licin([[7.1 * s, -0.62, -0.9, 0.06], [7.1 * s, -0.62, -0.4, 0.26], [7.1 * s, -0.62, 2.4, 0.28], [7.1 * s, -0.62, 3.4, 0.06]], 10), B.Aksen) }
+  // antena bengkok yang ditambal pita, pijakan kaki, dan tutup mesin yang tidak rapat
+  licinkan(b, tabung([[0, 1.4, 3.1], [0.1, 2.3, 3.4], [-0.25, 2.9, 3.7]], [0.06, 0.05, 0.03], 5), B.Logam); licinkan(b, tabung([[0.06, 2.2, 3.36], [0.05, 2.42, 3.45]], 0.1, 5), B.Putih); for (const z of [-2.4, -1.4]) box(b, -1.82, -0.5, z, 0.3, 0.08, 0.5, B.Logam); plate(b, [-1.15, 1.12, 4.6], [-1.1, 1.1, 6.1], [-0.2, 1.58, 4.6], [-0.2, 1.52, 6.1], [-0.4, 0.9, 0], 0.05, 0.05, B.Kedua)
+  return b.geometry() }
+const CAT_TUA = { aksen: '#d9803a', kedua: '#6f8f7c', putih: nada('#e6dccb'),
+  badan: `vec4 k1 = textureLod(uBrush, vec2(op.x + op.y * 0.9, op.z) / 13.0 + 0.4, 0.0), k2 = textureLod(uBrush, vec2(op.z, op.y - op.x) / 5.5 + 0.2, 0.0); float kupas = k1.b * 0.65 + k2.g * 0.5 + 0.05 * smoothstep(-0.2, -0.9, on.y) + 0.07 * smoothstep(-5.6, -6.8, op.z) + 0.05 * smoothstep(5.4, 6.6, op.z) + (ax > 1.9 ? 0.06 * smoothstep(0.6, -0.6, op.z) : 0.0);
+    // cat sekolah: krem dan hijau pudar, pita latih jingga. Yang mengelupas menampakkan dasar merah bata, lalu logam
+    col = ${nada('#e2d6bd', 't + 0.1')}; if (op.y < -0.12 && ax < 1.9) col = ${nada('#7f9c86')}; if (ax > 5.0 && ax < 6.0 && abs(on.y) > 0.4) col = ${nada('#d9803a')}; if (op.y > 2.6 && op.y < 3.4 && ax < 0.4) col = ${nada('#d9803a')}; if (ax < 1.9 && op.z > 4.9 && op.z < 5.5) col = ${nada('#d9803a')};
+    if (kupas > 0.775) col = ${nada('#8a8c94')}; else if (kupas > 0.752) col = ${nada('#8f4a38')}; else if (kupas > 0.74) col *= 0.86;
+    if (ax < 1.9 && (abs(op.z + 4.6) < 0.05 || abs(op.z - 1.8) < 0.05 || abs(op.z - 4.4) < 0.05)) col *= 0.74; if (ax < 1.8 && op.z > 1.9 && op.z < 3.4 && op.y > 0.2 && op.y < 1.0) col = ${nada('#a9a28e')}; if (ax < 1.9 && op.z > 5.6 && b.g > 0.5) col *= 0.7;` }
+export const PIPIT_TUA: Rancangan = { geo: badanTua(false), kaca: kacaPipit, cat: CAT_TUA, mesin: [[0, 0.22, 7.4, 0.7]], ujung: [7.1, -0.62, 3.2] }
+export const PIPIT_TUA_PARKIR: Rancangan = { ...PIPIT_TUA, geo: badanTua(true) }
+
+// --- penjara gurun: kompleks 110 x 80 m. Satu blok sel, tembok berkawat, gerbang, dan empat menara yang sorotnya berputar sendiri (uSorot = nyala)
+const MENARA: [number, number][] = [[-52, -37], [52, -37], [52, 37], [-52, 37]]
+function menara(b: Builder) {
+  const kaki = (y: number, w: number): [number, number][] => [[-w, -w], [w, -w], [w, w], [-w, w]].map(([x, z]) => [x, z]) as [number, number][], P0 = kaki(0, 2.6), P1 = kaki(15, 1.7); for (let i = 0; i < 4; i++) { licinkan(b, tabung([[P0[i][0], 0, P0[i][1]], [P1[i][0], 15, P1[i][1]]], 0.28, 5), B.Logam); const j = (i + 1) % 4; for (const [u, v] of [[0, 0.5], [0.5, 1]]) { const q = (k: number, t: number): V => [P0[k][0] + (P1[k][0] - P0[k][0]) * t, 15 * t, P0[k][1] + (P1[k][1] - P0[k][1]) * t]; licinkan(b, tabung([q(i, u), q(j, v)], 0.12, 4), B.Logam) } }
+  box(b, 0, 15, 0, 6.4, 0.4, 6.4, B.Kedua); box(b, 0, 15.4, 0, 5.2, 1.3, 5.2, B.Badan); box(b, 0, 16.7, 0, 4.9, 1.5, 4.9, B.Gelap); for (const x of [-1, 1]) for (const z of [-1, 1]) box(b, x * 2.5, 16.7, z * 2.5, 0.3, 1.5, 0.3, B.Badan); join(b, [[-3.4, 18.2, -3.4], [3.4, 18.2, -3.4], [3.4, 18.2, 3.4], [-3.4, 18.2, 3.4]], [[-0.4, 19.6, -0.4], [0.4, 19.6, -0.4], [0.4, 19.6, 0.4], [-0.4, 19.6, 0.4]], B.Kedua); for (let i = 0; i < 12; i++) box(b, 2.75, 0.6 + i * 1.2, 0, 0.1, 0.12, 0.9, B.Logam)
+}
+export const PENJARA: Rancangan = { mesin: [], geo: () => denganSendi((b, tandai) => {
+  box(b, 0, -0.6, 0, 124, 0.6, 94, B.Bingkai); const tembok = (x0: number, z0: number, x1: number, z1: number) => { const L = Math.hypot(x1 - x0, z1 - z0), h = Math.abs(x1 - x0) > Math.abs(z1 - z0); box(b, (x0 + x1) / 2, 0, (z0 + z1) / 2, h ? L : 1, 6.4, h ? 1 : L, B.Badan); box(b, (x0 + x1) / 2, 6.4, (z0 + z1) / 2, h ? L : 1.5, 0.4, h ? 1.5 : L, B.Kedua); for (const s of [-0.5, 0.5]) licinkan(b, tabung([[x0 + (h ? 0 : s), 7.5, z0 + (h ? s : 0)], [x1 + (h ? 0 : s), 7.5, z1 + (h ? s : 0)]], 0.1, 4), B.Logam); for (let i = 0; i <= L / 8; i++) { const t = (i * 8) / L; box(b, x0 + (x1 - x0) * t, 6.8, z0 + (z1 - z0) * t, 0.16, 1.1, 0.16, B.Logam) } }
+  tembok(-50, -35, -9, -35); tembok(9, -35, 50, -35); tembok(50, -35, 50, 35); tembok(50, 35, -50, 35); tembok(-50, 35, -50, -35)
+  // gerbang geser, pos jaga, blok sel bertingkat dua dengan jendela sempit, dan lapangan
+  for (const s of [-1, 1]) box(b, s * 9.5, 0, -35, 2.4, 9, 2.4, B.Kedua); box(b, 0, 8, -35, 20, 1.2, 1.8, B.Kedua); box(b, 5, 0, -34, 9, 6, 0.5, B.Logam); box(b, -14.5, 0, -29, 6, 4.2, 5, B.Badan); box(b, -14.5, 4.2, -29, 7, 0.4, 6, B.Kedua); box(b, -14.5, 1.8, -31.6, 4, 1.3, 0.2, B.Lampu)
+  box(b, 8, 0, 12, 58, 9, 16, B.Badan); box(b, 8, 9, 12, 60, 0.7, 18, B.Kedua); box(b, 8, 9.7, 12, 18, 2.6, 9, B.Badan); box(b, 8, 12.3, 12, 19, 0.5, 10, B.Kedua); box(b, 22, 9.7, 14, 3, 2.2, 3, B.Logam); box(b, -14, 9.7, 9, 4, 1.6, 4, B.Logam); box(b, -30, 0, 16, 12, 5.5, 10, B.Badan); box(b, -30, 5.5, 16, 13, 0.5, 11, B.Kedua); licinkan(b, tabung([[-36, 0, -8], [-36, 9, -8]], 0.3, 5), B.Logam); licinkan(b, licin([[-36, 9, -8, 2.2, 2.2], [-36, 12.4, -8, 2.2, 2.2], [-36, 13.2, -8, 0.4, 0.4]], 12), B.Aksen)
+  // pesawat terbang ringan diparkir di luar: landasan sekolah terbang ada di sebelahnya
+  for (const [x, z] of [[-24, -18], [-20, -18], [30, -16], [30, -12]]) box(b, x, 0, z, 2, 1.3, 3.8, B.Gelap)
+  const t = new Builder(); menara(t); for (const [i, [x, z]] of MENARA.entries()) { tempel(b, t, new THREE.Matrix4().makeRotationY(Math.atan2(-x, -z)).setPosition(x, 0, z)); const m = b.mat.length; licinkan(b, tabung([[x, 18.6, z], [x, 20.6, z]], 0.2, 5), B.Logam); licinkan(b, licin([[x, 21.1, z + 0.8, 0.3], [x, 21.1, z + 0.3, 0.75], [x, 21.1, z - 0.7, 0.95], [x, 21.1, z - 0.9, 0.9]], 10), B.Gelap); b.loft([ring(x, 21.1, z - 1.02, 0.78, 0.78, 10), ring(x, 21.1, z - 0.9, 0.8, 0.8, 10)], B.Lampu); licinkan(b, tabung([[x, 21, z - 1], [x, 10.5, z - 26], [x, 0.4, z - 50]], [0.8, 3.6, 6.4], 12), B.Kaca); tandai(m, i + 1) } }),
+  cat: { aksen: '#b98a5e', kedua: '#6a5560', putih: nada('#e6dccb'), fungsi: 'uniform float uSorot;', kanopi: `col = op.y > 20.0 ? (uSorot > 0.3 ? ${hot('#ffffff')} : ${hot('#59636f')}) : ${hot('#ffd98a')};`,
+    badan: `col = ${nada('#b58a72')}; if (b.g > 0.6) col = ${nada('#a87a64')}; if (op.z > 3.9 && op.z < 20.1 && op.x > -21.1 && op.x < 37.1 && abs(on.y) < 0.4 && op.y < 9.0) { float u = (abs(on.z) > 0.5 ? op.x : op.z) / 3.0, v = mod(op.y, 4.5); if (abs(fract(u) - 0.5) < 0.2 && v > 2.1 && v < 3.3) { col = fract(sin(floor(u) * 12.9 + floor(op.y / 4.5) * 4.0) * 437.5) > 0.78 ? ${hot('#ffd98a')} : ${nada('#3a3040')}; if (abs(fract(u * 5.0) - 0.5) < 0.12) col = ${nada('#59525f')}; } } if (abs(on.y) < 0.4 && op.y < 0.8) col *= 0.82; if (abs(on.y) < 0.4 && abs(fract(op.y / 2.13) - 0.5) > 0.47) col *= 0.86;`,
+    awal: `if (m > 4.5 && m < 5.5) { float h = clamp((21.0 - op.y) / 21.0, 0.0, 1.0); if (uSorot < 0.3 || bayer() > (0.42 - 0.28 * h) * (0.5 + 0.8 * abs(dot(N, V)))) discard; o = vec4(${hot('#fff4d4')}, 1.0); return; }` },
+  gerak: TEMBUS(() => ({ uSorot: { value: 1 } }), 'in float aSendi; uniform float uSorot; float sud(){ return aSendi * 1.7 + 0.8 * sin(uTime * (0.35 + aSendi * 0.07) + aSendi * 2.0); } vec3 pts(vec3 v){ float a = sud(), k = cos(a), s = sin(a); return vec3(v.x * k + v.z * s, v.y, -v.x * s + v.z * k); } vec3 alas(){ return aSendi < 1.5 ? vec3(-52.0, 0.0, -37.0) : aSendi < 2.5 ? vec3(52.0, 0.0, -37.0) : aSendi < 3.5 ? vec3(52.0, 0.0, 37.0) : vec3(-52.0, 0.0, 37.0); }', 'if (aSendi < 0.5) return p; vec3 e = alas(); return e + pts(p - e);', 'return aSendi < 0.5 ? v : pts(v);') }

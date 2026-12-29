@@ -20,6 +20,22 @@ Sama di ketiga pesawat, supaya terbaca sebagai satu teknologi musuh:
 | 4.2, 4.3 | Kapal Cermin | Ace musuh. Badan setipis jarum, sayap sabit yang ujungnya melengkung naik, ekor pita. Kulitnya mengilap seperti cermin toska dan memantulkan langit, dengan satu garis cakrawala keemasan. Kubah madu yang cukup bening untuk melihat sosok ramping berhelm di dalamnya. **Tidak ada petunjuk siapa pilotnya**: tidak ada merah, lencana, atau bagian buatan manusia | `acuan-cermin.png` |
 | 4.2 | Walet Damar | Walet serbu dengan inti memanjang di punggung, menggantikan mulut udara dan nosel lama. Sayap luar merapat ke belakang 36 derajat saat burner menyala, sambungannya selaput toska bersisik yang ikut meregang. Ujung batang ekor berselubung toska. Hidung, misil, kaca, dan motif burung walet tetap | `acuan-walet-damar.png` |
 | 4.6 | Rajawali Damar | Rajawali dengan dua mesin dalam diganti inti damar di garpu toska, di depan tepi sayap. Keduanya menunduk 84 derajat untuk turun tegak; dua semburan kecil di bawah ekor menyeimbangkan. Ruang bom ditutup menjadi kabin berjendela, landasan berengsel di bawah ekor turun sampai tanah, roda besar berpasangan. Paruh, kepala putih, sisik bulu, dua mesin luar, dan ekor kipas tetap | `acuan-rajawali-damar.png` |
+| 4.1 | Gerbang uji | Lengkung rangka putih 52 m di atas dua kereta luncur jingga, lubang terbang 40 x 38 m. Lampu amber di sisi dalam berlari saat gilirannya, padam sesudah dilewati | `acuan-gerbang-uji.png` |
+| 4.1 | Hanggar di atas es | Kubah berusuk kelabu dan jingga 42 x 52 m di atas kaki hidrolik, setengah tertimbun salju. Pintunya terbuka dan terang. Gubuk mesin dengan cerobong uap panas bumi | `acuan-hanggar-es.png` |
+| 4.1 | Sungai lava, semburan uap | Ruas lava 60 x 120 m yang bisa disambung; kerak gelap retak merah sampai kuning, tepi basal lalu salju. Uap 46 m, tembus pandang bertitik, bisa menyembur dan berhenti | `acuan-lava.png`, `acuan-uap.png` |
+| 4.2 | Pos pengintai | Teknologi musuh, 32 m: batang toska di atas akar yang mencengkeram batu, enam kelopak menutup satu mata amber, tiga cincin tipis melayang. Saat membuka, matanya padam: kosong | `acuan-pos-tepui.png` |
+| 4.2 | Jet skuadron kedua | **Pakai ulang bentuk Alap asli.** Cat abu muda dengan satu warna per pilot (enam), kaca abu | `acuan-jet-kedua.png` |
+| 4.2 | Jet di dalam damar | Jet skuadron kedua yang seluruhnya amber, di dalam lapisan bening dengan tetesan yang berhenti. Kokpitnya terang dan redup pelan: denyut orang di dalam damar yang sudah ada sejak 2.1, jangan dijelaskan | `acuan-jet-beku.png` |
+| 4.4 | Pesawat Dr. Leyla | Jet penumpang kecil 17 m, sipil, krem dengan garis ungu tua, jendela hangat, dua mesin di ekor | `acuan-leyla.png` |
+| 4.4 | Balon udara | 21 m, enam corak dari satu bentuk, keranjang anyam berisi tiga orang yang melambai. Terang dari dalam saat pembakarnya menyala | `acuan-balon.png` |
+| 4.4, 4.5 | Misil manusia | 4,6 m, abu baja, kepala kaca hitam, sirip persegi, api putih kebiruan. Tanpa cincin, tanpa toska, tanpa amber | `acuan-misil-dingin.png` |
+| 4.5 | Pipit tua | **Pakai ulang badan Pipit.** Bedanya sayap ekor di puncak sirip, tangki jingga di ujung sayap, antena bengkok, dan cat krem hijau yang mengelupas sampai dasar merah bata dan logam. Dua kursi, tanpa senjata | `acuan-pipit-tua.png` |
+| 4.5 | Penjara gurun | Kompleks 124 x 94 m: blok sel, tembok berkawat, gerbang geser, menara air, empat menara dengan lampu sorot yang berputar sendiri-sendiri. Hanggar sekolah terbang memakai `gudang` yang sudah ada | `acuan-penjara.png` |
+| 4.5 | Tiga pengejar | **Pakai ulang** jet Zainab, Cole, dan Mateo (`SKUADRON`). Tidak perlu desain baru; justru harus jet yang sama supaya langsung dikenali. Sesi game cukup menambah lampu terbang malam | `acuan-zainab.png`, `acuan-cole.png`, `acuan-mateo.png` |
+| 4.6 | Kota batu | Punggung gunung berteras 235 x 165 m: ladang, lima belas rumah batu beratap jerami dan seng, tangga, jemuran, tumpukan jagung, kandang. Teras pendaratan 64 x 56 m untuk Rajawali Damar. Di puncak satu rumah seng dengan bendera kecil. Untuk dilihat dari udara; orang dan rumah jarak dekat tetap di cutscene | `acuan-kota-batu.png` |
+| 4.6 | Senapan penjaga | Laras kembar di lingkaran karung pasir, satu penembak, berputar dan mendongak | `acuan-senapan.png` |
+| 4.6 | Senjata Fajar | 9 m, putih kelabu, licin, tanpa tulisan atau tanda bahaya, sirip kisi. Cahayanya putih dingin di tiga sambungan, makin terang menjelang nol | `acuan-fajar.png` |
+| 4.6 | Pesawat pembawa Fajar | Sayap terbang gelap 54 m, bersudut, tanpa jendela yang terlihat. Dua daun pintu di perut membuka, lalu Fajar dilepas | `acuan-pembawa.png` |
 
 Berdampingan dengan versi Fase 3: ada di halaman, dan `banding-alap-damar.png` untuk kedua versi Alap Damar.
 
@@ -33,19 +49,30 @@ Berdampingan dengan versi Fase 3: ada di halaman, dan `banding-alap-damar.png` u
 - WALET DAMAR: `the same swallow-painted scout jet with crescent wings and amber canopy, with a long glowing amber core along its spine wrapped in dark teal petal plates, dark teal scales over the wing joints, two pointed teal tail booms.` Burner: `outer wings swept back, golden flame.`
 - RAJAWALI DAMAR: `the same white-headed brown kite bomber with a yellow hooked beak, with two inner engines replaced by alien engines: maroon nose cone, amber ring, dark teal petal plates around a glowing amber core, each held between two dark teal fork plates in front of the wing; a row of warm lit round cabin windows.` Mendarat: `inner engines pointing straight down with golden flames, big paired wheels lowered.` Memuat: `ramp under the tail lowered to the ground, highland villagers with bundles and two alpacas walking up.`
 
+- GERBANG UJI: `tall white truss arch on two orange ski sleds anchored on ice, glowing amber light segments along its inner edge, small camera boxes on top.`
+- HANGGAR DI ATAS ES: `large ribbed grey and orange arched hangar on stilts, half buried in snow, wide open doors with warm light inside, ramp with lamps, side hut with two steaming geothermal chimneys, windsock.`
+- SUNGAI LAVA: `river of lava with drifting dark cracked crust, red to bright yellow cracks, black basalt banks, snow beyond, tall steam columns.`
+- POS PENGINTAI: `alien watch post on a cliff top: slender teal stalk growing from root-like legs gripping the rock, bud of six teal petals closed around an amber eye, three thin golden rings floating around the stalk.` Kosong: `petals open, the eye dull and dark.`
+- JET SKUADRON KEDUA: `six light grey twin-tail jets of the same model, each with its own single accent color (green, yellow, blue, pink, purple, orange) on the tail tips and wing band, grey canopies.` Di dalam damar: `the same jet entirely amber inside a clear honey shell with frozen drips, hanging still in the air.`
+- PESAWAT LEYLA: `small friendly civilian jet, cream with a dark plum stripe, warm round windows, two engines at the tail, T-shaped tail.`
+- BALON: `hot air balloons with bold stripes, zigzags, checks or spirals in red, teal, orange, purple, green, wicker baskets with three waving people, glowing from inside when the burner is lit.`
+- MISIL MANUSIA: `cold steel-grey missile, black glass tip, square fins, thin pale stripe, short blue-white flame, no ring, no warm colors.`
+- PIPIT TUA: `old round two-seat trainer jet with two bubble canopies, faded cream and green paint with orange training bands, large peeling patches showing brick-red primer and bare metal, T-shaped tail, orange wingtip tanks, bent antenna mended with tape, no weapons.`
+- PENJARA: `desert prison compound of reddish-brown walls with wire on top, long two-storey cell block with narrow barred windows, sliding gate, water tower, four lattice watchtowers with sweeping white searchlights.`
+- KOTA BATU: `stone village on terraced Andean mountainside, small stone houses with thatched and tin roofs, crop terraces, stone stairs, laundry lines, piles of golden corn, a flat paved stone terrace with torches at one side, one tin-roofed house with a small flag at the very top.`
+- SENAPAN: `old twin-barrel gun inside a ring of sandbags, olive paint with rust, one gunner.`
+- FAJAR: `smooth clean grey-white cylindrical weapon, dark round nose, lattice fins, no text, no warning marks, thin seams glowing pure cold white.` Pembawanya: `dark matte grey flying wing with sharp angular edges and no visible windows, belly doors open.`
+
 ## Untuk pemasangan nanti
 - `ALAP_DAMAR_A`, `ALAP_DAMAR_B` dan versi `_PARKIR`-nya (`alap.ts`), `CERMIN` (`cermin.ts`), `WALET_DAMAR` (`walet.ts`), `RAJAWALI_DAMAR`, `RAJAWALI_DAMAR_MUAT` (`rajawali.ts`). Dipasang dengan `rakit(uniforms, rancangan)` atau `makeJet`, sama seperti Fase 3.
 - `const d = gerakDamar(grup.userData.gerak)`, lalu tiap bingkai `d.ikuti(burnerMenyala, dt)`. Nyala liarnya naik sendiri dalam 7 detik burner dan turun dalam 3,5 detik. `d.angka.uLiar.value` (0 sampai 1) bisa dipakai langsung untuk jumlah titik musuh di radar. `d.tarik` (-1 kiri sampai 1 kanan) untuk membelokkan jet; apinya melengkung ke arah yang sama.
 - Cermin: `uLentur` (-1 sampai 1, sayap menunduk atau naik saat bermanuver), `uTangan` (1 = telapak di kaca), `uNyala`.
 - Alap: `uSayap`, `uLipat`, `uRoda` sama dengan Alap Mk II. Walet: `uSayapLuar`. Rajawali: `uTegak` (mesin menunduk), `uRoda`, `uPintu` (landasan). Tanah di y = `TANAH` (-4,6 m) saat roda turun.
+- Benda Fase 4 lain ada di `islandia.ts`, `amazon.ts`, `kapadokia.ts`, `gurun.ts`, dan `andes.ts`. Angka yang bisa diatur dari luar: `uNyala` (gerbang, balon), `uKuat` (uap), `uBuka` (pos pengintai), `uSorot` (penjara), `uPutar` dan `uAngkat` (senapan), `uSiap` (Fajar), `uPintu` dan `uJatuh` (pembawa). `TERAS` di `andes.ts` adalah pusat dan ukuran teras pendaratan.
+- Balon ratusan sebaiknya digambar berulang dari satu bentuk (instancing), tanpa garis tepi kalau jauh.
 - Lidah apinya bagian dari model, jadi api bawaan `makeJet` perlu dimatikan untuk mesin damar.
 - Semua gerak dan api dihitung di shader: satu geometri, jumlah gambar tidak bertambah.
 - Segitiga termasuk garis tepi, dalam ribuan: Alap Damar A 9,9, B 13,8; Cermin 5,6; Walet Damar 9,3; Rajawali Damar 21,8 (dengan penduduk 26,8). Lebih berat dari Fase 3 (5,5; 4; 6,8). Kelancaran di HP asli belum diuji.
+- Benda lain, dalam ribuan: gerbang 5,7; hanggar es 8; ruas lava 2,8; uap 1,1; pos pengintai 5,4; jet kedua 1,2; jet beku 3,7; pesawat Leyla 3,5; balon 1,6; misil 1; Pipit tua 2,5; penjara 7,5; kota batu 9,5; senapan 5,1; Fajar 2,1; pembawa 3.
 
-## Benda Fase 4 yang belum punya desain
-Daftar saja, belum dibuat:
-- **4.1**: gerbang uji terbang; hanggar di atas es; sungai lava dan semburan uap.
-- **4.2**: pos pengintai di puncak tepui; jet skuadron kedua, enam buah; jet yang membeku di dalam damar.
-- **4.4**: pesawat Dr. Leyla Aksoy; balon udara dan keranjangnya; misil manusia tanpa cincin.
-- **4.5**: Pipit tua sekolah terbang yang catnya mengelupas; jet pengejar Direktorat; penjara gurun, menara, dan lampu sorot.
-- **4.6**: kota batu dan teras tempat mendarat; senapan penjaga lembah; senjata Fajar dan pesawat pembawanya.
+Semua benda di daftar Fase 4 kini punya usulan desain.
