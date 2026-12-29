@@ -1,5 +1,7 @@
 # Aturan main Fase 6
 
+Halaman gamenya: https://claude.ai/artifact/KVe3KbCm3AEr9tVYiDLSxG (pribadi pemilik game). Halaman desainnya: https://claude.ai/artifact/TTCgaUoKxkm5oG6Z2agu6g
+
 Berisi spoiler. Kodenya di `src/story/f6/`: tiap misi punya berkas aturan tanpa gambar (`teratai`, `harmattan`, `siaran`, `longhorn`) dan berkas gambar (`m61` sampai `m65`). Hanya ikut di halaman Fase 6 (`npm run halaman:fase6`), supaya ceritanya tidak bocor ke halaman utama.
 
 ## Yang berlaku di semua misi
