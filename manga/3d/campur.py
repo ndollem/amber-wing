@@ -55,7 +55,7 @@ class Campur:
         n = s.kode[k]; x0, y0, x1, y1 = s.letak[n][1]; out = {}
         if n in s.susun3:
             for i, q in enumerate(q.lstrip('+') for q in s.susun3[n]):
-                im = Image.open(f'{G3}/{n}-{q}.png'); g = (im.width - (x1 - x0)) // 2; kx = (0, 0, im.width, im.height) if i == 0 else im.convert('RGBA').getchannel('A').getbbox(); im.crop(kx).save(f'{L}/{k}-L-{"latar" if i == 0 else q}.png', optimize=True); out['latar' if i == 0 else q] = (x0 - g + kx[0], y0 + kx[1], x0 - g + kx[2], y0 + kx[3])
+                im = Image.open(f'{G3}/{n}-{q}.png'); g = (im.width - (x1 - x0)) // 2; kx = (0, 0, im.width, im.height) if i == 0 else im.convert('RGBA').getchannel('A').getbbox() or (0, 0, 2, 2); im.crop(kx).save(f'{L}/{k}-L-{"latar" if i == 0 else q}.png', optimize=True); out['latar' if i == 0 else q] = (x0 - g + kx[0], y0 + kx[1], x0 - g + kx[2], y0 + kx[3])
             return out
         B0 = None
         for i, f in enumerate(sorted(glob.glob(f'{G3}/{n}-*.png'))):   # bingkai berikutnya hanya menyimpan daerah yang berubah
