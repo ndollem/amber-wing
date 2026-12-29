@@ -16,7 +16,7 @@ export const isNight = () => night
 export const sunShown = () => (night ? '0.0' : storm || evening ? 'uClear' : dawn ? '(uClear * 3.0)' : '1.0')
 export const isStorm = () => storm
 export const isEvening = () => evening
-const DIM = [0.17, 0.21, 0.36], LIFT = [0.012, 0.014, 0.035]
+let DIM = [0.17, 0.21, 0.36], LIFT = [0.012, 0.014, 0.035]
 const vec = (hex: string, dim: boolean) => {
   const n = parseInt(hex.slice(1), 16)
   return `vec3(${[n >> 16, (n >> 8) & 255, n & 255].map((v, i) => (dim ? (v / 255) * DIM[i] + LIFT[i] : v / 255).toFixed(4)).join(',')})`
@@ -116,4 +116,4 @@ export const HOT_AMBER = `vec3 amber(float t){ return ramp(${hot('#7a3a12')}, ${
 /** langit siang terakhir: dipakai lagi saat tema dikembalikan sesudah menggambar hanggar */
 let terakhir: Siang = { putih: 0, cincin: 0, tinggi: 0.108 }
 /** ganti tema warna; berlaku untuk shader yang dirakit sesudahnya, jadi panggil sebelum membuat dunia */
-export function setTheme(t: Theme, langit?: Siang) { night = t === 'malam'; storm = t === 'badai'; evening = t === 'petang'; dawn = t === 'fajar'; day = t === 'siang' || dawn ? (terakhir = langit ?? terakhir) : null; SUN.set(-0.42, day?.tinggi ?? 0.108, -0.78).normalize(); COMMON = common(); FRAG = frag() }
+export function setTheme(t: Theme, langit?: Siang) { night = t === 'malam'; DIM = night && langit?.aurora ? [0.36, 0.47, 0.6] : [0.17, 0.21, 0.36]; LIFT = night && langit?.aurora ? [0.014, 0.03, 0.05] : [0.012, 0.014, 0.035]; storm = t === 'badai'; evening = t === 'petang'; dawn = t === 'fajar'; day = t === 'siang' || dawn ? (terakhir = langit ?? terakhir) : null;  SUN.set(-0.42, day?.tinggi ?? 0.108, -0.78).normalize(); COMMON = common(); FRAG = frag() }

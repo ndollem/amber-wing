@@ -26,3 +26,9 @@ export const SIARAN: Record<Level, { hp: number; luka: number; sulut: number; ru
   pilot: { hp: 4, luka: 15, sulut: 34, rudal: 88, ombak: [4.4, 4.2, 3], lama: [42, 48, 32], kawan: 34, jatuh: 17, bantu: true, besar: 4, jet: 2, jeda: 6.4 },
   ace: { hp: 3, luka: 18, sulut: 27, rudal: 102, ombak: [3.8, 3.6, 2.6], lama: [44, 50, 34], kawan: 34, jatuh: 15, bantu: false, besar: 5, jet: 2, jeda: 5 },
 }
+/** 6.4. Satu kena = gagal. tanda = detik sebelum pecahan lewat, sela = jarak antar pecahan jatuh (m) di hujan dan saat naik, celah = jari-jari jalur aman di antara bangkai (m), lubang = jari-jari lubang di dinding pecahan, dinding = jarak antar dinding Togar (m), buka = detik sebelum tiba lubangnya terbuka, selang = jari-jari dan detik mengisi dari Laras, kait = jari-jari dan detik menyerahkan mesin, waktu = batas bintang (detik), pandu = tarikan kembali ke jalur saat stik dilepas */
+export const LONGHORN: Record<Level, { tanda: number; sela: [number, number]; celah: number; lubang: number; dinding: number; buka: number; selang: [number, number]; kait: [number, number]; waktu: number; pandu: number }> = {
+  kadet: { tanda: 3, sela: [450, 520], celah: 104, lubang: 78, dinding: 780, buka: 4, selang: [46, 7], kait: [34, 1.2], waktu: 152, pandu: 0.9 },
+  pilot: { tanda: 2.6, sela: [370, 450], celah: 82, lubang: 60, dinding: 660, buka: 3.2, selang: [36, 9], kait: [26, 1.6], waktu: 144, pandu: 0.5 },
+  ace: { tanda: 2.25, sela: [305, 390], celah: 66, lubang: 47, dinding: 560, buka: 2.6, selang: [28, 11], kait: [20, 2], waktu: 140, pandu: 0.2 },
+}

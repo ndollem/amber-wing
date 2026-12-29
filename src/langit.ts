@@ -6,6 +6,7 @@ export interface Siang {
   /** tinggi matahari di langit (sumbu y sebelum dinormalkan; senja 0,108) */ tinggi: number
   /** warna yang memutihkan langit: jelaga di Kano, salju di Alpen */ kabut?: string
   /** tanah berpasir menjadi abu bekas kebakaran */ abu?: boolean
+  /** malam yang diterangi aurora: lebih terang dari malam biasa */ aurora?: boolean
   /** pohon hijau, hanya di akhir "Siap" */ hijau?: boolean
 }
 /** langit, matahari, awan, kabut, dan laut: [senja, siang] */
@@ -35,6 +36,7 @@ export const LANGIT = {
   banda: { putih: 0.08, cincin: 2.7, tinggi: 0.3 },
   kano: { putih: 0.72, cincin: 2.3, tinggi: 0.34, kabut: '#efe6d8', abu: true },
   alpen: { putih: 0.3, cincin: 1.95, tinggi: 0.27 },
+  aurora: { putih: 0, cincin: 0, tinggi: 0.108, aurora: true },
   fajar: { putih: 0.55, cincin: 1.22, tinggi: 0.1 },
   hijau: { putih: 0.12, cincin: 0, tinggi: 0.4, hijau: true },
 } satisfies Record<string, Siang>

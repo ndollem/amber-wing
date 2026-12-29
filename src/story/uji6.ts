@@ -5,6 +5,7 @@ import { HABITS as H61, Teratai, banda, makePilot as pilot61 } from './m61/terat
 import { HABITS as H62, Harmattan, makePilot as pilot62 } from './m62/harmattan'
 import { kano } from './m34/kano'
 import { HABITS as H63, Siaran, alpen, makePilot as pilot63 } from './m63/siaran'
+import { HABITS as H64, Longhorn, makePilot as pilot64, setengahBumi } from './m64/longhorn'
 
 const pilih = ((globalThis as { MISI?: string[] }).MISI ?? []), ikut = (m: string) => !pilih.length || pilih.includes(m)
 const pad = (s: string, n: number) => s.padEnd(n), avg = (l: number[]) => l.reduce((a, b) => a + b, 0) / Math.max(1, l.length)
@@ -34,6 +35,13 @@ if (ikut('6.3')) {
   for (const level of LEVELS) for (const [nama, habit] of Object.entries(H63)) {
     const runs = Array.from({ length: 8 }, (_, k) => { const e = new Siaran(level), p = pilot63(e, habit, { roll: () => { if (e.f.roll()) e.rolled() }, lepas: () => { e.lepas() } }, k + 1); if (CURANG.includes(nama)) e.reset(level, 1); let gagal = 0; const kenapa: string[] = []; for (let i = 0; i < 60 * 700 && e.phase !== 'tanya' && gagal < 5; i++) { e.step(1 / 60, p(1 / 60)); if (e.phase === 'gagal' && e.t > 0.5) { gagal++; kenapa.push(e.alasan + e.checkpoint); e.reset(level, e.checkpoint) } } return { ok: e.phase === 'tanya', gagal, kenapa, time: e.time, hits: e.hits, menara: e.menara, akurat: e.kena / Math.max(1, e.tembak), hilang: e.hilang } })
     lapor('6.3', level, nama, runs.filter(r => r.ok).length, 8, ` gagal ${avg(runs.map(r => r.gagal)).toFixed(1)}  waktu ${avg(runs.map(r => r.time)).toFixed(0)}  kena ${avg(runs.map(r => r.hits)).toFixed(1)}  menara ${avg(runs.map(r => r.menara)).toFixed(0)}  akurat ${avg(runs.map(r => r.akurat)).toFixed(2)}  hilang ${avg(runs.map(r => r.hilang)).toFixed(1)}  utuh ${runs.filter(r => r.ok && r.menara === 100).length}  ${[...new Set(runs.flatMap(r => r.kenapa))].join(' ')}`)
+  }
+}
+if (ikut('6.4')) {
+  buildWorld(setengahBumi, () => true)
+  for (const siapa of ['togar', 'laras'] as const) for (const level of LEVELS) for (const [nama, habit] of Object.entries(H64)) {
+    const runs = Array.from({ length: 6 }, (_, k) => { const e = new Longhorn(level, siapa), p = pilot64(e, habit, { lepas: () => { e.lepas() } }, k + 1); if (CURANG.includes(nama)) e.reset(level, 1); let gagal = 0; const kenapa: string[] = []; for (let i = 0; i < 60 * 600 && e.phase !== 'selesai' && gagal < 12; i++) { e.step(1 / 60, p(1 / 60)); if (e.phase === 'gagal' && e.t > 0.3) { gagal++; kenapa.push(String(e.checkpoint)); e.reset(level, e.checkpoint) } } return { ok: e.phase === 'selesai', gagal, kenapa, time: e.time, waktu: e.time <= e.tune.waktu } })
+    lapor(`6.4 ${siapa}`, level, nama, runs.filter(r => r.ok).length, 6, ` gagal ${avg(runs.map(r => r.gagal)).toFixed(1)}  waktu ${avg(runs.map(r => r.time)).toFixed(0)}  tepat waktu ${runs.filter(r => r.ok && r.waktu).length}  bersih ${runs.filter(r => r.ok && !r.gagal).length}  ruas ${runs.flatMap(r => r.kenapa).sort().join('')}`)
   }
 }
 console.log(salah ? `${salah} GAGAL` : 'semua lolos')

@@ -59,3 +59,10 @@ Alamat uji: `?misi=6.3&langsung=1&dari=0..3`. Gambar: `docs/misi/6.3.webp`.
 - 6.1: pertanyaan "Boleh?" selalu selesai dibaca di latihan, ibu Bayu mendapat adegan penuh layar (`6.1-tengah`), jeda sesudah tiap titik pesawat komando, pembom harus dipancing dulu di gelombang pertama Kadet, dan kamera Sekar lebih kecil di layar pendek.
 - 6.0: bidikan dekat Raka, cap RAHASIA, sepatu, dan rantai lampu; halaman "Roll" memperlihatkan cincinnya.
 - Pilihan 5.2 dibaca dengan nama yang sama seperti ditulis Fase 5 (`front`).
+
+### 6.4 Longhorn: selesai
+Alamat uji: `?misi=6.4&langsung=1&dari=0..5`, dengan `&siapa=togar` atau `&siapa=laras`. Gambar: `docs/misi/6.4.webp`.
+- Latihan: dua tiang merah; pecahan jatuh di sana di semua ketinggian, jadi terbang tinggi tidak membantu.
+- Lima ruas dengan titik ulang masing-masing: hujan pecahan, bangkai dengan jalan yang ditunjukkan Cole, bantuan (Togar membuka lubang di dinding pecahan, atau Laras mengisi bahan bakar dari selangnya), pendakian di udara tipis, dan kait Cole.
+- Pemain sendiri yang melontarkan mesinnya. Cole naik, satu titik menyala, dan tiga benang emas menemukannya.
+- Bintang waktu memakai hitungan "Fajar". Waktu yang hilang karena mengulang tidak dihitung.

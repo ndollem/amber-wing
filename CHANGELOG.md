@@ -4,6 +4,12 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Misi 6.4 Longhorn
+- Aurora di seluruh langit dan pantulannya di laut. Kota demi kota di bawah memadamkan lampunya, lalu berpendar keemasan.
+- Satu kali kena berarti mengulang, dari titik ulang yang dekat. Tiang merah menandai tempat pecahan armada akan jatuh, di semua ketinggian.
+- Yang selamat di 5.2 mengubah ruas tengahnya: Togar membuka lubang di dinding pecahan, atau Laras mengisi bahan bakar di udara.
+- Di puncak, pemain melontarkan mesinnya sendiri kepada Cole.
+
 ### Misi 6.3 Suara Dunia
 - Menjaga menara siaran di Alpen tanpa radar dan tanpa kunci misil: semua dibidik dengan tangan. Rudal tanpa awak datang dalam tiga lapis, dan yang terakhir harus kena beberapa kali.
 - Seiring siaran Marsekal, jet Direktorat berhenti menembak satu per satu dan ikut menjaga.
