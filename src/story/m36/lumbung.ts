@@ -4,7 +4,7 @@ import { TUNING, type Level } from '../../difficulty'
 import { ALAP, Flight, clamp, damp, lerp, type Input } from '../../flight'
 import { heightAt, smooth } from '../../world'
 import { wrap } from '../m11/course'
-import { BATAS, BIBIR, FROM, JARUM, KEJAR, LUMBUNG_DI, PINTU, STEP, TITIK, at, half, locate } from './ngarai'
+import { BATAS, BIBIR, FROM, JARUM, KEJAR, LUMBUNG_DI, PINTU, SKALA, STEP, TITIK, at, half, locate } from './ngarai'
 
 const FRAME = { ...ALAP, cruise: 122, burner: 164, turn: 0.98, margin: 26, floor: 10, brave: 0, ceiling: 260 }, easy = (t: number) => { const k = clamp(t, 0, 1); return k * k * (3 - 2 * k) }, v = new THREE.Vector3(), v2 = new THREE.Vector3()
 /** skala jet di misi ini, dan setengah lebar sayapnya yang terlihat (Walet serbu, sayap pendek) */
@@ -39,6 +39,10 @@ export interface Pilar { s: number; sisi: 1 | -1; t: number }
 /** sudut pilar: 1 = tegak, 0 = rebah melintang */
 export const tegak = (p: Pilar) => { const u = clamp((p.t - PILAR.warn) / PILAR.jatuh, 0, 1); return p.t < 0 ? 1 : 1 - 0.05 * smooth(0, PILAR.warn, p.t) - 0.95 * u * u }
 export interface Tembakan { pos: THREE.Vector3; vel: THREE.Vector3; close: number; tti: number; t: number; live: boolean; /** cahaya lain yang datang bersamaan: arah dari jet */ lain: THREE.Vector3[]; jumlah: number }
+/** bangkai Lumbung diam lama sebelum cutscene penutup (detik sejak penopang ketiga patah) */
+export const LAMA_FILM = 25.5
+const BANTU = new THREE.Object3D()
+export interface Puing { id: number; u: number; w: number; y: number; r: number; t: number; kena: boolean }
 export interface Misil { pos: THREE.Vector3; vel: THREE.Vector3; ke: number; t: number; serang: number }
 
 export type Fase = 'susup' | 'kejar' | 'naik' | 'turun' | 'jatuh' | 'ketahuan' | 'runtuh'
@@ -52,9 +56,11 @@ export class Serbu {
   /** celah kedua: -1 = belum, 0.. = detik sejak dinding menutup, buka = sudah diledakkan Mateo */ tutup = -1; buka = false
   /** jet miring sendiri karena tombolnya tidak ditekan */ dibantu = false; bersih = true; jarumBersih = true
   // babak C
+  /** goyah = 0..3 mengikuti jumlah yang patah, pelan: kapalnya makin miring dan turun. Gambar, penanda, dan sasaran semuanya memakai pose ini */ goyah = 0; private jamC = 0
+  puing: Puing[] = []; private puingT = 0; private seri = 0; mental = 0
   u = 0; w = 0; serang = 0; patah = [0, 0, 0]; patahKe: number[] = []; satu = false; kunci = 0; incar = -1; misil: Misil[] = []; reload = 0; salvo = 0; aim = new THREE.Vector3(0, 1, 0); private next = 0; private patahSerang = 0; private naik0 = 0
   lead = 0
-  on: { bump?(): void; crash?(n: number): void; lanjut?(): void; spot?(): void; ketahuan?(): void; kejar?(): void; tembak?(n: number): void; dodge?(): void; kena?(): void; bahaya?(j: 'batu' | 'longsor' | 'pilar', sisi: number, pertama: boolean): void; hantam?(j: 'batu' | 'pilar', s: number, lat: number): void; atas?(): void; jarum?(): void; tutup?(): void; mateo?(): void; ledak?(): void; lewat?(bersih: boolean): void; naik?(): void; lepas?(): void; retak?(i: number): void; patah?(i: number, n: number): void; turun?(): void; runtuh?(): void; out?(): void } = {}
+  on: { tahap?(n: number): void; tertutup?(i: number): void; puing?(p: Puing): void; bump?(): void; crash?(n: number): void; lanjut?(): void; spot?(): void; ketahuan?(): void; kejar?(): void; tembak?(n: number): void; dodge?(): void; kena?(): void; bahaya?(j: 'batu' | 'longsor' | 'pilar', sisi: number, pertama: boolean): void; hantam?(j: 'batu' | 'pilar', s: number, lat: number): void; atas?(): void; jarum?(): void; tutup?(): void; mateo?(): void; ledak?(): void; lewat?(bersih: boolean): void; naik?(): void; lepas?(): void; retak?(i: number): void; patah?(i: number, n: number): void; turun?(): void; runtuh?(): void; out?(): void } = {}
   private told = new Set<string>(); private heal = 0; private atasT = 0; private ke = 0; private lalu = 0
   constructor(public level: Level) { this.reset() }
   get tune() { const T = TUNING[this.level]; return { ...T.sneak, ...T.lumbung, guide: T.pass.guide, guard: T.pass.guard } }
@@ -70,7 +76,7 @@ export class Serbu {
   reset(level = this.level, from = 0, sisa = false) {
     this.level = level; const s = FROM[from], f = (this.f = new Flight({ ...FRAME })), p = at(s); this.phase = from === 0 ? 'susup' : from < 3 ? 'kejar' : 'naik'; this.t = this.safe = this.tilt = this.slow = this.lat = this.lihat = this.heal = this.atasT = this.reload = this.kunci = this.salvo = this.lalu = 0; this.hold = this.brake = this.sorot = this.tinggi = this.dibantu = false; this.incar = -1; this.misil = []; this.shot = null; this.told.clear(); this.hp = this.tune.hp; this.s = s; this.checkpoint = from
     if (!sisa) this.jatuh = 0; if (!from && !sisa) { this.time = this.hits = this.dodged = 0; this.bersih = this.jarumBersih = true }
-    if (from < 3) { this.patah = [0, 0, 0]; this.patahKe = []; this.satu = false; this.serang = 0; this.bersih = true } this.ekor = from === 0 ? 0 : from === 1 ? 6 : 2; this.tutup = -1; this.buka = from === 3
+    if (from < 3) { this.patah = [0, 0, 0]; this.patahKe = []; this.satu = false; this.serang = 0; this.bersih = true; this.goyah = 0 } this.puing = []; this.puingT = 1.2; this.ekor = from === 0 ? 0 : from === 1 ? 6 : 2; this.tutup = -1; this.buka = from === 3
     const K = KEJADIAN, T = this.tune; this.longsor = K.flatMap(q => (q.j === 'longsor' ? [new Longsor(q.s, q.sisi, q.long, T.bebas)] : [])); this.pilar = K.flatMap(q => (q.j === 'pilar' ? [{ s: q.s, sisi: q.sisi, t: -1 }] : [])); this.batu = K.flatMap(q => (q.j === 'batu' ? T.batu.map(d => ({ s: q.s + Math.abs(d) * 0.15, lat: q.lat + d, t: -1, kena: false, ke: JELAJAH })) : []))
     for (const h of [...this.longsor, ...this.batu, ...this.pilar]) if (h.s < s) h.t = 99; this.ke = K.findIndex(q => q.s > s - 20); if (this.ke < 0) this.ke = 99
     f.slot = f.sheer = true; f.pos.set(p.x, JELAJAH, p.z); f.yaw = this.road = p.yaw; f.speed = T.cruise; this.lead = s + 130; if (from === 3) this.mulaiNaik(true)
@@ -83,7 +89,7 @@ export class Serbu {
     const { f } = this; this.t += dt; if (this.flying) this.time += dt; this.safe = Math.max(0, this.safe - dt); for (const h of [...this.longsor, ...this.batu, ...this.pilar]) if (h.t >= 0) h.t += dt; if (this.tutup >= 0) this.tutup += dt
     if (this.phase === 'jatuh') { if (this.t < 1.5) f.fall(dt); if (this.t > 2 && this.jatuh < NYAWA) { this.reset(this.level, this.checkpoint, true); this.on.lanjut?.() } return }
     if (this.phase === 'ketahuan') { f.step(dt, { ...inp, x: 0, y: 0, burner: false, top: false }); return }
-    if (this.phase === 'runtuh') { if (this.lalu < 1 && this.t > 18.5) { this.lalu = 1; this.on.out?.() } return }
+    if (this.phase === 'runtuh') { if (this.lalu < 1 && this.t > LAMA_FILM) { this.lalu = 1; this.on.out?.() } return }
     if (!this.ngarai) { this.keAtas(dt, inp); return }
     const T = this.tune, celah = this.celah; let x = inp.x, y = inp.y
     // bantuan: di celah wajib miring, jet miring sendiri kalau tombolnya lupa ditahan. Bintangnya hilang
@@ -148,22 +154,39 @@ export class Serbu {
 
   // --- babak C
   private mulaiNaik(langsung: boolean) { const { f } = this; this.phase = 'naik'; this.t = 0; this.checkpoint = 3; this.shot = null; this.ekor = 0; this.serang++; this.patahSerang = 0; this.next = langsung ? 2.4 : 2.8; this.naik0 = f.pos.y; this.kunci = 0; this.incar = -1; const dx = f.pos.x - LUMBUNG_DI.x, dz = f.pos.z - LUMBUNG_DI.z, yw = LUMBUNG_DI.yaw; this.u = Math.cos(yw) * dx - Math.sin(yw) * dz; this.w = -Math.sin(yw) * dx - Math.cos(yw) * dz; this.on.naik?.() }
-  /** titik lemah penopang ke-i di dunia */
-  titik(i: number, out: THREE.Vector3) { const q = TITIK[i], yw = LUMBUNG_DI.yaw; return out.set(LUMBUNG_DI.x + Math.cos(yw) * q.u, q.y - 28, LUMBUNG_DI.z - Math.sin(yw) * q.u) }
+  /** letak dan kemiringan Lumbung sekarang; panjang lengkung penopangnya ikut terbawa */
+  pose(o: THREE.Object3D) { const g = this.goyah, a = this.jamC; o.position.set(LUMBUNG_DI.x, LUMBUNG_DI.y - 16 * g + 4 * Math.sin(a * 0.21), LUMBUNG_DI.z); o.rotation.set(0.034 * g + 0.012 * g * Math.sin(a * 0.9), LUMBUNG_DI.yaw + Math.PI / 2, -0.03 * g, 'YXZ'); o.scale.setScalar(SKALA); o.updateMatrixWorld(true); return o }
+  /** misil yang dibutuhkan satu penopang; yang terakhir satu lebih banyak */
+  get kuat() { return this.tune.tahan + (this.patahKe.length === 2 ? 1 : 0) }
+  /** letak lampu di lengkung penopangnya (rad dari titik terbawah). Hanya penopang terakhir yang lampunya bergerak */
+  geserLampu(i: number) { return this.patahKe.length === 2 && !this.patahKe.includes(i) ? 0.8 * Math.sin(this.jamC * this.tune.lari) * Math.min(1, this.tahapT / 1.5) : 0 }
+  /** 0..1 pelindungnya terbuka. Sesudah penopang pertama patah, dua yang tersisa menutup bergantian; yang terakhir membukanya lagi karena lampunya lari */
+  buka1(i: number) { if (this.patahKe.length !== 1 || this.patahKe.includes(i)) return 1; const T = this.tune, P = T.buka + T.tutup, sisa = [0, 1, 2].filter(k => !this.patahKe.includes(k)), f = (this.jamC + (sisa.indexOf(i) * P) / 2) % P, m = 0.35; return f < T.buka ? Math.min(1, f / m, (T.buka - f) / m + 0.001) : 0 }
+  terbuka(i: number) { return this.buka1(i) > 0.5 }
+  /** titik lemah penopang ke-i di dunia, dihitung dari pose yang sama dengan gambarnya */
+  titik(i: number, out: THREE.Vector3) { const [, y, z] = TITIK[i], a = -Math.PI / 2 + this.geserLampu(i); return this.pose(BANTU).localToWorld(out.set(Math.cos(a) * 268, Math.sin(a) * (-y - 14) - 4, z)) }
+  /** titik itu dalam ukuran layar: ke kanan (u) dan ke bawah (w) dari pusat Lumbung */
+  bidang(p: THREE.Vector3) { const dx = p.x - LUMBUNG_DI.x, dz = p.z - LUMBUNG_DI.z, yw = LUMBUNG_DI.yaw; return { u: Math.cos(yw) * dx - Math.sin(yw) * dz, w: -Math.sin(yw) * dx - Math.cos(yw) * dz } }
+  /** bagian kapal yang rontok di babak terakhir: jatuh lewat, sebagian menuju jet */
+  private rontok(dt: number) {
+    const T = this.tune; if (this.phase === 'naik' && this.patahKe.length === 2 && this.t > 1 && (this.puingT -= dt) < 0) { this.puingT = T.puing; const k = this.seri++, arah = k % 3 === 0, a = k * 2.4, d = arah ? 0 : 70 + 45 * (k % 4), p: Puing = { id: k, u: this.u + Math.cos(a) * d, w: this.w + Math.sin(a) * d * 0.8, y: LUMBUNG_DI.y - 470, r: arah ? 17 : 13 + (k % 3) * 4, t: 0, kena: false }; if (p.y - this.f.pos.y > 260) { this.puing.push(p); this.on.puing?.(p) } }
+    for (const p of this.puing) { p.t += dt; p.y -= (60 + 70 * Math.min(1, p.t)) * dt; if (!p.kena && Math.abs(p.y - this.f.pos.y) < 14 + p.r * 0.5 && Math.hypot(p.u - this.u, p.w - this.w) < p.r + 6) { p.kena = true; this.sakit(1) } } this.puing = this.puing.filter(p => p.y > 40 && p.y > this.f.pos.y - 420)
+  }
+  private tahapT = 0
   /** tinggi tempat jet harus berbalik */ static ATAP = LUMBUNG_DI.y - 600
   private keAtas(dt: number, inp: Input) {
     const { f } = this, T = this.tune, yw = LUMBUNG_DI.yaw, naik = this.phase === 'naik', x = inp.x, y = inp.y; f.step(dt, { ...inp, x, y, burner: false, top: false })
     const masuk = this.serang === 1 && this.checkpoint === 3 && naik ? easy(this.t / 1.9) : 1, k = naik ? masuk : this.t / LAMA_TURUN
-    if (naik) { f.pitch = 1.55 * masuk; f.speed = T.naik * masuk + f.speed * (1 - masuk); f.pos.y = Math.max(f.pos.y, 0); const naikV = Math.sin(f.pitch) * T.naik; this.naik0 += naikV * dt; this.u += (f.sx * T.geser + 0) * dt; this.w += (Math.cos(f.pitch) * f.speed * (1 - masuk) + (f.sy * T.geser * 0.6 - clamp(this.w / 60, -1, 1) * 34 * masuk)) * dt }
+    if (naik) { f.pitch = 1.55 * masuk; f.speed = T.naik * masuk + f.speed * (1 - masuk); f.pos.y = Math.max(f.pos.y, 0); const naikV = Math.sin(f.pitch) * T.naik; this.naik0 += naikV * dt; this.u += (f.sx * T.geser + 0) * dt; this.w += (Math.cos(f.pitch) * f.speed * (1 - masuk) + (f.sy * T.geser * 0.6 - (Math.abs(f.sy) < 0.08 ? clamp(this.w / 60, -1, 1) * 34 * masuk : 0))) * dt }
     else { const e = easy(k), a = Math.max(140, this.lalu); f.pitch = k < 0.5 ? lerp(1.55, -1.25, easy(k * 2)) : lerp(-1.25, 1.55, easy(k * 2 - 1)); this.naik0 = lerp(a, 150, e); this.u *= Math.exp(-0.7 * dt); this.w *= Math.exp(-0.7 * dt) }
-    this.u = clamp(this.u, -440, 440); this.w = clamp(this.w, -240, 170); f.yaw = yw; f.turn = f.sx * 0.5; f.bank = -f.sx * 0.45 * masuk
+    this.u = clamp(this.u, -440, 440); this.w = clamp(this.w, -300, 300); f.yaw = yw; f.turn = f.sx * 0.5; f.bank = -f.sx * 0.45 * masuk
     f.pos.set(LUMBUNG_DI.x + Math.cos(yw) * this.u - Math.sin(yw) * this.w, this.naik0, LUMBUNG_DI.z - Math.sin(yw) * this.u - Math.cos(yw) * this.w); f.vel.set(0, naik ? T.naik * masuk : -190 * Math.sin(Math.PI * k), 0)
     // arah bidik: stick menggeser bidikan ke kiri, kanan, atas, dan bawah layar
     const c = Math.cos(f.pitch), sn = Math.sin(f.pitch); v.set(-Math.sin(yw) * c, sn, -Math.cos(yw) * c); this.aim.copy(v).addScaledVector(v2.set(Math.cos(yw), 0, -Math.sin(yw)), f.sx * 0.62).addScaledVector(v2.set(-Math.sin(yw), 0, -Math.cos(yw)), f.sy * 0.42).normalize()
     if (this.hp < T.hp && (this.heal += dt) > T.heal) { this.hp++; this.heal = 0 }
-    this.reload = Math.max(0, this.reload - dt); this.roket(dt); if (this.phase === 'runtuh') return
+    this.reload = Math.max(0, this.reload - dt); this.jamC += dt; this.tahapT += dt; this.goyah += (this.patahKe.length - this.goyah) * damp(0.9, dt); this.mental = Math.max(0, this.mental - dt); this.rontok(dt); if (!this.flying) return; this.roket(dt); if (this.phase === 'runtuh') return
     if (!naik) { this.shot = null; if (this.t > LAMA_TURUN) { this.phase = 'naik'; this.t = 0; this.serang++; this.patahSerang = 0; this.next = 1.5 } return }
-    let best = -1, sudut = Math.cos(T.kerucut); if (masuk > 0.9) for (let i = 0; i < 3; i++) { if (this.patahKe.includes(i) || this.misil.filter(m => m.ke === i).length + this.patah[i] >= T.tahan) continue; const d = this.titik(i, v).sub(f.pos).normalize().dot(this.aim); if (d > sudut) { sudut = d; best = i } }
+    let best = -1, sudut = Math.cos(T.kerucut); if (masuk > 0.9) for (let i = 0; i < 3; i++) { if (this.patahKe.includes(i) || this.misil.filter(m => m.ke === i).length + this.patah[i] >= this.kuat || !this.terbuka(i)) continue; const d = this.titik(i, v).sub(f.pos).normalize().dot(this.aim); if (d > sudut) { sudut = d; best = i } }
     if (best !== this.incar) { this.incar = best; this.kunci = 0 } else if (best >= 0) this.kunci = Math.min(1, this.kunci + dt / T.kunci)
     this.cahayaDatang(dt); if (!this.flying) return
     if (!this.shot && (this.next -= dt) < 0 && Serbu.ATAP - this.naik0 > T.naik * (T.eta + 0.2)) { this.salvo++; this.next = T.jeda; this.tembak(this.patahKe.length === 0 ? 1 : this.patahKe.length === 1 ? 3 : 12, T.eta) }
@@ -171,9 +194,9 @@ export class Serbu {
   }
   lepas() { if (this.phase !== 'naik' || this.reload > 0 || this.incar < 0 || this.kunci < 1) return false; this.misil.push({ pos: this.f.pos.clone(), vel: this.aim.clone().multiplyScalar(300), ke: this.incar, t: 0, serang: this.serang }); this.reload = 0.45; this.kunci = 0; this.incar = -1; this.on.lepas?.(); return true }
   private roket(dt: number) {
-    for (const m of [...this.misil]) { m.t += dt; this.titik(m.ke, v).sub(m.pos); const d = v.length(), laju = 330 + 260 * Math.min(1, m.t); v.multiplyScalar(laju / d); m.vel.lerp(v, damp(5, dt)).setLength(laju); m.pos.addScaledVector(m.vel, dt); if (d > 26 && m.t < 6) continue
-      this.misil.splice(this.misil.indexOf(m), 1); if (this.patahKe.includes(m.ke)) continue; if (++this.patah[m.ke] < this.tune.tahan) { this.on.retak?.(m.ke); continue }
-      this.patahKe.push(m.ke); if (m.serang === this.serang) this.patahSerang++; this.next = Math.min(this.next, 0.25); if (this.patahKe.length === 2 && this.shot?.live) { this.shot.lain.push(...Array.from({ length: 12 - this.shot.jumlah }, () => { const a = Math.random() * 6.283; return new THREE.Vector3(Math.cos(a) * 0.9, 0.25 + Math.random() * 0.7, Math.sin(a) * 0.9).normalize() })); this.shot.jumlah = 12 } this.on.patah?.(m.ke, this.patahKe.length); if (this.patahKe.length === 3) { this.satu = this.patahSerang === 3; this.phase = 'runtuh'; this.t = this.lalu = 0; this.shot = null; this.misil = []; this.on.runtuh?.(); return } }
+    for (const m of [...this.misil]) { m.t += dt; this.titik(m.ke, v).sub(m.pos); const d = v.length(), laju = 330 + 260 * Math.min(1, m.t); v.multiplyScalar(laju / d); m.vel.lerp(v, damp(5, dt)).setLength(laju); m.pos.addScaledVector(m.vel, dt); if (d > 34 && m.t < 6) continue
+      this.misil.splice(this.misil.indexOf(m), 1); if (this.patahKe.includes(m.ke)) continue; if (++this.patah[m.ke] < this.kuat) { this.on.retak?.(m.ke); continue }
+      this.patahKe.push(m.ke); if (m.serang === this.serang) this.patahSerang++; this.next = Math.min(this.next, 0.25); this.tahapT = 0; if (this.patahKe.length === 1) this.jamC = this.tune.buka * 0.4; this.puingT = 0.8; if (this.patahKe.length === 2 && this.shot?.live) { this.shot.lain.push(...Array.from({ length: 12 - this.shot.jumlah }, () => { const a = Math.random() * 6.283; return new THREE.Vector3(Math.cos(a) * 0.9, 0.25 + Math.random() * 0.7, Math.sin(a) * 0.9).normalize() })); this.shot.jumlah = 12 } this.on.patah?.(m.ke, this.patahKe.length); if (this.patahKe.length < 3) this.on.tahap?.(this.patahKe.length); if (this.patahKe.length === 3) { this.satu = this.patahSerang === 3; this.phase = 'runtuh'; this.t = this.lalu = 0; this.shot = null; this.misil = []; this.on.runtuh?.(); return } }
   }
 
   /** 0..1 perlu melambat */
@@ -208,8 +231,9 @@ export function makePilot(e: Serbu, h: Habit, act: { roll(): void; lepas(): void
     t += dt; const { f } = e, g = (k: number) => h.shake * Math.sin(t * k + seed) * Math.sin(t * k * 0.4 + seed * 2), out: Input = { x: 0, y: 0, ax: 0, ay: 0, burner: false, top: false, cockpit: false }; let hold = false; if (h.diam) return out
     if (e.shot !== lama) { lama = e.shot; mau = rnd() < h.roll } if (e.shot?.live && mau && e.now && e.shot.tti < e.tune.early - h.lag * 0.7) act.roll()
     if (e.ngarai) { const a = e.aman(e.s + 40), y = h.tinggi ? 400 : a.y, p = at(e.s + 115, a.lat); out.x = clamp(-wrap(Math.atan2(-(p.x - f.pos.x), -(p.z - f.pos.z)) - f.yaw) * (h.lag > 0.2 ? 1.5 : 2.6) + g(2.1), -1, 1); out.y = clamp((f.pos.y - y) / 40 + g(1.7), -1, 1); hold = h.miring && a.miring }
-    else if (e.phase === 'naik') { let i = e.incar; if (i < 0 || e.kunci === 0) { let d0 = 1e9; for (let k = 0; k < 3; k++) if (!e.patahKe.includes(k) && e.misil.filter(m => m.ke === k).length + e.patah[k] < e.tune.tahan) { const d = Math.abs(TITIK[k].u - e.u); if (d < d0) { d0 = d; i = k } } }
-      if (i >= 0) { e.titik(i, v).sub(f.pos); const u = TITIK[i].u - e.u, tinggi = Math.max(60, v.y); out.x = clamp(u / tinggi / 0.62 + g(2.1) * 0.6, -1, 1); out.y = clamp(-e.w / tinggi / 0.42 + g(1.7) * 0.5, -1, 1) } if (e.kunci >= 1 && (tunggu += dt) > 0.12 + h.lag) { tunggu = 0; act.lepas() } }
+    else if (e.phase === 'naik') { let i = e.incar; if (i < 0 || e.kunci === 0) { let d0 = 1e9; for (let k = 0; k < 3; k++) if (!e.patahKe.includes(k) && (e.terbuka(k) || e.utuh === 1) && e.misil.filter(m => m.ke === k).length + e.patah[k] < e.kuat) { const d = Math.abs(e.bidang(e.titik(k, v)).u - e.u); if (d < d0) { d0 = d; i = k } } }
+      if (i >= 0) { e.titik(i, v); const q = e.bidang(v), tinggi = Math.max(60, v.y - f.pos.y); out.x = clamp((q.u - e.u) / tinggi / 0.62 + g(2.1) * 0.6, -1, 1); out.y = clamp((q.w - e.w) / tinggi / 0.42 + g(1.7) * 0.5, -1, 1) }
+      const b = e.puing.find(p => !p.kena && p.y > f.pos.y && p.y - f.pos.y < 330 && Math.hypot(p.u - e.u, p.w - e.w) < p.r + 22); if (b && h.roll > 0.7) out.x = b.u > e.u ? -1 : 1; if (e.kunci >= 1 && (tunggu += dt) > 0.12 + h.lag) { tunggu = 0; act.lepas() } }
     late.push({ i: out, hold }); const n = h.lag > 0 && late.length > h.lag / dt ? late.shift()! : h.lag ? late[0] : late.pop()!; e.hold = n.hold; return n.i
   }
 }

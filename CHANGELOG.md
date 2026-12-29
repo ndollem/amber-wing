@@ -11,11 +11,32 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Alap Damar versi A dipilih jadi yang resmi. Sisik sayap Walet Damar diperkecil. Pembawa Fajar lebih gelap dan lebih rinci. Logo Direktorat dirancang, dipakai di pembawa Fajar dan enam jet pilot muda. Desain semuanya disetujui pemilik game; belum dipasang di game.
 - Semua desain Fase 4 disetujui dan final, termasuk kapal Cermin dan benda tiap misi. Catatan Cermin disesuaikan dengan naskah 4.3: badan kapal tanpa merah, kain merah kusam di leher pilotnya hanya terlihat saat kokpit berhadapan dengan kokpit.
 
+### Perbaikan panel cutscene Fase 3
+- 3.0: Mayor Wulan di mejanya, kelima jet terlihat utuh, dan bola kertas di lantai ikut bergerak.
+- Pembuka 3.1: kelima jet terlihat utuh. Pembuka 3.2: tetes air lebih kecil. Penutup 3.5: jet Cole tanpa tanduk.
+
+### Babak akhir 3.6 dirombak
+- Tiap penopang punya tantangan sendiri: yang pertama terbuka, dua berikutnya menutup pelindung bergantian, dan lampu yang terakhir bergerak sambil puing berjatuhan.
+- Penanda penopang diperbaiki: dulu kiri dan kanan tertukar. Yang patah bertanda silang, dan papan di kiri atas menghitungnya.
+- Lumbung makin miring tiap penopangnya patah. Jatuhnya terseret dua kilometer: sayapnya patah, tebing batu roboh, dan paritnya tertinggal di gurun, lalu lentera naik dalam sunyi.
+
+### Misi 3.5 lebih jelas
+- Latihan singkat saat pertama kali: dua tempat yang dijaga, memindahkan kawan, memancing kapal kecil, lalu mengebom kapal besar. Bisa dilewati, dan bisa diulang dari tombol Latihan di lembar misi.
+- Hulu dan Hilir di layar menjadi Bendungan dan Pompa, dengan persen terbungkus dan jumlah kapal yang menyerang.
+- Tombol kawan memuat nama lengkap, tempat yang dijaga, dan keahliannya. Pesan serangan menyebut tindakannya.
+- Lembar misi memuat cara main tiga baris bergambar.
+
+### Akhir misi 3.4 lebih singkat
+- Jeda dari bom terakhir Zainab sampai cutscene penutup menjadi sekitar 8 detik, dari sekitar 19 detik. Heningnya 3 detik, dan radionya tetap terbaca.
+
+### Cutscene 3.5 dan 3.6: Fase 3 lengkap
+- Pembuka dan penutup 3.5 serta 3.6 bergerak, dalam dua bahasa. Semua cutscene Fase 3 sekarang terpasang.
+- Teks bawah 3.5 dan 3.6 dilengkapi: 18 kalimat hilang atau terpotong saat panel berganti.
+
 ### Misi 3.6 Lumbung
 - Penutup Fase 3 di Grand Canyon, dengan Walet serbu: menyusup di dasar ngarai, dikejar sambil tebingnya runtuh, lalu naik tegak lurus dan mematahkan tiga penopang.
 - Mateo membuka celah terakhir dan mendarat di tepi sungai. Lumbung jatuh ke gurun, dan ribuan lentera naik dari bangkainya.
 - Tiga kesempatan: jatuh pertama dan kedua langsung lanjut dari titik ulang.
-- Pembuka dan penutupnya masih berupa teks.
 
 ### Cutscene 3.3 dan 3.4, dan perapian Fase 3
 - Pembuka dan penutup 3.3 serta 3.4 bergerak, dalam dua bahasa. Tulisan di dalam gambarnya ikut bahasa yang dipilih.

@@ -593,6 +593,10 @@ Pengebom berat Rajawali di atas enam ladang damar. Aturan di `src/story/m34/lada
 ### 3.5 Hujan di Sungai Nil
 Rajawali memimpin Cole, Hana, dan Mateo menjaga dua tempat yang berjarak 3,5 km. Aturan di `src/story/m35/delta.ts`, dunia di `nil.ts`, angka per tingkat di kolom `delta` `src/difficulty.ts`.
 
+**Latihan** (pertama kali dimainkan, atau tombol Latihan di lembar misi): jam misi berhenti dan tidak ada kerusakan. Langkah berikutnya baru muncul sesudah yang sebelumnya dilakukan: (1) melihat Bendungan dan Pompa, (2) mengetuk kawan, (3) memancing kapal kecil ke kawan, (4) mengebom kapal besar. Kalau pemain diam 7 detik, jet dibantu ke arah tujuannya. Pilot uji menyelesaikannya dalam sekitar 40 detik.
+
+Di layar selalu Bendungan dan Pompa; hulu dan hilir hanya ada di dialog.
+
 | | Kadet | Pilot | Ace |
 |---|---|---|---|
 | Kapal kecil per serangan | 2 sampai 6 | 2 sampai 6 | 2 sampai 8 |
@@ -609,7 +613,7 @@ Rajawali memimpin Cole, Hana, dan Mateo menjaga dua tempat yang berjarak 3,5 km.
 - **Pengalih** di detik 128: serangan besar ke hulu yang hampir tidak merusak. Bayu memindahkan semuanya ke hilir.
 - **Gagal**: salah satunya terbungkus penuh. Titik ulang: menjelang aba-aba, dan menjelang serangan pengalih.
 - **Bintang**: kerusakan baru terlihat, dan baru dihitung, di atas 25% terbungkus.
-- Alamat uji: `?misi=3.5&langsung=1&dari=1`. `&sejak=30`, `&aba=4`, `&botol=6`, `&sauh=1`, `&tembak=0.6`, atau `&akhir=3` membekukan gambar.
+- Alamat uji: `?misi=3.5&langsung=1&dari=1`. `&latih=3.1` (langkah 3, bagian 1; `.2` = sesudah berhasil), `&sejak=30`, `&aba=4`, `&botol=6`, `&sauh=1`, `&tembak=0.6`, atau `&akhir=3` membekukan gambar.
 
 ### Alap Mk II (tempat uji berangin, dipakai misi 3.3 nanti)
 Angka rasanya di `ALAP2_RASA` `src/story/m33/topan.ts`, anginnya di kolom `topan` `src/difficulty.ts`.
@@ -657,6 +661,7 @@ Pesawat Walet serbu, sekitar 95 detik ditambah 18 detik Lumbung jatuh.
 
 - **Babak A, menyusup:** tiga kapal pengawas menyorot dasar ngarai. Meter Terlihat penuh = ketahuan, ulang dari awal. Lubang Jarum wajib miring.
 - **Babak B, dikejar:** tiga tembakan bercincin bergantian dengan batu jatuh, dua longsor, dan dua pilar tumbang (naik melewatinya). Terlalu tinggi ditembaki dari bibir ngarai. Mateo meledakkan dinding yang menutup, lalu celah kedua wajib miring.
-- **Babak C, naik:** jempol kiri menggeser jet dan bidikan, Misil saat terkunci. Cahaya datang satu, lalu tiga, lalu dua belas sekaligus. Kalau penopangnya belum habis, jet berputar dan naik lagi; yang sudah patah tetap patah.
+- **Babak C, naik:** jempol kiri menggeser jet dan bidikan, Misil saat terkunci. Penopang pertama terbuka. Dua berikutnya menutup pelindungnya bergantian (terbuka 2,8 / 2,2 / 1,9 detik; tertutup 1,5 / 1,8 / 1,9 detik). Lampu penopang terakhir bergerak di sepanjang lengkungnya, butuh satu misil lebih banyak, dan puing jatuh tiap 1,6 / 1,3 / 0,95 detik. Cahaya datang satu, lalu tiga, lalu dua belas sekaligus. Kalau belum habis, jet berputar dan naik lagi; yang sudah patah tetap patah.
+- **Jatuhnya (25 detik, bisa dilewati):** miring 3 detik, turun, menyentuh gurun di detik 9, terseret sampai detik 17, lalu lentera.
 - **Jatuh tiga kali** = gagal. Titik ulang: saat dikejar, tengah kejaran, bawah Lumbung.
 - Alamat uji: `?misi=3.6&langsung=1&dari=1` (2 = tengah kejaran, 3 = naik). `&jarak=5000`, `&tembak=1.2&ke=2`, `&naik=4`, `&patah=1`, atau `&akhir=9` membekukan gambar.

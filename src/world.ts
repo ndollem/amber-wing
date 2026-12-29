@@ -126,6 +126,15 @@ function buildMaps(shape: Shape, bare?: Bare) {
   return { height, info, species }
 }
 
+/** ubah tinggi tanah di satu kotak selagi bermain (parit bekas seretan 3.6). Hanya baris yang berubah yang dikirim ulang ke GPU */
+export function ubahTanah(w: { height: THREE.DataTexture; info: THREE.DataTexture }, x0: number, z0: number, x1: number, z1: number, tinggi: (x: number, z: number, k: number) => number) {
+  const i0 = Math.max(1, Math.floor(x0 / CELL)), i1 = Math.min(N - 2, Math.ceil(x1 / CELL)), j0 = Math.max(1, Math.floor(z0 / CELL)), j1 = Math.min(N - 2, Math.ceil(z1 / CELL)), hgt = w.height.image.data as Uint16Array, nrm = w.info.image.data as Uint8Array
+  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const k = j * N + i; H[k] = tinggi(i * CELL, j * CELL, k); hgt[k] = THREE.DataUtils.toHalfFloat(H[k]) }
+  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const k = j * N + i, nx = H[k - 1] - H[k + 1], nz = H[k - N] - H[k + N], l = Math.hypot(nx, 2 * CELL, nz); nrm[k * 4] = (nx / l * 0.5 + 0.5) * 255; nrm[k * 4 + 1] = (nz / l * 0.5 + 0.5) * 255 }
+  for (const t of [w.height, w.info]) { for (let j = j0; j <= j1; j++) t.addUpdateRange((j * N + i0) * 4, (i1 - i0 + 1) * 4); t.needsUpdate = true }
+}
+export const tanahDi = (k: number) => H[k]
+
 /** R = sapuan kuas, G = awan halus, B = noise halus, A = noise butir. Semua tileable. */
 export function buildBrush() {
   const S = 512, r = rng(5), stroke = new Float32Array(S * S).fill(0.5), out = new Uint8Array(S * S * 4)

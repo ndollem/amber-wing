@@ -656,3 +656,32 @@ Pilihan yang diambil, untuk ditinjau:
 Hasil pilot uji: Kadet dan Pilot tamat 8/8 dengan pilot jempol, Ace 8/8 dengan rata-rata 0,6 gagal. Terbang tinggi atau tidak menyentuh layar tidak pernah tamat.
 
 Medan berlapis: `setLapis()` di `terrain.ts`, dipakai lewat `lapis` di `makeRig`.
+
+### Cutscene 3.5 dan 3.6 (2026-12-29)
+Dari cabang manga, commit 3b51dd9, dengan `pemutar.js` baru (`gelapSemua`).
+
+Teks bawahnya di daftar sesi manga tidak berlanjut ke panel berikutnya, dan satu kalimat pembuka 3.5 ("Di kiri dan kanannya duduk dua delegasi...") tidak ada sama sekali. `ambil-manga.py` sekarang melengkapinya dari `vo/waktu-baris.json`, khusus Fase 3; yang sudah tertulis tidak diubah. Periksa dengan `python3 tools/cek-subtitle.py`. Usul: sesi manga membetulkan daftarnya juga.
+
+Uji baru di `tools/uji-skuadron.cjs`: `utuh` (pemain baru dari 3.0 sampai akhir 3.6), `lima`, `enam`, dan `menu`.
+
+### Jeda di akhir 3.4 (2026-12-29)
+Pemilik game merasa jeda sesudah Zainab mengebom desanya terlalu lama. Penyebabnya waktu tunggu tetap, bukan pemuatan: hening 10 detik (sesuai naskah), radio, lalu 4,5 dan 2,2 detik. Sekarang hening 3 detik (`HENING` di `m34/ladang.ts`), dan cutscene menyusul begitu radio selesai. Penutupnya disiapkan sejak "Tidur yang nyenyak".
+
+Usul untuk sesi orkestrator: ubah "Radio mati selama sepuluh detik" di naskah 3.4 menjadi tiga detik.
+
+### 3.5 diperjelas (2026-12-29)
+Pemilik game bingung dengan ikon, kata hulu dan hilir, dan sifat kawan. Aturan latihannya di `delta.ts` (bagian "latihan"), papannya di `main.ts`, gambar kecilnya di `gambar.ts`. Penanda selesai disimpan sebagai adegan `3.5-latihan`, jadi latihan tidak diulang.
+
+Lembar misi: `latihan: true` di `missions.ts` menampilkan "Cara main" (kunci `m3.5.cara0` sampai `cara2`) dan tombol Latihan. Misi lain bisa memakainya juga.
+
+Tingkat kesulitan tidak berubah; hasil pilot uji sama dengan sebelumnya. Tangkapan layar tiap langkah: `docs/misi/3.5-latihan.webp`. Uji: `tools/misi.cjs` bagian `nilLatihan` dan `nilLewati`.
+
+### Babak akhir 3.6 dirombak (2026-12-29)
+**Penanda yang tidak sinkron:** letak menyamping penanda memakai tanda terbalik terhadap bentuk Lumbung, jadi menembak titik kiri mematahkan penopang kanan. Sekarang gambar, sasaran misil, dan penanda memakai satu pose (`Serbu.pose()` dan `titik()` di `lumbung.ts`). `uji.ts` memeriksanya di semua keadaan.
+
+**Jatuhnya:** `src/story/m36/jatuh.ts`. Gerak, debu, ledakan, menara batu, pecahan, dan parit. Paritnya mengubah peta tinggi tanah selagi diputar (`ubahTanah()` di `world.ts`) dan dipulihkan saat misi diulang. Batas naskah dipakai: ledakan hanya di tepi badan dan penopang, perutnya tidak terbakar, tidak ada rumah atau jalan, dan lentera naik sesudah kapalnya berhenti.
+
+Tangkapan layar: `docs/misi/3.6-penopang.webp` dan `docs/misi/3.6-jatuh.webp`.
+
+### Panel cutscene Fase 3 diperbaiki (2026-12-29)
+Dari cabang manga, commit d32596e: 3.0, pembuka 3.1, pembuka 3.2, dan penutup 3.5. Cutscene lain, rekaman suara, dan pemutarnya tidak berubah. Bahan 4.1 tidak diambil.
