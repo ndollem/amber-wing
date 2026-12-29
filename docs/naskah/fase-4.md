@@ -564,6 +564,7 @@ Pipit tidak akan pernah sanggup menyeberangi samudra. Sekar menatap kepingan int
 **Pesawat:** Pipit, lalu Rajawali Damar. **Tempat:** Andes, kota batu di punggung gunung, lembah penuh terasering, sore.
 **Target:** ungsikan penduduk lembah sebelum hitungan mundur habis.
 **Jalannya:** babak A mendarat di tengah tembakan untuk memberi peringatan. Babak B empat kali bolak-balik mengangkut orang dengan Rajawali, dengan waktu yang makin sempit. Babak C keluar dari lembah.
+**Armada Kolektor** tampak jauh di latar, di balik gunung, sepanjang misi. Mereka berkumpul dan tidak menyerang.
 **Hitungan mundur** terlihat sejak babak B. Keempat perjalanan bisa selesai. Yang kelima tidak pernah cukup waktu.
 **Gagal:** waktu habis sebelum perjalanan keempat. **Bintang:** semua penduduk terangkut.
 
