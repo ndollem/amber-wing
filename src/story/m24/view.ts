@@ -24,7 +24,7 @@ function makeAsh(scene: THREE.Scene, uniforms: Uniforms) {
 }
 
 /** feri penyeberangan, haluannya ke -z. Panjang 92, kira-kira tiga kali jet */
-function ferry(scene: THREE.Scene, uniforms: Uniforms, band: string, n: number) {
+export function ferry(scene: THREE.Scene, uniforms: Uniforms, band: string, n: number) {
   const s = new THREE.Shape(); s.moveTo(-10, 40); s.lineTo(10, 40); s.lineTo(11, -26); s.lineTo(6, -42); s.lineTo(0, -52); s.lineTo(-6, -42); s.lineTo(-11, -26); s.closePath()
   const hull = (h: number, k: number) => new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false }).rotateX(Math.PI / 2).scale(k, 1, k), r = rng(60 + n), p: Part[] = [
     { g: hull(9, 1), color: '#4c5f7a', at: [0, 7, 0] }, { g: hull(1.4, 1.03), color: band, at: [0, 8.2, 0] }, { g: box(18, 8, 48), color: '#d9cfc6', at: [0, 12, 8] }, { g: box(19.4, 0.8, 50), color: '#8d7f8a', at: [0, 16.4, 8] }, { g: box(15, 6, 26), color: '#d9cfc6', at: [0, 19.8, 2] }, { g: box(16.4, 0.8, 28), color: '#8d7f8a', at: [0, 23.2, 2] }, { g: box(12, 5.4, 9), color: '#e6dcd2', at: [0, 26, -7] }, { g: box(12.4, 2.2, 0.6), color: '#2b2743', at: [0, 26.6, -11.6] },

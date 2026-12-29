@@ -4,6 +4,11 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Desain Fase 5 dan 6 dibetulkan, dan halaman semua desain
+- Dibetulkan sesuai temuan: hewan kecil dan akar, inti tua, hutan es, Tembok Besar dan menaranya, reruntuhan Kano, markas Direktorat, pecahan armada, Pipit di pohon, benih, dan payung. Belum disetujui.
+- Bentuk ringan untuk yang jauh: `TEMBOK_JAUH` dan `RERUNTUHAN_JAUH`.
+- Satu halaman berisi 77 desain dari Fase 1 sampai 6. Tiap benda bisa diputar dan didekatkan dengan jari, dan hanya benda yang dibuka yang dimuat (`npm run semua`).
+
 ### Fase 6 bisa dimainkan sampai tamat
 - Lima misi, 6.1 sampai 6.5, dengan dua akhir cerita. Punya halaman dan progres sendiri (`npm run halaman:fase6`). Berisi spoiler. Aturan dan angkanya di `docs/GAMEPLAY-FASE6.md`.
 - Tidak ada yang dibunuh: penghitung "Musuh jatuh" berganti menjadi "Diselamatkan".

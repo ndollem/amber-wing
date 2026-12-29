@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Semua desain Amber Wing</title>
+<meta name="claude:search" content="Every aircraft, place and object of a pixel-art jet game, grouped by its six phases. Each one opens as a 3D model to turn with a finger and pinch closer, drawn in chunky pixels with dithering. The last two phases can be marked approved or needs change. Dusk violet, amber and cream. A model viewer or design gallery. Contains story spoilers.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--ink:#f6e7d8;--dim:#cbbfd2;--gold:#ffd766;--bg:#1c1e39;--slab:#2b2a4a;--line:#57547a;--red:#ff8a5c;--ok:#8fd08a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-monospace,Menlo,Consolas,'Roboto Mono',monospace;overflow-x:clip}
+body.buka{overflow:hidden}
+button,a{font:inherit;color:inherit}
+button{min-height:44px;background:var(--slab);border:2px solid var(--line);cursor:pointer;padding:6px 12px}
+button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1c1e39;font-weight:700}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+header{padding:28px 16px 18px;max-width:1240px;margin:auto}
+h1{font-size:clamp(30px,8vw,52px);line-height:1.05;margin:0 0 10px;color:var(--gold);text-wrap:balance}
+header p{margin:0;max-width:62ch}
+.awas{margin-top:14px;padding:10px 14px;background:#6a2738;color:#ffe9dc}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-block:2px solid var(--line)}
+nav div{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;max-width:1240px;margin:auto;scrollbar-width:none}
+nav a{flex:none;min-height:44px;display:grid;place-items:center;padding:0 14px;background:var(--slab);text-decoration:none}
+main{max-width:1240px;margin:auto;padding:0 16px 96px}
+section>h2{font-size:clamp(24px,6vw,36px);line-height:1.1;margin:40px 0 2px;color:var(--gold)}
+section>p{margin:0;color:var(--dim)}
+h3{font-size:16px;margin:22px 0 8px;font-weight:400;color:var(--dim)}
+.petak{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.petak a{position:relative;display:flex;flex-direction:column;background:var(--slab);text-decoration:none;line-height:1.3}
+.petak img{display:block;width:100%;aspect-ratio:16/11;image-rendering:pixelated;background:#75689f;object-fit:cover}
+.petak span{padding:8px 10px 10px;font-size:15px}
+.petak b{position:absolute;top:0;left:0;background:var(--red);color:#1c1e39;font-size:13px;padding:2px 8px}
+.petak i{align-self:flex-start;margin:-4px 10px 10px;font-style:normal;font-size:13px;padding:1px 7px;border:1px solid var(--line);color:var(--dim)}
+.petak i.setuju{background:var(--ok);color:#1c1e39}.petak i.ubah{background:#ffb1a0;color:#1c1e39}
+.petak i.setuju{background:var(--ok);color:#1c1e39}.petak i.ubah{background:#ffb1a0;color:#1c1e39}
+#lihat{position:fixed;inset:0;z-index:5;background:var(--bg);display:grid;grid-template:56px minmax(0,1.35fr) minmax(0,1fr)/minmax(0,1fr)}
+#lihat[hidden]{display:none}
+.atas{display:flex;gap:6px;align-items:center;padding:6px 8px}
+.atas h2{flex:1;margin:0;font-size:18px;line-height:1.15;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.atas button{width:44px;padding:0;flex:none;font-size:20px}
+.stage{position:relative;overflow:hidden}
+.stage canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:none;cursor:grab}
+.alat{position:absolute;right:8px;bottom:8px;display:grid;gap:6px}.alat button{width:48px;height:48px;padding:0;font-size:22px;background:#1c1e39}
+.petunjuk{position:absolute;left:10px;bottom:10px;margin:0;font-size:14px;text-shadow:1px 1px #1c1e39,-1px -1px #1c1e39,1px -1px #1c1e39,-1px 1px #1c1e39;pointer-events:none}
+.tunggu{position:absolute;inset:0;display:grid;place-items:center;background:#4d4886;pointer-events:none}.tunggu[hidden]{display:none}
+.isi{overflow-y:auto;padding:10px 14px 28px;overscroll-behavior:contain}
+.tab{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 10px;padding:0 14px}.tab button{flex:none}
+.isi p{margin:0 0 8px;max-width:64ch}.isi ul{margin:0 0 12px;padding-left:1.2em;max-width:64ch}.isi li{margin-bottom:4px}
+.betul{padding:8px 12px;background:var(--red);color:#1c1e39}
+label{display:grid;margin-bottom:6px;font-size:15px}input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--gold)}
+.baris{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.baris button{flex:1 1 130px}
+.nilai{border-top:2px solid var(--line);padding-top:12px}
+#hasil{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;gap:10px;align-items:center;justify-content:center;padding:8px 12px;background:#1c1e39;border-top:2px solid var(--line)}
+#hasil[hidden]{display:none}
+@media(orientation:landscape) and (min-width:640px){#lihat{grid-template:52px minmax(0,1fr)/minmax(0,1.7fr) minmax(260px,1fr)}.atas{grid-column:1/3}.petak{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}}
+</style>
+</head>
+<body>
+<header>
+<h1>Semua desain Amber Wing</h1>
+<p id="ringkas">Sentuh sebuah gambar untuk memutarnya dengan jari.</p>
+<p class="awas"><strong>Awas bocoran.</strong> Fase 5 dan 6 memperlihatkan akhir cerita.</p>
+</header>
+<nav aria-label="Fase"><div id="fase"></div></nav>
+<main id="daftar"></main>
+<div id="hasil" hidden><span></span><button type="button">Salin penilaian</button></div>
+<div id="lihat" role="dialog" aria-modal="true" aria-labelledby="judul" hidden>
+<div class="atas"><button type="button" id="tutup" aria-label="Kembali ke daftar">×</button><h2 id="judul"></h2><button type="button" id="mundur" aria-label="Sebelumnya">‹</button><button type="button" id="maju" aria-label="Berikutnya">›</button></div>
+<div class="stage"><canvas aria-label="Model 3D, bisa diputar"></canvas><div class="tunggu">Menyusun model</div><p class="petunjuk">Satu jari memutar, dua jari mendekat</p><div class="alat"><button type="button" id="dekat" aria-label="Lebih dekat">+</button><button type="button" id="jauh" aria-label="Lebih jauh">−</button><button type="button" id="ulang" aria-label="Kembali ke sudut awal">⟲</button></div></div>
+<div class="isi"></div>
+</div>
+<script type="module" src="/src/pesawat/semua/halaman.ts"></script>
+</body>
+</html>
