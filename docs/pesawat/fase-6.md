@@ -38,3 +38,11 @@ Lembar acuannya `acuan-<nama>.png` di folder ini. Kelancaran di HP asli belum di
 - MENARA SIARAN: `slim white 128-metre broadcasting tower on an alpine ridge, round glass studio, three pale rings, red light at the tip, beside a cold symmetrical crystal-glass headquarters with a huge pale emblem.`
 - PAYUNG: `golden threads rising from the curved earth and meeting at one bright point, like the ribs of an umbrella, aurora below.`
 - POHON PIPIT: `giant lush green jungle tree with branches grown around a small old mossy trainer plane, soft light blue sky.`
+
+## Dibetulkan 2026-12-29 malam
+Nama, ukuran, titik pusat, dan angka uniform tidak berubah, jadi cukup ambil berkasnya. Yang perlu diperhatikan sesi game:
+- `RERUNTUHAN` 9 sampai 14 ribu segitiga per petak. Untuk disebar pakai `RERUNTUHAN_JAUH` (sekitar 4 ribu).
+- `MARKAS` 8.408 segitiga. Logonya di tengah kedua bilah, sekitar 53 m dari dasar.
+- `PECAHAN` 4 sampai 6 ribu segitiga. `uBara` sekarang hanya membakar sisi bawah dan tepi robekan.
+- `POHON_PIPIT`: Pipitnya di (13, 17,4, -6), menghadap keluar. Bidikan terbaik dari yaw 1,45.
+- `PAYUNG` punya simpul berkelopak di puncak (y 526), `BENIH` berkelopak lima. Susunan contohnya di `src/pesawat/suasana.ts`.

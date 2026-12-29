@@ -4,6 +4,13 @@
 
 Halaman: `npm run fase5` lalu buka `dist-fase5/fase5.html`. Lembar acuan: `FASE=5 node tools/fase4.cjs <folder> [id]`, hasilnya di folder ini.
 
+## Dibetulkan 2026-12-29 malam
+Nama, ukuran, titik pusat, dan angka uniform tidak berubah, jadi cukup ambil berkasnya. Yang perlu diperhatikan sesi game:
+- `src/pesawat/kayu.ts` baru: `dahan()` untuk akar dan batang, `KULIT_KAYU` untuk catnya.
+- `HEWAN`: 12 ribu segitiga. Cukup satu di layar.
+- `TEMBOK` 2.664 segitiga per ruas. Mulai jarak 250 m pakai `TEMBOK_JAUH` (468). `MENARA_TEMBOK` 7.676.
+- Kelopak inti tua dipakai bersama lewat `kelopak()` di `antartika.ts`.
+
 ## Cara memasang
 - Sama dengan Fase 3 dan 4: `rakit(uniforms, RANCANGAN)` untuk benda, `makeJet(scene, uniforms, RANCANGAN)` untuk pesawat pemain. 1 satuan = 1 meter, hidung ke -Z, benda tanah berdiri di y = 0.
 - Angka yang bergerak ada di `root.userData.gerak`, misalnya `(root.userData.gerak as Record<string, { value: number }>).uCakar.value = 1`.

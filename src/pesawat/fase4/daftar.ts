@@ -18,8 +18,10 @@ import { WALET_DAMAR } from './walet'
 
 type A = Record<string, number>
 /** satu tab: rancangan, angka yang dituju, dan letak kamera kalau perlu mendekat: titik pusat, yaw, pitch, zoom */
-export interface Tampilan { nama: string; r: Rancangan; a?: A; lihat?: [[number, number, number], number, number, number] }
-export interface Isi4 { id: string; nama: string; misi: string; tempat: string; tanda: 'Disetujui' | 'Baru' | 'Pakai ulang'; tampilan: Tampilan[]; /** penggeser: tulisan, angka yang diatur */ geser?: [string, string][]; /** angka yang ikut burner */ ikut?: string; /** gambar berdampingan dari empat sisi */ banding?: { nama: string; r: Rancangan; a?: A }[]; /** baris nyala dari belakang: tidur, burner, liar */ nyala?: { nama: string; r: Rancangan }[]; /** gambar sebelum dan sesudah */ foto?: string; /** sudut awal */ sudut?: [number, number]; cerita: string; ciri: string[] }
+export interface Tampilan { nama: string; r: Rancangan; a?: A; lihat?: [[number, number, number], number, number, number]; /** jari-jari yang memenuhi layar, dalam meter; mengalahkan zoom di `lihat` */ R?: number; /** beberapa benda bersama di suasana misinya */ adegan?: Adegan }
+/** benda-benda yang disusun menjadi satu pemandangan. latar = langit di belakangnya */
+export interface Adegan { latar: 'laut' | 'orbit' | 'biru' | 'senja'; isi: { r: Rancangan; di: [number, number, number]; putar?: [number, number, number]; s?: number; a?: A }[] }
+export interface Isi4 { id: string; /** apa yang baru dibetulkan, kalau ada */ betul?: string; nama: string; misi: string; tempat: string; tanda: 'Disetujui' | 'Baru' | 'Pakai ulang'; tampilan: Tampilan[]; /** penggeser: tulisan, angka yang diatur */ geser?: [string, string][]; /** angka yang ikut burner */ ikut?: string; /** gambar berdampingan dari empat sisi */ banding?: { nama: string; r: Rancangan; a?: A }[]; /** baris nyala dari belakang: tidur, burner, liar */ nyala?: { nama: string; r: Rancangan }[]; /** gambar sebelum dan sesudah */ foto?: string; /** sudut awal */ sudut?: [number, number]; cerita: string; ciri: string[] }
 const dekat = (x: number, y: number, z: number, yaw: number, pitch: number, zoom: number): Tampilan['lihat'] => [[x, y, z], yaw, pitch, zoom]
 export const FASE4: Isi4[] = [
   { id: 'alap-damar', nama: 'Alap Damar', misi: '4.1', tempat: 'Islandia, lalu padang garam Uyuni di 4.3', tanda: 'Disetujui', sudut: [2.45, 0.32], ikut: 'uSayap',

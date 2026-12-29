@@ -17,16 +17,19 @@ const SALJU = (t = 't + 0.3') => `ramp(${hot('#8f8fb8')}, ${hot('#b9b6d2')}, ${h
 
 // --- inti tua: telur amber 3 m yang redup, di dalam kulit yang sudah membatu dan retak. Lebih tua dan lebih kasar daripada teknologi musuh lain
 /** urat halus di kelopak inti tua */
-const URAT = 13
-const kulitTua = (b: Builder, x: number, y: number, z: number, k: number) => {
-  licinkan(b, licin([[x, y - 1.5 * k, z, 0.2 * k], [x, y - 1.3 * k, z, 0.62 * k], [x, y - 0.7 * k, z, 1.0 * k], [x, y, z, 1.14 * k], [x, y + 0.7 * k, z, 0.98 * k], [x, y + 1.3 * k, z, 0.58 * k], [x, y + 1.55 * k, z, 0.14 * k]], 16), B.Sarang)
-  // enam kelopak batu yang melengkung: tepinya membulat, cekung ke dalam, ujungnya melentik keluar, dengan urat bercabang di punggungnya
-  for (let i = 0; i < 6; i++) { const a = i * 1.0472 + 0.2, tinggi = 0.95 + (i % 2) * 0.42 + (i === 4 ? -0.35 : 0), w = 0.66 - (i % 2) * 0.07, K = 15, J = 8, patah = i === 4, lebar = (t: number) => w * Math.sin(Math.min(1, 0.2 + t * 0.8) * Math.PI) ** 0.62 * (1 - 0.12 * Math.sin(t * 9 + i))
+export const URAT = 13
+/** satu kelopak yang memeluk telur damar: tepinya membulat, cekung, ujungnya melentik keluar, dengan urat bercabang di punggungnya */
+export function kelopak(b: Builder, [x, y, z]: V, k: number, { a, tinggi, w, patah = false, i = 0 }: { a: number; tinggi: number; w: number; patah?: boolean; i?: number }) {
+  const K = 15, J = 8, lebar = (t: number) => w * Math.sin(Math.min(1, 0.2 + t * 0.8) * Math.PI) ** 0.62 * (1 - 0.12 * Math.sin(t * 9 + i))
     const P = (t: number, u: number, d: number): V => { const Y = -1.52 + (tinggi + 1.52) * t, dasar = 1.24 * Math.sqrt(Math.max(0.05, 1 - (Y / 1.72) ** 2)), r = (dasar + 0.03 + 0.34 * Math.max(0, t - 0.7) ** 1.4 * 2.2 + 0.07 * Math.cos(u * 1.57) + d) * k, A = a + 0.3 * (t - 0.4) + (u * lebar(t)) / Math.max(0.55, dasar); return [x + Math.cos(A) * r, y + (Y - 0.13 * Math.abs(u) ** 2 * t * (patah ? -1.6 * Math.sin(u * 9) : 1)) * k, z + Math.sin(A) * r] }
     const luar: number[] = [], dalam: number[] = [], idx: number[] = [], balik: number[] = []; for (let j = 0; j <= K; j++) for (let q = 0; q <= J; q++) { const u = (q / J) * 2 - 1, e = 0.075 * (1 - u ** 4) * (1 - (j / K) ** 8); luar.push(...P(j / K, u, e)); dalam.push(...P(j / K, u, -0.02)) } for (let j = 0; j < K; j++) for (let q = 0; q < J; q++) { const A = j * (J + 1) + q, Z = A + J + 1; idx.push(A, Z, A + 1, A + 1, Z, Z + 1); balik.push(A, A + 1, Z, A + 1, Z + 1, Z) }
     for (const [pos, id] of [[luar, idx], [dalam, balik]]) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(id); g.computeVertexNormals(); licinkan(b, g, B.Toska) }
     // urat: satu di tengah, lalu berpasangan ke tepi, makin halus ke ujung
     const urat = (l: [number, number][], r0: number) => licinkan(b, tabung(l.map(([t, u]) => P(t, u, 0.085 - 0.075 * u ** 4)), l.map((_, q) => (r0 * (1 - (q / l.length) * 0.85)) * k), 5), URAT); urat(Array.from({ length: 9 }, (_, q): [number, number] => [0.08 + q * 0.108, 0]), 0.034); for (let q = 0; q < 6; q++) for (const s of [-1, 1]) { const t = 0.16 + q * 0.12; urat([[t, 0], [t + 0.05, 0.34 * s], [t + 0.13, 0.66 * s], [Math.min(0.97, t + 0.24), 0.86 * s]], 0.021) } }
+const kulitTua = (b: Builder, x: number, y: number, z: number, k: number) => {
+  licinkan(b, licin([[x, y - 1.5 * k, z, 0.2 * k], [x, y - 1.3 * k, z, 0.62 * k], [x, y - 0.7 * k, z, 1.0 * k], [x, y, z, 1.14 * k], [x, y + 0.7 * k, z, 0.98 * k], [x, y + 1.3 * k, z, 0.58 * k], [x, y + 1.55 * k, z, 0.14 * k]], 16), B.Sarang)
+  // enam kelopak batu yang melengkung: tepinya membulat, cekung ke dalam, ujungnya melentik keluar, dengan urat bercabang di punggungnya
+  for (let i = 0; i < 6; i++) kelopak(b, [x, y, z], k, { a: i * 1.0472 + 0.2, tinggi: 0.95 + (i % 2) * 0.42 + (i === 4 ? -0.35 : 0), w: 0.66 - (i % 2) * 0.07, patah: i === 4, i })
   // akar yang patah di bawahnya, bercabang
   for (let i = 0; i < 6; i++) { const a = i * 1.047 + 0.6, C = Math.cos(a), D = Math.sin(a), L = 1 + (i % 3) * 0.28, q = (r: number, Y: number, g = 0): V => [x + (C * r - D * g) * k, y + Y * k, z + (D * r + C * g) * k]; licinkan(b, tabung([q(0.34, -1.25), q(0.62, -1.62), q(0.72 * L, -1.9, 0.08), q(0.95 * L, -2.12, 0.02)], [0.17 * k, 0.12 * k, 0.07 * k, 0.018 * k], 7), B.Toska); for (const s of [-1, 1]) licinkan(b, tabung([q(0.62, -1.64), q(0.74, -1.85, 0.16 * s), q(0.74, -2.08, 0.3 * s)], [0.07 * k, 0.045 * k, 0.012 * k], 5), B.Toska) }
 }
