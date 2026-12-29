@@ -13,7 +13,7 @@
     "laguna": "tsc --noEmit && vite build -c vite.laguna.ts",
     "halaman": "tsc --noEmit && node tools/halaman.mjs utama",
     "bahan:fase3": "python3 tools/ambil-manga.py --hanya 3. --ke bahan-fase3/manga && python3 tools/suara-en.py --ke bahan-fase3 --dari origin/claude/dazzling-ritchie-0w5tpo",
-    "halaman:fase5": "tsc --noEmit && VITE_HALAMAN=fase5 vite build --outDir dist-fase5-halaman --emptyOutDir",
+    "halaman:fase5": "tsc --noEmit && node tools/halaman5.mjs",
     "uji:fase5": "node tools/uji-fase5.mjs",
     "halaman:fase3": "tsc --noEmit && node tools/halaman.mjs fase3"
   },

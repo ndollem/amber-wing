@@ -1,3 +1,4 @@
+import { FASE_INI } from './halaman'
 // Perakitan: dunia, jet, misil, kamera, input, dan loop.
 import * as THREE from 'three'
 import { startCanyon } from './canyon/main'
@@ -246,8 +247,8 @@ function open(mode: Mode, how?: 'lanjut' | 'daftar') {
   $('logo').firstChild ?? $('logo').append(logo()); $('title').classList.remove('off'); $('msg').textContent = ''; $('panel').hidden = true; $('cockpit').style.display = 'none'
   $('to-canyon').addEventListener('click', () => open('ngarai'), { signal }); $('to-list').addEventListener('click', () => open('cerita', 'daftar'), { signal })
   // tombol utama selalu menunjuk langkah berikutnya: pemain baru, pemain yang di tengah cerita, atau yang sudah tamat
-  const next = nextMission(), fresh = !progressed(), start1 = $('to-story'); start1.addEventListener('click', () => open('cerita', next ? 'lanjut' : 'daftar'), { signal })
-  onLang(() => { start1.children[0].textContent = t(!next ? 'title.all' : fresh ? 'title.new' : 'title.next'); start1.children[1].textContent = !next ? t('title.all.d') : fresh ? t('title.new.d') : `${next.id} ${t(`m${next.id}`)}` }, signal)
+  const next = nextMission(), fresh = !progressed(), prolog = fresh && FASE_INI === null, start1 = $('to-story'); start1.addEventListener('click', () => open('cerita', next ? 'lanjut' : 'daftar'), { signal })
+  onLang(() => { start1.children[0].textContent = t(!next ? 'title.all' : fresh ? 'title.new' : 'title.next'); start1.children[1].textContent = !next ? t('title.all.d') : prolog ? t('title.new.d') : `${next.id} ${t(`m${next.id}`)}` }, signal)
   setTheme('senja')
   if (canyon) setMapSize(MAP, HAZE_AT, SHADE); else setMapSize(12288)
   setQuality(2); setDune(0); setSnow(false); setLapis(''); setAkhir('')
