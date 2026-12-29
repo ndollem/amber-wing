@@ -3,6 +3,9 @@ import * as THREE from 'three'
 import type { Fx } from '../../fx'
 import { c, hot, type Uniforms } from '../../glsl'
 import { rng, smooth } from '../../world'
+import type { Rancangan } from '../../pesawat/fase3/alat'
+import { KULIT_KAYU, dahan } from '../../pesawat/kayu'
+import { Builder, type V } from '../../shape'
 import { BONGKAH_ES, HEWAN, HUTAN_ES, INTI_TUA, PAKIS, POS_ES } from '../../pesawat/fase5/antartika'
 import { benda, salin } from '../fase5/benda'
 import { box, toon, type Part } from '../toon'
@@ -13,11 +16,11 @@ const ES = ['#22395c', '#3b6480', '#7fb0b8', '#cfe3dd']
 /** warna medan: dataran salju di atas, es gelap yang licin di dalam, makin dekat ruang inti makin tersentuh cahaya amber */
 export const MEDAN = () => `{ float jal = textureLod(uBrush, vec2(ruv.x / 300.0, wp.y / 58.0), 0.0).g, urat = abs(textureLod(uBrush, vec2(ruv.x / 420.0 + wp.y / 700.0, wp.y / 600.0), 0.0).b - 0.5), kilap = textureLod(uBrush, vec2(ruv.x / 34.0, wp.y / 620.0), 0.0).r;
   vec3 salju = ramp(${c('#6b6796')}, ${c('#a49fc6')}, ${c('#e3d8e2')}, ${c('#fff4e2')}, lit * 2.7 + (b.r - 0.5) * 0.6 + (b2.g - 0.5) * 0.9 + 0.45);
-  float dalam = smoothstep(${(ATAS - 20).toFixed(1)}, 40.0, wp.y), t = 0.75 + lit * 1.1 + (kilap - 0.5) * 1.5 + (jal - 0.5) * 1.6 + 0.9 * (1.0 - dalam);
+  float dalam = (1.0 - smoothstep(40.0, ${(ATAS - 20).toFixed(1)}, wp.y)), t = 0.75 + lit * 1.1 + (kilap - 0.5) * 1.5 + (jal - 0.5) * 1.6 + 0.9 * (1.0 - dalam);
   vec3 es = ramp(${c('#141f42')}, ${c('#24466a')}, ${c('#4d8596')}, ${c('#b9dcd8')}, t); if (urat < 0.0045 && jal > 0.5) es = ${c('#dcefe6')}; if (fract(wp.y / 41.0 + (b2.g - 0.5) * 0.7) < 0.05) es = mix(es, ${c('#8fc0c4')}, 0.55);
   col = wp.y > ${(ATAS - 26).toFixed(1)} + rough * 26.0 || steep > 0.86 ? salju : es;
   if (steep > 0.86 && wp.y < 120.0) col = ramp(${c('#2b3a66')}, ${c('#5d7f9c')}, ${c('#a8c9d0')}, ${c('#eaf3ec')}, lit * 1.5 + 0.7 + (b.r - 0.5) * 1.3 + (b2.g - 0.5) * 1.1);
-  float a = smoothstep(900.0, 120.0, distance(wp.xz, vec2(${RUANG.x.toFixed(1)}, ${RUANG.z.toFixed(1)}))) * smoothstep(210.0, 10.0, wp.y); if (a > 0.02) col = mix(col, ramp(${hot('#5a2f1a')}, ${hot('#a8621f')}, ${hot('#e39a3a')}, ${hot('#ffd98a')}, (steep > 0.86 ? 0.5 + (b.b - 0.5) * 2.2 + (b2.g - 0.5) * 2.4 : t) + a * 0.7 - 0.4), step(bayer(), a * 0.62)); }`
+  float a = (1.0 - smoothstep(120.0, 900.0, distance(wp.xz, vec2(${RUANG.x.toFixed(1)}, ${RUANG.z.toFixed(1)})))) * (1.0 - smoothstep(10.0, 210.0, wp.y)); if (a > 0.02) col = mix(col, ramp(${hot('#5a2f1a')}, ${hot('#a8621f')}, ${hot('#e39a3a')}, ${hot('#ffd98a')}, (steep > 0.86 ? 0.5 + (b.b - 0.5) * 2.2 + (b2.g - 0.5) * 2.4 : t) + a * 0.7 - 0.4), step(bayer(), a * 0.62)); }`
 
 /** bongkah es bersudut; atas dan bawahnya menyempit */
 function runcing(r: number, h: number, seed: number) { const g = new THREE.CylinderGeometry(r * 0.28, r, h, 7, 3), p = g.getAttribute('position'), a = rng(seed); const geser = Array.from({ length: 40 }, () => 0.82 + a() * 0.36); for (let i = 0; i < p.count; i++) { const k = geser[(Math.round(Math.atan2(p.getZ(i), p.getX(i)) * 3) + 12 + Math.round(p.getY(i) / h * 6) * 7 + 40) % 40]; p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k) } const q = g.toNonIndexed(); q.computeVertexNormals(); return q }
@@ -38,7 +41,9 @@ export function makeEs(scene: THREE.Scene, uniforms: Uniforms, fx: Fx) {
 
   // --- ruang inti: akar, inti tua, lingkaran cahaya, dan kail
   const pusat = at(RUANG.s), Y = lantai(RUANG.s), ruang = new THREE.Group(); ruang.position.set(pusat.x, Y, pusat.z); ruang.rotation.y = pusat.yaw; scene.add(ruang)
-  const akar: Part[] = []; for (let k = 0; k < 13; k++) { const a = (k / 13) * 6.283, L2 = 60 + r() * 60; for (let j = 0; j < 5; j++) { const d = (j + 0.6) / 5; akar.push({ g: new THREE.CylinderGeometry(3.4 * (1.15 - d), 4.4 * (1.2 - d), L2 / 4.2, 6).rotateX(Math.PI / 2), color: j % 2 ? '#a8621f' : '#c98435', glow: j === 0 ? 1 : 0, turn: [0, -a + Math.PI / 2 + 0.3 * Math.sin(j + k), 0], at: [Math.cos(a + 0.1 * j) * L2 * d, 2 + 10 * (1 - d), Math.sin(a + 0.1 * j) * L2 * d] }) } } toon(ruang, uniforms, akar)
+  // akar kayu yang menjalar dari inti, dengan alat dan kulit kayu dari sesi desain
+  const AKAR: Rancangan = { mesin: [], geo: () => { const b = new Builder(); for (let k = 0; k < 9; k++) { const a = (k / 9) * 6.283 + 0.25 * r(), l = 62 + r() * 58, t = (d: number, g: number, y: number): V => [Math.cos(a + g) * l * d, y, Math.sin(a + g) * l * d], s = r() < 0.5 ? -1 : 1; dahan(b, [t(0.1, 0, 9), t(0.3, 0.12 * s, 10), t(0.55, 0.05 * s, 3.5), t(0.8, 0.24 * s, 2.4), t(1, 0.36 * s, -2)], { r: [5.4, 0.7], alur: 5, n: 11, benih: 40 + k, cabang: 2, anak: 0.4 }) } return b.geometry() }, cat: { aksen: '#ffb03a', kedua: '#6e3f28', awal: KULIT_KAYU(undefined, 0.15), badan: 'col = vec3(0.5);' } }
+  const akarnya = benda(scene, uniforms, AKAR); ruang.add(akarnya)
   const inti = benda(scene, uniforms, INTI_TUA)
   const lingkar = new THREE.Mesh(new THREE.RingGeometry(0.86, 1, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#5dffa0', side: THREE.DoubleSide, toneMapped: false })); lingkar.material.color.setRGB(0.36, 1, 0.63, THREE.LinearSRGBColorSpace); lingkar.renderOrder = 3; ruang.add(lingkar); const bayang = new THREE.Mesh(new THREE.RingGeometry(0.0, 1, 24).rotateX(-Math.PI / 2), lingkar.material.clone()); bayang.material.color.setRGB(1, 0.84, 0.4, THREE.LinearSRGBColorSpace); bayang.scale.setScalar(3.4); bayang.renderOrder = 3; ruang.add(bayang)
   const kabel = toon(scene, uniforms, [{ g: box(0.7, 1, 0.7), color: '#3a3950', at: [0, -0.5, 0] }])

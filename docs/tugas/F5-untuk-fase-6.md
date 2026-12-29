@@ -15,3 +15,6 @@
 - Lelucon Togar dan hitungan Laras di peta 5.2 (`m52.s0` sampai `s4`, `m52.l0` sampai `l5`) ditulis di sesi ini, belum ada di naskah.
 - Jabatan dan nama di kredit 5.4 (`m54/kredit.ts`) juga ditulis di sesi ini.
 - Bagian "Untuk mengenang" di kredit menyebut Raka dan Amina, tetapi tidak Mateo. Penguji menanyakannya; sesi naskah yang memutuskan.
+
+## Untuk semua sesi yang menulis shader
+`smoothstep(a, b, x)` dengan a lebih besar dari b hasilnya tidak dijamin GLSL. Di 5.1 warna tanahnya jadi berganti-ganti antar percobaan. Tulis `1.0 - smoothstep(b, a, x)`. Yang dipakai 5.1, perisai, matahari, dan Tembok sudah dibetulkan; yang lama masih ada di `sky.ts`, `terrain.ts`, `story/clouds.ts`, `story/terjun.ts`, `m12`, `m21`, `m44`, dan beberapa desain Fase 4 dan 6.

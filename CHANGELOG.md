@@ -12,6 +12,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Kredit dengan lima gambar (yang selamat di 5.2 ikut tampil), geladak yang sepi, dan cincin yang mengelilingi matahari. Kalau kreditnya dilewati, kejadian itu berlangsung sekali di layar judul.
 
 ### Perbaikan Fase 5 dari ulasan kedua
+- Desain baru dipasang: hewan berbulu, akar kayu, inti tua berkelopak, dan Tembok Besar yang rinci. Tembok digambar per kelompok, jadi segitiganya turun hampir separuh saat kamera tidak menghadapnya.
 - 5.4: awan ikut berubah saat birunya lewat, putih dengan bayangan biru muda. Tembakan terakhir baru bisa ditekan sesudah satu salam penuh. Putaran kedua lebih panjang. Kredit hanya menyebut yang diselamatkan di 5.2.
 - 5.3: pintu perisai menunggu kalimat Cole selesai, dan kawan yang tertinggal menyusul sebelum mereka bicara lagi.
 - 5.1: inti tua tidak pernah terangkat tanpa pemain menggeser pesawatnya. 5.2 di Kadet: kondisi jet pulih lebih lambat.
