@@ -39,11 +39,11 @@
     {
       "id": "fase4-benda-3-4",
       "jalan": "f2342e39b9327c47",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2026-12-30T05:51:43+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
-      "catatan": ""
+      "selesai": "2026-12-30T05:57:06+07:00",
+      "gambar_dibuat": 2,
+      "catatan": "Batas dari pemilik di chat 25 gambar per hari WIB. Total 11 termasuk dua revisi manual Cermin. Halaman 4 panel 2 terlihat 10 anak."
     }
   ]
 }
