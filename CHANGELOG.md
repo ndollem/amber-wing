@@ -4,6 +4,9 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Usulan pesawat Fase 4
+- Alap Damar, Walet Damar, dan Rajawali Damar: pesawat Fase 3 yang disatukan dengan mesin musuh. Nyala ambernya makin liar kalau burner dipakai lama. Belum dipasang di game, menunggu penilaian (`docs/pesawat/fase-4.md`, `npm run fase4`).
+
 ### Misi 3.6 Lumbung
 - Penutup Fase 3 di Grand Canyon, dengan Walet serbu: menyusup di dasar ngarai, dikejar sambil tebingnya runtuh, lalu naik tegak lurus dan mematahkan tiga penopang.
 - Mateo membuka celah terakhir dan mendarat di tepi sungai. Lumbung jatuh ke gurun, dan ribuan lentera naik dari bangkainya.

@@ -40,16 +40,16 @@ const TANPA_TEPI = { angka: () => ({}), vertex: /* glsl */ `
 /** denah bangunan dari atas: depan melengkung, sudut belakang ditumpulkan */
 const denah = (y: number, z0: number, z1: number, w: number, bulat: number): V[] => [...Array.from({ length: 9 }, (_, i): V => { const a = Math.PI * (i / 8); return [-Math.cos(a) * w, y, z0 + bulat * (1 - Math.sin(a) ** 0.8)] }), [w, y, z1 - 0.9], [w - 0.9, y, z1], [-w + 0.9, y, z1], [-w, y, z1 - 0.9]]
 const tingkat = (b: Builder, y0: number, y1: number, z0: number, z1: number, w: number, bulat: number, miring: number, mat: number, lebih = 0) => join(b, denah(y0, z0, z1, w, bulat), denah(y1, z0 + miring, z1, w + lebih, bulat), mat)
-function tangga(b: Builder, x: number, w: number, y0: number, z0: number, y1: number, z1: number, n: number) {
+export function tangga(b: Builder, x: number, w: number, y0: number, z0: number, y1: number, z1: number, n: number) {
   for (const s of [-1, 1]) plate(b, [x + s * w / 2, y0, z0], [x + s * w / 2, y0 + 0.3, z0], [x + s * w / 2, y1, z1], [x + s * w / 2, y1 + 0.3, z1], SAMPING, 0.05, 0.05, B.Logam)
   for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, y = y0 + (y1 - y0) * t + 0.1, z = z0 + (z1 - z0) * t; b.part([[[x - w / 2, y, z - 0.16], [x - w / 2, y, z + 0.16], [x + w / 2, y, z + 0.16], [x + w / 2, y, z - 0.16]]], B.Bingkai) }
 }
 /** orang kecil: badan berbahu dan kepala; 24 segitiga */
-function orangJauh(b: Builder, x: number, y: number, z: number, h: number, a: number, baju: number) {
+export function orangJauh(b: Builder, x: number, y: number, z: number, h: number, a: number, baju: number) {
   const k = Math.cos(a), s = Math.sin(a), t = (Y: number, w: number, d: number): V[] => [[-w, -d], [w, -d], [w, d], [-w, d]].map(([p, q]): V => [x + p * k - q * s, y + Y * h, z + p * s + q * k]); join(b, t(0, 0.13, 0.11), t(0.82, 0.29, 0.13), baju); join(b, t(0.86, 0.1, 0.11), t(1.06, 0.12, 0.13), B.Bingkai)
 }
 /** orang dekat: kaki, badan berbahu, dua lengan, kepala, rambut atau topi. angkat = lengan terangkat (kiri, kanan) 0 sampai 1 */
-function orang(b: Builder, x: number, y: number, z: number, h: number, a: number, baju: number, angkat: [number, number] = [0, 0], topi = B.Gelap) {
+export function orang(b: Builder, x: number, y: number, z: number, h: number, a: number, baju: number, angkat: [number, number] = [0, 0], topi = B.Gelap) {
   const k = Math.cos(a), s = Math.sin(a), at = (p: number, Y: number, q: number): V => [x + (p * k - q * s) * h, y + Y * h, z + (p * s + q * k) * h], cin = (Y: number, w: number, d: number, n = 6, px = 0, pz = 0): V[] => Array.from({ length: n }, (_, i) => { const t = (i / n) * Math.PI * 2; return at(px + Math.cos(t) * w, Y, pz + Math.sin(t) * d) })
   for (const q of [-1, 1]) join(b, cin(0, 0.07, 0.09, 4, q * 0.1), cin(0.52, 0.1, 0.11, 4, q * 0.09), B.Gelap)
   join(b, cin(0.48, 0.18, 0.13), cin(0.92, 0.25, 0.14), baju); join(b, cin(0.92, 0.25, 0.14), cin(1.04, 0.09, 0.08), baju)

@@ -5,7 +5,7 @@ import { c } from '../../glsl'
 import { tabung } from '../../laguna/loft'
 import { Builder, box, join, mix3, plate, ring, type V } from '../../shape'
 import { WALET } from '../bentuk'
-import { B, licinkan, nada, type Cat, type Rancangan } from './alat'
+import { B, licinkan, nada, type Cat, type Kait, type Rancangan } from './alat'
 import { PETI } from './benda31'
 import { TEPI, menyatu, mulut, noselDatar, type Irisan } from './menyatu'
 import { antena, insang, mata } from './teknologi'
@@ -14,20 +14,20 @@ const UP: V = [0, 1, 0]
 /** peti obat dalam rak perut: x, y, z pusat dasar */
 export const RAK: V[] = [-1.9, -0.45, 1.0].flatMap(z => [-0.62, 0.62].map((x): V => [x, -2.05, z]))
 
-const DALAM: Irisan[] = [[0, -7.4, 6.4, 0.08, 0.74], [0.7, -6.7, 7.1, 0.08, 0.68], [1.25, -4.7, 6.2, 0.07, 0.58], [1.9, -2.9, 7.3, 0.07, 0.46], [2.7, -1.2, 5.7, 0.1, 0.34]]
+export const DALAM: Irisan[] = [[0, -7.4, 6.4, 0.08, 0.74], [0.7, -6.7, 7.1, 0.08, 0.68], [1.25, -4.7, 6.2, 0.07, 0.58], [1.9, -2.9, 7.3, 0.07, 0.46], [2.7, -1.2, 5.7, 0.1, 0.34]]
 /** serbu: sabit burung walet yang pendek dan tajam */
-const SAYAP_SERBU: Irisan[] = [...DALAM, [3.6, 0.5, 6.9, 0.14, 0.24], [4.6, 2.1, 5.9, 0.2, 0.17], [5.6, 3.7, 6.9, 0.28, 0.11], [6.7, 5.5, 7.2, 0.4, 0.04]]
+export const SAYAP_SERBU: Irisan[] = [...DALAM, [3.6, 0.5, 6.9, 0.14, 0.24], [4.6, 2.1, 5.9, 0.2, 0.17], [5.6, 3.7, 6.9, 0.28, 0.11], [6.7, 5.5, 7.2, 0.4, 0.04]]
 /** ketinggian: panjang dan ramping untuk udara tipis */
 const SAYAP_TINGGI: Irisan[] = [...DALAM, [3.6, 0.6, 6.5, 0.14, 0.24], [4.8, 2.4, 5.5, 0.2, 0.17], [6.4, 4.0, 6.6, 0.3, 0.13], [8.2, 5.3, 6.9, 0.44, 0.1], [10, 6.5, 8.1, 0.6, 0.07], [11.4, 7.5, 8.4, 0.76, 0.03]]
 
-function dasar(b: Builder, st: Irisan[], /** badan dan pangkal sayap, kalau sayap luarnya dibuat terpisah */ tetap = st) {
+function dasar(b: Builder, st: Irisan[], /** badan dan pangkal sayap, kalau sayap luarnya dibuat terpisah */ tetap = st, /** mesin damar menggantikan mesin punggung dan noselnya */ damar = false) {
   menyatu(b, tetap)
   // hidung panjang, kanopi, dan punggungan mesin: ukuran hidung dan kanopi sama dengan Walet 2.3
   b.loft([ring(0, -0.1, -11.4, 0.04, 0.04), ring(0, -0.06, -9.6, 0.36, 0.32), ring(0, 0, -6.8, 0.72, 0.64), ring(0, 0.1, -3.4, 0.9, 0.84), ring(0, 0.14, 1, 0.86, 0.86), ring(0, 0.1, 4.6, 0.84, 0.62), ring(0, 0.06, 6.7, 0.86, 0.42)], B.Badan)
   b.loft([ring(0, 0.6, -8, 0.08, 0.08), ring(0, 0.8, -7, 0.44, 0.44), ring(0, 0.96, -5.6, 0.52, 0.58), ring(0, 0.92, -4.2, 0.42, 0.44), ring(0, 0.8, -2.8, 0.1, 0.14)], B.Lampu)
-  noselDatar(b, 0, 0.05, 6.75, 0.84, 0.36, 1.5, 3)
+  if (!damar) noselDatar(b, 0, 0.05, 6.75, 0.84, 0.36, 1.5, 3)
   // mulut udara di punggung, di belakang kanopi, dengan insang pembuang lapisan udara
-  b.loft([ring(0, 0.92, -2.1, 0.44, 0.2, 8, 0.6), ring(0, 1.0, -1.2, 0.52, 0.28, 8, 0.6), ring(0, 0.94, 1.8, 0.4, 0.22, 8, 0.6), ring(0, 0.7, 4, 0.12, 0.1, 8)], B.Kedua); b.loft([ring(0, 0.94, -2.16, 0.36, 0.13, 8, 0.6), ring(0, 0.94, -2, 0.36, 0.13, 8, 0.6)], B.Gelap)
+  if (!damar) { b.loft([ring(0, 0.92, -2.1, 0.44, 0.2, 8, 0.6), ring(0, 1.0, -1.2, 0.52, 0.28, 8, 0.6), ring(0, 0.94, 1.8, 0.4, 0.22, 8, 0.6), ring(0, 0.7, 4, 0.12, 0.1, 8)], B.Kedua); b.loft([ring(0, 0.94, -2.16, 0.36, 0.13, 8, 0.6), ring(0, 0.94, -2, 0.36, 0.13, 8, 0.6)], B.Gelap) }
   for (const s of [-1, 1]) {
     // sepasang batang ekor runcing seperti ekor walet, menopang sirip miring yang sama dengan Walet 2.3
     b.loft([ring(1.55 * s, 0.12, 1.6, 0.1, 0.08, 8), ring(1.5 * s, 0.18, 3.4, 0.3, 0.26, 8), ring(1.62 * s, 0.14, 6.6, 0.24, 0.2, 8), ring(1.86 * s, 0.1, 9, 0.03, 0.03, 8)], B.Kedua)
@@ -67,8 +67,8 @@ function engselWalet(b: Builder, s: number, tandai: (dari: number, n: number) =>
   m = b.mat.length; cakram(KUPING[0], KUPING[1], 0.2, 0.74, 0.13, B.Logam, 8); tandai(m, 1)
 }
 /** 3.6: hidungnya memindai dinding ngarai, misilnya di dalam badan dengan pintu bergerigi */
-function serbu() {
-  const b = new Builder(); dasar(b, SAYAP_SERBU)
+export function serbu(/** varian Fase 4: sayap yang diam, dan bagian tambahannya */ damar?: { tetap: Irisan[]; kait: Kait }) {
+  const b = new Builder(), sendi: number[] = []; dasar(b, SAYAP_SERBU, damar?.tetap ?? SAYAP_SERBU, !!damar)
   b.loft([ring(0, -0.05, -9.23, 0.41, 0.4, 12), ring(0, -0.04, -8.67, 0.49, 0.475, 12)], B.Gelap); for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2 + 0.52, x = Math.cos(a) * 0.44, y = Math.sin(a) * 0.44 - 0.045; b.loft([ring(x, y, -9.09, 0.09, 0.09, 6), ring(x * 1.06, y * 1.06, -8.81, 0.09, 0.09, 6)], B.Lampu) }
   for (const s of [-1, 1]) {
     mulut(b, s, [[-3.4, 0.62, 1.7, -0.98, -0.2], [-1.6, 0.6, 1.8, -1.02, -0.1], [2.4, 0.5, 1.7, -0.9, 0], [5.6, 0.4, 1.3, -0.42, 0.1]], 0.8)
@@ -77,10 +77,11 @@ function serbu() {
     plate(b, [1.1 * s, -0.5, 4.2], [1.1 * s, -0.5, 6.4], [2.1 * s, -1.6, 5.7], [2.1 * s, -1.6, 6.7], [0.75, 0.66 * s, 0], 0.09, 0.04, B.Aksen); b.loft([ring(0.17 * s, -1.0, -7.4, 0.075, 0.075, 6), ring(0.17 * s, -1.0, -5, 0.09, 0.09, 6)], B.Gelap)
   }
   b.loft([ring(0, -0.8, -5.9, 0.26, 0.16, 6, 0.7), ring(0, -0.92, -5, 0.42, 0.3, 6, 0.7), ring(0, -0.85, -2.6, 0.4, 0.26, 6, 0.7), ring(0, -0.7, -0.8, 0.12, 0.08, 6)], B.Logam)
+  if (damar) { damar.kait(b, (dari, n, sampai = b.mat.length) => { for (let i = dari; i < sampai; i++) sendi[i] = n }); const g = b.geometry(); g.setAttribute('aSendi', new THREE.Float32BufferAttribute(Float32Array.from({ length: b.mat.length }, (_, i) => sendi[i] ?? 0), 1)); return g }
   return b.geometry()
 }
 /** motif burung walet di badan baru: punggung nila bergerigi, dagu amber, sisik bulu mengikuti gerigi tepi belakang, ujung sayap gelap. luar = jarak ujung gelapnya mulai */
-const catWalet = (st: Irisan[], luar: number): Cat => { const tinta = nada('#3a4a86', 't - 0.35'), aksen = nada(WALET.bayu, 't + 0.2'); return { aksen: WALET.bayu, kedua: '#3a477c', fungsi: TEPI(st),
+export const catWalet = (st: Irisan[], luar: number): Cat => { const tinta = nada('#3a4a86', 't - 0.35'), aksen = nada(WALET.bayu, 't + 0.2'); return { aksen: WALET.bayu, kedua: '#3a477c', fungsi: TEPI(st),
   kanopi: `float g = dot(reflect(-V, N), normalize(vec3(-0.3, 0.8, -0.4))); col = ${nada('#f3c54f', 't + 0.3')}; if (g > 0.93) col = ${c('#fff6d6')}; if (abs(op.z + 5.9) < 0.07 || abs(op.z + 4.1) < 0.05) col = ${nada('#2c3565')};`,
   badan: `col = N.y < -0.25 ? ${nada('#e2d8cc', 't + 0.6')} : ${nada('#c3bfd0', 't + 0.1')}; float saw = abs(fract(op.z * 0.5) - 0.5) * 2.0, k = belakang(ax) - op.z, d = op.z - depan(ax);
     if (op.z > -8.4 && on.y > 0.12) { float tepi = 0.75 + 0.5 * saw + 0.35 * smoothstep(-6.0, 0.0, op.z); if (ax < tepi) col = ${tinta}; else if (ax < tepi + 0.13) col = ${aksen}; }
@@ -109,7 +110,7 @@ export const setengahLebar = (rapat: number) => Math.max(5.5, titikRapat([11.95,
 /** penggerak halus; angka = grup.userData.gerak. Panggil tiap bingkai, rapat 0 sampai 1; sekitar 1,5 detik dari ujung ke ujung */
 export function gerakWalet(angka: { uSayapLuar: { value: number } }) { let laju = 0; return { get rapat() { return angka.uSayapLuar.value }, set(k: number) { angka.uSayapLuar.value = k; laju = 0 }, ikuti(rapat: number, dt: number) { dt = Math.min(dt, 0.1); laju += ((rapat - angka.uSayapLuar.value) * 9 - 6 * laju) * dt; angka.uSayapLuar.value = Math.min(1, Math.max(0, angka.uSayapLuar.value + laju * dt)) } } }
 export const WALET_TINGGI: Rancangan = { geo: tinggi, gerak: GERAK_WALET(), cat: catWalet(SAYAP_TINGGI, 8.1), lampu: [6.1, 1.3, 1.1, 2.6], mesin: [[0, 0.05, 8, 0.62]], datar: true, ujung: [11.95, 1.95, 8.5] }
-export const WALET_SERBU: Rancangan = { geo: serbu, cat: catWalet(SAYAP_SERBU, 4.9), lampu: [6.1, 1.3, 1.1, 2.6], mesin: [[0, 0.05, 8, 0.62]], datar: true, ujung: [6.7, 0.4, 6.8] }
+export const WALET_SERBU: Rancangan = { geo: () => serbu(), cat: catWalet(SAYAP_SERBU, 4.9), lampu: [6.1, 1.3, 1.1, 2.6], mesin: [[0, 0.05, 8, 0.62]], datar: true, ujung: [6.7, 0.4, 6.8] }
 /** untuk game: Walet ketinggian dengan enam peti obat di raknya */
 export const WALET_OBAT: Rancangan = { ...WALET_TINGGI, muatan: { r: PETI, di: RAK } }
 /** sayapnya sudah rapat */
