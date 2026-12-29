@@ -162,7 +162,7 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
     const kredit = `${mission.id}-kredit`; if (cutsceneReady(kredit) && !seen(kredit)) { markSeen(kredit); if (await scene(kredit)) leave(); return }
     if (chain) { ribbon(mission.id, mission.polos ? null : o.stars); mission = next!; return void enter() }
     if (moving) stage?.idle()
-    const phase = mission.id === '1.5' ? 'story.phaseEnd' : mission.id === '2.4' ? 'story.phaseEnd2' : mission.id === '3.6' ? 'story.phaseEnd3' : null
+    const phase = mission.id === '1.5' ? 'story.phaseEnd' : mission.id === '2.4' ? 'story.phaseEnd2' : mission.id === '3.6' ? 'story.phaseEnd3' : mission.id === '4.6' ? 'story.phaseEnd4' : null
     show('done', () => [
       ...(phase ? [logo()] : []), el('h2', '', t(phase ?? 'story.done')), el('p', '', `${mission.uji ? t('uji.label') : mission.id}  ${t(`m${mission.id}` as Key)}, ${t(`level.${level()}`)}`),
       ...(o.peta ? [peta(o.peta)] : [row('ms-goals', ...o.stars.map((s, i) => { const n = el('p', s ? 'on' : ''); n.style.animationDelay = `${i * 0.18}s`; n.append(el('i', '', '★'), el('span', '', t(`m${mission.id}.star${i}` as Key))); return n }))]),

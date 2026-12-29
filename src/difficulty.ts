@@ -42,6 +42,8 @@ export interface Tuning {
   /** topan (misi 3.3 dan tempat ujinya): gust = dorongan angin (m/detik), guide = laju hidung lurus kembali, gate = setengah lebar gerbang (m), shots = tembakan, sisanya cincin seperti di 2.3 */
   /** misi 3.5: gelombang = [detik, tempat, kapal kecil, kapal besar], harm = kerusakan tiap detik per kapal, sigap = pengali jeda tembak kawan, umpan = jarak kapal kecil tergoda (m), ikut = paling banyak yang tergoda sekaligus, tahan = bom untuk satu kapal besar, ledak = jari-jari bom, isi = detik per bom, pusing = lama oleng sesudah kena */
   delta: { gelombang: [number, 'hulu' | 'hilir', number, number][]; harm: number; sigap: number; umpan: number; ikut: number; tahan: number; ledak: number; isi: number; pusing: number; beruntun: number; rest: number }
+  /** misi 4.6: laju = jam cerita berjalan berapa kali lebih cepat, lingkar = jarak dari tengah lapangan yang masih sah saat menyentuh tanah (m), angin = dorongan angin di perjalanan kedua (m/detik), tembak = detik antar tembakan penjaga, jitu = seberapa tepat mereka membidik ke depan, tuntun = bantuan arah, keluar = detik untuk keluar dari lembah */
+  ungsi: { laju: number; lingkar: number; angin: number; tembak: number; jitu: number; tuntun: number; keluar: number }
   /** misi 4.5: hp = kena berapa kali tiap babak, waktu = detik dari misil lepas sampai tiba, antar = detik antar misil, debu dan celah = berapa kali supaya Cole dan Mateo menyerah, rendah = setinggi apa masih mengangkat debu (m), kuras = bahan bakar Zainab yang hilang tiap misilnya meleset, sisa = paling banyak yang boleh tersisa di pantai, panas = detik burner Pipit tua, tuntun dan guard = bantuan jalur dan dinding, goyang = miringnya salam sayap */
   lari: { hp: number; waktu: number; antar: number; debu: number; celah: number; rendah: number; kuras: number; sisa: number; panas: number; tuntun: number; guard: number; goyang: number }
   /** misi 4.4: hp = tembakan yang ditahan pesawat Leyla, jumlah = tembakan di babak B, tiba = detik sampai titik cahayanya datang, jeda = detik antar tembakan, lebar = jarak ke tempat menghalangi yang masih dihitung (m), longgar = tambahan jari-jari balon (minus = lebih mudah), tuntun = bantuan mengikuti jalan Leyla */
@@ -81,6 +83,7 @@ export const TUNING: Record<Level, Tuning> = {
     pass: { hp: 6, wait: 34, free: 72, guide: 0.8, guard: 24, aim: 0.35, dust: 0.45 },
     tow: { hp: 6, heal: 9, pull: 0.3, damp: 0.42, pola: ['depan', 'samping', 'dua'], gust: 8, early: 0.95, late: 0.24, eta: 2.9, rest: 4, cue: true },
     delta: { gelombang: [[9, 'hulu', 2, 0], [22, 'hilir', 6, 0], [42, 'hilir', 2, 1], [56, 'hulu', 6, 0], [77, 'hulu', 4, 0], [98, 'hilir', 6, 0], [110, 'hulu', 1, 1], [129, 'hulu', 5, 0], [143, 'hilir', 5, 1], [168, 'hilir', 4, 0]], harm: 0.0068, sigap: 0.85, umpan: 360, ikut: 2, tahan: 1, ledak: 78, isi: 2.2, pusing: 2.4, beruntun: 0.1, rest: 5.2 },
+    ungsi: { laju: 8.2, lingkar: 17, angin: 22, tembak: 1.7, jitu: 0.55, tuntun: 0.6, keluar: 36 },
     lari: { hp: 4, waktu: 3.1, antar: 5.2, debu: 3, celah: 2, rendah: 36, kuras: 0.2, sisa: 0.3, panas: 5, tuntun: 0.7, guard: 46, goyang: 0.26 },
     balon: { hp: 5, jumlah: 7, tiba: 5.6, jeda: 1.6, lebar: 27, longgar: -4, tuntun: 0.5 },
     duel2: { lambat: 2.2, petunjuk: [5, 13, 32], goyang: 0.3 },
@@ -110,6 +113,7 @@ export const TUNING: Record<Level, Tuning> = {
     pass: { hp: 5, wait: 34, free: 68, guide: 0.4, guard: 12, aim: 0.7, dust: 0.65 },
     tow: { hp: 4, heal: 12, pull: 0.38, damp: 0.3, pola: ['depan', 'samping', 'dua', 'samping'], gust: 12, early: 0.82, late: 0.26, eta: 2.5, rest: 3.2, cue: true },
     delta: { gelombang: [[8, 'hulu', 3, 0], [18, 'hilir', 6, 0], [38, 'hilir', 2, 1], [50, 'hulu', 6, 0], [77, 'hulu', 5, 0], [94, 'hilir', 6, 0], [110, 'hulu', 2, 1], [129, 'hulu', 6, 0], [142, 'hilir', 6, 1], [167, 'hilir', 4, 1]], harm: 0.0068, sigap: 0.9, umpan: 330, ikut: 2, tahan: 2, ledak: 68, isi: 1.9, pusing: 3, beruntun: 0.3, rest: 4.2 },
+    ungsi: { laju: 10.6, lingkar: 13, angin: 32, tembak: 1.2, jitu: 0.8, tuntun: 0.3, keluar: 35 },
     lari: { hp: 3, waktu: 2.5, antar: 4.2, debu: 4, celah: 3, rendah: 30, kuras: 0.15, sisa: 0.25, panas: 4, tuntun: 0.35, guard: 26, goyang: 0.32 },
     balon: { hp: 4, jumlah: 9, tiba: 4.5, jeda: 1.1, lebar: 22, longgar: -1, tuntun: 0.2 },
     duel2: { lambat: 1.8, petunjuk: [8, 26, 48], goyang: 0.36 },
@@ -139,6 +143,7 @@ export const TUNING: Record<Level, Tuning> = {
     pass: { hp: 4, wait: 34, free: 68, guide: 0.2, guard: 9, aim: 0.9, dust: 0.75 },
     tow: { hp: 3, heal: 16, pull: 0.45, damp: 0.22, pola: ['depan', 'dua', 'samping', 'tiga', 'samping'], gust: 15, early: 0.72, late: 0.28, eta: 2.1, rest: 2.6, cue: false },
     delta: { gelombang: [[7, 'hulu', 4, 0], [17, 'hilir', 7, 0], [36, 'hilir', 2, 1], [47, 'hulu', 8, 0], [77, 'hulu', 6, 0], [92, 'hilir', 7, 0], [108, 'hulu', 3, 1], [129, 'hulu', 7, 0], [141, 'hilir', 7, 1], [160, 'hilir', 6, 1]], harm: 0.0072, sigap: 0.92, umpan: 300, ikut: 1, tahan: 2, ledak: 58, isi: 1.9, pusing: 3.6, beruntun: 0.45, rest: 3.6 },
+    ungsi: { laju: 12, lingkar: 10, angin: 40, tembak: 0.9, jitu: 0.95, tuntun: 0.1, keluar: 34 },
     lari: { hp: 2, waktu: 2.1, antar: 3.4, debu: 5, celah: 3, rendah: 26, kuras: 0.13, sisa: 0.2, panas: 3.5, tuntun: 0.15, guard: 14, goyang: 0.36 },
     balon: { hp: 3, jumlah: 10, tiba: 3.7, jeda: 0.8, lebar: 19, longgar: 1, tuntun: 0 },
     duel2: { lambat: 1.5, petunjuk: [12, 45], goyang: 0.4 },

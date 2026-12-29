@@ -907,3 +907,21 @@ Pedalaman Australia, malam berbintang keemasan. Pesawat: Pipit tua. Kode di `src
 Naik di atas bibir ngarai lebih dari 2,4 detik: langsung kena. **Gagal:** kena terlalu banyak, atau pengejarnya belum menyerah di ujung babaknya; ulang dari babak itu. **Bintang:** sampai di pantai; tidak ada pengejar yang tergores; tidak pernah kena.
 
 Alamat uji: `?misi=4.5&langsung=1&dari=1` (2 = Mateo, 3 = Zainab). Bekukan: `&jarak=2500`, `&misil=0.7`, `&tunggu=salam&lagi=3`.
+
+### 4.6 Fajar
+
+Andes, sore. Pesawat: Pipit tua, lalu Rajawali Damar. Kode di `src/story/m46/`: `ungsi.ts` (aturan dan pilot uji), `andes.ts`, `pemandangan.ts`, `main.ts`.
+
+1. **Peringatan:** terbang ke teras kota di tengah tembakan. Kena hanya membuat mesin batuk; babak ini tidak bisa gagal.
+2. **Tiga perjalanan:** naik tegak, terbang ke lapangan bertanda, turun, lalu kamera pindah ke antrean berikutnya. Jam cerita berjalan 8 sampai 12 kali lebih cepat, dan terbang pulang memakan 2 menit 30 detik.
+3. **Keluar:** 34 sampai 36 detik untuk melewati batas aman. Mateo menjemput sebelas anak di sekolah atas; tidak ada tugas yang menyiratkan ia bisa diselamatkan.
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Jam berjalan (kali lebih cepat, bertambah 10% tiap perjalanan) | 8,2 | 10,6 | 12 |
+| Jarak dari tengah yang sah saat menyentuh tanah (m) | 17 | 13 | 10 |
+| Angin di perjalanan kedua (m/detik) | 22 | 32 | 40 |
+
+Antrean selesai naik pada 32:00, 24:00, 16:00, dan 6:00 kalau pemain tidak terlambat. Perjalanan kelima tidak pernah cukup. **Gagal:** jamnya melewati 6:00 sebelum perjalanan keempat, atau masih di dalam lembah saat hitungan habis; ulang dari perjalanan itu. **Bintang:** antrean terangkut semua; tidak ada perjalanan yang terlambat; semua pendaratan sekali coba.
+
+Alamat uji: `?misi=4.6&langsung=1&dari=1` (2, 3; 4 = keluar dari lembah). Bekukan: `&tunggu=muat|naik|antar|turun|bongkar|pamit|keluar|putih&lagi=2`.

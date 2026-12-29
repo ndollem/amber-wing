@@ -718,3 +718,10 @@ Keputusan sendiri: Camar tetap tanpa senjata, jadi cara mengawalnya dengan badan
 Pilot uji: semua kebiasaan wajar tamat 8 dari 8 (yang paling kikuk 5 dari 8 di Ace), sekitar 2 menit. Diam, terbang tinggi, tidak pernah Roll, dan hanya lari lurus tidak pernah tamat. Uji: `lari`, `lariGagal`, `lariTamat`. Tangkapan layar: `docs/misi/4.5.webp`.
 
 Keputusan sendiri: naskah menyebut "gagal kalau seorang pengejar menabrak". Di game tidak ada pengejar yang bisa menabrak; akibatnya menjadi sayap Mateo tergores dan bintang kedua hilang, hanya kalau pemain masuk celah dengan burner.
+
+### Misi 4.6 Fajar, dan Fase 4 lengkap (2026-12-29)
+Pilot uji: semua kebiasaan wajar tamat 6 dari 6 di ketiga tingkat, sekitar 3 menit. Terbang tanpa burner cukup di Kadet, tidak cukup di Pilot dan Ace. Diam dan terbang setinggi mungkin tidak pernah tamat. Uji: `fajar`, `fajarGagal`, `fajarTamat`. Tangkapan layar: `docs/misi/4.6.webp`.
+
+Keputusan sendiri: terbang pulang ke kota tidak dimainkan, supaya empat perjalanan tidak terasa mengulang; waktunya tetap dihitung. Perjalanan keempat sekaligus babak C, karena di naskah Rajawali keluar dari lembah dengan beban penuh.
+
+Yang belum untuk Fase 4: semua cutscene masih teks, suara dan kelancaran belum dicoba di HP sungguhan, dan 4.4 sampai 4.6 belum diulas penguji.
