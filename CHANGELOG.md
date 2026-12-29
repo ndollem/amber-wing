@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Pembuka 3.2: tetes air di panel fjord sekarang sebesar tetes sungguhan, dengan pantulan dan riak yang sepadan. Penutup 3.5: jet Cole tanpa tanduk di dua panel, seperti model 3D-nya. Perbandingannya di `manga/fase-3/3.2/banding-tetes.png` dan `manga/fase-3/3.5/banding-jet-cole.png`.
 - Pembuka dan penutup 3.6 lulus pemeriksaan dan ditandai siap di `manga/daftar-cutscene.json`. Semua cutscene Fase 3 sekarang siap dipasang.
 - Pembuka dan penutup 3.5 lulus pemeriksaan dan ditandai siap. Cutscene 3.6: awan debu mengikuti bentuk gambar CX, kerudung Zainab utuh di samping gelas, lengan lama Cole hilang, dan kumis Mateo lebih tebal. Perbandingannya di `manga/fase-3/3.6/banding-pemeriksaan-2.png`.
 - Pembuka 3.5: latar di balik kaki meja digambar utuh (tumit sepatu, celana, air, dan tanggul lumpur), dan tusuk gigi Cole ikut naik bersama bibirnya. Penutup 3.5 lulus pemeriksaan ulang.

@@ -1,16 +1,26 @@
 #!/usr/bin/env python3
 """Membetulkan halaman misi 3.2 lewat kode, tanpa CX. Pakai: python3 manga/fase-3/3.2/perbaiki.py -> halaman-fjord-, halaman-cincin-, dan halaman-direktur-gabungan.png; file asli CX tidak diubah."""
-import importlib.util, os
+import importlib.util, os, sys
 import cv2, numpy as np
 from PIL import Image
 from shapely.geometry import Polygon
-D = os.path.dirname(os.path.abspath(__file__)); _s = importlib.util.spec_from_file_location('alat_31', f'{D}/../3.1/perbaiki.py'); alat = importlib.util.module_from_spec(_s); _s.loader.exec_module(alat)
+D = os.path.dirname(os.path.abspath(__file__)); _s = importlib.util.spec_from_file_location('alat_31', f'{D}/../3.1/perbaiki.py'); alat = importlib.util.module_from_spec(_s); _s.loader.exec_module(alat); sys.path.insert(0, f'{D}/../../gerak')
 Kuas, mulus, daerah, tempel, jembatan, NAVY = alat.Kuas, alat.mulus, alat.daerah, alat.tempel, alat.alat.jembatan, alat.NAVY
 def kulit(a, q, gelap=1.):
     """topi oranye menjadi kulit cokelat seperti di lembar Bayu: terang gelapnya tetap, hanya warnanya yang diganti"""
     f = a.astype(float); m = daerah(q) & (f[..., 0] > 110) & (f[..., 0] - f[..., 2] > 45); t = f.sum(2)[m] / gelap; a[m] = np.clip(np.stack([np.interp(t, (200, 330, 430, 520, 600), v) for v in ((58, 104, 128, 170, 232), (34, 54, 68, 98, 160), (50, 62, 70, 78, 92))], 1) * gelap, 0, 255)
+AIR = 250  # permukaan air tempat tetes di panel 1 jatuh
+def tetes_kecil(a, y, cermin=False):
+    """satu tetes setinggi 13 pixel dengan dasarnya di y; cermin = pantulannya, lebih redup"""
+    t, w = (-1 if cermin else 1), (.72 if cermin else 1.); P = lambda q: [(192 + u, y + v * t) for u, v in q]; C = lambda *c: tuple(int(v * w) for v in c); K = Kuas(a, (182, int(y) - 18, 203, int(y) + 19))
+    K.isi(P([(0, -14.6), (1.6, -9), (3.9, -4.6), (3.4, -.6), (0, 1), (-3.4, -.6), (-3.9, -4.6), (-1.6, -9)]), NAVY); K.isi(P([(0, -13), (.9, -8.6), (2.9, -4.4), (2.5, -1.2), (0, 0), (-2.5, -1.2), (-2.9, -4.4), (-.9, -8.6)]), C(250, 186, 92)); K.isi(P([(.4, -7), (1.7, -4.4), (1.2, -2.6), (-.6, -2.4), (-1, -4.6)]), C(110, 68, 74)); K.isi(P([(-2.2, -5), (-1, -6.6), (-.8, -3.4), (-1.8, -2.8)]), C(255, 244, 196)); K.jadi()
 def fjord():
     a = np.array(Image.open(f'{D}/halaman-fjord.png').convert('RGB')); asal = a.copy()
+    # panel 1: tetes raksasa dan pantulannya dihapus, diganti tetes yang wajar besarnya
+    from bantu import isi_bintik, salin
+    m = daerah([(191, 104), (198, 104), (198, 132), (201, 146), (207, 164), (210, 182), (208, 196), (200, 206), (184, 206), (176, 197), (174, 182), (178, 164), (186, 148), (190, 132)]); tinggi = np.arange(1024)[:, None]; atas = m & (tinggi < 120); a = salin(a, atas, [(-9, 3), (9, -3)]); langit = m & (tinggi >= 120) & (tinggi < 151); w = daerah([(146, 120), (182, 118), (182, 151), (146, 151)]) | daerah([(206, 118), (240, 116), (236, 146), (212, 151)]); w &= ~m & (asal.astype(int).sum(2) > 210); a[langit] = isi_bintik(asal, m, w, 9, w)[langit]; a = salin(a, m & (tinggi >= 151), [(-36, 0), (36, 0)])
+    m = daerah([(174, 246), (178, 232), (186, 227), (198, 227), (206, 232), (210, 246), (206, 260), (200, 276), (198, 290), (197, 316), (190, 316), (188, 290), (184, 276), (177, 260)]); yy, xx = np.mgrid[0:1024, 0:1536]; polos = m & (yy < 268 + (xx - 192) * .5); w = daerah([(150, 226), (174, 226), (172, 256), (150, 250)]) | daerah([(212, 226), (232, 232), (232, 274), (214, 278), (206, 274)]); a[polos] = isi_bintik(asal, m, w, 12, w)[polos]; a = salin(a, m & ~polos, [(-11, -6), (11, 6), (-19, -10), (19, 10), (-27, -13), (27, 13)])
+    fjord.bersih = a.copy(); tetes_kecil(a, AIR - 18); tetes_kecil(a, AIR + 18, True)
     # panel 4: topi Bayu dari kulit cokelat, kain merah di pergelangannya, dan pantulan keduanya
     kulit(a, [(815, 448), (847, 448), (847, 463), (826, 463), (824, 470), (824, 485), (818, 485), (816, 462)]); kulit(a, [(841, 474), (846, 474), (846, 484), (841, 484)]); kulit(a, [(820, 647), (827, 647), (828, 662), (848, 662), (848, 676), (820, 676)], .8)
     K = Kuas(a, (816, 494, 836, 520)); K.isi([(822.4, 500.4), (827.4, 499.6), (828.6, 508.6), (823.4, 509.4)], (196, 44, 46)); K.isi([(823.6, 508.6), (826.8, 508.4), (825.6, 515.6), (822.6, 513)], (150, 32, 44)); K.garis([(822.6, 500.6), (827.2, 499.8)], (240, 104, 70), 1); K.garis([(822, 500.4), (823, 509), (822.2, 513.2), (825.6, 516.2), (827.4, 509)], NAVY, .8); K.jadi()
