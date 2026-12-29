@@ -27,3 +27,5 @@ export const RedFormat=0,RGBAFormat=0,HalfFloatType=0,RepeatWrapping=0,LinearFil
 export class Euler { constructor(x=0,y=0,z=0,order='XYZ'){this.x=x;this.y=y;this.z=z;this.order=order} set(x,y,z){this.x=x;this.y=y;this.z=z;return this} }
 Vector3.prototype.applyEuler=function(e){if(e.order!=='YXZ')throw Error('Euler '+e.order);let{x,y,z}=this,c=Math.cos(e.z),s=Math.sin(e.z);[x,y]=[x*c-y*s,x*s+y*c];c=Math.cos(e.x);s=Math.sin(e.x);[y,z]=[y*c-z*s,y*s+z*c];c=Math.cos(e.y);s=Math.sin(e.y);[x,z]=[x*c+z*s,-x*s+z*c];return this.set(x,y,z)}
 Vector3.prototype.setY=function(y){this.y=y;return this};Vector3.prototype.setX=function(x){this.x=x;return this};Vector3.prototype.setZ=function(z){this.z=z;return this}
+
+export class Vector2 { constructor(x = 0, y = 0) { this.x = x; this.y = y } set(x, y) { this.x = x; this.y = y; return this } copy(o) { return this.set(o.x, o.y) } }

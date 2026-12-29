@@ -23,17 +23,28 @@ Temuan diurutkan **Wajib**, **Sebaiknya**, **Kecil**. Tiap temuan memuat tingkat
 5. Uji juga pilot yang mengakali aturan intinya, misalnya melepas tombol tiap kali masalahnya datang (pelajaran 4.1).
 
 ## Sambungan antar fase
-1. **Wajib.** Pilihan 5.2 ditulis Fase 5 dengan nama `front`, tetapi dibaca Fase 6 dengan nama `selamat`. Rinciannya di `5.2.md` nomor 1.
-2. Misi 6.1 dibuat dua kali: di `claude/busy-galileo-j4eild` dan di `claude/peaceful-fermi-dek7kz` (sesi desain, juga 6.2 dan 6.3). Pilih satu sebelum keduanya makin jauh.
-3. `tambahJatuh()` belum dipanggil di Fase 4 dan 5. Rinciannya di `5.2.md` nomor 3.
+1. **Saat cabang digabung.** Fase 5 menyimpan `pilihan['5.4']` dan memasang tema `biru` sesudah 5.4. Di cabang Fase 6, tipe `Pilihan` belum punya '5.4', dan `src/main.ts` selalu memasang tema `senja`. Ambil versi Fase 5, supaya layar judul tetap biru sesudah 5.4.
+2. Beres: pilihan 5.2 (`front`) dibaca benar di 6.4 dan 6.5, dan pilihan 3.4 dibaca di 6.2.
+3. Beres: `tambahJatuh()` sudah dipanggil di Fase 4 dan 5, dan isinya sama di kedua cabang.
 
 ## Keadaan
 | Misi | Commit yang diuji | Hasil |
 |---|---|---|
-| 4.1 | a457225 | siap dimainkan |
-| 4.2 | a457225 | siap dimainkan |
-| 4.3 | a10be5c | siap dimainkan |
-| 5.1 | 1f43f64 | dua wajib |
-| 5.2 | 0d8e95a | siap dimainkan, satu wajib di sambungan ke Fase 6 |
+| 4.1 | a457225, diulang di 05b36c7 | siap dimainkan |
+| 4.2 | a457225, diulang di 05b36c7 | siap dimainkan |
+| 4.3 | a10be5c, diulang di 05b36c7 | siap dimainkan |
+| 4.4 | 05b36c7 | **satu wajib**: "BELOK!" muncul sesudah ledakan |
+| 4.5 | 05b36c7 | **satu wajib**: pengejar menembus tebing |
+| 4.6 | 05b36c7 | siap dimainkan |
+| 5.1 | 319468e | siap dimainkan |
+| 5.2 | 319468e | siap dimainkan |
+| 5.3 | 319468e | siap dimainkan |
+| 5.4 | 319468e | siap dimainkan |
 | 6.0 | 1d3cf16 | menunggu gambar |
-| 6.1 | 1d3cf16 | dua wajib |
+| 6.1 | 5f54177 | siap dimainkan |
+| 6.2 | 5f54177 | siap dimainkan |
+| 6.3 | 5f54177 | siap dimainkan |
+| 6.4 | 5f54177 | siap dimainkan |
+| 6.5 | 5f54177 | siap dimainkan |
+
+"Siap dimainkan" berarti tidak ada hal wajib. Belum diuji di mana pun: suara, sentuhan sungguhan, dan kelancaran di HP.
