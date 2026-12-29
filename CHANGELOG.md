@@ -4,6 +4,9 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Akhir misi 3.4 lebih singkat
+- Jeda dari bom terakhir Zainab sampai cutscene penutup menjadi sekitar 8 detik, dari sekitar 19 detik. Heningnya 3 detik, dan radionya tetap terbaca.
+
 ### Cutscene 3.5 dan 3.6: Fase 3 lengkap
 - Pembuka dan penutup 3.5 serta 3.6 bergerak, dalam dua bahasa. Semua cutscene Fase 3 sekarang terpasang.
 - Teks bawah 3.5 dan 3.6 dilengkapi: 18 kalimat hilang atau terpotong saat panel berganti.

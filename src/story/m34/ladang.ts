@@ -104,7 +104,7 @@ export class Ladang {
     else if (b.jenis === 'utara') {
       if (this.once('utara')) { this.usir(); this.on.utara?.() }
       if (this.ibu < 0 && (d < 900 || this.t > 14)) { this.ibu = 0; this.on.tidur?.() } if (this.ibu >= 0 && this.ibu < 1) { const lalu = this.ibu; this.ibu = Math.min(1, this.ibu + dt / 9); SIMPUL.forEach((_, i) => { const p = 0.2 + i * 0.15; if (lalu < p && this.ibu >= p) this.nyala(l, i) }); if (this.ibu >= 1) { l.tutup = true; this.on.sepi?.() } }
-      if (this.ibu >= 1) { this.hening += dt; if (this.hening > 10 && this.once('pulang')) this.on.pulang?.(); if (this.hening > 14.5) { this.phase = 'selesai'; this.t = 0; this.on.out?.() } }
+      if (this.ibu >= 1) { this.hening += dt; if (this.hening > HENING && this.once('pulang')) this.on.pulang?.(); if (this.hening > HENING + 2.4) { this.phase = 'selesai'; this.t = 0; this.on.out?.() } }
     }
     for (const m of this.ladang) m.bakar.forEach((x, i) => { if (x > 0 && x < 1) m.bakar[i] = Math.min(1, x + dt / 3.4) })
   }
@@ -153,6 +153,8 @@ export class Ladang {
 }
 
 // --- pilot uji
+/** hening sesudah lintasan Zainab, sebelum ia bicara (detik). Naskahnya 10; di permainan terasa seperti macet */
+export const HENING = 3
 export interface Habit { at: number; spread: number; shake: number; /** jarak bidikan yang dianggap tepat (m) */ tepat: number; /** ikut menghitung angin */ angin: number; bom: boolean; lag: number }
 export const HABITS: Record<string, Habit> = { rapi: { at: 0.5, spread: 0, shake: 0, tepat: 26, angin: 1, bom: true, lag: 0 }, biasa: { at: 0.55, spread: 0.45, shake: 0.15, tepat: 45, angin: 0.6, bom: true, lag: 0.12 }, jempol: { at: 0.6, spread: 0.85, shake: 0.28, tepat: 60, angin: 0.3, bom: true, lag: 0.25 }, sengaja: { at: 0.55, spread: 0.45, shake: 0.15, tepat: 0, angin: 0, bom: false, lag: 0.12 }, diam: { at: -1, spread: 0, shake: 0, tepat: 0, angin: 0, bom: false, lag: 0 } }
 export function makePilot(a: Ladang, h: Habit, on: { elak: () => void; lepas: () => void }, seed = 1) {

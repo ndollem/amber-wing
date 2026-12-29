@@ -17,7 +17,7 @@ import { makeRig } from '../rig'
 import { pilih } from '../save'
 import { kawan, type Kawan } from '../skuadron'
 import { SEKTOR, SIMPUL, gundul, kano } from './kano'
-import { BOM, HABITS, Ladang, makePilot } from './ladang'
+import { BOM, HABITS, HENING, Ladang, makePilot } from './ladang'
 import { makeKano } from './pemandangan'
 
 const TEAM: Kawan[] = ['mateo', 'cole', 'hana', 'zainab'], ATAS = { tinggi: 330, depan: 78, fov: 52 }
@@ -50,7 +50,7 @@ export function load(host: MissionHost): MissionStage | null {
     meleset: () => say(['3.4-09']), cole: () => { /* Cole mengambil alih sektor Mateo tanpa berkata apa-apa */ }, hana: () => say(['3.4-07'], true),
     wave: n => { beep(392, 0.25, 0.05, 523); msg(t('m34.kapal', { n }), false, 2.2) }, down: e => { view.shatter(e); fx.air(e.pos.x, e.pos.y, e.pos.z); boom('air', [e.pos.x, e.pos.y, e.pos.z]) },
     fire: () => { beepT = 0; inside = false; beep(392, 0.4, 0.05, 523) }, dodge: () => { flyby(); beep(880, 0.16, 0.05, 1760); buzz(30) }, hit: () => { hurtSound(); amberT = 1; rig.shake = 0.9; buzz([120, 50, 160]) },
-    utara: () => { $('msg').textContent = '' }, tidur: () => say(['3.4-08'], true), sepi: () => { senyap(true) }, pulang: () => { say(['3.4-10'], true) },
+    utara: () => { $('msg').textContent = '' }, tidur: () => { say(['3.4-08'], true); host.scene.warm('3.4-tutup', true) }, sepi: () => { senyap(true) }, pulang: () => { say(['3.4-10'], true) },
     fail: () => { failed = true; radio.clear(); out = -2.6; beep(262, 1.8, 0.05, 131) },
     out: () => { host.scene.warm('3.4-tutup', true); out = 0.01; hud.classList.remove('on') },
   }
@@ -68,13 +68,13 @@ export function load(host: MissionHost): MissionStage | null {
     const { f } = run; if (mode === 'latar') { rig!.orbit(dt, f.pos.y - 6); rig!.pose(dt); jet.trail.visible = false; squad(dt); view.step(run, dt, rig!.time, rig!.camera.position); fx.step(dt); return }
     run.step(dt, inp); rig!.pose(dt); jet.group.rotation.z += run.lean; jet.trail.visible = false; rig!.tick(dt); squad(dt); siap = view.step(run, dt, rig!.time, rig!.camera.position); water(0.04 + 0.22 * run.debu)
     if (run.checkpoint === 0 && run.langkah === 0) { if (run.t > 1.5) say(['3.4-03']); if (run.t > 11) say(['3.4-04', '3.4-05']) }
-    if (run.phase === 'utara' && run.hening > 9.8) senyap(false)
+    if (run.phase === 'utara' && run.hening > HENING - 0.2) senyap(false)
     uniforms.uClear.value += (0.14 - 0.1 * run.debu - uniforms.uClear.value) * Math.min(1, dt * 2)
     const n = run.shot; orb.visible = !!n; if (n) { orb.position.copy(n.pos); if (Math.random() < 0.6) fx.flare(n.pos) } if (!!n?.live !== alarm) danger((alarm = !!n?.live))
     if (n?.live) { if ((beepT -= dt) < 0) { beepT = run.now ? 0.075 : Math.min(0.5, Math.max(0.11, n.tti * 0.2)); if (run.now) beep(1760, 0.055, 0.06); else beep(880, 0.05, 0.035) } if (run.now && !inside) { inside = true; buzz(70) } }
     amberT = Math.max(0, amberT - dt / 2.2)
     if (out < 0 && (out += dt) >= 0) { out = 0; radio.clear(); hud.classList.remove('on'); host.fail(0, 'm34.fail', run.checkpoint ? (`m34.a${run.checkpoint}` as 'm34.a1') : undefined) }
-    else if (out > 0) { out += dt; if (out > 9 || (out > 2.2 && !radio.busy)) { out = 0; selesai() } }
+    else if (out > 0) { out += dt; if (out > 9 || (out > 0.4 && !radio.busy)) { out = 0; selesai() } }
   }
   /** peta hasilnya jujur; tulisannya tidak selalu. Sektor empat dilaporkan bersih, tetapi di petanya masih keemasan */
   function selesai() {
