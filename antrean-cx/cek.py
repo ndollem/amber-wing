@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""Pemeriksa antrean CX. Hanya membaca, tidak pernah menulis apa pun.
+
+Claude, sebelum push : python3 antrean-cx/cek.py
+CX, tiap kali jalan  : git show origin/BRANCH:antrean-cx/cek.py | python3 - --dari origin/BRANCH
+
+Baris terakhir selalu KEPUTUSAN: BERHENTI, TANDAI_GAGAL <id>, atau KERJAKAN <id>.
+Kode keluar 1 kalau antrean atau status salah.
+"""
+import argparse
+import json
+import re
+import subprocess
+import sys
+from datetime import datetime, timedelta, timezone
+
+WIB = timezone(timedelta(hours=7))  # Asia/Jakarta, tanpa musim panas
+CX = "origin/codex/manga"
+STATUS = "antrean-cx/status.json"
+MAKS_HARI, MAKS_ULANG, JAM_MACET = 12, 1, 2  # antrean hanya boleh memperkecil
+KOLOM_ATAS = {"jeda", "berlaku_sampai", "batas", "pekerjaan"}
+KOLOM_BATAS = {"pekerjaan_per_jalan", "gambar_per_hari", "ulang_per_gambar"}
+KOLOM_KERJA = {"id", "status", "branch", "commit", "baca", "hasil", "jumlah_gambar"}
+KOLOM_STATUS = {"id", "jalan", "status", "mulai", "selesai", "gambar_dibuat", "catatan"}
+
+salah, ingat = [], []
+
+
+def git(*arg):
+    h = subprocess.run(["git", *arg], capture_output=True, text=True)
+    return h.stdout if h.returncode == 0 else None
+
+
+def ada(ref, path):
+    return git("cat-file", "-e", f"{ref}:{path}") is not None
+
+
+def bulat(x):
+    return isinstance(x, int) and not isinstance(x, bool) and x >= 0
+
+
+def jalur_aman(p):
+    return isinstance(p, str) and re.fullmatch(r"manga/[\w./-]+", p) and ".." not in p
+
+
+def waktu(t):
+    try:
+        w = datetime.fromisoformat(t)
+        return w.astimezone(WIB) if w.tzinfo else None
+    except (TypeError, ValueError):
+        return None
+
+
+def selesai(keputusan, alasan=""):
+    for s in salah:
+        print("SALAH:", s)
+    for s in ingat:
+        print("PERINGATAN:", s)
+    print("KEPUTUSAN:", keputusan + (f" ({alasan})" if alasan else ""))
+    sys.exit(1 if salah else 0)
+
+
+def periksa_antrean(a):
+    if not isinstance(a, dict) or set(a) != KOLOM_ATAS:
+        return salah.append("kolom teratas antrean harus persis " + ", ".join(sorted(KOLOM_ATAS)))
+    if not isinstance(a["jeda"], bool):
+        salah.append("jeda harus true atau false")
+    try:
+        datetime.strptime(a["berlaku_sampai"], "%Y-%m-%d")
+    except (TypeError, ValueError):
+        salah.append("berlaku_sampai harus TTTT-BB-HH")
+    b = a["batas"]
+    if not isinstance(b, dict) or set(b) != KOLOM_BATAS or not all(map(bulat, b.values())):
+        salah.append("batas harus berisi angka " + ", ".join(sorted(KOLOM_BATAS)))
+    elif b["pekerjaan_per_jalan"] != 1 or b["gambar_per_hari"] > MAKS_HARI or b["ulang_per_gambar"] > MAKS_ULANG:
+        salah.append("batas lebih longgar dari 1 pekerjaan, 12 gambar, 1 ulangan")
+    if not isinstance(a["pekerjaan"], list):
+        return salah.append("pekerjaan harus daftar")
+    id_ada, hasil_ada = set(), set()
+    for k in a["pekerjaan"]:
+        if not isinstance(k, dict) or set(k) != KOLOM_KERJA:
+            salah.append("kolom pekerjaan harus persis " + ", ".join(sorted(KOLOM_KERJA)))
+            continue
+        i = k["id"]
+        if not isinstance(i, str) or not re.fullmatch(r"[a-z0-9][a-z0-9.-]*", i):
+            salah.append(f"id tidak sah: {i!r}")
+            continue
+        if i in id_ada:
+            salah.append(f"id dobel: {i}")
+        id_ada.add(i)
+        if k["status"] not in ("siap", "ditutup"):
+            salah.append(f"{i}: status harus siap atau ditutup")
+        baca, hasil = k["baca"], k["hasil"]
+        if not (isinstance(baca, list) and baca and all(map(jalur_aman, baca))):
+            salah.append(f"{i}: baca harus daftar berkas di manga/")
+            continue
+        if not (isinstance(hasil, list) and hasil and all(jalur_aman(p) and p.endswith(".png") for p in hasil)):
+            salah.append(f"{i}: hasil harus daftar .png di manga/")
+            continue
+        for p in hasil:
+            if p in hasil_ada:
+                salah.append(f"{i}: hasil dipakai dua kali, {p}")
+            hasil_ada.add(p)
+        if k["jumlah_gambar"] != len(hasil) or not bulat(k["jumlah_gambar"]):
+            salah.append(f"{i}: jumlah_gambar tidak sama dengan banyaknya hasil")
+        elif len(hasil) * (1 + MAKS_ULANG) > MAKS_HARI:
+            salah.append(f"{i}: terlalu besar, dengan ulangan melewati {MAKS_HARI} gambar, pecah dulu")
+        if k["status"] == "siap":
+            periksa_berkas(k)
+
+
+def periksa_berkas(k):
+    i, br, c = k["id"], k["branch"], k["commit"]
+    if not isinstance(br, str) or not re.fullmatch(r"claude/[\w.-]+", br):
+        return salah.append(f"{i}: branch harus claude/...")
+    if not isinstance(c, str) or not re.fullmatch(r"[0-9a-f]{40}", c):
+        return salah.append(f"{i}: commit harus 40 huruf dan angka")
+    if git("merge-base", "--is-ancestor", c, f"origin/{br}") is None:
+        return salah.append(f"{i}: commit tidak ada di origin/{br}")
+    # baca, lalu berkas prompt yang disebut di dalamnya, lalu gambar acuannya
+    antre, lihat = list(k["baca"]), set()
+    while antre:
+        p = antre.pop()
+        if p in lihat:
+            continue
+        lihat.add(p)
+        if not ada(c, p):
+            if p in k["baca"] or not (p in k["hasil"] or ada(CX, p)):
+                salah.append(f"{i}: berkas tidak ada, {p}")
+        elif p.endswith(".txt"):
+            antre += re.findall(r"manga/[\w./-]+?\.(?:png|jpg|txt)\b", git("show", f"{c}:{p}") or "")
+
+
+def baca_status():
+    if not ada(CX, STATUS):
+        if git("log", "-1", "--format=%h", CX, "--", STATUS):
+            salah.append("status.json pernah ada tetapi sekarang hilang")
+        return []
+    try:
+        s = json.loads(git("show", f"{CX}:{STATUS}"))
+        daftar = s["pekerjaan"]
+        assert isinstance(daftar, list)
+    except (ValueError, KeyError, TypeError, AssertionError):
+        salah.append("status.json tidak bisa dibaca")
+        return []
+    id_ada = set()
+    for k in daftar:
+        if not isinstance(k, dict) or not isinstance(k.get("id"), str) or set(k) - KOLOM_STATUS:
+            salah.append("catatan status tidak dikenal")
+            return []
+        if k["id"] in id_ada:
+            salah.append(f"id dobel di status: {k['id']}")
+        id_ada.add(k["id"])
+        if k.get("status") not in ("dikerjakan", "selesai", "gagal"):
+            salah.append(f"{k['id']}: nilai status tidak dikenal")
+        if not waktu(k.get("mulai")):
+            salah.append(f"{k['id']}: waktu mulai tidak sah (perlu zona, contoh +07:00)")
+    return daftar
+
+
+def dipakai_hari_ini(daftar, kerja, kini):
+    """Gambar hari ini. Yang tidak pasti dihitung penuh beserta ulangannya."""
+    n = 0
+    for s in daftar:
+        m, t = waktu(s.get("mulai")), waktu(s.get("selesai"))
+        if s.get("status") != "dikerjakan" and m and t and kini.date() not in (m.date(), t.date()):
+            continue
+        k = kerja.get(s["id"])
+        cadangan = k["jumlah_gambar"] * (1 + MAKS_ULANG) if k else MAKS_HARI
+        if s.get("status") == "dikerjakan" or not bulat(s.get("gambar_dibuat")):
+            n += cadangan
+        else:
+            jejak = [p for h in (k["hasil"] if k else []) for p in (h, h[:-4] + "-versi-1.png") if ada(CX, p)]
+            n += max(s["gambar_dibuat"], len(jejak))
+    return n
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--dari", help="baca antrean dari ref git, contoh origin/claude/...; tanpa ini dari folder kerja")
+    p.add_argument("--tanpa-fetch", action="store_true")
+    o = p.parse_args()
+    if not o.tanpa_fetch and git("fetch", "-q", "origin", "+refs/heads/*:refs/remotes/origin/*") is None:
+        salah.append("git fetch gagal, data mungkin sudah lama")
+    try:
+        if o.dari:
+            teks = git("show", f"{o.dari}:antrean-cx/antrean.json")
+        else:
+            with open("antrean-cx/antrean.json", encoding="utf-8") as f:
+                teks = f.read()
+        a = json.loads(teks)
+    except (OSError, ValueError, TypeError) as e:
+        salah.append(f"antrean tidak bisa dibaca: {e}")
+        selesai("BERHENTI", "antrean rusak")
+    periksa_antrean(a)
+    daftar = baca_status()
+    if salah:
+        selesai("BERHENTI", "ada yang salah")
+
+    kini = datetime.now(WIB)
+    kerja = {k["id"]: k for k in a["pekerjaan"]}
+    catat = {s["id"]: s for s in daftar}
+    batas = min(MAKS_HARI, a["batas"]["gambar_per_hari"])
+    pakai = dipakai_hari_ini(daftar, kerja, kini)
+    print(f"Waktu {kini:%Y-%m-%d %H:%M} WIB. Gambar hari ini: {pakai} dari {batas}.")
+    for i, k in kerja.items():
+        print(f"- {i}: antrean {k['status']}, CX {catat[i]['status'] if i in catat else 'belum'}")
+        if k["status"] == "siap" and i not in catat:
+            for h in k["hasil"]:
+                if ada(CX, h):
+                    ingat.append(f"{i}: hasil sudah ada di codex/manga, {h}")
+    for i in catat:
+        if i not in kerja:
+            ingat.append(f"{i} ada di status tetapi tidak ada di antrean")
+
+    if a["jeda"]:
+        selesai("BERHENTI", "dijeda")
+    if f"{kini:%Y-%m-%d}" > a["berlaku_sampai"]:
+        selesai("BERHENTI", "masa berlaku habis")
+    macet = None
+    for s in daftar:
+        if s["status"] == "dikerjakan":
+            if kini - waktu(s["mulai"]) < timedelta(hours=JAM_MACET):
+                selesai("BERHENTI", f"{s['id']} masih dikerjakan")
+            macet = macet or s["id"]
+    if macet:
+        selesai(f"TANDAI_GAGAL {macet}", "terputus lebih dari 2 jam")
+    for s in daftar:
+        if s["status"] == "gagal" and s["id"] in kerja and kerja[s["id"]]["status"] == "siap":
+            selesai("BERHENTI", f"{s['id']} gagal, menunggu Claude")
+    for i, k in kerja.items():
+        if k["status"] == "siap" and i not in catat:
+            perlu = k["jumlah_gambar"] * (1 + MAKS_ULANG)
+            if pakai + perlu > batas:
+                selesai("BERHENTI", f"batas harian: {pakai} + {perlu} melewati {batas}")
+            selesai(f"KERJAKAN {i}")
+    selesai("BERHENTI", "tidak ada pekerjaan baru")
+
+
+main()

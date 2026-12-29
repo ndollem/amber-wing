@@ -4,6 +4,9 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Antrean gambar CX
+- Prompt gambar tidak perlu ditempel satu per satu lagi: CX membaca `antrean-cx/antrean.json` lewat tugas terjadwal, dengan aturan di `antrean-cx/ATURAN.md` dan pemeriksa `antrean-cx/cek.py`. Batasnya satu pekerjaan tiap kali jalan, 12 gambar sehari, satu kali ulang, dan satu tanda jeda. Cara memasangnya di `antrean-cx/PASANG-DI-CX.md`.
+
 ### Cutscene manga
 - Cutscene Fase 4 memakai cara campuran: tokoh dari dekat dari CX, sedangkan jet, tempat, benda, dan adegan lebar dari model 3D. Teks CX 4.2 sampai 4.6 disusun ulang menjadi 11 halaman, 89 panel (`manga/fase-4/KIRIM-SEMUA-KE-CX.txt`).
 - Misi 4.1, putaran periksa pertama: tangan bawah Marsekal tanpa sarung dan dagunya tidak lagi tertarik, jet di belakang skuadron redup dengan mulut mesin yang terlihat, mulut Cole, jeda sebelum gelap di akhir pembuka dan penutup, dan Bayu dilihat dari atas di gambar terakhir. Perbandingannya di `manga/fase-4/4.1/banding-pemeriksaan-1.png`. Masih menunggu persetujuan.

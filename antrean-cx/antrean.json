@@ -1,0 +1,29 @@
+{
+  "jeda": false,
+  "berlaku_sampai": "2027-01-31",
+  "batas": {
+    "pekerjaan_per_jalan": 1,
+    "gambar_per_hari": 12,
+    "ulang_per_gambar": 1
+  },
+  "pekerjaan": [
+    {
+      "id": "4.2-dekat",
+      "status": "siap",
+      "branch": "claude/dazzling-ritchie-0w5tpo",
+      "commit": "151266884528623f8455d21862b4d088adb26992",
+      "baca": ["manga/fase-4/4.2/KIRIM-KE-CX.txt"],
+      "hasil": ["manga/fase-4/4.2/halaman-dekat-1.png", "manga/fase-4/4.2/halaman-dekat-2.png"],
+      "jumlah_gambar": 2
+    },
+    {
+      "id": "lembar-leyla-rosa",
+      "status": "siap",
+      "branch": "claude/dazzling-ritchie-0w5tpo",
+      "commit": "151266884528623f8455d21862b4d088adb26992",
+      "baca": ["manga/desain/7-leyla-rosa-prompt.txt"],
+      "hasil": ["manga/desain/leyla-rosa.png"],
+      "jumlah_gambar": 1
+    }
+  ]
+}
