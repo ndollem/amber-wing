@@ -47,7 +47,7 @@ const PLACE: Record<string, [id: string, en: string]> = {
   '2.2-buka': ['Landasan darurat di kaki gunung, sebelum fajar', 'An emergency airstrip at the foot of the mountain, before dawn'], '2.2-tutup': ['Lapangan rumput di pesisir, siang', 'A grass field by the coast, midday'],
   '2.3-buka': ['Dermaga kayu, pagi', 'A wooden pier, morning'], '2.3-tutup': ['Pantai kecil, malam', 'A small beach, night'],
   '2.4-buka': ['Dermaga akademi, senja', 'The academy pier, dusk'], '2.4-tutup': ['Geladak kapal induk, malam', 'The deck of an aircraft carrier, night'],
-  '1.2-13': ['Ruang loker, malam', 'Locker room, night'],
+  '5.4-tutup': ['Geladak Meridian, siang', "Meridian's deck, midday"], '1.2-13': ['Ruang loker, malam', 'Locker room, night'],
 }
 /** adegan malam atau tanpa tempat: latar gelap, bukan dunia game */
 const DARK = ['0-prolog', '1.2-buka', '1.3-tutup', '1.4-tutup', '2.1-tutup', '2.3-tutup', '2.4-tutup']
@@ -78,7 +78,7 @@ export function playCutscene(id: CutsceneId, layer: HTMLElement, life: AbortSign
 }
 
 /** satu bagian naskah yang diputar sebagai dua adegan: baris ini diucapkan di adegan lanjutannya, bukan di pembukanya */
-const LANJUTAN: Record<CutsceneId, { dari: CutsceneId; baris: Code[] }> = { '3.1-tenda': { dari: '3.1-buka', baris: ['3.1-05', '3.1-06'] } }
+const LANJUTAN: Record<CutsceneId, { dari: CutsceneId; baris: Code[] }> = { '3.1-tenda': { dari: '3.1-buka', baris: ['3.1-05', '3.1-06'] }, '5.4-kredit': { dari: '5.4-tutup', baris: ['5.4-15'] } }
 const barisDari = (id: CutsceneId): Code[] => LANJUTAN[id]?.baris ?? (SCENES[id] ?? []).filter(code => !Object.values(LANJUTAN).some(l => l.dari === id && l.baris.includes(code)))
 /** pengganti sementara: dialog naskah satu per satu, sentuh untuk lanjut */
 /** heard = kalimat yang sudah terdengar sebelum adegannya gagal di tengah jalan; tidak diulang */

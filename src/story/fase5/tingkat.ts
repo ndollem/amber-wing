@@ -42,3 +42,10 @@ export const NAIK: Record<Level, { inti: number; pulih: number; licin: [number, 
   pilot: { inti: 5, pulih: 17, licin: [4.2, 2.8, 1.35], petir: 2.6, tolong: 16, pengejar: [1, 2, 2, 3], serpih: 1.15, jeda: 5.8, isi: 2.4, kunci: 0.55, kerucut: 0.165, simpul: 25, tahan: 6 },
   ace: { inti: 4, pulih: 22, licin: [4, 2.4, 1.05], petir: 2.1, tolong: 15.5, pengejar: [2, 2, 3, 3], serpih: 0.95, jeda: 4.6, isi: 2.7, kunci: 0.6, kerucut: 0.14, simpul: 21, tahan: 7 },
 }
+
+/** 5.4. hati = kena sampai gugur; kena = misil yang harus mengenai Cermin di tiap putaran; buka = detik ia terbuka di tiap putaran; beruntun = cincin tiap serangan di putaran 1 dan 3; sela = detik di antara cincin beruntun; terjang = detik garisnya menyala sebelum ia menerjang; jeda = detik antar serangan. Sisanya untuk tempur.ts */
+export const JANTUNG54: Record<Level, { hati: number; kena: [number, number, number]; buka: [number, number, number]; beruntun: [number, number]; sela: number; terjang: number; jeda: number; early: number; late: number; eta: number; cue: boolean; rest: number; cone: number; lock: number; reload: number }> = {
+  kadet: { ...CINCIN.kadet, hati: 6, kena: [2, 2, 3], buka: [4.2, 2.3, 3.8], beruntun: [1, 1], sela: 0.9, terjang: 1.9, jeda: 2.4, rest: 5, cone: 0.36, lock: 0.4, reload: 2.2 },
+  pilot: { ...CINCIN.pilot, hati: 5, kena: [2, 2, 3], buka: [3.2, 1.8, 2.9], beruntun: [1, 2], sela: 0.75, terjang: 1.55, jeda: 1.7, rest: 4, cone: 0.3, lock: 0.5, reload: 2.6 },
+  ace: { ...CINCIN.ace, hati: 4, kena: [2, 3, 3], buka: [2.7, 1.55, 2.4], beruntun: [2, 3], sela: 0.65, terjang: 1.35, jeda: 1.2, rest: 3.3, cone: 0.26, lock: 0.55, reload: 3 },
+}

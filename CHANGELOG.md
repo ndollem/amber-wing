@@ -4,6 +4,13 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Misi 5.4 Jantung, langit biru, dan kredit
+- Lorong raksasa bersel cahaya. Penjaga di balkon mengangkat tangan, dan tidak ada yang menyerang. Menembak mereka bisa, tidak dibalas, dan menghilangkan satu bintang.
+- Duel Cermin tiga putaran di dalam ruang bulat: ia menyerang dulu, lalu menirukan pemain, lalu memburu dari belakang dan menerjang. Tidak ada tempat terbang tinggi atau menjauh.
+- Tembakan terakhir ditekan pemain sendiri. Selama pemain diam, permainan menunggu.
+- Perisai robek dan langit biru menyebar seperti tinta. Sesudahnya layar judul dan terbang bebas berlangit biru.
+- Kredit dengan lima gambar (yang selamat di 5.2 ikut tampil), geladak yang sepi, dan cincin yang mengelilingi matahari. Kalau kreditnya dilewati, kejadian itu berlangsung sekali di layar judul.
+
 ### Misi 5.3 Pintu Langit
 - Naik dari laut sampai batas udara dengan Amber Wing dan puluhan jet: menembus badai petir, lautan awan, lalu udara tipis yang membuat kendali licin dan suara hilang.
 - Empat kawan dikejar bergantian dan harus ditolong. Yang selamat di 5.2 terbang di sebelah kanan.

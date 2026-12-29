@@ -7,7 +7,8 @@ import { AMBER_WING } from '../../pesawat/fase5/amberwing'
 import { beep, boom, buzz, flyby, hurtSound, lagu, launch, startMusic, water } from '../../sound'
 import { $ } from '../../stage'
 import { cincin as isiTombol } from '../../tombol'
-import { CELL, N, fbm, smooth, type Shape } from '../../world'
+import { smooth } from '../../world'
+import { lautPulau } from './laut'
 import { beku, el, makeAlat } from '../fase5/alat'
 import type { MissionHost, MissionStage } from '../missions'
 import { PipitEngine } from '../pipit'
@@ -17,12 +18,12 @@ import { markSeen, pilihan, seen, type Front } from '../save'
 import { FROM, HABITS, LAMA, Naik, SAMBAR, YAW, makePilot } from './naik'
 import { makeLangit } from './gambar-langit'
 
-const LATIH = '5.3-latihan', laut: Shape = H => { for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const c = fbm(i / N, j / N, 6, 4, 830) - 0.16, x = i * CELL, z = j * CELL; H[j * N + i] = c > 0 ? 70 * (1 - Math.exp(-c * 9)) + 60 * fbm(x / 12288, z / 12288, 30, 3, 840) * smooth(0.02, 0.2, c) : -60 * (1 - Math.exp(c * 8)) } }
+const LATIH = '5.3-latihan'
 export function load(host: MissionHost): MissionStage | null {
   const { radio, signal } = host, q = new URLSearchParams(location.search), num = (k: string, d: number) => Number(q.get(k) ?? d)
   let mode: 'latar' | 'main' = 'latar', out = 0, amberT = 0, putihT = 0, kunciT = 0, auto: ReturnType<typeof makePilot> | null = null
   const front = (q.get('front') as Front) ?? pilihan()['5.2']?.front ?? 'tembok', run = new Naik(savedLevel(), front), dingin = new PipitEngine()
-  const rig = makeRig(host, { shape: laut, skin: AMBER_WING, size: 1.6, theme: 'naik', flight: () => run.f, canRoll: () => false, swing: () => mode === 'main' && run.roll(), missile: misil, urgent: () => run.cahaya.live && run.cahaya.tti < 2.6 })
+  const rig = makeRig(host, { shape: lautPulau, skin: AMBER_WING, size: 1.6, theme: 'naik', flight: () => run.f, canRoll: () => false, swing: () => mode === 'main' && run.roll(), missile: misil, urgent: () => run.cahaya.live && run.cahaya.tti < 2.6 })
   if (!rig) return null
   const { scene, uniforms, jet, fx, input, msg, say, camera } = rig, view = makeLangit(rig, run), alat = makeAlat(host, 'ms-naik53'), cahaya = alat.cincin(rig, () => run.ring, () => run.level), tanda = alat.penanda(12), kunci = el('span', 'ms-lock'), hud = $('ms-hud'), isi = isiTombol('missile', 4), p = new THREE.Vector3(), v = new THREE.Vector3(); void scene; kunci.append(document.createElement('b')); alat.tambah(kunci); alat.kelas('b-misil', true)
   signal.addEventListener('abort', () => lagu())

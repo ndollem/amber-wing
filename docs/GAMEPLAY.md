@@ -838,3 +838,33 @@ Amber Wing naik bersama armada gabungan. Aturan di `src/story/m53/naik.ts`, gamb
 | Menepi terus ke pojok, atau diam | 0/8 | 0/8 | 0/8 |
 
 Alamat uji: `?misi=5.3&langsung=1&dari=2&front=airterjun`. `&sejak=20`, `&petir=1.2`, `&tolong=2`, `&pintu=0.7`, `&tembus=1`, `&luar=3`, atau `&latih=2` membekukan gambar.
+
+### 5.4 Jantung
+Amber Wing di dalam kapal utama. Aturan di `src/story/m54/jantung.ts`, angka di `JANTUNG54` (`src/story/fase5/tingkat.ts`), gambar di `gambar-jantung.ts` dan `langit-biru.ts`, kredit di `kredit.ts`.
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Kena sampai gugur | 6 | 5 | 4 |
+| Misil yang harus mengenai Cermin di putaran 1, 2, 3 | 2, 2, 3 | 2, 2, 3 | 2, 3, 3 |
+| Detik ia terbuka di putaran 1, 2, 3 | 4,2, 2,3, 3,8 | 3,2, 1,8, 2,9 | 2,7, 1,55, 2,4 |
+| Cincin beruntun di putaran 1 dan 3 | 1, 1 | 1, 2 | 2, 3 |
+| Detik garis terjangan menyala | 1,9 | 1,55 | 1,35 |
+
+- **Babak A, lorong** (sekitar 50 detik): tanpa hati dan tanpa bahaya. Dinding hanya mendorong balik. Penjaga bisa dikunci dan ditembak, tetapi tombol Misil tidak menyala dan permainan tidak menyuruh.
+- **Latihan**: di awal duel, dua langkah: satu cincin lambat yang tidak merusak, lalu satu tembakan ke Cermin yang terbuka.
+- **Babak B, duel** di dalam bola berjari-jari 1.176 m. Kendali dibelokkan pelan-pelan di dekat dinding dan Jantung. Cermin mengelak semua misil kecuali waktu ia terbuka (tanda hijau).
+  - Putaran 1: ia menyerang dari depan. Cincin yang dihindari membuatnya terbuka.
+  - Putaran 2: ia menirukan belokan dan Roll pemain setengah detik kemudian. Sesudah menirukan Roll, ia terbuka.
+  - Putaran 3: ia di belakang pemain dengan cincin beruntun, bergantian dengan terjangan di garis yang menyala. Lolos dari terjangan membuatnya terbuka.
+- **Babak C**: cincin yang tidak mengecil, salam kiri, kanan, kiri, dan tombol Misil. Tidak ada batas waktu. Kalimat radionya keluar di detik 6, 17, dan 27.
+- **Akhir**: `pilih('5.4', { biru: true, lembut })`; `lembut` = tidak menembak satu pun penjaga. Dari situ layar judul memakai tema `biru`.
+- **Titik ulang** di tiap putaran. **Bintang** (disembunyikan sampai tamat): tamat, tidak menembak siapa pun di lorong, kena paling banyak tiga kali.
+
+| Pilot uji (tamat, rata-rata gagal) | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Rapi, biasa | 8/8, 0 | 8/8, 0 | 8/8, 0,1 |
+| Jempol: 0,45 detik terlambat | 8/8, 0 | 8/8, 0 | 3/8, 3 |
+| Kikuk: 0,7 detik terlambat | 8/8, 0 | 8/8, 0,9 | 0/8 |
+| Menembak terus, tidak menembak, diam | 0/8 | 0/8 | 0/8 |
+
+Uji: `node tools/uji-fase5.mjs 5.4`. Gambar beku: `?misi=5.4&langsung=1&dari=0..4&fase=duel&pada=3`, atau `&kredit=20` untuk detik ke-20 kreditnya.

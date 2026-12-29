@@ -10,6 +10,7 @@ import { gundul as gundulN, ngarai } from './m52/ngarai'
 import { Terjun, pilotTerjun } from './m52/terjun'
 import { Tembok, pilotTembok } from './m52/tembok'
 
+import { HABITS as H54, Jantung, LAMA as LAMA54, makePilot as pilot54 } from './m54/jantung'
 import { HABITS as H53, Naik, makePilot as pilot53 } from './m53/naik'
 
 type L = 'kadet' | 'pilot' | 'ace'
@@ -59,6 +60,18 @@ if (mau('5.3')) {
     const why: string[] = [], runs = Array.from({ length: 8 }, (_, k) => { const e = new Naik(l, k % 2 ? 'tembok' : 'airterjun'), p = pilot53(e, h, { roll: () => e.roll(), fire: () => e.fire() }, k + 1); let fails = 0, all = 0, tamat = 0; e.on.selesai = () => tamat++; e.on.lepas = () => why.push(`inti@${e.checkpoint}`); e.on.tertinggal = q => why.push(q.siapa); if (k % 2) e.mulaiLatihan()
       for (let i = 0; i < 60 * 600 && !tamat && fails < 4; i++) { e.step(1 / 60, p(1 / 60)); all += 1 / 60; if (e.phase === 'lepas' && e.t > 1) { fails++; e.reset(l, e.checkpoint) } } return { ok: tamat === 1, fails, all, hits: e.hits, lengkap: e.lengkap } })
     const ok = runs.filter(r => r.ok).length, [lo, hi] = harus(target[name][l]), ya = runs.filter(r => r.ok); cek(ok >= lo && ok <= hi && !(name === 'lupa' && runs.some(r => r.ok && r.lengkap)), `5.3 ${pad(l, 6)}${pad(name, 7)} tamat ${ok}/8  gagal ${avg(runs.map(r => r.fails)).toFixed(1)}  lama ${avg(ya.map(r => r.all)).toFixed(0)}  kena ${avg(runs.map(r => r.hits)).toFixed(1)}  lengkap ${runs.filter(r => r.lengkap).length}/8  ${[...new Set(why)].slice(0, 7).join(' ')}`)
+  }
+}
+if (mau('5.4')) {
+  console.log('5.4: lorong yang diam, duel tiga putaran, satu tembakan')
+  { const bad: string[] = []; for (const l of LEVELS) for (const from of [0, 1, 2, 3, 4]) { const e = new Jantung(l); e.reset(l, from); for (let i = 0; i < 180; i++) e.step(1 / 60, diam); if (e.phase === 'gugur' || e.hits) bad.push(`${l}/${from}:${e.phase}`) } cek(!bad.length, `5.4 mengulang dari tiap titik bertahan 3 detik tanpa disentuh ${bad.join(' ')}`) }
+  { const e = new Jantung('ace'); e.reset('ace', 4); for (let i = 0; i < 60 * 300; i++) e.step(1 / 60, diam); cek(e.phase === 'diam', '5.4 babak C menunggu lima menit tanpa berbuat apa-apa'); e.fire(); let habis = 0; e.on.selesai = () => habis++; for (let i = 0; i < 60 * 60; i++) e.step(1 / 60, diam); cek(habis === 1, `5.4 sesudah ditekan ceritanya selesai sendiri (${LAMA54.langit} detik langit)`) }
+  { const e = new Jantung('pilot'), p = pilot54(e, H54.rapi, { roll: () => e.roll(), fire: () => { e.fire() } }, 1, true); for (let i = 0; i < 60 * 70 && e.phase === 'lorong'; i++) e.step(1 / 60, p(1 / 60)); cek(e.ditembak > 3 && e.hits === 0, `5.4 penjaga lorong bisa ditembak (${e.ditembak}) dan tidak ada yang membalas`) }
+  const target: Record<string, Record<L, number | [number, number]>> = { rapi: { kadet: 8, pilot: 8, ace: 8 }, biasa: { kadet: 8, pilot: 7, ace: 4 }, jempol: { kadet: 8, pilot: 5, ace: 0 }, kikuk: { kadet: 6, pilot: 0, ace: 0 }, liar: { kadet: [0, 0], pilot: [0, 0], ace: [0, 0] }, lupa: { kadet: [0, 0], pilot: [0, 0], ace: [0, 0] }, diam: { kadet: [0, 0], pilot: [0, 0], ace: [0, 0] } }
+  for (const l of LEVELS) for (const [name, h] of Object.entries(H54)) {
+    const why: string[] = [], runs = Array.from({ length: 8 }, (_, k) => { const e = new Jantung(l); let fails = 0, all = 0, tamat = 0, jauh = 0; const p = pilot54(e, h, { roll: () => e.roll(), fire: () => { e.fire() } }, k + 1); e.mauLatih = k % 2 > 0; e.on.selesai = () => tamat++; e.on.gugur = () => why.push(`p${e.putaran}`)
+      for (let i = 0; i < 60 * 600 && !tamat && fails < 4; i++) { e.step(1 / 60, p(1 / 60)); all += 1 / 60; if (e.phase === 'duel') jauh = Math.max(jauh, e.f.pos.distanceTo(e.e.pos)); if (e.phase === 'gugur' && e.t > 1) { fails++; e.reset(l, e.checkpoint) } } return { ok: tamat === 1, fails, all, hits: e.hits, putaran: e.putaran, jauh, lembut: !e.ditembak, duel: e.time - 52 } })
+    const ok = runs.filter(r => r.ok).length, [lo, hi] = harus(target[name][l]), ya = runs.filter(r => r.ok); cek(ok >= lo && ok <= hi, `5.4 ${pad(l, 6)}${pad(name, 7)} tamat ${ok}/8  gagal ${avg(runs.map(r => r.fails)).toFixed(1)}  duel ${avg(ya.map(r => r.duel)).toFixed(0)}  kena ${avg(runs.map(r => r.hits)).toFixed(1)}  putaran ${avg(runs.map(r => r.putaran)).toFixed(1)}  terjauh ${Math.max(...runs.map(r => r.jauh)).toFixed(0)}  ${[...new Set(why)].join(' ')}`)
   }
 }
 console.log(gagal ? `${gagal} GAGAL` : 'semua lolos')
