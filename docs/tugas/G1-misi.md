@@ -703,3 +703,25 @@ Pilot uji: semua kebiasaan wajar tamat di ketiga tingkat, sekitar 3,5 menit. Dia
 Keputusan sendiri: kawan yang terbungkus di penyergapan lepas lagi sesudah musuh menyingkir, karena di penutup keempatnya hidup. Kena Cermin tidak pernah menggagalkan misi, sesuai "ia punya sepuluh kesempatan dan tidak mengambil satu pun".
 
 Untuk sesi Fase 5 dan 6: angka gerak rancangan ada di `grup.userData.gerak` sesudah `rakit()`, bukan di uniform yang dikirim.
+
+### Misi 4.3 Cermin (2026-12-29)
+Pilot uji di ketiga tingkat: yang memancing selalu mengenai sayapnya, yang menembak biasa tidak pernah, dan yang diam tetap sampai ke penutup. Lama 1,5 sampai 2,5 menit. Uji: `cermin` dan `cerminTamat`. Tangkapan layar: `docs/misi/4.3.webp`.
+
+Keputusan sendiri: kain merah di leher pilotnya digambar di game sebagai benda terpisah, hanya selama kokpit berhadapan; model Cermin tidak diubah. Tidak ada tulisan yang menyebutnya.
+
+### Misi 4.4 Konferensi (2026-12-29)
+Pilot uji: semua kebiasaan wajar tamat di Kadet dan Pilot, dan 3 sampai 8 dari 8 di Ace. Diam, terbang tinggi, dan menghalangi tanpa Roll tidak pernah tamat. Sekitar 2 menit. Uji: `konferensi`, `konferensiGagal`, `konferensiTamat`. Tangkapan layar: `docs/misi/4.4.webp`.
+
+Keputusan sendiri: Camar tetap tanpa senjata, jadi cara mengawalnya dengan badan pesawat. Baris 4.4-05 punya teks Turki di `ASLI` (`radio.ts`); baris lain yang perlu bahasa asli bisa ditambahkan di sana.
+
+### Misi 4.5 Tanpa Cincin (2026-12-29)
+Pilot uji: semua kebiasaan wajar tamat 8 dari 8 (yang paling kikuk 5 dari 8 di Ace), sekitar 2 menit. Diam, terbang tinggi, tidak pernah Roll, dan hanya lari lurus tidak pernah tamat. Uji: `lari`, `lariGagal`, `lariTamat`. Tangkapan layar: `docs/misi/4.5.webp`.
+
+Keputusan sendiri: naskah menyebut "gagal kalau seorang pengejar menabrak". Di game tidak ada pengejar yang bisa menabrak; akibatnya menjadi sayap Mateo tergores dan bintang kedua hilang, hanya kalau pemain masuk celah dengan burner.
+
+### Misi 4.6 Fajar, dan Fase 4 lengkap (2026-12-29)
+Pilot uji: semua kebiasaan wajar tamat 6 dari 6 di ketiga tingkat, sekitar 3 menit. Terbang tanpa burner cukup di Kadet, tidak cukup di Pilot dan Ace. Diam dan terbang setinggi mungkin tidak pernah tamat. Uji: `fajar`, `fajarGagal`, `fajarTamat`. Tangkapan layar: `docs/misi/4.6.webp`.
+
+Keputusan sendiri: terbang pulang ke kota tidak dimainkan, supaya empat perjalanan tidak terasa mengulang; waktunya tetap dihitung. Perjalanan keempat sekaligus babak C, karena di naskah Rajawali keluar dari lembah dengan beban penuh.
+
+Yang belum untuk Fase 4: semua cutscene masih teks, suara dan kelancaran belum dicoba di HP sungguhan, dan 4.4 sampai 4.6 belum diulas penguji.

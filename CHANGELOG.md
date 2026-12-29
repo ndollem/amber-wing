@@ -4,6 +4,12 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Misi 6.5 Siap?, kedua akhirnya, dan New Game+
+- Berpamitan di lapangan akademi: pemain memilih siapa yang didatangi, dan menekan sendiri "Siap?" untuk tiap orang. Sekar selalu yang terakhir.
+- Satu putaran dengan Pipit lewat delapan gerbang dari misi pertama, tanpa musuh dan tanpa gagal. Kalau jempolnya dilepas, Pipit hafal jalannya. Di gerbang kedelapan mesinnya mati, benih terakhir jatuh, dan akar emas menjalar di laut.
+- Satu cincin, lebih lambat dari semua cincin sebelumnya. Diam saja berarti akhir "Siap". Roll di dalam pita hijau berarti akhir "Penjaga". Roll yang terlalu cepat tidak dihitung.
+- Sesudah tamat: kedua akhir bisa ditonton lagi, kapal Penjaga bisa dipakai di mode bebas dan semua tantangan, dan cincinnya bertuliskan "Siap?".
+
 ### Misi 6.4 Longhorn
 - Aurora di seluruh langit dan pantulannya di laut. Kota demi kota di bawah memadamkan lampunya, lalu berpendar keemasan.
 - Satu kali kena berarti mengulang, dari titik ulang yang dekat. Tiang merah menandai tempat pecahan armada akan jatuh, di semua ketinggian.
@@ -29,6 +35,39 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Misi 6.1: misil sekarang menyelamatkan. Badai matahari mematikan mesin para pengejar, dan pemain membungkus mereka sebelum menghantam laut, sesudah bertanya "Boleh?".
 - Misil manusia tanpa cincin: lampu dan nada saja. Lima komponen damar tampil di HUD, dan radar padam di akhir misi.
 - Musuh yang dijatuhkan di Fase 2 dan 3 sekarang dihitung, untuk pembuka 6.0.
+### Misi 4.6 Fajar: Fase 4 lengkap
+- Lembah berteras di Andes. Pipit menembus tembakan penjaga untuk memberi peringatan, lalu Rajawali Damar mengantar penduduk.
+- Tiga perjalanan yang berbeda: yang pertama tenang, yang kedua melawan angin lembah bersama Cole, yang ketiga bermuatan penuh ke tempat tinggi. Perjalanan keempat keluar dari lembah.
+- Mendarat tegak: geser ke tengah lapangan dengan jempol kiri, ketinggiannya turun sendiri.
+- Hitungan mundur besar di kiri atas. Cahaya putihnya datang tanpa suara; bunyinya menyusul.
+- Rajawali Damar masuk Hanggar. Layar "Akhir Fase 4".
+
+### Misi 4.5 Tanpa Cincin
+- Lari malam dengan Pipit tua, lewat ngarai merah Australia sampai ke pantai. Tidak ada senjata dan tidak ada cincin: hanya lampu, nada, dan kaca spion.
+- Tiap pengejar punya cara menyerah sendiri: Cole dibutakan debu, Mateo tidak muat di celah sempit, dan Zainab kehabisan bahan bakar.
+- Tidak ada pengejar yang bisa jatuh. Masuk celah dengan burner membuat sayap Mateo tergores, dan bintang kedua hilang.
+- Di garis pantai pemain menggoyangkan sayap. Kalau tidak pun, Zainab tetap melepaskannya sesudah 12 detik.
+- Pipit tua masuk Hanggar.
+
+### Misi 4.4 Konferensi
+- Kapadokia di waktu fajar, dengan 360 balon udara. Pemain mengikuti pesawat Dr. Leyla di antaranya tanpa menyenggol satu pun.
+- Camar tidak bersenjata. Tembakan ke pesawat Leyla dihalangi di tempat yang ditandai, lalu ditangkis dengan Roll tepat waktu.
+- Satu misil tanpa cincin di akhir tidak bisa dihentikan. Ledakannya api dan asap, bunyinya terlambat setengah detik.
+- Radio 4.4-05 menampilkan kalimat Turki aslinya di atas terjemahan alat penerjemah.
+- 4.2 dan 4.3 disesuaikan lagi dengan saran penguji: bantuan sesudah empat kali kena, petunjuk yang muncul bertahap, dan kain merah yang lebih jelas.
+
+### 4.1 dan 4.2 sesudah ulasan
+- 4.1: melepas Damar saat jet menarik sekarang memotong Kendali, dan tarikan berikutnya datang lebih cepat dan lebih kuat. Dulu itu cara termudah menamatkan misi.
+- 4.1: panel berlabel Kendali, Sisa, dan Terbaca. Tombolnya bergambar api, penanda gerbang turun ke tengah lubang, jeda tidak lagi menghapus bintang ketiga, dan misi berhenti begitu gerbang yang perlu tidak mungkin tercapai.
+- 4.2: hitungan 90 detik mundur 8 detik tiap kena Cermin, jadi babaknya tidak bisa ditonton saja.
+- 4.2: kawan yang meternya penuh tersangkut damar dan mundur, lalu kembali. Bintangnya disembunyikan sampai tamat supaya kejutannya utuh. Pilot dan Ace lebih berat.
+
+### Misi 4.3 Cermin
+- Duel satu lawan satu di padang garam. Langitnya terpantul utuh, dan kedua jet punya bayangan cermin di bawahnya.
+- Ia menirukan gerakan pemain setengah detik kemudian. Roll dulu, lalu tembak saat ia ikut berputar, adalah satu-satunya cara mengenai sayapnya.
+- Pemain selalu kalah, tetapi tidak ada layar gagal dan tidak ada musik. Cincin terakhir berhenti sendiri.
+- Salam sayap di akhir bisa dibalas: kiri, kanan, kiri.
+
 ### Misi 4.2 Tamu Tak Diundang
 - Amazon di atas lautan awan: tiga pos pengintai, penyergapan yang membekukan skuadron kedua, 90 detik melawan Cermin, lalu keluar menembus air terjun.
 - Selama penyergapan tiap kawan punya meter sendiri. Dua kawan terbungkus berarti gagal.

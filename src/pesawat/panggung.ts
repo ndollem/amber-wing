@@ -16,13 +16,15 @@ import { ALAP2, ALAP2_POLOS, gerakAlap2 } from './fase3/alap2'
 import { ALAP_DAMAR } from './fase4/alap'
 import { gerakDamar } from './fase4/damar'
 import { CERMIN } from './fase4/cermin'
+import { PIPIT_TUA } from './fase4/gurun'
+import { RAJAWALI_DAMAR } from './fase4/rajawali'
 import { WALET_DAMAR } from './fase4/walet'
 import { progress } from '../story/save'
 import { WALET_OBAT, WALET_SERBU, gerakWalet } from './fase3/walet3'
 
 export type Model = { root: THREE.Group; tick?: (t: number) => void }
 export interface Shot { models: Model[]; yaw: number; pitch: number; gap?: number; bg?: 'sky' | 'paper' | /** tembus: pesawat berdiri di atas kertas blueprint */ 'kertas'; zoom?: number; /** belum terbuka: hanya siluet */ dark?: boolean }
-export interface Pesawat { id: 'pipit' | 'alap' | 'walet' | 'angkut' | 'penjaga' | 'waletTinggi' | 'waletSerbu' | 'hana' | 'alap2' | 'zainab' | 'cole' | 'mateo' | 'camar' | 'rajawali' | 'alapDamar' | 'waletDamar' | 'cermin'; /** misi tempat ia muncul */ misi: string[]; /** diterbangkan pemain */ terbang: boolean; geo: () => THREE.BufferGeometry; /** cat per pilot */ looks: [string, () => Model][] }
+export interface Pesawat { id: 'pipit' | 'alap' | 'walet' | 'angkut' | 'penjaga' | 'waletTinggi' | 'waletSerbu' | 'hana' | 'alap2' | 'zainab' | 'cole' | 'mateo' | 'camar' | 'rajawali' | 'alapDamar' | 'waletDamar' | 'pipitTua' | 'rajawaliDamar' | 'cermin'; /** misi tempat ia muncul */ misi: string[]; /** diterbangkan pemain */ terbang: boolean; geo: () => THREE.BufferGeometry; /** cat per pilot */ looks: [string, () => Model][] }
 
 export interface Kotak { x: number; y: number; w: number; h: number }
 /** semuanya dibuat sekali dan dengan warna senja, apa pun tema misi yang sedang dimuat */
@@ -54,6 +56,7 @@ function build() {
   function alapDamar(): Model { const m = jet({ ...ALAP_DAMAR, mesin: [] }), d = gerakDamar(m.root.children[0].userData.gerak); let lalu = 0; return { root: m.root, tick: t => { d.ikuti(t % 11 > 3.5 && t % 11 < 8.5, Math.min(0.1, Math.max(0, t - lalu))); lalu = t } } }
   function waletDamar(): Model { const m = jet({ ...WALET_DAMAR, mesin: [] }), g = m.root.children[0].userData.gerak, d = gerakDamar(g); let lalu = 0; return { root: m.root, tick: t => { d.ikuti(t % 9 > 3 && t % 9 < 6.5, Math.min(0.1, Math.max(0, t - lalu))); lalu = t; g.uSayapLuar.value = d.angka.uDamar.value } } }
   function cermin(): Model { const m = jet(CERMIN), g = m.root.children[0].userData.gerak; return { root: m.root, tick: t => { g.uLentur.value = 0.6 * Math.sin(t * 0.8) } } }
+  function rajawaliDamar(): Model { const m = jet({ ...RAJAWALI_DAMAR, mesin: [RAJAWALI_DAMAR.mesin[0], RAJAWALI_DAMAR.mesin[3]] }), g = m.root.children[0].userData.gerak, d = gerakDamar(g); let lalu = 0; return { root: m.root, tick: t => { const k = t % 14; g.uTegak.value = Math.max(0, Math.min(1, k < 7 ? (k - 3) / 2.2 : (12 - k) / 2.2)); d.ikuti(k > 2.5 && k < 8, Math.min(0.1, Math.max(0, t - lalu))); lalu = t } } }
   function alap2(): Model { const m = jet(progress('3.3') ? ALAP2_POLOS : ALAP2), g = gerakAlap2(m.root.children[0]); return { root: m.root, tick: t => g.set(0.5 - 0.5 * Math.cos(t * 0.7), 0) } }
   /** baling-balingnya berputar pelan, dan mesinnya menengadah lalu mendatar */
   function camar(): Model { const m = jet(CAMAR), n = m.root.children[0].userData.gerak as Record<'uTegak' | 'uPutar', { value: number }>; return { root: m.root, tick: t => { n.uTegak.value = Math.min(1, Math.max(0, 0.5 - 0.8 * Math.cos(t * 0.6))); n.uPutar.value = (t * 5) % (Math.PI * 2) } } }
@@ -129,12 +132,14 @@ function build() {
     { id: 'walet', misi: ['2.3'], terbang: true, geo: () => geoOf(USULAN.walet), looks: [['Bayu', () => jet('walet', WALET.bayu)], ['Raka', () => jet('walet', WALET.raka)]] },
     { id: 'angkut', misi: ['2.2'], terbang: false, geo: () => geoOf(USULAN.angkut), looks: [['1', () => angkut('#cf4a3a')], ['2', () => angkut('#e9a93b')], ['3', () => angkut('#3f93c9')]] },
     { id: 'waletTinggi', misi: ['3.1'], terbang: true, geo: () => utuhDari(WALET_OBAT), looks: [['Bayu', walet]] },
-    { id: 'camar', misi: ['3.2'], terbang: true, geo: () => utuhDari(CAMAR), looks: [['Bayu', camar]] },
+    { id: 'camar', misi: ['3.2', '4.4'], terbang: true, geo: () => utuhDari(CAMAR), looks: [['Bayu', camar]] },
     { id: 'alap2', misi: ['3.3', '3.3-uji'], terbang: true, geo: () => utuhDari(ALAP2), looks: [['Bayu', alap2]] },
     { id: 'rajawali', misi: ['3.4', '3.5'], terbang: true, geo: () => utuhDari(RAJAWALI), looks: [['Bayu', () => jet(RAJAWALI)]] },
     { id: 'waletSerbu', misi: ['3.6'], terbang: true, geo: () => utuhDari(WALET_SERBU), looks: [['Bayu', () => jet(WALET_SERBU)]] },
-    { id: 'alapDamar', misi: ['4.1'], terbang: true, geo: () => utuhDari(ALAP_DAMAR), looks: [['Bayu', alapDamar]] },
+    { id: 'alapDamar', misi: ['4.1', '4.3'], terbang: true, geo: () => utuhDari(ALAP_DAMAR), looks: [['Bayu', alapDamar]] },
     { id: 'waletDamar', misi: ['4.2'], terbang: true, geo: () => utuhDari(WALET_DAMAR), looks: [['Bayu', waletDamar]] },
+    { id: 'pipitTua', misi: ['4.5', '4.6'], terbang: true, geo: () => utuhDari(PIPIT_TUA), looks: [['Bayu', () => jet(PIPIT_TUA)]] },
+    { id: 'rajawaliDamar', misi: ['4.6'], terbang: true, geo: () => utuhDari(RAJAWALI_DAMAR), looks: [['Bayu', rajawaliDamar]] },
     ...(['zainab', 'cole', 'mateo', 'hana'] as const).map((id): Pesawat => ({ id, misi: ['3.1', '3.2'], terbang: false, geo: () => utuhDari(SKUADRON[id]), looks: [['', () => jet(SKUADRON[id])]] })),
     { id: 'cermin', misi: ['4.2', '4.3'], terbang: false, geo: () => utuhDari(CERMIN), looks: [['', cermin]] },
     { id: 'penjaga', misi: ['2.1', '2.2', '2.3', '2.4'], terbang: false, geo: () => seedGeo(), looks: [['', penjaga]] },

@@ -66,3 +66,14 @@ Alamat uji: `?misi=6.4&langsung=1&dari=0..5`, dengan `&siapa=togar` atau `&siapa
 - Lima ruas dengan titik ulang masing-masing: hujan pecahan, bangkai dengan jalan yang ditunjukkan Cole, bantuan (Togar membuka lubang di dinding pecahan, atau Laras mengisi bahan bakar dari selangnya), pendakian di udara tipis, dan kait Cole.
 - Pemain sendiri yang melontarkan mesinnya. Cole naik, satu titik menyala, dan tiga benang emas menemukannya.
 - Bintang waktu memakai hitungan "Fajar". Waktu yang hilang karena mengulang tidak dihitung.
+
+### 6.5 Siap?: selesai
+Alamat uji: `?misi=6.5&langsung=1`, `&dari=5` (mulai dari gerbang keenam), `&dari=8` (langsung ke cincin), `&pilot=diam` atau `&pilot=roll`. Gambar: `docs/misi/6.5.webp`. Uji sentuhan: `node tools/akhir65.cjs <folder> pamit ulang judul siap penjaga`.
+- Babak A, `src/story/m65/pamit.ts`: enam orang, urutannya bebas, Sekar terakhir. Tombol "Siap?" mengabaikan sentuhan dalam 0,45 detik pertama, dan hilang sesudah satu tekanan.
+- Babak B, `pipit.ts`: delapan gerbang 1.1 dengan garis yang sama. Pipit dituntun kalau stik dilepas. Gerbang yang terlewat tidak pernah membuat macet: sesudah 48 detik gerbang berikutnya menyala.
+- Babak C: cincinnya mengecil selama kira-kira 14 detik. Pita hijaunya terbuka 2,5 detik, dan suara Ibu terdengar begitu cincinnya masuk ke sana.
+- Lembar misinya bisa mulai dari babak 1, 2, atau 3, supaya akhir yang lain mudah dicari.
+- Kredit: `kredit.ts`. Tanpa nama orang; hanya sumber musik dan suara dari `public/audio/KREDIT.md`, jumlah yang diselamatkan, dan sektor Kano yang masih emas.
+- New Game+: `src/plus.ts`. Kapalnya bentuk kapal Penjaga yang sudah ada sejak 2.1, bukan desain baru.
+
+**Usulan untuk sesi cerita**: Togar atau Laras tidak punya dialog di 6.5. Sementara ini ia membagikan minuman dan mengangguk, dengan narasi pendek yang belum ada di naskah (`pamit.ts`, `id: 'kawan'`).
