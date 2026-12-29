@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Misi 4.1: pembuka dan penutup disetujui pemilik game dan siap dipasang ke game.
 - Misi 4.1 penutup: Bayu di gambar terakhir digambar ulang dari atas (kepala kecil, bahu, lengan lurus ke mesin), dan kilau embun hanya di lantai.
 - Misi 4.6: empat belas panel 3D (Andes, dapur Mamá Rosa, cahaya Fajar, lembah abu) digerakkan dengan narasi final. Panel CX menyusul. Belum disetujui.
 - Misi 4.5: dua belas panel 3D (penjara gurun, pelarian, Pipit tua, pantai) digerakkan dengan narasi final. Panel CX menyusul. Belum disetujui.

@@ -10,7 +10,7 @@ import manga as mg
 M, LAJU = mg.M, 8000
 MASUK = {'reveal', 'geser', 'potong', 'banting', 'zoom-cepat'}
 NAMA = {'prolog': '', 'pembuka': '-buka', 'penutup': '-tutup'}
-BELUM_DISETUJUI = {f'4.{i}-{b}' for i in range(1, 7) for b in ('buka', 'tutup')}
+BELUM_DISETUJUI = {f'4.{i}-{b}' for i in range(2, 7) for b in ('buka', 'tutup')}
 JEDA_REKAMAN = 1.1  # antara dua rekaman dalam satu cutscene
 
 def ukur(png, bentuk):
