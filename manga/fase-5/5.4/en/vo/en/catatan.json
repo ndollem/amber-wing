@@ -1,0 +1,156 @@
+{
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Rising and taut, forward-moving. The last sentences land like a discovery. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Hundreds of jets climbed together. One after another, their friends stayed behind to hold off the enemy. <short pause> Until there were only four. <short pause> Before them hung a veil of gold, impossibly thin, wrapped around the whole earth. <short pause> The shield. Not volcanic ash, as they had always been told. <short pause> This was the color of their sky.",
+  "token_masuk": 83,
+  "token_audio": 559,
+  "usd": 0.003396,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003396
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Gentle at first, then harsher, quick and worried. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The ancient core from Antarctica began to glow. And the veil opened for them. Gently, like a curtain. <short pause> Outside, the sun was no longer golden. It was white. Too big. <short pause> Every sensor in Bayu's jet turned red. Solheim told him to disregard it.",
+  "token_masuk": 66,
+  "token_audio": 514,
+  "usd": 0.003117,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003117
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Hushed awe with alarm underneath, tender for the song. The last fact is stated plainly and left alone. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Then they entered the main ship. A corridor, as high as a mountain. At its end, the Heart that kept the shield alive. <short pause> The walls were humming, very softly. The old keroncong song Bayu was always humming. <short pause> All along the corridor stood tall figures, clear as glass, their palms open. <long pause> Not one of them fired.",
+  "token_masuk": 83,
+  "token_audio": 746,
+  "usd": 0.004517,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.004517
+ },
+ "penutup-p01a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Fast, hard and tense, a desperate duel. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The Mirror was waiting, in front of the Heart. This time it attacked first, like someone running out of time.",
+  "token_masuk": 25,
+  "token_audio": 134,
+  "usd": 0.000816,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.000816
+ },
+ "penutup-p01b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Everything stops. Soft and quiet, the three single words slow and equal. The last sentence closes like a door. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Then, suddenly, it stopped. <short pause> It spread its wings, and covered the Heart with its own body. <short pause> Left. Right. Left. <long pause> Bayu would not let himself hope again.",
+  "token_masuk": 49,
+  "token_audio": 370,
+  "usd": 0.002244,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002244
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Plain and hollow, almost puzzled, no triumph. The last sentences are chilling and quiet. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu fired. <short pause> The Mirror did not dodge. It did not fire back. <short pause> It fell away, down toward the earth. And the Heart cracked. <long pause> From all along the corridor walls came a single drawn breath. A very long one.",
+  "token_masuk": 60,
+  "token_audio": 598,
+  "usd": 0.003618,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.006516
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and suspended, growing wonder. The final word is soft and full of awe. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Four jets came down through the torn shield. Its golden threads drifted, and went dark. <short pause> And below them, the sky was changing. First a single drop. Then it spread, like ink in water. <long pause> Blue.",
+  "token_masuk": 52,
+  "token_audio": 557,
+  "usd": 0.003368,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003368
+ },
+ "penutup-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Overwhelming joy. The quoted line laughs and cries. Then tender and amused. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "On the deck, Sekar looked up. <short pause> \"Blue... Bayu, the sky's blue! I'd forgotten it looked like this!\" <short pause> All over the world, people came out of houses, out of caves, off of ships. <short pause> A child who remembered only an amber sky covered his eyes. Then peeked through his fingers.",
+  "token_masuk": 81,
+  "token_audio": 542,
+  "usd": 0.003292,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003292
+ },
+ "penutup-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Bright joy with an ache in the middle. The quoted line is laughing and breaking. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Zainab opened her cockpit. For the first time, she laughed. <short pause> \"Blue... Blue was Amina's favorite.\"",
+  "token_masuk": 31,
+  "token_audio": 248,
+  "usd": 0.001504,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001504
+ },
+ "penutup-p06": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Joyful and lively, riding a cheering crowd, never yelling. The last quoted line is moved and tries to hide it. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu climbed down from his jet. Chin high, the sun behind his shoulder. The whole deck was shouting his name. \"Karam! Karam! Karam!\" <short pause> Major Wulan pushed through the crowd, carrying a little lamp. It was glowing green. <short pause> \"Your grade, Karam. At last.\"",
+  "token_masuk": 72,
+  "token_audio": 466,
+  "usd": 0.002832,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.00594
+ },
+ "penutup-p07": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Warm, with one flicker of doubt, gone at once. Ends open and happy. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu gazed at the little lamp. Major Wulan had once said that green was for pilots she could predict. <short pause> \"Thank you, Major.\" <short pause> He handed it to Sekar, and looked up. <short pause> Everyone looked up.",
+  "token_masuk": 57,
+  "token_audio": 306,
+  "usd": 0.001865,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001865
+ },
+ "kredit-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Peaceful and content, gentle. The last sentence stops as if a word had been taken away. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "At the quiet end of the deck, Bayu sat alone, wearing his old hat and goggles again. <short pause> He was humming. Up to the word where it always broke off.",
+  "token_masuk": 40,
+  "token_audio": 292,
+  "usd": 0.001772,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001772
+ },
+ "kredit-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and exact, uneasy. The quoted line is confused, asking himself. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Then a ring appeared. <short pause> There was no enemy. No missile. <short pause> \"Why is it... still here? It's over. We finished it...\"",
+  "token_masuk": 39,
+  "token_audio": 334,
+  "usd": 0.002024,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002024
+ },
+ "kredit-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Slow, exact and cold, each sentence quieter than the last, always voiced and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "He looked left. Then right. Then up. <long pause> The ring was not around him. <short pause> It was around the sun. <long pause> And it was shrinking.",
+  "token_masuk": 41,
+  "token_audio": 405,
+  "usd": 0.00245,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00245
+ }
+}

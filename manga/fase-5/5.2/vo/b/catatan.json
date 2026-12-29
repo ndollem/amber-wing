@@ -1,0 +1,101 @@
+{
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Straight into alarm. Brisk, low and tense. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Malam, dua hari sebelum penyerangan, di ruang peta Meridian. Dua titik merah berkedip, berjauhan sekali. <short pause> Dua panggilan masuk bersamaan. Dua suara yang mereka kenal.",
+  "token_masuk": 45,
+  "token_audio": 325,
+  "usd": 0.001972,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001972
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quick. The quoted lines are cheerful for the sake of others, with fear underneath. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Yang pertama dari Tembok Besar. Togar, kawan lama dari akademi. Masih memakai topi Gilang. <short pause> \"Karam? Ini Togar! Kami di tembok, jumlah mereka banyak banget.\" <short pause> \"Kalau kebetulan lagi dekat... ya, mampir.\"",
+  "token_masuk": 65,
+  "token_audio": 405,
+  "usd": 0.002462,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002462
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Controlled. The quoted lines are motherly and calm, almost humming, knowing how bad it is. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Yang kedua dari Air Terjun Victoria. Kapten Laras, yang dulu mereka kawal di Bromo. Pesawatnya penuh pengungsi lagi. <short pause> \"Induk ayam memanggil. Saya di air terjun, bawa dua ratus tiga jiwa.\" <short pause> \"Kabutnya bagus buat sembunyi, tapi tidak lama, Nak.\"",
+  "token_masuk": 75,
+  "token_audio": 482,
+  "usd": 0.002929,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002929
+ },
+ "pembuka-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Everything stops. Low and grave. The quoted lines are honest and do not look away. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sekar menutup mulutnya. Bayu melihat titik yang satu. Lalu yang lain. <short pause> Zainab menatapnya. <short pause> \"Kita tidak sanggup dua-duanya. Karam, kamu yang pilih.\" <short pause> \"Tidak ada jawaban yang benar.\"",
+  "token_masuk": 60,
+  "token_audio": 402,
+  "usd": 0.002442,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002442
+ },
+ "penutup-p01a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Relief for one breath. Then quiet, gentle counting, and a low empty ending. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu memilih Tembok Besar. Togar dan anak buahnya selamat. <short pause> Di air terjun, Kapten Laras menghitung penumpangnya sampai selesai. Dua ratus tiga. Lengkap. <long pause> Kabut di sekelilingnya berubah keemasan. Lalu radionya mendesis.",
+  "token_masuk": 68,
+  "token_audio": 449,
+  "usd": 0.002728,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002728
+ },
+ "penutup-p01b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Relief for one breath. Then warm and brave, and a low empty ending. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu memilih air terjun. Kapten Laras dan dua ratus tiga penumpangnya selamat. <short pause> Di Tembok Besar, cahaya keemasan naik dari pos ke pos. Togar masih sempat bercanda di radio. Katanya, ia tidak takut. <long pause> Lalu radionya mendesis.",
+  "token_masuk": 68,
+  "token_audio": 496,
+  "usd": 0.00301,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00301
+ },
+ "penutup-p02a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet rain after a terrible decision. Low, tender and plain. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Menjelang pagi, hujan tipis. Bayu sendirian di geladak. Ia melepas topi barunya, dan memakai yang tua, yang selama ini disimpan Sekar. Sebentar saja.",
+  "token_masuk": 42,
+  "token_audio": 354,
+  "usd": 0.002145,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002145
+ },
+ "penutup-p02b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Tender and wordless warmth, the image a little ridiculous, without smiling too much. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole datang, tanpa bicara. Ia melepas topi rajut Mateo, dan memasangkannya di atas topi Bayu. <short pause> Dua topi, di satu kepala. Konyol sekali. Mereka tetap berdiri di situ.",
+  "token_masuk": 47,
+  "token_audio": 357,
+  "usd": 0.002165,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002165
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Very low and honest, voiced and clear. The quoted lines are simple and tired. The last one is a whole friendship in three words. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Lama kemudian, Bayu bicara. <short pause> \"Mereka nggak marah, Cole. Dua-duanya nggak marah.\" <short pause> \"Itu yang bikin susah.\" <long pause> Cole menatap laut yang sama. <short pause> \"Iya. Aku tahu.\"",
+  "token_masuk": 61,
+  "token_audio": 368,
+  "usd": 0.002239,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002239
+ }
+}

@@ -1,0 +1,440 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01",
+   "bagian": "1",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Tinggal empat",
+   "emosi": "menanjak, menegang",
+   "gaya": "Rising and taut, forward-moving. The last sentences land like a discovery. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Ratusan jet naik bersamaan. Satu demi satu, kawan-kawan mereka tinggal di belakang, menahan musuh. <short pause> Sampai tinggal empat. <short pause> Di depan mereka ada selembar selaput keemasan, tipis sekali, mengelilingi seluruh bumi. <short pause> Perisai itu. Bukan abu gunung, seperti yang selama ini mereka dengar. <short pause> Itulah warna langit mereka.",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 24,
+   "baris": [
+    {
+     "id": "Ratusan jet naik bersamaan.",
+     "en": "Hundreds of jets climbed together."
+    },
+    {
+     "id": "Satu demi satu, kawan-kawan mereka tinggal di belakang, menahan musuh.",
+     "en": "One after another, their friends stayed behind to hold off the enemy."
+    },
+    {
+     "id": "Sampai tinggal empat.",
+     "en": "Until there were only four."
+    },
+    {
+     "id": "Di depan mereka ada selembar selaput keemasan, tipis sekali, mengelilingi seluruh bumi.",
+     "en": "Before them hung a veil of gold, impossibly thin, wrapped around the whole earth."
+    },
+    {
+     "id": "Perisai itu. Bukan abu gunung, seperti yang selama ini mereka dengar.",
+     "en": "The shield. Not volcanic ash, as they had always been told."
+    },
+    {
+     "id": "Itulah warna langit mereka.",
+     "en": "This was the color of their sky."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p02",
+   "bagian": "2",
+   "cutscene": "pembuka",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Matahari yang putih",
+   "emosi": "lembut, lalu menyilaukan",
+   "gaya": "Gentle at first, then harsher, quick and worried. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Inti tua dari Antartika berpendar. Dan selaput itu membuka diri. Lembut, seperti tirai. <short pause> Di luar, matahari tidak lagi keemasan. Ia putih. Terlalu besar. <short pause> Semua sensor di jet Bayu menyala merah. Solheim menyuruhnya mengabaikan itu.",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 19,
+   "baris": [
+    {
+     "id": "Inti tua dari Antartika berpendar.",
+     "en": "The ancient core from Antarctica began to glow."
+    },
+    {
+     "id": "Dan selaput itu membuka diri. Lembut, seperti tirai.",
+     "en": "And the veil opened for them. Gently, like a curtain."
+    },
+    {
+     "id": "Di luar, matahari tidak lagi keemasan. Ia putih. Terlalu besar.",
+     "en": "Outside, the sun was no longer golden. It was white. Too big."
+    },
+    {
+     "id": "Semua sensor di jet Bayu menyala merah. Solheim menyuruhnya mengabaikan itu.",
+     "en": "Every sensor in Bayu's jet turned red. Solheim told him to disregard it."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p03",
+   "bagian": "3",
+   "cutscene": "pembuka",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Tidak ada yang menembak",
+   "emosi": "terlalu sunyi",
+   "gaya": "Hushed awe with alarm underneath, tender for the song. The last fact is stated plainly and left alone. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Lalu mereka masuk ke kapal utama. Sebuah lorong, setinggi gunung. Di ujungnya, Jantung yang menghidupi perisai itu. <short pause> Dindingnya bersenandung, pelan sekali. Lagu keroncong yang selalu disenandungkan Bayu. <short pause> Di sepanjang lorong berdiri sosok-sosok tinggi, bening seperti kaca, dengan telapak tangan terbuka. <long pause> Tidak satu pun yang menembak.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 25,
+   "baris": [
+    {
+     "id": "Lalu mereka masuk ke kapal utama.",
+     "en": "Then they entered the main ship."
+    },
+    {
+     "id": "Sebuah lorong, setinggi gunung. Di ujungnya, Jantung yang menghidupi perisai itu.",
+     "en": "A corridor, as high as a mountain. At its end, the Heart that kept the shield alive."
+    },
+    {
+     "id": "Dindingnya bersenandung, pelan sekali. Lagu keroncong yang selalu disenandungkan Bayu.",
+     "en": "The walls were humming, very softly. The old keroncong song Bayu was always humming."
+    },
+    {
+     "id": "Di sepanjang lorong berdiri sosok-sosok tinggi, bening seperti kaca, dengan telapak tangan terbuka.",
+     "en": "All along the corridor stood tall figures, clear as glass, their palms open."
+    },
+    {
+     "id": "Tidak satu pun yang menembak.",
+     "en": "Not one of them fired."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p01a",
+   "bagian": "1",
+   "cutscene": "penutup",
+   "panel": [
+    "B1a"
+   ],
+   "judul": "Cermin menunggu",
+   "emosi": "serangan",
+   "gaya": "Fast, hard and tense, a desperate duel. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Di depan Jantung, Cermin sudah menunggu. Kali ini ia menyerang lebih dulu, seperti orang yang kehabisan waktu.",
+   "jeda_sesudah": 0.6,
+   "kira_kira_detik": 8,
+   "baris": [
+    {
+     "id": "Di depan Jantung, Cermin sudah menunggu.",
+     "en": "The Mirror was waiting, in front of the Heart."
+    },
+    {
+     "id": "Kali ini ia menyerang lebih dulu, seperti orang yang kehabisan waktu.",
+     "en": "This time it attacked first, like someone running out of time."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p01b",
+   "bagian": "1",
+   "cutscene": "penutup",
+   "panel": [
+    "B1b"
+   ],
+   "judul": "Cermin menunggu",
+   "emosi": "berhenti, salam sayap",
+   "gaya": "Everything stops. Soft and quiet, the three single words slow and equal. The last sentence closes like a door. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Lalu, tiba-tiba, ia berhenti. <short pause> Ia membentangkan sayapnya, menutupi Jantung itu dengan badannya sendiri. <short pause> Kiri. Kanan. Kiri. <long pause> Bayu tidak mau berharap lagi.",
+   "jeda_sesudah": 1.2,
+   "kira_kira_detik": 14,
+   "baris": [
+    {
+     "id": "Lalu, tiba-tiba, ia berhenti.",
+     "en": "Then, suddenly, it stopped."
+    },
+    {
+     "id": "Ia membentangkan sayapnya, menutupi Jantung itu dengan badannya sendiri.",
+     "en": "It spread its wings, and covered the Heart with its own body."
+    },
+    {
+     "id": "Kiri. Kanan. Kiri.",
+     "en": "Left. Right. Left."
+    },
+    {
+     "id": "Bayu tidak mau berharap lagi.",
+     "en": "Bayu would not let himself hope again."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p02",
+   "bagian": "2",
+   "cutscene": "penutup",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Satu tembakan",
+   "emosi": "hampa, dingin",
+   "gaya": "Plain and hollow, almost puzzled, no triumph. The last sentences are chilling and quiet. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu menembak. <short pause> Cermin tidak menghindar. Ia juga tidak membalas. <short pause> Kapal ramping itu jatuh, menjauh ke arah bumi. Dan Jantung itu retak. <long pause> Dari seluruh dinding lorong, terdengar satu tarikan napas. Panjang sekali.",
+   "jeda_sesudah": 1.3,
+   "kira_kira_detik": 19,
+   "baris": [
+    {
+     "id": "Bayu menembak.",
+     "en": "Bayu fired."
+    },
+    {
+     "id": "Cermin tidak menghindar. Ia juga tidak membalas.",
+     "en": "The Mirror did not dodge. It did not fire back."
+    },
+    {
+     "id": "Kapal ramping itu jatuh, menjauh ke arah bumi. Dan Jantung itu retak.",
+     "en": "It fell away, down toward the earth. And the Heart cracked."
+    },
+    {
+     "id": "Dari seluruh dinding lorong, terdengar satu tarikan napas. Panjang sekali.",
+     "en": "From all along the corridor walls came a single drawn breath. A very long one."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p03",
+   "bagian": "3",
+   "cutscene": "penutup",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Seperti tinta",
+   "emosi": "menahan napas, takjub",
+   "gaya": "Quiet and suspended, growing wonder. The final word is soft and full of awe. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Empat jet turun menembus perisai yang robek. Benang-benang emasnya hanyut, lalu padam. <short pause> Dan di bawah mereka, langit berubah. Mula-mula setitik. Lalu menyebar, seperti tinta di dalam air. <long pause> Biru.",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 17,
+   "baris": [
+    {
+     "id": "Empat jet turun menembus perisai yang robek. Benang-benang emasnya hanyut, lalu padam.",
+     "en": "Four jets came down through the torn shield. Its golden threads drifted, and went dark."
+    },
+    {
+     "id": "Dan di bawah mereka, langit berubah. Mula-mula setitik.",
+     "en": "And below them, the sky was changing. First a single drop."
+    },
+    {
+     "id": "Lalu menyebar, seperti tinta di dalam air.",
+     "en": "Then it spread, like ink in water."
+    },
+    {
+     "id": "Biru.",
+     "en": "Blue."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p04",
+   "bagian": "4",
+   "cutscene": "penutup",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Seluruh dunia mendongak",
+   "emosi": "tawa dan tangis",
+   "gaya": "Overwhelming joy. The quoted line laughs and cries. Then tender and amused. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Di geladak, Sekar mendongak. <short pause> \"Biru... Yu, langitnya biru! Aku sudah lupa warnanya begini!\" <short pause> Di seluruh dunia, orang keluar dari rumah, dari gua, dari kapal. <short pause> Seorang anak, yang seumur ingatannya cuma mengenal langit amber, menutup matanya. Lalu mengintip lewat jari.",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 23,
+   "baris": [
+    {
+     "id": "Di geladak, Sekar mendongak.",
+     "en": "On the deck, Sekar looked up."
+    },
+    {
+     "id": "\"Biru... Yu, langitnya biru! Aku sudah lupa warnanya begini!\"",
+     "en": "\"Blue... Bayu, the sky's blue! I'd forgotten it looked like this!\""
+    },
+    {
+     "id": "Di seluruh dunia, orang keluar dari rumah, dari gua, dari kapal.",
+     "en": "All over the world, people came out of houses, out of caves, off of ships."
+    },
+    {
+     "id": "Seorang anak, yang seumur ingatannya cuma mengenal langit amber, menutup matanya. Lalu mengintip lewat jari.",
+     "en": "A child who remembered only an amber sky covered his eyes. Then peeked through his fingers."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p05",
+   "bagian": "5",
+   "cutscene": "penutup",
+   "panel": [
+    "B5"
+   ],
+   "judul": "Warna kesukaan Amina",
+   "emosi": "gembira yang perih",
+   "gaya": "Bright joy with an ache in the middle. The quoted line is laughing and breaking. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Zainab membuka kokpitnya. Untuk pertama kalinya, ia tertawa. <short pause> \"Biru... Amina paling suka warna biru.\"",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 8,
+   "baris": [
+    {
+     "id": "Zainab membuka kokpitnya. Untuk pertama kalinya, ia tertawa.",
+     "en": "Zainab opened her cockpit. For the first time, she laughed."
+    },
+    {
+     "id": "\"Biru... Amina paling suka warna biru.\"",
+     "en": "\"Blue... Blue was Amina's favorite.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p06",
+   "bagian": "6",
+   "cutscene": "penutup",
+   "panel": [
+    "B6"
+   ],
+   "judul": "Lampu hijau",
+   "emosi": "sorak-sorai",
+   "gaya": "Joyful and lively, riding a cheering crowd, never yelling. The last quoted line is moved and tries to hide it. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu turun dari jetnya. Dagunya terangkat, matahari di belakang bahunya. Seluruh geladak meneriakkan namanya. \"Karam! Karam! Karam!\" <short pause> Mayor Wulan menembus kerumunan, membawa sebuah lampu kecil. Lampu itu menyala hijau. <short pause> \"Nilaimu, Karam. Akhirnya.\"",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 19,
+   "baris": [
+    {
+     "id": "Bayu turun dari jetnya. Dagunya terangkat, matahari di belakang bahunya.",
+     "en": "Bayu climbed down from his jet. Chin high, the sun behind his shoulder."
+    },
+    {
+     "id": "Seluruh geladak meneriakkan namanya. \"Karam! Karam! Karam!\"",
+     "en": "The whole deck was shouting his name. \"Karam! Karam! Karam!\""
+    },
+    {
+     "id": "Mayor Wulan menembus kerumunan, membawa sebuah lampu kecil. Lampu itu menyala hijau.",
+     "en": "Major Wulan pushed through the crowd, carrying a little lamp. It was glowing green."
+    },
+    {
+     "id": "\"Nilaimu, Karam. Akhirnya.\"",
+     "en": "\"Your grade, Karam. At last.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p07",
+   "bagian": "7",
+   "cutscene": "penutup",
+   "panel": [
+    "B7"
+   ],
+   "judul": "Menengadah",
+   "emosi": "ragu sekejap, lalu lapang",
+   "gaya": "Warm, with one flicker of doubt, gone at once. Ends open and happy. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu memandangi lampu itu. Dulu kata Mayor Wulan, hijau itu untuk pilot yang bisa ditebak. <short pause> \"Terima kasih, Mayor.\" <short pause> Ia menyerahkannya kepada Sekar, lalu menengadah. <short pause> Semua orang menengadah.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 16,
+   "baris": [
+    {
+     "id": "Bayu memandangi lampu itu.",
+     "en": "Bayu gazed at the little lamp."
+    },
+    {
+     "id": "Dulu kata Mayor Wulan, hijau itu untuk pilot yang bisa ditebak.",
+     "en": "Major Wulan had once said that green was for pilots she could predict."
+    },
+    {
+     "id": "\"Terima kasih, Mayor.\"",
+     "en": "\"Thank you, Major.\""
+    },
+    {
+     "id": "Ia menyerahkannya kepada Sekar, lalu menengadah.",
+     "en": "He handed it to Sekar, and looked up."
+    },
+    {
+     "id": "Semua orang menengadah.",
+     "en": "Everyone looked up."
+    }
+   ]
+  },
+  {
+   "berkas": "kredit-p01",
+   "bagian": "1",
+   "cutscene": "kredit",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Kata yang putus",
+   "emosi": "damai, lalu putus",
+   "gaya": "Peaceful and content, gentle. The last sentence stops as if a word had been taken away. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Di ujung geladak yang sepi, Bayu duduk sendirian, memakai lagi topi dan kacamatanya yang tua. <short pause> Ia bersenandung. Sampai di kata yang selalu putus itu.",
+   "jeda_sesudah": 1.4,
+   "kira_kira_detik": 17,
+   "baris": [
+    {
+     "id": "Di ujung geladak yang sepi, Bayu duduk sendirian, memakai lagi topi dan kacamatanya yang tua.",
+     "en": "At the quiet end of the deck, Bayu sat alone, wearing his old hat and goggles again."
+    },
+    {
+     "id": "Ia bersenandung. Sampai di kata yang selalu putus itu.",
+     "en": "He was humming. Up to the word where it always broke off."
+    }
+   ]
+  },
+  {
+   "berkas": "kredit-p02",
+   "bagian": "2",
+   "cutscene": "kredit",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Sebuah cincin",
+   "emosi": "bingung, tidak enak hati",
+   "gaya": "Quiet and exact, uneasy. The quoted line is confused, asking himself. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Lalu sebuah cincin muncul. <short pause> Tidak ada musuh. Tidak ada misil. <short pause> \"Kok... masih ada? Kan sudah selesai...\"",
+   "jeda_sesudah": 1.2,
+   "kira_kira_detik": 12,
+   "baris": [
+    {
+     "id": "Lalu sebuah cincin muncul.",
+     "en": "Then a ring appeared."
+    },
+    {
+     "id": "Tidak ada musuh. Tidak ada misil.",
+     "en": "There was no enemy. No missile."
+    },
+    {
+     "id": "\"Kok... masih ada? Kan sudah selesai...\"",
+     "en": "\"Why is it... still here? It's over. We finished it...\""
+    }
+   ]
+  },
+  {
+   "berkas": "kredit-p03",
+   "bagian": "3",
+   "cutscene": "kredit",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Ke atas",
+   "emosi": "makin dingin",
+   "gaya": "Slow, exact and cold, each sentence quieter than the last, always voiced and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Ia menoleh ke kiri. Ke kanan. Lalu ke atas. <long pause> Cincin itu tidak mengelilinginya. <short pause> Cincin itu mengelilingi matahari. <long pause> Dan ia mengecil.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 15,
+   "baris": [
+    {
+     "id": "Ia menoleh ke kiri. Ke kanan. Lalu ke atas.",
+     "en": "He looked left. Then right. Then up."
+    },
+    {
+     "id": "Cincin itu tidak mengelilinginya.",
+     "en": "The ring was not around him."
+    },
+    {
+     "id": "Cincin itu mengelilingi matahari.",
+     "en": "It was around the sun."
+    },
+    {
+     "id": "Dan ia mengecil.",
+     "en": "And it was shrinking."
+    }
+   ]
+  }
+ ]
+}

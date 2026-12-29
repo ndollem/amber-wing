@@ -1,0 +1,296 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01",
+   "bagian": "1",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Kota yang mereka bakar",
+   "emosi": "kering, rata",
+   "gaya": "Ashen, dry and flat. Spare sentences, steady and tense, no pity. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Kano. Kota yang dulu mereka bakar. <short pause> Tidak ada warna di sana. Tembok hitam. Tanah abu-abu. <short pause> Zainab menggali di sektor utara, entah sudah berapa lama. Tangannya berdarah. <short pause> Dulu, sektor itu bagiannya sendiri. Waktu itu badai pasir menutup segalanya. Dan ia yakin, di sinilah rumahnya.",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 26,
+   "baris": [
+    {
+     "id": "Kano. Kota yang dulu mereka bakar.",
+     "en": "Kano. The city they had burned."
+    },
+    {
+     "id": "Tidak ada warna di sana. Tembok hitam. Tanah abu-abu.",
+     "en": "There was no color left. Black walls. Gray earth."
+    },
+    {
+     "id": "Zainab menggali di sektor utara, entah sudah berapa lama. Tangannya berdarah.",
+     "en": "Zainab was digging in the north sector, no one knew how long. Her hands were bleeding."
+    },
+    {
+     "id": "Dulu, sektor itu bagiannya sendiri. Waktu itu badai pasir menutup segalanya.",
+     "en": "That sector had been her own. The sandstorm had hidden everything."
+    },
+    {
+     "id": "Dan ia yakin, di sinilah rumahnya.",
+     "en": "And she was sure this was where her home had been."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p02",
+   "bagian": "2",
+   "cutscene": "pembuka",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Cuma abu",
+   "emosi": "serak, hati-hati",
+   "gaya": "Tense. The first quoted lines are hoarse and empty, the last one steps carefully on every word. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu mendekat, dengan tangan terbuka. Zainab tidak menoleh. <short pause> \"Saya sudah menggali di mana-mana. Tidak ada apa-apa. Cuma abu.\" <short pause> Bayu menjawab, sangat hati-hati. <short pause> \"Kapten, benih kedua harus ditanam di sini. Masih ada orang-orang yang bisa...\"",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 20,
+   "baris": [
+    {
+     "id": "Bayu mendekat, dengan tangan terbuka. Zainab tidak menoleh.",
+     "en": "Bayu came closer, his hands open. Zainab didn't turn around."
+    },
+    {
+     "id": "\"Saya sudah menggali di mana-mana. Tidak ada apa-apa. Cuma abu.\"",
+     "en": "\"I've dug everywhere. There's nothing. Only ash.\""
+    },
+    {
+     "id": "Bayu menjawab, sangat hati-hati.",
+     "en": "Bayu answered, very carefully."
+    },
+    {
+     "id": "\"Kapten, benih kedua harus ditanam di sini. Masih ada orang-orang yang bisa...\"",
+     "en": "\"Captain, the second seed has to go here. There are still people who could...\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p03",
+   "bagian": "3",
+   "cutscene": "pembuka",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Kamu tidak boleh benar",
+   "emosi": "berat, tak terbantah",
+   "gaya": "Low and heavy, every word a stone being laid. The last sentence is cold. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Sekop itu berhenti. <short pause> \"Kalau kamu benar, Karam, berarti aku membunuh anak-anakku.\" <short pause> \"Jadi kamu tidak boleh benar.\" <long pause> Lalu ia berjalan ke jetnya.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 13,
+   "baris": [
+    {
+     "id": "Sekop itu berhenti.",
+     "en": "The shovel stopped."
+    },
+    {
+     "id": "\"Kalau kamu benar, Karam, berarti aku membunuh anak-anakku.\"",
+     "en": "\"If you're right, Karam, then I killed my children.\""
+    },
+    {
+     "id": "\"Jadi kamu tidak boleh benar.\"",
+     "en": "\"So you can't be right.\""
+    },
+    {
+     "id": "Lalu ia berjalan ke jetnya.",
+     "en": "Then she walked to her jet."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p01a",
+   "bagian": "1",
+   "cutscene": "penutup",
+   "panel": [
+    "B1a"
+   ],
+   "judul": "Hana mengaku",
+   "emosi": "tegang seperti kawat",
+   "gaya": "Bated breath, taut and low. The confession is told simply. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Zainab sudah mengunci jet Bayu. Jarinya di pelatuk. <short pause> Lalu Hana masuk ke radio, dan mengaku. Di sektor empat, bomnya tidak mengenai apa-apa. <short pause> Ia melihat sebuah pohon mangga di bawah sana, di belakang pasar. Dan ia tidak sanggup.",
+   "jeda_sesudah": 1.3,
+   "kira_kira_detik": 24,
+   "baris": [
+    {
+     "id": "Zainab sudah mengunci jet Bayu. Jarinya di pelatuk.",
+     "en": "Zainab had locked onto Bayu's jet. Her finger was on the trigger."
+    },
+    {
+     "id": "Lalu Hana masuk ke radio, dan mengaku. Di sektor empat, bomnya tidak mengenai apa-apa.",
+     "en": "Then Hana came on the radio, and confessed. In sector four, her bombs had hit nothing."
+    },
+    {
+     "id": "Ia melihat sebuah pohon mangga di bawah sana, di belakang pasar. Dan ia tidak sanggup.",
+     "en": "She had seen a mango tree down there, behind the market. And she couldn't do it."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p01b",
+   "bagian": "1",
+   "cutscene": "penutup",
+   "panel": [
+    "B1b"
+   ],
+   "judul": "Hana mengaku",
+   "emosi": "kendur",
+   "gaya": "The tension goes slack. Very quiet, stunned recognition. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Jari Zainab terlepas dari pelatuk. Ia kenal pohon itu.",
+   "jeda_sesudah": 1.2,
+   "kira_kira_detik": 5,
+   "baris": [
+    {
+     "id": "Jari Zainab terlepas dari pelatuk. Ia kenal pohon itu.",
+     "en": "Zainab's finger slipped from the trigger. She knew that tree."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p02",
+   "bagian": "2",
+   "cutscene": "penutup",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Masuk berdua",
+   "emosi": "harapan yang menakutkan",
+   "gaya": "Quiet and careful, afraid to hope. Gentle at the end. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Di balik bukit jelaga, ada satu petak kota yang masih utuh, di bawah lapisan emas. <short pause> Lorong pasar. Sebuah halaman. Sebuah pohon mangga. <short pause> Di gerbangnya, Zainab berhenti. Hana menggenggam tangannya. <short pause> Mereka masuk berdua.",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 20,
+   "baris": [
+    {
+     "id": "Di balik bukit jelaga, ada satu petak kota yang masih utuh, di bawah lapisan emas.",
+     "en": "Beyond a hill of soot, one patch of the city still stood, under a layer of gold."
+    },
+    {
+     "id": "Lorong pasar. Sebuah halaman. Sebuah pohon mangga.",
+     "en": "A market lane. A courtyard. A mango tree."
+    },
+    {
+     "id": "Di gerbangnya, Zainab berhenti. Hana menggenggam tangannya.",
+     "en": "At the gate, Zainab stopped. Hana took her hand."
+    },
+    {
+     "id": "Mereka masuk berdua.",
+     "en": "They went in together."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p03",
+   "bagian": "3",
+   "cutscene": "penutup",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Sekali lagi",
+   "emosi": "menahan napas",
+   "gaya": "Very hushed but voiced and clear, slow, waiting between the last sentences. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Di bawah pohon itu, dua anak meringkuk. Kakaknya menutupi telinga adiknya, supaya ia tidak mendengar sirene. <long pause> Di dada mereka, cahaya kecil berdenyut. Sekali. <long pause> Lalu sekali lagi.",
+   "jeda_sesudah": 1.3,
+   "kira_kira_detik": 18,
+   "baris": [
+    {
+     "id": "Di bawah pohon itu, dua anak meringkuk.",
+     "en": "Under the tree, two children lay curled up."
+    },
+    {
+     "id": "Kakaknya menutupi telinga adiknya, supaya ia tidak mendengar sirene.",
+     "en": "The girl was covering her little brother's ears, so he wouldn't hear the sirens."
+    },
+    {
+     "id": "Di dada mereka, cahaya kecil berdenyut. Sekali.",
+     "en": "In their chests, a small light pulsed. Once."
+    },
+    {
+     "id": "Lalu sekali lagi.",
+     "en": "Then once more."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p04",
+   "bagian": "4",
+   "cutscene": "penutup",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Mama di sini",
+   "emosi": "ibu di sisi ranjang",
+   "gaya": "The softest tenderness, a mother at a bedside, calm and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Zainab berlutut. Dahinya menyentuh lapisan emas itu. <short pause> \"Tidur yang nyenyak, anak-anakku.\" <short pause> \"Mama sudah datang. Mama di sini.\"",
+   "jeda_sesudah": 1.3,
+   "kira_kira_detik": 11,
+   "baris": [
+    {
+     "id": "Zainab berlutut. Dahinya menyentuh lapisan emas itu.",
+     "en": "Zainab knelt. Her forehead touched the layer of gold."
+    },
+    {
+     "id": "\"Tidur yang nyenyak, anak-anakku.\"",
+     "en": "\"Sleep well, my children.\""
+    },
+    {
+     "id": "\"Mama sudah datang. Mama di sini.\"",
+     "en": "\"Mama's come. Mama is here.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p05a",
+   "bagian": "5",
+   "cutscene": "penutup",
+   "panel": [
+    "B5a"
+   ],
+   "judul": "Ujung lengan baju",
+   "emosi": "maaf tanpa kata",
+   "gaya": "Tender and quiet, forgiveness without words. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Hana membungkuk, dan mau pergi. Tanpa menoleh, Zainab menangkap ujung lengan bajunya. Dan tidak melepaskannya. <short pause> Bayu menanam benih kedua, pengunci misilnya, di antara akar pohon itu.",
+   "jeda_sesudah": 1.3,
+   "kira_kira_detik": 16,
+   "baris": [
+    {
+     "id": "Hana membungkuk, dan mau pergi.",
+     "en": "Hana bowed, and turned to leave."
+    },
+    {
+     "id": "Tanpa menoleh, Zainab menangkap ujung lengan bajunya. Dan tidak melepaskannya.",
+     "en": "Without looking back, Zainab caught the end of her sleeve. And didn't let go."
+    },
+    {
+     "id": "Bayu menanam benih kedua, pengunci misilnya, di antara akar pohon itu.",
+     "en": "Bayu planted the second seed, his missile lock, among the roots of that tree."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p05b",
+   "bagian": "5",
+   "cutscene": "penutup",
+   "panel": [
+    "B5b"
+   ],
+   "judul": "Ujung lengan baju",
+   "emosi": "pahit, tidak dilunakkan",
+   "gaya": "Sober, low and plain, not softened. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Jauh di sana, sektor-sektor yang terbakar tetap hitam. <short pause> Zainab memandanginya lama sekali. Tidak ada yang menyebut berapa orang yang dulu di sana.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 13,
+   "baris": [
+    {
+     "id": "Jauh di sana, sektor-sektor yang terbakar tetap hitam.",
+     "en": "Far off, the burned sectors were still black."
+    },
+    {
+     "id": "Zainab memandanginya lama sekali. Tidak ada yang menyebut berapa orang yang dulu di sana.",
+     "en": "Zainab looked at them for a very long time. No one said how many people had been there."
+    }
+   ]
+  }
+ ]
+}

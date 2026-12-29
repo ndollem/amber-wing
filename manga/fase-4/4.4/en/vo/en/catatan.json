@@ -26,11 +26,11 @@
   "suara": "voice_jumhcavhs7v1",
   "gaya": "Low and hurried, a frightened secret behind a smile. The quoted lines are quick and hushed but clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
   "teks": "Two guards were watching them. <short pause> Leyla smiled broadly, and pointed at the balloons. Her hand was trembling. Her voice dropped. <short pause> \"Today I'm going to tell everyone. All of it.\" <short pause> \"Just get me there, will you?\"",
-  "token_masuk": 63,
-  "token_audio": 341,
-  "usd": 0.002077,
-  "rekaman_ke": 4,
-  "usd_semua_rekaman": 0.008434
+  "token_masuk": 61,
+  "token_audio": 359,
+  "usd": 0.002184,
+  "rekaman_ke": 5,
+  "usd_semua_rekaman": 0.010618
  },
  "penutup-p01": {
   "model": "gemini-3.8-flash-lite-tts",

@@ -13,16 +13,28 @@
      "bagian": 2,
      "emosi": "apa adanya, ada yang hilang",
      "gaya": "Matter of fact and quiet, one absence left unspoken. Natural pace.",
-     "jeda_sesudah": 0.8
+     "jeda_sesudah": 0.7
     },
     {
      "bagian": 3,
+     "emosi": "ganjil, belum terjawab",
+     "gaya": "Plain and a little uneasy, a question left itching. Natural pace.",
+     "jeda_sesudah": 0.8
+    },
+    {
+     "bagian": 4,
+     "emosi": "pengarahan singkat",
+     "gaya": "A short, clear briefing, neutral, neither believing nor doubting. Brisk.",
+     "jeda_sesudah": 0.7
+    },
+    {
+     "bagian": 5,
      "emosi": "bertekad, bersemangat",
      "gaya": "Purposeful. The quoted lines are cold, quick and excited, hushed like a clever secret.",
      "jeda_sesudah": 0.7
     },
     {
-     "bagian": 4,
+     "bagian": 6,
      "emosi": "canda lama yang perih",
      "gaya": "Gentle and dry, an old joke between friends. The last quoted line is warm and hurts.",
      "jeda_sesudah": 0,
@@ -41,9 +53,9 @@
    "penutup": [
     {
      "bagian": 1,
-     "emosi": "takjub, lalu merinding",
-     "gaya": "Hushed marvel at something green and ancient. The last sentence drops very low and clear.",
-     "jeda_sesudah": 1.1
+     "emosi": "takjub, merinding, lalu ditutup",
+     "gaya": "Hushed marvel at something green and ancient. Very low and clear when it blinks. Then flat, closing the subject.",
+     "jeda_sesudah": 1.0
     },
     {
      "bagian": 2,
@@ -113,9 +125,16 @@
     },
     {
      "bagian": 2,
+     "emosi": "sepi",
+     "gaya": "Quiet rain after a terrible decision. Low, tender and plain.",
+     "jeda_sesudah": 0.9
+    },
+    {
+     "bagian": 2,
      "emosi": "sedih yang konyol",
-     "gaya": "Quiet rain after a terrible decision. Tender and plain, the image a little ridiculous, without smiling too much.",
-     "jeda_sesudah": 1.1
+     "gaya": "Tender and wordless warmth, the image a little ridiculous, without smiling too much.",
+     "jeda_sesudah": 1.1,
+     "mulai": "Cole datang, tanpa bicara."
     },
     {
      "bagian": 3,
@@ -230,31 +249,44 @@
     {
      "bagian": 3,
      "emosi": "terlalu sunyi",
-     "gaya": "Hushed awe with alarm underneath. The last fact is stated plainly and left alone.",
+     "gaya": "Hushed awe with alarm underneath, tender for the song. The last fact is stated plainly and left alone.",
      "jeda_sesudah": 0
     }
    ],
    "penutup": [
     {
      "bagian": 1,
+     "emosi": "serangan",
+     "gaya": "Fast, hard and tense, a desperate duel.",
+     "jeda_sesudah": 0.6
+    },
+    {
+     "bagian": 1,
+     "emosi": "berhenti, salam sayap",
+     "gaya": "Everything stops. Soft and quiet, the three single words slow and equal. The last sentence closes like a door.",
+     "jeda_sesudah": 1.2,
+     "mulai": "Lalu, tiba-tiba, ia berhenti."
+    },
+    {
+     "bagian": 2,
      "emosi": "hampa, dingin",
      "gaya": "Plain and hollow, almost puzzled, no triumph. The last sentences are chilling and quiet.",
      "jeda_sesudah": 1.3
     },
     {
-     "bagian": 2,
+     "bagian": 3,
      "emosi": "menahan napas, takjub",
      "gaya": "Quiet and suspended, growing wonder. The final word is soft and full of awe.",
      "jeda_sesudah": 1.0
     },
     {
-     "bagian": 3,
+     "bagian": 4,
      "emosi": "tawa dan tangis",
      "gaya": "Overwhelming joy. The quoted line laughs and cries. Then tender and amused.",
      "jeda_sesudah": 0.8
     },
     {
-     "bagian": 4,
+     "bagian": 5,
      "emosi": "gembira yang perih",
      "gaya": "Bright joy with an ache in the middle. The quoted line is laughing and breaking.",
      "jeda_sesudah": 0.8,
@@ -266,13 +298,13 @@
      ]
     },
     {
-     "bagian": 5,
+     "bagian": 6,
      "emosi": "sorak-sorai",
      "gaya": "Joyful and lively, riding a cheering crowd, never yelling. The last quoted line is moved and tries to hide it.",
      "jeda_sesudah": 0.8
     },
     {
-     "bagian": 6,
+     "bagian": 7,
      "emosi": "ragu sekejap, lalu lapang",
      "gaya": "Warm, with one flicker of doubt, gone at once. Ends open and happy.",
      "jeda_sesudah": 0

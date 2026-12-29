@@ -29,9 +29,16 @@
     },
     {
      "bagian": 5,
-     "emosi": "tergesa, lalu ngeri",
-     "gaya": "Quick and tense. The first quoted line is bright, urgent and alive. The last one is horrified and low.",
-     "jeda_sesudah": 1.2
+     "emosi": "tergesa",
+     "gaya": "Startled, then quick and tense, hands working fast. The single words land hard.",
+     "jeda_sesudah": 0.8
+    },
+    {
+     "bagian": 5,
+     "emosi": "suara Raka, lalu ngeri",
+     "gaya": "Tense. The first quoted line is bright, urgent and alive. The last one is horrified and low.",
+     "jeda_sesudah": 1.2,
+     "mulai": "Ia memutar satu."
     },
     {
      "bagian": 6,
@@ -61,13 +68,27 @@
      "bagian": 9,
      "emosi": "sayang",
      "gaya": "Weak but affectionate, everything that felt like a threat turning kind.",
-     "jeda_sesudah": 0.9
+     "jeda_sesudah": 0.7
+    },
+    {
+     "bagian": 9,
+     "emosi": "terkuak, lembut",
+     "gaya": "Quiet and clear, a truth that changes everything, told gently.",
+     "jeda_sesudah": 1.0,
+     "mulai": "Dunia menyebut mereka"
     },
     {
      "bagian": 10,
-     "emosi": "mendesak, lalu mengerti",
-     "gaya": "Tense. The foreign words are clear and desperate. Then slow reading and quiet, dawning understanding.",
-     "jeda_sesudah": 1.2
+     "emosi": "mendesak",
+     "gaya": "Tense and quick. The foreign words are clear and desperate.",
+     "jeda_sesudah": 0.8
+    },
+    {
+     "bagian": 10,
+     "emosi": "mengerti perlahan",
+     "gaya": "Slow, careful reading, then quiet, dawning understanding.",
+     "jeda_sesudah": 1.2,
+     "mulai": "Kali ini Sekar mematikan"
     },
     {
      "bagian": 11,
@@ -131,9 +152,16 @@
     },
     {
      "bagian": 20,
-     "emosi": "lelah, lalu mantap",
-     "gaya": "Exhausted at first, then steady. Hope arrives like arithmetic.",
-     "jeda_sesudah": 0.9
+     "emosi": "lelah, lalu gentar",
+     "gaya": "Exhausted and quiet, then low awe at the last sentences.",
+     "jeda_sesudah": 1.2
+    },
+    {
+     "bagian": 20,
+     "emosi": "harapan seperti hitungan",
+     "gaya": "Quiet but steady, thinking hard. Hope arrives like arithmetic.",
+     "jeda_sesudah": 0.9,
+     "mulai": "\"Sembilan belas hari. Menurut"
     },
     {
      "bagian": 21,
@@ -161,30 +189,50 @@
    "tengah": [
     {
      "bagian": 1,
+     "emosi": "cepat, terengah",
+     "gaya": "Quick and breathless, a chase. The question is sudden and kind.",
+     "jeda_sesudah": 0.5
+    },
+    {
+     "bagian": 1,
+     "emosi": "cahaya yang lembut",
+     "gaya": "Soft and amazed, the light opening, the voice slowing with it.",
+     "jeda_sesudah": 1.2,
+     "mulai": "Pilot itu menjawab ya."
+    },
+    {
+     "bagian": 2,
      "emosi": "berbisik, terkesiap",
      "gaya": "Hushed and slow, full of awe, voiced and clear. The quoted lines are breathless with disbelief.",
      "jeda_sesudah": 1.0
     },
     {
-     "bagian": 2,
+     "bagian": 3,
      "emosi": "penasaran, lalu terhenti",
      "gaya": "Curious and almost chatty at first. Then a long stop. The last quoted lines are stunned.",
      "jeda_sesudah": 1.0
     },
     {
-     "bagian": 3,
-     "emosi": "tawa yang salah, lalu tangis",
-     "gaya": "A small laugh that does not understand. Then tearful but steady, reading item by item.",
-     "jeda_sesudah": 1.1
+     "bagian": 4,
+     "emosi": "tawa yang salah",
+     "gaya": "Light and unbelieving in the quoted line, then low and strange.",
+     "jeda_sesudah": 0.8
     },
     {
      "bagian": 4,
+     "emosi": "tangis yang terus membaca",
+     "gaya": "Tearful but steady, reading item by item, slower toward the last one.",
+     "jeda_sesudah": 1.1,
+     "mulai": "Sekar menangis."
+    },
+    {
+     "bagian": 5,
      "emosi": "tersadar kata demi kata",
      "gaya": "Slow, like someone learning to read. The quoted lines discover the truth word by word.",
      "jeda_sesudah": 1.2
     },
     {
-     "bagian": 5,
+     "bagian": 6,
      "emosi": "paling pelan",
      "gaya": "The slowest and quietest, tender, voiced and clear, with weight on the last two sentences.",
      "jeda_sesudah": 0
@@ -199,9 +247,16 @@
     },
     {
      "bagian": 2,
+     "emosi": "damai",
+     "gaya": "Peaceful and gentle, a quiet discovery. Natural pace.",
+     "jeda_sesudah": 0.7
+    },
+    {
+     "bagian": 2,
      "emosi": "takjub, lembut",
-     "gaya": "Peaceful and amazed, natural pace. The last quoted line is a lovely new thought.",
-     "jeda_sesudah": 0.9
+     "gaya": "Quiet and amazed. The last quoted line is a lovely new thought.",
+     "jeda_sesudah": 0.9,
+     "mulai": "Sekar bicara pelan."
     },
     {
      "bagian": 3,
@@ -222,7 +277,7 @@
     {
      "bagian": 1,
      "emosi": "kering, rata",
-     "gaya": "Ashen, dry and flat. Spare sentences, steady and tense.",
+     "gaya": "Ashen, dry and flat. Spare sentences, steady and tense, no pity.",
      "jeda_sesudah": 0.8
     },
     {
@@ -254,8 +309,15 @@
     {
      "bagian": 1,
      "emosi": "tegang seperti kawat",
-     "gaya": "Bated breath, taut and low, then the tension slowly goes slack.",
-     "jeda_sesudah": 1.1
+     "gaya": "Bated breath, taut and low. The confession is told simply.",
+     "jeda_sesudah": 1.3
+    },
+    {
+     "bagian": 1,
+     "emosi": "kendur",
+     "gaya": "The tension goes slack. Very quiet, stunned recognition.",
+     "jeda_sesudah": 1.2,
+     "mulai": "Jari Zainab terlepas"
     },
     {
      "bagian": 2,
@@ -283,9 +345,16 @@
     },
     {
      "bagian": 5,
-     "emosi": "maaf tanpa kata, lalu pahit",
-     "gaya": "Tender and quiet. Then sober and plain, not softened.",
-     "jeda_sesudah": 0
+     "emosi": "maaf tanpa kata",
+     "gaya": "Tender and quiet, forgiveness without words.",
+     "jeda_sesudah": 1.3
+    },
+    {
+     "bagian": 5,
+     "emosi": "pahit, tidak dilunakkan",
+     "gaya": "Sober, low and plain, not softened.",
+     "jeda_sesudah": 0,
+     "mulai": "Jauh di sana, sektor-sektor"
     }
    ]
   },
@@ -307,30 +376,50 @@
    "tengah": [
     {
      "bagian": 1,
-     "emosi": "hormat",
-     "gaya": "Calm and respectful, honest, growing still.",
-     "jeda_sesudah": 1.0
+     "emosi": "mendesak, jujur",
+     "gaya": "Plain and urgent, truth after truth, keeping on while danger closes in.",
+     "jeda_sesudah": 0.9
     },
     {
      "bagian": 2,
+     "emosi": "seorang ayah",
+     "gaya": "A father now, not a marshal. Simple, warm and ashamed. Low voice, natural pace.",
+     "jeda_sesudah": 0.8
+    },
+    {
+     "bagian": 2,
+     "emosi": "namanya",
+     "gaya": "Quiet and clear, the name spoken with love. Then slowly, stillness spreading.",
+     "jeda_sesudah": 1.2,
+     "mulai": "Ia cuma minta satu hal."
+    },
+    {
+     "bagian": 3,
+     "emosi": "berat, berhati-hati",
+     "gaya": "Quiet and wary, plain facts.",
+     "jeda_sesudah": 0.7
+    },
+    {
+     "bagian": 3,
      "emosi": "lelah, tulus",
-     "gaya": "Quiet. The quoted lines are worn out and utterly sincere, ending in a real question.",
+     "gaya": "The quoted lines are worn out and utterly sincere, ending in a real question.",
      "jeda_sesudah": 1.2,
      "alat": [
       {
        "kutipan": 0,
        "bahasa": "Norwegia"
       }
-     ]
+     ],
+     "mulai": "Solheim bicara, dan mikrofon"
     },
     {
-     "bagian": 3,
+     "bagian": 4,
      "emosi": "malu-malu, sederhana",
      "gaya": "An honest silence first. The quoted lines are shy, simple and without blame.",
      "jeda_sesudah": 1.0
     },
     {
-     "bagian": 4,
+     "bagian": 5,
      "emosi": "kecil, menentukan",
      "gaya": "Small, quiet and decisive. The quoted line is calm and final.",
      "jeda_sesudah": 1.0,
@@ -342,13 +431,13 @@
      ]
     },
     {
-     "bagian": 5,
+     "bagian": 6,
      "emosi": "bertanya sungguh-sungguh",
      "gaya": "Plain and kind, speaking to everyone at once. The last word is a true question.",
      "jeda_sesudah": 2.2
     },
     {
-     "bagian": 6,
+     "bagian": 7,
      "emosi": "hening, lalu mengembang",
      "gaya": "Very still at first. The quoted line is simple and warm. Then a slow warm swell, ending even and respectful.",
      "jeda_sesudah": 0,
@@ -423,12 +512,18 @@
    "penutup": [
     {
      "bagian": 1,
-     "emosi": "melayang",
-     "gaya": "Weightless and luminous, unhurried, sorrow and beauty together, clear and never heavy.",
-     "jeda_sesudah": 1.3
+     "emosi": "janji, hampir ringan",
+     "gaya": "A promise between friends, almost light, then letting go, drifting apart. Clear and never heavy.",
+     "jeda_sesudah": 1.0
     },
     {
      "bagian": 2,
+     "emosi": "jauh, bangga, lalu takjub",
+     "gaya": "Hushed. The quoted words are distant, clumsy and proud. After a silence, a breath of luminous wonder.",
+     "jeda_sesudah": 1.3
+    },
+    {
+     "bagian": 3,
      "emosi": "rindu, senyum kecil",
      "gaya": "Hushed and gentle. The three single words are slow and equal. Then a small smile through tears.",
      "jeda_sesudah": 0
@@ -439,15 +534,28 @@
    "pembuka": [
     {
      "bagian": 1,
+     "emosi": "dunia yang tertidur",
+     "gaya": "A hush over the whole world, slow and tender. Then the problem, stated simply.",
+     "jeda_sesudah": 0.9
+    },
+    {
+     "bagian": 2,
      "emosi": "pulang",
      "gaya": "Warm and slow, a homecoming. The quoted line greets an old friend, playful and tender.",
      "jeda_sesudah": 0.9
     },
     {
-     "bagian": 2,
+     "bagian": 3,
      "emosi": "akrab, ringan",
-     "gaya": "Fond and light, a little playful, slower and softer for the red scarf. Ends open.",
-     "jeda_sesudah": 0
+     "gaya": "Fond and light, a little playful, like the eve of a camping trip.",
+     "jeda_sesudah": 0.9
+    },
+    {
+     "bagian": 3,
+     "emosi": "hormat, terbuka",
+     "gaya": "Slower and softer, tender respect. The last words open a door.",
+     "jeda_sesudah": 0,
+     "mulai": "Di tepi lapangan"
     }
    ],
    "babak": [
@@ -578,9 +686,16 @@
     },
     {
      "bagian": 6,
-     "emosi": "mencari-cari, lalu lagu",
-     "gaya": "Slow and searching, tender. The last sentence is a quiet miracle.",
-     "jeda_sesudah": 1.0
+     "emosi": "mencari-cari",
+     "gaya": "Slow and searching, tender, almost recognising.",
+     "jeda_sesudah": 1.3
+    },
+    {
+     "bagian": 6,
+     "emosi": "lagu yang tidak putus",
+     "gaya": "Soft and warm, following an old song. The last sentence is a quiet miracle.",
+     "jeda_sesudah": 0.9,
+     "mulai": "Dari arah hutan"
     },
     {
      "bagian": 7,

@@ -3,7 +3,7 @@ Nama = kata yang diberi ejaan bantu dari V, hanya di teks yang dikirim. Rekaman 
 import json,os,re,subprocess,sys
 from periksa import satu,M
 from concurrent.futures import ThreadPoolExecutor as T
-V={'Leyla':'Lay-la','keroncong':'kuhronchong','Uyuni':'Ooyoonee','Mirror':'Mirror','amber':'èmber','Sekar':'Suhkar','Karam':'Kaarahm','Wulan':'Woolaan','Zainab':'Zynahb','Hana':'Hahnah','Mateo':'Mahtayo','Bayu':'Bah-yoo','Solheim':'Solhime','Cole':'Kol','Meridian':'Meridian','Raka':'Rahkah','damar':'dahmar'}
+V={'bir':'beer','Leyla':'Leila','keroncong':'kuhronchong','Uyuni':'Ooyoonee','Mirror':'Mirror','amber':'èmber','Sekar':'Suhkar','Karam':'Kaarahm','Wulan':'Woolaan','Zainab':'Zynahb','Hana':'Hahnah','Mateo':'Mahtayo','Bayu':'Bah-yoo','Solheim':'Solhime','Cole':'Kol','Meridian':'Meridian','Raka':'Rahkah','damar':'dahmar'}
 def nilai(r,o):
     b=[x for x in r['beda'] if not re.search(r"^(nggak|'d|.*'d|i'm|damar)=>|^amber=>(ember|amber)$",x)];s=max(0,(75-r["kpm"])/8)+1.5*len(r["nama"])+len(b)+max(0,(r['nada']-118)/15)+max(0,(-22.5-r['lufs'])/2)+max(0,r['lufs']+13.5)
     if o.get('mesin') or 'machine voice' in o['gaya']: s+=(r['n90']-r['n10'])/15+abs(r['kpm']-125)/25

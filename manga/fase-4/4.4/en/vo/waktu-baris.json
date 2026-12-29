@@ -14,7 +14,7 @@
    {
     "kode": "B3",
     "mulai": 43.42,
-    "selesai": 57.52
+    "selesai": 57.75
    }
   ],
   "baris": [
@@ -85,8 +85,8 @@
     "panel": [
      "B3"
     ],
-    "mulai": 43.68,
-    "selesai": 45.09,
+    "mulai": 43.66,
+    "selesai": 44.96,
     "id": "Dua pengawal memandangi mereka.",
     "en": "Two guards were watching them."
    },
@@ -94,8 +94,8 @@
     "panel": [
      "B3"
     ],
-    "mulai": 45.94,
-    "selesai": 52.22,
+    "mulai": 45.51,
+    "selesai": 52.12,
     "id": "Leyla tersenyum lebar, dan menunjuk balon-balon itu. Tangannya gemetar. Suaranya turun.",
     "en": "Leyla smiled broadly, and pointed at the balloons. Her hand was trembling. Her voice dropped."
    },
@@ -103,8 +103,8 @@
     "panel": [
      "B3"
     ],
-    "mulai": 52.78,
-    "selesai": 55.41,
+    "mulai": 52.12,
+    "selesai": 55.28,
     "id": "\"Hari ini akan saya ceritakan ke semua orang. Semuanya.\"",
     "en": "\"Today I'm going to tell everyone. All of it.\""
    },
@@ -112,8 +112,8 @@
     "panel": [
      "B3"
     ],
-    "mulai": 56.14,
-    "selesai": 57.5,
+    "mulai": 56.29,
+    "selesai": 57.51,
     "id": "\"Antar saja saya ke sana, ya?\"",
     "en": "\"Just get me there, will you?\""
    }
@@ -126,8 +126,8 @@
    },
    {
     "bahasa": "Turki",
-    "mulai": 52.33,
-    "ucapan": 52.78
+    "mulai": 51.67,
+    "ucapan": 52.12
    }
   ]
  },

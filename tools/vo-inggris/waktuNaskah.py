@@ -8,6 +8,14 @@ def ujung(mp3,lama):
     """potongan suara terakhir sesudah jeda, untuk ucapan satu kata yang luput dari penyelaras"""
     e=subprocess.run(['ffmpeg','-hide_banner','-i',mp3,'-af','silencedetect=n=-36dB:d=0.3','-f','null','-'],capture_output=True,text=True).stderr
     return max(float(x) for x in re.findall(r'silence_end: ([\d.]+)',e) if float(x)<lama-.15),lama
+def geser(Y,K,teks,mp3,awal):
+    """baris yang didahului tag jeda tetapi menempel pada baris sebelumnya: mulai di akhir hening terdekat sesudahnya"""
+    e=subprocess.run(['ffmpeg','-hide_banner','-i',mp3,'-af','silencedetect=n=-36dB:d=0.3','-f','null','-'],capture_output=True,text=True).stderr;z=[float(x)+awal for x in re.findall(r'silence_end: ([\d.]+)',e)]
+    for i in range(1,len(Y)):
+        k=teks.find(K[i])
+        if k>0 and teks[:k].rstrip().endswith('pause>') and Y[i]['mulai']-Y[i-1]['selesai']<.05 and min([abs(x-Y[i]['mulai']) for x in z]or[0])>.3:
+            c=[x for x in z if Y[i]['mulai']<x<min(Y[i]['mulai']+2,Y[i]['selesai']-.3)]
+            if c: Y[i]['mulai']=round(c[0],2)
 def waktu(misi,en):
     d=M+misi+('/en' if en else '');P=json.load(open(d+'/vo-paragraf.json'))['potongan'];W=json.load(open(d+'/vo/waktu.json'));A=json.load(open(M+misi.split('/')[0]+'/arahan-vo.json'))['adegan'][misi.split('/')[1]];res={};catat=[]
     for cs,L in W.items():
@@ -22,6 +30,7 @@ def waktu(misi,en):
                 if not z and b is o['baris'][-1]: z=[ujung(f'{d}/vo/potongan/{o["berkas"]}.mp3',w['selesai']-w['mulai'])]
                 assert z,(o['berkas'],b)
                 Y.append({'panel':w['panel'],'mulai':round(w['mulai']+z[0][0],2),'selesai':round(min(w['mulai']+z[-1][1],w['selesai']),2),'id':b['id'],'en':b['en']})
+            geser(Y,K,o['teks'],f'{d}/vo/potongan/{o["berkas"]}.mp3',w['mulai'])
             kutipan=[k for k,b in enumerate(K) if b.lstrip().startswith('"')]
             for q in a.get('alat',[]):
                 

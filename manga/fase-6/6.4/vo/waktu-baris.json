@@ -1,0 +1,355 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 14.67
+   },
+   {
+    "kode": "B2",
+    "mulai": 15.47,
+    "selesai": 28.99
+   },
+   {
+    "kode": "B3",
+    "mulai": 29.79,
+    "selesai": 52.08
+   },
+   {
+    "kode": "B4",
+    "mulai": 52.78,
+    "selesai": 66.64
+   },
+   {
+    "kode": "B5",
+    "mulai": 67.54,
+    "selesai": 96.03
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.19,
+    "selesai": 7.31,
+    "id": "Kutub utara, malam hari. Aurora menutupi seluruh langit, terang sampai bisa membaca buku.",
+    "en": "The North Pole, at night. Auroras covered the entire sky, bright enough to read by."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 8.28,
+    "selesai": 12.27,
+    "id": "Tiga benih sudah ditanam. Tiga benang emas naik dari bumi.",
+    "en": "Three seeds had been planted. Three golden threads rose from the earth."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 12.94,
+    "selesai": 13.88,
+    "id": "Tapi ujungnya belum bertemu.",
+    "en": "But their ends had not yet met."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 15.69,
+    "selesai": 17.64,
+    "id": "Sekar menatap es di bawah sepatunya.",
+    "en": "Sekar gazed at the ice beneath her boots."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 18.8,
+    "selesai": 23.64,
+    "id": "\"Hutan di bawah es itu juga mereka yang simpan. Jutaan tahun lalu.\"",
+    "en": "\"That forest under the ice, they kept that safe, too. Millions of years ago.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 24.86,
+    "selesai": 28.95,
+    "id": "\"Jadi ini bukan pertama kalinya mereka memayungi bumi.\"",
+    "en": "\"So this isn't the first time they've held an umbrella over us.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 29.79,
+    "selesai": 37.64,
+    "id": "Sekar menggambar bumi di atas salju. Rantingnya berhenti, di satu titik kosong di atasnya.",
+    "en": "Sekar drew the earth in the snow. Her twig stopped, at one empty point above it."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 39.27,
+    "selesai": 47.81,
+    "id": "\"Payungnya butuh satu titik di atas. Ada yang harus memegangnya dari sana sampai semua orang tidur.\"",
+    "en": "\"The umbrella needs one point up top. Someone has to hold it from there until everyone's asleep.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 48.57,
+    "selesai": 52.04,
+    "id": "\"Terus... nggak bisa turun lagi.\"",
+    "en": "\"And then... there's no coming back down.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 52.78,
+    "selesai": 57.01,
+    "id": "Bayu sudah membuka mulut. Sebuah tangan menutupinya. Tangan Cole.",
+    "en": "Bayu had already opened his mouth. A hand covered it. Cole's."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 57.78,
+    "selesai": 59.6,
+    "id": "\"Dia mau bilang 'siap'. Jangan didengarkan.\"",
+    "en": "\"He's about to say 'ready'. Don't listen to him.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 60.55,
+    "selesai": 60.98,
+    "id": "\"Aku saja.\"",
+    "en": "\"I'll go.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 62.09,
+    "selesai": 63.28,
+    "id": "Bayu melepaskan tangan itu.",
+    "en": "Bayu pushed the hand away."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 64.03,
+    "selesai": 66.61,
+    "id": "\"Nggak. Cole, nggak. Aku yang mulai semua ini.\"",
+    "en": "\"No. Cole, no. I'm the one who started all this.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 67.8,
+    "selesai": 74.18,
+    "id": "Cole memegang bahunya. Ia bicara pelan, jelas, tanpa satu kiasan pun.",
+    "en": "Cole took him by the shoulders. He spoke slowly, clearly, without a single figure of speech."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 75.87,
+    "selesai": 80.83,
+    "id": "\"Dengar. Ibumu menunggu di dasar laut, sudah seratus tahun.\"",
+    "en": "\"Listen to me. Your mother's been waiting at the bottom of the sea for a hundred years.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 82.24,
+    "selesai": 87.09,
+    "id": "\"Kalau kamu yang naik, waktu dia bangun nanti, tangannya tetap kosong.\"",
+    "en": "\"If you go up there, then when she wakes, her arms will still be empty.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 88.0,
+    "selesai": 88.36,
+    "id": "\"Paham?\"",
+    "en": "\"Do you understand?\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 89.67,
+    "selesai": 92.65,
+    "id": "Bayu mau bilang tidak. Ia melihat ke bawah.",
+    "en": "Bayu wanted to say no. He looked down."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 93.6,
+    "selesai": 95.77,
+    "id": "\"...Paham. Beneran paham.\"",
+    "en": "\"...I understand. I really do.\""
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Inggris",
+    "mulai": 57.33,
+    "ucapan": 57.78
+   },
+   {
+    "bahasa": "Inggris",
+    "mulai": 75.42,
+    "ucapan": 75.87
+   }
+  ]
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 23.3
+   },
+   {
+    "kode": "B2",
+    "mulai": 24.3,
+    "selesai": 43.51
+   },
+   {
+    "kode": "B3",
+    "mulai": 44.81,
+    "selesai": 67.85
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 2.54,
+    "id": "Di atas aurora, Cole berjanji.",
+    "en": "Above the aurora, Cole made a promise."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 3.38,
+    "selesai": 8.2,
+    "id": "Kalau payungnya sudah siap, ia akan bersiul. Kali ini sungguhan.",
+    "en": "When the umbrella was ready, he would whistle. For real, this time."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 9.32,
+    "selesai": 14.5,
+    "id": "Di batas udara, Bayu melepas mesin damar dari jetnya. Benih keempat.",
+    "en": "At the edge of the air, Bayu released the damar engine from his jet. The fourth seed."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 15.39,
+    "selesai": 18.77,
+    "id": "Ia melontarkannya, dan Cole menangkapnya.",
+    "en": "He launched it, and Cole caught it."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 19.82,
+    "selesai": 23.28,
+    "id": "Lalu Bayu melayang turun. Dan Cole terus naik.",
+    "en": "Then Bayu drifted down. And Cole kept climbing."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 24.3,
+    "selesai": 32.42,
+    "id": "Dari jauh sekali, suaranya masih sampai. Dalam bahasa Indonesia, dengan logat yang tetap kacau.",
+    "en": "From very far away, his voice still reached them. In Indonesian, his accent as terrible as ever."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 33.23,
+    "selesai": 34.06,
+    "id": "\"Siap, Bos.\"",
+    "en": "\"Ready, boss.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 34.81,
+    "selesai": 37.88,
+    "id": "Di puncak langit, menyala satu titik cahaya.",
+    "en": "At the very top of the sky, one point of light came on."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 38.58,
+    "selesai": 43.46,
+    "id": "Tiga benang emas menemukannya, dan menyatu. Seperti rangka payung.",
+    "en": "Three golden threads found it, and joined. Like the ribs of an umbrella."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 45.02,
+    "selesai": 54.62,
+    "id": "Menjelang pagi, Bayu mengapung di atas laut, dengan jet yang mati. Langit di atas. Langit di bawah.",
+    "en": "Just before dawn, Bayu floated on the sea, in a jet with no engine. Sky above. Sky below."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 56.53,
+    "selesai": 62.45,
+    "id": "Ia menggoyangkan sayapnya. Kiri. Kanan. Kiri.",
+    "en": "He rocked his wings. Left. Right. Left."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 63.95,
+    "selesai": 67.8,
+    "id": "Titik itu berkedip. Tiga kali.",
+    "en": "The point of light blinked. Three times."
+   }
+  ],
+  "alat": []
+ }
+}

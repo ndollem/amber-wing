@@ -5,6 +5,8 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Narator Fase 5, Fase 6, dan kedua akhir dalam bahasa Indonesia dan Inggris, 140 rekaman per bahasa. Penutup 5.2 punya dua pembuka (1a dan 1b), dan bagian yang dipotong pilihan pemain di 6.0 dan 6.5 bisa diputar sendiri-sendiri. Dengan ini narator semua fase lengkap.
+- Nama "Leyla" versi Inggris di 4.4 dibetulkan.
 - Narator Fase 4 (4.1 sampai 4.6, 12 cutscene) dalam bahasa Indonesia dan Inggris, dengan cara yang sama seperti Fase 3: emosi diarahkan per bagian, waktu tiap baris lengkap di kedua bahasa, dan titik bunyi alat penerjemah dicatat.
 - Narator Fase 3 (3.1 sampai 3.6, 13 cutscene) dalam bahasa Indonesia dan Inggris. Kalimat mesin yang ngawur di tenda 3.1 direkam terpisah dengan suara datar. Bunyi alat penerjemah menjadi efek tersendiri, dengan titik mulainya dicatat, supaya bisa diatur saat animasi. Ditambah penyambung 3.0 "Surat Mayor Wulan", dan bagian 4 pembuka 3.1 direkam ulang dengan kalimat barunya. Penutup 3.3 mendapat satu bagian baru di awal: lembah nenek Hana yang menyala, supaya kesedihannya terbaca tanpa memainkan misinya.
 - Narator bahasa Inggris untuk 21 cutscene, Prolog sampai 2.4, dengan suara, emosi, dan jeda yang sama seperti versi Indonesia. Teksnya sama dengan subtitle Inggris, nama dan istilah Indonesia diperiksa pelafalannya, dan waktu tiap baris dicatat supaya gambar bisa mengikuti audionya.

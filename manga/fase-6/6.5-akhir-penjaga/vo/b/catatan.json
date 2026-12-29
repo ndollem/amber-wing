@@ -1,0 +1,57 @@
+{
+ "akhir-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm and spacious. The quoted lines are kind and sure, a choice and not fear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cahaya itu lewat. Lalu berhenti, dan menunggu. Seperti dulu. <short pause> Napas Bayu cepat. Lalu pelan. <short pause> \"Belum.\" <short pause> \"Masih ada yang harus kutemani jaga.\"",
+  "token_masuk": 53,
+  "token_audio": 341,
+  "usd": 0.002073,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002073
+ },
+ "akhir-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Floating upward, peaceful, then warm and funny and heartbreaking at once. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Pipit tidak punya mesin lagi. Cahaya itu yang mengangkatnya. Melewati langit madu, sampai ke puncak payung. <short pause> Di sana, Cole menoleh. Topi rajutnya miring. Ia mengumpat, tertawa, dan menangis, sekaligus. Tidak terdengar apa-apa. Di sana tidak ada udara. <long pause> Bayu mengetuk kaca kokpitnya. Tiga kali.",
+  "token_masuk": 90,
+  "token_audio": 667,
+  "usd": 0.004047,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.004047
+ },
+ "akhir-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Vast and slow, centuries passing. Then very gentle. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Lama sekali kemudian. <long pause> Bumi abu-abu. Lalu cokelat. Lalu hijau. <short pause> Titik-titik emas padam, satu per satu. Orang-orang bangun. <short pause> Di sebuah pantai, seorang perempuan menengadah, dengan lengan setengah melingkar. <short pause> Di puncak langit, sebuah titik berkedip. Tiga kali. <long pause> Ia mengangkat tangannya.",
+  "token_masuk": 91,
+  "token_audio": 653,
+  "usd": 0.003964,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003964
+ },
+ "akhir-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "At peace, leaving without regret. Then hushed and tense, something seen before. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Lalu dua titik itu bergerak. Meninggalkan bumi, yang sudah tidak membutuhkan mereka. <long pause> Dunia lain. Malam. Badai. Dua bulan di langit. <short pause> Sebuah perahu asing sedang tenggelam. Ada nyanyian, dalam bahasa yang tidak kita kenal. <short pause> Dan satu sosok kecil, ketakutan.",
+  "token_masuk": 74,
+  "token_audio": 557,
+  "usd": 0.003379,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003379
+ },
+ "akhir-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "The hush of the first night of the story. Slow, quiet, infinitely kind, voiced and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Kali ini, kita yang melihatnya dari bawah air. Kita yang bercahaya. <short pause> Tangan yang terulur itu bening keemasan. Di pergelangannya, terikat sehelai benang merah. <long pause> Sebuah cincin muncul di sekeliling anak itu, dan mengecil. Pelan. Sopan.",
+  "token_masuk": 75,
+  "token_audio": 570,
+  "usd": 0.003458,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003458
+ }
+}

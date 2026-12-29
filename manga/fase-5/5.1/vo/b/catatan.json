@@ -1,0 +1,101 @@
+{
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Cold, clear and spacious. Still and steady, the voice lowering as the light appears. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Antartika. Putih sampai ke cakrawala, di bawah langit berwarna madu. <short pause> Tanahnya terbelah, selebar kota. <short pause> Dari dasarnya naik cahaya amber. Redup sekali. Tua sekali.",
+  "token_masuk": 53,
+  "token_audio": 407,
+  "usd": 0.002469,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.005075
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Matter of fact and quiet, one absence left unspoken. Natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Empat pilot berdiri di tepinya. Dulu lima. <short pause> Di antara Cole dan Hana masih ada tempat kosong. Tidak ada yang menyuruh. <short pause> Cole memakai topi rajut Mateo.",
+  "token_masuk": 44,
+  "token_audio": 302,
+  "usd": 0.001834,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001834
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Plain and a little uneasy, a question left itching. Natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu memakai seragam baru dari Direktorat, dengan topi putih dan kacamata yang mengilap. Yang tua disimpan Sekar. <short pause> Tuduhan terhadapnya sudah dicabut. Tapi siapa yang menembak Dokter Leyla, tidak ada yang mau menjawab.",
+  "token_masuk": 57,
+  "token_audio": 388,
+  "usd": 0.002357,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002357
+ },
+ "pembuka-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A short, clear briefing, neutral, neither believing nor doubting. Brisk. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Kapal utama musuh ada jauh di atas langit, di balik perisai yang belum pernah bisa ditembus. Di dalamnya ada Jantung. <short pause> Hancurkan Jantung itu, kata Direktorat, dan perang ini selesai.",
+  "token_masuk": 50,
+  "token_audio": 300,
+  "usd": 0.001825,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001825
+ },
+ "pembuka-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Purposeful. The quoted lines are cold, quick and excited, hushed like a clever secret. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sekar jongkok di depan layarnya, bibirnya membiru. <short pause> \"Inti yang di bawah itu tua banget.\" <short pause> \"Kalau dipasang di jet kita, perisai mereka bakal mengira kita punya mereka.\" <short pause> \"Kita bisa masuk lewat pintu depan.\"",
+  "token_masuk": 64,
+  "token_audio": 325,
+  "usd": 0.001982,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001982
+ },
+ "pembuka-p06": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Gentle and dry, an old joke between friends. The last quoted line is warm and hurts. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole menahan topinya supaya tidak terbang. <short pause> \"Pintu depan. Beneran pintu, atau kiasan?\" <short pause> Bayu menoleh, dan hampir tersenyum. <short pause> \"Kiasan.\" <short pause> Cole mengangguk pelan. <short pause> \"Mateo pasti ketawa.\"",
+  "token_masuk": 75,
+  "token_audio": 369,
+  "usd": 0.002252,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002252
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Hushed marvel at something green and ancient. Very low and clear when it blinks. Then flat, closing the subject. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Inti tua itu berhasil mereka ambil. Tapi di dasar es, mereka melihat hal lain. <short pause> Sebuah hutan, terbungkus damar jutaan tahun lamanya. Daunnya masih hijau. <short pause> Dan seekor hewan kecil, meringkuk di antara akarnya. <long pause> Hewan itu berkedip. <short pause> Hana melihatnya. Zainab bilang, itu cuma pantulan cahaya.",
+  "token_masuk": 89,
+  "token_audio": 683,
+  "usd": 0.004143,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.004143
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and precise. The first quoted line is polite. The later ones are kind, a heartbeat too late. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di tenda Direktorat, Bayu menghadap Solheim. <short pause> \"Direktur, di bawah tadi ada yang bergerak. Kami lihat sendiri.\" <short pause> Pena Solheim berhenti. Cuma sekejap. <short pause> \"Cahaya dan es bisa menipu mata. Kalian sudah lama berperang.\" <short pause> \"Tiga hari lagi semuanya selesai.\"",
+  "token_masuk": 81,
+  "token_audio": 459,
+  "usd": 0.002795,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002795
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Obedient and restrained on the surface, then low and secretive, a small thrill of disobedience. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Hana sudah menggambar hewan itu. Solheim mengulurkan tangan, meminta bukunya. <short pause> Hana menyerahkannya. Itu perintah. <short pause> Ia menunggu sampai Solheim jauh, lalu membuka sarung tangannya. <long pause> Di dalamnya, selembar gambar yang sudah lebih dulu ia sobek. Hewan itu, dengan mata terbuka.",
+  "token_masuk": 77,
+  "token_audio": 513,
+  "usd": 0.003116,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003116
+ }
+}

@@ -1,0 +1,335 @@
+{
+ "potongan": [
+  {
+   "berkas": "akhir-p01",
+   "bagian": "1",
+   "cutscene": "akhir",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Siap",
+   "emosi": "tenang sepenuhnya",
+   "gaya": "Total calm, slow and clear. The last word is quiet and truly meant. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Tangan Bayu melepaskan tuas. Lalu berpindah ke saku dadanya. <long pause> \"Siap.\"",
+   "jeda_sesudah": 2.0,
+   "kira_kira_detik": 7,
+   "baris": [
+    {
+     "id": "Tangan Bayu melepaskan tuas. Lalu berpindah ke saku dadanya.",
+     "en": "Bayu's hand let go of the stick. Then it moved to his chest pocket."
+    },
+    {
+     "id": "\"Siap.\"",
+     "en": "\"Ready.\""
+    }
+   ]
+  },
+  {
+   "berkas": "akhir-p02",
+   "bagian": "2",
+   "cutscene": "akhir",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Empat ratus dua belas tahun",
+   "emosi": "hening, lalu cerah",
+   "gaya": "Quiet for the years. Then bright, fresh and alive, full of wonder. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Empat ratus dua belas tahun kemudian. <long pause> Hijau. Hijau di mana-mana. Basah, dan berisik oleh burung. <short pause> Pipit tersangkut di dahan sebuah pohon raksasa. Bayu jatuh terduduk di lumut. Batuk. Lalu tertawa. <short pause> Ia melepas kacamatanya. Dan membiarkan matahari mengenai matanya.",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 25,
+   "baris": [
+    {
+     "id": "Empat ratus dua belas tahun kemudian.",
+     "en": "Four hundred and twelve years later."
+    },
+    {
+     "id": "Hijau. Hijau di mana-mana. Basah, dan berisik oleh burung.",
+     "en": "Green. Green everywhere. Wet, and loud with birds."
+    },
+    {
+     "id": "Pipit tersangkut di dahan sebuah pohon raksasa.",
+     "en": "The Pipit was caught in the branches of a giant tree."
+    },
+    {
+     "id": "Bayu jatuh terduduk di lumut. Batuk. Lalu tertawa.",
+     "en": "Bayu tumbled down onto the moss. He coughed. Then he laughed."
+    },
+    {
+     "id": "Ia melepas kacamatanya. Dan membiarkan matahari mengenai matanya.",
+     "en": "He took off his goggles. And he let the sun shine into his eyes."
+    }
+   ]
+  },
+  {
+   "berkas": "akhir-p03",
+   "bagian": "3",
+   "cutscene": "akhir",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Jadi matamu begitu",
+   "emosi": "mengantuk, takjub",
+   "gaya": "Playful and soft. The quoted line is sleepy and amazed. Then quietly alert. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Di seluruh pulau terdengar retakan kecil, seperti es di dalam gelas. <short pause> Sekar terhuyung keluar dari cahaya, sambil membetulkan kacamatanya. Ia melihat Bayu. <short pause> \"...Oh. Jadi matamu begitu.\" <short pause> Lalu ia menunjuk ke arah pantai.",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 20,
+   "baris": [
+    {
+     "id": "Di seluruh pulau terdengar retakan kecil, seperti es di dalam gelas.",
+     "en": "All over the island came tiny cracking sounds, like ice in a glass."
+    },
+    {
+     "id": "Sekar terhuyung keluar dari cahaya, sambil membetulkan kacamatanya. Ia melihat Bayu.",
+     "en": "Sekar stumbled out of the light, fixing her glasses. She saw Bayu."
+    },
+    {
+     "id": "\"...Oh. Jadi matamu begitu.\"",
+     "en": "\"...Oh. So those are your eyes.\""
+    },
+    {
+     "id": "Lalu ia menunjuk ke arah pantai.",
+     "en": "Then she pointed toward the beach."
+    }
+   ]
+  },
+  {
+   "berkas": "akhir-p04",
+   "bagian": "4",
+   "cutscene": "akhir",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Orang-orang Teratai",
+   "emosi": "takjub hening",
+   "gaya": "Hushed wonder, one image at a time. The last sentence is a gift. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Laut sedang surut. Sebuah kapal tua tergeletak miring di pasir, seperti ada yang menaruhnya di sana. KM Teratai. <short pause> Orang-orang turun dari sana. Laki-laki berpeci. Perempuan berkebaya. Anak-anak. <short pause> Bingung. Dan hidup.",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 19,
+   "baris": [
+    {
+     "id": "Laut sedang surut. Sebuah kapal tua tergeletak miring di pasir, seperti ada yang menaruhnya di sana. KM Teratai.",
+     "en": "The tide was out. An old ship lay tilted on the sand, as if someone had set it there. The Teratai."
+    },
+    {
+     "id": "Orang-orang turun dari sana. Laki-laki berpeci. Perempuan berkebaya. Anak-anak.",
+     "en": "People were climbing down from it. Men in black caps. Women in kebayas. Children."
+    },
+    {
+     "id": "Bingung. Dan hidup.",
+     "en": "Bewildered. And alive."
+    }
+   ]
+  },
+  {
+   "berkas": "akhir-p05",
+   "bagian": "5",
+   "cutscene": "akhir",
+   "panel": [
+    "B5"
+   ],
+   "judul": "Lengan yang kosong",
+   "emosi": "ibu yang kehilangan",
+   "gaya": "Quiet at first. The quoted lines are a mother's rising fear, urgent and very real, never yelling. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Di antara mereka ada seorang perempuan muda. Kedua lengannya masih setengah melingkar. Ia menatap ruang kosong di antaranya. <short pause> \"Baju? Baju! Ada yang lihat anak saya? Umurnya enam tahun, dia pakai sepatu cuma sebelah...\"",
+   "lafal": {
+    "Baju": "Bayu"
+   },
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 21,
+   "baris": [
+    {
+     "id": "Di antara mereka ada seorang perempuan muda. Kedua lengannya masih setengah melingkar.",
+     "en": "Among them was a young woman. Her arms were still half circled."
+    },
+    {
+     "id": "Ia menatap ruang kosong di antaranya.",
+     "en": "She stared at the empty space between them."
+    },
+    {
+     "id": "\"Baju? Baju! Ada yang lihat anak saya? Umurnya enam tahun, dia pakai sepatu cuma sebelah...\"",
+     "en": "\"Baju? Baju! Has anyone seen my boy? He's six years old, he's only wearing one shoe...\""
+    }
+   ]
+  },
+  {
+   "berkas": "akhir-p06a",
+   "bagian": "6",
+   "cutscene": "akhir",
+   "panel": [
+    "B6a"
+   ],
+   "judul": "Tulisannya sendiri",
+   "emosi": "mencari-cari",
+   "gaya": "Slow and searching, tender, almost recognising. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu mengulurkan foto luntur itu, dengan dua tangan. <short pause> Ibunya membaca tulisannya sendiri. Lalu ia mengangkat wajah. Pipinya. Alisnya. Telinganya.",
+   "jeda_sesudah": 1.3,
+   "kira_kira_detik": 14,
+   "baris": [
+    {
+     "id": "Bayu mengulurkan foto luntur itu, dengan dua tangan.",
+     "en": "Bayu held out the faded photo, with both hands."
+    },
+    {
+     "id": "Ibunya membaca tulisannya sendiri. Lalu ia mengangkat wajah. Pipinya. Alisnya. Telinganya.",
+     "en": "His mother read her own handwriting. Then she looked up. His cheeks. His brows. His ears."
+    }
+   ]
+  },
+  {
+   "berkas": "akhir-p06b",
+   "bagian": "6",
+   "cutscene": "akhir",
+   "panel": [
+    "B6b"
+   ],
+   "judul": "Tulisannya sendiri",
+   "emosi": "lagu yang tidak putus",
+   "gaya": "Soft and warm, following an old song. The last sentence is a quiet miracle. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Dari arah hutan, radio tua di kursi Pipit berderak, dan melanjutkan lagunya. Bayu ikut bersenandung. Sampai di kata yang selalu putus itu. <long pause> Kali ini, tidak putus.",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 15,
+   "baris": [
+    {
+     "id": "Dari arah hutan, radio tua di kursi Pipit berderak, dan melanjutkan lagunya.",
+     "en": "From the forest, the old radio in the Pipit's seat crackled, and went on with its song."
+    },
+    {
+     "id": "Bayu ikut bersenandung. Sampai di kata yang selalu putus itu.",
+     "en": "Bayu hummed along. Up to the word where it always broke off."
+    },
+    {
+     "id": "Kali ini, tidak putus.",
+     "en": "This time, it didn't."
+    }
+   ]
+  },
+  {
+   "berkas": "akhir-p07",
+   "bagian": "7",
+   "cutscene": "akhir",
+   "panel": [
+    "B7"
+   ],
+   "judul": "Lagu",
+   "emosi": "nyaris bernyanyi",
+   "gaya": "Barely spoken, almost sung, soft, warm and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "\"...angin membawanya pulang.\"",
+   "jeda_sesudah": 1.3,
+   "kira_kira_detik": 2,
+   "baris": [
+    {
+     "id": "\"...angin membawanya pulang.\"",
+     "en": "\"...the wind will bring it home.\""
+    }
+   ]
+  },
+  {
+   "berkas": "akhir-p08",
+   "bagian": "8",
+   "cutscene": "akhir",
+   "panel": [
+    "B8"
+   ],
+   "judul": "Penuh",
+   "emosi": "penuh",
+   "gaya": "Very tender. The first word is recognised slowly. Then one simple, full sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "\"Bayu.\" <long pause> Kedua lengan itu, yang mendekap ruang kosong selama lebih dari lima ratus tahun, akhirnya penuh.",
+   "jeda_sesudah": 1.4,
+   "kira_kira_detik": 11,
+   "baris": [
+    {
+     "id": "\"Bayu.\"",
+     "en": "\"Bayu.\""
+    },
+    {
+     "id": "Kedua lengan itu, yang mendekap ruang kosong selama lebih dari lima ratus tahun, akhirnya penuh.",
+     "en": "Those arms, which had held an empty space for more than five hundred years, were full at last."
+    }
+   ]
+  },
+  {
+   "berkas": "akhir-p09",
+   "bagian": "9",
+   "cutscene": "akhir",
+   "panel": [
+    "B9"
+   ],
+   "judul": "Semua yang bangun",
+   "emosi": "bahagia, tak tergesa",
+   "gaya": "Glad, warm and unhurried, picture after picture. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Di lapangan yang sudah menjadi hutan, sebuah lampu teras masih menyala. Seorang lelaki tua terbangun di sampingnya. <short pause> Di Kano, dua anak berlari di bawah pohon mangga. <short pause> Di Andes, sebuah meja panjang, dengan satu mangkuk ekstra.",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 22,
+   "baris": [
+    {
+     "id": "Di lapangan yang sudah menjadi hutan, sebuah lampu teras masih menyala. Seorang lelaki tua terbangun di sampingnya.",
+     "en": "In a field that had become a forest, a porch lamp was still burning. An old man woke up beside it."
+    },
+    {
+     "id": "Di Kano, dua anak berlari di bawah pohon mangga.",
+     "en": "In Kano, two children ran beneath a mango tree."
+    },
+    {
+     "id": "Di Andes, sebuah meja panjang, dengan satu mangkuk ekstra.",
+     "en": "In the Andes, a long table, with one extra bowl."
+    }
+   ]
+  },
+  {
+   "berkas": "akhir-p10",
+   "bagian": "10",
+   "cutscene": "akhir",
+   "panel": [
+    "B10"
+   ],
+   "judul": "Balkon",
+   "emosi": "geli",
+   "gaya": "Glad and warm, ending with a chuckle in the voice. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Di kaki gunung, asap dapur mengepul. Di sana tinggal anak cucu mereka yang dulu menjawab tidak. <short pause> Dan di sebuah gedung biru, seorang ibu memarahi Gilang, karena jetnya merusak balkon.",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 19,
+   "baris": [
+    {
+     "id": "Di kaki gunung, asap dapur mengepul.",
+     "en": "At the foot of a mountain, kitchen smoke was rising."
+    },
+    {
+     "id": "Di sana tinggal anak cucu mereka yang dulu menjawab tidak.",
+     "en": "The children's children of those who had answered no lived there now."
+    },
+    {
+     "id": "Dan di sebuah gedung biru, seorang ibu memarahi Gilang, karena jetnya merusak balkon.",
+     "en": "And in a blue building, a mother was scolding Gilang, because his jet had wrecked her balcony."
+    }
+   ]
+  },
+  {
+   "berkas": "akhir-p11",
+   "bagian": "11",
+   "cutscene": "akhir",
+   "panel": [
+    "B11"
+   ],
+   "judul": "Membalas",
+   "emosi": "menengadah, tersenyum",
+   "gaya": "Quiet and luminous, a smile in the voice, a gentle final answer. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Dan di puncak langit, satu titik cahaya masih berjaga. <short pause> Ia berkedip. Tiga kali. <long pause> Jauh di bawah, dari sebuah pulau kecil yang hijau, sebuah lampu membalas.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 17,
+   "baris": [
+    {
+     "id": "Dan di puncak langit, satu titik cahaya masih berjaga.",
+     "en": "And at the top of the sky, one point of light was still keeping watch."
+    },
+    {
+     "id": "Ia berkedip. Tiga kali.",
+     "en": "It blinked. Three times."
+    },
+    {
+     "id": "Jauh di bawah, dari sebuah pulau kecil yang hijau, sebuah lampu membalas.",
+     "en": "Far below, from a small green island, a lamp blinked back."
+    }
+   ]
+  }
+ ]
+}
