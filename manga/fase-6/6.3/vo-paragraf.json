@@ -10,7 +10,7 @@
    "judul": "Tanpa pangkat",
    "emosi": "tenang, sederhana",
    "gaya": "Calm and plain, stakes set simply, then kind toward an old man. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
-   "teks": "Dua benih sudah ditanam. Tapi dunia masih takut pada cahaya amber. Belum ada yang memberi tahu mereka. <short pause> Pagi itu, mereka menyelinap ke menara siaran Direktorat, di puncak Alpen. <short pause> Marsekal Adiwangsa sekarang di pihak mereka. Ia berdiri di depan mikrofon. Tanpa tongkat. Tanpa topi. Tanpa tanda pangkat.",
+   "teks": "Dua benih sudah ditanam. Tapi dunia masih takut pada cahaya amber. Belum ada yang memberi tahu mereka. <short pause> Pagi itu, Bayu dan kawan-kawannya menyelinap ke menara siaran Direktorat, di puncak Alpen. <short pause> Marsekal Adiwangsa sekarang di pihak mereka. Ia berdiri di depan mikrofon. Tanpa tongkat. Tanpa topi. Tanpa tanda pangkat.",
    "jeda_sesudah": 0.8,
    "kira_kira_detik": 26,
    "baris": [
@@ -19,8 +19,12 @@
      "en": "Two seeds had been planted. But the world still feared the amber light. No one had told them."
     },
     {
-     "id": "Pagi itu, mereka menyelinap ke menara siaran Direktorat, di puncak Alpen.",
-     "en": "That morning, they slipped into the Directorate's broadcast tower, high in the Alps."
+     "id": "Pagi itu, Bayu dan kawan-kawannya menyelinap ke menara siaran Direktorat,",
+     "en": "That morning, Bayu and his friends slipped into the Directorate's broadcast tower,"
+    },
+    {
+     "id": "di puncak Alpen.",
+     "en": "high in the Alps."
     },
     {
      "id": "Marsekal Adiwangsa sekarang di pihak mereka. Ia berdiri di depan mikrofon.",

@@ -4,12 +4,12 @@
    {
     "kode": "B1",
     "mulai": 0.0,
-    "selesai": 19.84
+    "selesai": 18.44
    },
    {
     "kode": "B2",
-    "mulai": 20.44,
-    "selesai": 36.73
+    "mulai": 19.04,
+    "selesai": 35.33
    }
   ],
   "baris": [
@@ -17,8 +17,8 @@
     "panel": [
      "B1"
     ],
-    "mulai": 0.17,
-    "selesai": 2.97,
+    "mulai": 0.12,
+    "selesai": 2.55,
     "id": "Sembilan belas hari lagi, matahari meledak.",
     "en": "In nineteen days, the sun would erupt."
    },
@@ -26,8 +26,8 @@
     "panel": [
      "B1"
     ],
-    "mulai": 3.59,
-    "selesai": 9.21,
+    "mulai": 2.99,
+    "selesai": 8.21,
     "id": "Satu-satunya jalan: menanam lima benih, di lima tempat, supaya payung itu tumbuh kembali.",
     "en": "There was only one way: plant five seeds, in five places, so the umbrella could grow back."
    },
@@ -35,17 +35,26 @@
     "panel": [
      "B1"
     ],
-    "mulai": 10.07,
-    "selesai": 15.14,
-    "id": "Di malam pesta itu juga, mereka meninggalkan Meridian, membawa semua rekaman itu.",
-    "en": "On the very night of the celebration, they left the Meridian, taking all the recordings with them."
+    "mulai": 8.96,
+    "selesai": 12.76,
+    "id": "Di malam pesta itu juga, Bayu dan kawan-kawannya meninggalkan Meridian,",
+    "en": "On the very night of the celebration, Bayu and his friends left the Meridian,"
    },
    {
     "panel": [
      "B1"
     ],
-    "mulai": 16.07,
-    "selesai": 19.7,
+    "mulai": 13.09,
+    "selesai": 14.62,
+    "id": "membawa semua rekaman itu.",
+    "en": "taking all the recordings with them."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 15.27,
+    "selesai": 18.2,
     "id": "Sejak saat itu, Direktorat memburu mereka sebagai pengkhianat.",
     "en": "From then on, the Directorate hunted them as traitors."
    },
@@ -53,8 +62,8 @@
     "panel": [
      "B2"
     ],
-    "mulai": 20.44,
-    "selesai": 27.16,
+    "mulai": 19.04,
+    "selesai": 25.76,
     "id": "Benih pertama untuk Laut Banda. Di sana, dulu, sebuah kapal tenggelam, dan seorang anak ditemukan.",
     "en": "The first seed was for the Banda Sea. There, long ago, a ship had sunk, and a child had been found."
    },
@@ -62,8 +71,8 @@
     "panel": [
      "B2"
     ],
-    "mulai": 27.96,
-    "selesai": 32.63,
+    "mulai": 26.56,
+    "selesai": 31.23,
     "id": "Sekar turun dengan kapal selam buatannya sendiri. Bayu menjaganya dari atas.",
     "en": "Sekar went down in a submarine she had built herself. Bayu guarded her from above."
    },
@@ -71,8 +80,8 @@
     "panel": [
      "B2"
     ],
-    "mulai": 33.76,
-    "selesai": 36.44,
+    "mulai": 32.36,
+    "selesai": 35.04,
     "id": "Di sekeliling matahari, cincin itu masih ada.",
     "en": "Around the sun, the ring was still there."
    }

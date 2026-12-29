@@ -3,12 +3,12 @@
   "model": "gemini-3.8-flash-lite-tts",
   "suara": "voice_jumhcavhs7v1",
   "gaya": "Calm and plain, stakes set simply, then kind toward an old man. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
-  "teks": "Two seeds had been planted. But the world still feared the amber light. No one had told them. <short pause> That morning, they slipped into the Directorate's broadcast tower, high in the Alps. <short pause> Marshal Adiwangsa was on their side now. He stood before a microphone. No cane. No cap. No insignia of rank.",
-  "token_masuk": 75,
-  "token_audio": 565,
-  "usd": 0.003427,
-  "rekaman_ke": 1,
-  "usd_semua_rekaman": 0.003427
+  "teks": "Two seeds had been planted. But the world still feared the amber light. No one had told them. <short pause> That morning, Bayu and his friends slipped into the Directorate's broadcast tower, high in the Alps. <short pause> Marshal Adiwangsa was on their side now. He stood before a microphone. No cane. No cap. No insignia of rank.",
+  "token_masuk": 79,
+  "token_audio": 600,
+  "usd": 0.003639,
+  "rekaman_ke": 3,
+  "usd_semua_rekaman": 0.010603
  },
  "pembuka-p02": {
   "model": "gemini-3.8-flash-lite-tts",

@@ -4,12 +4,12 @@
    {
     "kode": "B1",
     "mulai": 0.0,
-    "selesai": 24.66
+    "selesai": 24.56
    },
    {
     "kode": "B2",
-    "mulai": 25.46,
-    "selesai": 44.57
+    "mulai": 25.36,
+    "selesai": 44.47
    }
   ],
   "baris": [
@@ -17,8 +17,8 @@
     "panel": [
      "B1"
     ],
-    "mulai": 0.0,
-    "selesai": 8.18,
+    "mulai": 0.25,
+    "selesai": 7.36,
     "id": "Dua benih sudah ditanam. Tapi dunia masih takut pada cahaya amber. Belum ada yang memberi tahu mereka.",
     "en": "Two seeds had been planted. But the world still feared the amber light. No one had told them."
    },
@@ -26,17 +26,26 @@
     "panel": [
      "B1"
     ],
-    "mulai": 9.0,
-    "selesai": 13.44,
-    "id": "Pagi itu, mereka menyelinap ke menara siaran Direktorat, di puncak Alpen.",
-    "en": "That morning, they slipped into the Directorate's broadcast tower, high in the Alps."
+    "mulai": 8.22,
+    "selesai": 12.84,
+    "id": "Pagi itu, Bayu dan kawan-kawannya menyelinap ke menara siaran Direktorat,",
+    "en": "That morning, Bayu and his friends slipped into the Directorate's broadcast tower,"
    },
    {
     "panel": [
      "B1"
     ],
-    "mulai": 14.54,
-    "selesai": 19.03,
+    "mulai": 13.51,
+    "selesai": 14.51,
+    "id": "di puncak Alpen.",
+    "en": "high in the Alps."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 15.45,
+    "selesai": 20.11,
     "id": "Marsekal Adiwangsa sekarang di pihak mereka. Ia berdiri di depan mikrofon.",
     "en": "Marshal Adiwangsa was on their side now. He stood before a microphone."
    },
@@ -44,8 +53,8 @@
     "panel": [
      "B1"
     ],
-    "mulai": 20.54,
-    "selesai": 24.61,
+    "mulai": 20.76,
+    "selesai": 24.54,
     "id": "Tanpa tongkat. Tanpa topi. Tanpa tanda pangkat.",
     "en": "No cane. No cap. No insignia of rank."
    },
@@ -53,8 +62,8 @@
     "panel": [
      "B2"
     ],
-    "mulai": 25.46,
-    "selesai": 29.27,
+    "mulai": 25.36,
+    "selesai": 29.17,
     "id": "Sekar di kolong meja kontrol. Cuma kakinya yang kelihatan.",
     "en": "Sekar was under the control desk. Only her feet were showing."
    },
@@ -62,8 +71,8 @@
     "panel": [
      "B2"
     ],
-    "mulai": 30.41,
-    "selesai": 34.16,
+    "mulai": 30.31,
+    "selesai": 34.06,
     "id": "\"Begitu lampu merahnya nyala, seluruh dunia bisa dengar Bapak.\"",
     "en": "\"Once that red light's on, the whole world can hear you, sir.\""
    },
@@ -71,8 +80,8 @@
     "panel": [
      "B2"
     ],
-    "mulai": 35.11,
-    "selesai": 36.83,
+    "mulai": 35.01,
+    "selesai": 36.73,
     "id": "\"Bapak... yakin?\"",
     "en": "\"Are you... sure?\""
    },
@@ -80,8 +89,8 @@
     "panel": [
      "B2"
     ],
-    "mulai": 37.88,
-    "selesai": 39.41,
+    "mulai": 37.78,
+    "selesai": 39.31,
     "id": "Marsekal merapikan kerahnya.",
     "en": "The Marshal straightened his collar."
    },
@@ -89,8 +98,8 @@
     "panel": [
      "B2"
     ],
-    "mulai": 40.38,
-    "selesai": 42.36,
+    "mulai": 40.28,
+    "selesai": 42.26,
     "id": "\"Tidak. Nyalakan saja, Nak.\"",
     "en": "\"No. Turn it on anyway, my dear.\""
    },
@@ -98,8 +107,8 @@
     "panel": [
      "B2"
     ],
-    "mulai": 43.36,
-    "selesai": 44.55,
+    "mulai": 43.26,
+    "selesai": 44.45,
     "id": "Lampu merah itu menyala.",
     "en": "The red light came on."
    }

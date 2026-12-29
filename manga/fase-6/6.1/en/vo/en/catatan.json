@@ -36,12 +36,12 @@
   "model": "gemini-3.8-flash-lite-tts",
   "suara": "voice_jumhcavhs7v1",
   "gaya": "Fast, plain and determined, laying out the stakes. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
-  "teks": "In nineteen days, the sun would erupt. <short pause> There was only one way: plant five seeds, in five places, so the umbrella could grow back. <short pause> On the very night of the celebration, they left the Meridian, taking all the recordings with them. <short pause> From then on, the Directorate hunted them as traitors.",
-  "token_masuk": 75,
-  "token_audio": 437,
-  "usd": 0.002659,
-  "rekaman_ke": 1,
-  "usd_semua_rekaman": 0.002659
+  "teks": "In nineteen days, the sun would erupt. <short pause> There was only one way: plant five seeds, in five places, so the umbrella could grow back. <short pause> On the very night of the celebration, Bayu and his friends left the Meridian, taking all the recordings with them. <short pause> From then on, the Directorate hunted them as traitors.",
+  "token_masuk": 79,
+  "token_audio": 486,
+  "usd": 0.002955,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.005614
  },
  "pembuka-p02": {
   "model": "gemini-3.8-flash-lite-tts",

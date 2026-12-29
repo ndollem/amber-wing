@@ -3,12 +3,12 @@
   "model": "gemini-3.8-flash-lite-tts",
   "suara": "voice_jumhcavhs7v1",
   "gaya": "Calm and plain, stakes set simply, then kind toward an old man. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
-  "teks": "Dua benih sudah ditanam. Tapi dunia masih takut pada cahaya amber. Belum ada yang memberi tahu mereka. <short pause> Pagi itu, mereka menyelinap ke menara siaran Direktorat, di puncak Alpen. <short pause> Marsekal Adiwangsa sekarang di pihak mereka. Ia berdiri di depan mikrofon. Tanpa tongkat. Tanpa topi. Tanpa tanda pangkat.",
-  "token_masuk": 85,
-  "token_audio": 627,
-  "usd": 0.003805,
-  "rekaman_ke": 1,
-  "usd_semua_rekaman": 0.003805
+  "teks": "Dua benih sudah ditanam. Tapi dunia masih takut pada cahaya amber. Belum ada yang memberi tahu mereka. <short pause> Pagi itu, Bayu dan kawan-kawannya menyelinap ke menara siaran Direktorat, di puncak Alpen. <short pause> Marsekal Adiwangsa sekarang di pihak mereka. Ia berdiri di depan mikrofon. Tanpa tongkat. Tanpa topi. Tanpa tanda pangkat.",
+  "token_masuk": 92,
+  "token_audio": 614,
+  "usd": 0.00373,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.007535
  },
  "pembuka-p02": {
   "model": "gemini-3.8-flash-lite-tts",

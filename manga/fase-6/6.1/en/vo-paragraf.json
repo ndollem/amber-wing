@@ -10,7 +10,7 @@
    "judul": "Pengkhianat",
    "emosi": "cepat, jelas",
    "gaya": "Fast, plain and determined, laying out the stakes. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
-   "teks": "In nineteen days, the sun would erupt. <short pause> There was only one way: plant five seeds, in five places, so the umbrella could grow back. <short pause> On the very night of the celebration, they left the Meridian, taking all the recordings with them. <short pause> From then on, the Directorate hunted them as traitors.",
+   "teks": "In nineteen days, the sun would erupt. <short pause> There was only one way: plant five seeds, in five places, so the umbrella could grow back. <short pause> On the very night of the celebration, Bayu and his friends left the Meridian, taking all the recordings with them. <short pause> From then on, the Directorate hunted them as traitors.",
    "jeda_sesudah": 0.6,
    "kira_kira_detik": 20,
    "baris": [
@@ -23,8 +23,12 @@
      "en": "There was only one way: plant five seeds, in five places, so the umbrella could grow back."
     },
     {
-     "id": "Di malam pesta itu juga, mereka meninggalkan Meridian, membawa semua rekaman itu.",
-     "en": "On the very night of the celebration, they left the Meridian, taking all the recordings with them."
+     "id": "Di malam pesta itu juga, Bayu dan kawan-kawannya meninggalkan Meridian,",
+     "en": "On the very night of the celebration, Bayu and his friends left the Meridian,"
+    },
+    {
+     "id": "membawa semua rekaman itu.",
+     "en": "taking all the recordings with them."
     },
     {
      "id": "Sejak saat itu, Direktorat memburu mereka sebagai pengkhianat.",
