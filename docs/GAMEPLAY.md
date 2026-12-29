@@ -665,3 +665,31 @@ Pesawat Walet serbu, sekitar 95 detik ditambah 18 detik Lumbung jatuh.
 - **Jatuhnya (25 detik, bisa dilewati):** miring 3 detik, turun, menyentuh gurun di detik 9, terseret sampai detik 17, lalu lentera.
 - **Jatuh tiga kali** = gagal. Titik ulang: saat dikejar, tengah kejaran, bawah Lumbung.
 - Alamat uji: `?misi=3.6&langsung=1&dari=1` (2 = tengah kejaran, 3 = naik). `&jarak=5000`, `&tembak=1.2&ke=2`, `&naik=4`, `&patah=1`, atau `&akhir=9` membekukan gambar.
+
+### 4.1 Mesin yang Berbisik
+
+Islandia, sungai lava di antara es, siang berawan amber. Pesawat: Alap Damar, tanpa senjata. Kode di `src/story/m41/`: `damar.ts` (aturan dan pilot uji), `es.ts` (jalur, gerbang, medan), `pemandangan.ts`, `main.ts`.
+
+**Tujuan:** lewati gerbang uji sambil burnernya menyala. Gerbang hanya membaca jet yang damarnya menyala, dan lampunya padam kalau terlalu lama. Terbang pelan, terbang di atas gerbang, atau melepas burner di gerbang tidak dihitung.
+
+**Tarikan:** selama burner menyala, mesinnya menarik jet ke kiri atau kanan. Condong sedikit ke arah yang sama (kotak hijau di meter) sampai penuh, lalu bawa pulang. Dibiarkan atau dilawan, Kendali habis dan jet berputar. Melepas burner juga menghentikan tarikan. Tiga kali hilang kendali: gagal.
+
+| Babak | Isi |
+|---|---|
+| 1 | Lava lurus, 8 gerbang |
+| 2 | Semburan uap bergiliran, gerbang selang-seling kiri dan kanan |
+| 3 | Celah es sempit, tarikannya datang berpasangan |
+| 4 | Lari terakhir, mesinnya selalu hampir liar |
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Gerbang yang harus terbaca tiap babak | 60% | 66% | 66% |
+| Lebar kotak hijau | 0,12 sampai 0,85 | 0,15 sampai 0,72 | 0,2 sampai 0,6 |
+| Tahan sampai tenang (detik) | 0,75 | 0,85 | 0,9 |
+| Jeda antar tarikan, jinak lalu liar (detik) | 4,6 lalu 3 | 3,8 lalu 2,2 | 3,2 lalu 1,9 |
+
+**Bintang:** uji selesai; tidak pernah hilang kendali; tidak pernah melepas burner (jeda di bawah 0,7 detik dimaafkan, dan latihan tidak dihitung).
+
+**Radar:** satu titik tiap 5,2 detik burner, paling banyak 12. Tidak ada teks yang menjelaskannya; hanya Hana yang menghitung (4.1-10).
+
+Alamat uji: `?misi=4.1&langsung=1&dari=1` (2 = celah es, 3 = lari terakhir). Bekukan gambar: `&jarak=9000`, `&tarikan=0.7&sesudah=4000`, `&latih=2&detik=1`, `&hilang=1&pilot=lawan`, `&akhir=2`.

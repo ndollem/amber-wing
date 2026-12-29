@@ -7,7 +7,7 @@ import { $, wirePanel } from '../stage'
 import { adaAdegan, cutsceneReady, playCutscene } from './cutscene'
 import { dropManga, fetchManga, holding, loadManga, melt, saidInManga, warmManga } from './manga'
 import './dekat'
-import { AFTER, BEFORE, MISSIONS, OPEN_ALL, UJI, nextMission, phaseOf, type Mission, type MissionStage, type Outcome, type Sektor34 } from './missions'
+import { AFTER, BEFORE, MISSIONS, OPEN_ALL, UJI, diSini, nextMission, phaseOf, type Mission, type MissionStage, type Outcome, type Sektor34 } from './missions'
 import { DI_FASE3, SEBERANG } from '../halaman'
 import { emblem, loading, logo } from '../logo'
 import { onBack } from '../kembali'
@@ -16,6 +16,7 @@ import { makeRadio } from './radio'
 import { forget, markFlown, markPart, reached, markSeen, progress, saveResult, seen } from './save'
 import './story.css'
 import { CARA } from './m35/gambar'
+import { CARA41 } from './m41/gambar'
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`
 
@@ -23,7 +24,7 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padSta
 export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut' | 'daftar') {
   const q = new URLSearchParams(location.search), screen = $('ms-screen'), layer = $('ms-cut'), radio = makeRadio($('ms-radio')), pauseBtn = $('ms-pause')
   const panel = wirePanel(signal)
-  let mission: Mission = (how ? nextMission() : [...MISSIONS, ...UJI].find(m => m.id === q.get('misi') && m.load)) ?? MISSIONS.find(m => !DI_FASE3 || phaseOf(m.id) === '3')!, stage: MissionStage | null = null
+  let mission: Mission = (how ? nextMission() : [...MISSIONS, ...UJI].find(m => m.id === q.get('misi') && m.load)) ?? MISSIONS.find(m => diSini(m.id))!, stage: MissionStage | null = null
   /** yang menggambar layar sekarang, dipanggil lagi saat bahasa diganti */
   let paint: (() => void) | null = null, flying = false
 
@@ -89,10 +90,10 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
         return b
       }).filter(b => !!b), ...(OPEN_ALL ? UJI.filter(m => phaseOf(m.id) === phase).map(m => { const b = button('', () => { mission = m; void enter() }, 'ms-card uji'), p = progress(m.id); b.append(el('small', 'ms-no', t('uji.label')), el('b', '', t(`m${m.id}` as Key)), stars(p?.stars ?? 0), el('small', '', p?.best[level()] ? t('story.best', { t: clock(p.best[level()]!) }) : t('uji.coba'))); return b }) : [])),
       row('ms-acts',
-        ...(['1', '2', '3'] as const).filter(n => !DI_FASE3 || n === '3' || !SEBERANG).map(n => { const b = button(t('story.tab', { n }), () => { if (n === phase) return; mission = MISSIONS.find(m => phaseOf(m.id) === n)!; board() }); b.setAttribute('aria-pressed', String(n === phase)); return b }),
-        ...(SEBERANG && (DI_FASE3 || phase === '3') ? [seberang()] : []),
+        ...(['1', '2', '3', '4'] as const).filter(n => !DI_FASE3 || n >= '3' || !SEBERANG).map(n => { const b = button(t('story.tab', { n }), () => { if (n === phase) return; mission = MISSIONS.find(m => phaseOf(m.id) === n)!; board() }); b.setAttribute('aria-pressed', String(n === phase)); return b }),
+        ...(SEBERANG && (DI_FASE3 || phase >= '3') ? [seberang()] : []),
         button(t('story.hangar'), hangar),
-        ...(MISSIONS.some(m => phaseOf(m.id) === phase && watched(`${m.id}-buka`)) ? [button(t('story.replay'), () => { forget(phase === '1' ? /^(0-|1\.)/ : phase === '2' ? /^2\./ : /^3\./); mission = MISSIONS.find(m => phaseOf(m.id) === phase)!; void enter() })] : []),
+        ...(MISSIONS.some(m => phaseOf(m.id) === phase && watched(`${m.id}-buka`)) ? [button(t('story.replay'), () => { forget(phase === '1' ? /^(0-|1\.)/ : phase === '2' ? /^2\./ : phase === '3' ? /^3\./ : /^4\./); mission = MISSIONS.find(m => phaseOf(m.id) === phase)!; void enter() })] : []),
         ...(phase === '1' && (seen('0-prolog') || watched('0-prolog')) ? [button(t('story.prolog'), async () => { if (await scene('0-prolog')) board() })] : [])),
     ])
   }
@@ -119,7 +120,7 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
   let part = 0
   const parts = () => { const r = row('ms-levels ms-parts', el('span', '', t('story.from')), ...Array.from({ length: mission.parts ?? 0 }, (_, i) => { const b = button(String(i + 1), () => { part = i; paint?.() }) as HTMLButtonElement; b.disabled = !OPEN_ALL && i > reached(mission.id); b.setAttribute('aria-pressed', String(i === part)); b.setAttribute('aria-label', t('story.part', { n: i + 1 })); return b })); r.setAttribute('role', 'group'); r.setAttribute('aria-label', t('story.from')); return r }
   /** cara main tiga baris dengan gambarnya, di sisi kanan lembar misi */
-  const caraMain = () => { const r = row('ms-cara', el('b', '', t('story.cara'))); for (const i of [0, 1, 2]) { const p = el('p', ''), g = el('i', ''); g.innerHTML = CARA[i]; p.append(g, el('span', '', t(`m${mission.id}.cara${i}` as Key))); r.append(p) } return r }
+  const caraMain = () => { const r = row('ms-cara', el('b', '', t('story.cara'))); for (const i of [0, 1, 2]) { const p = el('p', ''), g = el('i', ''); g.innerHTML = (mission.id === '4.1' ? CARA41 : CARA)[i]; p.append(g, el('span', '', t(`m${mission.id}.cara${i}` as Key))); r.append(p) } return r }
   function briefing() {
     stage?.idle(); part = 0
     const k = (s: string) => t(`m${mission.id}.${s}` as Key), p = progress(mission.id)
@@ -159,7 +160,7 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
     if (!watched(close) && !(await scene(close, chain && cutsceneReady(`${next!.id}-buka`)))) return
     if (chain) { ribbon(mission.id, mission.polos ? null : o.stars); mission = next!; return void enter() }
     if (moving) stage?.idle()
-    const phase = mission.id === '1.5' ? 'story.phaseEnd' : mission.id === '2.4' ? 'story.phaseEnd2' : null
+    const phase = mission.id === '1.5' ? 'story.phaseEnd' : mission.id === '2.4' ? 'story.phaseEnd2' : mission.id === '3.6' ? 'story.phaseEnd3' : null
     show('done', () => [
       ...(phase ? [logo()] : []), el('h2', '', t(phase ?? 'story.done')), el('p', '', `${mission.uji ? t('uji.label') : mission.id}  ${t(`m${mission.id}` as Key)}, ${t(`level.${level()}`)}`),
       ...(o.peta ? [peta(o.peta)] : [row('ms-goals', ...o.stars.map((s, i) => { const n = el('p', s ? 'on' : ''); n.style.animationDelay = `${i * 0.18}s`; n.append(el('i', '', '★'), el('span', '', t(`m${mission.id}.star${i}` as Key))); return n }))]),

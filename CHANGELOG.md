@@ -4,6 +4,13 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Misi 4.1 Mesin yang Berbisik: Fase 4 dibuka
+- Uji terbang Alap Damar di Islandia, di atas sungai lava di antara es: 26 gerbang uji dalam empat babak (lava lurus, semburan uap, celah es, lari terakhir).
+- Burner damar mengisi sendiri dan menarik jet ke samping. Tarikannya dibujuk dengan condong sedikit ke arahnya; melawan membuatnya hilang kendali. Tiga kali hilang kendali berarti gagal.
+- Latihan tiga langkah saat pertama kali, cara main bergambar di lembar misi, dan titik ulang di tiap babak.
+- Radar kecil dengan titik yang bertambah selama burner dipakai. Tidak dijelaskan, sesuai naskah.
+- Tab Fase 4 di daftar misi, dan Alap Damar di Hanggar. Cutscene-nya masih teks.
+
 ### Perbaikan panel cutscene Fase 3
 - 3.0: Mayor Wulan di mejanya, kelima jet terlihat utuh, dan bola kertas di lantai ikut bergerak.
 - Pembuka 3.1: kelima jet terlihat utuh. Pembuka 3.2: tetes air lebih kecil. Penutup 3.5: jet Cole tanpa tanduk.
