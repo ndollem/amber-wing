@@ -1,6 +1,6 @@
-# Pesawat Fase 4: usulan
+# Pesawat Fase 4
 
-**Status, 2026-12-29.** Disetujui pemilik game: **Alap Damar versi A, Walet Damar, dan Rajawali Damar** (bentuknya jangan diubah). Diubah atas permintaannya dan menunggu penilaian ulang: ukuran sisik Walet Damar, pembawa Fajar, dan logo Direktorat (juga di enam jet pilot muda). Yang lain masih usulan. Jangan dipasang di game sebelum disetujui. Dasarnya pesawat Fase 3 yang sudah disetujui (`fase-3.md`). Sumber cerita: `docs/naskah/fase-4.md` dan `docs/STORY.md`.
+**Status, 2026-12-29.** Desain yang disetujui pemilik game, bentuk dan warnanya jangan diubah: **Alap Damar versi A, Walet Damar (sisik kecil), Rajawali Damar, pesawat pembawa Fajar, logo Direktorat, dan jet skuadron kedua dengan logo kecil di siripnya**. Yang lain masih usulan. Yang disetujui baru desainnya, bukan pemasangannya: jangan memasang apa pun di game sebelum pemilik game memintanya. Dasarnya pesawat Fase 3 yang sudah disetujui (`fase-3.md`). Sumber cerita: `docs/naskah/fase-4.md` dan `docs/STORY.md`.
 
 Halaman: `npm run fase4` membuat `dist-fase4/fase4.html`. Lembar acuan: `node tools/fase4.cjs <folder>`. Kode: `src/pesawat/fase4/`.
 

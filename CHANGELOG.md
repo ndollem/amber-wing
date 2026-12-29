@@ -4,11 +4,11 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
-### Usulan pesawat Fase 4
-- Alap Damar, Walet Damar, dan Rajawali Damar: pesawat Fase 3 yang disatukan dengan mesin musuh. Nyala ambernya makin liar kalau burner dipakai lama. Belum dipasang di game, menunggu penilaian (`docs/pesawat/fase-4.md`, `npm run fase4`).
+### Desain pesawat Fase 4
+- Alap Damar, Walet Damar, dan Rajawali Damar: pesawat Fase 3 yang disatukan dengan mesin musuh. Nyala ambernya makin liar kalau burner dipakai lama. Belum dipasang di game (`docs/pesawat/fase-4.md`, `npm run fase4`).
 - Walet Damar dan Rajawali Damar disetujui. Alap Damar kini dua versi untuk dipilih: satu mesin besar di tengah, atau kedua mesinnya damar. Kapal Cermin dirancang.
 - Sisa benda Fase 4 punya usulan desain: gerbang uji, hanggar es, lava dan uap, pos pengintai, jet skuadron kedua, jet di dalam damar, pesawat Dr. Leyla, balon udara, misil manusia, Pipit tua, penjara gurun, kota batu, senapan penjaga, Fajar, dan pembawanya. Pengejar 4.5 memakai ulang jet skuadron.
-- Alap Damar versi A dipilih jadi yang resmi. Sisik sayap Walet Damar diperkecil. Pembawa Fajar lebih gelap dan lebih rinci. Logo Direktorat dirancang, dipasang di pembawa Fajar dan enam jet pilot muda (masih di halaman desain).
+- Alap Damar versi A dipilih jadi yang resmi. Sisik sayap Walet Damar diperkecil. Pembawa Fajar lebih gelap dan lebih rinci. Logo Direktorat dirancang, dipakai di pembawa Fajar dan enam jet pilot muda. Desain semuanya disetujui pemilik game; belum dipasang di game.
 
 ### Misi 3.6 Lumbung
 - Penutup Fase 3 di Grand Canyon, dengan Walet serbu: menyusup di dasar ngarai, dikejar sambil tebingnya runtuh, lalu naik tegak lurus dan mematahkan tiga penopang.
