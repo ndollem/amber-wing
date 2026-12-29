@@ -21,3 +21,19 @@ Temuan diurutkan **Wajib**, **Sebaiknya**, **Kecil**. Tiap temuan memuat tingkat
 3. Simpan lembar gambar di `docs/misi/4.x.webp` pada ukuran layar HP, minimal: lembar misi, tiap babak dengan HUD lengkap, saat radio terpanjang muncul, dan layar hasil. Sesi penguji tidak punya browser, jadi tata letak HUD diperiksa dari gambar ini.
 4. Biarkan aturan misi (`aturan`, `jalur`, `pilot`) tanpa DOM dan tanpa gambar, seperti `m41/damar.ts`. Alat di `alat/` menerbangkannya langsung dari berkas itu, tanpa memasang paket.
 5. Uji juga pilot yang mengakali aturan intinya, misalnya melepas tombol tiap kali masalahnya datang (pelajaran 4.1).
+
+## Sambungan antar fase
+1. **Wajib.** Pilihan 5.2 ditulis Fase 5 dengan nama `front`, tetapi dibaca Fase 6 dengan nama `selamat`. Rinciannya di `5.2.md` nomor 1.
+2. Misi 6.1 dibuat dua kali: di `claude/busy-galileo-j4eild` dan di `claude/peaceful-fermi-dek7kz` (sesi desain, juga 6.2 dan 6.3). Pilih satu sebelum keduanya makin jauh.
+3. `tambahJatuh()` belum dipanggil di Fase 4 dan 5. Rinciannya di `5.2.md` nomor 3.
+
+## Keadaan
+| Misi | Commit yang diuji | Hasil |
+|---|---|---|
+| 4.1 | b0e602c | satu wajib |
+| 4.2 | b0e602c | satu wajib |
+| 4.3 | a10be5c | siap dimainkan |
+| 5.1 | 1f43f64 | dua wajib |
+| 5.2 | 0d8e95a | siap dimainkan, satu wajib di sambungan ke Fase 6 |
+| 6.0 | 1d3cf16 | menunggu gambar |
+| 6.1 | 1d3cf16 | dua wajib |
