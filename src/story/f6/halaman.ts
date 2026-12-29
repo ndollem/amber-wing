@@ -1,0 +1,41 @@
+// Isi cutscene teks Fase 6. Dialognya dari naskah (naskah.gen.ts); narasinya diringkas dari deskripsi skenario di docs/naskah/fase-6.md, tanpa fakta baru.
+import type { Halaman } from './adegan'
+
+export const HALAMAN: Record<string, Halaman[]> = {
+  '6.0-cermin': [
+    { l: 'hanggar', efek: ['hitung', 'hening'], n: ['Hanggar bawah Meridian, malam. Dari geladak masih terdengar musik pesta.', "The Meridian's lower hangar, night. Party music still drifts down from the deck."] },
+    { a: { }, s: { bayu: 206 }, n: ['Bangkai Cermin tergeletak di bawah satu lampu. Bayu masuk berlari, lalu berhenti.', 'The wreck of the Mirror lies under a single lamp. Bayu runs in, then stops.'] },
+    { s: { bayu: 134 }, efek: ['ketuk'], n: ['Dari dalam kokpit yang keemasan itu terdengar ketukan. Lemah. Tiga kali.', 'From inside the golden cockpit comes a knock. Faint. Three times.'] },
+    { tombol: ['Buka kokpit', 'Open the cockpit'] },
+    { a: { buka: 1.6 }, jeda: 2 },
+    { s: { raka: 1 }, n: ['Tutupnya terbuka seperti kelopak. Di leher pilotnya ada separuh syal merah yang kusam. Sobekannya cocok dengan kain di pergelangan Bayu.', "It opens like petals. Half of a faded red scarf hangs at the pilot's neck. Its torn edge matches the cloth on Bayu's wrist."] },
+    { n: ['Raka. Lebih kurus, pucat. Matanya menemukan kacamata tua itu, dan ia tersenyum.', 'Raka. Thinner, pale. His eyes find those old goggles, and he smiles.'] },
+    { c: '6.0-01' }, { s: { lutut: 1 }, c: '6.0-02' },
+    { s: { sekar: 176, layar: 1 }, n: ['Sekar menyambungkan bangkai itu ke layar. Ratusan rekaman panggilan. Semuanya ditandai cap merah yang sama: RAHASIA.', 'Sekar wires the wreck to a screen. Hundreds of recorded calls, every one stamped the same red word: CLASSIFIED.'] },
+    { n: ['Derau itu tersibak, dan yang keluar suara Raka, tertawa: "Karam, ini aku! Aku hidup! Jangan tembak dulu, ya, dengarkan!"', 'The static parts, and it is Raka\'s voice, laughing: "Karam, it\'s me! I\'m alive! Don\'t shoot, okay? Listen!"'] },
+    { c: '6.0-03' }, { s: { tim: 1 }, n: ['Cole, Hana, dan Zainab sudah berdiri di belakang mereka. Tidak ada yang tahu sejak kapan.', 'Cole, Hana and Zainab are standing behind them. No one knows for how long.'] },
+    { c: '6.0-04' }, { n: ['Zainab tidak bergerak sama sekali.', 'Zainab does not move at all.'] }, { s: { palka: 1 }, c: '6.0-05' },
+    { n: ['Bayu menoleh ke lubang palka di atas. Langit malam yang bersih. Tidak ada lagi yang memayungi.', 'Bayu looks up through the hatch. A clear night sky. Nothing is sheltering them anymore.'] },
+    { c: '6.0-06' }, { c: '6.0-07' }, { c: '6.0-07b' },
+    { n: ['Sekar memutar rekaman terakhir Dr. Leyla. "Bu bir soru. Bu bir soru!" Kali ini ia membuka kamus.', 'Sekar plays Dr. Leyla\'s last recording. "Bu bir soru. Bu bir soru!" This time she opens a dictionary.'] },
+    { c: '6.0-08' }, { l: 'gelap', n: ['Ibu kota. Selat. Lumbung dengan belasan cincin. Roll. Roll. Roll. Setiap kali kapal itu mundur sebentar, seperti menunduk.', 'The capital. The strait. The Granary and its dozen rings. Roll. Roll. Roll. Each time the ship drew back a moment, as if bowing.'] },
+    { l: 'hanggar', s: { bayu: 128, lutut: 1, buka: 1, raka: 1, sekar: 176, layar: 1, tim: 1, palka: 1 }, c: '6.0-09' }, { c: '6.0-10' }, { c: '6.0-11' },
+    { s: { sepatu: 1 }, n: ['Raka menutup mata. Sekar meletakkan sebuah sepatu anak di lantai, di bawah lampu. Cuma sebelah.', "Raka closes his eyes. Sekar sets a child's shoe on the floor, under the lamp. Just the one."] },
+    { c: '6.0-12' }, { efek: ['getar'], jeda: 1.6 }, { efek: ['rontok'], jeda: 3.6 },
+    { s: { tim: 2 }, n: ['Zainab membalikkan badan dan berjalan keluar. Langkahnya teratur sampai ke pintu. Lalu ia berlari.', 'Zainab turns and walks out. Her steps are even until the door. Then she runs.'] },
+    { s: { marsekal: 212 }, n: ['Marsekal Adiwangsa di ambang pintu, tanpa topi. Ia melihat meja itu, dan tongkatnya terlepas.', 'Marshal Adiwangsa in the doorway, bareheaded. He sees, and his cane falls.'] },
+    { s: { lutut: 0, bayu: 150 }, c: '6.0-13' }, { s: { marsekal: 90, berlutut: 1 }, n: ['Marsekal tidak membela diri. Ia berlutut di lantai yang basah. Ia mengulurkan tangan, dan tidak berani menyentuh.', 'The Marshal offers no defense. He kneels on the wet floor. He reaches out, and does not dare to touch.'] },
+    { c: '6.0-14' }, { n: ['Di atas mereka tergantung satu lampu dengan rantai sakelar. Tangannya yang tua meraih rantai itu.', 'Above them hangs a single lamp on a pull chain. His old hand reaches for it.'] },
+    { efek: ['lampu'], jeda: 4.4 }, { c: '6.0-15' }, { n: ['Raka tersenyum lebar. Ia meraba dada Bayu, menemukan lencana elang itu, dan menepuknya dua kali.', "Raka smiles wide. He feels for the eagle badge on Bayu's chest and pats it twice."] },
+    { s: { bayu: 128, lutut: 1 }, c: '6.0-16' }, { c: '6.0-17' }, { s: { kembang: 1 }, efek: ['kembang'], n: ['Tangannya terlepas. Di geladak, kembang api terakhir pesta itu meletus, dan orang-orang bersorak.', "His hand slips free. On deck, the party's last firework bursts, and people cheer."] },
+    { l: 'kain', n: ['Bayu menyambungkan kain merah di pergelangannya dengan separuh yang lain. Sobekan bertemu sobekan. Sehelai benang tertinggal di pergelangannya. Ia membiarkannya di sana.', 'Bayu ties the red cloth from his wrist to its other half. Torn edge to torn edge. One thread stays on his wrist. He leaves it there.'] },
+    { jeda: 1.8 }, { l: 'hanggar', s: { bayu: 140, buka: 1, sekar: 160, layar: 1 }, c: '6.0-18' }, { s: { bayu: 172 }, n: ['Bayu bangkit, dan menarik kacamatanya kembali ke tempatnya.', 'Bayu stands, and pulls his goggles back into place.'] }, { efek: ['muncul'], jeda: 3.4 },
+  ],
+  '6.1-tutup': [
+    { l: 'terapung', efek: ['hening'], n: ['Di atas ombak, senja. Sekar naik dari palka kecil, basah kuyup. Ia membawa radio kapal itu. Masih menyala.', "Over the waves, dusk. Sekar climbs from the little hatch, soaked. She carries the ship's radio. It still works."] },
+    { n: ['Lagu keroncong itu mengalun, dan putus di kata yang sama.', 'The old kroncong song plays, and breaks off at the same word.'] }, { c: '6.1-14' }, { n: ['Lagu itu berputar lagi dari awal. Lagi-lagi putus di tempat yang sama.', 'The song starts over. Again it breaks at the same place.'] }, { c: '6.1-14b' },
+    { n: ['Bayu tidak menjawab. Mulutnya bergerak sedikit, mengulang kalimat itu tanpa suara.', 'Bayu does not answer. His lips move, repeating the line without a sound.'] }, { c: '6.1-15' },
+    { n: ['Ia mencabut komponen pertama dari jetnya: radar, sebesar buah kelapa dan berpendar.', 'He pulls the first piece from his jet: the radar, the size of a coconut, and glowing.'] }, { tombol: ['Lepaskan radar', 'Let the radar go'] },
+    { a: { benih: 2.2 }, efek: ['benih1'], jeda: 2.4 }, { a: { akar: 3 }, n: ['Dari tempatnya menyentuh dasar, akar-akar emas menjalar ke segala arah. Di langit, tipis sekali, selembar benang emas muncul.', 'Where it touches the seabed, golden roots spread in every direction. In the sky, very faint, a single golden thread appears.'] },
+  ],
+}

@@ -1,0 +1,42 @@
+/* Fase 6: HUD yang terbalik. "Diselamatkan" menggantikan "Musuh jatuh", dan lima komponen damar padam satu per satu */
+.mode-cerita.ms-f6.ms-fly #ms-hud.on { visibility: hidden } .mode-cerita.ms-f6.ms-fly #hp { display: none }
+.f6-kiri { position: absolute; left: 12px; top: 8px; display: grid; gap: 5px; justify-items: start; text-shadow: 1px 1px #1c1e39, -1px -1px #1c1e39, 1px -1px #1c1e39, -1px 1px #1c1e39 }
+.f6-hitung { display: flex; gap: 8px; align-items: baseline; font-size: 14px; font-weight: 700 }
+.f6-hitung b { font-size: 24px; line-height: 1; color: #ffd766; display: inline-block } .f6-hitung.naik b { animation: f6-naik .5s }
+@keyframes f6-naik { 40% { transform: scale(1.7); color: #fff } }
+.f6-baris { display: flex; gap: 8px; align-items: center; height: 14px }
+.f6-perisai { display: flex; gap: 2px } .f6-perisai i { width: 11px; height: 9px; border: 1px solid #f6e7d8; background: #1c1e3990 } .f6-perisai i.on { background: #5fe39a }
+.f6-deret { display: flex; gap: 4px } .f6-deret i { width: 14px; height: 14px; display: block; box-sizing: border-box } .f6-deret svg { display: block; width: 14px; height: 14px; fill: #ffb03a; filter: drop-shadow(1px 1px #1c1e39) }
+.f6-deret .tanam svg { fill: #8ff5bb } .f6-deret .baru { animation: f6-tanam 1.8s both }
+@keyframes f6-tanam { 0% { transform: none } 30% { transform: translateY(-6px) scale(1.7) } 60% { opacity: 0; transform: translateY(40px) } 61% { transform: none } 100% { opacity: 1 } }
+.f6-tugas { display: grid; gap: 4px; padding: 4px 9px 5px; background: #1c1e39d9; border-left: 4px solid #ffd766; font-size: 12px; min-width: 128px; text-shadow: none }
+.f6-tugas > b { font-size: 14px; color: #ffd766 } .f6-tugas > small { font-size: 12px }
+.f6-bar { position: relative; height: 16px; box-sizing: border-box; border: 2px solid #f6e7d8; background: linear-gradient(90deg, var(--warna, #d9822a) var(--k, 0%), #1c1e39 var(--k, 0%)) }
+.f6-bar span { position: absolute; left: 5px; top: 0; line-height: 12px; font-size: 11px; font-weight: 700; white-space: nowrap; text-shadow: 1px 1px #1c1e39, -1px -1px #1c1e39, 1px -1px #1c1e39 } .f6-bar.hot { border-color: #ff4326; box-shadow: 0 0 0 2px #ff432680 }
+.f6-kiri canvas.f6-radar { position: static; width: 78px; height: 78px; image-rendering: pixelated }
+.f6-kiri [hidden], .f6-tugas [hidden] { display: none !important }
+.ms-f6 .ms-lamp { bottom: 60px; min-width: 104px } .ms-f6 .ms-lamp.now { background: #2fae6a; border-color: #b8ffd6; color: #fff }
+.mode-cerita.ms-f6.ms-fly #msg { top: auto; bottom: 14px; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 380px); padding: 4px 14px; font-size: 19px; background: #1c1e39e0 } .mode-cerita.ms-f6.ms-fly #msg:empty { display: none }
+.mode-cerita.ms-f6.ms-film.ms-fly :is(#fire, #missile, #msg) { display: none } .ms-f6.ms-film #ms-world > :not(.f6-putih) { visibility: hidden }
+/* jet yang jatuh, dan jawabannya */
+.f6-tanya { position: absolute; left: 0; top: 0; width: 62px; height: 62px; box-sizing: border-box; border: 3px solid #ffd766; outline: 1px solid #1c1e39; will-change: transform }
+.f6-tanya b { position: absolute; left: 50%; top: 100%; transform: translate(-50%, 10px); padding: 1px 7px; font-size: 14px; white-space: nowrap; background: #1c1e39e0; color: #ffd766 }
+.f6-tanya u { position: absolute; left: -3px; bottom: -11px; width: 62px; height: 7px; background: linear-gradient(90deg, #ffd766 var(--k, 0%), #1c1e39c0 var(--k, 0%)) }
+.f6-tanya.ya { border-color: #5fe39a } .f6-tanya.ya b { background: #2fae6a; color: #fff } .f6-tanya.tidak { border-color: #b9b8c8; border-style: dashed } .f6-tanya.tidak b { color: #e8e6f0 } .f6-tanya.tidak u, .f6-tanya[hidden] { display: none }
+.f6-jatuh { position: absolute; left: 0; top: 0; padding: 1px 6px; font-size: 14px; font-weight: 700; white-space: nowrap; color: #1c1e39; background: #ffd766; border: 2px solid #1c1e39; margin-top: -40px; will-change: transform } .f6-jatuh.gawat { background: #ff4326; color: #fff; animation: ms-blinkbg .4s steps(2) infinite } .f6-jatuh.edge { margin-top: 0 } .f6-jatuh[hidden] { display: none }
+.f6-jatuh.edge[data-side=kiri]::before { content: '◀ ' } .f6-jatuh.edge[data-side=kanan]::after { content: ' ▶' }
+.f6-kawan { background: #8ff5bb } .f6-musuh { background: #ff8a5c }
+.f6-putih { position: absolute; inset: 0; background: #fff; opacity: 0 }
+.f6-kamera { position: absolute; right: 12px; top: 70px; width: 208px; padding: 3px; box-sizing: border-box; background: #0d1c22; border: 2px solid #7fdc9a } .f6-kamera canvas { position: static; display: block; width: 100%; image-rendering: pixelated } .f6-kamera span { position: absolute; left: 7px; top: 4px; font-size: 11px; color: #7fdc9a; text-shadow: 1px 1px #0d1c22 } .f6-kamera[hidden] { display: none }
+/* cutscene teks Fase 6 */
+.f6-adegan { position: absolute; inset: 0; background: #0d0c18; overflow: hidden } .f6-adegan canvas { position: absolute; left: 0; top: -13%; width: 100%; height: 100%; image-rendering: pixelated }
+.f6-adegan .kata { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); width: min(720px, 92vw); min-height: 70px; padding: 10px 16px 12px; box-sizing: border-box; background: #0d0c18d0; animation: cs-in .25s } .f6-adegan .kata b { font-size: 15px } .f6-adegan .kata p { margin: 3px 0 0; font-size: 18px; line-height: 1.4 } .f6-adegan .kata.narasi { text-align: center } .f6-adegan .kata.narasi p { color: #d8cfe0; font-size: 17px }
+.f6-adegan .sudut { position: absolute; left: 104px; top: 18px; font-size: 16px; font-weight: 700; text-shadow: 1px 1px #0d0c18; display: grid; gap: 6px } .f6-adegan .sudut span { display: inline-block; white-space: pre } .f6-adegan .sudut .rontok { animation: f6-rontok 1.6s cubic-bezier(.5, 0, .9, .6) both } .f6-adegan .sudut .getar { animation: f6-getar .12s infinite }
+@keyframes f6-rontok { to { transform: translateY(110vh) rotate(var(--p, 40deg)) } } @keyframes f6-getar { 50% { transform: translate(1px, -2px) } }
+.f6-adegan button.besar { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); min-width: 220px; min-height: 64px; padding: 8px 26px; font-size: 24px; font-weight: 700; background: #2fae6a; color: #fff; z-index: 2 } .f6-adegan button.besar.siap { background: #ffb03a; color: #1c1e39; border-color: #fff0c8 }
+.f6-adegan .lanjut { position: absolute; right: 16px; bottom: 6px; margin: 0; font-size: 12px; color: #cfc4d6 }
+.f6-kilas { position: absolute; inset: 0; pointer-events: none; opacity: 0 }
+@media (prefers-reduced-motion: reduce) { .f6-hitung.naik b, .f6-jatuh.gawat { animation: none } }
+@media (max-height: 330px) { .f6-kiri canvas.f6-radar { width: 62px; height: 62px } .f6-kiri { gap: 3px } .f6-adegan .kata { bottom: 14px } .f6-adegan .kata p { font-size: 16px } }
+/* halaman Fase 6 yang terpisah: keputusan dari fase sebelumnya */
+.f6-dulu { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; font-size: 13px } #ms-screen .f6-dulu button { min-height: 40px; padding: 4px 10px; font-size: 13px } #ms-screen .f6-dulu button[aria-pressed=true] { background: #ffd766; color: #1c1e39; border-color: #ffd766; font-weight: 700 }

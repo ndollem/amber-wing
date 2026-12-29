@@ -12,12 +12,13 @@ export const WHO: Record<string, { id: string; en: string; color: string }> = {
   LARAS: { id: 'Kapten Laras', en: 'Captain Laras', color: '#f3b27a' },
   ZAINAB: { id: 'Zainab', en: 'Zainab', color: '#ffd766' }, COLE: { id: 'Cole', en: 'Cole', color: '#6fb0dc' }, MATEO: { id: 'Mateo', en: 'Mateo', color: '#ff9a55' }, HANA: { id: 'Hana', en: 'Hana', color: '#f6e7d8' },
   SOLHEIM: { id: 'Direktur Solheim', en: 'Director Solheim', color: '#b9b8c8' },
+  PENGEJAR: { id: 'Pengejar', en: 'Pursuer', color: '#ff8a5c' }, ROSA: { id: 'Rosa', en: 'Rosa', color: '#ff9a55' },
   IBU: { id: 'Ibu', en: 'Mother', color: '#f3b27a' }, ANAK: { id: 'Anak', en: 'Child', color: '#ffd766' }, LAGU: { id: 'Lagu di radio', en: 'Song on the radio', color: '#c9b8d8' },
 }
 /** satu baris naskah dalam bahasa sekarang, sudah dipecah per subtitle */
 export function read(code: Code) {
   const [who, id, en] = LINES[code], lang = currentLang(), w = WHO[who] ?? { id: who, en: who, color: '#efe2c4' }
-  return { name: w[lang], color: w.color, parts: (lang === 'id' ? id : en).split('//').map(s => s.trim()) }
+  return { name: w[lang], color: w.color, parts: (lang === 'id' ? id : en).split('//').map(s => s.replace(/\*/g, '').trim()) }
 }
 /** lama satu subtitle di layar, cukup untuk dibaca sambil terbang */
 export const readTime = (text: string) => Math.max(1.9, 1 + text.length * 0.052)
@@ -38,6 +39,8 @@ export function makeRadio(box: HTMLElement) {
     hold: false,
     /** true = tidak ada baris yang dibuang karena menunggu terlalu lama */
     patient: false,
+    /** baris yang sedang tampil */
+    get kini() { return now?.code ?? null },
     get busy() { return !!now || queue.length > 0 },
     /** soon: penting sekarang juga, buang yang sedang antre */
     say(codes: Code[], soon = false) { if (soon) { queue = []; if (now) { now.left = Math.min(now.left, 0.25); now.cut = true } wait = 0 } queue.push(...codes.map(code => ({ code, age: 0 }))) },

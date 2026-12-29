@@ -13,8 +13,9 @@ import { load as loadM33 } from './m33/main'
 import { load as loadM34 } from './m34/main'
 import { load as loadM35 } from './m35/main'
 import { load as loadM36 } from './m36/main'
+import { load as loadM61 } from './m61/main'
 import { load as loadUji } from './m33/uji'
-import { DI_FASE3 } from '../halaman'
+import { DI_FASE3, DI_FASE6 } from '../halaman'
 import type { Key } from '../i18n'
 import type { Level } from '../difficulty'
 import { progress } from './save'
@@ -23,7 +24,7 @@ import { load as loadM12 } from './m12/main'
 import type { Code } from './naskah.gen'
 import type { Radio } from './radio'
 
-export type MissionId = '1.1' | '1.2' | '1.3' | '1.4' | '1.5' | '2.1' | '2.2' | '2.3' | '2.4' | '3.1' | '3.2' | '3.3' | '3.4' | '3.5' | '3.6' | '3.3-uji'
+export type MissionId = '1.1' | '1.2' | '1.3' | '1.4' | '1.5' | '2.1' | '2.2' | '2.3' | '2.4' | '3.1' | '3.2' | '3.3' | '3.4' | '3.5' | '3.6' | '6.1' | '6.2' | '6.3' | '6.4' | '6.5' | '3.3-uji'
 /** hasil misi yang tamat. stars[0] selalu true */
 export interface Outcome { /** kosong = lama misinya selalu sama */ time?: number; rank?: number; stars: [boolean, boolean, boolean]; /** misi tanpa bintang: peta hasil 3.4 */ peta?: Sektor34[] }
 /** satu sektor di peta hasil 3.4. gosong = keadaan sebenarnya; lapor = angka yang dilaporkan */
@@ -55,15 +56,16 @@ export const MISSIONS: Mission[] = [
   { id: '1.4', load: loadM14, seamless: true }, { id: '1.5', load: loadM15, seamless: true, secret: true },
   { id: '2.1', load: loadM21, seamless: true }, { id: '2.2', load: loadM22, seamless: true }, { id: '2.3', load: loadM23, seamless: true }, { id: '2.4', load: loadM24, seamless: true, secret: true, parts: 3 },
   { id: '3.1', load: loadM31, seamless: true }, { id: '3.2', load: loadM32, seamless: true }, { id: '3.3', load: loadM33, seamless: true }, { id: '3.4', load: loadM34, seamless: true, polos: true }, { id: '3.5', load: loadM35, seamless: true, latihan: true }, { id: '3.6', load: loadM36, seamless: true },
+  { id: '6.1', load: loadM61, seamless: true }, { id: '6.2', seamless: true }, { id: '6.3', seamless: true }, { id: '6.4', seamless: true }, { id: '6.5', seamless: true, polos: true },
 ]
 /** tempat mencoba Alap Mk II dan close-up pesawat, tampil di daftar misi selama masa uji. Di luar MISSIONS, jadi tidak ikut urutan cerita */
 export const UJI: Mission[] = [{ id: '3.3-uji', load: loadUji, uji: { adegan: [{ id: '3.1-jet', nama: 'uji.jet' }, { id: '3.3-alap', nama: 'uji.alap' }] } }]
 /** misi pertama yang belum tamat */
-export const nextMission = () => MISSIONS.find(m => m.load && (!DI_FASE3 || phaseOf(m.id) === '3') && !progress(m.id)) ?? null
-export const phaseOf = (id: MissionId) => id[0] as '1' | '2' | '3'
+export const nextMission = () => MISSIONS.find(m => m.load && (!DI_FASE3 || phaseOf(m.id) === '3') && (!DI_FASE6 || phaseOf(m.id) === '6') && !progress(m.id)) ?? null
+export const phaseOf = (id: MissionId) => id[0] as '1' | '2' | '3' | '6'
 /** masa uji: semua misi bisa dibuka tanpa menamatkan misi sebelumnya. Kembalikan ke false sebelum rilis */
 export const OPEN_ALL = true
 /** adegan yang menyusul pembuka sebelum terbang, berurutan. 3.1: pilotnya dikenalkan di pembuka, lalu close-up jet mereka, lalu tenda pengarahan. 3.3: close-up Alap Mk II tepat sebelum terbang */
 export const AFTER: Partial<Record<MissionId, string[]>> = { '3.1': ['3.1-jet', '3.1-tenda'], '3.3': ['3.3-alap'] }
 /** cutscene yang diputar sebelum pembuka misi, sekali saja. 3.0-surat menyambung Fase 2 ke Fase 3, dan ikut di tombol Tonton pembuka 3.1; Prolog punya tombolnya sendiri */
-export const BEFORE: Partial<Record<MissionId, string>> = { '1.1': '0-prolog', '3.1': '3.0-surat' }
+export const BEFORE: Partial<Record<MissionId, string>> = { '1.1': '0-prolog', '3.1': '3.0-surat', '6.1': '6.0-cermin' }

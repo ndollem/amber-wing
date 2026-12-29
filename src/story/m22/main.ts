@@ -14,6 +14,7 @@ import { heightAt } from '../../world'
 import { inMirror, makeMirror } from '../mirror'
 import type { MissionHost, MissionStage } from '../missions'
 import { PipitEngine } from '../pipit'
+import { tambahJatuh } from '../save'
 import { makeRig } from '../rig'
 import { Airlift, MISSILES } from './airlift'
 import { CRATER, LONG, RIM, barren, caldera } from './caldera'
@@ -46,7 +47,7 @@ export function load(host: MissionHost): MissionStage | null {
   function missile() { if (mode !== 'main' || rig!.paused) return; if (!lift.fire()) beep(220, 0.1, 0.04) }
   lift.on = {
     wave: (n, count, at) => { from.copy(at); arrive = 5.5; beep(392, 0.25, 0.05, 523); msg(t('m22.wave', { n: count }), false, 2.4); if (n === 0) say(['2.2-06']); if (n === 1) say(['2.2-08', '2.2-09']) },
-    down: (e, by) => { view.shatter(e); fx.air(e.pos.x, e.pos.y, e.pos.z); boom('air', [e.pos.x, e.pos.y, e.pos.z]); if (by === 'togar') say(['2.2-07']); else { msg(t('m22.down'), true, 1); buzz(40) } },
+    down: (e, by) => { tambahJatuh(); view.shatter(e); fx.air(e.pos.x, e.pos.y, e.pos.z); boom('air', [e.pos.x, e.pos.y, e.pos.z]); if (by === 'togar') say(['2.2-07']); else { msg(t('m22.down'), true, 1); buzz(40) } },
     lure: n => { beep(660 + n * 90, 0.14, 0.05, 990 + n * 90); msg(t(n > 1 ? 'm22.lureN' : 'm22.lure', { n }), true, 1.8); buzz(30) },
     fire: () => { beepT = 0; inside = false; beep(392, 0.4, 0.05, 523) },
     dodge: () => { flyby(); beep(880, 0.16, 0.05, 1760); buzz(30); rig.shake = Math.max(rig.shake, 0.25) },

@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { COMMON, FRAG, c, isNight, sunShown, type Uniforms } from './glsl'
+import { COMMON, FRAG, c, cincinMatahari, hot, isNight, sunShown, type Uniforms } from './glsl'
 import { rng } from './world'
 
 export function makeSky(scene: THREE.Scene, uniforms: Uniforms) {
@@ -11,7 +11,7 @@ export function makeSky(scene: THREE.Scene, uniforms: Uniforms) {
     in vec3 d; out vec4 o;
     void main(){
       vec3 v = normalize(d);
-      vec3 col = skyBase(v);
+      vec3 col = skyBase(v), cincin = vec3(-1.0);
       float s = dot(normalize(v.xz + 1e-5), normalize(SUN.xz)) * 0.5 + 0.5;
       // matahari besar, separuh bawah lebih hangat dan bergaris
       vec3 rt = normalize(cross(SUN, vec3(0,1,0))), up = cross(rt, SUN);
@@ -22,6 +22,9 @@ export function makeSky(scene: THREE.Scene, uniforms: Uniforms) {
         col = q.y > -0.12 ? ${c('#fdf4dd')} : ${c('#fce3a6')};
         if (q.y < -0.3 && fract(q.y * 7.0) < (-q.y - 0.2) * 0.8) col = ${c('#f9d080')};
       }
+${cincinMatahari() ? /* glsl */ `
+      // cincin di sekeliling matahari: garis yang sama dengan yang selama ini mengecil di sekeliling jet
+      if (front) { float w = 0.022 + fwidth(r) * 0.9, e = abs(r - ${cincinMatahari().toFixed(3)}); if (e < w) cincin = ${hot('#ff9a1f')}; else if (e < w * 2.1) cincin = ${hot('#ffe2a0')}; }` : ''}
       // cirrus: pita panjang tersapu angin, tepi tegas
       if (v.y > 0.015) {
         vec2 p = v.xz / (v.y + 0.16);
@@ -48,6 +51,7 @@ export function makeSky(scene: THREE.Scene, uniforms: Uniforms) {
         vec3 bank = ramp(warm, ${c('#a68bb4')}, ${c('#8b80ac')}, ${c('#9c8bb0')}, k * 2.0);
         col = mix(bank, col, smoothstep(0.04, 0.0, v.y) * 0.75);
       }
+      if (cincin.r >= 0.0) col = cincin;
       o = vec4(col${isNight() ? ' * vec3(0.5, 0.44, 0.42)' : ''}, 1.0);
     }`,
   }))

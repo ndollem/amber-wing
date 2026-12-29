@@ -4,6 +4,13 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Fase 6 dimulai: Pembuka Cermin dan misi 6.1 KM Teratai
+- Langit biru untuk pertama kalinya, dengan cincin di sekeliling matahari yang mengecil di tiap misi. Pohonnya tetap merah.
+- Pembuka 6.0 berupa cutscene teks bergambar: pemain sendiri yang membuka kokpit, angka "Musuh jatuh" miliknya rontok, dan "Diselamatkan: 0" muncul.
+- Misi 6.1: misil sekarang menyelamatkan. Badai matahari mematikan mesin para pengejar, dan pemain membungkus mereka sebelum menghantam laut, sesudah bertanya "Boleh?".
+- Misil manusia tanpa cincin: lampu dan nada saja. Lima komponen damar tampil di HUD, dan radar padam di akhir misi.
+- Musuh yang dijatuhkan di Fase 2 dan 3 sekarang dihitung, untuk pembuka 6.0.
+
 ### Perbaikan panel cutscene Fase 3
 - 3.0: Mayor Wulan di mejanya, kelima jet terlihat utuh, dan bola kertas di lantai ikut bergerak.
 - Pembuka 3.1: kelima jet terlihat utuh. Pembuka 3.2: tetes air lebih kecil. Penutup 3.5: jet Cole tanpa tanduk.
