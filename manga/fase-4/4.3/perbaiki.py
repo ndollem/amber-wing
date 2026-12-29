@@ -1,9 +1,22 @@
 #!/usr/bin/env python3
 """Halaman tokoh 4.3 yang sudah dibetulkan. Pakai: python3 manga/fase-4/4.3/perbaiki.py -> halaman-dekat-1-gabungan.png dan halaman-dekat-2-gabungan.png. Berkas asli CX tidak diubah.
-Halaman 1 memakai revisi 2 dari CX (panel kokpit berhadapan: pilotnya samar di balik pantulan kanopi)."""
+Panel kokpit berhadapan (dekat-1, panel 5) menggabungkan kaca dari revisi 1 dengan pilot dari gambar pertama CX, samar (pilihan pemilik game, 2026-12-30: helm samar)."""
 import os, sys; D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f'{D}/..')
 from perbaiki4 import *
-def satu(): return buka(f'{D}/halaman-dekat-1-revisi-2.png')
+KACA = [(830, 355), (832, 358), (860, 395), (900, 435), (950, 476), (1000, 502), (1050, 523), (1100, 538), (1150, 545), (1200, 547), (1250, 544), (1300, 536), (1350, 524), (1400, 509), (1450, 489), (1500, 466), (1516, 459), (1516, 355)]
+BADAN = [(950, 350), (957, 385), (976, 410), (980, 440), (984, 470), (998, 503), (1062, 500), (1080, 522), (1112, 545), (1290, 548), (1330, 530), (1400, 510), (1452, 490), (1456, 440), (1448, 405), (1478, 372), (1486, 350)]
+TANGAN = [(1258, 372), (1264, 366), (1278, 367), (1286, 378), (1294, 412), (1300, 440), (1302, 378), (1310, 369), (1324, 372), (1330, 400), (1334, 442), (1333, 396), (1340, 388), (1352, 390), (1357, 402), (1360, 440), (1367, 484), (1366, 512), (1350, 522), (1300, 531), (1276, 524), (1250, 508), (1224, 504), (1220, 494), (1226, 485), (1244, 482), (1270, 492), (1277, 484), (1262, 455), (1246, 428), (1230, 408), (1230, 396), (1240, 392), (1252, 398), (1270, 424), (1284, 448), (1272, 410)]
+def cermin5():
+    """panel 5: latar dan kacanya dari revisi 1, pilotnya dari gambar pertama CX (helm berkaca emas, telapak tangan, kain merah), samar di baliknya. Mengembalikan latar, pilot, tangan, dan awan yang lewat di depannya"""
+    a, r = buka(f'{D}/halaman-dekat-1.png'), buka(f'{D}/halaman-dekat-1-revisi-1.png'); kaca = daerah(KACA) & (YY > 356)
+    lama = gemuk(daerah([(1112, 355), (1262, 355), (1210, 410), (1190, 440), (1182, 470), (1120, 470), (1112, 420)]), 2) & kaca; w = kaca & daerah([(1030, 420), (1110, 400), (1112, 470), (1190, 480), (1200, 430), (1290, 380), (1300, 420), (1180, 500), (1060, 480)]) & ~lama & (r[..., 1] < 142); r = isi_bintik(r, lama, w, 12, w)   # sosok kecil di revisi 1 dihapus
+    f = a.astype(float); l = f.mean(2); jenuh = np.ptp(a.astype(int), 2) > 62; coklat = np.stack([np.interp(l, [16, 50, 80, 120, 170], v) for v in ((44, 86, 122, 170, 226), (22, 44, 66, 104, 156), (34, 44, 54, 70, 104))], -1); h = np.where(jenuh[..., None], f * (1., .90, .82), coklat); merah = (f[..., 0] > f[..., 1] * 2.) & (f[..., 0] > 90) & (f[..., 2] > 40) & daerah([(1130, 415), (1212, 415), (1212, 560), (1130, 560)]); h[merah] = np.stack([np.interp(l, [40, 80, 130], v) for v in ((104, 158, 196), (22, 40, 74), (34, 46, 70))], -1)[merah]; h = np.clip(h, 0, 255).astype(np.uint8)
+    b = daerah(BADAN) & kaca; helm = daerah([(1012, 350), (1012, 400), (1026, 440), (1050, 480), (1080, 504), (1110, 512), (1150, 502), (1180, 470), (1196, 420), (1192, 380), (1186, 350)]); b &= helm | ~((a[..., 0].astype(int) > 215) & (a[..., 1] > 130)); t = daerah(TANGAN) & kaca; g_ = gemuk(t, 3) & b; bju = b & ~gemuk(t, 6) & daerah([(1210, 400), (1400, 360), (1400, 500), (1210, 470)]) & (l < 90); badan = isi_bintik(h, g_, bju, 12, bju); awan = kaca & (r[..., 1] > 168) & (r[..., 0] > 225); hw = r.astype(float); z = awan & b; hw[z] = hw[z] * .25 + np.array((255, 184, 112)) * .75; return r, badan, b, h, t, awan, hw.astype(np.uint8)
+AP, AT, AA = .64, .74, .56   # terlihatnya pilot, tangannya, dan awan di depannya
+def satu():
+    a = buka(f'{D}/halaman-dekat-1.png'); p5 = daerah([(688, 352), (1526, 352), (1526, 662), (604, 662)]); r, badan, b, h, t, awan, hw = cermin5(); q = r.astype(float)
+    for w, m, k in ((badan, b, AP), (h, t, AT), (hw, awan, AA)): q[m] = q[m] * (1 - k) + w[m] * k
+    a[p5] = np.clip(q, 0, 255).astype(np.uint8)[p5]; return a
 def dua():
     a = buka(f'{D}/halaman-dekat-2.png'); asal = a.copy()
     # panel 4: pantulan Marsekal belum bertopi. Topinya menjadi kaca gelap, lalu rambut dan dahinya diteruskan dengan nada yang sama redupnya

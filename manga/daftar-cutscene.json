@@ -21487,11 +21487,19 @@
    ],
    "gambar": [
     {
+     "berkas": "manga/fase-4/4.3/lapisan/D5-L-awan.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-4/4.3/lapisan/D5-L-latar.png",
      "ada": true
     },
     {
-     "berkas": "manga/fase-4/4.3/lapisan/D5-L-z1.png",
+     "berkas": "manga/fase-4/4.3/lapisan/D5-L-pilot.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/D5-L-tangan.png",
      "ada": true
     },
     {
@@ -21804,10 +21812,6 @@
     },
     {
      "berkas": "manga/fase-4/4.3/lapisan/peta-D5-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-4/4.3/lapisan/peta-D5-L-z1.png",
      "ada": true
     },
     {
