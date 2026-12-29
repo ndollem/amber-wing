@@ -1,5 +1,5 @@
 # Panel manga dari model 3D
-Cara campuran, disetujui pemilik game 2026-12-29: 3D untuk jet, tempat, benda, dan adegan lebar; tokoh dari dekat selalu dari CX.
+Cara campuran, disetujui pemilik game 2026-12-29: 3D untuk jet, tempat, benda, dan adegan lebar; tokoh dari dekat selalu dari CX. Diubah pemilik game di hari yang sama: 29 panel yang berisi orang, benda, atau ruangan juga dari CX (`manga/fase-4/benda/`). Yang tetap 3D: pesawat, langit, dan pemandangan luas. Panel 3D lamanya disimpan dan dipakai sampai gambar CX-nya datang.
 
 - `gaya.py`: gaya CX untuk panel 3D. Dirender setengah ukuran, dither, garis luar satu piksel besar, lalu dibesarkan tepat dua kali. Ada juga pelukis langit dan awan.
 - `orang.py`: tokoh kecil untuk adegan lebar.

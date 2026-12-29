@@ -1,0 +1,85 @@
+Amber Wing, Amber Wing, Fase 4, misi 4.2 sampai 4.6, panel orang, benda, dan ruangan (4.2 dan 4.3): halaman 1 dari 4, "Kursi kosong dan sakelar", 9 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-4/benda/halaman-benda-1.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-4/4.2/halaman-dekat-2-gabungan.png : GAYA GAMBAR, dan BAYU serta SEKAR di panel 7 dan 8.
+- manga/fase-4/4.2/halaman-dekat-1-gabungan.png : HELM dengan lampu minyak di panel 2, dan MATEO di panel 4. Sisanya tidak dipakai.
+- manga/fase-2/2.2/halaman-ikan-gabungan.png : SEPATU SEKAR dan kertas terlipat di panel 8. Sisanya tidak dipakai.
+- manga/desain/zainab-cole.png : ZAINAB (kiri) dan COLE (kanan). Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
+- manga/desain/mateo-hana-solheim.png : MATEO dan HANA. Solheim tidak dipakai.
+- manga/desain/wulan-marsekal.png : MARSEKAL ADIWANGSA, separuh kanan. Mayor Wulan tidak dipakai.
+- manga/fase-4/benda/tata-letak-benda-1.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- SKY: warm amber and cream in every panel, by day and by dusk; at night dull violet-brown. Never blue, not even the snow: snow is cream with soft violet shadows. Trees and bushes are always in reds, rust and dark violet.
+- NO AIRCRAFT AT ALL: never draw an aircraft, a missile or any part of one, not even small or in the distance, except where a panel explicitly asks for a cockpit seen from inside. They are added later. Where a panel says EMPTY STAGE, that area stays completely free: only the calm background described there, in full detail, with correct light and floor, and nothing hinting that something is missing. No outline, no shadow, no placeholder.
+- BODIES: natural adult proportions in every panel. The head is one seventh to one eighth of the body height; the shoulders are two and a half heads wide; a hand is as long as the face from chin to hairline. Neck, shoulders and both arms join naturally. Wrists are straight continuations of the forearm, never bent back or twisted; each hand has the thumb on the correct side. Two people side by side stand at the same scale.
+- NAMED OBJECTS: every object named in a panel is there, whole, and only as often as the text says.
+- DIFFERENT PLACES: the panels of this page come from different scenes. Each has its own light and its own place, exactly as its text says; nothing from one panel appears in another. All of them share one drawing style: that of the attached manga page.
+- OBJECTS are drawn with the same care as faces: real weight, worn edges, warm rim light, soft shadow on what they lie on. Nothing looks like plastic or a toy.
+- Panels 1 to 5 are aboard the Meridian, panels 6 to 9 in the Marshal's room.
+- ABOARD THE MERIDIAN: plain steel rooms painted dull violet-grey, low ceilings, warm round lamps, night outside, rain on the hull.
+- THE HELMET of the youngest: a plain light grey flight helmet with one small amber oil lamp painted by hand on its side, a little crooked, brush strokes visible. No lettering.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap, the LEFT side of the picture when he faces us. SEKAR has none. IMPORTANT: draw the box on BAYU'S cap in EVERY panel where his head is visible.
+- TRANSLATOR SIDE: always the person's own RIGHT ear. When a face is turned so that only the LEFT ear is visible, there is no box. Nobody ever has two.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, a small golden eagle-wing pin on his chest, a strip of red cloth tied around his LEFT wrist. The collar of his uniform is open over a bare neck: NO scarf, nothing around the neck. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- BAYU TODAY: he wears thin plain brown leather flying gloves. On the back of each glove runs one single hair-thin amber line, like a crack in old glaze. It is small and does not glow. Nobody looks at it.
+- MATEO: exactly his sheet: short and round, moustache, faded orange knitted cap with ear flaps, canvas shoulder bag. TRANSLATOR on his RIGHT ear.
+- THE MARSHAL'S ROOM: a dark narrow office at night, one heavy desk, one small plain field computer with a hinged lid (THE MONITOR, always the same object), one old desk lamp with a round push switch on its foot, one door. Plain dark walls. The monitor light is COLD WHITE, never blue.
+- MARSHAL ADIWANGSA: exactly his sheet, the older man on the RIGHT half: peaked cap with a golden eagle, grey temples, violet uniform with dark red piping and gold cord. He is THINNER now: hollow cheeks, the collar a little too wide for his neck. A dark glove on his LEFT hand only; his RIGHT hand is bare, old, with clear knuckles. One black cane with a golden handle and a golden tip. He is Raka's father and stays controlled: the feeling is only in his eyes, his jaw and his hands.
+- THE MARSHAL ON THIS PAGE is BAREHEADED in every panel: grey hair, no cap on his head and no cap in the picture. His LEFT hand wears the dark glove, his RIGHT hand is bare and old.
+
+MOOD OF THIS PAGE: Quiet rooms after a loss: things left lying, chairs nobody takes; then one man alone in the dark with a small screen.
+
+PANEL 1 (left, top, slanted panel). HALF A LOAF. Camera at table height, extreme close-up, almost no tilt: half a round loaf on a plain steel table, the bite marks fresh, three crumbs, one empty tin cup on its side. One lamp from the RIGHT. Plain dark behind.
+MOVES: the swinging lamp light and the shadow of the bread; one drop of rain on a small round window behind.
+
+PANEL 2 (centre, top, slanted panel). SIX BEDS. Wide lens from the end of a narrow sleeping cabin, tilted 5 degrees: six steel beds in two rows of three run away from us, five of them with blankets still pushed back as if somebody had just got up, the sixth, nearest, folded exactly square. At the far end MATEO in his violet uniform, complete, seen from behind, bent over the next bed, cap in his back pocket, shoulders low. One lamp in the middle, plain walls.
+MOVES: MATEO, complete; the lamp; the cone of light on the floor.
+
+PANEL 3 (right, top, slanted panel). NOT FINISHED. Close from above, tilted 8 degrees: a second plain light grey helmet, exactly the shape of the one on the attached page, on a pillow; on its side a small oil lamp only half painted, the outline there, the flame still missing. A thin brush with dried amber paint lies beside it. Soft shadow of somebody we do not see falls over the blanket.
+MOVES: the shadow; the lamp light on the helmet.
+
+PANEL 4 (left, middle, slanted panel). TWO EMPTY CHAIRS. Perfectly symmetrical, no tilt, seen along a very long steel mess table: at the far end, small and exactly in the middle, BAYU sits facing us over an untouched bowl, head low, and on each side of him stands ONE empty chair. Farther along both sides sit others, backs and shoulders turned slightly away, clear gaps, all plain dark violet. One lamp above BAYU.
+MOVES: BAYU's head; steam from his bowl; the shoulders of the others.
+
+PANEL 5 (right, middle, slanted panel). IN HER SHOE. Camera flat on the floor under the table, extreme close-up: SEKAR's canvas sneaker with the white toe cap, complete to the ankle, and from its edge peeks ONE small folded corner of old paper. Beside it, a little behind, the toe of BAYU's patched boot. Nothing can be read on the paper.
+MOVES: the sneaker, heel lifting; the corner of paper; crumbs.
+
+PANEL 6 (right, middle, round panel). A KNOCK. Round panel, extreme close-up: a plain steel door knob, the thin line of light under and beside the door cut by the shadow of somebody standing outside.
+MOVES: the shadow; the door trembling with each knock.
+
+PANEL 7 (left, bottom, slanted panel). ALONE. Exactly symmetrical, from behind, no tilt: THE MARSHAL as a dark upright shape in a high-backed chair, bareheaded, grey hair with a thin cold white edge; in front of him, small and exactly in the middle, the bright monitor. The desk lamp is OFF. Everything else is black-violet.
+MOVES: his head; the cold light on the desk; dust in the beam.
+
+PANEL 8 (centre, bottom, slanted panel). HE PLAYS IT AGAIN. Extreme close-up of the small monitor, tilted 8 degrees, in grey and cold white: on the screen only an empty flat plain, a horizon and a pale sun. EMPTY STAGE: the whole picture on the screen. In the lower RIGHT corner the tip of an old bare thumb on a plain round button.
+MOVES: fine lines running over the screen; the thumb.
+
+PANEL 9 (right, bottom, slanted panel). LIGHT. High camera from the corner of the ceiling, wide lens, tilted 9 degrees: the whole small room, bright and warm in the light of the desk lamp: desk, chair, empty walls, one photograph lying FACE DOWN, and THE MARSHAL, complete, bent over the lamp, his large shadow on the wall. The lamp is ON.
+MOVES: his shadow; his arm; the photograph's edge glinting.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 9, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau ada pesawat di gambarnya, mata Bayu terlihat, rambut Zainab terlihat, ada tulisan, langitnya biru, pohonnya hijau, tangan atau proporsi badannya salah, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-4/benda/halaman-benda-1.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

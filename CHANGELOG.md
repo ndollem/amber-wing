@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Teks CX untuk 29 panel orang, benda, dan ruangan di 4.2 sampai 4.6 (`manga/fase-4/benda/`, empat gambar), menggantikan panel 3D-nya. Ekspresi Mamá Rosa di teks 4.6 dipertegas.
 - Misi 4.2: gambar tokoh dari CX dibetulkan (kotak penerjemah, gelang Zainab, tangan kiri Bayu, seragam Mateo) lalu digabung dan digerakkan bersama panel 3D, dengan narasi dua bahasa. Menunggu persetujuan.
 - Empat panel 3D dibetulkan: ujung tongkat Marsekal dan penarik tali balon (4.4), sepatu anak dan keping inti (4.5), serta bawah meja dan anjingnya (4.6). Perbandingannya di `banding-panel-*.png` tiap misi.
 - Misi 4.1: pembuka dan penutup disetujui pemilik game dan siap dipasang ke game.
