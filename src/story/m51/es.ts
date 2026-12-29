@@ -45,8 +45,8 @@ export class Es {
   /** ruang inti: letak dari pusat, laju, meteran 0..1 */ u = 0; w = 0; vu = 0; vw = 0; tahan = 0; dalam = false
   /** tinggi di atas dasar */ get rel() { return this.f.pos.y - lantai(this.s) }
   get out() { return LONG - this.s }
-  on: { bump?(): void; crash?(n: number): void; lanjut?(): void; atas?(): void; suar?(i: number): void; lewat?(i: number): void; tambah?(i: number, d: number): void; hutan?(): void; hewan?(): void; angkat?(): void; terangkat?(): void; keluar?(): void; runtuh?(r: Runtuhan): void; hantam?(r: Runtuhan): void; mulut?(): void; tembus?(bersih: boolean): void; habis?(): void; selesai?(): void; latih?(n: number): void; beres?(): void } = {}
-  /** kali kehabisan waktu: tiap kali mengulang diberi waktu lebih, supaya suar yang terlewat tidak membuat buntu */ telat = 0
+  on: { bump?(): void; lelah?(): void; crash?(n: number): void; lanjut?(): void; atas?(): void; suar?(i: number): void; lewat?(i: number): void; tambah?(i: number, d: number): void; hutan?(): void; hewan?(): void; angkat?(): void; terangkat?(): void; keluar?(): void; runtuh?(r: Runtuhan): void; hantam?(r: Runtuhan): void; mulut?(): void; tembus?(bersih: boolean): void; habis?(): void; selesai?(): void; latih?(n: number): void; beres?(): void } = {}
+  /** kali kehabisan waktu: tiap kali mengulang diberi waktu lebih, supaya suar yang terlewat tidak membuat buntu */ telat = 0; /** jatuh di seluruh misi, tidak dihapus saat mengulang */ jatuhSemua = 0; private tambahan = 0; /** detik paling lama kaitnya menunggu percakapan selesai */ tungguKata = 0; private miringT = 0; /** sayap baru lepas dari Miring karena ditahan terlalu lama */ lelah = 0
   private told = new Set<string>(); private heal = 0; private atasT = 0; private ulang = LONG; private dua = 0
   constructor(public level: Level) { this.reset() }
   get tune() { return ES[this.level] }
@@ -61,16 +61,17 @@ export class Es {
   /** from: 0 awal, 1 ruang inti, 2 jalan keluar. sisa = lanjut sesudah jatuh, dari suar terakhir */
   reset(level = this.level, from = 0, sisa = false) {
     this.level = level; const T = this.tune, f = (this.f = new Flight({ ...FRAME })); f.slot = f.sheer = true
-    this.t = this.safe = this.tilt = this.slow = this.lat = this.heal = this.atasT = this.u = this.w = this.vu = this.vw = this.tahan = 0; this.hold = this.brake = this.dalam = this.dibantu = false; this.hp = T.hp; this.latih = this.beres = 0
+    this.t = this.safe = this.tilt = this.slow = this.lat = this.heal = this.atasT = this.u = this.w = this.vu = this.vw = this.tahan = this.tungguKata = this.miringT = this.lelah = 0; this.hold = this.brake = this.dalam = this.dibantu = false; this.hp = T.hp; this.latih = this.beres = 0
     if (!sisa) { this.jatuh = 0; this.told.clear(); this.lewatSuar = SUAR.map(() => false); this.ulang = RUANG.s - 260 }
-    if (!from && !sisa) { this.time = this.hits = this.telat = 0; this.suar = SUAR.map(() => false); this.bersih = true } if (from === 2 && !sisa) { if (!this.time) this.suar = SUAR.map(() => true); this.bersih = true }
+    if (!from && !sisa) { this.time = this.hits = this.telat = this.jatuhSemua = this.tambahan = 0; this.suar = SUAR.map(() => false); this.bersih = true } if (from === 2 && !sisa) { if (!this.time) this.suar = SUAR.map(() => true); this.bersih = true }
     this.checkpoint = from; this.arah = from === 2 ? -1 : 1; this.s = from === 0 ? MULAI : from === 1 ? RUANG.s - 420 : this.ulang; this.phase = from === 2 ? 'keluar' : 'turun'
-    if (from === 2) { const perlu = this.s / T.keluar, nanti = SUAR.filter((q, i) => this.suar[i] && !this.lewatSuar[i] && q.s < this.s).length * T.suar; this.jam = sisa ? Math.max(this.jam, perlu * 1.12 - nanti + 5) : T.modal + Math.min(4, this.telat) * 6 }
+    if (from === 2) { const perlu = this.s / T.keluar, nanti = SUAR.filter((q, i) => this.suar[i] && !this.lewatSuar[i] && q.s < this.s).length * T.suar; this.jam = sisa ? Math.max(this.jam, perlu * 1.12 - nanti + 5) : T.modal + this.telat * 6; if (!sisa) this.tambahan = this.telat * 6 }
     this.runtuh = RUNTUH.map(r => new Runtuhan(LONG - r.u, r.j, [...(r.lat ?? [])], r.sisi ?? 1, T.tanda, T.bebas)); for (const r of this.runtuh) if (r.s > this.s - 60) r.t = this.arah < 0 ? 99 : -1
     const p = at(this.s), yaw = p.yaw + (this.arah < 0 ? Math.PI : 0); f.pos.set(p.x, lantai(this.s) + JELAJAH, p.z); f.yaw = this.road = yaw; f.speed = this.arah < 0 ? T.keluar : T.masuk
   }
   mulaiLatihan() { this.latih = 1; this.beres = 0; this.on.latih?.(1) }
   selesaiLatihan() { this.latih = 0; this.on.latih?.(0) }
+  /** sisa waktu tanpa tambahan dari mengulang, untuk bintang */ get sisaJujur() { return this.jam - this.tambahan }
   private belajar(dt: number) {
     if (!this.latih) return
     if (this.beres > 0) { if ((this.beres -= dt) <= 0) { this.beres = 0; this.dua = 0; if (this.latih === 3) this.selesaiLatihan(); else this.on.latih?.(++this.latih) } return }
@@ -94,9 +95,10 @@ export class Es {
   private terbang(dt: number, inp: Input) {
     const { f } = this, T = this.tune, keluar = this.arah < 0, c = this.celah; let x = inp.x, y = inp.y
     if (c < 74 && T.bantu && !this.hold) this.dibantu = true; else if (c > 900) this.dibantu = false
-    const miring = this.hold || this.dibantu, b = keluar ? this.bahaya : null, ragu = b && Math.abs(b.aman(this.lat).lat - this.lat) > 22 ? 1 : 0, want = this.brake ? 1 : inp.burner ? 0 : T.pelan * Math.max(ragu, c < 420 ? 1 : 0); this.slow = lerp(this.slow, want, damp(this.brake ? 6 : 2.5, dt)); this.tilt = lerp(this.tilt, miring ? 1 : 0, damp(miring ? 7 : 5, dt))
+    this.lelah = Math.max(0, this.lelah - dt); if (this.hold && !this.lelah && this.tilt > 0.6) { if ((this.miringT += dt) > 2.8) { this.miringT = 0; this.lelah = 1.4; this.on.lelah?.() } } else if (!this.hold) this.miringT = Math.max(0, this.miringT - 3 * dt)
+    const miring = (this.hold && !this.lelah) || this.dibantu, b = keluar ? this.bahaya : null, ragu = b && Math.abs(b.aman(this.lat).lat - this.lat) > 22 ? 1 : 0, want = this.brake ? 1 : inp.burner ? 0 : T.pelan * Math.max(ragu, c < 420 ? 1 : 0); this.slow = lerp(this.slow, want, damp(this.brake ? 6 : 2.5, dt)); this.tilt = lerp(this.tilt, miring ? 1 : 0, damp(miring ? 7 : 5, dt))
     const laju = keluar ? T.keluar : T.masuk; f.frame.cruise = laju * (1 - 0.4 * this.slow); f.frame.burner = keluar ? laju * 1.34 : laju * 1.15; f.frame.turn = FRAME.turn * (1 - 0.5 * this.tilt) * (1 + 0.22 * this.slow); if (this.slow > 0.3 && f.speed > f.frame.cruise) f.speed = lerp(f.speed, f.frame.cruise, damp(1.6, dt))
-    if (T.tuntun) f.yaw += wrap(this.road - f.yaw) * damp(T.tuntun * (1 - 0.7 * Math.abs(x)), dt)
+    const tuntun = keluar ? T.tuntun : Math.min(0.8, T.tuntun); if (tuntun) f.yaw += wrap(this.road - f.yaw) * damp(tuntun * (1 - 0.7 * Math.abs(x)), dt)
     // tanpa jari jet mencari tinggi yang nyaman; naik turunnya selalu diukur dari dasar retakan
     const s0 = this.s, rel = this.rel; if (Math.abs(y) < 0.08) y = clamp((rel - JELAJAH) / 90, -0.35, 0.35)
     f.step(dt, { ...inp, x, y, top: false }); const lebih = Math.max(0, rel - ANGIN_ATAS); if (this.s > 900 && lebih > 0) { f.pos.y -= Math.min(90, lebih * 3) * dt; f.pitch -= Math.min(0.9, lebih * 0.03) * dt }
@@ -119,10 +121,11 @@ export class Es {
   /** angin yang berputar di ruang inti: mendorong pelan, arahnya berganti */ get angin() { const T = this.tune, a = this.time * 0.9; return { u: T.angin * Math.sin(a) + T.angin * 0.4 * Math.sin(a * 2.3 + 1), w: T.angin * Math.cos(a * 0.7 + 2) } }
   /** melayang di atas inti: geser jari menggeser pesawat, dan harus tetap di dalam lingkaran sampai kailnya mengait */
   private angkat(dt: number, inp: Input) {
-    const { f } = this, T = this.tune, g = this.angin; f.sx = lerp(f.sx, inp.x, damp(8, dt)); f.sy = lerp(f.sy, inp.y, damp(8, dt)); const bantu = this.level === 'kadet' && Math.hypot(inp.x, inp.y) < 0.08 ? 0.5 : 0
+    const { f } = this, T = this.tune, g = this.angin; f.sx = lerp(f.sx, inp.x, damp(8, dt)); f.sy = lerp(f.sy, inp.y, damp(8, dt)); const bantu = this.level === 'kadet' && Math.hypot(inp.x, inp.y) < 0.08 && Math.hypot(this.u, this.w) > T.lingkar * 1.15 ? 0.16 : 0
     this.vu += (f.sx * 46 + g.u - this.vu * 1.5 - this.u * bantu) * dt; this.vw += (f.sy * 46 + g.w - this.vw * 1.5 - this.w * bantu) * dt; this.u = clamp(this.u + this.vu * dt, -90, 90); this.w = clamp(this.w + this.vw * dt, -90, 90)
     f.bank = lerp(f.bank, -clamp(this.vu / 60, -0.4, 0.4), damp(5, dt)); f.pitch = lerp(f.pitch, -clamp(-this.vw / 90, -0.3, 0.3), damp(5, dt)); this.tempatkan()
     this.dalam = Math.hypot(this.u, this.w) < T.lingkar; this.tahan = clamp(this.tahan + (this.dalam ? dt / T.tahan : -dt / (T.tahan * 1.6)), 0, 1)
+    if (this.tungguKata > 0 && this.tahan > 0.9) { this.tahan = 0.9; this.tungguKata -= dt }
     if (this.tahan >= 1) { this.phase = 'balik'; this.t = 0; this.on.terangkat?.() }
   }
 
@@ -144,10 +147,10 @@ export class Es {
   }
   /** setengah lebar yang terlihat sekarang */ get lebar() { return lerp(SAYAP, MIRING, this.tilt) }
   private dorong(k: number, dt: number, laju: number) { const m = laju * dt * k; this.f.pos.x += Math.cos(this.road) * m; this.f.pos.z -= Math.sin(this.road) * m; this.f.yaw -= k * 0.7 * dt; this.f.speed = Math.max(Math.min(this.f.speed, 80), this.f.speed - 50 * dt) }
-  private sakit(n: number) { this.heal = 0; if (this.safe) return; this.safe = 1.4; this.hits++; if (this.latih) { this.on.bump?.(); return } this.hp -= n; if (this.hp <= 0) { this.phase = 'jatuh'; this.t = 0; this.jatuh++; this.on.crash?.(this.jatuh) } else this.on.bump?.() }
+  private sakit(n: number) { this.heal = 0; if (this.safe) return; this.safe = 1.4; this.hits++; if (this.latih) { this.on.bump?.(); return } this.hp -= n; if (this.hp <= 0) { this.phase = 'jatuh'; this.t = 0; this.jatuh++; this.jatuhSemua++; this.on.crash?.(this.jatuh) } else this.on.bump?.() }
   private dinding(dt: number) {
     const { f } = this, T = this.tune, p = f.pos, w = this.lebar, rx = Math.cos(f.yaw), rz = -Math.sin(f.yaw); let push = 0
-    if (T.jaga) for (const k of [-1, 1]) for (const d of [18, 27, 36]) if (heightAt(p.x + rx * d * k, p.z + rz * d * k) > p.y - 3) { const m = T.jaga * (1.3 - d / 40) * dt; p.x -= rx * k * m; p.z -= rz * k * m; break }
+    const jaga = this.arah > 0 ? Math.max(8, T.jaga) : T.jaga; if (jaga) for (const k of [-1, 1]) for (const d of [18, 27, 36]) if (heightAt(p.x + rx * d * k, p.z + rz * d * k) > p.y - 3) { const m = jaga * (1.3 - d / 40) * dt; p.x -= rx * k * m; p.z -= rz * k * m; break }
     for (const k of [-1, 1]) if (heightAt(p.x + rx * w * k, p.z + rz * w * k) > p.y - 3) push -= k
     const nose = heightAt(p.x - Math.sin(f.yaw) * 16, p.z - Math.cos(f.yaw) * 16) > p.y - 2
     for (const r of this.runtuh) if (r.j === 'longsor' && r.t >= r.tanda && Math.abs(this.s - r.s) < UKUR.longsor.long / 2 && this.rel < UKUR.longsor.tinggi && this.lat * r.sisi + w > r.tepi()) { push = -r.sisi; if (!r.kena) { r.kena = true; this.sakit(1) } }

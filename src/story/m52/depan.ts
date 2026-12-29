@@ -45,7 +45,7 @@ export function loadFront(host: MissionHost, front: Front, pesawat: Pesawat): Mi
     latih, beres, celah: n => { if (n < 3 && !terjun.latih) msg(t(n === 2 ? 'm52.panjang' : 'm52.celah'), false, 4.5); beep(392, 0.25, 0.05, 523); if (n === 2) host.part(1) }, maju: () => { beep(660, 0.12, 0.05, 990); if (!terjun.latih) msg(t('m52.maju'), true, 1.8) }, sampai: n => { beep(880, 0.16, 0.05, 1320); if (n < 3) msg(t('m52.sembunyi'), true, 2) },
     tipis: () => msg(t('m52.tipis'), false, 3), terlihat: () => { msg(t('m52.terlihat'), false, 2.6); beep(988, 0.3, 0.05, 700) }, kabin: () => { beep(262, 0.9, 0.05, 131); rig.shake = 0.5; msg(t('m52.kabin'), false, 2.4) },
     tumpah: () => { const a = atN(RETAK.s, RETAK.lat); vJ!.retak(p.set(a.x, RETAK.y, a.z)); boom('land', [a.x, 100, a.z]); gemuruh = 1; rig.shake = 1; buzz([90, 40, 200]); msg(t('m52.tumpah'), true, 4) }, besar: () => { host.part(2); host.scene.warm('5.2-tutup'); msg(t('m52.halang'), false, 5); beep(98, 1.8, 0.07, 60) }, jangkar: n => msg(t('m52.jangkar', { n }), true, 2),
-    banjir: () => { say(['5.2-08'], true); hud.classList.remove('on'); gemuruh = 1; rig.shake = 1; buzz([200, 60, 300]); const a = atN(HALANG.s, 200); boom('land', [a.x, 220, a.z]) }, hantam: () => { boom('kill', [run.f.pos.x, 80, run.f.pos.z]); boom('water', [run.f.pos.x, 40, run.f.pos.z]); fx.kill(terjun.kapal); rig.shake = 1 }, selesai: tamat, gagal: berhenti, atas: () => msg(t('m52.atasJ'), false, 2.2),
+    banjir: () => { if (utuh()) say(['5.2-08'], true); else radio.clear(); hud.classList.remove('on'); gemuruh = 1; rig.shake = 1; buzz([200, 60, 300]); const a = atN(HALANG.s, 200); boom('land', [a.x, 220, a.z]) }, hantam: () => { boom('kill', [run.f.pos.x, 80, run.f.pos.z]); boom('water', [run.f.pos.x, 40, run.f.pos.z]); fx.kill(terjun.kapal); rig.shake = 1 }, selesai: tamat, gagal: berhenti, atas: () => msg(t('m52.atasJ'), false, 2.2),
   }
   const launch3 = () => { for (let i = 0; i < 3; i++) setTimeout(() => { if (!signal.aborted) boom('air', [run.f.pos.x + 80 * i, run.f.pos.y, run.f.pos.z]) }, i * 170) }
   /** front yang satunya jatuh: suaranya terdengar sekali lagi, lalu mendesis */
@@ -63,7 +63,7 @@ export function loadFront(host: MissionHost, front: Front, pesawat: Pesawat): Mi
     if (out < 0 && (out += dt) >= 0) { out = 0; radio.clear(); hud.classList.remove('on'); host.fail(0, run.phase === 'terbungkus' ? 'm21.wrapped' : T ? 'm52.failT' : 'm52.failJ', run.checkpoint ? (`m52.${T ? 'at' : 'aj'}${run.checkpoint}` as Key) : undefined) }
     else if (out > 0) { if (out < 90) say([T ? '5.2-06' : '5.2-09']); out += dt; if (out > 11 || (out > 1.5 && !radio.busy)) { out = 0; beep(700, 1.1, 0.02, 180); pilih('5.2', { front, utuh: utuh() }); host.win({ time: run.time, stars: [true, utuh(), run.hits <= 2] }) } }
   }
-  const utuh = () => tembok ? tembok.hilang === 0 : Math.floor(terjun!.bungkusMax * KABIN + 1e-6) === 0
+  const utuh = () => tembok ? tembok.hilang === 0 && !tembok.pernahHilang : Math.floor(terjun!.bungkusMax * KABIN + 1e-6) === 0
   function film() {
     const k = run.phase === 'selesai' ? (T ? AKHIR_T : AKHIR_J) + run.t : run.t
     if (run.phase === 'selesai') { const s = Math.sin(run.f.yaw + 0.9 + run.t * 0.05), c = Math.cos(run.f.yaw + 0.9 + run.t * 0.05); camera.position.set(run.f.pos.x + s * 44, run.f.pos.y + 7, run.f.pos.z + c * 44); camera.lookAt(p.copy(run.f.pos).add(v.set(0, 4, 0))); camera.fov = 46 } // Bayu sendirian, front yang satunya di radio

@@ -14,7 +14,7 @@ import type { MissionHost, MissionStage } from '../missions'
 import { PipitEngine } from '../pipit'
 import { WHO } from '../radio'
 import { makeRig } from '../rig'
-import { markSeen, pilihan, seen, type Front } from '../save'
+import { markSeen, pilihan, seen, tambahJatuh, type Front } from '../save'
 import { FROM, HABITS, LAMA, Naik, SAMBAR, YAW, makePilot } from './naik'
 import { makeLangit } from './gambar-langit'
 
@@ -37,7 +37,7 @@ export function load(host: MissionHost): MissionStage | null {
     kejar: k => { beep(392, 0.3, 0.05, 523); if (!run.latih) msg(t('m53.dikejar', { siapa: nama(k.siapa) }), false, 3) }, selamat: k => { beep(880, 0.2, 0.05, 1320); if (!run.latih) msg(t('m53.selamat', { siapa: nama(k.siapa) }), true, 1.8) }, tertinggal: k => { beep(262, 1, 0.05, 131); msg(t('m53.tertinggal', { siapa: nama(k.siapa) }), false, 2.6) },
     lapis: n => { host.part(n); beep(520, 0.3, 0.05, 1040) }, tembusAwan: () => { putihT = 1; view.kepul(); flyby(); buzz([40, 30, 90]) }, musik: () => { lagu('rising-hero'); msg(t('m53.lautan'), true, 3) }, licin: () => { putihT = 0.8; msg(t('m53.licin'), true, 5); beep(1400, 0.6, 0.03, 700) },
     pintu: () => { host.scene.warm('5.3-tutup'); say(['5.3-18', '5.3-19'], true); msg(t('m53.simpul'), true, 5) }, terbuka: () => { hud.classList.remove('on'); radio.clear(); beep(440, 1.4, 0.05, 1760); buzz([60, 40, 60, 40, 200]); rig.shake = 0.8 }, luar: () => { putihT = 1; say(['5.3-20', '5.3-21'], true) }, selesai: () => { out = 0.01 },
-    lepas: () => { radio.clear(); msg('', false, 0); view.gugur(); hurtSound(); beep(262, 1.8, 0.05, 98); rig.shake = 1; buzz([160, 60, 260]); out = -2.6 }, hit: () => { hurtSound(); amberT = 1; rig.shake = 0.9; buzz([120, 50, 160]); msg(t('m53.goyah'), false, 1.6) }, tembak: () => cahaya.mulai(), dodge: () => cahaya.lolos(), luncur: () => launch(), jatuh: m => { run.dunia(m.a, m.u, m.w, p); fx.kill(p); boom('air', [p.x, p.y, p.z]); buzz(40) },
+    lepas: () => { radio.clear(); msg('', false, 0); view.gugur(); hurtSound(); beep(262, 1.8, 0.05, 98); rig.shake = 1; buzz([160, 60, 260]); out = -2.6 }, hit: () => { hurtSound(); amberT = 1; rig.shake = 0.9; buzz([120, 50, 160]); msg(t('m53.goyah'), false, 1.6) }, tembak: () => cahaya.mulai(), dodge: () => cahaya.lolos(), luncur: () => launch(), jatuh: m => { tambahJatuh(); run.dunia(m.a, m.u, m.w, p); fx.kill(p); boom('air', [p.x, p.y, p.z]); buzz(40) },
   }
   function step(dt: number, inp: Input) {
     const W = rig!.time; run.step(dt, mode === 'main' ? inp : { ...inp, x: 0.3 * Math.sin(W * 0.4), y: 0.1 * Math.sin(W * 0.3), burner: false }); rig!.pose(dt); jet.group.rotation.z += run.spin; jet.trail.visible = run.licin < 0.8 && run.phase !== 'lepas'; jet.group.visible = run.phase !== 'lepas' || run.t < 0.8; view.step(dt, W, camera.position)

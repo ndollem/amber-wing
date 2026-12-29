@@ -35,6 +35,7 @@ export function load(host: MissionHost): MissionStage | null {
   const ajar = (beres = false) => alat.ajar(run.latih ? { n: run.latih, dari: 3, judul: `m51.l${run.latih}` as Key, isi: `m51.l${run.latih}s` as Key, beres } : null)
   const salju = (n: number) => { for (let i = 0; i < n; i++) fx.snow(run.f.pos.x, run.f.pos.y, run.f.pos.z, 0, 0, 9) }
   run.on = {
+    lelah: () => { beep(330, 0.25, 0.05, 196); msg(t('m51.lelah'), false, 1.4) },
     bump: () => { hurtSound(); fx.scrape(run.f.pos, v.set(-Math.sign(run.lat) * Math.cos(run.road), 0, Math.sign(run.lat) * Math.sin(run.road)), run.f.vel, 10); salju(6); rig.shake = Math.max(rig.shake, 0.7); buzz([60, 30, 40]) },
     crash: n => { hurtSound(); fx.kill(run.f.pos); salju(14); rig.shake = 1; buzz([120, 50, 200]); msg('', false, 0); if (n >= NYAWA) { radio.clear(); out = -2 } },
     lanjut: () => { gelapT = 1; rig.snap(); msg(t('m36.lagi', { n: NYAWA - run.jatuh }), false, 2.4) },
@@ -42,7 +43,7 @@ export function load(host: MissionHost): MissionStage | null {
     suar: () => { flareSound(); beep(740, 0.18, 0.05, 1180); buzz(30); if (!run.latih) msg(t('m51.terpasang'), true, 1.4) }, lewat: () => { if (!rig.talking) msg(t('m51.lewat'), false, 1.6) },
     tambah: (_, d) => { tambahT = 1.6; tambahN = Math.round(d); beep(988, 0.12, 0.05, 1480); buzz(25) }, atas: () => { msg(t('m51.atas'), false, 2.2); beep(170, 0.7, 0.05, 90) },
     hutan: () => say(['5.1-05']), hewan: () => { alat.ajar(null); msg('', false, 0); hud.classList.remove('on') },
-    angkat: () => { hud.classList.add('on'); rig.snap(); msg(t('m51.ruang'), true, 5); say(['5.1-06', '5.1-07', '5.1-08', '5.1-09']); host.part(1) },
+    angkat: () => { hud.classList.add('on'); rig.snap(); msg(t('m51.ruang'), true, 5); run.tungguKata = radio.busy ? 7 : 0; host.part(1) },
     terangkat: () => { gemuruh = 1; rig.shake = 1; buzz([180, 60, 260]); beep(98, 1.6, 0.07, 46); boom('land', [run.f.pos.x, run.f.pos.y - 40, run.f.pos.z]); say(['5.1-10'], true); view.tembakan(run.runtuh[0] ?? { s: RUANG.s } as never) },
     keluar: () => { host.part(2); host.scene.warm('5.1-tutup'); msg(t('m51.keluar'), false, 3); beep(392, 0.3, 0.05, 784) },
     runtuh: r => { gemuruh = Math.max(gemuruh, 0.8); view.retak(r); const a = at(r.s); boom('land', [a.x, 180, a.z]); buzz([60, 30, 110]); rig.shake = Math.max(rig.shake, 0.45); const kiri = r.aman(run.lat).lat < run.lat; msg(t(r.j === 'pilar' ? 'm51.pilar' : r.j === 'jembatan' ? 'm51.jembatan' : r.j === 'batu' ? (kiri ? 'm51.batuL' : 'm51.batuR') : kiri ? 'm51.longsorL' : 'm51.longsorR'), false, 2.8) },
@@ -68,14 +69,15 @@ export function load(host: MissionHost): MissionStage | null {
     if (run.phase === 'selesai' && run.t < 1.6) for (let i = 0; i < 4; i++) { const a = at(MULUT.s - 40 - Math.random() * 60, (Math.random() - 0.5) * 220); fx.snow(a.x, 230 + Math.random() * 130, a.z, (Math.random() - 0.5) * 60, (Math.random() - 0.5) * 60, 26) }
     camar.ikuti(run.phase === 'angkat' ? 1 : run.phase === 'balik' ? 1 - smooth(0.4, 2.2, run.t) : 0.4 * run.slow, 1, dt)
     const bawa = run.arah < 0 || (run.phase === 'balik' && run.t > 1.3); cakar.uInti.value = bawa ? 1 : 0; cakar.uTua.value = bawa ? 1 : 0; cakar.uCakar.value += ((bawa ? 1 : 0) - cakar.uCakar.value) * Math.min(1, dt * 7)
+    if (run.phase === 'hewan' && run.t > 4.2) say(['5.1-06', '5.1-07', '5.1-08', '5.1-09']); if (run.phase === 'angkat') { if (!radio.busy) run.tungguKata = 0; if (run.dalam && run.tahan > 0.05 && run.tahan < 0.3) msg('', true, 0) }
     if (run.phase === 'hewan') { const buka = smooth(2.1, 2.7, run.t) * (1 - smooth(4.2, 5.1, run.t)); view.mata.value = buka; if (buka > 0.5 && kedip === 0) { kedip = 1; beep(1240, 0.5, 0.012, 1180) } } else { view.mata.value = 0; kedip = 0 }
     // makin dalam makin gelap dan makin sunyi
     const terang = run.phase === 'hewan' ? 0.85 : 0.34 + 0.66 * smooth(1500, 120, run.s); uniforms.uClear.value += (terang - uniforms.uClear.value) * Math.min(1, dt * 2)
     if (run.phase === 'keluar') { gemuruh = Math.max(gemuruh, run.bahaya ? 0.55 : 0.28); if (Math.random() < 0.3) { const a = at(run.s - 60 - Math.random() * 380, (Math.random() - 0.5) * 2 * half(run.s)); fx.snow(a.x, lantai(run.s) + 170, a.z, 0, 0, 10) } if (run.jam < 10 && Math.ceil(run.jam) !== Math.ceil(run.jam + dt)) beep(run.jam < 5 ? 1180 : 880, 0.09, 0.05) }
     gemuruh = Math.max(0, gemuruh - dt * 0.35); water(run.phase === 'turun' ? 0.05 * smooth(2500, 0, run.s) : gemuruh * 0.5); if (run.phase === 'keluar') rig!.shake = Math.max(rig!.shake, 0.12 + gemuruh * 0.12)
     gelapT = Math.max(0, gelapT - dt / 0.7); tambahT = Math.max(0, tambahT - dt)
-    if (out < 0 && (out += dt) >= 0) { out = 0; radio.clear(); hud.classList.remove('on'); host.fail(0, run.phase === 'habis' ? 'm51.habis' : 'm36.tiga', run.checkpoint ? (`m51.a${run.checkpoint}` as Key) : undefined) }
-    else if (out > 0 && (out += dt) > AKHIR) { out = 0; host.win({ time: run.time, stars: [true, run.jam > 15, run.suar.every(Boolean) && run.jatuh === 0] }) }
+    if (out < 0 && (out += dt) >= 0) { out = 0; radio.clear(); hud.classList.remove('on'); host.fail(0, run.phase === 'habis' ? (run.telat > 1 ? 'm51.habis2' : 'm51.habis') : 'm36.tiga', run.checkpoint ? (`m51.a${run.checkpoint}` as Key) : undefined) }
+    else if (out > 0 && (out += dt) > AKHIR) { out = 0; host.win({ time: run.time, stars: [true, run.sisaJujur > 15, run.suar.every(Boolean) && run.jatuhSemua === 0] }) }
   }
   function kameraHewan() { const g = view.hewan, k = smooth(0, LAMA_HEWAN, run.t), a = g.rotation.y; v.set(-13 - 6 * k, 13 - 4 * k, -36 + 13 * k).applyAxisAngle(p.set(0, 1, 0), a).add(g.position); camera.position.copy(v); p.set(-4.5, 4.5, -1).applyAxisAngle(v.set(0, 1, 0), a).add(g.position); camera.lookAt(p); camera.fov = 40; rig!.lens(); rig!.reticle(false) }
   function draw() {
@@ -85,7 +87,7 @@ export function load(host: MissionHost): MissionStage | null {
     else if (on && run.phase === 'angkat') { const s = Math.sin(f.yaw), c = Math.cos(f.yaw), g = at(RUANG.s); camera.position.set(g.x + s * 66 + c * run.u * 0.3, f.pos.y + 58, g.z + c * 66 - s * run.u * 0.3); camera.lookAt(g.x, 24, g.z); camera.fov = 56; rig!.lens(); rig!.reticle(false) }
     else if (on) { rig!.chase(gemuruh * 0.25, run.phase === 'turun' && run.s < 1500 ? 0.4 : 0); rig!.reticle(live && run.phase !== 'balik') }
     alat.kelas('ms-film', film); alat.lewati.hidden = !film; alat.hati(run.hp, run.tune.hp); alat.kelas('f5-angkat', on && (run.phase === 'angkat' || run.phase === 'balik')); alat.kelas('f5-keluar', on && run.phase === 'keluar')
-    const n = run.suar.filter(Boolean).length; if (!live || run.phase === 'balik') alat.tugas(null); else if (run.phase === 'turun') alat.tugas(t('m51.tTurun'), (run.s - 60) / (RUANG.s - 210), '', t('m51.suar', { n, of: SUAR.length })); else if (run.phase === 'angkat') alat.tugas(t('m51.tAngkat'), run.tahan, `${Math.round(run.tahan * 100)}%`, '', !run.dalam); else alat.tugas(t('m51.tKeluar'), undefined, '', t('m51.jarak', { n: Math.max(0, Math.round((run.s - MULUT.s) / 10) * 10) }))
+    const n = run.suar.filter(Boolean).length; if (!live || run.phase === 'balik') alat.tugas(null); else if (run.phase === 'turun') alat.tugas(t('m51.tTurun'), (run.s - 60) / (RUANG.s - 210), '', t('m51.suar', { n, of: SUAR.length })); else if (run.phase === 'angkat') alat.tugas(t(run.tahan >= 0.9 ? 'm51.kunci' : 'm51.tAngkat'), run.tahan, `${Math.round(run.tahan * 100)}%`, '', !run.dalam); else alat.tugas(t('m51.tKeluar'), undefined, '', t('m51.jarak', { n: Math.max(0, Math.round((run.s - MULUT.s) / 10) * 10) }))
     alat.jam.hidden = !(live && run.phase === 'keluar'); if (!alat.jam.hidden) { alat.jam.textContent = run.jam.toFixed(1); alat.jam.classList.toggle('low', run.jam < 10); alat.jam.dataset.tambah = tambahT > 0 ? t('m51.tambah', { n: tambahN }) : '' }
     tanda.mulai(); if (live) {
       const s = run.suarDepan; if (s && s.d < 900) { p.copy(view.suar[s.i].pos); p.y += 12; tanda.pasang(rig!, run.bisaSuar ? 'ms-mark maju' : 'ms-mark', p, run.bisaSuar ? t('m51.pasang') : `${Math.max(0, Math.round(s.d / 10) * 10)} m`) }

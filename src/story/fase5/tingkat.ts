@@ -22,7 +22,7 @@ export const ES: Record<Level, Es> = {
 }
 
 /** 5.2, sama di kedua front. isi = detik per misil, kerucut = sudut bidik (rad), jeda = detik antar tembakan, beruntun = peluang tembakan ganda */
-const TEMPUR = { kadet: { hp: 6, pulih: 14, isi: 2.6, kunci: 0.5, kerucut: 0.3, jeda: 6, beruntun: 0 }, pilot: { hp: 5, pulih: 20, isi: 3, kunci: 0.6, kerucut: 0.25, jeda: 4.8, beruntun: 0.25 }, ace: { hp: 4, pulih: 26, isi: 3.3, kunci: 0.65, kerucut: 0.22, jeda: 3.9, beruntun: 0.5 } }
+const TEMPUR = { kadet: { hp: 5, pulih: 14, isi: 2.6, kunci: 0.5, kerucut: 0.3, jeda: 6, beruntun: 0 }, pilot: { hp: 5, pulih: 20, isi: 3, kunci: 0.6, kerucut: 0.25, jeda: 4.8, beruntun: 0.25 }, ace: { hp: 4, pulih: 26, isi: 3.3, kunci: 0.65, kerucut: 0.22, jeda: 3.9, beruntun: 0.5 } }
 /** Tembok Besar. gelombang = [menara, pembungkus, pengejar]; harm = bagian menara yang terbungkus tiap detik per kapal; rambat = detik damar merambat sampai gerbang tengah; akar = misil per akar; tiba = detik kapal besar sampai di gerbang; dekat = jarak menaruh suar di punggungnya (m); ganti = detik di dekat menara sampai regu Togar menembak pengejar */
 export const TEMBOK: Record<Level, (typeof TEMPUR)['kadet'] & { gelombang: [number, number, number][][]; harm: number; rambat: number; akar: number; tiba: number; dekat: number; ganti: number }> = {
   kadet: { ...TEMPUR.kadet, gelombang: [[[1, 2, 0]], [[2, 2, 1]], [[3, 2, 1], [1, 1, 0]]], harm: 0.022, rambat: 120, akar: 1, tiba: 105, dekat: 130, ganti: 1.4 },
@@ -32,8 +32,8 @@ export const TEMBOK: Record<Level, (typeof TEMPUR)['kadet'] & { gelombang: [numb
 /** Air Terjun. jaga = kapal penjaga di tiap celah kabut; harm = bagian pesawat yang terbungkus tiap detik per kapal; kabut = detik sampai kabut persembunyian menipis; laju = laju pesawat Laras (m/detik); batu = misil untuk memecah tebing; jangkar = misil per batu bendungan; sabar = detik kapal besar sebelum mulai membungkus */
 export const TERJUN: Record<Level, (typeof TEMPUR)['kadet'] & { jaga: [number, number][]; harm: number; kabut: number; laju: number; batu: number; jangkar: number; sabar: number }> = {
   kadet: { ...TEMPUR.kadet, jaga: [[2, 0], [2, 1], [4, 1], [1, 1]], harm: 0.03, kabut: 75, laju: 74, batu: 2, jangkar: 2, sabar: 80 },
-  pilot: { ...TEMPUR.pilot, jaga: [[2, 1], [3, 1], [5, 1], [2, 2]], harm: 0.034, kabut: 58, laju: 72, batu: 2, jangkar: 2, sabar: 58 },
-  ace: { ...TEMPUR.ace, jaga: [[3, 1], [4, 1], [6, 2], [2, 2]], harm: 0.038, kabut: 46, laju: 70, batu: 3, jangkar: 3, sabar: 55 },
+  pilot: { ...TEMPUR.pilot, jaga: [[2, 1], [3, 1], [5, 1], [2, 2]], harm: 0.034, kabut: 48, laju: 72, batu: 2, jangkar: 2, sabar: 58 },
+  ace: { ...TEMPUR.ace, jaga: [[3, 1], [4, 1], [6, 2], [2, 2]], harm: 0.038, kabut: 38, laju: 70, batu: 3, jangkar: 3, sabar: 55 },
 }
 
 /** 5.3. inti = kena sampai inti tuanya lepas; licin = redaman kendali di tiga lapis (makin kecil makin licin); petir = detik antar petir; tolong = detik kawan bertahan dikejar; pengejar = kapal di tiap kejaran; serpih = detik antar pecahan; jeda = detik antar cahaya; simpul = jari-jari tempat menahan (m), tahan = lamanya */

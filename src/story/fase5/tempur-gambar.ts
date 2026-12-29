@@ -12,6 +12,7 @@ import { cincin } from '../../tombol'
 import { heightAt } from '../../world'
 import { hullMat, seed } from '../m21/view'
 import type { Rig } from '../rig'
+import { tambahJatuh } from '../save'
 import { strand, toon } from '../toon'
 import { el, type Alat } from './alat'
 import type { Foe, Pesawat, Tempur } from './tempur'
@@ -27,7 +28,7 @@ export function makeTempur(rig: Rig, alat: Alat, run: Tempur) {
   let amberT = 0, kunciT = 0; const cahaya = alat.cincin(rig, () => run.ring, () => run.level)
   run.onT = {
     launch: () => launch(), luka: e => { fx.kill(e.pos); boom('air', [e.pos.x, e.pos.y, e.pos.z]); buzz(30) },
-    down: (e, oleh) => { fx.air(e.pos.x, e.pos.y, e.pos.z); if (e.tugas !== 'diam') { for (let k = 0; k < 6; k++) fx.damaged(p.copy(e.pos).add(v.set(Math.random() * 12 - 6, Math.random() * 8 - 4, Math.random() * 12 - 6)), true) } else fx.kill(e.pos); if (oleh === 'aku' && e.tugas !== 'diam') { msg(t('m22.down'), true, 1); buzz(40) } },
+    down: (e, oleh) => { fx.air(e.pos.x, e.pos.y, e.pos.z); if (e.tugas !== 'diam') { tambahJatuh(); for (let k = 0; k < 6; k++) fx.damaged(p.copy(e.pos).add(v.set(Math.random() * 12 - 6, Math.random() * 8 - 4, Math.random() * 12 - 6)), true) } else fx.kill(e.pos); if (oleh === 'aku' && e.tugas !== 'diam') { msg(t('m22.down'), true, 1); buzz(40) } },
     fire: () => cahaya.mulai(), dodge: () => cahaya.lolos(), hit: () => { hurtSound(); amberT = 1; rig.shake = 0.9; buzz([120, 50, 160]); msg(t('m36.kena'), false, 1.3) },
   }
   return {

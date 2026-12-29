@@ -24,12 +24,14 @@ export class Tembok extends Tempur {
   get tune() { return TEMBOK[this.level] }
   get angka() { return this.tune }
   get hidup() { return this.phase === 'gelombang' || this.phase === 'rambat' || this.phase === 'besar' }
+  /** pernah kehilangan menara, juga sebelum mengulang dari titik ulang */ pernahHilang = false
   get hilang() { return this.menara.filter(k => k >= 1).length }
   /** menara yang sedang diserang */ diserang(i: number) { return this.aktif.some(e => e.tugas === 'bungkus' && e.ke === i) }
   get akar() { return this.foes.filter(e => e.tugas === 'diam' && e.state === 'kerja') }
 
   reset(level = this.level, from = 0) {
-    this.level = level; if (!from) { this.time = this.hits = this.dodged = this.downed = 0; this.menara = MENARA.map(() => 0) } else this.menara = this.menara.map(k => (k >= 1 ? 1 : Math.min(k, 0.3))); this.lupa()
+    this.level = level; if (!from) { this.time = this.hits = this.dodged = this.downed = 0; this.menara = MENARA.map(() => 0); this.pernahHilang = false } else this.menara = this.menara.map(k => (k >= 1 ? 1 : Math.min(k, 0.3))); this.lupa()
+    if (this.hilang) this.pernahHilang = true
     if (this.hilang > 1 || this.menara[GERBANG] >= 1) this.menara = MENARA.map((_, i) => (i === 4 && this.menara[4] >= 1 ? 1 : 0))
     this.phase = FROM[from]; this.checkpoint = from; this.t = this.gelombang = this.maju = this.retak = this.latih = this.beres = this.aman = 0; this.jeda = 3; this.damar = from === 2 ? UJUNG + 200 : UJUNG; this.tanda = [false, false, false]; this.tembakBesar = 4
     const s = from === 0 ? 260 : from === 1 ? 2500 : 1700, p = at(s); this.siap(p.x, punggung(s) + 70, p.z, p.yaw); this.s = s; this.lat = 0; if (from === 1) this.mulaiRambat(); if (from === 2) this.mulaiBesar()
