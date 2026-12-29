@@ -675,3 +675,10 @@ Pemilik game bingung dengan ikon, kata hulu dan hilir, dan sifat kawan. Aturan l
 Lembar misi: `latihan: true` di `missions.ts` menampilkan "Cara main" (kunci `m3.5.cara0` sampai `cara2`) dan tombol Latihan. Misi lain bisa memakainya juga.
 
 Tingkat kesulitan tidak berubah; hasil pilot uji sama dengan sebelumnya. Tangkapan layar tiap langkah: `docs/misi/3.5-latihan.webp`. Uji: `tools/misi.cjs` bagian `nilLatihan` dan `nilLewati`.
+
+### Babak akhir 3.6 dirombak (2026-12-29)
+**Penanda yang tidak sinkron:** letak menyamping penanda memakai tanda terbalik terhadap bentuk Lumbung, jadi menembak titik kiri mematahkan penopang kanan. Sekarang gambar, sasaran misil, dan penanda memakai satu pose (`Serbu.pose()` dan `titik()` di `lumbung.ts`). `uji.ts` memeriksanya di semua keadaan.
+
+**Jatuhnya:** `src/story/m36/jatuh.ts`. Gerak, debu, ledakan, menara batu, pecahan, dan parit. Paritnya mengubah peta tinggi tanah selagi diputar (`ubahTanah()` di `world.ts`) dan dipulihkan saat misi diulang. Batas naskah dipakai: ledakan hanya di tepi badan dan penopang, perutnya tidak terbakar, tidak ada rumah atau jalan, dan lentera naik sesudah kapalnya berhenti.
+
+Tangkapan layar: `docs/misi/3.6-penopang.webp` dan `docs/misi/3.6-jatuh.webp`.

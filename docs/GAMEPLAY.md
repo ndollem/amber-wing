@@ -661,6 +661,7 @@ Pesawat Walet serbu, sekitar 95 detik ditambah 18 detik Lumbung jatuh.
 
 - **Babak A, menyusup:** tiga kapal pengawas menyorot dasar ngarai. Meter Terlihat penuh = ketahuan, ulang dari awal. Lubang Jarum wajib miring.
 - **Babak B, dikejar:** tiga tembakan bercincin bergantian dengan batu jatuh, dua longsor, dan dua pilar tumbang (naik melewatinya). Terlalu tinggi ditembaki dari bibir ngarai. Mateo meledakkan dinding yang menutup, lalu celah kedua wajib miring.
-- **Babak C, naik:** jempol kiri menggeser jet dan bidikan, Misil saat terkunci. Cahaya datang satu, lalu tiga, lalu dua belas sekaligus. Kalau penopangnya belum habis, jet berputar dan naik lagi; yang sudah patah tetap patah.
+- **Babak C, naik:** jempol kiri menggeser jet dan bidikan, Misil saat terkunci. Penopang pertama terbuka. Dua berikutnya menutup pelindungnya bergantian (terbuka 2,8 / 2,2 / 1,9 detik; tertutup 1,5 / 1,8 / 1,9 detik). Lampu penopang terakhir bergerak di sepanjang lengkungnya, butuh satu misil lebih banyak, dan puing jatuh tiap 1,6 / 1,3 / 0,95 detik. Cahaya datang satu, lalu tiga, lalu dua belas sekaligus. Kalau belum habis, jet berputar dan naik lagi; yang sudah patah tetap patah.
+- **Jatuhnya (25 detik, bisa dilewati):** miring 3 detik, turun, menyentuh gurun di detik 9, terseret sampai detik 17, lalu lentera.
 - **Jatuh tiga kali** = gagal. Titik ulang: saat dikejar, tengah kejaran, bawah Lumbung.
 - Alamat uji: `?misi=3.6&langsung=1&dari=1` (2 = tengah kejaran, 3 = naik). `&jarak=5000`, `&tembak=1.2&ke=2`, `&naik=4`, `&patah=1`, atau `&akhir=9` membekukan gambar.

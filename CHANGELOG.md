@@ -4,6 +4,11 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Babak akhir 3.6 dirombak
+- Tiap penopang punya tantangan sendiri: yang pertama terbuka, dua berikutnya menutup pelindung bergantian, dan lampu yang terakhir bergerak sambil puing berjatuhan.
+- Penanda penopang diperbaiki: dulu kiri dan kanan tertukar. Yang patah bertanda silang, dan papan di kiri atas menghitungnya.
+- Lumbung makin miring tiap penopangnya patah. Jatuhnya terseret dua kilometer: sayapnya patah, tebing batu roboh, dan paritnya tertinggal di gurun, lalu lentera naik dalam sunyi.
+
 ### Misi 3.5 lebih jelas
 - Latihan singkat saat pertama kali: dua tempat yang dijaga, memindahkan kawan, memancing kapal kecil, lalu mengebom kapal besar. Bisa dilewati, dan bisa diulang dari tombol Latihan di lembar misi.
 - Hulu dan Hilir di layar menjadi Bendungan dan Pompa, dengan persen terbungkus dan jumlah kapal yang menyerang.

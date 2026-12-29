@@ -49,6 +49,7 @@ import { HABITS as H14, makePilot as pilot14 } from './m14/pilot'
 import { HABITS as H13, makePilot as pilot13 } from './m13/pilot'
 import { HABITS as H36, Serbu, makePilot as pilot36 } from './m36/lumbung'
 import { ngarai } from './m36/ngarai'
+import { PENOPANG } from '../pesawat/fase3/lain3'
 
 // hitung benturan dengan bangunan di semua misi: dicetak di akhir tiap baris lewat console.log yang dibungkus
 let knocks = 0; { const step = Flight.prototype.step, say = console.log; Flight.prototype.step = function (dt, inp) { step.call(this, dt, inp); if (this.knocked) knocks++ }; console.log = (...a: unknown[]) => { say(...a, knocks ? ` benturan bangunan ${knocks}` : ''); knocks = 0 } }
@@ -302,6 +303,7 @@ for (const level of LEVELS) for (const [name, habit] of Object.entries(H35)) {
 
 buildWorld(ngarai, () => true)
 console.log('3.6: ngarai, dikejar, lalu tiga penopang')
+{ const o = new THREE.Object3D(), a = new THREE.Vector3(), bad: string[] = []; for (const patah of [[], [0], [2], [1, 0]]) { const e = new Serbu('kadet'); e.reset('kadet', 3); e.patahKe = patah; e.goyah = patah.length; for (let i = 0; i < 3; i++) { e.titik(i, a); if (e.geserLampu(i)) continue; const b = e.pose(o).localToWorld(new THREE.Vector3(PENOPANG[i][0], PENOPANG[i][1] + 10, PENOPANG[i][2])); if (a.distanceTo(b) > 3) bad.push(`${patah}/${i}`) } const u = [0, 1, 2].map(i => e.bidang(e.titik(i, a)).u); if (!(u[0] < u[1] && u[1] < u[2])) bad.push(`urutan ${u.map(Math.round)}`) } console.log(bad.length ? 'GAGAL' : 'OK   ', '3.6 penanda dan sasaran tepat di lampu penopangnya', bad.join(' ')) }
 for (const level of LEVELS) for (const [name, habit] of Object.entries(H36)) {
   const runs = Array.from({ length: 8 }, (_, k) => { const e = new Serbu(level), p = pilot36(e, habit, { roll: () => { if (e.f.roll()) e.rolled() }, lepas: () => { e.lepas() } }, k + 1); let fails = 0, habis = 0, campur = false, tA = 0; e.on.out = () => habis++; e.on.kejar = () => { tA = e.time }
     for (let i = 0; i < 60 * 900 && fails < 5 && !habis; i++) { e.step(1 / 60, p(1 / 60)); if (e.shot?.live && e.ngarai && e.bahaya) campur = true; if ((e.phase === 'ketahuan' && e.t > 1.5) || (e.phase === 'jatuh' && e.jatuh >= 3 && e.t > 2)) { fails++; e.reset(level, e.checkpoint) } } return { ok: habis === 1, fails, campur, hits: e.hits, serang: e.serang, satu: e.satu, bersih: e.bersih, time: e.time, tA, s: e.s } })

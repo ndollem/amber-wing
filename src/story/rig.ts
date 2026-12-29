@@ -57,7 +57,7 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
   let camYaw = 0, camPitch = 0, camRoll = 0, sayT = 0, orbit = 0, smoke = 0
 
   const rig = {
-    camera, renderer, el, scene, uniforms, jet, fx, input, time: 0, shake: 0, paused: false,
+    world, camera, renderer, el, scene, uniforms, jet, fx, input, time: 0, shake: 0, paused: false,
     /** damar yang merambat di tiap jenis bangunan */ wrap: updateHouses?.wrap,
     /** 1..0: permainan mulai pelan lalu ke laju biasa, sesudah adegan di tengah misi */ ease: 0,
     /** tulisan besar sesaat di tengah atas */
