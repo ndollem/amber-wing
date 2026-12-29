@@ -12,10 +12,10 @@
     {
       "id": "lembar-leyla-rosa",
       "jalan": "c9cbdcfdf8fa447b",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2026-12-30T04:48:02+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
+      "selesai": "2026-12-30T04:49:27+07:00",
+      "gambar_dibuat": 1,
       "catatan": ""
     }
   ]
