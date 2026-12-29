@@ -36,7 +36,7 @@ Satu kali jalan dimulai saat pemilik game meminta di chat Codex, misalnya dengan
    - `jeda` masih `false`. Kalau `true`, berhenti dan catat `gagal` dengan catatan "dijeda".
    - Catatan id ini di `origin/codex/manga` masih `dikerjakan` dengan `jalan` milikmu. Kalau tidak, berhenti tanpa menulis apa pun lagi.
    - Berkas hasilnya belum ada di `origin/codex/manga`. Kalau sudah ada, lewati gambar itu. Untuk ulangan, yang diperiksa adalah versi lamanya (`-versi-1.png`).
-5. **Buat gambarnya.** Satu kali tiap berkas di `hasil`. Boleh diulang satu kali saja, dengan syarat yang tertulis di berkas promptnya. Commit dan push setiap gambar begitu jadi. Kalau push gambar ditolak, gabungkan `origin/codex/manga` lalu push lagi, paling banyak tiga kali.
+5. **Buat gambarnya.** Satu kali tiap berkas di `hasil`. Gambar lain yang disebut di berkas mana pun, misalnya di `KIRIM-KE-CX.txt`, bukan bagian pekerjaan ini: jangan dibuat. Boleh diulang satu kali saja, dengan syarat yang tertulis di berkas promptnya. Commit dan push setiap gambar begitu jadi. Kalau push gambar ditolak, gabungkan `origin/codex/manga` lalu push lagi, paling banyak tiga kali.
 6. **Catat hasilnya,** setelah pemeriksaan kedua di langkah 4: `selesai` kalau semua berkas di `hasil` sudah ada, `gagal` beserta alasannya kalau tidak. Isi juga waktu `selesai` dan `gambar_dibuat`, yaitu semua gambar yang benar-benar dibuat, termasuk ulangan dan yang dibuang. Commit dan push.
 7. **Berhenti.** Jangan mengambil pekerjaan kedua, jangan mencoba lagi yang gagal, jangan membuat atau mengubah jadwal, dan jangan memicu proses lain.
 
