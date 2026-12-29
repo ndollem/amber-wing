@@ -48,11 +48,11 @@
     {
       "id": "4.4-dekat",
       "jalan": "e57c7d631c19a9cb",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2026-12-30T06:14:28+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
-      "catatan": ""
+      "selesai": "2026-12-30T06:22:31+07:00",
+      "gambar_dibuat": 5,
+      "catatan": "Halaman 1 dan 3 masing-masing diulang sekali untuk memperbaiki tangan."
     }
   ]
 }
