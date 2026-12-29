@@ -18712,7 +18712,7 @@
    "audio_lengkap": true,
    "gerak": "manga/fase-4/4.1/gerak-buka.json",
    "waktu_dari_suara": true,
-   "lama": 107.0,
+   "lama": 108.2,
    "catatan": [
     "belum disetujui pemilik game"
    ],
@@ -19075,7 +19075,7 @@
     {
      "kode": "LA",
      "mulai": 100.75,
-     "selesai": 107.0,
+     "selesai": 108.2,
      "subtitle": [
       {
        "mulai": 100.9,
@@ -19372,14 +19372,6 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-4/4.1/lapisan/peta-I9-L-antara.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-4/4.1/lapisan/peta-I9-L-buka.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-4/4.1/lapisan/peta-I9-L-latar.png",
      "ada": true
     },
@@ -19455,7 +19447,7 @@
    "audio_lengkap": true,
    "gerak": "manga/fase-4/4.1/gerak-tutup.json",
    "waktu_dari_suara": true,
-   "lama": 43.85,
+   "lama": 45.35,
    "catatan": [
     "belum disetujui pemilik game"
    ],
@@ -19602,7 +19594,7 @@
     {
      "kode": "S8",
      "mulai": 41.35,
-     "selesai": 43.85,
+     "selesai": 45.35,
      "subtitle": [
       {
        "mulai": 41.55,
@@ -19682,7 +19674,27 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-4/4.1/lapisan/S8-L-e0.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.1/lapisan/S8-L-e1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.1/lapisan/S8-L-e2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.1/lapisan/S8-L-e3.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-4/4.1/lapisan/S8-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.1/lapisan/S8-L-uap.png",
      "ada": true
     },
     {
