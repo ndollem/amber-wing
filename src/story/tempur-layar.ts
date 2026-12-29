@@ -28,13 +28,13 @@ export function makeLayarTempur(rig: Rig, T: () => Tempur, { kapal = 12, besar =
     pasang(o: Tempur['on'] = {}): Tempur['on'] { return { ...o,
       tembak: n => { beepT = 0; inside = false; beep(392, 0.4, 0.05, 523); o.tembak?.(n) }, hindar: n => { flyby(); beep(880, 0.16, 0.05, 1760); buzz(30); rig.shake = Math.max(rig.shake, 0.25); o.hindar?.(n) },
       kena: n => { hurtSound(); amberT = 1; rig.shake = 0.8; buzz([120, 50, 160]); o.kena?.(n) }, gores: e => { fx.flare(e.pos); boom('air', [e.pos.x, e.pos.y, e.pos.z]); o.gores?.(e) },
-      jatuh: (e, mine) => { if (e.jenis === 'pos') { o.jatuh?.(e, mine); return } fx.kill(e.pos); boom('air', [e.pos.x, e.pos.y, e.pos.z]); if (mine) buzz(40); o.jatuh?.(e, mine) } } },
+      jatuh: (e, mine) => { if (e.jenis !== 'kecil') { o.jatuh?.(e, mine); return } fx.kill(e.pos); boom('air', [e.pos.x, e.pos.y, e.pos.z]); if (mine) buzz(40); o.jatuh?.(e, mine) } } },
     tembak() { if (T().fire()) launch(); else beep(220, 0.1, 0.04) },
     bersih() { if (alarm) danger((alarm = false)); orb.visible = false; amberT = 0; for (const o of pool) o.m.visible = false; for (const m of lambung) m.visible = false },
     step(dt: number) {
       const a = T(), n = a.shot; lambung.forEach((m, i) => { const e = a.foes.filter(e => e.jenis === 'kecil')[i]; m.visible = !!e && !(e.state === 'jatuh' && e.t > 0.25); if (e) { m.position.copy(e.pos); m.rotation.set(0, e.yaw, e.bank) } })
       pool.forEach((o, i) => { const m = a.rockets[i]; o.m.visible = !!m; if (m) { o.m.position.copy(m.pos); o.m.lookAt(v.copy(m.pos).sub(m.dir)); if ((o.puff += dt) > 0.018) { o.puff = 0; fx.trail(m.pos) } } })
-      orb.visible = !!n; if (n) { orb.position.copy(n.pos); if (Math.random() < 0.6) fx.flare(n.pos) } if (!!n?.live !== alarm) danger((alarm = !!n?.live))
+      orb.visible = !!n && !n.sunyi; if (n && !n.sunyi) { orb.position.copy(n.pos); if (Math.random() < 0.6) fx.flare(n.pos) } if (!!n?.live !== alarm) danger((alarm = !!n?.live))
       if (n?.live) { if ((beepT -= dt) < 0) { beepT = a.now ? 0.075 : Math.min(0.5, Math.max(0.11, n.tti * 0.2 * n.lambat)); if (a.now) beep(1760, 0.055, 0.06); else beep(880, 0.05, 0.035) } if (a.now && !inside) { inside = true; buzz(70) } }
       if (a.lock >= 1 && lockT < 1) beep(1320, 0.05, 0.03); lockT = a.lock; amberT = Math.max(0, amberT - dt / 2)
     },

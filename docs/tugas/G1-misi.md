@@ -703,3 +703,8 @@ Pilot uji: semua kebiasaan wajar tamat di ketiga tingkat, sekitar 3,5 menit. Dia
 Keputusan sendiri: kawan yang terbungkus di penyergapan lepas lagi sesudah musuh menyingkir, karena di penutup keempatnya hidup. Kena Cermin tidak pernah menggagalkan misi, sesuai "ia punya sepuluh kesempatan dan tidak mengambil satu pun".
 
 Untuk sesi Fase 5 dan 6: angka gerak rancangan ada di `grup.userData.gerak` sesudah `rakit()`, bukan di uniform yang dikirim.
+
+### Misi 4.3 Cermin (2026-12-29)
+Pilot uji di ketiga tingkat: yang memancing selalu mengenai sayapnya, yang menembak biasa tidak pernah, dan yang diam tetap sampai ke penutup. Lama 1,5 sampai 2,5 menit. Uji: `cermin` dan `cerminTamat`. Tangkapan layar: `docs/misi/4.3.webp`.
+
+Keputusan sendiri: kain merah di leher pilotnya digambar di game sebagai benda terpisah, hanya selama kokpit berhadapan; model Cermin tidak diubah. Tidak ada tulisan yang menyebutnya.

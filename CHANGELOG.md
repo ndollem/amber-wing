@@ -4,6 +4,12 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Misi 4.3 Cermin
+- Duel satu lawan satu di padang garam. Langitnya terpantul utuh, dan kedua jet punya bayangan cermin di bawahnya.
+- Ia menirukan gerakan pemain setengah detik kemudian. Roll dulu, lalu tembak saat ia ikut berputar, adalah satu-satunya cara mengenai sayapnya.
+- Pemain selalu kalah, tetapi tidak ada layar gagal dan tidak ada musik. Cincin terakhir berhenti sendiri.
+- Salam sayap di akhir bisa dibalas: kiri, kanan, kiri.
+
 ### Misi 4.2 Tamu Tak Diundang
 - Amazon di atas lautan awan: tiga pos pengintai, penyergapan yang membekukan skuadron kedua, 90 detik melawan Cermin, lalu keluar menembus air terjun.
 - Selama penyergapan tiap kawan punya meter sendiri. Dua kawan terbungkus berarti gagal.

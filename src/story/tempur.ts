@@ -9,8 +9,8 @@ export const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a))
 export type TuneTempur = Pick<Tuning['hold'], 'early' | 'late' | 'eta' | 'rest' | 'cone' | 'lock' | 'reload' | 'cue'>
 /** yang bisa dikejar: jet pemain atau kawan */
 export interface Benda { pos: THREE.Vector3; vel: THREE.Vector3; yaw: number }
-export interface Musuh { id: number; jenis: 'kecil' | 'pos' | 'cermin'; hp: number; r: number; pos: THREE.Vector3; vel: THREE.Vector3; yaw: number; bank: number; pitch: number; spin: number; state: 'datang' | 'kejar' | 'diam' | 'mundur' | 'jatuh'; /** yang dikejarnya; null = jet pemain */ ke: Benda | null; t: number; phase: number; side: number; up: number; /** baru kena, 0..1 */ sting: number; /** boleh dikunci */ sasaran: boolean }
-export interface Tembakan { pos: THREE.Vector3; vel: THREE.Vector3; close: number; /** detik yang ditunjukkan cincin */ tti: number; /** cincinnya mengecil sekian kali lebih lambat */ lambat: number; t: number; live: boolean; dari: Musuh }
+export interface Musuh { id: number; jenis: 'kecil' | 'pos' | 'cermin'; hp: number; r: number; pos: THREE.Vector3; vel: THREE.Vector3; yaw: number; bank: number; pitch: number; spin: number; state: 'datang' | 'kejar' | 'diam' | 'mundur' | 'jatuh'; /** yang dikejarnya; null = jet pemain */ ke: Benda | null; t: number; phase: number; side: number; up: number; /** baru kena, 0..1 */ sting: number; /** boleh dikunci */ sasaran: boolean; /** Cermin sedang menirukan roll pemain, jadi tidak sempat menghindar */ lengah?: boolean }
+export interface Tembakan { pos: THREE.Vector3; vel: THREE.Vector3; close: number; /** detik yang ditunjukkan cincin */ tti: number; /** cincinnya mengecil sekian kali lebih lambat */ lambat: number; t: number; live: boolean; dari: Musuh; /** tanpa titik cahaya: hanya cincinnya */ sunyi?: boolean }
 export interface Misil { pos: THREE.Vector3; dir: THREE.Vector3; speed: number; t: number; prey: Musuh | null; mine: boolean }
 const v = new THREE.Vector3(), w = new THREE.Vector3()
 
@@ -57,7 +57,7 @@ export class Tempur {
     if (v.length() > max) v.setLength(max); e.vel.lerp(v, damp(rate, dt)); e.pos.addScaledVector(e.vel, dt); e.pos.y = Math.max(e.pos.y, heightAt(e.pos.x, e.pos.z) + 24, 30)
     const r = wrap((Math.hypot(e.vel.x, e.vel.z) > 9 ? Math.atan2(-e.vel.x, -e.vel.z) : e.yaw) - e.yaw); e.yaw += r * damp(3.4, dt); e.bank = lerp(e.bank, clamp(r * 1.6, -0.9, 0.9), damp(2.4, dt))
   }
-  private strike(e: Musuh, mine: boolean) { if (e.state === 'jatuh') return; if (--e.hp > 0) { e.sting = 1; this.on.gores?.(e); return } if (e.jenis === 'pos') e.sasaran = false; else e.state = 'jatuh'; e.t = 0; if (mine) this.downed++; if (this.prey === e) { this.prey = null; this.lock = 0 } this.on.jatuh?.(e, mine) }
+  private strike(e: Musuh, mine: boolean) { if (e.state === 'jatuh') return; if (--e.hp > 0) { e.sting = 1; this.on.gores?.(e); return } if (e.jenis === 'pos') e.sasaran = false; else if (e.jenis !== 'cermin') e.state = 'jatuh'; e.t = 0; if (mine) this.downed++; if (this.prey === e) { this.prey = null; this.lock = 0 } this.on.jatuh?.(e, mine) }
   /** tidak ada batu di antara dua titik */
   lihat(a: THREE.Vector3, b: THREE.Vector3) { const n = Math.ceil(a.distanceTo(b) / 40); for (let i = 1; i < n; i++) { const k = i / n; if (heightAt(lerp(a.x, b.x, k), lerp(a.z, b.z, k)) > lerp(a.y, b.y, k) + 4) return false } return true }
   private bidik(dt: number, tempur: boolean) {
@@ -70,8 +70,8 @@ export class Tempur {
     for (const m of this.rockets) {
       m.t += dt; m.speed = Math.min(580, m.speed + 480 * dt); if (m.prey?.state === 'jatuh' || (m.prey && !m.prey.sasaran)) m.prey = null
       if (m.prey) m.dir.lerp(v.copy(m.prey.pos).addScaledVector(m.prey.vel, Math.min(0.5, m.pos.distanceTo(m.prey.pos) / m.speed)).sub(m.pos).normalize(), damp(3.5 + m.t * 8, dt)).normalize()
-      if (m.prey?.jenis === 'cermin' && m.prey.spin === 0 && m.prey.hp > 0 && m.pos.distanceTo(m.prey.pos) < 150) { const e = m.prey; m.prey = null; e.spin = 0.001; this.on.elak?.(e, m.mine) }
-      const n = Math.ceil((m.speed * dt) / 7); for (let i = 0; i < n && m.t < 5; i++) { m.pos.addScaledVector(m.dir, (m.speed * dt) / n); const e = this.foes.find(e => e.state !== 'jatuh' && e.sasaran && !(e.jenis === 'cermin' && e.hp > 0) && e.pos.distanceTo(m.pos) < e.r); if (e) { m.t = 9; this.strike(e, m.mine); break } if (m.pos.y < Math.max(0, heightAt(m.pos.x, m.pos.z))) m.t = 8 }
+      if (m.prey?.jenis === 'cermin' && m.prey.spin === 0 && !m.prey.lengah && m.pos.distanceTo(m.prey.pos) < 150) { const e = m.prey; m.prey = null; e.spin = 0.001; this.on.elak?.(e, m.mine) }
+      const n = Math.ceil((m.speed * dt) / 7); for (let i = 0; i < n && m.t < 5; i++) { m.pos.addScaledVector(m.dir, (m.speed * dt) / n); const e = this.foes.find(e => e.state !== 'jatuh' && e.sasaran && !(e.jenis === 'cermin' && !e.lengah) && e.pos.distanceTo(m.pos) < e.r); if (e) { m.t = 9; this.strike(e, m.mine); break } if (m.pos.y < Math.max(0, heightAt(m.pos.x, m.pos.z))) m.t = 8 }
     }
     this.rockets = this.rockets.filter(m => m.t < 5)
   }

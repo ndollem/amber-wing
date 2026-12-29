@@ -133,7 +133,7 @@ function build() {
     { id: 'alap2', misi: ['3.3', '3.3-uji'], terbang: true, geo: () => utuhDari(ALAP2), looks: [['Bayu', alap2]] },
     { id: 'rajawali', misi: ['3.4', '3.5'], terbang: true, geo: () => utuhDari(RAJAWALI), looks: [['Bayu', () => jet(RAJAWALI)]] },
     { id: 'waletSerbu', misi: ['3.6'], terbang: true, geo: () => utuhDari(WALET_SERBU), looks: [['Bayu', () => jet(WALET_SERBU)]] },
-    { id: 'alapDamar', misi: ['4.1'], terbang: true, geo: () => utuhDari(ALAP_DAMAR), looks: [['Bayu', alapDamar]] },
+    { id: 'alapDamar', misi: ['4.1', '4.3'], terbang: true, geo: () => utuhDari(ALAP_DAMAR), looks: [['Bayu', alapDamar]] },
     { id: 'waletDamar', misi: ['4.2'], terbang: true, geo: () => utuhDari(WALET_DAMAR), looks: [['Bayu', waletDamar]] },
     ...(['zainab', 'cole', 'mateo', 'hana'] as const).map((id): Pesawat => ({ id, misi: ['3.1', '3.2'], terbang: false, geo: () => utuhDari(SKUADRON[id]), looks: [['', () => jet(SKUADRON[id])]] })),
     { id: 'cermin', misi: ['4.2', '4.3'], terbang: false, geo: () => utuhDari(CERMIN), looks: [['', cermin]] },

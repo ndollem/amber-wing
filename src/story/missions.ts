@@ -15,6 +15,7 @@ import { load as loadM35 } from './m35/main'
 import { load as loadM36 } from './m36/main'
 import { load as loadM41 } from './m41/main'
 import { load as loadM42 } from './m42/main'
+import { load as loadM43 } from './m43/main'
 import { load as loadUji } from './m33/uji'
 import { DI_FASE3 } from '../halaman'
 import type { Key } from '../i18n'
@@ -25,7 +26,7 @@ import { load as loadM12 } from './m12/main'
 import type { Code } from './naskah.gen'
 import type { Radio } from './radio'
 
-export type MissionId = '1.1' | '1.2' | '1.3' | '1.4' | '1.5' | '2.1' | '2.2' | '2.3' | '2.4' | '3.1' | '3.2' | '3.3' | '3.4' | '3.5' | '3.6' | '4.1' | '4.2' | '3.3-uji'
+export type MissionId = '1.1' | '1.2' | '1.3' | '1.4' | '1.5' | '2.1' | '2.2' | '2.3' | '2.4' | '3.1' | '3.2' | '3.3' | '3.4' | '3.5' | '3.6' | '4.1' | '4.2' | '4.3' | '3.3-uji'
 /** hasil misi yang tamat. stars[0] selalu true */
 export interface Outcome { /** kosong = lama misinya selalu sama */ time?: number; rank?: number; stars: [boolean, boolean, boolean]; /** misi tanpa bintang: peta hasil 3.4 */ peta?: Sektor34[] }
 /** satu sektor di peta hasil 3.4. gosong = keadaan sebenarnya; lapor = angka yang dilaporkan */
@@ -59,6 +60,7 @@ export const MISSIONS: Mission[] = [
   { id: '3.1', load: loadM31, seamless: true }, { id: '3.2', load: loadM32, seamless: true }, { id: '3.3', load: loadM33, seamless: true }, { id: '3.4', load: loadM34, seamless: true, polos: true }, { id: '3.5', load: loadM35, seamless: true, latihan: true }, { id: '3.6', load: loadM36, seamless: true },
   { id: '4.1', load: loadM41, seamless: true, latihan: true },
   { id: '4.2', load: loadM42, seamless: true, cara: true },
+  { id: '4.3', load: loadM43, seamless: true, cara: true },
 ]
 /** tempat mencoba Alap Mk II dan close-up pesawat, tampil di daftar misi selama masa uji. Di luar MISSIONS, jadi tidak ikut urutan cerita */
 export const UJI: Mission[] = [{ id: '3.3-uji', load: loadUji, uji: { adegan: [{ id: '3.1-jet', nama: 'uji.jet' }, { id: '3.3-alap', nama: 'uji.alap' }] } }]

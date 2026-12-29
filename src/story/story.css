@@ -408,3 +408,5 @@ body:has(#ms-cut.on) .ms-lewati { display: none } /* cutscene punya tombol lewat
 .mode-cerita.ms-lawan.ms-fly #missile { display: block } .mode-cerita.ms-lawan.ms-hunted #rear { display: block; left: 12px; top: 98px; margin: 0; width: 164px; height: 66px }
 .mode-cerita.ms-lawan.ms-fly #msg { top: auto; bottom: 14px; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 420px); padding: 4px 14px; font-size: 19px; background: #1c1e39e0 } .mode-cerita.ms-lawan.ms-fly #msg:empty, .mode-cerita.ms-lawan.ms-ring #msg { display: none }
 .mode-cerita.ms-lawan.ms-film.ms-fly :is(#fire, #missile, #msg, #rear) { display: none } .mode-cerita.ms-lawan.ms-fly #ms-radio.on { transform: none; left: calc(188px + env(safe-area-inset-left)); right: calc(118px + env(safe-area-inset-right)); max-width: 500px; width: auto; margin: 0 }
+.mode-cerita.ms-garam .ms-wag { top: auto; bottom: 16px }
+.mode-cerita.ms-garam.ms-kokpit.ms-film.ms-fly #fire { display: block }

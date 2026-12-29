@@ -306,6 +306,16 @@ export const LINES = {
   "4.2-07": ["ZAINAB","Keluar lewat air terjun! Sekarang!","Out through the waterfall! Now!"],
   "4.2-08": ["COLE","Ada yang memberi tahu mereka di mana kita berada.","Somebody's telling them where we are."],
   "4.2-09": ["ZAINAB","Jangan saling menuduh di depan saya.","Don't you accuse each other in front of me."],
+  "4.3-01": ["ZAINAB","Karam, tunggu kami. Jangan pergi sendirian.","Karam, wait for us. Don't go alone."],
+  "4.3-02": ["BAYU","Dia juga sendirian, Kapten. Kayaknya memang sengaja.","It's alone too, Captain. I think it's on purpose."],
+  "4.3-03": ["BAYU","Kamu selalu buka ke kiri dulu... kenapa aku tahu kamu buka ke kiri dulu?","You always open to the left... how do I know you always open to the left?"],
+  "4.3-04": ["SEKAR","Ada yang masuk di frekuensimu, tapi ditutup dari pihak kita sendiri. // Aneh, kenapa kita menutup sinyal musuh?","Something's coming in on your channel, but it's being blocked from our side. // Strange. Why would we block an enemy signal?"],
+  "4.3-05": ["BAYU","Habis. Aku nggak punya apa-apa lagi.","I'm out. I've got nothing left."],
+  "4.3-06": ["BAYU","Nggak mungkin...","That's not possible..."],
+  "4.3-07": ["BAYU","Tiga kali! Cuma aku dan Raka yang tahu itu! Dan kainnya, aku lihat sendiri kainnya!","Three times! Only Raka and I know that! And the cloth, I saw the cloth myself!"],
+  "4.3-08": ["MATEO","Saudaraku... aku juga melihat ayahku di setiap kondor.","Brother... I see my father in every condor, too."],
+  "4.3-09": ["SOLHEIM","Ada yang perlu saya ketahui, Marsekal?","Anything I should know, Marshal?"],
+  "4.3-10": ["MARSEKAL","Tidak ada, Direktur. Cuma pilot musuh yang pandai.","Nothing, Director. Just a skilled enemy pilot."],
 } satisfies Record<string, [who: string, id: string, en: string]>
 export type Code = keyof typeof LINES
 /** baris dialog tiap cutscene, menurut urutan naskah */
@@ -345,4 +355,6 @@ export const SCENES: Record<string, Code[]> = {
   "4.1-tutup": ["4.1-11"],
   "4.2-buka": ["4.2-01","4.2-02"],
   "4.2-tutup": ["4.2-08","4.2-09"],
+  "4.3-buka": ["4.3-01","4.3-02"],
+  "4.3-tutup": ["4.3-07","4.3-08","4.3-09","4.3-10"],
 }

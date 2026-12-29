@@ -8,5 +8,6 @@ const jet = (x: number, y: number, w = '#f3b27a') => `<path fill="${w}" d="M${x}
 const cincin = (x: number, y: number) => `<path fill="#ffb03a" d="M${x + 4} ${y}h6v1h2v1h1v2h1v6h-1v2h-1v1h-2v1h-6v-1h-2v-1h-1v-2h-1v-6h1v-2h1v-1h2zM${x + 4} ${y + 1}h-1v1h-1v2h-1v6h1v2h1v1h1h6h1v-1h1v-2h1v-6h-1v-2h-1v-1h-1z" fill-rule="evenodd"/>`
 export const CARA: Partial<Record<MissionId, string[]>> = {
   '3.5': CARA35, '4.1': CARA41,
+  '4.3': [svg(jet(3, 6, '#ff9a5a') + `<path fill="#f3e8da" d="M14 8h4v2h-4z"/>` + kapal(21, 6)), svg(cincin(1, 2) + jet(3, 6) + `<path fill="#5dffa0" d="M18 8h3v2h-3z"/>` + kotak(22, 3) + kapal(24, 6)), svg(`<path fill="#ffd766" d="M9 5v8h-1v-1h-1v-1h-1v-1h-1v-2h1v-1h1v-1h1v-1zM15 5v8h1v-1h1v-1h1v-1h1v-2h-1v-1h-1v-1h-1v-1zM28 5v8h-1v-1h-1v-1h-1v-1h-1v-2h1v-1h1v-1h1v-1z"/>`)],
   '4.2': [svg(kotak(18, 4) + kapal(20, 7) + `<path fill="#f3e8da" d="M3 8h8v2h-8zM11 7h1v4h-1z"/>`), svg(jet(20, 7, '#ff9a5a') + kapal(4, 3) + kapal(3, 11) + `<path fill="#ff4326" d="M20 3h10v2h-10z"/>`), svg(cincin(10, 2) + jet(12, 6))],
 }
