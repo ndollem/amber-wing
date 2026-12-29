@@ -142,7 +142,7 @@ Gerakan objek adalah inti cutscene. Kamera hanya pendamping. Kalau sebuah geraka
 
 ## Panel pengganti dengan resolusi lebih tinggi
 Dua panel Fase 3 memakai gambar pengganti dari CX, `manga/fase-3/tambalan-fase-3.png`: Mayor Wulan di mejanya (3.0) dan lima jet di geladak (3.0 dan 3.1). Pemasangannya di `manga/fase-3/tambalan.py`.
-- Lapisan geraknya memakai resolusi asli gambar CX (1,5 dan 1,8 kali lebih rapat dari halaman), jadi tidak ada mutu yang hilang. Halaman di belakangnya memakai salinan yang diperkecil.
+- Lapisan geraknya memakai resolusi asli gambar CX (1,5 dan 1,9 kali lebih rapat dari halaman), jadi tidak ada mutu yang hilang. Halaman di belakangnya memakai salinan yang diperkecil.
 - Shader menghitung gelombang dan geseran badan dalam pixel lapisan. Karena itu `tambalan.rapatkan(out)` harus dipanggil sesudah `susun()`.
 - Kelima jet parkir di geladak Meridian, jadi di latarnya hanya ada menara Meridian. Lambung yang tergambar di gambar CX dihapus lewat kode.
 - Jet Cole tidak punya tanduk, hanya garis krem tipis yang dicat di badannya.
