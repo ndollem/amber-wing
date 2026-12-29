@@ -1,0 +1,82 @@
+Amber Wing, misi 4.1 "Mesin yang Berbisik", pembuka bagian satu: halaman 1 dari 3, "Sebesar tong", 9 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-4/4.1/halaman-inti.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-3/3.6/halaman-sepatu-gabungan.png : GAYA GAMBAR, dan BANGKAI LUMBUNG di panel 1. Sepatu dan tempat lainnya tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/sekar.png : SEKAR.
+- manga/desain/zainab-cole.png : ZAINAB (kiri) dan COLE (kanan). Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
+- manga/acuan/fase-4/alap-damar.png : JET BAYU (Alap Damar). Bentuk, warna, dan ukuran bagiannya persis ini; gaya gambarnya ikut halaman manga. Nyala api di ekornya TIDAK dipakai, karena jetnya parkir.
+- manga/acuan/fase-3/bangkai.png : hanya gambar KANAN BAWAH: INTI, sebuah tong sarang madu amber dengan gelang toska. Sisanya tidak dipakai.
+- manga/acuan/fase-4/hanggar-es.png : HANGGAR DI ATAS ES. Bentuk dan warnanya saja; gaya gambarnya ikut halaman manga.
+- manga/fase-4/4.1/tata-letak-inti.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- SKY: warm amber and cream in every panel, by day and by dusk; at night dull violet-brown. Never blue, not even the snow: snow is cream with soft violet shadows.
+- THE CORE: one lying barrel of glowing amber honeycomb with thin dark teal hoops, exactly as big as an oil barrel: a grown person could just put both arms around it. Its light is STEADY and warm: no rays, no sparks, no flames. There is no face, no body and no shape of a person in it. It is always the same object.
+- BAYU'S JET IN THE MORNING: the attached jet sheet, parked on its thin wheels, engine off, NO flame: charcoal hull, cream nose, amber canopy, wide orange bands, two slanted fins with dark tips, no teal on the wings. Its tail is open: the eight teal petal plates are NOT mounted yet, so THE CORE lies bare in the middle of the tail, exactly between the two fins, hugged by thick makeshift cables, hoses and clamps. Never two engines. SIZE: each fin is a little taller than a grown man, and THE CORE is at the height of a standing man's head, so people need a stool to reach it.
+- THE HANGAR: inside, a high round vault of plain grey ribs and smooth pale panels, a flat iron floor, few things, warm lamps. Through the open door only cream snow and hazy amber sky.
+- THE TWO TEST PILOTS: a tall thin woman with short grey hair and a stocky young man with a flat nose, both in plain grey-orange flight overalls, each with ONE arm in a thick white plaster cast in a sling. Tired, sour, funny. No wounds, no blood.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap, the LEFT side of the picture when he faces us. SEKAR has none. IMPORTANT: draw the box on BAYU'S cap in EVERY panel where his head is visible.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, a small golden eagle-wing pin on his chest, a strip of red cloth tied around his LEFT wrist. The collar of his uniform is open over a bare neck: NO scarf, nothing around the neck. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- BAYU TODAY: he wears thin plain brown leather flying gloves. On the back of each glove runs one single hair-thin amber line, like a crack in old glaze. It is small and does not glow. Nobody looks at it.
+- THE PIN: one small golden eagle with spread wings on the LEFT side of BAYU's chest, the RIGHT side of the picture when he faces us. It sits slightly crooked in every panel. There is only this one pin on him.
+- SEKAR: exactly her sheet: round glasses, high ponytail with a green tie, violet work clothes with the green-edged tool apron.
+- SEKAR wears NO translator.
+- COLE: exactly his sheet: broad, plain sea-blue beret, rolled sleeves, stubble, round patch with the head of a longhorn bull on his upper arm. He wears exactly ONE watch: the small square screen on his LEFT wrist. His RIGHT wrist is always bare.
+- ZAINAB: exactly her sheet: very tall, plain muted gold headscarf that covers her hair and neck in every panel, long dark coat. Two thin SMALL gold bracelets, made for a child's wrist, on her LEFT wrist, and nothing on the right.
+
+MOOD OF THIS PAGE: Curious and a little uneasy: a secret humming in a cold hangar, with dry humour.
+
+PANEL 1 (left, top, slanted panel). FROM THE WRECK. Very wide lens, low, horizon tilted 6 degrees, hazy amber day in the desert. Gigantic broken curved teal hull plates stick out of the sand like cliffs; above them one enormous plain lattice crane leans in from the RIGHT, and on its long single cable hangs one tiny bright amber point of light, over a gap in the wreck, against plain sky. Four workers as small as ants in the lower LEFT show how big everything is.
+MOVES: the hanging light with its cable, as one piece; each tiny worker; dust blowing over the sand.
+
+PANEL 2 (centre, top, slanted panel). AS BIG AS A BARREL. Close, from below, tilted 9 degrees. THE CORE, complete, hangs in two broad dark straps from one hook, turning slowly, still glowing; below it LEFT one worker in a plain hard hat and overalls, from the chest up, face lit amber, mouth open, both hands, whole hands, raised toward it without touching. His chest is exactly as wide as THE CORE. Plain amber haze behind.
+MOVES: THE CORE with its straps, as one piece; the worker's two hands; his lower jaw.
+
+PANEL 3 (right, top, slanted panel). ICELAND. High camera, wide lens, tilted 11 degrees. An endless cream plain of ice; in the middle, small but complete, THE HANGAR from the attached sheet, half sunk in snow, doors open, warm light on its ramp; from the side hut and from two cracks in the ice LEFT and RIGHT rise three thick white columns of steam, each alone against the plain amber sky. No lava and no aircraft outside.
+MOVES: each column of steam; the small wind flag; the warm light in the door.
+
+PANEL 4 (left, middle, slanted panel). WHERE TWO ENGINES USED TO BE. The biggest panel. Camera low, exactly BEHIND the jet, wide lens close to the tail, tilted 5 degrees: the two orange-banded fins rise LEFT and RIGHT to the top border, and between them, large, in the middle, THE CORE lies bare in the open tail, hugged by makeshift cables, hoses and clamps. The wings run away to both sides, the cockpit is far away and small. One loose cable hangs free LEFT. The dark vault is plain behind the fins. No people.
+MOVES: the steady glow on the fins and the floor; the hanging cable; one thin thread of steam from a hose.
+
+PANEL 5 (centre, middle, slanted panel). TWO HAVE TRIED IT. Slightly from above into a corner, tilted 8 degrees. THE TWO TEST PILOTS sit close together on a plain metal bench, from the knees up, complete, each with one plastered arm in a sling. The woman blows on a tin mug in her good hand and glares at us from below; the man scratches under the edge of his cast with a long screwdriver, face twisted. Plain pale wall behind.
+MOVES: the hand with the mug, as one piece; the hand with the screwdriver, as one piece; the woman's eyelids; steam from the mug.
+
+PANEL 6 (right, middle, slanted panel). TODAY IT IS HIS TURN. Tall close-up of BAYU from below his chin, tilted 10 degrees, standing in the open hangar door with plain amber sky behind him: he swallows, the corners of his mouth pulled down in a crooked, brave grimace, one gloved hand, whole hand, tugging at an ear flap. The tiny amber light of THE CORE, complete, in both lenses of his goggles. THE PIN at the lower border.
+MOVES: his head; the hand with the ear flap, as one piece; the lower jaw; the reflection.
+
+PANEL 7 (left, bottom, slanted panel). PSST. Extreme close-up, tilted 7 degrees. SEKAR, standing on a stool, presses her ear and cheek flat against the glowing honeycomb of THE CORE, which fills the LEFT third of the panel; her face, complete, turned to us, is lit amber from the LEFT: eyes wide with delight behind the round glasses, lips just parted in a whisper. Her other side is dark and plain.
+MOVES: her lower jaw; her eyelids; her ponytail; the light on her cheek.
+
+PANEL 8 (centre, bottom, slanted panel). NOBODY MOVES. Wide lens from above the tail, looking down, tilted 12 degrees. In FRONT, large, SEKAR's raised RIGHT hand with ONE finger up, whole hand and forearm, her head and ponytail at the lower LEFT border beside THE CORE. Below on the plain iron floor stand, small but complete, with clear gaps, five people frozen in the middle of a movement: ZAINAB with her hand at her coat collar, COLE with one foot in the air, one mechanic holding a dropped spanner by its very end, and THE TWO TEST PILOTS on their bench, mug tilted. All of them look up at the finger.
+MOVES: the raised hand with forearm, as one piece; each of the five people, alone; the spanner.
+
+PANEL 9 (right, bottom, round panel). JUST AN ENGINE. Round panel, close-up of COLE from the front: his ear and beret pressed against the other side of THE CORE at the RIGHT border, toothpick in the corner of his mouth, one eyebrow high, the other one low, mouth pulled flat: not impressed at all. Plain dark behind him LEFT.
+MOVES: his lower jaw with the toothpick; the high eyebrow; his head.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 9, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau jetnya punya dua mesin atau menyemburkan api, intinya jauh lebih besar atau lebih kecil daripada tong, mata Bayu terlihat, rambut Zainab terlihat, ada tulisan, langitnya biru, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-4/4.1/halaman-inti.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

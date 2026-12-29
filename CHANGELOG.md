@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Misi 4.1: teks CX untuk tiga halaman manga, 27 panel (`manga/fase-4/4.1/KIRIM-KE-CX.txt`), dengan acuan Alap Damar dan hanggar di `manga/acuan/fase-4/`. Kilasan prolog memakai panel yang sudah ada.
 - Cutscene 3.0 dan pembuka 3.1: panel Mayor Wulan di mejanya dan panel lima jet diganti gambar baru dari CX (`manga/fase-3/tambalan-fase-3.png`), dengan resolusi lebih tinggi. Badan Wulan proporsional, dan kelima jet sama dengan model 3D-nya. Perbandingannya di `manga/fase-3/3.0/banding-tambalan.png` dan `manga/fase-3/3.1/banding-tambalan.png`.
 - Pembuka 3.2: tetes air di panel fjord sekarang sebesar tetes sungguhan, dengan pantulan dan riak yang sepadan. Penutup 3.5: jet Cole tanpa tanduk di dua panel, seperti model 3D-nya. Perbandingannya di `manga/fase-3/3.2/banding-tetes.png` dan `manga/fase-3/3.5/banding-jet-cole.png`.
 - Pembuka dan penutup 3.6 lulus pemeriksaan dan ditandai siap di `manga/daftar-cutscene.json`. Semua cutscene Fase 3 sekarang siap dipasang.

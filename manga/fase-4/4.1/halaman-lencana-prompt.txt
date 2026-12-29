@@ -1,0 +1,85 @@
+Amber Wing, misi 4.1 "Mesin yang Berbisik", pembuka bagian dua: halaman 2 dari 3, "Itu miring", 10 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-4/4.1/halaman-lencana.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-3/3.4/halaman-sektor-gabungan.png : GAYA GAMBAR dan cahaya hangat di dalam ruangan. Orang, pesawat, dan tempatnya tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/wulan-marsekal.png : MARSEKAL ADIWANGSA, separuh kanan. Mayor Wulan tidak dipakai.
+- manga/desain/zainab-cole.png : ZAINAB (kiri) dan COLE (kanan). Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
+- manga/desain/sekar.png : SEKAR.
+- manga/acuan/fase-4/alap-damar.png : JET BAYU (Alap Damar). Bentuk, warna, dan ukuran bagiannya persis ini; gaya gambarnya ikut halaman manga. Nyala api di ekornya TIDAK dipakai, karena jetnya parkir.
+- manga/acuan/fase-3/bangkai.png : hanya gambar KANAN BAWAH: INTI, sebuah tong sarang madu amber dengan gelang toska. Sisanya tidak dipakai.
+- manga/fase-4/4.1/tata-letak-lencana.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- SKY: warm amber and cream in every panel, by day and by dusk; at night dull violet-brown. Never blue, not even the snow: snow is cream with soft violet shadows.
+- THE CORE: one lying barrel of glowing amber honeycomb with thin dark teal hoops, exactly as big as an oil barrel: a grown person could just put both arms around it. Its light is STEADY and warm: no rays, no sparks, no flames. There is no face, no body and no shape of a person in it. It is always the same object.
+- BAYU'S JET IN THE MORNING: the attached jet sheet, parked on its thin wheels, engine off, NO flame: charcoal hull, cream nose, amber canopy, wide orange bands, two slanted fins with dark tips, no teal on the wings. Its tail is open: the eight teal petal plates are NOT mounted yet, so THE CORE lies bare in the middle of the tail, exactly between the two fins, hugged by thick makeshift cables, hoses and clamps. Never two engines. SIZE: each fin is a little taller than a grown man, and THE CORE is at the height of a standing man's head, so people need a stool to reach it.
+- THE HANGAR: inside, a high round vault of plain grey ribs and smooth pale panels, a flat iron floor, few things, warm lamps. Through the open door only cream snow and hazy amber sky.
+- MARSHAL ADIWANGSA: exactly his sheet, the older man on the RIGHT half: peaked cap with a golden eagle, grey temples, violet uniform with dark red piping and gold cord. He is THINNER now: hollow cheeks, the collar a little too wide for his neck. A dark glove on his LEFT hand only; his RIGHT hand is bare, old, with clear knuckles. One black cane with a golden handle and a golden tip. He is Raka's father and stays controlled: the feeling is only in his eyes, his jaw and his hands.
+- THE PIN: one small golden eagle with spread wings on the LEFT side of BAYU's chest, the RIGHT side of the picture when he faces us. It sits slightly crooked in every panel. There is only this one pin on him.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap, the LEFT side of the picture when he faces us. SEKAR has none. IMPORTANT: draw the box on BAYU'S cap in EVERY panel where his head is visible.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, a small golden eagle-wing pin on his chest, a strip of red cloth tied around his LEFT wrist. The collar of his uniform is open over a bare neck: NO scarf, nothing around the neck. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- BAYU TODAY: he wears thin plain brown leather flying gloves. On the back of each glove runs one single hair-thin amber line, like a crack in old glaze. It is small and does not glow. Nobody looks at it.
+- ZAINAB: exactly her sheet: very tall, plain muted gold headscarf that covers her hair and neck in every panel, long dark coat. Two thin SMALL gold bracelets, made for a child's wrist, on her LEFT wrist, and nothing on the right.
+- COLE: exactly his sheet: broad, plain sea-blue beret, rolled sleeves, stubble, round patch with the head of a longhorn bull on his upper arm. He wears exactly ONE watch: the small square screen on his LEFT wrist. His RIGHT wrist is always bare.
+- SEKAR: exactly her sheet: round glasses, high ponytail with a green tie, violet work clothes with the green-edged tool apron.
+- SEKAR wears NO translator.
+
+MOOD OF THIS PAGE: Wonder first, then stiff and careful: people held apart by glass and posts, and one thing nobody says aloud.
+
+PANEL 1 (left, top, slanted panel). HE HAS NOT TOUCHED A THING. Camera flat on the iron floor, extreme wide lens, tilted 6 degrees. LEFT in FRONT, very large, one of BAYU's patched brown boots, complete to the knee, steps down toward THE CORE; the other boot behind it. His one long clean shadow falls LEFT over the smooth floor. Far RIGHT, small, the open tail of the jet with THE CORE, brighter than before, and SEKAR on her stool turning around with her mouth open.
+MOVES: the front boot with leg, as one piece; his shadow; the glow of THE CORE; SEKAR.
+
+PANEL 2 (centre, top, slanted panel). THE NEEDLES. Extreme close-up of a plain grey instrument board wired to THE CORE, seen from the side, tilted 11 degrees: SIX round dials of different sizes with cream faces, each with ONE thin black needle and only short plain marks, no numbers and no letters. All six needles point straight up, perfectly parallel. Every needle is a complete, separate shape with empty cream around it. Warm light falls on the glass from the LEFT.
+MOVES: each of the six needles, alone, around its pin; the light on the glass.
+
+PANEL 3 (right, top, slanted panel). SHE WATCHES THE NEEDLES. Tall close-up of ZAINAB from below in three-quarter view, tilted 5 degrees: very still, eyes lowered to something beneath us, NOT to BAYU, a tiny crease between her eyebrows, lips just open. Two fingers of her RIGHT hand turn the two small bracelets on her LEFT wrist at the lower border, both hands complete. TRANSLATOR on her RIGHT ear. Behind her, very small and complete, BAYU stands with hanging arms before the glow.
+MOVES: her lower jaw; her eyelids; the turning hand; BAYU.
+
+PANEL 4 (left, middle, slanted panel). TAP. Extreme close-up at floor level, tilted 13 degrees. The golden tip of THE MARSHAL's cane, one finger's width above the smooth iron floor, comes down in FRONT; behind it his two polished black boots, complete, in the light of the door, with one long shadow reaching toward us.
+MOVES: the cane, as one piece; the boots; the shadow.
+
+PANEL 5 (centre, middle, slanted panel). BEHIND GLASS. The biggest panel. We look through one large plain window of a small office in the hangar; the panes are clear in the middle, with frost only at the corners, and one thick dark window post stands between him and the others. LEFT of the post, large, from the hips up, THE MARSHAL in the open door, back light, much thinner, chin high, both eyes fixed on one single thing on the RIGHT, lips just open as if his voice had stopped. RIGHT of the post, smaller, complete, everyone has snapped to attention: BAYU in the middle, SEKAR, COLE, ZAINAB, clear gaps. Nobody else.
+MOVES: THE MARSHAL's lower jaw; his head; the cane with his gloved hand, as one piece; each person on the right; cold breath at his mouth.
+
+PANEL 6 (right, middle, round panel). HE SEES ONLY ONE THING. Round panel, extreme close-up of ONE eye of THE MARSHAL with heavy lid, wrinkles and grey eyebrow, under the shadow of the cap; in the dark pupil, tiny, complete and sharp, the reflection of THE PIN. The eye is dry, but the lower lid is tight.
+MOVES: the eyelid; the pupil with the reflection; the glint.
+
+PANEL 7 (left, bottom, slanted panel). IF YOU'D LIKE TO HAVE IT. Close, slightly from above, tilted 7 degrees. BAYU from the chest to the nose, goggles covering his eyes completely, chin lowered, mouth soft and careful in the middle of a sentence; both his gloved hands, whole hands and forearms, at THE PIN: two fingers already hold its clasp, the other hand is cupped below to catch it. The hair-thin amber line on the back of the glove, the red cloth on his LEFT wrist.
+MOVES: his lower jaw; both hands, as one piece; THE PIN; the ear flap.
+
+PANEL 8 (centre, bottom, slanted panel). HALFWAY. Extreme close-up from the side, tilted 9 degrees. THE MARSHAL's bare old RIGHT hand, whole hand, wrist and red-edged cuff, comes from the LEFT border, fingers a little open, and has stopped in the exact middle of empty air; RIGHT at the border, out of its reach, THE PIN on BAYU's violet chest. A whole hand's width of plain dark space between them.
+MOVES: the hand with forearm, as one piece; the fingers; the glint on THE PIN.
+
+PANEL 9 (right, bottom, slanted panel). IT'S CROOKED. Low angle, wide lens, tilted 8 degrees. In FRONT, very large, both hands of THE MARSHAL, one gloved, one bare, clench the golden handle of the cane, the bare knuckles white; above them his face, complete, turned away to the RIGHT toward warm light, jaw hard, eyes wet and far away, lips forming a short, cold sentence. Plain dark vault behind.
+MOVES: both hands with the cane, as one piece; his lower jaw; his eyelids.
+
+PANEL 10 (right, bottom, slanted panel). HE DID NOT SAY IT. Tall narrow panel from the dark inside, long view, tilted 3 degrees. In the bright tall opening of the hangar door stands THE MARSHAL, small, complete, seen from BEHIND, thin, one foot already outside, his head turned back just enough for us to see the edge of his cheek; the cane beside him. Nothing but cream snow light around him, steam drifting past.
+MOVES: THE MARSHAL, complete; his head; the drifting steam.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 10, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau jumlah jarumnya bukan enam atau ada angka di panel jarum, lencananya lebih dari satu, mata Bayu terlihat, rambut Zainab terlihat, ada tulisan, wajah Marsekal tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-4/4.1/halaman-lencana.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

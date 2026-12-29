@@ -1,0 +1,72 @@
+Amber Wing, misi 4.1 "Mesin yang Berbisik", penutup: halaman 3 dari 3, "Nada berikutnya", 8 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-4/4.1/halaman-senandung.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-3/3.6/halaman-sepatu-gabungan.png : GAYA GAMBAR, dan BANGKAI LUMBUNG di panel 1. Sepatu dan tempat lainnya tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/acuan/fase-4/alap-damar.png : JET BAYU (Alap Damar). Bentuk, warna, dan ukuran bagiannya persis ini; gaya gambarnya ikut halaman manga. Nyala api di ekornya TIDAK dipakai, karena jetnya parkir.
+- manga/acuan/fase-4/hanggar-es.png : HANGGAR DI ATAS ES. Bentuk dan warnanya saja; gaya gambarnya ikut halaman manga.
+- manga/fase-4/4.1/tata-letak-senandung.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- SKY: warm amber and cream in every panel, by day and by dusk; at night dull violet-brown. Never blue, not even the snow: snow is cream with soft violet shadows.
+- THE HANGAR AT NIGHT: everybody sleeps, all lamps are off. The dim, steady amber light of THE CORE is the only light, long soft-edged shadows are drawn in flat hard steps, the vault is plain dark violet-brown. Frost on the iron floor is cream and pale violet.
+- THE CORE: one lying barrel of glowing amber honeycomb with thin dark teal hoops, exactly as big as an oil barrel: a grown person could just put both arms around it. Its light is STEADY and warm: no rays, no sparks, no flames. There is no face, no body and no shape of a person in it. It is always the same object.
+- BAYU'S JET AT NIGHT: exactly the attached jet sheet, parked on its thin wheels, engine off, NO flame: charcoal hull, cream nose, amber canopy, wide orange bands, two slanted fins, and one single engine in the middle of the tail: THE CORE wrapped in eight smooth dark teal petal plates, amber light only in the gaps between them. Never two engines. SIZE: each fin is a little taller than a grown man; a sitting man's head is as high as the big main wheel and its strut.
+- BAYU is ALONE on this page. His mouth and chin carry the feeling.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap, the LEFT side of the picture when he faces us. SEKAR has none. IMPORTANT: draw the box on BAYU'S cap in EVERY panel where his head is visible.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, a small golden eagle-wing pin on his chest, a strip of red cloth tied around his LEFT wrist. The collar of his uniform is open over a bare neck: NO scarf, nothing around the neck. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- BAYU TODAY: he wears thin plain brown leather flying gloves. On the back of each glove runs one single hair-thin amber line, like a crack in old glaze. It is small and does not glow. Nobody looks at it.
+- THE PIN: one small golden eagle with spread wings on the LEFT side of BAYU's chest, the RIGHT side of the picture when he faces us. It sits slightly crooked in every panel. There is only this one pin on him.
+
+MOOD OF THIS PAGE: Late at night, alone with a machine: quiet and content, then a chill of wonder.
+
+PANEL 1 (left, top, slanted panel). EVERYONE IS ASLEEP. The biggest panel. Very wide lens from the dark door, low, tilted 4 degrees: the enormous black vault with its plain ribs, and far away in the middle, small but complete, BAYU'S JET in side view with the one dim amber light at its tail; the light lies on the frosty floor as one long flat path toward us. BAYU is a tiny dark dot at the wheel.
+MOVES: the path of light on the floor; frost glitter; one thin thread of steam under the vault.
+
+PANEL 2 (right, top, slanted panel). HE IS CONTENT, FOR ONCE. Camera close to the floor at the height of his boots, wide lens, tilted 8 degrees. BAYU, complete, sits on the iron floor, back against the big main wheel of the jet, legs stretched out toward us, boots large in FRONT, hands folded on his stomach, a plain grey blanket over his shoulders, a small tired smile. Above him the dark belly of the jet, plain; from the RIGHT, out of view, falls the dim amber light.
+MOVES: his chest and shoulders with the blanket; his head; one boot; his breath in the cold.
+
+PANEL 3 (left, middle, slanted panel). FROST. Extreme close-up at floor level, tilted 10 degrees: flat iron covered with large, clear, fern-shaped frost crystals, cream and pale violet, and between them smooth dark ice in which THE CORE in its teal petals is mirrored upside down, dim and steady, complete. At the upper LEFT border the heel of one of BAYU's boots.
+MOVES: the glitter on single crystals; the mirrored light; a small cloud of breath from the LEFT.
+
+PANEL 4 (centre, middle, slanted panel). A FEW NOTES. Close-up of BAYU from slightly above in three-quarter view, tilted 9 degrees: his head has just come up from the wheel, turned to the RIGHT toward the light, lips closed, the smile gone, breath held, listening with his whole body. One ear flap still swings. Dark plain hull behind him. TRANSLATOR on the RIGHT ear flap.
+MOVES: his head; the ear flap; his shoulders.
+
+PANEL 5 (right, middle, round panel). WITHOUT THINKING. Round panel, extreme close-up from below: only the lower half of BAYU's face, from the lower edge of the goggles to the collar, lit amber from the RIGHT, lips gently pursed in the middle of a hummed note, chin raised, one small cloud of breath in front of plain darkness.
+MOVES: his lips and lower jaw; his throat; the cloud of breath.
+
+PANEL 6 (right, middle, slanted panel). IT ANSWERED. Extreme close-up straight into one gap between two dark teal petals of THE CORE, tilted 12 degrees: neat amber honeycomb cells going deeper and deeper, warm, clear and empty, a little brighter in the depth. The two smooth petals frame the picture LEFT and RIGHT. No face, no shape, nothing alive inside.
+MOVES: the light in single cells; the glow in the depth; the edges of the two petals.
+
+PANEL 7 (left, bottom, slanted panel). HOW DO YOU KNOW THIS SONG? Close, over BAYU's LEFT shoulder, tilted 7 degrees. LEFT in FRONT his face in lost profile, cap and goggles, mouth open on a whisper, lips trembling; from him his LEFT arm, complete, with amber band and red cloth, reaches to the RIGHT, and the gloved palm lies flat on a smooth dark teal petal beside a glowing gap; we see the back of the hand with its hair-thin amber line. The dark behind is plain.
+MOVES: his lower jaw; the arm with hand, as one piece; the glow in the gap; his breath.
+
+PANEL 8 (right, bottom, slanted panel). ONE SMALL PERSON BESIDE ONE LIGHT. Looking straight down from the top of the vault, very wide lens, tilted 14 degrees: an enormous dark iron floor with pale frost; in the middle, small and complete, BAYU'S JET exactly as in the top view of its sheet, one dim amber light at its tail, and beside that light BAYU, tiny but clear, standing with one hand on the metal, his one long shadow stretching away over the frost. Nothing else, no other people, no tools.
+MOVES: BAYU; his shadow; the pool of dim light; frost glitter.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 8, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau jetnya punya dua mesin atau menyemburkan api, ada wajah atau bentuk orang di dalam inti, ada orang lain selain Bayu, mata Bayu terlihat, ada tulisan, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-4/4.1/halaman-senandung.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
