@@ -16469,6 +16469,2242 @@
      "ada": true
     }
    ]
+  },
+  "3.5-buka": {
+   "siap": false,
+   "gambar_lengkap": true,
+   "audio_lengkap": true,
+   "gerak": "manga/fase-3/3.5/gerak-buka.json",
+   "waktu_dari_suara": true,
+   "lama": 66.7,
+   "catatan": [
+    "belum disetujui pemilik game"
+   ],
+   "audio": [
+    {
+     "berkas": "manga/fase-3/3.5/vo/pembuka.mp3",
+     "ada": true,
+     "mulai": 0.0
+    }
+   ],
+   "panel": [
+    {
+     "kode": "K2",
+     "mulai": 0,
+     "selesai": 3.35,
+     "subtitle": [
+      {
+       "mulai": 0.05,
+       "id": "Tepi Sungai Nil, siang hari. Hujan menetes dari atap tenda, tepat ke tengah meja.",
+       "en": "The banks of the Nile, midday. Rain dripped through the tent roof, right onto the middle of the table."
+      }
+     ]
+    },
+    {
+     "kode": "K1",
+     "mulai": 3.35,
+     "selesai": 6.35,
+     "subtitle": []
+    },
+    {
+     "kode": "K2b",
+     "mulai": 6.35,
+     "selesai": 12.35,
+     "subtitle": []
+    },
+    {
+     "kode": "K2c",
+     "mulai": 12.35,
+     "selesai": 14.15,
+     "subtitle": []
+    },
+    {
+     "kode": "K2d",
+     "mulai": 14.15,
+     "selesai": 16.0,
+     "subtitle": []
+    },
+    {
+     "kode": "K2e",
+     "mulai": 16.0,
+     "selesai": 18.45,
+     "subtitle": []
+    },
+    {
+     "kode": "K2f",
+     "mulai": 18.45,
+     "selesai": 21.3,
+     "subtitle": [
+      {
+       "mulai": 18.5,
+       "id": "Dan dua-duanya tidak mau menggeser kursi. Karena itu berarti mengalah.",
+       "en": "And neither would move a chair. Because that would mean giving in."
+      }
+     ]
+    },
+    {
+     "kode": "K3",
+     "mulai": 21.3,
+     "selesai": 23.84,
+     "subtitle": []
+    },
+    {
+     "kode": "K4",
+     "mulai": 23.84,
+     "selesai": 27.99,
+     "subtitle": [
+      {
+       "mulai": 23.94,
+       "id": "Di luar, skuadron itu menunggu, berbagi satu terpal.",
+       "en": "Outside, the squadron waited, sharing a single tarp."
+      }
+     ]
+    },
+    {
+     "kode": "K5",
+     "mulai": 27.99,
+     "selesai": 33.24,
+     "subtitle": [
+      {
+       "mulai": 28.14,
+       "id": "\"Dunia mau kiamat, dan mereka ribut soal siapa yang dijaga duluan.\"",
+       "en": "\"World's ending, and they're fighting over who gets guarded first.\""
+      }
+     ]
+    },
+    {
+     "kode": "K6",
+     "mulai": 33.24,
+     "selesai": 36.81,
+     "subtitle": [
+      {
+       "mulai": 33.59,
+       "id": "\"Seperti waktu kamu ribut sama Karam soal ranjang atas?\"",
+       "en": "\"You mean like when you fought Karam over the top bunk?\""
+      }
+     ]
+    },
+    {
+     "kode": "K7",
+     "mulai": 36.81,
+     "selesai": 39.6,
+     "subtitle": [
+      {
+       "mulai": 36.91,
+       "id": "Cole mau menjawab, lalu tidak jadi.",
+       "en": "Cole was about to answer, then thought better of it."
+      }
+     ]
+    },
+    {
+     "kode": "K8",
+     "mulai": 39.6,
+     "selesai": 44.35,
+     "subtitle": [
+      {
+       "mulai": 39.7,
+       "id": "Bayu pura-pura batuk, supaya tidak ketahuan tertawa. Tidak berhasil.",
+       "en": "Bayu pretended to cough, to hide his laugh. It didn't work."
+      }
+     ]
+    },
+    {
+     "kode": "K9",
+     "mulai": 44.35,
+     "selesai": 47.55,
+     "subtitle": [
+      {
+       "mulai": 44.5,
+       "id": "Mateo masuk membawa panci teh. Tanpa diminta, ia menarik meja itu. Setengah meter saja.",
+       "en": "Mateo came in with a pot of tea. Without being asked, he pulled the table aside. Just half a meter."
+      }
+     ]
+    },
+    {
+     "kode": "KA",
+     "mulai": 47.55,
+     "selesai": 52.5,
+     "subtitle": []
+    },
+    {
+     "kode": "KB",
+     "mulai": 52.5,
+     "selesai": 55.82,
+     "subtitle": [
+      {
+       "mulai": 52.6,
+       "id": "Sekarang hujannya jatuh ke lantai.",
+       "en": "Now the rain fell on the floor."
+      }
+     ]
+    },
+    {
+     "kode": "KBb",
+     "mulai": 55.82,
+     "selesai": 58.75,
+     "subtitle": [
+      {
+       "mulai": 55.92,
+       "id": "Kedua delegasi menatap meja yang kering. Lalu saling menatap.",
+       "en": "Both delegations stared at the dry table. Then at each other."
+      }
+     ]
+    },
+    {
+     "kode": "KBc",
+     "mulai": 58.75,
+     "selesai": 61.4,
+     "subtitle": []
+    },
+    {
+     "kode": "KBd",
+     "mulai": 61.4,
+     "selesai": 66.7,
+     "subtitle": [
+      {
+       "mulai": 61.7,
+       "id": "\"Air nggak pernah tanya sungainya punya siapa. Pakai gula?\"",
+       "en": "\"Water never asks whose river it is. Sugar?\""
+      }
+     ]
+    }
+   ],
+   "gambar": [
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K1-L-butir.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K1-L-mahkota.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K1-L-tetes.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K1-L-tinta.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K2-L-kanan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K2-L-kiri.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K2-L-percik.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K2-L-tetes.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K3-L-kanan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K4-L-cole.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K4-L-dua.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K5-L-antara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K5-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K5-L-lidi.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K6-L-antara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K6-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K7-L-buka.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K7-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K7-L-tangan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K8-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K9-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K9-L-mateo.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/K9-L-uap.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/KA-L-bukit.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/KA-L-j0.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/KA-L-j1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/KA-L-j2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/KA-L-j3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/KA-L-kaki.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/KA-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/KB-L-buka.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/KB-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/KB-L-teh.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/KB-L-tetes.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/halaman-tenda.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-K2-L-kanan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-K2-L-kiri.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-K2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-K3-L-kanan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-K3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-K4-L-cole.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-K4-L-dua.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-K4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-K5-L-antara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-K5-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-K5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-K5-L-lidi.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-K6-L-antara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-K6-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-K6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-K8-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-K9-L-uap.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-KA-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-KB-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-KBb-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-KBc-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-KBd-L-latar.png",
+     "ada": true
+    }
+   ]
+  },
+  "3.5-tutup": {
+   "siap": false,
+   "gambar_lengkap": true,
+   "audio_lengkap": true,
+   "gerak": "manga/fase-3/3.5/gerak-tutup.json",
+   "waktu_dari_suara": true,
+   "lama": 75.0,
+   "catatan": [
+    "belum disetujui pemilik game"
+   ],
+   "audio": [
+    {
+     "berkas": "manga/fase-3/3.5/vo/penutup.mp3",
+     "ada": true,
+     "mulai": 0.0
+    }
+   ],
+   "panel": [
+    {
+     "kode": "A1",
+     "mulai": 0,
+     "selesai": 6.8,
+     "subtitle": [
+      {
+       "mulai": 0.05,
+       "id": "Hujan sudah berhenti. Kali ini, mereka duduk rapat mengelilingi api.",
+       "en": "The rain had stopped. This time, they sat close together around the fire."
+      }
+     ]
+    },
+    {
+     "kode": "A2",
+     "mulai": 6.8,
+     "selesai": 10.35,
+     "subtitle": [
+      {
+       "mulai": 6.9,
+       "id": "Pakaian basah dijemur di laras senapan jet Cole. Dan Cole membiarkannya.",
+       "en": "Wet clothes hung from the gun barrels of Cole's jet. And Cole let them."
+      }
+     ]
+    },
+    {
+     "kode": "A1b",
+     "mulai": 10.35,
+     "selesai": 12.82,
+     "subtitle": []
+    },
+    {
+     "kode": "A3",
+     "mulai": 12.82,
+     "selesai": 16.93,
+     "subtitle": [
+      {
+       "mulai": 12.92,
+       "id": "Hana mengajari Mateo melipat burung dari kertas peta.",
+       "en": "Hana was teaching Mateo to fold a bird out of map paper."
+      }
+     ]
+    },
+    {
+     "kode": "A4",
+     "mulai": 16.93,
+     "selesai": 21.73,
+     "subtitle": [
+      {
+       "mulai": 17.08,
+       "id": "Zainab mendengarkan mereka, sambil memejamkan mata.",
+       "en": "Zainab listened to them, with her eyes closed."
+      }
+     ]
+    },
+    {
+     "kode": "A5",
+     "mulai": 21.73,
+     "selesai": 29.29,
+     "subtitle": [
+      {
+       "mulai": 21.83,
+       "id": "Cole mengeluarkan sebuah foto. Ia dan seorang pilot lain, tertawa, saling merangkul.",
+       "en": "Cole took out a photo. Himself and another pilot, laughing, arms around each other."
+      }
+     ]
+    },
+    {
+     "kode": "A5b",
+     "mulai": 29.29,
+     "selesai": 32.43,
+     "subtitle": [
+      {
+       "mulai": 29.49,
+       "id": "\"Danny. Rekan sayapku.\"",
+       "en": "\"That's Danny. My wingman.\""
+      }
+     ]
+    },
+    {
+     "kode": "A7",
+     "mulai": 32.43,
+     "selesai": 36.7,
+     "subtitle": [
+      {
+       "mulai": 32.58,
+       "id": "\"Aku kasih aba-aba, dia jawab 'copy', padahal radionya rusak dan dia nggak dengar jelas.\"",
+       "en": "\"I gave him a call, he said 'copy', but his radio was shot and he hadn't heard me right.\""
+      }
+     ]
+    },
+    {
+     "kode": "A7b",
+     "mulai": 36.7,
+     "selesai": 40.86,
+     "subtitle": []
+    },
+    {
+     "kode": "A6",
+     "mulai": 40.86,
+     "selesai": 43.65,
+     "subtitle": [
+      {
+       "mulai": 41.01,
+       "id": "\"Dia nggak mau kelihatan bodoh di depanku.\"",
+       "en": "\"He didn't want to look dumb in front of me.\""
+      }
+     ]
+    },
+    {
+     "kode": "A8",
+     "mulai": 43.65,
+     "selesai": 46.21,
+     "subtitle": [
+      {
+       "mulai": 43.9,
+       "id": "Kayu di api meletup.",
+       "en": "The wood popped in the fire."
+      }
+     ]
+    },
+    {
+     "kode": "AA",
+     "mulai": 46.21,
+     "selesai": 48.55,
+     "subtitle": [
+      {
+       "mulai": 46.31,
+       "id": "Sekarang Bayu mengerti. Sekop yang dilempar itu. Wajah yang merah itu. Semuanya.",
+       "en": "Now Bayu understood. That shovel, thrown down. That red face. All of it."
+      }
+     ]
+    },
+    {
+     "kode": "C1",
+     "mulai": 48.55,
+     "selesai": 50.45,
+     "subtitle": []
+    },
+    {
+     "kode": "C2",
+     "mulai": 50.45,
+     "selesai": 52.1,
+     "subtitle": []
+    },
+    {
+     "kode": "C3",
+     "mulai": 52.1,
+     "selesai": 54.19,
+     "subtitle": []
+    },
+    {
+     "kode": "A9",
+     "mulai": 54.19,
+     "selesai": 58.05,
+     "subtitle": [
+      {
+       "mulai": 54.34,
+       "id": "Ia mengembalikan foto itu, dengan dua tangan.",
+       "en": "He gave the photo back, with both hands."
+      }
+     ]
+    },
+    {
+     "kode": "AAb",
+     "mulai": 58.05,
+     "selesai": 60.96,
+     "subtitle": [
+      {
+       "mulai": 58.2,
+       "id": "\"Dia pasti senang terbang sama kamu.\"",
+       "en": "\"I'm sure he was glad to be flying with you.\""
+      }
+     ]
+    },
+    {
+     "kode": "AB",
+     "mulai": 60.96,
+     "selesai": 64.15,
+     "subtitle": [
+      {
+       "mulai": 61.11,
+       "id": "Cole menunjuk lencana elang di dada Bayu.",
+       "en": "Cole nodded at the eagle badge on Bayu's chest."
+      }
+     ]
+    },
+    {
+     "kode": "ABb",
+     "mulai": 64.15,
+     "selesai": 66.44,
+     "subtitle": [
+      {
+       "mulai": 64.25,
+       "id": "\"Yang itu punya siapa?\"",
+       "en": "\"Whose is that?\""
+      }
+     ]
+    },
+    {
+     "kode": "ABc",
+     "mulai": 66.44,
+     "selesai": 69.97,
+     "subtitle": [
+      {
+       "mulai": 66.54,
+       "id": "\"Kakakku. Cuma dipinjamkan.\"",
+       "en": "\"My big brother's. It's only a loan.\""
+      }
+     ]
+    },
+    {
+     "kode": "AC",
+     "mulai": 69.97,
+     "selesai": 75.0,
+     "subtitle": [
+      {
+       "mulai": 70.22,
+       "id": "Mereka berdua duduk di sana, sampai apinya tinggal bara.",
+       "en": "The two of them sat there, until the fire was only embers."
+      }
+     ]
+    }
+   ],
+   "gambar": [
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A1-L-api0.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A1-L-api1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A1-L-api2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A1-L-api3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A1-L-api4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A1-L-bayu.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A1-L-dua.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A2-L-kaus.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A2-L-syal.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A3-L-mateo.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A5-L-foto.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A6-L-antara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A6-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A7-L-jet1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A7-L-jet2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A7-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A8-L-api0.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A8-L-api1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A8-L-api2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A8-L-api3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A8-L-api4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A8-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A9-L-foto.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/A9-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/AA-L-antara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/AA-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/AA-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/AB-L-bayu.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/AB-L-cole.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/AB-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/AC-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/C1-L-cole.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/C1-L-gunduk.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/C1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/C1-L-sekop.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/C2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/C3-L-kata.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/C3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/halaman-api.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/halaman-kilas.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-A1-L-bayu.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-A1-L-dua.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-A1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-A1b-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-A2-L-kaus.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-A2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-A2-L-syal.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-A3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-A3-L-mateo.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-A4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-A6-L-antara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-A6-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-A6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-A7-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-A8-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-A9-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-AA-L-antara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-AA-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-AA-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-AC-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-C2-L-latar.png",
+     "ada": true
+    }
+   ]
+  },
+  "3.6-buka": {
+   "siap": false,
+   "gambar_lengkap": true,
+   "audio_lengkap": true,
+   "gerak": "manga/fase-3/3.6/gerak-buka.json",
+   "waktu_dari_suara": true,
+   "lama": 65.9,
+   "catatan": [
+    "belum disetujui pemilik game"
+   ],
+   "audio": [
+    {
+     "berkas": "manga/fase-3/3.6/vo/pembuka.mp3",
+     "ada": true,
+     "mulai": 0.0
+    }
+   ],
+   "panel": [
+    {
+     "kode": "N1",
+     "mulai": 0,
+     "selesai": 5.44,
+     "subtitle": [
+      {
+       "mulai": 0.05,
+       "id": "Grand Canyon. Terlalu luas untuk satu pandangan.",
+       "en": "The Grand Canyon. Too vast for a single look."
+      }
+     ]
+    },
+    {
+     "kode": "N1b",
+     "mulai": 5.44,
+     "selesai": 11.94,
+     "subtitle": [
+      {
+       "mulai": 5.54,
+       "id": "Di bibirnya berdiri lima orang, kecil seperti lima batu.",
+       "en": "On its rim stood five people, small as five stones."
+      }
+     ]
+    },
+    {
+     "kode": "N2",
+     "mulai": 11.94,
+     "selesai": 18.47,
+     "subtitle": [
+      {
+       "mulai": 12.09,
+       "id": "Dan di atas ngarai itu melayang kapal induk musuh. Sebesar kota.",
+       "en": "And above the canyon hung the enemy's mothership. As big as a city."
+      }
+     ]
+    },
+    {
+     "kode": "N3",
+     "mulai": 18.47,
+     "selesai": 21.01,
+     "subtitle": [
+      {
+       "mulai": 18.62,
+       "id": "Cole melepas baretnya.",
+       "en": "Cole took off his beret."
+      }
+     ]
+    },
+    {
+     "kode": "N3b",
+     "mulai": 21.01,
+     "selesai": 24.15,
+     "subtitle": [
+      {
+       "mulai": 21.06,
+       "id": "\"Kakekku bawa aku ke sini waktu umurku tujuh tahun. Aku muntah di sepatu beliau.\"",
+       "en": "\"My granddad brought me here when I was seven. I threw up on his boots.\""
+      }
+     ]
+    },
+    {
+     "kode": "N4",
+     "mulai": 24.15,
+     "selesai": 27.44,
+     "subtitle": []
+    },
+    {
+     "kode": "N3c",
+     "mulai": 27.44,
+     "selesai": 31.58,
+     "subtitle": [
+      {
+       "mulai": 27.54,
+       "id": "\"Rumah kami dua jam dari sini. Dulu.\"",
+       "en": "\"We lived two hours from here. Used to.\""
+      }
+     ]
+    },
+    {
+     "kode": "N5",
+     "mulai": 31.58,
+     "selesai": 33.7,
+     "subtitle": [
+      {
+       "mulai": 31.68,
+       "id": "Mateo menyipitkan mata, ke perut kapal yang menggembung itu.",
+       "en": "Mateo squinted up at the ship's swollen belly."
+      }
+     ]
+    },
+    {
+     "kode": "N6",
+     "mulai": 33.7,
+     "selesai": 35.9,
+     "subtitle": []
+    },
+    {
+     "kode": "N5b",
+     "mulai": 35.9,
+     "selesai": 39.83,
+     "subtitle": [
+      {
+       "mulai": 36.0,
+       "id": "\"Mirip lumbung. Lumbung yang penuh, habis panen.\"",
+       "en": "\"It looks like a granary. A full one, after the harvest.\""
+      }
+     ]
+    },
+    {
+     "kode": "N6b",
+     "mulai": 39.83,
+     "selesai": 41.44,
+     "subtitle": [
+      {
+       "mulai": 39.88,
+       "id": "Nama itu menempel.",
+       "en": "The name stuck."
+      }
+     ]
+    },
+    {
+     "kode": "N7",
+     "mulai": 41.44,
+     "selesai": 44.55,
+     "subtitle": [
+      {
+       "mulai": 41.54,
+       "id": "Sekar menggambarnya di tanah, dengan ranting. Lalu memberi tiga tanda silang.",
+       "en": "Sekar drew it in the dirt with a twig. Then she marked three crosses."
+      }
+     ]
+    },
+    {
+     "kode": "N7b",
+     "mulai": 44.55,
+     "selesai": 46.78,
+     "subtitle": []
+    },
+    {
+     "kode": "N8",
+     "mulai": 46.78,
+     "selesai": 50.59,
+     "subtitle": [
+      {
+       "mulai": 46.88,
+       "id": "\"Kalau tiga ini putus, dia jatuh karena beratnya sendiri.\"",
+       "en": "\"If these three go, it'll fall under its own weight.\""
+      }
+     ]
+    },
+    {
+     "kode": "N8b",
+     "mulai": 50.59,
+     "selesai": 54.98,
+     "subtitle": [
+      {
+       "mulai": 50.69,
+       "id": "\"Yang aku nggak ngerti, isinya apa, sih? Kenapa berat banget?\"",
+       "en": "\"What I don't get is, what's inside? Why is it so heavy?\""
+      }
+     ]
+    },
+    {
+     "kode": "N1c",
+     "mulai": 54.98,
+     "selesai": 57.15,
+     "subtitle": [
+      {
+       "mulai": 55.18,
+       "id": "Tidak ada yang menjawab.",
+       "en": "No one answered."
+      }
+     ]
+    },
+    {
+     "kode": "N9",
+     "mulai": 57.15,
+     "selesai": 61.12,
+     "subtitle": [
+      {
+       "mulai": 57.3,
+       "id": "Zainab menghapus gambar itu, dengan sepatunya.",
+       "en": "Zainab wiped the drawing away with her boot."
+      }
+     ]
+    },
+    {
+     "kode": "NA",
+     "mulai": 61.12,
+     "selesai": 65.9,
+     "subtitle": [
+      {
+       "mulai": 61.32,
+       "id": "\"Apa pun isinya, hari ini ia jatuh.\"",
+       "en": "\"Whatever it is, it falls today.\""
+      }
+     ]
+    }
+   ],
+   "gambar": [
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N1-L-dua.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N1-L-tiga.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N2-L-kapal.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N2-L-terang.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N3-L-antara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N3-L-baret.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N3-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N4-L-bot.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N7-L-g0.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N7-L-g1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N7-L-g2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N7-L-g3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N7-L-g4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N7-L-g5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N7-L-g6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N7-L-g7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N7-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N7-L-tangan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N7-L-x0.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N7-L-x1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N7-L-x2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N8-L-antara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N8-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N8-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N8-L-tangan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N9-L-bot.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N9-L-debu.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N9-L-g0.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N9-L-g1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N9-L-g2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N9-L-g3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N9-L-g4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N9-L-g5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/N9-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/NA-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/NA-L-o1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/NA-L-o2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/NA-L-o3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/NA-L-o4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/NA-L-o5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/halaman-ngarai.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-N1-L-dua.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-N1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-N1-L-tiga.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-N1b-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-N1c-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-N3-L-antara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-N3-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-N3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-N3b-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-N3c-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-N4-L-bot.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-N4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-N5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-N7-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-N8-L-antara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-N8-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-N8-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-N8-L-tangan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-N8b-L-latar.png",
+     "ada": true
+    }
+   ]
+  },
+  "3.6-tutup": {
+   "siap": false,
+   "gambar_lengkap": true,
+   "audio_lengkap": true,
+   "gerak": "manga/fase-3/3.6/gerak-tutup.json",
+   "waktu_dari_suara": true,
+   "lama": 106.8,
+   "catatan": [
+    "belum disetujui pemilik game"
+   ],
+   "audio": [
+    {
+     "berkas": "manga/fase-3/3.6/vo/penutup.mp3",
+     "ada": true,
+     "mulai": 0.0
+    }
+   ],
+   "panel": [
+    {
+     "kode": "P1",
+     "mulai": 0,
+     "selesai": 3.05,
+     "subtitle": [
+      {
+       "mulai": 0.05,
+       "id": "Malam itu, seluruh dunia turun ke jalan!",
+       "en": "That night, the whole world took to the streets!"
+      }
+     ]
+    },
+    {
+     "kode": "P2",
+     "mulai": 3.05,
+     "selesai": 4.3,
+     "subtitle": [
+      {
+       "mulai": 3.1,
+       "id": "Lonceng gereja. Beduk masjid. Petasan. Orang-orang asing saling berpelukan.",
+       "en": "Church bells. Mosque drums. Firecrackers. Strangers hugging each other."
+      }
+     ]
+    },
+    {
+     "kode": "P3",
+     "mulai": 4.3,
+     "selesai": 5.35,
+     "subtitle": []
+    },
+    {
+     "kode": "P4",
+     "mulai": 5.35,
+     "selesai": 6.2,
+     "subtitle": []
+    },
+    {
+     "kode": "P5",
+     "mulai": 6.2,
+     "selesai": 8.65,
+     "subtitle": []
+    },
+    {
+     "kode": "RX",
+     "mulai": 8.65,
+     "selesai": 11.05,
+     "subtitle": [
+      {
+       "mulai": 8.7,
+       "id": "Jarum radio berputar lagi. Dan sekarang, semua bahasa mengatakan satu kata yang sama.",
+       "en": "The radio needle turned again. And now, every language was saying the same word."
+      }
+     ]
+    },
+    {
+     "kode": "P6",
+     "mulai": 11.05,
+     "selesai": 14.71,
+     "subtitle": []
+    },
+    {
+     "kode": "P6b",
+     "mulai": 14.71,
+     "selesai": 16.1,
+     "subtitle": [
+      {
+       "mulai": 14.76,
+       "id": "Menang.",
+       "en": "Victory."
+      }
+     ]
+    },
+    {
+     "kode": "P7",
+     "mulai": 16.1,
+     "selesai": 19.6,
+     "subtitle": [
+      {
+       "mulai": 16.15,
+       "id": "Di gurun, skuadron itu membuat api. Mateo pincang, tapi menari.",
+       "en": "In the desert, the squadron lit a fire. Mateo was limping, but he danced."
+      }
+     ]
+    },
+    {
+     "kode": "P7b",
+     "mulai": 19.6,
+     "selesai": 22.5,
+     "subtitle": []
+    },
+    {
+     "kode": "P8",
+     "mulai": 22.5,
+     "selesai": 28.4,
+     "subtitle": [
+      {
+       "mulai": 22.6,
+       "id": "Dan untuk pertama kalinya, Zainab tersenyum. Kecil saja.",
+       "en": "And for the first time, Zainab smiled. Just a little."
+      }
+     ]
+    },
+    {
+     "kode": "P8b",
+     "mulai": 28.4,
+     "selesai": 34.47,
+     "subtitle": [
+      {
+       "mulai": 28.55,
+       "id": "\"Hari ini kita menang. Bersenang-senanglah. Kalian pantas mendapatkannya.\"",
+       "en": "\"Today, we won. Go on, celebrate. You've earned it.\""
+      }
+     ]
+    },
+    {
+     "kode": "P9",
+     "mulai": 34.47,
+     "selesai": 36.3,
+     "subtitle": [
+      {
+       "mulai": 34.57,
+       "id": "Cole berdiri di depan Bayu, dan mengulurkan tangan.",
+       "en": "Cole stood before Bayu, and held out his hand."
+      }
+     ]
+    },
+    {
+     "kode": "PA",
+     "mulai": 36.3,
+     "selesai": 38.79,
+     "subtitle": []
+    },
+    {
+     "kode": "PAb",
+     "mulai": 38.79,
+     "selesai": 44.08,
+     "subtitle": [
+      {
+       "mulai": 38.89,
+       "id": "Di depan semua orang. Sama seperti waktu ia memarahinya.",
+       "en": "In front of everyone. Just like the day he had yelled at him."
+      }
+     ]
+    },
+    {
+     "kode": "PAc",
+     "mulai": 44.08,
+     "selesai": 48.55,
+     "subtitle": [
+      {
+       "mulai": 44.23,
+       "id": "\"Waktu itu aku salah ngomong, dan aku salah soal kamu.\"",
+       "en": "\"I said it wrong back then, and I was wrong about you.\""
+      }
+     ]
+    },
+    {
+     "kode": "PAd",
+     "mulai": 48.55,
+     "selesai": 51.78,
+     "subtitle": [
+      {
+       "mulai": 48.65,
+       "id": "\"Kapan pun kamu bilang 'siap', aku ikut.\"",
+       "en": "\"Anytime you say you're ready, I'm with you.\""
+      }
+     ]
+    },
+    {
+     "kode": "PB",
+     "mulai": 51.78,
+     "selesai": 53.83,
+     "subtitle": [
+      {
+       "mulai": 51.88,
+       "id": "Bayu menjabat tangan itu.",
+       "en": "Bayu shook it."
+      }
+     ]
+    },
+    {
+     "kode": "PAe",
+     "mulai": 53.83,
+     "selesai": 56.35,
+     "subtitle": [
+      {
+       "mulai": 53.93,
+       "id": "\"Aku bakal bilang kalau aku nggak ngerti.\"",
+       "en": "\"I'll tell you if I don't understand.\""
+      }
+     ]
+    },
+    {
+     "kode": "PC",
+     "mulai": 56.35,
+     "selesai": 59.45,
+     "subtitle": [
+      {
+       "mulai": 56.45,
+       "id": "Cole tertawa, dan memeluknya.",
+       "en": "Cole laughed, and pulled him into a hug."
+      }
+     ]
+    },
+    {
+     "kode": "S1",
+     "mulai": 59.45,
+     "selesai": 64.1,
+     "subtitle": [
+      {
+       "mulai": 59.7,
+       "id": "Agak jauh dari api, Sekar menyusuri bangkai Lumbung dengan senternya.",
+       "en": "Some way from the fire, Sekar searched the Granary's wreck with her flashlight."
+      }
+     ]
+    },
+    {
+     "kode": "S2",
+     "mulai": 64.1,
+     "selesai": 66.55,
+     "subtitle": []
+    },
+    {
+     "kode": "S4",
+     "mulai": 66.55,
+     "selesai": 69.55,
+     "subtitle": [
+      {
+       "mulai": 66.65,
+       "id": "Cahayanya melewati sesuatu. Berhenti. Lalu kembali.",
+       "en": "Its beam passed over something. Stopped. Then came back."
+      }
+     ]
+    },
+    {
+     "kode": "S3",
+     "mulai": 69.55,
+     "selesai": 71.75,
+     "subtitle": []
+    },
+    {
+     "kode": "S4b",
+     "mulai": 71.75,
+     "selesai": 74.26,
+     "subtitle": []
+    },
+    {
+     "kode": "S5",
+     "mulai": 74.26,
+     "selesai": 79.4,
+     "subtitle": [
+      {
+       "mulai": 74.41,
+       "id": "Di atas pasir tergeletak sebuah sepatu anak. Cuma sebelah. Bersih. Sama sekali tidak terbakar.",
+       "en": "On the sand lay a child's shoe. Just one. Clean. Not burned at all."
+      }
+     ]
+    },
+    {
+     "kode": "S5b",
+     "mulai": 79.4,
+     "selesai": 84.9,
+     "subtitle": []
+    },
+    {
+     "kode": "S6",
+     "mulai": 84.9,
+     "selesai": 92.14,
+     "subtitle": [
+      {
+       "mulai": 85.05,
+       "id": "Ia melihat ke sekelilingnya. Tidak ada rumah. Tidak ada jalan. Cuma gurun.",
+       "en": "She looked around her. No houses. No road. Only desert."
+      }
+     ]
+    },
+    {
+     "kode": "S7",
+     "mulai": 92.14,
+     "selesai": 94.82,
+     "subtitle": [
+      {
+       "mulai": 92.29,
+       "id": "\"Kok ada sepatu di sini...?\"",
+       "en": "\"What's a shoe doing out here...?\""
+      }
+     ]
+    },
+    {
+     "kode": "S1b",
+     "mulai": 94.82,
+     "selesai": 98.05,
+     "subtitle": [
+      {
+       "mulai": 94.92,
+       "id": "Dari arah api, terdengar nyanyian.",
+       "en": "From the fire came the sound of singing."
+      }
+     ]
+    },
+    {
+     "kode": "S8",
+     "mulai": 98.05,
+     "selesai": 101.53,
+     "subtitle": [
+      {
+       "mulai": 98.15,
+       "id": "Sekar memasukkan sepatu itu ke tasnya.",
+       "en": "Sekar put the shoe in her bag."
+      }
+     ]
+    },
+    {
+     "kode": "S8b",
+     "mulai": 101.53,
+     "selesai": 106.8,
+     "subtitle": [
+      {
+       "mulai": 101.63,
+       "id": "Malam itu, ia tidak menceritakannya kepada siapa pun.",
+       "en": "That night, she told no one about it."
+      }
+     ]
+    }
+   ],
+   "gambar": [
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P1-L-dua.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P1-L-jauh.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P2-L-lidah.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P2-L-lonceng.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P2-L-tangan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P3-L-tangan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P4-L-kaki2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P4-L-kaki3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P6-L-kanan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P6-L-tengah.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P7-L-api0.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P7-L-api1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P7-L-api2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P7-L-api3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P7-L-api4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P7-L-bayang.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P7-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P7-L-mateo.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P8-L-antara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P8-L-buka.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P8-L-datar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P8-L-gelas.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P8-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P9-L-bot.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P9-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/P9-L-lidi.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/PA-L-antara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/PA-L-badan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/PA-L-bantara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/PA-L-bdiam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/PA-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/PA-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/PA-L-tangan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/PB-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/PC-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/RX-L-depan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/RX-L-jarum.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/RX-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S1-L-sekar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S1-L-senter.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S2-L-d1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S2-L-d2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S2-L-d3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S2-L-d4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S2-L-d5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S2-L-d6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S2-L-kaki.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S3-L-kepala.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S3-L-tangan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S4-L-terang.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S5-L-gelap.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S7-L-antara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S7-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S7-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S7-L-sepatu.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S8-L-inti.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S8-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S8-L-sepatu.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/S8-L-tutup.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/halaman-pesta.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/halaman-radio.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/halaman-sepatu.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-P1-L-dua.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-P1-L-jauh.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-P1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-P2-L-tangan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-P3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-P4-L-kaki2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-P4-L-kaki3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-P4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-P5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-P6-L-kanan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-P6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-P6-L-tengah.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-P7-L-bayang.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-P7-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-P8-L-antara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-P8-L-buka.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-P8-L-datar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-P8-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-P9-L-bot.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-P9-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-PA-L-antara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-PA-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-PA-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-PB-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-PC-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-RX-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-S1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-S3-L-kepala.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-S3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-S3-L-tangan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-S5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-S6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-S7-L-antara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-S7-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-S7-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.6/lapisan/peta-S7-L-sepatu.png",
+     "ada": true
+    }
+   ]
   }
  }
 }
