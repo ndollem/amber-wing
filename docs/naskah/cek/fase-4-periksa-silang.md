@@ -231,3 +231,15 @@ Solheim berkata "Fajar menghancurkan sepertiga armada mereka" (`4.6-17`), tetapi
 - **Gilang, Raka, dan nenek Hana** tidak pernah disebut mati. Tidak ada langit biru, tahun, atau mata Bayu.
 - **Alap Damar** satu inti di tengah, cocok dengan versi A. Narasi 4.2 tidak menyebut mesin siapa pun, jadi tidak bertentangan dengan "hanya jet Bayu yang bermesin damar".
 - **Inggris dan Indonesia** sama artinya di semua bagian, dan jumlah jedanya wajar. Satu subtitle Inggris 101 huruf di 4.1 penutup bagian 3; Fase 3 yang sudah dipasang juga punya yang 101 dan 102.
+
+---
+
+## Pemeriksaan ulang
+
+Commit `5dad0a3` di `claude/keen-rubin-wjomnj` dibaca baris demi baris, bersama kalimat di sekitarnya.
+
+- **24 dari 24 temuan sudah dibetulkan**, dalam bahasa Indonesia dan Inggris. Catatan gambar juga sudah masuk.
+- Dialog tetap sama persis dengan `fase-4.md`, dan `fase-4.md` tidak berubah.
+- Dua penghalusan dari sesi cerita, keduanya cocok dengan naskah: musuh di 4.2 menunggu "di balik awan" (`fase-4.md` baris 149), dan pembuka sidang 4.4 dipecah menjadi dua bagian.
+- Halaman "Narasi Fase 4" memuat teks yang sama. Panjangnya sekarang sekitar 15 menit.
+- Tidak ada masalah baru. Titik A dan B masih menunggu pemilik game.
