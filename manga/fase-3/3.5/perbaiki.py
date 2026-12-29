@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Perbaikan halaman 3.5 lewat kode. Pakai: python3 manga/fase-3/3.5/perbaiki.py -> halaman-tenda-gabungan.png dan halaman-api-gabungan.png; file asli CX tidak diubah.
 tenda(): kulit Mateo (panel 4, 6, 9, 11), kotak penerjemah Bayu dan Zainab (panel 4), kain merah tidak di pergelangan kanan Bayu (panel 8), teh jatuh ke dalam gelas (panel 11).
-api(): kotak penerjemah Cole (panel 1, 6, 12) dan Bayu (panel 12), jaket di jemuran tanpa lencana elang karena lencana itu cuma satu (panel 2), langit di foto krem hangat (panel 5), pita amber Bayu di lengan kirinya (panel 12)."""
+api(): jet Cole tanpa tanduk (panel 2 dan 7), kotak penerjemah Cole (panel 1, 6, 12) dan Bayu (panel 12), jaket di jemuran tanpa lencana elang karena lencana itu cuma satu (panel 2), langit di foto krem hangat (panel 5), pita amber Bayu di lengan kirinya (panel 12)."""
 import importlib.util, os, sys
 import numpy as np
 from PIL import Image
@@ -40,6 +40,12 @@ def api():
     kotak_kecil(a, 377, 99, 1.45, condong=.1)
     # panel 2: jaket tanpa lencana
     z = daerah([(707, 177), (744, 176), (744, 184), (734, 194), (716, 194), (707, 186)]); w = daerah([(706, 164), (744, 164), (744, 174), (706, 174)]) | daerah([(712, 196), (742, 196), (742, 200), (712, 200)]); a[z] = isi_bintik(asal, z, w, 8, w)[z]
+    # panel 2 dan 7: jet Cole tanpa tanduk, seperti model 3D-nya (manga/acuan/fase-3/cole.png); yang tersisa garis krem yang dicat di badannya
+    z = daerah([(823, 53), (843, 53), (843, 72), (848, 77), (850, 79), (847, 84), (845.6, 92), (844.4, 104), (834, 104), (823, 92)]) | daerah([(929, 25), (944, 25), (962, 30), (962, 56), (957, 62.4), (946, 62.8), (939.4, 62), (936, 58.4), (931, 54), (929, 50), (940, 44), (938, 36), (929, 31)]); w = daerah([(800, 60), (820, 60), (820, 100), (800, 92)]) | daerah([(870, 26), (926, 26), (920, 46), (880, 50)]); a[z] = isi_bintik(asal, z, w, 12, w)[z]
+    K = Kuas(a, (836, 44, 972, 116)); K.garis([(853.6, 73), (850.6, 79), (848.6, 85), (847, 92), (845.4, 100), (844.6, 107)], NAVY, 2); K.garis([(922, 52.4), (930, 55), (937, 60), (942.6, 66)], NAVY, 2); K.garis([(940, 63.4), (950, 63.6), (961, 64.2)], NAVY, 1.8); K.jadi()
+    from bantu import salin
+    z = daerah([(1111, 440), (1115, 432), (1127, 427), (1134, 429), (1133, 444), (1131, 447.4), (1126.6, 451.6), (1121.6, 455.4), (1118, 458), (1111, 456)]); w = daerah([(1096, 424), (1110, 424), (1110, 452), (1100, 448)]) | daerah([(1134, 420), (1160, 420), (1158, 440), (1136, 440)]); a[z] = isi_bintik(asal, z, w, 9, w)[z]; z = daerah([(1164, 440), (1173, 440), (1183, 454), (1183, 469), (1176, 474), (1174, 470), (1171, 462), (1167, 455.6), (1164, 451)]); a = salin(a, z, [(22, -4), (28, -5)])
+    K = Kuas(a, (1112, 436, 1184, 486)); K.isi([(1158.6, 452), (1162, 452), (1167, 456.4), (1169, 461), (1160, 461), (1157.6, 458.6)], (251, 204, 164)); K.isi([(1161, 460), (1166.6, 455.4), (1170.6, 461), (1173.4, 468), (1174, 474), (1171, 474), (1167, 468.6), (1163.4, 465)], (250, 202, 162)); K.isi([(1168, 463), (1171, 462), (1173.4, 468), (1174, 474), (1171, 474), (1169, 470)], (226, 156, 138)); K.garis([(1156, 461.8), (1161.6, 462.4), (1165.4, 466.6), (1168.4, 470.6)], NAVY, 1.7); K.garis([(1118.6, 460), (1122.4, 456.8), (1127, 453), (1131, 449.4), (1135, 447)], NAVY, 1.9); K.garis([(1157, 447.4), (1162, 450.8), (1167, 455.4), (1170.8, 460.8), (1173.4, 467), (1174.6, 475)], NAVY, 1.9); K.jadi()
     # panel 5: langit di foto krem hangat
     foto = daerah([(334, 416), (584, 388), (618, 420), (614, 520), (590, 526), (340, 530)]); q = foto & (b > g + 12) & (f.sum(2) > 440); q |= foto & gemuk(q, 1) & (b > g + 3) & (f.sum(2) > 380); w = f.mean(2)[..., None] / 186.; a[q] = np.clip(np.array((248, 202, 152)) * w, 0, 255)[q]
     # panel 6: kotak penerjemah milik Zainab di telinga kanan Cole

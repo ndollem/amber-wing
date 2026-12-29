@@ -1,0 +1,26 @@
+Amber Wing, misi 4.1 "Mesin yang Berbisik": 3 halaman manga dinamis, 27 panel.
+
+BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+Kalau push ditolak karena sesi lain sudah lebih dulu, gabungkan origin/codex/manga lalu push lagi. Jangan force push. Jangan menyentuh folder misi lain.
+
+GAMBAR 1: manga/fase-4/4.1/halaman-inti-prompt.txt -> manga/fase-4/4.1/halaman-inti.png
+GAMBAR 2: manga/fase-4/4.1/halaman-lencana-prompt.txt -> manga/fase-4/4.1/halaman-lencana.png
+GAMBAR 3: manga/fase-4/4.1/halaman-senandung-prompt.txt -> manga/fase-4/4.1/halaman-senandung.png
+
+Kerjakan semuanya berurutan tanpa menunggu jawabanku. Push setiap gambar begitu jadi, lalu tunjukkan semuanya di akhir.
+
+ATURAN
+- jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+- Jangan buang token untuk membuat gambar yang sudah ada sumber atau acuannya. Semua tokoh dan pesawat sudah punya acuan: pakai, jangan dibuat ulang.
+- Satu gambar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.
+- Baca hanya berkas ini, berkas prompt gambar yang dikerjakan, dan gambar acuannya.
+- Kotak penerjemah digambar di telinga kanan setiap pilot, bentuknya sama dengan milik Zainab. Untuk Bayu letaknya di penutup telinga kanan topinya.
+- Cole memakai satu jam tangan saja, di pergelangan KIRI. Gelang Zainab hanya di pergelangan KIRI.
+- Tidak ada tulisan, angka, atau lambang di mana pun. Tulisan dipasang lewat kode.
+- Tidak ada bagian yang diburamkan, dan tidak ada panel yang mengulang gambar panel lain.
+- Lembar Alap Damar, Hanggar, dan Inti hanya acuan bentuk, warna, dan ukuran. Gaya gambarnya tetap halaman manga pixel art.
+- Jet Bayu punya SATU mesin di tengah ekor, di antara dua sirip. Jetnya parkir: tidak ada api. Pagi hari intinya telanjang dengan kabel dan pipa, malam hari sudah dibungkus delapan kelopak toska.
+- Inti sebesar tong minyak di setiap panel, cahayanya tetap, dan di dalamnya tidak ada wajah atau bentuk orang.
+- Lencana elang Bayu cuma satu dan sedikit miring. Garis damar di sarung tangannya setipis rambut dan tidak menyala.
+- Sekar tidak memakai kotak penerjemah.
+- Kilasan prolog tidak digambar. Panelnya sudah ada.

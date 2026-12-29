@@ -2,9 +2,10 @@
 """Membetulkan halaman misi 3.1 lewat kode, tanpa CX. Pakai: python3 manga/fase-3/3.1/perbaiki.py
 halaman-tenda-gabungan.png, halaman-api-, halaman-geladak-, halaman-kapten-, dan halaman-gali-gabungan.png; file asli CX tidak diubah.
 Kotak penerjemah dan layar di pergelangan disalin dari gambar CX itu sendiri (kotak Zainab, layar di panel 8 tenda), jadi garis dan nadanya sama."""
-import importlib.util, os
+import importlib.util, os, sys
 import cv2, numpy as np
 from PIL import Image
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import tambalan
 D = os.path.dirname(os.path.abspath(__file__)); _s = importlib.util.spec_from_file_location('alat_gambar', f'{D}/../../fase-2/2.3-tengah/perbaiki.py'); alat = importlib.util.module_from_spec(_s); _s.loader.exec_module(alat)
 Kuas, mulus, daerah = alat.Kuas, alat.mulus, alat.daerah
 def tempel(a, dari, m, pangkal, tujuan, putar, skala, garis=1.3):
@@ -64,18 +65,10 @@ def geladak():
     for w, t in (((244, 132, 30), 4), ((255, 208, 48), 2.9), ((255, 253, 232), 1.0)):
         for x0, y0, x1, y1 in sinar: K.garis([(x0, y0), ((x0 + x1) / 2, (y0 + y1) / 2 - 1.6), (x1, y1)], w, t)
     K.jadi(); topeng = (a != geladak.tanpa_percik).any(2); geladak.percik = topeng; return a
-JET1 = [[(264, 160), (270, 154), (290, 154), (294, 180), (264, 190)], [(300, 190), (302, 172), (318, 164), (332, 164), (332, 152), (372, 152), (374, 164), (396, 170), (402, 190), (380, 200), (300, 200)], [(436, 162), (444, 162), (466, 186), (474, 186), (482, 160), (498, 160), (498, 192), (436, 200)], [(566, 200), (568, 158), (584, 157), (602, 184), (602, 200)]]
 def kapten():
-    """panel 1: tinggal menara Meridian di geladak, lambungnya menjadi laut dan langit; lampu amber di jet Bayu dan Hana. Panel 3: gelang gelap Zainab. Panel 5: lencana banteng Cole. Panel 9: kerah Hana"""
+    """panel 1: gambar pengganti dari CX, kelima jet sama dengan model 3D-nya (tambalan.py). Panel 3: gelang gelap Zainab. Panel 5: lencana banteng Cole. Panel 9: kerah Hana"""
     a = buka('kapten'); asal = a.copy(); f = asal.astype(int); yy, xx = np.mgrid[0:1024, 0:1536]; b2 = ((yy // 2 + xx // 2) % 2)[..., None] * 2 - 1
-    r, g, b = f[..., 0], f[..., 1], f[..., 2]; badan = (r > 80) & (r < 178) & (r - b > -6) & (r - b < 46) & (r - g > 8) & (r + g + b > 205); badan = cv2.morphologyEx(badan.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)).astype(bool); jet = np.any([daerah(q) for q in JET1], 0) & ~badan; buang = daerah([(200, 178), (212, 140), (298, 142), (336, 102), (426, 102), (426, 128), (504, 128), (508, 122), (522, 110), (556, 110), (562, 114), (584, 112), (584, 100), (589, 100), (589, 122), (594, 178)]) & ~jet; langit = (yy < 150) & daerah([(30, 60), (820, 60), (800, 150), (30, 150)]) & (f[..., 0] > 225) & ~cv2.dilate(buang.astype(np.uint8), np.ones((7, 7), np.uint8)).astype(bool)
-    atas = buang & (yy < 151); baris = np.zeros((151, 3))
-    for y in range(24, 151): u = asal[y, langit[y]].astype(float) if langit[y].sum() > 40 else asal[y, 130:200].astype(float); o = np.argsort(u[:, 1]); baris[y] = u[o[int(len(o) * .1):max(int(len(o) * .1) + 1, int(len(o) * .45))]].mean(0)
-    baris[24:] = cv2.GaussianBlur(baris[24:].astype(np.float32)[:, None], (1, 0) if False else (1, 9), 2.4)[:, 0]; rata = np.zeros((1024, 1536, 3), np.float32); rata[:151] = baris[:, None]; rata *= 1 + .008 * b2; awan = langit & (f[..., 1] > rata[..., 1] + 9); n, lab, st, pus = cv2.connectedComponentsWithStats(awan.astype(np.uint8), connectivity=8); sentuh = np.unique(lab[cv2.dilate(atas.astype(np.uint8), np.ones((15, 15), np.uint8)).astype(bool) & awan]); potongan = np.isin(lab, [z for z in sentuh if z and st[z, 4] < 2600]) & (yy > 88); isi = atas | cv2.dilate(potongan.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & (langit | atas); a[isi] = np.clip(rata, 0, 255)[isi]
-    utuh = [z for z in range(1, n) if st[z, 4] > 24 and 150 < pus[z][0] < 360 and 58 < pus[z][1] < 92 and st[z, 0] + st[z, 2] < 372 and z not in sentuh]; ys, xs = np.nonzero(np.isin(lab, utuh)); y, x = ys + 38, xs + 210; ok = (y < 146) & isi[np.minimum(y, 1023), np.minimum(x, 1535)]; a[y[ok], x[ok]] = asal[ys[ok], xs[ok]]  # satu gugus awan utuh
-    laut = buang & (yy >= 151); ys, xs = np.nonzero(laut); a[ys, xs] = asal[ys, 28 + np.abs((xs - 28) % 92 - 46)]
-    K = Kuas(a, (586, 120, 604, 182)); K.garis([(590, 124), (592.4, 177)], NAVY, 2.2); K.garis([(594.4, 140), (595.6, 175)], (168, 132, 138), 1.4); K.jadi(); jt = cv2.dilate(jet.astype(np.uint8), np.ones((1, 1), np.uint8)).astype(bool) & (xx > 560) & (xx < 606); a[jt] = asal[jt]
-    lampu = ((xx - 716.5) / 8.) ** 2 + ((yy - 200) / 10.) ** 2 < 1; tempel(a, asal, lampu, (716.5, 200), (520, 211), -14, .66, .8); tempel(a, asal, lampu, (716.5, 200), (640, 204), -12, .66, .8)
+    a = tambalan.jet_ke_halaman(a)
     K = Kuas(a, (1198, 178, 1222, 194)); K.isi([(1202, 189.5), (1206, 184), (1211, 180.6), (1217, 182), (1217.4, 189), (1212, 188.4), (1206, 191)], (206, 112, 72)); K.isi([(1201.4, 189), (1206, 182.6), (1207.6, 184), (1203.4, 191)], (242, 150, 92)); K.jadi()
     muka = ((xx - 578) / 19.5) ** 2 + ((yy - 438.6) / 11.6) ** 2 < 1; q = muka & (f[..., 0] > 120); q = cv2.dilate(q.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & muka; a[q] = np.clip(np.array((82, 62, 78)) * (1 + .03 * b2), 0, 255)[q]; E = (252, 190, 78); K = Kuas(a, (556, 424, 600, 456))
     K.isi([(573, 435), (583, 433.8), (582.6, 439), (580.4, 443.6), (581, 447.6), (576.4, 448.2), (576, 444), (573.8, 440)], E); K.garis([(574, 436), (567.4, 437.4), (562.6, 434.6), (561.6, 430.6)], E, 2.6); K.garis([(582, 435), (588.6, 435), (593, 431.4), (593.2, 428)], E, 2.6); K.garis([(573.4, 439), (570.4, 440.6)], E, 1.8); K.garis([(582.6, 437.6), (586, 438.4)], E, 1.8); K.garis([(577, 446), (579.6, 445.6)], (82, 62, 78), 1.1); K.jadi()
