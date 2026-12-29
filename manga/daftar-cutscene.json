@@ -23120,6 +23120,1044 @@
      "ada": true
     }
    ]
+  },
+  "4.6-buka": {
+   "siap": false,
+   "gambar_lengkap": true,
+   "audio_lengkap": true,
+   "gerak": "manga/fase-4/4.6/gerak-buka.json",
+   "waktu_dari_suara": true,
+   "lama": 57.0,
+   "catatan": [
+    "belum disetujui pemilik game"
+   ],
+   "audio": [
+    {
+     "berkas": "manga/fase-4/4.6/vo/pembuka.mp3",
+     "ada": true,
+     "mulai": 0.0
+    }
+   ],
+   "panel": [
+    {
+     "kode": "T1",
+     "mulai": 0,
+     "selesai": 6.55,
+     "subtitle": [
+      {
+       "mulai": 0.05,
+       "id": "Andes, keesokan harinya. Di balik gunung, armada Kolektor sedang berkumpul.",
+       "en": "The Andes, the next day. Beyond the mountains, the Collectors' fleet was gathering."
+      }
+     ]
+    },
+    {
+     "kode": "D1",
+     "mulai": 6.55,
+     "selesai": 14.09,
+     "subtitle": [
+      {
+       "mulai": 6.7,
+       "id": "Tapi di sebuah dapur yang sempit dan penuh asap, Mamá Rosa, ibu Mateo, mengaduk panci sebesar ember.",
+       "en": "But in a cramped, smoky kitchen, Mateo's mother, Mamá Rosa, stirred a pot the size of a bucket."
+      }
+     ]
+    },
+    {
+     "kode": "T2",
+     "mulai": 14.09,
+     "selesai": 19.9,
+     "subtitle": [
+      {
+       "mulai": 14.29,
+       "id": "Di mejanya duduk skuadron paling ditakuti di dunia. Lutut mereka bersentuhan.",
+       "en": "At her table sat the most feared squadron in the world. Their knees were touching."
+      }
+     ]
+    },
+    {
+     "kode": "D2",
+     "mulai": 19.9,
+     "selesai": 24.46,
+     "subtitle": [
+      {
+       "mulai": 20.05,
+       "id": "Dan Mateo terlihat seperti anak umur sepuluh tahun.",
+       "en": "And Mateo looked about ten years old."
+      }
+     ]
+    },
+    {
+     "kode": "T3",
+     "mulai": 24.46,
+     "selesai": 29.38,
+     "subtitle": [
+      {
+       "mulai": 24.71,
+       "id": "Satu kursi dibiarkan kosong. Mangkuknya sudah diisi.",
+       "en": "One chair had been left empty. Its bowl was already full."
+      }
+     ]
+    },
+    {
+     "kode": "D3",
+     "mulai": 29.38,
+     "selesai": 32.87,
+     "subtitle": [
+      {
+       "mulai": 29.53,
+       "id": "Mamá Rosa bertanya, dalam bahasa Quechua.",
+       "en": "Mamá Rosa asked, in Quechua."
+      }
+     ]
+    },
+    {
+     "kode": "D3b",
+     "mulai": 32.87,
+     "selesai": 36.38,
+     "subtitle": [
+      {
+       "mulai": 32.97,
+       "id": "\"Siapa yang belum datang? Makanannya jadi dingin.\"",
+       "en": "\"Who hasn't come? The food is getting cold.\""
+      }
+     ]
+    },
+    {
+     "kode": "D4",
+     "mulai": 36.38,
+     "selesai": 40.48,
+     "subtitle": [
+      {
+       "mulai": 36.53,
+       "id": "\"Seorang teman, Ma. Dia sedikit tersesat.\"",
+       "en": "\"A friend, Mama. He's a little lost.\""
+      }
+     ]
+    },
+    {
+     "kode": "D5",
+     "mulai": 40.48,
+     "selesai": 45.27,
+     "subtitle": [
+      {
+       "mulai": 40.68,
+       "id": "Cole menatap mangkuk itu. Makanannya sendiri tidak ia sentuh.",
+       "en": "Cole stared at that bowl. He hadn't touched his own food."
+      }
+     ]
+    },
+    {
+     "kode": "T4",
+     "mulai": 45.27,
+     "selesai": 49.4,
+     "subtitle": [
+      {
+       "mulai": 45.42,
+       "id": "Lalu dari luar terdengar suara mesin. Batuk-batuk, seperti mesin jahit.",
+       "en": "Then, from outside, came the sound of an engine. Coughing, like a sewing machine."
+      }
+     ]
+    },
+    {
+     "kode": "D5b",
+     "mulai": 49.4,
+     "selesai": 52.58,
+     "subtitle": [
+      {
+       "mulai": 49.4,
+       "id": "Lalu dari luar terdengar suara mesin. Batuk-batuk, seperti mesin jahit.",
+       "en": "Then, from outside, came the sound of an engine. Coughing, like a sewing machine."
+      }
+     ]
+    },
+    {
+     "kode": "T5",
+     "mulai": 52.58,
+     "selesai": 57.0,
+     "subtitle": [
+      {
+       "mulai": 52.63,
+       "id": "Cole berdiri begitu cepat, sampai kursinya jatuh!",
+       "en": "Cole stood up so fast that his chair fell over!"
+      }
+     ]
+    }
+   ],
+   "gambar": [
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T1-L-asap0.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T1-L-asap1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T1-L-asap2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T1-L-asap3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T1-L-asap4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T1-L-asap5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T1-L-asap6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T1-L-asap7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T1-L-atap.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T2-L-b1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T2-L-b2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T2-L-b3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T2-L-b4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T2-L-b5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T2-L-b6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T2-L-b7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T3-L-b1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T3-L-b2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T3-L-b3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T3-L-b4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T3-L-b5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T3-L-b6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T3-L-b7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T4-L-b1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T4-L-b2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T4-L-b3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T4-L-b4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T4-L-b5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T5-L-b1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T5-L-b10.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T5-L-b11.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T5-L-b12.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T5-L-b13.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T5-L-b14.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T5-L-b15.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T5-L-b2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T5-L-b3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T5-L-b4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T5-L-b5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T5-L-b6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T5-L-b7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T5-L-b8.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T5-L-b9.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/halaman-3d-1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/halaman-3d-2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/halaman-dekat-1.png",
+     "ada": true
+    }
+   ]
+  },
+  "4.6-tutup": {
+   "siap": false,
+   "gambar_lengkap": true,
+   "audio_lengkap": true,
+   "gerak": "manga/fase-4/4.6/gerak-tutup.json",
+   "waktu_dari_suara": true,
+   "lama": 130.8,
+   "catatan": [
+    "belum disetujui pemilik game"
+   ],
+   "audio": [
+    {
+     "berkas": "manga/fase-4/4.6/vo/penutup.mp3",
+     "ada": true,
+     "mulai": 0.0
+    }
+   ],
+   "panel": [
+    {
+     "kode": "T6",
+     "mulai": 0,
+     "selesai": 3.32,
+     "subtitle": [
+      {
+       "mulai": 0.05,
+       "id": "Empat kali Bayu mengangkut orang keluar dari lembah.",
+       "en": "Four times, Bayu flew people out of the valley."
+      }
+     ]
+    },
+    {
+     "kode": "D6",
+     "mulai": 3.32,
+     "selesai": 6.68,
+     "subtitle": [
+      {
+       "mulai": 3.47,
+       "id": "Lalu Mateo memasangkan topi rajutnya ke kepala Cole.",
+       "en": "Then Mateo pulled his knitted cap onto Cole's head."
+      }
+     ]
+    },
+    {
+     "kode": "T7",
+     "mulai": 6.68,
+     "selesai": 10.81,
+     "subtitle": [
+      {
+       "mulai": 6.78,
+       "id": "Dan kembali, untuk sebelas anak di sekolah kecil di puncak.",
+       "en": "And went back, for eleven children in the little school at the top."
+      }
+     ]
+    },
+    {
+     "kode": "T8",
+     "mulai": 10.81,
+     "selesai": 12.63,
+     "subtitle": [
+      {
+       "mulai": 10.91,
+       "id": "Jetnya sempat terbang.",
+       "en": "His jet made it into the air."
+      }
+     ]
+    },
+    {
+     "kode": "T9",
+     "mulai": 12.63,
+     "selesai": 15.48,
+     "subtitle": [
+      {
+       "mulai": 12.83,
+       "id": "Lalu semuanya putih.",
+       "en": "Then everything went white."
+      }
+     ]
+    },
+    {
+     "kode": "U4",
+     "mulai": 15.48,
+     "selesai": 18.82,
+     "subtitle": [
+      {
+       "mulai": 15.78,
+       "id": "Malamnya, abu turun.",
+       "en": "That night, ash fell."
+      }
+     ]
+    },
+    {
+     "kode": "D7",
+     "mulai": 18.82,
+     "selesai": 24.42,
+     "subtitle": [
+      {
+       "mulai": 18.97,
+       "id": "Hana dan Zainab naik dari lembah, membawa tandu yang tertutup selimut.",
+       "en": "Hana and Zainab climbed up from the valley, carrying a stretcher covered with a blanket."
+      }
+     ]
+    },
+    {
+     "kode": "D7b",
+     "mulai": 24.42,
+     "selesai": 28.23,
+     "subtitle": [
+      {
+       "mulai": 24.52,
+       "id": "Tidak ada damar di sana. Tidak ada cahaya.",
+       "en": "There was no damar there. No light."
+      }
+     ]
+    },
+    {
+     "kode": "U1",
+     "mulai": 28.23,
+     "selesai": 30.6,
+     "subtitle": [
+      {
+       "mulai": 28.38,
+       "id": "Mamá Rosa menaruh mangkuk yang sudah dingin itu di sampingnya.",
+       "en": "Mamá Rosa set the bowl beside it. It had gone cold."
+      }
+     ]
+    },
+    {
+     "kode": "D8",
+     "mulai": 30.6,
+     "selesai": 36.16,
+     "subtitle": [
+      {
+       "mulai": 30.6,
+       "id": "Mamá Rosa menaruh mangkuk yang sudah dingin itu di sampingnya.",
+       "en": "Mamá Rosa set the bowl beside it. It had gone cold."
+      },
+      {
+       "mulai": 32.37,
+       "id": "\"Makanlah, anakku. Makanlah dulu.\"",
+       "en": "\"Eat, my child. Eat now.\""
+      }
+     ]
+    },
+    {
+     "kode": "D9",
+     "mulai": 36.16,
+     "selesai": 41.01,
+     "subtitle": [
+      {
+       "mulai": 36.41,
+       "id": "Cole menekan topi rajut Mateo ke wajahnya. Bahunya berguncang.",
+       "en": "Cole pressed Mateo's knitted cap to his face. His shoulders shook."
+      }
+     ]
+    },
+    {
+     "kode": "U2",
+     "mulai": 41.01,
+     "selesai": 44.99,
+     "subtitle": [
+      {
+       "mulai": 41.16,
+       "id": "Bayu duduk di sebelahnya. Ia tidak punya kata apa pun.",
+       "en": "Bayu sat down beside him. He had no words at all."
+      }
+     ]
+    },
+    {
+     "kode": "E1",
+     "mulai": 44.99,
+     "selesai": 47.6,
+     "subtitle": [
+      {
+       "mulai": 45.14,
+       "id": "Jadi ia memegang belakang leher Cole. Dan tidak melepasnya.",
+       "en": "So he put his hand on the back of Cole's neck. And didn't let go."
+      }
+     ]
+    },
+    {
+     "kode": "U3",
+     "mulai": 47.6,
+     "selesai": 50.07,
+     "subtitle": [
+      {
+       "mulai": 47.6,
+       "id": "Jadi ia memegang belakang leher Cole. Dan tidak melepasnya.",
+       "en": "So he put his hand on the back of Cole's neck. And didn't let go."
+      }
+     ]
+    },
+    {
+     "kode": "E2",
+     "mulai": 50.07,
+     "selesai": 58.33,
+     "subtitle": [
+      {
+       "mulai": 50.32,
+       "id": "Lama kemudian, sebuah layar menyala. Solheim. Di belakangnya, orang-orang bersorak.",
+       "en": "Much later, a screen lit up. Solheim. Behind her, people were cheering."
+      }
+     ]
+    },
+    {
+     "kode": "E2b",
+     "mulai": 58.33,
+     "selesai": 65.11,
+     "subtitle": [
+      {
+       "mulai": 58.48,
+       "id": "\"Fajar menghancurkan sepertiga armada mereka. Sekarang perang ini bisa kita akhiri.\"",
+       "en": "\"Dawn destroyed a third of their fleet. We can end this war now.\""
+      }
+     ]
+    },
+    {
+     "kode": "E3",
+     "mulai": 65.11,
+     "selesai": 72.03,
+     "subtitle": [
+      {
+       "mulai": 65.26,
+       "id": "\"Tuduhanmu dicabut. Kami membutuhkanmu, Bayu. Saya turut berduka soal teman kalian.\"",
+       "en": "\"The charges are dropped. We need you, Bayu. I am sorry about your friend.\""
+      }
+     ]
+    },
+    {
+     "kode": "E4",
+     "mulai": 72.03,
+     "selesai": 77.68,
+     "subtitle": [
+      {
+       "mulai": 72.23,
+       "id": "Cole berdiri dan meraih layar itu, siap melemparnya ke jurang.",
+       "en": "Cole stood up and grabbed the screen, ready to hurl it off the cliff."
+      }
+     ]
+    },
+    {
+     "kode": "E4b",
+     "mulai": 77.68,
+     "selesai": 83.41,
+     "subtitle": [
+      {
+       "mulai": 77.78,
+       "id": "\"Selesai. Aku keluar. Biar mereka menangkan perangnya sendiri.\"",
+       "en": "\"I'm done. I'm out. Let them win their own damn war.\""
+      }
+     ]
+    },
+    {
+     "kode": "E5",
+     "mulai": 83.41,
+     "selesai": 88.04,
+     "subtitle": [
+      {
+       "mulai": 83.56,
+       "id": "Tidak ada yang membantah. Hana sudah melepas lencananya.",
+       "en": "No one argued. Hana had already taken off her badge."
+      }
+     ]
+    },
+    {
+     "kode": "E6",
+     "mulai": 88.04,
+     "selesai": 94.66,
+     "subtitle": [
+      {
+       "mulai": 88.14,
+       "id": "Lalu Mamá Rosa bicara.",
+       "en": "Then Mamá Rosa spoke."
+      },
+      {
+       "mulai": 90.52,
+       "id": "\"Selesaikan. Jangan ada ibu lain yang seperti ini.\"",
+       "en": "\"Finish it. Let no other mother be like this.\""
+      }
+     ]
+    },
+    {
+     "kode": "E8",
+     "mulai": 94.66,
+     "selesai": 98.95,
+     "subtitle": [
+      {
+       "mulai": 94.91,
+       "id": "Zainab berjalan ke tengah, dan mengulurkan tangannya.",
+       "en": "Zainab walked to the center, and held out her hand."
+      }
+     ]
+    },
+    {
+     "kode": "E8b",
+     "mulai": 98.95,
+     "selesai": 102.98,
+     "subtitle": [
+      {
+       "mulai": 99.05,
+       "id": "\"Kita selesaikan perang ini. Demi Mateo.\"",
+       "en": "\"We finish this war. For Mateo.\""
+      }
+     ]
+    },
+    {
+     "kode": "E8c",
+     "mulai": 102.98,
+     "selesai": 110.67,
+     "subtitle": [
+      {
+       "mulai": 103.13,
+       "id": "Tangan Hana. Tangan Sekar. Lalu tangan Cole, masih menggenggam topi itu.",
+       "en": "Hana's hand. Sekar's hand. Then Cole's, still clutching that cap."
+      }
+     ]
+    },
+    {
+     "kode": "E7",
+     "mulai": 110.67,
+     "selesai": 115.85,
+     "subtitle": [
+      {
+       "mulai": 110.92,
+       "id": "Semuanya menunggu Bayu. Ia menatap lembah yang kosong.",
+       "en": "Everyone waited for Bayu. He was staring at the empty valley."
+      }
+     ]
+    },
+    {
+     "kode": "E7b",
+     "mulai": 115.85,
+     "selesai": 119.12,
+     "subtitle": [
+      {
+       "mulai": 116.0,
+       "id": "\"Tadi nggak ada cincinnya. Sama sekali.\"",
+       "en": "\"There was no ring. None at all.\""
+      }
+     ]
+    },
+    {
+     "kode": "E7c",
+     "mulai": 119.12,
+     "selesai": 122.05,
+     "subtitle": [
+      {
+       "mulai": 119.22,
+       "id": "\"...Dia bahkan nggak ditanya dulu.\"",
+       "en": "\"...Nobody even asked him first.\""
+      }
+     ]
+    },
+    {
+     "kode": "U5",
+     "mulai": 122.05,
+     "selesai": 126.07,
+     "subtitle": [
+      {
+       "mulai": 122.35,
+       "id": "Tidak ada yang mengerti maksudnya. Termasuk dirinya sendiri.",
+       "en": "No one understood what he meant. Not even Bayu himself."
+      }
+     ]
+    },
+    {
+     "kode": "E9",
+     "mulai": 126.07,
+     "selesai": 130.8,
+     "subtitle": [
+      {
+       "mulai": 126.22,
+       "id": "Ia menaruh tangannya di atas tangan mereka.",
+       "en": "He placed his hand on top of theirs."
+      }
+     ]
+    }
+   ],
+   "gambar": [
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T6-L-rajawali.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T7-L-b1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T7-L-b2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T7-L-b3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T7-L-b4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T7-L-b5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T7-L-b6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T7-L-b7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T7-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T8-L-jerami0.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T8-L-jerami1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T8-L-jerami2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T8-L-jerami3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T8-L-jerami4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T8-L-jerami5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T8-L-jerami6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T8-L-jerami7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T8-L-jet.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T8-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T9-L-b1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T9-L-b10.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T9-L-b11.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T9-L-b12.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T9-L-b13.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T9-L-b14.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T9-L-b15.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T9-L-b2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T9-L-b3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T9-L-b4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T9-L-b5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T9-L-b6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T9-L-b7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T9-L-b8.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T9-L-b9.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/T9-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U1-L-b1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U1-L-b10.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U1-L-b11.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U1-L-b2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U1-L-b3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U1-L-b4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U1-L-b5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U1-L-b6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U1-L-b7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U1-L-b8.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U1-L-b9.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U2-L-b1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U2-L-b2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U2-L-b3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U2-L-b4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U2-L-b5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U2-L-b6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U3-L-b1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U3-L-b2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U3-L-b3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U3-L-b4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U3-L-b5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U3-L-b6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U3-L-b7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U3-L-b8.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U3-L-b9.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/U5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/halaman-3d-2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/halaman-3d-3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/halaman-3d-4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/halaman-dekat-1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.6/lapisan/halaman-dekat-2.png",
+     "ada": true
+    }
+   ]
   }
  }
 }

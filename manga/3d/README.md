@@ -13,3 +13,8 @@ Cara campuran, disetujui pemilik game 2026-12-29: 3D untuk jet, tempat, benda, d
 - `jet/`: pengambil gambar jet dari model yang sudah disetujui. Dijalankan di salinan branch `claude/peaceful-fermi-dek7kz`: `gua42.ts` di `src/`, sisanya di akar, lalu `npx vite build -c vite.gua42.ts`.
 
 Folder kerja diatur lewat `KERJA3D`: harus berisi `fotogua.cjs`, folder `pw/` (salinan branch pesawat), `gerak3d/`, dan `vo42.mp3`.
+
+## Cara membuat satu misi
+1. `adegan4N.py`: semua adegan 3D satu misi. `python3 adegan4N.py nama` membuat contoh diam di folder kerja.
+2. `bingkai4N.py`: bingkai dan potongan geraknya, ke folder `g4N` di folder kerja.
+3. `manga/fase-4/4.N/gerak.py <folder g4N>`: hanya letak panel, urutan, dan gerak. Mesinnya di `campur.py`. Panel CX yang belum ada diisi kotak penanda; begitu `halaman-dekat-K.png` atau `halaman-dekat-K-gabungan.png` ada di folder misinya, gambarnya terpasang di tempat yang sama saat `gerak.py` dijalankan ulang.
