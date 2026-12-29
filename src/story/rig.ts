@@ -25,7 +25,7 @@ export const FOV = 58
 export const put = (id: string, text: string) => { const n = $(id); if (n.textContent !== text) n.textContent = text }
 
 export interface RigSetup {
-  shape: Shape; bare?: Bare; /** bangunan pulau dan akademi */ plan?: Rencana; /** semua lampu bangunan padam */ gelap?: boolean; /** pesawat pemain: nama lama, atau rancangan Fase 3 */ skin?: Skin | Rancangan; /** warna ekor */ tail?: string; size?: number; theme?: Theme; /** medan bersalju; angka = hanya di atas ketinggian itu (m) */ snow?: boolean | number; /** tinggi lautan pasir kelabu, misi 2.2 */ dune?: { h: number; x: number; z: number; r: number }
+  shape: Shape; bare?: Bare; /** bangunan pulau dan akademi */ plan?: Rencana; /** semua lampu bangunan padam */ gelap?: boolean; /** pesawat pemain: nama lama, atau rancangan Fase 3 */ skin?: Skin | Rancangan; /** warna ekor */ tail?: string; size?: number; theme?: Theme; /** tema biru: 0 jernih, 1 hampir putih */ putih?: number; /** tema biru: tanah yang kehilangan warna, 0..1 */ abu?: number; /** medan bersalju; angka = hanya di atas ketinggian itu (m) */ snow?: boolean | number; /** tinggi lautan pasir kelabu, misi 2.2 */ dune?: { h: number; x: number; z: number; r: number }
   /** jet pemain sekarang; berganti tiap percobaan */
   flight(): Flight
   /** cahaya langit yang memantul ke dinding teduh, 0..1 */ pantul?: number; /** warna batu berlapis, dibuat sesudah temanya dipasang */ lapis?(): string
@@ -46,7 +46,7 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
   const camera = new THREE.PerspectiveCamera(FOV, 16 / 9, 3, 20000), stage = makeStage(camera, signal)
   if (!stage) return null
   const { renderer, el } = stage
-  setTheme(set.theme ?? 'senja'); setMapSize(12288, undefined, set.pantul); setLapis(set.lapis?.() ?? ''); setQuality(2); setDune(set.dune?.h ?? 0, set.dune ?? null); setSnow(!!set.snow, typeof set.snow === 'number' ? set.snow : -99)
+  setTheme(set.theme ?? 'senja', set.putih, set.abu); setMapSize(12288, undefined, set.pantul); setLapis(set.lapis?.() ?? ''); setQuality(2); setDune(set.dune?.h ?? 0, set.dune ?? null); setSnow(!!set.snow, typeof set.snow === 'number' ? set.snow : -99)
   const world = buildWorld(set.shape, set.plan?.bare ?? set.bare), uniforms = makeUniforms(world), scene = new THREE.Scene()
   makeSky(scene, uniforms); makeSea(scene, uniforms)
   const updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms, set.skin ?? 'pipit', set.tail), fx = makeFx(scene, uniforms)

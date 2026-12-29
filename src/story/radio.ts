@@ -12,6 +12,7 @@ export const WHO: Record<string, { id: string; en: string; color: string }> = {
   LARAS: { id: 'Kapten Laras', en: 'Captain Laras', color: '#f3b27a' },
   ZAINAB: { id: 'Zainab', en: 'Zainab', color: '#ffd766' }, COLE: { id: 'Cole', en: 'Cole', color: '#6fb0dc' }, MATEO: { id: 'Mateo', en: 'Mateo', color: '#ff9a55' }, HANA: { id: 'Hana', en: 'Hana', color: '#f6e7d8' },
   SOLHEIM: { id: 'Direktur Solheim', en: 'Director Solheim', color: '#b9b8c8' },
+  PENGEJAR: { id: 'Pengejar', en: 'Pursuer', color: '#9db4d6' }, ROSA: { id: 'Mamá Rosa', en: 'Mamá Rosa', color: '#e8a06a' },
   IBU: { id: 'Ibu', en: 'Mother', color: '#f3b27a' }, ANAK: { id: 'Anak', en: 'Child', color: '#ffd766' }, LAGU: { id: 'Lagu di radio', en: 'Song on the radio', color: '#c9b8d8' },
 }
 /** satu baris naskah dalam bahasa sekarang, sudah dipecah per subtitle */

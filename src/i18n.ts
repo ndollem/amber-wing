@@ -1,6 +1,9 @@
 // Semua teks yang tampil di layar, dua bahasa. Aturannya di docs/LOKALISASI.md.
 // Di HTML: data-t="kode" (isi) atau data-t-label="kode" (aria-label). Di kode: t('kode', { angka: 3 }).
+import { DI_FASE6 } from './halaman'
+import { TEKS6 } from './story/f6/teks'
 const TEXT = {
+  ...(DI_FASE6 ? TEKS6 : ({} as typeof TEKS6)), // akhir cerita tidak ikut di halaman lain
   // bersama
   'load.islands': ['Menyusun kepulauan…', 'Raising the islands…'],
   'load.canyon': ['Mengukir ngarai…', 'Carving the canyon…'],

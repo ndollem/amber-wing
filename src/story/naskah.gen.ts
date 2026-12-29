@@ -1,6 +1,9 @@
 // DIBUAT OTOMATIS dari docs/naskah oleh tools/naskah.mjs. Jangan diedit di sini.
+import { DI_FASE6 } from '../halaman'
+import { LINES6, SCENES6 } from './naskah6.gen'
 /** kode: [tokoh, Indonesia, Inggris]; "//" = ganti ke subtitle berikutnya */
 export const LINES = {
+  ...(DI_FASE6 ? LINES6 : ({} as typeof LINES6)),
   "P-01": ["LAGU","Laut menyimpan nama, angin membawanya...","The sea will keep a name, the wind will bring it..."],
   "P-02": ["IBU","Sini, pegang Ibu yang kuat. Jangan lepas, ya, apa pun yang terjadi.","Come here, hold on to me tight. Don't let go, all right? Whatever happens."],
   "P-03": ["ANAK","Bu... kok lautnya menyala?","Mama... why is the sea glowing?"],
@@ -203,6 +206,8 @@ export const LINES = {
   "2.4-26": ["BAYU","Tadi, sebelum putus... dia bilang dia lihat cincinnya.","Just now, before we lost him... he said he saw the ring."],
   "2.4-27": ["SEKAR","Orang kalau sudah di ujung... kadang bicara apa saja, Yu.","People say all kinds of things, Bayu... when it's the end."],
   "2.4-28": ["WULAN","Semua angkatan udara sedang dikumpulkan. // Ada satu skuadron yang menerima siapa saja yang diragukan negaranya. // Saya akan menulis surat pengantar untukmu. Nilaimu akan saya biarkan apa adanya.","Every air force is being brought together. // There's a squadron that takes anyone their own country has doubts about. // I'll write you a letter. And I'm leaving your grade exactly as it is."],
+  "3.0-01": ["BAYU","Kalau di sana saya dapat amber lagi, Mayor?","What if I get amber there too, Major?"],
+  "3.0-02": ["WULAN","Di sana semuanya amber. // Berangkat, Karam.","Everyone there is amber. // Off you go, Karam."],
   "3.1-01": ["ZAINAB","Selamat datang. Saya Kapten Zainab Bello. // Di sini kami tidak bertanya kalian dari mana. Kami bertanya apakah kalian akan pulang.","Welcome. I'm Captain Zainab Bello. // We don't ask where you come from here. We ask whether you'll come back."],
   "3.1-02": ["COLE","Itu kiriman mereka? Kita minta pilot, yang datang anak kecil pakai topi kakeknya.","That's what they sent us? We asked for a pilot and got a kid in his grandpa's hat."],
   "3.1-03": ["MATEO","Jangan didengarkan. Aku dipanggilnya \"si gendut bertopi\" selama sebulan. // Kamu sudah makan? Kelihatannya belum.","Ignore him. He called me \"the chubby one in the hat\" for a month. // Have you eaten? You look like you haven't."],
@@ -290,6 +295,7 @@ export const LINES = {
 export type Code = keyof typeof LINES
 /** baris dialog tiap cutscene, menurut urutan naskah */
 export const SCENES: Record<string, Code[]> = {
+  ...(DI_FASE6 ? SCENES6 : {}),
   "0-prolog": ["P-01","P-02","P-03","P-04","P-05"],
   "1.1-buka": ["1.1-01","1.1-02","1.1-03","1.1-04","1.1-05","1.1-06","1.1-07","1.1-08"],
   "1.1-tutup": ["1.1-19","1.1-20","1.1-21"],
@@ -309,6 +315,7 @@ export const SCENES: Record<string, Code[]> = {
   "2.3-tutup": ["2.3-10","2.3-11","2.3-12","2.3-13","2.3-14","2.3-15","2.3-16"],
   "2.4-buka": ["2.4-01","2.4-02","2.4-03","2.4-04"],
   "2.4-tutup": ["2.4-25","2.4-26","2.4-27","2.4-28"],
+  "3.0-buka": ["3.0-01","3.0-02"],
   "3.1-buka": ["3.1-01","3.1-02","3.1-03","3.1-04","3.1-05","3.1-06"],
   "3.1-tutup": ["3.1-13","3.1-14","3.1-15","3.1-16"],
   "3.2-buka": ["3.2-01","3.2-02"],
