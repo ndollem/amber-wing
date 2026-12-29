@@ -24,7 +24,7 @@ Satu kali jalan dimulai saat pemilik game meminta di chat Codex, misalnya dengan
    git show origin/claude/antrean-cx-lersdx:antrean-cx/cek.py | python3 - --dari origin/claude/antrean-cx-lersdx
    ```
 
-   Ikuti baris `KEPUTUSAN` yang terakhir. Kalau fetch atau pemeriksanya tidak bisa jalan, perlakukan sebagai `BERHENTI`. Jangan menebak keputusannya sendiri.
+   Ikuti baris `KEPUTUSAN` yang terakhir. Kalau fetch atau pemeriksanya tidak bisa jalan, perlakukan sebagai `BERHENTI`. Jangan menebak keputusannya sendiri. Satu pengecualian: kalau pemeriksa bilang "klon tidak lengkap", jalankan `git fetch --unshallow origin`, lalu periksa sekali lagi.
    - `BERHENTI`: jangan mengubah apa pun. Jawab satu kalimat berisi alasannya, lalu selesai.
    - `TANDAI_GAGAL <id>`: ubah catatan id itu menjadi `gagal`, isi `selesai`, biarkan `gambar_dibuat` bernilai `null`, catatan "terputus". Push, lalu berhenti.
    - `KERJAKAN <id>`: lanjut ke langkah 2, hanya untuk id itu.

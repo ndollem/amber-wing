@@ -190,6 +190,19 @@ def manual_hari_ini(a, kini):
     return len(baru - antre)
 
 
+def periksa_klon(kini):
+    """Di klon dangkal, semua PNG lama terlihat baru di commit batasnya. Bahaya kalau batas itu dari hari ini."""
+    try:
+        with open((git("rev-parse", "--git-path", "shallow") or "").strip(), encoding="utf-8") as f:
+            batas = f.read().split()
+    except OSError:
+        return
+    for c in batas:
+        t = (git("log", "-1", "--no-walk", "--format=%cI", c) or "").strip()
+        if not waktu(t) or waktu(t).date() >= kini.date():
+            return salah.append("klon tidak lengkap, jalankan dulu: git fetch --unshallow origin")
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--dari", help="baca antrean dari ref git, contoh origin/claude/...; tanpa ini dari folder kerja")
@@ -197,6 +210,7 @@ def main():
     o = p.parse_args()
     if not o.tanpa_fetch and git("fetch", "-q", "origin", "+refs/heads/*:refs/remotes/origin/*") is None:
         salah.append("git fetch gagal, data mungkin sudah lama")
+    periksa_klon(datetime.now(WIB))
     try:
         if o.dari:
             teks = git("show", f"{o.dari}:antrean-cx/antrean.json")

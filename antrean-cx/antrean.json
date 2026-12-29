@@ -60,6 +60,15 @@
       "baca": ["manga/fase-4/4.4/KIRIM-KE-CX.txt"],
       "hasil": ["manga/fase-4/4.4/halaman-dekat-1.png", "manga/fase-4/4.4/halaman-dekat-2.png", "manga/fase-4/4.4/halaman-dekat-3.png"],
       "jumlah_gambar": 3
+    },
+    {
+      "id": "4.5-dekat",
+      "status": "siap",
+      "branch": "claude/dazzling-ritchie-0w5tpo",
+      "commit": "0e8c99f73d957540f1c4a84f07e414c3601d239a",
+      "baca": ["manga/fase-4/4.5/KIRIM-KE-CX.txt"],
+      "hasil": ["manga/fase-4/4.5/halaman-dekat-1.png", "manga/fase-4/4.5/halaman-dekat-2.png"],
+      "jumlah_gambar": 2
     }
   ]
 }
