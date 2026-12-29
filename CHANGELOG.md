@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Pembuka 3.5: latar di balik kaki meja digambar utuh (tumit sepatu, celana, air, dan tanggul lumpur), dan tusuk gigi Cole ikut naik bersama bibirnya. Penutup 3.5 lulus pemeriksaan ulang.
 - Cutscene 3.6: dua belas perbaikan dari pemeriksaan pertama, antara lain tutup tas Sekar sebagai satu kain utuh, sepatu yang masuk dari luar tas, silang yang ikut terhapus, dan mata Cole yang terlihat. Perbandingannya di `manga/fase-3/3.6/banding-pemeriksaan-1.png`. Pemutar mengenal `gelapSemua`: seluruh layar menggelap, sela antarpanel juga.
 - Cutscene 3.5: sepuluh perbaikan dari pemeriksaan pertama, antara lain hujan jatuh ke lantai sesudah meja digeser, jet Danny menukik keluar layar, kulit Mateo, jam Cole, dan ban amber Bayu yang melingkar. Perbandingannya di `manga/fase-3/3.5/banding-pemeriksaan-1.png`.
 - Cutscene 3.6: rambut Cole dan Cole kecil pirang kemerahan, kotak penerjemah Bayu, bangkai Lumbung tanpa baut, dan sepatu anak yang kering. Perbandingannya di `manga/fase-3/3.6/banding-perbaikan.png`.
