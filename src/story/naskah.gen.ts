@@ -331,6 +331,23 @@ export const LINES = {
   "4.4-13": ["BAYU","Aku... aku juga baru lihat itu sekarang.","I... I'm seeing that for the first time, too."],
   "4.4-14": ["HANA","Misil itu berbeda. Itu bukan milik mereka...","That missile was different. It wasn't one of theirs..."],
   "4.4-15": ["SOLHEIM","Terima kasih, Letnan. Bawa dia.","Thank you, Lieutenant. Take him away."],
+  "4.5-01": ["SEKAR","Jangan banyak tanya. Pakai ini, terus jalan yang biasa saja. // Jangan kelihatan kayak orang kabur.","Don't ask questions. Put these on, and walk normally. // Try not to look like someone who's escaping."],
+  "4.5-02": ["BAYU","Kenapa kamu nggak bilang soal gambar itu, Kar?","Why didn't you tell me about that drawing, Sekar?"],
+  "4.5-03": ["SEKAR","Raka yang minta. Terus Raka nggak ada, dan aku takut kalau kubilang, kamu bakal pergi sendirian. // Kamu kan memang begitu orangnya. Maaf, ya.","Raka asked me not to. Then Raka was gone, and I was afraid that if I told you, you'd go off alone. // Because that's exactly what you'd do. I'm sorry."],
+  "4.5-04": ["SEKAR","Ini bukan kerjaanku.","This wasn't me."],
+  "4.5-05": ["BAYU","Halo, sepupunya Pipit.","Hello, cousin of Pipit."],
+  "4.5-06": ["ZAINAB","Karam, kembali. Ini perintah. Jangan paksa saya melakukan yang tidak saya inginkan.","Karam, come back. That's an order. Don't make me do something I don't want to do."],
+  "4.5-07": ["BAYU","Nggak ada cincinnya. // Mereka nggak... kita memang nggak pernah kasih peringatan, ya.","There's no ring. // They don't... we never give any warning, do we."],
+  "4.5-08": ["SEKAR","Kayak waktu di selat dulu, Yu! Dengar nadanya! Tiga, dua, SEKARANG!","Just like over the strait, Bayu! Listen to the tone! Three, two, NOW!"],
+  "4.5-09": ["COLE","Aduh. Senapanku macet. Sial banget.","Aw, shoot. My gun's jammed. What rotten luck."],
+  "4.5-10": ["MATEO","Aduh, aku tersesat. Gelap sekali. Sayang ya.","Oh no, I'm lost. It's so dark out here. Such a shame, isn't it?"],
+  "4.5-11": ["SEKAR","Mereka itu aktornya jelek banget, ya ampun.","They're such terrible actors, oh my goodness."],
+  "4.5-12": ["ZAINAB","Saya kehilangan dia. Semuanya pulang.","I've lost him. Everyone, go home."],
+  "4.5-13": ["SEKAR","\"Usulan pemakaian senjata Fajar. Sasaran: Andes.\" // Tanggalnya... Yu, ini besok.","\"Proposal for use of the Dawn weapon. Target: the Andes.\" // The date... Bayu, it's tomorrow."],
+  "4.5-14": ["BAYU","Skuadron kita dikirim ke Andes. Mateo bilang mau pulang ke rumah ibunya.","They're sending our squadron to the Andes. Mateo said he was going home to see his mother."],
+  "4.5-15": ["SEKAR","Kalau kita ke sana, mereka bakal menangkapmu lagi.","If we go there, they'll arrest you again."],
+  "4.5-16": ["BAYU","Ya sudah. Siap gugur lagi.","Oh well. Ready to fail again."],
+  "4.5-17": ["SEKAR","Oke. Jangan bilang siapa-siapa aku pernah melakukan ini.","Okay. Never tell anyone I did this."],
 } satisfies Record<string, [who: string, id: string, en: string]>
 export type Code = keyof typeof LINES
 /** baris dialog tiap cutscene, menurut urutan naskah */
@@ -374,4 +391,6 @@ export const SCENES: Record<string, Code[]> = {
   "4.3-tutup": ["4.3-07","4.3-08","4.3-09","4.3-10"],
   "4.4-buka": ["4.4-01","4.4-02","4.4-03"],
   "4.4-tutup": ["4.4-09","4.4-10","4.4-11","4.4-12","4.4-13","4.4-14","4.4-15"],
+  "4.5-buka": ["4.5-01","4.5-02","4.5-03","4.5-04","4.5-05"],
+  "4.5-tutup": ["4.5-13","4.5-14","4.5-15","4.5-16","4.5-17"],
 }

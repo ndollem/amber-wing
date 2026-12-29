@@ -56,6 +56,8 @@ import { Duel as Duel43, HABITS as H43, makePilot as pilot43 } from './m43/duel'
 import { garam } from './m43/garam'
 import { HABITS as H44, Kawal, makePilot as pilot44 } from './m44/kawal'
 import { kapadokia } from './m44/lembah'
+import { HABITS as H45, Lari, makePilot as pilot45 } from './m45/lari'
+import { gurun } from './m45/gurun'
 import { HABITS as H41, Uji, makePilot as pilot41 } from './m41/damar'
 import { islandia } from './m41/es'
 
@@ -346,6 +348,13 @@ console.log('4.4: balon, perisai, dan misil tanpa cincin')
 for (const level of LEVELS) for (const [name, habit] of Object.entries(H44)) {
   const runs = Array.from({ length: 8 }, (_, k) => { const g = new Kawal(level), p = pilot44(g, habit, () => { if (g.f.roll()) g.rolled() }, k + 1); let habis = 0, fails = 0; g.on.out = () => habis++; g.reset(level); for (let i = 0; i < 60 * 500 && fails < 5 && !habis; i++) { g.step(1 / 60, p(1 / 60)); if (g.phase === 'gagal' && g.t > 1) { fails++; g.reset(level, g.checkpoint) } } return { ok: habis === 1, fails, time: g.time, senggol: g.senggol, tangkis: g.tangkis, hp: g.leyla.hp, phase: g.phase } })
   const ok = runs.filter(r => r.ok).length, mustahil = ['tahan', 'tinggi', 'diam'].includes(name); console.log((mustahil ? ok > 0 : level === 'kadet' ? ok < 8 : name !== 'kikuk' && ok < 6) || (name === 'rapi' && runs.some(r => r.senggol > 0)) ? 'GAGAL' : '     ', '4.4', pad(level, 6), pad(name, 7), `tamat ${ok}/8`, ' gagal', avg(runs.map(r => r.fails)).toFixed(1), ' lama', avg(runs.map(r => r.time)).toFixed(0), ' senggol', avg(runs.map(r => r.senggol)).toFixed(1), ' tangkis', avg(runs.map(r => r.tangkis)).toFixed(1), ' sisa Leyla', avg(runs.map(r => r.hp)).toFixed(1), runs[0].ok ? '' : runs[0].phase)
+}
+
+buildWorld(gurun, () => true)
+console.log('4.5: lari dari kawan sendiri')
+for (const level of LEVELS) for (const [name, habit] of Object.entries(H45)) {
+  const runs = Array.from({ length: 8 }, (_, k) => { const g = new Lari(level), p = pilot45(g, habit, () => { if (g.f.roll()) g.rolled() }, k + 1); let habis = 0, fails = 0, bentur = 0; const di: string[] = []; g.on.out = () => habis++; g.on.bentur = () => bentur++; g.reset(level); for (let i = 0; i < 60 * 600 && fails < 5 && !habis; i++) { g.step(1 / 60, p(1 / 60)); if (g.phase === 'gagal' && g.t > 1) { fails++; di.push(`${g.checkpoint}${g.alasan[0]}`); g.reset(level, g.checkpoint) } } return { ok: habis === 1, fails, di, time: g.time, kena: g.kena, elak: g.elak, bentur, gores: g.gores, phase: g.phase } })
+  const ok = runs.filter(r => r.ok).length, mustahil = ['lurus', 'tanpaRoll', 'burner', 'tinggi', 'diam'].includes(name); console.log((mustahil ? ok > 0 : level === 'kadet' ? ok < 8 : name !== 'kikuk' && ok < 6) || (name === 'rapi' && runs.some(r => r.kena > 0)) ? 'GAGAL' : '     ', '4.5', pad(level, 6), pad(name, 9), `tamat ${ok}/8`, ' gagal', avg(runs.map(r => r.fails)).toFixed(1), pad(runs[0].di.join(','), 14), ' lama', avg(runs.map(r => r.time)).toFixed(0), ' kena', avg(runs.map(r => r.kena)).toFixed(1), ' elak', avg(runs.map(r => r.elak)).toFixed(0), ' bentur', avg(runs.map(r => r.bentur)).toFixed(1), runs[0].ok ? '' : runs[0].phase)
 }
 
 buildWorld(sea, () => true)

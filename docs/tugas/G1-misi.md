@@ -713,3 +713,8 @@ Keputusan sendiri: kain merah di leher pilotnya digambar di game sebagai benda t
 Pilot uji: semua kebiasaan wajar tamat di Kadet dan Pilot, dan 3 sampai 8 dari 8 di Ace. Diam, terbang tinggi, dan menghalangi tanpa Roll tidak pernah tamat. Sekitar 2 menit. Uji: `konferensi`, `konferensiGagal`, `konferensiTamat`. Tangkapan layar: `docs/misi/4.4.webp`.
 
 Keputusan sendiri: Camar tetap tanpa senjata, jadi cara mengawalnya dengan badan pesawat. Baris 4.4-05 punya teks Turki di `ASLI` (`radio.ts`); baris lain yang perlu bahasa asli bisa ditambahkan di sana.
+
+### Misi 4.5 Tanpa Cincin (2026-12-29)
+Pilot uji: semua kebiasaan wajar tamat 8 dari 8 (yang paling kikuk 5 dari 8 di Ace), sekitar 2 menit. Diam, terbang tinggi, tidak pernah Roll, dan hanya lari lurus tidak pernah tamat. Uji: `lari`, `lariGagal`, `lariTamat`. Tangkapan layar: `docs/misi/4.5.webp`.
+
+Keputusan sendiri: naskah menyebut "gagal kalau seorang pengejar menabrak". Di game tidak ada pengejar yang bisa menabrak; akibatnya menjadi sayap Mateo tergores dan bintang kedua hilang, hanya kalau pemain masuk celah dengan burner.

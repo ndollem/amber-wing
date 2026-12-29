@@ -4,6 +4,13 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Misi 4.5 Tanpa Cincin
+- Lari malam dengan Pipit tua, lewat ngarai merah Australia sampai ke pantai. Tidak ada senjata dan tidak ada cincin: hanya lampu, nada, dan kaca spion.
+- Tiap pengejar punya cara menyerah sendiri: Cole dibutakan debu, Mateo tidak muat di celah sempit, dan Zainab kehabisan bahan bakar.
+- Tidak ada pengejar yang bisa jatuh. Masuk celah dengan burner membuat sayap Mateo tergores, dan bintang kedua hilang.
+- Di garis pantai pemain menggoyangkan sayap. Kalau tidak pun, Zainab tetap melepaskannya sesudah 12 detik.
+- Pipit tua masuk Hanggar.
+
 ### Misi 4.4 Konferensi
 - Kapadokia di waktu fajar, dengan 360 balon udara. Pemain mengikuti pesawat Dr. Leyla di antaranya tanpa menyenggol satu pun.
 - Camar tidak bersenjata. Tembakan ke pesawat Leyla dihalangi di tempat yang ditandai, lalu ditangkis dengan Roll tepat waktu.

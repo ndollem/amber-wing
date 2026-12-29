@@ -747,3 +747,25 @@ Kapadokia, fajar. Pesawat: Camar. Kode di `src/story/m44/`: `kawal.ts` (aturan d
 **Gagal:** pesawat Leyla rusak di babak 2 (ulang dari babak itu). **Bintang:** selesai; Leyla tidak pernah kena; tidak ada balon tersenggol.
 
 Alamat uji: `?misi=4.4&langsung=1&dari=1`. Bekukan: `&jarak=2600`, `&dari=1&ke=2&sisa=0.8`, `&tunggu=misil&lagi=1`, `&tunggu=ledak&lagi=4`.
+
+### 4.5 Tanpa Cincin
+
+Pedalaman Australia, malam berbintang keemasan. Pesawat: Pipit tua. Kode di `src/story/m45/`: `lari.ts` (aturan dan pilot uji), `gurun.ts`, `pemandangan.ts`, `main.ts`.
+
+1. **Lari:** misil pertama lambat, sambil Sekar mengajari membaca nadanya.
+2. **Cole:** terbang rendah di atas petak debu yang bertanda.
+3. **Mateo:** lewat celah sempit di dinding batu, tanpa burner. Jalan lebar di sebelahnya aman tetapi tidak dihitung.
+4. **Zainab:** tiap misil yang meleset menguras bahan bakarnya. Di pantai harus tinggal sedikit.
+5. **Garis pantai:** nadanya menjadi satu garis panjang. Goyangkan sayap kiri, kanan, kiri.
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Kena sampai gagal, tiap babak | 4 | 3 | 2 |
+| Detik misil sampai tiba | 3,1 | 2,5 | 2,1 |
+| Petak debu, dari 9 | 3 | 4 | 5 |
+| Celah, dari 4 | 2 | 3 | 3 |
+| Bahan bakar Zainab di pantai paling banyak | 30% | 25% | 20% |
+
+Naik di atas bibir ngarai lebih dari 2,4 detik: langsung kena. **Gagal:** kena terlalu banyak, atau pengejarnya belum menyerah di ujung babaknya; ulang dari babak itu. **Bintang:** sampai di pantai; tidak ada pengejar yang tergores; tidak pernah kena.
+
+Alamat uji: `?misi=4.5&langsung=1&dari=1` (2 = Mateo, 3 = Zainab). Bekukan: `&jarak=2500`, `&misil=0.7`, `&tunggu=salam&lagi=3`.
