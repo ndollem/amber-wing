@@ -171,6 +171,7 @@ else{float s=u<.42?u/.42:1.,k=u<.58?0.:(u-.58)/.42;L=mix(-190.,190.,s*s)+g*1.6;f
       const gelap = kunci(p.gelap, 'a', t, 0); if (gelap > 0) bidang(segi(-900, -500, 1800, 1000), [.03, .03, .08], gelap)
     }
     g.disable(g.STENCIL_TEST); for (const [p, t, a] of sorot) if (a > .003) for (const d of p.halaman.depan || []) lapisan({ ...d, a }, k, t)  // bagian tokoh yang keluar garis
+    for (const [p, t] of sorot) { const gelap = kunci(p.gelapSemua, 'a', t, 0); if (gelap > 0) bidang(segi(-900, -500, 1800, 1000), [.03, .03, .08], gelap) }  // seluruh layar, sela antarpanel ikut gelap
   }
   // unsur yang menempel di tempat tertentu di halaman; semua ukurannya pixel halaman
   const petak = (k, q, x, y, s, h = s) => { const [X, Y, z] = lewat(k, x, y, 0); q.push(...segi(X - s * z / 2, Y - h * z / 2, s * z, h * z)) }

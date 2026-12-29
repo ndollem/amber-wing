@@ -5,6 +5,14 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Pembuka dan penutup 3.6 lulus pemeriksaan dan ditandai siap di `manga/daftar-cutscene.json`. Semua cutscene Fase 3 sekarang siap dipasang.
+- Pembuka dan penutup 3.5 lulus pemeriksaan dan ditandai siap. Cutscene 3.6: awan debu mengikuti bentuk gambar CX, kerudung Zainab utuh di samping gelas, lengan lama Cole hilang, dan kumis Mateo lebih tebal. Perbandingannya di `manga/fase-3/3.6/banding-pemeriksaan-2.png`.
+- Pembuka 3.5: latar di balik kaki meja digambar utuh (tumit sepatu, celana, air, dan tanggul lumpur), dan tusuk gigi Cole ikut naik bersama bibirnya. Penutup 3.5 lulus pemeriksaan ulang.
+- Cutscene 3.6: dua belas perbaikan dari pemeriksaan pertama, antara lain tutup tas Sekar sebagai satu kain utuh, sepatu yang masuk dari luar tas, silang yang ikut terhapus, dan mata Cole yang terlihat. Perbandingannya di `manga/fase-3/3.6/banding-pemeriksaan-1.png`. Pemutar mengenal `gelapSemua`: seluruh layar menggelap, sela antarpanel juga.
+- Cutscene 3.5: sepuluh perbaikan dari pemeriksaan pertama, antara lain hujan jatuh ke lantai sesudah meja digeser, jet Danny menukik keluar layar, kulit Mateo, jam Cole, dan ban amber Bayu yang melingkar. Perbandingannya di `manga/fase-3/3.5/banding-pemeriksaan-1.png`.
+- Cutscene 3.6: rambut Cole dan Cole kecil pirang kemerahan, kotak penerjemah Bayu, bangkai Lumbung tanpa baut, dan sepatu anak yang kering. Perbandingannya di `manga/fase-3/3.6/banding-perbaikan.png`.
+- Penutup 3.5: ban amber Bayu dipasang di lengan kirinya. Lima perbaikan gambar CX 3.5 terlihat di `manga/fase-3/3.5/banding-perbaikan.png`.
+- Cutscene 3.5 (Meja yang kehujanan, Danny) dan 3.6 (Lima batu kecil, Sepatu) bergerak dalam dua bahasa: 90 bidikan dari lima halaman CX, dengan kilas balik dari 3.1 dan jarum radio dari 3.0. Masih menunggu persetujuan pemilik game. Alat bersama untuk misi berikutnya di `manga/gerak/bidikan.py`.
 - Teks CX untuk misi 3.5 (dua halaman, 23 panel) dan 3.6 (tiga halaman, 30 panel), dengan acuan baru: jet Cole, Walet serbu, Lumbung, dan sepatu anak dari Prolog.
 - Pembuka dan penutup 3.3 serta 3.4 disetujui pemilik game dan ditandai siap di `manga/daftar-cutscene.json`.
 - Empat sisa di cutscene 3.3 dan 3.4 dirapikan: pelabuhan mendapat gudang, derek, dan kapal barang; cahaya lembah menjadi garis emas di tepi jam saku Hana; Rajawali terlihat dengan kedua sayapnya; dan lengan Cole utuh saat ia mundur dari pintu.
