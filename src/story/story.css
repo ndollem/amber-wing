@@ -432,3 +432,10 @@ body:has(#ms-cut.on) .ms-lewati { display: none } /* cutscene punya tombol lewat
 .f5-peta .f5-ubah { grid-row: 4; grid-column: 1; min-height: 56px; justify-self: start; padding: 6px 18px; font-size: 15px } .f5-peta .f5-go { grid-row: 4; grid-column: 2; min-height: 56px; justify-self: end; min-width: 190px; background: #2fae6a; color: #fff; font-size: 20px; font-weight: 700 } .f5-ubah[hidden], .f5-go[hidden] { display: none }
 @media (max-height: 330px) { .f5-judul { font-size: 19px } .f5-ket { font-size: 12px } .f5-front { min-height: 104px; padding: 6px 12px } .f5-front b { font-size: 17px } .f5-front span { font-size: 13px } }
 .mode-cerita:has(.f5-peta:not([hidden])) :is(#sound, #ms-pause) { display: none !important }
+/* misi tempur Fase 4 (kelas ms-lawan): tanpa hati, tugas di kiri atas, spion di bawahnya, pesan di bawah tengah */
+.mode-cerita.ms-lawan.ms-fly #hp { display: none } .ms-task.ms-atas { top: 10px } .ms-putih { position: absolute; inset: 0; background: #fffdf4; opacity: 0; pointer-events: none }
+.mode-cerita.ms-lawan.ms-fly #missile { display: block } .mode-cerita.ms-lawan.ms-hunted #rear { display: block; left: 12px; top: 98px; margin: 0; width: 164px; height: 66px }
+.mode-cerita.ms-lawan.ms-fly #msg { top: auto; bottom: 14px; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 420px); padding: 4px 14px; font-size: 19px; background: #1c1e39e0 } .mode-cerita.ms-lawan.ms-fly #msg:empty, .mode-cerita.ms-lawan.ms-ring #msg { display: none }
+.mode-cerita.ms-lawan.ms-film.ms-fly :is(#fire, #missile, #msg, #rear) { display: none } .mode-cerita.ms-lawan.ms-fly #ms-radio.on { transform: none; left: calc(188px + env(safe-area-inset-left)); right: calc(118px + env(safe-area-inset-right)); max-width: 500px; width: auto; margin: 0 }
+.mode-cerita.ms-garam .ms-wag { top: auto; bottom: 16px }
+.mode-cerita.ms-garam.ms-kokpit.ms-film.ms-fly #fire { display: block }

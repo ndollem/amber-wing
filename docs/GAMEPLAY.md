@@ -775,3 +775,38 @@ Akhirnya: suara front yang selamat, lalu suara front yang jatuh, sekitar 13 deti
 | Terbang tinggi, atau diam | 0/8 | 0/8 |
 
 Alamat uji: `?misi=5.2&langsung=1&front=airterjun&pesawat=walet&dari=1`. Tanpa `front`, petanya terbuka. `&sejak=20`, `&tembak=0.6`, `&tanda=1`, `&tumpah=1.5`, `&latih=2`, atau `&film=2` membekukan gambar.
+### 4.2 Tamu Tak Diundang
+
+Amazon, fajar, di atas awan. Pesawat: Walet Damar. Kode di `src/story/m42/`: `sergap.ts` (aturan dan pilot uji), `tepui.ts`, `pemandangan.ts`, `main.ts`. Mengunci, misil, cincin, pengejar, dan gerak Cermin ada di `src/story/tempur.ts` dan `tempur-layar.ts`; misi tempur berikutnya memakai yang sama (kelas CSS `ms-lawan`).
+
+1. **Pos:** tiga pos di puncak tepui, satu per satu. Yang ketiga membuka sendiri dan ternyata kosong.
+2. **Penyergapan** (sesudah adegan 15 detik, bisa dilewati): tiga serangan, masing-masing mengejar kawan yang berbeda. Meter kawan naik selama ada pengejarnya. Dua kawan terbungkus: gagal. Kawan yang terbungkus lepas sesudah serangannya habis.
+3. **Cermin, 90 detik:** bergantian di belakang (menembak), di depan (bisa ditembak, selalu menghindar), dan terbang sejajar. Kena tidak menggagalkan misi, hanya melambatkan jet dan menghapus bintang ketiga.
+4. **Keluar:** celah di balik air terjun terbesar, bertanda.
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Misil untuk satu pos | 1 | 2 | 2 |
+| Detik sampai kawan terbungkus | 42 | 34 | 27 |
+| Cincin Cermin lebih lambat | 2 kali | 1,7 kali | 1,45 kali |
+
+**Bintang:** selesai; tidak ada kawan yang terbungkus; tidak pernah kena Cermin.
+
+Alamat uji: `?misi=4.2&langsung=1&dari=1` (penyergapan) atau `dari=2` (Cermin). Bekukan: `&sim=20`, atau `&tunggu=jebakan|balut|datang|cincin|depan|jajar|celah|selesai&lagi=2`.
+
+### 4.3 Cermin
+
+Salar de Uyuni, senja. Pesawat: Alap Damar. Kode di `src/story/m43/`: `duel.ts` (aturan dan pilot uji), `pemandangan.ts` (langit terbalik dan kembaran jet), `main.ts`. Tidak ada gagal, titik ulang, atau musik.
+
+| Babak | Lama | Isi |
+|---|---|---|
+| Datang | 5 detik | Komposisi yang sama dengan kemunculannya di 4.2 |
+| Saling mengukur | 34 detik | Bergantian di belakang dan di depan; ia selalu membuka ke kiri dulu |
+| Meniru | 30 sampai 80 detik | Empat misil. Ia menirukan belokan, tanjakan, dan roll dengan jeda 0,5 detik; selama ikut roll ia tidak bisa menghindar |
+| Misil habis | 13 detik | Kendali makin lurus ke matahari |
+| Kokpit | 11 detik | Ia terbalik tepat di atas. Cincin paling lambat, dan berhenti sendiri. Roll boleh, tidak juga boleh |
+| Salam | 11 detik | Ia menggoyangkan sayap; pemain bisa membalas |
+
+**Bintang:** duel selesai; mengenai sayapnya sekali; membalas salam. Petunjuk memancing muncul di detik ke-5, 13, dan 32 (Kadet), makin lambat di tingkat lain. Kena tembakan hanya melambatkan jet.
+
+Alamat uji: `?misi=4.3&langsung=1&dari=ukur` (juga `tiru`, `habis`, `atas`, `pergi`, `salam`). `&sim=3` membekukan gambar; `&sampai=tiru&sim=4` memainkannya sampai babak itu dulu.

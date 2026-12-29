@@ -27,6 +27,19 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Sisa benda Fase 4 punya usulan desain: gerbang uji, hanggar es, lava dan uap, pos pengintai, jet skuadron kedua, jet di dalam damar, pesawat Dr. Leyla, balon udara, misil manusia, Pipit tua, penjara gurun, kota batu, senapan penjaga, Fajar, dan pembawanya. Pengejar 4.5 memakai ulang jet skuadron.
 - Alap Damar versi A dipilih jadi yang resmi. Sisik sayap Walet Damar diperkecil. Pembawa Fajar lebih gelap dan lebih rinci. Logo Direktorat dirancang, dipakai di pembawa Fajar dan enam jet pilot muda. Desain semuanya disetujui pemilik game; belum dipasang di game.
 - Semua desain Fase 4 disetujui dan final, termasuk kapal Cermin dan benda tiap misi. Catatan Cermin disesuaikan dengan naskah 4.3: badan kapal tanpa merah, kain merah kusam di leher pilotnya hanya terlihat saat kokpit berhadapan dengan kokpit.
+### Misi 4.3 Cermin
+- Duel satu lawan satu di padang garam. Langitnya terpantul utuh, dan kedua jet punya bayangan cermin di bawahnya.
+- Ia menirukan gerakan pemain setengah detik kemudian. Roll dulu, lalu tembak saat ia ikut berputar, adalah satu-satunya cara mengenai sayapnya.
+- Pemain selalu kalah, tetapi tidak ada layar gagal dan tidak ada musik. Cincin terakhir berhenti sendiri.
+- Salam sayap di akhir bisa dibalas: kiri, kanan, kiri.
+
+### Misi 4.2 Tamu Tak Diundang
+- Amazon di atas lautan awan: tiga pos pengintai, penyergapan yang membekukan skuadron kedua, 90 detik melawan Cermin, lalu keluar menembus air terjun.
+- Selama penyergapan tiap kawan punya meter sendiri. Dua kawan terbungkus berarti gagal.
+- Cermin menghindari setiap misil dengan roll, dan cincinnya mengecil jauh lebih lambat.
+- Walet Damar dan Cermin masuk Hanggar.
+- 4.1: semburan uap sekarang benar-benar menyembur bergiliran, dan lampu gerbang padam sesudah dilewati.
+
 ### Misi 4.1 Mesin yang Berbisik: Fase 4 dibuka
 - Uji terbang Alap Damar di Islandia, di atas sungai lava di antara es: 26 gerbang uji dalam empat babak (lava lurus, semburan uap, celah es, lari terakhir).
 - Burner damar mengisi sendiri dan menarik jet ke samping. Tarikannya dibujuk dengan condong sedikit ke arahnya; melawan membuatnya hilang kendali. Tiga kali hilang kendali berarti gagal.

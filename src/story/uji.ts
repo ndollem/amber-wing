@@ -50,6 +50,10 @@ import { HABITS as H13, makePilot as pilot13 } from './m13/pilot'
 import { HABITS as H36, Serbu, makePilot as pilot36 } from './m36/lumbung'
 import { ngarai } from './m36/ngarai'
 import { PENOPANG } from '../pesawat/fase3/lain3'
+import { HABITS as H42, Sergap, makePilot as pilot42 } from './m42/sergap'
+import { tepui } from './m42/tepui'
+import { Duel as Duel43, HABITS as H43, makePilot as pilot43 } from './m43/duel'
+import { garam } from './m43/garam'
 import { HABITS as H41, Uji, makePilot as pilot41 } from './m41/damar'
 import { islandia } from './m41/es'
 
@@ -318,6 +322,21 @@ for (const level of LEVELS) for (const [name, habit] of Object.entries(H41)) {
   const runs = Array.from({ length: 8 }, (_, k) => { const e = new Uji(level), p = pilot41(e, habit, k + 1); let fails = 0, habis = 0, latih = 0; const di: string[] = []; e.on.out = () => habis++; e.reset(level, 0, true); e.on.siap = () => { latih = e.t }
     for (let i = 0; i < 60 * 900 && fails < 6 && !habis; i++) { e.step(1 / 60, p(1 / 60)); if (e.phase === 'gagal' && e.t > 1) { fails++; di.push(`${e.babak}${e.kurang ? 'g' : 'k'}`); e.reset(level, e.checkpoint) } } return { ok: habis === 1, fails, di, latih, time: e.time, setia: e.setia, lepas: e.pernahLepas, baca: e.dibaca.filter(Boolean).length, ada: e.lewat.filter(Boolean).length, titik: e.titik } })
   const ok = runs.filter(r => r.ok).length, mustahil = ['lawan', 'pelan', 'tinggi', 'diam'].includes(name); console.log((mustahil ? ok > 0 : name !== 'denyut' && (level === 'kadet' ? ok < 8 : name !== 'kikuk' && ok < (level === 'ace' && name === 'jempol' ? 3 : 7))) || (name === 'rapi' && runs.some(r => !r.setia)) ? 'GAGAL' : '     ', '4.1', pad(level, 6), pad(name, 7), `tamat ${ok}/8`, ' gagal', avg(runs.map(r => r.fails)).toFixed(1), pad(runs[0].di.join(','), 12), ' latihan', avg(runs.map(r => r.latih)).toFixed(0), ' lama', avg(runs.map(r => r.time)).toFixed(0), ' terbaca', `${avg(runs.map(r => r.baca)).toFixed(0)}/${avg(runs.map(r => r.ada)).toFixed(0)}`, ' setia', runs.filter(r => r.setia).length, ' tanpa hilang', runs.filter(r => !r.lepas).length, ' titik', avg(runs.map(r => r.titik)).toFixed(0))
+}
+
+buildWorld(tepui, () => true)
+console.log('4.2: tepui, penyergapan, dan Cermin')
+for (const level of LEVELS) for (const [name, habit] of Object.entries(H42)) {
+  const runs = Array.from({ length: 6 }, (_, k) => { const g = new Sergap(level); let fails = 0, habis = 0; const p = pilot42(g, habit, { roll: () => { if (g.f.roll()) g.T.rolled() }, fire: () => { g.T.fire() } }, k + 1), di: string[] = []; g.reset(level); g.pasang({}); g.on.out = () => habis++; const at: Record<string, number> = {}
+    for (let i = 0; i < 60 * 900 && fails < 5 && !habis; i++) { g.step(1 / 60, p(1 / 60)); at[g.phase] ??= g.time; if (g.phase === 'gagal' && g.t > 1) { fails++; di.push(`${g.checkpoint}`); g.reset(level, g.checkpoint) } } return { ok: habis === 1, fails, at, time: g.time, kena: g.kena, elak: g.elak, buruk: g.terburuk, hilang: g.hilang, phase: g.phase } })
+  const ok = runs.filter(r => r.ok).length, mustahil = ['damai', 'diam', 'tinggi'].includes(name); console.log((mustahil ? ok > 0 : level === 'kadet' ? ok < 6 : !['kikuk', 'goyah', 'tinggi'].includes(name) && ok < 5) ? 'GAGAL' : '     ', '4.2', pad(level, 6), pad(name, 7), `tamat ${ok}/6`, ' gagal', avg(runs.map(r => r.fails)).toFixed(1), ' lama', avg(runs.map(r => r.time)).toFixed(0), ' sergap', (runs[0].at.sergap ?? 0).toFixed(0), ' cermin', (runs[0].at.cermin ?? 0).toFixed(0), ' kena Cermin', avg(runs.map(r => r.kena)).toFixed(1), ' ia mengelak', avg(runs.map(r => r.elak)).toFixed(0), ' balutan terburuk', avg(runs.map(r => r.buruk)).toFixed(2), ' terbungkus', avg(runs.map(r => r.hilang)).toFixed(1), runs[0].ok ? '' : runs[0].phase)
+}
+
+buildWorld(garam, () => true)
+console.log('4.3: duel dengan Cermin, tidak pernah gagal')
+for (const level of LEVELS) for (const [name, habit] of Object.entries(H43)) {
+  const g = new Duel43(level), p = pilot43(g, habit, { roll: () => { if (g.f.roll()) g.rolled() }, fire: () => { if (g.tempur) g.T.fire() } }), at: Record<string, string> = {}; let habis = 0; g.pasang({}); g.on.out = () => habis++
+  for (let i = 0; i < 60 * 400 && !habis; i++) { g.step(1 / 60, p(1 / 60)); at[g.phase] ??= g.time.toFixed(0) } console.log(!habis || (name === 'rapi' && (!g.gores || !g.dibalas)) || (name !== 'rapi' && g.gores && name !== 'biasa') || (name === 'diam' && g.dibalas) ? 'GAGAL' : '     ', '4.3', pad(level, 6), pad(name, 6), habis ? 'tamat' : g.phase, ' sayapnya kena', g.gores, ' salam', g.dibalas, ' kena', g.kena, JSON.stringify(at))
 }
 
 buildWorld(sea, () => true)
