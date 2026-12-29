@@ -53,6 +53,15 @@
       "selesai": "2026-12-30T06:22:31+07:00",
       "gambar_dibuat": 5,
       "catatan": "Halaman 1 dan 3 masing-masing diulang sekali untuk memperbaiki tangan."
+    },
+    {
+      "id": "4.5-dekat",
+      "jalan": "72d5159527115762",
+      "status": "dikerjakan",
+      "mulai": "2026-12-30T06:30:16+07:00",
+      "selesai": null,
+      "gambar_dibuat": null,
+      "catatan": ""
     }
   ]
 }
