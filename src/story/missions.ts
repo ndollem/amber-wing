@@ -18,6 +18,7 @@ import { load as loadM42 } from './m42/main'
 import { load as loadM43 } from './m43/main'
 import { load as loadM44 } from './m44/main'
 import { load as loadM45 } from './m45/main'
+import { load as loadM46 } from './m46/main'
 import { load as loadUji } from './m33/uji'
 import { DI_FASE3, DI_FASE6 } from '../halaman'
 import { MISI6 } from './f6'
@@ -29,7 +30,7 @@ import { load as loadM12 } from './m12/main'
 import type { Code } from './naskah.gen'
 import type { Radio } from './radio'
 
-export type MissionId = '1.1' | '1.2' | '1.3' | '1.4' | '1.5' | '2.1' | '2.2' | '2.3' | '2.4' | '3.1' | '3.2' | '3.3' | '3.4' | '3.5' | '3.6' | '4.1' | '4.2' | '4.3' | '4.4' | '4.5' | '3.3-uji' | '6.1' | '6.2' | '6.3' | '6.4' | '6.5'
+export type MissionId = '1.1' | '1.2' | '1.3' | '1.4' | '1.5' | '2.1' | '2.2' | '2.3' | '2.4' | '3.1' | '3.2' | '3.3' | '3.4' | '3.5' | '3.6' | '4.1' | '4.2' | '4.3' | '4.4' | '4.5' | '4.6' | '3.3-uji' | '6.1' | '6.2' | '6.3' | '6.4' | '6.5'
 /** hasil misi yang tamat. stars[0] selalu true */
 export interface Outcome { /** 6.5: akhir cerita yang dipilih */ akhir?: 'siap' | 'penjaga'; /** kosong = lama misinya selalu sama */ time?: number; rank?: number; stars: [boolean, boolean, boolean]; /** misi tanpa bintang: peta hasil 3.4 */ peta?: Sektor34[] }
 /** satu sektor di peta hasil 3.4. gosong = keadaan sebenarnya; lapor = angka yang dilaporkan */
@@ -66,6 +67,7 @@ export const MISSIONS: Mission[] = DI_FASE6 ? MISI6 : [
   { id: '4.3', load: loadM43, seamless: true, cara: true, secret: true },
   { id: '4.4', load: loadM44, seamless: true, cara: true },
   { id: '4.5', load: loadM45, seamless: true, cara: true },
+  { id: '4.6', load: loadM46, seamless: true, cara: true },
 ]
 /** tempat mencoba Alap Mk II dan close-up pesawat, tampil di daftar misi selama masa uji. Di luar MISSIONS, jadi tidak ikut urutan cerita */
 export const UJI: Mission[] = DI_FASE6 ? [] : [{ id: '3.3-uji', load: loadUji, uji: { adegan: [{ id: '3.1-jet', nama: 'uji.jet' }, { id: '3.3-alap', nama: 'uji.alap' }] } }]

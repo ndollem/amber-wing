@@ -159,7 +159,7 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
     if (!watched(close) && !(await scene(close, chain && cutsceneReady(`${next!.id}-buka`)))) return
     if (chain) { ribbon(mission.id, mission.polos ? null : o.stars); mission = next!; return void enter() }
     if (moving) stage?.idle()
-    const phase = mission.id === '1.5' ? 'story.phaseEnd' : mission.id === '2.4' ? 'story.phaseEnd2' : mission.id === '3.6' ? 'story.phaseEnd3' : null
+    const phase = mission.id === '1.5' ? 'story.phaseEnd' : mission.id === '2.4' ? 'story.phaseEnd2' : mission.id === '3.6' ? 'story.phaseEnd3' : mission.id === '4.6' ? 'story.phaseEnd4' : null
     if (DI_FASE6 && mission.id === '6.5') { // tamat: tanpa bintang. Kalau baru satu akhir yang dilihat, boleh kembali ke cincin terakhir
       const d = pilihan()['6.5'] ?? {}, dua = d.siap && d.penjaga
       return show('done', () => [logo(), el('h2', '', t('m65.tamat' as Key)), el('p', '', t((o.akhir === 'penjaga' ? 'm65.penjaga' : 'm65.siap') as Key)), el('p', 'ms-time', t((dua ? 'm65.dua' : 'm65.satu') as Key)), ...(o.akhir === 'penjaga' ? [el('p', 'ms-time', t('m65.bebas' as Key))] : []),
