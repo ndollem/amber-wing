@@ -47,16 +47,15 @@ section{padding-top:24px;scroll-margin-top:8px}section h3{font-size:clamp(20px,4
 section h3 em{font-style:normal;font-size:13px;margin-left:10px;padding:2px 7px;background:var(--gold);color:#1c1e39;vertical-align:middle}
 .cerita{margin:14px 0 6px}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}nav a{padding:10px 12px;background:var(--slab);color:var(--ink);text-decoration:none;border:2px solid #57547a}nav a:focus-visible{outline:3px solid #ff8a5c}
-.names{font-size:clamp(11px,3vw,16px)}
+.banding.satu{grid-template-columns:1fr;max-width:none}.pick.tab{flex-wrap:wrap}.pick.tab button{flex:1 1 30%}
 </style>
 </head>
 <body>
 <main>
 <h1>Pesawat Fase 4</h1>
-<p>Tiga usulan pesawat bermesin damar. Belum dipasang di game. Geser gambar untuk memutar, dan nyalakan burnernya untuk melihat nyalanya berubah.</p>
-<div class="stage" id="hero"><canvas></canvas><div class="names"><span>Alap Damar</span><span>Walet Damar</span><span>Rajawali Damar</span></div></div>
+<p>Usulan baru, belum dipasang di game. Yang paling butuh pilihanmu: <a href="#alap-damar" style="color:var(--gold)">Alap Damar versi A atau B</a>. Geser gambar untuk memutar.</p>
+<nav id="pintas"></nav>
 <div id="daftar"></div>
-<section><h2>Yang belum punya desain</h2><div id="belum"></div></section>
 </main>
 <script type="module" src="/src/pesawat/fase4/halaman.ts"></script>
 </body>

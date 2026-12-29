@@ -6,8 +6,8 @@ import { ring, type Builder, type V } from '../../shape'
 import { licin, type Ruas } from '../../laguna/loft'
 import { B, SARANG, licinkan, type Cat } from '../fase3/alat'
 
-export type AngkaDamar = Record<'uDamar' | 'uLiar', { value: number }>
-export const angkaDamar = (): AngkaDamar => ({ uDamar: { value: 0 }, uLiar: { value: 0 } })
+export type AngkaDamar = Record<'uDamar' | 'uLiar' | /** arah tarikan mesin, -1 kiri sampai 1 kanan: apinya melengkung ke sana */ 'uTarik', { value: number }>
+export const angkaDamar = (): AngkaDamar => ({ uDamar: { value: 0 }, uLiar: { value: 0 }, uTarik: { value: 0 } })
 /** nomor sendi: kelopak yang membuka, dan lidah api */
 export const KELOPAK = 6, LIDAH = 7
 
@@ -33,11 +33,11 @@ export function lidah(b: Builder, tandai: (dari: number, n: number) => void, p: 
   tandai(mulai, LIDAH)
 }
 /** GLSL titik: buka(p, inti) untuk kelopak, dan lidah(normal) untuk api. Inti terdekat dipilih dari letaknya */
-export const GERAK_DAMAR = /* glsl */ `uniform float uDamar, uLiar;
+export const GERAK_DAMAR = /* glsl */ `uniform float uDamar, uLiar, uTarik;
   vec3 mekar(vec3 p, vec3 e, float L, float r){ float t = clamp((p.z - e.z) / L, 0.0, 1.4); vec2 d = p.xy - e.xy; float k = t * t * r * (0.1 * uDamar + 0.34 * uLiar) * (1.0 + 0.12 * uLiar * sin(uTime * 31.0 + d.x * 9.0)); return vec3(p.xy + normalize(d + 1e-4) * k, p.z); }
   vec3 lidah(vec3 q, float pipih){ float dalam = floor(q.z), r = fract(q.z) * 4.0, a = q.x * 6.28319, t = q.y, L = r * (dalam < 0.5 ? mix(1.1, 9.0, uDamar) + 5.0 * uLiar : mix(0.6, 5.0, uDamar) + 2.0 * uLiar);
     float R = r * (dalam < 0.5 ? 1.0 : 0.55) * (1.0 + 0.3 * sin(t * 3.1)) * pow(max(0.0, 1.0 - t), 0.75); R *= 1.0 + uLiar * t * (0.55 * sin(a * 3.0 + uTime * 23.0 - t * 14.0) + 0.3 * sin(a * 2.0 - uTime * 37.0));
-    vec2 c = t * t * r * uLiar * 1.5 * vec2(sin(uTime * 11.0 - t * 5.0) + 0.6 * sin(uTime * 27.0), cos(uTime * 8.3 - t * 4.0)); return vec3(cos(a) * R + c.x, (sin(a) * R + c.y) * pipih, t * L); }`
+    vec2 c = t * t * r * uLiar * 1.5 * vec2(sin(uTime * 11.0 - t * 5.0) + 0.6 * sin(uTime * 27.0), cos(uTime * 8.3 - t * 4.0)); c.x += t * t * r * uTarik * 3.2; c *= dalam < 0.5 ? 1.0 : 0.25; return vec3(cos(a) * R + c.x, (sin(a) * R + c.y) * pipih, t * L); }`
 
 /** warna: kulit toska alien, urat, inti, dan api. jarak = GLSL jarak (meter) dari inti terdekat ke op */
 export const FUNGSI_DAMAR = /* glsl */ `uniform float uDamar, uLiar;
@@ -54,12 +54,13 @@ export const AWAL_DAMAR = (p: string, besar: string) => `if (m > 4.5 && m < 5.5)
       if (m > 11.5) { ${SARANG(p, besar, '#8a3f10')} float hidup = 0.62 + 0.38 * uDamar; col *= hidup; if (bayer() < uDamar * 0.28 + uLiar * 0.55 * kedip(op.z)) col = ${hot('#fff6d2')}; o = vec4(col, 1.0); return; }
       if (m > 10.5) { float q = dot(N, L) * 1.2 + 0.75 + N.y * 0.55 + pow(1.0 - max(0.0, dot(N, V)), 3.0) * 0.9; col = ramp(${hot('#112f3a')}, ${hot('#1d5662')}, ${hot('#3b8b90')}, ${hot('#a6dccf')}, q); if (abs(on.y) > 0.8 && op.y < 0.75) { vec2 k = op.xz * vec2(1.7, 1.15); k.x += mod(floor(k.y), 2.0) * 0.5; float l = length(vec2(fract(k.x) - 0.5, fract(k.y))); if (l > 0.5 && l < 0.6) col = ${hot('#112f3a')}; else if (l < 0.3) col = mix(col, ${hot('#7cc4bb')}, 0.25); } float tepi = 1.0 - abs(dot(N, V)); if (bayer() < tepi * tepi * (0.04 + 0.2 * uDamar + 0.35 * uLiar)) col = ${hot('#ffb93c')}; o = vec4(col, 1.0); return; }`
 /** tambahkan damar ke cat pesawat yang sudah ada: kulit toska bersisik di sekitar inti, lalu urat yang menjalar darinya */
-export const catDamar = (cat: Cat, { jarak, jangkau, sarang, besar, sisik }: { jarak: string; /** meter dari inti sampai urat terjauh */ jangkau: number; sarang: string; besar: string; /** meter: lebar kulit toska di sekitar inti */ sisik: number }): Cat => ({ ...cat, fungsi: (cat.fungsi ?? '') + FUNGSI_DAMAR, awal: (cat.awal ?? '') + AWAL_DAMAR(sarang, besar),
+export const catDamar = (cat: Cat, { jarak, jangkau, sarang, besar, sisik, jari = 1.9 }: { jarak: string; /** meter dari inti sampai urat terjauh */ jangkau: number; sarang: string; besar: string; /** meter: lebar kulit toska di sekitar inti */ sisik: number; /** panjang jari-jari tepi kulit toska */ jari?: number }): Cat => ({ ...cat, fungsi: (cat.fungsi ?? '') + FUNGSI_DAMAR, awal: (cat.awal ?? '') + AWAL_DAMAR(sarang, besar),
   badan: cat.badan + `
-    { float jauh = ${jarak}; vec2 kulit = abs(on.y) > 0.55 ? op.xz : abs(on.x) > 0.55 ? op.yz : op.xy; vec2 sk = vec2(kulit.x * 1.5, kulit.y * 1.05); sk.x += mod(floor(sk.y), 2.0) * 0.5; float lk = length(vec2(fract(sk.x) - 0.5, fract(sk.y))), jari = 0.5 + 0.5 * sin(kulit.x * 3.3 + 1.2 * sin(kulit.y * 0.6)), bibir = ${sisik.toFixed(2)} * (0.45 + 1.9 * jari * jari * jari);
+    { float jauh = ${jarak}; vec2 kulit = abs(on.y) > 0.55 ? op.xz : abs(on.x) > 0.55 ? op.yz : op.xy; vec2 sk = vec2(kulit.x * 1.5, kulit.y * 1.05); sk.x += mod(floor(sk.y), 2.0) * 0.5; float lk = length(vec2(fract(sk.x) - 0.5, fract(sk.y))), jari = 0.5 + 0.5 * sin(kulit.x * 3.3 + 1.2 * sin(kulit.y * 0.6)), bibir = ${sisik.toFixed(2)} * (0.45 + ${jari.toFixed(2)} * jari * jari * jari);
       if (jauh < bibir) { col = ramp(${hot('#112f3a')}, ${hot('#1d5662')}, ${hot('#3b8b90')}, ${hot('#7cc4bb')}, t + 0.15); if (lk > 0.5 && lk < 0.6) col = ${hot('#0f2a35')}; if (jauh > bibir - 0.07) col = ${hot('#0f2a35')}; }
       urat(col, kulit * 0.62 + 3.0, jauh / ${jangkau.toFixed(1)}); }` })
-/** penggerak halus kedua angka damar. liar naik sendiri selama burner menyala dan turun saat dilepas */
+/** penggerak halus angka damar. liar naik sendiri selama burner menyala dan turun saat dilepas; tarikannya berkelana makin kuat */
 export function gerakDamar(n: AngkaDamar, /** detik burner sampai sepenuhnya liar */ lama = 7) {
-  return { angka: n, set(damar: number, liar: number) { n.uDamar.value = damar; n.uLiar.value = liar }, ikuti(burner: boolean, dt: number) { dt = Math.min(dt, 0.1); n.uDamar.value += ((burner ? 1 : 0) - n.uDamar.value) * Math.min(1, dt * (burner ? 5 : 2.4)); n.uLiar.value = Math.min(1, Math.max(0, n.uLiar.value + (burner ? dt / lama : -dt / 3.5))) } }
+  let t = 0; return { angka: n, set(damar: number, liar: number) { n.uDamar.value = damar; n.uLiar.value = liar; n.uTarik.value = 0 }, /** kuat dan arah tarikan, -1..1: untuk membelokkan jet di 4.1 */ get tarik() { return n.uTarik.value },
+    ikuti(burner: boolean, dt: number) { dt = Math.min(dt, 0.1); t += dt; n.uDamar.value += ((burner ? 1 : 0) - n.uDamar.value) * Math.min(1, dt * (burner ? 5 : 2.4)); n.uLiar.value = Math.min(1, Math.max(0, n.uLiar.value + (burner ? dt / lama : -dt / 3.5))); const mau = Math.sin(t * 1.1) * 0.7 + Math.sin(t * 2.7 + 1) * 0.5; n.uTarik.value += (Math.max(-1, Math.min(1, mau)) * n.uDamar.value * (0.15 + 0.85 * n.uLiar.value) - n.uTarik.value) * Math.min(1, dt * 4) } }
 }

@@ -19,7 +19,7 @@ const SENDI_SAYAP = [2.4, 0.14], SENDI_BELAKANG = [1.4, -0.3], TURUN = (21 * Mat
 const RODA = [[-0.9, -6, 0.5], [-1.4, 2.4, 0.75]], SUDUT_LIPAT = 1.16
 /** bahu lalu sayap: tepi depan satu garis lurus dari x 2,4 sampai ujung */
 const DENAH: Irisan[] = ([[0, -4.6, 6.6, 0.5], [0.95, -4.3, 6.6, 0.5], [1.45, -3.3, 6.4, 0.46], [1.95, -1.9, 5.7, 0.4], [2.4, -0.45, 4.7, 0.34], [LIPAT, 0.72, 5.35, 0.25], [5.4, 2.74, 6.47, 0.16], [7.2, 4.65, 7.53, 0.09], [7.85, 5.95, 7.9, 0.035]] as [number, number, number, number][]).map(([x, d, k, t]) => [x, d, k, tinggiSayap(x), t])
-export function alap2(/** pengait varian Fase 4: menambah bagian sendiri sebelum bentuknya jadi */ damar?: Kait) {
+export function alap2(/** pengait varian Fase 4: menambah bagian sendiri sebelum bentuknya jadi */ damar?: Kait, /** kelanjutan saluran udara ke mesin barunya: z, x0, x1, y0, y1 */ saluran: [number, number, number, number, number][] = []) {
   const b = new Builder(), N = 12, irisan = (z: number, w: number, atas: number, bawah: number, pow = 0.82) => ring(0, (atas + bawah) / 2, z, w, (atas - bawah) / 2, N, pow)
   // moncong tebal: sisi atas melengkung landai ke kaca, sisi bawah cembung lalu masuk ke dagu; badan paling tebal di tengah
   b.loft([irisan(-11.1, 0.04, -0.26, -0.34), irisan(-10.7, 0.2, -0.1, -0.52), irisan(-9.9, 0.42, 0.1, -0.74), irisan(-8.9, 0.64, 0.27, -0.92), irisan(-7.8, 0.84, 0.4, -1.02), irisan(-6.4, 1.0, 0.52, -1.04), irisan(-4.4, 1.12, 0.64, -0.98), irisan(-1.2, 1.36, 0.84, -1.06), irisan(2, 1.5, 0.88, -1.02), irisan(5, 1.42, 0.74, -0.82), irisan(7, 1.0, 0.46, -0.46)], B.Badan)
@@ -34,7 +34,7 @@ export function alap2(/** pengait varian Fase 4: menambah bagian sendiri sebelum
     // tonjolan sensor bersudut di kiri dan kanan kokpit
     b.loft([ring(0.92 * s, 0.1, -7.5, 0.05, 0.08, 6), ring(1.04 * s, 0.12, -6.7, 0.26, 0.24, 6, 0.6), ring(1.16 * s, 0.14, -5.2, 0.28, 0.26, 6, 0.6), ring(1.18 * s, 0.14, -4.2, 0.08, 0.1, 6)], B.Badan); b.loft([ring(1.05 * s, 0.12, -6.98, 0.12, 0.09, 6, 0.6), ring(1.06 * s, 0.12, -6.8, 0.18, 0.13, 6, 0.6)], B.Gelap)
     // mulut udara besar bersudut di bawah perut
-    const kanan = damar && s > 0; mulut(b, s, [[-3.9, 0.14, 1.6, -1.86, -0.72], [-2, 0.12, 1.8, -1.94, -0.5], [2, 0.12, 1.86, -1.7, -0.3], ...(kanan ? [[4.9, 0.16, 1.7, -1.1, -0.1]] : [[5.2, 0.16, 1.76, -1.14, 0], [7, 0.2, 1.6, -0.78, 0.4]]) as [number, number, number, number, number][]], 1.0); if (!kanan) kelopak(b, 0.94 * s, -0.14, 6.9, 0.74, 1.75, 10)
+    mulut(b, s, [[-3.9, 0.14, 1.6, -1.86, -0.72], [-2, 0.12, 1.8, -1.94, -0.5], [2, 0.12, 1.86, -1.7, -0.3], ...(damar ? saluran : [[5.2, 0.16, 1.76, -1.14, 0], [7, 0.2, 1.6, -0.78, 0.4]]) as [number, number, number, number, number][]], 1.0); if (!damar) kelopak(b, 0.94 * s, -0.14, 6.9, 0.74, 1.75, 10)
     // sayap kecil serong ke atas di belakang kokpit
     { const p0: V = [1.0 * s, 0.42, -4.7], p1: V = [1.22 * s, 0.42, -2.9], u0: V = [2.88 * s, 1.47, -3.02], u1: V = [2.92 * s, 1.5, -2.1], n: V = [-0.5 * s, 0.85, 0]; plate(b, p0, p1, mix3(p0, u0, 0.76), mix3(p1, u1, 0.76), n, 0.12, 0.065, B.Badan); plate(b, mix3(p0, u0, 0.76), mix3(p1, u1, 0.76), u0, u1, n, 0.065, 0.04, B.Aksen) }
     // sayap luar, bisa dilipat di engsel supaya muat di lift Meridian
