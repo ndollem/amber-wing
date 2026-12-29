@@ -1,0 +1,281 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Ratusan balon",
+   "emosi": "takjub",
+   "gaya": "Soft wonder, hopeful, almost festive. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Cappadocia, before sunrise. All nations would meet here, for the first time since the war began. <short pause> In the dark valley, hundreds of balloons lit up from within. One by one. Like lanterns.",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 17,
+   "baris": [
+    {
+     "id": "Kapadokia, sebelum matahari terbit. Semua bangsa akan bertemu di sini, untuk pertama kalinya sejak perang dimulai.",
+     "en": "Cappadocia, before sunrise. All nations would meet here, for the first time since the war began."
+    },
+    {
+     "id": "Di lembah yang gelap, ratusan balon menyala dari dalam. Satu per satu. Seperti lentera.",
+     "en": "In the dark valley, hundreds of balloons lit up from within. One by one. Like lanterns."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p02",
+   "cutscene": "pembuka",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Dokter Leyla",
+   "emosi": "haru, lalu bingung",
+   "gaya": "Warm and moved, like meeting someone from an old photograph. The last quoted line is puzzled and polite. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu was to escort Doctor Leyla Aksoy, a scientist of the Directorate, to the conference. <short pause> Leyla touched his old hat with her fingertips. Then she spoke, in Turkish. <short pause> \"So it's you. I read your file for seven years.\" <short pause> \"In my head you were always a little boy.\" <short pause> \"My file? I'm sorry, have we met, Doctor?\"",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 26,
+   "baris": [
+    {
+     "id": "Bayu ditugaskan mengawal Dokter Leyla Aksoy, ilmuwan Direktorat, ke tempat konferensi.",
+     "en": "Bayu was to escort Doctor Leyla Aksoy, a scientist of the Directorate, to the conference."
+    },
+    {
+     "id": "Leyla menyentuh topi tua Bayu dengan ujung jarinya. Lalu ia berbicara, dalam bahasa Turki.",
+     "en": "Leyla touched his old hat with her fingertips. Then she spoke, in Turkish."
+    },
+    {
+     "id": "\"Jadi ini kamu. Tujuh tahun saya membaca berkasmu.\"",
+     "en": "\"So it's you. I read your file for seven years.\""
+    },
+    {
+     "id": "\"Di kepala saya, kamu selalu anak kecil.\"",
+     "en": "\"In my head you were always a little boy.\""
+    },
+    {
+     "id": "\"Berkas saya? Maaf, kita pernah ketemu, Dok?\"",
+     "en": "\"My file? I'm sorry, have we met, Doctor?\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p03",
+   "cutscene": "pembuka",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Suaranya turun",
+   "emosi": "takut di balik senyum",
+   "gaya": "Low and hurried, a frightened secret behind a smile. The quoted lines are quick and hushed but clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Two guards were watching them. <short pause> Leyla smiled broadly, and pointed at the balloons. Her hand was trembling. Her voice dropped. <short pause> \"Today I'm going to tell everyone. All of it.\" <short pause> \"Just get me there, will you?\"",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 17,
+   "baris": [
+    {
+     "id": "Dua pengawal memandangi mereka.",
+     "en": "Two guards were watching them."
+    },
+    {
+     "id": "Leyla tersenyum lebar, dan menunjuk balon-balon itu. Tangannya gemetar. Suaranya turun.",
+     "en": "Leyla smiled broadly, and pointed at the balloons. Her hand was trembling. Her voice dropped."
+    },
+    {
+     "id": "\"Hari ini akan saya ceritakan ke semua orang. Semuanya.\"",
+     "en": "\"Today I'm going to tell everyone. All of it.\""
+    },
+    {
+     "id": "\"Antar saja saya ke sana, ya?\"",
+     "en": "\"Just get me there, will you?\""
+    }
+   ],
+   "lafal": {
+    "Leyla": "Lay-la"
+   }
+  },
+  {
+   "berkas": "penutup-p01",
+   "cutscene": "penutup",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Dari sisi Bayu",
+   "emosi": "cepat, muram",
+   "gaya": "Fast and grim, like a verdict read before the trial. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Doctor Leyla never arrived. A missile struck her plane. There was no ring. <short pause> Cole said it had come from Bayu's side. <short pause> That same night, Bayu stood in the middle of a courtroom.",
+   "jeda_sesudah": 0.45,
+   "kira_kira_detik": 15,
+   "baris": [
+    {
+     "id": "Dokter Leyla tidak pernah sampai. Pesawatnya dihantam misil. Tanpa cincin.",
+     "en": "Doctor Leyla never arrived. A missile struck her plane. There was no ring."
+    },
+    {
+     "id": "Kata Cole, misil itu datang dari sisi Bayu.",
+     "en": "Cole said it had come from Bayu's side."
+    },
+    {
+     "id": "Malam itu juga, Bayu berdiri di tengah ruang sidang.",
+     "en": "That same night, Bayu stood in the middle of a courtroom."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p02",
+   "cutscene": "penutup",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Mereka selalu menemukanmu",
+   "emosi": "lembut mengancam",
+   "gaya": "Taut and quiet. The first quoted lines are gentle and dangerous, the last one is honest and helpless. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "On the table lay a map. Every line of attack led to one jet. His. <short pause> Solheim asked, ever so gently. <short pause> \"Japan. Kano. The Amazon. And now Dr. Aksoy.\" <short pause> \"They always find you, Bayu. Can you explain that?\" <short pause> \"I don't know. I swear, I want to know why as much as you do.\"",
+   "jeda_sesudah": 0.5,
+   "kira_kira_detik": 21,
+   "baris": [
+    {
+     "id": "Di meja, sebuah peta. Semua garis serangan mengarah ke satu jet. Jetnya.",
+     "en": "On the table lay a map. Every line of attack led to one jet. His."
+    },
+    {
+     "id": "Solheim bertanya, lembut sekali.",
+     "en": "Solheim asked, ever so gently."
+    },
+    {
+     "id": "\"Jepang. Kano. Amazon. Dan sekarang Dr. Aksoy.\"",
+     "en": "\"Japan. Kano. The Amazon. And now Dr. Aksoy.\""
+    },
+    {
+     "id": "\"Mereka selalu menemukanmu, Bayu. Bisa kamu jelaskan?\"",
+     "en": "\"They always find you, Bayu. Can you explain that?\""
+    },
+    {
+     "id": "\"Saya nggak tahu. Sumpah, saya juga pengin tahu kenapa.\"",
+     "en": "\"I don't know. I swear, I want to know why as much as you do.\""
+    }
+   ],
+   "lafal": {
+    "Bayu": "Bah-yoo"
+   }
+  },
+  {
+   "berkas": "penutup-p03",
+   "cutscene": "penutup",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Gambar dari Bromo",
+   "emosi": "memohon, lalu terluka",
+   "gaya": "Tense and quick. The first quoted line pleads in a whisper. The later ones are hurt, not angry, and heavier. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Cole stepped forward. In his hand was a sheet of paper. It had been folded very small. <short pause> Sekar knew it at once. The one she used to hide in her shoe. <short pause> \"Cole, don't. You took that from my locker. You don't know what that is...\" <short pause> \"Drawn at Bromo. Months ago. You knew they were after you, and you never said a word.\" <short pause> \"You promised you'd tell me, Karam.\"",
+   "jeda_sesudah": 0.6,
+   "kira_kira_detik": 28,
+   "baris": [
+    {
+     "id": "Cole melangkah maju. Di tangannya, selembar kertas. Bekas lipatannya kecil sekali.",
+     "en": "Cole stepped forward. In his hand was a sheet of paper. It had been folded very small."
+    },
+    {
+     "id": "Sekar mengenalinya. Kertas yang dulu ia sembunyikan di sepatunya.",
+     "en": "Sekar knew it at once. The one she used to hide in her shoe."
+    },
+    {
+     "id": "\"Cole, jangan. Itu dari lokerku. Kamu nggak ngerti itu gambar apa...\"",
+     "en": "\"Cole, don't. You took that from my locker. You don't know what that is...\""
+    },
+    {
+     "id": "\"Digambar di Bromo. Berbulan-bulan lalu. Kamu sudah tahu mereka mengejarmu, dan kamu nggak bilang.\"",
+     "en": "\"Drawn at Bromo. Months ago. You knew they were after you, and you never said a word.\""
+    },
+    {
+     "id": "\"Kamu janji bakal bilang ke aku, Karam.\"",
+     "en": "\"You promised you'd tell me, Karam.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p04",
+   "cutscene": "penutup",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Tidak ada yang percaya",
+   "emosi": "kehilangan pegangan",
+   "gaya": "Lost and quiet, disbelief all around. Taut, plain words. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "\"I... I'm seeing that for the first time, too.\" <short pause> No one believed him. You could see it in their faces, one after another. <short pause> Mateo closed his eyes.",
+   "jeda_sesudah": 0.6,
+   "kira_kira_detik": 12,
+   "baris": [
+    {
+     "id": "\"Aku... aku juga baru lihat itu sekarang.\"",
+     "en": "\"I... I'm seeing that for the first time, too.\""
+    },
+    {
+     "id": "Tidak ada yang percaya. Itu terlihat di wajah mereka, satu per satu.",
+     "en": "No one believed him. You could see it in their faces, one after another."
+    },
+    {
+     "id": "Mateo menutup matanya.",
+     "en": "Mateo closed his eyes."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p05",
+   "cutscene": "penutup",
+   "panel": [
+    "B5"
+   ],
+   "judul": "Dipotong",
+   "emosi": "memaksa diri, dipotong",
+   "gaya": "Tight and urgent. The first quoted line is strained and unsure, the last is soft and final like a closing door. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Hana opened her mouth. This time, she forced herself to speak. <short pause> \"That missile was different. It wasn't one of theirs...\" <short pause> Solheim rose, and cut her off. <short pause> \"Thank you, Lieutenant. Take him away.\"",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 14,
+   "baris": [
+    {
+     "id": "Hana membuka mulut. Kali ini, ia memaksa dirinya bicara.",
+     "en": "Hana opened her mouth. This time, she forced herself to speak."
+    },
+    {
+     "id": "\"Misil itu berbeda. Itu bukan milik mereka...\"",
+     "en": "\"That missile was different. It wasn't one of theirs...\""
+    },
+    {
+     "id": "Solheim berdiri, dan memotongnya.",
+     "en": "Solheim rose, and cut her off."
+    },
+    {
+     "id": "\"Terima kasih, Letnan. Bawa dia.\"",
+     "en": "\"Thank you, Lieutenant. Take him away.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p06",
+   "cutscene": "penutup",
+   "panel": [
+    "B6"
+   ],
+   "judul": "Ujung tongkat",
+   "emosi": "hampir hening",
+   "gaya": "Very quiet and still, clear. Ends on a small sound. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "The guards took Bayu by the arms. In front of the Marshal, he stopped. The Marshal kept staring at the table. <long pause> Only the tip of his cane was trembling, tapping against the stone floor.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 12,
+   "baris": [
+    {
+     "id": "Pengawal memegang lengan Bayu. Di depan Marsekal, ia berhenti.",
+     "en": "The guards took Bayu by the arms. In front of the Marshal, he stopped."
+    },
+    {
+     "id": "Marsekal tetap menatap meja.",
+     "en": "The Marshal kept staring at the table."
+    },
+    {
+     "id": "Cuma ujung tongkatnya yang bergetar, mengetuk-ngetuk lantai batu.",
+     "en": "Only the tip of his cane was trembling, tapping against the stone floor."
+    }
+   ]
+  }
+ ]
+}

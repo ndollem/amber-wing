@@ -1,0 +1,458 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 22.78
+   },
+   {
+    "kode": "B2",
+    "mulai": 23.48,
+    "selesai": 37.43
+   },
+   {
+    "kode": "B3",
+    "mulai": 38.13,
+    "selesai": 54.42
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 6.31,
+    "id": "Andes, keesokan harinya. Di balik gunung, armada Kolektor sedang berkumpul.",
+    "en": "The Andes, the next day. Beyond the mountains, the Collectors' fleet was gathering."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 6.81,
+    "selesai": 14.29,
+    "id": "Tapi di sebuah dapur yang sempit dan penuh asap, Mamá Rosa, ibu Mateo, mengaduk panci sebesar ember.",
+    "en": "But in a cramped, smoky kitchen, Mateo's mother, Mamá Rosa, stirred a pot the size of a bucket."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 15.12,
+    "selesai": 20.11,
+    "id": "Di mejanya duduk skuadron paling ditakuti di dunia. Lutut mereka bersentuhan.",
+    "en": "At her table sat the most feared squadron in the world. Their knees were touching."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 20.86,
+    "selesai": 22.74,
+    "id": "Dan Mateo terlihat seperti anak umur sepuluh tahun.",
+    "en": "And Mateo looked about ten years old."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 23.48,
+    "selesai": 27.67,
+    "id": "Satu kursi dibiarkan kosong. Mangkuknya sudah diisi.",
+    "en": "One chair had been left empty. Its bowl was already full."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 28.71,
+    "selesai": 30.65,
+    "id": "Mamá Rosa bertanya, dalam bahasa Quechua.",
+    "en": "Mamá Rosa asked, in Quechua."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 31.33,
+    "selesai": 33.97,
+    "id": "\"Siapa yang belum datang? Makanannya jadi dingin.\"",
+    "en": "\"Who hasn't come? The food is getting cold.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 35.08,
+    "selesai": 37.36,
+    "id": "\"Seorang teman, Ma. Dia sedikit tersesat.\"",
+    "en": "\"A friend, Mama. He's a little lost.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 38.13,
+    "selesai": 42.39,
+    "id": "Cole menatap mangkuk itu. Makanannya sendiri tidak ia sentuh.",
+    "en": "Cole stared at that bowl. He hadn't touched his own food."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 43.8,
+    "selesai": 50.78,
+    "id": "Lalu dari luar terdengar suara mesin. Batuk-batuk, seperti mesin jahit.",
+    "en": "Then, from outside, came the sound of an engine. Coughing, like a sewing machine."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 51.55,
+    "selesai": 54.36,
+    "id": "Cole berdiri begitu cepat, sampai kursinya jatuh!",
+    "en": "Cole stood up so fast that his chair fell over!"
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Quechua",
+    "mulai": 30.88,
+    "ucapan": 31.33
+   },
+   {
+    "bahasa": "Spanyol",
+    "mulai": 34.63,
+    "ucapan": 35.08
+   }
+  ]
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 16.38
+   },
+   {
+    "kode": "B2",
+    "mulai": 18.18,
+    "selesai": 39.95
+   },
+   {
+    "kode": "B3",
+    "mulai": 41.25,
+    "selesai": 57.1
+   },
+   {
+    "kode": "B4",
+    "mulai": 58.4,
+    "selesai": 76.06
+   },
+   {
+    "kode": "B5",
+    "mulai": 76.96,
+    "selesai": 96.39
+   },
+   {
+    "kode": "B6",
+    "mulai": 97.39,
+    "selesai": 110.94
+   },
+   {
+    "kode": "B7",
+    "mulai": 111.94,
+    "selesai": 130.67
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 2.96,
+    "id": "Empat kali Bayu mengangkut orang keluar dari lembah.",
+    "en": "Four times, Bayu flew people out of the valley."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 3.63,
+    "selesai": 6.19,
+    "id": "Lalu Mateo memasangkan topi rajutnya ke kepala Cole.",
+    "en": "Then Mateo pulled his knitted cap onto Cole's head."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 6.91,
+    "selesai": 10.65,
+    "id": "Dan kembali, untuk sebelas anak di sekolah kecil di puncak.",
+    "en": "And went back, for eleven children in the little school at the top."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 11.78,
+    "selesai": 13.11,
+    "id": "Jetnya sempat terbang.",
+    "en": "His jet made it into the air."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 14.24,
+    "selesai": 16.35,
+    "id": "Lalu semuanya putih.",
+    "en": "Then everything went white."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 18.18,
+    "selesai": 20.6,
+    "id": "Malamnya, abu turun.",
+    "en": "That night, ash fell."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 21.48,
+    "selesai": 27.18,
+    "id": "Hana dan Zainab naik dari lembah, membawa tandu yang tertutup selimut.",
+    "en": "Hana and Zainab climbed up from the valley, carrying a stretcher covered with a blanket."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 28.25,
+    "selesai": 30.91,
+    "id": "Tidak ada damar di sana. Tidak ada cahaya.",
+    "en": "There was no damar there. No light."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 31.67,
+    "selesai": 35.94,
+    "id": "Mamá Rosa menaruh mangkuk yang sudah dingin itu di sampingnya.",
+    "en": "Mamá Rosa set the bowl beside it. It had gone cold."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 37.0,
+    "selesai": 39.92,
+    "id": "\"Makanlah, anakku. Makanlah dulu.\"",
+    "en": "\"Eat, my child. Eat now.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 41.46,
+    "selesai": 46.76,
+    "id": "Cole menekan topi rajut Mateo ke wajahnya. Bahunya berguncang.",
+    "en": "Cole pressed Mateo's knitted cap to his face. His shoulders shook."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 47.52,
+    "selesai": 51.54,
+    "id": "Bayu duduk di sebelahnya. Ia tidak punya kata apa pun.",
+    "en": "Bayu sat down beside him. He had no words at all."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 52.39,
+    "selesai": 57.07,
+    "id": "Jadi ia memegang belakang leher Cole. Dan tidak melepasnya.",
+    "en": "So he put his hand on the back of Cole's neck. And didn't let go."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 58.4,
+    "selesai": 64.41,
+    "id": "Lama kemudian, sebuah layar menyala. Solheim. Di belakangnya, orang-orang bersorak.",
+    "en": "Much later, a screen lit up. Solheim. Behind her, people were cheering."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 65.43,
+    "selesai": 69.46,
+    "id": "\"Fajar menghancurkan sepertiga armada mereka. Sekarang perang ini bisa kita akhiri.\"",
+    "en": "\"Dawn destroyed a third of their fleet. We can end this war now.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 70.32,
+    "selesai": 76.01,
+    "id": "\"Tuduhanmu dicabut. Kami membutuhkanmu, Bayu. Saya turut berduka soal teman kalian.\"",
+    "en": "\"The charges are dropped. We need you, Bayu. I am sorry about your friend.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 76.96,
+    "selesai": 81.08,
+    "id": "Cole berdiri dan meraih layar itu, siap melemparnya ke jurang.",
+    "en": "Cole stood up and grabbed the screen, ready to hurl it off the cliff."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 81.96,
+    "selesai": 85.55,
+    "id": "\"Selesai. Aku keluar. Biar mereka menangkan perangnya sendiri.\"",
+    "en": "\"I'm done. I'm out. Let them win their own damn war.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 86.36,
+    "selesai": 89.55,
+    "id": "Tidak ada yang membantah. Hana sudah melepas lencananya.",
+    "en": "No one argued. Hana had already taken off her badge."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 90.39,
+    "selesai": 92.09,
+    "id": "Lalu Mamá Rosa bicara.",
+    "en": "Then Mamá Rosa spoke."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 92.83,
+    "selesai": 96.34,
+    "id": "\"Selesaikan. Jangan ada ibu lain yang seperti ini.\"",
+    "en": "\"Finish it. Let no other mother be like this.\""
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 97.39,
+    "selesai": 100.54,
+    "id": "Zainab berjalan ke tengah, dan mengulurkan tangannya.",
+    "en": "Zainab walked to the center, and held out her hand."
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 101.48,
+    "selesai": 104.07,
+    "id": "\"Kita selesaikan perang ini. Demi Mateo.\"",
+    "en": "\"We finish this war. For Mateo.\""
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 105.2,
+    "selesai": 110.9,
+    "id": "Tangan Hana. Tangan Sekar. Lalu tangan Cole, masih menggenggam topi itu.",
+    "en": "Hana's hand. Sekar's hand. Then Cole's, still clutching that cap."
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 111.94,
+    "selesai": 116.47,
+    "id": "Semuanya menunggu Bayu. Ia menatap lembah yang kosong.",
+    "en": "Everyone waited for Bayu. He was staring at the empty valley."
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 117.33,
+    "selesai": 119.61,
+    "id": "\"Tadi nggak ada cincinnya. Sama sekali.\"",
+    "en": "\"There was no ring. None at all.\""
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 120.59,
+    "selesai": 122.08,
+    "id": "\"...Dia bahkan nggak ditanya dulu.\"",
+    "en": "\"...Nobody even asked him first.\""
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 123.05,
+    "selesai": 126.67,
+    "id": "Tidak ada yang mengerti maksudnya. Termasuk dirinya sendiri.",
+    "en": "No one understood what he meant. Not even Bayu himself."
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 127.6,
+    "selesai": 129.7,
+    "id": "Ia menaruh tangannya di atas tangan mereka.",
+    "en": "He placed his hand on top of theirs."
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Quechua",
+    "mulai": 36.55,
+    "ucapan": 37.0
+   },
+   {
+    "bahasa": "Norwegia",
+    "mulai": 64.98,
+    "ucapan": 65.43
+   },
+   {
+    "bahasa": "Inggris",
+    "mulai": 81.51,
+    "ucapan": 81.96
+   },
+   {
+    "bahasa": "Quechua",
+    "mulai": 92.38,
+    "ucapan": 92.83
+   }
+  ]
+ }
+}

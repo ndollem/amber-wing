@@ -1,0 +1,291 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Dua tangan",
+   "emosi": "rendah, lembut",
+   "gaya": "Low and plain, with a small tenderness on the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Penjara militer, di tengah gurun Australia. <short pause> Mereka mengambil lencananya, fotonya, dan kain merahnya. <short pause> Topi dan kacamatanya tidak. Bayu memegangnya dengan dua tangan, dan sipir itu tidak tega.",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 14,
+   "baris": [
+    {
+     "id": "Penjara militer, di tengah gurun Australia.",
+     "en": "A military prison, deep in the Australian desert."
+    },
+    {
+     "id": "Mereka mengambil lencananya, fotonya, dan kain merahnya.",
+     "en": "They took his badge, his photo, and his red cloth."
+    },
+    {
+     "id": "Topi dan kacamatanya tidak. Bayu memegangnya dengan dua tangan, dan sipir itu tidak tega.",
+     "en": "Not the hat and goggles. Bayu held on with both hands, and the guard didn't have the heart."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p02",
+   "cutscene": "pembuka",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Bukan sipir",
+   "emosi": "lucu berbisik",
+   "gaya": "Sly, quick and hushed with comic timing. The quoted lines are bossy because she is scared. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bunyi kunci. Yang masuk bukan sipir. Sekar, dengan seragam dapur yang kebesaran, membawa nampan. <short pause> Di bawah tutupnya bukan makanan. Foto, lencana, dan kain merah. <short pause> \"Jangan banyak tanya. Pakai ini, terus jalan yang biasa saja.\" <short pause> \"Jangan kelihatan kayak orang kabur.\"",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 20,
+   "baris": [
+    {
+     "id": "Bunyi kunci. Yang masuk bukan sipir. Sekar, dengan seragam dapur yang kebesaran, membawa nampan.",
+     "en": "The sound of a key. It wasn't the guard. It was Sekar, in a kitchen uniform much too big for her."
+    },
+    {
+     "id": "Di bawah tutupnya bukan makanan.",
+     "en": "She was carrying a tray. Under the lid, there was no food."
+    },
+    {
+     "id": "Foto, lencana, dan kain merah.",
+     "en": "The photo, the badge, and the red cloth."
+    },
+    {
+     "id": "\"Jangan banyak tanya. Pakai ini, terus jalan yang biasa saja.\"",
+     "en": "\"Don't ask questions. Put these on, and walk normally.\""
+    },
+    {
+     "id": "\"Jangan kelihatan kayak orang kabur.\"",
+     "en": "\"Try not to look like someone who's escaping.\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p03",
+   "cutscene": "pembuka",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Kenapa kamu nggak bilang?",
+   "emosi": "jujur",
+   "gaya": "Everything slows and stills. Honest and tender. The later quoted lines come fast, holding back tears. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu menerima foto itu. Tapi ia tidak langsung berdiri. <short pause> \"Kenapa kamu nggak bilang soal gambar itu, Kar?\" <short pause> Nampan itu turun, pelan-pelan. <short pause> \"Raka yang minta. Terus Raka nggak ada, dan aku takut kalau kubilang, kamu bakal pergi sendirian.\" <short pause> \"Kamu kan memang begitu orangnya. Maaf, ya.\"",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 23,
+   "baris": [
+    {
+     "id": "Bayu menerima foto itu. Tapi ia tidak langsung berdiri.",
+     "en": "Bayu took the photo. But he didn't get up right away."
+    },
+    {
+     "id": "\"Kenapa kamu nggak bilang soal gambar itu, Kar?\"",
+     "en": "\"Why didn't you tell me about that drawing, Sekar?\""
+    },
+    {
+     "id": "Nampan itu turun, pelan-pelan.",
+     "en": "The tray came down, slowly."
+    },
+    {
+     "id": "\"Raka yang minta. Terus Raka nggak ada, dan aku takut kalau kubilang, kamu bakal pergi sendirian.\"",
+     "en": "\"Raka asked me not to. Then Raka was gone, and I was afraid that if I told you, you'd go off alone.\""
+    },
+    {
+     "id": "\"Kamu kan memang begitu orangnya. Maaf, ya.\"",
+     "en": "\"Because that's exactly what you'd do. I'm sorry.\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p04",
+   "cutscene": "pembuka",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Pintu terakhir",
+   "emosi": "memaafkan, lalu bergerak",
+   "gaya": "Quiet warmth, then off and running, quick clipped phrases, a hint of mystery at the end. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu mengikat kain merah itu dengan giginya. Lalu mengulurkan tangan, supaya ditarik berdiri. <short pause> Koridor. Belokan. Pintu besi terakhir. <short pause> Seharusnya terkunci. Tapi pintunya diganjal, dengan sebatang tusuk gigi. <short pause> \"Ini bukan kerjaanku.\" <short pause> Bayu mengambil tusuk gigi itu, dan menyimpannya di saku.",
+   "jeda_sesudah": 0.5,
+   "kira_kira_detik": 20,
+   "baris": [
+    {
+     "id": "Bayu mengikat kain merah itu dengan giginya. Lalu mengulurkan tangan, supaya ditarik berdiri.",
+     "en": "Bayu tied the red cloth with his teeth. Then he held out a hand, to be pulled up."
+    },
+    {
+     "id": "Koridor. Belokan. Pintu besi terakhir.",
+     "en": "A corridor. A corner. The last iron door."
+    },
+    {
+     "id": "Seharusnya terkunci. Tapi pintunya diganjal, dengan sebatang tusuk gigi.",
+     "en": "It should have been locked. But something was holding it open. A toothpick."
+    },
+    {
+     "id": "\"Ini bukan kerjaanku.\"",
+     "en": "\"This wasn't me.\""
+    },
+    {
+     "id": "Bayu mengambil tusuk gigi itu, dan menyimpannya di saku.",
+     "en": "Bayu took the toothpick, and slipped it into his pocket."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p05",
+   "cutscene": "pembuka",
+   "panel": [
+    "B5"
+   ],
+   "judul": "Sepupu Pipit",
+   "emosi": "tersenyum, lalu kaget",
+   "gaya": "A warm smile in the dark. The last sentence snaps out suddenly, fast and loud but never yelling. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Di ujung lapangan ada hanggar sekolah terbang. Di dalamnya, sebuah pesawat latih kecil. Catnya mengelupas. <short pause> \"Halo, sepupunya Pipit.\" <short pause> Lalu sirene berbunyi!",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 11,
+   "baris": [
+    {
+     "id": "Di ujung lapangan ada hanggar sekolah terbang.",
+     "en": "At the end of the field stood a flying school's hangar."
+    },
+    {
+     "id": "Di dalamnya, sebuah pesawat latih kecil. Catnya mengelupas.",
+     "en": "Inside was a little training plane. Its paint was peeling."
+    },
+    {
+     "id": "\"Halo, sepupunya Pipit.\"",
+     "en": "\"Hello, cousin of Pipit.\""
+    },
+    {
+     "id": "Lalu sirene berbunyi!",
+     "en": "Then the siren went off!"
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p01",
+   "cutscene": "penutup",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Isi tas",
+   "emosi": "lega, terengah",
+   "gaya": "Out of breath and relieved, almost laughing, then careful with each object. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Cole, Mateo, dan Zainab dikirim mengejar mereka. Ketiganya membiarkan mereka lolos. <short pause> Subuh, di sebuah pantai kosong. Sekar menyebar isi tasnya di atas jaket. <short pause> Sepatu anak, cuma sebelah. Kepingan inti dari Norwegia, masih menyala. Dan selembar kertas gosong, dari koper Dokter Leyla.",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 23,
+   "baris": [
+    {
+     "id": "Cole, Mateo, dan Zainab dikirim mengejar mereka. Ketiganya membiarkan mereka lolos.",
+     "en": "Cole, Mateo, and Zainab had been sent after them. All three let them get away."
+    },
+    {
+     "id": "Subuh, di sebuah pantai kosong. Sekar menyebar isi tasnya di atas jaket.",
+     "en": "Daybreak, on an empty beach. Sekar spread the contents of her bag on a jacket."
+    },
+    {
+     "id": "Sepatu anak, cuma sebelah. Kepingan inti dari Norwegia, masih menyala.",
+     "en": "A child's shoe, just one. A piece of core from Norway, still glowing."
+    },
+    {
+     "id": "Dan selembar kertas gosong, dari koper Dokter Leyla.",
+     "en": "And a scorched sheet of paper, from Doctor Leyla's suitcase."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p02",
+   "cutscene": "penutup",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Besok",
+   "emosi": "membaca, lalu sadar",
+   "gaya": "Slow and careful reading at first, then sudden urgent understanding, tightening to the end. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Sekar mendekatkan kertas itu ke cahaya. <short pause> \"'Usulan pemakaian senjata Fajar. Sasaran: Andes.'\" <short pause> \"Tanggalnya... Yu, ini besok.\" <short pause> Bayu sudah berdiri. <short pause> \"Skuadron kita dikirim ke Andes. Mateo bilang mau pulang ke rumah ibunya.\"",
+   "jeda_sesudah": 0.6,
+   "kira_kira_detik": 17,
+   "baris": [
+    {
+     "id": "Sekar mendekatkan kertas itu ke cahaya.",
+     "en": "Sekar held the paper up to the light."
+    },
+    {
+     "id": "\"'Usulan pemakaian senjata Fajar. Sasaran: Andes.'\"",
+     "en": "\"'Proposal for use of the Dawn weapon. Target: the Andes.'\""
+    },
+    {
+     "id": "\"Tanggalnya... Yu, ini besok.\"",
+     "en": "\"The date... Bayu, it's tomorrow.\""
+    },
+    {
+     "id": "Bayu sudah berdiri.",
+     "en": "Bayu was already on his feet."
+    },
+    {
+     "id": "\"Skuadron kita dikirim ke Andes. Mateo bilang mau pulang ke rumah ibunya.\"",
+     "en": "\"They're sending our squadron to the Andes. Mateo said he was going home to see his mother.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p03",
+   "cutscene": "penutup",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Siap gugur lagi",
+   "emosi": "takut, lalu nekat",
+   "gaya": "Worried and quick. The last quoted line is a crooked little joke, brave and tired. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Sekar memegang lengannya. <short pause> \"Kalau kita ke sana, mereka bakal menangkapmu lagi.\" <short pause> Bayu melihat dirinya di kaca kokpit. Topi tua, di pesawat tua. <short pause> \"Ya sudah. Siap gugur lagi.\"",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 15,
+   "baris": [
+    {
+     "id": "Sekar memegang lengannya.",
+     "en": "Sekar caught his arm."
+    },
+    {
+     "id": "\"Kalau kita ke sana, mereka bakal menangkapmu lagi.\"",
+     "en": "\"If we go there, they'll arrest you again.\""
+    },
+    {
+     "id": "Bayu melihat dirinya di kaca kokpit. Topi tua, di pesawat tua.",
+     "en": "Bayu saw himself in the cockpit glass. An old hat, in an old plane."
+    },
+    {
+     "id": "\"Ya sudah. Siap gugur lagi.\"",
+     "en": "\"Oh well. Ready to fail again.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p04",
+   "cutscene": "penutup",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Jangan bilang siapa-siapa",
+   "emosi": "nakal",
+   "gaya": "Mischief winning over fear, playful timing, ending with a spark. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Pesawat tua itu tidak akan sanggup menyeberangi samudra. <short pause> Sekar menatap kepingan inti itu. Lalu mesin pesawatnya. Lalu kepingan itu lagi. <short pause> \"Oke. Jangan bilang siapa-siapa aku pernah melakukan ini.\"",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 16,
+   "baris": [
+    {
+     "id": "Pesawat tua itu tidak akan sanggup menyeberangi samudra.",
+     "en": "That old plane could never make it across an ocean."
+    },
+    {
+     "id": "Sekar menatap kepingan inti itu. Lalu mesin pesawatnya. Lalu kepingan itu lagi.",
+     "en": "Sekar looked at the piece of core. Then at the plane's engine. Then at the core again."
+    },
+    {
+     "id": "\"Oke. Jangan bilang siapa-siapa aku pernah melakukan ini.\"",
+     "en": "\"Okay. Never tell anyone I did this.\""
+    }
+   ]
+  }
+ ]
+}

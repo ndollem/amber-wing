@@ -1,0 +1,346 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 22.02
+   },
+   {
+    "kode": "B2",
+    "mulai": 22.72,
+    "selesai": 39.83
+   },
+   {
+    "kode": "B3",
+    "mulai": 40.53,
+    "selesai": 62.77
+   },
+   {
+    "kode": "B4",
+    "mulai": 63.57,
+    "selesai": 87.13
+   },
+   {
+    "kode": "B5",
+    "mulai": 87.83,
+    "selesai": 106.96
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 4.03,
+    "id": "Sesudah Lumbung jatuh, dunia yakin perang ini bisa dimenangkan.",
+    "en": "After the Granary fell, the world was sure this war could be won."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 4.74,
+    "selesai": 10.91,
+    "id": "Dari bangkainya, Direktorat mengangkat sebuah inti amber. Sebesar tong. Dan masih menyala.",
+    "en": "From its wreck, the Directorate lifted an amber core. As big as a barrel. And still glowing."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 11.77,
+    "selesai": 16.56,
+    "id": "Di Islandia, inti itu dipasang di sebuah jet. Dua pilot sudah mencobanya.",
+    "en": "In Iceland, they built it into a jet. Two pilots had already tried it."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 17.22,
+    "selesai": 19.29,
+    "id": "Dua-duanya sekarang digips.",
+    "en": "Both were now in plaster casts."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 20.09,
+    "selesai": 21.99,
+    "id": "Hari ini, giliran Bayu.",
+    "en": "Today, it was Bayu's turn."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 22.89,
+    "selesai": 25.53,
+    "id": "Sekar menempelkan telinganya ke inti itu.",
+    "en": "Sekar pressed her ear against the core."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 26.2,
+    "selesai": 32.24,
+    "id": "\"Ssst. Dengar, deh. Dia bunyi. Pelan banget, kayak orang ramai ngobrol di rumah sebelah.\"",
+    "en": "\"Shh. Listen. It's making a sound. Really faint, like a crowd talking in the house next door.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 33.05,
+    "selesai": 35.92,
+    "id": "Cole ikut menempelkan telinganya, lalu menggeleng.",
+    "en": "Cole pressed his ear to it too, then shook his head."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 37.04,
+    "selesai": 39.66,
+    "id": "\"Itu mesin, Jarum. Mesin ya berdengung.\"",
+    "en": "\"It's an engine, Jarum. Engines hum.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 40.83,
+    "selesai": 44.6,
+    "id": "Bayu mendekat. Ia belum menyentuh apa-apa.",
+    "en": "Bayu came closer. He hadn't touched a thing."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 46.45,
+    "selesai": 54.76,
+    "id": "Inti itu menyala lebih terang. Jarum-jarum di panelnya, yang sejak tadi gemetar, mendadak tenang.",
+    "en": "The core glowed brighter. The needles on its panel, trembling all along, went suddenly still."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 56.74,
+    "selesai": 58.07,
+    "id": "Zainab memperhatikannya.",
+    "en": "Zainab was watching them."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 59.73,
+    "selesai": 62.71,
+    "id": "\"Mesin itu cuma mau mendengarkan kamu.\"",
+    "en": "\"That engine listens to no one but you.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 63.81,
+    "selesai": 69.96,
+    "id": "Terdengar bunyi tongkat di lantai besi. Marsekal Adiwangsa, ayah Raka.",
+    "en": "A cane tapped on the iron floor. Marshal Adiwangsa, Raka's father."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 70.74,
+    "selesai": 74.79,
+    "id": "Ia cuma melihat satu hal. Lencana di dada Bayu.",
+    "en": "He saw only one thing. The badge on Bayu's chest."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 75.55,
+    "selesai": 78.19,
+    "id": "\"Saya pengawas program ini untuk Direktorat.\"",
+    "en": "\"I oversee this program for the Directorate.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 79.05,
+    "selesai": 81.93,
+    "id": "\"...Lencana itu. Dari mana kamu mendapatkannya?\"",
+    "en": "\"...That badge. Where did you get it?\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 82.79,
+    "selesai": 87.08,
+    "id": "\"Raka yang titip, Marsekal. Kalau Marsekal mau menyimpannya...\"",
+    "en": "\"Raka left it with me, Marshal. If you'd like to have it...\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 87.83,
+    "selesai": 93.74,
+    "id": "Tangan Marsekal terangkat, separuh jalan. Lalu kembali menggenggam tongkatnya.",
+    "en": "The Marshal's hand rose, halfway. Then it went back to his cane."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 94.63,
+    "selesai": 97.46,
+    "id": "\"Tidak. Dia tahu apa yang dia lakukan.\"",
+    "en": "\"No. He knew what he was doing.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 98.32,
+    "selesai": 100.22,
+    "id": "\"Pakai yang benar. Itu miring.\"",
+    "en": "\"Wear it properly. It's crooked.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 101.15,
+    "selesai": 105.51,
+    "id": "Di pintu ia berhenti, seolah masih ada yang mau ia katakan.",
+    "en": "At the door he stopped, as if there were something more to say."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 106.33,
+    "selesai": 106.96,
+    "id": "Tidak jadi.",
+    "en": "He didn't say it."
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Inggris",
+    "mulai": 36.59,
+    "ucapan": 37.04
+   },
+   {
+    "bahasa": "Hausa",
+    "mulai": 59.28,
+    "ucapan": 59.73
+   }
+  ]
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 15.13
+   },
+   {
+    "kode": "B2",
+    "mulai": 16.03,
+    "selesai": 28.55
+   },
+   {
+    "kode": "B3",
+    "mulai": 29.75,
+    "selesai": 43.81
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.25,
+    "selesai": 5.71,
+    "id": "Uji terbang itu berhasil. Cuma Bayu yang sanggup menjinakkan mesinnya.",
+    "en": "The test flight was a success. Only Bayu could tame the engine."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 7.08,
+    "selesai": 14.75,
+    "id": "Malamnya, semua orang sudah tidur. Bayu bersandar di roda jetnya, di dekat cahaya yang redup itu.",
+    "en": "That night, everyone was asleep. Bayu leaned against his jet's wheel, near that dim light."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 16.03,
+    "selesai": 20.91,
+    "id": "Dari dalam dengung inti itu, jauh sekali, muncul beberapa nada.",
+    "en": "From inside the core's hum, very far away, came a few notes."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 21.78,
+    "selesai": 24.59,
+    "id": "Tanpa sadar, Bayu meneruskan nada berikutnya.",
+    "en": "Without thinking, Bayu hummed the next one."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 25.36,
+    "selesai": 28.5,
+    "id": "Dan inti itu menjawab. Dengan nada sesudahnya.",
+    "en": "And the core answered. With the note after that."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 30.05,
+    "selesai": 32.17,
+    "id": "\"Kok kamu tahu lagu ini...?\"",
+    "en": "\"How do you know this song...?\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 33.21,
+    "selesai": 40.73,
+    "id": "Lagu keroncong itu. Empat belas tahun ia menanyakannya ke semua orang. Tidak ada yang pernah mengenalnya.",
+    "en": "That old keroncong song. For fourteen years he had asked everyone about it. No one had ever known it."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 41.8,
+    "selesai": 43.48,
+    "id": "Dari mana sebuah mesin tahu lagu itu?",
+    "en": "How could a machine know that song?"
+   }
+  ],
+  "alat": []
+ }
+}

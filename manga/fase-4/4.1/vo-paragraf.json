@@ -1,0 +1,248 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Dari bangkai Lumbung",
+   "emosi": "ringkas, geli",
+   "gaya": "Brisk and factual, a little curious, with a dry smile on the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Sesudah Lumbung jatuh, dunia yakin perang ini bisa dimenangkan. <short pause> Dari bangkainya, Direktorat mengangkat sebuah inti amber. Sebesar tong. Dan masih menyala. <short pause> Di Islandia, inti itu dipasang di sebuah jet. Dua pilot sudah mencobanya. Dua-duanya sekarang digips. <short pause> Hari ini, giliran Bayu.",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 22,
+   "baris": [
+    {
+     "id": "Sesudah Lumbung jatuh, dunia yakin perang ini bisa dimenangkan.",
+     "en": "After the Granary fell, the world was sure this war could be won."
+    },
+    {
+     "id": "Dari bangkainya, Direktorat mengangkat sebuah inti amber. Sebesar tong. Dan masih menyala.",
+     "en": "From its wreck, the Directorate lifted an amber core. As big as a barrel. And still glowing."
+    },
+    {
+     "id": "Di Islandia, inti itu dipasang di sebuah jet. Dua pilot sudah mencobanya.",
+     "en": "In Iceland, they built it into a jet. Two pilots had already tried it."
+    },
+    {
+     "id": "Dua-duanya sekarang digips.",
+     "en": "Both were now in plaster casts."
+    },
+    {
+     "id": "Hari ini, giliran Bayu.",
+     "en": "Today, it was Bayu's turn."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p02",
+   "cutscene": "pembuka",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Rumah sebelah",
+   "emosi": "girang berbisik, lalu datar",
+   "gaya": "Hushed and curious. The first quoted line is delighted, the last quoted line is flat and unimpressed. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Sekar menempelkan telinganya ke inti itu. <short pause> \"Ssst. Dengar, deh. Dia bunyi. Pelan banget, kayak orang ramai ngobrol di rumah sebelah.\" <short pause> Cole ikut menempelkan telinganya, lalu menggeleng. <short pause> \"Itu mesin, Jarum. Mesin ya berdengung.\"",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 18,
+   "baris": [
+    {
+     "id": "Sekar menempelkan telinganya ke inti itu.",
+     "en": "Sekar pressed her ear against the core."
+    },
+    {
+     "id": "\"Ssst. Dengar, deh. Dia bunyi. Pelan banget, kayak orang ramai ngobrol di rumah sebelah.\"",
+     "en": "\"Shh. Listen. It's making a sound. Really faint, like a crowd talking in the house next door.\""
+    },
+    {
+     "id": "Cole ikut menempelkan telinganya, lalu menggeleng.",
+     "en": "Cole pressed his ear to it too, then shook his head."
+    },
+    {
+     "id": "\"Itu mesin, Jarum. Mesin ya berdengung.\"",
+     "en": "\"It's an engine, Jarum. Engines hum.\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p03",
+   "cutscene": "pembuka",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Cuma kamu",
+   "emosi": "takjub, ada yang ganjil",
+   "gaya": "Slow, quiet wonder with something wrong underneath. The quoted line is calm and certain. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu mendekat. Ia belum menyentuh apa-apa. <short pause> Inti itu menyala lebih terang. Jarum-jarum di panelnya, yang sejak tadi gemetar, mendadak tenang. <short pause> Zainab memperhatikannya. <short pause> \"Mesin itu cuma mau mendengarkan kamu.\"",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 16,
+   "baris": [
+    {
+     "id": "Bayu mendekat. Ia belum menyentuh apa-apa.",
+     "en": "Bayu came closer. He hadn't touched a thing."
+    },
+    {
+     "id": "Inti itu menyala lebih terang. Jarum-jarum di panelnya, yang sejak tadi gemetar, mendadak tenang.",
+     "en": "The core glowed brighter. The needles on its panel, trembling all along, went suddenly still."
+    },
+    {
+     "id": "Zainab memperhatikannya.",
+     "en": "Zainab was watching them."
+    },
+    {
+     "id": "\"Mesin itu cuma mau mendengarkan kamu.\"",
+     "en": "\"That engine listens to no one but you.\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p04",
+   "cutscene": "pembuka",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Lencana itu",
+   "emosi": "resmi, tertahan",
+   "gaya": "Stiff and careful. The first quoted lines are official with an unsteady breath behind them. The last one is gentle and respectful. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Terdengar bunyi tongkat di lantai besi. Marsekal Adiwangsa, ayah Raka. <short pause> Ia cuma melihat satu hal. Lencana di dada Bayu. <short pause> \"Saya pengawas program ini untuk Direktorat.\" <short pause> \"...Lencana itu. Dari mana kamu mendapatkannya?\" <short pause> \"Raka yang titip, Marsekal. Kalau Marsekal mau menyimpannya...\"",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 22,
+   "baris": [
+    {
+     "id": "Terdengar bunyi tongkat di lantai besi. Marsekal Adiwangsa, ayah Raka.",
+     "en": "A cane tapped on the iron floor. Marshal Adiwangsa, Raka's father."
+    },
+    {
+     "id": "Ia cuma melihat satu hal. Lencana di dada Bayu.",
+     "en": "He saw only one thing. The badge on Bayu's chest."
+    },
+    {
+     "id": "\"Saya pengawas program ini untuk Direktorat.\"",
+     "en": "\"I oversee this program for the Directorate.\""
+    },
+    {
+     "id": "\"...Lencana itu. Dari mana kamu mendapatkannya?\"",
+     "en": "\"...That badge. Where did you get it?\""
+    },
+    {
+     "id": "\"Raka yang titip, Marsekal. Kalau Marsekal mau menyimpannya...\"",
+     "en": "\"Raka left it with me, Marshal. If you'd like to have it...\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p05",
+   "cutscene": "pembuka",
+   "panel": [
+    "B5"
+   ],
+   "judul": "Miring",
+   "emosi": "menahan",
+   "gaya": "Held back and quiet. The quoted lines are curt, hiding hurt. Weight on what is left unsaid. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Tangan Marsekal terangkat, separuh jalan. Lalu kembali menggenggam tongkatnya. <short pause> \"Tidak. Dia tahu apa yang dia lakukan.\" <short pause> \"Pakai yang benar. Itu miring.\" <short pause> Di pintu ia berhenti, seolah masih ada yang mau ia katakan. <short pause> Tidak jadi.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 19,
+   "baris": [
+    {
+     "id": "Tangan Marsekal terangkat, separuh jalan. Lalu kembali menggenggam tongkatnya.",
+     "en": "The Marshal's hand rose, halfway. Then it went back to his cane."
+    },
+    {
+     "id": "\"Tidak. Dia tahu apa yang dia lakukan.\"",
+     "en": "\"No. He knew what he was doing.\""
+    },
+    {
+     "id": "\"Pakai yang benar. Itu miring.\"",
+     "en": "\"Wear it properly. It's crooked.\""
+    },
+    {
+     "id": "Di pintu ia berhenti, seolah masih ada yang mau ia katakan.",
+     "en": "At the door he stopped, as if there were something more to say."
+    },
+    {
+     "id": "Tidak jadi.",
+     "en": "He didn't say it."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p01",
+   "cutscene": "penutup",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Semua sudah tidur",
+   "emosi": "lega, lelah",
+   "gaya": "Calm and tired, quietly content, late at night. Clear, never drowsy. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Uji terbang itu berhasil. Cuma Bayu yang sanggup menjinakkan mesinnya. <short pause> Malamnya, semua orang sudah tidur. Bayu bersandar di roda jetnya, di dekat cahaya yang redup itu.",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 16,
+   "baris": [
+    {
+     "id": "Uji terbang itu berhasil. Cuma Bayu yang sanggup menjinakkan mesinnya.",
+     "en": "The test flight was a success. Only Bayu could tame the engine."
+    },
+    {
+     "id": "Malamnya, semua orang sudah tidur. Bayu bersandar di roda jetnya, di dekat cahaya yang redup itu.",
+     "en": "That night, everyone was asleep. Bayu leaned against his jet's wheel, near that dim light."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p02",
+   "cutscene": "penutup",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Nada berikutnya",
+   "emosi": "menyimak, merinding",
+   "gaya": "Very close and quiet, listening between the sentences. The last ones bring a chill of wonder. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Dari dalam dengung inti itu, jauh sekali, muncul beberapa nada. <long pause> Tanpa sadar, Bayu meneruskan nada berikutnya. <short pause> Dan inti itu menjawab. Dengan nada sesudahnya.",
+   "jeda_sesudah": 1.2,
+   "kira_kira_detik": 14,
+   "baris": [
+    {
+     "id": "Dari dalam dengung inti itu, jauh sekali, muncul beberapa nada.",
+     "en": "From inside the core's hum, very far away, came a few notes."
+    },
+    {
+     "id": "Tanpa sadar, Bayu meneruskan nada berikutnya.",
+     "en": "Without thinking, Bayu hummed the next one."
+    },
+    {
+     "id": "Dan inti itu menjawab. Dengan nada sesudahnya.",
+     "en": "And the core answered. With the note after that."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p03",
+   "cutscene": "penutup",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Lagu yang tidak dikenal siapa pun",
+   "emosi": "berbisik, terbuka",
+   "gaya": "A low, hushed speaking voice, voiced and clear, not a breathy whisper. The quoted line is full of wonder. Then quiet and simple, ending on an open question. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "\"Kok kamu tahu lagu ini...?\" <long pause> Lagu keroncong itu. Empat belas tahun ia menanyakannya ke semua orang. Tidak ada yang pernah mengenalnya. <short pause> Dari mana sebuah mesin tahu lagu itu?",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 17,
+   "baris": [
+    {
+     "id": "\"Kok kamu tahu lagu ini...?\"",
+     "en": "\"How do you know this song...?\""
+    },
+    {
+     "id": "Lagu keroncong itu. Empat belas tahun ia menanyakannya ke semua orang. Tidak ada yang pernah mengenalnya.",
+     "en": "That old keroncong song. For fourteen years he had asked everyone about it. No one had ever known it."
+    },
+    {
+     "id": "Dari mana sebuah mesin tahu lagu itu?",
+     "en": "How could a machine know that song?"
+    }
+   ]
+  }
+ ]
+}

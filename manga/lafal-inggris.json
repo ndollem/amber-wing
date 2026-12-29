@@ -3,7 +3,9 @@
  "ejaan_bantu": {
   "Karam": "Kahrahm",
   "Pipit": "Peepeet",
-  "Hausa": "Howsah"
+  "Hausa": "Howsah",
+  "Leyla": "Layla",
+  "Uyuni": "Ooyooni"
  },
  "bunyi": {
   "Bayu": "BAH-yoo",
@@ -31,6 +33,14 @@
   "Hausa": "HOW-sah",
   "Amina": "ah-MEE-nah",
   "Yusuf": "YOO-soof",
-  "damar": "DAH-mar"
+  "damar": "DAH-mar",
+  "Adiwangsa": "ah-dee-WAHNG-sah",
+  "Leyla Aksoy": "LAY-lah AHK-soy",
+  "Salar de Uyuni": "sah-LAR deh oo-YOO-nee",
+  "Bromo": "BROH-moh",
+  "Kano": "KAH-noh",
+  "Jarum": "JAH-room",
+  "Mamá Rosa": "mah-MAH ROH-sah",
+  "Quechua": "KEH-choo-ah"
  }
 }

@@ -1,0 +1,101 @@
+{
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Low and plain, with a small tenderness on the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "A military prison, deep in the Australian desert. <short pause> They took his badge, his photo, and his red cloth. <short pause> Not the hat and goggles. Bayu held on with both hands, and the guard didn't have the heart.",
+  "token_masuk": 56,
+  "token_audio": 365,
+  "usd": 0.002218,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002218
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Sly, quick and hushed with comic timing. The quoted lines are bossy because she is scared. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The sound of a key. It wasn't the guard. It was Sekar, in a kitchen uniform much too big for her. <short pause> She was carrying a tray. Under the lid, there was no food. The photo, the badge, and the red cloth. <short pause> \"Don't ask questions. Put these on, and walk normally.\" <short pause> \"Try not to look like someone who's escaping.\"",
+  "token_masuk": 94,
+  "token_audio": 585,
+  "usd": 0.003557,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003557
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Everything slows and stills. Honest and tender. The later quoted lines come fast, holding back tears. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu took the photo. But he didn't get up right away. <short pause> \"Why didn't you tell me about that drawing, Sekar?\" <short pause> The tray came down, slowly. <short pause> \"Raka asked me not to. Then Raka was gone, and I was afraid that if I told you, you'd go off alone.\" <short pause> \"Because that's exactly what you'd do. I'm sorry.\"",
+  "token_masuk": 103,
+  "token_audio": 619,
+  "usd": 0.003766,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003766
+ },
+ "pembuka-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet warmth, then off and running, quick clipped phrases, a hint of mystery at the end. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu tied the red cloth with his teeth. Then he held out a hand, to be pulled up. <short pause> A corridor. A corner. The last iron door. <short pause> It should have been locked. But something was holding it open. A toothpick. <short pause> \"This wasn't me.\" <short pause> Bayu took the toothpick, and slipped it into his pocket.",
+  "token_masuk": 86,
+  "token_audio": 499,
+  "usd": 0.003037,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003037
+ },
+ "pembuka-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A warm smile in the dark. The last sentence snaps out suddenly, fast and loud but never yelling. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "At the end of the field stood a flying school's hangar. Inside was a little training plane. Its paint was peeling. <short pause> \"Hello, cousin of Pipit.\" <short pause> Then the siren went off!",
+  "token_masuk": 50,
+  "token_audio": 322,
+  "usd": 0.001957,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001957
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Out of breath and relieved, almost laughing, then careful with each object. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole, Mateo, and Zainab had been sent after them. All three let them get away. <short pause> Daybreak, on an empty beach. Sekar spread the contents of her bag on a jacket. <short pause> A child's shoe, just one. A piece of core from Norway, still glowing. And a scorched sheet of paper, from Doctor Leyla's suitcase.",
+  "token_masuk": 83,
+  "token_audio": 631,
+  "usd": 0.003828,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.007692
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Slow and careful reading at first, then sudden urgent understanding, tightening to the end. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sekar held the paper up to the light. <short pause> \"'Proposal for use of the Dawn weapon. Target: the Andes.'\" <short pause> \"The date... Bayu, it's tomorrow.\" <short pause> Bayu was already on his feet. <short pause> \"They're sending our squadron to the Andes. Mateo said he was going home to see his mother.\"",
+  "token_masuk": 83,
+  "token_audio": 532,
+  "usd": 0.003233,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003233
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Worried and quick. The last quoted line is a crooked little joke, brave and tired. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sekar caught his arm. <short pause> \"If we go there, they'll arrest you again.\" <short pause> Bayu saw himself in the cockpit glass. An old hat, in an old plane. <short pause> \"Oh well. Ready to fail again.\"",
+  "token_masuk": 59,
+  "token_audio": 351,
+  "usd": 0.002135,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002135
+ },
+ "penutup-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Mischief winning over fear, playful timing, ending with a spark. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "That old plane could never make it across an ocean. <short pause> Sekar looked at the piece of core. Then at the plane's engine. Then at the core again. <short pause> \"Okay. Never tell anyone I did this.\"",
+  "token_masuk": 53,
+  "token_audio": 369,
+  "usd": 0.00224,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00224
+ }
+}
