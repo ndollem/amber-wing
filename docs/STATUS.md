@@ -84,6 +84,7 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 | 2026-12-28 | Cutscene penyambung "Surat Mayor Wulan" (3.0) dan kalimat baru Kapten Zainab di pembuka 3.1 disetujui |
 | 2026-12-28 | Penutup 3.3 dibuka dengan adegan lembah yang menyala, supaya cutscene-nya dipahami tanpa memainkan misinya |
 | 2026-12-29 | Narasi dan desain pesawat Fase 4 mulai dikerjakan, sebelum cutscene 3.5 dan 3.6 selesai |
+| 2026-12-29 | Alap Damar versi A: satu mesin damar besar di tengah menggantikan kedua mesin lama |
 
 ## Tantangan ngarai di misi cerita
 | Misi | Tantangan |

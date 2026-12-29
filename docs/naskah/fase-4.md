@@ -19,7 +19,7 @@ Spoiler. Cara baca dan aturan bahasa sama dengan `fase-3.md`. Semua ucapan asing
 
 ### Buka: hanggar di atas es, pagi
 
-Uap naik dari celah tanah. Di dalam hanggar, sebuah Alap berdiri dengan perut terbuka. Di tempat mesin kanannya kini ada inti amber sebesar tong, dipeluk kabel dan pipa seadanya. Dua pilot uji sebelumnya duduk di pojok dengan lengan digips. Sekar berdiri di atas bangku, telinganya menempel ke inti itu.
+Uap naik dari celah tanah. Di dalam hanggar, sebuah Alap berdiri dengan ekor terbuka. Kedua mesin lamanya sudah dilepas. Di tengah, di antara dua siripnya, kini ada satu inti amber sebesar tong, dipeluk kabel dan pipa seadanya. Dua pilot uji sebelumnya duduk di pojok dengan lengan digips. Sekar berdiri di atas bangku, telinganya menempel ke inti itu.
 
 **SEKAR** `4.1-01` *(mengangkat tangan, menyuruh semua orang diam)*
 > Ssst. Dengar, deh. Dia bunyi. Pelan banget, kayak orang ramai ngobrol di rumah sebelah.

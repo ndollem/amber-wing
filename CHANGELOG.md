@@ -27,6 +27,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Ukuran petak dunia, jarak kabut, dan cahaya pantul sekarang bisa berbeda per mode. Sandbox tidak berubah: gambar dan angkanya identik dengan build sebelumnya pada 7 situasi uji.
 
 ### Cerita dan dokumen
+- Catatan adegan 4.1 disesuaikan dengan Alap Damar versi A: satu inti di tengah, bukan di tempat mesin kanan.
 - Usulan teks narator Fase 4 dalam dua bahasa, 12 cutscene dari 4.1 sampai 4.6 (`docs/naskah/vo/`). Dialog tidak berubah.
 - Penutup 3.3 mendapat bagian baru di awal, "Lembah". Bagian lain tidak berubah.
 - Cutscene penyambung Fase 2 ke Fase 3, "Surat Mayor Wulan" (`docs/naskah/vo/3.0-surat.md`), dengan dua dialog baru `3.0-01` dan `3.0-02`. Satu kalimat narator di pembuka 3.1 menyebut surat itu.
