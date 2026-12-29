@@ -1,5 +1,5 @@
 // Kapal Cermin (4.2, 4.3): ace musuh. Ramping dan anggun, kulitnya mengilap seperti cermin toska, dan kubah madunya cukup bening untuk melihat sosok di dalamnya.
-// Tidak ada petunjuk siapa pilotnya: tidak ada merah, lencana, atau bagian buatan manusia di kapal ini.
+// Tidak ada merah, lencana, atau bagian buatan manusia di kapal ini. Kain merah kusam di leher pilotnya hanya terlihat di akhir 4.3, digambar di cutscene, bukan di model.
 import * as THREE from 'three'
 import { hot } from '../../glsl'
 import { Builder, type V } from '../../shape'
