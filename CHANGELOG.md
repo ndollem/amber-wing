@@ -4,6 +4,9 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Cutscene 4.1 bergerak
+- Pembuka dan penutup 4.1 terpasang di halaman Fase 3, dalam dua bahasa. Cutscene 4.2 sampai 4.6 masih teks.
+
 ### 4.4, 4.5, dan 4.6 sesudah ulasan
 - 4.4: misil terakhir terbang 4,6 detik, jadi "BELOK!" terbaca lebih dari satu detik sebelum ledakan. Bar menunjukkan pesawat Dr. Leyla, dan hitungan tembakan terpisah. Bintang "tidak pernah kena" tidak bisa didapat lagi dengan mengulang.
 - 4.5: tidak ada pengejar yang menembus tebing. Mereka melihat batu di depannya dan naik lebih dulu, juga sesudah menyerah. Kalimat Bayu tentang peringatan tidak terpotong lagi, dan babak Zainab harus dikemudikan.

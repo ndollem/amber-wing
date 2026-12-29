@@ -1,5 +1,5 @@
 // Bangun halaman game untuk claude.ai: node tools/halaman.mjs utama   (Fase 1 dan 2, ke dist/)
-//                                      node tools/halaman.mjs fase3   (game yang sama dengan cutscene Fase 3, ke dist-fase3-halaman/)
+//                                      node tools/halaman.mjs fase3   (game yang sama dengan cutscene Fase 3 dan 4, ke dist-fase3-halaman/)
 // Pengaturannya di docs/bahan/halaman.json. Bahan Fase 1 dan 2 dari padat/<versi>, bahan Fase 3 dari bahan-fase3/ (tanpa pemadatan). public/manga (salinan asli) tidak disentuh.
 // Tidak pernah memotong atau menurunkan mutu supaya muat: kalau melewati batas halaman, alat ini berhenti.
 // Untuk uji: --dari <folder manga> --setujui 3.1-buka,3.1-tutup --ke <folder>
@@ -17,7 +17,7 @@ if (!existsSync(join(dari, 'daftar-cutscene.json'))) throw new Error(`buat dulu:
 const r = spawnSync('npx', ['vite', 'build', '--outDir', ke, '--emptyOutDir', '--logLevel', 'warn'], { cwd: root, stdio: 'inherit', env: { ...process.env, VITE_HALAMAN: halaman, VITE_SEBERANG: atur[tiga ? 'utama' : 'fase3'].url } }); if (r.status) process.exit(r.status)
 
 // --- pilih cutscene untuk halaman ini, lalu hanya berkas yang dipakainya
-const daftar = baca(join(dari, 'daftar-cutscene.json')), asli = join(root, 'public/manga/daftar-cutscene.json'), semua = Object.keys(daftar.cutscene), ikut = semua.filter(id => (id.startsWith('3.') ? tiga && disetujui.includes(id) : !tiga)), tanpa = p => JSON.stringify({ ...p, kotak: p.kotak.map(k => k.isi.map(x => x[0])) })
+const daftar = baca(join(dari, 'daftar-cutscene.json')), asli = join(root, 'public/manga/daftar-cutscene.json'), semua = Object.keys(daftar.cutscene), lanjut = id => /^[34]\./.test(id), ikut = semua.filter(id => (lanjut(id) ? tiga && disetujui.includes(id) : !tiga)), tanpa = p => JSON.stringify({ ...p, kotak: p.kotak.map(k => k.isi.map(x => x[0])) })
 for (const id of tiga ? disetujui : []) if (!daftar.cutscene[id]) throw new Error(`${id} disetujui, tetapi bahannya belum ada di ${dari}`)
 if (!opsi('dari') && !tiga) { const a = baca(asli).cutscene; for (const id of ikut) if (!a[id] || tanpa(baca(join(root, 'public', a[id].paket))) !== tanpa(baca(join(dari, '..', daftar.cutscene[id].paket)))) throw new Error(`${id} berbeda dari public/manga. Jalankan lagi: node tools/padatkan.mjs ${versi}`) }
 const pakai = new Set(), suaraAsal = daftar.suara?.en && existsSync(join(dari, '..', daftar.suara.en)) ? baca(join(dari, '..', daftar.suara.en)) : {}, suara = {}
@@ -33,5 +33,5 @@ if (!utuh) writeFileSync(join(out, 'daftar-cutscene.json'), JSON.stringify(baru)
 
 const isi = (function jalan(f) { return readdirSync(f).flatMap(x => (statSync(join(f, x)).isDirectory() ? jalan(join(f, x)) : [join(f, x)])) })(ke), besar = isi.map(f => statSync(f).size), byte = besar.reduce((a, b) => a + b, 0)
 console.log(`halaman ${halaman}: ${ikut.length} cutscene, ${isi.length} berkas, ${(byte / 1e6).toFixed(1)} MB dari ${(BATAS.byte / 1e6).toFixed(0)} MB`)
-const lewat = semua.filter(id => !ikut.includes(id) && id.startsWith('3.') === tiga); if (lewat.length) console.log(`tidak ikut karena belum disetujui: ${lewat.join(', ')}`)
+const lewat = semua.filter(id => !ikut.includes(id) && lanjut(id) === tiga); if (lewat.length) console.log(`tidak ikut karena belum disetujui: ${lewat.join(', ')}`)
 if (isi.length > BATAS.berkas || byte > BATAS.byte || besar.some(b => b > BATAS.satu)) { console.error('TIDAK MUAT. Jangan dipotong atau diturunkan mutunya: bagi lagi ke halaman lain.'); process.exit(1) }

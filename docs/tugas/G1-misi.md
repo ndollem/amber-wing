@@ -730,3 +730,6 @@ Yang belum untuk Fase 4: semua cutscene masih teks, suara dan kelancaran belum d
 Dua temuan wajib dan semua yang "Sebaiknya" dibetulkan. `uji.ts` sekarang memeriksa jarak tiap pengejar 4.5 ke batu: paling dekat 14 m di semua percobaan, termasuk ujung sayapnya.
 
 Yang tidak diubah: di Kadet, melepas kendali di antara balon 4.4 hanya menyenggol satu balon (bintangnya tetap hilang), dan sayap Mateo di 4.5 memang hanya tergores kalau burner dipakai. Di Kadet, 4.5 babak Zainab masih bisa dilalui hanya dengan Roll, dan 4.6 bisa keluar tanpa burner, karena bantuan jalurnya sengaja lebih kuat.
+
+### Cutscene 4.1 (2026-12-29)
+Dari cabang manga, commit 2070e3b, sesudah ditandai `siap`. Halaman Fase 3 sekarang juga memuat cutscene Fase 4 yang ada di `disetujui` (`docs/bahan/halaman.json`); `ambil-manga.py --hanya` menerima beberapa awalan (`3.,4.`). Ukuran: 98 berkas, 186,8 dari 268 MB. Uji baru: `tools/uji-skuadron.cjs <dir> damar`.

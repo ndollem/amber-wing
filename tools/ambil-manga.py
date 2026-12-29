@@ -6,7 +6,7 @@ Membaca manga/daftar-cutscene.json dari branch sesi manga, tanpa mengubah apa pu
 - Format lembar lama (tanpa `gerak`) hanya ikut dengan --lembar, karena pemilik game memilih pola panel bergerak.
 - Panel bergerak: kalau folder cutscene punya gerak.json, bahannya dijadikan satu paket.json bersama mesin manga/gerak/pemutar.js. Dipakai kalau daftarnya
   menulis `"gerak": "manga/fase-N/<nama>/gerak.json"` dan `siap`, atau kalau namanya disebut di --gerak (untuk mencoba yang belum ditandai).
-- --hanya 3.: hanya adegan yang namanya berawalan itu. Bahan Fase 3 diambil ke bahan-fase3/manga (npm run bahan:fase3), terpisah dari Fase 1 dan 2.
+- --hanya 3.,4.: hanya adegan yang namanya berawalan itu. Bahan Fase 3 dan 4 diambil ke bahan-fase3/manga (npm run bahan:fase3), terpisah dari Fase 1 dan 2.
 - --uji: untuk menguji pemutar. Lembar atau suara yang belum ada diganti tiruan, dan adegannya ditandai siap. Nama yang tidak ada di daftar (misalnya 2.1-tengah) dibuatkan paket gerak tiruan. Pakai hanya dengan --ke dist/manga, jangan diterbitkan."""
 from concurrent.futures import ThreadPoolExecutor
 import argparse, hashlib, io, json, math, os, shutil, subprocess, sys
@@ -18,7 +18,7 @@ if (a.uji or a.gerak) and os.path.normpath(a.ke).split(os.sep)[0] == 'public': s
 def baca(f):
     r = subprocess.run(['git', 'show', f'{a.dari}:{f}'], cwd=root, capture_output=True); return r.stdout if r.returncode == 0 else None
 d = json.loads(baca('manga/daftar-cutscene.json') or sys.exit(f'tidak ada daftar di {a.dari}'))
-d['cutscene'] = {k: c for k, c in d['cutscene'].items() if k.startswith(a.hanya)}
+d['cutscene'] = {k: c for k, c in d['cutscene'].items() if k.startswith(tuple(a.hanya.split(',')))}
 assert d['versi'] == 1, f"versi daftar {d['versi']} belum dikenal; samakan dulu src/story/manga-kamera.ts"
 
 def tiruan(f):  # lembar tiruan: panel sesuai rancangan, dengan kodenya
@@ -54,7 +54,7 @@ def lengkapi_subtitle(nama, c, folder):
 def paket(nama, c, f):
     """satukan gerak, waktu, subtitle, gambar, dan suara satu cutscene. Mengembalikan jalur paket dan beratnya"""
     keluar = os.path.basename(f).replace('gerak', 'paket')  # pembuka dan penutup satu misi bisa tinggal di folder yang sama
-    if a.hanya: lengkapi_subtitle(nama, c, os.path.dirname(f))  # Fase 3 saja; Fase 1 dan 2 sudah dipasang dan disetujui apa adanya
+    if a.hanya: lengkapi_subtitle(nama, c, os.path.dirname(f))  # Fase 3 ke atas; Fase 1 dan 2 sudah dipasang dan disetujui apa adanya
     folder = os.path.dirname(f); gerak = json.loads(baca(f))['panel']; waktu = {q['kode']: q for q in c['panel']}; kurang = [q['kode'] for q in gerak if q['kode'] not in waktu]
     if kurang: sys.exit(f"{nama}: panel {', '.join(kurang)} ada di gerak.json tetapi tidak di daftar")
     dari_daftar = {os.path.basename(x['berkas'])[:-4] for x in c.get('gambar', []) if '/lapisan/' in x['berkas']}
