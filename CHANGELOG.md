@@ -4,6 +4,12 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Misi 3.5 lebih jelas
+- Latihan singkat saat pertama kali: dua tempat yang dijaga, memindahkan kawan, memancing kapal kecil, lalu mengebom kapal besar. Bisa dilewati, dan bisa diulang dari tombol Latihan di lembar misi.
+- Hulu dan Hilir di layar menjadi Bendungan dan Pompa, dengan persen terbungkus dan jumlah kapal yang menyerang.
+- Tombol kawan memuat nama lengkap, tempat yang dijaga, dan keahliannya. Pesan serangan menyebut tindakannya.
+- Lembar misi memuat cara main tiga baris bergambar.
+
 ### Akhir misi 3.4 lebih singkat
 - Jeda dari bom terakhir Zainab sampai cutscene penutup menjadi sekitar 8 detik, dari sekitar 19 detik. Heningnya 3 detik, dan radionya tetap terbaca.
 

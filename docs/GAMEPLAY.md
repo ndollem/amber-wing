@@ -593,6 +593,10 @@ Pengebom berat Rajawali di atas enam ladang damar. Aturan di `src/story/m34/lada
 ### 3.5 Hujan di Sungai Nil
 Rajawali memimpin Cole, Hana, dan Mateo menjaga dua tempat yang berjarak 3,5 km. Aturan di `src/story/m35/delta.ts`, dunia di `nil.ts`, angka per tingkat di kolom `delta` `src/difficulty.ts`.
 
+**Latihan** (pertama kali dimainkan, atau tombol Latihan di lembar misi): jam misi berhenti dan tidak ada kerusakan. Langkah berikutnya baru muncul sesudah yang sebelumnya dilakukan: (1) melihat Bendungan dan Pompa, (2) mengetuk kawan, (3) memancing kapal kecil ke kawan, (4) mengebom kapal besar. Kalau pemain diam 7 detik, jet dibantu ke arah tujuannya. Pilot uji menyelesaikannya dalam sekitar 40 detik.
+
+Di layar selalu Bendungan dan Pompa; hulu dan hilir hanya ada di dialog.
+
 | | Kadet | Pilot | Ace |
 |---|---|---|---|
 | Kapal kecil per serangan | 2 sampai 6 | 2 sampai 6 | 2 sampai 8 |
@@ -609,7 +613,7 @@ Rajawali memimpin Cole, Hana, dan Mateo menjaga dua tempat yang berjarak 3,5 km.
 - **Pengalih** di detik 128: serangan besar ke hulu yang hampir tidak merusak. Bayu memindahkan semuanya ke hilir.
 - **Gagal**: salah satunya terbungkus penuh. Titik ulang: menjelang aba-aba, dan menjelang serangan pengalih.
 - **Bintang**: kerusakan baru terlihat, dan baru dihitung, di atas 25% terbungkus.
-- Alamat uji: `?misi=3.5&langsung=1&dari=1`. `&sejak=30`, `&aba=4`, `&botol=6`, `&sauh=1`, `&tembak=0.6`, atau `&akhir=3` membekukan gambar.
+- Alamat uji: `?misi=3.5&langsung=1&dari=1`. `&latih=3.1` (langkah 3, bagian 1; `.2` = sesudah berhasil), `&sejak=30`, `&aba=4`, `&botol=6`, `&sauh=1`, `&tembak=0.6`, atau `&akhir=3` membekukan gambar.
 
 ### Alap Mk II (tempat uji berangin, dipakai misi 3.3 nanti)
 Angka rasanya di `ALAP2_RASA` `src/story/m33/topan.ts`, anginnya di kolom `topan` `src/difficulty.ts`.

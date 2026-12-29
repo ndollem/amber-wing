@@ -668,3 +668,10 @@ Uji baru di `tools/uji-skuadron.cjs`: `utuh` (pemain baru dari 3.0 sampai akhir 
 Pemilik game merasa jeda sesudah Zainab mengebom desanya terlalu lama. Penyebabnya waktu tunggu tetap, bukan pemuatan: hening 10 detik (sesuai naskah), radio, lalu 4,5 dan 2,2 detik. Sekarang hening 3 detik (`HENING` di `m34/ladang.ts`), dan cutscene menyusul begitu radio selesai. Penutupnya disiapkan sejak "Tidur yang nyenyak".
 
 Usul untuk sesi orkestrator: ubah "Radio mati selama sepuluh detik" di naskah 3.4 menjadi tiga detik.
+
+### 3.5 diperjelas (2026-12-29)
+Pemilik game bingung dengan ikon, kata hulu dan hilir, dan sifat kawan. Aturan latihannya di `delta.ts` (bagian "latihan"), papannya di `main.ts`, gambar kecilnya di `gambar.ts`. Penanda selesai disimpan sebagai adegan `3.5-latihan`, jadi latihan tidak diulang.
+
+Lembar misi: `latihan: true` di `missions.ts` menampilkan "Cara main" (kunci `m3.5.cara0` sampai `cara2`) dan tombol Latihan. Misi lain bisa memakainya juga.
+
+Tingkat kesulitan tidak berubah; hasil pilot uji sama dengan sebelumnya. Tangkapan layar tiap langkah: `docs/misi/3.5-latihan.webp`. Uji: `tools/misi.cjs` bagian `nilLatihan` dan `nilLewati`.
