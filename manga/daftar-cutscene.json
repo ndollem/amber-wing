@@ -20993,6 +20993,34 @@
    ],
    "gambar": [
     {
+     "berkas": "manga/fase-4/4.3/lapisan/D1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/D2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/D3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/D3-L-mati.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/D4-L-buka.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/D4-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/D4-L-latar.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-4/4.3/lapisan/T0-L-jet.png",
      "ada": true
     },
@@ -21094,6 +21122,30 @@
     },
     {
      "berkas": "manga/fase-4/4.3/lapisan/halaman-dekat-1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-D1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-D2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-D3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-D4-L-buka.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-D4-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-D4-L-latar.png",
      "ada": true
     }
    ]
@@ -21339,7 +21391,7 @@
     {
      "kode": "TA",
      "mulai": 72.51,
-     "selesai": 74.6,
+     "selesai": 74.8,
      "subtitle": [
       {
        "mulai": 72.76,
@@ -21349,24 +21401,24 @@
      ]
     },
     {
-     "kode": "E7",
-     "mulai": 74.6,
-     "selesai": 77.4,
+     "kode": "E5",
+     "mulai": 74.8,
+     "selesai": 77.5,
      "subtitle": [
       {
-       "mulai": 74.6,
+       "mulai": 74.8,
        "id": "Lalu terdengar ketukan di pintu. Ia menghapus wajahnya, memakai topinya, dan berdiri tegak.",
        "en": "Then came a knock at the door. He wiped his face, put on his cap, and stood up straight."
       }
      ]
     },
     {
-     "kode": "E5",
-     "mulai": 77.4,
+     "kode": "E7",
+     "mulai": 77.5,
      "selesai": 80.76,
      "subtitle": [
       {
-       "mulai": 77.4,
+       "mulai": 77.5,
        "id": "Lalu terdengar ketukan di pintu. Ia menghapus wajahnya, memakai topinya, dan berdiri tegak.",
        "en": "Then came a knock at the door. He wiped his face, put on his cap, and stood up straight."
       }
@@ -21434,6 +21486,122 @@
     }
    ],
    "gambar": [
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/D5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/D5-L-z1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/D6-L-antara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/D6-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/D6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/D6-L-z1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/D7-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/D7-L-z1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/D8-L-buka.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/D8-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/D8-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/D8-L-tetes.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/D8-L-z1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/E1-L-butir.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/E1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/E2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/E2-L-z1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/E3-L-gelap.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/E3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/E4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/E5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/E6-L-antara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/E6-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/E6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/E7-L-gelap.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/E7-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/E8-L-cap.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/E8-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/E8-L-tinta.png",
+     "ada": true
+    },
     {
      "berkas": "manga/fase-4/4.3/lapisan/T4-L-alap.png",
      "ada": true
@@ -21632,6 +21800,102 @@
     },
     {
      "berkas": "manga/fase-4/4.3/lapisan/halaman-dekat-2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-D5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-D5-L-z1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-D6-L-antara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-D6-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-D6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-D6-L-z1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-D7-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-D7-L-z1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-D8-L-buka.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-D8-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-D8-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-D8-L-tetes.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-D8-L-z1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-E1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-E2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-E2-L-z1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-E3-L-gelap.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-E3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-E4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-E5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-E6-L-antara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-E6-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-E6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/peta-E7-L-latar.png",
      "ada": true
     }
    ]
