@@ -4,6 +4,19 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Desain Fase 6
+- Semua benda untuk misi 6.1 sampai 6.5 dan kedua akhir cerita (`docs/pesawat/fase-6.md`, `npm run fase6`). Berisi spoiler.
+
+### Desain Fase 5
+- Amber Wing hibrida penuh dengan lima teknologi damar yang bisa dilepas satu per satu, Camar kutub, inti tua, hutan hijau di dalam es, Tembok Besar, Air Terjun Victoria, perisai, kapal utama, lorong, Penjaga di balkon, dan Jantung (`docs/pesawat/fase-5.md`, `npm run fase5`). Belum dipasang di game.
+
+### Desain pesawat Fase 4
+- Alap Damar, Walet Damar, dan Rajawali Damar: pesawat Fase 3 yang disatukan dengan mesin musuh. Nyala ambernya makin liar kalau burner dipakai lama. Belum dipasang di game (`docs/pesawat/fase-4.md`, `npm run fase4`).
+- Walet Damar dan Rajawali Damar disetujui. Alap Damar kini dua versi untuk dipilih: satu mesin besar di tengah, atau kedua mesinnya damar. Kapal Cermin dirancang.
+- Sisa benda Fase 4 punya usulan desain: gerbang uji, hanggar es, lava dan uap, pos pengintai, jet skuadron kedua, jet di dalam damar, pesawat Dr. Leyla, balon udara, misil manusia, Pipit tua, penjara gurun, kota batu, senapan penjaga, Fajar, dan pembawanya. Pengejar 4.5 memakai ulang jet skuadron.
+- Alap Damar versi A dipilih jadi yang resmi. Sisik sayap Walet Damar diperkecil. Pembawa Fajar lebih gelap dan lebih rinci. Logo Direktorat dirancang, dipakai di pembawa Fajar dan enam jet pilot muda. Desain semuanya disetujui pemilik game; belum dipasang di game.
+- Semua desain Fase 4 disetujui dan final, termasuk kapal Cermin dan benda tiap misi. Catatan Cermin disesuaikan dengan naskah 4.3: badan kapal tanpa merah, kain merah kusam di leher pilotnya hanya terlihat saat kokpit berhadapan dengan kokpit.
+
 ### Perbaikan panel cutscene Fase 3
 - 3.0: Mayor Wulan di mejanya, kelima jet terlihat utuh, dan bola kertas di lantai ikut bergerak.
 - Pembuka 3.1: kelima jet terlihat utuh. Pembuka 3.2: tetes air lebih kecil. Penutup 3.5: jet Cole tanpa tanduk.
@@ -25,12 +38,6 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ### Cutscene 3.5 dan 3.6: Fase 3 lengkap
 - Pembuka dan penutup 3.5 serta 3.6 bergerak, dalam dua bahasa. Semua cutscene Fase 3 sekarang terpasang.
 - Teks bawah 3.5 dan 3.6 dilengkapi: 18 kalimat hilang atau terpotong saat panel berganti.
-### Desain pesawat Fase 4
-- Alap Damar, Walet Damar, dan Rajawali Damar: pesawat Fase 3 yang disatukan dengan mesin musuh. Nyala ambernya makin liar kalau burner dipakai lama. Belum dipasang di game (`docs/pesawat/fase-4.md`, `npm run fase4`).
-- Walet Damar dan Rajawali Damar disetujui. Alap Damar kini dua versi untuk dipilih: satu mesin besar di tengah, atau kedua mesinnya damar. Kapal Cermin dirancang.
-- Sisa benda Fase 4 punya usulan desain: gerbang uji, hanggar es, lava dan uap, pos pengintai, jet skuadron kedua, jet di dalam damar, pesawat Dr. Leyla, balon udara, misil manusia, Pipit tua, penjara gurun, kota batu, senapan penjaga, Fajar, dan pembawanya. Pengejar 4.5 memakai ulang jet skuadron.
-- Alap Damar versi A dipilih jadi yang resmi. Sisik sayap Walet Damar diperkecil. Pembawa Fajar lebih gelap dan lebih rinci. Logo Direktorat dirancang, dipakai di pembawa Fajar dan enam jet pilot muda. Desain semuanya disetujui pemilik game; belum dipasang di game.
-- Semua desain Fase 4 disetujui dan final, termasuk kapal Cermin dan benda tiap misi. Catatan Cermin disesuaikan dengan naskah 4.3: badan kapal tanpa merah, kain merah kusam di leher pilotnya hanya terlihat saat kokpit berhadapan dengan kokpit.
 
 ### Misi 3.6 Lumbung
 - Penutup Fase 3 di Grand Canyon, dengan Walet serbu: menyusup di dasar ngarai, dikejar sambil tebingnya runtuh, lalu naik tegak lurus dan mematahkan tiga penopang.
