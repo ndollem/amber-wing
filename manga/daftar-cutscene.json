@@ -16627,7 +16627,7 @@
      "subtitle": []
     },
     {
-     "kode": "KB",
+     "kode": "KAb",
      "mulai": 52.5,
      "selesai": 55.82,
      "subtitle": [
@@ -16787,23 +16787,11 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-3/3.5/lapisan/KA-L-bekas.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-3/3.5/lapisan/KA-L-bukit.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-3/3.5/lapisan/KA-L-j0.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-3/3.5/lapisan/KA-L-j1.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-3/3.5/lapisan/KA-L-j2.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-3/3.5/lapisan/KA-L-j3.png",
      "ada": true
     },
     {
@@ -16812,6 +16800,14 @@
     },
     {
      "berkas": "manga/fase-3/3.5/lapisan/KA-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/KA-L-percik.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/KA-L-tetes.png",
      "ada": true
     },
     {
@@ -16824,10 +16820,6 @@
     },
     {
      "berkas": "manga/fase-3/3.5/lapisan/KB-L-teh.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-3/3.5/lapisan/KB-L-tetes.png",
      "ada": true
     },
     {
@@ -16904,10 +16896,6 @@
     },
     {
      "berkas": "manga/fase-3/3.5/lapisan/peta-KA-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-3/3.5/lapisan/peta-KB-L-latar.png",
      "ada": true
     },
     {
@@ -17291,6 +17279,10 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-3/3.5/lapisan/AA-L-datar.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-3/3.5/lapisan/AA-L-diam.png",
      "ada": true
     },
@@ -17416,6 +17408,10 @@
     },
     {
      "berkas": "manga/fase-3/3.5/lapisan/peta-AA-L-antara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.5/lapisan/peta-AA-L-datar.png",
      "ada": true
     },
     {

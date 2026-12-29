@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Perbaikan halaman 3.5 lewat kode. Pakai: python3 manga/fase-3/3.5/perbaiki.py -> halaman-tenda-gabungan.png dan halaman-api-gabungan.png; file asli CX tidak diubah.
-tenda(): kotak penerjemah Bayu dan Zainab (panel 4), kain merah tidak di pergelangan kanan Bayu (panel 8), teh jatuh ke dalam gelas (panel 11).
+tenda(): kulit Mateo (panel 4, 6, 9, 11), kotak penerjemah Bayu dan Zainab (panel 4), kain merah tidak di pergelangan kanan Bayu (panel 8), teh jatuh ke dalam gelas (panel 11).
 api(): kotak penerjemah Cole (panel 1, 6, 12) dan Bayu (panel 12), jaket di jemuran tanpa lencana elang karena lencana itu cuma satu (panel 2), langit di foto krem hangat (panel 5), pita amber Bayu di lengan kirinya (panel 12)."""
 import importlib.util, os, sys
 import numpy as np
@@ -13,10 +13,20 @@ def kotak_kecil(a, x, y, s, terang=(232, 208, 196), badan=(140, 122, 140), sisi=
     """kotak penerjemah sederhana, pusatnya di (x, y), lebarnya kira-kira 10 x s pixel"""
     P = lambda q: [(x + u * s - v * s * condong, y + v * s + u * s * condong) for u, v in q]; K = Kuas(a, (int(x - 8 * s), int(y - 8 * s), int(x + 8 * s) + 1, int(y + 8 * s) + 1))
     K.isi(P([(-5.4, -4.6), (3.6, -5.2), (5.8, -3.6), (5.8, 3.8), (3.4, 5.2), (-5.4, 4.6)]), NAVY); K.isi(P([(-4.2, -3.4), (3, -3.9), (3, 3.9), (-4.2, 3.4)]), badan); K.isi(P([(3, -3.9), (4.8, -2.6), (4.8, 3.1), (3, 3.9)]), sisi); K.garis(P([(-4.2, -3.2), (3, -3.7)]), terang, .9 * s); K.garis(P([(-4, -3), (-4, 3.2)]), terang, .7 * s); K.isi(P([(-.6, -1.2), (1.6, -1.3), (1.6, 1.1), (-.6, 1.2)]), (255, 238, 176)); K.jadi()
+MATEO = {'terpal': [[(757, 520), (765, 512), (780, 508), (795, 508), (806, 519), (814, 535), (820, 549), (814, 561), (802, 572), (813, 574), (813, 587), (789, 587), (775, 570), (765, 558), (757, 545)], [(811, 645), (825, 629), (840, 626), (856, 630), (863, 650), (859, 669), (811, 669)]],
+'bulat': [[(1358, 500), (1351, 535), (1322, 534), (1317, 542), (1319, 553), (1328, 560), (1330, 575), (1340, 589), (1420, 623), (1440, 606), (1455, 575), (1460, 545), (1465, 505), (1459, 480), (1440, 468), (1420, 462), (1395, 455), (1370, 480)], [(1375, 606), (1403, 619), (1392, 646), (1381, 640)]],
+'masuk': [[(752, 772), (758, 752), (770, 744), (790, 741), (812, 755), (822, 765), (827, 780), (826, 800), (815, 819), (800, 823), (770, 809), (747, 798), (746, 782)], [(765, 811), (809, 826), (800, 847), (786, 857), (770, 830)], [(540, 790), (558, 764), (590, 749), (615, 746), (634, 767), (656, 795), (653, 816), (640, 823), (628, 823), (600, 839), (570, 843), (544, 826)], [(739, 904), (752, 910), (760, 924), (772, 908), (781, 928), (795, 918), (801, 933), (832, 919), (832, 935), (812, 951), (785, 961), (755, 951), (741, 936)]],
+'tuang': [[(1311, 745), (1314, 735), (1320, 722), (1345, 738), (1357, 741), (1356, 756), (1347, 769), (1331, 773), (1326, 781), (1318, 770)], [(1260, 756), (1275, 749), (1290, 759), (1308, 764), (1314, 778), (1309, 791), (1295, 791), (1277, 779), (1260, 769)]]}
+def kulit_mateo(a):
+    """kulit Mateo menjadi cokelat hangat seperti lembarnya; bayangannya ikut turun sama banyak"""
+    f = a.astype(int)
+    for q in MATEO.values():
+        inti = np.any([daerah(z) for z in q], 0); m = (inti | gemuk(inti, 8) & (f[..., 2] > 80) & (f[..., 2] < 140) & (f[..., 1] < 172)) & (f[..., 0] > 160) & (f[..., 0] - f[..., 2] > 55) & (f[..., 0] - f[..., 1] > 40); a[m] = np.clip(f * (np.array((218, 125, 85)) / np.median(f[m], 0)), 0, 255)[m]
 def tenda(teh=True):
     a = np.array(Image.open(f'{D}/halaman-tenda.png').convert('RGB')); asal = a.copy(); f = asal.astype(int); r, g, b = f[..., 0], f[..., 1], f[..., 2]
+    kulit_mateo(a)
     # panel 4: kotak yang sama untuk Bayu dan Zainab
-    kotak_kecil(a, 560, 547, 1.7, condong=.05); kotak_kecil(a, 843, 524, 1.55, condong=-.12)
+    kotak_kecil(a, 569, 545, 1.7, condong=.05); kotak_kecil(a, 852, 520, 1.55, condong=-.12)
     # panel 8: ini tangan kanan Bayu, jadi pergelangannya kosong
     kain = daerah([(322, 936), (330, 926), (344, 911), (352, 906), (366, 909), (380, 916), (392, 928), (392, 944), (386, 954), (386, 984), (372, 988), (364, 976), (366, 960), (354, 950), (340, 944), (326, 948)]); lengan = daerah([(351, 904), (366, 907), (390, 922), (376, 948), (369, 966), (365, 984), (300, 984), (331, 944), (340, 930)]); kulit = daerah([(300, 960), (330, 946), (362, 962), (358, 1000), (300, 1000)]) & (r > 215) & (b < 150)
     q = kain & lengan; a[q] = isi_bintik(asal, kain, kulit, 12, kulit)[q]; q = kain & ~lengan; a[q] = isi_bintik(asal, kain, daerah([(392, 936), (404, 922), (412, 930), (396, 976), (388, 1000)]) & (f.sum(2) < 330), 8)[q]
@@ -36,6 +46,14 @@ def api():
     m = daerah([(76, 437), (108, 436), (111, 440), (110, 460), (106, 464), (77, 461), (75, 456)]); tempel(a, asal, m, (94, 450), (683, 533), -4, 1.12)
     # panel 12: ini lengan kanan Bayu, pitanya di lengan yang satu lagi
     z = daerah([(1314, 864), (1322, 860), (1328, 850), (1334, 851), (1333, 868), (1324, 878), (1315, 881)]); w = daerah([(1300, 826), (1318, 826), (1318, 850), (1300, 850)]) | daerah([(1318, 884), (1328, 880), (1328, 892), (1318, 892)]); w &= (f.sum(2) > 200); a[z] = isi_bintik(asal, z, w, 8, w)[z]; K = Kuas(a, (1306, 840, 1346, 890)); K.garis([(1326.6, 838), (1328.4, 850), (1331, 862), (1333.6, 874)], (246, 162, 66), 2.4); K.garis([(1328.8, 838), (1330.8, 850), (1333.4, 862), (1336, 874)], NAVY, 2); K.garis([(1317, 850), (1315.4, 866), (1315, 884)], NAVY, 2.2); K.jadi()
-    K = Kuas(a, (1236, 850, 1266, 888)); B_ = [(1243, 860), (1248, 859.6), (1255, 863), (1254, 877), (1248, 874.4), (1243.4, 874)]; K.garis([*B_, B_[0]], NAVY, 3); K.isi(B_, (250, 158, 48)); K.isi([(1251, 861.4), (1255, 863), (1254, 877), (1250.6, 875.4)], (206, 112, 52)); K.jadi()
+    # pitanya melingkari lengan: melengkung, gelap di kedua sisinya, dan separuh tertutup lengan Cole
+    K = Kuas(a, (1200, 850, 1266, 922)); xs = np.linspace(1240, 1255.4, 15); lk = lambda x: 857 + 4.4 * np.sin(np.pi * np.clip((x - 1237.5) / 19., 0, 1)); K.garis([(x, lk(x) - .6) for x in xs], NAVY, 2.4); K.garis([(x, lk(x) + 12.8) for x in xs], NAVY, 2.4)
+    for x, z in zip(xs, xs[1:]): t = float(np.clip(1.12 - ((x - 1249) / 7.2) ** 2, .42, 1)); K.isi([(x, lk(x)), (z + .1, lk(z)), (z + .1, lk(z) + 12), (x, lk(x) + 12)], tuple(int(v * t + u * (1 - t)) for v, u in zip((246, 154, 50), (92, 40, 52))))
+    K.garis([(x, lk(x) + 1.4) for x in xs[5:12]], (255, 206, 104), 1.2); K.isi([(1236, 852), (1242.4, 852), (1243.6, 866), (1241.4, 867.6), (1241.4, 874), (1236, 874)], (166, 116, 124)); K.isi([(1234, 867.8), (1241.6, 867.8), (1241.6, 876), (1234, 876)], (232, 120, 76)); K.garis([(1242.6, 851), (1243.6, 866.4), (1241.8, 868), (1242.4, 880)], NAVY, 2.2)
+    # lengan kanan Cole menjulur ke depan, ujungnya di balik pahanya
+    K.jadi(); paha = daerah([(1211, 896), (1221, 889), (1233, 886), (1243, 885.4), (1242, 910), (1213, 910)]) & ((f.sum(2) < 215) | (r > 175)); w = daerah([(1212, 908), (1240, 906), (1238, 940), (1216, 940)]) & (r > 95) & (r < 150); a[paha] = isi_bintik(asal, paha, w, 9, w)[paha]; K = Kuas(a, (1200, 876, 1256, 922)); K.garis([(1217, 903), (1228, 896), (1241, 893)], (150, 84, 112), 1.8); K.garis([(1210, 894.6), (1221, 888.4), (1233, 885), (1244, 884.4)], NAVY, 2.8); K.jadi()
+    # panel 9: jam tangan Cole di pergelangan kirinya; talinya melingkar, layarnya di sisi luar
+    K = Kuas(a, (206, 920, 312, 1004)); D_ = [(224, 939), (238, 945), (253, 956), (266, 973), (274, 990), (276.4, 1000)]; L_ = [(240, 928.6), (255, 937), (271, 951), (284, 970), (292, 988), (294.6, 1000)]; K.isi([*D_, *L_[::-1]], (72, 54, 76)); tg = [((u[0] * .45 + v[0] * .55), (u[1] * .45 + v[1] * .55)) for u, v in zip(D_, L_)]; K.garis(tg, (104, 80, 98), 4); K.garis([((u[0] * .22 + v[0] * .78), (u[1] * .22 + v[1] * .78)) for u, v in zip(D_, L_)][:5], (156, 116, 118), 1.8); K.garis(D_, NAVY, 2.8); K.garis(L_, NAVY, 2.8)
+    K.isi([(219, 936), (230, 923), (246, 929), (236, 945)], NAVY); K.isi([(222.6, 935.4), (231, 926), (242, 930), (235, 941.6)], (124, 104, 118)); K.isi([(227, 934), (232, 928.6), (238.4, 931), (234, 937.6)], (255, 222, 132)); K.jadi()
     kotak_kecil(a, 1304, 797, .95, badan=(120, 98, 122)); kotak_kecil(a, 1206, 777, .9, badan=(120, 98, 122)); return a
 if __name__ == '__main__': [Image.fromarray(g()).save(f'{D}/halaman-{n}-gabungan.png') for n, g in (('tenda', tenda), ('api', api))]
