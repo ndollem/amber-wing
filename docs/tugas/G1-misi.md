@@ -682,3 +682,6 @@ Tingkat kesulitan tidak berubah; hasil pilot uji sama dengan sebelumnya. Tangkap
 **Jatuhnya:** `src/story/m36/jatuh.ts`. Gerak, debu, ledakan, menara batu, pecahan, dan parit. Paritnya mengubah peta tinggi tanah selagi diputar (`ubahTanah()` di `world.ts`) dan dipulihkan saat misi diulang. Batas naskah dipakai: ledakan hanya di tepi badan dan penopang, perutnya tidak terbakar, tidak ada rumah atau jalan, dan lentera naik sesudah kapalnya berhenti.
 
 Tangkapan layar: `docs/misi/3.6-penopang.webp` dan `docs/misi/3.6-jatuh.webp`.
+
+### Panel cutscene Fase 3 diperbaiki (2026-12-29)
+Dari cabang manga, commit d32596e: 3.0, pembuka 3.1, pembuka 3.2, dan penutup 3.5. Cutscene lain, rekaman suara, dan pemutarnya tidak berubah. Bahan 4.1 tidak diambil.

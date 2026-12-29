@@ -4,6 +4,10 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Perbaikan panel cutscene Fase 3
+- 3.0: Mayor Wulan di mejanya, kelima jet terlihat utuh, dan bola kertas di lantai ikut bergerak.
+- Pembuka 3.1: kelima jet terlihat utuh. Pembuka 3.2: tetes air lebih kecil. Penutup 3.5: jet Cole tanpa tanduk.
+
 ### Babak akhir 3.6 dirombak
 - Tiap penopang punya tantangan sendiri: yang pertama terbuka, dua berikutnya menutup pelindung bergantian, dan lampu yang terakhir bergerak sambil puing berjatuhan.
 - Penanda penopang diperbaiki: dulu kiri dan kanan tertukar. Yang patah bertanda silang, dan papan di kiri atas menghitungnya.
