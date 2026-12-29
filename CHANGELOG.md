@@ -4,6 +4,11 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Misi 5.2 Dua Front
+- Peta dengan dua panggilan yang terus terdengar, tanpa hitungan mundur. Pemain memilih front dan pesawatnya, dan pilihannya disimpan untuk 5.3 dan Fase 6.
+- **Tembok Besar**: menjaga lima menara regu Togar, memotong akar damar yang merambat di tembok, lalu menandai kapal besar supaya semua menara menembaknya.
+- **Air Terjun Victoria**: mengawal Kapten Laras dari kabut ke kabut dengan tombol Maju, memecah tebing untuk membuat kabut baru, lalu menjatuhkan sungai ke kapal yang menghalangi.
+
 ### Misi 5.1 Di Bawah Es: Fase 5 dibuka
 - Turun pelan ke retakan es di Antartika dengan Camar kutub sambil memasang lima suar, mengangkat inti tua dari ruang di dasarnya, lalu keluar melawan waktu lewat jalan yang sama yang sekarang runtuh.
 - Empat jenis runtuhan dengan cara menghindar yang berbeda, dan mulut retakan yang menutup dan wajib miring.

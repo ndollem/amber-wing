@@ -20,3 +20,18 @@ export const ES: Record<Level, Es> = {
   pilot: { hp: 4, pulih: 11, masuk: 104, keluar: 130, modal: 25, suar: 9.2, celah: 21, bantu: false, tuntun: 0.35, jaga: 10, bebas: 70, tanda: 1.9, incar: 0.7, lingkar: 15, tahan: 3.6, angin: 11, pelan: 0.25 },
   ace: { hp: 3, pulih: 15, masuk: 106, keluar: 134, modal: 19, suar: 8.8, celah: 18.5, bantu: false, tuntun: 0.15, jaga: 5, bebas: 64, tanda: 1.55, incar: 1, lingkar: 12, tahan: 4.2, angin: 15, pelan: 0 },
 }
+
+/** 5.2, sama di kedua front. isi = detik per misil, kerucut = sudut bidik (rad), jeda = detik antar tembakan, beruntun = peluang tembakan ganda */
+const TEMPUR = { kadet: { hp: 6, pulih: 14, isi: 2.6, kunci: 0.5, kerucut: 0.3, jeda: 6, beruntun: 0 }, pilot: { hp: 5, pulih: 20, isi: 3, kunci: 0.6, kerucut: 0.25, jeda: 4.8, beruntun: 0.25 }, ace: { hp: 4, pulih: 26, isi: 3.3, kunci: 0.65, kerucut: 0.22, jeda: 3.9, beruntun: 0.5 } }
+/** Tembok Besar. gelombang = [menara, pembungkus, pengejar]; harm = bagian menara yang terbungkus tiap detik per kapal; rambat = detik damar merambat sampai gerbang tengah; akar = misil per akar; tiba = detik kapal besar sampai di gerbang; dekat = jarak menaruh suar di punggungnya (m); ganti = detik di dekat menara sampai regu Togar menembak pengejar */
+export const TEMBOK: Record<Level, (typeof TEMPUR)['kadet'] & { gelombang: [number, number, number][][]; harm: number; rambat: number; akar: number; tiba: number; dekat: number; ganti: number }> = {
+  kadet: { ...TEMPUR.kadet, gelombang: [[[1, 2, 0]], [[2, 2, 1]], [[3, 2, 1], [1, 1, 0]]], harm: 0.022, rambat: 120, akar: 1, tiba: 105, dekat: 130, ganti: 1.4 },
+  pilot: { ...TEMPUR.pilot, gelombang: [[[1, 2, 1]], [[2, 3, 1]], [[3, 2, 2], [1, 2, 0]]], harm: 0.024, rambat: 100, akar: 2, tiba: 86, dekat: 105, ganti: 1.9 },
+  ace: { ...TEMPUR.ace, gelombang: [[[1, 3, 1]], [[2, 3, 2], [0, 1, 0]], [[3, 3, 2], [1, 2, 0]]], harm: 0.024, rambat: 88, akar: 2, tiba: 74, dekat: 85, ganti: 2.4 },
+}
+/** Air Terjun. jaga = kapal penjaga di tiap celah kabut; harm = bagian pesawat yang terbungkus tiap detik per kapal; kabut = detik sampai kabut persembunyian menipis; laju = laju pesawat Laras (m/detik); batu = misil untuk memecah tebing; jangkar = misil per batu bendungan; sabar = detik kapal besar sebelum mulai membungkus */
+export const TERJUN: Record<Level, (typeof TEMPUR)['kadet'] & { jaga: [number, number][]; harm: number; kabut: number; laju: number; batu: number; jangkar: number; sabar: number }> = {
+  kadet: { ...TEMPUR.kadet, jaga: [[2, 0], [2, 1], [4, 1], [1, 1]], harm: 0.03, kabut: 75, laju: 74, batu: 2, jangkar: 2, sabar: 80 },
+  pilot: { ...TEMPUR.pilot, jaga: [[2, 1], [3, 1], [5, 1], [2, 2]], harm: 0.034, kabut: 58, laju: 72, batu: 2, jangkar: 2, sabar: 58 },
+  ace: { ...TEMPUR.ace, jaga: [[3, 1], [4, 1], [6, 2], [2, 2]], harm: 0.038, kabut: 46, laju: 70, batu: 3, jangkar: 3, sabar: 55 },
+}

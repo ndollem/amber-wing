@@ -729,3 +729,49 @@ Retakan es 7,2 km yang dipakai dua kali: turun pelan, lalu keluar melawan waktu.
 | Terbang tinggi, atau diam | 0/8 | 0/8 | 0/8 |
 
 Alamat uji: `?misi=5.1&langsung=1&dari=1` (1 = ruang inti, 2 = keluar). `&turun=3500`, `&hewan=3`, `&angkat=2`, `&keluar=1500`, `&runtuh=pilar&rt=1.5`, `&latih=2`, atau `&akhir=1` membekukan gambar.
+
+### 5.2 Dua Front
+Pemain memilih front di peta dunia, tanpa hitungan mundur, lalu pesawatnya. Tiap front misi utuh dengan dunianya sendiri; dunia yang tidak dipilih tidak dimuat. Mesin pertempurannya di `src/story/fase5/tempur.ts`, aturan tiap front di `m52/tembok.ts` dan `m52/terjun.ts`.
+
+| Pesawat | Jelajah, burner (m/detik) | Belok (rad/detik) | Misil | Kondisi |
+|---|---|---|---|---|
+| Alap Mk II | 128, 205 | 0,98 | 4 | biasa |
+| Walet serbu | 138, 222 | 1,12 | 3 | kurang 1 |
+| Alap Damar | 126, 246 | 0,9 | 5 | biasa |
+
+**Pilihan disimpan** di `pilihan()['5.2']` (`save.ts`) saat misinya tamat, menurut permainan terakhir: `{ front: 'tembok' \| 'airterjun', utuh }`. `tembok` = Togar selamat, `airterjun` = Kapten Laras selamat. Yang selamat ikut terbang di 5.3, dan untuk dibaca Fase 6. `utuh` = tidak ada kawan yang hilang di front itu.
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Kena sampai terbungkus | 6 | 5 | 4 |
+| Jeda tembakan (detik), peluang ganda | 6, 0 | 4,8, 25% | 3,9, 50% |
+| **Tembok**: detik damar sampai gerbang kalau ketiga akarnya hidup | 120 | 100 | 88 |
+| Detik kapal besar sampai di gerbang | 105 | 86 | 74 |
+| Jarak menaruh suar (m) | 130 | 105 | 85 |
+| Detik di dekat menara sampai regu menembak pengejar | 1,4 | 1,9 | 2,4 |
+| **Air Terjun**: penjaga dan pengejar tiap celah | 2+0, 2+1, 4+1, 1+1 | 2+1, 3+1, 5+1, 2+2 | 3+1, 4+1, 6+2, 2+2 |
+| Detik sampai kabutnya habis | 75 | 58 | 46 |
+
+**Tembok Besar.** Latihan (terbang rendah, misil, dilindungi regu), lalu tiga babak yang masing-masing menjadi titik ulang:
+- **Menara**: tiga gelombang. Asap merah dan penanda menunjukkan menara yang diserang dan berapa persen terbungkus. Terbang rendah di atas tembok dekat menara membuat regu Togar menembak pengejar.
+- **Akar**: damar merambat dari ujung timur. Tiga akarnya ada di lereng di kaki tembok; makin sedikit akar, makin pelan rambatannya.
+- **Kapal besar**: menuju gerbang. Terbang di atas punggungnya dan tekan Suar di tiga lubang nyala; tiap suar membuat semua menara menembak.
+- **Gagal**: tiga menara terbungkus, atau gerbangnya. Paling tinggi 215 m di atas tembok (300 di babak akhir).
+
+**Air Terjun.** Latihan (dekati Laras, bersihkan jalan, tekan Maju), lalu:
+- Laras menunggu di dalam kabut dan hanya terbang kalau disuruh dengan tombol **Maju**. Di luar kabut, penjaga yang masih hidup membungkusnya. Kabut tempatnya menunggu menipis.
+- **Celah panjang** dijaga terlalu banyak kapal: menembak tebing yang retak menumpahkan air dan membuat kabut baru.
+- **Kapal besar** menutup mulut ngarai: tiga batu penahan sungai di atasnya dihancurkan, dan sungainya jatuh menimpanya.
+- **Gagal**: pesawat Laras terbungkus penuh. Tiap sepertiga = satu kabin, dan satu kabin yang terbungkus menghilangkan bintang kedua. Dari atas bibir ngarai (268 m) kabut menutup semuanya, jadi tidak bisa menembak dari sana.
+
+Akhirnya: suara front yang selamat, lalu suara front yang jatuh, sekitar 13 detik dan bisa dilewati.
+
+| Pilot uji (tamat, rata-rata gagal) | Tembok: Kadet, Pilot, Ace | Air Terjun: Kadet, Pilot, Ace |
+|---|---|---|
+| Rapi | 8/8, 8/8, 8/8 | 8/8, 8/8, 8/8 |
+| Biasa | 8/8, 8/8, 8/8 | 8/8, 8/8, 8/8 |
+| Jempol: 0,28 detik terlambat | 8/8, 8/8, 8/8 (1,1) | 8/8, 8/8, 6/8 (1,9) |
+| Kikuk: 0,42 detik terlambat | 8/8, 8/8, 4/8 (3) | 8/8, 8/8, 0/8 |
+| Terbang tinggi, atau diam | 0/8 | 0/8 |
+
+Alamat uji: `?misi=5.2&langsung=1&front=airterjun&pesawat=walet&dari=1`. Tanpa `front`, petanya terbuka. `&sejak=20`, `&tembak=0.6`, `&tanda=1`, `&tumpah=1.5`, `&latih=2`, atau `&film=2` membekukan gambar.
