@@ -397,6 +397,10 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Ukuran petak dunia, jarak kabut, dan cahaya pantul sekarang bisa berbeda per mode. Sandbox tidak berubah: gambar dan angkanya identik dengan build sebelumnya pada 7 situasi uji.
 
 ### Cerita dan dokumen
+- 4.6: armada Kolektor berkumpul di balik gunung, disebut di pembuka dan tampak di latar misi.
+- Catatan adegan 4.1 disesuaikan dengan Alap Damar versi A: satu inti di tengah, bukan di tempat mesin kanan.
+- Usulan teks narator Fase 4 dalam dua bahasa, 12 cutscene dari 4.1 sampai 4.6 (`docs/naskah/vo/`). Dialog tidak berubah. Dibetulkan menurut periksa silang: 24 temuan.
+- Penutup 3.3 mendapat bagian baru di awal, "Lembah". Bagian lain tidak berubah.
 - Cutscene penyambung Fase 2 ke Fase 3, "Surat Mayor Wulan" (`docs/naskah/vo/3.0-surat.md`), dengan dua dialog baru `3.0-01` dan `3.0-02`. Satu kalimat narator di pembuka 3.1 menyebut surat itu.
 - Alap Mk II (3.3): sayap bergerak mengikuti laju, pelat alien yang menahan angin, dan kilatan sebelum Kolektor muncul. Close-up pesawat ditambahkan di 3.1 dan 3.3.
 - `STORY.md`: alasan Alap Mk II punya bagian dari bahan alien, sebelum mesin damar di Fase 4.

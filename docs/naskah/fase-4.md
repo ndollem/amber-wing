@@ -19,7 +19,7 @@ Spoiler. Cara baca dan aturan bahasa sama dengan `fase-3.md`. Semua ucapan asing
 
 ### Buka: hanggar di atas es, pagi
 
-Uap naik dari celah tanah. Di dalam hanggar, sebuah Alap berdiri dengan perut terbuka. Di tempat mesin kanannya kini ada inti amber sebesar tong, dipeluk kabel dan pipa seadanya. Dua pilot uji sebelumnya duduk di pojok dengan lengan digips. Sekar berdiri di atas bangku, telinganya menempel ke inti itu.
+Uap naik dari celah tanah. Di dalam hanggar, sebuah Alap berdiri dengan ekor terbuka. Kedua mesin lamanya sudah dilepas. Di tengah, di antara dua siripnya, kini ada satu inti amber sebesar tong, dipeluk kabel dan pipa seadanya. Dua pilot uji sebelumnya duduk di pojok dengan lengan digips. Sekar berdiri di atas bangku, telinganya menempel ke inti itu.
 
 **SEKAR** `4.1-01` *(mengangkat tangan, menyuruh semua orang diam)*
 > Ssst. Dengar, deh. Dia bunyi. Pelan banget, kayak orang ramai ngobrol di rumah sebelah.
@@ -564,6 +564,7 @@ Pipit tidak akan pernah sanggup menyeberangi samudra. Sekar menatap kepingan int
 **Pesawat:** Pipit, lalu Rajawali Damar. **Tempat:** Andes, kota batu di punggung gunung, lembah penuh terasering, sore.
 **Target:** ungsikan penduduk lembah sebelum hitungan mundur habis.
 **Jalannya:** babak A mendarat di tengah tembakan untuk memberi peringatan. Babak B empat kali bolak-balik mengangkut orang dengan Rajawali, dengan waktu yang makin sempit. Babak C keluar dari lembah.
+**Armada Kolektor** tampak jauh di latar, di balik gunung, sepanjang misi. Mereka berkumpul dan tidak menyerang.
 **Hitungan mundur** terlihat sejak babak B. Keempat perjalanan bisa selesai. Yang kelima tidak pernah cukup waktu.
 **Gagal:** waktu habis sebelum perjalanan keempat. **Bintang:** semua penduduk terangkut.
 
