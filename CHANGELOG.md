@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Uji panel dari model 3D untuk pembuka 4.2 (`manga/3d/`, hasil di `manga/fase-4/4.2/uji-3d/`): gua dengan sebelas jet, Mateo dan pilot termuda, dan dua wajah dari dekat. Belum disetujui dan belum dipakai di cutscene mana pun.
 - Misi 4.2 sampai 4.6: teks CX untuk 15 halaman manga, 138 panel (`manga/fase-4/4.N/KIRIM-KE-CX.txt`), dan lembar tokoh Dr. Leyla serta Mamá Rosa (`manga/desain/7-leyla-rosa-prompt.txt`). Pesawat tidak digambar CX: tempatnya dikosongkan dan diisi dari model 3D. Aturan bersamanya di `manga/fase-4/bersama4.py`.
 - Misi 4.1: pembuka (30 bidikan, 1 menit 47 detik) dan penutup (12 bidikan, 44 detik) sudah bergerak, dengan narasi final dan subtitle dua bahasa (`manga/fase-4/4.1/gerak.py`). Belum disetujui, jadi `siap` masih false. Kilasan prolog memakai panel yang sudah ada.
 - Misi 4.1: Inti 4 didekatkan ke mulut mesin, dan mulut mesin di Lencana 1 dan 3 bersarang madu. Perbandingannya di `manga/fase-4/4.1/banding-mulut-mesin.png`.
