@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Empat panel 3D dibetulkan: ujung tongkat Marsekal dan penarik tali balon (4.4), sepatu anak dan keping inti (4.5), serta bawah meja dan anjingnya (4.6). Perbandingannya di `banding-panel-*.png` tiap misi.
 - Misi 4.1: pembuka dan penutup disetujui pemilik game dan siap dipasang ke game.
 - Misi 4.1 penutup: Bayu di gambar terakhir digambar ulang dari atas (kepala kecil, bahu, lengan lurus ke mesin), dan kilau embun hanya di lantai.
 - Misi 4.6: empat belas panel 3D (Andes, dapur Mamá Rosa, cahaya Fajar, lembah abu) digerakkan dengan narasi final. Panel CX menyusul. Belum disetujui.
