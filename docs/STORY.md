@@ -25,6 +25,7 @@ Pemain baru tahu ini setelah kredit palsu di akhir Fase 5.
 - Para alien (manusia menyebutnya *Kolektor*, nama aslinya *Penjaga*) membungkus makhluk hidup dengan *damar*, getah amber yang menghentikan waktu, sampai bumi pulih sekitar 400 tahun lagi. Semua orang yang dikira tewas di dalam damar **masih hidup**.
 - **Langit amber adalah perisai mereka**, yang menahan matahari sejak dua tahun sebelum "invasi". Itu sebabnya pohon di daerah tropis memerah. Penjelasan resminya: abu vulkanik.
 - Saat Bayu menghancurkan *Jantung*, perisai runtuh. Langit menjadi biru untuk pertama kalinya di game ini, dan dunia bersorak. Langit biru itu vonis mati.
+- Jantung hanya menghidupi perisai. Orang-orang di dalam kapal utama **tetap tidur dengan selamat** sesudah Jantung hancur; kapalnya gelap tetapi utuh.
 
 **Cincin roll adalah bahasa mereka.** Setiap misil Penjaga bertanya dulu: *"Siap?"* Roll berarti "tidak", dan mereka menghormatinya dengan mundur sebentar. Sepanjang game, pemain menjawab "tidak" ratusan kali tanpa tahu sedang ditanya.
 

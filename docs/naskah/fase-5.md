@@ -539,6 +539,18 @@ Hitam. Tidak ada tulisan akhir fase.
 
 ---
 
+## Catatan cutscene untuk sesi game dan gambar
+
+Teks naratornya final di `vo/5.1.md` sampai `vo/5.4.md` (2026-12-29).
+
+- **Tidak ada dialog radio Fase 5 yang pindah ke cutscene.** Semua dialog bertanda `[...]` tetap teks radio saat terbang.
+- 5.4 punya cutscene pembuka tambahan, hanya narator, sesudah 5.3 dan sebelum babak A.
+- Penutup 5.4 dimulai dengan duel Cermin yang diceritakan ulang (dua bagian), diputar **sesudah** pemain menekan tembakan terakhir. Tembakan itu sendiri tetap milik pemain.
+- Pembuka 5.1: perisai hanya digambar sebagai garis di layar, tanpa warna amber. Bahwa perisai itu warna langit baru terbuka di 5.4.
+- Kredit: Bayu duduk di ujung geladak yang sepi, lampu pesta terlihat jauh di belakangnya. Pestanya belum selesai, karena pembuka Fase 6 menyambung langsung.
+
+---
+
 ## Petunjuk yang ditanam di sini
 
 | Baris | Yang dikira | Terjawab di |

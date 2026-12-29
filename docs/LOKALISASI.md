@@ -19,7 +19,8 @@ Spoiler penuh. Suara cutscene: **satu narator, dalam bahasa Indonesia atau Inggr
 | Karam | Karam | Tidak diterjemahkan. Artinya ("sunk") dijelaskan lewat ejekan di 1.1 |
 | Elang | Elang | Panggilan radio, tetap |
 | Damar | Damar | Memang ada dalam bahasa Inggris sebagai nama getah |
-| Penjaga / Kolektor | Keepers / Collectors | |
+| Penjaga / Kolektor | Keepers / Collectors | Narator baru menyebut "Penjaga" di 6.0, bukan sebelumnya. Jangan "Guardians" |
+| Kapal utama | Main ship | Kapal tempat Jantung, Fase 5 dan 6. "Mothership" hanya untuk Lumbung di 3.6 |
 | Lumbung | Granary | Petunjuk "tempat menyimpan" ikut terbawa |
 | Cermin | Mirror | |
 | Musuh jatuh / Diselamatkan | Downed / Saved | Penghitung HUD |

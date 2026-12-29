@@ -12,6 +12,27 @@ Spoiler terbesar. Cara baca dan aturan bahasa sama dengan `fase-3.md`. Semua uca
 
 **Gaya kamera:** tenang, lama, banyak air dan cahaya. Kamera goyang tidak dipakai lagi, kecuali di pembuka.
 
+## Catatan cutscene untuk sesi game dan gambar
+
+Teks naratornya final di `vo/6.0.md` sampai `vo/6.5-akhir-penjaga.md` (2026-12-29).
+
+**Dialog ini diucapkan narator di cutscene. Hapus dari radio penerbangan, supaya tidak muncul dua kali:**
+
+| Dialog | Pindah ke |
+|---|---|
+| `6.1-07` sampai `6.1-13` | Cutscene tengah 6.1, "Dasar laut" |
+| `6.3-06` sampai `6.3-10` | Cutscene tengah 6.3, "Satu pertanyaan" |
+| `6.4-10` | Cutscene penutup 6.4, "Satu titik cahaya" |
+
+Yang tetap teks radio: `6.1-01` sampai `6.1-06`, `6.2-04` sampai `6.2-08`, `6.3-03` sampai `6.3-05`, `6.4-06` sampai `6.4-09`, dan `6.5-09` sampai `6.5-12`.
+
+- **6.5 babak B dan C tidak bisa dilewati pemain**: delapan gerbang dan cincin terakhir. Narator diam di sana, dan siulan Cole, benih kelima, serta matinya mesin Pipit cuma ada di sana.
+- **Orang di dalam kapal utama masih tidur.** Kapal itu gelap tetapi utuh. Yang jatuh dari orbit di 6.4 pecahan **armada**, bukan kapal utama.
+- Cap RAHASIA ada di arsip radio Meridian, bukan di bangkai Cermin. Sekar mencocokkan sinyal bangkai itu dengan arsipnya.
+- Pembuka 6.1 tidak memperlihatkan jumlah titik benih yang bisa dihitung. Bahwa satu titik ada di atas langit baru diketahui di 6.4.
+- 6.0, saat Cole mendengar 41.000: satu kilasan putih lembah Andes dari 4.6 di wajahnya, tanpa kalimat.
+- 6.3: Marsekal juga menceritakan lampu teras yang berkedip tiga kali. Karena itu seluruh lembah membalasnya di penutup.
+
 ---
 
 ## Pembuka: Cermin
@@ -222,6 +243,8 @@ Misil itu melesat. Cahaya amber mekar dan menangkapnya sejengkal di atas ombak. 
 > *...It's a gentle light, isn't it?*
 
 ### Dasar laut, bergantian dengan pertempuran
+
+*Sekarang cutscene tengah (`vo/6.1.md`), bukan radio.*
 
 Hening. Gelap. Lampu kapal selam menyapu pasir, lalu sebuah lambung besi berkarat. Huruf-hurufnya masih terbaca: TERATAI. Di dalam semua jendelanya, cahaya amber.
 
@@ -446,6 +469,8 @@ Puncak-puncak salju yang mulai mencair di musim dingin. Danau biru menyilaukan. 
 
 Satu jet Direktorat mematikan senjatanya. Lalu dua. Lalu satu skuadron penuh berbelok, dan mulai menjaga menara itu.
 
+*Mulai di sini sampai `6.3-10`: cutscene tengah (`vo/6.3.md`), bukan radio.*
+
 Di ruang siaran, pintu terbuka. Solheim, sendirian, tanpa pengawal. Rambutnya berantakan. Ia masih membawa gelas air itu. Sekar meraih kunci pas. Marsekal mengangkat tangan: biarkan.
 
 **SOLHEIM** `6.3-06` *(kepada Marsekal, lalu kepada mikrofon yang masih menyala, tahu persis bahwa ia terdengar)*
@@ -578,6 +603,8 @@ Dua jet membelah tirai cahaya. Hijau mengalir di sayap mereka seperti air. Di ba
 > *I'll wait. I won't jump the gun this time.*
 
 Udara habis untuk Bayu. Ia mencabut mesin damar dari jetnya, benih keempat, dan melontarkannya. Cole menangkapnya dengan kait di sayapnya. Jet Bayu kehilangan tenaga, melayang turun. Jet Cole terus naik, makin kecil.
+
+*Cutscene penutup (`vo/6.4.md`), bukan radio:*
 
 **COLE** `6.4-10` **[Berpisah]** *(dari sangat jauh, logatnya masih kacau, dan bangga)*
 > **Indonesia:** Siap, Bos.

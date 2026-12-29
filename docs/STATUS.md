@@ -88,6 +88,9 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 | 2026-12-29 | 4.6: armada Kolektor terlihat berkumpul di balik gunung, di pembuka dan di latar misi, tanpa menyerang. Ini alasan Fajar dijatuhkan di sana |
 | 2026-12-29 | Desain dan audio Fase 4 final, dan teks naratornya final (`naskah/vo/4.1.md` sampai `4.6.md`) |
 | 2026-12-29 | Pemilik game meminta game, narasi, dan rekaman semua fase dikerjakan paralel tanpa menunggu konfirmasinya. Pemeriksaan dilakukan sesi lain. Yang ditanyakan hanya hal krusial |
+| 2026-12-29 | Teks narator Fase 5 dan 6 final sesudah periksa silang 40 temuan (`naskah/vo/FINAL-5-6.md`). Siap direkam |
+| 2026-12-29 | Orang di dalam kapal utama masih tidur sesudah Jantung hancur (temuan 21) |
+| 2026-12-29 | `6.1-07` sampai `6.1-13`, `6.3-06` sampai `6.3-10`, dan `6.4-10` pindah dari radio ke cutscene. Babak B dan C di 6.5 tidak bisa dilewati (`naskah/fase-6.md`) |
 
 ## Tantangan ngarai di misi cerita
 | Misi | Tantangan |
@@ -113,7 +116,6 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 
 ## Pertanyaan terbuka
 - 4.3: desain Kapal Cermin melarang warna merah, sedangkan naskah final memperlihatkan kain merah kusam di leher pilotnya. Usul: ikuti naskah, terlihat hanya dari dekat di akhir 4.3.
-- Teks narator Fase 5 dan 6 (`naskah/vo/SIAP-PERIKSA-5-6.md`): menunggu periksa silang, lalu dibetulkan dan difinalkan.
 - 4.1 menyatakan mesin damar hanya stabil untuk Bayu, tetapi 4.2 memakai Walet Damar. Usul: hanya jet Bayu yang bermesin damar, kawan-kawannya memakai Walet biasa. Berlaku juga untuk desain pesawat.
 - Apakah pelepasan pelat Alap Mk II perlu terlihat pemain. Usul: cukup di halaman koleksi pesawat, tempat pelatnya digambar kosong dengan catatan "Dilepas Direktorat sesudah misi 3.3".
 - Desain Walet dengan pelampung yang menggembung otomatis, untuk game dan cutscene laguna 2.3.
