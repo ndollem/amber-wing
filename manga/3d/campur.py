@@ -17,15 +17,23 @@ def teruskan(urut, W):
     out = []
     for u in urut: sisa = [q for q in W if q['mulai'] < u[1] - .1 and q['selesai'] > u[1] + .35 and all(s[1] != q['id'] for s in u[6])]; out.append((*u[:6], [*[(u[1], q['id'], q['en']) for q in sisa], *u[6]], *u[7:]))
     return out
+ZONA = {}
+def zona(k, L, kotak):
+    """lapisan z: salinan latar di sekitar gerak badannya, tepinya di tempat yang tidak bergerak"""
+    if k not in ZONA: return kotak
+    x0, y0, x1, y1 = kotak['latar']; a = np.zeros((*UK, 3), np.uint8); a[y0:y1, x0:x1] = np.array(Image.open(f'{L}/{k}-L-latar.png').convert('RGB'))[:y1 - y0, :x1 - x0]; pn = np.zeros(UK, bool); pn[y0:y1, x0:x1] = np.array(Image.open(f'{L}/{k}-L-latar.png').convert('RGBA'))[..., 3][:y1 - y0, :x1 - x0] > 0
+    for i, q in enumerate(ZONA[k]): m = np.zeros(UK, bool); [m.__ior__(lp.gemuk(lp.poli(UK, p), 24)) for p in q]; kotak[f'z{i + 1}'] = simpan(L, f'{k}-L-z{i + 1}', a, m & pn)
+    return kotak
 class Campur:
-    def __init__(s, berkas, letak, kode, hal3, susun3, dekat):
+    def __init__(s, berkas, letak, kode, hal3, susun3, dekat, bentuk=None, lain=None):
         s.D = os.path.dirname(os.path.abspath(berkas)); s.misi = os.path.basename(s.D); s.L, s.letak, s.kode, s.hal3, s.susun3, s.dekat = f'{s.D}/lapisan', letak, kode, hal3, susun3, dekat; s.KE = {k: h for h, v in hal3.items() for k in v}; s.BENTUK = {k: dalam(letak[n][0], 4) for k, n in kode.items()}; s.JUDUL, s.A, s.bagian, s.LAIN = {}, {}, [], {k: dict(latar=s.tiga, sendiri=True) for k in kode}
         q_ = importlib.util.spec_from_file_location('hal', f'{s.D}/halaman.py'); hm = importlib.util.module_from_spec(q_); q_.loader.exec_module(hm)
         for huruf, h in dekat.items():
             for i, p in enumerate(hm.HAL[h]['panel']): q = p[0]; k = f'{huruf}{i + 1}'; s.BENTUK[k] = lp.elips(q['bulat'][0] * 15.36, q['bulat'][1] * 10.24, q['bulat'][2] * 15.36, q['bulat'][2] * 15.36) if isinstance(q, dict) else dalam([(x * 15.36, y * 10.24) for x, y in q]); s.JUDUL[k] = p[1].split('\n')[-1]; s.KE[k] = h
+        s.BENTUK |= bentuk or {}; s.LAIN |= {k: dict(latar=f, sendiri=True) for k, f in (lain or {}).items()}   # garis panel CX yang sebenarnya, dan potongannya
     def baris_vo(s, n): return json.load(open(f'{s.D}/vo/waktu-baris.json'))[n]['baris']
     def waktu(s, isi, akhir, n, nama):
-        W = s.baris_vo(n); a = Alat(isi, akhir, W, f'{s.D}/vo/{n}.mp3'); a.urut = teruskan(a.urut, W); a.urut[-1] = (*a.urut[-1], TIRAI(a.lama[a.urut[-1][0]])); s.A |= a.lama; s.bagian.append((nama, a.urut, n)); return a
+        W = s.baris_vo(n); a = Alat(isi, akhir, W, f'{s.D}/vo/{n}.mp3'); a.urut = teruskan(a.urut, W); a.urut[-1] = (*a.urut[-1], TIRAI(a.lama[a.urut[-1][0]])); s.A |= a.lama; s.bagian.append((nama, a.urut, n)); s.alat = getattr(s, 'alat', {}) | {n: a}; return a
     def halaman_(s):
         os.makedirs(s.L, exist_ok=True)
         for h, ks in s.hal3.items():
@@ -81,8 +89,16 @@ class Campur:
             if a < s.A[k]: out.append(Lp(f'b{i}', 0, kunci=kt((0, dict(a=int(a <= 0))), *([(round(a - .002, 3), dict(a=0, lengkung='lurus')), (a, dict(a=1, lengkung='lurus'))] if a > 0 else []), *([(z, dict(a=1, lengkung='lurus')), (round(z + .002, 3), dict(a=0, lengkung='lurus'))] if z < 900 else []))))
         return out
     def geser(s, k, x0, x1, y=0.): return kt((0, dict(x=x0, y=0)), (s.A[k], dict(x=x1, y=y, lengkung='lurus')))
+    def bagi(s, H):
+        """satu lapisan hanya memuat dua gerak badan: sisanya pindah ke lapisan z1, z2, ... dari gambar yang sama"""
+        out = {}; ZONA.clear()
+        for k, isi in H.items():
+            nm, o = isi[0]; q = o.get('badan') or []
+            if nm == 'latar' and len(q) > 2: g = [q[i:i + 2] for i in range(0, len(q), 2)]; ZONA[k[:2]] = [[b[0] for b in x] for x in g[1:]]; isi = [(nm, {**o, 'badan': g[0]}), *[Lp(f'z{i + 1}', 0, badan=x) for i, x in enumerate(g[1:])], *isi[1:]]
+            out[k] = isi
+        return out
     def tulis(s, H):
-        H = {k: [bd()] for k in s.A} | H; s.halaman_(); [os.remove(f'{s.L}/{k}.json') for k in s.BENTUK if os.path.exists(f'{s.L}/{k}.json')]
+        H = s.bagi({k: [bd()] for k in s.A} | H); s.halaman_(); [os.remove(f'{s.L}/{k}.json') for k in s.BENTUK if os.path.exists(f'{s.L}/{k}.json')]
         for nama, urut, mp3 in s.bagian:
             out = sorted((x for h in dict.fromkeys(s.KE.values()) if (u := [x for x in urut if s.KE[x[0][:2]] == h]) for x in susun(f'halaman-{h}', u, s.L, s.BENTUK, {}, s.LAIN, H)), key=lambda x: x['mulai'])
             for x in out: x['halaman'].pop('keluar', None)
