@@ -1,0 +1,12 @@
+// Gambar kecil "Cara main" di lembar misi, tiga baris tiap misi. Titik per titik, tanpa berkas gambar.
+import { CARA as CARA35 } from './m35/gambar'
+import { CARA41 } from './m41/gambar'
+import type { MissionId } from './missions'
+
+export const svg = (isi: string) => `<svg viewBox="0 0 34 18" shape-rendering="crispEdges">${isi}</svg>`
+const jet = (x: number, y: number, w = '#f3b27a') => `<path fill="${w}" d="M${x} ${y + 3}h3v-2h1v-1h1v1h1v2h3v1h-3v1h1v1h-4v-1h1v-1h-3z"/>`, kapal = (x: number, y: number) => `<path fill="#4fb3a6" d="M${x} ${y + 1}h2v-1h4v1h2v2h-2v1h-4v-1h-2z"/><path fill="#ffc04a" d="M${x + 3} ${y + 1}h2v1h-2z"/>`, kotak = (x: number, y: number, w = '#ff6a4a') => `<path fill="${w}" d="M${x} ${y}h4v1h-3v3h-1zM${x + 8} ${y}h4v4h-1v-3h-3zM${x} ${y + 6}h1v3h3v1h-4zM${x + 11} ${y + 6}h1v4h-4v-1h3z"/>`
+const cincin = (x: number, y: number) => `<path fill="#ffb03a" d="M${x + 4} ${y}h6v1h2v1h1v2h1v6h-1v2h-1v1h-2v1h-6v-1h-2v-1h-1v-2h-1v-6h1v-2h1v-1h2zM${x + 4} ${y + 1}h-1v1h-1v2h-1v6h1v2h1v1h1h6h1v-1h1v-2h1v-6h-1v-2h-1v-1h-1z" fill-rule="evenodd"/>`
+export const CARA: Partial<Record<MissionId, string[]>> = {
+  '3.5': CARA35, '4.1': CARA41,
+  '4.2': [svg(kotak(18, 4) + kapal(20, 7) + `<path fill="#f3e8da" d="M3 8h8v2h-8zM11 7h1v4h-1z"/>`), svg(jet(20, 7, '#ff9a5a') + kapal(4, 3) + kapal(3, 11) + `<path fill="#ff4326" d="M20 3h10v2h-10z"/>`), svg(cincin(10, 2) + jet(12, 6))],
+}

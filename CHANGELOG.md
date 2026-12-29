@@ -4,6 +4,13 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Misi 4.2 Tamu Tak Diundang
+- Amazon di atas lautan awan: tiga pos pengintai, penyergapan yang membekukan skuadron kedua, 90 detik melawan Cermin, lalu keluar menembus air terjun.
+- Selama penyergapan tiap kawan punya meter sendiri. Dua kawan terbungkus berarti gagal.
+- Cermin menghindari setiap misil dengan roll, dan cincinnya mengecil jauh lebih lambat.
+- Walet Damar dan Cermin masuk Hanggar.
+- 4.1: semburan uap sekarang benar-benar menyembur bergiliran, dan lampu gerbang padam sesudah dilewati.
+
 ### Misi 4.1 Mesin yang Berbisik: Fase 4 dibuka
 - Uji terbang Alap Damar di Islandia, di atas sungai lava di antara es: 26 gerbang uji dalam empat babak (lava lurus, semburan uap, celah es, lari terakhir).
 - Burner damar mengisi sendiri dan menarik jet ke samping. Tarikannya dibujuk dengan condong sedikit ke arahnya; melawan membuatnya hilang kendali. Tiga kali hilang kendali berarti gagal.

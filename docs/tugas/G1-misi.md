@@ -696,3 +696,10 @@ Uji: `tools/misi.cjs` bagian `damar`, `damarGagal`, `damarTamat`. Tangkapan laya
 Belum beres: cutscene pembuka dan penutup masih teks, menunggu sesi manga dan persetujuan. Halaman Fase 3 juga memuat Fase 4 (`diSini()` di `missions.ts`) selama ukurannya cukup. Belum diuji di HP sungguhan.
 
 Usul untuk sesi orkestrator: naskah menulis "siang", tetapi langitnya tetap amber sesuai aturan sampai 5.4; radio 4.1-09 dibunyikan di gerbang pertama babak uap.
+
+### Misi 4.2 Tamu Tak Diundang (2026-12-29)
+Pilot uji: semua kebiasaan wajar tamat di ketiga tingkat, sekitar 3,5 menit. Diam, tidak menembak, dan terbang setinggi mungkin tidak pernah tamat. Uji: `tepui`, `tepuiGagal`, `tepuiTamat`. Tangkapan layar: `docs/misi/4.2.webp`.
+
+Keputusan sendiri: kawan yang terbungkus di penyergapan lepas lagi sesudah musuh menyingkir, karena di penutup keempatnya hidup. Kena Cermin tidak pernah menggagalkan misi, sesuai "ia punya sepuluh kesempatan dan tidak mengambil satu pun".
+
+Untuk sesi Fase 5 dan 6: angka gerak rancangan ada di `grup.userData.gerak` sesudah `rakit()`, bukan di uniform yang dikirim.

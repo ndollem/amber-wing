@@ -693,3 +693,22 @@ Islandia, sungai lava di antara es, siang berawan amber. Pesawat: Alap Damar, ta
 **Radar:** satu titik tiap 5,2 detik burner, paling banyak 12. Tidak ada teks yang menjelaskannya; hanya Hana yang menghitung (4.1-10).
 
 Alamat uji: `?misi=4.1&langsung=1&dari=1` (2 = celah es, 3 = lari terakhir). Bekukan gambar: `&jarak=9000`, `&tarikan=0.7&sesudah=4000`, `&latih=2&detik=1`, `&hilang=1&pilot=lawan`, `&akhir=2`.
+
+### 4.2 Tamu Tak Diundang
+
+Amazon, fajar, di atas awan. Pesawat: Walet Damar. Kode di `src/story/m42/`: `sergap.ts` (aturan dan pilot uji), `tepui.ts`, `pemandangan.ts`, `main.ts`. Mengunci, misil, cincin, pengejar, dan gerak Cermin ada di `src/story/tempur.ts` dan `tempur-layar.ts`; misi tempur berikutnya memakai yang sama (kelas CSS `ms-lawan`).
+
+1. **Pos:** tiga pos di puncak tepui, satu per satu. Yang ketiga membuka sendiri dan ternyata kosong.
+2. **Penyergapan** (sesudah adegan 15 detik, bisa dilewati): tiga serangan, masing-masing mengejar kawan yang berbeda. Meter kawan naik selama ada pengejarnya. Dua kawan terbungkus: gagal. Kawan yang terbungkus lepas sesudah serangannya habis.
+3. **Cermin, 90 detik:** bergantian di belakang (menembak), di depan (bisa ditembak, selalu menghindar), dan terbang sejajar. Kena tidak menggagalkan misi, hanya melambatkan jet dan menghapus bintang ketiga.
+4. **Keluar:** celah di balik air terjun terbesar, bertanda.
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Misil untuk satu pos | 1 | 2 | 2 |
+| Detik sampai kawan terbungkus | 42 | 34 | 27 |
+| Cincin Cermin lebih lambat | 2 kali | 1,7 kali | 1,45 kali |
+
+**Bintang:** selesai; tidak ada kawan yang terbungkus; tidak pernah kena Cermin.
+
+Alamat uji: `?misi=4.2&langsung=1&dari=1` (penyergapan) atau `dari=2` (Cermin). Bekukan: `&sim=20`, atau `&tunggu=jebakan|balut|datang|cincin|depan|jajar|celah|selesai&lagi=2`.
