@@ -1,4 +1,5 @@
 // Perakitan: dunia, jet, misil, kamera, input, dan loop.
+import { DI_FASE6 } from './halaman'
 import * as THREE from 'three'
 import { startCanyon } from './canyon/main'
 import { HAZE_AT, MAP, SHADE } from './canyon/tune'
