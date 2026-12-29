@@ -672,7 +672,7 @@ Islandia, sungai lava di antara es, siang berawan amber. Pesawat: Alap Damar, ta
 
 **Tujuan:** lewati gerbang uji sambil burnernya menyala. Gerbang hanya membaca jet yang damarnya menyala, dan lampunya padam kalau terlalu lama. Terbang pelan, terbang di atas gerbang, atau melepas burner di gerbang tidak dihitung.
 
-**Tarikan:** selama burner menyala, mesinnya menarik jet ke kiri atau kanan. Condong sedikit ke arah yang sama (kotak hijau di meter) sampai penuh, lalu bawa pulang. Dibiarkan atau dilawan, Kendali habis dan jet berputar. Melepas burner juga menghentikan tarikan. Tiga kali hilang kendali: gagal.
+**Tarikan:** selama burner menyala, mesinnya menarik jet ke kiri atau kanan. Condong sedikit ke arah yang sama (kotak hijau di meter) sampai penuh, lalu bawa pulang. Dibiarkan atau dilawan, Kendali habis dan jet berputar. Melepas burner menghentikan tarikan, tetapi memotong Kendali (Kadet 0,2, Pilot 0,44, Ace 0,52) dan tarikan berikutnya lebih cepat dan kuat. Tiga kali hilang kendali: gagal.
 
 | Babak | Isi |
 |---|---|
@@ -699,14 +699,14 @@ Alamat uji: `?misi=4.1&langsung=1&dari=1` (2 = celah es, 3 = lari terakhir). Bek
 Amazon, fajar, di atas awan. Pesawat: Walet Damar. Kode di `src/story/m42/`: `sergap.ts` (aturan dan pilot uji), `tepui.ts`, `pemandangan.ts`, `main.ts`. Mengunci, misil, cincin, pengejar, dan gerak Cermin ada di `src/story/tempur.ts` dan `tempur-layar.ts`; misi tempur berikutnya memakai yang sama (kelas CSS `ms-lawan`).
 
 1. **Pos:** tiga pos di puncak tepui, satu per satu. Yang ketiga membuka sendiri dan ternyata kosong.
-2. **Penyergapan** (sesudah adegan 15 detik, bisa dilewati): tiga serangan, masing-masing mengejar kawan yang berbeda. Meter kawan naik selama ada pengejarnya. Dua kawan terbungkus: gagal. Kawan yang terbungkus lepas sesudah serangannya habis.
-3. **Cermin, 90 detik:** bergantian di belakang (menembak), di depan (bisa ditembak, selalu menghindar), dan terbang sejajar. Kena tidak menggagalkan misi, hanya melambatkan jet dan menghapus bintang ketiga.
+2. **Penyergapan** (sesudah adegan 15 detik, bisa dilewati): tiga serangan, masing-masing mengejar kawan yang berbeda. Meter kawan naik selama ada pengejarnya. Meter penuh: ia tersangkut damar sebagian, mundur, dan kembali sesudah serangannya habis. Dua kawan: gagal.
+3. **Cermin, 90 detik:** bergantian di belakang (menembak), di depan (bisa ditembak, selalu menghindar), dan terbang sejajar. Kena tidak menggagalkan misi, tetapi hitungannya mundur 8 detik dan bintang ketiga hilang.
 4. **Keluar:** celah di balik air terjun terbesar, bertanda.
 
 | | Kadet | Pilot | Ace |
 |---|---|---|---|
 | Misil untuk satu pos | 1 | 2 | 2 |
-| Detik sampai kawan terbungkus | 42 | 34 | 27 |
+| Detik sampai kawan tersangkut | 42 | 29 | 27 |
 | Cincin Cermin lebih lambat | 2 kali | 1,7 kali | 1,45 kali |
 
 **Bintang:** selesai; tidak ada kawan yang terbungkus; tidak pernah kena Cermin.

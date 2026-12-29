@@ -31,12 +31,12 @@ export function load(host: MissionHost): MissionStage | null {
 
   // --- HUD: kendali, gerbang, radar, meter tarikan, penanda gerbang, dan papan latihan
   const el = (tag: string, cls = '') => { const n = document.createElement(tag); n.className = cls; return n }, tulis = (n: Element, w: string) => { if (n.textContent !== w) n.textContent = w }, v = new THREE.Vector3(), eul = new THREE.Euler(0, 0, 0, 'YXZ')
-  const papan = el('div', 'ms-uji'), kJudul = el('b'), kBar = el('i'), kSisa = el('span'), pip = Array.from({ length: LEPAS_MAKS }, () => el('em')), gJudul = el('b'), gIsi = el('small'), radar = el('canvas', 'ms-radar') as HTMLCanvasElement; radar.width = radar.height = 39; kSisa.append(...pip); papan.append(kJudul, kSisa, kBar, gJudul, gIsi, radar)
+  const papan = el('div', 'ms-uji'), kJudul = el('b'), kBar = el('i'), kSisa = el('span'), pip = Array.from({ length: LEPAS_MAKS }, () => el('em')), gJudul = el('b'), gIsi = el('small'), radar = el('canvas', 'ms-radar') as HTMLCanvasElement; radar.width = radar.height = 39; kSisa.append(...pip); const sJudul = el('b'); papan.append(kJudul, el('u'), kBar, sJudul, kSisa, gJudul, gIsi, radar)
   const tarik = el('div', 'ms-tarik'), tTeks = el('b'), tBar = el('div'), tZona = el('i'), tJari = el('em'), tPanah = el('span'); tBar.append(tZona, tPanah, tJari); tarik.append(tTeks, tBar)
   const tanda = el('span', 'ms-mark maju ms-gerbang'), tNama = el('span'), tNyala = el('i'); tanda.append(tNama, tNyala)
   const ajar = el('div', 'ms-pandu'), aKe = el('small'), aJudul = el('b'), aIsi = el('span'), lewat = el('button') as HTMLButtonElement; ajar.append(aKe, aJudul, aIsi); lewat.type = 'button'; lewat.className = 'ms-lewatlatih'; lewat.hidden = ajar.hidden = true; lewat.addEventListener('click', () => { if (run.latih) { markSeen(LATIH); run.selesaiLatihan() } }, { signal }); const hitam = el('span', 'ms-black')
   $('ms-world').replaceChildren(tanda, tarik, papan, ajar, hitam); document.body.append(lewat)
-  const tulisSemua = () => { nama.textContent = t('m41.damar'); nama.classList.remove('kenal'); tulis(kJudul, t('m41.kendali')); tulis(gJudul, t('m41.gerbang')); tulis(lewat, t('m35.lewati')); pandu() }
+  const tulisSemua = () => { nama.textContent = t('m41.damar'); nama.classList.remove('kenal'); tulis(kJudul, t('m41.kendali')); tulis(gJudul, t('m41.gerbang')); tulis(sJudul, t('m41.sisa')); tulis(lewat, t('m35.lewati')); pandu() }
   signal.addEventListener('abort', () => { lewat.remove(); document.body.classList.remove('ms-sneak', 'ms-damar', 'ms-film'); water(0); radio.patient = false; nama.textContent = t('btn.roll') })
   const hud = $('ms-hud'), sisi = () => t(run.tarik && run.tarik.arah > 0 ? 'm41.kanan' : 'm41.kiri')
   function pandu() { const n = run.latih, on = mode === 'main' && n > 0; ajar.hidden = lewat.hidden = !on; if (!on) return; ajar.classList.toggle('beres', run.beres); tulis(aKe, t('m41.l', { n })); const k = n === 1 ? (run.beres ? 'l1ok' : 'l1') : run.beres ? (n === 2 ? 'l2ok' : 'l3ok') : run.tarik ? 'l2' : 'l2a', d = { ke: sisi() }; tulis(aJudul, t(`m41.${k}` as 'm41.l1', d)); tulis(aIsi, t(`m41.${k}s` as 'm41.l1s', d)) }
@@ -46,7 +46,8 @@ export function load(host: MissionHost): MissionStage | null {
     latih: n => { pandu(); beep(620, 0.12, 0.05, 780); if (n === 2) say(['4.1-08']) }, beres: () => { pandu(); beep(880, 0.14, 0.05, 1320); buzz(40) }, ulang: () => { gelapT = 1; rig.snap(); geser = 0 },
     siap: () => { markSeen(LATIH); pandu(); rig.snap(); gelapT = 0.6; geser = 0; msg(t('m41.mulai'), true, 4); beep(520, 0.2, 0.05, 1040); buzz([40, 40, 80]) },
     nyala: () => { say(['4.1-07']); flyby(); buzz([30, 30, 90]) },
-    tarik: () => { beep(240, 0.5, 0.05, 150); buzz([50, 30, 50]); pandu(); ajak++ },
+    lepasBurner: () => { beep(200, 0.4, 0.05, 120); buzz([60, 40, 60]); msg(t('m41.lepasBurner'), false, 1.6) },
+    tarik: () => { if (!run.latih) say(['4.1-08']); beep(240, 0.5, 0.05, 150); buzz([50, 30, 50]); pandu(); ajak++ },
     tenang: () => { beep(520, 0.16, 0.05, 1040); buzz(25); if (!run.latih && ajak < 7) msg(t('m41.pulang'), true, 1.3) }, melawan: () => { if (!run.latih) msg(t('m41.jangan', { ke: sisi() }), false, 1.8) },
     gerbang: (ok, i, telat) => { beep(ok ? 990 : 400, 0.09, 0.045, ok ? 1480 : 300); buzz(ok ? 18 : [30, 30, 30]); if (!ok) msg(t(telat ? 'm41.padam' : run.damar < 0.56 ? 'm41.tanpa' : 'm41.meleset'), false, 1.5); if (GERBANG[i].babak === 2) say(['4.1-09']) },
     lepas: n => { hurtSound(); boom('air', [run.f.pos.x, run.f.pos.y, run.f.pos.z]); rig.shake = 1; buzz([140, 50, 200]); msg(t('m41.lepas', { n, of: LEPAS_MAKS }), false, 2) }, pulih: () => { beep(440, 0.2, 0.05, 880) },
@@ -79,7 +80,7 @@ export function load(host: MissionHost): MissionStage | null {
     document.body.classList.toggle('ms-film', on && run.phase === 'selesai'); papan.hidden = !live; if (!live) ajar.hidden = lewat.hidden = true
     kBar.style.setProperty('--k', `${Math.round(100 - Math.min(1, run.goyah) * 100)}%`); kBar.classList.toggle('hot', run.goyah > 0.5); pip.forEach((n, i) => n.classList.toggle('on', i < LEPAS_MAKS - run.lepas)); const h = run.hitung(); tulis(gIsi, run.latih ? '-' : t('m41.hitung', { n: h.baca, perlu: h.perlu })); gIsi.classList.toggle('cukup', !run.latih && h.baca >= h.perlu); if (live) gambarRadar()
     const p = run.tarik, tampil = live && !!p && !p.selesai; tarik.hidden = !tampil; if (tampil) { const [a, b] = run.zona, d = p!.arah; tulis(tTeks, t('m41.condong', { ke: sisi() })); tarik.style.setProperty('--a', `${50 + (d > 0 ? a : -b) * 50}%`); tarik.style.setProperty('--w', `${(b - a) * 50}%`); tarik.style.setProperty('--isi', `${Math.round(p!.bujuk * 100)}%`); tJari.style.left = `${50 + run.stick * 50}%`; tulis(tPanah, d > 0 ? '▶' : '◀'); tPanah.style.left = d > 0 ? '96%' : '4%'; const x = run.stick * d; tarik.className = `ms-tarik ${x >= a && x <= b ? 'pas' : x < -0.2 ? 'lawan' : ''}` }
-    const g = GERBANG[run.berikut]; tanda.hidden = !live || !g || run.latih > 0 || g.s - run.s > 1900; if (!tanda.hidden) { const a = at(g!.s, g!.lat); tulis(tNama, run.nyala > 0 ? `${Math.max(0, Math.round((g!.s - run.s) / 10) * 10)} m` : t('m41.mati')); tanda.classList.toggle('mati', run.nyala <= 0); tNyala.style.setProperty('--k', `${Math.round((run.nyala / Math.max(0.1, run.penuh)) * 100)}%`); pin(tanda, v.set(a.x, 96, a.z), true, [190, 150]) }
+    const g = GERBANG[run.berikut]; tanda.hidden = !live || !g || run.latih > 0 || g.s - run.s > 1900; if (!tanda.hidden) { const a = at(g!.s, g!.lat); tulis(tNama, run.nyala > 0 ? `${Math.max(0, Math.round((g!.s - run.s) / 10) * 10)} m` : t('m41.mati')); tanda.classList.toggle('mati', run.nyala <= 0); tNyala.style.setProperty('--k', `${Math.round((run.nyala / Math.max(0.1, run.penuh)) * 100)}%`); pin(tanda, v.set(a.x, 50, a.z), true, [190, 150]) }
     hitam.style.opacity = gelapT.toFixed(2); rig!.draw(cold); if (live && run.latih === 1 && !run.beres) $('fire').className = 'now'; void f
   }
   function begin(quick: boolean, from = 0, latihan = false) {
@@ -88,7 +89,7 @@ export function load(host: MissionHost): MissionStage | null {
   }
   const api: MissionStage = {
     idle() { mode = 'latar'; water(0); rig.paused = false; hud.classList.remove('on'); rig.clear(); run.reset(savedLevel()); out = 0; pandu(); papan.hidden = tarik.hidden = tanda.hidden = true; hitam.style.opacity = '0'; jet.group.visible = true; rig.snap(); rig.orbit(0, run.f.pos.y - 6) },
-    start: (_, quick, from) => begin(quick, num('dari', 0), from === -1 || q.has('latihan') || (!quick && !q.has('langsung') && !seen(LATIH))), retry: () => begin(true, run.checkpoint), pause(on) { rig.paused = on; lewat.hidden = on || !run.latih; if (on) water(0) },
+    start: (_, quick, from) => begin(quick, num('dari', 0), from === -1 || q.has('latihan') || (!quick && !q.has('langsung') && !seen(LATIH))), retry: () => begin(true, run.checkpoint), pause(on) { rig.paused = on; if (!on) run.maaf(); lewat.hidden = on || !run.latih; if (on) water(0) },
   }
   const bot = (name: string | null) => makePilot(run, HABITS[name ?? 'biasa'] ?? HABITS.biasa)
   let auto: ReturnType<typeof bot> | null = null

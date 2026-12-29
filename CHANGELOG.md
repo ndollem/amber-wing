@@ -4,6 +4,12 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### 4.1 dan 4.2 sesudah ulasan
+- 4.1: melepas Damar saat jet menarik sekarang memotong Kendali, dan tarikan berikutnya datang lebih cepat dan lebih kuat. Dulu itu cara termudah menamatkan misi.
+- 4.1: panel berlabel Kendali, Sisa, dan Terbaca. Tombolnya bergambar api, penanda gerbang turun ke tengah lubang, jeda tidak lagi menghapus bintang ketiga, dan misi berhenti begitu gerbang yang perlu tidak mungkin tercapai.
+- 4.2: hitungan 90 detik mundur 8 detik tiap kena Cermin, jadi babaknya tidak bisa ditonton saja.
+- 4.2: kawan yang meternya penuh tersangkut damar dan mundur, lalu kembali. Bintangnya disembunyikan sampai tamat supaya kejutannya utuh. Pilot dan Ace lebih berat.
+
 ### Misi 4.3 Cermin
 - Duel satu lawan satu di padang garam. Langitnya terpantul utuh, dan kedua jet punya bayangan cermin di bawahnya.
 - Ia menirukan gerakan pemain setengah detik kemudian. Roll dulu, lalu tembak saat ia ikut berputar, adalah satu-satunya cara mengenai sayapnya.
