@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Misi 4.1: lima panel dirapikan. Inti 4 dari kamera yang lebih tinggi, roda jet dan inti yang lebih terang di Lencana 1, warna kulit Zainab di Lencana 3 sama dengan Lencana 5, roda yang lebih kecil di Senandung 2, dan cahaya amber tanpa bentuk jet di Senandung 3. Perbandingannya di `manga/fase-4/4.1/banding-rapikan.png`.
 - Misi 4.1: panel 3 halaman Lencana memakai gambar Zainab yang baru dari CX (`manga/fase-4/4.1/tambalan-zainab.png`), dengan ekor Alap Damar dari model 3D di kanan Bayu. Gelang Zainab, alat penerjemah Bayu, dan sarung tangannya dibetulkan lewat kode.
 - Misi 4.1: Alap Damar di enam panel diganti gambar dari model 3D yang disetujui (`manga/fase-4/4.1/perbaiki.py`, cara membuatnya di `manga/fase-4/4.1/3d/README.md`). Pekerja yang sekecil anak-anak di Inti 1 dan bayangan seperti kumis di Sekar (Lencana 1) dihapus. Belum digerakkan. Perbandingannya di `manga/fase-4/4.1/banding-3d-*.png`.
 - Misi 4.1: teks CX untuk tiga halaman manga, 27 panel (`manga/fase-4/4.1/KIRIM-KE-CX.txt`), dengan acuan Alap Damar dan hanggar di `manga/acuan/fase-4/`. Kilasan prolog memakai panel yang sudah ada.
