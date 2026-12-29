@@ -1,0 +1,90 @@
+{
+ "pembuka-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Stiff and careful. The first quoted lines are official with an unsteady breath behind them. The last one is gentle and respectful. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Terdengar bunyi tongkat di lantai besi. Marsekal Adiwangsa, ayah Raka. <short pause> Ia cuma melihat satu hal. Lencana di dada Bayu. <short pause> \"Saya pengawas program ini untuk Direktorat.\" <short pause> \"...Lencana itu. Dari mana kamu mendapatkannya?\" <short pause> \"Raka yang titip, Marsekal. Kalau Marsekal mau menyimpannya...\"",
+  "token_masuk": 92,
+  "token_audio": 589,
+  "usd": 0.00358,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00358
+ },
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Brisk and factual, a little curious, with a dry smile on the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sesudah Lumbung jatuh, dunia yakin perang ini bisa dimenangkan. <short pause> Dari bangkainya, Direktorat mengangkat sebuah inti amber. Sebesar tong. Dan masih menyala. <short pause> Di Islandia, inti itu dipasang di sebuah jet. Dua pilot sudah mencobanya. Dua-duanya sekarang digips. <short pause> Hari ini, giliran Bayu.",
+  "token_masuk": 83,
+  "token_audio": 551,
+  "usd": 0.003348,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003348
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Hushed and curious. The first quoted line is delighted, the last quoted line is flat and unimpressed. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sekar menempelkan telinganya ke inti itu. <short pause> \"Ssst. Dengar, deh. Dia bunyi. Pelan banget, kayak orang ramai ngobrol di rumah sebelah.\" <short pause> Cole ikut menempelkan telinganya, lalu menggeleng. <short pause> \"Itu mesin, Jarum. Mesin ya berdengung.\"",
+  "token_masuk": 79,
+  "token_audio": 428,
+  "usd": 0.002608,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002608
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Slow, quiet wonder with something wrong underneath. The quoted line is calm and certain. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu mendekat. Ia belum menyentuh apa-apa. <short pause> Inti itu menyala lebih terang. Jarum-jarum di panelnya, yang sejak tadi gemetar, mendadak tenang. <short pause> Zainab memperhatikannya. <short pause> \"Mesin itu cuma mau mendengarkan kamu.\"",
+  "token_masuk": 72,
+  "token_audio": 556,
+  "usd": 0.003372,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003372
+ },
+ "pembuka-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Held back and quiet. The quoted lines are curt, hiding hurt. Weight on what is left unsaid. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Tangan Marsekal terangkat, separuh jalan. Lalu kembali menggenggam tongkatnya. <short pause> \"Tidak. Dia tahu apa yang dia lakukan.\" <short pause> \"Pakai yang benar. Itu miring.\" <short pause> Di pintu ia berhenti, seolah masih ada yang mau ia katakan. <short pause> Tidak jadi.",
+  "token_masuk": 76,
+  "token_audio": 479,
+  "usd": 0.002912,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002912
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm and tired, quietly content, late at night. Clear, never drowsy. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Uji terbang itu berhasil. Cuma Bayu yang sanggup menjinakkan mesinnya. <short pause> Malamnya, semua orang sudah tidur. Bayu bersandar di roda jetnya, di dekat cahaya yang redup itu.",
+  "token_masuk": 50,
+  "token_audio": 379,
+  "usd": 0.002299,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002299
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Very close and quiet, listening between the sentences. The last ones bring a chill of wonder. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Dari dalam dengung inti itu, jauh sekali, muncul beberapa nada. <long pause> Tanpa sadar, Bayu meneruskan nada berikutnya. <short pause> Dan inti itu menjawab. Dengan nada sesudahnya.",
+  "token_masuk": 46,
+  "token_audio": 313,
+  "usd": 0.001901,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001901
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A low, hushed speaking voice, voiced and clear, not a breathy whisper. The quoted line is full of wonder. Then quiet and simple, ending on an open question. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "\"Kok kamu tahu lagu ini...?\" <long pause> Lagu keroncong itu. Empat belas tahun ia menanyakannya ke semua orang. Tidak ada yang pernah mengenalnya. <short pause> Dari mana sebuah mesin tahu lagu itu?",
+  "token_masuk": 51,
+  "token_audio": 352,
+  "usd": 0.002138,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.00424
+ }
+}
