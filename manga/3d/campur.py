@@ -33,7 +33,7 @@ class Campur:
             for k in ks:
                 n = s.kode[k]; x0, y0, x1, y1 = s.letak[n][1]; m = lp.poli(UK, s.BENTUK[k]); q = np.zeros_like(a)
                 if n in s.susun3: im = s.tumpuk(n)
-                else: im = np.array(Image.open(f'{G3}/{n}-0.png').convert('RGB'))
+                else: im = np.array(Image.open(sorted(glob.glob(f'{G3}/{n}-*.png'))[0]).convert('RGB'))
                 q[y0:y1, x0:x1] = im; g = lp.gemuk(m, 5) & ~m; a[m] = q[m]; a[g] = (16, 14, 44)
             Image.fromarray(a).save(f'{s.L}/halaman-{h}.png'); Image.fromarray(a).save(f'{s.D}/halaman-{h}.png')
         f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 20)
@@ -72,6 +72,13 @@ class Campur:
             K = [(0, dict(a=0))]
             for t0, t1 in nyala(i, urutan(n, bolak), laju, lama): K += [(round(t0 - .002, 3), dict(a=0, lengkung='lurus')), (round(t0, 3), dict(a=1, lengkung='lurus')), (round(t1 + .008, 3), dict(a=1, lengkung='lurus')), (round(t1 + .01, 3), dict(a=0, lengkung='lurus'))]
             if len(K) > 1: out.append(Lp(f'b{i}', 0, kunci=kt(*K)))
+        return out
+    def sekali(s, k, laju, t0=0.):
+        """bingkai diputar satu kali mulai t0, lalu berhenti di bingkai terakhir"""
+        n = len(glob.glob(f'{G3}/{s.kode[k[:2]]}-*.png')) if G3 else len(glob.glob(f'{s.L}/{k[:2]}-L-b*.png')) + 1; out = [Lt(mundur=S0)]
+        for i in range(1, n):
+            a, z = round(t0 + i / laju, 3), round(t0 + (i + 1) / laju + .01, 3) if i < n - 1 else 999
+            if a < s.A[k]: out.append(Lp(f'b{i}', 0, kunci=kt((0, dict(a=int(a <= 0))), *([(round(a - .002, 3), dict(a=0, lengkung='lurus')), (a, dict(a=1, lengkung='lurus'))] if a > 0 else []), *([(z, dict(a=1, lengkung='lurus')), (round(z + .002, 3), dict(a=0, lengkung='lurus'))] if z < 900 else []))))
         return out
     def geser(s, k, x0, x1, y=0.): return kt((0, dict(x=x0, y=0)), (s.A[k], dict(x=x1, y=y, lengkung='lurus')))
     def tulis(s, H):

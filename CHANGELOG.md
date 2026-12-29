@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Misi 4.5: dua belas panel 3D (penjara gurun, pelarian, Pipit tua, pantai) digerakkan dengan narasi final. Panel CX menyusul. Belum disetujui.
 - Misi 4.4: tujuh panel 3D (lembah balon Kapadokia, sidang di aula batu, ujung tongkat Marsekal) digerakkan dengan narasi final. Panel CX menyusul. Belum disetujui.
 - Misi 4.3: sebelas panel 3D (padang garam, kapal Cermin, ruangan Marsekal) digerakkan dengan narasi final. Panel CX menyusul. Belum disetujui.
 - Misi 4.2: sepuluh panel 3D (gua, pos di tebing, hutan, ranjang, kursi kosong, dan lainnya) digerakkan dengan narasi final. Panel tokoh dari dekat masih kotak penanda sampai gambar CX datang. Belum disetujui.
