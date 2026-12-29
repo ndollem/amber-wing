@@ -46,11 +46,15 @@ def _tulis():
         for w,(b,s) in sorted(U.items()):
             for i,p in enumerate(b+s): n=w if i==0 else f'{w}({i+1})';f.write(f'{n} {p}\n');DAF[n]=(p,i<len(b))
 _tulis()
+TAHUN={'1961':('nineteen sixty one','seribu sembilan ratus enam puluh satu'),'2047':('twenty forty seven','dua ribu empat puluh tujuh')}  # angka di naskah dibaca sebagai kata
+def angka(t,b):
+    for k,v in TAHUN.items(): t=t.replace(k,v[b])
+    return t
 def bersih(t): return [w for w in (re.sub(r"^'+|'+$",'',w) for w in kata(t)) if w]
 def selaras(wav,teks):
     """[(kata, mulai, selesai, ucapan)]"""
     d=Decoder(hmm=MP+'en-us',dict=KAMUS,lm=None,loglevel='FATAL',beam=1e-80,wbeam=1e-60,pbeam=1e-80)
-    W=bersih(teks);kurang=[w for w in W if w not in U and w not in ADA]
+    W=bersih(angka(teks,0));kurang=[w for w in W if w not in U and w not in ADA]
     if kurang: raise KeyError(kurang)
     d.set_align_text(' '.join(W))
     x=subprocess.run(['ffmpeg','-v','error','-i',wav,'-af','apad=pad_dur=0.4','-f','s16le','-ac','1','-ar','16000','-'],capture_output=True,check=True).stdout
@@ -79,7 +83,7 @@ def bunyi_id(w):
     return list(dict.fromkeys(V))
 def selaras_id(wav,teks):
     """seperti selaras, untuk bahasa Indonesia"""
-    W=[w for w in (re.sub(r"[^a-z]",'',w) for w in kata(teks)) if w];f=tempfile.mktemp('.dict');peta={}
+    W=[w for w in (re.sub(r"[^a-z]",'',w) for w in kata(angka(teks,1))) if w];f=tempfile.mktemp('.dict');peta={}
     with open(f,'w') as g:
         for w in sorted(set(W)):
             for i,p in enumerate(bunyi_id(w)): n=w if i==0 else f'{w}({i+1})';g.write(f'{n} {p}\n');peta[n]=(p,p not in SALAH_ID.get(w,[]))
