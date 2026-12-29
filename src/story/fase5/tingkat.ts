@@ -22,7 +22,7 @@ export const ES: Record<Level, Es> = {
 }
 
 /** 5.2, sama di kedua front. isi = detik per misil, kerucut = sudut bidik (rad), jeda = detik antar tembakan, beruntun = peluang tembakan ganda */
-const TEMPUR = { kadet: { hp: 5, pulih: 14, isi: 2.6, kunci: 0.5, kerucut: 0.3, jeda: 6, beruntun: 0 }, pilot: { hp: 5, pulih: 20, isi: 3, kunci: 0.6, kerucut: 0.25, jeda: 4.8, beruntun: 0.25 }, ace: { hp: 4, pulih: 26, isi: 3.3, kunci: 0.65, kerucut: 0.22, jeda: 3.9, beruntun: 0.5 } }
+const TEMPUR = { kadet: { hp: 5, pulih: 24, isi: 2.6, kunci: 0.5, kerucut: 0.3, jeda: 6, beruntun: 0 }, pilot: { hp: 5, pulih: 20, isi: 3, kunci: 0.6, kerucut: 0.25, jeda: 4.8, beruntun: 0.25 }, ace: { hp: 4, pulih: 26, isi: 3.3, kunci: 0.65, kerucut: 0.22, jeda: 3.9, beruntun: 0.5 } }
 /** Tembok Besar. gelombang = [menara, pembungkus, pengejar]; harm = bagian menara yang terbungkus tiap detik per kapal; rambat = detik damar merambat sampai gerbang tengah; akar = misil per akar; tiba = detik kapal besar sampai di gerbang; dekat = jarak menaruh suar di punggungnya (m); ganti = detik di dekat menara sampai regu Togar menembak pengejar */
 export const TEMBOK: Record<Level, (typeof TEMPUR)['kadet'] & { gelombang: [number, number, number][][]; harm: number; rambat: number; akar: number; tiba: number; dekat: number; ganti: number }> = {
   kadet: { ...TEMPUR.kadet, gelombang: [[[1, 2, 0]], [[2, 2, 1]], [[3, 2, 1], [1, 1, 0]]], harm: 0.022, rambat: 120, akar: 1, tiba: 105, dekat: 130, ganti: 1.4 },
@@ -45,7 +45,7 @@ export const NAIK: Record<Level, { inti: number; pulih: number; licin: [number, 
 
 /** 5.4. hati = kena sampai gugur; kena = misil yang harus mengenai Cermin di tiap putaran; buka = detik ia terbuka di tiap putaran; beruntun = cincin tiap serangan di putaran 1 dan 3; sela = detik di antara cincin beruntun; terjang = detik garisnya menyala sebelum ia menerjang; jeda = detik antar serangan. Sisanya untuk tempur.ts */
 export const JANTUNG54: Record<Level, { hati: number; kena: [number, number, number]; buka: [number, number, number]; beruntun: [number, number]; sela: number; terjang: number; jeda: number; early: number; late: number; eta: number; cue: boolean; rest: number; cone: number; lock: number; reload: number }> = {
-  kadet: { ...CINCIN.kadet, hati: 6, kena: [2, 2, 3], buka: [4.2, 2.3, 3.8], beruntun: [1, 1], sela: 0.9, terjang: 1.9, jeda: 2.4, rest: 5, cone: 0.36, lock: 0.4, reload: 2.2 },
-  pilot: { ...CINCIN.pilot, hati: 5, kena: [2, 2, 3], buka: [3.2, 1.8, 2.9], beruntun: [1, 2], sela: 0.75, terjang: 1.55, jeda: 1.7, rest: 4, cone: 0.3, lock: 0.5, reload: 2.6 },
-  ace: { ...CINCIN.ace, hati: 4, kena: [2, 3, 3], buka: [2.7, 1.55, 2.4], beruntun: [2, 3], sela: 0.65, terjang: 1.35, jeda: 1.2, rest: 3.3, cone: 0.26, lock: 0.55, reload: 3 },
+  kadet: { ...CINCIN.kadet, hati: 6, kena: [2, 3, 3], buka: [4.2, 2.3, 3.8], beruntun: [1, 1], sela: 0.9, terjang: 1.9, jeda: 2.4, rest: 5, cone: 0.36, lock: 0.4, reload: 2.2 },
+  pilot: { ...CINCIN.pilot, hati: 5, kena: [2, 4, 3], buka: [3.2, 1.8, 2.9], beruntun: [1, 2], sela: 0.75, terjang: 1.55, jeda: 1.7, rest: 4, cone: 0.3, lock: 0.5, reload: 2.6 },
+  ace: { ...CINCIN.ace, hati: 4, kena: [2, 5, 3], buka: [2.7, 1.55, 2.4], beruntun: [2, 3], sela: 0.65, terjang: 1.35, jeda: 1.2, rest: 3.3, cone: 0.26, lock: 0.55, reload: 3 },
 }

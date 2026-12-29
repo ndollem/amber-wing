@@ -13,6 +13,7 @@ export const BESAR = 1.6 /** semuanya jauh di atas laut, supaya medan tidak pern
 /** lorong: panjangnya, besar gambarnya, dan jari-jari tempat jet boleh terbang */ export const LORONG = { panjang: 6900, besar: 1.7, ruas: 102, bebas: 92, pintu: [1500, 3050, 4650, 6200] }
 /** ruang bulat: pusat, jari-jari dinding, jari-jari Jantung dengan kelopaknya */ export const PUSAT = new THREE.Vector3(0, Y, -9000), RUANG_R = 1176, JANTUNG_R = 150
 /** detik tiap adegan */ export const LAMA = { masuk: 5.2, benteng: 6, tembak: 2.6, jatuh: 6.4, retak: 5.6, langit: 19 }
+/** detik di babak C sebelum Misil bisa ditekan: satu salam penuh, supaya tembakan sisa duel tidak lepas sendiri */ export const SIAP = 4.4
 /** ia menirukan sekian detik sesudah pemain */ export const TIRU = 0.5
 export interface Penjaga { id: number; a: number; x: number; y: number; padam: number }
 export interface Roket { a: number; u: number; w: number; t: number; ke: Penjaga | null }
@@ -76,7 +77,7 @@ export class Jantung {
   fire(): boolean {
     if (this.phase === 'lorong') { if (this.ammo <= 0 || this.gap > 0) return false; this.ammo--; this.gap = 0.3; this.roket.push({ a: this.maju + 6, u: this.u, w: this.w - 3, t: 0, ke: this.kunci >= 1 ? this.incar : null }); return true }
     if (this.phase === 'duel') return this.T.fire()
-    if (this.phase === 'diam' && this.t > 0.8) { this.phase = 'tembak'; this.t = 0; this.misil.copy(this.f.pos); this.on.lepas?.(); return true } return false
+    if (this.phase === 'diam' && this.t > SIAP) { this.phase = 'tembak'; this.t = 0; this.misil.copy(this.f.pos); this.on.lepas?.(); return true } return false
   }
   roll() { if (!this.f.roll()) return false; if (this.phase === 'duel') { this.rollAt = this.jam; this.T.rolled() } return true }
   /** dinding dan Jantung tidak pernah tertabrak: kendalinya dibelokkan pelan-pelan, makin dekat makin kuat */
@@ -98,7 +99,7 @@ export class Jantung {
     this.dalam(e.pos, 1100, JANTUNG_R + 50)
     if (P === 'jeda') { if (this.pt <= 0) this.serang(tiru ? 1 : tune.beruntun[this.putaran === 1 ? 0 : 1]) }
     else if (P === 'serang') { if (T.shot?.live) return; if ((this.sisa -= dt) > 0) return; if (this.antre > 0) { this.lepasCahaya(); return }
-      if (tiru) this.ke('jeda', tune.jeda + 1); else if (this.putaran === 3 && this.giliran++ % 2 === 0) { this.ke('siap', tune.terjang); this.bidikTerjang() } else if (this.lolos || this.latih) this.buka(); else this.ke('jeda', tune.jeda) }
+      if (tiru) this.ke('jeda', tune.jeda * 0.8); else if (this.putaran === 3 && this.giliran++ % 2 === 0) { this.ke('siap', tune.terjang); this.bidikTerjang() } else if (this.lolos || this.latih) this.buka(); else this.ke('jeda', tune.jeda) }
     else if (P === 'buka') { if (this.latih !== 2 && this.pt <= 0) this.ke('jeda', tune.jeda) } else if (P === 'lewat' && this.pt <= 0) this.ke('jeda', tune.jeda)
   }
   private buka() { this.ke('buka', this.tune.buka[this.putaran - 1] + (this.putaran === 3 ? 1.1 : 0)); this.e.lengah = true; this.on.buka?.() }
@@ -136,7 +137,7 @@ export function makePilot(g: Jantung, h: Habit, act: { roll(): void; fire(): voi
   return (dt: number): Input => {
     t += dt; tunggu -= dt; const { f, T, e } = g, o = { ...nol }; if (h.diam) return o; const goyang = (k: number) => h.shake * Math.sin(t * k + seed) * Math.sin(t * k * 0.4 + seed * 2)
     if (g.phase === 'lorong') { o.x = clamp(-g.u / 60 + goyang(1.3) + 0.4 * Math.sin(t * 0.7), -1, 1); o.y = clamp(g.w / 60 + goyang(1.7), -1, 1); if (galak) { o.x = clamp((62 - g.u) / 30, -1, 1) + 0.5; o.y = clamp((g.w + 5) / 40, -1, 1) } if ((galak || h.tembak === 'liar') && g.kunci >= 1 && tunggu < 0) { act.fire(); tunggu = 1 } return o }
-    if (g.phase === 'diam') { if (g.t > 3 && h.tembak !== 'tidak') act.fire(); return o } if (g.phase !== 'duel') return o
+    if (g.phase === 'diam') { if (g.t > 5 && h.tembak !== 'tidak') act.fire(); return o } if (g.phase !== 'duel') return o
     const s = T.shot; if (s?.live && s !== dulu) when = h.at + (rnd() - 0.5) * h.spread; dulu = s?.live ? s : null; if (s?.live && h.at > 0 && s.tti < when && !f.rollWait) act.roll()
     v.subVectors(e.pos, f.pos); const yaw = wrap(Math.atan2(-v.x, -v.z) - f.yaw), d = v.length(); if (Math.abs(yaw) < 1.7) { o.x = clamp(-yaw * 2.4 + goyang(1.3), -1, 1); o.y = clamp((f.pitch - Math.asin(clamp(v.y / d, -1, 1))) * 3 + goyang(1.7), -1, 1) } else { o.x = goyang(1.1); o.y = goyang(0.9) }
     if (g.pola === 'siap' && g.tune.terjang - g.pt > h.lag) { o.x = seed % 2 ? 1 : -1; o.y = -0.6 }

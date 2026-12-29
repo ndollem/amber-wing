@@ -826,7 +826,7 @@ Amber Wing naik bersama armada gabungan. Aturan di `src/story/m53/naik.ts`, gamb
 - **Latihan**: menggeser letak jet, menembak pengejar Zainab, dan satu cahaya yang lambat. Tidak merusak apa pun.
 - **Badai** (46 detik): garis petir berkedip 1,6 detik sebelum menyambar, separuhnya di tempat jet akan berada. Angin mendorong sejak detik 24.
 - **Lautan awan** (50 detik): musiknya dimainkan penuh. **Batas udara** (44 detik): kendali licin, suara mesin menipis, pecahan es melayang.
-- **Kawan dikejar**: Zainab, Hana, yang selamat dari 5.2 (Togar atau Laras), lalu Cole. Tidak ditolong = tertinggal di bawah dan bintangnya hilang, tetapi bukan kegagalan.
+- **Kawan dikejar**: Zainab, Hana, yang selamat dari 5.2 (Togar atau Laras), lalu Cole. Tidak ditolong = tertinggal dan bintangnya hilang, tetapi bukan kegagalan; ia menyusul sampai ke depan perisai.
 - **Perisai**: tahan jet di dalam simpul segi enam yang bergerak sampai pintunya terbuka. Yang selamat dari 5.2 tinggal di bawah; yang lewat hanya berempat.
 - **Titik ulang** di tiap lapis dan di depan perisai.
 
@@ -845,7 +845,7 @@ Amber Wing di dalam kapal utama. Aturan di `src/story/m54/jantung.ts`, angka di 
 | | Kadet | Pilot | Ace |
 |---|---|---|---|
 | Kena sampai gugur | 6 | 5 | 4 |
-| Misil yang harus mengenai Cermin di putaran 1, 2, 3 | 2, 2, 3 | 2, 2, 3 | 2, 3, 3 |
+| Misil yang harus mengenai Cermin di putaran 1, 2, 3 | 2, 3, 3 | 2, 4, 3 | 2, 5, 3 |
 | Detik ia terbuka di putaran 1, 2, 3 | 4,2, 2,3, 3,8 | 3,2, 1,8, 2,9 | 2,7, 1,55, 2,4 |
 | Cincin beruntun di putaran 1 dan 3 | 1, 1 | 1, 2 | 2, 3 |
 | Detik garis terjangan menyala | 1,9 | 1,55 | 1,35 |
@@ -856,15 +856,15 @@ Amber Wing di dalam kapal utama. Aturan di `src/story/m54/jantung.ts`, angka di 
   - Putaran 1: ia menyerang dari depan. Cincin yang dihindari membuatnya terbuka.
   - Putaran 2: ia menirukan belokan dan Roll pemain setengah detik kemudian. Sesudah menirukan Roll, ia terbuka.
   - Putaran 3: ia di belakang pemain dengan cincin beruntun, bergantian dengan terjangan di garis yang menyala. Lolos dari terjangan membuatnya terbuka.
-- **Babak C**: cincin yang tidak mengecil, salam kiri, kanan, kiri, dan tombol Misil. Tidak ada batas waktu. Kalimat radionya keluar di detik 6, 17, dan 27.
+- **Babak C**: cincin yang tidak mengecil, salam kiri, kanan, kiri, dan tombol Misil. Tombolnya baru bisa ditekan sesudah satu salam penuh (4,4 detik), supaya tembakan sisa duel tidak terlepas. Tidak ada batas waktu. Kalimat radionya keluar di detik 6, 17, dan 27.
 - **Akhir**: `pilih('5.4', { biru: true, lembut })`; `lembut` = tidak menembak satu pun penjaga. Dari situ layar judul memakai tema `biru`.
 - **Titik ulang** di tiap putaran. **Bintang** (disembunyikan sampai tamat): tamat, tidak menembak siapa pun di lorong, kena paling banyak tiga kali.
 
 | Pilot uji (tamat, rata-rata gagal) | Kadet | Pilot | Ace |
 |---|---|---|---|
 | Rapi, biasa | 8/8, 0 | 8/8, 0 | 8/8, 0,1 |
-| Jempol: 0,45 detik terlambat | 8/8, 0 | 8/8, 0 | 3/8, 3 |
-| Kikuk: 0,7 detik terlambat | 8/8, 0 | 8/8, 0,9 | 0/8 |
+| Jempol: 0,45 detik terlambat | 8/8, 0 | 8/8, 0 | 2/8, 3,1 |
+| Kikuk: 0,7 detik terlambat | 8/8, 0 | 6/8, 1,8 | 0/8 |
 | Menembak terus, tidak menembak, diam | 0/8 | 0/8 | 0/8 |
 
 Uji: `node tools/uji-fase5.mjs 5.4`. Gambar beku: `?misi=5.4&langsung=1&dari=0..4&fase=duel&pada=3`, atau `&kredit=20` untuk detik ke-20 kreditnya.

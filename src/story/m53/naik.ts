@@ -16,7 +16,7 @@ export const FROM: Fase[] = ['badai', 'lautan', 'batas', 'pintu']
 export const AWAN = 620, LAJU = 170, BATAS = { u: 150, w: 86 }, YAW = Math.atan2(0.42, 0.78)
 const FX = -Math.sin(YAW), FZ = -Math.cos(YAW), RX = Math.cos(YAW), RZ = -Math.sin(YAW)
 /** kawan dalam barisan: di depan, ke kanan, ke atas */ export const BARIS: Record<Kawan53, [number, number, number]> = { zainab: [175, -78, 16], cole: [215, -128, 34], hana: [250, 40, 46], togar: [120, 92, 8], laras: [150, 118, -6] }
-export interface Teman { siapa: Kawan53; a: number; u: number; w: number; /** detik tersisa selama dikejar */ sisa: number; dikejar: boolean; tertinggal: number }
+export interface Teman { siapa: Kawan53; a: number; u: number; w: number; /** detik tersisa selama dikejar */ sisa: number; dikejar: boolean; tertinggal: number; /** pernah tertinggal: bintangnya hilang walaupun ia menyusul */ pernah?: boolean }
 export interface Musuh { id: number; a: number; u: number; w: number; vu: number; vw: number; ke: Teman | null; t: number; fase: number; jatuh: number; pergi: number }
 export interface Petir { u: number; t: number; hit: boolean; lewat: boolean }
 export interface Serpih { id: number; a: number; u: number; w: number; r: number; hit: boolean; putar: number }
@@ -28,22 +28,22 @@ export class Naik {
   u = 0; w = 0; vu = 0; vw = 0; maju = 0; /** tinggi garis tengah koridor (m di dunia) */ tinggi = 150; /** 0..1 makin licin dan makin sunyi */ licin = 0; dorong = 0
   inti = 5; safe = 0; hits = 0; dodged = 0; downed = 0
   teman: Teman[] = []; musuh: Musuh[] = []; petir: Petir[] = []; serpih: Serpih[] = []; misil: Misil[] = []; cahaya = new Cahaya(); ammo = 4; reload = 0; incar: Musuh | null = null; kunci = 0
-  /** simpul perisai: letaknya, meteran 0..1, dan jet di dalamnya */ su = 0; sw = 0; tahan = 0; dalam = false
+  /** simpul perisai: letaknya, meteran 0..1, dan jet di dalamnya */ su = 0; sw = 0; tahan = 0; /** detik paling lama pintunya menunggu kalimat radio selesai */ tungguKata = 0; dalam = false
   latih = 0; beres = 0; private dua = 0; private jam = 0; private seq = 0; private rnd = rng(53); private told = new Set<string>(); private petirT = 2; private serpihT = 1; private tembakT = 6; private heal = 0; private gap = 0
-  on: { petir?(p: Petir): void; sambar?(p: Petir): void; kejar?(t: Teman): void; selamat?(t: Teman): void; tertinggal?(t: Teman): void; lapis?(n: number): void; tembusAwan?(): void; pintu?(): void; terbuka?(): void; luar?(): void; selesai?(): void; lepas?(): void; hit?(): void; tembak?(): void; dodge?(): void; luncur?(): void; jatuh?(m: Musuh): void; latih?(n: number): void; beres?(): void; licin?(): void; musik?(): void } = {}
+  on: { susul?(n: number): void; petir?(p: Petir): void; sambar?(p: Petir): void; kejar?(t: Teman): void; selamat?(t: Teman): void; tertinggal?(t: Teman): void; lapis?(n: number): void; tembusAwan?(): void; pintu?(): void; terbuka?(): void; luar?(): void; selesai?(): void; lepas?(): void; hit?(): void; tembak?(): void; dodge?(): void; luncur?(): void; jatuh?(m: Musuh): void; latih?(n: number): void; beres?(): void; licin?(): void; musik?(): void } = {}
   constructor(public level: Level, public front: Front = 'tembok') { this.reset() }
   get tune() { return NAIK[this.level] }
   get ring() { return CINCIN[this.level] }
   get now() { return this.cahaya.now(this.ring) }
   get hidup() { return FROM.includes(this.phase) }
   get penyintas(): Kawan53 { return this.front === 'tembok' ? 'togar' : 'laras' }
-  get lengkap() { return this.teman.every(k => !k.tertinggal) }
+  get lengkap() { return this.teman.every(k => !k.pernah) }
   get dikejar() { return this.teman.find(k => k.dikejar) ?? null }
   /** ketinggian untuk layar (km) */ get km() { const d = this.t; return this.phase === 'badai' ? lerp(0.2, 9, d / LAMA.badai) : this.phase === 'lautan' ? lerp(9, 24, d / LAMA.lautan) : this.phase === 'batas' ? lerp(24, 61, d / LAMA.batas) : 61 + Math.min(9, d * 0.8) }
   private once(k: string) { if (this.told.has(k)) return false; this.told.add(k); return true }
 
   reset(level = this.level, from = 0) {
-    this.level = level; const T = this.tune; if (!from) { this.time = this.hits = this.dodged = this.downed = 0; this.teman = (['zainab', 'cole', 'hana', this.penyintas] as Kawan53[]).map(siapa => ({ siapa, a: BARIS[siapa][0], u: BARIS[siapa][1], w: BARIS[siapa][2], sisa: 0, dikejar: false, tertinggal: 0 })) }
+    this.level = level; const T = this.tune; if (!from) { this.time = this.hits = this.dodged = this.downed = 0; this.teman = (['zainab', 'cole', 'hana', this.penyintas] as Kawan53[]).map(siapa => ({ siapa, a: BARIS[siapa][0], u: BARIS[siapa][1], w: BARIS[siapa][2], sisa: 0, dikejar: false, tertinggal: 0 })) } else if (from === 3) for (const k of this.teman) k.tertinggal = 0
     for (const k of this.teman) { k.dikejar = false; [k.a, k.u, k.w] = BARIS[k.siapa] }
     this.told.clear(); this.phase = FROM[from]; this.checkpoint = from; this.t = this.jam = 0; this.u = this.w = this.vu = this.vw = this.tahan = this.safe = this.heal = this.gap = this.dorong = 0; this.dalam = false; this.inti = T.inti; this.musuh = []; this.petir = []; this.serpih = []; this.misil = []; this.cahaya.hapus(); this.ammo = 4; this.reload = this.kunci = 0; this.incar = null; this.petirT = 3; this.serpihT = 1.5; this.tembakT = from === 3 ? 4 : 13; this.latih = this.beres = 0; this.tinggi = [150, AWAN + 130, AWAN + 620, AWAN + 900][from]; this.licin = [0, 0.25, 0.6, 1][from]; this.f = new Flight({ ...ALAP }); this.f.yaw = YAW; this.f.speed = LAJU; this.taruh(0)
   }
@@ -89,11 +89,14 @@ export class Naik {
   }
   private batas(dt: number) {
     if ((this.serpihT -= dt) < 0 && this.t < LAMA.batas - 5) { this.serpihT = this.tune.serpih * (0.8 + 0.4 * this.rnd()); const tepat = this.rnd() < 0.55, r = 12 + this.rnd() * 13; this.serpih.push({ id: ++this.seq, a: 950, u: tepat ? clamp(this.u + this.vu * 1.6 + (this.rnd() - 0.5) * 30, -BATAS.u, BATAS.u) : (this.rnd() - 0.5) * 2 * BATAS.u, w: tepat ? clamp(this.w + this.vw * 1.6 + (this.rnd() - 0.5) * 24, -BATAS.w, BATAS.w) : (this.rnd() - 0.5) * 2 * BATAS.w, r, hit: false, putar: this.rnd() * 6 }) }
-    this.gerakSerpih(dt); if (this.t > 15 && this.once('k4')) this.kejar('cole', this.tune.pengejar[3]); if (this.t > LAMA.batas && !this.dikejar) { this.lapis('pintu', 3); this.serpih = []; this.on.pintu?.() }
+    this.gerakSerpih(dt); if (this.t > 15 && this.once('k4')) this.kejar('cole', this.tune.pengejar[3]); if (this.t > LAMA.batas && !this.dikejar) { this.lapis('pintu', 3); this.serpih = []; this.susul(); this.on.pintu?.() }
   }
+  /** yang tertinggal menyusul sampai ke depan perisai */
+  private susul() { let n = 0; for (const k of this.teman) if (k.tertinggal) { k.tertinggal = 0; k.a = -140; k.w = -60; n++ } if (n) this.on.susul?.(n) }
   private gerakSerpih(dt: number) { for (const s of this.serpih) { s.a -= LAJU * 1.45 * dt; s.putar += dt; if (!s.hit && Math.abs(s.a) < 14 && Math.hypot(s.u - this.u, s.w - this.w) < s.r + 7) { s.hit = true; this.vu += (this.u - s.u) * 2.4; this.vw += (this.w - s.w) * 2; this.kena() } } this.serpih = this.serpih.filter(s => s.a > -120) }
   private pintu(dt: number) {
     const T = this.tune, k = this.t; this.su = 78 * Math.sin(k * 0.42) + 16 * Math.sin(k * 1.1); this.sw = 40 * Math.sin(k * 0.61 + 1); this.dalam = Math.hypot(this.u - this.su, this.w - this.sw) < T.simpul; this.tahan = clamp(this.tahan + (this.dalam ? dt / T.tahan : -dt / (T.tahan * 2.6)), 0, 1)
+    if (this.tungguKata > 0) { this.tungguKata -= dt; this.tahan = Math.min(this.tahan, 0.94) }
     if (this.tahan >= 1) { this.phase = 'tembus'; this.t = 0; this.cahaya.hapus(); this.musuh.forEach(m => { m.pergi = 0.01 }); this.on.terbuka?.() }
   }
 
@@ -103,7 +106,7 @@ export class Naik {
       if (k.siapa === this.penyintas && ['pintu', 'tembus', 'luar', 'selesai'].includes(this.phase)) { k.a -= 85 * dt; k.w -= 30 * dt; continue } // ia tinggal menjaga pintunya: yang lewat hanya berempat
       const g = k.dikejar ? 1 : 0, maju = this.phase === 'luar' || this.phase === 'tembus' ? -0.62 * a - 40 : 0; k.a = lerp(k.a, a + maju, damp(1, dt)); k.u = lerp(k.u, u * (maju ? 0.55 : 1) + g * 46 * Math.sin(this.time * 1.5 + a), damp(1.6, dt)); k.w = lerp(k.w, w + g * 26 * Math.sin(this.time * 1.9 + a), damp(1.6, dt))
       if (!k.dikejar) continue; if (!this.musuh.some(m => m.ke === k && !m.jatuh)) { k.dikejar = false; this.on.selamat?.(k); continue }
-      if (!this.latih && (k.sisa -= dt) <= 0) { k.dikejar = false; k.tertinggal = 0.01; for (const m of this.musuh) if (m.ke === k) m.pergi = 0.01; this.on.tertinggal?.(k) }
+      if (!this.latih && (k.sisa -= dt) <= 0) { k.dikejar = false; k.tertinggal = 0.01; k.pernah = true; for (const m of this.musuh) if (m.ke === k) m.pergi = 0.01; this.on.tertinggal?.(k) }
     }
   }
   private gerakMusuh(dt: number) {

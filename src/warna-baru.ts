@@ -5,7 +5,7 @@ const BIRU: Record<string, string> = {
   '#c79aa6': '#c2e2ee', '#f8cd72': '#f4f8ee', '#9d7fae': '#8ecaec', '#f3bd86': '#c2e6f4', '#7a68a2': '#58a4e2', '#a583b2': '#7cc0ee', '#4d4886': '#2e74c9', '#75689f': '#4892dc', '#86738f': '#a9cadd',
   '#fcdc92': '#fffbe4', '#fdf4dd': '#ffffff', '#fce3a6': '#fffef2', '#f9d080': '#fff8d2', '#d79aa8': '#ffffff', '#fbd9a4': '#ffffff', '#a985b3': '#dcecf6', '#eab99b': '#f4fafc',
   '#c998ad': '#f0f7fb', '#e9b99a': '#ffffff', '#a68bb4': '#d5e6f1', '#8b80ac': '#b7d0e3', '#9c8bb0': '#cadeec',
-  '#5f5d90': '#9db6d2', '#756da0': '#b6cae0', '#8f7fae': '#cfdeeb', '#b995b4': '#e6eff5', '#e8b5a0': '#f8fbfd', '#fbd9a8': '#ffffff',
+  '#5f5d90': '#b4cde3', '#756da0': '#cbdeed', '#8f7fae': '#e2edf5', '#b995b4': '#f4f9fc', '#e8b5a0': '#ffffff', '#fbd9a8': '#ffffff',
   '#6fb5b2': '#82e2da', '#3f8fa3': '#3ab8d0', '#2f6f94': '#2090ca', '#2a4f80': '#1b76ba', '#233a6a': '#165c9e', '#1a2752': '#134c88', '#d6ebe2': '#ffffff', '#fdeec4': '#ffffff', '#dfeaf0': '#ffffff', '#18204a': '#0f3f78',
 }
 /** langit di batas udara: hitam di atas, garis emas tipis di cakrawala */

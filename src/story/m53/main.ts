@@ -21,7 +21,7 @@ import { makeLangit } from './gambar-langit'
 const LATIH = '5.3-latihan'
 export function load(host: MissionHost): MissionStage | null {
   const { radio, signal } = host, q = new URLSearchParams(location.search), num = (k: string, d: number) => Number(q.get(k) ?? d)
-  let mode: 'latar' | 'main' = 'latar', out = 0, amberT = 0, putihT = 0, kunciT = 0, auto: ReturnType<typeof makePilot> | null = null
+  let mode: 'latar' | 'main' = 'latar', out = 0, amberT = 0, putihT = 0, kunciT = 0, susulT = 0, auto: ReturnType<typeof makePilot> | null = null
   const front = (q.get('front') as Front) ?? pilihan()['5.2']?.front ?? 'tembok', run = new Naik(savedLevel(), front), dingin = new PipitEngine()
   const rig = makeRig(host, { shape: lautPulau, skin: AMBER_WING, size: 1.6, theme: 'naik', flight: () => run.f, canRoll: () => false, swing: () => mode === 'main' && run.roll(), missile: misil, urgent: () => run.cahaya.live && run.cahaya.tti < 2.6 })
   if (!rig) return null
@@ -32,6 +32,7 @@ export function load(host: MissionHost): MissionStage | null {
   const ajar = (beres = false) => alat.ajar(run.latih ? { n: run.latih, dari: 3, judul: `m53.l${run.latih}` as Key, isi: `m53.l${run.latih}s` as Key, beres } : null)
   alat.padaLewatiLatihan = () => { if (run.latih) run.selesaiLatihan() }; alat.padaLewati = () => { if (out > 0) out = 99; else if (run.phase === 'tembus' || run.phase === 'luar') run.t = 99 }
   run.on = {
+    susul: () => { susulT = 5.5 },
     latih: n => { ajar(); if (n) beep(620, 0.12, 0.05, 780); else { markSeen(LATIH); alat.ajar(null); msg(t('m53.mulai'), true, 3) } }, beres: () => { ajar(true); beep(880, 0.14, 0.05, 1320); buzz(40) },
     petir: () => { beep(1900, 0.09, 0.03, 2500); beep(1900, 0.09, 0.02, 2500) }, sambar: s => { run.dunia(70, s.u, 0, p); uniforms.uFlash.value.set(p.x, p.y, p.z, 1); putihT = Math.max(putihT, 0.35); boom('kill', [p.x, p.y, p.z]); rig.shake = Math.max(rig.shake, 0.4) },
     kejar: k => { beep(392, 0.3, 0.05, 523); if (!run.latih) msg(t('m53.dikejar', { siapa: nama(k.siapa) }), false, 3) }, selamat: k => { beep(880, 0.2, 0.05, 1320); if (!run.latih) msg(t('m53.selamat', { siapa: nama(k.siapa) }), true, 1.8) }, tertinggal: k => { beep(262, 1, 0.05, 131); msg(t('m53.tertinggal', { siapa: nama(k.siapa) }), false, 2.6) },
@@ -43,7 +44,7 @@ export function load(host: MissionHost): MissionStage | null {
     const W = rig!.time; run.step(dt, mode === 'main' ? inp : { ...inp, x: 0.3 * Math.sin(W * 0.4), y: 0.1 * Math.sin(W * 0.3), burner: false }); rig!.pose(dt); jet.group.rotation.z += run.spin; jet.trail.visible = run.licin < 0.8 && run.phase !== 'lepas'; jet.group.visible = run.phase !== 'lepas' || run.t < 0.8; view.step(dt, W, camera.position)
     if (mode === 'latar') { if (run.t > 9) run.reset(savedLevel()); fx.step(dt); return }
     rig!.tick(dt); cahaya.step(dt, run.cahaya, !!run.latih && false); if (run.kunci >= 1 && kunciT < 1) beep(1320, 0.05, 0.03); kunciT = run.kunci; amberT = Math.max(0, amberT - dt / 2); putihT = Math.max(0, putihT - dt / 0.9)
-    if (run.phase === 'lautan' && run.t > 4.5) say([run.penyintas === 'togar' ? '5.3-16' : '5.3-17']); if (run.phase === 'pintu' && run.t > 0.5) say(['5.3-18', '5.3-19'])
+    if (run.phase === 'lautan' && run.t > 4.5) say([run.penyintas === 'togar' ? '5.3-16' : '5.3-17']); if (run.phase === 'pintu') { if (run.t < 0.4) run.tungguKata = 11; if (run.t > 0.5) { say(['5.3-18', '5.3-19']); if (!radio.busy) run.tungguKata = 0 } if (susulT > 0 && (susulT -= dt) <= 0) msg(t('m53.menyusul'), true, 2.6) }
     water(run.phase === 'badai' ? 0.32 : run.phase === 'lautan' ? 0.05 : 0); if (run.phase === 'badai') rig!.shake = Math.max(rig!.shake, 0.16)
     if (out < 0 && (out += dt) >= 0) { out = 0; radio.clear(); hud.classList.remove('on'); host.fail(0, 'm53.lepas', run.checkpoint ? (`m53.a${run.checkpoint}` as Key) : undefined) }
     else if (out > 0 && ((out += dt) > 4 || !radio.busy)) { out = 0; host.win({ time: run.time, stars: [true, run.lengkap, run.hits <= 2] }) }

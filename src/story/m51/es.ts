@@ -46,7 +46,7 @@ export class Es {
   /** tinggi di atas dasar */ get rel() { return this.f.pos.y - lantai(this.s) }
   get out() { return LONG - this.s }
   on: { bump?(): void; lelah?(): void; crash?(n: number): void; lanjut?(): void; atas?(): void; suar?(i: number): void; lewat?(i: number): void; tambah?(i: number, d: number): void; hutan?(): void; hewan?(): void; angkat?(): void; terangkat?(): void; keluar?(): void; runtuh?(r: Runtuhan): void; hantam?(r: Runtuhan): void; mulut?(): void; tembus?(bersih: boolean): void; habis?(): void; selesai?(): void; latih?(n: number): void; beres?(): void } = {}
-  /** kali kehabisan waktu: tiap kali mengulang diberi waktu lebih, supaya suar yang terlewat tidak membuat buntu */ telat = 0; /** jatuh di seluruh misi, tidak dihapus saat mengulang */ jatuhSemua = 0; private tambahan = 0; /** detik paling lama kaitnya menunggu percakapan selesai */ tungguKata = 0; private miringT = 0; /** sayap baru lepas dari Miring karena ditahan terlalu lama */ lelah = 0
+  /** kali kehabisan waktu: tiap kali mengulang diberi waktu lebih, supaya suar yang terlewat tidak membuat buntu */ telat = 0; /** jatuh di seluruh misi, tidak dihapus saat mengulang */ jatuhSemua = 0; private tambahan = 0; /** detik paling lama kaitnya menunggu percakapan selesai */ tungguKata = 0; /** pemain sudah menggeser pesawat di ruang inti; kaitnya tidak bekerja sendiri */ digeser = false; private miringT = 0; /** sayap baru lepas dari Miring karena ditahan terlalu lama */ lelah = 0
   private told = new Set<string>(); private heal = 0; private atasT = 0; private ulang = LONG; private dua = 0
   constructor(public level: Level) { this.reset() }
   get tune() { return ES[this.level] }
@@ -61,7 +61,7 @@ export class Es {
   /** from: 0 awal, 1 ruang inti, 2 jalan keluar. sisa = lanjut sesudah jatuh, dari suar terakhir */
   reset(level = this.level, from = 0, sisa = false) {
     this.level = level; const T = this.tune, f = (this.f = new Flight({ ...FRAME })); f.slot = f.sheer = true
-    this.t = this.safe = this.tilt = this.slow = this.lat = this.heal = this.atasT = this.u = this.w = this.vu = this.vw = this.tahan = this.tungguKata = this.miringT = this.lelah = 0; this.hold = this.brake = this.dalam = this.dibantu = false; this.hp = T.hp; this.latih = this.beres = 0
+    this.t = this.safe = this.tilt = this.slow = this.lat = this.heal = this.atasT = this.u = this.w = this.vu = this.vw = this.tahan = this.tungguKata = this.miringT = this.lelah = 0; this.hold = this.brake = this.dalam = this.dibantu = this.digeser = false; this.hp = T.hp; this.latih = this.beres = 0
     if (!sisa) { this.jatuh = 0; this.told.clear(); this.lewatSuar = SUAR.map(() => false); this.ulang = RUANG.s - 260 }
     if (!from && !sisa) { this.time = this.hits = this.telat = this.jatuhSemua = this.tambahan = 0; this.suar = SUAR.map(() => false); this.bersih = true } if (from === 2 && !sisa) { if (!this.time) this.suar = SUAR.map(() => true); this.bersih = true }
     this.checkpoint = from; this.arah = from === 2 ? -1 : 1; this.s = from === 0 ? MULAI : from === 1 ? RUANG.s - 420 : this.ulang; this.phase = from === 2 ? 'keluar' : 'turun'
@@ -124,7 +124,7 @@ export class Es {
     const { f } = this, T = this.tune, g = this.angin; f.sx = lerp(f.sx, inp.x, damp(8, dt)); f.sy = lerp(f.sy, inp.y, damp(8, dt)); const bantu = this.level === 'kadet' && Math.hypot(inp.x, inp.y) < 0.08 && Math.hypot(this.u, this.w) > T.lingkar * 1.15 ? 0.16 : 0
     this.vu += (f.sx * 46 + g.u - this.vu * 1.5 - this.u * bantu) * dt; this.vw += (f.sy * 46 + g.w - this.vw * 1.5 - this.w * bantu) * dt; this.u = clamp(this.u + this.vu * dt, -90, 90); this.w = clamp(this.w + this.vw * dt, -90, 90)
     f.bank = lerp(f.bank, -clamp(this.vu / 60, -0.4, 0.4), damp(5, dt)); f.pitch = lerp(f.pitch, -clamp(-this.vw / 90, -0.3, 0.3), damp(5, dt)); this.tempatkan()
-    this.dalam = Math.hypot(this.u, this.w) < T.lingkar; this.tahan = clamp(this.tahan + (this.dalam ? dt / T.tahan : -dt / (T.tahan * 1.6)), 0, 1)
+    this.dalam = Math.hypot(this.u, this.w) < T.lingkar; if (Math.hypot(inp.x, inp.y) > 0.15) this.digeser = true; this.tahan = clamp(this.tahan + (this.dalam && this.digeser ? dt / T.tahan : -dt / (T.tahan * 1.6)), 0, 1)
     if (this.tungguKata > 0 && this.tahan > 0.9) { this.tahan = 0.9; this.tungguKata -= dt }
     if (this.tahan >= 1) { this.phase = 'balik'; this.t = 0; this.on.terangkat?.() }
   }

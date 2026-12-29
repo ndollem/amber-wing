@@ -11,6 +11,11 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Perisai robek dan langit biru menyebar seperti tinta. Sesudahnya layar judul dan terbang bebas berlangit biru.
 - Kredit dengan lima gambar (yang selamat di 5.2 ikut tampil), geladak yang sepi, dan cincin yang mengelilingi matahari. Kalau kreditnya dilewati, kejadian itu berlangsung sekali di layar judul.
 
+### Perbaikan Fase 5 dari ulasan kedua
+- 5.4: awan ikut berubah saat birunya lewat, putih dengan bayangan biru muda. Tembakan terakhir baru bisa ditekan sesudah satu salam penuh. Putaran kedua lebih panjang. Kredit hanya menyebut yang diselamatkan di 5.2.
+- 5.3: pintu perisai menunggu kalimat Cole selesai, dan kawan yang tertinggal menyusul sebelum mereka bicara lagi.
+- 5.1: inti tua tidak pernah terangkat tanpa pemain menggeser pesawatnya. 5.2 di Kadet: kondisi jet pulih lebih lambat.
+
 ### Perbaikan 5.1 dan 5.2 dari ulasan penguji
 - 5.1: percakapan Hana dan Zainab tidak lagi terpotong; kaitnya menunggu sampai selesai. Tiap kali kehabisan waktu selalu mendapat tambahan, jadi tidak ada jalan buntu, dan layar gagal mengingatkan burner.
 - 5.1: Miring lepas kalau ditahan lebih dari 2,8 detik. Di Kadet inti tua tidak terangkat sendiri. Jatuh dan tambahan waktu dari mengulang ikut dihitung di bintangnya. Turun di Ace lebih tenang.

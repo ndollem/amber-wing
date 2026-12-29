@@ -73,7 +73,7 @@ export function makeSky(scene: THREE.Scene, uniforms: Uniforms) {
     }`,
     fragmentShader: COMMON + FRAG + /* glsl */ `
     in vec3 wp, n; in float hgt; out vec4 o;
-    void main(){
+    void main(){${currentTheme() === 'biru' ? ' gT = tinta(wp - uCam);' : ''}
       vec4 b = texture(uBrush, (wp.xy + wp.zz * vec2(0.7, 0.3)) / 700.0);
       vec4 b2 = texture(uBrush, (wp.zy - wp.xx * vec2(0.6, 0.2)) / 260.0);
       vec3 m = normalize(normalize(n) + vec3(b.g - 0.5, b.b - 0.5, b2.g - 0.5) * 1.5);
