@@ -76,17 +76,17 @@ def dari_arahan(d, f, arahan):
     """adegan '## Pembuka: ...' dan '## Penutup: ...' dari satu naskah. Bagian dipecah hanya di tempat emosinya berbalik, menurut 'mulai' di arahan"""
     A = json.load(open(arahan)); out = []
     for cs, daftar in A['adegan'][os.path.basename(d)].items():
-        md = open(f).read(); blok = re.search(rf'^## {cs.capitalize()}: .*?(?=^## |\Z)', md, re.M | re.S); blok = blok[0] if blok else md; naskah = {}  # tanpa judul adegan: seluruh berkas satu adegan
+        md = open(f).read(); blok = re.search(rf'^## {cs.capitalize()}(?: [A-Z])?: .*?(?=^## |\Z)', md, re.M | re.S); blok = blok[0] if blok else md; naskah = {}  # tanpa judul adegan: seluruh berkas satu adegan
         for b in re.split(r'^### ', blok, flags=re.M)[1:]:
-            no, judul = re.match(r'(\d+)\. (.+)', b).groups(); detik, teks = re.search(r'\*\*Teks\*\* \(kira-kira (\d+) detik\)\s*```text\n(.*?)\n```', b, re.S).groups(); naskah[int(no)] = (judul.strip(), int(detik), ' '.join(teks.split()))
-        if sorted({x['bagian'] for x in daftar}) != sorted(naskah): sys.exit(f'{cs}: arahan tidak mencakup semua bagian')
-        for no, (judul, detik, teks) in sorted(naskah.items()):
-            x = [a for a in daftar if a['bagian'] == no]; awal = [0] + [teks.index(a['mulai']) for a in x[1:]] + [len(teks)]
+            no, judul = re.match(r'(\d+[a-z]?)\. (.+)', b).groups(); detik, teks = re.search(r'\*\*Teks\*\* \(kira-kira (\d+) detik\)\s*```text\n(.*?)\n```', b, re.S).groups(); naskah[no] = (judul.strip(), int(detik), ' '.join(teks.split()))
+        if {str(x['bagian']) for x in daftar} != set(naskah): sys.exit(f'{cs}: arahan tidak mencakup semua bagian')
+        for no, (judul, detik, teks) in naskah.items():
+            x = [a for a in daftar if str(a['bagian']) == no]; awal = [0] + [teks.index(a['mulai']) for a in x[1:]] + [len(teks)]
             for k, a in enumerate(x):
                 isi = re.sub(r'(\s*<(short|long) pause>)+$', '', teks[awal[k]:awal[k + 1]].strip()); huruf = 'abc'[k] if len(x) > 1 else ''
-                out.append({'berkas': f'{cs}-p{no:02d}{huruf}', 'cutscene': cs, 'panel': [f'B{no}{huruf}'], 'judul': judul, 'emosi': a['emosi'], 'gaya': a['gaya'] if a.get('mesin') else f'{a["gaya"]} {A["sifat"]}', 'teks': isi, 'jeda_sesudah': a['jeda_sesudah'], 'kira_kira_detik': max(1, round(detik * len(isi) / len(teks)))})
+                out.append({'berkas': f'{cs}-p{no.zfill(2 + (not no.isdigit()))}{huruf}', 'bagian': no, 'cutscene': cs, 'panel': [f'B{no}{huruf}'], 'judul': judul, 'emosi': a['emosi'], 'gaya': a['gaya'] if a.get('mesin') else f'{a["gaya"]} {A["sifat"]}', 'teks': isi, **({'lafal': a['lafal']} if 'lafal' in a else {}), 'jeda_sesudah': a['jeda_sesudah'], 'kira_kira_detik': max(1, round(detik * len(isi) / len(teks)))})
         kata = lambda s: ' '.join(re.sub(r'<[^>]+>', ' ', s).split())
-        if kata(' '.join(o['teks'] for o in out if o['cutscene'] == cs)) != kata(' '.join(naskah[n][2] for n in sorted(naskah))): sys.exit(f'{cs}: kata berubah')
+        if kata(' '.join(o['teks'] for o in out if o['cutscene'] == cs)) != kata(' '.join(naskah[n][2] for n in naskah)): sys.exit(f'{cs}: kata berubah')
     return {'potongan': out}
 
 def panggil(model, suara, gaya, teks):

@@ -51,9 +51,9 @@ def pasang(idt,ent):
 def main(folder,misi,cetak=True):
     f=f'{M}{misi}/vo-paragraf.json';J=json.load(open(f));md=open(f'{folder}/{os.path.basename(misi)}.md').read();E=[]
     urut={}
-    for o in J['potongan']: urut.setdefault((o['cutscene'],re.search(r'\d+',o['panel'][0])[0]),[]).append(o)
+    for o in J['potongan']: urut.setdefault((o['cutscene'],o.get('bagian') or re.search(r'\d+',o['panel'][0])[0]),[]).append(o)
     for (cs,no),P in urut.items():
-        blok=re.search(rf'^## {cs.capitalize()}: .*?(?=^## |\Z)',md,re.M|re.S);blok=blok[0] if blok else md
+        blok=re.search(rf'^## {cs.capitalize()}(?: [A-Z])?: .*?(?=^## |\Z)',md,re.M|re.S);blok=blok[0] if blok else md
         b=[x for x in re.split(r'^### ',blok,flags=re.M)[1:] if x.startswith(no+'.')][0]
         idt=' '.join(re.search(r'\*\*Teks\*\*.*?```text\n(.*?)\n```',b,re.S)[1].split());ent=re.search(r'\*\*Inggris\.\*\* (.+)',b)[1].strip()
         X,ekor=pasang(idt,ent);i=0

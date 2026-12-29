@@ -24,7 +24,11 @@ def waktu(misi,en):
                 Y.append({'panel':w['panel'],'mulai':round(w['mulai']+z[0][0],2),'selesai':round(min(w['mulai']+z[-1][1],w['selesai']),2),'id':b['id'],'en':b['en']})
             kutipan=[k for k,b in enumerate(K) if b.lstrip().startswith('"')]
             for q in a.get('alat',[]):
-                k=kutipan[q['kutipan']];u=Y[k]['mulai'];sela=u-(Y[k-1]['selesai'] if k else w['mulai']);X['alat'].append({'bahasa':q['bahasa'],'mulai':round(max(0,u-SEBELUM),2),'ucapan':u})
+                
+                if 'kata' in q:  # ucapan di tengah baris, misalnya jawaban absen: kata ke-n di bagian itu
+                    j=[i for i,x in enumerate(S) if x==q['kata']['en' if en else 'id']][q['ke']-1];u=round(w['mulai']+t[j][0],2);sela=u-w['mulai']-(t[j-1][1] if j and t[j-1] else 0)
+                else: k=kutipan[q['kutipan']];u=Y[k]['mulai'];sela=u-(Y[k-1]['selesai'] if k else w['mulai'])
+                X['alat'].append({'bahasa':q['bahasa'],'mulai':round(max(0,u-SEBELUM),2),'ucapan':u})
                 if sela<SEBELUM+.1: catat.append(f'{misi} {"en" if en else "id"} {o["berkas"]}: sela sebelum ucapan {q["bahasa"]} hanya {sela:.2f} detik')
             X['baris']+=Y
         assert all(p['selesai']<=q['mulai']+.06 for p,q in zip(X['baris'],X['baris'][1:])),(misi,cs)

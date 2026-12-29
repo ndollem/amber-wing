@@ -40,7 +40,7 @@ for m in MISI:
     md=open(f'{NASKAH}/{m}.md').read();jm=re.match(r'# VO (.+)',md)[1]
     WB=[json.load(open(f'{M}{FASE}/{m}{e}/vo/waktu-baris.json')) for e in ('','/en')];AR=json.load(open(M+FASE+'/arahan-vo.json'))['adegan'][m]
     for cs in WB[0]:
-        jc=re.search(rf'^## {cs.capitalize()}: (.+)',md,re.M);jc=jc[1] if jc else 'Surat Mayor Wulan';k=[];L=[]
+        jc=re.search(rf'^## {cs.capitalize()}.*?: (.+)',md,re.M);jc=jc[1] if jc else md.split('\n')[0].split(' ',2)[-1];k=[];L=[]
         for b,(e,W) in enumerate(zip(('','/en'),WB)):
             f=f'{m}-{cs}-{"en" if e else "id"}.mp3';shutil.copy(f'{M}{FASE}/{m}{e}/vo/{cs}.mp3',H+'/'+f);files.append(f);x=pcm(H+'/'+f);l=len(x)/8000;L.append(l);TT[b]+=l
             em={p['kode']:a['emosi'] for p,a in zip(W[cs]['panel'],AR[cs])};B=[];ak=None

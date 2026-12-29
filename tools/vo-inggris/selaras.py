@@ -26,6 +26,11 @@ U|={'zainab':(['Z AY N AA B','Z AY N AH B','Z EY N AA B'],['Z EY N AE B','Z AY N
 U|={'adiwangsa':(['AA D IY W AA NG S AA','AA D IY W AA NG S AH','AH D IY W AA NG S AH'],['AE D IY W AE NG S AH','AA D IH W AE NG S AH']),'leyla':(['L EY L AA','L EY L AH'],['L IY L AH','L AY L AH']),'aksoy':(['AA K S OY'],['AE K S OY']),
 'bromo':(['B R OW M OW'],[]),'kano':(['K AA N OW'],['K EY N OW','K AE N OW']),'jarum':(['JH AA R UW M','JH AA R AH M'],['JH AE R AH M']),'rosa':(['R OW S AA','R OW S AH','R OW Z AH'],[]),'quechua':(['K EH CH W AA','K EH CH UW AH','K EH CH W AH'],['K W EH CH UW AH']),
 'uyuni':(['UW Y UW N IY'],['Y UW Y UW N IY']),'keroncong':(['K EH R OW N CH AO NG','K AH R OW N CH AO NG','K AH R AA N CH AO NG'],['K ER AH NG K AO NG']),'cappadocia':(['K AE P AH D OW SH AH','K AE P AH D OW K IY AH','K AA P AH D OW S IY AH','K AE P AH D OW S IY AH'],[]),'dr':(['D AA K T ER'],[])}
+# Fase 5 dan 6
+U|={'soru':(['S AO R UW','S OW R UW'],['S AO R AH']),'sorun':(['S AO R UW N','S OW R UW N'],['S AO R AH N']),'bu':(['B UW'],[]),'bir':(['B IY R','B IH R'],['B ER']),'teratai':(['T EH R AH T AY','T AH R AA T AY','T EH R AA T AY'],[]),
+'surabaja':(['S UW R AA B AA JH AA','S UW R AH B AA JH AH'],['S UW R AH B AY AH']),'siti':(['S IY T IY'],['S IH T IY']),'aminah':(['AA M IY N AA','AA M IY N AH','AH M IY N AH'],[]),'shiro':(['SH IY R OW'],['SH AY R OW']),
+'kebayas':(['K EH B AA Y AH Z','K AH B AA Y AH Z'],[]),'auroras':(['AO R AO R AH Z','ER AO R AH Z'],[]),'wingtip':(['W IH NG T IH P'],[]),'ys':(['W AY Z'],[]),"directorate's":(['D ER EH K T ER AH T S','D IH R EH K T ER AH T S'],[]),
+"solheim's":(['S OW L HH AY M Z','S AO L HH AY M Z'],[]),"pipit's":(['P IY P IY T S','P IY P IH T S'],['P IH P IH T S']),"amina's":(['AA M IY N AH Z','AH M IY N AH Z'],[])}
 import os
 for w in ('leyla','rosa'): U[w+"'s"]=tuple([p+' Z' for p in x] for x in U[w])
 for w in ('zainab','cole','hana','mateo'): U[w+"'s"]=tuple([p+' Z' for p in x] for x in U[w])
@@ -54,7 +59,7 @@ def selaras(wav,teks):
     return r
 
 ASING={'zainab':['Z AY N AA B','Z AY N AA P','Z AA IY N AA B'],'bello':['B EH L OW'],'cole':['K OW L','K OW L EH'],'mateo':['M AA T EH OW','M AA T EY OW'],'solheim':['S OW L HH AY M','S OW L HH EY M'],'hud':['HH AA D','HH AH D','HH UW D','HH AA UW D EH'],
-'grand':['G R EH N D','G R AE N D','G R AA N D'],'canyon':['K EH N Y OW N','K AE N Y AH N','K AA N Y OW N'],'fjord':['F Y OW R D','F Y AO R D'],'danny':['D EH N IY','D AE N IY','D AA N IY'],'copy':['K OW P IY','K AA P IY'],'amber':['AE M B ER','AA M B EH R','EH M B ER'],'wing':['W IH NG','W IY NG'],'leyla':['L EY L AA','L EH IY L AA'],'aksoy':['AA K S OY'],'quechua':['K EH CH UW AA','K W EH CH UW AA'],'dr':['D AA K T EH R','D OW K T EH R'],'uyuni':['UW Y UW N IY'],'salar':['S AA L AA R'],'aurora':['AW R OW R AA']}
+'grand':['G R EH N D','G R AE N D','G R AA N D'],'canyon':['K EH N Y OW N','K AE N Y AH N','K AA N Y OW N'],'fjord':['F Y OW R D','F Y AO R D'],'danny':['D EH N IY','D AE N IY','D AA N IY'],'copy':['K OW P IY','K AA P IY'],'amber':['AE M B ER','AA M B EH R','EH M B ER'],'wing':['W IH NG','W IY NG'],'leyla':['L EY L AA','L EH IY L AA'],'aksoy':['AA K S OY'],'quechua':['K EH CH UW AA','K W EH CH UW AA'],'dr':['D AA K T EH R','D OW K T EH R'],'uyuni':['UW Y UW N IY'],'salar':['S AA L AA R'],'shiro':['SH IY R OW'],'harmattan':['HH AA R M AA T AA N'],'longhorn':['L AO NG HH AO R N','L OW NG HH OW R N'],'condor':['K OW N D OW R'],'soru':['S OW R UW'],'sorun':['S OW R UW N'],'victoria':['F IY K T OW R IY AA'],'visor':['F IY S OW R','V AY Z ER'],'aurora':['AW R OW R AA']}
 SALAH_ID={'cole':['K OW L EH']}
 def bunyi_id(w):
     """ucapan kata Indonesia dengan fonem model Inggris. e pepet dan e taling dicoba dua-duanya"""
