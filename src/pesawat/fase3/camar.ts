@@ -3,7 +3,7 @@ import * as THREE from 'three'
 import { hot } from '../../glsl'
 import { Builder, box, join, plate, ring, type V } from '../../shape'
 import { tabung } from '../../laguna/loft'
-import { ATAS, B, SAMPING, kokpit, licinkan, nada, tempel, type Rancangan } from './alat'
+import { ATAS, B, SAMPING, kokpit, licinkan, nada, tempel, type Kait, type Rancangan } from './alat'
 import { PANEL, antena, insang, serong } from './teknologi'
 
 /** penampang perahu: dasar V, sisi tegak, punggung membulat */
@@ -22,7 +22,7 @@ export const JARI = 3.8
 /** setengah lebar celah sayap tempat gondola berayun, dan pangkal silinder pendorong serta kupingnya di gondola (y, z dari engsel) */
 const CELAH = 0.98, PANGKAL = [0.75, 2.4], KUPING = [1.15, -0.3]
 const bulat = (x: number, y: number, z: number, j: number, n = 10): V[] => Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2; return [x, y + Math.sin(a) * j, z + Math.cos(a) * j] })
-function camar() {
+export function camar(/** varian Fase 5: menambah bagiannya sendiri */ kait?: Kait) {
   const b = new Builder(), sendi: number[] = []; const tandai = (dari: number, n: number) => { for (let i = dari; i < b.mat.length; i++) sendi[i] = n }
   b.loft([perahu(-15.2, 0.5, 0.75, -0.05, -0.35), perahu(-13.6, 1.25, 1.75, -0.4, -1.1), perahu(-10.5, 1.95, 2.35, -0.65, -1.9), perahu(-6, 2.25, 2.85, -0.75, -2.2), perahu(1.4, 2.25, 2.85, -0.65, -2.1), perahu(1.5, 2.2, 2.85, -0.35, -1.45), perahu(7, 1.7, 2.8, 0.35, -0.4), perahu(12, 0.95, 3, 1.35, 0.9), perahu(15.6, 0.4, 3.3, 2.2, 2)], B.Badan)
   // paruh kuning dengan titik merah, seperti camar
@@ -66,11 +66,11 @@ function camar() {
     // cakram kabur saat berputar kencang, terlihat dari kedua sisi
     const o = new Builder(), tepi = (z: number) => Array.from({ length: 24 }, (_, k): V => [Math.cos(k / 12 * Math.PI) * JARI, Math.sin(k / 12 * Math.PI) * JARI, z]); o.part([tepi(-2.75), tepi(-2.77).reverse()], B.Kaca); di(o, 5)
   }
-  const G = b.geometry(); G.setAttribute('aSendi', new THREE.Float32BufferAttribute(Float32Array.from({ length: b.mat.length }, (_, i) => sendi[i] ?? 0), 1)); return G
+  kait?.(b, tandai); const G = b.geometry(); G.setAttribute('aSendi', new THREE.Float32BufferAttribute(Float32Array.from({ length: b.mat.length }, (_, i) => sendi[i] ?? 0), 1)); return G
 }
-const kacaCamar = () => { const b = new Builder(); b.loft([ring(0, 1.75, -13.5, 0.3, 0.2, 12), ring(0, 2.05, -12.9, 1.05, 0.75, 12), ring(0, 2.3, -11.8, 1.38, 1.05, 12), ring(0, 2.35, -10.2, 1.4, 1.08, 12), ring(0, 2.3, -9.1, 1.22, 0.96, 12)], B.Kaca); return b.geometry() }
+export const kacaCamar = () => { const b = new Builder(); b.loft([ring(0, 1.75, -13.5, 0.3, 0.2, 12), ring(0, 2.05, -12.9, 1.05, 0.75, 12), ring(0, 2.3, -11.8, 1.38, 1.05, 12), ring(0, 2.35, -10.2, 1.4, 1.08, 12), ring(0, 2.3, -9.1, 1.22, 0.96, 12)], B.Kaca); return b.geometry() }
 /** putih dan kelabu burung camar, garis air biru tua, jendela bundar menyala */
-const CAT_CAMAR = {
+export const CAT_CAMAR = {
   // cakram baling-baling: tiap bilah meninggalkan sapuan kabur bertitik, dengan lingkar amber dari ujungnya
   fungsi: 'uniform float uPutar, uKabur;',
   awal: `if (m > 4.5 && m < 5.5) { bool dalam = ax < 11.3; vec2 q = op.xy - vec2(sign(op.x) * (dalam ? 7.2 : 15.4), dalam ? 4.35 : 3.75); float r = length(q), a = (atan(q.y, q.x) * -(sign(op.x) * (dalam ? 1.0 : -1.0)) + uPutar) / 1.5708, f = fract(a); if (r > ${JARI.toFixed(2)} || r < 0.4 || bayer() > uKabur * (0.62 - 0.5 * f)) discard; o = vec4(r > 3.3 ? ${hot('#ffb85a')} : ${hot('#3a3350')}, 1.0); return; }`,
@@ -82,7 +82,7 @@ const CAT_CAMAR = {
 type Angka = Record<'uTegak' | 'uPutar' | 'uKabur', { value: number }>
 const e = (n: number) => n.toFixed(4), A0 = Math.atan2(KUPING[1] - PANGKAL[1], KUPING[0] - PANGKAL[0])
 /** uTegak 0 = mendatar, 1 = tegak. uPutar = sudut baling-baling (radian). uKabur 0 = bilah terlihat, 1 = cakram kabur */
-const GERAK = (tegak: number) => ({ angka: () => ({ uTegak: { value: tegak }, uPutar: { value: 0 }, uKabur: { value: 0 } }) as Angka, vertex: /* glsl */ `in float aSendi;
+export const GERAK = (tegak: number) => ({ angka: () => ({ uTegak: { value: tegak }, uPutar: { value: 0 }, uKabur: { value: 0 } }) as Angka, vertex: /* glsl */ `in float aSendi;
   uniform float uTegak, uPutar, uKabur;
   vec3 ayun(vec3 v, float a){ float k = cos(a), s = sin(a); return vec3(v.x, v.y * k - v.z * s, v.y * s + v.z * k); }
   bool dalamnya(){ return abs(position.x) < 11.3; }
