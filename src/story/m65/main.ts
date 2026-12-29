@@ -36,7 +36,7 @@ export function load(host: MissionHost): MissionStage | null {
   function sunyi(on: boolean) { if (on !== diam) hush((diam = on)) }
   jet.group.traverse(o => { if (o instanceof THREE.Mesh && o.geometry.type === 'LatheGeometry') nyala.push(o) }) // apinya padam begitu mesinnya mati
   // mulut mesin yang dingin: cakram gelap di atas cat noselnya yang menyala
-  const dingin = toon(jet.group, uniforms, [{ g: new THREE.CircleGeometry(0.72, 18), color: '#2d1b30' }, { g: new THREE.RingGeometry(0.7, 0.8, 18), color: '#5a3a42' }]); if (nyala[0]) dingin.position.copy(nyala[0].position); dingin.position.z += 0.06; const mesin = (on: boolean) => { for (const n of nyala) n.visible = on; dingin.visible = !on }; mesin(true)
+  const dingin = toon(jet.group, uniforms, [{ g: new THREE.CircleGeometry(0.72, 18), color: '#2d1b30' }, { g: new THREE.RingGeometry(0.7, 0.8, 18), color: '#5a3a42' }]); if (nyala[0]) dingin.position.copy(nyala[0].position); dingin.position.z += 0.3; const mesin = (on: boolean) => { for (const n of nyala) n.visible = on; dingin.visible = !on }; mesin(true)
   if (rig.wrap) for (const w of Object.values(rig.wrap)) w.value = 1 // akademi masih tidur di dalam damar sejak 2.4
   const p = new THREE.Vector3(), kubah = new THREE.Vector3(), a = new THREE.Vector3(), jatuh = new THREE.Vector3(); let vy = 0, kena = 0
 

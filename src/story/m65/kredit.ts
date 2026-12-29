@@ -9,7 +9,7 @@ type Baris = [kelas: 'besar' | 'kecil' | 'judul', id: string, en: string]
 const isi = (): Baris[] => {
   const n = selamatSebelum('6.5'), kano = 1 + dibiarkan34().length
   return [
-    ['besar', `Diselamatkan: ${n}`, `Saved: ${n}`], ['kecil', `Sektor Kano yang masih emas: ${kano}`, `Kano sectors still golden: ${kano}`],
+    ...(n ? [['besar', `Diselamatkan: ${n}`, `Saved: ${n}`] as Baris] : []), ['kecil', `Sektor Kano yang masih emas: ${kano}`, `Kano sectors still golden: ${kano}`],
     ['judul', 'Musik', 'Music'], ['kecil', 'HoliznaCC0', 'HoliznaCC0'], ['kecil', '50 Over The Speed Limit, Dear Mr Super Computer, Back In The 80s, Red Skies, Rising Hero', '50 Over The Speed Limit, Dear Mr Super Computer, Back In The 80s, Red Skies, Rising Hero'],
     ['judul', 'Suara', 'Sound'], ['kecil', 'Team Forbidden (Warfork), Kenney, Ben Burnes, Fugue State Audio', 'Team Forbidden (Warfork), Kenney, Ben Burnes, Fugue State Audio'],
     ['judul', 'Dibuat dengan', 'Made with'], ['kecil', 'Three.js, dan sebuah pesawat tua bernama Pipit', 'Three.js, and an old plane called the Pipit'],
