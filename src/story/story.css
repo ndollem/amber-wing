@@ -390,3 +390,20 @@ body:has(#ms-cut.on) .ms-lewati { display: none } /* cutscene punya tombol lewat
 .ms-topang.tutup { border-color: #cfc4d6; background: #1c1e39a0 } .ms-topang.patah { width: 22px; height: 22px; border-color: #8d8798; background: #1c1e39c0 } .ms-topang.patah::before, .ms-tiga i.patah::before { content: ''; position: absolute; inset: 0; background: linear-gradient(45deg, #0000 43%, #ff6a4a 43% 57%, #0000 57%), linear-gradient(-45deg, #0000 43%, #ff6a4a 43% 57%, #0000 57%) }
 .ms-tiga { position: absolute; left: 12px; top: 54px; display: flex; align-items: center; gap: 4px; padding: 5px 6px; background: #1c1e39e0; border-left: 4px solid #5dffa0 } .ms-tiga[hidden] { display: none } .ms-tiga b { font-size: 12px; margin-right: 2px } .ms-tiga i { position: relative; width: 15px; height: 15px; box-sizing: border-box; border: 3px solid #5dffa0; border-radius: 50% } .ms-tiga i.retak { border-color: #ffd766; border-style: dashed } .ms-tiga i.tutup { border-color: #cfc4d6; background: #6d6a88 } .ms-tiga i.patah { border-color: #8d8798 }
 @media (max-width: 720px) { .ms-tiga { top: 92px } }
+
+/* Fase 5: satu tata letak untuk keempat misinya. Tombol tampil menurut kelas b-* (src/story/fase5/alat.ts) */
+.mode-cerita.ms-f5.ms-fly #ms-hud.on { visibility: hidden }
+.mode-cerita.ms-f5.ms-fly #hp { display: flex; top: 14px }
+.mode-cerita.ms-f5.b-misil.ms-fly #missile, .mode-cerita.ms-f5.b-suar.ms-fly #flare, .mode-cerita.ms-f5.b-rem.ms-fly #brake, .mode-cerita.ms-f5.b-miring.ms-fly #bank { display: block }
+.mode-cerita.ms-f5.b-polos.ms-fly #fire { display: none }
+.mode-cerita.ms-f5.b-miring #flare { right: 124px; bottom: 116px }
+.mode-cerita.ms-f5.ms-fly #msg { top: auto; bottom: 14px; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 460px); padding: 4px 14px; font-size: 19px; background: #1c1e39e0 }
+.mode-cerita.ms-f5.ms-fly #msg:empty, .mode-cerita.ms-f5.ms-ring #msg, .mode-cerita.ms-f5.f5-latih #msg { display: none }
+.mode-cerita.ms-f5.ms-film.ms-fly :is(#hp, #bank, #brake, #flare, #fire, #missile, #msg, #rear) { display: none }
+.mode-cerita.ms-f5.ms-fly .ms-ajar:not([hidden]) { display: grid } .mode-cerita.ms-f5.f5-latih.ms-fly #ms-radio.on { visibility: hidden }
+.ms-f5 .ms-ajar button:last-child { grid-row: 1 / 4 }
+.f5-putih { position: absolute; inset: 0; background: #fffdf4; opacity: 0 }
+.ms-f5 .ms-task { max-width: 166px; box-sizing: border-box } .ms-f5 .ms-task b { line-height: 1.15 }
+.f5-jam { position: absolute; left: 12px; top: 96px; font-size: 38px; line-height: 1; font-weight: 700; color: #ffd766; text-shadow: 2px 2px #1c1e39, -1px 1px #1c1e39, 1px -1px #1c1e39 } .f5-jam[hidden] { display: none } .f5-jam.low { color: #ff6a4a }
+.f5-jam::after { content: attr(data-tambah); margin-left: 8px; font-size: 18px; color: #8ff5bb }
+.mode-cerita.ms-f5.f5-angkat.ms-fly :is(#fire, #bank, #brake, #flare) { display: none } .mode-cerita.ms-f5.f5-keluar.ms-fly #flare { display: none }

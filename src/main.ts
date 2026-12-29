@@ -25,7 +25,7 @@ import { beep, buzz, engine, listen, songTime, startMusic, whoosh } from './soun
 import { $, makeStage, wirePanel } from './stage'
 import { startStory } from './story/main'
 import { FLARES, HP, makeThreats } from './threats'
-import { makeTerrain, setDune, setLapis, setQuality, setSnow } from './terrain'
+import { makeTerrain, setDune, setAkhir, setLapis, setQuality, setSnow } from './terrain'
 import { buildWorld, heightAt } from './world'
 
 /** deretan penanda kecil (HP, flare, misil) */
@@ -250,7 +250,7 @@ function open(mode: Mode, how?: 'lanjut' | 'daftar') {
   onLang(() => { start1.children[0].textContent = t(!next ? 'title.all' : fresh ? 'title.new' : 'title.next'); start1.children[1].textContent = !next ? t('title.all.d') : fresh ? t('title.new.d') : `${next.id} ${t(`m${next.id}`)}` }, signal)
   setTheme('senja')
   if (canyon) setMapSize(MAP, HAZE_AT, SHADE); else setMapSize(12288)
-  setQuality(2); setDune(0); setSnow(false); setLapis('')
+  setQuality(2); setDune(0); setSnow(false); setLapis(''); setAkhir('')
   // beri browser kesempatan menampilkan teks loading sebelum dunia dihitung
   requestAnimationFrame(() => setTimeout(() => { if (!signal.aborted) canyon ? startCanyon(signal, home) : story ? startStory(signal, home, how) : start(signal) }, 30))
 }

@@ -15,6 +15,9 @@ export const setSnow = (on: boolean, dari = -99) => { snow = on; saljuDari = dar
 /** ngarai batu berlapis (misi 3.6): potongan GLSL yang mengisi `rock` menurut ketinggian. Kosong = batu biasa */
 let lapis = ''
 export const setLapis = (glsl: string) => { lapis = glsl }
+/** potongan GLSL yang mengisi `col` sesudah semua warna lain: es di 5.1, dan medan Fase 5 lain. Tersedia wp, n, lit, b, b2, st, ruv, steep, dist, dan info. Kosong = medan biasa */
+let akhir = ''
+export const setAkhir = (glsl: string) => { akhir = glsl }
 const terrainMat = (uniforms: Uniforms) => new THREE.ShaderMaterial({
   glslVersion: THREE.GLSL3, uniforms,
   vertexShader: COMMON + /* glsl */ `
@@ -66,7 +69,8 @@ const terrainMat = (uniforms: Uniforms) => new THREE.ShaderMaterial({
       vec3 salju = ramp(${c('#6b6796')}, ${c('#a49fc6')}, ${c('#e3d8e2')}, ${c('#fff4e2')}, lit * 2.9 + (b.r - 0.5) * 0.7 + (b2.g - 0.5) * 0.8 + 0.35);
       float garis = textureLod(uBrush, vec2(ruv.x / 210.0, wp.y / 46.0), 0.0).g + (b2.r - 0.5) * 0.3; bool nempel = steep > 0.62 || garis > 0.6 + 0.10 * smoothstep(0.62, 0.25, n.y);
       col = nempel ? salju : ramp(${c('#3d3a60')}, ${c('#5b5580')}, ${c('#8a7f9e')}, ${c('#c9b3b2')}, lit * 2.0 + (st - 0.5) * 2.2 + 0.4);
-      if (wp.y < 9.0 && steep > 0.8 && b.g * 0.6 + b2.b * 0.4 > 0.53) col = ramp(${c('#4c6f9a')}, ${c('#76a3bf')}, ${c('#a9d0d8')}, ${c('#dcefe8')}, lit * 2.4 + 0.5); } // sungai beku di dasar` : ''}
+      if (wp.y < 9.0 && steep > 0.8 && b.g * 0.6 + b2.b * 0.4 > 0.53) col = ramp(${c('#4c6f9a')}, ${c('#76a3bf')}, ${c('#a9d0d8')}, ${c('#dcefe8')}, lit * 2.4 + 0.5); } // sungai beku di dasar` : ''}${akhir ? `
+    ${akhir}` : ''}
     o = vec4(haze(col, wp, ${HAZE}.0), 1.0);
   }`,
 })

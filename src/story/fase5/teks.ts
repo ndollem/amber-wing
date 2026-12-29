@@ -1,0 +1,20 @@
+// Semua teks layar Fase 5, dua bahasa. Digabung ke TEXT di i18n.ts. Aturannya di docs/LOKALISASI.md.
+export const TEKS5 = {
+  'f5.langkah': ['Latihan {n}/{of}', 'Training {n}/{of}'], 'f5.bagus': ['Bagus!', 'Good!'], 'btn.suar': ['Suar', 'Beacon'],
+  'm5.1': ['Di Bawah Es', 'Under the Ice'], 'm5.1.where': ['Antartika, retakan es raksasa. Pesawat: Camar kutub.', 'Antarctica, a giant crack in the ice. Plane: polar Camar.'],
+  'm5.1.goal': ['Ambil inti tua dari dasar retakan, lalu keluar sebelum dindingnya menutup.', 'Take the ancient core from the bottom of the crack, then get out before the walls close.'],
+  'm5.1.tip': ['Pasang suar waktu turun. Tiap suar memberi waktu lebih waktu keluar.', 'Plant beacons on the way down. Each one buys you time on the way out.'],
+  'm5.1.star0': ['Inti tua terbawa pulang', 'Bring the core home'], 'm5.1.star1': ['Sisa waktu lebih dari 15 detik', 'More than 15 seconds left'], 'm5.1.star2': ['Semua suar terpasang, tanpa jatuh', 'Every beacon planted, no crashes'],
+  'm5.1.cara0': ['Turun pelan. Dekat tiang, tekan Suar.', 'Go down gently. Near a post, press Beacon.'], 'm5.1.cara1': ['Tahan pesawat di dalam lingkaran sampai intinya terangkat.', 'Hold the plane inside the circle until the core lifts.'], 'm5.1.cara2': ['Keluar secepatnya. Di celah terakhir, tahan Miring.', 'Get out fast. In the last gap, hold Bank.'],
+  'm51.l1': ['Geser jari kiri untuk berbelok', 'Drag with your left thumb to steer'], 'm51.l1s': ['Coba ke kiri dan ke kanan. Belum ada bahaya.', 'Try left and right. No danger yet.'],
+  'm51.l2': ['Tahan Miring', 'Hold Bank'], 'm51.l2s': ['Sayapnya tegak, jadi muat di celah sempit.', 'The wings go upright, so you fit through narrow gaps.'],
+  'm51.l3': ['Dekati tiang, lalu tekan Suar', 'Fly to the post, then press Beacon'], 'm51.l3s': ['Tombolnya hijau saat cukup dekat. Tiap suar menambah waktu keluar.', 'The button turns green when you are close. Each beacon adds escape time.'],
+  'm51.tTurun': ['Turun ke dasar', 'Go down to the bottom'], 'm51.tAngkat': ['Tahan di atas inti', 'Hold above the core'], 'm51.tKeluar': ['KELUAR!', 'GET OUT!'],
+  'm51.suar': ['Suar {n}/{of}', 'Beacons {n}/{of}'], 'm51.jarak': ['{n} m lagi', '{n} m to go'], 'm51.pasang': ['Pasang suar', 'Plant beacon'], 'm51.terpasang': ['Suar terpasang', 'Beacon planted'], 'm51.lewat': ['Suar terlewat', 'Beacon missed'], 'm51.tambah': ['+{n} detik', '+{n} seconds'],
+  'm51.ruang': ['Geser pesawat ke dalam lingkaran, dan tahan', 'Move the plane into the circle, and hold'], 'm51.keluar': ['Esnya menutup! Keluar!', 'The ice is closing! Get out!'],
+  'm51.batuL': ['◀ Es jatuh! Ke kiri', '◀ Falling ice! Go left'], 'm51.batuR': ['Es jatuh! Ke kanan ▶', 'Falling ice! Go right ▶'], 'm51.pilar': ['▲ Pilar tumbang! Naik', '▲ Falling pillar! Climb'], 'm51.jembatan': ['▼ Atapnya turun! Lewat bawah', '▼ The roof is dropping! Go under'], 'm51.longsorL': ['◀ Dinding runtuh! Ke kiri', '◀ Wall collapse! Go left'], 'm51.longsorR': ['Dinding runtuh! Ke kanan ▶', 'Wall collapse! Go right ▶'],
+  'm51.mBatu': ['Es jatuh', 'Falling ice'], 'm51.mPilar': ['▲ Lewat atas', '▲ Go over'], 'm51.mJembatan': ['▼ Lewat bawah', '▼ Go under'], 'm51.mLongsor': ['Runtuh', 'Collapse'], 'm51.mAman': ['Lewat sini', 'This way'], 'm51.mMulut': ['Tahan Miring', 'Hold Bank'],
+  'm51.atas': ['▼ Angin kutub di atas! Turun', '▼ Polar wind up there! Descend'], 'm51.mulut': ['Mulutnya menutup: tahan Miring', 'The opening is closing: hold Bank'],
+  'm51.habis': ['Dindingnya menutup', 'The walls closed'], 'm51.a1': ['Ulang dari ruang inti', 'Retry from the core chamber'], 'm51.a2': ['Ulang dari jalan keluar', 'Retry from the way out'],
+  'm5.2': ['Dua Front', 'Two Fronts'], 'm5.3': ['Pintu Langit', 'Door to the Sky'], 'm5.4': ['Jantung', 'The Heart'],
+} satisfies Record<string, [id: string, en: string]>

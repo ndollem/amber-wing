@@ -2,11 +2,16 @@
 import { level, type Level } from '../difficulty'
 import type { MissionId } from './missions'
 
-const KEY = 'amber-wing.cerita'
+import { DI_FASE5 } from '../halaman'
+
+const KEY = DI_FASE5 ? 'amber-wing.cerita.fase5' : 'amber-wing.cerita' // halaman uji Fase 5 punya progres sendiri
 interface Entry { stars: number; best: Partial<Record<Level, number>> }
 interface Data { v: 1; m: Partial<Record<MissionId, Entry>>; seen: string[]; /** babak terjauh yang pernah dicapai, untuk misi yang bisa dimulai dari babaknya */ part?: Partial<Record<MissionId, number>>; /** berapa kali tiap misi diterbangkan */ flown?: Partial<Record<MissionId, number>>; /** keputusan pemain yang diingat cerita */ pilihan?: Pilihan }
 /** 3.4: nomor sektor yang dibiarkan utuh. Dibaca di 6.2 dan epilog; tidak pernah ditampilkan sebelum itu */
-export interface Pilihan { '3.4'?: { dibiarkan: number[] } }
+/** 5.2: front yang dibela. Yang bertugas di sana selamat (tembok = Togar, airterjun = Kapten Laras), ikut terbang di 5.3, dan membantu di Fase 6; yang satunya terbungkus. Menurut permainan terakhir yang tamat */
+/** 5.4: Jantung sudah hancur dan langit sudah biru. Dipakai tema warna seluruh game sesudahnya */
+export interface Pilihan { '3.4'?: { dibiarkan: number[] }; '5.2'?: { front: Front; /** tidak ada kawan yang hilang di front itu */ utuh: boolean }; '5.4'?: { biru: true; /** tidak menembak satu pun penjaga di lorong */ lembut: boolean } }
+export type Front = 'tembok' | 'airterjun'
 const data: Data = { v: 1, m: {}, seen: [] }
 try { const d = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Data | null; if (d?.v === 1) Object.assign(data, d) } catch { /* mulai baru */ }
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(data)) } catch { /* tidak apa-apa */ } }
