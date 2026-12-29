@@ -1,0 +1,112 @@
+{
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Warm and homely. The first quoted line is motherly, the second a small joke that hurts him. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Satu kursi dibiarkan kosong. Mangkuknya sudah diisi. <short pause> Mamá Rosa bertanya, dalam bahasa Quechua. <short pause> \"Siapa yang belum datang? Makanannya jadi dingin.\" <short pause> \"Seorang teman, Ma. Dia sedikit tersesat.\"",
+  "token_masuk": 65,
+  "token_audio": 386,
+  "usd": 0.002348,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002348
+ },
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "One cool, level sentence about the fleet first. Then fond, warm and amused, a crowded family kitchen. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Andes, keesokan harinya. Di balik gunung, armada Kolektor sedang berkumpul. <short pause> Tapi di sebuah dapur yang sempit dan penuh asap, Mamá Rosa, ibu Mateo, mengaduk panci sebesar ember. <short pause> Di mejanya duduk skuadron paling ditakuti di dunia. Lutut mereka bersentuhan. <short pause> Dan Mateo terlihat seperti anak umur sepuluh tahun.",
+  "token_masuk": 90,
+  "token_audio": 599,
+  "usd": 0.003639,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003639
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet guilt, then a sound that makes everything stop, then sudden fast movement at the end. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole menatap mangkuk itu. Makanannya sendiri tidak ia sentuh. <short pause> Lalu dari luar terdengar suara mesin. Batuk-batuk, seperti mesin jahit. <short pause> Cole berdiri begitu cepat, sampai kursinya jatuh!",
+  "token_masuk": 53,
+  "token_audio": 376,
+  "usd": 0.002282,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002282
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Matter of fact and a little quick, without warning. The last sentence is quiet and empty. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Empat kali Bayu mengangkut orang keluar dari lembah. <short pause> Lalu Mateo memasangkan topi rajutnya ke kepala Cole. Dan kembali, untuk sebelas anak di sekolah kecil di puncak. <short pause> Jetnya sempat terbang. <long pause> Lalu semuanya putih.",
+  "token_masuk": 61,
+  "token_audio": 356,
+  "usd": 0.002167,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002167
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "As simple and quiet as possible. The quoted line is tender, as if he had only come home late. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Malamnya, abu turun. Hana dan Zainab naik dari lembah, membawa tandu yang tertutup selimut. <short pause> Tidak ada damar di sana. Tidak ada cahaya. <long pause> Mamá Rosa menaruh mangkuk yang sudah dingin itu di sampingnya. <short pause> \"Makanlah, anakku. Makanlah dulu.\"",
+  "token_masuk": 76,
+  "token_audio": 484,
+  "usd": 0.002942,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002942
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Very low and close, only company, no pity. Clear voice, no trembling. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole menekan topi rajut Mateo ke wajahnya. Bahunya berguncang. <short pause> Bayu duduk di sebelahnya. Ia tidak punya kata apa pun. <short pause> Jadi ia memegang belakang leher Cole. Dan tidak melepasnya.",
+  "token_masuk": 55,
+  "token_audio": 316,
+  "usd": 0.001924,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001924
+ },
+ "penutup-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Restrained and plain. The quoted lines are tired and sincere. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Lama kemudian, sebuah layar menyala. Solheim. Di belakangnya, orang-orang bersorak. <short pause> \"Fajar menghancurkan sepertiga armada mereka. Sekarang perang ini bisa kita akhiri.\" <short pause> \"Tuduhanmu dicabut. Kami membutuhkanmu, Bayu. Saya turut berduka soal teman kalian.\"",
+  "token_masuk": 75,
+  "token_audio": 526,
+  "usd": 0.003194,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003194
+ },
+ "penutup-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Bitter and finished in the first quoted line. The last one is an old woman's voice, small, quiet and unbreakable. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole berdiri dan meraih layar itu, siap melemparnya ke jurang. <short pause> \"Selesai. Aku keluar. Biar mereka menangkan perangnya sendiri.\" <short pause> Tidak ada yang membantah. Hana sudah melepas lencananya. <short pause> Lalu Mamá Rosa bicara. <short pause> \"Selesaikan. Jangan ada ibu lain yang seperti ini.\"",
+  "token_masuk": 83,
+  "token_audio": 535,
+  "usd": 0.003252,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003252
+ },
+ "penutup-p06": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Resolve, low and steady, counting the hands like a vow. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Zainab berjalan ke tengah, dan mengulurkan tangannya. <short pause> \"Kita selesaikan perang ini. Demi Mateo.\" <short pause> Tangan Hana. Tangan Sekar. Lalu tangan Cole, masih menggenggam topi itu.",
+  "token_masuk": 54,
+  "token_audio": 381,
+  "usd": 0.002313,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002313
+ },
+ "penutup-p07": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and distant, speaking to no one. Then a gentle, firm ending. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Semuanya menunggu Bayu. Ia menatap lembah yang kosong. <short pause> \"Tadi nggak ada cincinnya. Sama sekali.\" <short pause> \"...Dia bahkan nggak ditanya dulu.\" <long pause> Tidak ada yang mengerti maksudnya. Termasuk dirinya sendiri. <short pause> Ia menaruh tangannya di atas tangan mereka.",
+  "token_masuk": 74,
+  "token_audio": 439,
+  "usd": 0.002671,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002671
+ }
+}

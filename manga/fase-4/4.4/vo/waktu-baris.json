@@ -1,0 +1,399 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 17.05
+   },
+   {
+    "kode": "B2",
+    "mulai": 17.85,
+    "selesai": 45.27
+   },
+   {
+    "kode": "B3",
+    "mulai": 45.97,
+    "selesai": 60.87
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 8.42,
+    "id": "Kapadokia, sebelum matahari terbit. Semua bangsa akan bertemu di sini, untuk pertama kalinya sejak perang dimulai.",
+    "en": "Cappadocia, before sunrise. All nations would meet here, for the first time since the war began."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 9.36,
+    "selesai": 17.03,
+    "id": "Di lembah yang gelap, ratusan balon menyala dari dalam. Satu per satu. Seperti lentera.",
+    "en": "In the dark valley, hundreds of balloons lit up from within. One by one. Like lanterns."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 17.85,
+    "selesai": 23.94,
+    "id": "Bayu ditugaskan mengawal Dokter Leyla Aksoy, ilmuwan Direktorat, ke tempat konferensi.",
+    "en": "Bayu was to escort Doctor Leyla Aksoy, a scientist of the Directorate, to the conference."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 25.08,
+    "selesai": 31.65,
+    "id": "Leyla menyentuh topi tua Bayu dengan ujung jarinya. Lalu ia berbicara, dalam bahasa Turki.",
+    "en": "Leyla touched his old hat with her fingertips. Then she spoke, in Turkish."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 32.6,
+    "selesai": 37.14,
+    "id": "\"Jadi ini kamu. Tujuh tahun saya membaca berkasmu.\"",
+    "en": "\"So it's you. I read your file for seven years.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 38.08,
+    "selesai": 40.69,
+    "id": "\"Di kepala saya, kamu selalu anak kecil.\"",
+    "en": "\"In my head you were always a little boy.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 41.61,
+    "selesai": 45.23,
+    "id": "\"Berkas saya? Maaf, kita pernah ketemu, Dok?\"",
+    "en": "\"My file? I'm sorry, have we met, Doctor?\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 45.97,
+    "selesai": 47.49,
+    "id": "Dua pengawal memandangi mereka.",
+    "en": "Two guards were watching them."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 48.27,
+    "selesai": 54.09,
+    "id": "Leyla tersenyum lebar, dan menunjuk balon-balon itu. Tangannya gemetar. Suaranya turun.",
+    "en": "Leyla smiled broadly, and pointed at the balloons. Her hand was trembling. Her voice dropped."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 55.09,
+    "selesai": 58.24,
+    "id": "\"Hari ini akan saya ceritakan ke semua orang. Semuanya.\"",
+    "en": "\"Today I'm going to tell everyone. All of it.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 59.68,
+    "selesai": 60.69,
+    "id": "\"Antar saja saya ke sana, ya?\"",
+    "en": "\"Just get me there, will you?\""
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Turki",
+    "mulai": 32.15,
+    "ucapan": 32.6
+   },
+   {
+    "bahasa": "Turki",
+    "mulai": 54.64,
+    "ucapan": 55.09
+   }
+  ]
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 15.22
+   },
+   {
+    "kode": "B2",
+    "mulai": 15.67,
+    "selesai": 39.22
+   },
+   {
+    "kode": "B3",
+    "mulai": 39.72,
+    "selesai": 66.15
+   },
+   {
+    "kode": "B4",
+    "mulai": 66.75,
+    "selesai": 79.36
+   },
+   {
+    "kode": "B5",
+    "mulai": 79.96,
+    "selesai": 93.5
+   },
+   {
+    "kode": "B6",
+    "mulai": 94.4,
+    "selesai": 107.34
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 6.3,
+    "id": "Dokter Leyla tidak pernah sampai. Pesawatnya dihantam misil. Tanpa cincin.",
+    "en": "Doctor Leyla never arrived. A missile struck her plane. There was no ring."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 7.09,
+    "selesai": 10.63,
+    "id": "Kata Cole, misil itu datang dari sisi Bayu.",
+    "en": "Cole said it had come from Bayu's side."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 11.45,
+    "selesai": 15.18,
+    "id": "Malam itu juga, Bayu berdiri di tengah ruang sidang.",
+    "en": "That same night, Bayu stood in the middle of a courtroom."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 15.67,
+    "selesai": 22.09,
+    "id": "Di meja, sebuah peta. Semua garis serangan mengarah ke satu jet. Jetnya.",
+    "en": "On the table lay a map. Every line of attack led to one jet. His."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 23.02,
+    "selesai": 25.44,
+    "id": "Solheim bertanya, lembut sekali.",
+    "en": "Solheim asked, ever so gently."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 26.19,
+    "selesai": 30.91,
+    "id": "\"Jepang. Kano. Amazon. Dan sekarang Dr. Aksoy.\"",
+    "en": "\"Japan. Kano. The Amazon. And now Dr. Aksoy.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 31.69,
+    "selesai": 34.9,
+    "id": "\"Mereka selalu menemukanmu, Bayu. Bisa kamu jelaskan?\"",
+    "en": "\"They always find you, Bayu. Can you explain that?\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 35.62,
+    "selesai": 39.2,
+    "id": "\"Saya nggak tahu. Sumpah, saya juga pengin tahu kenapa.\"",
+    "en": "\"I don't know. I swear, I want to know why as much as you do.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 39.72,
+    "selesai": 46.12,
+    "id": "Cole melangkah maju. Di tangannya, selembar kertas. Bekas lipatannya kecil sekali.",
+    "en": "Cole stepped forward. In his hand was a sheet of paper. It had been folded very small."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 46.96,
+    "selesai": 50.84,
+    "id": "Sekar mengenalinya. Kertas yang dulu ia sembunyikan di sepatunya.",
+    "en": "Sekar knew it at once. The one she used to hide in her shoe."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 51.77,
+    "selesai": 56.37,
+    "id": "\"Cole, jangan. Itu dari lokerku. Kamu nggak ngerti itu gambar apa...\"",
+    "en": "\"Cole, don't. You took that from my locker. You don't know what that is...\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 57.16,
+    "selesai": 63.45,
+    "id": "\"Digambar di Bromo. Berbulan-bulan lalu. Kamu sudah tahu mereka mengejarmu, dan kamu nggak bilang.\"",
+    "en": "\"Drawn at Bromo. Months ago. You knew they were after you, and you never said a word.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 64.27,
+    "selesai": 65.77,
+    "id": "\"Kamu janji bakal bilang ke aku, Karam.\"",
+    "en": "\"You promised you'd tell me, Karam.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 66.75,
+    "selesai": 70.31,
+    "id": "\"Aku... aku juga baru lihat itu sekarang.\"",
+    "en": "\"I... I'm seeing that for the first time, too.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 71.62,
+    "selesai": 76.74,
+    "id": "Tidak ada yang percaya. Itu terlihat di wajah mereka, satu per satu.",
+    "en": "No one believed him. You could see it in their faces, one after another."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 78.12,
+    "selesai": 79.33,
+    "id": "Mateo menutup matanya.",
+    "en": "Mateo closed his eyes."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 80.07,
+    "selesai": 84.63,
+    "id": "Hana membuka mulut. Kali ini, ia memaksa dirinya bicara.",
+    "en": "Hana opened her mouth. This time, she forced herself to speak."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 85.25,
+    "selesai": 88.11,
+    "id": "\"Misil itu berbeda. Itu bukan milik mereka...\"",
+    "en": "\"That missile was different. It wasn't one of theirs...\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 89.11,
+    "selesai": 90.98,
+    "id": "Solheim berdiri, dan memotongnya.",
+    "en": "Solheim rose, and cut her off."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 91.81,
+    "selesai": 93.46,
+    "id": "\"Terima kasih, Letnan. Bawa dia.\"",
+    "en": "\"Thank you, Lieutenant. Take him away.\""
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 94.59,
+    "selesai": 99.44,
+    "id": "Pengawal memegang lengan Bayu. Di depan Marsekal, ia berhenti.",
+    "en": "The guards took Bayu by the arms. In front of the Marshal, he stopped."
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 100.28,
+    "selesai": 102.43,
+    "id": "Marsekal tetap menatap meja.",
+    "en": "The Marshal kept staring at the table."
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 103.58,
+    "selesai": 107.27,
+    "id": "Cuma ujung tongkatnya yang bergetar, mengetuk-ngetuk lantai batu.",
+    "en": "Only the tip of his cane was trembling, tapping against the stone floor."
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Norwegia",
+    "mulai": 25.74,
+    "ucapan": 26.19
+   },
+   {
+    "bahasa": "Inggris",
+    "mulai": 56.71,
+    "ucapan": 57.16
+   },
+   {
+    "bahasa": "Jepang",
+    "mulai": 84.8,
+    "ucapan": 85.25
+   },
+   {
+    "bahasa": "Norwegia",
+    "mulai": 91.36,
+    "ucapan": 91.81
+   }
+  ]
+ }
+}

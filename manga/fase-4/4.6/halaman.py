@@ -5,7 +5,7 @@ import os, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f'{D}/..')
 from bersama4 import *
 RS = LR + 'MAMA ROSA, separuh kanan. Dr. Leyla tidak dipakai.'; KB = p4 + 'kota-batu.png : KOTA BATU di punggung gunung. Bentuknya saja; gaya gambarnya ikut halaman manga.'
-F_RS = 'MAMA ROSA: exactly her sheet: short, round, solid, two long grey-black braids, brown felt hat, rust-red cardigan, ochre shoulder cloth, broad strong hands. No translator.'
+F_RS = 'MAMA ROSA: exactly her sheet: short, round, solid, two long grey-black braids, brown felt hat, rust-red cardigan, ochre shoulder cloth, broad strong hands. No translator. HER FACE CHANGES COMPLETELY from panel to panel; the three faces of her sheet look alike and only show who she is, not what she feels. Cooking: cheeks round and red, eyes narrowed by laughter, all laugh lines deep, teeth showing. Asking about the empty chair: eyebrows high, eyes wide open and worried, lips pressed, forehead full of lines. After the loss: every laugh line gone, cheeks sunken, eyelids heavy and swollen, dry eyes that do not blink, jaw set like stone, corners of the mouth pulled down. Never a proud smile.'
 F_DP = 'THE KITCHEN: one small low stone room, black beams, smoke under the ceiling, one round clay oven with a real fire, copper light, a rough wooden table far too small for so many people.'
 F_AN = 'THE ANDES: bare steep mountain ridges in layers, terraces with dry golden grass and rust-coloured fields, stone houses with straw roofs, thin air, amber sky.'
 F_AB = 'AFTER THE LIGHT, NIGHT: fine pale grey ash falls slowly and lies on everything like snow. The sky is dull violet-brown. Nothing burns. No body, no wound and no blood is ever visible.'

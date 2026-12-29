@@ -1,0 +1,101 @@
+{
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Warm and moved, like meeting someone from an old photograph. The last quoted line is puzzled and polite. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu ditugaskan mengawal Dokter Leyla Aksoy, ilmuwan Direktorat, ke tempat konferensi. <short pause> Leyla menyentuh topi tua Bayu dengan ujung jarinya. Lalu ia berbicara, dalam bahasa Turki. <short pause> \"Jadi ini kamu. Tujuh tahun saya membaca berkasmu.\" <short pause> \"Di kepala saya, kamu selalu anak kecil.\" <short pause> \"Berkas saya? Maaf, kita pernah ketemu, Dok?\"",
+  "token_masuk": 100,
+  "token_audio": 688,
+  "usd": 0.004178,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.004178
+ },
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Soft wonder, hopeful, almost festive. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Kapadokia, sebelum matahari terbit. Semua bangsa akan bertemu di sini, untuk pertama kalinya sejak perang dimulai. <short pause> Di lembah yang gelap, ratusan balon menyala dari dalam. Satu per satu. Seperti lentera.",
+  "token_masuk": 51,
+  "token_audio": 427,
+  "usd": 0.002587,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002587
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Low and hurried, a frightened secret behind a smile. The quoted lines are quick and hushed but clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Dua pengawal memandangi mereka. <short pause> Leyla tersenyum lebar, dan menunjuk balon-balon itu. Tangannya gemetar. Suaranya turun. <short pause> \"Hari ini akan saya ceritakan ke semua orang. Semuanya.\" <short pause> \"Antar saja saya ke sana, ya?\"",
+  "token_masuk": 72,
+  "token_audio": 373,
+  "usd": 0.002274,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002274
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Fast and grim, like a verdict read before the trial. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Dokter Leyla tidak pernah sampai. Pesawatnya dihantam misil. Tanpa cincin. <short pause> Kata Cole, misil itu datang dari sisi Bayu. <short pause> Malam itu juga, Bayu berdiri di tengah ruang sidang.",
+  "token_masuk": 54,
+  "token_audio": 381,
+  "usd": 0.002313,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002313
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Taut and quiet. The first quoted lines are gentle and dangerous, the last one is honest and helpless. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di meja, sebuah peta. Semua garis serangan mengarah ke satu jet. Jetnya. <short pause> Solheim bertanya, lembut sekali. <short pause> \"Jepang. Kano. Amazon. Dan sekarang Dr. Aksoy.\" <short pause> \"Mereka selalu menemukanmu, Bayu. Bisa kamu jelaskan?\" <short pause> \"Saya nggak tahu. Sumpah, saya juga pengin tahu kenapa.\"",
+  "token_masuk": 89,
+  "token_audio": 589,
+  "usd": 0.003579,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003579
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Tense and quick. The first quoted line pleads in a whisper. The later ones are hurt, not angry, and heavier. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole melangkah maju. Di tangannya, selembar kertas. Bekas lipatannya kecil sekali. <short pause> Sekar mengenalinya. Kertas yang dulu ia sembunyikan di sepatunya. <short pause> \"Cole, jangan. Itu dari lokerku. Kamu nggak ngerti itu gambar apa...\" <short pause> \"Digambar di Bromo. Berbulan-bulan lalu. Kamu sudah tahu mereka mengejarmu, dan kamu nggak bilang.\" <short pause> \"Kamu janji bakal bilang ke aku, Karam.\"",
+  "token_masuk": 114,
+  "token_audio": 661,
+  "usd": 0.004023,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.004023
+ },
+ "penutup-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Lost and quiet, disbelief all around. Taut, plain words. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "\"Aku... aku juga baru lihat itu sekarang.\" <short pause> Tidak ada yang percaya. Itu terlihat di wajah mereka, satu per satu. <short pause> Mateo menutup matanya.",
+  "token_masuk": 39,
+  "token_audio": 316,
+  "usd": 0.001916,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001916
+ },
+ "penutup-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Tight and urgent. The first quoted line is strained and unsure, the last is soft and final like a closing door. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Hana membuka mulut. Kali ini, ia memaksa dirinya bicara. <short pause> \"Misil itu berbeda. Itu bukan milik mereka...\" <short pause> Solheim berdiri, dan memotongnya. <short pause> \"Terima kasih, Letnan. Bawa dia.\"",
+  "token_masuk": 59,
+  "token_audio": 339,
+  "usd": 0.002063,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002063
+ },
+ "penutup-p06": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Very quiet and still, clear. Ends on a small sound. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Pengawal memegang lengan Bayu. Di depan Marsekal, ia berhenti. Marsekal tetap menatap meja. <long pause> Cuma ujung tongkatnya yang bergetar, mengetuk-ngetuk lantai batu.",
+  "token_masuk": 50,
+  "token_audio": 324,
+  "usd": 0.001969,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001969
+ }
+}
