@@ -3,8 +3,9 @@
 T = panel dari model 3D (manga/3d/bingkai42.py), D = halaman CX dekat-1, E = halaman CX dekat-2. Gambar CX yang dipakai: halaman-dekat-N-gabungan.png dari perbaiki.py."""
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../3d'))
 from campur import *
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../benda')); from gerak_benda import *
 LETAK = dict(zip(('gua',), baris(16, 456, 1))) | dict(zip(('pos', 'hutan'), baris(478, 1004, 1, 1.06))) | dict(zip(('kosong', 'roti'), baris(16, 500, 1.25, 1))) | dict(zip(('ranjang', 'helm'), baris(520, 1004, 1.5, 1))) | dict(zip(('pulang',), baris(16, 456, 1))) | dict(zip(('kursi', 'sepatu'), baris(478, 1004, 1.5, 1)))
-KODE = dict(T0='gua', T1='pos', T2='hutan', T3='kosong', T4='roti', T5='ranjang', T6='helm', T7='pulang', T8='kursi', T9='sepatu'); HAL3 = {'3d-1': ('T0', 'T1', 'T2'), '3d-2': ('T3', 'T4', 'T5', 'T6'), '3d-3': ('T7', 'T8', 'T9')}
+KODE = dict(T0='gua', T1='pos', T2='hutan', T3='kosong', T7='pulang'); HAL3 = {'3d-1': ('T0', 'T1', 'T2'), '3d-2': ('T3',), '3d-3': ('T7',)}
 SUSUN3 = dict(pos=('langit', 'gelap', 'terang', 'tebing', 'depan'), kosong=('langit', 'gelap', 'terang', 'tebing', 'depan', *[f'+bayang{i}' for i in range(5)]), pulang=('langit', 'mateo', 'hana', 'cole', 'zainab', 'walet'))
 # ---------- panel CX: garisnya, dan potongan yang digambar di sini ----------
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); from perbaiki4 import Kuas
@@ -52,16 +53,16 @@ KHUSUS = {'D4': mateo_bicara, 'D5': air_batu, 'D7': zainab_yakin, 'D9': tiga_lin
 def utuh_(k, L, asli, panel, tepi): return dasar(k, L, asli, panel)
 def dengan_zona(k, L, asli, panel, tepi): return zona(k, L, KHUSUS.get(k, utuh_)(k, L, asli, panel, tepi))
 LAIN = {k: dengan_zona for k in BENTUK}
-C = Campur(__file__, LETAK, KODE, HAL3, SUSUN3, {'D': 'dekat-1', 'E': 'dekat-2'}, BENTUK, LAIN); B, E = C.baris_vo('pembuka'), C.baris_vo('penutup')
+BB, LB = lipatan(*('B1', 'B2', 'B3', 'B4', 'B5')); C = Campur(__file__, LETAK, KODE, HAL3, SUSUN3, {'D': 'dekat-1', 'E': 'dekat-2'}, BENTUK | BB, LAIN | LB, HAL_B(*('B1', 'B2', 'B3', 'B4', 'B5'))); B, E = C.baris_vo('pembuka'), C.baris_vo('penutup')
 M_, N_ = lambda n: B[n]['mulai'], lambda n: E[n]['mulai']
 BUKA = [('T0', 0, ('gelap', 1.2), [(0, (768, 238, 620)), (1, (768, 246, 800))], [0]), ('T0b', M_(1) - .35, PT, [(0, (768, 246, 800)), (.55, (330, 262, 620)), (1, (320, 262, 580))], [1]), ('D1', M_(2) - .35, PT, MJ, [2]), ('D2', M_(3) - .4, PT, MJ, [3]), ('D4', 18.75, PT, MJ, []), ('D4b', M_(4) - .3, PT, [(0, 1.0), (1, (330, 520, 380))], [4]), ('D3', M_(5) - .4, PT, MJ, [5]),
  ('T1', M_(6) - .4, PT, DM, [6]), ('D5', M_(7) - .4, PT, MJ, [7]), ('D7', M_(8) - .35, PT, MJ, [8]), ('D6', 40.3, PT, MJ, []), ('T2', M_(9) - .45, PT, [(0, 1.0), (1, (1160, 700, 560))], [9])]
-TUTUP = [('T3', 0, ('gelap', .9), MJ, [0]), ('T7', N_(1) - .5, PT, [(0, (560, 236, 620)), (1, (700, 236, 800))], [1]), ('T5', N_(2) - .5, PT, [(0, (430, 760, 640)), (1, 1.0)], [2]), ('T4', 13.75, PT, MJ, []), ('D8', N_(3) - .4, PT, MJ, [3]), ('T6', 20.35, PT, MJ, []), ('D9', N_(4) - .4, PT, MJ, [4]), ('D9b', N_(5) - .4, PT, [(0, 1.0), (1, (1240, 850, 330))], [5]), ('E1', 33.6, PT, MJ, []),
- ('E2', N_(6) - .3, PT, MJ, [6]), ('E3', N_(7) - .4, PT, MJ, [7]), ('E4', 41.6, PT, MJ, []), ('E5', N_(8) - .3, PT, MJ, [8]), ('E6', N_(9) - .5, PT, MJ, [9]), ('T8', N_(10) - .5, PT, [(0, 1.05), (1, (470, 730, 640))], [10]), ('E7', N_(11) - .4, PT, MJ, [11]), ('T9', N_(12) - .5, PT, MJ, [12]), ('E8', N_(13) - .6, PT, MJ, [13])]
+TUTUP = [('T3', 0, ('gelap', .9), MJ, [0]), ('T7', N_(1) - .5, PT, [(0, (560, 236, 620)), (1, (700, 236, 800))], [1]), ('B2', N_(2) - .5, PT, [(0, (905, 160, 380)), (1, 1.0)], [2]), ('B1', 13.75, PT, MJ, []), ('D8', N_(3) - .4, PT, MJ, [3]), ('B3', 20.35, PT, MJ, []), ('D9', N_(4) - .4, PT, MJ, [4]), ('D9b', N_(5) - .4, PT, [(0, 1.0), (1, (1240, 850, 330))], [5]), ('E1', 33.6, PT, MJ, []),
+ ('E2', N_(6) - .3, PT, MJ, [6]), ('E3', N_(7) - .4, PT, MJ, [7]), ('E4', 41.6, PT, MJ, []), ('E5', N_(8) - .3, PT, MJ, [8]), ('E6', N_(9) - .5, PT, MJ, [9]), ('B4', N_(10) - .5, PT, [(0, 1.05), (1, (414, 540, 470))], [10]), ('E7', N_(11) - .4, PT, MJ, [11]), ('B5', N_(12) - .5, PT, MJ, [12]), ('E8', N_(13) - .6, PT, MJ, [13])]
 C.waktu(BUKA, 50.4, 'pembuka', 'buka'); C.waktu(TUTUP, 76.0, 'penutup', 'tutup')
 def awan(k, bayang=False): return [Lt(mundur=S0, kunci=C.geser(k, 0, -10)), Lp('gelap', 0, kunci=C.geser(k, 12, -22)), Lp('terang', 0, kunci=C.geser(k, 24, -30)), Lp('tebing', 0), *([Lp(f'bayang{i}', 0, kunci=kt((0, dict(a=0)), (.5 + i * .95, dict(a=0)), (1.3 + i * .95, dict(a=.55)), (max(C.A[k], 1.4 + i * .95), dict(a=.55)))) for i in range(5)] if bayang else []), Lp('depan', 0, kunci=C.geser(k, 40, -48))]
 def terbang(n, T, y, f, dx): K = [(round(i * T / 2 + f, 2), dict(x=round(dx * (i * T / 2 + f) / C.A['T7'], 1), y=y * (-1) ** i, r=.5 * (-1) ** i)) for i in range(int(C.A['T7'] / T * 2) + 2)]; return Lp(n, 0, kunci=kt((0, dict(x=0, y=0, r=0)), *K))
-H = {'T0': C.bingkai('T0', 9, False), 'T0b': C.bingkai('T0b', 9, False), 'T1': awan('T1'), 'T2': C.bingkai('T2', 7, False), 'T3': awan('T3', True), 'T4': C.bingkai('T4', 6), 'T5': C.bingkai('T5', 6), 'T6': C.bingkai('T6', 4), 'T8': C.bingkai('T8', 5), 'T9': C.bingkai('T9', 5),
+H = {'T0': C.bingkai('T0', 9, False), 'T0b': C.bingkai('T0b', 9, False), 'T1': awan('T1'), 'T2': C.bingkai('T2', 7, False), 'T3': awan('T3', True), 
  'T7': [Lt(mundur=S0, kunci=C.geser('T7', -40, 60)), *[terbang(n, T, y, f, dx) for n, T, y, f, dx in (('mateo', 2.6, 3, .4, -14), ('hana', 2.9, 3, .9, -10), ('cole', 3.1, 4, .2, -22), ('zainab', 2.7, 3, .7, -18), ('walet', 2.4, 4, .5, -28))]]}
 # ---------- gerak panel CX ----------
 pb, pt = C.bagian[0][1], C.bagian[1][1]; alat = {}
@@ -101,4 +102,6 @@ H |= {'D1': [bd(KEP('D1', [(98, 180), (100, 120), (150, 95), (180, 115), (176, 1
  'E6': [bd(BD([(448, 890), (470, 862), (560, 862), (586, 900), (560, 950), (480, 952), (448, 930)], (520, 850), *sekali_('E6', (0, dict(y=-9, r=-2)), (.55, dict(y=-10, r=-2)), (1.3, dict(y=2)), (1.7, d0))), BD([(404, 850), (420, 780), (456, 770), (448, 850), (420, 896)], (446, 768), *ombak('E6', 3, 2.2)))],
  'E7': [bd(BD([(740, 1004), (742, 905), (780, 870), (850, 862), (895, 890), (925, 1004)], (830, 1008), *sekali_('E7', (0, dict(x=10)), (.9, dict(x=10)), (1.7, dict(x=-7)), (2.0, dict(x=-5)))), KEP('E7', [(885, 760), (900, 695), (985, 690), (1016, 740), (998, 785), (950, 795)], (965, 800), 1.6, 2.6), BD([(850, 760), (870, 710), (900, 720), (895, 790), (862, 810)], (900, 740), *ombak('E7', 3, 2.2, 1)), BD([(622, 780), (632, 700), (740, 690), (790, 740), (770, 860), (690, 850)], (680, 860), *sekali_('E7', (0, dict(r=3)), (1.0, dict(r=3)), (1.7, dict(r=-2)))))],
  'E8': [bd(BD([(1074, 960), (1078, 925), (1124, 890), (1176, 900), (1190, 930), (1150, 938), (1100, 960)], (1085, 975), *sekali_('E8', (0, d0), (.8, d0), (1.5, dict(r=-3, y=-4)), (2.2, dict(r=-3, y=-4)), (2.9, d0))), KEP('E8', [(1150, 780), (1160, 710), (1240, 700), (1300, 740), (1290, 850), (1180, 860)], (1220, 870), 1.3, 2.6), BD([(1355, 900), (1362, 855), (1400, 845), (1470, 890), (1482, 920), (1420, 930), (1375, 940)], (1365, 950), *sekali_('E8', (0, d0), (1.2, d0), (2.2, dict(r=4, y=6)), (3.0, dict(r=4, y=6)))), BD([(1370, 820), (1390, 720), (1480, 710), (1500, 800), (1470, 865), (1400, 860)], (1440, 880), *sekali_('E8', (0, dict(r=0)), (1.2, dict(r=0)), (2.4, dict(r=-2.5, y=4)))))]}
+# ---------- panel benda dari CX ----------
+g_ = Benda(C); H |= {'B1': g_.B1('B1'), 'B2': g_.B2('B2'), 'B3': g_.B3('B3'), 'B4': g_.B4('B4'), 'B5': g_.B5('B5')}
 if __name__ == '__main__': C.tulis(H)
