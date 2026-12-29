@@ -11,6 +11,10 @@ Tujuannya: CX mengerjakan gambar tanpa pemilik game menempel prompt satu per sat
 
 CX tidak pernah mengubah antrean, menambah pekerjaan, atau mengubah teks prompt. Claude tidak pernah mengubah status. Kalau berkas lain di repo, termasuk berkas prompt, berbeda dengan aturan ini, aturan ini yang menang.
 
+## Kapan CX jalan
+
+Satu kali jalan dimulai saat pemilik game meminta di chat Codex, misalnya dengan menulis "lanjut antrean". Tugas terjadwal boleh dipakai kalau tersedia, tetapi tidak diperlukan. Aturannya sama untuk keduanya. Setiap kali jalan selalu mulai lagi dari langkah 1 dengan data terbaru, jangan memakai ingatan dari chat.
+
 ## Yang dilakukan CX setiap kali jalan
 
 1. **Periksa.** Jalankan dari folder repo:
@@ -83,4 +87,4 @@ Nilai `status` hanya `dikerjakan`, `selesai`, `gagal`. Waktu selalu waktu Jakart
 - Menjalankan `python3 antrean-cx/cek.py` sebelum push.
 - Setelah hasil masuk: memeriksa tiap panel, lalu menunjukkannya kepada pemilik game.
 - Misi berikutnya baru dimasukkan setelah pemilik game melihat gambar misi sebelumnya. Hasil baru tidak pernah otomatis menambah pekerjaan baru.
-- Untuk menghentikan semuanya: ubah `jeda` menjadi `true`. Pemilik game juga bisa menjeda tugas terjadwalnya langsung di Codex.
+- Untuk menghentikan semuanya: ubah `jeda` menjadi `true`. Pemilik game juga bisa berhenti menulis "lanjut antrean", atau menjeda tugas terjadwalnya di Codex kalau dipakai.
