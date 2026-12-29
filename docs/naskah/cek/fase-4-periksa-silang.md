@@ -242,4 +242,6 @@ Commit `5dad0a3` di `claude/keen-rubin-wjomnj` dibaca baris demi baris, bersama 
 - Dialog tetap sama persis dengan `fase-4.md`, dan `fase-4.md` tidak berubah.
 - Dua penghalusan dari sesi cerita, keduanya cocok dengan naskah: musuh di 4.2 menunggu "di balik awan" (`fase-4.md` baris 149), dan pembuka sidang 4.4 dipecah menjadi dua bagian.
 - Halaman "Narasi Fase 4" memuat teks yang sama. Panjangnya sekarang sekitar 15 menit.
-- Tidak ada masalah baru. Titik A dan B masih menunggu pemilik game.
+- Tidak ada masalah baru.
+- **Titik A diputuskan 2026-12-29: ditambahkan** (commit `90b2101`, sudah diperiksa ulang). Pembuka 4.6 sekarang: "Andes, keesokan harinya. Di balik gunung, armada Kolektor sedang berkumpul. Tapi di sebuah dapur yang sempit dan penuh asap, Mamá Rosa, ibu Mateo, mengaduk panci sebesar ember." Gambar pembuka dan catatan latar misi 4.6 ikut ditambah. Dialog tidak berubah.
+- Titik B (kain merah di desain Cermin) masih terbuka, dan tidak menahan rekaman.
