@@ -1,6 +1,6 @@
 # Pesawat dan benda Fase 5
 
-**Status, 2026-12-29.** Dibuat atas permintaan pemilik game untuk mempercepat game, tanpa menunggu penilaian satu per satu. Boleh dipasang sesi Fase 5; kalau pemilik game memberi catatan, bentuknya disesuaikan di sini. Sumber cerita: `docs/naskah/fase-5.md` (cabang orkestrator).
+**Status, 2026-12-29: MENUNGGU PERSETUJUAN pemilik game.** Dibuat atas permintaan pemilik game untuk mempercepat game, tanpa menunggu penilaian satu per satu. Boleh dipasang sesi Fase 5; kalau pemilik game memberi catatan, bentuknya disesuaikan di sini. Sumber cerita: `docs/naskah/fase-5.md` (cabang orkestrator).
 
 Halaman: `npm run fase5` lalu buka `dist-fase5/fase5.html`. Lembar acuan: `FASE=5 node tools/fase4.cjs <folder> [id]`, hasilnya di folder ini.
 

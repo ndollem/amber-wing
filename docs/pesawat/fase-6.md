@@ -2,7 +2,7 @@
 
 **SPOILER TERBESAR.** Jangan tampilkan apa pun dari berkas ini di halaman atau materi Fase 1 sampai 5.
 
-**Status, 2026-12-29.** Dibuat atas permintaan pemilik game untuk mempercepat game, tanpa menunggu penilaian satu per satu. Sumber cerita: `docs/naskah/fase-6.md` (cabang orkestrator). Halaman: `npm run fase6`, `dist-fase6/fase6.html`. Lembar acuan: `FASE=6 node tools/fase4.cjs <folder> [id]`. Cara memasang sama dengan `fase-5.md`.
+**Status, 2026-12-29: MENUNGGU PERSETUJUAN pemilik game.** Dibuat atas permintaan pemilik game untuk mempercepat game, tanpa menunggu penilaian satu per satu. Sumber cerita: `docs/naskah/fase-6.md` (cabang orkestrator). Halaman: `npm run fase6`, `dist-fase6/fase6.html`. Lembar acuan: `FASE=6 node tools/fase4.cjs <folder> [id]`. Cara memasang sama dengan `fase-5.md`.
 
 | Misi | Benda | Ekspor | Ketetapan |
 |---|---|---|---|
