@@ -4,6 +4,12 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### 4.4, 4.5, dan 4.6 sesudah ulasan
+- 4.4: misil terakhir terbang 4,6 detik, jadi "BELOK!" terbaca lebih dari satu detik sebelum ledakan. Bar menunjukkan pesawat Dr. Leyla, dan hitungan tembakan terpisah. Bintang "tidak pernah kena" tidak bisa didapat lagi dengan mengulang.
+- 4.5: tidak ada pengejar yang menembus tebing. Mereka melihat batu di depannya dan naik lebih dulu, juga sesudah menyerah. Kalimat Bayu tentang peringatan tidak terpotong lagi, dan babak Zainab harus dikemudikan.
+- 4.6: Roll menghindari peluru penjaga; tiap kali kena, 30 detik hilang. Mendarat harus pelan, dan di Pilot dan Ace harus memakai burner untuk keluar. Pesan gagalnya menyebut burner.
+- 4.6: orang-orang yang terbungkus damar terlihat di kaki gunung, dan hilang bersama cahayanya.
+
 ### Misi 4.6 Fajar: Fase 4 lengkap
 - Lembah berteras di Andes. Pipit menembus tembakan penjaga untuk memberi peringatan, lalu Rajawali Damar mengantar penduduk.
 - Tiga perjalanan yang berbeda: yang pertama tenang, yang kedua melawan angin lembah bersama Cole, yang ketiga bermuatan penuh ke tempat tinggi. Perjalanan keempat keluar dari lembah.

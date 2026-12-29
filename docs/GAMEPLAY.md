@@ -736,7 +736,7 @@ Kapadokia, fajar. Pesawat: Camar. Kode di `src/story/m44/`: `kawal.ts` (aturan d
 
 1. **Balon:** ikuti jalan Leyla. Balon paling rapat ada di pinggir dan di atas jalannya, jadi terbang tinggi justru menyenggol paling banyak. Di 2300 sampai 3500 m balon baru naik dari dasar lembah.
 2. **Perisai:** titik cahaya ditembakkan ke Leyla dari kiri, kanan, atas, atau bawah. Ketupat menandai tempat menghalangi, garis di bawahnya sisa waktunya. Di tempat itu cincin muncul; Roll di pita hijau menangkisnya. Menghalangi tanpa Roll tetap merusak Leyla 0,75.
-3. **Misil manusia:** lampu merah dan nada rapat 1,9 detik, tanpa cincin. Selalu kena, dan bukan kegagalan.
+3. **Misil manusia:** lampu merah dan nada rapat 4,6 detik, tanpa cincin. Selalu kena, dan bukan kegagalan.
 
 | | Kadet | Pilot | Ace |
 |---|---|---|---|
@@ -752,10 +752,10 @@ Alamat uji: `?misi=4.4&langsung=1&dari=1`. Bekukan: `&jarak=2600`, `&dari=1&ke=2
 
 Pedalaman Australia, malam berbintang keemasan. Pesawat: Pipit tua. Kode di `src/story/m45/`: `lari.ts` (aturan dan pilot uji), `gurun.ts`, `pemandangan.ts`, `main.ts`.
 
-1. **Lari:** misil pertama lambat, sambil Sekar mengajari membaca nadanya.
+1. **Lari:** misil pertama datang di detik 12,4 dan lambat, sambil Sekar mengajari membaca nadanya.
 2. **Cole:** terbang rendah di atas petak debu yang bertanda.
 3. **Mateo:** lewat celah sempit di dinding batu, tanpa burner. Jalan lebar di sebelahnya aman tetapi tidak dihitung.
-4. **Zainab:** tiap misil yang meleset menguras bahan bakarnya. Di pantai harus tinggal sedikit.
+4. **Zainab:** tiap misil yang meleset menguras bahan bakarnya; membentur dinding mengembalikan 10%. Di pantai harus tinggal sedikit.
 5. **Garis pantai:** nadanya menjadi satu garis panjang. Goyangkan sayap kiri, kanan, kiri.
 
 | | Kadet | Pilot | Ace |
@@ -774,14 +774,16 @@ Alamat uji: `?misi=4.5&langsung=1&dari=1` (2 = Mateo, 3 = Zainab). Bekukan: `&ja
 
 Andes, sore. Pesawat: Pipit tua, lalu Rajawali Damar. Kode di `src/story/m46/`: `ungsi.ts` (aturan dan pilot uji), `andes.ts`, `pemandangan.ts`, `main.ts`.
 
-1. **Peringatan:** terbang ke teras kota di tengah tembakan. Kena hanya membuat mesin batuk; babak ini tidak bisa gagal.
+1. **Peringatan:** terbang ke teras kota di tengah tembakan. Roll menghindari peluru; tiap kali kena, 30 detik jam cerita hilang. Babak ini tidak bisa gagal.
 2. **Tiga perjalanan:** naik tegak, terbang ke lapangan bertanda, turun, lalu kamera pindah ke antrean berikutnya. Jam cerita berjalan 8 sampai 12 kali lebih cepat, dan terbang pulang memakan 2 menit 30 detik.
 3. **Keluar:** 34 sampai 36 detik untuk melewati batas aman. Mateo menjemput sebelas anak di sekolah atas; tidak ada tugas yang menyiratkan ia bisa diselamatkan.
 
 | | Kadet | Pilot | Ace |
 |---|---|---|---|
 | Jam berjalan (kali lebih cepat, bertambah 10% tiap perjalanan) | 8,2 | 10,6 | 12 |
-| Jarak dari tengah yang sah saat menyentuh tanah (m) | 17 | 13 | 10 |
+| Jarak dari tengah yang sah saat menyentuh tanah (m) | 17 | 11 | 9 |
+| Paling cepat bergeser saat menyentuh tanah (m/detik) | 16 | 12 | 10 |
+| Harus keluar sampai (m di jalur) | 6150 | 6750 | 6750 |
 | Angin di perjalanan kedua (m/detik) | 22 | 32 | 40 |
 
 Antrean selesai naik pada 32:00, 24:00, 16:00, dan 6:00 kalau pemain tidak terlambat. Perjalanan kelima tidak pernah cukup. **Gagal:** jamnya melewati 6:00 sebelum perjalanan keempat, atau masih di dalam lembah saat hitungan habis; ulang dari perjalanan itu. **Bintang:** antrean terangkut semua; tidak ada perjalanan yang terlambat; semua pendaratan sekali coba.

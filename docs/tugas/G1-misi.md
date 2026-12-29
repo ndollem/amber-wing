@@ -725,3 +725,8 @@ Pilot uji: semua kebiasaan wajar tamat 6 dari 6 di ketiga tingkat, sekitar 3 men
 Keputusan sendiri: terbang pulang ke kota tidak dimainkan, supaya empat perjalanan tidak terasa mengulang; waktunya tetap dihitung. Perjalanan keempat sekaligus babak C, karena di naskah Rajawali keluar dari lembah dengan beban penuh.
 
 Yang belum untuk Fase 4: semua cutscene masih teks, suara dan kelancaran belum dicoba di HP sungguhan, dan 4.4 sampai 4.6 belum diulas penguji.
+
+### Ulasan 4.4 sampai 4.6 ditangani (2026-12-29)
+Dua temuan wajib dan semua yang "Sebaiknya" dibetulkan. `uji.ts` sekarang memeriksa jarak tiap pengejar 4.5 ke batu: paling dekat 14 m di semua percobaan, termasuk ujung sayapnya.
+
+Yang tidak diubah: di Kadet, melepas kendali di antara balon 4.4 hanya menyenggol satu balon (bintangnya tetap hilang), dan sayap Mateo di 4.5 memang hanya tergores kalau burner dipakai. Di Kadet, 4.5 babak Zainab masih bisa dilalui hanya dengan Roll, dan 4.6 bisa keluar tanpa burner, karena bantuan jalurnya sengaja lebih kuat.
