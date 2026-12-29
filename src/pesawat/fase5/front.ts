@@ -9,7 +9,6 @@ import { B, SAMPING, licinkan, nada, type Rancangan } from '../fase3/alat'
 import { orangJauh } from '../fase3/kapal'
 import { TEMBUS } from '../fase4/islandia'
 
-const BATA = (skala: string, dasar = '#a08f86') => `vec2 u = vec2((abs(on.x) > abs(on.z) ? op.z : op.x) * ${skala}, op.y * ${skala} * 1.8); u.x += mod(floor(u.y), 2.0) * 0.5; vec2 f = abs(fract(u) - 0.5); float h = fract(sin(dot(floor(u), vec2(12.9, 78.2))) * 437.5); col = h < 0.4 ? ${nada(dasar)} : h < 0.75 ? ${nada('#b3a294')} : ${nada('#8c7e7c')}; if (on.y < 0.6 && max(f.x, f.y) > 0.45) col *= 0.76;`
 const SALJU = `if (m > 10.5 && m < 11.5) { o = vec4(ramp(${hot('#8f8fb8')}, ${hot('#b9b6d2')}, ${hot('#e6dfe6')}, ${hot('#fff6ec')}, t + 0.3 + (b.g - 0.5) * 0.4), 1.0); return; }`
 /** kobaran api: titik kerucut berayun; bahan Semburan */
 const API = `if (m > 9.5 && m < 10.5) { float k = fract(op.y * 0.7 - uTime * 2.2 + b.g); o = vec4(k > 0.62 ? ${hot('#fff0b0')} : k > 0.25 ? ${hot('#ffb03a')} : ${hot('#f0641e')}, 1.0); return; }`
@@ -43,6 +42,9 @@ export const TEMBOK: Rancangan = { mesin: [], geo: () => { const b = new Builder
   licinkan(b, tabung([[3.05, 8.2, 9], [3.05, 14.2, 9]], 0.09, 5), B.Gelap); for (let i = 0; i < 4; i++) { const Q = (t: number): [V, V] => [[3.05 + 0.3 * Math.sin(t * 5), 13.9 - t * 0.35, 9.05 + t * 2.4], [3.05 + 0.3 * Math.sin(t * 5 + 0.5), 12.3 + t * 0.2, 9.05 + t * 2.3]], A = Q(i / 4), Z = Q((i + 1) / 4); const f = [A[0], Z[0], Z[1], A[1]]; b.part([f], B.Aksen); b.part([[...f].reverse()], B.Aksen) } return b.geometry() },
   cat: { aksen: '#d8402c', kedua: '#5a4a52', putih: nada('#c8b6a6'), awal: SALJU, badan: DINDING, kanopi: `col = ${hot('#ffcf6a')};` },
   gerak: { angka: () => ({ uTanjak: { value: 0 } }), vertex: `uniform float uTanjak; vec3 arah(vec3 v){ return v; } vec3 letak(vec3 p){ p.y += uTanjak * (p.z / ${RUAS_TEMBOK}.0); return p; }` } }
+
+/** ruas yang sama untuk kejauhan: siluet dan cat yang sama, sekitar sepersepuluh segitiganya. Pakai mulai jarak 250 m */
+export const TEMBOK_JAUH: Rancangan = { ...TEMBOK, geo: () => { const b = new Builder(), q = (x0: number, y0: number, x1: number, y1: number, z: number): V[] => [[-x0, y0, z], [x0, y0, z], [x1, y1, z], [-x1, y1, z]], ruas = (x0: number, y0: number, x1: number, y1: number, m: number) => join(b, q(x0, y0, x1, y1, -L2), q(x0, y0, x1, y1, L2), m); ruas(6.3, -14, 5.05, -2, B.Badan); ruas(5.4, -2, 5.1, -1.5, B.Toska); ruas(4.82, -1.55, 3.85, 6.9, B.Badan); ruas(4.25, 6.9, 4.1, 8.2, B.Badan); box(b, -2.4, 8.2, 0, 1.6, 0.3, RUAS_TEMBOK, B.Toska); for (const s of [-1, 1]) { box(b, s * 3.62, 8.2, 0, 0.62, 0.9, RUAS_TEMBOK, B.Badan); for (let i = 0; i < 8; i++) { box(b, s * 3.62, 9.1, -L2 + 1.5 + i * 3, 0.62, 1.35, 1.9, B.Badan); box(b, s * 3.62, 10.45, -L2 + 1.5 + i * 3, 0.8, 0.3, 2.05, B.Toska) } } return b.geometry() } }
 
 // --- menara jaga: dua lantai, jendela lengkung, atap bertingkat berujung lentik, api unggun sinyal di puncaknya, dan regu Togar
 /** jendela lengkung: bingkai batu menonjol, lubang gelap atau menyala di dalamnya. a = arah hadap */

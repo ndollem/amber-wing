@@ -2,7 +2,7 @@
 import * as THREE from 'three'
 import { hot } from '../../glsl'
 import { soloOutline } from '../../jet'
-import { MENARA_TEMBOK, RUAS_TEMBOK, TEMBOK } from '../../pesawat/fase5/front'
+import { MENARA_TEMBOK, RUAS_TEMBOK, TEMBOK, TEMBOK_JAUH } from '../../pesawat/fase5/front'
 import { bentukDari, catBaru, gerakkan, type Cat, type U } from '../../pesawat/fase3/alat'
 import { beep, guns } from '../../sound'
 import { heightAt } from '../../world'
@@ -16,13 +16,14 @@ import { KAPAL, type Tembok } from './tembok'
 export function makeTembok(rig: Rig, run: Tembok) {
   const { scene, uniforms, fx } = rig, v = new THREE.Vector3(), q = new THREE.Vector3(), PANJANG = RUAS_TEMBOK * BESAR
   // --- tembok: satu bentuk, digambar berulang; tiap ruas punya tanjakannya sendiri
-  { const n = Math.floor((LONG - 40) / PANJANG), g = bentukDari(TEMBOK).g.clone(), tanjak = new Float32Array(n), u = { ...uniforms, uTanjak: { value: 0 } } as unknown as U, kulit = catBaru(u, TEMBOK.cat as Cat, true); gerakkan(kulit, TEMBOK.gerak!)
+  /** kelompok ruas: yang rinci di dekat kamera, yang ringan di kejauhan */ const kelompok: { dekat: THREE.Mesh; jauh: THREE.Mesh; x: number; y: number; z: number }[] = []
+  { const n = Math.floor((LONG - 40) / PANJANG), rinci = bentukDari(TEMBOK).g, ringan = bentukDari(TEMBOK_JAUH).g, tanjak = new Float32Array(n), u = { ...uniforms, uTanjak: { value: 0 } } as unknown as U, kulit = catBaru(u, TEMBOK.cat as Cat, true); gerakkan(kulit, TEMBOK.gerak!)
     kulit.vertexShader = kulit.vertexShader.replace('uniform float uTanjak;', 'in float aTanjak;').replaceAll('uTanjak', 'aTanjak').replaceAll('modelMatrix', '(modelMatrix * instanceMatrix)').replaceAll('modelViewMatrix', '(modelViewMatrix * instanceMatrix)')
-    // digambar per kelompok enam ruas, supaya yang di luar pandangan tidak ikut dihitung
-    const KEL = 6, o = new THREE.Object3D(); o.rotation.order = 'YXZ'; for (let k = 0; k < n; k += KEL) {
-      const isi = Math.min(KEL, n - k), h = new THREE.BufferGeometry(), m = new THREE.InstancedMesh(h, kulit, isi); for (const nama in g.attributes) h.setAttribute(nama, g.attributes[nama]); if (g.index) h.setIndex(g.index)
-      for (let i = k; i < k + isi; i++) { const s = 20 + (i + 0.5) * PANJANG, a = at(s), y0 = punggung(s - PANJANG / 2), y1 = punggung(s + PANJANG / 2); o.position.set(a.x, (y0 + y1) / 2 - 9, a.z); o.rotation.y = a.yaw; o.scale.set(BESAR, BESAR, BESAR * 1.06); o.updateMatrix(); m.setMatrixAt(i - k, o.matrix); tanjak[i] = (y0 - y1) / BESAR }
-      h.setAttribute('aTanjak', new THREE.InstancedBufferAttribute(tanjak.slice(k, k + isi), 1)); m.computeBoundingSphere(); m.boundingSphere!.radius += 60; m.renderOrder = 2; scene.add(m) } }
+    // digambar per kelompok tiga ruas, supaya yang di luar pandangan tidak ikut dihitung
+    const KEL = 3, o = new THREE.Object3D(); o.rotation.order = 'YXZ'; for (let k = 0; k < n; k += KEL) {
+      const isi = Math.min(KEL, n - k), matriks: THREE.Matrix4[] = []; for (let i = k; i < k + isi; i++) { const s = 20 + (i + 0.5) * PANJANG, a = at(s), y0 = punggung(s - PANJANG / 2), y1 = punggung(s + PANJANG / 2); o.position.set(a.x, (y0 + y1) / 2 - 9, a.z); o.rotation.y = a.yaw; o.scale.set(BESAR, BESAR, BESAR * 1.06); o.updateMatrix(); matriks.push(o.matrix.clone()); tanjak[i] = (y0 - y1) / BESAR }
+      const buat = (g: THREE.BufferGeometry) => { const h = new THREE.BufferGeometry(); for (const nama in g.attributes) h.setAttribute(nama, g.attributes[nama]); if (g.index) h.setIndex(g.index); h.setAttribute('aTanjak', new THREE.InstancedBufferAttribute(tanjak.slice(k, k + isi), 1)); const m = new THREE.InstancedMesh(h, kulit, isi); matriks.forEach((q, i) => m.setMatrixAt(i, q)); m.computeBoundingSphere(); m.boundingSphere!.radius += 60; m.renderOrder = 2; scene.add(m); return m }
+      const dekat = buat(rinci), c = dekat.boundingSphere!.center; kelompok.push({ dekat, jauh: buat(ringan), x: c.x, y: c.y, z: c.z }) } }
   const asal = benda(scene, uniforms, MENARA_TEMBOK), menara = MENARA.map((s, i) => { const o = i ? salin(scene, asal) : asal, a = at(s); o.position.set(a.x, punggung(s) - 8, a.z); o.rotation.y = a.yaw; o.scale.setScalar(BESAR * (i === 2 ? 1.45 : 1.15)); for (const k of o.children) k.frustumCulled = true; return o })
   /** damar yang menutup menara: gumpal yang membesar dari kakinya */
   const gumpal = new THREE.IcosahedronGeometry(1, 3); { const p = gumpal.getAttribute('position'); for (let k = 0; k < p.count; k++) { const b = 0.93 + 0.12 * Math.sin(p.getX(k) * 7 + p.getY(k) * 5) * Math.sin(p.getZ(k) * 6); p.setXYZ(k, p.getX(k) * b, p.getY(k) * b, p.getZ(k) * b) } gumpal.computeVertexNormals() }
@@ -41,6 +42,7 @@ export function makeTembok(rig: Rig, run: Tembok) {
   return {
     kapal, menara, lubang,
     step(dt: number, T: number) {
+      for (const k of kelompok) { const c = rig.camera.position; k.dekat.visible = Math.hypot(k.x - c.x, k.y - c.y, k.z - c.z) < 330; k.jauh.visible = !k.dekat.visible }
       asap -= dt; const kepul = asap < 0; if (kepul) asap = 0.12
       MENARA.forEach((_, i) => { const k = run.menara[i], m = selimut[i], b = m.userData.k as number; m.visible = k > 0.02; m.scale.set(26 * b * (0.75 + 0.25 * k), 88 * b * k, 26 * b * (0.75 + 0.25 * k)); if (kepul && k < 1 && (run.diserang(i) || run.menembak[i] > 0)) fx.damaged(v.copy(sinyal[i]).add(q.set(0, Math.random() * 60, 0)), true) })
       // regu menembak: garis cahaya dari menara
