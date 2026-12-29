@@ -656,3 +656,10 @@ Pilihan yang diambil, untuk ditinjau:
 Hasil pilot uji: Kadet dan Pilot tamat 8/8 dengan pilot jempol, Ace 8/8 dengan rata-rata 0,6 gagal. Terbang tinggi atau tidak menyentuh layar tidak pernah tamat.
 
 Medan berlapis: `setLapis()` di `terrain.ts`, dipakai lewat `lapis` di `makeRig`.
+
+### Cutscene 3.5 dan 3.6 (2026-12-29)
+Dari cabang manga, commit 3b51dd9, dengan `pemutar.js` baru (`gelapSemua`).
+
+Teks bawahnya di daftar sesi manga tidak berlanjut ke panel berikutnya, dan satu kalimat pembuka 3.5 ("Di kiri dan kanannya duduk dua delegasi...") tidak ada sama sekali. `ambil-manga.py` sekarang melengkapinya dari `vo/waktu-baris.json`, khusus Fase 3; yang sudah tertulis tidak diubah. Periksa dengan `python3 tools/cek-subtitle.py`. Usul: sesi manga membetulkan daftarnya juga.
+
+Uji baru di `tools/uji-skuadron.cjs`: `utuh` (pemain baru dari 3.0 sampai akhir 3.6), `lima`, `enam`, dan `menu`.

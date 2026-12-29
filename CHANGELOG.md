@@ -4,11 +4,14 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Cutscene 3.5 dan 3.6: Fase 3 lengkap
+- Pembuka dan penutup 3.5 serta 3.6 bergerak, dalam dua bahasa. Semua cutscene Fase 3 sekarang terpasang.
+- Teks bawah 3.5 dan 3.6 dilengkapi: 18 kalimat hilang atau terpotong saat panel berganti.
+
 ### Misi 3.6 Lumbung
 - Penutup Fase 3 di Grand Canyon, dengan Walet serbu: menyusup di dasar ngarai, dikejar sambil tebingnya runtuh, lalu naik tegak lurus dan mematahkan tiga penopang.
 - Mateo membuka celah terakhir dan mendarat di tepi sungai. Lumbung jatuh ke gurun, dan ribuan lentera naik dari bangkainya.
 - Tiga kesempatan: jatuh pertama dan kedua langsung lanjut dari titik ulang.
-- Pembuka dan penutupnya masih berupa teks.
 
 ### Cutscene 3.3 dan 3.4, dan perapian Fase 3
 - Pembuka dan penutup 3.3 serta 3.4 bergerak, dalam dua bahasa. Tulisan di dalam gambarnya ikut bahasa yang dipilih.

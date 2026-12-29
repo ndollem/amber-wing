@@ -42,9 +42,19 @@ def amplop(mp3, mulai, lama):
         pcm = subprocess.run(['ffmpeg', '-v', 'error', '-i', '-', '-ac', '1', '-ar', '8000', '-f', 's16le', '-'], input=isi, capture_output=True, check=True).stdout
         v = np.abs(np.frombuffer(pcm, '<i2').astype(float)); v = v[:len(v) // 400 * 400].reshape(-1, 400).mean(1); v = np.convolve(v, [.25, .5, .25], 'same'); i = int(m * 20); n = min(len(v), len(out) - i); out[i:i + n] = np.clip(v[:n] / max(1, np.percentile(v, 97)), 0, 1)
     return [round(float(x), 2) for x in out]
+def lengkapi_subtitle(nama, c, folder):
+    """kalimat yang masih diucapkan saat panel berganti, atau yang teksnya tertinggal di daftar, ditambahkan ke panelnya. Sumbernya vo/waktu-baris.json dari sesi manga; yang sudah tertulis tidak diubah"""
+    r = baca(f'{folder}/vo/waktu-baris.json'); w = json.loads(r) if r else {}; n = 0
+    for x in c['audio']:
+        for b in (w.get(os.path.basename(x['berkas'])[:-4]) or {}).get('baris', []):
+            m, s = x['mulai'] + b['mulai'], x['mulai'] + b['selesai']
+            for q in c['panel']:
+                if min(s, q['selesai']) - max(m, q['mulai']) > .4 and all(t['id'] != b['id'] for t in q['subtitle']): q['subtitle'] = sorted(q['subtitle'] + [{'mulai': round(max(m, q['mulai']), 2), 'id': b['id'], 'en': b['en']}], key=lambda t: t['mulai']); n += 1
+    if n: print(f'{nama}: {n} teks bawah dilengkapi')
 def paket(nama, c, f):
     """satukan gerak, waktu, subtitle, gambar, dan suara satu cutscene. Mengembalikan jalur paket dan beratnya"""
     keluar = os.path.basename(f).replace('gerak', 'paket')  # pembuka dan penutup satu misi bisa tinggal di folder yang sama
+    if a.hanya: lengkapi_subtitle(nama, c, os.path.dirname(f))  # Fase 3 saja; Fase 1 dan 2 sudah dipasang dan disetujui apa adanya
     folder = os.path.dirname(f); gerak = json.loads(baca(f))['panel']; waktu = {q['kode']: q for q in c['panel']}; kurang = [q['kode'] for q in gerak if q['kode'] not in waktu]
     if kurang: sys.exit(f"{nama}: panel {', '.join(kurang)} ada di gerak.json tetapi tidak di daftar")
     dari_daftar = {os.path.basename(x['berkas'])[:-4] for x in c.get('gambar', []) if '/lapisan/' in x['berkas']}
