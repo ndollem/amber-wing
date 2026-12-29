@@ -26,6 +26,15 @@
       "selesai": "2026-12-30T04:58:40+07:00",
       "gambar_dibuat": 2,
       "catatan": ""
+    },
+    {
+      "id": "fase4-benda-1-2",
+      "jalan": "72afe1808649fa58",
+      "status": "dikerjakan",
+      "mulai": "2026-12-30T05:25:54+07:00",
+      "selesai": null,
+      "gambar_dibuat": null,
+      "catatan": ""
     }
   ]
 }
