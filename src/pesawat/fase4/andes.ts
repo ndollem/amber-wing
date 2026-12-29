@@ -6,7 +6,10 @@ import { acak, licin, tabung } from '../../laguna/loft'
 import { B, SAMPING, licinkan, nada, tempel, type Rancangan } from '../fase3/alat'
 import { menyatu, type Irisan } from '../fase3/menyatu'
 import { orangJauh } from '../fase3/kapal'
+import { antena, mata } from '../fase3/teknologi'
+import { TEPI } from '../fase3/menyatu'
 import { denganSendi } from './islandia'
+import { LOGO_GLSL } from './logo'
 
 // --- kota batu: punggung gunung berteras 190 x 140 m. Untuk dilihat dari udara; orang dan rumah jarak dekat digambar di cutscene
 const TINGGI = 5.5
@@ -61,6 +64,8 @@ function fajar(b: Builder, x: number, y: number, z: number, badan: number) {
   for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + i * Math.PI / 2, C = Math.cos(a), D = Math.sin(a), n: V = [-D, C, 0], p = (r: number, s: number, Z: number): V => [x + C * r - D * s, y + D * r + C * s, z + Z]; for (const s of [-0.42, 0.42]) plate(b, p(0.8, s, 3.5), p(0.8, s, 3.8), p(1.75, s, 3.5), p(1.75, s, 3.8), n, 0.04, 0.04, B.Logam); for (const r of [1.0, 1.36, 1.73]) plate(b, p(r, -0.42, 3.5), p(r, -0.42, 3.8), p(r, 0.42, 3.5), p(r, 0.42, 3.8), [C, D, 0], 0.03, 0.03, B.Logam); plate(b, p(0.8, 0, 3.5), p(0.8, 0, 3.8), p(1.73, 0, 3.5), p(1.73, 0, 3.8), n, 0.03, 0.03, B.Logam) }
 }
 const API_FAJAR = `if (m > 9.5 && m < 10.5) { o = vec4(uSiap > bayer() ? ${hot('#ffffff')} : ${hot('#8b97a6')}, 1.0); return; }`
+/** empat nada gelap yang tidak pernah memutih kena cahaya */
+const malam = (hex: string, t = 't') => { const n = parseInt(hex.slice(1), 16), k = (f: number) => '#' + [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.min(255, Math.round(v * f)).toString(16).padStart(2, '0')).join(''); return `ramp(${hot(k(0.5))}, ${hot(k(0.74))}, ${hot(hex)}, ${hot(k(1.32))}, ${t})` }
 const polos = 'vec3 arah(vec3 v){ return v; } vec3 letak(vec3 p){ return p; }'
 export const FAJAR: Rancangan = { mesin: [], geo: () => { const b = new Builder(); fajar(b, 0, 0, 0, B.Badan); for (const z of [-0.9, 0.9]) box(b, 0, 1.12, z, 0.22, 0.24, 0.5, B.Gelap); return b.geometry() },
   cat: { aksen: '#59636f', kedua: '#39404e', fungsi: 'uniform float uSiap;', awal: API_FAJAR, badan: `col = ${nada('#dfe3e8', 't + 0.05')}; if (op.z < -3.3 && op.z > -3.42 || op.z > 2.7) col = ${nada('#a9b1bc')}; if (abs(abs(atan(op.y, op.x)) - 1.5708) < 0.012 && op.z > -2.4 && op.z < 2.2) col *= 0.78; if (abs(op.z + 1.1) < 0.012 || abs(op.z - 1.15) < 0.012) col *= 0.78;` },
@@ -71,9 +76,30 @@ const S_BAWA: Irisan[] = [[0, -11, 7.4, 0.1, 1.9], [2.6, -8.6, 9.4, 0.08, 1.7], 
 export const PEMBAWA: Rancangan = { ujung: [27, 0, 16.6], mesin: [[-4, 0.7, 7.2, 0.5], [4, 0.7, 7.2, 0.5]], geo: () => denganSendi((b, tandai) => {
   menyatu(b, S_BAWA); b.loft([[-0.5, -10.1, 0.5], [-1.5, -8.4, 1.15], [-1.7, -5.6, 1.7], [-1.3, -1.6, 2.1], [-0.4, 3.6, 1.5]].map(([w, z, h]): V[] => [[w, 0.6, z], [w * 0.5, h + 0.35, z], [-w * 0.5, h + 0.35, z], [-w, 0.6, z]].map(q => q as V).reverse()), B.Badan); plate(b, [-1.15, 1.62, -7.9], [1.15, 1.62, -7.9], [-1.25, 1.9, -6.9], [1.25, 1.9, -6.9], [0, 0.9, -0.4], 0.06, 0.06, B.Gelap)
   for (const s of [-1, 1]) { b.loft([[-4.2, 0.9, 1.5], [-3.4, 1.15, 2.1], [2.8, 1.15, 1.9], [6.6, 0.7, 1.0]].map(([z, w, h]): V[] => [[4 * s - w * 1.25, 0.5, z], [4 * s - w * 0.8, h, z], [4 * s + w * 0.8, h, z], [4 * s + w * 1.25, 0.5, z]].map(q => q as V).reverse()), B.Badan); b.part([[[4 * s - 1.0, 0.72, -4.24], [4 * s + 1.0, 0.72, -4.24], [4 * s + 0.66, 1.42, -4.24], [4 * s - 0.66, 1.42, -4.24]].reverse() as V[]], B.Gelap); b.part([[[4 * s - 0.8, 0.62, 6.64], [4 * s + 0.8, 0.62, 6.64], [4 * s + 0.6, 0.94, 6.64], [4 * s - 0.6, 0.94, 6.64]] as V[]], B.Gelap) }
+  // bibir mulut udara bergerigi, parit semburan, dan sirip kecil peredam di belakangnya
+  for (const s of [-1, 1]) { for (let i = 0; i < 4; i++) { const x = 4 * s + (i - 1.5) * 0.5; plate(b, [x - 0.25, 1.46, -4.3], [x - 0.25, 1.5, -3.8], [x + 0.25, 1.46, -4.3], [x + 0.25, 1.5, -3.8], [0, 1, 0], 0.03, 0.03, B.Aksen); b.part([[[x - 0.25, 1.52, -4.3], [x + 0.25, 1.52, -4.3], [x, 1.46, -4.85]] as V[], [[x, 1.46, -4.85], [x + 0.25, 1.5, -4.3], [x - 0.25, 1.5, -4.3]] as V[]], B.Aksen) }
+    b.part([[[4 * s - 0.95, 0.66, 6.7], [4 * s - 1.15, 0.36, 8.3], [4 * s + 1.15, 0.36, 8.3], [4 * s + 0.95, 0.66, 6.7]] as V[]], B.Gelap); for (const q of [-0.5, 0, 0.5]) plate(b, [4 * s + q, 0.5, 6.8], [4 * s + q, 0.36, 8.2], [4 * s + q, 0.78, 7.0], [4 * s + q, 0.5, 8.1], SAMPING, 0.03, 0.02, B.Aksen)
+    // bidang kendali terpisah di tepi belakang, dan bilah pemecah di ujung sayap yang membuka ke atas dan ke bawah
+    for (const [x0, z0, x1, z1, c] of [[9.3, 9.02, 11.45, 7.89, 0.9], [11.6, 7.8, 13.75, 6.68, 0.9], [14.4, 6.95, 17.0, 9.44, 1.0], [17.15, 9.6, 19.8, 12.15, 1.0], [20.1, 12.42, 22.5, 13.86, 0.8]]) plate(b, [x0 * s, 0, z0 - 0.35], [x0 * s, -0.05, z0 + c], [x1 * s, 0, z1 - 0.35], [x1 * s, -0.05, z1 + c], [0, 1, 0], 0.09, 0.09, B.Kedua)
+    for (const q of [-1, 1]) plate(b, [22.8 * s, 0.05 * q, 13.2], [22.8 * s, 0.62 * q, 14.6], [25.2 * s, 0.03 * q, 14.7], [25.2 * s, 0.5 * q, 15.9], [0, q, -0.4], 0.05, 0.04, B.Aksen)
+    mata(b, 1.75 * s, -0.85, -7.4, 0.26); plate(b, [6.6 * s, 0.98, -1.4], [6.6 * s, 0.98, 1.2], [6.6 * s, 1.22, -0.6], [6.6 * s, 1.22, 1.0], SAMPING, 0.04, 0.03, B.Aksen) }
+  antena(b, 0, 2.28, 0.6, 0.4); licinkan(b, licin([[0, 1.9, 2.0, 0.1, 0.05], [0, 2.02, 3.2, 0.62, 0.24], [0, 1.8, 5.0, 0.5, 0.2], [0, 1.4, 6.6, 0.06]], 12), B.Aksen); licinkan(b, tabung([[-1.6, 0.5, -9.6], [-1.75, 0.5, -10.9]], [0.06, 0.03], 5), B.Logam)
   // ruang senjata: lubang gelap, dua daun pintu, dan Fajar yang bisa dilepas
   const y = -1.36; b.part([[[-1.7, y, -5], [1.7, y, -5], [1.7, y, 5], [-1.7, y, 5]] as V[]], B.Gelap); for (const s of [-1, 1]) { const m = b.mat.length; join(b, [[0.03 * s, y - 0.05, -5], [1.72 * s, y - 0.05, -5], [1.72 * s, y - 0.17, -5], [0.03 * s, y - 0.17, -5]], [[0.03 * s, y - 0.05, 5], [1.72 * s, y - 0.05, 5], [1.72 * s, y - 0.17, 5], [0.03 * s, y - 0.17, 5]], B.Badan); tandai(m, 1) } const m = b.mat.length; fajar(b, 0, 0, 0, B.Putih); tandai(m, 2) }),
-  cat: { aksen: '#59636f', kedua: '#39404e', putih: nada('#dfe3e8', 't + 0.05'), fungsi: 'uniform float uSiap;', awal: API_FAJAR, badan: `col = ${nada('#565d6d', 't - 0.15')}; float gigi = abs(fract(op.x * 0.42) - 0.5) * 0.9; if (abs(op.z - (ax * 1.0 - 6.4) - gigi) < 0.05 && ax < 22.0 || abs(op.z - (ax * 0.55 + 1.2) - gigi) < 0.05 && ax < 16.0) col = ${nada('#7d8696')}; if (N.y < -0.4) col = ${nada('#474d5c', 't + 0.6')}; float d = op.z + 11.0 - ax * 1.0; if (ax > 2.0 && abs(d - 1.1) < 0.05) col = ${nada('#7d8696')};` },
+  cat: { aksen: '#2a2e3a', kedua: '#252935', putih: nada('#dfe3e8', 't + 0.05'), fungsi: 'uniform float uSiap;' + TEPI(S_BAWA) + LOGO_GLSL, awal: API_FAJAR + ` if (m > 0.5 && m < 1.5 || m > 5.5 && m < 6.5) { o = vec4(m < 1.5 ? ${malam('#2a2e3b')} : ${malam('#242834')}, 1.0); return; }`,
+    // hampir hitam: dua nada kulit penyerap radar, sambungan bergerigi, tepi yang lebih tua, dan logo Direktorat yang dingin
+    badan: `vec2 petak = floor(vec2((op.z - ax) * 0.3, ax * 0.42)); float h = fract(sin(dot(petak, vec2(12.9, 78.2))) * 437.5), d = op.z - depan(ax), k = belakang(ax) - op.z; bool atas = on.y > 0.25, bawah = on.y < -0.25;
+    col = h < 0.3 ? ${malam('#2b2f3c')} : h < 0.7 ? ${malam('#303543')} : ${malam('#353a49')}; if (N.y < -0.4) col = h < 0.5 ? ${malam('#262a36', 't + 1.1')} : ${malam('#2b303d', 't + 1.1')};
+    vec3 garis = ${malam('#4d5466', 't + 0.8')}; float gigi = abs(fract(ax * 0.62) - 0.5) * 0.7; if (d < 0.75 + gigi * 0.6 || ax > 1.8 && k < 0.5 + gigi * 0.5) col = ${malam('#1f222d')}; if (abs(d - 0.75 - gigi * 0.6) < 0.045 || ax > 1.8 && abs(k - 0.5 - gigi * 0.5) < 0.04) col = garis;
+    // sambungan panel: sejajar tepi depan, sejajar tepi belakang, dan rusuk sayap
+    if (d > 0.8 && k > 0.6) { if (abs(d - 3.1 - gigi) < 0.04 || abs(d - 6.4) < 0.035 && ax < 9.0 || abs(fract((ax + 0.6) / 3.2) - 0.5) < 0.011 && ax > 5.6 || abs(ax - 5.7) < 0.035) col = garis; vec2 u = vec2(mod(ax, 3.2) - 1.6, mod(d, 3.1) - 1.9); if (abs(max(abs(u.x) - 0.62, abs(u.y) - 0.34)) < 0.03 && ax > 6.5 && h > 0.45) col = garis; if (length(u - vec2(1.1, 0.7)) < 0.07) col = garis; }
+    // pintu roda dan pintu senjata bergerigi di perut
+    if (bawah) { vec2 r = vec2(abs(ax - 5.2) - 1.0, abs(op.z - 1.2) - 2.3); float g2 = abs(fract(op.x * 1.8) - 0.5) * 0.4; if (abs(max(r.x, r.y - g2)) < 0.045) col = garis; }
+    if (atas && ax < 1.0 && op.z > -4.6 && op.z < -3.4 && (abs(abs(op.z + 4.0) - 0.5) < 0.04 || abs(ax - 0.42) < 0.03 && abs(op.z + 4.0) < 0.5)) col = garis;
+    // lampu formasi: garis tipis putih dingin di dekat ujung sayap
+    if (abs(ax - 19.0) < 0.07 && d > 1.4 && d < 2.9) col = ${hot('#b9c8d8')};
+    // logo: besar di sayap kiri atas dan kanan atas, satu lagi di perut kiri
+    if ((atas || bawah && op.x < 0.0) && logoDir(vec2(ax - 12.0, -(op.z - 4.55)) / 2.05) > 0.5) col = ${malam('#aab4c2', 't + 0.7')};` },
   gerak: { angka: () => ({ uSiap: { value: 0.15 }, uPintu: { value: 0 }, uJatuh: { value: 0 } }), vertex: /* glsl */ `in float aSendi; uniform float uPintu, uJatuh;
   vec3 dn(vec3 v, float a){ float k = cos(a), s = sin(a); return vec3(v.x * k - v.y * s, v.x * s + v.y * k, v.z); }
   float sd(){ return sign(position.x) * uPintu * 1.75; }

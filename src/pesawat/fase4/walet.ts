@@ -27,7 +27,7 @@ const kait: Kait = (b, tandai) => {
 const f4 = (n: number) => n.toFixed(4)
 const J = `length(max(abs(op - vec3(0.0, ${INTI.y}, ${INTI.z + INTI.L / 2})) - vec3(0.35, 0.3, 2.9), 0.0))`
 export const WALET_DAMAR: Rancangan = { ...WALET_SERBU, geo: () => serbu({ tetap: TETAP, kait }), datar: false, mesin: [[0, INTI.y, INTI.z + INTI.L, 0.6]],
-  cat: catDamar(catWalet(SAYAP_SERBU, 4.9), { jarak: J, jangkau: 9.5, sisik: 0.5, sarang: `vec2(atan(op.y - ${INTI.y}, op.x) * 0.85, op.z)`, besar: '0.32' }),
+  cat: catDamar(catWalet(SAYAP_SERBU, 4.9), { jarak: J, jangkau: 9.5, sisik: 0.5, rapat: 2.1, sarang: `vec2(atan(op.y - ${INTI.y}, op.x) * 0.85, op.z)`, besar: '0.32' }),
   gerak: { angka: () => ({ uSayapLuar: { value: 0 }, ...angkaDamar() }), vertex: `in float aSendi; uniform float uSayapLuar;` + GERAK_DAMAR + `
   vec3 datar(vec3 v, float a){ float k = cos(a), s = sin(a); return vec3(v.x * k - v.z * s, v.y, v.x * s + v.z * k); }
   vec3 arah(vec3 v){ if (aSendi < 0.5 || aSendi > 1.5) return v; float q = sign(position.x); v.x *= q; v = datar(v, uSayapLuar * ${f4(RAPAT)}); v.x *= q; return v; }

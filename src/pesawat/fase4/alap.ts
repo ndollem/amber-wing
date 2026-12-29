@@ -1,5 +1,5 @@
-// Alap Damar (4.1, 4.3): Alap Mk II bermesin damar. Dua versi untuk dipilih pemilik game:
-// A = satu inti besar di ekor, di antara dua sirip, disuapi kedua mulut udaranya. B = kedua mesinnya menjadi damar.
+// Alap Damar (4.1, 4.3): Alap Mk II bermesin damar. Yang resmi versi A, dipilih pemilik game 2026-12-29: satu inti besar di ekor, di antara dua sirip, disuapi kedua mulut udaranya.
+// Versi B (kedua mesinnya damar) tidak dipakai, tetapi disimpan.
 import { licin } from '../../laguna/loft'
 import { B, licinkan, type Kait, type Rancangan } from '../fase3/alat'
 import { CAT_ALAP2, DASAR2, GERAK, alap2 } from '../fase3/alap2'
@@ -30,3 +30,5 @@ const K = versi(SAMPING, (b, tandai) => {
   for (const s of [-1, 1]) { const I = { ...SAMPING, x: SAMPING.x * s }; inti(b, tandai, I); lidah(b, tandai, [I.x, I.y, I.z + I.L], 0.72); licinkan(b, licin([[1.0 * s, -0.4, 0.8, 0.6, 0.55], [1.08 * s, -0.3, 2.6, 0.92, 0.84], [1.16 * s, -0.2, 4.0, 1.04, 1.0], [I.x, I.y, 4.85, 1.05, 1.03], [I.x, I.y, 5.15, 0.93, 0.92]], 16), B.Badan) }
 }, [[4.9, 0.16, 1.7, -1.1, -0.1]], [0.6, 0.6, 1.6], 0.74)
 export const ALAP_DAMAR_A = A.terbang, ALAP_DAMAR_A_PARKIR = A.parkir, ALAP_DAMAR_B = K.terbang, ALAP_DAMAR_B_PARKIR = K.parkir
+/** yang resmi */
+export const ALAP_DAMAR = ALAP_DAMAR_A, ALAP_DAMAR_PARKIR = ALAP_DAMAR_A_PARKIR
