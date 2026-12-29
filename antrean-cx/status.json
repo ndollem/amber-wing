@@ -17,6 +17,15 @@
       "selesai": "2026-12-30T04:49:27+07:00",
       "gambar_dibuat": 1,
       "catatan": ""
+    },
+    {
+      "id": "4.3-dekat",
+      "jalan": "dd62dec62c3c0e3c",
+      "status": "dikerjakan",
+      "mulai": "2026-12-30T04:53:28+07:00",
+      "selesai": null,
+      "gambar_dibuat": null,
+      "catatan": ""
     }
   ]
 }
