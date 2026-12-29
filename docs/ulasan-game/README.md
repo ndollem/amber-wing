@@ -23,28 +23,20 @@ Temuan diurutkan **Wajib**, **Sebaiknya**, **Kecil**. Tiap temuan memuat tingkat
 5. Uji juga pilot yang mengakali aturan intinya, misalnya melepas tombol tiap kali masalahnya datang (pelajaran 4.1).
 
 ## Sambungan antar fase
-1. **Saat cabang digabung.** Fase 5 menyimpan `pilihan['5.4']` dan memasang tema `biru` sesudah 5.4. Di cabang Fase 6, tipe `Pilihan` belum punya '5.4', dan `src/main.ts` selalu memasang tema `senja`. Ambil versi Fase 5, supaya layar judul tetap biru sesudah 5.4.
+1. **Saat cabang digabung.** Fase 5 menyimpan `pilihan['5.4']` dan memasang tema `biru` sesudah 5.4. Di cabang Fase 6, tipe `Pilihan` belum punya '5.4', dan `src/main.ts` selalu memasang tema `senja`. Ambil versi Fase 5, supaya layar judul tetap biru sesudah 5.4. Langkahnya ada di `docs/tugas/F5-untuk-fase-6.md` di cabang Fase 5. Untuk 4.6, ambil versi Fase 4 (c68393d): cabang Fase 5 masih memuat 4.6 yang lama.
 2. Beres: pilihan 5.2 (`front`) dibaca benar di 6.4 dan 6.5, dan pilihan 3.4 dibaca di 6.2.
 3. Beres: `tambahJatuh()` sudah dipanggil di Fase 4 dan 5, dan isinya sama di kedua cabang.
 
 ## Keadaan
+Uji ulang terakhir: 2026-12-30.
+
 | Misi | Commit yang diuji | Hasil |
 |---|---|---|
-| 4.1 | a457225, diulang di 05b36c7 | siap dimainkan |
-| 4.2 | a457225, diulang di 05b36c7 | siap dimainkan |
-| 4.3 | a10be5c, diulang di 05b36c7 | siap dimainkan |
-| 4.4 | 05b36c7 | **satu wajib**: "BELOK!" muncul sesudah ledakan |
-| 4.5 | 05b36c7 | **satu wajib**: pengejar menembus tebing |
-| 4.6 | 05b36c7 | siap dimainkan |
-| 5.1 | 319468e | siap dimainkan |
-| 5.2 | 319468e | siap dimainkan |
-| 5.3 | 319468e | siap dimainkan |
-| 5.4 | 319468e | siap dimainkan |
+| 4.1, 4.2, 4.3 | 05b36c7 | siap dimainkan |
+| 4.4, 4.5, 4.6 | c68393d | siap dimainkan |
+| 5.1, 5.2, 5.3, 5.4 | fe67cc9 | siap dimainkan |
 | 6.0 | 1d3cf16 | menunggu gambar |
 | 6.1 | 5f54177 | siap dimainkan |
-| 6.2 | 5f54177 | siap dimainkan |
-| 6.3 | 5f54177 | siap dimainkan |
-| 6.4 | 5f54177 | siap dimainkan |
-| 6.5 | 5f54177 | siap dimainkan |
+| 6.2, 6.3, 6.4, 6.5 | 8fa0e12 | siap dimainkan |
 
 "Siap dimainkan" berarti tidak ada hal wajib. Belum diuji di mana pun: suara, sentuhan sungguhan, dan kelancaran di HP.
