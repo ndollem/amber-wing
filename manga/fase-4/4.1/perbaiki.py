@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Halaman 4.1 dengan Alap Damar dari model 3D yang disetujui. Pakai: python3 manga/fase-4/4.1/perbaiki.py -> halaman-{inti,lencana,senandung}-gabungan.png. Berkas asli CX tidak diubah.
+Gambar modelnya di folder 3d/ (warna, arah permukaan, dan bahan tiap pixel); cara membuatnya di 3d/README.md. Titik dalam pixel halaman."""
+import importlib.util, os, sys
+import cv2, numpy as np
+from PIL import Image
+D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [f'{D}/../../gerak', f'{D}/../../fase-3']
+_s = importlib.util.spec_from_file_location('perbaiki33', f'{D}/../../fase-3/3.3/perbaiki.py'); p3 = importlib.util.module_from_spec(_s); _s.loader.exec_module(p3)
+from tambalan import dasar_, isi
+Kuas, daerah, gemuk = p3.Kuas, p3.daerah, p3.gemuk; NAVY = np.array((20, 16, 40)); YY, XX = np.mgrid[0:1024, 0:1536]; B2 = ((YY // 2 + XX // 2) % 2) * 2 - 1
+def buka(n): return np.array(Image.open(f'{D}/halaman-{n}.png').convert('RGB'))
+def halus(x, a, b): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
+def model(nama, x, y):
+    """gambar model di letaknya di halaman: warna, topeng, garis tepi, arah permukaan (y ke atas), nomor bahan, dan letak di jet (z ke ekor, y ke atas)"""
+    o = {}
+    for j in ('warna', 'arah', 'bahan'):
+        r = np.array(Image.open(f'{D}/3d/{nama}-{j}.png').convert('RGBA')); h, w = r.shape[:2]; f = np.zeros((1024, 1536, 4)); y0, x0, y1, x1 = max(0, y), max(0, x), min(1024, y + h), min(1536, x + w); f[y0:y1, x0:x1] = r[y0 - y:y1 - y, x0 - x:x1 - x]; o[j] = f
+    m = o['warna'][..., 3] > 0; b = o['bahan']; garis = m & (b[..., :3].min(2) > 250); return o['warna'][..., :3], m, garis, o['arah'][..., 1] / 125 - 1, np.where(garis | ~m, -1, np.round(b[..., 0] / 12) - 1), b[..., 1] / 255 * 24 - 12, b[..., 2] / 255 * 9 - 4
+def pasang(a, nama, x, y, panel, depan=None, kali=(.94, .78, .8), tambah=(6, 0, 10), tepi=(255, 170, 84), kuat=.6, damar=.35, terang=1., inti=0., gelap_bawah=.25, tebal=1):
+    """tempelkan modelnya: warna mengikuti halaman, garis tepi biru tua yang sama tebalnya, cahaya tepi di sisi atas, dan pendar amber di dekat inti. depan = topeng benda di depannya"""
+    w, m, garis, atas, bhn, z, tinggi = model(nama, x, y); lum = w.mean(2); pucat = (bhn == 0) & (np.ptp(w, 2) < 26) & (lum > 120); w = w.copy(); w[pucat] = (176, 104, 50)  # urat yang padam: amber redup, bukan abu-abu
+    b = w * np.array(kali) * terang; b = np.where(lum[..., None] > 165, b * np.array((1.1, 1.02, .84)), b) + np.array(tambah); b *= (1 - gelap_bawah * halus(-atas, -.1, .8))[..., None]; p = damar * halus(z, 2.5, 9) * np.where(bhn == 10, 0, 1) * (.55 + .45 * halus(lum, 20, 150)); b += p[..., None] * np.array((120, 62, 8)); b[bhn == 10] = (255, 206, 84); q = bhn == 12; l_ = lum[q]; b[q] = b[q] * (1 - inti) + inti * np.stack([np.interp(l_, [50, 95, 130, 170], v) for v in ((176, 232, 255, 255), (78, 134, 186, 224), (20, 26, 48, 96))], -1); b *= (1 + .025 * B2)[..., None]
+    naik = m & ~garis & (np.roll(garis, 1, 0) | np.roll(garis, 2, 0)) & ~np.roll(garis, -1, 0) & (atas > .05); b[naik] = b[naik] * (1 - kuat) + np.array(tepi) * kuat * (terang * .5 + .5); luar = gemuk(m, tebal) & ~m if tebal else np.zeros_like(m); b[garis | luar] = NAVY; t = (m | luar) & panel & (~depan if depan is not None else True); a[t] = np.clip(b, 0, 255).astype(np.uint8)[t]; return t
+def bayangan(a, m, k, warna=(.5, .45, .62)): a[m] = np.clip(a[m] * (1 - k + k * np.array(warna)), 0, 255)
+def _isi_baris(v, m):
+    """tiap baris: warna sah terdekat di kiri dan kanan lubang, beserta jaraknya. v = gambar, m = sah"""
+    n = m.shape[1]; K = np.broadcast_to(np.arange(n), m.shape); kiri = np.maximum.accumulate(np.where(m, K, -1), 1); kanan = np.minimum.accumulate(np.where(m, K, 10 ** 6)[:, ::-1], 1)[:, ::-1]; R = np.arange(m.shape[0])[:, None]
+    dk = np.where(kiri < 0, 1e6, K - kiri); dn = np.where(kanan > n, 1e6, kanan - K); return v[R, np.maximum(kiri, 0)], v[R, np.minimum(kanan, n - 1)], dk, dn
+def _kutub(a, sah, c, N=1500, R=760):
+    cx, cy, k = c; t, r = np.meshgrid(np.linspace(-.25, np.pi + .25, N), np.arange(R)); x, y = (cx - np.cos(t) * r).astype(np.float32), (cy - np.sin(t) * r / k).astype(np.float32); return cv2.remap(a, x, y, cv2.INTER_NEAREST, borderValue=0), cv2.remap(sah.astype(np.uint8), x, y, cv2.INTER_NEAREST, borderValue=0) > 0
+def cari_lengkung(a, lubang, sah, awal, n=700, acak=3):
+    """pusat dan gepengnya lengkungan hanggar, dicari supaya rusuk di kiri dan kanan lubang bertemu"""
+    f = a.astype(np.float32).mean(2); f = f - cv2.GaussianBlur(f, (0, 0), 9); L = np.dstack([f, lubang.astype(np.float32), f]); rg = np.random.default_rng(acak)
+    def nilai(c):
+        v, m = _kutub(L, sah, c, 760, 700); hole = (v[..., 1] > .5) & ~m; q, w, d1, d2 = _isi_baris(v[..., 0], m); ok = hole & (d1 < 200) & (d2 < 200); return 9e9 if ok.sum() < 400 else float((np.abs(q - w)[ok]).mean() / (np.abs(q)[ok].mean() + np.abs(w)[ok].mean() + 1e-3))
+    c, v = np.array(awal, float), nilai(awal); lebar = np.array((60, 60, .25))
+    for i in range(n):
+        u = c + rg.normal(size=3) * lebar * (1 - i / n) ** 1.5 * .8; 
+        if .6 < u[2] < 1.7 and (z := nilai(u)) < v: c, v = u, z
+    return tuple(c), v
+def isi_lengkung(a, lubang, sah, c, s=14):
+    """teruskan rusuk hanggar melewati lubang: rincian dari sisi terdekat di lengkungan yang sama, warna dasarnya dari sekitar"""
+    f = a.astype(np.float32); rendah = dasar_(a, sah, s); tinggi = np.where(sah[..., None], f - rendah, 0).astype(np.float32); v, m = _kutub(tinggi, sah, c, 4200, 1100); q, w, d1, d2 = _isi_baris(v, m); u = halus(d1 / np.maximum(d1 + d2, 1), .32, .68)[..., None]; o = q * (1 - u) + w * u
+    ys, xs = np.nonzero(lubang); cx, cy, k = c; r = np.hypot(xs - cx, (ys - cy) * k); t = np.arctan2((cy - ys) * k, cx - xs); t = np.where(t < -.3, t + 2 * np.pi, t); j = np.clip(((t + .25) / (np.pi + .5) * 4199).round().astype(int), 0, 4199); i = np.clip(r.round().astype(int), 0, 1099); b = a.copy(); b[ys, xs] = np.clip(rendah[ys, xs] + o[i, j], 0, 255); return b
+def isi_lantai(a, lubang, sah):
+    """lantai: guratannya mendatar, jadi diteruskan di baris yang sama dan dicampur dari kedua sisi"""
+    q, w, d1, d2 = _isi_baris(a.astype(np.float32), sah); u = np.clip(d1 / np.maximum(d1 + d2, 1), 0, 1)[..., None]; b = a.copy(); b[lubang] = np.clip(q * (1 - u) + w * u + 1.5 * B2[..., None], 0, 255)[lubang]; return b
+def senandung():
+    a = buka('senandung-revisi-2'); asal = a.copy(); f = asal.astype(int); r, g, b = f[..., 0], f[..., 1], f[..., 2]
+    # --- panel 1
+    panel = daerah([(26, 20), (940, 20), (866, 350), (26, 350)]); bayu = gemuk(daerah([(539, 268), (542, 263), (549, 262), (555, 265), (556, 278), (553, 281), (562, 286), (596, 288), (602, 284), (604, 288), (601, 296), (541, 296), (541, 281), (539, 276)]), 1)
+    lama = daerah([(400, 152), (440, 152), (520, 208), (518, 183), (546, 183), (572, 204), (600, 196), (650, 194), (700, 212), (778, 234), (778, 240), (690, 252), (690, 262), (400, 262)]); a = isi(a, lama & (YY < 262), daerah([(430, 130), (740, 130), (780, 200), (780, 255), (700, 258), (720, 205), (560, 160)]) & ~gemuk(lama, 3), 14)
+    roda_ = (daerah([(484, 262), (540, 262), (540, 306), (484, 306)]) | daerah([(660, 262), (698, 262), (698, 302), (660, 302)]) | (YY > 285) & (YY < 299) & (XX > 440) & (XX < 760)) & ~bayu; ys, xs = np.nonzero(roda_); a[ys, xs] = asal[ys, np.where(xs < 600, xs + 262, np.where(xs < 700, xs + 106, xs + 60))]
+    e = ((XX - 570) / 230.) ** 2 + ((YY - 293) / 5.4) ** 2; bayangan(a, (e < 1) & ~bayu & ((e < .62) | ((XX + YY) % 2 == 0)), .62)
+    for x, w in ((524, 17), (705, 14)): bayangan(a, (((XX - x) / w) ** 2 + ((YY - 295.4) / 3.) ** 2 < 1) & ~bayu, .75)
+    pasang(a, 's1', *S1, panel, bayu, kali=(.8, .62, .62), damar=.45)
+    # --- panel 3: pantulan ekor di es hitam
+    panel = daerah([(24, 378), (446, 378), (500, 666), (24, 666)]); es = (r > 118) & (b > 84) & (r - b < 95); es = gemuk(cv2.morphologyEx(es.astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)) > 0, 1) & panel & ~daerah([(112, 495), (340, 495), (300, 560), (250, 632), (170, 632), (112, 570)]); sepatu = panel & (YY < 492) & (XX < 318)
+    lama = daerah([(114, 497), (200, 493), (265, 495), (345, 528), (384, 536), (300, 638), (254, 636), (250, 600), (196, 640), (150, 634), (180, 566), (116, 562)]) & ~es; polos = (gemuk(lama, 26) | daerah([(318, 536), (440, 540), (390, 570), (330, 580)])) & panel & ~gemuk(lama, 3) & ~gemuk(es, 2) & (YY > 498); d = dasar_(a, polos, 16); a[lama] = np.clip(d * (1 + .035 * B2[..., None]) + 5 * np.sin(YY / 3.1 + np.sin(XX / 37.) * 2)[..., None], 0, 255)[lama]
+    alas = a.copy(); geser = np.round(1.6 * np.sin(YY / 5.2) + 1.2 * np.sin(YY / 2.3 + 1)).astype(int); t = a.copy(); mm = pasang(t, 's3', *S3, panel, None, kali=(.86, .66, .66), damar=.55, gelap_bawah=.1, tebal=0); X = np.clip(XX + geser, 0, 1535); t, mm = t[YY, X], mm[YY, X] & ~es & ~sepatu; w = .62 * (1 - .85 * halus(XX, 240, 400)) * (1 - .22 * (np.sin(YY / 2.9 + np.sin(XX / 31.)) > .82)) * (1 - .3 * halus(YY, 560, 640)) * halus(YY, 488, 516); a[mm] = np.clip(alas * (1 - w[..., None]) + t * w[..., None], 0, 255)[mm]
+    # --- panel 8: dari atas
+    panel = daerah([(840, 692), (1512, 692), (1512, 1002), (746, 1002)]); lama = daerah([(978, 698), (1030, 698), (1164, 796), (1180, 770), (1212, 770), (1250, 804), (1300, 806), (1402, 846), (1300, 880), (1240, 882), (1214, 918), (1180, 918), (1170, 890), (1044, 990), (978, 990), (1016, 914), (984, 914), (1012, 874), (988, 868), (980, 850), (984, 826), (1008, 820), (979, 768), (1014, 768)]); orang = daerah([(958, 846), (964, 842), (972, 846), (975, 856), (986, 846), (990, 850), (988, 856), (976, 864), (975, 884), (980, 898), (958, 898), (956, 878), (957, 862)])
+    orang &= ~((XX > 983) & (r > 190) & (g > 140)); lama = gemuk(lama, 13) & panel & ~gemuk(orang, 1) & ~daerah([(880, 860), (984, 862), (984, 905), (880, 990)]) & ~(gemuk((r > 112) & (r - b > 8) & (b > 84), 2) & ~gemuk(lama, 4)); bunga = gemuk((r > 112) & (r - b > 8), 3); a = isi(a, lama, (daerah([(1040, 696), (1200, 696), (1240, 760), (1180, 768)]) | daerah([(1240, 890), (1400, 860), (1400, 920), (1260, 925)]) | daerah([(870, 780), (950, 780), (950, 830), (870, 830)]) | gemuk(lama, 24) & panel) & ~bunga & ~gemuk(lama, 2) & ~gemuk(orang, 4), 9)
+    pendar = np.exp(-(((XX - 975) / 44.) ** 2 + ((YY - 882) / 40.) ** 2)) * (lama & (YY > 846)); a = np.clip(a + pendar[..., None] * np.array((70, 40, 12)), 0, 255).astype(np.uint8); q = daerah([(976, 836), (1004, 836), (1004, 912), (980, 912)]) & ~gemuk(orang, 1); lembut = cv2.GaussianBlur(a, (0, 0), 4); a[q] = np.clip(lembut * (1 + .03 * B2[..., None]), 0, 255)[q]; _, m, *_ = model('s8', *S8); bay = np.roll(np.roll(m, 9, 0), 5, 1) & panel & ~orang; bayangan(a, bay, .62); pasang(a, 's8', *S8, panel, orang, kali=(.88, .7, .72), damar=.4, kuat=.45); return a
+I4_C = (345, 590.3, 1.209)  # pusat lengkungan hanggar
+def inti(polos_saja=False):
+    a = buka('inti-revisi'); asal = a.copy()
+    # panel 1: pekerja keempat yang sekecil anak-anak
+    z = gemuk(daerah([(138, 321), (142, 300), (152, 298), (159, 302), (158, 312), (153, 314), (155, 321)]), 3); w = cv2.GaussianBlur(z.astype(np.float32), (0, 0), 1.6)[..., None]; d = dasar_(a, gemuk(z, 9) & ~gemuk(z, 1) & ~daerah([(100, 270), (134, 270), (134, 330), (100, 330)]), 5); butir = asal[YY, np.minimum(XX + 30, 1535)] - cv2.GaussianBlur(asal, (0, 0), 3)[YY, np.minimum(XX + 30, 1535)].astype(float); w = np.maximum(w, z[..., None]); a = np.clip(a * (1 - w) + (d + .7 * butir) * w, 0, 255).astype(np.uint8)
+    # panel 4: dari belakang; cincin, kabel, dan INTI tetap dari gambar CX
+    panel = daerah([(28, 367), (663, 371), (739, 672), (28, 672)]); lama = gemuk(daerah([(122, 364), (186, 364), (258, 500), (300, 462), (340, 448), (382, 462), (420, 500), (494, 364), (552, 364), (488, 532), (712, 558), (714, 576), (470, 590), (466, 662), (212, 662), (212, 590), (24, 578), (24, 554), (192, 532)]), 3) & panel
+    cincin = daerah([(270, 480), (296, 484), (318, 478), (340, 476), (362, 478), (384, 484), (410, 480), (412, 498), (426, 520), (432, 548), (442, 550), (442, 570), (430, 572), (420, 600), (396, 624), (358, 636), (322, 636), (284, 624), (260, 600), (250, 572), (240, 570), (240, 550), (248, 548), (254, 520), (268, 498)])
+    lampu = daerah([(236, 408), (292, 408), (292, 452), (236, 452)]) | daerah([(392, 408), (444, 408), (444, 452), (392, 452)]); sah = panel & ~gemuk(lama, 2) & (YY > 371) & ~lampu; dinding = sah & (YY < 612); kiri, kanan = lama & (YY < 612) & (XX < 340), lama & (YY < 612) & (XX >= 340); polos = asal.copy()
+    a = isi_lengkung(isi_lengkung(a, kiri, dinding & (XX < 400), I4_C), kanan, dinding & (XX > 280), I4_C); ys, xs = np.nonzero(lama & (YY >= 612)); a[ys, xs] = asal[ys, 108 + np.abs((xs - 108) % 140 - 70)]
+    for y in range(612, 671):
+        x = np.nonzero(lama[y])[0]
+        if len(x): e = a[y].astype(float); k0, k1 = e[x[0] - 9:x[0] - 1].mean(0) - e[x[0]:x[0] + 8].mean(0), e[x[-1] + 2:x[-1] + 10].mean(0) - e[x[-1] - 8:x[-1]].mean(0); e[x] += k0 * np.exp(-(x - x[0]) / 26.)[:, None] + k1 * np.exp(-(x[-1] - x) / 26.)[:, None]; a[y] = np.clip(e, 0, 255)
+    for x0, x1, x2 in ((116, 192, 204), (486, 562, 474)): a[356:372, x0:x1] = a[356:372, x2:x2 + 1]
+    if polos_saja: return a
+    for x, w in ((340, 86), (291, 17), (388, 17)): e = ((XX - x) / w) ** 2 + ((YY - 660.5) / (6. if w > 50 else 3.4)) ** 2; bayangan(a, (e < 1) & panel & ((e < .6) | ((XX + YY) % 2 == 0)), .55)
+    e = np.abs(XX - 340) / (20 + 4 * np.sin(YY * 1.3)) < 1; k = e * (YY > 641) * (YY < 669) * (.5 + .3 * np.sin(YY * 1.9)); a = np.clip(a + k[..., None] * np.array((120, 66, 6)), 0, 255).astype(np.uint8); pasang(a, 'i4', *I4, panel, None, damar=.2); q = cincin & panel; a[q] = asal[q]; return a
+KABEL_A = [(426, 229), (439, 231), (436, 243), (425, 262), (405, 277), (385, 286), (370, 288), (370, 280), (395, 273), (414, 257), (424, 243)]; KABEL_B = [(447, 229), (459, 231), (456, 245), (443, 268), (425, 283), (400, 292), (370, 297), (370, 289), (400, 284), (420, 273), (436, 254), (446, 240)]
+def selang(a, q, t=4.4):
+    """satu kabel tebal: garis tepi, karet cokelat, dan kilap amber"""
+    x, y = zip(*q); K = Kuas(a, (int(min(x)) - 6, int(min(y)) - 6, int(max(x)) + 7, int(max(y)) + 7)); K.garis(q, (20, 16, 40), t + 2.6); K.garis(q, (92, 58, 54), t); K.garis([(u - 1, v - .6) for u, v in q], (214, 134, 58), 1.2); K.jadi()
+# garis luar keempat orang di Lencana panel 5, termasuk garis tepinya
+ORANG5 = [[(763.3, 551.7), (763.3, 540.0), (769.0, 526.7), (781.7, 520.0), (798.3, 517.3), (811.7, 521.7), (821.7, 531.7), (828.3, 543.3), (830.3, 556.7), (828.3, 567.3), (823.0, 574.0), (823.0, 595.0), (832.3, 603.3), (844.3, 611.7), (849.0, 620.0), (850.3, 636.7), (854.3, 646.7), (854.3, 656.7), (860.0, 666.7), (860.0, 683.3), (858.3, 693.3), (861.7, 712.0), (751.7, 712.0), (749.0, 693.3), (746.7, 685.0), (739.0, 676.7), (739.0, 660.0), (738.3, 651.7), (742.7, 643.3), (742.7, 620.0), (745.0, 610.0), (754.3, 600.0), (765.0, 594.3), (765.7, 586.7), (769.0, 575.0), (765.0, 567.3), (760.7, 558.3)], [(941.7, 535.0), (953.3, 530.7), (956.7, 523.3), (965.0, 518.3), (975.0, 517.3), (983.3, 521.7), (986.7, 526.7), (995.0, 531.7), (1003.3, 535.0), (1008.3, 546.7), (1007.7, 560.0), (1003.3, 567.3), (1008.3, 576.7), (1005.7, 586.7), (1000.0, 591.7), (991.7, 595.0), (988.3, 605.0), (978.3, 608.3), (981.7, 616.7), (985.7, 630.0), (987.7, 646.7), (986.7, 660.0), (990.0, 673.3), (995.0, 686.7), (999.0, 712.0), (908.3, 712.0), (907.7, 680.0), (906.7, 666.7), (900.0, 656.7), (899.0, 643.3), (903.3, 636.7), (901.0, 628.3), (906.7, 616.7), (908.3, 605.0), (915.0, 595.0), (931.7, 590.0), (928.3, 585.0), (923.3, 576.7), (917.7, 580.0), (913.3, 586.0), (908.3, 581.7), (909.0, 573.3), (916.7, 567.3), (914.3, 558.3), (916.7, 548.3), (923.3, 541.7), (933.3, 539.3)], [(1051.7, 565.0), (1053.7, 561.0), (1051.0, 551.7), (1049.0, 533.3), (1041.0, 525.0), (1041.0, 516.7), (1050.0, 506.7), (1061.7, 500.0), (1075.0, 498.0), (1091.7, 501.7), (1096.0, 508.3), (1096.0, 519.3), (1100.7, 526.7), (1100.7, 535.0), (1096.7, 545.0), (1091.0, 549.3), (1091.7, 565.0), (1101.7, 576.7), (1108.3, 586.7), (1118.3, 593.3), (1125.0, 603.3), (1127.3, 626.7), (1129.0, 643.3), (1135.0, 653.3), (1135.0, 666.7), (1132.3, 673.3), (1136.7, 700.0), (1140.0, 712.0), (1028.3, 712.0), (1025.0, 686.7), (1020.0, 653.3), (1013.3, 648.3), (1011.7, 636.7), (1012.3, 626.7), (1010.0, 623.3), (1011.7, 590.0), (1016.7, 576.7), (1028.3, 570.0)], [(1156.7, 576.7), (1158.3, 568.3), (1163.3, 560.0), (1160.0, 543.3), (1161.0, 523.3), (1168.3, 511.7), (1181.7, 506.7), (1198.3, 508.3), (1210.0, 516.7), (1215.7, 530.0), (1217.0, 546.7), (1214.3, 560.0), (1220.0, 575.0), (1217.7, 582.7), (1230.0, 591.7), (1235.0, 606.7), (1236.7, 623.3), (1233.3, 712.0), (1150.0, 712.0), (1148.3, 673.3), (1144.3, 660.0), (1144.3, 623.3), (1141.7, 613.3), (1143.3, 596.7), (1148.3, 583.3)]]
+def lencana(polos_saja=False):
+    a = buka('lencana-revisi-2'); asal = a.copy(); f = asal.astype(int)
+    # --- panel 1: ekor jet di belakang Sekar, inti telanjang dengan kabelnya
+    panel = daerah([(18, 18), (633, 18), (527, 409), (18, 409)]); sekar = daerah([(306, 98), (312, 94), (320, 92), (324, 86), (340, 84), (352, 92), (360, 98), (374, 98), (380, 110), (384, 124), (383, 132), (376, 142), (370, 149), (362, 147), (350, 146), (343, 136), (338, 134), (342, 150), (344, 170), (338, 178), (341, 192), (346, 196), (356, 198), (360, 203), (356, 207), (342, 206), (336, 202), (339, 216), (339, 232), (336, 240), (340, 250), (350, 258), (350, 261), (372, 261), (372, 271), (380, 306), (372, 308), (366, 292), (350, 292), (350, 309), (338, 309), (338, 292), (316, 292), (313, 300), (300, 300), (307, 272), (307, 262), (310, 258), (308, 240), (302, 220), (290, 196), (287, 186), (296, 168), (299, 152), (304, 140), (314, 134), (308, 126), (306, 112)])
+    kaki = daerah([(18, 18), (274, 18), (274, 60), (262, 92), (262, 250), (290, 254), (306, 290), (326, 330), (326, 352), (18, 352)]); kabel = daerah(KABEL_A) | daerah(KABEL_B)
+    lama = (gemuk(daerah([(377, 62), (418, 62), (444, 92), (438, 64), (484, 64), (538, 133), (640, 133), (640, 256), (334, 256), (334, 200), (366, 200), (376, 164), (396, 143), (410, 142)]), 3) | daerah([(334, 250), (640, 250), (640, 290), (334, 290)])) & panel & ~sekar; sela = daerah([(316, 272), (366, 272), (372, 292), (312, 292)]); lama &= ~sela
+    sah = panel & ~gemuk(lama, 2) & ~gemuk(sekar, 3) & ~kaki & ~daerah([(574, 18), (634, 18), (634, 92), (574, 92)]); d = lama & (YY < 256); a = isi_lengkung(a, d, sah & (YY < 262), (584, 262, 1.17), 12)
+    q = lama & (YY >= 256) & (YY < 283); ys, xs = np.nonzero(q); a[ys, xs] = asal[np.minimum(ys, 278), 508 + np.abs((xs - 508) % 38 - 19)]; q = lama & (YY >= 283); ys, xs = np.nonzero(q); a[ys, xs] = asal[ys + 14, xs]
+    if polos_saja == 1: return a
+    e = ((XX - 520) / 150.) ** 2 + ((YY - 288) / 5.) ** 2; bayangan(a, (e < 1) & panel & ~sekar & ~kaki & ((e < .6) | ((XX + YY) % 2 == 0)), .5); x, y = L1; pasang(a, 'l1', x, y, panel, sekar | kaki, kali=(.8, .6, .64), damar=.32, inti=.85, kuat=.85, tepi=(255, 188, 84))
+    import json; T = json.load(open(f'{D}/3d/titik.json'))['l1']
+    for z in ('6.1', '7.6'): selang(a, [(T[f'{z}_{i}'][0] + x, T[f'{z}_{i}'][1] + y) for i in range(5, 20)], 3.6)
+    m = kabel & (YY > 233) & ~sekar; a[m] = asal[m]
+    # bayangan di atas mulut Sekar yang terbaca seperti kumis
+    kulit = np.median(asal[112:117, 311:318].reshape(-1, 3), 0); m = daerah([(309.4, 117), (320.6, 116.4), (320.8, 120.4), (318, 121.4), (317, 119), (312.6, 119.4), (312.4, 121.6), (309.6, 121.6)]) & (f.sum(2) < 440); a[m] = kulit; a[daerah([(309.6, 115), (316.6, 115), (316.6, 117.4), (309.6, 117.4)])] = kulit; a[118:120, 311:314] = kulit
+    # --- panel 5: badan dan dua sirip di belakang orang-orang
+    panel = daerah([(349, 432), (1262, 432), (1230, 713), (271, 713)]) & (XX > 604); orang = np.any([daerah(q) for q in ORANG5], 0); tiang = daerah([(681, 428), (738, 428), (712, 716), (654, 716)]); r, g, b = f[..., 0], f[..., 1], f[..., 2]; beku = gemuk((r > 176) & (b > 112) & (g > 110) & (r - b < 84) & ((XX < 738) | (XX > 1205)), 1); marsekal = daerah([(500, 600), (598, 612), (610, 624), (618, 640), (616, 664), (600, 713), (500, 713)]); depan = orang | tiang | beku | marsekal
+    lama = (gemuk(daerah([(809, 490), (846, 490), (904, 562), (884, 492), (916, 493), (960, 556), (1120, 556), (1262, 570), (1262, 642), (1000, 650), (930, 676), (870, 672), (850, 650), (720, 642), (720, 568), (770, 558), (826, 540)]), 3) | gemuk(daerah([(603, 604), (612, 594), (640, 581), (672, 572), (672, 626), (650, 622), (612, 611)]), 2)) & panel & ~depan
+    sah = panel & ~gemuk(lama, 2) & ~gemuk(depan, 3) & ~daerah([(880, 440), (948, 440), (948, 496), (880, 496)]) & ~daerah([(1060, 440), (1140, 440), (1140, 490), (1060, 490)]); a = isi_lengkung(a, lama & (YY < 636), sah & (YY < 636), (880, 654, 1.16), 14); ambil = daerah([(857, 648), (879, 648), (879, 712), (857, 712)]); q = lama & (YY >= 636); ys, xs = np.nonzero(q); a[ys, xs] = asal[np.clip(ys, 649, 712), 860 + np.abs((xs - 860) % 30 - 15)]
+    if polos_saja: return a
+    e = ((XX - 880) / 210.) ** 2 + ((YY - 693) / 7.) ** 2; bayangan(a, (e < 1) & panel & ~depan & ((e < .6) | ((XX + YY) % 2 == 0)), .5); pasang(a, 'l5', *L5, panel, depan, damar=.35, inti=.7, kali=(.72, .54, .62), kuat=.85, tepi=(250, 180, 84))
+    return a
+L1, L5 = (259, 10), (612, 440)
+S1, S3, S8, I4 = (336, 126), (66, 393), (946, 678), (-20, 370)
+if __name__ == '__main__':
+    for n in ('inti', 'lencana', 'senandung'): Image.fromarray(globals()[n]()).save(f'{D}/halaman-{n}-gabungan.png')
