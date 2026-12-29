@@ -30,8 +30,8 @@ Temuan diurutkan **Wajib**, **Sebaiknya**, **Kecil**. Tiap temuan memuat tingkat
 ## Keadaan
 | Misi | Commit yang diuji | Hasil |
 |---|---|---|
-| 4.1 | b0e602c | satu wajib |
-| 4.2 | b0e602c | satu wajib |
+| 4.1 | a457225 | siap dimainkan |
+| 4.2 | a457225 | siap dimainkan |
 | 4.3 | a10be5c | siap dimainkan |
 | 5.1 | 1f43f64 | dua wajib |
 | 5.2 | 0d8e95a | siap dimainkan, satu wajib di sambungan ke Fase 6 |
