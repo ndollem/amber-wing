@@ -37,8 +37,9 @@ export class Teratai {
   lawan: Lawan[] = []; komando: Komando | null = null; misil: MisilDamar[] = []; bom: Bom[] = []; ancam = new Ancaman(() => RUDAL[this.level])
   selamat = 0; hilang = 0; selam = 0; /** kena bom sejak misi mulai */ bocor = 0; gelombang = 0
   /** yang sedang ditanya, dan jawabannya 0..1 */ incar: Lawan | null = null; titik = -1; tanya = 0; /** jet hidup yang sedang dibidik: jawabannya tidak */ tidak: Lawan | null = null
+  /** latihan: kunciannya ditahan sampai pertanyaannya selesai diucapkan */ tahan = false; private tahanJatuh = 0
   reload = 0; /** detik sampai badai matahari berikutnya; 99 = belum */ badai = 99; kilat = 0
-  private seri = 0; private heal = 0; private aman = 0; private awal = { selamat: 0, hilang: 0, bocor: 0 }; private told = new Set<string>(); private jumlah = 0; private tembakan = 0; private lt = 0; private senggang = 0
+  private tungguPancing = false; private seri = 0; private heal = 0; private aman = 0; private awal = { selamat: 0, hilang: 0, bocor: 0 }; private told = new Set<string>(); private jumlah = 0; private tembakan = 0; private lt = 0; private senggang = 0
   on: { mulai?(): void; datang?(): void; pembom?(): void; pancing?(): void; kilat?(): void; mati?(l: Lawan, n: number): void; ya?(): void; lepas?(): void; tolak?(): void; selamat?(l: Lawan | null, n: number): void; hilang?(l: Lawan): void; bom?(): void; selam?(sisa: number): void; tembak?(pertama: boolean): void; lolos?(): void; salah?(w: 'early' | 'late'): void; kena?(): void; gelombang?(n: number): void; tenang?(): void; komando?(): void; titik?(n: number): void; besar?(): void; gagal?(a: Alasan): void; selesai?(): void; ulangLatihan?(): void } = {}
   constructor(public level: Level) {
     this.ancam.on = { tembak: () => { const pertama = this.tembakan++ === 0; this.on.tembak?.(pertama) }, lolos: () => this.on.lolos?.(), salah: s => this.on.salah?.(s), kena: () => this.sakit() }; this.reset()
@@ -50,7 +51,7 @@ export class Teratai {
   /** 0 latihan, 1.. gelombang, terakhir pesawat komando */
   reset(level = this.level, from = 0) {
     this.level = level; const f = (this.f = new Flight({ ...AMBER_WING })), T = this.tune; f.pos.set(SEKAR.x + 260, 190, SEKAR.z + 1150); f.yaw = 0.18
-    this.t = this.tanya = this.reload = this.kilat = this.heal = this.aman = this.lt = 0; this.senggang = 0; this.badai = 99; this.lawan = []; this.misil = []; this.bom = []; this.komando = null; this.incar = this.tidak = null; this.titik = -1; this.ancam.bersih(); this.told.clear(); this.tembakan = from ? 1 : 0; this.hp = T.hp; this.selam = T.selam; this.checkpoint = from
+    this.t = this.tanya = this.reload = this.kilat = this.heal = this.aman = this.lt = 0; this.senggang = 0; this.badai = 99; this.lawan = []; this.misil = []; this.bom = []; this.komando = null; this.tungguPancing = false; this.tahanJatuh = 0; this.incar = this.tidak = null; this.titik = -1; this.ancam.bersih(); this.told.clear(); this.tembakan = from ? 1 : 0; this.hp = T.hp; this.selam = T.selam; this.checkpoint = from
     if (!from) { this.time = this.hits = 0; this.awal = { selamat: 0, hilang: 0, bocor: 0 } } this.selamat = this.awal.selamat; this.hilang = this.awal.hilang; this.bocor = this.awal.bocor
     if (!from) this.phase = 'latihan'; else if (from <= this.banyak) this.mulaiGelombang(from - 1); else this.mulaiBesar()
   }
@@ -67,7 +68,7 @@ export class Teratai {
     this.phase = 'jaga'; this.t = 0; this.gelombang = n; this.lawan = this.lawan.filter(l => l.state === 'damar'); const [p, b] = this.tune.gelombang[n], a = this.f.yaw + Math.PI
     for (let i = 0; i < p; i++) this.tambah(false, a + 0.5 * (i - (p - 1) / 2), 900 + i * 120)
     for (let i = 0; i < b; i++) this.tambah(true, 0.8 + n * 1.9 + i * 2.6, 1750 + i * 420)
-    this.jumlah = p + b; this.badai = 17; this.on.gelombang?.(n + 1); if (b) this.on.pembom?.()
+    this.jumlah = p + b; this.badai = 17; this.tungguPancing = n === 0 && this.level === 'kadet' && b > 0; if (this.tungguPancing) this.badai = 99; this.on.gelombang?.(n + 1); if (b) this.on.pembom?.()
   }
   private mulaiBesar() {
     this.phase = 'besar'; this.t = 0; this.badai = 11; this.lawan = this.lawan.filter(l => l.state === 'damar'); const a = 2.5
@@ -99,12 +100,14 @@ export class Teratai {
   lanjut() { if (this.phase === 'tenang' && this.t > 6) this.t = LAMA_TENANG }
 
   private latihan() {
-    if (this.lt === 0 && this.t > 6.5) { this.lt = 1; const l = this.tambah(false, this.f.yaw + Math.PI + 0.4, 700); l.tunggu = 99; this.on.datang?.() }
-    if (this.lt === 1 && this.t > 13) { this.lt = 2; this.badai = 0.01 }
+    if (this.lt === 0 && this.t > 8.2) { this.lt = 1; const l = this.tambah(false, this.f.yaw + Math.PI + 0.4, 700); l.tunggu = 99; this.on.datang?.() }
+    if (this.lt === 1 && this.t > 14.5) { this.lt = 2; this.badai = 0.01 }
     if (this.lt >= 2) { const l = this.lawan[0]; if (l?.state === 'mati' && l.pos.y < 46) { l.t = Math.min(l.t, l.lama * 0.93); if (this.once('dekat')) this.on.ulangLatihan?.() } if (l?.state === 'damar' && l.t > 3.4) { this.simpan(1); this.mulaiGelombang(0) } }
   }
   /** badai matahari: langit berkedip putih, lalu mesin mereka mati satu demi satu */
   private matahari(dt: number) {
+    // Kadet, gelombang pertama: badai menunggu sampai pembomnya pernah dipancing, supaya caranya sempat terasa
+    if (this.tungguPancing && this.phase === 'jaga' && (this.t > 22 || this.lawan.some(l => l.pancing > 0))) { this.tungguPancing = false; this.badai = 9 }
     if (this.badai < 90) { this.badai -= dt; if (this.badai <= 0) { this.badai = 99; this.kilat = 1; this.on.kilat?.()
       if (this.phase === 'besar' && this.komando?.state === 'datang') { this.komando.state = 'mati'; this.komando.t = 0; this.komando.dari = this.komando.pos.y }
       const hidup = this.lawan.filter(l => ['datang', 'kejar', 'bom', 'putar'].includes(l.state) && l.sekarat < 0), n = this.phase === 'jaga' ? Math.ceil(this.jumlah / 2) : 9
@@ -134,7 +137,7 @@ export class Teratai {
     for (const b of [...this.bom]) { b.vy += 62 * dt; b.pos.y -= b.vy * dt; if (b.pos.y <= 0) { this.bom.splice(this.bom.indexOf(b), 1); this.selam--; this.bocor++; this.on.selam?.(this.selam); if (this.selam <= 0 && this.flying) this.gagal('selam') } }
     const k = this.komando; if (!k) return; k.t += dt; const s = Math.sin(k.yaw), c = Math.cos(k.yaw), ke = Math.atan2(-(SEKAR.x - k.pos.x), -(SEKAR.z - k.pos.z)), d = Math.hypot(SEKAR.x - k.pos.x, SEKAR.z - k.pos.z)
     if (k.state === 'datang') { k.pos.x -= s * 74 * dt; k.pos.z -= c * 74 * dt }
-    else if (k.state === 'mati') { const n = k.titik.filter(Boolean).length; k.jatuh = Math.min(1, k.jatuh + (dt / T.besar) * [1, 0.72, 0.5, 0][n]); const laju = Math.min(74, 26 + d * 0.045); k.yaw += clamp(wrap(ke - k.yaw), -0.3, 0.3) * dt * 0.4; k.pos.x -= s * laju * dt; k.pos.z -= c * laju * dt; k.pos.y = lerp(k.dari, 6, k.jatuh ** 1.25); k.pitch = lerp(k.pitch, -0.13 - 0.12 * k.jatuh, damp(0.8, dt)); k.bank = 0.16 * Math.sin(k.t * 0.8) * (1 - n / 3); if (k.jatuh >= 1 && this.flying) this.gagal('besar') }
+    else if (k.state === 'mati') { const n = k.titik.filter(Boolean).length; if ((this.tahanJatuh -= dt) < 0) k.jatuh = Math.min(1, k.jatuh + (dt / T.besar) * [1, 0.72, 0.5, 0][n]); const laju = Math.min(74, 26 + d * 0.045); k.yaw += clamp(wrap(ke - k.yaw), -0.3, 0.3) * dt * 0.4; k.pos.x -= s * laju * dt; k.pos.z -= c * laju * dt; k.pos.y = lerp(k.dari, 6, k.jatuh ** 1.25); k.pitch = lerp(k.pitch, -0.13 - 0.12 * k.jatuh, damp(0.8, dt)); k.bank = 0.16 * Math.sin(k.t * 0.8) * (1 - n / 3); if (k.jatuh >= 1 && this.flying) this.gagal('besar') }
     else { k.pos.y = Math.max(9, k.pos.y - 24 * dt * clamp(k.pos.y / 60, 0.25, 1)); if (k.pos.y <= 9.2) k.pos.y = 9 + 0.7 * Math.sin(k.t * 0.8); k.pitch = lerp(k.pitch, 0.02 * Math.sin(k.t * 0.7), damp(1, dt)); k.bank = lerp(k.bank, 0.03 * Math.sin(k.t * 0.6), damp(1, dt)); const g = 40 * Math.exp(-k.t * 0.9) * dt; k.pos.x -= s * g; k.pos.z -= c * g }
   }
   /** sudut dari arah bidik ke sebuah titik, dan jaraknya */
@@ -144,7 +147,7 @@ export class Teratai {
     for (const l of this.lawan) if (l.state === 'mati' && bebas(l)) { const q = this.arah(l.pos); if (q.d < JANGKAU && q.a < sudut) { sudut = q.a; best = l } }
     const k = this.komando; if (k?.state === 'mati') for (let i = 0; i < 3; i++) if (!k.titik[i] && !this.misil.some(m => m.titik === i)) { const q = this.arah(this.letak(i, v)); if (q.d < JANGKAU && q.a < sudut) { sudut = q.a; best = null; titik = i } }
     if (best !== this.incar || titik !== this.titik) { this.incar = best; this.titik = titik; this.tanya = 0 }
-    const was = this.tanya; if (best || titik >= 0) { this.tanya = Math.min(1, this.tanya + dt / T.tanya); if (was < 1 && this.tanya >= 1) this.on.ya?.() } else this.tanya = 0
+    const was = this.tanya; if (best || titik >= 0) { this.tanya = Math.min(this.phase === 'latihan' && this.tahan ? 0.9 : 1, this.tanya + dt / T.tanya); if (was < 1 && this.tanya >= 1) this.on.ya?.() } else this.tanya = 0
     this.tidak = null; if (!best && titik < 0) for (const l of this.lawan) if (['kejar', 'datang', 'bom', 'putar'].includes(l.state)) { const q = this.arah(l.pos); if (q.d < 800 && q.a < T.kerucut * 0.6) this.tidak = l }
   }
   private terbangMisil(dt: number) {
@@ -154,7 +157,7 @@ export class Teratai {
       m.pos.addScaledVector(m.vel, dt); if (m.t > 3 || m.pos.y < 0) this.misil.splice(this.misil.indexOf(m), 1) }
   }
   private bungkus(m: MisilDamar) {
-    if (m.titik >= 0) { const k = this.komando!; k.titik[m.titik] = true; const n = k.titik.filter(Boolean).length; this.on.titik?.(n); if (n === 3) { k.state = 'damar'; k.t = 0; this.selamat += AWAK; this.on.selamat?.(null, this.selamat); this.on.besar?.(); this.phase = 'selesai'; this.t = 0; this.ancam.bersih(); for (const l of this.lawan) if (l.state !== 'damar' && l.state !== 'hilang') l.state = 'pulang'; this.on.selesai?.() } return }
+    if (m.titik >= 0) { const k = this.komando!; k.titik[m.titik] = true; this.tahanJatuh = 3; const n = k.titik.filter(Boolean).length; this.on.titik?.(n); if (n === 3) { k.state = 'damar'; k.t = 0; this.selamat += AWAK; this.on.selamat?.(null, this.selamat); this.on.besar?.(); this.phase = 'selesai'; this.t = 0; this.ancam.bersih(); for (const l of this.lawan) if (l.state !== 'damar' && l.state !== 'hilang') l.state = 'pulang'; this.on.selesai?.() } return }
     const l = m.ke!; if (l.state !== 'mati') return; l.state = 'damar'; l.t = 0; this.selamat++; this.on.selamat?.(l, this.selamat)
   }
   private sakit() { if (this.aman || !this.flying) return; this.aman = 1.2; this.heal = 0; this.hp--; this.hits++; this.on.kena?.(); if (this.hp <= 0) this.gagal('jatuh') }

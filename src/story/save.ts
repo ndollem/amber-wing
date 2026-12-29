@@ -7,8 +7,9 @@ interface Entry { stars: number; best: Partial<Record<Level, number>> }
 interface Data { v: 1; m: Partial<Record<MissionId, Entry>>; seen: string[]; /** babak terjauh yang pernah dicapai, untuk misi yang bisa dimulai dari babaknya */ part?: Partial<Record<MissionId, number>>; /** berapa kali tiap misi diterbangkan */ flown?: Partial<Record<MissionId, number>>; /** keputusan pemain yang diingat cerita */ pilihan?: Pilihan; /** musuh yang dijatuhkan selama cerita: "Musuh jatuh" di 6.0 */ jatuh?: number; /** orang yang diselamatkan tiap misi Fase 6, hasil terbaik */ selamat?: Partial<Record<MissionId, number>>; /** akhir cerita yang sudah ditemukan */ akhir?: Akhir[] }
 export type Akhir = 'siap' | 'penjaga'
 /** 3.4: nomor sektor yang dibiarkan utuh. Dibaca di 6.2 dan epilog; tidak pernah ditampilkan sebelum itu */
-/** 5.2: siapa yang selamat, sesuai front yang dibela. togar = Tembok Besar, laras = Victoria Falls. Dibaca di 6.4 dan 6.5 */
-export interface Pilihan { '3.4'?: { dibiarkan: number[] }; '5.2'?: { selamat: Selamat52 } }
+/** 5.2: front yang dibela. Yang bertugas di sana selamat (tembok = Togar, airterjun = Kapten Laras) dan membantu di 6.4 dan 6.5 */
+export type Front = 'tembok' | 'airterjun'
+export interface Pilihan { '3.4'?: { dibiarkan: number[] }; '5.2'?: { front: Front; utuh: boolean } }
 export type Selamat52 = 'togar' | 'laras'
 const data: Data = { v: 1, m: {}, seen: [] }
 try { const d = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Data | null; if (d?.v === 1) Object.assign(data, d) } catch { /* mulai baru */ }
@@ -37,7 +38,7 @@ export function pilih<K extends keyof Pilihan>(id: K, isi: NonNullable<Pilihan[K
 /** pemain ini sudah pernah menonton atau memainkan sesuatu di cerita */
 export const progressed = () => data.seen.length > 0 || Object.keys(data.m).length > 0
 /** 5.2 belum dimainkan, atau catatannya rusak: anggap Tembok Besar yang dibela, jadi Togar yang selamat */
-export const selamat52 = (): Selamat52 => (data.pilihan?.['5.2']?.selamat === 'laras' ? 'laras' : 'togar')
+export const selamat52 = (): Selamat52 => (data.pilihan?.['5.2']?.front === 'airterjun' ? 'laras' : 'togar')
 /** sektor 3.4 yang dibiarkan utuh. Belum dimainkan = kosong, sama dengan membakar semuanya */
 export const dibiarkan34 = (): number[] => { const d = data.pilihan?.['3.4']?.dibiarkan; return Array.isArray(d) ? d : [] }
 

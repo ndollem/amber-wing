@@ -97,14 +97,14 @@ export function panggung6(host: MissionHost, set: Atur6) {
         lampu.hidden = !n; if (n) { const k = a!.shots.filter(s => s.live).length, cue = a!.now && a!.jendela().cue; lampu.className = `ms-lamp${nyala > 0 ? ' lit' : ''}${cue ? ' now' : ''}`; tulis(lampu, cue ? t('m6.sekarang') : k > 1 ? t('m6.misil2', { n: k }) : t('m6.misil')) }
         isi.gambar(live); rig!.draw(cold); isi.sesudahGambar?.(); const f = set.flight(); if (live && a?.now && a.jendela().cue && !f.rollWait) $('fire').className = 'now'; else if (live && f.rollWait > 0) $('fire').className = 'wait'
       }
-      function begin(quick: boolean, from: number) { mode = 'main'; rig!.paused = false; out = 0; nyala = kilas = 0; tampil = -1; film = null; rig!.input.top = false; rig!.input.used = false; jet.group.visible = true; P.diam(false); isi.mulai(quick, from); rig!.snap(); rig!.clear(); if (!quick) rig!.forget(); hud.classList.add('on'); startMusic(); buzz(20) }
+      function begin(quick: boolean, from: number) { mode = 'main'; rig!.paused = false; out = 0; nyala = kilas = 0; tampil = -1; film = null; rig!.input.top = false; rig!.input.used = false; jet.group.visible = true; P.diam(false); rig!.clear(); if (!quick) rig!.forget(); isi.mulai(quick, from); rig!.snap(); hud.classList.add('on'); startMusic(); buzz(20) }
       const api: MissionStage = {
         idle() { mode = 'latar'; water(0); P.diam(false); rig!.paused = false; hud.classList.remove('on'); rig!.clear(); out = 0; kilas = 0; film = null; cls.remove('ms-film'); if (alarm) danger((alarm = false)); for (const m of pool) { m.id = -1; m.m.visible = false } jet.group.visible = true; isi.latar(); rig!.snap(); rig!.orbit(0, set.flight().pos.y - 6) },
         start: (_, quick) => begin(quick, num('dari', 0)), retry: () => begin(true, isi.checkpoint()), pause(on) { rig!.paused = on; if (on) water(0) },
       }
       // ?misi=6.1&langsung=1&dari=1&detik=20&pilot=rapi : bekukan gambar pada detik ke-20. Kunci lain ada di `beku` tiap misi; &lagi=0.5 = sekian detik sesudahnya
       const kunci = ['detik', ...Object.keys(isi.beku ?? {})].find(k => q.has(k))
-      if (kunci) {
+      if (kunci) { P.beku = true
         cls.add('ms-fly'); begin(false, num('dari', 0)); const pilot = isi.bot(q.get('pilot') ?? 'rapi'); host.fail = () => {}; host.win = () => {}; const syarat = kunci === 'detik' ? (x: number) => isi.waktu() >= x : isi.beku![kunci], maju = () => { rig!.time = uniforms.uTime.value += 1 / 60; step(1 / 60, pilot(1 / 60)) }; let sejak = -1
         for (let i = 0; i < 60 * 600; i++) { maju(); if (i % 5 === 0) rig!.chase(); if (sejak < 0 && syarat(num(kunci, 0))) sejak = 0; if (sejak >= 0 && (sejak += 1 / 60) >= num('lagi', 0)) break }
         addEventListener('uji-maju', () => { for (let i = 0; i < 3; i++) maju(); draw() }); draw(); if (q.has('lihat')) { const [x, y, z, a, b, c] = q.get('lihat')!.split(',').map(Number); rig!.camera.position.set(x, y, z); rig!.camera.lookAt(a, b, c); rig!.camera.fov = 50; rig!.lens(); rig!.draw(cold) }
@@ -119,7 +119,7 @@ export function panggung6(host: MissionHost, set: Atur6) {
     /** cincin tombol misil */
     misil(sisa: number, siap: boolean) { misilIsi?.(sisa <= 0 ? 1 : 0, sisa > 0 ? 1 - Math.min(1, sisa) : 0); $('missile').className = sisa > 0 ? 'wait' : siap ? 'now' : '' },
     /** momen besar: kamera lepas dari jet selama `detik`, waktunya melambat, dan kendali dipegang sendiri. kamera(0..1) mengatur letaknya */
-    film(detik: number, lambat: number, kamera: (k: number, dt: number) => void) { film = { sisa: detik, total: detik, lambat, kamera } }, get dalamFilm() { return !!film },
+    film(detik: number, lambat: number, kamera: (k: number, dt: number) => void) { film = { sisa: detik, total: detik, lambat, kamera } }, /** gambar dibekukan untuk uji */ beku: false, get dalamFilm() { return !!film },
     /** kelopak cahaya damar di sebuah titik */
     letusan(p: THREE.Vector3) { for (let i = 0; i < 10; i++) fx.flare(v.set(p.x + (Math.random() - 0.5) * 60, p.y + (Math.random() - 0.5) * 30, p.z + (Math.random() - 0.5) * 60)) },
     lolos() { msg(t('say.dodged'), true, 1); flyby(); beep(880, 0.16, 0.05, 1760); buzz(30) },

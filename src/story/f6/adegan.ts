@@ -17,7 +17,7 @@ export interface Halaman {
   /** latar baru; kosong = tetap */ l?: string; /** angka latar yang diatur mulai halaman ini */ s?: Keadaan; /** angka latar yang naik 0..1 selama sekian detik */ a?: Keadaan
   /** narasi */ n?: Dwi; /** baris naskah */ c?: Code; /** tanpa teks, lanjut sendiri sesudah sekian detik */ jeda?: number; /** harus ditekan pemain sendiri */ tombol?: Dwi; /** tombolnya sebuah pertanyaan */ siap?: boolean
   /** hitung = "Musuh jatuh" tampil; getar, rontok, muncul = "Diselamatkan: 0"; benih = komponen ke-n dilepas; lampu = mati nyala tiga kali; ketuk = tiga ketukan; hening = musik diredam sampai adegan habis; retak, siul, kembang = bunyi */
-  efek?: ('hitung' | 'getar' | 'rontok' | 'muncul' | 'lampu' | 'ketuk' | 'hening' | 'retak' | 'siul' | 'kembang' | 'tiga' | 'lagu' | `benih${1 | 2 | 3 | 4 | 5}`)[]
+  efek?: ('hitung' | 'getar' | 'rontok' | 'muncul' | 'lampu' | 'ketuk' | 'hening' | 'retak' | 'siul' | 'kembang' | 'tiga' | 'lagu' | 'paduan' | `benih${1 | 2 | 3 | 4 | 5}`)[]
 }
 
 export function putar(host: CutsceneHost, isi: Halaman[]): Promise<void> {
@@ -41,6 +41,7 @@ export function putar(host: CutsceneHost, isi: Halaman[]): Promise<void> {
       else if (e === 'ketuk' || e === 'tiga') for (let i = 0; i < 3; i++) nanti(250 + i * 420, () => { beep(e === 'tiga' ? 660 : 150, 0.07, e === 'tiga' ? 0.03 : 0.09, e === 'tiga' ? 660 : 90); buzz(25) })
       else if (e === 'hening') { if (!hening) hush((hening = true)) } else if (e === 'retak') { for (let i = 0; i < 6; i++) nanti(i * i * 90, () => beep(2600 - i * 210, 0.05, 0.035, 900)); buzz([20, 80, 30]) }
       else if (e === 'lagu') [[523, 0], [587, 0.5], [659, 1], [784, 1.6], [659, 2.4], [587, 2.9], [523, 3.5]].forEach(([f, t0]) => nanti(t0 * 900, () => beep(f, 0.6, 0.028, f * 1.004))); else if (e === 'siul') { beep(1318, 0.42, 0.035, 1330); nanti(520, () => beep(1760, 0.7, 0.035, 1740)) } else if (e === 'kembang') nanti(200, () => { beep(240, 0.5, 0.05, 60); beep(1900, 0.3, 0.015, 900) })
+      else if (e === 'paduan') { const JAWAB = ['Siap.', 'Listo.', 'A shirye.', 'Klar.', 'Hazırım.', '準備できた。', 'Ready.', 'Arí.', 'Prêt.', 'Tayari.', 'Bereit.', 'Handa na.', 'Gotowy.', 'Tidak.', 'No.', 'Pronto.']; JAWAB.forEach((w, i) => nanti(300 + i * 170, () => { const n = el('span', 'jawab', wadah); n.textContent = w; n.style.left = `${6 + ((i * 37) % 80)}%`; n.style.top = `${10 + ((i * 23) % 52)}%`; beep([523, 587, 659, 784, 880][i % 5], 0.25, 0.02) })) }
       else if (e.startsWith('benih')) { const n = Number(e[5]), d = deret(n); (d.children[n - 1] as HTMLElement).classList.add('baru'); const b = document.createElement('b'); b.textContent = t('m6.benih', { n }); sudut.style.display = 'grid'; sudut.replaceChildren(d, b); beep(523, 0.3, 0.04, 262); nanti(900, () => beep(392, 0.8, 0.035, 784)) }
     }
     const buka = () => {

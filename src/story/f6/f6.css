@@ -37,6 +37,7 @@
 .f6-adegan .lanjut { position: absolute; right: 16px; bottom: 6px; margin: 0; font-size: 12px; color: #cfc4d6 }
 .f6-kilas { position: absolute; inset: 0; pointer-events: none; opacity: 0 }
 @media (prefers-reduced-motion: reduce) { .f6-hitung.naik b, .f6-jatuh.gawat { animation: none } }
+@media (max-height: 400px) { .f6-kamera { width: 150px } }
 @media (max-height: 330px) { .f6-kiri canvas.f6-radar { width: 62px; height: 62px } .f6-kiri { gap: 3px } .f6-adegan .kata { bottom: 14px } .f6-adegan .kata p { font-size: 16px } }
 /* halaman Fase 6 yang terpisah: keputusan dari fase sebelumnya */
 .f6-dulu { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; font-size: 13px } #ms-screen .f6-dulu button { min-height: 40px; padding: 4px 10px; font-size: 13px } #ms-screen .f6-dulu button[aria-pressed=true] { background: #ffd766; color: #1c1e39; border-color: #ffd766; font-weight: 700 }
@@ -45,3 +46,6 @@
 .f6-jelaga { position: absolute; inset: 0; background: radial-gradient(#4a4248 10%, #1c1820 85%); opacity: 0 }
 .f6-kunci { position: absolute; left: 50%; bottom: 60px; transform: translateX(-50%); padding: 5px 16px; font-size: 18px; font-weight: 700; background: #e0341f; color: #fff; border: 2px solid #ffb8a0 } .f6-kunci[hidden] { display: none }
 .mode-cerita.ms-tegang.ms-fly :is(#fire, #missile, #rear) { display: none !important } .ms-tegang .f6-kiri { visibility: hidden }
+.f6-adegan .jawab { position: absolute; font-size: 20px; font-weight: 700; color: #ffe9a8; text-shadow: 2px 2px #0d0c18, -1px -1px #0d0c18; animation: f6-jawab 7s both; pointer-events: none } @keyframes f6-jawab { 0% { opacity: 0; transform: translateY(12px) } 12%, 75% { opacity: 1 } 100% { opacity: 0; transform: translateY(-14px) } }
+/* 6.3: titik bidik di depan sasaran */
+.f6-depan { position: absolute; left: 0; top: 0; width: 20px; height: 20px; box-sizing: border-box; border: 2px dashed #6ff0dc; outline: 1px solid #1c1e3980; border-radius: 50%; will-change: transform } .f6-depan.pas { border: 3px solid #5dffa0 } .f6-depan[hidden] { display: none }

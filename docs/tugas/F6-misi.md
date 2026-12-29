@@ -20,7 +20,7 @@ Cabang `claude/busy-galileo-j4eild`, bercabang dari `claude/magical-fermat-294xt
 | `src/story/m61/` dst. | Tiap misi: aturan tanpa DOM, benda, dan `main.ts` |
 
 ## Untuk sesi Fase 5
-- Simpan pilihan 5.2 dengan `pilih('5.2', { selamat: 'togar' })` (Tembok Besar) atau `'laras'` (Victoria Falls) dari `src/story/save.ts`. Selama belum ada, dianggap Togar.
+- Pilihan 5.2 dibaca dari `{ front: 'tembok' | 'airterjun' }`, sama dengan yang ditulis 5.2. Selama belum ada, dianggap Tembok Besar, jadi Togar yang selamat.
 - "Musuh jatuh" di 6.0 memakai `tambahJatuh()`. Panggil sekali tiap kapal musuh jatuh.
 - Tema langit biru: `theme: 'siang', langit: LANGIT.banda` di `makeRig`.
 
@@ -47,3 +47,15 @@ Alamat uji: `?misi=6.2&langsung=1&dari=0..3`. Gambar: `docs/misi/6.2.webp`.
 - Misil damar ke Zainab boleh ditembakkan. Ia menjawab "Tidak", dan misilnya berbelok. Bintangnya hilang.
 - Akhir: kunci terakhir tidak bisa dihindari, kamera pindah ke jet Zainab, lalu Hana bicara. Pasar yang masih utuh diperlihatkan sebelum penutup.
 - Pilihan 3.4 dibaca: sektor yang dulu dibiarkan tetap keemasan di dunia, dan Hana menyebutkannya.
+
+### 6.3 Suara Dunia: selesai
+Alamat uji: `?misi=6.3&langsung=1&dari=0..3`. Gambar: `docs/misi/6.3.webp`.
+- Latihan: dua sasaran pelan. Misil terbang lurus ke titik bidik; di Kadet dan Pilot sebuah lingkaran menunjukkan titik di depan sasaran, dan menjadi hijau kalau bidikannya pas.
+- Yang ditembak hanya rudal tanpa awak, bukan orang (naskah: "ia tidak menembak orang yang masih bisa menjawab tidak"). Tiga lapis: rudal rendah dari lembah, ditambah yang menukik, lalu semuanya, dan satu rudal besar yang harus kena beberapa kali.
+- Jet Direktorat menembaki pemain, lalu berhenti satu per satu karena siarannya, dan ikut menjaga menara. Satu mesinnya mati dan harus ditangkap dengan bidikan tangan.
+- Sesudah rudal terakhir: adegan tengah dengan Solheim, dan pemain sendiri yang menekan "Siap?" kepada seluruh dunia.
+
+### Dibetulkan sesudah ulasan 6.0 dan 6.1
+- 6.1: pertanyaan "Boleh?" selalu selesai dibaca di latihan, ibu Bayu mendapat adegan penuh layar (`6.1-tengah`), jeda sesudah tiap titik pesawat komando, pembom harus dipancing dulu di gelombang pertama Kadet, dan kamera Sekar lebih kecil di layar pendek.
+- 6.0: bidikan dekat Raka, cap RAHASIA, sepatu, dan rantai lampu; halaman "Roll" memperlihatkan cincinnya.
+- Pilihan 5.2 dibaca dengan nama yang sama seperti ditulis Fase 5 (`front`).

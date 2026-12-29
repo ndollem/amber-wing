@@ -4,6 +4,12 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Misi 6.3 Suara Dunia
+- Menjaga menara siaran di Alpen tanpa radar dan tanpa kunci misil: semua dibidik dengan tangan. Rudal tanpa awak datang dalam tiga lapis, dan yang terakhir harus kena beberapa kali.
+- Seiring siaran Marsekal, jet Direktorat berhenti menembak satu per satu dan ikut menjaga.
+- Di akhir, pemain sendiri yang bertanya "Siap?" kepada seluruh dunia.
+- 6.0 dan 6.1 dibetulkan sesudah ulasan: pertanyaan "Boleh?" terbaca utuh, ibu Bayu terlihat dalam adegan penuh layar, dan pembuka Cermin punya bidikan dekat.
+
 ### Misi 6.2 Harmattan
 - Zainab memburu Bayu di atas Kano yang hangus. Tidak ada cara menang: pemain bertahan tiga putaran, dari misil, senapan, lalu kunci yang dilepas dengan bersembunyi di kolom jelaga.
 - Radar sudah tidak ada. Arahnya dibaca dari kaca spion.

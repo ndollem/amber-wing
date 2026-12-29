@@ -12,8 +12,9 @@ import { benda } from '../f6/rupa'
 import { panggung6, type Titik } from '../f6/panggung'
 import type { MissionHost, MissionStage } from '../missions'
 import { hauler } from '../m22/view'
-import { makeKamera, makeLaut, type Bidikan } from './benda'
-import { HABITS, SEKAR, Teratai, banda, makePilot, type Lawan } from './teratai'
+import { makeKamera, type Bidikan } from '../f6/kamera'
+import { makeLaut } from './benda'
+import { HABITS, LAMA_TENANG, SEKAR, Teratai, banda, makePilot, type Lawan } from './teratai'
 
 const MAKS = 6
 export function load(host: MissionHost): MissionStage | null {
@@ -28,7 +29,7 @@ export function load(host: MissionHost): MissionStage | null {
 
   // --- HUD
   const tanya = el('span', 'f6-tanya'), kata = el('b'), garis = el('u'), jatuh = Array.from({ length: MAKS }, () => el('span', 'f6-jatuh')), titik = [0, 1, 2].map(() => el('span', 'f6-jatuh')), sekar = el('span', 'ms-tag'), kamera = el('div', 'f6-kamera'), kanvas = el('canvas'), namaK = el('span'); tanya.append(kata, garis); kanvas.width = 104; kanvas.height = 62; kamera.append(kanvas, namaK); kamera.hidden = true; sekar.style.setProperty('--who', '#7fdc9a'); dunia.append(...jatuh, ...titik, sekar, tanya, kamera); const lihat = makeKamera(kanvas.getContext('2d')!)
-  const p = new THREE.Vector3(); let selam = 0, ada = 0, bidikan: Bidikan | null = null, gema = 0, sudahRoll = false
+  const p = new THREE.Vector3(); let selam = 0, ada = 0, bidikan: Bidikan | null = null, gema = 0, sudahRoll = false, ditanya = false, dasar = 0
   const GAMBAR: Record<string, Bidikan> = { '6.1-07': 'jendela', '6.1-08': 'daftar', '6.1-09': 'tanggal', '6.1-10': 'tanggal', '6.1-11': 'daftar', '6.1-12': 'foto', '6.1-13': 'ibu' }
   const pecik = (l: Lawan) => { fx.water(l.pos.x, l.pos.z); boom('water', [l.pos.x, 0, l.pos.z]) }
 
@@ -39,20 +40,20 @@ export function load(host: MissionHost): MissionStage | null {
     mati: (_, n) => { beep(300, 0.7, 0.045, 80); if (run.phase === 'latihan') { say(['6.1-03'], true); msg(t('m61.latih1'), false, 5) } else if (n === 1) msg(t('m61.mati'), false, 2.6) },
     ya: () => { beep(660, 0.1, 0.05); beep(990, 0.18, 0.05); if (run.phase === 'latihan') { say(['6.1-05'], true); msg(t('m61.latih2'), true, 6) } },
     lepas: () => { launch(); buzz(20) }, tolak: () => { msg(t('m61.tolak'), false, 2.2); beep(330, 0.3, 0.04, 220) },
-    selamat: l => { P.kilat(0.25); beep(784, 0.16, 0.05, 1175); beep(1175, 0.4, 0.04, 1568); buzz([30, 30, 60]); if (l) for (let i = 0; i < 7; i++) fx.flare(p.copy(l.pos).add(new THREE.Vector3((Math.random() - 0.5) * 26, (Math.random() - 0.5) * 18, (Math.random() - 0.5) * 26))); if (run.phase === 'latihan') { msg(t('m61.pertama'), true, 2.4); say(['6.1-06'], true) } else if (l) msg(t('m61.selamat'), true, 1.4) },
+    selamat: l => { P.kilat(0.25); beep(784, 0.16, 0.05, 1175); beep(1175, 0.4, 0.04, 1568); buzz([30, 30, 60]); if (l) for (let i = 0; i < 7; i++) fx.flare(p.copy(l.pos).add(new THREE.Vector3((Math.random() - 0.5) * 26, (Math.random() - 0.5) * 18, (Math.random() - 0.5) * 26))); if (run.phase === 'latihan') { msg(t('m61.pertama'), true, 2.4); say(['6.1-06']) } else if (l) msg(t('m61.selamat'), true, 1.4) },
     hilang: l => { pecik(l); msg(t('m61.hilang'), false, 2); beep(220, 0.8, 0.05, 110) }, ulangLatihan: () => msg(t('m61.latih1'), false, 4),
     pembom: () => msg(t('m61.pembom'), false, 5), pancing: () => { msg(t('m61.pancing'), true, 1.6); beep(520, 0.2, 0.045, 780) },
     bom: () => beep(640, 1.2, 0.03, 210), selam: n => { fx.water(SEKAR.x, SEKAR.z); boom('water', [SEKAR.x, 0, SEKAR.z]); rig.shake = 0.7; buzz([120, 50, 160]); if (n > 0) msg(t('m61.bom'), false, 2) },
     tembak: pertama => { launch(); beep(520, 0.28, 0.05, 260); if (pertama) msg(t('m61.roll'), false, 4) }, lolos: () => { P.lolos(); sudahRoll = true }, salah: s => msg(t(s === 'early' ? 'say.early' : 'say.late'), false, 1), kena: () => { hurtSound(); fx.kill(run.f.pos); rig.shake = 1; buzz([120, 50, 160]); msg(t('m6.kena'), false, 1.4) },
     gelombang: n => { if (n === 2) say(['6.1-07', '6.1-08']); beep(392, 0.25, 0.05, 523) },
-    tenang: () => { P.diam(true); say(['6.1-09', '6.1-10', '6.1-11', '6.1-12', '6.1-13']) },
+    tenang: () => { P.diam(true); if (P.beku) say(['6.1-09', '6.1-10', '6.1-11', '6.1-12', '6.1-13']); else dasar = 1.6 },
     komando: () => { P.diam(false); msg(t('m61.komando'), false, 4); beep(196, 0.9, 0.06, 262) }, titik: n => { rig.shake = 0.4; if (n < 3) msg(t('m61.titik', { n }), true, 1.6); P.letusan(run.komando!.pos) },
     besar: () => { msg(t('m61.besar'), true, 3.4); P.kilat(0.5); P.film(5, 1, k => sudut(2.3 + k * 0.7, 190 + 60 * k, 22 + 34 * k)) }, selesai: () => P.menang([true, run.hilang === 0, run.bocor === 0], 4.2),
     gagal: a => { const n = run.checkpoint; msg('', false, 0); if (a === 'jatuh') fx.kill(run.f.pos); if (a === 'besar') { fx.water(run.komando!.pos.x, run.komando!.pos.z); rig.shake = 1 } P.gagal(({ jatuh: 'm6.jatuh', selam: 'm61.gagalSelam', hilang: 'm61.gagalHilang', besar: 'm61.gagalBesar' } as Record<string, Key>)[a], n ? (`m61.a${n}` as Key) : undefined) },
   }
 
   return P.pasang({
-    mulai(quick, from) { run.reset(savedLevel(), from); selam = from ? 1 : 0; ada = 0; bidikan = null; sudahRoll = quick; if (!from) say(['6.1-01']) },
+    mulai(quick, from) { run.reset(savedLevel(), from); selam = from ? 1 : 0; ada = 0; bidikan = null; sudahRoll = quick; ditanya = false; dasar = 0; if (!from) say(['6.1-01']) },
     latar() { run.reset(savedLevel()); selam = 0; ada = 0; bidikan = null; kamera.hidden = true },
     langkah: (dt, inp) => run.step(dt, inp),
     sesudah(dt, main) {
@@ -63,7 +64,9 @@ export function load(host: MissionHost): MissionStage | null {
       const k = main ? run.komando : null; komando.root.visible = !!k; if (k) { komando.root.position.copy(k.pos); komando.root.rotation.set(k.pitch, k.yaw, k.bank); komando.props.forEach(b => { b.rotation.z += dt * (k.state === 'datang' ? 22 : k.state === 'mati' ? Math.max(0.4, 7 - k.t * 3) : 0) }); if (k.state === 'mati') TITIK_ASAP.forEach((_, i) => { if (!k.titik[i] && Math.random() < 0.4) fx.damaged(run.letak(i, p), true) }); if (k.state === 'damar') P.selubung.taruh(s++, p.copy(k.pos), k.yaw, k.t / 1.1, [100, 30, 74]); else for (let i = 0; i < 3; i++) if (k.titik[i]) P.selubung.taruh(s++, run.letak(i, p), k.yaw, 1, [22, 13, 22]) }
       for (; s < P.selubung.max; s++) P.selubung.taruh(s, null)
       damar.forEach((m, i) => { const d = main ? run.misil[i] : undefined; m.visible = !!d; if (d) { m.position.copy(d.pos); m.lookAt(p.copy(d.pos).sub(d.vel)); fx.flare(d.pos) } }); bom.forEach((m, i) => { const b = main ? run.bom[i] : undefined; m.visible = !!b; if (b) m.position.copy(b.pos) })
-      if (!main) return; if (run.tanya > 0 && run.phase === 'latihan') say(['6.1-04']); if (run.phase === 'tenang' && !radio.busy) run.lanjut()
+      if (!main) return; if (run.tanya > 0 && run.phase === 'latihan') say(['6.1-04']); if (run.phase === 'latihan') { const tanya = radio.kini === '6.1-04'; if (tanya) ditanya = true; run.tahan = !ditanya || tanya }
+      // dasar laut: adegan penuh, lalu dua detik hening sebelum pesawat komando datang
+      if (dasar > 0 && (dasar -= dt) <= 0 && !radio.busy) { dasar = 0; void host.scene.play('6.1-tengah').then(() => { run.t = Math.max(run.t, LAMA_TENANG - 2.2) }) } else if (dasar < 0) dasar = 0.3
       const kode = radio.kini; if (kode && GAMBAR[kode]) { bidikan = kode === '6.1-07' && run.t < 3.2 ? 'lambung' : GAMBAR[kode]; gema = 1.2 } else if (run.phase === 'jaga' && run.gelombang === 1 && run.t < 1) bidikan = 'pasir'; else if ((gema -= dt) < 0) bidikan = null
     },
     gambar(live) {

@@ -100,7 +100,7 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
   }
   /** halaman Fase 6 berdiri sendiri: keputusan di 3.4 dan 5.2 dipilih di sini, karena progres halaman lain tidak terbaca */
   function dulu() { const pil = (teks: Key, on: boolean, f: () => void) => { const b = button(t(teks), () => { f(); board() }); b.setAttribute('aria-pressed', String(on)); return b }, ada = dibiarkan34().length > 0, s = selamat52()
-    return row('f6-dulu', el('span', '', t('m6.dulu34')), pil('m6.dulu34a', !ada, () => pilih('3.4', { dibiarkan: [] })), pil('m6.dulu34b', ada, () => pilih('3.4', { dibiarkan: [1, 2, 5] })), el('span', '', t('m6.dulu52')), ...(['togar', 'laras'] as const).map(k => pil(`m6.dulu52${k}`, s === k, () => pilih('5.2', { selamat: k })))) }
+    return row('f6-dulu', el('span', '', t('m6.dulu34')), pil('m6.dulu34a', !ada, () => pilih('3.4', { dibiarkan: [] })), pil('m6.dulu34b', ada, () => pilih('3.4', { dibiarkan: [1, 2, 5] })), el('span', '', t('m6.dulu52')), ...(['togar', 'laras'] as const).map(k => pil(`m6.dulu52${k}`, s === k, () => pilih('5.2', { front: k === 'togar' ? 'tembok' : 'airterjun', utuh: true })))) }
   /** tautan ke halaman yang satu lagi. Tautan biasa, karena halaman claude.ai tidak boleh membuka jendela sendiri */
   function seberang() { const a = el('a', 'ms-seberang', t(DI_FASE3 ? 'story.keUtama' : 'story.keFase3')) as HTMLAnchorElement; a.href = SEBERANG; a.target = '_blank'; a.rel = 'noopener'; return a }
   /** koleksi pesawat: model 3D dan blueprint */
