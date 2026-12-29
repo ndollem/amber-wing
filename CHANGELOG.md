@@ -4,6 +4,9 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Desain Fase 6
+- Semua benda untuk misi 6.1 sampai 6.5 dan kedua akhir cerita (`docs/pesawat/fase-6.md`, `npm run fase6`). Berisi spoiler.
+
 ### Desain Fase 5
 - Amber Wing hibrida penuh dengan lima teknologi damar yang bisa dilepas satu per satu, Camar kutub, inti tua, hutan hijau di dalam es, Tembok Besar, Air Terjun Victoria, perisai, kapal utama, lorong, Penjaga di balkon, dan Jantung (`docs/pesawat/fase-5.md`, `npm run fase5`). Belum dipasang di game.
 
