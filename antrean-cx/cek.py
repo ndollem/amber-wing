@@ -17,7 +17,8 @@ from datetime import datetime, timedelta, timezone
 WIB = timezone(timedelta(hours=7))  # Asia/Jakarta, tanpa musim panas
 CX = "origin/codex/manga"
 STATUS = "antrean-cx/status.json"
-MAKS_HARI, MAKS_ULANG, JAM_MACET = 12, 1, 2  # antrean hanya boleh memperkecil
+MAKS_HARI, MAKS_ULANG, JAM_MACET = 25, 1, 2  # antrean hanya boleh memperkecil
+MAKS_KERJA = 6  # gambar per pekerjaan, supaya selesai jauh sebelum JAM_MACET
 KOLOM_ATAS = {"jeda", "berlaku_sampai", "batas", "pekerjaan"}
 KOLOM_BATAS = {"pekerjaan_per_jalan", "gambar_per_hari", "ulang_per_gambar"}
 KOLOM_KERJA = {"id", "status", "branch", "commit", "baca", "hasil", "jumlah_gambar"}
@@ -73,7 +74,7 @@ def periksa_antrean(a):
     if not isinstance(b, dict) or set(b) != KOLOM_BATAS or not all(map(bulat, b.values())):
         salah.append("batas harus berisi angka " + ", ".join(sorted(KOLOM_BATAS)))
     elif b["pekerjaan_per_jalan"] != 1 or b["gambar_per_hari"] > MAKS_HARI or b["ulang_per_gambar"] > MAKS_ULANG:
-        salah.append("batas lebih longgar dari 1 pekerjaan, 12 gambar, 1 ulangan")
+        salah.append(f"batas lebih longgar dari 1 pekerjaan, {MAKS_HARI} gambar, {MAKS_ULANG} ulangan")
     if not isinstance(a["pekerjaan"], list):
         return salah.append("pekerjaan harus daftar")
     id_ada, hasil_ada = set(), set()
@@ -103,8 +104,8 @@ def periksa_antrean(a):
             hasil_ada.add(p)
         if k["jumlah_gambar"] != len(hasil) or not bulat(k["jumlah_gambar"]):
             salah.append(f"{i}: jumlah_gambar tidak sama dengan banyaknya hasil")
-        elif len(hasil) * (1 + MAKS_ULANG) > MAKS_HARI:
-            salah.append(f"{i}: terlalu besar, dengan ulangan melewati {MAKS_HARI} gambar, pecah dulu")
+        elif len(hasil) > MAKS_KERJA:
+            salah.append(f"{i}: terlalu besar, paling banyak {MAKS_KERJA} gambar, pecah dulu")
         if k["status"] == "siap":
             periksa_berkas(k)
 
@@ -175,6 +176,20 @@ def dipakai_hari_ini(daftar, kerja, kini):
     return n
 
 
+def manual_hari_ini(a, kini):
+    """Gambar yang diminta langsung di chat CX: PNG baru di codex/manga di luar antrean."""
+    antre = {p for k in a["pekerjaan"] for h in k["hasil"] for p in (h, h[:-4] + "-versi-1.png")}
+    log = git("log", f"--since={kini:%Y-%m-%d}T00:00:00+07:00", "--no-merges", "--diff-filter=A", "--no-renames",
+              "--name-only", "--format=penulis:%an", CX, "--", "manga")
+    penulis, baru = "", set()
+    for b in (log or "").splitlines():
+        if b.startswith("penulis:"):
+            penulis = b[8:]
+        elif b.endswith(".png") and penulis != "Claude":
+            baru.add(b)
+    return len(baru - antre)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--dari", help="baca antrean dari ref git, contoh origin/claude/...; tanpa ini dari folder kerja")
@@ -201,8 +216,9 @@ def main():
     kerja = {k["id"]: k for k in a["pekerjaan"]}
     catat = {s["id"]: s for s in daftar}
     batas = min(MAKS_HARI, a["batas"]["gambar_per_hari"])
-    pakai = dipakai_hari_ini(daftar, kerja, kini)
-    print(f"Waktu {kini:%Y-%m-%d %H:%M} WIB. Gambar hari ini: {pakai} dari {batas}.")
+    manual = manual_hari_ini(a, kini)
+    pakai = dipakai_hari_ini(daftar, kerja, kini) + manual
+    print(f"Waktu {kini:%Y-%m-%d %H:%M} WIB. Gambar hari ini: {pakai} dari {batas}, termasuk {manual} di luar antrean.")
     for i, k in kerja.items():
         print(f"- {i}: antrean {k['status']}, CX {catat[i]['status'] if i in catat else 'belum'}")
         if k["status"] == "siap" and i not in catat:

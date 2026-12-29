@@ -5,7 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Antrean gambar CX
-- Prompt gambar tidak perlu ditempel satu per satu lagi: CX membaca `antrean-cx/antrean.json` setiap kali pemilik game menulis "lanjut antrean" di chat Codex, dengan aturan di `antrean-cx/ATURAN.md` dan pemeriksa `antrean-cx/cek.py`. Batasnya satu pekerjaan tiap kali jalan, 12 gambar sehari, satu kali ulang, dan satu tanda jeda. Cara memakainya di `antrean-cx/PASANG-DI-CX.md`. Tugas terjadwal Codex sempat dicoba, tetapi gagal dengan HTTP 404 (30 Desember), jadi sekarang opsional.
+- Prompt gambar tidak perlu ditempel satu per satu lagi: CX membaca `antrean-cx/antrean.json` setiap kali pemilik game menulis "lanjut antrean" di chat Codex, dengan aturan di `antrean-cx/ATURAN.md` dan pemeriksa `antrean-cx/cek.py`. Batasnya satu pekerjaan tiap kali jalan, 25 gambar sehari (semula 12, dinaikkan 30 Desember supaya cukup untuk revisi), satu kali ulang, dan satu tanda jeda. Cara memakainya di `antrean-cx/PASANG-DI-CX.md`. Tugas terjadwal Codex sempat dicoba, tetapi gagal dengan HTTP 404 (30 Desember), jadi sekarang opsional.
 
 ### Cutscene manga
 - Cutscene Fase 4 memakai cara campuran: tokoh dari dekat dari CX, sedangkan jet, tempat, benda, dan adegan lebar dari model 3D. Teks CX 4.2 sampai 4.6 disusun ulang menjadi 11 halaman, 89 panel (`manga/fase-4/KIRIM-SEMUA-KE-CX.txt`).

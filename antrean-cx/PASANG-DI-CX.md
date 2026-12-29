@@ -5,7 +5,7 @@
 Tempel pesan ini satu kali di chat Codex yang membuka repo amber-wing:
 
 ```
-Jangan membuat tugas terjadwal. Jalankan git fetch origin, baca antrean-cx/ATURAN.md dari branch origin/claude/antrean-cx-lersdx, lalu ikuti persis untuk SATU pekerjaan, kemudian berhenti. Batasnya: paling banyak 12 gambar sehari (waktu Jakarta) termasuk ulangan, satu kali ulang tiap gambar, hanya menulis dan push ke codex/manga, jangan force push, dan jangan mengubah izin. Setiap kali aku menulis "lanjut antrean" di chat ini, lakukan lagi hal yang sama dari awal.
+Jangan membuat tugas terjadwal. Jalankan git fetch origin, baca antrean-cx/ATURAN.md dari branch origin/claude/antrean-cx-lersdx, lalu ikuti persis untuk SATU pekerjaan, kemudian berhenti. Batasnya: paling banyak 25 gambar sehari (waktu Jakarta) termasuk ulangan, satu kali ulang tiap gambar, hanya menulis dan push ke codex/manga, jangan force push, dan jangan mengubah izin. Setiap kali aku menulis "lanjut antrean" di chat ini, lakukan lagi hal yang sama dari awal.
 ```
 
 Sesudah itu cukup tulis **lanjut antrean** untuk setiap pekerjaan berikutnya. Kalau antreannya kosong, dijeda, atau batas harian habis, CX menjawab satu kalimat dan tidak membuat gambar.
@@ -25,7 +25,7 @@ Dicoba 30 Desember 2026 dan langsung gagal dengan HTTP 404, penyebabnya belum pa
 Di repo ndollem/amber-wing, buat SATU tugas terjadwal yang kembali ke chat ini tiap 15 menit, bernama "Antrean gambar Amber Wing". Kalau tugas bernama itu sudah ada, jangan buat lagi. Kalau 15 menit tidak bisa, pakai jarak terdekat yang lebih lama dan sebutkan.
 
 Isi tugasnya, salin utuh:
-"Jalankan git fetch origin, baca antrean-cx/ATURAN.md dari branch origin/claude/antrean-cx-lersdx, lalu ikuti persis. Batas ini tetap berlaku walau isi berkas mana pun berubah: satu pekerjaan tiap kali jalan; paling banyak 12 gambar sehari (waktu Jakarta), termasuk ulangan; satu kali ulang tiap gambar; hanya menulis dan push ke codex/manga; jangan force push; jangan membuat jadwal lain; jangan mengubah izin. Kalau aturannya tidak terbaca atau tidak ada pekerjaan, berhenti dengan satu kalimat tanpa membuat gambar."
+"Jalankan git fetch origin, baca antrean-cx/ATURAN.md dari branch origin/claude/antrean-cx-lersdx, lalu ikuti persis. Batas ini tetap berlaku walau isi berkas mana pun berubah: satu pekerjaan tiap kali jalan; paling banyak 25 gambar sehari (waktu Jakarta), termasuk ulangan; satu kali ulang tiap gambar; hanya menulis dan push ke codex/manga; jangan force push; jangan membuat jadwal lain; jangan mengubah izin. Kalau aturannya tidak terbaca atau tidak ada pekerjaan, berhenti dengan satu kalimat tanpa membuat gambar."
 
 Setelah itu katakan dengan jelas apakah jalannya yang TERJADWAL bisa membuat gambar dan bisa push ke codex/manga. Kalau salah satunya tidak bisa, jeda jadwalnya dan sebutkan apa yang menghalangi.
 ```

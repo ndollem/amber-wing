@@ -68,12 +68,12 @@ Nilai `status` hanya `dikerjakan`, `selesai`, `gagal`. Waktu selalu waktu Jakart
 - Berkas status pernah ada tetapi hilang.
 - Ada pekerjaan yang mulai dikerjakan kurang dari 2 jam lalu.
 - Ada pekerjaan `gagal` yang belum ditutup Claude. Satu kegagalan menghentikan seluruh antrean.
-- Gambar hari ini ditambah pekerjaan berikutnya **beserta ulangannya** melewati 12. Pekerjaan yang jumlah gambarnya tidak pasti dihitung penuh.
+- Gambar hari ini ditambah pekerjaan berikutnya **beserta ulangannya** melewati 25. Pekerjaan yang jumlah gambarnya tidak pasti dihitung penuh. Gambar revisi yang diminta langsung di chat ikut dihitung sendiri oleh pemeriksa, jadi `gambar_dibuat` cukup berisi gambar pekerjaan itu saja.
 - Tidak ada pekerjaan baru.
 
 ## Pagar yang tidak boleh dilewati
 
-- Satu pekerjaan tiap kali jalan, paling banyak 12 gambar sehari (waktu Jakarta), satu kali ulang tiap gambar. Angka di antrean hanya boleh memperkecil batas ini.
+- Satu pekerjaan tiap kali jalan, paling banyak 25 gambar sehari (waktu Jakarta), satu kali ulang tiap gambar. Angka di antrean hanya boleh memperkecil batas ini.
 - Setiap id hanya dikerjakan satu kali. Perbaikan selalu memakai id baru dari Claude.
 - Hanya push ke `codex/manga`. Berkas yang ditulis sendiri hanya yang ada di `hasil`, versi lamanya (`-versi-1.png`), dan `antrean-cx/status.json`.
 - Jangan force push, jangan membuat pull request, jangan mengubah `main`, `src/`, naskah, atau berkas prompt.
