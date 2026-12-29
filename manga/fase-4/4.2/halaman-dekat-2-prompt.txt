@@ -1,0 +1,80 @@
+Amber Wing, misi 4.2 "Tamu Tak Diundang", penutup: halaman 2 dari 2, "Dua kursi kosong", 8 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-4/4.2/halaman-dekat-2.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-3/3.3/halaman-rapat-gabungan.png : GAYA GAMBAR, dan ruang rapat Meridian. Orangnya tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/zainab-cole.png : ZAINAB (kiri) dan COLE (kanan). Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
+- manga/desain/sekar.png : SEKAR.
+- manga/desain/mateo-hana-solheim.png : MATEO dan HANA. Solheim tidak dipakai.
+- manga/fase-4/4.2/tata-letak-dekat-2.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- SKY: warm amber and cream in every panel, by day and by dusk; at night dull violet-brown. Never blue, not even the snow: snow is cream with soft violet shadows. Trees and bushes are always in reds, rust and dark violet.
+- NO AIRCRAFT AT ALL: never draw an aircraft, a missile or any part of one, not even small or in the distance, except where a panel explicitly asks for a cockpit seen from inside. They are added later. Where a panel says EMPTY STAGE, that area stays completely free: only the calm background described there, in full detail, with correct light and floor, and nothing hinting that something is missing. No outline, no shadow, no placeholder.
+- BODIES: natural adult proportions in every panel. The head is one seventh to one eighth of the body height; the shoulders are two and a half heads wide; a hand is as long as the face from chin to hairline. Neck, shoulders and both arms join naturally. Wrists are straight continuations of the forearm, never bent back or twisted; each hand has the thumb on the correct side. Two people side by side stand at the same scale.
+- NAMED OBJECTS: every object named in a panel is there, whole, and only as often as the text says.
+- THIS PAGE SHOWS ONLY PEOPLE FROM CLOSE UP. The background of every panel is simple and calm, only what its text says. Hair, cloth and skin have the same rich pixel shading, dithering and warm rim light as the attached manga page.
+- ABOARD THE MERIDIAN: plain steel rooms painted dull violet-grey, low ceilings, warm round lamps, night outside, rain on the hull.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap, the LEFT side of the picture when he faces us. SEKAR has none. IMPORTANT: draw the box on BAYU'S cap in EVERY panel where his head is visible.
+- TRANSLATOR SIDE: always the person's own RIGHT ear. When a face is turned so that only the LEFT ear is visible, there is no box. Nobody ever has two.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, a small golden eagle-wing pin on his chest, a strip of red cloth tied around his LEFT wrist. The collar of his uniform is open over a bare neck: NO scarf, nothing around the neck. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- BAYU TODAY: he wears thin plain brown leather flying gloves. On the back of each glove runs one single hair-thin amber line, like a crack in old glaze. It is small and does not glow. Nobody looks at it.
+- ZAINAB: exactly her sheet: very tall, plain muted gold headscarf that covers her hair and neck in every panel, long dark coat. Two thin SMALL gold bracelets, made for a child's wrist, on her LEFT wrist, and nothing on the right.
+- COLE: exactly his sheet: broad, plain sea-blue beret, rolled sleeves, stubble, round patch with the head of a longhorn bull on his upper arm. He wears exactly ONE watch: the small square screen on his LEFT wrist. His RIGHT wrist is always bare.
+- HANA: exactly her sheet: exact chin-length black bob with fringe, high off-white collar, violet uniform. Her silver POCKET WATCH is broken: the glass has one crack, and one thin bent end of the spring sticks out at the rim.
+- MATEO: exactly his sheet: short and round, moustache, faded orange knitted cap with ear flaps, canvas shoulder bag. TRANSLATOR on his RIGHT ear.
+- SEKAR: exactly her sheet: round glasses, high ponytail with a green tie, violet work clothes with the green-edged tool apron.
+- SEKAR wears NO translator.
+
+MOOD OF THIS PAGE: Suspicion in a quiet room; then a little warmth, then guilt.
+
+PANEL 1 (left, top, slanted panel). THE HANDLE. Extreme close-up from below, tilted 10 degrees: BAYU's RIGHT hand in the brown glove, whole hand and forearm, presses down a plain steel door handle; one hand's width of bright warm light stands in the opening gap.
+MOVES: the hand with the handle, as one piece; the strip of light.
+
+PANEL 2 (right, top, slanted panel). SOMEBODY TOLD THEM. Close, wide lens, tilted 9 degrees: in FRONT, large, COLE's RIGHT hand, bare wrist, whole hand and forearm, holds a thick black marker that has stopped in mid-air and points, by accident, straight out of the picture at us; behind it his face, complete, mouth open in the middle of an angry sentence, eyes only now noticing who came in. Behind him the pale EMPTY board.
+MOVES: his lower jaw; the hand with the marker, as one piece; his eyes.
+
+PANEL 3 (left, middle, slanted panel). ONLY THE EYES. Wide strip divided by four thin slanted lines into five narrow slices, in every slice only the eyes of one person, very close, heads still, all pupils turned hard to the RIGHT: COLE, HANA, MATEO under his cap, an older deck officer with a grey beard, a young radio operator with thick eyebrows. Different feelings: anger, guilt, pity, doubt, fear.
+MOVES: the pupils of each of the five, alone; one blink.
+
+PANEL 4 (right, middle, slanted panel). RIGHT DOWN THE MIDDLE. Low, wide lens, tilted 6 degrees. BAYU from behind, cut by the RIGHT border, cap and shoulder; the others as a dark group at the LEFT behind the table; and exactly between them, tall, complete to the knees, ZAINAB steps in, coat swinging, one flat hand held out toward each side. The long table and the lamp line up with her and cut the picture in two.
+MOVES: ZAINAB, complete; the coat; COLE's shoulders.
+
+PANEL 5 (left, bottom, slanted panel). NOT IN FRONT OF ME. Close-up of ZAINAB from below, straight at us, tilted 4 degrees: jaw hard, eyes burning, mouth open on a short command, the lamp like a white circle behind her head.
+MOVES: her lower jaw; her eyelids; the swinging lamp.
+
+PANEL 6 (left, bottom, round panel). NOTHING TO SAY. Round panel, extreme close-up of BAYU's LEFT hand hanging at his side: the glove with the hair-thin amber line, the red cloth on the wrist, the fingers half closed as if they had just let go of something.
+MOVES: the fingers; the end of the red cloth.
+
+PANEL 7 (centre, bottom, slanted panel). ONE OF THEM. Camera at the height of the seat, wide lens, tilted 8 degrees: SEKAR, from the hips up, tray in one hand, pulls the empty chair out with the other, whole hand on its back, chin up, defiant, glasses crooked; BAYU at the LEFT turns his head to her, lips parted.
+MOVES: the chair with her hand, as one piece; SEKAR's head; BAYU's head.
+
+PANEL 8 (right, bottom, slanted panel). LIKE A STONE. Close from slightly above, tilted 7 degrees: SEKAR and BAYU side by side at the table, from the chest up, same scale. BAYU eats at last, a small tired smile; SEKAR looks down past her spoon to the floor, eyebrows together, lips pressed, the spoon stopped halfway.
+MOVES: BAYU's lower jaw; the spoon with SEKAR's hand, as one piece; SEKAR's eyelids.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 8, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau ada pesawat di gambarnya, mata Bayu terlihat, rambut Zainab terlihat, ada tulisan, langitnya biru, pohonnya hijau, tangan atau proporsi badannya salah, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-4/4.2/halaman-dekat-2.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

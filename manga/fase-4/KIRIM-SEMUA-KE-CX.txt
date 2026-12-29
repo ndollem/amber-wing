@@ -1,0 +1,19 @@
+Amber Wing, Fase 4: satu lembar tokoh dan 11 halaman manga (89 panel), misi 4.2 sampai 4.6. Semuanya hanya tokoh dari dekat.
+
+BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+Kalau push ditolak karena sesi lain sudah lebih dulu, gabungkan origin/codex/manga lalu push lagi. Jangan force push.
+
+KERJAKAN BERURUTAN, tanpa menunggu jawabanku:
+1. manga/fase-4/4.2/KIRIM-KE-CX.txt (2 gambar)
+2. manga/fase-4/4.3/KIRIM-KE-CX.txt (2 gambar)
+3. manga/desain/7-leyla-rosa-prompt.txt (1 lembar tokoh, dipakai 4.4 dan 4.6)
+4. manga/fase-4/4.4/KIRIM-KE-CX.txt (3 gambar)
+5. manga/fase-4/4.5/KIRIM-KE-CX.txt (2 gambar)
+6. manga/fase-4/4.6/KIRIM-KE-CX.txt (2 gambar)
+
+Baca satu berkas, kerjakan semua gambarnya, push tiap gambar begitu jadi, baru lanjut ke berkas berikutnya. Gambar yang sudah ada di branch codex/manga dilewati. Tunjukkan semuanya di akhir.
+
+HEMAT
+- jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+- Satu gambar satu kali pembuatan. Ulangi satu kali saja, dan hanya untuk kesalahan besar yang disebut di berkasnya.
+- Tidak ada pesawat dan pemandangan lebar: itu dibuat dari model 3D.

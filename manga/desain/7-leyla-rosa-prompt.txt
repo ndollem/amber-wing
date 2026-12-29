@@ -1,0 +1,28 @@
+Lembar tokoh Fase 4 game "Amber Wing": Dr. Leyla Aksoy dan Mamá Rosa. Buat SATU gambar saja, dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode.
+
+BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+CEK DULU: kalau manga/desain/leyla-rosa.png sudah ada, berhenti. Jangan membuat gambar apa pun.
+GAMBAR ACUAN, sertakan semuanya sebagai gambar masukan:
+1. manga/desain/mateo-hana-solheim.png : gaya pixel, garis, cahaya, dan susunan lembar. Mateo adalah anak Mamá Rosa: wajah mereka mirip. Jangan tiru orang lain.
+2. manga/desain/zainab-cole.png : gaya pixel dan cara menggambar wajah. Jangan tiru orangnya.
+JANGAN menggambar ulang yang sudah punya acuan.
+
+"""
+Character reference sheet, landscape 1536x1024, plain light cream background, no text, no labels, no frames, authentic pixel art in exactly the same style as the attached sheets: same pixel size, same dark outlines, same flat two-tone shading, same warm amber rim light from the left. Two people, each in one half of the sheet: one full body figure almost as tall as the sheet, and beside it a column of large heads. Clear empty space between everything, nothing overlapping, nothing cut off by the sheet.
+
+These are real people in ordinary worn clothes, not costumes and not types. Natural adult proportions: the head is one seventh to one eighth of the body height. Neither of them wears the small grey translator box.
+
+LEFT HALF: DOCTOR LEYLA AKSOY, about 50, a scientist from Turkey. Medium height, thin, slightly stooped from years at a desk, olive skin, long narrow face, dark circles under large dark brown eyes, strong nose. Thick dark hair with grey streaks, tied up in a hurry with a pencil, half of it already falling out. A crumpled plain cream linen coat over a dark plum (#5d3a5c) sweater, plain dark trousers, flat worn shoes. Thin reading glasses hang on a cord around her neck.
+Full body: she hugs one small old brown leather suitcase to her chest with both arms, shoulders pulled up, as if somebody could take it away.
+Three heads: 1 looking at somebody she has only known from an old photograph, eyes wet, a trembling smile; 2 a wide smile for other people to see, while the eyes are terrified; 3 whispering very fast, close, eyebrows pulled together.
+Beside the heads, one close-up: the small suitcase, plain, brown, with two straps and worn corners.
+
+RIGHT HALF: ROSA QUISPE, called MAMA ROSA, about 65, from the high Andes, MATEO's mother. Short, round and solid like her son, the same warm brown skin, the same broad face and round cheeks, deep laugh lines, small bright black eyes. Two long grey-black braids tied together at the ends. A plain round-brimmed brown felt hat, a thick rust-red (#a8452f) wool cardigan over a cream blouse, a wide dark violet wool skirt, a plain ochre shoulder cloth pinned at the chest, thick stockings, flat worn leather shoes. Broad strong hands.
+Full body: feet apart, one fist on her hip, the other hand holding a very big plain wooden spoon like a sceptre.
+Three heads: 1 counting plates, chin up, one eyebrow raised, bossy and loving; 2 completely still, eyes dry and far away, mouth soft; 3 at eye level with us, chin lifted, small and unbreakable.
+Beside the heads, one close-up: her two broad hands holding a plain clay bowl of soup with steam.
+
+Do not use blue, green or teal. No embroidery, no patterned cloth, no jewellery, no flags, no emblems, no lettering. No other people.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Ulangi satu kali saja kalau ada kesalahan besar: tokohnya kurang, tokohnya terpotong, atau wajahnya karikatur. Simpan ke manga/desain/leyla-rosa.png, commit dan push ke codex/manga, tunjukkan kepadaku, lalu berhenti.

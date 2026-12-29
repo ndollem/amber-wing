@@ -1,0 +1,76 @@
+Amber Wing, misi 4.5 "Tanpa Cincin", akhir pembuka dan penutup: halaman 2 dari 2, "Siap gugur lagi", 8 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-4/4.5/halaman-dekat-2.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-3/3.4/halaman-subuh-gabungan.png : GAYA GAMBAR dan cahaya amber di luar ruangan. Tempat dan orangnya tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/sekar.png : SEKAR.
+- manga/fase-4/4.5/tata-letak-dekat-2.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- SKY: warm amber and cream in every panel, by day and by dusk; at night dull violet-brown. Never blue, not even the snow: snow is cream with soft violet shadows. Trees and bushes are always in reds, rust and dark violet.
+- NO AIRCRAFT AT ALL: never draw an aircraft, a missile or any part of one, not even small or in the distance, except where a panel explicitly asks for a cockpit seen from inside. They are added later. Where a panel says EMPTY STAGE, that area stays completely free: only the calm background described there, in full detail, with correct light and floor, and nothing hinting that something is missing. No outline, no shadow, no placeholder.
+- BODIES: natural adult proportions in every panel. The head is one seventh to one eighth of the body height; the shoulders are two and a half heads wide; a hand is as long as the face from chin to hairline. Neck, shoulders and both arms join naturally. Wrists are straight continuations of the forearm, never bent back or twisted; each hand has the thumb on the correct side. Two people side by side stand at the same scale.
+- NAMED OBJECTS: every object named in a panel is there, whole, and only as often as the text says.
+- THIS PAGE SHOWS ONLY PEOPLE FROM CLOSE UP. The background of every panel is simple and calm, only what its text says. Hair, cloth and skin have the same rich pixel shading, dithering and warm rim light as the attached manga page.
+- Panels 1 and 2 are in a dark old hangar at night, panels 3 to 8 on the beach at dawn.
+- THE BEACH at dawn: an empty flat beach, pale sand, low quiet waves, amber sky, dark red bushes on the dunes.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, a small golden eagle-wing pin on his chest, a strip of red cloth tied around his LEFT wrist. The collar of his uniform is open over a bare neck: NO scarf, nothing around the neck. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap, the LEFT side of the picture when he faces us. SEKAR has none. IMPORTANT: draw the box on BAYU'S cap in EVERY panel where his head is visible.
+- TRANSLATOR SIDE: always the person's own RIGHT ear. When a face is turned so that only the LEFT ear is visible, there is no box. Nobody ever has two.
+- BAYU TODAY: he wears thin plain brown leather flying gloves. On the back of each glove runs one single hair-thin amber line, like a crack in old glaze. It is small and does not glow. Nobody looks at it.
+- SEKAR IN DISGUISE: exactly her face, round glasses and ponytail from her sheet, but in a white kitchen jacket far too big for her, sleeves over her hands, and a tall white cook's hat that slips down to her eyebrows. No apron with tools. That is panels 1 and 2. In panels 3 to 8 the hat is gone and the white jacket hangs open over her violet work clothes.
+- SEKAR wears NO translator.
+- THE CORE SPLINTER: one jagged piece of clear amber as big as a walnut, glowing steadily from inside. THE BURNT SHEET: one sheet of thick cream paper, half burnt away, black curled edges, brown stains, and NO writing at all.
+
+MOOD OF THIS PAGE: A smile in the dark, the siren; then relief that lasts one breath, urgency, and reckless courage with a grin.
+
+PANEL 1 (left, top, slanted panel). HELLO, COUSIN. Close, tilted 5 degrees: from the RIGHT a smooth rounded curve of old metal fills half the picture, faded cream and dull green paint peeling to brick red and bare metal, thick dust: only this curved skin, nothing else of the machine. BAYU's palm, whole hand and forearm, lies flat on it and has wiped a clean streak; his face behind, a real warm smile.
+MOVES: the hand with forearm, as one piece; his lower jaw; falling dust.
+
+PANEL 2 (right, top, slanted panel). THE SIREN! Close, wide lens, tilted 14 degrees: BAYU and SEKAR cheek to cheek, same scale, faces complete, turned to us, frozen in the middle of a smile, eyebrows shooting up behind her glasses, mouths just opening. Lit from the front, plain dark behind.
+MOVES: both heads jerking around; SEKAR's glasses; both lower jaws.
+
+PANEL 3 (left, middle, round panel). HOLD IT TO THE LIGHT. Round panel: THE BURNT SHEET, held up by SEKAR's two hands, whole hands, against the rising sun; the paper glows, brown stains, black curled edges, thin holes. The middle of the paper is clean and EMPTY.
+MOVES: both hands with the sheet, as one piece; the light through it; one flake of ash.
+
+PANEL 4 (centre, middle, slanted panel). TOMORROW. Low, narrow, tilted 10 degrees: BAYU has just stood up, complete, sand still pouring off his knees and gloves, fists closed, facing the sea, mouth hard.
+MOVES: BAYU rising; the falling sand; the ear flaps in the wind.
+
+PANEL 5 (right, middle, slanted panel). THEY WILL CATCH YOU AGAIN. Extreme close-up: SEKAR's hand, whole hand, holds BAYU's forearm above the red cloth, knuckles white; above it, half cut by the border, her frightened mouth.
+MOVES: the hand; her lower jaw; the red cloth.
+
+PANEL 6 (left, bottom, slanted panel). OLD CAP, OLD PLANE. One big curved pane of old scratched glass with a plain worn rim fills the picture, tilted 6 degrees; in it, clear and complete, the reflection of BAYU's face with cap and goggles, sea and sun behind him, one corner of his mouth crooked in a small joke. Two gloved knuckles rest on the rim at the lower border.
+MOVES: his lower jaw; the knuckles knocking twice; clouds in the glass.
+
+PANEL 7 (centre, bottom, slanted panel). SHE HAS AN IDEA. Extreme close-up of SEKAR's face from the front: THE CORE SPLINTER, held up in two fingers, whole hand, very near at the lower LEFT, lights her from below; a complete tiny splinter in each lens, eyes sliding away to the RIGHT, one eyebrow climbing.
+MOVES: her pupils; the eyebrow; the hand with the splinter, as one piece.
+
+PANEL 8 (right, bottom, slanted panel). DON'T TELL ANYONE. Close from below, tilted 12 degrees: SEKAR, white sleeves rolled up over the elbows, a screwdriver with an orange handle across her teeth, a reckless grin around it, tying her ponytail tight with both hands, whole hands; a dark curve of old engine cover at the upper border.
+MOVES: both hands; her ponytail; the grin.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 8, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau ada pesawat di gambarnya, mata Bayu terlihat, ada tulisan, langit atau cahayanya biru, sepatunya lebih dari satu, tangan atau proporsi badannya salah, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-4/4.5/halaman-dekat-2.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

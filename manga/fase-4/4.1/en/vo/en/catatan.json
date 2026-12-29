@@ -1,0 +1,90 @@
+{
+ "pembuka-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Stiff and careful. The first quoted lines are official with an unsteady breath behind them. The last one is gentle and respectful. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "A cane tapped on the iron floor. Marshal Adiwangsa, Raka's father. <short pause> He saw only one thing. The badge on Bayu's chest. <short pause> \"I oversee this program for the Directorate.\" <short pause> \"...That badge. Where did you get it?\" <short pause> \"Raka left it with me, Marshal. If you'd like to have it...\"",
+  "token_masuk": 89,
+  "token_audio": 564,
+  "usd": 0.003429,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003429
+ },
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Brisk and factual, a little curious, with a dry smile on the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "After the Granary fell, the world was sure this war could be won. <short pause> From its wreck, the Directorate lifted an amber core. As big as a barrel. And still glowing. <short pause> In Iceland, they built it into a jet. Two pilots had already tried it. Both were now in plaster casts. <short pause> Today, it was Bayu's turn.",
+  "token_masuk": 84,
+  "token_audio": 536,
+  "usd": 0.003258,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003258
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Hushed and curious. The first quoted line is delighted, the last quoted line is flat and unimpressed. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sekar pressed her ear against the core. <short pause> \"Shh. Listen. It's making a sound. Really faint, like a crowd talking in the house next door.\" <short pause> Cole pressed his ear to it too, then shook his head. <short pause> \"It's an engine, Jarum. Engines hum.\"",
+  "token_masuk": 74,
+  "token_audio": 448,
+  "usd": 0.002725,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002725
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Slow, quiet wonder with something wrong underneath. The quoted line is calm and certain. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu came closer. He hadn't touched a thing. <short pause> The core glowed brighter. The needles on its panel, trembling all along, went suddenly still. <short pause> Zainab was watching them. <short pause> \"That engine listens to no one but you.\"",
+  "token_masuk": 62,
+  "token_audio": 449,
+  "usd": 0.002725,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002725
+ },
+ "pembuka-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Held back and quiet. The quoted lines are curt, hiding hurt. Weight on what is left unsaid. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The Marshal's hand rose, halfway. Then it went back to his cane. <short pause> \"No. He knew what he was doing.\" <short pause> \"Wear it properly. It's crooked.\" <short pause> At the door he stopped, as if there were something more to say. <short pause> He didn't say it.",
+  "token_masuk": 76,
+  "token_audio": 510,
+  "usd": 0.003098,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003098
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm and tired, quietly content, late at night. Clear, never drowsy. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The test flight was a success. Only Bayu could tame the engine. <short pause> That night, everyone was asleep. Bayu leaned against his jet's wheel, near that dim light.",
+  "token_masuk": 42,
+  "token_audio": 363,
+  "usd": 0.002199,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002199
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Very close and quiet, listening between the sentences. The last ones bring a chill of wonder. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "From inside the core's hum, very far away, came a few notes. <long pause> Without thinking, Bayu hummed the next one. <short pause> And the core answered. With the note after that.",
+  "token_masuk": 48,
+  "token_audio": 341,
+  "usd": 0.00207,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00207
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A low, hushed speaking voice, voiced and clear, not a breathy whisper. The quoted line is full of wonder. Then quiet and simple, ending on an open question. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "\"How do you know this song...?\" <long pause> That old keroncong song. For fourteen years he had asked everyone about it. No one had ever known it. <short pause> How could a machine know that song?",
+  "token_masuk": 51,
+  "token_audio": 335,
+  "usd": 0.002035,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.004124
+ }
+}
