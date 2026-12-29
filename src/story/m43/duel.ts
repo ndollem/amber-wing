@@ -10,7 +10,7 @@ const FRAME = { ...ALAP, cruise: 126, burner: 205, turn: 0.86, margin: 16, floor
 export const PUSAT = { x: 6144, z: 6144, r: 3300 }
 export const TUNDA = 0.5, MISIL = 4, TIRU_MIN = 30
 export type Fase = 'datang' | 'ukur' | 'tiru' | 'habis' | 'atas' | 'pergi' | 'salam' | 'selesai'
-/** detik tiap adegan */ export const LAMA = { datang: 5, ukur: 34, tiru: 80, habis: 13, atas: 11, pergi: 4.5, salam: 11 }
+/** detik tiap adegan */ export const LAMA = { datang: 5, ukur: 34, tiru: 80, habis: 13, atas: 12.2, pergi: 4.5, salam: 11 }
 export const GOYANG = 2.4
 const v = new THREE.Vector3()
 
@@ -62,7 +62,7 @@ export class Duel {
     for (let i = this.rolT.length - 1; i >= 0; i--) if ((this.rolT[i] -= dt) <= 0) { this.rolT.splice(i, 1); if (!e.spin && this.pola === 'depan') { e.spin = 0.001; this.tertiru = true } } if (!e.spin) this.tertiru = false
     if (this.pola === 'depan') { e.sasaran = true; e.lengah = this.tertiru && e.spin > 0; gerakCermin(e, f, { a: 215, b: 70 * u.x, y: 12 - 46 * u.y, kaku: 2.1, bank: u.b }, dt); if (this.polaT > 17 && !e.spin) this.ganti('buntut') } else { this.belakang(dt, this.tune.lambat * 1.1); if (this.polaT > 7 && !T.shot) this.ganti('depan') }
     if (!this.gores) this.tune.petunjuk.forEach((d, i) => { if (this.t > d && this.once(`p${i}`)) this.on.petunjuk?.(i) })
-    if ((this.t > TIRU_MIN && T.ammo === 0 && !T.rockets.length && !T.shot) || (this.t > LAMA.tiru && !T.shot)) { this.phase = 'habis'; this.t = 0; e.sasaran = false; this.on.habis?.(T.ammo === 0) }
+    if ((this.t > TIRU_MIN && T.ammo === 0 && !T.rockets.length && !T.shot) || (this.t > (T.ammo === MISIL ? 34 : LAMA.tiru) && !T.shot)) { this.phase = 'habis'; this.t = 0; e.sasaran = false; this.on.habis?.(T.ammo === 0) }
   }
   tertiru = false
   /** apa pun yang dilakukan pemain, ia tetap di dekatnya, makin rapat, lalu naik ke atasnya */

@@ -30,7 +30,7 @@ export function makeGaram(rig: Rig) {
   // kembaran kedua jet
   const aku = rakit(uniforms as unknown as U, { ...ALAP_DAMAR, mesin: [] }), dia = rakit(uniforms as unknown as U, CERMIN); aku.scale.setScalar(BESAR); dia.scale.setScalar(1.55); for (const g of [aku, dia]) { g.rotation.order = 'YXZ'; bawah.add(g) }
   // kain merah kusam di leher pilotnya, separuh tertutup. Hanya ada selama kokpit berhadapan dengan kokpit
-  const kain = toon(scene, uniforms, [{ g: new THREE.TorusGeometry(0.21, 0.075, 6, 12).rotateX(Math.PI / 2 - 0.25).scale(1.15, 1, 1), color: '#8f3436', at: [0, 0.99, -3.72] }, { g: box(0.13, 0.4, 0.05), color: '#7d2d32', at: [0.16, 0.82, -3.92], turn: [0.2, 0, 0.3] }], 6); kain.visible = false
+  const kain = toon(scene, uniforms, [{ g: new THREE.TorusGeometry(0.24, 0.105, 6, 12).rotateX(Math.PI / 2 - 0.25).scale(1.15, 1, 1), color: '#a8322e', at: [0, 0.99, -3.72] }, { g: box(0.2, 0.56, 0.06), color: '#8c2a2a', at: [0.16, 0.82, -3.92], turn: [0.2, 0, 0.3] }], 9); kain.visible = false; (kain.material as THREE.ShaderMaterial).depthTest = false
   const v = new THREE.Vector3(), salin = (a: THREE.Object3D, b: THREE.Object3D) => { b.visible = a.visible; b.position.copy(a.position); b.rotation.copy(a.rotation); const x = a.userData.gerak ?? null, y = b.userData.gerak; if (x && y) for (const k in y) y[k].value = x[k].value }; let puff = 0
   return {
     kain, hot,

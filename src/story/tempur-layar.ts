@@ -39,12 +39,12 @@ export function makeLayarTempur(rig: Rig, T: () => Tempur, { kapal = 12, besar =
       if (a.lock >= 1 && lockT < 1) beep(1320, 0.05, 0.03); lockT = a.lock; amberT = Math.max(0, amberT - dt / 2)
     },
     /** live = sedang bertempur; tanda = kapal kecil diberi kotak */
-    draw(live: boolean, tanda = true) {
+    draw(live: boolean, tanda = true, /** pusat cincin, kalau bukan di jet pemain */ di?: THREE.Vector3) {
       const a = T(), ringing = live && !!a.shot?.live && a.shot.tti < 2.6, cls = document.body.classList; cls.toggle('ms-ring', ringing); amber.style.opacity = (amberT * 0.8).toFixed(3)
       const lain = live && tanda && !ringing ? a.foes.filter(e => e.jenis === 'kecil' && e.state !== 'jatuh' && e.state !== 'mundur' && e !== a.prey) : []; kotak.forEach((n, i) => { const e = lain[i]; if (!e) n.hidden = true; else rig.pin(n, p.copy(e.pos).setY(e.pos.y + 10), !e.ke, [178, 118]) })
       const prey = live ? a.prey : null; lock.hidden = !prey; if (prey) { rig.pin(lock, p.copy(prey.pos), false); lock.classList.toggle('on', a.lock >= 1); lock.style.setProperty('--k', `${Math.round(a.lock * 100)}%`) }
       isi(a.ammo, a.isi ? a.reload : 0); $('missile').className = a.ammo ? (prey && a.lock >= 1 ? 'now' : '') : 'wait'
-      const r = ringOf(); for (const k in rings) rings[k].ring.visible = false; if (ringing) { r.ring.visible = true; onScreen(camera, a.f.pos, p); r.uniforms.uAt.value.set(p.x, p.y); r.uniforms.uTti.value = Math.max(0, a.shot!.tti) }
+      const r = ringOf(); for (const k in rings) rings[k].ring.visible = false; if (ringing) { r.ring.visible = true; onScreen(camera, di ?? a.f.pos, p); r.uniforms.uAt.value.set(p.x, p.y); r.uniforms.uTti.value = Math.max(0, a.shot!.tti) }
       return ringing
     },
     /** sesudah rig.draw: tombol Roll */

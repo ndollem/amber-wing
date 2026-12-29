@@ -16,13 +16,14 @@ import { ALAP2, ALAP2_POLOS, gerakAlap2 } from './fase3/alap2'
 import { ALAP_DAMAR } from './fase4/alap'
 import { gerakDamar } from './fase4/damar'
 import { CERMIN } from './fase4/cermin'
+import { PIPIT_TUA } from './fase4/gurun'
 import { WALET_DAMAR } from './fase4/walet'
 import { progress } from '../story/save'
 import { WALET_OBAT, WALET_SERBU, gerakWalet } from './fase3/walet3'
 
 export type Model = { root: THREE.Group; tick?: (t: number) => void }
 export interface Shot { models: Model[]; yaw: number; pitch: number; gap?: number; bg?: 'sky' | 'paper' | /** tembus: pesawat berdiri di atas kertas blueprint */ 'kertas'; zoom?: number; /** belum terbuka: hanya siluet */ dark?: boolean }
-export interface Pesawat { id: 'pipit' | 'alap' | 'walet' | 'angkut' | 'penjaga' | 'waletTinggi' | 'waletSerbu' | 'hana' | 'alap2' | 'zainab' | 'cole' | 'mateo' | 'camar' | 'rajawali' | 'alapDamar' | 'waletDamar' | 'cermin'; /** misi tempat ia muncul */ misi: string[]; /** diterbangkan pemain */ terbang: boolean; geo: () => THREE.BufferGeometry; /** cat per pilot */ looks: [string, () => Model][] }
+export interface Pesawat { id: 'pipit' | 'alap' | 'walet' | 'angkut' | 'penjaga' | 'waletTinggi' | 'waletSerbu' | 'hana' | 'alap2' | 'zainab' | 'cole' | 'mateo' | 'camar' | 'rajawali' | 'alapDamar' | 'waletDamar' | 'pipitTua' | 'cermin'; /** misi tempat ia muncul */ misi: string[]; /** diterbangkan pemain */ terbang: boolean; geo: () => THREE.BufferGeometry; /** cat per pilot */ looks: [string, () => Model][] }
 
 export interface Kotak { x: number; y: number; w: number; h: number }
 /** semuanya dibuat sekali dan dengan warna senja, apa pun tema misi yang sedang dimuat */
@@ -129,12 +130,13 @@ function build() {
     { id: 'walet', misi: ['2.3'], terbang: true, geo: () => geoOf(USULAN.walet), looks: [['Bayu', () => jet('walet', WALET.bayu)], ['Raka', () => jet('walet', WALET.raka)]] },
     { id: 'angkut', misi: ['2.2'], terbang: false, geo: () => geoOf(USULAN.angkut), looks: [['1', () => angkut('#cf4a3a')], ['2', () => angkut('#e9a93b')], ['3', () => angkut('#3f93c9')]] },
     { id: 'waletTinggi', misi: ['3.1'], terbang: true, geo: () => utuhDari(WALET_OBAT), looks: [['Bayu', walet]] },
-    { id: 'camar', misi: ['3.2'], terbang: true, geo: () => utuhDari(CAMAR), looks: [['Bayu', camar]] },
+    { id: 'camar', misi: ['3.2', '4.4'], terbang: true, geo: () => utuhDari(CAMAR), looks: [['Bayu', camar]] },
     { id: 'alap2', misi: ['3.3', '3.3-uji'], terbang: true, geo: () => utuhDari(ALAP2), looks: [['Bayu', alap2]] },
     { id: 'rajawali', misi: ['3.4', '3.5'], terbang: true, geo: () => utuhDari(RAJAWALI), looks: [['Bayu', () => jet(RAJAWALI)]] },
     { id: 'waletSerbu', misi: ['3.6'], terbang: true, geo: () => utuhDari(WALET_SERBU), looks: [['Bayu', () => jet(WALET_SERBU)]] },
     { id: 'alapDamar', misi: ['4.1', '4.3'], terbang: true, geo: () => utuhDari(ALAP_DAMAR), looks: [['Bayu', alapDamar]] },
     { id: 'waletDamar', misi: ['4.2'], terbang: true, geo: () => utuhDari(WALET_DAMAR), looks: [['Bayu', waletDamar]] },
+    { id: 'pipitTua', misi: ['4.5'], terbang: true, geo: () => utuhDari(PIPIT_TUA), looks: [['Bayu', () => jet(PIPIT_TUA)]] },
     ...(['zainab', 'cole', 'mateo', 'hana'] as const).map((id): Pesawat => ({ id, misi: ['3.1', '3.2'], terbang: false, geo: () => utuhDari(SKUADRON[id]), looks: [['', () => jet(SKUADRON[id])]] })),
     { id: 'cermin', misi: ['4.2', '4.3'], terbang: false, geo: () => utuhDari(CERMIN), looks: [['', cermin]] },
     { id: 'penjaga', misi: ['2.1', '2.2', '2.3', '2.4'], terbang: false, geo: () => seedGeo(), looks: [['', penjaga]] },
