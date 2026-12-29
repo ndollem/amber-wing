@@ -30,11 +30,11 @@
     {
       "id": "fase4-benda-1-2",
       "jalan": "72afe1808649fa58",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2026-12-30T05:25:54+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
-      "catatan": ""
+      "selesai": "2026-12-30T05:31:22+07:00",
+      "gambar_dibuat": 2,
+      "catatan": "Dua revisi manual Cermin pada 30 Desember 2026 di luar hitungan antrean. Total hari ini termasuk revisi 9/12."
     }
   ]
 }
