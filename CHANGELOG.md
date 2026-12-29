@@ -4,6 +4,13 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Fase 6 bisa dimainkan sampai tamat
+- Lima misi, 6.1 sampai 6.5, dengan dua akhir cerita. Punya halaman dan progres sendiri (`npm run halaman:fase6`). Berisi spoiler. Aturan dan angkanya di `docs/GAMEPLAY-FASE6.md`.
+- Tidak ada yang dibunuh: penghitung "Musuh jatuh" berganti menjadi "Diselamatkan".
+- Langit biru pertama, malam beraurora di 6.4, dan hutan hijau di akhir "Siap".
+- 6.5 tanpa senjata, bintang, dan layar gagal. Sesudah tamat, pemain bisa kembali ke cincin terakhir untuk melihat jawaban satunya.
+- Cutscene antar misi masih teks, menunggu halaman manganya.
+
 ### Desain Fase 6
 - Semua benda untuk misi 6.1 sampai 6.5 dan kedua akhir cerita (`docs/pesawat/fase-6.md`, `npm run fase6`). Berisi spoiler.
 

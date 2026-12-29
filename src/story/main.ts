@@ -13,7 +13,7 @@ import { emblem, loading, logo } from '../logo'
 import { onBack } from '../kembali'
 import { makeHangar } from './hanggar'
 import { makeRadio } from './radio'
-import { forget, markFlown, markPart, reached, markSeen, progress, saveResult, seen } from './save'
+import { forget, markFlown, markPart, pilihan, reached, markSeen, progress, saveResult, seen } from './save'
 import './story.css'
 import { CARA } from './cara'
 
@@ -160,6 +160,11 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
     if (chain) { ribbon(mission.id, mission.polos ? null : o.stars); mission = next!; return void enter() }
     if (moving) stage?.idle()
     const phase = mission.id === '1.5' ? 'story.phaseEnd' : mission.id === '2.4' ? 'story.phaseEnd2' : mission.id === '3.6' ? 'story.phaseEnd3' : null
+    if (DI_FASE6 && mission.id === '6.5') { // tamat: tanpa bintang. Kalau baru satu akhir yang dilihat, boleh kembali ke cincin terakhir
+      const d = pilihan()['6.5'] ?? {}, dua = d.siap && d.penjaga
+      return show('done', () => [logo(), el('h2', '', t('m65.tamat' as Key)), el('p', '', t((o.akhir === 'penjaga' ? 'm65.penjaga' : 'm65.siap') as Key)), el('p', 'ms-time', t((dua ? 'm65.dua' : 'm65.satu') as Key)), ...(o.akhir === 'penjaga' ? [el('p', 'ms-time', t('m65.bebas' as Key))] : []),
+        row('ms-acts', button(t('story.list'), board), button(t('story.home'), leave), button(t('m65.cincin' as Key), () => fly(true, 2), 'go'))])
+    }
     show('done', () => [
       ...(phase ? [logo()] : []), el('h2', '', t(phase ?? 'story.done')), el('p', '', `${mission.uji ? t('uji.label') : mission.id}  ${t(`m${mission.id}` as Key)}, ${t(`level.${level()}`)}`),
       ...(o.peta ? [peta(o.peta)] : [row('ms-goals', ...o.stars.map((s, i) => { const n = el('p', s ? 'on' : ''); n.style.animationDelay = `${i * 0.18}s`; n.append(el('i', '', '★'), el('span', '', t(`m${mission.id}.star${i}` as Key))); return n }))]),

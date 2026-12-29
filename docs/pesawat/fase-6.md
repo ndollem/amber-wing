@@ -21,6 +21,9 @@
 | 6.4 | Pecahan armada | `PECAHAN[0..3]` | `uBara` 0..1 sisi bawah membara |
 | 6.4, 6.5 | Payung | `PAYUNG` | Jari-jari 1000, puncak 520. `uTumbuh`, `uJumlah` 0..5, `uKain` |
 | 6.4 | Landasan es | `LANDASAN_ES` | 26 x 320 m |
+| 6.3 | Dron | `DRON` (`alpen.ts`) | Penyerang tanpa awak |
+| 6.4 | Bangkai kapal | `LAMBUNG_PECAH` (`orbit.ts`) | Dinding bercelah |
+| 6.5 | Semua tokoh | `orang.ts` | Bentuk sederhana untuk adegan 3D. `uBungkus` 0..1 damar dari kaki ke kepala, `uRemang` 1 untuk malam |
 | 6.5 | Lampu teras | `LAMPU_TERAS` (`akhir.ts`) | Gundukan dengan syal utuh, kursi, lampu. `uNyala` |
 | 6.5 | Pohon yang memeluk Pipit | `POHON_PIPIT` | 46 m, hijau |
 | 6.5 | Perahu di dunia lain | `PERAHU_ASING` | Akhir "Penjaga" |

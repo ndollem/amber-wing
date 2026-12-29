@@ -1,5 +1,7 @@
 // Perakitan: dunia, jet, misil, kamera, input, dan loop.
 import { DI_FASE6 } from './halaman'
+import { CERMIN } from './pesawat/fase4/cermin'
+import { pilihan } from './story/save'
 import * as THREE from 'three'
 import { startCanyon } from './canyon/main'
 import { HAZE_AT, MAP, SHADE } from './canyon/tune'
@@ -40,7 +42,7 @@ function start(signal: AbortSignal) {
   const { renderer, el } = stage
   const plan = rencana(kampung() ? {} : { ok: () => false }), world = buildWorld(undefined, plan.bare), uniforms = makeUniforms(world), scene = new THREE.Scene()
   makeSky(scene, uniforms); makeSea(scene, uniforms)
-  const updateHouses = plan.pasang(scene, uniforms), updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms)
+  const updateHouses = plan.pasang(scene, uniforms), updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms, DI_FASE6 && pilihan()['6.5']?.penjaga ? CERMIN : false)
   const flight = new Flight({ ...BEBAS }), input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), {
     roll: () => { if (!threats.down && flight.roll()) { whoosh(); threats.rolled() } },
     missile: shoot, flare: () => threats.flare(), heading: () => flight.yaw, urgent: () => threats.urgent,
@@ -248,7 +250,7 @@ function open(mode: Mode, how?: 'lanjut' | 'daftar') {
   $('to-canyon').addEventListener('click', () => open('ngarai'), { signal }); $('to-list').addEventListener('click', () => open('cerita', 'daftar'), { signal })
   // tombol utama selalu menunjuk langkah berikutnya: pemain baru, pemain yang di tengah cerita, atau yang sudah tamat
   const next = nextMission(), fresh = !progressed(), start1 = $('to-story'); start1.addEventListener('click', () => open('cerita', next ? 'lanjut' : 'daftar'), { signal })
-  onLang(() => { start1.children[0].textContent = t(!next ? 'title.all' : fresh ? 'title.new' : 'title.next'); start1.children[1].textContent = !next ? t('title.all.d') : fresh ? t('title.new.d') : `${next.id} ${t(`m${next.id}`)}` }, signal)
+  onLang(() => { start1.children[0].textContent = t(!next ? 'title.all' : fresh ? 'title.new' : 'title.next'); start1.children[1].textContent = !next ? t('title.all.d') : fresh && !DI_FASE6 ? t('title.new.d') : `${next.id} ${t(`m${next.id}`)}` }, signal)
   setTheme(DI_FASE6 ? 'biru' : 'senja')
   if (canyon) setMapSize(MAP, HAZE_AT, SHADE); else setMapSize(12288)
   setQuality(2); setDune(0); setSnow(false); setLapis('')

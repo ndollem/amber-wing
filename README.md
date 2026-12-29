@@ -53,6 +53,8 @@ Hanggar (tombol di daftar misi): model 3D, blueprint, dan jumlah penerbangan tia
 
 Usulan pesawat dan benda besar Fase 3: `npm run fase3`, ketetapan dan lembar acuannya di `docs/pesawat/fase-3.md`. Desain final Fase 4: `npm run fase4`, `docs/pesawat/fase-4.md`.
 
+Halaman game Fase 6 (6.1 sampai 6.5, berisi spoiler): `npm run halaman:fase6` ke `dist-fase6-halaman/`, aturannya di `docs/GAMEPLAY-FASE6.md`. Desain Fase 5 dan 6: `npm run fase5`, `npm run fase6`.
+
 Desain laguna misi 2.3 (Walet mendarat di air, sosok kaca, desa dari jauh): `npm run laguna`, penjelasan di `docs/laguna/`. Terpasang di misi 2.3.
 
 Logo: `src/logo.ts`, disiapkan `python3 tools/logo.py`, diperiksa `node tools/logo.cjs <dir>`. Tempat dan ukurannya di `docs/LOGO.md`. Ikon aplikasi Android menunggu di `android/ikon/`.

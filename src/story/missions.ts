@@ -31,7 +31,7 @@ import type { Radio } from './radio'
 
 export type MissionId = '1.1' | '1.2' | '1.3' | '1.4' | '1.5' | '2.1' | '2.2' | '2.3' | '2.4' | '3.1' | '3.2' | '3.3' | '3.4' | '3.5' | '3.6' | '4.1' | '4.2' | '4.3' | '4.4' | '4.5' | '3.3-uji' | '6.1' | '6.2' | '6.3' | '6.4' | '6.5'
 /** hasil misi yang tamat. stars[0] selalu true */
-export interface Outcome { /** kosong = lama misinya selalu sama */ time?: number; rank?: number; stars: [boolean, boolean, boolean]; /** misi tanpa bintang: peta hasil 3.4 */ peta?: Sektor34[] }
+export interface Outcome { /** 6.5: akhir cerita yang dipilih */ akhir?: 'siap' | 'penjaga'; /** kosong = lama misinya selalu sama */ time?: number; rank?: number; stars: [boolean, boolean, boolean]; /** misi tanpa bintang: peta hasil 3.4 */ peta?: Sektor34[] }
 /** satu sektor di peta hasil 3.4. gosong = keadaan sebenarnya; lapor = angka yang dilaporkan */
 export interface Sektor34 { n: number; x: number; z: number; siapa: string; gosong: boolean; lapor: number; tepat?: number }
 export interface MissionHost {
