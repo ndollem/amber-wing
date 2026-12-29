@@ -19,3 +19,5 @@ Temuan diurutkan **Wajib**, **Sebaiknya**, **Kecil**. Tiap temuan memuat tingkat
 1. Tulis di commit misinya kata "selesai" dan alamat ujinya (`?misi=4.x&langsung=1&dari=...`).
 2. Sertakan pilot uji misi itu di `src/story/uji.ts`, termasuk yang diam, yang terbang tinggi, dan yang goyah.
 3. Simpan lembar gambar di `docs/misi/4.x.webp` pada ukuran layar HP, minimal: lembar misi, tiap babak dengan HUD lengkap, saat radio terpanjang muncul, dan layar hasil. Sesi penguji tidak punya browser, jadi tata letak HUD diperiksa dari gambar ini.
+4. Biarkan aturan misi (`aturan`, `jalur`, `pilot`) tanpa DOM dan tanpa gambar, seperti `m41/damar.ts`. Alat di `alat/` menerbangkannya langsung dari berkas itu, tanpa memasang paket.
+5. Uji juga pilot yang mengakali aturan intinya, misalnya melepas tombol tiap kali masalahnya datang (pelajaran 4.1).
