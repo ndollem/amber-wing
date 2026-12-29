@@ -109,15 +109,15 @@ export class Harmattan {
   private sakit() { if (this.aman || !this.flying || this.phase === 'terkunci' || this.phase === 'hana') return; if (this.phase === 'latihan') { this.on.kena?.(); return } this.aman = 1.3; this.hp--; this.hits++; this.on.kena?.(); if (this.hp <= 0) { this.phase = 'gagal'; this.t = 0; this.garis = null; this.ancam.bersih(); this.on.gagal?.() } }
 }
 
-export interface Habit { shake: number; lag: number; roll: number; tinggi?: boolean; diam?: boolean; gas?: boolean; /** menembak Zainab terus */ tembak?: boolean }
-export const HABITS: Record<string, Habit> = { rapi: { shake: 0, lag: 0, roll: 1 }, biasa: { shake: 0.14, lag: 0.13, roll: 0.9 }, jempol: { shake: 0.24, lag: 0.24, roll: 0.78 }, goyah: { shake: 0.36, lag: 0.32, roll: 0.62 }, tembak: { shake: 0.1, lag: 0.1, roll: 0.9, tembak: true }, tinggi: { shake: 0.1, lag: 0.12, roll: 0.9, tinggi: true }, gas: { shake: 0, lag: 0, roll: 0, gas: true }, diam: { shake: 0, lag: 0, roll: 0, diam: true } }
+export interface Habit { shake: number; lag: number; roll: number; tinggi?: boolean; diam?: boolean; gas?: boolean; /** menembak Zainab terus */ tembak?: boolean; /** berputar terus */ putar?: boolean; /** mengabaikan garis merah */ abai?: boolean }
+export const HABITS: Record<string, Habit> = { rapi: { shake: 0, lag: 0, roll: 1 }, biasa: { shake: 0.14, lag: 0.13, roll: 0.9 }, jempol: { shake: 0.24, lag: 0.24, roll: 0.78 }, goyah: { shake: 0.36, lag: 0.32, roll: 0.62 }, tembak: { shake: 0.1, lag: 0.1, roll: 0.9, tembak: true }, tinggi: { shake: 0.1, lag: 0.12, roll: 0.9, tinggi: true }, putar: { shake: 0, lag: 0.1, roll: 0.9, putar: true }, abai: { shake: 0.1, lag: 0.13, roll: 0.9, abai: true }, gas: { shake: 0, lag: 0, roll: 0, gas: true }, diam: { shake: 0, lag: 0, roll: 0, diam: true } }
 export function makePilot(e: Harmattan, h: Habit, act: { roll(): void; lepas(): void }, seed = 1) {
   let t = 0, acak = (seed * 7919) % 9973, lama: object | null = null, mau = true, g0: object | null = null, sisi = 1; const rnd = () => (acak = (acak * 7621 + 1) % 32768) / 32768, late: Input[] = []
   return (dt: number): Input => {
     t += dt; const { f } = e, out: Input = { x: 0, y: 0, ax: 0, ay: 0, burner: false, top: false, cockpit: false }; if (h.diam) return out; if (h.gas) { out.burner = true; return out }
     const n = e.ancam.near; if (n !== lama) { lama = n; mau = rnd() < h.roll } if (n && mau && e.ancam.now && n.tti < RUDAL[e.level].early - h.lag * 0.8) act.roll(); if (h.tembak && e.reload <= 0 && rnd() < 0.02) act.lepas()
     const g = (k: number) => h.shake * Math.sin(t * k + seed) * Math.sin(t * k * 0.4 + seed * 2); let y = 165
-    if (e.garis) { if (e.garis !== g0) { g0 = e.garis; sisi = f.turn > 0.15 ? -1 : f.turn < -0.15 ? 1 : rnd() < 0.5 ? 1 : -1 } out.x = sisi }
+    if (h.putar) out.x = 0.65; else if (e.garis && !h.abai) { if (e.garis !== g0) { g0 = e.garis; sisi = f.turn > 0.15 ? -1 : f.turn < -0.15 ? 1 : rnd() < 0.5 ? 1 : -1 } out.x = sisi }
     else if (e.phase === 'kunci') { const j = jelagaDekat(f.pos.x, f.pos.z, 1500).filter(q => !e.buyar.has(`${q.i},${q.j}`)).map(q => { const a = wrap(Math.atan2(-(q.x - f.pos.x), -(q.z - f.pos.z)) - f.yaw), d = Math.hypot(q.x - f.pos.x, q.z - f.pos.z); return { a, d, n: d + Math.abs(a) * 330 + (d < 330 && Math.abs(a) > 1 ? 900 : 0) } }).sort((a, b) => a.n - b.n)[0]; if (j) { out.x = clamp(-j.a * 2.4, -1, 1); out.burner = Math.abs(j.a) < 0.3 && j.d > 260 } }
     else out.x = 0.4 * Math.sin(t * 0.5)
     if (h.tinggi) y = 520; out.x = clamp(out.x + g(2.1), -1, 1); out.y = clamp((f.pos.y - y) / 90 + g(1.7), -1, 1); late.push(out); return h.lag > 0 && late.length > h.lag / dt ? late.shift()! : h.lag ? late[0] : late.pop()!

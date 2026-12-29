@@ -77,3 +77,7 @@ Alamat uji: `?misi=6.5&langsung=1`, `&dari=5` (mulai dari gerbang keenam), `&dar
 - New Game+: `src/plus.ts`. Kapalnya bentuk kapal Penjaga yang sudah ada sejak 2.1, bukan desain baru.
 
 **Usulan untuk sesi cerita**: Togar atau Laras tidak punya dialog di 6.5. Sementara ini ia membagikan minuman dan mengangguk, dengan narasi pendek yang belum ada di naskah (`pamit.ts`, `id: 'kawan'`).
+
+### Dibetulkan sesudah ulasan 6.2 sampai 6.5
+Semua saran dikerjakan, kecuali satu: "Cole memilih sisi aman mulai dari letak pemain" (6.4) dicoba dan hasilnya lebih buruk. Pilot biasa di tingkat Pilot gagal 5,3 kali, sebelumnya 0,5 kali, karena Cole dan pemain saling mengikuti. Hukuman untuk sisi yang menyeberangi tiang juga tidak menolong. Jadi yang diubah petunjuknya.
+Bintang 6.3 "Menara tidak tergores" di naskah menjadi "Menara masih di atas 80%". Sesi cerita perlu mencatatnya.

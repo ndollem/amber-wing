@@ -83,7 +83,7 @@ export class Siaran {
   private gerak(dt: number) {
     const { f } = this, T = this.tune
     for (const k of this.kawan) { const i = this.kawan.indexOf(k); w.copy(k.pos); if (k.ke && !this.rudal.includes(k.ke)) k.ke = null; const a = this.time * 0.24 + i * 2.09; if (k.ke) v.copy(k.ke.pos).add(new THREE.Vector3(0, 24, 0)); else v.set(MENARA.x + Math.sin(a) * 470, 330 + i * 26, MENARA.z + Math.cos(a) * 470); const q = v.sub(k.pos), d = q.length() || 1; k.pos.addScaledVector(q, Math.min(1, ((k.ke ? 330 : 150) * dt) / d)); k.pos.y = Math.max(k.pos.y, Math.max(0, heightAt(k.pos.x, k.pos.z)) + 40)
-      this.arahkan(k, w, dt); if (this.flying && this.phase !== 'latihan' && this.phase !== 'besar' && (k.tunggu -= dt) < 0 && !k.ke) { const r = this.rudal.filter(r => r.jenis !== 'besar' && !this.kawan.some(q => q.ke === r)).sort((a, b) => a.pos.distanceTo(PUNCAK) - b.pos.distanceTo(PUNCAK))[0]; if (r && r.pos.distanceTo(PUNCAK) < 1100) { k.ke = r; k.tunggu = T.kawan * (1 - 0.18 * this.jets.filter(j => j.state === 'kawan').length) * (this.babak === 2 ? 0.7 : 1) } }
+      this.arahkan(k, w, dt); if (this.flying && this.phase !== 'latihan' && this.phase !== 'besar' && (k.tunggu -= dt * (this.lelah() ? 2.5 : 1)) < 0 && !k.ke) { const r = this.rudal.filter(r => r.jenis !== 'besar' && !this.kawan.some(q => q.ke === r)).sort((a, b) => a.pos.distanceTo(PUNCAK) - b.pos.distanceTo(PUNCAK))[0]; if (r && r.pos.distanceTo(PUNCAK) < 1100) { k.ke = r; k.tunggu = T.kawan * (1 - 0.18 * this.jets.filter(j => j.state === 'kawan').length) * (this.babak === 2 ? 0.7 : 1) } }
       if (k.ke && k.pos.distanceTo(k.ke.pos) < 90) { this.hancur(k.ke, 'kawan'); k.ke = null } }
     for (const j of this.jets) { j.t += dt; w.copy(j.pos)
       if (j.state === 'hilang') continue

@@ -4,6 +4,12 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Fase 6 dibetulkan sesudah ulasan 6.2 sampai 6.5
+- 6.2: bar bertahan dan bar kuncian Zainab tidak lagi bernama mirip, penanda jelaga tidak menimpa kaca spion, dan Kadet tidak bisa lagi berputar terus tanpa pernah gagal.
+- 6.3: bintang menara sekarang "masih di atas 80%", dan pilot yang jatuh sempat ditolong di semua tingkat karena kawan lebih sering menjaga menara. Angka jarak yang bertumpuk menjadi tanda kecil.
+- 6.4: lingkaran di ruas terakhir tidak menutupi tombol Misil. Petunjuk "ikuti Cole" hanya untuk ruas bangkai, karena di hujan pecahan yang menentukan adalah tiang merahnya.
+- 6.5: bisikan Ibu terdengar dua detik sebelum cincinnya hijau, dan tetap terbaca walaupun pemain langsung Roll.
+
 ### Misi 6.5 Siap?, kedua akhirnya, dan New Game+
 - Berpamitan di lapangan akademi: pemain memilih siapa yang didatangi, dan menekan sendiri "Siap?" untuk tiap orang. Sekar selalu yang terakhir.
 - Satu putaran dengan Pipit lewat delapan gerbang dari misi pertama, tanpa musuh dan tanpa gagal. Kalau jempolnya dilepas, Pipit hafal jalannya. Di gerbang kedelapan mesinnya mati, benih terakhir jatuh, dan akar emas menjalar di laut.

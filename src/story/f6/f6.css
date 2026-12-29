@@ -54,6 +54,7 @@
 .f6-tutup { position: absolute; inset: 0; opacity: 0; background: #eb9a32 } .f6-tutup.lewat { background: #fff6d8 }
 .f6-benih { position: absolute; left: 50%; top: 16%; transform: translateX(-50%); display: grid; gap: 8px; justify-items: center; opacity: 0; text-shadow: 1px 1px #1c1e39, -1px -1px #1c1e39, 1px -1px #1c1e39, -1px 1px #1c1e39 } .f6-benih b { font-size: 22px; color: #ffd766 } .f6-benih .f6-deret { gap: 9px } .f6-benih :is(i, svg) { width: 24px; height: 24px }
 .ms-siap #fire :is(.tb-nama[data-t='btn.burner'], .tb-cincin), .mode-cerita.ms-siap.ms-fly #missile, .mode-cerita.ms-siap.ms-fly #downs { display: none }
+.ms-siap #fire .tb-muka > :last-child { display: none } /* tanpa burner, tanpa gambar api */
 .f6-pamit .kata.ajak { bottom: 18px; min-height: 0; width: max-content; max-width: 80vw }
 .f6-tamu { position: absolute; transform: translate(-50%, -50%); width: 12.6vw; min-width: 76px; height: 40vh; min-height: 120px; padding: 0; background: none; border: 0; box-shadow: none; display: grid; align-items: start; justify-items: center } .f6-tamu[hidden] { display: none }
 .f6-tamu span { padding: 2px 7px; font-size: 13px; font-weight: 700; background: #1c1e39e0; color: #ffd766; border: 2px solid #ffd766; animation: f6-ajak 1.2s infinite alternate } @keyframes f6-ajak { to { transform: translateY(-5px) } }

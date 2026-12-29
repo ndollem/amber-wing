@@ -93,7 +93,7 @@ export function panggung6(host: MissionHost, set: Atur6) {
         const on = mode === 'main', live = on && set.terbang(), [hp, max] = set.hp(), a = set.ancam, n = live ? a?.near : null
         cls.toggle('ms-film', on && !!film); if (on && film) { film.kamera(1 - film.sisa / film.total, 1 / 60); rig!.lens(); rig!.reticle(false) } else if (on && !isi.kamera?.()) { rig!.chase(); rig!.reticle(live) }
         if (hearts.length !== max) { hearts = Array.from({ length: max }, () => document.createElement('i')); perisai.replaceChildren(...hearts) } hearts.forEach((h, i) => { h.className = i < hp ? 'on' : '' }); perisai.hidden = set.lepas > 2
-        kiri.hidden = !on || cls.contains('ms-film'); if (set.selamat) P.hitung(set.selamat()); putih.style.opacity = kilas ? (kilas * kilas * 0.85).toFixed(3) : '0'
+        kiri.hidden = !on || cls.contains('ms-film'); if (set.selamat) { P.hitung(set.selamat()); hitung.hidden = !tampil && set.id !== '6.1' } /* di 6.1 angkanya memang mulai dari nol, menyambung 6.0 */ putih.style.opacity = kilas ? (kilas * kilas * 0.85).toFixed(3) : '0'
         lampu.hidden = !n; if (n) { const k = a!.shots.filter(s => s.live).length, cue = a!.now && a!.jendela().cue; lampu.className = `ms-lamp${nyala > 0 ? ' lit' : ''}${cue ? ' now' : ''}`; tulis(lampu, cue ? t('m6.sekarang') : k > 1 ? t('m6.misil2', { n: k }) : t('m6.misil')) }
         isi.gambar(live); rig!.draw(cold); isi.sesudahGambar?.(); const f = set.flight(); if (live && a?.now && a.jendela().cue && !f.rollWait) $('fire').className = 'now'; else if (live && f.rollWait > 0) $('fire').className = 'wait'
       }
@@ -116,6 +116,8 @@ export function panggung6(host: MissionHost, set: Atur6) {
     },
     /** tempel tulisan ke benda, dengan panah kiri atau kanan kalau di luar layar */
     tandai(n: HTMLElement, p: THREE.Vector3, tepi = true) { rig!.pin(n, p, tepi, [184, 100]); if (tepi && n.classList.contains('edge')) { const f = set.flight(); n.dataset.side = Math.sin(Math.atan2(-(p.x - f.pos.x), -(p.z - f.pos.z)) - f.yaw) > 0 ? 'kiri' : 'kanan' } },
+    /** letak penanda di layar sesudah `tandai` */
+    letak(n: HTMLElement): [number, number] { const m = /translate\(([-\d.]+)px, ?([-\d.]+)px\)/.exec(n.style.transform); return m ? [Number(m[1]), Number(m[2])] : [-999, -999] },
     /** cincin tombol misil */
     misil(sisa: number, siap: boolean) { misilIsi?.(sisa <= 0 ? 1 : 0, sisa > 0 ? 1 - Math.min(1, sisa) : 0); $('missile').className = sisa > 0 ? 'wait' : siap ? 'now' : '' },
     /** momen besar: kamera lepas dari jet selama `detik`, waktunya melambat, dan kendali dipegang sendiri. kamera(0..1) mengatur letaknya */

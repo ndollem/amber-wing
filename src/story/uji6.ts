@@ -14,7 +14,7 @@ const pad = (s: string, n: number) => s.padEnd(n), avg = (l: number[]) => l.redu
 /** pilot yang tidak boleh bisa menamatkan misi */ const CURANG = ['diam', 'tinggi', 'gas', 'asal']
 let salah = 0
 const lapor = (misi: string, level: string, nama: string, ok: number, dari: number, isi: string, lain = false) => {
-  const curang = CURANG.includes(nama), buruk = lain || (curang ? ok > 0 : level === 'kadet' ? ok < dari : !['goyah'].includes(nama) && ok < dari * (level === 'ace' && nama === 'jempol' ? 0.35 : 0.85)); if (buruk) salah++
+  const malas = ['putar', 'abai'].includes(nama), curang = CURANG.includes(nama) || (malas && level !== 'kadet') /* Kadet memaafkan yang malas, dengan beberapa kali kena */, buruk = lain || (curang ? ok > 0 : level === 'kadet' ? ok < dari && !malas : !['goyah'].includes(nama) && ok < dari * (level === 'ace' && nama === 'jempol' ? 0.35 : 0.85)); if (buruk) salah++
   console.log(buruk ? 'GAGAL' : '     ', misi, pad(level, 6), pad(nama, 7), `tamat ${ok}/${dari}`, isi)
 }
 
