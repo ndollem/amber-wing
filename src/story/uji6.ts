@@ -6,6 +6,8 @@ import { HABITS as H62, Harmattan, makePilot as pilot62 } from './m62/harmattan'
 import { kano } from './m34/kano'
 import { HABITS as H63, Siaran, alpen, makePilot as pilot63 } from './m63/siaran'
 import { HABITS as H64, Longhorn, makePilot as pilot64, setengahBumi } from './m64/longhorn'
+import { Terakhir, makePilot as pilot65, type Gaya } from './m65/pipit'
+import { academy, cleared, makeLine } from './m11/course'
 
 const pilih = ((globalThis as { MISI?: string[] }).MISI ?? []), ikut = (m: string) => !pilih.length || pilih.includes(m)
 const pad = (s: string, n: number) => s.padEnd(n), avg = (l: number[]) => l.reduce((a, b) => a + b, 0) / Math.max(1, l.length)
@@ -43,5 +45,9 @@ if (ikut('6.4')) {
     const runs = Array.from({ length: 6 }, (_, k) => { const e = new Longhorn(level, siapa), p = pilot64(e, habit, { lepas: () => { e.lepas() } }, k + 1); if (CURANG.includes(nama)) e.reset(level, 1); let gagal = 0; const kenapa: string[] = []; for (let i = 0; i < 60 * 600 && e.phase !== 'selesai' && gagal < 12; i++) { e.step(1 / 60, p(1 / 60)); if (e.phase === 'gagal' && e.t > 0.3) { gagal++; kenapa.push(String(e.checkpoint)); e.reset(level, e.checkpoint) } } return { ok: e.phase === 'selesai', gagal, kenapa, time: e.time, waktu: e.time <= e.tune.waktu } })
     lapor(`6.4 ${siapa}`, level, nama, runs.filter(r => r.ok).length, 6, ` gagal ${avg(runs.map(r => r.gagal)).toFixed(1)}  waktu ${avg(runs.map(r => r.time)).toFixed(0)}  tepat waktu ${runs.filter(r => r.ok && r.waktu).length}  bersih ${runs.filter(r => r.ok && !r.gagal).length}  ruas ${runs.flatMap(r => r.kenapa).sort().join('')}`)
   }
+}
+if (ikut('6.5')) {
+  buildWorld(academy, cleared); const line = makeLine()
+  for (const gaya of ['diam', 'roll', 'ngawur'] as Gaya[]) for (const dari of [0, 5, 8]) for (let k = 1; k <= 3; k++) { const e = new Terakhir(line), p = pilot65(e, gaya, () => { if (e.f.roll()) e.rolled() }, k); e.reset(dari); const l: number[] = [], w: string[] = []; let tepat = 0; e.on.gerbang = (n, ok) => { l.push(n + 1); w.push(e.time.toFixed(0)); if (ok) tepat++ }; let i = 0; for (; i < 60 * 700 && e.phase !== 'siap' && e.phase !== 'penjaga'; i++) e.step(1 / 60, p(1 / 60)); const ok = e.phase === (gaya === 'roll' ? 'penjaga' : 'siap'); if (!ok) salah++; console.log(ok ? '     ' : 'GAGAL', '6.5', pad(gaya, 7), 'dari', dari, '->', e.phase, ' waktu', e.time.toFixed(0), ' gerbang', l.join(''), `tepat ${tepat}`, w.join(' ')) }
 }
 console.log(salah ? `${salah} GAGAL` : 'semua lolos')

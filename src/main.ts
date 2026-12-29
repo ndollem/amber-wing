@@ -13,6 +13,7 @@ import { onLang, setLang, t, translate, type Lang } from './i18n'
 import { makeInput } from './input'
 import { loading, logo } from './logo'
 import { onBack } from './kembali'
+import { kapalPlus, pilihKapal } from './plus'
 import { pasangLayar, tertahan } from './layar'
 import { nextMission } from './story/missions'
 import { progressed } from './story/save'
@@ -40,7 +41,7 @@ function start(signal: AbortSignal) {
   const { renderer, el } = stage
   const plan = rencana(kampung() ? {} : { ok: () => false }), world = buildWorld(undefined, plan.bare), uniforms = makeUniforms(world), scene = new THREE.Scene()
   makeSky(scene, uniforms); makeSea(scene, uniforms)
-  const updateHouses = plan.pasang(scene, uniforms), updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms)
+  const updateHouses = plan.pasang(scene, uniforms), updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms, kapalPlus())
   const flight = new Flight({ ...BEBAS }), input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), {
     roll: () => { if (!threats.down && flight.roll()) { whoosh(); threats.rolled() } },
     missile: shoot, flare: () => threats.flare(), heading: () => flight.yaw, urgent: () => threats.urgent,
@@ -249,6 +250,7 @@ function open(mode: Mode, how?: 'lanjut' | 'daftar') {
   // tombol utama selalu menunjuk langkah berikutnya: pemain baru, pemain yang di tengah cerita, atau yang sudah tamat
   const next = nextMission(), fresh = !progressed(), start1 = $('to-story'); start1.addEventListener('click', () => open('cerita', next ? 'lanjut' : 'daftar'), { signal })
   onLang(() => { start1.children[0].textContent = t(!next ? 'title.all' : fresh ? (DI_FASE6 ? 'title.f6' : 'title.new') : 'title.next'); start1.children[1].textContent = !next ? t('title.all.d') : fresh ? t(DI_FASE6 ? 'title.f6.d' : 'title.new.d') : `${next.id} ${t(`m${next.id}`)}` }, signal)
+  pilihKapal($('title'), () => open('bebas'), signal)
   setTheme('senja')
   if (canyon) setMapSize(MAP, HAZE_AT, SHADE); else setMapSize(12288)
   setQuality(2); setDune(0); setSnow(false); setLapis('')

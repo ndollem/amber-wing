@@ -19,6 +19,7 @@ import { load as loadM61 } from './m61/main'
 import { load as loadM62 } from './m62/main'
 import { load as loadM63 } from './m63/main'
 import { load as loadM64 } from './m64/main'
+import { load as loadM65 } from './m65/main'
 import { load as loadUji } from './m33/uji'
 import { DI_FASE3, DI_FASE6 } from '../halaman'
 import type { Key } from '../i18n'
@@ -63,7 +64,7 @@ export const MISSIONS: Mission[] = [
   { id: '3.1', load: loadM31, seamless: true }, { id: '3.2', load: loadM32, seamless: true }, { id: '3.3', load: loadM33, seamless: true }, { id: '3.4', load: loadM34, seamless: true, polos: true }, { id: '3.5', load: loadM35, seamless: true, latihan: true }, { id: '3.6', load: loadM36, seamless: true },
   { id: '4.1', load: loadM41, seamless: true, latihan: true },
   { id: '4.2', load: loadM42, seamless: true, cara: true },
-  { id: '6.1', load: loadM61, seamless: true, cara: true }, { id: '6.2', load: loadM62, seamless: true, cara: true }, { id: '6.3', load: loadM63, seamless: true, cara: true }, { id: '6.4', load: loadM64, seamless: true, cara: true }, { id: '6.5', seamless: true, polos: true },
+  { id: '6.1', load: loadM61, seamless: true, cara: true }, { id: '6.2', load: loadM62, seamless: true, cara: true }, { id: '6.3', load: loadM63, seamless: true, cara: true }, { id: '6.4', load: loadM64, seamless: true, cara: true }, { id: '6.5', load: loadM65, parts: 3, seamless: true, polos: true },
 ]
 /** tempat mencoba Alap Mk II dan close-up pesawat, tampil di daftar misi selama masa uji. Di luar MISSIONS, jadi tidak ikut urutan cerita */
 export const UJI: Mission[] = [{ id: '3.3-uji', load: loadUji, uji: { adegan: [{ id: '3.1-jet', nama: 'uji.jet' }, { id: '3.3-alap', nama: 'uji.alap' }] } }]

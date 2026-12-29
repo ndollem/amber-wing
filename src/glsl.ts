@@ -13,7 +13,7 @@ export const currentTheme = (): Theme => (night ? 'malam' : storm ? 'badai' : ev
 export const cincinMatahari = () => day?.cincin ?? 0
 export const isNight = () => night
 /** faktor GLSL untuk matahari dan kilaunya: 1 = tampak */
-export const sunShown = () => (night ? '0.0' : storm || evening ? 'uClear' : dawn ? '(uClear * 3.0)' : '1.0')
+export const sunShown = () => (night ? '0.0' : storm || evening ? 'uClear' : dawn ? '(uClear * 1.65)' : '1.0')
 export const isStorm = () => storm
 export const isEvening = () => evening
 let DIM = [0.17, 0.21, 0.36], LIFT = [0.012, 0.014, 0.035]

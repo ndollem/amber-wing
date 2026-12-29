@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { COMMON, FRAG, c, cincinMatahari, hot, isNight, sunShown, type Uniforms } from './glsl'
+import { COMMON, FRAG, c, cincinMatahari, currentTheme, hot, isNight, sunShown, type Uniforms } from './glsl'
 import { rng } from './world'
 
 export function makeSky(scene: THREE.Scene, uniforms: Uniforms) {
@@ -19,7 +19,7 @@ export function makeSky(scene: THREE.Scene, uniforms: Uniforms) {
       float r = length(q); bool front = dot(v, SUN) > 0.0${sunShown() === '1.0' ? '' : ` && ${sunShown()} > 0.5`};
       if (front && r < 1.5) col = mix(col, ${c('#fcdc92')}, step(bayer(), 0.75 * (1.5 - r) / 0.5));
       if (front && r < 1.0) {
-        col = q.y > -0.12 ? ${c('#fdf4dd')} : ${c('#fce3a6')};
+        col = ${currentTheme() === 'fajar' ? hot('#fffdf2') : `q.y > -0.12 ? ${c('#fdf4dd')} : ${c('#fce3a6')}`};
         if (q.y < -0.3 && fract(q.y * 7.0) < (-q.y - 0.2) * 0.8) col = ${c('#f9d080')};
       }
 ${cincinMatahari() ? /* glsl */ `

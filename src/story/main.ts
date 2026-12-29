@@ -14,7 +14,7 @@ import { emblem, loading, logo } from '../logo'
 import { onBack } from '../kembali'
 import { makeHangar } from './hanggar'
 import { makeRadio } from './radio'
-import { dibiarkan34, forget, markFlown, pilih, selamat52, markPart, reached, markSeen, progress, saveResult, seen } from './save'
+import { akhir, dibiarkan34, forget, markFlown, pilih, selamat52, markPart, reached, markSeen, progress, saveResult, seen } from './save'
 import './story.css'
 import { CARA } from './cara'
 
@@ -120,6 +120,8 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
     document.body.append(n); let left = 11, last = performance.now(); const own = life.signal
     requestAnimationFrame(function tick(now) { const dt = Math.min(0.1, (now - last) / 1000); last = now; if (flying) left -= dt; n.classList.toggle('off', left < 0.6); if (left > 0 && !own.aborted && !signal.aborted && !/board|done|bad/.test(screen.className)) requestAnimationFrame(tick); else n.remove() })
   }
+  /** kedua akhir 6.5: yang sudah ditemukan bisa ditonton lagi, dari lembar misinya dan dari layar tamat */
+  const akhirnya = (lalu: () => void) => (['siap', 'penjaga'] as const).filter(akhir).map(a => button(t(`m65.${a}`), async () => { if (await scene(`6.5-${a}`)) lalu() }))
   /** babak yang dipilih di lembar misi */
   let part = 0
   const parts = () => { const r = row('ms-levels ms-parts', el('span', '', t('story.from')), ...Array.from({ length: mission.parts ?? 0 }, (_, i) => { const b = button(String(i + 1), () => { part = i; paint?.() }) as HTMLButtonElement; b.disabled = !OPEN_ALL && i > reached(mission.id); b.setAttribute('aria-pressed', String(i === part)); b.setAttribute('aria-label', t('story.part', { n: i + 1 })); return b })); r.setAttribute('role', 'group'); r.setAttribute('aria-label', t('story.from')); return r }
@@ -133,7 +135,7 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
         el('h2', '', `${mission.uji ? t('uji.label') : mission.id}  ${t(`m${mission.id}` as Key)}`), el('p', 'ms-where', k('where')), el('p', 'ms-goal', k('goal')),
         ...(mission.polos ? [] : [row('ms-goals', ...[0, 1, 2].map(i => { const n = el('p', (p?.stars ?? 0) & (1 << i) ? 'on' : ''); n.append(el('i', '', '★'), el('span', '', mission.secret && !p ? '?' : k(`star${i}`))); return n }))]),
         mission.latihan || mission.cara ? caraMain() : el('p', 'ms-tip', part ? t('story.partNote') : k('tip')), mission.parts ? row('ms-picks', levels(), parts()) : levels(),
-        row('ms-acts', button(t('story.back'), board), ...(mission.uji?.adegan ?? []).map(a => button(t(a.nama), async () => { if (await scene(a.id)) briefing() })), ...(mission.uji ? [] : [button(t('story.watch'), async () => { if (await pembuka(mission.id === '1.1' ? null : sebelum())) briefing() }), ...(p || watched(`${mission.id}-tutup`) ? [button(t('story.watchEnd'), async () => { if (await scene(`${mission.id}-tutup`)) briefing() })] : [])]), ...(mission.latihan ? [button(t('story.latihan'), () => fly(false, -1))] : []), button(t('story.fly'), () => fly(false, part), 'go'))),
+        row('ms-acts', button(t('story.back'), board), ...(mission.uji?.adegan ?? []).map(a => button(t(a.nama), async () => { if (await scene(a.id)) briefing() })), ...(mission.uji ? [] : [button(t('story.watch'), async () => { if (await pembuka(mission.id === '1.1' ? null : sebelum())) briefing() }), ...(p || watched(`${mission.id}-tutup`) ? [button(t('story.watchEnd'), async () => { if (await scene(`${mission.id}-tutup`)) briefing() })] : [])]), ...(mission.id === '6.5' ? akhirnya(briefing) : []), ...(mission.latihan ? [button(t('story.latihan'), () => fly(false, -1))] : []), button(t('story.fly'), () => fly(false, part), 'go'))),
     ])
   }
   /** selama terbang: siapkan adegan tengah dan penutup misi ini, lalu unduh pembuka misi berikutnya. Bergiliran, jadi yang lebih dulu diputar juga lebih dulu selesai */
@@ -165,6 +167,7 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
     if (chain) { ribbon(mission.id, mission.polos ? null : o.stars); mission = next!; return void enter() }
     if (moving) stage?.idle()
     const phase = mission.id === '1.5' ? 'story.phaseEnd' : mission.id === '2.4' ? 'story.phaseEnd2' : mission.id === '3.6' ? 'story.phaseEnd3' : null
+    if (mission.id === '6.5') { const tamat = () => show('done', () => [logo(), el('h2', '', t('story.phaseEnd6')), row('ms-goals', ...(['siap', 'penjaga'] as const).map(a => el('p', akhir(a) ? 'on' : '', akhir(a) ? t(`m65.${a}`) : t('m65.belum')))), el('p', 'ms-time', t('m65.plus')), row('ms-acts', button(t('story.list'), board), ...akhirnya(tamat), button(t('m65.ulang'), () => fly(true, 2)), button(t('story.home'), leave, 'go'))]); return tamat() }
     show('done', () => [
       ...(phase ? [logo()] : []), el('h2', '', t(phase ?? 'story.done')), el('p', '', `${mission.uji ? t('uji.label') : mission.id}  ${t(`m${mission.id}` as Key)}, ${t(`level.${level()}`)}`),
       ...(o.peta ? [peta(o.peta)] : [row('ms-goals', ...o.stars.map((s, i) => { const n = el('p', s ? 'on' : ''); n.style.animationDelay = `${i * 0.18}s`; n.append(el('i', '', '★'), el('span', '', t(`m${mission.id}.star${i}` as Key))); return n }))]),
