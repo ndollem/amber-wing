@@ -665,3 +665,107 @@ Pesawat Walet serbu, sekitar 95 detik ditambah 18 detik Lumbung jatuh.
 - **Jatuhnya (25 detik, bisa dilewati):** miring 3 detik, turun, menyentuh gurun di detik 9, terseret sampai detik 17, lalu lentera.
 - **Jatuh tiga kali** = gagal. Titik ulang: saat dikejar, tengah kejaran, bawah Lumbung.
 - Alamat uji: `?misi=3.6&langsung=1&dari=1` (2 = tengah kejaran, 3 = naik). `&jarak=5000`, `&tembak=1.2&ke=2`, `&naik=4`, `&patah=1`, atau `&akhir=9` membekukan gambar.
+
+### 4.1 Mesin yang Berbisik
+
+Islandia, sungai lava di antara es, siang berawan amber. Pesawat: Alap Damar, tanpa senjata. Kode di `src/story/m41/`: `damar.ts` (aturan dan pilot uji), `es.ts` (jalur, gerbang, medan), `pemandangan.ts`, `main.ts`.
+
+**Tujuan:** lewati gerbang uji sambil burnernya menyala. Gerbang hanya membaca jet yang damarnya menyala, dan lampunya padam kalau terlalu lama. Terbang pelan, terbang di atas gerbang, atau melepas burner di gerbang tidak dihitung.
+
+**Tarikan:** selama burner menyala, mesinnya menarik jet ke kiri atau kanan. Condong sedikit ke arah yang sama (kotak hijau di meter) sampai penuh, lalu bawa pulang. Dibiarkan atau dilawan, Kendali habis dan jet berputar. Melepas burner menghentikan tarikan, tetapi memotong Kendali (Kadet 0,2, Pilot 0,44, Ace 0,52) dan tarikan berikutnya lebih cepat dan kuat. Tiga kali hilang kendali: gagal.
+
+| Babak | Isi |
+|---|---|
+| 1 | Lava lurus, 8 gerbang |
+| 2 | Semburan uap bergiliran, gerbang selang-seling kiri dan kanan |
+| 3 | Celah es sempit, tarikannya datang berpasangan |
+| 4 | Lari terakhir, mesinnya selalu hampir liar |
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Gerbang yang harus terbaca tiap babak | 60% | 66% | 66% |
+| Lebar kotak hijau | 0,12 sampai 0,85 | 0,15 sampai 0,72 | 0,2 sampai 0,6 |
+| Tahan sampai tenang (detik) | 0,75 | 0,85 | 0,9 |
+| Jeda antar tarikan, jinak lalu liar (detik) | 4,6 lalu 3 | 3,8 lalu 2,2 | 3,2 lalu 1,9 |
+
+**Bintang:** uji selesai; tidak pernah hilang kendali; tidak pernah melepas burner (jeda di bawah 0,7 detik dimaafkan, dan latihan tidak dihitung).
+
+**Radar:** satu titik tiap 5,2 detik burner, paling banyak 12. Tidak ada teks yang menjelaskannya; hanya Hana yang menghitung (4.1-10).
+
+Alamat uji: `?misi=4.1&langsung=1&dari=1` (2 = celah es, 3 = lari terakhir). Bekukan gambar: `&jarak=9000`, `&tarikan=0.7&sesudah=4000`, `&latih=2&detik=1`, `&hilang=1&pilot=lawan`, `&akhir=2`.
+
+### 4.2 Tamu Tak Diundang
+
+Amazon, fajar, di atas awan. Pesawat: Walet Damar. Kode di `src/story/m42/`: `sergap.ts` (aturan dan pilot uji), `tepui.ts`, `pemandangan.ts`, `main.ts`. Mengunci, misil, cincin, pengejar, dan gerak Cermin ada di `src/story/tempur.ts` dan `tempur-layar.ts`; misi tempur berikutnya memakai yang sama (kelas CSS `ms-lawan`).
+
+1. **Pos:** tiga pos di puncak tepui, satu per satu. Yang ketiga membuka sendiri dan ternyata kosong.
+2. **Penyergapan** (sesudah adegan 15 detik, bisa dilewati): tiga serangan, masing-masing mengejar kawan yang berbeda. Meter kawan naik selama ada pengejarnya. Meter penuh: ia tersangkut damar sebagian, mundur, dan kembali sesudah serangannya habis. Dua kawan: gagal.
+3. **Cermin, 90 detik:** bergantian di belakang (menembak), di depan (bisa ditembak, selalu menghindar), dan terbang sejajar. Kena tidak menggagalkan misi, tetapi hitungannya mundur 8 detik dan bintang ketiga hilang.
+4. **Keluar:** celah di balik air terjun terbesar, bertanda.
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Misil untuk satu pos | 1 | 2 | 2 |
+| Detik sampai kawan tersangkut | 42 | 29 | 27 |
+| Cincin Cermin lebih lambat | 2 kali | 1,7 kali | 1,45 kali |
+
+**Bintang:** selesai; tidak ada kawan yang terbungkus; tidak pernah kena Cermin.
+
+Alamat uji: `?misi=4.2&langsung=1&dari=1` (penyergapan) atau `dari=2` (Cermin). Bekukan: `&sim=20`, atau `&tunggu=jebakan|balut|datang|cincin|depan|jajar|celah|selesai&lagi=2`.
+
+### 4.3 Cermin
+
+Salar de Uyuni, senja. Pesawat: Alap Damar. Kode di `src/story/m43/`: `duel.ts` (aturan dan pilot uji), `pemandangan.ts` (langit terbalik dan kembaran jet), `main.ts`. Tidak ada gagal, titik ulang, atau musik.
+
+| Babak | Lama | Isi |
+|---|---|---|
+| Datang | 5 detik | Komposisi yang sama dengan kemunculannya di 4.2 |
+| Saling mengukur | 34 detik | Bergantian di belakang dan di depan; ia selalu membuka ke kiri dulu |
+| Meniru | 30 sampai 80 detik | Empat misil. Ia menirukan belokan, tanjakan, dan roll dengan jeda 0,5 detik; selama ikut roll ia tidak bisa menghindar |
+| Misil habis | 13 detik | Kendali makin lurus ke matahari |
+| Kokpit | 11 detik | Ia terbalik tepat di atas. Cincin paling lambat, dan berhenti sendiri. Roll boleh, tidak juga boleh |
+| Salam | 11 detik | Ia menggoyangkan sayap; pemain bisa membalas |
+
+**Bintang:** duel selesai; mengenai sayapnya sekali; membalas salam. Petunjuk memancing muncul di detik ke-5, 13, dan 32 (Kadet), makin lambat di tingkat lain. Kena tembakan hanya melambatkan jet.
+
+Alamat uji: `?misi=4.3&langsung=1&dari=ukur` (juga `tiru`, `habis`, `atas`, `pergi`, `salam`). `&sim=3` membekukan gambar; `&sampai=tiru&sim=4` memainkannya sampai babak itu dulu.
+
+### 4.4 Konferensi
+
+Kapadokia, fajar. Pesawat: Camar. Kode di `src/story/m44/`: `kawal.ts` (aturan dan pilot uji), `lembah.ts` (jalur, balon), `pemandangan.ts`, `main.ts`. Laju Camar mengikuti pesawat Leyla sendiri; pemain mengemudi ke samping dan ke atas.
+
+1. **Balon:** ikuti jalan Leyla. Balon paling rapat ada di pinggir dan di atas jalannya, jadi terbang tinggi justru menyenggol paling banyak. Di 2300 sampai 3500 m balon baru naik dari dasar lembah.
+2. **Perisai:** titik cahaya ditembakkan ke Leyla dari kiri, kanan, atas, atau bawah. Ketupat menandai tempat menghalangi, garis di bawahnya sisa waktunya. Di tempat itu cincin muncul; Roll di pita hijau menangkisnya. Menghalangi tanpa Roll tetap merusak Leyla 0,75.
+3. **Misil manusia:** lampu merah dan nada rapat 1,9 detik, tanpa cincin. Selalu kena, dan bukan kegagalan.
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Tembakan yang ditahan pesawat Leyla | 5 | 4 | 3 |
+| Jumlah tembakan | 7 | 9 | 10 |
+| Detik sampai tiba | 5,6 | 4,5 | 3,7 |
+
+**Gagal:** pesawat Leyla rusak di babak 2 (ulang dari babak itu). **Bintang:** selesai; Leyla tidak pernah kena; tidak ada balon tersenggol.
+
+Alamat uji: `?misi=4.4&langsung=1&dari=1`. Bekukan: `&jarak=2600`, `&dari=1&ke=2&sisa=0.8`, `&tunggu=misil&lagi=1`, `&tunggu=ledak&lagi=4`.
+
+### 4.5 Tanpa Cincin
+
+Pedalaman Australia, malam berbintang keemasan. Pesawat: Pipit tua. Kode di `src/story/m45/`: `lari.ts` (aturan dan pilot uji), `gurun.ts`, `pemandangan.ts`, `main.ts`.
+
+1. **Lari:** misil pertama lambat, sambil Sekar mengajari membaca nadanya.
+2. **Cole:** terbang rendah di atas petak debu yang bertanda.
+3. **Mateo:** lewat celah sempit di dinding batu, tanpa burner. Jalan lebar di sebelahnya aman tetapi tidak dihitung.
+4. **Zainab:** tiap misil yang meleset menguras bahan bakarnya. Di pantai harus tinggal sedikit.
+5. **Garis pantai:** nadanya menjadi satu garis panjang. Goyangkan sayap kiri, kanan, kiri.
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Kena sampai gagal, tiap babak | 4 | 3 | 2 |
+| Detik misil sampai tiba | 3,1 | 2,5 | 2,1 |
+| Petak debu, dari 9 | 3 | 4 | 5 |
+| Celah, dari 4 | 2 | 3 | 3 |
+| Bahan bakar Zainab di pantai paling banyak | 30% | 25% | 20% |
+
+Naik di atas bibir ngarai lebih dari 2,4 detik: langsung kena. **Gagal:** kena terlalu banyak, atau pengejarnya belum menyerah di ujung babaknya; ulang dari babak itu. **Bintang:** sampai di pantai; tidak ada pengejar yang tergores; tidak pernah kena.
+
+Alamat uji: `?misi=4.5&langsung=1&dari=1` (2 = Mateo, 3 = Zainab). Bekukan: `&jarak=2500`, `&misil=0.7`, `&tunggu=salam&lagi=3`.

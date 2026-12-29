@@ -17,6 +17,46 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Alap Damar versi A dipilih jadi yang resmi. Sisik sayap Walet Damar diperkecil. Pembawa Fajar lebih gelap dan lebih rinci. Logo Direktorat dirancang, dipakai di pembawa Fajar dan enam jet pilot muda. Desain semuanya disetujui pemilik game; belum dipasang di game.
 - Semua desain Fase 4 disetujui dan final, termasuk kapal Cermin dan benda tiap misi. Catatan Cermin disesuaikan dengan naskah 4.3: badan kapal tanpa merah, kain merah kusam di leher pilotnya hanya terlihat saat kokpit berhadapan dengan kokpit.
 
+### Misi 4.5 Tanpa Cincin
+- Lari malam dengan Pipit tua, lewat ngarai merah Australia sampai ke pantai. Tidak ada senjata dan tidak ada cincin: hanya lampu, nada, dan kaca spion.
+- Tiap pengejar punya cara menyerah sendiri: Cole dibutakan debu, Mateo tidak muat di celah sempit, dan Zainab kehabisan bahan bakar.
+- Tidak ada pengejar yang bisa jatuh. Masuk celah dengan burner membuat sayap Mateo tergores, dan bintang kedua hilang.
+- Di garis pantai pemain menggoyangkan sayap. Kalau tidak pun, Zainab tetap melepaskannya sesudah 12 detik.
+- Pipit tua masuk Hanggar.
+
+### Misi 4.4 Konferensi
+- Kapadokia di waktu fajar, dengan 360 balon udara. Pemain mengikuti pesawat Dr. Leyla di antaranya tanpa menyenggol satu pun.
+- Camar tidak bersenjata. Tembakan ke pesawat Leyla dihalangi di tempat yang ditandai, lalu ditangkis dengan Roll tepat waktu.
+- Satu misil tanpa cincin di akhir tidak bisa dihentikan. Ledakannya api dan asap, bunyinya terlambat setengah detik.
+- Radio 4.4-05 menampilkan kalimat Turki aslinya di atas terjemahan alat penerjemah.
+- 4.2 dan 4.3 disesuaikan lagi dengan saran penguji: bantuan sesudah empat kali kena, petunjuk yang muncul bertahap, dan kain merah yang lebih jelas.
+
+### 4.1 dan 4.2 sesudah ulasan
+- 4.1: melepas Damar saat jet menarik sekarang memotong Kendali, dan tarikan berikutnya datang lebih cepat dan lebih kuat. Dulu itu cara termudah menamatkan misi.
+- 4.1: panel berlabel Kendali, Sisa, dan Terbaca. Tombolnya bergambar api, penanda gerbang turun ke tengah lubang, jeda tidak lagi menghapus bintang ketiga, dan misi berhenti begitu gerbang yang perlu tidak mungkin tercapai.
+- 4.2: hitungan 90 detik mundur 8 detik tiap kena Cermin, jadi babaknya tidak bisa ditonton saja.
+- 4.2: kawan yang meternya penuh tersangkut damar dan mundur, lalu kembali. Bintangnya disembunyikan sampai tamat supaya kejutannya utuh. Pilot dan Ace lebih berat.
+
+### Misi 4.3 Cermin
+- Duel satu lawan satu di padang garam. Langitnya terpantul utuh, dan kedua jet punya bayangan cermin di bawahnya.
+- Ia menirukan gerakan pemain setengah detik kemudian. Roll dulu, lalu tembak saat ia ikut berputar, adalah satu-satunya cara mengenai sayapnya.
+- Pemain selalu kalah, tetapi tidak ada layar gagal dan tidak ada musik. Cincin terakhir berhenti sendiri.
+- Salam sayap di akhir bisa dibalas: kiri, kanan, kiri.
+
+### Misi 4.2 Tamu Tak Diundang
+- Amazon di atas lautan awan: tiga pos pengintai, penyergapan yang membekukan skuadron kedua, 90 detik melawan Cermin, lalu keluar menembus air terjun.
+- Selama penyergapan tiap kawan punya meter sendiri. Dua kawan terbungkus berarti gagal.
+- Cermin menghindari setiap misil dengan roll, dan cincinnya mengecil jauh lebih lambat.
+- Walet Damar dan Cermin masuk Hanggar.
+- 4.1: semburan uap sekarang benar-benar menyembur bergiliran, dan lampu gerbang padam sesudah dilewati.
+
+### Misi 4.1 Mesin yang Berbisik: Fase 4 dibuka
+- Uji terbang Alap Damar di Islandia, di atas sungai lava di antara es: 26 gerbang uji dalam empat babak (lava lurus, semburan uap, celah es, lari terakhir).
+- Burner damar mengisi sendiri dan menarik jet ke samping. Tarikannya dibujuk dengan condong sedikit ke arahnya; melawan membuatnya hilang kendali. Tiga kali hilang kendali berarti gagal.
+- Latihan tiga langkah saat pertama kali, cara main bergambar di lembar misi, dan titik ulang di tiap babak.
+- Radar kecil dengan titik yang bertambah selama burner dipakai. Tidak dijelaskan, sesuai naskah.
+- Tab Fase 4 di daftar misi, dan Alap Damar di Hanggar. Cutscene-nya masih teks.
+
 ### Perbaikan panel cutscene Fase 3
 - 3.0: Mayor Wulan di mejanya, kelima jet terlihat utuh, dan bola kertas di lantai ikut bergerak.
 - Pembuka 3.1: kelima jet terlihat utuh. Pembuka 3.2: tetes air lebih kecil. Penutup 3.5: jet Cole tanpa tanduk.

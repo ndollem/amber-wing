@@ -685,3 +685,36 @@ Tangkapan layar: `docs/misi/3.6-penopang.webp` dan `docs/misi/3.6-jatuh.webp`.
 
 ### Panel cutscene Fase 3 diperbaiki (2026-12-29)
 Dari cabang manga, commit d32596e: 3.0, pembuka 3.1, pembuka 3.2, dan penutup 3.5. Cutscene lain, rekaman suara, dan pemutarnya tidak berubah. Bahan 4.1 tidak diambil.
+
+### Misi 4.1 Mesin yang Berbisik (2026-12-29)
+Desain Alap Damar versi A, gerbang uji, lava, uap, dan hanggar es diambil dari cabang desain (aa8730b); hanya berkas yang dipakai 4.1. Api bawaan `makeJet` dimatikan karena lidah apinya bagian dari model.
+
+Pilot uji: Kadet dan Pilot tamat 8 dari 8 untuk semua kebiasaan wajar; Ace tamat 8 dari 8 untuk pemain rapi dan biasa, 4 dari 8 untuk pemain yang terlambat bereaksi. Melawan tarikan, tidak memakai burner, terbang tinggi, dan tidak menyentuh apa pun tidak pernah tamat. Lama uji sekitar 1 menit 45 detik, latihan 12 detik ke atas.
+
+Uji: `tools/misi.cjs` bagian `damar`, `damarGagal`, `damarTamat`. Tangkapan layar: `docs/misi/4.1.webp`.
+
+Belum beres: cutscene pembuka dan penutup masih teks, menunggu sesi manga dan persetujuan. Halaman Fase 3 juga memuat Fase 4 (`diSini()` di `missions.ts`) selama ukurannya cukup. Belum diuji di HP sungguhan.
+
+Usul untuk sesi orkestrator: naskah menulis "siang", tetapi langitnya tetap amber sesuai aturan sampai 5.4; radio 4.1-09 dibunyikan di gerbang pertama babak uap.
+
+### Misi 4.2 Tamu Tak Diundang (2026-12-29)
+Pilot uji: semua kebiasaan wajar tamat di ketiga tingkat, sekitar 3,5 menit. Diam, tidak menembak, dan terbang setinggi mungkin tidak pernah tamat. Uji: `tepui`, `tepuiGagal`, `tepuiTamat`. Tangkapan layar: `docs/misi/4.2.webp`.
+
+Keputusan sendiri: kawan yang terbungkus di penyergapan lepas lagi sesudah musuh menyingkir, karena di penutup keempatnya hidup. Kena Cermin tidak pernah menggagalkan misi, sesuai "ia punya sepuluh kesempatan dan tidak mengambil satu pun".
+
+Untuk sesi Fase 5 dan 6: angka gerak rancangan ada di `grup.userData.gerak` sesudah `rakit()`, bukan di uniform yang dikirim.
+
+### Misi 4.3 Cermin (2026-12-29)
+Pilot uji di ketiga tingkat: yang memancing selalu mengenai sayapnya, yang menembak biasa tidak pernah, dan yang diam tetap sampai ke penutup. Lama 1,5 sampai 2,5 menit. Uji: `cermin` dan `cerminTamat`. Tangkapan layar: `docs/misi/4.3.webp`.
+
+Keputusan sendiri: kain merah di leher pilotnya digambar di game sebagai benda terpisah, hanya selama kokpit berhadapan; model Cermin tidak diubah. Tidak ada tulisan yang menyebutnya.
+
+### Misi 4.4 Konferensi (2026-12-29)
+Pilot uji: semua kebiasaan wajar tamat di Kadet dan Pilot, dan 3 sampai 8 dari 8 di Ace. Diam, terbang tinggi, dan menghalangi tanpa Roll tidak pernah tamat. Sekitar 2 menit. Uji: `konferensi`, `konferensiGagal`, `konferensiTamat`. Tangkapan layar: `docs/misi/4.4.webp`.
+
+Keputusan sendiri: Camar tetap tanpa senjata, jadi cara mengawalnya dengan badan pesawat. Baris 4.4-05 punya teks Turki di `ASLI` (`radio.ts`); baris lain yang perlu bahasa asli bisa ditambahkan di sana.
+
+### Misi 4.5 Tanpa Cincin (2026-12-29)
+Pilot uji: semua kebiasaan wajar tamat 8 dari 8 (yang paling kikuk 5 dari 8 di Ace), sekitar 2 menit. Diam, terbang tinggi, tidak pernah Roll, dan hanya lari lurus tidak pernah tamat. Uji: `lari`, `lariGagal`, `lariTamat`. Tangkapan layar: `docs/misi/4.5.webp`.
+
+Keputusan sendiri: naskah menyebut "gagal kalau seorang pengejar menabrak". Di game tidak ada pengejar yang bisa menabrak; akibatnya menjadi sayap Mateo tergores dan bintang kedua hilang, hanya kalau pemain masuk celah dengan burner.
