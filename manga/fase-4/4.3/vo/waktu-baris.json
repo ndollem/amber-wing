@@ -1,0 +1,347 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 14.92
+   },
+   {
+    "kode": "B2",
+    "mulai": 15.82,
+    "selesai": 36.36
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.22,
+    "selesai": 4.94,
+    "id": "Salar de Uyuni. Padang garam, berlapis air tipis.",
+    "en": "Salar de Uyuni. A plain of salt, under a thin sheet of water."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 5.9,
+    "selesai": 8.85,
+    "id": "Langit di atas. Langit di bawah.",
+    "en": "Sky above. Sky below."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 9.82,
+    "selesai": 14.82,
+    "id": "Di tengahnya, satu jet kecil. Bayu, sendirian.",
+    "en": "And between them, one small jet. Bayu, alone."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 15.82,
+    "selesai": 21.28,
+    "id": "Di cakrawala muncul satu titik. Kapal ramping yang mereka temui di Amazon.",
+    "en": "On the horizon, a single point appeared. The slender ship they had met in the Amazon."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 22.21,
+    "selesai": 24.33,
+    "id": "Yang terbangnya persis seperti Bayu.",
+    "en": "The one that flew exactly like Bayu."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 25.17,
+    "selesai": 26.39,
+    "id": "Mereka menyebutnya Cermin.",
+    "en": "They called it the Mirror."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 27.31,
+    "selesai": 28.77,
+    "id": "Suara Zainab masuk di radio.",
+    "en": "Zainab's voice came over the radio."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 29.51,
+    "selesai": 32.38,
+    "id": "\"Karam, tunggu kami. Jangan pergi sendirian.\"",
+    "en": "\"Karam, wait for us. Don't go alone.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 33.12,
+    "selesai": 36.33,
+    "id": "\"Dia juga sendirian, Kapten. Kayaknya memang sengaja.\"",
+    "en": "\"It's alone too, Captain. I think it's on purpose.\""
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Hausa",
+    "mulai": 29.06,
+    "ucapan": 29.51
+   }
+  ]
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 19.1
+   },
+   {
+    "kode": "B2",
+    "mulai": 19.9,
+    "selesai": 43.77
+   },
+   {
+    "kode": "B3",
+    "mulai": 45.07,
+    "selesai": 67.96
+   },
+   {
+    "kode": "B4",
+    "mulai": 69.06,
+    "selesai": 87.11
+   },
+   {
+    "kode": "B5",
+    "mulai": 88.01,
+    "selesai": 100.11
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 5.45,
+    "id": "Bayu sudah kehabisan misil. Dan Cermin tepat di atasnya. Kokpit berhadapan dengan kokpit.",
+    "en": "Bayu was out of missiles. And the Mirror was right above him. Cockpit facing cockpit."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 6.18,
+    "selesai": 10.7,
+    "id": "Di leher pilotnya, ada sepotong kain. Merah. Kusam.",
+    "en": "Around the pilot's neck was a strip of cloth. Red. Faded."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 11.58,
+    "selesai": 12.38,
+    "id": "Ia tidak menembak.",
+    "en": "It didn't fire."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 13.28,
+    "selesai": 17.87,
+    "id": "Ia pergi, sambil menggoyangkan sayapnya. Kiri. Kanan. Kiri.",
+    "en": "It flew away, rocking its wings. Left. Right. Left."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 20.02,
+    "selesai": 24.89,
+    "id": "Di Meridian, Bayu mondar-mandir di depan skuadronnya. Tangannya tidak bisa diam.",
+    "en": "On the Meridian, Bayu paced in front of his squadron. His hands wouldn't stay still."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 25.56,
+    "selesai": 32.17,
+    "id": "\"Tiga kali! Cuma aku dan Raka yang tahu itu! Dan kainnya, aku lihat sendiri kainnya!\"",
+    "en": "\"Three times! Only Raka and I know that! And the cloth, I saw the cloth myself!\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 32.9,
+    "selesai": 34.45,
+    "id": "Mateo memegang kedua bahunya.",
+    "en": "Mateo took him by both shoulders."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 35.24,
+    "selesai": 39.14,
+    "id": "\"Saudaraku... aku juga melihat ayahku di setiap kondor.\"",
+    "en": "\"Brother... I see my father in every condor, too.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 40.29,
+    "selesai": 43.74,
+    "id": "Bayu melihat ke arah Cole. Cole memalingkan muka.",
+    "en": "Bayu looked at Cole. Cole turned his face away."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 45.42,
+    "selesai": 51.82,
+    "id": "Di ruangan lain, dalam gelap, Marsekal Adiwangsa menonton rekaman duel itu.",
+    "en": "In another room, in the dark, Marshal Adiwangsa watched the recording of the duel."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 52.49,
+    "selesai": 53.12,
+    "id": "Sendirian.",
+    "en": "Alone."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 54.1,
+    "selesai": 56.92,
+    "id": "Kiri. Kanan. Kiri.",
+    "en": "Left. Right. Left."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 57.73,
+    "selesai": 59.13,
+    "id": "Ia memutarnya lagi.",
+    "en": "He played it again."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 59.88,
+    "selesai": 62.41,
+    "id": "Tangannya bergerak ke sakelar lampu meja.",
+    "en": "His hand moved to the switch of the desk lamp."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 63.06,
+    "selesai": 67.92,
+    "id": "Nyala. Mati. Nyala. Mati. Nyala.",
+    "en": "On. Off. On. Off. On."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 69.06,
+    "selesai": 71.89,
+    "id": "Wajahnya runtuh, tanpa suara.",
+    "en": "His face crumbled, without a sound."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 73.01,
+    "selesai": 79.81,
+    "id": "Lalu terdengar ketukan di pintu. Ia menghapus wajahnya, memakai topinya, dan berdiri tegak.",
+    "en": "Then came a knock at the door. He wiped his face, put on his cap, and stood up straight."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 81.16,
+    "selesai": 82.88,
+    "id": "\"Ada yang perlu saya ketahui, Marsekal?\"",
+    "en": "\"Anything I should know, Marshal?\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 83.73,
+    "selesai": 87.08,
+    "id": "\"Tidak ada, Direktur. Cuma pilot musuh yang pandai.\"",
+    "en": "\"Nothing, Director. Just a skilled enemy pilot.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 88.01,
+    "selesai": 89.16,
+    "id": "Solheim pergi.",
+    "en": "Solheim left."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 90.03,
+    "selesai": 96.2,
+    "id": "Marsekal mengambil cap merah, dan menekannya di atas map rekaman itu. Rahasia.",
+    "en": "The Marshal took a red stamp, and pressed it onto the file. Classified."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 96.95,
+    "selesai": 100.09,
+    "id": "Tangannya tetap di sana. Terlalu lama.",
+    "en": "His hand stayed there. Too long."
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Spanyol",
+    "mulai": 34.79,
+    "ucapan": 35.24
+   },
+   {
+    "bahasa": "Norwegia",
+    "mulai": 80.71,
+    "ucapan": 81.16
+   }
+  ]
+ }
+}

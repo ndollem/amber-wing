@@ -1,0 +1,79 @@
+{
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Vast and still, the silence before a duel. Spare and steady, never sleepy. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Salar de Uyuni. A plain of salt, under a thin sheet of water. <short pause> Sky above. Sky below. <short pause> And between them, one small jet. Bayu, alone.",
+  "token_masuk": 48,
+  "token_audio": 417,
+  "usd": 0.002526,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.004703
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Taut and low. The first quoted line is firm and worried, the second calm, almost drawn in. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "On the horizon, a single point appeared. The slender ship they had met in the Amazon. The one that flew exactly like Bayu. <short pause> They called it the Mirror. <short pause> Zainab's voice came over the radio. <short pause> \"Karam, wait for us. Don't go alone.\" <short pause> \"It's alone too, Captain. I think it's on purpose.\"",
+  "token_masuk": 92,
+  "token_audio": 515,
+  "usd": 0.003136,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003136
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quick and tense, then baffled. The last three words are slow and equally weighted. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu was out of missiles. And the Mirror was right above him. Cockpit facing cockpit. <short pause> Around the pilot's neck was a strip of cloth. Red. Faded. <short pause> It didn't fire. <short pause> It flew away, rocking its wings. Left. Right. Left.",
+  "token_masuk": 70,
+  "token_audio": 498,
+  "usd": 0.003023,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.005638
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Restless and desperate, words tumbling. The later quoted line is unbearably kind and soft. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "On the Meridian, Bayu paced in front of his squadron. His hands wouldn't stay still. <short pause> \"Three times! Only Raka and I know that! And the cloth, I saw the cloth myself!\" <short pause> Mateo took him by both shoulders. <short pause> \"Brother... I see my father in every condor, too.\" <short pause> Bayu looked at Cole. Cole turned his face away.",
+  "token_masuk": 93,
+  "token_audio": 531,
+  "usd": 0.003233,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003233
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Dark, silent and precise, almost no emotion. The final five words come evenly, one by one, like a light switch. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "In another room, in the dark, Marshal Adiwangsa watched the recording of the duel. Alone. <short pause> Left. Right. Left. <short pause> He played it again. <long pause> His hand moved to the switch of the desk lamp. <short pause> On. Off. On. Off. On.",
+  "token_masuk": 70,
+  "token_audio": 613,
+  "usd": 0.003713,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003713
+ },
+ "penutup-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A quiet collapse, then control again. The quoted lines are two polite people lying to each other. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "His face crumbled, without a sound. <long pause> Then came a knock at the door. He wiped his face, put on his cap, and stood up straight. <short pause> \"Anything I should know, Marshal?\" <short pause> \"Nothing, Director. Just a skilled enemy pilot.\"",
+  "token_masuk": 63,
+  "token_audio": 541,
+  "usd": 0.003278,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003278
+ },
+ "penutup-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Cold, quiet and exact. Weight on the last two words. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Solheim left. <short pause> The Marshal took a red stamp, and pressed it onto the file. Classified. <long pause> His hand stayed there. Too long.",
+  "token_masuk": 37,
+  "token_audio": 277,
+  "usd": 0.00168,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00168
+ }
+}

@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Misi 4.3: sebelas panel 3D (padang garam, kapal Cermin, ruangan Marsekal) digerakkan dengan narasi final. Panel CX menyusul. Belum disetujui.
 - Misi 4.2: sepuluh panel 3D (gua, pos di tebing, hutan, ranjang, kursi kosong, dan lainnya) digerakkan dengan narasi final. Panel tokoh dari dekat masih kotak penanda sampai gambar CX datang. Belum disetujui.
 - Cutscene Fase 4 memakai cara campuran: tokoh dari dekat dari CX, sedangkan jet, tempat, benda, dan adegan lebar dari model 3D. Teks CX 4.2 sampai 4.6 disusun ulang menjadi 11 halaman, 89 panel (`manga/fase-4/KIRIM-SEMUA-KE-CX.txt`).
 - Misi 4.1, putaran periksa pertama: tangan bawah Marsekal tanpa sarung dan dagunya tidak lagi tertarik, jet di belakang skuadron redup dengan mulut mesin yang terlihat, mulut Cole, jeda sebelum gelap di akhir pembuka dan penutup, dan Bayu dilihat dari atas di gambar terakhir. Perbandingannya di `manga/fase-4/4.1/banding-pemeriksaan-1.png`. Masih menunggu persetujuan.

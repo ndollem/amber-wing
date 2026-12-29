@@ -11,9 +11,9 @@ def jadi(a, k, latar, lampu, bahan=None, SS=3, tebal=(1.7, 1.), jarak=(400, 300)
     o = telusuri(a, k, [(lampu[0], jarak[0]), (lampu[1], jarak[1])], SS=SS, eps=eps)
     if buang is not None: q = buang(o); o[q] = 0; o[q, 0] = -1
     BB = {n: {**b, 'butir': .022, 'ditir': .035} for n, b in {**BAHAN, **(bahan or {})}.items()}; w, m = warnai(a, o, k, BB, *lampu, SS=SS, tebal=tebal, latar=latar, **o_); im = kecilkan(w, m, SS)[0]; return (im, o[SS // 2::SS, SS // 2::SS]) if mentah else besar(bintik(im))
-def potret(nama, k, jet, sudut):
+def potret(nama, k, jet, sudut, jauh=600):
     """jet dan benda dari model yang disetujui, kamera sama, satu piksel gambar = satu piksel"""
-    json.dump({nama: dict(W=k.W, H=k.H, mata=[float(v) for v in k.mata], ke=[float(v) for v in k.mata + k.F * 50], sudut=sudut, jet=jet)}, open(S + 'gua.json', 'w')); subprocess.run(['node', S + 'fotogua.cjs', S + 'gua.json', S], check=True); q = np.array(Image.open(f'{S}{nama}.png').convert('RGBA')); return q[..., :3].astype(np.float32), q[..., 3] > 127
+    json.dump({nama: dict(W=k.W, H=k.H, mata=[float(v) for v in k.mata], ke=[float(v) for v in k.mata + k.F * 50], sudut=sudut, jet=jet, jauh=jauh)}, open(S + 'gua.json', 'w')); subprocess.run(['node', S + 'fotogua.cjs', S + 'gua.json', S], check=True); q = np.array(Image.open(f'{S}{nama}.png').convert('RGBA')); return q[..., :3].astype(np.float32), q[..., 3] > 127
 def tempel(im, foto, kali=(1, 1, 1), tambah=(0, 0, 0), tepi=None, arah=(0, 1)):
     """menempel hasil potret dengan garis luar biru tua dan cahaya tepi"""
     c, b = foto; w = im.astype(np.float32); w[b] = np.clip(c * np.array(kali) + np.array(tambah), 0, 255)[b]
@@ -36,3 +36,11 @@ def kumulus(im, x0, x1, dasar, tinggi, benih, nada=PUTIHAN, t=0., arah=(-.62, -.
         if a >= b or c >= e: continue
         X, Y = (xx[a:b, c:e] - cx) / j, (yy[a:b, c:e] - cy) / j; q = np.hypot(X, Y); m = q + d_[a:b, c:e] * .28 < 1; v = (X * arah[0] + Y * arah[1]) * 1.55 + 2.55 - np.clip((yy[a:b, c:e] - dasar + tinggi * .55) / (tinggi * .8 + 1), 0, 1.4) * 1.9 + cek[a:b, c:e] * .7 + d_[a:b, c:e] * 1.1 - np.clip(q - .7, 0, 1) * 1.2 * (X * arah[0] + Y * arah[1] < 0); im[a:b, c:e][m] = n[np.clip(np.round(v), 0, len(n) - 1).astype(int)][m]
     return im
+def dua(a): return np.repeat(np.repeat(a, 2, 0), 2, 1)
+KUNCI = np.array((255, 0, 255), np.uint8)
+def lepas(foto, w, h, **o):
+    """potret menjadi lapisan sendiri: (gambar, topeng) ukuran halaman"""
+    im = tempel(np.full((h, w, 3), KUNCI, np.uint8), foto, **o); return besar(bintik(im)), dua((im != KUNCI).any(-1))
+class Simpan:
+    def __init__(s, folder): s.f = folder; os.makedirs(folder, exist_ok=True)
+    def __call__(s, n, im, m=None): Image.fromarray(im if m is None else np.dstack([im, m.astype(np.uint8) * 255])).save(f'{s.f}/{n}.png')
