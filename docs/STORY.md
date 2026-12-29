@@ -220,7 +220,7 @@ Tiap misi menentukan rangka atau variannya, jadi pesawat terus berganti. **Upgra
   - **Tahan angin:** pelatnya biasanya padam. Saat angin kencang ia menyala toska dan menahan dorongan ke samping.
   - **Firasat:** sesaat sebelum Kolektor muncul, satu kilatan merambat dari ujung sayap ke badan. Tidak ada tokoh di 3.3 yang bisa menjelaskannya. Ini **bukan denyut seperti jantung**: denyut pelan yang berulang hanya milik orang di dalam damar (2.1, 6.1, 6.2).
   - **Batasnya:** pelat ini tidak memanggil musuh. Nyala amber baru ada di 4.1, bersama inti yang hidup. Direktorat melepas pelatnya lagi sesudah 3.3, jadi penyergapan di 4.2 tidak terbaca lebih dulu.
-- **Jalur damar** (Fase 4 ke atas): melompat jauh tetapi ada harganya. Inti amber yang hidup baru dipasang di Alap Damar (4.1). Mesin damar sangat kencang, tetapi menarik lebih banyak musuh. Harga itu sekaligus petunjuk cerita.
+- **Jalur damar** (Fase 4 ke atas): melompat jauh tetapi ada harganya. Inti amber yang hidup baru dipasang di Alap Damar (4.1): satu mesin damar besar di tengah, menggantikan kedua mesin lamanya. Mesin damar sangat kencang, tetapi menarik lebih banyak musuh. Harga itu sekaligus petunjuk cerita.
 - **Pelepasan** (Fase 6): kekuatan dikorbankan satu per satu.
 
 ## 7. Variasi permainan
