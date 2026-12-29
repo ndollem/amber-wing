@@ -6,14 +6,17 @@ import { LIGHT, SUN, WORLD, setWorldSize, type World } from './world'
 /** petang = senja yang menggelap saat bermain lewat uClear (1 = senja, 0 = malam); warna hot() tetap menyala */
 /** biru = siang sesudah perisai runtuh (akhir 5.4 dan Fase 6): langit, laut, awan, dan bayangan berganti; warna benda tetap */
 export type Theme = 'senja' | 'malam' | 'badai' | 'petang' | 'biru'
-let night = false, storm = false, evening = false, blue = false, putih = 0, abu = 0
+let night = false, storm = false, evening = false, blue = false, putih = 0, abu = 0, hijau = false
 export const currentTheme = (): Theme => (night ? 'malam' : storm ? 'badai' : evening ? 'petang' : blue ? 'biru' : 'senja')
 export const isNight = () => night
+/** kegelapan awan dan kubah langit di malam hari; malam beraurora lebih biru */
+export const redupMalam = () => (terangMalam ? 'vec3(0.42, 0.5, 0.66)' : null)
 /** faktor GLSL untuk matahari dan kilaunya: 1 = tampak */
 export const sunShown = () => (night ? '0.0' : storm || evening ? 'uClear' : '1.0')
 export const isStorm = () => storm
 export const isEvening = () => evening
-const DIM = [0.17, 0.21, 0.36], LIFT = [0.012, 0.014, 0.035]
+/** pengali warna malam; malam beraurora (6.4) lebih terang */
+let DIM = [0.17, 0.21, 0.36], terangMalam = 0; const LIFT = [0.012, 0.014, 0.035]
 const vec = (hex: string, dim: boolean) => {
   const n = parseInt(hex.slice(1), 16)
   return `vec3(${[n >> 16, (n >> 8) & 255, n & 255].map((v, i) => (dim ? (v / 255) * DIM[i] + LIFT[i] : v / 255).toFixed(4)).join(',')})`
@@ -26,13 +29,15 @@ const BIRU: Record<string, string> = {
   '#c998ad': '#c3dcec', '#e9b99a': '#e6f2f8', '#a68bb4': '#a9cbe3', '#8b80ac': '#92bbdb', '#9c8bb0': '#a3c6e0', '#5f5d90': '#7fa6c8', '#756da0': '#9dbdd8', '#8f7fae': '#bcd3e6', '#b995b4': '#d8e6f1', '#e8b5a0': '#f1f7fb', '#fbd9a8': '#ffffff',
   '#6fb5b2': '#7fdcd6', '#3f8fa3': '#35b0c4', '#2f6f94': '#2596cb', '#2a4f80': '#1f7cbb', '#233a6a': '#1c69a8', '#1a2752': '#185a96', '#fdeec4': '#ffffff', '#d6ebe2': '#ffffff', '#4a4660': '#5a6a78', '#ffc86a': '#ffe6b0',
 }
+/** empat ratus tahun kemudian: pohon-pohon yang selama ini merah menjadi hijau. Hanya di akhir "Siap" */
+const HIJAU: Record<string, string> = { '#542a45': '#1d4a34', '#93303f': '#2c7a3e', '#c93f3a': '#4fa648', '#ee6a45': '#93cf62', '#5a3247': '#1f4a30', '#a4452f': '#3a8440', '#dd6630': '#63b04a', '#f79048': '#a6d868', '#6b3c44': '#254d30', '#b9602f': '#468c3e', '#ee8c38': '#7cbc4e', '#fdb655': '#bde070', '#6f4a42': '#2c5234', '#b9782f': '#55983f', '#e9a93b': '#8fc94f', '#ffd766': '#cdea7c', '#a3a352': '#7fb04c', '#d2c56c': '#b4d870', '#667059': '#4f7a4c', '#7d6b4c': '#4f7040', '#a98a4e': '#7a9a4c' }
 /** bayangan ungu menjadi kelabu biru: hanya warna gelap yang memang ungu, bukan cat pesawat */
 function netral(hex: string) { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; if (!(b > g + 14 && r > g - 6 && b > r && Math.max(r, g, b) < 150)) return hex; return '#' + [r * 0.82, g * 1.12, b * 1.02].map(v => Math.min(255, Math.round(v)).toString(16).padStart(2, '0')).join('') }
 /** makin hari makin putih: 0 = biru jernih, 1 = hampir putih */
 const pucat = (hex: string) => { if (!putih) return hex; const n = parseInt(hex.slice(1), 16); return '#' + [n >> 16, (n >> 8) & 255, n & 255].map((v, i) => Math.round(v + ([255, 253, 246][i] - v) * putih * 0.72).toString(16).padStart(2, '0')).join('') }
 /** tanah yang kehilangan warna (Kano hangus, 6.2): 0 = biasa, 1 = kelabu */
 const luntur = (hex: string) => { if (!abu) return hex; const n = parseInt(hex.slice(1), 16), w = [n >> 16, (n >> 8) & 255, n & 255], g = w[0] * 0.34 + w[1] * 0.52 + w[2] * 0.14; return '#' + w.map((v, i) => Math.round(v + (g * [0.97, 0.94, 0.95][i] - v) * abu).toString(16).padStart(2, '0')).join('') }
-export const c = (hex: string) => (blue ? vec(BIRU[hex] ? pucat(BIRU[hex]) : luntur(netral(hex)), false) : storm ? `gloom(${vec(hex, false)})` : evening ? `dim(${vec(hex, false)})` : vec(hex, night))
+export const c = (hex: string) => (blue && hijau && HIJAU[hex] ? vec(HIJAU[hex], false) : blue ? vec(BIRU[hex] ? pucat(BIRU[hex]) : luntur(netral(hex)), false) : storm ? `gloom(${vec(hex, false)})` : evening ? `dim(${vec(hex, false)})` : vec(hex, night))
 /** baris GLSL yang menggelapkan `col` sesuai tema; untuk cat yang teksnya sudah dirakit saat berkas dimuat, dengan warna senja */
 export const ikutTema = () => (storm ? 'col = gloom(col);' : evening ? 'col = dim(col);' : night ? `col = col * vec3(${DIM.join(', ')}) + vec3(${LIFT.join(', ')});` : '')
 /** warna yang menyala sendiri: api, percikan, lampu. Tidak ikut digelapkan */
@@ -88,7 +93,7 @@ vec3 skyBase(vec3 d){
   vec3 r = mix(h0, h1, smoothstep(0.10, 0.42, e));
   r = mix(r, h2, smoothstep(0.36, 0.56, e));
   r = mix(r, h3, smoothstep(0.55, 0.85, e));
-  return r${night ? ' * vec3(0.42, 0.36, 0.34) + vec3(0.008, 0.005, 0.004)' : ''};
+  return r${night ? ` * vec3(${[0, 1, 2].map(i => ([0.42, 0.36, 0.34][i] + ([0.2, 0.3, 0.5][i] - [0.42, 0.36, 0.34][i]) * terangMalam).toFixed(3)).join(', ')}) + vec3(0.008, 0.005, 0.004)` : ''};
 }
 vec3 haze(vec3 col, vec3 wp, float far){${night ? /* glsl */ `
   { // lampu hidung: kerucut cahaya hangat di depan jet, bertingkat seperti warna lain
@@ -124,4 +129,4 @@ export let FRAG = frag()
 /** warna damar menurut terang 0..3 */
 export const HOT_AMBER = `vec3 amber(float t){ return ramp(${hot('#7a3a12')}, ${hot('#c06a1c')}, ${hot('#f0a02c')}, ${hot('#ffd77a')}, t); }\n`
 /** ganti tema warna; berlaku untuk shader yang dirakit sesudahnya, jadi panggil sebelum membuat dunia */
-export function setTheme(t: Theme, /** hanya tema biru: seberapa putih langitnya */ pucatnya = 0, /** dan seberapa luntur tanahnya */ lunturnya = 0) { blue = t === 'biru'; putih = pucatnya; abu = lunturnya; night = t === 'malam'; storm = t === 'badai'; evening = t === 'petang'; COMMON = common(); FRAG = frag() }
+export function setTheme(t: Theme, /** tema biru: seberapa putih langitnya. Tema malam: seberapa terang auroranya */ pucatnya = 0, /** dan seberapa luntur tanahnya */ lunturnya = 0, /** pohon hijau */ hijaunya = false) { hijau = hijaunya; blue = t === 'biru'; DIM = [0.17, 0.21, 0.36].map((v, i) => v + ([0.44, 0.62, 0.78][i] - v) * (t === 'malam' ? pucatnya : 0)); terangMalam = t === 'malam' ? pucatnya : 0; putih = t === 'biru' ? pucatnya : 0; abu = lunturnya; night = t === 'malam'; storm = t === 'badai'; evening = t === 'petang'; COMMON = common(); FRAG = frag() }

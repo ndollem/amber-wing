@@ -45,7 +45,7 @@ export interface Bingkai<R extends Run6> { rig: Rig; run: R; host: MissionHost; 
   menang(sec: number, o: () => Outcome): void; kalah(sec: number, sebab: Key, lagi?: Key): void; /** kilat matahari 0..1 */ kilat: number; gelap: number
   /** deretan titik di kiri atas: benih, kapal selam, kesempatan */ titik(kode: Key, warna?: string): (isi: number, dari: number, lihat?: boolean) => void
   pin(): HTMLElement; /** letakkan penanda: tetap di dalam bagian layar yang tidak tertutup radio dan tombol */ taruh(n: HTMLElement, p: THREE.Vector3): void; film: boolean; /** tombol lewati saat film */ lewati: (() => void) | null; diselamatkan(n: number): void; readonly berhenti: boolean }
-export interface Isi<R extends Run6> { id: '6.1' | '6.2' | '6.3' | '6.4' | '6.5'; kelas?: string; /** komponen yang sudah dilepas */ lepas: number; sisa: number; rig: Omit<RigSetup, 'flight' | 'canRoll'>; flare?: boolean; tanpaMisil?: boolean; tanpaMatahari?: boolean
+export interface Isi<R extends Run6> { /** tanpa jantung, tombol, dan penghitung */ polos?: boolean; id: '6.1' | '6.2' | '6.3' | '6.4' | '6.5'; kelas?: string; /** komponen yang sudah dilepas */ lepas: number; sisa: number; rig: Omit<RigSetup, 'flight' | 'canRoll'>; flare?: boolean; tanpaMisil?: boolean; tanpaMatahari?: boolean
   rakit(b: Bingkai<R>): { step(dt: number, T: number): void; /** kamera sendiri: true = sudah diatur */ kamera?(): boolean; draw?(live: boolean): void; /** sesudah layar digambar, misalnya kaca spion */ sesudah?(live: boolean): void; mulai?(quick: boolean, dari: number): void; latar?(): void; /** gambar sendiri seluruh layar */ ganti?(): boolean; state?(): object }
   bot(name: string): (dt: number) => Input; lepas0?: string }
 
@@ -83,8 +83,8 @@ export function bingkai<R extends Run6>(host: MissionHost, run: R, o: Isi<R>): M
 
   function step(dt: number, inp: Input) {
     const T = rig!.time, { f } = run
-    if (mode === 'latar') { rig!.orbit(dt, f.pos.y - 4); rig!.pose(dt); jet.trail.visible = false; G.uDamar.value = 0.15; isi.step(dt, T); fx.step(dt); return }
-    if (!b.film) run.step(dt, inp); rig!.pose(dt); rig!.tick(dt); G.uDamar.value += ((run.flying ? 0.22 + 0.78 * f.burn : 0) - G.uDamar.value) * Math.min(1, dt * 5); jet.trail.visible = f.burn > 0.3
+    if (mode === 'latar') { rig!.orbit(dt, f.pos.y - 4); rig!.pose(dt); jet.trail.visible = false; if (G.uDamar) G.uDamar.value = 0.15; isi.step(dt, T); fx.step(dt); return }
+    if (!b.film) run.step(dt, inp); rig!.pose(dt); rig!.tick(dt); if (G.uDamar) G.uDamar.value += ((run.flying ? 0.22 + 0.78 * f.burn : 0) - G.uDamar.value) * Math.min(1, dt * 5); jet.trail.visible = f.burn > 0.3
     isi.step(dt, T); mekar.step(dt); b.kilat = Math.max(0, b.kilat - dt * 1.1)
     peluru.forEach((m, i) => { const p = run.damar?.list[i]; m.visible = !!p; if (p) { m.position.copy(p.pos); if (Math.random() < 0.7) fx.flare(p.pos) } })
     const B = run.bahaya; misil.forEach((m, i) => { const p = B?.list[i]; m.visible = !!p; if (p) { m.position.copy(p.pos); m.lookAt(v.copy(p.pos).sub(p.vel)) } })
@@ -99,7 +99,7 @@ export function bingkai<R extends Run6>(host: MissionHost, run: R, o: Isi<R>): M
     hudDraw(live); isi.draw?.(live); rig!.draw(cold); isi.sesudah?.(live)
   }
   function hudDraw(live: boolean) {
-    const on = mode === 'main'; document.body.classList.toggle('ms-film', on && b.film); lewat.hidden = !(on && b.film && b.lewati); atas.hidden = !on || b.film
+    const on = mode === 'main'; document.body.classList.toggle('ms-film', on && b.film); if (o.polos) atas.hidden = true; lewat.hidden = !(on && b.film && b.lewati); atas.hidden = !on || b.film
     if (hearts.length !== run.maxHp) { hearts = Array.from({ length: run.maxHp }, () => document.createElement('i')); $('hp').replaceChildren(...hearts) } hearts.forEach((h, i) => { h.className = i < run.hp ? 'on' : '' })
     putih.style.opacity = on ? Math.min(1, b.kilat).toFixed(2) : '0'; hitam.style.opacity = on ? b.gelap.toFixed(2) : '0'
     const D = run.damar; if (D) { isiMisil(D.isi, D.isi < D.maks ? D.muat / D.lama : 0); $('missile').className = !live || D.isi < 1 ? 'wait' : run.kunci?.siap ? 'now' : '' } const B = run.bahaya; if (B) { isiFlare(B.flare, 0); $('flare').className = B.flare && B.dekat && live ? '' : B.flare ? '' : 'wait' }

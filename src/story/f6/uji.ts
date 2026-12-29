@@ -8,6 +8,8 @@ import { kano } from '../m34/kano'
 
 import { Siaran, alpen, pilot63 } from './siaran'
 
+import { Longhorn, kutub, pilot64 } from './longhorn'
+
 const LV: Level[] = ['kadet', 'pilot', 'ace'], KB = Object.keys(KEBIASAAN) as (keyof typeof KEBIASAAN)[], DT = 1 / 60
 declare const process: { exitCode: number }
 const tamat = new Set<string>(); let buruk = 0; const cek = (l: string, ok: boolean) => { if (!ok) { buruk++; console.log('GAGAL', l) } }
@@ -31,5 +33,12 @@ for (const l of LV) for (const k of [...KB, 'diam'] as const) {
   for (; n < 60 * 400 && run.flying; n++) { run.step(DT, p(DT)); if (run.phase === 'jawab' && run.t > 1) run.siapTanya(); if (run.phase === 'tanya') run.bertanya(); if (run.phase === 'menjawab') run.selesai() }
   console.log(`6.3 ${l.padEnd(6)} ${k.padEnd(7)} ${run.phase === 'usai' ? 'tamat' : `gagal (${sebab || run.phase}) di ${run.persen.toFixed(0)}%`} ${run.time.toFixed(0)} d, menara ${run.menara}, hp ${run.hp}/${run.maxHp}, tertolong ${run.tertolong}/${run.mesinMati}`)
   if (run.phase === 'usai') tamat.add('6.3' + l); if (k === 'jago') cek(`6.3 ${l}: paling tidak satu pilot harus tamat`, tamat.has('6.3' + l)); if (k === 'diam') cek(`6.3 ${l}: diam saja harus kalah`, run.phase !== 'usai')
+}
+buildWorld(kutub)
+for (const bantuan of ['togar', 'laras'] as const) for (const l of LV) for (const k of [...KB, 'diam'] as const) {
+  const run = new Longhorn(l, bantuan), p = pilot64(run, k); let n = 0, ulang = 0, dekat = 0; const di: number[] = []; run.on.dekat = () => { dekat++ }
+  for (; n < 60 * 500 && run.phase !== 'lontar' && ulang < 7; n++) { run.step(DT, p(DT)); if (run.phase === 'jatuh') { ulang++; di.push(Math.round(run.s)); const c = run.checkpoint; run.reset(l, c) } }
+  console.log(`6.4 ${bantuan} ${l.padEnd(6)} ${k.padEnd(7)} ${run.phase === 'lontar' ? 'tamat' : 'gagal'} ${run.time.toFixed(0)} d, ulang ${ulang} ${di.join(' ')}, nyaris ${dekat}, isi ${run.isi.toFixed(2)}`)
+  if (run.phase === 'lontar') tamat.add('6.4' + bantuan + l); if (k === 'jago') cek(`6.4 ${l}: paling tidak satu pilot harus tamat`, tamat.has('6.4' + bantuan + l)); if (k === 'diam') cek(`6.4 ${l}: diam saja harus kalah`, run.phase !== 'lontar')
 }
 console.log(buruk ? `${buruk} gagal` : 'semua lolos'); if (buruk) process.exitCode = 1

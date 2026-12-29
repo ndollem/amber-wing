@@ -6,7 +6,8 @@ const KEY = 'amber-wing.cerita'
 interface Entry { stars: number; best: Partial<Record<Level, number>> }
 interface Data { v: 1; m: Partial<Record<MissionId, Entry>>; seen: string[]; /** babak terjauh yang pernah dicapai, untuk misi yang bisa dimulai dari babaknya */ part?: Partial<Record<MissionId, number>>; /** berapa kali tiap misi diterbangkan */ flown?: Partial<Record<MissionId, number>>; /** keputusan pemain yang diingat cerita */ pilihan?: Pilihan }
 /** 3.4: nomor sektor yang dibiarkan utuh. Dibaca di 6.2 dan epilog; tidak pernah ditampilkan sebelum itu */
-export interface Pilihan { '3.4'?: { dibiarkan: number[] } }
+/** 5.2: front yang dibela, jadi siapa yang masih bangun di Fase 6. tembok = Togar, terjun = Kapten Laras. Dibaca di 6.4 dan 6.5 */
+export interface Pilihan { '3.4'?: { dibiarkan: number[] }; '5.2'?: { front: 'tembok' | 'terjun' }; /** akhir cerita yang pernah dicapai */ '6.5'?: { siap?: boolean; penjaga?: boolean } }
 const data: Data = { v: 1, m: {}, seen: [] }
 try { const d = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Data | null; if (d?.v === 1) Object.assign(data, d) } catch { /* mulai baru */ }
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(data)) } catch { /* tidak apa-apa */ } }

@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { COMMON, FRAG, c, isNight, sunShown, type Uniforms } from './glsl'
+import { COMMON, FRAG, c, isNight, redupMalam, sunShown, type Uniforms } from './glsl'
 import { rng } from './world'
 
 export function makeSky(scene: THREE.Scene, uniforms: Uniforms) {
@@ -48,7 +48,7 @@ export function makeSky(scene: THREE.Scene, uniforms: Uniforms) {
         vec3 bank = ramp(warm, ${c('#a68bb4')}, ${c('#8b80ac')}, ${c('#9c8bb0')}, k * 2.0);
         col = mix(bank, col, smoothstep(0.04, 0.0, v.y) * 0.75);
       }
-      o = vec4(col${isNight() ? ' * vec3(0.5, 0.44, 0.42)' : ''}, 1.0);
+      o = vec4(col${isNight() ? ` * ${redupMalam() ?? 'vec3(0.5, 0.44, 0.42)'}` : ''}, 1.0);
     }`,
   }))
   dome.frustumCulled = false; dome.renderOrder = -10
@@ -82,7 +82,7 @@ export function makeSky(scene: THREE.Scene, uniforms: Uniforms) {
                          : ramp(${c('#8f7fae')}, ${c('#b995b4')}, ${c('#e8b5a0')}, ${c('#fbd9a8')}, (t - 1.9) * 2.4);
       float d = length(wp - uCam);
       if (bayer() < smoothstep(7200.0, 8400.0, d) || bayer() > smoothstep(120.0, 330.0, d) + 0.01) discard;
-      ${isNight() ? 'col *= vec3(0.4, 0.34, 0.32);' : ''}
+      ${isNight() ? `col *= ${redupMalam() ?? 'vec3(0.4, 0.34, 0.32)'};` : ''}
       o = vec4(mix(col, skyBase(normalize(vec3(wp.x - uCam.x, abs(wp.y - uCam.y), wp.z - uCam.z))), bands(smoothstep(1500.0, 8400.0, d) * 0.75, 8.0)), 1.0);
     }`,
   })

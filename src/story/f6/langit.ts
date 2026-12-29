@@ -1,0 +1,19 @@
+// Langit khusus Fase 6: aurora yang menutupi seluruh langit (6.4), kota yang lampunya diganti cahaya damar, dan fajar 6.5.
+import * as THREE from 'three'
+import { COMMON, FRAG, hot, type Uniforms } from '../../glsl'
+
+/** tirai aurora: hijau, merah muda, dan emas. kuat 0..1 */
+export function makeAurora(scene: THREE.Object3D, uniforms: Uniforms) {
+  const u = { uKuat: { value: 1 }, uBintang: { value: 0 } }, m = new THREE.Mesh(new THREE.IcosahedronGeometry(100, 4), new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: { ...uniforms, ...u }, side: THREE.BackSide, depthTest: false, depthWrite: false, vertexShader: COMMON + 'out vec3 d; void main(){ d = position; gl_Position = projectionMatrix * viewMatrix * vec4(position + uCam, 1.0); }',
+    fragmentShader: COMMON + FRAG + /* glsl */ `uniform float uKuat, uBintang; in vec3 d; out vec4 o;
+    void main(){ vec3 v = normalize(d); if (v.y < 0.005) discard; vec2 q = floor(gl_FragCoord.xy / 1.0); vec2 p = v.xz / (v.y + 0.22); float best = 0.0, warna = 0.0;
+      for (int i = 0; i < 3; i++) { float f = float(i), a = 0.7 + f * 0.9, x = p.x * cos(a) + p.y * sin(a), y = -p.x * sin(a) + p.y * cos(a), n = textureLod(uBrush, vec2(x * 0.05 + f * 0.31, uTime * 0.004 + f * 0.2), 0.0).g, tepi = y - (n - 0.5) * 3.4 - (f - 1.0) * 1.25 - 0.25 * sin(x * 1.7 + uTime * 0.25 + f); float lipat = textureLod(uBrush, vec2(x * 0.55 + uTime * 0.012, f * 0.4), 0.0).b, tirai = exp(-max(0.0, tepi) * (1.5 + f * 0.4)) * smoothstep(-0.12, 0.04, tepi) * (0.42 + 0.95 * lipat); if (tirai > best) { best = tirai; warna = tepi * 0.95 + f * 0.24 + (lipat - 0.5) * 0.3; } }
+      best *= uKuat * smoothstep(0.0, 0.14, v.y); float g = bands(clamp(best, 0.0, 1.0), 6.0);
+      if (g < 0.09) { vec3 k = floor(v * 190.0); float h = fract(sin(dot(k, vec3(12.9, 78.2, 37.7))) * 43758.5); if (h > 0.9965 - 0.003 * uBintang) { o = vec4(h > 0.9988 ? ${hot('#ffffff')} : ${hot('#b9c8ea')}, 1.0); return; } discard; }
+      vec3 k = warna < 0.3 ? ${hot('#4fe08a')} : warna < 0.62 ? ${hot('#7fe8b8')} : warna < 0.95 ? ${hot('#e07ac0')} : ${hot('#ffc86a')}; if (bayer() > 0.18 + g * 1.05) discard; o = vec4(mix(${hot('#1c3a5a')}, k, 0.35 + 0.65 * g), 1.0); }` })); m.frustumCulled = false; m.renderOrder = -9; scene.add(m); return u
+}
+/** kota-kota di bawah: gugusan lampu putih yang padam satu demi satu, lalu cahaya damar yang lembut menyala menggantikannya. titik = [x, z, y] pusatnya; uTidur 0..1 */
+export function makeKota(scene: THREE.Object3D, uniforms: Uniforms, pusat: [number, number, number][], per = 60) {
+  const pos: number[] = [], a: number[] = []; let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; pusat.forEach(([x, z, y], i) => { for (let k = 0; k < per; k++) { const w = r() * 6.283, R = 150 * Math.sqrt(r()) * (0.6 + r() * 0.8), g = Math.round(R * Math.cos(w) / 16) * 16, h = Math.round(R * Math.sin(w) / 16) * 16; pos.push(x + g, y + 2, z + h); a.push(i / pusat.length, r()) } })
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aW', new THREE.Float32BufferAttribute(a, 2)); const u = { uTidur: { value: 0 } }, m = new THREE.Points(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: { ...uniforms, ...u }, vertexShader: COMMON + 'in vec2 aW; uniform float uTidur; flat out float t; void main(){ t = clamp((uTidur * 1.35 - aW.x) * 5.0 - aW.y * 1.2, 0.0, 2.0); gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.0); gl_PointSize = gl_Position.w < 900.0 ? 3.0 : 2.0; if (t > 0.35 && t < 0.9) gl_Position.z = 9e9; }', fragmentShader: COMMON + `flat in float t; out vec4 o; void main(){ o = vec4(t < 0.5 ? ${hot('#fff3d6')} : ${hot('#ffb03a')}, 1.0); }` })); m.frustumCulled = false; m.renderOrder = 3; scene.add(m); return u.uTidur
+}

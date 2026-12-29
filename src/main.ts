@@ -248,7 +248,7 @@ function open(mode: Mode, how?: 'lanjut' | 'daftar') {
   // tombol utama selalu menunjuk langkah berikutnya: pemain baru, pemain yang di tengah cerita, atau yang sudah tamat
   const next = nextMission(), fresh = !progressed(), start1 = $('to-story'); start1.addEventListener('click', () => open('cerita', next ? 'lanjut' : 'daftar'), { signal })
   onLang(() => { start1.children[0].textContent = t(!next ? 'title.all' : fresh ? 'title.new' : 'title.next'); start1.children[1].textContent = !next ? t('title.all.d') : fresh ? t('title.new.d') : `${next.id} ${t(`m${next.id}`)}` }, signal)
-  setTheme('senja')
+  setTheme(DI_FASE6 ? 'biru' : 'senja')
   if (canyon) setMapSize(MAP, HAZE_AT, SHADE); else setMapSize(12288)
   setQuality(2); setDune(0); setSnow(false); setLapis('')
   // beri browser kesempatan menampilkan teks loading sebelum dunia dihitung
