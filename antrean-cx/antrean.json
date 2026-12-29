@@ -24,6 +24,15 @@
       "baca": ["manga/desain/7-leyla-rosa-prompt.txt"],
       "hasil": ["manga/desain/leyla-rosa.png"],
       "jumlah_gambar": 1
+    },
+    {
+      "id": "4.3-dekat",
+      "status": "siap",
+      "branch": "claude/dazzling-ritchie-0w5tpo",
+      "commit": "151266884528623f8455d21862b4d088adb26992",
+      "baca": ["manga/fase-4/4.3/KIRIM-KE-CX.txt"],
+      "hasil": ["manga/fase-4/4.3/halaman-dekat-1.png", "manga/fase-4/4.3/halaman-dekat-2.png"],
+      "jumlah_gambar": 2
     }
   ]
 }
