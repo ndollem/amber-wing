@@ -6,6 +6,9 @@ import { makeJet } from '../../jet'
 import { beep, boom, buzz, hurtSound, launch } from '../../sound'
 import { $ } from '../../stage'
 import { heightAt } from '../../world'
+import { BOM_LAUT, PENGEJAR } from '../../pesawat/fase6/laut'
+import { JET_BEKU } from '../../pesawat/fase4/amazon'
+import { benda } from '../f6/rupa'
 import { panggung6, type Titik } from '../f6/panggung'
 import type { MissionHost, MissionStage } from '../missions'
 import { hauler } from '../m22/view'
@@ -18,10 +21,10 @@ export function load(host: MissionHost): MissionStage | null {
   const P = panggung6(host, { id: '6.1', kelas: 'ms-teratai', shape: banda, lepas: 0, misil: true, selubung: 9, flight: () => run.f, hp: () => [run.hp, run.tune.hp], terbang: () => run.flying, ancam: run.ancam, selamat: () => run.selamat, missile: () => { if (!run.lepas()) beep(220, 0.1, 0.04) } })
   if (!P) return null
   const { rig, el, tulis, dunia } = P, { scene, uniforms, jet, fx, msg, say } = rig, laut = makeLaut(scene, uniforms, fx)
-  // SEMENTARA: jet Direktorat memakai badan Alap abu, pesawat komando memakai pesawat angkut
-  const jets = Array.from({ length: MAKS }, () => { const j = makeJet(scene, uniforms, 'senior', '#7d8aa8'); j.group.scale.setScalar(2.3); j.group.visible = j.trail.visible = false; return j }), komando = hauler(scene, uniforms, '#7d8aa8'); komando.root.scale.setScalar(4.6); komando.root.visible = false
+  // pesawat komando PAKAI ULANG pesawat angkut 2.2
+  const jets = Array.from({ length: MAKS }, () => { const j = makeJet(scene, uniforms, PENGEJAR); j.group.visible = j.trail.visible = j.reticle.visible = false; return j }), beku = jets.map(() => { const b = benda(scene, uniforms, JET_BEKU, 1.9); b.g.visible = false; return b.g }), komando = hauler(scene, uniforms, '#7d8aa8'); komando.root.scale.setScalar(4.6); komando.root.visible = false
   const damar = Array.from({ length: 4 }, () => { const m = jet.buildMissile(); m.scale.setScalar(2); m.visible = false; scene.add(m); return m }), bola = new THREE.IcosahedronGeometry(1, 1), nyala = new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(1, 0.7, 0.22, THREE.LinearSRGBColorSpace), toneMapped: false }), kepala = damar.map(m => { const b = new THREE.Mesh(bola, nyala); b.scale.setScalar(1.3); m.add(b); return b }); void kepala
-  const bom = Array.from({ length: 3 }, () => { const m = jet.buildMissile(); m.scale.setScalar(2.6); m.rotation.x = -Math.PI / 2; m.visible = false; scene.add(m); return m })
+  const bom = Array.from({ length: 3 }, () => { const { g } = benda(scene, uniforms, BOM_LAUT, 5); g.visible = false; return g })
 
   // --- HUD
   const tanya = el('span', 'f6-tanya'), kata = el('b'), garis = el('u'), jatuh = Array.from({ length: MAKS }, () => el('span', 'f6-jatuh')), titik = [0, 1, 2].map(() => el('span', 'f6-jatuh')), sekar = el('span', 'ms-tag'), kamera = el('div', 'f6-kamera'), kanvas = el('canvas'), namaK = el('span'); tanya.append(kata, garis); kanvas.width = 104; kanvas.height = 62; kamera.append(kanvas, namaK); kamera.hidden = true; sekar.style.setProperty('--who', '#7fdc9a'); dunia.append(...jatuh, ...titik, sekar, tanya, kamera); const lihat = makeKamera(kanvas.getContext('2d')!)
@@ -54,7 +57,9 @@ export function load(host: MissionHost): MissionStage | null {
     langkah: (dt, inp) => run.step(dt, inp),
     sesudah(dt, main) {
       const T = rig.time; if (main && run.checkpoint === 0 && run.t > 4) selam = Math.min(1, selam + dt / 5); if (main && run.checkpoint > 0) selam = 1; ada = main && (run.gelombang > 0 || run.phase === 'tenang' || run.phase === 'besar' || run.phase === 'selesai') ? 1 : 0; laut.step(dt, T, selam, ada)
-      let s = 0; jets.forEach((j, i) => { const l = main ? run.lawan[i] : undefined, on = !!l && !(l.state === 'hilang' && l.t > 0.1); j.group.visible = on; j.trail.visible = on && ['kejar', 'datang'].includes(l!.state); if (!on) { j.trailReset(); return } j.group.position.copy(l!.pos); j.group.rotation.set(l!.pitch, l!.yaw, l!.bank); j.group.scale.setScalar(l!.pembom ? 3 : 2.3); j.u.uBurn.value = l!.state === 'mati' || l!.state === 'damar' ? 0 : 0.4; j.u.uGround.value.y = Math.max(0, heightAt(l!.pos.x, l!.pos.z)); j.trailStep(dt); if (l!.state === 'mati' && Math.random() < 0.5) fx.damaged(l!.pos, false); if (l!.state === 'damar') P.selubung.taruh(s++, l!.pos, l!.yaw, l!.t / 0.5, l!.pembom ? [28, 15, 28] : [23, 12, 23]) })
+      let s = 0; jets.forEach((j, i) => { const l = main ? run.lawan[i] : undefined, damar = l?.state === 'damar', on = !!l && !damar && l.state !== 'hilang', besar = l?.pembom ? 2.5 : 1.9; j.group.visible = on; j.trail.visible = on && ['kejar', 'datang'].includes(l!.state); beku[i].visible = damar
+        if (damar) { beku[i].position.copy(l!.pos); beku[i].rotation.set(l!.pitch, l!.yaw, l!.bank); beku[i].scale.setScalar(besar); if (l!.t < 0.9 && s < P.selubung.max) P.selubung.taruh(s++, l!.pos, l!.yaw, l!.t / 0.35, [22 + 26 * l!.t, 12 + 14 * l!.t, 22 + 26 * l!.t]) }
+        if (!on) { j.trailReset(); return } j.group.position.copy(l!.pos); j.group.rotation.set(l!.pitch, l!.yaw, l!.bank); j.group.scale.setScalar(besar); j.u.uBurn.value = l!.state === 'mati' ? 0 : 0.4; j.u.uGround.value.y = Math.max(0, heightAt(l!.pos.x, l!.pos.z)); j.trailStep(dt); if (l!.state === 'mati' && Math.random() < 0.5) fx.damaged(l!.pos, false) })
       const k = main ? run.komando : null; komando.root.visible = !!k; if (k) { komando.root.position.copy(k.pos); komando.root.rotation.set(k.pitch, k.yaw, k.bank); komando.props.forEach(b => { b.rotation.z += dt * (k.state === 'datang' ? 22 : k.state === 'mati' ? Math.max(0.4, 7 - k.t * 3) : 0) }); if (k.state === 'mati') TITIK_ASAP.forEach((_, i) => { if (!k.titik[i] && Math.random() < 0.4) fx.damaged(run.letak(i, p), true) }); if (k.state === 'damar') P.selubung.taruh(s++, p.copy(k.pos), k.yaw, k.t / 1.1, [100, 30, 74]); else for (let i = 0; i < 3; i++) if (k.titik[i]) P.selubung.taruh(s++, run.letak(i, p), k.yaw, 1, [22, 13, 22]) }
       for (; s < P.selubung.max; s++) P.selubung.taruh(s, null)
       damar.forEach((m, i) => { const d = main ? run.misil[i] : undefined; m.visible = !!d; if (d) { m.position.copy(d.pos); m.lookAt(p.copy(d.pos).sub(d.vel)); fx.flare(d.pos) } }); bom.forEach((m, i) => { const b = main ? run.bom[i] : undefined; m.visible = !!b; if (b) m.position.copy(b.pos) })

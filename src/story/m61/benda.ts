@@ -2,14 +2,13 @@
 import * as THREE from 'three'
 import type { Fx } from '../../fx'
 import { COMMON, FRAG, hot, type Uniforms } from '../../glsl'
+import { SELAM } from '../../pesawat/fase6/laut'
+import { benda } from '../f6/rupa'
 import { box, toon } from '../toon'
 import { SEKAR } from './teratai'
 
-/** SEMENTARA: kapal selam kuning buatan sendiri, sampai desainnya di-push */
 export function makeLaut(scene: THREE.Scene, uniforms: Uniforms, fx: Fx) {
-  const tabung = (r: number, l: number) => new THREE.CapsuleGeometry(r, l, 4, 10).rotateX(Math.PI / 2)
-  const kapal = toon(scene, uniforms, [{ g: tabung(5.5, 13), color: '#f2c230' }, { g: new THREE.CylinderGeometry(2.6, 3.2, 5, 8), color: '#f2c230', at: [0, 6.5, 1] }, { g: new THREE.CylinderGeometry(2.2, 2.6, 1.2, 8), color: '#c8461f', at: [0, 9.4, 1] }, { g: new THREE.SphereGeometry(3.6, 10, 6), color: '#6fd0d8', at: [0, 0.4, -9.4] }, { g: box(13, 0.8, 4), color: '#c8461f', at: [0, 0, 9] }, { g: box(0.8, 9, 4), color: '#c8461f', at: [0, 1, 10] }, { g: box(1.2, 5, 1.2), color: '#5d5b74', at: [0, 12, 1] }, { g: box(5, 1.4, 1.6), color: '#a98a7a', at: [5.2, 2.5, -2], turn: [0, 0.2, 0.3] }])
-  kapal.position.set(SEKAR.x, 1.5, SEKAR.z); kapal.scale.setScalar(1.7)
+  const { g: kapal, u: k } = benda(scene, uniforms, SELAM, 4.4); kapal.position.set(SEKAR.x, 1.5, SEKAR.z)
   // pelampung bertali: tanda di permukaan selama Sekar menyelam
   const pelampung = toon(scene, uniforms, [{ g: new THREE.CylinderGeometry(9, 11, 7, 12), color: '#e8662a' }, { g: new THREE.CylinderGeometry(9.2, 9.2, 2, 12), color: '#fff4e2', at: [0, 1, 0] }, { g: box(1.6, 30, 1.6), color: '#5d5b74', at: [0, 18, 0] }, { g: box(12, 8, 0.8), color: '#f2c230', at: [6, 29, 0] }, { g: new THREE.IcosahedronGeometry(2.4, 1), color: '#ffd766', glow: 2, at: [0, 35, 0] }]); pelampung.position.set(SEKAR.x, 0, SEKAR.z); pelampung.visible = false
   // cahaya dari bawah laut: amber, berdenyut pelan
@@ -19,7 +18,7 @@ export function makeLaut(scene: THREE.Scene, uniforms: Uniforms, fx: Fx) {
   return {
     /** selam 0..1: Sekar sudah di bawah; ada 0..1: cahaya kapal terlihat */
     step(dt: number, time: number, selam: number, ada: number) {
-      kapal.visible = selam < 1; kapal.position.y = 1.5 + 0.5 * Math.sin(time * 0.9) - selam * 34; kapal.rotation.set(-0.35 * Math.min(1, selam * 3), 0.5, 0.03 * Math.sin(time * 0.7)); pelampung.visible = selam > 0.35; pelampung.position.y = -8 * (1 - Math.min(1, (selam - 0.35) * 3)) + 0.7 * Math.sin(time * 1.1); pelampung.rotation.set(0.05 * Math.sin(time * 0.8), 0, 0.06 * Math.sin(time * 0.6)); u.uAda.value += (ada - u.uAda.value) * Math.min(1, dt * 0.6)
+      kapal.visible = selam < 1; if (k.uPutar) k.uPutar.value = time * 9; kapal.position.y = 1.5 + 0.5 * Math.sin(time * 0.9) - selam * 34; kapal.rotation.set(-0.35 * Math.min(1, selam * 3), 0.5, 0.03 * Math.sin(time * 0.7)); pelampung.visible = selam > 0.35; pelampung.position.y = -8 * (1 - Math.min(1, (selam - 0.35) * 3)) + 0.7 * Math.sin(time * 1.1); pelampung.rotation.set(0.05 * Math.sin(time * 0.8), 0, 0.06 * Math.sin(time * 0.6)); u.uAda.value += (ada - u.uAda.value) * Math.min(1, dt * 0.6)
       if ((buih -= dt) < 0 && selam > 0) { buih = selam < 1 ? 0.08 : 0.5; fx.wake(SEKAR.x + (Math.random() - 0.5) * 24, SEKAR.z + (Math.random() - 0.5) * 24) }
     },
   }

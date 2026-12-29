@@ -14,7 +14,7 @@ import type { MissionHost, MissionId, MissionStage } from '../missions'
 import { PipitEngine } from '../pipit'
 import { makeRig, type RigSetup } from '../rig'
 import { catatSelamat, selamatSebelum } from '../save'
-import { AMBER_WING_RUPA, UKURAN } from './rupa'
+import { AMBER_WING_RUPA, UKURAN, amberWing } from './rupa'
 import { deret } from './ikon'
 import type { Ancaman } from './rudal'
 import { makeSelubung } from './selubung'
@@ -51,10 +51,10 @@ export function panggung6(host: MissionHost, set: Atur6) {
   const hud = $('ms-hud'), misilIsi = set.misil ? cincin('missile', 1) : null; let hearts: HTMLElement[] = []
   // --- misil manusia: badan dan asapnya
   const pool = Array.from({ length: 4 }, () => { const m = jet.buildMissile(); m.scale.setScalar(2.4); m.visible = false; scene.add(m); return { m, id: -1, puff: 0 } }), v = new THREE.Vector3(), selubung = makeSelubung(scene, uniforms, set.selubung ?? 0)
-  uniforms.uClear.value = 1
+  uniforms.uClear.value = 1; const sayap = amberWing(jet.group, set.lepas)
 
   const P = {
-    rig, el, tulis, dunia, selubung, kiri, get main() { return mode === 'main' }, get live() { return mode === 'main' && set.terbang() }, q, num,
+    rig, sayap, el, tulis, dunia, selubung, kiri, get main() { return mode === 'main' }, get live() { return mode === 'main' && set.terbang() }, q, num,
     /** kotak tujuan: judul, catatan, dan meter */
     tugas(j: string, c: string, meter: { k: number; teks: string; warna?: string; hot?: boolean }[] = []) {
       tulis(judul, j); tulis(catatan, c); catatan.hidden = !c
@@ -77,7 +77,7 @@ export function panggung6(host: MissionHost, set: Atur6) {
       function step(dt: number, inp: Input) {
         kilas = Math.max(0, kilas - dt * 1.5); if (mode === 'latar') { rig!.orbit(dt, set.flight().pos.y - 6); rig!.pose(dt); jet.trail.visible = false; isi.sesudah(dt, false); fx.step(dt); return }
         if (film) { if ((film.sisa -= dt) <= 0) { film = null; rig!.snap() } else { dt *= film.lambat; inp = { ...inp, x: 0, y: 0, burner: false } } }
-        isi.langkah(dt, inp); rig!.pose(dt); jet.trail.visible = true; rig!.tick(dt); isi.sesudah(dt, true); if (set.ancam) peringatan(dt, set.ancam)
+        isi.langkah(dt, inp); rig!.pose(dt); jet.trail.visible = true; rig!.tick(dt); sayap?.langkah(set.flight().burn, dt); isi.sesudah(dt, true); if (set.ancam) peringatan(dt, set.ancam)
         if (out < 0 && (out += dt) >= 0) { out = 0; radio.clear(); hud.classList.remove('on'); host.fail(0, gagalKarena, gagalUlang) }
         else if (out > 0 && ((out += dt) > maks || (out > 1.4 && !radio.busy))) { out = 0; hud.classList.remove('on'); P.diam(false); host.win({ time: isi.waktu(), stars: bintang }) }
       }

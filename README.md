@@ -51,7 +51,7 @@ Bahasa Indonesia dan Inggris, mengikuti setelan HP; diganti di panel Suara.
 
 Hanggar (tombol di daftar misi): model 3D, blueprint, dan jumlah penerbangan tiap pesawat. Bentuk Pipit, Walet, dan pesawat angkut ada di `src/pesawat/`, ketetapan dan lembar acuannya di `docs/pesawat/`. `npm run pesawat` membuat halaman peninjauannya, `?mode=cerita&hanggar=1` langsung membukanya di game, `tools/misi.cjs <dir> hanggar` mengujinya.
 
-Usulan pesawat dan benda besar Fase 3: `npm run fase3`, ketetapan dan lembar acuannya di `docs/pesawat/fase-3.md`.
+Usulan pesawat dan benda besar Fase 3: `npm run fase3`, ketetapan dan lembar acuannya di `docs/pesawat/fase-3.md`. Desain final Fase 4: `npm run fase4`, `docs/pesawat/fase-4.md`.
 
 Desain laguna misi 2.3 (Walet mendarat di air, sosok kaca, desa dari jauh): `npm run laguna`, penjelasan di `docs/laguna/`. Terpasang di misi 2.3.
 

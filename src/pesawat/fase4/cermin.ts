@@ -4,7 +4,7 @@ import * as THREE from 'three'
 import { hot } from '../../glsl'
 import { Builder, type V } from '../../shape'
 import { licin, tabung, type Ruas } from '../../laguna/loft'
-import { B, SARANG, licinkan, type Rancangan } from '../fase3/alat'
+import { B, SARANG, licinkan, type Kait, type Rancangan } from '../fase3/alat'
 import { menyatu, type Irisan } from '../fase3/menyatu'
 
 /** sayap sabit yang tipis dan melengkung naik di ujungnya; x, tepi depan, tepi belakang, tinggi, setengah tebal */
@@ -22,7 +22,8 @@ function sosok(b: Builder, tandai: (dari: number, n: number) => void) {
   licinkan(b, tabung([[-0.3, y + 0.5, z + 0.2], [-0.38, y + 0.24, z + 0.02], [-0.2, y + 0.22, z - 0.34]], [0.08, 0.07, 0.055], 6), B.Gelap)
   const m = b.mat.length; licinkan(b, tabung([[0.3, y + 0.5, z + 0.2], [0.38, y + 0.24, z + 0.02], [0.2, y + 0.22, z - 0.34]], [0.08, 0.07, 0.055], 6), B.Gelap); licinkan(b, licin([[0.2, y + 0.22, z - 0.32, 0.04], [0.19, y + 0.23, z - 0.42, 0.075, 0.03], [0.18, y + 0.23, z - 0.54, 0.05, 0.02]], 6), B.Gelap); tandai(m, TANGAN)
 }
-function cermin() {
+/** bentuknya, dengan pengait untuk varian Fase 6 */
+export function cermin(kait?: Kait) {
   const b = new Builder(), sendi: number[] = [], tandai = (dari: number, n: number) => { for (let i = dari; i < b.mat.length; i++) sendi[i] = n }
   // badan seperti tetes air yang ditarik panjang
   const badan: Ruas[] = [[0, -0.12, -11.4, 0.02], [0, -0.1, -10.2, 0.13, 0.12], [0, -0.06, -8.4, 0.3, 0.27], [0, -0.02, -6.4, 0.5, 0.42], [0, 0, -4.4, 0.68, 0.5], [0, 0.04, -2.2, 0.82, 0.62], [0, 0.1, 0, 0.84, 0.7], [0, 0.12, 2.4, 0.66, 0.6], [0, 0.1, 4.8, 0.4, 0.4], [0, 0.06, 7.2, 0.17, 0.18], [0, 0.04, 10.2, 0.02]]
@@ -38,7 +39,7 @@ function cermin() {
   sosok(b, tandai)
   // kubah madu: bidang bertitik tembus, tanpa rangka
   const kaca = b.mat.length; licinkan(b, licin([[0, 0.2, KACA_R[0], 0.05], [0, 0.34, -5.95, 0.32, 0.26], [0, 0.5, -5.2, 0.52, 0.62], [0, 0.6, -4.4, 0.6, 0.86], [0, 0.64, -3.6, 0.59, 0.88], [0, 0.64, -2.8, 0.5, 0.7], [0, 0.6, KACA_R[1], 0.4, 0.44]], 18), B.Kaca); tandai(kaca, 1)
-  const g = b.geometry(); g.setAttribute('aSendi', new THREE.Float32BufferAttribute(Float32Array.from({ length: b.mat.length }, (_, i) => sendi[i] ?? 0), 1)); return g
+  kait?.(b, tandai); const g = b.geometry(); g.setAttribute('aSendi', new THREE.Float32BufferAttribute(Float32Array.from({ length: b.mat.length }, (_, i) => sendi[i] ?? 0), 1)); return g
 }
 export const CERMIN: Rancangan = { geo: cermin, mesin: [[-1.02, 0.05, 4.5, 0.22], [1.02, 0.05, 4.5, 0.22]], ujung: [9.1, 2.4, 7.9],
   cat: { aksen: '#ffb93c', kedua: '#327d8f', fungsi: 'uniform float uNyala;',
