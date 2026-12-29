@@ -395,6 +395,8 @@ Kereta putih melesat di atas jembatan, jendelanya penuh wajah. Jauh di utara, di
 
 ### Tutup: lorong kabin Meridian, malam
 
+Pelabuhan selamat. Tapi jauh di utara, lembah tempat nenek Hana tinggal menyala keemasan. Cahaya yang sama, kecil sekali, terpantul di tutup jam sakunya.
+
 Kamera setinggi lantai, diam. Lorong sempit, pipa menetes. Sepasang sepatu bot Hana tersusun rapi di depan pintunya, tumitnya sejajar. Dari balik pintu tidak terdengar apa-apa. Lalu terdengar bunyi jam saku diputar. Terus diputar, jauh melewati penuh, sampai pegasnya patah.
 
 Cole datang membawa dua kaleng minuman, mau merayakan. Ia sudah mengangkat tangan untuk mengetuk. Ia mendengar bunyi itu. Tangannya tetap di udara. Zainab bersandar di dinding seberang, entah sudah berapa lama di sana.

@@ -2,7 +2,7 @@
 import * as THREE from 'three'
 import { Builder, box, mix3, plate, ring, type V } from '../../shape'
 import { seed } from '../../story/m21/view'
-import { ATAS, B, SAMPING, SARANG, TOSKA, kokpit, licinkan, nada, tempel, type Cat, type Rancangan } from './alat'
+import { ATAS, B, SAMPING, SARANG, TOSKA, kokpit, licinkan, nada, tempel, type Cat, type Kait, type Rancangan } from './alat'
 import { licin, type Ruas } from '../../laguna/loft'
 import { PANEL, antena, bilah, insang, kelopak, mata, serong } from './teknologi'
 
@@ -60,8 +60,8 @@ function bom(b: Builder, x: number, y: number, z: number, rinci = false) {
   // dua kait gantungan di punggung, dengan pelat penguatnya
   if (rinci) for (const q of [-0.32, 0.32]) { box(b, x, y + 0.35, z + q, 0.13, 0.04, 0.24, B.Logam); licinkan(b, new THREE.TorusGeometry(0.065, 0.02, 5, 10).rotateY(Math.PI / 2).translate(x, y + 0.44, z + q), B.Logam) }
 }
-function rajawali(buka: boolean) {
-  const b = new Builder(), N = 14
+export function rajawali(buka: boolean, /** pengait varian Fase 4: menambah bagian sendiri sebelum bentuknya jadi */ damar?: Kait) {
+  const b = new Builder(), N = 14, sendi: number[] = []
   b.loft([ring(0, -0.1, -17.4, 1.35, 1.25, N), ring(0, 0, -15.4, 1.85, 1.8, N), ring(0, 0.1, -11, 2.25, 2.3, N), ring(0, 0.15, -4, 2.4, 2.4, N), ring(0, 0.15, 7, 2.35, 2.35, N), ring(0, 0.6, 14, 1.6, 1.65, N), ring(0, 1.1, 20, 0.7, 0.7, N)], B.Badan)
   // paruh di atas kaca hidung, melengkung ke bawah
   b.loft([ring(0, 0.35, -20.4, 0.12, 0.2, 8), ring(0, 0.85, -19.6, 0.42, 0.42, 8), ring(0, 1.05, -18, 0.8, 0.5, 8), ring(0, 1.15, -15.8, 1, 0.55, 8)], B.Aksen); plate(b, [-0.2, 0.3, -20.45], [0.2, 0.3, -20.45], [-0.05, -0.45, -20.35], [0.05, -0.45, -20.35], [0, 0, 1], 0.18, 0.06, B.Aksen)
@@ -71,7 +71,7 @@ function rajawali(buka: boolean) {
   for (const s of [-1, 1]) {
     const r0: V = [2 * s, 1.5, -7.6], r1: V = [2 * s, 1.5, 3.6], t0: V = [26 * s, 1.2, 4.9], t1: V = [26 * s, 1.2, 8.4]
     plate(b, r0, r1, mix3(r0, t0, 0.82), mix3(r1, t1, 0.82), ATAS, 0.85, 0.32, B.Badan); plate(b, mix3(r0, t0, 0.82), mix3(r1, t1, 0.82), t0, t1, ATAS, 0.32, 0.12, B.Putih)
-    for (const [x, z] of [[8.4, -4.2], [15.6, -0.8]]) { plate(b, [x * s, 1.3, z + 0.4], [x * s, 1.3, z + 4.4], [x * s, -0.2, z - 0.4], [x * s, -0.2, z + 3], SAMPING, 0.2, 0.2, B.Logam); b.loft([serong(ring(x * s, -0.75, z - 2.6, 1.16, 1.1, 12, 0.8), -0.75, 0.4), serong(ring(x * s, -0.75, z - 1.8, 1.28, 1.24, 12, 0.85), -0.75, 0.2), ring(x * s, -0.75, z + 1.6, 1.16, 1.16, 12), ring(x * s, -0.7, z + 3, 0.9, 0.9, 12)], B.Kedua); b.loft([serong(ring(x * s, -0.75, z - 2.7, 1.0, 0.95, 12, 0.8), -0.75, 0.4), serong(ring(x * s, -0.75, z - 2.4, 1.0, 0.95, 12, 0.8), -0.75, 0.4)], B.Gelap); b.loft([ring(x * s, -0.75, z - 3.0, 0.05, 0.05, 8), ring(x * s, -0.75, z - 2.4, 0.36, 0.36, 8)], B.Aksen); kelopak(b, x * s, -0.7, z + 2.8, 0.8, 1.7, 10) }
+    for (const [x, z] of damar ? [[15.6, -0.8]] : [[8.4, -4.2], [15.6, -0.8]]) { plate(b, [x * s, 1.3, z + 0.4], [x * s, 1.3, z + 4.4], [x * s, -0.2, z - 0.4], [x * s, -0.2, z + 3], SAMPING, 0.2, 0.2, B.Logam); b.loft([serong(ring(x * s, -0.75, z - 2.6, 1.16, 1.1, 12, 0.8), -0.75, 0.4), serong(ring(x * s, -0.75, z - 1.8, 1.28, 1.24, 12, 0.85), -0.75, 0.2), ring(x * s, -0.75, z + 1.6, 1.16, 1.16, 12), ring(x * s, -0.7, z + 3, 0.9, 0.9, 12)], B.Kedua); b.loft([serong(ring(x * s, -0.75, z - 2.7, 1.0, 0.95, 12, 0.8), -0.75, 0.4), serong(ring(x * s, -0.75, z - 2.4, 1.0, 0.95, 12, 0.8), -0.75, 0.4)], B.Gelap); b.loft([ring(x * s, -0.75, z - 3.0, 0.05, 0.05, 8), ring(x * s, -0.75, z - 2.4, 0.36, 0.36, 8)], B.Aksen); kelopak(b, x * s, -0.7, z + 2.8, 0.8, 1.7, 10) }
     // sentuhan modern: bahu yang menyatukan sayap dengan badan, bilah kendali, dan ujung sayap yang menekuk ke atas seperti bulu
     b.loft([ring(2.2 * s, 1.3, -10.6, 0.08, 0.05, 8), ring(2.25 * s, 1.4, -7.6, 0.75, 0.42, 8), ring(2.3 * s, 1.45, -1, 1.35, 0.72, 8), ring(2.2 * s, 1.4, 4.4, 0.9, 0.46, 8), ring(2.0 * s, 1.3, 8, 0.1, 0.08, 8)], B.Badan)
     bilah(b, [5 * s, 1.45, 4.1], [19.5 * s, 1.27, 7], 4, 0.95, B.Kedua, 0.1)
@@ -84,12 +84,13 @@ function rajawali(buka: boolean) {
   mata(b, 0, -1.72, -14.6, 0.36); insang(b, 0, 2.72, -4.6, 0.9, 2.2, 6); antena(b, 0, 2.45, 1.4, 0.7); antena(b, 0, 2.4, 5.4, 0.5); b.loft([ring(0, 2.2, 7.2, 0.1, 0.08, 10), ring(0, 2.45, 8.4, 0.62, 0.42, 10), ring(0, 2.4, 10.2, 0.6, 0.4, 10), ring(0, 1.9, 12.4, 0.1, 0.1, 10)], B.Putih)
   // ekor kipas: lima helai bulu
   for (let i = -2; i <= 2; i++) { const a = i * 0.34, q = (r: number, d: number): V => [Math.sin(a + d) * r, 1.1 - Math.abs(i) * 0.12, 15.6 + Math.cos(a + d) * r]; plate(b, q(1.4, -0.3), q(1.4, 0.3), q(8.2, -0.155), q(8.2, 0.155), ATAS, 0.24, 0.1, i % 2 ? B.Kedua : B.Badan) }
+  if (damar) { damar(b, (dari, n, sampai = b.mat.length) => { for (let i = dari; i < sampai; i++) sendi[i] = n }); const g = b.geometry(); g.setAttribute('aSendi', new THREE.Float32BufferAttribute(Float32Array.from({ length: b.mat.length }, (_, i) => sendi[i] ?? 0), 1)); return g }
   if (buka) { box(b, 0, -2.36, 0, 2.7, 0.3, 10.4, B.Gelap); for (const p of RUANG_BOM) bom(b, p[0], p[1] - 0.45, p[2]) } else { b.loft([ring(0, -1.9, -5.6, 0.9, 0.3, 8, 0.6), ring(0, -1.95, -4.8, 1.35, 0.6, 8, 0.6), ring(0, -1.95, 4.8, 1.35, 0.6, 8, 0.6), ring(0, -1.9, 5.8, 0.9, 0.3, 8, 0.6)], B.Logam); box(b, 0, -2.6, 0, 0.1, 0.12, 9.4, B.Gelap) }
   return b.geometry()
 }
 /** kaca hidung untuk pembidik, dan kaca kokpit */
-const kacaRajawali = () => { const b = new Builder(); b.loft([ring(0, -0.35, -19.3, 0.2, 0.2, 12), ring(0, -0.3, -18.9, 0.75, 0.72, 12), ring(0, -0.2, -18.1, 1.16, 1.08, 12), ring(0, -0.1, -17.4, 1.34, 1.24, 12)], B.Kaca); b.loft([ring(0, 1.9, -15.7, 0.3, 0.2, 12), ring(0, 2.1, -15, 0.92, 0.75, 12), ring(0, 2.3, -13.6, 1.12, 1.05, 12), ring(0, 2.3, -11.8, 1.12, 1.05, 12), ring(0, 2.2, -10.7, 1.0, 0.9, 12)], B.Kaca); return b.geometry() }
-const CAT_RAJAWALI = {
+export const kacaRajawali = () => { const b = new Builder(); b.loft([ring(0, -0.35, -19.3, 0.2, 0.2, 12), ring(0, -0.3, -18.9, 0.75, 0.72, 12), ring(0, -0.2, -18.1, 1.16, 1.08, 12), ring(0, -0.1, -17.4, 1.34, 1.24, 12)], B.Kaca); b.loft([ring(0, 1.9, -15.7, 0.3, 0.2, 12), ring(0, 2.1, -15, 0.92, 0.75, 12), ring(0, 2.3, -13.6, 1.12, 1.05, 12), ring(0, 2.3, -11.8, 1.12, 1.05, 12), ring(0, 2.2, -10.7, 1.0, 0.9, 12)], B.Kaca); return b.geometry() }
+export const CAT_RAJAWALI = {
   badan: `col = b.b > 0.56 ? ${nada('#8f4e35')} : ${nada('#a35d3d')}; if (N.y < -0.35) col = ${nada('#c98f62', 't + 0.6')};
     float tepi = -9.0 + 0.7 * sin(op.y * 4.2) + 0.5 * sin(op.y * 9.0 + ax * 3.0); if (ax < 2.7 && op.z < tepi) col = ${nada('#f3e8da', 't + 0.25')}; else if (ax < 2.7 && op.z < tepi + 0.35) col = ${nada('#5f3346')};
     if (ax < 1.95 && ax > 0.9 && op.z < -14.0 && op.z > -16.6 && op.y > 0.5 && op.y < 1.3) col = ${nada('#5f3346')};

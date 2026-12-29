@@ -93,6 +93,8 @@ export function lencana(g: THREE.BufferGeometry, u: U, z: number, y: number, bes
 }
 
 /** satu benda: badan bercat, garis tepi, kaca bening, lencana */
+/** varian yang menambah bagiannya sendiri: b = pembangun, tandai(dari, n) = beri nomor sendi pada titik sejak `dari` */
+export type Kait = (b: Builder, tandai: (dari: number, n: number, sampai?: number) => void) => void
 export interface Rancangan { geo: () => THREE.BufferGeometry; kaca?: () => THREE.BufferGeometry; cat: Cat | ((u: U) => THREE.Material); /** z, y, besar, batas lebar lambung */ lampu?: [number, number, number, number?]; /** mulut mesin x, y, z, jari-jari; untuk api di game */ mesin: [number, number, number, number][]; /** ujung sayap kanan */ ujung?: V; /** nosel datar: apinya ikut gepeng */ datar?: boolean; /** muatan yang ikut terpasang, dan letaknya */ muatan?: { r: Rancangan; di: V[] }; /** bagian yang bergerak: angka yang diatur dari luar, dan fungsi GLSL letak(p) serta arah(v). Angkanya ada di root.userData.gerak */ gerak?: { angka: () => Record<string, THREE.IUniform>; vertex: string; /** GLSL tambahan untuk warna garis tepi; tersedia op */ tepi?: { fungsi: string; isi: string } } }
 const simpan = new Map<Rancangan, { g: THREE.BufferGeometry; k?: THREE.BufferGeometry }>()
 export function bentukDari(r: Rancangan) { let s = simpan.get(r); if (!s) simpan.set(r, s = { g: r.geo(), k: r.kaca?.() }); return s }

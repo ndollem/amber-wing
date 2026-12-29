@@ -1,0 +1,43 @@
+// Misi 4.4, Kapadokia: pesawat Dr. Leyla Aksoy, balon udara, dan misil manusia yang datang tanpa cincin.
+import { hot } from '../../glsl'
+import { Builder, box, mix3, plate, ring, type V } from '../../shape'
+import { licin, tabung, type Ruas } from '../../laguna/loft'
+import { ATAS, B, SAMPING, licinkan, nada, type Rancangan } from '../fase3/alat'
+import { menyatu, type Irisan } from '../fase3/menyatu'
+import { orangJauh } from '../fase3/kapal'
+import { antena, kelopak } from '../fase3/teknologi'
+import { TEMBUS } from './islandia'
+
+// --- pesawat Leyla: jet penumpang kecil 16 m, sipil dan tak bersenjata. Krem dengan garis ungu tua, jendela hangat
+export const PESAWAT_LEYLA: Rancangan = { ujung: [8.1, 1.4, 3.9], mesin: [[-1.75, 0.95, 6.1, 0.42], [1.75, 0.95, 6.1, 0.42]], geo: () => {
+  const b = new Builder(); licinkan(b, licin([[0, -0.3, -8.6, 0.05], [0, -0.26, -8.2, 0.34, 0.3], [0, -0.14, -7.2, 0.74, 0.66], [0, 0.04, -5.8, 1.06, 1.0], [0, 0.12, -4, 1.18, 1.18], [0, 0.12, 2.4, 1.18, 1.18], [0, 0.34, 5, 0.9, 0.9], [0, 0.62, 7.4, 0.44, 0.46], [0, 0.78, 8.8, 0.06]] as Ruas[], 20), B.Badan)
+  // kaca depan berbingkai, sayap rendah dengan ujung menekuk halus, dan sayap ekor di puncak sirip
+  licinkan(b, licin([[0, 0.46, -6.6, 0.3, 0.12], [0, 0.66, -6.1, 0.74, 0.36], [0, 0.82, -5.4, 0.92, 0.44], [0, 0.94, -4.8, 0.84, 0.38], [0, 1.0, -4.4, 0.4, 0.2]], 14), B.Lampu)
+  const S: Irisan[] = [[0, -2.0, 2.6, -0.72, 0.36], [1.2, -1.4, 2.4, -0.7, 0.32], [3, -0.2, 2.5, -0.52, 0.2], [5, 1.0, 2.8, -0.3, 0.13], [7, 2.2, 3.2, -0.04, 0.08], [7.8, 2.8, 3.6, 0.4, 0.06], [8.1, 3.5, 4.2, 1.4, 0.03]]; menyatu(b, S)
+  const f0: V = [0, 1.0, 4.4], f1: V = [0, 0.8, 7.6], g0: V = [0, 3.7, 7.3], g1: V = [0, 3.7, 8.9]; plate(b, f0, f1, mix3(f0, g0, 0.7), mix3(f1, g1, 0.7), SAMPING, 0.2, 0.14, B.Badan); plate(b, mix3(f0, g0, 0.7), mix3(f1, g1, 0.7), g0, g1, SAMPING, 0.14, 0.1, B.Kedua); for (const s of [-1, 1]) plate(b, [0, 3.72, 7.4], [0, 3.72, 9.0], [2.9 * s, 3.62, 8.6], [2.9 * s, 3.62, 9.4], ATAS, 0.14, 0.05, B.Badan); licinkan(b, licin([[0, 3.74, 7.0, 0.04], [0, 3.76, 7.6, 0.16], [0, 3.76, 8.6, 0.16], [0, 3.74, 9.4, 0.03]], 8), B.Kedua)
+  for (const s of [-1, 1]) { licinkan(b, licin([[1.75 * s, 0.95, 2.3, 0.46], [1.75 * s, 0.95, 2.6, 0.6], [1.75 * s, 0.95, 3.8, 0.62], [1.75 * s, 0.95, 5.2, 0.5], [1.75 * s, 0.95, 5.7, 0.42]], 14), B.Badan); b.loft([ring(1.75 * s, 0.95, 2.26, 0.44, 0.44, 12), ring(1.75 * s, 0.95, 2.4, 0.44, 0.44, 12)], B.Gelap); kelopak(b, 1.75 * s, 0.95, 5.2, 0.42, 0.9, 8); plate(b, [0.8 * s, 0.8, 3.2], [0.8 * s, 0.8, 5], [1.3 * s, 0.92, 3.3], [1.3 * s, 0.92, 4.9], ATAS, 0.16, 0.14, B.Badan) }
+  antena(b, 0, 1.28, -1.6, 0.36); antena(b, 0, -1.04, 0.6, -0.3); return b.geometry() },
+  cat: { aksen: '#b98a5e', kedua: '#5f3a5c', putih: nada('#efe6da'), kanopi: `float g = dot(reflect(-V, N), normalize(vec3(-0.3, 0.8, -0.4))); col = ${nada('#4a5670', 't + 0.2')}; if (g > 0.88) col = ${hot('#e6eef0')}; if (abs(op.x) < 0.05 || abs(abs(op.x) - 0.62) < 0.05) col = ${nada('#efe6da')};`,
+    badan: `col = ${nada('#efe6da', 't + 0.15')}; if (N.y < -0.45) col = ${nada('#d9cfc9', 't + 0.6')}; float g = op.y + 0.12 - 0.09 * max(0.0, op.z - 2.0); if (ax < 1.35 && op.z > -7.6) { if (g < -0.28 && g > -0.62) col = ${nada('#5f3a5c')}; else if (g < -0.7 && g > -0.78) col = ${nada('#b98a5e')}; }
+      if (ax < 1.3 && abs(on.x) > 0.6 && op.z > -3.7 && op.z < 3.2) { vec2 q = vec2(mod(op.z + 3.7, 1.15) - 0.575, op.y - 0.42); float r = length(q * vec2(1.25, 1.0)); if (r < 0.25) col = ${hot('#ffd98a')}; else if (r < 0.33) col = ${nada('#8b7f8c')}; }
+      if (ax < 1.3 && abs(on.x) > 0.5 && op.z > -4.75 && op.z < -3.95 && op.y > -0.6 && op.y < 1.0 && (op.z < -4.69 || op.z > -4.01 || op.y > 0.94)) col *= 0.72; if (ax > 7.7) col = ${nada('#5f3a5c')}; if (ax < 1.25 && (abs(op.z + 5.2) < 0.03 || abs(op.z - 3.4) < 0.03)) col *= 0.82;` } }
+
+// --- balon udara: 20 m, keranjang anyam berisi tiga orang yang melambai. Satu bentuk untuk semua, coraknya dipilih dari nomor. uNyala = pembakar menyala, balonnya terang dari dalam
+const geoBalon = () => { const b = new Builder(), prof: [number, number][] = [[4.6, 1.1], [5.6, 2.0], [7.4, 3.9], [9.6, 5.9], [12, 7.4], [14.4, 8.0], [16.6, 7.7], [18.6, 6.4], [20, 4.4], [20.8, 2.2], [21.1, 0.3]], n = 24
+  const L = prof.map(([y, r]) => Array.from({ length: n }, (_, i): V => { const a = -(i / n) * Math.PI * 2, k = r * (i % 2 ? 1 : 1.035); return [Math.cos(a) * k, y, Math.sin(a) * k] })); for (let j = 0; j < L.length - 1; j++) b.part(L[j].map((_, i) => { const q = (i + 1) % n; return [L[j][i], L[j][q], L[j + 1][q], L[j + 1][i]] }), B.Badan); b.part([L[L.length - 1]], B.Badan); b.part([[...L[0]].reverse()], B.Semburan)
+  const R = (y: number, w: number): V[] => ring(0, 0, 0, w, w, 8, 0.5).map(([x, z]): V => [x, y, -z]); b.loft([R(0, 0.95), R(1.35, 1.12)].map(r => r), B.Bingkai); b.loft([R(1.3, 1.2), R(1.5, 1.2)], B.Ban); b.part([[...R(1.36, 1.05)].map(([x, y, z]): V => [x, y, z])], B.Gelap)
+  for (const [x, z] of [[-0.85, -0.85], [0.85, -0.85], [0.85, 0.85], [-0.85, 0.85]]) licinkan(b, tabung([[x, 1.4, z], [x * 0.7, 3.2, z * 0.7], [x * 1.0, 4.8, z * 1.0]], 0.045, 4), B.Gelap); box(b, 0, 2.95, 0, 0.9, 0.3, 0.5, B.Logam)
+  for (const [x, z, a, w] of [[-0.45, -0.3, 0.4, B.Aksen], [0.45, 0.1, -0.6, B.Kedua], [0, 0.55, 2.6, B.Putih]]) { orangJauh(b, x, 0.75, z, 1.5, a, w); licinkan(b, tabung([[x + 0.3, 2.0, z], [x + 0.45, 2.6, z - 0.05]], 0.07, 4), w) } return b.geometry() }
+const CORAK = [['#c9463c', '#f2c46a', '0'], ['#2f7f8f', '#f3e4cc', '1'], ['#e0843a', '#7a3a5c', '2'], ['#8a5aa0', '#f0b85a', '3'], ['#4a8a5c', '#f3e4cc', '0'], ['#d9728a', '#4a4a86', '2']]
+export const BALON: Rancangan[] = CORAK.map(([w, x, k]) => ({ mesin: [], geo: geoBalon, cat: { aksen: '#e0843a', kedua: '#3f6a8a', putih: nada('#f0e6da'), fungsi: 'uniform float uNyala;',
+  badan: `float a = atan(op.z, op.x) * 3.8197, g = floor(a + 0.5), h = op.y; bool dua = ${k === '0' ? 'mod(g, 2.0) > 0.5' : k === '1' ? 'mod(floor((h + abs(fract(a * 0.5) - 0.5) * 3.0) / 2.4), 2.0) > 0.5' : k === '2' ? 'h > 10.4 && h < 15.2 && mod(floor((h - 10.4) / 1.6) + g, 2.0) > 0.5 || h > 18.6 || h < 6.4' : 'abs(fract((a + h * 0.55) * 0.25) - 0.5) < 0.22'}; col = dua ? ${nada(x)} : ${nada(w)}; if (abs(fract(a) - 0.5) < 0.025) col *= 0.84;
+    float cahaya = uNyala * (0.85 + 0.15 * sin(uTime * 17.0)) * smoothstep(19.0, 5.0, h); if (bayer() < cahaya * 0.85) col = mix(col, ${hot('#ffd27a')}, 0.55); if (bayer() < cahaya * 0.3) col = ${hot('#ffe9b0')};`, awal: `if (m > 9.5 && m < 10.5) { o = vec4(uNyala > 0.4 ? ${hot('#fff0c0')} : ${hot('#5a3038')}, 1.0); return; }` },
+  gerak: { angka: () => ({ uNyala: { value: 0 } }), vertex: 'vec3 arah(vec3 v){ return v; } vec3 letak(vec3 p){ return p; }' } }))
+
+// --- misil manusia: dingin dan tajam, 4,6 m. Abu baja tanpa hiasan, kepala kaca hitam, sirip persegi. Tidak ada cincin, tidak ada amber
+export const MISIL_DINGIN: Rancangan = { mesin: [[0, 0, 2.35, 0.17]], geo: () => {
+  const b = new Builder(); licinkan(b, licin([[0, 0, -2.3, 0.03], [0, 0, -2.22, 0.1], [0, 0, -2.05, 0.15], [0, 0, -1.85, 0.165]], 12), B.Gelap); licinkan(b, licin([[0, 0, -1.86, 0.168], [0, 0, -1.8, 0.182], [0, 0, 1.9, 0.182], [0, 0, 2.2, 0.165], [0, 0, 2.3, 0.15]], 14), B.Badan); b.loft([ring(0, 0, 2.28, 0.13, 0.13, 10), ring(0, 0, 2.33, 0.12, 0.12, 10)], B.Semburan)
+  for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + i * Math.PI / 2, C = Math.cos(a), D = Math.sin(a), n: V = [-D, C, 0], q = (r: number, z: number): V => [C * r, D * r, z]; plate(b, q(0.16, -1.1), q(0.16, -0.62), q(0.5, -0.84), q(0.5, -0.62), n, 0.02, 0.012, B.Logam); plate(b, q(0.16, 1.3), q(0.16, 2.12), q(0.62, 1.72), q(0.62, 2.16), n, 0.026, 0.014, B.Logam); plate(b, q(0.17, -0.5), q(0.17, 1.2), q(0.215, -0.4), q(0.215, 1.15), n, 0.02, 0.015, B.Gelap) }
+  licinkan(b, tabung([[0, 0, 2.3], [0, 0, 3.4], [0, 0, 5.2], [0, 0, 7.6]], [0.12, 0.2, 0.13, 0.01], 10), B.Kaca); return b.geometry() },
+  cat: { aksen: '#8a94a4', kedua: '#59636f', badan: `col = ${nada('#8f98a6', 't - 0.1')}; if (op.z > -1.62 && op.z < -1.5 || op.z > 1.0 && op.z < 1.06) col = ${nada('#39404e')}; if (op.z > -1.35 && op.z < -1.2) col = ${nada('#e6eaee', 't + 0.3')}; if (abs(op.z - 0.25) < 0.012 || abs(op.z + 0.55) < 0.012) col *= 0.66;`,
+    awal: `if (m > 9.5 && m < 10.5) { o = vec4(${hot('#f4fbff')}, 1.0); return; } if (m > 4.5 && m < 5.5) { float h = (op.z - 2.3) / 5.3; if (bayer() > (1.0 - h) * (0.7 + 0.4 * sin(op.z * 9.0 - uTime * 40.0))) discard; o = vec4(h < 0.3 ? ${hot('#ffffff')} : h < 0.62 ? ${hot('#cfe2f2')} : ${hot('#8fa6c4')}, 1.0); return; }` }, gerak: TEMBUS(() => ({})) }

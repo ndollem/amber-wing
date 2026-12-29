@@ -665,3 +665,50 @@ Pesawat Walet serbu, sekitar 95 detik ditambah 18 detik Lumbung jatuh.
 - **Jatuhnya (25 detik, bisa dilewati):** miring 3 detik, turun, menyentuh gurun di detik 9, terseret sampai detik 17, lalu lentera.
 - **Jatuh tiga kali** = gagal. Titik ulang: saat dikejar, tengah kejaran, bawah Lumbung.
 - Alamat uji: `?misi=3.6&langsung=1&dari=1` (2 = tengah kejaran, 3 = naik). `&jarak=5000`, `&tembak=1.2&ke=2`, `&naik=4`, `&patah=1`, atau `&akhir=9` membekukan gambar.
+
+### 4.1 Mesin yang Berbisik
+
+Islandia, sungai lava di antara es, siang berawan amber. Pesawat: Alap Damar, tanpa senjata. Kode di `src/story/m41/`: `damar.ts` (aturan dan pilot uji), `es.ts` (jalur, gerbang, medan), `pemandangan.ts`, `main.ts`.
+
+**Tujuan:** lewati gerbang uji sambil burnernya menyala. Gerbang hanya membaca jet yang damarnya menyala, dan lampunya padam kalau terlalu lama. Terbang pelan, terbang di atas gerbang, atau melepas burner di gerbang tidak dihitung.
+
+**Tarikan:** selama burner menyala, mesinnya menarik jet ke kiri atau kanan. Condong sedikit ke arah yang sama (kotak hijau di meter) sampai penuh, lalu bawa pulang. Dibiarkan atau dilawan, Kendali habis dan jet berputar. Melepas burner juga menghentikan tarikan. Tiga kali hilang kendali: gagal.
+
+| Babak | Isi |
+|---|---|
+| 1 | Lava lurus, 8 gerbang |
+| 2 | Semburan uap bergiliran, gerbang selang-seling kiri dan kanan |
+| 3 | Celah es sempit, tarikannya datang berpasangan |
+| 4 | Lari terakhir, mesinnya selalu hampir liar |
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Gerbang yang harus terbaca tiap babak | 60% | 66% | 66% |
+| Lebar kotak hijau | 0,12 sampai 0,85 | 0,15 sampai 0,72 | 0,2 sampai 0,6 |
+| Tahan sampai tenang (detik) | 0,75 | 0,85 | 0,9 |
+| Jeda antar tarikan, jinak lalu liar (detik) | 4,6 lalu 3 | 3,8 lalu 2,2 | 3,2 lalu 1,9 |
+
+**Bintang:** uji selesai; tidak pernah hilang kendali; tidak pernah melepas burner (jeda di bawah 0,7 detik dimaafkan, dan latihan tidak dihitung).
+
+**Radar:** satu titik tiap 5,2 detik burner, paling banyak 12. Tidak ada teks yang menjelaskannya; hanya Hana yang menghitung (4.1-10).
+
+Alamat uji: `?misi=4.1&langsung=1&dari=1` (2 = celah es, 3 = lari terakhir). Bekukan gambar: `&jarak=9000`, `&tarikan=0.7&sesudah=4000`, `&latih=2&detik=1`, `&hilang=1&pilot=lawan`, `&akhir=2`.
+
+### 4.2 Tamu Tak Diundang
+
+Amazon, fajar, di atas awan. Pesawat: Walet Damar. Kode di `src/story/m42/`: `sergap.ts` (aturan dan pilot uji), `tepui.ts`, `pemandangan.ts`, `main.ts`. Mengunci, misil, cincin, pengejar, dan gerak Cermin ada di `src/story/tempur.ts` dan `tempur-layar.ts`; misi tempur berikutnya memakai yang sama (kelas CSS `ms-lawan`).
+
+1. **Pos:** tiga pos di puncak tepui, satu per satu. Yang ketiga membuka sendiri dan ternyata kosong.
+2. **Penyergapan** (sesudah adegan 15 detik, bisa dilewati): tiga serangan, masing-masing mengejar kawan yang berbeda. Meter kawan naik selama ada pengejarnya. Dua kawan terbungkus: gagal. Kawan yang terbungkus lepas sesudah serangannya habis.
+3. **Cermin, 90 detik:** bergantian di belakang (menembak), di depan (bisa ditembak, selalu menghindar), dan terbang sejajar. Kena tidak menggagalkan misi, hanya melambatkan jet dan menghapus bintang ketiga.
+4. **Keluar:** celah di balik air terjun terbesar, bertanda.
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Misil untuk satu pos | 1 | 2 | 2 |
+| Detik sampai kawan terbungkus | 42 | 34 | 27 |
+| Cincin Cermin lebih lambat | 2 kali | 1,7 kali | 1,45 kali |
+
+**Bintang:** selesai; tidak ada kawan yang terbungkus; tidak pernah kena Cermin.
+
+Alamat uji: `?misi=4.2&langsung=1&dari=1` (penyergapan) atau `dari=2` (Cermin). Bekukan: `&sim=20`, atau `&tunggu=jebakan|balut|datang|cincin|depan|jajar|celah|selesai&lagi=2`.

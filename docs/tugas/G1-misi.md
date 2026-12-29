@@ -685,3 +685,21 @@ Tangkapan layar: `docs/misi/3.6-penopang.webp` dan `docs/misi/3.6-jatuh.webp`.
 
 ### Panel cutscene Fase 3 diperbaiki (2026-12-29)
 Dari cabang manga, commit d32596e: 3.0, pembuka 3.1, pembuka 3.2, dan penutup 3.5. Cutscene lain, rekaman suara, dan pemutarnya tidak berubah. Bahan 4.1 tidak diambil.
+
+### Misi 4.1 Mesin yang Berbisik (2026-12-29)
+Desain Alap Damar versi A, gerbang uji, lava, uap, dan hanggar es diambil dari cabang desain (aa8730b); hanya berkas yang dipakai 4.1. Api bawaan `makeJet` dimatikan karena lidah apinya bagian dari model.
+
+Pilot uji: Kadet dan Pilot tamat 8 dari 8 untuk semua kebiasaan wajar; Ace tamat 8 dari 8 untuk pemain rapi dan biasa, 4 dari 8 untuk pemain yang terlambat bereaksi. Melawan tarikan, tidak memakai burner, terbang tinggi, dan tidak menyentuh apa pun tidak pernah tamat. Lama uji sekitar 1 menit 45 detik, latihan 12 detik ke atas.
+
+Uji: `tools/misi.cjs` bagian `damar`, `damarGagal`, `damarTamat`. Tangkapan layar: `docs/misi/4.1.webp`.
+
+Belum beres: cutscene pembuka dan penutup masih teks, menunggu sesi manga dan persetujuan. Halaman Fase 3 juga memuat Fase 4 (`diSini()` di `missions.ts`) selama ukurannya cukup. Belum diuji di HP sungguhan.
+
+Usul untuk sesi orkestrator: naskah menulis "siang", tetapi langitnya tetap amber sesuai aturan sampai 5.4; radio 4.1-09 dibunyikan di gerbang pertama babak uap.
+
+### Misi 4.2 Tamu Tak Diundang (2026-12-29)
+Pilot uji: semua kebiasaan wajar tamat di ketiga tingkat, sekitar 3,5 menit. Diam, tidak menembak, dan terbang setinggi mungkin tidak pernah tamat. Uji: `tepui`, `tepuiGagal`, `tepuiTamat`. Tangkapan layar: `docs/misi/4.2.webp`.
+
+Keputusan sendiri: kawan yang terbungkus di penyergapan lepas lagi sesudah musuh menyingkir, karena di penutup keempatnya hidup. Kena Cermin tidak pernah menggagalkan misi, sesuai "ia punya sepuluh kesempatan dan tidak mengambil satu pun".
+
+Untuk sesi Fase 5 dan 6: angka gerak rancangan ada di `grup.userData.gerak` sesudah `rakit()`, bukan di uniform yang dikirim.

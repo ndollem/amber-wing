@@ -82,6 +82,10 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 | 2026-12-28 | Alap Mk II: moncong tetap, sayap naik turun mengikuti laju, pelat menyala toska dan menahan angin, satu kilatan sebelum Kolektor muncul. Pelat dilepas sesudah 3.3 |
 | 2026-12-28 | Close-up pesawat tanpa narasi dan bisa dilewati: 3.1 (empat jet, 3 detik masing-masing) dan awal 3.3 (Alap Mk II, 8 detik) |
 | 2026-12-28 | Cutscene penyambung "Surat Mayor Wulan" (3.0) dan kalimat baru Kapten Zainab di pembuka 3.1 disetujui |
+| 2026-12-28 | Penutup 3.3 dibuka dengan adegan lembah yang menyala, supaya cutscene-nya dipahami tanpa memainkan misinya |
+| 2026-12-29 | Narasi dan desain pesawat Fase 4 mulai dikerjakan, sebelum cutscene 3.5 dan 3.6 selesai |
+| 2026-12-29 | Alap Damar versi A: satu mesin damar besar di tengah menggantikan kedua mesin lama |
+| 2026-12-29 | 4.6: armada Kolektor terlihat berkumpul di balik gunung, di pembuka dan di latar misi, tanpa menyerang. Ini alasan Fajar dijatuhkan di sana |
 
 ## Tantangan ngarai di misi cerita
 | Misi | Tantangan |
@@ -106,6 +110,9 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 - 2.3: batas ketinggian terbang dipakai sebagai batas radar musuh.
 
 ## Pertanyaan terbuka
+- 4.3: desain Kapal Cermin melarang warna merah, sedangkan naskah final memperlihatkan kain merah kusam di leher pilotnya. Usul: ikuti naskah, terlihat hanya dari dekat di akhir 4.3.
+- Teks narator Fase 4 (`naskah/vo/4.1.md` sampai `4.6.md`, 12 cutscene): menunggu dibaca pemilik game sebelum direkam. Sudah dibetulkan menurut periksa silang 2026-12-29. Satu fakta baru di dalamnya: inti amber di 4.1 diambil dari bangkai Lumbung (3.6).
+- 4.1 menyatakan mesin damar hanya stabil untuk Bayu, tetapi 4.2 memakai Walet Damar. Usul: hanya jet Bayu yang bermesin damar, kawan-kawannya memakai Walet biasa. Berlaku juga untuk desain pesawat.
 - Apakah pelepasan pelat Alap Mk II perlu terlihat pemain. Usul: cukup di halaman koleksi pesawat, tempat pelatnya digambar kosong dengan catatan "Dilepas Direktorat sesudah misi 3.3".
 - Desain Walet dengan pelampung yang menggembung otomatis, untuk game dan cutscene laguna 2.3.
 - Dua prompt desain karakter beredar (`codex/PROMPT-KARAKTER-MANGA.md`).

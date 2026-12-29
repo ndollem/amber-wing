@@ -10,6 +10,19 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Misi 6.1: misil sekarang menyelamatkan. Badai matahari mematikan mesin para pengejar, dan pemain membungkus mereka sebelum menghantam laut, sesudah bertanya "Boleh?".
 - Misil manusia tanpa cincin: lampu dan nada saja. Lima komponen damar tampil di HUD, dan radar padam di akhir misi.
 - Musuh yang dijatuhkan di Fase 2 dan 3 sekarang dihitung, untuk pembuka 6.0.
+### Misi 4.2 Tamu Tak Diundang
+- Amazon di atas lautan awan: tiga pos pengintai, penyergapan yang membekukan skuadron kedua, 90 detik melawan Cermin, lalu keluar menembus air terjun.
+- Selama penyergapan tiap kawan punya meter sendiri. Dua kawan terbungkus berarti gagal.
+- Cermin menghindari setiap misil dengan roll, dan cincinnya mengecil jauh lebih lambat.
+- Walet Damar dan Cermin masuk Hanggar.
+- 4.1: semburan uap sekarang benar-benar menyembur bergiliran, dan lampu gerbang padam sesudah dilewati.
+
+### Misi 4.1 Mesin yang Berbisik: Fase 4 dibuka
+- Uji terbang Alap Damar di Islandia, di atas sungai lava di antara es: 26 gerbang uji dalam empat babak (lava lurus, semburan uap, celah es, lari terakhir).
+- Burner damar mengisi sendiri dan menarik jet ke samping. Tarikannya dibujuk dengan condong sedikit ke arahnya; melawan membuatnya hilang kendali. Tiga kali hilang kendali berarti gagal.
+- Latihan tiga langkah saat pertama kali, cara main bergambar di lembar misi, dan titik ulang di tiap babak.
+- Radar kecil dengan titik yang bertambah selama burner dipakai. Tidak dijelaskan, sesuai naskah.
+- Tab Fase 4 di daftar misi, dan Alap Damar di Hanggar. Cutscene-nya masih teks.
 
 ### Perbaikan panel cutscene Fase 3
 - 3.0: Mayor Wulan di mejanya, kelima jet terlihat utuh, dan bola kertas di lantai ikut bergerak.
@@ -391,6 +404,10 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Ukuran petak dunia, jarak kabut, dan cahaya pantul sekarang bisa berbeda per mode. Sandbox tidak berubah: gambar dan angkanya identik dengan build sebelumnya pada 7 situasi uji.
 
 ### Cerita dan dokumen
+- 4.6: armada Kolektor berkumpul di balik gunung, disebut di pembuka dan tampak di latar misi.
+- Catatan adegan 4.1 disesuaikan dengan Alap Damar versi A: satu inti di tengah, bukan di tempat mesin kanan.
+- Usulan teks narator Fase 4 dalam dua bahasa, 12 cutscene dari 4.1 sampai 4.6 (`docs/naskah/vo/`). Dialog tidak berubah. Dibetulkan menurut periksa silang: 24 temuan.
+- Penutup 3.3 mendapat bagian baru di awal, "Lembah". Bagian lain tidak berubah.
 - Cutscene penyambung Fase 2 ke Fase 3, "Surat Mayor Wulan" (`docs/naskah/vo/3.0-surat.md`), dengan dua dialog baru `3.0-01` dan `3.0-02`. Satu kalimat narator di pembuka 3.1 menyebut surat itu.
 - Alap Mk II (3.3): sayap bergerak mengikuti laju, pelat alien yang menahan angin, dan kilatan sebelum Kolektor muncul. Close-up pesawat ditambahkan di 3.1 dan 3.3.
 - `STORY.md`: alasan Alap Mk II punya bagian dari bahan alien, sebelum mesin damar di Fase 4.
