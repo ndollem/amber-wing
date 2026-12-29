@@ -129,7 +129,7 @@ function build() {
     { id: 'walet', misi: ['2.3'], terbang: true, geo: () => geoOf(USULAN.walet), looks: [['Bayu', () => jet('walet', WALET.bayu)], ['Raka', () => jet('walet', WALET.raka)]] },
     { id: 'angkut', misi: ['2.2'], terbang: false, geo: () => geoOf(USULAN.angkut), looks: [['1', () => angkut('#cf4a3a')], ['2', () => angkut('#e9a93b')], ['3', () => angkut('#3f93c9')]] },
     { id: 'waletTinggi', misi: ['3.1'], terbang: true, geo: () => utuhDari(WALET_OBAT), looks: [['Bayu', walet]] },
-    { id: 'camar', misi: ['3.2'], terbang: true, geo: () => utuhDari(CAMAR), looks: [['Bayu', camar]] },
+    { id: 'camar', misi: ['3.2', '4.4'], terbang: true, geo: () => utuhDari(CAMAR), looks: [['Bayu', camar]] },
     { id: 'alap2', misi: ['3.3', '3.3-uji'], terbang: true, geo: () => utuhDari(ALAP2), looks: [['Bayu', alap2]] },
     { id: 'rajawali', misi: ['3.4', '3.5'], terbang: true, geo: () => utuhDari(RAJAWALI), looks: [['Bayu', () => jet(RAJAWALI)]] },
     { id: 'waletSerbu', misi: ['3.6'], terbang: true, geo: () => utuhDari(WALET_SERBU), looks: [['Bayu', () => jet(WALET_SERBU)]] },

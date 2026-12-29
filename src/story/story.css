@@ -32,6 +32,7 @@
 /* radio */
 .mode-cerita.ms-fly #ms-radio.on { position: fixed; left: 50%; top: 8px; transform: translateX(-50%); width: min(520px, calc(100vw - 370px)); box-sizing: border-box; display: grid; grid-template-columns: 40px 1fr; column-gap: 10px; padding: 7px 10px; background: #1c1e39d9; border: 2px solid var(--who); pointer-events: none; font-size: 14px; line-height: 1.3 }
 #ms-radio i { grid-row: 1 / 3; width: 40px; height: 40px; display: grid; place-items: center; background: var(--who); color: #1c1e39; font: 700 22px/1 ui-monospace, Menlo, Consolas, monospace }
+#ms-radio em { grid-column: 2; font-style: italic; font-size: 13px; line-height: 1.25; color: #cfc4d6 } #ms-radio em[hidden] { display: none } #ms-radio:has(em:not([hidden])) i { grid-row: 1 / 4 }
 #ms-radio b { color: var(--who); font-size: 12px; line-height: 1.2 }
 
 /* layar: daftar misi, lembar misi, jeda, hasil */
@@ -414,3 +415,7 @@ body:has(#ms-cut.on) .ms-lewati { display: none } /* cutscene punya tombol lewat
 /* 4.1: tidak ada Roll, jadi tombolnya bergambar api damar saja */
 .mode-cerita.ms-damar #fire .tb-muka > .tb-ikon { display: none } .mode-cerita.ms-damar #fire .tb-muka > .tb-ikon:last-child { display: block; transform: translate(-29px, -61px) scale(2) }
 .mode-cerita.ms-damar #fire .tb-nama + .tb-nama { display: none }
+/* 4.4: tanpa misil; penanda tempat menghalangi, dan lampu merah misil manusia */
+.mode-cerita.ms-balon.ms-fly #missile { display: none } .ms-halang { font-size: 15px } .ms-halang i { display: block; width: 62px; height: 7px; margin: 3px auto 0; border: 1px solid #1c1e39; background: linear-gradient(90deg, #ffb03a var(--k, 100%), #1c1e39c0 var(--k, 100%)) } .ms-halang.di { color: #ffd766 }
+.ms-lamp2 { position: absolute; inset: 0; pointer-events: none; opacity: 0; box-shadow: inset 0 0 0 7px #ff2a1c } .ms-lamp2.on { animation: ms-merah .15s steps(2) infinite } @keyframes ms-merah { 0% { opacity: 1 } 100% { opacity: .25 } }
+.mode-cerita.ms-garam.ms-kokpit #fire .tb-nama + .tb-nama { display: none } .mode-cerita.ms-lawan.ms-fly #missile[hidden] { display: none }

@@ -316,6 +316,21 @@ export const LINES = {
   "4.3-08": ["MATEO","Saudaraku... aku juga melihat ayahku di setiap kondor.","Brother... I see my father in every condor, too."],
   "4.3-09": ["SOLHEIM","Ada yang perlu saya ketahui, Marsekal?","Anything I should know, Marshal?"],
   "4.3-10": ["MARSEKAL","Tidak ada, Direktur. Cuma pilot musuh yang pandai.","Nothing, Director. Just a skilled enemy pilot."],
+  "4.4-01": ["LEYLA","Jadi ini kamu. Tujuh tahun saya membaca berkasmu. // Di kepala saya, kamu selalu anak kecil.","So it's you. I read your file for seven years. // In my head you were always a little boy."],
+  "4.4-02": ["BAYU","Berkas saya? Maaf, kita pernah ketemu, Dok?","My file? I'm sorry, have we met, Doctor?"],
+  "4.4-03": ["LEYLA","Hari ini akan saya ceritakan ke semua orang. Semuanya. // Antar saja saya ke sana, ya?","Today I'm going to tell everyone. All of it. // Just get me there, will you?"],
+  "4.4-04": ["COLE","Senggol satu balon saja, dan aku nggak akan pernah berhenti mengungkitnya, Karam.","Bump one balloon, and I will never let you live it down, Karam."],
+  "4.4-05": ["LEYLA","Kamu melihat cincin-cincin itu juga, kan? // Itu bukan senjata. Dengarkan saya... itu masalah. Itu masalah!","You see those rings too, don't you? // They aren't weapons. Listen to me... it's a problem. It's a problem!"],
+  "4.4-06": ["BAYU","Masalah apa, Dok? Masalahnya apa?","What problem, Doctor? What's the problem?"],
+  "4.4-07": ["BAYU","Lho, mana cincinnya? Mana... // Dokter, belok! BELOK!","Wait, where's the ring? Where's... // Doctor, turn! TURN!"],
+  "4.4-08": ["COLE","Karam... itu datangnya dari sisimu.","Karam... that came from your side."],
+  "4.4-09": ["SOLHEIM","Jepang. Kano. Amazon. Dan sekarang Dr. Aksoy. // Mereka selalu menemukanmu, Bayu. Bisa kamu jelaskan?","Japan. Kano. The Amazon. And now Dr. Aksoy. // They always find you, Bayu. Can you explain that?"],
+  "4.4-10": ["BAYU","Saya nggak tahu. Sumpah, saya juga pengin tahu kenapa.","I don't know. I swear, I want to know why as much as you do."],
+  "4.4-11": ["SEKAR","Cole, jangan. Itu dari lokerku. Kamu nggak ngerti itu gambar apa...","Cole, don't. You took that from my locker. You don't know what that is..."],
+  "4.4-12": ["COLE","Digambar di Bromo. Berbulan-bulan lalu. Kamu sudah tahu mereka mengejarmu, dan kamu nggak bilang. // Kamu janji bakal bilang ke aku, Karam.","Drawn at Bromo. Months ago. You knew they were after you, and you never said a word. // You promised you'd tell me, Karam."],
+  "4.4-13": ["BAYU","Aku... aku juga baru lihat itu sekarang.","I... I'm seeing that for the first time, too."],
+  "4.4-14": ["HANA","Misil itu berbeda. Itu bukan milik mereka...","That missile was different. It wasn't one of theirs..."],
+  "4.4-15": ["SOLHEIM","Terima kasih, Letnan. Bawa dia.","Thank you, Lieutenant. Take him away."],
 } satisfies Record<string, [who: string, id: string, en: string]>
 export type Code = keyof typeof LINES
 /** baris dialog tiap cutscene, menurut urutan naskah */
@@ -357,4 +372,6 @@ export const SCENES: Record<string, Code[]> = {
   "4.2-tutup": ["4.2-08","4.2-09"],
   "4.3-buka": ["4.3-01","4.3-02"],
   "4.3-tutup": ["4.3-07","4.3-08","4.3-09","4.3-10"],
+  "4.4-buka": ["4.4-01","4.4-02","4.4-03"],
+  "4.4-tutup": ["4.4-09","4.4-10","4.4-11","4.4-12","4.4-13","4.4-14","4.4-15"],
 }

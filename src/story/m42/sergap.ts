@@ -26,7 +26,7 @@ export class Sergap {
   cermin: Musuh | null = null; /** detik menghadapi Cermin */ lawan = 0; kena = 0; elak = 0; pola: 'buntut' | 'depan' | 'jajar' = 'buntut'; private polaT = 0; private cincin = 0; private wing = 1
   private told = new Set<string>(); private rockT = 0; diTirai = 0
   busy = () => false
-  on: { pos?(i: number, kosong: boolean): void; jebakan?(): void; beku?(i: number): void; sergap?(): void; gelombang?(n: number, siapa: Teman[]): void; bersih?(n: number): void; terbungkus?(k: Teman): void; hangat?(k: Teman): void; datang?(): void; lawan?(): void; elak?(mine: boolean): void; pola?(p: 'buntut' | 'depan' | 'jajar'): void; celah?(): void; tirai?(): void; kenaLagi?(): void; out?(): void; gagal?(): void } = {}
+  on: { pos?(i: number, kosong: boolean): void; jebakan?(): void; beku?(i: number): void; sergap?(): void; gelombang?(n: number, siapa: Teman[]): void; bersih?(n: number): void; terbungkus?(k: Teman): void; hangat?(k: Teman): void; datang?(): void; lawan?(): void; elak?(mine: boolean): void; pola?(p: 'buntut' | 'depan' | 'jajar'): void; celah?(): void; tirai?(): void; kenaLagi?(): void; bantu?(): void; out?(): void; gagal?(): void } = {}
   constructor(public level: Level) { this.T = new Tempur(this.f, TUNING[level].hold); this.reset() }
   get tune() { return TUNING[this.level].tepui }
   get tempur() { return this.phase === 'pos' || this.phase === 'sergap' || this.phase === 'cermin' }
@@ -37,16 +37,18 @@ export class Sergap {
   private once(k: string) { if (this.told.has(k)) return false; this.told.add(k); return true }
 
   reset(level = this.level, from = 0) {
-    this.level = level; this.checkpoint = from; this.told.clear(); this.t = this.gel = this.jeda = this.lawan = this.elak = this.polaT = this.cincin = this.rockT = this.diTirai = 0; this.aktif = false; if (!from) this.time = this.terburuk = this.hilang = 0; if (from < 2) this.kena = 0; this.kena = 0
+    this.level = level; this.checkpoint = from; this.told.clear(); this.t = this.gel = this.jeda = this.lawan = this.elak = this.polaT = this.cincin = this.rockT = this.diTirai = 0; this.aktif = false; if (!from) this.time = this.terburuk = this.hilang = 0; this.kena = this.beruntun = 0
     const f = (this.f = new Flight({ ...FRAME })), T = (this.T = new Tempur(f, TUNING[level].hold)); this.cermin = null; this.pola = 'buntut'; T.on = this.kait
     f.pos.set(6150, 360, from ? 6900 : 9150); f.yaw = 0; for (const k of this.kawan) { k.balut = 0; k.beku = false }
     this.pos = POS.map((p, i) => ({ m: T.tambah('pos', v.set(p.x, p.y + 58, p.z), { hp: this.tune.pos, sasaran: !from && i === 0 }), buka: from ? 1 : 0, hancur: from > 0 && i < 2, kosong: from > 0 && i === 2 }))
     this.kedua.forEach((k, i) => { k.beku = from ? 99 : -1; k.bank = 0 }); this.temani(0); if (from) this.gantung()
     this.phase = from === 0 ? 'pos' : from === 1 ? 'sergap' : 'cermin'; if (from === 1) this.jeda = 2.5; if (from === 2) this.panggil()
   }
+  /** kena berturut-turut tanpa lolos: sesudah empat kali cincinnya melambat dan panduannya muncul lagi */ beruntun = 0
+  get lambat() { return this.tune.cermin.lambat * (this.beruntun >= 4 ? 1.5 : 1) }
   kait: Tempur['on'] = {}
   /** gambar dan bunyi dipasang dari luar; aturannya menumpang di sini */
-  pasang(o: Tempur['on']) { this.kait = { ...o, jatuh: (e, mine) => { o.jatuh?.(e, mine); if (e.jenis === 'pos') this.posKena(e) }, kena: n => { o.kena?.(n); if (this.phase === 'cermin') { this.kena++; this.lawan = Math.max(0, this.lawan - 8); this.on.kenaLagi?.() } }, elak: (e, mine) => { o.elak?.(e, mine); this.elak++; this.on.elak?.(mine) } }; this.T.on = this.kait }
+  pasang(o: Tempur['on']) { this.kait = { ...o, jatuh: (e, mine) => { o.jatuh?.(e, mine); if (e.jenis === 'pos') this.posKena(e) }, hindar: n => { o.hindar?.(n); this.beruntun = 0 }, kena: n => { o.kena?.(n); if (this.phase === 'cermin') { this.kena++; this.beruntun++; this.lawan = Math.max(0, this.lawan - 8); this.on.kenaLagi?.() } }, elak: (e, mine) => { o.elak?.(e, mine); this.elak++; this.on.elak?.(mine) } }; this.T.on = this.kait }
   private posKena(e: Musuh) { const i = this.pos.findIndex(p => p.m === e), p = this.pos[i]; if (i < 2) { p.hancur = true; this.on.pos?.(i, false); this.pos[i + 1].m.sasaran = true } else { p.kosong = true; this.phase = 'jebakan'; this.t = 0; this.on.pos?.(i, true); this.on.jebakan?.() } }
 
   lewatiFilm() { if (this.phase === 'jebakan') this.t = Math.max(this.t, FILM.habis - 0.05); else if (this.phase === 'datang') this.t = Math.max(this.t, TIBA - 0.05) }
@@ -111,9 +113,9 @@ export class Sergap {
     if (this.pola === 'buntut') gerakCermin(e, f, { a: -200, b: 34 * Math.sin(g * 0.7), y: 22, kaku: 1.5 }, dt)
     else if (this.pola === 'depan') gerakCermin(e, f, { a: 260 + 60 * Math.sin(g * 0.8), b: 95 * Math.sin(g * 1.15), y: 20 + 42 * Math.sin(g * 0.9), kaku: 1.3 }, dt)
     else gerakCermin(e, f, { a: 60, b: 46 * this.wing, y: 6, kaku: 2.4, bank: f.bank }, dt)
-    if (this.pola === 'jajar' && tahap === 2 && !T.shot && !this.cincin && this.polaT > 2.6) { this.cincin = 1; T.tembak(e, C.lambat) }
+    if (this.pola === 'jajar' && tahap === 2 && !T.shot && !this.cincin && this.polaT > 2.6) { this.cincin = 1; T.tembak(e, this.lambat) }
     // cincinnya lambat sekali, dan sesudah tiap roll ia mundur lalu mencoba lagi
-    if (this.pola === 'buntut' && !T.shot && this.polaT > 1.8 + this.cincin * C.jeda && this.cincin < (tahap === 1 ? 2 : 1) + (this.level === 'ace' && tahap === 2 ? 1 : 0) && e.pos.distanceTo(f.pos) < 420) { this.cincin++; T.tembak(e, C.lambat) }
+    if (this.pola === 'buntut' && !T.shot && this.polaT > 1.8 + this.cincin * C.jeda && this.cincin < (tahap === 1 ? 2 : 1) + (this.level === 'ace' && tahap === 2 ? 1 : 0) && e.pos.distanceTo(f.pos) < 420) { this.cincin++; T.tembak(e, this.lambat); if (this.beruntun >= 4) this.on.bantu?.() }
     if (this.lawan > 24 && this.once('cole')) { const k = this.kawan[1]; T.bantu(v.copy(e.pos).add(w.set(260, 130, 200)), e); void k }
     if (this.phase === 'cermin' && this.lawan >= BERTAHAN) { this.phase = 'celah'; this.t = 0; this.on.celah?.() }
     if (this.phase === 'celah' && f.pos.z < CELAH.z0 + 60 && Math.abs(f.pos.x - CELAH.x) < CELAH.half + 20 && f.pos.y < 590) { this.phase = 'selesai'; this.t = 0; if (T.shot) T.shot.live = false; this.on.tirai?.(); this.on.out?.() }

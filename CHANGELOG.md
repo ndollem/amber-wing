@@ -4,6 +4,13 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Misi 4.4 Konferensi
+- Kapadokia di waktu fajar, dengan 360 balon udara. Pemain mengikuti pesawat Dr. Leyla di antaranya tanpa menyenggol satu pun.
+- Camar tidak bersenjata. Tembakan ke pesawat Leyla dihalangi di tempat yang ditandai, lalu ditangkis dengan Roll tepat waktu.
+- Satu misil tanpa cincin di akhir tidak bisa dihentikan. Ledakannya api dan asap, bunyinya terlambat setengah detik.
+- Radio 4.4-05 menampilkan kalimat Turki aslinya di atas terjemahan alat penerjemah.
+- 4.2 dan 4.3 disesuaikan lagi dengan saran penguji: bantuan sesudah empat kali kena, petunjuk yang muncul bertahap, dan kain merah yang lebih jelas.
+
 ### 4.1 dan 4.2 sesudah ulasan
 - 4.1: melepas Damar saat jet menarik sekarang memotong Kendali, dan tarikan berikutnya datang lebih cepat dan lebih kuat. Dulu itu cara termudah menamatkan misi.
 - 4.1: panel berlabel Kendali, Sisa, dan Terbaca. Tombolnya bergambar api, penanda gerbang turun ke tengah lubang, jeda tidak lagi menghapus bintang ketiga, dan misi berhenti begitu gerbang yang perlu tidak mungkin tercapai.

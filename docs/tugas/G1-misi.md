@@ -708,3 +708,8 @@ Untuk sesi Fase 5 dan 6: angka gerak rancangan ada di `grup.userData.gerak` sesu
 Pilot uji di ketiga tingkat: yang memancing selalu mengenai sayapnya, yang menembak biasa tidak pernah, dan yang diam tetap sampai ke penutup. Lama 1,5 sampai 2,5 menit. Uji: `cermin` dan `cerminTamat`. Tangkapan layar: `docs/misi/4.3.webp`.
 
 Keputusan sendiri: kain merah di leher pilotnya digambar di game sebagai benda terpisah, hanya selama kokpit berhadapan; model Cermin tidak diubah. Tidak ada tulisan yang menyebutnya.
+
+### Misi 4.4 Konferensi (2026-12-29)
+Pilot uji: semua kebiasaan wajar tamat di Kadet dan Pilot, dan 3 sampai 8 dari 8 di Ace. Diam, terbang tinggi, dan menghalangi tanpa Roll tidak pernah tamat. Sekitar 2 menit. Uji: `konferensi`, `konferensiGagal`, `konferensiTamat`. Tangkapan layar: `docs/misi/4.4.webp`.
+
+Keputusan sendiri: Camar tetap tanpa senjata, jadi cara mengawalnya dengan badan pesawat. Baris 4.4-05 punya teks Turki di `ASLI` (`radio.ts`); baris lain yang perlu bahasa asli bisa ditambahkan di sana.

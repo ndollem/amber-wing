@@ -729,3 +729,21 @@ Salar de Uyuni, senja. Pesawat: Alap Damar. Kode di `src/story/m43/`: `duel.ts` 
 **Bintang:** duel selesai; mengenai sayapnya sekali; membalas salam. Petunjuk memancing muncul di detik ke-5, 13, dan 32 (Kadet), makin lambat di tingkat lain. Kena tembakan hanya melambatkan jet.
 
 Alamat uji: `?misi=4.3&langsung=1&dari=ukur` (juga `tiru`, `habis`, `atas`, `pergi`, `salam`). `&sim=3` membekukan gambar; `&sampai=tiru&sim=4` memainkannya sampai babak itu dulu.
+
+### 4.4 Konferensi
+
+Kapadokia, fajar. Pesawat: Camar. Kode di `src/story/m44/`: `kawal.ts` (aturan dan pilot uji), `lembah.ts` (jalur, balon), `pemandangan.ts`, `main.ts`. Laju Camar mengikuti pesawat Leyla sendiri; pemain mengemudi ke samping dan ke atas.
+
+1. **Balon:** ikuti jalan Leyla. Balon paling rapat ada di pinggir dan di atas jalannya, jadi terbang tinggi justru menyenggol paling banyak. Di 2300 sampai 3500 m balon baru naik dari dasar lembah.
+2. **Perisai:** titik cahaya ditembakkan ke Leyla dari kiri, kanan, atas, atau bawah. Ketupat menandai tempat menghalangi, garis di bawahnya sisa waktunya. Di tempat itu cincin muncul; Roll di pita hijau menangkisnya. Menghalangi tanpa Roll tetap merusak Leyla 0,75.
+3. **Misil manusia:** lampu merah dan nada rapat 1,9 detik, tanpa cincin. Selalu kena, dan bukan kegagalan.
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Tembakan yang ditahan pesawat Leyla | 5 | 4 | 3 |
+| Jumlah tembakan | 7 | 9 | 10 |
+| Detik sampai tiba | 5,6 | 4,5 | 3,7 |
+
+**Gagal:** pesawat Leyla rusak di babak 2 (ulang dari babak itu). **Bintang:** selesai; Leyla tidak pernah kena; tidak ada balon tersenggol.
+
+Alamat uji: `?misi=4.4&langsung=1&dari=1`. Bekukan: `&jarak=2600`, `&dari=1&ke=2&sisa=0.8`, `&tunggu=misil&lagi=1`, `&tunggu=ledak&lagi=4`.

@@ -45,7 +45,7 @@ export function load(host: MissionHost): MissionStage | null {
     gelombang: (n, k) => { beep(392, 0.25, 0.05, 523); buzz(30); msg(t(k.length > 1 ? 'm42.tolong2' : 'm42.tolong', { a: nama(k[0]), b: k[1] ? nama(k[1]) : '' }), false, 3.2); if (n > 1) return }, bersih: n => { beep(660, 0.14, 0.05, 990); msg(t('m24.clear', { n }), true, 1.8) },
     hangat: k => { beep(330, 0.3, 0.05, 247); msg(t('m42.hampir', { a: nama(k) }), false, 1.8) }, terbungkus: k => { hurtSound(); beep(262, 1.4, 0.05, 131); msg(t('m42.terbungkus', { a: nama(k) }), false, 3) },
     datang: () => { radio.clear(); layar.bersih(); beep(131, 2.4, 0.05, 196); say(['4.2-05']); hud.classList.remove('on') }, lawan: () => { rig.snap(); hud.classList.add('on'); teman.forEach(k => k.trailReset()); msg(t('m42.tahan'), false, 4) },
-    elak: () => say(['4.2-06']), pola: p => { if (p === 'depan') { beep(523, 0.16, 0.04, 784); if (g.lawan < 30) msg(t('m42.depan'), true, 2.4) } }, kenaLagi: () => msg(t('m42.lagi'), false, 2),
+    elak: () => say(['4.2-06']), pola: p => { if (p === 'depan') { beep(523, 0.16, 0.04, 784); if (g.lawan < 30) msg(t('m42.depan'), true, 2.4) } }, bantu: () => msg(t('m42.tahan'), false, 3), kenaLagi: () => msg(t('m42.lagi'), false, 2),
     celah: () => { say(['4.2-07'], true); beep(880, 0.2, 0.05, 1320); buzz([40, 40, 80]); msg(t('m42.keluar'), true, 5) },
     tirai: () => { water(0.9); putih = 1; boom('water', [g.f.pos.x, g.f.pos.y, g.f.pos.z]); rig.shake = 1; hud.classList.remove('on') }, out: () => { host.scene.warm('4.2-tutup', true); out = 0.01 }, gagal: () => { radio.clear(); out = -2.6; beep(262, 1.8, 0.05, 131) },
   }
