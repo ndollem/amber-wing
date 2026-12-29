@@ -810,3 +810,31 @@ Salar de Uyuni, senja. Pesawat: Alap Damar. Kode di `src/story/m43/`: `duel.ts` 
 **Bintang:** duel selesai; mengenai sayapnya sekali; membalas salam. Petunjuk memancing muncul di detik ke-5, 13, dan 32 (Kadet), makin lambat di tingkat lain. Kena tembakan hanya melambatkan jet.
 
 Alamat uji: `?misi=4.3&langsung=1&dari=ukur` (juga `tiru`, `habis`, `atas`, `pergi`, `salam`). `&sim=3` membekukan gambar; `&sampai=tiru&sim=4` memainkannya sampai babak itu dulu.
+
+### 5.3 Pintu Langit
+Amber Wing naik bersama armada gabungan. Aturan di `src/story/m53/naik.ts`, gambar di `gambar-langit.ts`. Jet terbang di dalam koridor yang naik sendiri; pemain mengatur letaknya ke kiri, kanan, atas, dan bawah. Jadi menepi atau terbang tinggi bukan jalan keluar.
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Kena sampai inti tua lepas | 6 | 5 | 4 |
+| Redaman kendali: badai, lautan awan, batas udara (makin kecil makin licin) | 4,6, 3,4, 1,9 | 4,2, 2,8, 1,35 | 4, 2,4, 1,05 |
+| Jeda petir, jeda pecahan es (detik) | 3,4, 1,5 | 2,6, 1,15 | 2,1, 0,95 |
+| Kawan bertahan dikejar (detik) | 20 | 16 | 15,5 |
+| Pengejar di empat kejaran | 1, 1, 2, 2 | 1, 2, 2, 3 | 2, 2, 3, 3 |
+| Simpul perisai: jari-jari (m), lama ditahan (detik) | 30, 5 | 25, 6 | 21, 7 |
+
+- **Latihan**: menggeser letak jet, menembak pengejar Zainab, dan satu cahaya yang lambat. Tidak merusak apa pun.
+- **Badai** (46 detik): garis petir berkedip 1,6 detik sebelum menyambar, separuhnya di tempat jet akan berada. Angin mendorong sejak detik 24.
+- **Lautan awan** (50 detik): musiknya dimainkan penuh. **Batas udara** (44 detik): kendali licin, suara mesin menipis, pecahan es melayang.
+- **Kawan dikejar**: Zainab, Hana, yang selamat dari 5.2 (Togar atau Laras), lalu Cole. Tidak ditolong = tertinggal di bawah dan bintangnya hilang, tetapi bukan kegagalan.
+- **Perisai**: tahan jet di dalam simpul segi enam yang bergerak sampai pintunya terbuka. Yang selamat dari 5.2 tinggal di bawah; yang lewat hanya berempat.
+- **Titik ulang** di tiap lapis dan di depan perisai.
+
+| Pilot uji (tamat, rata-rata gagal) | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Rapi, biasa | 8/8, 0 | 8/8, 0 | 8/8, 0 |
+| Jempol: 0,28 detik terlambat | 8/8, 0 | 8/8, 0 | 8/8, 0,5 |
+| Kikuk: 0,42 detik terlambat | 8/8, 0 | 8/8, 0,3 | 6/8, 2,8 |
+| Menepi terus ke pojok, atau diam | 0/8 | 0/8 | 0/8 |
+
+Alamat uji: `?misi=5.3&langsung=1&dari=2&front=airterjun`. `&sejak=20`, `&petir=1.2`, `&tolong=2`, `&pintu=0.7`, `&tembus=1`, `&luar=3`, atau `&latih=2` membekukan gambar.

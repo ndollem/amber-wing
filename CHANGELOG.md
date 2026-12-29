@@ -4,6 +4,12 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Misi 5.3 Pintu Langit
+- Naik dari laut sampai batas udara dengan Amber Wing dan puluhan jet: menembus badai petir, lautan awan, lalu udara tipis yang membuat kendali licin dan suara hilang.
+- Empat kawan dikejar bergantian dan harus ditolong. Yang selamat di 5.2 terbang di sebelah kanan.
+- Perisai dibuka dengan menahan jet di simpulnya. Di luar, matahari putih dan terlalu besar.
+- Lengkung bumi, bintang siang hari, dan perisai yang tersibak.
+
 ### Misi 5.2 Dua Front
 - Peta dengan dua panggilan yang terus terdengar, tanpa hitungan mundur. Pemain memilih front dan pesawatnya, dan pilihannya disimpan untuk 5.3 dan Fase 6.
 - **Tembok Besar**: menjaga lima menara regu Togar, memotong akar damar yang merambat di tembok, lalu menandai kapal besar supaya semua menara menembaknya.

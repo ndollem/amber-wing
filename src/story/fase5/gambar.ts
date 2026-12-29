@@ -13,4 +13,9 @@ export const CARA5: Record<string, string[]> = {
     svg(p('#b8a898', 'M0 12h34v6H0zM2 10h3v2H2zM8 10h3v2H8zM14 10h3v2h-3zM20 10h3v2h-3zM28 6h5v6h-5z') + p('#ffb03a', 'M30 3h1v3h-1z') + jet(4, 4) + p('#ffd766', 'M17 6h2v1h-2zM21 5h2v1h-2zM25 5h2v1h-2z')),
     svg(p('#dfe6e0', 'M0 8h9v6H0zM25 8h9v6h-9zM2 6h5v2H2zM27 6h5v2h-5z') + p('#b9c08a', 'M4 10h7v2H4zM5 9h1v1H5z') + panah(14, 8)),
   ],
+  '5.3': [
+    svg(p('#ffe9a8', 'M7 0h2v5H7zM5 5h3v2H5zM5 7h2v5H5zM7 12h2v6H7z') + panah(13, 7) + jet(22, 6)),
+    svg(jet(1, 9) + jet(23, 8, '#6fb0dc') + p('#4fa39c', 'M22 2h2V1h4v1h2v2h-2v1h-4V4h-2z') + p('#ff4326', 'M19 0h2v1h-1v1h-1zM31 0h2v2h-1V1h-1zM19 5h1v1h1v1h-2zM32 5h1v2h-2V6h1z') + p('#ffd766', 'M12 8h2v1h-2zM15 6h2v1h-2z')),
+    svg(p('#ffc04a', 'M0 2h34v2H0z') + p('#14152b', 'M12 2h10v2H12z') + p('#5dffa0', 'M12 7h10v1H12zM11 8h1v2h-1zM22 8h1v2h-1zM10 10h1v3h-1zM23 10h1v3h-1zM11 13h1v2h-1zM22 13h1v2h-1zM12 15h10v1H12z') + jet(11, 9)),
+  ],
 }

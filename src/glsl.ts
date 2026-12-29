@@ -68,7 +68,7 @@ ${ganti === 'biru' ? /* glsl */ `
 // birunya menyebar dari satu titik, tepinya bergerigi oleh awan halus seperti tinta di air
 float tinta(vec3 d){ vec3 v = normalize(d); if (uClear <= 0.0) return 0.0; if (uClear >= 1.0) return 1.0; float n = textureLod(uBrush, v.xz * 0.31 + v.y * 0.17, 0.0).g - 0.5 + (textureLod(uBrush, v.xz * 1.3 + v.y, 0.0).b - 0.5) * 0.25, r = uClear * 3.8 - 0.3; return smoothstep(-0.05, 0.05, r - acos(clamp(dot(v, uTinta), -1.0, 1.0)) + n * 0.55); }` : ''}
 vec3 skyBase(vec3 d){${ganti === 'biru' ? ' gT = tinta(d);' : ''}
-  float e = clamp(d.y, 0.0, 1.0);
+  float e = clamp(d.y${ganti === 'naik' ? ' + 0.2 * max(0.0, uClear - 1.0)' : ''}, 0.0, 1.0);
   float s = dot(normalize(d.xz + 1e-5), normalize(SUN.xz)) * 0.5 + 0.5;
   s = smoothstep(0.1, 0.97, s);
   vec3 h0 = mix(${c('#c79aa6')}, ${c('#f8cd72')}, s);

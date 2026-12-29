@@ -35,3 +35,10 @@ export const TERJUN: Record<Level, (typeof TEMPUR)['kadet'] & { jaga: [number, n
   pilot: { ...TEMPUR.pilot, jaga: [[2, 1], [3, 1], [5, 1], [2, 2]], harm: 0.034, kabut: 58, laju: 72, batu: 2, jangkar: 2, sabar: 58 },
   ace: { ...TEMPUR.ace, jaga: [[3, 1], [4, 1], [6, 2], [2, 2]], harm: 0.038, kabut: 46, laju: 70, batu: 3, jangkar: 3, sabar: 55 },
 }
+
+/** 5.3. inti = kena sampai inti tuanya lepas; licin = redaman kendali di tiga lapis (makin kecil makin licin); petir = detik antar petir; tolong = detik kawan bertahan dikejar; pengejar = kapal di tiap kejaran; serpih = detik antar pecahan; jeda = detik antar cahaya; simpul = jari-jari tempat menahan (m), tahan = lamanya */
+export const NAIK: Record<Level, { inti: number; pulih: number; licin: [number, number, number]; petir: number; tolong: number; pengejar: number[]; serpih: number; jeda: number; isi: number; kunci: number; kerucut: number; simpul: number; tahan: number }> = {
+  kadet: { inti: 6, pulih: 12, licin: [4.6, 3.4, 1.9], petir: 3.4, tolong: 20, pengejar: [1, 1, 2, 2], serpih: 1.5, jeda: 7.5, isi: 2, kunci: 0.45, kerucut: 0.2, simpul: 30, tahan: 5 },
+  pilot: { inti: 5, pulih: 17, licin: [4.2, 2.8, 1.35], petir: 2.6, tolong: 16, pengejar: [1, 2, 2, 3], serpih: 1.15, jeda: 5.8, isi: 2.4, kunci: 0.55, kerucut: 0.165, simpul: 25, tahan: 6 },
+  ace: { inti: 4, pulih: 22, licin: [4, 2.4, 1.05], petir: 2.1, tolong: 15.5, pengejar: [2, 2, 3, 3], serpih: 0.95, jeda: 4.6, isi: 2.7, kunci: 0.6, kerucut: 0.14, simpul: 21, tahan: 7 },
+}
