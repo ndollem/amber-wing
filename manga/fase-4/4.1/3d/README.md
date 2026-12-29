@@ -6,6 +6,6 @@ Tiap panel punya tiga gambar: `-warna`, `-arah` (arah permukaan), dan `-bahan` (
 | Nama | Panel | Kelopak |
 |---|---|---|
 | `s1`, `s3`, `s8` | Senandung 1, 3 (dibalik), 8 | terpasang |
-| `i4`, `l1`, `l5` | Inti 4, Lencana 1, Lencana 5 | belum dipasang |
+| `i4`, `l1`, `l3`, `l5` | Inti 4, Lencana 1, 3, dan 5 | belum dipasang |
 
 Membuat ulang, di salinan branch pesawat: taruh `manga41.ts` di `src/`, `manga41.html`, `vite.manga41.ts`, dan `foto41.cjs` di akar, jalankan `npx vite build -c vite.manga41.ts`, lalu `node foto41.cjs sudut.json <folder>`. Gambar `s3` dibalik atas bawah sesudahnya.
