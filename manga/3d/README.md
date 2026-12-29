@@ -1,5 +1,9 @@
-# Panel manga dari model 3D (uji, 2026-12-29)
-Belum disetujui. Dipakai baru untuk uji 4.2 di `manga/fase-4/4.2/uji-3d/`.
+# Panel manga dari model 3D
+Cara campuran, disetujui pemilik game 2026-12-29: 3D untuk jet, tempat, benda, dan adegan lebar; tokoh dari dekat selalu dari CX.
+
+- `gaya.py`: gaya CX untuk panel 3D. Dirender setengah ukuran, dither, garis luar satu piksel besar, lalu dibesarkan tepat dua kali. Ada juga pelukis langit dan awan.
+- `orang.py`: tokoh kecil untuk adegan lebar.
+- `adegan42b.py` dan `bingkai42.py`: panel 4.2 dan bingkai geraknya. `susun3d.py`: tata letak halamannya.
 
 - `sinar.cpp`: perender kecil (bentuk jarak, SDF). Dibangun otomatis oleh `ruang.py` dengan g++. Tidak ada yang perlu dipasang.
 - `ruang.py`: bentuk dasar, kamera, dan pewarnaan gaya halaman manga: nada datar, garis tepi biru tua, cahaya tepi hangat.
