@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Halaman manga misi 4.5 "Tanpa Cincin": pembuka (jeruji, kabur) dan penutup (gosong). Pakai: python3 manga/fase-4/4.5/halaman.py
-Diisi dari model 3D: penjara gurun (Jeruji 1), Pipit tua (Kabur 7, Gosong 2), dan jet Cole, Mateo, Zainab (Gosong 1). Dibuat lewat kode: sapuan lampu sorot, lampu merah yang menyala, tulisan FAJAR dan ANDES di kertas gosong, dan cahaya amber di mesin Pipit."""
+"""Teks CX misi 4.5, cara campuran: hanya panel tokoh dari dekat. Pakai: python3 manga/fase-4/4.5/halaman.py
+Daftar panel lengkapnya tetap ditulis di sini, supaya panel 3D memakai sudut dan isi yang sama. Dibuat dari 3D: Jeruji 1, 2, 3, 5, Kabur 3, 4, 6, 8, Gosong 1, 2, 3, 8."""
 import os, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f'{D}/..')
 from bersama4 import *
@@ -76,9 +76,9 @@ MOVES: her pupils; the eyebrow; the hand with the splinter, as one piece.'''),
 MOVES: both hands; her ponytail; the grin.'''),
 ])
 MISI = 'misi 4.5 "Tanpa Cincin"'; U = 'ada pesawat di gambarnya, mata Bayu terlihat, ada tulisan, langit atau cahayanya biru, sepatunya lebih dari satu, tangan atau proporsi badannya salah, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang.'
+_1 = pilih(JERUJI, 4, 6, 7, 8, 9) + pilih(KABUR, 1, 2, 5); _2 = pilih(KABUR, 7, 9) + pilih(GOSONG, 4, 5, 6, 7, 9, 10)
 HAL = {
- 'jeruji': dict(misi=MISI + ', pembuka bagian satu', judul='Dua tangan', gerak=True, acuan=[G_MALAM, h.BY, h.SK], fakta=[*DASAR, F_PJ, F_BP, F_KT, F_SIDE, F_GL, F_SITA, F_BD3, F_SKD, F_SX], panel=JERUJI, suasana='A jailbreak told in whispers: lonely first, then funny, then one honest moment.', ulang=U),
- 'kabur': dict(misi=MISI + ', pembuka bagian dua', judul='Tusuk gigi', gerak=True, acuan=[G_MALAM, h.BY, h.SK], fakta=[*DASAR, F_PJ, F_BP, F_KT, F_SIDE, 'He has his small golden eagle pin and the red cloth on his LEFT wrist back from panel 1 on.', F_GL, F_SKD, F_SX, F_FT], panel=KABUR, suasana='Forgiven without words, then off and running. Fast, slanted, breathless.', ulang=U),
- 'gosong': dict(misi=MISI + ', penutup', judul='Selembar kertas gosong', gerak=True, acuan=[G_LUAR, h.BY, h.SK, SP], fakta=[*DASAR, F_PA, F_BY, F_KT, F_SIDE, F_GL, 'SEKAR: exactly her face, round glasses and ponytail from her sheet, in the white kitchen jacket, open over her violet work clothes. No cook\'s hat any more.', F_SX, F_KG], panel=GOSONG, suasana='Relief that lasts one breath, then urgency, then reckless courage with a grin.', ulang=U),
+ 'dekat-1': dict(misi=MISI + ', pembuka', judul='Dua tangan', gerak=True, acuan=[G_MALAM, h.BY, h.SK], fakta=[*DASAR, F_DK, F_PJ, F_BP, F_KT, F_SIDE, F_GL, F_SITA + ' In panels 1 to 5 he does not have them; from panel 6 on he wears the pin and the red cloth on his LEFT wrist again.', F_BD3, F_SKD, F_SX, F_FT], panel=tata(_1, [36, 60], [28, 28, 40], [40, 36, 'o']), suasana='A jailbreak told in whispers: lonely, then funny, then one honest moment, then off and running.', ulang=U),
+ 'dekat-2': dict(misi=MISI + ', akhir pembuka dan penutup', judul='Siap gugur lagi', gerak=True, acuan=[G_LUAR, h.BY, h.SK], fakta=[*DASAR, F_DK, 'Panels 1 and 2 are in a dark old hangar at night, panels 3 to 8 on the beach at dawn.', F_PA, F_BY, F_KT, F_SIDE, F_GL, F_SKD + ' That is panels 1 and 2. In panels 3 to 8 the hat is gone and the white jacket hangs open over her violet work clothes.', F_SX, F_KG], panel=tata(_2, [46, 50], ['o', 34, 44], [36, 30, 30]), suasana='A smile in the dark, the siren; then relief that lasts one breath, urgency, and reckless courage with a grin.', ulang=U),
 }
-if __name__ == '__main__': tulis(D, HAL, MISI, [*ATURAN, 'Di halaman Jeruji Bayu tidak memakai lencana dan kain merah. Mulai halaman Kabur keduanya kembali.', 'Kertas gosongnya kosong. Tulisannya dipasang lewat kode.'])
+if __name__ == '__main__': tulis(D, HAL, MISI, ['Lencana dan kain merah Bayu tidak ada di Dekat 1 panel 1 sampai 5, dan kembali mulai panel 6.', 'Kertas gosongnya kosong. Tulisannya dipasang lewat kode.', *CAMPUR, *ATURAN])

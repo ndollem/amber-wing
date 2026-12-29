@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Cutscene Fase 4 memakai cara campuran: tokoh dari dekat dari CX, sedangkan jet, tempat, benda, dan adegan lebar dari model 3D. Teks CX 4.2 sampai 4.6 disusun ulang menjadi 11 halaman, 89 panel (`manga/fase-4/KIRIM-SEMUA-KE-CX.txt`).
 - Misi 4.1, putaran periksa pertama: tangan bawah Marsekal tanpa sarung dan dagunya tidak lagi tertarik, jet di belakang skuadron redup dengan mulut mesin yang terlihat, mulut Cole, jeda sebelum gelap di akhir pembuka dan penutup, dan Bayu dilihat dari atas di gambar terakhir. Perbandingannya di `manga/fase-4/4.1/banding-pemeriksaan-1.png`. Masih menunggu persetujuan.
 - Uji panel dari model 3D untuk pembuka 4.2 (`manga/3d/`, hasil di `manga/fase-4/4.2/uji-3d/`): gua dengan sebelas jet, Mateo dan pilot termuda, dan dua wajah dari dekat. Belum disetujui dan belum dipakai di cutscene mana pun.
 - Misi 4.2 sampai 4.6: teks CX untuk 15 halaman manga, 138 panel (`manga/fase-4/4.N/KIRIM-KE-CX.txt`), dan lembar tokoh Dr. Leyla serta Mamá Rosa (`manga/desain/7-leyla-rosa-prompt.txt`). Pesawat tidak digambar CX: tempatnya dikosongkan dan diisi dari model 3D. Aturan bersamanya di `manga/fase-4/bersama4.py`.

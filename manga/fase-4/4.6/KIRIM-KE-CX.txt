@@ -1,11 +1,10 @@
-Amber Wing, misi 4.6 "Fajar": 3 halaman manga dinamis, 30 panel.
+Amber Wing, misi 4.6 "Fajar": 2 halaman manga dinamis, 18 panel.
 
 BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
 Kalau push ditolak karena sesi lain sudah lebih dulu, gabungkan origin/codex/manga lalu push lagi. Jangan force push. Jangan menyentuh folder misi lain.
 
-GAMBAR 1: manga/fase-4/4.6/halaman-dapur-prompt.txt -> manga/fase-4/4.6/halaman-dapur.png
-GAMBAR 2: manga/fase-4/4.6/halaman-putih-prompt.txt -> manga/fase-4/4.6/halaman-putih.png
-GAMBAR 3: manga/fase-4/4.6/halaman-tangan-prompt.txt -> manga/fase-4/4.6/halaman-tangan.png
+GAMBAR 1: manga/fase-4/4.6/halaman-dekat-1-prompt.txt -> manga/fase-4/4.6/halaman-dekat-1.png
+GAMBAR 2: manga/fase-4/4.6/halaman-dekat-2-prompt.txt -> manga/fase-4/4.6/halaman-dekat-2.png
 
 Kerjakan semuanya berurutan tanpa menunggu jawabanku. Push setiap gambar begitu jadi, lalu tunjukkan semuanya di akhir.
 
@@ -15,6 +14,10 @@ ATURAN
 - Satu gambar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.
 - Baca hanya berkas ini, berkas prompt gambar yang dikerjakan, dan gambar acuannya.
 - CEK DULU: kalau manga/desain/leyla-rosa.png belum ada di branch codex/manga, berhenti dan katakan kepadaku.
+- Tandunya selalu tertutup selimut dari ujung ke ujung. Tidak ada tubuh, luka, atau darah yang terlihat.
+- Topi rajut Mateo cuma satu.
+- Gambar ini hanya berisi TOKOH DARI DEKAT. Tempat, benda, pesawat, dan pemandangan lebar dibuat dari model 3D, jadi jangan ditambahkan.
+- Latar di belakang tokoh sederhana dan tenang, persis yang ditulis di panelnya.
 - Kotak penerjemah digambar di telinga kanan setiap pilot, bentuknya sama dengan milik Zainab. Untuk Bayu letaknya di penutup telinga kanan topinya.
 - Cole memakai satu jam tangan saja, di pergelangan KIRI. Gelang Zainab hanya di pergelangan KIRI.
 - Tidak ada tulisan, angka, atau lambang di mana pun. Tulisan dipasang lewat kode.
@@ -23,5 +26,3 @@ ATURAN
 - Proporsi badan wajar: kepala sepertujuh sampai seperdelapan tinggi badan, bahu selebar dua setengah kepala, tangan sepanjang wajah, dan pergelangan tangan lurus.
 - Alat penerjemah hanya di telinga KANAN tokohnya. Kalau yang terlihat telinga kiri, tidak ada kotaknya. Sekar, Solheim, Marsekal, Leyla, dan Mamá Rosa tidak memakainya.
 - Garis damar di sarung tangan Bayu setipis rambut dan tidak menyala.
-- Tandunya selalu tertutup selimut dari ujung ke ujung. Tidak ada tubuh, luka, atau darah yang terlihat.
-- Topi rajut Mateo cuma satu.

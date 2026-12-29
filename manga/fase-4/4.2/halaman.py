@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Halaman manga misi 4.2 "Tamu Tak Diundang": pembuka (roti) dan penutup (ranjang, kursi). Pakai: python3 manga/fase-4/4.2/halaman.py
-Diisi dari model 3D sesudah gambarnya jadi: lima jet skuadron dan enam jet kedua di gua (Roti 1), pos pengintai (Ranjang 1). Dibuat lewat kode: garis air yang mengering, dan tiga lingkaran yang digambar satu per satu. Gambar dari Bromo sudah ada di 2.2 (halaman ikan)."""
+"""Teks CX misi 4.2, cara campuran: hanya panel tokoh dari dekat. Pakai: python3 manga/fase-4/4.2/halaman.py
+Daftar panel lengkapnya tetap ditulis di sini, supaya panel 3D memakai sudut dan isi yang sama. Dibuat dari 3D: Roti 1 dan 9, Ranjang 1, 2, 4, 5, Kursi 5 dan 7."""
 import os, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f'{D}/..')
 from bersama4 import *
@@ -66,9 +66,9 @@ MOVES: the sneaker, heel lifting; the corner of paper; crumbs.'''),
 MOVES: BAYU's lower jaw; the spoon with SEKAR's hand, as one piece; SEKAR's eyelids.'''),
 ])
 MISI = 'misi 4.2 "Tamu Tak Diundang"'; U = 'ada pesawat di gambarnya, mata Bayu terlihat, rambut Zainab terlihat, ada tulisan, langitnya biru, pohonnya hijau, tangan atau proporsi badannya salah, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang.'
+_1 = pilih(ROTI, 2, 3, 4, 5, 6, 7, 8) + pilih(RANJANG, 3, 6); _2 = pilih(RANJANG, 7, 8) + pilih(KURSI, 1, 2, 3, 4, 6, 8)
 HAL = {
- 'roti': dict(misi=MISI + ', pembuka', judul='Lampu kecil', gerak=True, acuan=[G_LUAR, h.BY, h.ZC, MH + 'MATEO dan HANA. Solheim tidak dipakai.'], fakta=[*DASAR, F_GU, F_EN, F_HL, F_KT, F_SIDE, F_BY, F_GL, F_ZN, F_CL, F_MT4, F_HN], panel=ROTI, suasana='Whispered and warm, soldiers sharing bread before a raid. Only the last panel is cold.', ulang=U),
- 'ranjang': dict(misi=MISI + ', penutup bagian satu', judul='Enam ranjang', gerak=True, acuan=[G_RUANG, h.BY, h.ZC, MH + 'MATEO. Hana dan Solheim tidak dipakai.'], fakta=[*DASAR, F_MR, F_KT, F_SIDE, F_BY, F_GL, F_CL, F_MT4], panel=RANJANG, suasana='Subdued and empty, then a voice behind glass. No dead person is ever shown.', ulang=U),
- 'kursi': dict(misi=MISI + ', penutup bagian dua', judul='Dua kursi kosong', gerak=True, acuan=[G_RUANG, h.BY, h.ZC, h.SK, MH + 'MATEO dan HANA. Solheim tidak dipakai.', IK], fakta=[*DASAR, F_MR, F_KT, F_SIDE, F_BY, F_GL, F_ZN, F_CL, F_HN, F_MT4, F_SK, F_SX], panel=KURSI, suasana='Suspicion in a quiet room; then a little warmth, then guilt.', ulang=U),
+ 'dekat-1': dict(misi=MISI + ', pembuka dan awal penutup', judul='Lampu kecil', gerak=True, acuan=[G_LUAR, h.BY, h.ZC, MH + 'MATEO dan HANA. Solheim tidak dipakai.'], fakta=[*DASAR, F_DK, 'Panels 1 to 7 are in the cave, panels 8 and 9 aboard the Meridian.', F_GU, F_EN, F_HL, F_MR, F_KT, F_SIDE, F_BY, F_GL, F_ZN, F_CL, F_MT4, F_HN], panel=tata(_1, [46, 26, 'o'], [36, 28, 34], [32, 30, 34]), suasana='Whispered and warm, soldiers sharing bread before a raid. The last two pictures are empty and heavy.', ulang=U),
+ 'dekat-2': dict(misi=MISI + ', penutup', judul='Dua kursi kosong', gerak=True, acuan=[G_RUANG, h.BY, h.ZC, h.SK, MH + 'MATEO dan HANA. Solheim tidak dipakai.'], fakta=[*DASAR, F_DK, F_MR, F_KT, F_SIDE, F_BY, F_GL, F_ZN, F_CL, F_HN, F_MT4, F_SK, F_SX], panel=tata(_2, [30, 66], [52, 44], [26, 'o', 28, 34]), suasana='Suspicion in a quiet room; then a little warmth, then guilt.', ulang=U),
 }
-if __name__ == '__main__': tulis(D, HAL, MISI, ATURAN + ['Enam pilot muda: orang dan warna mansetnya sama di semua panel.', 'Papan di ruang rapat kosong. Tiga lingkarannya digambar lewat kode.'])
+if __name__ == '__main__': tulis(D, HAL, MISI, ['Enam pilot muda: orang dan warna mansetnya sama di semua panel.', *CAMPUR, *ATURAN])

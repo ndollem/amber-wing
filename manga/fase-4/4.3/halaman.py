@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Halaman manga misi 4.3 "Cermin": pembuka (garam) dan penutup (tiga kali, sakelar). Pakai: python3 manga/fase-4/4.3/halaman.py
-Diisi dari model 3D: Alap Damar di atas garam (Garam 2), kapal Cermin (Garam 4 dan 5, Tiga kali 2 dan 3, rekaman di layar Sakelar 2). Kapal Cermin selalu di KIRI bingkai dengan matahari di belakang bahu kanannya, seperti Raka di 1.1. Dibuat lewat kode: sakelar yang menyala dan padam, tinta yang merembes, dan layar yang padam."""
+"""Teks CX misi 4.3, cara campuran: hanya panel tokoh dari dekat. Pakai: python3 manga/fase-4/4.3/halaman.py
+Daftar panel lengkapnya tetap ditulis di sini, supaya panel 3D memakai sudut dan isi yang sama. Dibuat dari 3D: Garam 2 sampai 5, Tiga kali 2 dan 3, Sakelar 1, 2, 4, dan 6."""
 import os, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f'{D}/..')
 from bersama4 import *
@@ -70,9 +70,9 @@ MOVES: his lower jaw; the hand with the lid, as one piece; the strip of light.''
 MOVES: the hand with the stamp, as one piece, trembling; the creeping ink.'''),
 ])
 MISI = 'misi 4.3 "Cermin"'; U = 'ada pesawat atau kapal di gambarnya, wajah terlihat di balik visor, mata Bayu terlihat, rambut Zainab terlihat, ada tulisan, langit atau cahaya layarnya biru, tangan atau proporsi badannya salah, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang.'
+_1 = pilih(GARAM, 1, 6, 7, 8) + pilih(TIGA, 1, 4, 5, 6); _2 = pilih(TIGA, 7, 8) + pilih(SAKELAR, 3, 5, 7, 8, 9, 10)
 HAL = {
- 'garam': dict(misi=MISI + ', pembuka', judul='Dua langit', gerak=True, acuan=[G_LUAR, h.BY], fakta=[*DASAR, F_GR, F_KK, F_KT, F_SIDE, F_BY, F_GL], panel=GARAM, suasana='Vast and still, the silence before a duel. Open, simple pictures with much empty space.', ulang=U),
- 'tiga': dict(misi=MISI + ', penutup bagian satu', judul='Tiga kali', gerak=True, acuan=[G_RUANG, h.BY, h.ZC, h.SK, MH + 'MATEO dan HANA. Solheim tidak dipakai.', KC], fakta=[*DASAR, 'The sky of panels 1 to 3 is hazy amber above an endless flat salt plain covered by mirror-still water.', F_VS, F_MR, F_KT, F_SIDE, F_BY, F_GL, F_ZN, F_CL, F_HN, F_MT4, F_SK, F_SX], panel=TIGA, suasana='Breathless and strange, then desperate: one man begs to be believed.', ulang=U),
- 'sakelar': dict(misi=MISI + ', penutup bagian dua', judul='Lampu meja', gerak=True, acuan=[LN, MS, MH + 'DIREKTUR SOLHEIM. Mateo dan Hana tidak dipakai.'], fakta=[*DASAR, F_KM, F_MS, F_SL], panel=SAKELAR, suasana='Dark, silent and precise: a man breaking without a sound, then two polite people lying to each other.', ulang=U),
+ 'dekat-1': dict(misi=MISI + ', pembuka dan awal penutup', judul='Tiga kali', gerak=True, acuan=[G_LUAR, h.BY, h.ZC, h.SK, MH + 'MATEO dan HANA. Solheim tidak dipakai.', KC], fakta=[*DASAR, F_DK, 'Panels 1 to 5 are in the air above an endless flat salt plain covered by mirror-still water, hazy amber sky. Panels 6 to 8 are aboard the Meridian at night.', F_KK, F_VS, F_MR, F_KT, F_SIDE, F_BY, F_GL, F_ZN, F_HN, F_MT4, F_SK, F_SX], panel=tata(_1, [36, 34, 26], [30, 66], [44, 22, 30]), suasana='Vast and still, then breathless, then desperate: one man begs to be believed.', ulang=U),
+ 'dekat-2': dict(misi=MISI + ', penutup', judul='Lampu meja', gerak=True, acuan=[LN, h.BY, h.ZC, MS, MH + 'DIREKTUR SOLHEIM. Mateo dan Hana tidak dipakai.'], fakta=[*DASAR, F_DK, 'Panels 1 and 2 are aboard the Meridian, panels 3 to 8 in the Marshal\'s room.', F_MR, F_KT, F_SIDE, F_BY, F_CL, F_KM, F_MS, F_SL], panel=tata(_2, ['o', 52, 28], [40, 24, 32], [46, 50]), suasana='Dark, silent and precise: a man breaking without a sound, then two polite people lying to each other.', ulang=U),
 }
-if __name__ == '__main__': tulis(D, HAL, MISI, ATURAN + ['Orang asing di Tiga kali panel 1: wajahnya tidak pernah terlihat, dan kain merah kusam di lehernya satu-satunya warna merah di panel itu.', 'Cahaya layar putih dingin, bukan biru.'])
+if __name__ == '__main__': tulis(D, HAL, MISI, ['Orang asing di Dekat 1 panel 5: wajahnya tidak pernah terlihat, dan kain merah kusam di lehernya satu-satunya warna merah di panel itu.', 'Cahaya layar putih dingin, bukan biru.', *CAMPUR, *ATURAN])

@@ -1,0 +1,83 @@
+Amber Wing, misi 4.6 "Fajar", pembuka dan awal penutup: halaman 1 dari 2, "Makanlah dulu", 9 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-4/4.6/halaman-dekat-1.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-3/3.1/halaman-api-gabungan.png : GAYA GAMBAR dan cahaya malam. Salju dan tempatnya tidak dipakai.
+- manga/desain/zainab-cole.png : ZAINAB (kiri) dan COLE (kanan). Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
+- manga/desain/mateo-hana-solheim.png : MATEO dan HANA. Solheim tidak dipakai.
+- manga/desain/leyla-rosa.png : MAMA ROSA, separuh kanan. Dr. Leyla tidak dipakai.
+- manga/fase-4/4.6/tata-letak-dekat-1.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- SKY: warm amber and cream in every panel, by day and by dusk; at night dull violet-brown. Never blue, not even the snow: snow is cream with soft violet shadows. Trees and bushes are always in reds, rust and dark violet.
+- NO AIRCRAFT AT ALL: never draw an aircraft, a missile or any part of one, not even small or in the distance, except where a panel explicitly asks for a cockpit seen from inside. They are added later. Where a panel says EMPTY STAGE, that area stays completely free: only the calm background described there, in full detail, with correct light and floor, and nothing hinting that something is missing. No outline, no shadow, no placeholder.
+- BODIES: natural adult proportions in every panel. The head is one seventh to one eighth of the body height; the shoulders are two and a half heads wide; a hand is as long as the face from chin to hairline. Neck, shoulders and both arms join naturally. Wrists are straight continuations of the forearm, never bent back or twisted; each hand has the thumb on the correct side. Two people side by side stand at the same scale.
+- NAMED OBJECTS: every object named in a panel is there, whole, and only as often as the text says.
+- THIS PAGE SHOWS ONLY PEOPLE FROM CLOSE UP. The background of every panel is simple and calm, only what its text says. Hair, cloth and skin have the same rich pixel shading, dithering and warm rim light as the attached manga page.
+- Panels 1 to 5 are in the warm kitchen, panel 6 outside by hazy day, panels 7 to 9 at night after the light.
+- THE KITCHEN: one small low stone room, black beams, smoke under the ceiling, one round clay oven with a real fire, copper light, a rough wooden table far too small for so many people.
+- AFTER THE LIGHT, NIGHT: fine pale grey ash falls slowly and lies on everything like snow. The sky is dull violet-brown. Nothing burns. No body, no wound and no blood is ever visible.
+- MATEO'S CAP: the faded orange knitted cap with ear flaps, two short cords and one darker stripe, exactly from his sheet. There is only one.
+- MAMA ROSA: exactly her sheet: short, round, solid, two long grey-black braids, brown felt hat, rust-red cardigan, ochre shoulder cloth, broad strong hands. No translator.
+- BAYU and SEKAR are not on this page.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap, the LEFT side of the picture when he faces us. SEKAR has none. IMPORTANT: draw the box on BAYU'S cap in EVERY panel where his head is visible.
+- TRANSLATOR SIDE: always the person's own RIGHT ear. When a face is turned so that only the LEFT ear is visible, there is no box. Nobody ever has two.
+- ZAINAB: exactly her sheet: very tall, plain muted gold headscarf that covers her hair and neck in every panel, long dark coat. Two thin SMALL gold bracelets, made for a child's wrist, on her LEFT wrist, and nothing on the right.
+- COLE: exactly his sheet: broad, plain sea-blue beret, rolled sleeves, stubble, round patch with the head of a longhorn bull on his upper arm. He wears exactly ONE watch: the small square screen on his LEFT wrist. His RIGHT wrist is always bare.
+- MATEO: exactly his sheet: short and round, moustache, faded orange knitted cap with ear flaps, canvas shoulder bag. TRANSLATOR on his RIGHT ear. He is only in panels 2, 4 and 6; in panel 6 he has just taken off his cap.
+- HANA: exactly her sheet: exact chin-length black bob with fringe, high off-white collar, violet uniform. Her silver POCKET WATCH is broken: the glass has one crack, and one thin bent end of the spring sticks out at the rim.
+
+MOOD OF THIS PAGE: Warm and a little funny, a family kitchen; then plain, quiet grief without sentimentality.
+
+PANEL 1 (left, top, slanted panel). A POT AS BIG AS A BUCKET. Looking up out of a huge black pot, extreme wide lens, tilted 8 degrees: the dark round edge of the pot frames the picture; above it MAMA ROSA, complete from the hips up, stirs with her very big wooden spoon held in both hands, whole hands, face red from the heat, satisfied; steam rises in soft clouds, the smoky beams behind her.
+MOVES: both hands with the spoon, as one piece, in circles; the steam; her head.
+
+PANEL 2 (centre, top, round panel). TEN YEARS OLD. Round panel, close-up of MATEO: both cheeks stuffed full, a spoon still in his mouth, eyes shining and guilty like a boy who took too much, cap askew.
+MOVES: the cheeks chewing; the eyelids; the spoon.
+
+PANEL 3 (right, top, slanted panel). WHO IS STILL MISSING? Close from below, tilted 9 degrees: MAMA ROSA's big spoon, held out in one hand, whole hand, points very large in FRONT to the RIGHT out of the picture; behind it her face, complete, one eyebrow up, mouth open on a question.
+MOVES: her lower jaw; the hand with the spoon, as one piece; a drop of soup falling.
+
+PANEL 4 (left, middle, slanted panel). A LITTLE LOST. Close-up of MATEO in three-quarter view from his RIGHT side, tilted 5 degrees: the smile is still there but the eyes are not in it any more, he turns a piece of bread in his fingers, whole hands, and answers softly.
+MOVES: his lower jaw; both hands with the bread; the eyelids.
+
+PANEL 5 (centre, middle, slanted panel). HE CANNOT EAT. Close-up of COLE from slightly above, tilted 6 degrees: chin on his fists, both whole, the ONE watch on the LEFT wrist, his own bowl untouched in FRONT, eyes fixed on something at the RIGHT, jaw tight with guilt.
+MOVES: his eyes; one muscle of the jaw; the steam from his bowl.
+
+PANEL 6 (right, middle, slanted panel). KEEP IT WARM. Close, tilted 8 degrees, hazy daylight and wind: MATEO, bareheaded, thick black hair flying, pulls HIS CAP with both hands, whole hands, down over COLE's head to the eyebrows and laughs quietly; COLE, same scale, blue beret in his fist, stares at him and does not understand yet.
+MOVES: both of MATEO's hands with the cap, as one piece; his hair; COLE's eyes.
+
+PANEL 7 (left, bottom, slanted panel). UP FROM THE VALLEY. Low, wide lens, tilted 4 degrees: on a grey stone stair HANA in FRONT and ZAINAB behind, both complete, same scale, carry a plain wooden stretcher between them, covered from end to end by one thick grey wool blanket, flat and still: no hand, no foot, no hair visible. Ash on their shoulders, faces exhausted, looking at the ground before their feet. Dark empty slope behind.
+MOVES: HANA; ZAINAB; the stretcher with them; the falling ash.
+
+PANEL 8 (centre, bottom, slanted panel). EAT FIRST, MY SON. Extreme close-up at the height of the stretcher, tilted 3 degrees: MAMA ROSA's two broad hands, whole hands and cardigan sleeves, draw the edge of the grey blanket smooth and straight, slowly, as for a sleeping child; the clay bowl stands beside it. Only the blanket is visible, nothing else.
+MOVES: both hands; the edge of the blanket; the ash.
+
+PANEL 9 (right, bottom, slanted panel). COLE. Camera on the ground, no tilt: COLE sits on a stone step, complete, knees apart, bent forward, presses THE ORANGE CAP with both hands, whole hands, over his whole face; his shoulders pulled up to his ears. Grey ash, plain dark behind.
+MOVES: his shoulders, shaking; the cords of the cap; the ash.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 9, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau ada pesawat atau kapal di gambarnya, ada tubuh, luka, atau bagian badan yang terlihat di tandu, mata Bayu terlihat, rambut Zainab terlihat, ada tulisan, langit atau cahaya layarnya biru, tangan atau proporsi badannya salah, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-4/4.6/halaman-dekat-1.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

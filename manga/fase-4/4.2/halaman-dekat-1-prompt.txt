@@ -1,0 +1,84 @@
+Amber Wing, misi 4.2 "Tamu Tak Diundang", pembuka dan awal penutup: halaman 1 dari 2, "Lampu kecil", 9 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-4/4.2/halaman-dekat-1.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-3/3.4/halaman-subuh-gabungan.png : GAYA GAMBAR dan cahaya amber di luar ruangan. Tempat dan orangnya tidak dipakai.
+- manga/desain/bayu.png : BAYU. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/zainab-cole.png : ZAINAB (kiri) dan COLE (kanan). Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
+- manga/desain/mateo-hana-solheim.png : MATEO dan HANA. Solheim tidak dipakai.
+- manga/fase-4/4.2/tata-letak-dekat-1.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- SKY: warm amber and cream in every panel, by day and by dusk; at night dull violet-brown. Never blue, not even the snow: snow is cream with soft violet shadows. Trees and bushes are always in reds, rust and dark violet.
+- NO AIRCRAFT AT ALL: never draw an aircraft, a missile or any part of one, not even small or in the distance, except where a panel explicitly asks for a cockpit seen from inside. They are added later. Where a panel says EMPTY STAGE, that area stays completely free: only the calm background described there, in full detail, with correct light and floor, and nothing hinting that something is missing. No outline, no shadow, no placeholder.
+- BODIES: natural adult proportions in every panel. The head is one seventh to one eighth of the body height; the shoulders are two and a half heads wide; a hand is as long as the face from chin to hairline. Neck, shoulders and both arms join naturally. Wrists are straight continuations of the forearm, never bent back or twisted; each hand has the thumb on the correct side. Two people side by side stand at the same scale.
+- NAMED OBJECTS: every object named in a panel is there, whole, and only as often as the text says.
+- THIS PAGE SHOWS ONLY PEOPLE FROM CLOSE UP. The background of every panel is simple and calm, only what its text says. Hair, cloth and skin have the same rich pixel shading, dithering and warm rim light as the attached manga page.
+- Panels 1 to 7 are in the cave, panels 8 and 9 aboard the Meridian.
+- THE CAVE: a wide cave behind a huge waterfall in the red Amazon, before dawn. The curtain of falling water closes the opening like a bright pale amber wall; its light runs in soft bands over dark wet violet rock.
+- THE SIX YOUNG PILOTS of the second squadron, about 20 years old, in plain LIGHT GREY flight suits with one plain coloured cuff each: 1 GREEN cuff, the YOUNGEST, a freckled boy with cropped black hair, big ears and a gap between his front teeth; 2 YELLOW cuff, a tall girl with a long dark braid; 3 RED cuff, a broad boy with a shaved head; 4 PINK cuff, a small girl with curly hair; 5 PURPLE cuff, a thin boy with round cheeks and fair hair; 6 ORANGE cuff, a dark-skinned girl with short hair. No emblems. Each wears a small grey TRANSLATOR on the RIGHT ear.
+- THE HELMET of the youngest: a plain light grey flight helmet with one small amber oil lamp painted by hand on its side, a little crooked, brush strokes visible. No lettering.
+- ABOARD THE MERIDIAN: plain steel rooms painted dull violet-grey, low ceilings, warm round lamps, night outside, rain on the hull.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap, the LEFT side of the picture when he faces us. SEKAR has none. IMPORTANT: draw the box on BAYU'S cap in EVERY panel where his head is visible.
+- TRANSLATOR SIDE: always the person's own RIGHT ear. When a face is turned so that only the LEFT ear is visible, there is no box. Nobody ever has two.
+- BAYU: patched leather cap with two hanging ear flaps, big round goggles, violet flight uniform, amber band on his LEFT upper arm, a small golden eagle-wing pin on his chest, a strip of red cloth tied around his LEFT wrist. The collar of his uniform is open over a bare neck: NO scarf, nothing around the neck. His eyes are never visible; his feelings show in his mouth, chin, shoulders and hands.
+- BAYU TODAY: he wears thin plain brown leather flying gloves. On the back of each glove runs one single hair-thin amber line, like a crack in old glaze. It is small and does not glow. Nobody looks at it.
+- ZAINAB: exactly her sheet: very tall, plain muted gold headscarf that covers her hair and neck in every panel, long dark coat. Two thin SMALL gold bracelets, made for a child's wrist, on her LEFT wrist, and nothing on the right.
+- COLE: exactly his sheet: broad, plain sea-blue beret, rolled sleeves, stubble, round patch with the head of a longhorn bull on his upper arm. He wears exactly ONE watch: the small square screen on his LEFT wrist. His RIGHT wrist is always bare.
+- MATEO: exactly his sheet: short and round, moustache, faded orange knitted cap with ear flaps, canvas shoulder bag. TRANSLATOR on his RIGHT ear.
+- HANA: exactly her sheet: exact chin-length black bob with fringe, high off-white collar, violet uniform. Her silver POCKET WATCH is broken: the glass has one crack, and one thin bent end of the spring sticks out at the rim.
+
+MOOD OF THIS PAGE: Whispered and warm, soldiers sharing bread before a raid. The last two pictures are empty and heavy.
+
+PANEL 1 (left, top, slanted panel). SIX, SHARING BREAD. Low camera close to the first knees, wide lens, tilted 9 degrees. THE SIX YOUNG PILOTS sit in one row on a long flat rock that runs from the lower LEFT to the upper RIGHT, all complete, clear gaps; one round loaf of bread is on its way from the hands of number 3 to the hands of number 4, both pairs of hands complete; number 2 chews with full cheeks, number 6 laughs with her head back.
+MOVES: the loaf; the two pairs of hands; the head of number 6; the jaw of number 2.
+
+PANEL 2 (right, top, slanted panel). HE PAINTED IT HIMSELF. Extreme close-up, tilted 7 degrees: THE HELMET, complete, on the knees of the YOUNGEST, turned so that the crooked little painted lamp faces us; both his hands, whole hands, hold it from below, a dab of amber paint on one thumb. Dark rock behind.
+MOVES: the helmet with both hands, as one piece; a band of water light passing over it.
+
+PANEL 3 (right, top, round panel). THE GRIN. Round panel, close-up of the YOUNGEST from slightly above: ears red, eyes squeezed small, a huge grin with the gap between his teeth.
+MOVES: his lower jaw; his eyelids.
+
+PANEL 4 (left, middle, slanted panel). BETTER THAN OURS. Over the shoulder of the YOUNGEST, whose ear and shoulder are cut by the LEFT border: MATEO crouches in front of him, complete to the knees, knitted cap sliding down over one eyebrow and nearly falling, one arm fully stretched out, index finger one finger's width before the painted lamp, the other hand on his heart, mouth open in delight.
+MOVES: his lower jaw; the pointing arm, as one piece; the cap.
+
+PANEL 5 (centre, middle, slanted panel). DRAWN WITH WATER. Steep high angle on a flat dry grey rock, tilted 11 degrees. ZAINAB's RIGHT hand, whole hand and forearm in the long dark sleeve, comes from the RIGHT; the wet tip of her index finger touches the end of a clear dark wet line drawing: one cliff, one circle on top, and five long curved arrows. A tin cup of water stands beside it. The rest of the rock is smooth and dry.
+MOVES: the hand with sleeve, as one piece; the shine on the wet lines.
+
+PANEL 6 (right, middle, slanted panel). ONLY WE KNOW. Seen from the rock straight up, extreme wide lens: a ring of leaning faces against the dark cave roof, clear gaps, bands of water light on their cheeks: ZAINAB at the top, speaking, calm and certain, then clockwise COLE, HANA, BAYU, MATEO, and the YELLOW and the GREEN young pilot. Every face complete.
+MOVES: ZAINAB's lower jaw; each other head, alone; the bands of light.
+
+PANEL 7 (left, bottom, slanted panel). SURE OF HERSELF. Close-up of ZAINAB in three-quarter view from her RIGHT side, tilted 5 degrees, eyes on us, one eyebrow up, mouth just opening on a quiet sentence. TRANSLATOR visible on her RIGHT ear. Falling water plain and pale behind her.
+MOVES: her lower jaw; her eyelids; the water.
+
+PANEL 8 (centre, bottom, slanted panel). SOMEBODY HAS TO DO IT. Extreme close-up, tilted 6 degrees: MATEO's two broad hands, whole hands and forearms, press the last fold of a grey blanket flat, slowly, thumbs along the edge; a strip of a coloured GREEN cuff lies under his fingers. His face is only a chin and moustache at the upper border.
+MOVES: both hands, as one piece; the edge of the blanket.
+
+PANEL 9 (right, bottom, slanted panel). BEHIND THE GLASS. We stand in the dark corridor and look through one large pane of frosted glass, tilted 7 degrees: COLE, from the hips up, a clearly recognisable shape drawn in a few large flat blocks of colour with hard pixel edges, as if seen through frost, blue beret, one arm raised to a big pale board. The board is EMPTY and pale. Rain streaks run down the glass. Crisp dark door frame at the LEFT.
+MOVES: the raised arm, as one piece; COLE; the streaks.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 9, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau ada pesawat di gambarnya, mata Bayu terlihat, rambut Zainab terlihat, ada tulisan, langitnya biru, pohonnya hijau, tangan atau proporsi badannya salah, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-4/4.2/halaman-dekat-1.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

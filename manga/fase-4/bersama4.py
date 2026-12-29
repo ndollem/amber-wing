@@ -21,3 +21,19 @@ def tiga(*isi, y=((34, 38), (68, 64)), miring=(5, -5, 4)):
     """tiga baris panel; y = garis bawah baris satu dan dua (kiri, kanan)"""
     a, b = y; s = 2.4; return baris((2, 2), a, isi[0], miring[0]) + baris((a[0] + s, a[1] + s), b, isi[1], miring[1]) + baris((b[0] + s, b[1] + s), (98, 98), isi[2], miring[2])
 def halaman(letak, isi): assert len(letak) == len(isi), (len(letak), len(isi)); return [(b, c, t) for b, (c, t) in zip(letak, isi)]
+# ---------- cara campuran (keputusan pemilik game, 2026-12-29): CX hanya menggambar tokoh dari dekat; tempat, benda, pesawat, dan adegan lebar dari model 3D ----------
+def pilih(daftar, *nomor):
+    """panel nomor sekian (mulai dari 1) dari daftar lengkap, tanpa sebutan 'panel terbesar'"""
+    out = []
+    for n in nomor:
+        _, c, t = daftar[n - 1]
+        for x in ('PANEL TERBESAR. ', 'The biggest panel, extreme', 'The biggest panel, comic. ', 'The biggest panel, very wide strip, ', 'The biggest panel. '): c = c.replace(x, ''); t = t.replace(x, 'Extreme' if x.endswith('extreme') else '')
+        out.append((c, t))
+    return out
+def tata(isi, *baris_, y=((34, 38), (67, 63)), miring=(5, -5, 4)):
+    """tiga baris panel dari lebar relatif; panel bulat ditulis 'o' dan harus cocok dengan teksnya"""
+    urut = [w for b in baris_ for w in b]; assert len(urut) == len(isi), (len(urut), len(isi))
+    for w, (c, t) in zip(urut, isi): assert (w == 'o') == ('Round panel' in t), (w, c)
+    return halaman(tiga(*baris_, y=y, miring=miring), isi)
+CAMPUR = ['Gambar ini hanya berisi TOKOH DARI DEKAT. Tempat, benda, pesawat, dan pemandangan lebar dibuat dari model 3D, jadi jangan ditambahkan.', 'Latar di belakang tokoh sederhana dan tenang, persis yang ditulis di panelnya.']
+F_DK = 'THIS PAGE SHOWS ONLY PEOPLE FROM CLOSE UP. The background of every panel is simple and calm, only what its text says. Hair, cloth and skin have the same rich pixel shading, dithering and warm rim light as the attached manga page.'

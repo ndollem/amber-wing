@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Halaman manga misi 4.4 "Konferensi": pembuka (lentera) dan penutup (sidang, dipotong). Pakai: python3 manga/fase-4/4.4/halaman.py
-Diisi dari model 3D: ratusan balon yang menyala satu per satu (Lentera 1), balon di kejauhan, dan misil manusia (Sidang 1). Dibuat lewat kode: garis di peta sidang yang muncul satu per satu. Lembar Dr. Leyla (manga/desain/leyla-rosa.png) harus sudah ada."""
+"""Teks CX misi 4.4, cara campuran: hanya panel tokoh dari dekat. Pakai: python3 manga/fase-4/4.4/halaman.py
+Daftar panel lengkapnya tetap ditulis di sini, supaya panel 3D memakai sudut dan isi yang sama. Dibuat dari 3D: Lentera 1 sampai 3, Sidang 1 sampai 3, Dipotong 9."""
 import os, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f'{D}/..')
 from bersama4 import *
@@ -77,9 +77,10 @@ MOVES: the cane, trembling, as one piece; the grains of dust; the walking boots.
 ])
 MISI = 'misi 4.4 "Konferensi"'; U = 'ada pesawat atau misil di gambarnya, mata Bayu terlihat, rambut Zainab terlihat, ada tulisan atau lambang di benderanya, langitnya biru, tangan atau proporsi badannya salah, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang.'
 SEMUA = [h.BY, h.ZC, h.SK, MH + 'MATEO, HANA, dan DIREKTUR SOLHEIM.', MS]
+_1 = pilih(LENTERA, 4, 5, 6, 7, 8, 9, 10); _2 = pilih(SIDANG, 4, 5, 6, 7, 8, 9, 10); _3 = pilih(DIPOTONG, 1, 2, 3, 4, 5, 6, 7, 8)
 HAL = {
- 'lentera': dict(misi=MISI + ', pembuka', judul='Lentera di lembah', gerak=True, acuan=[G_LUAR, h.BY, LY, BL], fakta=[*DASAR, F_KP, F_LY, F_PG, F_KT, F_SIDE, F_BY, F_GL], panel=LENTERA, suasana='Beautiful and hopeful on the surface, a frightened secret underneath.', ulang=U),
- 'sidang': dict(misi=MISI + ', penutup bagian satu', judul='Mereka selalu menemukanmu', gerak=True, acuan=[G_MALAM, *SEMUA, IK, BL], fakta=[*DASAR, F_SD, F_KR, F_KT, F_SIDE, F_BY, F_GL, F_ZN, F_CL, F_MT4, F_HN, F_SK, F_SX, F_SL, F_MS], panel=SIDANG, suasana='A trial where everyone has already decided. Taut, quiet voices, every picture closing another door.', ulang=U),
- 'dipotong': dict(misi=MISI + ', penutup bagian dua', judul='Ujung tongkat', gerak=True, acuan=[G_MALAM, *SEMUA], fakta=[*DASAR, F_SD, F_PG, F_KT, F_SIDE, F_BY, F_GL, F_ZN, F_CL, F_MT4, F_HN, F_SK, F_SX, F_SL, F_MS], panel=DIPOTONG, suasana='Disbelief passing from face to face, one voice cut off, then only a small trembling sound.', ulang=U),
+ 'dekat-1': dict(misi=MISI + ', pembuka', judul='Lentera di lembah', gerak=True, acuan=[G_LUAR, h.BY, LY], fakta=[*DASAR, F_DK, F_KP, F_LY, F_PG, F_KT, F_SIDE, F_BY, F_GL], panel=tata(_1, [44, 'o', 34], [50, 46], [52, 44]), suasana='Beautiful and hopeful on the surface, a frightened secret underneath.', ulang=U),
+ 'dekat-2': dict(misi=MISI + ', penutup bagian satu', judul='Mereka selalu menemukanmu', gerak=True, acuan=[G_MALAM, *SEMUA[:4], IK], fakta=[*DASAR, F_DK, F_SD, F_KR, F_KT, F_SIDE, F_BY, F_GL, F_CL, F_SK, F_SX, F_SL], panel=tata(_2, [46, 50], ['o', 40, 38], [44, 52]), suasana='A trial where everyone has already decided. Taut, quiet voices, every picture closing another door.', ulang=U),
+ 'dekat-3': dict(misi=MISI + ', penutup bagian dua', judul='Ujung tongkat', gerak=True, acuan=[G_MALAM, *SEMUA], fakta=[*DASAR, F_DK, F_SD, F_PG, F_KT, F_SIDE, F_BY, F_GL, F_ZN, F_CL, F_MT4, F_HN, F_SK, F_SX, F_SL, F_MS], panel=tata(_3, [32, 64], [30, 28, 'o', 26], [52, 44]), suasana='Disbelief passing from face to face, one voice cut off, then silence.', ulang=U),
 }
-if __name__ == '__main__': tulis(D, HAL, MISI, ['CEK DULU: kalau manga/desain/leyla-rosa.png belum ada di branch codex/manga, berhenti dan katakan kepadaku.', *ATURAN, 'Peta di Sidang belum bergaris. Garisnya digambar lewat kode.'])
+if __name__ == '__main__': tulis(D, HAL, MISI, ['CEK DULU: kalau manga/desain/leyla-rosa.png belum ada di branch codex/manga, berhenti dan katakan kepadaku.', 'Peta di Dekat 2 belum bergaris. Garisnya digambar lewat kode.', *CAMPUR, *ATURAN])
