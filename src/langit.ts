@@ -5,6 +5,7 @@ export interface Siang {
   /** jari-jari cincin di sekeliling matahari, dalam jari-jari matahari. 0 = tidak tampak */ cincin: number
   /** tinggi matahari di langit (sumbu y sebelum dinormalkan; senja 0,108) */ tinggi: number
   /** warna yang memutihkan langit: jelaga di Kano, salju di Alpen */ kabut?: string
+  /** tanah berpasir menjadi abu bekas kebakaran */ abu?: boolean
   /** pohon hijau, hanya di akhir "Siap" */ hijau?: boolean
 }
 /** langit, matahari, awan, kabut, dan laut: [senja, siang] */
@@ -21,17 +22,18 @@ const DAUN: Record<string, string> = {
   '#6b3c44': '#2c5a3c', '#b9602f': '#468644', '#ee8c38': '#70b24e', '#fdb655': '#b0d86a', '#6f4a42': '#38663e', '#b9782f': '#5c9446', '#e9a93b': '#8abe54', '#ffd766': '#cbe47c',
   '#454d68': '#2f5a58', '#667059': '#4c8450', '#a3a352': '#7cb456', '#d2c56c': '#b4d674', '#3b3f5c': '#284a44', '#4f5a5b': '#3a6a48', '#7d6b4c': '#5a8648', '#a98a4e': '#88a854',
 }
+const ABU: Record<string, string> = { '#463f5c': '#363239', '#6a5d74': '#57535a', '#9a8488': '#7d7878', '#cfae97': '#a8a29c', '#3b3f5c': '#333037', '#4f5a5b': '#4a474c', '#7d6b4c': '#66625f', '#a98a4e': '#8c8680', '#5a5168': '#3c383f', '#83758a': '#5c585c', '#b59d9c': '#827d7c', '#e6c7a6': '#aba59e', '#7a6276': '#4a464c', '#a97d7c': '#6c686a', '#e2b883': '#98928c', '#f6dca2': '#bab3a9', '#454d68': '#3a383e', '#667059': '#565356', '#a3a352': '#7c7774', '#d2c56c': '#a39d95', '#7d5a68': '#4a464c', '#a97f78': '#6c686a', '#cfa585': '#8f8a86', '#ecca9c': '#b0aaa2' }
 const angka = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16))
 /** warna siang untuk sebuah warna palet; yang tidak punya pasangan tetap */
 export function siang(hex: string, s: Siang) {
   const biru = PASANGAN[hex]
   if (biru) { const a = angka(biru), k = angka(s.kabut ?? '#f6f8f4'); return '#' + a.map((v, i) => Math.round(v + (k[i] - v) * s.putih * 0.8).toString(16).padStart(2, '0')).join('') }
-  return (s.hijau && DAUN[hex]) || hex
+  return (s.hijau && DAUN[hex]) || (s.abu && ABU[hex]) || hex
 }
 /** langit tiap misi. Cincinnya mengecil sedikit di tiap misi */
 export const LANGIT = {
   banda: { putih: 0.08, cincin: 2.7, tinggi: 0.3 },
-  kano: { putih: 0.72, cincin: 2.3, tinggi: 0.34, kabut: '#efe6d8' },
+  kano: { putih: 0.72, cincin: 2.3, tinggi: 0.34, kabut: '#efe6d8', abu: true },
   alpen: { putih: 0.3, cincin: 1.95, tinggi: 0.27 },
   fajar: { putih: 0.55, cincin: 1.22, tinggi: 0.1 },
   hijau: { putih: 0.12, cincin: 0, tinggi: 0.4, hijau: true },

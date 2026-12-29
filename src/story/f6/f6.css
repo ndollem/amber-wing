@@ -16,7 +16,7 @@
 .f6-kiri canvas.f6-radar { position: static; width: 78px; height: 78px; image-rendering: pixelated }
 .f6-kiri [hidden], .f6-tugas [hidden] { display: none !important }
 .ms-f6 .ms-lamp { bottom: 60px; min-width: 104px } .ms-f6 .ms-lamp.now { background: #2fae6a; border-color: #b8ffd6; color: #fff }
-.mode-cerita.ms-f6.ms-fly #msg { top: auto; bottom: 14px; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 380px); padding: 4px 14px; font-size: 19px; background: #1c1e39e0 } .mode-cerita.ms-f6.ms-fly #msg:empty { display: none }
+.mode-cerita.ms-f6.ms-fly #msg { top: auto; bottom: 14px; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 330px); padding: 4px 14px; font-size: 18px; background: #1c1e39e0 } .mode-cerita.ms-f6.ms-fly #msg:empty { display: none }
 .mode-cerita.ms-f6.ms-film.ms-fly :is(#fire, #missile, #msg) { display: none } .ms-f6.ms-film #ms-world > :not(.f6-putih) { visibility: hidden }
 /* jet yang jatuh, dan jawabannya */
 .f6-tanya { position: absolute; left: 0; top: 0; width: 62px; height: 62px; box-sizing: border-box; border: 3px solid #ffd766; outline: 1px solid #1c1e39; will-change: transform }
@@ -40,3 +40,8 @@
 @media (max-height: 330px) { .f6-kiri canvas.f6-radar { width: 62px; height: 62px } .f6-kiri { gap: 3px } .f6-adegan .kata { bottom: 14px } .f6-adegan .kata p { font-size: 16px } }
 /* halaman Fase 6 yang terpisah: keputusan dari fase sebelumnya */
 .f6-dulu { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; font-size: 13px } #ms-screen .f6-dulu button { min-height: 40px; padding: 4px 10px; font-size: 13px } #ms-screen .f6-dulu button[aria-pressed=true] { background: #ffd766; color: #1c1e39; border-color: #ffd766; font-weight: 700 }
+/* 6.2: kaca spion menggantikan radar, dan jelaga yang menutupi kaca */
+.mode-cerita.ms-harmattan.ms-hunted.ms-fly #rear { display: block; left: 12px; top: 150px; margin: 0; width: 150px; height: 60px }
+.f6-jelaga { position: absolute; inset: 0; background: radial-gradient(#4a4248 10%, #1c1820 85%); opacity: 0 }
+.f6-kunci { position: absolute; left: 50%; bottom: 60px; transform: translateX(-50%); padding: 5px 16px; font-size: 18px; font-weight: 700; background: #e0341f; color: #fff; border: 2px solid #ffb8a0 } .f6-kunci[hidden] { display: none }
+.mode-cerita.ms-tegang.ms-fly :is(#fire, #missile, #rear) { display: none !important } .ms-tegang .f6-kiri { visibility: hidden }

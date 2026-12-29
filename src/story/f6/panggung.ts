@@ -30,6 +30,7 @@ export interface Isi6 {
   mulai(quick: boolean, from: number): void; /** dunia kembali ke keadaan awal, untuk latar menu */ latar(): void
   /** satu langkah: aturan lebih dulu, lalu rig.pose dan rig.tick dipanggil panggung, lalu `sesudah` */ langkah(dt: number, inp: Input): void; sesudah(dt: number, main: boolean): void
   gambar(live: boolean): void; status(): object; bot(name: string | null): (dt: number) => Input; checkpoint(): number; waktu(): number
+  /** sesudah gambar utama selesai, misalnya kaca spion */ sesudahGambar?(): void
   /** kamera khusus; false = kamera kejar biasa */ kamera?(): boolean; /** pembekuan gambar untuk uji: nama kunci alamat -> syarat */ beku?: Record<string, (v: number) => boolean>
 }
 
@@ -94,7 +95,7 @@ export function panggung6(host: MissionHost, set: Atur6) {
         if (hearts.length !== max) { hearts = Array.from({ length: max }, () => document.createElement('i')); perisai.replaceChildren(...hearts) } hearts.forEach((h, i) => { h.className = i < hp ? 'on' : '' }); perisai.hidden = set.lepas > 2
         kiri.hidden = !on || cls.contains('ms-film'); if (set.selamat) P.hitung(set.selamat()); putih.style.opacity = kilas ? (kilas * kilas * 0.85).toFixed(3) : '0'
         lampu.hidden = !n; if (n) { const k = a!.shots.filter(s => s.live).length, cue = a!.now && a!.jendela().cue; lampu.className = `ms-lamp${nyala > 0 ? ' lit' : ''}${cue ? ' now' : ''}`; tulis(lampu, cue ? t('m6.sekarang') : k > 1 ? t('m6.misil2', { n: k }) : t('m6.misil')) }
-        isi.gambar(live); rig!.draw(cold); const f = set.flight(); if (live && a?.now && a.jendela().cue && !f.rollWait) $('fire').className = 'now'; else if (live && f.rollWait > 0) $('fire').className = 'wait'
+        isi.gambar(live); rig!.draw(cold); isi.sesudahGambar?.(); const f = set.flight(); if (live && a?.now && a.jendela().cue && !f.rollWait) $('fire').className = 'now'; else if (live && f.rollWait > 0) $('fire').className = 'wait'
       }
       function begin(quick: boolean, from: number) { mode = 'main'; rig!.paused = false; out = 0; nyala = kilas = 0; tampil = -1; film = null; rig!.input.top = false; rig!.input.used = false; jet.group.visible = true; P.diam(false); isi.mulai(quick, from); rig!.snap(); rig!.clear(); if (!quick) rig!.forget(); hud.classList.add('on'); startMusic(); buzz(20) }
       const api: MissionStage = {

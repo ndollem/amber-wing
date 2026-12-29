@@ -15,9 +15,9 @@ import './f6.css'
 export type Dwi = [id: string, en: string]
 export interface Halaman {
   /** latar baru; kosong = tetap */ l?: string; /** angka latar yang diatur mulai halaman ini */ s?: Keadaan; /** angka latar yang naik 0..1 selama sekian detik */ a?: Keadaan
-  /** narasi */ n?: Dwi; /** baris naskah */ c?: Code; /** tanpa teks, lanjut sendiri sesudah sekian detik */ jeda?: number; /** harus ditekan pemain sendiri */ tombol?: Dwi
+  /** narasi */ n?: Dwi; /** baris naskah */ c?: Code; /** tanpa teks, lanjut sendiri sesudah sekian detik */ jeda?: number; /** harus ditekan pemain sendiri */ tombol?: Dwi; /** tombolnya sebuah pertanyaan */ siap?: boolean
   /** hitung = "Musuh jatuh" tampil; getar, rontok, muncul = "Diselamatkan: 0"; benih = komponen ke-n dilepas; lampu = mati nyala tiga kali; ketuk = tiga ketukan; hening = musik diredam sampai adegan habis; retak, siul, kembang = bunyi */
-  efek?: ('hitung' | 'getar' | 'rontok' | 'muncul' | 'lampu' | 'ketuk' | 'hening' | 'retak' | 'siul' | 'kembang' | 'tiga' | `benih${1 | 2 | 3 | 4 | 5}`)[]
+  efek?: ('hitung' | 'getar' | 'rontok' | 'muncul' | 'lampu' | 'ketuk' | 'hening' | 'retak' | 'siul' | 'kembang' | 'tiga' | 'lagu' | `benih${1 | 2 | 3 | 4 | 5}`)[]
 }
 
 export function putar(host: CutsceneHost, isi: Halaman[]): Promise<void> {
@@ -40,13 +40,13 @@ export function putar(host: CutsceneHost, isi: Halaman[]): Promise<void> {
       else if (e === 'muncul') huruf(currentLang() === 'id' ? 'Diselamatkan: 0' : 'Saved: 0', true); else if (e === 'lampu') lampuT = 0
       else if (e === 'ketuk' || e === 'tiga') for (let i = 0; i < 3; i++) nanti(250 + i * 420, () => { beep(e === 'tiga' ? 660 : 150, 0.07, e === 'tiga' ? 0.03 : 0.09, e === 'tiga' ? 660 : 90); buzz(25) })
       else if (e === 'hening') { if (!hening) hush((hening = true)) } else if (e === 'retak') { for (let i = 0; i < 6; i++) nanti(i * i * 90, () => beep(2600 - i * 210, 0.05, 0.035, 900)); buzz([20, 80, 30]) }
-      else if (e === 'siul') { beep(1318, 0.42, 0.035, 1330); nanti(520, () => beep(1760, 0.7, 0.035, 1740)) } else if (e === 'kembang') nanti(200, () => { beep(240, 0.5, 0.05, 60); beep(1900, 0.3, 0.015, 900) })
+      else if (e === 'lagu') [[523, 0], [587, 0.5], [659, 1], [784, 1.6], [659, 2.4], [587, 2.9], [523, 3.5]].forEach(([f, t0]) => nanti(t0 * 900, () => beep(f, 0.6, 0.028, f * 1.004))); else if (e === 'siul') { beep(1318, 0.42, 0.035, 1330); nanti(520, () => beep(1760, 0.7, 0.035, 1740)) } else if (e === 'kembang') nanti(200, () => { beep(240, 0.5, 0.05, 60); beep(1900, 0.3, 0.015, 900) })
       else if (e.startsWith('benih')) { const n = Number(e[5]), d = deret(n); (d.children[n - 1] as HTMLElement).classList.add('baru'); const b = document.createElement('b'); b.textContent = t('m6.benih', { n }); sudut.style.display = 'grid'; sudut.replaceChildren(d, b); beep(523, 0.3, 0.04, 262); nanti(900, () => beep(392, 0.8, 0.035, 784)) }
     }
     const buka = () => {
       if (++at >= lembar.length) { berhenti(); return selesai() }
       const { h } = lembar[at]; if (h.l) { latar = h.l; tL = 0; naik.length = 0; for (const k in s) delete s[k] } Object.assign(s, h.s); for (const k in h.a) { s[k] = 0; naik.push({ k, lama: h.a[k], t: 0 }) } tH = 0; tampil = performance.now(); h.efek?.forEach(efek); tekan?.remove(); tekan = null
-      if (h.tombol) { tekan = el('button', 'besar', wadah); tekan.type = 'button'; const b = tekan; b.addEventListener('click', e => { e.stopPropagation(); if (performance.now() - tampil < 450) return; beep(700, 0.06); buzz(30); buka() }); b.addEventListener('pointerdown', e => e.stopPropagation()) }
+      if (h.tombol) { tekan = el('button', `besar${h.siap ? ' siap' : ''}`, wadah); tekan.type = 'button'; const b = tekan; b.addEventListener('click', e => { e.stopPropagation(); if (performance.now() - tampil < 450) return; beep(700, 0.06); buzz(30); buka() }); b.addEventListener('pointerdown', e => e.stopPropagation()) }
       tulis(); kata.style.animation = 'none'; void kata.offsetWidth; kata.style.animation = ''; if (h.tombol) kata.style.bottom = '112px'; else kata.style.bottom = ''
     }
     const maju = () => { const h = lembar[at]?.h; if (!h || h.tombol || h.jeda || performance.now() - tampil < 200) return; beep(900, 0.03, 0.02); buka() }

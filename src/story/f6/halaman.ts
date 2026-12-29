@@ -1,4 +1,4 @@
-// Isi cutscene teks Fase 6. Dialognya dari naskah (naskah.gen.ts); narasinya diringkas dari deskripsi skenario di docs/naskah/fase-6.md, tanpa fakta baru.
+// Isi cutscene teks Fase 6. Dialognya dari naskah (naskah.gen.ts); narasinya dari teks narator di docs/naskah/vo/6.x.md (cabang orkestrator, masih usulan) dan ringkasan skenario di docs/naskah/fase-6.md, tanpa fakta baru.
 import type { Halaman } from './adegan'
 
 export const HALAMAN: Record<string, Halaman[]> = {
@@ -37,5 +37,83 @@ export const HALAMAN: Record<string, Halaman[]> = {
     { n: ['Bayu tidak menjawab. Mulutnya bergerak sedikit, mengulang kalimat itu tanpa suara.', 'Bayu does not answer. His lips move, repeating the line without a sound.'] }, { c: '6.1-15' },
     { n: ['Ia mencabut komponen pertama dari jetnya: radar, sebesar buah kelapa dan berpendar.', 'He pulls the first piece from his jet: the radar, the size of a coconut, and glowing.'] }, { tombol: ['Lepaskan radar', 'Let the radar go'] },
     { a: { benih: 2.2 }, efek: ['benih1'], jeda: 2.4 }, { a: { akar: 3 }, n: ['Dari tempatnya menyentuh dasar, akar-akar emas menjalar ke segala arah. Di langit, tipis sekali, selembar benang emas muncul.', 'Where it touches the seabed, golden roots spread in every direction. In the sky, very faint, a single golden thread appears.'] },
+  ],
+  '6.1-buka': [
+    { l: 'langitCincin', n: ['Sembilan belas hari lagi, matahari meledak.', 'In nineteen days, the sun would erupt.'] },
+    { n: ['Satu-satunya jalan: menanam lima benih, di lima tempat, supaya payung itu tumbuh kembali.', 'There was only one way: plant five seeds, in five places, so the umbrella could grow back.'] },
+    { n: ['Tapi bagi Direktorat, Bayu dan kawan-kawannya sekarang pengkhianat.', 'But to the Directorate, Bayu and his friends were now traitors.'] },
+    { l: 'selam', n: ['Benih pertama untuk Laut Banda. Di sana, dulu, sebuah kapal tenggelam, dan seorang anak ditemukan.', 'The first seed was for the Banda Sea. There, long ago, a ship had sunk, and a child had been found.'] },
+    { n: ['Sekar turun dengan kapal selam buatannya sendiri. Bayu menjaganya dari atas.', 'Sekar went down in a submarine she had built herself. Bayu guarded her from above.'] },
+  ],
+  '6.2-buka': [
+    { l: 'abu', s: { zainab: 1 }, efek: ['hening'], n: ['Kano. Kota yang dulu mereka bakar. Tidak ada warna di sana. Tembok hitam. Tanah abu-abu.', 'Kano. The city they had burned. There was no color left. Black walls. Gray earth.'] },
+    { n: ['Zainab sudah menggali, entah berapa lama. Tangannya berdarah.', 'Zainab had been digging, no one knew how long. Her hands were bleeding.'] },
+    { s: { bayu: 134 }, n: ['Bayu mendekat, dengan tangan terbuka. Zainab tidak menoleh.', "Bayu came closer, his hands open. Zainab didn't turn around."] }, { c: '6.2-01' }, { c: '6.2-02' },
+    { s: { balik: 2 }, n: ['Sekop itu berhenti.', 'The shovel stopped.'] }, { c: '6.2-03' }, { s: { zainab: 0 }, n: ['Lalu ia berjalan ke jetnya.', 'Then she walked to her jet.'] },
+  ],
+  '6.2-tutup': [
+    { l: 'mangga', s: { zainab: 40, hana: 28 }, efek: ['hening'], n: ['Di balik bukit jelaga, ada satu petak kota yang masih utuh, di bawah lapisan emas. Lorong pasar. Sebuah halaman. Sebuah pohon mangga.', 'Beyond a hill of soot, one patch of the city still stood, under a layer of gold. A market lane. A courtyard. A mango tree.'] },
+    { n: ['Di gerbangnya, Zainab berhenti. Hana menggenggam tangannya. Mereka masuk berdua.', 'At the gate, Zainab stopped. Hana took her hand. They went in together.'] },
+    { s: { zainab: 78, hana: 62 }, n: ['Di bawah pohon itu, dua anak meringkuk. Kakaknya menutupi telinga adiknya, supaya ia tidak mendengar sirene.', "Under the tree, two children lay curled up. The girl was covering her little brother's ears, so he wouldn't hear the sirens."] },
+    { n: ['Di dada mereka, cahaya kecil berdenyut. Sekali. Lalu sekali lagi.', 'In their chests, a small light pulsed. Once. Then once more.'] },
+    { s: { zainab: 94, lutut: 1 }, n: ['Zainab berlutut. Dahinya menyentuh lapisan emas itu.', 'Zainab knelt. Her forehead touched the layer of gold.'] }, { c: '6.2-09' },
+    { n: ['Hana membungkuk, dan mau pergi. Tanpa menoleh, Zainab menangkap ujung lengan bajunya. Dan tidak melepaskannya.', "Hana bowed, and turned to leave. Without looking back, Zainab caught the end of her sleeve. And didn't let go."] },
+    { s: { bayu: 1 }, n: ['Bayu membuka panel jetnya. Benih kedua: kunci misil.', 'Bayu opened a panel on his jet. The second seed: the missile lock.'] }, { tombol: ['Tanam di antara akarnya', 'Plant it among the roots'] },
+    { a: { akar: 2.6 }, efek: ['benih2'], jeda: 3 }, { l: 'hitam', n: ['Jauh di sana, sektor-sektor yang terbakar tetap hitam. Zainab memandanginya lama sekali. Tidak ada yang menyebut angkanya.', 'Far off, the burned sectors were still black. Zainab looked at them for a very long time. No one said the number.'] },
+  ],
+  '6.3-buka': [
+    { l: 'siaran', s: { sekar: 0 }, n: ['Dua benih sudah ditanam. Tapi dunia masih takut pada cahaya amber. Belum ada yang memberi tahu mereka.', 'Two seeds had been planted. But the world still feared the amber light. No one had told them.'] },
+    { n: ['Di puncak Alpen, di menara siaran Direktorat, Marsekal Adiwangsa berdiri di depan mikrofon. Tanpa tongkat. Tanpa topi. Tanpa tanda pangkat.', "High in the Alps, in the Directorate's broadcast tower, Marshal Adiwangsa stood before a microphone. No cane. No cap. No insignia of rank."] },
+    { n: ['Sekar di kolong meja kontrol. Cuma kakinya yang kelihatan.', 'Sekar was under the control desk. Only her feet were showing.'] }, { c: '6.3-01' }, { n: ['Marsekal merapikan kerahnya.', 'The Marshal straightened his collar.'] }, { c: '6.3-02' }, { s: { merah: 1 }, n: ['Lampu merah itu menyala.', 'The red light came on.'] },
+  ],
+  '6.3-tutup': [
+    { l: 'lembah', efek: ['hening'], n: ['Sore itu, dua barisan orang berjalan ke arah yang berbeda. Yang satu pulang, untuk bersiap tidur.', 'That afternoon, two lines of people walked in different directions. One went home, to get ready to sleep.'] },
+    { n: ['Yang lain ke gua-gua di kaki gunung, membawa selimut, lampu, dan bibit tanaman. Tidak ada yang melarang. Di persimpangan, mereka berpelukan.', 'The other went to caves at the foot of the mountains, with blankets, lamps, and seedlings. No one stopped them. At the crossroads, they embraced.'] },
+    { s: { bayu: 1 }, n: ['Benih ketiga: perisai jetnya.', "The third seed: his jet's shield."] }, { tombol: ['Tanam di salju', 'Plant it in the snow'] }, { a: { akar: 2.4 }, efek: ['benih3'], jeda: 2.8 },
+    { n: ['Marsekal berdiri di tepi, memandangi lembah. Jauh di bawah, satu jendela berkedip.', 'The Marshal stood at the edge, looking out over the valley. Far below, one window blinked.'] }, { s: { kedip: 1 }, a: { lampu: 6 }, efek: ['tiga'], jeda: 3.4 },
+    { n: ['Tiga kali. Lalu jendela lain. Lalu seluruh lembah. Mereka ingat namanya.', 'Three times. Then another window. Then the whole valley. They remembered his name.'] },
+  ],
+  '6.4-buka': [
+    { l: 'es', n: ['Kutub utara, malam hari. Aurora menutupi seluruh langit, terang sampai bisa membaca buku.', 'The North Pole, at night. Auroras covered the entire sky, bright enough to read by.'] },
+    { n: ['Tiga benih sudah ditanam. Tiga benang emas naik dari bumi. Tapi ujungnya belum bertemu.', 'Three seeds had been planted. Three golden threads rose from the earth. But their ends had not yet met.'] },
+    { c: '6.4-01b' }, { s: { gambar: 1 }, n: ['Sekar menggambar bumi di atas salju. Rantingnya berhenti, di satu titik kosong di atasnya.', 'Sekar drew the earth in the snow. Her twig stopped, at one empty point above it.'] }, { c: '6.4-01' },
+    { s: { cole: 150, tutup: 1 }, n: ['Bayu sudah membuka mulut. Sebuah tangan menutupinya. Tangan Cole.', "Bayu had already opened his mouth. A hand covered it. Cole's."] }, { c: '6.4-02' }, { s: { tutup: 0 }, n: ['Bayu melepaskan tangan itu.', 'Bayu pushed the hand away.'] }, { c: '6.4-03' },
+    { n: ['Cole memegang bahunya. Ia bicara pelan, jelas, tanpa satu kiasan pun.', 'Cole took him by the shoulders. He spoke slowly, clearly, without a single figure of speech.'] }, { c: '6.4-04' }, { n: ['Bayu mau bilang tidak. Ia melihat ke bawah.', 'Bayu wanted to say no. He looked down.'] }, { c: '6.4-05' },
+  ],
+  '6.4-tutup': [
+    { l: 'lautAurora', efek: ['hening', 'benih4'], n: ['Di puncak langit, menyala satu titik cahaya. Tiga benang emas menemukannya, dan menyatu. Seperti rangka payung.', 'At the very top of the sky, one point of light came on. Three golden threads found it, and joined. Like the ribs of an umbrella.'] },
+    { n: ['Menjelang pagi, Bayu mengapung di atas laut, dengan jet yang mati. Langit di atas. Langit di bawah.', 'Just before dawn, Bayu floated on the sea, in a jet with no engine. Sky above. Sky below.'] },
+    { n: ['Ia menggoyangkan sayapnya. Kiri. Kanan. Kiri.', 'He rocked his wings. Left. Right. Left.'] }, { l: 'lautAurora', s: { kedip: 1 }, efek: ['tiga'], jeda: 4.6 }, { n: ['Titik itu berkedip. Tiga kali.', 'The point of light blinked. Three times.'] },
+  ],
+  '6.5-buka': [
+    { l: 'akademi', efek: ['hening'], n: ['Malam terakhir. Di kepulauan akademi, damar berpendar lembut.', "The last night. Across the academy's islands, the damar glowed softly."] }, { s: { pipit: 1 }, n: ['Tinggal satu benih, dan satu pesawat yang bisa mengantarnya.', 'One seed was left, and one plane that could carry it.'] },
+    { a: { leleh: 3 }, n: ['Sekar meletakkan tangannya di lapisan emas itu. Lapisannya meleleh, lalu pergi. Di baliknya, debu yang sama. Tambalan yang sama. Pipit.', 'Sekar laid her hand on the layer of gold. It melted, and was gone. Beneath it was the same dust. The same patches. The Pipit.'] }, { c: '6.5-01' },
+    { n: ['Di lapangan upacara, semua orang sudah berkumpul. Ada yang membawa selimut. Ada yang membawa bantal. Seperti anak-anak yang mau berkemah.', 'On the parade field, everyone had gathered. Some brought blankets. Some brought pillows. Like children about to go camping.'] },
+    { n: ['Bayu mendatangi mereka, satu per satu. Dan bertanya.', 'Bayu went to them, one by one. And he asked.'] },
+  ],
+  '6.5-siap': [
+    { l: 'amber', s: { tangan: 1 }, efek: ['hening'], n: ['Tangan Bayu melepaskan tuas. Lalu berpindah ke saku dadanya.', "Bayu's hand let go of the stick. Then it moved to his chest pocket."] }, { c: '6.5-13' }, { l: 'amber', jeda: 9 }, { a: { retak: 3.2 }, efek: ['retak'], jeda: 3.6 },
+    { l: 'hutan', n: ['Empat ratus dua belas tahun kemudian.', 'Four hundred and twelve years later.'] }, { n: ['Hijau. Hijau di mana-mana. Basah, dan berisik oleh burung. Pipit tersangkut di dahan sebuah pohon raksasa.', 'Green. Green everywhere. Wet, and loud with birds. The Pipit was caught in the branches of a giant tree.'] },
+    { s: { bayu: 1 }, n: ['Bayu jatuh terduduk di lumut. Batuk. Lalu tertawa.', 'Bayu tumbled down onto the moss. He coughed. Then he laughed.'] }, { l: 'mata', n: ['Ia melepas kacamatanya. Dan membiarkan matahari mengenai matanya.', 'He took off his goggles. And he let the sun shine into his eyes.'] },
+    { l: 'hutan', s: { bayu: 1, mata: 1, sekar: 1 }, efek: ['retak'], n: ['Di seluruh pulau terdengar retakan kecil, seperti es di dalam gelas. Sekar terhuyung keluar dari cahaya, sambil membetulkan kacamatanya.', 'All over the island came tiny cracking sounds, like ice in a glass. Sekar stumbled out of the light, fixing her glasses.'] }, { c: '6.5-14' }, { s: { tunjuk: 1 }, n: ['Lalu ia menunjuk ke arah pantai.', 'Then she pointed toward the beach.'] },
+    { l: 'pantai', n: ['Laut sedang surut. Sebuah kapal tua tergeletak miring di pasir. KM Teratai. Orang-orang turun dari sana. Bingung. Dan hidup.', 'The tide was out. An old ship lay tilted on the sand. The Teratai. People were climbing down from it. Bewildered. And alive.'] },
+    { s: { ibu: 1 }, n: ['Di antara mereka ada seorang perempuan muda. Kedua lengannya masih setengah melingkar. Ia menatap ruang kosong di antaranya.', 'Among them was a young woman. Her arms were still half circled. She stared at the empty space between them.'] }, { c: '6.5-15' },
+    { s: { bayu: 1 }, n: ['Bayu mengulurkan foto luntur itu, dengan dua tangan. Ibunya membaca tulisannya sendiri. Lalu ia mengangkat wajah.', 'Bayu held out the faded photo, with both hands. His mother read her own handwriting. Then she looked up.'] },
+    { n: ['Radio tua di kursi Pipit berderak, dan melanjutkan lagunya. Bayu ikut bersenandung. Sampai di kata yang selalu putus itu. Kali ini, tidak putus.', "The old radio in the Pipit's seat crackled, and went on with its song. Bayu hummed along. Up to the word where it always broke off. This time, it didn't."] },
+    { efek: ['lagu'], c: '6.5-16' }, { s: { peluk: 1 }, c: '6.5-17' }, { n: ['Kedua lengan itu, yang mendekap ruang kosong selama lebih dari lima ratus tahun, akhirnya penuh.', 'Those arms, which had held an empty space for more than five hundred years, were full at last.'] },
+    { l: 'dunia', s: { ke: 0 }, n: ['Di lapangan yang sudah menjadi hutan, sebuah lampu teras masih menyala. Seorang lelaki tua terbangun di sampingnya.', 'In a field that had become a forest, a porch lamp was still burning. An old man woke up beside it.'] }, { l: 'dunia', s: { ke: 1 }, n: ['Di Kano, dua anak berlari di bawah pohon mangga.', 'In Kano, two children ran beneath a mango tree.'] },
+    { l: 'dunia', s: { ke: 2 }, n: ['Di Andes, sebuah meja panjang, dengan satu mangkuk ekstra.', 'In the Andes, a long table, with one extra bowl.'] }, { l: 'dunia', s: { ke: 3 }, n: ['Di kaki gunung, asap dapur dari keturunan mereka yang dulu menjawab tidak.', "At the foot of a mountain, kitchen smoke, from the children's children of those who had answered no."] },
+    { l: 'puncak', s: { hijau: 1, kain: 1 }, n: ['Dan di puncak langit, satu titik cahaya masih berjaga.', 'And at the top of the sky, one point of light was still keeping watch.'] }, { l: 'puncak', s: { hijau: 1, kain: 1, kedip: 1 }, efek: ['tiga'], jeda: 3.4 }, { n: ['Ia berkedip. Tiga kali. Jauh di bawah, dari sebuah pulau kecil yang hijau, sebuah lampu membalas.', 'It blinked. Three times. Far below, from a small green island, a lamp blinked back.'] },
+  ],
+  '6.5-penjaga': [
+    { l: 'puncak', s: { sepi: 1 }, efek: ['hening'], n: ['Cahaya itu lewat. Lalu berhenti, dan menunggu. Seperti dulu. Napas Bayu cepat. Lalu pelan.', "The light passed him by. Then it stopped, and waited. As it always had. Bayu's breath came fast. Then slow."] }, { c: '6.5-18' },
+    { n: ['Pipit tidak punya mesin lagi. Cahaya itu yang mengangkatnya. Melewati langit madu, sampai ke puncak payung.', 'The Pipit had no engine left. It was the light that lifted it. Past the honey sky, to the top of the umbrella.'] },
+    { l: 'puncak', s: { pipit: 1 }, n: ['Di sana, Cole menoleh. Topi rajutnya miring. Ia mengumpat, tertawa, dan menangis, sekaligus. Tidak terdengar apa-apa. Di sana tidak ada udara.', 'There, Cole turned his head. His knitted cap was crooked. He was cursing, laughing, and crying, all at once. Not a sound could be heard. There was no air up there.'] }, { efek: ['ketuk'], n: ['Bayu mengetuk kaca kokpitnya. Tiga kali.', 'Bayu knocked on the glass of his cockpit. Three times.'] },
+    { a: { hijau: 5 }, n: ['Lama sekali kemudian. Bumi abu-abu. Lalu cokelat. Lalu hijau. Titik-titik emas padam, satu per satu. Orang-orang bangun.', 'A very long time later. The earth was gray. Then brown. Then green. Golden points went out, one by one. People were waking.'] },
+    { l: 'pantai', s: { ibu: 1 }, n: ['Di sebuah pantai, seorang perempuan menengadah, dengan lengan setengah melingkar. Di puncak langit, sebuah titik berkedip. Tiga kali.', 'On a beach, a woman looked up, her arms half circled. At the top of the sky, a point of light blinked. Three times.'] }, { efek: ['tiga'], n: ['Ia mengangkat tangannya.', 'She raised her hand.'] },
+    { l: 'puncak', s: { pipit: 1, hijau: 1 }, a: { pergi: 6 }, n: ['Lalu dua titik itu bergerak. Meninggalkan bumi, yang sudah tidak membutuhkan mereka.', 'Then the two lights began to move. Leaving behind an earth that no longer needed them.'] },
+    { l: 'duniaLain', n: ['Dunia lain. Malam. Badai. Dua bulan di langit. Sebuah perahu asing sedang tenggelam. Ada nyanyian, dalam bahasa yang tidak kita kenal.', 'Another world. Night. A storm. Two moons in the sky. A strange boat was sinking. There was singing, in a language we do not know.'] }, { n: ['Dan satu sosok kecil, ketakutan.', 'And one small figure, afraid.'] },
+    { a: { tangan: 2.6 }, n: ['Kali ini, kita yang melihatnya dari bawah air. Kita yang bercahaya. Di pergelangan tangan yang terulur itu, terikat sehelai benang merah.', 'This time, we are the ones who see it from beneath the water. We are the ones who glow. Around the wrist of the hand that reaches out is a single red thread.'] },
+    { s: { tangan: 1 }, a: { cincin: 5 }, n: ['Sebuah cincin muncul di sekeliling anak itu, dan mengecil. Pelan. Sopan.', 'A ring appears around the child, and begins to shrink. Slowly. Politely.'] }, { s: { tangan: 1, cincin: 0.75 }, tombol: ['Siap?', 'Ready?'], siap: true }, { a: { terang: 3 }, n: ['Anak itu menatap ke arah kita. Ia tidak menghindar.', 'The child looks toward us. It does not turn away.'] },
   ],
 }

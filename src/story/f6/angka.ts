@@ -12,5 +12,11 @@ export const RUDAL: Record<Level, Jendela> = {
 export const TERATAI: Record<Level, { hp: number; selam: number; jatuh: number; tanya: number; kerucut: number; jeda: number; pancing: number; pembom: number; gelombang: [number, number][]; sela: number; besar: number; isi: number }> = {
   kadet: { hp: 5, selam: 3, jatuh: 14, tanya: 0.7, kerucut: 0.3, jeda: 6.5, pancing: 330, pembom: 58, gelombang: [[1, 1], [2, 1]], sela: 5, besar: 34, isi: 1 },
   pilot: { hp: 4, selam: 3, jatuh: 13, tanya: 0.9, kerucut: 0.24, jeda: 4.8, pancing: 270, pembom: 66, gelombang: [[2, 1], [2, 2]], sela: 4.6, besar: 29, isi: 1.3 },
-  ace: { hp: 4, selam: 2, jatuh: 12, tanya: 1, kerucut: 0.19, jeda: 4.8, pancing: 220, pembom: 76, gelombang: [[2, 2], [3, 1]], sela: 4.2, besar: 27, isi: 1.5 },
+  ace: { hp: 4, selam: 2, jatuh: 13, tanya: 1, kerucut: 0.19, jeda: 4.8, pancing: 220, pembom: 76, gelombang: [[2, 2], [3, 1]], sela: 4.6, besar: 30, isi: 1.5 },
+}
+/** 6.2. hp = kena, putaran = lama tiap putaran (detik), misil = jeda antar misil, senapan = [tanda, jeda] detik, garis = setengah lebar tembakan (m), tebak = seberapa jauh ia membaca belokanmu 0..1, kunci = detik sampai terkunci, sembunyi = detik di dalam jelaga sampai kuncinya lepas, jelaga = jari-jari kolom (m), balas = Zainab dari depan */
+export const HARMATTAN: Record<Level, { hp: number; putaran: [number, number, number]; misil: number; ganda: boolean; senapan: [number, number]; garis: number; tebak: number; kunci: number; sembunyi: number; jelaga: number; rantai: number }> = {
+  kadet: { hp: 5, putaran: [24, 28, 32], misil: 6.4, ganda: false, senapan: [1.7, 3], garis: 13, tebak: 0, kunci: 8, sembunyi: 0.3, jelaga: 92, rantai: 1 },
+  pilot: { hp: 4, putaran: [28, 32, 38], misil: 5, ganda: false, senapan: [1.35, 2.3], garis: 17, tebak: 0.55, kunci: 6.6, sembunyi: 0.3, jelaga: 82, rantai: 2 },
+  ace: { hp: 3, putaran: [30, 36, 44], misil: 4.6, ganda: true, senapan: [1.1, 1.8], garis: 20, tebak: 0.9, kunci: 5.8, sembunyi: 0.3, jelaga: 76, rantai: 2 },
 }

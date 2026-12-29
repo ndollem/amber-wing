@@ -1,7 +1,8 @@
 // Radio saat terbang: antrean dialog dari naskah, dua bahasa, tidak menutupi permainan. Belum bersuara (belum diputuskan), hanya bunyi klik radio.
 import { currentLang } from '../i18n'
 import { beep } from '../sound'
-import { LINES, type Code } from './naskah.gen'
+import { LINES as NASKAH, type Code } from './naskah.gen'
+import { USULAN_BARIS } from './f6/usulan'
 
 /** nama di layar dan warna tiap tokoh. Lencana huruf dipakai sampai potret tokoh disetujui */
 export const WHO: Record<string, { id: string; en: string; color: string }> = {
@@ -15,6 +16,7 @@ export const WHO: Record<string, { id: string; en: string; color: string }> = {
   PENGEJAR: { id: 'Pengejar', en: 'Pursuer', color: '#ff8a5c' }, ROSA: { id: 'Rosa', en: 'Rosa', color: '#ff9a55' },
   IBU: { id: 'Ibu', en: 'Mother', color: '#f3b27a' }, ANAK: { id: 'Anak', en: 'Child', color: '#ffd766' }, LAGU: { id: 'Lagu di radio', en: 'Song on the radio', color: '#c9b8d8' },
 }
+const LINES: Record<string, readonly [who: string, id: string, en: string]> = { ...USULAN_BARIS, ...NASKAH } // begitu barisnya masuk naskah, yang di naskah yang dipakai
 /** satu baris naskah dalam bahasa sekarang, sudah dipecah per subtitle */
 export function read(code: Code) {
   const [who, id, en] = LINES[code], lang = currentLang(), w = WHO[who] ?? { id: who, en: who, color: '#efe2c4' }

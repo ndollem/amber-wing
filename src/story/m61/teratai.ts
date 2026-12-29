@@ -41,7 +41,7 @@ export class Teratai {
   private seri = 0; private heal = 0; private aman = 0; private awal = { selamat: 0, hilang: 0, bocor: 0 }; private told = new Set<string>(); private jumlah = 0; private tembakan = 0; private lt = 0; private senggang = 0
   on: { mulai?(): void; datang?(): void; pembom?(): void; pancing?(): void; kilat?(): void; mati?(l: Lawan, n: number): void; ya?(): void; lepas?(): void; tolak?(): void; selamat?(l: Lawan | null, n: number): void; hilang?(l: Lawan): void; bom?(): void; selam?(sisa: number): void; tembak?(pertama: boolean): void; lolos?(): void; salah?(w: 'early' | 'late'): void; kena?(): void; gelombang?(n: number): void; tenang?(): void; komando?(): void; titik?(n: number): void; besar?(): void; gagal?(a: Alasan): void; selesai?(): void; ulangLatihan?(): void } = {}
   constructor(public level: Level) {
-    this.ancam.on = { tembak: () => this.on.tembak?.(this.tembakan++ === 0), lolos: () => this.on.lolos?.(), salah: s => this.on.salah?.(s), kena: () => this.sakit() }; this.reset()
+    this.ancam.on = { tembak: () => { const pertama = this.tembakan++ === 0; this.on.tembak?.(pertama) }, lolos: () => this.on.lolos?.(), salah: s => this.on.salah?.(s), kena: () => this.sakit() }; this.reset()
   }
   get tune() { return TERATAI[this.level] }
   get flying() { return this.phase !== 'gagal' && this.phase !== 'selesai' }

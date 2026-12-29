@@ -4,6 +4,13 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Misi 6.2 Harmattan
+- Zainab memburu Bayu di atas Kano yang hangus. Tidak ada cara menang: pemain bertahan tiga putaran, dari misil, senapan, lalu kunci yang dilepas dengan bersembunyi di kolom jelaga.
+- Radar sudah tidak ada. Arahnya dibaca dari kaca spion.
+- Menembak Zainab tidak dilarang, tetapi ia selalu menjawab "Tidak", dan misilnya berbelok.
+- Sektor yang dulu sengaja dibiarkan di 3.4 masih keemasan, dan Hana menyebutkannya.
+- Desain Fase 6 terpasang: Amber Wing, pengejar Direktorat, kapal selam Sekar, reruntuhan, dan pasar emas. Semua cutscene Fase 6 sekarang ada sebagai teks bergambar.
+
 ### Fase 6 dimulai: Pembuka Cermin dan misi 6.1 KM Teratai
 - Langit biru untuk pertama kalinya, dengan cincin di sekeliling matahari yang mengecil di tiap misi. Pohonnya tetap merah.
 - Pembuka 6.0 berupa cutscene teks bergambar: pemain sendiri yang membuka kokpit, angka "Musuh jatuh" miliknya rontok, dan "Diselamatkan: 0" muncul.

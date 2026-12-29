@@ -25,6 +25,7 @@ Cabang `claude/busy-galileo-j4eild`, bercabang dari `claude/magical-fermat-294xt
 - Tema langit biru: `theme: 'siang', langit: LANGIT.banda` di `makeRig`.
 
 ## Usulan untuk sesi cerita
+- **Baris baru yang diperlukan, `6.2-08b`** (Hana, hanya kalau pemain sengaja meleset di 3.4): "Sektor Karam juga masih keemasan. // Dia juga tidak sanggup, Kapten." / "Karam's sectors are still golden, too. // He couldn't do it either, Captain." Naskah menyebut ucapan ini tanpa menuliskannya. Sementara ada di `src/story/f6/usulan.ts`.
 - 6.1: pesawat komando berisi 24 orang sebagai puncak, tidak ada di naskah.
 
 ## Hasil
@@ -36,4 +37,13 @@ Alamat uji: `?misi=6.1&langsung=1&dari=0..3`. Gambar: `docs/misi/6.1.webp`.
 - Puncak: pesawat komando berisi 24 orang kehilangan keempat mesinnya, dan tiga titiknya harus dibungkus sebelum laut.
 - Jet yang mesinnya masih hidup selalu menjawab "Tidak", dan misilnya berbelok.
 
-Desain sementara: Amber Wing memakai Alap Mk II tanpa pelat, jet Direktorat memakai Alap abu, pesawat komando memakai pesawat angkut, kapal selam Sekar dari bentuk sederhana.
+Desain sudah terpasang dari `docs/pesawat/fase-6.md`. Pesawat komando memakai ulang pesawat angkut 2.2.
+
+### 6.2 Harmattan: selesai
+Alamat uji: `?misi=6.2&langsung=1&dari=0..3`. Gambar: `docs/misi/6.2.webp`.
+- Latihan: satu misil Zainab, Roll saat lampunya hijau. Diulang sampai berhasil.
+- Tiga putaran dengan tiga cara menyerang: misil (Roll), senapan (tinggalkan garis merah; di Pilot dan Ace ia membaca belokanmu), dan mengunci (sembunyi di kolom jelaga, yang buyar sesudah dipakai).
+- Tanpa radar: arah Zainab dibaca dari kaca spion, namanya di tepi layar, dan lampunya. Di atas jelaga ia mengunci dua kali lebih cepat.
+- Misil damar ke Zainab boleh ditembakkan. Ia menjawab "Tidak", dan misilnya berbelok. Bintangnya hilang.
+- Akhir: kunci terakhir tidak bisa dihindari, kamera pindah ke jet Zainab, lalu Hana bicara. Pasar yang masih utuh diperlihatkan sebelum penutup.
+- Pilihan 3.4 dibaca: sektor yang dulu dibiarkan tetap keemasan di dunia, dan Hana menyebutkannya.
