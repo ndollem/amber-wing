@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Misi 4.4: gambar tokoh dari CX dibetulkan (jam Cole di kiri, pesawat di tengah gambar Sekar, garis serangan di peta, kain merah Bayu) lalu digerakkan. Menunggu persetujuan.
 - Gambar CX untuk benda, orang, dan ruangan (halaman 3 dan 4) dibetulkan (sebelas anak, tangan Zainab, kotak penerjemah Bayu, sendok kayu, celemek Sekar) dan menggantikan panel 3D di 4.5 dan 4.6. Panel 3D yang tersisa hanya pesawat, langit, dan pemandangan luas. Belum disetujui.
 - Gambar CX untuk benda, orang, dan ruangan (halaman 1 dan 2) dibetulkan dan menggantikan panel 3D di 4.2, 4.3, 4.4, dan sebagian 4.5. Pantulan Marsekal di 4.3 didekatkan. Belum disetujui.
 - Misi 4.3, panel kokpit berhadapan: pilot Cermin kembali berhelm kaca emas, samar di balik pantulan awan, dan telapaknya melambai lalu menempel di kaca (pilihan pemilik game).
