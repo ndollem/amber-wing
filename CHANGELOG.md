@@ -4,6 +4,13 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Misi 4.6 Fajar: Fase 4 lengkap
+- Lembah berteras di Andes. Pipit menembus tembakan penjaga untuk memberi peringatan, lalu Rajawali Damar mengantar penduduk.
+- Tiga perjalanan yang berbeda: yang pertama tenang, yang kedua melawan angin lembah bersama Cole, yang ketiga bermuatan penuh ke tempat tinggi. Perjalanan keempat keluar dari lembah.
+- Mendarat tegak: geser ke tengah lapangan dengan jempol kiri, ketinggiannya turun sendiri.
+- Hitungan mundur besar di kiri atas. Cahaya putihnya datang tanpa suara; bunyinya menyusul.
+- Rajawali Damar masuk Hanggar. Layar "Akhir Fase 4".
+
 ### Misi 4.5 Tanpa Cincin
 - Lari malam dengan Pipit tua, lewat ngarai merah Australia sampai ke pantai. Tidak ada senjata dan tidak ada cincin: hanya lampu, nada, dan kaca spion.
 - Tiap pengejar punya cara menyerah sendiri: Cole dibutakan debu, Mateo tidak muat di celah sempit, dan Zainab kehabisan bahan bakar.
