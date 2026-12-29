@@ -693,3 +693,39 @@ Islandia, sungai lava di antara es, siang berawan amber. Pesawat: Alap Damar, ta
 **Radar:** satu titik tiap 5,2 detik burner, paling banyak 12. Tidak ada teks yang menjelaskannya; hanya Hana yang menghitung (4.1-10).
 
 Alamat uji: `?misi=4.1&langsung=1&dari=1` (2 = celah es, 3 = lari terakhir). Bekukan gambar: `&jarak=9000`, `&tarikan=0.7&sesudah=4000`, `&latih=2&detik=1`, `&hilang=1&pilot=lawan`, `&akhir=2`.
+
+## Fase 5
+Angka per tingkat ada di `src/story/fase5/tingkat.ts`, bukan di `difficulty.ts`, supaya tidak berebut baris dengan sesi lain. Pilot ujinya terpisah: `node tools/uji-fase5.mjs [5.1 ...]`. Teks layarnya di `src/story/fase5/teks.ts`, papan dan tombol bersamanya di `src/story/fase5/alat.ts`.
+
+### 5.1 Di Bawah Es
+Retakan es 7,2 km yang dipakai dua kali: turun pelan, lalu keluar melawan waktu. Pesawat: Camar kutub. Aturan di `src/story/m51/es.ts`, dunia di `retakan.ts`.
+
+| | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Senggolan sampai jatuh, detik sampai pulih satu | 5, 8 | 4, 11 | 3, 15 |
+| Laju turun, keluar (m/detik) | 94, 108 | 104, 130 | 106, 134 |
+| Waktu keluar: modal, tambahan tiap suar (detik) | 41, 9,5 | 25, 9,2 | 19, 8,8 |
+| Lebar celah wajib miring (m) | 24, miring sendiri kalau lupa | 21 | 18,5 |
+| Tanda sebelum runtuh (detik) | 2,9 | 1,9 | 1,55 |
+| Lingkaran di atas inti: jari-jari (m), lama ditahan (detik) | 19, 3 | 15, 3,6 | 12, 4,2 |
+
+- **Latihan** tiga langkah: berbelok, Miring, dan memasang suar pertama. Bisa dilewati, dan bisa diulang dari lembar misi.
+- **Suar** (tombol Flare): lima tiang di jalan turun. Yang terpasang menambah waktu saat dilewati lagi waktu keluar, dan menjadi titik ulang sesudah jatuh. Terlewat bukan kegagalan.
+- **Hewan kecil** membuka mata sekali, detik 2,1 sampai 5,1 adegannya. Bisa dilewati.
+- **Mengangkat inti**: geser pesawat ke dalam lingkaran dan tahan, sambil didorong angin yang berputar.
+- **Runtuhan** (`RUNTUH`), sembilan buah: es jatuh (pilih sisi), pilar tumbang (lewat atas), lengkung es melorot (lewat bawah), dinding runtuh (sisi yang tersisa). Penandanya menempel di bendanya; Ace tanpa penunjuk sisi aman.
+- **Mulut retakan** menutup di ujung dan hanya muat kalau miring. Di Pilot dan Ace, tidak miring berarti jatuh.
+- **Terbang tinggi** tidak bisa: di atas 98 m angin kutub menekan turun dan merusak, dan es yang jatuh lebih tinggi dari itu.
+- **Gagal**: waktu habis, atau jatuh tiga kali. Tiap kali kehabisan waktu, percobaan berikutnya mendapat 6 detik lagi (paling banyak 24).
+- **Bintang**: sisa waktu lebih dari 15 detik; semua suar terpasang tanpa jatuh.
+
+| Pilot uji (tamat, rata-rata gagal) | Kadet | Pilot | Ace |
+|---|---|---|---|
+| Rapi | 8/8, 0 | 8/8, 0 | 8/8, 0 |
+| Biasa: 0,14 detik terlambat | 8/8, 0 | 8/8, 0 | 8/8, 0,1 |
+| Jempol: 0,28 detik terlambat | 8/8, 0,1 | 7/8, 0,9 | 0/8 |
+| Kikuk: 0,42 detik terlambat | 6/8, 2,1 | 0/8 | 0/8 |
+| Tidak miring | 8/8, tanpa bintang bersih | 0/8 | 0/8 |
+| Terbang tinggi, atau diam | 0/8 | 0/8 | 0/8 |
+
+Alamat uji: `?misi=5.1&langsung=1&dari=1` (1 = ruang inti, 2 = keluar). `&turun=3500`, `&hewan=3`, `&angkat=2`, `&keluar=1500`, `&runtuh=pilar&rt=1.5`, `&latih=2`, atau `&akhir=1` membekukan gambar.

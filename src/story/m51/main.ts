@@ -3,7 +3,8 @@ import * as THREE from 'three'
 import { level as savedLevel } from '../../difficulty'
 import type { Input } from '../../flight'
 import { t, type Key } from '../../i18n'
-import { CAMAR_ANGKAT, gerakCamar } from '../../pesawat/fase3/camar'
+import { gerakCamar } from '../../pesawat/fase3/camar'
+import { CAMAR_KUTUB } from '../../pesawat/fase5/antartika'
 import { beep, boom, buzz, flareSound, flyby, hurtSound, startMusic, water } from '../../sound'
 import { $ } from '../../stage'
 import { smooth } from '../../world'
@@ -23,9 +24,9 @@ export function load(host: MissionHost): MissionStage | null {
   const { radio, signal } = host, q = new URLSearchParams(location.search), num = (k: string, d: number) => Number(q.get(k) ?? d)
   let mode: 'latar' | 'main' = 'latar', out = 0, bank = false, brake = false, gemuruh = 0, gelapT = 0, tambahT = 0, tambahN = 0, auto: ReturnType<typeof makePilot> | null = null, kedip = 0
   const run = new Es(savedLevel()), dingin = new PipitEngine()
-  const rig = makeRig(host, { shape: retakan, bare: () => true, skin: CAMAR_ANGKAT, size: BESAR, theme: 'petang', tight: true, pantul: 0.42, medan: MEDAN, flight: () => run.f, canRoll: () => mode === 'main' && run.flying && run.phase !== 'angkat' && run.tilt < 0.3, flare: () => suar() })
+  const rig = makeRig(host, { shape: retakan, bare: () => true, skin: CAMAR_KUTUB, size: BESAR, theme: 'petang', tight: true, pantul: 0.42, medan: MEDAN, flight: () => run.f, canRoll: () => mode === 'main' && run.flying && run.phase !== 'angkat' && run.tilt < 0.3, flare: () => suar() })
   if (!rig) return null
-  const { scene, uniforms, jet, fx, input, msg, say, camera } = rig, view = makeEs(scene, uniforms, fx), team = TEAM.map(k => ({ j: kawan(scene, uniforms, k), lat: 0 })), camar = gerakCamar(jet.group), alat = makeAlat(host, 'ms-es'), cermin = makeMirror(scene, uniforms, [scene.children[0]]); camar.set(0.4, 1); inMirror(jet.group); void cermin
+  const { scene, uniforms, jet, fx, input, msg, say, camera } = rig, view = makeEs(scene, uniforms, fx), team = TEAM.map(k => ({ j: kawan(scene, uniforms, k), lat: 0 })), camar = gerakCamar(jet.group), alat = makeAlat(host, 'ms-es'), cermin = makeMirror(scene, uniforms, [scene.children[0]]); camar.set(0.4, 1); const cakar = jet.group.userData.gerak as Record<'uCakar' | 'uInti' | 'uTua', { value: number }>; inMirror(jet.group); void cermin
   const p = new THREE.Vector3(), v = new THREE.Vector3(), eul = new THREE.Euler(0, 0, 0, 'YXZ'), hud = $('ms-hud'), tanda = alat.penanda(8)
   for (const k of ['b-suar', 'b-rem', 'b-miring']) alat.kelas(k, true); alat.namai('flare', 'btn.flare', 'btn.suar')
   alat.tahan('bank', 'KeyA', on => { bank = on }); alat.tahan('brake', 'KeyS', on => { if (on && !brake) beep(240, 0.12, 0.025, 170); brake = on })
@@ -66,6 +67,7 @@ export function load(host: MissionHost): MissionStage | null {
     run.step(dt, inp); rig!.pose(dt); jet.group.visible = run.phase !== 'jatuh' || run.t < 1; if (run.tilt > 0.01) jet.group.rotation.z += run.tilt * 1.4; jet.trail.visible = false; rig!.tick(dt); view.step(run, dt, T); regu(dt)
     if (run.phase === 'selesai' && run.t < 1.6) for (let i = 0; i < 4; i++) { const a = at(MULUT.s - 40 - Math.random() * 60, (Math.random() - 0.5) * 220); fx.snow(a.x, 230 + Math.random() * 130, a.z, (Math.random() - 0.5) * 60, (Math.random() - 0.5) * 60, 26) }
     camar.ikuti(run.phase === 'angkat' ? 1 : run.phase === 'balik' ? 1 - smooth(0.4, 2.2, run.t) : 0.4 * run.slow, 1, dt)
+    const bawa = run.arah < 0 || (run.phase === 'balik' && run.t > 1.3); cakar.uInti.value = bawa ? 1 : 0; cakar.uTua.value = bawa ? 1 : 0; cakar.uCakar.value += ((bawa ? 1 : 0) - cakar.uCakar.value) * Math.min(1, dt * 7)
     if (run.phase === 'hewan') { const buka = smooth(2.1, 2.7, run.t) * (1 - smooth(4.2, 5.1, run.t)); view.mata.value = buka; if (buka > 0.5 && kedip === 0) { kedip = 1; beep(1240, 0.5, 0.012, 1180) } } else { view.mata.value = 0; kedip = 0 }
     // makin dalam makin gelap dan makin sunyi
     const terang = run.phase === 'hewan' ? 0.85 : 0.34 + 0.66 * smooth(1500, 120, run.s); uniforms.uClear.value += (terang - uniforms.uClear.value) * Math.min(1, dt * 2)
@@ -75,7 +77,7 @@ export function load(host: MissionHost): MissionStage | null {
     if (out < 0 && (out += dt) >= 0) { out = 0; radio.clear(); hud.classList.remove('on'); host.fail(0, run.phase === 'habis' ? 'm51.habis' : 'm36.tiga', run.checkpoint ? (`m51.a${run.checkpoint}` as Key) : undefined) }
     else if (out > 0 && (out += dt) > AKHIR) { out = 0; host.win({ time: run.time, stars: [true, run.jam > 15, run.suar.every(Boolean) && run.jatuh === 0] }) }
   }
-  function kameraHewan() { const g = view.hewan, k = smooth(0, LAMA_HEWAN, run.t), a = g.rotation.y + 2.62 - 0.5 * k, R = 40 - 15 * k; camera.position.set(g.position.x + Math.sin(a) * R * -1, g.position.y + 12 - 3 * k, g.position.z + Math.cos(a) * R * -1); p.set(-5, 5, 3).applyAxisAngle(v.set(0, 1, 0), g.rotation.y).add(g.position); camera.lookAt(p); camera.fov = 40; rig!.lens(); rig!.reticle(false) }
+  function kameraHewan() { const g = view.hewan, k = smooth(0, LAMA_HEWAN, run.t), a = g.rotation.y; v.set(-13 - 6 * k, 13 - 4 * k, -36 + 13 * k).applyAxisAngle(p.set(0, 1, 0), a).add(g.position); camera.position.copy(v); p.set(-4.5, 4.5, -1).applyAxisAngle(v.set(0, 1, 0), a).add(g.position); camera.lookAt(p); camera.fov = 40; rig!.lens(); rig!.reticle(false) }
   function draw() {
     const on = mode === 'main', live = on && run.flying, { f } = run, film = on && (run.phase === 'hewan' || run.phase === 'selesai')
     if (on && run.phase === 'hewan') kameraHewan()

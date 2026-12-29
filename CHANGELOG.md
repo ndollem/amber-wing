@@ -4,6 +4,12 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Misi 5.1 Di Bawah Es: Fase 5 dibuka
+- Turun pelan ke retakan es di Antartika dengan Camar kutub sambil memasang lima suar, mengangkat inti tua dari ruang di dasarnya, lalu keluar melawan waktu lewat jalan yang sama yang sekarang runtuh.
+- Empat jenis runtuhan dengan cara menghindar yang berbeda, dan mulut retakan yang menutup dan wajib miring.
+- Hutan hijau di dalam es, dan hewan kecil yang membuka matanya.
+- Tema warna baru: naik ke angkasa (5.3), dan langit biru yang menyebar seperti tinta (5.4). Birunya belum tampil di mana pun.
+
 ### Desain Fase 6
 - Semua benda untuk misi 6.1 sampai 6.5 dan kedua akhir cerita (`docs/pesawat/fase-6.md`, `npm run fase6`). Berisi spoiler.
 
