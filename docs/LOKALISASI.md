@@ -56,5 +56,7 @@ Narator bahasa Inggris (suara A) sudah terpasang di 21 cutscene Fase 1 dan 2, da
   2. Sebelum tiap ucapan asing terdengar bunyi alat penerjemah: satu klik dan dengung tipis, sekitar 0,3 detik, selalu sama. Ucapan Bayu dan Sekar tidak memakainya.
   3. Nama bahasanya tampil kecil di subtitle, misalnya "Zainab · Hausa".
   4. Di tenda 3.1, narator membacakan terjemahan mesin yang kacau dengan suara datar, sesudah kalimat Cole yang benar. Dalam bahasa Inggris pun kalimatnya ikut kacau, supaya pemain asing merasakan salah paham yang sama.
+- **Pengecualian di 6.0:** "Bu bir soru" diucapkan narator, karena salah pahamnya bergantung pada bunyi "soru" dan "sorun".
+- **"Baju" dan "Bayu":** di 6.1 dibaca dengan huruf J. Di akhir "Siap", ibunya mengucapkan "Bayu" walau subtitlenya "Baju", karena ejaan lama J dibaca Y.
 - Setiap ucapan asing **yang ditampilkan** wajib diperiksa penutur asli. Yang pasti tampil: Turki di 4.4, dan kata "siap" dalam berbagai bahasa di 6.3.
 - **Salah terjemah yang disengaja di 4.4.** Dr. Leyla berkata "bu bir soru" (itu sebuah pertanyaan). Kalimat Turkinya **ditampilkan di layar**, dan di bawahnya terjemahan alat yang salah: "masalah" ("sorun"). **Jangan dibetulkan.** Pemain yang memperhatikan bisa menemukannya sendiri. Kebenarannya dibuka di pembuka Fase 6.
