@@ -1,0 +1,253 @@
+{
+ "tembok": {
+  "baris": [
+   {
+    "panel": [
+     "B1a"
+    ],
+    "mulai": 0.0,
+    "selesai": 4.25,
+    "id": "Bayu memilih Tembok Besar. Togar dan anak buahnya selamat.",
+    "en": "Bayu chose the Great Wall. Togar and his crew were saved."
+   },
+   {
+    "panel": [
+     "B1a"
+    ],
+    "mulai": 5.54,
+    "selesai": 12.17,
+    "id": "Di air terjun, Kapten Laras menghitung penumpangnya sampai selesai. Dua ratus tiga. Lengkap.",
+    "en": "At the falls, Captain Laras finished counting her passengers. Two hundred and three. All there."
+   },
+   {
+    "panel": [
+     "B1a"
+    ],
+    "mulai": 13.27,
+    "selesai": 17.7,
+    "id": "Kabut di sekelilingnya berubah keemasan. Lalu radionya mendesis.",
+    "en": "The mist around her turned golden. Then her radio turned to static."
+   },
+   {
+    "panel": [
+     "B2a"
+    ],
+    "mulai": 19.25,
+    "selesai": 24.2,
+    "id": "Menjelang pagi, hujan tipis. Bayu sendirian di geladak.",
+    "en": "Just before morning, a thin rain fell. Bayu was alone on the deck."
+   },
+   {
+    "panel": [
+     "B2a"
+    ],
+    "mulai": 25.28,
+    "selesai": 31.66,
+    "id": "Ia melepas topi barunya, dan memakai yang tua, yang selama ini disimpan Sekar.",
+    "en": "He took off his new hat, and put on the old one, the one Sekar had been keeping."
+   },
+   {
+    "panel": [
+     "B2a"
+    ],
+    "mulai": 32.52,
+    "selesai": 33.34,
+    "id": "Sebentar saja.",
+    "en": "Just for a while."
+   },
+   {
+    "panel": [
+     "B2b"
+    ],
+    "mulai": 34.53,
+    "selesai": 42.07,
+    "id": "Cole datang, tanpa bicara. Ia melepas topi rajut Mateo, dan memasangkannya di atas topi Bayu.",
+    "en": "Cole came, without a word. He took off Mateo's knitted cap, and set it on top of Bayu's hat."
+   },
+   {
+    "panel": [
+     "B2b"
+    ],
+    "mulai": 42.98,
+    "selesai": 48.51,
+    "id": "Dua topi, di satu kepala. Konyol sekali. Mereka tetap berdiri di situ.",
+    "en": "Two hats, on one head. It looked ridiculous. They stayed there anyway."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 49.68,
+    "selesai": 51.91,
+    "id": "Lama kemudian, Bayu bicara.",
+    "en": "After a long time, Bayu spoke."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 52.98,
+    "selesai": 56.41,
+    "id": "\"Mereka nggak marah, Cole. Dua-duanya nggak marah.\"",
+    "en": "\"They weren't angry, Cole. Neither of them was.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 57.34,
+    "selesai": 58.45,
+    "id": "\"Itu yang bikin susah.\"",
+    "en": "\"That's what makes it hard.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 59.82,
+    "selesai": 61.43,
+    "id": "Cole menatap laut yang sama.",
+    "en": "Cole looked out at the same sea."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 62.52,
+    "selesai": 62.87,
+    "id": "\"Iya. Aku tahu.\"",
+    "en": "\"Yeah. I know.\""
+   }
+  ]
+ },
+ "terjun": {
+  "baris": [
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 0.88,
+    "selesai": 6.84,
+    "id": "Bayu memilih air terjun. Kapten Laras dan dua ratus tiga penumpangnya selamat.",
+    "en": "Bayu chose the falls. Captain Laras and her two hundred and three passengers were saved."
+   },
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 7.8,
+    "selesai": 14.58,
+    "id": "Di Tembok Besar, cahaya keemasan naik dari pos ke pos. Togar masih sempat bercanda di radio.",
+    "en": "On the Great Wall, golden light rose from post to post. Togar was still joking over the radio."
+   },
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 15.37,
+    "selesai": 17.27,
+    "id": "Katanya, ia tidak takut.",
+    "en": "He said he wasn't scared."
+   },
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 18.19,
+    "selesai": 20.44,
+    "id": "Lalu radionya mendesis.",
+    "en": "Then his radio turned to static."
+   },
+   {
+    "panel": [
+     "B2a"
+    ],
+    "mulai": 21.79,
+    "selesai": 26.74,
+    "id": "Menjelang pagi, hujan tipis. Bayu sendirian di geladak.",
+    "en": "Just before morning, a thin rain fell. Bayu was alone on the deck."
+   },
+   {
+    "panel": [
+     "B2a"
+    ],
+    "mulai": 27.82,
+    "selesai": 34.2,
+    "id": "Ia melepas topi barunya, dan memakai yang tua, yang selama ini disimpan Sekar.",
+    "en": "He took off his new hat, and put on the old one, the one Sekar had been keeping."
+   },
+   {
+    "panel": [
+     "B2a"
+    ],
+    "mulai": 35.06,
+    "selesai": 35.88,
+    "id": "Sebentar saja.",
+    "en": "Just for a while."
+   },
+   {
+    "panel": [
+     "B2b"
+    ],
+    "mulai": 37.07,
+    "selesai": 44.61,
+    "id": "Cole datang, tanpa bicara. Ia melepas topi rajut Mateo, dan memasangkannya di atas topi Bayu.",
+    "en": "Cole came, without a word. He took off Mateo's knitted cap, and set it on top of Bayu's hat."
+   },
+   {
+    "panel": [
+     "B2b"
+    ],
+    "mulai": 45.52,
+    "selesai": 51.05,
+    "id": "Dua topi, di satu kepala. Konyol sekali. Mereka tetap berdiri di situ.",
+    "en": "Two hats, on one head. It looked ridiculous. They stayed there anyway."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 52.21,
+    "selesai": 54.45,
+    "id": "Lama kemudian, Bayu bicara.",
+    "en": "After a long time, Bayu spoke."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 55.52,
+    "selesai": 58.95,
+    "id": "\"Mereka nggak marah, Cole. Dua-duanya nggak marah.\"",
+    "en": "\"They weren't angry, Cole. Neither of them was.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 59.87,
+    "selesai": 60.98,
+    "id": "\"Itu yang bikin susah.\"",
+    "en": "\"That's what makes it hard.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 62.35,
+    "selesai": 63.96,
+    "id": "Cole menatap laut yang sama.",
+    "en": "Cole looked out at the same sea."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 65.06,
+    "selesai": 65.4,
+    "id": "\"Iya. Aku tahu.\"",
+    "en": "\"Yeah. I know.\""
+   }
+  ]
+ }
+}
