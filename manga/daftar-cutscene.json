@@ -21471,7 +21471,7 @@
      ]
     },
     {
-     "kode": "E6b",
+     "kode": "B6b",
      "mulai": 87.61,
      "selesai": 89.58,
      "subtitle": [
@@ -21513,11 +21513,23 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-4/4.3/lapisan/B6-L-depan.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-4/4.3/lapisan/B6-L-getar.png",
      "ada": true
     },
     {
+     "berkas": "manga/fase-4/4.3/lapisan/B6-L-kaki.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-4/4.3/lapisan/B6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/B6-L-padam.png",
      "ada": true
     },
     {
@@ -21677,19 +21689,7 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-4/4.3/lapisan/E6-L-bayang.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-4/4.3/lapisan/E6-L-depan.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-4/4.3/lapisan/E6-L-diam.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-4/4.3/lapisan/E6-L-kosong.png",
      "ada": true
     },
     {
@@ -22167,11 +22167,15 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-4/4.4/lapisan/D7-L-latar.png",
+     "berkas": "manga/fase-4/4.4/lapisan/D7-L-antara.png",
      "ada": true
     },
     {
-     "berkas": "manga/fase-4/4.4/lapisan/D7-L-z1.png",
+     "berkas": "manga/fase-4/4.4/lapisan/D7-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.4/lapisan/D7-L-latar.png",
      "ada": true
     },
     {
@@ -22316,10 +22320,6 @@
     },
     {
      "berkas": "manga/fase-4/4.4/lapisan/peta-D7-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-4/4.4/lapisan/peta-D7-L-z1.png",
      "ada": true
     }
    ]
@@ -22573,20 +22573,13 @@
     {
      "kode": "F5",
      "mulai": 88.71,
-     "selesai": 91.41,
+     "selesai": 92.5,
      "subtitle": [
       {
        "mulai": 88.86,
        "id": "Solheim berdiri, dan memotongnya.",
        "en": "Solheim rose, and cut her off."
-      }
-     ]
-    },
-    {
-     "kode": "E4c",
-     "mulai": 91.41,
-     "selesai": 94.09,
-     "subtitle": [
+      },
       {
        "mulai": 91.56,
        "id": "\"Terima kasih, Letnan. Bawa dia.\"",
@@ -22596,9 +22589,14 @@
     },
     {
      "kode": "F6",
-     "mulai": 94.09,
+     "mulai": 92.5,
      "selesai": 97.0,
      "subtitle": [
+      {
+       "mulai": 92.5,
+       "id": "\"Terima kasih, Letnan. Bawa dia.\"",
+       "en": "\"Thank you, Lieutenant. Take him away.\""
+      },
       {
        "mulai": 94.34,
        "id": "Pengawal memegang lengan Bayu. Di depan Marsekal, ia berhenti.",
@@ -22657,11 +22655,27 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-4/4.4/lapisan/C4-L-debu.png",
+     "berkas": "manga/fase-4/4.4/lapisan/C4-L-batu0.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.4/lapisan/C4-L-batu1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.4/lapisan/C4-L-batu2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.4/lapisan/C4-L-batu3.png",
      "ada": true
     },
     {
      "berkas": "manga/fase-4/4.4/lapisan/C4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.4/lapisan/C4-L-tongkat.png",
      "ada": true
     },
     {
@@ -23599,6 +23613,10 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-4/4.5/lapisan/D1-L-tangan.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-4/4.5/lapisan/D2-L-antara.png",
      "ada": true
     },
@@ -23616,6 +23634,10 @@
     },
     {
      "berkas": "manga/fase-4/4.5/lapisan/D3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/D3-L-tudung.png",
      "ada": true
     },
     {
@@ -23656,6 +23678,10 @@
     },
     {
      "berkas": "manga/fase-4/4.5/lapisan/D7-L-z1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/D8-L-jempol.png",
      "ada": true
     },
     {
@@ -23775,10 +23801,6 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-4/4.5/lapisan/peta-D3-L-latar.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-4/4.5/lapisan/peta-D4-L-antara.png",
      "ada": true
     },
@@ -23816,10 +23838,6 @@
     },
     {
      "berkas": "manga/fase-4/4.5/lapisan/peta-D7-L-z1.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-4/4.5/lapisan/peta-D8-L-latar.png",
      "ada": true
     },
     {
