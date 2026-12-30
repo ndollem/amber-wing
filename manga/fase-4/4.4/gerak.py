@@ -67,8 +67,13 @@ def kertas_():
                 K += [(round(u, 3), dict(a=1, lengkung='lurus', **g(u))), (round(u + .002, 3), dict(a=0, lengkung='lurus', **g(u)))]
             out.append(Lp(f'k{i}{j}', 0, kunci=kt(*K)))
     return out
+def misil_():
+    """hidung misil, ekornya, dan lintasannya satu garis lurus ke titik temu dengan jet Leyla; jetnya sendiri terbang searah hidungnya"""
+    x0, y0, x1, _ = C.letak['langit'][1]; g_ = (936 - (x1 - x0)) // 2; HAL = lambda x, y: np.array((x0 - g_ + x, y0 + y), float); T_ = A['T4']; hidung = HAL(410, 236); temu = HAL(556, 214) + (50, -9); arah = np.array((-np.cos(np.radians(14)), -np.sin(np.radians(14)))); mulai = 1.75; laju = 300.
+    p = lambda t: temu - arah * laju * (T_ - .04 - t) - hidung; q = [(0, 0), (mulai - .01, 0), (mulai, 1), (T_ - .03, 1), (T_ - .02, 0), (T_ + .1, 0)]
+    return [Lp('misil', 0, piv=tuple(hidung), kunci=kt(*[(round(t, 3), dict(x=round(float(p(t)[0]), 1), y=round(float(p(t)[1]), 1), s=.46, r=23.2, a=a, lengkung='lurus')) for t, a in q])), Lp('pesawat', 0, kunci=kt((0, dict(x=-300, y=40)), (T_, dict(x=50, y=-9, lengkung='lurus'))))]
 H = {'T1': menyala('T1', 99, .1)[:1], 'T1b': menyala('T1b', .55, .52), 'T1c': menyala('T1c', -9, .1), 
- 'T4': [Lt(mundur=S0), mengambang('T4', 'kiri', 3.4, 4, -10, .8), mengambang('T4', 'kanan', 3.0, 4, 12, .8), Lp('pesawat', 0, kunci=kt((0, dict(x=-300, y=60)), (A['T4'], dict(x=50, y=-10, lengkung='lurus')))), Lp('misil', 0, kunci=kt((0, dict(x=700, y=90, s=.35)), (2.1, dict(x=560, y=70, s=.35, lengkung='lurus')), (A['T4'] - .1, dict(x=60, y=-6, s=.35, lengkung='lurus')), (A['T4'], dict(x=50, y=-8, s=.35, lengkung='lurus'))))],
+ 'T4': [Lt(mundur=S0), mengambang('T4', 'kiri', 3.4, 4, -10, .8), mengambang('T4', 'kanan', 3.0, 4, 12, .8), *misil_()],
  'T5': kertas_()}
 # ---------- panel benda dari CX ----------
 g_ = Benda(C); H |= {'C1': g_.C1('C1'), 'C2': g_.C2('C2'), 'C3': g_.C3('C3'), 'C3b': g_.C3('C3b'), 'C4': g_.C4('C4')}
