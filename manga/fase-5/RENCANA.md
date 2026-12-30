@@ -18,9 +18,9 @@ Aturan: orang, benda, dan ruangan dari CX; hanya jet, langit, dan bentang alam d
 | 6.1 pembuka, tengah, penutup | 27 (3 gambar) | bumi, Laut Banda, kapal selam, Amber Wing, matahari, jet mati, tangkapan amber, KM Teratai, akar emas, benang | tulisan manifes, balik foto (1.2) |
 | 6.2 pembuka, penutup | 20 (2 gambar) | tanah hangus, jet berdebu, bidikan mengunci, jet Hana, petak emas, sektor hitam | denyut di dada |
 | 6.3 pembuka, tengah, penutup | 28 (3 gambar) | menara di Alpen, jet menyerang lalu menjaga, jet Bayu lewat, bumi, jendela lembah berkedip | rumah di bukit (2.3), Leyla (4.4) |
-| 6.4 pembuka, penutup | 17 (2 gambar) | aurora, dua jet, tiga benang, benih dilempar, titik cahaya, jet di laut | hutan es dan hewan (5.1) |
-| 6.5 pembuka dan babak | 21 (`pipit`, `siap`, `cahaya` 1 dan 2) | bumi malam, kepulauan berpendar, Amber Wing di pantai | |
-| 6.5 akhir "Siap" | 26 (3 gambar) | Pipit di pohon raksasa, KM Teratai di pasir, naik ke orbit, pulau kecil | retakan amber |
+| 6.4 pembuka, penutup | 16 (2 gambar) | aurora, dua jet, tiga benang, benih dilempar, titik cahaya, jet di laut | hutan es dan hewan (5.1) |
+| 6.5 pembuka dan babak | 20 (`pipit`, `siap`, `cahaya` 1 dan 2) | bumi malam, kepulauan berpendar, Amber Wing di pantai | |
+| 6.5 akhir "Siap" | 25 (3 gambar) | Pipit di pohon raksasa, KM Teratai di pasir, naik ke orbit, pulau kecil | retakan amber |
 | 6.5 akhir "Penjaga" | 6 (`cahaya` 3 sampai 8) | Pipit terangkat, payung, bumi berputar warna, dua titik pergi, dunia lain, perahu asing | cincin, tombol "Siap?" |
 
 **Jumlah gambar CX:** Fase 5 = 10 halaman + 1 lembar acuan = **11**. Fase 6 = 22 halaman + 2 lembar acuan = **24**.
