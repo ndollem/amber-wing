@@ -1,6 +1,6 @@
 Amber Wing, misi 5.1 "Di Bawah Es": 2 halaman manga dinamis, 21 panel.
 
-BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+BRANCH: codex/manga. Gabungkan dulu tepat commit yang tertulis untuk pekerjaan ini di antrean-cx/antrean.json (branch claude/antrean-cx-lersdx), bukan ujung branch lain.
 Kalau push ditolak karena sesi lain sudah lebih dulu, gabungkan origin/codex/manga lalu push lagi. Jangan force push. Jangan menyentuh folder misi lain.
 
 GAMBAR 1: manga/fase-5/5.1/halaman-tepi-prompt.txt -> manga/fase-5/5.1/halaman-tepi.png
