@@ -24890,15 +24890,13 @@
    ]
   },
   "4.6-tutup": {
-   "siap": false,
+   "siap": true,
    "gambar_lengkap": true,
    "audio_lengkap": true,
    "gerak": "manga/fase-4/4.6/gerak-tutup.json",
    "waktu_dari_suara": true,
    "lama": 130.8,
-   "catatan": [
-    "belum disetujui pemilik game"
-   ],
+   "catatan": [],
    "audio": [
     {
      "berkas": "manga/fase-4/4.6/vo/penutup.mp3",
