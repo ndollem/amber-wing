@@ -80,6 +80,15 @@
       "selesai": "2026-12-30T16:44:21+07:00",
       "gambar_dibuat": 1,
       "catatan": ""
+    },
+    {
+      "id": "acuan-fase-5",
+      "jalan": "38d0a31f01e55561",
+      "status": "dikerjakan",
+      "mulai": "2026-12-30T17:07:55+07:00",
+      "selesai": null,
+      "gambar_dibuat": null,
+      "catatan": ""
     }
   ]
 }
