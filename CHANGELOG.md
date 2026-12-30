@@ -4,6 +4,9 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Penutup 4.6 bergerak
+- Penutup 4.6 terpasang di halaman Fase 4, dalam dua bahasa. Semua cutscene Fase 4 sekarang bergerak.
+
 ### Cutscene Fase 4 dan halaman ketiga
 - Terpasang: penutup 3.4 yang baru, serta semua cutscene 4.2 sampai 4.5 dan pembuka 4.6, dalam dua bahasa. Penutup 4.6 masih teks.
 - Fase 4 pindah ke halamannya sendiri, karena bersama Fase 3 ukurannya melewati batas. Tombol antarhalaman membawa bintang, waktu terbaik, tingkat, bahasa, dan pilihan 3.4.

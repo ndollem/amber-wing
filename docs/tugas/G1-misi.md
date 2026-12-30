@@ -745,3 +745,6 @@ Dari cabang manga, commit 05d7aee. Terpasang: 3.4 penutup (baru), 4.2 sampai 4.5
 **Suara Inggris.** Rekaman 4.2 penutup memakai kode halaman B1 sampai B4, yang juga nama panel di adegan itu. `suara-en.py` sekarang membedakannya. Kata yang harus pas dengan gambar bisa dikunci di tabel `KATA`.
 
 **Uji.** `tools/suara.cjs` untuk kesepuluh adegan dalam dua bahasa, `tools/cek-subtitle.py`, `tools/uji-skuadron.cjs` (`utuh4`, `empat`, `enam`), dan `tools/uji-pindah.cjs`.
+
+### Penutup 4.6 (2026-12-30)
+Dari cabang manga, commit 385b7685. Halaman Fase 4: 85 berkas, 171,5 dari 268 MB. Cutscene Fase 5 di cabang yang sama belum disetujui, jadi tidak ikut.
