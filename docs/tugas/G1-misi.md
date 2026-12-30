@@ -733,3 +733,6 @@ Yang tidak diubah: di Kadet, melepas kendali di antara balon 4.4 hanya menyenggo
 
 ### Cutscene 4.1 (2026-12-29)
 Dari cabang manga, commit 2070e3b, sesudah ditandai `siap`. Halaman Fase 3 sekarang juga memuat cutscene Fase 4 yang ada di `disetujui` (`docs/bahan/halaman.json`); `ambil-manga.py --hanya` menerima beberapa awalan (`3.,4.`). Ukuran: 98 berkas, 186,8 dari 268 MB. Uji baru: `tools/uji-skuadron.cjs <dir> damar`.
+
+### 3.4: kapal yang menunggu (2026-12-30)
+Diminta pemilik game supaya cocok dengan narator penutup 3.4 yang baru. Lima kapal diam memakai bentuk kapal penyerang misi ini, sepertiga lebih besar supaya terbaca di HP. `ladang.ts` (aturan serangan) tidak disentuh. Pembanding: `docs/misi/3.4-musuh-sebelum.webp` dan `docs/misi/3.4-musuh-sesudah.webp`. Cutscene penutup 3.4 dengan suara baru belum dipasang.

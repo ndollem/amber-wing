@@ -11,6 +11,9 @@ export const SEKTOR: Sektor[] = [
 export const MULAI = { x: 1900, z: 8750, yaw: -1.25 }
 /** titik yang dilewati di antara sektor 2 dan 5: di antara ladang Cole dan ladang Hana */
 export const LEWAT = { x: 7150, z: 6650 }
+/** kapal musuh yang sudah menunggu sebelum skuadron tiba: maju dan samping dari titik mulai, lalu tingginya. Pemandangan saja, bukan bagian dari serangan; jaraknya cukup dari jalur terbang */
+const TUNGGU: [maju: number, samping: number, tinggi: number][] = [[620, -200, 262], [800, 250, 280], [1080, -330, 300], [1330, 310, 268], [1620, -260, 290]]
+export const MENUNGGU = TUNGGU.map(([a, b, y]) => ({ x: MULAI.x - Math.sin(MULAI.yaw) * a + Math.cos(MULAI.yaw) * b, y, z: MULAI.z - Math.cos(MULAI.yaw) * a - Math.sin(MULAI.yaw) * b }))
 /** ukuran satu ladang (m), dan simpul damarnya: maju dan samping dari pusat ladang */
 export const LUAS = { x: 560, z: 440 }, SIMPUL: [maju: number, samping: number][] = [[-165, -34], [-85, 40], [5, -22], [92, 46], [170, -30]]
 export const simpul = (s: Sektor, i: number) => { const [a, b] = SIMPUL[i], c = Math.cos(s.arah), d = Math.sin(s.arah); return { x: s.x - d * a + c * b, z: s.z - c * a - d * b } }

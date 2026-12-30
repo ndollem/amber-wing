@@ -582,6 +582,7 @@ Pengebom berat Rajawali di atas enam ladang damar. Aturan di `src/story/m34/lada
 
 - **Sektor**: pemain 1, 2, 5; Cole 3 (milik Mateo yang menolak); Hana 4; Zainab 6. Tiap ladang punya lima simpul.
 - **Kamera** turun ke pandangan dari atas saat mendekati ladang pemain. Bidikan menunjukkan titik jatuh bom, sekitar 190 m di depan pesawat.
+- **Kapal yang menunggu**: lima kapal diam di antara titik mulai dan sektor 1 (`MENUNGGU` di `kano.ts`). Pemandangan saja, tidak menembak dan tidak ditandai. Mereka mundur ke dalam pasir sesudah sektor 1.
 - **Elak** menggantikan Roll: badannya rebah dan meluncur 34 m ke samping dalam 1,25 detik. Rajawali tidak bisa membalas; Mateo menjatuhkan pengejar satu per satu.
 - **Tinggi** dijaga sendiri sekitar 215 m, jadi terbang tinggi bukan jalan keluar.
 - **Gagal** hanya kalau jatuh. Titik ulang: sebelum sektor 2, dan sebelum sektor 5.

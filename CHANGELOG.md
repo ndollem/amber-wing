@@ -4,6 +4,9 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### 3.4: musuh sudah menunggu di atas Kano
+- Lima kapal musuh terlihat diam di balik pasir sejak awal misi, lalu masuk ke pasir saat serangan pertama datang. Hanya pemandangan: waktu, jumlah, dan kesulitan serangan tidak berubah.
+
 ### Cutscene 4.1 bergerak
 - Pembuka dan penutup 4.1 terpasang di halaman Fase 3, dalam dua bahasa. Cutscene 4.2 sampai 4.6 masih teks.
 
