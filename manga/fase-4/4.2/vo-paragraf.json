@@ -2,6 +2,7 @@
  "potongan": [
   {
    "berkas": "pembuka-p01",
+   "bagian": "1",
    "cutscene": "pembuka",
    "panel": [
     "B1"
@@ -37,6 +38,7 @@
   },
   {
    "berkas": "pembuka-p02",
+   "bagian": "2",
    "cutscene": "pembuka",
    "panel": [
     "B2"
@@ -72,6 +74,7 @@
   },
   {
    "berkas": "penutup-p01",
+   "bagian": "1",
    "cutscene": "penutup",
    "panel": [
     "B1"
@@ -103,6 +106,7 @@
   },
   {
    "berkas": "penutup-p02",
+   "bagian": "2",
    "cutscene": "penutup",
    "panel": [
     "B2"
@@ -110,17 +114,25 @@
    "judul": "Tiga lingkaran",
    "emosi": "teredam, lalu tajam",
    "gaya": "Low and tense. The quoted line is suddenly clear, a hard suspicion held under control. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
-   "teks": "Di balik kaca ruang rapat, Cole menggambar tiga lingkaran. Jepang. Kano. Amazon. <short pause> Suaranya teredam. Sampai Bayu membuka pintu. <short pause> \"Ada yang memberi tahu mereka di mana kita berada.\"",
+   "teks": "Di balik kaca ruang rapat, Cole menggambar tiga lingkaran. Topan di Jepang. Ladang damar di Kano. Dan sekarang, Amazon. <short pause> Tiga kali, dan setiap kali musuh sudah menunggu. <short pause> Suara Cole teredam. Sampai Bayu membuka pintu. <short pause> \"Ada yang memberi tahu mereka di mana kita berada.\"",
    "jeda_sesudah": 0.6,
    "kira_kira_detik": 16,
    "baris": [
     {
-     "id": "Di balik kaca ruang rapat, Cole menggambar tiga lingkaran. Jepang. Kano. Amazon.",
-     "en": "Behind the glass of the meeting room, Cole was drawing three circles. Japan. Kano. The Amazon."
+     "id": "Di balik kaca ruang rapat, Cole menggambar tiga lingkaran.",
+     "en": "Behind the glass of the meeting room, Cole was drawing three circles."
     },
     {
-     "id": "Suaranya teredam. Sampai Bayu membuka pintu.",
-     "en": "His voice was muffled. Until Bayu opened the door."
+     "id": "Topan di Jepang. Ladang damar di Kano. Dan sekarang, Amazon.",
+     "en": "The typhoon in Japan. The damar fields in Kano. And now, the Amazon."
+    },
+    {
+     "id": "Tiga kali, dan setiap kali musuh sudah menunggu.",
+     "en": "Three times, and every time the enemy had been waiting."
+    },
+    {
+     "id": "Suara Cole teredam. Sampai Bayu membuka pintu.",
+     "en": "Cole's voice was muffled. Until Bayu opened the door."
     },
     {
      "id": "\"Ada yang memberi tahu mereka di mana kita berada.\"",
@@ -130,6 +142,7 @@
   },
   {
    "berkas": "penutup-p03",
+   "bagian": "3",
    "cutscene": "penutup",
    "panel": [
     "B3"
@@ -153,6 +166,7 @@
   },
   {
    "berkas": "penutup-p04",
+   "bagian": "4",
    "cutscene": "penutup",
    "panel": [
     "B4"

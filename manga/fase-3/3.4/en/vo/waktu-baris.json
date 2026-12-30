@@ -127,17 +127,17 @@
    {
     "kode": "B1",
     "mulai": 0.0,
-    "selesai": 17.7
+    "selesai": 20.8
    },
    {
     "kode": "B2",
-    "mulai": 18.7,
-    "selesai": 36.34
+    "mulai": 21.8,
+    "selesai": 39.44
    },
    {
     "kode": "B3",
-    "mulai": 37.14,
-    "selesai": 58.72
+    "mulai": 40.24,
+    "selesai": 61.82
    }
   ],
   "baris": [
@@ -145,8 +145,17 @@
     "panel": [
      "B1"
     ],
-    "mulai": 0.25,
-    "selesai": 6.01,
+    "mulai": 0.15,
+    "selesai": 4.95,
+    "id": "Di atas Kano, kapal musuh sudah menunggu sebelum mereka tiba.",
+    "en": "Over Kano, the enemy had been waiting before they even arrived."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 6.66,
+    "selesai": 10.87,
     "id": "Zainab turun dari jetnya, dan berjalan lurus melewati semua orang.",
     "en": "Zainab climbed down from her jet, and walked straight past everyone."
    },
@@ -154,8 +163,8 @@
     "panel": [
      "B1"
     ],
-    "mulai": 7.11,
-    "selesai": 12.17,
+    "mulai": 11.99,
+    "selesai": 16.37,
     "id": "Ia mencuci jetnya sendiri. Pasir cokelat mengalir di lantai.",
     "en": "She washed the jet herself. Brown sand ran across the floor."
    },
@@ -163,8 +172,8 @@
     "panel": [
      "B1"
     ],
-    "mulai": 13.0,
-    "selesai": 17.64,
+    "mulai": 17.23,
+    "selesai": 20.75,
     "id": "Ia menyikat sayap yang sama. Berkali-kali.",
     "en": "She scrubbed the same wing. Over and over."
    },
@@ -172,8 +181,8 @@
     "panel": [
      "B2"
     ],
-    "mulai": 18.7,
-    "selesai": 26.78,
+    "mulai": 21.8,
+    "selesai": 29.88,
     "id": "Di ruang rapat, layar menampilkan peta hasilnya. Hana berdiri sendirian di depannya.",
     "en": "In the meeting room, the screen showed the map of results. Hana stood before it, alone."
    },
@@ -181,8 +190,8 @@
     "panel": [
      "B2"
     ],
-    "mulai": 27.84,
-    "selesai": 31.5,
+    "mulai": 30.94,
+    "selesai": 34.6,
     "id": "Sektor empat, bagiannya, masih keemasan.",
     "en": "Sector four, her sector, was still golden."
    },
@@ -190,8 +199,8 @@
     "panel": [
      "B2"
     ],
-    "mulai": 32.42,
-    "selesai": 36.29,
+    "mulai": 35.52,
+    "selesai": 39.39,
     "id": "Di sebelahnya tertulis, \"bersih, seratus persen.\"",
     "en": "Beside it was written, \"clear, one hundred percent.\""
    },
@@ -199,8 +208,8 @@
     "panel": [
      "B3"
     ],
-    "mulai": 37.14,
-    "selesai": 41.59,
+    "mulai": 40.24,
+    "selesai": 44.69,
     "id": "Terdengar langkah kaki di lorong. Hana mematikan layarnya.",
     "en": "Footsteps sounded in the corridor. Hana switched off the screen."
    },
@@ -208,8 +217,8 @@
     "panel": [
      "B3"
     ],
-    "mulai": 42.46,
-    "selesai": 43.16,
+    "mulai": 45.56,
+    "selesai": 46.26,
     "id": "\"Semua beres?\"",
     "en": "\"Everything good?\""
    },
@@ -217,8 +226,8 @@
     "panel": [
      "B3"
     ],
-    "mulai": 44.07,
-    "selesai": 49.57,
+    "mulai": 47.17,
+    "selesai": 52.67,
     "id": "Hana tidak menoleh. Tangannya menggenggam jam saku yang rusak itu, erat sekali.",
     "en": "Hana didn't turn around. She was gripping that broken pocket watch, very tightly."
    },
@@ -226,8 +235,8 @@
     "panel": [
      "B3"
     ],
-    "mulai": 50.46,
-    "selesai": 52.38,
+    "mulai": 53.56,
+    "selesai": 55.48,
     "id": "\"Ya. Tidak ada masalah.\"",
     "en": "\"Yes. No problems.\""
    },
@@ -235,8 +244,8 @@
     "panel": [
      "B3"
     ],
-    "mulai": 53.21,
-    "selesai": 54.02,
+    "mulai": 56.31,
+    "selesai": 57.12,
     "id": "Lampu dimatikan.",
     "en": "The lights went out."
    },
@@ -244,8 +253,8 @@
     "panel": [
      "B3"
     ],
-    "mulai": 55.1,
-    "selesai": 58.7,
+    "mulai": 58.2,
+    "selesai": 61.8,
     "id": "Untuk pertama kalinya dalam hidupnya, Hana berbohong.",
     "en": "For the first time in her life, Hana had lied."
    }
@@ -253,13 +262,13 @@
   "alat": [
    {
     "bahasa": "Inggris",
-    "mulai": 42.01,
-    "ucapan": 42.46
+    "mulai": 45.11,
+    "ucapan": 45.56
    },
    {
     "bahasa": "Jepang",
-    "mulai": 50.01,
-    "ucapan": 50.46
+    "mulai": 53.11,
+    "ucapan": 53.56
    }
   ]
  }

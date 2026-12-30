@@ -2,6 +2,7 @@
  "potongan": [
   {
    "berkas": "pembuka-p01",
+   "bagian": "1",
    "cutscene": "pembuka",
    "panel": [
     "B1"
@@ -29,6 +30,7 @@
   },
   {
    "berkas": "pembuka-p02",
+   "bagian": "2",
    "cutscene": "pembuka",
    "panel": [
     "B2"
@@ -60,6 +62,7 @@
   },
   {
    "berkas": "pembuka-p03",
+   "bagian": "3",
    "cutscene": "pembuka",
    "panel": [
     "B3"
@@ -87,6 +90,7 @@
   },
   {
    "berkas": "penutup-p01",
+   "bagian": "1",
    "cutscene": "penutup",
    "panel": [
     "B1"
@@ -94,10 +98,14 @@
    "judul": "Mencuci sayap",
    "emosi": "kosong, lelah",
    "gaya": "Drained and quiet, flat and tired, plain words without comment. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
-   "teks": "Zainab climbed down from her jet, and walked straight past everyone. <short pause> She washed the jet herself. Brown sand ran across the floor. <short pause> She scrubbed the same wing. Over and over.",
+   "teks": "Over Kano, the enemy had been waiting before they even arrived. <short pause> Zainab climbed down from her jet, and walked straight past everyone. <short pause> She washed the jet herself. Brown sand ran across the floor. <short pause> She scrubbed the same wing. Over and over.",
    "jeda_sesudah": 1.0,
    "kira_kira_detik": 16,
    "baris": [
+    {
+     "id": "Di atas Kano, kapal musuh sudah menunggu sebelum mereka tiba.",
+     "en": "Over Kano, the enemy had been waiting before they even arrived."
+    },
     {
      "id": "Zainab turun dari jetnya, dan berjalan lurus melewati semua orang.",
      "en": "Zainab climbed down from her jet, and walked straight past everyone."
@@ -114,6 +122,7 @@
   },
   {
    "berkas": "penutup-p02",
+   "bagian": "2",
    "cutscene": "penutup",
    "panel": [
     "B2"
@@ -141,6 +150,7 @@
   },
   {
    "berkas": "penutup-p03",
+   "bagian": "3",
    "cutscene": "penutup",
    "panel": [
     "B3"

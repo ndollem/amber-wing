@@ -36,12 +36,12 @@
   "model": "gemini-3.8-flash-lite-tts",
   "suara": "voice_jumhcavhs7v1",
   "gaya": "Low and tense. The quoted line is suddenly clear, a hard suspicion held under control. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
-  "teks": "Di balik kaca ruang rapat, Cole menggambar tiga lingkaran. Jepang. Kano. Amazon. <short pause> Suaranya teredam. Sampai Bayu membuka pintu. <short pause> \"Ada yang memberi tahu mereka di mana kita berada.\"",
-  "token_masuk": 52,
-  "token_audio": 355,
-  "usd": 0.002156,
-  "rekaman_ke": 1,
-  "usd_semua_rekaman": 0.002156
+  "teks": "Di balik kaca ruang rapat, Cole menggambar tiga lingkaran. Topan di Jepang. Ladang damar di Kano. Dan sekarang, Amazon. <short pause> Tiga kali, dan setiap kali musuh sudah menunggu. <short pause> Suara Cole teredam. Sampai Bayu membuka pintu. <short pause> \"Ada yang memberi tahu mereka di mana kita berada.\"",
+  "token_masuk": 79,
+  "token_audio": 555,
+  "usd": 0.00337,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.005526
  },
  "penutup-p03": {
   "model": "gemini-3.8-flash-lite-tts",

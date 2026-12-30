@@ -127,17 +127,17 @@
    {
     "kode": "B2",
     "mulai": 24.52,
-    "selesai": 38.72
+    "selesai": 46.72
    },
    {
     "kode": "B3",
-    "mulai": 39.32,
-    "selesai": 47.68
+    "mulai": 47.32,
+    "selesai": 55.68
    },
    {
     "kode": "B4",
-    "mulai": 48.68,
-    "selesai": 73.4
+    "mulai": 56.68,
+    "selesai": 81.4
    }
   ],
   "baris": [
@@ -182,25 +182,43 @@
      "B2"
     ],
     "mulai": 24.52,
-    "selesai": 31.43,
-    "id": "Di balik kaca ruang rapat, Cole menggambar tiga lingkaran. Jepang. Kano. Amazon.",
-    "en": "Behind the glass of the meeting room, Cole was drawing three circles. Japan. Kano. The Amazon."
+    "selesai": 28.23,
+    "id": "Di balik kaca ruang rapat, Cole menggambar tiga lingkaran.",
+    "en": "Behind the glass of the meeting room, Cole was drawing three circles."
    },
    {
     "panel": [
      "B2"
     ],
-    "mulai": 32.16,
-    "selesai": 35.6,
-    "id": "Suaranya teredam. Sampai Bayu membuka pintu.",
-    "en": "His voice was muffled. Until Bayu opened the door."
+    "mulai": 29.03,
+    "selesai": 34.24,
+    "id": "Topan di Jepang. Ladang damar di Kano. Dan sekarang, Amazon.",
+    "en": "The typhoon in Japan. The damar fields in Kano. And now, the Amazon."
    },
    {
     "panel": [
      "B2"
     ],
-    "mulai": 36.25,
-    "selesai": 38.7,
+    "mulai": 35.12,
+    "selesai": 39.24,
+    "id": "Tiga kali, dan setiap kali musuh sudah menunggu.",
+    "en": "Three times, and every time the enemy had been waiting."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 40.05,
+    "selesai": 42.94,
+    "id": "Suara Cole teredam. Sampai Bayu membuka pintu.",
+    "en": "Cole's voice was muffled. Until Bayu opened the door."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 43.76,
+    "selesai": 46.69,
     "id": "\"Ada yang memberi tahu mereka di mana kita berada.\"",
     "en": "\"Somebody's telling them where we are.\""
    },
@@ -208,8 +226,8 @@
     "panel": [
      "B3"
     ],
-    "mulai": 39.53,
-    "selesai": 45.4,
+    "mulai": 47.53,
+    "selesai": 53.4,
     "id": "Semua mata tertuju ke Bayu. Zainab berdiri di tengah, sebelum ada yang sempat bergerak.",
     "en": "Every eye turned to Bayu. Zainab stepped between them, before anyone could move."
    },
@@ -217,8 +235,8 @@
     "panel": [
      "B3"
     ],
-    "mulai": 46.08,
-    "selesai": 47.33,
+    "mulai": 54.08,
+    "selesai": 55.33,
     "id": "\"Jangan saling menuduh di depan saya.\"",
     "en": "\"Don't you accuse each other in front of me.\""
    },
@@ -226,8 +244,8 @@
     "panel": [
      "B4"
     ],
-    "mulai": 48.87,
-    "selesai": 49.72,
+    "mulai": 56.87,
+    "selesai": 57.72,
     "id": "Tidak ada yang menuduh.",
     "en": "No one accused him."
    },
@@ -235,8 +253,8 @@
     "panel": [
      "B4"
     ],
-    "mulai": 50.88,
-    "selesai": 58.26,
+    "mulai": 58.88,
+    "selesai": 66.26,
     "id": "Tapi malam itu, di ruang makan, ada kursi kosong di kiri Bayu. Dan satu lagi di kanannya.",
     "en": "But that night, in the mess hall, there was an empty chair on Bayu's left. And another on his right."
    },
@@ -244,8 +262,8 @@
     "panel": [
      "B4"
     ],
-    "mulai": 59.68,
-    "selesai": 62.99,
+    "mulai": 67.68,
+    "selesai": 70.99,
     "id": "Sekar melihatnya, lalu duduk di salah satunya.",
     "en": "Sekar saw it, and sat down in one of them."
    },
@@ -253,8 +271,8 @@
     "panel": [
      "B4"
     ],
-    "mulai": 64.6,
-    "selesai": 70.77,
+    "mulai": 72.6,
+    "selesai": 78.77,
     "id": "Di dalam sepatunya masih ada gambar dari Bromo. Semua garisnya mengarah ke Bayu.",
     "en": "In her shoe was still the drawing from Bromo. Every line in it led to Bayu."
    },
@@ -262,8 +280,8 @@
     "panel": [
      "B4"
     ],
-    "mulai": 72.22,
-    "selesai": 73.33,
+    "mulai": 80.22,
+    "selesai": 81.33,
     "id": "Rasanya seperti batu.",
     "en": "It felt like a stone."
    }
@@ -271,13 +289,13 @@
   "alat": [
    {
     "bahasa": "Inggris",
-    "mulai": 35.8,
-    "ucapan": 36.25
+    "mulai": 43.31,
+    "ucapan": 43.76
    },
    {
     "bahasa": "Hausa",
-    "mulai": 45.63,
-    "ucapan": 46.08
+    "mulai": 53.63,
+    "ucapan": 54.08
    }
   ]
  }
