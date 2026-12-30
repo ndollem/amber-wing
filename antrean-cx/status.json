@@ -125,6 +125,15 @@
       "selesai": "2026-12-30T19:15:33+07:00",
       "gambar_dibuat": 5,
       "catatan": "Biru dan lampu masing-masing diulang sekali untuk jumlah jari."
+    },
+    {
+      "id": "acuan-fase-6-raka",
+      "jalan": "e442978b346347c7",
+      "status": "dikerjakan",
+      "mulai": "2026-12-30T19:28:28+07:00",
+      "selesai": null,
+      "gambar_dibuat": null,
+      "catatan": ""
     }
   ]
 }
