@@ -31,3 +31,7 @@ def halus(*q):
         i = max(0, min(len(T) - 2, int(np.searchsorted(T, t, 'right')) - 1)); u = min(1, max(0, (t - T[i]) / max(1e-6, T[i + 1] - T[i]))); return V[i] + (V[i + 1] - V[i]) * u * u * (3 - 2 * u)
     return f
 def rapat(lama, dt=.08, **f): return kt(*[(round(float(t), 3), dict(lengkung='lurus', **{n: round(float(g(t)), 2) for n, g in f.items()})) for t in np.arange(0, lama + dt, dt)])
+def mulut_buka(asli, z, a, b, c, dalam, Kuas, luar=(26, 16, 44)):
+    """tokoh yang tergambar dengan mulut tertutup: garis bibirnya diganti mulut terbuka yang tepinya bulat. a, b, c = sudut, tengah, sudut"""
+    q, m = mulut_cx(asli, z), None; q = q[0]; P = np.array(lengkung_(a, b, c)); t = np.sin(np.linspace(0, np.pi, len(P))) ** .6; Q = P + np.stack([np.zeros(len(P)), dalam * t], 1); r = max(1.4, dalam * .16); x0, y0 = P.min(0) - 6; x1, y1 = Q.max(0) + 6; K = Kuas(q, (int(x0), int(y0), int(x1), int(y1))); garis = lambda W: [tuple(v) for v in W]
+    K.isi(garis(P) + garis(Q[::-1]), luar); K.isi(garis(P[2:-2] + (0, r * .5)) + garis((P + (Q - P) * .30)[2:-2][::-1]), (250, 224, 200)); K.isi(garis((P + (Q - P) * .66)[3:-3]) + garis((Q - (0, r * .6))[3:-3][::-1]), (196, 84, 72)); K.garis(garis(P), luar, r * 1.2); K.garis(garis(Q), luar, r); K.jadi(); return q
