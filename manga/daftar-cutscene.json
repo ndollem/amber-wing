@@ -15931,13 +15931,15 @@
    ]
   },
   "3.4-tutup": {
-   "siap": true,
+   "siap": false,
    "gambar_lengkap": true,
    "audio_lengkap": true,
    "gerak": "manga/fase-3/3.4/gerak-tutup.json",
    "waktu_dari_suara": true,
-   "lama": 56.27,
-   "catatan": [],
+   "lama": 62.25,
+   "catatan": [
+    "belum disetujui pemilik game"
+   ],
    "audio": [
     {
      "berkas": "manga/fase-3/3.4/vo/penutup.mp3",
@@ -15947,12 +15949,24 @@
    ],
    "panel": [
     {
-     "kode": "T1",
+     "kode": "K1",
      "mulai": 0,
-     "selesai": 2.35,
+     "selesai": 6.48,
      "subtitle": [
       {
        "mulai": 0.05,
+       "id": "Di atas Kano, kapal musuh sudah menunggu sebelum mereka tiba.",
+       "en": "Over Kano, the enemy had been waiting before they even arrived."
+      }
+     ]
+    },
+    {
+     "kode": "T1",
+     "mulai": 6.48,
+     "selesai": 8.83,
+     "subtitle": [
+      {
+       "mulai": 6.53,
        "id": "Zainab turun dari jetnya, dan berjalan lurus melewati semua orang.",
        "en": "Zainab climbed down from her jet, and walked straight past everyone."
       }
@@ -15960,11 +15974,11 @@
     },
     {
      "kode": "T1b",
-     "mulai": 2.35,
-     "selesai": 4.77,
+     "mulai": 8.83,
+     "selesai": 11.09,
      "subtitle": [
       {
-       "mulai": 2.4,
+       "mulai": 8.88,
        "id": "Zainab turun dari jetnya, dan berjalan lurus melewati semua orang.",
        "en": "Zainab climbed down from her jet, and walked straight past everyone."
       }
@@ -15972,11 +15986,11 @@
     },
     {
      "kode": "T2",
-     "mulai": 4.77,
-     "selesai": 5.97,
+     "mulai": 11.09,
+     "selesai": 12.29,
      "subtitle": [
       {
-       "mulai": 4.82,
+       "mulai": 11.14,
        "id": "Zainab turun dari jetnya, dan berjalan lurus melewati semua orang.",
        "en": "Zainab climbed down from her jet, and walked straight past everyone."
       }
@@ -15984,11 +15998,11 @@
     },
     {
      "kode": "T3",
-     "mulai": 5.97,
-     "selesai": 8.67,
+     "mulai": 12.29,
+     "selesai": 14.99,
      "subtitle": [
       {
-       "mulai": 6.07,
+       "mulai": 12.39,
        "id": "Ia mencuci jetnya sendiri. Pasir cokelat mengalir di lantai.",
        "en": "She washed the jet herself. Brown sand ran across the floor."
       }
@@ -15996,11 +16010,11 @@
     },
     {
      "kode": "T2b",
-     "mulai": 8.67,
-     "selesai": 12.17,
+     "mulai": 14.99,
+     "selesai": 18.32,
      "subtitle": [
       {
-       "mulai": 8.72,
+       "mulai": 15.04,
        "id": "Ia mencuci jetnya sendiri. Pasir cokelat mengalir di lantai.",
        "en": "She washed the jet herself. Brown sand ran across the floor."
       }
@@ -16008,11 +16022,11 @@
     },
     {
      "kode": "T4",
-     "mulai": 12.17,
-     "selesai": 14.67,
+     "mulai": 18.32,
+     "selesai": 20.82,
      "subtitle": [
       {
-       "mulai": 12.27,
+       "mulai": 18.42,
        "id": "Ia menyikat sayap yang sama. Berkali-kali.",
        "en": "She scrubbed the same wing. Over and over."
       }
@@ -16020,11 +16034,11 @@
     },
     {
      "kode": "T3b",
-     "mulai": 14.67,
-     "selesai": 17.01,
+     "mulai": 20.82,
+     "selesai": 22.99,
      "subtitle": [
       {
-       "mulai": 14.72,
+       "mulai": 20.87,
        "id": "Ia menyikat sayap yang sama. Berkali-kali.",
        "en": "She scrubbed the same wing. Over and over."
       }
@@ -16032,11 +16046,11 @@
     },
     {
      "kode": "T5",
-     "mulai": 17.01,
-     "selesai": 20.96,
+     "mulai": 22.99,
+     "selesai": 26.94,
      "subtitle": [
       {
-       "mulai": 17.11,
+       "mulai": 23.09,
        "id": "Di ruang rapat, layar menampilkan peta hasilnya. Hana berdiri sendirian di depannya.",
        "en": "In the meeting room, the screen showed the map of results. Hana stood before it, alone."
       }
@@ -16044,11 +16058,11 @@
     },
     {
      "kode": "T5b",
-     "mulai": 20.96,
-     "selesai": 24.64,
+     "mulai": 26.94,
+     "selesai": 30.62,
      "subtitle": [
       {
-       "mulai": 21.01,
+       "mulai": 26.99,
        "id": "Di ruang rapat, layar menampilkan peta hasilnya. Hana berdiri sendirian di depannya.",
        "en": "In the meeting room, the screen showed the map of results. Hana stood before it, alone."
       }
@@ -16056,11 +16070,11 @@
     },
     {
      "kode": "T6",
-     "mulai": 24.64,
-     "selesai": 29.19,
+     "mulai": 30.62,
+     "selesai": 35.17,
      "subtitle": [
       {
-       "mulai": 24.74,
+       "mulai": 30.72,
        "id": "Sektor empat, bagiannya, masih keemasan.",
        "en": "Sector four, her sector, was still golden."
       }
@@ -16068,11 +16082,11 @@
     },
     {
      "kode": "T6b",
-     "mulai": 29.19,
-     "selesai": 31.94,
+     "mulai": 35.17,
+     "selesai": 37.92,
      "subtitle": [
       {
-       "mulai": 29.29,
+       "mulai": 35.27,
        "id": "Di sebelahnya tertulis, \"bersih, seratus persen.\"",
        "en": "Beside it was written, \"clear, one hundred percent.\""
       }
@@ -16080,11 +16094,11 @@
     },
     {
      "kode": "T7",
-     "mulai": 31.94,
-     "selesai": 34.46,
+     "mulai": 37.92,
+     "selesai": 40.44,
      "subtitle": [
       {
-       "mulai": 31.99,
+       "mulai": 37.97,
        "id": "Di sebelahnya tertulis, \"bersih, seratus persen.\"",
        "en": "Beside it was written, \"clear, one hundred percent.\""
       }
@@ -16092,11 +16106,11 @@
     },
     {
      "kode": "T8",
-     "mulai": 34.46,
-     "selesai": 36.71,
+     "mulai": 40.44,
+     "selesai": 42.69,
      "subtitle": [
       {
-       "mulai": 34.51,
+       "mulai": 40.49,
        "id": "Terdengar langkah kaki di lorong. Hana mematikan layarnya.",
        "en": "Footsteps sounded in the corridor. Hana switched off the screen."
       }
@@ -16104,11 +16118,11 @@
     },
     {
      "kode": "T9",
-     "mulai": 36.71,
-     "selesai": 39.13,
+     "mulai": 42.69,
+     "selesai": 45.11,
      "subtitle": [
       {
-       "mulai": 36.76,
+       "mulai": 42.74,
        "id": "Terdengar langkah kaki di lorong. Hana mematikan layarnya.",
        "en": "Footsteps sounded in the corridor. Hana switched off the screen."
       }
@@ -16116,11 +16130,11 @@
     },
     {
      "kode": "TA",
-     "mulai": 39.13,
-     "selesai": 40.77,
+     "mulai": 45.11,
+     "selesai": 46.75,
      "subtitle": [
       {
-       "mulai": 39.28,
+       "mulai": 45.26,
        "id": "\"Semua beres?\"",
        "en": "\"Everything good?\""
       }
@@ -16128,11 +16142,11 @@
     },
     {
      "kode": "TAb",
-     "mulai": 40.77,
-     "selesai": 42.72,
+     "mulai": 46.75,
+     "selesai": 48.7,
      "subtitle": [
       {
-       "mulai": 40.87,
+       "mulai": 46.85,
        "id": "Hana tidak menoleh. Tangannya menggenggam jam saku yang rusak itu, erat sekali.",
        "en": "Hana didn't turn around. She was gripping that broken pocket watch, very tightly."
       }
@@ -16140,11 +16154,11 @@
     },
     {
      "kode": "TB",
-     "mulai": 42.72,
-     "selesai": 47.6,
+     "mulai": 48.7,
+     "selesai": 53.58,
      "subtitle": [
       {
-       "mulai": 42.77,
+       "mulai": 48.75,
        "id": "Hana tidak menoleh. Tangannya menggenggam jam saku yang rusak itu, erat sekali.",
        "en": "Hana didn't turn around. She was gripping that broken pocket watch, very tightly."
       }
@@ -16152,11 +16166,11 @@
     },
     {
      "kode": "TAc",
-     "mulai": 47.6,
-     "selesai": 50.44,
+     "mulai": 53.58,
+     "selesai": 56.42,
      "subtitle": [
       {
-       "mulai": 47.75,
+       "mulai": 53.73,
        "id": "\"Ya. Tidak ada masalah.\"",
        "en": "\"Yes. No problems.\""
       }
@@ -16164,11 +16178,11 @@
     },
     {
      "kode": "TAd",
-     "mulai": 50.44,
-     "selesai": 52.46,
+     "mulai": 56.42,
+     "selesai": 58.44,
      "subtitle": [
       {
-       "mulai": 50.54,
+       "mulai": 56.52,
        "id": "Lampu dimatikan.",
        "en": "The lights went out."
       }
@@ -16176,11 +16190,11 @@
     },
     {
      "kode": "TC",
-     "mulai": 52.46,
-     "selesai": 56.27,
+     "mulai": 58.44,
+     "selesai": 62.25,
      "subtitle": [
       {
-       "mulai": 52.61,
+       "mulai": 58.59,
        "id": "Untuk pertama kalinya dalam hidupnya, Hana berbohong.",
        "en": "For the first time in her life, Hana had lied."
       }
@@ -16188,6 +16202,30 @@
     }
    ],
    "gambar": [
+    {
+     "berkas": "manga/fase-3/3.4/lapisan/K1-L-debu0.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.4/lapisan/K1-L-debu1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.4/lapisan/K1-L-kapal0.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.4/lapisan/K1-L-kapal1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.4/lapisan/K1-L-kapal2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.4/lapisan/K1-L-latar.png",
+     "ada": true
+    },
     {
      "berkas": "manga/fase-3/3.4/lapisan/T1-L-bayu.png",
      "ada": true
@@ -16410,6 +16448,10 @@
     },
     {
      "berkas": "manga/fase-3/3.4/lapisan/TC-L-m1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-3/3.4/lapisan/halaman-kano.png",
      "ada": true
     },
     {
@@ -20207,7 +20249,7 @@
    "audio_lengkap": true,
    "gerak": "manga/fase-4/4.2/gerak-tutup.json",
    "waktu_dari_suara": true,
-   "lama": 76.0,
+   "lama": 84.0,
    "catatan": [
     "belum disetujui pemilik game"
    ],
@@ -20294,46 +20336,87 @@
     {
      "kode": "D9",
      "mulai": 24.12,
-     "selesai": 31.76,
+     "selesai": 34.77,
      "subtitle": [
       {
        "mulai": 24.27,
-       "id": "Di balik kaca ruang rapat, Cole menggambar tiga lingkaran. Jepang. Kano. Amazon.",
-       "en": "Behind the glass of the meeting room, Cole was drawing three circles. Japan. Kano. The Amazon."
+       "id": "Di balik kaca ruang rapat, Cole menggambar tiga lingkaran.",
+       "en": "Behind the glass of the meeting room, Cole was drawing three circles."
+      },
+      {
+       "mulai": 28.78,
+       "id": "Topan di Jepang. Ladang damar di Kano. Dan sekarang, Amazon.",
+       "en": "The typhoon in Japan. The damar fields in Kano. And now, the Amazon."
+      }
+     ]
+    },
+    {
+     "kode": "K1",
+     "mulai": 34.77,
+     "selesai": 36.42,
+     "subtitle": [
+      {
+       "mulai": 34.87,
+       "id": "Tiga kali, dan setiap kali musuh sudah menunggu.",
+       "en": "Three times, and every time the enemy had been waiting."
+      }
+     ]
+    },
+    {
+     "kode": "K2",
+     "mulai": 36.42,
+     "selesai": 37.92,
+     "subtitle": [
+      {
+       "mulai": 36.47,
+       "id": "Tiga kali, dan setiap kali musuh sudah menunggu.",
+       "en": "Three times, and every time the enemy had been waiting."
+      }
+     ]
+    },
+    {
+     "kode": "T3b",
+     "mulai": 37.92,
+     "selesai": 39.65,
+     "subtitle": [
+      {
+       "mulai": 37.97,
+       "id": "Tiga kali, dan setiap kali musuh sudah menunggu.",
+       "en": "Three times, and every time the enemy had been waiting."
       }
      ]
     },
     {
      "kode": "D9b",
-     "mulai": 31.76,
-     "selesai": 33.6,
+     "mulai": 39.65,
+     "selesai": 41.4,
      "subtitle": [
       {
-       "mulai": 31.91,
-       "id": "Suaranya teredam. Sampai Bayu membuka pintu.",
-       "en": "His voice was muffled. Until Bayu opened the door."
+       "mulai": 39.8,
+       "id": "Suara Cole teredam. Sampai Bayu membuka pintu.",
+       "en": "Cole's voice was muffled. Until Bayu opened the door."
       }
      ]
     },
     {
      "kode": "E1",
-     "mulai": 33.6,
-     "selesai": 35.95,
+     "mulai": 41.4,
+     "selesai": 43.46,
      "subtitle": [
       {
-       "mulai": 33.6,
-       "id": "Suaranya teredam. Sampai Bayu membuka pintu.",
-       "en": "His voice was muffled. Until Bayu opened the door."
+       "mulai": 41.4,
+       "id": "Suara Cole teredam. Sampai Bayu membuka pintu.",
+       "en": "Cole's voice was muffled. Until Bayu opened the door."
       }
      ]
     },
     {
      "kode": "E2",
-     "mulai": 35.95,
-     "selesai": 39.13,
+     "mulai": 43.46,
+     "selesai": 47.13,
      "subtitle": [
       {
-       "mulai": 36.0,
+       "mulai": 43.51,
        "id": "\"Ada yang memberi tahu mereka di mana kita berada.\"",
        "en": "\"Somebody's telling them where we are.\""
       }
@@ -20341,11 +20424,11 @@
     },
     {
      "kode": "E3",
-     "mulai": 39.13,
-     "selesai": 41.6,
+     "mulai": 47.13,
+     "selesai": 49.6,
      "subtitle": [
       {
-       "mulai": 39.28,
+       "mulai": 47.28,
        "id": "Semua mata tertuju ke Bayu. Zainab berdiri di tengah, sebelum ada yang sempat bergerak.",
        "en": "Every eye turned to Bayu. Zainab stepped between them, before anyone could move."
       }
@@ -20353,11 +20436,11 @@
     },
     {
      "kode": "E4",
-     "mulai": 41.6,
-     "selesai": 45.78,
+     "mulai": 49.6,
+     "selesai": 53.78,
      "subtitle": [
       {
-       "mulai": 41.6,
+       "mulai": 49.6,
        "id": "Semua mata tertuju ke Bayu. Zainab berdiri di tengah, sebelum ada yang sempat bergerak.",
        "en": "Every eye turned to Bayu. Zainab stepped between them, before anyone could move."
       }
@@ -20365,11 +20448,11 @@
     },
     {
      "kode": "E5",
-     "mulai": 45.78,
-     "selesai": 48.37,
+     "mulai": 53.78,
+     "selesai": 56.37,
      "subtitle": [
       {
-       "mulai": 45.83,
+       "mulai": 53.83,
        "id": "\"Jangan saling menuduh di depan saya.\"",
        "en": "\"Don't you accuse each other in front of me.\""
       }
@@ -20377,11 +20460,11 @@
     },
     {
      "kode": "E6",
-     "mulai": 48.37,
-     "selesai": 50.38,
+     "mulai": 56.37,
+     "selesai": 58.38,
      "subtitle": [
       {
-       "mulai": 48.62,
+       "mulai": 56.62,
        "id": "Tidak ada yang menuduh.",
        "en": "No one accused him."
       }
@@ -20389,11 +20472,11 @@
     },
     {
      "kode": "B4",
-     "mulai": 50.38,
-     "selesai": 59.28,
+     "mulai": 58.38,
+     "selesai": 67.28,
      "subtitle": [
       {
-       "mulai": 50.63,
+       "mulai": 58.63,
        "id": "Tapi malam itu, di ruang makan, ada kursi kosong di kiri Bayu. Dan satu lagi di kanannya.",
        "en": "But that night, in the mess hall, there was an empty chair on Bayu's left. And another on his right."
       }
@@ -20401,11 +20484,11 @@
     },
     {
      "kode": "E7",
-     "mulai": 59.28,
-     "selesai": 64.1,
+     "mulai": 67.28,
+     "selesai": 72.1,
      "subtitle": [
       {
-       "mulai": 59.43,
+       "mulai": 67.43,
        "id": "Sekar melihatnya, lalu duduk di salah satunya.",
        "en": "Sekar saw it, and sat down in one of them."
       }
@@ -20413,11 +20496,11 @@
     },
     {
      "kode": "B5",
-     "mulai": 64.1,
-     "selesai": 71.62,
+     "mulai": 72.1,
+     "selesai": 79.62,
      "subtitle": [
       {
-       "mulai": 64.35,
+       "mulai": 72.35,
        "id": "Di dalam sepatunya masih ada gambar dari Bromo. Semua garisnya mengarah ke Bayu.",
        "en": "In her shoe was still the drawing from Bromo. Every line in it led to Bayu."
       }
@@ -20425,11 +20508,11 @@
     },
     {
      "kode": "E8",
-     "mulai": 71.62,
-     "selesai": 76.0,
+     "mulai": 79.62,
+     "selesai": 84.0,
      "subtitle": [
       {
-       "mulai": 71.97,
+       "mulai": 79.97,
        "id": "Rasanya seperti batu.",
        "en": "It felt like a stone."
       }
@@ -20666,6 +20749,110 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-4/4.2/lapisan/K1-L-kapal.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/K1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/K1-L-p0.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/K1-L-p1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/K1-L-p10.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/K1-L-p11.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/K1-L-p12.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/K1-L-p13.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/K1-L-p14.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/K1-L-p15.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/K1-L-p16.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/K1-L-p17.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/K1-L-p2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/K1-L-p3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/K1-L-p4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/K1-L-p5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/K1-L-p6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/K1-L-p7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/K1-L-p8.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/K1-L-p9.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/K2-L-debu0.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/K2-L-debu1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/K2-L-kapal0.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/K2-L-kapal1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/K2-L-kapal2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/K2-L-latar.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-4/4.2/lapisan/T3-L-bayang0.png",
      "ada": true
     },
@@ -20747,6 +20934,14 @@
     },
     {
      "berkas": "manga/fase-4/4.2/lapisan/halaman-dekat-2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/halaman-kano.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/halaman-rapat33.png",
      "ada": true
     },
     {

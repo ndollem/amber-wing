@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Misi 3.4 penutup dan 4.2 penutup: dua kalimat narator baru supaya jelas musuh selalu menunggu lebih dulu. 3.4 dibuka dengan Kano dari udara dan kapal yang sudah di sana; di 4.2 tiap lingkaran Cole digambar tepat saat tempatnya disebut, lalu tiga kilas balik. Versi 3.4 di game perlu diganti setelah ditonton.
 - Misi 4.3 penutup, 4.4 pembuka, dan 4.6: 12 perbaikan. Bayangan Solheim pergi, tangan Leyla menutupi mulutnya, kursi Cole benar-benar jatuh, sup yang dingin, debu di bawah jet Mateo, dan abu malam di lembah. Belum disetujui.
 - Misi 4.6 lengkap: gambar tokoh dari CX dibetulkan (kotak telinga Cole, Hana, dan Zainab, kain merah Bayu di pergelangan kiri) lalu digerakkan. Lima tangan di akhir masuk satu per satu mengikuti narasi. Menunggu persetujuan.
 - Misi 4.3 penutup, 4.4, dan 4.5: 17 perbaikan. Latar koridor, mulut tokoh, tongkat Marsekal yang mengetuk, tangan sipir dan tudung yang utuh, atap hanggar, bukit Kapadokia, dan tulisan di kertas gosong. Belum disetujui.

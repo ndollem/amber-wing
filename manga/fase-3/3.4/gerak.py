@@ -4,11 +4,11 @@ U = halaman subuh, T = halaman sektor. Titik dalam pixel halaman; waktu mulai ti
 Nomor empat dan tulisan BERSIH / CLEAR 100% digambar di sini, dua bahasa sekaligus, jadi gambarnya sama untuk kedua bahasa."""
 import json, os, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [f'{D}/../../gerak', D]
-import perbaiki
+import perbaiki, kano
 from bantu import *
 from PIL import ImageDraw, ImageFont
 from shapely.geometry import Polygon
-Kuas, L_ = perbaiki.Kuas, f'{D}/lapisan'; NAVY = (22, 20, 46); SUARA = {'U': f'{D}/vo/pembuka.mp3', 'T': f'{D}/vo/penutup.mp3'}
+Kuas, L_ = perbaiki.Kuas, f'{D}/lapisan'; NAVY = (22, 20, 46); SUARA = {'K': f'{D}/vo/penutup.mp3', 'U': f'{D}/vo/pembuka.mp3', 'T': f'{D}/vo/penutup.mp3'}
 dalam = lambda q, n=5: [(round(x, 1), round(y, 1)) for x, y in Polygon(q).buffer(-n, join_style=2).exterior.coords[:-1]]
 BENTUK = {'U1': dalam([(18, 16), (817, 16), (717, 342), (18, 342)]), 'U2': dalam([(835, 16), (1520, 16), (1520, 342), (736, 342)]), 'U3': lp.elips(152, 504.5, 141, 146), 'U4': dalam([(276, 357), (629, 357), (553, 654), (271, 654), (290, 600), (306, 545), (310, 500), (300, 450), (287, 400)]),
 'U5': dalam([(645, 357), (1127, 357), (1055, 654), (569, 654)]), 'U6': dalam([(1142, 357), (1520, 357), (1520, 654), (1070, 654)]), 'U7': dalam([(17, 666), (320, 666), (303, 718), (291, 760), (272, 806), (266, 840), (257, 900), (249, 940), (238, 1007), (17, 1007)]), 'U8': lp.elips(409.5, 840, 127, 156),
@@ -147,19 +147,22 @@ def utuh(k, L, asli, panel, tepi): return dasar(k, L, asli, panel)
 def khusus(k, L, asli, panel, tepi): return KHUSUS.get(k, utuh)(k, L, asli, panel, tepi)
 LAIN = {k: dict(celah=6, garis=3, isi='halus', latar=khusus, sendiri=True) for k in BENTUK}
 # ---------- waktu ----------
-W_ = json.load(open(f'{D}/vo/waktu-baris.json')); B, C = W_['pembuka']['baris'], W_['penutup']['baris']; M_, N_ = lambda n: B[n]['mulai'], lambda n: C[n]['mulai']; PT, MJ, DM = ('potong', 0), [(0, J), (1, 1.0)], [(0, 1.0), (1, J)]
+W_ = json.load(open(f'{D}/vo/waktu-baris.json')); B, SEMUA = W_['pembuka']['baris'], W_['penutup']['baris']; KN = len(SEMUA) - 12; C = SEMUA[KN:]; AW = round(C[0]['mulai'] - .08, 2); M_, N_ = lambda n: B[n]['mulai'], lambda n: C[n]['mulai']; PT, MJ, DM = ('potong', 0), [(0, J), (1, 1.0)], [(0, 1.0), (1, J)]
 SUBUH = [
  ('U1', 0, ('gelap', 1.2), [(0, J), (1, (400, 226, 560))], [0]), ('U2', M_(1) - .35, PT, [(0, J), (.5, 1.0), (1, 1.0)], [1]), ('U3', M_(1) + 3.3, PT, MJ, [1]), ('U4', M_(2) - .35, PT, MJ, [2]), ('U6', M_(2) + 4.6, PT, DM, [2]),
  ('U5', M_(3) - .35, PT, MJ, [3]), ('U6b', M_(3) + 1.95, PT, [(0, (1306, 492, 400)), (1, 1.0)], [3]), ('U7', M_(4) - .3, PT, MJ, [4]), ('U8', M_(4) + 2.1, PT, MJ, [4]), ('U7b', M_(5) - .35, PT, [(0, (170, 770, 270)), (1, (176, 768, 236))], [5]),
  ('U9', M_(5) + 1.8, PT, MJ, [5]), ('U9b', M_(6) - .35, PT, [(0, (690, 900, 330)), (1, (682, 952, 235))], [6]), ('U6c', M_(7) - .35, PT, [(0, 1.0), (1, (1338, 474, 400))], [7]), ('UA', M_(7) + 2.35, PT, MJ, [7]),
  ('UB', M_(8) - .35, PT, MJ, [8]), ('UBb', M_(8) + 3.2, PT, [(0, (986, 914, 280)), (1, (985, 913, 262))], [8]), ('UBc', M_(9) - .35, PT, [(0, 1.0), (1, (987, 915, 264))], [9]), ('UC', M_(9) + 3.35, PT, [(0, (1262, 936, 300)), (.45, 1.0), (1, 1.0)], [9])]
 SEKTOR = [
- ('T1', 0, ('gelap', .8), MJ, [0]), ('T1b', 2.35, PT, [(0, (392, 184, 350)), (1, (400, 180, 330))], [0]), ('T2', N_(1) - 1.55, PT, [(0, (770, 170, 420)), (1, (752, 176, 390))], [0]), ('T3', N_(1) - .35, PT, [(0, J), (1, (1210, 210, 470))], [1]), ('T2b', N_(1) + 2.35, PT, [(0, (752, 322, 330)), (1, (738, 334, 285))], [1]), ('T4', N_(2) - .35, PT, MJ, [2]), ('T3b', N_(2) + 2.15, PT, [(0, (1160, 206, 250)), (1, 1.0)], [2]),
+ ('T1', AW, ('gelap', .8) if not KN else PT, MJ, [0]), ('T1b', AW + 2.35, PT, [(0, (392, 184, 350)), (1, (400, 180, 330))], [0]), ('T2', N_(1) - 1.55, PT, [(0, (770, 170, 420)), (1, (752, 176, 390))], [0]), ('T3', N_(1) - .35, PT, [(0, J), (1, (1210, 210, 470))], [1]), ('T2b', N_(1) + 2.35, PT, [(0, (752, 322, 330)), (1, (738, 334, 285))], [1]), ('T4', N_(2) - .35, PT, MJ, [2]), ('T3b', N_(2) + 2.15, PT, [(0, (1160, 206, 250)), (1, 1.0)], [2]),
  ('T5', N_(3) - .35, PT, MJ, [3]), ('T5b', N_(3) + 3.6, PT, [(0, (545, 590, 330)), (1, (543, 590, 270))], [3]), ('T6', N_(4) - .35, PT, MJ, [4]), ('T6b', N_(5) - .35, PT, [(0, J), (.4, (1140, 556, 330)), (1, (1144, 556, 312))], [5]), ('T7', N_(5) + 2.4, PT, MJ, [5]),
  ('T8', N_(6) - .3, PT, MJ, [6]), ('T9', N_(6) + 1.95, PT, MJ, [6]), ('TA', N_(7) - .4, PT, [(0, (668, 832, 260)), (1, (668, 828, 236))], [7]), ('TAb', N_(8) - .35, PT, [(0, 1.0), (1, (870, 850, 270))], [8]), ('TB', N_(8) + 1.6, PT, MJ, [8]),
  ('TAc', N_(9) - .4, PT, [(0, (872, 846, 290)), (1, (874, 842, 262))], [9]), ('TAd', N_(10) - .35, PT, DM, [10]), ('TC', N_(11) - .4, PT, [(0, J), (.3, 1.0), (1, (1394, 850, 268))], [11])]
 def susun_waktu(ISI, B, akhir): T = [x[1] for x in ISI] + [akhir]; return [(k, round(a, 2), round(z, 2), masuk, [(round(t * (z - a), 2), v) for t, v in kam], [], [(round(max(a + .05, B[n]['mulai'] - .25), 2), B[n]['id'], B[n]['en']) for n in b]) for (k, _, masuk, kam, b), a, z in zip(ISI, T, T[1:])]
-URUT, URUT_T = susun_waktu(SUBUH, B, 59.44), susun_waktu(SEKTOR, C, 56.27); LAMA = {x[0]: round(x[2] - x[1], 2) for x in URUT + URUT_T}; MULAI = {x[0]: x[1] for x in URUT + URUT_T}
+URUT, URUT_T = susun_waktu(SUBUH, B, 59.44), susun_waktu(SEKTOR, C, round(C[-1]['selesai'] + .09, 2)); 
+# Kano dari udara, hanya untuk kalimat pertama: kotanya dari model 3D (manga/3d/adegan34.py), berkasnya di kano/
+if KN: URUT_K = [('K1', 0, AW, ('gelap', 1.), [(0, (690, 334, 1000)), (AW, (768, 416, 1370))], [], [(.05, SEMUA[0]['id'], SEMUA[0]['en'])])]; URUT_T = [*URUT_K, *URUT_T]; BENTUK['K1'] = dalam(kano.PANEL)
+LAMA = {x[0]: round(x[2] - x[1], 2) for x in URUT + URUT_T}; MULAI = {x[0]: x[1] for x in URUT + URUT_T}
 # ---------- gerak ----------
 S0, d0 = (1.0, 1.0), dict(r=0)
 def suara_(k, garis_, poros, *K, ucap=None, y=0., r=0.): a, z = ucap or (0, 99); return BD(garis_, poros, *ikut_suara(SUARA[k[0]], MULAI[k], LAMA[k], [(a - MULAI[k], min(LAMA[k], z - MULAI[k]))], *(K or ((0, dict(y=0)), (LAMA[k], dict(y=0)))), y=y, r=r))
@@ -235,12 +238,14 @@ H = {
 'TAd': [bd(), Lp('rapat', 0), Lp('colediam', 0), Lp('air', 0, kunci=kt((0, dict(y=11)), (LAMA['TAd'], dict(y=12)))), tampil('mati', .5), tampil('cole', .5, .74), Lp('cole2', 0, piv=(640, 1009), kunci=kt((0, dict(a=0, x=0, s=1)), (.72, dict(a=0, x=0, s=1, lengkung='lurus')), (.73, dict(a=1, x=-3, s=.998, lengkung='lurus')), (1.2, dict(a=1, x=-168, s=.94)), (1.21, dict(a=0, x=-168, s=.94, lengkung='lurus')), (LAMA['TAd'], dict(a=0, x=-168, s=.94)))), Lp('daun', 0, kunci=kt((0, dict(a=0, x=-146)), (.49, dict(a=0, x=-146, lengkung='lurus')), (.5, dict(a=1, x=-146, lengkung='lurus')), (1.1, dict(a=1, x=-146)), (1.75, dict(a=1, x=-6)), (LAMA['TAd'], dict(a=1, x=-5)))), tampil('kusen', .5)],
 'TC': [bd(), *[Lp(n, 0, kunci=kt((0, dict(x=-9, y=1)), (.8, dict(x=-9, y=1)), (2.6, dict(x=7, y=-2)), (LAMA['TC'], dict(x=9, y=-2)))) for n in ('m0', 'm1')]],
 }
+if KN: LAIN['K1'] = dict(latar=kano.lapisan, sendiri=True); H['K1'] = kano.gerak(LAMA['K1'], Lt, Lp, kt)
 if __name__ == '__main__':
     L = L_; os.makedirs(L, exist_ok=True)
     for k in BENTUK:
         if os.path.exists(f'{L}/{k}.json'): os.remove(f'{L}/{k}.json')
     for nama, hal, f, urut, mp3 in (('buka', 'halaman-subuh', perbaiki.subuh, URUT, 'pembuka'), ('tutup', 'halaman-sektor', perbaiki.sektor, URUT_T, 'penutup')):
-        Image.fromarray(f()).save(f'{L}/{hal}.png'); out = susun(hal, urut, L, BENTUK, P, LAIN, H)
+        Image.fromarray(f()).save(f'{L}/{hal}.png'); out = susun(hal, [u for u in urut if u[0] != 'K1'], L, BENTUK, P, LAIN, H)
+        if urut[0][0] == 'K1': kano.halaman(f'{L}/halaman-kano.png'); out = susun('halaman-kano', urut[:1], L, BENTUK, P, LAIN, H) + out
         for x in out: x['halaman'].pop('keluar', None)
         for a, b in zip(out, out[1:]): assert abs(a['selesai'] - b['mulai']) < .01, (a['kode'], b['kode'])
         open(f'{D}/gerak-{nama}.json', 'w').write('{"suara":"manga/fase-3/3.4/vo/' + mp3 + '.mp3","panel":[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False, default=float) for x in out) + '\n]}\n'); print(nama, len(out), 'panel sampai', out[-1]['selesai'], 'detik')
