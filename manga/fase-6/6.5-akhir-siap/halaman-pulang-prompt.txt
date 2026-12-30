@@ -1,0 +1,80 @@
+Amber Wing, misi 6.5, akhir "Siap": halaman 3 dari 3, "Angin membawanya pulang", 8 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-6/6.5-akhir-siap/halaman-pulang.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-6/6.5-akhir-siap/halaman-hijau.png : GAYA GAMBAR dan warna HIJAU hutannya. Kerjakan halaman ini sesudahnya.
+- manga/desain/fase-6-ibu.png : IBU BAYU, BAYU TANPA KACAMATA, serta AMINA dan YUSUF.
+- manga/desain/wulan-marsekal.png : MARSEKAL ADIWANGSA, separuh kanan. Mayor Wulan tidak dipakai.
+- manga/desain/zainab-cole.png : ZAINAB, orang di kiri. Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
+- manga/desain/leyla-rosa.png : MAMA ROSA, separuh kanan. Dr. Leyla tidak dipakai.
+- manga/desain/gilang.png : GILANG.
+- manga/fase-2/2.1-tengah/halaman-puncak.png : IBU GILANG di panel kiri atas: wajah dan baju bunga merahnya. Suasananya tidak dipakai.
+- manga/desain/mateo-hana-solheim.png : hanya TOPI RAJUT MATEO.
+- manga/fase-6/6.5-akhir-siap/tata-letak-pulang.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. The sky is blue and all plants are green on this page.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- SKY AND COLOUR ON THIS PAGE: a soft light blue ordinary sky with ordinary white clouds, and for the first time in the whole story everything that grows is GREEN: wet, deep, many greens, moss, ferns, giant trees. Warm sunlight through leaves. This is the happiest colour of the story.
+- NO AIRCRAFT AT ALL: never draw an aircraft, a spaceship, a missile or any part of one, not even small or in the distance, except the exact piece a panel asks for (a cockpit seen from inside, a plain wing to sit on, a plain metal surface). They are added later from the game. Where a panel says EMPTY STAGE, that area shows only the calm background described there, in full detail, with nothing hinting that something is missing.
+- NO RING OF LIGHT: never draw a glowing circle, a halo or a target around anybody or around the sun. If the story needs one, it is added later.
+- BODIES: natural adult proportions in every panel. The head is one seventh to one eighth of the body height; the shoulders are two and a half heads wide; a hand is as long as the face from chin to hairline. Neck, shoulders and both arms join naturally. Wrists are straight continuations of the forearm, never bent back or twisted; each hand has the thumb on the correct side. Two people side by side stand at the same scale.
+- HANDS: LEFT hand and RIGHT hand always mean the person's OWN hand. THE THUMB RULE: when we see the BACK of a hand with the fingers pointing up, a LEFT hand has its thumb on the RIGHT side of the picture and a RIGHT hand has its thumb on the LEFT side; when we see the PALM it is the other way round. If the hand points sideways or down, turn the picture until the fingers point up and use the same rule. Every forearm runs straight back to its owner: whoever stands at the LEFT of the picture reaches in from the LEFT. A person who faces us has the own LEFT hand on the RIGHT side of the picture. Check every single hand against this before you finish.
+- NAMED OBJECTS: every object named in a panel is there, whole, and only as often as the text says.
+- EMPTY SCREENS AND PAPERS: every screen, page, sign and label is blank or carries only plain unreadable strokes, exactly as its text says. Words are added later.
+- IN THIS PAGE every panel is another place on earth on the same first green morning.
+- THE MOTHER: exactly the attached new sheet, twenty-eight, cream lace kebaya, brown batik skirt, cream shawl wrapped twice.
+- BAYU AFTER 412 YEARS: exactly the attached sheet: the young man WITHOUT cap and goggles, messy dark hair, ordinary warm dark brown EYES, now ALWAYS clearly visible, faint round pressure marks of the goggles on his cheeks; old patched violet uniform, amber band on his LEFT upper arm, THE PIN on his chest, no gloves any more, ONE thin red thread around his bare LEFT wrist.
+- THE MARSHAL: his sheet, bareheaded, plain violet jacket without rank, dark glove on his LEFT hand.
+- ZAINAB: exactly her sheet: very tall, plain muted gold headscarf that covers her hair and neck in every panel, long dark coat. Two thin SMALL gold bracelets, made for a child's wrist, on her LEFT wrist, and nothing on the right. TRANSLATOR on her RIGHT ear, over the scarf.
+- AMINA AND YUSUF: exactly the attached new sheet, awake now.
+
+MOOD OF THIS PAGE: Everybody comes home. Tears, laughter, soup. And one light that keeps watch.
+
+PANEL 1 (left, top, slanted panel). BAYU. Extreme close-up from the side, no tilt: LEFT BAYU's face in three-quarter view, eyes closed, wet; from the RIGHT THE MOTHER's hands: both, whole, in lace sleeves, hold his cheeks, thumbs under his eyes; her face close before his, lips on the first sound of his name.
+MOVES: her thumbs stroking; her lower lip; his eyelids; a tear over her thumb.
+
+PANEL 2 (centre, top, slanted panel). THEY ARE FULL AT LAST. The biggest panel. Slightly from above, tilted 3 degrees: THE MOTHER holds her grown son in both arms, in exactly the round shape they always had, whole hands on his back and in his hair; he is taller than she and has bent down deep, face in her cream shawl, his arms around her, LEFT wrist with the red thread on top; sand, foam, light.
+MOVES: both of them rocking, as one piece; the shawl in the wind; the foam.
+
+PANEL 3 (right, top, slanted panel). IT IS STILL BURNING. In a green forest that was once a parade ground, tilted 4 degrees: a porch lamp with green shade on its post, still glowing in broad daylight, grown over with vines; beside it, in an old wooden chair, THE MARSHAL wakes up, complete, golden crumbs on his shoulders, opens his eyes and looks at the lamp; at his side the small green mound with the red scarf.
+MOVES: his eyelids; his head; the golden crumbs; leaves.
+
+PANEL 4 (left, middle, slanted panel). SHE COUNTS THEM. TWO. In a sunny mud-brick courtyard under a big GREEN mango tree with golden fruit, low, tilted 8 degrees: AMINA and YUSUF, complete, run toward us screaming with laughter; behind them ZAINAB on her knees with wide open arms, gold scarf, laughing and crying.
+MOVES: AMINA, running; YUSUF, running; ZAINAB's arms; the leaves.
+
+PANEL 5 (centre, middle, round panel). ONE EXTRA BOWL. Round panel from above on a long wooden table: many clay bowls of steaming soup in two rows, spoons beside them, and at the end one full bowl with an orange thread of wool laid beside the spoon; MAMA ROSA's broad RIGHT hand, whole hand, is just setting it down.
+MOVES: the hand with the bowl, as one piece; steam.
+
+PANEL 6 (right, middle, slanted panel). THOSE WHO SAID NO. High wide view, tilted 6 degrees: green tree tops at the foot of snowy mountains, thin white kitchen smoke rises between them; in FRONT, large, on a look-out in the highest tree a girl in home-woven clothes, complete, waves to us with her whole arm.
+MOVES: the waving arm, as one piece; the smoke; the tree tops.
+
+PANEL 7 (left, bottom, slanted panel). THAT IS MY BALCONY! Comic, tilted 10 degrees: a small balcony of a tall apartment house grown over with green; through its broken railing sticks the plain violet-grey nose of an old jet; GILANG, complete, thin, big ears, cap missing, hands folded in front of him, shoulders up to his ears, grins guiltily; his small round MOTHER in her flowered red dress, a towel over her shoulder, shakes a wooden spoon at him, and both of them have tears of joy in their eyes.
+MOVES: the arm with the spoon, as one piece; her lower jaw; GILANG's shoulders; falling bits of plaster.
+
+PANEL 8 (right, bottom, slanted panel). STILL ON WATCH. Extreme close-up in black space with sharp stars, no tilt: MATEO'S orange knitted CAP, complete, floats weightless, its ear flaps and cords spread; from the LEFT soft white-gold light falls on it; far below the thin blue edge of the earth.
+MOVES: the cap turning slowly, as one piece; the cords; the light, three times brighter.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 8, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau mata Bayu tertutup kacamata sesudah panel yang membukanya, ada tangan yang kiri dan kanannya tertukar atau jumlah jarinya salah, ada pesawat atau kapal yang tidak diminta, ada tulisan, langit atau hutannya bukan biru dan hijau, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-6/6.5-akhir-siap/halaman-pulang.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
