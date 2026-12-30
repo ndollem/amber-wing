@@ -44,3 +44,10 @@ Berkas `.txt` di folder misi sama dengan commit 113b14e3 di `claude/antrean-cx-l
 - 5.4 `lampu`: lampu pesta ada di sisi kita, di sudut kanan atas, jauh dari Bayu.
 - Lembar `manga/desain/fase-5.png` sudah final (30 Desember): patokan tampilan Bayu dan Cole di Fase 5.
 - 5.2 `hujan` dan 5.3 `kancing`: pakai berkas `-gabungan.png` (dari `perbaiki5.py`), bukan gambar asli CX.
+
+## Cara membangun cutscene Fase 5
+- `manga/3d/lima.py` menyatukan halaman CX dan adegan 3D; `manga/3d/garis_panel.py` mencari sendiri garis tiap panel di halaman CX.
+- Bingkai 3D: `KERJA3D=<folder kerja> python3 manga/3d/alam/adegan5.py --penuh`. Gerak: `python3 manga/fase-5/5.N/gerak.py <folder bingkai>`.
+- 5.2 punya dua penutup. `5.2/cabang.py` memotong narasinya menjadi `tembok` dan `terjun`; game memutar `gerak-tutup-tembok.json` atau `gerak-tutup-terjun.json` sesuai pilihan pemain.
+- 5.4 punya tiga bagian: pembuka, penutup (sesudah tembakan terakhir), dan kredit. Cincin di kredit digambar lewat kode. Langit biru baru muncul di penutup.
+- Status: digerakkan, menunggu persetujuan pemilik game.

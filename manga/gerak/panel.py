@@ -15,9 +15,13 @@ def simpan(L, nama, a, m, pad=16):
     ys, xs = np.nonzero(m); y0, y1, x0, x1 = max(0, ys.min() - pad), min(1024, ys.max() + 1 + pad), max(0, xs.min() - pad), min(1536, xs.max() + 1 + pad)
     Image.fromarray(np.dstack([a, m * 255]).astype('uint8')[y0:y1, x0:x1]).save(f'{L}/{nama}.png'); return (x0, y0, x1, y1)
 
+def asal(f):
+    """teks asal pemotong panel, untuk sidik jarinya: fungsi biasa, atau objek dengan isinya"""
+    try: return inspect.getsource(f)
+    except TypeError: return inspect.getsource(type(f)) + repr({k: v for k, v in getattr(f, '__self__', f).__dict__.items() if not hasattr(v, '__dict__')})
 def potong_sekali(o):
     """potong_panel, tetapi dilewati kalau gambar, garis kasar, dan kodenya belum berubah"""
-    c = f"{o['L']}/{o['k']}.json"; sidik = hashlib.md5(repr([{a: v for a, v in o.items() if a not in ('L', 'gambar', 'asli', 'latar', 'arah', 'sambung_arah')}, inspect.getsource(potong_panel), inspect.getsource(lp), [(p_, inspect.getsource(f_)) for p_, f_ in [*o.get('arah', ()), *o.get('sambung_arah', {}).items()]], inspect.getsource(o['latar']) if o.get('latar') else '']).encode() + open(o['gambar'], 'rb').read()).hexdigest()
+    c = f"{o['L']}/{o['k']}.json"; sidik = hashlib.md5(repr([{a: v for a, v in o.items() if a not in ('L', 'gambar', 'asli', 'latar', 'arah', 'sambung_arah')}, inspect.getsource(potong_panel), inspect.getsource(lp), [(p_, inspect.getsource(f_)) for p_, f_ in [*o.get('arah', ()), *o.get('sambung_arah', {}).items()]], asal(o['latar']) if o.get('latar') else '']).encode() + open(o['gambar'], 'rb').read()).hexdigest()
     if os.path.exists(c) and (q := json.load(open(c)))['sidik'] == sidik: return o['k'], q['kotak'], q['buka']
     cv2.setNumThreads(1); k, kotak, buka = potong_panel(o); 
     if 'tutup' in o or 'tutup_' in o:

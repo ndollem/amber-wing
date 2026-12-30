@@ -106,4 +106,4 @@ class Campur:
             out = sorted((x for h in dict.fromkeys(s.KE.values()) if (u := [x for x in urut if s.KE[x[0][:2]] == h]) for x in susun(f'halaman-{h}', u, s.L, s.BENTUK, {}, s.LAIN, H)), key=lambda x: x['mulai'])
             for x in out: x['halaman'].pop('keluar', None)
             for p, q in zip(out, out[1:]): assert abs(p['selesai'] - q['mulai']) < .01, (p['kode'], q['kode'])
-            open(f'{s.D}/gerak-{nama}.json', 'w').write('{"suara":"manga/fase-4/' + s.misi + '/vo/' + mp3 + '.mp3","panel":[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False, default=float) for x in out) + '\n]}\n'); print(nama, len(out), 'panel sampai', out[-1]['selesai'], 'detik')
+            open(f'{s.D}/gerak-{nama}.json', 'w').write('{"suara":"' + os.path.relpath(s.D, f'{DI}/../..') + '/vo/' + mp3 + '.mp3","panel":[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False, default=float) for x in out) + '\n]}\n'); print(nama, len(out), 'panel sampai', out[-1]['selesai'], 'detik')

@@ -40,21 +40,29 @@ def lapis(foto, kali=(1, 1, 1), tambah=(0, 0, 0), garis=True, tepi=None):
     if tepi is not None: q = b & ~np.roll(b, (1, 0), (0, 1)); w[q] = w[q] * .3 + np.array(tepi) * .7
     if garis: g_ = cv2.dilate(b.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_CROSS, (3, 3))) > 0; w[g_ & ~b] = NAVY; m = g_
     return bintik(w.astype(np.uint8), 3.), m
+def olah_(l, c, im):
+    """warna dipudarkan, atau muka air memantulkan langit di atasnya"""
+    H = c.shape[0]; m = np.ones(c.shape[:2], bool) if not l.get('cermin') else l['_m']
+    if l.get('pudar'): a_ = c.astype(np.float32).mean(2, keepdims=True); c = np.clip(c * (1 - l['pudar']) + a_ * l['pudar'], 0, 255).astype(np.uint8)
+    if l.get('cermin'): y0 = int(np.argmax(m.any(1))); q_ = np.zeros_like(im); z_ = im[max(0, 2 * y0 - H):y0][::-1]; q_[y0:y0 + len(z_)] = z_[:H - y0]; g_ = (np.sin(np.arange(H) * 1.3) * np.linspace(0, 3, H)).round().astype(int); q_ = np.stack([np.roll(r1, s1_, 0) for r1, s1_ in zip(q_, g_)]); c = np.clip(c * (1 - l['cermin']) + q_ * l['cermin'], 0, 255).astype(np.uint8)
+    return c
 def rakit_adegan(ADEGAN, folder, nama=None, simpan=True):
     """setiap adegan: dict(uk=(W, H), latar, kam=dict(mata, ke, sudut, putar), lapis=[dict(nama, isi, kali, tambah, garis, kam)], akhir=fungsi). Hasil: gambar utuh per adegan, dan lapisannya di folder"""
     os.makedirs(folder, exist_ok=True); s_ = Simpan(folder); D, out = {}, {}; N = nama or list(ADEGAN)
     for n in N:
         a = ADEGAN[n]; W, H = a['uk'][0] // 2, a['uk'][1] // 2
-        for k, l in enumerate(a['lapis']): D[f'{n}_{l.get("nama", k)}'] = dict(W=W, H=H, **{**a['kam'], **l.get('kam', {})}, isi=l['isi'], waktu=l.get('waktu', .3))
+        for k, l in enumerate(a['lapis']): [D.__setitem__(f'{n}_{l.get("nama", k)}{"" if i == 0 else f"_{i}"}', dict(W=W, H=H, **{**a['kam'], **l.get('kam', {})}, isi=l['isi'], waktu=l.get('waktu', .3) + i * l.get('dt', .35))) for i in range(l.get('bingkai', 1))]
     F = potret56(D)
     for n in N:
         a = ADEGAN[n]; W, H = a['uk'][0] // 2, a['uk'][1] // 2; im = bintik(latar(a['latar'], W, H), 3.); im = a['bawah'](im, W, H) if a.get('bawah') else im; simpan and s_(f'{n}-langit', besar(im))
         for k, l in enumerate(a['lapis']):
             c, m = lapis(F[f'{n}_{l.get("nama", k)}'], l.get('kali', (1, 1, 1)), l.get('tambah', (0, 0, 0)), l.get('garis', True), l.get('tepi')); ol = l.get('olah')
             if ol: c, m = ol(c, m, W, H)
-            if l.get('pudar'): a_ = c.astype(np.float32).mean(2, keepdims=True); c = np.clip(c * (1 - l['pudar']) + a_ * l['pudar'], 0, 255).astype(np.uint8)
-            if l.get('cermin'): y0 = int(np.argmax(m.any(1))); q_ = np.zeros_like(im); z_ = im[max(0, 2 * y0 - H):y0][::-1]; q_[y0:y0 + len(z_)] = z_[:H - y0]; g_ = (np.sin(np.arange(H) * 1.3) * np.linspace(0, 3, H)).round().astype(int); q_ = np.stack([np.roll(r1, s1_, 0) for r1, s1_ in zip(q_, g_)]); c = np.clip(c * (1 - l['cermin']) + q_ * l['cermin'], 0, 255).astype(np.uint8)
-            simpan and s_(f'{n}-{l.get("nama", k)}', besar(c), dua(m)); im = np.where(m[..., None], c, im)
+            l['_m'] = m; c = olah_(l, c, im)
+            simpan and s_(f'{n}-{l.get("nama", k)}', besar(c), dua(m))
+            for i in range(1, l.get('bingkai', 1)):
+                c2, m2 = lapis(F[f'{n}_{l.get("nama", k)}_{i}'], l.get('kali', (1, 1, 1)), l.get('tambah', (0, 0, 0)), l.get('garis', True), l.get('tepi')); c2 = olah_(l, c2, im); simpan and s_(f'{n}-{l.get("nama", k)}_{i}', besar(c2), dua(m2 & ((np.abs(c2.astype(int) - c).max(2) > 0) | ~m)))
+            im = np.where(m[..., None], c, im)
         if a.get('akhir'): im = a['akhir'](im, W, H)
         out[n] = besar(im); Image.fromarray(out[n]).save(f'{folder}/_{n}.png')
     return out
