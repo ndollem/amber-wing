@@ -1,0 +1,85 @@
+Amber Wing, misi 6.2 "Harmattan", pembuka dan awal penutup: halaman 1 dari 2, "Jadi kamu tidak boleh benar", 10 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-6/6.2/halaman-abu.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-5/5.4/halaman-biru.png : GAYA GAMBAR, dan warna BIRU langitnya. Orang dan tempatnya tidak dipakai. Kalau berkas ini belum ada, pakai manga/fase-3/3.4/halaman-subuh-gabungan.png hanya untuk gaya gambar.
+- manga/desain/zainab-cole.png : ZAINAB, orang di kiri. Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
+- manga/desain/bayu.png : BAYU dengan topi dan kacamata tuanya. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/mateo-hana-solheim.png : HANA. Mateo dan Solheim tidak dipakai.
+- manga/acuan/fase-6/reruntuhan.png : TEMBOK HANGUS, bentuknya saja, tanpa warna.
+- manga/fase-6/6.2/tata-letak-abu.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky; green only where the text says it.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- SKY AND COLOUR ON THIS PAGE: almost no colour: the sky is nearly white with the last hint of pale blue, hard short shadows, everything a little overexposed and dry. Uniforms stay violet, skin stays warm. Trees and bushes are still in dark reds.
+- NO AIRCRAFT AT ALL: never draw an aircraft, a spaceship, a missile or any part of one, not even small or in the distance, except the exact piece a panel asks for (a cockpit seen from inside, a plain wing to sit on, a plain metal surface). They are added later from the game. Where a panel says EMPTY STAGE, that area shows only the calm background described there, in full detail, with nothing hinting that something is missing.
+- NO RING OF LIGHT: never draw a glowing circle, a halo or a target around anybody or around the sun. If the story needs one, it is added later.
+- BODIES: natural adult proportions in every panel. The head is one seventh to one eighth of the body height; the shoulders are two and a half heads wide; a hand is as long as the face from chin to hairline. Neck, shoulders and both arms join naturally. Wrists are straight continuations of the forearm, never bent back or twisted; each hand has the thumb on the correct side. Two people side by side stand at the same scale.
+- HANDS: LEFT hand and RIGHT hand always mean the person's OWN hand. THE THUMB RULE: when we see the BACK of a hand with the fingers pointing up, a LEFT hand has its thumb on the RIGHT side of the picture and a RIGHT hand has its thumb on the LEFT side; when we see the PALM it is the other way round. If the hand points sideways or down, turn the picture until the fingers point up and use the same rule. Every forearm runs straight back to its owner: whoever stands at the LEFT of the picture reaches in from the LEFT. A person who faces us has the own LEFT hand on the RIGHT side of the picture. Check every single hand against this before you finish.
+- NAMED OBJECTS: every object named in a panel is there, whole, and only as often as the text says.
+- EMPTY SCREENS AND PAPERS: every screen, page, sign and label is blank or carries only plain unreadable strokes, exactly as its text says. Words are added later.
+- BURNED KANO: grey ash as high as an ankle, black broken mud walls with pointed corners, no colour at all, sky nearly white, soot drifting. The only colours are the people.
+- ZAINAB'S HANDS today: bare, grey with ash, small cuts on the palms and a little dried dark red on the fingers; the two small gold bracelets on her LEFT wrist.
+- ZAINAB: exactly her sheet: very tall, plain muted gold headscarf that covers her hair and neck in every panel, long dark coat. Two thin SMALL gold bracelets, made for a child's wrist, on her LEFT wrist, and nothing on the right. TRANSLATOR on her RIGHT ear, over the scarf.
+- BAYU: exactly his old sheet: patched dark red-brown leather cap with two hanging ear flaps, scratched old round goggles, patched violet flight uniform with open collar, amber band on his LEFT upper arm, THE PIN on the LEFT side of his chest, thin brown gloves. No scarf. His eyes are NEVER visible, not even as a shadow behind the glass; his feelings show in his mouth, chin, shoulders and hands. Clean skin, no stubble.
+- HIS LEFT WRIST: the red cloth is gone for ever. Only ONE single thin red thread is tied around his LEFT wrist, over the glove.
+- HANA: exactly her sheet: exact chin-length black bob with fringe, high off-white collar and exact off-white cuffs, violet uniform. TRANSLATOR on her RIGHT ear.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap, the LEFT side of the picture when he faces us. SEKAR has none. IMPORTANT: draw the box on BAYU'S cap in EVERY panel where his head is visible.
+- TRANSLATOR SIDE: always the person's own RIGHT ear. When a face is turned so that only the LEFT ear is visible, there is no box. Nobody ever has two.
+
+MOOD OF THIS PAGE: Grey, dry and merciless; then three quiet words from somebody who never made a mistake.
+
+PANEL 1 (left, top, slanted panel). SHE HAS DUG EVERYWHERE. The biggest panel. Camera flat on the ground, extreme wide lens, tilted 5 degrees: in FRONT the blade of one old shovel, complete, stands in grey ash; behind it one empty hole after the other, more than ten, away to a black broken wall; far behind, small, complete, bent, ZAINAB with the long coat kneels at the last hole.
+MOVES: ash sliding from the blade; soot drifting, two layers; ZAINAB, digging.
+
+PANEL 2 (centre, top, slanted panel). HER HANDS. Extreme close-up on a worn wooden shaft standing upright: both ZAINAB'S HANDS around it, whole hands, thumbs wrapped to the front: the LEFT hand with the two bracelets above, the RIGHT hand below; ash, small cuts, dried dark red on the wood.
+MOVES: both hands with the shaft, as one piece; the bracelets; falling ash.
+
+PANEL 3 (right, top, slanted panel). HE COMES WITH EMPTY HANDS. Low, past ZAINAB's dark shoulder and gold scarf at the LEFT border: BAYU, complete, old uniform, walks slowly toward us through the ash, both arms a little away from his body, both PALMS open to the front, whole hands, thumbs pointing outward; one thin red thread on the LEFT wrist (RIGHT side of the picture); his mouth speaks very carefully.
+MOVES: BAYU, one step; his lower jaw; ash around his boots.
+
+PANEL 4 (left, middle, slanted panel). ONLY ASHES. Close from behind, no tilt: ZAINAB's back from the hips up, coat grey with ash, scarf still golden, head bent; she speaks into the hole and does not turn round; handprints of ash on her own shoulder.
+MOVES: her shoulders; ash trickling from the coat; the end of the scarf.
+
+PANEL 5 (centre, middle, round panel). THE SHOVEL STOPS. Round panel, extreme close-up: the full blade of the shovel hangs still in the air, ash pouring from both edges in two thin streams.
+MOVES: the two streams of ash; the blade trembling.
+
+PANEL 6 (centre, middle, slanted panel). THEN YOU MUST NOT BE RIGHT. Extreme close-up of ZAINAB from below, tilted 9 degrees, white sky behind: she has turned round, and it is a face we have never seen: eyes wide, red and burning, upper lip pulled up, every word pressed out between the teeth, two clean tear tracks in the ash on her cheeks.
+MOVES: her lower jaw; her eyelids; ash falling from the scarf.
+
+PANEL 7 (right, middle, slanted panel). PAST HIM. Wide lens at shoulder height, tilted 7 degrees: ZAINAB strides toward us at the LEFT, huge, looking straight ahead; right behind her BAYU at the RIGHT, facing the other way, turned half after her, mouth open; one finger's width between her shoulder and his.
+MOVES: ZAINAB coming closer, as one piece; the coat; BAYU's head turning.
+
+PANEL 8 (left, bottom, slanted panel). LOCKED. Extreme close-up in a dark cockpit, a steady small red light on everything: ZAINAB's RIGHT hand around the control stick, whole hand and coat sleeve coming from the lower RIGHT, ash and dried cuts; the forefinger lies curled ON the trigger.
+MOVES: the forefinger tightening; the red light; ash falling from the sleeve.
+
+PANEL 9 (centre, bottom, slanted panel). ZERO. Close-up of HANA in her cockpit straight from the front, grey helmet pushed back, no visor, white light: the perfect face is falling apart: eyes lowered, tears dropping from the lashes, lips trembling, and she goes on speaking; both her hands lie open in her lap at the lower border, whole hands, palms up.
+MOVES: her lower jaw; the tears; her shoulders.
+
+PANEL 10 (right, bottom, slanted panel). SHE KNOWS THAT TREE. Extreme close-up of ZAINAB from the front in her cockpit: the anger is suddenly gone; eyes wide open, mouth open like a girl; the red light on her face goes out; at the lower LEFT border her RIGHT hand, whole hand, forefinger stretched away from the trigger.
+MOVES: her pupils; the red light going out; the finger.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 10, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau mata Bayu terlihat, ada tangan yang kiri dan kanannya tertukar atau jumlah jarinya salah, ada pesawat atau kapal yang tidak diminta, ada tulisan, warna langitnya salah, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-6/6.2/halaman-abu.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
