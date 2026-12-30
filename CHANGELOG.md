@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Fase 5 dan 6: 74 adegan 3D (jet, langit, bentang alam) dirender langsung dari daftar desain, tiap benda di lapisannya sendiri. Kalau sebuah desain diganti, cukup dirender ulang. Belum digerakkan dan belum disetujui; menunggu gambar CX. Cutscene Fase 5 dan 6 tidak akan bertanda siap sebelum disetujui.
 - Fase 6: teks CX lengkap untuk 6.0 sampai 6.5 dan kedua akhirnya (22 halaman, 197 panel), dan dua lembar acuan baru (Raka di dalam baju kaca; Ibu Bayu dengan wajahnya, mata Bayu, Amina dan Yusuf). Langit biru, malam yang bersih, dan hutan hijau hanya di halaman yang waktunya sudah tiba.
 - Fase 5 dimulai: rencana panel Fase 5 dan 6, lembar acuan baru (Bayu berseragam baru, Cole dengan topi Mateo, hewan kecil), dan teks CX lengkap untuk 5.1 sampai 5.4 (10 halaman, 92 panel). Tiap prompt sekarang menyebut kiri atau kanan setiap tangan dan letak ibu jarinya. Rekaman narasi Fase 5 dan 6 ikut diambil.
 - Misi 4.6 penutup: tangan Bayu di leher Cole dan tangan yang menjatuhkan abu sekarang tangan kiri, sesuai kain merahnya. Teks CX untuk lima lengan terpisah ditulis, supaya adegan menyatukan tangan jelas kiri dan kanannya. Belum disetujui.

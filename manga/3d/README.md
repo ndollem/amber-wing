@@ -18,3 +18,10 @@ Folder kerja diatur lewat `KERJA3D`: harus berisi `fotogua.cjs`, folder `pw/` (s
 1. `adegan4N.py`: semua adegan 3D satu misi. `python3 adegan4N.py nama` membuat contoh diam di folder kerja.
 2. `bingkai4N.py`: bingkai dan potongan geraknya, ke folder `g4N` di folder kerja.
 3. `manga/fase-4/4.N/gerak.py <folder g4N>`: hanya letak panel, urutan, dan gerak. Mesinnya di `campur.py`. Panel CX yang belum ada diisi kotak penanda; begitu `halaman-dekat-K.png` atau `halaman-dekat-K-gabungan.png` ada di folder misinya, gambarnya terpasang di tempat yang sama saat `gerak.py` dijalankan ulang.
+
+## Fase 5 dan 6: `alam/`
+Semua adegan 3D Fase 5 dan 6 dirender dengan satu alat, langsung dari daftar desain (`src/pesawat/fase4..6/daftar.ts` di branch `claude/peaceful-fermi-dek7kz`). Tiap benda yang bergerak menjadi lapisan sendiri, dan langitnya selalu lapisan sendiri.
+- `gua56.ts`, `gua56.html`, `vite.gua56.ts`: salin ke salinan branch desain (`.ts` ke `src/`, sisanya ke akar), lalu `npx vite build -c vite.gua56.ts`. Bentang alam (retakan es, bukit tembok, pegunungan, laut, geladak, abu, dasar laut) dibuat di sini.
+- `adegan5.py`, `adegan6.py`: kamera, benda, dan warna tiap adegan di kamus `ADEGAN` dan `A6`. `KERJA3D=... python3 adegan5.py 54-lorong` merender satu adegan; tanpa nama, semuanya (sekitar 15 detik).
+- **Kalau sebuah desain diganti:** ambil salinan branch desain yang baru, bangun ulang, jalankan lagi. Nama bendanya tidak berubah.
+- Lembar contohnya: `manga/fase-5/contoh-3d.png` dan `manga/fase-6/contoh-3d.png` (spoiler).
