@@ -93,10 +93,10 @@
     {
       "id": "5.1",
       "jalan": "8a3bc2805b6a2aa3",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2026-12-30T17:27:34+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
+      "selesai": "2026-12-30T17:33:21+07:00",
+      "gambar_dibuat": 2,
       "catatan": ""
     }
   ]
