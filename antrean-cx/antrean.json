@@ -78,6 +78,15 @@
       "baca": ["manga/fase-4/4.6/KIRIM-KE-CX.txt"],
       "hasil": ["manga/fase-4/4.6/halaman-dekat-1.png", "manga/fase-4/4.6/halaman-dekat-2.png"],
       "jumlah_gambar": 2
+    },
+    {
+      "id": "4.6-tangan",
+      "status": "siap",
+      "branch": "claude/dazzling-ritchie-0w5tpo",
+      "commit": "74b8b2eaf2586c46f6be4454ba4ec457e9ed0fff",
+      "baca": ["manga/fase-4/4.6/halaman-tangan-prompt.txt"],
+      "hasil": ["manga/fase-4/4.6/halaman-tangan.png"],
+      "jumlah_gambar": 1
     }
   ]
 }
