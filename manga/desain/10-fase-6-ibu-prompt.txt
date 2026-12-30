@@ -1,0 +1,27 @@
+Lembar tokoh Fase 6 game "Amber Wing": IBU BAYU dengan wajahnya, MATA BAYU, serta AMINA dan YUSUF. SPOILER TERBESAR. Buat SATU gambar saja, dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode.
+
+BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+CEK DULU: kalau manga/desain/fase-6-ibu.png sudah ada, berhenti. Jangan membuat gambar apa pun.
+GAMBAR ACUAN, sertakan semuanya sebagai gambar masukan:
+1. manga/desain/ibu.png : IBU BAYU. Kebaya, selendang, kain batik, sandal, dan badannya persis ini. Sekarang wajahnya terlihat.
+2. manga/desain/bayu.png : BAYU. Hidung, mulut, pipi, rambut, dan badannya persis ini.
+3. manga/desain/zainab-cole.png : ZAINAB, orang di kiri. Amina dan Yusuf anaknya: warna kulit dan wajahnya mirip.
+JANGAN menggambar ulang yang sudah punya acuan.
+
+"""
+Character reference sheet, landscape 1536x1024, plain light cream background, no text, no labels, no frames, authentic pixel art in exactly the same style as the attached sheets: same pixel size, same dark outlines, same flat two-tone shading, same warm amber rim light from the left. Clear empty space between everything, nothing overlapping, nothing cut off by the sheet.
+
+LEFT HALF: THE MOTHER, Siti, twenty-eight years old, from Java, clothes of long ago, exactly as on her sheet: cream lace kebaya, brown batik skirt, thin sandals, a long cream shawl wrapped TWICE around her upper body and over the back of her head. Now we see her face: a young, soft, ordinary, beautiful face, warm brown skin, straight dark eyebrows, calm dark brown eyes, a small straight nose, dark hair combed back, one loose strand. BAYU has her cheeks, her eyebrows and her ears.
+1 full body, standing from the front, both arms half raised in front of her chest in a round shape as if she held a child of six, but the space between them is EMPTY; both hands whole, palms toward her own body.
+2 four large heads: asleep, eyes closed, completely peaceful; panic, mouth open, calling, eyes searching; reading something, tears standing in her eyes, lips just open; the happiest smile, eyes wet and narrow.
+
+MIDDLE: BAYU WITHOUT CAP AND GOGGLES, three large heads of exactly the young man of his sheet, about nineteen, messy dark hair pressed flat by a cap: for the first time his EYES are visible: ordinary, warm, dark brown, young, a little shy; light round pressure marks of the goggles on his cheeks and brow. 1 squinting into the sun and laughing; 2 looking at somebody, unable to speak, eyes full of tears; 3 calm, smiling.
+
+RIGHT: AMINA, nine, and YUSUF, six, sister and brother, from northern Nigeria, dark brown skin, ZAINAB's children: AMINA in a plain ochre dress with a plain thin cream headscarf slipped back over short braids; YUSUF in a plain rust-red shirt and shorts, very short hair, barefoot. Their wrists are bare.
+1 both curled up asleep on the ground close together, AMINA behind YUSUF, her two hands laid over his two ears, faces calm, eyes closed; 2 both running and laughing, full body, small.
+
+Do not use blue. No lettering, no signs, no other people.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Ulangi satu kali saja kalau ada kesalahan besar: orangnya kurang, orangnya terpotong, atau wajahnya karikatur. jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+Simpan ke manga/desain/fase-6-ibu.png, commit dan push ke codex/manga, tunjukkan kepadaku, lalu berhenti.
