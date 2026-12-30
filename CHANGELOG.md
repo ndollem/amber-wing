@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Misi 5.3 digerakkan. Pena Mayor Wulan benar-benar mencoret nama ketiga lalu berhenti di nama Mateo, dan kancing teratas Bayu tetap terbuka sesudah Marsekal pergi. Belum disetujui.
 - Misi 5.2 digerakkan: pembuka dan dua penutup terpisah (Tembok Besar atau air terjun), sesuai pilihan pemain. Belum disetujui.
 - Misi 5.1 digerakkan: pembuka dan penutup, gabungan gambar CX (orang dan benda) dan adegan 3D (jet, langit, es). Mesin baru untuk Fase 5 dan 6 mencari sendiri garis panel di halaman CX. Belum disetujui.
 - Gambar CX 5.1, 5.2, dan 5.3 masuk. Dua tangan dibetulkan lewat kode: jari keenam Cole di pagar (5.2) dibuang, dan tangan Marsekal yang membuka kancing (5.3) sekarang tangan kanan. Gambar asli CX tetap utuh. Belum disetujui.
