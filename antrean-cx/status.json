@@ -120,11 +120,11 @@
     {
       "id": "5.4",
       "jalan": "7a09c94484cac13e",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2026-12-30T19:04:22+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
-      "catatan": ""
+      "selesai": "2026-12-30T19:15:33+07:00",
+      "gambar_dibuat": 5,
+      "catatan": "Biru dan lampu masing-masing diulang sekali untuk jumlah jari."
     }
   ]
 }
