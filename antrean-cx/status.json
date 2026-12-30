@@ -107,6 +107,15 @@
       "selesai": "2026-12-30T17:46:17+07:00",
       "gambar_dibuat": 3,
       "catatan": ""
+    },
+    {
+      "id": "5.3",
+      "jalan": "c837de441cd3c341",
+      "status": "dikerjakan",
+      "mulai": "2026-12-30T18:01:14+07:00",
+      "selesai": null,
+      "gambar_dibuat": null,
+      "catatan": ""
     }
   ]
 }
