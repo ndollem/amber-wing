@@ -19952,7 +19952,43 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-4/4.2/lapisan/D5-L-akhir.png",
+     "berkas": "manga/fase-4/4.2/lapisan/D5-L-a0.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/D5-L-a1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/D5-L-a2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/D5-L-a3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/D5-L-a4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/D5-L-a5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/D5-L-a6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/D5-L-a7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/D5-L-a8.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/D5-L-a9.png",
      "ada": true
     },
     {
@@ -20454,6 +20490,22 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-4/4.2/lapisan/D9-L-c04.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/D9-L-c05.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/D9-L-c06.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/D9-L-c07.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-4/4.2/lapisan/D9-L-c10.png",
      "ada": true
     },
@@ -20467,6 +20519,22 @@
     },
     {
      "berkas": "manga/fase-4/4.2/lapisan/D9-L-c13.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/D9-L-c14.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/D9-L-c15.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/D9-L-c16.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/D9-L-c17.png",
      "ada": true
     },
     {
@@ -20486,7 +20554,31 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-4/4.2/lapisan/D9-L-c24.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/D9-L-c25.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/D9-L-c26.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/D9-L-c27.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/D9-L-cole.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-4/4.2/lapisan/D9-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.2/lapisan/D9-L-lengan.png",
      "ada": true
     },
     {
@@ -20687,10 +20779,6 @@
     },
     {
      "berkas": "manga/fase-4/4.2/lapisan/peta-D8-L-z1.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-4/4.2/lapisan/peta-D9-L-latar.png",
      "ada": true
     },
     {
@@ -20933,7 +21021,15 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-4/4.3/lapisan/D4-L-buka.png",
+     "berkas": "manga/fase-4/4.3/lapisan/D3-L-tangan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/D3-L-tekan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/D4-L-antara.png",
      "ada": true
     },
     {
@@ -21057,11 +21153,7 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-4/4.3/lapisan/peta-D3-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-4/4.3/lapisan/peta-D4-L-buka.png",
+     "berkas": "manga/fase-4/4.3/lapisan/peta-D4-L-antara.png",
      "ada": true
     },
     {
@@ -21216,7 +21308,13 @@
      "kode": "D7",
      "mulai": 39.35,
      "selesai": 41.5,
-     "subtitle": []
+     "subtitle": [
+      {
+       "mulai": 40.04,
+       "id": "Bayu melihat ke arah Cole. Cole memalingkan muka.",
+       "en": "Bayu looked at Cole. Cole turned his face away."
+      }
+     ]
     },
     {
      "kode": "E2",
@@ -21224,7 +21322,7 @@
      "selesai": 43.3,
      "subtitle": [
       {
-       "mulai": 41.55,
+       "mulai": 41.5,
        "id": "Bayu melihat ke arah Cole. Cole memalingkan muka.",
        "en": "Bayu looked at Cole. Cole turned his face away."
       }
@@ -21279,7 +21377,7 @@
     {
      "kode": "E3",
      "mulai": 59.58,
-     "selesai": 62.71,
+     "selesai": 62.75,
      "subtitle": [
       {
        "mulai": 59.63,
@@ -21289,9 +21387,9 @@
      ]
     },
     {
-     "kode": "B9",
-     "mulai": 62.71,
-     "selesai": 68.56,
+     "kode": "E3b",
+     "mulai": 62.75,
+     "selesai": 67.55,
      "subtitle": [
       {
        "mulai": 62.81,
@@ -21301,12 +21399,24 @@
      ]
     },
     {
+     "kode": "B9",
+     "mulai": 67.55,
+     "selesai": 68.86,
+     "subtitle": [
+      {
+       "mulai": 67.55,
+       "id": "Nyala. Mati. Nyala. Mati. Nyala.",
+       "en": "On. Off. On. Off. On."
+      }
+     ]
+    },
+    {
      "kode": "E4",
-     "mulai": 68.56,
+     "mulai": 68.86,
      "selesai": 72.51,
      "subtitle": [
       {
-       "mulai": 68.81,
+       "mulai": 68.91,
        "id": "Wajahnya runtuh, tanpa suara.",
        "en": "His face crumbled, without a sound."
       }
@@ -21327,22 +21437,10 @@
     {
      "kode": "E5",
      "mulai": 74.8,
-     "selesai": 77.5,
-     "subtitle": [
-      {
-       "mulai": 74.8,
-       "id": "Lalu terdengar ketukan di pintu. Ia menghapus wajahnya, memakai topinya, dan berdiri tegak.",
-       "en": "Then came a knock at the door. He wiped his face, put on his cap, and stood up straight."
-      }
-     ]
-    },
-    {
-     "kode": "E7",
-     "mulai": 77.5,
      "selesai": 80.76,
      "subtitle": [
       {
-       "mulai": 77.5,
+       "mulai": 74.8,
        "id": "Lalu terdengar ketukan di pintu. Ia menghapus wajahnya, memakai topinya, dan berdiri tegak.",
        "en": "Then came a knock at the door. He wiped his face, put on his cap, and stood up straight."
       }
@@ -21361,7 +21459,7 @@
      ]
     },
     {
-     "kode": "E5b",
+     "kode": "E7",
      "mulai": 83.38,
      "selesai": 87.61,
      "subtitle": [
@@ -21410,6 +21508,14 @@
     }
    ],
    "gambar": [
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/B6-L-daun.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/B6-L-getar.png",
+     "ada": true
+    },
     {
      "berkas": "manga/fase-4/4.3/lapisan/B6-L-latar.png",
      "ada": true
@@ -21471,6 +21577,10 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-4/4.3/lapisan/D6-L-bayu.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-4/4.3/lapisan/D6-L-diam.png",
      "ada": true
     },
@@ -21479,7 +21589,11 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-4/4.3/lapisan/D6-L-z1.png",
+     "berkas": "manga/fase-4/4.3/lapisan/D6-L-tgka.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/D6-L-tgki.png",
      "ada": true
     },
     {
@@ -21491,7 +21605,7 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-4/4.3/lapisan/D8-L-buka.png",
+     "berkas": "manga/fase-4/4.3/lapisan/D8-L-antara.png",
      "ada": true
     },
     {
@@ -21531,7 +21645,23 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-4/4.3/lapisan/E3-L-gelapt.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-4/4.3/lapisan/E3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/E3-L-tangan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/E3-L-tangang.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/E3-L-tekan.png",
      "ada": true
     },
     {
@@ -21547,11 +21677,31 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-4/4.3/lapisan/E6-L-bayang.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/E6-L-depan.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-4/4.3/lapisan/E6-L-diam.png",
      "ada": true
     },
     {
+     "berkas": "manga/fase-4/4.3/lapisan/E6-L-kosong.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-4/4.3/lapisan/E6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/E7-L-antara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/E7-L-diam.png",
      "ada": true
     },
     {
@@ -21588,14 +21738,6 @@
     },
     {
      "berkas": "manga/fase-4/4.3/lapisan/T5-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-4/4.3/lapisan/T5-L-r0.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-4/4.3/lapisan/T5-L-r1.png",
      "ada": true
     },
     {
@@ -21671,10 +21813,6 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-4/4.3/lapisan/peta-B6-L-latar.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-4/4.3/lapisan/peta-B7-L-latar.png",
      "ada": true
     },
@@ -21695,22 +21833,6 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-4/4.3/lapisan/peta-D6-L-antara.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-4/4.3/lapisan/peta-D6-L-diam.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-4/4.3/lapisan/peta-D6-L-latar.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-4/4.3/lapisan/peta-D6-L-z1.png",
-     "ada": true
-    },
-    {
      "berkas": "manga/fase-4/4.3/lapisan/peta-D7-L-latar.png",
      "ada": true
     },
@@ -21719,7 +21841,7 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-4/4.3/lapisan/peta-D8-L-buka.png",
+     "berkas": "manga/fase-4/4.3/lapisan/peta-D8-L-antara.png",
      "ada": true
     },
     {
@@ -21748,14 +21870,6 @@
     },
     {
      "berkas": "manga/fase-4/4.3/lapisan/peta-E2-L-z1.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-4/4.3/lapisan/peta-E3-L-gelap.png",
-     "ada": true
-    },
-    {
-     "berkas": "manga/fase-4/4.3/lapisan/peta-E3-L-latar.png",
      "ada": true
     },
     {

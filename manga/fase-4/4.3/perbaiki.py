@@ -32,5 +32,7 @@ def dua():
     # panel 6: garis usia di wajah Solheim, seperti di lembarnya
     K = Kuas(a, (1284, 424, 1336, 474)); W = (206, 130, 94)
     for g in ([(1303, 443), (1307, 445.4), (1311, 445)], [(1321, 443), (1326, 444.6), (1329, 443.4)], [(1309, 453), (1307.6, 458), (1309, 463)], [(1331, 452), (1331.6, 457), (1330, 462)], [(1306, 429.4), (1312, 428.4), (1318, 429.2)], [(1298, 440), (1300.6, 443)]): K.garis(g, W, 1.1)
-    K.jadi(); return a
+    K.jadi()
+    # panel 4: bidang polos di dahinya mendapat bintik dan bayangan kulit
+    q = daerah([(500, 404), (578, 404), (578, 462), (500, 462)]); u, n_ = np.unique(a[q], axis=0, return_counts=True); m = q & (a == u[n_.argmax()]).all(2); yy, xx = np.mgrid[0:1024, 0:1536]; t = ((xx + yy) % 2 * 2 - 1) * 4 + ((xx // 2 * 7 + yy // 2 * 13) % 5 - 2) * 1.6 + np.where(yy > 428 + (xx - 540) * .55, -12, 3); a[m] = np.clip(a + t[..., None], 0, 255).astype(np.uint8)[m]; return a
 if __name__ == '__main__': Image.fromarray(satu()).save(f'{D}/halaman-dekat-1-gabungan.png'); Image.fromarray(dua()).save(f'{D}/halaman-dekat-2-gabungan.png')

@@ -4,6 +4,7 @@ import glob, importlib.util, json, os, sys
 DI = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [f'{DI}/../gerak', f'{DI}/..', f'{DI}/../fase-4', f'{DI}/../../tools']
 from bidikan import *
 from susun3d import *
+from utuh import *
 from PIL import ImageDraw, ImageFont
 G3 = sys.argv[1] if len(sys.argv) > 1 else ''
 def halaman_baris(*b):

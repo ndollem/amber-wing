@@ -45,7 +45,10 @@ def abu_(k, L, asli, panel, tepi):
     c, out = asli.copy(), {}
     for i, (x, y, a, b) in enumerate(KEPING): z = kotak_(x - a, y - b, x + a, y + b); m = lp.gemuk(z & (asli.astype(int).sum(2) > 470), 1) & z; w = lp.gemuk(z, 6) & ~z & (asli.astype(int).sum(2) < 470); out[f'f{i}'] = (asli, m); c = isi_bintik(c, lp.gemuk(m, 2), w, 8, w)
     return dasar(k, L, c, panel, **out)
-KHUSUS_B = {'G3': lapangan_, 'G6': sup_, 'J1': cole_lari, 'J3': abu_, 'B1': tetes_, 'B8': layar_, 'B9': lampu_, 'C4': tongkat_, 'C7': tutup_}
+def pintu_(k, L, asli, panel, tepi):
+    """daun pintu satu potongan; garis getarnya lapisan sendiri"""
+    f = asli.astype(int).sum(2); g = (kotak_(1336, 482, 1360, 518) | kotak_(1338, 536, 1364, 564) | kotak_(1402, 434, 1428, 460)) & (f > 400); g = lp.gemuk(g, 1); w = lp.gemuk(g, 8) & ~lp.gemuk(g, 2) & (f < 400); c = isi_bintik(asli, lp.gemuk(g, 1), w, 6, w); daun = panel & lp.poli(UK, [(1200, 380), (1433, 380), (1433, 646), (1262, 633), (1200, 628)]); return dasar(k, L, c, panel, daun=(c, daun), getar=(asli, g))
+KHUSUS_B = {'B6': pintu_, 'G3': lapangan_, 'G6': sup_, 'J1': cole_lari, 'J3': abu_, 'B1': tetes_, 'B8': layar_, 'B9': lampu_, 'C4': tongkat_, 'C7': tutup_}
 def potong_b(k, L, asli, panel, tepi): return zona(k, L, KHUSUS_B[k](k, L, asli, panel, tepi) if k in KHUSUS_B else dasar(k, L, asli, panel))
 def lipatan(*kode): return {k: BENTUK_B[k] for k in kode}, {k: potong_b for k in kode}
 def nyalakan(daftar):
@@ -65,9 +68,9 @@ class Benda:
     def B4(s, k): return [bd(s.K(k, [(380, 560), (386, 500), (448, 500), (450, 560), (420, 580)], (418, 590), 2., 3.4, y=2.), s.K(k, [(436, 560), (440, 470), (478, 470), (476, 530), (456, 570)], (440, 590), 3.4, 2.1, .5), s.K(k, [(15, 700), (15, 430), (90, 410), (180, 560), (188, 650)], (60, 720), .9, 3.8, 1.), s.K(k, [(612, 640), (640, 480), (770, 430), (740, 600), (640, 660)], (700, 720), .9, 4.2, 2.))]
     def B5(s, k): return [bd(BD([(790, 680), (800, 560), (850, 480), (1000, 480), (1000, 560), (1034, 650), (900, 660)], (1024, 652), *s.kali(k, (0, d0), (.8, d0), (1.5, dict(r=3.2, y=-3)), (2.2, dict(r=3.2, y=-3)), (2.9, dict(r=0)), (4.0, dict(r=0)), (4.6, dict(r=2.4, y=-2)), (5.3, d0))), BD([(975, 668), (1000, 640), (1050, 634), (1066, 664), (1040, 676)], (985, 662), *s.kali(k, (0, d0), (1.0, d0), (1.6, dict(r=-7)), (2.3, dict(r=-6)), (3.0, d0))))]
     def B6(s, k):
-        g = [(0, d0)]
-        for t in (.45, .8, 1.15): g += [(t, d0), (t + .05, dict(x=5, y=1)), (t + .12, dict(x=-3)), (t + .2, d0)]
-        return [bd(BD([(1350, 460), (1432, 460), (1432, 596), (1350, 596)], (1390, 530), *s.kali(k, *g)), BD([(1236, 640), (1262, 520), (1330, 410), (1370, 440), (1378, 600), (1360, 640)], (1300, 700), *s.kali(k, (0, dict(x=-10)), (.3, dict(x=-8)), (.45, dict(x=5)), (1.3, dict(x=4)), (2.2, dict(x=-6)))))]
+        K_ = (.45, .8, 1.15); g = [(0, dict(x=0))]
+        for t in K_: g += [(t, dict(x=0, lengkung='lurus')), (t + .03, dict(x=2, lengkung='lurus')), (t + .09, dict(x=-1, lengkung='lurus')), (t + .15, dict(x=0, lengkung='lurus'))]
+        return [bd(), Lp('daun', 0, kunci=kt(*g, (max(s.A[k], 1.6), dict(x=0)))), Lp('getar', 0, kunci=nyalakan([(t, t + .2) for t in K_]))]
     def B7(s, k): return [bd(s.K(k, [(236, 870), (238, 760), (290, 746), (346, 770), (346, 870), (292, 880)], (292, 900), 1.6, 4.2, y=1.5), s.K(k, [(150, 1000), (180, 900), (400, 900), (430, 1000)], (290, 1030), .4, 4.2, 1.)), s.sinar(k, 292, 862, 150, .26, .9, 0, '#dfe2e8'), J_('debu', n=16, x=292 - 768, y=240, warna='#dcdce4', a=.5)]
     def layar(diri, k, urut, **akhir):
         out = [bd(BD([(850, 972), (858, 938), (920, 900), (990, 868), (985, 950), (910, 985)], (985, 900), *diri.kali(k, (0, dict(r=-3, y=-4)), (.35, dict(r=-3, y=-4)), (.6, dict(r=1.5, y=3)), (.95, d0))))]; T_ = diri.A[k]; g = lambda t: {q: round((1 if q == 's' else 0) + (v - (1 if q == 's' else 0)) * min(1, t / T_) ** 1.4, 3) for q, v in akhir.items()}
