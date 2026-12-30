@@ -15931,15 +15931,13 @@
    ]
   },
   "3.4-tutup": {
-   "siap": false,
+   "siap": true,
    "gambar_lengkap": true,
    "audio_lengkap": true,
    "gerak": "manga/fase-3/3.4/gerak-tutup.json",
    "waktu_dari_suara": true,
    "lama": 62.25,
-   "catatan": [
-    "belum disetujui pemilik game"
-   ],
+   "catatan": [],
    "audio": [
     {
      "berkas": "manga/fase-3/3.4/vo/penutup.mp3",
@@ -19790,15 +19788,13 @@
    ]
   },
   "4.2-buka": {
-   "siap": false,
+   "siap": true,
    "gambar_lengkap": true,
    "audio_lengkap": true,
    "gerak": "manga/fase-4/4.2/gerak-buka.json",
    "waktu_dari_suara": true,
    "lama": 50.4,
-   "catatan": [
-    "belum disetujui pemilik game"
-   ],
+   "catatan": [],
    "audio": [
     {
      "berkas": "manga/fase-4/4.2/vo/pembuka.mp3",
@@ -20244,15 +20240,13 @@
    ]
   },
   "4.2-tutup": {
-   "siap": false,
+   "siap": true,
    "gambar_lengkap": true,
    "audio_lengkap": true,
    "gerak": "manga/fase-4/4.2/gerak-tutup.json",
    "waktu_dari_suara": true,
    "lama": 84.0,
-   "catatan": [
-    "belum disetujui pemilik game"
-   ],
+   "catatan": [],
    "audio": [
     {
      "berkas": "manga/fase-4/4.2/vo/penutup.mp3",
@@ -21043,15 +21037,13 @@
    ]
   },
   "4.3-buka": {
-   "siap": false,
+   "siap": true,
    "gambar_lengkap": true,
    "audio_lengkap": true,
    "gerak": "manga/fase-4/4.3/gerak-buka.json",
    "waktu_dari_suara": true,
    "lama": 38.2,
-   "catatan": [
-    "belum disetujui pemilik game"
-   ],
+   "catatan": [],
    "audio": [
     {
      "berkas": "manga/fase-4/4.3/vo/pembuka.mp3",
@@ -21362,15 +21354,13 @@
    ]
   },
   "4.3-tutup": {
-   "siap": false,
+   "siap": true,
    "gambar_lengkap": true,
    "audio_lengkap": true,
    "gerak": "manga/fase-4/4.3/gerak-tutup.json",
    "waktu_dari_suara": true,
    "lama": 102.6,
-   "catatan": [
-    "belum disetujui pemilik game"
-   ],
+   "catatan": [],
    "audio": [
     {
      "berkas": "manga/fase-4/4.3/vo/penutup.mp3",
@@ -22102,15 +22092,13 @@
    ]
   },
   "4.4-buka": {
-   "siap": false,
+   "siap": true,
    "gambar_lengkap": true,
    "audio_lengkap": true,
    "gerak": "manga/fase-4/4.4/gerak-buka.json",
    "waktu_dari_suara": true,
    "lama": 62.4,
-   "catatan": [
-    "belum disetujui pemilik game"
-   ],
+   "catatan": [],
    "audio": [
     {
      "berkas": "manga/fase-4/4.4/vo/pembuka.mp3",
@@ -22524,15 +22512,13 @@
    ]
   },
   "4.4-tutup": {
-   "siap": false,
+   "siap": true,
    "gambar_lengkap": true,
    "audio_lengkap": true,
    "gerak": "manga/fase-4/4.4/gerak-tutup.json",
    "waktu_dari_suara": true,
    "lama": 109.4,
-   "catatan": [
-    "belum disetujui pemilik game"
-   ],
+   "catatan": [],
    "audio": [
     {
      "berkas": "manga/fase-4/4.4/vo/penutup.mp3",
@@ -23480,15 +23466,13 @@
    ]
   },
   "4.5-buka": {
-   "siap": false,
+   "siap": true,
    "gambar_lengkap": true,
    "audio_lengkap": true,
    "gerak": "manga/fase-4/4.5/gerak-buka.json",
    "waktu_dari_suara": true,
    "lama": 96.6,
-   "catatan": [
-    "belum disetujui pemilik game"
-   ],
+   "catatan": [],
    "audio": [
     {
      "berkas": "manga/fase-4/4.5/vo/pembuka.mp3",
@@ -24078,15 +24062,13 @@
    ]
   },
   "4.5-tutup": {
-   "siap": false,
+   "siap": true,
    "gambar_lengkap": true,
    "audio_lengkap": true,
    "gerak": "manga/fase-4/4.5/gerak-tutup.json",
    "waktu_dari_suara": true,
    "lama": 79.8,
-   "catatan": [
-    "belum disetujui pemilik game"
-   ],
+   "catatan": [],
    "audio": [
     {
      "berkas": "manga/fase-4/4.5/vo/penutup.mp3",
@@ -24540,15 +24522,13 @@
    ]
   },
   "4.6-buka": {
-   "siap": false,
+   "siap": true,
    "gambar_lengkap": true,
    "audio_lengkap": true,
    "gerak": "manga/fase-4/4.6/gerak-buka.json",
    "waktu_dari_suara": true,
    "lama": 57.0,
-   "catatan": [
-    "belum disetujui pemilik game"
-   ],
+   "catatan": [],
    "audio": [
     {
      "berkas": "manga/fase-4/4.6/vo/pembuka.mp3",

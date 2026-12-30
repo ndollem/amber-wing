@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Sepuluh cutscene disetujui dan siap dipasang: 3.4 penutup (versi baru dengan Kano), 4.2 sampai 4.5 lengkap, dan 4.6 pembuka. 4.6 penutup masih dibetulkan.
 - Misi 4.4, 4.5, dan 4.6 penutup: misil dan jet terbang searah hidungnya, tidak lagi seperti diseret. 4.6: adukan Mamá Rosa tanpa bekas tambalan, dan desa di malam hari menjadi siluet yang larut ke kabut.
 - Misi 3.4 penutup dan 4.2 penutup: dua kalimat narator baru supaya jelas musuh selalu menunggu lebih dulu. 3.4 dibuka dengan Kano dari udara dan kapal yang sudah di sana; di 4.2 tiap lingkaran Cole digambar tepat saat tempatnya disebut, lalu tiga kilas balik. Versi 3.4 di game perlu diganti setelah ditonton.
 - Misi 4.3 penutup, 4.4 pembuka, dan 4.6: 12 perbaikan. Bayangan Solheim pergi, tangan Leyla menutupi mulutnya, kursi Cole benar-benar jatuh, sup yang dingin, debu di bawah jet Mateo, dan abu malam di lembah. Belum disetujui.
