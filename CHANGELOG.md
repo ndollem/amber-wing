@@ -5,6 +5,22 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Misi 4.6 penutup: tangan Bayu di leher Cole dan tangan yang menjatuhkan abu sekarang tangan kiri, sesuai kain merahnya. Teks CX untuk lima lengan terpisah ditulis, supaya adegan menyatukan tangan jelas kiri dan kanannya. Belum disetujui.
+- Misi 4.6 penutup: jet Mateo lepas landas dalam satu gerak menerus, tidak lagi tersendat di detik 11. Belum disetujui.
+- Sepuluh cutscene disetujui dan siap dipasang: 3.4 penutup (versi baru dengan Kano), 4.2 sampai 4.5 lengkap, dan 4.6 pembuka. 4.6 penutup masih dibetulkan.
+- Misi 4.4, 4.5, dan 4.6 penutup: misil dan jet terbang searah hidungnya, tidak lagi seperti diseret. 4.6: adukan Mamá Rosa tanpa bekas tambalan, dan desa di malam hari menjadi siluet yang larut ke kabut.
+- Misi 3.4 penutup dan 4.2 penutup: dua kalimat narator baru supaya jelas musuh selalu menunggu lebih dulu. 3.4 dibuka dengan Kano dari udara dan kapal yang sudah di sana; di 4.2 tiap lingkaran Cole digambar tepat saat tempatnya disebut, lalu tiga kilas balik. Versi 3.4 di game perlu diganti setelah ditonton.
+- Misi 4.3 penutup, 4.4 pembuka, dan 4.6: 12 perbaikan. Bayangan Solheim pergi, tangan Leyla menutupi mulutnya, kursi Cole benar-benar jatuh, sup yang dingin, debu di bawah jet Mateo, dan abu malam di lembah. Belum disetujui.
+- Misi 4.6 lengkap: gambar tokoh dari CX dibetulkan (kotak telinga Cole, Hana, dan Zainab, kain merah Bayu di pergelangan kiri) lalu digerakkan. Lima tangan di akhir masuk satu per satu mengikuti narasi. Menunggu persetujuan.
+- Misi 4.3 penutup, 4.4, dan 4.5: 17 perbaikan. Latar koridor, mulut tokoh, tongkat Marsekal yang mengetuk, tangan sipir dan tudung yang utuh, atap hanggar, bukit Kapadokia, dan tulisan di kertas gosong. Belum disetujui.
+- Misi 4.5 lengkap: gambar tokoh dari CX dibetulkan (wajah Bayu tanpa bintik janggut, pantulan damar di kacamata Sekar, anting dihapus) lalu digerakkan. Menunggu persetujuan.
+- Misi 4.2 dan 4.3: 15 perbaikan. Cole menggambar lingkaran dengan spidolnya, jari Zainab mengikuti garis air, Bayu mondar-mandir, sakelar ditekan lima kali tepat di suaranya, Solheim pergi dari ambang pintu, dan mulut tokoh memakai gambar aslinya. Belum disetujui.
+- Misi 4.4: kertas Sekar yang ditemukan Cole sekarang peta 17 jejak yang sama dengan di 2.2. Kotak penerjemah Cole, tangan kanan Marsekal, dan api di lantai juga dibetulkan.
+- Misi 4.4: gambar tokoh dari CX dibetulkan (jam Cole di kiri, pesawat di tengah gambar Sekar, garis serangan di peta, kain merah Bayu) lalu digerakkan. Menunggu persetujuan.
+- Gambar CX untuk benda, orang, dan ruangan (halaman 3 dan 4) dibetulkan (sebelas anak, tangan Zainab, kotak penerjemah Bayu, sendok kayu, celemek Sekar) dan menggantikan panel 3D di 4.5 dan 4.6. Panel 3D yang tersisa hanya pesawat, langit, dan pemandangan luas. Belum disetujui.
+- Gambar CX untuk benda, orang, dan ruangan (halaman 1 dan 2) dibetulkan dan menggantikan panel 3D di 4.2, 4.3, 4.4, dan sebagian 4.5. Pantulan Marsekal di 4.3 didekatkan. Belum disetujui.
+- Misi 4.3, panel kokpit berhadapan: pilot Cermin kembali berhelm kaca emas, samar di balik pantulan awan, dan telapaknya melambai lalu menempel di kaca (pilihan pemilik game).
+- Misi 4.3: gambar tokoh dari CX dibetulkan (Marsekal belum bertopi saat menangis, sarung tangan di tangan kiri, sarung tangan Bayu) lalu digabung dan digerakkan. Ruangan Marsekal masih 3D sampai gambar CX-nya datang. Menunggu persetujuan.
 - Teks CX untuk 29 panel orang, benda, dan ruangan di 4.2 sampai 4.6 (`manga/fase-4/benda/`, empat gambar), menggantikan panel 3D-nya. Ekspresi Mamá Rosa di teks 4.6 dipertegas.
 - Misi 4.2: gambar tokoh dari CX dibetulkan (kotak penerjemah, gelang Zainab, tangan kiri Bayu, seragam Mateo) lalu digabung dan digerakkan bersama panel 3D, dengan narasi dua bahasa. Menunggu persetujuan.
 - Empat panel 3D dibetulkan: ujung tongkat Marsekal dan penarik tali balon (4.4), sepatu anak dan keping inti (4.5), serta bawah meja dan anjingnya (4.6). Perbandingannya di `banding-panel-*.png` tiap misi.

@@ -4,6 +4,7 @@ import glob, importlib.util, json, os, sys
 DI = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [f'{DI}/../gerak', f'{DI}/..', f'{DI}/../fase-4', f'{DI}/../../tools']
 from bidikan import *
 from susun3d import *
+from utuh import *
 from PIL import ImageDraw, ImageFont
 G3 = sys.argv[1] if len(sys.argv) > 1 else ''
 def halaman_baris(*b):
@@ -25,11 +26,12 @@ def zona(k, L, kotak):
     for i, q in enumerate(ZONA[k]): m = np.zeros(UK, bool); [m.__ior__(lp.gemuk(lp.poli(UK, p), 24)) for p in q]; kotak[f'z{i + 1}'] = simpan(L, f'{k}-L-z{i + 1}', a, m & pn)
     return kotak
 class Campur:
-    def __init__(s, berkas, letak, kode, hal3, susun3, dekat, bentuk=None, lain=None):
+    def __init__(s, berkas, letak, kode, hal3, susun3, dekat, bentuk=None, lain=None, luar=None):
         s.D = os.path.dirname(os.path.abspath(berkas)); s.misi = os.path.basename(s.D); s.L, s.letak, s.kode, s.hal3, s.susun3, s.dekat = f'{s.D}/lapisan', letak, kode, hal3, susun3, dekat; s.KE = {k: h for h, v in hal3.items() for k in v}; s.BENTUK = {k: dalam(letak[n][0], 4) for k, n in kode.items()}; s.JUDUL, s.A, s.bagian, s.LAIN = {}, {}, [], {k: dict(latar=s.tiga, sendiri=True) for k in kode}
         q_ = importlib.util.spec_from_file_location('hal', f'{s.D}/halaman.py'); hm = importlib.util.module_from_spec(q_); q_.loader.exec_module(hm)
         for huruf, h in dekat.items():
             for i, p in enumerate(hm.HAL[h]['panel']): q = p[0]; k = f'{huruf}{i + 1}'; s.BENTUK[k] = lp.elips(q['bulat'][0] * 15.36, q['bulat'][1] * 10.24, q['bulat'][2] * 15.36, q['bulat'][2] * 15.36) if isinstance(q, dict) else dalam([(x * 15.36, y * 10.24) for x, y in q]); s.JUDUL[k] = p[1].split('\n')[-1]; s.KE[k] = h
+        s.luar = {h: f for h, f, _ in luar or []}; s.KE |= {k: h for h, _, ks in luar or [] for k in ks}   # halaman CX bersama: (nama, berkas, kode panelnya)
         s.BENTUK |= bentuk or {}; s.LAIN |= {k: dict(latar=f, sendiri=True) for k, f in (lain or {}).items()}   # garis panel CX yang sebenarnya, dan potongannya
     def baris_vo(s, n): return json.load(open(f'{s.D}/vo/waktu-baris.json'))[n]['baris']
     def waktu(s, isi, akhir, n, nama):
@@ -44,6 +46,7 @@ class Campur:
                 else: im = np.array(Image.open(sorted(glob.glob(f'{G3}/{n}-*.png'))[0]).convert('RGB'))
                 q[y0:y1, x0:x1] = im; g = lp.gemuk(m, 5) & ~m; a[m] = q[m]; a[g] = (16, 14, 44)
             Image.fromarray(a).save(f'{s.L}/halaman-{h}.png'); Image.fromarray(a).save(f'{s.D}/halaman-{h}.png')
+        for h, b in s.luar.items(): Image.open(b).convert('RGB').save(f'{s.L}/halaman-{h}.png')
         f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 20)
         for huruf, h in s.dekat.items():
             ada = [q for q in (f'{s.D}/halaman-{h}-gabungan.png', f'{s.D}/halaman-{h}.png') if os.path.exists(q)]

@@ -1,0 +1,32 @@
+Amber Wing, misi 4.6 "Fajar", penutup: LIMA LENGAN TERPISAH untuk adegan "Demi Mateo". Bukan halaman manga, tidak ada panel.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-4/4.6/halaman-tangan.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-4/4.6/halaman-dekat-2.png : GAYA GAMBAR, warna kulit, warna kain, dan abu di lengan baju. Panel bawah tengah berisi lima lengan yang sama, tetapi bentuk tangannya SALAH: jangan ditiru bentuknya.
+- manga/fase-4/4.6/tata-letak-tangan.png : letak kelima lengan dan SISI IBU JARINYA. Ikuti persis. Warna abunya cuma tempat gambar.
+- manga/desain/zainab-cole.png : lengan baju dan gelang ZAINAB, jam tangan COLE.
+- manga/desain/mateo-hana-solheim.png : manset HANA, dan TOPI RAJUT MATEO.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, unbroken dark navy outlines, a thin warm amber rim light on the LEFT edge of every arm.
+
+PICTURE: one landscape image, 1536x1024. FIVE SEPARATE HUMAN ARMS stand side by side like five columns, exactly in the places of the attached layout image. Every arm is upright: the sleeve runs out of the BOTTOM edge of the image, the fingers point straight UP. We look at the BACK of every hand: knuckles and fingernails toward us, never a palm.
+BACKGROUND: one flat plain cream colour, completely empty. No ground, no shadow, no ash in the air, no frame, no panels, no lettering, no numbers.
+SEPARATE: the arms never touch and never overlap. At least 30 pixels of empty cream between any two arms, thumbs and cords included. Each arm is one complete shape with one unbroken dark outline, whole from the sleeve to the fingertips; only the sleeve is cut, by the bottom edge.
+HANDS: every hand has exactly four fingers and one thumb, all five clearly visible, natural length, relaxed and slightly spread as if about to be laid flat on a table. The wrist is a straight continuation of the forearm. The hand is as long as the face of an adult.
+LEFT OR RIGHT IS DECIDED BY THE THUMB. Back of the hand toward us, fingers up: a LEFT hand has its thumb on the RIGHT side of the picture, a RIGHT hand has its thumb on the LEFT side of the picture. Check every arm against this rule before you finish.
+
+ARM 1, far left: ZAINAB, LEFT hand, thumb on the RIGHT side of the picture. Long slender dark brown hand and calm strong fingers. Two thin small gold bracelets around the wrist. Sleeve of a long dark violet-brown coat with pale ash along its left edge.
+ARM 2: HANA, RIGHT hand, thumb on the LEFT side of the picture. Narrow, pale, precise hand, short clean nails, fingers closer together than the others. Exact off-white shirt cuff with one button, then a violet uniform sleeve with pale ash.
+ARM 3, middle: SEKAR, RIGHT hand, thumb on the LEFT side of the picture. The smallest hand, warm light brown, a few small scratches, one dark smear of engine oil on the back of the hand or the wrist. Violet work sleeve rolled up to the middle of the forearm.
+ARM 4: COLE, LEFT hand, thumb on the RIGHT side of the picture. The biggest hand, broad, freckled, fair hair on the forearm. One small square dark wristwatch on the wrist. He HOLDS MATEO'S CAP: the faded orange knitted cap with one darker violet stripe lies crumpled against his palm, behind the hand; his thumb and all four fingers are bent around it and clearly grip it, their tips pressing into the wool; the cap sticks out above the fingertips and between thumb and forefinger, and its two short cords hang down beside the wrist. Hand and cap are one shape together. Violet sleeve rolled up at the bottom.
+ARM 5, far right: BAYU, LEFT hand, thumb on the RIGHT side of the picture. Thin plain brown leather flying glove; on the back of the glove runs one single hair-thin amber line, like a crack in old glaze, not glowing. A strip of red cloth is tied around the wrist over the glove, its two short ends hang down. Violet uniform sleeve with pale ash.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa satu per satu: ada lima lengan, sisi ibu jarinya kanan, kiri, kiri, kanan, kanan (dari kiri ke kanan gambar), tiap tangan empat jari dan satu ibu jari, lengannya tidak saling menyentuh, latarnya polos.
+Ulangi SATU kali saja, dan hanya kalau sisi ibu jarinya salah, jumlah jarinya salah, ada telapak tangan yang terlihat, dua lengan bersentuhan, lengannya kurang dari lima, atau Cole tidak menggenggam topinya. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-4/4.6/halaman-tangan.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
