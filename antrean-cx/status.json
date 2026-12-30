@@ -147,11 +147,11 @@
     {
       "id": "6.0",
       "jalan": "e228d8f187b6b319",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2026-12-30T20:45:45+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
-      "catatan": ""
+      "selesai": "2026-12-31T02:07:18+07:00",
+      "gambar_dibuat": 11,
+      "catatan": "Halaman 2 sampai 6 masing-masing diulang sekali."
     }
   ]
 }
