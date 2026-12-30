@@ -15,6 +15,11 @@ def dingin(a):
             if pn[y, x + 1] and r.random() < .86: a[y:y + 2, x:x + 2] = ((222, 190, 188), (196, 160, 164), (166, 130, 142))[int(r.integers(0, 3))]
 def satu():
     a = buka(f'{D}/halaman-dekat-1.png'); penerjemah(a, 655, 455, 24, -10); dingin(a); return a   # kotak di telinga kanan Cole. Telinga Hana dan Zainab tertutup rambut dan kerudung di sudut ini
+def cerminkan(a, dalam_, sumbu, tambal=None):
+    """isi panel dicerminkan terhadap garis tegak x = sumbu / 2: tangan kanan menjadi tangan kiri. tambal: sudut yang tidak punya cermin diisi malam di sebelahnya"""
+    asal = a.copy(); xb = np.clip(sumbu - XX, 0, 1535); ada = dalam_ & dalam_[YY, xb]; a[ada] = asal[YY, xb][ada]; k = dalam_ & ~ada
+    if tambal and k.any():   # malam di sebelahnya dipantulkan pada garis tepi itu
+        for y in np.nonzero(k.any(1))[0]: xs = np.nonzero(k[y])[0]; a[y, xs] = a[y, np.clip(2 * xs[0] - 5 - xs, 0, 1535)]
 def dua():
     a = buka(f'{D}/halaman-dekat-2.png'); asal = a.copy(); f = asal.astype(int); penerjemah(a, 239, 441, 15, -8)   # panel 4: kotak di telinga kanan Cole
     # panel 7: dilihat dari belakang, pergelangan kiri Bayu ada di kiri gambar. Kain merahnya pindah ke sana
@@ -23,5 +28,10 @@ def dua():
     z = daerah([(438, 939), (467, 938), (468, 962), (436, 962)]); w = daerah([(442, 962), (462, 962), (464, 974), (444, 974)]) & (f.sum(2) > 150); a[z] = isi_bintik(a, z, w, 7, w)[z]; K = Kuas(a, (430, 930, 476, 970)); K.garis([(440, 941), (441, 950), (437, 962)], NAVY, 2.2); K.garis([(466, 939), (466, 950), (469, 963)], NAVY, 2.2); K.garis([(440, 941), (453, 943), (466, 940)], NAVY, 1.6); K.garis([(443, 944), (443, 952), (440, 960)], (150, 88, 58), 1.5); K.jadi()
     g = a.astype(int); sisa = daerah([(466, 936), (500, 940), (498, 976), (466, 970)]) & ((g[..., 0] > g[..., 1] + 62) & (g[..., 0] > 110) | (XX > 474) & (g.sum(2) < 110)); sisa = gemuk(sisa, 1) & (XX > 467); a[sisa] = isi_bintik(a, sisa, w0, 8, w0)[sisa]
     ttk = daerah([(468, 942), (471, 942), (471, 951), (468, 951)]); a[ttk] = np.median(a[w0], 0)
-    ys, xs = np.nonzero(m); a[ys - 14, 699 - xs] = asal[ys, xs]; return a
+    ys, xs = np.nonzero(m); a[ys - 14, 699 - xs] = asal[ys, xs]
+    # panel 1: Bayu duduk di kanan Cole, jadi yang memegang lehernya tangan KIRI (berkain merah), datang dari kanan. Telinga yang terlihat menjadi telinga kanan Cole: diberi kotak penerjemah
+    elips = ((XX - 146) / 137.5) ** 2 + ((YY - 155) / 141.5) ** 2 < 1; cerminkan(a, elips, 292); kotak = a.copy(); penerjemah(kotak, 232, 66, 21, 10); a[elips] = kotak[elips]
+    # panel 9: tangan yang menjatuhkan abu juga tangan KIRI
+    cerminkan(a, daerah([(1190, 669), (1513, 669), (1513, 1005), (1136, 1005)]), 2650, True)
+    return a
 if __name__ == '__main__': Image.fromarray(satu()).save(f'{D}/halaman-dekat-1-gabungan.png'); Image.fromarray(dua()).save(f'{D}/halaman-dekat-2-gabungan.png')

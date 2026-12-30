@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Misi 4.6 penutup: tangan Bayu di leher Cole dan tangan yang menjatuhkan abu sekarang tangan kiri, sesuai kain merahnya. Teks CX untuk lima lengan terpisah ditulis, supaya adegan menyatukan tangan jelas kiri dan kanannya. Belum disetujui.
 - Misi 4.6 penutup: jet Mateo lepas landas dalam satu gerak menerus, tidak lagi tersendat di detik 11. Belum disetujui.
 - Sepuluh cutscene disetujui dan siap dipasang: 3.4 penutup (versi baru dengan Kano), 4.2 sampai 4.5 lengkap, dan 4.6 pembuka. 4.6 penutup masih dibetulkan.
 - Misi 4.4, 4.5, dan 4.6 penutup: misil dan jet terbang searah hidungnya, tidak lagi seperti diseret. 4.6: adukan Mamá Rosa tanpa bekas tambalan, dan desa di malam hari menjadi siluet yang larut ke kabut.
