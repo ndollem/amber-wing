@@ -1,0 +1,83 @@
+Amber Wing, misi 6.3 "Suara Dunia", cutscene tengah dan penutup: halaman 3 dari 3, "Dan mereka menjawab", 9 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-6/6.3/halaman-siap.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-5/5.4/halaman-biru.png : GAYA GAMBAR, dan warna BIRU langitnya. Orang dan tempatnya tidak dipakai. Kalau berkas ini belum ada, pakai manga/fase-3/3.4/halaman-subuh-gabungan.png hanya untuk gaya gambar.
+- manga/desain/bayu.png : BAYU dengan topi dan kacamata tuanya. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/leyla-rosa.png : MAMA ROSA, separuh kanan. Dr. Leyla tidak dipakai.
+- manga/desain/wulan-marsekal.png : MARSEKAL ADIWANGSA, separuh kanan. Mayor Wulan tidak dipakai.
+- manga/acuan/fase-6/benih.png : BENIH, telur amber bersarang madu dengan daun toska.
+- manga/fase-6/6.3/tata-letak-siap.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. The sky is pale blue on this page; trees are never green.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- SKY AND COLOUR ON THIS PAGE: a real blue sky, but too bright: pale blue, almost white near the sun, hard short shadows, everything a little overexposed and dry. Uniforms stay violet, skin stays warm. Trees and bushes are still in dark reds.
+- NO AIRCRAFT AT ALL: never draw an aircraft, a spaceship, a missile or any part of one, not even small or in the distance, except the exact piece a panel asks for (a cockpit seen from inside, a plain wing to sit on, a plain metal surface). They are added later from the game. Where a panel says EMPTY STAGE, that area shows only the calm background described there, in full detail, with nothing hinting that something is missing.
+- NO RING OF LIGHT: never draw a glowing circle, a halo or a target around anybody or around the sun. If the story needs one, it is added later.
+- BODIES: natural adult proportions in every panel. The head is one seventh to one eighth of the body height; the shoulders are two and a half heads wide; a hand is as long as the face from chin to hairline. Neck, shoulders and both arms join naturally. Wrists are straight continuations of the forearm, never bent back or twisted; each hand has the thumb on the correct side. Two people side by side stand at the same scale.
+- HANDS: LEFT hand and RIGHT hand always mean the person's OWN hand. THE THUMB RULE: when we see the BACK of a hand with the fingers pointing up, a LEFT hand has its thumb on the RIGHT side of the picture and a RIGHT hand has its thumb on the LEFT side; when we see the PALM it is the other way round. If the hand points sideways or down, turn the picture until the fingers point up and use the same rule. Every forearm runs straight back to its owner: whoever stands at the LEFT of the picture reaches in from the LEFT. A person who faces us has the own LEFT hand on the RIGHT side of the picture. Check every single hand against this before you finish.
+- NAMED OBJECTS: every object named in a panel is there, whole, and only as often as the text says.
+- EMPTY SCREENS AND PAPERS: every screen, page, sign and label is blank or carries only plain unreadable strokes, exactly as its text says. Words are added later.
+- Panels 1 to 4 by day or lamp light, panels 5 and 6 in late golden light, panels 7 to 9 in blue dusk on THE MOUNTAIN TOP.
+- THE MOUNTAIN TOP: snow in soft white and pale blue shadows, wide view, late golden afternoon light, blue sky.
+- THE PEOPLE: ordinary people of all continents, all ages, no costumes, no signs, everybody in the middle of an evening at home.
+- MAMA ROSA: exactly her sheet: short, round, solid, two long grey-black braids, brown felt hat, rust-red cardigan, ochre shoulder cloth. No translator.
+- MARSHAL ADIWANGSA TODAY: his sheet, the older man on the RIGHT half, but NO cap, NO cane, NO medals, NO gold cord: the plain violet uniform jacket with red piping, on the collar only short loose threads where the rank was. Grey hair, thin, upright again. The dark glove is still on his LEFT hand, his RIGHT hand is bare and old. No translator.
+- BAYU: exactly his old sheet: patched dark red-brown leather cap with two hanging ear flaps, scratched old round goggles, patched violet flight uniform with open collar, amber band on his LEFT upper arm, THE PIN on the LEFT side of his chest, thin brown gloves. No scarf. His eyes are NEVER visible, not even as a shadow behind the glass; his feelings show in his mouth, chin, shoulders and hands. Clean skin, no stubble.
+- HIS LEFT WRIST: the red cloth is gone for ever. Only ONE single thin red thread is tied around his LEFT wrist, over the glove.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap, the LEFT side of the picture when he faces us. SEKAR has none. IMPORTANT: draw the box on BAYU'S cap in EVERY panel where his head is visible.
+- TRANSLATOR SIDE: always the person's own RIGHT ear. When a face is turned so that only the LEFT ear is visible, there is no box. Nobody ever has two.
+
+MOOD OF THIS PAGE: One word goes around the whole world and comes back in every voice, also as a no.
+
+PANEL 1 (left, top, slanted panel). THIS TIME IT IS A QUESTION. Extreme close-up of BAYU's mouth, nose and chin from his LEFT side, the edge of the old goggles above, clear light: lips just open on one word that he has only ever used as an answer; warm, shy, serious.
+MOVES: his chest and shoulders; his lower jaw; the strap.
+
+PANEL 2 (centre, top, slanted panel). A KITCHEN IN THE ANDES. The biggest panel. Warm small stone kitchen, tilted 4 degrees: MAMA ROSA, from the hips up, turns from her pot to an old radio on a shelf at the RIGHT, her very big wooden spoon in her RIGHT hand (LEFT side of the picture), whole hand; she lifts her chin and answers as if somebody had called her to the table, a warm firm smile among a hundred wrinkles. An empty chair at the long table behind her.
+MOVES: her lower jaw; the hand with the spoon, as one piece; the steam; the fire.
+
+PANEL 3 (right, top, slanted panel). THEN ALL AT ONCE. One panel divided by four slanted cream lines into FIVE narrow strips, one face in each, seen from very near, each lit by another light: a fisherman with grey beard; a girl with a gap in her teeth; an old woman in a plain shawl; a young father with a baby at his shoulder; a boy in a wheelchair; every mouth open in the middle of the same small word.
+MOVES: each lower jaw, alone; each pair of eyes; the lights.
+
+PANEL 4 (left, middle, slanted panel). SOME SAY NO. Close-up of a man of about fifty with a kind dark face and short white curls, straight from the front, no tilt, as near and as warmly lit as everybody else: he slowly shakes his head, eyes friendly and sure; his RIGHT hand (LEFT side of the picture), whole hand, lies flat on his chest.
+MOVES: his head turning a little; the lower jaw; the hand breathing with the chest.
+
+PANEL 5 (centre, middle, slanted panel). TWO ROADS. High wide view, tilted 5 degrees, late golden light: on a pale mountain road two long lines of people, small but complete, come together from below, meet at one crossing in the middle and go on in two directions: LEFT, down to the houses, people with pillows and blankets; RIGHT, up to dark caves at the foot of the mountain, people with lamps, blankets and young plants in pots.
+MOVES: each of the two lines, walking; long shadows.
+
+PANEL 6 (right, middle, slanted panel). NOBODY FORBIDS ANYTHING. Close, tilted 3 degrees: two sisters, both about seventy, hug each other tightly, one with a pillow under her arm, the other with a lamp and a little plant in a pot; faces pressed together, one laughs, one cries; other people pass behind them, small, clear gaps.
+MOVES: both women rocking, as one piece; the little plant; passers-by.
+
+PANEL 7 (left, bottom, slanted panel). THE THIRD SEED. Extreme close-up on snow in blue shade, tilted 7 degrees: BAYU kneels at the RIGHT, only knee and arms visible; his two gloved hands, sleeves from the RIGHT, the LEFT hand with the red thread nearer to us, whole hands, cover a glowing amber seed with snow; gold light through the fingers.
+MOVES: both hands smoothing the snow; the light through the fingers; snow crystals.
+
+PANEL 8 (centre, bottom, slanted panel). HE LOOKS DOWN INTO THE VALLEY. From behind, long view, no tilt, blue dusk with a last golden line: THE MARSHAL, complete, small, without cane, stands at the edge of the snow, hands behind his back: his RIGHT hand holds his LEFT wrist. EMPTY STAGE: the wide dark valley below him.
+MOVES: his jacket in the wind; his grey hair; blowing snow.
+
+PANEL 9 (right, bottom, slanted panel). THEY REMEMBER HIS NAME. Extreme close-up of THE MARSHAL straight from the front, no tilt, blue dusk: many tiny warm points of light in both wet eyes; the hard mouth gives way, first the corners, then everything; he smiles like somebody who hears his child come home.
+MOVES: the points of light going out and on; two tears; the corners of his mouth.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 9, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau mata Bayu terlihat, ada tangan yang kiri dan kanannya tertukar atau jumlah jarinya salah, ada pesawat atau kapal yang tidak diminta, ada tulisan, warna langitnya salah, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-6/6.3/halaman-siap.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
