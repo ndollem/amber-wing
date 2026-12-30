@@ -4,6 +4,9 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Penutup 4.5: sepatu anak
+- Sepatu anak di antara barang-barang Bayu sekarang sepatu kulit cokelat, bukan sepatu merah.
+
 ### Penutup 4.6 bergerak
 - Penutup 4.6 terpasang di halaman Fase 4, dalam dua bahasa. Semua cutscene Fase 4 sekarang bergerak.
 
