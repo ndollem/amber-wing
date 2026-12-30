@@ -105,7 +105,7 @@ def periksa_antrean(a):
         if not (isinstance(hasil, list) and hasil and all(jalur_aman(p) and p.endswith(".png") for p in hasil)):
             salah.append(f"{i}: hasil harus daftar .png di manga/")
             continue
-        for p in hasil:
+        for p in hasil if k["status"] == "siap" else ():  # hasil pekerjaan ditutup boleh dipakai penggantinya
             if p in hasil_ada:
                 salah.append(f"{i}: hasil dipakai dua kali, {p}")
             hasil_ada.add(p)

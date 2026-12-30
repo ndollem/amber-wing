@@ -153,12 +153,21 @@
     },
     {
       "id": "6.0",
-      "status": "siap",
+      "status": "ditutup",
       "branch": "claude/antrean-cx-lersdx",
       "commit": "113b14e3c8810c25b17e1020701a9884fb6c57ef",
       "baca": ["manga/fase-6/6.0/KIRIM-KE-CX.txt"],
       "hasil": ["manga/fase-6/6.0/halaman-visor.png", "manga/fase-6/6.0/halaman-waktu.png", "manga/fase-6/6.0/halaman-selimut.png", "manga/fase-6/6.0/halaman-jawab.png", "manga/fase-6/6.0/halaman-lampu.png", "manga/fase-6/6.0/halaman-sobek.png"],
       "jumlah_gambar": 6
+    },
+    {
+      "id": "6.0-sobek",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "113b14e3c8810c25b17e1020701a9884fb6c57ef",
+      "baca": ["manga/fase-6/6.0/halaman-sobek-prompt.txt"],
+      "hasil": ["manga/fase-6/6.0/halaman-sobek.png"],
+      "jumlah_gambar": 1
     },
     {
       "id": "6.1",
