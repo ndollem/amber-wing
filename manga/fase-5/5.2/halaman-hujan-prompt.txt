@@ -1,0 +1,90 @@
+Amber Wing, misi 5.2 "Dua Front", penutup: halaman 2 dari 2, "Dua topi, satu kepala", 10 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-5/5.2/halaman-hujan.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-3/3.1/halaman-api-gabungan.png : GAYA GAMBAR dan cahaya malam. Salju dan tempatnya tidak dipakai.
+- manga/desain/fase-5.png : BAYU dengan seragam, topi putih, dan kacamata baru; COLE dengan topi rajut Mateo; dan HEWAN KECIL.
+- manga/desain/bayu.png : hanya TOPI DAN KACAMATA TUA Bayu, untuk panel 6 sampai 10. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/zainab-cole.png : COLE (kanan). Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
+- manga/desain/togar.png : TOGAR.
+- manga/desain/laras-kapal.png : KAPTEN LARAS, orang di tengah. Kapal dan anak di lembar itu tidak dipakai.
+- manga/desain/gilang.png : hanya TOPI MERAH TUANYA, sekarang dipakai Togar.
+- manga/fase-5/5.2/tata-letak-hujan.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky, never green trees.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- SKY: warm amber and cream in every panel, by day and by dusk; at night dull violet-brown. Never blue, not even the snow: snow is cream with soft violet shadows. Trees and bushes are always in reds, rust and dark violet.
+- NO AIRCRAFT AT ALL: never draw an aircraft, a spaceship, a missile or any part of one, not even small or in the distance, except the exact piece a panel asks for (a cockpit seen from inside, a plain wing to sit on, a plain metal surface). They are added later from the game. Where a panel says EMPTY STAGE, that area shows only the calm background described there, in full detail, with nothing hinting that something is missing.
+- NO RING OF LIGHT: never draw a glowing circle, a halo or a target around anybody or around the sun. If the story needs one, it is added later.
+- BODIES: natural adult proportions in every panel. The head is one seventh to one eighth of the body height; the shoulders are two and a half heads wide; a hand is as long as the face from chin to hairline. Neck, shoulders and both arms join naturally. Wrists are straight continuations of the forearm, never bent back or twisted; each hand has the thumb on the correct side. Two people side by side stand at the same scale.
+- HANDS: LEFT hand and RIGHT hand always mean the person's OWN hand. THE THUMB RULE: when we see the BACK of a hand with the fingers pointing up, a LEFT hand has its thumb on the RIGHT side of the picture and a RIGHT hand has its thumb on the LEFT side; when we see the PALM it is the other way round. If the hand points sideways or down, turn the picture until the fingers point up and use the same rule. Every forearm runs straight back to its owner: whoever stands at the LEFT of the picture reaches in from the LEFT. A person who faces us has the own LEFT hand on the RIGHT side of the picture. Check every single hand against this before you finish.
+- NAMED OBJECTS: every object named in a panel is there, whole, and only as often as the text says.
+- EMPTY SCREENS AND PAPERS: every screen, page, sign and label is blank or carries only plain unreadable strokes, exactly as its text says. Words are added later.
+- THE WATCHTOWER: the stone battlement of an ancient wall in the mountains by night, snow on every edge, a fire in an iron basket at the corner, warm light from it, dark violet-brown sky.
+- THE TRANSPORT: the inside of an old fat transport aeroplane, ribs, worn seats, small round windows, warm dim lamps. Families with bundles sit close together, calm and tired.
+- THE RAIN: fine quiet rain before sunrise on the empty flight deck, wet dark iron, a plain steel railing, behind it only grey-golden sea and hazy sky. Seen from the sea, BAYU stands at the LEFT of the picture and COLE at the RIGHT; seen from behind it is the other way round.
+- Panels 1 and 3 are on THE WATCHTOWER, panel 2 in THE TRANSPORT, panels 5 to 10 in THE RAIN.
+- BAYU IN THIS PHASE: exactly the attached new sheet: the same slim young man, now in a NEW crisp violet flight uniform without a single patch, cream piping, closed collar with three small gold buttons, polished brown boots, a WHITE leather flight cap with two hanging ear flaps, and shining new goggles with silver rims. Amber band on his LEFT upper arm. THE PIN on the LEFT side of his chest. A strip of red cloth tied around his LEFT wrist, over the brown glove. No red scarf. His eyes are NEVER visible, not even as a shadow behind the glass; his feelings show in his mouth, chin, shoulders and hands. Clean skin, no stubble.
+- BAYU'S OLD CAP: from panel 6 on he wears, with the new uniform, his OLD patched dark red-brown leather cap and OLD scratched goggles; the TRANSLATOR is clipped on its RIGHT ear flap. The WHITE cap lies on the railing.
+- COLE IN THIS PHASE: his sheet, but he never wears the blue beret any more. On his head he wears MATEO'S CAP, the faded orange knitted cap with ear flaps, two short cords and one darker stripe, a little too small for him, brown hair sticking out in front. Big broad man, freckles, light stubble, violet uniform with rolled sleeves, round patch with the head of a longhorn bull. Exactly ONE watch, small and square, on his LEFT wrist. TRANSLATOR on his RIGHT ear, below the edge of the cap. From panel 7 on the cap is on BAYU's head and COLE is bareheaded.
+- TOGAR: exactly his sheet: the biggest of all, very broad, short neck, very short dark hair, soft brown round face, violet uniform. On his head sits GILANG'S CAP: a dark red baseball cap worn backwards, much too small for him. TRANSLATOR on his RIGHT ear.
+- CAPTAIN LARAS: exactly her sheet: about fifty, strong and slim, dark curly hair with grey streaks tied low, grey-violet work overalls with rolled sleeves, deep laugh lines. No translator.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap, the LEFT side of the picture when he faces us. SEKAR has none. IMPORTANT: draw the box on BAYU'S cap in EVERY panel where his head is visible.
+- TRANSLATOR SIDE: always the person's own RIGHT ear. When a face is turned so that only the LEFT ear is visible, there is no box. Nobody ever has two.
+
+MOOD OF THIS PAGE: Nobody is angry; that is the sad part. Then rain, and the silliest, kindest hat in the world.
+
+PANEL 1 (left, top, slanted panel). HE CAME. On THE WATCHTOWER at first light, low camera, wide lens, tilted 12 degrees: TOGAR, complete, stands on the battlement with legs wide apart, bareheaded, and waves GILANG'S CAP high above him in his RIGHT hand (on the LEFT side of the picture), whole arm, fingers around the brim; his mouth wide open in a shout of joy, tears on his cheeks. Two young soldiers beside him throw up their arms. EMPTY STAGE: the whole amber sky at the upper RIGHT.
+MOVES: the arm with the cap, as one piece; TOGAR's lower jaw; each soldier, alone.
+
+PANEL 2 (centre, top, slanted panel). COMPLETE. In THE TRANSPORT, close from above, tilted 5 degrees, the whole light turning golden: CAPTAIN LARAS' RIGHT hand, whole hand and rolled sleeve, coming from the LEFT, rests gently on the dark hair of a small sleepy girl, back of the hand up, thumb on the side toward us; LARAS' face, half in the picture at the upper LEFT, smiles down at her quite calmly.
+MOVES: the hand stroking once, as one piece; the girl's head leaning in; the golden light rising.
+
+PANEL 3 (right, top, slanted panel). I THOUGHT I WOULD BE AFRAID. Close-up of TOGAR from the front, no tilt, GILANG'S CAP backwards; strong soft golden light from below and behind lies on his cheeks; he grins like a boy, eyes wet and bright and not afraid at all, the small radio in his RIGHT hand (on the LEFT side of the picture) near his chin, thumb toward us.
+MOVES: his lower jaw; the golden light climbing over his chest; his eyelids.
+
+PANEL 4 (right, top, round panel). THE RADIO. Round panel, extreme close-up from above of a small worn field radio lying on a dark steel table, complete, a plain cloth speaker, one knob, one short bent aerial, one small round lamp that is OFF, dark glass. Nothing else.
+MOVES: the lamp; the aerial trembling; dust.
+
+PANEL 5 (left, middle, slanted panel). THE NEW ONE. Extreme close-up at the height of the railing, tilted 8 degrees: BAYU's WHITE cap lies soaked on the flat top of the wet steel railing, silver goggles on it, one ear flap hanging down, drops running along its edge and falling. Grey-golden sea behind.
+MOVES: each drop; the hanging flap; rain, two layers.
+
+PANEL 6 (centre, middle, slanted panel). ONLY FOR A MOMENT. The biggest panel. Low from behind, wide lens, tilted 3 degrees: BAYU, complete, small shoulders, alone at the railing, in his NEW uniform but wearing his OLD patched dark red-brown cap; both his forearms rest on the railing. The WHITE cap lies on the railing at the LEFT, an arm's length away. Wet deck like a mirror under him, endless sea and rain before him.
+MOVES: BAYU's head sinking; the old ear flaps; the rain, two layers; rings in the puddle.
+
+PANEL 7 (right, middle, slanted panel). COLE DOES NOT SAY A WORD. Close-up from the front, tilted 5 degrees: BAYU's face from goggles to chin with the OLD cap and OLD goggles, mouth surprised; from behind above him two big freckled hands, whole hands with rolled sleeves, pull MATEO'S CAP down over the old cap: COLE's RIGHT hand on the LEFT side of the picture, his LEFT hand with the square watch on the RIGHT side of the picture, backs of the hands outward, thumbs toward each other in front.
+MOVES: both hands with the orange cap, as one piece; BAYU's lower lip; drops.
+
+PANEL 8 (left, bottom, slanted panel). TWO CAPS, ONE HEAD. Straight from the front across the railing, no tilt, comic and sad at once: side by side at the same scale, from the hips up, soaking wet: LEFT BAYU with MATEO'S orange cap on top of his old cap, the four flaps sticking out in all directions, mouth a straight line; RIGHT COLE, bareheaded, wet brown hair on his forehead, TRANSLATOR on his RIGHT ear, hands in his pockets. Both look past us at the sea, completely serious.
+MOVES: each of the four flaps; rain running from COLE's nose; one glance of COLE's eyes to BAYU.
+
+PANEL 9 (centre, bottom, slanted panel). THAT IS WHAT MAKES IT HARD. Tall narrow extreme close-up of BAYU from his LEFT side (no translator box on this side), from the old goggles to the chin, the edge of the orange cap at the upper border: lips just open, drops of rain running over them, the chin wrinkled.
+MOVES: his lower jaw; the drops; the cord of the cap.
+
+PANEL 10 (right, bottom, slanted panel). I KNOW. Close at the height of the railing, tilted 4 degrees, seen from the sea side toward the deck, the bodies plain and dark behind: on the wet steel lie from LEFT to RIGHT: BAYU's RIGHT gloved hand, then his LEFT gloved hand with the red cloth, a small gap, then COLE's RIGHT hand, bare and freckled, then his LEFT hand with the square watch. All four are whole, backs of the hands up, fingers toward us and curled over the edge.
+MOVES: COLE's RIGHT hand moving one finger's width closer; drops falling from the railing; the red cloth.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 10, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau mata Bayu terlihat, ada tangan yang kiri dan kanannya tertukar atau jumlah jarinya salah, ada pesawat atau kapal yang tidak diminta, ada tulisan, warna langitnya salah, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-5/5.2/halaman-hujan.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
