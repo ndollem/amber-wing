@@ -156,11 +156,11 @@
     {
       "id": "6.1",
       "jalan": "64c97cb9cff9d881",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2026-12-31T02:07:31+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
-      "catatan": ""
+      "selesai": "2026-12-31T02:20:34+07:00",
+      "gambar_dibuat": 4,
+      "catatan": "Manifes diulang sekali. Ujung tangan kanan Siti terpotong pada panel 9."
     }
   ]
 }
