@@ -1,3 +1,4 @@
+import { FASE_INI } from './halaman'
 // Perakitan: dunia, jet, misil, kamera, input, dan loop.
 import * as THREE from 'three'
 import { startCanyon } from './canyon/main'
@@ -7,14 +8,15 @@ import { VIEW_LOW, makeEnemies } from './enemies'
 import { BEBAS, Flight, damp, lerp } from './flight'
 import { makeFx } from './fx'
 import { kampung, rencana } from './bangunan'
-import { makeUniforms, setMapSize, setTheme } from './glsl'
+import { currentTheme, makeUniforms, setMapSize, setTheme } from './glsl'
 import { onLang, setLang, t, translate, type Lang } from './i18n'
 import { makeInput } from './input'
 import { loading, logo } from './logo'
 import { onBack } from './kembali'
 import { pasangLayar, tertahan } from './layar'
 import { nextMission } from './story/missions'
-import { progressed } from './story/save'
+import { markSeen, pilihan, progressed, seen } from './story/save'
+import { makeCincinJudul } from './story/m54/judul'
 import { RES, makeJet } from './jet'
 import { startSheet } from './people/sheet'
 import { AMMO, castGround, makeMissiles } from './missiles'
@@ -25,7 +27,7 @@ import { beep, buzz, engine, listen, songTime, startMusic, whoosh } from './soun
 import { $, makeStage, wirePanel } from './stage'
 import { startStory } from './story/main'
 import { FLARES, HP, makeThreats } from './threats'
-import { makeTerrain, setDune, setLapis, setQuality, setSnow } from './terrain'
+import { makeTerrain, setDune, setAkhir, setLapis, setQuality, setSnow } from './terrain'
 import { buildWorld, heightAt } from './world'
 
 /** deretan penanda kecil (HP, flare, misil) */
@@ -39,6 +41,9 @@ function start(signal: AbortSignal) {
   const { renderer, el } = stage
   const plan = rencana(kampung() ? {} : { ok: () => false }), world = buildWorld(undefined, plan.bare), uniforms = makeUniforms(world), scene = new THREE.Scene()
   makeSky(scene, uniforms); makeSea(scene, uniforms)
+  const biru = currentTheme() === 'biru'; if (biru) uniforms.uClear.value = 1
+  // kredit 5.4 dilewati: kejadian terakhirnya berlangsung di sini, sekali saja
+  const cincinJudul = biru && !seen('5.4-cincin') ? makeCincinJudul(scene, uniforms, camera, () => markSeen('5.4-cincin'), signal) : null
   const updateHouses = plan.pasang(scene, uniforms), updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms)
   const flight = new Flight({ ...BEBAS }), input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), {
     roll: () => { if (!threats.down && flight.roll()) { whoosh(); threats.rolled() } },
@@ -221,7 +226,7 @@ function start(signal: AbortSignal) {
     const dt = panel.hidden && !tertahan() ? Math.min(0.05, Math.max(0, now - last) / 1000) : 0; last = now
     if (q.has('foe')) threats.hurry()
     if (dt) step(dt)
-    place(); track(dt); draw(); instruments(dt); frames++
+    place(); if (cincinJudul) cincinJudul(free ? 0 : dt); track(dt); draw(); instruments(dt); frames++
     listen(camera); engine(flight.burn, flight.turn, cock * (1 - topT), topT, threats.down > 0 || !panel.hidden)
     if (now - mark > 1000) {
       const fps = Math.round((frames * 1000) / (now - mark)); frames = 0; mark = now
@@ -246,11 +251,11 @@ function open(mode: Mode, how?: 'lanjut' | 'daftar') {
   $('logo').firstChild ?? $('logo').append(logo()); $('title').classList.remove('off'); $('msg').textContent = ''; $('panel').hidden = true; $('cockpit').style.display = 'none'
   $('to-canyon').addEventListener('click', () => open('ngarai'), { signal }); $('to-list').addEventListener('click', () => open('cerita', 'daftar'), { signal })
   // tombol utama selalu menunjuk langkah berikutnya: pemain baru, pemain yang di tengah cerita, atau yang sudah tamat
-  const next = nextMission(), fresh = !progressed(), start1 = $('to-story'); start1.addEventListener('click', () => open('cerita', next ? 'lanjut' : 'daftar'), { signal })
-  onLang(() => { start1.children[0].textContent = t(!next ? 'title.all' : fresh ? 'title.new' : 'title.next'); start1.children[1].textContent = !next ? t('title.all.d') : fresh ? t('title.new.d') : `${next.id} ${t(`m${next.id}`)}` }, signal)
-  setTheme('senja')
+  const next = nextMission(), fresh = !progressed(), prolog = fresh && FASE_INI === null, start1 = $('to-story'); start1.addEventListener('click', () => open('cerita', next ? 'lanjut' : 'daftar'), { signal })
+  onLang(() => { start1.children[0].textContent = t(!next ? 'title.all' : fresh ? 'title.new' : 'title.next'); start1.children[1].textContent = !next ? t('title.all.d') : prolog ? t('title.new.d') : `${next.id} ${t(`m${next.id}`)}` }, signal)
+  setTheme(!canyon && !story && pilihan()['5.4']?.biru ? 'biru' : 'senja') // sesudah 5.4 tamat, layar judul dan terbang bebas berlangit biru
   if (canyon) setMapSize(MAP, HAZE_AT, SHADE); else setMapSize(12288)
-  setQuality(2); setDune(0); setSnow(false); setLapis('')
+  setQuality(2); setDune(0); setSnow(false); setLapis(''); setAkhir('')
   // beri browser kesempatan menampilkan teks loading sebelum dunia dihitung
   requestAnimationFrame(() => setTimeout(() => { if (!signal.aborted) canyon ? startCanyon(signal, home) : story ? startStory(signal, home, how) : start(signal) }, 30))
 }

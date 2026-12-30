@@ -1,6 +1,9 @@
+// Teks Fase 5 ada di story/fase5/teks.ts
+import { TEKS5 } from './story/fase5/teks'
 // Semua teks yang tampil di layar, dua bahasa. Aturannya di docs/LOKALISASI.md.
 // Di HTML: data-t="kode" (isi) atau data-t-label="kode" (aria-label). Di kode: t('kode', { angka: 3 }).
 const TEXT = {
+  ...TEKS5,
   // bersama
   'load.islands': ['Menyusun kepulauan…', 'Raising the islands…'],
   'load.canyon': ['Mengukir ngarai…', 'Carving the canyon…'],
@@ -37,7 +40,7 @@ const TEXT = {
   'ch.waktu': ['Lawan Waktu', 'Time Attack'], 'ch.waktu.d': ['Tiap gerbang menambah waktu.', 'Every gate adds time.'],
   // mode cerita: alur bersama. Dialog tidak di sini, tetapi di story/naskah.gen.ts
   'load.story': ['Menyiapkan akademi…', 'Preparing the academy…'],
-  'story.phase1': ['Fase 1: Amber', 'Phase One: Amber'], 'story.phase2': ['Fase 2: Langit Jatuh', 'Phase Two: The Falling Sky'], 'story.phase3': ['Fase 3: Sayap Gabungan', 'Phase Three: Joint Wing'], 'story.phase4': ['Fase 4: Damar', 'Phase Four: Damar'], 'story.phaseEnd3': ['Akhir Fase 3', 'End of Phase Three'], 'story.phaseEnd4': ['Akhir Fase 4', 'End of Phase Four'], 'story.tab': ['Fase {n}', 'Phase {n}'], 'story.soon': ['Sedang dibuat', 'In the making'], 'story.locked': ['Terkunci', 'Locked'], 'story.new': ['Belum dimainkan', 'Not played yet'],
+  'story.phase1': ['Fase 1: Amber', 'Phase One: Amber'], 'story.phase2': ['Fase 2: Langit Jatuh', 'Phase Two: The Falling Sky'], 'story.phase3': ['Fase 3: Sayap Gabungan', 'Phase Three: Joint Wing'], 'story.phase4': ['Fase 4: Damar', 'Phase Four: Damar'], 'story.phaseEnd3': ['Akhir Fase 3', 'End of Phase Three'], 'story.phaseEnd4': ['Akhir Fase 4', 'End of Phase Four'], 'story.phase5': ['Fase 5: Langit Biru', 'Phase Five: Blue Sky'], 'story.tab': ['Fase {n}', 'Phase {n}'], 'story.soon': ['Sedang dibuat', 'In the making'], 'story.locked': ['Terkunci', 'Locked'], 'story.new': ['Belum dimainkan', 'Not played yet'],
   'story.keUtama': ['Fase 1 dan 2 ↗', 'Phases 1 and 2 ↗'], 'story.keFase3': ['Dengan cutscene ↗', 'With cutscenes ↗'],
   'story.hangar': ['Hanggar', 'Hangar'], 'hangar.count': ['Pernah diterbangkan {n}/{of}', 'Flown {n}/{of}'], 'hangar.flown': ['Terbang {n} kali', 'Flown {n} times'], 'hangar.once': ['Terbang 1 kali', 'Flown once'], 'hangar.met': ['Pernah ditemui', 'Encountered'],
   'hangar.locked': ['Terkunci', 'Locked'], 'hangar.fly': ['Terbangkan di misi {id} untuk membukanya', 'Fly mission {id} to unlock it'], 'hangar.meet': ['Muncul di misi {id}', 'Appears in mission {id}'], 'hangar.sheet': ['Blueprint {n}', '{n} blueprint'],

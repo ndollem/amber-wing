@@ -21,6 +21,10 @@ import { load as loadM45 } from './m45/main'
 import { load as loadM46 } from './m46/main'
 import { load as loadUji } from './m33/uji'
 import { faseDiSini } from '../halaman'
+import { load as loadM51 } from './m51/main'
+import { load as loadM52 } from './m52/main'
+import { load as loadM53 } from './m53/main'
+import { load as loadM54 } from './m54/main'
 import type { Key } from '../i18n'
 import type { Level } from '../difficulty'
 import { progress } from './save'
@@ -29,7 +33,7 @@ import { load as loadM12 } from './m12/main'
 import type { Code } from './naskah.gen'
 import type { Radio } from './radio'
 
-export type MissionId = '1.1' | '1.2' | '1.3' | '1.4' | '1.5' | '2.1' | '2.2' | '2.3' | '2.4' | '3.1' | '3.2' | '3.3' | '3.4' | '3.5' | '3.6' | '4.1' | '4.2' | '4.3' | '4.4' | '4.5' | '4.6' | '3.3-uji'
+export type MissionId = '1.1' | '1.2' | '1.3' | '1.4' | '1.5' | '2.1' | '2.2' | '2.3' | '2.4' | '3.1' | '3.2' | '3.3' | '3.4' | '3.5' | '3.6' | '4.1' | '4.2' | '4.3' | '4.4' | '4.5' | '4.6' | '5.1' | '5.2' | '5.3' | '5.4' | '3.3-uji'
 /** hasil misi yang tamat. stars[0] selalu true */
 export interface Outcome { /** kosong = lama misinya selalu sama */ time?: number; rank?: number; stars: [boolean, boolean, boolean]; /** misi tanpa bintang: peta hasil 3.4 */ peta?: Sektor34[] }
 /** satu sektor di peta hasil 3.4. gosong = keadaan sebenarnya; lapor = angka yang dilaporkan */
@@ -67,12 +71,13 @@ export const MISSIONS: Mission[] = [
   { id: '4.4', load: loadM44, seamless: true, cara: true },
   { id: '4.5', load: loadM45, seamless: true, cara: true },
   { id: '4.6', load: loadM46, seamless: true, cara: true },
+  { id: '5.1', load: loadM51, seamless: true, latihan: true }, { id: '5.2', load: loadM52, seamless: true, latihan: true }, { id: '5.3', load: loadM53, seamless: true, latihan: true }, { id: '5.4', load: loadM54, seamless: true, latihan: true, secret: true },
 ]
 /** tempat mencoba Alap Mk II dan close-up pesawat, tampil di daftar misi selama masa uji. Di luar MISSIONS, jadi tidak ikut urutan cerita */
 export const UJI: Mission[] = [{ id: '3.3-uji', load: loadUji, uji: { adegan: [{ id: '3.1-jet', nama: 'uji.jet' }, { id: '3.3-alap', nama: 'uji.alap' }] } }]
 /** misi pertama yang belum tamat */
 export const nextMission = () => MISSIONS.find(m => m.load && diSini(m.id) && !progress(m.id)) ?? null
-export const phaseOf = (id: MissionId) => id[0] as '1' | '2' | '3' | '4'
+export const phaseOf = (id: MissionId) => id[0] as '1' | '2' | '3' | '4' | '5'
 /** misi ini dimainkan di halaman ini */
 export const diSini = (id: MissionId) => faseDiSini(phaseOf(id))
 /** masa uji: semua misi bisa dibuka tanpa menamatkan misi sebelumnya. Kembalikan ke false sebelum rilis */

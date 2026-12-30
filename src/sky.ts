@@ -1,8 +1,9 @@
 import * as THREE from 'three'
-import { COMMON, FRAG, c, isNight, sunShown, type Uniforms } from './glsl'
+import { COMMON, FRAG, c, currentTheme, isNight, sunShown, type Uniforms } from './glsl'
 import { rng } from './world'
 
 export function makeSky(scene: THREE.Scene, uniforms: Uniforms) {
+  /** di batas udara (5.3) cakrawalanya turun mengikuti lengkung bumi, dan awannya tertinggal di bawah */ const naik = currentTheme() === 'naik'
   const dome = new THREE.Mesh(new THREE.IcosahedronGeometry(100, 3), new THREE.ShaderMaterial({
     glslVersion: THREE.GLSL3, uniforms, side: THREE.BackSide, depthTest: false, depthWrite: false,
     vertexShader: COMMON + /* glsl */ `
@@ -11,7 +12,7 @@ export function makeSky(scene: THREE.Scene, uniforms: Uniforms) {
     in vec3 d; out vec4 o;
     void main(){
       vec3 v = normalize(d);
-      vec3 col = skyBase(v);
+      vec3 col = skyBase(v);${naik ? ' float luar = max(0.0, uClear - 1.0); v.y += 0.2 * luar;' : ''}
       float s = dot(normalize(v.xz + 1e-5), normalize(SUN.xz)) * 0.5 + 0.5;
       // matahari besar, separuh bawah lebih hangat dan bergaris
       vec3 rt = normalize(cross(SUN, vec3(0,1,0))), up = cross(rt, SUN);
@@ -23,7 +24,7 @@ export function makeSky(scene: THREE.Scene, uniforms: Uniforms) {
         if (q.y < -0.3 && fract(q.y * 7.0) < (-q.y - 0.2) * 0.8) col = ${c('#f9d080')};
       }
       // cirrus: pita panjang tersapu angin, tepi tegas
-      if (v.y > 0.015) {
+      if (v.y > 0.015${naik ? ' && luar < 0.55' : ''}) {
         vec2 p = v.xz / (v.y + 0.16);
         p = mat2(0.80, 0.60, -0.60, 0.80) * p;
         p.y += 0.12 * sin(p.x * 0.7);
@@ -42,7 +43,7 @@ export function makeSky(scene: THREE.Scene, uniforms: Uniforms) {
       float b1 = textureLod(uBrush, vec2(az * 3.0, 0.21), 0.0).g, b2 = textureLod(uBrush, vec2(az * 12.0, 0.7), 0.0).g;
       float b3 = textureLod(uBrush, vec2(az * 9.0, v.y * 4.0), 0.0).b - 0.5;
       float top = (b1 - 0.36) * 0.26 + (abs(b2 - 0.5)) * 0.07 + b3 * 0.012;
-      if (v.y < top) {
+      if (v.y < top${naik ? ' && luar < 0.5' : ''}) {
         float k = (top - v.y) / 0.045 + b3 * 1.6;
         vec3 warm = mix(${c('#c998ad')}, ${c('#e9b99a')}, s);
         vec3 bank = ramp(warm, ${c('#a68bb4')}, ${c('#8b80ac')}, ${c('#9c8bb0')}, k * 2.0);
@@ -72,7 +73,7 @@ export function makeSky(scene: THREE.Scene, uniforms: Uniforms) {
     }`,
     fragmentShader: COMMON + FRAG + /* glsl */ `
     in vec3 wp, n; in float hgt; out vec4 o;
-    void main(){
+    void main(){${currentTheme() === 'biru' ? ' gT = tinta(wp - uCam);' : ''}
       vec4 b = texture(uBrush, (wp.xy + wp.zz * vec2(0.7, 0.3)) / 700.0);
       vec4 b2 = texture(uBrush, (wp.zy - wp.xx * vec2(0.6, 0.2)) / 260.0);
       vec3 m = normalize(normalize(n) + vec3(b.g - 0.5, b.b - 0.5, b2.g - 0.5) * 1.5);

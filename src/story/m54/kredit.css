@@ -1,0 +1,13 @@
+/* kredit 5.4: nama-nama naik di sisi kanan, gambarnya di kiri */
+.cs-root.kd { background: none }
+.kd-nama { position: absolute; right: max(18px, env(safe-area-inset-right)); top: 100%; width: min(38vw, 330px); text-align: center; color: #fff; text-shadow: 2px 2px #134c88, -1px 1px #134c88, 1px -1px #134c88; will-change: transform; transition: opacity 1.2s }
+.kd-nama small { display: block; margin-top: 26px; font-size: 13px; color: #fff3b8 } .kd-nama b { display: block; font-size: 20px; line-height: 1.35 } .kd-nama i { display: block; margin-top: 30px; font-size: 14px; font-style: normal; line-height: 1.4 }
+.kd-judul { position: absolute; inset: 0; display: grid; place-items: center; transition: opacity 1s } .kd-judul svg, .kd-judul .logo { height: 38vh; max-width: 86vw }
+.kd-kata { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); width: min(620px, 86vw); padding: 8px 16px 10px; box-sizing: border-box; background: #134c88e0; color: #fff; font-size: 19px; line-height: 1.35 } .kd-kata b { display: block; font-size: 15px; color: #ffe07a } .kd-kata[hidden] { display: none }
+.kd-hitam { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none }
+body:has(.kd-tutup) :is(.cs-skip, .cs-lang, .cs-back) { display: none }
+/* 5.4 di layar terbang */
+.mode-cerita.ms-jantung.m54-diam.ms-fly :is(#hp, #ms-pause, #msg) { display: none }
+.mode-cerita.ms-jantung.m54-lorong.ms-fly #hp { display: none }
+.kd-beku > * { transition: none !important }
+/* keterangan tempat tidak tertutup tombol kembali */ #ms-cut:has(.cs-back) .cs-place { left: 104px }

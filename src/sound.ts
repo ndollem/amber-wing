@@ -84,6 +84,10 @@ async function playTrack(i: number) {
 export const songTime = () => (song && !song.paused ? song.currentTime : -1)
 export function startMusic() { if (songOf < 0) void playTrack(prefs.track % TRACKS.length) }
 export function nextTrack(step: number) { prefs.track = (prefs.track + step + TRACKS.length) % TRACKS.length; applyPrefs(); void playTrack(prefs.track) }
+/** putar satu lagu tertentu dari awal, tanpa mengubah pilihan pemain. Kosong = kembali ke lagu pilihannya */
+export function lagu(nama?: (typeof TRACKS)[number][0]) { const i = nama ? TRACKS.findIndex(t => t[0] === nama) : prefs.track % TRACKS.length; if (i >= 0 && i !== songOf) void playTrack(i) }
+/** hentikan musik sampai lagu berikutnya diminta */
+export function diamkan() { song?.pause(); songOf = -1 }
 /** misil datang: musik turun dan teredam sampai bahaya lewat */
 export function danger(on: boolean, t = rig?.ctx.currentTime ?? 0) {
   if (!rig) return

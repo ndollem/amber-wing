@@ -27,11 +27,11 @@ export const POS_TEPUI: Rancangan = { mesin: [], geo: () => denganSendi((b, tand
 
 // --- jet skuadron kedua: rangka Alap yang sama (pakai ulang), cat latih abu muda, dengan warna sendiri untuk tiap pilot muda
 export const WARNA_KEDUA = ['#3f9a6a', '#d9b23a', '#4a78c2', '#c2557e', '#7d5ab0', '#e08a3c']
-const catKedua = (w: string) => ({ aksen: w, kedua: '#5a6478', fungsi: LOGO_GLSL, kanopi: `float g = dot(reflect(-V, N), normalize(vec3(-0.3, 0.8, -0.4))); col = ${nada('#7a8fa8', 't + 0.3')}; if (g > 0.9) col = ${hot('#eef4f6')};`,
+export const catKedua = (w: string) => ({ aksen: w, kedua: '#5a6478', fungsi: LOGO_GLSL, kanopi: `float g = dot(reflect(-V, N), normalize(vec3(-0.3, 0.8, -0.4))); col = ${nada('#7a8fa8', 't + 0.3')}; if (g > 0.9) col = ${hot('#eef4f6')};`,
   badan: `col = b.b > 0.56 ? ${nada('#b4b9c4')} : ${nada('#cfd2d8', 't + 0.1')}; if (N.y < -0.3) col = ${nada('#e4e2e4', 't + 0.6')}; if (op.z < -7.4 && ax < 1.2) col = ${nada('#5a6478')}; if (ax > 3.6 && ax < 5.0 && abs(on.y) > 0.5) col = ${nada(w)}; else if (ax > 5.0 && ax < 5.16 && abs(on.y) > 0.5) col = ${nada('#5a6478')}; if (ax < 1.6 && op.z > -1.2 && op.z < -0.6) col = ${nada(w, 't + 0.2')};
     // logo Direktorat, kecil di sisi luar kedua sirip
     if (abs(on.x) > 0.6 && op.y > 0.9 && logoDir(vec2(op.z - LOGO_Z - (op.y - 2.2) * 0.42, op.y - 2.2) / 0.62) > 0.5) col = ${nada(WARNA_LOGO.gelap, 't + 0.2')};`.replace('LOGO_Z', '6.5') })
-const geoAlap = () => jetGeometry()
+export const geoAlap = () => jetGeometry()
 export const JET_KEDUA: Rancangan[] = WARNA_KEDUA.map(w => ({ geo: geoAlap, cat: catKedua(w), mesin: [[-1.1, 0, 8.2, 0.62], [1.1, 0, 8.2, 0.62]] as [number, number, number, number][], ujung: [6.55, 0.3, 3.6] as V }))
 
 // --- jet di dalam damar: jet yang sama, warnanya menjadi amber, terbungkus lapisan bening yang menetes. Tergantung diam di udara

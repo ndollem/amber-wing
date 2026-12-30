@@ -21,6 +21,54 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - 4.6: Roll menghindari peluru penjaga; tiap kali kena, 30 detik hilang. Mendarat harus pelan, dan di Pilot dan Ace harus memakai burner untuk keluar. Pesan gagalnya menyebut burner.
 - 4.6: orang-orang yang terbungkus damar terlihat di kaki gunung, dan hilang bersama cahayanya.
 
+### Misi 5.4 Jantung, langit biru, dan kredit
+- Lorong raksasa bersel cahaya. Penjaga di balkon mengangkat tangan, dan tidak ada yang menyerang. Menembak mereka bisa, tidak dibalas, dan menghilangkan satu bintang.
+- Duel Cermin tiga putaran di dalam ruang bulat: ia menyerang dulu, lalu menirukan pemain, lalu memburu dari belakang dan menerjang. Tidak ada tempat terbang tinggi atau menjauh.
+- Tembakan terakhir ditekan pemain sendiri. Selama pemain diam, permainan menunggu.
+- Perisai robek dan langit biru menyebar seperti tinta. Sesudahnya layar judul dan terbang bebas berlangit biru.
+- Kredit dengan lima gambar (yang selamat di 5.2 ikut tampil), geladak yang sepi, dan cincin yang mengelilingi matahari. Kalau kreditnya dilewati, kejadian itu berlangsung sekali di layar judul.
+
+### Perbaikan Fase 5 dari ulasan kedua
+- Desain baru dipasang: hewan berbulu, akar kayu, inti tua berkelopak, dan Tembok Besar yang rinci. Di kejauhan Tembok memakai versi ringan dari sesi desain, jadi jumlah segitiganya sekitar separuh.
+- 5.4: awan ikut berubah saat birunya lewat, putih dengan bayangan biru muda. Tembakan terakhir baru bisa ditekan sesudah satu salam penuh. Putaran kedua lebih panjang. Kredit hanya menyebut yang diselamatkan di 5.2.
+- 5.3: pintu perisai menunggu kalimat Cole selesai, dan kawan yang tertinggal menyusul sebelum mereka bicara lagi.
+- 5.1: inti tua tidak pernah terangkat tanpa pemain menggeser pesawatnya. 5.2 di Kadet: kondisi jet pulih lebih lambat.
+
+### Perbaikan 5.1 dan 5.2 dari ulasan penguji
+- 5.1: percakapan Hana dan Zainab tidak lagi terpotong; kaitnya menunggu sampai selesai. Tiap kali kehabisan waktu selalu mendapat tambahan, jadi tidak ada jalan buntu, dan layar gagal mengingatkan burner.
+- 5.1: Miring lepas kalau ditahan lebih dari 2,8 detik. Di Kadet inti tua tidak terangkat sendiri. Jatuh dan tambahan waktu dari mengulang ikut dihitung di bintangnya. Turun di Ace lebih tenang.
+- 5.2: kedua titik merah terlihat di peta. Kabut Laras lebih cepat menipis di Pilot dan Ace. Menara yang pernah hilang tetap dihitung sesudah mengulang. Laras tidak berkata "lengkap" kalau ada kabin yang terbungkus.
+- Kapal yang jatuh di 5.2 dan 5.3 ikut dihitung untuk 6.0.
+
+### Misi 5.3 Pintu Langit
+- Naik dari laut sampai batas udara dengan Amber Wing dan puluhan jet: menembus badai petir, lautan awan, lalu udara tipis yang membuat kendali licin dan suara hilang.
+- Empat kawan dikejar bergantian dan harus ditolong. Yang selamat di 5.2 terbang di sebelah kanan.
+- Perisai dibuka dengan menahan jet di simpulnya. Di luar, matahari putih dan terlalu besar.
+- Lengkung bumi, bintang siang hari, dan perisai yang tersibak.
+
+### Misi 5.2 Dua Front
+- Peta dengan dua panggilan yang terus terdengar, tanpa hitungan mundur. Pemain memilih front dan pesawatnya, dan pilihannya disimpan untuk 5.3 dan Fase 6.
+- **Tembok Besar**: menjaga lima menara regu Togar, memotong akar damar yang merambat di tembok, lalu menandai kapal besar supaya semua menara menembaknya.
+- **Air Terjun Victoria**: mengawal Kapten Laras dari kabut ke kabut dengan tombol Maju, memecah tebing untuk membuat kabut baru, lalu menjatuhkan sungai ke kapal yang menghalangi.
+
+### Misi 5.1 Di Bawah Es: Fase 5 dibuka
+- Turun pelan ke retakan es di Antartika dengan Camar kutub sambil memasang lima suar, mengangkat inti tua dari ruang di dasarnya, lalu keluar melawan waktu lewat jalan yang sama yang sekarang runtuh.
+- Empat jenis runtuhan dengan cara menghindar yang berbeda, dan mulut retakan yang menutup dan wajib miring.
+- Hutan hijau di dalam es, dan hewan kecil yang membuka matanya.
+- Tema warna baru: naik ke angkasa (5.3), dan langit biru yang menyebar seperti tinta (5.4). Birunya belum tampil di mana pun.
+
+### Desain Fase 6
+- Semua benda untuk misi 6.1 sampai 6.5 dan kedua akhir cerita (`docs/pesawat/fase-6.md`, `npm run fase6`). Berisi spoiler.
+
+### Desain Fase 5
+- Amber Wing hibrida penuh dengan lima teknologi damar yang bisa dilepas satu per satu, Camar kutub, inti tua, hutan hijau di dalam es, Tembok Besar, Air Terjun Victoria, perisai, kapal utama, lorong, Penjaga di balkon, dan Jantung (`docs/pesawat/fase-5.md`, `npm run fase5`). Belum dipasang di game.
+
+### Desain pesawat Fase 4
+- Alap Damar, Walet Damar, dan Rajawali Damar: pesawat Fase 3 yang disatukan dengan mesin musuh. Nyala ambernya makin liar kalau burner dipakai lama. Belum dipasang di game (`docs/pesawat/fase-4.md`, `npm run fase4`).
+- Walet Damar dan Rajawali Damar disetujui. Alap Damar kini dua versi untuk dipilih: satu mesin besar di tengah, atau kedua mesinnya damar. Kapal Cermin dirancang.
+- Sisa benda Fase 4 punya usulan desain: gerbang uji, hanggar es, lava dan uap, pos pengintai, jet skuadron kedua, jet di dalam damar, pesawat Dr. Leyla, balon udara, misil manusia, Pipit tua, penjara gurun, kota batu, senapan penjaga, Fajar, dan pembawanya. Pengejar 4.5 memakai ulang jet skuadron.
+- Alap Damar versi A dipilih jadi yang resmi. Sisik sayap Walet Damar diperkecil. Pembawa Fajar lebih gelap dan lebih rinci. Logo Direktorat dirancang, dipakai di pembawa Fajar dan enam jet pilot muda. Desain semuanya disetujui pemilik game; belum dipasang di game.
+- Semua desain Fase 4 disetujui dan final, termasuk kapal Cermin dan benda tiap misi. Catatan Cermin disesuaikan dengan naskah 4.3: badan kapal tanpa merah, kain merah kusam di leher pilotnya hanya terlihat saat kokpit berhadapan dengan kokpit.
 ### Misi 4.6 Fajar: Fase 4 lengkap
 - Lembah berteras di Andes. Pipit menembus tembakan penjaga untuk memberi peringatan, lalu Rajawali Damar mengantar penduduk.
 - Tiga perjalanan yang berbeda: yang pertama tenang, yang kedua melawan angin lembah bersama Cole, yang ketiga bermuatan penuh ke tempat tinggi. Perjalanan keempat keluar dari lembah.
