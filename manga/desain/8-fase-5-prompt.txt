@@ -1,0 +1,31 @@
+Lembar tokoh Fase 5 game "Amber Wing": BAYU dengan seragam barunya, COLE dengan topi rajut Mateo, dan HEWAN KECIL. Buat SATU gambar saja, dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode.
+
+BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+CEK DULU: kalau manga/desain/fase-5.png sudah ada, berhenti. Jangan membuat gambar apa pun.
+GAMBAR ACUAN, sertakan semuanya sebagai gambar masukan:
+1. manga/desain/bayu.png : BAYU. Wajah, rambut, badan, tinggi, dan bentuk topi serta kacamatanya persis ini. Yang berubah hanya yang ditulis di bawah.
+2. manga/desain/raka.png : hanya SIKAP BERDIRINYA (dada terbuka, dagu naik). Orang, syal, dan ban merahnya tidak dipakai.
+3. manga/desain/zainab-cole.png : COLE, orang di kanan, dan bentuk kotak penerjemah di telinga Zainab.
+4. manga/desain/mateo-hana-solheim.png : hanya TOPI RAJUT JINGGA milik Mateo.
+5. manga/acuan/fase-5/hewan.png : HEWAN KECIL. Bentuk dan warnanya saja; gaya gambarnya ikut lembar tokoh.
+JANGAN menggambar ulang yang sudah punya acuan.
+
+"""
+Character reference sheet, landscape 1536x1024, plain light cream background, no text, no labels, no frames, authentic pixel art in exactly the same style as the attached sheets: same pixel size, same dark outlines, same flat two-tone shading, same warm amber rim light from the left. Clear empty space between everything, nothing overlapping, nothing cut off by the sheet.
+
+LEFT HALF, three full body figures almost as tall as the sheet, the same person: BAYU, front, three-quarter from his right side, and back.
+He is exactly the slim young man of his sheet, about nineteen, same face, same dark messy hair under the cap, head one seventh to one eighth of the body height. NEW are his clothes: a crisp, tailored violet flight uniform without one single patch, fine cream piping along collar, pockets and sleeves, closed standing collar with THREE small gold buttons, brown belt, polished brown boots that shine. A WHITE leather flight cap of the same shape as his old one, with two hanging ear flaps and short straps. Brand new round flying goggles with polished silver rims; the glass only mirrors the sky, his eyes are never visible, not even as a shadow. An amber band on his LEFT upper arm (the RIGHT side of the picture when he faces us). One small golden eagle pin with spread wings on the LEFT side of his chest. Thin plain brown leather gloves on both hands; on the back of each glove one single hair-thin amber line. A strip of plain red cloth tied around his LEFT wrist, over the glove, two short ends hanging; nothing on the right wrist. One small grey metal translator box with one tiny pale light, clipped on the RIGHT ear flap (the LEFT side of the picture when he faces us); on the back view it is on the right.
+He stands tall now, chest open, chin raised, arms relaxed at his sides, both hands complete: when he faces us we see the backs of the hands turned a little outward, thumbs toward the body.
+At first sight one could take him for somebody else, an older hero. No scarf around his neck. Clean skin, no stubble.
+
+MIDDLE, a column of four large heads of the same BAYU with white cap and silver goggles, feelings only in mouth and chin: 1 serious, chin up; 2 almost smiling, one corner of the mouth higher; 3 lips pressed hard together, chin wrinkled; 4 mouth open, asking something, puzzled.
+
+RIGHT, top: three large heads of COLE, exactly the broad freckled man of his sheet, but WITHOUT the blue beret: he wears the faded orange knitted cap with ear flaps, two short cords and one darker stripe, a little too small for his big head, brown hair sticking out in front; translator on his RIGHT ear under the edge of the cap. 1 with big plain grey ear protectors squeezed over the cap so that they do not fit; 2 chin lowered, lips closed, thinking of a friend who is gone; 3 a crooked warm half smile.
+
+RIGHT, bottom: THE SMALL ANIMAL, two pictures: 1 curled up asleep like a cat, thick striped tail wrapped around itself; 2 only its head from the front, big round eyes open, looking straight at us, alive and trusting. Small round furry brown body, round ears, white muzzle, about as big as a cat. It is no animal that exists today, and it is not a toy: real fur in clumps, wet nose.
+
+No blue sky, no green. No flags, no lettering. No other people.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Ulangi satu kali saja kalau ada kesalahan besar: tokohnya kurang, tokohnya terpotong, mata Bayu terlihat, atau kain merah dan ban ambernya tidak di sisi KIRI Bayu. jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+Simpan ke manga/desain/fase-5.png, commit dan push ke codex/manga, tunjukkan kepadaku, lalu berhenti.
