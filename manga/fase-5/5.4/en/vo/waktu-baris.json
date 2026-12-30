@@ -181,22 +181,22 @@
    {
     "kode": "B4",
     "mulai": 65.58,
-    "selesai": 87.25
+    "selesai": 86.94
    },
    {
     "kode": "B5",
-    "mulai": 88.05,
-    "selesai": 97.95
+    "mulai": 87.74,
+    "selesai": 97.64
    },
    {
     "kode": "B6",
-    "mulai": 98.75,
-    "selesai": 119.22
+    "mulai": 98.44,
+    "selesai": 118.91
    },
    {
     "kode": "B7",
-    "mulai": 120.02,
-    "selesai": 132.23
+    "mulai": 119.71,
+    "selesai": 131.92
    }
   ],
   "baris": [
@@ -330,8 +330,8 @@
     "panel": [
      "B4"
     ],
-    "mulai": 65.58,
-    "selesai": 68.13,
+    "mulai": 65.91,
+    "selesai": 67.62,
     "id": "Di geladak, Sekar mendongak.",
     "en": "On the deck, Sekar looked up."
    },
@@ -339,8 +339,8 @@
     "panel": [
      "B4"
     ],
-    "mulai": 69.84,
-    "selesai": 73.78,
+    "mulai": 68.42,
+    "selesai": 74.13,
     "id": "\"Biru... Yu, langitnya biru! Aku sudah lupa warnanya begini!\"",
     "en": "\"Blue... Bayu, the sky's blue! I'd forgotten it looked like this!\""
    },
@@ -348,8 +348,8 @@
     "panel": [
      "B4"
     ],
-    "mulai": 74.87,
-    "selesai": 80.22,
+    "mulai": 75.31,
+    "selesai": 79.85,
     "id": "Di seluruh dunia, orang keluar dari rumah, dari gua, dari kapal.",
     "en": "All over the world, people came out of houses, out of caves, off of ships."
    },
@@ -358,16 +358,16 @@
      "B4"
     ],
     "mulai": 80.9,
-    "selesai": 87.22,
+    "selesai": 86.9,
     "id": "Seorang anak, yang seumur ingatannya cuma mengenal langit amber, menutup matanya. Lalu mengintip lewat jari.",
-    "en": "A child who remembered only an amber sky covered his eyes. Then peeked through his fingers."
+    "en": "A child who remembered only an amber sky covered her eyes. Then peeked through her fingers."
    },
    {
     "panel": [
      "B5"
     ],
-    "mulai": 88.05,
-    "selesai": 92.9,
+    "mulai": 87.74,
+    "selesai": 92.59,
     "id": "Zainab membuka kokpitnya. Untuk pertama kalinya, ia tertawa.",
     "en": "Zainab opened her cockpit. For the first time, she laughed."
    },
@@ -375,8 +375,8 @@
     "panel": [
      "B5"
     ],
-    "mulai": 94.03,
-    "selesai": 97.91,
+    "mulai": 93.72,
+    "selesai": 97.6,
     "id": "\"Biru... Amina paling suka warna biru.\"",
     "en": "\"Blue... Blue was Amina's favorite.\""
    },
@@ -384,8 +384,8 @@
     "panel": [
      "B6"
     ],
-    "mulai": 98.75,
-    "selesai": 103.75,
+    "mulai": 98.44,
+    "selesai": 103.44,
     "id": "Bayu turun dari jetnya. Dagunya terangkat, matahari di belakang bahunya.",
     "en": "Bayu climbed down from his jet. Chin high, the sun behind his shoulder."
    },
@@ -393,8 +393,8 @@
     "panel": [
      "B6"
     ],
-    "mulai": 104.26,
-    "selesai": 109.46,
+    "mulai": 103.95,
+    "selesai": 109.15,
     "id": "Seluruh geladak meneriakkan namanya. \"Karam! Karam! Karam!\"",
     "en": "The whole deck was shouting his name. \"Karam! Karam! Karam!\""
    },
@@ -402,8 +402,8 @@
     "panel": [
      "B6"
     ],
-    "mulai": 110.63,
-    "selesai": 115.62,
+    "mulai": 110.32,
+    "selesai": 115.31,
     "id": "Mayor Wulan menembus kerumunan, membawa sebuah lampu kecil. Lampu itu menyala hijau.",
     "en": "Major Wulan pushed through the crowd, carrying a little lamp. It was glowing green."
    },
@@ -411,8 +411,8 @@
     "panel": [
      "B6"
     ],
-    "mulai": 116.85,
-    "selesai": 119.12,
+    "mulai": 116.54,
+    "selesai": 118.81,
     "id": "\"Nilaimu, Karam. Akhirnya.\"",
     "en": "\"Your grade, Karam. At last.\""
    },
@@ -420,8 +420,8 @@
     "panel": [
      "B7"
     ],
-    "mulai": 120.02,
-    "selesai": 121.61,
+    "mulai": 119.71,
+    "selesai": 121.3,
     "id": "Bayu memandangi lampu itu.",
     "en": "Bayu gazed at the little lamp."
    },
@@ -429,8 +429,8 @@
     "panel": [
      "B7"
     ],
-    "mulai": 122.29,
-    "selesai": 125.91,
+    "mulai": 121.98,
+    "selesai": 125.6,
     "id": "Dulu kata Mayor Wulan, hijau itu untuk pilot yang bisa ditebak.",
     "en": "Major Wulan had once said that green was for pilots she could predict."
    },
@@ -438,8 +438,8 @@
     "panel": [
      "B7"
     ],
-    "mulai": 126.9,
-    "selesai": 127.54,
+    "mulai": 126.59,
+    "selesai": 127.23,
     "id": "\"Terima kasih, Mayor.\"",
     "en": "\"Thank you, Major.\""
    },
@@ -447,8 +447,8 @@
     "panel": [
      "B7"
     ],
-    "mulai": 128.26,
-    "selesai": 130.33,
+    "mulai": 127.95,
+    "selesai": 130.02,
     "id": "Ia menyerahkannya kepada Sekar, lalu menengadah.",
     "en": "He handed it to Sekar, and looked up."
    },
@@ -456,8 +456,8 @@
     "panel": [
      "B7"
     ],
-    "mulai": 131.44,
-    "selesai": 132.11,
+    "mulai": 131.13,
+    "selesai": 131.8,
     "id": "Semua orang menengadah.",
     "en": "Everyone looked up."
    }
@@ -465,8 +465,8 @@
   "alat": [
    {
     "bahasa": "Hausa",
-    "mulai": 93.58,
-    "ucapan": 94.03
+    "mulai": 93.27,
+    "ucapan": 93.72
    }
   ]
  },
