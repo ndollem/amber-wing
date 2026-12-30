@@ -19,6 +19,8 @@ Prompt gambar yang sudah ada di antrean jangan ditempel manual lagi, supaya hala
 
 ## Opsional: tugas terjadwal
 
+Bilang ke Claude dulu sebelum memasangnya, karena sekarang beberapa misi antre sekaligus dan jadwal akan menjalankan semuanya berturut-turut.
+
 Dicoba 30 Desember 2026 dan langsung gagal dengan HTTP 404, penyebabnya belum pasti. Coba lagi hanya setelah cara utama terbukti jalan dan Codex sudah diperbarui. Kalau tugas "Antrean gambar Amber Wing" yang lama masih ada di daftar **Scheduled**, pakai atau hapus yang itu dulu, jangan sampai ada dua.
 
 ```

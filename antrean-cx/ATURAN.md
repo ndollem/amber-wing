@@ -69,6 +69,7 @@ Nilai `status` hanya `dikerjakan`, `selesai`, `gagal`. Waktu selalu waktu Jakart
 - Ada pekerjaan yang mulai dikerjakan kurang dari 2 jam lalu.
 - Ada pekerjaan `gagal` yang belum ditutup Claude. Satu kegagalan menghentikan seluruh antrean.
 - Gambar hari ini ditambah pekerjaan berikutnya **beserta ulangannya** melewati 25. Pekerjaan yang jumlah gambarnya tidak pasti dihitung penuh. Gambar revisi yang diminta langsung di chat ikut dihitung sendiri oleh pemeriksa, jadi `gambar_dibuat` cukup berisi gambar pekerjaan itu saja.
+- Gambar acuan pekerjaan berikutnya belum ada di `codex/manga`. Urutan antrean tidak pernah dilompati.
 - Tidak ada pekerjaan baru.
 
 ## Pagar yang tidak boleh dilewati
@@ -86,5 +87,6 @@ Nilai `status` hanya `dikerjakan`, `selesai`, `gagal`. Waktu selalu waktu Jakart
 - Pekerjaan lama tidak dihapus dan isinya tidak diubah. Hanya `status`-nya yang boleh berubah, dari `siap` menjadi `ditutup`: untuk membatalkan, atau setelah kegagalannya diperiksa.
 - Menjalankan `python3 antrean-cx/cek.py` sebelum push.
 - Setelah hasil masuk: memeriksa tiap panel, lalu menunjukkannya kepada pemilik game.
-- Misi berikutnya baru dimasukkan setelah pemilik game melihat gambar misi sebelumnya. Hasil baru tidak pernah otomatis menambah pekerjaan baru.
+- Beberapa misi boleh antre sekaligus hanya selama CX dijalankan dari chat: setiap "lanjut antrean" dari pemilik game menjalankan satu pekerjaan, jadi ia yang menentukan kapan lanjut. Kalau tugas terjadwal dipakai, misi berikutnya baru dimasukkan setelah ia melihat gambar misi sebelumnya.
+- Hasil baru tidak pernah otomatis menambah pekerjaan baru.
 - Untuk menghentikan semuanya: ubah `jeda` menjadi `true`. Pemilik game juga bisa berhenti menulis "lanjut antrean", atau menjeda tugas terjadwalnya di Codex kalau dipakai.

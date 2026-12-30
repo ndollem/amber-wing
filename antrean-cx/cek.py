@@ -25,6 +25,7 @@ KOLOM_KERJA = {"id", "status", "branch", "commit", "baca", "hasil", "jumlah_gamb
 KOLOM_STATUS = {"id", "jalan", "status", "mulai", "selesai", "gambar_dibuat", "catatan"}
 
 salah, ingat = [], []
+tunggu = {}  # id -> gambar acuan yang masih harus dibuat pekerjaan sebelumnya
 
 
 def git(*arg):
@@ -32,8 +33,13 @@ def git(*arg):
     return h.stdout if h.returncode == 0 else None
 
 
+isi_ref = {}  # ref -> semua jalur berkasnya, supaya tidak memanggil git untuk tiap berkas
+
+
 def ada(ref, path):
-    return git("cat-file", "-e", f"{ref}:{path}") is not None
+    if ref not in isi_ref:
+        isi_ref[ref] = set((git("ls-tree", "-r", "--name-only", "-z", ref) or "").split("\0"))
+    return path in isi_ref[ref]
 
 
 def bulat(x):
@@ -107,10 +113,10 @@ def periksa_antrean(a):
         elif len(hasil) > MAKS_KERJA:
             salah.append(f"{i}: terlalu besar, paling banyak {MAKS_KERJA} gambar, pecah dulu")
         if k["status"] == "siap":
-            periksa_berkas(k)
+            periksa_berkas(k, hasil_ada - set(hasil))
 
 
-def periksa_berkas(k):
+def periksa_berkas(k, sebelumnya):
     i, br, c = k["id"], k["branch"], k["commit"]
     if not isinstance(br, str) or not re.fullmatch(r"claude/[\w.-]+", br):
         return salah.append(f"{i}: branch harus claude/...")
@@ -126,7 +132,11 @@ def periksa_berkas(k):
             continue
         lihat.add(p)
         if not ada(c, p):
-            if p in k["baca"] or not (p in k["hasil"] or ada(CX, p)):
+            if p in k["hasil"] or (p not in k["baca"] and ada(CX, p)):
+                continue
+            if p in sebelumnya:
+                tunggu.setdefault(i, []).append(p)
+            else:
                 salah.append(f"{i}: berkas tidak ada, {p}")
         elif p.endswith(".txt"):
             antre += re.findall(r"manga/[\w./-]+?\.(?:png|jpg|txt)\b", git("show", f"{c}:{p}") or "")
@@ -234,7 +244,7 @@ def main():
     pakai = dipakai_hari_ini(daftar, kerja, kini) + manual
     print(f"Waktu {kini:%Y-%m-%d %H:%M} WIB. Gambar hari ini: {pakai} dari {batas}, termasuk {manual} di luar antrean.")
     for i, k in kerja.items():
-        print(f"- {i}: antrean {k['status']}, CX {catat[i]['status'] if i in catat else 'belum'}")
+        print(f"- {i}: antrean {k['status']}, CX {catat[i]['status'] if i in catat else 'belum'}{', menunggu acuan' if i in tunggu else ''}")
         if k["status"] == "siap" and i not in catat:
             for h in k["hasil"]:
                 if ada(CX, h):
@@ -260,6 +270,8 @@ def main():
             selesai("BERHENTI", f"{s['id']} gagal, menunggu Claude")
     for i, k in kerja.items():
         if k["status"] == "siap" and i not in catat:
+            if i in tunggu:
+                selesai("BERHENTI", f"{i} menunggu gambar acuan: {', '.join(tunggu[i])}")
             perlu = k["jumlah_gambar"] * (1 + MAKS_ULANG)
             if pakai + perlu > batas:
                 selesai("BERHENTI", f"batas harian: {pakai} + {perlu} melewati {batas}")

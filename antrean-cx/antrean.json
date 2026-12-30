@@ -87,6 +87,132 @@
       "baca": ["manga/fase-4/4.6/halaman-tangan-prompt.txt"],
       "hasil": ["manga/fase-4/4.6/halaman-tangan.png"],
       "jumlah_gambar": 1
+    },
+    {
+      "id": "acuan-fase-5",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "113b14e3c8810c25b17e1020701a9884fb6c57ef",
+      "baca": ["manga/desain/8-fase-5-prompt.txt"],
+      "hasil": ["manga/desain/fase-5.png"],
+      "jumlah_gambar": 1
+    },
+    {
+      "id": "5.1",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "113b14e3c8810c25b17e1020701a9884fb6c57ef",
+      "baca": ["manga/fase-5/5.1/KIRIM-KE-CX.txt"],
+      "hasil": ["manga/fase-5/5.1/halaman-tepi.png", "manga/fase-5/5.1/halaman-hewan.png"],
+      "jumlah_gambar": 2
+    },
+    {
+      "id": "5.2",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "113b14e3c8810c25b17e1020701a9884fb6c57ef",
+      "baca": ["manga/fase-5/5.2/KIRIM-KE-CX.txt"],
+      "hasil": ["manga/fase-5/5.2/halaman-peta.png", "manga/fase-5/5.2/halaman-hujan.png"],
+      "jumlah_gambar": 2
+    },
+    {
+      "id": "5.3",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "113b14e3c8810c25b17e1020701a9884fb6c57ef",
+      "baca": ["manga/fase-5/5.3/KIRIM-KE-CX.txt"],
+      "hasil": ["manga/fase-5/5.3/halaman-geladak.png", "manga/fase-5/5.3/halaman-kancing.png", "manga/fase-5/5.3/halaman-nama.png"],
+      "jumlah_gambar": 3
+    },
+    {
+      "id": "5.4",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "113b14e3c8810c25b17e1020701a9884fb6c57ef",
+      "baca": ["manga/fase-5/5.4/KIRIM-KE-CX.txt"],
+      "hasil": ["manga/fase-5/5.4/halaman-luar.png", "manga/fase-5/5.4/halaman-biru.png", "manga/fase-5/5.4/halaman-lampu.png"],
+      "jumlah_gambar": 3
+    },
+    {
+      "id": "acuan-fase-6-raka",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "113b14e3c8810c25b17e1020701a9884fb6c57ef",
+      "baca": ["manga/desain/9-fase-6-raka-prompt.txt"],
+      "hasil": ["manga/desain/fase-6-raka.png"],
+      "jumlah_gambar": 1
+    },
+    {
+      "id": "acuan-fase-6-ibu",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "113b14e3c8810c25b17e1020701a9884fb6c57ef",
+      "baca": ["manga/desain/10-fase-6-ibu-prompt.txt"],
+      "hasil": ["manga/desain/fase-6-ibu.png"],
+      "jumlah_gambar": 1
+    },
+    {
+      "id": "6.0",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "113b14e3c8810c25b17e1020701a9884fb6c57ef",
+      "baca": ["manga/fase-6/6.0/KIRIM-KE-CX.txt"],
+      "hasil": ["manga/fase-6/6.0/halaman-visor.png", "manga/fase-6/6.0/halaman-waktu.png", "manga/fase-6/6.0/halaman-selimut.png", "manga/fase-6/6.0/halaman-jawab.png", "manga/fase-6/6.0/halaman-lampu.png", "manga/fase-6/6.0/halaman-sobek.png"],
+      "jumlah_gambar": 6
+    },
+    {
+      "id": "6.1",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "113b14e3c8810c25b17e1020701a9884fb6c57ef",
+      "baca": ["manga/fase-6/6.1/KIRIM-KE-CX.txt"],
+      "hasil": ["manga/fase-6/6.1/halaman-laut.png", "manga/fase-6/6.1/halaman-manifes.png", "manga/fase-6/6.1/halaman-sayap.png"],
+      "jumlah_gambar": 3
+    },
+    {
+      "id": "6.2",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "113b14e3c8810c25b17e1020701a9884fb6c57ef",
+      "baca": ["manga/fase-6/6.2/KIRIM-KE-CX.txt"],
+      "hasil": ["manga/fase-6/6.2/halaman-abu.png", "manga/fase-6/6.2/halaman-mangga.png"],
+      "jumlah_gambar": 2
+    },
+    {
+      "id": "6.3",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "113b14e3c8810c25b17e1020701a9884fb6c57ef",
+      "baca": ["manga/fase-6/6.3/KIRIM-KE-CX.txt"],
+      "hasil": ["manga/fase-6/6.3/halaman-siaran.png", "manga/fase-6/6.3/halaman-gelas.png", "manga/fase-6/6.3/halaman-siap.png"],
+      "jumlah_gambar": 3
+    },
+    {
+      "id": "6.4",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "113b14e3c8810c25b17e1020701a9884fb6c57ef",
+      "baca": ["manga/fase-6/6.4/KIRIM-KE-CX.txt"],
+      "hasil": ["manga/fase-6/6.4/halaman-es.png", "manga/fase-6/6.4/halaman-salam.png"],
+      "jumlah_gambar": 2
+    },
+    {
+      "id": "6.5",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "113b14e3c8810c25b17e1020701a9884fb6c57ef",
+      "baca": ["manga/fase-6/6.5/KIRIM-KE-CX.txt"],
+      "hasil": ["manga/fase-6/6.5/halaman-pipit.png", "manga/fase-6/6.5/halaman-siap.png", "manga/fase-6/6.5/halaman-cahaya.png"],
+      "jumlah_gambar": 3
+    },
+    {
+      "id": "6.5-akhir-siap",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "113b14e3c8810c25b17e1020701a9884fb6c57ef",
+      "baca": ["manga/fase-6/6.5-akhir-siap/KIRIM-KE-CX.txt"],
+      "hasil": ["manga/fase-6/6.5-akhir-siap/halaman-hijau.png", "manga/fase-6/6.5-akhir-siap/halaman-ibu.png", "manga/fase-6/6.5-akhir-siap/halaman-pulang.png"],
+      "jumlah_gambar": 3
     }
   ]
 }
