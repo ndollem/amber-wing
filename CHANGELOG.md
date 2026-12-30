@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Misi 4.6 lengkap: gambar tokoh dari CX dibetulkan (kotak telinga Cole, Hana, dan Zainab, kain merah Bayu di pergelangan kiri) lalu digerakkan. Lima tangan di akhir masuk satu per satu mengikuti narasi. Menunggu persetujuan.
 - Misi 4.3 penutup, 4.4, dan 4.5: 17 perbaikan. Latar koridor, mulut tokoh, tongkat Marsekal yang mengetuk, tangan sipir dan tudung yang utuh, atap hanggar, bukit Kapadokia, dan tulisan di kertas gosong. Belum disetujui.
 - Misi 4.5 lengkap: gambar tokoh dari CX dibetulkan (wajah Bayu tanpa bintik janggut, pantulan damar di kacamata Sekar, anting dihapus) lalu digerakkan. Menunggu persetujuan.
 - Misi 4.2 dan 4.3: 15 perbaikan. Cole menggambar lingkaran dengan spidolnya, jari Zainab mengikuti garis air, Bayu mondar-mandir, sakelar ditekan lima kali tepat di suaranya, Solheim pergi dari ambang pintu, dan mulut tokoh memakai gambar aslinya. Belum disetujui.
