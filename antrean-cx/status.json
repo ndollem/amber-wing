@@ -143,6 +143,15 @@
       "selesai": "2026-12-30T20:10:30+07:00",
       "gambar_dibuat": 1,
       "catatan": "Tangan Siti dekat dada. Saat tidur hanya satu tangan Amina terlihat di kepala Yusuf."
+    },
+    {
+      "id": "6.0",
+      "jalan": "e228d8f187b6b319",
+      "status": "dikerjakan",
+      "mulai": "2026-12-30T20:45:45+07:00",
+      "selesai": null,
+      "gambar_dibuat": null,
+      "catatan": ""
     }
   ]
 }
