@@ -84,10 +84,10 @@
     {
       "id": "acuan-fase-5",
       "jalan": "38d0a31f01e55561",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2026-12-30T17:07:55+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
+      "selesai": "2026-12-30T17:09:58+07:00",
+      "gambar_dibuat": 1,
       "catatan": ""
     }
   ]
