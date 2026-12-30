@@ -116,6 +116,15 @@
       "selesai": "2026-12-30T18:10:47+07:00",
       "gambar_dibuat": 4,
       "catatan": "Panel 2 Satu kancing: ibu jari masih di kanan gambar setelah satu ulangan."
+    },
+    {
+      "id": "5.4",
+      "jalan": "7a09c94484cac13e",
+      "status": "dikerjakan",
+      "mulai": "2026-12-30T19:04:22+07:00",
+      "selesai": null,
+      "gambar_dibuat": null,
+      "catatan": ""
     }
   ]
 }
