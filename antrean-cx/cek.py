@@ -17,7 +17,7 @@ from datetime import datetime, timedelta, timezone
 WIB = timezone(timedelta(hours=7))  # Asia/Jakarta, tanpa musim panas
 CX = "origin/codex/manga"
 STATUS = "antrean-cx/status.json"
-MAKS_HARI, MAKS_ULANG, JAM_MACET = 25, 1, 2  # antrean hanya boleh memperkecil
+MAKS_ULANG, JAM_MACET = 1, 2  # antrean hanya boleh memperkecil
 MAKS_KERJA = 6  # gambar per pekerjaan, supaya selesai jauh sebelum JAM_MACET
 KOLOM_ATAS = {"jeda", "berlaku_sampai", "batas", "pekerjaan"}
 KOLOM_BATAS = {"pekerjaan_per_jalan", "gambar_per_hari", "ulang_per_gambar"}
@@ -77,10 +77,11 @@ def periksa_antrean(a):
     except (TypeError, ValueError):
         salah.append("berlaku_sampai harus TTTT-BB-HH")
     b = a["batas"]
-    if not isinstance(b, dict) or set(b) != KOLOM_BATAS or not all(map(bulat, b.values())):
-        salah.append("batas harus berisi angka " + ", ".join(sorted(KOLOM_BATAS)))
-    elif b["pekerjaan_per_jalan"] != 1 or b["gambar_per_hari"] > MAKS_HARI or b["ulang_per_gambar"] > MAKS_ULANG:
-        salah.append(f"batas lebih longgar dari 1 pekerjaan, {MAKS_HARI} gambar, {MAKS_ULANG} ulangan")
+    if not isinstance(b, dict) or set(b) != KOLOM_BATAS or not all(
+            bulat(v) or (n == "gambar_per_hari" and v is None) for n, v in b.items()):
+        salah.append("batas harus berisi angka, atau null untuk gambar_per_hari tanpa batas: " + ", ".join(sorted(KOLOM_BATAS)))
+    elif b["pekerjaan_per_jalan"] != 1 or b["ulang_per_gambar"] > MAKS_ULANG:
+        salah.append(f"batas lebih longgar dari 1 pekerjaan dan {MAKS_ULANG} ulangan")
     if not isinstance(a["pekerjaan"], list):
         return salah.append("pekerjaan harus daftar")
     id_ada, hasil_ada = set(), set()
@@ -162,7 +163,7 @@ def baca_status():
         if k["id"] in id_ada:
             salah.append(f"id dobel di status: {k['id']}")
         id_ada.add(k["id"])
-        if k.get("status") not in ("dikerjakan", "selesai", "gagal"):
+        if k.get("status") not in ("dikerjakan", "selesai", "gagal", "tertunda"):
             salah.append(f"{k['id']}: nilai status tidak dikenal")
         if not waktu(k.get("mulai")):
             salah.append(f"{k['id']}: waktu mulai tidak sah (perlu zona, contoh +07:00)")
@@ -177,7 +178,7 @@ def dipakai_hari_ini(daftar, kerja, kini):
         if s.get("status") != "dikerjakan" and m and t and kini.date() not in (m.date(), t.date()):
             continue
         k = kerja.get(s["id"])
-        cadangan = k["jumlah_gambar"] * (1 + MAKS_ULANG) if k else MAKS_HARI
+        cadangan = k["jumlah_gambar"] * (1 + MAKS_ULANG) if k else MAKS_KERJA * (1 + MAKS_ULANG)
         if s.get("status") == "dikerjakan" or not bulat(s.get("gambar_dibuat")):
             n += cadangan
         else:
@@ -220,7 +221,6 @@ def main():
     o = p.parse_args()
     if not o.tanpa_fetch and git("fetch", "-q", "origin", "+refs/heads/*:refs/remotes/origin/*") is None:
         salah.append("git fetch gagal, data mungkin sudah lama")
-    periksa_klon(datetime.now(WIB))
     try:
         if o.dari:
             teks = git("show", f"{o.dari}:antrean-cx/antrean.json")
@@ -232,6 +232,8 @@ def main():
         salah.append(f"antrean tidak bisa dibaca: {e}")
         selesai("BERHENTI", "antrean rusak")
     periksa_antrean(a)
+    if not salah and a["batas"]["gambar_per_hari"] is not None:
+        periksa_klon(datetime.now(WIB))  # hanya perlu kalau gambarnya dihitung
     daftar = baca_status()
     if salah:
         selesai("BERHENTI", "ada yang salah")
@@ -239,10 +241,10 @@ def main():
     kini = datetime.now(WIB)
     kerja = {k["id"]: k for k in a["pekerjaan"]}
     catat = {s["id"]: s for s in daftar}
-    batas = min(MAKS_HARI, a["batas"]["gambar_per_hari"])
+    batas = a["batas"]["gambar_per_hari"]
     manual = manual_hari_ini(a, kini)
     pakai = dipakai_hari_ini(daftar, kerja, kini) + manual
-    print(f"Waktu {kini:%Y-%m-%d %H:%M} WIB. Gambar hari ini: {pakai} dari {batas}, termasuk {manual} di luar antrean.")
+    print(f"Waktu {kini:%Y-%m-%d %H:%M} WIB. Gambar hari ini: {pakai}{"" if batas is None else f" dari {batas}"}, termasuk {manual} di luar antrean.")
     for i, k in kerja.items():
         print(f"- {i}: antrean {k['status']}, CX {catat[i]['status'] if i in catat else 'belum'}{', menunggu acuan' if i in tunggu else ''}")
         if k["status"] == "siap" and i not in catat:
@@ -268,12 +270,15 @@ def main():
     for s in daftar:
         if s["status"] == "gagal" and s["id"] in kerja and kerja[s["id"]]["status"] == "siap":
             selesai("BERHENTI", f"{s['id']} gagal, menunggu Claude")
+    for s in daftar:
+        if s["status"] == "tertunda" and s["id"] in kerja and kerja[s["id"]]["status"] == "siap":
+            selesai(f"KERJAKAN {s['id']}", "melanjutkan yang tertunda")
     for i, k in kerja.items():
         if k["status"] == "siap" and i not in catat:
             if i in tunggu:
                 selesai("BERHENTI", f"{i} menunggu gambar acuan: {', '.join(tunggu[i])}")
             perlu = k["jumlah_gambar"] * (1 + MAKS_ULANG)
-            if pakai + perlu > batas:
+            if batas is not None and pakai + perlu > batas:
                 selesai("BERHENTI", f"batas harian: {pakai} + {perlu} melewati {batas}")
             selesai(f"KERJAKAN {i}")
     selesai("BERHENTI", "tidak ada pekerjaan baru")

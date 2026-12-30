@@ -3,7 +3,7 @@
   "berlaku_sampai": "2027-01-31",
   "batas": {
     "pekerjaan_per_jalan": 1,
-    "gambar_per_hari": 25,
+    "gambar_per_hari": null,
     "ulang_per_gambar": 1
   },
   "pekerjaan": [

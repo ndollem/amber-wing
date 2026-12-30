@@ -27,7 +27,7 @@ Satu kali jalan dimulai saat pemilik game meminta di chat Codex, misalnya dengan
    Ikuti baris `KEPUTUSAN` yang terakhir. Kalau fetch atau pemeriksanya tidak bisa jalan, perlakukan sebagai `BERHENTI`. Jangan menebak keputusannya sendiri. Satu pengecualian: kalau pemeriksa bilang "klon tidak lengkap", jalankan `git fetch --unshallow origin`, lalu periksa sekali lagi.
    - `BERHENTI`: jangan mengubah apa pun. Jawab satu kalimat berisi alasannya, lalu selesai.
    - `TANDAI_GAGAL <id>`: ubah catatan id itu menjadi `gagal`, isi `selesai`, biarkan `gambar_dibuat` bernilai `null`, catatan "terputus". Push, lalu berhenti.
-   - `KERJAKAN <id>`: lanjut ke langkah 2, hanya untuk id itu.
+   - `KERJAKAN <id>`: lanjut ke langkah 2, hanya untuk id itu. Kalau ada keterangan "melanjutkan yang tertunda", id itu sudah punya catatan: ubah catatan itu menjadi `dikerjakan` dengan `mulai` dan `jalan` baru, jangan menambah catatan kedua.
 2. **Kunci pekerjaannya dulu, sebelum membuat gambar.** Mulai dari `origin/codex/manga` terbaru, di folder kerja yang bersih. Tambahkan id itu ke `antrean-cx/status.json` sebagai `dikerjakan`, dengan `mulai` waktu sekarang dan `jalan` sebuah kode acak baru. Commit hanya berkas itu, lalu push ke `codex/manga`.
    - Push ditolak: kuncinya TIDAK dapat. Buang commit kunci itu, jangan digabungkan, lalu ulangi dari langkah 1 satu kali saja. Ditolak lagi: berhenti.
    - Push berhasil: fetch lagi dan pastikan `jalan` di `origin/codex/manga` adalah kodemu. Kalau bukan, berhenti.
@@ -37,7 +37,7 @@ Satu kali jalan dimulai saat pemilik game meminta di chat Codex, misalnya dengan
    - Catatan id ini di `origin/codex/manga` masih `dikerjakan` dengan `jalan` milikmu. Kalau tidak, berhenti tanpa menulis apa pun lagi.
    - Berkas hasilnya belum ada di `origin/codex/manga`. Kalau sudah ada, lewati gambar itu. Untuk ulangan, yang diperiksa adalah versi lamanya (`-versi-1.png`).
 5. **Buat gambarnya.** Satu kali tiap berkas di `hasil`. Gambar lain yang disebut di berkas mana pun, misalnya di `KIRIM-KE-CX.txt`, bukan bagian pekerjaan ini: jangan dibuat. Boleh diulang satu kali saja, dengan syarat yang tertulis di berkas promptnya. Commit dan push setiap gambar begitu jadi. Kalau push gambar ditolak, gabungkan `origin/codex/manga` lalu push lagi, paling banyak tiga kali.
-6. **Catat hasilnya,** setelah pemeriksaan kedua di langkah 4: `selesai` kalau semua berkas di `hasil` sudah ada, `gagal` beserta alasannya kalau tidak. Isi juga waktu `selesai` dan `gambar_dibuat`, yaitu semua gambar yang benar-benar dibuat, termasuk ulangan dan yang dibuang. Commit dan push.
+6. **Catat hasilnya,** setelah pemeriksaan kedua di langkah 4: `selesai` kalau semua berkas di `hasil` sudah ada, `gagal` beserta alasannya kalau tidak. Kalau batas pemakaian gambar milik akun Codex tercapai di tengah jalan, catat `tertunda` dengan catatan "batas akun Codex", bukan `gagal`: jangan mencari jalan lain, laporkan, lalu berhenti. Gambar yang sudah jadi tetap dipakai, dan sisanya dibuat pada "lanjut antrean" berikutnya. Isi juga waktu `selesai` dan `gambar_dibuat`, yaitu semua gambar yang benar-benar dibuat, termasuk ulangan dan yang dibuang. Commit dan push.
 7. **Berhenti.** Jangan mengambil pekerjaan kedua, jangan mencoba lagi yang gagal, jangan membuat atau mengubah jadwal, dan jangan memicu proses lain.
 
 ## Bentuk `status.json`
@@ -60,7 +60,7 @@ Kalau berkasnya belum pernah ada, mulai dari `{"pekerjaan": []}`. Catatan lama t
 }
 ```
 
-Nilai `status` hanya `dikerjakan`, `selesai`, `gagal`. Waktu selalu waktu Jakarta dengan `+07:00`. Selama `dikerjakan`, `selesai` dan `gambar_dibuat` bernilai `null`.
+Nilai `status` hanya `dikerjakan`, `selesai`, `gagal`, `tertunda`. Waktu selalu waktu Jakarta dengan `+07:00`. Selama `dikerjakan`, `selesai` dan `gambar_dibuat` bernilai `null`.
 
 ## Yang membuat pemeriksa menjawab BERHENTI
 
@@ -68,14 +68,14 @@ Nilai `status` hanya `dikerjakan`, `selesai`, `gagal`. Waktu selalu waktu Jakart
 - Berkas status pernah ada tetapi hilang.
 - Ada pekerjaan yang mulai dikerjakan kurang dari 2 jam lalu.
 - Ada pekerjaan `gagal` yang belum ditutup Claude. Satu kegagalan menghentikan seluruh antrean.
-- Gambar hari ini ditambah pekerjaan berikutnya **beserta ulangannya** melewati 25. Pekerjaan yang jumlah gambarnya tidak pasti dihitung penuh. Gambar revisi yang diminta langsung di chat ikut dihitung sendiri oleh pemeriksa, jadi `gambar_dibuat` cukup berisi gambar pekerjaan itu saja.
 - Gambar acuan pekerjaan berikutnya belum ada di `codex/manga`. Urutan antrean tidak pernah dilompati.
 - Tidak ada pekerjaan baru.
 
 ## Pagar yang tidak boleh dilewati
 
-- Satu pekerjaan tiap kali jalan, paling banyak 25 gambar sehari (waktu Jakarta), satu kali ulang tiap gambar. Angka di antrean hanya boleh memperkecil batas ini.
-- Setiap id hanya dikerjakan satu kali. Perbaikan selalu memakai id baru dari Claude.
+- Satu pekerjaan tiap kali jalan, dan satu kali ulang tiap gambar.
+- Tidak ada batas jumlah gambar per hari, atas permintaan pemilik game (30 Desember 2026). Ini menggantikan angka 12 atau 25 yang pernah disebut di chat atau catatan. Batas baru hanya berlaku kalau `gambar_per_hari` di antrean berisi angka.
+- Setiap id hanya dikerjakan satu kali, kecuali melanjutkan yang `tertunda`. Perbaikan selalu memakai id baru dari Claude.
 - Hanya push ke `codex/manga`. Berkas yang ditulis sendiri hanya yang ada di `hasil`, versi lamanya (`-versi-1.png`), dan `antrean-cx/status.json`.
 - Jangan force push, jangan membuat pull request, jangan mengubah `main`, `src/`, naskah, atau berkas prompt.
 - Jangan membuang token untuk gambar yang sudah ada sumber atau acuannya.
