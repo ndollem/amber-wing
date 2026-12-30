@@ -47,6 +47,7 @@ ATURAN5 = ['Setiap tangan yang disebut KIRI atau KANAN dicek dengan aturan ibu j
 def lembar(misi, judul, acuan, langit, fakta, isi, baris_, suasana, ulang=UL, **k): return dict(misi=misi, judul=judul, gerak=True, acuan=acuan, fakta=[*dasar(langit), *fakta], panel=tata(isi, *baris_, **k), suasana=suasana, ulang=ulang, langit=langit)
 def tulis5(folder, HAL, MISI, aturan=(), cek=()):
     """seperti tulis(), dengan aturan langit per halaman dan pemeriksaan lembar acuan baru"""
+    if '--tulis-ulang' not in sys.argv: sys.exit('Teks CX sudah dikoreksi langsung di berkas .txt (commit 113b14e3, dipakai CX). Menulis ulang akan membatalkan koreksinya. Kalau memang perlu: --tulis-ulang')
     tulis(folder, HAL, MISI, [*[f'CEK DULU: kalau {c} belum ada di branch codex/manga, berhenti dan katakan kepadaku.' for c in cek], *aturan, *ATURAN5])
     for n, x in HAL.items():
         f = f'{folder}/halaman-{n}-prompt.txt'; t = open(f).read(); assert t.count(_LARANG) == 1; t = t.replace(_LARANG, BOLEH.get(x['langit'], 'Never a blue sky; green only where the text says it.'))

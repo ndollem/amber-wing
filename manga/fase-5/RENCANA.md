@@ -36,3 +36,10 @@ Aturan: orang, benda, dan ruangan dari CX; hanya jet, langit, dan bentang alam d
 - 5.2 pagar geladak: dilihat dari laut, Bayu di kiri gambar dan Cole di kanan.
 - 5.3 barisan, dari kiri gambar: Zainab, Hana, Cole, tempat kosong, Bayu.
 - 6.0: Raka setengah berbaring di kokpit, kepalanya di KIRI gambar. Bayu berlutut di sisi jauh, menghadap kita. Marsekal nanti di sisi dekat, membelakangi kita.
+
+## Versi prompt yang berlaku
+Berkas `.txt` di folder misi sama dengan commit 113b14e3 di `claude/antrean-cx-lersdx`, yaitu yang dipakai CX. `halaman.py` lebih tua: 16 koreksi (sisi ibu jari, kerah, letak benda) hanya ada di `.txt`. Saat menggerakkan, yang berlaku `.txt`.
+- **Kerah Bayu:** di 5.3 `kancing` kancing paling atas dibuka Marsekal. Sesudah itu, di 5.3 `nama`, seluruh 5.4, dan 6.0, kancing itu tetap terbuka; dua kancing di bawahnya tertutup.
+- 5.2 `hujan`: topi putih ada di KANAN Bayu kalau dilihat dari belakang; pagar di kirinya kosong.
+- 5.4 `lampu`: lampu pesta ada di sisi kita, di sudut kanan atas, jauh dari Bayu.
+- Lembar `manga/desain/fase-5.png` masih menunggu penilaian pemilik game. Jangan dipakai dulu.

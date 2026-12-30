@@ -5,6 +5,8 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Misi 4.6 penutup: adegan tangan bersatu disusun ulang dengan lima lengan baru dari CX, satu panel sehalaman. Zainab, Hana, Sekar, Cole, lalu Bayu masuk satu per satu dari sisinya masing-masing, yang belakangan di atas, tanpa ada lengan yang dicerminkan. Warna kulit, sarung tangan, dan abunya disamakan dengan adegan lain. Belum disetujui.
+- Fase 5 dan 6: 16 prompt CX memakai versi yang sudah dikoreksi (sisi ibu jari, kerah Bayu, letak benda).
 - Fase 5 dan 6: 74 adegan 3D (jet, langit, bentang alam) dirender langsung dari daftar desain, tiap benda di lapisannya sendiri. Kalau sebuah desain diganti, cukup dirender ulang. Belum digerakkan dan belum disetujui; menunggu gambar CX. Cutscene Fase 5 dan 6 tidak akan bertanda siap sebelum disetujui.
 - Fase 6: teks CX lengkap untuk 6.0 sampai 6.5 dan kedua akhirnya (22 halaman, 197 panel), dan dua lembar acuan baru (Raka di dalam baju kaca; Ibu Bayu dengan wajahnya, mata Bayu, Amina dan Yusuf). Langit biru, malam yang bersih, dan hutan hijau hanya di halaman yang waktunya sudah tiba.
 - Fase 5 dimulai: rencana panel Fase 5 dan 6, lembar acuan baru (Bayu berseragam baru, Cole dengan topi Mateo, hewan kecil), dan teks CX lengkap untuk 5.1 sampai 5.4 (10 halaman, 92 panel). Tiap prompt sekarang menyebut kiri atau kanan setiap tangan dan letak ibu jarinya. Rekaman narasi Fase 5 dan 6 ikut diambil.

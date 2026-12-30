@@ -1,6 +1,6 @@
 Amber Wing, misi 6.2 "Harmattan": 2 halaman manga dinamis, 20 panel.
 
-BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+BRANCH: codex/manga. Gabungkan dulu tepat commit yang tertulis untuk pekerjaan ini di antrean-cx/antrean.json (branch claude/antrean-cx-lersdx), bukan ujung branch lain.
 Kalau push ditolak karena sesi lain sudah lebih dulu, gabungkan origin/codex/manga lalu push lagi. Jangan force push. Jangan menyentuh folder misi lain.
 
 GAMBAR 1: manga/fase-6/6.2/halaman-abu-prompt.txt -> manga/fase-6/6.2/halaman-abu.png

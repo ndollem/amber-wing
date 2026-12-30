@@ -1,6 +1,6 @@
 Lembar tokoh Fase 6 game "Amber Wing": IBU BAYU dengan wajahnya, MATA BAYU, serta AMINA dan YUSUF. SPOILER TERBESAR. Buat SATU gambar saja, dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode.
 
-BRANCH: codex/manga. Gabungkan dulu perubahan terbaru dari claude/dazzling-ritchie-0w5tpo.
+BRANCH: codex/manga. Gabungkan dulu tepat commit yang tertulis untuk pekerjaan ini di antrean-cx/antrean.json (branch claude/antrean-cx-lersdx), bukan ujung branch lain.
 CEK DULU: kalau manga/desain/fase-6-ibu.png sudah ada, berhenti. Jangan membuat gambar apa pun.
 GAMBAR ACUAN, sertakan semuanya sebagai gambar masukan:
 1. manga/desain/ibu.png : IBU BAYU. Kebaya, selendang, kain batik, sandal, dan badannya persis ini. Sekarang wajahnya terlihat.
