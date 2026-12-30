@@ -2,6 +2,8 @@
 """Halaman benda Fase 4 yang sudah dibetulkan. Pakai: python3 manga/fase-4/benda/perbaiki.py -> halaman-benda-N-gabungan.png. Berkas asli CX tidak diubah."""
 import os, sys; D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f'{D}/..')
 from perbaiki4 import *
+sys.path.insert(0, f"{D}/../../gerak"); import lapis as lp; from PIL import ImageDraw
+NAVY_ = (22, 20, 46)
 LAYAR8, LAYAR9 = [(587, 764), (883, 737), (903, 896), (613, 937)], [(1017, 842), (1064, 831), (1075, 879), (1029, 893)]
 def dingin(a, m):
     """layar komputer lapangan: abu-abu dan putih dingin, tidak pernah biru"""
@@ -23,6 +25,12 @@ def dua():
     # panel 3: Bayu bersarung tangan cokelat, kain merah di pergelangan kirinya
     q = daerah([(363, 553), (381, 553), (381, 578), (363, 578)]) | daerah([(407, 553), (422, 553), (422, 578), (407, 578)]); q &= (f[..., 0] > 140) & (f[..., 0] - f[..., 2] > 50); a[q] = np.stack([np.interp(l, [90, 150, 200], v) for v in ((92, 130, 214), (50, 74, 140), (46, 54, 80))], -1).astype(np.uint8)[q]; K = Kuas(a, (362, 548, 382, 562)); K.garis([(366, 554.6), (377, 555.6)], (196, 48, 50), 3.4); K.jadi(); return a
 KAYU = lambda l: np.stack([np.interp(l, [70, 120, 160, 205], v) for v in ((78, 128, 176, 226), (36, 60, 90, 140), (32, 44, 56, 84))], -1)
+SEPATU36 = [(977, 583), (984, 574), (992, 572), (994, 556), (1000, 542), (1010, 528), (1022, 518), (1045, 510), (1059, 504), (1059, 494), (1070, 485), (1085, 479), (1098, 474), (1078, 479), (1071, 476), (1071, 467), (1084, 456), (1093, 451), (1079, 446), (1074, 436), (1076, 420), (1087, 407), (1104, 402), (1121, 404), (1138, 415), (1142, 407), (1152, 403), (1169, 402), (1173, 395), (1195, 387), (1215, 382), (1250, 380), (1268, 384), (1282, 393), (1288, 402), (1288, 440), (1284, 452), (1285, 470), (1291, 490), (1293, 530), (1300, 532), (1300, 578), (1285, 588), (1250, 598), (1200, 612), (1170, 622), (1130, 629), (1080, 631), (1040, 626), (1000, 619), (984, 613), (976, 606)]
+def sepatu_kulit(a):
+    """sepatu anak di atas jaket sama dengan yang ditemukan Sekar di 3.6: kulit cokelat, bersol tebal. Gambarnya diambil dari halaman CX 3.6"""
+    lama = daerah([(796, 566), (816, 552), (840, 544), (848, 530), (882, 516), (882, 498), (900, 494), (924, 498), (930, 510), (960, 508), (980, 508), (990, 540), (996, 560), (996, 598), (930, 610), (800, 606)]); w = lp.gemuk(lama, 26) & ~lp.gemuk(lama, 3) & (a.astype(int)[..., 0] < 150) & (a.astype(int).sum(2) > 200); c = isi_bintik(a, lama, w, 16, w)
+    q = Image.open(f'{D}/../../fase-3/3.6/halaman-sepatu.png').convert('RGB'); m = Image.new('L', q.size, 0); ImageDraw.Draw(m).polygon(SEPATU36, fill=255); k = (970, 374, 1306, 638); s = .64; u = (round((k[2] - k[0]) * s), round((k[3] - k[1]) * s)); q, m = q.crop(k).resize(u, Image.LANCZOS), np.array(m.crop(k).resize(u, Image.LANCZOS)) > 127; q = np.clip(np.array(q).astype(float) * (1.16, 1.12, 1.1) + (6, 3, 2), 0, 255).astype(np.uint8); x, y = 792, 612 - u[1]
+    by = np.zeros(a.shape[:2], bool); by[y + 9:y + 9 + u[1], x + 7:x + 7 + u[0]] = m; by &= np.mgrid[0:1024, 0:1536][0] > 575; c[by] = (30, 20, 52); t = c[y:y + u[1], x:x + u[0]]; t[m] = q[m]; tp = lp.gemuk(m, 1) & ~m; t[tp] = NAVY_; return c
 def tiga_():
     a = buka(f'{D}/halaman-benda-3.png'); f = a.astype(int); l = f.mean(2)
     # panel 1, irisan kedua: serpihan putih hilang, kotak penerjemah di telinga kanan Bayu
@@ -30,7 +38,7 @@ def tiga_():
     # panel 5: tangan Zainab sewarna wajahnya
     m = daerah([(84, 766), (120, 766), (146, 764), (156, 770), (154, 784), (146, 800), (136, 822), (116, 822), (108, 800), (86, 792)]) & (f[..., 0] > 128) & (f[..., 0] - f[..., 2] > 70) & (f[..., 1] < 172) & ~((f[..., 1] > 140) & (f[..., 2] < 90)); a[m] = np.clip(f * np.array((.76, .70, .80)), 0, 255).astype(np.uint8)[m]
     # panel 7: sendoknya dari kayu, sama dengan di malam hari
-    m = daerah([(1274, 992), (1326, 958), (1332, 946), (1350, 944), (1366, 950), (1370, 960), (1362, 970), (1336, 972), (1296, 1000), (1276, 1000)]) & (l > 74) & ((f[..., 2] > 84) | daerah([(1326, 950), (1340, 946), (1368, 954), (1364, 968), (1334, 970)])); a[m] = np.clip(KAYU(l), 0, 255).astype(np.uint8)[m]; return a
+    m = daerah([(1274, 992), (1326, 958), (1332, 946), (1350, 944), (1366, 950), (1370, 960), (1362, 970), (1336, 972), (1296, 1000), (1276, 1000)]) & (l > 74) & ((f[..., 2] > 84) | daerah([(1326, 950), (1340, 946), (1368, 954), (1364, 968), (1334, 970)])); a[m] = np.clip(KAYU(l), 0, 255).astype(np.uint8)[m]; return sepatu_kulit(a)
 def empat_():
     a = buka(f'{D}/halaman-benda-4.png'); asal = a.copy(); f = asal.astype(int)
     # panel 2: anak kesebelas di ujung kanan, bergandengan dengan yang terakhir: anak kedua yang dicerminkan, jadi kakinya berlawanan

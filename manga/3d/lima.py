@@ -26,10 +26,10 @@ def tambal(a, g, boleh, s=26, tp=8, benih=3, dekat=60):
     return np.clip(o, 0, 255).astype(np.uint8)
 class Mulut:
     """mulut yang bicara. buka = tergambar terbuka: (x, y, rx, ry, putar, garis tertutup atau None); tutup = tergambar tertutup: (sudut, tengah, sudut, dalam)"""
-    def __init__(s, buka=None, tutup=None): s.b, s.t = buka, tutup
+    def __init__(s, buka=None, tutup=None, bentuk=None): s.b, s.t, s.z = buka, tutup, bentuk   # bentuk = poligon mulut yang tergambar, kalau elips tidak menutup sudutnya
     def lapis(s, asli):
         if s.b:
-            x, y, rx, ry, r, g = (*s.b, None)[:6]; z = elips(x, y, rx, ry, r); c, d = math.cos(math.radians(r)), math.sin(math.radians(r)); g = g or [(x - rx * .72 * c, y - rx * .72 * d), (x + ry * .05, y + ry * .10), (x + rx * .72 * c, y + rx * .72 * d)]; return asli, dict(diam=mulut_cx(asli, z, 0, [(lengkung_(*g), NV, max(1.8, rx * .085))], Kuas), antara=mulut_cx(asli, z, .55))
+            x, y, rx, ry, r, g = (*s.b, None)[:6]; z = s.z or elips(x, y, rx, ry, r); c, d = math.cos(math.radians(r)), math.sin(math.radians(r)); g = g or [(x - rx * .72 * c, y - rx * .72 * d), (x + ry * .05, y + ry * .10), (x + rx * .72 * c, y + rx * .72 * d)]; return asli, dict(diam=mulut_cx(asli, z, 0, [(lengkung_(*g), NV, max(1.8, rx * .085))], Kuas), antara=mulut_cx(asli, z, .55))
         a, b, c, d = s.t; z = [(a[0] - 5, min(a[1], b[1]) - 6), (c[0] + 5, min(c[1], b[1]) - 6), (c[0] + 5, max(c[1], b[1]) + 6), (b[0], max(b[1], a[1], c[1]) + 7), (a[0] - 5, max(a[1], b[1]) + 6)]; m = lp.gemuk(lp.poli(UK, z), 1) | lp.poli(UK, [(a[0] - 3, a[1] - 4), (c[0] + 3, c[1] - 6), (c[0] + 3, c[1] + 5), (b[0], b[1] + d + 5), (a[0] - 3, a[1] + 5)]); return mulut_buka(asli, z, a, b, c, d, Kuas), dict(diam=(asli, m), antara=(mulut_buka(asli, z, a, b, c, d * .55, Kuas), m))
 class Lapis:
     """isi satu panel CX: potongan yang bergerak sendiri, mulut, dan zona. potong = [(nama, poligon, dict(dalam, luar, donor, arah, tebal, isi))]"""
@@ -44,6 +44,11 @@ class Lapis:
             b, n = ut.terus(sumber, m, panel, o['arah'], o.get('jauh', 60)) if 'arah' in o else (sumber, m); out[nm] = (b, n)
         if s.m: c2, x = s.m.lapis(c); c = c2; out |= x
         return zona(k, L, dasar(k, L, c, panel, **out))
+class Kepala(Lapis):
+    """kepala yang menoleh sebagai potongan utuh. Langit di belakangnya diisi bersih, dan leher di daerah pangkal tetap tergambar supaya sendinya tidak bolong"""
+    def __init__(s, q, pangkal, baju=()): s.q, s.k, s.j = q, pangkal, baju   # baju = daerah kerah dan bahu yang tidak boleh ikut dibersihkan
+    def __call__(s, k, L, asli, panel, tepi):
+        m = P_(*s.q) & panel; p = asli.astype(int); langit = panel & ~lp.gemuk(m, 8) & lp.gemuk(m, 70) & (p[..., 2] > p[..., 0] + 14) & (p.sum(2) > 330); g = lp.gemuk(m, 7) & panel & ~P_(*s.k); g &= ~P_(*s.j); return zona(k, L, dasar(k, L, isi_bintik(asli, g, langit, 18, langit), panel, kepala=(asli, m)))
 class Tiga:
     """adegan 3D: langit, lalu tiap lapisannya, dari folder bingkai"""
     def __init__(s, folder, n, lapis): s.f, s.n, s.l = folder, n, [(l['nama'], l.get('bingkai', 1)) for l in lapis]

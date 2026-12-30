@@ -11,10 +11,11 @@ import { FASE6 } from './pesawat/fase6/daftar'
 import { TEMBOK_JAUH } from './pesawat/fase5/front'
 import { PENJAGA_JAUH } from './pesawat/fase5/kapalutama'
 import { ES } from './pesawat/fase5/antartika'
-import { acak } from './laguna/loft'
+import { acak, licin, tabung } from './laguna/loft'
 import { Builder, type V } from './shape'
 import { hot } from './glsl'
 import { RES } from './jet'
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { hullMat, seed } from './story/m21/view'
 import { sosok, pose } from './laguna/sosok'
 void sosok; void pose
@@ -55,6 +56,24 @@ const GELADAK = alam(() => { const b = new Builder(); licinkan(b, new THREE.Plan
 const ABU = alam(() => tanah(3000, 150, (x, z) => 5 * bising(x, z)), `float g = b.g + (b.r - 0.5) * 0.6; col = ramp(${hot('#3c3a42')}, ${hot('#5e5b62')}, ${hot('#8c888c')}, ${hot('#b8b4b4')}, t * 0.6 + g * 1.3 - 0.2);`, `{ if (length(wp - uCam) > 800.0 + bayer() * 700.0) discard; }`)
 const R: Record<string, Rancangan> = { ...SKUADRON as Record<string, Rancangan>, meridian: MERIDIAN, retakan: RETAKAN, salju: SALJU, cina: CINA, bukit: CINA2, savana: SAVANA, dasarlaut: DASARLAUT, alpen: ALPEN, geladak: GELADAK, abu: ABU, tembokjauh: TEMBOK_JAUH, penjagajauh: PENJAGA_JAUH, ...LAUT }
 for (const isi of [...FASE4, ...FASE5, ...FASE6]) isi.tampilan.forEach((t, k) => { R[`${isi.id}#${k}`] = t.r; if (!k) R[isi.id] = t.r })
+// ---- dua desain Fase 5 yang bentuknya dirapikan khusus untuk cutscene (branch desain tidak diubah)
+/** air terjun tanpa batu yang menggantung di depan tirai: pulau berpohon merah tetap duduk di bibir tebing, kakinya di belakang air */
+const TERJUN_CUTSCENE = () => { const b = new Builder(), r = acak(8), W = 45, T = 108, n = 14, X = (i: number) => -W + (i / n) * W * 2, maju = (x: number, y: number) => 3.2 * Math.sin(x * 0.0698 * 2) + 1.4 * Math.sin(x * 0.0698 * 5) + (T - y) * -0.07
+  // batu basal bertingkat di belakang air
+  const Y = [T, T - 6, T - 30, T - 62, T - 90, 0]; for (let i = 0; i < n; i++) for (let j = 0; j < 5; j++) { const p = (x: number, y: number): V => [x, y, maju(x, y) + 2.2 + (y < T - 1 && y > 0 ? 1.6 * Math.sin(x * 0.9 + y) * (Math.abs(x) < W - 1 ? 1 : 0) : 0)]; b.part([[p(X(i), Y[j]), p(X(i + 1), Y[j]), p(X(i + 1), Y[j + 1]), p(X(i), Y[j + 1])]], B.Bingkai) }
+  // sungai di atas, bibir yang membelok, dan tirai air
+  const g = new THREE.PlaneGeometry(1, 1, 24, 16), P = g.getAttribute('position') as THREE.BufferAttribute; for (let i = 0; i < P.count; i++) { const u = P.getX(i) + 0.5, t = 0.5 - P.getY(i), x = -W + u * W * 2; if (t < 0.25) { const k = t / 0.25; P.setXYZ(i, x, T + 0.6, 40 - k * (40 - maju(x, T))) } else { const k = (t - 0.25) / 0.75, y = T + 0.6 - (T + 0.6) * k; P.setXYZ(i, x, y, maju(x, y) - 2.4 * Math.sqrt(k)) } } g.computeVertexNormals(); licinkan(b, g, B.Semburan, undefined, g.getAttribute('normal').getZ(P.count - 5) > 0)
+  // batu yang memecah tirai, dan pulau kecil di bibirnya dengan pohon merah
+  for (const [x, w] of [[-30, 5], [6, 3.6], [33, 6]]) { licinkan(b, licin([[x, T - 11, maju(x, T) + 7, w * 1.5], [x, T - 3, maju(x, T) + 3.4, w * 1.35], [x, T + 1, maju(x, T) + 1.6, w * 1.2], [x, T + 4.4, maju(x, T) + 3, w * 0.7], [x, T + 5, maju(x, T) + 3.5, 0.3]], 8), B.Bingkai); for (let k = 0; k < 3; k++) { const X0 = x + (r() - 0.5) * w * 1.3, Z0 = maju(x, T) + 3 + r() * 3, h = 4 + r() * 3; licinkan(b, tabung([[X0, T + 3, Z0], [X0, T + 3 + h, Z0]], 0.3, 5), B.Gelap); licinkan(b, new THREE.IcosahedronGeometry(2 + r(), 1).scale(1.2, 0.85, 1.2).translate(X0, T + 4 + h, Z0), B.Aksen) } }
+  // kabut di kakinya: bertitik tembus
+  for (let i = 0; i < 9; i++) licinkan(b, new THREE.IcosahedronGeometry(9 + r() * 6, 1).scale(1.3, 0.8, 1).translate(-W + (i / 8) * W * 2, 4 + r() * 12, -14 - r() * 10), B.Kaca); return b.geometry() }
+/** tanah berlumut dan akar di dalam damar, supaya batang pohonnya berdiri di sesuatu */
+const TANAH_HUTAN = (benih: number) => { const b = new Builder(), r = acak(benih), N = 22, x = (i: number) => -17 + (i / N) * 34, y = (i: number, k: number) => 3.7 - Math.abs(x(i)) * 0.045 + 0.55 * Math.sin(i * 0.9 + k) + 0.35 * Math.sin(i * 2.1 + k * 2)
+  for (let i = 0; i < N; i++) { for (let k = 0; k < 4; k++) { const p = (I: number, K: number): V => [x(I), y(I, K) - (K ? 0 : 0.8), -0.6 + K * 1.75]; b.part([[p(i, k), p(i, k + 1), p(i + 1, k + 1), p(i + 1, k)]], B.Badan) } b.part([[[x(i), y(i, 0) - 0.8, -0.6], [x(i + 1), y(i + 1, 0) - 0.8, -0.6], [x(i + 1), -1, -0.6], [x(i), -1, -0.6]]], B.Bingkai) }
+  for (let i = 0; i < 9; i++) { const X = -14 + i * 3.4 + r(), h = 3 + r() * 0.6; licinkan(b, tabung([[X, h + 0.4, 0.2], [X + 0.5, h - 1, -0.7], [X + 0.2 + r(), h - 2.4, -0.8]], [0.34, 0.24, 0.08], 6), B.Bingkai) } return b.geometry() }
+const gabung = (a: THREE.BufferGeometry, c: THREE.BufferGeometry) => { const q = mergeGeometries([a, c]); if (!q) throw new Error('geometri tidak bisa digabung'); return q }
+R['terjun'] = R['terjun#0'] = { ...R['terjun'], geo: TERJUN_CUTSCENE }
+for (const [i, k] of [31, 57, 88].entries()) { const h = R[`hutan-es#${i}`], geo = h.geo; R[`hutan-es#${i}`] = { ...h, geo: () => gabung(geo(), TANAH_HUTAN(k)) } } R['hutan-es'] = R['hutan-es#0']
 type Benda = { n: string; x?: number; y?: number; z?: number; yaw?: number; pitch?: number; roll?: number; s?: number | number[]; a?: Record<string, number>; ulang?: number[][]; /** dirakit sendiri, supaya angkanya boleh berbeda dari salinan lain */ unik?: boolean }
 type Foto = { W: number; H: number; mata: number[]; ke: number[]; sudut: number; putar?: number; jauh?: number; dekat?: number; waktu?: number; isi: Benda[] }
 /** bentang alam tidak memakai garis tepi: di kejauhan garis itu menumpuk menjadi hitam */

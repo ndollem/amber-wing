@@ -5,6 +5,8 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Fase 5: 31 hal dibetulkan, antara lain batu air terjun yang menggantung, wajah dobel saat Bayu menoleh, lukisan Sekar di lambung Amber Wing, arah pesawat angkut dan misil, dan jet yang benar-benar masuk ke mulut kapal utama. Perbandingannya di `manga/fase-5/banding-31-*.png`. Belum disetujui.
+- Misi 4.5 penutup: sepatu anak di atas jaket sekarang sepatu kulit cokelat yang sama dengan di 3.6 (`manga/fase-4/4.5/banding-sepatu.png`). Menunggu persetujuan; versi di game belum diganti.
 - Misi 4.6 penutup (lima lengan baru) disetujui pemilik game dan siap dipasang. Fase 4 lengkap.
 - Misi 5.4 digerakkan: pembuka, penutup, dan kredit. Biru menyebar di bumi seperti tinta, retakan Jantung digambar bertahap, dan cincin di kredit mengelilingi matahari lalu mengecil. Belum disetujui.
 - Misi 5.3 digerakkan. Pena Mayor Wulan benar-benar mencoret nama ketiga lalu berhenti di nama Mateo, dan kancing teratas Bayu tetap terbuka sesudah Marsekal pergi. Belum disetujui.
