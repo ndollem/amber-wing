@@ -75,10 +75,10 @@
     {
       "id": "4.6-tangan",
       "jalan": "1203a9a5bee42047",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2026-12-30T16:42:37+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
+      "selesai": "2026-12-30T16:44:21+07:00",
+      "gambar_dibuat": 1,
       "catatan": ""
     }
   ]
