@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Gambar CX 5.1, 5.2, dan 5.3 masuk. Dua tangan dibetulkan lewat kode: jari keenam Cole di pagar (5.2) dibuang, dan tangan Marsekal yang membuka kancing (5.3) sekarang tangan kanan. Gambar asli CX tetap utuh. Belum disetujui.
 - Misi 4.6 penutup: adegan tangan bersatu disusun ulang dengan lima lengan baru dari CX, satu panel sehalaman. Zainab, Hana, Sekar, Cole, lalu Bayu masuk satu per satu dari sisinya masing-masing, yang belakangan di atas, tanpa ada lengan yang dicerminkan. Warna kulit, sarung tangan, dan abunya disamakan dengan adegan lain. Belum disetujui.
 - Fase 5 dan 6: 16 prompt CX memakai versi yang sudah dikoreksi (sisi ibu jari, kerah Bayu, letak benda).
 - Fase 5 dan 6: 74 adegan 3D (jet, langit, bentang alam) dirender langsung dari daftar desain, tiap benda di lapisannya sendiri. Kalau sebuah desain diganti, cukup dirender ulang. Belum digerakkan dan belum disetujui; menunggu gambar CX. Cutscene Fase 5 dan 6 tidak akan bertanda siap sebelum disetujui.

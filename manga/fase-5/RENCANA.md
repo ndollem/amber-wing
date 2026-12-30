@@ -42,4 +42,5 @@ Berkas `.txt` di folder misi sama dengan commit 113b14e3 di `claude/antrean-cx-l
 - **Kerah Bayu:** di 5.3 `kancing` kancing paling atas dibuka Marsekal. Sesudah itu, di 5.3 `nama`, seluruh 5.4, dan 6.0, kancing itu tetap terbuka; dua kancing di bawahnya tertutup.
 - 5.2 `hujan`: topi putih ada di KANAN Bayu kalau dilihat dari belakang; pagar di kirinya kosong.
 - 5.4 `lampu`: lampu pesta ada di sisi kita, di sudut kanan atas, jauh dari Bayu.
-- Lembar `manga/desain/fase-5.png` masih menunggu penilaian pemilik game. Jangan dipakai dulu.
+- Lembar `manga/desain/fase-5.png` sudah final (30 Desember): patokan tampilan Bayu dan Cole di Fase 5.
+- 5.2 `hujan` dan 5.3 `kancing`: pakai berkas `-gabungan.png` (dari `perbaiki5.py`), bukan gambar asli CX.
