@@ -14,7 +14,7 @@ const tiga = halaman !== 'utama', nomor = halaman.slice(4), versi = atur[halaman
 const BATAS = { berkas: 512, byte: 256 * 1024 * 1024, satu: 32 * 1024 * 1024 }
 if (!existsSync(join(dari, 'daftar-cutscene.json'))) throw new Error(`buat dulu: ${tiga ? 'npm run bahan:fase3' : `node tools/padatkan.mjs ${versi}`}`)
 
-const r = spawnSync('npx', ['vite', 'build', '--outDir', ke, '--emptyOutDir', '--logLevel', 'warn'], { cwd: root, stdio: 'inherit', env: { ...process.env, VITE_HALAMAN: halaman, VITE_ALAMAT: JSON.stringify(Object.fromEntries(['utama', 'fase3', 'fase4'].filter(h => atur[h]?.url).map(h => [h, atur[h].url]))) } }); if (r.status) process.exit(r.status)
+const r = spawnSync('npx', ['vite', 'build', '--outDir', ke, '--emptyOutDir', '--logLevel', 'warn'], { cwd: root, stdio: 'inherit', env: { ...process.env, VITE_HALAMAN: halaman, VITE_ALAMAT: JSON.stringify(Object.fromEntries(['utama', 'fase3', 'fase4', 'situs'].filter(h => atur[h]?.url).map(h => [h, atur[h].url]))) } }); if (r.status) process.exit(r.status)
 
 // --- pilih cutscene untuk halaman ini, lalu hanya berkas yang dipakainya
 const daftar = baca(join(dari, 'daftar-cutscene.json')), asli = join(root, 'public/manga/daftar-cutscene.json'), semua = Object.keys(daftar.cutscene), lanjut = id => /^[34]\./.test(id), ikut = semua.filter(id => (lanjut(id) ? tiga && disetujui.includes(id) : !tiga)), tanpa = p => JSON.stringify({ ...p, kotak: p.kotak.map(k => k.isi.map(x => x[0])) })

@@ -8,7 +8,9 @@ const KHUSUS: Partial<Record<Halaman | '', string>> = { fase3: '3', fase4: '4', 
 export const faseDiSini = (fase: string) => !KHUSUS[HALAMAN] || KHUSUS[HALAMAN]!.includes(fase)
 export const DI_KHUSUS = !!KHUSUS[HALAMAN]
 /** alamat halaman lain; yang belum ada tidak tertulis, dan tautannya tidak tampil */
-const ALAMAT: Partial<Record<Halaman, string>> = JSON.parse(import.meta.env.VITE_ALAMAT || '{}')
+const ALAMAT: Partial<Record<Halaman | 'situs', string>> = JSON.parse(import.meta.env.VITE_ALAMAT || '{}')
+/** alamat situs yang memuat seluruh game; hanya ditawarkan dari halaman uji */
+export const SITUS = HALAMAN ? ALAMAT.situs ?? '' : ''
 /** halaman yang memuat fase ini lengkap dengan cutscene-nya, kalau bukan halaman ini */
 export function rumah(fase: string): string | undefined {
   const h = (Object.keys(KHUSUS) as Halaman[]).find(k => KHUSUS[k]!.includes(fase)) ?? 'utama'

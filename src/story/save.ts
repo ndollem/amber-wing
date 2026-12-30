@@ -39,12 +39,17 @@ export function markPart(id: MissionId, n: number) { if (n > reached(id)) { (dat
 export const pilihan = () => data.pilihan ?? {}
 export function pilih<K extends keyof Pilihan>(id: K, isi: NonNullable<Pilihan[K]>) { (data.pilihan ??= {})[id] = isi; store() }
 // --- dibawa ke halaman lain (pindah.ts)
-export const isiProgres = () => data as Readonly<Pick<Data, 'm' | 'pilihan'>>
+export const isiProgres = () => data as Readonly<Pick<Data, 'm' | 'pilihan' | 'jatuh' | 'akhir'>>
 /** gabungkan yang dibawa dari halaman lain. Tidak pernah mengurangi: bintang ditambahkan, waktu terbaik yang menang, pilihan yang sudah ada di sini tetap */
 export function gabung(id: MissionId | null, stars: number, best: Partial<Record<Level, number>>, dibiarkan?: number[]) {
   if (id) { const e = (data.m[id] ??= { stars: 0, best: {} }); e.stars |= stars; for (const [l, s] of Object.entries(best) as [Level, number][]) e.best[l] = Math.min(s, e.best[l] ?? Infinity) }
   if (dibiarkan && !data.pilihan?.['3.4']) (data.pilihan ??= {})['3.4'] = { dibiarkan }
   store()
+}
+/** sisanya, dengan aturan yang sama: yang sudah ada di sini tetap */
+export function gabungLain(x: { front?: Pilihan['5.2']; biru?: Pilihan['5.4']; jatuh?: number; akhir?: Akhir }) {
+  if (x.front && !data.pilihan?.['5.2']) (data.pilihan ??= {})['5.2'] = x.front; if (x.biru && !data.pilihan?.['5.4']) (data.pilihan ??= {})['5.4'] = x.biru
+  if (x.jatuh) data.jatuh = Math.max(data.jatuh ?? 0, x.jatuh); if (x.akhir && !data.akhir?.includes(x.akhir)) (data.akhir ??= []).push(x.akhir); store()
 }
 /** satu kapal musuh dijatuhkan */
 export function tambahJatuh(n = 1) { data.jatuh = (data.jatuh ?? 0) + n; store() }

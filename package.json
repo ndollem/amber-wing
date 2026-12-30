@@ -11,6 +11,8 @@
     "fase5": "tsc --noEmit && vite build -c vite.fase5.ts",
     "fase6": "tsc --noEmit && vite build -c vite.fase6.ts",
     "laguna": "tsc --noEmit && vite build -c vite.laguna.ts",
+    "situs:bahan": "node tools/situs-bahan.mjs",
+    "situs": "tsc --noEmit && node tools/situs.mjs",
     "halaman": "tsc --noEmit && node tools/halaman.mjs utama",
     "bahan:fase3": "python3 tools/ambil-manga.py --hanya 3.,4. --ke bahan-fase3/manga && python3 tools/suara-en.py --ke bahan-fase3 --dari origin/claude/dazzling-ritchie-0w5tpo",
     "halaman:fase3": "tsc --noEmit && node tools/halaman.mjs fase3",

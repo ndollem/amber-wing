@@ -27,6 +27,7 @@ import { cincin, pasangTombol } from './tombol'
 import { beep, buzz, engine, listen, songTime, startMusic, whoosh } from './sound'
 import { $, makeStage, wirePanel } from './stage'
 import { startStory } from './story/main'
+import { terima } from './story/pindah'
 import { FLARES, HP, makeThreats } from './threats'
 import { makeTerrain, setDune, setAkhir, setLapis, setQuality, setSnow } from './terrain'
 import { buildWorld, heightAt } from './world'
@@ -263,6 +264,7 @@ function open(mode: Mode, how?: 'lanjut' | 'daftar') {
 }
 pasangTombol(); pasangLayar(); translate()
 for (const b of document.querySelectorAll<HTMLElement>('#pick-lang button')) b.addEventListener('click', () => setLang(b.dataset.lang as Lang))
+terima(location.hash) // progres yang dibawa dari halaman lain, sebelum layar judul memeriksanya
 const asked = new URLSearchParams(location.search)
 if (asked.get('mode') === 'tokoh') startSheet() // lembar tokoh, hanya untuk uji
 else open(asked.get('mode') === 'ngarai' ? 'ngarai' : asked.get('mode') === 'cerita' || asked.has('misi') ? 'cerita' : 'bebas')

@@ -7,8 +7,8 @@ import { $, wirePanel } from '../stage'
 import { adaAdegan, cutsceneReady, playCutscene } from './cutscene'
 import { dropManga, fetchManga, holding, loadManga, melt, saidInManga, warmManga } from './manga'
 import './dekat'
-import { DI_FASE6, DI_KHUSUS, faseDiSini, rumah } from '../halaman'
-import { bawa, terima } from './pindah'
+import { DI_FASE6, DI_KHUSUS, SITUS, faseDiSini, rumah } from '../halaman'
+import { bawa } from './pindah'
 import './f6/adegan'
 import { AFTER, BEFORE, FASE, MISSIONS, OPEN_ALL, UJI, diSini, nextMission, phaseOf, type Mission, type MissionStage, type Outcome, type Sektor34 } from './missions'
 import { emblem, loading, logo } from '../logo'
@@ -26,7 +26,6 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padSta
 export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut' | 'daftar') {
   const q = new URLSearchParams(location.search), screen = $('ms-screen'), layer = $('ms-cut'), radio = makeRadio($('ms-radio')), pauseBtn = $('ms-pause')
   const panel = wirePanel(signal)
-  terima(location.hash) // progres yang dibawa dari halaman lain
   let mission: Mission = (how ? nextMission() : [...MISSIONS, ...UJI].find(m => m.id === q.get('misi') && m.load)) ?? MISSIONS.find(m => diSini(m.id))!, stage: MissionStage | null = null
   /** yang menggambar layar sekarang, dipanggil lagi saat bahasa diganti */
   let paint: (() => void) | null = null, flying = false
@@ -95,14 +94,14 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
       ...(DI_FASE6 ? [dulu()] : []),
       row('ms-acts',
         ...FASE.filter(faseDiSini).map(n => { const b = button(t('story.tab', { n }), () => { if (n === phase) return; mission = MISSIONS.find(m => phaseOf(m.id) === n)!; board() }); b.setAttribute('aria-pressed', String(n === phase)); return b }),
-        ...(DI_KHUSUS ? (['1', '3', '4'] as const).filter(n => !faseDiSini(n)).flatMap(n => seberang(n, n === '1' ? t('story.keUtama') : `${t('story.tab', { n })} ↗`)) : seberang(phase, t('story.keFase3'))),
+        ...(SITUS ? seberang('', t('story.keSitus'), SITUS) : DI_KHUSUS ? (['1', '3', '4'] as const).filter(n => !faseDiSini(n)).flatMap(n => seberang(n, n === '1' ? t('story.keUtama') : `${t('story.tab', { n })} ↗`)) : seberang(phase, t('story.keFase3'))),
         button(t('story.hangar'), hangar),
         ...(MISSIONS.some(m => phaseOf(m.id) === phase && watched(`${m.id}-buka`)) ? [button(t('story.replay'), () => { forget(phase === '1' ? /^(0-|1\.)/ : new RegExp(`^${phase}\\.`)); mission = MISSIONS.find(m => phaseOf(m.id) === phase)!; void enter() })] : []),
         ...(phase === '1' && (seen('0-prolog') || watched('0-prolog')) ? [button(t('story.prolog'), async () => { if (await scene('0-prolog')) board() })] : [])),
     ])
   }
   /** tautan ke halaman yang memuat fase itu, membawa progres. Kosong kalau fase itu memang di sini atau halamannya belum ada. Tautan biasa, karena halaman claude.ai tidak boleh membuka jendela sendiri */
-  function seberang(fase: string, teks: string) { const ke = rumah(fase); if (!ke) return []; const a = el('a', 'ms-seberang', teks) as HTMLAnchorElement; a.href = bawa(ke); a.target = '_blank'; a.rel = 'noopener'; return [a] }
+  function seberang(fase: string, teks: string, ke = rumah(fase)) { if (!ke) return []; const a = el('a', 'ms-seberang', teks) as HTMLAnchorElement; a.href = bawa(ke); a.target = '_blank'; a.rel = 'noopener'; return [a] }
   /** halaman Fase 6 berdiri sendiri: keputusan di 3.4 dan 5.2 dipilih di sini, karena progres halaman lain tidak terbaca */
   function dulu() { const pil = (teks: Key, on: boolean, f: () => void) => { const b = button(t(teks), () => { f(); board() }); b.setAttribute('aria-pressed', String(on)); return b }, ada = dibiarkan34().length > 0, s = selamat52()
     return row('f6-dulu', el('span', '', t('m6.dulu34')), pil('m6.dulu34a', !ada, () => pilih('3.4', { dibiarkan: [] })), pil('m6.dulu34b', ada, () => pilih('3.4', { dibiarkan: [1, 2, 5] })), el('span', '', t('m6.dulu52')), ...(['togar', 'laras'] as const).map(k => pil(`m6.dulu52${k}`, s === k, () => pilih('5.2', { front: k === 'togar' ? 'tembok' : 'airterjun', utuh: true })))) }
