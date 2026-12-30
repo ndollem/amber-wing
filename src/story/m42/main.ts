@@ -9,6 +9,7 @@ import { beep, boom, buzz, hurtSound, startMusic, water } from '../../sound'
 import { $ } from '../../stage'
 import { tombolKecil } from '../../tombol'
 import { inMirror, makeMirror } from '../mirror'
+import { tambahJatuh } from '../save'
 import type { MissionHost, MissionStage } from '../missions'
 import { PipitEngine } from '../pipit'
 import { makeRig } from '../rig'
@@ -38,7 +39,7 @@ export function load(host: MissionHost): MissionStage | null {
   const tandai = (n: HTMLElement, at: THREE.Vector3, up: number) => { rig.pin(n, v.copy(at).setY(at.y + up), true, SISI); n.style.transform = n.style.transform.replace(/, ?(-?[\d.]+)px\)/, (_, y) => `,${Math.min(innerHeight - 56, Math.max(92, Number(y)))}px)`); n.dataset.side = sisi(at) }
 
   g.busy = () => radio.busy
-  const kait = layar.pasang({ kena: () => msg(t('m22.hit'), false, 1.6), elak: (_, mine) => { beep(1560, 0.12, 0.03, 2300); if (mine) msg(t('m42.elak'), false, 1.6) }, jatuh: e => { if (e.jenis === 'pos' && g.pos[2].m !== e) { fx.land(e.pos.x, e.pos.y - 20, e.pos.z); boom('land', [e.pos.x, e.pos.y, e.pos.z]) } } })
+  const kait = layar.pasang({ kena: () => msg(t('m22.hit'), false, 1.6), elak: (_, mine) => { beep(1560, 0.12, 0.03, 2300); if (mine) msg(t('m42.elak'), false, 1.6) }, jatuh: e => { tambahJatuh(); if (e.jenis === 'pos' && g.pos[2].m !== e) { fx.land(e.pos.x, e.pos.y - 20, e.pos.z); boom('land', [e.pos.x, e.pos.y, e.pos.z]) } } })
   g.on = {
     pos: (i, kosong) => { if (!kosong) { msg(t('m42.pos', { n: i + 1 }), true, 2.4); beep(784, 0.14, 0.05, 1175) } }, jebakan: () => { radio.clear(); beep(196, 1.8, 0.05, 98); say(['4.2-03']); hud.classList.remove('on') },
     beku: i => { const k = g.kedua[i]; beep(520 - i * 40, 0.9, 0.05, 260); boom('air', [k.pos.x, k.pos.y, k.pos.z]); buzz(60) }, sergap: () => { say(['4.2-04']); rig.snap(); hud.classList.add('on'); teman.forEach(k => k.trailReset()) },

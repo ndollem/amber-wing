@@ -6,7 +6,7 @@ import { denah, lapangan } from './m11/bangunan'
 import { cleared } from './m11/course'
 import { sandy } from './m12/range'
 import { bareRock } from './m15/exam'
-import { LEVELS } from '../difficulty'
+import { LEVELS as SEMUA } from '../difficulty'
 import type { Enemies } from '../enemies'
 import type { Fx } from '../fx'
 import { makeMissiles } from '../missiles'
@@ -67,6 +67,8 @@ import { islandia } from './m41/es'
 let knocks = 0; { const step = Flight.prototype.step, say = console.log; Flight.prototype.step = function (dt, inp) { step.call(this, dt, inp); if (this.knocked) knocks++ }; console.log = (...a: unknown[]) => { say(...a, knocks ? ` benturan bangunan ${knocks}` : ''); knocks = 0 } }
 declare const process: { argv: string[]; exit(n: number): never }
 buildWorld(academy, denah(cleared).bare)
+/** --kelas=kadet : satu tingkat saja, supaya ketiganya bisa diuji bersamaan */
+const LEVELS = SEMUA.filter(l => !process.argv.some(a => a.startsWith('--kelas=')) || process.argv.includes(`--kelas=${l}`))
 const line = makeLine(), pad = (v: unknown, n: number) => String(v).padEnd(n), avg = (a: number[]) => a.reduce((s, x) => s + x, 0) / (a.length || 1)
 { // jet diarahkan lurus ke tiap jenis bangunan dari delapan arah dan beberapa ketinggian: tidak pernah tembus, tidak tersangkut, dan selalu lolos lagi
   const r = denah(cleared); buildWorld(academy, r.bare); let runs = 0, hits = 0, stuck = 0, deep = 0; const kena: string[] = [], macet: string[] = []

@@ -2,6 +2,7 @@
 import { TEKS5 } from './story/fase5/teks'
 // Semua teks yang tampil di layar, dua bahasa. Aturannya di docs/LOKALISASI.md.
 // Di HTML: data-t="kode" (isi) atau data-t-label="kode" (aria-label). Di kode: t('kode', { angka: 3 }).
+import { TEXT6 } from './i18n6'
 const TEXT = {
   ...TEKS5,
   // bersama
@@ -270,6 +271,7 @@ const TEXT = {
   'end.done': ['Selesai {t}', 'Finished {t}'], 'end.record': ['Rekor baru! {t}', 'New record! {t}'], 'end.time': ['Waktu habis', 'Time is up'],
   'end.stats': ['Senggolan {c}, jatuh {d}', 'Scrapes {c}, crashes {d}'], 'end.gates': ['Sampai gerbang {a} dari {b}', 'Reached gate {a} of {b}'],
   'end.again': ['Ulangi', 'Retry'], 'end.menu': ['Pilih tantangan', 'Challenges'],
+  ...TEXT6,
 } satisfies Record<string, [id: string, en: string]>
 export type Key = keyof typeof TEXT
 export type Lang = 'id' | 'en'

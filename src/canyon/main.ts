@@ -22,6 +22,7 @@ import { groundAt, solid } from './ground'
 import { makeHunter } from './hunter'
 import { SHARP, makePilot } from './pilot'
 import { carve, route } from './route'
+import { kapalPlus } from '../plus'
 import { makeRubble } from './rubble'
 import { Run } from './run'
 import { slabs } from './slots'
@@ -38,7 +39,7 @@ export function startCanyon(signal: AbortSignal, leave: () => void) {
   const { renderer, el } = stage
   const world = buildWorld(carve), uniforms = makeUniforms(world), scene = new THREE.Scene()
   makeSky(scene, uniforms); makeSea(scene, uniforms)
-  const updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms), fx = makeFx(scene, uniforms), gates = makeGates(scene, uniforms), rubble = makeRubble(scene, uniforms, fx), hunter = makeHunter(scene, uniforms)
+  const updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms, kapalPlus()), fx = makeFx(scene, uniforms), gates = makeGates(scene, uniforms), rubble = makeRubble(scene, uniforms, fx), hunter = makeHunter(scene, uniforms)
   const run = new Run(), f = run.f, panel = wirePanel(signal)
   /** menu = pilih tantangan (jet terbang sendiri di belakangnya), main, akhir = layar hasil */
   let state: 'menu' | 'main' | 'akhir' = 'menu', challenge: Challenge = 'latihan'

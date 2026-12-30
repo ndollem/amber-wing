@@ -1,4 +1,3 @@
-import { FASE_INI } from './halaman'
 // Perakitan: dunia, jet, misil, kamera, input, dan loop.
 import * as THREE from 'three'
 import { startCanyon } from './canyon/main'
@@ -9,10 +8,12 @@ import { BEBAS, Flight, damp, lerp } from './flight'
 import { makeFx } from './fx'
 import { kampung, rencana } from './bangunan'
 import { currentTheme, makeUniforms, setMapSize, setTheme } from './glsl'
+import { DI_FASE6, FASE_INI } from './halaman'
 import { onLang, setLang, t, translate, type Lang } from './i18n'
 import { makeInput } from './input'
 import { loading, logo } from './logo'
 import { onBack } from './kembali'
+import { kapalPlus, pilihKapal } from './plus'
 import { pasangLayar, tertahan } from './layar'
 import { nextMission } from './story/missions'
 import { markSeen, pilihan, progressed, seen } from './story/save'
@@ -44,7 +45,7 @@ function start(signal: AbortSignal) {
   const biru = currentTheme() === 'biru'; if (biru) uniforms.uClear.value = 1
   // kredit 5.4 dilewati: kejadian terakhirnya berlangsung di sini, sekali saja
   const cincinJudul = biru && !seen('5.4-cincin') ? makeCincinJudul(scene, uniforms, camera, () => markSeen('5.4-cincin'), signal) : null
-  const updateHouses = plan.pasang(scene, uniforms), updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms)
+  const updateHouses = plan.pasang(scene, uniforms), updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms, kapalPlus())
   const flight = new Flight({ ...BEBAS }), input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), {
     roll: () => { if (!threats.down && flight.roll()) { whoosh(); threats.rolled() } },
     missile: shoot, flare: () => threats.flare(), heading: () => flight.yaw, urgent: () => threats.urgent,
@@ -252,7 +253,8 @@ function open(mode: Mode, how?: 'lanjut' | 'daftar') {
   $('to-canyon').addEventListener('click', () => open('ngarai'), { signal }); $('to-list').addEventListener('click', () => open('cerita', 'daftar'), { signal })
   // tombol utama selalu menunjuk langkah berikutnya: pemain baru, pemain yang di tengah cerita, atau yang sudah tamat
   const next = nextMission(), fresh = !progressed(), prolog = fresh && FASE_INI === null, start1 = $('to-story'); start1.addEventListener('click', () => open('cerita', next ? 'lanjut' : 'daftar'), { signal })
-  onLang(() => { start1.children[0].textContent = t(!next ? 'title.all' : fresh ? 'title.new' : 'title.next'); start1.children[1].textContent = !next ? t('title.all.d') : prolog ? t('title.new.d') : `${next.id} ${t(`m${next.id}`)}` }, signal)
+  onLang(() => { start1.children[0].textContent = t(!next ? 'title.all' : fresh ? (DI_FASE6 ? 'title.f6' : 'title.new') : 'title.next'); start1.children[1].textContent = !next ? t('title.all.d') : fresh && DI_FASE6 ? t('title.f6.d') : prolog ? t('title.new.d') : `${next.id} ${t(`m${next.id}`)}` }, signal)
+  pilihKapal($('title'), () => open('bebas'), signal)
   setTheme(!canyon && !story && pilihan()['5.4']?.biru ? 'biru' : 'senja') // sesudah 5.4 tamat, layar judul dan terbang bebas berlangit biru
   if (canyon) setMapSize(MAP, HAZE_AT, SHADE); else setMapSize(12288)
   setQuality(2); setDune(0); setSnow(false); setLapis(''); setAkhir('')

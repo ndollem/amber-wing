@@ -8,8 +8,8 @@ for (const [p, asked] of Object.entries(only)) {
   let mission = '', part = ''
   const src = readFileSync(new URL(`../docs/naskah/fase-${p}.md`, import.meta.url), 'utf8').split('\n')
   for (let i = 0; i < src.length; i++) {
-    const s = src[i], h2 = /^## (Prolog|\d\.\d)/.exec(s), h3 = /^### (.*)/.exec(s), say = /^\*\*([^*]+)\*\* `([\w.]+-\d+[a-z]?)`(?: \*\*\[([^\]]+)\]\*\*)?/.exec(s)
-    if (s.startsWith('## ')) { mission = h2 ? (h2[1] === 'Prolog' ? '0-prolog' : h2[1]) : ''; part = mission === '0-prolog' ? '' : 'buka' }
+    const s = src[i], h2 = /^## (Prolog|\d\.\d|Pembuka(?=: Cermin)|Akhir "(?:Siap|Penjaga)")/.exec(s), h3 = /^### (.*)/.exec(s), say = /^\*\*([^*]+)\*\* `([\w.]+-\d+[a-z]?)`(?: \*\*\[([^\]]+)\]\*\*)?/.exec(s)
+    if (s.startsWith('## ')) { mission = h2 ? ({ Prolog: '0-prolog', Pembuka: '6.0', 'Akhir "Siap"': '6.5', 'Akhir "Penjaga"': '6.5' }[h2[1]] ?? h2[1]) : ''; part = mission === '0-prolog' ? '' : 'buka'; if (h2?.[1] === 'Pembuka') part = 'cermin'; if (h2?.[1].startsWith('Akhir')) part = h2[1].includes('Siap') ? 'siap' : 'penjaga' } // Fase 6 punya pembuka sendiri dan dua akhir
     // "Terbang" dan "Babak" dimainkan; bagian lain mengikuti Buka atau Tutup sebelumnya
     if (h3 && mission && mission !== '0-prolog') { if (/^Buka/.test(h3[1])) part = 'buka'; else if (/^(Terbang|Babak)/.test(h3[1])) part = 'terbang'; else if (/^Tutup/.test(h3[1])) part = 'tutup' }
     if (!say || !want(mission === '0-prolog' ? '0' : mission)) continue

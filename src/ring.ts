@@ -2,6 +2,7 @@
 import * as THREE from 'three'
 import { COMMON, FRAG, hot, type Uniforms } from './glsl'
 import { RES } from './jet'
+import { artiCincin } from './plus'
 
 export function makeRing(uniforms: Uniforms, win: { late: number; early: number }) {
   // Cincin waktu: radius pixel = 26 + 64 * sisa detik; pita hijau = jendela roll
@@ -22,5 +23,6 @@ export function makeRing(uniforms: Uniforms, win: { late: number; early: number 
       discard;
     }`,
   }))
+  ring.onBeforeRender = () => artiCincin(ringU.uAt.value, 26 + 64 * Math.max(0, ringU.uTti.value), RES)
   return { ring, uniforms: ringU }
 }

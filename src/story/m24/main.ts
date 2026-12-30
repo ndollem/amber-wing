@@ -17,7 +17,7 @@ import { inMirror, makeMirror } from '../mirror'
 import type { MissionHost, MissionStage } from '../missions'
 import { PipitEngine } from '../pipit'
 import { makeRig } from '../rig'
-import { markSeen } from '../save'
+import { markSeen, tambahJatuh } from '../save'
 import { makeFilm } from './film'
 import { FILM as CUT, Hold, MISSILES } from './hold'
 import { HABITS, makePilot } from './pilot'
@@ -65,7 +65,7 @@ export function load(host: MissionHost): MissionStage | null {
     },
     clear: n => { beep(660, 0.14, 0.05, 990); msg(t('m24.clear', { n }), true, 2.2) },
     built: k => { beep(131, 1.4, 0.04, 98); if (k === 'hanggar') say(['2.4-07']) },
-    down: (e, by) => { view.shatter(e); fx.air(e.pos.x, e.pos.y, e.pos.z); boom('air', [e.pos.x, e.pos.y, e.pos.z]); if (by === 'aku') buzz(40) }, sting: e => { fx.flare(e.pos); boom('air', [e.pos.x, e.pos.y, e.pos.z]); if (!rig!.talking) msg(t('m24.again'), true, 0.9) },
+    down: (e, by) => { tambahJatuh(); view.shatter(e); fx.air(e.pos.x, e.pos.y, e.pos.z); boom('air', [e.pos.x, e.pos.y, e.pos.z]); if (by === 'aku') buzz(40) }, sting: e => { fx.flare(e.pos); boom('air', [e.pos.x, e.pos.y, e.pos.z]); if (!rig!.talking) msg(t('m24.again'), true, 0.9) },
     launch: () => { launch() }, fire: () => { beepT = 0; inside = false; beep(392, 0.4, 0.05, 523) }, dodge: () => { flyby(); beep(880, 0.16, 0.05, 1760); buzz(30); rig.shake = Math.max(rig.shake, 0.25) },
     hit: () => { hurtSound(); amberT = 1; rig.shake = 0.8; buzz([120, 50, 160]); if (g.hp > 0) msg(t('m22.hit'), false, 1.6) },
     stalk: first => { if (first) say(['2.4-09'], true) }, freed: () => { beep(784, 0.14, 0.05, 1175) },

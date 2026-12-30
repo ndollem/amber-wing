@@ -14,7 +14,7 @@ import { heightAt } from '../../world'
 import type { MissionHost, MissionStage, Sektor34 } from '../missions'
 import { PipitEngine } from '../pipit'
 import { makeRig } from '../rig'
-import { pilih } from '../save'
+import { pilih, tambahJatuh } from '../save'
 import { kawan, type Kawan } from '../skuadron'
 import { SEKTOR, SIMPUL, gundul, kano } from './kano'
 import { BOM, HABITS, HENING, Ladang, makePilot } from './ladang'
@@ -48,7 +48,7 @@ export function load(host: MissionHost): MissionStage | null {
     // damarnya tidak meledak: ia retak seperti es di danau, lalu cahayanya padam
     retak: () => { for (let i = 0; i < 5; i++) beep(2300 - i * 260, 0.07, 0.03 - i * 0.003, 900 - i * 90, undefined); say(['3.4-06']) },
     meleset: () => say(['3.4-09']), cole: () => { /* Cole mengambil alih sektor Mateo tanpa berkata apa-apa */ }, hana: () => say(['3.4-07'], true),
-    wave: n => { beep(392, 0.25, 0.05, 523); msg(t('m34.kapal', { n }), false, 2.2) }, down: e => { view.shatter(e); fx.air(e.pos.x, e.pos.y, e.pos.z); boom('air', [e.pos.x, e.pos.y, e.pos.z]) },
+    wave: n => { beep(392, 0.25, 0.05, 523); msg(t('m34.kapal', { n }), false, 2.2) }, down: e => { tambahJatuh(); view.shatter(e); fx.air(e.pos.x, e.pos.y, e.pos.z); boom('air', [e.pos.x, e.pos.y, e.pos.z]) },
     fire: () => { beepT = 0; inside = false; beep(392, 0.4, 0.05, 523) }, dodge: () => { flyby(); beep(880, 0.16, 0.05, 1760); buzz(30) }, hit: () => { hurtSound(); amberT = 1; rig.shake = 0.9; buzz([120, 50, 160]) },
     utara: () => { $('msg').textContent = '' }, tidur: () => { say(['3.4-08'], true); host.scene.warm('3.4-tutup', true) }, sepi: () => { senyap(true) }, pulang: () => { say(['3.4-10'], true) },
     fail: () => { failed = true; radio.clear(); out = -2.6; beep(262, 1.8, 0.05, 131) },

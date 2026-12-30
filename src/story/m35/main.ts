@@ -13,7 +13,7 @@ import { heightAt } from '../../world'
 import type { MissionHost, MissionStage } from '../missions'
 import { PipitEngine } from '../pipit'
 import { WHO } from '../radio'
-import { markSeen, seen } from '../save'
+import { markSeen, seen, tambahJatuh } from '../save'
 import { makeRig } from '../rig'
 import { kawan } from '../skuadron'
 import { ABA, BOM, Delta, HABITS, TANYA, TEMPAT, TIPIS, UMPAN, makePilot, tampak, type Pos, type Siapa } from './delta'
@@ -67,7 +67,7 @@ export function load(host: MissionHost): MissionStage | null {
     wave: (ke, n, b) => { beep(392, 0.25, 0.05, 523); if (run.time < UMPAN) msg(t(b ? 'm35.besar' : 'm35.datang', { n, di: t(`m35.${ke}`) }), false, 2.8); else if (ke === 'hilir') msg(t(b ? 'm35.besar' : 'm35.datang', { n, di: t('m35.hilir') }), false, 2.8) },
     pindah: k => { if (run.latih === 2) pindahan = { siapa: k.siapa, di: k.di }; beep(k.di === 'hulu' ? 620 : 520, 0.09, 0.05, k.di === 'hulu' ? 880 : 380); buzz(20) },
     tembak: (s, e) => { penembak = s; const o = jets[s].group.position; view.tembak(o, e.pos); beep(300, 0.12, 0.03, 90) },
-    down: (e, oleh) => { view.shatter(e); if (oleh === 'bom') { fx.kill(e.pos); if (!run.latih) msg(t('m35.karam'), true, 1.6) } else fx.air(e.pos.x, e.pos.y, e.pos.z); boom(e.besar ? 'kill' : 'air', [e.pos.x, e.pos.y, e.pos.z]) },
+    down: (e, oleh) => { tambahJatuh(); view.shatter(e); if (oleh === 'bom') { fx.kill(e.pos); if (!run.latih) msg(t('m35.karam'), true, 1.6) } else fx.air(e.pos.x, e.pos.y, e.pos.z); boom(e.besar ? 'kill' : 'air', [e.pos.x, e.pos.y, e.pos.z]) },
     pancing: n => { beep(660 + n * 90, 0.12, 0.04, 990 + n * 90); if (run.latih) { langkah3b = true; tulisAjar() } else if (n === 1 && !rig.talking) msg(t('m35.pancing'), true, 2.2) },
     fire: () => { beepT = 0; inside = false; beep(392, 0.4, 0.05, 523) }, dodge: () => { flyby(); beep(880, 0.16, 0.05, 1760); buzz(30) }, hit: () => { hurtSound(); rig.shake = 0.9; buzz([120, 50, 160]); msg(t('m35.oleng'), false, 1.8) },
     bom: () => { beep(640, 1.7, 0.022, 210); buzz(25) }, ledak: b => { if (heightAt(b.pos.x, b.pos.z) < 1) fx.water(b.pos.x, b.pos.z); else fx.land(b.pos.x, b.pos.y, b.pos.z); rig.shake = Math.max(rig.shake, 0.22); buzz(40) },

@@ -16,5 +16,7 @@ export function rumah(fase: string): string | undefined {
 }
 /** halaman uji Fase 5 punya progres sendiri */
 export const DI_FASE5 = HALAMAN === 'fase5'
+/** halaman Fase 6 yang terpisah: keputusan dari fase sebelumnya dipilih di daftar misinya */
+export const DI_FASE6 = HALAMAN === 'fase6'
 /** fase yang dibuka halaman khusus ini, atau null */
 export const FASE_INI = KHUSUS[HALAMAN] ?? null

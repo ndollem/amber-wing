@@ -1,28 +1,32 @@
 // Potongan shader yang dipakai bersama: dither, ramp warna, langit dan haze.
 import * as THREE from 'three'
 import { jadiAngkasa, jadiBiru } from './warna-baru'
+import { siang as warnaSiang, type Siang } from './langit'
 import { LIGHT, SUN, WORLD, setWorldSize, type World } from './world'
 
 /** badai = kelabu cokelat di bawah awan, kembali ke warna asli lewat uClear 0..1 (berubah saat bermain). senja = warna asli palet. malam = semua warna palet digelapkan ke biru, kecuali yang ditulis dengan hot() */
 /** petang = senja yang menggelap saat bermain lewat uClear (1 = senja, 0 = malam); warna hot() tetap menyala */
 /** naik (5.3) = tiga warna dalam satu tema lewat uClear 0..2: 0 badai, 1 senja, 2 angkasa. biru (5.4 ke atas) = senja yang berganti menjadi langit biru lewat uClear 0..1; di langit birunya menyebar dari arah uTinta seperti tinta. Pasangan warnanya di warna-baru.ts */
-export type Theme = 'senja' | 'malam' | 'badai' | 'petang' | 'naik' | 'biru'
-let night = false, storm = false, evening = false, ganti: 'naik' | 'biru' | null = null
-export const currentTheme = (): Theme => (ganti ?? (night ? 'malam' : storm ? 'badai' : evening ? 'petang' : 'senja'))
+export const currentTheme = (): Theme => (ganti ?? (night ? 'malam' : storm ? 'badai' : evening ? 'petang' : dawn ? 'fajar' : day ? 'siang' : 'senja'))
+/** siang = langit biru sesudah perisai runtuh (Fase 6), menurut angka di langit.ts. fajar = malam (uClear 0) ke siang yang putih (0,5) ke langit madu lagi (1), berubah saat bermain (6.5) */
+export type Theme = 'senja' | 'malam' | 'badai' | 'petang' | 'naik' | 'biru' | 'siang' | 'fajar'
+let night = false, storm = false, evening = false, day: Siang | null = null, dawn = false, ganti: 'naik' | 'biru' | null = null
+/** jari-jari cincin matahari; 0 = tidak ada */
+export const cincinMatahari = () => day?.cincin ?? 0
 export const isNight = () => night
 /** faktor GLSL untuk matahari dan kilaunya: 1 = tampak */
-export const sunShown = () => (night ? '0.0' : storm || evening ? 'uClear' : '1.0')
+export const sunShown = () => (night ? '0.0' : storm || evening ? 'uClear' : dawn ? '(uClear * 1.65)' : '1.0')
 export const isStorm = () => storm
 export const isEvening = () => evening
-const DIM = [0.17, 0.21, 0.36], LIFT = [0.012, 0.014, 0.035]
+let DIM = [0.17, 0.21, 0.36], LIFT = [0.012, 0.014, 0.035]
 const vec = (hex: string, dim: boolean) => {
   const n = parseInt(hex.slice(1), 16)
   return `vec3(${[n >> 16, (n >> 8) & 255, n & 255].map((v, i) => (dim ? (v / 255) * DIM[i] + LIFT[i] : v / 255).toFixed(4)).join(',')})`
 }
 /** '#rrggbb' -> vec3 GLSL (sengaja tanpa konversi colorspace: palet = warna layar) */
-export const c = (hex: string) => (ganti === 'biru' ? `mix(${vec(hex, false)}, ${vec(jadiBiru(hex), false)}, tema())` : ganti === 'naik' ? `naik(${vec(hex, false)}, ${vec(jadiAngkasa(hex), false)})` : storm ? `gloom(${vec(hex, false)})` : evening ? `dim(${vec(hex, false)})` : vec(hex, night))
+export const c = (hex: string) => (ganti === 'biru' ? `mix(${vec(hex, false)}, ${vec(jadiBiru(hex), false)}, tema())` : ganti === 'naik' ? `naik(${vec(hex, false)}, ${vec(jadiAngkasa(hex), false)})` : storm ? `gloom(${vec(hex, false)})` : evening ? `dim(${vec(hex, false)})` : dawn ? `fajar(${vec(hex, true)}, ${vec(warnaSiang(hex, day!), false)}, ${vec(hex, false)})` : day ? vec(warnaSiang(hex, day), false) : vec(hex, night))
 /** baris GLSL yang menggelapkan `col` sesuai tema; untuk cat yang teksnya sudah dirakit saat berkas dimuat, dengan warna senja */
-export const ikutTema = () => (ganti === 'naik' ? 'col = mix(gloom(col), col, min(uClear, 1.0));' : ganti === 'biru' ? 'col = mix(col, vec3(col.r, max(col.g, mix(col.g, min(col.r, col.b), 0.75)), col.b), tema());' : storm ? 'col = gloom(col);' : evening ? 'col = dim(col);' : night ? `col = col * vec3(${DIM.join(', ')}) + vec3(${LIFT.join(', ')});` : '')
+export const ikutTema = () => (ganti === 'naik' ? 'col = mix(gloom(col), col, min(uClear, 1.0));' : ganti === 'biru' ? 'col = mix(col, vec3(col.r, max(col.g, mix(col.g, min(col.r, col.b), 0.75)), col.b), tema());' : storm ? 'col = gloom(col);' : evening ? 'col = dim(col);' : dawn ? `col = fajar(col * vec3(${DIM.join(', ')}) + vec3(${LIFT.join(', ')}), col, col);` : night ? `col = col * vec3(${DIM.join(', ')}) + vec3(${LIFT.join(', ')});` : '')
 /** warna yang menyala sendiri: api, percikan, lampu. Tidak ikut digelapkan */
 export const hot = (hex: string) => vec(hex, false)
 const v3 = (v: THREE.Vector3) => `vec3(${v.x.toFixed(5)},${v.y.toFixed(5)},${v.z.toFixed(5)})`
@@ -39,7 +43,7 @@ uniform sampler2D uHeight, uInfo, uSpecies, uBrush;
 uniform float uTime;
 uniform vec3 uCam;
 uniform vec4 uFlash; // posisi ledakan terakhir + intensitas
-${ganti === 'naik' ? 'uniform float uClear; vec3 gloom(vec3 k){ return vec3(dot(k, vec3(0.3, 0.5, 0.2))) * vec3(0.34, 0.30, 0.33) + k * vec3(0.33, 0.24, 0.22) + vec3(0.010, 0.010, 0.018); } vec3 naik(vec3 a, vec3 b){ return uClear < 1.0 ? mix(gloom(a), a, uClear) : mix(a, b, uClear - 1.0); }' : ''}${ganti === 'biru' ? 'uniform float uClear; uniform vec3 uTinta; float gT = -1.0; float tema(){ return gT < 0.0 ? uClear : gT; }' : ''}${storm ? 'uniform float uClear; vec3 gloom(vec3 k){ return mix(vec3(dot(k, vec3(0.3, 0.5, 0.2))) * vec3(0.34, 0.30, 0.33) + k * vec3(0.33, 0.24, 0.22) + vec3(0.010, 0.010, 0.018), k, uClear); }' : ''}${evening ? 'uniform float uClear; vec3 dim(vec3 k){ return mix(k * vec3(0.36, 0.30, 0.47) + vec3(0.020, 0.014, 0.045), k, uClear); }' : ''}${night ? 'uniform vec4 uLamp, uGlow; uniform vec3 uAim; vec3 dusk(vec3 k){ return k * vec3(' + DIM.join() + ') + vec3(' + LIFT.join() + '); }' : ''}const vec3 L = ${v3(LIGHT)};
+${ganti === 'naik' ? 'uniform float uClear; vec3 gloom(vec3 k){ return vec3(dot(k, vec3(0.3, 0.5, 0.2))) * vec3(0.34, 0.30, 0.33) + k * vec3(0.33, 0.24, 0.22) + vec3(0.010, 0.010, 0.018); } vec3 naik(vec3 a, vec3 b){ return uClear < 1.0 ? mix(gloom(a), a, uClear) : mix(a, b, uClear - 1.0); }' : ''}${ganti === 'biru' ? 'uniform float uClear; uniform vec3 uTinta; float gT = -1.0; float tema(){ return gT < 0.0 ? uClear : gT; }' : ''}${storm ? 'uniform float uClear; vec3 gloom(vec3 k){ return mix(vec3(dot(k, vec3(0.3, 0.5, 0.2))) * vec3(0.34, 0.30, 0.33) + k * vec3(0.33, 0.24, 0.22) + vec3(0.010, 0.010, 0.018), k, uClear); }' : ''}${evening ? 'uniform float uClear; vec3 dim(vec3 k){ return mix(k * vec3(0.36, 0.30, 0.47) + vec3(0.020, 0.014, 0.045), k, uClear); }' : ''}${dawn ? 'uniform float uClear; vec3 fajar(vec3 a, vec3 b, vec3 d){ return uClear < 0.5 ? mix(a, b, uClear * 2.0) : mix(b, d, uClear * 2.0 - 1.0); }' : ''}${night ? 'uniform vec4 uLamp, uGlow; uniform vec3 uAim; vec3 dusk(vec3 k){ return k * vec3(' + DIM.join() + ') + vec3(' + LIFT.join() + '); }' : ''}const vec3 L = ${v3(LIGHT)};
 const vec3 SUN = ${v3(SUN)};
 const float WORLD = ${WORLD}.0;
 vec2 mapUV(vec2 p){ return p / WORLD + ${(0.5 / 1024).toFixed(8)}; }
@@ -114,5 +118,7 @@ vec3 canopy(float sp, float t){
 export let FRAG = frag()
 /** warna damar menurut terang 0..3 */
 export const HOT_AMBER = `vec3 amber(float t){ return ramp(${hot('#7a3a12')}, ${hot('#c06a1c')}, ${hot('#f0a02c')}, ${hot('#ffd77a')}, t); }\n`
+/** langit siang terakhir: dipakai lagi saat tema dikembalikan sesudah menggambar hanggar */
+let terakhir: Siang = { putih: 0, cincin: 0, tinggi: 0.108 }
 /** ganti tema warna; berlaku untuk shader yang dirakit sesudahnya, jadi panggil sebelum membuat dunia */
-export function setTheme(t: Theme) { night = t === 'malam'; storm = t === 'badai'; evening = t === 'petang'; ganti = t === 'naik' || t === 'biru' ? t : null; COMMON = common(); FRAG = frag() }
+export function setTheme(t: Theme, langit?: Siang) { night = t === 'malam'; DIM = night && langit?.aurora ? [0.36, 0.47, 0.6] : [0.17, 0.21, 0.36]; LIFT = night && langit?.aurora ? [0.014, 0.03, 0.05] : [0.012, 0.014, 0.035]; storm = t === 'badai'; evening = t === 'petang'; dawn = t === 'fajar'; ganti = t === 'naik' || t === 'biru' ? t : null; day = t === 'siang' || dawn ? (terakhir = langit ?? terakhir) : null;  SUN.set(-0.42, day?.tinggi ?? 0.108, -0.78).normalize(); COMMON = common(); FRAG = frag() }

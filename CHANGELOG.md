@@ -59,9 +59,17 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ### Desain Fase 6
 - Semua benda untuk misi 6.1 sampai 6.5 dan kedua akhir cerita (`docs/pesawat/fase-6.md`, `npm run fase6`). Berisi spoiler.
+### Fase 6 dibetulkan sesudah ulasan 6.2 sampai 6.5
+- 6.2: bar bertahan dan bar kuncian Zainab tidak lagi bernama mirip, penanda jelaga tidak menimpa kaca spion, dan Kadet tidak bisa lagi berputar terus tanpa pernah gagal.
+- 6.3: bintang menara sekarang "masih di atas 80%", dan pilot yang jatuh sempat ditolong di semua tingkat karena kawan lebih sering menjaga menara. Angka jarak yang bertumpuk menjadi tanda kecil.
+- 6.4: lingkaran di ruas terakhir tidak menutupi tombol Misil. Petunjuk "ikuti Cole" hanya untuk ruas bangkai, karena di hujan pecahan yang menentukan adalah tiang merahnya.
+- 6.5: bisikan Ibu terdengar dua detik sebelum cincinnya hijau, dan tetap terbaca walaupun pemain langsung Roll.
 
-### Desain Fase 5
-- Amber Wing hibrida penuh dengan lima teknologi damar yang bisa dilepas satu per satu, Camar kutub, inti tua, hutan hijau di dalam es, Tembok Besar, Air Terjun Victoria, perisai, kapal utama, lorong, Penjaga di balkon, dan Jantung (`docs/pesawat/fase-5.md`, `npm run fase5`). Belum dipasang di game.
+### Misi 6.5 Siap?, kedua akhirnya, dan New Game+
+- Berpamitan di lapangan akademi: pemain memilih siapa yang didatangi, dan menekan sendiri "Siap?" untuk tiap orang. Sekar selalu yang terakhir.
+- Satu putaran dengan Pipit lewat delapan gerbang dari misi pertama, tanpa musuh dan tanpa gagal. Kalau jempolnya dilepas, Pipit hafal jalannya. Di gerbang kedelapan mesinnya mati, benih terakhir jatuh, dan akar emas menjalar di laut.
+- Satu cincin, lebih lambat dari semua cincin sebelumnya. Diam saja berarti akhir "Siap". Roll di dalam pita hijau berarti akhir "Penjaga". Roll yang terlalu cepat tidak dihitung.
+- Sesudah tamat: kedua akhir bisa ditonton lagi, kapal Penjaga bisa dipakai di mode bebas dan semua tantangan, dan cincinnya bertuliskan "Siap?".
 
 ### Desain pesawat Fase 4
 - Alap Damar, Walet Damar, dan Rajawali Damar: pesawat Fase 3 yang disatukan dengan mesin musuh. Nyala ambernya makin liar kalau burner dipakai lama. Belum dipasang di game (`docs/pesawat/fase-4.md`, `npm run fase4`).
@@ -69,6 +77,31 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Sisa benda Fase 4 punya usulan desain: gerbang uji, hanggar es, lava dan uap, pos pengintai, jet skuadron kedua, jet di dalam damar, pesawat Dr. Leyla, balon udara, misil manusia, Pipit tua, penjara gurun, kota batu, senapan penjaga, Fajar, dan pembawanya. Pengejar 4.5 memakai ulang jet skuadron.
 - Alap Damar versi A dipilih jadi yang resmi. Sisik sayap Walet Damar diperkecil. Pembawa Fajar lebih gelap dan lebih rinci. Logo Direktorat dirancang, dipakai di pembawa Fajar dan enam jet pilot muda. Desain semuanya disetujui pemilik game; belum dipasang di game.
 - Semua desain Fase 4 disetujui dan final, termasuk kapal Cermin dan benda tiap misi. Catatan Cermin disesuaikan dengan naskah 4.3: badan kapal tanpa merah, kain merah kusam di leher pilotnya hanya terlihat saat kokpit berhadapan dengan kokpit.
+### Misi 6.4 Longhorn
+- Aurora di seluruh langit dan pantulannya di laut. Kota demi kota di bawah memadamkan lampunya, lalu berpendar keemasan.
+- Satu kali kena berarti mengulang, dari titik ulang yang dekat. Tiang merah menandai tempat pecahan armada akan jatuh, di semua ketinggian.
+- Yang selamat di 5.2 mengubah ruas tengahnya: Togar membuka lubang di dinding pecahan, atau Laras mengisi bahan bakar di udara.
+- Di puncak, pemain melontarkan mesinnya sendiri kepada Cole.
+
+### Misi 6.3 Suara Dunia
+- Menjaga menara siaran di Alpen tanpa radar dan tanpa kunci misil: semua dibidik dengan tangan. Rudal tanpa awak datang dalam tiga lapis, dan yang terakhir harus kena beberapa kali.
+- Seiring siaran Marsekal, jet Direktorat berhenti menembak satu per satu dan ikut menjaga.
+- Di akhir, pemain sendiri yang bertanya "Siap?" kepada seluruh dunia.
+- 6.0 dan 6.1 dibetulkan sesudah ulasan: pertanyaan "Boleh?" terbaca utuh, ibu Bayu terlihat dalam adegan penuh layar, dan pembuka Cermin punya bidikan dekat.
+
+### Misi 6.2 Harmattan
+- Zainab memburu Bayu di atas Kano yang hangus. Tidak ada cara menang: pemain bertahan tiga putaran, dari misil, senapan, lalu kunci yang dilepas dengan bersembunyi di kolom jelaga.
+- Radar sudah tidak ada. Arahnya dibaca dari kaca spion.
+- Menembak Zainab tidak dilarang, tetapi ia selalu menjawab "Tidak", dan misilnya berbelok.
+- Sektor yang dulu sengaja dibiarkan di 3.4 masih keemasan, dan Hana menyebutkannya.
+- Desain Fase 6 terpasang: Amber Wing, pengejar Direktorat, kapal selam Sekar, reruntuhan, dan pasar emas. Semua cutscene Fase 6 sekarang ada sebagai teks bergambar.
+
+### Fase 6 dimulai: Pembuka Cermin dan misi 6.1 KM Teratai
+- Langit biru untuk pertama kalinya, dengan cincin di sekeliling matahari yang mengecil di tiap misi. Pohonnya tetap merah.
+- Pembuka 6.0 berupa cutscene teks bergambar: pemain sendiri yang membuka kokpit, angka "Musuh jatuh" miliknya rontok, dan "Diselamatkan: 0" muncul.
+- Misi 6.1: misil sekarang menyelamatkan. Badai matahari mematikan mesin para pengejar, dan pemain membungkus mereka sebelum menghantam laut, sesudah bertanya "Boleh?".
+- Misil manusia tanpa cincin: lampu dan nada saja. Lima komponen damar tampil di HUD, dan radar padam di akhir misi.
+- Musuh yang dijatuhkan di Fase 2 dan 3 sekarang dihitung, untuk pembuka 6.0.
 ### Misi 4.6 Fajar: Fase 4 lengkap
 - Lembah berteras di Andes. Pipit menembus tembakan penjaga untuk memberi peringatan, lalu Rajawali Damar mengantar penduduk.
 - Tiga perjalanan yang berbeda: yang pertama tenang, yang kedua melawan angin lembah bersama Cole, yang ketiga bermuatan penuh ke tempat tinggi. Perjalanan keempat keluar dari lembah.
@@ -115,6 +148,18 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Latihan tiga langkah saat pertama kali, cara main bergambar di lembar misi, dan titik ulang di tiap babak.
 - Radar kecil dengan titik yang bertambah selama burner dipakai. Tidak dijelaskan, sesuai naskah.
 - Tab Fase 4 di daftar misi, dan Alap Damar di Hanggar. Cutscene-nya masih teks.
+### Desain Fase 6
+- Semua benda untuk misi 6.1 sampai 6.5 dan kedua akhir cerita (`docs/pesawat/fase-6.md`, `npm run fase6`). Berisi spoiler.
+
+### Desain Fase 5
+- Amber Wing hibrida penuh dengan lima teknologi damar yang bisa dilepas satu per satu, Camar kutub, inti tua, hutan hijau di dalam es, Tembok Besar, Air Terjun Victoria, perisai, kapal utama, lorong, Penjaga di balkon, dan Jantung (`docs/pesawat/fase-5.md`, `npm run fase5`). Belum dipasang di game.
+
+### Desain pesawat Fase 4
+- Alap Damar, Walet Damar, dan Rajawali Damar: pesawat Fase 3 yang disatukan dengan mesin musuh. Nyala ambernya makin liar kalau burner dipakai lama. Belum dipasang di game (`docs/pesawat/fase-4.md`, `npm run fase4`).
+- Walet Damar dan Rajawali Damar disetujui. Alap Damar kini dua versi untuk dipilih: satu mesin besar di tengah, atau kedua mesinnya damar. Kapal Cermin dirancang.
+- Sisa benda Fase 4 punya usulan desain: gerbang uji, hanggar es, lava dan uap, pos pengintai, jet skuadron kedua, jet di dalam damar, pesawat Dr. Leyla, balon udara, misil manusia, Pipit tua, penjara gurun, kota batu, senapan penjaga, Fajar, dan pembawanya. Pengejar 4.5 memakai ulang jet skuadron.
+- Alap Damar versi A dipilih jadi yang resmi. Sisik sayap Walet Damar diperkecil. Pembawa Fajar lebih gelap dan lebih rinci. Logo Direktorat dirancang, dipakai di pembawa Fajar dan enam jet pilot muda. Desain semuanya disetujui pemilik game; belum dipasang di game.
+- Semua desain Fase 4 disetujui dan final, termasuk kapal Cermin dan benda tiap misi. Catatan Cermin disesuaikan dengan naskah 4.3: badan kapal tanpa merah, kain merah kusam di leher pilotnya hanya terlihat saat kokpit berhadapan dengan kokpit.
 
 ### Perbaikan panel cutscene Fase 3
 - 3.0: Mayor Wulan di mejanya, kelima jet terlihat utuh, dan bola kertas di lantai ikut bergerak.

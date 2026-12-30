@@ -16,7 +16,9 @@
     "halaman:fase3": "tsc --noEmit && node tools/halaman.mjs fase3",
     "halaman:fase4": "tsc --noEmit && node tools/halaman.mjs fase4",
     "halaman:fase5": "tsc --noEmit && node tools/halaman5.mjs",
-    "uji:fase5": "node tools/uji-fase5.mjs"
+    "uji:fase5": "node tools/uji-fase5.mjs",
+    "halaman:fase6": "tsc --noEmit && node tools/halaman6.mjs",
+    "uji:fase6": "node tools/uji-fase6.mjs"
   },
   "dependencies": {
     "three": "^0.188.0"

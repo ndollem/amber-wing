@@ -12,6 +12,7 @@ import { cincin } from '../../tombol'
 import { heightAt } from '../../world'
 import type { MissionHost, MissionStage } from '../missions'
 import { PipitEngine } from '../pipit'
+import { tambahJatuh } from '../save'
 import { makeRig } from '../rig'
 import { kawan, type Kawan } from '../skuadron'
 import { Badai, FERI, HABITS, KERETA, MISSILES, SAMBAR, makePilot } from './badai'
@@ -47,7 +48,7 @@ export function load(host: MissionHost): MissionStage | null {
     babak: n => { host.scene.warm('3.3-tutup'); rig.msg(t(n === 1 ? 'm33.jaga' : 'm33.kawal'), true, 4.5); beep(520, 0.2, 0.05, 780) },
     omen: () => { beep(1500, 0.22, 0.018, 2300) }, // firasat: satu kilatan di sayap. Tidak ada tulisan atau ucapan yang menjelaskannya
     wave: () => { beep(392, 0.25, 0.05, 523) },
-    down: (e, by) => { view.shatter(e); fx.air(e.pos.x, e.pos.y, e.pos.z); boom('air', [e.pos.x, e.pos.y, e.pos.z]); if (by === 'aku') { msg(t('m22.down'), true, 1); buzz(40) } },
+    down: (e, by) => { tambahJatuh(); view.shatter(e); fx.air(e.pos.x, e.pos.y, e.pos.z); boom('air', [e.pos.x, e.pos.y, e.pos.z]); if (by === 'aku') { msg(t('m22.down'), true, 1); buzz(40) } },
     feri: n => { beep(196, 0.9, 0.05, 185); if (n < FERI) msg(t('m33.feri', { n, of: FERI }), true, 2); else say(['3.3-08'], true) },
     desa: () => { say(['3.3-06']); desaT = 0 }, minta: () => { say(['3.3-07'], true) }, mata: () => { if (!rig.talking) msg(t('m33.mata'), true, 2.6) },
     lembah: () => { desaT = -100 },
