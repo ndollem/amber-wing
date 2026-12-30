@@ -66,9 +66,17 @@ TUTUP = [('T6', 0, ('gelap', .8), MJ, [0]), ('D6', N_(1) - .4, PT, MJ, [1]), ('J
 C.waktu(BUKA, 57.0, 'pembuka', 'buka'); C.waktu(TUTUP, 130.8, 'penutup', 'tutup'); A = C.A
 def putar(k, nama, n, laju, **o): return [Lp(f'{nama}{i}', 0, kunci=kt(*[q for t0, t1 in nyala(i, urutan(n, False), laju, A[k]) for q in ((round(max(0, t0 - .002), 3), dict(a=0, lengkung='lurus')), (round(t0 + .001, 3), dict(a=1, lengkung='lurus')), (round(t1, 3), dict(a=1, lengkung='lurus')), (round(t1 + .002, 3), dict(a=0, lengkung='lurus')))] or [(0, dict(a=0))])) for i in range(n)]
 ABU = lambda n=60, a=.7: J_('debu', n=n, warna='#cdbfb8', a=a)
+def lepas_landas(v0=185., v1=350., t0=.45, t1=1.3, a0=9.5, a1=27.):
+    """satu lintasan menerus: kecepatannya hanya naik, arahnya membelok ke atas pelan-pelan, dan hidungnya selalu mengikuti arah itu"""
+    T_ = A['T8']; dt = .01; x, y, K = 196., 147., []; arah = halus((0, a0), (t0, a0), (t1, a1), (9, a1))
+    for n in range(int(T_ / dt) + 12):
+        t = n * dt; w = arah(t)
+        if n % 4 == 0: K.append((round(t, 2), dict(x=round(x, 2), y=round(y, 2), r=round(w - 2.4, 2), lengkung='lurus')))
+        v = v0 + (v1 - v0) * t / T_; x -= v * dt * np.cos(np.radians(w)); y -= v * dt * np.sin(np.radians(w))
+    return Lp('jet', 0, kunci=kt(*K))
 H = {'T1': [Lt(mundur=S0, kunci=C.geser('T1', 8, -8)), *[Lp(f'uap{i}', 0, piv=(1018, 381), kunci=kt(*[q for n in range(-1, int(A['T1'] / 4.2) + 1) for t0 in (n * 4.2 + i * 1.4,) for u in np.linspace(0, 1, 9) if t0 + u * 4.19 >= 0 for q in (dict(t=round(t0 + u * 4.19, 3)),) for q in ((q['t'], dict(x=round(22 * u ** 1.4 + 6 * np.sin(u * 7 + i), 1), y=round(26 - 176 * u, 1), s=round(.34 + .8 * u, 2), a=round(min(1, (1 - u) * 2.) * .92, 2), lengkung='lurus')),)])) for i in range(3)], Lp('bukit', 0, kunci=C.geser('T1', 8, -8))], 
  'T6': [bd(), Lp('rajawali', 0, kunci=kt((0, dict(y=-120)), (1.9, dict(y=-14)), (2.4, dict(y=0)), (A['T6'], dict(y=0))))], 
- 'T8': [bd(), *[Lp(f'debu{i}', 0, piv=(503, 420), kunci=rapat(A['T8'], x=halus((0, 60 + i * 30), (2.2, 10 + i * 62)), y=halus((0, 30 + 9 * (i % 3)), (2.2, 4 + 9 * (i % 3))), s=halus((0, .5 + .08 * (i % 2)), (.9, 1.0 + .12 * (i % 3)), (2.2, 1.35)), a=halus((0, 1), (1.2, 1), (2.2, .35)))) for i in (4, 2, 0, 3, 1)], *putar('T8', 'jerami', 8, 12), Lp('jet', 0, kunci=rapat(A['T8'], x=halus((0, 190), (.55, 60), (A['T8'] + .4, -300)), y=halus((0, 146), (.55, 124), (A['T8'] + .4, -60)), r=halus((0, 7), (.45, 8), (.95, 22), (9, 25))))], 'T9': C.sekali('T9', 8, .15),
+ 'T8': [bd(), *[Lp(f'debu{i}', 0, piv=(503, 420), kunci=rapat(A['T8'], x=halus((0, 60 + i * 30), (2.2, 10 + i * 62)), y=halus((0, 30 + 9 * (i % 3)), (2.2, 4 + 9 * (i % 3))), s=halus((0, .5 + .08 * (i % 2)), (.9, 1.0 + .12 * (i % 3)), (2.2, 1.35)), a=halus((0, 1), (1.2, 1), (2.2, .35)))) for i in (4, 2, 0, 3, 1)], *putar('T8', 'jerami', 8, 12), lepas_landas()], 'T9': C.sekali('T9', 8, .15),
  'U4': [bd(), *[Lp(f'abu{i}', 0, kunci=kt(*[q for j in range(int(A['U4'] / T) + 1) for q in ((round(j * T, 3), dict(y=-474, x=0, lengkung='lurus')), (round((j + 1) * T - .002, 3), dict(y=0, x=-6 - 8 * i, lengkung='lurus')))])) for i, T in enumerate((9., 5.4))]]}
 # ---------- panel benda dari CX ----------
 g_ = Benda(C); H |= {k: getattr(g_, k)(k) for k in ('G5', 'G6', 'G7', 'J1', 'J2', 'J3', 'J4', 'J5', 'J6')}
