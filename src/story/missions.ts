@@ -20,7 +20,7 @@ import { load as loadM44 } from './m44/main'
 import { load as loadM45 } from './m45/main'
 import { load as loadM46 } from './m46/main'
 import { load as loadUji } from './m33/uji'
-import { DI_FASE3 } from '../halaman'
+import { faseDiSini } from '../halaman'
 import type { Key } from '../i18n'
 import type { Level } from '../difficulty'
 import { progress } from './save'
@@ -73,8 +73,8 @@ export const UJI: Mission[] = [{ id: '3.3-uji', load: loadUji, uji: { adegan: [{
 /** misi pertama yang belum tamat */
 export const nextMission = () => MISSIONS.find(m => m.load && diSini(m.id) && !progress(m.id)) ?? null
 export const phaseOf = (id: MissionId) => id[0] as '1' | '2' | '3' | '4'
-/** misi ini dimainkan di halaman ini. Halaman Fase 3 juga memuat Fase 4 selama cutscene-nya masih muat */
-export const diSini = (id: MissionId) => !DI_FASE3 || '34'.includes(phaseOf(id))
+/** misi ini dimainkan di halaman ini */
+export const diSini = (id: MissionId) => faseDiSini(phaseOf(id))
 /** masa uji: semua misi bisa dibuka tanpa menamatkan misi sebelumnya. Kembalikan ke false sebelum rilis */
 export const OPEN_ALL = true
 /** adegan yang menyusul pembuka sebelum terbang, berurutan. 3.1: pilotnya dikenalkan di pembuka, lalu close-up jet mereka, lalu tenda pengarahan. 3.3: close-up Alap Mk II tepat sebelum terbang */

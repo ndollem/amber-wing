@@ -8,7 +8,8 @@ import { adaAdegan, cutsceneReady, playCutscene } from './cutscene'
 import { dropManga, fetchManga, holding, loadManga, melt, saidInManga, warmManga } from './manga'
 import './dekat'
 import { AFTER, BEFORE, MISSIONS, OPEN_ALL, UJI, diSini, nextMission, phaseOf, type Mission, type MissionStage, type Outcome, type Sektor34 } from './missions'
-import { DI_FASE3, SEBERANG } from '../halaman'
+import { DI_KHUSUS, faseDiSini, rumah } from '../halaman'
+import { bawa, terima } from './pindah'
 import { emblem, loading, logo } from '../logo'
 import { onBack } from '../kembali'
 import { makeHangar } from './hanggar'
@@ -23,6 +24,7 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padSta
 export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut' | 'daftar') {
   const q = new URLSearchParams(location.search), screen = $('ms-screen'), layer = $('ms-cut'), radio = makeRadio($('ms-radio')), pauseBtn = $('ms-pause')
   const panel = wirePanel(signal)
+  terima(location.hash) // progres yang dibawa dari halaman lain
   let mission: Mission = (how ? nextMission() : [...MISSIONS, ...UJI].find(m => m.id === q.get('misi') && m.load)) ?? MISSIONS.find(m => diSini(m.id))!, stage: MissionStage | null = null
   /** yang menggambar layar sekarang, dipanggil lagi saat bahasa diganti */
   let paint: (() => void) | null = null, flying = false
@@ -89,15 +91,15 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
         return b
       }).filter(b => !!b), ...(OPEN_ALL ? UJI.filter(m => phaseOf(m.id) === phase).map(m => { const b = button('', () => { mission = m; void enter() }, 'ms-card uji'), p = progress(m.id); b.append(el('small', 'ms-no', t('uji.label')), el('b', '', t(`m${m.id}` as Key)), stars(p?.stars ?? 0), el('small', '', p?.best[level()] ? t('story.best', { t: clock(p.best[level()]!) }) : t('uji.coba'))); return b }) : [])),
       row('ms-acts',
-        ...(['1', '2', '3', '4'] as const).filter(n => !DI_FASE3 || n >= '3' || !SEBERANG).map(n => { const b = button(t('story.tab', { n }), () => { if (n === phase) return; mission = MISSIONS.find(m => phaseOf(m.id) === n)!; board() }); b.setAttribute('aria-pressed', String(n === phase)); return b }),
-        ...(SEBERANG && (DI_FASE3 || phase >= '3') ? [seberang()] : []),
+        ...(['1', '2', '3', '4'] as const).filter(faseDiSini).map(n => { const b = button(t('story.tab', { n }), () => { if (n === phase) return; mission = MISSIONS.find(m => phaseOf(m.id) === n)!; board() }); b.setAttribute('aria-pressed', String(n === phase)); return b }),
+        ...(DI_KHUSUS ? (['1', '3', '4'] as const).filter(n => !faseDiSini(n)).flatMap(n => seberang(n, n === '1' ? t('story.keUtama') : `${t('story.tab', { n })} ↗`)) : seberang(phase, t('story.keFase3'))),
         button(t('story.hangar'), hangar),
         ...(MISSIONS.some(m => phaseOf(m.id) === phase && watched(`${m.id}-buka`)) ? [button(t('story.replay'), () => { forget(phase === '1' ? /^(0-|1\.)/ : phase === '2' ? /^2\./ : phase === '3' ? /^3\./ : /^4\./); mission = MISSIONS.find(m => phaseOf(m.id) === phase)!; void enter() })] : []),
         ...(phase === '1' && (seen('0-prolog') || watched('0-prolog')) ? [button(t('story.prolog'), async () => { if (await scene('0-prolog')) board() })] : [])),
     ])
   }
-  /** tautan ke halaman yang satu lagi. Tautan biasa, karena halaman claude.ai tidak boleh membuka jendela sendiri */
-  function seberang() { const a = el('a', 'ms-seberang', t(DI_FASE3 ? 'story.keUtama' : 'story.keFase3')) as HTMLAnchorElement; a.href = SEBERANG; a.target = '_blank'; a.rel = 'noopener'; return a }
+  /** tautan ke halaman yang memuat fase itu, membawa progres. Kosong kalau fase itu memang di sini atau halamannya belum ada. Tautan biasa, karena halaman claude.ai tidak boleh membuka jendela sendiri */
+  function seberang(fase: string, teks: string) { const ke = rumah(fase); if (!ke) return []; const a = el('a', 'ms-seberang', teks) as HTMLAnchorElement; a.href = bawa(ke); a.target = '_blank'; a.rel = 'noopener'; return [a] }
   /** koleksi pesawat: model 3D dan blueprint */
   function hangar() { let close = () => {}; show('hanggar', () => { close(); const h = makeHangar(button, () => { close(); board() }, signal); close = h.close; return h.nodes }) }
   /** pilih misi: cutscene diputar sendiri pertama kali, sesudahnya lewat tombol di lembar misi */
@@ -164,7 +166,7 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
       ...(phase ? [logo()] : []), el('h2', '', t(phase ?? 'story.done')), el('p', '', `${mission.uji ? t('uji.label') : mission.id}  ${t(`m${mission.id}` as Key)}, ${t(`level.${level()}`)}`),
       ...(o.peta ? [peta(o.peta)] : [row('ms-goals', ...o.stars.map((s, i) => { const n = el('p', s ? 'on' : ''); n.style.animationDelay = `${i * 0.18}s`; n.append(el('i', '', '★'), el('span', '', t(`m${mission.id}.star${i}` as Key))); return n }))]),
       el('p', 'ms-time', `${o.time === undefined ? '' : t('story.time', { t: clock(o.time) })}${o.rank ? `, ${t('story.rank', { n: o.rank })}` : ''}${record ? `. ${t('story.record')}!` : ''}`),
-      row('ms-acts', button(t('story.list'), board), button(t('story.again'), () => fly(true)), button(t('story.next'), () => { if (next?.load) { mission = next; void enter() } else board() }, 'go')),
+      row('ms-acts', button(t('story.list'), board), button(t('story.again'), () => fly(true)), ...(next?.load && !diSini(next.id) && rumah(phaseOf(next.id)) ? seberang(phaseOf(next.id), `${t('story.tab', { n: phaseOf(next.id) })} ↗`) : [button(t('story.next'), () => { if (next?.load && diSini(next.id)) { mission = next; void enter() } else board() }, 'go')])),
     ])
   }
 

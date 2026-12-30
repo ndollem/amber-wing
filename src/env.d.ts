@@ -1,1 +1,1 @@
-interface ImportMeta { env: { /** alamat luar bahan cutscene; kosong = di samping halaman */ VITE_BAHAN?: string; /** utama atau fase3; diisi tools/halaman.mjs */ VITE_HALAMAN?: string; /** alamat halaman yang satu lagi */ VITE_SEBERANG?: string } }
+interface ImportMeta { env: { /** alamat luar bahan cutscene; kosong = di samping halaman */ VITE_BAHAN?: string; /** utama, fase3, atau fase4; diisi tools/halaman.mjs */ VITE_HALAMAN?: string; /** alamat tiap halaman (JSON) */ VITE_ALAMAT?: string } }

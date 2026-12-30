@@ -736,3 +736,12 @@ Dari cabang manga, commit 2070e3b, sesudah ditandai `siap`. Halaman Fase 3 sekar
 
 ### 3.4: kapal yang menunggu (2026-12-30)
 Diminta pemilik game supaya cocok dengan narator penutup 3.4 yang baru. Lima kapal diam memakai bentuk kapal penyerang misi ini, sepertiga lebih besar supaya terbaca di HP. `ladang.ts` (aturan serangan) tidak disentuh. Pembanding: `docs/misi/3.4-musuh-sebelum.webp` dan `docs/misi/3.4-musuh-sesudah.webp`. Cutscene penutup 3.4 dengan suara baru belum dipasang.
+
+### Sepuluh cutscene dan halaman Fase 4 (2026-12-30)
+Dari cabang manga, commit 05d7aee. Terpasang: 3.4 penutup (baru), 4.2 sampai 4.5 lengkap, 4.6 pembuka. 4.6 penutup menunggu perbaikan sesi manga, jadi masih teks.
+
+**Ukuran.** Semuanya di satu halaman sekitar 319 MB, melewati batas 268 MB. Tanpa menurunkan mutu, Fase 4 pindah ke halamannya sendiri: Fase 3 166,8 MB, Fase 4 151,8 MB.
+
+**Suara Inggris.** Rekaman 4.2 penutup memakai kode halaman B1 sampai B4, yang juga nama panel di adegan itu. `suara-en.py` sekarang membedakannya. Kata yang harus pas dengan gambar bisa dikunci di tabel `KATA`.
+
+**Uji.** `tools/suara.cjs` untuk kesepuluh adegan dalam dua bahasa, `tools/cek-subtitle.py`, `tools/uji-skuadron.cjs` (`utuh4`, `empat`, `enam`), dan `tools/uji-pindah.cjs`.

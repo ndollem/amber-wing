@@ -9,19 +9,21 @@ Kodenya di `src/story/bahan.ts`. Isi cutscenenya tetap gambar, gerak, dan suara,
 - Server luarnya harus mengirim `Access-Control-Allow-Origin`. Permintaan sebagian (`Range`) sebaiknya didukung, supaya unduhan yang putus diteruskan.
 - **Halaman claude.ai memblokir unduhan dari alamat luar.** Jadi alamat luar baru bisa dipakai kalau gamenya sendiri dibuka dari luar claude.ai, misalnya situs sendiri atau aplikasi Android.
 
-## Dua halaman selama masa uji
-Satu halaman claude.ai dibatasi 268 MB dan 512 berkas. Halaman itu juga tidak boleh mengunduh dari halaman lain, jadi halaman kedua memuat **game yang sama** dengan cutscene Fase 3 di dalamnya.
+## Tiga halaman selama masa uji
+Satu halaman claude.ai dibatasi 268 MB dan 512 berkas. Halaman itu juga tidak boleh mengunduh dari halaman lain, jadi halaman lain memuat **game yang sama** dengan cutscene fase lain di dalamnya.
 
 | Halaman | Perintah | Hasil | Cutscene | Mutu gambar |
 |---|---|---|---|---|
 | Utama | `npm run halaman` | `dist/` | Fase 1 dan 2 | setia |
 | Fase 3 | `npm run halaman:fase3` | `dist-fase3-halaman/` | Fase 3 yang sudah disetujui | asli, tanpa pemadatan |
+| Fase 4 | `npm run halaman:fase4` | `dist-fase4-halaman/` | Fase 4 yang sudah disetujui | asli, tanpa pemadatan |
 
-- Pengaturannya di `halaman.json`. Cutscene Fase 3 hanya ikut kalau namanya ada di `disetujui`. **Isi daftar itu hanya sesudah pemilik game menyetujui adegannya.**
+- Pengaturannya di `halaman.json`. Cutscene Fase 3 dan 4 hanya ikut kalau namanya ada di `disetujui`. **Isi daftar itu hanya sesudah pemilik game menyetujui adegannya.**
 - Alatnya (`tools/halaman.mjs`) tidak pernah memotong atau menurunkan mutu. Kalau melewati batas, ia berhenti dengan pesan TIDAK MUAT, lalu bahannya dibagi ke halaman lain.
-- Menambah cutscene: isi `disetujui`, `git fetch` cabang manga, `npm run bahan:fase3` (hanya mengambil yang ditandai `siap`), `npm run halaman:fase3`, lalu perbarui halaman Fase 3 (alamatnya di `fase3.url`).
+- Menambah cutscene: isi `disetujui`, `git fetch` cabang manga, `npm run bahan:fase3` (hanya mengambil yang ditandai `siap`), `npm run halaman:fase3` atau `halaman:fase4`, lalu perbarui halamannya (alamatnya di `halaman.json`).
+- Menambah halaman: tambahkan namanya di `KHUSUS` (`src/halaman.ts`), di `tools/halaman.mjs`, dan di `halaman.json`. Halaman yang alamatnya kosong tidak ditautkan.
 - Halaman Fase 3 mulai dari Fase 3 dan punya tombol ke halaman utama. Misi 3.x tetap bisa dimainkan di halaman utama, dengan adegan teks.
-- Progres, bintang, dan simpanan bahan terpisah di tiap halaman.
+- Progres, bintang, dan simpanan bahan terpisah di tiap halaman. Tautan antarhalaman membawa bintang, waktu terbaik, tingkat, bahasa, dan pilihan 3.4 (`src/story/pindah.ts`), lalu digabung tanpa mengurangi yang sudah ada. Adegan yang sudah ditonton tidak dibawa. Uji: `node tools/uji-pindah.cjs`.
 - Perkiraan 13 adegan Fase 3: sekitar 140 MB dengan mutu utuh, jadi muat di satu halaman.
 - Uji: `node tools/uji-halaman.cjs <folder kosong>` memakai cutscene tiruan.
 - Solusi akhirnya (situs sendiri atau aplikasi) dibicarakan nanti.

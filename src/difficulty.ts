@@ -161,4 +161,6 @@ const KEY = 'amber-wing.tingkat'
 let current: Level = 'kadet'
 try { const v = localStorage.getItem(KEY) as Level; if (LEVELS.includes(v)) current = v } catch { /* pakai bawaan */ }
 export const level = () => current
+/** pemain sudah pernah memilih tingkatnya di halaman ini */
+export const levelSaved = () => { try { return localStorage.getItem(KEY) !== null } catch { return false } }
 export function setLevel(v: Level) { current = v; try { localStorage.setItem(KEY, v) } catch { /* tidak apa-apa */ } }

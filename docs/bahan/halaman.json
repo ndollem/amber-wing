@@ -2,5 +2,6 @@
   "catatan": "Halaman claude.ai yang memuat game, selama masa uji. versi = pemadatan bahan (padatkan.mjs); asli = tanpa pemadatan. disetujui = cutscene Fase 3 dan 4 yang sudah disetujui pemilik game; yang tidak ada di sini tidak pernah ikut terpasang.",
   "utama": { "url": "https://claude.ai/artifact/L1Wjj6qCoXzYWLArWSWswQ", "versi": "setia" },
   "fase3": { "url": "https://claude.ai/artifact/4rSu2vCtAW27xG8i7X7bJV", "versi": "asli" },
-  "disetujui": ["3.0-surat", "3.1-buka", "3.1-tenda", "3.1-tutup", "3.2-buka", "3.2-tutup", "3.3-buka", "3.3-tutup", "3.4-buka", "3.4-tutup", "3.5-buka", "3.5-tutup", "3.6-buka", "3.6-tutup", "4.1-buka", "4.1-tutup"]
+  "fase4": { "url": "https://claude.ai/artifact/BjxZ4LixEjNmN5eXR2Stsf", "versi": "asli" },
+  "disetujui": ["3.0-surat", "3.1-buka", "3.1-tenda", "3.1-tutup", "3.2-buka", "3.2-tutup", "3.3-buka", "3.3-tutup", "3.4-buka", "3.4-tutup", "3.5-buka", "3.5-tutup", "3.6-buka", "3.6-tutup", "4.1-buka", "4.1-tutup", "4.2-buka", "4.2-tutup", "4.3-buka", "4.3-tutup", "4.4-buka", "4.4-tutup", "4.5-buka", "4.5-tutup", "4.6-buka"]
 }

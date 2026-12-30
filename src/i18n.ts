@@ -278,6 +278,7 @@ if (typeof location !== 'undefined') { const v = new URLSearchParams(location.se
 
 export const t = (key: Key, vars: Record<string, string | number> = {}) => TEXT[key][lang === 'id' ? 0 : 1].replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''))
 export const currentLang = () => lang
+export const langSaved = () => { try { return localStorage.getItem(KEY) !== null } catch { return false } }
 
 const listeners = new Set<() => void>()
 /** dipanggil setiap bahasa diganti (dan sekali sekarang) */

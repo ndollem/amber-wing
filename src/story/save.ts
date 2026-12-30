@@ -31,5 +31,13 @@ export const reached = (id: MissionId) => data.part?.[id] ?? 0
 export function markPart(id: MissionId, n: number) { if (n > reached(id)) { (data.part ??= {})[id] = n; store() } }
 export const pilihan = () => data.pilihan ?? {}
 export function pilih<K extends keyof Pilihan>(id: K, isi: NonNullable<Pilihan[K]>) { (data.pilihan ??= {})[id] = isi; store() }
+// --- dibawa ke halaman lain (pindah.ts)
+export const isiProgres = () => data as Readonly<Pick<Data, 'm' | 'pilihan'>>
+/** gabungkan yang dibawa dari halaman lain. Tidak pernah mengurangi: bintang ditambahkan, waktu terbaik yang menang, pilihan yang sudah ada di sini tetap */
+export function gabung(id: MissionId | null, stars: number, best: Partial<Record<Level, number>>, dibiarkan?: number[]) {
+  if (id) { const e = (data.m[id] ??= { stars: 0, best: {} }); e.stars |= stars; for (const [l, s] of Object.entries(best) as [Level, number][]) e.best[l] = Math.min(s, e.best[l] ?? Infinity) }
+  if (dibiarkan && !data.pilihan?.['3.4']) (data.pilihan ??= {})['3.4'] = { dibiarkan }
+  store()
+}
 /** pemain ini sudah pernah menonton atau memainkan sesuatu di cerita */
 export const progressed = () => data.seen.length > 0 || Object.keys(data.m).length > 0
