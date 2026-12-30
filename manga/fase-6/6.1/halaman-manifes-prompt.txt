@@ -1,0 +1,86 @@
+Amber Wing, misi 6.1 "KM Teratai", cutscene tengah: halaman 2 dari 3, "Ibu menulis namaku", 9 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-6/6.1/halaman-manifes.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-5/5.4/halaman-biru.png : GAYA GAMBAR, dan warna BIRU langitnya. Orang dan tempatnya tidak dipakai. Kalau berkas ini belum ada, pakai manga/fase-3/3.4/halaman-subuh-gabungan.png hanya untuk gaya gambar.
+- manga/desain/fase-6-ibu.png : IBU BAYU, MATA BAYU, serta AMINA dan YUSUF.
+- manga/fase-1/0-prolog/utuh-1.png : RADIO TUA di panel 3 dan GELADAK KAPAL di panel 5. Orangnya tidak ditiru: wajah Ibu sekarang dari lembar barunya.
+- manga/desain/bayu.png : BAYU dengan topi dan kacamata tuanya. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/sekar.png : SEKAR.
+- manga/fase-1/1.2/halaman-aula.png : hanya BALIK FOTO TUA di panel bulat bawah: warna kertas dan tepi sobeknya.
+- manga/fase-6/6.1/tata-letak-manifes.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. The sky is pale blue on this page; trees are never green.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- SKY AND COLOUR ON THIS PAGE: a real blue sky, but too bright: pale blue, almost white near the sun, hard short shadows, everything a little overexposed and dry. Uniforms stay violet, skin stays warm. Trees and bushes are still in dark reds.
+- NO AIRCRAFT AT ALL: never draw an aircraft, a spaceship, a missile or any part of one, not even small or in the distance, except the exact piece a panel asks for (a cockpit seen from inside, a plain wing to sit on, a plain metal surface). They are added later from the game. Where a panel says EMPTY STAGE, that area shows only the calm background described there, in full detail, with nothing hinting that something is missing.
+- NO RING OF LIGHT: never draw a glowing circle, a halo or a target around anybody or around the sun. If the story needs one, it is added later.
+- BODIES: natural adult proportions in every panel. The head is one seventh to one eighth of the body height; the shoulders are two and a half heads wide; a hand is as long as the face from chin to hairline. Neck, shoulders and both arms join naturally. Wrists are straight continuations of the forearm, never bent back or twisted; each hand has the thumb on the correct side. Two people side by side stand at the same scale.
+- HANDS: LEFT hand and RIGHT hand always mean the person's OWN hand. THE THUMB RULE: when we see the BACK of a hand with the fingers pointing up, a LEFT hand has its thumb on the RIGHT side of the picture and a RIGHT hand has its thumb on the LEFT side; when we see the PALM it is the other way round. If the hand points sideways or down, turn the picture until the fingers point up and use the same rule. Every forearm runs straight back to its owner: whoever stands at the LEFT of the picture reaches in from the LEFT. A person who faces us has the own LEFT hand on the RIGHT side of the picture. Check every single hand against this before you finish.
+- NAMED OBJECTS: every object named in a panel is there, whole, and only as often as the text says.
+- EMPTY SCREENS AND PAPERS: every screen, page, sign and label is blank or carries only plain unreadable strokes, exactly as its text says. Words are added later.
+- Panels 1, 3 and 4 are in the dark submarine, panels 2, 5 and 6 in the bright cockpit, panels 7, 8 and 9 on THE OLD SHIP under the sea.
+- SEKAR'S SUBMARINE FROM INSIDE: a tiny home-made round cabin of yellow painted, patched steel, pipes, two switches, one big round bolted front window; deep dark green-blue water outside.
+- THE OLD SHIP: a passenger ferry of long ago, wooden deck, crate, lamp on the wall, now on the sea floor under THE AMBER LAYER: everything inside is dry, still and golden; dark green water outside.
+- THE LEDGER: one big old bound passenger book, cream pages with ruled lines and slanting ink handwriting that is only plain wavy strokes; words are added later.
+- THE MOTHER: exactly the attached new sheet, twenty-eight, cream lace kebaya, brown batik skirt, cream shawl wrapped twice.
+- THE AMBER LAYER: smooth clear honey-gold resin, about a hand thick, like thick glass with soft light inside. Whoever is inside simply SLEEPS, unhurt, eyes closed, calm. Never a corpse, never pain.
+- BAYU: exactly his old sheet: patched dark red-brown leather cap with two hanging ear flaps, scratched old round goggles, patched violet flight uniform with open collar, amber band on his LEFT upper arm, THE PIN on the LEFT side of his chest, thin brown gloves. No scarf. His eyes are NEVER visible, not even as a shadow behind the glass; his feelings show in his mouth, chin, shoulders and hands. Clean skin, no stubble.
+- HIS LEFT WRIST: the red cloth is gone for ever. Only ONE single thin red thread is tied around his LEFT wrist, over the glove.
+- SEKAR: exactly her sheet: round glasses, high ponytail with a green tie, violet work clothes with the green-edged tool apron. SEKAR wears NO translator.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap, the LEFT side of the picture when he faces us. SEKAR has none. IMPORTANT: draw the box on BAYU'S cap in EVERY panel where his head is visible.
+- TRANSLATOR SIDE: always the person's own RIGHT ear. When a face is turned so that only the LEFT ear is visible, there is no box. Nobody ever has two.
+
+MOOD OF THIS PAGE: A joke dies on his lips; then a name; then the quietest picture of the story.
+
+PANEL 1 (left, top, slanted panel). THE DATE. Extreme close-up of the open LEDGER through the round window glass, light circle on the upper RIGHT corner of the page, where one short ink stroke stands in an empty field; in FRONT, on our side of the glass, SEKAR's RIGHT forefinger, whole hand from the lower RIGHT, thumb on the LEFT side, points at it and does not move.
+MOVES: the fingertip trembling; the circle of light; her breath on the glass.
+
+PANEL 2 (centre, top, slanted panel). IMPOSSIBLE. Close-up of BAYU in his bright cockpit from his RIGHT side, tilted 4 degrees: a small uncertain laugh, one corner of the mouth up, the other not; pale blue sky, white sunlight on the scratched goggles.
+MOVES: the corner of his mouth; the ear flap; a cloud passing.
+
+PANEL 3 (right, top, slanted panel). SHE KEEPS READING. Extreme close-up of SEKAR straight from the front in the dark cabin, golden light from below: tears run under the crooked glasses to her chin, nose red, and her mouth goes on forming the next word.
+MOVES: her lower jaw; two tears; the golden light on the glasses.
+
+PANEL 4 (left, middle, slanted panel). TWO LINES. Extreme close-up along the page of THE LEDGER, tilted 8 degrees: two handwritten lines one under the other, plain wavy strokes with long loops, sharp in one round spot of golden light; everything else on the page darker; one brown water stain.
+MOVES: the spot of light moving from the upper line to the lower; a speck of dust.
+
+PANEL 5 (centre, middle, slanted panel). FROM HIS BREAST POCKET. Close on BAYU's chest from the front, old patched uniform, THE PIN: thumb and forefinger of his RIGHT hand (from the LEFT side of the picture), whole hand and sleeve, back of the hand toward us, pull one small old photograph with torn edges half out of the breast pocket; only its pale brown back is visible, empty.
+MOVES: the hand with the photograph, as one piece, upward; the flap of the pocket; his breathing.
+
+PANEL 6 (right, middle, slanted panel). IT IS MY NAME. The biggest panel. Close-up of BAYU straight from the front, no tilt: he holds the small old photograph with both hands in front of his chin, its EMPTY back toward himself, its picture side toward us but only faded brown shapes; his RIGHT hand at the LEFT edge, his LEFT hand with the red thread at the RIGHT edge, thumbs toward himself; above it his mouth, just open, like a child that reads its first word; tears run from under both goggles.
+MOVES: his lower lip; two tears; the photograph trembling with both hands, as one piece.
+
+PANEL 7 (left, bottom, slanted panel). YU... I SEE YOUR MOTHER. Under THE AMBER LAYER, low wide view over the wooden deck of THE OLD SHIP, tilted 2 degrees: in the corner between a crate and the railing kneels THE MOTHER, complete, shawl wrapped twice, both arms closed in a round shape before her chest; one beam of white light rests on her; golden stillness, dark green water behind.
+MOVES: the beam of light arriving; specks; the soft light in her chest, one beat.
+
+PANEL 8 (centre, bottom, round panel). HER FACE. Round panel, extreme close-up of THE MOTHER's face from the front, eyes closed, lips soft, completely peaceful, honey light, one loose strand of hair standing still in the amber.
+MOVES: only the light passing slowly over her face.
+
+PANEL 9 (right, bottom, slanted panel). EXACTLY AS BIG AS A CHILD OF SIX. Extreme close-up from straight above: THE MOTHER's covered head at the upper border and her two arms in lace sleeves, closed in a ring, LEFT hand holding the RIGHT wrist, whole hands; between the arms and her chest one clear EMPTY space with only wooden planks in golden light.
+MOVES: the light sliding into the empty space; specks.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 9, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau mata Bayu terlihat, ada tangan yang kiri dan kanannya tertukar atau jumlah jarinya salah, ada pesawat atau kapal yang tidak diminta, ada tulisan, warna langitnya salah, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-6/6.1/halaman-manifes.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

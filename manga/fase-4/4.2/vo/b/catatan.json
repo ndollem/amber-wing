@@ -1,0 +1,68 @@
+{
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Hushed and warm, affectionate, soldiers sharing bread. The quoted line is friendly and teasing. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Amazon, menjelang fajar. Di balik air terjun, skuadron itu bersembunyi. <short pause> Kali ini mereka tidak sendirian. Ada skuadron kedua. Enam pilot muda, dengan enam jet abu-abu, berbagi roti. <short pause> Yang termuda melukis lampu amber di helmnya sendiri. Mateo menunjuknya. <short pause> \"Lampu kecil itu, kamu yang lukis? Lebih bagus daripada punya kami.\"",
+  "token_masuk": 98,
+  "token_audio": 630,
+  "usd": 0.003829,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003829
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Low and assured. The quoted line is confident. The last sentences turn cold and uneasy. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Anak itu nyengir. <short pause> Di puncak tebing, ada pos pengintai musuh. Zainab menggambar rencana serangannya dengan air, di atas batu. Gambarnya langsung mengering. <short pause> \"Tidak ada yang tahu kita di sini. Kita berlima, mereka berenam, dan Direktorat.\" <long pause> Di luar, langit di atas hutan kosong. Tidak ada satu pun burung.",
+  "token_masuk": 90,
+  "token_audio": 580,
+  "usd": 0.003525,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003525
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Simple and heavy, plain words, restrained grief without sobbing. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Pos itu ternyata kosong. Musuhnya sudah menunggu, di balik awan. <short pause> Enam pilot muda itu tidak ikut pulang. <long pause> Di Meridian, yang tersisa enam ranjang, dan setengah potong roti. <short pause> Mateo melipat selimut mereka, satu per satu. Karena harus ada yang melakukannya.",
+  "token_masuk": 70,
+  "token_audio": 586,
+  "usd": 0.003551,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003551
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Low and tense. The quoted line is suddenly clear, a hard suspicion held under control. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di balik kaca ruang rapat, Cole menggambar tiga lingkaran. Topan di Jepang. Ladang damar di Kano. Dan sekarang, Amazon. <short pause> Tiga kali, dan setiap kali musuh sudah menunggu. <short pause> Suara Cole teredam. Sampai Bayu membuka pintu. <short pause> \"Ada yang memberi tahu mereka di mana kita berada.\"",
+  "token_masuk": 79,
+  "token_audio": 555,
+  "usd": 0.00337,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.005526
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Short, sharp and tense. The quoted line is a quiet command that shuts the room. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Semua mata tertuju ke Bayu. Zainab berdiri di tengah, sebelum ada yang sempat bergerak. <short pause> \"Jangan saling menuduh di depan saya.\"",
+  "token_masuk": 36,
+  "token_audio": 209,
+  "usd": 0.001272,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001272
+ },
+ "penutup-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet hurt, then a little warmth, then guilt. Low voice, natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Tidak ada yang menuduh. <short pause> Tapi malam itu, di ruang makan, ada kursi kosong di kiri Bayu. Dan satu lagi di kanannya. <short pause> Sekar melihatnya, lalu duduk di salah satunya. <long pause> Di dalam sepatunya masih ada gambar dari Bromo. Semua garisnya mengarah ke Bayu. <short pause> Rasanya seperti batu.",
+  "token_masuk": 83,
+  "token_audio": 622,
+  "usd": 0.003773,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003773
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "pembuka": [
+  {
+   "panel": [
+    "B1"
+   ],
+   "mulai": 0.0,
+   "selesai": 23.97
+  },
+  {
+   "panel": [
+    "B2"
+   ],
+   "mulai": 24.77,
+   "selesai": 43.35
+  }
+ ],
+ "tengah": [
+  {
+   "panel": [
+    "B1"
+   ],
+   "mulai": 0.0,
+   "selesai": 16.87
+  },
+  {
+   "panel": [
+    "B2a"
+   ],
+   "mulai": 17.77,
+   "selesai": 36.96
+  },
+  {
+   "panel": [
+    "B2b"
+   ],
+   "mulai": 37.76,
+   "selesai": 48.79
+  },
+  {
+   "panel": [
+    "B3a"
+   ],
+   "mulai": 49.99,
+   "selesai": 63.21
+  },
+  {
+   "panel": [
+    "B3b"
+   ],
+   "mulai": 63.91,
+   "selesai": 79.53
+  },
+  {
+   "panel": [
+    "B4"
+   ],
+   "mulai": 80.73,
+   "selesai": 97.79
+  },
+  {
+   "panel": [
+    "B5"
+   ],
+   "mulai": 98.79,
+   "selesai": 114.84
+  },
+  {
+   "panel": [
+    "B6"
+   ],
+   "mulai": 115.84,
+   "selesai": 129.44
+  },
+  {
+   "panel": [
+    "B7"
+   ],
+   "mulai": 131.64,
+   "selesai": 156.69
+  }
+ ],
+ "penutup": [
+  {
+   "panel": [
+    "B1"
+   ],
+   "mulai": 0.0,
+   "selesai": 20.58
+  },
+  {
+   "panel": [
+    "B2"
+   ],
+   "mulai": 21.58,
+   "selesai": 43.9
+  }
+ ]
+}

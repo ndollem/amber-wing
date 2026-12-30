@@ -1,0 +1,112 @@
+{
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Warm and homely. The first quoted line is motherly, the second a small joke that hurts him. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "One chair had been left empty. Its bowl was already full. <short pause> Mamá Rosa asked, in Quechua. <short pause> \"Who hasn't come? The food is getting cold.\" <short pause> \"A friend, Mama. He's a little lost.\"",
+  "token_masuk": 62,
+  "token_audio": 349,
+  "usd": 0.002125,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002125
+ },
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "One cool, level sentence about the fleet first. Then fond, warm and amused, a crowded family kitchen. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The Andes, the next day. Beyond the mountains, the Collectors' fleet was gathering. <short pause> But in a cramped, smoky kitchen, Mateo's mother, Mamá Rosa, stirred a pot the size of a bucket. <short pause> At her table sat the most feared squadron in the world. Their knees were touching. <short pause> And Mateo looked about ten years old.",
+  "token_masuk": 82,
+  "token_audio": 570,
+  "usd": 0.003461,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003461
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet guilt, then a sound that makes everything stop, then sudden fast movement at the end. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole stared at that bowl. He hadn't touched his own food. <short pause> Then, from outside, came the sound of an engine. Coughing, like a sewing machine. <short pause> Cole stood up so fast that his chair fell over!",
+  "token_masuk": 55,
+  "token_audio": 412,
+  "usd": 0.002499,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002499
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Matter of fact and a little quick, without warning. The last sentence is quiet and empty. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Four times, Bayu flew people out of the valley. <short pause> Then Mateo pulled his knitted cap onto Cole's head. And went back, for eleven children in the little school at the top. <short pause> His jet made it into the air. <long pause> Then everything went white.",
+  "token_masuk": 65,
+  "token_audio": 410,
+  "usd": 0.002492,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002492
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "As simple and quiet as possible. The quoted line is tender, as if he had only come home late. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "That night, ash fell. Hana and Zainab climbed up from the valley, carrying a stretcher covered with a blanket. <short pause> There was no damar there. No light. <long pause> Mamá Rosa set the bowl beside it. It had gone cold. <short pause> \"Eat, my child. Eat now.\"",
+  "token_masuk": 70,
+  "token_audio": 545,
+  "usd": 0.003305,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003305
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Very low and close, only company, no pity. Clear voice, no trembling. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole pressed Mateo's knitted cap to his face. His shoulders shook. <short pause> Bayu sat down beside him. He had no words at all. <short pause> So he put his hand on the back of Cole's neck. And didn't let go.",
+  "token_masuk": 59,
+  "token_audio": 397,
+  "usd": 0.002412,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002412
+ },
+ "penutup-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Restrained and plain. The quoted lines are tired and sincere. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Much later, a screen lit up. Solheim. Behind her, people were cheering. <short pause> \"Dawn destroyed a third of their fleet. We can end this war now.\" <short pause> \"The charges are dropped. We need you, Bayu. I am sorry about your friend.\"",
+  "token_masuk": 63,
+  "token_audio": 442,
+  "usd": 0.002684,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002684
+ },
+ "penutup-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Bitter and finished in the first quoted line. The last one is an old woman's voice, small, quiet and unbreakable. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole stood up and grabbed the screen, ready to hurl it off the cliff. <short pause> \"I'm done. I'm out. Let them win their own damn war.\" <short pause> No one argued. Hana had already taken off her badge. <short pause> Then Mamá Rosa spoke. <short pause> \"Finish it. Let no other mother be like this.\"",
+  "token_masuk": 83,
+  "token_audio": 486,
+  "usd": 0.002958,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002958
+ },
+ "penutup-p06": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Resolve, low and steady, counting the hands like a vow. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Zainab walked to the center, and held out her hand. <short pause> \"We finish this war. For Mateo.\" <short pause> Hana's hand. Sekar's hand. Then Cole's, still clutching that cap.",
+  "token_masuk": 53,
+  "token_audio": 339,
+  "usd": 0.00206,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00206
+ },
+ "penutup-p07": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and distant, speaking to no one. Then a gentle, firm ending. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Everyone waited for Bayu. He was staring at the empty valley. <short pause> \"There was no ring. None at all.\" <short pause> \"...Nobody even asked him first.\" <long pause> No one understood what he meant. Not even Bayu himself. <short pause> He placed his hand on top of theirs.",
+  "token_masuk": 70,
+  "token_audio": 469,
+  "usd": 0.002849,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002849
+ }
+}

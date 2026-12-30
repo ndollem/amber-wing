@@ -1,0 +1,145 @@
+{
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm and plain, stakes set simply, then kind toward an old man. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Dua benih sudah ditanam. Tapi dunia masih takut pada cahaya amber. Belum ada yang memberi tahu mereka. <short pause> Pagi itu, Bayu dan kawan-kawannya menyelinap ke menara siaran Direktorat, di puncak Alpen. <short pause> Marsekal Adiwangsa sekarang di pihak mereka. Ia berdiri di depan mikrofon. Tanpa tongkat. Tanpa topi. Tanpa tanda pangkat.",
+  "token_masuk": 92,
+  "token_audio": 614,
+  "usd": 0.00373,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.007535
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Light and gentle. The answers are dry and honest. Quiet at the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sekar di kolong meja kontrol. Cuma kakinya yang kelihatan. <short pause> \"Begitu lampu merahnya nyala, seluruh dunia bisa dengar Bapak.\" <short pause> \"Bapak... yakin?\" <short pause> Marsekal merapikan kerahnya. <short pause> \"Tidak. Nyalakan saja, Nak.\" <short pause> Lampu merah itu menyala.",
+  "token_masuk": 85,
+  "token_audio": 478,
+  "usd": 0.00291,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00291
+ },
+ "tengah-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Plain and urgent, truth after truth, keeping on while danger closes in. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Direktorat mengirim semua jetnya ke menara itu. Marsekal terus bicara. <short pause> Matahari akan meledak, katanya. Cahaya amber yang mereka takuti itu datang untuk melindungi mereka. <short pause> Orang-orang yang mereka tangisi cuma tidur. Direktorat tahu, dan membunuh Dokter Leyla supaya ia diam.",
+  "token_masuk": 73,
+  "token_audio": 435,
+  "usd": 0.002646,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002646
+ },
+ "tengah-p02a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A father now, not a marshal. Simple, warm and ashamed. Low voice, natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Lalu kertas di tangannya jatuh. Ia bercerita tentang anaknya. <short pause> Anak itu sudah mencoba memberi tahu mereka semua. Marsekal mendengar suaranya, dan menyembunyikannya. <short pause> Ia bercerita tentang lampu teras di rumah mereka, yang dulu berkedip tiga kali, memanggil anak itu pulang.",
+  "token_masuk": 73,
+  "token_audio": 523,
+  "usd": 0.003174,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003174
+ },
+ "tengah-p02b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and clear, the name spoken with love. Then slowly, stillness spreading. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Ia cuma minta satu hal. Ingat namanya. Raka. <long pause> Satu per satu, jet Direktorat berhenti menembak.",
+  "token_masuk": 30,
+  "token_audio": 270,
+  "usd": 0.001635,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001635
+ },
+ "tengah-p03a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and wary, plain facts. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Pintu ruang siaran terbuka. Direktur Solheim. Sendirian, masih membawa gelas airnya. <short pause> Direktorat sudah lama menangkap pesan para Penjaga. Tapi mereka tidak pernah yakin membacanya dengan benar.",
+  "token_masuk": 49,
+  "token_audio": 350,
+  "usd": 0.002125,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002125
+ },
+ "tengah-p03b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "The quoted lines are worn out and utterly sincere, ending in a real question. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Solheim bicara, dan mikrofon itu masih menyala. <short pause> \"Enam puluh persen yakin. Cuma itu yang kami punya.\" <short pause> \"Orang asing meminta kita menidurkan seluruh umat manusia, dan berjanji membangunkannya.\" <short pause> \"Kalian sendiri akan menjawab apa?\"",
+  "token_masuk": 69,
+  "token_audio": 490,
+  "usd": 0.002975,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002975
+ },
+ "tengah-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "An honest silence first. The quoted lines are shy, simple and without blame. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Tidak ada yang menjawab. Pertanyaan itu adil. <long pause> Lalu suara Bayu masuk, dari jet yang melintas di luar jendela. <short pause> \"Aku nggak tahu, Bu. Mungkin aku juga bakal takut.\" <short pause> \"Tapi harusnya Ibu tanya kami dulu.\"",
+  "token_masuk": 61,
+  "token_audio": 426,
+  "usd": 0.002586,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.004986
+ },
+ "tengah-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Small, quiet and decisive. The quoted line is calm and final. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Solheim memandang gelas itu. Lalu, untuk pertama kalinya, ia meminumnya. Sampai habis. <short pause> Ia memasukkan sebuah kode. Semua saluran yang dulu ia tutup terbuka. Sekarang, siapa pun bisa menjawab. <short pause> \"Kalau begitu, tanyakan.\"",
+  "token_masuk": 60,
+  "token_audio": 503,
+  "usd": 0.003048,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003048
+ },
+ "tengah-p06": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Plain and kind, speaking to everyone at once. The last word is a true question. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu menarik napas. <short pause> \"Ini Karam. Aku pernah tidur di dalamnya, delapan puluh enam tahun. Bangunnya nggak sakit.\" <short pause> \"Yang nggak mau, nggak apa-apa. Tapi aku mau tanya ke semuanya... Siap?\"",
+  "token_masuk": 57,
+  "token_audio": 335,
+  "usd": 0.002038,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002038
+ },
+ "tengah-p07": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Very still at first. The quoted line is simple and warm. Then a slow warm swell, ending even and respectful. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Hening. Panjang sekali. <long pause> Lalu radio berderak. Suara tua, dari sebuah dapur di Andes. Mamá Rosa. <short pause> \"Ya. Aku siap.\" <long pause> Lalu satu lagi. Lalu sepuluh. Lalu semuanya sekaligus, dalam semua bahasa yang pernah ada. <short pause> Ada juga yang menjawab tidak. Suara mereka terdengar sama jelasnya.",
+  "token_masuk": 83,
+  "token_audio": 690,
+  "usd": 0.004182,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.004182
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Peaceful and simple, equal warmth for everyone. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sore itu, dua barisan orang berjalan ke arah yang berbeda. <short pause> Yang satu pulang, untuk bersiap tidur. Yang lain ke gua-gua di kaki gunung, membawa selimut, lampu, dan bibit tanaman. <short pause> Tidak ada yang melarang. Di persimpangan, mereka berpelukan.",
+  "token_masuk": 69,
+  "token_audio": 514,
+  "usd": 0.003119,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003119
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Gentle and slow, discovering it with him. The last sentence is said simply, deeply moved. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu menanam benih ketiga, perisai jetnya, di salju. <short pause> Marsekal berdiri di tepi, memandangi lembah. <short pause> Jauh di bawah, satu jendela berkedip. Tiga kali. <short pause> Lalu jendela lain. Lalu seluruh lembah. <long pause> Mereka ingat namanya.",
+  "token_masuk": 76,
+  "token_audio": 540,
+  "usd": 0.003278,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003278
+ }
+}

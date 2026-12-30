@@ -1,0 +1,476 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01",
+   "bagian": "1",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Pengkhianat",
+   "emosi": "cepat, jelas",
+   "gaya": "Fast, plain and determined, laying out the stakes. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Sembilan belas hari lagi, matahari meledak. <short pause> Satu-satunya jalan: menanam lima benih, di lima tempat, supaya payung itu tumbuh kembali. <short pause> Di malam pesta itu juga, Bayu dan kawan-kawannya meninggalkan Meridian, membawa semua rekaman itu. <short pause> Sejak saat itu, Direktorat memburu mereka sebagai pengkhianat.",
+   "jeda_sesudah": 0.6,
+   "kira_kira_detik": 20,
+   "baris": [
+    {
+     "id": "Sembilan belas hari lagi, matahari meledak.",
+     "en": "In nineteen days, the sun would erupt."
+    },
+    {
+     "id": "Satu-satunya jalan: menanam lima benih, di lima tempat, supaya payung itu tumbuh kembali.",
+     "en": "There was only one way: plant five seeds, in five places, so the umbrella could grow back."
+    },
+    {
+     "id": "Di malam pesta itu juga, Bayu dan kawan-kawannya meninggalkan Meridian,",
+     "en": "On the very night of the celebration, Bayu and his friends left the Meridian,"
+    },
+    {
+     "id": "membawa semua rekaman itu.",
+     "en": "taking all the recordings with them."
+    },
+    {
+     "id": "Sejak saat itu, Direktorat memburu mereka sebagai pengkhianat.",
+     "en": "From then on, the Directorate hunted them as traitors."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p02",
+   "bagian": "2",
+   "cutscene": "pembuka",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Kapal selam kuning",
+   "emosi": "tersenyum, lalu waspada",
+   "gaya": "Brisk with a small smile, then lower and uneasy at the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Benih pertama untuk Laut Banda. Di sana, dulu, sebuah kapal tenggelam, dan seorang anak ditemukan. <short pause> Sekar turun dengan kapal selam buatannya sendiri. Bayu menjaganya dari atas. <short pause> Di sekeliling matahari, cincin itu masih ada.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 17,
+   "baris": [
+    {
+     "id": "Benih pertama untuk Laut Banda. Di sana, dulu, sebuah kapal tenggelam, dan seorang anak ditemukan.",
+     "en": "The first seed was for the Banda Sea. There, long ago, a ship had sunk, and a child had been found."
+    },
+    {
+     "id": "Sekar turun dengan kapal selam buatannya sendiri. Bayu menjaganya dari atas.",
+     "en": "Sekar went down in a submarine she had built herself. Bayu guarded her from above."
+    },
+    {
+     "id": "Di sekeliling matahari, cincin itu masih ada.",
+     "en": "Around the sun, the ring was still there."
+    }
+   ]
+  },
+  {
+   "berkas": "tengah-p01a",
+   "bagian": "1",
+   "cutscene": "tengah",
+   "panel": [
+    "B1a"
+   ],
+   "judul": "Bertanya dulu",
+   "emosi": "cepat, terengah",
+   "gaya": "Quick and breathless, a chase. The question is sudden and kind. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Jet-jet Direktorat datang mengejar. Lalu matahari berkedip, dan mesin salah satunya mati. <short pause> Bayu menukik mengejar jet yang jatuh itu. Kali ini, ia bertanya dulu. Bolehkah, kalau harus tidur sebentar?",
+   "jeda_sesudah": 0.5,
+   "kira_kira_detik": 18,
+   "baris": [
+    {
+     "id": "Jet-jet Direktorat datang mengejar. Lalu matahari berkedip, dan mesin salah satunya mati.",
+     "en": "The Directorate's jets came after them. Then the sun flickered, and one of them lost its engine."
+    },
+    {
+     "id": "Bayu menukik mengejar jet yang jatuh itu. Kali ini, ia bertanya dulu. Bolehkah, kalau harus tidur sebentar?",
+     "en": "Bayu dove after the falling jet. This time, he asked first. Was it all right to sleep for a while?"
+    }
+   ]
+  },
+  {
+   "berkas": "tengah-p01b",
+   "bagian": "1",
+   "cutscene": "tengah",
+   "panel": [
+    "B1b"
+   ],
+   "judul": "Bertanya dulu",
+   "emosi": "cahaya yang lembut",
+   "gaya": "Soft and amazed, the light opening, the voice slowing with it. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Pilot itu menjawab ya. Cahaya amber mekar, dan menangkapnya sejengkal di atas ombak. <short pause> Hana memandanginya dari kokpit. Ternyata cahaya itu lembut.",
+   "jeda_sesudah": 1.2,
+   "kira_kira_detik": 13,
+   "baris": [
+    {
+     "id": "Pilot itu menjawab ya.",
+     "en": "The pilot said yes."
+    },
+    {
+     "id": "Cahaya amber mekar, dan menangkapnya sejengkal di atas ombak.",
+     "en": "Amber light bloomed, and caught the jet a hand's breadth above the waves."
+    },
+    {
+     "id": "Hana memandanginya dari kokpit. Ternyata cahaya itu lembut.",
+     "en": "Hana watched from her cockpit. It was a gentle light, after all."
+    }
+   ]
+  },
+  {
+   "berkas": "tengah-p02",
+   "bagian": "2",
+   "cutscene": "tengah",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Teratai",
+   "emosi": "berbisik, terkesiap",
+   "gaya": "Hushed and slow, full of awe, voiced and clear. The quoted lines are breathless with disbelief. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Di dasar laut, lampu Sekar menyapu sebuah lambung berkarat. Hurufnya masih terbaca. Teratai. <short pause> Di semua jendelanya, ada cahaya amber. <long pause> \"Ketemu... Yu, kapalmu ketemu. Orangnya masih ada semua.\" <short pause> \"Dadanya... dadanya berdenyut, Yu. Mereka hidup.\"",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 22,
+   "baris": [
+    {
+     "id": "Di dasar laut, lampu Sekar menyapu sebuah lambung berkarat. Hurufnya masih terbaca. Teratai.",
+     "en": "On the seabed, Sekar's lamp swept over a rusted hull. The letters could still be read. Teratai."
+    },
+    {
+     "id": "Di semua jendelanya, ada cahaya amber.",
+     "en": "In every window, there was an amber light."
+    },
+    {
+     "id": "\"Ketemu... Yu, kapalmu ketemu. Orangnya masih ada semua.\"",
+     "en": "\"I found it... Bayu, I found your ship. Everyone's still here.\""
+    },
+    {
+     "id": "\"Dadanya... dadanya berdenyut, Yu. Mereka hidup.\"",
+     "en": "\"Their chests... there's a pulse, Bayu. They're alive.\""
+    }
+   ]
+  },
+  {
+   "berkas": "tengah-p03",
+   "bagian": "3",
+   "cutscene": "tengah",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Huruf J",
+   "emosi": "penasaran, lalu terhenti",
+   "gaya": "Curious and almost chatty at first. Then a long stop. The last quoted lines are stunned. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Lengan robot kapal selam itu membalik sebuah buku besar. <short pause> \"Aku ketemu daftar penumpangnya. Aneh, deh, semua huruf Y-nya ditulis J. Ini tulisannya 'Surabaja'.\" <short pause> \"Kayak ekornya Pipit.\" <short pause> Lalu Sekar berhenti. Lama sekali. <long pause> \"Yu. Tanggalnya.\" <short pause> \"Kapal ini tenggelam tahun 1961.\"",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 25,
+   "baris": [
+    {
+     "id": "Lengan robot kapal selam itu membalik sebuah buku besar.",
+     "en": "The submarine's little robot arm turned the pages of a big, heavy book."
+    },
+    {
+     "id": "\"Aku ketemu daftar penumpangnya. Aneh, deh, semua huruf Y-nya ditulis J. Ini tulisannya 'Surabaja'.\"",
+     "en": "\"I found the passenger list. It's strange, all the Ys are written as J. This one says 'Surabaja'.\""
+    },
+    {
+     "id": "\"Kayak ekornya Pipit.\"",
+     "en": "\"Like on the Pipit's tail.\""
+    },
+    {
+     "id": "Lalu Sekar berhenti. Lama sekali.",
+     "en": "Then Sekar stopped. For a very long time."
+    },
+    {
+     "id": "\"Yu. Tanggalnya.\"",
+     "en": "\"Bayu. The date.\""
+    },
+    {
+     "id": "\"Kapal ini tenggelam tahun 1961.\"",
+     "en": "\"This ship went down in 1961.\""
+    }
+   ]
+  },
+  {
+   "berkas": "tengah-p04a",
+   "bagian": "4",
+   "cutscene": "tengah",
+   "panel": [
+    "B4a"
+   ],
+   "judul": "Nomor delapan puluh sembilan",
+   "emosi": "tawa yang salah",
+   "gaya": "Light and unbelieving in the quoted line, then low and strange. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Di atas sana, Bayu tertawa kecil. <short pause> \"Nggak mungkin. Aku ditemukan tahun 2047. Umurku enam tahun.\" <short pause> Tapi memang tidak pernah ada catatan kapal yang tenggelam tahun itu. Dan tidak ada yang pernah bertanya kenapa.",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 19,
+   "baris": [
+    {
+     "id": "Di atas sana, Bayu tertawa kecil.",
+     "en": "Up above, Bayu gave a little laugh."
+    },
+    {
+     "id": "\"Nggak mungkin. Aku ditemukan tahun 2047. Umurku enam tahun.\"",
+     "en": "\"That can't be right. They found me in 2047. I was six.\""
+    },
+    {
+     "id": "Tapi memang tidak pernah ada catatan kapal yang tenggelam tahun itu. Dan tidak ada yang pernah bertanya kenapa.",
+     "en": "But there had never been any record of a ship lost that year. And no one had ever asked why."
+    }
+   ]
+  },
+  {
+   "berkas": "tengah-p04b",
+   "bagian": "4",
+   "cutscene": "tengah",
+   "panel": [
+    "B4b"
+   ],
+   "judul": "Nomor delapan puluh sembilan",
+   "emosi": "tangis yang terus membaca",
+   "gaya": "Tearful but steady, reading item by item, slower toward the last one. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Sekar menangis. Tapi ia terus membaca. <short pause> \"Nomor delapan puluh delapan. Siti Aminah, dua puluh delapan tahun.\" <short pause> \"Nomor delapan puluh sembilan. Baju. Enam tahun.\"",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 15,
+   "baris": [
+    {
+     "id": "Sekar menangis. Tapi ia terus membaca.",
+     "en": "Sekar was crying. But she kept on reading."
+    },
+    {
+     "id": "\"Nomor delapan puluh delapan. Siti Aminah, dua puluh delapan tahun.\"",
+     "en": "\"Number eighty-eight. Siti Aminah, twenty-eight years old.\""
+    },
+    {
+     "id": "\"Nomor delapan puluh sembilan. Baju. Enam tahun.\"",
+     "en": "\"Number eighty-nine. Baju. Six years old.\""
+    }
+   ]
+  },
+  {
+   "berkas": "tengah-p05",
+   "bagian": "5",
+   "cutscene": "tengah",
+   "panel": [
+    "B5"
+   ],
+   "judul": "Itu namaku",
+   "emosi": "tersadar kata demi kata",
+   "gaya": "Slow, like someone learning to read. The quoted lines discover the truth word by word. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu mengeluarkan foto itu dari sakunya, lalu membaliknya. <short pause> Baju, enam tahun. <short pause> Huruf J. Yang dibaca Y. <long pause> \"Bukan label pakaian.\" <short pause> \"Itu... itu namaku. Ibu menulis namaku.\"",
+   "jeda_sesudah": 1.2,
+   "kira_kira_detik": 17,
+   "baris": [
+    {
+     "id": "Bayu mengeluarkan foto itu dari sakunya, lalu membaliknya.",
+     "en": "Bayu took the photo from his pocket, and turned it over."
+    },
+    {
+     "id": "Baju, enam tahun.",
+     "en": "Baju, six years."
+    },
+    {
+     "id": "Huruf J. Yang dibaca Y.",
+     "en": "Written with a J. Read as a Y."
+    },
+    {
+     "id": "\"Bukan label pakaian.\"",
+     "en": "\"It's not a laundry label.\""
+    },
+    {
+     "id": "\"Itu... itu namaku. Ibu menulis namaku.\"",
+     "en": "\"That's... that's my name. She wrote my name.\""
+    }
+   ]
+  },
+  {
+   "berkas": "tengah-p06",
+   "bagian": "6",
+   "cutscene": "tengah",
+   "panel": [
+    "B6"
+   ],
+   "judul": "Ruang kosong",
+   "emosi": "paling pelan",
+   "gaya": "The slowest and quietest, tender, voiced and clear, with weight on the last two sentences. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Lampu Sekar berhenti di sudut geladak. <short pause> \"Yu... aku lihat ibumu.\" <long pause> Seorang perempuan muda berlutut di sana. Matanya terpejam. Wajahnya tenang. <short pause> Kedua lengannya mendekap erat. <long pause> Mendekap ruang kosong. Seukuran anak umur enam tahun.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 22,
+   "baris": [
+    {
+     "id": "Lampu Sekar berhenti di sudut geladak.",
+     "en": "Sekar's lamp stopped at a corner of the deck."
+    },
+    {
+     "id": "\"Yu... aku lihat ibumu.\"",
+     "en": "\"Bayu... I can see your mom.\""
+    },
+    {
+     "id": "Seorang perempuan muda berlutut di sana. Matanya terpejam. Wajahnya tenang.",
+     "en": "A young woman was kneeling there. Her eyes were closed. Her face was calm."
+    },
+    {
+     "id": "Kedua lengannya mendekap erat.",
+     "en": "Her arms were holding on tight."
+    },
+    {
+     "id": "Mendekap ruang kosong. Seukuran anak umur enam tahun.",
+     "en": "Holding an empty space. The size of a six-year-old child."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p01",
+   "bagian": "1",
+   "cutscene": "penutup",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Tidak pernah mati",
+   "emosi": "kabar baik",
+   "gaya": "Gentle good news, soft and warm, as if it might wake them. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Dua ratus empat belas orang di kapal itu tidak pernah mati. Mereka tidur. Termasuk ibu Bayu.",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 10,
+   "baris": [
+    {
+     "id": "Dua ratus empat belas orang di kapal itu tidak pernah mati.",
+     "en": "The two hundred and fourteen people on that ship had never died."
+    },
+    {
+     "id": "Mereka tidur. Termasuk ibu Bayu.",
+     "en": "They were asleep. Bayu's mother, too."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p02a",
+   "bagian": "2",
+   "cutscene": "penutup",
+   "panel": [
+    "B2a"
+   ],
+   "judul": "Radio kapal",
+   "emosi": "damai",
+   "gaya": "Peaceful and gentle, a quiet discovery. Natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Senja itu, Bayu dan Sekar duduk di sayap jet, kaki mereka di air. Sekar memeluk radio dari kapal itu. <short pause> Radionya masih menyala. Lagu keroncong itu. Jadi dari sinilah para Penjaga mengenalnya.",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 17,
+   "baris": [
+    {
+     "id": "Senja itu, Bayu dan Sekar duduk di sayap jet, kaki mereka di air.",
+     "en": "At sunset, Bayu and Sekar sat on the jet's wing, their feet in the water."
+    },
+    {
+     "id": "Sekar memeluk radio dari kapal itu.",
+     "en": "Sekar was hugging the radio from the ship."
+    },
+    {
+     "id": "Radionya masih menyala. Lagu keroncong itu. Jadi dari sinilah para Penjaga mengenalnya.",
+     "en": "It was still playing. That old keroncong song. So this was where the Keepers had learned it."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p02b",
+   "bagian": "2",
+   "cutscene": "penutup",
+   "panel": [
+    "B2b"
+   ],
+   "judul": "Radio kapal",
+   "emosi": "takjub, lembut",
+   "gaya": "Quiet and amazed. The last quoted line is a lovely new thought. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Sekar bicara pelan. <short pause> \"Mereka mengembalikan satu orang. Dari dua ratus lima belas, cuma kamu.\" <short pause> \"Mungkin supaya ada yang bisa bilang ke kita kalau bangunnya nggak sakit.\"",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 17,
+   "baris": [
+    {
+     "id": "Sekar bicara pelan.",
+     "en": "Sekar spoke softly."
+    },
+    {
+     "id": "\"Mereka mengembalikan satu orang. Dari dua ratus lima belas, cuma kamu.\"",
+     "en": "\"They gave one back. Out of two hundred and fifteen, just you.\""
+    },
+    {
+     "id": "\"Mungkin supaya ada yang bisa bilang ke kita kalau bangunnya nggak sakit.\"",
+     "en": "\"Maybe so there'd be someone to tell us that waking up doesn't hurt.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p03",
+   "bagian": "3",
+   "cutscene": "penutup",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Namamu",
+   "emosi": "seolah sudah jelas",
+   "gaya": "Quiet and close. The quoted lines are soft and tender, as if it had been obvious all along. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Lagu itu berputar lagi. Lalu putus, di tempat yang sama. <short pause> Sekar menoleh. <short pause> \"'Angin membawanya...'\" <short pause> \"Yu. Namamu kan artinya angin.\" <long pause> Bayu tidak menjawab. Bibirnya mengulang kalimat itu, tanpa suara.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 18,
+   "baris": [
+    {
+     "id": "Lagu itu berputar lagi. Lalu putus, di tempat yang sama.",
+     "en": "The song came around again. Then it broke off, at the same place."
+    },
+    {
+     "id": "Sekar menoleh.",
+     "en": "Sekar turned to him."
+    },
+    {
+     "id": "\"'Angin membawanya...'\"",
+     "en": "\"'The wind will bring it...'\""
+    },
+    {
+     "id": "\"Yu. Namamu kan artinya angin.\"",
+     "en": "\"Bayu. Your name means wind.\""
+    },
+    {
+     "id": "Bayu tidak menjawab. Bibirnya mengulang kalimat itu, tanpa suara.",
+     "en": "Bayu didn't answer. His lips repeated the line, without a sound."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p04",
+   "bagian": "4",
+   "cutscene": "penutup",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Benih pertama",
+   "emosi": "lega, harapan",
+   "gaya": "Relief, a long weight lifted. Ends with a small bright spark of hope. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu melihat ke dalam air. <short pause> \"Semua orang bilang aku pembawa sial. Satu kapal mati gara-gara aku.\" <short pause> \"Ternyata nggak ada yang mati.\" <short pause> Ia mencabut radar dari jetnya, dan melepaskannya ke laut. <short pause> Di dasar sana, akar-akar emas menjalar. Dan di langit, muncul selembar benang. <short pause> Benih pertama.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 27,
+   "baris": [
+    {
+     "id": "Bayu melihat ke dalam air.",
+     "en": "Bayu looked down into the water."
+    },
+    {
+     "id": "\"Semua orang bilang aku pembawa sial. Satu kapal mati gara-gara aku.\"",
+     "en": "\"Everyone said I was bad luck. A whole ship died because of me.\""
+    },
+    {
+     "id": "\"Ternyata nggak ada yang mati.\"",
+     "en": "\"And nobody died at all.\""
+    },
+    {
+     "id": "Ia mencabut radar dari jetnya, dan melepaskannya ke laut.",
+     "en": "He pulled the radar out of his jet, and let it go into the sea."
+    },
+    {
+     "id": "Di dasar sana, akar-akar emas menjalar. Dan di langit, muncul selembar benang.",
+     "en": "Down there, golden roots began to spread. And in the sky, a single thread appeared."
+    },
+    {
+     "id": "Benih pertama.",
+     "en": "The first seed."
+    }
+   ]
+  }
+ ]
+}

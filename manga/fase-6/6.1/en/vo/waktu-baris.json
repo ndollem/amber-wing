@@ -1,0 +1,620 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 19.41
+   },
+   {
+    "kode": "B2",
+    "mulai": 20.01,
+    "selesai": 36.51
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 2.39,
+    "id": "Sembilan belas hari lagi, matahari meledak.",
+    "en": "In nineteen days, the sun would erupt."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 3.02,
+    "selesai": 8.52,
+    "id": "Satu-satunya jalan: menanam lima benih, di lima tempat, supaya payung itu tumbuh kembali.",
+    "en": "There was only one way: plant five seeds, in five places, so the umbrella could grow back."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 9.13,
+    "selesai": 13.49,
+    "id": "Di malam pesta itu juga, Bayu dan kawan-kawannya meninggalkan Meridian,",
+    "en": "On the very night of the celebration, Bayu and his friends left the Meridian,"
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 13.94,
+    "selesai": 15.47,
+    "id": "membawa semua rekaman itu.",
+    "en": "taking all the recordings with them."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 16.17,
+    "selesai": 19.37,
+    "id": "Sejak saat itu, Direktorat memburu mereka sebagai pengkhianat.",
+    "en": "From then on, the Directorate hunted them as traitors."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 20.01,
+    "selesai": 27.27,
+    "id": "Benih pertama untuk Laut Banda. Di sana, dulu, sebuah kapal tenggelam, dan seorang anak ditemukan.",
+    "en": "The first seed was for the Banda Sea. There, long ago, a ship had sunk, and a child had been found."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 28.24,
+    "selesai": 33.31,
+    "id": "Sekar turun dengan kapal selam buatannya sendiri. Bayu menjaganya dari atas.",
+    "en": "Sekar went down in a submarine she had built herself. Bayu guarded her from above."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 34.08,
+    "selesai": 36.48,
+    "id": "Di sekeliling matahari, cincin itu masih ada.",
+    "en": "Around the sun, the ring was still there."
+   }
+  ],
+  "alat": []
+ },
+ "tengah": {
+  "panel": [
+   {
+    "kode": "B1a",
+    "mulai": 0.0,
+    "selesai": 12.01
+   },
+   {
+    "kode": "B1b",
+    "mulai": 12.51,
+    "selesai": 26.2
+   },
+   {
+    "kode": "B2",
+    "mulai": 27.4,
+    "selesai": 50.99
+   },
+   {
+    "kode": "B3",
+    "mulai": 51.99,
+    "selesai": 82.52
+   },
+   {
+    "kode": "B4a",
+    "mulai": 83.52,
+    "selesai": 99.62
+   },
+   {
+    "kode": "B4b",
+    "mulai": 100.42,
+    "selesai": 115.64
+   },
+   {
+    "kode": "B5",
+    "mulai": 116.74,
+    "selesai": 141.99
+   },
+   {
+    "kode": "B6",
+    "mulai": 143.19,
+    "selesai": 164.57
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1a"
+    ],
+    "mulai": 0.0,
+    "selesai": 5.18,
+    "id": "Jet-jet Direktorat datang mengejar. Lalu matahari berkedip, dan mesin salah satunya mati.",
+    "en": "The Directorate's jets came after them. Then the sun flickered, and one of them lost its engine."
+   },
+   {
+    "panel": [
+     "B1a"
+    ],
+    "mulai": 6.05,
+    "selesai": 11.63,
+    "id": "Bayu menukik mengejar jet yang jatuh itu. Kali ini, ia bertanya dulu. Bolehkah, kalau harus tidur sebentar?",
+    "en": "Bayu dove after the falling jet. This time, he asked first. Was it all right to sleep for a while?"
+   },
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 12.51,
+    "selesai": 14.19,
+    "id": "Pilot itu menjawab ya.",
+    "en": "The pilot said yes."
+   },
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 15.21,
+    "selesai": 20.42,
+    "id": "Cahaya amber mekar, dan menangkapnya sejengkal di atas ombak.",
+    "en": "Amber light bloomed, and caught the jet a hand's breadth above the waves."
+   },
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 21.42,
+    "selesai": 26.15,
+    "id": "Hana memandanginya dari kokpit. Ternyata cahaya itu lembut.",
+    "en": "Hana watched from her cockpit. It was a gentle light, after all."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 27.4,
+    "selesai": 36.05,
+    "id": "Di dasar laut, lampu Sekar menyapu sebuah lambung berkarat. Hurufnya masih terbaca. Teratai.",
+    "en": "On the seabed, Sekar's lamp swept over a rusted hull. The letters could still be read. Teratai."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 36.68,
+    "selesai": 39.77,
+    "id": "Di semua jendelanya, ada cahaya amber.",
+    "en": "In every window, there was an amber light."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 40.71,
+    "selesai": 46.21,
+    "id": "\"Ketemu... Yu, kapalmu ketemu. Orangnya masih ada semua.\"",
+    "en": "\"I found it... Bayu, I found your ship. Everyone's still here.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 46.92,
+    "selesai": 50.89,
+    "id": "\"Dadanya... dadanya berdenyut, Yu. Mereka hidup.\"",
+    "en": "\"Their chests... there's a pulse, Bayu. They're alive.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 51.99,
+    "selesai": 56.47,
+    "id": "Lengan robot kapal selam itu membalik sebuah buku besar.",
+    "en": "The submarine's little robot arm turned the pages of a big, heavy book."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 57.9,
+    "selesai": 66.36,
+    "id": "\"Aku ketemu daftar penumpangnya. Aneh, deh, semua huruf Y-nya ditulis J. Ini tulisannya 'Surabaja'.\"",
+    "en": "\"I found the passenger list. It's strange, all the Ys are written as J. This one says 'Surabaja'.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 68.05,
+    "selesai": 69.24,
+    "id": "\"Kayak ekornya Pipit.\"",
+    "en": "\"Like on the Pipit's tail.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 70.79,
+    "selesai": 74.35,
+    "id": "Lalu Sekar berhenti. Lama sekali.",
+    "en": "Then Sekar stopped. For a very long time."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 76.3,
+    "selesai": 78.27,
+    "id": "\"Yu. Tanggalnya.\"",
+    "en": "\"Bayu. The date.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 80.04,
+    "selesai": 81.33,
+    "id": "\"Kapal ini tenggelam tahun 1961.\"",
+    "en": "\"This ship went down in 1961.\""
+   },
+   {
+    "panel": [
+     "B4a"
+    ],
+    "mulai": 83.52,
+    "selesai": 86.35,
+    "id": "Di atas sana, Bayu tertawa kecil.",
+    "en": "Up above, Bayu gave a little laugh."
+   },
+   {
+    "panel": [
+     "B4a"
+    ],
+    "mulai": 87.49,
+    "selesai": 92.63,
+    "id": "\"Nggak mungkin. Aku ditemukan tahun 2047. Umurku enam tahun.\"",
+    "en": "\"That can't be right. They found me in 2047. I was six.\""
+   },
+   {
+    "panel": [
+     "B4a"
+    ],
+    "mulai": 93.84,
+    "selesai": 99.6,
+    "id": "Tapi memang tidak pernah ada catatan kapal yang tenggelam tahun itu. Dan tidak ada yang pernah bertanya kenapa.",
+    "en": "But there had never been any record of a ship lost that year. And no one had ever asked why."
+   },
+   {
+    "panel": [
+     "B4b"
+    ],
+    "mulai": 100.73,
+    "selesai": 104.0,
+    "id": "Sekar menangis. Tapi ia terus membaca.",
+    "en": "Sekar was crying. But she kept on reading."
+   },
+   {
+    "panel": [
+     "B4b"
+    ],
+    "mulai": 105.59,
+    "selesai": 110.01,
+    "id": "\"Nomor delapan puluh delapan. Siti Aminah, dua puluh delapan tahun.\"",
+    "en": "\"Number eighty-eight. Siti Aminah, twenty-eight years old.\""
+   },
+   {
+    "panel": [
+     "B4b"
+    ],
+    "mulai": 111.32,
+    "selesai": 115.45,
+    "id": "\"Nomor delapan puluh sembilan. Baju. Enam tahun.\"",
+    "en": "\"Number eighty-nine. Baju. Six years old.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 117.1,
+    "selesai": 124.32,
+    "id": "Bayu mengeluarkan foto itu dari sakunya, lalu membaliknya.",
+    "en": "Bayu took the photo from his pocket, and turned it over."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 125.28,
+    "selesai": 127.86,
+    "id": "Baju, enam tahun.",
+    "en": "Baju, six years."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 128.8,
+    "selesai": 132.72,
+    "id": "Huruf J. Yang dibaca Y.",
+    "en": "Written with a J. Read as a Y."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 133.86,
+    "selesai": 136.58,
+    "id": "\"Bukan label pakaian.\"",
+    "en": "\"It's not a laundry label.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 137.38,
+    "selesai": 141.91,
+    "id": "\"Itu... itu namaku. Ibu menulis namaku.\"",
+    "en": "\"That's... that's my name. She wrote my name.\""
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 143.19,
+    "selesai": 146.68,
+    "id": "Lampu Sekar berhenti di sudut geladak.",
+    "en": "Sekar's lamp stopped at a corner of the deck."
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 147.43,
+    "selesai": 149.69,
+    "id": "\"Yu... aku lihat ibumu.\"",
+    "en": "\"Bayu... I can see your mom.\""
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 150.52,
+    "selesai": 156.37,
+    "id": "Seorang perempuan muda berlutut di sana. Matanya terpejam. Wajahnya tenang.",
+    "en": "A young woman was kneeling there. Her eyes were closed. Her face was calm."
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 157.14,
+    "selesai": 159.14,
+    "id": "Kedua lengannya mendekap erat.",
+    "en": "Her arms were holding on tight."
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 159.86,
+    "selesai": 164.36,
+    "id": "Mendekap ruang kosong. Seukuran anak umur enam tahun.",
+    "en": "Holding an empty space. The size of a six-year-old child."
+   }
+  ],
+  "alat": []
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 8.48
+   },
+   {
+    "kode": "B2a",
+    "mulai": 9.38,
+    "selesai": 25.98
+   },
+   {
+    "kode": "B2b",
+    "mulai": 26.68,
+    "selesai": 39.72
+   },
+   {
+    "kode": "B3",
+    "mulai": 40.62,
+    "selesai": 59.21
+   },
+   {
+    "kode": "B4",
+    "mulai": 60.31,
+    "selesai": 83.79
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 4.66,
+    "id": "Dua ratus empat belas orang di kapal itu tidak pernah mati.",
+    "en": "The two hundred and fourteen people on that ship had never died."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 5.52,
+    "selesai": 8.39,
+    "id": "Mereka tidur. Termasuk ibu Bayu.",
+    "en": "They were asleep. Bayu's mother, too."
+   },
+   {
+    "panel": [
+     "B2a"
+    ],
+    "mulai": 9.38,
+    "selesai": 15.17,
+    "id": "Senja itu, Bayu dan Sekar duduk di sayap jet, kaki mereka di air.",
+    "en": "At sunset, Bayu and Sekar sat on the jet's wing, their feet in the water."
+   },
+   {
+    "panel": [
+     "B2a"
+    ],
+    "mulai": 16.09,
+    "selesai": 18.03,
+    "id": "Sekar memeluk radio dari kapal itu.",
+    "en": "Sekar was hugging the radio from the ship."
+   },
+   {
+    "panel": [
+     "B2a"
+    ],
+    "mulai": 18.96,
+    "selesai": 25.96,
+    "id": "Radionya masih menyala. Lagu keroncong itu. Jadi dari sinilah para Penjaga mengenalnya.",
+    "en": "It was still playing. That old keroncong song. So this was where the Keepers had learned it."
+   },
+   {
+    "panel": [
+     "B2b"
+    ],
+    "mulai": 26.95,
+    "selesai": 28.51,
+    "id": "Sekar bicara pelan.",
+    "en": "Sekar spoke softly."
+   },
+   {
+    "panel": [
+     "B2b"
+    ],
+    "mulai": 29.27,
+    "selesai": 34.13,
+    "id": "\"Mereka mengembalikan satu orang. Dari dua ratus lima belas, cuma kamu.\"",
+    "en": "\"They gave one back. Out of two hundred and fifteen, just you.\""
+   },
+   {
+    "panel": [
+     "B2b"
+    ],
+    "mulai": 35.01,
+    "selesai": 39.54,
+    "id": "\"Mungkin supaya ada yang bisa bilang ke kita kalau bangunnya nggak sakit.\"",
+    "en": "\"Maybe so there'd be someone to tell us that waking up doesn't hurt.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 40.62,
+    "selesai": 45.62,
+    "id": "Lagu itu berputar lagi. Lalu putus, di tempat yang sama.",
+    "en": "The song came around again. Then it broke off, at the same place."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 46.61,
+    "selesai": 47.59,
+    "id": "Sekar menoleh.",
+    "en": "Sekar turned to him."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 48.59,
+    "selesai": 49.83,
+    "id": "\"'Angin membawanya...'\"",
+    "en": "\"'The wind will bring it...'\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 50.59,
+    "selesai": 53.21,
+    "id": "\"Yu. Namamu kan artinya angin.\"",
+    "en": "\"Bayu. Your name means wind.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 54.24,
+    "selesai": 59.19,
+    "id": "Bayu tidak menjawab. Bibirnya mengulang kalimat itu, tanpa suara.",
+    "en": "Bayu didn't answer. His lips repeated the line, without a sound."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 60.31,
+    "selesai": 62.91,
+    "id": "Bayu melihat ke dalam air.",
+    "en": "Bayu looked down into the water."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 63.86,
+    "selesai": 67.71,
+    "id": "\"Semua orang bilang aku pembawa sial. Satu kapal mati gara-gara aku.\"",
+    "en": "\"Everyone said I was bad luck. A whole ship died because of me.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 68.87,
+    "selesai": 70.08,
+    "id": "\"Ternyata nggak ada yang mati.\"",
+    "en": "\"And nobody died at all.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 71.14,
+    "selesai": 74.52,
+    "id": "Ia mencabut radar dari jetnya, dan melepaskannya ke laut.",
+    "en": "He pulled the radar out of his jet, and let it go into the sea."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 75.53,
+    "selesai": 81.88,
+    "id": "Di dasar sana, akar-akar emas menjalar. Dan di langit, muncul selembar benang.",
+    "en": "Down there, golden roots began to spread. And in the sky, a single thread appeared."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 82.76,
+    "selesai": 83.77,
+    "id": "Benih pertama.",
+    "en": "The first seed."
+   }
+  ],
+  "alat": []
+ }
+}

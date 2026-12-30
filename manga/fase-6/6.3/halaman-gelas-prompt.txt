@@ -1,0 +1,85 @@
+Amber Wing, misi 6.3 "Suara Dunia", cutscene tengah: halaman 2 dari 3, "Kalau begitu, tanyakan", 10 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-6/6.3/halaman-gelas.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-5/5.4/halaman-biru.png : GAYA GAMBAR, dan warna BIRU langitnya. Orang dan tempatnya tidak dipakai. Kalau berkas ini belum ada, pakai manga/fase-3/3.4/halaman-subuh-gabungan.png hanya untuk gaya gambar.
+- manga/desain/mateo-hana-solheim.png : DIREKTUR SOLHEIM. Mateo dan Hana tidak dipakai.
+- manga/desain/wulan-marsekal.png : MARSEKAL ADIWANGSA, separuh kanan. Mayor Wulan tidak dipakai.
+- manga/desain/sekar.png : SEKAR.
+- manga/desain/bayu.png : BAYU dengan topi dan kacamata tuanya. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/fase-6/6.3/tata-letak-gelas.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. The sky is pale blue on this page; trees are never green.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- SKY AND COLOUR ON THIS PAGE: a real blue sky, but too bright: pale blue, almost white near the sun, hard short shadows, everything a little overexposed and dry. Uniforms stay violet, skin stays warm. Trees and bushes are still in dark reds.
+- NO AIRCRAFT AT ALL: never draw an aircraft, a spaceship, a missile or any part of one, not even small or in the distance, except the exact piece a panel asks for (a cockpit seen from inside, a plain wing to sit on, a plain metal surface). They are added later from the game. Where a panel says EMPTY STAGE, that area shows only the calm background described there, in full detail, with nothing hinting that something is missing.
+- NO RING OF LIGHT: never draw a glowing circle, a halo or a target around anybody or around the sun. If the story needs one, it is added later.
+- BODIES: natural adult proportions in every panel. The head is one seventh to one eighth of the body height; the shoulders are two and a half heads wide; a hand is as long as the face from chin to hairline. Neck, shoulders and both arms join naturally. Wrists are straight continuations of the forearm, never bent back or twisted; each hand has the thumb on the correct side. Two people side by side stand at the same scale.
+- HANDS: LEFT hand and RIGHT hand always mean the person's OWN hand. THE THUMB RULE: when we see the BACK of a hand with the fingers pointing up, a LEFT hand has its thumb on the RIGHT side of the picture and a RIGHT hand has its thumb on the LEFT side; when we see the PALM it is the other way round. If the hand points sideways or down, turn the picture until the fingers point up and use the same rule. Every forearm runs straight back to its owner: whoever stands at the LEFT of the picture reaches in from the LEFT. A person who faces us has the own LEFT hand on the RIGHT side of the picture. Check every single hand against this before you finish.
+- NAMED OBJECTS: every object named in a panel is there, whole, and only as often as the text says.
+- EMPTY SCREENS AND PAPERS: every screen, page, sign and label is blank or carries only plain unreadable strokes, exactly as its text says. Words are added later.
+- THE STUDIO: one round clean white room high up in a tower, a glass wall all around with only pale sky and snowy peaks outside; in the middle one long white control desk with plain round knobs and no lettering, on it one slim standing microphone and one round lamp the size of an apple. PLACES: THE MARSHAL stands behind the desk in the middle, facing us; SEKAR is at the LEFT end of the desk; the door is at the RIGHT, SOLHEIM comes from there.
+- DIRECTOR SOLHEIM: exactly her sheet: tall, short silver hair combed back, long plain grey coat-suit closed to the neck, a glass of water full to the brim. No translator. TODAY her silver hair is in disorder and the top button of the coat is open.
+- MARSHAL ADIWANGSA TODAY: his sheet, the older man on the RIGHT half, but NO cap, NO cane, NO medals, NO gold cord: the plain violet uniform jacket with red piping, on the collar only short loose threads where the rank was. Grey hair, thin, upright again. The dark glove is still on his LEFT hand, his RIGHT hand is bare and old. No translator.
+- SEKAR: exactly her sheet: round glasses, high ponytail with a green tie, violet work clothes with the green-edged tool apron. SEKAR wears NO translator.
+- BAYU: exactly his old sheet: patched dark red-brown leather cap with two hanging ear flaps, scratched old round goggles, patched violet flight uniform with open collar, amber band on his LEFT upper arm, THE PIN on the LEFT side of his chest, thin brown gloves. No scarf. His eyes are NEVER visible, not even as a shadow behind the glass; his feelings show in his mouth, chin, shoulders and hands. Clean skin, no stubble.
+- HIS LEFT WRIST: the red cloth is gone for ever. Only ONE single thin red thread is tied around his LEFT wrist, over the glove.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap, the LEFT side of the picture when he faces us. SEKAR has none. IMPORTANT: draw the box on BAYU'S cap in EVERY panel where his head is visible.
+- TRANSLATOR SIDE: always the person's own RIGHT ear. When a face is turned so that only the LEFT ear is visible, there is no box. Nobody ever has two.
+
+MOOD OF THIS PAGE: No villain, only a very tired woman with a fair question. Then one glass of water.
+
+PANEL 1 (left, top, slanted panel). SHE COMES ALONE. The biggest panel. Wide lens from behind the white desk, tilted 5 degrees: the open door at the RIGHT; SOLHEIM, complete, stands on the threshold, coat open at the neck, silver hair in disorder, the glass of water still full to the brim in her RIGHT hand (LEFT side of the picture), whole hand; bright empty corridor behind her.
+MOVES: SOLHEIM, one step; the water trembling at the brim; the door swinging.
+
+PANEL 2 (centre, top, slanted panel). LET HER. Extreme close-up, tilted 9 degrees: from the lower LEFT SEKAR's RIGHT hand, whole hand and rolled sleeve, has raised a heavy steel spanner; from the RIGHT THE MARSHAL's LEFT hand in the dark glove, whole hand, back up, lies calmly on her forearm and presses it down.
+MOVES: the arm with the spanner sinking, as one piece, together with the old hand; the glint.
+
+PANEL 3 (right, top, slanted panel). SIXTY PERCENT SURE. Close-up of SOLHEIM straight from the front, no tilt, red light on her chin, the microphone at the lower border: no mask any more: tired, honest, bitter, looking straight into our eyes, mouth in the middle of a question.
+MOVES: her lower jaw; her eyelids; a strand of silver hair.
+
+PANEL 4 (left, middle, slanted panel). THE QUESTION IS FAIR. From high in the corner of THE STUDIO, wide lens, tilted 4 degrees: SEKAR at the LEFT with the spanner hanging down, THE MARSHAL in the middle looking at the desk, SOLHEIM at the RIGHT beside the microphone; all complete, small, far apart, long shadows on the white floor.
+MOVES: each of them, breathing, alone; a shadow of something fast gliding over the floor.
+
+PANEL 5 (centre, middle, slanted panel). MAYBE I WOULD BE AFRAID TOO. Close-up of BAYU in his cockpit from his RIGHT side, tilted 8 degrees, bright sky and one snowy peak behind: old cap, mouth close to the thin microphone wire, speaking gently, not angry.
+MOVES: his lower jaw; the ear flap; the peak sliding past.
+
+PANEL 6 (right, middle, round panel). STILL FULL TO THE BRIM. Round panel, extreme close-up from above: the round surface of the water in the glass, fine rings on it, in the mirror one eye of SOLHEIM and the bright window; two of her fingertips on the rim.
+MOVES: the rings; the reflection; the fingertips.
+
+PANEL 7 (right, middle, slanted panel). FOR THE FIRST TIME. Tall narrow close-up of SOLHEIM in profile, facing LEFT, tilted 5 degrees: head back, eyes closed, drinking like somebody who has only just noticed how thirsty she is; the glass in her LEFT hand, whole hand, nearest to us, back of the hand toward us, thumb on the side toward her own face; two drops on her chin.
+MOVES: her throat; the water sinking; the drops.
+
+PANEL 8 (left, bottom, slanted panel). EMPTY. Extreme close-up at the height of the desk, tilted 7 degrees: the EMPTY glass stands on the white desk, one last drop running down inside, red light in its bottom; the fingertips of SOLHEIM's hand just leaving it at the RIGHT.
+MOVES: the drop; the fingertips; the red reflection.
+
+PANEL 9 (centre, bottom, slanted panel). EVERY CHANNEL SHE EVER CLOSED. Extreme close-up along a board with rows of small plain square buttons without any signs, tilted 11 degrees: SOLHEIM's RIGHT hand, whole hand and grey cuff from the RIGHT, forefinger on one of them; behind her finger one row after the other lights up warm.
+MOVES: the hand with the finger, as one piece; the lights, one by one.
+
+PANEL 10 (right, bottom, slanted panel). THEN ASK THEM. Low close-up across the desk: SOLHEIM's RIGHT hand (LEFT side of the picture), whole hand, pushes the foot of the slim microphone toward us; the microphone is very large in FRONT; behind it her face, calm, almost relieved, one eyebrow asking.
+MOVES: the hand with the microphone, as one piece, toward us; her lower jaw.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 10, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau mata Bayu terlihat, ada tangan yang kiri dan kanannya tertukar atau jumlah jarinya salah, ada pesawat atau kapal yang tidak diminta, ada tulisan, warna langitnya salah, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-6/6.3/halaman-gelas.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

@@ -1,0 +1,563 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 23.97
+   },
+   {
+    "kode": "B2",
+    "mulai": 24.77,
+    "selesai": 43.35
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.16,
+    "selesai": 6.83,
+    "id": "Dua benih sudah ditanam. Tapi dunia masih takut pada cahaya amber. Belum ada yang memberi tahu mereka.",
+    "en": "Two seeds had been planted. But the world still feared the amber light. No one had told them."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 7.87,
+    "selesai": 12.93,
+    "id": "Pagi itu, Bayu dan kawan-kawannya menyelinap ke menara siaran Direktorat,",
+    "en": "That morning, Bayu and his friends slipped into the Directorate's broadcast tower,"
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 13.08,
+    "selesai": 14.08,
+    "id": "di puncak Alpen.",
+    "en": "high in the Alps."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 15.11,
+    "selesai": 19.35,
+    "id": "Marsekal Adiwangsa sekarang di pihak mereka. Ia berdiri di depan mikrofon.",
+    "en": "Marshal Adiwangsa was on their side now. He stood before a microphone."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 20.07,
+    "selesai": 23.92,
+    "id": "Tanpa tongkat. Tanpa topi. Tanpa tanda pangkat.",
+    "en": "No cane. No cap. No insignia of rank."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 24.99,
+    "selesai": 29.05,
+    "id": "Sekar di kolong meja kontrol. Cuma kakinya yang kelihatan.",
+    "en": "Sekar was under the control desk. Only her feet were showing."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 29.81,
+    "selesai": 32.76,
+    "id": "\"Begitu lampu merahnya nyala, seluruh dunia bisa dengar Bapak.\"",
+    "en": "\"Once that red light's on, the whole world can hear you, sir.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 33.84,
+    "selesai": 35.43,
+    "id": "\"Bapak... yakin?\"",
+    "en": "\"Are you... sure?\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 36.64,
+    "selesai": 38.29,
+    "id": "Marsekal merapikan kerahnya.",
+    "en": "The Marshal straightened his collar."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 39.23,
+    "selesai": 41.43,
+    "id": "\"Tidak. Nyalakan saja, Nak.\"",
+    "en": "\"No. Turn it on anyway, my dear.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 42.37,
+    "selesai": 43.32,
+    "id": "Lampu merah itu menyala.",
+    "en": "The red light came on."
+   }
+  ],
+  "alat": []
+ },
+ "tengah": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 16.87
+   },
+   {
+    "kode": "B2a",
+    "mulai": 17.77,
+    "selesai": 36.96
+   },
+   {
+    "kode": "B2b",
+    "mulai": 37.76,
+    "selesai": 48.79
+   },
+   {
+    "kode": "B3a",
+    "mulai": 49.99,
+    "selesai": 63.21
+   },
+   {
+    "kode": "B3b",
+    "mulai": 63.91,
+    "selesai": 79.53
+   },
+   {
+    "kode": "B4",
+    "mulai": 80.73,
+    "selesai": 97.79
+   },
+   {
+    "kode": "B5",
+    "mulai": 98.79,
+    "selesai": 114.84
+   },
+   {
+    "kode": "B6",
+    "mulai": 115.84,
+    "selesai": 129.44
+   },
+   {
+    "kode": "B7",
+    "mulai": 131.64,
+    "selesai": 156.69
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 4.47,
+    "id": "Direktorat mengirim semua jetnya ke menara itu. Marsekal terus bicara.",
+    "en": "The Directorate sent every jet it had against the tower. The Marshal kept talking."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 5.22,
+    "selesai": 9.68,
+    "id": "Matahari akan meledak, katanya. Cahaya amber yang mereka takuti itu datang untuk melindungi mereka.",
+    "en": "The sun was about to erupt, he said. The amber light they feared had come to protect them."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 10.37,
+    "selesai": 12.29,
+    "id": "Orang-orang yang mereka tangisi cuma tidur.",
+    "en": "The people they mourned were only asleep."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 13.08,
+    "selesai": 16.85,
+    "id": "Direktorat tahu, dan membunuh Dokter Leyla supaya ia diam.",
+    "en": "The Directorate had known, and had killed Doctor Leyla to keep her quiet."
+   },
+   {
+    "panel": [
+     "B2a"
+    ],
+    "mulai": 17.77,
+    "selesai": 23.06,
+    "id": "Lalu kertas di tangannya jatuh. Ia bercerita tentang anaknya.",
+    "en": "Then the paper slipped from his hand. He told them about his son."
+   },
+   {
+    "panel": [
+     "B2a"
+    ],
+    "mulai": 24.41,
+    "selesai": 29.84,
+    "id": "Anak itu sudah mencoba memberi tahu mereka semua. Marsekal mendengar suaranya, dan menyembunyikannya.",
+    "en": "The boy had tried to warn them all. The Marshal had heard his voice, and hidden it."
+   },
+   {
+    "panel": [
+     "B2a"
+    ],
+    "mulai": 31.14,
+    "selesai": 36.94,
+    "id": "Ia bercerita tentang lampu teras di rumah mereka, yang dulu berkedip tiga kali, memanggil anak itu pulang.",
+    "en": "He told them about the porch light at home, how it used to blink three times, calling the boy in."
+   },
+   {
+    "panel": [
+     "B2b"
+    ],
+    "mulai": 37.76,
+    "selesai": 43.41,
+    "id": "Ia cuma minta satu hal. Ingat namanya. Raka.",
+    "en": "He asked for only one thing. Remember his name. Raka."
+   },
+   {
+    "panel": [
+     "B2b"
+    ],
+    "mulai": 44.42,
+    "selesai": 48.66,
+    "id": "Satu per satu, jet Direktorat berhenti menembak.",
+    "en": "One by one, the Directorate's jets stopped firing."
+   },
+   {
+    "panel": [
+     "B3a"
+    ],
+    "mulai": 49.99,
+    "selesai": 56.51,
+    "id": "Pintu ruang siaran terbuka. Direktur Solheim. Sendirian, masih membawa gelas airnya.",
+    "en": "The studio door opened. Director Solheim. Alone, still carrying her glass of water."
+   },
+   {
+    "panel": [
+     "B3a"
+    ],
+    "mulai": 57.63,
+    "selesai": 60.56,
+    "id": "Direktorat sudah lama menangkap pesan para Penjaga.",
+    "en": "The Directorate had received the Keepers' message long ago."
+   },
+   {
+    "panel": [
+     "B3a"
+    ],
+    "mulai": 61.12,
+    "selesai": 63.18,
+    "id": "Tapi mereka tidak pernah yakin membacanya dengan benar.",
+    "en": "But they had never been sure they had read it right."
+   },
+   {
+    "panel": [
+     "B3b"
+    ],
+    "mulai": 64.08,
+    "selesai": 67.28,
+    "id": "Solheim bicara, dan mikrofon itu masih menyala.",
+    "en": "Solheim spoke, and the microphone was still on."
+   },
+   {
+    "panel": [
+     "B3b"
+    ],
+    "mulai": 68.03,
+    "selesai": 70.8,
+    "id": "\"Enam puluh persen yakin. Cuma itu yang kami punya.\"",
+    "en": "\"Sixty percent certain. That was all we had.\""
+   },
+   {
+    "panel": [
+     "B3b"
+    ],
+    "mulai": 71.92,
+    "selesai": 77.38,
+    "id": "\"Orang asing meminta kita menidurkan seluruh umat manusia, dan berjanji membangunkannya.\"",
+    "en": "\"A stranger asks us to put all of humanity to sleep, and promises to wake us.\""
+   },
+   {
+    "panel": [
+     "B3b"
+    ],
+    "mulai": 78.47,
+    "selesai": 79.24,
+    "id": "\"Kalian sendiri akan menjawab apa?\"",
+    "en": "\"What would you have answered?\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 80.73,
+    "selesai": 83.65,
+    "id": "Tidak ada yang menjawab. Pertanyaan itu adil.",
+    "en": "No one answered. It was a fair question."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 85.32,
+    "selesai": 90.02,
+    "id": "Lalu suara Bayu masuk, dari jet yang melintas di luar jendela.",
+    "en": "Then Bayu's voice came in, from a jet passing outside the window."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 91.46,
+    "selesai": 94.72,
+    "id": "\"Aku nggak tahu, Bu. Mungkin aku juga bakal takut.\"",
+    "en": "\"I don't know, ma'am. Maybe I'd have been scared, too.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 95.75,
+    "selesai": 97.71,
+    "id": "\"Tapi harusnya Ibu tanya kami dulu.\"",
+    "en": "\"But you should've asked us first.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 98.79,
+    "selesai": 105.34,
+    "id": "Solheim memandang gelas itu. Lalu, untuk pertama kalinya, ia meminumnya. Sampai habis.",
+    "en": "Solheim looked at that glass. Then, for the first time, she drank from it. To the last drop."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 106.02,
+    "selesai": 112.28,
+    "id": "Ia memasukkan sebuah kode. Semua saluran yang dulu ia tutup terbuka. Sekarang, siapa pun bisa menjawab.",
+    "en": "She entered a code. Every channel she had once shut down came back. Now anyone could answer."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 113.17,
+    "selesai": 114.78,
+    "id": "\"Kalau begitu, tanyakan.\"",
+    "en": "\"Then ask them.\""
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 115.84,
+    "selesai": 117.28,
+    "id": "Bayu menarik napas.",
+    "en": "Bayu took a breath."
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 118.11,
+    "selesai": 123.28,
+    "id": "\"Ini Karam. Aku pernah tidur di dalamnya, delapan puluh enam tahun. Bangunnya nggak sakit.\"",
+    "en": "\"This is Karam. I slept in there for eighty-six years. Waking up doesn't hurt.\""
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 124.32,
+    "selesai": 129.42,
+    "id": "\"Yang nggak mau, nggak apa-apa. Tapi aku mau tanya ke semuanya... Siap?\"",
+    "en": "\"If you don't want to, that's all right. But I'm asking every one of you... Ready?\""
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 131.64,
+    "selesai": 134.3,
+    "id": "Hening. Panjang sekali.",
+    "en": "Silence. A very long one."
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 135.23,
+    "selesai": 141.26,
+    "id": "Lalu radio berderak. Suara tua, dari sebuah dapur di Andes. Mamá Rosa.",
+    "en": "Then the radio crackled. An old voice, from a kitchen in the Andes. Mamá Rosa."
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 142.39,
+    "selesai": 144.14,
+    "id": "\"Ya. Aku siap.\"",
+    "en": "\"Yes. I'm ready.\""
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 144.96,
+    "selesai": 151.87,
+    "id": "Lalu satu lagi. Lalu sepuluh. Lalu semuanya sekaligus, dalam semua bahasa yang pernah ada.",
+    "en": "Then one more. Then ten. Then all of them at once, in every language there ever was."
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 152.62,
+    "selesai": 156.67,
+    "id": "Ada juga yang menjawab tidak. Suara mereka terdengar sama jelasnya.",
+    "en": "Some answered no. Their voices were heard just as clearly."
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Norwegia",
+    "mulai": 67.58,
+    "ucapan": 68.03
+   },
+   {
+    "bahasa": "Norwegia",
+    "mulai": 112.72,
+    "ucapan": 113.17
+   },
+   {
+    "bahasa": "Quechua",
+    "mulai": 141.94,
+    "ucapan": 142.39
+   }
+  ]
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 20.58
+   },
+   {
+    "kode": "B2",
+    "mulai": 21.58,
+    "selesai": 43.9
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.21,
+    "selesai": 4.94,
+    "id": "Sore itu, dua barisan orang berjalan ke arah yang berbeda.",
+    "en": "That afternoon, two lines of people walked in different directions."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 5.89,
+    "selesai": 8.31,
+    "id": "Yang satu pulang, untuk bersiap tidur.",
+    "en": "One went home, to get ready to sleep."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 9.03,
+    "selesai": 15.21,
+    "id": "Yang lain ke gua-gua di kaki gunung, membawa selimut, lampu, dan bibit tanaman.",
+    "en": "The other went to caves at the foot of the mountains, with blankets, lamps, and seedlings."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 16.4,
+    "selesai": 20.53,
+    "id": "Tidak ada yang melarang. Di persimpangan, mereka berpelukan.",
+    "en": "No one stopped them. At the crossroads, they embraced."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 21.58,
+    "selesai": 26.66,
+    "id": "Bayu menanam benih ketiga, perisai jetnya, di salju.",
+    "en": "Bayu planted the third seed, his jet's shield, in the snow."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 27.69,
+    "selesai": 31.33,
+    "id": "Marsekal berdiri di tepi, memandangi lembah.",
+    "en": "The Marshal stood at the edge, looking out over the valley."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 32.23,
+    "selesai": 36.5,
+    "id": "Jauh di bawah, satu jendela berkedip. Tiga kali.",
+    "en": "Far below, one window blinked. Three times."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 37.27,
+    "selesai": 41.04,
+    "id": "Lalu jendela lain. Lalu seluruh lembah.",
+    "en": "Then another window. Then the whole valley."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 42.05,
+    "selesai": 43.84,
+    "id": "Mereka ingat namanya.",
+    "en": "They remembered his name."
+   }
+  ],
+  "alat": []
+ }
+}

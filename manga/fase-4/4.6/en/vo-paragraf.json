@@ -1,0 +1,314 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Dapur Mamá Rosa",
+   "emosi": "hangat, geli",
+   "gaya": "One cool, level sentence about the fleet first. Then fond, warm and amused, a crowded family kitchen. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "The Andes, the next day. Beyond the mountains, the Collectors' fleet was gathering. <short pause> But in a cramped, smoky kitchen, Mateo's mother, Mamá Rosa, stirred a pot the size of a bucket. <short pause> At her table sat the most feared squadron in the world. Their knees were touching. <short pause> And Mateo looked about ten years old.",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 25,
+   "baris": [
+    {
+     "id": "Andes, keesokan harinya. Di balik gunung, armada Kolektor sedang berkumpul.",
+     "en": "The Andes, the next day. Beyond the mountains, the Collectors' fleet was gathering."
+    },
+    {
+     "id": "Tapi di sebuah dapur yang sempit dan penuh asap, Mamá Rosa, ibu Mateo, mengaduk panci sebesar ember.",
+     "en": "But in a cramped, smoky kitchen, Mateo's mother, Mamá Rosa, stirred a pot the size of a bucket."
+    },
+    {
+     "id": "Di mejanya duduk skuadron paling ditakuti di dunia. Lutut mereka bersentuhan.",
+     "en": "At her table sat the most feared squadron in the world. Their knees were touching."
+    },
+    {
+     "id": "Dan Mateo terlihat seperti anak umur sepuluh tahun.",
+     "en": "And Mateo looked about ten years old."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p02",
+   "cutscene": "pembuka",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Mangkuk yang sudah diisi",
+   "emosi": "keibuan, lalu perih",
+   "gaya": "Warm and homely. The first quoted line is motherly, the second a small joke that hurts him. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "One chair had been left empty. Its bowl was already full. <short pause> Mamá Rosa asked, in Quechua. <short pause> \"Who hasn't come? The food is getting cold.\" <short pause> \"A friend, Mama. He's a little lost.\"",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 14,
+   "baris": [
+    {
+     "id": "Satu kursi dibiarkan kosong. Mangkuknya sudah diisi.",
+     "en": "One chair had been left empty. Its bowl was already full."
+    },
+    {
+     "id": "Mamá Rosa bertanya, dalam bahasa Quechua.",
+     "en": "Mamá Rosa asked, in Quechua."
+    },
+    {
+     "id": "\"Siapa yang belum datang? Makanannya jadi dingin.\"",
+     "en": "\"Who hasn't come? The food is getting cold.\""
+    },
+    {
+     "id": "\"Seorang teman, Ma. Dia sedikit tersesat.\"",
+     "en": "\"A friend, Mama. He's a little lost.\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p03",
+   "cutscene": "pembuka",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Mesin jahit",
+   "emosi": "bersalah, lalu melonjak",
+   "gaya": "Quiet guilt, then a sound that makes everything stop, then sudden fast movement at the end. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Cole stared at that bowl. He hadn't touched his own food. <short pause> Then, from outside, came the sound of an engine. Coughing, like a sewing machine. <short pause> Cole stood up so fast that his chair fell over!",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 14,
+   "baris": [
+    {
+     "id": "Cole menatap mangkuk itu. Makanannya sendiri tidak ia sentuh.",
+     "en": "Cole stared at that bowl. He hadn't touched his own food."
+    },
+    {
+     "id": "Lalu dari luar terdengar suara mesin. Batuk-batuk, seperti mesin jahit.",
+     "en": "Then, from outside, came the sound of an engine. Coughing, like a sewing machine."
+    },
+    {
+     "id": "Cole berdiri begitu cepat, sampai kursinya jatuh!",
+     "en": "Cole stood up so fast that his chair fell over!"
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p01",
+   "cutscene": "penutup",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Putih",
+   "emosi": "apa adanya",
+   "gaya": "Matter of fact and a little quick, without warning. The last sentence is quiet and empty. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Four times, Bayu flew people out of the valley. <short pause> Then Mateo pulled his knitted cap onto Cole's head. And went back, for eleven children in the little school at the top. <short pause> His jet made it into the air. <long pause> Then everything went white.",
+   "jeda_sesudah": 1.8,
+   "kira_kira_detik": 20,
+   "baris": [
+    {
+     "id": "Empat kali Bayu mengangkut orang keluar dari lembah.",
+     "en": "Four times, Bayu flew people out of the valley."
+    },
+    {
+     "id": "Lalu Mateo memasangkan topi rajutnya ke kepala Cole.",
+     "en": "Then Mateo pulled his knitted cap onto Cole's head."
+    },
+    {
+     "id": "Dan kembali, untuk sebelas anak di sekolah kecil di puncak.",
+     "en": "And went back, for eleven children in the little school at the top."
+    },
+    {
+     "id": "Jetnya sempat terbang.",
+     "en": "His jet made it into the air."
+    },
+    {
+     "id": "Lalu semuanya putih.",
+     "en": "Then everything went white."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p02",
+   "cutscene": "penutup",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Mangkuk yang dingin",
+   "emosi": "duka paling sederhana",
+   "gaya": "As simple and quiet as possible. The quoted line is tender, as if he had only come home late. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "That night, ash fell. Hana and Zainab climbed up from the valley, carrying a stretcher covered with a blanket. <short pause> There was no damar there. No light. <long pause> Mamá Rosa set the bowl beside it. It had gone cold. <short pause> \"Eat, my child. Eat now.\"",
+   "jeda_sesudah": 1.3,
+   "kira_kira_detik": 22,
+   "baris": [
+    {
+     "id": "Malamnya, abu turun.",
+     "en": "That night, ash fell."
+    },
+    {
+     "id": "Hana dan Zainab naik dari lembah, membawa tandu yang tertutup selimut.",
+     "en": "Hana and Zainab climbed up from the valley, carrying a stretcher covered with a blanket."
+    },
+    {
+     "id": "Tidak ada damar di sana. Tidak ada cahaya.",
+     "en": "There was no damar there. No light."
+    },
+    {
+     "id": "Mamá Rosa menaruh mangkuk yang sudah dingin itu di sampingnya.",
+     "en": "Mamá Rosa set the bowl beside it. It had gone cold."
+    },
+    {
+     "id": "\"Makanlah, anakku. Makanlah dulu.\"",
+     "en": "\"Eat, my child. Eat now.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p03",
+   "cutscene": "penutup",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Topi rajut",
+   "emosi": "menemani",
+   "gaya": "Very low and close, only company, no pity. Clear voice, no trembling. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Cole pressed Mateo's knitted cap to his face. His shoulders shook. <short pause> Bayu sat down beside him. He had no words at all. <short pause> So he put his hand on the back of Cole's neck. And didn't let go.",
+   "jeda_sesudah": 1.3,
+   "kira_kira_detik": 17,
+   "baris": [
+    {
+     "id": "Cole menekan topi rajut Mateo ke wajahnya. Bahunya berguncang.",
+     "en": "Cole pressed Mateo's knitted cap to his face. His shoulders shook."
+    },
+    {
+     "id": "Bayu duduk di sebelahnya. Ia tidak punya kata apa pun.",
+     "en": "Bayu sat down beside him. He had no words at all."
+    },
+    {
+     "id": "Jadi ia memegang belakang leher Cole. Dan tidak melepasnya.",
+     "en": "So he put his hand on the back of Cole's neck. And didn't let go."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p04",
+   "cutscene": "penutup",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Orang-orang bersorak",
+   "emosi": "tulus, terasa kejam",
+   "gaya": "Restrained and plain. The quoted lines are tired and sincere. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Much later, a screen lit up. Solheim. Behind her, people were cheering. <short pause> \"Dawn destroyed a third of their fleet. We can end this war now.\" <short pause> \"The charges are dropped. We need you, Bayu. I am sorry about your friend.\"",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 20,
+   "baris": [
+    {
+     "id": "Lama kemudian, sebuah layar menyala. Solheim. Di belakangnya, orang-orang bersorak.",
+     "en": "Much later, a screen lit up. Solheim. Behind her, people were cheering."
+    },
+    {
+     "id": "\"Fajar menghancurkan sepertiga armada mereka. Sekarang perang ini bisa kita akhiri.\"",
+     "en": "\"Dawn destroyed a third of their fleet. We can end this war now.\""
+    },
+    {
+     "id": "\"Tuduhanmu dicabut. Kami membutuhkanmu, Bayu. Saya turut berduka soal teman kalian.\"",
+     "en": "\"The charges are dropped. We need you, Bayu. I am sorry about your friend.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p05",
+   "cutscene": "penutup",
+   "panel": [
+    "B5"
+   ],
+   "judul": "Selesaikan",
+   "emosi": "habis, lalu tak tergoyahkan",
+   "gaya": "Bitter and finished in the first quoted line. The last one is an old woman's voice, small, quiet and unbreakable. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Cole stood up and grabbed the screen, ready to hurl it off the cliff. <short pause> \"I'm done. I'm out. Let them win their own damn war.\" <short pause> No one argued. Hana had already taken off her badge. <short pause> Then Mamá Rosa spoke. <short pause> \"Finish it. Let no other mother be like this.\"",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 24,
+   "baris": [
+    {
+     "id": "Cole berdiri dan meraih layar itu, siap melemparnya ke jurang.",
+     "en": "Cole stood up and grabbed the screen, ready to hurl it off the cliff."
+    },
+    {
+     "id": "\"Selesai. Aku keluar. Biar mereka menangkan perangnya sendiri.\"",
+     "en": "\"I'm done. I'm out. Let them win their own damn war.\""
+    },
+    {
+     "id": "Tidak ada yang membantah. Hana sudah melepas lencananya.",
+     "en": "No one argued. Hana had already taken off her badge."
+    },
+    {
+     "id": "Lalu Mamá Rosa bicara.",
+     "en": "Then Mamá Rosa spoke."
+    },
+    {
+     "id": "\"Selesaikan. Jangan ada ibu lain yang seperti ini.\"",
+     "en": "\"Finish it. Let no other mother be like this.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p06",
+   "cutscene": "penutup",
+   "panel": [
+    "B6"
+   ],
+   "judul": "Tangan",
+   "emosi": "bertekad",
+   "gaya": "Resolve, low and steady, counting the hands like a vow. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Zainab walked to the center, and held out her hand. <short pause> \"We finish this war. For Mateo.\" <short pause> Hana's hand. Sekar's hand. Then Cole's, still clutching that cap.",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 15,
+   "baris": [
+    {
+     "id": "Zainab berjalan ke tengah, dan mengulurkan tangannya.",
+     "en": "Zainab walked to the center, and held out her hand."
+    },
+    {
+     "id": "\"Kita selesaikan perang ini. Demi Mateo.\"",
+     "en": "\"We finish this war. For Mateo.\""
+    },
+    {
+     "id": "Tangan Hana. Tangan Sekar. Lalu tangan Cole, masih menggenggam topi itu.",
+     "en": "Hana's hand. Sekar's hand. Then Cole's, still clutching that cap."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p07",
+   "cutscene": "penutup",
+   "panel": [
+    "B7"
+   ],
+   "judul": "Nggak ditanya dulu",
+   "emosi": "bingung, lalu teguh",
+   "gaya": "Quiet and distant, speaking to no one. Then a gentle, firm ending. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Everyone waited for Bayu. He was staring at the empty valley. <short pause> \"There was no ring. None at all.\" <short pause> \"...Nobody even asked him first.\" <long pause> No one understood what he meant. Not even Bayu himself. <short pause> He placed his hand on top of theirs.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 21,
+   "baris": [
+    {
+     "id": "Semuanya menunggu Bayu. Ia menatap lembah yang kosong.",
+     "en": "Everyone waited for Bayu. He was staring at the empty valley."
+    },
+    {
+     "id": "\"Tadi nggak ada cincinnya. Sama sekali.\"",
+     "en": "\"There was no ring. None at all.\""
+    },
+    {
+     "id": "\"...Dia bahkan nggak ditanya dulu.\"",
+     "en": "\"...Nobody even asked him first.\""
+    },
+    {
+     "id": "Tidak ada yang mengerti maksudnya. Termasuk dirinya sendiri.",
+     "en": "No one understood what he meant. Not even Bayu himself."
+    },
+    {
+     "id": "Ia menaruh tangannya di atas tangan mereka.",
+     "en": "He placed his hand on top of theirs."
+    }
+   ]
+  }
+ ]
+}

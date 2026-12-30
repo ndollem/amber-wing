@@ -1,0 +1,101 @@
+{
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Warm and moved, like meeting someone from an old photograph. The last quoted line is puzzled and polite. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu was to escort Doctor Leyla Aksoy, a scientist of the Directorate, to the conference. <short pause> Leyla touched his old hat with her fingertips. Then she spoke, in Turkish. <short pause> \"So it's you. I read your file for seven years.\" <short pause> \"In my head you were always a little boy.\" <short pause> \"My file? I'm sorry, have we met, Doctor?\"",
+  "token_masuk": 96,
+  "token_audio": 633,
+  "usd": 0.003846,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003846
+ },
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Soft wonder, hopeful, almost festive. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cappadocia, before sunrise. All nations would meet here, for the first time since the war began. <short pause> In the dark valley, hundreds of balloons lit up from within. One by one. Like lanterns.",
+  "token_masuk": 46,
+  "token_audio": 424,
+  "usd": 0.002567,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002567
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Low and hurried, a frightened secret behind a smile. The quoted lines are quick and hushed but clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Two guards were watching them. <short pause> Leyla smiled broadly, and pointed at the balloons. Her hand was trembling. Her voice dropped. <short pause> \"Today I'm going to tell everyone. All of it.\" <short pause> \"Just get me there, will you?\"",
+  "token_masuk": 61,
+  "token_audio": 359,
+  "usd": 0.002184,
+  "rekaman_ke": 5,
+  "usd_semua_rekaman": 0.010618
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Fast and grim, like a verdict read before the trial. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Doctor Leyla never arrived. A missile struck her plane. There was no ring. <short pause> Cole said it had come from Bayu's side. <short pause> That same night, Bayu stood in the middle of a courtroom.",
+  "token_masuk": 52,
+  "token_audio": 340,
+  "usd": 0.002066,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002066
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Taut and quiet. The first quoted lines are gentle and dangerous, the last one is honest and helpless. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "On the table lay a map. Every line of attack led to one jet. His. <short pause> Solheim asked, ever so gently. <short pause> \"Japan. Kano. The Amazon. And now Dr. Aksoy.\" <short pause> \"They always find you, Bayu. Can you explain that?\" <short pause> \"I don't know. I swear, I want to know why as much as you do.\"",
+  "token_masuk": 95,
+  "token_audio": 663,
+  "usd": 0.004026,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.008363
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Tense and quick. The first quoted line pleads in a whisper. The later ones are hurt, not angry, and heavier. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole stepped forward. In his hand was a sheet of paper. It had been folded very small. <short pause> Sekar knew it at once. The one she used to hide in her shoe. <short pause> \"Cole, don't. You took that from my locker. You don't know what that is...\" <short pause> \"Drawn at Bromo. Months ago. You knew they were after you, and you never said a word.\" <short pause> \"You promised you'd tell me, Karam.\"",
+  "token_masuk": 113,
+  "token_audio": 598,
+  "usd": 0.003645,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003645
+ },
+ "penutup-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Lost and quiet, disbelief all around. Taut, plain words. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "\"I... I'm seeing that for the first time, too.\" <short pause> No one believed him. You could see it in their faces, one after another. <short pause> Mateo closed his eyes.",
+  "token_masuk": 46,
+  "token_audio": 315,
+  "usd": 0.001913,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001913
+ },
+ "penutup-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Tight and urgent. The first quoted line is strained and unsure, the last is soft and final like a closing door. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Hana opened her mouth. This time, she forced herself to speak. <short pause> \"That missile was different. It wasn't one of theirs...\" <short pause> Solheim rose, and cut her off. <short pause> \"Thank you, Lieutenant. Take him away.\"",
+  "token_masuk": 61,
+  "token_audio": 323,
+  "usd": 0.001969,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001969
+ },
+ "penutup-p06": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Very quiet and still, clear. Ends on a small sound. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The guards took Bayu by the arms. In front of the Marshal, he stopped. The Marshal kept staring at the table. <long pause> Only the tip of his cane was trembling, tapping against the stone floor.",
+  "token_masuk": 46,
+  "token_audio": 336,
+  "usd": 0.002039,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002039
+ }
+}

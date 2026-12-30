@@ -1,0 +1,302 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 25.17
+   },
+   {
+    "kode": "B2",
+    "mulai": 25.87,
+    "selesai": 49.05
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 5.6,
+    "id": "Amazon, menjelang fajar. Di balik air terjun, skuadron itu bersembunyi.",
+    "en": "The Amazon, just before dawn. Behind a waterfall, the squadron lay hidden."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 6.42,
+    "selesai": 10.3,
+    "id": "Kali ini mereka tidak sendirian. Ada skuadron kedua.",
+    "en": "This time they weren't alone. There was a second squadron."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 10.88,
+    "selesai": 15.09,
+    "id": "Enam pilot muda, dengan enam jet abu-abu, berbagi roti.",
+    "en": "Six young pilots, with six gray jets, sharing bread."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 16.01,
+    "selesai": 20.38,
+    "id": "Yang termuda melukis lampu amber di helmnya sendiri. Mateo menunjuknya.",
+    "en": "The youngest had painted an amber lamp on his own helmet. Mateo pointed at it."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 21.19,
+    "selesai": 24.98,
+    "id": "\"Lampu kecil itu, kamu yang lukis? Lebih bagus daripada punya kami.\"",
+    "en": "\"That little lamp, did you paint it yourself? It's better than ours.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 25.87,
+    "selesai": 26.88,
+    "id": "Anak itu nyengir.",
+    "en": "The boy grinned."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 27.61,
+    "selesai": 30.32,
+    "id": "Di puncak tebing, ada pos pengintai musuh.",
+    "en": "On the clifftop was an enemy lookout post."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 31.03,
+    "selesai": 36.95,
+    "id": "Zainab menggambar rencana serangannya dengan air, di atas batu. Gambarnya langsung mengering.",
+    "en": "Zainab drew the plan of attack in water, on the stone. It dried at once."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 37.72,
+    "selesai": 43.33,
+    "id": "\"Tidak ada yang tahu kita di sini. Kita berlima, mereka berenam, dan Direktorat.\"",
+    "en": "\"No one knows we're here. The five of us, the six of them, and the Directorate.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 44.21,
+    "selesai": 48.58,
+    "id": "Di luar, langit di atas hutan kosong. Tidak ada satu pun burung.",
+    "en": "Outside, the sky above the forest was empty. Not a single bird."
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Spanyol",
+    "mulai": 20.74,
+    "ucapan": 21.19
+   },
+   {
+    "bahasa": "Hausa",
+    "mulai": 37.27,
+    "ucapan": 37.72
+   }
+  ]
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 23.42
+   },
+   {
+    "kode": "B2",
+    "mulai": 24.52,
+    "selesai": 46.72
+   },
+   {
+    "kode": "B3",
+    "mulai": 47.32,
+    "selesai": 55.68
+   },
+   {
+    "kode": "B4",
+    "mulai": 56.68,
+    "selesai": 81.4
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 5.26,
+    "id": "Pos itu ternyata kosong. Musuhnya sudah menunggu, di balik awan.",
+    "en": "The post had been empty. The enemy was already waiting, behind the clouds."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 6.57,
+    "selesai": 9.07,
+    "id": "Enam pilot muda itu tidak ikut pulang.",
+    "en": "The six young pilots did not come home."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 10.55,
+    "selesai": 15.75,
+    "id": "Di Meridian, yang tersisa enam ranjang, dan setengah potong roti.",
+    "en": "On the Meridian, what remained were six beds, and half a piece of bread."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 17.18,
+    "selesai": 23.39,
+    "id": "Mateo melipat selimut mereka, satu per satu. Karena harus ada yang melakukannya.",
+    "en": "Mateo folded their blankets, one by one. Because someone had to."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 24.52,
+    "selesai": 28.23,
+    "id": "Di balik kaca ruang rapat, Cole menggambar tiga lingkaran.",
+    "en": "Behind the glass of the meeting room, Cole was drawing three circles."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 29.03,
+    "selesai": 34.24,
+    "id": "Topan di Jepang. Ladang damar di Kano. Dan sekarang, Amazon.",
+    "en": "The typhoon in Japan. The damar fields in Kano. And now, the Amazon."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 35.12,
+    "selesai": 39.24,
+    "id": "Tiga kali, dan setiap kali musuh sudah menunggu.",
+    "en": "Three times, and every time the enemy had been waiting."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 40.05,
+    "selesai": 42.94,
+    "id": "Suara Cole teredam. Sampai Bayu membuka pintu.",
+    "en": "Cole's voice was muffled. Until Bayu opened the door."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 43.76,
+    "selesai": 46.69,
+    "id": "\"Ada yang memberi tahu mereka di mana kita berada.\"",
+    "en": "\"Somebody's telling them where we are.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 47.53,
+    "selesai": 53.4,
+    "id": "Semua mata tertuju ke Bayu. Zainab berdiri di tengah, sebelum ada yang sempat bergerak.",
+    "en": "Every eye turned to Bayu. Zainab stepped between them, before anyone could move."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 54.08,
+    "selesai": 55.33,
+    "id": "\"Jangan saling menuduh di depan saya.\"",
+    "en": "\"Don't you accuse each other in front of me.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 56.87,
+    "selesai": 57.72,
+    "id": "Tidak ada yang menuduh.",
+    "en": "No one accused him."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 58.88,
+    "selesai": 66.26,
+    "id": "Tapi malam itu, di ruang makan, ada kursi kosong di kiri Bayu. Dan satu lagi di kanannya.",
+    "en": "But that night, in the mess hall, there was an empty chair on Bayu's left. And another on his right."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 67.68,
+    "selesai": 70.99,
+    "id": "Sekar melihatnya, lalu duduk di salah satunya.",
+    "en": "Sekar saw it, and sat down in one of them."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 72.6,
+    "selesai": 78.77,
+    "id": "Di dalam sepatunya masih ada gambar dari Bromo. Semua garisnya mengarah ke Bayu.",
+    "en": "In her shoe was still the drawing from Bromo. Every line in it led to Bayu."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 80.22,
+    "selesai": 81.33,
+    "id": "Rasanya seperti batu.",
+    "en": "It felt like a stone."
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Inggris",
+    "mulai": 43.31,
+    "ucapan": 43.76
+   },
+   {
+    "bahasa": "Hausa",
+    "mulai": 53.63,
+    "ucapan": 54.08
+   }
+  ]
+ }
+}

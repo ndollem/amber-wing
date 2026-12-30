@@ -1,0 +1,48 @@
+{
+ "pembuka": [
+  {
+   "panel": [
+    "B1"
+   ],
+   "mulai": 0.0,
+   "selesai": 25.25
+  },
+  {
+   "panel": [
+    "B2"
+   ],
+   "mulai": 25.95,
+   "selesai": 47.63
+  }
+ ],
+ "penutup": [
+  {
+   "panel": [
+    "B1"
+   ],
+   "mulai": 0.0,
+   "selesai": 22.86
+  },
+  {
+   "panel": [
+    "B2"
+   ],
+   "mulai": 23.96,
+   "selesai": 50.31
+  },
+  {
+   "panel": [
+    "B3"
+   ],
+   "mulai": 50.91,
+   "selesai": 59.17
+  },
+  {
+   "panel": [
+    "B4"
+   ],
+   "mulai": 60.17,
+   "selesai": 85.65
+  }
+ ]
+}

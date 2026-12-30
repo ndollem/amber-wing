@@ -1,0 +1,68 @@
+{
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Hushed and warm, affectionate, soldiers sharing bread. The quoted line is friendly and teasing. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The Amazon, just before dawn. Behind a waterfall, the squadron lay hidden. <short pause> This time they weren't alone. There was a second squadron. Six young pilots, with six gray jets, sharing bread. <short pause> The youngest had painted an amber lamp on his own helmet. Mateo pointed at it. <short pause> \"That little lamp, did you paint it yourself? It's better than ours.\"",
+  "token_masuk": 90,
+  "token_audio": 636,
+  "usd": 0.003861,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003861
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Low and assured. The quoted line is confident. The last sentences turn cold and uneasy. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The boy grinned. <short pause> On the clifftop was an enemy lookout post. Zainab drew the plan of attack in water, on the stone. It dried at once. <short pause> \"No one knows we're here. The five of us, the six of them, and the Directorate.\" <long pause> Outside, the sky above the forest was empty. Not a single bird.",
+  "token_masuk": 85,
+  "token_audio": 542,
+  "usd": 0.003295,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003295
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Simple and heavy, plain words, restrained grief without sobbing. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The post had been empty. The enemy was already waiting, behind the clouds. <short pause> The six young pilots did not come home. <long pause> On the Meridian, what remained were six beds, and half a piece of bread. <short pause> Mateo folded their blankets, one by one. Because someone had to.",
+  "token_masuk": 69,
+  "token_audio": 572,
+  "usd": 0.003466,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003466
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Low and tense. The quoted line is suddenly clear, a hard suspicion held under control. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Behind the glass of the meeting room, Cole was drawing three circles. The typhoon in Japan. The damar fields in Kano. And now, the Amazon. <short pause> Three times, and every time the enemy had been waiting. <short pause> Cole's voice was muffled. Until Bayu opened the door. <short pause> \"Somebody's telling them where we are.\"",
+  "token_masuk": 81,
+  "token_audio": 659,
+  "usd": 0.003994,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.006252
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Short, sharp and tense. The quoted line is a quiet command that shuts the room. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Every eye turned to Bayu. Zainab stepped between them, before anyone could move. <short pause> \"Don't you accuse each other in front of me.\"",
+  "token_masuk": 36,
+  "token_audio": 207,
+  "usd": 0.00126,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00126
+ },
+ "penutup-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet hurt, then a little warmth, then guilt. Low voice, natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "No one accused him. <short pause> But that night, in the mess hall, there was an empty chair on Bayu's left. And another on his right. <short pause> Sekar saw it, and sat down in one of them. <long pause> In her shoe was still the drawing from Bromo. Every line in it led to Bayu. <short pause> It felt like a stone.",
+  "token_masuk": 88,
+  "token_audio": 637,
+  "usd": 0.003866,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003866
+ }
+}

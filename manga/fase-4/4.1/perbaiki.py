@@ -129,11 +129,17 @@ def marsekal_tangan(a):
 def bayu_atas(a):
     """senandung panel 8: Bayu dilihat dari atas: topi bulat, bahu, dan lengan kirinya ke kelopak"""
     f = a.astype(int); lama = gemuk(daerah([(956, 842), (978, 842), (984, 856), (980, 862), (978, 900), (956, 900)]), 2) & (XX < 985); ok = gemuk(lama, 14) & ~gemuk(lama, 1) & (XX < 978) & (YY < 902) & ~daerah([(880, 990), (880, 930), (958, 892), (980, 898), (978, 906), (940, 960)]); b = isi(a, lama, ok, 7); a[lama] = b[lama]
-    CX, CY, W_ = 957., 885., -.62; c_, s_ = np.cos(W_), np.sin(W_); R_ = lambda *q: [(CX + x * c_ - y * s_, CY + x * s_ + y * c_) for x, y in q]; L = lambda x, y, rx, ry: R_(*[(x + rx * np.cos(s), y + ry * np.sin(s)) for s in np.linspace(0, 6.2832, 28)]); G_, J_ = (20, 14, 36), Kuas(a, (930, 840, 996, 912)); K = J_
-    K.isi([(950, 880), (966, 892), (971, 900), (964, 905), (944, 906), (940, 901)], (32, 22, 48)); T_ = R_((1, -12), (9, -13)) + [(977, 866), (984, 860)]   # bayangan yang menyambung, lalu lengan kiri ke kelopak
-    K.garis(T_, G_, 7.6); K.garis(T_[:3], (112, 58, 94), 4.8); K.garis([T_[1], ((T_[1][0] * 2 + T_[2][0]) / 3, (T_[1][1] * 2 + T_[2][1]) / 3)], (250, 164, 44), 4.8); K.garis([(974, 868.4), (977, 866)], (212, 62, 48), 5); K.garis([(978.6, 864.6), (984.6, 859.6)], (142, 86, 58), 5)
-    K.isi(L(-1, 0, 7.6, 14.6), G_); K.isi(L(-1, 0, 5.8, 12.8), (104, 54, 90)); K.isi(L(1, -1, 3.6, 10), (138, 74, 108)); B_ = R_((-1, 11), (5, 14.5), (10, 11)); K.garis(B_, G_, 6.4); K.garis(B_, (100, 52, 86), 3.8); K.garis([B_[2], R_((11.4, 9.6))[0]], (142, 86, 58), 4)
-    K.isi(L(2, 0, 8.8, 8.6), G_); K.isi(L(2, 0, 7, 6.8), (122, 56, 62)); K.isi(L(3.4, -1.2, 4.6, 4.6), (160, 80, 74)); K.garis(R_((1, -6.4), (0, 0), (1, 6.4)), (92, 40, 54), 1.2); K.garis(R_((7, -5.6), (9.4, 0), (7, 5.6)), G_, 3.6); K.garis(R_((8, -3.6), (8.8, -1)), (255, 206, 112), 2.4); K.garis(R_((8.8, 1.4), (8, 3.8)), (255, 206, 112), 2.4); K.jadi(); return a
+    p_ = daerah([(951, 840), (971, 840), (973, 857), (951, 857)]) & (a.astype(int)[..., 0] < 170); yy, xx = np.nonzero(p_); a[yy, xx] = np.clip(b[yy + 22, xx - 30].astype(int) + (6, 2, 2), 0, 255)   # sisa isian di atas bahunya
+    # menghadap mesin (ke kanan): bahu lonjong tegak lurus arah hadapnya, lengan kiri lurus dari ujung bahu ke kelopak
+    CX, CY, W_ = 965., 879., -.30; c_, s_ = np.cos(W_), np.sin(W_); R_ = lambda *q: [(CX + x * c_ - y * s_, CY + x * s_ + y * c_) for x, y in q]; L = lambda x, y, rx, ry: R_(*[(x + rx * np.cos(s), y + ry * np.sin(s)) for s in np.linspace(0, 6.2832, 28)]); G_, K = (20, 14, 36), Kuas(a, (930, 838, 1000, 912)); at = lambda p, q, u: (p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u)
+    K.isi([(957, 874), (970, 893), (971, 901), (964, 905), (944, 906), (940, 901)], (32, 22, 48)); A0, A1 = R_((1.5, -9))[0], (985.4, 858.6)
+    K.garis([A0, A1], G_, 8); K.garis([A0, at(A0, A1, .62)], (112, 58, 94), 5.6); K.garis([at(A0, A1, .16), at(A0, A1, .36)], (250, 164, 44), 5.6); K.garis([at(A0, A1, .60), at(A0, A1, .72)], (212, 62, 48), 5); K.garis([at(A0, A1, .76), A1], (150, 92, 60), 4.2)
+    B_ = R_((1, 10), (7, 10.5)); K.garis(B_, G_, 6.6); K.garis(B_, (92, 48, 80), 4); K.garis([B_[1], R_((9, 9.6))[0]], (150, 92, 60), 3.4)
+    K.isi(L(0, 0, 7.4, 13.4), G_); K.isi(L(0, 0, 5.8, 11.8), (118, 62, 98)); K.isi(L(1.4, 0, 4.0, 10.6), (152, 84, 114)); K.garis(R_((4.2, -8.6), (5.2, -4.6)), (252, 172, 100), 1.8); K.garis(R_((5.2, 4.6), (4.2, 8.6)), (252, 172, 100), 1.8); K.garis(R_((-3.4, -7), (-4.2, 0), (-3.4, 7)), (78, 40, 74), 1.4)
+    K.isi(L(1.8, 0, 6.2, 6.0), G_); K.isi(L(1.8, 0, 4.8, 4.6), (124, 57, 62)); K.isi(L(2.8, -.8, 3.0, 3.0), (164, 84, 76)); K.garis(R_((-2.4, 0), (3.6, 0)), (92, 40, 54), 1.1); K.garis(R_((6.0, -3.2), (7.2, 0), (6.0, 3.2)), (255, 206, 112), 2.2); K.jadi(); return a
+def lantai_senja():
+    """lantai yang boleh berkilau di panel 8: bukan jet, bukan Bayu"""
+    m = gemuk(model('s8', *S8)[1], 7); m |= gemuk(daerah([(950, 862), (988, 850), (990, 866), (976, 898), (952, 898)]), 3); return ~m
 def lencana(polos_saja=False):
     a = buka('lencana-revisi-2'); asal = a.copy(); f = asal.astype(int)
     # --- panel 1: ekor jet di belakang Sekar, inti telanjang dengan kabelnya

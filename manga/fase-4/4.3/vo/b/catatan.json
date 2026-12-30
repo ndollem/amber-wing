@@ -1,0 +1,79 @@
+{
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Vast and still, the silence before a duel. Spare and steady, never sleepy. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Salar de Uyuni. Padang garam, berlapis air tipis. <short pause> Langit di atas. Langit di bawah. <short pause> Di tengahnya, satu jet kecil. Bayu, sendirian.",
+  "token_masuk": 49,
+  "token_audio": 373,
+  "usd": 0.002263,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002263
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Taut and low. The first quoted line is firm and worried, the second calm, almost drawn in. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di cakrawala muncul satu titik. Kapal ramping yang mereka temui di Amazon. Yang terbangnya persis seperti Bayu. <short pause> Mereka menyebutnya Cermin. <short pause> Suara Zainab masuk di radio. <short pause> \"Karam, tunggu kami. Jangan pergi sendirian.\" <short pause> \"Dia juga sendirian, Kapten. Kayaknya memang sengaja.\"",
+  "token_masuk": 85,
+  "token_audio": 514,
+  "usd": 0.003126,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003126
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quick and tense, then baffled. The last three words are slow and equally weighted. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu sudah kehabisan misil. Dan Cermin tepat di atasnya. Kokpit berhadapan dengan kokpit. <short pause> Di leher pilotnya, ada sepotong kain. Merah. Kusam. <short pause> Ia tidak menembak. <short pause> Ia pergi, sambil menggoyangkan sayapnya. Kiri. Kanan. Kiri.",
+  "token_masuk": 83,
+  "token_audio": 478,
+  "usd": 0.00291,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00291
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Restless and desperate, words tumbling. The later quoted line is unbearably kind and soft. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di Meridian, Bayu mondar-mandir di depan skuadronnya. Tangannya tidak bisa diam. <short pause> \"Tiga kali! Cuma aku dan Raka yang tahu itu! Dan kainnya, aku lihat sendiri kainnya!\" <short pause> Mateo memegang kedua bahunya. <short pause> \"Saudaraku... aku juga melihat ayahku di setiap kondor.\" <short pause> Bayu melihat ke arah Cole. Cole memalingkan muka.",
+  "token_masuk": 101,
+  "token_audio": 597,
+  "usd": 0.003632,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003632
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Dark, silent and precise, almost no emotion. The final five words come evenly, one by one, like a light switch. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di ruangan lain, dalam gelap, Marsekal Adiwangsa menonton rekaman duel itu. Sendirian. <short pause> Kiri. Kanan. Kiri. <short pause> Ia memutarnya lagi. <long pause> Tangannya bergerak ke sakelar lampu meja. <short pause> Nyala. Mati. Nyala. Mati. Nyala.",
+  "token_masuk": 76,
+  "token_audio": 573,
+  "usd": 0.003476,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003476
+ },
+ "penutup-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A quiet collapse, then control again. The quoted lines are two polite people lying to each other. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Wajahnya runtuh, tanpa suara. <long pause> Lalu terdengar ketukan di pintu. Ia menghapus wajahnya, memakai topinya, dan berdiri tegak. <short pause> \"Ada yang perlu saya ketahui, Marsekal?\" <short pause> \"Tidak ada, Direktur. Cuma pilot musuh yang pandai.\"",
+  "token_masuk": 73,
+  "token_audio": 452,
+  "usd": 0.002749,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002749
+ },
+ "penutup-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Cold, quiet and exact. Weight on the last two words. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Solheim pergi. <short pause> Marsekal mengambil cap merah, dan menekannya di atas map rekaman itu. Rahasia. <long pause> Tangannya tetap di sana. Terlalu lama.",
+  "token_masuk": 44,
+  "token_audio": 303,
+  "usd": 0.00184,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00184
+ }
+}

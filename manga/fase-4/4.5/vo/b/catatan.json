@@ -1,0 +1,101 @@
+{
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Low and plain, with a small tenderness on the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Penjara militer, di tengah gurun Australia. <short pause> Mereka mengambil lencananya, fotonya, dan kain merahnya. <short pause> Topi dan kacamatanya tidak. Bayu memegangnya dengan dua tangan, dan sipir itu tidak tega.",
+  "token_masuk": 59,
+  "token_audio": 385,
+  "usd": 0.002339,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002339
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Sly, quick and hushed with comic timing. The quoted lines are bossy because she is scared. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bunyi kunci. Yang masuk bukan sipir. Sekar, dengan seragam dapur yang kebesaran, membawa nampan. <short pause> Di bawah tutupnya bukan makanan. Foto, lencana, dan kain merah. <short pause> \"Jangan banyak tanya. Pakai ini, terus jalan yang biasa saja.\" <short pause> \"Jangan kelihatan kayak orang kabur.\"",
+  "token_masuk": 80,
+  "token_audio": 479,
+  "usd": 0.002914,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002914
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Everything slows and stills. Honest and tender. The later quoted lines come fast, holding back tears. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu menerima foto itu. Tapi ia tidak langsung berdiri. <short pause> \"Kenapa kamu nggak bilang soal gambar itu, Kar?\" <short pause> Nampan itu turun, pelan-pelan. <short pause> \"Raka yang minta. Terus Raka nggak ada, dan aku takut kalau kubilang, kamu bakal pergi sendirian.\" <short pause> \"Kamu kan memang begitu orangnya. Maaf, ya.\"",
+  "token_masuk": 92,
+  "token_audio": 539,
+  "usd": 0.00328,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00328
+ },
+ "pembuka-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet warmth, then off and running, quick clipped phrases, a hint of mystery at the end. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu mengikat kain merah itu dengan giginya. Lalu mengulurkan tangan, supaya ditarik berdiri. <short pause> Koridor. Belokan. Pintu besi terakhir. <short pause> Seharusnya terkunci. Tapi pintunya diganjal, dengan sebatang tusuk gigi. <short pause> \"Ini bukan kerjaanku.\" <short pause> Bayu mengambil tusuk gigi itu, dan menyimpannya di saku.",
+  "token_masuk": 93,
+  "token_audio": 535,
+  "usd": 0.003256,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003256
+ },
+ "pembuka-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A warm smile in the dark. The last sentence snaps out suddenly, fast and loud but never yelling. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di ujung lapangan ada hanggar sekolah terbang. Di dalamnya, sebuah pesawat latih kecil. Catnya mengelupas. <short pause> \"Halo, sepupunya Pipit.\" <short pause> Lalu sirene berbunyi!",
+  "token_masuk": 49,
+  "token_audio": 359,
+  "usd": 0.002178,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002178
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Out of breath and relieved, almost laughing, then careful with each object. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole, Mateo, dan Zainab dikirim mengejar mereka. Ketiganya membiarkan mereka lolos. <short pause> Subuh, di sebuah pantai kosong. Sekar menyebar isi tasnya di atas jaket. <short pause> Sepatu anak, cuma sebelah. Kepingan inti dari Norwegia, masih menyala. Dan selembar kertas gosong, dari koper Dokter Leyla.",
+  "token_masuk": 86,
+  "token_audio": 652,
+  "usd": 0.003955,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.00791
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Slow and careful reading at first, then sudden urgent understanding, tightening to the end. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sekar mendekatkan kertas itu ke cahaya. <short pause> \"'Usulan pemakaian senjata Fajar. Sasaran: Andes.'\" <short pause> \"Tanggalnya... Yu, ini besok.\" <short pause> Bayu sudah berdiri. <short pause> \"Skuadron kita dikirim ke Andes. Mateo bilang mau pulang ke rumah ibunya.\"",
+  "token_masuk": 74,
+  "token_audio": 509,
+  "usd": 0.003091,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003091
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Worried and quick. The last quoted line is a crooked little joke, brave and tired. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sekar memegang lengannya. <short pause> \"Kalau kita ke sana, mereka bakal menangkapmu lagi.\" <short pause> Bayu melihat dirinya di kaca kokpit. Topi tua, di pesawat tua. <short pause> \"Ya sudah. Siap gugur lagi.\"",
+  "token_masuk": 60,
+  "token_audio": 335,
+  "usd": 0.00204,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00204
+ },
+ "penutup-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Mischief winning over fear, playful timing, ending with a spark. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Pesawat tua itu tidak akan sanggup menyeberangi samudra. <short pause> Sekar menatap kepingan inti itu. Lalu mesin pesawatnya. Lalu kepingan itu lagi. <short pause> \"Oke. Jangan bilang siapa-siapa aku pernah melakukan ini.\"",
+  "token_masuk": 61,
+  "token_audio": 405,
+  "usd": 0.002461,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002461
+ }
+}

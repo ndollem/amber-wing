@@ -1,0 +1,416 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01",
+   "bagian": "1",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Tanpa pangkat",
+   "emosi": "tenang, sederhana",
+   "gaya": "Calm and plain, stakes set simply, then kind toward an old man. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Dua benih sudah ditanam. Tapi dunia masih takut pada cahaya amber. Belum ada yang memberi tahu mereka. <short pause> Pagi itu, Bayu dan kawan-kawannya menyelinap ke menara siaran Direktorat, di puncak Alpen. <short pause> Marsekal Adiwangsa sekarang di pihak mereka. Ia berdiri di depan mikrofon. Tanpa tongkat. Tanpa topi. Tanpa tanda pangkat.",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 26,
+   "baris": [
+    {
+     "id": "Dua benih sudah ditanam. Tapi dunia masih takut pada cahaya amber. Belum ada yang memberi tahu mereka.",
+     "en": "Two seeds had been planted. But the world still feared the amber light. No one had told them."
+    },
+    {
+     "id": "Pagi itu, Bayu dan kawan-kawannya menyelinap ke menara siaran Direktorat,",
+     "en": "That morning, Bayu and his friends slipped into the Directorate's broadcast tower,"
+    },
+    {
+     "id": "di puncak Alpen.",
+     "en": "high in the Alps."
+    },
+    {
+     "id": "Marsekal Adiwangsa sekarang di pihak mereka. Ia berdiri di depan mikrofon.",
+     "en": "Marshal Adiwangsa was on their side now. He stood before a microphone."
+    },
+    {
+     "id": "Tanpa tongkat. Tanpa topi. Tanpa tanda pangkat.",
+     "en": "No cane. No cap. No insignia of rank."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p02",
+   "bagian": "2",
+   "cutscene": "pembuka",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Nyalakan saja",
+   "emosi": "gugup, jenaka kering",
+   "gaya": "Light and gentle. The answers are dry and honest. Quiet at the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Sekar di kolong meja kontrol. Cuma kakinya yang kelihatan. <short pause> \"Begitu lampu merahnya nyala, seluruh dunia bisa dengar Bapak.\" <short pause> \"Bapak... yakin?\" <short pause> Marsekal merapikan kerahnya. <short pause> \"Tidak. Nyalakan saja, Nak.\" <short pause> Lampu merah itu menyala.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 18,
+   "baris": [
+    {
+     "id": "Sekar di kolong meja kontrol. Cuma kakinya yang kelihatan.",
+     "en": "Sekar was under the control desk. Only her feet were showing."
+    },
+    {
+     "id": "\"Begitu lampu merahnya nyala, seluruh dunia bisa dengar Bapak.\"",
+     "en": "\"Once that red light's on, the whole world can hear you, sir.\""
+    },
+    {
+     "id": "\"Bapak... yakin?\"",
+     "en": "\"Are you... sure?\""
+    },
+    {
+     "id": "Marsekal merapikan kerahnya.",
+     "en": "The Marshal straightened his collar."
+    },
+    {
+     "id": "\"Tidak. Nyalakan saja, Nak.\"",
+     "en": "\"No. Turn it on anyway, my dear.\""
+    },
+    {
+     "id": "Lampu merah itu menyala.",
+     "en": "The red light came on."
+    }
+   ]
+  },
+  {
+   "berkas": "tengah-p01",
+   "bagian": "1",
+   "cutscene": "tengah",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Pengakuan",
+   "emosi": "mendesak, jujur",
+   "gaya": "Plain and urgent, truth after truth, keeping on while danger closes in. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Direktorat mengirim semua jetnya ke menara itu. Marsekal terus bicara. <short pause> Matahari akan meledak, katanya. Cahaya amber yang mereka takuti itu datang untuk melindungi mereka. <short pause> Orang-orang yang mereka tangisi cuma tidur. Direktorat tahu, dan membunuh Dokter Leyla supaya ia diam.",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 23,
+   "baris": [
+    {
+     "id": "Direktorat mengirim semua jetnya ke menara itu. Marsekal terus bicara.",
+     "en": "The Directorate sent every jet it had against the tower. The Marshal kept talking."
+    },
+    {
+     "id": "Matahari akan meledak, katanya. Cahaya amber yang mereka takuti itu datang untuk melindungi mereka.",
+     "en": "The sun was about to erupt, he said. The amber light they feared had come to protect them."
+    },
+    {
+     "id": "Orang-orang yang mereka tangisi cuma tidur.",
+     "en": "The people they mourned were only asleep."
+    },
+    {
+     "id": "Direktorat tahu, dan membunuh Dokter Leyla supaya ia diam.",
+     "en": "The Directorate had known, and had killed Doctor Leyla to keep her quiet."
+    }
+   ]
+  },
+  {
+   "berkas": "tengah-p02a",
+   "bagian": "2",
+   "cutscene": "tengah",
+   "panel": [
+    "B2a"
+   ],
+   "judul": "Namanya Raka",
+   "emosi": "seorang ayah",
+   "gaya": "A father now, not a marshal. Simple, warm and ashamed. Low voice, natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Lalu kertas di tangannya jatuh. Ia bercerita tentang anaknya. <short pause> Anak itu sudah mencoba memberi tahu mereka semua. Marsekal mendengar suaranya, dan menyembunyikannya. <short pause> Ia bercerita tentang lampu teras di rumah mereka, yang dulu berkedip tiga kali, memanggil anak itu pulang.",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 23,
+   "baris": [
+    {
+     "id": "Lalu kertas di tangannya jatuh. Ia bercerita tentang anaknya.",
+     "en": "Then the paper slipped from his hand. He told them about his son."
+    },
+    {
+     "id": "Anak itu sudah mencoba memberi tahu mereka semua. Marsekal mendengar suaranya, dan menyembunyikannya.",
+     "en": "The boy had tried to warn them all. The Marshal had heard his voice, and hidden it."
+    },
+    {
+     "id": "Ia bercerita tentang lampu teras di rumah mereka, yang dulu berkedip tiga kali, memanggil anak itu pulang.",
+     "en": "He told them about the porch light at home, how it used to blink three times, calling the boy in."
+    }
+   ]
+  },
+  {
+   "berkas": "tengah-p02b",
+   "bagian": "2",
+   "cutscene": "tengah",
+   "panel": [
+    "B2b"
+   ],
+   "judul": "Namanya Raka",
+   "emosi": "namanya",
+   "gaya": "Quiet and clear, the name spoken with love. Then slowly, stillness spreading. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Ia cuma minta satu hal. Ingat namanya. Raka. <long pause> Satu per satu, jet Direktorat berhenti menembak.",
+   "jeda_sesudah": 1.2,
+   "kira_kira_detik": 8,
+   "baris": [
+    {
+     "id": "Ia cuma minta satu hal. Ingat namanya. Raka.",
+     "en": "He asked for only one thing. Remember his name. Raka."
+    },
+    {
+     "id": "Satu per satu, jet Direktorat berhenti menembak.",
+     "en": "One by one, the Directorate's jets stopped firing."
+    }
+   ]
+  },
+  {
+   "berkas": "tengah-p03a",
+   "bagian": "3",
+   "cutscene": "tengah",
+   "panel": [
+    "B3a"
+   ],
+   "judul": "Enam puluh persen",
+   "emosi": "berat, berhati-hati",
+   "gaya": "Quiet and wary, plain facts. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Pintu ruang siaran terbuka. Direktur Solheim. Sendirian, masih membawa gelas airnya. <short pause> Direktorat sudah lama menangkap pesan para Penjaga. Tapi mereka tidak pernah yakin membacanya dengan benar.",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 15,
+   "baris": [
+    {
+     "id": "Pintu ruang siaran terbuka. Direktur Solheim. Sendirian, masih membawa gelas airnya.",
+     "en": "The studio door opened. Director Solheim. Alone, still carrying her glass of water."
+    },
+    {
+     "id": "Direktorat sudah lama menangkap pesan para Penjaga.",
+     "en": "The Directorate had received the Keepers' message long ago."
+    },
+    {
+     "id": "Tapi mereka tidak pernah yakin membacanya dengan benar.",
+     "en": "But they had never been sure they had read it right."
+    }
+   ]
+  },
+  {
+   "berkas": "tengah-p03b",
+   "bagian": "3",
+   "cutscene": "tengah",
+   "panel": [
+    "B3b"
+   ],
+   "judul": "Enam puluh persen",
+   "emosi": "lelah, tulus",
+   "gaya": "The quoted lines are worn out and utterly sincere, ending in a real question. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Solheim bicara, dan mikrofon itu masih menyala. <short pause> \"Enam puluh persen yakin. Cuma itu yang kami punya.\" <short pause> \"Orang asing meminta kita menidurkan seluruh umat manusia, dan berjanji membangunkannya.\" <short pause> \"Kalian sendiri akan menjawab apa?\"",
+   "jeda_sesudah": 1.2,
+   "kira_kira_detik": 19,
+   "baris": [
+    {
+     "id": "Solheim bicara, dan mikrofon itu masih menyala.",
+     "en": "Solheim spoke, and the microphone was still on."
+    },
+    {
+     "id": "\"Enam puluh persen yakin. Cuma itu yang kami punya.\"",
+     "en": "\"Sixty percent certain. That was all we had.\""
+    },
+    {
+     "id": "\"Orang asing meminta kita menidurkan seluruh umat manusia, dan berjanji membangunkannya.\"",
+     "en": "\"A stranger asks us to put all of humanity to sleep, and promises to wake us.\""
+    },
+    {
+     "id": "\"Kalian sendiri akan menjawab apa?\"",
+     "en": "\"What would you have answered?\""
+    }
+   ]
+  },
+  {
+   "berkas": "tengah-p04",
+   "bagian": "4",
+   "cutscene": "tengah",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Tanya kami dulu",
+   "emosi": "malu-malu, sederhana",
+   "gaya": "An honest silence first. The quoted lines are shy, simple and without blame. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Tidak ada yang menjawab. Pertanyaan itu adil. <long pause> Lalu suara Bayu masuk, dari jet yang melintas di luar jendela. <short pause> \"Aku nggak tahu, Bu. Mungkin aku juga bakal takut.\" <short pause> \"Tapi harusnya Ibu tanya kami dulu.\"",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 21,
+   "baris": [
+    {
+     "id": "Tidak ada yang menjawab. Pertanyaan itu adil.",
+     "en": "No one answered. It was a fair question."
+    },
+    {
+     "id": "Lalu suara Bayu masuk, dari jet yang melintas di luar jendela.",
+     "en": "Then Bayu's voice came in, from a jet passing outside the window."
+    },
+    {
+     "id": "\"Aku nggak tahu, Bu. Mungkin aku juga bakal takut.\"",
+     "en": "\"I don't know, ma'am. Maybe I'd have been scared, too.\""
+    },
+    {
+     "id": "\"Tapi harusnya Ibu tanya kami dulu.\"",
+     "en": "\"But you should've asked us first.\""
+    }
+   ]
+  },
+  {
+   "berkas": "tengah-p05",
+   "bagian": "5",
+   "cutscene": "tengah",
+   "panel": [
+    "B5"
+   ],
+   "judul": "Gelas yang diminum",
+   "emosi": "kecil, menentukan",
+   "gaya": "Small, quiet and decisive. The quoted line is calm and final. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Solheim memandang gelas itu. Lalu, untuk pertama kalinya, ia meminumnya. Sampai habis. <short pause> Ia memasukkan sebuah kode. Semua saluran yang dulu ia tutup terbuka. Sekarang, siapa pun bisa menjawab. <short pause> \"Kalau begitu, tanyakan.\"",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 19,
+   "baris": [
+    {
+     "id": "Solheim memandang gelas itu. Lalu, untuk pertama kalinya, ia meminumnya. Sampai habis.",
+     "en": "Solheim looked at that glass. Then, for the first time, she drank from it. To the last drop."
+    },
+    {
+     "id": "Ia memasukkan sebuah kode. Semua saluran yang dulu ia tutup terbuka. Sekarang, siapa pun bisa menjawab.",
+     "en": "She entered a code. Every channel she had once shut down came back. Now anyone could answer."
+    },
+    {
+     "id": "\"Kalau begitu, tanyakan.\"",
+     "en": "\"Then ask them.\""
+    }
+   ]
+  },
+  {
+   "berkas": "tengah-p06",
+   "bagian": "6",
+   "cutscene": "tengah",
+   "panel": [
+    "B6"
+   ],
+   "judul": "Siap?",
+   "emosi": "bertanya sungguh-sungguh",
+   "gaya": "Plain and kind, speaking to everyone at once. The last word is a true question. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu menarik napas. <short pause> \"Ini Karam. Aku pernah tidur di dalamnya, delapan puluh enam tahun. Bangunnya nggak sakit.\" <short pause> \"Yang nggak mau, nggak apa-apa. Tapi aku mau tanya ke semuanya... Siap?\"",
+   "jeda_sesudah": 2.2,
+   "kira_kira_detik": 18,
+   "baris": [
+    {
+     "id": "Bayu menarik napas.",
+     "en": "Bayu took a breath."
+    },
+    {
+     "id": "\"Ini Karam. Aku pernah tidur di dalamnya, delapan puluh enam tahun. Bangunnya nggak sakit.\"",
+     "en": "\"This is Karam. I slept in there for eighty-six years. Waking up doesn't hurt.\""
+    },
+    {
+     "id": "\"Yang nggak mau, nggak apa-apa. Tapi aku mau tanya ke semuanya... Siap?\"",
+     "en": "\"If you don't want to, that's all right. But I'm asking every one of you... Ready?\""
+    }
+   ]
+  },
+  {
+   "berkas": "tengah-p07",
+   "bagian": "7",
+   "cutscene": "tengah",
+   "panel": [
+    "B7"
+   ],
+   "judul": "Jawaban",
+   "emosi": "hening, lalu mengembang",
+   "gaya": "Very still at first. The quoted line is simple and warm. Then a slow warm swell, ending even and respectful. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Hening. Panjang sekali. <long pause> Lalu radio berderak. Suara tua, dari sebuah dapur di Andes. Mamá Rosa. <short pause> \"Ya. Aku siap.\" <long pause> Lalu satu lagi. Lalu sepuluh. Lalu semuanya sekaligus, dalam semua bahasa yang pernah ada. <short pause> Ada juga yang menjawab tidak. Suara mereka terdengar sama jelasnya.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 26,
+   "baris": [
+    {
+     "id": "Hening. Panjang sekali.",
+     "en": "Silence. A very long one."
+    },
+    {
+     "id": "Lalu radio berderak. Suara tua, dari sebuah dapur di Andes. Mamá Rosa.",
+     "en": "Then the radio crackled. An old voice, from a kitchen in the Andes. Mamá Rosa."
+    },
+    {
+     "id": "\"Ya. Aku siap.\"",
+     "en": "\"Yes. I'm ready.\""
+    },
+    {
+     "id": "Lalu satu lagi. Lalu sepuluh. Lalu semuanya sekaligus, dalam semua bahasa yang pernah ada.",
+     "en": "Then one more. Then ten. Then all of them at once, in every language there ever was."
+    },
+    {
+     "id": "Ada juga yang menjawab tidak. Suara mereka terdengar sama jelasnya.",
+     "en": "Some answered no. Their voices were heard just as clearly."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p01",
+   "bagian": "1",
+   "cutscene": "penutup",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Dua barisan",
+   "emosi": "hangat yang sama",
+   "gaya": "Peaceful and simple, equal warmth for everyone. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Sore itu, dua barisan orang berjalan ke arah yang berbeda. <short pause> Yang satu pulang, untuk bersiap tidur. Yang lain ke gua-gua di kaki gunung, membawa selimut, lampu, dan bibit tanaman. <short pause> Tidak ada yang melarang. Di persimpangan, mereka berpelukan.",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 24,
+   "baris": [
+    {
+     "id": "Sore itu, dua barisan orang berjalan ke arah yang berbeda.",
+     "en": "That afternoon, two lines of people walked in different directions."
+    },
+    {
+     "id": "Yang satu pulang, untuk bersiap tidur.",
+     "en": "One went home, to get ready to sleep."
+    },
+    {
+     "id": "Yang lain ke gua-gua di kaki gunung, membawa selimut, lampu, dan bibit tanaman.",
+     "en": "The other went to caves at the foot of the mountains, with blankets, lamps, and seedlings."
+    },
+    {
+     "id": "Tidak ada yang melarang. Di persimpangan, mereka berpelukan.",
+     "en": "No one stopped them. At the crossroads, they embraced."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p02",
+   "bagian": "2",
+   "cutscene": "penutup",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Mereka ingat namanya",
+   "emosi": "haru, sederhana",
+   "gaya": "Gentle and slow, discovering it with him. The last sentence is said simply, deeply moved. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu menanam benih ketiga, perisai jetnya, di salju. <short pause> Marsekal berdiri di tepi, memandangi lembah. <short pause> Jauh di bawah, satu jendela berkedip. Tiga kali. <short pause> Lalu jendela lain. Lalu seluruh lembah. <long pause> Mereka ingat namanya.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 20,
+   "baris": [
+    {
+     "id": "Bayu menanam benih ketiga, perisai jetnya, di salju.",
+     "en": "Bayu planted the third seed, his jet's shield, in the snow."
+    },
+    {
+     "id": "Marsekal berdiri di tepi, memandangi lembah.",
+     "en": "The Marshal stood at the edge, looking out over the valley."
+    },
+    {
+     "id": "Jauh di bawah, satu jendela berkedip. Tiga kali.",
+     "en": "Far below, one window blinked. Three times."
+    },
+    {
+     "id": "Lalu jendela lain. Lalu seluruh lembah.",
+     "en": "Then another window. Then the whole valley."
+    },
+    {
+     "id": "Mereka ingat namanya.",
+     "en": "They remembered his name."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "akhir": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 17.01
+   },
+   {
+    "kode": "B2",
+    "mulai": 18.21,
+    "selesai": 46.33
+   },
+   {
+    "kode": "B3",
+    "mulai": 47.73,
+    "selesai": 75.87
+   },
+   {
+    "kode": "B4",
+    "mulai": 77.27,
+    "selesai": 100.4
+   },
+   {
+    "kode": "B5",
+    "mulai": 101.5,
+    "selesai": 122.46
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.24,
+    "selesai": 7.36,
+    "id": "Cahaya itu lewat. Lalu berhenti, dan menunggu. Seperti dulu.",
+    "en": "The light passed him by. Then it stopped, and waited. As it always had."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 8.26,
+    "selesai": 11.83,
+    "id": "Napas Bayu cepat. Lalu pelan.",
+    "en": "Bayu's breath came fast. Then slow."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 12.77,
+    "selesai": 13.27,
+    "id": "\"Belum.\"",
+    "en": "\"Not yet.\""
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 14.4,
+    "selesai": 16.72,
+    "id": "\"Masih ada yang harus kutemani jaga.\"",
+    "en": "\"There's someone I should keep watch with.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 18.38,
+    "selesai": 23.5,
+    "id": "Pipit tidak punya mesin lagi. Cahaya itu yang mengangkatnya.",
+    "en": "The Pipit had no engine left. It was the light that lifted it."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 24.41,
+    "selesai": 27.46,
+    "id": "Melewati langit madu, sampai ke puncak payung.",
+    "en": "Past the honey sky, to the top of the umbrella."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 28.61,
+    "selesai": 32.95,
+    "id": "Di sana, Cole menoleh. Topi rajutnya miring.",
+    "en": "There, Cole turned his head. His knitted cap was crooked."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 33.63,
+    "selesai": 37.45,
+    "id": "Ia mengumpat, tertawa, dan menangis, sekaligus.",
+    "en": "He was cursing, laughing, and crying, all at once."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 38.37,
+    "selesai": 41.79,
+    "id": "Tidak terdengar apa-apa. Di sana tidak ada udara.",
+    "en": "Not a sound could be heard. There was no air up there."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 42.82,
+    "selesai": 46.28,
+    "id": "Bayu mengetuk kaca kokpitnya. Tiga kali.",
+    "en": "Bayu knocked on the glass of his cockpit. Three times."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 47.73,
+    "selesai": 50.42,
+    "id": "Lama sekali kemudian.",
+    "en": "A very long time later."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 51.28,
+    "selesai": 56.29,
+    "id": "Bumi abu-abu. Lalu cokelat. Lalu hijau.",
+    "en": "The earth was gray. Then brown. Then green."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 57.33,
+    "selesai": 62.6,
+    "id": "Titik-titik emas padam, satu per satu. Orang-orang bangun.",
+    "en": "Golden points went out, one by one. People were waking."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 63.37,
+    "selesai": 67.89,
+    "id": "Di sebuah pantai, seorang perempuan menengadah, dengan lengan setengah melingkar.",
+    "en": "On a beach, a woman looked up, her arms half circled."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 68.38,
+    "selesai": 73.84,
+    "id": "Di puncak langit, sebuah titik berkedip. Tiga kali.",
+    "en": "At the top of the sky, a point of light blinked. Three times."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 74.47,
+    "selesai": 75.46,
+    "id": "Ia mengangkat tangannya.",
+    "en": "She raised her hand."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 77.5,
+    "selesai": 84.17,
+    "id": "Lalu dua titik itu bergerak. Meninggalkan bumi, yang sudah tidak membutuhkan mereka.",
+    "en": "Then the two lights began to move. Leaving behind an earth that no longer needed them."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 85.16,
+    "selesai": 90.62,
+    "id": "Dunia lain. Malam. Badai. Dua bulan di langit.",
+    "en": "Another world. Night. A storm. Two moons in the sky."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 91.57,
+    "selesai": 96.64,
+    "id": "Sebuah perahu asing sedang tenggelam. Ada nyanyian, dalam bahasa yang tidak kita kenal.",
+    "en": "A strange boat was sinking. There was singing, in a language we do not know."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 97.69,
+    "selesai": 100.27,
+    "id": "Dan satu sosok kecil, ketakutan.",
+    "en": "And one small figure, afraid."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 101.5,
+    "selesai": 108.23,
+    "id": "Kali ini, kita yang melihatnya dari bawah air. Kita yang bercahaya.",
+    "en": "This time, we are the ones who see it from beneath the water. We are the ones who glow."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 108.83,
+    "selesai": 115.74,
+    "id": "Tangan yang terulur itu bening keemasan. Di pergelangannya, terikat sehelai benang merah.",
+    "en": "The hand that reaches out is clear and golden. Around its wrist is a single red thread."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 116.44,
+    "selesai": 122.44,
+    "id": "Sebuah cincin muncul di sekeliling anak itu, dan mengecil. Pelan. Sopan.",
+    "en": "A ring appears around the child, and begins to shrink. Slowly. Politely."
+   }
+  ],
+  "alat": []
+ }
+}

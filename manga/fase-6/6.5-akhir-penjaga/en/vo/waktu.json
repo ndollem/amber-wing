@@ -1,0 +1,39 @@
+{
+ "akhir": [
+  {
+   "panel": [
+    "B1"
+   ],
+   "mulai": 0.0,
+   "selesai": 17.01
+  },
+  {
+   "panel": [
+    "B2"
+   ],
+   "mulai": 18.21,
+   "selesai": 46.33
+  },
+  {
+   "panel": [
+    "B3"
+   ],
+   "mulai": 47.73,
+   "selesai": 75.87
+  },
+  {
+   "panel": [
+    "B4"
+   ],
+   "mulai": 77.27,
+   "selesai": 100.4
+  },
+  {
+   "panel": [
+    "B5"
+   ],
+   "mulai": 101.5,
+   "selesai": 122.46
+  }
+ ]
+}

@@ -1,0 +1,1036 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 25.21
+   },
+   {
+    "kode": "B2",
+    "mulai": 26.71,
+    "selesai": 47.41
+   },
+   {
+    "kode": "B3",
+    "mulai": 48.81,
+    "selesai": 70.42
+   },
+   {
+    "kode": "B4",
+    "mulai": 71.22,
+    "selesai": 85.8
+   },
+   {
+    "kode": "B5a",
+    "mulai": 86.6,
+    "selesai": 100.42
+   },
+   {
+    "kode": "B5b",
+    "mulai": 101.22,
+    "selesai": 118.33
+   },
+   {
+    "kode": "B6",
+    "mulai": 119.53,
+    "selesai": 139.48
+   },
+   {
+    "kode": "B7",
+    "mulai": 140.58,
+    "selesai": 164.98
+   },
+   {
+    "kode": "B8",
+    "mulai": 165.98,
+    "selesai": 180.93
+   },
+   {
+    "kode": "B9a",
+    "mulai": 182.33,
+    "selesai": 195.21
+   },
+   {
+    "kode": "B9b",
+    "mulai": 195.91,
+    "selesai": 209.91
+   },
+   {
+    "kode": "B10a",
+    "mulai": 210.91,
+    "selesai": 225.05
+   },
+   {
+    "kode": "B10b",
+    "mulai": 225.85,
+    "selesai": 241.4
+   },
+   {
+    "kode": "B11",
+    "mulai": 242.6,
+    "selesai": 258.94
+   },
+   {
+    "kode": "B12",
+    "mulai": 260.04,
+    "selesai": 273.22
+   },
+   {
+    "kode": "B13",
+    "mulai": 274.22,
+    "selesai": 300.22
+   },
+   {
+    "kode": "B14",
+    "mulai": 302.22,
+    "selesai": 311.36
+   },
+   {
+    "kode": "B15",
+    "mulai": 312.66,
+    "selesai": 332.81
+   },
+   {
+    "kode": "B16",
+    "mulai": 334.01,
+    "selesai": 350.1
+   },
+   {
+    "kode": "B17",
+    "mulai": 351.4,
+    "selesai": 370.29
+   },
+   {
+    "kode": "B18",
+    "mulai": 371.69,
+    "selesai": 397.62
+   },
+   {
+    "kode": "B19",
+    "mulai": 399.62,
+    "selesai": 418.51
+   },
+   {
+    "kode": "B20a",
+    "mulai": 420.11,
+    "selesai": 436.89
+   },
+   {
+    "kode": "B20b",
+    "mulai": 438.09,
+    "selesai": 452.52
+   },
+   {
+    "kode": "B21",
+    "mulai": 453.42,
+    "selesai": 465.35
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 3.6,
+    "id": "Malam itu, di geladak, orang-orang masih berpesta.",
+    "en": "That night, up on the deck, people were still celebrating."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 4.68,
+    "selesai": 9.22,
+    "id": "Bayu berlari turun ke hanggar bawah. Ia harus memberi tahu seseorang soal cincin di matahari itu.",
+    "en": "Bayu ran down to the lower hangar. He had to tell someone about the ring around the sun."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 10.69,
+    "selesai": 18.19,
+    "id": "Lalu ia berhenti. Di bawah satu lampu tergeletak bangkai Cermin, yang baru diangkat dari laut.",
+    "en": "Then he stopped. Under a single lamp lay the wreck of the Mirror, just lifted from the sea."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 20.22,
+    "selesai": 25.0,
+    "id": "Dari dalamnya, terdengar ketukan. Lemah. Tiga kali.",
+    "en": "From inside came a knocking. Weak. Three times."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 26.92,
+    "selesai": 31.04,
+    "id": "Kokpit itu terbuka, seperti kelopak.",
+    "en": "The cockpit opened, like petals."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 31.92,
+    "selesai": 35.57,
+    "id": "Di dalamnya ada seseorang, dengan visor yang retak.",
+    "en": "Inside was someone, their visor cracked."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 36.32,
+    "selesai": 39.72,
+    "id": "Di lehernya, separuh syal merah.",
+    "en": "Around their neck, half of a red scarf."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 40.59,
+    "selesai": 43.67,
+    "id": "Bayu melihat kain di pergelangannya sendiri.",
+    "en": "Bayu looked at the cloth on his own wrist."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 44.78,
+    "selesai": 47.39,
+    "id": "Sobekannya cocok.",
+    "en": "The torn edges matched."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 49.08,
+    "selesai": 52.17,
+    "id": "Dengan tangan gemetar, ia mengangkat visor itu.",
+    "en": "With shaking hands, he lifted the visor."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 53.12,
+    "selesai": 53.69,
+    "id": "Raka.",
+    "en": "Raka."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 54.82,
+    "selesai": 59.35,
+    "id": "Lebih kurus. Pucat. Ada darah di sudut mulutnya.",
+    "en": "Thinner. Pale. There was blood at the corner of his mouth."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 60.09,
+    "selesai": 62.85,
+    "id": "Ia melihat topi dan kacamata tua itu, dan tersenyum.",
+    "en": "He saw the old hat and goggles, and he smiled."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 63.71,
+    "selesai": 68.47,
+    "id": "\"Nah... akhirnya. Aku memanggilmu berbulan-bulan, Karam.\"",
+    "en": "\"There you are... finally. I've been calling you for months, Karam.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 69.13,
+    "selesai": 70.39,
+    "id": "\"Kenapa kamu nggak pernah jawab?\"",
+    "en": "\"Why didn't you ever answer?\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 71.48,
+    "selesai": 75.82,
+    "id": "Lutut Bayu menyerah. Ia menekan luka Raka dengan kedua tangannya.",
+    "en": "Bayu's knees gave way. He pressed both hands against Raka's wound."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 76.53,
+    "selesai": 81.06,
+    "id": "\"Aku nggak dengar. Ka, aku nggak dengar apa-apa, cuma suara kresek-kresek...\"",
+    "en": "\"I couldn't hear. Raka, I couldn't hear anything, just static...\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 82.43,
+    "selesai": 85.49,
+    "id": "\"Itu kamu? Dari dulu itu kamu?\"",
+    "en": "\"That was you? All this time, that was you?\""
+   },
+   {
+    "panel": [
+     "B5a"
+    ],
+    "mulai": 86.83,
+    "selesai": 89.86,
+    "id": "Di ambang pintu, dua gelas jatuh dan pecah. Sekar.",
+    "en": "In the doorway, two glasses fell and broke. Sekar."
+   },
+   {
+    "panel": [
+     "B5a"
+    ],
+    "mulai": 90.48,
+    "selesai": 94.85,
+    "id": "Ia menarik kabel dari bangkai itu, dan mencocokkan sinyalnya dengan arsip radio Meridian.",
+    "en": "She ran a cable from the wreck, and matched its signal against the Meridian's radio archive."
+   },
+   {
+    "panel": [
+     "B5a"
+    ],
+    "mulai": 95.42,
+    "selesai": 100.4,
+    "id": "Semua panggilan itu ada di sana. Ratusan. Dicap merah. Rahasia.",
+    "en": "Every call was there. Hundreds of them. Stamped in red. Classified."
+   },
+   {
+    "panel": [
+     "B5b"
+    ],
+    "mulai": 101.37,
+    "selesai": 106.07,
+    "id": "Ia memutar satu. Derau itu tersibak, dan terdengar suara Raka.",
+    "en": "She played one. The static parted, and there was Raka's voice."
+   },
+   {
+    "panel": [
+     "B5b"
+    ],
+    "mulai": 107.36,
+    "selesai": 110.92,
+    "id": "\"Karam, ini aku! Aku hidup! Jangan tembak dulu, ya, dengarkan!\"",
+    "en": "\"Karam, it's me! I'm alive! Don't shoot, okay? Just listen!\""
+   },
+   {
+    "panel": [
+     "B5b"
+    ],
+    "mulai": 112.03,
+    "selesai": 113.2,
+    "id": "Sekar menutup mulutnya.",
+    "en": "Sekar covered her mouth."
+   },
+   {
+    "panel": [
+     "B5b"
+    ],
+    "mulai": 114.06,
+    "selesai": 118.28,
+    "id": "\"Kita yang menutup sinyalnya. Bukan mereka. Orang-orang kita sendiri.\"",
+    "en": "\"We blocked the signal. It wasn't them. It was our own people.\""
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 119.53,
+    "selesai": 122.27,
+    "id": "Cole, Hana, dan Zainab sudah berdiri di belakang mereka.",
+    "en": "Cole, Hana, and Zainab were standing behind them now."
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 123.1,
+    "selesai": 125.92,
+    "id": "Raka memegang baju Bayu. Tergesa.",
+    "en": "Raka clutched Bayu's shirt. There was no time."
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 126.65,
+    "selesai": 131.29,
+    "id": "\"Dengar, waktuku sedikit. Damar itu bukan senjata. Itu selimut.\"",
+    "en": "\"Listen, I don't have long. Damar isn't a weapon. It's a blanket.\""
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 132.11,
+    "selesai": 136.99,
+    "id": "\"Semua orang di dalamnya cuma tidur. Gilang tidur, Yu. Ibunya juga.\"",
+    "en": "\"Everyone inside is only sleeping. Gilang's asleep, Bayu. So is his mom.\""
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 137.8,
+    "selesai": 139.45,
+    "id": "Zainab tidak bergerak sama sekali.",
+    "en": "Zainab did not move at all."
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 140.92,
+    "selesai": 142.34,
+    "id": "Raka menunjuk ke atas.",
+    "en": "Raka pointed upward."
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 143.16,
+    "selesai": 150.12,
+    "id": "\"Mataharinya mau meledak. Langit kita yang dulu, yang warnanya kayak madu itu, itu payung mereka.\"",
+    "en": "\"The sun's about to erupt. Our old sky, the honey-colored one, that was their umbrella.\""
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 151.57,
+    "selesai": 155.54,
+    "id": "\"Mereka memayungi kita, sambil menyelimuti kita satu-satu.\"",
+    "en": "\"They were holding it over us, while they tucked us in one by one.\""
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 157.26,
+    "selesai": 161.95,
+    "id": "Bayu menoleh ke palka yang terbuka. Langit malam itu bersih sekali.",
+    "en": "Bayu turned to the open hatch. The night sky was perfectly clear."
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 163.13,
+    "selesai": 164.86,
+    "id": "Tidak ada lagi yang memayungi.",
+    "en": "Nothing was sheltering them anymore."
+   },
+   {
+    "panel": [
+     "B8"
+    ],
+    "mulai": 165.98,
+    "selesai": 167.12,
+    "id": "Hana berbisik.",
+    "en": "Hana whispered."
+   },
+   {
+    "panel": [
+     "B8"
+    ],
+    "mulai": 167.77,
+    "selesai": 168.43,
+    "id": "\"Kalau begitu, cincinnya...\"",
+    "en": "\"Then the ring...\""
+   },
+   {
+    "panel": [
+     "B8"
+    ],
+    "mulai": 169.37,
+    "selesai": 170.53,
+    "id": "Raka menatap Bayu.",
+    "en": "Raka looked at Bayu."
+   },
+   {
+    "panel": [
+     "B8"
+    ],
+    "mulai": 171.6,
+    "selesai": 176.76,
+    "id": "\"Cuma orang yang pernah tidur di dalamnya yang bisa lihat. Kamu pernah, Yu. Waktu kecil.\"",
+    "en": "\"Only people who've slept inside can see it. You have, Bayu. When you were little.\""
+   },
+   {
+    "panel": [
+     "B8"
+    ],
+    "mulai": 177.85,
+    "selesai": 180.91,
+    "id": "\"Itu satu-satunya kata yang mereka punya. Artinya, 'Siap?'\"",
+    "en": "\"It's the only word they have. It means, 'Ready?'\""
+   },
+   {
+    "panel": [
+     "B9a"
+    ],
+    "mulai": 182.48,
+    "selesai": 184.28,
+    "id": "Ia tersenyum, lemah.",
+    "en": "He smiled, faintly."
+   },
+   {
+    "panel": [
+     "B9a"
+    ],
+    "mulai": 185.62,
+    "selesai": 189.88,
+    "id": "\"Makanya mereka mengejarmu terus. Cuma kamu yang bisa mereka ajak bicara.\"",
+    "en": "\"That's why they kept coming after you. You're the only one they can talk to.\""
+   },
+   {
+    "panel": [
+     "B9a"
+    ],
+    "mulai": 191.32,
+    "selesai": 195.18,
+    "id": "\"Mereka menjagamu dari jauh, lho. Dari kamu masih kecil.\"",
+    "en": "\"They've been watching over you, you know. Ever since you were little.\""
+   },
+   {
+    "panel": [
+     "B9b"
+    ],
+    "mulai": 196.15,
+    "selesai": 201.6,
+    "id": "Dunia menyebut mereka Kolektor. Raka menyebut mereka Penjaga.",
+    "en": "The world called them the Collectors. Raka called them the Keepers."
+   },
+   {
+    "panel": [
+     "B9b"
+    ],
+    "mulai": 202.4,
+    "selesai": 209.88,
+    "id": "Merekalah yang membangunkannya, sesudah malam di akademi itu, dan memberinya kapal untuk memanggil Bayu.",
+    "en": "They were the ones who woke him, after that night at the academy, and gave him a ship, so he could call out to Bayu."
+   },
+   {
+    "panel": [
+     "B10a"
+    ],
+    "mulai": 211.11,
+    "selesai": 215.15,
+    "id": "Sesaat sebelum pesawatnya dihantam misil, Dokter Leyla sempat bicara di radio.",
+    "en": "Moments before the missile hit her plane, Doctor Leyla had spoken over the radio."
+   },
+   {
+    "panel": [
+     "B10a"
+    ],
+    "mulai": 215.15,
+    "selesai": 217.86,
+    "id": "Tentang cincin itu. Sekar memutar rekamannya.",
+    "en": "About the ring. Sekar played the recording."
+   },
+   {
+    "panel": [
+     "B10a"
+    ],
+    "mulai": 218.7,
+    "selesai": 220.81,
+    "id": "\"Bu bir soru. Bu bir soru!\"",
+    "en": "\"Bu bir soru. Bu bir soru!\""
+   },
+   {
+    "panel": [
+     "B10a"
+    ],
+    "mulai": 221.79,
+    "selesai": 224.98,
+    "id": "Waktu itu, alat penerjemah mengartikannya, \"itu masalah\".",
+    "en": "That day, the translator had turned it into \"It's a problem.\""
+   },
+   {
+    "panel": [
+     "B10b"
+    ],
+    "mulai": 225.85,
+    "selesai": 230.71,
+    "id": "Kali ini Sekar mematikan alat itu, dan membuka kamus.",
+    "en": "This time Sekar switched it off, and opened a dictionary."
+   },
+   {
+    "panel": [
+     "B10b"
+    ],
+    "mulai": 231.71,
+    "selesai": 236.96,
+    "id": "\"Sorun itu masalah. Soru itu... pertanyaan.\"",
+    "en": "\"Sorun means problem. Soru means... question.\""
+   },
+   {
+    "panel": [
+     "B10b"
+    ],
+    "mulai": 237.95,
+    "selesai": 241.36,
+    "id": "\"'Itu sebuah pertanyaan.' Dia bilang itu sebuah pertanyaan.\"",
+    "en": "\"'It's a question.' She was telling us it's a question.\""
+   },
+   {
+    "panel": [
+     "B11"
+    ],
+    "mulai": 242.81,
+    "selesai": 248.2,
+    "id": "Ibu kota. Fjord. Lumbung, dengan belasan cincin.",
+    "en": "The capital. The fjord. The Granary, with its dozen rings."
+   },
+   {
+    "panel": [
+     "B11"
+    ],
+    "mulai": 249.09,
+    "selesai": 254.56,
+    "id": "Setiap kali, Bayu menghindar. Dan setiap kali, kapal itu mundur.",
+    "en": "Every time, Bayu had dodged. And every time, the ship had drawn back."
+   },
+   {
+    "panel": [
+     "B11"
+    ],
+    "mulai": 255.5,
+    "selesai": 256.27,
+    "id": "\"Aku jawab 'nggak'.\"",
+    "en": "\"I said no.\""
+   },
+   {
+    "panel": [
+     "B11"
+    ],
+    "mulai": 256.98,
+    "selesai": 258.89,
+    "id": "\"Setiap kali mereka tanya, aku jawab 'nggak'.\"",
+    "en": "\"Every time they asked, I said no.\""
+   },
+   {
+    "panel": [
+     "B12"
+    ],
+    "mulai": 260.33,
+    "selesai": 261.32,
+    "id": "Raka menggenggam tangannya.",
+    "en": "Raka took his hand."
+   },
+   {
+    "panel": [
+     "B12"
+    ],
+    "mulai": 262.16,
+    "selesai": 265.11,
+    "id": "\"Mereka menghormati itu. Makanya mereka selalu mundur.\"",
+    "en": "\"They respected that. It's why they always backed off.\""
+   },
+   {
+    "panel": [
+     "B12"
+    ],
+    "mulai": 265.97,
+    "selesai": 268.74,
+    "id": "\"Tapi yang lain nggak bisa dengar pertanyaannya.\"",
+    "en": "\"But nobody else could hear the question.\""
+   },
+   {
+    "panel": [
+     "B12"
+    ],
+    "mulai": 269.67,
+    "selesai": 273.13,
+    "id": "\"Mereka kira diam itu artinya iya. Itu salah mereka.\"",
+    "en": "\"They thought silence meant yes. That part's on them.\""
+   },
+   {
+    "panel": [
+     "B13"
+    ],
+    "mulai": 274.22,
+    "selesai": 276.9,
+    "id": "Cole mundur, sampai punggungnya menabrak dinding.",
+    "en": "Cole backed away until he hit the wall."
+   },
+   {
+    "panel": [
+     "B13"
+    ],
+    "mulai": 277.95,
+    "selesai": 282.92,
+    "id": "\"Lumbung itu. Yang di ngarai. Di dalamnya ada apa?\"",
+    "en": "\"The Granary. The one at the canyon. What was in it?\""
+   },
+   {
+    "panel": [
+     "B13"
+    ],
+    "mulai": 283.98,
+    "selesai": 291.07,
+    "id": "Sekar mengeluarkan sebuah sepatu anak dari tasnya, dan menaruhnya di lantai. Cuma sebelah.",
+    "en": "Sekar took a child's shoe from her bag, and set it on the floor. Just one."
+   },
+   {
+    "panel": [
+     "B13"
+    ],
+    "mulai": 291.98,
+    "selesai": 295.99,
+    "id": "Raka menutup mata. Ia tidak sanggup berbohong.",
+    "en": "Raka closed his eyes. He couldn't bring himself to lie."
+   },
+   {
+    "panel": [
+     "B13"
+    ],
+    "mulai": 297.02,
+    "selesai": 300.2,
+    "id": "\"Empat puluh satu ribu orang.\"",
+    "en": "\"Forty-one thousand people.\""
+   },
+   {
+    "panel": [
+     "B14"
+    ],
+    "mulai": 302.38,
+    "selesai": 304.85,
+    "id": "Topi rajut Mateo jatuh dari tangan Cole.",
+    "en": "Mateo's knitted cap fell from Cole's hand."
+   },
+   {
+    "panel": [
+     "B14"
+    ],
+    "mulai": 305.5,
+    "selesai": 309.82,
+    "id": "Zainab berjalan keluar. Langkahnya teratur, sampai ke pintu.",
+    "en": "Zainab walked out. Her steps were steady, all the way to the door."
+   },
+   {
+    "panel": [
+     "B14"
+    ],
+    "mulai": 310.51,
+    "selesai": 311.15,
+    "id": "Lalu ia berlari.",
+    "en": "Then she ran."
+   },
+   {
+    "panel": [
+     "B15"
+    ],
+    "mulai": 312.84,
+    "selesai": 315.15,
+    "id": "Bunyi tongkat. Cepat. Tidak beraturan.",
+    "en": "The sound of a cane. Fast. Uneven."
+   },
+   {
+    "panel": [
+     "B15"
+    ],
+    "mulai": 316.14,
+    "selesai": 322.56,
+    "id": "Marsekal Adiwangsa di ambang pintu. Ia melihat siapa yang terbaring di sana, dan tongkatnya jatuh.",
+    "en": "Marshal Adiwangsa stood in the doorway. He saw who was lying there, and his cane fell."
+   },
+   {
+    "panel": [
+     "B15"
+    ],
+    "mulai": 323.46,
+    "selesai": 324.55,
+    "id": "Bayu berdiri.",
+    "en": "Bayu rose to his feet."
+   },
+   {
+    "panel": [
+     "B15"
+    ],
+    "mulai": 325.03,
+    "selesai": 327.55,
+    "id": "\"Marsekal tahu! Sejak Uyuni Marsekal sudah tahu!\"",
+    "en": "\"You knew! You've known since Uyuni!\""
+   },
+   {
+    "panel": [
+     "B15"
+    ],
+    "mulai": 328.39,
+    "selesai": 332.13,
+    "id": "\"Marsekal suruh aku... 'yang cepat'. Itu ANAK Marsekal!\"",
+    "en": "\"You told me to 'make it quick'. That was your SON!\""
+   },
+   {
+    "panel": [
+     "B16"
+    ],
+    "mulai": 334.28,
+    "selesai": 338.55,
+    "id": "Marsekal tidak membela diri. Ia berlutut, di lantai yang basah.",
+    "en": "The Marshal did not defend himself. He knelt on the wet floor."
+   },
+   {
+    "panel": [
+     "B16"
+    ],
+    "mulai": 339.29,
+    "selesai": 342.49,
+    "id": "Tangannya terulur, tapi tidak berani menyentuh.",
+    "en": "He reached out his hand, but didn't dare to touch."
+   },
+   {
+    "panel": [
+     "B16"
+    ],
+    "mulai": 344.1,
+    "selesai": 345.73,
+    "id": "Mata Raka mencari-cari.",
+    "en": "Raka's eyes were searching."
+   },
+   {
+    "panel": [
+     "B16"
+    ],
+    "mulai": 346.57,
+    "selesai": 350.06,
+    "id": "\"Ayah? Itu Ayah, ya? Gelap banget di sini.\"",
+    "en": "\"Dad? Is that you? It's so dark in here.\""
+   },
+   {
+    "panel": [
+     "B17"
+    ],
+    "mulai": 351.55,
+    "selesai": 357.24,
+    "id": "Di atas mereka tergantung satu lampu. Marsekal meraih rantainya.",
+    "en": "Above them hung a single lamp. The Marshal reached for its chain."
+   },
+   {
+    "panel": [
+     "B17"
+    ],
+    "mulai": 358.27,
+    "selesai": 365.96,
+    "id": "Mati. Nyala. Mati. Nyala. Mati. Nyala.",
+    "en": "Off. On. Off. On. Off. On."
+   },
+   {
+    "panel": [
+     "B17"
+    ],
+    "mulai": 367.26,
+    "selesai": 370.21,
+    "id": "\"Ayah di sini, Nak. Ayo pulang.\"",
+    "en": "\"I'm here, son. Come on home.\""
+   },
+   {
+    "panel": [
+     "B18"
+    ],
+    "mulai": 371.69,
+    "selesai": 376.36,
+    "id": "Raka tersenyum lebar, seperti anak yang dipanggil dari halaman.",
+    "en": "Raka smiled wide, like a child being called in from the yard."
+   },
+   {
+    "panel": [
+     "B18"
+    ],
+    "mulai": 377.47,
+    "selesai": 381.04,
+    "id": "Ia menemukan lencana di dada Bayu, dan menepuknya dua kali.",
+    "en": "He found the badge on Bayu's chest, and patted it twice."
+   },
+   {
+    "panel": [
+     "B18"
+    ],
+    "mulai": 382.16,
+    "selesai": 384.32,
+    "id": "\"Pinjamannya... kuperpanjang, ya.\"",
+    "en": "\"I'm extending that loan... all right?\""
+   },
+   {
+    "panel": [
+     "B18"
+    ],
+    "mulai": 385.26,
+    "selesai": 390.34,
+    "id": "\"Tanya mereka, Yu. Kali ini tanya baik-baik. Sampai semuanya dengar.\"",
+    "en": "\"Ask them, Bayu. Properly, this time. Until everyone hears it.\""
+   },
+   {
+    "panel": [
+     "B18"
+    ],
+    "mulai": 391.37,
+    "selesai": 392.38,
+    "id": "Tangannya terlepas.",
+    "en": "His hand slipped away."
+   },
+   {
+    "panel": [
+     "B18"
+    ],
+    "mulai": 393.41,
+    "selesai": 397.57,
+    "id": "Di geladak, kembang api terakhir meletus. Orang-orang bersorak.",
+    "en": "Up on the deck, the last firework burst. People cheered."
+   },
+   {
+    "panel": [
+     "B19"
+    ],
+    "mulai": 399.86,
+    "selesai": 406.49,
+    "id": "Bayu melepas kain merah dari pergelangannya, dan menyambungnya dengan kain di leher Raka.",
+    "en": "Bayu untied the red cloth from his wrist, and joined it to the one around Raka's neck."
+   },
+   {
+    "panel": [
+     "B19"
+    ],
+    "mulai": 407.3,
+    "selesai": 409.52,
+    "id": "Sobekan bertemu sobekan.",
+    "en": "Torn edge to torn edge."
+   },
+   {
+    "panel": [
+     "B19"
+    ],
+    "mulai": 410.54,
+    "selesai": 414.75,
+    "id": "Sehelai benangnya tertinggal di pergelangan tangannya. Ia membiarkannya di sana.",
+    "en": "A single thread stayed behind on his wrist. He let it be."
+   },
+   {
+    "panel": [
+     "B19"
+    ],
+    "mulai": 415.69,
+    "selesai": 418.49,
+    "id": "Lama sekali, tidak ada yang bicara.",
+    "en": "For a very long time, no one spoke."
+   },
+   {
+    "panel": [
+     "B20a"
+    ],
+    "mulai": 420.28,
+    "selesai": 425.8,
+    "id": "Sekar menghapus wajahnya, lalu menatap layar. Karena harus ada yang melakukannya.",
+    "en": "Sekar wiped her face, and turned to the screen. Because someone had to."
+   },
+   {
+    "panel": [
+     "B20a"
+    ],
+    "mulai": 427.07,
+    "selesai": 431.79,
+    "id": "Kapal utama itu masih melayang di atas sana. Gelap, tapi utuh.",
+    "en": "The main ship was still drifting up there. Dark, but whole."
+   },
+   {
+    "panel": [
+     "B20a"
+    ],
+    "mulai": 433.11,
+    "selesai": 436.85,
+    "id": "Di dalam dindingnya, jutaan orang masih tidur.",
+    "en": "Inside its walls, millions of people were still asleep."
+   },
+   {
+    "panel": [
+     "B20b"
+    ],
+    "mulai": 438.38,
+    "selesai": 443.81,
+    "id": "\"Sembilan belas hari. Menurut catatan mereka, mataharinya meledak sembilan belas hari lagi.\"",
+    "en": "\"Nineteen days. According to their records, the sun goes in nineteen days.\""
+   },
+   {
+    "panel": [
+     "B20b"
+    ],
+    "mulai": 445.44,
+    "selesai": 448.67,
+    "id": "\"Lima teknologi damar di jetmu itu bukan mesin, Yu.\"",
+    "en": "\"The five pieces of damar in your jet aren't machines, Bayu.\""
+   },
+   {
+    "panel": [
+     "B20b"
+    ],
+    "mulai": 449.59,
+    "selesai": 452.5,
+    "id": "\"Itu benih. Payungnya bisa ditanam lagi.\"",
+    "en": "\"They're seeds. We can grow the umbrella back.\""
+   },
+   {
+    "panel": [
+     "B21"
+    ],
+    "mulai": 453.42,
+    "selesai": 457.04,
+    "id": "Bayu bangkit, dan menarik kacamatanya kembali ke tempatnya.",
+    "en": "Bayu got up, and pulled his goggles back into place."
+   },
+   {
+    "panel": [
+     "B21"
+    ],
+    "mulai": 458.29,
+    "selesai": 462.62,
+    "id": "Mulai malam itu, ia tidak lagi menghitung musuh yang jatuh.",
+    "en": "From that night on, he no longer counted the enemies he had brought down."
+   },
+   {
+    "panel": [
+     "B21"
+    ],
+    "mulai": 463.36,
+    "selesai": 465.19,
+    "id": "Ia menghitung orang yang bisa diselamatkan.",
+    "en": "He counted the people he could save."
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Jepang",
+    "mulai": 167.32,
+    "ucapan": 167.77
+   },
+   {
+    "bahasa": "Inggris",
+    "mulai": 277.5,
+    "ucapan": 277.95
+   }
+  ]
+ }
+}

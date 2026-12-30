@@ -1,0 +1,361 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 13.0
+   },
+   {
+    "kode": "B2",
+    "mulai": 13.4,
+    "selesai": 29.57
+   },
+   {
+    "kode": "B3",
+    "mulai": 30.07,
+    "selesai": 49.35
+   },
+   {
+    "kode": "B4",
+    "mulai": 49.95,
+    "selesai": 66.03
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 4.16,
+    "id": "Malam, dua hari sebelum penyerangan, di ruang peta Meridian.",
+    "en": "Night, two days before the attack, in the Meridian's map room."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 5.35,
+    "selesai": 8.17,
+    "id": "Dua titik merah berkedip, berjauhan sekali.",
+    "en": "Two red points were blinking, a world apart."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 9.11,
+    "selesai": 12.98,
+    "id": "Dua panggilan masuk bersamaan. Dua suara yang mereka kenal.",
+    "en": "Two calls came in at once. Two voices they knew."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 13.66,
+    "selesai": 17.85,
+    "id": "Yang pertama dari Tembok Besar. Togar, kawan lama dari akademi.",
+    "en": "The first came from the Great Wall. Togar, an old friend from the academy."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 18.59,
+    "selesai": 19.98,
+    "id": "Masih memakai topi Gilang.",
+    "en": "Still wearing Gilang's cap."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 20.85,
+    "selesai": 25.63,
+    "id": "\"Karam? Ini Togar! Kami di tembok, jumlah mereka banyak banget.\"",
+    "en": "\"Karam? It's Togar! We're up on the Wall, and there's a whole lot of them.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 26.49,
+    "selesai": 29.46,
+    "id": "\"Kalau kebetulan lagi dekat... ya, mampir.\"",
+    "en": "\"If you happen to be nearby... you know, drop in.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 30.22,
+    "selesai": 36.73,
+    "id": "Yang kedua dari Air Terjun Victoria. Kapten Laras, yang dulu mereka kawal di Bromo.",
+    "en": "The second came from Victoria Falls. Captain Laras, the one they had once escorted over Bromo."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 37.18,
+    "selesai": 39.14,
+    "id": "Pesawatnya penuh pengungsi lagi.",
+    "en": "Her plane was full of refugees again."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 39.86,
+    "selesai": 45.27,
+    "id": "\"Induk ayam memanggil. Saya di air terjun, bawa dua ratus tiga jiwa.\"",
+    "en": "\"Mother Hen calling. I'm at the falls with two hundred and three souls.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 45.83,
+    "selesai": 49.14,
+    "id": "\"Kabutnya bagus buat sembunyi, tapi tidak lama, Nak.\"",
+    "en": "\"The mist is good for hiding, dear, but not for long.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 49.95,
+    "selesai": 55.75,
+    "id": "Sekar menutup mulutnya. Bayu melihat titik yang satu. Lalu yang lain.",
+    "en": "Sekar covered her mouth. Bayu looked at one point. Then at the other."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 56.7,
+    "selesai": 57.9,
+    "id": "Zainab menatapnya.",
+    "en": "Zainab met his eyes."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 58.75,
+    "selesai": 63.41,
+    "id": "\"Kita tidak sanggup dua-duanya. Karam, kamu yang pilih.\"",
+    "en": "\"We can't do both. Karam, you choose.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 64.35,
+    "selesai": 65.98,
+    "id": "\"Tidak ada jawaban yang benar.\"",
+    "en": "\"There is no right answer.\""
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Hausa",
+    "mulai": 58.3,
+    "ucapan": 58.75
+   }
+  ]
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "B1a",
+    "mulai": 0.0,
+    "selesai": 17.96
+   },
+   {
+    "kode": "B1b",
+    "mulai": 19.26,
+    "selesai": 39.07
+   },
+   {
+    "kode": "B2a",
+    "mulai": 40.37,
+    "selesai": 54.51
+   },
+   {
+    "kode": "B2b",
+    "mulai": 55.41,
+    "selesai": 69.69
+   },
+   {
+    "kode": "B3",
+    "mulai": 70.79,
+    "selesai": 85.51
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1a"
+    ],
+    "mulai": 0.0,
+    "selesai": 4.25,
+    "id": "Bayu memilih Tembok Besar. Togar dan anak buahnya selamat.",
+    "en": "Bayu chose the Great Wall. Togar and his crew were saved."
+   },
+   {
+    "panel": [
+     "B1a"
+    ],
+    "mulai": 5.54,
+    "selesai": 12.17,
+    "id": "Di air terjun, Kapten Laras menghitung penumpangnya sampai selesai. Dua ratus tiga. Lengkap.",
+    "en": "At the falls, Captain Laras finished counting her passengers. Two hundred and three. All there."
+   },
+   {
+    "panel": [
+     "B1a"
+    ],
+    "mulai": 13.27,
+    "selesai": 17.7,
+    "id": "Kabut di sekelilingnya berubah keemasan. Lalu radionya mendesis.",
+    "en": "The mist around her turned golden. Then her radio turned to static."
+   },
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 19.46,
+    "selesai": 25.42,
+    "id": "Bayu memilih air terjun. Kapten Laras dan dua ratus tiga penumpangnya selamat.",
+    "en": "Bayu chose the falls. Captain Laras and her two hundred and three passengers were saved."
+   },
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 26.38,
+    "selesai": 33.16,
+    "id": "Di Tembok Besar, cahaya keemasan naik dari pos ke pos. Togar masih sempat bercanda di radio.",
+    "en": "On the Great Wall, golden light rose from post to post. Togar was still joking over the radio."
+   },
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 33.95,
+    "selesai": 35.85,
+    "id": "Katanya, ia tidak takut.",
+    "en": "He said he wasn't scared."
+   },
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 36.77,
+    "selesai": 39.02,
+    "id": "Lalu radionya mendesis.",
+    "en": "Then his radio turned to static."
+   },
+   {
+    "panel": [
+     "B2a"
+    ],
+    "mulai": 40.37,
+    "selesai": 45.32,
+    "id": "Menjelang pagi, hujan tipis. Bayu sendirian di geladak.",
+    "en": "Just before morning, a thin rain fell. Bayu was alone on the deck."
+   },
+   {
+    "panel": [
+     "B2a"
+    ],
+    "mulai": 46.4,
+    "selesai": 52.78,
+    "id": "Ia melepas topi barunya, dan memakai yang tua, yang selama ini disimpan Sekar.",
+    "en": "He took off his new hat, and put on the old one, the one Sekar had been keeping."
+   },
+   {
+    "panel": [
+     "B2a"
+    ],
+    "mulai": 53.64,
+    "selesai": 54.46,
+    "id": "Sebentar saja.",
+    "en": "Just for a while."
+   },
+   {
+    "panel": [
+     "B2b"
+    ],
+    "mulai": 55.65,
+    "selesai": 63.19,
+    "id": "Cole datang, tanpa bicara. Ia melepas topi rajut Mateo, dan memasangkannya di atas topi Bayu.",
+    "en": "Cole came, without a word. He took off Mateo's knitted cap, and set it on top of Bayu's hat."
+   },
+   {
+    "panel": [
+     "B2b"
+    ],
+    "mulai": 64.1,
+    "selesai": 69.63,
+    "id": "Dua topi, di satu kepala. Konyol sekali. Mereka tetap berdiri di situ.",
+    "en": "Two hats, on one head. It looked ridiculous. They stayed there anyway."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 70.79,
+    "selesai": 73.03,
+    "id": "Lama kemudian, Bayu bicara.",
+    "en": "After a long time, Bayu spoke."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 74.1,
+    "selesai": 77.53,
+    "id": "\"Mereka nggak marah, Cole. Dua-duanya nggak marah.\"",
+    "en": "\"They weren't angry, Cole. Neither of them was.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 78.45,
+    "selesai": 79.56,
+    "id": "\"Itu yang bikin susah.\"",
+    "en": "\"That's what makes it hard.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 80.93,
+    "selesai": 82.54,
+    "id": "Cole menatap laut yang sama.",
+    "en": "Cole looked out at the same sea."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 83.64,
+    "selesai": 83.98,
+    "id": "\"Iya. Aku tahu.\"",
+    "en": "\"Yeah. I know.\""
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Inggris",
+    "mulai": 83.19,
+    "ucapan": 83.64
+   }
+  ]
+ }
+}
