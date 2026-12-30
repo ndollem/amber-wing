@@ -29,3 +29,31 @@ def hanggar(berkas, halaman):
 def pantai(berkas):
     a = np.array(Image.open(berkas).convert('RGB')); f = a.astype(int); l = f.mean(2); m = np.zeros(l.shape, np.uint8); _isi(m, [(188, 394), (212, 380), (236, 382), (250, 392), (260, 402), (256, 418), (240, 412), (232, 418), (212, 418), (208, 408), (188, 406)], 1); m = (m > 0) & (l < 100)
     t = np.clip((l - 14) / 34., 0, 1)[..., None]; y, x = np.mgrid[0:l.shape[0], 0:l.shape[1]]; w = np.array((172, 134, 142)) * (1 - t) + np.array((252, 222, 192)) * t; w = np.where(((x < 222) | (y < 390))[..., None], np.maximum(w, (236, 200, 176)), w); a[m] = w.astype(np.uint8)[m]; return a
+def andes(folder, asal):
+    """punggung bukit terdepan menjadi lapisan sendiri, supaya asap dapurnya naik dari baliknya"""
+    a = np.array(Image.open(f'{asal}/andes-langit.png').convert('RGB')); m = np.zeros(a.shape[:2], np.uint8); _isi(m, [(800, 460), (800, 398), (850, 396), (900, 395), (925, 392), (950, 385), (1000, 381), (1015, 379), (1080, 377), (1100, 375), (1140, 370), (1200, 376), (1250, 367), (1250, 460)], 255); Image.fromarray(np.dstack([a, m])).save(f'{folder}/andes-bukit.png')
+    r = np.random.default_rng(21)   # tiga gumpal asap dapur
+    for i in range(3):
+        y, x = np.mgrid[0:70, 0:80]; B = [(40 + r.uniform(-15, 15), 36 + r.uniform(-12, 12), r.uniform(10, 17)) for _ in range(6)]; d = np.max([q - np.hypot(x - u, y - v) for u, v, q in B], 0) + _acak(80, 70, 6, 60 + i) * 5 - 2.5; w = np.zeros((70, 80, 4), np.uint8); w[..., :3] = np.where((d > 6)[..., None] & (y < 40)[..., None], (244, 208, 178), (214, 166, 150)); w[..., 3] = np.where(d > 0, 255, 0); w = np.repeat(np.repeat(w[::2, ::2], 2, 0), 2, 1); q = np.zeros((*a.shape[:2], 4), np.uint8); q[330:400, 960:1040] = w; Image.fromarray(q).save(f'{folder}/andes-uap{i}.png')
+def serpih(W, H, n, benih, besar):
+    """serpih abu miring seukuran di gambar CX; bersambung ke atas dan ke bawah supaya bisa jatuh terus-menerus"""
+    r = np.random.default_rng(benih); o = np.zeros((H, W, 4), np.uint8)
+    for _ in range(n):
+        x, y, p = int(r.integers(0, W)), int(r.integers(0, H)), int(r.integers(1, besar + 1)); w = [(214, 184, 186), (176, 146, 156), (140, 114, 130)][int(r.integers(0, 3))]
+        for i in range(-p, p + 1):
+            for j in range(-1, 2): u, v = x - i * 2 // 2 + j, y + i; o[(v // 2 * 2) % H:(v // 2 * 2) % H + 2, (u // 2 * 2) % W:(u // 2 * 2) % W + 2] = (*w, 255)
+    return o
+def malam(folder, asal):
+    """malam di lembah: awan yang memudar sampai cakrawala, desa di bukit yang gelap, dan dua lapis abu yang turun"""
+    a = np.array(Image.open(f'{asal}/malam-langit.png').convert('RGB')); H, W = a.shape[:2]; y, x = np.mgrid[0:H, 0:W]; dt = ((x // 2 + y // 2) % 2 * 2 - 1); f = a.astype(float); tanah = np.interp(x[0], [0, 60, 120, 190, 250, 310, 420, 530, 560, 620, 680, 740, 800, 888], [147, 149, 155, 165, 180, 196, 160, 186, 172, 150, 136, 127, 124, 124]); langit = y < tanah[None] - 1
+    c = f.copy(); jauh = np.clip((y - 60) / 120., 0, 1); awan = f[np.clip(np.where(y < 104, y, 206 - y), 2, 103), x]; kabut = np.array((74, 58, 76)); u = np.round(np.clip(jauh * 5 + dt * .45, 0, 5)) / 5 * .8; z = awan * (1 - u[..., None]) + kabut * u[..., None]; c[langit] = z[langit]
+    b = Image.open(f'{asal}/angkut-langit.png').convert('RGB'); m = Image.new('L', b.size); from PIL import ImageDraw; ImageDraw.Draw(m).polygon([(140, 494), (176, 270), (180, 245), (225, 214), (240, 200), (310, 158), (340, 150), (375, 142), (410, 125), (468, 124), (470, 97), (482, 95), (518, 110), (520, 122), (590, 130), (618, 155), (648, 185), (680, 212), (718, 245), (760, 288), (800, 334), (862, 420), (862, 494)], fill=255); k = .52; b, m = (q.resize((int(q.width * k), int(q.height * k)), 0) for q in (b, m)); b, m = np.array(b).astype(float), np.array(m) > 0
+    l = b.mean(2) / 255; g = np.stack([np.interp(l, [.12, .4, .62, .85], v) for v in ((44, 84, 124, 160), (32, 62, 94, 128), (54, 78, 104, 130))], -1); X0, Y0 = 200, 26; q = np.zeros((H, W, 3)); n = np.zeros((H, W), bool); h, w = m.shape; h = min(h, H - Y0); q[Y0:Y0 + h, X0:X0 + w] = g[:h]; n[Y0:Y0 + h, X0:X0 + w] = m[:h]; n &= langit; c[n] = q[n]; Image.fromarray(np.clip(c, 0, 255).astype(np.uint8)).save(f'{folder}/malam-langit.png')
+    for i, (jml, bs, bn) in enumerate(((120, 2, 3), (60, 4, 9))): s = serpih(W, H, jml, bn, bs); Image.fromarray(np.vstack([s, s])).save(f'{folder}/malam-abu{i}.png')
+def roda(folder, asal, n=5):
+    """debu lepas landas: gumpal bergerigi di belakang jet; helai jeraminya tetap"""
+    for i in range(8):
+        a = np.array(Image.open(f'{asal}/roda-jerami{i}.png').convert('RGBA')); k, lab, st, _ = cv2.connectedComponentsWithStats((a[..., 3] > 0).astype(np.uint8), connectivity=8); besar = np.isin(lab, [j for j in range(1, k) if st[j, 2] > 34 or st[j, 4] > 70]); besar[330:] = True; a[besar] = 0; a[0, 0] = (255, 214, 150, 1); Image.fromarray(a).save(f'{folder}/roda-jerami{i}.png')
+    r = np.random.default_rng(12)
+    for i in range(n):
+        o = np.zeros((90, 130, 4), np.uint8); y, x = np.mgrid[0:90, 0:130]; B = [(65 + r.uniform(-34, 34), 54 + r.uniform(-16, 14), r.uniform(12, 23)) for _ in range(8)]; d = np.max([rr - np.hypot(x - bx, (y - by) * 1.15) for bx, by, rr in B], 0); g = _acak(130, 90, 6, 40 + i) * 7 - 3.5; d = d + g; at = np.min([by - rr * .5 for bx, by, rr in B]); w = np.zeros((90, 130, 3)); w[:] = (222, 178, 138); w[(y > at + 26) | (d < 3)] = (182, 132, 112); w[(y > at + 40)] = (150, 102, 96); w[(d > 7) & (y < at + 16)] = (246, 210, 160); o[..., :3] = w; o[..., 3] = np.where(d > 0, 255, 0); o = np.repeat(np.repeat(o[::2, ::2], 2, 0), 2, 1); q = np.zeros((474, 764, 4), np.uint8); q[330:420, 420:550] = o; Image.fromarray(q).save(f'{folder}/roda-debu{i}.png')

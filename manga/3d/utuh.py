@@ -1,5 +1,5 @@
 """Alat supaya benda bergerak utuh (tidak dimelarkan): mulut dari gambar CX sendiri, lengan baju yang diteruskan ke luar panel, dan gerak yang dihitung per saat."""
-import numpy as np
+import cv2, numpy as np
 
 from bidikan import UK, kotak_, isi_bintik, kt, lp
 YB_, XB_ = np.mgrid[0:1024, 0:1536]
@@ -35,3 +35,10 @@ def mulut_buka(asli, z, a, b, c, dalam, Kuas, luar=(26, 16, 44)):
     """tokoh yang tergambar dengan mulut tertutup: garis bibirnya diganti mulut terbuka yang tepinya bulat. a, b, c = sudut, tengah, sudut"""
     q, m = mulut_cx(asli, z), None; q = q[0]; P = np.array(lengkung_(a, b, c)); t = np.sin(np.linspace(0, np.pi, len(P))) ** .6; Q = P + np.stack([np.zeros(len(P)), dalam * t], 1); r = max(1.4, dalam * .16); x0, y0 = P.min(0) - 6; x1, y1 = Q.max(0) + 6; K = Kuas(q, (int(x0), int(y0), int(x1), int(y1))); garis = lambda W: [tuple(v) for v in W]
     K.isi(garis(P) + garis(Q[::-1]), luar); K.isi(garis(P[2:-2] + (0, r * .5)) + garis((P + (Q - P) * .30)[2:-2][::-1]), (250, 224, 200)); K.isi(garis((P + (Q - P) * .66)[3:-3]) + garis((Q - (0, r * .6))[3:-3][::-1]), (196, 84, 72)); K.garis(garis(P), luar, r * 1.2); K.garis(garis(Q), luar, r); K.jadi(); return q
+def batu_(asli, panel, bebas, s=34, tp=10, benih=2):
+    """batu gelap berabu yang utuh, disusun dari potongan batu asli yang tepinya paling cocok"""
+    r = np.random.default_rng(benih); f = asli.astype(np.float32); ys, xs = np.nonzero(panel); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1; I = cv2.integral((~bebas).astype(np.uint8)); boleh = np.argwhere(I[s:, s:] - I[:-s, s:] - I[s:, :-s] + I[:-s, :-s] == 0); o = np.zeros((1024 + s, 1536 + s, 3), np.float32); w = np.zeros((1024 + s, 1536 + s), np.float32); t = np.minimum(1, (np.minimum(np.arange(s), np.arange(s)[::-1]) + 1) / tp); T = np.minimum.outer(t, t).astype(np.float32)
+    for y in range(y0, y1, s - tp):
+        for x in range(x0, x1, s - tp):
+            ada = w[y:y + s, x:x + s] > 0; C_ = boleh[r.integers(0, len(boleh), 12)]; biaya = [np.abs(f[a:a + s, b:b + s][ada] - (o[y:y + s, x:x + s] / np.maximum(w[y:y + s, x:x + s], 1e-3)[..., None])[ada]).mean() if ada.any() else 0 for a, b in C_]; a, b = C_[int(np.argmin(biaya))]; o[y:y + s, x:x + s] += f[a:a + s, b:b + s] * T[..., None]; w[y:y + s, x:x + s] += T
+    q = o / np.maximum(w, 1e-3)[..., None]; u = cv2.GaussianBlur(lp.kurus(bebas, 3).astype(np.float32), (0, 0), 2.)[..., None]; c = asli.copy(); c[panel] = (f * u + q[:1024, :1536] * (1 - u)).astype(np.uint8)[panel]; return c   # batu asli tetap di tempatnya; hanya bekas lengannya yang disusun baru
