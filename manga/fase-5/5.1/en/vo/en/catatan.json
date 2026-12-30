@@ -1,0 +1,101 @@
+{
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Cold, clear and spacious. Still and steady, the voice lowering as the light appears. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Antarctica. White as far as the eye could see, under a sky the color of honey. <short pause> The ground had split open, as wide as a city. <short pause> From the bottom rose an amber light. Very faint. Very old.",
+  "token_masuk": 55,
+  "token_audio": 425,
+  "usd": 0.002577,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002577
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Matter of fact and quiet, one absence left unspoken. Natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Four pilots stood at the edge. There used to be five. <short pause> Between Cole and Hana there was still an empty space. No one had asked them to leave it. <short pause> Cole wore Mateo's knitted cap.",
+  "token_masuk": 50,
+  "token_audio": 350,
+  "usd": 0.002125,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002125
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Plain and a little uneasy, a question left itching. Natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu wore a new uniform from the Directorate, with a white hat and gleaming goggles. The old ones, Sekar was keeping. <short pause> The charges against him had been dropped. But who had shot down Doctor Leyla, no one would say.",
+  "token_masuk": 54,
+  "token_audio": 446,
+  "usd": 0.002703,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002703
+ },
+ "pembuka-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A short, clear briefing, neutral, neither believing nor doubting. Brisk. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The enemy's main ship was far above the sky, behind a shield no one had ever broken through. Inside it was the Heart. <short pause> Destroy the Heart, said the Directorate, and this war is over.",
+  "token_masuk": 47,
+  "token_audio": 271,
+  "usd": 0.001649,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001649
+ },
+ "pembuka-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Purposeful. The quoted lines are cold, quick and excited, hushed like a clever secret. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sekar crouched in front of her screen, her lips turning blue. <short pause> \"That core down there is ancient.\" <short pause> \"Put it in our jets, and their shield will think we're one of them.\" <short pause> \"We can walk right in through the front door.\"",
+  "token_masuk": 66,
+  "token_audio": 321,
+  "usd": 0.001959,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001959
+ },
+ "pembuka-p06": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Gentle and dry, an old joke between friends. The last quoted line is warm and hurts. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole held on to his cap in the wind. <short pause> \"Front door. Actual door, or figure of speech?\" <short pause> Bayu turned, and almost smiled. <short pause> \"Figure of speech.\" <short pause> Cole nodded slowly. <short pause> \"Mateo would've laughed.\"",
+  "token_masuk": 68,
+  "token_audio": 398,
+  "usd": 0.002422,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002422
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Hushed marvel at something green and ancient. Very low and clear when it blinks. Then flat, closing the subject. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "They got the ancient core out. But at the bottom of the ice, they had seen something else. <short pause> A forest, sealed in damar for millions of years. Its leaves were still green. <short pause> And a small animal, curled up among the roots. <long pause> It blinked. <short pause> Hana saw it. Zainab said it was only the light.",
+  "token_masuk": 83,
+  "token_audio": 599,
+  "usd": 0.003635,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.007486
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and precise. The first quoted line is polite. The later ones are kind, a heartbeat too late. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "In the Directorate's tent, Bayu stood before Solheim. <short pause> \"Director, something moved down there. We saw it ourselves.\" <short pause> Solheim's pen stopped. Only for an instant. <short pause> \"Light and ice play tricks on the eyes. You've all been fighting a long time.\" <short pause> \"Three more days, and it's over.\"",
+  "token_masuk": 87,
+  "token_audio": 589,
+  "usd": 0.003577,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003577
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Obedient and restrained on the surface, then low and secretive, a small thrill of disobedience. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Hana had drawn the little animal. Solheim held out her hand for the sketchbook. <short pause> Hana gave it to her. It was an order. <short pause> She waited until Solheim was far away, then opened her glove. <long pause> Inside was a drawing she had already torn out. The little animal, with its eyes open.",
+  "token_masuk": 75,
+  "token_audio": 554,
+  "usd": 0.003361,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003361
+ }
+}

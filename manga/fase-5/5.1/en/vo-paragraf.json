@@ -1,0 +1,295 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01",
+   "bagian": "1",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Retakan",
+   "emosi": "luas, dingin",
+   "gaya": "Cold, clear and spacious. Still and steady, the voice lowering as the light appears. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Antarctica. White as far as the eye could see, under a sky the color of honey. <short pause> The ground had split open, as wide as a city. <short pause> From the bottom rose an amber light. Very faint. Very old.",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 13,
+   "baris": [
+    {
+     "id": "Antartika. Putih sampai ke cakrawala, di bawah langit berwarna madu.",
+     "en": "Antarctica. White as far as the eye could see, under a sky the color of honey."
+    },
+    {
+     "id": "Tanahnya terbelah, selebar kota.",
+     "en": "The ground had split open, as wide as a city."
+    },
+    {
+     "id": "Dari dasarnya naik cahaya amber. Redup sekali. Tua sekali.",
+     "en": "From the bottom rose an amber light. Very faint. Very old."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p02",
+   "bagian": "2",
+   "cutscene": "pembuka",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Tempat yang disisakan",
+   "emosi": "apa adanya, ada yang hilang",
+   "gaya": "Matter of fact and quiet, one absence left unspoken. Natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Four pilots stood at the edge. There used to be five. <short pause> Between Cole and Hana there was still an empty space. No one had asked them to leave it. <short pause> Cole wore Mateo's knitted cap.",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 14,
+   "baris": [
+    {
+     "id": "Empat pilot berdiri di tepinya. Dulu lima.",
+     "en": "Four pilots stood at the edge. There used to be five."
+    },
+    {
+     "id": "Di antara Cole dan Hana masih ada tempat kosong. Tidak ada yang menyuruh.",
+     "en": "Between Cole and Hana there was still an empty space. No one had asked them to leave it."
+    },
+    {
+     "id": "Cole memakai topi rajut Mateo.",
+     "en": "Cole wore Mateo's knitted cap."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p03",
+   "bagian": "3",
+   "cutscene": "pembuka",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Seragam baru",
+   "emosi": "ganjil, belum terjawab",
+   "gaya": "Plain and a little uneasy, a question left itching. Natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu wore a new uniform from the Directorate, with a white hat and gleaming goggles. The old ones, Sekar was keeping. <short pause> The charges against him had been dropped. But who had shot down Doctor Leyla, no one would say.",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 18,
+   "baris": [
+    {
+     "id": "Bayu memakai seragam baru dari Direktorat, dengan topi putih dan kacamata yang mengilap.",
+     "en": "Bayu wore a new uniform from the Directorate, with a white hat and gleaming goggles."
+    },
+    {
+     "id": "Yang tua disimpan Sekar.",
+     "en": "The old ones, Sekar was keeping."
+    },
+    {
+     "id": "Tuduhan terhadapnya sudah dicabut. Tapi siapa yang menembak Dokter Leyla, tidak ada yang mau menjawab.",
+     "en": "The charges against him had been dropped. But who had shot down Doctor Leyla, no one would say."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p04",
+   "bagian": "4",
+   "cutscene": "pembuka",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Jantung",
+   "emosi": "pengarahan singkat",
+   "gaya": "A short, clear briefing, neutral, neither believing nor doubting. Brisk. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "The enemy's main ship was far above the sky, behind a shield no one had ever broken through. Inside it was the Heart. <short pause> Destroy the Heart, said the Directorate, and this war is over.",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 16,
+   "baris": [
+    {
+     "id": "Kapal utama musuh ada jauh di atas langit, di balik perisai yang belum pernah bisa ditembus.",
+     "en": "The enemy's main ship was far above the sky, behind a shield no one had ever broken through."
+    },
+    {
+     "id": "Di dalamnya ada Jantung.",
+     "en": "Inside it was the Heart."
+    },
+    {
+     "id": "Hancurkan Jantung itu, kata Direktorat, dan perang ini selesai.",
+     "en": "Destroy the Heart, said the Directorate, and this war is over."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p05",
+   "bagian": "5",
+   "cutscene": "pembuka",
+   "panel": [
+    "B5"
+   ],
+   "judul": "Pintu depan",
+   "emosi": "bertekad, bersemangat",
+   "gaya": "Purposeful. The quoted lines are cold, quick and excited, hushed like a clever secret. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Sekar crouched in front of her screen, her lips turning blue. <short pause> \"That core down there is ancient.\" <short pause> \"Put it in our jets, and their shield will think we're one of them.\" <short pause> \"We can walk right in through the front door.\"",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 18,
+   "baris": [
+    {
+     "id": "Sekar jongkok di depan layarnya, bibirnya membiru.",
+     "en": "Sekar crouched in front of her screen, her lips turning blue."
+    },
+    {
+     "id": "\"Inti yang di bawah itu tua banget.\"",
+     "en": "\"That core down there is ancient.\""
+    },
+    {
+     "id": "\"Kalau dipasang di jet kita, perisai mereka bakal mengira kita punya mereka.\"",
+     "en": "\"Put it in our jets, and their shield will think we're one of them.\""
+    },
+    {
+     "id": "\"Kita bisa masuk lewat pintu depan.\"",
+     "en": "\"We can walk right in through the front door.\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p06",
+   "bagian": "6",
+   "cutscene": "pembuka",
+   "panel": [
+    "B6"
+   ],
+   "judul": "Kiasan",
+   "emosi": "canda lama yang perih",
+   "gaya": "Gentle and dry, an old joke between friends. The last quoted line is warm and hurts. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Cole held on to his cap in the wind. <short pause> \"Front door. Actual door, or figure of speech?\" <short pause> Bayu turned, and almost smiled. <short pause> \"Figure of speech.\" <short pause> Cole nodded slowly. <short pause> \"Mateo would've laughed.\"",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 13,
+   "baris": [
+    {
+     "id": "Cole menahan topinya supaya tidak terbang.",
+     "en": "Cole held on to his cap in the wind."
+    },
+    {
+     "id": "\"Pintu depan. Beneran pintu, atau kiasan?\"",
+     "en": "\"Front door. Actual door, or figure of speech?\""
+    },
+    {
+     "id": "Bayu menoleh, dan hampir tersenyum.",
+     "en": "Bayu turned, and almost smiled."
+    },
+    {
+     "id": "\"Kiasan.\"",
+     "en": "\"Figure of speech.\""
+    },
+    {
+     "id": "Cole mengangguk pelan.",
+     "en": "Cole nodded slowly."
+    },
+    {
+     "id": "\"Mateo pasti ketawa.\"",
+     "en": "\"Mateo would've laughed.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p01",
+   "bagian": "1",
+   "cutscene": "penutup",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Hutan di bawah es",
+   "emosi": "takjub, merinding, lalu ditutup",
+   "gaya": "Hushed marvel at something green and ancient. Very low and clear when it blinks. Then flat, closing the subject. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "They got the ancient core out. But at the bottom of the ice, they had seen something else. <short pause> A forest, sealed in damar for millions of years. Its leaves were still green. <short pause> And a small animal, curled up among the roots. <long pause> It blinked. <short pause> Hana saw it. Zainab said it was only the light.",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 26,
+   "baris": [
+    {
+     "id": "Inti tua itu berhasil mereka ambil. Tapi di dasar es, mereka melihat hal lain.",
+     "en": "They got the ancient core out. But at the bottom of the ice, they had seen something else."
+    },
+    {
+     "id": "Sebuah hutan, terbungkus damar jutaan tahun lamanya. Daunnya masih hijau.",
+     "en": "A forest, sealed in damar for millions of years. Its leaves were still green."
+    },
+    {
+     "id": "Dan seekor hewan kecil, meringkuk di antara akarnya.",
+     "en": "And a small animal, curled up among the roots."
+    },
+    {
+     "id": "Hewan itu berkedip.",
+     "en": "It blinked."
+    },
+    {
+     "id": "Hana melihatnya. Zainab bilang, itu cuma pantulan cahaya.",
+     "en": "Hana saw it. Zainab said it was only the light."
+    }
+   ],
+   "lafal": {
+    "damar": "dahmar"
+   }
+  },
+  {
+   "berkas": "penutup-p02",
+   "bagian": "2",
+   "cutscene": "penutup",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Pena yang berhenti",
+   "emosi": "sopan, ada yang ganjil",
+   "gaya": "Quiet and precise. The first quoted line is polite. The later ones are kind, a heartbeat too late. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "In the Directorate's tent, Bayu stood before Solheim. <short pause> \"Director, something moved down there. We saw it ourselves.\" <short pause> Solheim's pen stopped. Only for an instant. <short pause> \"Light and ice play tricks on the eyes. You've all been fighting a long time.\" <short pause> \"Three more days, and it's over.\"",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 21,
+   "baris": [
+    {
+     "id": "Di tenda Direktorat, Bayu menghadap Solheim.",
+     "en": "In the Directorate's tent, Bayu stood before Solheim."
+    },
+    {
+     "id": "\"Direktur, di bawah tadi ada yang bergerak. Kami lihat sendiri.\"",
+     "en": "\"Director, something moved down there. We saw it ourselves.\""
+    },
+    {
+     "id": "Pena Solheim berhenti. Cuma sekejap.",
+     "en": "Solheim's pen stopped. Only for an instant."
+    },
+    {
+     "id": "\"Cahaya dan es bisa menipu mata. Kalian sudah lama berperang.\"",
+     "en": "\"Light and ice play tricks on the eyes. You've all been fighting a long time.\""
+    },
+    {
+     "id": "\"Tiga hari lagi semuanya selesai.\"",
+     "en": "\"Three more days, and it's over.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p03",
+   "bagian": "3",
+   "cutscene": "penutup",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Gambar yang disobek",
+   "emosi": "patuh, lalu membangkang",
+   "gaya": "Obedient and restrained on the surface, then low and secretive, a small thrill of disobedience. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Hana had drawn the little animal. Solheim held out her hand for the sketchbook. <short pause> Hana gave it to her. It was an order. <short pause> She waited until Solheim was far away, then opened her glove. <long pause> Inside was a drawing she had already torn out. The little animal, with its eyes open.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 23,
+   "baris": [
+    {
+     "id": "Hana sudah menggambar hewan itu. Solheim mengulurkan tangan, meminta bukunya.",
+     "en": "Hana had drawn the little animal. Solheim held out her hand for the sketchbook."
+    },
+    {
+     "id": "Hana menyerahkannya. Itu perintah.",
+     "en": "Hana gave it to her. It was an order."
+    },
+    {
+     "id": "Ia menunggu sampai Solheim jauh, lalu membuka sarung tangannya.",
+     "en": "She waited until Solheim was far away, then opened her glove."
+    },
+    {
+     "id": "Di dalamnya, selembar gambar yang sudah lebih dulu ia sobek. Hewan itu, dengan mata terbuka.",
+     "en": "Inside was a drawing she had already torn out. The little animal, with its eyes open."
+    }
+   ]
+  }
+ ]
+}

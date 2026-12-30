@@ -1,0 +1,101 @@
+{
+ "pembuka-p06": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Crisp and proud, a roll call. Each call and answer rings out clearly, never yelling. The last answer is clumsy and dear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "A whistle. Major Wulan climbed onto a crate, with her clipboard. The whole deck fell silent. <short pause> \"Harmattan!\" <short pause> Zainab stood straight. \"Ready!\" <short pause> \"Shiro!\" <short pause> Hana lifted her chin. \"Ready!\" <short pause> \"Longhorn!\" <short pause> Cole answered in Indonesian. His accent was terrible. \"Ready, Major!\"",
+  "token_masuk": 89,
+  "token_audio": 563,
+  "usd": 0.003423,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.00663
+ },
+ "pembuka-p07": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Gentle and respectful. A long silence after the name. The last quoted word is very low and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Her pen stopped at the next name. Mateo's. She read it anyway. <short pause> \"Cóndor.\" <long pause> Cole touched the knitted cap. <short pause> \"Here.\"",
+  "token_masuk": 43,
+  "token_audio": 337,
+  "usd": 0.002044,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002044
+ },
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Grand but human, growing one image at a time. Measured pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The day of the attack. Hundreds of jets, from every nation, stood wingtip to wingtip. Across the Meridian's deck, and on ships all the way to the horizon. <short pause> The flags they once fought over now hung from a single line. Wet. Tangled. You couldn't tell them apart.",
+  "token_masuk": 69,
+  "token_audio": 550,
+  "usd": 0.003334,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003334
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Admiring and warm, then very tender for the small pictures. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "In front of them all stood Bayu's new jet. Its name was Amber Wing, the same as the squadron. <short pause> On its hull, Sekar had painted an amber lamp. Beneath it, very small: a backwards cap, a knitted cap, an eagle's wing.",
+  "token_masuk": 62,
+  "token_audio": 477,
+  "usd": 0.002893,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002893
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Warm. The quoted lines are light words from a heavy heart. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sekar handed over the jet as if it were her own child. <short pause> \"Five pieces of damar tech, twenty-three thousand bolts, and one engine that likes to sing.\" <short pause> \"Please come home with her, okay?\" <short pause> Bayu patted Sekar's head, the way Raka used to.",
+  "token_masuk": 74,
+  "token_audio": 460,
+  "usd": 0.002797,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002797
+ },
+ "pembuka-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Low and stiff. The quoted lines sound like an order and feel like a wound. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Marshal Adiwangsa was waiting in the shadow of the wing. He looked Bayu up and down, as if he were seeing someone else. <short pause> \"That enemy pilot will be waiting for you up there.\" <short pause> \"When the time comes... make it quick. Don't let him suffer.\"",
+  "token_masuk": 67,
+  "token_audio": 477,
+  "usd": 0.002896,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002896
+ },
+ "pembuka-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and puzzled. Then only small careful gestures, tender and unexplained. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu didn't understand. <short pause> \"Marshal... why would you say that?\" <short pause> The Marshal gave no answer. He straightened Bayu's collar, and buttoned it. <short pause> Then he undid one button again, so it wouldn't be too tight. And he left.",
+  "token_masuk": 69,
+  "token_audio": 445,
+  "usd": 0.002704,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002704
+ },
+ "pembuka-p08": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Even quieter, steady, only respect, no trembling. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Then one more name. Raka's. <short pause> \"Elang.\" <long pause> Bayu touched the badge on his chest. <short pause> \"Here, Major.\" <short pause> She did not cross out those two names.",
+  "token_masuk": 54,
+  "token_audio": 313,
+  "usd": 0.001905,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001905
+ },
+ "pembuka-p09": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm and complete. One name, a breath, then one quiet, certain word. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Major Wulan closed her clipboard, and looked at Bayu. <short pause> \"Karam.\" <long pause> \"Ready.\"",
+  "token_masuk": 29,
+  "token_audio": 181,
+  "usd": 0.0011,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.002267
+ }
+}

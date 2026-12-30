@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Fase 5 dimulai: rencana panel Fase 5 dan 6, lembar acuan baru (Bayu berseragam baru, Cole dengan topi Mateo, hewan kecil), dan teks CX lengkap untuk 5.1 sampai 5.4 (10 halaman, 95 panel). Tiap prompt sekarang menyebut kiri atau kanan setiap tangan dan letak ibu jarinya. Rekaman narasi Fase 5 dan 6 ikut diambil.
 - Misi 4.6 penutup: tangan Bayu di leher Cole dan tangan yang menjatuhkan abu sekarang tangan kiri, sesuai kain merahnya. Teks CX untuk lima lengan terpisah ditulis, supaya adegan menyatukan tangan jelas kiri dan kanannya. Belum disetujui.
 - Misi 4.6 penutup: jet Mateo lepas landas dalam satu gerak menerus, tidak lagi tersendat di detik 11. Belum disetujui.
 - Sepuluh cutscene disetujui dan siap dipasang: 3.4 penutup (versi baru dengan Kano), 4.2 sampai 4.5 lengkap, dan 4.6 pembuka. 4.6 penutup masih dibetulkan.
