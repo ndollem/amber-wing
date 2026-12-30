@@ -1,0 +1,112 @@
+{
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Ashen, dry and flat. Spare sentences, steady and tense, no pity. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Kano. Kota yang dulu mereka bakar. <short pause> Tidak ada warna di sana. Tembok hitam. Tanah abu-abu. <short pause> Zainab menggali di sektor utara, entah sudah berapa lama. Tangannya berdarah. <short pause> Dulu, sektor itu bagiannya sendiri. Waktu itu badai pasir menutup segalanya. Dan ia yakin, di sinilah rumahnya.",
+  "token_masuk": 88,
+  "token_audio": 718,
+  "usd": 0.004352,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.004352
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Tense. The first quoted lines are hoarse and empty, the last one steps carefully on every word. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu mendekat, dengan tangan terbuka. Zainab tidak menoleh. <short pause> \"Saya sudah menggali di mana-mana. Tidak ada apa-apa. Cuma abu.\" <short pause> Bayu menjawab, sangat hati-hati. <short pause> \"Kapten, benih kedua harus ditanam di sini. Masih ada orang-orang yang bisa...\"",
+  "token_masuk": 79,
+  "token_audio": 568,
+  "usd": 0.003448,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003448
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Low and heavy, every word a stone being laid. The last sentence is cold. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sekop itu berhenti. <short pause> \"Kalau kamu benar, Karam, berarti aku membunuh anak-anakku.\" <short pause> \"Jadi kamu tidak boleh benar.\" <long pause> Lalu ia berjalan ke jetnya.",
+  "token_masuk": 48,
+  "token_audio": 431,
+  "usd": 0.00261,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00261
+ },
+ "penutup-p01a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Bated breath, taut and low. The confession is told simply. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Zainab sudah mengunci jet Bayu. Jarinya di pelatuk. <short pause> Lalu Hana masuk ke radio, dan mengaku. Di sektor empat, bomnya tidak mengenai apa-apa. <short pause> Ia melihat sebuah pohon mangga di bawah sana, di belakang pasar. Dan ia tidak sanggup.",
+  "token_masuk": 68,
+  "token_audio": 480,
+  "usd": 0.002914,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002914
+ },
+ "penutup-p01b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "The tension goes slack. Very quiet, stunned recognition. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Jari Zainab terlepas dari pelatuk. Ia kenal pohon itu.",
+  "token_masuk": 18,
+  "token_audio": 123,
+  "usd": 0.000747,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.000747
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and careful, afraid to hope. Gentle at the end. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di balik bukit jelaga, ada satu petak kota yang masih utuh, di bawah lapisan emas. <short pause> Lorong pasar. Sebuah halaman. Sebuah pohon mangga. <short pause> Di gerbangnya, Zainab berhenti. Hana menggenggam tangannya. <short pause> Mereka masuk berdua.",
+  "token_masuk": 68,
+  "token_audio": 529,
+  "usd": 0.003208,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003208
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Very hushed but voiced and clear, slow, waiting between the last sentences. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di bawah pohon itu, dua anak meringkuk. Kakaknya menutupi telinga adiknya, supaya ia tidak mendengar sirene. <long pause> Di dada mereka, cahaya kecil berdenyut. Sekali. <long pause> Lalu sekali lagi.",
+  "token_masuk": 53,
+  "token_audio": 429,
+  "usd": 0.0026,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.0026
+ },
+ "penutup-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "The softest tenderness, a mother at a bedside, calm and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Zainab berlutut. Dahinya menyentuh lapisan emas itu. <short pause> \"Tidur yang nyenyak, anak-anakku.\" <short pause> \"Mama sudah datang. Mama di sini.\"",
+  "token_masuk": 47,
+  "token_audio": 306,
+  "usd": 0.00186,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00186
+ },
+ "penutup-p05a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Tender and quiet, forgiveness without words. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Hana membungkuk, dan mau pergi. Tanpa menoleh, Zainab menangkap ujung lengan bajunya. Dan tidak melepaskannya. <short pause> Bayu menanam benih kedua, pengunci misilnya, di antara akar pohon itu.",
+  "token_masuk": 56,
+  "token_audio": 384,
+  "usd": 0.002332,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002332
+ },
+ "penutup-p05b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Sober, low and plain, not softened. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Jauh di sana, sektor-sektor yang terbakar tetap hitam. <short pause> Zainab memandanginya lama sekali. Tidak ada yang menyebut berapa orang yang dulu di sana.",
+  "token_masuk": 39,
+  "token_audio": 292,
+  "usd": 0.001772,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001772
+ }
+}

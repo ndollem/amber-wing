@@ -1,0 +1,112 @@
+{
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Ashen, dry and flat. Spare sentences, steady and tense, no pity. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Kano. The city they had burned. <short pause> There was no color left. Black walls. Gray earth. <short pause> Zainab was digging in the north sector, no one knew how long. Her hands were bleeding. <short pause> That sector had been her own. The sandstorm had hidden everything. And she was sure this was where her home had been.",
+  "token_masuk": 80,
+  "token_audio": 618,
+  "usd": 0.003748,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003748
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Tense. The first quoted lines are hoarse and empty, the last one steps carefully on every word. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu came closer, his hands open. Zainab didn't turn around. <short pause> \"I've dug everywhere. There's nothing. Only ash.\" <short pause> Bayu answered, very carefully. <short pause> \"Captain, the second seed has to go here. There are still people who could...\"",
+  "token_masuk": 70,
+  "token_audio": 536,
+  "usd": 0.003251,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003251
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Low and heavy, every word a stone being laid. The last sentence is cold. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The shovel stopped. <short pause> \"If you're right, Karam, then I killed my children.\" <short pause> \"So you can't be right.\" <long pause> Then she walked to her jet.",
+  "token_masuk": 49,
+  "token_audio": 325,
+  "usd": 0.001975,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001975
+ },
+ "penutup-p01a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Bated breath, taut and low. The confession is told simply. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Zainab had locked onto Bayu's jet. Her finger was on the trigger. <short pause> Then Hana came on the radio, and confessed. In sector four, her bombs had hit nothing. <short pause> She had seen a mango tree down there, behind the market. And she couldn't do it.",
+  "token_masuk": 69,
+  "token_audio": 473,
+  "usd": 0.002873,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002873
+ },
+ "penutup-p01b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "The tension goes slack. Very quiet, stunned recognition. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Zainab's finger slipped from the trigger. She knew that tree.",
+  "token_masuk": 17,
+  "token_audio": 121,
+  "usd": 0.000735,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.000735
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and careful, afraid to hope. Gentle at the end. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Beyond a hill of soot, one patch of the city still stood, under a layer of gold. <short pause> A market lane. A courtyard. A mango tree. <short pause> At the gate, Zainab stopped. Hana took her hand. <short pause> They went in together.",
+  "token_masuk": 62,
+  "token_audio": 496,
+  "usd": 0.003007,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003007
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Very hushed but voiced and clear, slow, waiting between the last sentences. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Under the tree, two children lay curled up. The girl was covering her little brother's ears, so he wouldn't hear the sirens. <long pause> In their chests, a small light pulsed. Once. <long pause> Then once more.",
+  "token_masuk": 54,
+  "token_audio": 435,
+  "usd": 0.002637,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002637
+ },
+ "penutup-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "The softest tenderness, a mother at a bedside, calm and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Zainab knelt. Her forehead touched the layer of gold. <short pause> \"Sleep well, my children.\" <short pause> \"Mama's come. Mama is here.\"",
+  "token_masuk": 39,
+  "token_audio": 263,
+  "usd": 0.001597,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001597
+ },
+ "penutup-p05a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Tender and quiet, forgiveness without words. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Hana bowed, and turned to leave. Without looking back, Zainab caught the end of her sleeve. And didn't let go. <short pause> Bayu planted the second seed, his missile lock, among the roots of that tree.",
+  "token_masuk": 52,
+  "token_audio": 397,
+  "usd": 0.002408,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002408
+ },
+ "penutup-p05b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Sober, low and plain, not softened. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Far off, the burned sectors were still black. <short pause> Zainab looked at them for a very long time. No one said how many people had been there.",
+  "token_masuk": 36,
+  "token_audio": 256,
+  "usd": 0.001554,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001554
+ }
+}

@@ -1,0 +1,576 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 22.93
+   },
+   {
+    "kode": "B2",
+    "mulai": 23.63,
+    "selesai": 42.83
+   },
+   {
+    "kode": "B3",
+    "mulai": 43.53,
+    "selesai": 70.37
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 1.61,
+    "id": "Ratusan jet naik bersamaan.",
+    "en": "Hundreds of jets climbed together."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 2.21,
+    "selesai": 6.91,
+    "id": "Satu demi satu, kawan-kawan mereka tinggal di belakang, menahan musuh.",
+    "en": "One after another, their friends stayed behind to hold off the enemy."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 7.64,
+    "selesai": 8.67,
+    "id": "Sampai tinggal empat.",
+    "en": "Until there were only four."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 9.48,
+    "selesai": 15.44,
+    "id": "Di depan mereka ada selembar selaput keemasan, tipis sekali, mengelilingi seluruh bumi.",
+    "en": "Before them hung a veil of gold, impossibly thin, wrapped around the whole earth."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 16.34,
+    "selesai": 20.43,
+    "id": "Perisai itu. Bukan abu gunung, seperti yang selama ini mereka dengar.",
+    "en": "The shield. Not volcanic ash, as they had always been told."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 21.51,
+    "selesai": 22.88,
+    "id": "Itulah warna langit mereka.",
+    "en": "This was the color of their sky."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 23.82,
+    "selesai": 26.03,
+    "id": "Inti tua dari Antartika berpendar.",
+    "en": "The ancient core from Antarctica began to glow."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 26.78,
+    "selesai": 31.59,
+    "id": "Dan selaput itu membuka diri. Lembut, seperti tirai.",
+    "en": "And the veil opened for them. Gently, like a curtain."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 32.55,
+    "selesai": 37.55,
+    "id": "Di luar, matahari tidak lagi keemasan. Ia putih. Terlalu besar.",
+    "en": "Outside, the sun was no longer golden. It was white. Too big."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 38.71,
+    "selesai": 42.78,
+    "id": "Semua sensor di jet Bayu menyala merah. Solheim menyuruhnya mengabaikan itu.",
+    "en": "Every sensor in Bayu's jet turned red. Solheim told him to disregard it."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 43.53,
+    "selesai": 46.33,
+    "id": "Lalu mereka masuk ke kapal utama.",
+    "en": "Then they entered the main ship."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 47.2,
+    "selesai": 53.48,
+    "id": "Sebuah lorong, setinggi gunung. Di ujungnya, Jantung yang menghidupi perisai itu.",
+    "en": "A corridor, as high as a mountain. At its end, the Heart that kept the shield alive."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 54.6,
+    "selesai": 59.93,
+    "id": "Dindingnya bersenandung, pelan sekali. Lagu keroncong yang selalu disenandungkan Bayu.",
+    "en": "The walls were humming, very softly. The old keroncong song Bayu was always humming."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 60.85,
+    "selesai": 67.9,
+    "id": "Di sepanjang lorong berdiri sosok-sosok tinggi, bening seperti kaca, dengan telapak tangan terbuka.",
+    "en": "All along the corridor stood tall figures, clear as glass, their palms open."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 68.92,
+    "selesai": 70.33,
+    "id": "Tidak satu pun yang menembak.",
+    "en": "Not one of them fired."
+   }
+  ],
+  "alat": []
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "B1a",
+    "mulai": 0.0,
+    "selesai": 6.3
+   },
+   {
+    "kode": "B1b",
+    "mulai": 6.9,
+    "selesai": 21.57
+   },
+   {
+    "kode": "B2",
+    "mulai": 22.77,
+    "selesai": 40.46
+   },
+   {
+    "kode": "B3",
+    "mulai": 41.76,
+    "selesai": 60.31
+   },
+   {
+    "kode": "B4",
+    "mulai": 61.31,
+    "selesai": 83.05
+   },
+   {
+    "kode": "B5",
+    "mulai": 83.85,
+    "selesai": 95.68
+   },
+   {
+    "kode": "B6",
+    "mulai": 96.48,
+    "selesai": 117.03
+   },
+   {
+    "kode": "B7",
+    "mulai": 117.83,
+    "selesai": 132.66
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1a"
+    ],
+    "mulai": 0.0,
+    "selesai": 2.12,
+    "id": "Di depan Jantung, Cermin sudah menunggu.",
+    "en": "The Mirror was waiting, in front of the Heart."
+   },
+   {
+    "panel": [
+     "B1a"
+    ],
+    "mulai": 2.63,
+    "selesai": 5.88,
+    "id": "Kali ini ia menyerang lebih dulu, seperti orang yang kehabisan waktu.",
+    "en": "This time it attacked first, like someone running out of time."
+   },
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 6.9,
+    "selesai": 10.04,
+    "id": "Lalu, tiba-tiba, ia berhenti.",
+    "en": "Then, suddenly, it stopped."
+   },
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 10.91,
+    "selesai": 15.54,
+    "id": "Ia membentangkan sayapnya, menutupi Jantung itu dengan badannya sendiri.",
+    "en": "It spread its wings, and covered the Heart with its own body."
+   },
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 16.38,
+    "selesai": 19.3,
+    "id": "Kiri. Kanan. Kiri.",
+    "en": "Left. Right. Left."
+   },
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 20.22,
+    "selesai": 21.25,
+    "id": "Bayu tidak mau berharap lagi.",
+    "en": "Bayu would not let himself hope again."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 22.77,
+    "selesai": 23.8,
+    "id": "Bayu menembak.",
+    "en": "Bayu fired."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 24.45,
+    "selesai": 27.77,
+    "id": "Cermin tidak menghindar. Ia juga tidak membalas.",
+    "en": "The Mirror did not dodge. It did not fire back."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 28.58,
+    "selesai": 33.98,
+    "id": "Kapal ramping itu jatuh, menjauh ke arah bumi. Dan Jantung itu retak.",
+    "en": "It fell away, down toward the earth. And the Heart cracked."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 34.78,
+    "selesai": 40.43,
+    "id": "Dari seluruh dinding lorong, terdengar satu tarikan napas. Panjang sekali.",
+    "en": "From all along the corridor walls came a single drawn breath. A very long one."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 41.76,
+    "selesai": 48.6,
+    "id": "Empat jet turun menembus perisai yang robek. Benang-benang emasnya hanyut, lalu padam.",
+    "en": "Four jets came down through the torn shield. Its golden threads drifted, and went dark."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 49.53,
+    "selesai": 54.46,
+    "id": "Dan di bawah mereka, langit berubah. Mula-mula setitik.",
+    "en": "And below them, the sky was changing. First a single drop."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 55.3,
+    "selesai": 58.55,
+    "id": "Lalu menyebar, seperti tinta di dalam air.",
+    "en": "Then it spread, like ink in water."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 59.89,
+    "selesai": 60.31,
+    "id": "Biru.",
+    "en": "Blue."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 61.31,
+    "selesai": 63.17,
+    "id": "Di geladak, Sekar mendongak.",
+    "en": "On the deck, Sekar looked up."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 63.69,
+    "selesai": 68.53,
+    "id": "\"Biru... Yu, langitnya biru! Aku sudah lupa warnanya begini!\"",
+    "en": "\"Blue... Bayu, the sky's blue! I'd forgotten it looked like this!\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 69.62,
+    "selesai": 74.37,
+    "id": "Di seluruh dunia, orang keluar dari rumah, dari gua, dari kapal.",
+    "en": "All over the world, people came out of houses, out of caves, off of ships."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 75.17,
+    "selesai": 82.99,
+    "id": "Seorang anak, yang seumur ingatannya cuma mengenal langit amber, menutup matanya. Lalu mengintip lewat jari.",
+    "en": "A child who remembered only an amber sky covered his eyes. Then peeked through his fingers."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 84.2,
+    "selesai": 88.9,
+    "id": "Zainab membuka kokpitnya. Untuk pertama kalinya, ia tertawa.",
+    "en": "Zainab opened her cockpit. For the first time, she laughed."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 92.11,
+    "selesai": 95.65,
+    "id": "\"Biru... Amina paling suka warna biru.\"",
+    "en": "\"Blue... Blue was Amina's favorite.\""
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 96.48,
+    "selesai": 101.57,
+    "id": "Bayu turun dari jetnya. Dagunya terangkat, matahari di belakang bahunya.",
+    "en": "Bayu climbed down from his jet. Chin high, the sun behind his shoulder."
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 102.35,
+    "selesai": 107.45,
+    "id": "Seluruh geladak meneriakkan namanya. \"Karam! Karam! Karam!\"",
+    "en": "The whole deck was shouting his name. \"Karam! Karam! Karam!\""
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 108.54,
+    "selesai": 113.17,
+    "id": "Mayor Wulan menembus kerumunan, membawa sebuah lampu kecil. Lampu itu menyala hijau.",
+    "en": "Major Wulan pushed through the crowd, carrying a little lamp. It was glowing green."
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 114.29,
+    "selesai": 115.08,
+    "id": "\"Nilaimu, Karam. Akhirnya.\"",
+    "en": "\"Your grade, Karam. At last.\""
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 117.83,
+    "selesai": 119.33,
+    "id": "Bayu memandangi lampu itu.",
+    "en": "Bayu gazed at the little lamp."
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 120.06,
+    "selesai": 124.22,
+    "id": "Dulu kata Mayor Wulan, hijau itu untuk pilot yang bisa ditebak.",
+    "en": "Major Wulan had once said that green was for pilots she could predict."
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 125.14,
+    "selesai": 126.2,
+    "id": "\"Terima kasih, Mayor.\"",
+    "en": "\"Thank you, Major.\""
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 127.32,
+    "selesai": 130.45,
+    "id": "Ia menyerahkannya kepada Sekar, lalu menengadah.",
+    "en": "He handed it to Sekar, and looked up."
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 131.15,
+    "selesai": 132.64,
+    "id": "Semua orang menengadah.",
+    "en": "Everyone looked up."
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Hausa",
+    "mulai": 91.66,
+    "ucapan": 92.11
+   }
+  ]
+ },
+ "kredit": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 12.78
+   },
+   {
+    "kode": "B2",
+    "mulai": 14.18,
+    "selesai": 27.31
+   },
+   {
+    "kode": "B3",
+    "mulai": 28.51,
+    "selesai": 44.17
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.24,
+    "selesai": 7.12,
+    "id": "Di ujung geladak yang sepi, Bayu duduk sendirian, memakai lagi topi dan kacamatanya yang tua.",
+    "en": "At the quiet end of the deck, Bayu sat alone, wearing his old hat and goggles again."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 7.94,
+    "selesai": 12.44,
+    "id": "Ia bersenandung. Sampai di kata yang selalu putus itu.",
+    "en": "He was humming. Up to the word where it always broke off."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 14.18,
+    "selesai": 16.91,
+    "id": "Lalu sebuah cincin muncul.",
+    "en": "Then a ring appeared."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 18.16,
+    "selesai": 20.71,
+    "id": "Tidak ada musuh. Tidak ada misil.",
+    "en": "There was no enemy. No missile."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 23.16,
+    "selesai": 27.28,
+    "id": "\"Kok... masih ada? Kan sudah selesai...\"",
+    "en": "\"Why is it... still here? It's over. We finished it...\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 28.51,
+    "selesai": 34.37,
+    "id": "Ia menoleh ke kiri. Ke kanan. Lalu ke atas.",
+    "en": "He looked left. Then right. Then up."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 35.99,
+    "selesai": 38.0,
+    "id": "Cincin itu tidak mengelilinginya.",
+    "en": "The ring was not around him."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 39.21,
+    "selesai": 41.54,
+    "id": "Cincin itu mengelilingi matahari.",
+    "en": "It was around the sun."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 42.78,
+    "selesai": 44.14,
+    "id": "Dan ia mengecil.",
+    "en": "And it was shrinking."
+   }
+  ],
+  "alat": []
+ }
+}

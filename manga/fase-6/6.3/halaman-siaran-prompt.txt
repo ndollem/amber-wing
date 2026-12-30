@@ -1,0 +1,78 @@
+Amber Wing, misi 6.3 "Suara Dunia", pembuka dan cutscene tengah: halaman 1 dari 3, "Nyalakan saja, Nak", 9 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-6/6.3/halaman-siaran.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-5/5.4/halaman-biru.png : GAYA GAMBAR, dan warna BIRU langitnya. Orang dan tempatnya tidak dipakai. Kalau berkas ini belum ada, pakai manga/fase-3/3.4/halaman-subuh-gabungan.png hanya untuk gaya gambar.
+- manga/desain/wulan-marsekal.png : MARSEKAL ADIWANGSA, separuh kanan. Mayor Wulan tidak dipakai.
+- manga/desain/sekar.png : SEKAR.
+- manga/acuan/fase-6/menara-siaran.png : MENARA, hanya warna putihnya.
+- manga/fase-6/6.3/tata-letak-siaran.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. The sky is pale blue on this page; trees are never green.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- SKY AND COLOUR ON THIS PAGE: a real blue sky, but too bright: pale blue, almost white near the sun, hard short shadows, everything a little overexposed and dry. Uniforms stay violet, skin stays warm. Trees and bushes are still in dark reds.
+- NO AIRCRAFT AT ALL: never draw an aircraft, a spaceship, a missile or any part of one, not even small or in the distance, except the exact piece a panel asks for (a cockpit seen from inside, a plain wing to sit on, a plain metal surface). They are added later from the game. Where a panel says EMPTY STAGE, that area shows only the calm background described there, in full detail, with nothing hinting that something is missing.
+- NO RING OF LIGHT: never draw a glowing circle, a halo or a target around anybody or around the sun. If the story needs one, it is added later.
+- BODIES: natural adult proportions in every panel. The head is one seventh to one eighth of the body height; the shoulders are two and a half heads wide; a hand is as long as the face from chin to hairline. Neck, shoulders and both arms join naturally. Wrists are straight continuations of the forearm, never bent back or twisted; each hand has the thumb on the correct side. Two people side by side stand at the same scale.
+- HANDS: LEFT hand and RIGHT hand always mean the person's OWN hand. THE THUMB RULE: when we see the BACK of a hand with the fingers pointing up, a LEFT hand has its thumb on the RIGHT side of the picture and a RIGHT hand has its thumb on the LEFT side; when we see the PALM it is the other way round. If the hand points sideways or down, turn the picture until the fingers point up and use the same rule. Every forearm runs straight back to its owner: whoever stands at the LEFT of the picture reaches in from the LEFT. A person who faces us has the own LEFT hand on the RIGHT side of the picture. Check every single hand against this before you finish.
+- NAMED OBJECTS: every object named in a panel is there, whole, and only as often as the text says.
+- EMPTY SCREENS AND PAPERS: every screen, page, sign and label is blank or carries only plain unreadable strokes, exactly as its text says. Words are added later.
+- Panel 1 is a street in the evening, dark violet-blue; panel 9 a dark kitchen; panels 2 to 7 are in THE STUDIO.
+- THE STUDIO: one round clean white room high up in a tower, a glass wall all around with only pale sky and snowy peaks outside; in the middle one long white control desk with plain round knobs and no lettering, on it one slim standing microphone and one round lamp the size of an apple. PLACES: THE MARSHAL stands behind the desk in the middle, facing us; SEKAR is at the LEFT end of the desk; the door is at the RIGHT, SOLHEIM comes from there.
+- MARSHAL ADIWANGSA TODAY: his sheet, the older man on the RIGHT half, but NO cap, NO cane, NO medals, NO gold cord: the plain violet uniform jacket with red piping, on the collar only short loose threads where the rank was. Grey hair, thin, upright again. The dark glove is still on his LEFT hand, his RIGHT hand is bare and old. No translator.
+- SEKAR: exactly her sheet: round glasses, high ponytail with a green tie, violet work clothes with the green-edged tool apron. SEKAR wears NO translator.
+- THE PEOPLE: ordinary people of all continents, all ages, no costumes, no signs, everybody in the middle of an evening at home.
+
+MOOD OF THIS PAGE: Fear, then an old man who has decided to be small and honest.
+
+PANEL 1 (left, top, slanted panel). THE WORLD IS AFRAID. Low wide lens in a narrow evening street, tilted 8 degrees: six people, complete, clear gaps, press together in front of a shop window with a big screen; the screen shows only plain soft AMBER light; its light on frightened faces: a father covers the eyes of his little son, a woman crosses her arms in front of her, a boy steps back.
+MOVES: each person, alone; the amber light; a shutter half closed.
+
+PANEL 2 (centre, top, slanted panel). WITHOUT CANE, CAP AND RANK. The biggest panel. Exactly symmetrical from the front, low, no tilt: THE STUDIO; THE MARSHAL, from the hips up, behind the white desk with the slim microphone, both hands flat on the desk, whole hands, fingers toward us, a half sheet of paper under the RIGHT one (LEFT side of the picture); a very bright pale sky with snowy peaks behind him.
+MOVES: his chest; one finger on the paper; a cloud passing outside.
+
+PANEL 3 (right, top, slanted panel). ONLY HER FEET. Camera flat on the white floor, wide lens, tilted 6 degrees: from under the control desk stick out only SEKAR's two legs from the knees down, work trousers, canvas shoes with green edges, toes up; beside them a spanner, a roll of cable, a half-eaten biscuit.
+MOVES: one foot wagging while she thinks; the cable being pulled in; crumbs.
+
+PANEL 4 (left, middle, slanted panel). NO. SWITCH IT ON ALL THE SAME. Extreme close-up of THE MARSHAL's neck and chin from his LEFT side, tilted 3 degrees: thumb and two fingers of his RIGHT hand, whole hand, coming up from below, smooth the edge of the collar where only short loose threads are left; the chin firm, lips just parted.
+MOVES: the fingers along the collar; his lower jaw; one loose thread.
+
+PANEL 5 (centre, middle, round panel). ON AIR. Round panel, extreme close-up from slightly below: the round lamp on the desk, deep RED glass, glowing, a plain metal ring around its foot; in the glass, tiny, the mirrored window with peaks.
+MOVES: the red glow rising; the reflection.
+
+PANEL 6 (right, middle, slanted panel). LIKE A CONFESSION IN A KITCHEN. Close-up of THE MARSHAL from below past the dark round head of the microphone at the LEFT, tilted 5 degrees: no speech any more, he talks to one single person; wet eyes, wrinkles of pain on the brow, red light on his cheek.
+MOVES: his lower jaw; his eyelids; the red light.
+
+PANEL 7 (left, bottom, slanted panel). HE DOES NOT NEED IT. Extreme close-up at the height of the desk, tilted 8 degrees: the half sheet of paper with plain wavy lines sails down toward us, slanting; above it THE MARSHAL's RIGHT hand, whole hand, coming from the upper LEFT, palm down, fingers open and pointing toward us, thumb on the RIGHT side of the picture.
+MOVES: the paper, as one piece, swinging down; the fingers; its shadow.
+
+PANEL 8 (centre, bottom, slanted panel). ONE AFTER THE OTHER THEY STOP. Close-up from the side in a grey cockpit, tilted 10 degrees: a Directorate pilot, a woman of about forty, plain light grey suit and helmet without signs, visor up, listens with closed eyes, a tear on her cheek; at the lower border her RIGHT hand, whole hand, fingers spread, lifted off the control stick.
+MOVES: the hand opening, as one piece; the tear; clouds behind.
+
+PANEL 9 (right, bottom, slanted panel). THE WHOLE WORLD LISTENS. Close, tilted 4 degrees: around one small radio on a kitchen table a grandmother, a mother with a tea towel and two children, lit by a candle, nobody eats; the grandmother has laid her LEFT hand, whole hand, on the radio.
+MOVES: the candle flame; the grandmother's head; the children's eyes.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 9, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau mata Bayu terlihat, ada tangan yang kiri dan kanannya tertukar atau jumlah jarinya salah, ada pesawat atau kapal yang tidak diminta, ada tulisan, warna langitnya salah, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-6/6.3/halaman-siaran.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

@@ -1,0 +1,145 @@
+{
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm and plain, stakes set simply, then kind toward an old man. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Two seeds had been planted. But the world still feared the amber light. No one had told them. <short pause> That morning, Bayu and his friends slipped into the Directorate's broadcast tower, high in the Alps. <short pause> Marshal Adiwangsa was on their side now. He stood before a microphone. No cane. No cap. No insignia of rank.",
+  "token_masuk": 79,
+  "token_audio": 600,
+  "usd": 0.003639,
+  "rekaman_ke": 3,
+  "usd_semua_rekaman": 0.010603
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Light and gentle. The answers are dry and honest. Quiet at the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sekar was under the control desk. Only her feet were showing. <short pause> \"Once that red light's on, the whole world can hear you, sir.\" <short pause> \"Are you... sure?\" <short pause> The Marshal straightened his collar. <short pause> \"No. Turn it on anyway, my dear.\" <short pause> The red light came on.",
+  "token_masuk": 82,
+  "token_audio": 465,
+  "usd": 0.002831,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002831
+ },
+ "tengah-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Plain and urgent, truth after truth, keeping on while danger closes in. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The Directorate sent every jet it had against the tower. The Marshal kept talking. <short pause> The sun was about to erupt, he said. The amber light they feared had come to protect them. <short pause> The people they mourned were only asleep. The Directorate had known, and had killed Doctor Leyla to keep her quiet.",
+  "token_masuk": 70,
+  "token_audio": 415,
+  "usd": 0.002525,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.005092
+ },
+ "tengah-p02a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A father now, not a marshal. Simple, warm and ashamed. Low voice, natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Then the paper slipped from his hand. He told them about his son. <short pause> The boy had tried to warn them all. The Marshal had heard his voice, and hidden it. <short pause> He told them about the porch light at home, how it used to blink three times, calling the boy in.",
+  "token_masuk": 67,
+  "token_audio": 480,
+  "usd": 0.002913,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002913
+ },
+ "tengah-p02b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and clear, the name spoken with love. Then slowly, stillness spreading. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "He asked for only one thing. Remember his name. Raka. <long pause> One by one, the Directorate's jets stopped firing.",
+  "token_masuk": 31,
+  "token_audio": 279,
+  "usd": 0.00169,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00169
+ },
+ "tengah-p03a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and wary, plain facts. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The studio door opened. Director Solheim. Alone, still carrying her glass of water. <short pause> The Directorate had received the Keepers' message long ago. But they had never been sure they had read it right.",
+  "token_masuk": 47,
+  "token_audio": 331,
+  "usd": 0.00201,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00201
+ },
+ "tengah-p03b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "The quoted lines are worn out and utterly sincere, ending in a real question. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Solheim spoke, and the microphone was still on. <short pause> \"Sixty percent certain. That was all we had.\" <short pause> \"A stranger asks us to put all of humanity to sleep, and promises to wake us.\" <short pause> \"What would you have answered?\"",
+  "token_masuk": 62,
+  "token_audio": 391,
+  "usd": 0.002377,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002377
+ },
+ "tengah-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "An honest silence first. The quoted lines are shy, simple and without blame. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "No one answered. It was a fair question. <long pause> Then Bayu's voice came in, from a jet passing outside the window. <short pause> \"I don't know, ma'am. Maybe I'd have been scared, too.\" <short pause> \"But you should've asked us first.\"",
+  "token_masuk": 71,
+  "token_audio": 400,
+  "usd": 0.002436,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.005069
+ },
+ "tengah-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Small, quiet and decisive. The quoted line is calm and final. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Solheim looked at that glass. Then, for the first time, she drank from it. To the last drop. <short pause> She entered a code. Every channel she had once shut down came back. Now anyone could answer. <short pause> \"Then ask them.\"",
+  "token_masuk": 59,
+  "token_audio": 402,
+  "usd": 0.002442,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.005267
+ },
+ "tengah-p06": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Plain and kind, speaking to everyone at once. The last word is a true question. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu took a breath. <short pause> \"This is Karam. I slept in there for eighty-six years. Waking up doesn't hurt.\" <short pause> \"If you don't want to, that's all right. But I'm asking every one of you... Ready?\"",
+  "token_masuk": 66,
+  "token_audio": 340,
+  "usd": 0.002073,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002073
+ },
+ "tengah-p07": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Very still at first. The quoted line is simple and warm. Then a slow warm swell, ending even and respectful. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Silence. A very long one. <long pause> Then the radio crackled. An old voice, from a kitchen in the Andes. Mamá Rosa. <short pause> \"Yes. I'm ready.\" <long pause> Then one more. Then ten. Then all of them at once, in every language there ever was. <short pause> Some answered no. Their voices were heard just as clearly.",
+  "token_masuk": 86,
+  "token_audio": 627,
+  "usd": 0.003805,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003805
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Peaceful and simple, equal warmth for everyone. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "That afternoon, two lines of people walked in different directions. <short pause> One went home, to get ready to sleep. The other went to caves at the foot of the mountains, with blankets, lamps, and seedlings. <short pause> No one stopped them. At the crossroads, they embraced.",
+  "token_masuk": 63,
+  "token_audio": 515,
+  "usd": 0.003122,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003122
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Gentle and slow, discovering it with him. The last sentence is said simply, deeply moved. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu planted the third seed, his jet's shield, in the snow. <short pause> The Marshal stood at the edge, looking out over the valley. <short pause> Far below, one window blinked. Three times. <short pause> Then another window. Then the whole valley. <long pause> They remembered his name.",
+  "token_masuk": 71,
+  "token_audio": 558,
+  "usd": 0.003383,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003383
+ }
+}

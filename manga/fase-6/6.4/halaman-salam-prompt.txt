@@ -1,0 +1,70 @@
+Amber Wing, misi 6.4 "Longhorn", penutup: halaman 2 dari 2, "Siap, Bos", 6 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-6/6.4/halaman-salam.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-4/benda/halaman-benda-1-gabungan.png : GAYA GAMBAR dan cahaya lampu di ruang gelap. Orang dan tempatnya tidak dipakai.
+- manga/desain/bayu.png : BAYU dengan topi dan kacamata tuanya. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/fase-5.png : COLE dengan topi rajut Mateo. Bayu di lembar itu tidak dipakai.
+- manga/desain/zainab-cole.png : COLE, orang di kanan. Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
+- manga/fase-6/6.4/tata-letak-salam.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Never a blue sky; green only where the text says it.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- LIGHT ON THIS PAGE: polar night, clear dark blue sky full of AURORA: tall slow curtains of soft green, rose and gold, bright enough to read by; they throw soft coloured light on snow and faces. Uniforms stay violet, skin stays warm.
+- NO AIRCRAFT AT ALL: never draw an aircraft, a spaceship, a missile or any part of one, not even small or in the distance, except the exact piece a panel asks for (a cockpit seen from inside, a plain wing to sit on, a plain metal surface). They are added later from the game. Where a panel says EMPTY STAGE, that area shows only the calm background described there, in full detail, with nothing hinting that something is missing.
+- NO RING OF LIGHT: never draw a glowing circle, a halo or a target around anybody or around the sun. If the story needs one, it is added later.
+- BODIES: natural adult proportions in every panel. The head is one seventh to one eighth of the body height; the shoulders are two and a half heads wide; a hand is as long as the face from chin to hairline. Neck, shoulders and both arms join naturally. Wrists are straight continuations of the forearm, never bent back or twisted; each hand has the thumb on the correct side. Two people side by side stand at the same scale.
+- HANDS: LEFT hand and RIGHT hand always mean the person's OWN hand. THE THUMB RULE: when we see the BACK of a hand with the fingers pointing up, a LEFT hand has its thumb on the RIGHT side of the picture and a RIGHT hand has its thumb on the LEFT side; when we see the PALM it is the other way round. If the hand points sideways or down, turn the picture until the fingers point up and use the same rule. Every forearm runs straight back to its owner: whoever stands at the LEFT of the picture reaches in from the LEFT. A person who faces us has the own LEFT hand on the RIGHT side of the picture. Check every single hand against this before you finish.
+- NAMED OBJECTS: every object named in a panel is there, whole, and only as often as the text says.
+- EMPTY SCREENS AND PAPERS: every screen, page, sign and label is blank or carries only plain unreadable strokes, exactly as its text says. Words are added later.
+- COLE'S COCKPIT: wide, plain, blue-grey metal, big clear canopy; outside black sky with stars and the thin blue edge of the earth.
+- BAYU: exactly his old sheet: patched dark red-brown leather cap with two hanging ear flaps, scratched old round goggles, patched violet flight uniform with open collar, amber band on his LEFT upper arm, THE PIN on the LEFT side of his chest, thin brown gloves. No scarf. His eyes are NEVER visible, not even as a shadow behind the glass; his feelings show in his mouth, chin, shoulders and hands. Clean skin, no stubble.
+- HIS LEFT WRIST: the red cloth is gone for ever. Only ONE single thin red thread is tied around his LEFT wrist, over the glove.
+- COLE IN THIS PHASE: his sheet, but he never wears the blue beret any more. On his head he wears MATEO'S CAP, the faded orange knitted cap with ear flaps, two short cords and one darker stripe, a little too small for him, brown hair sticking out in front. Big broad man, freckles, light stubble, violet uniform with rolled sleeves, round patch with the head of a longhorn bull. Exactly ONE watch, small and square, on his LEFT wrist. TRANSLATOR on his RIGHT ear, below the edge of the cap.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap, the LEFT side of the picture when he faces us. SEKAR has none. IMPORTANT: draw the box on BAYU'S cap in EVERY panel where his head is visible.
+- TRANSLATOR SIDE: always the person's own RIGHT ear. When a face is turned so that only the LEFT ear is visible, there is no box. Nobody ever has two.
+
+MOOD OF THIS PAGE: A farewell that jokes until the very last word; then endless quiet.
+
+PANEL 1 (left, top, slanted panel). WHEN IT IS READY, I'LL WHISTLE. Close-up of COLE in COLE'S COCKPIT from his RIGHT side, tilted 6 degrees: MATEO'S CAP under a pushed-back plain helmet, two fingers of his RIGHT hand, whole hand, held in front of his pursed lips as if to whistle, eyebrows up, a boy with a secret; aurora far below in the glass.
+MOVES: the two fingers; his cheeks; the light below.
+
+PANEL 2 (centre, top, slanted panel). THE FOURTH SEED. Extreme close-up in BAYU's dark cockpit, tilted 11 degrees: his LEFT hand with the one thin red thread, whole hand and sleeve from the lower LEFT, thumb on the RIGHT side of the picture, has closed around a plain steel ring at the end of a cable and pulls it; golden light flares up from below.
+MOVES: the hand with the ring, as one piece, toward us; the golden light; the red thread.
+
+PANEL 3 (right, top, slanted panel). ONE LAST LOOK. Close-up through a big clear canopy from the front, tilted 4 degrees: COLE, from the chest up, LEFT hand with the square watch (RIGHT side of the picture) laid flat against the inside of the glass, PALM toward us, whole hand, thumb on the LEFT side; he looks at us, serious first, then grinning; reflections of green light glide over the glass.
+MOVES: the hand; his face; the reflections.
+
+PANEL 4 (left, middle, round panel). FROM VERY FAR AWAY. Round panel, extreme close-up of BAYU's RIGHT ear flap with the TRANSLATOR, its tiny light glowing, and the corner of his mouth; he holds his breath to hear better. Dark, a little green light.
+MOVES: the tiny light; the corner of his mouth; a strand of hair.
+
+PANEL 5 (centre, middle, slanted panel). READY, BOSS. Extreme close-up of COLE straight from the front, no tilt, strong soft white-gold light growing from in front: proud, a little afraid, happiest crooked grin, saying two words in a language that is not his, terribly pronounced; MATEO'S CAP crooked.
+MOVES: his lower jaw; the light growing until it is nearly white; the cords.
+
+PANEL 6 (centre, bottom, slanted panel). SKY ABOVE, SKY BELOW. The biggest panel. Low from behind, wide lens, no tilt: BAYU sits in an open cockpit, only its plain dark rim visible at the lower border, from the hips up, back to us, head thrown back, both arms hanging over the rim LEFT and RIGHT, whole hands; around him the sea lies like a mirror full of aurora. EMPTY STAGE: the highest point of the sky, dark and clear.
+MOVES: BAYU's head; rings on the mirror; the aurora above and its mirror image, two layers.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 6, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau mata Bayu terlihat, ada tangan yang kiri dan kanannya tertukar atau jumlah jarinya salah, ada pesawat atau kapal yang tidak diminta, ada tulisan, warna langitnya salah, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-6/6.4/halaman-salam.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

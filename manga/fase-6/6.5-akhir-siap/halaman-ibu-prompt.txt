@@ -1,0 +1,79 @@
+Amber Wing, misi 6.5, akhir "Siap": halaman 2 dari 3, "Baju?", 9 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-6/6.5-akhir-siap/halaman-ibu.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-6/6.5-akhir-siap/halaman-hijau.png : GAYA GAMBAR dan warna HIJAU hutannya. Kerjakan halaman ini sesudahnya.
+- manga/desain/fase-6-ibu.png : IBU BAYU, BAYU TANPA KACAMATA, serta AMINA dan YUSUF.
+- manga/fase-1/1.2/halaman-aula.png : hanya BALIK FOTO TUA di panel bulat bawah: warna kertas dan tepi sobeknya.
+- manga/fase-1/0-prolog/utuh-1.png : RADIO TUA di panel 3 dan pakaian penumpang. Suasananya tidak dipakai.
+- manga/acuan/fase-6/teratai.png : KM TERATAI, warna lambungnya.
+- manga/fase-6/6.5-akhir-siap/tata-letak-ibu.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. The sky is blue and all plants are green on this page.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- SKY AND COLOUR ON THIS PAGE: a soft light blue ordinary sky with ordinary white clouds, and for the first time in the whole story everything that grows is GREEN: wet, deep, many greens, moss, ferns, giant trees. Warm sunlight through leaves. This is the happiest colour of the story.
+- NO AIRCRAFT AT ALL: never draw an aircraft, a spaceship, a missile or any part of one, not even small or in the distance, except the exact piece a panel asks for (a cockpit seen from inside, a plain wing to sit on, a plain metal surface). They are added later from the game. Where a panel says EMPTY STAGE, that area shows only the calm background described there, in full detail, with nothing hinting that something is missing.
+- NO RING OF LIGHT: never draw a glowing circle, a halo or a target around anybody or around the sun. If the story needs one, it is added later.
+- BODIES: natural adult proportions in every panel. The head is one seventh to one eighth of the body height; the shoulders are two and a half heads wide; a hand is as long as the face from chin to hairline. Neck, shoulders and both arms join naturally. Wrists are straight continuations of the forearm, never bent back or twisted; each hand has the thumb on the correct side. Two people side by side stand at the same scale.
+- HANDS: LEFT hand and RIGHT hand always mean the person's OWN hand. THE THUMB RULE: when we see the BACK of a hand with the fingers pointing up, a LEFT hand has its thumb on the RIGHT side of the picture and a RIGHT hand has its thumb on the LEFT side; when we see the PALM it is the other way round. If the hand points sideways or down, turn the picture until the fingers point up and use the same rule. Every forearm runs straight back to its owner: whoever stands at the LEFT of the picture reaches in from the LEFT. A person who faces us has the own LEFT hand on the RIGHT side of the picture. Check every single hand against this before you finish.
+- NAMED OBJECTS: every object named in a panel is there, whole, and only as often as the text says.
+- EMPTY SCREENS AND PAPERS: every screen, page, sign and label is blank or carries only plain unreadable strokes, exactly as its text says. Words are added later.
+- THE BEACH: pale warm sand at low tide, small quiet waves, soft light blue sky, giant green trees behind.
+- THE PASSENGERS: people from long ago in Indonesia: men in dark caps and sarongs or plain shirts, women in kebaya and batik, children; bundles, a bird cage. Sleepy, confused, alive.
+- THE MOTHER: exactly the attached new sheet, twenty-eight, cream lace kebaya, brown batik skirt, cream shawl wrapped twice.
+- BAYU AFTER 412 YEARS: exactly the attached sheet: the young man WITHOUT cap and goggles, messy dark hair, ordinary warm dark brown EYES, now ALWAYS clearly visible, faint round pressure marks of the goggles on his cheeks; old patched violet uniform, amber band on his LEFT upper arm, THE PIN on his chest, no gloves any more, ONE thin red thread around his bare LEFT wrist.
+- THE PHOTOGRAPH: small, old, torn edges, pale brown, on the front only a faded shape, the back EMPTY; writing is added later.
+
+MOOD OF THIS PAGE: Laughter all around, and in the middle two people who do not dare to breathe.
+
+PANEL 1 (left, top, slanted panel). THEY CLIMB DOWN. From the sand, looking up along a mossy dark hull wall that fills the RIGHT half, tilted 12 degrees: a rope ladder; on it, one above the other, complete, an old man in a dark cap, a woman in kebaya with a bundle, a boy; light blue sky at the LEFT.
+MOVES: each person, alone, one rung down; the ladder; drops from the moss.
+
+PANEL 2 (centre, top, slanted panel). CONFUSED. AND ALIVE. The biggest panel. Low wide lens on THE BEACH, tilted 3 degrees: about fifteen of THE PASSENGERS, complete, clear gaps, shading their eyes, touching their own arms, a man laughing at the sun, two children already chasing a crab, a grandmother kissing the sand.
+MOVES: each person or pair, alone; small waves; the crab.
+
+PANEL 3 (right, top, slanted panel). FACE TO FACE. Camera flat on the sand, no tilt: LEFT BAYU's old brown boots, complete to the knees, stopped in the middle of a step; RIGHT, three steps away, a woman's bare feet under the hem of a brown batik skirt; between them one line of foam and one tiny shell.
+MOVES: the foam coming and going; BAYU's front boot; the hem.
+
+PANEL 4 (left, middle, slanted panel). THERE IS NOBODY IN THEM. Close, slightly from above: THE MOTHER from the lips to the hips, shawl wrapped twice, both arms still half closed in a round shape before her chest, whole hands, palms toward herself, LEFT hand at the RIGHT side of the picture; the space between them is EMPTY, only sand far below. She looks down into it.
+MOVES: her arms sinking a little, as one piece; the end of the shawl; her breath.
+
+PANEL 5 (centre, middle, slanted panel). BAJU? BAJU! Close-up of THE MOTHER, tilted 9 degrees: she has turned to the people and calls, eyes wide and searching, hair loose, one hand at her mouth like a trumpet: her RIGHT hand (LEFT side of the picture), whole hand; panic grows in her face.
+MOVES: her lower jaw; her eyes; the hand, as one piece; hair in the wind.
+
+PANEL 6 (right, middle, slanted panel). HE HOLDS IT OUT WITH BOTH HANDS. Extreme close-up at chest height: from the LEFT BAYU's two bare hands, whole hands with patched sleeves, LEFT wrist with the one red thread on the far side, hold THE PHOTOGRAPH by its two lower corners, EMPTY back up, and reach it toward the RIGHT, where THE MOTHER's two hands in lace sleeves, whole hands, are just coming up.
+MOVES: BAYU's hands with the photograph, trembling, as one piece; her fingers coming closer.
+
+PANEL 7 (left, bottom, slanted panel). HER OWN HANDWRITING. Extreme close-up of THE MOTHER's face over the upper edge of THE PHOTOGRAPH, which she holds in both hands at the lower border: she has just read; tears stand in her eyes, lips open; the eyes slowly come up from the paper to us.
+MOVES: her eyes, upward; her lower lip; a tear; the paper.
+
+PANEL 8 (centre, bottom, slanted panel). HIS CHEEKS. HIS EYEBROWS. HIS EARS. Extreme close-up of BAYU straight from the front, no tilt, soft daylight: bare face, brown eyes full of tears, he stands still like a child that is being looked at, chin trembling, trying to smile; he has her cheeks, her eyebrows and her ears.
+MOVES: his eyelids; his chin; a tear; hair in the wind.
+
+PANEL 9 (right, bottom, round panel). THE SONG GOES ON. Round panel, extreme close-up: the small old round-topped wooden radio, tied with a belt to a worn green cockpit seat, moss on it, a fern leaf; its round dial has just begun to glow warm.
+MOVES: the needle; the glow; the fern leaf; dust shaken from the cloth.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 9, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau mata Bayu tertutup kacamata sesudah panel yang membukanya, ada tangan yang kiri dan kanannya tertukar atau jumlah jarinya salah, ada pesawat atau kapal yang tidak diminta, ada tulisan, langit atau hutannya bukan biru dan hijau, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-6/6.5-akhir-siap/halaman-ibu.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

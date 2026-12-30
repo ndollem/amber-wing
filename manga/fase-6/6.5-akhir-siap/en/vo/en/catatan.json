@@ -1,0 +1,134 @@
+{
+ "akhir-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet at first. The quoted lines are a mother's rising fear, urgent and very real, never yelling. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Among them was a young woman. Her arms were still half circled. She stared at the empty space between them. <short pause> \"Baju? Baju! Has anyone seen my boy? He's six years old, he's only wearing one shoe...\"",
+  "token_masuk": 56,
+  "token_audio": 398,
+  "usd": 0.002416,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002416
+ },
+ "akhir-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Total calm, slow and clear. The last word is quiet and truly meant. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu's hand let go of the stick. Then it moved to his chest pocket. <long pause> \"Ready.\"",
+  "token_masuk": 27,
+  "token_audio": 182,
+  "usd": 0.001105,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001105
+ },
+ "akhir-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet for the years. Then bright, fresh and alive, full of wonder. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Four hundred and twelve years later. <long pause> Green. Green everywhere. Wet, and loud with birds. <short pause> The Pipit was caught in the branches of a giant tree. Bayu tumbled down onto the moss. He coughed. Then he laughed. <short pause> He took off his goggles. And he let the sun shine into his eyes.",
+  "token_masuk": 78,
+  "token_audio": 543,
+  "usd": 0.003297,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003297
+ },
+ "akhir-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Playful and soft. The quoted line is sleepy and amazed. Then quietly alert. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "All over the island came tiny cracking sounds, like ice in a glass. <short pause> Sekar stumbled out of the light, fixing her glasses. She saw Bayu. <short pause> \"...Oh. So those are your eyes.\" <short pause> Then she pointed toward the beach.",
+  "token_masuk": 61,
+  "token_audio": 390,
+  "usd": 0.002371,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002371
+ },
+ "akhir-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Hushed wonder, one image at a time. The last sentence is a gift. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The tide was out. An old ship lay tilted on the sand, as if someone had set it there. The Teratai. <short pause> People were climbing down from it. Men in black caps. Women in kebayas. Children. <short pause> Bewildered. And alive.",
+  "token_masuk": 62,
+  "token_audio": 495,
+  "usd": 0.003001,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003001
+ },
+ "akhir-p06a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Slow and searching, tender, almost recognising. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu held out the faded photo, with both hands. <short pause> His mother read her own handwriting. Then she looked up. His cheeks. His brows. His ears.",
+  "token_masuk": 38,
+  "token_audio": 368,
+  "usd": 0.002227,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002227
+ },
+ "akhir-p06b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Soft and warm, following an old song. The last sentence is a quiet miracle. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "From the forest, the old radio in the Pipit's seat crackled, and went on with its song. Bayu hummed along. Up to the word where it always broke off. <long pause> This time, it didn't.",
+  "token_masuk": 54,
+  "token_audio": 405,
+  "usd": 0.002457,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002457
+ },
+ "akhir-p07": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Barely spoken, almost sung, soft, warm and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "\"...the wind will bring it home.\"",
+  "token_masuk": 9,
+  "token_audio": 58,
+  "usd": 0.000353,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.000353
+ },
+ "akhir-p08": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Very tender. The first word is recognised slowly. Then one simple, full sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "\"Bayu.\" <long pause> Those arms, which had held an empty space for more than five hundred years, were full at last.",
+  "token_masuk": 30,
+  "token_audio": 269,
+  "usd": 0.001629,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001629
+ },
+ "akhir-p09": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Glad, warm and unhurried, picture after picture. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "In a field that had become a forest, a porch lamp was still burning. An old man woke up beside it. <short pause> In Kano, two children ran beneath a mango tree. <short pause> In the Andes, a long table, with one extra bowl.",
+  "token_masuk": 57,
+  "token_audio": 434,
+  "usd": 0.002632,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002632
+ },
+ "akhir-p10": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Glad and warm, ending with a chuckle in the voice. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "At the foot of a mountain, kitchen smoke was rising. The children's children of those who had answered no lived there now. <short pause> And in a blue building, a mother was scolding Gilang, because his jet had wrecked her balcony.",
+  "token_masuk": 54,
+  "token_audio": 357,
+  "usd": 0.002169,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002169
+ },
+ "akhir-p11": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and luminous, a smile in the voice, a gentle final answer. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "And at the top of the sky, one point of light was still keeping watch. <short pause> It blinked. Three times. <long pause> Far below, from a small green island, a lamp blinked back.",
+  "token_masuk": 46,
+  "token_audio": 363,
+  "usd": 0.002201,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002201
+ }
+}

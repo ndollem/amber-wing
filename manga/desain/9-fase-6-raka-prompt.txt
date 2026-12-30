@@ -1,0 +1,26 @@
+Lembar tokoh Fase 6 game "Amber Wing": RAKA di dalam baju kaca. SPOILER TERBESAR. Buat SATU gambar saja, dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode.
+
+BRANCH: codex/manga. Gabungkan dulu tepat commit yang tertulis untuk pekerjaan ini di antrean-cx/antrean.json (branch claude/antrean-cx-lersdx), bukan ujung branch lain.
+CEK DULU: kalau manga/desain/fase-6-raka.png sudah ada, berhenti. Jangan membuat gambar apa pun.
+GAMBAR ACUAN, sertakan semuanya sebagai gambar masukan:
+1. manga/desain/raka.png : RAKA. Wajah, alis, hidung, rambut, tinggi, dan bahunya persis ini. Bajunya TIDAK dipakai.
+2. manga/fase-2/2.3-tengah/halaman-desa-gabungan.png : cara menggambar KACA TOSKA bening. Sosoknya tidak ditiru.
+3. manga/acuan/fase-6/cermin-patah.png : warna toska kusam dan kaca madu kapalnya.
+JANGAN menggambar ulang yang sudah punya acuan.
+
+"""
+Character reference sheet, landscape 1536x1024, plain light cream background, no text, no labels, no frames, authentic pixel art in exactly the same style as the attached character sheet: same pixel size, same dark outlines, same flat two-tone shading, same warm amber rim light from the left. Clear empty space between everything, nothing overlapping, nothing cut off by the sheet.
+
+One person only: RAKA, about twenty-two, tall, broad shoulders, exactly the face of his sheet, but after months far away from home: MUCH THINNER, cheeks hollow, skin pale under the brown, dark rings under the eyes, dark messy hair longer than before and damp. Still handsome, still the same proud chin. Warm dark brown eyes with one light point.
+
+HIS SUIT: a smooth, close-fitting flight suit of dull teal glass, like thin overlapping scales, with a soft amber line along the breastbone; no pockets, no buttons, no signs. Dull and scratched. HIS HELMET: smooth teal glass, closed all around, with one big deep AMBER visor; a long crack runs across the visor from upper left to lower right. AROUND HIS NECK: one HALF of an old dull red scarf, faded and frayed, tied in a simple knot, its lower end is one rough torn edge.
+
+LEFT THIRD: two full body figures almost as tall as the sheet: 1 standing from the front, helmet on, visor closed, no face visible, chin raised, arms relaxed, both hands complete; 2 standing three-quarter from his left side, helmet under his LEFT arm, bareheaded, tired.
+MIDDLE THIRD, four large heads without helmet: 1 half unconscious, eyes searching; 2 a weak, happy smile, one thin dark red line of blood at the corner of his mouth; 3 talking fast and urgently, eyebrows pulled up; 4 a very wide smile like a little boy who is called home, eyes looking past us.
+RIGHT THIRD: 1 his upper body half lying in a low pilot's seat, helmet with the visor pushed up over his forehead, scarf at the neck; 2 a close-up of the scarf: two torn halves of the same red cloth side by side, one faded and dull, the other cleaner, their two rough torn edges match exactly like a broken plate; 3 the same scarf whole again, the two halves tied together with one small knot.
+
+Do not draw an open wound. No aircraft, no lettering, no signs. No other people.
+"""
+
+HEMAT: satu kali pembuatan, tanpa variasi. Ulangi satu kali saja kalau ada kesalahan besar: wajahnya bukan Raka, tokohnya terpotong, atau visornya tidak amber. jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+Simpan ke manga/desain/fase-6-raka.png, commit dan push ke codex/manga, tunjukkan kepadaku, lalu berhenti.

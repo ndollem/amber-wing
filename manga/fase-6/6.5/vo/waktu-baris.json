@@ -1,0 +1,379 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 18.53
+   },
+   {
+    "kode": "B2",
+    "mulai": 19.43,
+    "selesai": 35.6
+   },
+   {
+    "kode": "B3a",
+    "mulai": 36.5,
+    "selesai": 45.26
+   },
+   {
+    "kode": "B3b",
+    "mulai": 46.16,
+    "selesai": 62.56
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.24,
+    "selesai": 6.38,
+    "id": "Malam terakhir. Hampir seluruh dunia sudah tidur, di dalam cahaya.",
+    "en": "The last night. Almost the whole world was already asleep, inside the light."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 7.15,
+    "selesai": 12.64,
+    "id": "Di kepulauan akademi, damar berpendar lembut. Tinggal satu benih.",
+    "en": "Across the academy's islands, the damar glowed softly. One seed was left."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 13.31,
+    "selesai": 18.48,
+    "id": "Amber Wing sudah tidak punya mesin. Cuma ada satu pesawat lagi yang bisa mengantarnya.",
+    "en": "The Amber Wing had no engine anymore. Only one other plane could carry it."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 19.43,
+    "selesai": 26.09,
+    "id": "Sekar meletakkan tangannya di lapisan emas itu. Lapisan itu meleleh, seperti mengenalinya.",
+    "en": "Sekar laid her hand on the layer of gold. It melted, as if it knew her."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 27.08,
+    "selesai": 32.41,
+    "id": "Di baliknya, debu yang sama. Tambalan yang sama. Pipit.",
+    "en": "Beneath it was the same dust. The same patches. The Pipit."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 33.55,
+    "selesai": 35.55,
+    "id": "\"Halo, Nek. Nyenyak tidurnya?\"",
+    "en": "\"Hello, old girl. Did you sleep well?\""
+   },
+   {
+    "panel": [
+     "B3a"
+    ],
+    "mulai": 36.5,
+    "selesai": 43.09,
+    "id": "Di lapangan upacara, mereka yang masih terjaga sudah berkumpul. Ada yang membawa selimut. Ada yang membawa bantal.",
+    "en": "On the parade field, those still awake had gathered. Some brought blankets. Some brought pillows."
+   },
+   {
+    "panel": [
+     "B3a"
+    ],
+    "mulai": 43.61,
+    "selesai": 45.14,
+    "id": "Seperti anak-anak yang mau berkemah.",
+    "en": "Like children about to go camping."
+   },
+   {
+    "panel": [
+     "B3b"
+    ],
+    "mulai": 46.16,
+    "selesai": 52.93,
+    "id": "Di tepi lapangan ada gundukan tanah kecil, dengan syal merah yang sudah utuh lagi.",
+    "en": "At the edge of the field was a small mound of earth, with a red scarf, whole again."
+   },
+   {
+    "panel": [
+     "B3b"
+    ],
+    "mulai": 54.75,
+    "selesai": 56.3,
+    "id": "Marsekal duduk di sampingnya.",
+    "en": "The Marshal sat beside it."
+   },
+   {
+    "panel": [
+     "B3b"
+    ],
+    "mulai": 57.44,
+    "selesai": 62.51,
+    "id": "Bayu mendatangi mereka, satu per satu. Dan bertanya.",
+    "en": "Bayu went to them, one by one. And he asked."
+   }
+  ],
+  "alat": []
+ },
+ "babak": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 8.2
+   },
+   {
+    "kode": "B2",
+    "mulai": 9.4,
+    "selesai": 17.76
+   },
+   {
+    "kode": "B3",
+    "mulai": 18.96,
+    "selesai": 34.4
+   },
+   {
+    "kode": "B4",
+    "mulai": 35.6,
+    "selesai": 46.84
+   },
+   {
+    "kode": "B5",
+    "mulai": 48.04,
+    "selesai": 70.24
+   },
+   {
+    "kode": "B6",
+    "mulai": 71.24,
+    "selesai": 97.37
+   },
+   {
+    "kode": "B7",
+    "mulai": 98.87,
+    "selesai": 114.32
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.15,
+    "selesai": 5.47,
+    "id": "Zainab sudah di Kano, di bawah pohon mangganya. Suaranya masuk lewat radio.",
+    "en": "Zainab was already in Kano, beneath her mango tree. Her voice came over the radio."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 6.21,
+    "selesai": 8.18,
+    "id": "\"Saya siap, Karam. Terima kasih.\"",
+    "en": "\"I'm ready, Karam. Thank you.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 9.59,
+    "selesai": 14.0,
+    "id": "Hana menyerahkan jam sakunya. Sekarang jam itu berdetak lagi.",
+    "en": "Hana handed him her pocket watch. It was ticking again."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 14.62,
+    "selesai": 17.75,
+    "id": "\"Jangan sampai terlambat membangunkan saya, ya. ...Saya siap.\"",
+    "en": "\"Don't be late to wake me, all right? ...I'm ready.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 19.22,
+    "selesai": 23.68,
+    "id": "Mayor Wulan mencoret nama terakhir di daftarnya. Namanya sendiri.",
+    "en": "Major Wulan crossed out the last name on her list. Her own."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 24.74,
+    "selesai": 28.02,
+    "id": "\"Lampu hijau itu saya ambil lagi. Saya salah menilai.\"",
+    "en": "\"I'm taking that green light back. I graded you wrong.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 28.98,
+    "selesai": 34.38,
+    "id": "\"Kamu itu amber, Karam. Selalu. Syukurlah. ...Siap.\"",
+    "en": "\"You're amber, Karam. You always were. Thank goodness. ...Ready.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 35.6,
+    "selesai": 41.89,
+    "id": "Marsekal menyalakan lampu teras di sampingnya. Kali ini, ia membiarkannya menyala.",
+    "en": "The Marshal switched on the porch lamp beside him. This time, he left it on."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 42.78,
+    "selesai": 45.28,
+    "id": "\"Biar dia tahu ayahnya di rumah.\"",
+    "en": "\"So he'll know his father's home.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 46.19,
+    "selesai": 46.67,
+    "id": "\"Saya siap.\"",
+    "en": "\"I'm ready.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 48.47,
+    "selesai": 55.1,
+    "id": "Tinggal Sekar. Ia mengencangkan satu baut yang sudah kencang. Lalu mengencangkannya lagi.",
+    "en": "Only Sekar was left. She tightened a bolt that was already tight. Then she tightened it again."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 56.03,
+    "selesai": 60.07,
+    "id": "\"Aku sudah hitung. Mesinnya cukup buat satu putaran. Harusnya.\"",
+    "en": "\"I did the math. The engine's good for one lap. It should be.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 61.24,
+    "selesai": 65.2,
+    "id": "\"Kali ini aku kasih tahu, ya. Dia bakal mati di gerbang kedelapan.\"",
+    "en": "\"I'm telling you this time, okay? She'll die at the eighth gate.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 66.29,
+    "selesai": 68.38,
+    "id": "Bayu mengambil kunci pas itu dari tangannya.",
+    "en": "Bayu took the wrench from her hand."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 69.17,
+    "selesai": 70.21,
+    "id": "\"Makasih sudah bilang.\"",
+    "en": "\"Thanks for telling me.\""
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 72.49,
+    "selesai": 79.92,
+    "id": "Sekar tertawa. Lalu tawanya berubah, dan ia memeluk Bayu, keras sekali.",
+    "en": "Sekar laughed. Then the laugh changed, and she hugged Bayu, very hard."
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 82.33,
+    "selesai": 87.01,
+    "id": "Ia mundur, menghapus kacamatanya, dan berdiri tegak.",
+    "en": "She stepped back, wiped her glasses, and stood up straight."
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 88.16,
+    "selesai": 92.72,
+    "id": "\"Nanti kalau bangun, aku mau teh. Yang panas.\"",
+    "en": "\"When we wake up, I want tea. Hot tea.\""
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 94.93,
+    "selesai": 96.86,
+    "id": "\"...Oke. Siap.\"",
+    "en": "\"...Okay. Ready.\""
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 98.87,
+    "selesai": 107.37,
+    "id": "Sekar tersenyum di dalam cahaya itu. Satu tangannya masih terangkat, seperti mau membetulkan kacamata.",
+    "en": "Sekar was smiling inside the light. One hand was still raised, as if to fix her glasses."
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 108.11,
+    "selesai": 110.34,
+    "id": "Sekarang benar-benar sunyi.",
+    "en": "Now it was truly quiet."
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 111.03,
+    "selesai": 114.26,
+    "id": "Bayu naik ke Pipit. Sendirian.",
+    "en": "Bayu climbed into the Pipit. Alone."
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Hausa",
+    "mulai": 5.76,
+    "ucapan": 6.21
+   },
+   {
+    "bahasa": "Jepang",
+    "mulai": 14.17,
+    "ucapan": 14.62
+   }
+  ]
+ }
+}

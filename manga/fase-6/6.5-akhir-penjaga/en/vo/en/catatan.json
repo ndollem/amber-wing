@@ -1,0 +1,57 @@
+{
+ "akhir-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Calm and spacious. The quoted lines are kind and sure, a choice and not fear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The light passed him by. Then it stopped, and waited. As it always had. <short pause> Bayu's breath came fast. Then slow. <short pause> \"Not yet.\" <short pause> \"There's someone I should keep watch with.\"",
+  "token_masuk": 57,
+  "token_audio": 426,
+  "usd": 0.002584,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002584
+ },
+ "akhir-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Floating upward, peaceful, then warm and funny and heartbreaking at once. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The Pipit had no engine left. It was the light that lifted it. Past the honey sky, to the top of the umbrella. <short pause> There, Cole turned his head. His knitted cap was crooked. He was cursing, laughing, and crying, all at once. Not a sound could be heard. There was no air up there. <long pause> Bayu knocked on the glass of his cockpit. Three times.",
+  "token_masuk": 91,
+  "token_audio": 703,
+  "usd": 0.004263,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.004263
+ },
+ "akhir-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Vast and slow, centuries passing. Then very gentle. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "A very long time later. <long pause> The earth was gray. Then brown. Then green. <short pause> Golden points went out, one by one. People were waking. <short pause> On a beach, a woman looked up, her arms half circled. <short pause> At the top of the sky, a point of light blinked. Three times. <long pause> She raised her hand.",
+  "token_masuk": 86,
+  "token_audio": 704,
+  "usd": 0.004267,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.004267
+ },
+ "akhir-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "At peace, leaving without regret. Then hushed and tense, something seen before. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Then the two lights began to move. Leaving behind an earth that no longer needed them. <long pause> Another world. Night. A storm. Two moons in the sky. <short pause> A strange boat was sinking. There was singing, in a language we do not know. <short pause> And one small figure, afraid.",
+  "token_masuk": 70,
+  "token_audio": 583,
+  "usd": 0.003533,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003533
+ },
+ "akhir-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "The hush of the first night of the story. Slow, quiet, infinitely kind, voiced and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "This time, we are the ones who see it from beneath the water. We are the ones who glow. <short pause> The hand that reaches out is clear and golden. Around its wrist is a single red thread. <long pause> A ring appears around the child, and begins to shrink. Slowly. Politely.",
+  "token_masuk": 67,
+  "token_audio": 524,
+  "usd": 0.003178,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003178
+ }
+}

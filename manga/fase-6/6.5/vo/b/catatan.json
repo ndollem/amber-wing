@@ -1,0 +1,123 @@
+{
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A hush over the whole world, slow and tender. Then the problem, stated simply. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Malam terakhir. Hampir seluruh dunia sudah tidur, di dalam cahaya. <short pause> Di kepulauan akademi, damar berpendar lembut. Tinggal satu benih. <short pause> Amber Wing sudah tidak punya mesin. Cuma ada satu pesawat lagi yang bisa mengantarnya.",
+  "token_masuk": 62,
+  "token_audio": 464,
+  "usd": 0.002815,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002815
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Warm and slow, a homecoming. The quoted line greets an old friend, playful and tender. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sekar meletakkan tangannya di lapisan emas itu. Lapisan itu meleleh, seperti mengenalinya. <short pause> Di baliknya, debu yang sama. Tambalan yang sama. Pipit. <short pause> \"Halo, Nek. Nyenyak tidurnya?\"",
+  "token_masuk": 59,
+  "token_audio": 405,
+  "usd": 0.002459,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002459
+ },
+ "pembuka-p03a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Fond and light, a little playful, like the eve of a camping trip. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di lapangan upacara, mereka yang masih terjaga sudah berkumpul. Ada yang membawa selimut. Ada yang membawa bantal. Seperti anak-anak yang mau berkemah.",
+  "token_masuk": 37,
+  "token_audio": 221,
+  "usd": 0.001344,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001344
+ },
+ "pembuka-p03b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Slower and softer, tender respect. The last words open a door. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di tepi lapangan ada gundukan tanah kecil, dengan syal merah yang sudah utuh lagi. Marsekal duduk di sampingnya. <short pause> Bayu mendatangi mereka, satu per satu. Dan bertanya.",
+  "token_masuk": 47,
+  "token_audio": 410,
+  "usd": 0.002484,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002484
+ },
+ "babak-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Serene and warm, short and unafraid. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Zainab sudah di Kano, di bawah pohon mangganya. Suaranya masuk lewat radio. <short pause> \"Saya siap, Karam. Terima kasih.\"",
+  "token_masuk": 35,
+  "token_audio": 205,
+  "usd": 0.001247,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001247
+ },
+ "babak-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Gentle. The quoted line is polite, with a tiny joke and complete trust. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Hana menyerahkan jam sakunya. Sekarang jam itu berdetak lagi. <short pause> \"Jangan sampai terlambat membangunkan saya, ya. ...Saya siap.\"",
+  "token_masuk": 36,
+  "token_audio": 209,
+  "usd": 0.001272,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001272
+ },
+ "babak-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Dry and warm. The quoted lines are brisk, and the voice gives her away near the end. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Mayor Wulan mencoret nama terakhir di daftarnya. Namanya sendiri. <short pause> \"Lampu hijau itu saya ambil lagi. Saya salah menilai.\" <short pause> \"Kamu itu amber, Karam. Selalu. Syukurlah. ...Siap.\"",
+  "token_masuk": 57,
+  "token_audio": 386,
+  "usd": 0.002344,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002344
+ },
+ "babak-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "At peace, quiet and tender. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Marsekal menyalakan lampu teras di sampingnya. Kali ini, ia membiarkannya menyala. <short pause> \"Biar dia tahu ayahnya di rumah.\" <short pause> \"Saya siap.\"",
+  "token_masuk": 47,
+  "token_audio": 281,
+  "usd": 0.00171,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00171
+ },
+ "babak-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Busy and light, hiding a goodbye. The last quoted line is soft and grateful. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Tinggal Sekar. Ia mengencangkan satu baut yang sudah kencang. Lalu mengencangkannya lagi. <short pause> \"Aku sudah hitung. Mesinnya cukup buat satu putaran. Harusnya.\" <short pause> \"Kali ini aku kasih tahu, ya. Dia bakal mati di gerbang kedelapan.\" <short pause> Bayu mengambil kunci pas itu dari tangannya. <short pause> \"Makasih sudah bilang.\"",
+  "token_masuk": 95,
+  "token_audio": 555,
+  "usd": 0.003377,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003377
+ },
+ "babak-p06": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Laughter turning into tears and back. The last quoted words are brave and small. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sekar tertawa. Lalu tawanya berubah, dan ia memeluk Bayu, keras sekali. <short pause> Ia mundur, menghapus kacamatanya, dan berdiri tegak. <short pause> \"Nanti kalau bangun, aku mau teh. Yang panas.\" <short pause> \"...Oke. Siap.\"",
+  "token_masuk": 66,
+  "token_audio": 654,
+  "usd": 0.003957,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003957
+ },
+ "babak-p07": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Very quiet and vast, simple and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sekar tersenyum di dalam cahaya itu. Satu tangannya masih terangkat, seperti mau membetulkan kacamata. <long pause> Sekarang benar-benar sunyi. <short pause> Bayu naik ke Pipit. Sendirian.",
+  "token_masuk": 52,
+  "token_audio": 387,
+  "usd": 0.002348,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002348
+ }
+}

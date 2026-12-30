@@ -1,0 +1,448 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 22.0
+   },
+   {
+    "kode": "B2",
+    "mulai": 22.8,
+    "selesai": 41.86
+   },
+   {
+    "kode": "B3",
+    "mulai": 42.66,
+    "selesai": 60.89
+   },
+   {
+    "kode": "B4",
+    "mulai": 61.79,
+    "selesai": 80.86
+   },
+   {
+    "kode": "B5",
+    "mulai": 81.66,
+    "selesai": 99.45
+   },
+   {
+    "kode": "B6",
+    "mulai": 100.45,
+    "selesai": 121.53
+   },
+   {
+    "kode": "B7",
+    "mulai": 122.43,
+    "selesai": 135.91
+   },
+   {
+    "kode": "B8",
+    "mulai": 137.11,
+    "selesai": 149.61
+   },
+   {
+    "kode": "B9",
+    "mulai": 151.01,
+    "selesai": 158.24
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.19,
+    "selesai": 1.71,
+    "id": "Hari penyerangan.",
+    "en": "The day of the attack."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 2.31,
+    "selesai": 7.47,
+    "id": "Ratusan jet dari semua negara berjajar",
+    "en": "Hundreds of jets, from every nation, stood wingtip to wingtip."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 7.99,
+    "selesai": 13.07,
+    "id": "di geladak Meridian, sampai ke kapal-kapal di cakrawala. Sayap bertemu sayap.",
+    "en": "Across the Meridian's deck, and on ships all the way to the horizon."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 13.58,
+    "selesai": 17.84,
+    "id": "Bendera yang dulu mereka perebutkan tingginya, sekarang diikat di satu tali.",
+    "en": "The flags they once fought over now hung from a single line."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 18.5,
+    "selesai": 21.98,
+    "id": "Basah. Kusut. Tidak bisa dibedakan lagi.",
+    "en": "Wet. Tangled. You couldn't tell them apart."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 22.8,
+    "selesai": 30.13,
+    "id": "Di depan semuanya, jet baru Bayu. Namanya Amber Wing, sama seperti skuadronnya.",
+    "en": "In front of them all stood Bayu's new jet. Its name was Amber Wing, the same as the squadron."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 31.1,
+    "selesai": 34.45,
+    "id": "Di lambungnya Sekar melukis lampu amber.",
+    "en": "On its hull, Sekar had painted an amber lamp."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 35.17,
+    "selesai": 41.83,
+    "id": "Di bawahnya, kecil-kecil: topi terbalik, topi rajut, sayap elang.",
+    "en": "Beneath it, very small: a backwards cap, a knitted cap, an eagle's wing."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 42.95,
+    "selesai": 46.59,
+    "id": "Sekar menyerahkan jet itu, seperti menyerahkan anaknya.",
+    "en": "Sekar handed over the jet as if it were her own child."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 47.55,
+    "selesai": 53.84,
+    "id": "\"Lima teknologi damar, dua puluh tiga ribu baut, dan satu mesin yang suka nyanyi.\"",
+    "en": "\"Five pieces of damar tech, twenty-three thousand bolts, and one engine that likes to sing.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 54.78,
+    "selesai": 56.95,
+    "id": "\"Tolong pulang bareng dia, ya.\"",
+    "en": "\"Please come home with her, okay?\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 57.82,
+    "selesai": 60.83,
+    "id": "Bayu menepuk kepala Sekar, seperti yang dulu dilakukan Raka.",
+    "en": "Bayu patted Sekar's head, the way Raka used to."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 61.79,
+    "selesai": 66.11,
+    "id": "Marsekal Adiwangsa menunggu di bawah bayangan sayap.",
+    "en": "Marshal Adiwangsa was waiting in the shadow of the wing."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 66.85,
+    "selesai": 71.38,
+    "id": "Ia menatap Bayu dari bawah ke atas, seperti melihat orang lain.",
+    "en": "He looked Bayu up and down, as if he were seeing someone else."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 71.52,
+    "selesai": 75.75,
+    "id": "\"Pilot musuh itu akan menunggumu di atas.\"",
+    "en": "\"That enemy pilot will be waiting for you up there.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 76.53,
+    "selesai": 80.8,
+    "id": "\"Kalau waktunya tiba... yang cepat. Jangan biarkan dia kesakitan.\"",
+    "en": "\"When the time comes... make it quick. Don't let him suffer.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 81.97,
+    "selesai": 83.25,
+    "id": "Bayu heran.",
+    "en": "Bayu didn't understand."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 84.45,
+    "selesai": 86.91,
+    "id": "\"Marsekal... kenapa Marsekal bilang begitu?\"",
+    "en": "\"Marshal... why would you say that?\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 88.21,
+    "selesai": 93.43,
+    "id": "Marsekal tidak menjawab. Ia merapikan kerah Bayu, dan mengancingkannya.",
+    "en": "The Marshal gave no answer. He straightened Bayu's collar, and buttoned it."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 94.75,
+    "selesai": 99.4,
+    "id": "Lalu ia membuka satu kancing lagi, supaya tidak terlalu kencang. Dan pergi.",
+    "en": "Then he undid one button again, so it wouldn't be too tight. And he left."
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 100.45,
+    "selesai": 107.04,
+    "id": "Peluit. Mayor Wulan naik ke atas peti, dengan papan catatannya. Seluruh geladak diam.",
+    "en": "A whistle. Major Wulan climbed onto a crate, with her clipboard. The whole deck fell silent."
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 107.87,
+    "selesai": 108.56,
+    "id": "\"Harmattan!\"",
+    "en": "\"Harmattan!\""
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 109.32,
+    "selesai": 110.42,
+    "id": "Zainab berdiri tegak.",
+    "en": "Zainab stood straight."
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 110.99,
+    "selesai": 111.3,
+    "id": "\"Siap!\"",
+    "en": "\"Ready!\""
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 112.03,
+    "selesai": 112.54,
+    "id": "\"Shiro!\"",
+    "en": "\"Shiro!\""
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 113.19,
+    "selesai": 114.24,
+    "id": "Hana mengangkat dagunya.",
+    "en": "Hana lifted her chin."
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 114.8,
+    "selesai": 115.18,
+    "id": "\"Siap!\"",
+    "en": "\"Ready!\""
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 115.86,
+    "selesai": 116.47,
+    "id": "\"Longhorn!\"",
+    "en": "\"Longhorn!\""
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 117.1,
+    "selesai": 120.31,
+    "id": "Cole menjawab dalam bahasa Indonesia. Logatnya kacau.",
+    "en": "Cole answered in Indonesian. His accent was terrible."
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 120.85,
+    "selesai": 121.51,
+    "id": "\"Siap, Mayor!\"",
+    "en": "\"Ready, Major!\""
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 122.65,
+    "selesai": 129.05,
+    "id": "Penanya berhenti di nama berikutnya. Nama Mateo. Ia tetap membacanya.",
+    "en": "Her pen stopped at the next name. Mateo's. She read it anyway."
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 130.3,
+    "selesai": 130.58,
+    "id": "\"Cóndor.\"",
+    "en": "\"Cóndor.\""
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 132.02,
+    "selesai": 134.26,
+    "id": "Cole menyentuh topi rajut itu.",
+    "en": "Cole touched the knitted cap."
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 135.54,
+    "selesai": 135.87,
+    "id": "\"Hadir.\"",
+    "en": "\"Here.\""
+   },
+   {
+    "panel": [
+     "B8"
+    ],
+    "mulai": 137.11,
+    "selesai": 140.38,
+    "id": "Lalu satu nama lagi. Nama Raka.",
+    "en": "Then one more name. Raka's."
+   },
+   {
+    "panel": [
+     "B8"
+    ],
+    "mulai": 141.16,
+    "selesai": 141.68,
+    "id": "\"Elang.\"",
+    "en": "\"Elang.\""
+   },
+   {
+    "panel": [
+     "B8"
+    ],
+    "mulai": 142.48,
+    "selesai": 144.43,
+    "id": "Bayu menyentuh lencana di dadanya.",
+    "en": "Bayu touched the badge on his chest."
+   },
+   {
+    "panel": [
+     "B8"
+    ],
+    "mulai": 145.08,
+    "selesai": 146.15,
+    "id": "\"Hadir, Mayor.\"",
+    "en": "\"Here, Major.\""
+   },
+   {
+    "panel": [
+     "B8"
+    ],
+    "mulai": 146.94,
+    "selesai": 149.58,
+    "id": "Dua nama itu tidak ia coret.",
+    "en": "She did not cross out those two names."
+   },
+   {
+    "panel": [
+     "B9"
+    ],
+    "mulai": 151.01,
+    "selesai": 154.77,
+    "id": "Mayor Wulan menutup papannya, dan menatap Bayu.",
+    "en": "Major Wulan closed her clipboard, and looked at Bayu."
+   },
+   {
+    "panel": [
+     "B9"
+    ],
+    "mulai": 155.89,
+    "selesai": 156.34,
+    "id": "\"Karam.\"",
+    "en": "\"Karam.\""
+   },
+   {
+    "panel": [
+     "B9"
+    ],
+    "mulai": 157.85,
+    "selesai": 158.22,
+    "id": "\"Siap.\"",
+    "en": "\"Ready.\""
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Hausa",
+    "mulai": 110.54,
+    "ucapan": 110.99
+   },
+   {
+    "bahasa": "Jepang",
+    "mulai": 114.35,
+    "ucapan": 114.8
+   },
+   {
+    "bahasa": "Inggris",
+    "mulai": 135.09,
+    "ucapan": 135.54
+   }
+  ]
+ }
+}

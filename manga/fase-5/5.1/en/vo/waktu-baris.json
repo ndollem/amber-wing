@@ -1,0 +1,402 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 16.98
+   },
+   {
+    "kode": "B2",
+    "mulai": 17.88,
+    "selesai": 31.87
+   },
+   {
+    "kode": "B3",
+    "mulai": 32.57,
+    "selesai": 50.41
+   },
+   {
+    "kode": "B4",
+    "mulai": 51.21,
+    "selesai": 62.05
+   },
+   {
+    "kode": "B5",
+    "mulai": 62.75,
+    "selesai": 75.38
+   },
+   {
+    "kode": "B6",
+    "mulai": 76.08,
+    "selesai": 91.99
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 6.79,
+    "id": "Antartika. Putih sampai ke cakrawala, di bawah langit berwarna madu.",
+    "en": "Antarctica. White as far as the eye could see, under a sky the color of honey."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 7.49,
+    "selesai": 10.86,
+    "id": "Tanahnya terbelah, selebar kota.",
+    "en": "The ground had split open, as wide as a city."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 11.51,
+    "selesai": 16.82,
+    "id": "Dari dasarnya naik cahaya amber. Redup sekali. Tua sekali.",
+    "en": "From the bottom rose an amber light. Very faint. Very old."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 17.88,
+    "selesai": 22.03,
+    "id": "Empat pilot berdiri di tepinya. Dulu lima.",
+    "en": "Four pilots stood at the edge. There used to be five."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 22.99,
+    "selesai": 28.33,
+    "id": "Di antara Cole dan Hana masih ada tempat kosong. Tidak ada yang menyuruh.",
+    "en": "Between Cole and Hana there was still an empty space. No one had asked them to leave it."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 29.59,
+    "selesai": 31.41,
+    "id": "Cole memakai topi rajut Mateo.",
+    "en": "Cole wore Mateo's knitted cap."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 32.57,
+    "selesai": 39.02,
+    "id": "Bayu memakai seragam baru dari Direktorat, dengan topi putih dan kacamata yang mengilap.",
+    "en": "Bayu wore a new uniform from the Directorate, with a white hat and gleaming goggles."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 39.7,
+    "selesai": 42.05,
+    "id": "Yang tua disimpan Sekar.",
+    "en": "The old ones, Sekar was keeping."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 43.58,
+    "selesai": 50.39,
+    "id": "Tuduhan terhadapnya sudah dicabut. Tapi siapa yang menembak Dokter Leyla, tidak ada yang mau menjawab.",
+    "en": "The charges against him had been dropped. But who had shot down Doctor Leyla, no one would say."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 51.21,
+    "selesai": 56.09,
+    "id": "Kapal utama musuh ada jauh di atas langit, di balik perisai yang belum pernah bisa ditembus.",
+    "en": "The enemy's main ship was far above the sky, behind a shield no one had ever broken through."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 56.75,
+    "selesai": 57.99,
+    "id": "Di dalamnya ada Jantung.",
+    "en": "Inside it was the Heart."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 58.58,
+    "selesai": 62.02,
+    "id": "Hancurkan Jantung itu, kata Direktorat, dan perang ini selesai.",
+    "en": "Destroy the Heart, said the Directorate, and this war is over."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 63.03,
+    "selesai": 66.5,
+    "id": "Sekar jongkok di depan layarnya, bibirnya membiru.",
+    "en": "Sekar crouched in front of her screen, her lips turning blue."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 67.36,
+    "selesai": 69.18,
+    "id": "\"Inti yang di bawah itu tua banget.\"",
+    "en": "\"That core down there is ancient.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 69.94,
+    "selesai": 72.72,
+    "id": "\"Kalau dipasang di jet kita, perisai mereka bakal mengira kita punya mereka.\"",
+    "en": "\"Put it in our jets, and their shield will think we're one of them.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 73.59,
+    "selesai": 75.34,
+    "id": "\"Kita bisa masuk lewat pintu depan.\"",
+    "en": "\"We can walk right in through the front door.\""
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 76.32,
+    "selesai": 78.12,
+    "id": "Cole menahan topinya supaya tidak terbang.",
+    "en": "Cole held on to his cap in the wind."
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 78.96,
+    "selesai": 83.09,
+    "id": "\"Pintu depan. Beneran pintu, atau kiasan?\"",
+    "en": "\"Front door. Actual door, or figure of speech?\""
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 83.87,
+    "selesai": 86.06,
+    "id": "Bayu menoleh, dan hampir tersenyum.",
+    "en": "Bayu turned, and almost smiled."
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 86.96,
+    "selesai": 87.93,
+    "id": "\"Kiasan.\"",
+    "en": "\"Figure of speech.\""
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 88.83,
+    "selesai": 90.08,
+    "id": "Cole mengangguk pelan.",
+    "en": "Cole nodded slowly."
+   },
+   {
+    "panel": [
+     "B6"
+    ],
+    "mulai": 90.86,
+    "selesai": 91.94,
+    "id": "\"Mateo pasti ketawa.\"",
+    "en": "\"Mateo would've laughed.\""
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Inggris",
+    "mulai": 78.51,
+    "ucapan": 78.96
+   },
+   {
+    "bahasa": "Inggris",
+    "mulai": 90.41,
+    "ucapan": 90.86
+   }
+  ]
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 25.37
+   },
+   {
+    "kode": "B2",
+    "mulai": 26.37,
+    "selesai": 49.93
+   },
+   {
+    "kode": "B3",
+    "mulai": 50.73,
+    "selesai": 72.86
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 6.75,
+    "id": "Inti tua itu berhasil mereka ambil. Tapi di dasar es, mereka melihat hal lain.",
+    "en": "They got the ancient core out. But at the bottom of the ice, they had seen something else."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 7.98,
+    "selesai": 15.14,
+    "id": "Sebuah hutan, terbungkus damar jutaan tahun lamanya. Daunnya masih hijau.",
+    "en": "A forest, sealed in damar for millions of years. Its leaves were still green."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 16.16,
+    "selesai": 19.39,
+    "id": "Dan seekor hewan kecil, meringkuk di antara akarnya.",
+    "en": "And a small animal, curled up among the roots."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 20.35,
+    "selesai": 21.03,
+    "id": "Hewan itu berkedip.",
+    "en": "It blinked."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 22.09,
+    "selesai": 25.34,
+    "id": "Hana melihatnya. Zainab bilang, itu cuma pantulan cahaya.",
+    "en": "Hana saw it. Zainab said it was only the light."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 26.59,
+    "selesai": 30.56,
+    "id": "Di tenda Direktorat, Bayu menghadap Solheim.",
+    "en": "In the Directorate's tent, Bayu stood before Solheim."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 31.51,
+    "selesai": 35.94,
+    "id": "\"Direktur, di bawah tadi ada yang bergerak. Kami lihat sendiri.\"",
+    "en": "\"Director, something moved down there. We saw it ourselves.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 36.92,
+    "selesai": 40.44,
+    "id": "Pena Solheim berhenti. Cuma sekejap.",
+    "en": "Solheim's pen stopped. Only for an instant."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 41.63,
+    "selesai": 46.78,
+    "id": "\"Cahaya dan es bisa menipu mata. Kalian sudah lama berperang.\"",
+    "en": "\"Light and ice play tricks on the eyes. You've all been fighting a long time.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 47.84,
+    "selesai": 49.91,
+    "id": "\"Tiga hari lagi semuanya selesai.\"",
+    "en": "\"Three more days, and it's over.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 50.73,
+    "selesai": 55.92,
+    "id": "Hana sudah menggambar hewan itu. Solheim mengulurkan tangan, meminta bukunya.",
+    "en": "Hana had drawn the little animal. Solheim held out her hand for the sketchbook."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 57.16,
+    "selesai": 59.77,
+    "id": "Hana menyerahkannya. Itu perintah.",
+    "en": "Hana gave it to her. It was an order."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 61.28,
+    "selesai": 65.5,
+    "id": "Ia menunggu sampai Solheim jauh, lalu membuka sarung tangannya.",
+    "en": "She waited until Solheim was far away, then opened her glove."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 66.56,
+    "selesai": 72.76,
+    "id": "Di dalamnya, selembar gambar yang sudah lebih dulu ia sobek. Hewan itu, dengan mata terbuka.",
+    "en": "Inside was a drawing she had already torn out. The little animal, with its eyes open."
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Norwegia",
+    "mulai": 41.18,
+    "ucapan": 41.63
+   }
+  ]
+ }
+}
