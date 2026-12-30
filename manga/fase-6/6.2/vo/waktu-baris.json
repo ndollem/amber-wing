@@ -1,0 +1,380 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 28.7
+   },
+   {
+    "kode": "B2",
+    "mulai": 29.5,
+    "selesai": 52.21
+   },
+   {
+    "kode": "B3",
+    "mulai": 53.01,
+    "selesai": 70.24
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 3.54,
+    "id": "Kano. Kota yang dulu mereka bakar.",
+    "en": "Kano. The city they had burned."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 4.62,
+    "selesai": 9.68,
+    "id": "Tidak ada warna di sana. Tembok hitam. Tanah abu-abu.",
+    "en": "There was no color left. Black walls. Gray earth."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 11.13,
+    "selesai": 17.21,
+    "id": "Zainab menggali di sektor utara, entah sudah berapa lama. Tangannya berdarah.",
+    "en": "Zainab was digging in the north sector, no one knew how long. Her hands were bleeding."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 18.43,
+    "selesai": 25.16,
+    "id": "Dulu, sektor itu bagiannya sendiri. Waktu itu badai pasir menutup segalanya.",
+    "en": "That sector had been her own. The sandstorm had hidden everything."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 25.97,
+    "selesai": 28.45,
+    "id": "Dan ia yakin, di sinilah rumahnya.",
+    "en": "And she was sure this was where her home had been."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 29.5,
+    "selesai": 35.4,
+    "id": "Bayu mendekat, dengan tangan terbuka. Zainab tidak menoleh.",
+    "en": "Bayu came closer, his hands open. Zainab didn't turn around."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 36.36,
+    "selesai": 42.68,
+    "id": "\"Saya sudah menggali di mana-mana. Tidak ada apa-apa. Cuma abu.\"",
+    "en": "\"I've dug everywhere. There's nothing. Only ash.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 43.36,
+    "selesai": 46.0,
+    "id": "Bayu menjawab, sangat hati-hati.",
+    "en": "Bayu answered, very carefully."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 46.68,
+    "selesai": 52.01,
+    "id": "\"Kapten, benih kedua harus ditanam di sini. Masih ada orang-orang yang bisa...\"",
+    "en": "\"Captain, the second seed has to go here. There are still people who could...\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 53.01,
+    "selesai": 54.73,
+    "id": "Sekop itu berhenti.",
+    "en": "The shovel stopped."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 55.83,
+    "selesai": 61.87,
+    "id": "\"Kalau kamu benar, Karam, berarti aku membunuh anak-anakku.\"",
+    "en": "\"If you're right, Karam, then I killed my children.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 62.83,
+    "selesai": 65.78,
+    "id": "\"Jadi kamu tidak boleh benar.\"",
+    "en": "\"So you can't be right.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 67.07,
+    "selesai": 69.82,
+    "id": "Lalu ia berjalan ke jetnya.",
+    "en": "Then she walked to her jet."
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Hausa",
+    "mulai": 35.91,
+    "ucapan": 36.36
+   },
+   {
+    "bahasa": "Hausa",
+    "mulai": 55.38,
+    "ucapan": 55.83
+   }
+  ]
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "B1a",
+    "mulai": 0.0,
+    "selesai": 19.2
+   },
+   {
+    "kode": "B1b",
+    "mulai": 20.5,
+    "selesai": 25.1
+   },
+   {
+    "kode": "B2",
+    "mulai": 26.3,
+    "selesai": 47.46
+   },
+   {
+    "kode": "B3",
+    "mulai": 48.46,
+    "selesai": 65.6
+   },
+   {
+    "kode": "B4",
+    "mulai": 66.9,
+    "selesai": 79.13
+   },
+   {
+    "kode": "B5a",
+    "mulai": 80.43,
+    "selesai": 95.79
+   },
+   {
+    "kode": "B5b",
+    "mulai": 97.09,
+    "selesai": 108.77
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1a"
+    ],
+    "mulai": 0.0,
+    "selesai": 3.68,
+    "id": "Zainab sudah mengunci jet Bayu. Jarinya di pelatuk.",
+    "en": "Zainab had locked onto Bayu's jet. Her finger was on the trigger."
+   },
+   {
+    "panel": [
+     "B1a"
+    ],
+    "mulai": 4.82,
+    "selesai": 12.28,
+    "id": "Lalu Hana masuk ke radio, dan mengaku. Di sektor empat, bomnya tidak mengenai apa-apa.",
+    "en": "Then Hana came on the radio, and confessed. In sector four, her bombs had hit nothing."
+   },
+   {
+    "panel": [
+     "B1a"
+    ],
+    "mulai": 13.41,
+    "selesai": 19.18,
+    "id": "Ia melihat sebuah pohon mangga di bawah sana, di belakang pasar. Dan ia tidak sanggup.",
+    "en": "She had seen a mango tree down there, behind the market. And she couldn't do it."
+   },
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 20.7,
+    "selesai": 24.83,
+    "id": "Jari Zainab terlepas dari pelatuk. Ia kenal pohon itu.",
+    "en": "Zainab's finger slipped from the trigger. She knew that tree."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 26.3,
+    "selesai": 32.81,
+    "id": "Di balik bukit jelaga, ada satu petak kota yang masih utuh, di bawah lapisan emas.",
+    "en": "Beyond a hill of soot, one patch of the city still stood, under a layer of gold."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 33.9,
+    "selesai": 38.89,
+    "id": "Lorong pasar. Sebuah halaman. Sebuah pohon mangga.",
+    "en": "A market lane. A courtyard. A mango tree."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 40.0,
+    "selesai": 45.07,
+    "id": "Di gerbangnya, Zainab berhenti. Hana menggenggam tangannya.",
+    "en": "At the gate, Zainab stopped. Hana took her hand."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 46.13,
+    "selesai": 47.44,
+    "id": "Mereka masuk berdua.",
+    "en": "They went in together."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 48.66,
+    "selesai": 52.12,
+    "id": "Di bawah pohon itu, dua anak meringkuk.",
+    "en": "Under the tree, two children lay curled up."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 53.06,
+    "selesai": 58.05,
+    "id": "Kakaknya menutupi telinga adiknya, supaya ia tidak mendengar sirene.",
+    "en": "The girl was covering her little brother's ears, so he wouldn't hear the sirens."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 59.01,
+    "selesai": 63.48,
+    "id": "Di dada mereka, cahaya kecil berdenyut. Sekali.",
+    "en": "In their chests, a small light pulsed. Once."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 64.58,
+    "selesai": 65.21,
+    "id": "Lalu sekali lagi.",
+    "en": "Then once more."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 67.14,
+    "selesai": 71.43,
+    "id": "Zainab berlutut. Dahinya menyentuh lapisan emas itu.",
+    "en": "Zainab knelt. Her forehead touched the layer of gold."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 72.86,
+    "selesai": 75.21,
+    "id": "\"Tidur yang nyenyak, anak-anakku.\"",
+    "en": "\"Sleep well, my children.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 76.26,
+    "selesai": 79.11,
+    "id": "\"Mama sudah datang. Mama di sini.\"",
+    "en": "\"Mama's come. Mama is here.\""
+   },
+   {
+    "panel": [
+     "B5a"
+    ],
+    "mulai": 80.66,
+    "selesai": 82.83,
+    "id": "Hana membungkuk, dan mau pergi.",
+    "en": "Hana bowed, and turned to leave."
+   },
+   {
+    "panel": [
+     "B5a"
+    ],
+    "mulai": 83.66,
+    "selesai": 89.21,
+    "id": "Tanpa menoleh, Zainab menangkap ujung lengan bajunya. Dan tidak melepaskannya.",
+    "en": "Without looking back, Zainab caught the end of her sleeve. And didn't let go."
+   },
+   {
+    "panel": [
+     "B5a"
+    ],
+    "mulai": 90.41,
+    "selesai": 95.46,
+    "id": "Bayu menanam benih kedua, pengunci misilnya, di antara akar pohon itu.",
+    "en": "Bayu planted the second seed, his missile lock, among the roots of that tree."
+   },
+   {
+    "panel": [
+     "B5b"
+    ],
+    "mulai": 97.39,
+    "selesai": 101.7,
+    "id": "Jauh di sana, sektor-sektor yang terbakar tetap hitam.",
+    "en": "Far off, the burned sectors were still black."
+   },
+   {
+    "panel": [
+     "B5b"
+    ],
+    "mulai": 102.71,
+    "selesai": 108.71,
+    "id": "Zainab memandanginya lama sekali. Tidak ada yang menyebut berapa orang yang dulu di sana.",
+    "en": "Zainab looked at them for a very long time. No one said how many people had been there."
+   }
+  ],
+  "alat": [
+   {
+    "bahasa": "Hausa",
+    "mulai": 72.41,
+    "ucapan": 72.86
+   }
+  ]
+ }
+}

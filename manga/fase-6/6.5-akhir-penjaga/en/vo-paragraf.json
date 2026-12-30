@@ -1,0 +1,176 @@
+{
+ "potongan": [
+  {
+   "berkas": "akhir-p01",
+   "bagian": "1",
+   "cutscene": "akhir",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Belum",
+   "emosi": "memilih, bukan takut",
+   "gaya": "Calm and spacious. The quoted lines are kind and sure, a choice and not fear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "The light passed him by. Then it stopped, and waited. As it always had. <short pause> Bayu's breath came fast. Then slow. <short pause> \"Not yet.\" <short pause> \"There's someone I should keep watch with.\"",
+   "jeda_sesudah": 1.2,
+   "kira_kira_detik": 14,
+   "baris": [
+    {
+     "id": "Cahaya itu lewat. Lalu berhenti, dan menunggu. Seperti dulu.",
+     "en": "The light passed him by. Then it stopped, and waited. As it always had."
+    },
+    {
+     "id": "Napas Bayu cepat. Lalu pelan.",
+     "en": "Bayu's breath came fast. Then slow."
+    },
+    {
+     "id": "\"Belum.\"",
+     "en": "\"Not yet.\""
+    },
+    {
+     "id": "\"Masih ada yang harus kutemani jaga.\"",
+     "en": "\"There's someone I should keep watch with.\""
+    }
+   ]
+  },
+  {
+   "berkas": "akhir-p02",
+   "bagian": "2",
+   "cutscene": "akhir",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Teman jaga",
+   "emosi": "melayang, lucu, perih",
+   "gaya": "Floating upward, peaceful, then warm and funny and heartbreaking at once. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "The Pipit had no engine left. It was the light that lifted it. Past the honey sky, to the top of the umbrella. <short pause> There, Cole turned his head. His knitted cap was crooked. He was cursing, laughing, and crying, all at once. Not a sound could be heard. There was no air up there. <long pause> Bayu knocked on the glass of his cockpit. Three times.",
+   "jeda_sesudah": 1.4,
+   "kira_kira_detik": 28,
+   "baris": [
+    {
+     "id": "Pipit tidak punya mesin lagi. Cahaya itu yang mengangkatnya.",
+     "en": "The Pipit had no engine left. It was the light that lifted it."
+    },
+    {
+     "id": "Melewati langit madu, sampai ke puncak payung.",
+     "en": "Past the honey sky, to the top of the umbrella."
+    },
+    {
+     "id": "Di sana, Cole menoleh. Topi rajutnya miring.",
+     "en": "There, Cole turned his head. His knitted cap was crooked."
+    },
+    {
+     "id": "Ia mengumpat, tertawa, dan menangis, sekaligus.",
+     "en": "He was cursing, laughing, and crying, all at once."
+    },
+    {
+     "id": "Tidak terdengar apa-apa. Di sana tidak ada udara.",
+     "en": "Not a sound could be heard. There was no air up there."
+    },
+    {
+     "id": "Bayu mengetuk kaca kokpitnya. Tiga kali.",
+     "en": "Bayu knocked on the glass of his cockpit. Three times."
+    }
+   ]
+  },
+  {
+   "berkas": "akhir-p03",
+   "bagian": "3",
+   "cutscene": "akhir",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Lama sekali kemudian",
+   "emosi": "berabad-abad, lalu seorang ibu",
+   "gaya": "Vast and slow, centuries passing. Then very gentle. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "A very long time later. <long pause> The earth was gray. Then brown. Then green. <short pause> Golden points went out, one by one. People were waking. <short pause> On a beach, a woman looked up, her arms half circled. <short pause> At the top of the sky, a point of light blinked. Three times. <long pause> She raised her hand.",
+   "jeda_sesudah": 1.4,
+   "kira_kira_detik": 25,
+   "baris": [
+    {
+     "id": "Lama sekali kemudian.",
+     "en": "A very long time later."
+    },
+    {
+     "id": "Bumi abu-abu. Lalu cokelat. Lalu hijau.",
+     "en": "The earth was gray. Then brown. Then green."
+    },
+    {
+     "id": "Titik-titik emas padam, satu per satu. Orang-orang bangun.",
+     "en": "Golden points went out, one by one. People were waking."
+    },
+    {
+     "id": "Di sebuah pantai, seorang perempuan menengadah, dengan lengan setengah melingkar.",
+     "en": "On a beach, a woman looked up, her arms half circled."
+    },
+    {
+     "id": "Di puncak langit, sebuah titik berkedip. Tiga kali.",
+     "en": "At the top of the sky, a point of light blinked. Three times."
+    },
+    {
+     "id": "Ia mengangkat tangannya.",
+     "en": "She raised her hand."
+    }
+   ]
+  },
+  {
+   "berkas": "akhir-p04",
+   "bagian": "4",
+   "cutscene": "akhir",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Dunia lain",
+   "emosi": "berangkat, lalu badai",
+   "gaya": "At peace, leaving without regret. Then hushed and tense, something seen before. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Then the two lights began to move. Leaving behind an earth that no longer needed them. <long pause> Another world. Night. A storm. Two moons in the sky. <short pause> A strange boat was sinking. There was singing, in a language we do not know. <short pause> And one small figure, afraid.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 25,
+   "baris": [
+    {
+     "id": "Lalu dua titik itu bergerak. Meninggalkan bumi, yang sudah tidak membutuhkan mereka.",
+     "en": "Then the two lights began to move. Leaving behind an earth that no longer needed them."
+    },
+    {
+     "id": "Dunia lain. Malam. Badai. Dua bulan di langit.",
+     "en": "Another world. Night. A storm. Two moons in the sky."
+    },
+    {
+     "id": "Sebuah perahu asing sedang tenggelam. Ada nyanyian, dalam bahasa yang tidak kita kenal.",
+     "en": "A strange boat was sinking. There was singing, in a language we do not know."
+    },
+    {
+     "id": "Dan satu sosok kecil, ketakutan.",
+     "en": "And one small figure, afraid."
+    }
+   ]
+  },
+  {
+   "berkas": "akhir-p05",
+   "bagian": "5",
+   "cutscene": "akhir",
+   "panel": [
+    "B5"
+   ],
+   "judul": "Kita yang bercahaya",
+   "emosi": "sopan, tak terhingga lembut",
+   "gaya": "The hush of the first night of the story. Slow, quiet, infinitely kind, voiced and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "This time, we are the ones who see it from beneath the water. We are the ones who glow. <short pause> The hand that reaches out is clear and golden. Around its wrist is a single red thread. <long pause> A ring appears around the child, and begins to shrink. Slowly. Politely.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 22,
+   "baris": [
+    {
+     "id": "Kali ini, kita yang melihatnya dari bawah air. Kita yang bercahaya.",
+     "en": "This time, we are the ones who see it from beneath the water. We are the ones who glow."
+    },
+    {
+     "id": "Tangan yang terulur itu bening keemasan. Di pergelangannya, terikat sehelai benang merah.",
+     "en": "The hand that reaches out is clear and golden. Around its wrist is a single red thread."
+    },
+    {
+     "id": "Sebuah cincin muncul di sekeliling anak itu, dan mengecil. Pelan. Sopan.",
+     "en": "A ring appears around the child, and begins to shrink. Slowly. Politely."
+    }
+   ]
+  }
+ ]
+}

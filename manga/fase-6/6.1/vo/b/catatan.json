@@ -1,0 +1,167 @@
+{
+ "tengah-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Curious and almost chatty at first. Then a long stop. The last quoted lines are stunned. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Lengan robot kapal selam itu membalik sebuah buku besar. <short pause> \"Aku ketemu daftar penumpangnya. Aneh, deh, semua huruf Y-nya ditulis J. Ini tulisannya 'Surabaja'.\" <short pause> \"Kayak ekornya Pipit.\" <short pause> Lalu Sekar berhenti. Lama sekali. <long pause> \"Yu. Tanggalnya.\" <short pause> \"Kapal ini tenggelam tahun 1961.\"",
+  "token_masuk": 99,
+  "token_audio": 696,
+  "usd": 0.004226,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.004226
+ },
+ "tengah-p04b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Tearful but steady, reading item by item, slower toward the last one. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sekar menangis. Tapi ia terus membaca. <short pause> \"Nomor delapan puluh delapan. Siti Aminah, dua puluh delapan tahun.\" <short pause> \"Nomor delapan puluh sembilan. Baju. Enam tahun.\"",
+  "token_masuk": 55,
+  "token_audio": 359,
+  "usd": 0.002181,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002181
+ },
+ "tengah-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Slow, like someone learning to read. The quoted lines discover the truth word by word. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu mengeluarkan foto itu dari sakunya, lalu membaliknya. <short pause> Baju, enam tahun. <short pause> Huruf J. Yang dibaca Y. <long pause> \"Bukan label pakaian.\" <short pause> \"Itu... itu namaku. Ibu menulis namaku.\"",
+  "token_masuk": 64,
+  "token_audio": 629,
+  "usd": 0.003806,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003806
+ },
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Fast, plain and determined, laying out the stakes. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sembilan belas hari lagi, matahari meledak. <short pause> Satu-satunya jalan: menanam lima benih, di lima tempat, supaya payung itu tumbuh kembali. <short pause> Di malam pesta itu juga, Bayu dan kawan-kawannya meninggalkan Meridian, membawa semua rekaman itu. <short pause> Sejak saat itu, Direktorat memburu mereka sebagai pengkhianat.",
+  "token_masuk": 87,
+  "token_audio": 462,
+  "usd": 0.002815,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.005831
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Brisk with a small smile, then lower and uneasy at the last sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Benih pertama untuk Laut Banda. Di sana, dulu, sebuah kapal tenggelam, dan seorang anak ditemukan. <short pause> Sekar turun dengan kapal selam buatannya sendiri. Bayu menjaganya dari atas. <short pause> Di sekeliling matahari, cincin itu masih ada.",
+  "token_masuk": 62,
+  "token_audio": 408,
+  "usd": 0.002479,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002479
+ },
+ "tengah-p01a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quick and breathless, a chase. The question is sudden and kind. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Jet-jet Direktorat datang mengejar. Lalu matahari berkedip, dan mesin salah satunya mati. <short pause> Bayu menukik mengejar jet yang jatuh itu. Kali ini, ia bertanya dulu. Bolehkah, kalau harus tidur sebentar?",
+  "token_masuk": 55,
+  "token_audio": 341,
+  "usd": 0.002073,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002073
+ },
+ "tengah-p01b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Soft and amazed, the light opening, the voice slowing with it. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Pilot itu menjawab ya. Cahaya amber mekar, dan menangkapnya sejengkal di atas ombak. <short pause> Hana memandanginya dari kokpit. Ternyata cahaya itu lembut.",
+  "token_masuk": 42,
+  "token_audio": 323,
+  "usd": 0.001959,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001959
+ },
+ "tengah-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Hushed and slow, full of awe, voiced and clear. The quoted lines are breathless with disbelief. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di dasar laut, lampu Sekar menyapu sebuah lambung berkarat. Hurufnya masih terbaca. Teratai. <short pause> Di semua jendelanya, ada cahaya amber. <long pause> \"Ketemu... Yu, kapalmu ketemu. Orangnya masih ada semua.\" <short pause> \"Dadanya... dadanya berdenyut, Yu. Mereka hidup.\"",
+  "token_masuk": 81,
+  "token_audio": 646,
+  "usd": 0.003916,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003916
+ },
+ "tengah-p04a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Light and unbelieving in the quoted line, then low and strange. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di atas sana, Bayu tertawa kecil. <short pause> \"Nggak mungkin. Aku ditemukan tahun 2047. Umurku enam tahun.\" <short pause> Tapi memang tidak pernah ada catatan kapal yang tenggelam tahun itu. Dan tidak ada yang pernah bertanya kenapa.",
+  "token_masuk": 61,
+  "token_audio": 449,
+  "usd": 0.002724,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002724
+ },
+ "tengah-p06": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "The slowest and quietest, tender, voiced and clear, with weight on the last two sentences. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Lampu Sekar berhenti di sudut geladak. <short pause> \"Yu... aku lihat ibumu.\" <long pause> Seorang perempuan muda berlutut di sana. Matanya terpejam. Wajahnya tenang. <short pause> Kedua lengannya mendekap erat. <long pause> Mendekap ruang kosong. Seukuran anak umur enam tahun.",
+  "token_masuk": 76,
+  "token_audio": 518,
+  "usd": 0.003146,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003146
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Gentle good news, soft and warm, as if it might wake them. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Dua ratus empat belas orang di kapal itu tidak pernah mati. Mereka tidur. Termasuk ibu Bayu.",
+  "token_masuk": 24,
+  "token_audio": 208,
+  "usd": 0.00126,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00126
+ },
+ "penutup-p02a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Peaceful and gentle, a quiet discovery. Natural pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Senja itu, Bayu dan Sekar duduk di sayap jet, kaki mereka di air. Sekar memeluk radio dari kapal itu. <short pause> Radionya masih menyala. Lagu keroncong itu. Jadi dari sinilah para Penjaga mengenalnya.",
+  "token_masuk": 58,
+  "token_audio": 435,
+  "usd": 0.002639,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002639
+ },
+ "penutup-p02b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and amazed. The last quoted line is a lovely new thought. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sekar bicara pelan. <short pause> \"Mereka mengembalikan satu orang. Dari dua ratus lima belas, cuma kamu.\" <short pause> \"Mungkin supaya ada yang bisa bilang ke kita kalau bangunnya nggak sakit.\"",
+  "token_masuk": 49,
+  "token_audio": 353,
+  "usd": 0.002142,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002142
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and close. The quoted lines are soft and tender, as if it had been obvious all along. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Lagu itu berputar lagi. Lalu putus, di tempat yang sama. <short pause> Sekar menoleh. <short pause> \"'Angin membawanya...'\" <short pause> \"Yu. Namamu kan artinya angin.\" <long pause> Bayu tidak menjawab. Bibirnya mengulang kalimat itu, tanpa suara.",
+  "token_masuk": 70,
+  "token_audio": 473,
+  "usd": 0.002873,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002873
+ },
+ "penutup-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Relief, a long weight lifted. Ends with a small bright spark of hope. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu melihat ke dalam air. <short pause> \"Semua orang bilang aku pembawa sial. Satu kapal mati gara-gara aku.\" <short pause> \"Ternyata nggak ada yang mati.\" <short pause> Ia mencabut radar dari jetnya, dan melepaskannya ke laut. <short pause> Di dasar sana, akar-akar emas menjalar. Dan di langit, muncul selembar benang. <short pause> Benih pertama.",
+  "token_masuk": 97,
+  "token_audio": 593,
+  "usd": 0.003606,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003606
+ }
+}

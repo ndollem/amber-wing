@@ -1,0 +1,260 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01",
+   "bagian": "1",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Aurora",
+   "emosi": "takjub, waktu berdetak",
+   "gaya": "Quiet awe with urgency underneath. Steady pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "The North Pole, at night. Auroras covered the entire sky, bright enough to read by. <short pause> Three seeds had been planted. Three golden threads rose from the earth. But their ends had not yet met.",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 16,
+   "baris": [
+    {
+     "id": "Kutub utara, malam hari. Aurora menutupi seluruh langit, terang sampai bisa membaca buku.",
+     "en": "The North Pole, at night. Auroras covered the entire sky, bright enough to read by."
+    },
+    {
+     "id": "Tiga benih sudah ditanam. Tiga benang emas naik dari bumi.",
+     "en": "Three seeds had been planted. Three golden threads rose from the earth."
+    },
+    {
+     "id": "Tapi ujungnya belum bertemu.",
+     "en": "But their ends had not yet met."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p02",
+   "bagian": "2",
+   "cutscene": "pembuka",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Bukan pertama kalinya",
+   "emosi": "berpikir keras, kagum",
+   "gaya": "Thoughtful and amazed, thinking aloud, soft voice. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Sekar gazed at the ice beneath her boots. <short pause> \"That forest under the ice, they kept that safe, too. Millions of years ago.\" <short pause> \"So this isn't the first time they've held an umbrella over us.\"",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 15,
+   "baris": [
+    {
+     "id": "Sekar menatap es di bawah sepatunya.",
+     "en": "Sekar gazed at the ice beneath her boots."
+    },
+    {
+     "id": "\"Hutan di bawah es itu juga mereka yang simpan. Jutaan tahun lalu.\"",
+     "en": "\"That forest under the ice, they kept that safe, too. Millions of years ago.\""
+    },
+    {
+     "id": "\"Jadi ini bukan pertama kalinya mereka memayungi bumi.\"",
+     "en": "\"So this isn't the first time they've held an umbrella over us.\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p03",
+   "bagian": "3",
+   "cutscene": "pembuka",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Tidak bisa turun lagi",
+   "emosi": "enggan mengatakannya",
+   "gaya": "Quiet and reluctant, reaching something she does not want to say. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Sekar drew the earth in the snow. Her twig stopped, at one empty point above it. <short pause> \"The umbrella needs one point up top. Someone has to hold it from there until everyone's asleep.\" <short pause> \"And then... there's no coming back down.\"",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 20,
+   "baris": [
+    {
+     "id": "Sekar menggambar bumi di atas salju. Rantingnya berhenti, di satu titik kosong di atasnya.",
+     "en": "Sekar drew the earth in the snow. Her twig stopped, at one empty point above it."
+    },
+    {
+     "id": "\"Payungnya butuh satu titik di atas. Ada yang harus memegangnya dari sana sampai semua orang tidur.\"",
+     "en": "\"The umbrella needs one point up top. Someone has to hold it from there until everyone's asleep.\""
+    },
+    {
+     "id": "\"Terus... nggak bisa turun lagi.\"",
+     "en": "\"And then... there's no coming back down.\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p04",
+   "bagian": "4",
+   "cutscene": "pembuka",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Jangan didengarkan",
+   "emosi": "berebut, ringan",
+   "gaya": "Quick, overlapping. The first quoted lines are light and mean it. The last one is desperate. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu had already opened his mouth. A hand covered it. Cole's. <short pause> \"He's about to say 'ready'. Don't listen to him.\" <short pause> \"I'll go.\" <short pause> Bayu pushed the hand away. <short pause> \"No. Cole, no. I'm the one who started all this.\"",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 17,
+   "baris": [
+    {
+     "id": "Bayu sudah membuka mulut. Sebuah tangan menutupinya. Tangan Cole.",
+     "en": "Bayu had already opened his mouth. A hand covered it. Cole's."
+    },
+    {
+     "id": "\"Dia mau bilang 'siap'. Jangan didengarkan.\"",
+     "en": "\"He's about to say 'ready'. Don't listen to him.\""
+    },
+    {
+     "id": "\"Aku saja.\"",
+     "en": "\"I'll go.\""
+    },
+    {
+     "id": "Bayu melepaskan tangan itu.",
+     "en": "Bayu pushed the hand away."
+    },
+    {
+     "id": "\"Nggak. Cole, nggak. Aku yang mulai semua ini.\"",
+     "en": "\"No. Cole, no. I'm the one who started all this.\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p05",
+   "bagian": "5",
+   "cutscene": "pembuka",
+   "panel": [
+    "B5"
+   ],
+   "judul": "Beneran paham",
+   "emosi": "jujur tanpa hiasan",
+   "gaya": "Slow, clear and plain, brother to brother, no jokes. The last quoted line breaks quietly. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Cole took him by the shoulders. He spoke slowly, clearly, without a single figure of speech. <short pause> \"Listen to me. Your mother's been waiting at the bottom of the sea for a hundred years.\" <short pause> \"If you go up there, then when she wakes, her arms will still be empty.\" <short pause> \"Do you understand?\" <long pause> Bayu wanted to say no. He looked down. <short pause> \"...I understand. I really do.\"",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 26,
+   "baris": [
+    {
+     "id": "Cole memegang bahunya. Ia bicara pelan, jelas, tanpa satu kiasan pun.",
+     "en": "Cole took him by the shoulders. He spoke slowly, clearly, without a single figure of speech."
+    },
+    {
+     "id": "\"Dengar. Ibumu menunggu di dasar laut, sudah seratus tahun.\"",
+     "en": "\"Listen to me. Your mother's been waiting at the bottom of the sea for a hundred years.\""
+    },
+    {
+     "id": "\"Kalau kamu yang naik, waktu dia bangun nanti, tangannya tetap kosong.\"",
+     "en": "\"If you go up there, then when she wakes, her arms will still be empty.\""
+    },
+    {
+     "id": "\"Paham?\"",
+     "en": "\"Do you understand?\""
+    },
+    {
+     "id": "Bayu mau bilang tidak. Ia melihat ke bawah.",
+     "en": "Bayu wanted to say no. He looked down."
+    },
+    {
+     "id": "\"...Paham. Beneran paham.\"",
+     "en": "\"...I understand. I really do.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p01",
+   "bagian": "1",
+   "cutscene": "penutup",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Janji Cole",
+   "emosi": "janji, hampir ringan",
+   "gaya": "A promise between friends, almost light, then letting go, drifting apart. Clear and never heavy. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Above the aurora, Cole made a promise. When the umbrella was ready, he would whistle. For real, this time. <short pause> At the edge of the air, Bayu released the damar engine from his jet. The fourth seed. He launched it, and Cole caught it. <short pause> Then Bayu drifted down. And Cole kept climbing.",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 25,
+   "baris": [
+    {
+     "id": "Di atas aurora, Cole berjanji.",
+     "en": "Above the aurora, Cole made a promise."
+    },
+    {
+     "id": "Kalau payungnya sudah siap, ia akan bersiul. Kali ini sungguhan.",
+     "en": "When the umbrella was ready, he would whistle. For real, this time."
+    },
+    {
+     "id": "Di batas udara, Bayu melepas mesin damar dari jetnya. Benih keempat.",
+     "en": "At the edge of the air, Bayu released the damar engine from his jet. The fourth seed."
+    },
+    {
+     "id": "Ia melontarkannya, dan Cole menangkapnya.",
+     "en": "He launched it, and Cole caught it."
+    },
+    {
+     "id": "Lalu Bayu melayang turun. Dan Cole terus naik.",
+     "en": "Then Bayu drifted down. And Cole kept climbing."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p02",
+   "bagian": "2",
+   "cutscene": "penutup",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Satu titik cahaya",
+   "emosi": "jauh, bangga, lalu takjub",
+   "gaya": "Hushed. The quoted words are distant, clumsy and proud. After a silence, a breath of luminous wonder. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "From very far away, his voice still reached them. In Indonesian, his accent as terrible as ever. <short pause> \"Ready, boss.\" <long pause> At the very top of the sky, one point of light came on. <short pause> Three golden threads found it, and joined. Like the ribs of an umbrella.",
+   "jeda_sesudah": 1.3,
+   "kira_kira_detik": 21,
+   "baris": [
+    {
+     "id": "Dari jauh sekali, suaranya masih sampai. Dalam bahasa Indonesia, dengan logat yang tetap kacau.",
+     "en": "From very far away, his voice still reached them. In Indonesian, his accent as terrible as ever."
+    },
+    {
+     "id": "\"Siap, Bos.\"",
+     "en": "\"Ready, boss.\""
+    },
+    {
+     "id": "Di puncak langit, menyala satu titik cahaya.",
+     "en": "At the very top of the sky, one point of light came on."
+    },
+    {
+     "id": "Tiga benang emas menemukannya, dan menyatu. Seperti rangka payung.",
+     "en": "Three golden threads found it, and joined. Like the ribs of an umbrella."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p03",
+   "bagian": "3",
+   "cutscene": "penutup",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Titik itu membalas",
+   "emosi": "rindu, senyum kecil",
+   "gaya": "Hushed and gentle. The three single words are slow and equal. Then a small smile through tears. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Just before dawn, Bayu floated on the sea, in a jet with no engine. Sky above. Sky below. <short pause> He rocked his wings. Left. Right. Left. <long pause> The point of light blinked. Three times.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 19,
+   "baris": [
+    {
+     "id": "Menjelang pagi, Bayu mengapung di atas laut, dengan jet yang mati. Langit di atas. Langit di bawah.",
+     "en": "Just before dawn, Bayu floated on the sea, in a jet with no engine. Sky above. Sky below."
+    },
+    {
+     "id": "Ia menggoyangkan sayapnya. Kiri. Kanan. Kiri.",
+     "en": "He rocked his wings. Left. Right. Left."
+    },
+    {
+     "id": "Titik itu berkedip. Tiga kali.",
+     "en": "The point of light blinked. Three times."
+    }
+   ]
+  }
+ ]
+}

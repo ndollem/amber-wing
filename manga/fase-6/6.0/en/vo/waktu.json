@@ -1,0 +1,179 @@
+{
+ "pembuka": [
+  {
+   "panel": [
+    "B1"
+   ],
+   "mulai": 0.0,
+   "selesai": 25.21
+  },
+  {
+   "panel": [
+    "B2"
+   ],
+   "mulai": 26.71,
+   "selesai": 47.41
+  },
+  {
+   "panel": [
+    "B3"
+   ],
+   "mulai": 48.81,
+   "selesai": 70.42
+  },
+  {
+   "panel": [
+    "B4"
+   ],
+   "mulai": 71.22,
+   "selesai": 85.8
+  },
+  {
+   "panel": [
+    "B5a"
+   ],
+   "mulai": 86.6,
+   "selesai": 100.42
+  },
+  {
+   "panel": [
+    "B5b"
+   ],
+   "mulai": 101.22,
+   "selesai": 118.33
+  },
+  {
+   "panel": [
+    "B6"
+   ],
+   "mulai": 119.53,
+   "selesai": 139.48
+  },
+  {
+   "panel": [
+    "B7"
+   ],
+   "mulai": 140.58,
+   "selesai": 164.98
+  },
+  {
+   "panel": [
+    "B8"
+   ],
+   "mulai": 165.98,
+   "selesai": 180.93
+  },
+  {
+   "panel": [
+    "B9a"
+   ],
+   "mulai": 182.33,
+   "selesai": 195.21
+  },
+  {
+   "panel": [
+    "B9b"
+   ],
+   "mulai": 195.91,
+   "selesai": 209.91
+  },
+  {
+   "panel": [
+    "B10a"
+   ],
+   "mulai": 210.91,
+   "selesai": 225.05
+  },
+  {
+   "panel": [
+    "B10b"
+   ],
+   "mulai": 225.85,
+   "selesai": 241.4
+  },
+  {
+   "panel": [
+    "B11"
+   ],
+   "mulai": 242.6,
+   "selesai": 258.94
+  },
+  {
+   "panel": [
+    "B12"
+   ],
+   "mulai": 260.04,
+   "selesai": 273.22
+  },
+  {
+   "panel": [
+    "B13"
+   ],
+   "mulai": 274.22,
+   "selesai": 300.22
+  },
+  {
+   "panel": [
+    "B14"
+   ],
+   "mulai": 302.22,
+   "selesai": 311.36
+  },
+  {
+   "panel": [
+    "B15"
+   ],
+   "mulai": 312.66,
+   "selesai": 332.81
+  },
+  {
+   "panel": [
+    "B16"
+   ],
+   "mulai": 334.01,
+   "selesai": 350.1
+  },
+  {
+   "panel": [
+    "B17"
+   ],
+   "mulai": 351.4,
+   "selesai": 370.29
+  },
+  {
+   "panel": [
+    "B18"
+   ],
+   "mulai": 371.69,
+   "selesai": 397.62
+  },
+  {
+   "panel": [
+    "B19"
+   ],
+   "mulai": 399.62,
+   "selesai": 418.51
+  },
+  {
+   "panel": [
+    "B20a"
+   ],
+   "mulai": 420.11,
+   "selesai": 436.89
+  },
+  {
+   "panel": [
+    "B20b"
+   ],
+   "mulai": 438.09,
+   "selesai": 452.52
+  },
+  {
+   "panel": [
+    "B21"
+   ],
+   "mulai": 453.42,
+   "selesai": 465.35
+  }
+ ]
+}

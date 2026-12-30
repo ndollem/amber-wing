@@ -1,0 +1,375 @@
+{
+ "akhir": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 7.28
+   },
+   {
+    "kode": "B2",
+    "mulai": 9.28,
+    "selesai": 30.97
+   },
+   {
+    "kode": "B3",
+    "mulai": 31.97,
+    "selesai": 47.55
+   },
+   {
+    "kode": "B4",
+    "mulai": 48.45,
+    "selesai": 68.22
+   },
+   {
+    "kode": "B5",
+    "mulai": 69.12,
+    "selesai": 85.01
+   },
+   {
+    "kode": "B6a",
+    "mulai": 86.11,
+    "selesai": 100.81
+   },
+   {
+    "kode": "B6b",
+    "mulai": 102.11,
+    "selesai": 118.28
+   },
+   {
+    "kode": "B7",
+    "mulai": 119.18,
+    "selesai": 121.44
+   },
+   {
+    "kode": "B8",
+    "mulai": 122.74,
+    "selesai": 133.48
+   },
+   {
+    "kode": "B9",
+    "mulai": 134.88,
+    "selesai": 152.22
+   },
+   {
+    "kode": "B10",
+    "mulai": 153.02,
+    "selesai": 167.27
+   },
+   {
+    "kode": "B11",
+    "mulai": 168.17,
+    "selesai": 182.69
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.25,
+    "selesai": 5.94,
+    "id": "Tangan Bayu melepaskan tuas. Lalu berpindah ke saku dadanya.",
+    "en": "Bayu's hand let go of the stick. Then it moved to his chest pocket."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 6.86,
+    "selesai": 7.25,
+    "id": "\"Siap.\"",
+    "en": "\"Ready.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 9.28,
+    "selesai": 11.8,
+    "id": "Empat ratus dua belas tahun kemudian.",
+    "en": "Four hundred and twelve years later."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 12.46,
+    "selesai": 17.18,
+    "id": "Hijau. Hijau di mana-mana. Basah, dan berisik oleh burung.",
+    "en": "Green. Green everywhere. Wet, and loud with birds."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 17.97,
+    "selesai": 21.2,
+    "id": "Pipit tersangkut di dahan sebuah pohon raksasa.",
+    "en": "The Pipit was caught in the branches of a giant tree."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 21.81,
+    "selesai": 26.31,
+    "id": "Bayu jatuh terduduk di lumut. Batuk. Lalu tertawa.",
+    "en": "Bayu tumbled down onto the moss. He coughed. Then he laughed."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 27.13,
+    "selesai": 30.95,
+    "id": "Ia melepas kacamatanya. Dan membiarkan matahari mengenai matanya.",
+    "en": "He took off his goggles. And he let the sun shine into his eyes."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 32.48,
+    "selesai": 37.09,
+    "id": "Di seluruh pulau terdengar retakan kecil, seperti es di dalam gelas.",
+    "en": "All over the island came tiny cracking sounds, like ice in a glass."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 37.89,
+    "selesai": 42.08,
+    "id": "Sekar terhuyung keluar dari cahaya, sambil membetulkan kacamatanya. Ia melihat Bayu.",
+    "en": "Sekar stumbled out of the light, fixing her glasses. She saw Bayu."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 42.86,
+    "selesai": 45.42,
+    "id": "\"...Oh. Jadi matamu begitu.\"",
+    "en": "\"...Oh. So those are your eyes.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 46.15,
+    "selesai": 47.53,
+    "id": "Lalu ia menunjuk ke arah pantai.",
+    "en": "Then she pointed toward the beach."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 48.68,
+    "selesai": 57.42,
+    "id": "Laut sedang surut. Sebuah kapal tua tergeletak miring di pasir, seperti ada yang menaruhnya di sana. KM Teratai.",
+    "en": "The tide was out. An old ship lay tilted on the sand, as if someone had set it there. The Teratai."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 58.29,
+    "selesai": 64.86,
+    "id": "Orang-orang turun dari sana. Laki-laki berpeci. Perempuan berkebaya. Anak-anak.",
+    "en": "People were climbing down from it. Men in black caps. Women in kebayas. Children."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 65.88,
+    "selesai": 68.17,
+    "id": "Bingung. Dan hidup.",
+    "en": "Bewildered. And alive."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 69.12,
+    "selesai": 73.93,
+    "id": "Di antara mereka ada seorang perempuan muda. Kedua lengannya masih setengah melingkar.",
+    "en": "Among them was a young woman. Her arms were still half circled."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 74.84,
+    "selesai": 76.87,
+    "id": "Ia menatap ruang kosong di antaranya.",
+    "en": "She stared at the empty space between them."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 77.8,
+    "selesai": 84.93,
+    "id": "\"Baju? Baju! Ada yang lihat anak saya? Umurnya enam tahun, dia pakai sepatu cuma sebelah...\"",
+    "en": "\"Baju? Baju! Has anyone seen my boy? He's six years old, he's only wearing one shoe...\""
+   },
+   {
+    "panel": [
+     "B6a"
+    ],
+    "mulai": 86.11,
+    "selesai": 90.44,
+    "id": "Bayu mengulurkan foto luntur itu, dengan dua tangan.",
+    "en": "Bayu held out the faded photo, with both hands."
+   },
+   {
+    "panel": [
+     "B6a"
+    ],
+    "mulai": 91.46,
+    "selesai": 100.79,
+    "id": "Ibunya membaca tulisannya sendiri. Lalu ia mengangkat wajah. Pipinya. Alisnya. Telinganya.",
+    "en": "His mother read her own handwriting. Then she looked up. His cheeks. His brows. His ears."
+   },
+   {
+    "panel": [
+     "B6b"
+    ],
+    "mulai": 102.11,
+    "selesai": 108.76,
+    "id": "Dari arah hutan, radio tua di kursi Pipit berderak, dan melanjutkan lagunya.",
+    "en": "From the forest, the old radio in the Pipit's seat crackled, and went on with its song."
+   },
+   {
+    "panel": [
+     "B6b"
+    ],
+    "mulai": 109.41,
+    "selesai": 113.78,
+    "id": "Bayu ikut bersenandung. Sampai di kata yang selalu putus itu.",
+    "en": "Bayu hummed along. Up to the word where it always broke off."
+   },
+   {
+    "panel": [
+     "B6b"
+    ],
+    "mulai": 115.71,
+    "selesai": 116.36,
+    "id": "Kali ini, tidak putus.",
+    "en": "This time, it didn't."
+   },
+   {
+    "panel": [
+     "B7"
+    ],
+    "mulai": 119.18,
+    "selesai": 121.32,
+    "id": "\"...angin membawanya pulang.\"",
+    "en": "\"...the wind will bring it home.\""
+   },
+   {
+    "panel": [
+     "B8"
+    ],
+    "mulai": 123.15,
+    "selesai": 123.84,
+    "id": "\"Bayu.\"",
+    "en": "\"Bayu.\""
+   },
+   {
+    "panel": [
+     "B8"
+    ],
+    "mulai": 125.22,
+    "selesai": 133.46,
+    "id": "Kedua lengan itu, yang mendekap ruang kosong selama lebih dari lima ratus tahun, akhirnya penuh.",
+    "en": "Those arms, which had held an empty space for more than five hundred years, were full at last."
+   },
+   {
+    "panel": [
+     "B9"
+    ],
+    "mulai": 135.12,
+    "selesai": 142.18,
+    "id": "Di lapangan yang sudah menjadi hutan, sebuah lampu teras masih menyala. Seorang lelaki tua terbangun di sampingnya.",
+    "en": "In a field that had become a forest, a porch lamp was still burning. An old man woke up beside it."
+   },
+   {
+    "panel": [
+     "B9"
+    ],
+    "mulai": 142.99,
+    "selesai": 146.48,
+    "id": "Di Kano, dua anak berlari di bawah pohon mangga.",
+    "en": "In Kano, two children ran beneath a mango tree."
+   },
+   {
+    "panel": [
+     "B9"
+    ],
+    "mulai": 147.35,
+    "selesai": 151.89,
+    "id": "Di Andes, sebuah meja panjang, dengan satu mangkuk ekstra.",
+    "en": "In the Andes, a long table, with one extra bowl."
+   },
+   {
+    "panel": [
+     "B10"
+    ],
+    "mulai": 153.28,
+    "selesai": 156.19,
+    "id": "Di kaki gunung, asap dapur mengepul.",
+    "en": "At the foot of a mountain, kitchen smoke was rising."
+   },
+   {
+    "panel": [
+     "B10"
+    ],
+    "mulai": 156.93,
+    "selesai": 160.53,
+    "id": "Di sana tinggal anak cucu mereka yang dulu menjawab tidak.",
+    "en": "The children's children of those who had answered no lived there now."
+   },
+   {
+    "panel": [
+     "B10"
+    ],
+    "mulai": 161.21,
+    "selesai": 167.06,
+    "id": "Dan di sebuah gedung biru, seorang ibu memarahi Gilang, karena jetnya merusak balkon.",
+    "en": "And in a blue building, a mother was scolding Gilang, because his jet had wrecked her balcony."
+   },
+   {
+    "panel": [
+     "B11"
+    ],
+    "mulai": 168.17,
+    "selesai": 173.7,
+    "id": "Dan di puncak langit, satu titik cahaya masih berjaga.",
+    "en": "And at the top of the sky, one point of light was still keeping watch."
+   },
+   {
+    "panel": [
+     "B11"
+    ],
+    "mulai": 174.57,
+    "selesai": 176.63,
+    "id": "Ia berkedip. Tiga kali.",
+    "en": "It blinked. Three times."
+   },
+   {
+    "panel": [
+     "B11"
+    ],
+    "mulai": 177.53,
+    "selesai": 182.38,
+    "id": "Jauh di bawah, dari sebuah pulau kecil yang hijau, sebuah lampu membalas.",
+    "en": "Far below, from a small green island, a lamp blinked back."
+   }
+  ],
+  "alat": []
+ }
+}

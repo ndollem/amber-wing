@@ -1,0 +1,134 @@
+{
+ "akhir-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet at first. The quoted lines are a mother's rising fear, urgent and very real, never yelling. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di antara mereka ada seorang perempuan muda. Kedua lengannya masih setengah melingkar. Ia menatap ruang kosong di antaranya. <short pause> \"Baju? Baju! Ada yang lihat anak saya? Umurnya enam tahun, dia pakai sepatu cuma sebelah...\"",
+  "token_masuk": 54,
+  "token_audio": 441,
+  "usd": 0.002673,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002673
+ },
+ "akhir-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Total calm, slow and clear. The last word is quiet and truly meant. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Tangan Bayu melepaskan tuas. Lalu berpindah ke saku dadanya. <long pause> \"Siap.\"",
+  "token_masuk": 28,
+  "token_audio": 163,
+  "usd": 0.000992,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.000992
+ },
+ "akhir-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet for the years. Then bright, fresh and alive, full of wonder. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Empat ratus dua belas tahun kemudian. <long pause> Hijau. Hijau di mana-mana. Basah, dan berisik oleh burung. <short pause> Pipit tersangkut di dahan sebuah pohon raksasa. Bayu jatuh terduduk di lumut. Batuk. Lalu tertawa. <short pause> Ia melepas kacamatanya. Dan membiarkan matahari mengenai matanya.",
+  "token_masuk": 88,
+  "token_audio": 576,
+  "usd": 0.0035,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.0035
+ },
+ "akhir-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Playful and soft. The quoted line is sleepy and amazed. Then quietly alert. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di seluruh pulau terdengar retakan kecil, seperti es di dalam gelas. <short pause> Sekar terhuyung keluar dari cahaya, sambil membetulkan kacamatanya. Ia melihat Bayu. <short pause> \"...Oh. Jadi matamu begitu.\" <short pause> Lalu ia menunjuk ke arah pantai.",
+  "token_masuk": 66,
+  "token_audio": 486,
+  "usd": 0.002949,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002949
+ },
+ "akhir-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Hushed wonder, one image at a time. The last sentence is a gift. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Laut sedang surut. Sebuah kapal tua tergeletak miring di pasir, seperti ada yang menaruhnya di sana. KM Teratai. <short pause> Orang-orang turun dari sana. Laki-laki berpeci. Perempuan berkebaya. Anak-anak. <short pause> Bingung. Dan hidup.",
+  "token_masuk": 68,
+  "token_audio": 514,
+  "usd": 0.003118,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003118
+ },
+ "akhir-p06a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Slow and searching, tender, almost recognising. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu mengulurkan foto luntur itu, dengan dua tangan. <short pause> Ibunya membaca tulisannya sendiri. Lalu ia mengangkat wajah. Pipinya. Alisnya. Telinganya.",
+  "token_masuk": 42,
+  "token_audio": 394,
+  "usd": 0.002385,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002385
+ },
+ "akhir-p06b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Soft and warm, following an old song. The last sentence is a quiet miracle. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Dari arah hutan, radio tua di kursi Pipit berderak, dan melanjutkan lagunya. Bayu ikut bersenandung. Sampai di kata yang selalu putus itu. <long pause> Kali ini, tidak putus.",
+  "token_masuk": 48,
+  "token_audio": 363,
+  "usd": 0.002202,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002202
+ },
+ "akhir-p07": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Barely spoken, almost sung, soft, warm and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "\"...angin membawanya pulang.\"",
+  "token_masuk": 8,
+  "token_audio": 54,
+  "usd": 0.000328,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.000328
+ },
+ "akhir-p08": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Very tender. The first word is recognised slowly. Then one simple, full sentence. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "\"Bayu.\" <long pause> Kedua lengan itu, yang mendekap ruang kosong selama lebih dari lima ratus tahun, akhirnya penuh.",
+  "token_masuk": 28,
+  "token_audio": 213,
+  "usd": 0.001292,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001292
+ },
+ "akhir-p09": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Glad, warm and unhurried, picture after picture. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di lapangan yang sudah menjadi hutan, sebuah lampu teras masih menyala. Seorang lelaki tua terbangun di sampingnya. <short pause> Di Kano, dua anak berlari di bawah pohon mangga. <short pause> Di Andes, sebuah meja panjang, dengan satu mangkuk ekstra.",
+  "token_masuk": 59,
+  "token_audio": 443,
+  "usd": 0.002687,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002687
+ },
+ "akhir-p10": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Glad and warm, ending with a chuckle in the voice. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di kaki gunung, asap dapur mengepul. Di sana tinggal anak cucu mereka yang dulu menjawab tidak. <short pause> Dan di sebuah gedung biru, seorang ibu memarahi Gilang, karena jetnya merusak balkon.",
+  "token_masuk": 47,
+  "token_audio": 324,
+  "usd": 0.001968,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.001968
+ },
+ "akhir-p11": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and luminous, a smile in the voice, a gentle final answer. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Dan di puncak langit, satu titik cahaya masih berjaga. <short pause> Ia berkedip. Tiga kali. <long pause> Jauh di bawah, dari sebuah pulau kecil yang hijau, sebuah lampu membalas.",
+  "token_masuk": 48,
+  "token_audio": 354,
+  "usd": 0.002148,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002148
+ }
+}

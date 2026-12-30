@@ -1,0 +1,808 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01",
+   "bagian": "1",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Tiga ketukan",
+   "emosi": "terengah, lalu berhenti",
+   "gaya": "Breathless and hurried, then a sudden stop. The last sentences are hushed but clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "That night, up on the deck, people were still celebrating. <short pause> Bayu ran down to the lower hangar. He had to tell someone about the ring around the sun. <short pause> Then he stopped. Under a single lamp lay the wreck of the Mirror, just lifted from the sea. <long pause> From inside came a knocking. Weak. Three times.",
+   "jeda_sesudah": 1.5,
+   "kira_kira_detik": 26,
+   "baris": [
+    {
+     "id": "Malam itu, di geladak, orang-orang masih berpesta.",
+     "en": "That night, up on the deck, people were still celebrating."
+    },
+    {
+     "id": "Bayu berlari turun ke hanggar bawah. Ia harus memberi tahu seseorang soal cincin di matahari itu.",
+     "en": "Bayu ran down to the lower hangar. He had to tell someone about the ring around the sun."
+    },
+    {
+     "id": "Lalu ia berhenti. Di bawah satu lampu tergeletak bangkai Cermin, yang baru diangkat dari laut.",
+     "en": "Then he stopped. Under a single lamp lay the wreck of the Mirror, just lifted from the sea."
+    },
+    {
+     "id": "Dari dalamnya, terdengar ketukan. Lemah. Tiga kali.",
+     "en": "From inside came a knocking. Weak. Three times."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p02",
+   "bagian": "2",
+   "cutscene": "pembuka",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Sobekannya cocok",
+   "emosi": "pelan, meneliti",
+   "gaya": "Slow and careful, one detail at a time, dread and hope together. The last sentence is very quiet and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "The cockpit opened, like petals. <short pause> Inside was someone, their visor cracked. Around their neck, half of a red scarf. <short pause> Bayu looked at the cloth on his own wrist. <long pause> The torn edges matched.",
+   "jeda_sesudah": 1.4,
+   "kira_kira_detik": 16,
+   "baris": [
+    {
+     "id": "Kokpit itu terbuka, seperti kelopak.",
+     "en": "The cockpit opened, like petals."
+    },
+    {
+     "id": "Di dalamnya ada seseorang, dengan visor yang retak.",
+     "en": "Inside was someone, their visor cracked."
+    },
+    {
+     "id": "Di lehernya, separuh syal merah.",
+     "en": "Around their neck, half of a red scarf."
+    },
+    {
+     "id": "Bayu melihat kain di pergelangannya sendiri.",
+     "en": "Bayu looked at the cloth on his own wrist."
+    },
+    {
+     "id": "Sobekannya cocok.",
+     "en": "The torn edges matched."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p03",
+   "bagian": "3",
+   "cutscene": "pembuka",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Raka",
+   "emosi": "hening, lalu serak gembira",
+   "gaya": "Trembling quiet. One name after a silence. The quoted lines are hoarse, glad and teasing. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "With shaking hands, he lifted the visor. <long pause> Raka. <short pause> Thinner. Pale. There was blood at the corner of his mouth. <short pause> He saw the old hat and goggles, and he smiled. <short pause> \"There you are... finally. I've been calling you for months, Karam.\" <short pause> \"Why didn't you ever answer?\"",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 21,
+   "baris": [
+    {
+     "id": "Dengan tangan gemetar, ia mengangkat visor itu.",
+     "en": "With shaking hands, he lifted the visor."
+    },
+    {
+     "id": "Raka.",
+     "en": "Raka."
+    },
+    {
+     "id": "Lebih kurus. Pucat. Ada darah di sudut mulutnya.",
+     "en": "Thinner. Pale. There was blood at the corner of his mouth."
+    },
+    {
+     "id": "Ia melihat topi dan kacamata tua itu, dan tersenyum.",
+     "en": "He saw the old hat and goggles, and he smiled."
+    },
+    {
+     "id": "\"Nah... akhirnya. Aku memanggilmu berbulan-bulan, Karam.\"",
+     "en": "\"There you are... finally. I've been calling you for months, Karam.\""
+    },
+    {
+     "id": "\"Kenapa kamu nggak pernah jawab?\"",
+     "en": "\"Why didn't you ever answer?\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p04",
+   "bagian": "4",
+   "cutscene": "pembuka",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Itu kamu?",
+   "emosi": "runtuh",
+   "gaya": "Shattered and hurried. The quoted lines run over each other, desperate, never yelling. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu's knees gave way. He pressed both hands against Raka's wound. <short pause> \"I couldn't hear. Raka, I couldn't hear anything, just static...\" <short pause> \"That was you? All this time, that was you?\"",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 16,
+   "baris": [
+    {
+     "id": "Lutut Bayu menyerah. Ia menekan luka Raka dengan kedua tangannya.",
+     "en": "Bayu's knees gave way. He pressed both hands against Raka's wound."
+    },
+    {
+     "id": "\"Aku nggak dengar. Ka, aku nggak dengar apa-apa, cuma suara kresek-kresek...\"",
+     "en": "\"I couldn't hear. Raka, I couldn't hear anything, just static...\""
+    },
+    {
+     "id": "\"Itu kamu? Dari dulu itu kamu?\"",
+     "en": "\"That was you? All this time, that was you?\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p05a",
+   "bagian": "5",
+   "cutscene": "pembuka",
+   "panel": [
+    "B5a"
+   ],
+   "judul": "Rahasia",
+   "emosi": "tergesa",
+   "gaya": "Startled, then quick and tense, hands working fast. The single words land hard. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "In the doorway, two glasses fell and broke. Sekar. <short pause> She ran a cable from the wreck, and matched its signal against the Meridian's radio archive. <short pause> Every call was there. Hundreds of them. Stamped in red. Classified.",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 17,
+   "baris": [
+    {
+     "id": "Di ambang pintu, dua gelas jatuh dan pecah. Sekar.",
+     "en": "In the doorway, two glasses fell and broke. Sekar."
+    },
+    {
+     "id": "Ia menarik kabel dari bangkai itu, dan mencocokkan sinyalnya dengan arsip radio Meridian.",
+     "en": "She ran a cable from the wreck, and matched its signal against the Meridian's radio archive."
+    },
+    {
+     "id": "Semua panggilan itu ada di sana. Ratusan. Dicap merah. Rahasia.",
+     "en": "Every call was there. Hundreds of them. Stamped in red. Classified."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p05b",
+   "bagian": "5",
+   "cutscene": "pembuka",
+   "panel": [
+    "B5b"
+   ],
+   "judul": "Rahasia",
+   "emosi": "suara Raka, lalu ngeri",
+   "gaya": "Tense. The first quoted line is bright, urgent and alive. The last one is horrified and low. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "She played one. The static parted, and there was Raka's voice. <short pause> \"Karam, it's me! I'm alive! Don't shoot, okay? Just listen!\" <long pause> Sekar covered her mouth. <short pause> \"We blocked the signal. It wasn't them. It was our own people.\"",
+   "jeda_sesudah": 1.2,
+   "kira_kira_detik": 19,
+   "baris": [
+    {
+     "id": "Ia memutar satu. Derau itu tersibak, dan terdengar suara Raka.",
+     "en": "She played one. The static parted, and there was Raka's voice."
+    },
+    {
+     "id": "\"Karam, ini aku! Aku hidup! Jangan tembak dulu, ya, dengarkan!\"",
+     "en": "\"Karam, it's me! I'm alive! Don't shoot, okay? Just listen!\""
+    },
+    {
+     "id": "Sekar menutup mulutnya.",
+     "en": "Sekar covered her mouth."
+    },
+    {
+     "id": "\"Kita yang menutup sinyalnya. Bukan mereka. Orang-orang kita sendiri.\"",
+     "en": "\"We blocked the signal. It wasn't them. It was our own people.\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p06",
+   "bagian": "6",
+   "cutscene": "pembuka",
+   "panel": [
+    "B6"
+   ],
+   "judul": "Selimut",
+   "emosi": "tergesa, lembut, lalu membeku",
+   "gaya": "Hurried and tender, like a man running for a train. The last sentence is completely still. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Cole, Hana, and Zainab were standing behind them now. <short pause> Raka clutched Bayu's shirt. There was no time. <short pause> \"Listen, I don't have long. Damar isn't a weapon. It's a blanket.\" <short pause> \"Everyone inside is only sleeping. Gilang's asleep, Bayu. So is his mom.\" <long pause> Zainab did not move at all.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 23,
+   "baris": [
+    {
+     "id": "Cole, Hana, dan Zainab sudah berdiri di belakang mereka.",
+     "en": "Cole, Hana, and Zainab were standing behind them now."
+    },
+    {
+     "id": "Raka memegang baju Bayu. Tergesa.",
+     "en": "Raka clutched Bayu's shirt. There was no time."
+    },
+    {
+     "id": "\"Dengar, waktuku sedikit. Damar itu bukan senjata. Itu selimut.\"",
+     "en": "\"Listen, I don't have long. Damar isn't a weapon. It's a blanket.\""
+    },
+    {
+     "id": "\"Semua orang di dalamnya cuma tidur. Gilang tidur, Yu. Ibunya juga.\"",
+     "en": "\"Everyone inside is only sleeping. Gilang's asleep, Bayu. So is his mom.\""
+    },
+    {
+     "id": "Zainab tidak bergerak sama sekali.",
+     "en": "Zainab did not move at all."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p07",
+   "bagian": "7",
+   "cutscene": "pembuka",
+   "panel": [
+    "B7"
+   ],
+   "judul": "Payung",
+   "emosi": "menjelaskan dengan sabar",
+   "gaya": "Gentle, explaining as if to a child. Then quiet and empty at the end. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Raka pointed upward. <short pause> \"The sun's about to erupt. Our old sky, the honey-colored one, that was their umbrella.\" <short pause> \"They were holding it over us, while they tucked us in one by one.\" <long pause> Bayu turned to the open hatch. The night sky was perfectly clear. <short pause> Nothing was sheltering them anymore.",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 24,
+   "baris": [
+    {
+     "id": "Raka menunjuk ke atas.",
+     "en": "Raka pointed upward."
+    },
+    {
+     "id": "\"Mataharinya mau meledak. Langit kita yang dulu, yang warnanya kayak madu itu, itu payung mereka.\"",
+     "en": "\"The sun's about to erupt. Our old sky, the honey-colored one, that was their umbrella.\""
+    },
+    {
+     "id": "\"Mereka memayungi kita, sambil menyelimuti kita satu-satu.\"",
+     "en": "\"They were holding it over us, while they tucked us in one by one.\""
+    },
+    {
+     "id": "Bayu menoleh ke palka yang terbuka. Langit malam itu bersih sekali.",
+     "en": "Bayu turned to the open hatch. The night sky was perfectly clear."
+    },
+    {
+     "id": "Tidak ada lagi yang memayungi.",
+     "en": "Nothing was sheltering them anymore."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p08",
+   "bagian": "8",
+   "cutscene": "pembuka",
+   "panel": [
+    "B8"
+   ],
+   "judul": "Arti cincin itu",
+   "emosi": "berbisik, terkuak",
+   "gaya": "Hushed and close, voiced and clear. The answer is given softly and the last word is a true question. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Hana whispered. <short pause> \"Then the ring...\" <short pause> Raka looked at Bayu. <short pause> \"Only people who've slept inside can see it. You have, Bayu. When you were little.\" <short pause> \"It's the only word they have. It means, 'Ready?'\"",
+   "jeda_sesudah": 1.4,
+   "kira_kira_detik": 18,
+   "baris": [
+    {
+     "id": "Hana berbisik.",
+     "en": "Hana whispered."
+    },
+    {
+     "id": "\"Kalau begitu, cincinnya...\"",
+     "en": "\"Then the ring...\""
+    },
+    {
+     "id": "Raka menatap Bayu.",
+     "en": "Raka looked at Bayu."
+    },
+    {
+     "id": "\"Cuma orang yang pernah tidur di dalamnya yang bisa lihat. Kamu pernah, Yu. Waktu kecil.\"",
+     "en": "\"Only people who've slept inside can see it. You have, Bayu. When you were little.\""
+    },
+    {
+     "id": "\"Itu satu-satunya kata yang mereka punya. Artinya, 'Siap?'\"",
+     "en": "\"It's the only word they have. It means, 'Ready?'\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p09a",
+   "bagian": "9",
+   "cutscene": "pembuka",
+   "panel": [
+    "B9a"
+   ],
+   "judul": "Dijaga dari jauh",
+   "emosi": "sayang",
+   "gaya": "Weak but affectionate, everything that felt like a threat turning kind. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "He smiled, faintly. <short pause> \"That's why they kept coming after you. You're the only one they can talk to.\" <short pause> \"They've been watching over you, you know. Ever since you were little.\"",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 13,
+   "baris": [
+    {
+     "id": "Ia tersenyum, lemah.",
+     "en": "He smiled, faintly."
+    },
+    {
+     "id": "\"Makanya mereka mengejarmu terus. Cuma kamu yang bisa mereka ajak bicara.\"",
+     "en": "\"That's why they kept coming after you. You're the only one they can talk to.\""
+    },
+    {
+     "id": "\"Mereka menjagamu dari jauh, lho. Dari kamu masih kecil.\"",
+     "en": "\"They've been watching over you, you know. Ever since you were little.\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p09b",
+   "bagian": "9",
+   "cutscene": "pembuka",
+   "panel": [
+    "B9b"
+   ],
+   "judul": "Dijaga dari jauh",
+   "emosi": "terkuak, lembut",
+   "gaya": "Quiet and clear, a truth that changes everything, told gently. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "The world called them the Collectors. Raka called them the Keepers. <short pause> They were the ones who woke him, after that night at the academy, and gave him a ship, so he could call out to Bayu.",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 12,
+   "baris": [
+    {
+     "id": "Dunia menyebut mereka Kolektor. Raka menyebut mereka Penjaga.",
+     "en": "The world called them the Collectors. Raka called them the Keepers."
+    },
+    {
+     "id": "Merekalah yang membangunkannya, sesudah malam di akademi itu, dan memberinya kapal untuk memanggil Bayu.",
+     "en": "They were the ones who woke him, after that night at the academy, and gave him a ship, so he could call out to Bayu."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p10a",
+   "bagian": "10",
+   "cutscene": "pembuka",
+   "panel": [
+    "B10a"
+   ],
+   "judul": "Sebuah pertanyaan",
+   "emosi": "mendesak",
+   "gaya": "Tense and quick. The foreign words are clear and desperate. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Moments before the missile hit her plane, Doctor Leyla had spoken over the radio. About the ring. Sekar played the recording. <short pause> \"Bu bir soru. Bu bir soru!\" <short pause> That day, the translator had turned it into \"It's a problem.\"",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 16,
+   "baris": [
+    {
+     "id": "Sesaat sebelum pesawatnya dihantam misil, Dokter Leyla sempat bicara di radio.",
+     "en": "Moments before the missile hit her plane, Doctor Leyla had spoken over the radio."
+    },
+    {
+     "id": "Tentang cincin itu. Sekar memutar rekamannya.",
+     "en": "About the ring. Sekar played the recording."
+    },
+    {
+     "id": "\"Bu bir soru. Bu bir soru!\"",
+     "en": "\"Bu bir soru. Bu bir soru!\""
+    },
+    {
+     "id": "Waktu itu, alat penerjemah mengartikannya, \"itu masalah\".",
+     "en": "That day, the translator had turned it into \"It's a problem.\""
+    }
+   ],
+   "lafal": {
+    "bir": "biir",
+    "soru": "sooru",
+    "Leyla": "Leila"
+   }
+  },
+  {
+   "berkas": "pembuka-p10b",
+   "bagian": "10",
+   "cutscene": "pembuka",
+   "panel": [
+    "B10b"
+   ],
+   "judul": "Sebuah pertanyaan",
+   "emosi": "mengerti perlahan",
+   "gaya": "Slow, careful reading, then quiet, dawning understanding. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "This time Sekar switched it off, and opened a dictionary. <short pause> \"Sorun means problem. Soru means... question.\" <short pause> \"'It's a question.' She was telling us it's a question.\"",
+   "jeda_sesudah": 1.2,
+   "kira_kira_detik": 13,
+   "baris": [
+    {
+     "id": "Kali ini Sekar mematikan alat itu, dan membuka kamus.",
+     "en": "This time Sekar switched it off, and opened a dictionary."
+    },
+    {
+     "id": "\"Sorun itu masalah. Soru itu... pertanyaan.\"",
+     "en": "\"Sorun means problem. Soru means... question.\""
+    },
+    {
+     "id": "\"'Itu sebuah pertanyaan.' Dia bilang itu sebuah pertanyaan.\"",
+     "en": "\"'It's a question.' She was telling us it's a question.\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p11",
+   "bagian": "11",
+   "cutscene": "pembuka",
+   "panel": [
+    "B11"
+   ],
+   "judul": "Aku jawab nggak",
+   "emosi": "kilasan, lalu habis suara",
+   "gaya": "Fast flashes, then very quiet and broken, voiced and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "The capital. The fjord. The Granary, with its dozen rings. <short pause> Every time, Bayu had dodged. And every time, the ship had drawn back. <long pause> \"I said no.\" <short pause> \"Every time they asked, I said no.\"",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 16,
+   "baris": [
+    {
+     "id": "Ibu kota. Fjord. Lumbung, dengan belasan cincin.",
+     "en": "The capital. The fjord. The Granary, with its dozen rings."
+    },
+    {
+     "id": "Setiap kali, Bayu menghindar. Dan setiap kali, kapal itu mundur.",
+     "en": "Every time, Bayu had dodged. And every time, the ship had drawn back."
+    },
+    {
+     "id": "\"Aku jawab 'nggak'.\"",
+     "en": "\"I said no.\""
+    },
+    {
+     "id": "\"Setiap kali mereka tanya, aku jawab 'nggak'.\"",
+     "en": "\"Every time they asked, I said no.\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p12",
+   "bagian": "12",
+   "cutscene": "pembuka",
+   "panel": [
+    "B12"
+   ],
+   "judul": "Diam bukan ya",
+   "emosi": "memaafkan",
+   "gaya": "Firm and gentle, forgiving, explaining without anger. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Raka took his hand. <short pause> \"They respected that. It's why they always backed off.\" <short pause> \"But nobody else could hear the question.\" <short pause> \"They thought silence meant yes. That part's on them.\"",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 15,
+   "baris": [
+    {
+     "id": "Raka menggenggam tangannya.",
+     "en": "Raka took his hand."
+    },
+    {
+     "id": "\"Mereka menghormati itu. Makanya mereka selalu mundur.\"",
+     "en": "\"They respected that. It's why they always backed off.\""
+    },
+    {
+     "id": "\"Tapi yang lain nggak bisa dengar pertanyaannya.\"",
+     "en": "\"But nobody else could hear the question.\""
+    },
+    {
+     "id": "\"Mereka kira diam itu artinya iya. Itu salah mereka.\"",
+     "en": "\"They thought silence meant yes. That part's on them.\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p13",
+   "bagian": "13",
+   "cutscene": "pembuka",
+   "panel": [
+    "B13"
+   ],
+   "judul": "Empat puluh satu ribu",
+   "emosi": "tanpa penekanan",
+   "gaya": "Low dread, a question already knowing its answer. The last quoted line is said flatly, without any emphasis. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Cole backed away until he hit the wall. <short pause> \"The Granary. The one at the canyon. What was in it?\" <short pause> Sekar took a child's shoe from her bag, and set it on the floor. Just one. <short pause> Raka closed his eyes. He couldn't bring himself to lie. <long pause> \"Forty-one thousand people.\"",
+   "jeda_sesudah": 2.0,
+   "kira_kira_detik": 23,
+   "baris": [
+    {
+     "id": "Cole mundur, sampai punggungnya menabrak dinding.",
+     "en": "Cole backed away until he hit the wall."
+    },
+    {
+     "id": "\"Lumbung itu. Yang di ngarai. Di dalamnya ada apa?\"",
+     "en": "\"The Granary. The one at the canyon. What was in it?\""
+    },
+    {
+     "id": "Sekar mengeluarkan sebuah sepatu anak dari tasnya, dan menaruhnya di lantai. Cuma sebelah.",
+     "en": "Sekar took a child's shoe from her bag, and set it on the floor. Just one."
+    },
+    {
+     "id": "Raka menutup mata. Ia tidak sanggup berbohong.",
+     "en": "Raka closed his eyes. He couldn't bring himself to lie."
+    },
+    {
+     "id": "\"Empat puluh satu ribu orang.\"",
+     "en": "\"Forty-one thousand people.\""
+    }
+   ],
+   "lafal": {
+    "Sekar": "Suhkar"
+   }
+  },
+  {
+   "berkas": "pembuka-p14",
+   "bagian": "14",
+   "cutscene": "pembuka",
+   "panel": [
+    "B14"
+   ],
+   "judul": "Lalu ia berlari",
+   "emosi": "tertegun",
+   "gaya": "Flat with shock, plain words. The last sentence breaks into motion. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Mateo's knitted cap fell from Cole's hand. <short pause> Zainab walked out. Her steps were steady, all the way to the door. <long pause> Then she ran.",
+   "jeda_sesudah": 1.3,
+   "kira_kira_detik": 11,
+   "baris": [
+    {
+     "id": "Topi rajut Mateo jatuh dari tangan Cole.",
+     "en": "Mateo's knitted cap fell from Cole's hand."
+    },
+    {
+     "id": "Zainab berjalan keluar. Langkahnya teratur, sampai ke pintu.",
+     "en": "Zainab walked out. Her steps were steady, all the way to the door."
+    },
+    {
+     "id": "Lalu ia berlari.",
+     "en": "Then she ran."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p15",
+   "bagian": "15",
+   "cutscene": "pembuka",
+   "panel": [
+    "B15"
+   ],
+   "judul": "Itu anak Marsekal",
+   "emosi": "kalut, lalu marah",
+   "gaya": "Frantic and uneven at first. The quoted lines are raw anger and hurt, strong but never yelling. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "The sound of a cane. Fast. Uneven. <short pause> Marshal Adiwangsa stood in the doorway. He saw who was lying there, and his cane fell. <short pause> Bayu rose to his feet. <short pause> \"You knew! You've known since Uyuni!\" <short pause> \"You told me to 'make it quick'. That was your SON!\"",
+   "jeda_sesudah": 1.2,
+   "kira_kira_detik": 21,
+   "baris": [
+    {
+     "id": "Bunyi tongkat. Cepat. Tidak beraturan.",
+     "en": "The sound of a cane. Fast. Uneven."
+    },
+    {
+     "id": "Marsekal Adiwangsa di ambang pintu. Ia melihat siapa yang terbaring di sana, dan tongkatnya jatuh.",
+     "en": "Marshal Adiwangsa stood in the doorway. He saw who was lying there, and his cane fell."
+    },
+    {
+     "id": "Bayu berdiri.",
+     "en": "Bayu rose to his feet."
+    },
+    {
+     "id": "\"Marsekal tahu! Sejak Uyuni Marsekal sudah tahu!\"",
+     "en": "\"You knew! You've known since Uyuni!\""
+    },
+    {
+     "id": "\"Marsekal suruh aku... 'yang cepat'. Itu ANAK Marsekal!\"",
+     "en": "\"You told me to 'make it quick'. That was your SON!\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p16",
+   "bagian": "16",
+   "cutscene": "pembuka",
+   "panel": [
+    "B16"
+   ],
+   "judul": "Gelap banget di sini",
+   "emosi": "seperti anak kecil",
+   "gaya": "Bare and quiet, no defence and no tears. The quoted line sounds like a boy waking in the night. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "The Marshal did not defend himself. He knelt on the wet floor. He reached out his hand, but didn't dare to touch. <short pause> Raka's eyes were searching. <short pause> \"Dad? Is that you? It's so dark in here.\"",
+   "jeda_sesudah": 1.3,
+   "kira_kira_detik": 16,
+   "baris": [
+    {
+     "id": "Marsekal tidak membela diri. Ia berlutut, di lantai yang basah.",
+     "en": "The Marshal did not defend himself. He knelt on the wet floor."
+    },
+    {
+     "id": "Tangannya terulur, tapi tidak berani menyentuh.",
+     "en": "He reached out his hand, but didn't dare to touch."
+    },
+    {
+     "id": "Mata Raka mencari-cari.",
+     "en": "Raka's eyes were searching."
+    },
+    {
+     "id": "\"Ayah? Itu Ayah, ya? Gelap banget di sini.\"",
+     "en": "\"Dad? Is that you? It's so dark in here.\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p17",
+   "bagian": "17",
+   "cutscene": "pembuka",
+   "panel": [
+    "B17"
+   ],
+   "judul": "Ayo pulang",
+   "emosi": "satu per satu, lalu ayah",
+   "gaya": "Very quiet. The single words come evenly, one by one. The quoted line is a father's voice, wrecked but tender. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Above them hung a single lamp. The Marshal reached for its chain. <long pause> Off. On. Off. On. Off. On. <long pause> \"I'm here, son. Come on home.\"",
+   "jeda_sesudah": 1.4,
+   "kira_kira_detik": 13,
+   "baris": [
+    {
+     "id": "Di atas mereka tergantung satu lampu. Marsekal meraih rantainya.",
+     "en": "Above them hung a single lamp. The Marshal reached for its chain."
+    },
+    {
+     "id": "Mati. Nyala. Mati. Nyala. Mati. Nyala.",
+     "en": "Off. On. Off. On. Off. On."
+    },
+    {
+     "id": "\"Ayah di sini, Nak. Ayo pulang.\"",
+     "en": "\"I'm here, son. Come on home.\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p18",
+   "bagian": "18",
+   "cutscene": "pembuka",
+   "panel": [
+    "B18"
+   ],
+   "judul": "Pinjaman",
+   "emosi": "canda terakhir",
+   "gaya": "Soft and warm, a last joke, then a last request, each quieter. Then plain and still. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Raka smiled wide, like a child being called in from the yard. <short pause> He found the badge on Bayu's chest, and patted it twice. <short pause> \"I'm extending that loan... all right?\" <short pause> \"Ask them, Bayu. Properly, this time. Until everyone hears it.\" <long pause> His hand slipped away. <long pause> Up on the deck, the last firework burst. People cheered.",
+   "jeda_sesudah": 2.0,
+   "kira_kira_detik": 25,
+   "baris": [
+    {
+     "id": "Raka tersenyum lebar, seperti anak yang dipanggil dari halaman.",
+     "en": "Raka smiled wide, like a child being called in from the yard."
+    },
+    {
+     "id": "Ia menemukan lencana di dada Bayu, dan menepuknya dua kali.",
+     "en": "He found the badge on Bayu's chest, and patted it twice."
+    },
+    {
+     "id": "\"Pinjamannya... kuperpanjang, ya.\"",
+     "en": "\"I'm extending that loan... all right?\""
+    },
+    {
+     "id": "\"Tanya mereka, Yu. Kali ini tanya baik-baik. Sampai semuanya dengar.\"",
+     "en": "\"Ask them, Bayu. Properly, this time. Until everyone hears it.\""
+    },
+    {
+     "id": "Tangannya terlepas.",
+     "en": "His hand slipped away."
+    },
+    {
+     "id": "Di geladak, kembang api terakhir meletus. Orang-orang bersorak.",
+     "en": "Up on the deck, the last firework burst. People cheered."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p19",
+   "bagian": "19",
+   "cutscene": "pembuka",
+   "panel": [
+    "B19"
+   ],
+   "judul": "Sehelai benang",
+   "emosi": "lembut tanpa kata",
+   "gaya": "Tender and very quiet, slow but clear, hardly more than breath with voice in it. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu untied the red cloth from his wrist, and joined it to the one around Raka's neck. Torn edge to torn edge. <short pause> A single thread stayed behind on his wrist. He let it be. <long pause> For a very long time, no one spoke.",
+   "jeda_sesudah": 1.6,
+   "kira_kira_detik": 19,
+   "baris": [
+    {
+     "id": "Bayu melepas kain merah dari pergelangannya, dan menyambungnya dengan kain di leher Raka.",
+     "en": "Bayu untied the red cloth from his wrist, and joined it to the one around Raka's neck."
+    },
+    {
+     "id": "Sobekan bertemu sobekan.",
+     "en": "Torn edge to torn edge."
+    },
+    {
+     "id": "Sehelai benangnya tertinggal di pergelangan tangannya. Ia membiarkannya di sana.",
+     "en": "A single thread stayed behind on his wrist. He let it be."
+    },
+    {
+     "id": "Lama sekali, tidak ada yang bicara.",
+     "en": "For a very long time, no one spoke."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p20a",
+   "bagian": "20",
+   "cutscene": "pembuka",
+   "panel": [
+    "B20a"
+   ],
+   "judul": "Sembilan belas hari",
+   "emosi": "lelah, lalu gentar",
+   "gaya": "Exhausted and quiet, then low awe at the last sentences. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Sekar wiped her face, and turned to the screen. Because someone had to. <short pause> The main ship was still drifting up there. Dark, but whole. Inside its walls, millions of people were still asleep.",
+   "jeda_sesudah": 1.2,
+   "kira_kira_detik": 15,
+   "baris": [
+    {
+     "id": "Sekar menghapus wajahnya, lalu menatap layar. Karena harus ada yang melakukannya.",
+     "en": "Sekar wiped her face, and turned to the screen. Because someone had to."
+    },
+    {
+     "id": "Kapal utama itu masih melayang di atas sana. Gelap, tapi utuh.",
+     "en": "The main ship was still drifting up there. Dark, but whole."
+    },
+    {
+     "id": "Di dalam dindingnya, jutaan orang masih tidur.",
+     "en": "Inside its walls, millions of people were still asleep."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p20b",
+   "bagian": "20",
+   "cutscene": "pembuka",
+   "panel": [
+    "B20b"
+   ],
+   "judul": "Sembilan belas hari",
+   "emosi": "harapan seperti hitungan",
+   "gaya": "Quiet but steady, thinking hard. Hope arrives like arithmetic. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "\"Nineteen days. According to their records, the sun goes in nineteen days.\" <short pause> \"The five pieces of damar in your jet aren't machines, Bayu.\" <short pause> \"They're seeds. We can grow the umbrella back.\"",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 16,
+   "baris": [
+    {
+     "id": "\"Sembilan belas hari. Menurut catatan mereka, mataharinya meledak sembilan belas hari lagi.\"",
+     "en": "\"Nineteen days. According to their records, the sun goes in nineteen days.\""
+    },
+    {
+     "id": "\"Lima teknologi damar di jetmu itu bukan mesin, Yu.\"",
+     "en": "\"The five pieces of damar in your jet aren't machines, Bayu.\""
+    },
+    {
+     "id": "\"Itu benih. Payungnya bisa ditanam lagi.\"",
+     "en": "\"They're seeds. We can grow the umbrella back.\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p21",
+   "bagian": "21",
+   "cutscene": "pembuka",
+   "panel": [
+    "B21"
+   ],
+   "judul": "Menghitung lagi",
+   "emosi": "bertekad",
+   "gaya": "Low, resolved and plain. Two simple truths, then stop. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu got up, and pulled his goggles back into place. <short pause> From that night on, he no longer counted the enemies he had brought down. <short pause> He counted the people he could save.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 14,
+   "baris": [
+    {
+     "id": "Bayu bangkit, dan menarik kacamatanya kembali ke tempatnya.",
+     "en": "Bayu got up, and pulled his goggles back into place."
+    },
+    {
+     "id": "Mulai malam itu, ia tidak lagi menghitung musuh yang jatuh.",
+     "en": "From that night on, he no longer counted the enemies he had brought down."
+    },
+    {
+     "id": "Ia menghitung orang yang bisa diselamatkan.",
+     "en": "He counted the people he could save."
+    }
+   ]
+  }
+ ]
+}

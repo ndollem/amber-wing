@@ -1,0 +1,90 @@
+{
+ "pembuka-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet awe with urgency underneath. Steady pace. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Kutub utara, malam hari. Aurora menutupi seluruh langit, terang sampai bisa membaca buku. <short pause> Tiga benih sudah ditanam. Tiga benang emas naik dari bumi. Tapi ujungnya belum bertemu.",
+  "token_masuk": 50,
+  "token_audio": 367,
+  "usd": 0.002227,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002227
+ },
+ "pembuka-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Thoughtful and amazed, thinking aloud, soft voice. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sekar menatap es di bawah sepatunya. <short pause> \"Hutan di bawah es itu juga mereka yang simpan. Jutaan tahun lalu.\" <short pause> \"Jadi ini bukan pertama kalinya mereka memayungi bumi.\"",
+  "token_masuk": 50,
+  "token_audio": 346,
+  "usd": 0.002101,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002101
+ },
+ "pembuka-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and reluctant, reaching something she does not want to say. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sekar menggambar bumi di atas salju. Rantingnya berhenti, di satu titik kosong di atasnya. <short pause> \"Payungnya butuh satu titik di atas. Ada yang harus memegangnya dari sana sampai semua orang tidur.\" <short pause> \"Terus... nggak bisa turun lagi.\"",
+  "token_masuk": 64,
+  "token_audio": 558,
+  "usd": 0.00338,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00338
+ },
+ "pembuka-p04": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quick, overlapping. The first quoted lines are light and mean it. The last one is desperate. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu sudah membuka mulut. Sebuah tangan menutupinya. Tangan Cole. <short pause> \"Dia mau bilang 'siap'. Jangan didengarkan.\" <short pause> \"Aku saja.\" <short pause> Bayu melepaskan tangan itu. <short pause> \"Nggak. Cole, nggak. Aku yang mulai semua ini.\"",
+  "token_masuk": 71,
+  "token_audio": 347,
+  "usd": 0.002118,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002118
+ },
+ "pembuka-p05": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Slow, clear and plain, brother to brother, no jokes. The last quoted line breaks quietly. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole memegang bahunya. Ia bicara pelan, jelas, tanpa satu kiasan pun. <short pause> \"Dengar. Ibumu menunggu di dasar laut, sudah seratus tahun.\" <short pause> \"Kalau kamu yang naik, waktu dia bangun nanti, tangannya tetap kosong.\" <short pause> \"Paham?\" <long pause> Bayu mau bilang tidak. Ia melihat ke bawah. <short pause> \"...Paham. Beneran paham.\"",
+  "token_masuk": 98,
+  "token_audio": 713,
+  "usd": 0.004327,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.004327
+ },
+ "penutup-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "A promise between friends, almost light, then letting go, drifting apart. Clear and never heavy. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di atas aurora, Cole berjanji. Kalau payungnya sudah siap, ia akan bersiul. Kali ini sungguhan. <short pause> Di batas udara, Bayu melepas mesin damar dari jetnya. Benih keempat. Ia melontarkannya, dan Cole menangkapnya. <short pause> Lalu Bayu melayang turun. Dan Cole terus naik.",
+  "token_masuk": 78,
+  "token_audio": 583,
+  "usd": 0.003537,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003537
+ },
+ "penutup-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Hushed. The quoted words are distant, clumsy and proud. After a silence, a breath of luminous wonder. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Dari jauh sekali, suaranya masih sampai. Dalam bahasa Indonesia, dengan logat yang tetap kacau. <short pause> \"Siap, Bos.\" <long pause> Di puncak langit, menyala satu titik cahaya. <short pause> Tiga benang emas menemukannya, dan menyatu. Seperti rangka payung.",
+  "token_masuk": 68,
+  "token_audio": 481,
+  "usd": 0.00292,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.00292
+ },
+ "penutup-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Hushed and gentle. The three single words are slow and equal. Then a small smile through tears. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Menjelang pagi, Bayu mengapung di atas laut, dengan jet yang mati. Langit di atas. Langit di bawah. <short pause> Ia menggoyangkan sayapnya. Kiri. Kanan. Kiri. <long pause> Titik itu berkedip. Tiga kali.",
+  "token_masuk": 66,
+  "token_audio": 576,
+  "usd": 0.003489,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003489
+ }
+}
