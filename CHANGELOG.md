@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Misi 6.2 digerakkan: pembuka dan penutup. Belum disetujui.
 - Fase 6: gambar CX 6.0 sampai 6.3 masuk. Lima belas hal dibetulkan lewat kode, misalnya kotak penerjemah di telinga yang salah, benang merah, gelang, lampu siaran, dan bayangan Bayu di air (`manga/fase-6/banding-perbaikan.png`). Gambar asli CX tetap utuh.
 - Misi 5.4 penutup versi Inggris: suara dan teks bagian anak yang mengintip direkam ulang ("her eyes"), diambil dari sesi audio.
 - Fase 5: 28 mulut yang bicara dibetulkan. Mulut tertutup sekarang mengikuti sudut mulut di gambar aslinya dan hampir datar, tidak lagi melengkung seperti huruf U; orang yang tertawa tidak menutup mulutnya, senyumnya cuma mengecil (`manga/fase-5/banding-mulut.png`). Aturan yang sama dipakai di Fase 6. Menunggu persetujuan.
