@@ -183,10 +183,10 @@
     {
       "id": "6.4",
       "jalan": "b5195df1c903ec17",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2026-12-31T07:20:48+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
+      "selesai": "2026-12-31T07:29:01+07:00",
+      "gambar_dibuat": 4,
       "catatan": ""
     }
   ]
