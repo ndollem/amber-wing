@@ -74,6 +74,10 @@ const TANAH_HUTAN = (benih: number) => { const b = new Builder(), r = acak(benih
 const gabung = (a: THREE.BufferGeometry, c: THREE.BufferGeometry) => { const q = mergeGeometries([a, c]); if (!q) throw new Error('geometri tidak bisa digabung'); return q }
 R['terjun'] = R['terjun#0'] = { ...R['terjun'], geo: () => TERJUN_CUTSCENE() }; R['terjun-duduk'] = { ...R['terjun'], geo: () => TERJUN_CUTSCENE(true) }
 for (const [i, k] of [31, 57, 88].entries()) { const h = R[`hutan-es#${i}`], geo = h.geo; R[`hutan-es#${i}`] = { ...h, geo: () => gabung(geo(), TANAH_HUTAN(k)) } } R['hutan-es'] = R['hutan-es#0']
+/** benih: akar yang belum tumbuh dibuang di cat, bukan ditarik ke satu titik, jadi tidak ada segitiga nyasar */
+for (const n of ['benih', 'benih#0', 'benih#1', 'benih#2']) { const h = R[n]; if (h?.gerak) R[n] = { ...h, gerak: { ...h.gerak, vertex: h.gerak.vertex.replace('if (aSendi > 0.5 && length(p.xz) > uAkar * 74.0) return vec3(0.0, 1.0, 0.0); return p;', 'return p;') } } }
+/** kapal Teratai tanpa bongkahan karang bersudut di lambungnya */
+for (const n of ['teratai', 'teratai#0', 'teratai#1', 'teratai#2']) { const h = R[n]; if (!h) continue; const geo = h.geo; R[n] = { ...h, geo: () => { const g = geo(), m = g.getAttribute('aMat'), a = g.index ? Array.from(g.index.array) : Array.from({ length: m.count }, (_, i) => i), q: number[] = []; for (let i = 0; i < a.length; i += 3) if (Math.round(m.getX(a[i])) !== B.Toska) q.push(a[i], a[i + 1], a[i + 2]); g.setIndex(q); return g.toNonIndexed() } } }
 type Benda = { n: string; x?: number; y?: number; z?: number; yaw?: number; pitch?: number; roll?: number; s?: number | number[]; a?: Record<string, number>; ulang?: number[][]; /** dirakit sendiri, supaya angkanya boleh berbeda dari salinan lain */ unik?: boolean }
 type Foto = { W: number; H: number; mata: number[]; ke: number[]; sudut: number; putar?: number; jauh?: number; dekat?: number; waktu?: number; isi: Benda[] }
 /** bentang alam tidak memakai garis tepi: di kejauhan garis itu menumpuk menjadi hitam */

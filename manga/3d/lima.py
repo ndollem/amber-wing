@@ -43,7 +43,7 @@ class Mulut:
     """mulut yang bicara. buka = tergambar terbuka: (x, y, rx, ry, putar), perkiraan letaknya; tutup = tergambar tertutup: (sudut, tengah, sudut, dalam)
     Aturan mulut tertutup (Fase 5 dan 6): garisnya dihitung dari sudut mulut CX sendiri dan hampir datar, tidak pernah melengkung seperti huruf U. tawa=True: orang yang tertawa tidak menutup mulutnya, senyumnya cuma mengecil"""
     # mungil: mulut kecil di layar; setengah terbukanya hanya merapat sedikit dan garis tepinya tidak digambar ulang, supaya tidak jadi gumpalan hitam. senyum: orang tertawa yang diamnya senyum tipis dengan kedua ujung naik sedikit
-    def __init__(s, buka=None, tutup=None, bentuk=None, tawa=False, sudut=0., tipis=.36, datar=.85, luas=False, mungil=False, senyum=0.): s.l, s.k, s.y = luas, mungil, senyum; s.b, s.t, s.z, s.w, s.s, s.f, s.d = buka, tutup, bentuk, tawa, sudut, tipis, datar   # sudut: lengkung tambahan, bagian dari lebar mulut; minus = ujungnya turun
+    def __init__(s, buka=None, tutup=None, bentuk=None, tawa=False, sudut=0., tipis=.36, datar=.85, luas=False, mungil=False, senyum=0., darah=None, dua=False): s.dd = dua; s.l, s.k, s.y, s.d2 = luas, mungil, senyum, darah; s.b, s.t, s.z, s.w, s.s, s.f, s.d = buka, tutup, bentuk, tawa, sudut, tipis, datar   # sudut: lengkung tambahan, bagian dari lebar mulut; minus = ujungnya turun
     def kecil(s, asli, bersih, m, f, datar=0., tepinya=True):
         """mulut CX yang sama, merapat ke bibir atasnya sebesar f, dengan garis tepi yang utuh. datar: lengkung bibir atasnya diluruskan sebagian"""
         ys, xs = np.nonzero(m); x0, x1 = xs.min(), xs.max(); W = x1 - x0; X = np.arange(x0 + int(W * .12), x1 - int(W * .12) + 1); at = np.array([np.nonzero(m[:, x])[0][0] if m[:, x].any() else np.nan for x in X]); ok = ~np.isnan(at); a = np.polyfit(X[ok], at[ok], 2); ref = lambda x: np.polyval(a, x); lurus = np.polyfit(X[ok], at[ok], 1); H = np.median([m[:, x].sum() for x in X]); turun = .3 * (1 - f) * H
@@ -55,23 +55,58 @@ class Mulut:
     def lapis(s, asli):
         if s.b:
             x, y, rx, ry, r = s.b[:5]; m, kulit, med = bentuk_bibir(asli, s.z or elips(x, y, rx, ry, r), s.l); g = lp.gemuk(m, 2); bersih = isi_bintik(asli, g, kulit, 7, kulit); n = lp.gemuk(m, 3)
-            def L_(b, mb=False): return b, n | mb | (np.abs(b.astype(int) - asli).max(2) > 0)
+            def L_(b, mb=False):
+                if s.d2:   # garis darah di gambar CX disambung sampai ke bibir yang sudah berpindah
+                    x, y = s.d2; kol = [v for v in range(y - 1, y - 40, -1) if (b[v, x - 2:x + 3].astype(int).sum(1) < 240).any()]; b = b.copy()
+                    if kol: K = Kuas(b, (x - 8, kol[0] - 2, x + 9, y + 4)); K.garis([(x, kol[0] + 1), (x, y + 2)], (150, 30, 44), 4.); K.garis([(x - .6, kol[0] + 1), (x - .6, y + 2)], (206, 50, 52), 2.); K.jadi()
+                return b, n | mb | (np.abs(b.astype(int) - asli).max(2) > 0)
+            if s.dd: return asli, dict(diam=L_(s.garis_(bersih, m, med)), antara=(asli, n))   # mulut yang cuma beberapa piksel: terbuka atau tertutup saja
             if s.y: s.s = s.y; return asli, dict(diam=L_(s.garis_(bersih, m, med)), antara=L_(*s.kecil(asli, bersih, m, (1 + s.f) / 2, s.d * .45)))
             if s.k: return asli, dict(diam=L_(s.garis_(bersih, m, med)), antara=L_(*s.kecil(asli, bersih, m, .7, 0., False)))
             if s.w: return asli, dict(diam=L_(*s.kecil(asli, bersih, m, s.f, s.d)), antara=L_(*s.kecil(asli, bersih, m, (1 + s.f) / 2, s.d * .45)))
             return asli, dict(diam=L_(s.garis_(bersih, m, med)), antara=L_(*s.kecil(asli, bersih, m, .5, .5)))
         a, b, c, d = s.t; z = [(a[0] - 5, min(a[1], b[1]) - 6), (c[0] + 5, min(c[1], b[1]) - 6), (c[0] + 5, max(c[1], b[1]) + 6), (b[0], max(b[1], a[1], c[1]) + 7), (a[0] - 5, max(a[1], b[1]) + 6)]; m = lp.gemuk(lp.poli(UK, z), 1) | lp.poli(UK, [(a[0] - 3, a[1] - 4), (c[0] + 3, c[1] - 6), (c[0] + 3, c[1] + 5), (b[0], b[1] + d + 5), (a[0] - 3, a[1] + 5)]); return mulut_buka(asli, z, a, b, c, d, Kuas), dict(diam=(asli, m), antara=(mulut_buka(asli, z, a, b, c, d * .55, Kuas), m))
+def isi_garis(a, g, boleh, tegak=False, maks=70):
+    """lubang g diisi pantulan gambar asli di kiri dan kanannya (atau atas dan bawahnya): lantai, dinding, dan cahaya pintu tetap menyambung"""
+    if tegak: return isi_garis(a.transpose(1, 0, 2), g.T, boleh.T, False, maks).transpose(1, 0, 2)
+    c = a.copy(); r = np.random.default_rng(5)
+    for y in np.nonzero(g.any(1))[0]:
+        b = np.flatnonzero(np.diff(np.pad(g[y].astype(np.int8), 1)))
+        for x0, x1 in zip(b[::2], b[1::2]):
+            n = x1 - x0; ki = ka = 0
+            while ki < maks and x0 - ki - 1 >= 0 and boleh[y, x0 - ki - 1] and not g[y, x0 - ki - 1]: ki += 1
+            while ka < maks and x1 + ka < g.shape[1] and boleh[y, x1 + ka] and not g[y, x1 + ka]: ka += 1
+            ki, ka = (ki if ki > 3 else 0), (ka if ka > 3 else 0)
+            if not ki and not ka: c[y, x0:x1] = c[y - 1, x0:x1]; continue
+            i = np.arange(n); pp = lambda d, L: np.where(d % (2 * L) < L, d % (2 * L), 2 * L - 1 - d % (2 * L)); w = np.clip((i + .5) / n, 0, 1); w = np.clip((w - .5) * 2.2 + .5, 0, 1); k = (r.random(n) < w) if ki and ka else np.full(n, not ki); L = a[y, x0 - 1 - pp(i, max(ki, 1))] if ki else 0; R = a[y, np.minimum(x1 + pp(n - 1 - i, max(ka, 1)), a.shape[1] - 1)] if ka else 0; c[y, x0:x1] = np.where(k[:, None], R, L)
+    return c
+def topeng(asli, panel, q, o):
+    """bentuk satu benda di dalam garis kasar q. cara: 'terang' = benda terang di ruang gelap; 'beda' = berbeda dari warna dasar o['dasar'] (atau tengah dari tepinya); 'poli' = garisnya sendiri; selain itu tepinya dicari dari gambar"""
+    p = P_(*q) & panel; f = asli.astype(int); cara = o.get('cara')
+    if cara == 'poli': return p
+    if cara in ('terang', 'beda'):
+        if cara == 'terang': m = f.sum(2) > o.get('ambang', 190)
+        else: ds = np.array(o['dasar']) if 'dasar' in o else np.median(asli[p & ~lp.kurus(p, 5)], 0); m = np.abs(f - ds).max(2) > o.get('ambang', 34)
+        m &= p; m = lp.nd.binary_closing(np.pad(m, 6), np.ones((3, 3)), iterations=o.get('rapat', 2))[6:-6, 6:-6] & p if o.get('rapat', 2) else m; lab, _ = lp.nd.label(m, np.ones((3, 3))); u = np.bincount(lab.ravel()); u[0] = 0; m = u[lab] >= o.get('kecil', 60); m = lp.nd.binary_fill_holes(m) if o.get('penuh', True) else m; return lp.gemuk(m, o.get('garis_', 2)) & p
+    return potong(asli, q, o.get('dalam', 5), o.get('luar', 4)) & panel
 class Lapis:
     """isi satu panel CX: potongan yang bergerak sendiri, mulut, dan zona. potong = [(nama, poligon, dict(dalam, luar, donor, arah, tebal, isi))]"""
-    def __init__(s, *potong, mulut=None, ubah=None): s.p, s.m, s.u = potong, mulut, ubah
+    def __init__(s, *potong, mulut=None, ubah=None, akhir=None): s.p, s.m, s.u, s.k = potong, mulut, ubah, akhir   # akhir(latar, asli, panel, potongan) -> (latar, lapisan tambahan)
     def __call__(s, k, L, asli, panel, tepi):
         c = asli.copy(); out = {}
         if s.u: c, tambahan = s.u(asli, panel); out |= tambahan
         sumber = c.copy()
-        for nm, q, o in s.p:
-            m = (P_(*q) if o.get('garis') else potong(sumber, q, o.get('dalam', 5), o.get('luar', 4))) & panel; g = lp.gemuk(m, o.get('tebal', 3)) & panel
-            if not o.get('biar'): donor = panel & ~lp.gemuk(m, 6) & (P_(*o['donor']) if 'donor' in o else lp.gemuk(m, o.get('sekitar', 70))); c = tambal(c, g, donor, o.get('s', 26), dekat=o.get('dekat', 60)) if not o.get('polos') else isi_bintik(c, g, donor, 10, donor)
-            b, n = ut.terus(sumber, m, panel, o['arah'], o.get('jauh', 60)) if 'arah' in o else (sumber, m); out[nm] = (b, n)
+        dulu = np.zeros(UK, bool)
+        for nm, q, o in s.p:   # isi: 'baris' atau 'kolom' = pantulan searah itu; belah = y, di atasnya kolom dan di bawahnya baris; sisa: tidak mengambil benda yang sudah dipotong; habis: seluruh daerah q di latar dibersihkan; tambah dan kecuali = poligon; tanpa = daerah yang tidak boleh jadi contoh
+            m = topeng(sumber, panel, q, o) if 'cara' in o else (P_(*q) if o.get('garis') else potong(sumber, q, o.get('dalam', 5), o.get('luar', 4))) & panel; m = m & ~P_(*o['kecuali']) if 'kecuali' in o else m; m = m | (P_(*o['tambah']) & panel) if 'tambah' in o else m; m = m & ~lp.gemuk(dulu, 2) if o.get('sisa') else m; g = (lp.gemuk(m, o.get('tebal', 3)) | (P_(*q) if o.get('habis') else False) | (P_(*o['sapu']) if 'sapu' in o else False)) & panel
+            if not o.get('biar'):
+                donor = panel & ~lp.gemuk(g if o.get('habis') or 'sapu' in o else m, 6) & (P_(*o['donor']) if 'donor' in o else lp.gemuk(m, o.get('sekitar', 70))); donor = donor & ~P_(*o['tanpa']) if 'tanpa' in o else donor
+                if 'isi' in o or 'belah' in o: ok = lp.kurus(panel, 2) & ~g & (~P_(*o['tanpa']) if 'tanpa' in o else True); at = np.mgrid[0:1024, 0:1536][0] < o.get('belah', 0 if o.get('isi') == 'baris' else 9999); mk = o.get('maks', 70); c = isi_garis(isi_garis(c, g & at, ok, True, mk), g & ~at, ok, False, mk); c = np.where((g | dulu)[..., None], cv2.medianBlur(c, 3) if o.get('halus_') else c, c).astype(np.uint8)
+                else: c = tambal(c, g, donor, o.get('s', 26), dekat=o.get('dekat', 60)) if not o.get('polos') else isi_bintik(c, g, donor, o.get('lebar', 10), donor)
+            dulu = dulu | m
+            b, n = ut.terus(sumber, m & P_(*o['sambung']) if 'sambung' in o else m, panel, o['arah'], o.get('jauh', 60)) if 'arah' in o else (sumber, m); n = n | m;   # sambung = hanya bagian ini yang diteruskan ke luar panel
+            out[nm] = (b, n)
+        if s.k: c, x = s.k(c, asli, panel, out); out |= x
         if s.m: c2, x = s.m.lapis(c); c = c2; out |= x
         return zona(k, L, dasar(k, L, c, panel, **out))
 class Kepala(Lapis):
@@ -86,6 +121,16 @@ class Tiga:
         out = {}; F = [('latar', f'{s.n}-langit')] + [(q + ('' if i == 0 else f'_{i}'), f'{s.n}-{q}' + ('' if i == 0 else f'_{i}')) for q, jm in s.l for i in range(jm)]
         for nm, f in F: q = Image.open(f'{s.f}/{f}.png'); b = (0, 0, *q.size) if nm == 'latar' else (q.getchannel('A').getbbox() or (0, 0, 2, 2)); q.crop(b).save(f'{L}/{k}-L-{nm}.png', optimize=True); out[nm] = (b[0], b[1] + Y3, b[2], b[3] + Y3)
         return out
+class Titik:
+    """serombongan titik cahaya kecil di atas lapisan 3D yang ada; g = nomor rombongan, satu = letak titik yang ditentukan"""
+    def __init__(s, berkas, g, n, kotak, satu=None): s.b, s.g, s.n, s.k, s.s = berkas, g, n, kotak, satu
+    def __call__(s):
+        q = np.zeros((512, 768, 4), np.uint8); a = np.array(Image.open(f'{s.b}.png').convert('RGBA'))[::2, ::2, 3] > 0; m = np.zeros((512, 768), bool); m[Y3 // 2:Y3 // 2 + a.shape[0]] = a; r = np.random.default_rng(40 + s.g); x0, y0, x1, y1 = (v // 2 for v in s.k); L_ = [(s.s[0] // 2, s.s[1] // 2)] if s.s else []
+        while len(L_) < s.n:
+            x, y = int(r.integers(x0, x1)), int(r.integers(y0, y1))
+            if m[y, x]: L_.append((x, y))
+        for x, y in L_: b = 1 + (s.s is not None); q[y - b - 1:y + b + 2, x - b - 1:x + b + 2][((np.add.outer(np.arange(2 * b + 3), np.arange(2 * b + 3))) % 2) == 0] = (240, 164, 74, 255); q[y - b + 1:y + b, x - b:x + b + 1] = q[y - b:y + b + 1, x - b + 1:x + b] = (255, 214, 120, 255); q[y, x] = (255, 252, 230, 255)
+        return np.repeat(np.repeat(q, 2, 0), 2, 1)
 class Tiga2(Tiga):
     """adegan 3D dengan lapisan tambahan yang digambar di sini: plus = [(nama, fungsi -> gambar RGBA 1536x1024)]"""
     def __init__(s, folder, n, lapis, *plus): super().__init__(folder, n, lapis); s.plus = plus
@@ -132,7 +177,12 @@ class Lima(Campur):
     def sekali_(s, k, q, p, *kunci): return BD(q, p, *s.kali(k, *kunci))
     def tutur(s, k, n, kepala, *lain):
         """n = nomor baris yang diucapkan tokohnya (atau None: mulutnya tertutup). kepala = badan() yang juga menggerakkan mulutnya"""
-        al = next(a for a in s.alat.values() if k in a.lama); return [bd(kepala, *lain), *(al.mulut(k, n, [kepala]) if n is not None else [Lp('diam', 0, badan=[kepala], kunci=kt((0, dict(a=1)), (s.A[k] + .2, dict(a=1))))])]
+        al = next(a for a in s.alat.values() if k in a.lama)
+        if n is not None and getattr(s, 'longgar', False):   # Fase 6: n = nomor baris, (awal, akhir), atau ('t', mulai, selesai). Mulut bergerak sampai suaranya benar-benar habis
+            if isinstance(n, tuple) and n[0] == 't': t0, t1 = n[1:]
+            else: a, b = n if isinstance(n, tuple) else (n, n); t0 = al.W[a]['mulai']; t1 = max(al.W[b]['selesai'], al.W[b + 1]['mulai'] - .12 if b + 1 < len(al.W) else al.W[b]['selesai'] + .8)
+            u = bentuk_mulut(al.suara, al.mulai[k], al.lama[k], t0, t1); return [bd(kepala, *lain), Lp('diam', 0, badan=[kepala], kunci=u[0]), Lp('antara', 0, badan=[kepala], kunci=u[1])]
+        return [bd(kepala, *lain), *(al.mulut(k, n, [kepala]) if n is not None else [Lp('diam', 0, badan=[kepala], kunci=kt((0, dict(a=1)), (s.A[k] + .2, dict(a=1))))])]
     def gerak_(s, k, nama, *kunci, piv=None, **f):
         """potongan dengan kunci biasa, atau fungsi x=, y=, r=, s=, a= yang dihitung rapat"""
         return Lp(nama, 0, **({'piv': piv} if piv else {}), kunci=kt(*s.kali(k, *kunci)) if kunci else rapat(s.A[k], .06, **f))
