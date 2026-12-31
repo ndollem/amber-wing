@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Mulut tokoh di cutscene Fase 1, 2, dan 3 kini bergerak mengikuti suara, dengan cara yang sama seperti Fase 5 dan 6 (`manga/gerak/ucap.py`, letak mulutnya di `mulut.py` tiap misi). Mulut di 3.3 dan 4.5 tidak lagi melengkung seperti huruf U. Belum disetujui, versi di game belum diganti.
 - Dua belas sisa di pembuka 6.0 dibetulkan: matahari dan cincin pertama terlihat tenggelam, kokpit membuka dari hampir tertutup, dan kokpit Raka tidak lagi hilang saat Bayu menatap palka. Belum disetujui.
 - Pembuka 6.0 versi 2: Bayu menemukan Raka lewat ketukan di radio dan cincin kedua, memanggil regunya, dan Marsekal datang karena mendengar suara anaknya di radio yang masih menyala. Raka kini berada di kokpit yang utuh dan terpisah dari kapalnya. 113 bidikan, dua halaman gambar baru, audio versi 2. Belum disetujui.
 - Tujuh sisa temuan di 6.1, 6.4, dan 6.5 dibetulkan: jet tidak lagi bertumpuk, jet di 6.1 datang melengkung sebelum ditangkap cahaya, mulut Bayu dari samping menempel di garis wajahnya, dan lengan ibu Bayu terangkat dari balik selendang. Belum disetujui.
