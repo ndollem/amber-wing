@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Topi Mateo di 3.3 pembuka digambar ulang di tempat yang tepat, dan daftar cutscene dibuat ulang: waktu goresan Sekar di 3.6 pembuka serta nama gambar mulut Prolog sampai Fase 3. Belum disetujui.
 - Sembilan sisa di Fase 2 dan 3: lengan Sekar yang menggambar di tanah kini masuk ke manset yang digulung, mulut Gilang memakai gigi gambar aslinya, dan tujuh tambalan lain dirapikan. Belum disetujui.
 - Tambalan yang masih terlihat di 2.3, 3.0, 3.3, 3.4, dan 3.6 digambar ulang: dinding rumah, lipatan lengan Cole, pergelangannya, tetes air, dan lengan baju Sekar. Belum disetujui.
 - Sisa terakhir di 6.0, 4.5, dan 3.0: jaket Bayu di samping radio, mulut tertutup Bayu dan Sekar, dan jam Cole di pergelangan kiri. Belum disetujui.
