@@ -51,3 +51,9 @@ Berkas `.txt` di folder misi sama dengan commit 113b14e3 di `claude/antrean-cx-l
 - 5.2 punya dua penutup. `5.2/cabang.py` memotong narasinya menjadi `tembok` dan `terjun`; game memutar `gerak-tutup-tembok.json` atau `gerak-tutup-terjun.json` sesuai pilihan pemain.
 - 5.4 punya tiga bagian: pembuka, penutup (sesudah tembakan terakhir), dan kredit. Cincin di kredit digambar lewat kode. Langit biru baru muncul di penutup.
 - Status: digerakkan, menunggu persetujuan pemilik game.
+
+## Aturan mulut yang bicara (Fase 5 dan 6)
+- `Mulut((x, y, rx, ry, putar))` di `manga/3d/lima.py` cukup diberi perkiraan letak mulutnya. Bentuk dan sudutnya dibaca dari gambar CX.
+- Mulut tertutup: garis hampir datar dari sudut ke sudut. Jangan menulis lengkungnya dengan tangan.
+- Tokoh yang tertawa: `tawa=True`. Mulutnya tidak menutup penuh, senyum giginya cuma mengecil.
+- `bentuk=[...]` hanya kalau letak perkiraannya ikut mengambil garis pipi atau bayangan bibir.
