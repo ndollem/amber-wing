@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Fase 5 lengkap: kesembilan cutscene disetujui pemilik game dan siap dipasang, termasuk suara Inggris baru di 5.4 penutup. Empat mulut terakhir dibetulkan: mulut kecil tidak lagi jadi gumpalan hitam saat setengah terbuka, dan Mayor Wulan tersenyum tipis di 5.4 (`manga/fase-5/banding-mulut-2.png`).
 - Misi 6.3 digerakkan: pembuka, tengah, dan penutup. Suara yang menjawab muncul sebagai titik cahaya di bumi, dan jendela di lembah berkedip tiga kali seperti lampu teras Raka. Belum disetujui.
 - Misi 6.0 digerakkan: satu cutscene 8 menit, dengan kilasan dari 2.1, 3.2, 3.6, dan 4.4. Belum disetujui.
 - Misi 6.1 digerakkan: pembuka, tengah, dan penutup. Tulisan di manifes dan balik foto Bayu sama dengan ceritanya, dan benang emas tumbuh dari laut ke langit. Belum disetujui.
