@@ -2,6 +2,12 @@
 
 Diperiksa 31 Desember 2026 pada commit d9be7c8, 14 cutscene, 286 panel, dengan aturan yang dipakai sejak Fase 4.
 
+## Pemeriksaan ulang mulut, 31 Desember 2026, versi d7cf691
+
+- **Beres 16, bentuk salah 2, belum diganti 10**, dari 28 panel. Tandanya ada di kolom terakhir tabel mulut; kerjakan hanya baris yang bertanda **BELUM**.
+- Hal wajib lain di daftar ini belum diperiksa ulang, anggap masih belum beres.
+- Tepi hitam bergerigi di bentuk rapat dan setengah hanya dicatat bila terlihat di ukuran layar HP.
+
 ## Ringkasnya
 
 - **Wajib: 28 panel mulut dan 19 hal lain.** 13 memakai cara lama (rahang diregangkan sedikit), 2 mulutnya diam, dan 13 sudah memakai gambar mulut tetapi bentuk atau waktunya salah, termasuk 3.3 R3 yang sudah dilaporkan sebelumnya.
@@ -15,10 +21,10 @@ Cara membetulkan mulut sama dengan `fase-1.md`. "Regang" berarti rahangnya direg
 
 Wajib, mulut (2):
 
-| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
-|---|---|---|---|---|---|
-| S8b | 1:00.0 | Bayu | regang | 1:00.2-1:01.9 | senyum gigi kaku |
-| S8d | 1:05.0 | Mayor Wulan | bentuk salah | 1:05.2-1:06.2, 1:07.0-1:07.3, 1:07.8-1:08.0 | bukaannya noda cokelat bergaris, macet satu detik; memenuhi layar |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan | pada d7cf691 |
+|---|---|---|---|---|---|---|
+| S8b | 1:00.0 | Bayu | regang | 1:00.2-1:01.9 | senyum gigi kaku | beres |
+| S8d | 1:05.0 | Mayor Wulan | bentuk salah | 1:05.2-1:06.2, 1:07.0-1:07.3, 1:07.8-1:08.0 | bukaannya noda cokelat bergaris, macet satu detik; memenuhi layar | **BELUM**, tidak ada mulut baru, masih sama seperti sebelumnya |
 
 Wajib, lainnya:
 
@@ -33,13 +39,13 @@ Kecil:
 
 Wajib, mulut (5):
 
-| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
-|---|---|---|---|---|---|
-| K3b | 1:00.8 | Zainab (diceritakan narator) | bentuk salah | 1:01.7-1:03.2 | lompat dari tertutup ke paling lebar lalu macet satu detik; pakai bentuk tengah sebagai jembatan, haluskan juga K3c 1:10 |
-| K5b | 1:25.6 | Cole | diam | 1:25.9-1:26.9, 1:27.7-1:28.5 |  |
-| K7b | 1:37.5 | Mateo | regang | 1:37.7-1:38.9, 1:39.6-1:42.3 | terus tertawa, memenuhi layar |
-| K7c | 1:42.8 | Mateo | regang | 1:43.1-1:43.7, 1:44.5-1:45.2 | mulut Bayu biarkan diam |
-| K9b | 1:59.0 | Hana | diam | 1:59.3-1:59.6, 2:00.4-2:01.3 | mulutnya kecil, dua bentuk cukup |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan | pada d7cf691 |
+|---|---|---|---|---|---|---|
+| K3b | 1:00.8 | Zainab (diceritakan narator) | bentuk salah | 1:01.7-1:03.2 | lompat dari tertutup ke paling lebar lalu macet satu detik; pakai bentuk tengah sebagai jembatan, haluskan juga K3c 1:10 | **BELUM**, tidak ada mulut baru, masih sama seperti sebelumnya |
+| K5b | 1:25.6 | Cole | diam | 1:25.9-1:26.9, 1:27.7-1:28.5 |  | **BELUM, bentuk salah**: rapatnya strip hitam tebal bertitik putih seperti ritsleting, dan wajahnya memenuhi layar. Pakai bentuk rapat (`-rapat`) sebagai yang paling tertutup, atau senyum dengan satu baris gigi tipis utuh |
+| K7b | 1:37.5 | Mateo | regang | 1:37.7-1:38.9, 1:39.6-1:42.3 | terus tertawa, memenuhi layar | beres |
+| K7c | 1:42.8 | Mateo | regang | 1:43.1-1:43.7, 1:44.5-1:45.2 | mulut Bayu biarkan diam | beres |
+| K9b | 1:59.0 | Hana | diam | 1:59.3-1:59.6, 2:00.4-2:01.3 | mulutnya kecil, dua bentuk cukup | **BELUM**, tidak ada mulut baru, masih sama seperti sebelumnya |
 
 Kecil:
 
@@ -51,10 +57,10 @@ Kecil:
 
 Wajib, mulut (2):
 
-| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
-|---|---|---|---|---|---|
-| T3 | 0:10.2 | Cole | regang | 0:10.2-0:10.6, 0:10.9-0:11.9, 0:12.6-0:14.1 | menganga, juga di jeda; tusuk gigi ikut bibir bawah |
-| T3b | 0:17.7 | Cole | regang | 0:17.7-0:17.9, 0:18.6-0:18.9 | memenuhi layar; tusuk giginya jangan ikut meliuk |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan | pada d7cf691 |
+|---|---|---|---|---|---|---|
+| T3 | 0:10.2 | Cole | regang | 0:10.2-0:10.6, 0:10.9-0:11.9, 0:12.6-0:14.1 | menganga, juga di jeda; tusuk gigi ikut bibir bawah | beres (tusuk gigi: lihat T3b) |
+| T3b | 0:17.7 | Cole | regang | 0:17.7-0:17.9, 0:18.6-0:18.9 | memenuhi layar; tusuk giginya jangan ikut meliuk | **BELUM, bentuk salah**: tusuk giginya lepas dari bibir, ada celah kulit di antara keduanya. Bagian tusuk gigi di dalam celah itu ikut terhapus saat mulut lama dibersihkan; sambung lagi sampai sudut bibir bawah, dan biarkan ikut bibir bawah. T3 memakai lapisan yang sama |
 
 Kecil:
 
@@ -65,13 +71,13 @@ Kecil:
 
 Wajib, mulut (5):
 
-| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
-|---|---|---|---|---|---|
-| L6 | 0:28.9 | Cole | regang | 0:29.1-0:30.7, 0:31.2-0:32.0, 0:32.6-0:33.5 | menganga; uap napas keluar hanya saat terbuka |
-| L6b | 0:34.1 | Cole | regang | 0:34.3-0:35.4, 0:35.8-0:36.5 | menutup sesudah selesai |
-| L8 | 0:44.2 | Bayu | regang | 0:44.5-0:45.2, 0:46.1-0:46.9, 0:47.2-0:48.2, 0:48.8-0:49.8 | pengakuan terpenting cutscene ini |
-| L8b | 0:50.4 | Bayu | regang | 0:50.7-0:51.7, 0:52.4-0:53.9 | terlalu dekat, seperti stiker di pipi; batasi dekatnya seperti L8 di 0:47 |
-| F6 | 1:29.2 | Zainab | regang | 1:29.2-1:30.2, 1:30.8-1:31.6, 1:32.5-1:33.9, 1:35.0-1:36.5, 1:37.3-1:37.7 | arahkan kamera di antara mata dan mulut supaya mulut tidak tertutup subtitle |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan | pada d7cf691 |
+|---|---|---|---|---|---|---|
+| L6 | 0:28.9 | Cole | regang | 0:29.1-0:30.7, 0:31.2-0:32.0, 0:32.6-0:33.5 | menganga; uap napas keluar hanya saat terbuka | beres |
+| L6b | 0:34.1 | Cole | regang | 0:34.3-0:35.4, 0:35.8-0:36.5 | menutup sesudah selesai | beres |
+| L8 | 0:44.2 | Bayu | regang | 0:44.5-0:45.2, 0:46.1-0:46.9, 0:47.2-0:48.2, 0:48.8-0:49.8 | pengakuan terpenting cutscene ini | beres |
+| L8b | 0:50.4 | Bayu | regang | 0:50.7-0:51.7, 0:52.4-0:53.9 | terlalu dekat, seperti stiker di pipi; batasi dekatnya seperti L8 di 0:47 | beres mulutnya (kecil: kamera masih terlalu dekat) |
+| F6 | 1:29.2 | Zainab | regang | 1:29.2-1:30.2, 1:30.8-1:31.6, 1:32.5-1:33.9, 1:35.0-1:36.5, 1:37.3-1:37.7 | arahkan kamera di antara mata dan mulut supaya mulut tidak tertutup subtitle | beres |
 
 Wajib, lainnya:
 
@@ -87,11 +93,11 @@ Kecil:
 
 Wajib, mulut (3):
 
-| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
-|---|---|---|---|---|---|
-| J8 | 0:38.4 | Mateo | regang | 0:38.4-0:38.8, 0:39.7-0:40.8 |  |
-| J9 | 0:49.4 | Sekar | regang | 0:49.4-0:50.1, 0:50.5-0:51.0, 0:51.7-0:52.4, 0:52.7-0:53.3, 0:54.1-0:54.2 |  |
-| J9b | 0:54.6 | Sekar | regang | 0:54.7-0:54.9, 0:55.3-0:55.6, 0:55.9-0:57.3 | memenuhi layar |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan | pada d7cf691 |
+|---|---|---|---|---|---|---|
+| J8 | 0:38.4 | Mateo | regang | 0:38.4-0:38.8, 0:39.7-0:40.8 |  | beres |
+| J9 | 0:49.4 | Sekar | regang | 0:49.4-0:50.1, 0:50.5-0:51.0, 0:51.7-0:52.4, 0:52.7-0:53.3, 0:54.1-0:54.2 |  | beres |
+| J9b | 0:54.6 | Sekar | regang | 0:54.7-0:54.9, 0:55.3-0:55.6, 0:55.9-0:57.3 | memenuhi layar | beres |
 
 Kecil:
 
@@ -101,11 +107,11 @@ Kecil:
 
 Wajib, mulut (3):
 
-| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
-|---|---|---|---|---|---|
-| C2b | 0:17.8 | Bayu | bentuk salah | 0:17.8-0:18.2, 0:18.5-0:19.4, 0:19.7-0:20.4, 0:21.2-0:22.3 | dua gambar bertukar mendadak, dan tertutup saat suaranya masih keras |
-| C1c | 0:37.7 | Sekar | bentuk salah | 0:37.7-0:38.5, 0:39.7-0:41.3 | bulatan terbuka macet satu detik; beri bentuk tengah |
-| D2b | 1:11.2 | Solheim | bentuk salah | 1:11.5-1:12.4, 1:13.0-1:14.5 | senyum U berganti pil hitam, waktunya meleset |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan | pada d7cf691 |
+|---|---|---|---|---|---|---|
+| C2b | 0:17.8 | Bayu | bentuk salah | 0:17.8-0:18.2, 0:18.5-0:19.4, 0:19.7-0:20.4, 0:21.2-0:22.3 | dua gambar bertukar mendadak, dan tertutup saat suaranya masih keras | beres |
+| C1c | 0:37.7 | Sekar | bentuk salah | 0:37.7-0:38.5, 0:39.7-0:41.3 | bulatan terbuka macet satu detik; beri bentuk tengah | **BELUM**, tidak ada mulut baru, masih sama seperti sebelumnya |
+| D2b | 1:11.2 | Solheim | bentuk salah | 1:11.5-1:12.4, 1:13.0-1:14.5 | senyum U berganti pil hitam, waktunya meleset | **BELUM**, tidak ada mulut baru, masih sama seperti sebelumnya |
 
 Wajib, lainnya:
 
@@ -120,9 +126,9 @@ Kecil:
 
 Wajib, mulut (1):
 
-| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
-|---|---|---|---|---|---|
-| R3 | 0:11.9 | Solheim | bentuk salah | 0:12.2-0:14.5, 0:15.4-0:15.8 | sudah dilaporkan sebelumnya, belum berubah di versi ini |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan | pada d7cf691 |
+|---|---|---|---|---|---|---|
+| R3 | 0:11.9 | Solheim | bentuk salah | 0:12.2-0:14.5, 0:15.4-0:15.8 | sudah dilaporkan sebelumnya, belum berubah di versi ini | beres sejak 323e799 |
 
 Wajib, lainnya:
 
@@ -138,9 +144,9 @@ Kecil:
 
 Wajib, mulut (1):
 
-| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
-|---|---|---|---|---|---|
-| L5b | 0:38.9 | Cole (senyum memudar, tidak bicara) | bentuk salah | 0:39.1-0:39.5, 0:40.0-0:40.3 | lensa hitam yang tampak ditempel lalu menutup dalam satu bingkai; tipiskan dan beri satu bentuk lagi |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan | pada d7cf691 |
+|---|---|---|---|---|---|---|
+| L5b | 0:38.9 | Cole (senyum memudar, tidak bicara) | bentuk salah | 0:39.1-0:39.5, 0:40.0-0:40.3 | lensa hitam yang tampak ditempel lalu menutup dalam satu bingkai; tipiskan dan beri satu bentuk lagi | **BELUM**, tidak ada mulut baru, masih sama seperti sebelumnya |
 
 Wajib, lainnya:
 
@@ -156,9 +162,9 @@ Kecil:
 
 Wajib, mulut (1):
 
-| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
-|---|---|---|---|---|---|
-| U7b | 0:29.9 | Zainab | bentuk salah | 0:30.1-0:31.5 | setengah terbukanya bilah hitam berujung terpotong, ada celah kulit di bawah bibir atas |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan | pada d7cf691 |
+|---|---|---|---|---|---|---|
+| U7b | 0:29.9 | Zainab | bentuk salah | 0:30.1-0:31.5 | setengah terbukanya bilah hitam berujung terpotong, ada celah kulit di bawah bibir atas | **BELUM**, tidak ada mulut baru, masih sama seperti sebelumnya |
 
 Wajib, lainnya:
 
@@ -186,10 +192,10 @@ Kecil:
 
 Wajib, mulut (2):
 
-| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
-|---|---|---|---|---|---|
-| K6 | 0:33.6 | Mateo | bentuk salah | 0:33.9-0:36.4 | gigi asli tetap ada dan muncul lensa putih kedua, seperti dua mulut |
-| KBd | 1:01.7 | Mateo | bentuk salah | 1:02.0-1:04.6, 1:05.4-1:05.9 | satu gambar terbuka macet 2,6 detik, terbaca seperti janggut hitam |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan | pada d7cf691 |
+|---|---|---|---|---|---|---|
+| K6 | 0:33.6 | Mateo | bentuk salah | 0:33.9-0:36.4 | gigi asli tetap ada dan muncul lensa putih kedua, seperti dua mulut | **BELUM**, tidak ada mulut baru, masih sama seperti sebelumnya |
+| KBd | 1:01.7 | Mateo | bentuk salah | 1:02.0-1:04.6, 1:05.4-1:05.9 | satu gambar terbuka macet 2,6 detik, terbaca seperti janggut hitam | **BELUM**, tidak ada mulut baru, masih sama seperti sebelumnya |
 
 Kecil:
 
@@ -210,10 +216,10 @@ Kecil:
 
 Wajib, mulut (2):
 
-| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
-|---|---|---|---|---|---|
-| N8 | 0:46.9 | Sekar | bentuk salah | 0:47.1-0:48.2, 0:48.7-0:50.2 | balok gigi putih; contoh yang bagus ada di 3.6 penutup S7 |
-| N8b | 0:50.7 | Sekar | bentuk salah | 0:50.9-0:51.8, 0:52.4-0:53.3, 0:53.8-0:54.5 | sama, dan sangat dekat |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan | pada d7cf691 |
+|---|---|---|---|---|---|---|
+| N8 | 0:46.9 | Sekar | bentuk salah | 0:47.1-0:48.2, 0:48.7-0:50.2 | balok gigi putih; contoh yang bagus ada di 3.6 penutup S7 | beres |
+| N8b | 0:50.7 | Sekar | bentuk salah | 0:50.9-0:51.8, 0:52.4-0:53.3, 0:53.8-0:54.5 | sama, dan sangat dekat | beres |
 
 Wajib, lainnya:
 
@@ -228,9 +234,9 @@ Kecil:
 
 Wajib, mulut (1):
 
-| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
-|---|---|---|---|---|---|
-| PAe | 0:53.9 | Bayu | bentuk salah | 0:54.2-0:55.9 | garis tertutup tebal melengkung U, dan kotak kulit lebih gelap berkedip di sekelilingnya; dipakai juga di PAb sampai PAd |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan | pada d7cf691 |
+|---|---|---|---|---|---|---|
+| PAe | 0:53.9 | Bayu | bentuk salah | 0:54.2-0:55.9 | garis tertutup tebal melengkung U, dan kotak kulit lebih gelap berkedip di sekelilingnya; dipakai juga di PAb sampai PAd | **BELUM**, tidak ada mulut baru, masih sama seperti sebelumnya |
 
 Wajib, lainnya:
 

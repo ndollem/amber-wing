@@ -2,6 +2,12 @@
 
 Diperiksa 31 Desember 2026 pada commit d9be7c8, 10 cutscene, 160 panel, termasuk adegan Gilang di 2.1 dan laguna di 2.3, dengan aturan yang dipakai sejak Fase 4.
 
+## Pemeriksaan ulang mulut, 31 Desember 2026, versi d7cf691
+
+- **Beres 24, bentuk salah 1, belum diganti 5**, dari 30 panel. Tandanya ada di kolom terakhir tabel mulut; kerjakan hanya baris yang bertanda **BELUM**.
+- Hal wajib lain di daftar ini belum diperiksa ulang, anggap masih belum beres.
+- Tepi hitam bergerigi di bentuk rapat dan setengah hanya dicatat bila terlihat di ukuran layar HP.
+
 ## Ringkasnya
 
 - **Wajib: 30 panel mulut dan 19 hal lain.** Di Fase 2 belum ada satu pun lapisan mulut seperti di Fase 4: 19 panel memakai cara lama (rahang diregangkan sedikit), 11 panel mulutnya diam.
@@ -15,11 +21,11 @@ Cara membetulkan mulut sama dengan `fase-1.md`. Waktu dihitung dari awal cutscen
 
 Wajib, mulut bicara (3):
 
-| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
-|---|---|---|---|---|---|
-| S5 | 0:32.6 | Gilang | regang | 0:32.8-0:33.0, 0:33.7-0:35.1, 0:36.0-0:37.1 | sangat dekat, terus menganga |
-| S8 | 0:45.2 | Mayor Wulan | regang | 0:45.4-0:46.2, 0:46.6-0:47.6, 0:48.1-0:49.0, 0:49.8-0:51.8, 0:52.3-0:52.6 | berteriak 8 detik; lengannya sudah bergerak, biarkan |
-| K7 | 1:25.0 | Raka | diam | 1:25.2-1:25.6, 1:26.1-1:26.4, 1:27.0-1:29.3 | sedang, senyum tetap |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan | pada d7cf691 |
+|---|---|---|---|---|---|---|
+| S5 | 0:32.6 | Gilang | regang | 0:32.8-0:33.0, 0:33.7-0:35.1, 0:36.0-0:37.1 | sangat dekat, terus menganga | beres |
+| S8 | 0:45.2 | Mayor Wulan | regang | 0:45.4-0:46.2, 0:46.6-0:47.6, 0:48.1-0:49.0, 0:49.8-0:51.8, 0:52.3-0:52.6 | berteriak 8 detik; lengannya sudah bergerak, biarkan | beres |
+| K7 | 1:25.0 | Raka | diam | 1:25.2-1:25.6, 1:26.1-1:26.4, 1:27.0-1:29.3 | sedang, senyum tetap | **BELUM**, tidak ada mulut baru, masih sama seperti sebelumnya |
 
 Wajib, lainnya:
 
@@ -39,13 +45,13 @@ Kecil:
 
 Wajib, mulut bicara (5):
 
-| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
-|---|---|---|---|---|---|
-| A2 | 0:04.9 | Gilang | diam | 0:04.9-0:05.3, 0:05.6-0:06.9, 0:07.9-0:08.1 | terus tertawa; mulut ibunya biarkan tertawa |
-| A7 | 0:20.1 | Raka | diam | 0:20.1-0:21.0 | berteriak |
-| A8 | 0:21.6 | Gilang | diam | 0:21.6-0:22.5, 0:23.1-0:24.0 | wajah memenuhi layar, gigi terlihat |
-| M6 | 0:37.5 | Raka | diam | 0:37.7-0:38.3, 0:38.7-0:39.2, 0:41.4-0:41.5, 0:41.9-0:42.5 | berteriak dua kali; saat narator bicara 0:39,7 mulut setengah menutup |
-| R1 | 0:57.9 | Togar | diam | 0:58.0-0:58.3, 1:01.9-1:02.2, 1:02.8-1:03.4, 1:04.1-1:04.3 | wajah memenuhi layar |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan | pada d7cf691 |
+|---|---|---|---|---|---|---|
+| A2 | 0:04.9 | Gilang | diam | 0:04.9-0:05.3, 0:05.6-0:06.9, 0:07.9-0:08.1 | terus tertawa; mulut ibunya biarkan tertawa | beres (kecil: gigi di bentuk rapat putus-putus) |
+| A7 | 0:20.1 | Raka | diam | 0:20.1-0:21.0 | berteriak | beres (kecil: titik-titik sisa garis lama di kanan bawah mulut, satu titik dekat hidung) |
+| A8 | 0:21.6 | Gilang | diam | 0:21.6-0:22.5, 0:23.1-0:24.0 | wajah memenuhi layar, gigi terlihat | **BELUM**, tidak ada mulut baru, masih sama seperti sebelumnya |
+| M6 | 0:37.5 | Raka | diam | 0:37.7-0:38.3, 0:38.7-0:39.2, 0:41.4-0:41.5, 0:41.9-0:42.5 | berteriak dua kali; saat narator bicara 0:39,7 mulut setengah menutup | beres |
+| R1 | 0:57.9 | Togar | diam | 0:58.0-0:58.3, 1:01.9-1:02.2, 1:02.8-1:03.4, 1:04.1-1:04.3 | wajah memenuhi layar | beres |
 
 Wajib, lainnya:
 
@@ -64,9 +70,9 @@ Kecil:
 
 Wajib, mulut bicara (1):
 
-| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
-|---|---|---|---|---|---|
-| L3 | 0:28.2 | Togar | regang | 0:28.3-0:28.7, 0:29.1-0:30.3, 0:31.3-0:33.0 | wajah besar |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan | pada d7cf691 |
+|---|---|---|---|---|---|---|
+| L3 | 0:28.2 | Togar | regang | 0:28.3-0:28.7, 0:29.1-0:30.3, 0:31.3-0:33.0 | wajah besar | **BELUM**, tidak ada mulut baru, masih sama seperti sebelumnya |
 
 Wajib, lainnya:
 
@@ -80,10 +86,10 @@ Kecil:
 
 Wajib, mulut bicara (2):
 
-| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
-|---|---|---|---|---|---|
-| L2 | 1:13.9 | Sekar | diam | 1:14.2-1:14.9, 1:15.7-1:15.8, 1:16.4-1:16.9, 1:17.5-1:18.1, 1:18.5-1:19.1, 1:20.0-1:22.6 | 9 detik; tertutup dulu saat narator |
-| L4 | 1:32.7 | Kapten Laras | regang | 1:32.9-1:33.9, 1:34.7-1:36.1, 1:37.6-1:41.0 | wajah besar |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan | pada d7cf691 |
+|---|---|---|---|---|---|---|
+| L2 | 1:13.9 | Sekar | diam | 1:14.2-1:14.9, 1:15.7-1:15.8, 1:16.4-1:16.9, 1:17.5-1:18.1, 1:18.5-1:19.1, 1:20.0-1:22.6 | 9 detik; tertutup dulu saat narator | beres |
+| L4 | 1:32.7 | Kapten Laras | regang | 1:32.9-1:33.9, 1:34.7-1:36.1, 1:37.6-1:41.0 | wajah besar | beres |
 
 Wajib, lainnya:
 
@@ -100,9 +106,9 @@ Kecil:
 
 Wajib, mulut bicara (1):
 
-| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
-|---|---|---|---|---|---|
-| I4b | 0:57.1 | Raka | regang | 0:57.4-0:59.4, 1:00.2-1:01.7 | berbisik, wajah memenuhi layar |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan | pada d7cf691 |
+|---|---|---|---|---|---|---|
+| I4b | 0:57.1 | Raka | regang | 0:57.4-0:59.4, 1:00.2-1:01.7 | berbisik, wajah memenuhi layar | beres (kecil: bentuk rapat putus-putus hitam putih) |
 
 Wajib, lainnya:
 
@@ -117,12 +123,12 @@ Kecil:
 
 Wajib, mulut bicara (4):
 
-| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
-|---|---|---|---|---|---|
-| D4 | 0:29.7 | Bayu | regang | 0:29.8-0:31.0, 0:31.4-0:33.7 | garis mengunyah; mengunyah sekali lalu bicara |
-| D5b | 0:46.4 | Raka | diam | 0:46.5-0:46.9, 0:47.7-0:48.4, 0:49.6-0:50.2, 0:51.0-0:51.6 | senyum gigi |
-| D6 | 0:52.4 | Raka | diam | 0:52.7-0:53.1, 0:54.1-0:54.9, 0:55.7-0:56.8, 0:57.3-0:57.8, 0:58.5-0:59.1 | bibir terkatup rapat 7 detik sambil bicara; yang paling kentara di Fase 2 |
-| D8 | 1:12.0 | Raka | diam | 1:12.4-1:12.8, 1:13.0-1:14.1, 1:14.7-1:18.2 | kembali ke gigi menahan tawa di jeda |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan | pada d7cf691 |
+|---|---|---|---|---|---|---|
+| D4 | 0:29.7 | Bayu | regang | 0:29.8-0:31.0, 0:31.4-0:33.7 | garis mengunyah; mengunyah sekali lalu bicara | **BELUM**, tidak ada mulut baru, masih sama seperti sebelumnya |
+| D5b | 0:46.4 | Raka | diam | 0:46.5-0:46.9, 0:47.7-0:48.4, 0:49.6-0:50.2, 0:51.0-0:51.6 | senyum gigi | beres |
+| D6 | 0:52.4 | Raka | diam | 0:52.7-0:53.1, 0:54.1-0:54.9, 0:55.7-0:56.8, 0:57.3-0:57.8, 0:58.5-0:59.1 | bibir terkatup rapat 7 detik sambil bicara; yang paling kentara di Fase 2 | beres |
+| D8 | 1:12.0 | Raka | diam | 1:12.4-1:12.8, 1:13.0-1:14.1, 1:14.7-1:18.2 | kembali ke gigi menahan tawa di jeda | beres |
 
 Wajib, lainnya:
 
@@ -139,11 +145,11 @@ Kecil:
 
 Wajib, mulut bicara (3):
 
-| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
-|---|---|---|---|---|---|
-| A1 | 1:15.8 | Raka | regang | 1:15.9-1:17.0, 1:18.1-1:18.6, 1:19.3-1:20.8 | berbisik |
-| A2 | 1:24.1 | Bayu | regang | 1:24.3-1:26.2 | garis melengkung ke bawah; datarkan, dan turunkan kamera sedikit supaya bibir tidak mepet tepi |
-| E3 | 1:54.2 | Raka | regang | 1:54.4-1:55.3, 1:55.8-1:57.3 | berteriak, terus menganga di dalam helm |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan | pada d7cf691 |
+|---|---|---|---|---|---|---|
+| A1 | 1:15.8 | Raka | regang | 1:15.9-1:17.0, 1:18.1-1:18.6, 1:19.3-1:20.8 | berbisik | beres |
+| A2 | 1:24.1 | Bayu | regang | 1:24.3-1:26.2 | garis melengkung ke bawah; datarkan, dan turunkan kamera sedikit supaya bibir tidak mepet tepi | beres (kecil: bibir masih mepet tepi bawah) |
+| E3 | 1:54.2 | Raka | regang | 1:54.4-1:55.3, 1:55.8-1:57.3 | berteriak, terus menganga di dalam helm | beres |
 
 Kecil:
 
@@ -156,13 +162,13 @@ Kecil:
 
 Wajib, mulut bicara (5):
 
-| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
-|---|---|---|---|---|---|
-| A6 | 1:08.7 | Bayu | regang | 1:08.9-1:09.0, 1:09.7-1:10.3, 1:11.0-1:11.9, 1:12.8-1:14.4 | kamera mendekat ke mulutnya |
-| A7 | 1:21.2 | Raka | diam | 1:21.5-1:22.3, 1:22.7-1:23.8, 1:24.9-1:25.8, 1:26.4-1:27.6 | kamera akhir memotong mata; geser sasaran ke atas seperempat layar |
-| A8 | 1:36.2 | Raka | regang | 1:36.4-1:36.9, 1:37.4-1:38.6, 1:39.3-1:40.5 | berbaring |
-| A8b | 1:41.9 | Raka | regang | 1:42.1-1:43.2, 1:44.2-1:44.7, 1:45.3-1:46.1, 1:47.2-1:48.6, 1:50.0-1:51.0, 1:51.9-1:52.8 | sangat dekat, 11 detik |
-| A9 | 1:56.6 | Bayu | regang | 1:56.8-1:57.5, 1:58.0-1:59.5 | kembali ke senyum miring sesudah kalimat |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan | pada d7cf691 |
+|---|---|---|---|---|---|---|
+| A6 | 1:08.7 | Bayu | regang | 1:08.9-1:09.0, 1:09.7-1:10.3, 1:11.0-1:11.9, 1:12.8-1:14.4 | kamera mendekat ke mulutnya | beres |
+| A7 | 1:21.2 | Raka | diam | 1:21.5-1:22.3, 1:22.7-1:23.8, 1:24.9-1:25.8, 1:26.4-1:27.6 | kamera akhir memotong mata; geser sasaran ke atas seperempat layar | **BELUM**, tidak ada mulut baru, masih sama seperti sebelumnya |
+| A8 | 1:36.2 | Raka | regang | 1:36.4-1:36.9, 1:37.4-1:38.6, 1:39.3-1:40.5 | berbaring | beres |
+| A8b | 1:41.9 | Raka | regang | 1:42.1-1:43.2, 1:44.2-1:44.7, 1:45.3-1:46.1, 1:47.2-1:48.6, 1:50.0-1:51.0, 1:51.9-1:52.8 | sangat dekat, 11 detik | beres |
+| A9 | 1:56.6 | Bayu | regang | 1:56.8-1:57.5, 1:58.0-1:59.5 | kembali ke senyum miring sesudah kalimat | beres |
 
 Wajib, lainnya:
 
@@ -180,11 +186,11 @@ Kecil:
 
 Wajib, mulut bicara (3):
 
-| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
-|---|---|---|---|---|---|
-| M7 | 0:25.6 | Raka | regang | 0:25.7-0:26.4, 0:26.7-0:27.1, 0:27.8-0:28.8 | tersengal di jeda |
-| M9 | 0:36.2 | Mayor Wulan | regang | 0:36.3-0:38.0, 0:38.8-0:40.3 | mulut sudah menganga sejak narator bicara; rapat dulu sampai 0:36,2 |
-| MX | 0:42.9 | Raka | regang | 0:43.0-0:43.8, 0:44.5-0:46.1 | kembali ke senyum di akhir |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan | pada d7cf691 |
+|---|---|---|---|---|---|---|
+| M7 | 0:25.6 | Raka | regang | 0:25.7-0:26.4, 0:26.7-0:27.1, 0:27.8-0:28.8 | tersengal di jeda | beres |
+| M9 | 0:36.2 | Mayor Wulan | regang | 0:36.3-0:38.0, 0:38.8-0:40.3 | mulut sudah menganga sejak narator bicara; rapat dulu sampai 0:36,2 | beres |
+| MX | 0:42.9 | Raka | regang | 0:43.0-0:43.8, 0:44.5-0:46.1 | kembali ke senyum di akhir | beres |
 
 Wajib, lainnya:
 
@@ -201,11 +207,11 @@ Kecil:
 
 Wajib, mulut bicara (3):
 
-| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
-|---|---|---|---|---|---|
-| T9 | 0:27.9 | Sekar | regang | 0:28.0-0:28.4, 0:28.9-0:29.4, 0:30.6-0:31.2, 0:32.1-0:32.9, 0:33.8-0:34.5, 0:35.7-0:36.4, 0:38.1-0:38.8, 0:39.4-0:40.1 | 12 detik, sangat dekat; puncak emosi misi ini |
-| P3 | 1:03.2 | Bayu | regang | 1:03.4-1:03.9, 1:04.6-1:05.5, 1:06.4-1:07.1, 1:07.9-1:08.9 | mulutnya bulatan hitam berkilau putih seperti mata kecil; hapus dan ganti celah mulut dari samping |
-| P7 | 1:41.6 | Mayor Wulan | regang | 1:41.7-1:43.9, 1:45.1-1:49.0 | kamera akhir memotong dahi dan matanya; geser sasaran ke atas |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan | pada d7cf691 |
+|---|---|---|---|---|---|---|
+| T9 | 0:27.9 | Sekar | regang | 0:28.0-0:28.4, 0:28.9-0:29.4, 0:30.6-0:31.2, 0:32.1-0:32.9, 0:33.8-0:34.5, 0:35.7-0:36.4, 0:38.1-0:38.8, 0:39.4-0:40.1 | 12 detik, sangat dekat; puncak emosi misi ini | beres |
+| P3 | 1:03.2 | Bayu | regang | 1:03.4-1:03.9, 1:04.6-1:05.5, 1:06.4-1:07.1, 1:07.9-1:08.9 | mulutnya bulatan hitam berkilau putih seperti mata kecil; hapus dan ganti celah mulut dari samping | **BELUM, bentuk salah**: dari samping mulutnya masih bulatan hitam berkilau putih di pipi, seperti mata. Pindahkan ke garis bibir di tepi wajah: celah pendek yang menyentuh tepi, tanpa kilau; rapatnya satu garis pendek |
+| P7 | 1:41.6 | Mayor Wulan | regang | 1:41.7-1:43.9, 1:45.1-1:49.0 | kamera akhir memotong dahi dan matanya; geser sasaran ke atas | beres (kecil: rapatnya serpihan, terlihat hanya bila diperbesar) |
 
 Wajib, lainnya:
 
