@@ -179,6 +179,15 @@
       "selesai": "2026-12-31T06:50:54+07:00",
       "gambar_dibuat": 3,
       "catatan": ""
+    },
+    {
+      "id": "6.4",
+      "jalan": "b5195df1c903ec17",
+      "status": "dikerjakan",
+      "mulai": "2026-12-31T07:20:48+07:00",
+      "selesai": null,
+      "gambar_dibuat": null,
+      "catatan": ""
     }
   ]
 }
