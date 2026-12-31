@@ -4,21 +4,21 @@ Diperiksa 31 Desember 2026 pada commit d9be7c8, 14 cutscene, 286 panel, dengan a
 
 ## Ringkasnya
 
-- **Wajib: 28 panel mulut dan 20 hal lain.** Dari mulut itu 15 masih beku, sisanya bergerak tetapi bentuk atau waktunya belum benar. Termasuk 3.3 R3 yang sudah dilaporkan sebelumnya.
+- **Wajib: 28 panel mulut dan 19 hal lain.** 13 memakai cara lama (rahang diregangkan sedikit), 2 mulutnya diam, dan 13 sudah memakai gambar mulut tetapi bentuk atau waktunya salah, termasuk 3.3 R3 yang sudah dilaporkan sebelumnya.
 - **Paling sering tertukar pada Cole:** lambang banteng harus di lengan KANAN, jam di pergelangan KIRI dan yang kanan kosong. Kotak penerjemah selalu di telinga KANAN.
 - **Mungkin butuh gambar CX, hanya kalau cara kodenya tampak aneh:** 3.6 penutup S1 (Sekar berjalan).
 - Kotak penerjemah belum dipakai siapa pun di 3.0, benar. Sekar dan Solheim tidak pernah memakainya, benar. Mulut di 3.3, 3.4, dan sebagian 3.5 sampai 3.6 sudah pas dengan suaranya.
 
-Cara membetulkan mulut sama dengan `fase-1.md`. Di catatan, "beku" berarti belum ada gerak mulut, "bentuk" berarti sudah bergerak tetapi gambarnya atau waktunya perlu diganti. Waktu dihitung dari awal cutscene (menit:detik), "waktu bersuara" diambil dari berkas suaranya.
+Cara membetulkan mulut sama dengan `fase-1.md`. "Regang" berarti rahangnya diregangkan sedikit mengikuti suara tetapi mulutnya tidak pernah menutup; "diam" berarti tidak bergerak; "bentuk salah" berarti sudah memakai gambar mulut tetapi gambarnya atau waktunya perlu diganti. Waktu dihitung dari awal cutscene (menit:detik), "waktu bersuara" diambil dari berkas suaranya.
 
 ## 3.0 surat
 
 Wajib, mulut (2):
 
-| panel | mulai | siapa | waktu bersuara | catatan |
-|---|---|---|---|---|
-| S8b | 1:00.0 | Bayu | 1:00.2-1:01.9 | beku: senyum gigi kaku |
-| S8d | 1:05.0 | Mayor Wulan | 1:05.2-1:06.2, 1:07.0-1:07.3, 1:07.8-1:08.0 | bentuk: bukaannya noda cokelat bergaris, macet satu detik; memenuhi layar |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
+|---|---|---|---|---|---|
+| S8b | 1:00.0 | Bayu | regang | 1:00.2-1:01.9 | senyum gigi kaku |
+| S8d | 1:05.0 | Mayor Wulan | bentuk salah | 1:05.2-1:06.2, 1:07.0-1:07.3, 1:07.8-1:08.0 | bukaannya noda cokelat bergaris, macet satu detik; memenuhi layar |
 
 Wajib, lainnya:
 
@@ -26,57 +26,52 @@ Wajib, lainnya:
 
 Kecil:
 
-- S4: enam detik hampir diam. Usul: sabuk kosong berkibar, awan bergeser, kepalan Cole naik turun saat tertawa.
-- SX 1:23-1:27: jarum radio berputar tetapi tangan Sekar dan tombolnya diam. G7 1:21: lampu menara jadi gumpalan jingga rata.
+- G7 1:21: lampu menara jadi gumpalan jingga rata.
 - S7 0:55: topi merah Gilang terpotong tepi atas. S9b 1:14: kepala Sekar terpotong.
 
 ## 3.1 pembuka
 
 Wajib, mulut (5):
 
-| panel | mulai | siapa | waktu bersuara | catatan |
-|---|---|---|---|---|
-| K3b | 1:00.8 | Zainab (diceritakan narator) | 1:01.7-1:03.2 | bentuk: lompat dari tertutup ke paling lebar lalu macet satu detik; pakai bentuk tengah sebagai jembatan, haluskan juga K3c 1:10 |
-| K5b | 1:25.6 | Cole | 1:25.9-1:26.9, 1:27.7-1:28.5 | beku |
-| K7b | 1:37.5 | Mateo | 1:37.7-1:38.9, 1:39.6-1:42.3 | beku dalam tawa, memenuhi layar |
-| K7c | 1:42.8 | Mateo | 1:43.1-1:43.7, 1:44.5-1:45.2 | beku; mulut Bayu biarkan diam |
-| K9b | 1:59.0 | Hana | 1:59.3-1:59.6, 2:00.4-2:01.3 | beku; mulutnya kecil, dua bentuk cukup |
-
-Wajib, lainnya:
-
-1. **K8 1:45-1:52, tidak ada yang mengangguk atau tertawa.** Narator menyebut keduanya, gambarnya diam tujuh detik. Usul: kepala Bayu menunduk sekali di 1:49, bahu dan kepala Mateo naik turun kecil di 1:51.
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
+|---|---|---|---|---|---|
+| K3b | 1:00.8 | Zainab (diceritakan narator) | bentuk salah | 1:01.7-1:03.2 | lompat dari tertutup ke paling lebar lalu macet satu detik; pakai bentuk tengah sebagai jembatan, haluskan juga K3c 1:10 |
+| K5b | 1:25.6 | Cole | diam | 1:25.9-1:26.9, 1:27.7-1:28.5 |  |
+| K7b | 1:37.5 | Mateo | regang | 1:37.7-1:38.9, 1:39.6-1:42.3 | dalam tawa, memenuhi layar |
+| K7c | 1:42.8 | Mateo | regang | 1:43.1-1:43.7, 1:44.5-1:45.2 | mulut Bayu biarkan diam |
+| K9b | 1:59.0 | Hana | diam | 1:59.3-1:59.6, 2:00.4-2:01.3 | mulutnya kecil, dua bentuk cukup |
 
 Kecil:
 
 - G9 0:49: Bayu sudah memakai kotak penerjemah saat baru tiba, dan bentuknya beda dari K4. Usul: hapus kalau kotak baru dibagikan sesudah bertemu Zainab; kalau tidak, samakan bentuknya.
 - K9: kotak Hana nyaris putih dan kerahnya terbaca seperti kabel. Usul: gelapkan kotak, warnai kerah krem.
-- G8 0:41: dua pelaut bertengkar hanya bergoyang. G2 dan G3: tidak ada benda bergerak. Usul: lengan yang menunjuk, perahu, dan lentera diayunkan kecil.
+- K8 1:49: Bayu mengangguk dan Mateo tertawa memang ada, tetapi geraknya kecil sekali di layar HP. Usul: anggukan dua kali lebih dalam.
 
 ## 3.1 tengah (tenda)
 
 Wajib, mulut (2):
 
-| panel | mulai | siapa | waktu bersuara | catatan |
-|---|---|---|---|---|
-| T3 | 0:10.2 | Cole | 0:10.2-0:10.6, 0:10.9-0:11.9, 0:12.6-0:14.1 | beku menganga, juga di jeda; tusuk gigi ikut bibir bawah |
-| T3b | 0:17.7 | Cole | 0:17.7-0:17.9, 0:18.6-0:18.9 | beku, memenuhi layar; tusuk giginya jangan ikut meliuk |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
+|---|---|---|---|---|---|
+| T3 | 0:10.2 | Cole | regang | 0:10.2-0:10.6, 0:10.9-0:11.9, 0:12.6-0:14.1 | menganga, juga di jeda; tusuk gigi ikut bibir bawah |
+| T3b | 0:17.7 | Cole | regang | 0:17.7-0:17.9, 0:18.6-0:18.9 | memenuhi layar; tusuk giginya jangan ikut meliuk |
 
 Kecil:
 
-- T7 0:49: "Siap." tanpa bentuk tengah. T9b 1:10: Hana "menunduk", yang turun hanya kelopak mata.
+- T7 0:49: "Siap." tanpa bentuk tengah.
 - T4 0:35,5: panel kosong ungu setengah detik sesudah pintu terbang.
 
 ## 3.1 penutup
 
 Wajib, mulut (5):
 
-| panel | mulai | siapa | waktu bersuara | catatan |
-|---|---|---|---|---|
-| L6 | 0:28.9 | Cole | 0:29.1-0:30.7, 0:31.2-0:32.0, 0:32.6-0:33.5 | beku menganga; uap napas keluar hanya saat terbuka |
-| L6b | 0:34.1 | Cole | 0:34.3-0:35.4, 0:35.8-0:36.5 | beku; menutup sesudah selesai |
-| L8 | 0:44.2 | Bayu | 0:44.5-0:45.2, 0:46.1-0:46.9, 0:47.2-0:48.2, 0:48.8-0:49.8 | beku; pengakuan terpenting cutscene ini |
-| L8b | 0:50.4 | Bayu | 0:50.7-0:51.7, 0:52.4-0:53.9 | beku dan terlalu dekat, seperti stiker di pipi; batasi dekatnya seperti L8 di 0:47 |
-| F6 | 1:29.2 | Zainab | 1:29.2-1:30.2, 1:30.8-1:31.6, 1:32.5-1:33.9, 1:35.0-1:36.5, 1:37.3-1:37.7 | beku; arahkan kamera di antara mata dan mulut supaya mulut tidak tertutup subtitle |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
+|---|---|---|---|---|---|
+| L6 | 0:28.9 | Cole | regang | 0:29.1-0:30.7, 0:31.2-0:32.0, 0:32.6-0:33.5 | menganga; uap napas keluar hanya saat terbuka |
+| L6b | 0:34.1 | Cole | regang | 0:34.3-0:35.4, 0:35.8-0:36.5 | menutup sesudah selesai |
+| L8 | 0:44.2 | Bayu | regang | 0:44.5-0:45.2, 0:46.1-0:46.9, 0:47.2-0:48.2, 0:48.8-0:49.8 | pengakuan terpenting cutscene ini |
+| L8b | 0:50.4 | Bayu | regang | 0:50.7-0:51.7, 0:52.4-0:53.9 | dan terlalu dekat, seperti stiker di pipi; batasi dekatnya seperti L8 di 0:47 |
+| F6 | 1:29.2 | Zainab | regang | 1:29.2-1:30.2, 1:30.8-1:31.6, 1:32.5-1:33.9, 1:35.0-1:36.5, 1:37.3-1:37.7 | arahkan kamera di antara mata dan mulut supaya mulut tidak tertutup subtitle |
 
 Wajib, lainnya:
 
@@ -86,18 +81,17 @@ Wajib, lainnya:
 Kecil:
 
 - LX 0:58-1:01: Cole pergi tanpa melangkah. Usul: naik turun dan miring kecil per langkah.
-- L4 0:18-0:24: enam detik diam. Usul: uap, salju, dan sekop bergantian.
 - F1 1:01: kain merah di tangan kiri Bayu tidak tampak; Hana disebut berdiri di depannya tetapi tidak terlihat.
 
 ## 3.2 pembuka
 
 Wajib, mulut (3):
 
-| panel | mulai | siapa | waktu bersuara | catatan |
-|---|---|---|---|---|
-| J8 | 0:38.4 | Mateo | 0:38.4-0:38.8, 0:39.7-0:40.8 | beku |
-| J9 | 0:49.4 | Sekar | 0:49.4-0:50.1, 0:50.5-0:51.0, 0:51.7-0:52.4, 0:52.7-0:53.3, 0:54.1-0:54.2 | beku |
-| J9b | 0:54.6 | Sekar | 0:54.7-0:54.9, 0:55.3-0:55.6, 0:55.9-0:57.3 | beku, memenuhi layar |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
+|---|---|---|---|---|---|
+| J8 | 0:38.4 | Mateo | regang | 0:38.4-0:38.8, 0:39.7-0:40.8 |  |
+| J9 | 0:49.4 | Sekar | regang | 0:49.4-0:50.1, 0:50.5-0:51.0, 0:51.7-0:52.4, 0:52.7-0:53.3, 0:54.1-0:54.2 |  |
+| J9b | 0:54.6 | Sekar | regang | 0:54.7-0:54.9, 0:55.3-0:55.6, 0:55.9-0:57.3 | memenuhi layar |
 
 Kecil:
 
@@ -107,11 +101,11 @@ Kecil:
 
 Wajib, mulut (3):
 
-| panel | mulai | siapa | waktu bersuara | catatan |
-|---|---|---|---|---|
-| C2b | 0:17.8 | Bayu | 0:17.8-0:18.2, 0:18.5-0:19.4, 0:19.7-0:20.4, 0:21.2-0:22.3 | bentuk: dua gambar bertukar mendadak, dan tertutup saat suaranya masih keras |
-| C1c | 0:37.7 | Sekar | 0:37.7-0:38.5, 0:39.7-0:41.3 | bentuk: bulatan terbuka macet satu detik; beri bentuk tengah |
-| D2b | 1:11.2 | Solheim | 1:11.5-1:12.4, 1:13.0-1:14.5 | bentuk: senyum U berganti pil hitam, waktunya meleset |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
+|---|---|---|---|---|---|
+| C2b | 0:17.8 | Bayu | bentuk salah | 0:17.8-0:18.2, 0:18.5-0:19.4, 0:19.7-0:20.4, 0:21.2-0:22.3 | dua gambar bertukar mendadak, dan tertutup saat suaranya masih keras |
+| C1c | 0:37.7 | Sekar | bentuk salah | 0:37.7-0:38.5, 0:39.7-0:41.3 | bulatan terbuka macet satu detik; beri bentuk tengah |
+| D2b | 1:11.2 | Solheim | bentuk salah | 1:11.5-1:12.4, 1:13.0-1:14.5 | senyum U berganti pil hitam, waktunya meleset |
 
 Wajib, lainnya:
 
@@ -126,9 +120,9 @@ Kecil:
 
 Wajib, mulut (1):
 
-| panel | mulai | siapa | waktu bersuara | catatan |
-|---|---|---|---|---|
-| R3 | 0:11.9 | Solheim | 0:12.2-0:14.5, 0:15.4-0:15.8 | sudah dilaporkan sebelumnya, belum berubah di versi ini |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
+|---|---|---|---|---|---|
+| R3 | 0:11.9 | Solheim | bentuk salah | 0:12.2-0:14.5, 0:15.4-0:15.8 | sudah dilaporkan sebelumnya, belum berubah di versi ini |
 
 Wajib, lainnya:
 
@@ -144,9 +138,9 @@ Kecil:
 
 Wajib, mulut (1):
 
-| panel | mulai | siapa | waktu bersuara | catatan |
-|---|---|---|---|---|
-| L5b | 0:38.9 | Cole (senyum memudar, tidak bicara) | 0:39.1-0:39.5, 0:40.0-0:40.3 | bentuk: lensa hitam yang tampak ditempel lalu menutup dalam satu bingkai; tipiskan dan beri satu bentuk lagi |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
+|---|---|---|---|---|---|
+| L5b | 0:38.9 | Cole (senyum memudar, tidak bicara) | bentuk salah | 0:39.1-0:39.5, 0:40.0-0:40.3 | lensa hitam yang tampak ditempel lalu menutup dalam satu bingkai; tipiskan dan beri satu bentuk lagi |
 
 Wajib, lainnya:
 
@@ -156,16 +150,15 @@ Wajib, lainnya:
 Kecil:
 
 - L1, L1b, L2 0:11-0:25: cahaya di bawah pintu Hana sudah menyala, padahal penutupnya baru berkata "lampu di bawahnya menyala". Usul: gelapkan sampai LC.
-- LB 1:10: jari Mateo diam saat bermain seruling. L2: lima detik hampir diam.
 - LA dan LAb 1:05-1:10: ujung lengan kanan Cole menyatu dengan siku kirinya. Jamnya benar, jangan dihapus. Usul: beri garis pemisah.
 
 ## 3.4 pembuka
 
 Wajib, mulut (1):
 
-| panel | mulai | siapa | waktu bersuara | catatan |
-|---|---|---|---|---|
-| U7b | 0:29.9 | Zainab | 0:30.1-0:31.5 | bentuk: setengah terbukanya bilah hitam berujung terpotong, ada celah kulit di bawah bibir atas |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
+|---|---|---|---|---|---|
+| U7b | 0:29.9 | Zainab | bentuk salah | 0:30.1-0:31.5 | setengah terbukanya bilah hitam berujung terpotong, ada celah kulit di bawah bibir atas |
 
 Wajib, lainnya:
 
@@ -174,7 +167,7 @@ Wajib, lainnya:
 
 Kecil:
 
-- U2 0:07: "Cole melepas baretnya", tangannya diam. Usul: angkat tangan dan baret sedikit.
+- U2 0:07: "Cole melepas baretnya", tangannya hanya bergeser sekitar 3 titik. Usul: angkat tangan dan baret lebih jelas.
 - U7b dan UB: beri satu bentuk tengah sebelum mulut terbuka penuh. UC: kotak penerjemah Bayu tidak terbaca, kecil.
 
 ## 3.4 penutup
@@ -187,16 +180,16 @@ Wajib, lainnya:
 
 Kecil:
 
-- T8 0:40: bayangan sepatu hampir diam saat ada bunyi langkah. TA 0:45: kotak Cole terlalu silau. TB 0:49-0:54: tangan yang "erat sekali" diam total.
+- TA 0:45: kotak Cole terlalu silau saat menyala.
 
 ## 3.5 pembuka
 
 Wajib, mulut (2):
 
-| panel | mulai | siapa | waktu bersuara | catatan |
-|---|---|---|---|---|
-| K6 | 0:33.6 | Mateo | 0:33.9-0:36.4 | bentuk: gigi asli tetap ada dan muncul lensa putih kedua, seperti dua mulut |
-| KBd | 1:01.7 | Mateo | 1:02.0-1:04.6, 1:05.4-1:05.9 | bentuk: satu gambar terbuka macet 2,6 detik, terbaca seperti janggut hitam |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
+|---|---|---|---|---|---|
+| K6 | 0:33.6 | Mateo | bentuk salah | 0:33.9-0:36.4 | gigi asli tetap ada dan muncul lensa putih kedua, seperti dua mulut |
+| KBd | 1:01.7 | Mateo | bentuk salah | 1:02.0-1:04.6, 1:05.4-1:05.9 | satu gambar terbuka macet 2,6 detik, terbaca seperti janggut hitam |
 
 Kecil:
 
@@ -217,10 +210,10 @@ Kecil:
 
 Wajib, mulut (2):
 
-| panel | mulai | siapa | waktu bersuara | catatan |
-|---|---|---|---|---|
-| N8 | 0:46.9 | Sekar | 0:47.1-0:48.2, 0:48.7-0:50.2 | bentuk: balok gigi putih; contoh yang bagus ada di 3.6 penutup S7 |
-| N8b | 0:50.7 | Sekar | 0:50.9-0:51.8, 0:52.4-0:53.3, 0:53.8-0:54.5 | bentuk: sama, dan sangat dekat |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
+|---|---|---|---|---|---|
+| N8 | 0:46.9 | Sekar | bentuk salah | 0:47.1-0:48.2, 0:48.7-0:50.2 | balok gigi putih; contoh yang bagus ada di 3.6 penutup S7 |
+| N8b | 0:50.7 | Sekar | bentuk salah | 0:50.9-0:51.8, 0:52.4-0:53.3, 0:53.8-0:54.5 | sama, dan sangat dekat |
 
 Wajib, lainnya:
 
@@ -235,9 +228,9 @@ Kecil:
 
 Wajib, mulut (1):
 
-| panel | mulai | siapa | waktu bersuara | catatan |
-|---|---|---|---|---|
-| PAe | 0:53.9 | Bayu | 0:54.2-0:55.9 | bentuk: garis tertutup tebal melengkung U, dan kotak kulit lebih gelap berkedip di sekelilingnya; dipakai juga di PAb sampai PAd |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
+|---|---|---|---|---|---|
+| PAe | 0:53.9 | Bayu | bentuk salah | 0:54.2-0:55.9 | garis tertutup tebal melengkung U, dan kotak kulit lebih gelap berkedip di sekelilingnya; dipakai juga di PAb sampai PAd |
 
 Wajib, lainnya:
 

@@ -4,7 +4,7 @@ Diperiksa 31 Desember 2026 pada commit d9be7c8, 10 cutscene, 160 panel, termasuk
 
 ## Ringkasnya
 
-- **Wajib: 30 panel bermulut beku dan 19 hal lain.** Belum ada satu pun lapisan mulut di Fase 2.
+- **Wajib: 30 panel mulut dan 19 hal lain.** Di Fase 2 belum ada satu pun lapisan mulut seperti di Fase 4: 19 panel memakai cara lama (rahang diregangkan sedikit), 11 panel mulutnya diam.
 - **Pita lengan paling sering salah:** pita jingga Bayu harus di lengan KIRI, pita merah Raka di lengan KANAN. Semua bisa dicat lewat kode.
 - **Mungkin butuh gambar CX, hanya kalau cara kodenya tampak aneh:** 2.2 penutup L6 (jari kelingking) dan 2.4 penutup P2 (lencana).
 - Kain merah di tangan kiri Bayu, syal Raka yang tinggal separuh, dan lencana sesudah 2.4 muncul pada waktu yang benar.
@@ -13,17 +13,17 @@ Cara membetulkan mulut sama dengan `fase-1.md`. Waktu dihitung dari awal cutscen
 
 ## 2.1 pembuka
 
-Wajib, mulut bicara masih beku (3):
+Wajib, mulut bicara (3):
 
-| panel | mulai | siapa | waktu bersuara | catatan |
-|---|---|---|---|---|
-| S5 | 0:32.6 | Gilang | 0:32.8-0:33.0, 0:33.7-0:35.1, 0:36.0-0:37.1 | sangat dekat, menganga beku |
-| S8 | 0:45.2 | Mayor Wulan | 0:45.4-0:46.2, 0:46.6-0:47.6, 0:48.1-0:49.0, 0:49.8-0:51.8, 0:52.3-0:52.6 | berteriak 8 detik; lengannya juga beku, beri ayunan kecil di tiap kalimat |
-| K7 | 1:25.0 | Raka | 1:25.2-1:25.6, 1:26.1-1:26.4, 1:27.0-1:29.3 | sedang, senyum beku |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
+|---|---|---|---|---|---|
+| S5 | 0:32.6 | Gilang | regang | 0:32.8-0:33.0, 0:33.7-0:35.1, 0:36.0-0:37.1 | sangat dekat, terus menganga |
+| S8 | 0:45.2 | Mayor Wulan | regang | 0:45.4-0:46.2, 0:46.6-0:47.6, 0:48.1-0:49.0, 0:49.8-0:51.8, 0:52.3-0:52.6 | berteriak 8 detik; lengannya sudah bergerak, biarkan |
+| K7 | 1:25.0 | Raka | diam | 1:25.2-1:25.6, 1:26.1-1:26.4, 1:27.0-1:29.3 | sedang, senyum tetap |
 
 Wajib, lainnya:
 
-1. **K1 0:53-0:56, orang berlari di tempat.** Narator berkata semua orang berlari, tetapi sebelas orang itu hanya bergoyang, dan bayangannya diam di tanah. Usul: geser tiap orang keluar bingkai searah hadapnya, bayangan ikut lapisan orangnya.
+1. **K1 0:53-0:56, orang berlari di tempat.** Narator berkata semua orang berlari, tetapi sebelas orang itu hanya bergeser sedikit dengan satu pose, dan bayangannya diam di tanah. Usul: geser tiap orang keluar bingkai searah hadapnya, bayangan ikut lapisan orangnya.
 2. **K6 1:19-1:24, tangan Raka melayang.** Lengan bajunya terpotong lurus sebelum tepi lingkaran, ada celah langit. Usul: perpanjang lapisan lengan ke kiri sampai melewati bingkai.
 
 Kecil:
@@ -37,15 +37,15 @@ Kecil:
 
 ## 2.1 tengah (Gilang dan ibunya)
 
-Wajib, mulut bicara masih beku (5):
+Wajib, mulut bicara (5):
 
-| panel | mulai | siapa | waktu bersuara | catatan |
-|---|---|---|---|---|
-| A2 | 0:04.9 | Gilang | 0:04.9-0:05.3, 0:05.6-0:06.9, 0:07.9-0:08.1 | tertawa beku; mulut ibunya biarkan tertawa |
-| A7 | 0:20.1 | Raka | 0:20.1-0:21.0 | berteriak |
-| A8 | 0:21.6 | Gilang | 0:21.6-0:22.5, 0:23.1-0:24.0 | wajah memenuhi layar, gigi beku |
-| M6 | 0:37.5 | Raka | 0:37.7-0:38.3, 0:38.7-0:39.2, 0:41.4-0:41.5, 0:41.9-0:42.5 | berteriak dua kali; saat narator bicara 0:39,7 mulut setengah menutup |
-| R1 | 0:57.9 | Togar | 0:58.0-0:58.3, 1:01.9-1:02.2, 1:02.8-1:03.4, 1:04.1-1:04.3 | wajah memenuhi layar |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
+|---|---|---|---|---|---|
+| A2 | 0:04.9 | Gilang | diam | 0:04.9-0:05.3, 0:05.6-0:06.9, 0:07.9-0:08.1 | terus tertawa; mulut ibunya biarkan tertawa |
+| A7 | 0:20.1 | Raka | diam | 0:20.1-0:21.0 | berteriak |
+| A8 | 0:21.6 | Gilang | diam | 0:21.6-0:22.5, 0:23.1-0:24.0 | wajah memenuhi layar, gigi terlihat |
+| M6 | 0:37.5 | Raka | diam | 0:37.7-0:38.3, 0:38.7-0:39.2, 0:41.4-0:41.5, 0:41.9-0:42.5 | berteriak dua kali; saat narator bicara 0:39,7 mulut setengah menutup |
+| R1 | 0:57.9 | Togar | diam | 0:58.0-0:58.3, 1:01.9-1:02.2, 1:02.8-1:03.4, 1:04.1-1:04.3 | wajah memenuhi layar |
 
 Wajib, lainnya:
 
@@ -62,11 +62,11 @@ Kecil:
 
 ## 2.1 penutup
 
-Wajib, mulut bicara masih beku (1):
+Wajib, mulut bicara (1):
 
-| panel | mulai | siapa | waktu bersuara | catatan |
-|---|---|---|---|---|
-| L3 | 0:28.2 | Togar | 0:28.3-0:28.7, 0:29.1-0:30.3, 0:31.3-0:33.0 | wajah besar |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
+|---|---|---|---|---|---|
+| L3 | 0:28.2 | Togar | regang | 0:28.3-0:28.7, 0:29.1-0:30.3, 0:31.3-0:33.0 | wajah besar |
 
 Wajib, lainnya:
 
@@ -78,32 +78,31 @@ Kecil:
 
 ## 2.2 pembuka
 
-Wajib, mulut bicara masih beku (2):
+Wajib, mulut bicara (2):
 
-| panel | mulai | siapa | waktu bersuara | catatan |
-|---|---|---|---|---|
-| L2 | 1:13.9 | Sekar | 1:14.2-1:14.9, 1:15.7-1:15.8, 1:16.4-1:16.9, 1:17.5-1:18.1, 1:18.5-1:19.1, 1:20.0-1:22.6 | 9 detik; tertutup dulu saat narator |
-| L4 | 1:32.7 | Kapten Laras | 1:32.9-1:33.9, 1:34.7-1:36.1, 1:37.6-1:41.0 | wajah besar |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
+|---|---|---|---|---|---|
+| L2 | 1:13.9 | Sekar | diam | 1:14.2-1:14.9, 1:15.7-1:15.8, 1:16.4-1:16.9, 1:17.5-1:18.1, 1:18.5-1:19.1, 1:20.0-1:22.6 | 9 detik; tertutup dulu saat narator |
+| L4 | 1:32.7 | Kapten Laras | regang | 1:32.9-1:33.9, 1:34.7-1:36.1, 1:37.6-1:41.0 | wajah besar |
 
 Wajib, lainnya:
 
 1. **K5 0:32-0:37, pita jingga Bayu di lengan kanan.** Seharusnya lengan kiri. Sudah salah di gambar CX. Usul: cat ulang pita itu dengan ungu lengan, lalu lukis pita di lengan atas kiri di sisi gelas.
-2. **L1 1:04-1:06, kunci inggris menggantung.** Narator berkata sesuatu jatuh, tetapi kuncinya diam 2,4 detik di depan telapak Sekar yang terbuka. Usul: lepas pada 0,3 detik, berputar sambil membesar ke arah kamera, jatuh dan memantul kecil.
+2. **L1 1:04-1:06, kunci inggris menggantung.** Narator berkata sesuatu jatuh, tetapi kuncinya diam 2,4 detik di depan telapak Sekar yang terbuka, baru jatuh di 1:06,4. Usul: mulai jatuh pada 0,3 detik; jatuhnya sendiri sudah baik.
 
 Kecil:
 
-- L2 1:10-1:23: "menyeret kotak alat", tetapi kotak tidak berpindah. Usul: sentak dua sampai tiga kali.
 - L3 1:23-1:32: tangan Laras berhenti sedikit di atas rambut anak dan tidak berpindah ke orang berikutnya. Usul: turunkan sampai menyentuh, lalu pindah.
 - K8 0:52: pita merah Raka tidak tampak. Usul: cat di lengan sisi kiri gambar.
 - L5 1:41-1:46: pola titik cahaya berbaris tegak di langit, dan pesawat angkutnya tidak sama dengan model (ragu). Usul: ganti dengan siluet model game.
 
 ## 2.2 penutup
 
-Wajib, mulut bicara masih beku (1):
+Wajib, mulut bicara (1):
 
-| panel | mulai | siapa | waktu bersuara | catatan |
-|---|---|---|---|---|
-| I4b | 0:57.1 | Raka | 0:57.4-0:59.4, 1:00.2-1:01.7 | berbisik, wajah memenuhi layar |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
+|---|---|---|---|---|---|
+| I4b | 0:57.1 | Raka | regang | 0:57.4-0:59.4, 1:00.2-1:01.7 | berbisik, wajah memenuhi layar |
 
 Wajib, lainnya:
 
@@ -112,18 +111,18 @@ Wajib, lainnya:
 Kecil:
 
 - I1 0:23-0:33: dua tangan berlengan abu itu terbaca seolah milik Bayu, padahal milik anak perempuan. Hanya **CX** yang bisa membetulkan; boleh dibiarkan (ragu).
-- I3 0:41-0:43: Bayu tertawa dengan mulut beku. Usul: rahang bawah bergerak seirama kepala.
+- I3 0:41-0:43: Bayu tertawa dengan mulut tetap. Usul: rahang bawah bergerak seirama kepala.
 
 ## 2.3 pembuka
 
-Wajib, mulut bicara masih beku (4):
+Wajib, mulut bicara (4):
 
-| panel | mulai | siapa | waktu bersuara | catatan |
-|---|---|---|---|---|
-| D4 | 0:29.7 | Bayu | 0:29.8-0:31.0, 0:31.4-0:33.7 | garis mengunyah beku; mengunyah sekali lalu bicara |
-| D5b | 0:46.4 | Raka | 0:46.5-0:46.9, 0:47.7-0:48.4, 0:49.6-0:50.2, 0:51.0-0:51.6 | senyum gigi beku |
-| D6 | 0:52.4 | Raka | 0:52.7-0:53.1, 0:54.1-0:54.9, 0:55.7-0:56.8, 0:57.3-0:57.8, 0:58.5-0:59.1 | bibir terkatup rapat 7 detik sambil bicara; yang paling kentara di Fase 2 |
-| D8 | 1:12.0 | Raka | 1:12.4-1:12.8, 1:13.0-1:14.1, 1:14.7-1:18.2 | kembali ke gigi menahan tawa di jeda |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
+|---|---|---|---|---|---|
+| D4 | 0:29.7 | Bayu | regang | 0:29.8-0:31.0, 0:31.4-0:33.7 | garis mengunyah; mengunyah sekali lalu bicara |
+| D5b | 0:46.4 | Raka | diam | 0:46.5-0:46.9, 0:47.7-0:48.4, 0:49.6-0:50.2, 0:51.0-0:51.6 | senyum gigi |
+| D6 | 0:52.4 | Raka | diam | 0:52.7-0:53.1, 0:54.1-0:54.9, 0:55.7-0:56.8, 0:57.3-0:57.8, 0:58.5-0:59.1 | bibir terkatup rapat 7 detik sambil bicara; yang paling kentara di Fase 2 |
+| D8 | 1:12.0 | Raka | diam | 1:12.4-1:12.8, 1:13.0-1:14.1, 1:14.7-1:18.2 | kembali ke gigi menahan tawa di jeda |
 
 Wajib, lainnya:
 
@@ -138,13 +137,13 @@ Kecil:
 
 ## 2.3 tengah (laguna)
 
-Wajib, mulut bicara masih beku (3):
+Wajib, mulut bicara (3):
 
-| panel | mulai | siapa | waktu bersuara | catatan |
-|---|---|---|---|---|
-| A1 | 1:15.8 | Raka | 1:15.9-1:17.0, 1:18.1-1:18.6, 1:19.3-1:20.8 | berbisik |
-| A2 | 1:24.1 | Bayu | 1:24.3-1:26.2 | garis melengkung ke bawah; datarkan, dan turunkan kamera sedikit supaya bibir tidak mepet tepi |
-| E3 | 1:54.2 | Raka | 1:54.4-1:55.3, 1:55.8-1:57.3 | berteriak, menganga beku di dalam helm |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
+|---|---|---|---|---|---|
+| A1 | 1:15.8 | Raka | regang | 1:15.9-1:17.0, 1:18.1-1:18.6, 1:19.3-1:20.8 | berbisik |
+| A2 | 1:24.1 | Bayu | regang | 1:24.3-1:26.2 | garis melengkung ke bawah; datarkan, dan turunkan kamera sedikit supaya bibir tidak mepet tepi |
+| E3 | 1:54.2 | Raka | regang | 1:54.4-1:55.3, 1:55.8-1:57.3 | berteriak, terus menganga di dalam helm |
 
 Kecil:
 
@@ -155,15 +154,15 @@ Kecil:
 
 ## 2.3 penutup
 
-Wajib, mulut bicara masih beku (5):
+Wajib, mulut bicara (5):
 
-| panel | mulai | siapa | waktu bersuara | catatan |
-|---|---|---|---|---|
-| A6 | 1:08.7 | Bayu | 1:08.9-1:09.0, 1:09.7-1:10.3, 1:11.0-1:11.9, 1:12.8-1:14.4 | kamera mendekat ke mulut yang beku |
-| A7 | 1:21.2 | Raka | 1:21.5-1:22.3, 1:22.7-1:23.8, 1:24.9-1:25.8, 1:26.4-1:27.6 | kamera akhir memotong mata; geser sasaran ke atas seperempat layar |
-| A8 | 1:36.2 | Raka | 1:36.4-1:36.9, 1:37.4-1:38.6, 1:39.3-1:40.5 | berbaring |
-| A8b | 1:41.9 | Raka | 1:42.1-1:43.2, 1:44.2-1:44.7, 1:45.3-1:46.1, 1:47.2-1:48.6, 1:50.0-1:51.0, 1:51.9-1:52.8 | sangat dekat, 11 detik |
-| A9 | 1:56.6 | Bayu | 1:56.8-1:57.5, 1:58.0-1:59.5 | kembali ke senyum miring sesudah kalimat |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
+|---|---|---|---|---|---|
+| A6 | 1:08.7 | Bayu | regang | 1:08.9-1:09.0, 1:09.7-1:10.3, 1:11.0-1:11.9, 1:12.8-1:14.4 | kamera mendekat ke mulutnya |
+| A7 | 1:21.2 | Raka | diam | 1:21.5-1:22.3, 1:22.7-1:23.8, 1:24.9-1:25.8, 1:26.4-1:27.6 | kamera akhir memotong mata; geser sasaran ke atas seperempat layar |
+| A8 | 1:36.2 | Raka | regang | 1:36.4-1:36.9, 1:37.4-1:38.6, 1:39.3-1:40.5 | berbaring |
+| A8b | 1:41.9 | Raka | regang | 1:42.1-1:43.2, 1:44.2-1:44.7, 1:45.3-1:46.1, 1:47.2-1:48.6, 1:50.0-1:51.0, 1:51.9-1:52.8 | sangat dekat, 11 detik |
+| A9 | 1:56.6 | Bayu | regang | 1:56.8-1:57.5, 1:58.0-1:59.5 | kembali ke senyum miring sesudah kalimat |
 
 Wajib, lainnya:
 
@@ -179,13 +178,13 @@ Kecil:
 
 ## 2.4 pembuka
 
-Wajib, mulut bicara masih beku (3):
+Wajib, mulut bicara (3):
 
-| panel | mulai | siapa | waktu bersuara | catatan |
-|---|---|---|---|---|
-| M7 | 0:25.6 | Raka | 0:25.7-0:26.4, 0:26.7-0:27.1, 0:27.8-0:28.8 | tersengal di jeda |
-| M9 | 0:36.2 | Mayor Wulan | 0:36.3-0:38.0, 0:38.8-0:40.3 | mulut sudah menganga sejak narator bicara; rapat dulu sampai 0:36,2 |
-| MX | 0:42.9 | Raka | 0:43.0-0:43.8, 0:44.5-0:46.1 | kembali ke senyum di akhir |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
+|---|---|---|---|---|---|
+| M7 | 0:25.6 | Raka | regang | 0:25.7-0:26.4, 0:26.7-0:27.1, 0:27.8-0:28.8 | tersengal di jeda |
+| M9 | 0:36.2 | Mayor Wulan | regang | 0:36.3-0:38.0, 0:38.8-0:40.3 | mulut sudah menganga sejak narator bicara; rapat dulu sampai 0:36,2 |
+| MX | 0:42.9 | Raka | regang | 0:43.0-0:43.8, 0:44.5-0:46.1 | kembali ke senyum di akhir |
 
 Wajib, lainnya:
 
@@ -197,17 +196,16 @@ Wajib, lainnya:
 Kecil:
 
 - M3 0:09-0:11: garis cokelat tipis sisa lengan Togar di bahu kadet yang kabur.
-- M6 0:11-0:14: lari hanya naik turun, kepalan depan Raka tidak mengayun. Usul: pisahkan lengan depan dan beri ayunan kecil.
 
 ## 2.4 penutup
 
-Wajib, mulut bicara masih beku (3):
+Wajib, mulut bicara (3):
 
-| panel | mulai | siapa | waktu bersuara | catatan |
-|---|---|---|---|---|
-| T9 | 0:27.9 | Sekar | 0:28.0-0:28.4, 0:28.9-0:29.4, 0:30.6-0:31.2, 0:32.1-0:32.9, 0:33.8-0:34.5, 0:35.7-0:36.4, 0:38.1-0:38.8, 0:39.4-0:40.1 | 12 detik, sangat dekat; puncak emosi misi ini |
-| P3 | 1:03.2 | Bayu | 1:03.4-1:03.9, 1:04.6-1:05.5, 1:06.4-1:07.1, 1:07.9-1:08.9 | mulutnya bulatan hitam berkilau putih seperti mata kecil; hapus dan ganti celah mulut dari samping |
-| P7 | 1:41.6 | Mayor Wulan | 1:41.7-1:43.9, 1:45.1-1:49.0 | kamera akhir memotong dahi dan matanya; geser sasaran ke atas |
+| panel | mulai | siapa | mulutnya sekarang | waktu bersuara | catatan |
+|---|---|---|---|---|---|
+| T9 | 0:27.9 | Sekar | regang | 0:28.0-0:28.4, 0:28.9-0:29.4, 0:30.6-0:31.2, 0:32.1-0:32.9, 0:33.8-0:34.5, 0:35.7-0:36.4, 0:38.1-0:38.8, 0:39.4-0:40.1 | 12 detik, sangat dekat; puncak emosi misi ini |
+| P3 | 1:03.2 | Bayu | regang | 1:03.4-1:03.9, 1:04.6-1:05.5, 1:06.4-1:07.1, 1:07.9-1:08.9 | mulutnya bulatan hitam berkilau putih seperti mata kecil; hapus dan ganti celah mulut dari samping |
+| P7 | 1:41.6 | Mayor Wulan | regang | 1:41.7-1:43.9, 1:45.1-1:49.0 | kamera akhir memotong dahi dan matanya; geser sasaran ke atas |
 
 Wajib, lainnya:
 
