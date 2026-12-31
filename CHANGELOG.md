@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Pemeriksaan ulang Fase 6: 28 dari 30 temuan dibetulkan. Benda sekarang dipotong tepat di garis luarnya dan latarnya diisi bersih, jet di 6.4 melengkung turun searah hidungnya dan mengapung di garis air, Mayor Wulan benar-benar mencoret namanya di 6.5, dan nama di badan Pipit terbaca SAJAP. Gerbang Kano di 6.2 dan anak di perahu di 6.5 menunggu satu gambar baru. Belum disetujui.
 - Misi 6.5 digerakkan: pembuka, babak berpamitan, dan akhir "Penjaga". Nama SAJAP NUSANTARA kembali di badan Pipit, delapan gerbang misi pertama terlihat dari laut, dan cincin di sekeliling anak dari dunia lain berhenti dan menunggu; tombol "Siap?" sesudahnya milik game. Akhir "Siap" menunggu tiga halaman gambarnya. Belum disetujui.
 - Misi 6.4 digerakkan: pembuka dan penutup. Tiga benang emas tumbuh dari es sampai bertemu di puncak langit, dan titik itu berkedip tiga kali. Belum disetujui.
 - Temuan pemeriksaan 6.0 sampai 6.3 dibetulkan (46 hal). Sebab utamanya benda ditarik bersama latarnya; sekarang topi, gelas, kelopak kokpit, tangan, kunci inggris, dan benih dipotong utuh sebagai lapisan sendiri dan latarnya diisi bersih. Mulut bergerak sampai kalimatnya habis, lampu betul-betul padam, badai pasir menutup lalu menipis di Kano, dan jendela yang berkedip di 6.3 milik rumah di lembah. Belum disetujui.
