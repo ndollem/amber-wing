@@ -101,13 +101,12 @@ class Mulut:
                 if tg > 7 and W > 30: K.isi(list(zip(xs[ps], yl[ps] + (bw[ps] - yl[ps]) * .70))[6:-6] + list(zip(xs[ps], yl[ps] + (bw[ps] - yl[ps]) * .97))[6:-6][::-1], (196, 84, 78))
                 K.garis(bwh, NV, max(1.2, min(2.2, W * .028))); K.garis(atas, NV, max(1.2, min(2.4, W * .03))); K.jadi(); return b_
             if s.mn:   # mulut yang cuma beberapa piksel: digambar per petak 2x2, dengan gigi dan lidah, di tengah garis bibirnya
-                X0, Y0 = int((a[0] + c[0]) / 2) // 2 * 2, int(b[1]) // 2 * 2; med = np.median(asli[int(b[1]) + 5:int(b[1]) + 11, int(a[0]):int(c[0])].reshape(-1, 3), 0); gm = lp.gemuk(dk & (np.mgrid[0:1024, 0:1536][1] >= a[0] - 4) & (np.mgrid[0:1024, 0:1536][1] <= c[0] + 4), 1); kl_ = lp.gemuk(gm, 5) & ~gm & (np.abs(asli.astype(int) - med).max(2) < 30); dasar_ = isi_rata(asli, gm, kl_); W1 = {'n': NV, 'g': (250, 226, 204), 'm': (98, 30, 44), 'l': (206, 92, 84)}
+                X0, Y0 = (a[0] + c[0]) / 2, b[1]; med = np.median(asli[int(b[1]) + 5:int(b[1]) + 11, int(a[0]):int(c[0])].reshape(-1, 3), 0); xq = np.mgrid[0:1024, 0:1536][1]; gm = lp.gemuk(dk & (xq >= a[0] - 4) & (xq <= c[0] + 4), 1); kl_ = lp.gemuk(gm, 5) & ~gm & (np.abs(asli.astype(int) - med).max(2) < 30); dasar_ = isi_rata(asli, gm, kl_); GR = (104, 48, 44)
                 def buka(tg):
-                    P = ('.nnnnnn.', 'nggggggn', 'nmmmmmmn', '.nllllln'[:7] + 'n', '..nnnn..') if tg > d * .8 else ('.nnnnnn.', 'nggggggn', '.nmmmmn.', '..nnnn..') if tg > d * .5 else ('nnnnnnnn', '.nmmmmn.', '..nnnn..'); b_ = dasar_.copy()
-                    for j, br in enumerate(P):
-                        for i, h in enumerate(br):
-                            if h != '.': b_[Y0 - 2 + j * 2:Y0 + j * 2, X0 - 8 + i * 2:X0 - 6 + i * 2] = W1[h]
-                    return b_
+                    if tg < d * .5: return asli.copy()   # rapat = garis bibir CX sendiri
+                    b_ = dasar_.copy(); K = Kuas(b_, (int(X0) - 14, int(Y0) - 8, int(X0) + 15, int(Y0) + 14)); w = np.linspace(-1, 1, 25); L_ = 6.6 if tg > d * .8 else 6.0; T_ = 6.4 if tg > d * .8 else 4.; at = [(X0 + L_ * u, Y0 - 1.4 + .5 * u * u) for u in w]; bw = [(X0 + L_ * u, Y0 - 1.4 + .5 * u * u + T_ * (1 - abs(u) ** 2.6) ** .75) for u in w]; K.isi(at + bw[::-1], (112, 40, 48)); K.isi(at[2:-2] + [(x, y + T_ * .42 * (1 - abs(u) ** 4)) for (x, y), u in zip(at, w)][2:-2][::-1], (250, 228, 208))
+                    if tg > d * .8: K.isi([(X0 + 3.6 * math.cos(q), Y0 + 3.6 + 1.3 * math.sin(q)) for q in np.linspace(0, 6.28, 14)], (208, 96, 86))
+                    K.garis(at, GR, 1.5); K.garis(bw, GR, 1.4); K.jadi(); return b_
             t1, t2, t3 = buka(d), buka(d * .66), buka(d * .34); m = lp.gemuk((np.abs(t1.astype(int) - asli).max(2) > 0) | (np.abs(t2.astype(int) - asli).max(2) > 0), 1); return t1, dict(diam=(asli, m), rapat=(t3, m), antara=(t2, m))
         z = [(a[0] - 5, min(a[1], b[1]) - 6), (c[0] + 5, min(c[1], b[1]) - 6), (c[0] + 5, max(c[1], b[1]) + 6), (b[0], max(b[1], a[1], c[1]) + 7), (a[0] - 5, max(a[1], b[1]) + 6)]; m = lp.gemuk(lp.poli(UK, z), 1) | lp.poli(UK, [(a[0] - 3, a[1] - 4), (c[0] + 3, c[1] - 6), (c[0] + 3, c[1] + 5), (b[0], b[1] + d + 5), (a[0] - 3, a[1] + 5)]); return mulut_buka(asli, z, a, b, c, d, Kuas), dict(diam=(asli, m), antara=(mulut_buka(asli, z, a, b, c, d * .55, Kuas), m))
 def isi_garis(a, g, boleh, tegak=False, maks=70):
