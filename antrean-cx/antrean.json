@@ -222,6 +222,15 @@
       "baca": ["manga/fase-6/6.5-akhir-siap/KIRIM-KE-CX.txt"],
       "hasil": ["manga/fase-6/6.5-akhir-siap/halaman-hijau.png", "manga/fase-6/6.5-akhir-siap/halaman-ibu.png", "manga/fase-6/6.5-akhir-siap/halaman-pulang.png"],
       "jumlah_gambar": 3
+    },
+    {
+      "id": "fase-6-tambalan",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "c5dcc9745ff121280a312571dec1b3a408cd5436",
+      "baca": ["manga/fase-6/tambalan-gerbang-perahu-prompt.txt"],
+      "hasil": ["manga/fase-6/tambalan-gerbang-perahu.png"],
+      "jumlah_gambar": 1
     }
   ]
 }
