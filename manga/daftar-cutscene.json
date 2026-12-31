@@ -38729,7 +38729,7 @@
   },
   "6.5-akhir-siap-akhir": {
    "siap": false,
-   "gambar_lengkap": true,
+   "gambar_lengkap": false,
    "audio_lengkap": true,
    "gerak": "manga/fase-6/6.5-akhir-siap/gerak-akhir.json",
    "waktu_dari_suara": true,
@@ -39271,487 +39271,487 @@
    "gambar": [
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/D1-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/D2-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/D3-L-antara.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/D3-L-diam.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/D3-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/D4-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/D4-L-z1.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/D4-L-z2.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/D5-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/D6-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/D7-L-antara.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/D7-L-diam.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/D7-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/D8-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/D8-L-z1.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/E1-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/E1-L-z1.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/E2-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/E2-L-z1.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/E2-L-z2.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/E3-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/E4-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/E4-L-z1.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/E5-L-antara.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/E5-L-diam.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/E5-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/E6-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/E6-L-z1.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/E7-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/E8-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/E9-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/F1-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/F2-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/F2-L-z1.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/F3-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/F3-L-z1.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/F4-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/F4-L-z1.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/F5-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/F6-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/F7-L-antara.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/F7-L-diam.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/F7-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/F7-L-z1.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/F8-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/F8-L-z1.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/L1-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/L1-L-r0.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/L1-L-r1.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/L1-L-r2.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/L1-L-r3.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/L1-L-r4.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/L1-L-r5.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/L1-L-r6.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/L1-L-r7.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/L1-L-r8.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/T1-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/T1-L-pohon.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/T2-L-kapal.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/T2-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/T2-L-laut.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/T2-L-laut_1.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/T2-L-laut_2.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/T2-L-laut_3.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/T2-L-pasir.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/T3-L-bumi.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/T3-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/T3-L-pulau.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/halaman-3d-T1.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/halaman-3d-T2.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/halaman-3d-T3.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/halaman-damar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/halaman-hijau.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/halaman-ibu.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/halaman-pulang.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-D1-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-D2-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-D3-L-antara.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-D3-L-diam.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-D3-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-D4-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-D4-L-z1.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-D4-L-z2.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-D5-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-D6-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-D7-L-antara.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-D7-L-diam.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-D7-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-D8-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-D8-L-z1.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-E1-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-E1-L-z1.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-E2-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-E2-L-z1.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-E2-L-z2.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-E3-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-E4-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-E4-L-z1.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-E5-L-antara.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-E5-L-diam.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-E5-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-E6-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-E6-L-z1.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-E7-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-E8-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-E9-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-F1-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-F2-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-F2-L-z1.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-F3-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-F3-L-z1.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-F4-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-F4-L-z1.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-F5-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-F6-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-F7-L-antara.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-F7-L-diam.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-F7-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-F7-L-z1.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-F8-L-latar.png",
-     "ada": true
+     "ada": false
     },
     {
      "berkas": "manga/fase-6/6.5-akhir-siap/lapisan/peta-F8-L-z1.png",
-     "ada": true
+     "ada": false
     }
    ]
   },
