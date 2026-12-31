@@ -57,3 +57,8 @@ Berkas `.txt` di folder misi sama dengan commit 113b14e3 di `claude/antrean-cx-l
 - Mulut tertutup: garis hampir datar dari sudut ke sudut. Jangan menulis lengkungnya dengan tangan.
 - Tokoh yang tertawa: `tawa=True`. Mulutnya tidak menutup penuh, senyum giginya cuma mengecil.
 - `bentuk=[...]` hanya kalau letak perkiraannya ikut mengambil garis pipi atau bayangan bibir.
+
+## Cara membangun cutscene Fase 6
+- `manga/fase-6/perbaiki6.py` membuat halaman `-gabungan` dari gambar CX. Bingkai 3D: `KERJA3D=<folder kerja> python3 manga/3d/alam/adegan6.py --penuh`. Gerak: `python3 manga/fase-6/6.N/gerak.py <folder bingkai>`.
+- Kilasan memakai halaman misi lama lewat kode `L1`, `L2`, dan seterusnya. Tulisan di manifes memakai huruf Caveat (`manga/3d/huruf`, lisensi terbuka).
+- Status: 6.0 sampai 6.3 digerakkan, menunggu persetujuan. 6.4 dan 6.5 menunggu gambar CX.
