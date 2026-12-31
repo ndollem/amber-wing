@@ -52,6 +52,7 @@ def jalankan(D):
                 for n, ka in L.items():
                     if n not in G[g] or all(q['a'] == 0 for q in ka): continue
                     c = copy.deepcopy(l); c['g'] = G[g][n]; c['kunci'] = sorted([dict(q) for q in l.get('kunci', []) if set(q) - {'t', 'a', 'lengkung'}] + [dict(q) for q in ka], key=lambda q: q['t']); isi.append(c); TAMPIL.add((p['kode'], g))
+            if any('-u-' in str(l.get('g', '')) for l in isi): isi = [l for l in isi if l.get('g') not in getattr(M, 'BUANG', ())]   # mulut lama diganti hanya di bidikan yang mendapat mulut baru
             p['isi'] = isi
         json.dump(J, open(f'{D}/{berkas}.json', 'w'), ensure_ascii=False)
     print(D.split('/')[-1], 'mulut bergerak:', ' '.join(f'{k}' for k, _ in sorted(TAMPIL)))
