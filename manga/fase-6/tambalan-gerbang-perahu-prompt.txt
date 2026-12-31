@@ -1,0 +1,35 @@
+Amber Wing, Fase 6: SATU gambar tambalan berisi DUA panel untuk dua adegan yang rusak. Panel kiri untuk misi 6.2 (gerbang), panel kanan untuk misi 6.5 akhir "Penjaga" (perahu).
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-6/tambalan-gerbang-perahu.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-6/6.2/halaman-mangga.png : GAYA GAMBAR untuk kedua panel, serta tempat panel kiri. Gerbang lengkung kecil di kanan panel tengah kiri adalah gerbang yang sama: dinding tanah liat, dua daun pintu kayu terbuka, langit biru pucat di belakangnya.
+- manga/desain/zainab-cole.png : ZAINAB. Cole tidak dipakai.
+- manga/desain/mateo-hana-solheim.png : HANA. Mateo dan Solheim tidak dipakai.
+- manga/fase-6/6.5/halaman-cahaya.png : ANAK dari dunia lain di panel bawah tengah. Wajah, telinga, warna kulit, dan kainnya harus persis sama di panel kanan. Laut dan dua bulannya juga sama.
+- manga/acuan/fase-6/perahu-asing.png : bentuk dan warna PERAHU saja. Sosok kecil di dalamnya SALAH, jangan ditiru.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines of normal thickness, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape image, 1536x1024, with exactly TWO upright panels side by side. Each panel is a plain rectangle; both have the same size and fill the full height. Dark navy border lines, one cream gutter between them and a narrow cream margin around them. Nothing crosses a border. No speech bubbles, no lettering, no numbers, no aircraft, no glowing ring or halo.
+Everything is sharp and nothing important is cut by a border.
+HANDS: LEFT and RIGHT always mean the person's OWN hand. A person who faces us has the own RIGHT hand on the LEFT side of the picture. Human hands have four fingers and one thumb.
+
+PANEL 1 (left). THEY COME IN. Straight from the front at eye level, no tilt, seen from inside the courtyard: the round clay archway with its two open wooden doors stands in the middle, pale blue sky and a pale sandy street behind it, a sunlit courtyard floor with a few yellow leaves in front. ZAINAB and HANA have just walked through the arch and come TOWARD us, both complete from head to shoes, side by side, one foot in front of the other. HANA is at the LEFT side of the picture, ZAINAB at the RIGHT side, a head taller. ZAINAB's RIGHT hand holds HANA's LEFT hand firmly between them, whole hands. Both faces are clearly drawn from the front with eyes, nose and mouth: ZAINAB looks ahead over us, lips pressed together, eyes wet, afraid of what she will see; HANA looks up at ZAINAB's face, gentle and worried.
+ZAINAB: exactly her sheet: very tall and slender, dark brown skin, plain muted gold headscarf that covers her hair and neck, long dark violet-brown coat down to her boots; her hands are bare and grey with ash; two thin small gold bracelets on her LEFT wrist only. HANA: exactly her sheet: pale skin, exact chin-length black bob with fringe, high off-white collar, exact off-white cuffs, violet uniform with belt.
+Each wears one small grey metal translator box with one tiny pale light on the RIGHT ear only, that is the LEFT side of the picture; nothing on the other ear.
+Behind their heads and shoulders lies only plain pale sky. Same outline thickness and same soft violet tones as in the attached page.
+BUILT TO MOVE: the two women together, joined by their hands, are one complete shape with an unbroken outline and a clear gap to the arch and the doors.
+
+PANEL 2 (right). THE SMALL BOAT IS SINKING. Night storm on the sea of another world, the camera just above the waves, tilted 6 degrees. In the middle a small boat like one big curled green leaf with a purple mast, a small torn ochre sail and one small pale green lamp at the top of the mast. It is really IN the water and going down: the low stern is already under, dark green water runs over the edge and stands inside the boat, white foam all along the waterline; no underside of the hull is visible. Inside sits the CHILD, water up to the waist, seen from the front and slightly from the side, holding on to the mast with both small four-fingered hands: exactly the child of the attached page: as big as a six-year-old, soft pale lilac skin, two long soft ears like leaves hanging down and plastered to the head by the rain, big round dark eyes with tears, small mouth open, a wet woven olive-gold cloth wrapped around it. No horns, no antennae, no robot, no insect. The child is big enough to read its face: the head is about one tenth of the panel height.
+Behind them dark green waves in two layers with white crests, slanting thin rain, dark clouds, and TWO pale moons, one big and one small, at the upper LEFT, away from the mast.
+BUILT TO MOVE: boat, mast, sail and child together are one complete shape with an unbroken outline down to the foam line; behind it only calm dark waves and sky.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: dua panel; Hana di kiri dan Zainab di kanan, keduanya menghadap kita, punya mata, dan bergandengan tangan; anak di perahu bertelinga daun panjang yang terkulai, tanpa tanduk; perahunya terbenam sebagian dengan air di dalamnya.
+Ulangi SATU kali saja, dan hanya kalau salah satu hal di atas salah, ada tangan yang jumlah jarinya salah, atau wajah tokohnya tidak sama dengan lembarnya. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-6/tambalan-gerbang-perahu.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
