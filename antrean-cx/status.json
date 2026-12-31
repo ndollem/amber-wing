@@ -210,11 +210,11 @@
     {
       "id": "fase-6-tambalan",
       "jalan": "005acbf41166e0be",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2026-12-31T13:27:20+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
-      "catatan": ""
+      "selesai": "2026-12-31T13:30:18+07:00",
+      "gambar_dibuat": 1,
+      "catatan": "Jarak kerudung Zainab ke lengkung gerbang sangat tipis."
     }
   ]
 }
