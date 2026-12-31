@@ -4,6 +4,14 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Fase 5 lebih sulit dan lebih ramai
+Pemilik game menilai semuanya terlalu mudah: 5.3 sepi, dan duel 5.4 hanya menembak Cermin.
+- **5.3**: tiap lapis langit punya gelombang serangan sendiri. Formasi yang menembak, penyerbu yang menabrak di garis menyala, jepitan dari dua sisi, dan kapal pemintal yang menebar tirai damar bercelah. Armada di sekeliling ikut bertempur, dan simpul perisai harus ditahan sambil diserang.
+- **5.4**: Jantung menjadi sasaran. Sembilan kelopak sangkarnya harus dipecahkan, tiga di tiap putaran. Cermin merebut ekor pemain, harus dilepaskan dengan belokan tajam, dikejar, dipancing sampai Roll, lalu digoyahkan. Jantung membalas dengan cakram cahaya. Tembakan terakhir tidak berubah.
+- **5.1**: dua runtuhan tambahan, waktu lebih ketat, dan bongkah es yang jatuh ke ruang inti.
+- **5.2**: gelombang lebih besar, serangan lebih rapat, dan pengejar yang menerjang.
+- Gugur di duel 5.4 mengulang dari putarannya, dan jumlah kena tetap dihitung.
+
 ### Cutscene Fase 5 bergerak
 - Terpasang di halaman Fase 5, dalam dua bahasa: pembuka dan penutup 5.1, pembuka 5.2 dan penutup untuk tiap front, pembuka 5.3, serta pembuka, penutup, dan kredit 5.4.
 - Penutup 5.2 mengikuti front yang dibela.
