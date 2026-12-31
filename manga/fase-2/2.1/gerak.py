@@ -150,7 +150,7 @@ URUT_L = [
 
 # ---------- isi yang bergerak ----------
 def pelari(n):
-    vx, vy = PELARI[n][1]; f = 'abcdefghijk'.index(n) * .37; return Lp(n, 0, kunci=[dict(t=round(i * .16, 2), x=vx * i * .16 * .17, y=vy * i * .16 * .17 - 2.4 * abs(np.sin(i * 1.3 + f)), r=2.6 * np.sin(i * 1.3 + f), lengkung='lurus') for i in range(21)])
+    vx, vy = PELARI[n][1]; f = 'abcdefghijk'.index(n) * .37; return Lp(n, 0, kunci=[dict(t=round(i * .16, 2), x=vx * (i * .16 * .95 - .25), y=vy * (i * .16 * .95 - .25) - 2.4 * abs(np.sin(i * 1.3 + f)), r=2.6 * np.sin(i * 1.3 + f), lengkung='lurus') for i in range(21)])
 def lari(lama, mulai, x0, y0, tiba, tinggi=7, dt=.27):
     """tubuh terayun tiap langkah, dari (x0, y0) sampai di tempatnya pada detik tiba"""
     return [(round(i * dt, 2), dict(x=x0 * max(0, 1 - i * dt / tiba), y=y0 * max(0, 1 - i * dt / tiba) - tinggi * (i % 2), r=1.1 * (-1) ** i)) for i in range(int(lama / dt) + 2)]
