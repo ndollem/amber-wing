@@ -206,6 +206,15 @@
       "selesai": "2026-12-31T13:01:49+07:00",
       "gambar_dibuat": 5,
       "catatan": "Panel 4 pulang versi 1 lebih sesuai untuk Amina dan Yusuf."
+    },
+    {
+      "id": "fase-6-tambalan",
+      "jalan": "005acbf41166e0be",
+      "status": "dikerjakan",
+      "mulai": "2026-12-31T13:27:20+07:00",
+      "selesai": null,
+      "gambar_dibuat": null,
+      "catatan": ""
     }
   ]
 }
