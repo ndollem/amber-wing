@@ -5,6 +5,8 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Antrean gambar CX
+- Dua halaman tambahan 6.0 masuk antrean (`6.0-tambahan`): derau radio yang menuntun Bayu ke Raka, dan kokpit Cermin dengan bentuk yang benar.
+- Satu gambar tambalan Fase 6 masuk antrean (`fase-6-tambalan`, dua panel): Zainab dan Hana di gerbang untuk 6.2, dan anak di perahu untuk akhir "Penjaga" 6.5.
 - Pekerjaan 6.0 terputus sesudah lima dari enam halaman, jadi ditutup. Halaman terakhirnya ternyata masih sempat dikirim CX, jadi pekerjaan pengganti `6.0-sobek` ikut ditutup.
 - Semua gambar cutscene Fase 5 dan 6 (35 gambar, 14 pekerjaan) masuk antrean, dengan 16 prompt yang dikoreksi. Pekerjaan yang butuh lembar acuan menunggu sampai lembarnya ada.
 - Prompt gambar tidak perlu ditempel satu per satu lagi: CX membaca `antrean-cx/antrean.json` setiap kali pemilik game menulis "lanjut antrean" di chat Codex, dengan aturan di `antrean-cx/ATURAN.md` dan pemeriksa `antrean-cx/cek.py`. Batasnya satu pekerjaan tiap kali jalan, tanpa batas gambar harian (semula 12, lalu 25, dilepas pemilik game 30 Desember), satu kali ulang, dan satu tanda jeda. Cara memakainya di `antrean-cx/PASANG-DI-CX.md`. Tugas terjadwal Codex sempat dicoba, tetapi gagal dengan HTTP 404 (30 Desember), jadi sekarang opsional.
