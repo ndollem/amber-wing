@@ -68,13 +68,13 @@
  "pembuka-p05a": {
   "model": "gemini-3.8-flash-lite-tts",
   "suara": "voice_jumhcavhs7v1",
-  "gaya": "Startled, then quick and tense, hands working fast. The single words land hard. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
-  "teks": "Di ambang pintu, dua gelas jatuh dan pecah. Sekar. <short pause> Ia menarik kabel dari bangkai itu, dan mencocokkan sinyalnya dengan arsip radio Meridian. <short pause> Semua panggilan itu ada di sana. Ratusan. Dicap merah. Rahasia.",
-  "token_masuk": 64,
-  "token_audio": 363,
-  "usd": 0.00221,
-  "rekaman_ke": 1,
-  "usd_semua_rekaman": 0.00221
+  "gaya": "Startled, then quick and tense, hands working fast. The last sentence is said flatly, like a door closing. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sekar yang pertama datang. Dua gelas jatuh dari tangannya, dan pecah. <short pause> Ia menarik kabel dari kokpit itu, dan mencocokkan sinyalnya dengan arsip radio Meridian. <short pause> Semua panggilan itu ada di sana. Ratusan. Dicap merah. Rahasia. <short pause> Di rekaman dari Uyuni, ada tanda tangan Marsekal Adiwangsa.",
+  "token_masuk": 87,
+  "token_audio": 492,
+  "usd": 0.002995,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.005205
  },
  "pembuka-p05b": {
   "model": "gemini-3.8-flash-lite-tts",
@@ -273,5 +273,49 @@
   "usd": 0.002041,
   "rekaman_ke": 1,
   "usd_semua_rekaman": 0.002041
+ },
+ "pembuka-p01a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Urgent and short of breath, chilled. Then still, listening. The last sentences are hushed but voiced and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Matahari tenggelam, dan cincin yang mengelilinginya ikut hilang di balik laut. Cuma Bayu yang melihatnya. <short pause> Di belakangnya, orang-orang masih berpesta. <short pause> Bayu menyambar radio. Ia harus memberi tahu Sekar. <short pause> Tapi yang terdengar cuma derau. Derau yang selalu muncul setiap kali Cermin mendekat. <long pause> Dan di dalamnya, ketukan. Lemah. Tiga kali.",
+  "token_masuk": 104,
+  "token_audio": 615,
+  "usd": 0.003742,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003742
+ },
+ "pembuka-p01b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Running, breath by breath, hushed and tense. The last sentences stop dead, quiet and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Lalu muncul cincin kedua, di atas tangga yang gelap. Kecil. Seperti menunggu. <short pause> Bayu berlari turun mengikutinya, sampai ke hanggar bawah. <short pause> Di sana, di bawah satu lampu, cincin itu berhenti. Tepat di atas kokpit Cermin.",
+  "token_masuk": 65,
+  "token_audio": 472,
+  "usd": 0.002864,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002864
+ },
+ "pembuka-p01c": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quick, plain facts with no pause for breath, urgency rising. The last sentences are short and decisive. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Kokpit itu terlepas sebelum kapalnya hancur, dan mengikuti Bayu pulang. Sore tadi, derek mengangkatnya dari laut. <short pause> Marsekal Adiwangsa melarang siapa pun membukanya. <short pause> Tapi cahaya di dalamnya hampir padam. Dan ketukan itu datang dari sana. <long pause> Bayu memanggil regunya lewat radio. Semuanya, ke hanggar bawah. Sekarang. <short pause> Radionya ia biarkan menyala.",
+  "token_masuk": 102,
+  "token_audio": 553,
+  "usd": 0.003369,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003369
+ },
+ "pembuka-p14b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and exact, each sentence one step closer. The last words are very low and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Radio Bayu masih menyala sejak tadi. <short pause> Jauh di atas, di anjungan, Marsekal Adiwangsa mendengar sebuah suara. Suara yang selama ini ia sembunyikan. <long pause> Suara anaknya.",
+  "token_masuk": 53,
+  "token_audio": 343,
+  "usd": 0.002084,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002084
  }
 }

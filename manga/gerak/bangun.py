@@ -6,7 +6,7 @@ import base64, json, os, subprocess, sys
 import numpy as np, io
 from PIL import Image
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); arg = [x for x in sys.argv[1:] if not x.startswith('--')]; ops = dict(x[2:].split('=', 1) for x in sys.argv[1:] if x.startswith('--'))
-d = f'{A}/{arg[0]}'; lap = ops.get('lapisan', f'{d}/lapisan'); gerak = json.load(open(ops.get('uji', f'{d}/gerak.json')))['panel'][:int(ops.get('sampai', 99))]
+d = f'{A}/{arg[0]}'; lap = ops.get('lapisan', f'{d}/lapisan'); gerak = json.load(open(ops.get('uji', f'{d}/gerak.json')))['panel'][:int(ops.get('sampai', 9999))]
 c = {'panel': gerak} if 'uji' in ops else json.load(open(f'{A}/daftar-cutscene.json'))['cutscene'][os.path.basename(arg[0])]
 waktu = {p['kode']: p for p in c['panel']}; pakai = {n for p in gerak for l in [*p['isi'], *([{'g': 'daun'}] if 'halaman' in p and any(q.get('jenis') == 'daun' for q in p['isi']) else [])] if 'g' in l for n in [l['g'], *([l['peta']] if 'peta' in l else []), *[x for h in l.get('hidup', []) for x in h.get('gambar', [])]]} | {x['g'] for p in gerak for x in p.get('halaman', {}).get('depan', [])}
 kurang = sorted(n for n in pakai if not os.path.exists(f'{lap}/{n}.png'))

@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Pembuka 6.0 versi 2: Bayu menemukan Raka lewat ketukan di radio dan cincin kedua, memanggil regunya, dan Marsekal datang karena mendengar suara anaknya di radio yang masih menyala. Raka kini berada di kokpit yang utuh dan terpisah dari kapalnya. 113 bidikan, dua halaman gambar baru, audio versi 2. Belum disetujui.
 - Tujuh sisa temuan di 6.1, 6.4, dan 6.5 dibetulkan: jet tidak lagi bertumpuk, jet di 6.1 datang melengkung sebelum ditangkap cahaya, mulut Bayu dari samping menempel di garis wajahnya, dan lengan ibu Bayu terangkat dari balik selendang. Belum disetujui.
 - Pesawat di semua cutscene Fase 6 terbang di lintasan melengkung yang menerus: tiap bingkainya dirender ulang dari model 3D, hidungnya searah lintasan dan badannya miring ke arah belok (`manga/3d/alam/jalur6.py`). Sebelumnya satu gambar jet digeser lurus, jadi tampak diseret dan terpotong.
 - Gerak mulut di semua cutscene Fase 6 ditulis ulang: empat bentuk yang berganti selangkah demi selangkah menurut suku kata, merapat tegak lurus garis bibir di wajah yang miring, dan mulut yang digambar menganga tidak pernah lagi melompat menjadi garis. Sembilan sisa temuan pemeriksa juga dibetulkan. Belum disetujui.
