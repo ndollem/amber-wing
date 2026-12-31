@@ -201,11 +201,11 @@
     {
       "id": "6.5-akhir-siap",
       "jalan": "c79706d350201c77",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2026-12-31T12:45:39+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
-      "catatan": ""
+      "selesai": "2026-12-31T13:01:49+07:00",
+      "gambar_dibuat": 5,
+      "catatan": "Panel 4 pulang versi 1 lebih sesuai untuk Amina dan Yusuf."
     }
   ]
 }
