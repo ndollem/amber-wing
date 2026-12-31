@@ -197,6 +197,15 @@
       "selesai": "2026-12-31T07:40:47+07:00",
       "gambar_dibuat": 4,
       "catatan": ""
+    },
+    {
+      "id": "6.5-akhir-siap",
+      "jalan": "c79706d350201c77",
+      "status": "dikerjakan",
+      "mulai": "2026-12-31T12:45:39+07:00",
+      "selesai": null,
+      "gambar_dibuat": null,
+      "catatan": ""
     }
   ]
 }
