@@ -14,14 +14,17 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 BENTUK = {k: dalam(q, 5) for k, q in {'D1': [(28, 19), (614, 19), (536, 362), (28, 349)], 'D2': [(638, 19), (1508, 19), (1508, 387), (558, 362)], 'D3': [(28, 370), (434, 380), (510, 676), (28, 682)], 'D4': [(452, 381), (840, 390), (912, 672), (529, 676)], 'D5': [(859, 391), (1509, 407), (1509, 668), (934, 671)], 'D6': [(28, 705), (622, 698), (559, 1004), (28, 1004)], 'D7': [(642, 697), (1234, 690), (1178, 1004), (580, 1004)],
  'E1': [(16, 15), (816, 15), (720, 343), (16, 343)], 'E2': [(836, 15), (1519, 15), (1519, 343), (738, 343)], 'E4': [(275, 356), (1068, 356), (990, 678), (263, 668), (290, 610), (305, 560), (312, 500), (304, 440), (290, 400)], 'E5': [(1086, 356), (1519, 356), (1519, 678), (1007, 678)], 'E6': [(16, 673), (572, 684), (496, 1007), (16, 1007)], 'E7': [(588, 684), (1031, 690), (968, 1007), (513, 1007)], 'E8': [(1048, 690), (1519, 690), (1519, 1007), (982, 1007)]}.items()} | {'D8': lp.elips(1365, 851, 144, 146), 'E3': lp.elips(150, 507, 143, 148)}
 # tergambar terbuka: (daerah, garis tertutup, tebal); tergambar tertutup: (daerah, sudut, tengah, sudut, dalam)
-TERBUKA = {'D2': ([(992, 131), (995, 119), (1003, 114), (1014, 114), (1015, 131), (1002, 134), (993, 134)], ((997, 126), (1005, 125.4), (1012, 125.6)), 1.8), 'D5': ([(1294, 510), (1300, 503), (1312, 502), (1323, 511), (1323, 521), (1309, 527), (1301, 527), (1296, 518)], ((1299, 516.4), (1309, 515.4), (1320, 516.6)), 2.),
+TERBUKA = {'D2': ([(992, 131), (995, 119), (1003, 114), (1014, 114), (1015, 131), (1002, 134), (993, 134)], ((996, 128.4), (1004.5, 125.4), (1013, 123.2)), 1.8), 'D5': ([(1294, 510), (1300, 503), (1312, 502), (1323, 511), (1323, 521), (1309, 527), (1301, 527), (1296, 518)], ((1299, 516.4), (1309, 515.4), (1320, 516.6)), 2.),
  'E1': ([(299, 159), (307, 160), (330, 168), (352, 170), (361, 171), (357, 181), (346, 191), (328, 191), (313, 184), (305, 172)], ((302, 165), (328, 171.4), (357, 173)), 2.4), 'E5': ([(1213, 430), (1216, 412), (1226, 399), (1240, 395), (1268, 392), (1275, 399), (1274, 418), (1268, 429), (1250, 431), (1234, 435), (1218, 437)], ((1220, 419), (1244, 416), (1270, 415)), 2.6)}
 TERTUTUP = {'D4': ([(660, 523), (698, 523), (698, 533), (660, 533)], (664, 528), (679, 525.6), (694, 527.6), 9.), 'E4': ([(696, 391), (719, 391), (721, 403), (696, 403)], (700, 398), (709, 395.4), (717, 398), 7.), 'E6': ([(277, 833), (292, 835), (313, 844), (335, 856), (333, 867), (318, 859), (296, 849), (277, 844)], (284, 840), (309, 849), (330, 859), 11.)}
 def separuh_(asli, z):
     """setengah terbuka dengan garis tepi yang utuh, cara Fase 5"""
     from lima import Mulut; xs, ys = zip(*z); return Mulut(((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, 1, 1, 0), bentuk=z).lapis(asli)[1]['antara']
+def sekar5_(asli, z):
+    """bentuk terbuka Sekar dipendekkan jadi 45 persen, tepinya satu titik ungu tua"""
+    import lima; m, kulit, med = lima.bentuk_bibir(asli, z); g = lp.gemuk(m, 2); bersih = isi_bintik(asli, g, kulit, 7, kulit); M_ = lima.Mulut((1308, 515, 1, 1, 0), bentuk=z); b, mb = M_.kecil(asli, bersih, m, .45, .35, False); tepi_ = mb & ~lp.kurus(mb, 1); b[tepi_] = (66, 34, 58); return b, lp.gemuk(m, 3) | mb
 def bicara_(k, L, asli, panel, tepi):
-    if k in TERBUKA: z, g, t = TERBUKA[k]; return dasar(k, L, asli, panel, diam=mulut_cx(asli, z, 0, [(lengkung_(*g), NAVY, t)], Kuas), antara=separuh_(asli, z))
+    if k in TERBUKA: z, g, t = TERBUKA[k]; return dasar(k, L, asli, panel, diam=mulut_cx(asli, z, 0, [(lengkung_(*g), NAVY, t)], Kuas), antara=(sekar5_ if k == 'D5' else separuh_)(asli, z))
     z, a, b, c, d = TERTUTUP[k]; m = lp.gemuk(lp.poli(UK, z), 1) | lp.poli(UK, [(a[0] - 3, a[1] - 4), (c[0] + 3, c[1] - 6), (c[0] + 3, c[1] + 5), (b[0], b[1] + d + 5), (a[0] - 3, a[1] + 5)]); return dasar(k, L, mulut_buka(asli, z, a, b, c, d, Kuas), panel, diam=(asli, m), antara=(mulut_buka(asli, z, a, b, c, d * .55, Kuas), m))
 TUSUK = [(1318, 845), (1398, 829.4), (1319, 853.4)]
 def tusuk_(k, L, asli, panel, tepi):
@@ -89,4 +92,16 @@ H |= {'D1': [bd(BD([(130, 180), (140, 40), (360, 40), (370, 190), (330, 240), (1
  'E3': e3('E3'), 'E3b': e3('E3b'), 'E3c': e3('E3c'), 'E4': e4('E4', None), 'E4b': e4('E4b', 8), 'E5': e5('E5', None), 'E5b': e5('E5b', 10), 'E6': e6('E6', None), 'E6b': e6('E6b', 12),
  'E7': [bd(KP('E7', [(520, 1000), (540, 890), (610, 830), (670, 850), (670, 960), (600, 1000)], (540, 1010), 1.2, 2.8, y=1.5), KP('E7', [(700, 720), (800, 690), (990, 700), (980, 860), (900, 980), (720, 960)], (850, 1030), .8, 3.6)), Lp('kiri', 0, badan=[KP('E7', [(700, 720), (800, 690), (990, 700), (980, 860), (900, 980), (720, 960)], (850, 1030), .8, 3.6)], kunci=kt(*[(t, dict(a=a, lengkung='lurus')) for t, a in ((0, 1), (2.9, 1), (2.902, 0), (4.9, 0), (4.902, 1), (A['E7'] + .2, 1))])), g_.sinar('E7', 630, 880, 100, .6, .5)],
  'E8': [bd(BD([(1050, 850), (1060, 770), (1230, 740), (1260, 760), (1160, 840)], (1080, 880), *kali('E8', (0, dict(r=2)), (.5, dict(r=2)), (.9, dict(r=-2)), (1.3, dict(r=1)), (1.8, d0))), BD([(1330, 770), (1330, 700), (1400, 695), (1470, 760), (1470, 830), (1400, 830)], (1440, 850), *kali('E8', (0, dict(r=-2)), (.5, dict(r=-2)), (.9, dict(r=2)), (1.3, dict(r=-1)), (1.8, d0))), KP('E8', [(1180, 880), (1200, 800), (1340, 800), (1350, 900), (1290, 955), (1220, 950)], (1270, 980), 1.6, 1.5), KP('E8', [(1400, 740), (1420, 700), (1512, 700), (1512, 800), (1470, 780)], (1400, 730), 3, 1.2))]}
-if __name__ == '__main__': C.tulis(H)
+def sisip(berkas, kode):
+    """mulut Sekar tidak pernah melompat dari tertutup ke terbuka penuh: bentuk setengahnya tampil 0,08 detik lebih dulu"""
+    J = json.load(open(berkas))
+    for p in J['panel']:
+        if p['kode'] not in kode: continue
+        L = {n: next(l for l in p['isi'] if str(l.get('g', '')).endswith('-L-' + n)) for n in ('diam', 'antara')}; nilai = lambda l, t: [q['a'] for q in l['kunci'] if 'a' in q and q['t'] <= t + 1e-6][-1]; T = sorted({round(q['t'], 3) for l in L.values() for q in l['kunci'] if 'a' in q}); rg = []
+        for a, b in zip(T, T[1:]):
+            if 0 < b - a < .004 and nilai(L['diam'], a) != nilai(L['diam'], b) and not nilai(L['antara'], a) and not nilai(L['antara'], b): rg.append((b, round(b + .08, 3)) if nilai(L['diam'], a) else (round(b - .08, 3), b))
+        k = L['antara']['kunci']
+        for a, b in rg: k += [dict(t=round(a - .002, 3), a=0, lengkung='lurus'), dict(t=a, a=1, lengkung='lurus'), dict(t=round(b - .002, 3), a=1, lengkung='lurus'), dict(t=b, a=0, lengkung='lurus')]
+        k.sort(key=lambda q: q['t']); print(p['kode'], 'disisipi', len(rg))
+    json.dump(J, open(berkas, 'w'), ensure_ascii=False)
+if __name__ == '__main__': C.tulis(H); sisip(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gerak-buka.json'), ('D2b', 'D2c', 'D5b', 'D5c'))

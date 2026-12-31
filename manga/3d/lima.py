@@ -60,7 +60,8 @@ class Mulut:
     """mulut yang bicara. buka = tergambar terbuka: (x, y, rx, ry, putar), perkiraan letaknya; tutup = tergambar tertutup: (sudut, tengah, sudut, dalam)
     Aturan mulut tertutup (Fase 5 dan 6): garisnya dihitung dari sudut mulut CX sendiri dan hampir datar, tidak pernah melengkung seperti huruf U. tawa=True: orang yang tertawa tidak menutup mulutnya, senyumnya cuma mengecil"""
     # mungil: mulut kecil di layar; setengah terbukanya hanya merapat sedikit dan garis tepinya tidak digambar ulang, supaya tidak jadi gumpalan hitam. senyum: orang tertawa yang diamnya senyum tipis dengan kedua ujung naik sedikit
-    def __init__(s, buka=None, tutup=None, bentuk=None, tawa=False, sudut=0., tipis=.36, datar=.85, luas=False, mungil=False, senyum=0., darah=None, dua=False, tumpul=False, arah=0., rapat=None, bibir=False, mini=False, utuh=()): s.mn = mini; s.ut = utuh; s.ar, s.rp, s.bb = arah, rapat, bibir; s.tp = tumpul; s.dd = dua; s.l, s.k, s.y, s.d2 = luas, mungil, senyum, darah; s.b, s.t, s.z, s.w, s.s, s.f, s.d = buka, tutup, bentuk, tawa, sudut, tipis, datar   # sudut: lengkung tambahan, bagian dari lebar mulut; minus = ujungnya turun
+    def __init__(s, buka=None, tutup=None, bentuk=None, tawa=False, sudut=0., tipis=.36, datar=.85, luas=False, mungil=False, senyum=0., darah=None, dua=False, tumpul=False, arah=0., rapat=None, bibir=False, mini=False, utuh=(), segaris=False): s.sg = segaris; s.mn = mini; s.ut = utuh; s.ar, s.rp, s.bb = arah, rapat, bibir; s.tp = tumpul; s.dd = dua; s.l, s.k, s.y, s.d2 = luas, mungil, senyum, darah; s.b, s.t, s.z, s.w, s.s, s.f, s.d = buka, tutup, bentuk, tawa, sudut, tipis, datar   # sudut: lengkung tambahan, bagian dari lebar mulut; minus = ujungnya turun
+    # segaris = mulut yang menganga lebar pun diamnya satu garis tipis
     # utuh = daerah garis wajah di ujung mulut yang tidak pernah diganti
     def kecil(s, asli, bersih, m, f, datar=0., tepinya=True):
         """mulut CX yang sama, merapat ke bibir atasnya sebesar f, dengan garis tepi yang utuh. datar: lengkung bibir atasnya diluruskan sebagian. Merapatnya tegak lurus garis bibir (s.ar derajat), jadi mulut di wajah yang miring tidak penyok"""
@@ -85,7 +86,7 @@ class Mulut:
                 ya_, xa_ = np.nonzero(m); W_, H_ = np.ptp(xa_) + 1, np.median([m[:, x].sum() for x in np.unique(xa_)]); lebar = s.bb or H_ / W_ > .42; tp_ = not (s.k or s.dd); K_ = lambda f, d=0.: L_(*s.kecil(asli, bersih, m, f, d, tp_))
                 if s.w: return asli, dict(diam=K_(s.f, s.d), rapat=K_(s.f + (1 - s.f) * .36, s.d * .7), antara=K_(s.f + (1 - s.f) * .7, s.d * .3))
                 if s.y: s.s = s.y
-                q = s.rp or max(.30, min(.55, 7. / max(H_, 1))); return asli, dict(diam=K_(q, .55) if lebar else L_(s.garis_(bersih, m, med)), rapat=K_(q + (1 - q) * .22, .4), antara=K_(q + (1 - q) * .62, .2))
+                q = s.rp or max(.30, min(.55, 7. / max(H_, 1))); return asli, dict(diam=K_(q, .55) if lebar and not s.sg else L_(s.garis_(bersih, m, med)), rapat=K_(q + (1 - q) * .22, .4), antara=K_(q + (1 - q) * .62, .2))
             if s.dd: return asli, dict(diam=L_(s.garis_(bersih, m, med)), antara=(asli, n))   # mulut yang cuma beberapa piksel: terbuka atau tertutup saja
             if s.y: s.s = s.y; return asli, dict(diam=L_(s.garis_(bersih, m, med)), antara=L_(*s.kecil(asli, bersih, m, (1 + s.f) / 2, s.d * .45)))
             if s.k: return asli, dict(diam=L_(s.garis_(bersih, m, med)), antara=L_(*s.kecil(asli, bersih, m, .7, 0., False)))
