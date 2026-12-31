@@ -1,0 +1,27 @@
+Amber Wing, misi 6.0 "Cermin": 2 halaman manga dinamis, 18 panel.
+
+BRANCH: codex/manga. Gabungkan dulu tepat commit yang tertulis untuk pekerjaan ini di antrean-cx/antrean.json (branch claude/antrean-cx-lersdx), bukan ujung branch lain.
+Kalau push ditolak karena sesi lain sudah lebih dulu, gabungkan origin/codex/manga lalu push lagi. Jangan force push. Jangan menyentuh folder misi lain.
+
+GAMBAR 1: manga/fase-6/6.0/halaman-derau-prompt.txt -> manga/fase-6/6.0/halaman-derau.png
+GAMBAR 2: manga/fase-6/6.0/halaman-kokpit-prompt.txt -> manga/fase-6/6.0/halaman-kokpit.png
+
+Kerjakan semuanya berurutan tanpa menunggu jawabanku. Push setiap gambar begitu jadi, lalu tunjukkan semuanya di akhir.
+
+ATURAN
+- jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+- Jangan buang token untuk membuat gambar yang sudah ada sumber atau acuannya. Semua tokoh dan pesawat sudah punya acuan: pakai, jangan dibuat ulang.
+- Satu gambar satu kali pembuatan, tanpa variasi. Aturan mengulang ada di tiap berkas.
+- Baca hanya berkas ini, berkas prompt gambar yang dikerjakan, dan gambar acuannya.
+- CEK DULU: kalau manga/desain/fase-5.png belum ada di branch codex/manga, berhenti dan katakan kepadaku.
+- CEK DULU: kalau manga/desain/fase-6-raka.png belum ada di branch codex/manga, berhenti dan katakan kepadaku.
+- SPOILER TERBESAR: jangan menampilkan gambar ini di tempat lain.
+- Kokpitnya bentuknya SAMA di semua panel kedua gambar: satu butir besar yang bulat, empat kelopak, berdiri di dudukan baja. Bukan perahu, bukan bak.
+- Tidak ada luka terbuka.
+- Topi rajut Mateo cuma satu, dan sepatu anak cuma sebelah.
+- Setiap tangan yang disebut KIRI atau KANAN dicek dengan aturan ibu jari di berkas promptnya.
+- Jangan menggambar cincin cahaya, lingkaran, atau halo. Dipasang lewat kode.
+- Kotak penerjemah hanya di telinga KANAN pilot. Untuk Bayu di penutup telinga kanan topinya. Sekar, Solheim, Marsekal, Mayor Wulan, Laras, Raka, dan Mamá Rosa tidak memakainya.
+- Tidak ada tulisan, angka, atau lambang di mana pun, juga tidak di layar dan kertas. Dipasang lewat kode.
+- Tidak ada pesawat atau kapal di gambar mana pun, kecuali bagian kecil yang ditulis di panelnya. Dipasang lewat kode dari model 3D.
+- Tidak ada bagian yang diburamkan, dan tidak ada panel yang mengulang gambar panel lain.

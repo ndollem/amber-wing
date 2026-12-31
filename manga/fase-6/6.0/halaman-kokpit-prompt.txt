@@ -1,0 +1,89 @@
+Amber Wing, misi 6.0 "Cermin": halaman 2 dari 2, "Kokpit Cermin, bentuk yang benar", 8 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-6/6.0/halaman-kokpit.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-4/benda/halaman-benda-1-gabungan.png : GAYA GAMBAR dan cahaya lampu di ruang gelap. Orang dan tempatnya tidak dipakai.
+- manga/fase-6/6.0/halaman-visor.png : RAKA, bajunya, warna kaca madu dan kaca toska, lampu, dan ruang hanggarnya. BENTUK kokpitnya di halaman itu SALAH (terlihat seperti perahu): jangan ditiru, ikuti teks THE COCKPIT.
+- manga/desain/fase-6-raka.png : RAKA di dalam baju kaca, dan syal merah yang sobek.
+- manga/desain/fase-5.png : BAYU dengan seragam, topi putih, dan kacamata baru; COLE dengan topi rajut Mateo; dan HEWAN KECIL.
+- manga/desain/bayu.png : BAYU : hanya TOPI DAN KACAMATA TUANYA, yang ia pakai malam ini. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/desain/sekar.png : SEKAR.
+- manga/desain/zainab-cole.png : ZAINAB (kiri) dan COLE (kanan). Kotak penerjemah di telinga: ikuti bentuk milik ZAINAB, sama untuk semua orang.
+- manga/desain/mateo-hana-solheim.png : HANA. Mateo dan Solheim tidak dipakai.
+- manga/desain/wulan-marsekal.png : MARSEKAL ADIWANGSA, separuh kanan. Mayor Wulan tidak dipakai.
+- manga/acuan/fase-3/sepatu-anak.png : SEPATU ANAK, cuma sebelah.
+- manga/fase-6/6.0/tata-letak-kokpit.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Trees are never green.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- LIGHT ON THIS PAGE: a real night: the sky is clear dark blue with sharp stars, no amber haze any more; warm light only where a lamp or the amber layer is named. Uniforms stay violet, skin stays warm. Trees and bushes are still in dark reds.
+- NO AIRCRAFT AT ALL: never draw an aircraft, a spaceship, a missile or any part of one, not even small or in the distance, except THE COCKPIT, exactly as described below, where a panel names it. They are added later from the game. Where a panel says EMPTY STAGE, that area shows only the calm background described there, in full detail, with nothing hinting that something is missing.
+- NO RING OF LIGHT: never draw a glowing circle, a halo or a target around anybody or around the sun. If the story needs one, it is added later.
+- BODIES: natural adult proportions in every panel. The head is one seventh to one eighth of the body height; the shoulders are two and a half heads wide; a hand is as long as the face from chin to hairline. Neck, shoulders and both arms join naturally. Wrists are straight continuations of the forearm, never bent back or twisted; each hand has the thumb on the correct side. Two people side by side stand at the same scale.
+- HANDS: LEFT hand and RIGHT hand always mean the person's OWN hand. THE THUMB RULE: when we see the BACK of a hand with the fingers pointing up, a LEFT hand has its thumb on the RIGHT side of the picture and a RIGHT hand has its thumb on the LEFT side; when we see the PALM it is the other way round. If the hand points sideways or down, turn the picture until the fingers point up and use the same rule. Every forearm runs straight back to its owner: whoever stands at the LEFT of the picture reaches in from the LEFT. A person who faces us has the own LEFT hand on the RIGHT side of the picture. Check every single hand against this before you finish.
+- NAMED OBJECTS: every object named in a panel is there, whole, and only as often as the text says.
+- EMPTY SCREENS AND PAPERS: every screen, page, sign and label is blank or carries only plain unreadable strokes, exactly as its text says. Words are added later.
+- THE LOWER HANGAR, deep in the ship, at night: a dark iron hall, wet floor with shallow puddles like black mirrors, ONE lamp with a plain metal shade hanging on a cable from the ceiling, a thin pull chain with a small ring hanging from it; everything outside its round cone of warm light is dark violet-blue. High above, one big square open hatch.
+- THE COCKPIT is the only machine on this page and looks the same in every panel: an ESCAPE CAPSULE as big as a small car, three and a half metres long, shaped like ONE FAT DROP OF RESIN lying on its side: round and full like an egg, blunt round front, a little narrower at the back. The lower half is a thick round belly of smooth dull teal glass with fine cracks; the upper half is one high dome of honey-coloured glass made of FOUR large petals that meet at the top. CLOSED: the dome is shut, a soft weak honey light inside. OPEN: the four petals stand up and outward around the seat like an opened tulip, each taller than a kneeling man, all four always there. Inside: ONE deep padded pilot seat with a high back, half sitting, half lying. At the blunt back end a torn round metal coupling ring with six short broken cables shows where it once sat in its ship. It stands steady in a low padded steel cradle with four short legs, so the round belly is clear of the floor. Sea water drips from it. It is COMPLETE and ALONE: no wings, no tail, no pointed nose, no ship around it. It is NOT a boat, NOT a canoe, NOT a bathtub, NOT a coffin: never a flat open tub, never pointed ends, never planks.
+- BAYU TONIGHT: the NEW uniform of the attached new sheet, but on his head his OLD patched dark red-brown leather cap and his OLD scratched round goggles from the old sheet: a crisp violet flight uniform without a single patch, cream piping, standing collar with three small gold buttons, of which only the HIGHEST one is OPEN, so that the collar falls a little apart at the throat (the lower two stay closed), polished brown boots. No white cap. Amber band on his LEFT upper arm. THE PIN on the LEFT side of his chest. A strip of red cloth tied around his LEFT wrist, over the brown glove. No red scarf. His eyes are NEVER visible, not even as a shadow behind the glass; his feelings show in his mouth, chin, shoulders and hands. Clean skin, no stubble.
+- WHERE THEY ARE: RAKA half lies in the seat of the open cockpit, his HEAD at the LEFT side of the picture, his feet toward the RIGHT; the lower edge of the opening is as high as the chest of a kneeling man. BAYU kneels on the FAR side and faces us. Only BAYU, and later THE MARSHAL on the NEAR side, are ever right beside it. EVERYBODY ELSE stays at least four steps away, at the edge of the light. This never changes.
+- RAKA: exactly the attached new sheet: very thin and pale, the dull teal glass suit, helmet with the cracked amber visor pushed up over his forehead, dark damp hair, HALF of a faded red scarf around his neck with one torn end. One thin line of blood at the corner of his mouth. Gentle, tired, still a little cheeky. No translator.
+- MARSHAL ADIWANGSA: his sheet, the older man on the RIGHT half, but BAREHEADED, grey hair in disorder, stooped, hollow cheeks, violet uniform with dark red piping. A dark glove on his LEFT hand only; his RIGHT hand is bare and old. No translator.
+- SEKAR: exactly her sheet: round glasses, high ponytail with a green tie, violet work clothes with the green-edged tool apron. SEKAR wears NO translator.
+- ZAINAB: exactly her sheet: very tall, plain muted gold headscarf that covers her hair and neck in every panel, long dark coat. Two thin SMALL gold bracelets, made for a child's wrist, on her LEFT wrist, and nothing on the right. TRANSLATOR on her RIGHT ear, over the scarf.
+- HANA: exactly her sheet: exact chin-length black bob with fringe, high off-white collar and exact off-white cuffs, violet uniform. TRANSLATOR on her RIGHT ear.
+- COLE IN THIS PHASE: his sheet, but he never wears the blue beret any more. On his head he wears MATEO'S CAP, the faded orange knitted cap with ear flaps, two short cords and one darker stripe, a little too small for him, brown hair sticking out in front. Big broad man, freckles, light stubble, violet uniform with rolled sleeves, round patch with the head of a longhorn bull. Exactly ONE watch, small and square, on his LEFT wrist. TRANSLATOR on his RIGHT ear, below the edge of the cap.
+- THE CHILD'S SHOE: exactly the attached picture: one small old DARK BROWN LEATHER ankle boot of a child, laces tied in a bow. Only one, for the left foot.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap, the LEFT side of the picture when he faces us. SEKAR has none. IMPORTANT: draw the box on BAYU'S cap in EVERY panel where his head is visible.
+- TRANSLATOR SIDE: always the person's own RIGHT ear. When a face is turned so that only the LEFT ear is visible, there is no box. Nobody ever has two.
+
+MOOD OF THIS PAGE: One small lamp, one drop of light, and very much dark around it.
+
+PANEL 1 (left, top, slanted panel). ALONE UNDER ONE LAMP. Low long view from the dark, tilted 3 degrees: in the middle of the round pool of light THE COCKPIT, CLOSED, complete, seen from the side and slightly from the front, blunt round front toward the LEFT, high as a man, a very weak honey glow inside; under it the mirror of a broad puddle. At the RIGHT edge of the light BAYU, complete and small, has stopped, one foot in the light, both arms half raised, whole hands. Between them five steps of empty wet floor. EMPTY STAGE: the dark air between the lamp and the dome.
+MOVES: BAYU's shoulders going up and down; the glow; drops falling from the belly into the puddle; the lamp swaying a little.
+
+PANEL 2 (right, top, slanted panel). LIKE A FLOWER. The biggest panel. Wide lens from above the feet, tilted 7 degrees: THE COCKPIT has just OPENED: the four tall honey-coloured petals stand outward all around, two at the LEFT, two at the RIGHT, thick round teal edge below them, warm honey light spills out over it; in the middle, half lying in the deep padded seat with its high back, a tall broad-shouldered person in the dull teal glass suit, helmet closed, the AMBER visor cracked from side to side, no face visible, HALF a faded red scarf at the neck; the RIGHT hand lies on the chest, the LEFT hand hangs over the round edge at the RIGHT side of the picture, whole hands.
+MOVES: each of the four petals, alone, opening; the chest breathing; the light; drops from the edge.
+
+PANEL 3 (left, middle, slanted panel). HE LOOKS SMALL. Straight down from the ceiling, very high: the round pool of light on the wide wet floor; in its middle THE COCKPIT, OPEN, complete: from above it is a fat OVAL drop with four petals spread around it like a flower, the padded seat and the tiny teal figure in it, head at the LEFT; BAYU, complete, tiny, kneels at its UPPER side and bends over the edge; his shadow on the floor; the dark floor runs away in all directions. The metal shade of the lamp at the upper border, out of the middle.
+MOVES: the circle of light swaying; BAYU's back; ring waves from a drop.
+
+PANEL 4 (centre, middle, slanted panel). SHE LOOKS FOR THE SIGNAL. Wide lens, tilted 11 degrees: at the LEFT border the big round blunt BACK END of THE COCKPIT, belly, steel cradle and torn coupling ring clearly visible, cut by the border; SEKAR, complete, on one knee at the RIGHT, leans back and pulls ONE of its thick black cables with both hands, whole hands, RIGHT hand in front, out of the coupling ring; its other end already goes into a rugged field computer on the floor beside her, its screen EMPTY and pale.
+MOVES: SEKAR pulling; the cable, as one piece; her ponytail; light from the screen.
+
+PANEL 5 (right, middle, slanted panel). THEY DO NOT DARE TO COME NEARER. From inside THE COCKPIT, tilted 3 degrees: in FRONT along the lower border the thick round teal edge and at the LEFT one tall honey-coloured petal, large and dark; beyond them an empty stretch of wet floor, five steps wide; behind it, at the edge of the light, three people, complete from head to shoes, clear gaps, the upper half of each in shadow, only mouths and hands lit: LEFT ZAINAB, the RIGHT hand around her LEFT wrist with the bracelets; MIDDLE HANA, arms straight; RIGHT COLE, both hands open.
+MOVES: each of them, alone; the light swaying over their hands; a drop from the petal.
+
+PANEL 6 (left, bottom, slanted panel). THAT SKY WAS THEIR UMBRELLA. Wide lens from straight above RAKA: his LEFT arm in teal glass, starting at his shoulder on the upper side, stretches up toward us, forefinger very large in FRONT, whole hand, the other fingers and the thumb folded; far below, sharp and small, his thin face at the LEFT against the high padded seat back, speaking, and BAYU's cap bent over the round edge at the UPPER side; two open petals frame them like a flower at the upper LEFT and the lower RIGHT; no pointed end anywhere.
+MOVES: the arm with the finger, as one piece, then sinking; RAKA's lower jaw; BAYU's head turning up.
+
+PANEL 7 (centre, bottom, slanted panel). HE DOES NOT DEFEND HIMSELF. Camera flat on the floor from behind, no tilt: THE MARSHAL, complete, kneels on both knees in the shallow water on the NEAR side, back to us, very bent, a little right of the middle, the soaked hem of his coat around him, both hands open on his thighs; the black cane lies at the RIGHT. Before him the round teal belly of THE COCKPIT in its cradle, clearly higher than his shoulders with the four open petals above it; over the edge at the LEFT RAKA's head on the seat back in profile, eyes closed; beyond the edge in the middle BAYU's cap and shoulders. Nobody else.
+MOVES: THE MARSHAL's back sinking; ring waves around his knees; the light in the petals.
+
+PANEL 8 (right, bottom, slanted panel). NOBODY SPEAKS. From high in the dark corner, very wide lens, tilted 3 degrees: the round pool of light: in the middle THE COCKPIT, OPEN, complete, round belly, cradle, four petals, with RAKA asleep in the seat, head at the LEFT, the complete red scarf at his neck; BAYU sits on the floor beyond it with his head on the edge, THE MARSHAL kneels on the near side; far away from them, at the edge of the light: HANA stands with bowed head at the LEFT; SEKAR sits on the wet floor at the RIGHT with her knees pulled up; COLE sits against the far wall with MATEO'S CAP in both hands. All complete, small, far apart. THE CHILD'S SHOE, only one, alone in the light.
+MOVES: each of them, breathing, alone; the lamp swaying; drops.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 8, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau mata Bayu terlihat, ada luka terbuka, ada tangan yang kiri dan kanannya tertukar atau jumlah jarinya salah, ada pesawat atau kapal yang tidak diminta, ada tulisan, kokpitnya terlihat seperti perahu atau bak, warna langitnya salah, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-6/6.0/halaman-kokpit.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

@@ -1,0 +1,87 @@
+Amber Wing, misi 6.0 "Cermin": halaman 1 dari 2, "Derau, cincin kedua, dan suara di radio", 10 panel dalam satu halaman manga.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/fase-6/6.0/halaman-derau.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-4/benda/halaman-benda-1-gabungan.png : GAYA GAMBAR dan cahaya lampu di ruang gelap. Orang dan tempatnya tidak dipakai.
+- manga/fase-6/6.0/halaman-visor.png : RAKA, bajunya, warna kaca madu dan kaca toska, lampu, dan ruang hanggarnya. BENTUK kokpitnya di halaman itu SALAH (terlihat seperti perahu): jangan ditiru, ikuti teks THE COCKPIT.
+- manga/desain/fase-5.png : BAYU dengan seragam, topi putih, dan kacamata baru; COLE dengan topi rajut Mateo; dan HEWAN KECIL.
+- manga/desain/bayu.png : BAYU : hanya TOPI DAN KACAMATA TUANYA, yang ia pakai malam ini. Matanya selalu tersembunyi di balik kacamata terbang.
+- manga/fase-5/5.4/halaman-lampu.png : panel kanan tengah: ujung geladak, lampu pesta, dan BAYU dari belakang. Panel 1 halaman ini adalah tempat yang sama, sesudah matahari tenggelam.
+- manga/desain/wulan-marsekal.png : MARSEKAL ADIWANGSA, separuh kanan. Mayor Wulan tidak dipakai.
+- manga/fase-6/6.0/tata-letak-derau.png : bentuk dan letak panelnya. Warna abunya cuma tempat gambar.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp fine square pixels about 2 image pixels wide, hard edges, no blur, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines, warm hand-drawn faces with natural proportions.
+
+PAGE: one landscape manga page, 1536x1024. Follow the attached layout image exactly: panels of very different size, slanted borders, one round panel. Dark navy border lines, cream gutters. No grid, no equal boxes. No speech bubbles, no sound effects, no numbers, no lettering.
+
+CAMERA: every panel states its camera. Obey it literally. Strong foreshortening, wide lenses close to the subject, tilted horizons, big shapes cut by the border in the foreground, a clear middle and a deep background. No two neighbouring panels share an angle. Never straighten a shot to eye level, never line people up in plain profile.
+FACES: every face is in the middle of a feeling: eyebrows, eyes, mouth and hands say the same thing, slightly uneven. A neutral or posing face is a mistake.
+SAFE FOR ZOOM: everything named under a panel is really there, clear, and inside its inner three quarters. A BREAKOUT is one continuous body drawn in front of the border, spilling over the gutter as described; it never covers a face in another panel.
+Every hand has four fingers and one thumb. Trees are never green.
+
+BUILT TO MOVE: this page will be animated. In every panel the line MOVES names the things that will be cut out and moved one by one. For each of them:
+- one complete shape with an unbroken dark outline; nothing crosses it and it does not melt into its neighbour; a clear gap around it unless the text says it touches something.
+- PLAIN BEHIND: directly behind it lies only a calm surface (sky, haze, blank wall, smooth cloth, dark shadow). No bars, tiles, planks, windows or lettering passing behind it.
+- a limb is drawn as a whole: hand, wrist and forearm up to the elbow, or up to the panel border where the text says so. It belongs to a visible body and bends the right way.
+- what is held is really held: fingers close around it on both sides. What is about to be touched is drawn one finger's width BEFORE the touch.
+- smoke, steam, hair, straps and cloth end in free tips over a plain background.
+
+- Everything is sharp: no blurred background, no blurred foreground, no photo-like shading. Every hand is complete with wrist and sleeve, and nothing important is cut by a border.
+- LIGHT ON THIS PAGE: a real night: the sky is clear dark blue with sharp stars, no amber haze any more; warm light only where a lamp or the amber layer is named. Uniforms stay violet, skin stays warm. Trees and bushes are still in dark reds.
+- NO AIRCRAFT AT ALL: never draw an aircraft, a spaceship, a missile or any part of one, not even small or in the distance, except THE COCKPIT, exactly as described below, where a panel names it. They are added later from the game. Where a panel says EMPTY STAGE, that area shows only the calm background described there, in full detail, with nothing hinting that something is missing.
+- NO RING OF LIGHT: never draw a glowing circle, a halo or a target around anybody or around the sun. If the story needs one, it is added later.
+- BODIES: natural adult proportions in every panel. The head is one seventh to one eighth of the body height; the shoulders are two and a half heads wide; a hand is as long as the face from chin to hairline. Neck, shoulders and both arms join naturally. Wrists are straight continuations of the forearm, never bent back or twisted; each hand has the thumb on the correct side. Two people side by side stand at the same scale.
+- HANDS: LEFT hand and RIGHT hand always mean the person's OWN hand. THE THUMB RULE: when we see the BACK of a hand with the fingers pointing up, a LEFT hand has its thumb on the RIGHT side of the picture and a RIGHT hand has its thumb on the LEFT side; when we see the PALM it is the other way round. If the hand points sideways or down, turn the picture until the fingers point up and use the same rule. Every forearm runs straight back to its owner: whoever stands at the LEFT of the picture reaches in from the LEFT. A person who faces us has the own LEFT hand on the RIGHT side of the picture. Check every single hand against this before you finish.
+- NAMED OBJECTS: every object named in a panel is there, whole, and only as often as the text says.
+- EMPTY SCREENS AND PAPERS: every screen, page, sign and label is blank or carries only plain unreadable strokes, exactly as its text says. Words are added later.
+- SKY PER PANEL: panel 1 is dusk, a low orange band at the horizon that fades to dark blue; panel 5 is a memory of the same AFTERNOON with clear blue sky and warm sunlight; all other panels are night. This line wins over the night rule above.
+- THE LOWER HANGAR, deep in the ship, at night: a dark iron hall, wet floor with shallow puddles like black mirrors, ONE lamp with a plain metal shade hanging on a cable from the ceiling, a thin pull chain with a small ring hanging from it; everything outside its round cone of warm light is dark violet-blue. High above, one big square open hatch.
+- THE COCKPIT is the only machine on this page and looks the same in every panel: an ESCAPE CAPSULE as big as a small car, three and a half metres long, shaped like ONE FAT DROP OF RESIN lying on its side: round and full like an egg, blunt round front, a little narrower at the back. The lower half is a thick round belly of smooth dull teal glass with fine cracks; the upper half is one high dome of honey-coloured glass made of FOUR large petals that meet at the top. CLOSED: the dome is shut, a soft weak honey light inside. OPEN: the four petals stand up and outward around the seat like an opened tulip, each taller than a kneeling man, all four always there. Inside: ONE deep padded pilot seat with a high back, half sitting, half lying. At the blunt back end a torn round metal coupling ring with six short broken cables shows where it once sat in its ship. It stands steady in a low padded steel cradle with four short legs, so the round belly is clear of the floor. Sea water drips from it. It is COMPLETE and ALONE: no wings, no tail, no pointed nose, no ship around it. It is NOT a boat, NOT a canoe, NOT a bathtub, NOT a coffin: never a flat open tub, never pointed ends, never planks.
+- BAYU TONIGHT: the NEW uniform of the attached new sheet, but on his head his OLD patched dark red-brown leather cap and his OLD scratched round goggles from the old sheet: a crisp violet flight uniform without a single patch, cream piping, standing collar with three small gold buttons, of which only the HIGHEST one is OPEN, so that the collar falls a little apart at the throat (the lower two stay closed), polished brown boots. No white cap. Amber band on his LEFT upper arm. THE PIN on the LEFT side of his chest. A strip of red cloth tied around his LEFT wrist, over the brown glove. No red scarf. His eyes are NEVER visible, not even as a shadow behind the glass; his feelings show in his mouth, chin, shoulders and hands. Clean skin, no stubble.
+- THE RADIO: one small field radio, the same in every panel: a plain dark grey metal box as big as a hand, short thick black antenna, one round pale dial with a thin red needle, one tiny round lamp beside it. It hangs with a clip on BAYU's belt at his RIGHT hip. No lettering, no numbers, only plain short strokes on the dial.
+- THE BRIDGE: a dark narrow command room high above the flight deck, one wide slanted window, one high-backed dark leather chair on a round foot that can turn, a plain steel desk with one small round loudspeaker in a brown box with a tiny amber lamp. The Marshal's peaked cap with the golden eagle lies on the desk.
+- MARSHAL ADIWANGSA: his sheet, the older man on the RIGHT half, but BAREHEADED, grey hair in disorder, stooped, hollow cheeks, violet uniform with dark red piping. A dark glove on his LEFT hand only; his RIGHT hand is bare and old. No translator.
+- THE TRANSLATOR: one small grey metal box, thumbnail size, with one tiny round pale light, exactly the one on ZAINAB's ear. Every pilot wears it over the RIGHT ear; BAYU wears it clipped on the RIGHT ear flap of his cap, the LEFT side of the picture when he faces us. SEKAR has none. IMPORTANT: draw the box on BAYU'S cap in EVERY panel where his head is visible.
+- TRANSLATOR SIDE: always the person's own RIGHT ear. When a face is turned so that only the LEFT ear is visible, there is no box. Nobody ever has two.
+
+MOOD OF THIS PAGE: Urgent and out of breath, then a cold second of listening.
+
+PANEL 1 (left, top, slanted panel). THE LAST LIGHT. Low wide lens from behind on the empty end of the flight deck, tilted 4 degrees: BAYU, complete from cap to boots, has just jumped up and stands at the very edge with his back to us, a little left of the middle, knees slightly bent, both arms a little away from the body, whole hands; before him the calm dark sea to the horizon and the dusk sky. At the upper RIGHT border, near to us, hangs one string of small warm party lamps, complete. No sun: only the glow where it went down.
+MOVES: BAYU turning his shoulders, as one piece; his ear flaps; the lamps swaying; the glitter on the sea.
+
+PANEL 2 (centre, top, slanted panel). HE GRABS THE RADIO. Extreme close-up at the height of his belt from his RIGHT side, tilted 9 degrees; he faces the RIGHT of the picture: his RIGHT hand in the brown glove comes down from the UPPER border, whole hand and forearm with cream-piped cuff, back of the hand toward us, fingers pointing down around THE RADIO, thumb on the RIGHT side of the picture; the clip is just leaving the belt. Plain violet cloth and dark blue evening behind.
+MOVES: the hand with THE RADIO, as one piece, pulling up; the antenna trembling.
+
+PANEL 3 (right, top, round panel). THREE BEATS IN THE NOISE. Round panel, extreme close-up straight from the front: only the round pale dial of THE RADIO in its dark grey metal, the thin red needle has just jumped to the RIGHT end; tiny lamp glowing beside it; fine scratches, one drop of water on the glass.
+MOVES: the needle, alone, on its round foot; the tiny lamp; the drop.
+
+PANEL 4 (left, middle, slanted panel). NOBODY ELSE SEES IT. Eye level on the night deck, tilted 6 degrees: in FRONT, a little left of the middle, the open square mouth of a steep dark iron stair that leads down into black, with a plain rail around it; above it nothing but calm dark blue air. In the background at the RIGHT, small, complete and clearly apart, five people of the party under a string of warm lamps, laughing and drinking tea from glasses, ALL turned away from us and from the stair. EMPTY STAGE: the dark air directly above the stair, one third of the panel.
+MOVES: each guest, alone; the lamps swaying; a paper streamer.
+
+PANEL 5 (centre, middle, slanted panel). THAT AFTERNOON. The biggest panel. Low from the sunny deck, tilted 7 degrees: large in FRONT at the LEFT and the lower border six happy sailors and civilians from the chest up, faces toward us, mouths wide open, cheering at something behind us, arms up, whole hands, caps flying; far BEHIND them at the RIGHT, small but complete and clear against the blue sky, one grey ship's crane holds on four thin ropes THE COCKPIT, CLOSED, glowing softly like a drop of honey, just out of the sea, water running down from it. Nobody looks at it.
+MOVES: each person in front, alone; THE COCKPIT with its ropes swinging, as one piece; the falling water; two caps.
+
+PANEL 6 (right, middle, slanted panel). DO NOT OPEN. Extreme close-up along the honey-coloured glass, tilted 8 degrees, sea water running down, weak light behind: one strip of dark RED sealing paper is glued across the seam of two petals, its upper two thirds completely EMPTY, plain red; in its lower RIGHT corner one bold black ink signature, a single proud unreadable flourish; one paper corner is wet and coming loose.
+MOVES: the loose corner; the running drops; the light behind the glass getting weaker.
+
+PANEL 7 (left, bottom, slanted panel). EVERYBODY. NOW. Close-up from below across the edge of the honey-coloured dome, tilted 10 degrees: BAYU from the front, chest up, mouth open in the middle of a command, wet chin, breath in the cold air; in his RIGHT hand (LEFT side of the picture), whole hand, back of the hand toward us, fingers pointing to the RIGHT, thumb on the UPPER side, he holds THE RADIO beside his mouth without covering it; his LEFT hand with the red cloth (RIGHT side of the picture) lies flat on the edge of the dome in FRONT, whole hand, back of the hand up, fingers toward us, thumb on the LEFT side. The honey light from below is almost gone. Plain dark behind.
+MOVES: his lower jaw; THE RADIO with its hand, as one piece; the fingers on the glass; the breath.
+
+PANEL 8 (centre, bottom, slanted panel). IT WAS STILL ON. Extreme close-up straight from the front, no tilt: the side of BAYU's waist, he is kneeling, violet cloth in wet folds; THE RADIO hangs with its clip on the brown belt, on the LEFT side of the picture; its tiny round lamp burns, the needle trembles in the middle. No hands.
+MOVES: the tiny lamp; the needle; the cloth breathing; one drop.
+
+PANEL 9 (centre, bottom, slanted panel). HIGH ABOVE THE PARTY. From a high dark corner of THE BRIDGE, wide lens, tilted 5 degrees: THE MARSHAL, complete, sits in the high-backed chair, turned three quarters toward us, bent forward to the small loudspeaker on the desk, face lit from below by its amber lamp, eyes wide, mouth half open: he has just heard a voice he knows; both hands clutch the arm rests, whole hands, the LEFT one in the dark glove; the black cane with golden handle leans on the desk. Behind the slanted window, far below, tiny warm party lamps in the dark blue night.
+MOVES: THE MARSHAL lifting his head; his fingers; the amber lamp; the party lamps twinkling.
+
+PANEL 10 (right, bottom, slanted panel). THE CHAIR IS STILL TURNING. From the height of the desk, tilted 12 degrees: the high-backed chair, complete, EMPTY, turned half away; behind it a narrow iron door stands wide open with a strip of bright corridor light; in FRONT at the lower border the small loudspeaker with its lamp still on and the peaked cap left behind. The cane is gone. Nobody.
+MOVES: the chair turning on its foot, as one piece; the door swinging a little; the tiny lamp.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: jumlah panel 10, bentuk miringnya mengikuti tata letak, kamera tiap panel sesuai, benda yang disebut ada, wajahnya berekspresi.
+Ulangi SATU kali saja, dan hanya kalau mata Bayu terlihat, ada luka terbuka, ada tangan yang kiri dan kanannya tertukar atau jumlah jarinya salah, ada pesawat atau kapal yang tidak diminta, ada tulisan, kokpitnya terlihat seperti perahu atau bak, warna langitnya salah, wajah tokohnya tidak sama dengan lembarnya, atau panelnya kurang. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/fase-6/6.0/halaman-derau.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
