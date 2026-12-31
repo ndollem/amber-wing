@@ -107,6 +107,8 @@ def topeng(asli, panel, q, o):
     """bentuk satu benda di dalam garis kasar q. cara: 'terang' = benda terang di ruang gelap; 'beda' = berbeda dari warna dasar o['dasar'] (atau tengah dari tepinya); 'poli' = garisnya sendiri; selain itu tepinya dicari dari gambar"""
     p = P_(*q) & panel; f = asli.astype(int); cara = o.get('cara')
     if cara == 'poli': return p
+    if cara == 'bukan':   # semua di dalam q kecuali warna latarnya; warna = [(rgb terendah, rgb tertinggi)]
+        lt = p & np.any([(f >= np.array(a)).all(2) & (f <= np.array(b)).all(2) for a, b in o['warna']], 0); lt = lp.nd.binary_closing(np.pad(lt, 6), np.ones((3, 3)))[6:-6, 6:-6] & p; lab, _ = lp.nd.label(lt); tp = P_(*q) & ~lp.kurus(P_(*q), 3); m = p & ~np.isin(lab, np.setdiff1d(np.unique(lab[tp & lt]), [0])); m = lp.nd.binary_opening(m, np.ones((3, 3))); lab, _ = lp.nd.label(m); u = np.bincount(lab.ravel()); u[0] = 0; return u[lab] >= 900
     if cara in ('luar', 'warna'):   # tepat di garis luarnya. luar: latar diisi dari tepi q, berhenti di garis tinta; warna: titik yang k.rgb-nya di atas ambang
         s = f.sum(2)
         if cara == 'luar':
