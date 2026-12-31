@@ -236,7 +236,7 @@
       "id": "6.0-tambahan",
       "status": "siap",
       "branch": "claude/antrean-cx-lersdx",
-      "commit": "bdc8cc2b5bcbad9b15fceb2ae4b23b1f6420d7bb",
+      "commit": "5363dcb87522eaef5d5f889be13a980f07bb8d46",
       "baca": ["manga/fase-6/6.0/KIRIM-KE-CX-tambahan.txt"],
       "hasil": ["manga/fase-6/6.0/halaman-derau.png", "manga/fase-6/6.0/halaman-kokpit.png"],
       "jumlah_gambar": 2
