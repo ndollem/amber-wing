@@ -60,7 +60,8 @@ class Mulut:
     """mulut yang bicara. buka = tergambar terbuka: (x, y, rx, ry, putar), perkiraan letaknya; tutup = tergambar tertutup: (sudut, tengah, sudut, dalam)
     Aturan mulut tertutup (Fase 5 dan 6): garisnya dihitung dari sudut mulut CX sendiri dan hampir datar, tidak pernah melengkung seperti huruf U. tawa=True: orang yang tertawa tidak menutup mulutnya, senyumnya cuma mengecil"""
     # mungil: mulut kecil di layar; setengah terbukanya hanya merapat sedikit dan garis tepinya tidak digambar ulang, supaya tidak jadi gumpalan hitam. senyum: orang tertawa yang diamnya senyum tipis dengan kedua ujung naik sedikit
-    def __init__(s, buka=None, tutup=None, bentuk=None, tawa=False, sudut=0., tipis=.36, datar=.85, luas=False, mungil=False, senyum=0., darah=None, dua=False, tumpul=False, arah=0., rapat=None, bibir=False): s.ar, s.rp, s.bb = arah, rapat, bibir; s.tp = tumpul; s.dd = dua; s.l, s.k, s.y, s.d2 = luas, mungil, senyum, darah; s.b, s.t, s.z, s.w, s.s, s.f, s.d = buka, tutup, bentuk, tawa, sudut, tipis, datar   # sudut: lengkung tambahan, bagian dari lebar mulut; minus = ujungnya turun
+    def __init__(s, buka=None, tutup=None, bentuk=None, tawa=False, sudut=0., tipis=.36, datar=.85, luas=False, mungil=False, senyum=0., darah=None, dua=False, tumpul=False, arah=0., rapat=None, bibir=False, mini=False, utuh=()): s.mn = mini; s.ut = utuh; s.ar, s.rp, s.bb = arah, rapat, bibir; s.tp = tumpul; s.dd = dua; s.l, s.k, s.y, s.d2 = luas, mungil, senyum, darah; s.b, s.t, s.z, s.w, s.s, s.f, s.d = buka, tutup, bentuk, tawa, sudut, tipis, datar   # sudut: lengkung tambahan, bagian dari lebar mulut; minus = ujungnya turun
+    # utuh = daerah garis wajah di ujung mulut yang tidak pernah diganti
     def kecil(s, asli, bersih, m, f, datar=0., tepinya=True):
         """mulut CX yang sama, merapat ke bibir atasnya sebesar f, dengan garis tepi yang utuh. datar: lengkung bibir atasnya diluruskan sebagian. Merapatnya tegak lurus garis bibir (s.ar derajat), jadi mulut di wajah yang miring tidak penyok"""
         a0 = math.radians(s.ar); c_, s_ = math.cos(a0), math.sin(a0); ys, xs = np.nonzero(m); ox, oy = xs.mean(), ys.mean(); u_ = (xs - ox) * c_ + (ys - oy) * s_; v_ = -(xs - ox) * s_ + (ys - oy) * c_; u0, u1 = u_.min(), u_.max(); W = u1 - u0; X = np.linspace(u0 + W * .12, u1 - W * .12, 24); at = np.array([v_[np.abs(u_ - x) < 1.6].min() if (np.abs(u_ - x) < 1.6).any() else np.nan for x in X]); bw = np.array([v_[np.abs(u_ - x) < 1.6].max() if (np.abs(u_ - x) < 1.6).any() else np.nan for x in X]); ok = ~np.isnan(at); a = np.polyfit(X[ok], at[ok], 2); lurus = np.polyfit(X[ok], at[ok], 1); H = np.nanmedian(bw - at); turun = .3 * (1 - f) * H
@@ -75,6 +76,7 @@ class Mulut:
         if s.b:
             x, y, rx, ry, r = s.b[:5]; m, kulit, med = bentuk_bibir(asli, s.z or elips(x, y, rx, ry, r), s.l); g = lp.gemuk(m, 2); bersih = isi_bintik(asli, g, kulit, 7, kulit); n = lp.gemuk(m, 3)
             def L_(b, mb=False):
+                if s.ut: b = b.copy(); z_ = P_(*s.ut); b[z_] = asli[z_]
                 if s.d2:   # garis darah di gambar CX disambung sampai ke bibir yang sudah berpindah
                     x, y = s.d2; kol = [v for v in range(y - 1, y - 40, -1) if ((b[v, x - 2:x + 3].astype(int).sum(1) < 240) & (b[v, x - 2:x + 3, 0] < 100)).any()]; b = b.copy()
                     if kol: K = Kuas(b, (x - 8, kol[0] - 2, x + 9, y + 4)); K.garis([(x, kol[0] + 1), (x, y + 2)], (150, 30, 44), 4.); K.garis([(x - .6, kol[0] + 1), (x - .6, y + 2)], (206, 50, 52), 2.); K.jadi()
@@ -98,6 +100,14 @@ class Mulut:
                 if tg > 5 and W > 30: K.isi(atas[4:-4] + list(zip(xs[ps], yl[ps] + (bw[ps] - yl[ps]) * .36))[4:-4][::-1], (250, 226, 204))
                 if tg > 7 and W > 30: K.isi(list(zip(xs[ps], yl[ps] + (bw[ps] - yl[ps]) * .70))[6:-6] + list(zip(xs[ps], yl[ps] + (bw[ps] - yl[ps]) * .97))[6:-6][::-1], (196, 84, 78))
                 K.garis(bwh, NV, max(1.2, min(2.2, W * .028))); K.garis(atas, NV, max(1.2, min(2.4, W * .03))); K.jadi(); return b_
+            if s.mn:   # mulut yang cuma beberapa piksel: digambar per petak 2x2, dengan gigi dan lidah, di tengah garis bibirnya
+                X0, Y0 = int((a[0] + c[0]) / 2) // 2 * 2, int(b[1]) // 2 * 2; med = np.median(asli[int(b[1]) + 5:int(b[1]) + 11, int(a[0]):int(c[0])].reshape(-1, 3), 0); gm = lp.gemuk(dk & (np.mgrid[0:1024, 0:1536][1] >= a[0] - 4) & (np.mgrid[0:1024, 0:1536][1] <= c[0] + 4), 1); kl_ = lp.gemuk(gm, 5) & ~gm & (np.abs(asli.astype(int) - med).max(2) < 30); dasar_ = isi_rata(asli, gm, kl_); W1 = {'n': NV, 'g': (250, 226, 204), 'm': (98, 30, 44), 'l': (206, 92, 84)}
+                def buka(tg):
+                    P = ('.nnnnnn.', 'nggggggn', 'nmmmmmmn', '.nllllln'[:7] + 'n', '..nnnn..') if tg > d * .8 else ('.nnnnnn.', 'nggggggn', '.nmmmmn.', '..nnnn..') if tg > d * .5 else ('nnnnnnnn', '.nmmmmn.', '..nnnn..'); b_ = dasar_.copy()
+                    for j, br in enumerate(P):
+                        for i, h in enumerate(br):
+                            if h != '.': b_[Y0 - 2 + j * 2:Y0 + j * 2, X0 - 8 + i * 2:X0 - 6 + i * 2] = W1[h]
+                    return b_
             t1, t2, t3 = buka(d), buka(d * .66), buka(d * .34); m = lp.gemuk((np.abs(t1.astype(int) - asli).max(2) > 0) | (np.abs(t2.astype(int) - asli).max(2) > 0), 1); return t1, dict(diam=(asli, m), rapat=(t3, m), antara=(t2, m))
         z = [(a[0] - 5, min(a[1], b[1]) - 6), (c[0] + 5, min(c[1], b[1]) - 6), (c[0] + 5, max(c[1], b[1]) + 6), (b[0], max(b[1], a[1], c[1]) + 7), (a[0] - 5, max(a[1], b[1]) + 6)]; m = lp.gemuk(lp.poli(UK, z), 1) | lp.poli(UK, [(a[0] - 3, a[1] - 4), (c[0] + 3, c[1] - 6), (c[0] + 3, c[1] + 5), (b[0], b[1] + d + 5), (a[0] - 3, a[1] + 5)]); return mulut_buka(asli, z, a, b, c, d, Kuas), dict(diam=(asli, m), antara=(mulut_buka(asli, z, a, b, c, d * .55, Kuas), m))
 def isi_garis(a, g, boleh, tegak=False, maks=70):
@@ -231,18 +241,23 @@ class Lima(Campur):
         for t in np.arange(0, s.A[k] + .1, .1):
             u = lengkung(min(1, t / T)); q = o0 + h * (dari + (ke - dari) * u) + (np.array(geser(u)) if geser else 0); x1, y1, z1 = s.titik3(n, q, kam); K.append((round(float(t), 2), dict(x=round(float(x1 - X), 1), y=round(float(y1 - Y + goyang * math.sin(t * 2.1 + len(nama))), 1), s=round(float(Z / max(z1, 1)), 4), r=round(float(r(t)) if r else .35 * math.sin(t * 1.3 + len(nama)), 2), lengkung='lurus', **({'a': round(float(a(t)), 3)} if a else {}))))
         return Lp(nama, 0, piv=(X, Y), kunci=kt(*K))
-    def jalur(s, k, q, bagian=None):
+    def jalur(s, k, q, bagian=None, waktu=(0, 99)):
         """pesawat q di sepanjang lintasannya: tiap bingkai digeser mengikuti lintasan sampai bingkai berikutnya, jadi letaknya menerus. bagian(jarak) = bingkai mana yang ikut (untuk di depan atau di belakang benda lain)"""
         import jalur6 as jl
         n = s.t3[k[:2]]; p = jl.lintasan(n, q); I = json.load(open(f'{s.f3}/{n}-{q}-J.json')); F = 1 / jl.FPS; out = []; ak = len(I) - 1
         for i, b in enumerate(I):
             if not b or b[0] >= 1536 or b[2] <= 0 or b[1] >= 1024 or b[3] <= 0: continue
+            if not waktu[0] <= (i + .5) * F < waktu[1]: continue
             X, Y, Z = jl.ke_layar(n, p((i + .5) * F))
             if bagian and not bagian(Z): continue
             g_ = lambda t: (lambda c: dict(x=round(float(c[0] - X), 2), y=round(float(c[1] - Y), 2), s=round(float(Z / c[2]), 4)))(jl.ke_layar(n, p(t))); t0, t1 = i * F, (i + 1) * F; K = [(0, dict(a=0))] if i else []
             K += [(round(t0 - .001, 3), dict(a=0, lengkung='lurus'))] if i else []; K += [(round(t0, 3), dict(**g_(t0), a=1, lengkung='lurus')), (round((t0 + t1) / 2, 3), dict(**g_((t0 + t1) / 2), a=1, lengkung='lurus')), (round(t1, 3), dict(**g_(t1), a=1, lengkung='lurus')), (round(t1 + .001, 3), dict(a=0, lengkung='lurus'))]
             out.append(Lp(f'{q}J{i}', 0, piv=(float(X), float(Y)), kunci=kt(*K)))
         return out
+    def letak3(s, k, q, t):
+        """letak pesawat q di halaman pada detik t: (x, y, jarak)"""
+        import jalur6 as jl
+        n = s.t3[k[:2]]; return jl.ke_layar(n, jl.lintasan(n, q)(t))
     def hidup(s, k, nama, laju=4., bolak=False):
         """lapisan berbingkai (air, kabut): bingkai 0 selalu di bawah"""
         l = s.benda3(k, nama); n = l.get('bingkai', 1); out = [Lp(nama, 0)]; U = [*range(n), *(range(n - 2, 0, -1) if bolak else ())]

@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Tujuh sisa temuan di 6.1, 6.4, dan 6.5 dibetulkan: jet tidak lagi bertumpuk, jet di 6.1 datang melengkung sebelum ditangkap cahaya, mulut Bayu dari samping menempel di garis wajahnya, dan lengan ibu Bayu terangkat dari balik selendang. Belum disetujui.
 - Pesawat di semua cutscene Fase 6 terbang di lintasan melengkung yang menerus: tiap bingkainya dirender ulang dari model 3D, hidungnya searah lintasan dan badannya miring ke arah belok (`manga/3d/alam/jalur6.py`). Sebelumnya satu gambar jet digeser lurus, jadi tampak diseret dan terpotong.
 - Gerak mulut di semua cutscene Fase 6 ditulis ulang: empat bentuk yang berganti selangkah demi selangkah menurut suku kata, merapat tegak lurus garis bibir di wajah yang miring, dan mulut yang digambar menganga tidak pernah lagi melompat menjadi garis. Sembilan sisa temuan pemeriksa juga dibetulkan. Belum disetujui.
 - Akhir "Siap" digerakkan, 3 menit: damar menutup, retak hijau, mata Bayu terlihat untuk pertama kali, sampai lampu dari pulau kecil membalas. Lima gambarnya dirapikan lewat kode: benang merah, kotak penerjemah, pipi tanpa coretan, topi Mateo, dan Amina dari gambar versi pertama (`manga/fase-6/banding-perbaikan-3.png`). Belum disetujui.
