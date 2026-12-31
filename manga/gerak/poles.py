@@ -21,6 +21,17 @@ def garis(a, P, w=NV, t=2., di=None):
     """garis di petak 2x2, hanya di atas gambar yang ada (di = daerahnya)"""
     h, wd = a.shape[:2]; k = 4; m = np.zeros((h // 2 * k + k, wd // 2 * k + k), np.uint8); cv2.polylines(m, [np.round(np.array(P, float) * k / 2 * 8).astype(np.int32)], False, 255, max(1, round(t * k / 2)), cv2.LINE_8, 3); m = cv2.resize(m, (wd // 2 + 1, h // 2 + 1), interpolation=cv2.INTER_AREA) > 100; m = m.repeat(2, 0).repeat(2, 1)[:h, :wd] & (a[..., 3] > 0); m = m & di if di is not None else m; b = a.copy(); b[m, :3] = w; return b
 def isi(a, q, w): b = a.copy(); m = poli(a[::2, ::2], [(x / 2, y / 2) for x, y in q]).repeat(2, 0).repeat(2, 1)[:a.shape[0], :a.shape[1]] & (a[..., 3] > 0); c = (np.add(*np.mgrid[0:a.shape[0], 0:a.shape[1]] // 2) % 2)[..., None] * 4; b[m, :3] = np.clip(np.array(w) + c, 0, 255).astype(np.uint8)[m]; return b
+def lengkung(P, n=40):
+    """titik-titik garis lengkung yang mulus lewat P"""
+    from scipy.interpolate import CubicSpline
+    P = np.array(P, float); s = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; return [tuple(q) for q in CubicSpline(s, P)(np.linspace(0, s[-1], n))]
+def salin(a, q, dx, dy, k=1.):
+    """daerah q disalin apa adanya dari tempat yang berjarak (dx, dy): bulu lengan, papan dinding. k = gelap terangnya"""
+    Y, X = np.nonzero(poli(a, q) & (a[..., 3] > 0)); b = a.copy(); b[Y, X, :3] = np.clip(a[np.clip(Y + dy, 0, a.shape[0] - 1), np.clip(X + dx, 0, a.shape[1] - 1), :3] * k, 0, 255).astype(np.uint8); return b
+def tajam(a, P, w=NV, t=2., di=None):
+    """garis seperti garis(), tetapi setajam titik gambarnya sendiri, untuk lapisan yang tidak berpetak 2x2"""
+    k = 4; m = np.zeros((a.shape[0] * k, a.shape[1] * k), np.uint8); cv2.polylines(m, [np.round(np.array(P, float) * k * 8).astype(np.int32)], False, 255, max(1, round(t * k)), cv2.LINE_8, 3); m = (cv2.resize(m, (a.shape[1], a.shape[0]), interpolation=cv2.INTER_AREA) > 110) & (a[..., 3] > 0); m = m & di if di is not None else m; b = a.copy(); b[m, :3] = w; return b
+def bidang(a, q, w): return tubuh(a, poli(a, q) & (a[..., 3] > 0), w)
 def pita(a, q, w=MERAH, lo=70., hi=420., tepi=((0, 1), (2, 3)), t=2.2):
     """pita lengan: segi empat q (atas kiri, atas kanan, bawah kanan, bawah kiri; boleh lebih, tepi menunjuk ruas yang jadi garis tepinya)"""
     m = poli(a, q); b = cat(a, m, w, lo, hi)
