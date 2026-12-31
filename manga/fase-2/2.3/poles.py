@@ -1,7 +1,8 @@
 """Perbaikan gambar misi 2.3 di atas lapisannya. Dijalankan manga/gerak/poles.py. Pita Bayu amber di lengan KIRI, pita Raka merah di lengan KANAN."""
 def a4b(a):
     """dinding di bekas lampu: papannya dari gambar lampu padam, lalu ambang pintunya diteruskan"""
-    p = lapisan('fase-2/2.3', 'A4-L-padam'); p = salin(p, [(236, 58), (246, 58), (250, 68), (255, 80), (255, 90), (236, 90)], 0, 34, .97); p = salin(p, [(220, 56), (240, 56), (240, 84), (220, 87)], -20, 3); p = salin(p, [(220, 80), (240, 77), (240, 92), (220, 95)], -18, 4); p = salin(p, [(230, 88), (240, 86), (240, 100), (230, 100)], 0, 14)
+    p = lapisan('fase-2/2.3', 'A4-L-padam'); asl = p.copy(); r = lambda y0, y1: asl[y0:y1, 240:254, :3].reshape(-1, 3).mean(0); k0 = r(92, 98) / r(126, 132); p = salin(p, [(236, 54), (247, 54), (250, 66), (254, 78), (254, 91), (236, 91)], 0, 34); m = poli(p, [(236, 54), (247, 54), (250, 66), (254, 78), (254, 91), (236, 91)]); Y = np.mgrid[0:p.shape[0], 0:p.shape[1]][0]; t = np.clip((Y - 52) / 38, 0, 1)[..., None]; p[m, :3] = np.clip(p[..., :3] * ((1 - t) * np.array((.60, .50, .56)) + t * k0), 0, 255).astype(np.uint8)[m]
+    p = salin(p, [(220, 56), (240, 56), (240, 84), (220, 87)], -20, 3); p = salin(p, [(220, 80), (240, 77), (240, 92), (220, 95)], -18, 4); p = salin(p, [(233, 88), (238, 87), (238, 97), (233, 97)], 0, 11)
     b = a.copy(); z = poli(a, [(196, 50), (270, 50), (270, 156), (196, 156)]); b[z] = p[z]; return b
 def kain(a):
     """syal utuhnya memakai rajutan kedua sobekannya: tusukan berbentuk V"""
