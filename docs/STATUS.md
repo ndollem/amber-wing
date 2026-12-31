@@ -91,6 +91,7 @@ Naskah keenam fase lengkap dan disetujui. Mode ngarai (T1) disetujui, tantangan 
 | 2026-12-29 | Teks narator Fase 5 dan 6 final sesudah periksa silang 40 temuan (`naskah/vo/FINAL-5-6.md`). Siap direkam |
 | 2026-12-29 | Orang di dalam kapal utama masih tidur sesudah Jantung hancur (temuan 21) |
 | 2026-12-29 | `6.1-07` sampai `6.1-13`, `6.3-06` sampai `6.3-10`, dan `6.4-10` pindah dari radio ke cutscene. Babak B dan C di 6.5 tidak bisa dilewati (`naskah/fase-6.md`) |
+| 2026-12-31 | Pembuka 6.0 versi 2: kokpit Cermin terlepas utuh, tiga ketukan di radio dan cincin kedua menuntun Bayu, regunya dipanggil lewat radio, dan Marsekal mendengar suara anaknya dari radio itu. Lima bagian direkam, sisanya tetap (`naskah/vo/6.0.md`) |
 
 ## Tantangan ngarai di misi cerita
 | Misi | Tantangan |

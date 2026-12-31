@@ -455,7 +455,7 @@ Cermin miring ke kiri. Ke kanan. Ke kiri.
 
 Pemain menekan tombol. Cermin tidak membalas dan tidak menghindar. Sesaat sebelum misil itu tiba, di balik visor keemasan, kepala itu mengangguk sedikit. Seperti seorang senior yang akhirnya kehabisan kata.
 
-Kapal itu jatuh berputar, sayapnya patah, menjauh ke arah bumi. Di belakangnya Jantung terbuka tanpa pelindung.
+Kapal itu jatuh berputar, sayapnya patah, menjauh ke arah bumi. Sesaat sebelum hancur, sebutir cahaya kecil terlepas darinya. Tidak disorot. Di belakangnya Jantung terbuka tanpa pelindung.
 
 **BAYU** `5.4-10` **[Jantung terbuka]** *(napasnya berat. Tidak ada kemenangan di dalamnya)*
 > Demi Raka.
@@ -514,7 +514,7 @@ Ia menyerahkan lampu itu kepada Sekar, dan menengadah. Semua orang menengadah. L
 
 Musik paling indah di game ini. Nama-nama naik perlahan di atas gambar-gambar bahagia: Mamá Rosa memasang satu kursi lagi di mejanya. Togar atau Kapten Laras menggendong anak-anak. Dua delegasi di tepi Sungai Nil berbagi teko. Hana membetulkan jam sakunya, dan jarumnya berjalan. Anak perempuan dengan toples ikan melepas ikannya ke laut biru.
 
-Di latar salah satu gambar, sebuah derek mengangkat bangkai Cermin dari laut ke geladak Meridian. Tidak disorot. Tidak dikomentari.
+Di latar salah satu gambar, sebuah derek mengangkat kokpit Cermin, sebutir cahaya keemasan, dari laut ke Meridian. Tidak disorot. Tidak dikomentari.
 
 Pemain boleh melewati kredit. Kalau dilewati, ia kembali ke layar judul yang sekarang **berlangit biru**, dan kejadian berikutnya terjadi di sana.
 
@@ -547,6 +547,7 @@ Teks naratornya final di `vo/5.1.md` sampai `vo/5.4.md` (2026-12-29).
 - 5.4 punya cutscene pembuka tambahan, hanya narator, sesudah 5.3 dan sebelum babak A.
 - Penutup 5.4 dimulai dengan duel Cermin yang diceritakan ulang (dua bagian), diputar **sesudah** pemain menekan tembakan terakhir. Tembakan itu sendiri tetap milik pemain.
 - Pembuka 5.1: perisai hanya digambar sebagai garis di layar, tanpa warna amber. Bahwa perisai itu warna langit baru terbuka di 5.4.
+- Kokpit Cermin terlepas sebelum kapalnya hancur (dipakai di 6.0). Di 5.4 cukup setitik cahaya, dan gambar yang sudah jadi tidak perlu diulang. Di kredit, yang diangkat derek hanya kokpitnya, bukan bangkai bersayap.
 - Kredit: Bayu duduk di ujung geladak yang sepi, lampu pesta terlihat jauh di belakangnya. Pestanya belum selesai, karena pembuka Fase 6 menyambung langsung.
 
 ---

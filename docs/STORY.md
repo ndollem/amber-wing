@@ -171,7 +171,7 @@ Naskah lengkap: `naskah/fase-6.md`. Kalau berbeda, naskah yang berlaku.
 
 Sembilan belas hari menuju semburan.
 
-Kokpit Cermin dibuka. Di dalamnya Raka, sekarat. *"Aku panggil kamu berbulan-bulan... Kenapa tidak pernah kamu jawab?"* Panggilannya memang sampai, tetapi disadap dan disembunyikan Direktorat. Marsekal Adiwangsa sudah mengenali gaya terbang anaknya sejak Uyuni, dan membiarkan Bayu menembaknya.
+Kokpit Cermin terlepas sebelum kapalnya hancur, jatuh dekat Meridian, dan disimpan di hanggar bawah atas perintah Marsekal. Tiga ketukan di derau radio dan sebuah cincin kedua membawa Bayu ke sana. Di dalamnya Raka, sekarat. *"Aku panggil kamu berbulan-bulan... Kenapa tidak pernah kamu jawab?"* Panggilannya memang sampai, tetapi disadap dan disembunyikan Direktorat. Marsekal Adiwangsa sudah mengenali gaya terbang anaknya sejak Uyuni, dan membiarkan Bayu menembaknya.
 
 Penghitung **"Musuh jatuh"** di HUD berubah menjadi **"Diselamatkan: 0"**. Misil damar kini membungkus sasaran. Bayu menembak pilot manusia untuk menyelamatkan mereka. Ia telah menjadi "alien"-nya.
 

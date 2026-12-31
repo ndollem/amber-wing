@@ -28,7 +28,11 @@ Yang tetap teks radio: `6.1-01` sampai `6.1-06`, `6.2-04` sampai `6.2-08`, `6.3-
 
 - **6.5 babak B dan C tidak bisa dilewati pemain**: delapan gerbang dan cincin terakhir. Narator diam di sana, dan siulan Cole, benih kelima, serta matinya mesin Pipit cuma ada di sana.
 - **Orang di dalam kapal utama masih tidur.** Kapal itu gelap tetapi utuh. Yang jatuh dari orbit di 6.4 pecahan **armada**, bukan kapal utama.
-- Cap RAHASIA ada di arsip radio Meridian, bukan di bangkai Cermin. Sekar mencocokkan sinyal bangkai itu dengan arsipnya.
+- **6.0 diperbarui 2026-12-31** (`vo/6.0.md`, versi 2, dengan daftar bagian yang baru, berubah, dan tetap). Yang ada di hanggar hanya **kokpit** Cermin, terlepas utuh, tanpa sayap. Model bangkai bersayap tidak dipakai di 6.0.
+- Cincin kedua di 6.0 itu pertanyaan yang sama dengan semua cincin lain, dan tidak boleh diterangkan sebagai penunjuk jalan. Hanya Bayu yang melihatnya.
+- Cahaya kokpit itu hampir padam **sebelum** dibuka. Luka Raka dari misil di 5.4. Bukan membuka kokpitnya yang mencelakainya.
+- Marsekal melarang kokpit itu dibuka karena ia tahu siapa pilotnya, mengira sudah terlambat, dan tidak sanggup melihatnya.
+- Cap RAHASIA ada di arsip radio Meridian, bukan di kokpit Cermin. Rekaman Uyuni ditandatangani Marsekal (4.3). Dari situlah Bayu tahu ia sudah tahu sejak Uyuni (`6.0-13`).
 - Pembuka 6.1 tidak memperlihatkan jumlah titik benih yang bisa dihitung. Bahwa satu titik ada di atas langit baru diketahui di 6.4.
 - 6.0, saat Cole mendengar 41.000: satu kilasan putih lembah Andes dari 4.6 di wajahnya, tanpa kalimat.
 - 6.3: Marsekal juga menceritakan lampu teras yang berkedip tiga kali. Karena itu seluruh lembah membalasnya di penutup.
@@ -39,13 +43,23 @@ Yang tetap teks radio: `6.1-01` sampai `6.1-06`, `6.2-04` sampai `6.2-08`, `6.3-
 
 *Cutscene besar, menyambung langsung dari kredit yang putus. Tidak ada tulisan judul fase. Boleh dimainkan sedikit: pemain sendiri yang membuka kokpitnya.*
 
+### Ujung geladak Meridian, matahari terbenam
+
+Menyambung dari kredit 5.4 tanpa jeda. Bayu masih di ujung geladak yang sepi. Matahari tenggelam, dan cincin di sekelilingnya ikut hilang di balik laut. Di belakangnya pesta masih ramai. Tidak ada yang melihat apa-apa.
+
+Ia menyambar radio untuk memberi tahu Sekar. Yang keluar cuma derau. Derau yang sama, yang selalu muncul setiap kali Cermin mendekat. Dan di dalamnya ada ketukan. Lemah. Tiga kali.
+
+Lalu sebuah cincin kedua, kecil, muncul di atas tangga gelap yang menuju hanggar bawah. Ia tidak mengecil. Ia cuma menunggu, seperti di depan Jantung. Bayu berlari mengikutinya.
+
 ### Hanggar bawah Meridian, malam
 
-Dari jauh masih terdengar musik pesta di geladak. Bangkai Cermin tergeletak di bawah satu lampu, air laut menetes dari sayapnya yang patah. Bayu masuk berlari, terengah, mau memberi tahu seseorang soal cincin itu. Ia berhenti.
+Dari jauh masih terdengar musik pesta. Cincin itu berhenti di bawah satu lampu, tepat di atas kokpit Cermin: sebutir damar bening sebesar mobil, tanpa sayap dan tanpa badan kapal. Kokpit itu terlepas utuh sesaat sebelum kapalnya hancur, dan jatuh ke laut dekat Meridian, seolah mengikuti Bayu pulang. Sore tadi derek mengangkatnya. Awak derek melapor kepada Marsekal, dan Marsekal menyuruhnya disimpan di sini. Kertas segel merah menempel di kacanya, dengan tanda tangannya: DILARANG DIBUKA.
 
-Dari dalam kokpit yang keemasan itu terdengar ketukan. Lemah. Tiga kali.
+Cahaya di dalamnya hampir padam. Dari sana terdengar ketukan itu lagi. Tiga kali.
 
-Pemain menekan. Tutup kokpit terbuka seperti kelopak. Di dalamnya sesosok badan memakai baju kaca toska, visor amber yang retak. Di lehernya separuh syal merah yang kusam. Bayu melihat pergelangan tangannya sendiri. Sobekannya cocok.
+Bayu memanggil regunya lewat radio: semuanya, ke hanggar bawah, sekarang. Radionya ia biarkan menyala. Tangannya di tepi tutup kokpit. Cincin itu memudar.
+
+Pemain menekan. Tutup kokpit terbuka seperti kelopak. Di dalamnya seseorang memakai baju kaca toska, visor amber yang retak. Di lehernya separuh syal merah yang kusam. Bayu melihat pergelangan tangannya sendiri. Sobekannya cocok.
 
 Tangannya gemetar saat mengangkat visor itu.
 
@@ -63,14 +77,14 @@ Raka. Lebih kurus, pucat, ada darah di sudut mulutnya. Matanya mencari-cari, lal
 >
 > *I couldn't hear. Raka, I couldn't hear anything, just static... // That was you? All this time, that was you?*
 
-Sekar di pintu, dua gelas di tangannya jatuh. Lalu ia berlari ke bangkai itu, menarik kabel, menyambungkannya ke layar. Rekaman panggilan. Ratusan. Semuanya ditandai cap merah yang sama: RAHASIA. Ia memutar satu. Derau itu tersibak, dan yang keluar suara Raka, jernih, tertawa: *"Karam, ini aku! Aku hidup! Jangan tembak dulu, ya, dengarkan!"*
+Sekar yang pertama datang. Di pintu, dua gelas dari pesta jatuh dari tangannya. Ia berlari ke kokpit itu, menarik kabel, dan mencocokkan sinyalnya dengan arsip radio Meridian. Semua panggilan itu ada di sana. Ratusan. Semuanya ditandai cap merah yang sama: RAHASIA. Di rekaman dari Uyuni ada tanda tangan Marsekal Adiwangsa. Ia memutar satu. Derau itu tersibak, dan yang keluar suara Raka, jernih, tertawa: *"Karam, ini aku! Aku hidup! Jangan tembak dulu, ya, dengarkan!"*
 
 **SEKAR** `6.0-03` *(tangannya di mulut)*
 > Kita yang menutup sinyalnya. Bukan mereka. Orang-orang kita sendiri.
 >
 > *We blocked the signal. It wasn't them. It was our own people.*
 
-Cole, Hana, dan Zainab sudah berdiri di belakang mereka. Tidak ada yang tahu sejak kapan.
+Cole, Hana, dan Zainab menyusul, dan sekarang sudah berdiri di belakang mereka. Tidak ada yang tahu sejak kapan.
 
 **RAKA** `6.0-04` *(memegang baju Bayu, tergesa, seperti orang yang mengejar kereta)*
 > Dengar, waktuku sedikit. Damar itu bukan senjata. Itu selimut. // Semua orang di dalamnya cuma tidur. Gilang tidur, Yu. Ibunya juga.
@@ -142,7 +156,9 @@ Di sudut layar, tulisan yang selalu ada di sana sejak awal game: **Musuh jatuh**
 
 Topi rajut Mateo jatuh dari tangan Cole. Zainab membalikkan badan dan berjalan keluar. Langkahnya teratur sampai ke pintu. Lalu ia berlari.
 
-Bunyi tongkat, cepat, tidak beraturan, tidak pernah kita dengar seperti itu. Marsekal Adiwangsa di ambang pintu, tanpa topi. Ia melihat meja itu, dan tongkatnya terlepas.
+Radio Bayu masih menyala sejak tadi. Jauh di atas, di anjungan, Marsekal mendengar suara yang selama ini ia sembunyikan. Suara anaknya. Kursinya kosong, masih berputar.
+
+Bunyi tongkat, cepat, tidak beraturan, tidak pernah kita dengar seperti itu. Marsekal Adiwangsa di ambang pintu, tanpa topi. Ia melihat siapa yang terbaring di kokpit itu, dan tongkatnya terlepas.
 
 **BAYU** `6.0-13` *(berdiri, dan suaranya kini bisa memecahkan kaca)*
 > Marsekal tahu! Sejak Uyuni Marsekal sudah tahu! // Marsekal suruh aku... "yang cepat". Itu ANAK Marsekal!

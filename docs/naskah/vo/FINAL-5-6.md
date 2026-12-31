@@ -8,7 +8,7 @@
 | `5.2.md` | Pembuka, penutup (1a **dan** 1b direkam) | 4 + 4 |
 | `5.3.md` | Pembuka | 9 |
 | `5.4.md` | Pembuka, penutup, kredit | 3 + 7 + 3 |
-| `6.0.md` | Pembuka "Cermin" | 21 |
+| `6.0.md` | Pembuka "Cermin", **versi 2 (2026-12-31)**. Yang direkam ulang ada di daftar di atas berkasnya | 25 |
 | `6.1.md` | Pembuka, tengah, penutup | 2 + 6 + 4 |
 | `6.2.md` | Pembuka, penutup | 3 + 5 |
 | `6.3.md` | Pembuka, tengah, penutup | 2 + 7 + 2 |
@@ -17,10 +17,10 @@
 | `6.5-akhir-siap.md` | Akhir "Siap" | 11 |
 | `6.5-akhir-penjaga.md` | Akhir "Penjaga" | 5 |
 
-125 bagian, kira-kira 41 menit per bahasa menurut perkiraan. Penomoran beberapa bagian bergeser dari versi usulan, jadi pakai berkas ini, bukan yang lama.
+129 bagian, kira-kira 42 menit per bahasa menurut perkiraan. Penomoran beberapa bagian bergeser dari versi usulan, jadi pakai berkas ini, bukan yang lama.
 
 ## Yang perlu diperhatikan saat merekam
-1. **14 bagian diperkirakan 28 sampai 37 detik.** Boleh dipecah di tanda jeda.
+1. **13 bagian diperkirakan 28 sampai 36 detik.** Boleh dipecah di tanda jeda.
 2. **Akhir "Siap" bagian 5:** diucapkan "Bayu", subtitle tetap "Baju". Teks rekamannya ada di bagian itu.
 3. **6.1 tengah bagian 4 dan 5:** "Baju" dibaca dengan huruf J.
 4. **6.0 bagian 10:** "Bu bir soru" diucapkan dalam bahasa Turki.

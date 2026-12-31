@@ -28,6 +28,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ### Cerita dan dokumen
 - Narator sekarang menyebut bahwa musuh sudah menunggu di Kano (penutup 3.4), dan Cole menghubungkan Jepang, Kano, dan Amazon (penutup 4.2). Sebelumnya kecurigaannya di 4.2 terdengar tanpa alasan. Dialog tidak berubah. Pembuka 6.1 dan 6.3 menyebut "Bayu dan kawan-kawannya", sama dengan rekamannya.
+- Pembuka 6.0 versi 2: Bayu sekarang punya alasan menemukan Raka (tiga ketukan di derau radio dan cincin kedua), regunya datang karena ia panggil, dan Marsekal karena mendengar suara anaknya di radio. Kokpit Cermin terlepas utuh sebelum kapalnya hancur. Dialog tidak berubah, dan hanya lima bagian narator yang perlu direkam.
 - Teks narator final Fase 5 dan 6 dalam dua bahasa, termasuk pembuka "Cermin" dan kedua akhir cerita (`docs/naskah/vo/`). Dibetulkan menurut periksa silang: 40 temuan. Duel terakhir dengan Cermin, pengakuan Marsekal, dan pertolongan pertama Bayu sekarang diceritakan, supaya ceritanya bisa diikuti tanpa memainkan misinya. Dialog tidak berubah; `6.1-07` sampai `6.1-13`, `6.3-06` sampai `6.3-10`, dan `6.4-10` pindah dari radio ke cutscene.
 - 4.6: armada Kolektor berkumpul di balik gunung, disebut di pembuka dan tampak di latar misi.
 - Catatan adegan 4.1 disesuaikan dengan Alap Damar versi A: satu inti di tengah, bukan di tempat mesin kanan.
