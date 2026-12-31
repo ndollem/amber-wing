@@ -219,11 +219,11 @@
     {
       "id": "6.0-tambahan",
       "jalan": "46e60b776e9788a5",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2026-12-31T19:10:08+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
-      "catatan": ""
+      "selesai": "2026-12-31T19:19:45+07:00",
+      "gambar_dibuat": 3,
+      "catatan": "Kokpit panel 5: Cole tanpa topi, versi 1 memakai topi."
     }
   ]
 }
