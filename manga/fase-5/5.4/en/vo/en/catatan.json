@@ -80,12 +80,12 @@
   "model": "gemini-3.8-flash-lite-tts",
   "suara": "voice_jumhcavhs7v1",
   "gaya": "Overwhelming joy. The quoted line laughs and cries. Then tender and amused. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
-  "teks": "On the deck, Sekar looked up. <short pause> \"Blue... Bayu, the sky's blue! I'd forgotten it looked like this!\" <short pause> All over the world, people came out of houses, out of caves, off of ships. <short pause> A child who remembered only an amber sky covered his eyes. Then peeked through his fingers.",
+  "teks": "On the deck, Sekar looked up. <short pause> \"Blue... Bayu, the sky's blue! I'd forgotten it looked like this!\" <short pause> All over the world, people came out of houses, out of caves, off of ships. <short pause> A child who remembered only an amber sky covered her eyes. Then peeked through her fingers.",
   "token_masuk": 81,
-  "token_audio": 542,
-  "usd": 0.003292,
-  "rekaman_ke": 1,
-  "usd_semua_rekaman": 0.003292
+  "token_audio": 534,
+  "usd": 0.003244,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.006536
  },
  "penutup-p05": {
   "model": "gemini-3.8-flash-lite-tts",

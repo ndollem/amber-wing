@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Misi 5.4 penutup versi Inggris: suara dan teks bagian anak yang mengintip direkam ulang ("her eyes"), diambil dari sesi audio.
 - Fase 5: 28 mulut yang bicara dibetulkan. Mulut tertutup sekarang mengikuti sudut mulut di gambar aslinya dan hampir datar, tidak lagi melengkung seperti huruf U; orang yang tertawa tidak menutup mulutnya, senyumnya cuma mengecil (`manga/fase-5/banding-mulut.png`). Aturan yang sama dipakai di Fase 6. Menunggu persetujuan.
 - Misi 4.5 penutup dengan sepatu kulit cokelat disetujui pemilik game dan siap dipasang.
 - Fase 5: enam sisa dibetulkan. Lengan Zainab melambai sebagai satu potongan, lukisan Sekar digambar ulang bergaya piksel dengan topi yang benar-benar terbalik, lengan baju Mayor Wulan utuh, wajah Bayu tidak dobel di tepi panel, batu air terjun duduk di bibir tebing, dan garis lepas di bahu Marsekal hilang (`manga/fase-5/banding-6.png`). Belum disetujui.
