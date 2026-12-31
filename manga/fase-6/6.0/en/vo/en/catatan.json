@@ -68,13 +68,13 @@
  "pembuka-p05a": {
   "model": "gemini-3.8-flash-lite-tts",
   "suara": "voice_jumhcavhs7v1",
-  "gaya": "Startled, then quick and tense, hands working fast. The single words land hard. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
-  "teks": "In the doorway, two glasses fell and broke. Sekar. <short pause> She ran a cable from the wreck, and matched its signal against the Meridian's radio archive. <short pause> Every call was there. Hundreds of them. Stamped in red. Classified.",
-  "token_masuk": 58,
-  "token_audio": 346,
-  "usd": 0.002105,
-  "rekaman_ke": 1,
-  "usd_semua_rekaman": 0.002105
+  "gaya": "Startled, then quick and tense, hands working fast. The last sentence is said flatly, like a door closing. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sekar was the first to come. Two glasses fell from her hands, and broke. <short pause> She ran a cable from the cockpit, and matched its signal against the Meridian's radio archive. <short pause> Every call was there. Hundreds of them. Stamped in red. Classified. <short pause> On the recording from Uyuni was Marshal Adiwangsa's signature.",
+  "token_masuk": 84,
+  "token_audio": 535,
+  "usd": 0.003252,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.005357
  },
  "pembuka-p05b": {
   "model": "gemini-3.8-flash-lite-tts",
@@ -273,5 +273,49 @@
   "usd": 0.001817,
   "rekaman_ke": 1,
   "usd_semua_rekaman": 0.001817
+ },
+ "pembuka-p01a": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Urgent and short of breath, chilled. Then still, listening. The last sentences are hushed but voiced and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The sun went down, and the ring around it sank into the sea. Only Bayu had seen it. <short pause> Behind him, people were still celebrating. <short pause> Bayu grabbed his radio. He had to tell Sekar. <short pause> But all he heard was static. The same static that came whenever the Mirror was near. <long pause> And inside it, a knocking. Weak. Three times.",
+  "token_masuk": 90,
+  "token_audio": 597,
+  "usd": 0.003627,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003627
+ },
+ "pembuka-p01b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Running, breath by breath, hushed and tense. The last sentences stop dead, quiet and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Then a second ring appeared, above the dark stairway. Small. As if it were waiting. <short pause> Bayu ran down after it, all the way to the lower hangar. <short pause> There, under a single lamp, the ring stopped. Right above the cockpit of the Mirror.",
+  "token_masuk": 62,
+  "token_audio": 449,
+  "usd": 0.002725,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002725
+ },
+ "pembuka-p01c": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quick, plain facts with no pause for breath, urgency rising. The last sentences are short and decisive. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The cockpit had broken free before the ship was destroyed, and followed Bayu home. That afternoon, a crane had lifted it from the sea. <short pause> Marshal Adiwangsa had forbidden anyone to open it. <short pause> But the light inside was almost gone. And the knocking was coming from there. <long pause> Bayu called his squad over the radio. Everyone, to the lower hangar. Now. <short pause> He left the radio on.",
+  "token_masuk": 97,
+  "token_audio": 514,
+  "usd": 0.003132,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003132
+ },
+ "pembuka-p14b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Quiet and exact, each sentence one step closer. The last words are very low and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Bayu's radio had been on the whole time. <short pause> Far above, on the bridge, Marshal Adiwangsa heard a voice. A voice he had kept hidden all this while. <long pause> His son's.",
+  "token_masuk": 51,
+  "token_audio": 345,
+  "usd": 0.002096,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002096
  }
 }

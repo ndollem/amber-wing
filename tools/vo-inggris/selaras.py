@@ -32,7 +32,7 @@ U|={'soru':(['S AO R UW','S OW R UW'],['S AO R AH']),'sorun':(['S AO R UW N','S 
 'kebayas':(['K EH B AA Y AH Z','K AH B AA Y AH Z'],[]),'auroras':(['AO R AO R AH Z','ER AO R AH Z'],[]),'wingtip':(['W IH NG T IH P'],[]),'ys':(['W AY Z'],[]),"directorate's":(['D ER EH K T ER AH T S','D IH R EH K T ER AH T S'],[]),
 "solheim's":(['S OW L HH AY M Z','S AO L HH AY M Z'],[]),"pipit's":(['P IY P IY T S','P IY P IH T S'],['P IH P IH T S']),"amina's":(['AA M IY N AH Z','AH M IY N AH Z'],[])}
 import os
-for w in ('leyla','rosa'): U[w+"'s"]=tuple([p+' Z' for p in x] for x in U[w])
+for w in ('leyla','rosa','adiwangsa'): U[w+"'s"]=tuple([p+' Z' for p in x] for x in U[w])
 for w in ('zainab','cole','hana','mateo'): U[w+"'s"]=tuple([p+' Z' for p in x] for x in U[w])
 for w in ('bayu','raka','karam','gilang','sekar','wulan','togar'): U[w+"'s"]=tuple([p+' Z' for p in x] for x in U[w])
 for w,p in {'gaped':'G EY P T','hummed':'HH AH M D',"graduate's":'G R AE JH UW AH T S','squatted':'S K W AA T IH D','salar':'S AH L AA R','clifftop':'K L IH F T AA P',"core's":'K AO R Z','handprint':'HH AE N D P R IH N T','squinted':'S K W IH N T IH D','granary':'G R EY N ER IY',"granary's":'G R EY N ER IY Z'}.items(): U[w]=([p],[])

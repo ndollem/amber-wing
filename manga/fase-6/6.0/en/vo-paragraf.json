@@ -1,34 +1,106 @@
 {
  "potongan": [
   {
-   "berkas": "pembuka-p01",
-   "bagian": "1",
+   "berkas": "pembuka-p01a",
+   "bagian": "1a",
    "cutscene": "pembuka",
    "panel": [
-    "B1"
+    "B1a"
    ],
-   "judul": "Tiga ketukan",
-   "emosi": "terengah, lalu berhenti",
-   "gaya": "Breathless and hurried, then a sudden stop. The last sentences are hushed but clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
-   "teks": "That night, up on the deck, people were still celebrating. <short pause> Bayu ran down to the lower hangar. He had to tell someone about the ring around the sun. <short pause> Then he stopped. Under a single lamp lay the wreck of the Mirror, just lifted from the sea. <long pause> From inside came a knocking. Weak. Three times.",
-   "jeda_sesudah": 1.5,
-   "kira_kira_detik": 26,
+   "judul": "Derau",
+   "emosi": "terengah, lalu menyimak",
+   "gaya": "Urgent and short of breath, chilled. Then still, listening. The last sentences are hushed but voiced and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "The sun went down, and the ring around it sank into the sea. Only Bayu had seen it. <short pause> Behind him, people were still celebrating. <short pause> Bayu grabbed his radio. He had to tell Sekar. <short pause> But all he heard was static. The same static that came whenever the Mirror was near. <long pause> And inside it, a knocking. Weak. Three times.",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 27,
    "baris": [
     {
-     "id": "Malam itu, di geladak, orang-orang masih berpesta.",
-     "en": "That night, up on the deck, people were still celebrating."
+     "id": "Matahari tenggelam, dan cincin yang mengelilinginya ikut hilang di balik laut. Cuma Bayu yang melihatnya.",
+     "en": "The sun went down, and the ring around it sank into the sea. Only Bayu had seen it."
     },
     {
-     "id": "Bayu berlari turun ke hanggar bawah. Ia harus memberi tahu seseorang soal cincin di matahari itu.",
-     "en": "Bayu ran down to the lower hangar. He had to tell someone about the ring around the sun."
+     "id": "Di belakangnya, orang-orang masih berpesta.",
+     "en": "Behind him, people were still celebrating."
     },
     {
-     "id": "Lalu ia berhenti. Di bawah satu lampu tergeletak bangkai Cermin, yang baru diangkat dari laut.",
-     "en": "Then he stopped. Under a single lamp lay the wreck of the Mirror, just lifted from the sea."
+     "id": "Bayu menyambar radio. Ia harus memberi tahu Sekar.",
+     "en": "Bayu grabbed his radio. He had to tell Sekar."
     },
     {
-     "id": "Dari dalamnya, terdengar ketukan. Lemah. Tiga kali.",
-     "en": "From inside came a knocking. Weak. Three times."
+     "id": "Tapi yang terdengar cuma derau. Derau yang selalu muncul setiap kali Cermin mendekat.",
+     "en": "But all he heard was static. The same static that came whenever the Mirror was near."
+    },
+    {
+     "id": "Dan di dalamnya, ketukan. Lemah. Tiga kali.",
+     "en": "And inside it, a knocking. Weak. Three times."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p01b",
+   "bagian": "1b",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1b"
+   ],
+   "judul": "Cincin kedua",
+   "emosi": "berlari, lalu berhenti",
+   "gaya": "Running, breath by breath, hushed and tense. The last sentences stop dead, quiet and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Then a second ring appeared, above the dark stairway. Small. As if it were waiting. <short pause> Bayu ran down after it, all the way to the lower hangar. <short pause> There, under a single lamp, the ring stopped. Right above the cockpit of the Mirror.",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 19,
+   "baris": [
+    {
+     "id": "Lalu muncul cincin kedua, di atas tangga yang gelap. Kecil. Seperti menunggu.",
+     "en": "Then a second ring appeared, above the dark stairway. Small. As if it were waiting."
+    },
+    {
+     "id": "Bayu berlari turun mengikutinya, sampai ke hanggar bawah.",
+     "en": "Bayu ran down after it, all the way to the lower hangar."
+    },
+    {
+     "id": "Di sana, di bawah satu lampu, cincin itu berhenti. Tepat di atas kokpit Cermin.",
+     "en": "There, under a single lamp, the ring stopped. Right above the cockpit of the Mirror."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p01c",
+   "bagian": "1c",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1c"
+   ],
+   "judul": "Jangan dibuka",
+   "emosi": "fakta cepat, waktu habis",
+   "gaya": "Quick, plain facts with no pause for breath, urgency rising. The last sentences are short and decisive. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "The cockpit had broken free before the ship was destroyed, and followed Bayu home. That afternoon, a crane had lifted it from the sea. <short pause> Marshal Adiwangsa had forbidden anyone to open it. <short pause> But the light inside was almost gone. And the knocking was coming from there. <long pause> Bayu called his squad over the radio. Everyone, to the lower hangar. Now. <short pause> He left the radio on.",
+   "jeda_sesudah": 1.5,
+   "kira_kira_detik": 27,
+   "baris": [
+    {
+     "id": "Kokpit itu terlepas sebelum kapalnya hancur, dan mengikuti Bayu pulang.",
+     "en": "The cockpit had broken free before the ship was destroyed, and followed Bayu home."
+    },
+    {
+     "id": "Sore tadi, derek mengangkatnya dari laut.",
+     "en": "That afternoon, a crane had lifted it from the sea."
+    },
+    {
+     "id": "Marsekal Adiwangsa melarang siapa pun membukanya.",
+     "en": "Marshal Adiwangsa had forbidden anyone to open it."
+    },
+    {
+     "id": "Tapi cahaya di dalamnya hampir padam. Dan ketukan itu datang dari sana.",
+     "en": "But the light inside was almost gone. And the knocking was coming from there."
+    },
+    {
+     "id": "Bayu memanggil regunya lewat radio. Semuanya, ke hanggar bawah. Sekarang.",
+     "en": "Bayu called his squad over the radio. Everyone, to the lower hangar. Now."
+    },
+    {
+     "id": "Radionya ia biarkan menyala.",
+     "en": "He left the radio on."
     }
    ]
   },
@@ -138,45 +210,49 @@
   },
   {
    "berkas": "pembuka-p05a",
-   "bagian": "5",
+   "bagian": "5a",
    "cutscene": "pembuka",
    "panel": [
     "B5a"
    ],
    "judul": "Rahasia",
-   "emosi": "tergesa",
-   "gaya": "Startled, then quick and tense, hands working fast. The single words land hard. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
-   "teks": "In the doorway, two glasses fell and broke. Sekar. <short pause> She ran a cable from the wreck, and matched its signal against the Meridian's radio archive. <short pause> Every call was there. Hundreds of them. Stamped in red. Classified.",
+   "emosi": "tergesa, lalu dingin",
+   "gaya": "Startled, then quick and tense, hands working fast. The last sentence is said flatly, like a door closing. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Sekar was the first to come. Two glasses fell from her hands, and broke. <short pause> She ran a cable from the cockpit, and matched its signal against the Meridian's radio archive. <short pause> Every call was there. Hundreds of them. Stamped in red. Classified. <short pause> On the recording from Uyuni was Marshal Adiwangsa's signature.",
    "jeda_sesudah": 0.8,
-   "kira_kira_detik": 17,
+   "kira_kira_detik": 24,
    "baris": [
     {
-     "id": "Di ambang pintu, dua gelas jatuh dan pecah. Sekar.",
-     "en": "In the doorway, two glasses fell and broke. Sekar."
+     "id": "Sekar yang pertama datang. Dua gelas jatuh dari tangannya, dan pecah.",
+     "en": "Sekar was the first to come. Two glasses fell from her hands, and broke."
     },
     {
-     "id": "Ia menarik kabel dari bangkai itu, dan mencocokkan sinyalnya dengan arsip radio Meridian.",
-     "en": "She ran a cable from the wreck, and matched its signal against the Meridian's radio archive."
+     "id": "Ia menarik kabel dari kokpit itu, dan mencocokkan sinyalnya dengan arsip radio Meridian.",
+     "en": "She ran a cable from the cockpit, and matched its signal against the Meridian's radio archive."
     },
     {
      "id": "Semua panggilan itu ada di sana. Ratusan. Dicap merah. Rahasia.",
      "en": "Every call was there. Hundreds of them. Stamped in red. Classified."
+    },
+    {
+     "id": "Di rekaman dari Uyuni, ada tanda tangan Marsekal Adiwangsa.",
+     "en": "On the recording from Uyuni was Marshal Adiwangsa's signature."
     }
    ]
   },
   {
    "berkas": "pembuka-p05b",
-   "bagian": "5",
+   "bagian": "5b",
    "cutscene": "pembuka",
    "panel": [
     "B5b"
    ],
-   "judul": "Rahasia",
+   "judul": "Dengarkan",
    "emosi": "suara Raka, lalu ngeri",
    "gaya": "Tense. The first quoted line is bright, urgent and alive. The last one is horrified and low. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
    "teks": "She played one. The static parted, and there was Raka's voice. <short pause> \"Karam, it's me! I'm alive! Don't shoot, okay? Just listen!\" <long pause> Sekar covered her mouth. <short pause> \"We blocked the signal. It wasn't them. It was our own people.\"",
    "jeda_sesudah": 1.2,
-   "kira_kira_detik": 19,
+   "kira_kira_detik": 18,
    "baris": [
     {
      "id": "Ia memutar satu. Derau itu tersibak, dan terdengar suara Raka.",
@@ -549,6 +625,38 @@
     {
      "id": "Lalu ia berlari.",
      "en": "Then she ran."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p14b",
+   "bagian": "14b",
+   "cutscene": "pembuka",
+   "panel": [
+    "B14b"
+   ],
+   "judul": "Suara di radio",
+   "emosi": "mendekat selangkah demi selangkah",
+   "gaya": "Quiet and exact, each sentence one step closer. The last words are very low and clear. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu's radio had been on the whole time. <short pause> Far above, on the bridge, Marshal Adiwangsa heard a voice. A voice he had kept hidden all this while. <long pause> His son's.",
+   "jeda_sesudah": 1.2,
+   "kira_kira_detik": 14,
+   "baris": [
+    {
+     "id": "Radio Bayu masih menyala sejak tadi.",
+     "en": "Bayu's radio had been on the whole time."
+    },
+    {
+     "id": "Jauh di atas, di anjungan, Marsekal Adiwangsa mendengar sebuah suara.",
+     "en": "Far above, on the bridge, Marshal Adiwangsa heard a voice."
+    },
+    {
+     "id": "Suara yang selama ini ia sembunyikan.",
+     "en": "A voice he had kept hidden all this while."
+    },
+    {
+     "id": "Suara anaknya.",
+     "en": "His son's."
     }
    ]
   },
