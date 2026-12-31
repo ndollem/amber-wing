@@ -80,6 +80,9 @@ def isi_garis(a, g, boleh, tegak=False, maks=70):
             if not ki and not ka: c[y, x0:x1] = c[y - 1, x0:x1]; continue
             i = np.arange(n); pp = lambda d, L: np.where(d % (2 * L) < L, d % (2 * L), 2 * L - 1 - d % (2 * L)); w = np.clip((i + .5) / n, 0, 1); w = np.clip((w - .5) * 2.2 + .5, 0, 1); k = (r.random(n) < w) if ki and ka else np.full(n, not ki); L = a[y, x0 - 1 - pp(i, max(ki, 1))] if ki else 0; R = a[y, np.minimum(x1 + pp(n - 1 - i, max(ka, 1)), a.shape[1] - 1)] if ka else 0; c[y, x0:x1] = np.where(k[:, None], R, L)
     return c
+def ratakan(c, g, panel, s=46):
+    """warna dasar isian g disamakan dengan sekelilingnya, bintik dan garisnya tetap: tidak ada bercak gelap atau terang di bekas benda"""
+    f = c.astype(np.float32); gl = lambda a: cv2.GaussianBlur(a.astype(np.float32), (0, 0), s); luar = (panel & ~lp.gemuk(g, 3)).astype(np.float32); w = gl(luar); dasar = np.stack([gl(f[..., i] * luar) for i in range(3)], 2) / np.maximum(w, 1e-4)[..., None]; dl = g.astype(np.float32); kini = np.stack([gl(f[..., i] * dl) for i in range(3)], 2) / np.maximum(gl(dl), 1e-4)[..., None]; b = c.copy(); b[g] = np.clip(f + dasar - kini, 0, 255).astype(np.uint8)[g]; return b
 def topeng(asli, panel, q, o):
     """bentuk satu benda di dalam garis kasar q. cara: 'terang' = benda terang di ruang gelap; 'beda' = berbeda dari warna dasar o['dasar'] (atau tengah dari tepinya); 'poli' = garisnya sendiri; selain itu tepinya dicari dari gambar"""
     p = P_(*q) & panel; f = asli.astype(int); cara = o.get('cara')

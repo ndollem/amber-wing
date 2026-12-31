@@ -63,3 +63,6 @@ Berkas `.txt` di folder misi sama dengan commit 113b14e3 di `claude/antrean-cx-l
 - `manga/fase-6/perbaiki6.py` membuat halaman `-gabungan` dari gambar CX. Bingkai 3D: `KERJA3D=<folder kerja> python3 manga/3d/alam/adegan6.py --penuh`. Gerak: `python3 manga/fase-6/6.N/gerak.py <folder bingkai>`.
 - Kilasan memakai halaman misi lama lewat kode `L1`, `L2`, dan seterusnya. Tulisan di manifes memakai huruf Caveat (`manga/3d/huruf`, lisensi terbuka).
 - Status: 6.0 sampai 6.3 digerakkan, menunggu persetujuan. 6.4 dan 6.5 menunggu gambar CX.
+
+## Benda utuh (Fase 6)
+Benda yang berpindah selalu dipotong utuh sebagai lapisan sendiri (`Lapis((nama, poligon, dict(...)))`) dan latarnya diisi; `BD` hanya untuk gerak kecil di tempat seperti napas dan kain. Pilihan isian: `isi='baris'` atau `'kolom'` (pantulan dari samping atau atas-bawah), `polos=1` dengan `donor` (tekstur rata), `habis`/`sapu` (seluruh daerahnya dibersihkan), `sambung` (bagian yang diteruskan ke luar panel), dan `ratakan()` untuk menyamakan warna dasarnya. `cara='terang'` atau `'beda'` memotong benda terang di ruang gelap. Mulut bergerak sampai kalimatnya habis kalau `Lima.longgar = True`.

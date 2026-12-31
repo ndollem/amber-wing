@@ -5,6 +5,8 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Misi 6.5 digerakkan: pembuka, babak berpamitan, dan akhir "Penjaga". Nama SAJAP NUSANTARA kembali di badan Pipit, delapan gerbang misi pertama terlihat dari laut, dan cincin di sekeliling anak dari dunia lain berhenti dan menunggu; tombol "Siap?" sesudahnya milik game. Akhir "Siap" menunggu tiga halaman gambarnya. Belum disetujui.
+- Misi 6.4 digerakkan: pembuka dan penutup. Tiga benang emas tumbuh dari es sampai bertemu di puncak langit, dan titik itu berkedip tiga kali. Belum disetujui.
 - Temuan pemeriksaan 6.0 sampai 6.3 dibetulkan (46 hal). Sebab utamanya benda ditarik bersama latarnya; sekarang topi, gelas, kelopak kokpit, tangan, kunci inggris, dan benih dipotong utuh sebagai lapisan sendiri dan latarnya diisi bersih. Mulut bergerak sampai kalimatnya habis, lampu betul-betul padam, badai pasir menutup lalu menipis di Kano, dan jendela yang berkedip di 6.3 milik rumah di lembah. Belum disetujui.
 - Fase 5 lengkap: kesembilan cutscene disetujui pemilik game dan siap dipasang, termasuk suara Inggris baru di 5.4 penutup. Empat mulut terakhir dibetulkan: mulut kecil tidak lagi jadi gumpalan hitam saat setengah terbuka, dan Mayor Wulan tersenyum tipis di 5.4 (`manga/fase-5/banding-mulut-2.png`).
 - Misi 6.3 digerakkan: pembuka, tengah, dan penutup. Suara yang menjawab muncul sebagai titik cahaya di bumi, dan jendela di lembah berkedip tiga kali seperti lampu teras Raka. Belum disetujui.
