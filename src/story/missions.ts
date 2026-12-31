@@ -20,7 +20,7 @@ import { load as loadM44 } from './m44/main'
 import { load as loadM45 } from './m45/main'
 import { load as loadM46 } from './m46/main'
 import { load as loadUji } from './m33/uji'
-import { DI_FASE3, FASE_INI } from '../halaman'
+import { faseDiSini } from '../halaman'
 import { load as loadM51 } from './m51/main'
 import { load as loadM52 } from './m52/main'
 import { load as loadM53 } from './m53/main'
@@ -41,7 +41,7 @@ export interface Sektor34 { n: number; x: number; z: number; siapa: string; goso
 export interface MissionHost {
   signal: AbortSignal; radio: Radio
   /** adegan panel di tengah misi. ready = halamannya sudah ada; play menghentikan permainan, memutarnya, lalu melanjutkan. Hasil play false = gagal diputar, pakai pengganti */
-  scene: { ready(id: string): boolean; /** muat bahannya lebih dulu */ warm(id: string, /** sebentar lagi diputar */ soon?: boolean): void; play(id: string): Promise<boolean>; /** baris radio ini sudah diucapkan di adegan itu */ says(id: string, code: Code): boolean }
+  scene: { ready(id: string): boolean; /** halaman manganya ada */ manga(id: string): boolean; /** muat bahannya lebih dulu */ warm(id: string, /** sebentar lagi diputar */ soon?: boolean): void; play(id: string): Promise<boolean>; /** baris radio ini sudah diucapkan di adegan itu */ says(id: string, code: Code): boolean }
   win(o: Outcome): void
   /** babak ke-n (mulai 0) dicapai: lain kali bisa dimulai dari sana */
   part(n: number): void
@@ -78,8 +78,8 @@ export const UJI: Mission[] = [{ id: '3.3-uji', load: loadUji, uji: { adegan: [{
 /** misi pertama yang belum tamat */
 export const nextMission = () => MISSIONS.find(m => m.load && diSini(m.id) && !progress(m.id)) ?? null
 export const phaseOf = (id: MissionId) => id[0] as '1' | '2' | '3' | '4' | '5'
-/** misi ini dimainkan di halaman ini. Halaman Fase 3 juga memuat Fase 4 selama cutscene-nya masih muat */
-export const diSini = (id: MissionId) => FASE_INI === '5' ? phaseOf(id) === '5' : !DI_FASE3 || '34'.includes(phaseOf(id))
+/** misi ini dimainkan di halaman ini */
+export const diSini = (id: MissionId) => faseDiSini(phaseOf(id))
 /** masa uji: semua misi bisa dibuka tanpa menamatkan misi sebelumnya. Kembalikan ke false sebelum rilis */
 export const OPEN_ALL = true
 /** adegan yang menyusul pembuka sebelum terbang, berurutan. 3.1: pilotnya dikenalkan di pembuka, lalu close-up jet mereka, lalu tenda pengarahan. 3.3: close-up Alap Mk II tepat sebelum terbang */

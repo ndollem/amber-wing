@@ -9,7 +9,7 @@ import { wrap } from '../tempur'
 import { BIBIR, CELAH, DEBU, MULAI, PANTAI, S1, S2, S3, at, half, locate } from './gurun'
 
 const FRAME = { ...PIPIT, cruise: 112, burner: 158, turn: 1, margin: 16, floor: 8, brave: 0, climb: 0.2, ceiling: 260 }
-export const BESAR = 1.55, SAYAP = 11, RENDAH = 27
+export const BESAR = 1.55, SAYAP = 11, /** jarak pengejar dari batu di bawahnya (m) */ AMAN = 22
 export type Siapa = 'cole' | 'mateo' | 'zainab'
 export type Fase = 'keluar' | 'debu' | 'celah' | 'bensin' | 'salam' | 'selesai' | 'gagal'
 export interface Pengejar { siapa: Siapa; pos: THREE.Vector3; vel: THREE.Vector3; yaw: number; bank: number; pergi: number; /** jarak di belakang */ jarak: number }
@@ -33,7 +33,7 @@ export class Lari {
   /** pengejar yang sedang menembak */ get utama() { return this.kejar[this.phase === 'debu' || this.phase === 'keluar' ? 2 : this.phase === 'celah' ? 1 : 0] }
   get petak() { return DEBU.find(d => d.s > this.s - 30) } get gerbang() { return CELAH.find(c => c.s > this.s - 10) }
   reset(level = this.level, from = 0) {
-    this.level = level; this.checkpoint = from; if (!from) { this.time = this.kena = this.elak = 0; this.gores = false } this.phase = (['keluar', 'debu', 'celah', 'bensin'] as Fase[])[from]; this.t = this.hits = this.safe = this.keN = this.debu = this.celah = this.terlihat = this.langkah = this.langkahT = this.benturT = 0; this.bensin = 1; this.dibalas = false; this.nada = true; this.misil = null; this.next = from ? 5 : 10.5; this.lewat.clear(); this.told.clear(); this.m.reset()
+    this.level = level; this.checkpoint = from; if (!from) { this.time = this.kena = this.elak = 0; this.gores = false } this.phase = (['keluar', 'debu', 'celah', 'bensin'] as Fase[])[from]; this.t = this.hits = this.safe = this.keN = this.debu = this.celah = this.terlihat = this.langkah = this.langkahT = this.benturT = 0; this.bensin = 1; this.dibalas = false; this.nada = true; this.misil = null; this.next = from ? 5 : 12.4; this.lewat.clear(); this.told.clear(); this.m.reset()
     const f = (this.f = new Flight({ ...FRAME })), s = DARI[from], p = at(s); f.slot = f.sheer = true; f.pos.set(p.x, 44, p.z); f.yaw = this.road = p.yaw; this.s = s; this.lat = 0; this.kejar.forEach((k, i) => { k.pergi = i > 2 - Math.max(0, from - 1) && from > 1 ? 99 : -1; k.jarak = 170 + 60 * i; const q = at(s - k.jarak, (i - 1) * 40); k.pos.set(q.x, 90, q.z); k.yaw = q.yaw; k.bank = 0; k.vel.set(-Math.sin(q.yaw) * 112, 0, -Math.cos(q.yaw) * 112) })
   }
   rolled() { const n = this.misil; if (!n?.live) return; if (this.now) { n.live = false; n.t = 0; this.elak++; this.next = this.tune.antar; if (this.phase === 'bensin') this.bensin = Math.max(0, this.bensin - this.tune.kuras); this.on.elak?.() } }
@@ -41,7 +41,7 @@ export class Lari {
   step(dt: number, inp: Input) {
     const { f } = this; this.t += dt; if (this.phase !== 'gagal' && this.phase !== 'selesai') this.time += dt; this.safe = Math.max(0, this.safe - dt); this.benturT = Math.max(0, this.benturT - dt); const bebas = this.terbang, salam = this.phase === 'salam'
     const nyala = this.m.step(dt, bebas && inp.burner, this.tune.panas, f); f.step(dt, bebas ? { ...inp, burner: nyala } : { ...inp, x: salam ? inp.x * 0.5 : 0, y: clamp((f.pos.y - 70) / 60, -0.5, 0.5), burner: false })
-    const q = locate(f.pos.x, f.pos.z, this.s, 12); this.s = q.s; this.lat = q.lat; this.road = q.yaw; if (bebas && this.tune.tuntun) { const p = at(this.s + 150), e = wrap(Math.atan2(-(p.x - f.pos.x), -(p.z - f.pos.z)) - f.yaw); f.yaw += clamp(e, -0.5, 0.5) * dt * this.tune.tuntun * (1 - 0.8 * Math.abs(inp.x)) } if (!bebas) f.yaw += clamp(wrap(this.road - f.yaw), -1, 1) * dt * 0.8
+    const q = locate(f.pos.x, f.pos.z, this.s, 12); this.s = q.s; this.lat = q.lat; this.road = q.yaw; if (bebas && this.tune.tuntun) { const p = at(this.s + 150), e = wrap(Math.atan2(-(p.x - f.pos.x), -(p.z - f.pos.z)) - f.yaw); f.yaw += clamp(e, -0.5, 0.5) * dt * this.tune.tuntun * (this.phase === 'bensin' ? 0.3 : 1) * (1 - 0.8 * Math.abs(inp.x)) } if (!bebas) f.yaw += clamp(wrap(this.road - f.yaw), -1, 1) * dt * 0.8
     this.dinding(dt); this.kawanan(dt); this.tembak(dt); if (!bebas) { if (salam) this.salam(dt); return }
     // di atas bibir ngarai lampu sorot dan radar mereka langsung menemukannya
     this.terlihat = f.pos.y > BIBIR && this.s < PANTAI - 900 ? this.terlihat + dt : Math.max(0, this.terlihat - dt * 2); if (this.terlihat > 0.6 && this.once(`atas${Math.floor(this.time / 8)}`)) this.on.terlihat?.(); if (this.terlihat > 2.4) { this.terlihat = 1; this.pukul() }
@@ -74,13 +74,19 @@ export class Lari {
   private dinding(dt: number) {
     const { f } = this, p = f.pos, rx = Math.cos(f.yaw), rz = -Math.sin(f.yaw), T = this.tune; let push = 0; if (T.guard) for (const k of [-1, 1]) for (const d of [14, 22, 31]) if (heightAt(p.x + rx * d * k, p.z + rz * d * k) > p.y - 2) { const m = T.guard * 1.3 * (1.3 - d / 36) * dt; p.x -= rx * k * m; p.z -= rz * k * m; break }
     for (const k of [-1, 1]) if (heightAt(p.x + rx * SAYAP * k, p.z + rz * SAYAP * k) > p.y - 2) push -= k; if (!push && heightAt(p.x - Math.sin(f.yaw) * 15, p.z - Math.cos(f.yaw) * 15) > p.y - 1) push = this.lat > (this.gerbang && Math.abs(this.gerbang.s - this.s) < 60 ? this.gerbang.lat : 0) ? -1 : 1
-    const h = half(this.s) + 40; if (Math.abs(this.lat) > h && this.s < PANTAI - 900) push = -Math.sign(this.lat); if (!push) return; const m = 95 * dt * push; p.x += rx * m; p.z += rz * m; f.yaw -= push * 1.2 * dt; if (!this.benturT && this.terbang) { this.benturT = 1.2; f.speed *= 0.82; this.next = Math.min(this.next, 1.5); this.on.bentur?.() }
+    const h = half(this.s) + 40; if (Math.abs(this.lat) > h && this.s < PANTAI - 900) push = -Math.sign(this.lat); if (!push) return; const m = 95 * dt * push; p.x += rx * m; p.z += rz * m; f.yaw -= push * 1.2 * dt; if (!this.benturT && this.terbang) { this.benturT = 1.2; f.speed *= 0.82; this.next = Math.min(this.next, 1.5); if (this.phase === 'bensin') this.bensin = Math.min(1, this.bensin + 0.1) /* Pipit melambat, jadi Zainab tidak perlu mengejar */; this.on.bentur?.() }
   }
   private kawanan(dt: number) {
     const { f } = this, u = this.utama; this.kejar.forEach((k, i) => {
-      if (k.pergi >= 0) { k.pergi += dt; k.vel.lerp(v.set(-Math.sin(k.yaw + 1.1 * Math.sign(i - 0.5)) * 120, 46, -Math.cos(k.yaw + 1.1 * Math.sign(i - 0.5)) * 120), damp(0.8, dt)); k.pos.addScaledVector(k.vel, dt); const e = wrap(Math.atan2(-k.vel.x, -k.vel.z) - k.yaw); k.yaw += e * damp(1.4, dt); k.bank = lerp(k.bank, clamp(e * 1.6, -0.9, 0.9), damp(2, dt)); return }
+      if (k.pergi >= 0) { k.pergi += dt; k.vel.lerp(v.set(-Math.sin(k.yaw + 1.1 * Math.sign(i - 0.5)) * 120, 46, -Math.cos(k.yaw + 1.1 * Math.sign(i - 0.5)) * 120), damp(0.8, dt)); k.pos.addScaledVector(k.vel, dt); const e = wrap(Math.atan2(-k.vel.x, -k.vel.z) - k.yaw); k.yaw += e * damp(1.4, dt); k.bank = lerp(k.bank, clamp(e * 1.6, -0.9, 0.9), damp(2, dt)); this.diAtas(k, dt); return }
       const dekat = k === u, mau = this.phase === 'salam' && dekat ? 62 : dekat ? 128 : 235 + 60 * i; k.jarak = lerp(k.jarak, mau, damp(0.7, dt)); const p = at(this.s - k.jarak, clamp(this.lat, -half(this.s) * 0.5, half(this.s) * 0.5) * (dekat ? 0.9 : 0) + (dekat ? 0 : (i - 1) * 46)); w.set(p.x, Math.max(dekat ? f.pos.y + 13 : 96 + 12 * i, heightAt(p.x, p.z) + 26), p.z); v.subVectors(w, k.pos).multiplyScalar(1.9).addScaledVector(f.vel, 0.85); if (v.length() > 330) v.setLength(330); k.vel.lerp(v, damp(3, dt)); k.pos.addScaledVector(k.vel, dt)
-      const e = wrap(Math.atan2(-k.vel.x, -k.vel.z) - k.yaw); k.yaw += e * damp(4, dt); k.bank = lerp(k.bank, clamp(e * 3, -1, 1), damp(4, dt)) })
+      const e = wrap(Math.atan2(-k.vel.x, -k.vel.z) - k.yaw); k.yaw += e * damp(4, dt); k.bank = lerp(k.bank, clamp(e * 3, -1, 1), damp(4, dt)); this.diAtas(k, dt) })
+  }
+  /** tidak ada pengejar yang menembus batu: ia melihat tebing di depannya dan naik lebih dulu, dan tidak pernah lebih rendah dari jarak aman */
+  private diAtas(k: Pengejar, dt: number) {
+    const l = Math.hypot(k.vel.x, k.vel.z) || 1, x = k.vel.x / l, z = k.vel.z / l, batu = (d: number) => Math.max(heightAt(k.pos.x + x * d, k.pos.z + z * d), heightAt(k.pos.x + x * d - z * 14, k.pos.z + z * d + x * 14), heightAt(k.pos.x + x * d + z * 14, k.pos.z + z * d - x * 14)); let perlu = -1e3
+    for (let d = 0; d <= 240; d += 30) perlu = Math.max(perlu, batu(d) + AMAN - Math.max(0, d - 60) * 0.35)
+    if (k.pos.y < perlu) { k.pos.y = Math.min(perlu, k.pos.y + 150 * dt); k.vel.y = Math.max(k.vel.y, 40) } k.pos.y = Math.max(k.pos.y, batu(0) + AMAN * 0.8)
   }
   private pukul() { if (this.safe) return; this.safe = 1.8; this.hits++; this.kena++; this.on.kena?.(); if (this.hits >= this.tune.hp) this.gagal('kena') }
   private tembak(dt: number) {
@@ -92,14 +98,14 @@ export class Lari {
   }
 }
 
-export interface Habit { shake: number; lag: number; at: number; spread: number; diam?: boolean; tinggi?: boolean; /** hanya menghindar, tidak memakai debu dan celah */ lurus?: boolean; tanpaRoll?: boolean; burner?: boolean }
-export const HABITS: Record<string, Habit> = { rapi: { shake: 0, lag: 0, at: 0.55, spread: 0 }, biasa: { shake: 0.14, lag: 0.12, at: 0.6, spread: 0.4 }, jempol: { shake: 0.2, lag: 0.25, at: 0.65, spread: 0.6 }, kikuk: { shake: 0.3, lag: 0.38, at: 0.65, spread: 0.85 }, lurus: { shake: 0.1, lag: 0.12, at: 0.6, spread: 0.3, lurus: true }, tanpaRoll: { shake: 0.1, lag: 0.12, at: 0, spread: 0, tanpaRoll: true }, burner: { shake: 0.1, lag: 0.12, at: 0.6, spread: 0.3, lurus: true, burner: true }, tinggi: { shake: 0.1, lag: 0.1, at: 0.6, spread: 0.2, tinggi: true }, diam: { shake: 0, lag: 0, at: 0, spread: 0, diam: true } }
+export interface Habit { shake: number; lag: number; at: number; spread: number; diam?: boolean; tinggi?: boolean; /** hanya menghindar, tidak memakai debu dan celah */ lurus?: boolean; tanpaRoll?: boolean; burner?: boolean; /** menghindar, tetapi tidak pernah mengemudi di babak Zainab */ lepas?: boolean }
+export const HABITS: Record<string, Habit> = { rapi: { shake: 0, lag: 0, at: 0.55, spread: 0 }, biasa: { shake: 0.14, lag: 0.12, at: 0.6, spread: 0.4 }, jempol: { shake: 0.2, lag: 0.25, at: 0.65, spread: 0.6 }, kikuk: { shake: 0.3, lag: 0.38, at: 0.65, spread: 0.85 }, lepas: { shake: 0.1, lag: 0.12, at: 0.6, spread: 0.3, lepas: true }, lurus: { shake: 0.1, lag: 0.12, at: 0.6, spread: 0.3, lurus: true }, tanpaRoll: { shake: 0.1, lag: 0.12, at: 0, spread: 0, tanpaRoll: true }, burner: { shake: 0.1, lag: 0.12, at: 0.6, spread: 0.3, lurus: true, burner: true }, tinggi: { shake: 0.1, lag: 0.1, at: 0.6, spread: 0.2, tinggi: true }, diam: { shake: 0, lag: 0, at: 0, spread: 0, diam: true } }
 export function makePilot(g: Lari, h: Habit, roll: () => void, seed = 1) {
   let t = 0, r = seed * 7919, id: unknown = null, when = 0; const late: Input[] = [], rnd = () => (r = (r * 16807) % 2147483647) / 2147483647
   return (dt: number): Input => {
     t += dt; const { f, misil: n } = g, o: Input = { x: 0, y: 0, ax: 0, ay: 0, burner: false, top: false, cockpit: false }; if (h.diam) return o; if (n?.live && n !== id) { id = n; when = h.at + (rnd() - 0.5) * h.spread } if (n?.live && !h.tanpaRoll && n.tti < when && !f.rollWait) roll()
     let lat = 0, y = 48; if (!h.lurus) { const d = g.petak, c = g.gerbang; if (g.phase === 'debu' && d && d.s - g.s < 420) { lat = d.lat; y = 18 } if (g.phase === 'celah' && c && c.s - g.s < 620) lat = c.lat } if (h.tinggi) y = 240
-    const p = at(g.s + 80, lat), e = wrap(Math.atan2(-(p.x - f.pos.x), -(p.z - f.pos.z)) - f.yaw), s = (k: number) => h.shake * Math.sin(t * k + seed) * Math.sin(t * k * 0.4 + seed * 2); o.x = clamp(-e * (h.lag > 0.2 ? 1.7 : 2.6) + s(2.1), -1, 1); o.y = clamp((f.pos.y - y) / 26 + s(1.7), -1, 1); o.burner = !!h.burner; if (g.phase === 'salam') o.x = g.langkah % 2 ? 1 : -1
+    const p = at(g.s + 80, lat), e = wrap(Math.atan2(-(p.x - f.pos.x), -(p.z - f.pos.z)) - f.yaw), s = (k: number) => h.shake * Math.sin(t * k + seed) * Math.sin(t * k * 0.4 + seed * 2); o.x = clamp(-e * (h.lag > 0.2 ? 1.7 : 2.6) + s(2.1), -1, 1); o.y = clamp((f.pos.y - y) / 26 + s(1.7), -1, 1); o.burner = !!h.burner; if (h.lepas && g.phase === 'bensin') o.x = o.y = 0; if (g.phase === 'salam') o.x = g.langkah % 2 ? 1 : -1
     if (!h.lag) return o; late.push(o); return late.length > h.lag / dt ? late.shift()! : late[0]
   }
 }

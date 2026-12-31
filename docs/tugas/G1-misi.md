@@ -725,3 +725,29 @@ Pilot uji: semua kebiasaan wajar tamat 6 dari 6 di ketiga tingkat, sekitar 3 men
 Keputusan sendiri: terbang pulang ke kota tidak dimainkan, supaya empat perjalanan tidak terasa mengulang; waktunya tetap dihitung. Perjalanan keempat sekaligus babak C, karena di naskah Rajawali keluar dari lembah dengan beban penuh.
 
 Yang belum untuk Fase 4: semua cutscene masih teks, suara dan kelancaran belum dicoba di HP sungguhan, dan 4.4 sampai 4.6 belum diulas penguji.
+
+### Ulasan 4.4 sampai 4.6 ditangani (2026-12-29)
+Dua temuan wajib dan semua yang "Sebaiknya" dibetulkan. `uji.ts` sekarang memeriksa jarak tiap pengejar 4.5 ke batu: paling dekat 14 m di semua percobaan, termasuk ujung sayapnya.
+
+Yang tidak diubah: di Kadet, melepas kendali di antara balon 4.4 hanya menyenggol satu balon (bintangnya tetap hilang), dan sayap Mateo di 4.5 memang hanya tergores kalau burner dipakai. Di Kadet, 4.5 babak Zainab masih bisa dilalui hanya dengan Roll, dan 4.6 bisa keluar tanpa burner, karena bantuan jalurnya sengaja lebih kuat.
+
+### Cutscene 4.1 (2026-12-29)
+Dari cabang manga, commit 2070e3b, sesudah ditandai `siap`. Halaman Fase 3 sekarang juga memuat cutscene Fase 4 yang ada di `disetujui` (`docs/bahan/halaman.json`); `ambil-manga.py --hanya` menerima beberapa awalan (`3.,4.`). Ukuran: 98 berkas, 186,8 dari 268 MB. Uji baru: `tools/uji-skuadron.cjs <dir> damar`.
+
+### 3.4: kapal yang menunggu (2026-12-30)
+Diminta pemilik game supaya cocok dengan narator penutup 3.4 yang baru. Lima kapal diam memakai bentuk kapal penyerang misi ini, sepertiga lebih besar supaya terbaca di HP. `ladang.ts` (aturan serangan) tidak disentuh. Pembanding: `docs/misi/3.4-musuh-sebelum.webp` dan `docs/misi/3.4-musuh-sesudah.webp`. Cutscene penutup 3.4 dengan suara baru belum dipasang.
+
+### Sepuluh cutscene dan halaman Fase 4 (2026-12-30)
+Dari cabang manga, commit 05d7aee. Terpasang: 3.4 penutup (baru), 4.2 sampai 4.5 lengkap, 4.6 pembuka. 4.6 penutup menunggu perbaikan sesi manga, jadi masih teks.
+
+**Ukuran.** Semuanya di satu halaman sekitar 319 MB, melewati batas 268 MB. Tanpa menurunkan mutu, Fase 4 pindah ke halamannya sendiri: Fase 3 166,8 MB, Fase 4 151,8 MB.
+
+**Suara Inggris.** Rekaman 4.2 penutup memakai kode halaman B1 sampai B4, yang juga nama panel di adegan itu. `suara-en.py` sekarang membedakannya. Kata yang harus pas dengan gambar bisa dikunci di tabel `KATA`.
+
+**Uji.** `tools/suara.cjs` untuk kesepuluh adegan dalam dua bahasa, `tools/cek-subtitle.py`, `tools/uji-skuadron.cjs` (`utuh4`, `empat`, `enam`), dan `tools/uji-pindah.cjs`.
+
+### Penutup 4.6 (2026-12-30)
+Dari cabang manga, commit 385b7685. Halaman Fase 4: 85 berkas, 171,5 dari 268 MB. Cutscene Fase 5 di cabang yang sama belum disetujui, jadi tidak ikut.
+
+### Sepatu di penutup 4.5 (2026-12-30)
+Dari cabang manga, commit 45c05001. Hanya gambarnya yang berubah; panel, waktu, dan suaranya sama. Lembar gambar yang sama juga dipakai pembuka 4.5 sebagai latar, jadi dua berkasnya ikut baru; delapan titik di panel yang memakainya dibandingkan dan sama persis.

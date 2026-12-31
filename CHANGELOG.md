@@ -4,6 +4,12 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Cutscene Fase 5 bergerak
+- Terpasang di halaman Fase 5, dalam dua bahasa: pembuka dan penutup 5.1, pembuka 5.2 dan penutup untuk tiap front, pembuka 5.3, serta pembuka, penutup, dan kredit 5.4.
+- Penutup 5.2 mengikuti front yang dibela.
+- 5.4: langit biru pertama kali muncul di penutupnya. Adegan langit 3D tetap diputar kalau misinya diulang.
+- Kredit bergambar 3D diganti versi manga. Sesudah cincin di matahari mengecil, layar hitam sebentar, lalu layar judul biru. Versi lama tinggal sebagai cadangan kalau bahannya gagal dimuat.
+
 ### Misi 5.4 Jantung, langit biru, dan kredit
 - Lorong raksasa bersel cahaya. Penjaga di balkon mengangkat tangan, dan tidak ada yang menyerang. Menembak mereka bisa, tidak dibalas, dan menghilangkan satu bintang.
 - Duel Cermin tiga putaran di dalam ruang bulat: ia menyerang dulu, lalu menirukan pemain, lalu memburu dari belakang dan menerjang. Tidak ada tempat terbang tinggi atau menjauh.
@@ -52,6 +58,29 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Sisa benda Fase 4 punya usulan desain: gerbang uji, hanggar es, lava dan uap, pos pengintai, jet skuadron kedua, jet di dalam damar, pesawat Dr. Leyla, balon udara, misil manusia, Pipit tua, penjara gurun, kota batu, senapan penjaga, Fajar, dan pembawanya. Pengejar 4.5 memakai ulang jet skuadron.
 - Alap Damar versi A dipilih jadi yang resmi. Sisik sayap Walet Damar diperkecil. Pembawa Fajar lebih gelap dan lebih rinci. Logo Direktorat dirancang, dipakai di pembawa Fajar dan enam jet pilot muda. Desain semuanya disetujui pemilik game; belum dipasang di game.
 - Semua desain Fase 4 disetujui dan final, termasuk kapal Cermin dan benda tiap misi. Catatan Cermin disesuaikan dengan naskah 4.3: badan kapal tanpa merah, kain merah kusam di leher pilotnya hanya terlihat saat kokpit berhadapan dengan kokpit.
+### Penutup 4.5: sepatu anak
+- Sepatu anak di antara barang-barang Bayu sekarang sepatu kulit cokelat, bukan sepatu merah.
+
+### Penutup 4.6 bergerak
+- Penutup 4.6 terpasang di halaman Fase 4, dalam dua bahasa. Semua cutscene Fase 4 sekarang bergerak.
+
+### Cutscene Fase 4 dan halaman ketiga
+- Terpasang: penutup 3.4 yang baru, serta semua cutscene 4.2 sampai 4.5 dan pembuka 4.6, dalam dua bahasa. Penutup 4.6 masih teks.
+- Fase 4 pindah ke halamannya sendiri, karena bersama Fase 3 ukurannya melewati batas. Tombol antarhalaman membawa bintang, waktu terbaik, tingkat, bahasa, dan pilihan 3.4.
+- Suara Inggris: kode halaman yang kebetulan sama dengan kode panel tidak lagi mengacaukan waktunya, dan ketiga lingkaran Cole di penutup 4.2 jatuh tepat di Jepang, Kano, dan Amazon.
+
+### 3.4: musuh sudah menunggu di atas Kano
+- Lima kapal musuh terlihat diam di balik pasir sejak awal misi, lalu masuk ke pasir saat serangan pertama datang. Hanya pemandangan: waktu, jumlah, dan kesulitan serangan tidak berubah.
+
+### Cutscene 4.1 bergerak
+- Pembuka dan penutup 4.1 terpasang di halaman Fase 3, dalam dua bahasa. Cutscene 4.2 sampai 4.6 masih teks.
+
+### 4.4, 4.5, dan 4.6 sesudah ulasan
+- 4.4: misil terakhir terbang 4,6 detik, jadi "BELOK!" terbaca lebih dari satu detik sebelum ledakan. Bar menunjukkan pesawat Dr. Leyla, dan hitungan tembakan terpisah. Bintang "tidak pernah kena" tidak bisa didapat lagi dengan mengulang.
+- 4.5: tidak ada pengejar yang menembus tebing. Mereka melihat batu di depannya dan naik lebih dulu, juga sesudah menyerah. Kalimat Bayu tentang peringatan tidak terpotong lagi, dan babak Zainab harus dikemudikan.
+- 4.6: Roll menghindari peluru penjaga; tiap kali kena, 30 detik hilang. Mendarat harus pelan, dan di Pilot dan Ace harus memakai burner untuk keluar. Pesan gagalnya menyebut burner.
+- 4.6: orang-orang yang terbungkus damar terlihat di kaki gunung, dan hilang bersama cahayanya.
+
 ### Misi 4.6 Fajar: Fase 4 lengkap
 - Lembah berteras di Andes. Pipit menembus tembakan penjaga untuk memberi peringatan, lalu Rajawali Damar mengantar penduduk.
 - Tiga perjalanan yang berbeda: yang pertama tenang, yang kedua melawan angin lembah bersama Cole, yang ketiga bermuatan penuh ke tempat tinggi. Perjalanan keempat keluar dari lembah.

@@ -8,9 +8,14 @@ Gerak dan gambarnya tidak disentuh: game memutar jam Inggris, lalu mencari detik
 Kalau satu kalimat direkam ulang: perbarui mp3 dan waktu-baris.json di branch rekaman, lalu jalankan `python3 tools/suara-en.py --dari REF 1.2-buka`. Adegan lain tidak berubah."""
 import argparse, hashlib, json, os, re, subprocess, sys
 import numpy as np
+# kata di tengah kalimat yang harus jatuh pas dengan gambarnya: (detik di suara Indonesia, detik di suara Inggris), diukur dari jeda suaranya. Ukur lagi kalau rekamannya diganti
+KATA = {'4.2-tutup': [(30.67, 32.28), (32.51, 35.11), (33.67, 36.31), (36.61, 39.96)]}  # tiga lingkaran Cole: Jepang, Kano, Amazon
 p = argparse.ArgumentParser(); p.add_argument('--dari', default='origin/claude/keen-heisenberg-2cgkxw'); p.add_argument('--ke', default='public'); p.add_argument('adegan', nargs='*'); a = p.parse_args()
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); pub = os.path.join(root, a.ke)
 baca = lambda f: subprocess.run(['git', 'show', f'{a.dari}:{f}'], cwd=root, capture_output=True, check=True).stdout
+def cabang(f):
+    """penutup yang bercabang (5.2): rekaman tiap cabang punya waktu barisnya sendiri"""
+    r = subprocess.run(['git', 'show', f'{a.dari}:{f}/waktu-cabang.json'], cwd=root, capture_output=True); return {k: {'panel': [], **v} for k, v in json.loads(r.stdout).items()} if r.returncode == 0 else {}
 def pcm(isi):
     v = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', '-', '-ac', '1', '-ar', '8000', '-f', 's16le', '-'], input=isi, capture_output=True, check=True).stdout, '<i2').astype(float); return np.abs(v), len(v) / 8000
 def keras(v):  # sama dengan amplop() di ambil-manga.py
@@ -18,14 +23,16 @@ def keras(v):  # sama dengan amplop() di ambil-manga.py
 d = json.load(open(f'{pub}/manga/daftar-cutscene.json')); f_en = f'{pub}/manga/suara-en.json'; hasil = json.load(open(f_en)) if a.adegan and os.path.exists(f_en) else {}
 for id, c in d['cutscene'].items():
     if a.adegan and id not in a.adegan: continue
-    q = json.load(open(f"{pub}/{c['paket']}")); folder = os.path.dirname(c['paket']); w = json.loads(baca(f'{folder}/en/vo/waktu-baris.json'))
+    q = json.load(open(f"{pub}/{c['paket']}")); folder = os.path.dirname(c['paket']); w = json.loads(baca(f'{folder}/en/vo/waktu-baris.json')); w |= cabang(f'{folder}/en/vo')
     titik = {}; baris = []; audio = []; amp = []; geser = 0.0; panel = {x['kode']: x for x in q['panel']}; akhir_id = 0
     for i, x in enumerate(q['audio']):
         nama = os.path.basename(x['berkas'])[:-4]; isi = baca(f'{folder}/en/vo/{nama}.mp3'); v, lama = pcm(isi); _, lama_id = pcm(open(f"{pub}/{x['berkas']}", 'rb').read()); keluar = f'{folder}/en/{nama}.mp3'; os.makedirs(os.path.dirname(f'{pub}/{keluar}'), exist_ok=True); open(f'{pub}/{keluar}', 'wb').write(isi)
         if i: geser += x['mulai'] - akhir_id  # jeda antar rekaman sama dengan versi Indonesia
         audio.append({'berkas': keluar, 'mulai': round(geser, 3)}); amp.append((geser, keras(v)))
         # rekaman Fase 3 memakai kode halaman (B1, B2, ...), bukan kode panel: semua panel di rentang rekaman ini dipakai, dan awal panelnya dihitung dari kalimat pertamanya
-        halaman = any(y['kode'] not in panel for y in w[nama]['panel']); batas = q['audio'][i + 1]['mulai'] if i + 1 < len(q['audio']) else 1e9
+        batas = q['audio'][i + 1]['mulai'] if i + 1 < len(q['audio']) else 1e9; rentang = {z['kode'] for z in q['panel'] if x['mulai'] - 0.01 <= z['mulai'] < batas}
+        # kode halaman bisa kebetulan sama dengan kode panel (4.2 penutup), jadi dari Fase 3 ke atas kodenya harus menyebut semua panel di rentang itu
+        halaman = any(y['kode'] not in panel for y in w[nama]['panel']) or (int(re.search(r'fase-(\d)', folder)[1]) >= 3 and {y['kode'] for y in w[nama]['panel']} != rentang)
         isi_panel = [z for z in q['panel'] if x['mulai'] - 0.01 <= z['mulai'] < batas] if halaman else [panel[y['kode']] for y in w[nama]['panel']]
         if not halaman:
             for y in w[nama]['panel']: titik[panel[y['kode']]['mulai']] = (geser + y['mulai'], not y.get('perkiraan'))
@@ -38,6 +45,7 @@ for id, c in d['cutscene'].items():
             for z in isi_panel:
                 if z['subtitle'] and z['subtitle'][0]['mulai'] in awal: titik.setdefault(z['mulai'], (geser + max(0, awal[z['subtitle'][0]['mulai']] - (z['subtitle'][0]['mulai'] - z['mulai'])), False))
         akhir_id = x['mulai'] + lama_id; geser += lama; titik.setdefault(akhir_id, (geser, False))
+    for g, e in KATA.get(id, []): titik.setdefault(g, (e, False))
     lama = geser + max(0.6, q['lama'] - akhir_id); titik[q['lama']] = (lama, True); titik[0.0] = (0.0, True)
     # urut dan selalu maju di kedua jam. Titik panel (tetap) menang atas titik kalimat yang berimpit dengannya
     rapi = []

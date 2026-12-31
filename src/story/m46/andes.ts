@@ -14,7 +14,6 @@ export const LAPANG = { ...putar(TERAS.x, TERAS.z), y: KOTA_Y + (TERAS.y + 0.35)
 export interface Aman { s: number; lat: number; y: number }
 export const AMAN: Aman[] = [{ s: 5050, lat: 175, y: 74 }, { s: 5450, lat: -190, y: 96 }, { s: 5850, lat: 200, y: 232 }]
 export const pad = (a: Aman) => ({ ...at(a.s, a.lat), y: a.y })
-/** sesudah titik ini cahayanya tidak lagi mengenai Rajawali */ export const LUAR = 6150
 export const half = (s: number) => 215 + 30 * Math.sin(s / 330) - 95 * smooth(3650, 3900, s) * (1 - smooth(4350, 4600, s))
 export const sungai = (s: number) => 40 * Math.sin(s / 210) + 18 * Math.sin(s / 77)
 /** tanpa pohon: kota, lapangan, dan ladang di lereng teras */

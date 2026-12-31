@@ -27,6 +27,7 @@ export class Jantung {
   /** garis terjangannya: dari, arah, dan panjang */ garis = { dari: new THREE.Vector3(), arah: new THREE.Vector3(), jauh: 1 }
   latih = 0; beres = 0; mauLatih = false
   /** babak C: letak misilnya */ misil = new THREE.Vector3()
+  /** halaman manganya yang memperlihatkan langit biru: sesudah retak langsung selesai */ tanpaLangit = false
   private told = new Set<string>()
   on: { hit?(): void; dodge?(): void; tembak?(): void; terang?(p: Penjaga): void; padam?(p: Penjaga): void; pintu?(n: number): void; sentuh?(): void; masuk?(): void; putaran?(n: number): void; buka?(): void; tutup?(): void; tiru?(): void; siap?(): void; terjang?(): void; gores?(): void; elak?(): void; gugur?(): void; benteng?(): void; diam?(): void; lepas?(): void; jatuh?(): void; retak?(): void; langit?(): void; selesai?(): void; latih?(n: number): void; beres?(): void } = {}
   constructor(public level: Level) { this.T = new Tempur(this.f, JANTUNG54[level]); this.e = this.T.tambah('cermin', PUSAT); this.reset() }
@@ -126,7 +127,7 @@ export class Jantung {
     else if (P === 'diam') e.bank = lerp(e.bank, this.salam(), damp(5, dt))
     else if (P === 'tembak') { const k = Math.min(1, this.t / LAMA.tembak); e.bank = lerp(e.bank, 0, damp(3, dt)); e.pitch = -0.26 * smooth(1.05, 1.5, this.t) * (1 - smooth(1.7, 2.2, this.t)); this.misil.lerpVectors(f.pos, e.pos, k * k); if (k >= 1) { this.phase = 'jatuh'; this.t = 0; this.on.jatuh?.() } }
     else if (P === 'jatuh') { const s = Math.min(1, this.t / 3); e.vel.set(this.arah.z * 14, -10 - 62 * s * this.t * 0.5, -this.arah.x * 14); e.pos.addScaledVector(e.vel, dt); e.bank += (0.5 + 1.7 * s) * dt; e.pitch = lerp(e.pitch, -0.9, damp(0.5, dt)); if (this.t > LAMA.jatuh) { this.phase = 'retak'; this.t = 0; this.on.retak?.() } }
-    else if (P === 'retak') { if (this.t > LAMA.retak) { this.phase = 'langit'; this.t = 0; this.on.langit?.() } } else if (P === 'langit' && this.t > LAMA.langit) { this.phase = 'selesai'; this.on.selesai?.() }
+    else if (P === 'retak') { if (this.t > LAMA.retak) { this.phase = this.tanpaLangit ? 'selesai' : 'langit'; this.t = 0; this.on.langit?.(); if (this.tanpaLangit) this.on.selesai?.() } } else if (P === 'langit' && this.t > LAMA.langit) { this.phase = 'selesai'; this.on.selesai?.() }
   }
 }
 

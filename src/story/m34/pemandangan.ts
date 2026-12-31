@@ -9,7 +9,7 @@ import { HAZE, heightAt, rng } from '../../world'
 import { makePuffs, type Puff } from '../clouds'
 import { hullMat, seed } from '../m21/view'
 import { box, toon } from '../toon'
-import { LUAS, SEKTOR, SIMPUL, TANAH, simpul } from './kano'
+import { LUAS, MENUNGGU, SEKTOR, SIMPUL, TANAH, simpul } from './kano'
 import type { Foe, Ladang } from './ladang'
 
 /** damar yang menutupi satu ladang. bakar(p): 0 = utuh, 0..1 = tepi api, 1 = arang. damar(p): 0..1 tebal lapisannya, dengan tepi berlekuk */
@@ -56,6 +56,8 @@ export function makeKano(scene: THREE.Scene, uniforms: Uniforms, fx: Fx) {
   const datar = (warna: string, isiFrag: string) => { const u = { ...uniforms, uK: { value: 0 } }, m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: u, depthTest: false, depthWrite: false, transparent: true, vertexShader: COMMON + 'out vec2 q; void main(){ q = position.xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: COMMON + FRAG + `uniform float uK; in vec2 q; out vec4 o; void main(){ float r = length(q), a = atan(q.y, q.x); ${isiFrag} o = vec4(${hot(warna)}, 1.0); }` })); m.renderOrder = 9; m.visible = false; scene.add(m); return { m, u } }
   const sasaran = SIMPUL.map(() => datar('#fff6e6', 'if (r > 1.0 || r < 0.88 || abs(fract(a / 1.5708) - 0.5) < 0.24) discard;')), bidik = datar('#ff4326', 'bool garis = (abs(q.x) < 0.035 || abs(q.y) < 0.035) && r > 0.2 && r < 1.0; if (!(garis || (r > 0.9 && r < 1.0))) discard;'), hijau = datar('#5dffa0', 'bool garis = (abs(q.x) < 0.05 || abs(q.y) < 0.05) && r > 0.2 && r < 1.0; if (!(garis || (r > 0.86 && r < 1.0) || (r < 0.86 && bayer() < 0.18))) discard;')
   const geo = seed(), kulit = hullMat(uniforms, false), kapal = Array.from({ length: 6 }, () => { const m = new THREE.Mesh(geo, kulit); m.scale.setScalar(12); m.renderOrder = 6; m.rotation.order = 'YXZ'; m.visible = false; m.frustumCulled = false; scene.add(m); return m })
+  // yang menunggu sejak awal: diam dan menghadap pemain, lalu masuk ke pasir saat serangan pertama datang
+  const tunggu = MENUNGGU.map(() => { const m = new THREE.Mesh(geo, kulit); m.scale.setScalar(16); m.rotation.order = 'YXZ'; m.visible = false; scene.add(m); return m }); let bubar = 0
   let api = 0, pasir = 0, pecah: { pos: THREE.Vector3; vel: THREE.Vector3; t: number }[] = []; const beling = Array.from({ length: 16 }, (_, i) => { const m = toon(scene, uniforms, [{ g: new THREE.TetrahedronGeometry(2.4 + (i % 4)), color: i % 5 ? '#327d8f' : '#9fd0cb' }], 3); m.visible = false; return m })
   return {
     step(a: Ladang, dt: number, time: number, cam: THREE.Vector3) {
@@ -69,6 +71,7 @@ export function makeKano(scene: THREE.Scene, uniforms: Uniforms, fx: Fx) {
       const di = a.phase === 'sektor' && a.atas > 0.4, l = a.sektor; let siap = false; sasaran.forEach(({ m }, i) => { const p = simpul(l.s, i); m.visible = di && l.bakar[i] <= 0; m.position.set(p.x, TANAH + 3, p.z); m.scale.setScalar(a.tune.ledak); m.rotation.y = time * 0.2; if (m.visible && Math.hypot(p.x - a.bidik.x, p.z - a.bidik.z) < a.tune.ledak * 0.8) siap = true })
       for (const [o, on] of [[bidik, di && !(siap && a.tune.tahu > 0.9)], [hijau, di && siap && a.tune.tahu > 0.9]] as const) { o.m.visible = on; o.m.position.copy(a.bidik); o.m.position.y += 3; o.m.scale.setScalar(30); o.m.rotation.y = a.f.yaw }
       kapal.forEach((m, i) => { const e = a.foes[i]; m.visible = !!e && !(e.state === 'jatuh' && e.t > 0.25); if (e) { m.position.copy(e.pos); m.rotation.set(0, e.yaw, e.bank) } })
+      bubar = a.langkah < 2 ? 0 : a.time < 1 ? 99 : bubar + dt; tunggu.forEach((m, i) => { const s = MENUNGGU[i], k = Math.max(0, bubar - i * 0.35), jauh = 60 * k * k, yaw = Math.atan2(m.position.x - a.f.pos.x, m.position.z - a.f.pos.z); m.visible = k < 6; if (!m.visible) return; if (!k) m.rotation.y = yaw; m.position.set(s.x - Math.sin(m.rotation.y) * -jauh, s.y + Math.sin(time * 0.5 + i * 1.9) * 5 + jauh * 0.25, s.z - Math.cos(m.rotation.y) * -jauh); m.rotation.x = Math.min(0.35, k * 0.2) })
       pecah = pecah.filter(s => s.t < 5); beling.forEach((m, i) => { const s = pecah[i]; m.visible = !!s; if (!s) return; s.t += dt; s.vel.y -= 38 * dt; s.pos.addScaledVector(s.vel, dt); if (s.pos.y < TANAH) s.t = 9; m.rotation.set(time * 3 + i, time * 2, i); m.position.copy(s.pos) })
       return siap
     },

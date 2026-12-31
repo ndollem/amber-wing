@@ -11,14 +11,14 @@ export const BESAR = 0.78
 export type Sisi = 'kiri' | 'kanan' | 'atas' | 'bawah'
 export type Fase = 'balon' | 'kawal' | 'tenang' | 'misil' | 'ledak' | 'selesai' | 'gagal'
 /** letak perisai terhadap Leyla: ke kanan dan ke atas (m) */ export const SLOT: Record<Sisi, [number, number]> = { kiri: [-50, 2], kanan: [50, 2], atas: [0, 42], bawah: [0, -36] }
-export const LAMA = { misil: 1.9, ledak: 8.5 }
+export const LAMA = { /** cukup lama supaya "BELOK!" terbaca sebelum ledakan, dan tetap terlambat */ misil: 4.6, ledak: 8.5 }
 export interface Serang { sisi: Sisi; /** sisa detik sampai tiba */ tti: number; musuh: Musuh; hidup: boolean; t: number }
 const v = new THREE.Vector3(), w = new THREE.Vector3()
 
 export class Kawal {
   f = new Flight({ ...FRAME }); T: Tempur; phase: Fase = 'balon'; t = 0; time = 0; s = 0; lat = 0; road = 0; checkpoint = 0
   leyla = { s: 0, lat: 0, pos: new THREE.Vector3(), yaw: 0, bank: 0, pitch: 0, hp: 5, sting: 0, ada: true }
-  senggol = 0; kena = 0; tangkis = 0; private aman = 0; berat = 0; jauh = 0
+  senggol = 0; kena = 0; tangkis = 0; /** Leyla pernah kena, juga di percobaan yang gagal */ pernah = false; private aman = 0; berat = 0; jauh = 0
   /** goyangan tiap balon sesudah tersenggol atau terkena gelombang ledakan */ goyang = new Float32Array(BALON.length)
   serang: Serang | null = null; ke = 0; private jeda = 0; private urut: Sisi[] = []; private seq = 0
   misil = { pos: new THREE.Vector3(), dir: new THREE.Vector3(0, 0, -1) }; ledak = new THREE.Vector3(); private told = new Set<string>()
@@ -29,7 +29,7 @@ export class Kawal {
   get terbang() { return this.phase === 'balon' || this.phase === 'kawal' || this.phase === 'tenang' || this.phase === 'misil' }
   private once(k: string) { if (this.told.has(k)) return false; this.told.add(k); return true }
   reset(level = this.level, from = 0) {
-    this.level = level; this.checkpoint = from; if (!from) { this.time = this.senggol = this.kena = this.tangkis = 0 } this.phase = from ? 'kawal' : 'balon'; this.t = this.aman = this.berat = this.jauh = this.ke = this.seq = 0; this.told.clear(); this.goyang.fill(0); this.serang = null; this.jeda = 3.5
+    this.level = level; this.checkpoint = from; if (!from) { this.pernah = false; this.time = this.senggol = this.kena = this.tangkis = 0 } this.phase = from ? 'kawal' : 'balon'; this.t = this.aman = this.berat = this.jauh = this.ke = this.seq = 0; this.told.clear(); this.goyang.fill(0); this.serang = null; this.jeda = 3.5
     const f = (this.f = new Flight({ ...FRAME })), s = from ? SB : MULAI, l = this.leyla, p = at(s), j = jalan(s); f.slot = f.sheer = true; Object.assign(l, { s: s + 60, hp: this.tune.hp, sting: 0, ada: true, bank: 0 }); f.pos.set(at(s, j.lat).x, j.y + 4, at(s, j.lat).z); f.yaw = this.road = p.yaw; f.speed = 78; this.s = s; this.T = new Tempur(f, TUNING[level].hold); this.T.on = this.kait; this.pesawat(0)
     const r = rng(9 + from), S: Sisi[] = ['kiri', 'kanan', 'atas', 'bawah']; this.urut = ['kanan']; while (this.urut.length < this.tune.jumlah) { const n = S[Math.floor(r() * 4)]; if (n !== this.urut[this.urut.length - 1]) this.urut.push(n) }
   }
@@ -69,7 +69,7 @@ export class Kawal {
     if (n) { const m = n.musuh, [x, y] = SLOT[n.sisi]; n.t += dt; if (m.state !== 'mundur') { const p = at(l.s + 150, l.lat + x * 2.3); m.pos.lerp(v.set(p.x, l.pos.y + y * 2.1 + 6, p.z), damp(1.6, dt)); m.yaw = Math.atan2(-(l.pos.x - m.pos.x), -(l.pos.z - m.pos.z)) } }
     if (n?.hidup) {
       n.tti -= dt; const s = T.shot; if (s) { s.close = 1e-3; s.tti = this.diTempat ? n.tti : 9; this.tempat(n.sisi, w); const di = this.diTempat ? this.f.pos : w; s.pos.lerpVectors(di, n.musuh.pos, clamp(n.tti / K.tiba, 0, 1)); s.vel.copy(this.f.vel) }
-      if (n.tti <= 0) { const aku = this.diTempat; n.hidup = false; T.shot = null; l.hp -= aku ? 0.75 : 1; l.sting = 1; if (aku) { this.berat = 2.4; this.kena++ } this.on.tembus?.(aku); this.usai(); if (l.hp <= 0) { this.phase = 'gagal'; this.t = 0; this.on.gagal?.() } } return
+      if (n.tti <= 0) { const aku = this.diTempat; n.hidup = false; T.shot = null; l.hp -= aku ? 0.75 : 1; this.pernah = true; l.sting = 1; if (aku) { this.berat = 2.4; this.kena++ } this.on.tembus?.(aku); this.usai(); if (l.hp <= 0) { this.phase = 'gagal'; this.t = 0; this.on.gagal?.() } } return
     }
     if ((this.jeda -= dt) > 0) return
     if (this.ke >= this.urut.length) { this.phase = 'tenang'; this.t = 0; T.mundurkan(); this.on.tenang?.(); return }

@@ -2,9 +2,9 @@
 import { level, type Level } from '../difficulty'
 import type { MissionId } from './missions'
 
-import { DI_FASE5 } from '../halaman'
+import { HALAMAN } from '../halaman'
 
-const KEY = DI_FASE5 ? 'amber-wing.cerita.fase5' : 'amber-wing.cerita' // halaman uji Fase 5 punya progres sendiri
+const KEY = HALAMAN === 'fase5' ? 'amber-wing.cerita.fase5' : 'amber-wing.cerita' // halaman uji Fase 5 punya progres sendiri
 interface Entry { stars: number; best: Partial<Record<Level, number>> }
 interface Data { v: 1; m: Partial<Record<MissionId, Entry>>; seen: string[]; /** babak terjauh yang pernah dicapai, untuk misi yang bisa dimulai dari babaknya */ part?: Partial<Record<MissionId, number>>; /** berapa kali tiap misi diterbangkan */ flown?: Partial<Record<MissionId, number>>; /** keputusan pemain yang diingat cerita */ pilihan?: Pilihan; /** musuh yang dijatuhkan selama cerita: "Musuh jatuh" di 6.0 */ jatuh?: number }
 /** 3.4: nomor sektor yang dibiarkan utuh. Dibaca di 6.2 dan epilog; tidak pernah ditampilkan sebelum itu */
@@ -38,5 +38,13 @@ export const pilihan = () => data.pilihan ?? {}
 export function pilih<K extends keyof Pilihan>(id: K, isi: NonNullable<Pilihan[K]>) { (data.pilihan ??= {})[id] = isi; store() }
 /** satu kapal musuh dijatuhkan */
 export function tambahJatuh(n = 1) { data.jatuh = (data.jatuh ?? 0) + n; store() }
+// --- dibawa ke halaman lain (pindah.ts)
+export const isiProgres = () => data as Readonly<Pick<Data, 'm' | 'pilihan'>>
+/** gabungkan yang dibawa dari halaman lain. Tidak pernah mengurangi: bintang ditambahkan, waktu terbaik yang menang, pilihan yang sudah ada di sini tetap */
+export function gabung(id: MissionId | null, stars: number, best: Partial<Record<Level, number>>, dibiarkan?: number[]) {
+  if (id) { const e = (data.m[id] ??= { stars: 0, best: {} }); e.stars |= stars; for (const [l, s] of Object.entries(best) as [Level, number][]) e.best[l] = Math.min(s, e.best[l] ?? Infinity) }
+  if (dibiarkan && !data.pilihan?.['3.4']) (data.pilihan ??= {})['3.4'] = { dibiarkan }
+  store()
+}
 /** pemain ini sudah pernah menonton atau memainkan sesuatu di cerita */
 export const progressed = () => data.seen.length > 0 || Object.keys(data.m).length > 0
