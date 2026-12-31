@@ -8,6 +8,6 @@ def tiga(a): b = np.zeros_like(a); b = tempel(b, R('R4-L-jet2'), 104, 58, .5, 26
 def jet(a): return tempel(np.zeros_like(a), ekor(R('R4-L-jet2'), KUNING), 168, 168, 1.16, 88, cara='bebas')
 def n4(a):
     """tangan yang melambai ada di balik kaca, di depan wajahnya"""
-    q = [(58, 8), (112, 8), (113, 40), (122, 45), (112, 56), (96, 64), (84, 60), (58, 48)]; c = potong(a, q); b = buang(a, q); k = poli(a, [(106, 64), (122, 52), (140, 44), (146, 62), (140, 84), (124, 76)]); b = tempel(b, c, 124, 64, .62, 12, di=k); b = garis(b, [(114, 60), (124, 74)], (255, 226, 140), 2.); return garis(b, [(120, 55), (134, 78)], (255, 206, 110), 1.6)
-def n4l(a): return hapus(a, [(552, 352), (560, 346), (584, 346), (592, 356), (599, 386), (590, 397), (572, 394), (558, 386), (548, 374)], 4)
+    q = [(58, 8), (112, 8), (113, 40), (122, 45), (112, 56), (96, 64), (84, 60), (58, 48)]; c = potong(a, q); b = buang(a, q); k = poli(a, [(106, 64), (122, 52), (140, 44), (146, 62), (140, 84), (124, 76)]); b = tempel(b, c, 126, 63, .7, 12, di=k, petak=1); b = garis(b, [(114, 60), (124, 74)], (255, 226, 140), 2.); return garis(b, [(120, 55), (134, 78)], (255, 206, 110), 1.6)
+def n4l(a): m = poli(a, [(550, 352), (560, 344), (584, 344), (594, 356), (601, 386), (590, 398), (572, 396), (558, 388), (546, 374)]); b = a.copy(); ys, xs = np.nonzero(m); b[ys, xs] = a[ys - 54, xs - 6]; return b
 POLES = {'N4-L-latar': n4l, 'A6-L-tiga': tiga, 'A6-L-jet': jet, 'N4-L-jet': n4}

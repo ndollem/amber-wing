@@ -148,4 +148,4 @@ Dua panel Fase 3 memakai gambar pengganti dari CX, `manga/fase-3/tambalan-fase-3
 - Jet Cole tidak punya tanduk, hanya garis krem tipis yang dicat di badannya.
 
 ## Mulut di Fase 1 sampai 3
-Sesudah `gerak.py` sebuah misi dijalankan, jalankan `python3 manga/gerak/ucap.py manga/fase-N/<misi>`. Kalau terlewat, mulut tokohnya kembali diam.
+Sesudah `gerak.py` sebuah misi dijalankan, jalankan dulu `python3 manga/gerak/poles.py manga/fase-N/<misi>` kalau misi itu punya `poles.py` (pita lengan, lambang, tambalan), lalu `python3 manga/gerak/ucap.py manga/fase-N/<misi>`. Kalau terlewat, mulut tokohnya kembali diam.

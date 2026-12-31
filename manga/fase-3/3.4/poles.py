@@ -1,0 +1,12 @@
+"""Perbaikan gambar misi 3.4 di atas lapisannya. Dijalankan manga/gerak/poles.py. Cole: lambang banteng di lengan KANAN, jam di pergelangan KIRI. Kotak penerjemah selalu di telinga KANAN."""
+def lambang(a, x, y, rx, ry, dari, lipat):
+    """lambang banteng ditutup kain lengan bajunya, dengan lipatan yang diteruskan"""
+    t = np.linspace(0, 6.283, 30); b = pulas(a, [(x + rx * np.cos(u), y + ry * np.sin(u)) for u in t], dari)
+    for P, w in lipat: b = garis(b, P, (62, 36, 78), w)
+    return b
+KOTAK = lambda: potong(lapisan('fase-3/3.3', 'L4-L-latar'), [(163, 46), (190, 46), (190, 72), (163, 72)])
+def tetes(a):
+    b = np.zeros_like(a); y, x = np.mgrid[0:a.shape[0], 0:a.shape[1]] // 2; m = ((np.abs(x - 10) < 1) & (y > 13) & (y < 18)) | ((x == 11) & (y > 14) & (y < 18)); b = tubuh(b, m, (240, 206, 150)); return b
+def t3(a): return hapus(hapus(a, [(156, 146), (174, 146), (172, 180), (172, 214), (158, 214), (160, 180)], 5), [(178, 148), (196, 148), (192, 180), (190, 230), (178, 230), (180, 180)], 5)
+POLES = {'U2-L-latar': lambda a: lambang(a, 718, 120, 42, 36, [(650, 130), (664, 104), (668, 150), (650, 166)], [([(700, 86), (694, 116), (684, 150)], 3.4), ([(734, 88), (730, 118), (722, 152)], 3.4)]),
+ 'T1-L-latar': lambda a: tempel(a, KOTAK(), 402, 163, .5), 'T1-L-mateo': lambda a: tempel(a, KOTAK(), 29, 59, .5), 'T3-L-latar': t3, 'T3-L-tetes': tetes}

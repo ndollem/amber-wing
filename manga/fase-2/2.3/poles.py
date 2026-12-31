@@ -1,7 +1,7 @@
 """Perbaikan gambar misi 2.3 di atas lapisannya. Dijalankan manga/gerak/poles.py. Pita Bayu amber di lengan KIRI, pita Raka merah di lengan KANAN."""
 def a4b(a):
     """dinding di bekas lampu: papannya dari gambar lampu padam, lalu ambang pintunya diteruskan"""
-    p = hapus(lapisan('fase-2/2.3', 'A4-L-padam'), [(226, 66), (234, 60), (246, 60), (254, 70), (256, 84), (248, 93), (238, 94), (228, 88)], 3); p = garis(p, [(202, 91), (234, 85.5)], (62, 38, 66), 2.); p = garis(p, [(202, 87), (240, 80)], (134, 98, 126), 2.4); p = garis(p, [(236, 82), (236, 100)], (134, 98, 126), 2.4); p = garis(garis(p, [(248, 66), (248, 98)], (104, 74, 106), 1.6), [(240, 62), (240, 78)], (104, 74, 106), 1.6)
+    p = hapus(lapisan('fase-2/2.3', 'A4-L-padam'), [(226, 66), (234, 60), (246, 60), (254, 70), (256, 84), (248, 93), (238, 94), (228, 88)], 3); p = garis(p, [(226, 87), (236, 85)], (62, 38, 66), 1.6)
     b = a.copy(); z = poli(a, [(196, 50), (270, 50), (270, 156), (196, 156)]); b[z] = p[z]; return b
 def kain(a):
     """syal utuhnya memakai rajutan kedua sobekannya: tusukan berbentuk V"""

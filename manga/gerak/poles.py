@@ -3,7 +3,7 @@
   python3 manga/gerak/poles.py manga/fase-2/2.3        (sesudah gerak.py, sebelum ucap.py)
 Daftarnya di <misi>/poles.py: POLES = {lapisan: fungsi(a) -> a}, a = gambar RGBA lapisannya, titiknya dalam piksel lapisan itu.
 Gambar sebelum dipoles disimpan di <misi>/lapisan-asal/, jadi boleh dijalankan berkali-kali."""
-import hashlib, importlib.util, json, os, shutil, sys
+import glob, hashlib, importlib.util, json, os, shutil, sys
 import numpy as np
 from PIL import Image
 A = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [f'{A}/../3d', A]
@@ -28,22 +28,25 @@ def pita(a, q, w=MERAH, lo=70., hi=420., tepi=((0, 1), (2, 3)), t=2.2):
     return b
 def pulas(a, q, dari, benih=5):
     """daerah q diisi kain, kulit, atau dinding yang diambil dari daerah dari (petak 2x2, pola caturnya tetap)"""
-    m, s = poli(a, q) & (a[..., 3] > 0), poli(a, dari) & (a[..., 3] > 0); r = np.random.default_rng(benih); f = a[..., :3].astype(int); s &= np.abs(f - np.median(f[s], 0)).max(2) < 30; yy, xx = np.nonzero(s[::2, ::2]); par = (yy + xx) % 2; b = a.copy(); Y, X = np.nonzero(m); p = (Y // 2 + X // 2) % 2; K = {}
-    pil = [np.flatnonzero(par == i) for i in (0, 1)]; pil = [p_ if len(p_) else np.arange(len(yy)) for p_ in pil]; acak = r.integers(0, 1 << 30, (a.shape[0] // 2 + 1, a.shape[1] // 2 + 1))
-    for y, x, c in zip(Y, X, p): j = pil[c][acak[y // 2, x // 2] % len(pil[c])]; b[y, x, :3] = a[min(yy[j] * 2 + y % 2, a.shape[0] - 1), min(xx[j] * 2 + x % 2, a.shape[1] - 1), :3]
+    m, s = poli(a, q) & (a[..., 3] > 0), poli(a, dari) & (a[..., 3] > 0); f = a[..., :3].astype(int); dk = np.abs(f - np.median(f[s], 0)).max(2); s &= dk < 24; p = np.add(*np.mgrid[0:a.shape[0], 0:a.shape[1]] // 2) % 2; r = np.random.default_rng(benih).integers(-3, 4, (a.shape[0] // 2 + 1, a.shape[1] // 2 + 1)).repeat(2, 0).repeat(2, 1)[:a.shape[0], :a.shape[1]]; b = a.copy()
+    for i in (0, 1): w = np.median(f[s & (p == i)] if (s & (p == i)).any() else f[s], 0); z = m & (p == i); b[z, :3] = np.clip(w + r[..., None], 0, 255).astype(np.uint8)[z]
     return b
-def tempel(a, c, x, y, s=1., r=0., balik=False, di=None, cara='atas'):
+def tempel(a, c, x, y, s=1., r=0., balik=False, di=None, cara='atas', petak=2):
     """gambar RGBA c dengan tengahnya di (x, y), diperbesar s dan diputar r derajat, di petak 2x2. cara: atas = di atas gambar yang ada; belakang = hanya di tempat yang masih kosong; bebas = di mana saja"""
-    im = Image.fromarray(c); im = im.transpose(Image.FLIP_LEFT_RIGHT) if balik else im; im = im.resize((max(1, round(im.width * s / 2)), max(1, round(im.height * s / 2))), Image.LANCZOS).rotate(-r, resample=Image.BICUBIC, expand=True); q = np.array(im); q = q.repeat(2, 0).repeat(2, 1); h, w = q.shape[:2]; x0, y0 = round((x - w / 2) / 2) * 2, round((y - h / 2) / 2) * 2; b = a.copy()
+    im = Image.fromarray(c); im = im.transpose(Image.FLIP_LEFT_RIGHT) if balik else im; im = im.resize((max(1, round(im.width * s / petak)), max(1, round(im.height * s / petak))), Image.LANCZOS).rotate(-r, resample=Image.BICUBIC, expand=True); q = np.array(im); q = q.repeat(petak, 0).repeat(petak, 1); h, w = q.shape[:2]; x0, y0 = round((x - w / 2) / 2) * 2, round((y - h / 2) / 2) * 2; b = a.copy()
     ys, xs = np.nonzero(q[..., 3] > 128); Y, X = ys + y0, xs + x0; ok = (Y >= 0) & (Y < a.shape[0]) & (X >= 0) & (X < a.shape[1]); ys, xs, Y, X = ys[ok], xs[ok], Y[ok], X[ok]; ada = a[Y, X, 3] > 0; ok = {'atas': ada, 'belakang': ~ada, 'bebas': ada | True}[cara] & (di[Y, X] if di is not None else True); b[Y[ok], X[ok], :3] = q[ys[ok], xs[ok], :3]; b[Y[ok], X[ok], 3] = 255; return b
 def buang(a, q): b = a.copy(); b[poli(a, q)] = 0; return b
 def lebarkan(a, n): b = np.zeros((a.shape[0], a.shape[1] + 2 * n, 4), np.uint8); b[:, n:-n] = a; return b   # kedua sisi, jadi letak tengahnya tetap
+def kanvas(a, px, py): b = np.zeros((a.shape[0] + 2 * py, a.shape[1] + 2 * px, 4), np.uint8); b[py:py + a.shape[0], px:px + a.shape[1]] = a; return b   # letaknya disesuaikan lewat KANVAS di berkas poles.py misi itu
+def tubuh(a, m, w): b = a.copy(); c = (np.add(*np.mgrid[0:a.shape[0], 0:a.shape[1]] // 2) % 2)[..., None] * 5; b[m, :3] = np.clip(np.array(w) + c, 0, 255).astype(np.uint8)[m]; b[m, 3] = 255; return b   # daerah m diisi warna w, juga di tempat yang kosong
 def ada(a, q): b = a.copy(); b[poli(a, q), 3] = 255; return b
-def jembatan(a, q):
+def jembatan(a, q, kiri=False):
     """daerah q diisi sambungan warna dari tepi kiri dan kanannya di baris yang sama: latar kabur, papan lantai"""
-    m = poli(a, q) & (a[..., 3] > 0); f = cv2.GaussianBlur(a[..., :3], (0, 0), 1.2).astype(float); b = a.copy()
-    for y in np.nonzero(m.any(1))[0]:
-        x = np.nonzero(m[y])[0]; x0, x1 = max(x[0], 9), min(x[-1], a.shape[1] - 10); ki, ka = f[y, x0 - 8:x0 - 2].mean(0), f[y, x1 + 3:x1 + 9].mean(0); X = np.arange(x0, x1 + 1); w = (X - x0) / max(1, x1 - x0); w = (w * w * (3 - 2 * w))[:, None]; b[y, x0:x1 + 1, :3] = np.clip(ki * (1 - w) + ka * w + ((X // 2 + y // 2) % 2 * 4 - 2)[:, None], 0, 255)
+    m = poli(a, q) & (a[..., 3] > 0); f = cv2.GaussianBlur(a[..., :3], (0, 0), 1.2).astype(float); b = a.copy(); R = []
+    for y in np.nonzero(m.any(1))[0]: x = np.nonzero(m[y])[0]; x0, x1 = max(x[0], 9), min(x[-1], a.shape[1] - 10); R.append((y, x0, x1, f[y, x0 - 8:x0 - 2].mean(0), f[y, x1 + 3:x1 + 9].mean(0)))
+    KI, KA = (nd.gaussian_filter1d(np.array([r[i] for r in R]), 5, axis=0) for i in (3, 4))
+    for (y, x0, x1, _, _), ki, ka in zip(R, KI, KA):
+        ka = ki if kiri else ka; X = np.arange(x0, x1 + 1); w = (X - x0) / max(1, x1 - x0); w = (w * w * (3 - 2 * w))[:, None]; b[y, x0:x1 + 1, :3] = np.clip(ki * (1 - w) + ka * w + ((X // 2 + y // 2) % 2 * 4 - 2)[:, None], 0, 255)
     b[~m] = a[~m]; return b
 def hapus(a, q, j=5, kabur=0.):
     """benda kecil di daerah q dihapus: warnanya diteruskan dari sekelilingnya, dengan bintik catur yang sama"""
@@ -56,5 +59,10 @@ def jalankan(D):
         f = f'{D}/lapisan/{g}.png'
         if J.get(g) != cap(f): shutil.copy(f, f'{O}/{g}.png')   # lapisannya baru dibuat lagi oleh gerak.py
         Image.fromarray(fn(np.array(Image.open(f'{O}/{g}.png').convert('RGBA')))).save(f, optimize=True); J[g] = cap(f)
+    if getattr(M, 'KANVAS', None):   # lapisan yang diperlebar: tinggi dan porosnya dihitung lagi, jadi gambarnya tetap di tempat yang sama
+        for q in sorted(glob.glob(f'{D}/gerak*.json')):
+            K = json.load(open(q))
+            for l in [l for p in K['panel'] for l in p['isi'] if l.get('g') in M.KANVAS and not l.get('_kanvas')]: px, py = M.KANVAS[l['g']]; w, h = Image.open(f"{O}/{l['g']}.png").size; u = l['tinggi'] / h; pv = l.get('pivot', [.5, .5]); l['tinggi'] = u * (h + 2 * py); l['pivot'] = [round((pv[0] * w + px) / (w + 2 * px), 5), round((pv[1] * h + py) / (h + 2 * py), 5)]; l['_kanvas'] = 1
+            json.dump(K, open(q, 'w'), ensure_ascii=False)
     json.dump(J, open(f'{O}/cap.json', 'w'), indent=1); print(os.path.basename(D), 'dipoles:', ' '.join(M.POLES))
 if __name__ == '__main__': jalankan(os.path.abspath(sys.argv[1]))
