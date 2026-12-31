@@ -856,12 +856,16 @@ Amber Wing di dalam kapal utama. Babak A dan C di `src/story/m54/jantung.ts`, du
 | | Kadet | Pilot | Ace |
 |---|---|---|---|
 | Kena sampai gugur, yang kembali tiap putaran | 5, 2 | 5, 1 | 5, 1 |
-| Cincin tiap serangan di putaran 1, 2, 3 | 1, 2, 2 | 2, 2, 3 | 2, 2, 3 |
-| Detik belok tajam per ruas | 1,5 | 1,7 | 1,75 |
-| Detik ia menempel sebelum menerjang | 5,6 | 5,2 | 4,8 |
-| Detik sampai ia bisa Roll lagi | 2,5 | 2,05 | 1,9 |
-| Detik goyahnya di putaran 1, 2, 3 | 8, 7, 6,5 | 6,8, 6, 5,6 | 6, 5,4, 5 |
-| Detik tanda terjangan, tanda cakram | 1,2, 1 | 1,2, 0,95 | 1,1, 0,9 |
+| Cincin tiap serangan di putaran 1, 2, 3 | 1, 2, 2 | 2, 2, 3 | 2, 3, 3 |
+| Seberapa tajam belokannya (0 sampai 1), detik per ruas | 0,42, 1,3 | 0,5, 1,7 | 0,6, 1,85 |
+| Detik ia menempel sebelum menerjang | 6 | 5,2 | 4,1 |
+| Detik ia dikejar sebelum berganti siasat | 10,5 | 9 | 7 |
+| Tajam belokannya, detik antar belokan | 0,78, 1,95 | 1, 1,5 | 1,25, 1,05 |
+| Detik sampai ia bisa Roll lagi | 2,8 | 2,05 | 1,65 |
+| Detik goyahnya di putaran 1, 2, 3 | 8,8, 7,8, 7,3 | 6,8, 6, 5,6 | 6,4, 6, 5,7 |
+| Detik tanda terjangan, tanda cakram | 1,3, 1,2 | 1,2, 0,95 | 0,98, 0,82 |
+| Tinggi cakram (m), cakram sesudah tiap kelopak di putaran 1, 2, 3 | 60, 1, 1, 2 | 72, 1, 2, 2 | 80, 2, 2, 3 |
+| Detik antar cakram selagi ia goyah | 2,1 | 2 | 1,3 |
 
 - **Titik ulang** di tiap putaran. **Bintang** (disembunyikan sampai tamat): tamat, tidak menembak siapa pun di lorong, kena paling banyak lima kali.
 
@@ -874,9 +878,16 @@ Pilot uji, rata-rata 8 permainan. Sepi = bagian waktu tanpa apa pun yang harus d
 | 5.3 Kadet, jempol | 0 jadi 3 | 0 jadi 0 | 146 jadi 148 | 36% jadi 7% | 6 jadi 44 |
 | 5.3 Pilot, jempol | 1,6 jadi 5,9 | 0 jadi 0,3 | 150 jadi 209 | 29% jadi 4% | 8 jadi 54 |
 | 5.3 Ace, biasa | 1,3 jadi 4,9 | 0 jadi 0,3 | 155 jadi 217 | 24% jadi 3% | 10 jadi 56 |
-| 5.4 duel Kadet, biasa | 0 jadi 0,6 | 0 jadi 0 | 55 jadi 105 | 47% jadi 9% | |
-| 5.4 duel Kadet, jempol | 0 jadi 1 | 0 jadi 0 | 56 jadi 103 | 45% jadi 9% | |
-| 5.4 duel Pilot, jempol | 1,9 jadi 6,5 | 0 jadi 0,4 | 72 jadi 163 | 39% jadi 9% | |
-| 5.4 duel Ace, biasa | 2,4 jadi 5,5 | 0,3 jadi 0,3 | 95 jadi 191 | 33% jadi 8% | |
+
+Duel 5.4 disetel dua kali: pertama dibuat lebih sulit dan ramai, lalu sesudah dimainkan pemiliknya, Kadet dilonggarkan sedikit dan Ace dipersulit. Rata-rata 16 permainan, gugur / kena. "Manusia" dan "pemula" meniru jempol di HP: geserannya tidak penuh, bidikannya lambat dan goyang, bingung sebentar tiap keadaan berganti, dan kadang salah arah.
+
+| Pilot uji | Kadet lama, sekarang | Pilot (tetap) | Ace lama, sekarang |
+|---|---|---|---|
+| Biasa | 0 / 0,7, jadi 0 / 0,3 | 0 / 2,1 | 0,3 / 4,4, jadi 1 / 9,9 |
+| Jempol | 0 / 2,1, jadi 0 / 0,3 | 0,4 / 4,9 | 1,3 / 11, jadi 2,7 / 18,6 |
+| Manusia | 0,2 / 6,4, jadi 0 / 2,9 | 2,3 / 17 | 6 / 34, jadi 7,6 / 40 |
+| Pemula | 5,4 / 33,6, jadi 1,2 / 12,6 | 8 / 41 | 8 / 40, jadi 8 / 41 |
+
+Di Kadet, dua pertiga kenanya datang dari cakram cahaya, jadi itu yang paling dilonggarkan: lebih tipis, lebih jarang, dan tandanya lebih awal.
 
 Uji: `node tools/uji-fase5.mjs 5.3 5.4`. Gambar beku: `?misi=5.4&langsung=1&dari=0..4&fase=duel&pola=depan&lagi=1`, `?misi=5.3&langsung=1&dari=0..3&sejak=4&jenis=baris`.

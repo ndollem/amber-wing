@@ -4,6 +4,11 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Duel 5.4: Kadet lebih longgar, Ace lebih sulit
+- Kadet: cakram cahaya lebih tipis, lebih jarang, dan tandanya lebih awal. Belokan untuk melepaskan diri lebih singkat, bidikan lebih lapang, dan Cermin lebih lama goyah dan lebih lama tidak bisa Roll. Urutan dan ramainya duel tetap.
+- Ace: Cermin berbelok lebih tajam dan lebih sering, lebih cepat pulih dari Roll, lebih cepat menerjang, dan Jantung membalas dengan dua sampai tiga cakram.
+- Pilot tidak berubah. Dua pilot uji baru meniru jempol manusia.
+
 ### Fase 5 lebih sulit dan lebih ramai
 Pemilik game menilai semuanya terlalu mudah: 5.3 sepi, dan duel 5.4 hanya menembak Cermin.
 - **5.3**: tiap lapis langit punya gelombang serangan sendiri. Formasi yang menembak, penyerbu yang menabrak di garis menyala, jepitan dari dua sisi, dan kapal pemintal yang menebar tirai damar bercelah. Armada di sekeliling ikut bertempur, dan simpul perisai harus ditahan sambil diserang.

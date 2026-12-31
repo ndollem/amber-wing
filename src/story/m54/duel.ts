@@ -14,8 +14,9 @@ export type Pola = 'buru' | 'lewat' | 'depan' | 'goyah' | 'jaga' | 'silang' | 's
 export interface Kelopak { id: number; e: Musuh; aktif: boolean; /** detik sejak patah, 0 = utuh */ patah: number; /** arahnya dari pusat */ arah: THREE.Vector3 }
 /** cakram cahaya dari Jantung: t negatif = masih tanda. y = tingginya, r = jari-jarinya sekarang */
 export interface Gelombang { t: number; y: number; r: number; kena: boolean }
-export const LAJU_GELOMBANG = 330, TEBAL = 36
+export const LAJU_GELOMBANG = 330
 const v = new THREE.Vector3(), w3 = new THREE.Vector3()
+const tune54 = (n: [number, number, number], p: number) => n[p - 1]
 export class Duel {
   T: Tempur; e: Musuh; putaran = 1; hati = 5; hits = 0; pola: Pola = 'buru'; pt = 0; jam = 0; kelopak: Kelopak[] = []; /** putaran sangkar Jantung (rad) */ putar = 0; gelombang: Gelombang[] = []
   /** melepaskan diri: 0..1 di ruas sekarang, ruas keberapa, dan ke mana harus belok (0 = bebas) */ lepas = 0; ruas = 0; arahLepas = 0; menempel = false
@@ -43,7 +44,7 @@ export class Duel {
   /** misil pemain sampai ke Cermin selagi ia tidak bisa mengelak */
   private kena() { this.e.hp = 1e6; this.e.lengah = false; this.rollT = 9; if (this.latih === 3) this.lulus(); this.T.shot = null; this.ke('goyah', this.tune.goyah[this.putaran - 1]); this.on.goyah?.() }
   private pecah(k?: Kelopak) {
-    if (!k || k.patah) return; k.patah = 0.01; if (this.latih === 4) this.lulus(); const n = this.sisaKelopak.length; this.on.kelopak?.(k, n); this.sinar(); if (this.putaran === 3 || (this.putaran === 2 && this.level !== 'kadet')) this.sinar(1.15)
+    if (!k || k.patah) return; k.patah = 0.01; if (this.latih === 4) this.lulus(); const n = this.sisaKelopak.length; this.on.kelopak?.(k, n); for (let i = 0; i < tune54(this.tune.susun, this.putaran); i++) this.sinar(i * this.tune.jarak)
     if (!n) this.ganti = 2.2
   }
   /** Jantung membalas: cakram cahaya setinggi pemain, sesudah tandanya */
@@ -80,7 +81,7 @@ export class Duel {
     // terlalu lama membiarkannya di ekor: ia menerjang dari belakang, dan roll tidak menolong
     if (!this.latih && !T.shot?.live && (this.lama += dt) > tune.sabar) { this.ke('siap', tune.terjang); this.bidik(); return }
     // melepaskan diri: belok tajam, dan di putaran 2 dan 3 berganti arah
-    if (this.latih === 1) return; const arah = f.turn > 0.5 ? 1 : f.turn < -0.5 ? -1 : 0, benar = arah !== 0 && (!this.arahLepas || arah === this.arahLepas)
+    if (this.latih === 1) return; const arah = f.turn > tune.tajam ? 1 : f.turn < -tune.tajam ? -1 : 0, benar = arah !== 0 && (!this.arahLepas || arah === this.arahLepas)
     this.lepas = clamp(this.lepas + (benar ? dt / tune.lepas : -dt * 0.3), 0, 1); if (this.lepas < 1) return
     this.lepas = 0; if (++this.ruas < this.ruasnya) { this.arahLepas = -arah; this.on.ruas?.(this.arahLepas); return }
     if (this.latih === 2) this.lulus(); this.on.lepas?.(); this.ke('lewat', 0.75)
@@ -110,24 +111,26 @@ export class Duel {
     if (Math.abs(s) < k * dt + 12 && sisi < 27 && !T.safe) { T.safe = 1.4; this.lolos = false; this.luka(); if (this.hati <= 0) return } if (this.pt < 0.45) { e.vel.copy(f.vel); if (this.lolos) { this.ke('lewat', 0.7); this.rollT = 0.1; this.on.lepas?.() } else { this.ke('buru'); this.tembakT = 1.4 } }
   }
   private cakram(dt: number) {
-    const { f } = this; for (const g of this.gelombang) { const lalu = g.t; g.t += dt; if (Number.isNaN(g.y) && g.t >= -this.tune.tanda) { g.y = clamp(f.pos.y + f.vel.y * 0.4, Y - 260, Y + 260); this.on.tanda?.() } if (g.t < 0) continue; if (lalu < 0) this.on.gelombang?.(); g.r = 60 + g.t * LAJU_GELOMBANG; const d = Math.hypot(f.pos.x - PUSAT.x, f.pos.z - PUSAT.z); if (!g.kena && Math.abs(g.r - d) < LAJU_GELOMBANG * dt + 14 && Math.abs(f.pos.y - g.y) < TEBAL && !this.T.safe) { g.kena = true; this.T.safe = 1.2; this.luka(); if (this.hati <= 0) return } }
+    const { f } = this; for (const g of this.gelombang) { const lalu = g.t; g.t += dt; if (Number.isNaN(g.y) && g.t >= -this.tune.tanda) { g.y = clamp(f.pos.y + f.vel.y * 0.4, Y - 260, Y + 260); this.on.tanda?.() } if (g.t < 0) continue; if (lalu < 0) this.on.gelombang?.(); g.r = 60 + g.t * LAJU_GELOMBANG; const d = Math.hypot(f.pos.x - PUSAT.x, f.pos.z - PUSAT.z); if (!g.kena && Math.abs(g.r - d) < LAJU_GELOMBANG * dt + 14 && Math.abs(f.pos.y - g.y) < this.tune.tebal && !this.T.safe) { g.kena = true; this.T.safe = 1.2; this.luka(); if (this.hati <= 0) return } }
     this.gelombang = this.gelombang.filter(g => g.r < 1250)
   }
 }
 
-export interface HabitDuel { at: number; spread: number; shake: number; lag: number; tembak: 'tepat' | 'liar' | 'tidak'; diam?: boolean; /** tidak pernah berbelok tajam untuk melepaskan diri */ lurus?: boolean; /** tidak pernah menyerang kelopak */ lupa?: boolean }
+export interface HabitDuel { at: number; spread: number; shake: number; lag: number; tembak: 'tepat' | 'liar' | 'tidak'; diam?: boolean; /** tidak pernah berbelok tajam untuk melepaskan diri */ lurus?: boolean; /** tidak pernah menyerang kelopak */ lupa?: boolean; /** seperti jempol di HP: geserannya tidak penuh, bidikannya lambat dan goyang, bingung sebentar tiap keadaan berganti, dan kadang salah arah */ manusia?: { penuh: number; lambat: number; bingung: number; salah: number } }
 export function pilotDuel(h: HabitDuel, seed: number) {
-  let t = 0, a = seed * 7919, when = 0, dulu: unknown = null, tunggu = 0, sadar = 0, polaLama = '', sisi = 1; const rnd = () => (a = (a * 16807) % 2147483647) / 2147483647
+  let t = 0, a = seed * 7919, when = 0, dulu: unknown = null, tunggu = 0, sadar = 0, polaLama = '', sisi = 1, keliru = false, mx = 0, my = 0, arahLama = 0; const rnd = () => (a = (a * 16807) % 2147483647) / 2147483647
   return (d: Duel, dt: number, o: Input, act: { roll(): void; fire(): void }) => {
-    t += dt; tunggu -= dt; const { f, T, e } = d; if (h.diam) return o; if (d.pola !== polaLama) { polaLama = d.pola; sadar = 0; sisi = rnd() < 0.5 ? 1 : -1 } sadar += dt; const goyang = (k: number) => h.shake * Math.sin(t * k + seed) * Math.sin(t * k * 0.4 + seed * 2)
+    t += dt; tunggu -= dt; const { f, T, e } = d; if (h.diam) return o; if (d.pola !== polaLama) { polaLama = d.pola; sadar = 0; sisi = rnd() < 0.5 ? 1 : -1; keliru = !!h.manusia && rnd() < h.manusia.salah } if (d.arahLepas !== arahLama) { arahLama = d.arahLepas; sadar = 0; keliru = !!h.manusia && rnd() < h.manusia.salah } sadar += dt; const M = h.manusia, salah = keliru && sadar < 1.1; const goyang = (k: number) => h.shake * Math.sin(t * k + seed) * Math.sin(t * k * 0.4 + seed * 2)
     const s = T.shot; if (s?.live && s !== dulu) when = h.at + (rnd() - 0.5) * h.spread; dulu = s?.live ? s : null; if (s?.live && h.at > 0 && s.tti < when && !f.rollWait) act.roll()
     const kejar = (p: THREE.Vector3) => { v.subVectors(p, f.pos); const yaw = wrap(Math.atan2(-v.x, -v.z) - f.yaw), l = v.length(); o.x = clamp(-yaw * 2.4 + goyang(1.3), -1, 1); o.y = clamp((f.pitch - Math.asin(clamp(v.y / l, -1, 1))) * 3 + goyang(1.7), -1, 1) }
     const target = d.sisaKelopak.slice().sort((p, q) => p.e.pos.distanceTo(f.pos) - q.e.pos.distanceTo(f.pos))[0], bolehK = target && !h.lupa && (d.pola === 'goyah' || d.pola === 'lewat')
-    if (bolehK) { if (target.e.sasaran) kejar(target.e.pos); else { w3.copy(target.arah).setY(0).multiplyScalar(420).add(PUSAT); kejar(w3) } } else if (d.pola === 'buru') { if (!h.lurus && sadar > h.lag) { o.x = d.arahLepas || sisi; o.y = goyang(1.1) * 0.6 } } else kejar(e.pos)
+    if (bolehK) { if (target.e.sasaran) kejar(target.e.pos); else { w3.copy(target.arah).setY(0).multiplyScalar(420).add(PUSAT); kejar(w3) } } else if (d.pola === 'buru') { if (!h.lurus && sadar > h.lag) { o.x = (d.arahLepas || sisi) * (salah && d.arahLepas ? -1 : 1); o.y = goyang(1.1) * 0.6 } } else kejar(e.pos)
     if (d.pola === 'siap' && d.tune.terjang - d.pt > h.lag) { o.x = sisi; o.y = -0.6 }
-    const g = d.gelombang.find(g => !Number.isNaN(g.y) && !g.kena && g.t > -d.tune.tanda + h.lag && g.r < Math.hypot(f.pos.x - PUSAT.x, f.pos.z - PUSAT.z)); if (g && Math.abs(f.pos.y - g.y) < 54) o.y = f.pos.y >= g.y ? -1 : 1
+    const g = d.gelombang.find(g => !Number.isNaN(g.y) && !g.kena && g.t > -d.tune.tanda + h.lag && g.r < Math.hypot(f.pos.x - PUSAT.x, f.pos.z - PUSAT.z)); if (g && Math.abs(f.pos.y - g.y) < d.tune.tebal + 18) o.y = f.pos.y >= g.y ? -1 : 1
+    if (g && salah && Math.abs(f.pos.y - g.y) < d.tune.tebal + 18) o.y = -o.y
+    if (M) { if (sadar < M.bingung && d.pola !== 'buru') { o.x *= 0.25; o.y *= 0.25 } const k = damp(M.lambat, dt); mx = lerp(mx, clamp(o.x, -1, 1) * M.penuh, k); my = lerp(my, clamp(o.y, -1, 1) * M.penuh, k); o.x = mx; o.y = my }
     if (h.tembak === 'tidak' || T.lock < 1 || tunggu > 0 || d.pola === 'buru') return o; if (h.tembak === 'liar') { act.fire(); tunggu = 0.35; return o }
-    if (T.prey === e) { if (d.terbuka || (d.pt > 1.5 && !e.spin && T.ammo > 1)) { act.fire(); tunggu = d.terbuka ? 0.35 : 0.55 + h.lag } } else if (T.prey?.jenis === 'pos' && d.pola !== 'jaga') { act.fire(); tunggu = 0.7 + h.lag }
+    if (T.prey === e) { if (d.terbuka || (d.pt > 1.5 && !e.spin && T.ammo > 1 && !(M && sadar < M.bingung))) { act.fire(); tunggu = d.terbuka ? 0.35 + (M ? 0.3 : 0) : 0.55 + h.lag + (M ? 0.35 : 0) } } else if (T.prey?.jenis === 'pos' && d.pola !== 'jaga') { act.fire(); tunggu = 0.7 + h.lag }
     return o
   }
 }
