@@ -10,4 +10,4 @@ def n4(a):
     """tangan yang melambai ada di balik kaca, di depan wajahnya"""
     q = [(58, 8), (112, 8), (113, 40), (122, 45), (112, 56), (96, 64), (84, 60), (58, 48)]; c = potong(a, q); b = buang(a, q); k = poli(a, [(106, 64), (122, 52), (140, 44), (146, 62), (140, 84), (124, 76)]); b = tempel(b, c, 126, 63, .7, 12, di=k, petak=1); b = garis(b, [(114, 60), (124, 74)], (255, 226, 140), 2.); return garis(b, [(120, 55), (134, 78)], (255, 206, 110), 1.6)
 def n4l(a): m = poli(a, [(550, 352), (560, 344), (584, 344), (594, 356), (601, 386), (590, 398), (572, 396), (558, 388), (546, 374)]); b = a.copy(); ys, xs = np.nonzero(m); b[ys, xs] = a[ys - 54, xs - 6]; return b
-POLES = {'N4-L-latar': n4l, 'A6-L-tiga': tiga, 'A6-L-jet': jet, 'N4-L-jet': n4}
+POLES = {'A6-L-asap': np.zeros_like, 'N4-L-latar': n4l, 'A6-L-tiga': tiga, 'A6-L-jet': jet, 'N4-L-jet': n4}
