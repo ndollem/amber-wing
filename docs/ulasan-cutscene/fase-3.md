@@ -37,7 +37,7 @@ Wajib, mulut (5):
 |---|---|---|---|---|---|
 | K3b | 1:00.8 | Zainab (diceritakan narator) | bentuk salah | 1:01.7-1:03.2 | lompat dari tertutup ke paling lebar lalu macet satu detik; pakai bentuk tengah sebagai jembatan, haluskan juga K3c 1:10 |
 | K5b | 1:25.6 | Cole | diam | 1:25.9-1:26.9, 1:27.7-1:28.5 |  |
-| K7b | 1:37.5 | Mateo | regang | 1:37.7-1:38.9, 1:39.6-1:42.3 | dalam tawa, memenuhi layar |
+| K7b | 1:37.5 | Mateo | regang | 1:37.7-1:38.9, 1:39.6-1:42.3 | terus tertawa, memenuhi layar |
 | K7c | 1:42.8 | Mateo | regang | 1:43.1-1:43.7, 1:44.5-1:45.2 | mulut Bayu biarkan diam |
 | K9b | 1:59.0 | Hana | diam | 1:59.3-1:59.6, 2:00.4-2:01.3 | mulutnya kecil, dua bentuk cukup |
 
@@ -70,7 +70,7 @@ Wajib, mulut (5):
 | L6 | 0:28.9 | Cole | regang | 0:29.1-0:30.7, 0:31.2-0:32.0, 0:32.6-0:33.5 | menganga; uap napas keluar hanya saat terbuka |
 | L6b | 0:34.1 | Cole | regang | 0:34.3-0:35.4, 0:35.8-0:36.5 | menutup sesudah selesai |
 | L8 | 0:44.2 | Bayu | regang | 0:44.5-0:45.2, 0:46.1-0:46.9, 0:47.2-0:48.2, 0:48.8-0:49.8 | pengakuan terpenting cutscene ini |
-| L8b | 0:50.4 | Bayu | regang | 0:50.7-0:51.7, 0:52.4-0:53.9 | dan terlalu dekat, seperti stiker di pipi; batasi dekatnya seperti L8 di 0:47 |
+| L8b | 0:50.4 | Bayu | regang | 0:50.7-0:51.7, 0:52.4-0:53.9 | terlalu dekat, seperti stiker di pipi; batasi dekatnya seperti L8 di 0:47 |
 | F6 | 1:29.2 | Zainab | regang | 1:29.2-1:30.2, 1:30.8-1:31.6, 1:32.5-1:33.9, 1:35.0-1:36.5, 1:37.3-1:37.7 | arahkan kamera di antara mata dan mulut supaya mulut tidak tertutup subtitle |
 
 Wajib, lainnya:
