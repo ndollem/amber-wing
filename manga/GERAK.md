@@ -146,3 +146,6 @@ Dua panel Fase 3 memakai gambar pengganti dari CX, `manga/fase-3/tambalan-fase-3
 - Shader menghitung gelombang dan geseran badan dalam pixel lapisan. Karena itu `tambalan.rapatkan(out)` harus dipanggil sesudah `susun()`.
 - Kelima jet parkir di geladak Meridian, jadi di latarnya hanya ada menara Meridian. Lambung yang tergambar di gambar CX dihapus lewat kode.
 - Jet Cole tidak punya tanduk, hanya garis krem tipis yang dicat di badannya.
+
+## Mulut di Fase 1 sampai 3
+Sesudah `gerak.py` sebuah misi dijalankan, jalankan `python3 manga/gerak/ucap.py manga/fase-N/<misi>`. Kalau terlewat, mulut tokohnya kembali diam.
