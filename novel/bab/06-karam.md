@@ -4,11 +4,11 @@ Yang gugur berdiri di barisan paling belakang, dan tahun ini barisan itu isinya 
 
 Dua orang, kalau Sekar dihitung. Sekar bukan kadet dan tidak punya tempat resmi, jadi ia memilih tempat itu. Seragam upacaranya salah kancing. Bayu sudah memberitahunya, dan Sekar menjawab bahwa kalau diperbaiki sekarang ia akan kelihatan seperti orang yang tadi salah kancing.
 
-Langit bersih sehabis hujan. Ambernya begitu rata dan bening sampai bayangan tiang bendera kelihatan seperti digambar. Lapangan itu penuh. Keluarga-keluarga duduk di tribun dengan kipas dan rantang; ada adik-adik kecil yang sudah bosan; ada seorang ibu dengan handuk dapur yang masih tersampir di bahunya, seolah ia berangkat dari rumah di tengah menggoreng sesuatu, melambai-lambai heboh ke arah barisan depan. "Lang! Gilang! Sini, lihat Mama!" Telinga lebar di barisan depan itu menjadi merah.
+Langit bersih sehabis hujan. Ambernya begitu rata dan bening sampai bayangan tiang bendera kelihatan seperti digambar. Lapangan itu penuh. Keluarga-keluarga duduk di tribun dengan kipas dan rantang; ada adik-adik kecil yang sudah bosan; ada seorang bapak yang melambai heboh ke arah yang salah. Ibu Gilang tidak datang. Seluruh asrama tahu ceritanya, karena Gilang mengulanginya tiap malam selama sebulan: lutut ibunya tidak kuat naik kapal, jadi perempuan itu akan menunggu di balkon rumah susunnya di ibu kota, di gedung yang catnya biru, dan begitu lulus Gilang akan terbang lewat depan jendelanya. Ibunya sudah membeli kamera.
 
 Di tengah tribun, di antara medali-medali, duduk Marsekal. Kedua tangannya di atas tongkat.
 
-Semalam Bayu mengepak tasnya. Tidak ada yang menyuruh. Ia hanya merasa lebih baik kalau tas itu sudah siap. Mayor Wulan datang ke kamarnya jam sepuluh, melihat tas itu, lalu memandang ke jendela dan berkata bahwa ujian ulang ada di bulan ketiga, kalau ia mau, dan bahwa menurut pendapat pribadinya yang tidak perlu dicatat siapa pun, ia harus mau. Gilang akan disidang besok sesudah upacara. Ibunya sudah terlanjur di kapal dan belum diberi tahu.
+Semalam Bayu mengepak tasnya. Tidak ada yang menyuruh. Ia hanya merasa lebih baik kalau tas itu sudah siap. Mayor Wulan datang ke kamarnya jam sepuluh, melihat tas itu, lalu memandang ke jendela dan berkata bahwa ujian ulang ada di bulan ketiga, kalau ia mau, dan bahwa menurut pendapat pribadinya yang tidak perlu dicatat siapa pun, ia harus mau. Gilang akan disidang besok, sesudah upacara. Ibunya belum diberi tahu.
 
 "Kamu bisa ikut bicara di sidang itu," kata Mayor Wulan. "Kamu yang harusnya ada di jet itu."
 
@@ -44,7 +44,7 @@ Ada yang masih bertepuk tangan. Ia berhenti, malu, sendirian.
 
 "Sejak hari pertama kami mengerjai Karam, dan aku membiarkannya." Raka berhenti. Ia memegang tepi mimbar. Dari sejauh itu pun Bayu bisa melihat bahwa ia harus menarik napas dulu sebelum melanjutkan. "Kemarin pesawatnya kami rusak. Cuma, ternyata aku yang menerbangkannya."
 
-Tribun berdengung. Di barisan depan, kepala dengan topi yang hari ini terpasang lurus menunduk sangat dalam. Ibu berhanduk dapur itu berhenti melambai. Tangannya tinggal di udara.
+Tribun berdengung. Di barisan depan, kepala dengan topi yang hari ini terpasang lurus menunduk sangat dalam.
 
 "Karam tahu semua itu waktu dia belok. Dia dengar di radio. Dia tahu dia bakal gugur." Kepala Raka bergerak. Ia mencari sesuatu di belakang barisan, melewati topi-topi perwira yang seragam, dan ketika ia menemukannya ia tidak melepaskannya lagi. "Dan dia tetap datang menjemputku."
 
@@ -114,4 +114,4 @@ Ia mengangkat kepala.
 
 ---
 
-[← 5. Ujian Akhir](05-ujian-akhir.md) · [Daftar isi](../README.md)
+[← 5. Ujian Akhir](05-ujian-akhir.md) · [Daftar isi](../README.md) · [7. Upacara →](07-upacara.md)

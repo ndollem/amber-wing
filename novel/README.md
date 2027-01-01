@@ -21,10 +21,10 @@ Novel ini mengikuti cerita game Amber Wing dari prolog sampai selesai. Alurnya s
 
 ### Bagian Dua: Langit Jatuh
 
-- 7. Upacara (misi 2.1), *sedang ditulis*
-- 8. Jembatan Udara (misi 2.2), *sedang ditulis*
-- 9. Labirin Batu (misi 2.3), *sedang ditulis*
-- 10. Elang (misi 2.4), *sedang ditulis*
+- [7. Upacara](bab/07-upacara.md) (misi 2.1)
+- [8. Jembatan Udara](bab/08-jembatan-udara.md) (misi 2.2)
+- [9. Labirin Batu](bab/09-labirin-batu.md) (misi 2.3)
+- [10. Elang](bab/10-elang.md) (misi 2.4)
 
 ### Bagian Tiga: Sayap Gabungan
 

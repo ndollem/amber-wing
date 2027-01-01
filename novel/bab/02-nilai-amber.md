@@ -12,7 +12,7 @@ Di luar jangkrik berbunyi. Togar melihat ke pintu. Sudah empat kali ia melihat k
 
 Gilang tertawa kecil lewat hidung. "Ketahuan sama siapa? Memangnya ada yang mau percaya omongan Karam?"
 
-Ia menaikkan misil latihan itu ke bahunya dan berjalan keluar. Langkahnya ringan. Itulah yang selalu membuat Togar iri kepada Gilang. Apa pun yang Gilang lakukan terasa ringan. Waktu hari pertama, ketika semua orang di asrama melihat badan Togar dan diam-diam menjauh, Gilang yang duduk di ranjang bawahnya, mengeluarkan dua lembar roti berisi cokelat buatan ibunya, dan berkata, "Kamu makan berapa, sih? Dua? Empat? Aku bisa minta Mama bikin lebih." Sejak itu Togar ikut ke mana saja Gilang pergi. Ia belum pernah menyesalinya sampai bulan ini.
+Ia menaikkan misil latihan itu ke bahunya dan berjalan keluar. Langkahnya ringan. Itulah yang selalu membuat Togar iri kepada Gilang. Apa pun yang Gilang lakukan terasa ringan. Waktu hari pertama, ketika semua orang di asrama melihat badan Togar dan diam-diam menjauh, Gilang yang duduk di ranjang bawahnya, mengeluarkan dua lembar roti berisi cokelat buatan ibunya, dan berkata, "Kamu makan berapa, sih? Dua? Empat? Aku bisa minta Ibu bikin lebih." Sejak itu Togar ikut ke mana saja Gilang pergi. Ia belum pernah menyesalinya sampai bulan ini.
 
 Ada dua lubang kosong di rak. Togar memandanginya.
 
