@@ -3,6 +3,8 @@ import { execFile, execFileSync } from 'node:child_process'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import sharp from 'sharp'
 const [, , apk, out, lama] = process.argv, P = 'io.github.ndollem.amberwing', salah = []; mkdirSync(out, { recursive: true })
+/** adegan yang diperiksa di APK: [misi yang dibuka, adegan yang harus muncul berurutan] */
+const ADEGAN = [['6.3', ['6.3-buka']], ['6.4', ['6.3-persimpangan', '6.4-buka']]]
 const adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 1 << 28 }), sh = c => { try { return adb('shell', c).trim() } catch (e) { return String(e.stdout ?? '').trim() } }, tunggu = ms => new Promise(r => setTimeout(r, ms))
 const harus = (apa, ya, ket = '') => { console.log(`${ya ? 'OK   ' : 'SALAH'} ${apa}${ket !== '' ? `  [${ket}]` : ''}`); if (!ya) salah.push(apa) }
 /** simpan gambarnya, dan tulis ukurannya: layar yang hitam atau kosong punya ragam warna kecil. Kiri, tengah, kanan */
@@ -41,8 +43,9 @@ const kembali = async () => { sh('input keyevent 4'); await tunggu(900) }, suara
 
 sh('settings put secure immersive_mode_confirmations confirmed'); sh('svc power stayon true'); 
 const versiApk = () => sh(`dumpsys package ${P}`).match(/versionCode=(\d+)/)?.[1]
+const PROGRES = JSON.stringify({ v: 1, m: { '1.1': { stars: 7, best: { kadet: 81.5 } }, '1.2': { stars: 3, best: {} } }, seen: ['0-prolog@3'] })
 if (lama) { // pemain sudah punya versi lama dengan progres di dalamnya
-  adb('install', '-r', lama); mulai(); await sambung(); await sampai(`${ada('#to-story')} && !${ada('#load')}`, 120); await js('localStorage.setItem("uji-lama", "1")'); await tunggu(6000); ws.close(); sh(`am force-stop ${P}`); console.log('      versi lama terpasang:', versiApk())
+  adb('install', '-r', lama); mulai(); await sambung(); await sampai(`${ada('#to-story')} && !${ada('#load')}`, 120); await js(`localStorage.setItem("uji-lama", "1"); localStorage.setItem("amber-wing.cerita", ${JSON.stringify(PROGRES)})`); await tunggu(6000); ws.close(); sh(`am force-stop ${P}`); console.log('      versi lama terpasang:', versiApk())
 }
 let menimpa = ''; try { menimpa = adb('install', '-r', apk) } catch (e) { menimpa = String(e.stderr ?? e) } harus('APK terpasang' + (lama ? ', menimpa versi lama' : ''), /Success/.test(menimpa), `versi ${versiApk()}`)
 // foto beruntun selama dibuka, dari dalam HP, supaya terlihat perpindahan layar pembuka Android ke layar pembuka game
@@ -51,7 +54,11 @@ for (let i = 10; i < 36; i++) { const r = execFileSync('adb', ['exec-out', 'cat'
   for (let j = 0; j < d.length; j += 3) { const [R, G, B] = [d[j], d[j + 1], d[j + 2]]; if (R > 240 && G > 240 && B > 240) putih++; if (Math.abs(R - 28) + Math.abs(G - 30) + Math.abs(B - 57) < 12) malam++; if (R > 220 && G > 150 && B < 80) emas++ }
   await g.png().toFile(`${out}/buka-${i}.png`); console.log(`      buka ${i}: ${w}x${h} putih ${(100 * putih / n).toFixed(1)}% malam ${(100 * malam / n).toFixed(1)}% emas ${(100 * emas / n).toFixed(1)}%`) }
 console.log('     ', sh('logcat -d -s AmberWing:I *:S | grep dilepas')); await sambung()
-if (lama) harus('progres dari versi lama tetap ada', await js('localStorage.getItem("uji-lama")') === '1')
+if (lama) {
+  const p = await js('localStorage.getItem("amber-wing.cerita")'); harus('progres dari versi lama tetap ada', await js('localStorage.getItem("uji-lama")') === '1' && p === PROGRES)
+  await sampai(`${ada('#to-story')} && !${ada('#load')}`, 120); harus('layar judul melanjutkan dari 1.3', /1\.3/.test(await js('document.querySelector("#to-story").textContent')), await js('document.querySelector("#to-story").textContent'))
+  await js('localStorage.removeItem("amber-wing.cerita"); void location.reload()'); await tunggu(4000); ws.close(); await sambung() // sisanya diuji sebagai pemain baru
+}
 console.log('WebView:', await js('navigator.userAgent'))
 harus('layar judul tampil', await sampai(`${ada('#to-story')} && !${ada('#load')}`, 120)); await tunggu(3000); const f1 = await foto('01-judul'); harus('layar judul benar-benar tergambar', f1.w > f1.h && f1.ragam.every(x => x > 20)); harus('bilah Android tersembunyi', !/type=(statusBars|navigationBars)[^\n]*visible=true/.test(sh('dumpsys window | grep -A40 mInsetsSourceProviders; dumpsys window windows | grep "InsetsSource "'))); await kamera('judul')
 const L = await js('({ w: innerWidth, h: innerHeight, r: devicePixelRatio, asal: location.origin, aman: isSecureContext, penuh: document.fullscreenEnabled, putar: !document.querySelector("#putar").hidden, tombolPenuh: document.body.classList.contains("bisa-penuh") })'), [pa, pb] = sh('wm size').match(/(\d+)x(\d+)/).slice(1).map(Number)
@@ -82,6 +89,17 @@ mulai(); await tunggu(1500); await js("void (location.href = '/index.html?misi=1
 for (let i = 0; i < 80 && !(await js('document.body.classList.contains("ms-fly")')); i++) { if (await js(ada('#ms-cut.on .cs-skip'))) await ketuk('#ms-cut.on .cs-skip'); else if (await js(ada('#ms-screen .go'))) await ketuk('#ms-screen .go'); await tunggu(1500) }
 harus('misi 1.1 terbang', await js('document.body.classList.contains("ms-fly")')); await tunggu(6000); const f6 = await foto('06-terbang'); harus('terbangnya tergambar', f6.ragam.every(x => x > 15)); await kamera('terbang'); console.log('      fps:', await js('document.querySelector("#fps").textContent'))
 await kembali(); harus('Kembali saat terbang: jeda', await sampai(ada('#ms-screen.paused'), 15) && diDepan(), JSON.stringify(await js('({ layar: document.querySelector("#ms-screen").className, badan: document.body.className })'))); await foto('07-jeda')
+// --- cutscene yang baru dipasang: tiap adegan harus terunduh dari situs dan berjalan bergerak, menurut urutan
+async function rangkai(misi, harap) {
+  await js(`void (location.href = '/index.html?misi=${misi}')`); await tunggu(4000); ws.close(); await sambung(); const urut = []; let n = 0
+  for (const batas = Date.now() + 150000; Date.now() < batas && urut.length < harap.length; await tunggu(700)) {
+    const a = await js('(() => { const r = document.querySelector("#ms-cut.on .cs-root"); return r ? { id: r.dataset.adegan, t: Number(r.dataset.t ?? 0), teks: !!r.querySelector(".cs-box") } : null })()')
+    if (a?.teks) { urut.push(`${a.id} (teks)`); break }
+    if (a && a.t > 2 && urut.at(-1) !== a.id) { urut.push(a.id); await foto(`adegan-${misi}-${++n}`); if (urut.length < harap.length) { await js('document.querySelector("#ms-cut.on .cs-skip")?.click()'); await tunggu(1500) } }
+  }
+  harus(`adegan ${harap.join(', lalu ')} berjalan`, urut.join() === harap.join(), urut.join(', '))
+}
+for (const [misi, harap] of ADEGAN) await rangkai(misi, harap)
 // dimatikan paksa, lalu dibuka lagi di HP yang kameranya di sudut. Emulasinya dipasang selagi aplikasi mati, karena menggantinya membuat Android memulai ulang tampilan
 ws.close(); sh(`am force-stop ${P}`); sh('cmd overlay enable com.android.internal.display.cutout.emulation.hole'); await tunggu(3000); mulai(); await sambung(); harus('sesudah ditutup paksa, simpanan masih ada', await js('localStorage.getItem("uji-apk")') === '1')
 const judul = () => sampai(`${ada('#to-story')} && !${ada('#load')}`, 90); await judul(); await tunggu(2000); const sudut = await js('innerWidth * devicePixelRatio'); harus('kamera di sudut: gambarnya tetap memenuhi layar', Math.abs(sudut - Math.max(pa, pb)) < 4, sudut); await foto('08-kamera-sudut'); await kamera('sudut, judul')
