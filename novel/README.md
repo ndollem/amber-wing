@@ -1,0 +1,80 @@
+# Amber Wing
+
+*Sebuah novel*
+
+Langit sudah dua tahun berwarna amber ketika seorang kadet pindahan dengan topi penerbang kebesaran melapor ke akademi di tengah laut. Semua orang sudah tahu julukannya. Tidak ada yang tahu kenapa ia diterima.
+
+Novel ini mengikuti cerita game Amber Wing dari prolog sampai selesai. Alurnya sama dengan game. Yang ditambahkan adalah bagian yang tidak sempat diceritakan di sana.
+
+## Daftar isi
+
+- [Prolog: Laut Banda](bab/00-prolog.md)
+
+### Bagian Satu: Amber
+
+- [1. Sayap Pinjaman](bab/01-sayap-pinjaman.md) (misi 1.1)
+- 2. Nilai Amber (misi 1.2), *sedang ditulis*
+- 3. Tiga Lawan Satu (misi 1.3), *sedang ditulis*
+- 4. Malam Tanpa Lampu (misi 1.4), *sedang ditulis*
+- 5. Ujian Akhir (misi 1.5), *sedang ditulis*
+- 6. Karam (misi 1.5), *sedang ditulis*
+
+### Bagian Dua: Langit Jatuh
+
+- 7. Upacara (misi 2.1), *sedang ditulis*
+- 8. Jembatan Udara (misi 2.2), *sedang ditulis*
+- 9. Labirin Batu (misi 2.3), *sedang ditulis*
+- 10. Elang (misi 2.4), *sedang ditulis*
+
+### Bagian Tiga: Sayap Gabungan
+
+- 11. Surat Mayor Wulan (misi 3.0), *sedang ditulis*
+- 12. Siap (misi 3.1), *sedang ditulis*
+- 13. Bangkai (misi 3.2), *sedang ditulis*
+- 14. Topan (misi 3.3), *sedang ditulis*
+- 15. Ladang Damar (misi 3.4), *sedang ditulis*
+- 16. Hujan di Sungai Nil (misi 3.5), *sedang ditulis*
+- 17. Lumbung (misi 3.6), *sedang ditulis*
+
+### Bagian Empat: Damar
+
+- 18. Mesin yang Berbisik (misi 4.1), *sedang ditulis*
+- 19. Tamu Tak Diundang (misi 4.2), *sedang ditulis*
+- 20. Cermin (misi 4.3), *sedang ditulis*
+- 21. Konferensi (misi 4.4), *sedang ditulis*
+- 22. Tanpa Cincin (misi 4.5), *sedang ditulis*
+- 23. Menyeberang (di antara misi), *sedang ditulis*
+- 24. Fajar (misi 4.6), *sedang ditulis*
+
+### Bagian Lima: Langit Biru
+
+- 25. Di Bawah Es (misi 5.1), *sedang ditulis*
+- 26. Dua Front (misi 5.2), *sedang ditulis*
+- 27. Pintu Langit (misi 5.3), *sedang ditulis*
+- 28. Jantung (misi 5.4), *sedang ditulis*
+- 29. Biru (misi 5.4), *sedang ditulis*
+
+### Bagian Enam: Siap?
+
+- 30. Tiga Ketukan (misi 6.0), *sedang ditulis*
+- 31. Laut Banda (misi 6.1), *sedang ditulis*
+- 32. Harmattan (misi 6.2), *sedang ditulis*
+- 33. Suara Dunia (misi 6.3), *sedang ditulis*
+- 34. Persimpangan (di antara misi), *sedang ditulis*
+- 35. Longhorn (misi 6.4), *sedang ditulis*
+- 36. Siap? (misi 6.5), *sedang ditulis*
+
+### Dua Akhir
+
+Kedua bab ini sama-sama akhir yang sebenarnya. Bab 36 menjelaskan kapan memilihnya.
+
+- 37. Pagi (misi 6.5), *sedang ditulis*
+- 38. Jaga Malam (misi 6.5), *sedang ditulis*
+
+## Catatan penulis
+
+**Penuh bocoran.** Buka sesudah selesai membaca.
+
+- [Plot hole dan perbaikannya](catatan/1-plot-hole.md)
+- [Kerangka bab](catatan/2-kerangka-bab.md)
+- [Garis waktu, umur, dan benda](catatan/3-garis-waktu.md)
