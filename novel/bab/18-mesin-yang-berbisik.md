@@ -6,7 +6,7 @@ Dua pilot uji duduk di pojok hanggar dengan lengan digips. Yang satu lengan kiri
 
 Mereka semua memandangi jet itu.
 
-Hanggar itu berdiri di atas es, di Islandia, di tempat uap keluar dari retakan tanah dan siang hari tidak pernah benar-benar yakin pada dirinya sendiri. Di tengahnya ada Alap berekor jingga milik Bayu. Kedua mesinnya yang lama sudah dicabut dan tergeletak di lantai seperti gigi. Di tempat mereka, di antara dua sirip, dipeluk kabel, pipa, dan setidaknya satu ikat pinggang, ada sebuah benda bening sebesar tong. Warnanya amber. Di dalamnya sesuatu bergerak, lambat, seperti madu yang diputar dengan sendok.
+Hanggar itu berdiri di atas es, di Islandia, di tempat uap keluar dari retakan tanah dan siang hari tidak pernah benar-benar yakin pada dirinya sendiri. Di tengahnya ada Alap berekor jingga milik Bayu. Kedua mesinnya yang lama sudah dicabut dan tergeletak di lantai seperti gigi. Di tempat mereka, di antara dua sirip, dipeluk kabel, pipa, dan setidaknya satu ikat pinggang, ada sebuah benda bening sepanjang mobil. Warnanya amber. Di dalamnya sesuatu bergerak, lambat, seperti madu yang diputar dengan sendok. Kelopak-kelopak toska menguncup di sekelilingnya, seperti bunga yang belum percaya bahwa hari sudah pagi.
 
 Sudah sebulan sejak ngarai itu. Lonceng-lonceng berbunyi selama tiga hari, lalu orang turun dari menaranya dan kembali menyalakan radio, karena kapal-kapal itu tetap datang. Lebih banyak malah. Hanya caranya yang berubah, kata Hana, yang menghitungnya: dulu mereka datang dan langsung mulai, sekarang mereka sering berhenti di tepi kota dan menggantung di sana berjam-jam, seperti orang yang lupa mau berkata apa. Sejak itu Direktorat terburu-buru.
 

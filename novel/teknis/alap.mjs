@@ -1,4 +1,4 @@
-// Lembar 3: Alap, jet akademi (bab 3)
+// Lembar 2: Alap, jet akademi (bab 3)
 import { campur, deret } from './alat/lukis.mjs'
 import { BAHAN, badan, dariGame, garisSayap, jendela, model, sambungan, sayapBuka } from './alat/dari-game.mjs'
 import * as I from './alat/isi.mjs'
@@ -38,5 +38,5 @@ judulKecil(l, 'A', 'Yang membedakan hanya ujung ekornya', 148, 14.5)
 tangan(l, 'Yang jingga. Jangan ketukar lagi.', 172, 44, 50)
 tangan(l, 'Baru dicuci. Cat kuningnya belum mau hilang.', 76, 184, 50)
 penunjukCari(l, G, O, hanya(isi)); daftarBagian(l, isi)
-kotakJudul(l, 150, 174, 121, { nama: 'ALAP', sub: 'Jet latih lanjut akademi. Semua orang punya satu.', isi: [['Bengkel', 'Akademi Udara Wirasakti', 2.2], ['Montir', 'Sekar', 1], ['Lembar', '3', 0.7]] })
+kotakJudul(l, 150, 174, 121, { nama: 'ALAP', sub: 'Jet latih lanjut akademi. Semua orang punya satu.', isi: [['Bengkel', 'Akademi Udara Wirasakti', 2.2], ['Montir', 'Sekar', 1], ['Lembar', '2', 0.7]] })
 l.simpan('alap')

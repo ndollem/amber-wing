@@ -1,4 +1,4 @@
-// Lembar 2: Mesin Damar di ekor Alap (bab 18)
+// Lembar 9: Mesin Damar di ekor Alap (bab 18)
 import { campur, deret, gambar, pandang } from './alat/lukis.mjs'
 import { Lembar } from './alat/lembar.mjs'
 import { penunjuk } from './alat/penunjuk.mjs'
@@ -42,7 +42,7 @@ penunjuk(l, G, O, P.map(([no, id, di, ke]) => ({ no, id, di, ke })))
 { const vj = pandang({ maju: -32, atas: 24, skala: 4.5 }), g = gambar(M.garisJet(M.jet(), vj.C), vj, { px: 24 }), x = 18 - g.kotak[0], y = 15 - g.kotak[1]; l.taruh(g.isi, x, y); l.teks('Letak di Alap', 12, 14, 6.8, { f: 'miring' }) }
 // ---------- B: tiga keadaan ----------
 { l.teks('B', 148, 14.5, 9, { f: 'tebal' }); l.teks('Kelopak dari belakang, dan lidah apinya', 151.4, 14.5, 6.8, { f: 'miring' }); const isi = [[0, 0, 'Tidur', 'Inti redup, kelopak rapat.'], [1, 0, 'Burner', 'Api emas, kelopak merenggang.'], [1, 1, 'Liar', 'Burner terlalu lama. Kelopak terbuka lebar.']]
-  isi.forEach(([d, q, nama, ket], i) => { const y = 28.5 + i * 21.5, S = [...M.inti({ potong: false }), ...M.kelopak({ damar: d, liar: q, sisik: false }), ...M.mulut()], a = gambar(S, pandang({ arah: [0, 0, 1], skala: 5.4 }), { px: 24, tipis: 0.75 }), b = gambar([...M.inti({ potong: false, sarang: false }), ...M.kelopak({ damar: d, liar: q, sisik: false }), ...M.mulut(), ...(d ? M.api({ damar: d, liar: q }) : [])], pandang({ maju: 0, atas: 0, skala: 2.45 }), { px: 28, tipis: 0.65 }); l.taruh(a.isi, 158, y - 0.75); l.taruh(b.isi, 172 - b.kotak[0], y + 2.6); l.teks(nama, 172, y - 5.8, 7.6, { f: 'tebal' }); l.alinea(ket, 181.5, y - 5.8, 42, 6.7) }) }
+  isi.forEach(([d, q, nama, ket], i) => { const y = 28.5 + i * 21.5, S = [...M.inti({ potong: false }), ...M.kelopak({ damar: d, liar: q, sisik: false }), ...M.mulut()], a = gambar(S, pandang({ arah: [0, 0, 1], skala: 5.4 }), { px: 24, tipis: 0.75 }), b = gambar([...M.inti({ potong: false, sarang: false }), ...M.kelopak({ damar: d, liar: q, sisik: false }), ...M.mulut(), ...(d ? M.api({ damar: d, liar: q }).slice(0, 1) : [])], pandang({ maju: 0, atas: 0, skala: 2.45 }), { px: 34, tipis: 0.65, batas: { w: 0.14, ws: 0.18, lompat: q ? 99 : undefined } }); l.taruh(a.isi, 158, y - 0.75); l.taruh(b.isi, 172 - b.kotak[0], y + 2.6); l.teks(nama, 172, y - 5.8, 7.6, { f: 'tebal' }); l.alinea(ket, 181.5, y - 5.8, 42, 6.7) }) }
 // ---------- A: potongan memanjang ----------
 { const S = 9.9, x = z => 14 + (z - 1.2) * S, y = r => 170.5 - r * S, garis = (f, z0, z1, w, o) => l.garis(deret(60, (_, t) => { const z = campur(z0, z1, t); return [x(z), y(f(z))] }), w, o), pita = (f, g, z0, z1, warna, w = 0.24, rapat = 0) => { const a = deret(60, (_, t) => { const z = campur(z0, z1, t); return [x(z), y(f(z))] }), b = deret(60, (_, t) => { const z = campur(z1, z0, t); return [x(z), y(g(z))] }); l.poligon([...a, ...b], warna, { garis: true, w }); for (let z = z0 + rapat; rapat && z < z1; z += rapat) l.garis([[x(z), y(f(z))], [x(Math.min(z1, z + rapat * 0.6)), y(g(Math.min(z1, z + rapat * 0.6)))]], 0.1) }
   l.teks('A', 13, 147.5, 9, { f: 'tebal' }); l.teks('Potongan memanjang', 16.4, 147.5, 6.8, { f: 'miring' })
@@ -73,5 +73,5 @@ penunjuk(l, G, O, P.map(([no, id, di, ke]) => ({ no, id, di, ke })))
 tangan(l, 'Bunyinya kayak orang ramai ngobrol di rumah sebelah.', 104, 60, 29, 8.6); tangan(l, 'Jangan dilawan. Dibujuk.', 228, 94, 32, 9.5)
 // ---------- D: sel sarang dari dekat ----------
 { const vs = pandang({ arah: [-0.55, 0.42, -1], skala: 6.3 }), g = gambar(M.sel(), vs, { px: 20 }), x = 249 - (g.kotak[0] + g.kotak[2]) / 2, y = 140 - (g.kotak[1] + g.kotak[3]) / 2; l.taruh(g.isi, x, y); l.teks('D', 228, 118, 9, { f: 'tebal' }); l.teks('Sel sarang dari dekat', 231.6, 118, 6.8, { f: 'miring' }); l.teks('Apa isinya, belum ada yang tahu.', 228, 161.5, 6.7) }
-kotakJudul(l, 150, 174, 121, { nama: 'MESIN DAMAR', sub: 'Satu inti menggantikan kedua mesin lama Alap.', isi: [['Tempat', 'Hanggar uji, Islandia', 1.7], ['Asal inti', 'Bangkai Lumbung', 1.5], ['Montir', 'Sekar', 0.8], ['Skala', 'tanpa', 0.7], ['Lembar', '2', 0.6]] })
+kotakJudul(l, 150, 174, 121, { nama: 'MESIN DAMAR', sub: 'Satu inti menggantikan kedua mesin lama Alap.', isi: [['Tempat', 'Hanggar uji, Islandia', 1.7], ['Asal inti', 'Bangkai Lumbung', 1.5], ['Montir', 'Sekar', 0.8], ['Skala', 'tanpa', 0.7], ['Lembar', '9', 0.6]] })
 l.simpan('mesin-damar')

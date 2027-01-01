@@ -1,4 +1,4 @@
-// Lembar 7: Alap Mk II, sayap bergerak dan pelat pinjaman (bab 14)
+// Lembar 6: Alap Mk II, sayap bergerak dan pelat pinjaman (bab 14)
 import { Bagian, campur, deret } from './alat/lukis.mjs'
 import { BAHAN, badan, dariGame, didalam, jendela, model, pindah, sambungan, tebal } from './alat/dari-game.mjs'
 import { diPoligon, rapatkan } from './alat/bentuk.mjs'
@@ -39,5 +39,5 @@ tigaPandangan(l, mk2({ buka: false, cat: false, roda: false }), 2.5, [12, 14])
 { judulKecil(l, 'B', 'Satu pelat', 13, 173.5); const f = [[0, 0], [15, 0], [15, 7.5], [11, 9.4], [7.5, 10], [4, 9.4], [0, 7.5]].map(([x, y]) => [20 + x, 177 + y]); l.poligon(f, TOSKA, { garis: true, w: 0.28 }); l.poligon([[20, 177], [35, 177], [35, 178.3], [20, 178.3]], '#57494f', { garis: true, w: 0.16 }); for (const x of [22, 25.7, 29.3, 33]) l.lingkar(x, 177.65, 0.35, { isi: '#f0dfc0', garis: true, w: 0.1 }); l.garis([[21, 180.5], [25, 183.5], [34, 179.9]], 0.12, { warna: '#8fd0c6' }); l.garis([[35, 182], [39, 183.5]], 0.14); l.lingkar(40.4, 184, 1.5, { isi: '#c4472f', garis: true, w: 0.2 }); l.teks('Bukan logam', 46, 180, 6.8); l.teks('Segel Direktorat', 46, 185, 6.8) }
 tangan(l, 'Halaman lima: jangan tanya. Aku tanya.', 84, 178, 50); tangan(l, 'Pelatnya menyala. Siapa yang menyuruh?', 184, 66, 38)
 penunjukCari(l, G, O, hanya(isi), { batas: [10, 10, 224, 170] }); daftarBagian(l, isi)
-kotakJudul(l, 150, 174, 121, { nama: 'ALAP MK II', sub: 'Jet yang sama, sesudah dua hari di hanggar.', isi: [['Bengkel', 'Hanggar Meridian', 2.2], ['Montir', 'Sekar', 1], ['Lembar', '7', 0.7]] }); l.simpan('alap-mk2')
+kotakJudul(l, 150, 174, 121, { nama: 'ALAP MK II', sub: 'Jet yang sama, sesudah dua hari di hanggar.', isi: [['Bengkel', 'Hanggar Meridian', 2.2], ['Montir', 'Sekar', 1], ['Lembar', '6', 0.7]] }); l.simpan('alap-mk2')
 }

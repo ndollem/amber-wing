@@ -1,0 +1,18 @@
+// Lembar 12: Camar kutub, Camar yang sama dengan sepatu ski dan cakar (bab 25)
+import { Bagian, campur, deret } from './alat/lukis.mjs'
+import { BAHAN, model } from './alat/dari-game.mjs'
+import * as I from './alat/isi.mjs'
+import { C as C0, camar } from './camar.mjs'
+import { daftarBagian, gambar, hanya, judulKecil, kotakJudul, lembarBaru, nomori, pandang, pasang, penunjukCari, tangan, tigaPandangan } from './alat/susunan.mjs'
+const C = { ...C0, aksen: '#f0762a', kedua: '#24476a', bingkai: '#4a4a66' }, D = model('camar-kutub')
+const jari = b => (p, s) => { if (!b || s < 11 || s > 14) return p; const a = (s - 11) * Math.PI / 2 + Math.PI / 4, r = [Math.cos(a), Math.sin(a)], e = [r[0] * 0.55, -3.1, -0.9 + r[1] * 0.55], q = [p[0] - e[0], p[1] - e[1], p[2] - e[2]], u = q[0] * r[0] + q[2] * r[1], k = Math.cos(b), n = Math.sin(b), U = u * k - q[1] * n, Y = q[1] * k + u * n; return [e[0] + q[0] + (U - u) * r[0], e[1] + Y, e[2] + q[2] + (U - u) * r[1]] }
+const tambahan = b => (r, i) => { if (i < 221 || r.sendi === 15) return null; const x = Math.abs((r.pos ?? r.faces?.[0]?.[0] ?? r.rings?.[0]?.[0] ?? r.r0)[0]); const id = r.sendi >= 11 ? 'cakar' : i <= 224 ? 'ski' : i <= 226 ? 'sorot' : i < 233 ? (i === 231 || i === 232 ? 'sorot' : 'ski') : i < 235 ? 'kamera' : 'kereta'; void x; return { id, warna: { 0: '#f3ece4', 1: C.aksen, 2: '#ffd98a', 3: '#85829b', 7: C.bingkai, 8: '#3a3350' }[r.mat] ?? C[BAHAN[r.mat]], gerak: r.sendi >= 11 ? jari(b) : undefined } }
+const kutub = o => camar({ D, warna: C, sayapAtas: '#aab2c4', lunas: '#24476a', ekor: '#3a3f52', depan: '#3a3f52', oranye: true, tambahan: tambahan(o?.cakar ?? 0.55), kabel: false, ...o })
+const l = lembarBaru('Camar kutub'), G = gambar(kutub(), pandang({ maju: 33, atas: 17, skala: 5.15 }), { batas: {} }), O = pasang(l, G, 14, 70, { larang: false })
+const isi = nomori(['Badan', ['kaca', null, 'Kaca kokpit, dipanaskan'], ['awak', [0, 2.8, -12], 'Pilot'], ['bayu', null, 'Navigator'], ['panel', null, 'Panel'], ['mejaKerekan', null, 'Meja kerekan'], ['operator', null, 'Operator kerekan'], ['bateraiKerekan', null, 'Baterai kerekan'], 'Perlengkapan kutub', ['ski', [-2.4, -2.1, -9], 'Sepatu ski, dua'], ['sorot', null, 'Lampu sorot'], ['kamera', null, 'Kamera bawah'], ['sayapDepan', [-11, 4, -3], 'Tepi sayap pelebur es'], ['kereta', null, 'Rumah kabel'], ['cakar', null, 'Cakar, gambar A'], 'Mesin, empat buah', ['mesin', [-15.4, 4, -1.5], 'Mesin menengadah'], ['bilah', [-15.4, 6.6, 1], 'Baling-baling'], ['engsel', [-16.4, 3.8, -1.2], 'Engsel'], 'Sayap dan ekor', ['tangkiSayap', null, 'Tangki sayap'], ['pelampung', [-11.4, -0.3, -2], 'Pelampung sayap'], ['ujungEkor', [-5.5, 6, 15], 'Ujung ekor']])
+tigaPandangan(l, kutub({ buka: false, sudut: 0, cat: false }), 1.1, [12, 14])
+// A: cakar terbuka dan menutup
+{ judulKecil(l, 'A', 'Cakar', 148, 14.5); const V = pandang({ maju: 38, atas: 10, skala: 5.6 }); [[0.62, 'Terbuka'], [0, 'Menutup']].forEach(([b, n], i) => { const o = kutub({ buka: false, cakar: b }).filter(q => ['cakar', 'kereta'].includes(q.id)); o.push(I.kabel([[0, -2.3, -0.9], [0, -0.9, -0.9]], 0.12)); const g = gambar(o, V, { px: 34, tipis: 0.7, batas: {} }), P = pasang(l, g, 153 + i * 37, 18); void P; l.teks(n, 153 + i * 37 + (g.kotak[2] - g.kotak[0]) / 2, 54.5, 6.8, { rata: 'tengah' }) }) }
+tangan(l, 'Turunnya pelan. Naiknya lebih pelan.', 176, 72, 46); tangan(l, 'Sepatu baru. Ukuran paus.', 14, 172, 44)
+penunjukCari(l, G, O, hanya(isi), { batas: [10, 10, 224, 186] }); daftarBagian(l, isi); void Bagian; void campur; void deret
+kotakJudul(l, 150, 174, 121, { nama: 'CAMAR KUTUB', sub: 'Camar yang sama, dengan sepatu dan cakar.', isi: [['Tugas', 'Angkat dari dalam es', 2.2], ['Montir', 'Sekar', 1], ['Lembar', '12', 0.7]] }); l.simpan('camar-kutub')
