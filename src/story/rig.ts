@@ -58,6 +58,7 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
   const eul = new THREE.Euler(0, 0, 0, 'YXZ'), off = new THREE.Vector3(), v = new THREE.Vector3(), camP = new THREE.Vector3(), camQ = new THREE.Quaternion(), said = new Set<Code>()
   let camYaw = 0, camPitch = 0, camRoll = 0, sayT = 0, orbit = 0, smoke = 0
 
+  const ukur = new URLSearchParams(location.search).has('ukur') // tools/uji-hidung.cjs
   const rig = {
     world, camera, renderer, el, scene, uniforms, jet, fx, input, time: 0, shake: 0, paused: false,
     /** damar yang merambat di tiap jenis bangunan */ wrap: updateHouses?.wrap,
@@ -118,7 +119,7 @@ export function makeRig({ signal, radio }: MissionHost, set: RigSetup) {
       const f = set.flight(), fire = $('fire'); coughing = m.cough > 0
       jet.u.uBurn.value = m.cough ? 0.05 + 0.4 * Math.random() : f.burn * 0.9; jet.u.uGround.value.y = Math.max(0, heightAt(f.pos.x, f.pos.z)); uniforms.uCam.value.copy(camera.position)
       fire.className = m.cough ? 'cough' : ''; panas(0, m.cough ? 1 : m.heat)
-      updateTerrain(camera.position); updateHouses?.(camera.position); renderer.render(scene, camera)
+      updateTerrain(camera.position); updateHouses?.(camera.position); if (ukur) (window as unknown as { adegan: object }).adegan = { scene, camera, jet: jet.group, time: rig.time }; renderer.render(scene, camera)
     },
     /** state: isi data-state untuk alat uji. quiet = mesin tidak berbunyi. main = turunkan kualitas kalau berat */
     run(o: { step(dt: number): void; frame(): void; quiet(): boolean; playing(): boolean; burn(): number; top?(): number; state(): object; speed: number }) {

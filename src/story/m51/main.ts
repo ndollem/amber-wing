@@ -1,4 +1,5 @@
 // Misi 5.1 Di Bawah Es: turun pelan ke retakan sambil memasang suar, mengangkat inti tua, lalu keluar melawan waktu. Aturannya di es.ts, dunianya di retakan.ts, gambarnya di pemandangan.ts.
+import { searah } from '../searah'
 import * as THREE from 'three'
 import { level as savedLevel } from '../../difficulty'
 import type { Input } from '../../flight'
@@ -57,10 +58,10 @@ export function load(host: MissionHost): MissionStage | null {
   function regu(dt: number) {
     const T = rig!.time, ruang = run.phase === 'hewan' || run.phase === 'angkat' || run.phase === 'balik'
     team.forEach((k, i) => { const g = k.j.group; k.j.trail.visible = false; g.visible = run.phase !== 'selesai' || i < 3; k.j.u.uBurn.value = run.arah < 0 ? 0.8 : 0.3
-      if (ruang) { const a = T * 0.35 + i * 2.1; g.position.set(RUANG.x + Math.cos(a) * 170, 128 + i * 14, RUANG.z + Math.sin(a) * 170); g.rotation.copy(eul.set(0, -a, 0.45)); return }
+      if (ruang) { const a = T * 0.35 + i * 2.1; g.position.set(RUANG.x + Math.cos(a) * 170, 128 + i * 14, RUANG.z + Math.sin(a) * 170); g.rotation.copy(eul.set(0, Math.PI - a, -0.45)); searah(g, dt, true); return }
       const s = run.s + run.arah * (150 + i * 62 + 14 * Math.sin(T * 0.4 + i)), a = at(s, k.lat), b = at(s + run.arah * 60), aman = run.runtuh.find(r => r.t > 0 && Math.abs(r.s - s) < 130)?.aman(0), arah = run.arah < 0 ? Math.PI : 0; g.visible = s > -250 && s < RUANG.s - 60
       k.lat += (((aman?.lat ?? 0) * run.arah + (i % 2 ? 15 : -15)) * (Math.abs(s - MULUT.s) < 120 ? 0 : 1) - k.lat) * (1 - Math.exp(-2 * dt)); const belok = Math.atan2(Math.sin(b.yaw - a.yaw), Math.cos(b.yaw - a.yaw)) * run.arah, y = lantai(s) + (aman ? aman.y + 8 : 66 + i * 5)
-      g.position.set(a.x, g.position.y + (y - g.position.y) * (Math.abs(y - g.position.y) > 200 ? 1 : 1 - Math.exp(-3 * dt)), a.z); g.rotation.copy(eul.set(0, a.yaw + arah, Math.abs(s - MULUT.s) < 120 && run.arah < 0 ? 1.4 : THREE.MathUtils.clamp(belok * 3.2, -0.8, 0.8))) })
+      g.position.set(a.x, g.position.y + (y - g.position.y) * (Math.abs(y - g.position.y) > 200 ? 1 : 1 - Math.exp(-3 * dt)), a.z); g.rotation.copy(eul.set(0, a.yaw + arah, Math.abs(s - MULUT.s) < 120 && run.arah < 0 ? 1.4 : THREE.MathUtils.clamp(belok * 3.2, -0.8, 0.8))); searah(g, dt) })
   }
   function step(dt: number, inp: Input) {
     const T = rig!.time, { f } = run

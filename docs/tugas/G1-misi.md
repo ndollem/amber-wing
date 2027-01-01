@@ -755,3 +755,19 @@ Dari cabang manga, commit 45c05001. Hanya gambarnya yang berubah; panel, waktu, 
 
 ### Daftar misi terpotong di layar pendek (2027-01-01)
 Dua penyebab: `justify-content: center` memotong isi yang lebih tinggi dari layar, dan semua tombol memakai `touch-action: none` sehingga kartu tidak bisa dipakai menggulir. Uji: `node tools/uji-layar.cjs <folder>` (empat ukuran, dua bahasa).
+
+### Hidung searah gerak (2027-01-01)
+Temuan pemilik game di 1.1. Penyebabnya: posisi jet digerakkan lewat garis, formasi, atau lingkaran patroli, sedangkan arah hidungnya dipasang dari garis itu, bukan dari gerak sebenarnya. `src/story/searah.ts` membetulkannya di tahap gambar, jadi aturan misi tidak tersentuh.
+
+`node tools/uji-hidung.cjs <folder>` mengukur sudut antara hidung dan arah gerak. Bagian waktu dengan selisih di atas 12 derajat, sebelum dan sesudah:
+
+| Misi | Sebelum | Sesudah |
+|---|---|---|
+| 1.1 Raka, Togar, Gilang | 48 sampai 56% | 0 sampai 1% |
+| 1.5 Raka dan dua kawan | 23% | 0% |
+| 3.3 empat kawan | 57 sampai 61% | 0 sampai 5% |
+| 4.2 enam pilot muda | 26 sampai 32% | 0 sampai 2% |
+| 4.3 Cermin | 21% | 5% |
+| 5.2 tiga kawan | 98 sampai 100% (terbang mundur) | 0% |
+
+Belum diubah: kapal Kolektor di 5.3 yang memang bergeser menyamping sambil menghadap pemain. Pembanding gambar: `docs/misi/1.1-hidung-sebelum.webp` dan `-sesudah.webp`.

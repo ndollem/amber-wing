@@ -1,4 +1,5 @@
 // Benda khas 4.2: lautan awan, air terjun, tiga pos pengintai, jet skuadron kedua yang membeku, dan Cermin. Bentuknya dari pesawat/fase4.
+import { searah } from '../searah'
 import * as THREE from 'three'
 import type { Fx } from '../../fx'
 import type { Uniforms } from '../../glsl'
@@ -17,7 +18,7 @@ type Angka<K extends string> = Record<K, { value: number }>
 /** Kapal Cermin, dipakai 4.2 dan 4.3 */
 export function makeCermin(scene: THREE.Scene, uniforms: Uniforms, besar = 1.55) {
   const g = rakit(uniforms as unknown as U, CERMIN), u = g.userData.gerak as Angka<'uLentur' | 'uTangan' | 'uNyala'>; g.scale.setScalar(besar); g.rotation.order = 'YXZ'; g.visible = false; inMirror(g); scene.add(g)
-  return { group: g, u, pose(e: Musuh | null, dt: number) { g.visible = !!e; if (!e) return; g.position.copy(e.pos); g.rotation.set(e.pitch, e.yaw, e.bank + putarRoll(e.spin)); const k = 1 - Math.exp(-4 * dt); u.uLentur.value += (Math.max(-1, Math.min(1, e.bank * 0.5 + (e.spin ? 0.8 : 0))) - u.uLentur.value) * k; u.uNyala.value += ((e.spin ? 1 : 0.4) - u.uNyala.value) * k } }
+  return { group: g, u, pose(e: Musuh | null, dt: number) { g.visible = !!e; if (!e) return; g.position.copy(e.pos); g.rotation.set(e.pitch, e.yaw, e.bank + putarRoll(e.spin)); searah(g, dt); const k = 1 - Math.exp(-4 * dt); u.uLentur.value += (Math.max(-1, Math.min(1, e.bank * 0.5 + (e.spin ? 0.8 : 0))) - u.uLentur.value) * k; u.uNyala.value += ((e.spin ? 1 : 0.4) - u.uNyala.value) * k } }
 }
 export function makeTepui(scene: THREE.Scene, uniforms: Uniforms, fx: Fx) {
   const r = rng(42), awan = makeDeck(scene, uniforms, AWAN - 10); makeTerjun(scene, uniforms, [...TERJUN, TIRAI], AWAN - 40)
@@ -30,7 +31,7 @@ export function makeTepui(scene: THREE.Scene, uniforms: Uniforms, fx: Fx) {
     awan,
     step(g: Sergap, dt: number) {
       pos.forEach((p, i) => { const s = g.pos[i]; p.u.uBuka.value = s.buka; p.g.visible = !(s.hancur && s.buka > 0.25) && s.m.pos.distanceTo(g.f.pos) < 3000 })
-      g.kedua.forEach((k, i) => { const es = k.beku >= 0, m = es ? beku[i] : muda[i]; const dekat = k.pos.distanceTo(g.f.pos) < 2600; muda[i].visible = !es && dekat; beku[i].visible = es && dekat; m.position.copy(k.pos); m.rotation.set(0, k.yaw, k.bank); if (es && k.beku < 0.6) fx.flare(v.copy(k.pos).add({ x: (r() - 0.5) * 20, y: (r() - 0.5) * 10, z: (r() - 0.5) * 20 } as THREE.Vector3)) })
+      g.kedua.forEach((k, i) => { const es = k.beku >= 0, m = es ? beku[i] : muda[i]; const dekat = k.pos.distanceTo(g.f.pos) < 2600; muda[i].visible = !es && dekat; beku[i].visible = es && dekat; m.position.copy(k.pos); m.rotation.set(0, k.yaw, k.bank); if (!es) searah(m, dt, true); if (es && k.beku < 0.6) fx.flare(v.copy(k.pos).add({ x: (r() - 0.5) * 20, y: (r() - 0.5) * 10, z: (r() - 0.5) * 20 } as THREE.Vector3)) })
       if (g.phase !== 'pos' && g.phase !== 'jebakan' && (jejak -= dt) < 0) jejak = 0.1
     },
   }

@@ -1,4 +1,5 @@
 // Gambar untuk tempur.ts: kapal pengejar, misil, titik cahaya, cincin, kotak bidik, dan penanda. Dipakai semua misi tempur sejak Fase 4.
+import { searah } from './searah'
 import * as THREE from 'three'
 import { onScreen } from '../enemies'
 import { makeRing } from '../ring'
@@ -16,7 +17,7 @@ export function bolaCahaya(scene: THREE.Scene) { const glow = (a: number, b: num
 
 export function makeLayarTempur(rig: Rig, T: () => Tempur, { kapal = 12, besar = 13 } = {}) {
   const { scene, uniforms, jet, fx, camera } = rig, v = new THREE.Vector3(), p = new THREE.Vector3(), geo = seed(), kulit = hullMat(uniforms, false)
-  const lambung = Array.from({ length: kapal }, () => { const m = new THREE.Mesh(geo, kulit); m.scale.setScalar(besar); m.renderOrder = 6; m.rotation.order = 'YXZ'; m.visible = false; m.frustumCulled = false; inMirror(m); scene.add(m); return m })
+  const lambung = Array.from({ length: kapal }, () => { const m = new THREE.Mesh(geo, kulit); m.name = 'kapal'; m.scale.setScalar(besar); m.renderOrder = 6; m.rotation.order = 'YXZ'; m.visible = false; m.frustumCulled = false; inMirror(m); scene.add(m); return m })
   const pool = Array.from({ length: 8 }, () => { const m = jet.buildMissile(); m.scale.setScalar(2.4); m.visible = false; scene.add(m); return { m, puff: 0 } }), orb = bolaCahaya(scene)
   const rings: Record<string, ReturnType<typeof makeRing>> = {}, ringOf = () => (rings[T().tune.early] ??= (() => { const r = makeRing(uniforms, T().tune); r.ring.frustumCulled = false; r.ring.renderOrder = 12; r.ring.visible = false; scene.add(r.ring); return r })())
   const kotak = Array.from({ length: kapal }, () => el('ms-foe')), lock = el('ms-lock'), amber = el('ms-amber'); lock.append(document.createElement('b')); const isi = cincin('missile', T().penuh)
@@ -32,7 +33,7 @@ export function makeLayarTempur(rig: Rig, T: () => Tempur, { kapal = 12, besar =
     tembak() { if (T().fire()) launch(); else beep(220, 0.1, 0.04) },
     bersih() { if (alarm) danger((alarm = false)); orb.visible = false; amberT = 0; for (const o of pool) o.m.visible = false; for (const m of lambung) m.visible = false },
     step(dt: number) {
-      const a = T(), n = a.shot; lambung.forEach((m, i) => { const e = a.foes.filter(e => e.jenis === 'kecil')[i]; m.visible = !!e && !(e.state === 'jatuh' && e.t > 0.25); if (e) { m.position.copy(e.pos); m.rotation.set(0, e.yaw, e.bank) } })
+      const a = T(), n = a.shot; lambung.forEach((m, i) => { const e = a.foes.filter(e => e.jenis === 'kecil')[i]; m.visible = !!e && !(e.state === 'jatuh' && e.t > 0.25); if (e) { m.position.copy(e.pos); m.rotation.set(0, e.yaw, e.bank); if (e.state !== 'jatuh') searah(m, dt) } })
       pool.forEach((o, i) => { const m = a.rockets[i]; o.m.visible = !!m; if (m) { o.m.position.copy(m.pos); o.m.lookAt(v.copy(m.pos).sub(m.dir)); if ((o.puff += dt) > 0.018) { o.puff = 0; fx.trail(m.pos) } } })
       orb.visible = !!n && !n.sunyi; if (n && !n.sunyi) { orb.position.copy(n.pos); if (Math.random() < 0.6) fx.flare(n.pos) } if (!!n?.live !== alarm) danger((alarm = !!n?.live))
       if (n?.live) { if ((beepT -= dt) < 0) { beepT = a.now ? 0.075 : Math.min(0.5, Math.max(0.11, n.tti * 0.2 * n.lambat)); if (a.now) beep(1760, 0.055, 0.06); else beep(880, 0.05, 0.035) } if (a.now && !inside) { inside = true; buzz(70) } }

@@ -106,7 +106,7 @@ export function makeJet(scene: THREE.Scene, uniforms: Uniforms, look: boolean | 
   const baru = typeof look === 'object' ? look : null, skin: Skin | 'baru' = baru ? 'baru' : look === true ? 'musuh' : (look as Skin) || 'alap', enemy = skin === 'musuh' || skin === 'senior'
   // Pipit dan Walet: bentuk, cat, dan mesinnya dari pesawat/bentuk.ts. Sisanya Alap
   const shape = skin === 'pipit' ? USULAN.pipit : skin === 'walet' ? USULAN.walet : null, noz: V[] = baru ? baru.mesin.map(([x, y, z]) => [x, y, z - 0.1]) : shape ? shape.engines.map(([x, y, z]) => [x, y, z - 0.1]) : [[-1.1, 0, 8.2], [1.1, 0, 8.2]]
-  const group = new THREE.Group(); group.scale.setScalar(SCALE); group.rotation.order = 'YXZ'
+  const group = new THREE.Group(); group.name = `jet ${skin}`; group.scale.setScalar(SCALE); group.rotation.order = 'YXZ'
   let geo = baru ? bentukDari(baru).g : shape ? own.get(skin) : (sharedGeo ??= jetGeometry()); if (!geo) own.set(skin, geo = shape!.geo())
   const tip: V = [...(baru?.ujung ?? shape?.tip ?? TIP)]
   const enemyFoe = skin === 'musuh'

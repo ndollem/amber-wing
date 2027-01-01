@@ -1,5 +1,6 @@
 // Misi 1.3 Tiga Lawan Satu: kaca spion, lampu dan nada peringatan, flare, dan duel dengan Raka. Aturannya di duel.ts.
 // Misil manusia, jadi TANPA cincin di layar.
+import { searah, searahMisil } from '../searah'
 import * as THREE from 'three'
 import { level as savedLevel } from '../../difficulty'
 import type { Input } from '../../flight'
@@ -77,9 +78,9 @@ export function load(host: MissionHost): MissionStage | null {
     if (mode === 'latar') { rig!.orbit(dt, RUNWAY.y); rig!.pose(dt); jet.trail.visible = false; for (const j of jets) j.group.visible = j.trail.visible = false; fx.step(dt); return }
     const wasAhead = duel.ahead; duel.step(dt, inp); rig!.pose(dt); jet.trail.visible = true; rig!.tick(dt)
     if (duel.ahead !== wasAhead && duel.phase === 'terbang') flyby()
-    duel.seniors.forEach((s, i) => { const j = jets[i]; j.group.visible = j.trail.visible = s.away < 0.96; j.group.position.copy(s.pos); j.group.rotation.set(s.pitch, s.yaw, s.bank); j.trailStep(dt); j.u.uBurn.value = s.burn; j.u.uGround.value.y = Math.max(0, heightAt(s.pos.x, s.pos.z)) })
+    duel.seniors.forEach((s, i) => { const j = jets[i]; j.group.visible = j.trail.visible = s.away < 0.96; j.group.position.copy(s.pos); j.group.rotation.set(s.pitch, s.yaw, s.bank); searah(j.group, dt); j.trailStep(dt); j.u.uBurn.value = s.burn; j.u.uGround.value.y = Math.max(0, heightAt(s.pos.x, s.pos.z)) })
     for (const m of pool) if (!duel.shots.some(s => s.id === m.id)) { m.id = -1; m.m.visible = false }
-    for (const s of duel.shots) { let m = pool.find(m => m.id === s.id); if (!m) { m = pool.find(m => m.id < 0); if (!m) continue; m.id = s.id; m.puff = 0; m.m.visible = true } m.m.position.copy(s.pos); m.m.lookAt(v.copy(s.pos).sub(s.dir)); if ((m.puff += dt) > 0.022) { m.puff = 0; fx.trail(s.pos) } }
+    for (const s of duel.shots) { let m = pool.find(m => m.id === s.id); if (!m) { m = pool.find(m => m.id < 0); if (!m) continue; m.id = s.id; m.puff = 0; m.m.visible = true } m.m.position.copy(s.pos); m.m.lookAt(v.copy(s.pos).sub(s.dir)); searahMisil(m.m, dt); if ((m.puff += dt) > 0.022) { m.puff = 0; fx.trail(s.pos) } }
     // lampu dan nada: makin rapat = makin dekat, lalu nada tinggi saat waktunya roll
     const n = duel.near; lit = Math.max(0, lit - dt)
     if (!!n !== alarm) danger((alarm = !!n))
