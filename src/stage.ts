@@ -11,7 +11,7 @@ export const $ = (id: string) => document.getElementById(id)!
 export function makeStage(camera: THREE.PerspectiveCamera, signal: AbortSignal, onResize?: (w: number, h: number, el: HTMLCanvasElement) => void) {
   let renderer: THREE.WebGLRenderer
   try { renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' }) }
-  catch { $('load').textContent = t('load.webgl'); return null }
+  catch { $('load').className = ''; $('load').textContent = t('load.webgl'); return null }
   const el = renderer.domElement
   document.body.prepend(el)
   // ~360 baris pixel, dibesarkan dengan kelipatan bulat supaya grid pixelnya rata
