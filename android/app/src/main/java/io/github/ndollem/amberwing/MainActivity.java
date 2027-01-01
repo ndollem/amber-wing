@@ -1,6 +1,7 @@
 package io.github.ndollem.amberwing;
 
 import android.annotation.SuppressLint;
+import android.annotation.TargetApi;
 import android.app.Activity;
 import android.content.pm.ApplicationInfo;
 import android.graphics.Rect;
@@ -54,6 +55,7 @@ public class MainActivity extends Activity {
     }
 
     /** Android siap membuka layarnya, tetapi halaman gamenya mungkin belum tergambar: lambangnya ditahan sampai saat itu, paling lama 4 detik. */
+    @TargetApi(31)
     private void tahanPembuka(SplashScreenView v) {
         pembuka = v;
         if (terlihat) lepasPembuka(); else v.postDelayed(this::lepasPembuka, 4000);
