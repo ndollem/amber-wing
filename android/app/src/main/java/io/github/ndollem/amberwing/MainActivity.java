@@ -115,9 +115,9 @@ public class MainActivity extends Activity {
 
     /** Tombol atau geseran Kembali: satu langkah mundur di dalam game (src/kembali.ts). Di layar judul perlu dua kali, supaya tidak keluar tanpa sengaja. */
     private void kembali() {
+        long kini = SystemClock.uptimeMillis(); // saat ditekan, bukan saat game menjawab: di HP yang sedang sibuk jawabannya bisa terlambat
         web.evaluateJavascript("!!(window.amberKembali && window.amberKembali())", j -> {
             if ("true".equals(j)) return;
-            long kini = SystemClock.uptimeMillis();
             if (kini - tekanTerakhir < 2500) { moveTaskToBack(true); return; }
             tekanTerakhir = kini;
             Toast.makeText(this, R.string.keluar, Toast.LENGTH_SHORT).show();

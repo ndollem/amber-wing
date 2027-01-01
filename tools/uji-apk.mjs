@@ -61,7 +61,7 @@ mulai(); await tunggu(2500); harus('kembali ke game, adegannya masih ada', await
 await kembali(); harus('Kembali di cutscene tidak menutup aplikasi', diDepan()); await foto('04-sesudah-kembali')
 for (let i = 0; i < 6 && !(await js(ada('#to-story'))); i++) { await kembali(); await tunggu(2500) }
 harus('Kembali berkali-kali sampai di layar judul', await sampai(`${ada('#to-story')} && !${ada('#load')}`, 60) && diDepan())
-await tunggu(3000); await kembali(); harus('satu kali di layar judul: belum keluar', diDepan()); await foto('05-peringatan-keluar'); await tunggu(3000); sh('input keyevent 4; sleep 0.8; input keyevent 4'); await tunggu(2500); harus('dua kali: ke layar utama HP', !diDepan())
+await tunggu(3000); await kembali(); harus('satu kali di layar judul: belum keluar', diDepan()); await foto('05-peringatan-keluar'); await tunggu(3000); sh('input keyevent 4 4'); for (let i = 0; i < 16 && diDepan(); i++) await tunggu(500); harus('dua kali: ke layar utama HP', !diDepan())
 
 // --- terbang
 mulai(); await tunggu(1500); await js("void (location.href = '/index.html?misi=1.1&bot=0')"); await tunggu(4000); ws.close(); await sambung()
