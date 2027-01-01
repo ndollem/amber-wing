@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Misi 6.4 pembuka: sisa aurora lama di sela jari Sekar dihapus di panel sisipan. Belum disetujui.
 - Tujuh perbaikan cerita, putaran kedua: 14 temuan pemeriksa dibetulkan di Persimpangan, 4.3, 4.5, 5.1, 6.0, dan 6.4 (pola garam, telapak Penjaga, lingkaran kapur, kertas Fajar, dan lainnya). Belum disetujui.
 - Tujuh perbaikan cerita masuk ke 1.3, 4.3, 4.5, 5.1, 6.0, dan 6.4, dan ada cutscene baru "Persimpangan" di antara 6.3 dan 6.4 (`manga/sisip.py`, `manga/3d/alam/adegan_tambahan.py`). Adegan lama hanya bergeser. Belum disetujui.
 - Topi Mateo di 3.3 pembuka digambar ulang di tempat yang tepat, dan daftar cutscene dibuat ulang: waktu goresan Sekar di 3.6 pembuka serta nama gambar mulut Prolog sampai Fase 3. Belum disetujui.
