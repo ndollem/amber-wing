@@ -52,7 +52,9 @@ await js('localStorage.setItem("uji-apk", "1")')
 // --- cutscene dari situsnya
 const S = JSON.parse((await import('node:fs')).readFileSync(new URL('../docs/bahan/halaman.json', import.meta.url))).situs.url
 console.log('ambil dari situs:', JSON.stringify(await js(`(async () => { const r = await fetch('${S}manga/daftar-cutscene.json'), d = await r.json(), f = Object.keys(d.bahan).find(x => x.endsWith('.webp')); const q = await fetch('${S}' + f, { headers: { Range: 'bytes=1000-' }, cache: 'no-store' }).then(async q => [q.status, (await q.arrayBuffer()).byteLength], e => String(e)); const m = [...new Uint8Array(await crypto.subtle.digest('SHA-256', await (await fetch('manga/gerak/pemutar.js')).arrayBuffer()))].map(x => x.toString(16).padStart(2, '0')).join(''); return { daftar: r.status, adegan: Object.keys(d.cutscene).length, berkas: f, ukuran: d.bahan[f][1], lanjutan: q, mesinSama: m === d.bahan['manga/gerak/pemutar.js'][0] } })()`)))
-await ketuk('#to-story'); const main = await sampai('Number(document.querySelector("#ms-cut.on .cs-root")?.dataset.t ?? 0) > 3', 150)
+// HP tiruan hanya 2 sampai 4 gambar per detik, dan Android membatalkan ketukan yang terlalu lama tidak dijawab. Jadi diulang sampai diterima
+const ceritaDibuka = async () => { for (let i = 0; i < 8; i++) { await ketuk('#to-story'); if (await sampai('document.body.classList.contains("mode-cerita")', 5)) return i + 1 } return 0 }
+console.log('      ketukan sampai cerita terbuka:', await ceritaDibuka()); const main = await sampai('Number(document.querySelector("#ms-cut.on .cs-root")?.dataset.t ?? 0) > 3', 150)
 harus('cutscene prolog terunduh dari situs dan berjalan', main, JSON.stringify(await js('({ ...document.querySelector("#ms-cut.on .cs-root")?.dataset })'))); await foto('02-cutscene'); harus('ada suara saat cutscene', suara() > 0, suara())
 // pindah aplikasi
 sh('input keyevent 3'); await tunggu(2500); harus('di latar: halaman tersembunyi', await js('document.hidden') === true); harus('di latar: suara berhenti', suara() === 0, suara())
@@ -73,7 +75,7 @@ ws.close(); sh(`am force-stop ${P}`); sh('cmd overlay enable com.android.interna
 const judul = () => sampai(`${ada('#to-story')} && !${ada('#load')}`, 90); await judul(); await tunggu(2000); const sudut = await js('innerWidth * devicePixelRatio'); harus('kamera di sudut: gambarnya tetap memenuhi layar', Math.abs(sudut - Math.max(pa, pb)) < 4, sudut); await foto('08-kamera-sudut'); await kamera('sudut, judul')
 // tanpa jaringan: prolog yang sudah diunduh tetap jalan
 ws.close(); sh(`am force-stop ${P}`); sh('cmd connectivity airplane-mode enable'); await tunggu(3000); mulai(); await sambung(); await judul(); harus('jaringan benar-benar mati', await js(`fetch('${S}manga/daftar-cutscene.json?' + Date.now(), { cache: 'no-store' }).then(() => false, () => true)`) === true)
-await js("for (const k of Object.keys(localStorage)) if (k.startsWith('amber-wing')) localStorage.removeItem(k); void location.reload()"); await tunggu(4000); ws.close(); await sambung(); await judul(); for (let i = 0; i < 6 && !(await js('document.body.classList.contains("mode-cerita")')); i++) { await ketuk('#to-story'); await tunggu(3000) }
+await js("for (const k of Object.keys(localStorage)) if (k.startsWith('amber-wing')) localStorage.removeItem(k); void location.reload()"); await tunggu(4000); ws.close(); await sambung(); await judul(); await ceritaDibuka()
 console.log('tanpa jaringan, dari awal cerita:', JSON.stringify(await js('({ simpanan: Object.keys(localStorage), badan: document.body.className, adegan: document.querySelector("#ms-cut .cs-root")?.dataset.adegan, teks: document.querySelector("#ms-cut").innerText.slice(0, 80) })')))
 harus('tanpa jaringan, adegan yang sudah diunduh tetap berjalan', await sampai('Number(document.querySelector("#ms-cut.on .cs-root")?.dataset.t ?? 0) > 2', 60)); await foto('09-tanpa-jaringan'); await kamera('sudut, cutscene')
 sh('cmd connectivity airplane-mode disable')
