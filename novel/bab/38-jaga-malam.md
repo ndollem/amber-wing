@@ -54,7 +54,7 @@ Di atasnya sunyi dan hitam dan matahari. Bayu tidak berani melihat ke arah itu. 
 
 Ia melihat ada yang datang.
 
-Ia melihat sebuah pesawat kayu dan kaleng dengan dua kursi dan ban yang kempis, mengapung ke arahnya di dalam ruang hampa.
+Ia melihat sebuah pesawat kayu dan kaleng dengan dua kursi dan ban yang penuh tambalan, mengapung ke arahnya di dalam ruang hampa.
 
 Bayu belum pernah melihat seseorang memaki sepanjang itu tanpa ada satu pun yang terdengar. Di sana tidak ada udara. Ia bisa membaca beberapa di antaranya. Cole memukul kaca. Ia menunjuk ke bawah, berkali-kali, ke bumi, *turun, turun kamu, aku sudah bilang, aku sudah bilang yang LURUS*, lalu ia menutup mukanya dengan dua tangan, dan bahunya berguncang, dan waktu tangan itu turun ia sedang tertawa dan menangis sekaligus dan kelihatan seperti anak yang ditemukan di pasar.
 
@@ -124,7 +124,7 @@ Di bawahnya ada tulisan lain. Pensil. Hurufnya miring ke mana-mana; ejaannya ane
 
 *Sekarang 20. Sudah bisa berenang. Aku nggak lepas, Bu. Aku lagi jaga malam, sama teman, di atas. Nanti kalau sudah gelap lihat ke atas ya. Lagunya habisnya apa? Aku lupa terus. Nyanyikan yang keras.*
 
-Ia membacanya tiga kali. Sekar, di sebelahnya, menceritakan semuanya, dengan urutan yang salah, dengan suara yang putus-putus: seorang anak yang ditemukan, seorang teman yang mengacak rambut, seratus tujuh belas garis, ribuan titik. Matahari turun. Orang-orang Teratai duduk di pasir di sekeliling mereka, dan anak-anak asrama, dan beberapa orang dari perahu dengan sekeranjang kentang yang sudah dingin. Seorang mayor. Seorang laki-laki tua dengan lampu yang masih menyala di belakangnya. Tidak ada yang pergi.
+Ia membacanya tiga kali. Sekar, di sebelahnya, menceritakan semuanya, dengan urutan yang salah, dengan suara yang putus-putus: seorang anak yang ditemukan, seorang teman yang mengacak rambut, seratus tujuh belas garis, ribuan titik. Matahari turun. Orang-orang Teratai duduk di pasir di sekeliling mereka, dan anak-anak asrama, dan beberapa orang yang datang dengan perahu, anak cucu mereka yang dulu memilih tinggal di dalam gunung, dengan sekeranjang kentang yang sudah dingin. Seorang mayor. Seorang laki-laki tua dengan lampu yang masih menyala di belakangnya. Tidak ada yang pergi.
 
 Ketika bintang-bintang keluar ia berdiri. Ia berjalan ke air, sampai ombak mengenai mata kakinya. Lengannya masih setengah melingkar. Ia tidak tahu cara menurunkannya.
 

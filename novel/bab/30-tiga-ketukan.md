@@ -116,7 +116,7 @@ Di kejauhan akordeon itu mulai lagi.
 
 "Iya. Mereka juga baru sadar." Jarinya mengetuk dada Bayu, lemah. "Mereka memperhatikan kamu, lho. Dari jauh. Dari kamu masih kecil. Mereka hafal lagumu. Di sana mereka disebut apa, ya, nggak ada kata-katanya. Aku menyebutnya Penjaga."
 
-Sekar tidak menangis. Ia sedang menggerakkan jarinya di layar lain, cepat, dan bibirnya komat-kamit. Ia sendiri yang merekam pagi itu. Kaset yang dari Uyuni mereka ambil dari tangannya. Yang ini tidak, karena ia tertinggal di dalam radio bengkelnya di Kapadokia dan baru pulang bersama peti-peti minggu lalu, dan karena sampai malam ini ia tidak berani memutarnya. Suara seorang perempuan tua, menempel di mikrofon, terdengar dari pengeras suara yang kecil. *"Dinle beni... bu bir soru. Bu bir soru!"*
+Sekar tidak menangis. Ia sedang menggerakkan jarinya di layar lain, cepat, dan bibirnya komat-kamit. Ia sendiri yang merekam pagi di Kapadokia itu. Kaset yang dari Uyuni mereka ambil dari tangannya. Yang ini tidak, karena ia tertinggal di dalam radio bengkelnya di sana dan baru pulang bersama peti-peti minggu lalu, dan karena sampai malam ini ia tidak berani memutarnya. Suara seorang perempuan tua, menempel di mikrofon, terdengar dari pengeras suara yang kecil. *"Dinle beni... bu bir soru. Bu bir soru!"*
 
 *Itu masalah,* kata kotak di telinganya dengan sabar.
 

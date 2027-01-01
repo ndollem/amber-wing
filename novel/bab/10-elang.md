@@ -70,7 +70,7 @@ Kemudian tidak ada waktu untuk tertawa. Yang kecil-kecil datang lebih dulu, melu
 
 Ia memakainya. Ia menarik mereka ke timur, dan Raka memotong dari samping. Ia menarik mereka ke selatan. Tidak ada yang perlu dijelaskan. Salah satu dari mereka miring, dan yang lain sudah ada di tempat yang benar.
 
-Di bawah, damar naik ke lapangan rumput di belakang asrama. Ia sampai di menara. Ia memanjatnya tanpa berisik, sampai ke jendela yang paling atas.
+Di bawah, damar naik ke kebun di belakang asrama. Ia sampai di menara. Ia memanjatnya tanpa berisik, sampai ke jendela yang paling atas.
 
 Ia sampai di hanggar.
 

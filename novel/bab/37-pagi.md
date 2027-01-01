@@ -212,7 +212,7 @@ Bayu mengangguk.
 
 Waktu malam mereka pergi ke lapangan.
 
-Di tempat yang dulu tepi rumput ada sebuah pohon yang berbunga merah. Ia pasti tumbuh dari gundukan itu; akarnya memeluknya dari semua sisi. Di kulit batangnya, tertelan setengah, ada seutas kain. Dan di sebelahnya, pada sebatang tiang kaleng yang miring, di bawah selapis damar yang tidak pernah dibuka oleh siapa pun, menyala sebuah lampu teras.
+Di tempat yang dulu tepi rumput ada sebuah pohon yang berbunga merah. Ia pasti tumbuh dari gundukan itu; akarnya memeluknya dari semua sisi. Di kulit batangnya, tertelan setengah, ada seutas kain. Dan di sebelahnya, pada sebatang tiang yang miring, bertudung kaleng, di bawah selapis damar yang tidak pernah dibuka oleh siapa pun, menyala sebuah lampu teras.
 
 Ia tidak pernah padam. Seseorang, entah di mana, rupanya mengerti bahwa yang itu jangan.
 

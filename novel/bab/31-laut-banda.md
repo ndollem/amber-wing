@@ -44,7 +44,9 @@ Sekar menaruh kapurnya di satu titik di laut, di antara pulau-pulau yang kecil s
 
 Kapal selam itu kuning.
 
-"Aku bikin dari bulan Juli," kata Sekar. Ia menepuk lambungnya, yang pernah menjadi tangki air, dan jendelanya, yang pernah menjadi pintu mesin cuci. Kapten Laras menurunkannya ke laut dengan derek pesawat angkutnya. Ketika Sekar menelepon subuh itu dan mencoba menjelaskan, Kapten Laras memotongnya sesudah kalimat ketiga. *Nak, seumur hidup aku menghitung orang yang tidak sempat naik. Kirim saja alamatnya.* "Sejak Bromo. Tadinya mau buat hadiah ulang tahun. Terus aku ingat kamu nggak punya tanggal ulang tahun. Ya sudah, aku kerjakan pelan-pelan."
+"Aku bikin dari bulan Juli," kata Sekar. Ia menepuk lambungnya, yang pernah menjadi tangki air, dan jendelanya, yang pernah menjadi pintu mesin cuci. Kapten Laras menurunkannya ke laut dengan derek pesawat angkutnya. Ketika Sekar menelepon subuh itu dan mencoba menjelaskan, Kapten Laras memotongnya sesudah kalimat ketiga. *Nak, seumur hidup aku menghitung orang yang tidak sempat naik. Kirim saja alamatnya.*
+
+"Sejak Bromo," lanjut Sekar. "Tadinya mau buat hadiah ulang tahun. Terus aku ingat kamu nggak punya tanggal ulang tahun. Ya sudah, aku kerjakan pelan-pelan."
 
 "Hadiah apa?" tanya Bayu.
 
@@ -94,7 +96,7 @@ Lama tidak ada yang bicara.
 
 "Cahaya yang lembut, ya," kata Hana. Ia mengucapkannya seperti menemukan kata di dalam bahasanya sendiri yang belum pernah dipakainya.
 
-Kedua temannya mati mesin sebelum siang. Yang satu bilang boleh. Yang satu memaki Bayu dengan tiga kata yang tidak mau diterjemahkan oleh mesin itu, lalu, pada dua ratus meter, bilang boleh.
+Kedua teman Anselm mati mesin sebelum siang. Yang satu bilang boleh. Yang satu memaki Bayu dengan tiga kata yang tidak mau diterjemahkan oleh mesin itu, lalu, pada dua ratus meter, bilang boleh.
 
 ***
 
@@ -230,7 +232,7 @@ Cahaya itu turun. Mereka mengikutinya dengan mata, makin kecil, makin dalam. Lal
 
 Di langit, tipis sekali, hampir tidak kelihatan, selembar benang keluar dari laut dan naik.
 
-Sebelum gelap Bayu mencelupkan telunjuknya ke bekas dudukan radar. Masih ada sedikit yang menempel di sana, hangat dan lengket. Ia pergi ke lambung yang sudah ia gosok bersih, ke tempat yang kosong, dan menempelkan jarinya.
+Sebelum gelap jet itu sudah ditambatkan di air dangkal di tepi pulau, di samping jet Cole dan Hana. Bayu mencelupkan telunjuknya ke bekas dudukan radar. Masih ada sedikit yang menempel di sana, hangat dan lengket. Ia pergi ke lambung yang sudah ia gosok bersih, ke tempat yang kosong, dan menempelkan jarinya.
 
 Yang pertama untuk Anselm. Satu titik. Dua. Tiga.
 

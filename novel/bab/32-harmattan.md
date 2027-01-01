@@ -38,7 +38,7 @@ Ia melepaskan sekop. Ia berjalan ke jetnya.
 
 Dulu, di atas geladak Meridian, orang-orang berkata bahwa Kapten Bello terbang seperti orang menulis surat resmi. Setiap tikungan ada titiknya. Bayu baru sekarang mengerti bahwa itu karena selama ini ia menahan diri.
 
-Ia sebetulnya bisa tinggal di bawah. Benih itu ada di tangannya; orang-orang yang tidur di kota ini bisa menunggu satu jam lagi. Tetapi ia melihat seseorang yang dua hari tidak tidur naik ke kokpit dengan tangan berdarah, di bawah matahari yang seperti itu, dan kakinya sudah berlari sebelum ia selesai memikirkannya. Ia cuma mau terbang di dekatnya. Ia cuma tidak mau orang itu sendirian di atas.
+Bayu sebetulnya bisa tinggal di bawah. Benih itu ada di tangannya; orang-orang yang tidur di kota ini bisa menunggu satu jam lagi. Tetapi ia melihat seseorang yang dua hari tidak tidur naik ke kokpit dengan tangan berdarah, di bawah matahari yang seperti itu, dan kakinya sudah berlari sebelum ia selesai memikirkannya. Ia cuma mau terbang di dekatnya. Ia cuma tidak mau orang itu sendirian di atas.
 
 Ia salah mengira orang itu mau ditemani.
 
@@ -88,7 +88,7 @@ Nada itu masih berbunyi. Semua orang di udara mendengarnya.
 
 "Hana," kata Bayu.
 
-"Saya melihat pohon mangga," kata Hana. "Di belakang pasar. Di dalam debu itu terbuka sebentar. Saya melihatnya dari atas, dan ada dua... Kapten, waktu itu Kapten sedang bercerita kepada Karam. Di depan jet, sebelum kita berangkat. Kapten lupa mematikan kotak di telinga Kapten. Semua mendengar. Mateo mendengar, Cole mendengar. Kami tidak ada yang berani bilang." Kata-kata itu sekarang keluar berebutan, tanpa urutan, seperti orang-orang dari gedung yang terbakar. "Saya pikir, itu pohon orang lain. Ada banyak pohon mangga. Saya pikir, di sana tidak ada siapa-siapa, di utara yang ada. Tapi saya tidak sanggup. Saya melanggar perintah. Saya membawanya berbulan-bulan, di saku, seperti... Saya mau bilang. Saya takut kalau saya bilang, Kapten akan berharap. Dan kalau ternyata saya salah..."
+"Saya melihat pohon mangga," kata Hana. "Di belakang pasar. Di dalam debu itu terbuka sebentar. Saya melihatnya dari atas, dan ada dua... Kapten, waktu itu Kapten sedang bercerita kepada Karam. Di ujung geladak, sebelum kita berangkat. Kapten lupa mematikan kotak di telinga Kapten. Semua mendengar. Mateo mendengar, Cole mendengar. Kami tidak ada yang berani bilang." Kata-kata itu sekarang keluar berebutan, tanpa urutan, seperti orang-orang dari gedung yang terbakar. "Saya pikir, itu pohon orang lain. Ada banyak pohon mangga. Saya pikir, di sana tidak ada siapa-siapa, di utara yang ada. Tapi saya tidak sanggup. Saya melanggar perintah. Saya membawanya berbulan-bulan, di saku, seperti... Saya mau bilang. Saya takut kalau saya bilang, Kapten akan berharap. Dan kalau ternyata saya salah..."
 
 Ia tidak bisa menyelesaikannya.
 

@@ -2,7 +2,7 @@
 
 Dua titik merah berkedip di peta dunia. Jarak di antara keduanya sebelas ribu kilometer.
 
-Mereka semua sudah ada di ruang peta itu sejak lewat tengah malam. Kurang dari dua hari lagi. Di geladak orang-orang mengelas di bawah lampu. Cole tertidur di kursi dengan topi menutupi mata. Bayu berdiri dengan kedua tangan di tepi meja, menghafalkan jalur naik, dan mula-mula ia tidak menyadari bahwa pengeras suara sedang bicara. Dua-duanya sekaligus.
+Mereka semua sudah ada di ruang peta itu sejak lewat tengah malam. Dua hari lagi. Di geladak orang-orang mengelas di bawah lampu. Cole tertidur di kursi dengan topi menutupi mata. Bayu berdiri dengan kedua tangan di tepi meja, menghafalkan jalur naik, dan mula-mula ia tidak menyadari bahwa pengeras suara sedang bicara. Dua-duanya sekaligus.
 
 "Karam?" Angin yang kencang. Orang-orang berteriak dalam bahasa yang lain. "Halo? Ini Togar!"
 

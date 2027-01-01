@@ -74,7 +74,7 @@ Dari jauh jet itu sekarang kelihatan berwarna amber.
 
 ***
 
-**Tujuh hari.**
+**Delapan hari.**
 
 Di dalam gunung itu dulu orang menambang garam. Sekarang ada tiga puluh ribu orang di sana, dan dua ratus kambing.
 
@@ -152,7 +152,7 @@ KALAU MEREKA BANGUN, BERI MEREKA MAKAN.
 
 ***
 
-**Enam hari.** Kamis.
+**Tujuh hari.** Kamis.
 
 Bayu terbang ke ibu kota sendirian. Ia tidak mengatakan untuk apa, dan Sekar, yang membuatkan daftar tujuan hari itu, menaruhnya paling atas tanpa bertanya.
 

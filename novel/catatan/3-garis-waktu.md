@@ -32,7 +32,7 @@
 | 18 sampai 20 | Sebulan berikutnya |
 | 21 | Sepuluh hari sesudah Uyuni |
 | 22 sampai 24 | Seminggu sesudah sidang. Pelarian Rabu malam, fajar Kamis di Australia, menyeberang garis tanggal, tiba Kamis siang di Andes |
-| 25 sampai 28 | Tiga minggu sesudah Andes. 25: dibuka empat hari sesudah Andes, lalu tiga hari sebelum penyerangan. 26: Kamis, kurang dari dua hari sebelumnya. 27: Jumat pagi |
+| 25 sampai 28 | Tiga minggu sesudah Andes. 25: dibuka empat hari sesudah Andes, lalu tiga hari sebelum penyerangan. 26: Kamis, dua hari sebelumnya. 27: Sabtu pagi |
 | 29 dan 30 | Hari penyerangan sampai malamnya. Sembilan belas hari tersisa |
 | 31 | Tersisa 18 hari |
 | 32 | Tersisa 16 hari |
