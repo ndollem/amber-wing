@@ -9,6 +9,7 @@ Lukisan sinematik untuk novel: satu sumber cahaya yang kuat, kontras dalam, manu
 - Tidak ada panel, garis tepi komik, warna datar, atau piksel. Ini hanya untuk novel; game tetap gaya piksel.
 - **Tidak ada gambar manga yang masuk buku.** Panelnya boleh dipakai sebagai catatan siapa dan apa yang ada di sebuah adegan (`pilihan-manga.json`), bukan sebagai gaya.
 - Lembar tokoh dan pesawat tetap acuan untuk mengenali: baju, warna, bentuk wajah, tanda, perbandingan ukuran. Setiap prompt menulis ini dengan jelas.
+- **Semua pesawat:** bentuk ramping yang meyakinkan seperti pesawat sungguhan, bukan seperti mainan, dengan ukuran asli dibanding orang (Pipit kira-kira delapan kali tinggi Bayu) dan perspektif yang benar. Boleh terpotong tepi gambar. Lembar pesawat hanya untuk mengenali warna, tanda, dan bagian-bagiannya.
 - Tetap berlaku: mata Bayu tidak pernah terlihat (kecuali akhir cerita, bab 37 dan 38), kiri dan kanan tangan benar, tanpa batik, tanpa tulisan, mulut tanpa garis U, tidak ada gambar yang membocorkan akhir sebelum babnya.
 
 ## Ukuran cetak
