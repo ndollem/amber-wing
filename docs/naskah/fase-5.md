@@ -23,6 +23,15 @@ Putih sampai ke cakrawala, langit madu di atasnya. Angin menyapu salju tipis sep
 
 Cole memakai topi rajut Mateo di bawah penutup telinganya. Penutup telinganya jadi tidak muat, dan ia tidak peduli.
 
+Bayu memakai seragam baru. Kilas balik singkat, sesudah Uyuni: Marsekal Adiwangsa di depannya, matanya tidak mau bertemu.
+
+**MARSEKAL** `5.1-00` *(tenang, seperti membaca laporan. Ia tahu itu bohong)*
+> Itu bukan Raka. Itu kenangan Raka, yang dipakai musuh.
+>
+> *That isn't Raka. It's Raka's memories, in the hands of the enemy.*
+
+Menurut penjelasan itu, Kolektor mengambil kenangan orang yang mereka telan, lalu memakainya sebagai umpan. Bayu tidak menjawab. Sejak hari itu ia berusaha berhenti berharap. Karena itulah ia marah di 5.4-05, dan karena itulah ia menembak.
+
 **SEKAR** `5.1-01` *(jongkok menghadap layar kecil, bibirnya membiru)*
 > Inti yang di bawah itu tua banget. // Kalau dipasang di jet kita, perisai mereka bakal mengira kita punya mereka. // Kita bisa masuk lewat pintu depan.
 >
@@ -557,6 +566,7 @@ Teks naratornya final di `vo/5.1.md` sampai `vo/5.4.md` (2026-12-29).
 | Baris | Yang dikira | Terjawab di |
 |---|---|---|
 | 5.1, hutan hijau berumur jutaan tahun | Misteri es | 6.4-01b: Penjaga pernah menyelamatkan bumi sebelumnya. Yang di sini belum dibangunkan, karena dunianya tidak pernah kembali |
+| 5.1-00, umpan kenangan | Penjelasan yang masuk akal | Pembuka Fase 6: bohong. Petunjuknya sudah di 5.3-02: umpan tidak bisa kesakitan |
 | 5.1-06 sampai 5.1-09, Zainab menolak melihat | Lelah | 6.2: "kalau kamu benar, aku membunuh anak-anakku" |
 | 5.2-06 dan 5.2-09, tidak ada yang takut | Keberanian | Pembuka Fase 6: di saat terakhir mereka mendengar pertanyaannya |
 | 5.3-02, "yang cepat" | Rasa hormat pada lawan | Pembuka Fase 6: ia bicara tentang anaknya |

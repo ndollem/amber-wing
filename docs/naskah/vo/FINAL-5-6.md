@@ -17,6 +17,8 @@
 | `6.5-akhir-siap.md` | Akhir "Siap" | 11 |
 | `6.5-akhir-penjaga.md` | Akhir "Penjaga" | 5 |
 
+**Tambahan 2027-01-01:** delapan bagian baru di Fase 5 dan 6, lihat `TAMBAHAN-PLOT.md`. Jumlah di tabel ini belum termasuk.
+
 129 bagian, kira-kira 42 menit per bahasa menurut perkiraan. Penomoran beberapa bagian bergeser dari versi usulan, jadi pakai berkas ini, bukan yang lama.
 
 ## Yang perlu diperhatikan saat merekam

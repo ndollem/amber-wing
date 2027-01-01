@@ -84,6 +84,8 @@ Sekar yang pertama datang. Di pintu, dua gelas dari pesta jatuh dari tangannya. 
 >
 > *We blocked the signal. It wasn't them. It was our own people.*
 
+Di berkas Uyuni masih ada selembar foto udara. Padang garam, dari ketinggian belasan kilometer. Goresan-goresan dari 4.3 itu ternyata huruf: **KARAM INI RAKA**.
+
 Cole, Hana, dan Zainab menyusul, dan sekarang sudah berdiri di belakang mereka. Tidak ada yang tahu sejak kapan.
 
 **RAKA** `6.0-04` *(memegang baju Bayu, tergesa, seperti orang yang mengejar kereta)*
@@ -117,6 +119,13 @@ Bayu perlahan menoleh ke lubang palka di atas. Langit malam yang bersih. Biru ge
 >
 > *That's why they kept coming after you. You're the only one they can talk to. // They've been watching over you, you know. Ever since you were little.*
 
+**RAKA** `6.0-07c` *(heran, hampir geli, tidak menyalahkan)*
+> Kamu itu surat, Yu. Waktu kamu ditemukan, ada sebutir damar di tanganmu. // Semuanya ada di situ. Mataharinya. Payungnya. Boleh, nggak. // Empat belas tahun mereka menunggu jawabannya.
+>
+> *You're a letter, Bayu. When you were found, there was a grain of damar in your hand. // Everything was in it. The sun. The umbrella. "May we?" // They waited fourteen years for an answer.*
+
+Foto butir bening di map tebal itu, dari 1.3. Direktorat memegangnya sejak hari pertama. Dari situlah mereka membaca pesannya. Tidak ada yang pernah memberi tahu Bayu.
+
 Sekar memutar rekaman terakhir Dr. Leyla. *"Bu bir soru. Bu bir soru!"* Kali ini ia mematikan alat penerjemahnya, dan membuka kamus dengan jari gemetar.
 
 **SEKAR** `6.0-08` *(membaca pelan)*
@@ -135,6 +144,13 @@ Potongan gambar, cepat, tanpa suara: ibu kota. Selat. Lumbung dengan belasan cin
 > Mereka menghormati itu. Makanya mereka selalu mundur. // Tapi yang lain nggak bisa dengar pertanyaannya. // Mereka kira diam itu artinya iya. Itu salah mereka.
 >
 > *They respected that. It's why they always backed off. // But nobody else could hear the question. // They thought silence meant yes. That part's on them.*
+
+Cole teringat tiga lingkaran yang dulu ia gambar: Jepang, Kano, Amazon. Raka seperti tahu apa yang ia pikirkan.
+
+**RAKA** `6.0-10b` *(tersenyum malu, seperti anak yang ketahuan membaca surat ayahnya)*
+> Ayah nggak pernah ganti sandinya. Tanggal lahir Ibu. // Aku baca semua perintahnya, biar bisa sampai duluan. Aku cuma mau ngomong.
+>
+> *Dad never changed the code. It's Mom's birthday. // I read all the orders, so I could get there first. I just wanted to talk.*
 
 Cole mundur sampai punggungnya menabrak dinding.
 
@@ -540,6 +556,18 @@ Mereka mendengarnya. Mereka ingat namanya.
 
 ---
 
+## 6.3 ke 6.4: Persimpangan
+
+*Cutscene penyambung, hanya narator (`vo/6.3-persimpangan.md`).*
+
+Keesokan paginya, para Penjaga yang tersisa keluar dari laut, tanpa kapal dan tanpa senjata. Di tiap persimpangan jalan mereka berdiri dengan telapak terbuka, dan menunggu. Mereka sudah belajar: diam bukan berarti ya.
+
+Orang-orang tidak bisa melihat cincinnya. Jadi Bayu menggambarnya di jalan dengan kapur. Masuk ke dalam berarti ya, tetap di luar berarti tidak. Sebentar kemudian seluruh dunia menggambar lingkarannya sendiri, satu keluarga satu lingkaran. Di depan rumah yang menjawab tidak, Penjaga menunduk dan berjalan terus.
+
+Kota demi kota menyala keemasan, pelan, seperti lampu tidur.
+
+---
+
 ## 6.4 Longhorn
 
 **Pesawat:** Amber Wing tanpa radar, kunci misil, dan perisai. **Tempat:** dari kutub utara ke khatulistiwa, malam. Aurora di seluruh langit.
@@ -561,6 +589,11 @@ Aurora hijau, merah muda, dan emas menutupi seluruh langit, terang sampai bisa m
 > Payungnya butuh satu titik di atas. Ada yang harus memegangnya dari sana sampai semua orang tidur. // Terus... nggak bisa turun lagi.
 >
 > *The umbrella needs one point up top. Someone has to hold it from there until everyone's asleep. // And then... there's no coming back down.*
+
+**SEKAR** `6.4-01c` *(cepat-cepat melanjutkan, kacamatanya berembun)*
+> Yang memegangnya nggak mati, kok. Nggak tidur juga. Benihnya bikin waktu jadi pelan. // Empat ratus tahun bakal terasa kayak satu malam. Satu malam jaga, yang panjang banget.
+>
+> *Whoever holds it won't die. Won't sleep, either. The seed slows time down. // Four hundred years will feel like one night. One very, very long night watch.*
 
 Bayu sudah membuka mulut. Sebuah tangan menutupinya.
 
@@ -888,6 +921,10 @@ Anak itu menatap ke arah kita. Ia tidak menghindar.
 | Salam sayap, syal, radio berderau | 2.3, 4.3 | 6.0 |
 | Lampu Marsekal | 2.3, 4.3 | 6.0-15, 6.3, 6.5 |
 | Lencana "pinjaman" | 2.4 | 6.0-16 |
+| Butir bening di map Bayu | 1.3 | 6.0-07c |
+| Goresan di garam | 4.3 | 6.0, foto udara |
+| Penjelasan soal umpan | 5.1-00 | 6.0-01 dan 6.0-13 |
+| Musuh selalu sudah menunggu | 3.4, 4.2 | 6.0-10b |
 | Lumbung, dan sepatu sebelah | 3.6 | 6.0-12, 6.5-15 |
 | "Baju, 6 tahun" dan SAJAP | 1.1, 1.2 | 6.1-11 |
 | Cahaya di dasar laut | 1.4 | 6.1-07 |
