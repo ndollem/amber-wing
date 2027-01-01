@@ -249,6 +249,15 @@
       "baca": ["manga/fase-6/6.3/persimpangan-prompt.txt"],
       "hasil": ["manga/fase-6/6.3/persimpangan.png"],
       "jumlah_gambar": 1
+    },
+    {
+      "id": "novel-cover",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "1400c0e4d914dd3ade1c9b72a02e154e0aebc698",
+      "baca": ["manga/novel/cover-prompt.txt"],
+      "hasil": ["manga/novel/cover.png"],
+      "jumlah_gambar": 1
     }
   ]
 }

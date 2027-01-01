@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Antrean gambar CX
+- Sampul depan novel masuk antrean (`novel-cover`, satu gambar). Enam gambar adegan novel menunggu sampai sampulnya dilihat.
 - Satu gambar adegan persimpangan masuk antrean (`6.3-persimpangan`, dua panel): Bayu menggambar lingkaran kapur, dan satu keluarga di dalam satu lingkaran.
 - Dua halaman tambahan 6.0 masuk antrean (`6.0-tambahan`): derau radio yang menuntun Bayu ke Raka, dan kokpit Cermin dengan bentuk yang benar.
 - Satu gambar tambalan Fase 6 masuk antrean (`fase-6-tambalan`, dua panel): Zainab dan Hana di gerbang untuk 6.2, dan anak di perahu untuk akhir "Penjaga" 6.5.
