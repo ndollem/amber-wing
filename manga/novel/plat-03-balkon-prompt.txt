@@ -1,0 +1,46 @@
+Novel Amber Wing, gambar satu halaman penuh: BAB 7. Jet Gilang berhenti di udara, di depan balkon ibunya.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/novel/plat-03-balkon.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+UKURAN: tegak 2:3, mutu tertinggi, ukuran asli TERBESAR yang bisa dibuat alatnya (paling kecil 1024x1536). Sebutkan ukuran yang keluar. Jangan memperbesar, mengecilkan, atau memotong sendiri.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/novel/cover-v3-retro.png : GAYA CETAK saja: lima tinta, butir kertas, tepi, cara menyederhanakan. Komposisinya TIDAK ditiru.
+- manga/acuan/pesawat/empat-jet.png : bentuk ALAP dari belakang (baris bawah, gambar KETIGA): ujung dua sirip ekornya KUNING.
+- manga/acuan/pesawat/alap.png : ALAP lebih besar: kokpit, sayap, mesin.
+- manga/acuan/damar-dari-game.png : DAMAR, banjir kental keemasan yang merambat naik di kota malam. Hanya sifat bendanya, bukan gaya pikselnya.
+- manga/desain/gilang.png : GILANG: kurus dan tinggi. Di sini ia memakai helm terbang polos, bukan topi.
+
+PROMPT GAMBAR:
+"""
+STYLE: exactly the print style of the first attached picture (the book cover): a large vintage screen-printed poster, like the finest aviation and expedition posters of the middle of the last century. Only FIVE flat inks: near-black plum, dull violet, dark sea green, tea amber and warm cream paper. No smooth gradients: every transition is made from big cut shapes, stepped bands of light, or coarse dry-brush and grain texture. Bold monumental simplification: few huge shapes, strong dark silhouettes with cream and amber edges, and only the details that identify a person or a machine. Skin is made from the same inks: amber and cream in the light, plum in the shade. Light paper grain and tiny printing irregularities. Epic, dramatic, quiet, timeless.
+There is no sixth colour in this picture.
+Take ONLY the inks, the grain, the edges and the way of simplifying from the cover. Do NOT repeat its composition, its wave or its pose. All the other attached pictures show WHO or WHAT somebody or something is: shape, clothes, markings, proportions. Their own drawing style (pixels, outlines, soft shading, cream background, several views side by side) is never copied.
+Avoid: comic or manga look, outlines around every shape, fine realistic detail, photographic texture, a 3D look, pixels, a cute toy mood, folds or a mock-up of a poster on a wall.
+
+PAGE: ONE single upright picture, 2:3, that fills the whole image to all four edges. No panels, no border, no frame, no paper margin, no collage. No lettering, numbers, signs, emblem with letters, logo or signature anywhere, also not on machines, papers or screens.
+PRINT: the picture is printed only 11 cm wide and 16.5 cm high. So: ONE clear main shape that is understood at first sight, large calm areas, and no important thing in the outer 5 percent of the picture.
+BLACK AND WHITE: it must be just as strong printed in grey. The main figures stand out from what is behind them by LIGHT against DARK, never only by colour.
+HANDS: LEFT and RIGHT hand always mean the person's OWN hand. Somebody who faces us has the own RIGHT hand on the LEFT side of the picture; somebody seen from behind has the own LEFT hand on the LEFT side of the picture. Every visible hand has four fingers and one thumb, the thumb on the correct side, whole fingers, and a straight wrist that runs into its own forearm.
+BODIES: natural adult proportions, a head is one seventh to one eighth of the body height. Exactly the people named here and nobody else.
+MOUTHS: natural and simple, never one closed line curved like the letter U.
+CLOTH: plain everyday cloth in flat ink. No batik, no ornament, no printed pattern, also where a reference sheet shows one.
+AEROPLANES: each one has the shape, the proportions and the markings of its own reference sheet, in correct perspective, drawn in the flat inks. The nose points exactly along its direction of flight. No pilot, weapon, wing or engine is added.
+
+THE SCENE: a big city at night. A flood of clear golden amber has climbed the houses like surf climbing a reef, and in exactly this moment everything has stopped. A jet hangs in the air in front of a balcony, and the young pilot and his mother are still waving at each other. Nobody is hurt. It is the quietest picture in the book. Everything is held, nothing falls.
+
+CAMERA: floating in the gap between tall blocks of flats at the height of the twelfth floor, close behind the jet and a little ABOVE its back, so that its canopy and its pilot can be seen between and past the two tail fins. We look forward along the narrow street and slightly down, into the depth from which the wave has come; the towers rise past the top edge.
+
+LEFT THIRD: a plain tall apartment block, its face seen at a steep angle, floor above floor, small dark windows. On the twelfth floor, in the upper LEFT part of the picture, ONE narrow balcony with a thin railing and an open glass door behind it, with warm cream light inside.
+THE MOTHER stands on that balcony, one small woman of about fifty, slightly round, plain house dress, hair tied in a low knot, a dish towel over her LEFT shoulder. She faces the jet, so toward the RIGHT, and we see her from her right side. She stands on TIPTOE, her whole body stretched upward. Her RIGHT arm, nearer to us, is raised high from the shoulder in a big wave, open hand, four fingers and a thumb. Her LEFT hand holds the railing. Her face is lifted and glad. She does not look down.
+
+RIGHT TWO THIRDS: THE JET, an Alap with YELLOW tail tips (drawn in the lightest amber), seen from behind and slightly from above, large, its nose pointing away from us, past the balcony. It hangs completely still, close to the house, only a small street's width away. ALL its lamps are on, small cream stars. Its two engine openings are open amber rings without flame. In the clear canopy sits ONE slim pilot, GILANG, in a plain helmet, turned to his LEFT, toward the balcony; his LEFT hand, whole and open, is raised against the glass. The raised hand of the mother and the raised hand of the son are at the SAME height, and nothing stands between them: this gap between the two hands is the centre of the picture, with a calm piece of dark night sky behind it.
+
+THE AMBER: from the street deep below, out of the bottom edge, one single gigantic thick wave has risen between the houses, clear as honey, in three or four stepped bands from cream to tea amber. It has closed around the whole lower part of the jet, the balcony and both people, like a thin shell of glass that follows their shapes with a fine cream edge; its highest tongues stand still above them like the fingers of a spray that will never fall. Drops hang in the air. Inside the wave, far down and small, the dark shapes of two street lamps and a bus.
+
+Above everything a narrow strip of plum black sky. No ring, no enemy ship, no other jets, no fire.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, lihat gambarnya besar-besar dan periksa: gaya dan tintanya sama dengan sampul; tidak ada panel, bingkai, atau tulisan; satu jet dengan ujung ekor kuning, dari belakang, hidung menjauh; tidak ada api; ibu berjinjit, tangan KANAN terangkat; Gilang mengangkat tangan KIRI; dua tangan itu setinggi dan tidak terhalang; suasananya tenang, tidak ada yang tampak terluka. Kalau ada yang salah, buat ulang SATU kali saja, simpan yang pertama sebagai manga/novel/plat-03-balkon-versi-1.png, dan sebutkan apa yang kamu perbaiki. Kalau sesudah itu masih ada yang kurang, sebutkan saja, jangan dibuat lagi.
+SIMPAN hasil asli tanpa diubah ke manga/novel/plat-03-balkon.png. Commit dan push ke branch codex/manga. Jangan mengubah berkas lain. Jangan buat PR.

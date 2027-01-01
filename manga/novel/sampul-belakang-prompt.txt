@@ -1,0 +1,37 @@
+Novel Amber Wing, SAMPUL BELAKANG DAN PUNGGUNG BUKU: sambungan sampul depan ke arah KIRI.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/novel/sampul-belakang.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+UKURAN: tegak 2:3, mutu tertinggi, ukuran asli TERBESAR yang bisa dibuat alatnya (paling kecil 1024x1536). Sebutkan ukuran yang keluar. Jangan memperbesar, mengecilkan, atau memotong sendiri: pemotongan dan penyambungannya dikerjakan lewat kode.
+
+GAMBAR ACUAN (jangan dibuat ulang):
+- manga/novel/cover-v3-retro.png : SAMPUL DEPAN. Gambar baru ini adalah kelanjutannya di sebelah KIRI: gaya, lima tinta, butir kertas, awan, ombak, hujan, dan beton yang sama persis. Bayu dan pesawatnya TIDAK ada di gambar baru.
+
+PROMPT GAMBAR:
+"""
+STYLE: exactly the print style of the first attached picture (the book cover): a large vintage screen-printed poster, like the finest aviation and expedition posters of the middle of the last century. Only FIVE flat inks: near-black plum, dull violet, dark sea green, tea amber and warm cream paper. No smooth gradients: every transition is made from big cut shapes, stepped bands of light, or coarse dry-brush and grain texture. Bold monumental simplification: few huge shapes, strong dark silhouettes with cream and amber edges, and only the details that identify a person or a machine. Skin is made from the same inks: amber and cream in the light, plum in the shade. Light paper grain and tiny printing irregularities. Epic, dramatic, quiet, timeless.
+There is no sixth colour in this picture.
+Inks, grain, edges, size of the brush marks and size of the rain strokes are the same as in the attached cover, so that the two printed sheets look like one poster.
+
+THE PICTURE: imagine that the attached cover goes on to its LEFT, past its left edge, and that we slide the camera there without turning it. ONE upright picture that fills the whole image to all four edges: the same storm, the same glowing sea, the same wet broken runway. Here nobody is left: no people, no aeroplane, no ship, no building, no animal, no object. It is the back cover of a novel: a story and a barcode will be printed on it later, so it must be CALM.
+
+THE SEAM: the RIGHT edge of this picture is joined to the LEFT edge of the cover. Along the whole RIGHT edge, and in the strip next to it, 12 percent of the width, everything has the same heights, colours and directions as at the left edge of the cover. Measured from the TOP of this picture, at its RIGHT edge:
+- dark plum sky with one or two dull violet cloud rags: from 0 to 35 percent;
+- the torn cream foam crest of the swell: at about 37 percent;
+- below it the dark sea green body of the swell, with broad tea amber streaks of inner light that rise from lower LEFT to upper RIGHT, brighter and brighter downward: from 39 to 75 percent;
+- bursting cream and amber foam: from 75 to 83 percent;
+- the edge of the wet concrete: a level line at about 84 percent; below it dark wet concrete with a few broken amber reflections.
+
+FROM RIGHT TO LEFT the gigantic swell slowly sinks: its crest starts at 37 percent at the right edge, runs down in ONE long, quiet, slightly hollow curve, and reaches the height of an ordinary dark night sea, 66 percent from the top, at about one quarter of the width from the LEFT edge. From there to the left edge lies a calm, level, near-black sea horizon with a few thin cream lines. The inner light fades with it: strong amber at the right, only a faint deep glow under the water in the middle, dark at the left.
+- SKY: the whole upper LEFT part, about half of the picture, is one large, even, dark plum surface with only two or three very quiet, broad, slightly lighter cloud shapes near the top edge. No lightning, no moon, no stars, no bright spot: cream lettering will stand here.
+- GROUND: the line of the broken runway goes on to the left at 84 percent, level, with two or three cracks; toward the left it becomes darker and emptier. The lower LEFT corner, one third of the width, is an even near-black surface: the place of the barcode.
+- RAIN: thin strokes, driven from LEFT to RIGHT exactly as on the cover, only visible where the light is, none in the dark sky.
+
+The top 8 percent and the bottom 8 percent of the image will be cut off: only sky and only dark concrete there.
+No ring, no circle, no eye, no creature, no face in the water. No lettering, numbers, logo, frame, border, barcode or empty box.
+It must be just as quiet and clear when printed in grey.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, taruh gambarnya di sebelah KIRI sampul depan dan periksa: puncak ombak dan garis beton di tepi KANAN kira-kira setinggi yang ada di tepi kiri sampul; langit kiri atas gelap, rata, dan kosong; sudut kiri bawah gelap dan kosong; tidak ada orang, pesawat, cincin, atau tulisan. Selisih kecil di sambungan tidak apa-apa, itu dibereskan lewat kode. Kalau ada yang salah besar, buat ulang SATU kali saja, simpan yang pertama sebagai manga/novel/sampul-belakang-versi-1.png, dan sebutkan apa yang kamu perbaiki.
+SIMPAN hasil asli tanpa diubah ke manga/novel/sampul-belakang.png. Commit dan push ke branch codex/manga. Jangan mengubah berkas lain. Jangan buat PR.
