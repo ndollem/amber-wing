@@ -38,9 +38,9 @@ Novel ini mengikuti cerita game Amber Wing dari prolog sampai selesai. Alurnya s
 
 ### Bagian Empat: Damar
 
-- 18. Mesin yang Berbisik (misi 4.1), *sedang ditulis*
-- 19. Tamu Tak Diundang (misi 4.2), *sedang ditulis*
-- 20. Cermin (misi 4.3), *sedang ditulis*
+- [18. Mesin yang Berbisik](bab/18-mesin-yang-berbisik.md) (misi 4.1)
+- [19. Tamu Tak Diundang](bab/19-tamu-tak-diundang.md) (misi 4.2)
+- [20. Cermin](bab/20-cermin.md) (misi 4.3)
 - 21. Konferensi (misi 4.4), *sedang ditulis*
 - 22. Tanpa Cincin (misi 4.5), *sedang ditulis*
 - 23. Menyeberang (di antara misi), *sedang ditulis*

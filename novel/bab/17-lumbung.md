@@ -198,4 +198,4 @@ Malam itu ia tidak menceritakannya kepada siapa pun.
 
 ---
 
-[← 16. Hujan di Sungai Nil](16-hujan-di-sungai-nil.md) · [Daftar isi](../README.md)
+[← 16. Hujan di Sungai Nil](16-hujan-di-sungai-nil.md) · [Daftar isi](../README.md) · [18. Mesin yang Berbisik →](18-mesin-yang-berbisik.md)

@@ -166,6 +166,12 @@ Mereka tidak tidur sesudah itu. Mereka duduk di balik kotak alat, dengan dua gel
 
 Sekar menyandarkan kepalanya ke bahu Bayu, seperti di buritan dulu. Di saku celemeknya benda itu berdenyut, sekali lagi, sangat pelan; lama; lalu sekali lagi.
 
+"Boleh lihat?" tanya Bayu.
+
+Ia mengeluarkannya sedikit, di balik telapak tangan. Cahayanya mengisi sela-sela jari mereka berdua.
+
+"Aku dulu punya kelereng yang kayak gitu," kata Bayu. "Kecil. Diambil orang."
+
 "Kita bilang ke yang lain?" tanyanya.
 
 Bayu memikirkan Cole, *gimana caranya kamu melakukan itu*, suara yang untuk sekejap membuka pintu. Ia akan mengatakannya. Ia sudah belajar apa harganya tidak mengatakan sesuatu. Cuma, kalimatnya apa? *Aku melihat sesuatu yang tidak ada, dan karena itu aku selamat, dan kalian tidak.* Kepada orang yang baru mengucapkan kata kelimanya.

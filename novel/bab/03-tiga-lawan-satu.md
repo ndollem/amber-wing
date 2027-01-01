@@ -158,6 +158,12 @@ Sudah lama sekali tidak ada yang menanyakan itu. Yang terakhir seorang ibu berba
 
 Dokter itu tidak tertawa.
 
+"Waktu nelayan itu mengangkatmu," katanya, "tanganmu menggenggam. Ingat isinya apa?"
+
+"Kelereng," kata Bayu. Ia heran betapa cepatnya kata itu keluar. "Warnanya kayak teh. Ada petugas yang mengambilnya. Katanya mau dibersihkan dulu. Saya nangis semalaman minta dikembalikan."
+
+Pena itu menulis. Cukup lama, untuk satu kata.
+
 "Kalau sekarang?" tanyanya. Terlalu cepat. Basa-basinya jatuh entah di mana. "Cincin itu. Masih suka kelihatan?"
 
 Bayu menggeleng, dan kabel-kabel itu ikut bergoyang. "Nggak pernah lagi, Dok."
