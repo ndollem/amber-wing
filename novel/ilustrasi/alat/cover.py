@@ -39,9 +39,9 @@ if __name__=='__main__':
     im=besar(SRC,(0,top,1046,top+206*px),(W,H),22)
     from PIL import ImageDraw,ImageFont
     logo=Image.open(LOGO);bb=logo.getbbox();logo=logo.crop(bb)
-    lw=round(96*MM);lh=round(lw*logo.height/logo.width);logo=logo.resize((lw,lh),Image.LANCZOS)
+    lw=round(88*MM);lh=round(lw*logo.height/logo.width);logo=logo.resize((lw,lh),Image.LANCZOS)
     print('logo mm',lw/MM,lh/MM)
-    f=im.copy();x=round((3+70)*MM-lw/2);y=round((3+8.5)*MM);f.paste(logo,(x,y),logo)
+    f=im.copy();x=round((3+70)*MM-lw/2);y=round((3+7)*MM);f.paste(logo,(x,y),logo)
     def nama(img,t):
         ft=ImageFont.truetype(HURUF,round(5.2*MM));d=ImageDraw.Draw(img)
         sp=round(1.1*MM);w=sum(d.textlength(c,font=ft)+sp for c in t)-sp;cx=(3+70)*MM-w/2
@@ -53,4 +53,8 @@ if __name__=='__main__':
     m=round(3*MM);trim=lambda i:i.crop((m,m,W-m,H-m))
     trim(f).resize((700,1000),Image.LANCZOS).save(O+'/cover-depan-kecil.png')
     trim(g).resize((700,1000),Image.LANCZOS).save(O+'/cover-depan-contoh-letak-nama.png')
-    trim(f).convert('L').resize((700,1000)).save(O+'/cover-abu.png')
+    # kotak potong di PDF (trim 140 x 200, bleed 3 mm)
+    import pypdf
+    from pypdf.generic import RectangleObject as R
+    p=O+'/cover-depan-cetak.pdf';w=pypdf.PdfWriter(clone_from=p);g=w.pages[0];a,b=float(g.mediabox.width),float(g.mediabox.height);m=3*72/25.4
+    g.trimbox=R((m,m,a-m,b-m));g.bleedbox=R((0,0,a,b));w.write(p)
