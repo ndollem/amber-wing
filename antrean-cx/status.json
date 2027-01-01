@@ -255,11 +255,11 @@
     {
       "id": "novel-cover-v3",
       "jalan": "db0e85c870843a91",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2027-01-01T22:15:59+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
-      "catatan": ""
+      "selesai": "2027-01-01T22:21:30+07:00",
+      "gambar_dibuat": 4,
+      "catatan": "Tiga gaya 1024x1536. Animasi diulang sekali karena terlalu mirip cover-v2. Puncak ombak lebih tinggi dari target."
     }
   ]
 }
