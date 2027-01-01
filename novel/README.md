@@ -41,10 +41,10 @@ Novel ini mengikuti cerita game Amber Wing dari prolog sampai selesai. Alurnya s
 - [18. Mesin yang Berbisik](bab/18-mesin-yang-berbisik.md) (misi 4.1)
 - [19. Tamu Tak Diundang](bab/19-tamu-tak-diundang.md) (misi 4.2)
 - [20. Cermin](bab/20-cermin.md) (misi 4.3)
-- 21. Konferensi (misi 4.4), *sedang ditulis*
-- 22. Tanpa Cincin (misi 4.5), *sedang ditulis*
-- 23. Menyeberang (di antara misi), *sedang ditulis*
-- 24. Fajar (misi 4.6), *sedang ditulis*
+- [21. Konferensi](bab/21-konferensi.md) (misi 4.4)
+- [22. Tanpa Cincin](bab/22-tanpa-cincin.md) (misi 4.5)
+- [23. Menyeberang](bab/23-menyeberang.md) (di antara misi)
+- [24. Fajar](bab/24-fajar.md) (misi 4.6)
 
 ### Bagian Lima: Langit Biru
 

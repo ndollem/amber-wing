@@ -202,4 +202,4 @@ Dan untuk sekali itu alat di telinganya tidak tahu harus menerjemahkannya menjad
 
 ---
 
-[← 19. Tamu Tak Diundang](19-tamu-tak-diundang.md) · [Daftar isi](../README.md)
+[← 19. Tamu Tak Diundang](19-tamu-tak-diundang.md) · [Daftar isi](../README.md) · [21. Konferensi →](21-konferensi.md)
