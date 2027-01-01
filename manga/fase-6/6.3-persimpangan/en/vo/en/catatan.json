@@ -1,0 +1,35 @@
+{
+ "persimpangan-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Hushed and slightly uncanny, then patient. The last sentence is a promise kept. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "The next morning, the Keepers came out of the sea. No ships. No weapons. <short pause> At every crossroads they stood, with open palms. And waited. <long pause> This time, silence did not mean yes.",
+  "token_masuk": 50,
+  "token_audio": 443,
+  "usd": 0.005366,
+  "rekaman_ke": 2,
+  "usd_semua_rekaman": 0.011092
+ },
+ "persimpangan-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Simple and practical, like explaining a game to children. A little smile. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "But people couldn't see the ring. <short pause> So Bayu drew it on the road, with chalk. <short pause> Step inside, and it means yes. Stay outside, and it means no.",
+  "token_masuk": 46,
+  "token_audio": 241,
+  "usd": 0.002938,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.002938
+ },
+ "persimpangan-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Warm and slow, picture after picture. Equal respect at the closed door. End like switching on a night light. Never drowsy. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "All over the world, people began to draw circles of their own. One family, one circle. <short pause> At the homes that answered no, the Keepers bowed, and walked on. <long pause> And city after city began to glow, golden and slow. Like night lights.",
+  "token_masuk": 61,
+  "token_audio": 509,
+  "usd": 0.006169,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.006169
+ }
+}

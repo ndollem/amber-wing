@@ -75,5 +75,16 @@
   "usd": 0.00184,
   "rekaman_ke": 1,
   "usd_semua_rekaman": 0.00184
+ },
+ "penutup-p01b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Plain observation, a little puzzled. Do not hint at anything. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di garam, ujung sayap kapal itu meninggalkan goresan. Panjang-panjang. Ke segala arah. <short pause> Dari tempat Bayu terbang, itu cuma garis.",
+  "token_masuk": 37,
+  "token_audio": 259,
+  "usd": 0.003145,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003145
  }
 }

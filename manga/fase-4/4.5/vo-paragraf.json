@@ -195,6 +195,34 @@
    ]
   },
   {
+   "berkas": "penutup-p01b",
+   "bagian": "1b",
+   "cutscene": "penutup",
+   "panel": [
+    "B1b"
+   ],
+   "judul": "Baru pagi ini",
+   "emosi": "praktis, cepat",
+   "gaya": "Practical and quick. It only answers a question, then moves on. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Waktu Sekar memungutnya, kertas itu basah dan menempel rapat. Kalau dipaksa dibuka, hancur. <short pause> Baru pagi ini, ia benar-benar kering.",
+   "jeda_sesudah": 0.7,
+   "kira_kira_detik": 10,
+   "baris": [
+    {
+     "id": "Waktu Sekar memungutnya, kertas itu basah dan menempel rapat.",
+     "en": "When Sekar had picked it up, it was soaked, and stuck to itself."
+    },
+    {
+     "id": "Kalau dipaksa dibuka, hancur.",
+     "en": "Force it open, and it would fall apart."
+    },
+    {
+     "id": "Baru pagi ini, ia benar-benar kering.",
+     "en": "Only this morning was it finally dry."
+    }
+   ]
+  },
+  {
    "berkas": "penutup-p02",
    "cutscene": "penutup",
    "panel": [

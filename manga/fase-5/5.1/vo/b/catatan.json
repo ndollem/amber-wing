@@ -97,5 +97,16 @@
   "usd": 0.003116,
   "rekaman_ke": 1,
   "usd_semua_rekaman": 0.003116
+ },
+ "pembuka-p03b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Reasonable and quiet, an official explanation that almost convinces. The Marshal's line costs him something. Close softly. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Soal Cermin, Marsekal Adiwangsa sudah menjelaskannya sendiri. <short pause> Kolektor mengambil kenangan orang yang mereka telan, katanya. Lalu memakainya sebagai umpan. <short pause> \"Itu bukan Raka. Itu kenangan Raka, yang dipakai musuh.\" <long pause> Bayu tidak menjawab. Sejak hari itu, ia berusaha berhenti berharap.",
+  "token_masuk": 83,
+  "token_audio": 555,
+  "usd": 0.006743,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.006743
  }
 }

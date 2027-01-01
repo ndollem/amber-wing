@@ -1,0 +1,409 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "L1",
+    "mulai": 0.24
+   },
+   {
+    "kode": "L2",
+    "mulai": 4.52
+   },
+   {
+    "kode": "L3",
+    "mulai": 7.97
+   },
+   {
+    "kode": "L4",
+    "mulai": 12.01
+   },
+   {
+    "kode": "L5",
+    "mulai": 20.23
+   },
+   {
+    "kode": "L6",
+    "mulai": 29.38
+   },
+   {
+    "kode": "L7",
+    "mulai": 33.05
+   },
+   {
+    "kode": "L6b",
+    "mulai": 39.09
+   },
+   {
+    "kode": "L8",
+    "mulai": 41.18
+   },
+   {
+    "kode": "L0",
+    "mulai": 44.91
+   },
+   {
+    "kode": "L9",
+    "mulai": 45.08,
+    "perkiraan": true
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "L1"
+    ],
+    "mulai": 0.24,
+    "selesai": 3.54,
+    "en": "A pair of eyes behind a visor, narrowed with glee.",
+    "id": "Sepasang mata di balik visor, menyipit senang."
+   },
+   {
+    "panel": [
+     "L2"
+    ],
+    "mulai": 4.52,
+    "selesai": 7.06,
+    "en": "Another pair, blinking too often.",
+    "id": "Sepasang lagi, berkedip terlalu sering."
+   },
+   {
+    "panel": [
+     "L3"
+    ],
+    "mulai": 7.97,
+    "selesai": 11.22,
+    "en": "And one that did not blink at all.",
+    "id": "Dan sepasang yang tidak berkedip sama sekali."
+   },
+   {
+    "panel": [
+     "L4"
+    ],
+    "mulai": 12.01,
+    "selesai": 15.34,
+    "en": "Above the evening sea, four small dots.",
+    "id": "Di atas laut senja, ada empat titik kecil."
+   },
+   {
+    "panel": [
+     "L4"
+    ],
+    "mulai": 16.17,
+    "selesai": 18.85,
+    "en": "Three behind, one in front.",
+    "id": "Tiga di belakang, satu di depan."
+   },
+   {
+    "panel": [
+     "L5"
+    ],
+    "mulai": 20.23,
+    "selesai": 28.58,
+    "en": "\"Evening, Karam. Call this extra training. Three on one, so you learn faster.\"",
+    "id": "\"Sore, Karam. Anggap saja ini latihan tambahan. Tiga lawan satu, biar kamu cepat pintar.\""
+   },
+   {
+    "panel": [
+     "L6"
+    ],
+    "mulai": 29.38,
+    "selesai": 32.34,
+    "en": "In the cockpit, Bayu's hand tightened on the stick.",
+    "id": "Di kokpit, tangan Bayu mengencang di tuas."
+   },
+   {
+    "panel": [
+     "L7"
+    ],
+    "mulai": 33.05,
+    "selesai": 38.11,
+    "en": "In the mirror, three silhouettes. The sun right behind them.",
+    "id": "Di kaca spion, tiga siluet. Matahari tepat di belakang mereka."
+   },
+   {
+    "panel": [
+     "L6b"
+    ],
+    "mulai": 39.09,
+    "selesai": 40.31,
+    "en": "\"Does Major Wulan know about this?\"",
+    "id": "\"Mayor Wulan tahu soal ini?\""
+   },
+   {
+    "panel": [
+     "L8"
+    ],
+    "mulai": 41.18,
+    "selesai": 44.02,
+    "en": "\"You think the enemy's going to ask Major Wulan for permission first?\"",
+    "id": "\"Kamu pikir musuh nanti minta izin dulu sama Mayor Wulan?\""
+   },
+   {
+    "panel": [
+     "L0",
+     "L9"
+    ],
+    "mulai": 44.91,
+    "selesai": 46.49,
+    "en": "Click. His visor came down.",
+    "id": "Klik. Visornya menutup."
+   }
+  ]
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "T1",
+    "mulai": 0.0
+   },
+   {
+    "kode": "P2",
+    "mulai": 8.19
+   },
+   {
+    "kode": "T2",
+    "mulai": 15.63
+   },
+   {
+    "kode": "P4",
+    "mulai": 23.21
+   },
+   {
+    "kode": "B1b",
+    "mulai": 28.27
+   },
+   {
+    "kode": "P4",
+    "mulai": 45.73
+   },
+   {
+    "kode": "T4",
+    "mulai": 56.21
+   },
+   {
+    "kode": "T3",
+    "mulai": 68.8
+   },
+   {
+    "kode": "T4b",
+    "mulai": 72.46
+   },
+   {
+    "kode": "P7",
+    "mulai": 75.16
+   },
+   {
+    "kode": "P8",
+    "mulai": 80.78
+   },
+   {
+    "kode": "P9",
+    "mulai": 87.51
+   },
+   {
+    "kode": "P8b",
+    "mulai": 93.92
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "T1"
+    ],
+    "mulai": 0.0,
+    "selesai": 3.14,
+    "en": "That night, they sat Bayu down in an examination room.",
+    "id": "Malamnya, Bayu didudukkan di ruang periksa."
+   },
+   {
+    "panel": [
+     "T1"
+    ],
+    "mulai": 3.86,
+    "selesai": 7.37,
+    "en": "White, cold, and one wall was a mirror.",
+    "id": "Putih, dingin, dan satu dindingnya cermin."
+   },
+   {
+    "panel": [
+     "P2"
+    ],
+    "mulai": 8.19,
+    "selesai": 13.95,
+    "en": "He wouldn't take off the cap and goggles. So they taped the wires in between.",
+    "id": "Topi dan kacamatanya tidak mau ia lepas. Jadi kabelnya ditempel di sela-sela."
+   },
+   {
+    "panel": [
+     "T2"
+    ],
+    "mulai": 15.63,
+    "selesai": 19.28,
+    "en": "\"Strange. You're moving before the alarm even sounds.",
+    "id": "\"Aneh. Kamu sudah bergerak sebelum alarmnya berbunyi."
+   },
+   {
+    "panel": [
+     "T2"
+    ],
+    "mulai": 19.94,
+    "selesai": 21.96,
+    "en": "I ran it three times. Same result.\"",
+    "id": "Saya ulang tiga kali, hasilnya sama.\""
+   },
+   {
+    "panel": [
+     "P4"
+    ],
+    "mulai": 23.21,
+    "selesai": 27.73,
+    "en": "The doctor opened a folder. Far too thick for a twenty-year-old cadet.",
+    "id": "Dokter membuka sebuah map. Terlalu tebal untuk kadet umur dua puluh tahun."
+   },
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 28.27,
+    "selesai": 31.19,
+    "en": "On its first page was a photograph.",
+    "id": "Di halaman pertamanya tertempel selembar foto."
+   },
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 32.1,
+    "selesai": 36.24,
+    "en": "Something small and clear, the color of honey, no bigger than a marble.",
+    "id": "Sebutir benda bening, warnanya seperti madu, sebesar kelereng."
+   },
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 37.43,
+    "selesai": 41.24,
+    "en": "Below it, someone had written, \"found in the child's hand.\"",
+    "id": "Di bawahnya tertulis, \"digenggam anak itu waktu ditemukan.\""
+   },
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 42.71,
+    "selesai": 44.53,
+    "en": "Bayu didn't see it.",
+    "id": "Bayu tidak melihatnya."
+   },
+   {
+    "panel": [
+     "P4"
+    ],
+    "mulai": 45.73,
+    "selesai": 53.83,
+    "en": "\"There's an old note in your file. It says you saw a ring of light once, as a child?\"",
+    "id": "\"Di berkasmu ada catatan lama. Katanya, waktu kecil kamu pernah melihat cincin cahaya?\""
+   },
+   {
+    "panel": [
+     "T4"
+    ],
+    "mulai": 56.21,
+    "selesai": 59.3,
+    "en": "Bayu's hand moved to his chest pocket on its own.",
+    "id": "Tangan Bayu bergerak sendiri ke saku dadanya."
+   },
+   {
+    "panel": [
+     "T4"
+    ],
+    "mulai": 61.39,
+    "selesai": 65.58,
+    "en": "\"That was when I was adrift, Doctor. I was only six.",
+    "id": "\"Itu waktu saya hanyut, Dok. Umur saya baru enam tahun."
+   },
+   {
+    "panel": [
+     "T4"
+    ],
+    "mulai": 66.05,
+    "selesai": 67.96,
+    "en": "Everyone told me I was delirious.\"",
+    "id": "Orang bilang saya cuma mengigau.\""
+   },
+   {
+    "panel": [
+     "T3"
+    ],
+    "mulai": 68.8,
+    "selesai": 70.86,
+    "en": "\"And now? Do you still see it sometimes?\"",
+    "id": "\"Kalau sekarang? Masih suka kelihatan?\""
+   },
+   {
+    "panel": [
+     "T4b"
+    ],
+    "mulai": 72.46,
+    "selesai": 74.68,
+    "en": "\"No, never again. Why do you ask?\"",
+    "id": "\"Nggak pernah lagi, Dok. Memangnya kenapa?\""
+   },
+   {
+    "panel": [
+     "P7"
+    ],
+    "mulai": 75.16,
+    "selesai": 79.77,
+    "en": "The doctor didn't answer. Just a glance at the mirror, only for a second.",
+    "id": "Dokter tidak menjawab. Ia melirik cermin, sekejap saja."
+   },
+   {
+    "panel": [
+     "P8"
+    ],
+    "mulai": 80.78,
+    "selesai": 83.06,
+    "en": "Behind that mirror was a dark room.",
+    "id": "Di balik cermin itu ada ruangan gelap."
+   },
+   {
+    "panel": [
+     "P8"
+    ],
+    "mulai": 84.09,
+    "selesai": 86.37,
+    "en": "And someone who had been standing there all along.",
+    "id": "Dan seseorang yang sejak tadi berdiri di sana."
+   },
+   {
+    "panel": [
+     "P9"
+    ],
+    "mulai": 87.51,
+    "selesai": 90.57,
+    "en": "His chin was raised. Exactly like Raka's.",
+    "id": "Dagunya terangkat. Persis seperti Raka."
+   },
+   {
+    "panel": [
+     "P9"
+    ],
+    "mulai": 91.55,
+    "selesai": 92.94,
+    "en": "\"Keep watching this one.\"",
+    "id": "\"Terus awasi anak ini.\""
+   },
+   {
+    "panel": [
+     "P8b"
+    ],
+    "mulai": 93.92,
+    "selesai": 96.79,
+    "en": "\"And he must never find out why he was let in here.\"",
+    "id": "\"Dan jangan sampai dia tahu kenapa dia diterima di sini.\""
+   }
+  ]
+ }
+}

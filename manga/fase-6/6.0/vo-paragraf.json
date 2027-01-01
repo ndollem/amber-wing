@@ -273,6 +273,34 @@
    ]
   },
   {
+   "berkas": "pembuka-p05c",
+   "bagian": "5c",
+   "cutscene": "pembuka",
+   "panel": [
+    "B5c"
+   ],
+   "judul": "Huruf di garam",
+   "emosi": "penasaran, lalu terpaku",
+   "gaya": "Curious, then struck still. Read the words slowly, as if spelling them out. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Di berkas Uyuni masih ada selembar foto. Padang garam, dipotret dari tempat yang tinggi sekali. <short pause> Goresan-goresan itu ternyata huruf. <long pause> Karam. Ini Raka.",
+   "jeda_sesudah": 1.4,
+   "kira_kira_detik": 14,
+   "baris": [
+    {
+     "id": "Di berkas Uyuni masih ada selembar foto. Padang garam, dipotret dari tempat yang tinggi sekali.",
+     "en": "In the Uyuni file there was one more photograph. The salt flat, taken from very high up."
+    },
+    {
+     "id": "Goresan-goresan itu ternyata huruf.",
+     "en": "Those scratches were letters."
+    },
+    {
+     "id": "Karam. Ini Raka.",
+     "en": "Karam. This is Raka."
+    }
+   ]
+  },
+  {
    "berkas": "pembuka-p06",
    "bagian": "6",
    "cutscene": "pembuka",
@@ -433,6 +461,42 @@
    ]
   },
   {
+   "berkas": "pembuka-p09c",
+   "bagian": "9c",
+   "cutscene": "pembuka",
+   "panel": [
+    "B9c"
+   ],
+   "judul": "Surat",
+   "emosi": "takjub, lalu datar",
+   "gaya": "Raka explains it with wonder, not accusation. The narrator's two sentences are flat and unforgiving. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "\"Kamu itu surat, Yu. Waktu kamu ditemukan, ada sebutir damar di tanganmu.\" <short pause> \"Semuanya ada di situ. Mataharinya. Payungnya. Boleh, nggak.\" <short pause> \"Empat belas tahun mereka menunggu jawabannya.\" <long pause> Butir itu ada di tangan Direktorat sejak hari pertama. <short pause> Tidak ada yang pernah memberi tahu Bayu.",
+   "jeda_sesudah": 1.4,
+   "kira_kira_detik": 24,
+   "baris": [
+    {
+     "id": "\"Kamu itu surat, Yu. Waktu kamu ditemukan, ada sebutir damar di tanganmu.\"",
+     "en": "\"You're a letter, Bayu. When you were found, there was a grain of damar in your hand.\""
+    },
+    {
+     "id": "\"Semuanya ada di situ. Mataharinya. Payungnya. Boleh, nggak.\"",
+     "en": "\"Everything was in it. The sun. The umbrella. 'May we?'\""
+    },
+    {
+     "id": "\"Empat belas tahun mereka menunggu jawabannya.\"",
+     "en": "\"They waited fourteen years for an answer.\""
+    },
+    {
+     "id": "Butir itu ada di tangan Direktorat sejak hari pertama.",
+     "en": "The Directorate had held that grain since the very first day."
+    },
+    {
+     "id": "Tidak ada yang pernah memberi tahu Bayu.",
+     "en": "No one had ever told Bayu."
+    }
+   ]
+  },
+  {
    "berkas": "pembuka-p10a",
    "bagian": "10",
    "cutscene": "pembuka",
@@ -553,6 +617,38 @@
     {
      "id": "\"Mereka kira diam itu artinya iya. Itu salah mereka.\"",
      "en": "\"They thought silence meant yes. That part's on them.\""
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p12b",
+   "bagian": "12b",
+   "cutscene": "pembuka",
+   "panel": [
+    "B12b"
+   ],
+   "judul": "Sandi",
+   "emosi": "ingatan cepat, lalu malu",
+   "gaya": "Cole's memory first, quick. Raka is almost embarrassed, like a boy caught reading his father's mail. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Cole teringat tiga lingkaran yang dulu ia gambar. Jepang. Kano. Amazon. <short pause> Raka seperti tahu apa yang ia pikirkan. <short pause> \"Ayah nggak pernah ganti sandinya. Tanggal lahir Ibu.\" <short pause> \"Aku baca semua perintahnya, biar bisa sampai duluan. Aku cuma mau ngomong.\"",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 22,
+   "baris": [
+    {
+     "id": "Cole teringat tiga lingkaran yang dulu ia gambar. Jepang. Kano. Amazon.",
+     "en": "Cole remembered the three circles he had drawn. Japan. Kano. The Amazon."
+    },
+    {
+     "id": "Raka seperti tahu apa yang ia pikirkan.",
+     "en": "Raka seemed to know what he was thinking."
+    },
+    {
+     "id": "\"Ayah nggak pernah ganti sandinya. Tanggal lahir Ibu.\"",
+     "en": "\"Dad never changed the code. It's Mom's birthday.\""
+    },
+    {
+     "id": "\"Aku baca semua perintahnya, biar bisa sampai duluan. Aku cuma mau ngomong.\"",
+     "en": "\"I read all the orders, so I could get there first. I just wanted to talk.\""
     }
    ]
   },

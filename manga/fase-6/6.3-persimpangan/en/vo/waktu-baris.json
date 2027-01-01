@@ -1,0 +1,105 @@
+{
+ "persimpangan": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 17.68
+   },
+   {
+    "kode": "B2",
+    "mulai": 18.88,
+    "selesai": 28.26
+   },
+   {
+    "kode": "B3",
+    "mulai": 29.26,
+    "selesai": 49.6
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 7.03,
+    "id": "Keesokan paginya, para Penjaga keluar dari laut. Tanpa kapal. Tanpa senjata.",
+    "en": "The next morning, the Keepers came out of the sea. No ships. No weapons."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 7.91,
+    "selesai": 13.55,
+    "id": "Di setiap persimpangan jalan, mereka berdiri, dengan telapak tangan terbuka. Dan menunggu.",
+    "en": "At every crossroads they stood, with open palms. And waited."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 14.26,
+    "selesai": 17.66,
+    "id": "Kali ini, diam bukan berarti ya.",
+    "en": "This time, silence did not mean yes."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 18.88,
+    "selesai": 20.56,
+    "id": "Tapi orang-orang tidak bisa melihat cincinnya.",
+    "en": "But people couldn't see the ring."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 21.13,
+    "selesai": 23.73,
+    "id": "Jadi Bayu menggambarnya di jalan, dengan kapur.",
+    "en": "So Bayu drew it on the road, with chalk."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 24.48,
+    "selesai": 28.22,
+    "id": "Masuk ke dalam, artinya ya. Tetap di luar, artinya tidak.",
+    "en": "Step inside, and it means yes. Stay outside, and it means no."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 29.53,
+    "selesai": 36.19,
+    "id": "Di seluruh dunia, orang mulai menggambar lingkaran mereka sendiri. Satu keluarga, satu lingkaran.",
+    "en": "All over the world, people began to draw circles of their own. One family, one circle."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 36.93,
+    "selesai": 41.44,
+    "id": "Di depan rumah yang menjawab tidak, para Penjaga menunduk, lalu berjalan terus.",
+    "en": "At the homes that answered no, the Keepers bowed, and walked on."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 42.42,
+    "selesai": 49.54,
+    "id": "Dan kota demi kota menyala keemasan. Pelan. Seperti lampu tidur.",
+    "en": "And city after city began to glow, golden and slow. Like night lights."
+   }
+  ],
+  "alat": []
+ }
+}

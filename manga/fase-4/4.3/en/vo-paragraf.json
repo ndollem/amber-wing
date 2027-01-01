@@ -101,6 +101,30 @@
    ]
   },
   {
+   "berkas": "penutup-p01b",
+   "bagian": "1b",
+   "cutscene": "penutup",
+   "panel": [
+    "B1b"
+   ],
+   "judul": "Goresan",
+   "emosi": "heran sedikit",
+   "gaya": "Plain observation, a little puzzled. Do not hint at anything. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "On the salt, the tip of its wing had left long scratches, running every which way. <short pause> From where Bayu was flying, they were only lines.",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 11,
+   "baris": [
+    {
+     "id": "Di garam, ujung sayap kapal itu meninggalkan goresan. Panjang-panjang. Ke segala arah.",
+     "en": "On the salt, the tip of its wing had left long scratches, running every which way."
+    },
+    {
+     "id": "Dari tempat Bayu terbang, itu cuma garis.",
+     "en": "From where Bayu was flying, they were only lines."
+    }
+   ]
+  },
+  {
    "berkas": "penutup-p02",
    "cutscene": "penutup",
    "panel": [

@@ -46,24 +46,31 @@
   },
   {
    "panel": [
-    "B2"
+    "B1b"
    ],
    "mulai": 25.92,
-   "selesai": 47.17
+   "selesai": 37.51
+  },
+  {
+   "panel": [
+    "B2"
+   ],
+   "mulai": 38.21,
+   "selesai": 59.46
   },
   {
    "panel": [
     "B3"
    ],
-   "mulai": 47.77,
-   "selesai": 61.72
+   "mulai": 60.06,
+   "selesai": 74.01
   },
   {
    "panel": [
     "B4"
    ],
-   "mulai": 62.42,
-   "selesai": 77.18
+   "mulai": 74.71,
+   "selesai": 89.47
   }
  ]
 }

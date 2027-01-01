@@ -17,19 +17,24 @@
     "selesai": 50.41
    },
    {
-    "kode": "B4",
+    "kode": "B3b",
     "mulai": 51.21,
-    "selesai": 62.05
+    "selesai": 73.88
+   },
+   {
+    "kode": "B4",
+    "mulai": 74.98,
+    "selesai": 85.82
    },
    {
     "kode": "B5",
-    "mulai": 62.75,
-    "selesai": 75.38
+    "mulai": 86.52,
+    "selesai": 99.15
    },
    {
     "kode": "B6",
-    "mulai": 76.08,
-    "selesai": 91.99
+    "mulai": 99.85,
+    "selesai": 115.76
    }
   ],
   "baris": [
@@ -116,10 +121,46 @@
    },
    {
     "panel": [
+     "B3b"
+    ],
+    "mulai": 51.63,
+    "selesai": 56.07,
+    "id": "Soal Cermin, Marsekal Adiwangsa sudah menjelaskannya sendiri.",
+    "en": "As for the Mirror, Marshal Adiwangsa had explained it himself."
+   },
+   {
+    "panel": [
+     "B3b"
+    ],
+    "mulai": 56.77,
+    "selesai": 62.07,
+    "id": "Kolektor mengambil kenangan orang yang mereka telan, katanya. Lalu memakainya sebagai umpan.",
+    "en": "The Collectors took the memories of the people they swallowed, he said. Then they used them as bait."
+   },
+   {
+    "panel": [
+     "B3b"
+    ],
+    "mulai": 63.11,
+    "selesai": 67.7,
+    "id": "\"Itu bukan Raka. Itu kenangan Raka, yang dipakai musuh.\"",
+    "en": "\"That isn't Raka. It's Raka's memories, in the hands of the enemy.\""
+   },
+   {
+    "panel": [
+     "B3b"
+    ],
+    "mulai": 69.17,
+    "selesai": 73.84,
+    "id": "Bayu tidak menjawab. Sejak hari itu, ia berusaha berhenti berharap.",
+    "en": "Bayu gave no answer. From that day on, he tried to stop hoping."
+   },
+   {
+    "panel": [
      "B4"
     ],
-    "mulai": 51.21,
-    "selesai": 56.09,
+    "mulai": 74.98,
+    "selesai": 79.86,
     "id": "Kapal utama musuh ada jauh di atas langit, di balik perisai yang belum pernah bisa ditembus.",
     "en": "The enemy's main ship was far above the sky, behind a shield no one had ever broken through."
    },
@@ -127,8 +168,8 @@
     "panel": [
      "B4"
     ],
-    "mulai": 56.75,
-    "selesai": 57.99,
+    "mulai": 80.52,
+    "selesai": 81.76,
     "id": "Di dalamnya ada Jantung.",
     "en": "Inside it was the Heart."
    },
@@ -136,8 +177,8 @@
     "panel": [
      "B4"
     ],
-    "mulai": 58.58,
-    "selesai": 62.02,
+    "mulai": 82.35,
+    "selesai": 85.79,
     "id": "Hancurkan Jantung itu, kata Direktorat, dan perang ini selesai.",
     "en": "Destroy the Heart, said the Directorate, and this war is over."
    },
@@ -145,8 +186,8 @@
     "panel": [
      "B5"
     ],
-    "mulai": 63.03,
-    "selesai": 66.5,
+    "mulai": 86.8,
+    "selesai": 90.27,
     "id": "Sekar jongkok di depan layarnya, bibirnya membiru.",
     "en": "Sekar crouched in front of her screen, her lips turning blue."
    },
@@ -154,8 +195,8 @@
     "panel": [
      "B5"
     ],
-    "mulai": 67.36,
-    "selesai": 69.18,
+    "mulai": 91.13,
+    "selesai": 92.95,
     "id": "\"Inti yang di bawah itu tua banget.\"",
     "en": "\"That core down there is ancient.\""
    },
@@ -163,8 +204,8 @@
     "panel": [
      "B5"
     ],
-    "mulai": 69.94,
-    "selesai": 72.72,
+    "mulai": 93.71,
+    "selesai": 96.49,
     "id": "\"Kalau dipasang di jet kita, perisai mereka bakal mengira kita punya mereka.\"",
     "en": "\"Put it in our jets, and their shield will think we're one of them.\""
    },
@@ -172,8 +213,8 @@
     "panel": [
      "B5"
     ],
-    "mulai": 73.59,
-    "selesai": 75.34,
+    "mulai": 97.36,
+    "selesai": 99.11,
     "id": "\"Kita bisa masuk lewat pintu depan.\"",
     "en": "\"We can walk right in through the front door.\""
    },
@@ -181,8 +222,8 @@
     "panel": [
      "B6"
     ],
-    "mulai": 76.32,
-    "selesai": 78.12,
+    "mulai": 100.09,
+    "selesai": 101.89,
     "id": "Cole menahan topinya supaya tidak terbang.",
     "en": "Cole held on to his cap in the wind."
    },
@@ -190,8 +231,8 @@
     "panel": [
      "B6"
     ],
-    "mulai": 78.96,
-    "selesai": 83.09,
+    "mulai": 102.73,
+    "selesai": 106.86,
     "id": "\"Pintu depan. Beneran pintu, atau kiasan?\"",
     "en": "\"Front door. Actual door, or figure of speech?\""
    },
@@ -199,8 +240,8 @@
     "panel": [
      "B6"
     ],
-    "mulai": 83.87,
-    "selesai": 86.06,
+    "mulai": 107.64,
+    "selesai": 109.83,
     "id": "Bayu menoleh, dan hampir tersenyum.",
     "en": "Bayu turned, and almost smiled."
    },
@@ -208,8 +249,8 @@
     "panel": [
      "B6"
     ],
-    "mulai": 86.96,
-    "selesai": 87.93,
+    "mulai": 110.73,
+    "selesai": 111.7,
     "id": "\"Kiasan.\"",
     "en": "\"Figure of speech.\""
    },
@@ -217,8 +258,8 @@
     "panel": [
      "B6"
     ],
-    "mulai": 88.83,
-    "selesai": 90.08,
+    "mulai": 112.6,
+    "selesai": 113.85,
     "id": "Cole mengangguk pelan.",
     "en": "Cole nodded slowly."
    },
@@ -226,8 +267,8 @@
     "panel": [
      "B6"
     ],
-    "mulai": 90.86,
-    "selesai": 91.94,
+    "mulai": 114.63,
+    "selesai": 115.71,
     "id": "\"Mateo pasti ketawa.\"",
     "en": "\"Mateo would've laughed.\""
    }
@@ -235,13 +276,13 @@
   "alat": [
    {
     "bahasa": "Inggris",
-    "mulai": 78.51,
-    "ucapan": 78.96
+    "mulai": 102.28,
+    "ucapan": 102.73
    },
    {
     "bahasa": "Inggris",
-    "mulai": 90.41,
-    "ucapan": 90.86
+    "mulai": 114.18,
+    "ucapan": 114.63
    }
   ]
  },

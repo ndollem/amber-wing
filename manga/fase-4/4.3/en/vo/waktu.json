@@ -25,31 +25,38 @@
   },
   {
    "panel": [
-    "B2"
+    "B1b"
    ],
    "mulai": 20.71,
-   "selesai": 41.92
+   "selesai": 31.82
+  },
+  {
+   "panel": [
+    "B2"
+   ],
+   "mulai": 32.82,
+   "selesai": 54.03
   },
   {
    "panel": [
     "B3"
    ],
-   "mulai": 43.22,
-   "selesai": 67.72
+   "mulai": 55.33,
+   "selesai": 79.83
   },
   {
    "panel": [
     "B4"
    ],
-   "mulai": 68.82,
-   "selesai": 90.46
+   "mulai": 80.93,
+   "selesai": 102.57
   },
   {
    "panel": [
     "B5"
    ],
-   "mulai": 91.36,
-   "selesai": 102.4
+   "mulai": 103.47,
+   "selesai": 114.51
   }
  ]
 }

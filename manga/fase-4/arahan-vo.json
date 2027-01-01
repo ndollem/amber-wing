@@ -162,6 +162,12 @@
      "jeda_sesudah": 0.8
     },
     {
+     "bagian": "1b",
+     "emosi": "heran sedikit",
+     "gaya": "Plain observation, a little puzzled. Do not hint at anything.",
+     "jeda_sesudah": 1.0
+    },
+    {
      "bagian": 2,
      "emosi": "memohon dipercaya",
      "gaya": "Restless and desperate, words tumbling. The later quoted line is unbearably kind and soft.",
@@ -331,6 +337,12 @@
      "bagian": 1,
      "emosi": "lega, terengah",
      "gaya": "Out of breath and relieved, almost laughing, then careful with each object.",
+     "jeda_sesudah": 0.7
+    },
+    {
+     "bagian": "1b",
+     "emosi": "praktis, cepat",
+     "gaya": "Practical and quick. It only answers a question, then moves on.",
      "jeda_sesudah": 0.7
     },
     {

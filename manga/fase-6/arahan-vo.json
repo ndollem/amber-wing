@@ -52,6 +52,12 @@
      "jeda_sesudah": 1.2
     },
     {
+     "bagian": "5c",
+     "emosi": "penasaran, lalu terpaku",
+     "gaya": "Curious, then struck still. Read the words slowly, as if spelling them out.",
+     "jeda_sesudah": 1.4
+    },
+    {
      "bagian": 6,
      "emosi": "tergesa, lembut, lalu membeku",
      "gaya": "Hurried and tender, like a man running for a train. The last sentence is completely still.",
@@ -89,6 +95,12 @@
      "mulai": "Dunia menyebut mereka"
     },
     {
+     "bagian": "9c",
+     "emosi": "takjub, lalu datar",
+     "gaya": "Raka explains it with wonder, not accusation. The narrator's two sentences are flat and unforgiving.",
+     "jeda_sesudah": 1.4
+    },
+    {
      "bagian": 10,
      "emosi": "mendesak",
      "gaya": "Tense and quick. The foreign words are clear and desperate.",
@@ -112,6 +124,12 @@
      "emosi": "memaafkan",
      "gaya": "Firm and gentle, forgiving, explaining without anger.",
      "jeda_sesudah": 1.0
+    },
+    {
+     "bagian": "12b",
+     "emosi": "ingatan cepat, lalu malu",
+     "gaya": "Cole's memory first, quick. Raka is almost embarrassed, like a boy caught reading his father's mail.",
+     "jeda_sesudah": 1.1
     },
     {
      "bagian": 13,
@@ -481,6 +499,28 @@
     }
    ]
   },
+  "6.3-persimpangan": {
+   "persimpangan": [
+    {
+     "bagian": 1,
+     "emosi": "hening, sabar",
+     "gaya": "Hushed and slightly uncanny, then patient. The last sentence is a promise kept.",
+     "jeda_sesudah": 1.2
+    },
+    {
+     "bagian": 2,
+     "emosi": "sederhana, senyum kecil",
+     "gaya": "Simple and practical, like explaining a game to children. A little smile.",
+     "jeda_sesudah": 1.0
+    },
+    {
+     "bagian": 3,
+     "emosi": "hangat, seperti lampu tidur",
+     "gaya": "Warm and slow, picture after picture. Equal respect at the closed door. End like switching on a night light. Never drowsy.",
+     "jeda_sesudah": 0
+    }
+   ]
+  },
   "6.4": {
    "pembuka": [
     {
@@ -500,6 +540,12 @@
      "emosi": "enggan mengatakannya",
      "gaya": "Quiet and reluctant, reaching something she does not want to say.",
      "jeda_sesudah": 0.7
+    },
+    {
+     "bagian": "3b",
+     "emosi": "buru-buru melunakkan",
+     "gaya": "Sekar hurries to soften it, and can't quite. The last words slow down.",
+     "jeda_sesudah": 0.9
     },
     {
      "bagian": 4,

@@ -1,0 +1,88 @@
+{
+ "potongan": [
+  {
+   "berkas": "persimpangan-p01",
+   "bagian": "1",
+   "cutscene": "persimpangan",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Menunggu",
+   "emosi": "hening, sabar",
+   "gaya": "Hushed and slightly uncanny, then patient. The last sentence is a promise kept. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "The next morning, the Keepers came out of the sea. No ships. No weapons. <short pause> At every crossroads they stood, with open palms. And waited. <long pause> This time, silence did not mean yes.",
+   "jeda_sesudah": 1.2,
+   "kira_kira_detik": 18,
+   "baris": [
+    {
+     "id": "Keesokan paginya, para Penjaga keluar dari laut. Tanpa kapal. Tanpa senjata.",
+     "en": "The next morning, the Keepers came out of the sea. No ships. No weapons."
+    },
+    {
+     "id": "Di setiap persimpangan jalan, mereka berdiri, dengan telapak tangan terbuka. Dan menunggu.",
+     "en": "At every crossroads they stood, with open palms. And waited."
+    },
+    {
+     "id": "Kali ini, diam bukan berarti ya.",
+     "en": "This time, silence did not mean yes."
+    }
+   ]
+  },
+  {
+   "berkas": "persimpangan-p02",
+   "bagian": "2",
+   "cutscene": "persimpangan",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Lingkaran kapur",
+   "emosi": "sederhana, senyum kecil",
+   "gaya": "Simple and practical, like explaining a game to children. A little smile. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "But people couldn't see the ring. <short pause> So Bayu drew it on the road, with chalk. <short pause> Step inside, and it means yes. Stay outside, and it means no.",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 14,
+   "baris": [
+    {
+     "id": "Tapi orang-orang tidak bisa melihat cincinnya.",
+     "en": "But people couldn't see the ring."
+    },
+    {
+     "id": "Jadi Bayu menggambarnya di jalan, dengan kapur.",
+     "en": "So Bayu drew it on the road, with chalk."
+    },
+    {
+     "id": "Masuk ke dalam, artinya ya. Tetap di luar, artinya tidak.",
+     "en": "Step inside, and it means yes. Stay outside, and it means no."
+    }
+   ]
+  },
+  {
+   "berkas": "persimpangan-p03",
+   "bagian": "3",
+   "cutscene": "persimpangan",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Seperti lampu tidur",
+   "emosi": "hangat, seperti lampu tidur",
+   "gaya": "Warm and slow, picture after picture. Equal respect at the closed door. End like switching on a night light. Never drowsy. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "All over the world, people began to draw circles of their own. One family, one circle. <short pause> At the homes that answered no, the Keepers bowed, and walked on. <long pause> And city after city began to glow, golden and slow. Like night lights.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 21,
+   "baris": [
+    {
+     "id": "Di seluruh dunia, orang mulai menggambar lingkaran mereka sendiri. Satu keluarga, satu lingkaran.",
+     "en": "All over the world, people began to draw circles of their own. One family, one circle."
+    },
+    {
+     "id": "Di depan rumah yang menjawab tidak, para Penjaga menunduk, lalu berjalan terus.",
+     "en": "At the homes that answered no, the Keepers bowed, and walked on."
+    },
+    {
+     "id": "Dan kota demi kota menyala keemasan. Pelan. Seperti lampu tidur.",
+     "en": "And city after city began to glow, golden and slow. Like night lights."
+    }
+   ]
+  }
+ ]
+}

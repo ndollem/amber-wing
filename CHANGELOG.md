@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Sebelas bagian narasi baru dari novel, dalam bahasa Indonesia dan Inggris, supaya tujuh celah cerita tertutup: butir damar (1.3, 6.0), goresan di garam (4.3, 6.0), kertas Fajar yang basah (4.5), umpan (5.1), sandi (6.0), malam jaga (6.4), dan cutscene penyambung "Persimpangan" antara 6.3 dan 6.4. Rekaman lama tidak berubah, hanya bergeser waktunya.
 - Pembuka 6.0 disambung supaya tidak terasa kebetulan: Bayu dituntun ketukan di radio dan cincin ke kokpit Cermin, regunya datang karena dipanggil, dan Marsekal mendengar lewat radio yang masih menyala. Bagian 1a, 1b, 1c, 5a, dan 14b direkam dalam dua bahasa, sisanya memakai rekaman lama. Rekaman yang diganti disimpan di `lama/`. Kokpit kini terbuka sesudah bagian 1c.
 - Narator Fase 5, Fase 6, dan kedua akhir dalam bahasa Indonesia dan Inggris, 140 rekaman per bahasa. Penutup 5.2 punya dua pembuka (1a dan 1b), dan bagian yang dipotong pilihan pemain di 6.0 dan 6.5 bisa diputar sendiri-sendiri. Dengan ini narator semua fase lengkap. Pembuka 6.1 dan 6.3 bagian 1 direkam ulang: "mereka" menjadi "Bayu dan kawan-kawannya", supaya jelas siapa yang dimaksud.
 - Penutup 3.4 bagian 1 dan 4.2 bagian 2 direkam ulang dengan kalimat baru: nama Kano disebut di 3.4, dan 4.2 menjelaskan bahwa musuh sudah menunggu di Jepang, Kano, dan Amazon.

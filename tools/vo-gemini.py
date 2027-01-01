@@ -57,6 +57,9 @@ def paragraf(d):
             jeda = 0 if no == len(blok) else 1.1 if isi.endswith('<long pause>') else .45  # jeda di ujung diisi vo.py saat menyambung
             isi = re.sub(r'(\s*<(short|long) pause>)+$', '', isi); kira = mg.detik(isi) + .45 * isi.count('<short pause>') + 1.1 * isi.count('<long pause>')
             out.append({'berkas': f'{nama}-p{no:02d}_{panel[0]}-{panel[-1]}', 'cutscene': nama, 'panel': panel, 'teks': isi, 'jeda_sesudah': jeda, 'kira_kira_detik': round(kira)})
+    f = f'{d}/vo-paragraf.json'  # bagian sisipan yang tidak ada di VO.md: bertanda 'sesudah', berisi nama rekaman di depannya
+    for o in json.load(open(f))['potongan'] if os.path.exists(f) else []:
+        if 'sesudah' in o: out.insert([x['berkas'] for x in out].index(o['sesudah']) + 1, o)
     return {'potongan': out}
 
 def dari_naskah(d, f, revisi, sela):

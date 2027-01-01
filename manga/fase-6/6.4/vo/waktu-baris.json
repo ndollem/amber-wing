@@ -17,14 +17,19 @@
     "selesai": 52.08
    },
    {
-    "kode": "B4",
+    "kode": "B3b",
     "mulai": 52.78,
-    "selesai": 66.64
+    "selesai": 67.48
+   },
+   {
+    "kode": "B4",
+    "mulai": 68.38,
+    "selesai": 82.24
    },
    {
     "kode": "B5",
-    "mulai": 67.54,
-    "selesai": 96.03
+    "mulai": 83.14,
+    "selesai": 111.63
    }
   ],
   "baris": [
@@ -111,10 +116,37 @@
    },
    {
     "panel": [
+     "B3b"
+    ],
+    "mulai": 53.06,
+    "selesai": 54.58,
+    "id": "Sekar cepat-cepat melanjutkan.",
+    "en": "Sekar hurried on."
+   },
+   {
+    "panel": [
+     "B3b"
+    ],
+    "mulai": 55.29,
+    "selesai": 60.55,
+    "id": "\"Yang memegangnya nggak mati, kok. Nggak tidur juga. Benihnya bikin waktu jadi pelan.\"",
+    "en": "\"Whoever holds it won't die. Won't sleep, either. The seed slows time down.\""
+   },
+   {
+    "panel": [
+     "B3b"
+    ],
+    "mulai": 61.58,
+    "selesai": 67.24,
+    "id": "\"Empat ratus tahun bakal terasa kayak satu malam. Satu malam jaga, yang panjang banget.\"",
+    "en": "\"Four hundred years will feel like one night. One very, very long night watch.\""
+   },
+   {
+    "panel": [
      "B4"
     ],
-    "mulai": 52.78,
-    "selesai": 57.01,
+    "mulai": 68.38,
+    "selesai": 72.61,
     "id": "Bayu sudah membuka mulut. Sebuah tangan menutupinya. Tangan Cole.",
     "en": "Bayu had already opened his mouth. A hand covered it. Cole's."
    },
@@ -122,8 +154,8 @@
     "panel": [
      "B4"
     ],
-    "mulai": 57.78,
-    "selesai": 59.6,
+    "mulai": 73.38,
+    "selesai": 75.2,
     "id": "\"Dia mau bilang 'siap'. Jangan didengarkan.\"",
     "en": "\"He's about to say 'ready'. Don't listen to him.\""
    },
@@ -131,8 +163,8 @@
     "panel": [
      "B4"
     ],
-    "mulai": 60.55,
-    "selesai": 60.98,
+    "mulai": 76.15,
+    "selesai": 76.58,
     "id": "\"Aku saja.\"",
     "en": "\"I'll go.\""
    },
@@ -140,8 +172,8 @@
     "panel": [
      "B4"
     ],
-    "mulai": 62.09,
-    "selesai": 63.28,
+    "mulai": 77.69,
+    "selesai": 78.88,
     "id": "Bayu melepaskan tangan itu.",
     "en": "Bayu pushed the hand away."
    },
@@ -149,8 +181,8 @@
     "panel": [
      "B4"
     ],
-    "mulai": 64.03,
-    "selesai": 66.61,
+    "mulai": 79.63,
+    "selesai": 82.21,
     "id": "\"Nggak. Cole, nggak. Aku yang mulai semua ini.\"",
     "en": "\"No. Cole, no. I'm the one who started all this.\""
    },
@@ -158,8 +190,8 @@
     "panel": [
      "B5"
     ],
-    "mulai": 67.8,
-    "selesai": 74.18,
+    "mulai": 83.4,
+    "selesai": 89.78,
     "id": "Cole memegang bahunya. Ia bicara pelan, jelas, tanpa satu kiasan pun.",
     "en": "Cole took him by the shoulders. He spoke slowly, clearly, without a single figure of speech."
    },
@@ -167,8 +199,8 @@
     "panel": [
      "B5"
     ],
-    "mulai": 75.87,
-    "selesai": 80.83,
+    "mulai": 91.47,
+    "selesai": 96.43,
     "id": "\"Dengar. Ibumu menunggu di dasar laut, sudah seratus tahun.\"",
     "en": "\"Listen to me. Your mother's been waiting at the bottom of the sea for a hundred years.\""
    },
@@ -176,8 +208,8 @@
     "panel": [
      "B5"
     ],
-    "mulai": 82.24,
-    "selesai": 87.09,
+    "mulai": 97.84,
+    "selesai": 102.69,
     "id": "\"Kalau kamu yang naik, waktu dia bangun nanti, tangannya tetap kosong.\"",
     "en": "\"If you go up there, then when she wakes, her arms will still be empty.\""
    },
@@ -185,8 +217,8 @@
     "panel": [
      "B5"
     ],
-    "mulai": 88.0,
-    "selesai": 88.36,
+    "mulai": 103.6,
+    "selesai": 103.96,
     "id": "\"Paham?\"",
     "en": "\"Do you understand?\""
    },
@@ -194,8 +226,8 @@
     "panel": [
      "B5"
     ],
-    "mulai": 89.67,
-    "selesai": 92.65,
+    "mulai": 105.27,
+    "selesai": 108.25,
     "id": "Bayu mau bilang tidak. Ia melihat ke bawah.",
     "en": "Bayu wanted to say no. He looked down."
    },
@@ -203,8 +235,8 @@
     "panel": [
      "B5"
     ],
-    "mulai": 93.6,
-    "selesai": 95.77,
+    "mulai": 109.2,
+    "selesai": 111.37,
     "id": "\"...Paham. Beneran paham.\"",
     "en": "\"...I understand. I really do.\""
    }
@@ -212,13 +244,13 @@
   "alat": [
    {
     "bahasa": "Inggris",
-    "mulai": 57.33,
-    "ucapan": 57.78
+    "mulai": 72.93,
+    "ucapan": 73.38
    },
    {
     "bahasa": "Inggris",
-    "mulai": 75.42,
-    "ucapan": 75.87
+    "mulai": 91.02,
+    "ucapan": 91.47
    }
   ]
  },

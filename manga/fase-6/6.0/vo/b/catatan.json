@@ -317,5 +317,38 @@
   "usd": 0.002084,
   "rekaman_ke": 1,
   "usd_semua_rekaman": 0.002084
+ },
+ "pembuka-p05c": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Curious, then struck still. Read the words slowly, as if spelling them out. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di berkas Uyuni masih ada selembar foto. Padang garam, dipotret dari tempat yang tinggi sekali. <short pause> Goresan-goresan itu ternyata huruf. <long pause> Karam. Ini Raka.",
+  "token_masuk": 51,
+  "token_audio": 354,
+  "usd": 0.004299,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.004299
+ },
+ "pembuka-p09c": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Raka explains it with wonder, not accusation. The narrator's two sentences are flat and unforgiving. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "\"Kamu itu surat, Yu. Waktu kamu ditemukan, ada sebutir damar di tanganmu.\" <short pause> \"Semuanya ada di situ. Mataharinya. Payungnya. Boleh, nggak.\" <short pause> \"Empat belas tahun mereka menunggu jawabannya.\" <long pause> Butir itu ada di tangan Direktorat sejak hari pertama. <short pause> Tidak ada yang pernah memberi tahu Bayu.",
+  "token_masuk": 90,
+  "token_audio": 571,
+  "usd": 0.006942,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.006942
+ },
+ "pembuka-p12b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Cole's memory first, quick. Raka is almost embarrassed, like a boy caught reading his father's mail. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole teringat tiga lingkaran yang dulu ia gambar. Jepang. Kano. Amazon. <short pause> Raka seperti tahu apa yang ia pikirkan. <short pause> \"Ayah nggak pernah ganti sandinya. Tanggal lahir Ibu.\" <short pause> \"Aku baca semua perintahnya, biar bisa sampai duluan. Aku cuma mau ngomong.\"",
+  "token_masuk": 75,
+  "token_audio": 465,
+  "usd": 0.005655,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.005655
  }
 }
