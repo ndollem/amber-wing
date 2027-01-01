@@ -233,6 +233,15 @@
       "selesai": "2027-01-01T20:28:30+07:00",
       "gambar_dibuat": 2,
       "catatan": "Versi 1 tampil di chat tetapi PNG tidak tersimpan karena disk penuh. Hasil ulangan tersimpan di persimpangan.png."
+    },
+    {
+      "id": "novel-cover-v2",
+      "jalan": "e2385fde12037d74",
+      "status": "dikerjakan",
+      "mulai": "2027-01-01T21:30:00+07:00",
+      "selesai": null,
+      "gambar_dibuat": null,
+      "catatan": ""
     }
   ]
 }
