@@ -4,8 +4,12 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
-### Situs sendiri (disiapkan)
-- `npm run situs` membuat satu game utuh, prolog sampai akhir Fase 6, dengan semua cutscene yang disetujui. Fase 4, 5, dan 6 digabungkan. Belum dipasang di mana pun (`docs/SITUS.md`).
+### Situs: cutscene terbaru
+- Situs di https://amber-wing-8lg.pages.dev/ sekarang memuat penutup 4.6 yang bergerak, sepatu baru di penutup 4.5, sembilan cutscene Fase 5, dan misi Fase 5 yang lebih sulit.
+- Progres dari halaman uji dibawa lewat tombol **Pindah ke game lengkap ↗**.
+
+### Situs sendiri
+- `npm run situs` membuat satu game utuh, prolog sampai akhir Fase 6, dengan semua cutscene yang disetujui. Fase 4, 5, dan 6 digabungkan. Penjelasannya di `docs/SITUS.md`.
 - Tautan antarhalaman juga membawa pilihan 5.2 dan 5.4, jumlah musuh jatuh, dan akhir cerita.
 
 ### Cutscene Fase 4 dan halaman ketiga
