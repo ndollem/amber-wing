@@ -28,12 +28,13 @@ def zona(k, L, kotak):
 class Campur:
     def __init__(s, berkas, letak, kode, hal3, susun3, dekat, bentuk=None, lain=None, luar=None):
         s.D = os.path.dirname(os.path.abspath(berkas)); s.misi = os.path.basename(s.D); s.L, s.letak, s.kode, s.hal3, s.susun3, s.dekat = f'{s.D}/lapisan', letak, kode, hal3, susun3, dekat; s.KE = {k: h for h, v in hal3.items() for k in v}; s.BENTUK = {k: dalam(letak[n][0], 4) for k, n in kode.items()}; s.JUDUL, s.A, s.bagian, s.LAIN = {}, {}, [], {k: dict(latar=s.tiga, sendiri=True) for k in kode}
+        if not dekat: s.BENTUK |= bentuk or {}; s.luar = {h: f for h, f, _ in luar or []}; s.KE |= {k: h for h, _, ks in luar or [] for k in ks}; s.LAIN |= {k: dict(latar=f, sendiri=True) for k, f in (lain or {}).items()}; return
         q_ = importlib.util.spec_from_file_location('hal', f'{s.D}/halaman.py'); hm = importlib.util.module_from_spec(q_); q_.loader.exec_module(hm)
         for huruf, h in dekat.items():
             for i, p in enumerate(hm.HAL[h]['panel']): q = p[0]; k = f'{huruf}{i + 1}'; s.BENTUK[k] = lp.elips(q['bulat'][0] * 15.36, q['bulat'][1] * 10.24, q['bulat'][2] * 15.36, q['bulat'][2] * 15.36) if isinstance(q, dict) else dalam([(x * 15.36, y * 10.24) for x, y in q]); s.JUDUL[k] = p[1].split('\n')[-1]; s.KE[k] = h
         s.luar = {h: f for h, f, _ in luar or []}; s.KE |= {k: h for h, _, ks in luar or [] for k in ks}   # halaman CX bersama: (nama, berkas, kode panelnya)
         s.BENTUK |= bentuk or {}; s.LAIN |= {k: dict(latar=f, sendiri=True) for k, f in (lain or {}).items()}   # garis panel CX yang sebenarnya, dan potongannya
-    def baris_vo(s, n): return json.load(open(f'{s.D}/vo/waktu-baris.json'))[n]['baris']
+    def baris_vo(s, n): f = f'{s.D}/vo/waktu-baris-dasar.json'; return json.load(open(f if os.path.exists(f) and not getattr(s, 'sisip', False) else f'{s.D}/vo/waktu-baris.json'))[n]['baris']   # -dasar = sebelum bagian sisipan (manga/sisip.py)
     def waktu(s, isi, akhir, n, nama):
         W = s.baris_vo(n); a = Alat(isi, akhir, W, f'{s.D}/vo/{n}.mp3'); a.urut = teruskan(a.urut, W); a.urut[-1] = (*a.urut[-1], TIRAI(a.lama[a.urut[-1][0]])); s.A |= a.lama; s.bagian.append((nama, a.urut, n)); s.alat = getattr(s, 'alat', {}) | {n: a}; return a
     def halaman_(s):
@@ -106,4 +107,4 @@ class Campur:
             out = sorted((x for h in dict.fromkeys(s.KE.values()) if (u := [x for x in urut if s.KE[x[0][:2]] == h]) for x in susun(f'halaman-{h}', u, s.L, s.BENTUK, {}, s.LAIN, H)), key=lambda x: x['mulai'])
             for x in out: x['halaman'].pop('keluar', None)
             for p, q in zip(out, out[1:]): assert abs(p['selesai'] - q['mulai']) < .01, (p['kode'], q['kode'])
-            open(f'{s.D}/gerak-{nama}.json', 'w').write('{"suara":"' + os.path.relpath(s.D, f'{DI}/../..') + '/vo/' + mp3 + '.mp3","panel":[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False, default=float) for x in out) + '\n]}\n'); print(nama, len(out), 'panel sampai', out[-1]['selesai'], 'detik')
+            open(getattr(s, 'keluar', f'{s.D}/gerak-{nama}.json'), 'w').write('{"suara":"' + os.path.relpath(s.D, f'{DI}/../..') + '/vo/' + mp3 + '.mp3","panel":[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False, default=float) for x in out) + '\n]}\n'); print(nama, len(out), 'panel sampai', out[-1]['selesai'], 'detik')

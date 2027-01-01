@@ -97,5 +97,16 @@
   "usd": 0.002461,
   "rekaman_ke": 1,
   "usd_semua_rekaman": 0.002461
+ },
+ "penutup-p01b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Practical and quick. It only answers a question, then moves on. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Waktu Sekar memungutnya, kertas itu basah dan menempel rapat. Kalau dipaksa dibuka, hancur. <short pause> Baru pagi ini, ia benar-benar kering.",
+  "token_masuk": 43,
+  "token_audio": 260,
+  "usd": 0.003163,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003163
  }
 }

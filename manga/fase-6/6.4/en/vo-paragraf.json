@@ -85,6 +85,34 @@
    ]
   },
   {
+   "berkas": "pembuka-p03b",
+   "bagian": "3b",
+   "cutscene": "pembuka",
+   "panel": [
+    "B3b"
+   ],
+   "judul": "Satu malam jaga",
+   "emosi": "buru-buru melunakkan",
+   "gaya": "Sekar hurries to soften it, and can't quite. The last words slow down. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Sekar hurried on. <short pause> \"Whoever holds it won't die. Won't sleep, either. The seed slows time down.\" <short pause> \"Four hundred years will feel like one night. One very, very long night watch.\"",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 18,
+   "baris": [
+    {
+     "id": "Sekar cepat-cepat melanjutkan.",
+     "en": "Sekar hurried on."
+    },
+    {
+     "id": "\"Yang memegangnya nggak mati, kok. Nggak tidur juga. Benihnya bikin waktu jadi pelan.\"",
+     "en": "\"Whoever holds it won't die. Won't sleep, either. The seed slows time down.\""
+    },
+    {
+     "id": "\"Empat ratus tahun bakal terasa kayak satu malam. Satu malam jaga, yang panjang banget.\"",
+     "en": "\"Four hundred years will feel like one night. One very, very long night watch.\""
+    }
+   ]
+  },
+  {
    "berkas": "pembuka-p04",
    "bagian": "4",
    "cutscene": "pembuka",

@@ -85,6 +85,38 @@
    ]
   },
   {
+   "berkas": "pembuka-p03b",
+   "bagian": "3b",
+   "cutscene": "pembuka",
+   "panel": [
+    "B3b"
+   ],
+   "judul": "Umpan",
+   "emosi": "tenang, hampir meyakinkan",
+   "gaya": "Reasonable and quiet, an official explanation that almost convinces. The Marshal's line costs him something. Close softly. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "As for the Mirror, Marshal Adiwangsa had explained it himself. <short pause> The Collectors took the memories of the people they swallowed, he said. Then they used them as bait. <short pause> \"That isn't Raka. It's Raka's memories, in the hands of the enemy.\" <long pause> Bayu gave no answer. From that day on, he tried to stop hoping.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 22,
+   "baris": [
+    {
+     "id": "Soal Cermin, Marsekal Adiwangsa sudah menjelaskannya sendiri.",
+     "en": "As for the Mirror, Marshal Adiwangsa had explained it himself."
+    },
+    {
+     "id": "Kolektor mengambil kenangan orang yang mereka telan, katanya. Lalu memakainya sebagai umpan.",
+     "en": "The Collectors took the memories of the people they swallowed, he said. Then they used them as bait."
+    },
+    {
+     "id": "\"Itu bukan Raka. Itu kenangan Raka, yang dipakai musuh.\"",
+     "en": "\"That isn't Raka. It's Raka's memories, in the hands of the enemy.\""
+    },
+    {
+     "id": "Bayu tidak menjawab. Sejak hari itu, ia berusaha berhenti berharap.",
+     "en": "Bayu gave no answer. From that day on, he tried to stop hoping."
+    }
+   ]
+  },
+  {
    "berkas": "pembuka-p04",
    "bagian": "4",
    "cutscene": "pembuka",

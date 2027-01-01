@@ -53,5 +53,16 @@
   "usd": 0.003769,
   "rekaman_ke": 1,
   "usd_semua_rekaman": 0.003769
+ },
+ "penutup-p01b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Clinical, almost bored. One odd fact in a thick folder. The last sentence is a little colder. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "On its first page was a photograph. Something small and clear, the color of honey, no bigger than a marble. <short pause> Below it, someone had written, \"found in the child's hand.\" <long pause> Bayu didn't see it.",
+  "token_masuk": 57,
+  "token_audio": 384,
+  "usd": 0.004665,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.004665
  }
 }

@@ -149,3 +149,6 @@ Dua panel Fase 3 memakai gambar pengganti dari CX, `manga/fase-3/tambalan-fase-3
 
 ## Mulut di Fase 1 sampai 3
 Sesudah `gerak.py` sebuah misi dijalankan, jalankan dulu `python3 manga/gerak/poles.py manga/fase-N/<misi>` kalau misi itu punya `poles.py` (pita lengan, lambang, tambalan), lalu `python3 manga/gerak/ucap.py manga/fase-N/<misi>`. Kalau terlewat, mulut tokohnya kembali diam.
+
+## Bagian sisipan (TAMBAHAN-PLOT)
+Bagian baru di tengah cutscene yang sudah jadi tidak membuat ulang panel lama. `manga/sisip.py <folder gT>` mengambil berkas gerak aslinya dari `<misi>/dasar/`, menggeser panel sesudah sisipan, lalu menaruh panel barunya: `W..` dari `manga/3d/alam/adegan_tambahan.py`, `V..` panel lama yang dipinjam. Waktu baris sebelum sisipan disimpan di `vo/waktu-baris-dasar.json` dan dibaca `gerak.py`. Sesudah `gerak.py`, `poles.py`, atau `ucap.py` sebuah misi bersisipan dijalankan lagi, jalankan `sisip.py` untuk misi itu. Bentuk goresan garam di 4.3 dan foto udara 6.0 berasal dari satu daftar garis, `goresan()`.

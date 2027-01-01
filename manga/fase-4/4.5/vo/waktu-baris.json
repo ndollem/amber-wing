@@ -237,19 +237,24 @@
     "selesai": 26.06
    },
    {
-    "kode": "B2",
+    "kode": "B1b",
     "mulai": 26.76,
-    "selesai": 47.05
+    "selesai": 37.14
+   },
+   {
+    "kode": "B2",
+    "mulai": 37.84,
+    "selesai": 58.13
    },
    {
     "kode": "B3",
-    "mulai": 47.65,
-    "selesai": 61.05
+    "mulai": 58.73,
+    "selesai": 72.13
    },
    {
     "kode": "B4",
-    "mulai": 61.75,
-    "selesai": 77.92
+    "mulai": 72.83,
+    "selesai": 89.0
    }
   ],
   "baris": [
@@ -291,10 +296,37 @@
    },
    {
     "panel": [
+     "B1b"
+    ],
+    "mulai": 26.97,
+    "selesai": 31.2,
+    "id": "Waktu Sekar memungutnya, kertas itu basah dan menempel rapat.",
+    "en": "When Sekar had picked it up, it was soaked, and stuck to itself."
+   },
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 32.02,
+    "selesai": 34.04,
+    "id": "Kalau dipaksa dibuka, hancur.",
+    "en": "Force it open, and it would fall apart."
+   },
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 34.81,
+    "selesai": 37.07,
+    "id": "Baru pagi ini, ia benar-benar kering.",
+    "en": "Only this morning was it finally dry."
+   },
+   {
+    "panel": [
      "B2"
     ],
-    "mulai": 26.76,
-    "selesai": 29.21,
+    "mulai": 37.84,
+    "selesai": 40.29,
     "id": "Sekar mendekatkan kertas itu ke cahaya.",
     "en": "Sekar held the paper up to the light."
    },
@@ -302,8 +334,8 @@
     "panel": [
      "B2"
     ],
-    "mulai": 30.12,
-    "selesai": 35.99,
+    "mulai": 41.2,
+    "selesai": 47.07,
     "id": "\"'Usulan pemakaian senjata Fajar. Sasaran: Andes.'\"",
     "en": "\"'Proposal for use of the Dawn weapon. Target: the Andes.'\""
    },
@@ -311,8 +343,8 @@
     "panel": [
      "B2"
     ],
-    "mulai": 36.61,
-    "selesai": 39.43,
+    "mulai": 47.69,
+    "selesai": 50.51,
     "id": "\"Tanggalnya... Yu, ini besok.\"",
     "en": "\"The date... Bayu, it's tomorrow.\""
    },
@@ -320,8 +352,8 @@
     "panel": [
      "B2"
     ],
-    "mulai": 40.32,
-    "selesai": 41.31,
+    "mulai": 51.4,
+    "selesai": 52.39,
     "id": "Bayu sudah berdiri.",
     "en": "Bayu was already on his feet."
    },
@@ -329,8 +361,8 @@
     "panel": [
      "B2"
     ],
-    "mulai": 42.41,
-    "selesai": 46.94,
+    "mulai": 53.49,
+    "selesai": 58.02,
     "id": "\"Skuadron kita dikirim ke Andes. Mateo bilang mau pulang ke rumah ibunya.\"",
     "en": "\"They're sending our squadron to the Andes. Mateo said he was going home to see his mother.\""
    },
@@ -338,8 +370,8 @@
     "panel": [
      "B3"
     ],
-    "mulai": 47.8,
-    "selesai": 49.13,
+    "mulai": 58.88,
+    "selesai": 60.21,
     "id": "Sekar memegang lengannya.",
     "en": "Sekar caught his arm."
    },
@@ -347,8 +379,8 @@
     "panel": [
      "B3"
     ],
-    "mulai": 49.85,
-    "selesai": 52.36,
+    "mulai": 60.93,
+    "selesai": 63.44,
     "id": "\"Kalau kita ke sana, mereka bakal menangkapmu lagi.\"",
     "en": "\"If we go there, they'll arrest you again.\""
    },
@@ -356,8 +388,8 @@
     "panel": [
      "B3"
     ],
-    "mulai": 53.54,
-    "selesai": 57.95,
+    "mulai": 64.62,
+    "selesai": 69.03,
     "id": "Bayu melihat dirinya di kaca kokpit. Topi tua, di pesawat tua.",
     "en": "Bayu saw himself in the cockpit glass. An old hat, in an old plane."
    },
@@ -365,8 +397,8 @@
     "panel": [
      "B3"
     ],
-    "mulai": 58.92,
-    "selesai": 61.03,
+    "mulai": 70.0,
+    "selesai": 72.11,
     "id": "\"Ya sudah. Siap gugur lagi.\"",
     "en": "\"Oh well. Ready to fail again.\""
    },
@@ -374,8 +406,8 @@
     "panel": [
      "B4"
     ],
-    "mulai": 61.75,
-    "selesai": 65.85,
+    "mulai": 72.83,
+    "selesai": 76.93,
     "id": "Pesawat tua itu tidak akan sanggup menyeberangi samudra.",
     "en": "That old plane could never make it across an ocean."
    },
@@ -383,8 +415,8 @@
     "panel": [
      "B4"
     ],
-    "mulai": 66.88,
-    "selesai": 72.97,
+    "mulai": 77.96,
+    "selesai": 84.05,
     "id": "Sekar menatap kepingan inti itu. Lalu mesin pesawatnya. Lalu kepingan itu lagi.",
     "en": "Sekar looked at the piece of core. Then at the plane's engine. Then at the core again."
    },
@@ -392,8 +424,8 @@
     "panel": [
      "B4"
     ],
-    "mulai": 74.28,
-    "selesai": 77.88,
+    "mulai": 85.36,
+    "selesai": 88.96,
     "id": "\"Oke. Jangan bilang siapa-siapa aku pernah melakukan ini.\"",
     "en": "\"Okay. Never tell anyone I did this.\""
    }

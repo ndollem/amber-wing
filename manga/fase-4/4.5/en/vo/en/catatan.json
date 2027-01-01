@@ -97,5 +97,16 @@
   "usd": 0.00224,
   "rekaman_ke": 1,
   "usd_semua_rekaman": 0.00224
+ },
+ "penutup-p01b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Practical and plain, at the same unhurried pace as the rest of the story. It only answers a question, then moves on. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "When Sekar had picked it up, it was soaked, and stuck to itself. Force it open, and it would fall apart. <short pause> Only this morning was it finally dry.",
+  "token_masuk": 40,
+  "token_audio": 290,
+  "usd": 0.00352,
+  "rekaman_ke": 3,
+  "usd_semua_rekaman": 0.008724
  }
 }

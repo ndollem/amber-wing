@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Tujuh perbaikan cerita masuk ke 1.3, 4.3, 4.5, 5.1, 6.0, dan 6.4, dan ada cutscene baru "Persimpangan" di antara 6.3 dan 6.4 (`manga/sisip.py`, `manga/3d/alam/adegan_tambahan.py`). Adegan lama hanya bergeser. Belum disetujui.
 - Topi Mateo di 3.3 pembuka digambar ulang di tempat yang tepat, dan daftar cutscene dibuat ulang: waktu goresan Sekar di 3.6 pembuka serta nama gambar mulut Prolog sampai Fase 3. Belum disetujui.
 - Sembilan sisa di Fase 2 dan 3: lengan Sekar yang menggambar di tanah kini masuk ke manset yang digulung, mulut Gilang memakai gigi gambar aslinya, dan tujuh tambalan lain dirapikan. Belum disetujui.
 - Tambalan yang masih terlihat di 2.3, 3.0, 3.3, 3.4, dan 3.6 digambar ulang: dinding rumah, lipatan lengan Cole, pergelangannya, tetes air, dan lengan baju Sekar. Belum disetujui.

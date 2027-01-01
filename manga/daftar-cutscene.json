@@ -3381,13 +3381,15 @@
    ]
   },
   "1.3-tutup": {
-   "siap": true,
+   "siap": false,
    "gambar_lengkap": true,
    "audio_lengkap": true,
    "gerak": "manga/fase-1/1.3/gerak-tutup.json",
    "waktu_dari_suara": true,
-   "lama": 82.12,
-   "catatan": [],
+   "lama": 99.31,
+   "catatan": [
+    "belum disetujui pemilik game"
+   ],
    "audio": [
     {
      "berkas": "manga/fase-1/1.3/vo/penutup.mp3",
@@ -3414,8 +3416,8 @@
         "L3P2",
         "L3P3"
        ],
-       "mulai": 28.27,
-       "selesai": 57.52
+       "mulai": 45.46,
+       "selesai": 74.71
       },
       {
        "berkas": "manga/fase-1/1.3/vo/potongan/penutup-p03_L3P4-L3P8.mp3",
@@ -3426,8 +3428,8 @@
         "L3P7",
         "L3P8"
        ],
-       "mulai": 57.97,
-       "selesai": 79.62
+       "mulai": 75.16,
+       "selesai": 96.81
       }
      ]
     }
@@ -3482,15 +3484,63 @@
     {
      "kode": "P4",
      "mulai": 22.56,
-     "selesai": 38.41,
+     "selesai": 28.05,
      "subtitle": [
       {
        "mulai": 22.56,
        "id": "Dokter membuka sebuah map. Terlalu tebal untuk kadet umur dua puluh tahun.",
        "en": "The doctor opened a folder. Far too thick for a twenty-year-old cadet."
+      }
+     ]
+    },
+    {
+     "kode": "V1",
+     "mulai": 28.05,
+     "selesai": 31.8,
+     "subtitle": [
+      {
+       "mulai": 28.1,
+       "id": "Di halaman pertamanya tertempel selembar foto.",
+       "en": "On its first page was a photograph."
+      }
+     ]
+    },
+    {
+     "kode": "W1",
+     "mulai": 31.8,
+     "selesai": 42.45,
+     "subtitle": [
+      {
+       "mulai": 31.85,
+       "id": "Sebutir benda bening, warnanya seperti madu, sebesar kelereng.",
+       "en": "Something small and clear, the color of honey, no bigger than a marble."
       },
       {
-       "mulai": 28.27,
+       "mulai": 37.18,
+       "id": "Di bawahnya tertulis, \"digenggam anak itu waktu ditemukan.\"",
+       "en": "Below it, someone had written, \"found in the child's hand.\""
+      }
+     ]
+    },
+    {
+     "kode": "V2",
+     "mulai": 42.45,
+     "selesai": 45.24,
+     "subtitle": [
+      {
+       "mulai": 42.5,
+       "id": "Bayu tidak melihatnya.",
+       "en": "Bayu didn't see it."
+      }
+     ]
+    },
+    {
+     "kode": "P4z",
+     "mulai": 45.24,
+     "selesai": 55.6,
+     "subtitle": [
+      {
+       "mulai": 45.46,
        "id": "\"Di berkasmu ada catatan lama. Katanya, waktu kecil kamu pernah melihat cincin cahaya?\"",
        "en": "\"There's an old note in your file. It says you saw a ring of light once, as a child?\""
       }
@@ -3498,21 +3548,21 @@
     },
     {
      "kode": "T4",
-     "mulai": 38.41,
-     "selesai": 48.72,
+     "mulai": 55.6,
+     "selesai": 65.91,
      "subtitle": [
       {
-       "mulai": 38.41,
+       "mulai": 55.6,
        "id": "Tangan Bayu bergerak sendiri ke saku dadanya.",
        "en": "Bayu's hand moved to his chest pocket on its own."
       },
       {
-       "mulai": 40.99,
+       "mulai": 58.18,
        "id": "\"Itu waktu saya hanyut, Dok. Umur saya baru enam tahun.",
        "en": "\"That was when I was adrift, Doctor. I was only six."
       },
       {
-       "mulai": 45.82,
+       "mulai": 63.01,
        "id": "Orang bilang saya cuma mengigau.\"",
        "en": "Everyone told me I was delirious.\""
       }
@@ -3520,11 +3570,11 @@
     },
     {
      "kode": "T3",
-     "mulai": 48.72,
-     "selesai": 54.53,
+     "mulai": 65.91,
+     "selesai": 71.72,
      "subtitle": [
       {
-       "mulai": 48.72,
+       "mulai": 65.91,
        "id": "\"Kalau sekarang? Masih suka kelihatan?\"",
        "en": "\"And now? Do you still see it sometimes?\""
       }
@@ -3532,11 +3582,11 @@
     },
     {
      "kode": "T4b",
-     "mulai": 54.53,
-     "selesai": 57.97,
+     "mulai": 71.72,
+     "selesai": 75.16,
      "subtitle": [
       {
-       "mulai": 54.53,
+       "mulai": 71.72,
        "id": "\"Nggak pernah lagi, Dok. Memangnya kenapa?\"",
        "en": "\"No, never again. Why do you ask?\""
       }
@@ -3544,11 +3594,11 @@
     },
     {
      "kode": "P7",
-     "mulai": 57.97,
-     "selesai": 63.08,
+     "mulai": 75.16,
+     "selesai": 80.27,
      "subtitle": [
       {
-       "mulai": 57.97,
+       "mulai": 75.16,
        "id": "Dokter tidak menjawab. Ia melirik cermin, sekejap saja.",
        "en": "The doctor didn't answer. Just a glance at the mirror, only for a second."
       }
@@ -3556,16 +3606,16 @@
     },
     {
      "kode": "P8",
-     "mulai": 63.08,
-     "selesai": 69.72,
+     "mulai": 80.27,
+     "selesai": 86.91,
      "subtitle": [
       {
-       "mulai": 63.08,
+       "mulai": 80.27,
        "id": "Di balik cermin itu ada ruangan gelap.",
        "en": "Behind that mirror was a dark room."
       },
       {
-       "mulai": 66.08,
+       "mulai": 83.27,
        "id": "Dan seseorang yang sejak tadi berdiri di sana.",
        "en": "And someone who had been standing there all along."
       }
@@ -3573,16 +3623,16 @@
     },
     {
      "kode": "P9",
-     "mulai": 69.72,
-     "selesai": 76.19,
+     "mulai": 86.91,
+     "selesai": 93.38,
      "subtitle": [
       {
-       "mulai": 69.72,
+       "mulai": 86.91,
        "id": "Dagunya terangkat. Persis seperti Raka.",
        "en": "His chin was raised. Exactly like Raka's."
       },
       {
-       "mulai": 73.86,
+       "mulai": 91.05,
        "id": "\"Terus awasi anak ini.\"",
        "en": "\"Keep watching this one.\""
       }
@@ -3590,11 +3640,11 @@
     },
     {
      "kode": "P8b",
-     "mulai": 76.19,
-     "selesai": 82.12,
+     "mulai": 93.38,
+     "selesai": 99.31,
      "subtitle": [
       {
-       "mulai": 76.19,
+       "mulai": 93.38,
        "id": "\"Dan jangan sampai dia tahu kenapa dia diterima di sini.\"",
        "en": "\"And he must never find out why he was let in here.\""
       }
@@ -3607,7 +3657,7 @@
      "ada": true
     },
     {
-     "berkas": "manga/fase-1/1.3/lapisan/P4-L-isi.png",
+     "berkas": "manga/fase-1/1.3/lapisan/P4-L-isi-foto.png",
      "ada": true
     },
     {
@@ -3727,7 +3777,15 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-1/1.3/lapisan/W1-L-latar.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-1/1.3/lapisan/halaman-periksa.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-1/1.3/lapisan/halaman-sisip-1.png",
      "ada": true
     },
     {
@@ -8265,6 +8323,992 @@
     },
     {
      "berkas": "manga/fase-2/2.3-tengah/lapisan/peta-M7-L-latar.png",
+     "ada": true
+    }
+   ]
+  },
+  "6.3-persimpangan": {
+   "siap": false,
+   "gambar_lengkap": true,
+   "audio_lengkap": true,
+   "gerak": "manga/fase-6/6.3-persimpangan/gerak.json",
+   "waktu_dari_suara": true,
+   "lama": 59.6,
+   "catatan": [
+    "belum disetujui pemilik game"
+   ],
+   "audio": [
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/vo/persimpangan.mp3",
+     "ada": true,
+     "mulai": 0.0
+    }
+   ],
+   "panel": [
+    {
+     "kode": "W1",
+     "mulai": 0,
+     "selesai": 8.35,
+     "subtitle": [
+      {
+       "mulai": 0.05,
+       "id": "Keesokan paginya, para Penjaga keluar dari laut. Tanpa kapal. Tanpa senjata.",
+       "en": "The next morning, the Keepers came out of the sea. No ships. No weapons."
+      }
+     ]
+    },
+    {
+     "kode": "W2",
+     "mulai": 8.35,
+     "selesai": 12.85,
+     "subtitle": [
+      {
+       "mulai": 8.76,
+       "id": "Di setiap persimpangan jalan, mereka berdiri, dengan telapak tangan terbuka. Dan menunggu.",
+       "en": "At every crossroads they stood, with open palms. And waited."
+      }
+     ]
+    },
+    {
+     "kode": "W3",
+     "mulai": 12.85,
+     "selesai": 16.75,
+     "subtitle": [
+      {
+       "mulai": 12.9,
+       "id": "Di setiap persimpangan jalan, mereka berdiri, dengan telapak tangan terbuka. Dan menunggu.",
+       "en": "At every crossroads they stood, with open palms. And waited."
+      }
+     ]
+    },
+    {
+     "kode": "W2b",
+     "mulai": 16.75,
+     "selesai": 21.7,
+     "subtitle": [
+      {
+       "mulai": 16.94,
+       "id": "Kali ini, diam bukan berarti ya.",
+       "en": "This time, silence did not mean yes."
+      }
+     ]
+    },
+    {
+     "kode": "V1",
+     "mulai": 21.7,
+     "selesai": 25.45,
+     "subtitle": [
+      {
+       "mulai": 21.9,
+       "id": "Tapi orang-orang tidak bisa melihat cincinnya.",
+       "en": "But people couldn't see the ring."
+      }
+     ]
+    },
+    {
+     "kode": "C1",
+     "mulai": 25.45,
+     "selesai": 29.75,
+     "subtitle": [
+      {
+       "mulai": 25.5,
+       "id": "Jadi Bayu menggambarnya di jalan, dengan kapur.",
+       "en": "So Bayu drew it on the road, with chalk."
+      }
+     ]
+    },
+    {
+     "kode": "W4",
+     "mulai": 29.75,
+     "selesai": 35.35,
+     "subtitle": [
+      {
+       "mulai": 29.8,
+       "id": "Masuk ke dalam, artinya ya. Tetap di luar, artinya tidak.",
+       "en": "Step inside, and it means yes. Stay outside, and it means no."
+      }
+     ]
+    },
+    {
+     "kode": "W5",
+     "mulai": 35.35,
+     "selesai": 39.5,
+     "subtitle": [
+      {
+       "mulai": 35.43,
+       "id": "Di seluruh dunia, orang mulai menggambar lingkaran mereka sendiri. Satu keluarga, satu lingkaran.",
+       "en": "All over the world, people began to draw circles of their own. One family, one circle."
+      }
+     ]
+    },
+    {
+     "kode": "C2",
+     "mulai": 39.5,
+     "selesai": 44.1,
+     "subtitle": [
+      {
+       "mulai": 39.55,
+       "id": "Di seluruh dunia, orang mulai menggambar lingkaran mereka sendiri. Satu keluarga, satu lingkaran.",
+       "en": "All over the world, people began to draw circles of their own. One family, one circle."
+      }
+     ]
+    },
+    {
+     "kode": "W6",
+     "mulai": 44.1,
+     "selesai": 50.95,
+     "subtitle": [
+      {
+       "mulai": 44.22,
+       "id": "Di depan rumah yang menjawab tidak, para Penjaga menunduk, lalu berjalan terus.",
+       "en": "At the homes that answered no, the Keepers bowed, and walked on."
+      }
+     ]
+    },
+    {
+     "kode": "W7",
+     "mulai": 50.95,
+     "selesai": 59.6,
+     "subtitle": [
+      {
+       "mulai": 51.01,
+       "id": "Dan kota demi kota menyala keemasan. Pelan. Seperti lampu tidur.",
+       "en": "And city after city began to glow, golden and slow. Like night lights."
+      }
+     ]
+    }
+   ],
+   "gambar": [
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/6.3-F5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/6.3-F5-L-z1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/6.3-F5-L-z2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/6.3-halaman-siap.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/6.3-peta-F5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/6.3-peta-F5-L-z1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/6.3-peta-F5-L-z2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/C1-L-g0.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/C1-L-g1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/C1-L-g2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/C1-L-g3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/C1-L-g4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/C1-L-g5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/C1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/C1-L-lengan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/C1-L-p0.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/C1-L-p1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/C1-L-p2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/C1-L-p3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/C1-L-p4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/C1-L-p5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/C1-L-p6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/C1-L-p7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/C2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/C2-L-z1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/C2-L-z2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b10.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b11.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b12.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b13.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b14.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b15.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b16.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b17.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b18.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b19.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b20.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b21.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b22.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b23.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b24.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b25.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b26.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b27.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b28.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b29.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b30.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b31.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b32.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b33.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b34.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b35.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b36.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b37.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b38.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b39.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b40.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b41.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b42.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b43.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b44.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b8.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-b9.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W2-L-b1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W2-L-b2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W2-L-b3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W2-L-b4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W2-L-b5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W2-L-b6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W2-L-b7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W3-L-b1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W3-L-b2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W3-L-b3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W3-L-b4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W3-L-b5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W3-L-b6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W3-L-b7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W3-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W4-L-b1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W4-L-b10.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W4-L-b11.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W4-L-b12.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W4-L-b13.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W4-L-b14.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W4-L-b15.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W4-L-b16.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W4-L-b17.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W4-L-b18.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W4-L-b19.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W4-L-b2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W4-L-b20.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W4-L-b21.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W4-L-b22.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W4-L-b23.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W4-L-b3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W4-L-b4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W4-L-b5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W4-L-b6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W4-L-b7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W4-L-b8.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W4-L-b9.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W4-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W5-L-b1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W5-L-b10.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W5-L-b11.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W5-L-b12.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W5-L-b13.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W5-L-b14.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W5-L-b15.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W5-L-b16.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W5-L-b17.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W5-L-b18.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W5-L-b19.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W5-L-b2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W5-L-b3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W5-L-b4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W5-L-b5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W5-L-b6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W5-L-b7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W5-L-b8.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W5-L-b9.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W5-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b10.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b11.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b12.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b13.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b14.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b15.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b16.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b17.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b18.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b19.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b20.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b21.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b22.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b23.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b24.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b25.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b26.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b27.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b28.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b29.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b30.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b31.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b32.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b33.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b34.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b35.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b36.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b37.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b38.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b39.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b40.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b41.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b42.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b43.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b44.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b8.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-b9.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W7-L-b1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W7-L-b10.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W7-L-b11.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W7-L-b12.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W7-L-b13.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W7-L-b14.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W7-L-b15.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W7-L-b16.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W7-L-b17.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W7-L-b18.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W7-L-b19.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W7-L-b2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W7-L-b20.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W7-L-b21.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W7-L-b22.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W7-L-b23.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W7-L-b24.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W7-L-b25.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W7-L-b3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W7-L-b4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W7-L-b5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W7-L-b6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W7-L-b7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W7-L-b8.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W7-L-b9.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/W7-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/halaman-persimpangan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/halaman-sisip-1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/halaman-sisip-2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/peta-C2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/peta-C2-L-z1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.3-persimpangan/lapisan/peta-C2-L-z2.png",
      "ada": true
     }
    ]
@@ -22644,13 +23688,15 @@
    ]
   },
   "4.3-tutup": {
-   "siap": true,
+   "siap": false,
    "gambar_lengkap": true,
    "audio_lengkap": true,
    "gerak": "manga/fase-4/4.3/gerak-tutup.json",
    "waktu_dari_suara": true,
-   "lama": 102.6,
-   "catatan": [],
+   "lama": 113.95,
+   "catatan": [
+    "belum disetujui pemilik game"
+   ],
    "audio": [
     {
      "berkas": "manga/fase-4/4.3/vo/penutup.mp3",
@@ -22732,12 +23778,36 @@
      ]
     },
     {
-     "kode": "D6",
+     "kode": "W1",
      "mulai": 19.52,
-     "selesai": 25.26,
+     "selesai": 26.8,
      "subtitle": [
       {
-       "mulai": 19.77,
+       "mulai": 19.65,
+       "id": "Di garam, ujung sayap kapal itu meninggalkan goresan. Panjang-panjang. Ke segala arah.",
+       "en": "On the salt, the tip of its wing had left long scratches, running every which way."
+      }
+     ]
+    },
+    {
+     "kode": "W2",
+     "mulai": 26.8,
+     "selesai": 30.87,
+     "subtitle": [
+      {
+       "mulai": 27.06,
+       "id": "Dari tempat Bayu terbang, itu cuma garis.",
+       "en": "From where Bayu was flying, they were only lines."
+      }
+     ]
+    },
+    {
+     "kode": "D6",
+     "mulai": 30.87,
+     "selesai": 36.61,
+     "subtitle": [
+      {
+       "mulai": 31.12,
        "id": "Di Meridian, Bayu mondar-mandir di depan skuadronnya. Tangannya tidak bisa diam.",
        "en": "On the Meridian, Bayu paced in front of his squadron. His hands wouldn't stay still."
       }
@@ -22745,11 +23815,11 @@
     },
     {
      "kode": "D6b",
-     "mulai": 25.26,
-     "selesai": 32.5,
+     "mulai": 36.61,
+     "selesai": 43.85,
      "subtitle": [
       {
-       "mulai": 25.31,
+       "mulai": 36.66,
        "id": "\"Tiga kali! Cuma aku dan Raka yang tahu itu! Dan kainnya, aku lihat sendiri kainnya!\"",
        "en": "\"Three times! Only Raka and I know that! And the cloth, I saw the cloth myself!\""
       }
@@ -22757,11 +23827,11 @@
     },
     {
      "kode": "D8",
-     "mulai": 32.5,
-     "selesai": 34.94,
+     "mulai": 43.85,
+     "selesai": 46.29,
      "subtitle": [
       {
-       "mulai": 32.65,
+       "mulai": 44.0,
        "id": "Mateo memegang kedua bahunya.",
        "en": "Mateo took him by both shoulders."
       }
@@ -22769,11 +23839,11 @@
     },
     {
      "kode": "D8b",
-     "mulai": 34.94,
-     "selesai": 39.35,
+     "mulai": 46.29,
+     "selesai": 50.7,
      "subtitle": [
       {
-       "mulai": 34.99,
+       "mulai": 46.34,
        "id": "\"Saudaraku... aku juga melihat ayahku di setiap kondor.\"",
        "en": "\"Brother... I see my father in every condor, too.\""
       }
@@ -22781,11 +23851,11 @@
     },
     {
      "kode": "D7",
-     "mulai": 39.35,
-     "selesai": 41.5,
+     "mulai": 50.7,
+     "selesai": 52.85,
      "subtitle": [
       {
-       "mulai": 40.04,
+       "mulai": 51.39,
        "id": "Bayu melihat ke arah Cole. Cole memalingkan muka.",
        "en": "Bayu looked at Cole. Cole turned his face away."
       }
@@ -22793,11 +23863,11 @@
     },
     {
      "kode": "E2",
-     "mulai": 41.5,
-     "selesai": 43.3,
+     "mulai": 52.85,
+     "selesai": 54.65,
      "subtitle": [
       {
-       "mulai": 41.5,
+       "mulai": 52.85,
        "id": "Bayu melihat ke arah Cole. Cole memalingkan muka.",
        "en": "Bayu looked at Cole. Cole turned his face away."
       }
@@ -22805,11 +23875,11 @@
     },
     {
      "kode": "E1",
-     "mulai": 43.3,
-     "selesai": 44.92,
+     "mulai": 54.65,
+     "selesai": 56.27,
      "subtitle": [
       {
-       "mulai": 43.3,
+       "mulai": 54.65,
        "id": "Bayu melihat ke arah Cole. Cole memalingkan muka.",
        "en": "Bayu looked at Cole. Cole turned his face away."
       }
@@ -22817,16 +23887,16 @@
     },
     {
      "kode": "B7",
-     "mulai": 44.92,
-     "selesai": 53.65,
+     "mulai": 56.27,
+     "selesai": 65.0,
      "subtitle": [
       {
-       "mulai": 45.17,
+       "mulai": 56.52,
        "id": "Di ruangan lain, dalam gelap, Marsekal Adiwangsa menonton rekaman duel itu.",
        "en": "In another room, in the dark, Marshal Adiwangsa watched the recording of the duel."
       },
       {
-       "mulai": 52.24,
+       "mulai": 63.59,
        "id": "Sendirian.",
        "en": "Alone."
       }
@@ -22834,16 +23904,16 @@
     },
     {
      "kode": "B8",
-     "mulai": 53.65,
-     "selesai": 59.58,
+     "mulai": 65.0,
+     "selesai": 70.93,
      "subtitle": [
       {
-       "mulai": 53.85,
+       "mulai": 65.2,
        "id": "Kiri. Kanan. Kiri.",
        "en": "Left. Right. Left."
       },
       {
-       "mulai": 57.48,
+       "mulai": 68.83,
        "id": "Ia memutarnya lagi.",
        "en": "He played it again."
       }
@@ -22851,11 +23921,11 @@
     },
     {
      "kode": "E3",
-     "mulai": 59.58,
-     "selesai": 62.75,
+     "mulai": 70.93,
+     "selesai": 74.1,
      "subtitle": [
       {
-       "mulai": 59.63,
+       "mulai": 70.98,
        "id": "Tangannya bergerak ke sakelar lampu meja.",
        "en": "His hand moved to the switch of the desk lamp."
       }
@@ -22863,11 +23933,11 @@
     },
     {
      "kode": "E3b",
-     "mulai": 62.75,
-     "selesai": 67.55,
+     "mulai": 74.1,
+     "selesai": 78.9,
      "subtitle": [
       {
-       "mulai": 62.81,
+       "mulai": 74.16,
        "id": "Nyala. Mati. Nyala. Mati. Nyala.",
        "en": "On. Off. On. Off. On."
       }
@@ -22875,11 +23945,11 @@
     },
     {
      "kode": "B9",
-     "mulai": 67.55,
-     "selesai": 68.86,
+     "mulai": 78.9,
+     "selesai": 80.21,
      "subtitle": [
       {
-       "mulai": 67.55,
+       "mulai": 78.9,
        "id": "Nyala. Mati. Nyala. Mati. Nyala.",
        "en": "On. Off. On. Off. On."
       }
@@ -22887,11 +23957,11 @@
     },
     {
      "kode": "E4",
-     "mulai": 68.86,
-     "selesai": 72.51,
+     "mulai": 80.21,
+     "selesai": 83.86,
      "subtitle": [
       {
-       "mulai": 68.91,
+       "mulai": 80.26,
        "id": "Wajahnya runtuh, tanpa suara.",
        "en": "His face crumbled, without a sound."
       }
@@ -22899,11 +23969,11 @@
     },
     {
      "kode": "B6",
-     "mulai": 72.51,
-     "selesai": 74.8,
+     "mulai": 83.86,
+     "selesai": 86.15,
      "subtitle": [
       {
-       "mulai": 72.76,
+       "mulai": 84.11,
        "id": "Lalu terdengar ketukan di pintu. Ia menghapus wajahnya, memakai topinya, dan berdiri tegak.",
        "en": "Then came a knock at the door. He wiped his face, put on his cap, and stood up straight."
       }
@@ -22911,11 +23981,11 @@
     },
     {
      "kode": "E5",
-     "mulai": 74.8,
-     "selesai": 80.76,
+     "mulai": 86.15,
+     "selesai": 92.11,
      "subtitle": [
       {
-       "mulai": 74.8,
+       "mulai": 86.15,
        "id": "Lalu terdengar ketukan di pintu. Ia menghapus wajahnya, memakai topinya, dan berdiri tegak.",
        "en": "Then came a knock at the door. He wiped his face, put on his cap, and stood up straight."
       }
@@ -22923,11 +23993,11 @@
     },
     {
      "kode": "E6",
-     "mulai": 80.76,
-     "selesai": 83.38,
+     "mulai": 92.11,
+     "selesai": 94.73,
      "subtitle": [
       {
-       "mulai": 80.91,
+       "mulai": 92.26,
        "id": "\"Ada yang perlu saya ketahui, Marsekal?\"",
        "en": "\"Anything I should know, Marshal?\""
       }
@@ -22935,11 +24005,11 @@
     },
     {
      "kode": "E7",
-     "mulai": 83.38,
-     "selesai": 87.61,
+     "mulai": 94.73,
+     "selesai": 98.96,
      "subtitle": [
       {
-       "mulai": 83.48,
+       "mulai": 94.83,
        "id": "\"Tidak ada, Direktur. Cuma pilot musuh yang pandai.\"",
        "en": "\"Nothing, Director. Just a skilled enemy pilot.\""
       }
@@ -22947,11 +24017,11 @@
     },
     {
      "kode": "B6b",
-     "mulai": 87.61,
-     "selesai": 89.58,
+     "mulai": 98.96,
+     "selesai": 100.93,
      "subtitle": [
       {
-       "mulai": 87.76,
+       "mulai": 99.11,
        "id": "Solheim pergi.",
        "en": "Solheim left."
       }
@@ -22959,11 +24029,11 @@
     },
     {
      "kode": "E8",
-     "mulai": 89.58,
-     "selesai": 96.6,
+     "mulai": 100.93,
+     "selesai": 107.95,
      "subtitle": [
       {
-       "mulai": 89.78,
+       "mulai": 101.13,
        "id": "Marsekal mengambil cap merah, dan menekannya di atas map rekaman itu. Rahasia.",
        "en": "The Marshal took a red stamp, and pressed it onto the file. Classified."
       }
@@ -22971,11 +24041,11 @@
     },
     {
      "kode": "E8b",
-     "mulai": 96.6,
-     "selesai": 102.6,
+     "mulai": 107.95,
+     "selesai": 113.95,
      "subtitle": [
       {
-       "mulai": 96.7,
+       "mulai": 108.05,
        "id": "Tangannya tetap di sana. Terlalu lama.",
        "en": "His hand stayed there. Too long."
       }
@@ -23280,6 +24350,66 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-4/4.3/lapisan/W1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/W2-L-b1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/W2-L-b10.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/W2-L-b11.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/W2-L-b12.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/W2-L-b13.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/W2-L-b2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/W2-L-b3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/W2-L-b4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/W2-L-b5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/W2-L-b6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/W2-L-b7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/W2-L-b8.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/W2-L-b9.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/W2-L-latar.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-4/4.3/lapisan/halaman-3d-2.png",
      "ada": true
     },
@@ -23293,6 +24423,10 @@
     },
     {
      "berkas": "manga/fase-4/4.3/lapisan/halaman-dekat-2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.3/lapisan/halaman-sisip-1.png",
      "ada": true
     },
     {
@@ -25352,13 +26486,15 @@
    ]
   },
   "4.5-tutup": {
-   "siap": true,
+   "siap": false,
    "gambar_lengkap": true,
    "audio_lengkap": true,
    "gerak": "manga/fase-4/4.5/gerak-tutup.json",
    "waktu_dari_suara": true,
-   "lama": 79.8,
-   "catatan": [],
+   "lama": 90.88,
+   "catatan": [
+    "belum disetujui pemilik game"
+   ],
    "audio": [
     {
      "berkas": "manga/fase-4/4.5/vo/penutup.mp3",
@@ -25416,12 +26552,41 @@
      ]
     },
     {
-     "kode": "E3",
+     "kode": "W1",
      "mulai": 26.36,
-     "selesai": 29.72,
+     "selesai": 34.55,
      "subtitle": [
       {
-       "mulai": 26.51,
+       "mulai": 26.72,
+       "id": "Waktu Sekar memungutnya, kertas itu basah dan menempel rapat.",
+       "en": "When Sekar had picked it up, it was soaked, and stuck to itself."
+      },
+      {
+       "mulai": 31.77,
+       "id": "Kalau dipaksa dibuka, hancur.",
+       "en": "Force it open, and it would fall apart."
+      }
+     ]
+    },
+    {
+     "kode": "W2",
+     "mulai": 34.55,
+     "selesai": 37.44,
+     "subtitle": [
+      {
+       "mulai": 34.6,
+       "id": "Baru pagi ini, ia benar-benar kering.",
+       "en": "Only this morning was it finally dry."
+      }
+     ]
+    },
+    {
+     "kode": "E3",
+     "mulai": 37.44,
+     "selesai": 40.8,
+     "subtitle": [
+      {
+       "mulai": 37.59,
        "id": "Sekar mendekatkan kertas itu ke cahaya.",
        "en": "Sekar held the paper up to the light."
       }
@@ -25429,11 +26594,11 @@
     },
     {
      "kode": "E3b",
-     "mulai": 29.72,
-     "selesai": 36.26,
+     "mulai": 40.8,
+     "selesai": 47.34,
      "subtitle": [
       {
-       "mulai": 29.87,
+       "mulai": 40.95,
        "id": "\"'Usulan pemakaian senjata Fajar. Sasaran: Andes.'\"",
        "en": "\"'Proposal for use of the Dawn weapon. Target: the Andes.'\""
       }
@@ -25441,11 +26606,11 @@
     },
     {
      "kode": "E3c",
-     "mulai": 36.26,
-     "selesai": 39.92,
+     "mulai": 47.34,
+     "selesai": 51.0,
      "subtitle": [
       {
-       "mulai": 36.36,
+       "mulai": 47.44,
        "id": "\"Tanggalnya... Yu, ini besok.\"",
        "en": "\"The date... Bayu, it's tomorrow.\""
       }
@@ -25453,11 +26618,11 @@
     },
     {
      "kode": "E4",
-     "mulai": 39.92,
-     "selesai": 42.01,
+     "mulai": 51.0,
+     "selesai": 53.09,
      "subtitle": [
       {
-       "mulai": 40.07,
+       "mulai": 51.15,
        "id": "Bayu sudah berdiri.",
        "en": "Bayu was already on his feet."
       }
@@ -25465,11 +26630,11 @@
     },
     {
      "kode": "E4b",
-     "mulai": 42.01,
-     "selesai": 47.4,
+     "mulai": 53.09,
+     "selesai": 58.48,
      "subtitle": [
       {
-       "mulai": 42.16,
+       "mulai": 53.24,
        "id": "\"Skuadron kita dikirim ke Andes. Mateo bilang mau pulang ke rumah ibunya.\"",
        "en": "\"They're sending our squadron to the Andes. Mateo said he was going home to see his mother.\""
       }
@@ -25477,11 +26642,11 @@
     },
     {
      "kode": "E5",
-     "mulai": 47.4,
-     "selesai": 49.5,
+     "mulai": 58.48,
+     "selesai": 60.58,
      "subtitle": [
       {
-       "mulai": 47.55,
+       "mulai": 58.63,
        "id": "Sekar memegang lengannya.",
        "en": "Sekar caught his arm."
       }
@@ -25489,11 +26654,11 @@
     },
     {
      "kode": "E5b",
-     "mulai": 49.5,
-     "selesai": 53.09,
+     "mulai": 60.58,
+     "selesai": 64.17,
      "subtitle": [
       {
-       "mulai": 49.6,
+       "mulai": 60.68,
        "id": "\"Kalau kita ke sana, mereka bakal menangkapmu lagi.\"",
        "en": "\"If we go there, they'll arrest you again.\""
       }
@@ -25501,11 +26666,11 @@
     },
     {
      "kode": "E6",
-     "mulai": 53.09,
-     "selesai": 58.57,
+     "mulai": 64.17,
+     "selesai": 69.65,
      "subtitle": [
       {
-       "mulai": 53.29,
+       "mulai": 64.37,
        "id": "Bayu melihat dirinya di kaca kokpit. Topi tua, di pesawat tua.",
        "en": "Bayu saw himself in the cockpit glass. An old hat, in an old plane."
       }
@@ -25513,11 +26678,11 @@
     },
     {
      "kode": "E6b",
-     "mulai": 58.57,
-     "selesai": 61.35,
+     "mulai": 69.65,
+     "selesai": 72.43,
      "subtitle": [
       {
-       "mulai": 58.67,
+       "mulai": 69.75,
        "id": "\"Ya sudah. Siap gugur lagi.\"",
        "en": "\"Oh well. Ready to fail again.\""
       }
@@ -25525,11 +26690,11 @@
     },
     {
      "kode": "TC",
-     "mulai": 61.35,
-     "selesai": 66.43,
+     "mulai": 72.43,
+     "selesai": 77.51,
      "subtitle": [
       {
-       "mulai": 61.5,
+       "mulai": 72.58,
        "id": "Pesawat tua itu tidak akan sanggup menyeberangi samudra.",
        "en": "That old plane could never make it across an ocean."
       }
@@ -25537,11 +26702,11 @@
     },
     {
      "kode": "E7",
-     "mulai": 66.43,
-     "selesai": 73.83,
+     "mulai": 77.51,
+     "selesai": 84.91,
      "subtitle": [
       {
-       "mulai": 66.63,
+       "mulai": 77.71,
        "id": "Sekar menatap kepingan inti itu. Lalu mesin pesawatnya. Lalu kepingan itu lagi.",
        "en": "Sekar looked at the piece of core. Then at the plane's engine. Then at the core again."
       }
@@ -25549,11 +26714,11 @@
     },
     {
      "kode": "E8",
-     "mulai": 73.83,
-     "selesai": 79.8,
+     "mulai": 84.91,
+     "selesai": 90.88,
      "subtitle": [
       {
-       "mulai": 74.03,
+       "mulai": 85.11,
        "id": "\"Oke. Jangan bilang siapa-siapa aku pernah melakukan ini.\"",
        "en": "\"Okay. Never tell anyone I did this.\""
       }
@@ -25726,6 +26891,158 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-4/4.5/lapisan/W1-L-b1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W1-L-b10.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W1-L-b11.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W1-L-b12.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W1-L-b13.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W1-L-b14.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W1-L-b15.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W1-L-b2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W1-L-b3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W1-L-b4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W1-L-b5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W1-L-b6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W1-L-b7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W1-L-b8.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W1-L-b9.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W2-L-b1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W2-L-b10.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W2-L-b11.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W2-L-b12.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W2-L-b13.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W2-L-b14.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W2-L-b15.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W2-L-b16.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W2-L-b17.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W2-L-b18.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W2-L-b19.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W2-L-b2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W2-L-b20.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W2-L-b21.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W2-L-b3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W2-L-b4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W2-L-b5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W2-L-b6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W2-L-b7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W2-L-b8.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W2-L-b9.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/W2-L-latar.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-4/4.5/lapisan/halaman-3d-3.png",
      "ada": true
     },
@@ -25735,6 +27052,10 @@
     },
     {
      "berkas": "manga/fase-4/4.5/lapisan/halaman-dekat-2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-4/4.5/lapisan/halaman-sisip-1.png",
      "ada": true
     },
     {
@@ -27058,13 +28379,15 @@
    ]
   },
   "5.1-buka": {
-   "siap": true,
+   "siap": false,
    "gambar_lengkap": true,
    "audio_lengkap": true,
    "gerak": "manga/fase-5/5.1/gerak-buka.json",
    "waktu_dari_suara": true,
-   "lama": 88.7,
-   "catatan": [],
+   "lama": 111.98,
+   "catatan": [
+    "belum disetujui pemilik game"
+   ],
    "audio": [
     {
      "berkas": "manga/fase-5/5.1/vo/pembuka.mp3",
@@ -27182,12 +28505,60 @@
      ]
     },
     {
-     "kode": "L1",
+     "kode": "V1",
      "mulai": 45.6,
-     "selesai": 51.81,
+     "selesai": 50.35,
      "subtitle": [
       {
        "mulai": 45.75,
+       "id": "Soal Cermin, Marsekal Adiwangsa sudah menjelaskannya sendiri.",
+       "en": "As for the Mirror, Marshal Adiwangsa had explained it himself."
+      }
+     ]
+    },
+    {
+     "kode": "W1",
+     "mulai": 50.35,
+     "selesai": 57.2,
+     "subtitle": [
+      {
+       "mulai": 50.59,
+       "id": "Kolektor mengambil kenangan orang yang mereka telan, katanya. Lalu memakainya sebagai umpan.",
+       "en": "The Collectors took the memories of the people they swallowed, he said. Then they used them as bait."
+      }
+     ]
+    },
+    {
+     "kode": "V1b",
+     "mulai": 57.2,
+     "selesai": 62.6,
+     "subtitle": [
+      {
+       "mulai": 57.47,
+       "id": "\"Itu bukan Raka. Itu kenangan Raka, yang dipakai musuh.\"",
+       "en": "\"That isn't Raka. It's Raka's memories, in the hands of the enemy.\""
+      }
+     ]
+    },
+    {
+     "kode": "V2",
+     "mulai": 62.6,
+     "selesai": 68.88,
+     "subtitle": [
+      {
+       "mulai": 62.94,
+       "id": "Bayu tidak menjawab. Sejak hari itu, ia berusaha berhenti berharap.",
+       "en": "Bayu gave no answer. From that day on, he tried to stop hoping."
+      }
+     ]
+    },
+    {
+     "kode": "L1",
+     "mulai": 68.88,
+     "selesai": 75.09,
+     "subtitle": [
+      {
+       "mulai": 69.03,
        "id": "Kapal utama musuh ada jauh di atas langit, di balik perisai yang belum pernah bisa ditembus.",
        "en": "The enemy's main ship was far above the sky, behind a shield no one had ever broken through."
       }
@@ -27195,16 +28566,16 @@
     },
     {
      "kode": "L1b",
-     "mulai": 51.81,
-     "selesai": 58.47,
+     "mulai": 75.09,
+     "selesai": 81.75,
      "subtitle": [
       {
-       "mulai": 51.86,
+       "mulai": 75.14,
        "id": "Di dalamnya ada Jantung.",
        "en": "Inside it was the Heart."
       },
       {
-       "mulai": 53.93,
+       "mulai": 77.21,
        "id": "Hancurkan Jantung itu, kata Direktorat, dan perang ini selesai.",
        "en": "Destroy the Heart, said the Directorate, and this war is over."
       }
@@ -27212,11 +28583,11 @@
     },
     {
      "kode": "D7",
-     "mulai": 58.47,
-     "selesai": 62.73,
+     "mulai": 81.75,
+     "selesai": 86.01,
      "subtitle": [
       {
-       "mulai": 58.62,
+       "mulai": 81.9,
        "id": "Sekar jongkok di depan layarnya, bibirnya membiru.",
        "en": "Sekar crouched in front of her screen, her lips turning blue."
       }
@@ -27224,11 +28595,11 @@
     },
     {
      "kode": "D7b",
-     "mulai": 62.73,
-     "selesai": 65.23,
+     "mulai": 86.01,
+     "selesai": 88.51,
      "subtitle": [
       {
-       "mulai": 62.78,
+       "mulai": 86.06,
        "id": "\"Inti yang di bawah itu tua banget.\"",
        "en": "\"That core down there is ancient.\""
       }
@@ -27236,11 +28607,11 @@
     },
     {
      "kode": "L1c",
-     "mulai": 65.23,
-     "selesai": 69.65,
+     "mulai": 88.51,
+     "selesai": 92.93,
      "subtitle": [
       {
-       "mulai": 65.33,
+       "mulai": 88.61,
        "id": "\"Kalau dipasang di jet kita, perisai mereka bakal mengira kita punya mereka.\"",
        "en": "\"Put it in our jets, and their shield will think we're one of them.\""
       }
@@ -27248,11 +28619,11 @@
     },
     {
      "kode": "D6",
-     "mulai": 69.65,
-     "selesai": 72.17,
+     "mulai": 92.93,
+     "selesai": 95.45,
      "subtitle": [
       {
-       "mulai": 69.75,
+       "mulai": 93.03,
        "id": "\"Kita bisa masuk lewat pintu depan.\"",
        "en": "\"We can walk right in through the front door.\""
       }
@@ -27260,16 +28631,16 @@
     },
     {
      "kode": "D8",
-     "mulai": 72.17,
-     "selesai": 79.35,
+     "mulai": 95.45,
+     "selesai": 102.63,
      "subtitle": [
       {
-       "mulai": 72.32,
+       "mulai": 95.6,
        "id": "Cole menahan topinya supaya tidak terbang.",
        "en": "Cole held on to his cap in the wind."
       },
       {
-       "mulai": 75.32,
+       "mulai": 98.6,
        "id": "\"Pintu depan. Beneran pintu, atau kiasan?\"",
        "en": "\"Front door. Actual door, or figure of speech?\""
       }
@@ -27277,16 +28648,16 @@
     },
     {
      "kode": "D9",
-     "mulai": 79.35,
-     "selesai": 83.75,
+     "mulai": 102.63,
+     "selesai": 107.03,
      "subtitle": [
       {
-       "mulai": 79.5,
+       "mulai": 102.78,
        "id": "Bayu menoleh, dan hampir tersenyum.",
        "en": "Bayu turned, and almost smiled."
       },
       {
-       "mulai": 82.53,
+       "mulai": 105.81,
        "id": "\"Kiasan.\"",
        "en": "\"Figure of speech.\""
       }
@@ -27294,16 +28665,16 @@
     },
     {
      "kode": "DA",
-     "mulai": 83.75,
-     "selesai": 88.7,
+     "mulai": 107.03,
+     "selesai": 111.98,
      "subtitle": [
       {
-       "mulai": 83.85,
+       "mulai": 107.13,
        "id": "Cole mengangguk pelan.",
        "en": "Cole nodded slowly."
       },
       {
-       "mulai": 85.75,
+       "mulai": 109.03,
        "id": "\"Mateo pasti ketawa.\"",
        "en": "\"Mateo would've laughed.\""
       }
@@ -27311,6 +28682,46 @@
     }
    ],
    "gambar": [
+    {
+     "berkas": "manga/fase-5/5.1/lapisan/4.3-E1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-5/5.1/lapisan/4.3-halaman-dekat-2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-5/5.1/lapisan/4.3-peta-E1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-5/5.1/lapisan/5.3-D7-L-antara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-5/5.1/lapisan/5.3-D7-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-5/5.1/lapisan/5.3-D7-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-5/5.1/lapisan/5.3-halaman-geladak.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-5/5.1/lapisan/5.3-peta-D7-L-antara.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-5/5.1/lapisan/5.3-peta-D7-L-diam.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-5/5.1/lapisan/5.3-peta-D7-L-latar.png",
+     "ada": true
+    },
     {
      "berkas": "manga/fase-5/5.1/lapisan/D1-L-latar.png",
      "ada": true
@@ -27472,6 +28883,18 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-5/5.1/lapisan/W1-L-jet.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-5/5.1/lapisan/W1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-5/5.1/lapisan/W1-L-pantul.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-5/5.1/lapisan/halaman-3d-T1.png",
      "ada": true
     },
@@ -27485,6 +28908,10 @@
     },
     {
      "berkas": "manga/fase-5/5.1/lapisan/halaman-layar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-5/5.1/lapisan/halaman-sisip-1.png",
      "ada": true
     },
     {
@@ -32115,7 +33542,7 @@
    "audio_lengkap": true,
    "gerak": "manga/fase-6/6.0/gerak-buka.json",
    "waktu_dari_suara": true,
-   "lama": 545.4,
+   "lama": 604.86,
    "catatan": [
     "belum disetujui pemilik game"
    ],
@@ -32563,12 +33990,41 @@
      ]
     },
     {
-     "kode": "K5",
+     "kode": "V1",
      "mulai": 165.81,
-     "selesai": 169.39,
+     "selesai": 174.75,
      "subtitle": [
       {
        "mulai": 166.06,
+       "id": "Di berkas Uyuni masih ada selembar foto. Padang garam, dipotret dari tempat yang tinggi sekali.",
+       "en": "In the Uyuni file there was one more photograph. The salt flat, taken from very high up."
+      }
+     ]
+    },
+    {
+     "kode": "W1",
+     "mulai": 174.75,
+     "selesai": 181.37,
+     "subtitle": [
+      {
+       "mulai": 174.84,
+       "id": "Goresan-goresan itu ternyata huruf.",
+       "en": "Those scratches were letters."
+      },
+      {
+       "mulai": 178.19,
+       "id": "Karam. Ini Raka.",
+       "en": "Karam. This is Raka."
+      }
+     ]
+    },
+    {
+     "kode": "K5",
+     "mulai": 181.37,
+     "selesai": 184.95,
+     "subtitle": [
+      {
+       "mulai": 181.62,
        "id": "Cole, Hana, dan Zainab sudah berdiri di belakang mereka.",
        "en": "Cole, Hana, and Zainab were standing behind them now."
       }
@@ -32576,11 +34032,11 @@
     },
     {
      "kode": "E9",
-     "mulai": 169.39,
-     "selesai": 172.12,
+     "mulai": 184.95,
+     "selesai": 187.68,
      "subtitle": [
       {
-       "mulai": 169.54,
+       "mulai": 185.1,
        "id": "Raka memegang baju Bayu. Tergesa.",
        "en": "Raka clutched Bayu's shirt. There was no time."
       }
@@ -32588,11 +34044,11 @@
     },
     {
      "kode": "D8b",
-     "mulai": 172.12,
-     "selesai": 177.68,
+     "mulai": 187.68,
+     "selesai": 193.24,
      "subtitle": [
       {
-       "mulai": 172.22,
+       "mulai": 187.78,
        "id": "\"Dengar, waktuku sedikit. Damar itu bukan senjata. Itu selimut.\"",
        "en": "\"Listen, I don't have long. Damar isn't a weapon. It's a blanket.\""
       }
@@ -32600,11 +34056,11 @@
     },
     {
      "kode": "L1",
-     "mulai": 177.68,
-     "selesai": 183.46,
+     "mulai": 193.24,
+     "selesai": 199.02,
      "subtitle": [
       {
-       "mulai": 177.83,
+       "mulai": 193.39,
        "id": "\"Semua orang di dalamnya cuma tidur. Gilang tidur, Yu. Ibunya juga.\"",
        "en": "\"Everyone inside is only sleeping. Gilang's asleep, Bayu. So is his mom.\""
       }
@@ -32612,11 +34068,11 @@
     },
     {
      "kode": "F1",
-     "mulai": 183.46,
-     "selesai": 185.96,
+     "mulai": 199.02,
+     "selesai": 201.52,
      "subtitle": [
       {
-       "mulai": 183.61,
+       "mulai": 199.17,
        "id": "Zainab tidak bergerak sama sekali.",
        "en": "Zainab did not move at all."
       }
@@ -32624,11 +34080,11 @@
     },
     {
      "kode": "K6",
-     "mulai": 185.96,
-     "selesai": 188.52,
+     "mulai": 201.52,
+     "selesai": 204.08,
      "subtitle": [
       {
-       "mulai": 186.31,
+       "mulai": 201.87,
        "id": "Raka menunjuk ke atas.",
        "en": "Raka pointed upward."
       }
@@ -32636,11 +34092,11 @@
     },
     {
      "kode": "F2b",
-     "mulai": 188.52,
-     "selesai": 192.97,
+     "mulai": 204.08,
+     "selesai": 208.53,
      "subtitle": [
       {
-       "mulai": 188.62,
+       "mulai": 204.18,
        "id": "\"Mataharinya mau meledak. Langit kita yang dulu, yang warnanya kayak madu itu, itu payung mereka.\"",
        "en": "\"The sun's about to erupt. Our old sky, the honey-colored one, that was their umbrella.\""
       }
@@ -32648,11 +34104,11 @@
     },
     {
      "kode": "L2b",
-     "mulai": 192.97,
-     "selesai": 196.71,
+     "mulai": 208.53,
+     "selesai": 212.27,
      "subtitle": [
       {
-       "mulai": 193.02,
+       "mulai": 208.58,
        "id": "\"Mataharinya mau meledak. Langit kita yang dulu, yang warnanya kayak madu itu, itu payung mereka.\"",
        "en": "\"The sun's about to erupt. Our old sky, the honey-colored one, that was their umbrella.\""
       }
@@ -32660,11 +34116,11 @@
     },
     {
      "kode": "F2c",
-     "mulai": 196.71,
-     "selesai": 201.27,
+     "mulai": 212.27,
+     "selesai": 216.83,
      "subtitle": [
       {
-       "mulai": 196.81,
+       "mulai": 212.37,
        "id": "\"Mereka memayungi kita, sambil menyelimuti kita satu-satu.\"",
        "en": "\"They were holding it over us, while they tucked us in one by one.\""
       }
@@ -32672,11 +34128,11 @@
     },
     {
      "kode": "F3",
-     "mulai": 201.27,
-     "selesai": 206.86,
+     "mulai": 216.83,
+     "selesai": 222.42,
      "subtitle": [
       {
-       "mulai": 201.52,
+       "mulai": 217.08,
        "id": "Bayu menoleh ke palka yang terbuka. Langit malam itu bersih sekali.",
        "en": "Bayu turned to the open hatch. The night sky was perfectly clear."
       }
@@ -32684,11 +34140,11 @@
     },
     {
      "kode": "F3b",
-     "mulai": 206.86,
-     "selesai": 209.28,
+     "mulai": 222.42,
+     "selesai": 224.84,
      "subtitle": [
       {
-       "mulai": 207.01,
+       "mulai": 222.57,
        "id": "Tidak ada lagi yang memayungi.",
        "en": "Nothing was sheltering them anymore."
       }
@@ -32696,16 +34152,16 @@
     },
     {
      "kode": "F4",
-     "mulai": 209.28,
-     "selesai": 214.39,
+     "mulai": 224.84,
+     "selesai": 229.95,
      "subtitle": [
       {
-       "mulai": 209.43,
+       "mulai": 224.99,
        "id": "Hana berbisik.",
        "en": "Hana whispered."
       },
       {
-       "mulai": 211.24,
+       "mulai": 226.8,
        "id": "\"Kalau begitu, cincinnya...\"",
        "en": "\"Then the ring...\""
       }
@@ -32713,11 +34169,11 @@
     },
     {
      "kode": "F5",
-     "mulai": 214.39,
-     "selesai": 216.82,
+     "mulai": 229.95,
+     "selesai": 232.38,
      "subtitle": [
       {
-       "mulai": 214.54,
+       "mulai": 230.1,
        "id": "Raka menatap Bayu.",
        "en": "Raka looked at Bayu."
       }
@@ -32725,11 +34181,11 @@
     },
     {
      "kode": "F5b",
-     "mulai": 216.82,
-     "selesai": 223.17,
+     "mulai": 232.38,
+     "selesai": 238.73,
      "subtitle": [
       {
-       "mulai": 216.97,
+       "mulai": 232.53,
        "id": "\"Cuma orang yang pernah tidur di dalamnya yang bisa lihat. Kamu pernah, Yu. Waktu kecil.\"",
        "en": "\"Only people who've slept inside can see it. You have, Bayu. When you were little.\""
       }
@@ -32737,11 +34193,11 @@
     },
     {
      "kode": "F5c",
-     "mulai": 223.17,
-     "selesai": 229.91,
+     "mulai": 238.73,
+     "selesai": 245.47,
      "subtitle": [
       {
-       "mulai": 223.32,
+       "mulai": 238.88,
        "id": "\"Itu satu-satunya kata yang mereka punya. Artinya, 'Siap?'\"",
        "en": "\"It's the only word they have. It means, 'Ready?'\""
       }
@@ -32749,11 +34205,11 @@
     },
     {
      "kode": "F6",
-     "mulai": 229.91,
-     "selesai": 233.32,
+     "mulai": 245.47,
+     "selesai": 248.88,
      "subtitle": [
       {
-       "mulai": 230.46,
+       "mulai": 246.02,
        "id": "Ia tersenyum, lemah.",
        "en": "He smiled, faintly."
       }
@@ -32761,11 +34217,11 @@
     },
     {
      "kode": "F6b",
-     "mulai": 233.32,
-     "selesai": 239.58,
+     "mulai": 248.88,
+     "selesai": 255.14,
      "subtitle": [
       {
-       "mulai": 233.42,
+       "mulai": 248.98,
        "id": "\"Makanya mereka mengejarmu terus. Cuma kamu yang bisa mereka ajak bicara.\"",
        "en": "\"That's why they kept coming after you. You're the only one they can talk to.\""
       }
@@ -32773,11 +34229,11 @@
     },
     {
      "kode": "F6c",
-     "mulai": 239.58,
-     "selesai": 243.86,
+     "mulai": 255.14,
+     "selesai": 259.42,
      "subtitle": [
       {
-       "mulai": 239.68,
+       "mulai": 255.24,
        "id": "\"Mereka menjagamu dari jauh, lho. Dari kamu masih kecil.\"",
        "en": "\"They've been watching over you, you know. Ever since you were little.\""
       }
@@ -32785,11 +34241,11 @@
     },
     {
      "kode": "F7",
-     "mulai": 243.86,
-     "selesai": 251.0,
+     "mulai": 259.42,
+     "selesai": 266.56,
      "subtitle": [
       {
-       "mulai": 244.11,
+       "mulai": 259.67,
        "id": "Dunia menyebut mereka Kolektor. Raka menyebut mereka Penjaga.",
        "en": "The world called them the Collectors. Raka called them the Keepers."
       }
@@ -32797,23 +34253,83 @@
     },
     {
      "kode": "T1b",
-     "mulai": 251.0,
-     "selesai": 259.05,
+     "mulai": 266.56,
+     "selesai": 274.61,
      "subtitle": [
       {
-       "mulai": 251.15,
+       "mulai": 266.71,
        "id": "Merekalah yang membangunkannya, sesudah malam di akademi itu, dan memberinya kapal untuk memanggil Bayu.",
        "en": "They were the ones who woke him, after that night at the academy, and gave him a ship, so he could call out to Bayu."
       }
      ]
     },
     {
-     "kode": "L5",
-     "mulai": 259.05,
-     "selesai": 263.56,
+     "kode": "V3",
+     "mulai": 274.61,
+     "selesai": 281.25,
      "subtitle": [
       {
-       "mulai": 259.3,
+       "mulai": 274.94,
+       "id": "\"Kamu itu surat, Yu. Waktu kamu ditemukan, ada sebutir damar di tanganmu.\"",
+       "en": "\"You're a letter, Bayu. When you were found, there was a grain of damar in your hand.\""
+      }
+     ]
+    },
+    {
+     "kode": "V4",
+     "mulai": 281.25,
+     "selesai": 287.45,
+     "subtitle": [
+      {
+       "mulai": 281.42,
+       "id": "\"Semuanya ada di situ. Mataharinya. Payungnya. Boleh, nggak.\"",
+       "en": "\"Everything was in it. The sun. The umbrella. 'May we?'\""
+      }
+     ]
+    },
+    {
+     "kode": "V5",
+     "mulai": 287.45,
+     "selesai": 290.75,
+     "subtitle": [
+      {
+       "mulai": 287.64,
+       "id": "\"Empat belas tahun mereka menunggu jawabannya.\"",
+       "en": "\"They waited fourteen years for an answer.\""
+      }
+     ]
+    },
+    {
+     "kode": "W2",
+     "mulai": 290.75,
+     "selesai": 295.65,
+     "subtitle": [
+      {
+       "mulai": 290.99,
+       "id": "Butir itu ada di tangan Direktorat sejak hari pertama.",
+       "en": "The Directorate had held that grain since the very first day."
+      }
+     ]
+    },
+    {
+     "kode": "V6",
+     "mulai": 295.65,
+     "selesai": 298.83,
+     "subtitle": [
+      {
+       "mulai": 295.95,
+       "id": "Tidak ada yang pernah memberi tahu Bayu.",
+       "en": "No one had ever told Bayu."
+      }
+     ]
+    },
+    {
+     "kode": "L5",
+     "mulai": 298.83,
+     "selesai": 303.34,
+     "subtitle": [
+      {
+       "mulai": 299.08,
        "id": "Sesaat sebelum pesawatnya dihantam misil, Dokter Leyla sempat bicara di radio.",
        "en": "Moments before the missile hit her plane, Doctor Leyla had spoken over the radio."
       }
@@ -32821,16 +34337,16 @@
     },
     {
      "kode": "L6",
-     "mulai": 263.56,
-     "selesai": 269.18,
+     "mulai": 303.34,
+     "selesai": 308.96,
      "subtitle": [
       {
-       "mulai": 263.71,
+       "mulai": 303.49,
        "id": "Tentang cincin itu. Sekar memutar rekamannya.",
        "en": "About the ring. Sekar played the recording."
       },
       {
-       "mulai": 267.1,
+       "mulai": 306.88,
        "id": "\"Bu bir soru. Bu bir soru!\"",
        "en": "\"Bu bir soru. Bu bir soru!\""
       }
@@ -32838,11 +34354,11 @@
     },
     {
      "kode": "F8",
-     "mulai": 269.18,
-     "selesai": 274.04,
+     "mulai": 308.96,
+     "selesai": 313.82,
      "subtitle": [
       {
-       "mulai": 269.33,
+       "mulai": 309.11,
        "id": "Waktu itu, alat penerjemah mengartikannya, \"itu masalah\".",
        "en": "That day, the translator had turned it into \"It's a problem.\""
       }
@@ -32850,11 +34366,11 @@
     },
     {
      "kode": "F8b",
-     "mulai": 274.04,
-     "selesai": 276.54,
+     "mulai": 313.82,
+     "selesai": 316.32,
      "subtitle": [
       {
-       "mulai": 274.09,
+       "mulai": 313.87,
        "id": "Kali ini Sekar mematikan alat itu, dan membuka kamus.",
        "en": "This time Sekar switched it off, and opened a dictionary."
       }
@@ -32862,16 +34378,16 @@
     },
     {
      "kode": "F9",
-     "mulai": 276.54,
-     "selesai": 282.49,
+     "mulai": 316.32,
+     "selesai": 322.27,
      "subtitle": [
       {
-       "mulai": 276.59,
+       "mulai": 316.37,
        "id": "Kali ini Sekar mematikan alat itu, dan membuka kamus.",
        "en": "This time Sekar switched it off, and opened a dictionary."
       },
       {
-       "mulai": 279.64,
+       "mulai": 319.42,
        "id": "\"Sorun itu masalah. Soru itu... pertanyaan.\"",
        "en": "\"Sorun means problem. Soru means... question.\""
       }
@@ -32879,11 +34395,11 @@
     },
     {
      "kode": "F9b",
-     "mulai": 282.49,
-     "selesai": 285.81,
+     "mulai": 322.27,
+     "selesai": 325.59,
      "subtitle": [
       {
-       "mulai": 282.54,
+       "mulai": 322.32,
        "id": "\"Sorun itu masalah. Soru itu... pertanyaan.\"",
        "en": "\"Sorun means problem. Soru means... question.\""
       }
@@ -32891,11 +34407,11 @@
     },
     {
      "kode": "F9c",
-     "mulai": 285.81,
-     "selesai": 291.92,
+     "mulai": 325.59,
+     "selesai": 331.7,
      "subtitle": [
       {
-       "mulai": 285.96,
+       "mulai": 325.74,
        "id": "\"'Itu sebuah pertanyaan.' Dia bilang itu sebuah pertanyaan.\"",
        "en": "\"'It's a question.' She was telling us it's a question.\""
       }
@@ -32903,11 +34419,11 @@
     },
     {
      "kode": "L2",
-     "mulai": 291.92,
-     "selesai": 293.57,
+     "mulai": 331.7,
+     "selesai": 333.35,
      "subtitle": [
       {
-       "mulai": 292.27,
+       "mulai": 332.05,
        "id": "Ibu kota. Fjord. Lumbung, dengan belasan cincin.",
        "en": "The capital. The fjord. The Granary, with its dozen rings."
       }
@@ -32915,11 +34431,11 @@
     },
     {
      "kode": "L3",
-     "mulai": 293.57,
-     "selesai": 294.82,
+     "mulai": 333.35,
+     "selesai": 334.6,
      "subtitle": [
       {
-       "mulai": 293.62,
+       "mulai": 333.4,
        "id": "Ibu kota. Fjord. Lumbung, dengan belasan cincin.",
        "en": "The capital. The fjord. The Granary, with its dozen rings."
       }
@@ -32927,16 +34443,16 @@
     },
     {
      "kode": "L4",
-     "mulai": 294.82,
-     "selesai": 303.28,
+     "mulai": 334.6,
+     "selesai": 343.06,
      "subtitle": [
       {
-       "mulai": 294.87,
+       "mulai": 334.65,
        "id": "Ibu kota. Fjord. Lumbung, dengan belasan cincin.",
        "en": "The capital. The fjord. The Granary, with its dozen rings."
       },
       {
-       "mulai": 297.62,
+       "mulai": 337.4,
        "id": "Setiap kali, Bayu menghindar. Dan setiap kali, kapal itu mundur.",
        "en": "Every time, Bayu had dodged. And every time, the ship had drawn back."
       }
@@ -32944,11 +34460,11 @@
     },
     {
      "kode": "G1",
-     "mulai": 303.28,
-     "selesai": 305.69,
+     "mulai": 343.06,
+     "selesai": 345.47,
      "subtitle": [
       {
-       "mulai": 303.83,
+       "mulai": 343.61,
        "id": "\"Aku jawab 'nggak'.\"",
        "en": "\"I said no.\""
       }
@@ -32956,11 +34472,11 @@
     },
     {
      "kode": "G1b",
-     "mulai": 305.69,
-     "selesai": 309.68,
+     "mulai": 345.47,
+     "selesai": 349.46,
      "subtitle": [
       {
-       "mulai": 305.94,
+       "mulai": 345.72,
        "id": "\"Setiap kali mereka tanya, aku jawab 'nggak'.\"",
        "en": "\"Every time they asked, I said no.\""
       }
@@ -32968,11 +34484,11 @@
     },
     {
      "kode": "G2",
-     "mulai": 309.68,
-     "selesai": 312.58,
+     "mulai": 349.46,
+     "selesai": 352.36,
      "subtitle": [
       {
-       "mulai": 310.13,
+       "mulai": 349.91,
        "id": "Raka menggenggam tangannya.",
        "en": "Raka took his hand."
       }
@@ -32980,11 +34496,11 @@
     },
     {
      "kode": "F6d",
-     "mulai": 312.58,
-     "selesai": 316.79,
+     "mulai": 352.36,
+     "selesai": 356.57,
      "subtitle": [
       {
-       "mulai": 312.73,
+       "mulai": 352.51,
        "id": "\"Mereka menghormati itu. Makanya mereka selalu mundur.\"",
        "en": "\"They respected that. It's why they always backed off.\""
       }
@@ -32992,11 +34508,11 @@
     },
     {
      "kode": "F5d",
-     "mulai": 316.79,
-     "selesai": 319.75,
+     "mulai": 356.57,
+     "selesai": 359.53,
      "subtitle": [
       {
-       "mulai": 316.94,
+       "mulai": 356.72,
        "id": "\"Tapi yang lain nggak bisa dengar pertanyaannya.\"",
        "en": "\"But nobody else could hear the question.\""
       }
@@ -33004,23 +34520,71 @@
     },
     {
      "kode": "D8c",
-     "mulai": 319.75,
-     "selesai": 324.72,
+     "mulai": 359.53,
+     "selesai": 364.5,
      "subtitle": [
       {
-       "mulai": 319.9,
+       "mulai": 359.68,
        "id": "\"Mereka kira diam itu artinya iya. Itu salah mereka.\"",
        "en": "\"They thought silence meant yes. That part's on them.\""
       }
      ]
     },
     {
-     "kode": "G3",
-     "mulai": 324.72,
-     "selesai": 329.39,
+     "kode": "V7",
+     "mulai": 364.5,
+     "selesai": 370.75,
      "subtitle": [
       {
-       "mulai": 324.97,
+       "mulai": 364.55,
+       "id": "Cole teringat tiga lingkaran yang dulu ia gambar. Jepang. Kano. Amazon.",
+       "en": "Cole remembered the three circles he had drawn. Japan. Kano. The Amazon."
+      }
+     ]
+    },
+    {
+     "kode": "V8",
+     "mulai": 370.75,
+     "selesai": 374.7,
+     "subtitle": [
+      {
+       "mulai": 370.89,
+       "id": "Raka seperti tahu apa yang ia pikirkan.",
+       "en": "Raka seemed to know what he was thinking."
+      }
+     ]
+    },
+    {
+     "kode": "V9",
+     "mulai": 374.7,
+     "selesai": 378.65,
+     "subtitle": [
+      {
+       "mulai": 374.8,
+       "id": "\"Ayah nggak pernah ganti sandinya. Tanggal lahir Ibu.\"",
+       "en": "\"Dad never changed the code. It's Mom's birthday.\""
+      }
+     ]
+    },
+    {
+     "kode": "W3",
+     "mulai": 378.65,
+     "selesai": 384.18,
+     "subtitle": [
+      {
+       "mulai": 378.94,
+       "id": "\"Aku baca semua perintahnya, biar bisa sampai duluan. Aku cuma mau ngomong.\"",
+       "en": "\"I read all the orders, so I could get there first. I just wanted to talk.\""
+      }
+     ]
+    },
+    {
+     "kode": "G3",
+     "mulai": 384.18,
+     "selesai": 388.85,
+     "subtitle": [
+      {
+       "mulai": 384.43,
        "id": "Cole mundur, sampai punggungnya menabrak dinding.",
        "en": "Cole backed away until he hit the wall."
       }
@@ -33028,11 +34592,11 @@
     },
     {
      "kode": "G3b",
-     "mulai": 329.39,
-     "selesai": 335.14,
+     "mulai": 388.85,
+     "selesai": 394.6,
      "subtitle": [
       {
-       "mulai": 329.54,
+       "mulai": 389.0,
        "id": "\"Lumbung itu. Yang di ngarai. Di dalamnya ada apa?\"",
        "en": "\"The Granary. The one at the canyon. What was in it?\""
       }
@@ -33040,11 +34604,11 @@
     },
     {
      "kode": "G4",
-     "mulai": 335.14,
-     "selesai": 342.9,
+     "mulai": 394.6,
+     "selesai": 402.36,
      "subtitle": [
       {
-       "mulai": 335.29,
+       "mulai": 394.75,
        "id": "Sekar mengeluarkan sebuah sepatu anak dari tasnya, dan menaruhnya di lantai. Cuma sebelah.",
        "en": "Sekar took a child's shoe from her bag, and set it on the floor. Just one."
       }
@@ -33052,11 +34616,11 @@
     },
     {
      "kode": "G5",
-     "mulai": 342.9,
-     "selesai": 347.1,
+     "mulai": 402.36,
+     "selesai": 406.56,
      "subtitle": [
       {
-       "mulai": 343.05,
+       "mulai": 402.51,
        "id": "Raka menutup mata. Ia tidak sanggup berbohong.",
        "en": "Raka closed his eyes. He couldn't bring himself to lie."
       }
@@ -33064,11 +34628,11 @@
     },
     {
      "kode": "G6",
-     "mulai": 347.1,
-     "selesai": 350.95,
+     "mulai": 406.56,
+     "selesai": 410.41,
      "subtitle": [
       {
-       "mulai": 347.15,
+       "mulai": 406.61,
        "id": "\"Empat puluh satu ribu orang.\"",
        "en": "\"Forty-one thousand people.\""
       }
@@ -33076,11 +34640,11 @@
     },
     {
      "kode": "G7",
-     "mulai": 350.95,
-     "selesai": 355.1,
+     "mulai": 410.41,
+     "selesai": 414.56,
      "subtitle": [
       {
-       "mulai": 351.1,
+       "mulai": 410.56,
        "id": "Topi rajut Mateo jatuh dari tangan Cole.",
        "en": "Mateo's knitted cap fell from Cole's hand."
       }
@@ -33088,11 +34652,11 @@
     },
     {
      "kode": "G8",
-     "mulai": 355.1,
-     "selesai": 361.6,
+     "mulai": 414.56,
+     "selesai": 421.06,
      "subtitle": [
       {
-       "mulai": 355.25,
+       "mulai": 414.71,
        "id": "Zainab berjalan keluar. Langkahnya teratur, sampai ke pintu.",
        "en": "Zainab walked out. Her steps were steady, all the way to the door."
       }
@@ -33100,11 +34664,11 @@
     },
     {
      "kode": "G9",
-     "mulai": 361.6,
-     "selesai": 365.42,
+     "mulai": 421.06,
+     "selesai": 424.88,
      "subtitle": [
       {
-       "mulai": 361.85,
+       "mulai": 421.31,
        "id": "Lalu ia berlari.",
        "en": "Then she ran."
       }
@@ -33112,11 +34676,11 @@
     },
     {
      "kode": "J8b",
-     "mulai": 365.42,
-     "selesai": 368.53,
+     "mulai": 424.88,
+     "selesai": 427.99,
      "subtitle": [
       {
-       "mulai": 365.62,
+       "mulai": 425.08,
        "id": "Radio Bayu masih menyala sejak tadi.",
        "en": "Bayu's radio had been on the whole time."
       }
@@ -33124,11 +34688,11 @@
     },
     {
      "kode": "J9",
-     "mulai": 368.53,
-     "selesai": 374.76,
+     "mulai": 427.99,
+     "selesai": 434.22,
      "subtitle": [
       {
-       "mulai": 368.78,
+       "mulai": 428.24,
        "id": "Jauh di atas, di anjungan, Marsekal Adiwangsa mendengar sebuah suara.",
        "en": "Far above, on the bridge, Marshal Adiwangsa heard a voice."
       }
@@ -33136,11 +34700,11 @@
     },
     {
      "kode": "J9b",
-     "mulai": 374.76,
-     "selesai": 377.97,
+     "mulai": 434.22,
+     "selesai": 437.43,
      "subtitle": [
       {
-       "mulai": 374.91,
+       "mulai": 434.37,
        "id": "Suara yang selama ini ia sembunyikan.",
        "en": "A voice he had kept hidden all this while."
       }
@@ -33148,11 +34712,11 @@
     },
     {
      "kode": "JA",
-     "mulai": 377.97,
-     "selesai": 379.98,
+     "mulai": 437.43,
+     "selesai": 439.44,
      "subtitle": [
       {
-       "mulai": 378.07,
+       "mulai": 437.53,
        "id": "Suara anaknya.",
        "en": "His son's."
       }
@@ -33160,11 +34724,11 @@
     },
     {
      "kode": "H1",
-     "mulai": 379.98,
-     "selesai": 383.78,
+     "mulai": 439.44,
+     "selesai": 443.24,
      "subtitle": [
       {
-       "mulai": 380.23,
+       "mulai": 439.69,
        "id": "Bunyi tongkat. Cepat. Tidak beraturan.",
        "en": "The sound of a cane. Fast. Uneven."
       }
@@ -33172,11 +34736,11 @@
     },
     {
      "kode": "H2",
-     "mulai": 383.78,
-     "selesai": 390.84,
+     "mulai": 443.24,
+     "selesai": 450.3,
      "subtitle": [
       {
-       "mulai": 383.93,
+       "mulai": 443.39,
        "id": "Marsekal Adiwangsa di ambang pintu. Ia melihat siapa yang terbaring di sana, dan tongkatnya jatuh.",
        "en": "Marshal Adiwangsa stood in the doorway. He saw who was lying there, and his cane fell."
       }
@@ -33184,16 +34748,16 @@
     },
     {
      "kode": "H3",
-     "mulai": 390.84,
-     "selesai": 396.32,
+     "mulai": 450.3,
+     "selesai": 455.78,
      "subtitle": [
       {
-       "mulai": 390.99,
+       "mulai": 450.45,
        "id": "Bayu berdiri.",
        "en": "Bayu rose to his feet."
       },
       {
-       "mulai": 392.34,
+       "mulai": 451.8,
        "id": "\"Marsekal tahu! Sejak Uyuni Marsekal sudah tahu!\"",
        "en": "\"You knew! You've known since Uyuni!\""
       }
@@ -33201,11 +34765,11 @@
     },
     {
      "kode": "H3b",
-     "mulai": 396.32,
-     "selesai": 401.33,
+     "mulai": 455.78,
+     "selesai": 460.79,
      "subtitle": [
       {
-       "mulai": 396.42,
+       "mulai": 455.88,
        "id": "\"Marsekal suruh aku... 'yang cepat'. Itu ANAK Marsekal!\"",
        "en": "\"You told me to 'make it quick'. That was your SON!\""
       }
@@ -33213,11 +34777,11 @@
     },
     {
      "kode": "K7",
-     "mulai": 401.33,
-     "selesai": 407.33,
+     "mulai": 460.79,
+     "selesai": 466.79,
      "subtitle": [
       {
-       "mulai": 401.58,
+       "mulai": 461.04,
        "id": "Marsekal tidak membela diri. Ia berlutut, di lantai yang basah.",
        "en": "The Marshal did not defend himself. He knelt on the wet floor."
       }
@@ -33225,11 +34789,11 @@
     },
     {
      "kode": "H5",
-     "mulai": 407.33,
-     "selesai": 411.54,
+     "mulai": 466.79,
+     "selesai": 471.0,
      "subtitle": [
       {
-       "mulai": 407.48,
+       "mulai": 466.94,
        "id": "Tangannya terulur, tapi tidak berani menyentuh.",
        "en": "He reached out his hand, but didn't dare to touch."
       }
@@ -33237,11 +34801,11 @@
     },
     {
      "kode": "H6",
-     "mulai": 411.54,
-     "selesai": 414.05,
+     "mulai": 471.0,
+     "selesai": 473.51,
      "subtitle": [
       {
-       "mulai": 411.79,
+       "mulai": 471.25,
        "id": "Mata Raka mencari-cari.",
        "en": "Raka's eyes were searching."
       }
@@ -33249,11 +34813,11 @@
     },
     {
      "kode": "H6b",
-     "mulai": 414.05,
-     "selesai": 420.52,
+     "mulai": 473.51,
+     "selesai": 479.98,
      "subtitle": [
       {
-       "mulai": 414.2,
+       "mulai": 473.66,
        "id": "\"Ayah? Itu Ayah, ya? Gelap banget di sini.\"",
        "en": "\"Dad? Is that you? It's so dark in here.\""
       }
@@ -33261,11 +34825,11 @@
     },
     {
      "kode": "H7",
-     "mulai": 420.52,
-     "selesai": 428.69,
+     "mulai": 479.98,
+     "selesai": 488.15,
      "subtitle": [
       {
-       "mulai": 420.77,
+       "mulai": 480.23,
        "id": "Di atas mereka tergantung satu lampu. Marsekal meraih rantainya.",
        "en": "Above them hung a single lamp. The Marshal reached for its chain."
       }
@@ -33273,11 +34837,11 @@
     },
     {
      "kode": "H7b",
-     "mulai": 428.69,
-     "selesai": 437.68,
+     "mulai": 488.15,
+     "selesai": 497.14,
      "subtitle": [
       {
-       "mulai": 428.84,
+       "mulai": 488.3,
        "id": "Mati. Nyala. Mati. Nyala. Mati. Nyala.",
        "en": "Off. On. Off. On. Off. On."
       }
@@ -33285,11 +34849,11 @@
     },
     {
      "kode": "H8",
-     "mulai": 437.68,
-     "selesai": 442.27,
+     "mulai": 497.14,
+     "selesai": 501.73,
      "subtitle": [
       {
-       "mulai": 437.93,
+       "mulai": 497.39,
        "id": "\"Ayah di sini, Nak. Ayo pulang.\"",
        "en": "\"I'm here, son. Come on home.\""
       }
@@ -33297,11 +34861,11 @@
     },
     {
      "kode": "H9",
-     "mulai": 442.27,
-     "selesai": 447.79,
+     "mulai": 501.73,
+     "selesai": 507.25,
      "subtitle": [
       {
-       "mulai": 442.62,
+       "mulai": 502.08,
        "id": "Raka tersenyum lebar, seperti anak yang dipanggil dari halaman.",
        "en": "Raka smiled wide, like a child being called in from the yard."
       }
@@ -33309,11 +34873,11 @@
     },
     {
      "kode": "I1",
-     "mulai": 447.79,
-     "selesai": 452.62,
+     "mulai": 507.25,
+     "selesai": 512.08,
      "subtitle": [
       {
-       "mulai": 447.94,
+       "mulai": 507.4,
        "id": "Ia menemukan lencana di dada Bayu, dan menepuknya dua kali.",
        "en": "He found the badge on Bayu's chest, and patted it twice."
       }
@@ -33321,11 +34885,11 @@
     },
     {
      "kode": "H9b",
-     "mulai": 452.62,
-     "selesai": 456.62,
+     "mulai": 512.08,
+     "selesai": 516.08,
      "subtitle": [
       {
-       "mulai": 452.67,
+       "mulai": 512.13,
        "id": "\"Pinjamannya... kuperpanjang, ya.\"",
        "en": "\"I'm extending that loan... all right?\""
       }
@@ -33333,11 +34897,11 @@
     },
     {
      "kode": "H6c",
-     "mulai": 456.62,
-     "selesai": 464.03,
+     "mulai": 516.08,
+     "selesai": 523.49,
      "subtitle": [
       {
-       "mulai": 456.77,
+       "mulai": 516.23,
        "id": "\"Tanya mereka, Yu. Kali ini tanya baik-baik. Sampai semuanya dengar.\"",
        "en": "\"Ask them, Bayu. Properly, this time. Until everyone hears it.\""
       }
@@ -33345,11 +34909,11 @@
     },
     {
      "kode": "I2",
-     "mulai": 464.03,
-     "selesai": 466.14,
+     "mulai": 523.49,
+     "selesai": 525.6,
      "subtitle": [
       {
-       "mulai": 464.23,
+       "mulai": 523.69,
        "id": "Tangannya terlepas.",
        "en": "His hand slipped away."
       }
@@ -33357,11 +34921,11 @@
     },
     {
      "kode": "I3",
-     "mulai": 466.14,
-     "selesai": 472.9,
+     "mulai": 525.6,
+     "selesai": 532.36,
      "subtitle": [
       {
-       "mulai": 466.29,
+       "mulai": 525.75,
        "id": "Di geladak, kembang api terakhir meletus. Orang-orang bersorak.",
        "en": "Up on the deck, the last firework burst. People cheered."
       }
@@ -33369,11 +34933,11 @@
     },
     {
      "kode": "I4",
-     "mulai": 472.9,
-     "selesai": 480.04,
+     "mulai": 532.36,
+     "selesai": 539.5,
      "subtitle": [
       {
-       "mulai": 473.45,
+       "mulai": 532.91,
        "id": "Bayu melepas kain merah dari pergelangannya, dan menyambungnya dengan kain di leher Raka.",
        "en": "Bayu untied the red cloth from his wrist, and joined it to the one around Raka's neck."
       }
@@ -33381,11 +34945,11 @@
     },
     {
      "kode": "I5b",
-     "mulai": 480.04,
-     "selesai": 483.02,
+     "mulai": 539.5,
+     "selesai": 542.48,
      "subtitle": [
       {
-       "mulai": 480.19,
+       "mulai": 539.65,
        "id": "Sobekan bertemu sobekan.",
        "en": "Torn edge to torn edge."
       }
@@ -33393,11 +34957,11 @@
     },
     {
      "kode": "I6",
-     "mulai": 483.02,
-     "selesai": 488.83,
+     "mulai": 542.48,
+     "selesai": 548.29,
      "subtitle": [
       {
-       "mulai": 483.17,
+       "mulai": 542.63,
        "id": "Sehelai benangnya tertinggal di pergelangan tangannya. Ia membiarkannya di sana.",
        "en": "A single thread stayed behind on his wrist. He let it be."
       }
@@ -33405,17 +34969,17 @@
     },
     {
      "kode": "I5",
-     "mulai": 488.83,
-     "selesai": 490.43,
+     "mulai": 548.29,
+     "selesai": 549.89,
      "subtitle": []
     },
     {
      "kode": "K8",
-     "mulai": 490.43,
-     "selesai": 493.41,
+     "mulai": 549.89,
+     "selesai": 552.87,
      "subtitle": [
       {
-       "mulai": 490.48,
+       "mulai": 549.94,
        "id": "Lama sekali, tidak ada yang bicara.",
        "en": "For a very long time, no one spoke."
       }
@@ -33423,11 +34987,11 @@
     },
     {
      "kode": "I8",
-     "mulai": 493.41,
-     "selesai": 501.75,
+     "mulai": 552.87,
+     "selesai": 561.21,
      "subtitle": [
       {
-       "mulai": 494.06,
+       "mulai": 553.52,
        "id": "Sekar menghapus wajahnya, lalu menatap layar. Karena harus ada yang melakukannya.",
        "en": "Sekar wiped her face, and turned to the screen. Because someone had to."
       }
@@ -33435,11 +34999,11 @@
     },
     {
      "kode": "T2",
-     "mulai": 501.75,
-     "selesai": 508.18,
+     "mulai": 561.21,
+     "selesai": 567.64,
      "subtitle": [
       {
-       "mulai": 502.0,
+       "mulai": 561.46,
        "id": "Kapal utama itu masih melayang di atas sana. Gelap, tapi utuh.",
        "en": "The main ship was still drifting up there. Dark, but whole."
       }
@@ -33447,11 +35011,11 @@
     },
     {
      "kode": "T2b",
-     "mulai": 508.18,
-     "selesai": 513.26,
+     "mulai": 567.64,
+     "selesai": 572.72,
      "subtitle": [
       {
-       "mulai": 508.33,
+       "mulai": 567.79,
        "id": "Di dalam dindingnya, jutaan orang masih tidur.",
        "en": "Inside its walls, millions of people were still asleep."
       }
@@ -33459,11 +35023,11 @@
     },
     {
      "kode": "I9",
-     "mulai": 513.26,
-     "selesai": 521.21,
+     "mulai": 572.72,
+     "selesai": 580.67,
      "subtitle": [
       {
-       "mulai": 513.61,
+       "mulai": 573.07,
        "id": "\"Sembilan belas hari. Menurut catatan mereka, mataharinya meledak sembilan belas hari lagi.\"",
        "en": "\"Nineteen days. According to their records, the sun goes in nineteen days.\""
       }
@@ -33471,11 +35035,11 @@
     },
     {
      "kode": "I9b",
-     "mulai": 521.21,
-     "selesai": 525.66,
+     "mulai": 580.67,
+     "selesai": 585.12,
      "subtitle": [
       {
-       "mulai": 521.36,
+       "mulai": 580.82,
        "id": "\"Lima teknologi damar di jetmu itu bukan mesin, Yu.\"",
        "en": "\"The five pieces of damar in your jet aren't machines, Bayu.\""
       }
@@ -33483,11 +35047,11 @@
     },
     {
      "kode": "I9c",
-     "mulai": 525.66,
-     "selesai": 529.63,
+     "mulai": 585.12,
+     "selesai": 589.09,
      "subtitle": [
       {
-       "mulai": 525.76,
+       "mulai": 585.22,
        "id": "\"Itu benih. Payungnya bisa ditanam lagi.\"",
        "en": "\"They're seeds. We can grow the umbrella back.\""
       }
@@ -33495,11 +35059,11 @@
     },
     {
      "kode": "IA",
-     "mulai": 529.63,
-     "selesai": 534.8,
+     "mulai": 589.09,
+     "selesai": 594.26,
      "subtitle": [
       {
-       "mulai": 529.88,
+       "mulai": 589.34,
        "id": "Bayu bangkit, dan menarik kacamatanya kembali ke tempatnya.",
        "en": "Bayu got up, and pulled his goggles back into place."
       }
@@ -33507,16 +35071,16 @@
     },
     {
      "kode": "IAb",
-     "mulai": 534.8,
-     "selesai": 545.4,
+     "mulai": 594.26,
+     "selesai": 604.86,
      "subtitle": [
       {
-       "mulai": 534.95,
+       "mulai": 594.41,
        "id": "Mulai malam itu, ia tidak lagi menghitung musuh yang jatuh.",
        "en": "From that night on, he no longer counted the enemies he had brought down."
       },
       {
-       "mulai": 540.35,
+       "mulai": 599.81,
        "id": "Ia menghitung orang yang bisa diselamatkan.",
        "en": "He counted the people he could save."
       }
@@ -33524,6 +35088,118 @@
     }
    ],
    "gambar": [
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-c00.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-c01.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-c02.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-c03.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-c04.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-c05.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-c06.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-c07.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-c10.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-c11.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-c12.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-c13.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-c14.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-c15.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-c16.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-c17.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-c20.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-c21.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-c22.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-c23.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-c24.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-c25.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-c26.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-c27.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-cole.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-D9-L-lengan.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/4.2-halaman-dekat-1.png",
+     "ada": true
+    },
     {
      "berkas": "manga/fase-6/6.0/lapisan/D1-L-bayu.png",
      "ada": true
@@ -34749,6 +36425,106 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-6/6.0/lapisan/V1-L-foto.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/W1-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/W2-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/W3-L-b1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/W3-L-b10.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/W3-L-b11.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/W3-L-b12.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/W3-L-b13.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/W3-L-b14.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/W3-L-b15.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/W3-L-b16.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/W3-L-b17.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/W3-L-b18.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/W3-L-b19.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/W3-L-b2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/W3-L-b20.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/W3-L-b21.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/W3-L-b3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/W3-L-b4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/W3-L-b5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/W3-L-b6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/W3-L-b7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/W3-L-b8.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/W3-L-b9.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/W3-L-latar.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-6/6.0/lapisan/halaman-3d-T1.png",
      "ada": true
     },
@@ -34794,6 +36570,18 @@
     },
     {
      "berkas": "manga/fase-6/6.0/lapisan/halaman-selimut.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/halaman-sisip-1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/halaman-sisip-2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/halaman-sisip-3.png",
      "ada": true
     },
     {
@@ -35278,6 +37066,14 @@
     },
     {
      "berkas": "manga/fase-6/6.0/lapisan/peta-L6-L-latar.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/prolog-panel-12.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.0/lapisan/prolog-peta-12.png",
      "ada": true
     }
    ]
@@ -44613,7 +46409,7 @@
    "audio_lengkap": true,
    "gerak": "manga/fase-6/6.4/gerak-buka.json",
    "waktu_dari_suara": true,
-   "lama": 100.8,
+   "lama": 116.4,
    "catatan": [
     "belum disetujui pemilik game"
    ],
@@ -44782,12 +46578,41 @@
      ]
     },
     {
-     "kode": "D5",
+     "kode": "V1",
      "mulai": 52.28,
-     "selesai": 54.28,
+     "selesai": 61.05,
      "subtitle": [
       {
-       "mulai": 52.53,
+       "mulai": 52.81,
+       "id": "Sekar cepat-cepat melanjutkan.",
+       "en": "Sekar hurried on."
+      },
+      {
+       "mulai": 55.04,
+       "id": "\"Yang memegangnya nggak mati, kok. Nggak tidur juga. Benihnya bikin waktu jadi pelan.\"",
+       "en": "\"Whoever holds it won't die. Won't sleep, either. The seed slows time down.\""
+      }
+     ]
+    },
+    {
+     "kode": "W1",
+     "mulai": 61.05,
+     "selesai": 67.88,
+     "subtitle": [
+      {
+       "mulai": 61.33,
+       "id": "\"Empat ratus tahun bakal terasa kayak satu malam. Satu malam jaga, yang panjang banget.\"",
+       "en": "\"Four hundred years will feel like one night. One very, very long night watch.\""
+      }
+     ]
+    },
+    {
+     "kode": "D5",
+     "mulai": 67.88,
+     "selesai": 69.88,
+     "subtitle": [
+      {
+       "mulai": 68.13,
        "id": "Bayu sudah membuka mulut. Sebuah tangan menutupinya. Tangan Cole.",
        "en": "Bayu had already opened his mouth. A hand covered it. Cole's."
       }
@@ -44795,11 +46620,11 @@
     },
     {
      "kode": "D6",
-     "mulai": 54.28,
-     "selesai": 57.38,
+     "mulai": 69.88,
+     "selesai": 72.98,
      "subtitle": [
       {
-       "mulai": 54.33,
+       "mulai": 69.93,
        "id": "Bayu sudah membuka mulut. Sebuah tangan menutupinya. Tangan Cole.",
        "en": "Bayu had already opened his mouth. A hand covered it. Cole's."
       }
@@ -44807,16 +46632,16 @@
     },
     {
      "kode": "D6b",
-     "mulai": 57.38,
-     "selesai": 61.59,
+     "mulai": 72.98,
+     "selesai": 77.19,
      "subtitle": [
       {
-       "mulai": 57.53,
+       "mulai": 73.13,
        "id": "\"Dia mau bilang 'siap'. Jangan didengarkan.\"",
        "en": "\"He's about to say 'ready'. Don't listen to him.\""
       },
       {
-       "mulai": 60.3,
+       "mulai": 75.9,
        "id": "\"Aku saja.\"",
        "en": "\"I'll go.\""
       }
@@ -44824,11 +46649,11 @@
     },
     {
      "kode": "D7",
-     "mulai": 61.59,
-     "selesai": 63.63,
+     "mulai": 77.19,
+     "selesai": 79.23,
      "subtitle": [
       {
-       "mulai": 61.84,
+       "mulai": 77.44,
        "id": "Bayu melepaskan tangan itu.",
        "en": "Bayu pushed the hand away."
       }
@@ -44836,11 +46661,11 @@
     },
     {
      "kode": "D7b",
-     "mulai": 63.63,
-     "selesai": 67.3,
+     "mulai": 79.23,
+     "selesai": 82.9,
      "subtitle": [
       {
-       "mulai": 63.78,
+       "mulai": 79.38,
        "id": "\"Nggak. Cole, nggak. Aku yang mulai semua ini.\"",
        "en": "\"No. Cole, no. I'm the one who started all this.\""
       }
@@ -44848,11 +46673,11 @@
     },
     {
      "kode": "D8",
-     "mulai": 67.3,
-     "selesai": 75.37,
+     "mulai": 82.9,
+     "selesai": 90.97,
      "subtitle": [
       {
-       "mulai": 67.55,
+       "mulai": 83.15,
        "id": "Cole memegang bahunya. Ia bicara pelan, jelas, tanpa satu kiasan pun.",
        "en": "Cole took him by the shoulders. He spoke slowly, clearly, without a single figure of speech."
       }
@@ -44860,11 +46685,11 @@
     },
     {
      "kode": "D8b",
-     "mulai": 75.37,
-     "selesai": 81.84,
+     "mulai": 90.97,
+     "selesai": 97.44,
      "subtitle": [
       {
-       "mulai": 75.62,
+       "mulai": 91.22,
        "id": "\"Dengar. Ibumu menunggu di dasar laut, sudah seratus tahun.\"",
        "en": "\"Listen to me. Your mother's been waiting at the bottom of the sea for a hundred years.\""
       }
@@ -44872,11 +46697,11 @@
     },
     {
      "kode": "L1",
-     "mulai": 81.84,
-     "selesai": 87.6,
+     "mulai": 97.44,
+     "selesai": 103.2,
      "subtitle": [
       {
-       "mulai": 81.99,
+       "mulai": 97.59,
        "id": "\"Kalau kamu yang naik, waktu dia bangun nanti, tangannya tetap kosong.\"",
        "en": "\"If you go up there, then when she wakes, her arms will still be empty.\""
       }
@@ -44884,11 +46709,11 @@
     },
     {
      "kode": "D8c",
-     "mulai": 87.6,
-     "selesai": 89.17,
+     "mulai": 103.2,
+     "selesai": 104.77,
      "subtitle": [
       {
-       "mulai": 87.75,
+       "mulai": 103.35,
        "id": "\"Paham?\"",
        "en": "\"Do you understand?\""
       }
@@ -44896,11 +46721,11 @@
     },
     {
      "kode": "D9",
-     "mulai": 89.17,
-     "selesai": 93.2,
+     "mulai": 104.77,
+     "selesai": 108.8,
      "subtitle": [
       {
-       "mulai": 89.42,
+       "mulai": 105.02,
        "id": "Bayu mau bilang tidak. Ia melihat ke bawah.",
        "en": "Bayu wanted to say no. He looked down."
       }
@@ -44908,11 +46733,11 @@
     },
     {
      "kode": "D9b",
-     "mulai": 93.2,
-     "selesai": 96.1,
+     "mulai": 108.8,
+     "selesai": 111.7,
      "subtitle": [
       {
-       "mulai": 93.35,
+       "mulai": 108.95,
        "id": "\"...Paham. Beneran paham.\"",
        "en": "\"...I understand. I really do.\""
       }
@@ -44920,8 +46745,8 @@
     },
     {
      "kode": "DA",
-     "mulai": 96.1,
-     "selesai": 100.8,
+     "mulai": 111.7,
+     "selesai": 116.4,
      "subtitle": []
     }
    ],
@@ -45115,6 +46940,166 @@
      "ada": true
     },
     {
+     "berkas": "manga/fase-6/6.4/lapisan/V1-L-lingkar0.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/V1-L-lingkar1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/V1-L-lingkar2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/V1-L-lingkar3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/V1-L-lingkar4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/V1-L-lingkar5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/V1-L-lingkar6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/V1-L-lingkar7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/V1-L-lingkar8.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/V1-L-lingkar9.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b1.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b10.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b11.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b12.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b13.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b14.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b15.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b16.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b17.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b18.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b19.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b2.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b20.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b21.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b22.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b23.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b24.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b25.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b26.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b27.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b28.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b29.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b3.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b4.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b5.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b6.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b7.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b8.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-b9.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/W1-L-latar.png",
+     "ada": true
+    },
+    {
      "berkas": "manga/fase-6/6.4/lapisan/halaman-3d-T1.png",
      "ada": true
     },
@@ -45136,6 +47121,10 @@
     },
     {
      "berkas": "manga/fase-6/6.4/lapisan/halaman-ibu.png",
+     "ada": true
+    },
+    {
+     "berkas": "manga/fase-6/6.4/lapisan/halaman-sisip-1.png",
      "ada": true
     },
     {

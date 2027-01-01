@@ -1,0 +1,257 @@
+{
+ "potongan": [
+  {
+   "berkas": "pembuka-p01",
+   "cutscene": "pembuka",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Padang garam",
+   "emosi": "luas, hening",
+   "gaya": "Vast and still, the silence before a duel. Spare and steady, never sleepy. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Salar de Uyuni. Padang garam, berlapis air tipis. <short pause> Langit di atas. Langit di bawah. <short pause> Di tengahnya, satu jet kecil. Bayu, sendirian.",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 12,
+   "baris": [
+    {
+     "id": "Salar de Uyuni. Padang garam, berlapis air tipis.",
+     "en": "Salar de Uyuni. A plain of salt, under a thin sheet of water."
+    },
+    {
+     "id": "Langit di atas. Langit di bawah.",
+     "en": "Sky above. Sky below."
+    },
+    {
+     "id": "Di tengahnya, satu jet kecil. Bayu, sendirian.",
+     "en": "And between them, one small jet. Bayu, alone."
+    }
+   ]
+  },
+  {
+   "berkas": "pembuka-p02",
+   "cutscene": "pembuka",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Ia datang sendirian",
+   "emosi": "mengetat",
+   "gaya": "Taut and low. The first quoted line is firm and worried, the second calm, almost drawn in. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Di cakrawala muncul satu titik. Kapal ramping yang mereka temui di Amazon. Yang terbangnya persis seperti Bayu. <short pause> Mereka menyebutnya Cermin. <short pause> Suara Zainab masuk di radio. <short pause> \"Karam, tunggu kami. Jangan pergi sendirian.\" <short pause> \"Dia juga sendirian, Kapten. Kayaknya memang sengaja.\"",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 22,
+   "baris": [
+    {
+     "id": "Di cakrawala muncul satu titik. Kapal ramping yang mereka temui di Amazon.",
+     "en": "On the horizon, a single point appeared. The slender ship they had met in the Amazon."
+    },
+    {
+     "id": "Yang terbangnya persis seperti Bayu.",
+     "en": "The one that flew exactly like Bayu."
+    },
+    {
+     "id": "Mereka menyebutnya Cermin.",
+     "en": "They called it the Mirror."
+    },
+    {
+     "id": "Suara Zainab masuk di radio.",
+     "en": "Zainab's voice came over the radio."
+    },
+    {
+     "id": "\"Karam, tunggu kami. Jangan pergi sendirian.\"",
+     "en": "\"Karam, wait for us. Don't go alone.\""
+    },
+    {
+     "id": "\"Dia juga sendirian, Kapten. Kayaknya memang sengaja.\"",
+     "en": "\"It's alone too, Captain. I think it's on purpose.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p01",
+   "cutscene": "penutup",
+   "panel": [
+    "B1"
+   ],
+   "judul": "Tidak menembak",
+   "emosi": "tegang, lalu heran",
+   "gaya": "Quick and tense, then baffled. The last three words are slow and equally weighted. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Bayu sudah kehabisan misil. Dan Cermin tepat di atasnya. Kokpit berhadapan dengan kokpit. <short pause> Di leher pilotnya, ada sepotong kain. Merah. Kusam. <short pause> Ia tidak menembak. <short pause> Ia pergi, sambil menggoyangkan sayapnya. Kiri. Kanan. Kiri.",
+   "jeda_sesudah": 0.8,
+   "kira_kira_detik": 19,
+   "baris": [
+    {
+     "id": "Bayu sudah kehabisan misil. Dan Cermin tepat di atasnya. Kokpit berhadapan dengan kokpit.",
+     "en": "Bayu was out of missiles. And the Mirror was right above him. Cockpit facing cockpit."
+    },
+    {
+     "id": "Di leher pilotnya, ada sepotong kain. Merah. Kusam.",
+     "en": "Around the pilot's neck was a strip of cloth. Red. Faded."
+    },
+    {
+     "id": "Ia tidak menembak.",
+     "en": "It didn't fire."
+    },
+    {
+     "id": "Ia pergi, sambil menggoyangkan sayapnya. Kiri. Kanan. Kiri.",
+     "en": "It flew away, rocking its wings. Left. Right. Left."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p01b",
+   "bagian": "1b",
+   "cutscene": "penutup",
+   "panel": [
+    "B1b"
+   ],
+   "judul": "Goresan",
+   "emosi": "heran sedikit",
+   "gaya": "Plain observation, a little puzzled. Do not hint at anything. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Di garam, ujung sayap kapal itu meninggalkan goresan. Panjang-panjang. Ke segala arah. <short pause> Dari tempat Bayu terbang, itu cuma garis.",
+   "jeda_sesudah": 1.0,
+   "kira_kira_detik": 11,
+   "baris": [
+    {
+     "id": "Di garam, ujung sayap kapal itu meninggalkan goresan. Panjang-panjang. Ke segala arah.",
+     "en": "On the salt, the tip of its wing had left long scratches, running every which way."
+    },
+    {
+     "id": "Dari tempat Bayu terbang, itu cuma garis.",
+     "en": "From where Bayu was flying, they were only lines."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p02",
+   "cutscene": "penutup",
+   "panel": [
+    "B2"
+   ],
+   "judul": "Tiga kali",
+   "emosi": "memohon dipercaya",
+   "gaya": "Restless and desperate, words tumbling. The later quoted line is unbearably kind and soft. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Di Meridian, Bayu mondar-mandir di depan skuadronnya. Tangannya tidak bisa diam. <short pause> \"Tiga kali! Cuma aku dan Raka yang tahu itu! Dan kainnya, aku lihat sendiri kainnya!\" <short pause> Mateo memegang kedua bahunya. <short pause> \"Saudaraku... aku juga melihat ayahku di setiap kondor.\" <short pause> Bayu melihat ke arah Cole. Cole memalingkan muka.",
+   "jeda_sesudah": 1.3,
+   "kira_kira_detik": 28,
+   "baris": [
+    {
+     "id": "Di Meridian, Bayu mondar-mandir di depan skuadronnya. Tangannya tidak bisa diam.",
+     "en": "On the Meridian, Bayu paced in front of his squadron. His hands wouldn't stay still."
+    },
+    {
+     "id": "\"Tiga kali! Cuma aku dan Raka yang tahu itu! Dan kainnya, aku lihat sendiri kainnya!\"",
+     "en": "\"Three times! Only Raka and I know that! And the cloth, I saw the cloth myself!\""
+    },
+    {
+     "id": "Mateo memegang kedua bahunya.",
+     "en": "Mateo took him by both shoulders."
+    },
+    {
+     "id": "\"Saudaraku... aku juga melihat ayahku di setiap kondor.\"",
+     "en": "\"Brother... I see my father in every condor, too.\""
+    },
+    {
+     "id": "Bayu melihat ke arah Cole. Cole memalingkan muka.",
+     "en": "Bayu looked at Cole. Cole turned his face away."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p03",
+   "cutscene": "penutup",
+   "panel": [
+    "B3"
+   ],
+   "judul": "Lampu meja",
+   "emosi": "nyaris tanpa emosi",
+   "gaya": "Dark, silent and precise, almost no emotion. The final five words come evenly, one by one, like a light switch. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Di ruangan lain, dalam gelap, Marsekal Adiwangsa menonton rekaman duel itu. Sendirian. <short pause> Kiri. Kanan. Kiri. <short pause> Ia memutarnya lagi. <long pause> Tangannya bergerak ke sakelar lampu meja. <short pause> Nyala. Mati. Nyala. Mati. Nyala.",
+   "jeda_sesudah": 1.1,
+   "kira_kira_detik": 18,
+   "baris": [
+    {
+     "id": "Di ruangan lain, dalam gelap, Marsekal Adiwangsa menonton rekaman duel itu.",
+     "en": "In another room, in the dark, Marshal Adiwangsa watched the recording of the duel."
+    },
+    {
+     "id": "Sendirian.",
+     "en": "Alone."
+    },
+    {
+     "id": "Kiri. Kanan. Kiri.",
+     "en": "Left. Right. Left."
+    },
+    {
+     "id": "Ia memutarnya lagi.",
+     "en": "He played it again."
+    },
+    {
+     "id": "Tangannya bergerak ke sakelar lampu meja.",
+     "en": "His hand moved to the switch of the desk lamp."
+    },
+    {
+     "id": "Nyala. Mati. Nyala. Mati. Nyala.",
+     "en": "On. Off. On. Off. On."
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p04",
+   "cutscene": "penutup",
+   "panel": [
+    "B4"
+   ],
+   "judul": "Tidak ada, Direktur",
+   "emosi": "runtuh, lalu sopan",
+   "gaya": "A quiet collapse, then control again. The quoted lines are two polite people lying to each other. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Wajahnya runtuh, tanpa suara. <long pause> Lalu terdengar ketukan di pintu. Ia menghapus wajahnya, memakai topinya, dan berdiri tegak. <short pause> \"Ada yang perlu saya ketahui, Marsekal?\" <short pause> \"Tidak ada, Direktur. Cuma pilot musuh yang pandai.\"",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 19,
+   "baris": [
+    {
+     "id": "Wajahnya runtuh, tanpa suara.",
+     "en": "His face crumbled, without a sound."
+    },
+    {
+     "id": "Lalu terdengar ketukan di pintu. Ia menghapus wajahnya, memakai topinya, dan berdiri tegak.",
+     "en": "Then came a knock at the door. He wiped his face, put on his cap, and stood up straight."
+    },
+    {
+     "id": "\"Ada yang perlu saya ketahui, Marsekal?\"",
+     "en": "\"Anything I should know, Marshal?\""
+    },
+    {
+     "id": "\"Tidak ada, Direktur. Cuma pilot musuh yang pandai.\"",
+     "en": "\"Nothing, Director. Just a skilled enemy pilot.\""
+    }
+   ]
+  },
+  {
+   "berkas": "penutup-p05",
+   "cutscene": "penutup",
+   "panel": [
+    "B5"
+   ],
+   "judul": "Rahasia",
+   "emosi": "dingin",
+   "gaya": "Cold, quiet and exact. Weight on the last two words. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Solheim pergi. <short pause> Marsekal mengambil cap merah, dan menekannya di atas map rekaman itu. Rahasia. <long pause> Tangannya tetap di sana. Terlalu lama.",
+   "jeda_sesudah": 0,
+   "kira_kira_detik": 12,
+   "baris": [
+    {
+     "id": "Solheim pergi.",
+     "en": "Solheim left."
+    },
+    {
+     "id": "Marsekal mengambil cap merah, dan menekannya di atas map rekaman itu. Rahasia.",
+     "en": "The Marshal took a red stamp, and pressed it onto the file. Classified."
+    },
+    {
+     "id": "Tangannya tetap di sana. Terlalu lama.",
+     "en": "His hand stayed there. Too long."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,403 @@
+{
+ "pembuka": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 15.39
+   },
+   {
+    "kode": "B2",
+    "mulai": 16.09,
+    "selesai": 35.24
+   },
+   {
+    "kode": "B3",
+    "mulai": 35.94,
+    "selesai": 57.49
+   },
+   {
+    "kode": "B4",
+    "mulai": 58.39,
+    "selesai": 79.79
+   },
+   {
+    "kode": "B5",
+    "mulai": 80.29,
+    "selesai": 94.63
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.0,
+    "selesai": 3.46,
+    "id": "Penjara militer, di tengah gurun Australia.",
+    "en": "A military prison, deep in the Australian desert."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 4.4,
+    "selesai": 8.48,
+    "id": "Mereka mengambil lencananya, fotonya, dan kain merahnya.",
+    "en": "They took his badge, his photo, and his red cloth."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 9.4,
+    "selesai": 15.36,
+    "id": "Topi dan kacamatanya tidak. Bayu memegangnya dengan dua tangan, dan sipir itu tidak tega.",
+    "en": "Not the hat and goggles. Bayu held on with both hands, and the guard didn't have the heart."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 16.09,
+    "selesai": 22.68,
+    "id": "Bunyi kunci. Yang masuk bukan sipir. Sekar, dengan seragam dapur yang kebesaran, membawa nampan.",
+    "en": "The sound of a key. It wasn't the guard. It was Sekar, in a kitchen uniform much too big for her."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 23.36,
+    "selesai": 24.72,
+    "id": "Di bawah tutupnya bukan makanan.",
+    "en": "She was carrying a tray. Under the lid, there was no food."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 25.24,
+    "selesai": 28.16,
+    "id": "Foto, lencana, dan kain merah.",
+    "en": "The photo, the badge, and the red cloth."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 29.14,
+    "selesai": 32.82,
+    "id": "\"Jangan banyak tanya. Pakai ini, terus jalan yang biasa saja.\"",
+    "en": "\"Don't ask questions. Put these on, and walk normally.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 33.61,
+    "selesai": 34.69,
+    "id": "\"Jangan kelihatan kayak orang kabur.\"",
+    "en": "\"Try not to look like someone who's escaping.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 36.18,
+    "selesai": 40.49,
+    "id": "Bayu menerima foto itu. Tapi ia tidak langsung berdiri.",
+    "en": "Bayu took the photo. But he didn't get up right away."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 41.2,
+    "selesai": 43.25,
+    "id": "\"Kenapa kamu nggak bilang soal gambar itu, Kar?\"",
+    "en": "\"Why didn't you tell me about that drawing, Sekar?\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 44.07,
+    "selesai": 46.1,
+    "id": "Nampan itu turun, pelan-pelan.",
+    "en": "The tray came down, slowly."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 47.07,
+    "selesai": 54.07,
+    "id": "\"Raka yang minta. Terus Raka nggak ada, dan aku takut kalau kubilang, kamu bakal pergi sendirian.\"",
+    "en": "\"Raka asked me not to. Then Raka was gone, and I was afraid that if I told you, you'd go off alone.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 54.84,
+    "selesai": 57.34,
+    "id": "\"Kamu kan memang begitu orangnya. Maaf, ya.\"",
+    "en": "\"Because that's exactly what you'd do. I'm sorry.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 58.39,
+    "selesai": 64.17,
+    "id": "Bayu mengikat kain merah itu dengan giginya. Lalu mengulurkan tangan, supaya ditarik berdiri.",
+    "en": "Bayu tied the red cloth with his teeth. Then he held out a hand, to be pulled up."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 64.98,
+    "selesai": 67.94,
+    "id": "Koridor. Belokan. Pintu besi terakhir.",
+    "en": "A corridor. A corner. The last iron door."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 68.82,
+    "selesai": 73.78,
+    "id": "Seharusnya terkunci. Tapi pintunya diganjal, dengan sebatang tusuk gigi.",
+    "en": "It should have been locked. But something was holding it open. A toothpick."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 74.55,
+    "selesai": 75.59,
+    "id": "\"Ini bukan kerjaanku.\"",
+    "en": "\"This wasn't me.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 76.3,
+    "selesai": 79.73,
+    "id": "Bayu mengambil tusuk gigi itu, dan menyimpannya di saku.",
+    "en": "Bayu took the toothpick, and slipped it into his pocket."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 80.49,
+    "selesai": 83.5,
+    "id": "Di ujung lapangan ada hanggar sekolah terbang.",
+    "en": "At the end of the field stood a flying school's hangar."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 84.4,
+    "selesai": 89.46,
+    "id": "Di dalamnya, sebuah pesawat latih kecil. Catnya mengelupas.",
+    "en": "Inside was a little training plane. Its paint was peeling."
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 90.8,
+    "selesai": 92.45,
+    "id": "\"Halo, sepupunya Pipit.\"",
+    "en": "\"Hello, cousin of Pipit.\""
+   },
+   {
+    "panel": [
+     "B5"
+    ],
+    "mulai": 93.25,
+    "selesai": 94.61,
+    "id": "Lalu sirene berbunyi!",
+    "en": "Then the siren went off!"
+   }
+  ],
+  "alat": []
+ },
+ "penutup": {
+  "panel": [
+   {
+    "kode": "B1",
+    "mulai": 0.0,
+    "selesai": 26.06
+   },
+   {
+    "kode": "B2",
+    "mulai": 26.76,
+    "selesai": 47.05
+   },
+   {
+    "kode": "B3",
+    "mulai": 47.65,
+    "selesai": 61.05
+   },
+   {
+    "kode": "B4",
+    "mulai": 61.75,
+    "selesai": 77.92
+   }
+  ],
+  "baris": [
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 0.35,
+    "selesai": 7.02,
+    "id": "Cole, Mateo, dan Zainab dikirim mengejar mereka. Ketiganya membiarkan mereka lolos.",
+    "en": "Cole, Mateo, and Zainab had been sent after them. All three let them get away."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 8.76,
+    "selesai": 13.78,
+    "id": "Subuh, di sebuah pantai kosong. Sekar menyebar isi tasnya di atas jaket.",
+    "en": "Daybreak, on an empty beach. Sekar spread the contents of her bag on a jacket."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 15.26,
+    "selesai": 21.0,
+    "id": "Sepatu anak, cuma sebelah. Kepingan inti dari Norwegia, masih menyala.",
+    "en": "A child's shoe, just one. A piece of core from Norway, still glowing."
+   },
+   {
+    "panel": [
+     "B1"
+    ],
+    "mulai": 21.85,
+    "selesai": 26.01,
+    "id": "Dan selembar kertas gosong, dari koper Dokter Leyla.",
+    "en": "And a scorched sheet of paper, from Doctor Leyla's suitcase."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 26.76,
+    "selesai": 29.21,
+    "id": "Sekar mendekatkan kertas itu ke cahaya.",
+    "en": "Sekar held the paper up to the light."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 30.12,
+    "selesai": 35.99,
+    "id": "\"'Usulan pemakaian senjata Fajar. Sasaran: Andes.'\"",
+    "en": "\"'Proposal for use of the Dawn weapon. Target: the Andes.'\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 36.61,
+    "selesai": 39.43,
+    "id": "\"Tanggalnya... Yu, ini besok.\"",
+    "en": "\"The date... Bayu, it's tomorrow.\""
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 40.32,
+    "selesai": 41.31,
+    "id": "Bayu sudah berdiri.",
+    "en": "Bayu was already on his feet."
+   },
+   {
+    "panel": [
+     "B2"
+    ],
+    "mulai": 42.41,
+    "selesai": 46.94,
+    "id": "\"Skuadron kita dikirim ke Andes. Mateo bilang mau pulang ke rumah ibunya.\"",
+    "en": "\"They're sending our squadron to the Andes. Mateo said he was going home to see his mother.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 47.8,
+    "selesai": 49.13,
+    "id": "Sekar memegang lengannya.",
+    "en": "Sekar caught his arm."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 49.85,
+    "selesai": 52.36,
+    "id": "\"Kalau kita ke sana, mereka bakal menangkapmu lagi.\"",
+    "en": "\"If we go there, they'll arrest you again.\""
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 53.54,
+    "selesai": 57.95,
+    "id": "Bayu melihat dirinya di kaca kokpit. Topi tua, di pesawat tua.",
+    "en": "Bayu saw himself in the cockpit glass. An old hat, in an old plane."
+   },
+   {
+    "panel": [
+     "B3"
+    ],
+    "mulai": 58.92,
+    "selesai": 61.03,
+    "id": "\"Ya sudah. Siap gugur lagi.\"",
+    "en": "\"Oh well. Ready to fail again.\""
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 61.75,
+    "selesai": 65.85,
+    "id": "Pesawat tua itu tidak akan sanggup menyeberangi samudra.",
+    "en": "That old plane could never make it across an ocean."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 66.88,
+    "selesai": 72.97,
+    "id": "Sekar menatap kepingan inti itu. Lalu mesin pesawatnya. Lalu kepingan itu lagi.",
+    "en": "Sekar looked at the piece of core. Then at the plane's engine. Then at the core again."
+   },
+   {
+    "panel": [
+     "B4"
+    ],
+    "mulai": 74.28,
+    "selesai": 77.88,
+    "id": "\"Oke. Jangan bilang siapa-siapa aku pernah melakukan ini.\"",
+    "en": "\"Okay. Never tell anyone I did this.\""
+   }
+  ],
+  "alat": []
+ }
+}

@@ -42,6 +42,39 @@
    "kira_kira_detik": 24
   },
   {
+   "berkas": "penutup-p01b",
+   "bagian": "1b",
+   "cutscene": "penutup",
+   "panel": [
+    "B1b"
+   ],
+   "judul": "Sebesar kelereng",
+   "emosi": "dingin, satu hal ganjil",
+   "gaya": "Clinical, almost bored. One odd fact in a thick folder. The last sentence is a little colder. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+   "teks": "Di halaman pertamanya tertempel selembar foto. Sebutir benda bening, warnanya seperti madu, sebesar kelereng. <short pause> Di bawahnya tertulis, \"digenggam anak itu waktu ditemukan.\" <long pause> Bayu tidak melihatnya.",
+   "jeda_sesudah": 0.9,
+   "kira_kira_detik": 15,
+   "baris": [
+    {
+     "id": "Di halaman pertamanya tertempel selembar foto.",
+     "en": "On its first page was a photograph."
+    },
+    {
+     "id": "Sebutir benda bening, warnanya seperti madu, sebesar kelereng.",
+     "en": "Something small and clear, the color of honey, no bigger than a marble."
+    },
+    {
+     "id": "Di bawahnya tertulis, \"digenggam anak itu waktu ditemukan.\"",
+     "en": "Below it, someone had written, \"found in the child's hand.\""
+    },
+    {
+     "id": "Bayu tidak melihatnya.",
+     "en": "Bayu didn't see it."
+    }
+   ],
+   "sesudah": "penutup-p01_L2P3-L2P6"
+  },
+  {
    "berkas": "penutup-p02_L2P7-L3P3",
    "cutscene": "penutup",
    "panel": [

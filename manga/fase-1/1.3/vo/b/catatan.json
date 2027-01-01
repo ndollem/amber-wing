@@ -53,5 +53,16 @@
   "usd": 0.003293,
   "rekaman_ke": 1,
   "usd_semua_rekaman": 0.003293
+ },
+ "penutup-p01b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Clinical, almost bored. One odd fact in a thick folder. The last sentence is a little colder. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di halaman pertamanya tertempel selembar foto. Sebutir benda bening, warnanya seperti madu, sebesar kelereng. <short pause> Di bawahnya tertulis, \"digenggam anak itu waktu ditemukan.\" <long pause> Bayu tidak melihatnya.",
+  "token_masuk": 59,
+  "token_audio": 408,
+  "usd": 0.004955,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.004955
  }
 }

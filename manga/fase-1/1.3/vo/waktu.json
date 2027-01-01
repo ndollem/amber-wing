@@ -36,14 +36,21 @@
   },
   {
    "panel": [
+    "B1b"
+   ],
+   "mulai": 28.27,
+   "selesai": 44.56
+  },
+  {
+   "panel": [
     "L2P7",
     "L2P8",
     "L3P1",
     "L3P2",
     "L3P3"
    ],
-   "mulai": 28.27,
-   "selesai": 57.52
+   "mulai": 45.46,
+   "selesai": 74.71
   },
   {
    "panel": [
@@ -53,8 +60,8 @@
     "L3P7",
     "L3P8"
    ],
-   "mulai": 57.97,
-   "selesai": 79.62
+   "mulai": 75.16,
+   "selesai": 96.81
   }
  ]
 }

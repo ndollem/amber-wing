@@ -1,0 +1,25 @@
+{
+ "persimpangan": [
+  {
+   "panel": [
+    "B1"
+   ],
+   "mulai": 0.0,
+   "selesai": 20.95
+  },
+  {
+   "panel": [
+    "B2"
+   ],
+   "mulai": 22.15,
+   "selesai": 34.48
+  },
+  {
+   "panel": [
+    "B3"
+   ],
+   "mulai": 35.48,
+   "selesai": 57.43
+  }
+ ]
+}

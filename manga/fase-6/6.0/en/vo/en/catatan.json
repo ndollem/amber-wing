@@ -317,5 +317,38 @@
   "usd": 0.002096,
   "rekaman_ke": 1,
   "usd_semua_rekaman": 0.002096
+ },
+ "pembuka-p05c": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Curious, then struck still. Read the words slowly, as if spelling them out. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "In the Uyuni file there was one more photograph. The salt flat, taken from very high up. <short pause> Those scratches were letters. <long pause> Karam. This is Raka.",
+  "token_masuk": 45,
+  "token_audio": 452,
+  "usd": 0.005469,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.005469
+ },
+ "pembuka-p09c": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Raka explains it with wonder, not accusation. The narrator's two sentences are flat and unforgiving. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "\"You're a letter, Bayu. When you were found, there was a grain of damar in your hand.\" <short pause> \"Everything was in it. The sun. The umbrella. 'May we?'\" <short pause> \"They waited fourteen years for an answer.\" <long pause> The Directorate had held that grain since the very first day. <short pause> No one had ever told Bayu.",
+  "token_masuk": 89,
+  "token_audio": 479,
+  "usd": 0.005837,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.005837
+ },
+ "pembuka-p12b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Cole's memory first, quick. Raka is almost embarrassed, like a boy caught reading his father's mail. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Cole remembered the three circles he had drawn. Japan. Kano. The Amazon. <short pause> Raka seemed to know what he was thinking. <short pause> \"Dad never changed the code. It's Mom's birthday.\" <short pause> \"I read all the orders, so I could get there first. I just wanted to talk.\"",
+  "token_masuk": 74,
+  "token_audio": 385,
+  "usd": 0.004694,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.004694
  }
 }

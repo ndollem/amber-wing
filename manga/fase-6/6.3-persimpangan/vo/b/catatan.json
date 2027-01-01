@@ -1,0 +1,35 @@
+{
+ "persimpangan-p01": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Hushed and slightly uncanny, then patient. The last sentence is a promise kept. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Keesokan paginya, para Penjaga keluar dari laut. Tanpa kapal. Tanpa senjata. <short pause> Di setiap persimpangan jalan, mereka berdiri, dengan telapak tangan terbuka. Dan menunggu. <long pause> Kali ini, diam bukan berarti ya.",
+  "token_masuk": 58,
+  "token_audio": 524,
+  "usd": 0.006346,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.006346
+ },
+ "persimpangan-p02": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Simple and practical, like explaining a game to children. A little smile. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Tapi orang-orang tidak bisa melihat cincinnya. <short pause> Jadi Bayu menggambarnya di jalan, dengan kapur. <short pause> Masuk ke dalam, artinya ya. Tetap di luar, artinya tidak.",
+  "token_masuk": 49,
+  "token_audio": 309,
+  "usd": 0.003757,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.003757
+ },
+ "persimpangan-p03": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Warm and slow, picture after picture. Equal respect at the closed door. End like switching on a night light. Never drowsy. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Di seluruh dunia, orang mulai menggambar lingkaran mereka sendiri. Satu keluarga, satu lingkaran. <short pause> Di depan rumah yang menjawab tidak, para Penjaga menunduk, lalu berjalan terus. <long pause> Dan kota demi kota menyala keemasan. Pelan. Seperti lampu tidur.",
+  "token_masuk": 63,
+  "token_audio": 550,
+  "usd": 0.006663,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.006663
+ }
+}

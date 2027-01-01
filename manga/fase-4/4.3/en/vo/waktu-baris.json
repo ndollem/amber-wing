@@ -111,24 +111,29 @@
     "selesai": 19.91
    },
    {
-    "kode": "B2",
+    "kode": "B1b",
     "mulai": 20.71,
-    "selesai": 41.92
+    "selesai": 31.82
+   },
+   {
+    "kode": "B2",
+    "mulai": 32.82,
+    "selesai": 54.03
    },
    {
     "kode": "B3",
-    "mulai": 43.22,
-    "selesai": 67.72
+    "mulai": 55.33,
+    "selesai": 79.83
    },
    {
     "kode": "B4",
-    "mulai": 68.82,
-    "selesai": 90.46
+    "mulai": 80.93,
+    "selesai": 102.57
    },
    {
     "kode": "B5",
-    "mulai": 91.36,
-    "selesai": 102.4
+    "mulai": 103.47,
+    "selesai": 114.51
    }
   ],
   "baris": [
@@ -170,10 +175,28 @@
    },
    {
     "panel": [
+     "B1b"
+    ],
+    "mulai": 20.93,
+    "selesai": 27.28,
+    "id": "Di garam, ujung sayap kapal itu meninggalkan goresan. Panjang-panjang. Ke segala arah.",
+    "en": "On the salt, the tip of its wing had left long scratches, running every which way."
+   },
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 28.39,
+    "selesai": 31.78,
+    "id": "Dari tempat Bayu terbang, itu cuma garis.",
+    "en": "From where Bayu was flying, they were only lines."
+   },
+   {
+    "panel": [
      "B2"
     ],
-    "mulai": 20.71,
-    "selesai": 25.38,
+    "mulai": 32.82,
+    "selesai": 37.49,
     "id": "Di Meridian, Bayu mondar-mandir di depan skuadronnya. Tangannya tidak bisa diam.",
     "en": "On the Meridian, Bayu paced in front of his squadron. His hands wouldn't stay still."
    },
@@ -181,8 +204,8 @@
     "panel": [
      "B2"
     ],
-    "mulai": 25.66,
-    "selesai": 31.54,
+    "mulai": 37.77,
+    "selesai": 43.65,
     "id": "\"Tiga kali! Cuma aku dan Raka yang tahu itu! Dan kainnya, aku lihat sendiri kainnya!\"",
     "en": "\"Three times! Only Raka and I know that! And the cloth, I saw the cloth myself!\""
    },
@@ -190,8 +213,8 @@
     "panel": [
      "B2"
     ],
-    "mulai": 32.19,
-    "selesai": 33.92,
+    "mulai": 44.3,
+    "selesai": 46.03,
     "id": "Mateo memegang kedua bahunya.",
     "en": "Mateo took him by both shoulders."
    },
@@ -199,8 +222,8 @@
     "panel": [
      "B2"
     ],
-    "mulai": 34.79,
-    "selesai": 37.81,
+    "mulai": 46.9,
+    "selesai": 49.92,
     "id": "\"Saudaraku... aku juga melihat ayahku di setiap kondor.\"",
     "en": "\"Brother... I see my father in every condor, too.\""
    },
@@ -208,8 +231,8 @@
     "panel": [
      "B2"
     ],
-    "mulai": 38.88,
-    "selesai": 41.9,
+    "mulai": 50.99,
+    "selesai": 54.01,
     "id": "Bayu melihat ke arah Cole. Cole memalingkan muka.",
     "en": "Bayu looked at Cole. Cole turned his face away."
    },
@@ -217,8 +240,8 @@
     "panel": [
      "B3"
     ],
-    "mulai": 43.49,
-    "selesai": 50.22,
+    "mulai": 55.6,
+    "selesai": 62.33,
     "id": "Di ruangan lain, dalam gelap, Marsekal Adiwangsa menonton rekaman duel itu.",
     "en": "In another room, in the dark, Marshal Adiwangsa watched the recording of the duel."
    },
@@ -226,8 +249,8 @@
     "panel": [
      "B3"
     ],
-    "mulai": 51.0,
-    "selesai": 51.52,
+    "mulai": 63.11,
+    "selesai": 63.63,
     "id": "Sendirian.",
     "en": "Alone."
    },
@@ -235,8 +258,8 @@
     "panel": [
      "B3"
     ],
-    "mulai": 52.45,
-    "selesai": 55.69,
+    "mulai": 64.56,
+    "selesai": 67.8,
     "id": "Kiri. Kanan. Kiri.",
     "en": "Left. Right. Left."
    },
@@ -244,8 +267,8 @@
     "panel": [
      "B3"
     ],
-    "mulai": 56.48,
-    "selesai": 57.31,
+    "mulai": 68.59,
+    "selesai": 69.42,
     "id": "Ia memutarnya lagi.",
     "en": "He played it again."
    },
@@ -253,8 +276,8 @@
     "panel": [
      "B3"
     ],
-    "mulai": 58.25,
-    "selesai": 61.17,
+    "mulai": 70.36,
+    "selesai": 73.28,
     "id": "Tangannya bergerak ke sakelar lampu meja.",
     "en": "His hand moved to the switch of the desk lamp."
    },
@@ -262,8 +285,8 @@
     "panel": [
      "B3"
     ],
-    "mulai": 61.93,
-    "selesai": 67.67,
+    "mulai": 74.04,
+    "selesai": 79.78,
     "id": "Nyala. Mati. Nyala. Mati. Nyala.",
     "en": "On. Off. On. Off. On."
    },
@@ -271,8 +294,8 @@
     "panel": [
      "B4"
     ],
-    "mulai": 68.96,
-    "selesai": 71.49,
+    "mulai": 81.07,
+    "selesai": 83.6,
     "id": "Wajahnya runtuh, tanpa suara.",
     "en": "His face crumbled, without a sound."
    },
@@ -280,8 +303,8 @@
     "panel": [
      "B4"
     ],
-    "mulai": 73.15,
-    "selesai": 81.26,
+    "mulai": 85.26,
+    "selesai": 93.37,
     "id": "Lalu terdengar ketukan di pintu. Ia menghapus wajahnya, memakai topinya, dan berdiri tegak.",
     "en": "Then came a knock at the door. He wiped his face, put on his cap, and stood up straight."
    },
@@ -289,8 +312,8 @@
     "panel": [
      "B4"
     ],
-    "mulai": 83.09,
-    "selesai": 84.47,
+    "mulai": 95.2,
+    "selesai": 96.58,
     "id": "\"Ada yang perlu saya ketahui, Marsekal?\"",
     "en": "\"Anything I should know, Marshal?\""
    },
@@ -298,8 +321,8 @@
     "panel": [
      "B4"
     ],
-    "mulai": 85.97,
-    "selesai": 90.41,
+    "mulai": 98.08,
+    "selesai": 102.52,
     "id": "\"Tidak ada, Direktur. Cuma pilot musuh yang pandai.\"",
     "en": "\"Nothing, Director. Just a skilled enemy pilot.\""
    },
@@ -307,8 +330,8 @@
     "panel": [
      "B5"
     ],
-    "mulai": 91.62,
-    "selesai": 92.53,
+    "mulai": 103.73,
+    "selesai": 104.64,
     "id": "Solheim pergi.",
     "en": "Solheim left."
    },
@@ -316,8 +339,8 @@
     "panel": [
      "B5"
     ],
-    "mulai": 93.31,
-    "selesai": 98.8,
+    "mulai": 105.42,
+    "selesai": 110.91,
     "id": "Marsekal mengambil cap merah, dan menekannya di atas map rekaman itu. Rahasia.",
     "en": "The Marshal took a red stamp, and pressed it onto the file. Classified."
    },
@@ -325,8 +348,8 @@
     "panel": [
      "B5"
     ],
-    "mulai": 99.64,
-    "selesai": 102.36,
+    "mulai": 111.75,
+    "selesai": 114.47,
     "id": "Tangannya tetap di sana. Terlalu lama.",
     "en": "His hand stayed there. Too long."
    }
@@ -334,13 +357,13 @@
   "alat": [
    {
     "bahasa": "Spanyol",
-    "mulai": 34.34,
-    "ucapan": 34.79
+    "mulai": 46.45,
+    "ucapan": 46.9
    },
    {
     "bahasa": "Norwegia",
-    "mulai": 82.64,
-    "ucapan": 83.09
+    "mulai": 94.75,
+    "ucapan": 95.2
    }
   ]
  }

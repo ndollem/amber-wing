@@ -169,32 +169,40 @@
     "mulai": 21.89
    },
    {
+    "kode": "B1b",
+    "mulai": 26.74
+   },
+   {
+    "kode": "P4",
+    "mulai": 43.22
+   },
+   {
     "kode": "T4",
-    "mulai": 35.12
+    "mulai": 51.36
    },
    {
     "kode": "T3",
-    "mulai": 49.08
+    "mulai": 65.32
    },
    {
     "kode": "T4b",
-    "mulai": 53.93
+    "mulai": 70.17
    },
    {
     "kode": "P7",
-    "mulai": 57.74
+    "mulai": 73.98
    },
    {
     "kode": "P8",
-    "mulai": 63.81
+    "mulai": 80.05
    },
    {
     "kode": "P9",
-    "mulai": 71.2
+    "mulai": 87.44
    },
    {
     "kode": "P8b",
-    "mulai": 78.63
+    "mulai": 94.87
    }
   ],
   "baris": [
@@ -254,10 +262,46 @@
    },
    {
     "panel": [
+     "B1b"
+    ],
+    "mulai": 26.74,
+    "selesai": 29.5,
+    "en": "On its first page was a photograph.",
+    "id": "Di halaman pertamanya tertempel selembar foto."
+   },
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 30.44,
+    "selesai": 36.02,
+    "en": "Something small and clear, the color of honey, no bigger than a marble.",
+    "id": "Sebutir benda bening, warnanya seperti madu, sebesar kelereng."
+   },
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 37.09,
+    "selesai": 40.05,
+    "en": "Below it, someone had written, \"found in the child's hand.\"",
+    "id": "Di bawahnya tertulis, \"digenggam anak itu waktu ditemukan.\""
+   },
+   {
+    "panel": [
+     "B1b"
+    ],
+    "mulai": 41.01,
+    "selesai": 41.89,
+    "en": "Bayu didn't see it.",
+    "id": "Bayu tidak melihatnya."
+   },
+   {
+    "panel": [
      "P4"
     ],
-    "mulai": 26.98,
-    "selesai": 33.76,
+    "mulai": 43.22,
+    "selesai": 50.0,
     "en": "\"There's an old note in your file. It says you saw a ring of light once, as a child?\"",
     "id": "\"Di berkasmu ada catatan lama. Katanya, waktu kecil kamu pernah melihat cincin cahaya?\""
    },
@@ -265,8 +309,8 @@
     "panel": [
      "T4"
     ],
-    "mulai": 35.12,
-    "selesai": 38.15,
+    "mulai": 51.36,
+    "selesai": 54.39,
     "en": "Bayu's hand moved to his chest pocket on its own.",
     "id": "Tangan Bayu bergerak sendiri ke saku dadanya."
    },
@@ -274,8 +318,8 @@
     "panel": [
      "T4"
     ],
-    "mulai": 40.75,
-    "selesai": 44.5,
+    "mulai": 56.99,
+    "selesai": 60.74,
     "en": "\"That was when I was adrift, Doctor. I was only six.",
     "id": "\"Itu waktu saya hanyut, Dok. Umur saya baru enam tahun."
    },
@@ -283,8 +327,8 @@
     "panel": [
      "T4"
     ],
-    "mulai": 45.45,
-    "selesai": 47.63,
+    "mulai": 61.69,
+    "selesai": 63.87,
     "en": "Everyone told me I was delirious.\"",
     "id": "Orang bilang saya cuma mengigau.\""
    },
@@ -292,8 +336,8 @@
     "panel": [
      "T3"
     ],
-    "mulai": 49.08,
-    "selesai": 52.52,
+    "mulai": 65.32,
+    "selesai": 68.76,
     "en": "\"And now? Do you still see it sometimes?\"",
     "id": "\"Kalau sekarang? Masih suka kelihatan?\""
    },
@@ -301,8 +345,8 @@
     "panel": [
      "T4b"
     ],
-    "mulai": 53.93,
-    "selesai": 57.0,
+    "mulai": 70.17,
+    "selesai": 73.24,
     "en": "\"No, never again. Why do you ask?\"",
     "id": "\"Nggak pernah lagi, Dok. Memangnya kenapa?\""
    },
@@ -310,8 +354,8 @@
     "panel": [
      "P7"
     ],
-    "mulai": 57.74,
-    "selesai": 63.09,
+    "mulai": 73.98,
+    "selesai": 79.33,
     "en": "The doctor didn't answer. Just a glance at the mirror, only for a second.",
     "id": "Dokter tidak menjawab. Ia melirik cermin, sekejap saja."
    },
@@ -319,8 +363,8 @@
     "panel": [
      "P8"
     ],
-    "mulai": 63.81,
-    "selesai": 66.14,
+    "mulai": 80.05,
+    "selesai": 82.38,
     "en": "Behind that mirror was a dark room.",
     "id": "Di balik cermin itu ada ruangan gelap."
    },
@@ -328,8 +372,8 @@
     "panel": [
      "P8"
     ],
-    "mulai": 67.14,
-    "selesai": 70.16,
+    "mulai": 83.38,
+    "selesai": 86.4,
     "en": "And someone who had been standing there all along.",
     "id": "Dan seseorang yang sejak tadi berdiri di sana."
    },
@@ -337,8 +381,8 @@
     "panel": [
      "P9"
     ],
-    "mulai": 71.2,
-    "selesai": 75.51,
+    "mulai": 87.44,
+    "selesai": 91.75,
     "en": "His chin was raised. Exactly like Raka's.",
     "id": "Dagunya terangkat. Persis seperti Raka."
    },
@@ -346,8 +390,8 @@
     "panel": [
      "P9"
     ],
-    "mulai": 76.57,
-    "selesai": 77.72,
+    "mulai": 92.81,
+    "selesai": 93.96,
     "en": "\"Keep watching this one.\"",
     "id": "\"Terus awasi anak ini.\""
    },
@@ -355,8 +399,8 @@
     "panel": [
      "P8b"
     ],
-    "mulai": 78.63,
-    "selesai": 81.98,
+    "mulai": 94.87,
+    "selesai": 98.22,
     "en": "\"And he must never find out why he was let in here.\"",
     "id": "\"Dan jangan sampai dia tahu kenapa dia diterima di sini.\""
    }

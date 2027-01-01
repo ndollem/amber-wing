@@ -86,5 +86,16 @@
   "usd": 0.003489,
   "rekaman_ke": 1,
   "usd_semua_rekaman": 0.003489
+ },
+ "pembuka-p03b": {
+  "model": "gemini-3.8-flash-lite-tts",
+  "suara": "voice_jumhcavhs7v1",
+  "gaya": "Sekar hurries to soften it, and can't quite. The last words slow down. Close to the listener, natural, never like an announcer. Quoted lines are lightly acted by the same narrator.",
+  "teks": "Sekar cepat-cepat melanjutkan. <short pause> \"Yang memegangnya nggak mati, kok. Nggak tidur juga. Benihnya bikin waktu jadi pelan.\" <short pause> \"Empat ratus tahun bakal terasa kayak satu malam. Satu malam jaga, yang panjang banget.\"",
+  "token_masuk": 59,
+  "token_audio": 368,
+  "usd": 0.004475,
+  "rekaman_ke": 1,
+  "usd_semua_rekaman": 0.004475
  }
 }

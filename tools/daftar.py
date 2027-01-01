@@ -10,7 +10,7 @@ import manga as mg
 M, LAJU = mg.M, 8000
 MASUK = {'reveal', 'geser', 'potong', 'banting', 'zoom-cepat'}
 NAMA = {'prolog': '', 'pembuka': '-buka', 'penutup': '-tutup'}
-BELUM_DISETUJUI = set()
+BELUM_DISETUJUI = {'1.3-tutup', '4.3-tutup', '4.5-tutup', '5.1-buka'}  # mendapat bagian sisipan dari TAMBAHAN-PLOT, menunggu pemilik game menonton
 FASE_BELUM = ('6.',)
 JEDA_REKAMAN = 1.1  # antara dua rekaman dalam satu cutscene
 
@@ -80,7 +80,7 @@ def cutscene(d, a, pot, nama, isi):
         else: bentuk[n] = [[[round(x, 2), round(y, 2)] for x, y in mg.titik(b)] for b in t]
     for bagian, daftar in isi:
         ucap = mg.ucapan({bagian: daftar})[bagian]; waktu = {}; mp3 = f'{d}/vo/{bagian}.mp3'; f = f'{d}/vo/waktu.json'
-        nyata = json.load(open(f)).get(bagian) if os.path.exists(f) and os.path.exists(mp3) else None; bag = [o for o in pot if o['cutscene'] == bagian]; jalan = 0.0; potongan = []
+        nyata = json.load(open(f)).get(bagian) if os.path.exists(f) and os.path.exists(mp3) else None; nyata = [x for x in nyata if not re.fullmatch(r'B\d+[a-z]', x['panel'][0])] if nyata else nyata; bag = [o for o in pot if o['cutscene'] == bagian]; jalan = 0.0; potongan = []
         if nyata and [x['panel'] for x in nyata] != [o['panel'] for o in bag]: catatan.append(f'{bagian}: susunan suara tidak cocok dengan naskah, dianggap belum ada'); nyata = None
         for k, o in enumerate(bag):
             u = [x for x in ucap if x[0] in o['panel']]; lama = nyata[k]['selesai'] - nyata[k]['mulai'] if nyata else sum(mg.detik(t) + j for _, t, j in u) - u[-1][2]
@@ -120,7 +120,7 @@ def bergerak(d, lama, berkas='gerak.json'):
 if __name__ == '__main__':
     out = {}
     for f in sorted(glob.glob(f'{M}/fase-*/*/adegan.json')):
-        d = os.path.dirname(f); a = json.load(open(f)); pot = json.load(open(next(x for x in (f'{d}/vo-paragraf.json', f'{d}/vo-potongan.json') if os.path.exists(x))))['potongan']; misi = os.path.basename(d); kelompok = {}; bagian = None
+        d = os.path.dirname(f); a = json.load(open(f)); pot = json.load(open(next(x for x in (f'{d}/vo-paragraf.json', f'{d}/vo-potongan.json') if os.path.exists(x))))['potongan']; pot = [o for o in pot if 'sesudah' not in o]; misi = os.path.basename(d); kelompok = {}; bagian = None
         for n, h in enumerate(a['lembar'], 1):
             for i, p in enumerate(h['panel'], 1):
                 if 'bagian' in p: bagian = p['bagian']
