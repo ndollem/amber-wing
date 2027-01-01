@@ -246,11 +246,11 @@
     {
       "id": "novel-pipit-potongan",
       "jalan": "ca250e48068eb67c",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2027-01-01T21:35:10+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
-      "catatan": ""
+      "selesai": "2027-01-01T21:38:30+07:00",
+      "gambar_dibuat": 2,
+      "catatan": "Satu ulangan untuk ruang kanan. Kedua PNG asli 1536x1024. Lipatan melintasi mesin dan roda, hidung di x40 berisiko terpotong saat cetak."
     }
   ]
 }
