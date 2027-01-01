@@ -224,6 +224,15 @@
       "selesai": "2026-12-31T19:19:45+07:00",
       "gambar_dibuat": 3,
       "catatan": "Kokpit panel 5: Cole tanpa topi, versi 1 memakai topi."
+    },
+    {
+      "id": "6.3-persimpangan",
+      "jalan": "a652d0bd6efe86e0",
+      "status": "dikerjakan",
+      "mulai": "2027-01-01T20:23:44+07:00",
+      "selesai": null,
+      "gambar_dibuat": null,
+      "catatan": ""
     }
   ]
 }
