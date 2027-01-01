@@ -16,7 +16,7 @@ export type Tugas = 'bungkus' | 'kejar' | 'jaga' | 'diam'
 export interface Foe { id: number; pos: THREE.Vector3; vel: THREE.Vector3; yaw: number; bank: number; tugas: Tugas; state: 'datang' | 'kerja' | 'jatuh' | 'pergi'; t: number; phase: number; side: number; up: number; hp: number; /** nomor sasaran menurut misinya */ ke: number; /** pusat putaran untuk `jaga` */ pusat?: THREE.Vector3; /** detik di dalam jangkauan penembak darat */ dikena: number; besar: number }
 export interface Rocket { pos: THREE.Vector3; dir: THREE.Vector3; speed: number; t: number; prey: Foe | null; mine: boolean }
 /** detik sulurnya turun sebelum mulai membungkus */ export const MENURUN = 3
-export interface AngkaTempur { hp: number; pulih: number; isi: number; kunci: number; kerucut: number; jeda: number; beruntun: number }
+export interface AngkaTempur { /** detik antar terjangan, dan lama garisnya menyala */ terjang: number; tanda: number; hp: number; pulih: number; isi: number; kunci: number; kerucut: number; jeda: number; beruntun: number }
 const v = new THREE.Vector3(), w = new THREE.Vector3()
 
 export abstract class Tempur {
@@ -24,8 +24,10 @@ export abstract class Tempur {
   foes: Foe[] = []; rockets: Rocket[] = []; cahaya = new Cahaya(); ammo = 4; reload = 0; prey: Foe | null = null; lock = 0
   pesawat: Pesawat = 'alap'
   /** jejak pemain, supaya pengejar menempuh jalan yang sama */ protected path: THREE.Vector3[] = []; private acc = 0; private gap = 0; private sisi = 1; private seq = 0; protected rnd = rng(5); private next = 3; private heal = 0
+  /** pengejar yang menandai garis ke tempat pemain akan berada, lalu menabrak. Roll tidak menolong: belok atau ganti ketinggian */
+  terjang: { e: Foe; dari: THREE.Vector3; arah: THREE.Vector3; jauh: number; t: number; lesat: boolean; kena: boolean } | null = null; private terjangT = 7
   private told = new Set<string>()
-  onT: { launch?(): void; down?(e: Foe, oleh: 'aku' | 'kawan'): void; luka?(e: Foe): void; fire?(): void; dodge?(): void; hit?(): void; mati?(): void } = {}
+  onT: { launch?(): void; tanda?(): void; lesat?(): void; down?(e: Foe, oleh: 'aku' | 'kawan'): void; luka?(e: Foe): void; fire?(): void; dodge?(): void; hit?(): void; mati?(): void } = {}
   constructor(public level: Level) {}
   abstract get angka(): AngkaTempur
   /** tempat yang dituju kapal pembungkus */ protected abstract tuju(e: Foe, out: THREE.Vector3): THREE.Vector3
@@ -40,7 +42,7 @@ export abstract class Tempur {
 
   protected siap(x: number, y: number, z: number, yaw: number, frame: Partial<typeof ALAP> = {}) {
     const R = RASA[this.pesawat], f = (this.f = new Flight({ ...ALAP, cruise: R.cruise, burner: R.burner, turn: R.turn, margin: 55, floor: 20, brave: 0.5, ceiling: 900, ...frame })); f.pos.set(x, y, z); f.yaw = yaw; f.speed = R.cruise
-    this.hp = this.hpMax; this.safe = this.heavy = this.reload = this.lock = this.gap = this.heal = 0; this.ammo = this.misilMax; this.foes = []; this.rockets = []; this.prey = null; this.cahaya.hapus(); this.next = 2.5
+    this.hp = this.hpMax; this.safe = this.heavy = this.reload = this.lock = this.gap = this.heal = 0; this.ammo = this.misilMax; this.foes = []; this.rockets = []; this.prey = null; this.cahaya.hapus(); this.terjang = null; this.terjangT = this.angka.terjang; this.next = 2.5
     this.path = Array.from({ length: 90 }, (_, i) => f.pos.clone().add(new THREE.Vector3(Math.sin(yaw) * i * 6, 0, Math.cos(yaw) * i * 6)))
   }
   spawn(tugas: Tugas, pos: THREE.Vector3, ke = 0, hp = 1, besar = 1): Foe { const e: Foe = { id: ++this.seq, pos: pos.clone(), vel: new THREE.Vector3(), yaw: 0, bank: 0, tugas, state: tugas === 'diam' ? 'kerja' : 'datang', t: 0, phase: this.rnd() * 6.28, side: (this.seq % 2 ? 1 : -1) * (0.45 + 0.55 * this.rnd()), up: this.rnd() * 2 - 1, hp, ke, dikena: 0, besar }; this.foes.push(e); return e }
@@ -57,12 +59,17 @@ export abstract class Tempur {
     for (const e of this.foes) this.gerak(e, dt); this.foes = this.foes.filter(e => !((e.state === 'pergi' && e.t > 8) || (e.state === 'jatuh' && e.t > 6))); this.terbangMisil(dt); if (!this.hidup) { if (this.cahaya.ada) this.cahaya.step(dt, this.f.pos, this.f.vel); return }
     if (this.hp < this.hpMax && (this.heal += dt) > A.pulih) { this.hp++; this.heal = 0 }
     this.gap = Math.max(0, this.gap - dt); if (this.ammo < this.misilMax && (this.reload += dt / A.isi) >= 1) { this.ammo++; this.reload = 0 }
-    this.cari(dt); this.tembak(dt)
+    this.cari(dt); this.tembak(dt); this.menerjang(dt)
+  }
+  private menerjang(dt: number) {
+    const { f } = this, A = this.angka, T = this.terjang; if (!T) { if ((this.terjangT -= dt) > 0) return; const e = this.foes.find(e => e.tugas === 'kejar' && e.state === 'kerja' && e.pos.distanceTo(f.pos) > 140 && e.pos.distanceTo(f.pos) < 480); if (!e) return; const arah = f.pos.clone().addScaledVector(f.vel, A.tanda + 0.3).sub(e.pos), jauh = arah.length() || 1; this.terjang = { e, dari: e.pos.clone(), arah: arah.normalize(), jauh, t: 0, lesat: false, kena: false }; this.onT.tanda?.(); return }
+    T.t += dt; const { e } = T; if (e.state !== 'kerja') { this.terjang = null; this.terjangT = A.terjang; return } e.yaw = Math.atan2(-T.arah.x, -T.arah.z); e.bank = 0; e.vel.set(0, 0, 0); if (!T.lesat) { e.pos.copy(T.dari); if (T.t >= A.tanda) { T.lesat = true; T.t = 0; this.onT.lesat?.() } return }
+    const k = T.jauh / 0.3; e.pos.addScaledVector(T.arah, k * dt); v.subVectors(f.pos, e.pos); const s = v.dot(T.arah), sisi = Math.sqrt(Math.max(0, v.lengthSq() - s * s)); if (!T.kena && Math.abs(s) < k * dt + 12 && sisi < 26) { T.kena = true; this.kena() } if (T.t > 0.5) { e.vel.copy(f.vel); this.terjang = null; this.terjangT = A.terjang }
   }
   protected kena() { if (this.safe) return; this.hp--; this.hits++; this.heal = 0; this.safe = 1.5; this.heavy = 1.6; this.onT.hit?.(); if (this.hp <= 0) this.onT.mati?.() }
 
   private gerak(e: Foe, dt: number) {
-    const { f } = this; e.t += dt; if (e.tugas === 'diam') return
+    const { f } = this; e.t += dt; if (e.tugas === 'diam' || this.terjang?.e === e) return
     if (e.state === 'jatuh') { e.vel.y -= 46 * dt; e.vel.multiplyScalar(Math.exp(-0.5 * dt)); e.pos.addScaledVector(e.vel, dt); e.bank += 2.4 * dt; const g = Math.max(0, heightAt(e.pos.x, e.pos.z)) - 6; if (e.pos.y < g) { e.pos.y = g; e.vel.set(0, 0, 0) } return }
     let max = 190
     if (e.state === 'pergi' || !this.hidup) w.copy(e.pos).add(v.set(Math.sin(e.phase) * 300, 240, Math.cos(e.phase) * 300))
@@ -121,6 +128,6 @@ export function pilotTempur(e: Tempur, h: HabitT, act: { roll(): void; fire(): v
   return (dt: number): Input => {
     t += dt; const c = e.cahaya; if (c.live && c.t < 0.05 && id !== ke) { id = ke; when = h.at + (rnd() - 0.5) * h.spread } if (!c.live) ke++; if (c.live && h.at > 0 && c.tti < when && !e.f.rollWait) act.roll()
     if (h.shoot && e.lock >= 1 && (tunggu -= dt) < 0) { act.fire(); tunggu = 0.8 } if (h.plan === 'diam') return { ...still }
-    const p = tujuan(t), g = h.shake * Math.sin(t * 1.4 + seed) * Math.sin(t * 0.6 + seed * 2), out = p ? kemudi(e.f, p, g) : { ...still }; if (h.plan === 'tinggi') out.y = -1; late.push(out); const n = Math.round(h.lag / dt); return late.length > n + 1 ? (late.shift(), late[Math.max(0, late.length - 1 - n)]) : late[0]
+    const p = tujuan(t), g = h.shake * Math.sin(t * 1.4 + seed) * Math.sin(t * 0.6 + seed * 2), out = p ? kemudi(e.f, p, g) : { ...still }; if (h.plan === 'tinggi') out.y = -1; else if (e.terjang && !e.terjang.lesat) { out.x = seed % 2 ? 1 : -1; out.y = -0.7 } late.push(out); const n = Math.round(h.lag / dt); return late.length > n + 1 ? (late.shift(), late[Math.max(0, late.length - 1 - n)]) : late[0]
   }
 }

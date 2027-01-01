@@ -703,12 +703,13 @@ Retakan es 7,2 km yang dipakai dua kali: turun pelan, lalu keluar melawan waktu.
 
 | | Kadet | Pilot | Ace |
 |---|---|---|---|
-| Senggolan sampai jatuh, detik sampai pulih satu | 5, 8 | 4, 11 | 3, 15 |
-| Laju turun, keluar (m/detik) | 94, 108 | 104, 130 | 106, 134 |
-| Waktu keluar: modal, tambahan tiap suar (detik) | 41, 9,5 | 25, 9,2 | 19, 8,8 |
-| Lebar celah wajib miring (m) | 24, miring sendiri kalau lupa | 21 | 18,5 |
-| Tanda sebelum runtuh (detik) | 2,9 | 1,9 | 1,55 |
-| Lingkaran di atas inti: jari-jari (m), lama ditahan (detik) | 19, 3 | 15, 3,6 | 12, 4,2 |
+| Senggolan sampai jatuh, detik sampai pulih satu | 5, 10 | 4, 11 | 3, 15 |
+| Laju turun, keluar (m/detik) | 98, 118 | 104, 130 | 106, 134 |
+| Waktu keluar: modal, tambahan tiap suar (detik) | 32, 9,2 | 25, 9,2 | 19, 8,8 |
+| Lebar celah wajib miring (m) | 23, miring sendiri kalau lupa | 21 | 18,5 |
+| Tanda sebelum runtuh (detik) | 2,4 | 1,9 | 1,55 |
+| Lingkaran di atas inti: jari-jari (m), lama ditahan (detik) | 17, 4,6 | 15, 5 | 12, 5,4 |
+| Bayangan bongkah es di ruang inti sebelum jatuh (detik) | 1,9 | 1,6 | 1,45 |
 
 - **Latihan** tiga langkah: berbelok, Miring, dan memasang suar pertama. Bisa dilewati, dan bisa diulang dari lembar misi.
 - **Suar** (tombol Flare): lima tiang di jalan turun. Yang terpasang menambah waktu saat dilewati lagi waktu keluar, dan menjadi titik ulang sesudah jatuh. Terlewat bukan kegagalan.
@@ -723,9 +724,9 @@ Retakan es 7,2 km yang dipakai dua kali: turun pelan, lalu keluar melawan waktu.
 | Pilot uji (tamat, rata-rata gagal) | Kadet | Pilot | Ace |
 |---|---|---|---|
 | Rapi | 8/8, 0 | 8/8, 0 | 8/8, 0 |
-| Biasa: 0,14 detik terlambat | 8/8, 0 | 8/8, 0 | 8/8, 0,1 |
-| Jempol: 0,28 detik terlambat | 8/8, 0,1 | 7/8, 0,9 | 0/8 |
-| Kikuk: 0,42 detik terlambat | 6/8, 2,1 | 0/8 | 0/8 |
+| Biasa: 0,14 detik terlambat | 8/8, 0 | 8/8, 0 | 8/8, 0,3 |
+| Jempol: 0,28 detik terlambat | 8/8, 0,1 | 6/8, 1,8 | 0/8 |
+| Kikuk: 0,42 detik terlambat | 6/8, 2 | 0/8 | 0/8 |
 | Tidak miring | 8/8, tanpa bintang bersih | 0/8 | 0/8 |
 | Terbang tinggi, atau diam | 0/8 | 0/8 | 0/8 |
 
@@ -744,14 +745,15 @@ Pemain memilih front di peta dunia, tanpa hitungan mundur, lalu pesawatnya. Tiap
 
 | | Kadet | Pilot | Ace |
 |---|---|---|---|
-| Kena sampai terbungkus | 6 | 5 | 4 |
-| Jeda tembakan (detik), peluang ganda | 6, 0 | 4,8, 25% | 3,9, 50% |
-| **Tembok**: detik damar sampai gerbang kalau ketiga akarnya hidup | 120 | 100 | 88 |
-| Detik kapal besar sampai di gerbang | 105 | 86 | 74 |
+| Kena sampai terbungkus | 5 | 5 | 4 |
+| Jeda tembakan (detik), peluang ganda | 3,6, 35% | 3,2, 50% | 3, 65% |
+| Jeda terjangan pengejar, lama garisnya menyala (detik) | 8,5, 1,35 | 7, 1,15 | 6, 1 |
+| **Tembok**: detik damar sampai gerbang kalau ketiga akarnya hidup | 105 | 96 | 88 |
+| Detik kapal besar sampai di gerbang | 92 | 86 | 74 |
 | Jarak menaruh suar (m) | 130 | 105 | 85 |
 | Detik di dekat menara sampai regu menembak pengejar | 1,4 | 1,9 | 2,4 |
-| **Air Terjun**: penjaga dan pengejar tiap celah | 2+0, 2+1, 4+1, 1+1 | 2+1, 3+1, 5+1, 2+2 | 3+1, 4+1, 6+2, 2+2 |
-| Detik sampai kabutnya habis | 75 | 58 | 46 |
+| **Air Terjun**: penjaga dan pengejar tiap celah | 2+1, 3+1, 5+1, 2+2 | 3+1, 4+1, 5+2, 2+2 | 3+1, 4+1, 6+2, 2+2 |
+| Detik sampai kabutnya habis | 60 | 48 | 38 |
 
 **Tembok Besar.** Latihan (terbang rendah, misil, dilindungi regu), lalu tiga babak yang masing-masing menjadi titik ulang:
 - **Menara**: tiga gelombang. Asap merah dan penanda menunjukkan menara yang diserang dan berapa persen terbungkus. Terbang rendah di atas tembok dekat menara membuat regu Togar menembak pengejar.
@@ -770,9 +772,9 @@ Akhirnya: suara front yang selamat, lalu suara front yang jatuh, sekitar 13 deti
 | Pilot uji (tamat, rata-rata gagal) | Tembok: Kadet, Pilot, Ace | Air Terjun: Kadet, Pilot, Ace |
 |---|---|---|
 | Rapi | 8/8, 8/8, 8/8 | 8/8, 8/8, 8/8 |
-| Biasa | 8/8, 8/8, 8/8 | 8/8, 8/8, 8/8 |
-| Jempol: 0,28 detik terlambat | 8/8, 8/8, 8/8 (1,1) | 8/8, 8/8, 6/8 (1,9) |
-| Kikuk: 0,42 detik terlambat | 8/8, 8/8, 4/8 (3) | 8/8, 8/8, 0/8 |
+| Biasa | 8/8, 8/8, 8/8 (0,3) | 8/8, 8/8, 8/8 (0,3) |
+| Jempol: 0,28 detik terlambat | 8/8, 8/8, 3/8 (3,3) | 8/8, 8/8 (0,1), 2/8 (3,3) |
+| Kikuk: 0,42 detik terlambat | 8/8 (0,1), 6/8 (2), 1/8 | 8/8 (0,5), 5/8 (2,9), 0/8 |
 | Terbang tinggi, atau diam | 0/8 | 0/8 |
 
 Alamat uji: `?misi=5.2&langsung=1&front=airterjun&pesawat=walet&dari=1`. Tanpa `front`, petanya terbuka. `&sejak=20`, `&tembak=0.6`, `&tanda=1`, `&tumpah=1.5`, `&latih=2`, atau `&film=2` membekukan gambar.
@@ -813,118 +815,79 @@ Salar de Uyuni, senja. Pesawat: Alap Damar. Kode di `src/story/m43/`: `duel.ts` 
 Alamat uji: `?misi=4.3&langsung=1&dari=ukur` (juga `tiru`, `habis`, `atas`, `pergi`, `salam`). `&sim=3` membekukan gambar; `&sampai=tiru&sim=4` memainkannya sampai babak itu dulu.
 
 ### 5.3 Pintu Langit
-Amber Wing naik bersama armada gabungan. Aturan di `src/story/m53/naik.ts`, gambar di `gambar-langit.ts`. Jet terbang di dalam koridor yang naik sendiri; pemain mengatur letaknya ke kiri, kanan, atas, dan bawah. Jadi menepi atau terbang tinggi bukan jalan keluar.
+Amber Wing naik bersama armada gabungan. Aturan di `src/story/m53/naik.ts`, angka di `NAIK` (`src/story/fase5/tingkat.ts`), gambar di `gambar-langit.ts`. Jet terbang di dalam koridor yang naik sendiri; pemain mengatur letaknya. Jadi menepi atau terbang tinggi bukan jalan keluar.
+
+Tiap lapis menjalankan urutan gelombang di `NASKAH`, dengan jeda napas pendek di antaranya. Lapis selesai kalau urutannya habis, bukan karena waktunya lewat.
+
+| Lapis | Gelombang | Bahayanya sendiri |
+|---|---|---|
+| Badai | formasi V, Zainab dikejar, penyerbu, formasi silang | petir, dan angin sesudah gelombang kedua |
+| Lautan awan | pemintal, Hana dikejar, jepitan, yang selamat dari 5.2 dikejar, pemintal | tirai damar dengan satu celah |
+| Batas udara | penyerbu, Cole dikejar, jepitan, penyerbu | kendali licin dan pecahan es |
+| Simpul perisai | formasi dan penyerbu bergantian | meternya turun kalau jet keluar dari simpul |
 
 | | Kadet | Pilot | Ace |
 |---|---|---|---|
-| Kena sampai inti tua lepas | 6 | 5 | 4 |
-| Redaman kendali: badai, lautan awan, batas udara (makin kecil makin licin) | 4,6, 3,4, 1,9 | 4,2, 2,8, 1,35 | 4, 2,4, 1,05 |
-| Jeda petir, jeda pecahan es (detik) | 3,4, 1,5 | 2,6, 1,15 | 2,1, 0,95 |
-| Kawan bertahan dikejar (detik) | 20 | 16 | 15,5 |
-| Pengejar di empat kejaran | 1, 1, 2, 2 | 1, 2, 2, 3 | 2, 2, 3, 3 |
-| Simpul perisai: jari-jari (m), lama ditahan (detik) | 30, 5 | 25, 6 | 21, 7 |
+| Kena sampai inti tua lepas | 5 | 5 | 4 |
+| Kapal per formasi di tiga lapis | 3, 3, 3 | 4, 4, 4 | 4, 5, 5 |
+| Pengejar di empat kejaran | 2, 2, 2, 3 | 2, 2, 3, 3 | 2, 3, 3, 3 |
+| Detik garis penyerbu menyala | 1,3 | 1,05 | 0,9 |
+| Misil untuk pemintal, lebar celah tirainya (m) | 6, 78 | 8, 66 | 9, 60 |
+| Jeda napas antar gelombang (detik) | 1,8 | 1,3 | 1 |
+| Simpul perisai: jari-jari (m), lama ditahan (detik) | 30, 8 | 26, 9 | 23, 10 |
 
-- **Latihan**: menggeser letak jet, menembak pengejar Zainab, dan satu cahaya yang lambat. Tidak merusak apa pun.
-- **Badai** (46 detik): garis petir berkedip 1,6 detik sebelum menyambar, separuhnya di tempat jet akan berada. Angin mendorong sejak detik 24.
-- **Lautan awan** (50 detik): musiknya dimainkan penuh. **Batas udara** (44 detik): kendali licin, suara mesin menipis, pecahan es melayang.
-- **Kawan dikejar**: Zainab, Hana, yang selamat dari 5.2 (Togar atau Laras), lalu Cole. Tidak ditolong = tertinggal dan bintangnya hilang, tetapi bukan kegagalan; ia menyusul sampai ke depan perisai.
-- **Perisai**: tahan jet di dalam simpul segi enam yang bergerak sampai pintunya terbuka. Yang selamat dari 5.2 tinggal di bawah; yang lewat hanya berempat.
-- **Titik ulang** di tiap lapis dan di depan perisai.
-
-| Pilot uji (tamat, rata-rata gagal) | Kadet | Pilot | Ace |
-|---|---|---|---|
-| Rapi, biasa | 8/8, 0 | 8/8, 0 | 8/8, 0 |
-| Jempol: 0,28 detik terlambat | 8/8, 0 | 8/8, 0 | 8/8, 0,5 |
-| Kikuk: 0,42 detik terlambat | 8/8, 0 | 8/8, 0,3 | 6/8, 2,8 |
-| Menepi terus ke pojok, atau diam | 0/8 | 0/8 | 0/8 |
-
-Alamat uji: `?misi=5.3&langsung=1&dari=2&front=airterjun`. `&sejak=20`, `&petir=1.2`, `&tolong=2`, `&pintu=0.7`, `&tembus=1`, `&luar=3`, atau `&latih=2` membekukan gambar.
+- **Penyerbu** tidak bisa dihindari dengan Roll: menepi dari garisnya, atau tembak selagi masih menandai.
+- **Kawan yang tidak ditolong** tertinggal, bintangnya hilang, lalu menyusul di depan perisai.
+- **Titik ulang** di tiap lapis dan di depan perisai. Dua kondisi inti kembali di tiap lapis di Kadet, satu di Pilot dan Ace.
 
 ### 5.4 Jantung
-Amber Wing di dalam kapal utama. Aturan di `src/story/m54/jantung.ts`, angka di `JANTUNG54` (`src/story/fase5/tingkat.ts`), gambar di `gambar-jantung.ts` dan `langit-biru.ts`, kredit di `kredit.ts`.
+Amber Wing di dalam kapal utama. Babak A dan C di `src/story/m54/jantung.ts`, duelnya di `duel.ts`, angka di `DUEL54` (`src/story/fase5/tingkat.ts`), gambar di `gambar-jantung.ts` dan `langit-biru.ts`, kredit cadangan di `kredit.ts`.
+
+- **Babak A, lorong** (sekitar 50 detik): tanpa hati dan tanpa bahaya. Penjaga bisa ditembak, tetapi permainan tidak menyuruh.
+- **Babak B, duel** di dalam bola berjari-jari 1.176 m. Jantung dikurung sembilan kelopak; tiap putaran tiga kelopak, terpisah 120 derajat, harus dipecahkan. Satu daur biasanya:
+  1. **Ia di ekor pemain** (kaca spion): cincin dari belakang, jawab dengan Roll. Belok tajam sampai ia terlepas. Putaran 2 dan 3 harus berganti arah satu dan dua kali. Kalau dibiarkan terlalu lama, ia menerjang.
+  2. **Kejar**: ia berbelok-belok dan membalas tembakan. Sekali Roll, sebentar ia tidak bisa Roll lagi, jadi misil pertama memancing dan misil kedua mengenai. Di putaran 2 ia juga menirukan Roll pemain, jadi Roll pun bisa memancingnya.
+  3. **Goyah**: selama beberapa detik kelopak tidak dijaga. Jantung membalas dengan cakram cahaya setinggi pemain: naik atau turun.
+  4. Kalau tidak kena juga, ia menutupi kelopak (misil ke sana ditepis), atau di putaran 3 menyeberang ke balik Jantung dan menerjang lewat celahnya.
+- **Latihan** empat langkah di awal putaran pertama: Roll, belok tajam, dua misil, kelopak. Tidak merusak apa pun.
+- **Babak C**: cincin yang tidak mengecil, salam kiri, kanan, kiri, dan tombol Misil. Tombolnya baru bisa ditekan sesudah satu salam penuh (4,4 detik). Tidak ada batas waktu.
+- **Akhir**: `pilih('5.4', { biru: true, lembut })`; `lembut` = tidak menembak satu pun penjaga. Dari situ layar judul memakai tema `biru`. Kalau halaman manganya ada, penutup dan kreditnya versi bergerak, dan adegan langit 3D hanya tampil saat misinya diulang.
 
 | | Kadet | Pilot | Ace |
 |---|---|---|---|
-| Kena sampai gugur | 6 | 5 | 4 |
-| Misil yang harus mengenai Cermin di putaran 1, 2, 3 | 2, 3, 3 | 2, 4, 3 | 2, 5, 3 |
-| Detik ia terbuka di putaran 1, 2, 3 | 4,2, 2,3, 3,8 | 3,2, 1,8, 2,9 | 2,7, 1,55, 2,4 |
-| Cincin beruntun di putaran 1 dan 3 | 1, 1 | 1, 2 | 2, 3 |
-| Detik garis terjangan menyala | 1,9 | 1,55 | 1,35 |
+| Kena sampai gugur, yang kembali tiap putaran | 5, 2 | 5, 1 | 5, 1 |
+| Cincin tiap serangan di putaran 1, 2, 3 | 1, 2, 2 | 2, 2, 3 | 2, 3, 3 |
+| Seberapa tajam belokannya (0 sampai 1), detik per ruas | 0,42, 1,3 | 0,5, 1,7 | 0,6, 1,85 |
+| Detik ia menempel sebelum menerjang | 6 | 5,2 | 4,1 |
+| Detik ia dikejar sebelum berganti siasat | 10,5 | 9 | 7 |
+| Tajam belokannya, detik antar belokan | 0,78, 1,95 | 1, 1,5 | 1,25, 1,05 |
+| Detik sampai ia bisa Roll lagi | 2,8 | 2,05 | 1,65 |
+| Detik goyahnya di putaran 1, 2, 3 | 8,8, 7,8, 7,3 | 6,8, 6, 5,6 | 6,4, 6, 5,7 |
+| Detik tanda terjangan, tanda cakram | 1,3, 1,2 | 1,2, 0,95 | 0,98, 0,82 |
+| Tinggi cakram (m), cakram sesudah tiap kelopak di putaran 1, 2, 3 | 60, 1, 1, 2 | 72, 1, 2, 2 | 80, 2, 2, 3 |
+| Detik antar cakram selagi ia goyah | 2,1 | 2 | 1,3 |
 
-- **Babak A, lorong** (sekitar 50 detik): tanpa hati dan tanpa bahaya. Dinding hanya mendorong balik. Penjaga bisa dikunci dan ditembak, tetapi tombol Misil tidak menyala dan permainan tidak menyuruh.
-- **Latihan**: di awal duel, dua langkah: satu cincin lambat yang tidak merusak, lalu satu tembakan ke Cermin yang terbuka.
-- **Babak B, duel** di dalam bola berjari-jari 1.176 m. Kendali dibelokkan pelan-pelan di dekat dinding dan Jantung. Cermin mengelak semua misil kecuali waktu ia terbuka (tanda hijau).
-  - Putaran 1: ia menyerang dari depan. Cincin yang dihindari membuatnya terbuka.
-  - Putaran 2: ia menirukan belokan dan Roll pemain setengah detik kemudian. Sesudah menirukan Roll, ia terbuka.
-  - Putaran 3: ia di belakang pemain dengan cincin beruntun, bergantian dengan terjangan di garis yang menyala. Lolos dari terjangan membuatnya terbuka.
-- **Babak C**: cincin yang tidak mengecil, salam kiri, kanan, kiri, dan tombol Misil. Tombolnya baru bisa ditekan sesudah satu salam penuh (4,4 detik), supaya tembakan sisa duel tidak terlepas. Tidak ada batas waktu. Kalimat radionya keluar di detik 6, 17, dan 27.
-- **Akhir**: `pilih('5.4', { biru: true, lembut })`; `lembut` = tidak menembak satu pun penjaga. Dari situ layar judul memakai tema `biru`.
-- **Titik ulang** di tiap putaran. **Bintang** (disembunyikan sampai tamat): tamat, tidak menembak siapa pun di lorong, kena paling banyak tiga kali.
+- **Titik ulang** di tiap putaran. **Bintang** (disembunyikan sampai tamat): tamat, tidak menembak siapa pun di lorong, kena paling banyak lima kali.
 
-| Pilot uji (tamat, rata-rata gagal) | Kadet | Pilot | Ace |
+#### Sebelum dan sesudah dibuat lebih sulit
+Pilot uji, rata-rata 8 permainan. Sepi = bagian waktu tanpa apa pun yang harus dikerjakan. Biasa = pemain wajar, jempol = 0,45 detik terlambat.
+
+| | Kena | Gugur | Lama (detik) | Sepi | Musuh jatuh |
+|---|---|---|---|---|---|
+| 5.3 Kadet, biasa | 0 jadi 0,8 | 0 jadi 0 | 146 jadi 143 | 36% jadi 8% | 6 jadi 43 |
+| 5.3 Kadet, jempol | 0 jadi 3 | 0 jadi 0 | 146 jadi 148 | 36% jadi 7% | 6 jadi 44 |
+| 5.3 Pilot, jempol | 1,6 jadi 5,9 | 0 jadi 0,3 | 150 jadi 209 | 29% jadi 4% | 8 jadi 54 |
+| 5.3 Ace, biasa | 1,3 jadi 4,9 | 0 jadi 0,3 | 155 jadi 217 | 24% jadi 3% | 10 jadi 56 |
+
+Duel 5.4 disetel dua kali: pertama dibuat lebih sulit dan ramai, lalu sesudah dimainkan pemiliknya, Kadet dilonggarkan sedikit dan Ace dipersulit. Rata-rata 16 permainan, gugur / kena. "Manusia" dan "pemula" meniru jempol di HP: geserannya tidak penuh, bidikannya lambat dan goyang, bingung sebentar tiap keadaan berganti, dan kadang salah arah.
+
+| Pilot uji | Kadet lama, sekarang | Pilot (tetap) | Ace lama, sekarang |
 |---|---|---|---|
-| Rapi, biasa | 8/8, 0 | 8/8, 0 | 8/8, 0,1 |
-| Jempol: 0,45 detik terlambat | 8/8, 0 | 8/8, 0 | 2/8, 3,1 |
-| Kikuk: 0,7 detik terlambat | 8/8, 0 | 6/8, 1,8 | 0/8 |
-| Menembak terus, tidak menembak, diam | 0/8 | 0/8 | 0/8 |
+| Biasa | 0 / 0,7, jadi 0 / 0,3 | 0 / 2,1 | 0,3 / 4,4, jadi 1 / 9,9 |
+| Jempol | 0 / 2,1, jadi 0 / 0,3 | 0,4 / 4,9 | 1,3 / 11, jadi 2,7 / 18,6 |
+| Manusia | 0,2 / 6,4, jadi 0 / 2,9 | 2,3 / 17 | 6 / 34, jadi 7,6 / 40 |
+| Pemula | 5,4 / 33,6, jadi 1,2 / 12,6 | 8 / 41 | 8 / 40, jadi 8 / 41 |
 
-Uji: `node tools/uji-fase5.mjs 5.4`. Gambar beku: `?misi=5.4&langsung=1&dari=0..4&fase=duel&pada=3`, atau `&kredit=20` untuk detik ke-20 kreditnya.
-### 4.4 Konferensi
+Di Kadet, dua pertiga kenanya datang dari cakram cahaya, jadi itu yang paling dilonggarkan: lebih tipis, lebih jarang, dan tandanya lebih awal.
 
-Kapadokia, fajar. Pesawat: Camar. Kode di `src/story/m44/`: `kawal.ts` (aturan dan pilot uji), `lembah.ts` (jalur, balon), `pemandangan.ts`, `main.ts`. Laju Camar mengikuti pesawat Leyla sendiri; pemain mengemudi ke samping dan ke atas.
-
-1. **Balon:** ikuti jalan Leyla. Balon paling rapat ada di pinggir dan di atas jalannya, jadi terbang tinggi justru menyenggol paling banyak. Di 2300 sampai 3500 m balon baru naik dari dasar lembah.
-2. **Perisai:** titik cahaya ditembakkan ke Leyla dari kiri, kanan, atas, atau bawah. Ketupat menandai tempat menghalangi, garis di bawahnya sisa waktunya. Di tempat itu cincin muncul; Roll di pita hijau menangkisnya. Menghalangi tanpa Roll tetap merusak Leyla 0,75.
-3. **Misil manusia:** lampu merah dan nada rapat 4,6 detik, tanpa cincin. Selalu kena, dan bukan kegagalan.
-
-| | Kadet | Pilot | Ace |
-|---|---|---|---|
-| Tembakan yang ditahan pesawat Leyla | 5 | 4 | 3 |
-| Jumlah tembakan | 7 | 9 | 10 |
-| Detik sampai tiba | 5,6 | 4,5 | 3,7 |
-
-**Gagal:** pesawat Leyla rusak di babak 2 (ulang dari babak itu). **Bintang:** selesai; Leyla tidak pernah kena; tidak ada balon tersenggol.
-
-Alamat uji: `?misi=4.4&langsung=1&dari=1`. Bekukan: `&jarak=2600`, `&dari=1&ke=2&sisa=0.8`, `&tunggu=misil&lagi=1`, `&tunggu=ledak&lagi=4`.
-
-### 4.5 Tanpa Cincin
-
-Pedalaman Australia, malam berbintang keemasan. Pesawat: Pipit tua. Kode di `src/story/m45/`: `lari.ts` (aturan dan pilot uji), `gurun.ts`, `pemandangan.ts`, `main.ts`.
-
-1. **Lari:** misil pertama datang di detik 12,4 dan lambat, sambil Sekar mengajari membaca nadanya.
-2. **Cole:** terbang rendah di atas petak debu yang bertanda.
-3. **Mateo:** lewat celah sempit di dinding batu, tanpa burner. Jalan lebar di sebelahnya aman tetapi tidak dihitung.
-4. **Zainab:** tiap misil yang meleset menguras bahan bakarnya; membentur dinding mengembalikan 10%. Di pantai harus tinggal sedikit.
-5. **Garis pantai:** nadanya menjadi satu garis panjang. Goyangkan sayap kiri, kanan, kiri.
-
-| | Kadet | Pilot | Ace |
-|---|---|---|---|
-| Kena sampai gagal, tiap babak | 4 | 3 | 2 |
-| Detik misil sampai tiba | 3,1 | 2,5 | 2,1 |
-| Petak debu, dari 9 | 3 | 4 | 5 |
-| Celah, dari 4 | 2 | 3 | 3 |
-| Bahan bakar Zainab di pantai paling banyak | 30% | 25% | 20% |
-
-Naik di atas bibir ngarai lebih dari 2,4 detik: langsung kena. **Gagal:** kena terlalu banyak, atau pengejarnya belum menyerah di ujung babaknya; ulang dari babak itu. **Bintang:** sampai di pantai; tidak ada pengejar yang tergores; tidak pernah kena.
-
-Alamat uji: `?misi=4.5&langsung=1&dari=1` (2 = Mateo, 3 = Zainab). Bekukan: `&jarak=2500`, `&misil=0.7`, `&tunggu=salam&lagi=3`.
-
-### 4.6 Fajar
-
-Andes, sore. Pesawat: Pipit tua, lalu Rajawali Damar. Kode di `src/story/m46/`: `ungsi.ts` (aturan dan pilot uji), `andes.ts`, `pemandangan.ts`, `main.ts`.
-
-1. **Peringatan:** terbang ke teras kota di tengah tembakan. Roll menghindari peluru; tiap kali kena, 30 detik jam cerita hilang. Babak ini tidak bisa gagal.
-2. **Tiga perjalanan:** naik tegak, terbang ke lapangan bertanda, turun, lalu kamera pindah ke antrean berikutnya. Jam cerita berjalan 8 sampai 12 kali lebih cepat, dan terbang pulang memakan 2 menit 30 detik.
-3. **Keluar:** 34 sampai 36 detik untuk melewati batas aman. Mateo menjemput sebelas anak di sekolah atas; tidak ada tugas yang menyiratkan ia bisa diselamatkan.
-
-| | Kadet | Pilot | Ace |
-|---|---|---|---|
-| Jam berjalan (kali lebih cepat, bertambah 10% tiap perjalanan) | 8,2 | 10,6 | 12 |
-| Jarak dari tengah yang sah saat menyentuh tanah (m) | 17 | 11 | 9 |
-| Paling cepat bergeser saat menyentuh tanah (m/detik) | 16 | 12 | 10 |
-| Harus keluar sampai (m di jalur) | 6150 | 6750 | 6750 |
-| Angin di perjalanan kedua (m/detik) | 22 | 32 | 40 |
-
-Antrean selesai naik pada 32:00, 24:00, 16:00, dan 6:00 kalau pemain tidak terlambat. Perjalanan kelima tidak pernah cukup. **Gagal:** jamnya melewati 6:00 sebelum perjalanan keempat, atau masih di dalam lembah saat hitungan habis; ulang dari perjalanan itu. **Bintang:** antrean terangkut semua; tidak ada perjalanan yang terlambat; semua pendaratan sekali coba.
-
-Alamat uji: `?misi=4.6&langsung=1&dari=1` (2, 3; 4 = keluar dari lembah). Bekukan: `&tunggu=muat|naik|antar|turun|bongkar|pamit|keluar|putih&lagi=2`.
+Uji: `node tools/uji-fase5.mjs 5.3 5.4`. Gambar beku: `?misi=5.4&langsung=1&dari=0..4&fase=duel&pola=depan&lagi=1`, `?misi=5.3&langsung=1&dari=0..3&sejak=4&jenis=baris`.

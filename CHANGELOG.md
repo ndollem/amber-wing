@@ -25,6 +25,25 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - 4.6: Roll menghindari peluru penjaga; tiap kali kena, 30 detik hilang. Mendarat harus pelan, dan di Pilot dan Ace harus memakai burner untuk keluar. Pesan gagalnya menyebut burner.
 - 4.6: orang-orang yang terbungkus damar terlihat di kaki gunung, dan hilang bersama cahayanya.
 
+### Duel 5.4: Kadet lebih longgar, Ace lebih sulit
+- Kadet: cakram cahaya lebih tipis, lebih jarang, dan tandanya lebih awal. Belokan untuk melepaskan diri lebih singkat, bidikan lebih lapang, dan Cermin lebih lama goyah dan lebih lama tidak bisa Roll. Urutan dan ramainya duel tetap.
+- Ace: Cermin berbelok lebih tajam dan lebih sering, lebih cepat pulih dari Roll, lebih cepat menerjang, dan Jantung membalas dengan dua sampai tiga cakram.
+- Pilot tidak berubah. Dua pilot uji baru meniru jempol manusia.
+
+### Fase 5 lebih sulit dan lebih ramai
+Pemilik game menilai semuanya terlalu mudah: 5.3 sepi, dan duel 5.4 hanya menembak Cermin.
+- **5.3**: tiap lapis langit punya gelombang serangan sendiri. Formasi yang menembak, penyerbu yang menabrak di garis menyala, jepitan dari dua sisi, dan kapal pemintal yang menebar tirai damar bercelah. Armada di sekeliling ikut bertempur, dan simpul perisai harus ditahan sambil diserang.
+- **5.4**: Jantung menjadi sasaran. Sembilan kelopak sangkarnya harus dipecahkan, tiga di tiap putaran. Cermin merebut ekor pemain, harus dilepaskan dengan belokan tajam, dikejar, dipancing sampai Roll, lalu digoyahkan. Jantung membalas dengan cakram cahaya. Tembakan terakhir tidak berubah.
+- **5.1**: dua runtuhan tambahan, waktu lebih ketat, dan bongkah es yang jatuh ke ruang inti.
+- **5.2**: gelombang lebih besar, serangan lebih rapat, dan pengejar yang menerjang.
+- Gugur di duel 5.4 mengulang dari putarannya, dan jumlah kena tetap dihitung.
+
+### Cutscene Fase 5 bergerak
+- Terpasang di halaman Fase 5, dalam dua bahasa: pembuka dan penutup 5.1, pembuka 5.2 dan penutup untuk tiap front, pembuka 5.3, serta pembuka, penutup, dan kredit 5.4.
+- Penutup 5.2 mengikuti front yang dibela.
+- 5.4: langit biru pertama kali muncul di penutupnya. Adegan langit 3D tetap diputar kalau misinya diulang.
+- Kredit bergambar 3D diganti versi manga. Sesudah cincin di matahari mengecil, layar hitam sebentar, lalu layar judul biru. Versi lama tinggal sebagai cadangan kalau bahannya gagal dimuat.
+
 ### Misi 5.4 Jantung, langit biru, dan kredit
 - Lorong raksasa bersel cahaya. Penjaga di balkon mengangkat tangan, dan tidak ada yang menyerang. Menembak mereka bisa, tidak dibalas, dan menghilangkan satu bintang.
 - Duel Cermin tiga putaran di dalam ruang bulat: ia menyerang dulu, lalu menirukan pemain, lalu memburu dari belakang dan menerjang. Tidak ada tempat terbang tinggi atau menjauh.
@@ -63,6 +82,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ### Desain Fase 6
 - Semua benda untuk misi 6.1 sampai 6.5 dan kedua akhir cerita (`docs/pesawat/fase-6.md`, `npm run fase6`). Berisi spoiler.
+
 ### Fase 6 dibetulkan sesudah ulasan 6.2 sampai 6.5
 - 6.2: bar bertahan dan bar kuncian Zainab tidak lagi bernama mirip, penanda jelaga tidak menimpa kaca spion, dan Kadet tidak bisa lagi berputar terus tanpa pernah gagal.
 - 6.3: bintang menara sekarang "masih di atas 80%", dan pilot yang jatuh sempat ditolong di semua tingkat karena kawan lebih sering menjaga menara. Angka jarak yang bertumpuk menjadi tanda kecil.
@@ -81,11 +101,18 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Sisa benda Fase 4 punya usulan desain: gerbang uji, hanggar es, lava dan uap, pos pengintai, jet skuadron kedua, jet di dalam damar, pesawat Dr. Leyla, balon udara, misil manusia, Pipit tua, penjara gurun, kota batu, senapan penjaga, Fajar, dan pembawanya. Pengejar 4.5 memakai ulang jet skuadron.
 - Alap Damar versi A dipilih jadi yang resmi. Sisik sayap Walet Damar diperkecil. Pembawa Fajar lebih gelap dan lebih rinci. Logo Direktorat dirancang, dipakai di pembawa Fajar dan enam jet pilot muda. Desain semuanya disetujui pemilik game; belum dipasang di game.
 - Semua desain Fase 4 disetujui dan final, termasuk kapal Cermin dan benda tiap misi. Catatan Cermin disesuaikan dengan naskah 4.3: badan kapal tanpa merah, kain merah kusam di leher pilotnya hanya terlihat saat kokpit berhadapan dengan kokpit.
+
 ### Misi 6.4 Longhorn
 - Aurora di seluruh langit dan pantulannya di laut. Kota demi kota di bawah memadamkan lampunya, lalu berpendar keemasan.
 - Satu kali kena berarti mengulang, dari titik ulang yang dekat. Tiang merah menandai tempat pecahan armada akan jatuh, di semua ketinggian.
 - Yang selamat di 5.2 mengubah ruas tengahnya: Togar membuka lubang di dinding pecahan, atau Laras mengisi bahan bakar di udara.
 - Di puncak, pemain melontarkan mesinnya sendiri kepada Cole.
+
+### Penutup 4.5: sepatu anak
+- Sepatu anak di antara barang-barang Bayu sekarang sepatu kulit cokelat, bukan sepatu merah.
+
+### Penutup 4.6 bergerak
+- Penutup 4.6 terpasang di halaman Fase 4, dalam dua bahasa. Semua cutscene Fase 4 sekarang bergerak.
 
 ### Misi 6.3 Suara Dunia
 - Menjaga menara siaran di Alpen tanpa radar dan tanpa kunci misil: semua dibidik dengan tangan. Rudal tanpa awak datang dalam tiga lapis, dan yang terakhir harus kena beberapa kali.
@@ -106,6 +133,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Misi 6.1: misil sekarang menyelamatkan. Badai matahari mematikan mesin para pengejar, dan pemain membungkus mereka sebelum menghantam laut, sesudah bertanya "Boleh?".
 - Misil manusia tanpa cincin: lampu dan nada saja. Lima komponen damar tampil di HUD, dan radar padam di akhir misi.
 - Musuh yang dijatuhkan di Fase 2 dan 3 sekarang dihitung, untuk pembuka 6.0.
+
 ### Misi 4.6 Fajar: Fase 4 lengkap
 - Lembah berteras di Andes. Pipit menembus tembakan penjaga untuk memberi peringatan, lalu Rajawali Damar mengantar penduduk.
 - Tiga perjalanan yang berbeda: yang pertama tenang, yang kedua melawan angin lembah bersama Cole, yang ketiga bermuatan penuh ke tempat tinggi. Perjalanan keempat keluar dari lembah.
@@ -152,18 +180,9 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 - Latihan tiga langkah saat pertama kali, cara main bergambar di lembar misi, dan titik ulang di tiap babak.
 - Radar kecil dengan titik yang bertambah selama burner dipakai. Tidak dijelaskan, sesuai naskah.
 - Tab Fase 4 di daftar misi, dan Alap Damar di Hanggar. Cutscene-nya masih teks.
-### Desain Fase 6
-- Semua benda untuk misi 6.1 sampai 6.5 dan kedua akhir cerita (`docs/pesawat/fase-6.md`, `npm run fase6`). Berisi spoiler.
 
 ### Desain Fase 5
 - Amber Wing hibrida penuh dengan lima teknologi damar yang bisa dilepas satu per satu, Camar kutub, inti tua, hutan hijau di dalam es, Tembok Besar, Air Terjun Victoria, perisai, kapal utama, lorong, Penjaga di balkon, dan Jantung (`docs/pesawat/fase-5.md`, `npm run fase5`). Belum dipasang di game.
-
-### Desain pesawat Fase 4
-- Alap Damar, Walet Damar, dan Rajawali Damar: pesawat Fase 3 yang disatukan dengan mesin musuh. Nyala ambernya makin liar kalau burner dipakai lama. Belum dipasang di game (`docs/pesawat/fase-4.md`, `npm run fase4`).
-- Walet Damar dan Rajawali Damar disetujui. Alap Damar kini dua versi untuk dipilih: satu mesin besar di tengah, atau kedua mesinnya damar. Kapal Cermin dirancang.
-- Sisa benda Fase 4 punya usulan desain: gerbang uji, hanggar es, lava dan uap, pos pengintai, jet skuadron kedua, jet di dalam damar, pesawat Dr. Leyla, balon udara, misil manusia, Pipit tua, penjara gurun, kota batu, senapan penjaga, Fajar, dan pembawanya. Pengejar 4.5 memakai ulang jet skuadron.
-- Alap Damar versi A dipilih jadi yang resmi. Sisik sayap Walet Damar diperkecil. Pembawa Fajar lebih gelap dan lebih rinci. Logo Direktorat dirancang, dipakai di pembawa Fajar dan enam jet pilot muda. Desain semuanya disetujui pemilik game; belum dipasang di game.
-- Semua desain Fase 4 disetujui dan final, termasuk kapal Cermin dan benda tiap misi. Catatan Cermin disesuaikan dengan naskah 4.3: badan kapal tanpa merah, kain merah kusam di leher pilotnya hanya terlihat saat kokpit berhadapan dengan kokpit.
 
 ### Perbaikan panel cutscene Fase 3
 - 3.0: Mayor Wulan di mejanya, kelima jet terlihat utuh, dan bola kertas di lantai ikut bergerak.

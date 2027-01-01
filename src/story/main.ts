@@ -4,7 +4,7 @@ import { LEVELS, level, setLevel } from '../difficulty'
 import { onLang, t, type Key } from '../i18n'
 import { beep } from '../sound'
 import { $, wirePanel } from '../stage'
-import { adaAdegan, cutsceneReady, playCutscene } from './cutscene'
+import { adaAdegan, cutsceneReady, mangaReady, playCutscene } from './cutscene'
 import { dropManga, fetchManga, holding, loadManga, melt, saidInManga, warmManga } from './manga'
 import './dekat'
 import { DI_FASE6, DI_KHUSUS, SITUS, faseDiSini, rumah } from '../halaman'
@@ -15,7 +15,7 @@ import { emblem, loading, logo } from '../logo'
 import { onBack } from '../kembali'
 import { makeHangar } from './hanggar'
 import { makeRadio } from './radio'
-import { akhir, dibiarkan34, forget, markFlown, pilih, selamat52, markPart, reached, markSeen, progress, saveResult, seen } from './save'
+import { akhir, dibiarkan34, forget, markFlown, pilih, pilihan, selamat52, markPart, reached, markSeen, progress, saveResult, seen } from './save'
 import './story.css'
 import { CARA } from './cara'
 import { CARA5 } from './fase5/gambar'
@@ -43,7 +43,9 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
   const levels = () => { const r = row('ms-levels', ...LEVELS.map(l => { const b = button(t(`level.${l}`), () => { setLevel(l); paint?.() }); b.setAttribute('aria-pressed', String(l === level())); return b })); r.setAttribute('role', 'group'); r.setAttribute('aria-label', t('level')); return r }
   const stars = (mask: number) => { const n = el('span', 'ms-stars'); for (let i = 0; i < 3; i++) n.append(el('i', mask & (1 << i) ? 'on' : '', '★')); return n }
   /** pembuka dan penutup yang sudah diganti versi bergerak dihitung sebagai adegan baru, walaupun versi lamanya pernah ditonton. Naikkan angkanya kalau semuanya diganti lagi */
-  const REMADE = /^(0-|\d\.\d-(buka|tutup))/, key = (id: string) => (REMADE.test(id) && cutsceneReady(id) ? `${id}@3` : id), watched = (id: string) => seen(key(id))
+  const REMADE = /^(0-|\d\.\d-(buka|tutup|kredit))/, key = (id: string) => (REMADE.test(id) && cutsceneReady(id) ? `${id}@3` : id), watched = (id: string) => seen(key(id))
+  /** penutup misi ini. 5.2 punya dua, mengikuti front yang dibela */
+  const tutupnya = (m: Mission) => { if (m.id !== '5.2') return `${m.id}-tutup`; const id = `5.2-tutup-${pilihan()['5.2']?.front === 'airterjun' ? 'terjun' : 'tembok'}`; return mangaReady(id) ? id : '5.2-tutup' }
   /** lepaskan jempol yang masih menempel, supaya jet tidak langsung berbelok saat kendali kembali */
   const letGo = () => dispatchEvent(new Event('blur'))
   const scene = async (id: string, stay = false) => { show('cut', () => []); letGo(); if (!cutsceneReady(id)) melt(); 
@@ -137,11 +139,11 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
         el('h2', '', `${mission.uji ? t('uji.label') : mission.id}  ${t(`m${mission.id}` as Key)}`), el('p', 'ms-where', k('where')), el('p', 'ms-goal', k('goal')),
         ...(mission.polos ? [] : [row('ms-goals', ...[0, 1, 2].map(i => { const n = el('p', (p?.stars ?? 0) & (1 << i) ? 'on' : ''); n.append(el('i', '', '★'), el('span', '', mission.secret && !p ? '?' : k(`star${i}`))); return n }))]),
         mission.latihan || mission.cara ? caraMain() : el('p', 'ms-tip', part ? t('story.partNote') : k('tip')), mission.parts ? row('ms-picks', levels(), parts()) : levels(),
-        row('ms-acts', button(t('story.back'), board), ...(mission.uji?.adegan ?? []).map(a => button(t(a.nama), async () => { if (await scene(a.id)) briefing() })), ...(mission.uji ? [] : [button(t('story.watch'), async () => { if (await pembuka(mission.id === '1.1' ? null : sebelum())) briefing() }), ...(p || watched(`${mission.id}-tutup`) ? [button(t('story.watchEnd'), async () => { if (await scene(`${mission.id}-tutup`) && (!cutsceneReady(`${mission.id}-kredit`) || await scene(`${mission.id}-kredit`))) briefing() })] : [])]), ...(mission.id === '6.5' ? akhirnya(briefing) : []), ...(mission.latihan ? [button(t('story.latihan'), () => fly(false, -1))] : []), button(t('story.fly'), () => fly(false, part), 'go'))),
+        row('ms-acts', button(t('story.back'), board), ...(mission.uji?.adegan ?? []).map(a => button(t(a.nama), async () => { if (await scene(a.id)) briefing() })), ...(mission.uji ? [] : [button(t('story.watch'), async () => { if (await pembuka(mission.id === '1.1' ? null : sebelum())) briefing() }), ...(p || watched(tutupnya(mission)) ? [button(t('story.watchEnd'), async () => { if (await scene(tutupnya(mission)) && (!cutsceneReady(`${mission.id}-kredit`) || await scene(`${mission.id}-kredit`))) briefing() })] : [])]), ...(mission.id === '6.5' ? akhirnya(briefing) : []), ...(mission.latihan ? [button(t('story.latihan'), () => fly(false, -1))] : []), button(t('story.fly'), () => fly(false, part), 'go'))),
     ])
   }
   /** selama terbang: siapkan adegan tengah dan penutup misi ini, lalu unduh pembuka misi berikutnya. Bergiliran, jadi yang lebih dulu diputar juga lebih dulu selesai */
-  async function ahead() { if (mission.uji) return; const id = mission.id, next = MISSIONS[MISSIONS.indexOf(mission) + 1]; await warmManga(`${id}-tengah`); if (!watched(`${id}-tutup`)) await warmManga(`${id}-tutup`); if (mission.id === id && next?.load && !watched(`${next.id}-buka`)) await fetchManga(`${next.id}-buka`) }
+  async function ahead() { if (mission.uji) return; const id = mission.id, next = MISSIONS[MISSIONS.indexOf(mission) + 1]; await warmManga(`${id}-tengah`); for (const x of id === '5.2' ? ['5.2-tutup-tembok', '5.2-tutup-terjun'] : id === '5.4' ? ['5.4-tutup', '5.4-kredit'] : [`${id}-tutup`]) if (!watched(x)) await (id === '5.2' ? fetchManga(x) : warmManga(x)); if (mission.id === id && next?.load && !watched(`${next.id}-buka`)) await fetchManga(`${next.id}-buka`) }
   function fly(quick: boolean, from = 0) { void ahead(); if (!quick) markFlown(mission.id); stage?.start(level(), quick, from); show('', null) }
   function pause() {
     if (!flying || !$('ms-hud').classList.contains('on')) return // sesudah finis tidak ada jeda, supaya hasilnya pasti tersimpan
@@ -158,16 +160,21 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
     return n }
   function ribbon(id: string, got: boolean[] | null) { const n = el('div', 'ms-ribbon', t('story.over', { n: id })); n.setAttribute('role', 'status'); if (got) n.append(stars(got.reduce((m, s, i) => m | (s ? 1 << i : 0), 0))); document.body.append(n)
     let left = 4.5, last = performance.now(); requestAnimationFrame(function tick(now) { left -= Math.min(0.1, (now - last) / 1000); last = now; if (left > 0 && n.isConnected) requestAnimationFrame(tick); else n.remove() }) } // selama dunia berikutnya dimuat, waktunya tidak berjalan
+  /** gambar kredit 5.4 saat cincin di matahari mulai mengecil (detik) */ const CINCIN_MENGECIL = 42.4
+  const gelap = () => new Promise<void>(ok => { const n = el('div', 'ms-gelap'); document.body.append(n); setTimeout(() => { ok(); setTimeout(() => n.remove(), 700) }, 2600) })
   async function won(o: Outcome) {
-    const close = `${mission.id}-tutup`, record = saveResult(mission.id, o.stars, o.time)
+    const close = tutupnya(mission), record = saveResult(mission.id, o.stars, o.time)
     // penutup bergerak menyambung dari gambar terakhir misinya; latar menu baru dipasang di baliknya
     const moving = !watched(close) && cutsceneReady(close); if (moving) stage?.pause(true); else stage?.idle()
     const after = mission.uji ? undefined : MISSIONS[MISSIONS.indexOf(mission) + 1]; if (after?.load && !watched(`${after.id}-buka`)) setTimeout(() => warmManga(`${after.id}-buka`), 4000)
     // pertama kali: penutup langsung disambung pembuka misi berikutnya. Hasilnya cukup pita kecil, dan lengkapnya ada di daftar misi
     const next = after, chain = !o.peta /* peta hasil 3.4 harus selalu terlihat */ && !watched(close) && !!next?.load && !!next.seamless && phaseOf(next.id) === phaseOf(mission.id) /* akhir fase tetap punya layarnya sendiri */ && !watched(`${next.id}-buka`)
     if (!watched(close) && !(await scene(close, chain && cutsceneReady(`${next!.id}-buka`)))) return
-    // kredit di ujung 5.4: tanpa layar hasil, langsung kembali ke layar judul
-    const kredit = `${mission.id}-kredit`; if (cutsceneReady(kredit) && !seen(kredit)) { markSeen(kredit); if (await scene(kredit)) leave(); return }
+    // kredit di ujung 5.4: tanpa layar hasil. Ditonton sampai cincinnya mengecil = layar hitam sebentar, lalu layar judul. Dilewati = kejadian cincinnya berlangsung di layar judul (m54/judul.ts)
+    const kredit = `${mission.id}-kredit`; if (cutsceneReady(kredit) && !watched(kredit)) {
+      let detik = 0; const intip = setInterval(() => { detik = Math.max(detik, Number(layer.querySelector<HTMLElement>('.cs-root')?.dataset.g) || 0) }, 150), ok = await scene(kredit); clearInterval(intip); if (!ok) return
+      if (detik > CINCIN_MENGECIL) { markSeen('5.4-cincin'); await gelap() } return leave()
+    }
     if (chain) { ribbon(mission.id, mission.polos ? null : o.stars); mission = next!; return void enter() }
     if (moving) stage?.idle()
     const phase = mission.id === '1.5' ? 'story.phaseEnd' : mission.id === '2.4' ? 'story.phaseEnd2' : mission.id === '3.6' ? 'story.phaseEnd3' : mission.id === '4.6' ? 'story.phaseEnd4' : null
@@ -188,7 +195,7 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
     if (!holding()) loading(t(`m${mission.id}` as Key)); show('cut', () => []) // gambar terakhir penutup menutupi pergantian dunianya
     await new Promise(ok => requestAnimationFrame(() => setTimeout(ok, 30))) // beri kesempatan judulnya tampil
     if (signal.aborted) return false
-    stage = mission.load!({ signal: life.signal, radio, scene: { ready: cutsceneReady, warm: warmManga, says: saidInManga, play: middle }, win: o => void won(o), fail: failed, part: n => markPart(mission.id, n) })
+    stage = mission.load!({ signal: life.signal, radio, scene: { ready: cutsceneReady, manga: mangaReady, warm: warmManga, says: saidInManga, play: middle }, win: o => void won(o), fail: failed, part: n => markPart(mission.id, n) })
     if (stage) document.getElementById('load')?.remove()
     return !!stage
   }

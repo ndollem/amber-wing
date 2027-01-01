@@ -2,9 +2,9 @@
 import { level, type Level } from '../difficulty'
 import type { MissionId } from './missions'
 
-import { DI_FASE5 } from '../halaman'
+import { HALAMAN } from '../halaman'
 
-const KEY = DI_FASE5 ? 'amber-wing.cerita.fase5' : 'amber-wing.cerita' // halaman uji Fase 5 punya progres sendiri
+const KEY = HALAMAN === 'fase5' ? 'amber-wing.cerita.fase5' : 'amber-wing.cerita' // halaman uji Fase 5 punya progres sendiri
 interface Entry { stars: number; best: Partial<Record<Level, number>> }
 /** 3.4: nomor sektor yang dibiarkan utuh. Dibaca di 6.2 dan epilog; tidak pernah ditampilkan sebelum itu */
 /** 5.2: front yang dibela. Yang bertugas di sana selamat (tembok = Togar, airterjun = Kapten Laras), ikut terbang di 5.3, dan membantu di Fase 6; yang satunya terbungkus. Menurut permainan terakhir yang tamat */

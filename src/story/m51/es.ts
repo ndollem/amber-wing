@@ -19,6 +19,8 @@ export type Jenis = 'batu' | 'pilar' | 'jembatan' | 'longsor'
 export const RUNTUH: { u: number; j: Jenis; lat?: number[]; sisi?: 1 | -1 }[] = [
   { u: 780, j: 'batu', lat: [-34, 2] }, { u: 1420, j: 'pilar', sisi: 1 }, { u: 1980, j: 'jembatan' }, { u: 2560, j: 'longsor', sisi: -1 },
   { u: 3120, j: 'batu', lat: [0, 36] }, { u: 3640, j: 'jembatan' }, { u: 4020, j: 'pilar', sisi: -1 }, { u: 4560, j: 'longsor', sisi: 1 }, { u: 5060, j: 'batu', lat: [-36, 0] },
+  // tambahan: dua runtuhan yang menyusul rapat, jadi menghindar yang pertama harus sambil membaca yang kedua
+  { u: 1130, j: 'batu', lat: [0, 34] }, { u: 5480, j: 'pilar', sisi: -1 },
 ]
 export const UKUR = { batu: { r: 17, atas: 124 }, pilar: { atas: 62, r: 14 }, jembatan: { bawah: 54, r: 15 }, longsor: { long: 170, tinggi: 140 } }
 /** kecepatan runtuh sesudah tandanya habis (detik sampai menutup) */ export const JATUH = 0.9
@@ -34,6 +36,7 @@ export class Runtuhan {
   }
   /** lebar timbunan longsor sekarang, dari dindingnya */ tepi() { const h = half(this.s); return h - Math.max(0, 2 * h - this.bebas) * easy((this.t - this.tanda) / 1.2) }
 }
+/** jari-jari bongkah yang jatuh ke ruang inti (m) */ export const BONGKAH_R = 13
 export type Fase = 'turun' | 'hewan' | 'angkat' | 'balik' | 'keluar' | 'jatuh' | 'habis' | 'selesai'
 export class Es {
   f = new Flight({ ...FRAME }); phase: Fase = 'turun'; time = 0; t = 0
@@ -45,8 +48,8 @@ export class Es {
   /** ruang inti: letak dari pusat, laju, meteran 0..1 */ u = 0; w = 0; vu = 0; vw = 0; tahan = 0; dalam = false
   /** tinggi di atas dasar */ get rel() { return this.f.pos.y - lantai(this.s) }
   get out() { return LONG - this.s }
-  on: { bump?(): void; lelah?(): void; crash?(n: number): void; lanjut?(): void; atas?(): void; suar?(i: number): void; lewat?(i: number): void; tambah?(i: number, d: number): void; hutan?(): void; hewan?(): void; angkat?(): void; terangkat?(): void; keluar?(): void; runtuh?(r: Runtuhan): void; hantam?(r: Runtuhan): void; mulut?(): void; tembus?(bersih: boolean): void; habis?(): void; selesai?(): void; latih?(n: number): void; beres?(): void } = {}
-  /** kali kehabisan waktu: tiap kali mengulang diberi waktu lebih, supaya suar yang terlewat tidak membuat buntu */ telat = 0; /** jatuh di seluruh misi, tidak dihapus saat mengulang */ jatuhSemua = 0; private tambahan = 0; /** detik paling lama kaitnya menunggu percakapan selesai */ tungguKata = 0; /** pemain sudah menggeser pesawat di ruang inti; kaitnya tidak bekerja sendiri */ digeser = false; private miringT = 0; /** sayap baru lepas dari Miring karena ditahan terlalu lama */ lelah = 0
+  on: { bump?(): void; bongkah?(): void; pecah?(u: number, w: number, kena: boolean): void; lelah?(): void; crash?(n: number): void; lanjut?(): void; atas?(): void; suar?(i: number): void; lewat?(i: number): void; tambah?(i: number, d: number): void; hutan?(): void; hewan?(): void; angkat?(): void; terangkat?(): void; keluar?(): void; runtuh?(r: Runtuhan): void; hantam?(r: Runtuhan): void; mulut?(): void; tembus?(bersih: boolean): void; habis?(): void; selesai?(): void; latih?(n: number): void; beres?(): void } = {}
+  /** kali kehabisan waktu: tiap kali mengulang diberi waktu lebih, supaya suar yang terlewat tidak membuat buntu */ telat = 0; /** jatuh di seluruh misi, tidak dihapus saat mengulang */ jatuhSemua = 0; private tambahan = 0; /** detik paling lama kaitnya menunggu percakapan selesai */ tungguKata = 0; /** pemain sudah menggeser pesawat di ruang inti; kaitnya tidak bekerja sendiri */ digeser = false; /** bongkah yang jatuh ke ruang inti: letak bayangannya, dan detik sejak tandanya */ bongkah: { u: number; w: number; t: number } | null = null; private bongkahT = 3; private miringT = 0; /** sayap baru lepas dari Miring karena ditahan terlalu lama */ lelah = 0
   private told = new Set<string>(); private heal = 0; private atasT = 0; private ulang = LONG; private dua = 0
   constructor(public level: Level) { this.reset() }
   get tune() { return ES[this.level] }
@@ -61,7 +64,7 @@ export class Es {
   /** from: 0 awal, 1 ruang inti, 2 jalan keluar. sisa = lanjut sesudah jatuh, dari suar terakhir */
   reset(level = this.level, from = 0, sisa = false) {
     this.level = level; const T = this.tune, f = (this.f = new Flight({ ...FRAME })); f.slot = f.sheer = true
-    this.t = this.safe = this.tilt = this.slow = this.lat = this.heal = this.atasT = this.u = this.w = this.vu = this.vw = this.tahan = this.tungguKata = this.miringT = this.lelah = 0; this.hold = this.brake = this.dalam = this.dibantu = this.digeser = false; this.hp = T.hp; this.latih = this.beres = 0
+    this.t = this.safe = this.tilt = this.slow = this.lat = this.heal = this.atasT = this.u = this.w = this.vu = this.vw = this.tahan = this.tungguKata = this.miringT = this.lelah = 0; this.hold = this.brake = this.dalam = this.dibantu = this.digeser = false; this.bongkah = null; this.bongkahT = 2.2; this.hp = T.hp; this.latih = this.beres = 0
     if (!sisa) { this.jatuh = 0; this.told.clear(); this.lewatSuar = SUAR.map(() => false); this.ulang = RUANG.s - 260 }
     if (!from && !sisa) { this.time = this.hits = this.telat = this.jatuhSemua = this.tambahan = 0; this.suar = SUAR.map(() => false); this.bersih = true } if (from === 2 && !sisa) { if (!this.time) this.suar = SUAR.map(() => true); this.bersih = true }
     this.checkpoint = from; this.arah = from === 2 ? -1 : 1; this.s = from === 0 ? MULAI : from === 1 ? RUANG.s - 420 : this.ulang; this.phase = from === 2 ? 'keluar' : 'turun'
@@ -125,6 +128,7 @@ export class Es {
     this.vu += (f.sx * 46 + g.u - this.vu * 1.5 - this.u * bantu) * dt; this.vw += (f.sy * 46 + g.w - this.vw * 1.5 - this.w * bantu) * dt; this.u = clamp(this.u + this.vu * dt, -90, 90); this.w = clamp(this.w + this.vw * dt, -90, 90)
     f.bank = lerp(f.bank, -clamp(this.vu / 60, -0.4, 0.4), damp(5, dt)); f.pitch = lerp(f.pitch, -clamp(-this.vw / 90, -0.3, 0.3), damp(5, dt)); this.tempatkan()
     this.dalam = Math.hypot(this.u, this.w) < T.lingkar; if (Math.hypot(inp.x, inp.y) > 0.15) this.digeser = true; this.tahan = clamp(this.tahan + (this.dalam && this.digeser ? dt / T.tahan : -dt / (T.tahan * 1.6)), 0, 1)
+    const b = this.bongkah; if (!b) { if (this.digeser && this.tahan < 0.88 && (this.bongkahT -= dt) <= 0) { this.bongkah = { u: clamp(this.u, -26, 26), w: clamp(this.w, -26, 26), t: 0 }; this.on.bongkah?.() } } else if ((b.t += dt) >= T.bongkah) { const kena = Math.hypot(this.u - b.u, this.w - b.w) < BONGKAH_R; this.bongkah = null; this.bongkahT = T.bongkah * 1.7; this.on.pecah?.(b.u, b.w, kena); if (kena) { this.tahan = Math.max(0, this.tahan - 0.35); const d = Math.hypot(this.u - b.u, this.w - b.w) || 1; this.vu += ((this.u - b.u) / d) * 34; this.vw += ((this.w - b.w) / d) * 34; } }
     if (this.tungguKata > 0 && this.tahan > 0.9) { this.tahan = 0.9; this.tungguKata -= dt }
     if (this.tahan >= 1) { this.phase = 'balik'; this.t = 0; this.on.terangkat?.() }
   }
@@ -175,7 +179,7 @@ export function makePilot(e: Es, h: Habit, seed = 1) {
     t += dt; const { f } = e, g = (k: number) => h.shake * Math.sin(t * k + seed) * Math.sin(t * k * 0.4 + seed * 2), out: Input = { ...still }; let hold = false
     if (h.diam) { e.hold = false; return out }
     const s = e.suarDepan; if (s && e.bisaSuar && mau[s.i]) e.pasang()
-    if (e.phase === 'angkat') { out.x = clamp(-e.u / 24 - e.vu / 22 + g(1.3), -1, 1); out.y = clamp(-e.w / 24 - e.vw / 22 + g(1.7), -1, 1) }
+    if (e.phase === 'angkat' && e.bongkah && e.bongkah.t > h.lag + 0.25 && Math.hypot(e.u - e.bongkah.u, e.w - e.bongkah.w) < BONGKAH_R + 5) { const du = e.u - e.bongkah.u || 1, dw = e.w - e.bongkah.w || 0.3, d = Math.hypot(du, dw); out.x = du / d; out.y = dw / d } else if (e.phase === 'angkat') { out.x = clamp(-e.u / 24 - e.vu / 22 + g(1.3), -1, 1); out.y = clamp(-e.w / 24 - e.vw / 22 + g(1.7), -1, 1) }
     else if (e.phase === 'turun' || e.phase === 'keluar') {
       const q = e.aman(), jauh = clamp(f.speed * 0.9, 70, 150), p = at(e.s + e.arah * jauh, q.lat * e.arah), yaw = wrap(Math.atan2(-(p.x - f.pos.x), -(p.z - f.pos.z)) - f.yaw)
       out.x = clamp(-yaw * 3 + g(1.3), -1, 1); out.y = h.tinggi ? -1 : clamp((e.rel - q.y) / 26 + g(1.7) * 0.6, -1, 1); hold = q.miring && h.miring; out.burner = !!h.burner && e.arah < 0 && !e.bahaya && e.celah > 500

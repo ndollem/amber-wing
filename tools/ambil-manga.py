@@ -44,7 +44,7 @@ def amplop(mp3, mulai, lama):
     return [round(float(x), 2) for x in out]
 def lengkapi_subtitle(nama, c, folder):
     """kalimat yang masih diucapkan saat panel berganti, atau yang teksnya tertinggal di daftar, ditambahkan ke panelnya. Sumbernya vo/waktu-baris.json dari sesi manga; yang sudah tertulis tidak diubah"""
-    r = baca(f'{folder}/vo/waktu-baris.json'); w = json.loads(r) if r else {}; n = 0
+    r = baca(f'{folder}/vo/waktu-baris.json'); w = json.loads(r) if r else {}; r = baca(f'{folder}/vo/waktu-cabang.json'); w |= json.loads(r) if r else {}; n = 0
     for x in c['audio']:
         for b in (w.get(os.path.basename(x['berkas'])[:-4]) or {}).get('baris', []):
             m, s = x['mulai'] + b['mulai'], x['mulai'] + b['selesai']

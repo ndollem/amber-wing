@@ -1,11 +1,11 @@
 // Kumpulkan bahan cutscene jadi untuk situs sendiri: npm run situs:bahan   -> situs-bahan/ (tidak ikut ke git di branch kode)
-// Fase 1 dan 2 dari padat/setia, Fase 3 ke atas dari bahan-fase3 (asli). Hanya adegan di `disetujui` (docs/bahan/halaman.json) dan semua adegan Fase 1 dan 2. Tidak ada yang dikecilkan di sini.
+// Fase 1 dan 2 dari padat/setia, Fase 3 dan 4 dari bahan-fase3, Fase 5 dari bahan-fase5 (asli). Hanya adegan di `disetujui` (docs/bahan/halaman.json) dan semua adegan Fase 1 dan 2. Tidak ada yang dikecilkan di sini.
 // Hasilnya disimpan di branch `bahan-situs`, supaya build situs tinggal mengambilnya tanpa mengolah gambar (tools/situs.mjs).
 import { createHash } from 'node:crypto'
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 const root = new URL('..', import.meta.url).pathname, ke = join(root, 'situs-bahan'), atur = JSON.parse(readFileSync(join(root, 'docs/bahan/halaman.json'))), baca = f => JSON.parse(readFileSync(f)), sidik = b => createHash('sha256').update(b).digest('hex')
-const sumber = [[join(root, 'padat', atur.utama.versi), id => /^[012][.-]/.test(id)], [join(root, 'bahan-fase3'), id => /^[3-6]\./.test(id) && atur.disetujui.includes(id)]]
+const sumber = [[join(root, 'padat', atur.utama.versi), id => /^[012][.-]/.test(id)], [join(root, 'bahan-fase3'), id => /^[34]\./.test(id) && atur.disetujui.includes(id)], [join(root, 'bahan-fase5'), id => /^5\./.test(id) && atur.disetujui.includes(id)]]
 rmSync(ke, { recursive: true, force: true }); const hasil = { cutscene: {}, bahan: {}, suara: { en: 'manga/suara-en.json' } }, suara = {}
 const salin = (dari, f, tercatat) => { const isi = readFileSync(join(dari, f)), s = sidik(isi); if (tercatat && tercatat[0] !== s) throw new Error(`${f}: isinya tidak sama dengan daftarnya`); mkdirSync(dirname(join(ke, f)), { recursive: true }); cpSync(join(dari, f), join(ke, f)); hasil.bahan[f] = [s, isi.length] }
 for (const [dari, boleh] of sumber) {

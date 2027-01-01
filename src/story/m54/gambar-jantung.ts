@@ -9,7 +9,10 @@ import { makeCermin } from '../m42/pemandangan'
 import type { Rig } from '../rig'
 import { kawan } from '../skuadron'
 import { toon } from '../toon'
-import { LORONG, PUSAT, RUANG_R, TIRU, Y, type Jantung } from './jantung'
+import { COMMON, FRAG, hot } from '../../glsl'
+import { inMirror } from '../mirror'
+import { BESAR_J, KELOPAK as N_KEL } from './duel'
+import { LORONG, PUSAT, RUANG_R, Y, type Jantung } from './jantung'
 
 const RUAS = 11, ORANG = 40, KELOPAK = 9
 /** satu kelopak pintu: irisan juring yang melengkung, engselnya di tepi luar */
@@ -17,6 +20,8 @@ function kelopak(R: number) { const P: number[] = [], n = 7, a = Math.PI / KELOP
 
 /** dinding sel dibuat lebih tenang dan lebih gelap, supaya jet, Cermin, dan cahayanya selalu lebih menonjol. Dilihat dari dalam, jadi kedua sisinya digambar */
 function lembut<T extends THREE.Object3D>(o: T, k: number): T { o.traverse(n => { const m = (n as THREE.Mesh).material as THREE.ShaderMaterial | undefined; if (!m?.fragmentShader) return; m.side = THREE.DoubleSide; m.fragmentShader = m.fragmentShader.replace(/(if \(m > 11\.5\) \{[\s\S]*?)o = vec4\(col, 1\.0\); return; \}/, `$1 float jauhD = length(wp - uCam); col = mix(col, vec3(0.47, 0.235, 0.1), ${k.toFixed(2)} + ${k > 0.3 ? '0.34 * smoothstep(120.0, 900.0, jauhD)' : '0.5 * smoothstep(250.0, 1100.0, jauhD)'}); o = vec4(col, 1.0); return; }`) }); return o }
+/** Jantung yang kelopaknya bisa lepas satu per satu: uPatah[i] 0..1 = kelopak ke-i terlempar keluar, jatuh, lalu hilang */
+const JANTUNG_PATAH = { ...JANTUNG, gerak: { angka: () => ({ ...JANTUNG.gerak!.angka(), uPatah: { value: Array(N_KEL).fill(0) } }), vertex: JANTUNG.gerak!.vertex.replace('uniform float uBuka, uRetak;', 'uniform float uBuka, uRetak, uPatah[9];').replace('return p + d * uBuka', 'float q = uPatah[int(aSendi - 0.5)]; if (q > 0.0) { vec3 s = vec3(cos(a - 0.35), -0.2, sin(a - 0.35)) * 38.0; p = s + (p - s) * (1.0 - 0.75 * q) * step(q, 0.999) + d * 60.0 * q - vec3(0.0, 70.0 * q * q, 0.0); } return p + d * uBuka') } } as unknown as typeof JANTUNG
 export function makeKapal(rig: Rig, run: () => Jantung) {
   const { scene, uniforms, fx } = rig, dalam = new THREE.Group(), v = new THREE.Vector3(), o = new THREE.Object3D(); scene.add(dalam)
   // --- lorong: satu ruas, digambar berulang di depan jet
@@ -29,16 +34,20 @@ export function makeKapal(rig: Rig, run: () => Jantung) {
   const misil = Array.from({ length: 5 }, () => { const m = rig.jet.buildMissile(); m.scale.setScalar(2.2); m.visible = false; scene.add(m); return m })
   // --- ruang bulat dan Jantung
   const ruang = new THREE.Group(); ruang.position.copy(PUSAT); dalam.add(ruang); const bola = benda(ruang, uniforms, RUANG, { kabut: false, tepi: false, urut: 0 }); bola.scale.setScalar(RUANG_R / 420); lembut(bola, 0.42)
-  const jantung = benda(ruang, uniforms, JANTUNG, { kabut: false, urut: 2 }); jantung.scale.setScalar(3.4)
+  const jantung = benda(ruang, uniforms, JANTUNG_PATAH, { kabut: false, urut: 2 }); jantung.scale.setScalar(BESAR_J); inMirror(bola); inMirror(jantung)
   const cermin = makeCermin(scene, uniforms, 2.1)
   const EKOR = 46, isi = [false, false], ekor = [0, 1].map(() => { const g = new THREE.Line(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(EKOR * 3), 3)), new THREE.LineBasicMaterial({ color: '#e2fff4', toneMapped: false })); g.frustumCulled = false; g.renderOrder = 6; g.visible = false; scene.add(g); return g })
+  // cakram cahaya Jantung: pita setinggi bahayanya, dan garis tipis di ketinggian itu selama tandanya
+  const pita = [0, 1, 2].map(() => { const u = { ...uniforms, uTanda: { value: 0 } }, m = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 72, 1, true), new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: u, side: THREE.DoubleSide, depthWrite: false, vertexShader: COMMON + 'out vec3 op; void main(){ op = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: COMMON + FRAG + `uniform float uTanda; in vec3 op; out vec4 o; void main(){ float t = abs(op.y) * 2.0; if (uTanda > 0.5) { if (fract(atan(op.z, op.x) * 12.0 + uTime * 2.0) < 0.35) discard; o = vec4(${hot('#ff6a3c')}, 1.0); return; } float n = texture(uBrush, vec2(atan(op.z, op.x) * 1.6, op.y * 0.4 - uTime * 0.7)).g; if (bayer() > 1.05 - t * 0.75 + (n - 0.5) * 0.9) discard; o = vec4(t < 0.3 ? ${hot('#fffbe6')} : t < 0.65 ? ${hot('#ffd77a')} : ${hot('#f0a02c')}, 1.0); }` })); m.frustumCulled = false; m.renderOrder = 7; m.visible = false; scene.add(m); return { m, u } })
+  // cincin penanda di kelopak yang harus dipecahkan
+  const sasar = [0, 1, 2].map(() => { const m = new THREE.Mesh(new THREE.TorusGeometry(34, 2.6, 4, 6), new THREE.MeshBasicMaterial({ toneMapped: false })); m.frustumCulled = false; m.renderOrder = 5; m.visible = false; scene.add(m); return m })
   // garis terjangan: kolom cahaya tipis yang makin tebal
   const garis = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 6, 1, true).rotateX(Math.PI / 2).translate(0, 0, 0.5), new THREE.MeshBasicMaterial({ toneMapped: false, side: THREE.DoubleSide })); garis.frustumCulled = false; garis.renderOrder = 7; garis.visible = false; scene.add(garis)
   // kawan menahan pintu di dekat dinding: terlihat jauh, dikejar cahaya kecil
   const r = rng(6), tim = (['zainab', 'cole', 'hana'] as const).map((s, i) => { const j = kawan(scene, uniforms, s); j.trail.visible = false; j.u.uBurn.value = 0.8; return { j, s, a: i * 2.1, h: 90 - i * 120 } })
   let buka = 0
   return {
-    dalam, cermin, jantung, ekor, tim, misil,
+    dalam, cermin, jantung, ekor, sasar, pita, tim, misil,
     step(dt: number, T: number) {
       const g = run(), P = g.phase, diLorong = P === 'lorong', diRuang = !diLorong && P !== 'langit' && P !== 'selesai'; dalam.visible = diLorong || diRuang; lorong.visible = diLorong; ruang.visible = diRuang
       if (diLorong) {
@@ -51,11 +60,12 @@ export function makeKapal(rig: Rig, run: () => Jantung) {
       if (P === 'benteng' || P === 'diam' || P === 'tembak') { const lebar = P === 'benteng' ? smooth(1.2, 3.2, g.t) : 1; cermin.u.uLentur.value = -0.5 * lebar; cermin.group.scale.setScalar(2.9 * (1 + 0.12 * lebar)); cermin.u.uNyala.value = 0.4 + 0.5 * lebar } else cermin.group.scale.setScalar(P === 'masuk' ? 2.1 : 3.2)
       // asap dari kedua ujung sayapnya, supaya arahnya selalu terbaca
       ekor.forEach((g, i) => { g.visible = P === 'duel' && adaCermin; if (!g.visible) { isi[i] = false; return } cermin.group.updateMatrixWorld(); v.set(i ? 7 : -7, 0.6, 2).applyMatrix4(cermin.group.matrixWorld); const a = g.geometry.getAttribute('position') as THREE.BufferAttribute, d = a.array as Float32Array; if (!isi[i]) { isi[i] = true; for (let k = 0; k < EKOR; k++) d.set([v.x, v.y, v.z], k * 3) } if (dt) d.copyWithin(3, 0, (EKOR - 1) * 3); d.set([v.x, v.y, v.z]); a.needsUpdate = true })
-      cermin.u.uTangan.value = 0; if (adaCermin && P === 'jatuh' && Math.random() < 0.8) fx.damaged(cermin.group.position, true); if (adaCermin && P === 'duel' && g.kena && Math.random() < 0.05 + 0.08 * g.putaran) fx.damaged(cermin.group.position, false)
-      if (diRuang) { jantung.rotation.y = g.checkpoint > 3 || P === 'benteng' ? 0.949 - Math.atan2(g.arah.z, g.arah.x) : T * 0.12; const mau = P === 'retak' ? 1 : P === 'jatuh' ? 0.25 * smooth(1.5, 5, g.t) : 0; buka += (mau - buka) * Math.min(1, dt * 1.4); if (!dt) buka = mau; jantung.angka.uBuka.value = buka; jantung.angka.uRetak.value = P === 'retak' ? smooth(0.6, 4.6, g.t) : 0 }
-      const S = P === 'duel' && (g.pola === 'siap' || g.pola === 'terjang'); garis.visible = S; if (S) { const k = g.pola === 'siap' ? 1 - g.pt / g.tune.terjang : 1, w = g.pola === 'siap' ? 0.7 + 3.4 * k * k : 6; garis.position.copy(g.garis.dari); garis.lookAt(v.copy(g.garis.dari).add(g.garis.arah)); garis.scale.set(w, w, g.garis.jauh * 1.5); (garis.material as THREE.MeshBasicMaterial).color.setRGB(1, k > 0.8 || Math.sin(T * 30 * (0.4 + k)) > 0 ? 0.86 : 0.5, g.pola === 'siap' ? 0.3 : 0.8, THREE.LinearSRGBColorSpace) }
+      cermin.u.uTangan.value = 0; if (adaCermin && P === 'jatuh' && Math.random() < 0.8) fx.damaged(cermin.group.position, true); if (adaCermin && P === 'duel' && (g.d.pola === 'goyah' || Math.random() < 0.04 * g.putaran) && Math.random() < 0.7) fx.damaged(cermin.group.position, false)
+      if (diRuang) { jantung.rotation.y = g.d.putar; { const q = (jantung.angka as unknown as { uPatah: { value: number[] } }).uPatah.value, habis = g.checkpoint > 3 || P === 'benteng'; g.d.kelopak.forEach((k, i) => { q[i] = habis ? 1 : Math.min(1, k.patah / 1.5) }) } const mau = P === 'retak' ? 1 : P === 'jatuh' ? 0.25 * smooth(1.5, 5, g.t) : 0; buka += (mau - buka) * Math.min(1, dt * 1.4); if (!dt) buka = mau; jantung.angka.uBuka.value = buka; jantung.angka.uRetak.value = P === 'retak' ? smooth(0.6, 4.6, g.t) : 0 }
+      const S = P === 'duel' && (g.d.pola === 'siap' || g.d.pola === 'terjang'); garis.visible = S; if (S) { const k = g.d.pola === 'siap' ? 1 - g.d.pt / g.tune.terjang : 1, w = g.d.pola === 'siap' ? 0.7 + 3.4 * k * k : 6; garis.position.copy(g.d.garis.dari); garis.lookAt(v.copy(g.d.garis.dari).add(g.d.garis.arah)); garis.scale.set(w, w, g.d.garis.jauh * 1.5); (garis.material as THREE.MeshBasicMaterial).color.setRGB(1, k > 0.8 || Math.sin(T * 30 * (0.4 + k)) > 0 ? 0.86 : 0.5, g.d.pola === 'siap' ? 0.3 : 0.8, THREE.LinearSRGBColorSpace) }
+      pita.forEach((q, i) => { const G = P === 'duel' ? g.d.gelombang[i] : undefined; q.m.visible = !!G && !Number.isNaN(G.y); if (!q.m.visible || !G) return; const tanda = G.t < 0; q.u.uTanda.value = tanda ? 1 : 0; q.m.position.set(PUSAT.x, G.y, PUSAT.z); const R = tanda ? Math.max(200, Math.hypot(g.f.pos.x - PUSAT.x, g.f.pos.z - PUSAT.z) - 170) : G.r; q.m.scale.set(R, tanda ? 5 : g.tune.tebal * 2, R) })
+      sasar.forEach((m, i) => { const k = P === 'duel' ? g.d.sisaKelopak[i] : undefined; m.visible = !!k; if (!k) return; m.position.copy(k.e.pos).addScaledVector(k.arah, 26); m.lookAt(v.copy(m.position).add(k.arah)); m.rotateZ(T * 0.8); m.scale.setScalar(1 + 0.07 * Math.sin(T * 7)); const bebas = g.d.pola !== 'jaga'; (m.material as THREE.MeshBasicMaterial).color.setRGB(bebas ? 0.36 : 1, bebas ? 1 : 0.45, bebas ? 0.63 : 0.2, THREE.LinearSRGBColorSpace) })
       const tempur = diRuang && P !== 'masuk'; for (const q of tim) { q.j.group.visible = tempur || P === 'masuk'; if (!q.j.group.visible) continue; q.a += dt * 0.21; const R = 820; q.j.group.position.set(PUSAT.x + Math.cos(q.a) * R, PUSAT.y + q.h + 50 * Math.sin(q.a * 3), PUSAT.z + Math.sin(q.a) * R); q.j.group.rotation.order = 'YXZ'; q.j.group.rotation.set(0.1 * Math.cos(q.a * 3), Math.PI - q.a, 0.7); q.j.group.scale.setScalar(2.4); if (q.s === 'cole' && (g.putaran === 3 || g.checkpoint > 3) && Math.random() < 0.5) fx.damaged(q.j.group.position, true); if (P === 'duel' && Math.random() < 0.02) { v.copy(q.j.group.position).add(o.position.set((r() - 0.5) * 120, (r() - 0.5) * 80, (r() - 0.5) * 120)); fx.flare(v) } }
     },
   }
 }
-void TIRU

@@ -8,6 +8,7 @@ for id, c in json.load(open(f'{a.ke}/manga/daftar-cutscene.json'))['cutscene'].i
     q = json.load(open(f"{a.ke}/{c['paket']}")); r = subprocess.run(['git', 'show', f"{a.dari}:{os.path.dirname(c['paket'])}/vo/waktu-baris.json"], capture_output=True)
     if r.returncode: print(id, 'tanpa waktu-baris'); continue
     w = json.loads(r.stdout)
+    r = subprocess.run(['git', 'show', f"{a.dari}:{os.path.dirname(c['paket'])}/vo/waktu-cabang.json"], capture_output=True); w |= json.loads(r.stdout) if r.returncode == 0 else {}  # 5.2: tiap cabang punya rekamannya sendiri
     def tertulis(t):
         z = [z for z in q['panel'] if z['mulai'] <= t][-1]; s = [s for s in z['subtitle'] if s['mulai'] <= t]; return s[-1]['id'] if s else ''
     for x in q['audio']:

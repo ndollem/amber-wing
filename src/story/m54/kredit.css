@@ -11,3 +11,4 @@ body:has(.kd-tutup) :is(.cs-skip, .cs-lang, .cs-back) { display: none }
 .mode-cerita.ms-jantung.m54-lorong.ms-fly #hp { display: none }
 .kd-beku > * { transition: none !important }
 /* keterangan tempat tidak tertutup tombol kembali */ #ms-cut:has(.cs-back) .cs-place { left: 104px }
+.mode-cerita.ms-jantung.ms-hunted #rear { display: block; left: 12px; top: 128px; margin: 0; width: 164px; height: 66px }

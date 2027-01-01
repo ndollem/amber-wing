@@ -13,6 +13,9 @@ KATA = {'4.2-tutup': [(30.67, 32.28), (32.51, 35.11), (33.67, 36.31), (36.61, 39
 p = argparse.ArgumentParser(); p.add_argument('--dari', default='origin/claude/keen-heisenberg-2cgkxw'); p.add_argument('--ke', default='public'); p.add_argument('adegan', nargs='*'); a = p.parse_args()
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); pub = os.path.join(root, a.ke)
 baca = lambda f: subprocess.run(['git', 'show', f'{a.dari}:{f}'], cwd=root, capture_output=True, check=True).stdout
+def cabang(f):
+    """penutup yang bercabang (5.2): rekaman tiap cabang punya waktu barisnya sendiri"""
+    r = subprocess.run(['git', 'show', f'{a.dari}:{f}/waktu-cabang.json'], cwd=root, capture_output=True); return {k: {'panel': [], **v} for k, v in json.loads(r.stdout).items()} if r.returncode == 0 else {}
 def pcm(isi):
     v = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', '-', '-ac', '1', '-ar', '8000', '-f', 's16le', '-'], input=isi, capture_output=True, check=True).stdout, '<i2').astype(float); return np.abs(v), len(v) / 8000
 def keras(v):  # sama dengan amplop() di ambil-manga.py
@@ -20,7 +23,7 @@ def keras(v):  # sama dengan amplop() di ambil-manga.py
 d = json.load(open(f'{pub}/manga/daftar-cutscene.json')); f_en = f'{pub}/manga/suara-en.json'; hasil = json.load(open(f_en)) if a.adegan and os.path.exists(f_en) else {}
 for id, c in d['cutscene'].items():
     if a.adegan and id not in a.adegan: continue
-    q = json.load(open(f"{pub}/{c['paket']}")); folder = os.path.dirname(c['paket']); w = json.loads(baca(f'{folder}/en/vo/waktu-baris.json'))
+    q = json.load(open(f"{pub}/{c['paket']}")); folder = os.path.dirname(c['paket']); w = json.loads(baca(f'{folder}/en/vo/waktu-baris.json')); w |= cabang(f'{folder}/en/vo')
     titik = {}; baris = []; audio = []; amp = []; geser = 0.0; panel = {x['kode']: x for x in q['panel']}; akhir_id = 0
     for i, x in enumerate(q['audio']):
         nama = os.path.basename(x['berkas'])[:-4]; isi = baca(f'{folder}/en/vo/{nama}.mp3'); v, lama = pcm(isi); _, lama_id = pcm(open(f"{pub}/{x['berkas']}", 'rb').read()); keluar = f'{folder}/en/{nama}.mp3'; os.makedirs(os.path.dirname(f'{pub}/{keluar}'), exist_ok=True); open(f'{pub}/{keluar}', 'wb').write(isi)

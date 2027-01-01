@@ -46,7 +46,7 @@ export interface Sektor34 { n: number; x: number; z: number; siapa: string; goso
 export interface MissionHost {
   signal: AbortSignal; radio: Radio
   /** adegan panel di tengah misi. ready = halamannya sudah ada; play menghentikan permainan, memutarnya, lalu melanjutkan. Hasil play false = gagal diputar, pakai pengganti */
-  scene: { ready(id: string): boolean; /** muat bahannya lebih dulu */ warm(id: string, /** sebentar lagi diputar */ soon?: boolean): void; play(id: string): Promise<boolean>; /** baris radio ini sudah diucapkan di adegan itu */ says(id: string, code: Code): boolean }
+  scene: { ready(id: string): boolean; /** halaman manganya ada */ manga(id: string): boolean; /** muat bahannya lebih dulu */ warm(id: string, /** sebentar lagi diputar */ soon?: boolean): void; play(id: string): Promise<boolean>; /** baris radio ini sudah diucapkan di adegan itu */ says(id: string, code: Code): boolean }
   win(o: Outcome): void
   /** babak ke-n (mulai 0) dicapai: lain kali bisa dimulai dari sana */
   part(n: number): void

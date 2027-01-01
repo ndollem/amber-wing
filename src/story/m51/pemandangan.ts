@@ -9,7 +9,7 @@ import { Builder, type V } from '../../shape'
 import { BONGKAH_ES, HEWAN, HUTAN_ES, INTI_TUA, PAKIS, POS_ES } from '../../pesawat/fase5/antartika'
 import { benda, salin } from '../fase5/benda'
 import { box, toon, type Part } from '../toon'
-import { UKUR, type Es, type Runtuhan } from './es'
+import { UKUR, type Es, type Runtuhan, BONGKAH_R } from './es'
 import { ATAS, HUTAN, LENGKUNG, MULUT, PILAR, RUANG, SUAR, at, half, lantai } from './retakan'
 
 const ES = ['#22395c', '#3b6480', '#7fb0b8', '#cfe3dd']
@@ -46,6 +46,7 @@ export function makeEs(scene: THREE.Scene, uniforms: Uniforms, fx: Fx) {
   const akarnya = benda(scene, uniforms, AKAR); ruang.add(akarnya)
   const inti = benda(scene, uniforms, INTI_TUA)
   const lingkar = new THREE.Mesh(new THREE.RingGeometry(0.86, 1, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#5dffa0', side: THREE.DoubleSide, toneMapped: false })); lingkar.material.color.setRGB(0.36, 1, 0.63, THREE.LinearSRGBColorSpace); lingkar.renderOrder = 3; ruang.add(lingkar); const bayang = new THREE.Mesh(new THREE.RingGeometry(0.0, 1, 24).rotateX(-Math.PI / 2), lingkar.material.clone()); bayang.material.color.setRGB(1, 0.84, 0.4, THREE.LinearSRGBColorSpace); bayang.scale.setScalar(3.4); bayang.renderOrder = 3; ruang.add(bayang)
+  /** bongkah yang jatuh ke ruang inti, dan bayangannya yang mengecil sampai pas */ const tanda = new THREE.Mesh(new THREE.RingGeometry(0.8, 1, 28).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, toneMapped: false })), bongkahan = benda(scene, uniforms, BONGKAH_ES); tanda.renderOrder = 4; tanda.visible = bongkahan.visible = false; ruang.add(tanda); bongkahan.scale.setScalar(2.2)
   const kabel = toon(scene, uniforms, [{ g: box(0.7, 1, 0.7), color: '#3a3950', at: [0, -0.5, 0] }])
 
   // --- hewan kecil yang meringkuk di antara akar. Matanya terbuka, lalu menutup lagi, sekali saja
@@ -77,6 +78,7 @@ export function makeEs(scene: THREE.Scene, uniforms: Uniforms, fx: Fx) {
     tembakan(q: Runtuhan) { for (let k = 0; k < 14; k++) { const a = at(q.s, (Math.random() - 0.5) * 2 * half(q.s)); fx.snow(a.x, lantai(q.s) + 20 + Math.random() * 60, a.z, (Math.random() - 0.5) * 70, (Math.random() - 0.5) * 70, 15) } },
     retak(q: Runtuhan) { for (let k = 0; k < 9; k++) { const a = at(q.s, (Math.random() - 0.5) * 2 * half(q.s)); fx.snow(a.x, lantai(q.s) + 175 + Math.random() * 40, a.z, 0, 0, 11) } },
     step(run: Es, dt: number, T: number) {
+      { const b = run.phase === 'angkat' ? run.bongkah : null; tanda.visible = bongkahan.visible = !!b; if (b) { const k = b.t / run.tune.bongkah, c = Math.cos(pusat.yaw), d = Math.sin(pusat.yaw), x = pusat.x + c * b.u + d * b.w, z = pusat.z - d * b.u + c * b.w; tanda.position.set(b.u, 61, b.w); tanda.scale.setScalar(BONGKAH_R * (1 + 0.9 * (1 - k))); (tanda.material as THREE.MeshBasicMaterial).color.setRGB(1, Math.sin(T * 24) > 0 ? 0.42 : 0.2, 0.14, THREE.LinearSRGBColorSpace); bongkahan.position.set(x, Y + 62 + 330 * (1 - k * k), z); bongkahan.rotation.set(T * 2, T, 0) } }
       SUAR.forEach((_, i) => { const on = run.suar[i]; suar[i].api.visible = on; if (on) { suar[i].api.scale.setScalar(1 + 0.12 * Math.sin(T * 17 + i)); if (Math.abs(run.s - SUAR[i].s) < 900 && Math.random() < 0.25) fx.flare(suar[i].pos) } })
       pilar.visible = run.arah > 0 || run.phase === 'balik'; runtuhan(run)
      
