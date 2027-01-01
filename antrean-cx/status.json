@@ -228,11 +228,11 @@
     {
       "id": "6.3-persimpangan",
       "jalan": "a652d0bd6efe86e0",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2027-01-01T20:23:44+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
-      "catatan": ""
+      "selesai": "2027-01-01T20:28:30+07:00",
+      "gambar_dibuat": 2,
+      "catatan": "Versi 1 tampil di chat tetapi PNG tidak tersimpan karena disk penuh. Hasil ulangan tersimpan di persimpangan.png."
     }
   ]
 }
