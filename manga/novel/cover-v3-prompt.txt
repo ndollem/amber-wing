@@ -1,0 +1,67 @@
+Novel Amber Wing, SAMPUL DEPAN versi 3: TIGA GAYA untuk dibandingkan. Komposisi, angle, dan idenya sudah disukai pemilik game di cover-v2.png. Yang berubah hanya GAYA gambarnya.
+
+Buat TIGA gambar terpisah dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Satu gambar tiap gaya, satu per satu, bukan kolase. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau salah satu hasilnya sudah ada di branch codex/manga, lewati yang itu.
+UKURAN tiap gambar: tegak 2:3, mutu tertinggi, ukuran asli TERBESAR yang bisa dibuat alatnya (paling kecil 1024x1536). Sebutkan ukuran yang keluar. Jangan memperbesar, mengecilkan, atau memotong sendiri.
+
+GAMBAR ACUAN (sertakan ketiganya untuk setiap gambar):
+- manga/novel/cover-v2.png : KOMPOSISI saja: angle kamera, letak Bayu, Pipit, laut, langit, dan arah cahaya. Gaya lukisannya TIDAK ditiru.
+- manga/desain/bayu.png : BAYU, tampak belakangnya: topi, seragam, ban lengan, sepatu, tubuh.
+- manga/desain/pipit.png : PIPIT, gambar pertama (tampak samping, hidung ke kiri): bentuk badan, kubah kaca, warna, tambalan, karat. Bentuk Pipit mengikuti lembar ini, supaya sama dengan di game.
+
+HASIL:
+1. GAYA 1, poster film animasi  -> manga/novel/cover-v3-animasi.png
+2. GAYA 2, poster cetak retro   -> manga/novel/cover-v3-retro.png
+3. GAYA 3, piksel sinematik     -> manga/novel/cover-v3-piksel.png
+
+Untuk setiap gambar, kirim BAGIAN BERSAMA ditambah SATU bagian gayanya. Jangan mencampur gaya.
+
+BAGIAN BERSAMA (sama untuk ketiga gambar):
+"""
+ONE single upright picture, the FRONT COVER of an epic novel, filling the whole image to all four edges. No border, no frame, no panels. No lettering, numbers, title, logo or signature: the title is added later.
+
+THE IDEA: a lonely young pilot and his old aeroplane stand at the end of the last piece of land, in a storm, and the whole sea in front of them has risen up, lit from INSIDE, from far below, by something enormous that he cannot see. Everybody else would run. He stays. Awe, danger and a strange tenderness.
+
+COMPOSITION: keep the camera, the places and the light of the first reference picture (the painted cover): low camera just above the wet ground behind him, looking slightly up; he stands LEFT of the middle in front of the brightest water; the aeroplane stands to his RIGHT with its nose pointing LEFT, its tail end cut off by the RIGHT edge. TWO CHANGES: he is smaller, about one quarter of the picture height from cap to boots, and the wave is higher and more overwhelming, its crest at about 30 percent from the top, highest a little RIGHT of the middle. He and the aeroplane keep the same size relation to each other: the top of the canopy is higher than his head.
+
+FROM TOP TO BOTTOM:
+- SKY, the top 28 percent: dark heavy storm clouds in deep plum and near black, broad quiet shapes, nothing bright. This is the empty place for the title.
+- SEA: one gigantic swell from edge to edge, hanging like held breath, spray torn from its crest toward the RIGHT. Tea-amber light glows deep inside the water, brightest at its foot, dark green-black toward the crest. NO ring, NO circle, NO eye, NO ship, NO creature, NO face, NO figure in the water.
+- LAND: the broken end of an old wet concrete runway with gold reflections, foam bursting at its edge. No buildings, no trees, no other people.
+- The lowest 12 percent: dark wet concrete, quiet, place for a small line of lettering.
+
+LIGHT: only ONE strong light source, the amber glow inside the sea. Everything in front of it is dark with a burning golden edge. No sun, no moon, no lightning, no lamp.
+
+BAYU, seen FROM BEHIND, whole from cap to boots, twenty years old, slim, adult proportions, feet wide apart, leaning into the wind, looking up at the water. Eyes not visible. Dark red-brown leather flying cap with long ear flaps and the strap of round brass goggles, dark messy hair below it; patched violet flight uniform, brown belt, trousers tucked into brown laced boots, ONE plain amber band around his LEFT upper arm. Seen from behind, his LEFT arm is on the LEFT side of the picture. His LEFT hand (LEFT side), bare, holds the cap on his head, elbow out. His RIGHT arm (RIGHT side) is stretched out, and his bare RIGHT hand lies flat on the nose of the aeroplane, calming it like a frightened horse. Each hand: four fingers and one thumb, straight wrist. Flaps, hair and loose cloth blow toward the RIGHT. Exactly one person. No scarf, cape, backpack, weapon or badge.
+
+PIPIT, the very old two-seat trainer jet, drawn with the shape from its own sheet: violet nose tip, double bubble canopy of clear glass with two EMPTY seats, straight wings with patches, one upright tail fin, faded cream paint, patches, rivets, rust. It stands on three wheels: the single nose wheel under the nose and the near main wheel under the wing are both visible. One rope runs tight from its wheel leg to an iron ring in the ground. It is in the same perspective as in the first reference. No propeller, weapons, lettering or markings.
+
+Thin rain is driven sideways from LEFT to RIGHT, visible only in the golden light.
+LEFT STRIP, 13 percent of the width: only cloud, the glowing swell, foam and dark ground, because the picture continues there over the spine of the book.
+PRINT: keep his whole figure, both hands and the nose and canopy of the aeroplane at least 9 percent of the width away from the left and right edge.
+It must also be strong in grey: black sky, bright water, dark figure and dark aeroplane.
+Plain cloth: no batik, no ornament.
+"""
+
+GAYA 1, POSTER FILM ANIMASI:
+"""
+STYLE: the key art of a grand, hand-made animated feature film, seen on a cinema poster. Simplified, confident, elegant shapes with clean edges; two or three clear tones on each form (light, shade, deep shade); colours clean and rich: plum, violet, tea amber, sea green. Sky and water are painted like the finest gouache backgrounds of an animated film, with large sweeping shapes of light and dark and soft transitions. Figure and aeroplane stand out as clear designed silhouettes with a bright amber rim light and only thin, coloured, hardly visible contour lines. Grand scale, strong contrast, deep atmosphere, real drama.
+Avoid: thick black outlines, speed lines, halftone dots, comic or manga look, photographic texture, oil-paint texture, plastic 3D look, a childish or cute mood, pixels. Do not copy the look of any particular studio.
+"""
+
+GAYA 2, POSTER CETAK RETRO:
+"""
+STYLE: a large vintage screen-printed poster, like the finest aviation and expedition posters of the middle of the last century. Only FIVE flat inks: near-black plum, dull violet, dark sea green, tea amber and warm cream paper. No other colours, no smooth gradients: every transition is made from big cut shapes, stepped bands of light, or coarse dry-brush and grain texture. Bold monumental simplification: the wave is built from a few huge sweeping curves that glow in stepped amber bands from its foot upward; the sky is two or three massive dark shapes. Bayu and the aeroplane are strong dark silhouettes with cream and amber edges, and only the details that identify them: cap with flaps, amber arm band, violet uniform, double canopy, patches, rust as a few flat marks. Light paper grain and tiny printing irregularities. Dramatic, quiet, timeless.
+Avoid: comic or manga look, outlines around every shape, fine realistic detail, photographic texture, lettering, a paper border, folds or a mock-up of a poster on a wall, pixels.
+"""
+
+GAYA 3, PIKSEL SINEMATIK:
+"""
+STYLE: a breathtaking, very detailed piece of modern pixel art as one large cinematic scene, like the grandest key scene of a high-end pixel art game. Crisp, square, regular fine pixels on one single grid over the whole picture, small enough that faces of cloud, water and metal are rich in detail, and clearly visible as pixels when one looks closely. Careful clusters, subtle dithering in the clouds and in the glow of the water, a limited but rich palette of plum, violet, sea green and tea amber. Depth through light and atmosphere, as in a film still: huge luminous water, dark air, glittering rain, golden rim light. Forms are separated by light and colour, with dark outlines only where a shape needs them, never a thick black line around everything.
+Avoid: comic or manga look, panels, speed lines, coarse blocky pixels, mixed pixel sizes, blurred or smeared pixels, smooth painted areas without pixels, a cute toy mood, game interface elements.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan tiap gaya, tanpa variasi. Setelah tiap gambar jadi, periksa: gayanya sesuai bagiannya dan jelas berbeda dari cover-v2.png; langit atas gelap dan kosong; tidak ada cincin, makhluk, atau tulisan; Bayu satu orang, dari belakang, tangan KIRI (kiri gambar) memegang topi, tangan KANAN (kanan gambar) di hidung Pipit, ban amber di lengan KIRI (kiri gambar); roda depan Pipit terlihat; hidung Pipit ke kiri.
+Ulangi SATU kali saja tiap gaya, dan hanya kalau salah satu hal di atas salah atau ada tangan yang jumlah jarinya salah. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke tiga nama berkas di atas, commit dan push ke codex/manga begitu masing-masing jadi. Jangan mengubah berkas lain, jangan membuat pull request.
