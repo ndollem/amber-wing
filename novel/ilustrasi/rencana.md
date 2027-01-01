@@ -59,7 +59,7 @@ Lihat semuanya sekaligus di `pilihan-manga.png`. Angka panel = baris.urutan. Gar
 | 9 | `fase-2/2.3-tengah/halaman-desa-gabungan.png` | 3.1 | 16,667,654,1008 | kecil, 91 x 49 mm | di samping kalimat | Lalu tubuhnya yang panjang itu menekuk, pelan, pelan sekali, sampai kepalanya sejajar dengan kepala anak itu. | pertama kali pembaca melihat Penjaga; kunci untuk bab 28 dan 34. Catatan: di teks tangan anak itu memegang hidung, di gambar terentang |
 | 10 | `fase-2/2.4/halaman-pinjaman-gabungan.png` | 2.1 | 21,346,483,643 | kecil, 66 x 42 mm | di samping kalimat | Ia akan berhenti menunggu kalau sudah sebesar jarum. | perpisahan dengan pulau, tanpa memperlihatkan Raka |
 | 11 | `fase-3/3.0/halaman-surat-gabungan.png` | 1.1 | 18,14,661,347 | kecil, 92 x 48 mm | pembuka bab | Kemudian ia meremas kertas itu dan menambahkannya ke gundukan di samping kakinya | wajah Mayor Wulan di malam surat itu |
-| 12 | `fase-3/3.1/halaman-kapten-gabungan.png` | 1.1 | 21,18,855,355 | selebar teks, 110 x 48 mm | di samping kalimat | Tidak ada dua yang sama. | kelima jet skuadron dalam satu gambar. Catatan: WARNA BEDA: jet Cole di teks merah tua, di game dan semua gambar biru. Lihat bagian "Yang perlu dicocokkan" |
+| 12 | `fase-3/3.1/halaman-kapten-gabungan.png` | 1.1 | 21,18,855,355 | selebar teks, 110 x 48 mm | di samping kalimat | Tidak ada dua yang sama. | kelima jet skuadron dalam satu gambar |
 | 13 | `fase-3/3.2/halaman-fjord-gabungan.png` | 2.1 | 22,367,947,682 | selebar teks, 110 x 45 mm | pembuka bab | di dermaga itu mereka sudah melewatinya. | urutan orang dan jaraknya persis teks |
 | 14 | `fase-3/3.3/halaman-lembah.png` | 2.1 | 17,417,1520,1012 | selebar halaman, 146 x 85 mm | di samping kalimat | Dan jauh di utara, di balik tirai hujan, sebuah lembah menyala. | satu gambar sunyi sesudah pertempuran |
 | 15 | `fase-3/3.4/halaman-subuh-gabungan.png` | 2.4 | 1067,354,1521,655 | kecil, 65 x 43 mm | pembuka bab | berjalan ke ujung geladak dan duduk, agak ke belakang, di tempat orang duduk kalau ia tidak yakin diundang. | awal hubungan Zainab dan Bayu |
@@ -116,7 +116,7 @@ Dikerjakan terpisah lewat kode, bukan di sini. Usulan tempatnya:
 
 ## Yang perlu dicocokkan
 
-- **Jet Cole.** Novel menulis merah (bab 12, 35, 38), game dan semua gambar biru. Saran: ubah katanya di novel menjadi biru tua. Gambar bab 38 dibuat supaya warnanya tidak terlihat.
+- **Jet Cole.** Sudah disamakan: biru laut di novel (bab 12, 33, 35, 38), sama dengan game dan semua gambar.
 - **Sepatu anak itu.** Novel: bergesper. Gambar manga: bertali. Gambar baru prolog memakai gesper. Karena itu gambar sepatu dari bab 17 tidak dipakai.
 - Catatan kecil lain ada di kolom terakhir tabel; semuanya bisa dibereskan lewat kode.
 

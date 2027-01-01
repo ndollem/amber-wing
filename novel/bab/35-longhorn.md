@@ -60,7 +60,7 @@ Hana menutup buku catatannya. Ia membungkuk. Ketika ia bangkit ia berjalan ke ar
 
 "Bekal," katanya. "Untuk malam jaga."
 
-Sekar memerlukan lima jam untuk memasang sebuah pendorong dua tingkat, yang ia rakit dari sisa-sisa roket, di perut jet merah. Ia bekerja tanpa menoleh, di atas tangga, dengan jari yang ditempeli plester, dan tidak berhenti mengomel: bautnya jelek, kabelnya jelek, siapa yang merancang jet ini, orang ini pasti tidak punya teman. Cole duduk di peti di bawahnya dan menyodorkan apa saja yang ia minta. Bayu memegang senter. Dari semua pekerjaan yang pernah mereka kerjakan bersama, ini yang paling rapi.
+Sekar memerlukan lima jam untuk memasang sebuah pendorong dua tingkat, yang ia rakit dari sisa-sisa roket, di perut jet biru laut itu. Ia bekerja tanpa menoleh, di atas tangga, dengan jari yang ditempeli plester, dan tidak berhenti mengomel: bautnya jelek, kabelnya jelek, siapa yang merancang jet ini, orang ini pasti tidak punya teman. Cole duduk di peti di bawahnya dan menyodorkan apa saja yang ia minta. Bayu memegang senter. Dari semua pekerjaan yang pernah mereka kerjakan bersama, ini yang paling rapi.
 
 "Sudah," kata Sekar akhirnya. Ia tidak turun. Ia mengencangkan sesuatu. "Belum. Sebentar lagi."
 
@@ -76,7 +76,7 @@ Kemudian ia membuka jaketnya dan mengeluarkan sepatu yang sebelah itu, dan menar
 
 "Siap," kata Bayu. Yang ini kata yang benar.
 
-Waktu jet merah itu mulai meluncur, Hana memberi hormat, lurus, sempurna, ujung jari di pelipis. Ia menahannya sampai jet itu hampir terangkat. Lalu tangan itu lepas dan naik ke atas kepala dan melambai, lebar-lebar, tidak teratur, seperti anak di tepi rel kereta.
+Waktu jet biru itu mulai meluncur, Hana memberi hormat, lurus, sempurna, ujung jari di pelipis. Ia menahannya sampai jet itu hampir terangkat. Lalu tangan itu lepas dan naik ke atas kepala dan melambai, lebar-lebar, tidak teratur, seperti anak di tepi rel kereta.
 
 ***
 
@@ -108,7 +108,7 @@ Dan sesudah gelap, dari dalamnya, lembut, ada cahaya yang lain.
 
 Di ketinggian itu langit hitam, siang ataupun malam.
 
-Jet Bayu mulai bergetar. Cole merasakannya dari sini. Pendorong dua tingkat di jet merah itu masih menyimpan separuh tenaganya; yang putih itu dibuat untuk naik bersama-sama dan sudah memberikan semuanya.
+Jet Bayu mulai bergetar. Cole merasakannya dari sini. Pendorong dua tingkat di jet biru itu masih menyimpan separuh tenaganya; yang putih itu dibuat untuk naik bersama-sama dan sudah memberikan semuanya.
 
 "Karam?" kata Cole.
 
