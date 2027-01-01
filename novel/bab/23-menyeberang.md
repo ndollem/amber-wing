@@ -20,13 +20,13 @@ Laut. Lalu laut. Lalu laut.
 
 Jam-jam pertama mereka tidak bicara. Bukan karena marah. Terlalu banyak yang harus dikatakan dan semuanya antre di pintu yang sama. Matahari naik di depan mereka, di atas air, di dalam langit yang seperti biasa tidak mau biru. Kabin itu berbau solar traktor dan garam. Di antara lutut Sekar ada kotak alatnya yang paling kecil; yang besar, yang rodanya tinggal tiga, ada di Meridian, dan ia rindu kepadanya seperti orang rindu anjing.
 
-Ia menghitung. Ia selalu menghitung. Dari pantai itu ke Andes dua belas ribu kilometer lebih. Dengan mesin yang asli, mereka sudah mati di kilometer ke empat ratus. Dengan yang ini, kalau bautnya bertahan, kalau bungkus keripiknya bertahan
+Ia menghitung. Ia selalu menghitung. Dari pantai itu ke Andes dua belas ribu kilometer lebih. Dengan mesin yang asli, mereka sudah mati di kilometer ke empat ratus. Dengan yang ini, kalau bautnya bertahan, kalau bungkus keripiknya bertahan...
 
 "Kar," kata Bayu. "Kita sampai jam berapa?"
 
 "Kalau dihitung dari sini, besok siang."
 
-"Terlambat, dong. Tanggalnya besok."
+"Terlambat, dong. Tanggalnya hari ini."
 
 "Nggak. Ini bagian yang bagus." Ia sudah menunggu ditanya. Ia mencondongkan badan dengan peta yang dibentangkan di punggung kursi Bayu. "Di sini sekarang Kamis pagi. Di Andes masih Rabu sore. Nanti kita lewat garis ini, *ini*, di tengah laut. Begitu lewat, kita mundur sehari. Kita berangkat Kamis, terbang sehari semalam, sampainya masih Kamis juga."
 
@@ -98,7 +98,7 @@ Mereka memandanginya.
 
 "Iya."
 
-Ia mengeluarkan sepatu itu dari tas dan memegangnya di pangkuan. Kepingan inti di dalam mesin berdenyut, dan cahaya di dasar laut berdenyut, dan jaraknya di antara keduanya, ia menghitungnya lima kali untuk memastikan, persis sama.
+Ia mengeluarkan sepatu itu dari tas dan memegangnya di pangkuan. Kepingan inti di dalam mesin berdenyut, dan cahaya di dasar laut berdenyut, dan jeda di antara keduanya, ia menghitungnya lima kali untuk memastikan, persis sama.
 
 "Kar?"
 

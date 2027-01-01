@@ -1,5 +1,25 @@
 # 25. Di Bawah Es
 
+Kotak itu ada di ranjang atas waktu Bayu kembali ke kabin. Kardus putih, pita, lambang bola dunia.
+
+Mereka sudah empat hari di Meridian. Di hari pertama Zainab meletakkan kertas hangus itu di atas meja Direktur, di antara gelas dan map, dan menunggu. Solheim membacanya sampai habis. Ia tidak pura-pura. "Itu usulan," katanya. "Bukan keputusan. Keputusannya menarik kalian keluar." Ia mengulangi bagian tentang badai radio itu dengan kata-kata yang persis sama. Kertas itu tidak dikembalikan. Di koridor Cole memukul dinding satu kali, lalu memandangi tangannya, lalu mereka semua pergi bekerja, karena seorang perempuan telah menyuruh mereka menyelesaikannya dan tidak ada orang lain yang punya kapal.
+
+Di pintu kabin jadwal Mateo masih tertempel. *Senin Rabu Jumat Cole.* Ini hari Senin. Cole tidur di lantai, dengan punggung ke ranjang, dan ranjang yang atas dan yang bawah kosong dua-duanya.
+
+Bayu membuka pita itu. Seragam. Bahunya punya tulang sendiri. Sebuah topi penerbang, putih, bersih, belum pernah menyentuh kepala siapa pun, dan kacamata yang kacanya seperti cermin. Ada kartu kecil: *Untuk wajah perang ini.*
+
+Ia melepas topinya. Jarinya mencari kancing di bawah dagu dan berhenti di sana. Orang yang memakai topi ini, pikirnya, bilang *nanti kita makan bareng*. Orang yang memakai topi ini selalu melihat hal-hal yang tidak ada dan tidak pernah melihat yang ada. Ia melihatnya di tangannya, kulit tua, telinga terkulai, dan untuk pertama kali sejak umur enam tahun ia tidak tahu siapa yang akan menyelesaikan perang itu kalau bukan orang lain.
+
+Ia mencari Sekar di hanggar. "Simpan dulu," katanya. "Cuma sampai selesai."
+
+Sekar melihat apa yang ada di tangannya, lalu kepalanya, rambutnya yang rebah dan kelihatan seperti rambut anak kecil. Ia membuka mulut. Ia menutupnya. Ia mengambil kaus dari gantungan, membungkus topi itu dengan hati-hati, seperti membungkus sesuatu yang bernapas, dan meletakkannya di dasar tas.
+
+"Kamu nggak apa-apa?" tanyanya.
+
+"Siap," kata Bayu.
+
+***
+
 Mereka masih menyisakan tempat untuk Mateo.
 
 Tidak ada yang menyuruhnya. Empat orang berdiri di tepi sebuah retakan di Antartika, menghadap ke bawah, dan di antara Cole dan Hana ada ruang yang cukup untuk satu orang yang agak lebar. Hana memperhatikannya karena ia memperhatikan jarak. Tiga minggu sudah, di ruang makan, di lift, di geladak. Tubuh mereka mengingatnya lebih lama daripada yang bisa diperintahkan.
@@ -8,7 +28,7 @@ Segalanya putih sampai ke cakrawala. Langit di atasnya seperti madu. Angin menya
 
 Cole memakai topi rajut oranye di bawah penutup telinganya. Akibatnya penutup telinga itu tidak bisa menutup telinga. Ia tidak peduli.
 
-Dan di sebelahnya berdiri seseorang yang kadang-kadang, dari sudut mata, tidak langsung dikenali Hana. Direktorat memberi Karam seragam baru, potongannya bagus, dengan bahu yang tegas. Mereka memberinya topi penerbang putih dan kacamata baru yang mengilap. *Wajah perang ini,* kata petugas yang mengantarkannya; ada poster. Topi dan kacamatanya yang lama ada pada Jarum, dibungkus kaus, di dasar tas. Karam berdiri lebih tegak sekarang. Dagunya terangkat. Ia sudah tiga minggu tidak bersenandung.
+Dan di sebelahnya berdiri seseorang yang kadang-kadang, dari sudut mata, tidak langsung dikenali Hana. Seragam itu potongannya bagus. Topi itu putih sekali. Ada poster sekarang, di semua kapal. Karam berdiri lebih tegak sekarang. Dagunya terangkat. Ia sudah tiga minggu tidak bersenandung.
 
 Tuduhannya dicabut dengan satu kalimat di layar. Siapa yang menembak Dokter Aksoy, mereka bertanya dua kali, dan jawabannya *penyelidikan sedang berjalan*.
 
@@ -86,9 +106,11 @@ Di atas mereka, dari ujung ke ujung, es itu berderak.
 
 "Oke, oke!" jerit Jarum. "Esnya nggak suka kita! Keluar, keluar, *KELUAR!*"
 
+Dinding di kiri mendekat. Dinding di kanan mendekat. Sebuah bongkah sebesar truk lewat di antara sayap Hana dan sayap Camar, berputar, tanpa bunyi, dan bunyinya baru datang dari bawah sesudah lama. "Naik," kata Kapten. "Naik, naik, jangan lihat ke belakang." Hana melihat ke belakang. Ia melihatnya satu detik: hutan itu, daun-daunnya, hijau, lalu es yang menutup di atasnya dari dua sisi, rapat, seperti orang menutup buku yang belum selesai dibaca.
+
 ***
 
-Setelah ngarai yang menutup seperti rahang, setelah bongkahan-bongkahan sebesar gereja yang berjatuhan dan celah terakhir yang hanya bisa dilewati dengan sayap tegak, Bayu duduk sebentar di kokpitnya di atas salju yang rata, dan menunggu sampai tangannya mau melepaskan tuas.
+Sesudah celah yang terakhir, yang hanya bisa dilewati dengan sayap tegak, Bayu duduk sebentar di kokpitnya di atas salju yang rata, dan menunggu sampai tangannya mau melepaskan tuas.
 
 Ia melihatnya juga. Itulah yang tidak ia katakan di bawah sana. Lampu Hana membentur kaca kokpitnya dan ia menoleh. Mata itu hitam dan mengantuk.
 
@@ -120,7 +142,7 @@ Hewan kecil itu memandang mereka dari atas kertas. Matanya terbuka.
 
 "Saya kira," kata Hana, dan berhenti, dan mulai lagi dengan suara yang lebih kecil, "saya kira saya sudah melakukan sesuatu yang baik, Karam. Dengan alasan yang salah. Di Kano." Salju hinggap di kertas itu. "Boleh saya ceritakan sesudah tiga hari? Saya belum berani. Tetapi saya ingin Anda tahu bahwa ada sesuatu."
 
-Ia menunggu, dengan muka putih, tumit rapat. Bayu memandang dirinya sendiri dalam pantulan kacamata yang baru: ia tidak ada di sana. Kaca yang ini tidak memantul dari dalam.
+Ia menunggu, dengan muka putih, tumit rapat. Bayu mengangkat kacamatanya yang baru untuk mengusap salju, dan melihat Hana di permukaannya, kecil, dua kali, dengan kertas di tangan. Orang yang memakainya tidak kelihatan dari luar. Memang begitu gunanya.
 
 "Sesudah tiga hari," katanya. "Janji."
 

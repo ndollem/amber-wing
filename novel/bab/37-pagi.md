@@ -12,7 +12,7 @@ Cincin itu menutup.
 
 Hangat.
 
-*Laut menyimpan nama,* kata radio itu, makin jauh. *Angin membawanya*
+*Laut menyimpan nama,* kata radio itu, makin jauh. *Angin membawanya...*
 
 ***
 
@@ -32,7 +32,7 @@ Ia melangkah dan jatuh. Lututnya masih lutut kemarin. Di sekelilingnya lapisan e
 
 Lapangan upacara itu sudah tidak ada. Di tempatnya ada hutan. Orang-orang duduk di antara akar-akar, di tikar yang setengah terkubur lumut, dengan bantal di pangkuan, saling memandang dengan rambut berdiri. Seorang anak perempuan berpiama beruang menguap lebar sekali. "Sudah pagi?" katanya.
 
-"Hadir," kata Mayor Wulan, entah kepada siapa, duduk tegak di bawah sebuah pohon dengan papan di pangkuannya. Selembar daun jatuh di atas daftar itu. Ia memungutnya, memandanginya, dan untuk pertama kalinya sejak Sekar mengenalnya ia kelihatan tidak tahu harus mencoret apa.
+"Hadir," kata Mayor Wulan, entah kepada siapa, duduk tegak di bawah sebuah pohon dengan papan di pangkuannya. Selembar daun jatuh di atas daftar itu. Ia memungutnya, memandanginya, dan untuk pertama kalinya sejak Sekar mengenalnya ia kelihatan tidak tahu harus mencoret apa. Di dekatnya Kapten Laras sudah berjalan dari kepala ke kepala dengan jepit rambut miring. *Seratus dua belas. Seratus tiga belas, rambutmu, Sayang.* Hana berdiri dengan tumit rapat di atas lumut. Ia melihat jamnya yang mati, lalu ke matahari, lalu menulis di bukunya, dengan rapi, *Pagi*, dan sesudah berpikir sebentar memberinya garis bawah.
 
 Di mana landasannya? Di mana hanggarnya? Sekar berputar. Jantungnya mulai memukul. Yang terakhir itu sendirian. Ia sudah menghitung sampai ke gerbang kedelapan dan sesudah itu, *sesudah* itu, ia tidak pernah menghitung, ia tidak berani.
 
@@ -130,7 +130,7 @@ Ia berumur dua puluh delapan tahun. Bayu tidak pernah memikirkan itu. Seumur hid
 
 Pemuda di depannya itu menghalangi jalan. Ia mencoba melihat lewat bahunya. "Permisi, Mas," katanya. "Maaf. Anak saya..."
 
-Ia tidak bisa mengatakannya. Semua kata yang ia punya, dalam bahasa apa pun, sudah habis. Jadi ia membuka kancing saku di dadanya. Tangannya gemetar begitu hebat sehingga ia harus memakai yang satu untuk memegangi yang lain. Foto itu sudah lunak seperti kain. Ia membaliknya. Ia mengulurkannya, dengan dua tangan.
+Bayu tidak bisa mengatakannya. Semua kata yang ia punya, dalam bahasa apa pun, sudah habis. Jadi ia membuka kancing saku di dadanya. Tangannya gemetar begitu hebat sehingga ia harus memakai yang satu untuk memegangi yang lain. Foto itu sudah lunak seperti kain. Ia membaliknya. Ia mengulurkannya, dengan dua tangan.
 
 *Kalau nanti di pelabuhan ramai dan kita terpisah, tunjukkan ini.*
 
@@ -170,6 +170,16 @@ Ia sekarang terlalu besar untuk dipeluk. Mereka tidak tahu itu. Ia berlutut di p
 
 "Aku ketemu banyak orang, Bu," kata Bayu. Ia tersedak. Suaranya suara anak kecil yang mau menceritakan semuanya sekaligus sebelum disuruh tidur. "Aku mau kenalin. Banyak banget."
 
+Yang pertama sudah ada di sana. Ia berdiri beberapa langkah dari mereka dengan celemek berlumut dan dua gelas di tangan, dan kelihatannya sudah lama memikirkan apakah ia harus pergi. Uapnya masih naik.
+
+"Ini Sekar," kata Bayu.
+
+"Aku bawa teh," kata Sekar. Suaranya naik satu oktaf. "Terlalu manis. Maaf. Aku, itu, ini buat Ibu, aku bisa ambil lagi..."
+
+Siti Aminah memandang gadis itu: kacamatanya, rambutnya, tangan yang hitam sampai ke siku. Ia menerima gelas itu. Ia meminumnya. Ia menggeser lututnya di pasir dan menepuk tempat di sebelahnya.
+
+"Duduk, Nduk," katanya. "Kamu kelihatan capek."
+
 ***
 
 Kabar datang sepanjang hari itu, lewat sebuah radio yang Sekar perbaiki dengan jepit rambut.
@@ -206,7 +216,11 @@ Di tempat yang dulu tepi rumput ada sebuah pohon yang berbunga merah. Ia pasti t
 
 Ia tidak pernah padam. Seseorang, entah di mana, rupanya mengerti bahwa yang itu jangan.
 
-Marsekal Adiwangsa duduk di bawahnya. Kursi rotannya sudah tidak ada, jadi ia duduk di akar. Ia menaruh tangannya di kulit batang itu. Pram duduk di sebelahnya. Tidak ada yang meminta mereka ikut ke pantai; mereka akan datang nanti, kalau mau.
+Marsekal Adiwangsa duduk di bawahnya. Kursi rotannya sudah tidak ada, jadi ia duduk di akar. Ia menaruh tangannya di kulit batang itu. Pram duduk di sebelahnya, tidak lagi di belakang. Tidak ada yang meminta mereka ikut ke pantai; mereka akan datang nanti, kalau mau.
+
+Bayu berjongkok di sisi yang lain. Ia menyentuh ujung kain yang tertelan di batang itu. Lama ia tidak bicara, dan waktu ia bicara suaranya suara orang yang melanjutkan percakapan yang tadi terputus.
+
+"Aku sudah tahu terusannya, Ka," katanya. "Lagunya. Cuma kurang satu kata." Ia menempelkan dahinya ke kulit kayu itu, dan mengucapkannya begitu pelan sehingga hanya pohon itu yang mendengar. Setangkai bunga merah jatuh ke bahunya. Ia tertawa sedikit dan membiarkannya di sana. "Iya. Dari dulu juga kamu sudah tahu."
 
 "Lihat," kata Sekar.
 

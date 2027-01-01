@@ -22,15 +22,17 @@ Foto itu lunak seperti kain. Ia melihatnya dari dekat. Anak itu berdiri terlalu 
 
 Kemudian ia membuka kancing di dagunya.
 
-Ia menarik topi itu dari kepalanya. Kacamatanya ikut. Angin pagi masuk ke rambutnya, yang sudah bertahun-tahun tidak mengenal angin, dan cahaya madu itu masuk ke matanya tanpa kaca apa pun di antaranya. Ia menyipit. Ia membiarkannya.
+Ia menarik topi itu dari kepalanya. Kacamatanya ikut. Angin pagi masuk ke rambutnya, yang hampir tidak pernah mengenal angin, dan cahaya madu itu masuk ke matanya tanpa kaca apa pun di antaranya. Ia menyipit. Ia membiarkannya.
 
 Ia memasukkan foto itu ke dalam topi. Ia melipat kedua telinganya ke dalam dan mengancingkan talinya kuat-kuat, sekali, lalu sekali lagi. Ia menggeser kaca kokpit itu, yang toh tidak pernah bisa ditutup rapat.
 
 "Ini topi yang selalu pulang," katanya kepadanya.
 
+Di kursi belakang radio kayu itu masih bernyanyi. Ia membuka ikatan Sekar, satu demi satu. "Kamu juga," katanya. "Dia pasti cari kamu." Ia mengikatkan tali topi itu ke pegangannya.
+
 Ia melepaskannya.
 
-Topi itu jatuh berputar-putar. Ia kecil sekali. Di atas laut yang keemasan itu ada cahaya yang turun lebih cepat, membelok, dan menangkapnya sejengkal di atas ombak.
+Mereka jatuh berputar-putar, topi dan radio, kecil sekali. Di atas laut yang keemasan itu ada cahaya yang turun lebih cepat, membelok, dan menangkap keduanya sejengkal di atas ombak.
 
 Bayu memandang ke depan, kepada butir cahaya yang sabar itu. Ia teringat seorang kapten. *Jangan bilang siap kalau tidak. Kamu boleh bilang yang lain.*
 
@@ -48,7 +50,7 @@ Pipit tidak punya mesin. Pipit umurnya lebih dari seratus tahun. Ia terangkat da
 
 Langit itu menutup di bawah mereka seperti air.
 
-Di atasnya sunyi dan hitam dan matahari. Bayu tidak berani melihat ke arah itu. Ia melihat ke atas. Kelima rusuk itu melengkung dari tepi dunia dan bertemu di satu tempat, dan di tempat itu, di dalam selubung cahaya yang tipis, ada sebuah jet merah berkepala banteng dengan kokpit yang retak di sudut kirinya. Seseorang ada di dalamnya. Ia duduk miring, seperti orang yang mencoba mencari posisi enak di kursi bioskop. Topi rajutnya menutupi satu alis. Mulutnya bergerak. Ia sedang mengarang lagu, kelihatannya. Pipinya basah.
+Di atasnya sunyi dan hitam dan matahari. Bayu tidak berani melihat ke arah itu. Ia melihat ke atas. Keempat rusuk itu melengkung dari tepi dunia dan bertemu di satu tempat, dan di tempat itu, di dalam selubung cahaya yang tipis, ada sebuah jet merah berkepala banteng dengan kokpit yang retak di sudut kirinya. Seseorang ada di dalamnya. Ia duduk miring, seperti orang yang mencoba mencari posisi enak di kursi bioskop. Topi rajutnya menutupi satu alis. Mulutnya bergerak. Ia sedang mengarang lagu, kelihatannya. Pipinya basah.
 
 Ia melihat ada yang datang.
 
@@ -70,11 +72,11 @@ Tiga kali.
 
 Malam itu panjang, tetapi cuma satu malam.
 
-Mula-mula matahari datang. Ia datang seperti yang dijanjikan; tidak ada gunanya menceritakannya. Mereka berpegangan pada benih itu, masing-masing dengan satu tangan, lewat dua lapis kaca, lewat cahaya, dan semua warna hilang selama waktu yang tidak bisa dihitung, dan payung itu melengkung, menjerit dalam semua rusuknya, dan tidak patah. Waktu mereka membuka mata tangan mereka masih di sana.
+Mula-mula matahari datang. Ia datang seperti yang dijanjikan. Putihnya lebih dulu, tanpa bunyi, dan di dalamnya tidak ada lagi kiri dan kanan. Lalu panasnya, yang tidak terasa seperti panas, melainkan seperti berat. Bayu melihat tulang-tulang tangannya sendiri, dan di balik kaca yang lain, tulang-tulang tangan Cole, yang terulur ke arahnya. Mereka berpegangan pada benih itu, masing-masing dengan satu tangan, lewat dua lapis kaca, lewat cahaya, dan semua warna hilang selama waktu yang tidak bisa dihitung, dan payung itu melengkung, menjerit dalam semua rusuknya, dan tidak patah. Waktu mereka membuka mata tangan mereka masih di sana.
 
 Sesudah itu bumi di bawah berwarna abu-abu.
 
-Ada banyak yang bisa dilakukan. Mereka belajar membaca bibir. Cole mengajarinya main kartu dengan enam kartu yang ia temukan di bawah kursinya. Kalau Cole melihat terlalu lama ke satu tempat di dekat Arizona, Bayu mengetuk kaca, dan kalau Bayu yang terlalu lama melihat ke Laut Banda, Cole yang mengetuk. Mereka makan setengah batang cokelat itu, sedikit-sedikit. Kadang-kadang salah seorang tertidur sebentar. Yang satu lagi berjaga.
+Ada banyak yang bisa dilakukan. Mereka belajar membaca bibir. Cole mengajarinya main kartu dengan enam kartu yang ia temukan di bawah kursinya; ia memegang kartu Bayu juga, dengan muka menghadap ke kaca dan mata terpejam, dan bersumpah tidak mengintip. Kalau Cole melihat terlalu lama ke satu tempat di dekat Arizona, Bayu mengetuk kaca, dan kalau Bayu yang terlalu lama melihat ke Laut Banda, Cole yang mengetuk. Cokelat itu tidak bisa lewat kaca. Jadi kalau Cole mematahkan satu kotak, ia mengangkatnya dulu supaya Bayu bisa melihat, dan Bayu membuka mulut, dan mereka sepakat bahwa itu dihitung. Kadang-kadang salah seorang tertidur sebentar. Yang satu lagi berjaga.
 
 Di bawah, di balik selubung madu itu, awan berputar. Salju menutup, membuka. Abu-abu menjadi cokelat, seperti tanah yang baru disiram. Kalau Bayu berkedip, seratus tahun lewat.
 
@@ -90,15 +92,29 @@ Benih di tangan mereka menjadi redup, dan dingin, dan ringan. Payung itu melepas
 
 ***
 
+Sekar bangun dengan tangan di gagang kacamata.
+
+Hijau. Burung. Orang-orang duduk di antara akar dengan rambut berdiri. Ia tidak melihat semua itu. Ia sudah berlari, ke arah pantai, karena yang terakhir itu sendirian, dan ia berteriak memanggil, dan dari atas pohon-pohon tidak ada yang batuk.
+
+Ia mencari pesawat itu sampai matahari tinggi. Ia mencari sayap, baut, apa saja. Ada ratusan kilo Pipit yang ia pasang dengan tangannya sendiri dan tidak ada sepotong pun di seluruh teluk. Yang ada sebuah gelembung emas, sebesar semangka, tepat di garis pasang yang paling tinggi, seperti ada yang mengantarnya sampai ke depan pintu. Ia melunak waktu disentuh. Di dalamnya ada sebuah radio kayu, dan sebuah topi kulit yang terkancing dua kali.
+
+Sekar duduk di pasir. Ia mengerti semuanya sekaligus, seperti orang mengerti sebuah mesin. Ia menengadah ke langit yang biru, yang pagi itu tidak punya bintang.
+
+"Kamu nggak bilang," katanya. Lama sesudah itu, dengan suara yang lain, "Siap apanya."
+
+Di balik tanjung orang-orang berteriak bahwa ada kapal. Seorang perempuan sedang memanggil-manggil sebuah nama. Sekar mengenal nama itu. Ia memeluk radio dan topi itu dengan dua tangan, dan berlari lagi.
+
+***
+
 Di sebuah pantai, di tempat laut surut jauh sekali, seorang perempuan muda turun dari tangga tali dengan kedua lengan setengah melingkar.
 
 Ia sudah memanggil sampai suaranya habis. Ia sudah bertanya kepada semua orang.
 
-Ada seorang gadis dengan celemek yang berlari ke arahnya dari hutan. Gadis itu menangis dengan seluruh mukanya. Kacamatanya miring. Ia berhenti dua langkah dari situ, dan tangannya terbuka dan tertutup, dan ia bilang, dengan logat yang aneh, "Ibu Siti Aminah? Aku Sekar. Aku temannya. Aku..." Lalu ia tidak bisa.
+Ada seorang gadis dengan celemek yang berlari ke arahnya dari balik tanjung. Gadis itu menangis dengan seluruh mukanya. Kacamatanya miring. Ia berhenti dua langkah dari situ, dan tangannya terbuka dan tertutup, dan ia bilang, dengan logat yang aneh, "Ibu Siti Aminah? Aku Sekar. Aku temannya. Aku..." Lalu ia tidak bisa.
 
-Yang dibawanya sebuah topi kulit. Ia menemukannya di pasir, di dalam gelembung emas yang kecil, tepat di garis pasang yang paling tinggi, seperti ada yang mengantarnya sampai ke depan pintu. Telinganya terlipat ke dalam. Talinya terkancing dua kali.
+Ia menaruh sebuah radio di pasir, dan di tangan perempuan itu sebuah topi kulit. Telinganya terlipat ke dalam.
 
-"Itu topi saya," kata Pak Saleh pelan. Ia melepas pecinya.
+"Itu topi saya," kata Pak Saleh pelan. Tangannya naik ke kepalanya yang hampir botak dan tinggal di sana.
 
 Siti Aminah membukanya. Jarinya dingin. Di dalamnya ada sebuah foto. Ia mengenal tulisan di belakangnya; itu tulisannya sendiri, ditulis kemarin sore.
 
@@ -108,13 +124,13 @@ Di bawahnya ada tulisan lain. Pensil. Hurufnya miring ke mana-mana; ejaannya ane
 
 *Sekarang 20. Sudah bisa berenang. Aku nggak lepas, Bu. Aku lagi jaga malam, sama teman, di atas. Nanti kalau sudah gelap lihat ke atas ya. Lagunya habisnya apa? Aku lupa terus. Nyanyikan yang keras.*
 
-Ia membacanya tiga kali. Sekar, di sebelahnya, menceritakan semuanya, dengan urutan yang salah, dengan suara yang putus-putus: seorang anak yang ditemukan, seorang teman yang mengacak rambut, seratus tujuh belas garis, seratus ribu titik. Matahari turun. Orang-orang Teratai duduk di pasir di sekeliling mereka, dan anak-anak asrama, dan beberapa orang dari perahu dengan sekeranjang kentang yang sudah dingin. Seorang mayor. Seorang laki-laki tua dengan lampu yang masih menyala di belakangnya. Tidak ada yang pergi.
+Ia membacanya tiga kali. Sekar, di sebelahnya, menceritakan semuanya, dengan urutan yang salah, dengan suara yang putus-putus: seorang anak yang ditemukan, seorang teman yang mengacak rambut, seratus tujuh belas garis, ribuan titik. Matahari turun. Orang-orang Teratai duduk di pasir di sekeliling mereka, dan anak-anak asrama, dan beberapa orang dari perahu dengan sekeranjang kentang yang sudah dingin. Seorang mayor. Seorang laki-laki tua dengan lampu yang masih menyala di belakangnya. Tidak ada yang pergi.
 
 Ketika bintang-bintang keluar ia berdiri. Ia berjalan ke air, sampai ombak mengenai mata kakinya. Lengannya masih setengah melingkar. Ia tidak tahu cara menurunkannya.
 
 Ia menengadah. Ada begitu banyak.
 
-*Laut menyimpan nama,* nyanyinya. Suaranya kecil dan serak. Lalu ia ingat, *yang keras*, dan ia menyanyikannya keras-keras, di pantai itu, kepada langit, seperti orang yang memanggil anak dari halaman. Dari sebuah pohon di belakangnya sebuah radio tua mendengarnya dan ikut. *Angin membawanya...*
+*Laut menyimpan nama,* nyanyinya. Suaranya kecil dan serak. Lalu ia ingat, *yang keras*, dan ia menyanyikannya keras-keras, di pantai itu, kepada langit, seperti orang yang memanggil anak dari halaman. Di pasir di belakangnya sebuah radio tua berdeham, mendengarnya, dan ikut. *Angin membawanya...*
 
 Ia tidak berhenti di situ. Ia tidak pernah berhenti di situ.
 
@@ -127,6 +143,20 @@ Tiga kali.
 Ibu itu melepaskan lengannya. Yang satu turun. Yang satu naik, telapaknya terbuka, dan ia melambaikannya, pelan, lebar, seperti orang di dermaga.
 
 "Jangan lupa makan," katanya.
+
+***
+
+Bayu mendengarnya.
+
+Ia tidak tahu bagaimana. Di sini tidak ada udara. Tetapi kata yang terakhir itu sampai, utuh, dan ia duduk sebentar dengan kata itu di dadanya, dan kemudian ia menggenggam tuas. Tugas jaganya sudah selesai. Payungnya sudah tidak ada. Empat puluh detik, hidung ke bawah, lalu udara akan mengerjakan sisanya.
+
+Jarinya menutup. Tuas itu ada di antara jari-jari itu, dan masih di tempatnya, dan tidak bergerak. Ia mencobanya lagi. Ia melihat logam yang lusuh itu lewat kulitnya sendiri, seperti orang melihat batu di dasar air.
+
+Ia menoleh. Cole sudah memandanginya. Dari wajahnya kelihatan bahwa ia sudah mencobanya lebih dulu, mungkin sudah lama, dan tidak tega bilang. Ia menempelkan telapaknya ke kaca, dan di balik telapak itu ada tiga bintang.
+
+Bayu menempelkan telapaknya di sebelah sini. Mereka tinggal begitu sampai pulau itu berputar masuk ke malam, dan sebuah lampu teras menyala, padam, menyala.
+
+Lalu Cole mengangkat bahu. *Ya sudah,* kata mulutnya. Ia mengambil keenam kartu itu dan mulai mengocok.
 
 ***
 

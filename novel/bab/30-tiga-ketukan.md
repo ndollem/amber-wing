@@ -66,7 +66,7 @@ Ia tidak bertanya. Ia melihat, sekali, dan mukanya menjadi kosong, dan kemudian 
 
 Lapisan itu mengerut, seperti embun di kaca yang panas. Ia padam. Kepingan itu tinggal batu di tangannya.
 
-"Mereka sudah coba," kata Raka lembut. "Di laut, tadi. Nggak mau tinggal lagi, Kar. Aku dibangunkannya terburu-buru. Mereka kehabisan waktu." Ia batuk. "Kalau orang dibangunkan pelan-pelan, kayak Karam dulu, nggak apa-apa. Kalau aku, cahaya itu cuma mau sama aku di dalam sini. Di dalam kapal ini. Makanya aku nggak pernah bisa turun." Matanya kembali ke Bayu. "Aku mau. Di Uyuni aku hampir..."
+"Mereka sudah coba," kata Raka lembut. "Di laut, tadi. Nggak mau tinggal lagi, Kar. Aku dibangunkan terburu-buru. Mereka kehabisan waktu." Ia batuk. "Kalau orang dibangunkan pelan-pelan, kayak Karam dulu, nggak apa-apa. Kalau aku, cahaya itu cuma mau sama aku di dalam sini. Di dalam kapal ini. Makanya aku nggak pernah bisa turun." Matanya kembali ke Bayu. "Aku mau. Di Uyuni aku hampir..."
 
 "Jangan ngomong," kata Bayu.
 
@@ -162,7 +162,13 @@ Lalu ia berlari.
 
 Tombol radio di kerah Bayu masih macet.
 
-Di anjungan, tujuh lantai di atas, pengeras suara sudah dua puluh menit menyiarkan sebuah hanggar kepada ruangan yang hampir kosong. Hanya ada seorang ajudan di sana, dan seorang laki-laki tua di kursi komandan, menghadap ke laut. Ajudan itu tidak berani mematikannya. Ia tidak berani menoleh. Ketika akhirnya ia menoleh kursi itu kosong, dan masih berputar.
+Di anjungan, tujuh lantai di atas, pengeras suara sudah dua puluh menit menyiarkan sebuah hanggar kepada ruangan yang hampir kosong. Hanya ada seorang ajudan di sana, dan seorang laki-laki tua di kursi komandan, menghadap ke laut. Sejak sore kunci hanggar bawah ada di telapak tangan orang tua itu. Dua kali ia berdiri dan berjalan sampai ke pintu lift. Dua kali pula ia kembali dan duduk lagi, dan ajudan itu mengira ia mengerti: orang mau menengok jenazah, dan tidak sanggup.
+
+Lalu pengeras suara itu berderak, dan sebuah suara yang serak berkata, *Nah. Akhirnya.*
+
+Kunci itu jatuh ke lantai.
+
+Ajudan itu tidak berani mematikannya. Ia tidak berani menoleh. Ia mendengarkan semuanya, soal selimut, soal surat, soal empat puluh satu ribu, dan di belakangnya, selama itu, tidak ada bunyi sama sekali, bahkan bunyi napas. Ketika akhirnya ia menoleh kursi itu kosong, dan masih berputar.
 
 ***
 
@@ -247,6 +253,14 @@ Kapal besar itu masih di atas sana. Kalau sebuah bintang padam sebentar lalu men
 Ia menggulung layar. Ia mendekat sampai hidungnya hampir menyentuhnya. Lalu ia menoleh ke dinding seberang, seolah ia bisa melihat menembusnya, ke geladak, ke sebuah jet putih dengan empat gambar kecil di lambungnya.
 
 "Yu," katanya. "Lima teknologi damar di jetmu itu. Radar, perisai, misil, mesin, inti. Bukan. Itu kata kita. Kita yang menamainya begitu karena kita pakai buat begitu." Jarinya gemetar di atas lima titik. "Ini gambarnya waktu masih utuh. Mereka punya akar. Itu bukan mesin, Yu. Itu *benih*. Payungnya bisa ditanam lagi."
+
+Hana mengangkat dahinya dari lantai. Ada bekas besi di sana. "Berapa tempat?" katanya. Itu pertanyaan yang bisa dijawab, dan ia memegangnya dengan dua tangan.
+
+"Lima. Lima benih. Aku belum tahu di mana."
+
+Cole bangkit, berpegangan pada dinding. Ia menyeberangi lingkaran cahaya itu, membungkuk, dan memungut sepatu yang sebelah itu. Ia tidak melihat kepada siapa pun. Ia memasukkannya ke dalam jaketnya dan menutup kancingnya.
+
+"Ini ikut aku," katanya.
 
 Bayu berdiri. Ia menarik kacamatanya kembali ke tempatnya.
 

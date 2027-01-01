@@ -16,7 +16,7 @@ Cole sudah mencoba banyak hal dengan itu. Ia mencoba minum. Ia mencoba berdiri d
 
 "Ini buminya," kata Sekar.
 
-Ia menggambar di salju dengan ranting, sebuah lingkaran. Cole dan Bayu dan Hana berdiri mengelilinginya seperti orang mengelilingi api. Di lingkaran itu ia membuat tiga titik dan dari setiap titik ia menarik garis ke atas. Laut Banda. Kano. Alpen. Garis-garis itu condong satu sama lain dan tidak bertemu.
+Ia menggambar di salju dengan ranting, sebuah lingkaran. Cole dan Bayu dan Hana berdiri mengelilinginya seperti orang mengelilingi api. Ia menyuruh mereka semua datang ke kutub tanpa bilang kenapa. Dari sini ketiga benang itu kelihatan sekaligus, katanya. Dan dari sini jalan ke atas paling pendek. Kalimat yang kedua itu diucapkannya lebih pelan. Di lingkaran itu ia membuat tiga titik dan dari setiap titik ia menarik garis ke atas. Laut Banda. Kano. Alpen. Garis-garis itu condong satu sama lain dan tidak bertemu.
 
 Ranting itu berhenti. Ia memandangi es di bawah sepatunya. "Hutan yang di bawah es itu," katanya. "Yang di selatan. Itu juga mereka yang simpan, kan. Jutaan tahun lalu. Jadi ini bukan pertama kalinya mereka memayungi bumi." Ia tidak sedang memberi tahu mereka sesuatu yang penting. Cole mengenali gaya itu. Ia sedang berjalan memutar.
 
@@ -60,6 +60,24 @@ Hana menutup buku catatannya. Ia membungkuk. Ketika ia bangkit ia berjalan ke ar
 
 "Bekal," katanya. "Untuk malam jaga."
 
+Sekar memerlukan lima jam untuk memasang mesin yang dua tingkat itu di perut jet merah. Ia bekerja tanpa menoleh, di atas tangga, dengan jari yang ditempeli plester, dan tidak berhenti mengomel: bautnya jelek, kabelnya jelek, siapa yang merancang jet ini, orang ini pasti tidak punya teman. Cole duduk di peti di bawahnya dan menyodorkan apa saja yang ia minta. Bayu memegang senter. Dari semua pekerjaan yang pernah mereka kerjakan bersama, ini yang paling rapi.
+
+"Sudah," kata Sekar akhirnya. Ia tidak turun. Ia mengencangkan sesuatu. "Belum. Sebentar lagi."
+
+"Jarum," kata Cole.
+
+"*Sebentar lagi.*"
+
+Jadi Cole yang naik. Dua anak tangga, sampai kepala mereka sama tinggi. Ia tidak berkata apa-apa; ia hanya mencabut obeng merah itu dari tangannya, menyelipkannya ke belakang telinga Sekar, di tempat yang biasa, dan membiarkan dahinya ditinju satu kali di bahu.
+
+Kemudian ia membuka jaketnya dan mengeluarkan sepatu yang sebelah itu, dan menaruhnya di tangan Bayu.
+
+"Taruh di tempat yang ada rumputnya," katanya. "Jangan di lemari. Jangan di museum."
+
+"Siap," kata Bayu. Yang ini kata yang benar.
+
+Waktu jet merah itu mulai meluncur, Hana memberi hormat, lurus, sempurna, ujung jari di pelipis. Ia menahannya sampai jet itu hampir terangkat. Lalu tangan itu lepas dan naik ke atas kepala dan melambai, lebar-lebar, tidak teratur, seperti anak di tepi rel kereta.
+
 ***
 
 Mereka berangkat dari puncak dunia dan terbang ke bawah.
@@ -90,7 +108,7 @@ Dan sesudah gelap, dari dalamnya, lembut, ada cahaya yang lain.
 
 Di sana langit menjadi hitam pada siang hari maupun malam.
 
-Jet Bayu mulai bergetar. Cole merasakannya dari sini. Mesin yang dipasang Sekar di pesawat merah itu untuk malam ini, yang dua tingkat, masih menyimpan separuh tenaganya; yang putih itu dibuat untuk naik bersama-sama dan sudah memberikan semuanya.
+Jet Bayu mulai bergetar. Cole merasakannya dari sini. Mesin yang dua tingkat di pesawat merah itu masih menyimpan separuh tenaganya; yang putih itu dibuat untuk naik bersama-sama dan sudah memberikan semuanya.
 
 "Karam?" kata Cole.
 
@@ -128,7 +146,7 @@ Lama sekali. Tidak ada mesin, tidak ada peringatan; semua lampu di panelnya suda
 
 Ia menoleh ke belakang, ke atas. Titik yang menyala itu sudah sangat kecil.
 
-Radio berderak. Suara itu datang dari tempat yang begitu jauh sampai sampai di sini seperti suara anak kecil yang menelepon dari kamar sebelah. Logatnya kacau sekali. Ia bangga sekali.
+Radio berderak. Suara itu datang dari tempat yang begitu jauh sehingga di sini ia seperti suara anak kecil yang menelepon dari kamar sebelah. Logatnya kacau sekali. Ia bangga sekali.
 
 "*Siap, Bos.*"
 

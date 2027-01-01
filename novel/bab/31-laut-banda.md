@@ -18,6 +18,10 @@ Marsekal mengangguk. Lama. Lalu ia meraba lantai mencari tongkatnya, menemukanny
 
 Ajudannya berdiri di koridor. Ia menyodorkan sesuatu ke tangan Bayu waktu Bayu lewat: sebuah kardus, diikat tali, penuh pita rekaman. Mulutnya bergerak. Ia kelihatan seperti orang yang mau mengatakan sesuatu sejak berbulan-bulan dan tahu betul kalimat pertamanya. Lalu ia batuk, dan tidak jadi.
 
+Di geladak masih gelap. Di ujung yang menghadap ke timur, di tempat seseorang biasa membentangkan sajadah sebelum subuh, tidak ada siapa-siapa. Jet cokelat pasir itu juga tidak ada. Tidak ada yang mengatakan apa-apa tentang itu. Hana berdiri sebentar di tempat yang kosong itu, lalu naik ke jetnya.
+
+Tiga jet lepas landas tanpa lampu, dengan Sekar dijejalkan di belakang kursi Bayu di antara inti tua dan sebuah ransel. Di layar jaga Meridian titik-titik itu tidak pernah muncul. Mereka terbang rendah sampai matahari naik, dan mendarat di sebuah landasan karang di Kepulauan Banda, di pulau yang penduduknya tinggal dua puluh orang dan seekor anjing, tempat Kapten Laras dulu suka berhenti untuk mengisi air.
+
 ***
 
 Lima benih, dan lima tempat.
@@ -186,6 +190,10 @@ Ia tidak menyambungnya sampai lama.
 
 ***
 
+Ia tidak ingat mendaratkan jet itu, tetapi sesudah beberapa lama ada air di bawahnya, dan ombak kecil menepuk-nepuk lambung. Cole dan Hana berputar jauh di atas dengan radio dimatikan. Cole hanya sempat berkata, "Kami di sana saja, ya."
+
+Lalu laut di sebelah sayapnya menggelembung, dan sebuah tangki air yang dicat kuning muncul miring, menyemburkan air dari semua sambungannya. Palkanya terbuka. Bayu berbaring di sayap dan mengulurkan tangan. Sekar memegangnya. Ia tidak segera naik, dan Bayu tidak segera menarik; mereka tinggal begitu, berpegangan, sampai kapal selam itu benar-benar mulai tenggelam.
+
 Waktu sore mereka duduk di sayap. Kaki mereka di air.
 
 Persis seperti dulu, kecuali bahwa waktu itu ada oli dan angsa. Sekar basah sampai ke rambut; lemnya ternyata cukup sampai lima meter terakhir. Di pangkuannya ada sebuah radio kayu dengan kawat putus di atasnya. Ia meminta izin sebelum mengambilnya. Ia tidak tahu kepada siapa, jadi ia meminta kepada semuanya.
@@ -202,7 +210,7 @@ Bayu memandang ke bawah. Kalau matahari condong seperti ini, kau bisa melihatnya
 
 "Nggak ada yang nanya."
 
-Lagu itu sampai di ujungnya. *Laut menyimpan nama. Angin membawanya* Kresek. Lalu dari awal lagi. Jarumnya, atau gelombangnya, atau apa pun yang ditangkap radio itu pada malam tahun 1961, berhenti tepat di tempat air masuk.
+Lagu itu sampai di ujungnya. *Laut menyimpan nama. Angin membawanya...* Kresek. Lalu dari awal lagi. Jarumnya, atau gelombangnya, atau apa pun yang ditangkap radio itu pada malam tahun 1961, berhenti tepat di tempat air masuk.
 
 Sekar mendengarkan sampai putus lagi. Lalu ia menoleh.
 
@@ -224,9 +232,19 @@ Di langit, tipis sekali, hampir tidak kelihatan, selembar benang keluar dari lau
 
 Sebelum gelap Bayu mencelupkan telunjuknya ke bekas dudukan radar. Masih ada sedikit yang menempel di sana, hangat dan lengket. Ia pergi ke lambung yang sudah ia gosok bersih, ke tempat yang kosong, dan menempelkan jarinya.
 
-Satu titik. Dua. Tiga.
+Yang pertama untuk Anselm. Satu titik. Dua. Tiga.
 
 Ia mundur untuk melihatnya. Mereka kecil sekali. Kalau mau jujur, mereka tampak seperti noda.
+
+"Tiga hari itu sudah lewat," kata Hana.
+
+Ia berdiri di air sampai ke betis, dengan tumit rapat. Bayu tidak tahu sudah berapa lama ia di sana. Ia teringat salju, dan sehelai kertas yang dilipat empat.
+
+"Iya," katanya. "Kamu mau cerita?"
+
+Hana membuka mulut. Ia mencobanya. Bayu melihatnya sampai di suatu kata, berhenti, mundur, dan mencoba lagi dari depan, seperti orang yang mau melompati parit. Langit berkedip jauh di barat.
+
+"Belum bisa," katanya akhirnya. Mukanya putih sekali. "Saya kira saya bisa, tetapi belum. Tetapi benih yang kedua itu. Bisakah Kano lebih dulu, sebelum Alpen? Kapten pasti ada di sana. Beliau sendirian." Tangannya menutup jam sakunya begitu erat sehingga detaknya tidak terdengar. "Dan kalau saya terlambat, tolong, Karam. Jangan biarkan beliau selesai menggali."
 
 <!-- navigasi -->
 

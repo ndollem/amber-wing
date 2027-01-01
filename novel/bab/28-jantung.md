@@ -80,7 +80,7 @@ Ke kiri.
 
 Ibu jari Bayu ada di atas tombol. Ia bisa merasakan pinggirannya lewat sarung tangan. Lama ia berada di sana. Tidak ada yang bergerak. Kapal itu tidak bergerak. Di luar, di suatu tempat, ada perang.
 
-"Karam." Zainab tidak memerintah. Ia belum pernah mendengarnya memohon. "Saya mohon. Tembaklah. Demi semua orang yang sudah kita kehilangan."
+"Karam." Zainab tidak memerintah. Ia belum pernah mendengarnya memohon. "Saya mohon. Tembaklah. Demi semua orang yang sudah hilang dari kita."
 
 "Satu tembakan, Karam." Cole. Ia menangis, atau hampir. "Habis itu kita semua pulang."
 
@@ -111,6 +111,10 @@ Tombol yang kedua jauh lebih ringan.
 Matahari kecil itu retak. Satu garis, dari atas ke bawah. Cahaya putih keluar dari dalamnya. Dan dari dinding-dinding, dari lorong itu, dari jutaan sel yang seukuran ranjang, terdengar sebuah bunyi yang akan didengar Bayu setiap malam sesudah itu. Ia bukan jeritan. Ia sebuah tarikan napas. Panjang, panjang sekali, jutaan napas sekaligus, seperti orang yang dibangunkan terlalu cepat.
 
 Lalu lampunya padam.
+
+Mereka keluar lewat jalan mereka masuk. Lorong itu sekarang gelap, dan lampu sorot empat jet menggantikan cahayanya, menyapu birai demi birai. Sosok-sosok yang tinggi itu masih ada di sana. Tangan mereka sudah turun. Mereka berdiri dengan telapak menempel pada dinding-dinding sel, ratusan dari mereka, di kiri dan di kanan, seperti orang yang menahan pintu supaya tidak terbuka. Tidak ada satu pun yang menoleh.
+
+Jet Cole terbang miring dengan satu mesin. Hana di sebelahnya, dekat, seperti orang memapah. Seharusnya ada yang bersorak. Bayu menunggunya; ia kira semua orang menunggunya. Yang terdengar hanya empat orang bernapas, dan itu terus begitu sampai mulut lorong, sampai bintang-bintang.
 
 ***
 

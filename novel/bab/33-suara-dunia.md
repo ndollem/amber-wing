@@ -20,17 +20,27 @@ Ada lima detik. Bayu menunggunya sampai habis.
 
 "Terima kasih sudah bilang, Pak Pram," katanya.
 
+Mereka membagi tugas di bawah halte itu, sambil makan telur rebus yang dibagikan nenek tadi karena menurutnya mereka semua kelihatan kurang makan. Empat orang terbang. Yang dua masuk lewat dapur.
+
+"Kenapa dapur?" tanya Sekar.
+
+"Karena selama enam tahun saya makan siang di sana setiap rapat," kata Marsekal, "dan tidak pernah sekali pun melihat siapa yang mengantarnya."
+
+Jadi pada pukul sebelas sebuah lift barang naik di dalam gunung dengan empat puluh porsi sup, seorang gadis yang topi kokinya melorot, dan seorang laki-laki tua berjaket putih yang mendorong kereta dengan punggung terlalu lurus. Dua penjaga membuka jalan. Yang satu mengangkat tutup panci, menciumnya, menutupnya lagi. Tidak seorang pun melihat ke mukanya. Di lantai paling atas ada sebuah pintu dengan papan angka. Marsekal mengetiknya sendiri. Dua angka untuk tanggal, dua untuk bulan. Di tombol yang terakhir jarinya tinggal agak lama.
+
+Lampunya hijau.
+
 ***
 
 Dari kolong meja kontrol itu Sekar cuma bisa melihat sepatu orang.
 
-Ruang siaran itu putih, bundar, dan dindingnya kaca. Di luar, puncak-puncak gunung berdiri melingkar seperti penonton, dan saljunya menetes. Ini musim dingin dan saljunya menetes. Mereka masuk lewat lift dapur dengan seragam katering. Kata sandi pintunya tanggal lahir seseorang; Marsekal mengetiknya sendiri, dan tangannya tinggal di tombol terakhir agak lama.
+Ruang siaran itu putih, bundar, dan dindingnya kaca. Di luar, puncak-puncak gunung berdiri melingkar seperti penonton, dan saljunya menetes. Ini musim dingin dan saljunya menetes.
 
 Sepatu Marsekal berhenti di depan mikrofon. Talinya diikat dengan simpul anak-anak. Ada orang lain yang biasa mengikatkannya.
 
 "Begitu lampu merahnya nyala," kata Sekar dari bawah, dengan dua kabel di gigi, "seluruh dunia bisa dengar Bapak. Semua radio, semua layar. Aku sambung ke jaringan perintah darurat mereka; nggak bisa dimatikan kecuali dari sini." Ia menyentuhkan kabel itu. Ada bunga api kecil. Ia menunggu. "Bapak... yakin?"
 
-Di tangan kanan Marsekal ada setengah lembar kertas. Ia naik ke lehernya, tangan yang satunya, untuk merapikan kerah; di kerah itu tidak ada apa-apa lagi, hanya empat lubang kecil bekas pangkat. Jarinya menemukan lubang-lubang itu.
+Di tangan kanan Marsekal ada setengah lembar kertas. Tangan yang kiri naik ke leher untuk merapikan kerah. Di kerah itu tidak ada apa-apa lagi, hanya empat lubang kecil bekas pangkat. Jarinya menemukan lubang-lubang itu.
 
 "Tidak," katanya. "Nyalakan saja, Nak."
 
@@ -46,9 +56,9 @@ Lalu semua radio berbunyi. Di dalam helmnya. Di dalam helm orang-orang yang mene
 
 "Nama saya Adiwangsa."
 
-Ia terdengar bukan seperti pidato. Ia terdengar seperti orang yang duduk di dapur pada tengah malam.
+Itu tidak terdengar seperti pidato. Itu terdengar seperti orang yang duduk di dapur pada tengah malam.
 
-"Saya membohongi kalian semua selama dua tahun."
+"Saya membohongi kalian semua selama hampir tiga tahun."
 
 "*Nggak ada yang boleh lewat!*" Cole berguling di depan menara dan dua misil meletus di ekornya. "Orang tua itu lagi ngomong!"
 
@@ -162,13 +172,29 @@ Semua yang lain seperti memberi jalan. Seorang perempuan, masih muda. "Maaf. Ngg
 
 Di kaca menara, kecil sekali, ada seseorang dengan celemek bertepi hijau. Ia menempelkan kedua tangannya di jendela. Ia sedang menangis dan melompat-lompat.
 
+Di belakangnya Direktur Solheim masih berdiri di depan gelas yang kosong. Ia mendengarkan yang *tidak*. Setiap kali ada satu, ia menggerakkan jarinya di meja, seperti orang mencatat. Sesudah beberapa lama ia menoleh kepada laki-laki yang berdiri di dekat pintu, dua langkah di belakang, yang baru saja naik tangga sebelas lantai untuk menyusul atasannya.
+
+"Saya perlu daftar," katanya kepada Pram. "Semua tambang yang dalam. Semua gua. Yang kering. Orang-orang ini harus punya tempat."
+
 ***
 
 Waktu sore Bayu menanam benih yang ketiga, di tepi salju, di atas desa emas itu. Perisai itu lepas dari jetnya seperti selaput telur. Selama sesaat warnanya warna langit yang dulu. Lalu ia masuk ke tanah, dan lampu kecil yang terakhir di sebelah kiri panel padam, pelan, seperti lilin.
 
 Tiga benang.
 
-Marsekal berdiri di tepi tebing. Seseorang sudah mengembalikan tongkatnya. Ia tidak bersandar padanya. Ia memandang ke lembah, ke desa-desa yang tidak emas, yang mulai menyalakan lampunya satu demi satu, seperti setiap malam. Di jalan-jalan kecil di sana orang-orang sedang keluar dari rumah.
+Marsekal berdiri di tepi tebing tanpa tongkat. Tongkat itu tertinggal di ruang siaran. Yang membawanya turun Cole.
+
+Ia berhenti tiga langkah dari orang tua itu. Topi rajut itu ditarik sampai ke alis. Ia memegang tongkat itu di tengah-tengah, seperti memegang pemukul, dan untuk beberapa saat Bayu tidak yakin apa yang akan ia lakukan dengannya.
+
+"Ada yang namanya Wayra," kata Cole. "Umurnya tujuh. Dia yang duduk di pundak Teo. Ada Luz, sama adiknya, Luz yang kecil. Ibunya nggak pandai cari nama. Ada Nilo. Ada yang baru masuk sekolah hari itu." Suaranya kasar. "Aku hafalkan semuanya dari Mamá Rosa. Tadi Bapak bilang sebelas. Aku cuma mau Bapak tahu, mereka bukan sebelas."
+
+"Ya," kata Marsekal. Ia tidak mengalihkan pandangannya. "Ajari saya sisanya."
+
+Cole memandanginya lama. Lalu ia menyodorkan tongkat itu, gagangnya lebih dulu.
+
+"Besok," katanya, dan pergi.
+
+Marsekal menerimanya. Ia tidak bersandar padanya. Ia memandang ke lembah, ke desa-desa yang tidak emas, yang mulai menyalakan lampunya satu demi satu, seperti setiap malam. Di jalan-jalan kecil di sana orang-orang sedang keluar dari rumah.
 
 Jauh di bawah ada sebuah jendela. Kuning, kecil. Bukan jendela siapa-siapa.
 

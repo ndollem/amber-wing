@@ -62,24 +62,6 @@ Tidak semuanya begitu. Di suatu tempat orang membakar satu di antara mereka. Ia 
 
 ***
 
-**Sepuluh hari.** Kamis.
-
-Bayu membeli roti isi cokelat di kios di seberang, yang penjualnya besok akan tidur dan memberikannya gratis, dan naik ke jalan layang yang terputus itu.
-
-Kemah-kemah di pinggir sudah kosong. Tempat itu seperti ruang tunggu stasiun sesudah kereta terakhir. Kursi-kursi plastik masih menghadap ke dalam. Cermin itu masih bersandar di sana. Dan di balik tepi yang bening itu, tiga meter ke dalam, di halaman, di samping seorang perempuan tua yang memegang selang air, sekarang berdiri seorang bapak dengan dagu yang licin sekali dan kemeja yang disetrika. Bayu harus memandanginya agak lama. Mereka tidak saling melihat. Bapak itu memegang ujung selang, seperti orang yang baru keluar dari rumah untuk membantu.
-
-Ia duduk di beton. Ia membagi roti itu. Ia menaruh separuhnya di pagar.
-
-"Togar nggak bisa datang," katanya ke arah gedung biru itu. "Dia di Cina. Dia jadi sersan, Lang. Kamu pasti nggak percaya." Setitik benda berkilat di depan lantai dua belas. "Dia ceritain lelucon bebekmu ke anak buahnya. Tetap nggak lucu."
-
-Kota itu hangat.
-
-"Aku dulu kira aku ngomong sama..." Ia tidak menyelesaikannya. Ia menggigit rotinya. "Jangan bangun dulu, ya. Masih lama. Nanti dibangunin, kok. Ibumu juga."
-
-Ia makan sampai habis, tidak cepat dan tidak pelan. Waktu ia bangkit dan mau mengambil yang separuh itu, sudah ada semut. Ia membiarkannya.
-
-***
-
 **Sembilan hari.** Lambung jet itu hampir tidak muat lagi.
 
 Mula-mula hanya Bayu yang menaruh titik di sana. Kemudian seorang perempuan di sebuah dermaga, yang melihatnya melakukan itu, bertanya boleh tidak ia menaruhnya sendiri, untuk kakaknya. Kemudian ada antrean. Di setiap tempat mereka mendarat orang mencelupkan telunjuknya ke sisa damar di dudukan perisai dan menekannya ke logam yang putih itu: kecil, besar, tangan petani, tangan bayi yang dipegangi bapaknya. Ada yang membubuhkan titik untuk dirinya sendiri, lalu pulang, lalu berbaring.
@@ -170,11 +152,41 @@ KALAU MEREKA BANGUN, BERI MEREKA MAKAN.
 
 ***
 
+**Enam hari.** Kamis.
+
+Bayu terbang ke ibu kota sendirian. Ia tidak mengatakan untuk apa, dan Sekar, yang membuatkan daftar tujuan hari itu, menaruhnya paling atas tanpa bertanya.
+
+Ia membeli roti isi cokelat di kios di seberang, yang penjualnya besok akan tidur dan memberikannya gratis, dan naik ke jalan layang yang terputus itu.
+
+Kemah-kemah di pinggir sudah kosong. Tempat itu seperti ruang tunggu stasiun sesudah kereta terakhir. Kursi-kursi plastik masih menghadap ke dalam. Cermin itu masih bersandar di sana. Dan di balik tepi yang bening itu, tiga meter ke dalam, di halaman, di samping seorang perempuan tua yang memegang selang air, sekarang berdiri seorang bapak dengan dagu yang licin sekali dan kemeja yang disetrika. Bayu harus memandanginya agak lama. Mereka tidak saling melihat. Bapak itu memegang ujung selang, seperti orang yang baru keluar dari rumah untuk membantu.
+
+Ia duduk di beton. Ia membagi roti itu. Ia menaruh separuhnya di pagar.
+
+"Maaf, Kamis yang kemarin aku nggak bisa," katanya ke arah gedung biru itu. "Togar juga nggak bisa datang. Dia di Cina. Dia jadi sersan, Lang. Kamu pasti nggak percaya." Setitik benda berkilat di depan lantai dua belas. "Dia ceritain lelucon bebekmu ke anak buahnya. Tetap nggak lucu."
+
+Kota itu hangat.
+
+"Aku dulu kira aku ngomong sama..." Ia tidak menyelesaikannya. Ia menggigit rotinya. "Jangan bangun dulu, ya. Masih lama. Nanti dibangunin, kok. Ibumu juga."
+
+Ia makan sampai habis, tidak cepat dan tidak pelan. Waktu ia bangkit dan mau mengambil yang separuh itu, sudah ada semut. Ia membiarkannya.
+
+***
+
 **Lima hari.**
 
 Di persimpangan di bawah halte itu sekarang hanya ada satu orang yang masih berdiri. Yang tinggi, yang membungkuk. Ia sudah mengantar semua orang yang mau diantar.
 
 Dua barisan pernah lewat di sini. Yang satu ke kiri, pulang ke rumah, membawa bantal. Yang satu ke kanan, ke gunung, membawa kambing. Mereka berpelukan di bawah papan jadwal bus. Ada yang bertukar kunci. Ada seorang anak laki-laki yang memberikan sepedanya kepada sepupunya. *Dipinjamkan,* katanya berkali-kali. *Cuma dipinjamkan.*
+
+Tadi pagi, dari sini juga, Zainab pergi. Ia akan pulang ke Kano dan tidak kembali lagi. Jet cokelat pasir itu sudah menunggu di jalan, bersih; ia mencucinya semalam, satu kali saja.
+
+"Anak-anak saya ada di sana," katanya. "Saya sudah berjanji."
+
+Ia memeluk Hana, yang sudah pandai melakukannya sekarang. Kepada Cole ia berdiri lama. Cole tidak mengangkat muka. "Kamu akan menghitungnya setiap hari," kata Zainab kepadanya. Ia tidak melunakkannya. "Seumur hidupmu. Dan kamu juga akan sarapan. Dua-duanya. Saya sedang belajar; kamu harus ikut."
+
+Kepada Bayu ia tidak bilang apa-apa. Ia memeriksa lencana itu, lurus, dan kerahnya, dan topinya, dari atas sampai ke sepatu. Lalu ia menutup salah satu telinga topi itu dengan telapaknya, sebentar, seperti memastikan seseorang tidak kedinginan.
+
+"Kamu bertanya kepada saya lewat radio saja," katanya. "Nanti. Saya akan menjawab."
 
 Salju sudah menghapus garis-garisnya.
 

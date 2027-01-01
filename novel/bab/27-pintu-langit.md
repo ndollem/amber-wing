@@ -98,6 +98,12 @@ Ada begitu banyak jenisnya. Ada *siap* yang berarti *tidak tahu*. Ada yang berar
 
 "Siap," katanya.
 
+Ia menaiki tangga. Kokpit itu sempit dan berbau cat baru. Inti tua itu ada tepat di belakang sandarannya, hangat di tengkuk, seperti orang yang ikut membaca dari balik bahu. Di celah di antara kursi dan dinding ada sesuatu yang dijejalkan. Sebuah gulungan kaus. Bayu memandangnya, lalu memandang ke bawah.
+
+"Bukan apa-apa," kata Sekar cepat. "Aku perlu pengganjal."
+
+Ia menutup kacanya. Ia mendorong tuas itu sedikit, untuk mencoba, dan jet putih itu condong ke kanan seperti kucing yang mau pergi. *Jangan dilawan.* Ia membiarkannya condong. Ia mengajaknya kembali. Di luar, Sekar menepuk lambung itu dua kali dengan telapak tangan, di tempat yang dulu ditepuk seseorang di sebuah landasan, lalu berlari ke ruang radio dengan celemek berkibar.
+
 ***
 
 Mereka mengangkat hidung bersama-sama.
@@ -112,7 +118,7 @@ Ada tempat kosong di sebelah kanan Bayu. Ia menyisakannya. Ia meliriknya satu ka
 
 *Hari Kamis nanti aku ke pinggir,* pikirnya. *Aku yang bawa rotinya.*
 
-Lapis yang kedua tenang. Lautan awan di bawah, dan di atasnya langit yang warnanya mulai berubah, dari madu menjadi tembaga, dari tembaga menjadi sesuatu yang lebih tua. Jet-jet biasa mulai kehabisan udara. Mereka jatuh satu per satu dari barisan, dengan menggoyangkan sayap. *Sampai di sini, Karam. Naiklah.* Dalam tiga puluh bahasa.
+Lapis yang kedua tenang. Lautan awan di bawah, dan di atasnya langit yang warnanya mulai berubah, dari madu menjadi tembaga, dari tembaga menjadi sesuatu yang lebih tua. Jet-jet biasa mulai kehabisan udara. Mereka jatuh satu per satu dari barisan, dengan menggoyangkan sayap. *Sampai di sini, Karam. Naiklah.* Dalam tiga puluh bahasa. Salah satunya berhenti di tengah kata *naik*, dan di sebelah kiri sebuah lampu keemasan menyala dan tertinggal di bawah.
 
 Kemudian tinggal empat.
 

@@ -136,6 +136,8 @@ Nada itu mati.
 
 "Saya kehilangan dia," kata Kapten Zainab Bello kepada markas. Ia mengucapkan setiap katanya dengan pelan, supaya tercatat. "Semuanya pulang."
 
+Jet cokelat pasir itu miring, dan lampunya menjauh, dan sesudah itu hanya ada laut yang hitam dan mesin yang batuk. Mereka berdua tidak bicara. Bayu membelok menyusuri pantai dengan lampu mati. Ia memasukkan dua jari ke saku dadanya yang sebelah kanan dan memastikan tusuk gigi itu masih ada.
+
 ***
 
 Mereka mendarat di pasir menjelang fajar karena tidak ada lagi bahan bakar untuk melakukan hal yang lain.
@@ -154,7 +156,7 @@ Bayu memegang sepatu itu. Ia kecil sekali, pas di telapak tangannya. Kulit cokel
 
 Ia tidak melepaskannya sampai Sekar mengeluarkan benda yang terakhir.
 
-Itu selembar kertas. Tepinya hangus, dan sebagian besarnya hitam. Ia memungutnya di lembah di bawah balon-balon itu, sore sesudah sidang, waktu semua orang sibuk. Sekarang ada cukup cahaya untuk membacanya. Ia mendekatkannya ke mata. Huruf-hurufnya resmi.
+Itu selembar kertas. Tepinya hangus, dan sebagian besarnya hitam. Ia memungutnya di lembah di bawah balon-balon itu, sore sesudah sidang, waktu semua orang sibuk. Ia menemukannya di got, basah kuyup, tiga lembar yang menempel menjadi satu, dan seminggu ini ia membawanya di antara dua pelat aluminium seperti orang mengeringkan bunga. Kalau dibuka waktu masih lembap ia akan jadi bubur. Sekarang ia menyelipkan kukunya di antara lembar yang pertama dan yang kedua, dan kertas itu lepas dengan bunyi kering. Ia mendekatkannya ke mata. Huruf-hurufnya resmi.
 
 "'Usulan pemakaian senjata *Fajar*,'" bacanya. "'Kekuatan...' Ini angkanya nggak masuk akal. 'Armada musuh akan berkumpul mengikuti sumber panggilan mesin damar. Sumber panggilan ditempatkan di sasaran.'" Ia membaliknya. "'Sasaran: Andes.'"
 
@@ -162,7 +164,7 @@ Ombak. Burung camar yang pertama.
 
 "Sumber panggilan," kata Bayu. "Rajawali kita kan sudah dipasangi mesin damar."
 
-"Skuadron kita," kata Sekar. Ia menjadi pucat. "Mereka dikirim ke sana. Mateo dari minggu lalu sudah ribut, mau pulang, mau masak buat kita di rumah ibunya..." Jarinya menemukan sudut kertas yang tidak terbakar. "Ada tanggalnya. Yu. Ini besok."
+"Separuhnya. Aku yang lihat mereka memotongnya." Sekar berhenti. "Rajawali itu diterbangkan ke Andes tiga hari yang lalu, pakai awak mereka sendiri. Skuadron kita disuruh menyusul hari ini," katanya. Ia menjadi pucat. "Mateo dari minggu lalu sudah ribut, mau pulang, mau masak buat kita di rumah ibunya..." Jarinya menemukan sudut kertas yang tidak terbakar. "Ada tanggalnya. Kamis." Ia menghitung dengan bibirnya, hari-hari di dapur penjara itu, satu per satu. Lalu ia mengangkat muka. "Yu. Ini hari Kamis. Ini *hari ini.*"
 
 Bayu sudah berdiri.
 

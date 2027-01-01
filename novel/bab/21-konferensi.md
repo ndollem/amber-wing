@@ -8,6 +8,10 @@ Mula-mula satu. Sebuah balon menggembung di tanah yang gelap, dan api di mulutny
 
 Bayu datang untuk menjemput seorang penumpang. Itu saja tugasnya. Sudah sepuluh hari ia hanya mendapat tugas seperti itu: mengantar orang, mengantar kotak, dengan Camar yang lambat. Tidak ada yang menyebutnya hukuman. Kepada skuadronnya ia bilang *siap* dan *terima kasih* dan *oper garamnya*, dan tidak lagi menyebut soal kain.
 
+Jet damarnya ditinggal di hanggar dengan ekor terbuka. Direktorat memerlukan separuh mesin itu untuk dipasang ke Rajawali; mereka membelahnya dengan gergaji intan, dan Sekar, yang dipaksa menonton, tidak makan sepanjang hari. "Dia berhenti nyanyi waktu dipotong," katanya. Mereka belum sempat bicara tentang hal lain. Setiap kali ia datang dengan muka *ada yang harus kubilang* itu, ada orang berlambang bola dunia yang kebetulan lewat.
+
+Dan setiap malam, sepuluh malam berturut-turut, Bayu berjalan menyusuri lorong kabin sampai ke pintu Cole. Ia berdiri di sana. Ia mendengar orang membalik badan di ranjang. Lalu ia berjalan pulang. Sesudah konferensi ini, ia memutuskan waktu mereka mendarat di Kapadokia kemarin sore. Apa pun yang terjadi. Ia sudah berjanji.
+
 Penumpangnya berdiri sendirian di tepi teras, memeluk koper cokelat yang kecil dengan kedua lengan. Seorang perempuan berumur, kurus. Rambutnya yang kelabu digulung asal-asalan dan ditusuk pensil. Jas laboratoriumnya kusut, seperti dipakai tidur, tetapi orang yang memakainya jelas sudah lama tidak tidur.
 
 "Dokter Aksoy? Saya Bayu, saya yang akan..."
@@ -40,7 +44,7 @@ Bayu merasa teras batu itu bergeser sedikit.
 
 ***
 
-Direktorat tidak mengizinkannya naik Camar. Pada menit terakhir mereka memindahkannya ke sebuah pesawat kecil putih dengan pilot mereka sendiri. Protokol. Bayu terbang di samping kirinya; Cole di kanan, tinggi; Hana jauh di belakang. Di bawah dan di belakang mereka lagi ada dua jet kelabu dengan lambang bola dunia. Pengamanan tambahan. Protokol.
+Satu jam kemudian Direktorat mengubah rencana. Dokter Aksoy tidak diizinkan naik Camar. Pada menit terakhir mereka memindahkannya ke sebuah pesawat kecil putih dengan pilot mereka sendiri. Protokol. Bayu terbang di samping kirinya; Cole di kanan, tinggi; Hana jauh di belakang. Di bawah dan di belakang mereka lagi ada dua jet kelabu dengan lambang bola dunia. Pengamanan tambahan. Pagi itu juga seseorang memasang dua rak misil di perut Camar, dua di kiri dan dua di kanan, meskipun Camar belum pernah menembak apa-apa. Protokol.
 
 Matahari terbit.
 
@@ -93,6 +97,14 @@ Empat kapal Kolektor itu sudah berhenti menembak. Mereka menggantung di sana. La
 Bayu masih memandangi kertas itu.
 
 "Karam." Suara itu seperti suara orang asing, seseorang yang menelepon dari nomor yang tidak dikenal. "Itu datangnya dari sisimu."
+
+Ia mendaratkan Camar di lapangan di balik bukit karena seseorang menyuruhnya, dan karena tangannya tahu caranya. Waktu baling-balingnya berhenti sudah ada dua orang di kaki tangga. Mereka sopan. Mereka membawa helmnya untuknya.
+
+Hana yang paling dulu turun. Ia tidak berlari ke tempat asap itu. Ia berjalan ke Camar, berjongkok di bawah perutnya, dan jarinya bergerak: satu, dua, di kiri. Satu, dua, di kanan. Ia mengulanginya. Ketika ia berdiri wajahnya seperti orang yang menemukan angka yang tidak mau dijumlahkan. Ia melihat kepada Bayu dan membuka mulut, dan salah seorang yang sopan itu melangkah di antara mereka.
+
+Di seberang landasan Cole berdiri dengan helm di tangan. Seseorang berlambang bola dunia sedang bicara dengannya, pelan, dengan muka prihatin, dan menaruh sesuatu di telapak tangannya. Sesuatu yang kecil, yang terlipat. Cole membukanya. Ia membukanya lagi. Ia membukanya terus, lipatan demi lipatan, dan pada setiap lipatan kepalanya turun sedikit.
+
+Waktu Bayu dibawa lewat ia tidak mengangkatnya.
 
 ***
 

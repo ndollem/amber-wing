@@ -38,6 +38,10 @@ Ia melepaskan sekop. Ia berjalan ke jetnya.
 
 Dulu, di atas geladak Meridian, orang-orang berkata bahwa Kapten Bello terbang seperti orang menulis surat resmi. Setiap tikungan ada titiknya. Bayu baru sekarang mengerti bahwa itu karena selama ini ia menahan diri.
 
+Ia sebetulnya bisa tinggal di bawah. Benih itu ada di tangannya; orang-orang sektor satu tidak akan jadi lebih mati kalau ia menunggu. Tetapi ia melihat seseorang yang dua hari tidak tidur naik ke kokpit dengan tangan berdarah, di bawah matahari yang seperti itu, dan kakinya sudah berlari sebelum ia selesai memikirkannya. Ia cuma mau terbang di dekatnya. Ia cuma tidak mau orang itu sendirian di atas.
+
+Ia salah menebak apa yang akan dilakukan orang itu dengan temannya.
+
 Peluru itu lewat begitu dekat sampai kacanya berdengung.
 
 Ia tidak punya radar. Radar itu di dasar laut. Ia punya mata, dan langit ini terlalu terang untuk mata. Ia berguling, dan Zainab sudah ada di sana. Ia menjatuhkan diri ke lorong di antara tembok-tembok yang hitam, dan jelaga itu meledak di belakangnya dalam satu garis yang lurus sempurna. Tidak ada cincin. Manusia tidak memberi cincin.
@@ -89,6 +93,12 @@ Nada itu masih berbunyi. Semua orang di udara mendengarnya.
 Ia tidak bisa menyelesaikannya.
 
 Nada itu mati.
+
+Lama tidak ada apa-apa.
+
+"Di mana?" kata Zainab.
+
+Mereka mendarat bertiga di jalan yang dulu jalan raya, dan abu naik dan turun lagi di sekeliling roda mereka. Hana turun. Bayu turun. Zainab tidak. Ia duduk di kokpitnya dengan kaca terbuka dan kedua tangan di pangkuan sampai mesinnya dingin, sampai logamnya berhenti berbunyi. Hana berdiri di kaki tangga dengan kepala menunduk. Ia tidak berkata *maaf* lagi. Ia hanya menunggu, selama apa pun yang diperlukan, dan ketika sepatu yang penuh abu itu akhirnya menginjak anak tangga, ia berbalik dan berjalan lebih dulu untuk menunjukkan jalan.
 
 ***
 
@@ -146,7 +156,7 @@ Tanah itu bernapas. Garis-garis emas merambat di bawah ember, di bawah jemuran, 
 
 Di sektor dua mereka menemukan sesuatu. Dua petak, di sebelah barat, yang masih emas. Dari atas kau bisa melihat dengan jelas bahwa bom di sekelilingnya jatuh di tempat yang salah, teratur, seperti orang yang sengaja melewati rumah-rumah tertentu waktu mengantar surat. *Meleset,* ada tertulis dalam laporannya. *Angin.*
 
-Sepertiga yang lain hitam.
+Petak di antara keduanya hitam. Itu yang pertama, yang tidak meleset.
 
 Bayu berdiri di tepi yang hitam itu sampai matahari hampir turun. Ia mencoba mengingat. Ia menembak yang pertama karena diperintah, dan ia melihat cahaya-cahaya di dalamnya padam, satu-satu, dan sesudah itu barulah ia tidak bisa. Jadi jumlahnya ada di sini. Di dalam *barulah*.
 
@@ -165,6 +175,26 @@ Ia mengangguk, seolah itu jawaban yang berguna. Setelah beberapa lama ia mengulu
 "Kamu boleh bilang kamu tidak paham," katanya. "Saya senang kamu mengingatnya."
 
 Ia memasukkan seng itu ke saku dadanya dan mengancingkannya.
+
+Malam itu mereka duduk di halaman di belakang pasar, di antara ember dan jemuran, karena Zainab belum mau pergi dari sana. Radio Cole menyala kecil. Wajah perang itu, kata penyiarnya, telah membelot. Empat pilot, seorang teknisi. Kalau melihat mereka, jangan didekati. Di latar belakang orang-orang masih bernyanyi. Mereka masih merayakan langit yang biru.
+
+"Kita menanam payung di atas orang yang nggak tahu ada hujan," kata Cole.
+
+"Kita harus bilang," kata Hana.
+
+"Kita juga harus *tanya*," kata Bayu. Ia memegang seutas benang di pergelangannya. "Raka bilang begitu. Sampai semuanya dengar."
+
+"Dengar pakai apa?" Sekar menggosok matanya. "Nggak ada mikrofon yang sebesar itu, Yu. Eh. Ada, sih. Satu. Di Alpen. Menara siaran Direktorat. Tapi itu kan dijaga kayak..."
+
+Kotak radio di pangkuannya berbunyi. Bukan suara; ketukan, lambat, kaku, dari orang yang belajar sandi Morse empat puluh tahun yang lalu. Sekar menulisnya di lengannya dengan spidol. Ia membacanya dua kali.
+
+*SAYA TAHU PINTUNYA. SAYA NAIK BUS. A.*
+
+Tidak ada yang tertawa, tetapi hampir.
+
+Menjelang pagi Zainab berlutut sekali lagi di depan pohon itu. Ia menempelkan dua jari di bibirnya, lalu di lapisan itu, di atas kening yang kecil dan yang lebih besar. "Mama pergi sebentar," katanya. "Ada pekerjaan. Jangan ke mana-mana."
+
+Lalu ia berdiri, dan waktu ia berjalan ke jetnya ia sudah seorang kapten lagi.
 
 Di langit benang itu sudah dua.
 

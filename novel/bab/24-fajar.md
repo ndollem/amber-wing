@@ -16,7 +16,7 @@ Senyum Mateo goyah. "Seorang teman, Ma," katanya. "Dia sedikit tersesat."
 
 Cole memandangi mangkuk itu. Uapnya makin tipis. Ia belum menyentuh makanannya sendiri.
 
-*Aku tanya baik-baik. Kamu janji.* Ia sudah mengulang percakapan itu seratus kali dan di setiap ulangan ia yang benar. Ia benar, ia benar, ia benar, dan ia menyuap seorang sipir dengan jam tangan ayahnya dan mengganjal pintu dengan tusuk gigi, dan ia tidak bisa tidur. Danny juga pernah janji. Danny bilang *copy*. Yang satu tidak bilang karena malu; yang satu tidak bilang karena takut. Cole meledak dua kali, pada dua orang itu, dengan kata-kata yang sama. Mulai kelihatan bahwa masalahnya mungkin bukan di dua orang itu.
+*Aku tanya baik-baik. Kamu janji.* Ia sudah mengulang percakapan itu seratus kali dan di setiap ulangan ia yang benar. Ia benar, ia benar, ia benar, dan ia menyuap seorang sipir dengan jam tangan ayahnya dan mengganjal pintu dengan tusuk gigi, dan ia tidak bisa tidur. Danny juga pernah janji. Danny bilang *copy*. Yang satu tidak bilang karena malu; yang satu tidak bilang karena takut. Dua-duanya tidak bilang kepada *dia*. Mulai kelihatan bahwa masalahnya mungkin bukan di dua orang itu.
 
 Di luar, sayup-sayup, ada bunyi.
 
@@ -28,7 +28,7 @@ Kursi Cole jatuh ke belakang sebelum ia tahu bahwa ia sudah berdiri.
 
 "Jangan tembak!" teriak Bayu. "Ini Karam! Jangan tembak! Ini Karam!"
 
-Ia mengatakannya di setiap saluran yang bisa ditemukan Sekar, yaitu semua saluran. Lembah itu terbuka di bawah mereka, hijau dan curam, dengan teras-teras seperti tangga raksasa. Di punggung gunung ada tembok-tembok batu yang sudah berdiri enam ratus tahun. Sirene meraung. Di dekat gereja dua senapan penangkis udara berputar ke arahnya, dan asap di belakang ekor mereka sangat membantu orang membidik.
+Ia mengatakannya di setiap saluran yang bisa ditemukan Sekar, yaitu semua saluran. Lembah itu terbuka di bawah mereka, merah dan curam, dengan teras-teras seperti tangga raksasa. Di punggung gunung ada tembok-tembok batu yang sudah berdiri enam ratus tahun. Sirene meraung. Di dekat gereja dua senapan penangkis udara berputar ke arahnya, dan asap di belakang ekor mereka sangat membantu orang membidik.
 
 "Jangan ada yang menembak dia!" Suara itu terengah-engah, suara orang yang sedang berlari menuruni bukit. "Yang menembak, urusannya sama aku! *Aku!*"
 
@@ -46,7 +46,11 @@ Saluran itu terbuka. Mereka semua mendengarnya terbuka. Ada bunyi ruangan, kipas
 
 Lalu saluran itu ditutup. *Klik.*
 
-"Terima kasih," kata Zainab kepada tidak siapa-siapa. Lalu, kepada yang lain, "Kalian mendengar jawabannya. Bergerak."
+"Terima kasih," kata Zainab, entah kepada siapa. Lalu, kepada yang lain, "Kalian mendengar jawabannya. Bergerak."
+
+Pesawat tua itu jatuh ke lapangan gereja lebih daripada mendarat di sana. Bayu baru menginjak rumput ketika sepasang lengan mengangkatnya dari tanah. Mateo. Bau bawang dan asap kayu. "Kurus," kata Mateo ke telinga topinya. "Mereka kasih makan apa kamu di sana?" Lalu ia menurunkannya, memutarnya ke arah Rajawali, dan mendorongnya di antara tulang belikat seperti orang mendorong anak ke sekolah. Semuanya kurang dari lima detik.
+
+Di ambang dapur seorang perempuan bulat dengan sendok kayu melihat topi itu, kaca-kaca bundarnya, telinganya. Ia mengangguk sekali, seperti orang yang akhirnya menemukan pemilik mangkuk. Sekar sudah berlari ke ekor Rajawali dengan obeng di gigi dan kepingan inti yang masih berasap di dalam celemeknya.
 
 ***
 
@@ -150,6 +154,12 @@ Kemudian lama tidak ada bunyi.
 
 Kemudian bunyinya datang.
 
+Rajawali terangkat dari belakang seperti perahu di atas ombak. Tujuh puluh orang menjerit dan saling memegang. Bayu menahan tuas itu dengan dada dan dengan kedua lengan, dan gunung naik di kaca kiri, dan turun lagi, dan lapangan di dataran tinggi itu datang terlalu cepat. Mereka memantul. Mereka berhenti.
+
+"Teo?" kata Cole di radio. Satu kali. Ia mengucapkannya dengan nada orang yang masuk ke rumah dan memanggil, sambil menaruh kunci.
+
+Tidak ada yang membuka pintu. Mesin itu masih menyala. Di cermin, di antara kepala-kepala yang menunduk, Mamá Rosa masih berdiri di tempatnya dengan satu tangan terangkat dan telapak terbuka, menghadap ke barat. Tidak ada seorang pun yang berani memberitahunya bahwa tangan itu sudah boleh turun.
+
 ***
 
 Malamnya abu turun di atas dataran tinggi, halus dan kelabu. Orang-orang lembah itu duduk berkelompok, berselimut, dengan muka menghadap ke barat. Tidak ada apa-apa di barat. Teras-teras itu. Tembok yang enam ratus tahun. Kota lama di kaki gunung, dengan delapan ribu orang yang berdiri diam di dalam damar sejak musim hujan. Semuanya rata, dan tidak bercahaya.
@@ -174,7 +184,7 @@ Wajah Solheim. Di belakangnya ada ruangan yang penuh orang, dan orang-orang itu 
 
 "Fajar menghancurkan sepertiga armada mereka," katanya. "Mereka sedang mundur dari empat benua. Sekarang perang ini bisa kita akhiri." Ia berhenti. Ia kelihatan seperti orang yang sudah memutuskan untuk mengatakan kalimat berikutnya tanpa kertas. "Ada perintah penarikan untuk kalian. Badai radio memutusnya. Itu tidak dimaksudkan begini. Tuduhanmu dicabut, Bayu. Kami membutuhkanmu. Saya turut berduka soal teman kalian."
 
-*Umpan,* kata kertas hangus itu di saku Sekar. Tetapi semua orang terlalu lelah, dan kata itu sudah tidak bisa menolong siapa-siapa malam ini.
+*Umpan,* kata kertas hangus itu di saku Sekar. Tangannya sudah ada di sana. Zainab menaruh tangannya sendiri di atasnya, tanpa memandang, dan menekannya sebentar. "Besok," katanya dengan bibir saja. Kata itu sudah tidak bisa menolong siapa-siapa malam ini, dan di layar itu ada terlalu banyak orang yang sedang bersorak.
 
 Cole berdiri. Matanya bengkak. Topi itu sudah kembali ke kepalanya, miring, telinganya terkulai. Ia mengambil layar itu dari batu dan menimbangnya di tangan, menghadap ke jurang.
 

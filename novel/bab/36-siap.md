@@ -1,6 +1,6 @@
 # 36. Siap?
 
-Sekar meletakkan tangannya di lapisan emas itu dan menunggu.
+Sekar meletakkan tangannya di lapisan emas yang menutup pintu hanggar akademi, dan menunggu.
 
 Ia tidak tahu apakah akan berhasil. Ia hanya tahu bahwa lengan robotnya dulu boleh membalik halaman, dan jari nenek penjual telur boleh menggandeng, dan bahwa benda ini tampaknya mengenali orang yang meminta dengan baik. Di dalam hanggar itu waktu masih malam enam bulan yang lalu. Tiga gelas kopinya. Poster kucing. Setumpuk ban, yang di atasnya pernah duduk seseorang.
 
@@ -14,6 +14,16 @@ Dari dalam Pipit sebuah baut jatuh ke lantai. *Ting.*
 
 "Iya, iya," kata Sekar, dengan pipi di logam itu. "Aku juga kangen."
 
+Ada bayangan di pintu. Bayu berdiri di sana, baru turun dari pesawat angkut Kapten Laras. Ada garam kering di bajunya sampai ke dada. Ia pulang sendirian, dan Sekar sudah tahu bahwa ia akan pulang sendirian, ia sendiri yang menghitungnya, dan tetap saja matanya melihat ke belakang Bayu, ke tempat seseorang yang lebih tinggi seharusnya sedang menunduk supaya tidak terbentur.
+
+"Dia sampai," kata Bayu.
+
+"Dia bilang apa?"
+
+Bayu mengangkat tangannya. Ia membuka dan menutupnya. Tiga kali.
+
+Sekar mengangguk. Ia mengambil tikar dari tumpukan di dekat ban-ban itu, tikar untuk nanti malam. Ia menghitungnya. Ada satu yang lebih. Ia menaruhnya juga di gerobak.
+
 ***
 
 Malam terakhir, lapangan upacara itu penuh lampu kecil.
@@ -26,13 +36,17 @@ Amber Wing ada di ujung landasan. Kapten Laras yang mengambilnya dari laut denga
 
 Kapten Laras berjalan dari tikar ke tikar dengan sebuah termos sebesar tabung oksigen. Ia sudah bilang akan tidur dua hari yang lalu. "Sebentar lagi," katanya kepada setiap orang yang mengingatkannya. "Ini cokelatnya masih banyak."
 
-Dan di tepi lapangan, di dekat hutan, ada sebuah gundukan kecil. Rumput sudah mulai tumbuh di atasnya. Di sana terikat sebuah syal merah. Utuh. Kalau angin bertiup kau bisa melihat garis di tengah-tengahnya tempat ia pernah sobek.
+Dan di tepi lapangan, di dekat hutan, ada sebuah gundukan kecil. Rumput sudah mulai tumbuh di atasnya. Di sana terikat sebuah syal merah. Utuh. Kalau angin bertiup kau bisa melihat garis di tengah-tengahnya tempat ia pernah sobek. Di kakinya, di antara rumput, berdiri sebuah sepatu anak, cuma sebelah, dengan gesper yang sudah ditekan dua kali.
 
 Di sebelah gundukan itu ada kursi teras dari rotan, dan di sebelah kursi itu sebuah tiang dengan lampu. Lampu teras biasa, dengan tudung dari kaleng. Marsekal Adiwangsa memasangnya sendiri. Pram memegangi tangganya. Lampu itu miring sedikit.
 
 ***
 
 "Payungnya tinggal satu benih," kata Sekar. Ia mengatakannya kepada semua orang, berdiri di atas peti, dengan tangan yang dipilin ke celemek. "Yang terakhir ini benih yang menutup. Begitu dia masuk ke laut, semuanya nyambung, dan nggak ada lagi yang bisa keluar masuk. Jadi yang ini ditanam paling akhir. Sesudah semuanya... nanti." Ia melihat ke arah Bayu dan cepat-cepat melihat ke tempat lain. "Yang mengantar, sendirian. Tapi cuma sebentar. Habis itu dia juga dijemput."
+
+"Siapa?" tanya Mayor Wulan. Ia bertanya karena itu prosedur.
+
+"Aku saja, Mayor," kata Bayu. "Aku kan masih hafal gerbangnya." Beberapa orang tertawa. Ia ikut tertawa. Tidak ada yang membantah; alasannya begitu biasa, seperti orang yang menawarkan diri mengunci pintu karena kebetulan duduk paling dekat.
 
 Di belakang Bayu, di tepi cahaya lampu, menunggu sesosok yang tinggi dan agak membungkuk. Anak-anak sudah tidak takut kepadanya. Salah seorang memasangkan selimut di bahunya, dan ia membiarkannya di sana.
 
@@ -60,7 +74,9 @@ Hana duduk di atas tikarnya dengan tumit rapat. Semua barangnya sudah dilipat da
 
 "Kalau terlambat lima menit?"
 
-"Saya akan menulis laporan." Sudut bibirnya naik. Kemudian, tanpa membungkuk, tanpa gaya apa pun, ia mencondongkan badannya ke depan dan menempelkan dahinya ke bahu Bayu, sebentar, seperti orang yang mencap surat. "Saya siap."
+"Saya akan menulis laporan." Sudut bibirnya naik. Kemudian, tanpa membungkuk, tanpa gaya apa pun, ia mencondongkan badannya ke depan dan menempelkan dahinya ke bahu Bayu, sebentar, seperti orang yang mencap surat. Bayu menaruh jam itu kembali ke tangannya dan menutupkan jari-jarinya di atasnya.
+
+"Saya siap," kata Hana.
 
 Bayu menoleh kepada yang tinggi itu. Tangan yang bening turun, pelan. Cahaya naik di sekeliling Hana seperti air hangat di dalam bak, dan ia memejamkan mata tepat waktu.
 
@@ -208,7 +224,7 @@ Ia menarik tuas yang merah.
 
 Sesuatu terlepas dari perut pesawat itu, ringan, dan jatuh. Ia melihatnya di antara sepatunya lewat lubang kecil di lantai: cahaya yang sudah berumur jutaan tahun, yang dulu menjaga sebuah hutan di bawah es, berputar-putar, makin kecil. Ia masuk ke air tanpa percikan. Laut itu menahan napas.
 
-Lalu akar-akar itu berlari. Emas, dari pulau ke pulau, di bawah air, menyusuri pantai, ke lapangan itu, ke utara, ke kota yang tidur, ke dua ratus empat belas orang di atas sebuah geladak. Kelima benang itu menjadi tebal. Mereka menyala dari ujung ke ujung.
+Lalu akar-akar itu berlari. Emas, dari pulau ke pulau, di bawah air, menyusuri pantai, ke lapangan itu, ke utara, ke kota yang tidur, ke dua ratus empat belas orang di atas sebuah geladak. Keempat benang itu menjadi tebal. Mereka menyala dari ujung ke ujung.
 
 Ia melayang. Tidak ada bunyi mesin. Ia menunggu. Ia pandai menunggu.
 

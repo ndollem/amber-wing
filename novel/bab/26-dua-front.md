@@ -56,13 +56,15 @@ Ia mencoba untuk tidak menghitung apa lagi yang bisa selesai dalam dua puluh ena
 
 "Belum, Bu," kata Bayu.
 
-Ia membuka saluran yang satu lagi.
+Jarinya sudah ada di tombol saluran yang satu lagi. Ia melihat jarinya di sana. Selama ia belum menekannya, di ujung sana masih ada orang yang sedang menceritakan lelucon tentang bebek.
+
+Ia menekannya.
 
 ***
 
 Togar belum pernah bertugas di tempat yang sebagus ini.
 
-Tembok itu meliuk di punggung gunung, naik, turun, sampai ke ujung mata. Saljunya baru. Di setiap menara ada api unggun, karena radio sudah putus sejak tengah malam, dan seorang sersan tua dari Gansu berkata bahwa dua ribu tahun yang lalu orang juga memakainya: satu menara menyalakan api, menara berikutnya melihat, menyalakan api. *Kami di sini. Kami di sini. Kami di sini.* Togar menyukainya. Ia sendiri yang membawa kayunya. Ia bisa membawa dua kali lebih banyak dari orang lain.
+Tembok itu meliuk di punggung gunung, naik, turun, sampai ke ujung mata. Saljunya baru. Di setiap menara ada api unggun, karena radio antarmenara sudah putus sejak tengah malam dan di seluruh tembok itu tinggal satu yang bisa menjangkau jauh, yaitu yang tergantung di dadanya, dan seorang sersan tua dari Gansu berkata bahwa dua ribu tahun yang lalu orang juga memakainya: satu menara menyalakan api, menara berikutnya melihat, menyalakan api. *Kami di sini. Kami di sini. Kami di sini.* Togar menyukainya. Ia sendiri yang membawa kayunya. Ia bisa membawa dua kali lebih banyak dari orang lain.
 
 Sekarang dari ujung sebelah timur api itu padam satu per satu, dan di tempatnya muncul cahaya yang lain.
 
@@ -70,7 +72,7 @@ Sekarang dari ujung sebelah timur api itu padam satu per satu, dan di tempatnya 
 
 Damar itu datang di atas salju. Ia tidak cepat. Ia naik di lereng seperti air pasang naik di pantai yang landai, dan di mana ia lewat salju itu menyala dari bawah.
 
-Ia menunggu rasa takut itu. Seumur hidup ia takut pada macam-macam: takut ketahuan, takut salah ngomong, takut menjatuhkan nampan. Ia paling takut pada yang ini. Ia melihatnya dari dekat waktu itu, lewat celah yang menutup, *aku nggak muat, aku nggak muat*. Ia bermimpi tentang dinding itu lima bulan lamanya.
+Ia menunggu rasa takut itu. Seumur hidup ia takut pada macam-macam: takut ketahuan, takut salah ngomong, takut menjatuhkan nampan. Ia paling takut pada yang ini. Ia melihatnya dari dekat waktu itu, lewat celah yang menutup, *aku nggak muat, aku nggak muat*. Ia bermimpi tentang dinding itu hampir enam bulan lamanya.
 
 Radio di dadanya berderak. "Gar?"
 
@@ -94,9 +96,15 @@ Ia selalu membayangkannya seperti penanda di kaca jet, angka-angka hijau, sesuat
 
 Togar mengatakan sesuatu. Cuma satu kata, dan radio itu sudah tidak menyampaikan apa-apa lagi.
 
+Di atas Samudra Hindia sebuah jet sedang terbang ke timur dengan burner terbuka. Ia sudah terbang begitu selama satu jam. Ia tahu jaraknya. Pilotnya mendengarkan desis di telinganya dan tidak mengecilkannya, sampai jauh di depan, di kaki langit yang gelap, muncul sebuah garis emas. Garis itu halus sekali. Ia meliuk naik turun mengikuti punggung gunung, dari ujung ke ujung, seperti tulisan tangan.
+
+"Karam," kata Zainab. Ia ada di sayap kirinya. Ia sudah ada di sana sejak tadi. "Pulang."
+
+Ia hanya mengatakannya satu kali.
+
 ***
 
-Menjelang pagi hujan turun di Meridian, tipis saja.
+Malam berikutnya hujan turun di Meridian, tipis saja.
 
 Bayu berdiri sendirian di pagar. Topi putih itu tergeletak di sebelahnya, telungkup, mengumpulkan air. Ia tadi mengetuk pintu Sekar. Sekar tidak bertanya; ia membuka tas, mengeluarkan gulungan kaus, dan menyerahkannya. Kulit cokelat itu dingin dan lemas. Waktu ia menarik telinganya ke bawah dan mengancingkan talinya, dunia menjadi agak lebih jauh, dan agak lebih bisa ditanggung.
 
