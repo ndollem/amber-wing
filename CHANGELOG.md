@@ -4,6 +4,10 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Aplikasi Android
+- Game bisa dibungkus menjadi aplikasi Android: mendatar, layar penuh, layar tetap menyala, dan tombol Kembali mundur di dalam game. Cutscene diunduh dari situs, jadi APK-nya kecil. Cara membangun dan syarat Play Store di `docs/ANDROID.md`.
+- Aplikasi memutar cutscene dengan mesin gambar yang dibawanya sendiri, jadi pembaruan mesin di situs tidak mematikan cutscene di aplikasi lama.
+
 ### Daftar misi di layar pendek
 - Baris atas daftar misi (Menu awal, Kadet, Pilot, Ace) tidak lagi terpotong di HP yang layarnya pendek. Layar yang lebih tinggi dari HP mulai dari atas.
 - Daftar misi dan lembar misi bisa digulir dengan jari yang mulai di atas kartu atau tombol.

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keluar">Tekan Kembali sekali lagi untuk keluar</string>
+    <string name="webview_lama">Android System WebView di HP ini terlalu lama untuk game ini. Perbarui di Play Store, lalu buka lagi gamenya.</string>
+</resources>

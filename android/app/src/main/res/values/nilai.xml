@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nama" translatable="false">Amber Wing</string>
+    <string name="keluar">Press Back again to leave</string>
+    <string name="webview_lama">This phone\'s Android System WebView is too old for the game. Update it in the Play Store, then open the game again.</string>
+    <!-- sama dengan latar layar muat game -->
+    <color name="malam">#1C1E39</color>
+    <color name="ikon_latar">#050D2E</color>
+    <style name="Game" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/malam</item>
+        <item name="android:colorBackground">@color/malam</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>

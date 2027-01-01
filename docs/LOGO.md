@@ -12,7 +12,7 @@ Logo resmi terpasang sejak 2026-12-25. Sumbernya `manga/logo/resmi/` di branch `
 | Layar jeda, lambang saja | tetap | 124 x 44 | [HP](logo/jeda-hp.webp), [kecil](logo/jeda-kecil.webp), [lebar](logo/jeda-lebar.webp) |
 | Ikon tab halaman | 32 x 32 dan SVG, ditambah 180 x 180 untuk layar utama iPhone | | [contoh](logo/ikon-tab.webp) |
 | Kredit | Layarnya belum ada. Kalau dibuat, pakai `logo()` | | |
-| Ikon aplikasi Android | Aplikasinya belum dibuat. Berkasnya disimpan di `android/ikon/` | | |
+| Ikon aplikasi Android | Terpasang, sumbernya di `android/ikon/`, latarnya `#050D2E` (`docs/ANDROID.md`) | | |
 
 Penutup Prolog tidak lagi memakai logo sejak versi cutscene 2026-12-25, atas catatan pemilik game. Pemutar format lembar lama masih bisa menampilkannya.
 

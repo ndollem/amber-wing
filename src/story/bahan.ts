@@ -3,7 +3,9 @@
 // Hanya gambar, suara, dan data yang boleh datang dari luar. Mesin gambarnya (.js) selalu diambil dari samping halaman, karena ia dijalankan sebagai kode.
 import { DI_KHUSUS, HALAMAN } from '../halaman'
 const BASE = (import.meta.env.VITE_BAHAN ?? '').replace(/\/+$/, '')
-export const at = (path: string) => (BASE && !path.endsWith('.js') ? `${BASE}/${path}` : path)
+/** mesin gambar yang dibawa aplikasinya sendiri, sementara bahannya dari tempat lain. Sidik jarinya tidak dicocokkan dengan daftar di server: kalau mesin di server diperbarui, aplikasi yang sudah terpasang tetap memutar adegan dengan mesin bawaannya */
+const bawaan = (path: string) => !!BASE && path.endsWith('.js')
+export const at = (path: string) => (BASE && !bawaan(path) ? `${BASE}/${path}` : path)
 
 /** versi tiap berkas: [sidik jari SHA-256, ukuran]. Ditulis tools/ambil-manga.py ke daftar-cutscene.json */
 export type Versi = Record<string, [sha: string, size: number]>
@@ -56,13 +58,13 @@ function pump() {
   if (!hot.length && !run.length && wait.length) void work(wait[0])
 }
 async function work(j: Job) {
-  j.state = 'jalan'; const v = versi[j.path]
+  j.state = 'jalan'; const sendiri = bawaan(j.path), v = sendiri ? undefined : versi[j.path]
   try {
-    let blob = await kept(j.path); j.saved = !!blob
+    let blob = sendiri ? null : await kept(j.path); j.saved = !!blob
     if (!blob) {
       blob = await download(j); if (v && blob.size !== v[1]) throw reset(j, 'ukurannya beda')
       if (v && globalThis.crypto?.subtle && hex(await crypto.subtle.digest('SHA-256', await blob.arrayBuffer())) !== v[0]) throw reset(j, 'versinya beda')
-      j.saved = await keep(j.path, blob)
+      j.saved = sendiri || await keep(j.path, blob)
     }
     j.got = blob.size; j.parts = []; j.state = 'ada'; j.ok(blob)
   } catch {

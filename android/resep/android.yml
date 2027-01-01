@@ -1,0 +1,27 @@
+name: APK uji Android
+on:
+  push:
+    branches: ['claude/android-apk-*']
+permissions:
+  contents: read
+jobs:
+  bangun:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash android/resep/bangun.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: apk-uji, path: hasil }
+  coba:
+    needs: bangun
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apk-uji, path: hasil }
+      - run: bash android/resep/coba.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: uji-hp-tiruan, path: uji }
