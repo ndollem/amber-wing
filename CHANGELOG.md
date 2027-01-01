@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Cutscene manga
+- Semua cutscene disetujui pemilik game untuk dipasang, 2027-01-01. Dua puluh yang terakhir ditandai siap di `manga/daftar-cutscene.json`: 1.3, 4.3, dan 4.5 penutup, 5.1 pembuka, Persimpangan, dan ke-15 cutscene Fase 6. Gambar, gerak, dan suaranya tidak berubah. Catatan "belum disetujui" di bawah ini berlaku saat ditulis.
 - Misi 6.4 pembuka: sisa aurora lama di sela jari Sekar dihapus di panel sisipan. Belum disetujui.
 - Tujuh perbaikan cerita, putaran kedua: 14 temuan pemeriksa dibetulkan di Persimpangan, 4.3, 4.5, 5.1, 6.0, dan 6.4 (pola garam, telapak Penjaga, lingkaran kapur, kertas Fajar, dan lainnya). Belum disetujui.
 - Tujuh perbaikan cerita masuk ke 1.3, 4.3, 4.5, 5.1, 6.0, dan 6.4, dan ada cutscene baru "Persimpangan" di antara 6.3 dan 6.4 (`manga/sisip.py`, `manga/3d/alam/adegan_tambahan.py`). Adegan lama hanya bergeser. Belum disetujui.
