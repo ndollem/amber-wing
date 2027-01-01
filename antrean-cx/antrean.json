@@ -240,6 +240,15 @@
       "baca": ["manga/fase-6/6.0/KIRIM-KE-CX-tambahan.txt"],
       "hasil": ["manga/fase-6/6.0/halaman-derau.png", "manga/fase-6/6.0/halaman-kokpit.png"],
       "jumlah_gambar": 2
+    },
+    {
+      "id": "6.3-persimpangan",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "0cdf218c5b94a04e45bcd51fb3e1ea5330d6c76c",
+      "baca": ["manga/fase-6/6.3/persimpangan-prompt.txt"],
+      "hasil": ["manga/fase-6/6.3/persimpangan.png"],
+      "jumlah_gambar": 1
     }
   ]
 }
