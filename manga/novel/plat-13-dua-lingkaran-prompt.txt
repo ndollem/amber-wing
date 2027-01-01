@@ -1,0 +1,49 @@
+Novel Amber Wing, gambar satu halaman penuh: BAB 34. Penjaga meniru lingkaran yang digambar Bayu di salju.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/novel/plat-13-dua-lingkaran.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+UKURAN: tegak 2:3, mutu tertinggi, ukuran asli TERBESAR yang bisa dibuat alatnya (paling kecil 1024x1536). Sebutkan ukuran yang keluar. Jangan memperbesar, mengecilkan, atau memotong sendiri.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/novel/cover-v3-retro.png : GAYA CETAK saja: lima tinta, butir kertas, tepi, cara menyederhanakan. Komposisinya TIDAK ditiru.
+- manga/acuan/laguna/sosok-kaca.png : PENJAGA: tubuh kaca, cahaya di dada, dan cara ia membungkuk (gambar ketiga).
+- manga/acuan/fase-5/penjaga.png : PENJAGA: kepala tanpa wajah dan jari-jarinya.
+- manga/desain/bayu.png : BAYU: topi, kacamata, seragam, ban lengan, sepatu.
+- manga/desain/fase-5.png : COLE dengan topi rajut (tiga kepala di kanan). Topi dan baju putih Bayu di lembar itu TIDAK dipakai.
+
+PROMPT GAMBAR:
+"""
+STYLE: exactly the print style of the first attached picture (the book cover): a large vintage screen-printed poster, like the finest aviation and expedition posters of the middle of the last century. Only FIVE flat inks: near-black plum, dull violet, dark sea green, tea amber and warm cream paper. No smooth gradients: every transition is made from big cut shapes, stepped bands of light, or coarse dry-brush and grain texture. Bold monumental simplification: few huge shapes, strong dark silhouettes with cream and amber edges, and only the details that identify a person or a machine. Skin is made from the same inks: amber and cream in the light, plum in the shade. Light paper grain and tiny printing irregularities. Epic, dramatic, quiet, timeless.
+ONE small extra ink, dull brick red, is allowed in this picture, ONLY for: the single thread around Bayu's left wrist. Nothing else is red.
+Take ONLY the inks, the grain, the edges and the way of simplifying from the cover. Do NOT repeat its composition, its wave or its pose. All the other attached pictures show WHO or WHAT somebody or something is: shape, clothes, markings, proportions. Their own drawing style (pixels, outlines, soft shading, cream background, several views side by side) is never copied.
+Avoid: comic or manga look, outlines around every shape, fine realistic detail, photographic texture, a 3D look, pixels, a cute toy mood, folds or a mock-up of a poster on a wall.
+
+PAGE: ONE single upright picture, 2:3, that fills the whole image to all four edges. No panels, no border, no frame, no paper margin, no collage. No lettering, numbers, signs, emblem with letters, logo or signature anywhere, also not on machines, papers or screens.
+PRINT: the picture is printed only 11 cm wide and 16.5 cm high. So: ONE clear main shape that is understood at first sight, large calm areas, and no important thing in the outer 5 percent of the picture.
+BLACK AND WHITE: it must be just as strong printed in grey. The main figures stand out from what is behind them by LIGHT against DARK, never only by colour.
+HANDS: LEFT and RIGHT hand always mean the person's OWN hand. Somebody who faces us has the own RIGHT hand on the LEFT side of the picture; somebody seen from behind has the own LEFT hand on the LEFT side of the picture. Every visible hand has four fingers and one thumb, the thumb on the correct side, whole fingers, and a straight wrist that runs into its own forearm.
+BODIES: natural adult proportions, a head is one seventh to one eighth of the body height. Exactly the people named here and nobody else.
+MOUTHS: natural and simple, never one closed line curved like the letter U.
+CLOTH: plain everyday cloth in flat ink. No batik, no ornament, no printed pattern, also where a reference sheet shows one.
+EYES OF BAYU: never visible. His round goggles sit ON his eyes, and their glass shows only a flat reflection.
+
+THE SCENE: a lonely mountain crossroads in the snow, early morning. Somebody from another world copies, like a child its first letter, the circle that a young man has just scratched into the snow. Fifty villagers hold their breath. Gentle, a little funny, and very big at the same time.
+
+CAMERA: low, at the height of Bayu's knees, wide view, level, so that the two circles on the ground are easy to see.
+
+ON THE GROUND, lower third, in clean cream snow: TWO circles side by side, each a shallow groove with a raised edge and a violet shadow, seen as flat ovals. The LEFT one is BAYU'S, wobbly and crooked, more like an egg, scraped with the tip of a boot. The RIGHT one is a little larger and PERFECT. It is almost finished: only a gap as wide as a hand is still open at the front, exactly where the glass finger touches the snow. They are plain grooves in snow: they do not glow. There is no other circle in the picture.
+
+THE GUARDIAN, RIGHT, the biggest shape in the picture: very tall, very slender, clear sea green glass; standing upright it would be twice as tall as a man. Smooth oval head with NO face at all. One warm amber light in the middle of its chest. It stands behind the right circle on long thin legs and has bent its long back deep down toward the LEFT and toward us, so that its head hangs at the height of Bayu's head. Its LEFT arm, nearer to us, reaches all the way down: the stretched index finger of its LEFT hand touches the snow at the open end of the circle, very carefully, the other fingers softly curled. Its RIGHT hand hangs open beside its knee. Snow and mountains can be seen faintly THROUGH its body, in one flat lighter tone.
+
+BAYU, LEFT, whole from cap to boots, a little under half of the picture height, stands just OUTSIDE and behind his own crooked circle, in three-quarter view, turned to the RIGHT, and looks down at the glass finger. He stoops a little, as if he wanted to help without touching. Mouth slightly open, one corner higher, amazed, close to laughing, one small cloud of breath. Both arms hang, both hands in thin brown gloves are a little open. Old patched leather cap with hanging flaps, goggles on his eyes, patched violet uniform, amber band on the LEFT upper arm, one small plain wing pin on the left side of his chest. On the RIGHT flap of his cap a small grey box, as big as a matchbox. Around his LEFT wrist ONE thin red thread, loose over the glove.
+
+FAR BEHIND THEM, across the snowy road, small, in one long dark row from edge to edge: the villagers in thick plain coats, hats and shawls, simple shapes with cream edges and small clouds of breath. Three of them can be recognised: in front of the row, his back to the others, a broad man with an orange knitted cap that sits crooked on his head (COLE), his arms slowly sinking; an old woman with a basket of eggs on her arm; and a man with a hay fork whose points look at the ground.
+Behind the row a simple empty bus shelter, a few bare trees, and big calm mountains in three flat steps.
+
+LIGHT: an early sun that is a little too white, low from the RIGHT. Sky in cream with a step of pale violet at the top. Long violet shadows run over the snow toward the LEFT. Single large snowflakes.
+No ships, no aeroplanes, no weapons raised.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, lihat gambarnya besar-besar dan periksa: gaya dan tintanya sama dengan sampul; tidak ada panel, bingkai, atau tulisan; DUA lingkaran di salju: yang KIRI jelek seperti telur, yang KANAN sempurna dan hampir selesai; hanya satu jari Penjaga yang menyentuh salju; Penjaga tanpa wajah; kacamata menutup mata Bayu; satu benang merah tipis di pergelangan KIRI; orang desa kecil jauh di belakang. Kalau ada yang salah, buat ulang SATU kali saja, simpan yang pertama sebagai manga/novel/plat-13-dua-lingkaran-versi-1.png, dan sebutkan apa yang kamu perbaiki. Kalau sesudah itu masih ada yang kurang, sebutkan saja, jangan dibuat lagi.
+SIMPAN hasil asli tanpa diubah ke manga/novel/plat-13-dua-lingkaran.png. Commit dan push ke branch codex/manga. Jangan mengubah berkas lain. Jangan buat PR.

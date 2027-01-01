@@ -276,6 +276,15 @@
       "baca": ["manga/novel/pipit-potongan-prompt.txt"],
       "hasil": ["manga/novel/pipit-potongan.png"],
       "jumlah_gambar": 1
+    },
+    {
+      "id": "novel-cover-v3",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "53e159bc851737137297e0aa18505197fb0d1fa6",
+      "baca": ["manga/novel/cover-v3-prompt.txt"],
+      "hasil": ["manga/novel/cover-v3-animasi.png", "manga/novel/cover-v3-retro.png", "manga/novel/cover-v3-piksel.png"],
+      "jumlah_gambar": 3
     }
   ]
 }

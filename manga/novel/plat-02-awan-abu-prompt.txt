@@ -1,0 +1,43 @@
+Novel Amber Wing, gambar satu halaman penuh: BAB 5. Bayu menuntun jet Raka yang mati mesin keluar dari awan abu gunung api.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/novel/plat-02-awan-abu.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+UKURAN: tegak 2:3, mutu tertinggi, ukuran asli TERBESAR yang bisa dibuat alatnya (paling kecil 1024x1536). Sebutkan ukuran yang keluar. Jangan memperbesar, mengecilkan, atau memotong sendiri.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/novel/cover-v3-retro.png : GAYA CETAK saja: lima tinta, butir kertas, tepi, cara menyederhanakan. Komposisinya TIDAK ditiru.
+- manga/acuan/pesawat/empat-jet.png : bentuk ALAP dari belakang (baris bawah). Kedua pesawat di gambar ini adalah Alap yang sama; bedanya hanya warna di UJUNG dua sirip ekornya. Jet DEKAT: ujung ekor JINGGA (gambar pertama). Jet JAUH: ujung ekor MERAH (gambar kedua).
+- manga/acuan/pesawat/alap.png : ALAP lebih besar: sayap, dua lubang mesin, sirip ekor.
+
+PROMPT GAMBAR:
+"""
+STYLE: exactly the print style of the first attached picture (the book cover): a large vintage screen-printed poster, like the finest aviation and expedition posters of the middle of the last century. Only FIVE flat inks: near-black plum, dull violet, dark sea green, tea amber and warm cream paper. No smooth gradients: every transition is made from big cut shapes, stepped bands of light, or coarse dry-brush and grain texture. Bold monumental simplification: few huge shapes, strong dark silhouettes with cream and amber edges, and only the details that identify a person or a machine. Skin is made from the same inks: amber and cream in the light, plum in the shade. Light paper grain and tiny printing irregularities. Epic, dramatic, quiet, timeless.
+ONE small extra ink, dull brick red, is allowed in this picture, ONLY for: the tail lamp of the far jet with its halo and its reflection, and the two tail tips of the far jet. Nothing else is red.
+Take ONLY the inks, the grain, the edges and the way of simplifying from the cover. Do NOT repeat its composition, its wave or its pose. All the other attached pictures show WHO or WHAT somebody or something is: shape, clothes, markings, proportions. Their own drawing style (pixels, outlines, soft shading, cream background, several views side by side) is never copied.
+Avoid: comic or manga look, outlines around every shape, fine realistic detail, photographic texture, a 3D look, pixels, a cute toy mood, folds or a mock-up of a poster on a wall.
+
+PAGE: ONE single upright picture, 2:3, that fills the whole image to all four edges. No panels, no border, no frame, no paper margin, no collage. No lettering, numbers, signs, emblem with letters, logo or signature anywhere, also not on machines, papers or screens.
+PRINT: the picture is printed only 11 cm wide and 16.5 cm high. So: ONE clear main shape that is understood at first sight, large calm areas, and no important thing in the outer 5 percent of the picture.
+BLACK AND WHITE: it must be just as strong printed in grey. The main figures stand out from what is behind them by LIGHT against DARK, never only by colour.
+HANDS: LEFT and RIGHT hand always mean the person's OWN hand. Somebody who faces us has the own RIGHT hand on the LEFT side of the picture; somebody seen from behind has the own LEFT hand on the LEFT side of the picture. Every visible hand has four fingers and one thumb, the thumb on the correct side, whole fingers, and a straight wrist that runs into its own forearm.
+BODIES: natural adult proportions, a head is one seventh to one eighth of the body height. Exactly the people named here and nobody else.
+MOUTHS: natural and simple, never one closed line curved like the letter U.
+CLOTH: plain everyday cloth in flat ink. No batik, no ornament, no printed pattern, also where a reference sheet shows one.
+AEROPLANES: each one has the shape, the proportions and the markings of its own reference sheet, in correct perspective, drawn in the flat inks. The nose points exactly along its direction of flight. No pilot, weapon, wing or engine is added.
+
+THE SCENE: inside the ash cloud of an erupting volcano, late afternoon, as dark as night. A jet whose engines have died glides without a sound. In front of it, in all that blackness, there is ONE small red light to follow. The rescuer is the boy whom the other pilot has hurt the most.
+
+CAMERA: in the air just behind, above and a little to the RIGHT of the dead jet, so that we look over its back in the direction of flight, toward the small light. Slight tilt of the horizon to the LEFT, both jets are in the same gentle LEFT turn.
+
+THE NEAR JET (RAKA'S), very large, fills the lower half: an Alap seen from behind and above, flying AWAY from us, its nose pointing into the picture toward the upper LEFT. Two upright tail fins with amber tips rise dark toward us; the LEFT wing reaches out to the left edge, the RIGHT wing is cut off by the lower right edge. BOTH ENGINE OPENINGS ARE DEAD: two black round holes, no flame, no glow, only a thin torn thread of smoke from the left one. Ash lies on its back and wings as coarse pale grain and slides off in streaks. All its lamps are off. In the canopy, small, the dark back of ONE helmet that is lifted toward the light in front.
+
+THE FAR JET (BAYU'S), small, in the upper LEFT third, about one sixth as wide as the near jet: the same type, seen from behind, flying the same way, a little higher. Two small steady cream engine glows, and between its tail fins ONE bright blinking tail lamp: a tiny cream core with a wide soft-edged brick red halo made of grain. This red halo is the centre of the whole picture, and a thin red reflection of it lies on the nose and the canopy of the near jet.
+
+AROUND THEM: huge slow walls of ash cloud, near-black plum and dull violet, cut into a few monumental curved shapes like cliffs, leaning inward so that they form a tunnel toward the lamp. Behind the far jet, low and deep in the cloud, ONE branching lightning bolt lights up the black cone of the volcano from behind, in cream and amber bands, only for this moment. A few glowing stones fall, short amber strokes, straight DOWN, no more than five. Coarse grain everywhere is ash.
+
+No other aeroplanes, no sea, no stars, no explosion.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, lihat gambarnya besar-besar dan periksa: gaya dan tintanya sama dengan sampul; tidak ada panel, bingkai, atau tulisan; dua pesawat saja, bentuknya Alap seperti di lembar, keduanya dari belakang dan terbang ke arah yang sama; mesin jet dekat mati, dua lubang hitam tanpa api; ujung ekor jet dekat jingga; satu lampu merah kecil di ekor jet jauh jadi pusat gambar. Kalau ada yang salah, buat ulang SATU kali saja, simpan yang pertama sebagai manga/novel/plat-02-awan-abu-versi-1.png, dan sebutkan apa yang kamu perbaiki. Kalau sesudah itu masih ada yang kurang, sebutkan saja, jangan dibuat lagi.
+SIMPAN hasil asli tanpa diubah ke manga/novel/plat-02-awan-abu.png. Commit dan push ke branch codex/manga. Jangan mengubah berkas lain. Jangan buat PR.

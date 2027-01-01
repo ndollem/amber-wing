@@ -1,0 +1,47 @@
+Novel Amber Wing, gambar satu halaman penuh: BAB 38 (akhir cerita yang kedua). Dua kokpit tua bersentuhan di puncak langit, dan satu kepalan mengetuk kaca.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/novel/plat-15-tiga-ketukan.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+UKURAN: tegak 2:3, mutu tertinggi, ukuran asli TERBESAR yang bisa dibuat alatnya (paling kecil 1024x1536). Sebutkan ukuran yang keluar. Jangan memperbesar, mengecilkan, atau memotong sendiri.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/novel/cover-v3-retro.png : GAYA CETAK saja: lima tinta, butir kertas, tepi, cara menyederhanakan. Komposisinya TIDAK ditiru.
+- manga/desain/pipit.png : PIPIT, pesawat BAYU: hidung ungu, dua kubah kaca, cat krem, tambalan, karat.
+- manga/acuan/fase-6/cole-orbit.png : jet COLE: biru, mesin di punggung, dua tabung putih tambahan, lambang kepala banteng di sisi.
+- manga/desain/fase-6-ibu.png : hanya WAJAH BAYU tanpa kacamata (tiga kepala laki-laki di tengah).
+- manga/desain/fase-5.png : COLE dengan topi rajut (tiga kepala di kanan).
+
+PROMPT GAMBAR:
+"""
+STYLE: exactly the print style of the first attached picture (the book cover): a large vintage screen-printed poster, like the finest aviation and expedition posters of the middle of the last century. Only FIVE flat inks: near-black plum, dull violet, dark sea green, tea amber and warm cream paper. No smooth gradients: every transition is made from big cut shapes, stepped bands of light, or coarse dry-brush and grain texture. Bold monumental simplification: few huge shapes, strong dark silhouettes with cream and amber edges, and only the details that identify a person or a machine. Skin is made from the same inks: amber and cream in the light, plum in the shade. Light paper grain and tiny printing irregularities. Epic, dramatic, quiet, timeless.
+ONE small extra ink, dull brick red, is allowed in this picture, ONLY for: the single thread around Bayu's left wrist. Nothing else is red.
+Take ONLY the inks, the grain, the edges and the way of simplifying from the cover. Do NOT repeat its composition, its wave or its pose. All the other attached pictures show WHO or WHAT somebody or something is: shape, clothes, markings, proportions. Their own drawing style (pixels, outlines, soft shading, cream background, several views side by side) is never copied.
+Avoid: comic or manga look, outlines around every shape, fine realistic detail, photographic texture, a 3D look, pixels, a cute toy mood, folds or a mock-up of a poster on a wall.
+
+PAGE: ONE single upright picture, 2:3, that fills the whole image to all four edges. No panels, no border, no frame, no paper margin, no collage. No lettering, numbers, signs, emblem with letters, logo or signature anywhere, also not on machines, papers or screens.
+PRINT: the picture is printed only 11 cm wide and 16.5 cm high. So: ONE clear main shape that is understood at first sight, large calm areas, and no important thing in the outer 5 percent of the picture.
+BLACK AND WHITE: it must be just as strong printed in grey. The main figures stand out from what is behind them by LIGHT against DARK, never only by colour.
+HANDS: LEFT and RIGHT hand always mean the person's OWN hand. Somebody who faces us has the own RIGHT hand on the LEFT side of the picture; somebody seen from behind has the own LEFT hand on the LEFT side of the picture. Every visible hand has four fingers and one thumb, the thumb on the correct side, whole fingers, and a straight wrist that runs into its own forearm.
+BODIES: natural adult proportions, a head is one seventh to one eighth of the body height. Exactly the people named here and nobody else.
+MOUTHS: natural and simple, never one closed line curved like the letter U.
+CLOTH: plain everyday cloth in flat ink. No batik, no ornament, no printed pattern, also where a reference sheet shows one.
+AEROPLANES: each one has the shape, the proportions and the markings of its own reference sheet, in correct perspective, drawn in the flat inks. The nose points exactly along its direction of flight. No pilot, weapon, wing or engine is added.
+
+THE SCENE: the top of the sky, above the air. Two old aeroplanes that were never built for this place have drifted together until their canopies touch. Cole had gone alone, for good. And now somebody knocks on his window. Three times. Endless black, a harsh white sun, the earth below, and two friends who laugh and cry without a sound.
+
+CAMERA: in front of them, level with the two canopies, close. Both aeroplanes point TOWARD us and slightly outward; only their noses and cockpits are in the picture, wings and tails are cut off by the edges or lost in the dark.
+
+LEFT HALF: PIPIT, old and crooked: violet nose tip, cream paint with patches and flat rust marks, the scratched front bubble of its double canopy. Inside sits BAYU, seen from the front, turned toward the RIGHT, toward his friend. He is BAREHEADED: no cap, no goggles, messy dark hair that floats a little. HERE HIS EYES ARE VISIBLE: warm, ordinary brown eyes, with a round mark around each where goggles used to sit. He grins with a closed mouth on one side, a bent wooden TOOTHPICK in the corner of his mouth. Patched violet uniform. His LEFT hand, nearer to Cole, on the RIGHT side of his body in the picture, is a loose fist, and its knuckles knock against the glass exactly where the two canopies touch. Around this LEFT wrist ONE thin red thread. His RIGHT hand is not visible.
+
+RIGHT HALF: COLE'S JET, sea blue, drawn in dark sea green and violet, battered, with the front ends of two long pale booster tubes on its back, and a small crack in one corner of its canopy. Inside sits COLE, seen from the front, turned toward the LEFT, toward Bayu: broad, about thirty, strong jaw, an orange knitted cap pulled down over ONE eyebrow, violet uniform. He laughs and cries at once: mouth wide open in a real laugh, teeth visible, wet cheeks, eyes squeezed nearly shut. His open RIGHT hand, nearer to Bayu, on the LEFT side of his body in the picture, lies flat against the inside of his glass, right opposite the knocking fist: palm toward Bayu, four fingers and a thumb.
+Fist and palm, with the two sheets of glass between them, are the centre of the picture.
+
+AROUND THEM: near-black space, a few cream stars. In the lower quarter the great curve of the EARTH, sea green and violet with broad cream cloud bands and a thin bright edge. From the edge of the earth FOUR slender golden ribs of light rise, two on the LEFT and two on the RIGHT, and bend together high above the two aeroplanes, where they meet in ONE small bright golden point, like the ribs of an umbrella without cloth.
+
+LIGHT: one hard white sun outside the picture on the LEFT: razor-sharp cream edges on the left side of everything, deep black shadows on the right, no haze. A weak amber glow from the meeting point of the ribs lies on both faces.
+No helmets, no oxygen masks, no guardian, no ring, no other ships, no dead or frightened faces.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, lihat gambarnya besar-besar dan periksa: gaya dan tintanya sama dengan sampul; tidak ada panel, bingkai, atau tulisan; kubah dua pesawat bersentuhan; buku jari tangan KIRI Bayu di kaca, tangan KANAN Cole terbuka di seberangnya; mata Bayu kelihatan, tanpa topi dan kacamata; tusuk gigi di sudut mulutnya; topi rajut Cole menutupi satu alis; satu benang merah di pergelangan KIRI Bayu; empat rusuk emas bertemu di satu titik. Kalau ada yang salah, buat ulang SATU kali saja, simpan yang pertama sebagai manga/novel/plat-15-tiga-ketukan-versi-1.png, dan sebutkan apa yang kamu perbaiki. Kalau sesudah itu masih ada yang kurang, sebutkan saja, jangan dibuat lagi.
+SIMPAN hasil asli tanpa diubah ke manga/novel/plat-15-tiga-ketukan.png. Commit dan push ke branch codex/manga. Jangan mengubah berkas lain. Jangan buat PR.

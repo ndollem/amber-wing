@@ -1,0 +1,48 @@
+Novel Amber Wing, gambar satu halaman penuh: PROLOG. Ibu dan anaknya terapung, dan jauh di bawah mereka laut menyala.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/novel/plat-01-prolog.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+UKURAN: tegak 2:3, mutu tertinggi, ukuran asli TERBESAR yang bisa dibuat alatnya (paling kecil 1024x1536). Sebutkan ukuran yang keluar. Jangan memperbesar, mengecilkan, atau memotong sendiri.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/novel/cover-v3-retro.png : GAYA CETAK saja: lima tinta, butir kertas, tepi, cara menyederhanakan. Komposisinya TIDAK ditiru.
+- manga/desain/ibu.png : IBU: tubuh, kebaya, selendang. Di gambar ini rambutnya terlepas dan selendangnya dililitkan ke badan, BUKAN di kepala. Kain batiknya TIDAK dipakai: kain polos.
+- manga/desain/anak.png : ANAK umur enam tahun: tubuh, baju, celana, SATU sepatu.
+- manga/desain/bayu.png : hanya TOPI kulit bertelinga dan KACAMATA bulatnya; di sini keduanya dipakai anak itu dan kebesaran.
+- manga/acuan/fase-6/teratai.png : KAPAL Teratai, bentuknya. Di sini ia masih baru dan bersih, tanpa karat dan tanpa damar.
+
+PROMPT GAMBAR:
+"""
+STYLE: exactly the print style of the first attached picture (the book cover): a large vintage screen-printed poster, like the finest aviation and expedition posters of the middle of the last century. Only FIVE flat inks: near-black plum, dull violet, dark sea green, tea amber and warm cream paper. No smooth gradients: every transition is made from big cut shapes, stepped bands of light, or coarse dry-brush and grain texture. Bold monumental simplification: few huge shapes, strong dark silhouettes with cream and amber edges, and only the details that identify a person or a machine. Skin is made from the same inks: amber and cream in the light, plum in the shade. Light paper grain and tiny printing irregularities. Epic, dramatic, quiet, timeless.
+There is no sixth colour in this picture.
+Take ONLY the inks, the grain, the edges and the way of simplifying from the cover. Do NOT repeat its composition, its wave or its pose. All the other attached pictures show WHO or WHAT somebody or something is: shape, clothes, markings, proportions. Their own drawing style (pixels, outlines, soft shading, cream background, several views side by side) is never copied.
+Avoid: comic or manga look, outlines around every shape, fine realistic detail, photographic texture, a 3D look, pixels, a cute toy mood, folds or a mock-up of a poster on a wall.
+
+PAGE: ONE single upright picture, 2:3, that fills the whole image to all four edges. No panels, no border, no frame, no paper margin, no collage. No lettering, numbers, signs, emblem with letters, logo or signature anywhere, also not on machines, papers or screens.
+PRINT: the picture is printed only 11 cm wide and 16.5 cm high. So: ONE clear main shape that is understood at first sight, large calm areas, and no important thing in the outer 5 percent of the picture.
+BLACK AND WHITE: it must be just as strong printed in grey. The main figures stand out from what is behind them by LIGHT against DARK, never only by colour.
+HANDS: LEFT and RIGHT hand always mean the person's OWN hand. Somebody who faces us has the own RIGHT hand on the LEFT side of the picture; somebody seen from behind has the own LEFT hand on the LEFT side of the picture. Every visible hand has four fingers and one thumb, the thumb on the correct side, whole fingers, and a straight wrist that runs into its own forearm.
+BODIES: natural adult proportions, a head is one seventh to one eighth of the body height. Exactly the people named here and nobody else.
+MOUTHS: natural and simple, never one closed line curved like the letter U.
+CLOTH: plain everyday cloth in flat ink. No batik, no ornament, no printed pattern, also where a reference sheet shows one.
+
+THE SCENE: a stormy night in 1961, seen from DEEP INSIDE the sea, looking straight up. A young mother and her small son float at the surface, tiny above an endless depth, and from far below them, out of the place that should be the darkest, a great tea-coloured light is rising. Terror and tenderness in one picture. The camera is below them in the water and looks up at a steep angle.
+
+FROM BOTTOM TO TOP:
+- The lowest quarter: the light itself, calm wide bands of cream and tea amber that come from below the picture edge. No lamp, no source, NO ring, NO circle, NO eye, NO ship, NO creature, NO face: only light.
+- The middle: empty water, in big stepped bands that grow darker upward, from amber to sea green to near-black. Two or three slanting shafts of light and a few still, round air bubbles. This empty depth is the main thing in the picture and must feel enormous.
+- The upper third: the underside of the water surface, like a torn dark ceiling of waves with thin cream edges, pricked by rain.
+
+MOTHER AND CHILD hang from that surface, a little LEFT of the middle, together about one quarter of the picture height. They are ONE dark shape against the lighter bands, with a strong amber edge on everything that looks down toward the light.
+- THE MOTHER, 28 years old, slim: cream kebaya and a plain dark wrapped skirt that billows in the water, bare feet. Her head is above the surface, so we see only the blurred pale shape of it through the water, and her loose long black hair that spreads out around it. Her RIGHT arm reaches up and sideways to the LEFT side of the picture, and her RIGHT hand holds the edge of one short broken floating plank. Her LEFT arm is wrapped tightly around the back of the child, the LEFT hand flat and spread on his back.
+- A wide plain cream SHAWL is wound TWICE around both of their bodies and ties them together; its knot is on the child's back, and two short ends float.
+- THE CHILD, six years old, in her arms, chest to chest with her: just now his head is under water. He has turned his face down over his shoulder, toward the light and toward us. He wears a brown leather flying cap with long ear flaps that is far too big for him, buckled under the chin, and big round goggles on his eyes: two bright amber discs that reflect the light from below, the two brightest small shapes in the upper half. His eyes are not visible. Mouth closed, one or two bubbles at his nose. Both his small hands hold on to his mother's kebaya at her shoulders. Plain grey shirt, brown short trousers. His legs are drawn up and open like those of a swimming frog. On his RIGHT foot one small brown shoe with a buckle; his LEFT foot is bare.
+
+THE SHIP: in the upper RIGHT corner, much farther away, the dark underside and side of an old passenger steamer seen from below through the surface, leaning over hard, with one crooked row of tiny lit windows. Small, going under, already out of reach.
+
+No other people, no fish, no torches.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, lihat gambarnya besar-besar dan periksa: gaya dan tintanya sama dengan sampul; tidak ada panel, bingkai, atau tulisan; dua orang saja, terikat satu selendang krem polos dua lilitan; kacamata anak memantulkan cahaya; sepatu hanya di kaki KANAN anak; tangan KANAN ibu di papan, tangan KIRI di punggung anak; cahaya di bawah tanpa cincin atau makhluk; kain ibu tanpa motif. Kalau ada yang salah, buat ulang SATU kali saja, simpan yang pertama sebagai manga/novel/plat-01-prolog-versi-1.png, dan sebutkan apa yang kamu perbaiki. Kalau sesudah itu masih ada yang kurang, sebutkan saja, jangan dibuat lagi.
+SIMPAN hasil asli tanpa diubah ke manga/novel/plat-01-prolog.png. Commit dan push ke branch codex/manga. Jangan mengubah berkas lain. Jangan buat PR.
