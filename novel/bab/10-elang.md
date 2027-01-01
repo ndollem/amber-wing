@@ -242,4 +242,4 @@ Ia tidak padam. Ia berubah menjadi amber, dan tetap menyala.
 
 ---
 
-[← 9. Labirin Batu](09-labirin-batu.md) · [Daftar isi](../README.md)
+[← 9. Labirin Batu](09-labirin-batu.md) · [Daftar isi](../README.md) · [11. Surat Mayor Wulan →](11-surat-mayor-wulan.md)

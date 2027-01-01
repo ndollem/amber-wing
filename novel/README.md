@@ -28,13 +28,13 @@ Novel ini mengikuti cerita game Amber Wing dari prolog sampai selesai. Alurnya s
 
 ### Bagian Tiga: Sayap Gabungan
 
-- 11. Surat Mayor Wulan (misi 3.0), *sedang ditulis*
-- 12. Siap (misi 3.1), *sedang ditulis*
-- 13. Bangkai (misi 3.2), *sedang ditulis*
-- 14. Topan (misi 3.3), *sedang ditulis*
-- 15. Ladang Damar (misi 3.4), *sedang ditulis*
-- 16. Hujan di Sungai Nil (misi 3.5), *sedang ditulis*
-- 17. Lumbung (misi 3.6), *sedang ditulis*
+- [11. Surat Mayor Wulan](bab/11-surat-mayor-wulan.md) (misi 3.0)
+- [12. Siap](bab/12-siap.md) (misi 3.1)
+- [13. Bangkai](bab/13-bangkai.md) (misi 3.2)
+- [14. Topan](bab/14-topan.md) (misi 3.3)
+- [15. Ladang Damar](bab/15-ladang-damar.md) (misi 3.4)
+- [16. Hujan di Sungai Nil](bab/16-hujan-di-sungai-nil.md) (misi 3.5)
+- [17. Lumbung](bab/17-lumbung.md) (misi 3.6)
 
 ### Bagian Empat: Damar
 
