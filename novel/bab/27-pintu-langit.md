@@ -122,7 +122,7 @@ Suara-suara menipis. Dari bawah tidak ada lagi gemuruh. Bayu mendengar napasnya,
 
 Dan di sana mereka melihatnya, dari samping.
 
-Seperti ketika orang memiringkan sebuah mangkuk kaca dan baru melihat bahwa ada kaca. Sehelai selaput. Tipis sekali, setipis kulit bawang, bercahaya keemasan. Ia melengkung mengikuti lengkung bumi, ke utara, ke selatan, ke segala arah, sampai tidak kelihatan lagi. Ia membungkus semuanya. Mereka sudah hidup di bawahnya selama tiga tahun.
+Seperti ketika orang memiringkan sebuah mangkuk kaca dan baru melihat bahwa ada kaca. Sehelai selaput. Tipis sekali, setipis kulit bawang, bercahaya keemasan. Ia melengkung mengikuti lengkung bumi, ke utara, ke selatan, ke segala arah, sampai tidak kelihatan lagi. Ia membungkus semuanya. Mereka sudah hidup di bawahnya hampir tiga tahun.
 
 Abu gunung, kata radio. Setiap minggu gunung yang lain.
 

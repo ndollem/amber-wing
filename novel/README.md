@@ -57,8 +57,8 @@ Novel ini mengikuti cerita game Amber Wing dari prolog sampai selesai. Alurnya s
 ### Bagian Enam: Siap?
 
 - [30. Tiga Ketukan](bab/30-tiga-ketukan.md) (misi 6.0)
-- 31. Laut Banda (misi 6.1), *sedang ditulis*
-- 32. Harmattan (misi 6.2), *sedang ditulis*
+- [31. Laut Banda](bab/31-laut-banda.md) (misi 6.1)
+- [32. Harmattan](bab/32-harmattan.md) (misi 6.2)
 - 33. Suara Dunia (misi 6.3), *sedang ditulis*
 - 34. Persimpangan (di antara misi), *sedang ditulis*
 - 35. Longhorn (misi 6.4), *sedang ditulis*

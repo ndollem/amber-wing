@@ -66,11 +66,11 @@ Ia tidak bertanya. Ia melihat, sekali, dan mukanya menjadi kosong, dan kemudian 
 
 Lapisan itu mengerut, seperti embun di kaca yang panas. Ia padam. Kepingan itu tinggal batu di tangannya.
 
-"Mereka sudah coba," kata Raka lembut. "Semalaman, tadi. Nggak mau tinggal lagi, Kar. Aku dibangunkannya terburu-buru. Mereka kehabisan waktu." Ia batuk. "Kalau orang dibangunkan pelan-pelan, kayak Karam dulu, nggak apa-apa. Kalau aku, cahaya itu cuma mau sama aku di dalam sini. Di dalam kapal ini. Makanya aku nggak pernah bisa turun." Matanya kembali ke Bayu. "Aku mau. Di Uyuni aku hampir..."
+"Mereka sudah coba," kata Raka lembut. "Di laut, tadi. Nggak mau tinggal lagi, Kar. Aku dibangunkannya terburu-buru. Mereka kehabisan waktu." Ia batuk. "Kalau orang dibangunkan pelan-pelan, kayak Karam dulu, nggak apa-apa. Kalau aku, cahaya itu cuma mau sama aku di dalam sini. Di dalam kapal ini. Makanya aku nggak pernah bisa turun." Matanya kembali ke Bayu. "Aku mau. Di Uyuni aku hampir..."
 
 "Jangan ngomong," kata Bayu.
 
-"Aku sudah delapan bulan ngomong dan nggak ada yang dengar. Sekarang jangan disuruh diam."
+"Aku sudah lima bulan ngomong dan nggak ada yang dengar. Sekarang jangan disuruh diam."
 
 Sekar sudah menarik kabel dari dasar kokpit itu dan menyambungkannya ke panel di dinding. Ia harus melakukan sesuatu dengan tangannya. Ada frekuensi di sana; ia mencarinya di arsip radio Meridian, arsip yang selama ini dikunci dan yang malam ini, karena semua orang sedang berpesta, tidak dijaga siapa-siapa. Layar itu penuh. Ia menggulungnya. Masih penuh. Ratusan baris, tanggal demi tanggal, dari bulan pertama. Di ujung setiap baris ada cap merah yang sama.
 
@@ -260,4 +260,4 @@ Ia tidak menulis apa-apa di tempat itu. Belum ada yang bisa ditulis.
 
 ---
 
-[← 29. Biru](29-biru.md) · [Daftar isi](../README.md)
+[← 29. Biru](29-biru.md) · [Daftar isi](../README.md) · [31. Laut Banda →](31-laut-banda.md)
