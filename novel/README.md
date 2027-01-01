@@ -52,11 +52,11 @@ Novel ini mengikuti cerita game Amber Wing dari prolog sampai selesai. Alurnya s
 - [26. Dua Front](bab/26-dua-front.md) (misi 5.2)
 - [27. Pintu Langit](bab/27-pintu-langit.md) (misi 5.3)
 - [28. Jantung](bab/28-jantung.md) (misi 5.4)
-- 29. Biru (misi 5.4), *sedang ditulis*
+- [29. Biru](bab/29-biru.md) (misi 5.4)
 
 ### Bagian Enam: Siap?
 
-- 30. Tiga Ketukan (misi 6.0), *sedang ditulis*
+- [30. Tiga Ketukan](bab/30-tiga-ketukan.md) (misi 6.0)
 - 31. Laut Banda (misi 6.1), *sedang ditulis*
 - 32. Harmattan (misi 6.2), *sedang ditulis*
 - 33. Suara Dunia (misi 6.3), *sedang ditulis*

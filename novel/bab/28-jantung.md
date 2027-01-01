@@ -138,4 +138,4 @@ Biru.
 
 ---
 
-[← 27. Pintu Langit](27-pintu-langit.md) · [Daftar isi](../README.md)
+[← 27. Pintu Langit](27-pintu-langit.md) · [Daftar isi](../README.md) · [29. Biru →](29-biru.md)
