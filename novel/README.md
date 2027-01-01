@@ -48,10 +48,10 @@ Novel ini mengikuti cerita game Amber Wing dari prolog sampai selesai. Alurnya s
 
 ### Bagian Lima: Langit Biru
 
-- 25. Di Bawah Es (misi 5.1), *sedang ditulis*
-- 26. Dua Front (misi 5.2), *sedang ditulis*
-- 27. Pintu Langit (misi 5.3), *sedang ditulis*
-- 28. Jantung (misi 5.4), *sedang ditulis*
+- [25. Di Bawah Es](bab/25-di-bawah-es.md) (misi 5.1)
+- [26. Dua Front](bab/26-dua-front.md) (misi 5.2)
+- [27. Pintu Langit](bab/27-pintu-langit.md) (misi 5.3)
+- [28. Jantung](bab/28-jantung.md) (misi 5.4)
 - 29. Biru (misi 5.4), *sedang ditulis*
 
 ### Bagian Enam: Siap?

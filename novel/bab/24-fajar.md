@@ -210,4 +210,4 @@ Ia menaruh tangannya di atas tangan mereka.
 
 ---
 
-[← 23. Menyeberang](23-menyeberang.md) · [Daftar isi](../README.md)
+[← 23. Menyeberang](23-menyeberang.md) · [Daftar isi](../README.md) · [25. Di Bawah Es →](25-di-bawah-es.md)
