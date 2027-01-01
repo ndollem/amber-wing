@@ -252,7 +252,7 @@
     },
     {
       "id": "novel-cover",
-      "status": "siap",
+      "status": "ditutup",
       "branch": "claude/antrean-cx-lersdx",
       "commit": "1400c0e4d914dd3ade1c9b72a02e154e0aebc698",
       "baca": ["manga/novel/cover-prompt.txt"],
