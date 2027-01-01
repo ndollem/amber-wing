@@ -14,7 +14,7 @@ Aplikasinya game yang sama dengan [situsnya](SITUS.md), dibungkus satu layar Web
 
 ## Perilaku
 - Mendatar saja, dua arah, penuh sampai area kamera depan. `appCategory="game"` membuat Android 16 tetap menghormatinya di tablet.
-- Saat dibuka: lambang di atas warna malam (layar pembuka milik Android 12 ke atas, `values-v31/nilai.xml`), lalu layar pembuka game yang mulai dari warna yang sama. Android 8 sampai 11 langsung dari warna malam.
+- Saat dibuka: lambang di atas warna malam (layar pembuka milik Android 12 ke atas, `values-v31/nilai.xml`), lalu layar pembuka game yang mulai dari warna yang sama. Lambangnya ditahan sampai halaman gamenya tergambar (`tahanPembuka`), paling lama 4 detik. Android 8 sampai 11 langsung dari warna malam.
 - Layar tetap menyala selama game di depan.
 - Pindah aplikasi: halamannya tersembunyi, lalu game menjeda misi dan mematikan suara sendiri.
 - Kembali: satu langkah mundur di dalam game lewat `window.amberKembali` (`src/kembali.ts`). Di layar judul perlu dua kali, dan aplikasinya hanya disembunyikan.
@@ -30,7 +30,7 @@ Perlu Android SDK (platform 36) dan Java 17:
 
 Hasil: `android/app/build/outputs/apk/debug/app-debug.apk`.
 
-**Lewat GitHub.** Setiap push ke branch `claude/android-apk-*` menjalankan `.github/workflows/android.yml` (salinannya `android/resep/android.yml`): membangun APK, memeriksanya (`tools/periksa-apk.mjs`), lalu memainkannya di HP tiruan (`tools/uji-apk.mjs`). Semuanya sekitar 10 menit. Hasilnya lampiran `apk-uji` dan `uji-hp-tiruan` di tab Actions, disimpan 90 hari. Repo ini publik, jadi siapa pun yang masuk ke GitHub bisa mengunduhnya. Tidak ada kunci rahasia dan tidak ada rilis.
+**Lewat GitHub.** Setiap push ke branch `claude/android-apk-*` menjalankan `.github/workflows/android.yml` (salinannya `android/resep/android.yml`): membangun APK, memeriksanya (`tools/periksa-apk.mjs`), lalu memainkannya di HP tiruan (`tools/uji-apk.mjs`). Uji itu juga memasang APK yang terakhir diserahkan (`android/resep/terakhir.txt`) lebih dulu, lalu menimpanya dengan yang baru: **perbarui berkas itu setiap kali menyerahkan APK**. Semuanya sekitar 15 menit. Hasilnya lampiran `apk-uji` dan `uji-hp-tiruan` di tab Actions, disimpan 90 hari. Repo ini publik, jadi siapa pun yang masuk ke GitHub bisa mengunduhnya. Tidak ada kunci rahasia dan tidak ada rilis.
 
 Sesi Claude tidak bisa mengubah isi `.github/workflows/` dan tidak bisa mengunduh lampirannya; hasil uji dibaca dari log. Karena itu resepnya hanya memanggil `bangun.sh` dan `coba.sh`, yang bisa diubah seperti berkas lain.
 

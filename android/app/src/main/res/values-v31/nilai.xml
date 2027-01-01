@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Android 12 ke atas selalu menampilkan layar pembukanya sendiri sebelum aplikasi siap: lambang di atas warna malam yang sama, lalu layar pembuka game menyambungnya -->
     <style name="Game" parent="@android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/malam</item>
@@ -7,5 +7,7 @@
         <item name="android:windowFullscreen">true</item>
         <item name="android:windowSplashScreenBackground">@color/malam</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/pembuka_lambang</item>
+        <!-- Android 13 ke atas: lambangnya tetap tampil walau dibuka bukan dari layar utama, misalnya dari tombol Buka sesudah memasang -->
+        <item name="android:windowSplashScreenBehavior" tools:targetApi="33">icon_preferred</item>
     </style>
 </resources>

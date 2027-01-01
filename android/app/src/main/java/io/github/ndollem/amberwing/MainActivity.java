@@ -7,6 +7,7 @@ import android.graphics.Rect;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.SystemClock;
+import android.util.Log;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -19,6 +20,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
 import android.window.OnBackInvokedDispatcher;
+import android.window.SplashScreenView;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.List;
@@ -28,11 +30,17 @@ public class MainActivity extends Activity {
     /** Nama yang disediakan Google untuk berkas di dalam aplikasi, tidak pernah dibuka di internet. JANGAN DIGANTI: progres pemain tersimpan atas nama ini. */
     private static final String ASAL = "appassets.androidplatform.net", MULAI = "https://" + ASAL + "/index.html";
     private WebView web;
-    private long tekanTerakhir = -10000;
+    private long tekanTerakhir = -10000, dibuka;
+    /** layar pembuka milik Android 12 ke atas, selama masih menutupi game */
+    private View pembuka;
+    private boolean terlihat;
 
     @Override
     protected void onCreate(Bundle simpanan) {
         super.onCreate(simpanan);
+        dibuka = SystemClock.uptimeMillis();
+        // tanpa ini lambangnya hilang dulu ke warna malam yang kosong, baru layar pembuka game muncul
+        if (Build.VERSION.SDK_INT >= 31) getSplashScreen().setOnExitAnimationListener(this::tahanPembuka);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         // gambarnya sampai ke area kamera depan
         if (Build.VERSION.SDK_INT >= 28) {
@@ -43,6 +51,20 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::kembali);
         WebView.setWebContentsDebuggingEnabled((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0);
         pasang();
+    }
+
+    /** Android siap membuka layarnya, tetapi halaman gamenya mungkin belum tergambar: lambangnya ditahan sampai saat itu, paling lama 4 detik. */
+    private void tahanPembuka(SplashScreenView v) {
+        pembuka = v;
+        if (terlihat) lepasPembuka(); else v.postDelayed(this::lepasPembuka, 4000);
+    }
+
+    private void lepasPembuka() {
+        View v = pembuka;
+        if (v == null) return;
+        pembuka = null;
+        Log.i("AmberWing", "layar pembuka Android dilepas sesudah " + (SystemClock.uptimeMillis() - dibuka) + " ms, halaman tergambar: " + terlihat);
+        v.animate().alpha(0).setDuration(200).withEndAction(() -> { if (Build.VERSION.SDK_INT >= 31) ((SplashScreenView) v).remove(); }).start();
     }
 
     private void pasang() {
@@ -82,6 +104,10 @@ public class MainActivity extends Activity {
         /** Game ini tidak pernah pindah ke halaman lain. */
         @Override
         public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return !ASAL.equals(r.getUrl().getHost()); }
+
+        /** gambar pertama halamannya sudah ada di layar */
+        @Override
+        public void onPageCommitVisible(WebView v, String alamat) { terlihat = true; lepasPembuka(); }
 
         @Override
         public void onPageFinished(WebView v, String alamat) {
