@@ -258,6 +258,15 @@
       "baca": ["manga/novel/cover-prompt.txt"],
       "hasil": ["manga/novel/cover.png"],
       "jumlah_gambar": 1
+    },
+    {
+      "id": "novel-cover-v2",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "faed035042233944f865e4949d588202b40741d7",
+      "baca": ["manga/novel/cover-v2-prompt.txt"],
+      "hasil": ["manga/novel/cover-v2.png"],
+      "jumlah_gambar": 1
     }
   ]
 }

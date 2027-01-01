@@ -5,7 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Antrean gambar CX
-- Sampul depan novel (`novel-cover`) ditutup sebelum dikerjakan: gayanya diganti menjadi lebih epik dan dramatis. Prompt barunya menyusul dengan id baru.
+- Sampul depan novel (`novel-cover`) ditutup sebelum dikerjakan: gayanya diganti menjadi lebih epik dan dramatis. Penggantinya `novel-cover-v2`, lukisan sinematik, bukan pixel art.
 - Satu gambar adegan persimpangan masuk antrean (`6.3-persimpangan`, dua panel): Bayu menggambar lingkaran kapur, dan satu keluarga di dalam satu lingkaran.
 - Dua halaman tambahan 6.0 masuk antrean (`6.0-tambahan`): derau radio yang menuntun Bayu ke Raka, dan kokpit Cermin dengan bentuk yang benar.
 - Satu gambar tambalan Fase 6 masuk antrean (`fase-6-tambalan`, dua panel): Zainab dan Hana di gerbang untuk 6.2, dan anak di perahu untuk akhir "Penjaga" 6.5.
