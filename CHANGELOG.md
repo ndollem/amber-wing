@@ -4,6 +4,12 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Layar pembuka dan ikon senja
+- Layar muat yang polos diganti layar pembuka: malam memudar menjadi langit senja dan hutan jingga, Pipit melintas dengan jejak emas lalu membelok menjauh, dan kilau emas menyapu logo. Pemandangannya bingkai pertama layar judul, jadi saat dunianya siap, gambarnya menyatu dengan dunia yang sama.
+- Pembukanya tampil sebelum kode game selesai dibaca, dan geraknya tidak tersendat selama dunia disusun. Paling cepat 2,3 detik di HP yang memuat lebih cepat dari itu; sentuhan melewatinya. Kembali ke layar judul hanya menampilkan pemandangannya.
+- Ikon aplikasi, iPhone, dan tab berlatar gradasi senja. Lambangnya tetap, ditambah garis tepi biru malam seperti logo di dalam game.
+- Android 12 ke atas menampilkan lambang di atas warna malam yang sama sebelum layar pembuka. Belum dicoba di HP.
+
 ### Aplikasi Android
 - Game bisa dibungkus menjadi aplikasi Android: mendatar, layar penuh, layar tetap menyala, dan tombol Kembali mundur di dalam game. Cutscene diunduh dari situs, jadi APK-nya kecil. Cara membangun dan syarat Play Store di `docs/ANDROID.md`.
 - Aplikasi memutar cutscene dengan mesin gambar yang dibawanya sendiri, jadi pembaruan mesin di situs tidak mematikan cutscene di aplikasi lama.

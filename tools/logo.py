@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Siapkan logo resmi untuk game: python3 tools/logo.py [--dari REF]
 Sumbernya manga/logo/resmi/ di branch codex/manga, dibaca langsung dari git. Bentuk dan warna logonya tidak diubah; yang ditambahkan hanya garis tepi biru malam di belakangnya.
-Hasil: src/logo/ (dipakai game) dan android/ikon/ (disimpan untuk aplikasi nanti)."""
+Hasil: src/logo/ (dipakai game) dan android/ikon/ (bahan tools/ikon.mjs)."""
 import io, os, subprocess, sys
 from PIL import Image, ImageChops, ImageFilter
 REF = sys.argv[sys.argv.index('--dari') + 1] if '--dari' in sys.argv else '90cbfc0'
@@ -22,5 +22,5 @@ def bertepi(berkas, keluar, tepi, jatuh, lebar=None):
 
 bertepi('logo-final-mendatar.png', 'src/logo/mendatar.webp', 9, 6)
 bertepi('logo-final-lambang.png', 'src/logo/lambang.webp', 22, 12, 640)
-for f, k in (('favicon.svg', 'ikon.svg'), ('favicon-32.png', 'ikon-32.png'), ('aplikasi-180.png', 'ikon-180.png')): tulis(f'src/logo/{k}', baca(f'paket/ikon/{f}'))
-for f in ('aplikasi-512.png', 'android-foreground.png', 'android-foreground.svg', 'android-monochrome.png', 'android-monochrome.svg', 'maskable-192.png', 'maskable-512.png'): tulis(f'android/ikon/{f}', baca(f'paket/ikon/{f}'))
+for f in ('android-foreground.png', 'android-foreground.svg', 'android-monochrome.png', 'android-monochrome.svg'): tulis(f'android/ikon/{f}', baca(f'paket/ikon/{f}'))
+print('Lanjutkan dengan: node tools/ikon.mjs (ikon berlatar senja)')

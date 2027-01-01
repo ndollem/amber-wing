@@ -14,6 +14,7 @@ Aplikasinya game yang sama dengan [situsnya](SITUS.md), dibungkus satu layar Web
 
 ## Perilaku
 - Mendatar saja, dua arah, penuh sampai area kamera depan. `appCategory="game"` membuat Android 16 tetap menghormatinya di tablet.
+- Saat dibuka: lambang di atas warna malam (layar pembuka milik Android 12 ke atas, `values-v31/nilai.xml`), lalu layar pembuka game yang mulai dari warna yang sama. Android 8 sampai 11 langsung dari warna malam.
 - Layar tetap menyala selama game di depan.
 - Pindah aplikasi: halamannya tersembunyi, lalu game menjeda misi dan mematikan suara sendiri.
 - Kembali: satu langkah mundur di dalam game lewat `window.amberKembali` (`src/kembali.ts`). Di layar judul perlu dua kali, dan aplikasinya hanya disembunyikan.
