@@ -754,3 +754,6 @@ Dari cabang manga, commit 45c05001. Hanya gambarnya yang berubah; panel, waktu, 
 
 ### Tombol ke situs (2027-01-01)
 Alamat situsnya di `situs.url` (`docs/bahan/halaman.json`). Halaman utama, Fase 3, dan Fase 4 menampilkan tombolnya. Kode situsnya di branch `claude/situs-gabungan`.
+
+### Daftar misi terpotong di layar pendek (2027-01-01)
+Dua penyebab: `justify-content: center` memotong isi yang lebih tinggi dari layar, dan semua tombol memakai `touch-action: none` sehingga kartu tidak bisa dipakai menggulir. Uji: `node tools/uji-layar.cjs <folder>` (empat ukuran, dua bahasa).

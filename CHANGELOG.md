@@ -4,6 +4,10 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Daftar misi di layar pendek
+- Baris atas daftar misi (Menu awal, Kadet, Pilot, Ace) tidak lagi terpotong di HP yang layarnya pendek. Layar yang lebih tinggi dari HP mulai dari atas.
+- Daftar misi dan lembar misi bisa digulir dengan jari yang mulai di atas kartu atau tombol.
+
 ### Tombol pindah ke game lengkap
 - Halaman uji punya tombol **Pindah ke game lengkap ↗** di daftar misi. Tombol itu membuka situsnya sambil membawa bintang, waktu terbaik, tingkat, bahasa, dan pilihan 3.4.
 
