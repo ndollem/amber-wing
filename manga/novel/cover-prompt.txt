@@ -1,0 +1,46 @@
+Novel Amber Wing, SAMPUL DEPAN. Bayu dan Pipit di tepi laut, dan sesuatu yang hangat jauh di bawah air.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/novel/cover.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+UKURAN: tegak 2:3, 1024x1536, mutu tertinggi yang ada. Kalau alatnya bisa membuat tepat 2048x3072 ASLI, pakai itu (satu piksel seni menjadi 4x4) dan sebutkan. Jangan memperbesar, mengecilkan, atau memotong sendiri.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-1/1.1/lembar-5.png : GAYA GAMBAR, warna senja, dan warna logam Pipit. Panel dan orang lain di dalamnya tidak dipakai.
+- manga/desain/bayu.png : BAYU, tubuh, baju, topi, dan kacamatanya. Pose tangan di saku dada (kiri bawah lembar) dipakai untuk tangan KANANNYA.
+- manga/desain/pipit.png : PIPIT, pakai gambar kedua (tampak tiga perempat depan, hidung ke kiri).
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp square pixels, every art pixel exactly 2 by 2 image pixels, all on ONE even grid over the whole picture, hard edges, no blur, no soft gradients, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines of normal thickness, warm hand-drawn faces with natural proportions. Never photo-like, never 3D-looking.
+PAGE: ONE single upright picture, the FRONT COVER of a novel, filling the whole image to all four edges, 2:3, 1024x1536. No panels, no borders, no frame, no margin. No lettering, no numbers, no title, no logo, no signature: the title is added later.
+PRINT: the edges are cut after printing. The outer 50 pixels at the top and bottom and the outer 25 pixels at the sides will be lost: only calm background goes there. Keep the face, both hands and the nose of the aeroplane at least 110 pixels away from every edge.
+BLACK AND WHITE: the picture must also work in grey: a dark top, one bright band of light along the horizon, and the young man as a clear dark shape in front of that bright band.
+HANDS: LEFT and RIGHT always mean the person's OWN hand. A person who faces us has the own RIGHT hand on the LEFT side of the picture. Seen from behind, the own LEFT hand is on the LEFT side of the picture. Every hand has four fingers and one thumb, the thumb on the correct side, whole fingers and a straight wrist that runs into its own forearm.
+BODIES: natural proportions. An adult's head is one seventh to one eighth of the body height; a hand is as long as the face from chin to hairline. Exactly the people named here, nobody else.
+MOUTHS: never one closed line curved like a U.
+CLOTH: plain everyday cloth. No batik, no traditional ornament, no printed pattern.
+
+THE SCENE: dusk by the sea, very quiet, wide and lonely but warm, like the moment before somebody starts to hum. Camera at chest height, straight, no tilt.
+
+SKY, from the top down: the whole upper third (from y 0 to y 500) is a calm, DEEP dark plum violet with almost nothing in it, only two or three long flat cloud bands, hardly lighter than the sky. This is the EMPTY PLACE FOR THE TITLE: nothing bright, no stars, no sun, no bird, no cap or wing tip reaches into it. Below y 500 the violet turns in clear flat steps into old rose, orange and then a bright honey amber along the horizon, brightest just above the water. No sun disc, no ring of light, no halo.
+HORIZON: one perfectly level line at y 830, from the LEFT edge to the right, hidden only behind the young man and the aeroplane.
+LEFT EDGE: the picture will continue to the left over the spine and the back cover. So in the whole left strip, 130 pixels wide, there is ONLY sky, the level horizon and open sea, all in even horizontal bands that can simply run on. No cloud ends there, nothing stands there.
+
+THE PLACE: an old concrete runway edge at the sea. It comes in from the RIGHT edge of the picture and ends as a worn, cracked corner at about x 180. Its top is a narrow flat strip, feet stand on it at y 1150; its front face, about 80 pixels high, drops straight into the water. Some short dry grass in one crack, nothing else. No railing, no lamp, no buildings, no trees.
+
+BAYU, complete from cap to boots, about 530 pixels tall, stands on the concrete a little LEFT of the middle of the picture, his cap not higher than y 610. He faces us in three-quarter view, turned toward the LEFT of the picture, toward the open sea; his chin is lifted a little, he looks far out over the water. His lips are slightly open, soft and a little lopsided, as if he is just beginning to hum a song. Weight on one leg, shoulders relaxed, a little shy.
+- He wears exactly his sheet: patched dark red-brown leather flying cap with two hanging fleece-lined ear flaps and buckle straps, old round brass goggles over his eyes, messy dark hair sticking out under the cap; violet patched flight uniform with a mustard edge on the open collar, one plain amber band on his LEFT upper arm (RIGHT side of the picture), patched elbows and knees, brown belt with a square buckle, brown laced boots. Both hands are BARE. No scarf, no red cloth, no wing badge, no grey box at the ear. His eyes are NEVER visible, not even as a shadow behind the glass; his feeling shows in mouth, chin, shoulders and hands. Clean skin, no stubble. Slim, twenty years old.
+- His RIGHT hand (it comes from the LEFT side of the picture), whole hand, lies flat on the chest pocket on the LEFT side of his own chest, fingers together, thumb pointing up; one small pale corner of an old photo looks out of that pocket just above his fingers, its picture not visible.
+- His LEFT arm (RIGHT side of the picture) is stretched out sideways at shoulder height; his LEFT hand, whole hand, palm down, four fingers and the thumb relaxed and a little apart, rests on the violet nose tip of the aeroplane, the way one calms an old horse.
+- A light wind from the sea moves only his two ear flaps and a few strands of hair, both toward the RIGHT of the picture.
+
+PIPIT, the very old small round two-seat trainer, stands on its wheels on the concrete on the RIGHT side and comes in from the RIGHT edge: three-quarter view from the front, its nose points to the LEFT of the picture and a little toward us. We see the violet round nose tip, the riveted cream side with patches and rust stains, the round air intake, the whole front bubble of the clear canopy with the empty front seat inside, the front wheel and a piece of the near wing. The rear half of the aeroplane is cut off by the right edge. It is as big as in real life: the nose tip is at the height of his shoulder, the top of the canopy a little above his cap. Everything exactly as on its sheet, faded cream, never grey, never new. No lettering on it. The warm light of the horizon draws one thin bright edge along its back.
+
+THE SEA: behind them a flat calm sea, dark violet with thin broken lines of amber reflection under the horizon. In FRONT of the concrete, from y 1230 down to the bottom edge, we look down INTO the same water: dark, clear, deep violet and dark teal, a few small ripples. And far, far below, under the surface, something very big and soft is glowing: the colour of TEA held against the sun, one wide patch with a soft, dithered edge, made of three flat tones, about 560 pixels wide, its middle near x 480, y 1400, fading out before the left strip and before the right edge. It has no shape one could name: no ring, no circle line, no eye, no ship, no face, no figure. It is gentle and a little mysterious, not dangerous. It throws a very faint warm light on the lower edge of the concrete and on the soles of his boots. Bayu has not noticed it.
+LOWER EDGE: the last 180 pixels stay quiet and dark enough for a small line of light lettering that is added later.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: sepertiga atas kosong dan gelap, tanpa matahari, bintang, atau tulisan; laut dan cakrawala lurus sampai ke tepi KIRI dan tidak ada benda di jalur kiri; tangan KANAN Bayu di saku dada kirinya, tangan KIRI di hidung Pipit; ban lengan amber di lengan KIRI (kanan gambar); mata Bayu tidak terlihat; cahaya warna teh di bawah air tanpa bentuk cincin; hidung Pipit ke kiri.
+Ulangi SATU kali saja, dan hanya kalau salah satu hal di atas salah, ada tangan yang jumlah jarinya salah atau kiri dan kanannya tertukar, ada tulisan, atau seseorang tidak sama dengan lembarnya. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/novel/cover.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

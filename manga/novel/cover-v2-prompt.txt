@@ -1,0 +1,55 @@
+Novel Amber Wing, SAMPUL DEPAN versi 2, gaya baru: lukisan sinematik yang epic dan dramatis. Bayu dan Pipit, kecil, di depan laut badai yang menyala dari dalam.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/novel/cover-v2.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+GAYA BARU, KHUSUS NOVEL: gambar ini BUKAN pixel art dan BUKAN manga. Aturan gaya piksel dari game tidak berlaku di sini.
+UKURAN: tegak 2:3, mutu tertinggi, ukuran asli TERBESAR yang bisa dibuat alatnya (paling kecil 1024x1536). Sebutkan ukuran yang keluar. Jangan memperbesar, mengecilkan, atau memotong sendiri.
+
+GAMBAR ACUAN (sertakan keduanya; HANYA untuk mengenali siapa dan apa, BUKAN untuk gaya gambarnya):
+- manga/desain/bayu.png : BAYU, pakai tampak belakangnya: bentuk dan warna topi, seragam, ban lengan, sepatu, tubuh kurusnya.
+- manga/desain/pipit.png : PIPIT, pakai gambar pertama (tampak samping, hidung ke kiri): ciri, warna, tambalan, dan karatnya. Perbandingan badannya dibuat lebih ramping, lihat PIPIT di bawah.
+
+PROMPT GAMBAR:
+"""
+STYLE: a cinematic PAINTED illustration, the finest kind of cover art for an epic novel: rich, realistic oil-like digital painting with visible confident brushwork, believable anatomy, real materials (wet leather, worn cloth, rusty riveted metal, water, foam, cloud), deep contrast, soft and hard edges mixed, thick atmosphere, fine detail where the eye should rest and broad strokes elsewhere.
+NOT pixel art, no visible pixel grid. NOT a comic, NOT manga, NOT anime, NOT cel shading, NOT a cartoon, NOT a 3D render: no black or navy outlines around shapes, no flat colour areas, no panels, no speed lines, no sound marks.
+REFERENCES FOR IDENTITY ONLY: the two attached sheets are pixel drawings. Take from them ONLY what the young man and the aeroplane look like: clothes, colours, patches, marks, and the young man's build. Do NOT copy their drawing style, their outlines, their pixels or their empty cream background. Translate both into the painted, realistic style described above, as if the sheets had been drawn after this real person and this real aeroplane.
+
+PAGE: ONE single upright picture, the FRONT COVER of a novel, filling the whole image to all four edges. No border, no frame, no margin. No lettering, no numbers, no title, no logo, no signature: the title is added later.
+
+THE IDEA: a lonely young pilot and his old aeroplane stand at the end of the last piece of land, in a storm, and the whole sea in front of them rises up, lit from INSIDE, from far below, by something enormous that he cannot see. Everybody else would run. He stays. Awe, danger and a strange tenderness at the same time. The reader must ask: what is down there?
+
+SCALE: small people, gigantic nature. The young man is only about one sixth of the picture height. The swell of the sea towers over him like a mountain range.
+
+CAMERA: low, just above the wet ground behind him, wide lens, looking slightly UP past him at the sea and the sky. The horizon is hidden by the rising water. A slight, hardly noticeable tilt of 3 degrees, the land falling toward the LEFT.
+
+LIGHT: ONE strong light source only: a huge glow deep DOWN in the sea, the colour of TEA with the sun behind it, amber gold. It shines up through the water, so the great swell glows from within like thick dark glass, brightest at its foot, darker and green-black toward the crest. Everything in front of it is seen against this light: dark shapes with burning golden edges. The sky gives almost no light: cold violet, slate and black. No sun, no moon, no lightning bolt, no lamp.
+
+FROM TOP TO BOTTOM:
+1) THE SKY, the whole top third (0 to 33 percent of the height): a dark heavy ceiling of storm clouds in deep plum, slate and near black, slow and massive, only broad quiet shapes. This is the EMPTY PLACE FOR THE TITLE: low contrast, nothing bright, no birds, no rays, no aircraft, no spray reaches into it. Only its lowest edge catches a little amber from below.
+2) THE SEA, 33 to 68 percent: one gigantic long swell rises behind the land from edge to edge, as high as a ten-storey building, its crest highest a little RIGHT of the middle. It does not break and fall on him: it has lifted itself and hangs there, as if it were holding its breath. Wind tears long veils of fine spray from the crest toward the RIGHT. Through its wall of water we look down into the deep glow: wide, soft, without a shape one could name, streaks of light, drifting bubbles and dark currents in front of it. NO ring, NO circle, NO eye, NO ship, NO creature, NO face, NO figure in the water.
+3) THE LAND, 68 to 88 percent: the broken end of an old concrete runway by the sea, cracked, wet, with puddles and thin running water that mirror the gold; waves burst against its front edge and throw up foam and golden spray at knee height on the LEFT and behind the aeroplane. No buildings, no trees, no other people.
+4) THE FOREGROUND, 88 to 100 percent: dark wet concrete, quiet, almost black with a few dull golden reflections: place for a small line of light lettering that is added later.
+
+BAYU stands LEFT of the middle, his feet at about 78 percent of the height, whole from cap to boots, exactly in front of the brightest part of the water, so that he is the clearest dark shape of the picture. We see him FROM BEHIND, turned a little to the LEFT, so that only the edge of his left cheek and the brass rim of one goggle are visible, drawn by the golden light. His eyes are NOT visible. Twenty years old, slim, not a muscular hero: he leans into the wind with his whole body, feet wide apart, and he does not step back. His head is lifted, he looks up at the water.
+- His clothes exactly as on the sheet, seen from behind: a patched dark red-brown leather flying cap with two long fleece-lined ear flaps and buckle straps, the strap of old round brass goggles around it, dark messy hair sticking out below; a violet flight uniform with patches, soaked and flapping, trousers tucked into brown laced boots, brown belt, ONE plain amber band around his LEFT upper arm. He is seen from behind, so his own LEFT arm is on the LEFT side of the picture. No scarf, no cape, no backpack, no weapon, no badge.
+- His LEFT hand (LEFT side of the picture), bare, whole hand, presses the cap onto his head so that the wind does not take it: elbow out to the side, four fingers and the thumb clearly closed over the crown of the cap.
+- His RIGHT arm (RIGHT side of the picture) is stretched out to the side, a little below shoulder height; his RIGHT hand, bare, whole hand, four fingers together and the thumb apart, lies flat on the nose of the aeroplane, calming it like a frightened horse.
+- The ear flaps, his hair and the loose cloth of his uniform all blow toward the RIGHT.
+
+PIPIT, the very old two-seat trainer jet, stands on its three wheels to the RIGHT of him. It is a REAL aeroplane in real size: about eight times as long as he is tall, its canopy clearly higher than his head. To fit, it is seen in strong perspective, three-quarters from behind: its nose is beside his shoulder and points LEFT and away from us, toward the sea; its body comes toward us to the RIGHT, and the tail end is cut off by the RIGHT edge of the picture. Nose, whole canopy, near wing and the foot of the tail fin are inside the picture. It is large next to him and still touchingly small in front of that sea.
+Its marks come from its sheet: violet-painted nose tip, double bubble canopy of clear glass with two EMPTY seats, straight wings with patches, one upright tail fin; faded cream paint with dull patches, rivets, running rust. Its SHAPE is believable and elegant, like a real jet trainer of the 1950s: a longer, leaner body than on the sheet, thin wings with a real wing profile, slim landing gear legs with struts, panel lines, hatches, a real air intake. NOT stubby, NOT toy-like, NOT inflated. It is real worn metal, wet and dripping. The wind pushes at it: the near wing tip is lifted a little, a single rope from its wheel leg to an iron ring in the ground is stretched tight. Golden light burns along its belly, in the glass of the canopy and in every drop on the metal. No propeller, no weapons, no lettering, no markings.
+
+RAIN: thin rain driven sideways from LEFT to RIGHT, visible only where it crosses the golden light.
+
+LEFT EDGE: this cover continues to the left over the spine and the back of the book. In the left strip, 13 percent of the width, there is ONLY cloud, the long glowing swell running on with its crest sinking gently, foam and dark wet ground. Nothing ends there, no person, no object.
+PRINT: the edges are cut after printing. Keep his whole figure, both hands and the nose and canopy of the aeroplane at least 9 percent of the width away from the left and right edge, and nothing important in the outer 9 percent at the top and bottom.
+BLACK AND WHITE: it must also be strong in grey: black sky, bright water, dark figure and dark aeroplane in front of the bright water.
+HANDS AND BODY: natural adult proportions, head one seventh to one eighth of the height; every hand has four fingers and one thumb on the correct side and a straight wrist. Exactly one person.
+CLOTH: plain. No batik, no ornament, no printed pattern.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: terlihat seperti LUKISAN sinematik, bukan piksel, bukan komik, tanpa garis tepi; sepertiga atas gelap dan kosong; cahaya hanya dari dalam laut, tanpa bentuk cincin atau makhluk; Bayu kecil, dari belakang, matanya tidak terlihat; tangan KIRI (kiri gambar) menahan topi, tangan KANAN (kanan gambar) di hidung Pipit; ban lengan amber di lengan KIRI (kiri gambar); Pipit seperti pesawat sungguhan, ramping dan jauh lebih besar dari Bayu, hidungnya ke kiri, tanpa baling-baling (ekornya boleh terpotong tepi kanan); jalur kiri tanpa orang atau benda; tidak ada tulisan.
+Ulangi SATU kali saja, dan hanya kalau salah satu hal di atas salah atau ada tangan yang jumlah jarinya salah. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/novel/cover-v2.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
