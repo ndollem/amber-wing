@@ -67,7 +67,7 @@ export function pandang({ maju = 0, atas = 0, sisi = -1, skala = 10, arah, atasa
 const PX = 16 // titik peta kedalaman per mm
 export const TINGKAT = [0.66, 0.47, 0.29]
 /** gambar semua bagian. Hasilnya daftar bidang dan garis dalam mm, dengan titik nol dunia di [0, 0] */
-export function gambar(bagian, pandangan, { cahaya = [-0.42, 0.66, 0.62], isi = true, gelapkan = 1, px = PX, potong, tinta = '#1c2233', nada, tipis = 1, arsir = true } = {}) {
+export function gambar(bagian, pandangan, { cahaya = [-0.42, 0.66, 0.62], isi = true, gelapkan = 1, px = PX, potong, tinta = '#1c2233', nada, tipis = 1, arsir = true, batas } = {}) {
   const Cs = [pandangan.C[0] + 1.3e-3, pandangan.C[1] + 0.9e-3, pandangan.C[2] + 1.7e-3] // digeser sedikit supaya siluet tidak hilang pada pandangan yang persis lurus
   const { R, U, C, skala } = pandangan, L = satuan(cahaya), k = skala * px; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9
   for (const b of bagian) for (let i = 0; i < b.pos.length; i += 3) { const q = [b.pos[i], b.pos[i + 1], b.pos[i + 2]], X = dot(q, R) * k, Y = -dot(q, U) * k; if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y }
@@ -115,9 +115,14 @@ export function gambar(bagian, pandangan, { cahaya = [-0.42, 0.66, 0.62], isi = 
         for (let j = i ? 1 : 0; j <= n; j++) { const q = campur3(a, c, j / n), ada = !(jepit && !o.utuh && jepit(q)), ya = ada && lihat(q, b.kaca, o), m = pandangan.ke(q); if (ya) { kini.push(m); habisT() } else { habis(); if (o.tembus && ada) tutup.push(m) } } } habis(); habisT() }
   })
   for (const g of garis) { g.p = ringkas(g.p, 0.012); if (panjang(g.p) > 0.12) keluar.push(g) }
+  if (batas) keluar.push(...garisBatas(padat, W, H, bagian, { ...batas, px, skala, tinta, tipis }).map(g => ({ ...g, p: g.p.map(mm) })))
   /** nama bagian yang terlihat di titik dunia q */
   const siapa = q => { const X = Math.floor(dot(q, R) * k - x0), Y = Math.floor(-dot(q, U) * k - y0), o = Y * W + X; if (X < 0 || Y < 0 || X >= W || Y >= H) return null; if (kaca.id[o] >= 0 && kaca.z[o] < padat.z[o]) { const a = bagian[kaca.id[o] >> 1].id, c = padat.id[o] < 0 ? null : bagian[padat.id[o] >> 1].id; return [a, c] } return padat.id[o] < 0 ? null : [bagian[padat.id[o] >> 1].id] }
-  return { isi: keluar, siapa, kotak: [x0 / px, y0 / px, (x0 + W) / px, (y0 + H) / px], pandangan }
+  const cari = (ids, q) => { const mau = new Uint8Array(bagian.length); bagian.forEach((b, i) => { if (ids.includes(b.id)) mau[i] = 1 }); const Q = q && pandangan.ke(q).map((v, i) => v * px - (i ? y0 : x0)), L0 = Math.round(px * 0.7); let t = -1e9, di = null
+    const ya = o => padat.id[o] >= 0 && mau[padat.id[o] >> 1] || kaca.id[o] >= 0 && kaca.z[o] < padat.z[o] && mau[kaca.id[o] >> 1], lompat = Math.max(1, Math.round(px / 6))
+    for (let y = 2; y < H - 2; y += lompat) for (let x = 2; x < W - 2; x += lompat) { if (!ya(y * W + x)) continue; let r = 0; for (const k of [0.15, 0.3, 0.6, 1]) { const d = Math.max(1, Math.round(L0 * k)); if ([[d, 0], [-d, 0], [0, d], [0, -d]].every(([i, j]) => x + i >= 0 && x + i < W && y + j >= 0 && y + j < H && ya((y + j) * W + x + i))) r = k; else break } const n = r * 3 - (Q ? Math.hypot(x - Q[0], y - Q[1]) / px * 0.9 : 0); if (n > t) { t = n; di = [(x + x0) / px, (y + y0) / px] } } return di }
+  const isiDi = (a, b) => { const X = Math.round(a * px - x0), Y = Math.round(b * px - y0); return X >= 0 && Y >= 0 && X < W && Y < H && (padat.id[Y * W + X] >= 0 || kaca.id[Y * W + X] >= 0) }
+  return { isi: keluar, siapa, cari, isiDi, kotak: [x0 / px, y0 / px, (x0 + W) / px, (y0 + H) / px], pandangan }
 }
 const panjang = p => p.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - p[i][0], q[1] - p[i][1]), 0)
 /** warna ke arah tinta ungu tua */
@@ -141,4 +146,15 @@ function lingkaran(m, W, H, [ax, ay, bx, by], ya, halus, px) {
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { if (!isi[y * w + x]) continue; const o = y * W1 + x; if (!isi[(y - 1) * w + x]) taruh(o, o + 1); if (!isi[y * w + x + 1]) taruh(o + 1, o + W1 + 1); if (!isi[(y + 1) * w + x]) taruh(o + W1 + 1, o + W1); if (!isi[y * w + x - 1]) taruh(o + W1, o) }
   const hasil = []; for (const [awal] of lanjut) { let q = lanjut.get(awal); while (q.length) { const jalur = [awal]; let kini = q.pop(); while (kini !== awal) { jalur.push(kini); const n = lanjut.get(kini); if (!n?.length) break; kini = n.pop() } let t = jalur.map(o => [(o % W1) + ax - 1, Math.floor(o / W1) + ay - 1]), luas = 0; t.forEach((a, i) => { const b = t[(i + 1) % t.length]; luas += a[0] * b[1] - b[0] * a[1] }); if (Math.abs(luas) / 2 < 0.035 * px * px * (halus > 1 ? 1.6 : 0.3)) continue
     for (let s = 0; s < halus; s++) t = t.map((b, i) => { const a = t[(i + t.length - 1) % t.length], c = t[(i + 1) % t.length]; return [(a[0] + 2 * b[0] + c[0]) / 4, (a[1] + 2 * b[1] + c[1]) / 4] }); t.push(t[0]); t = ringkas(t, 0.45); if (t.length > 3) hasil.push(t) } } return hasil
+}
+
+/** garis di semua batas yang terlihat: antarbagian, dan lompatan jarak di dalam satu bagian. Dihitung dari peta kedalaman, jadi pertemuan dua benda selalu bergaris */
+function garisBatas(m, W, H, bagian, { px, skala, tinta, tipis, w = 0.15, ws = 0.26, lompat = 0.55 }) {
+  const V = W + 1, tetangga = new Map(), kelas = new Map(), ambang = lompat / skala, tambahSisi = (a, b, k) => { for (const [p, q] of [[a, b], [b, a]]) { const t = tetangga.get(p); t ? t.push(q) : tetangga.set(p, [q]) } kelas.set(a < b ? a * 4 + (b - a === 1 ? 0 : 1) : b * 4 + (a - b === 1 ? 0 : 1), k) }, kunci = (a, b) => { const c = Math.min(a, b); return c * 4 + (Math.abs(a - b) === 1 ? 0 : 1) }
+  const beda = (o, q, mendatar) => { const a = m.id[o], b = m.id[q]; if (a < 0 && b < 0) return 0; if (a < 0 || b < 0) return 2; const g = mendatar ? [m.a[o], -m.a[q]] : [m.b[o], -m.b[q]], d = m.z[q] - m.z[o], h = d > 0 ? d - Math.min(Math.abs(g[0]), 6 / skala / px) * 2.2 : -d - Math.min(Math.abs(g[1]), 6 / skala / px) * 2.2; if (h > ambang) return h > ambang * 3 ? 2 : 1; if (a === b) return 0; const A = bagian[a >> 1], B = bagian[b >> 1]; if (A === B || A.satu && A.satu === B.satu) return 0; return A.tepiHalus || B.tepiHalus ? 3 : 1 }
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const o = y * W + x; let k = beda(o, o + 1, true); if (k) tambahSisi(y * V + x + 1, (y + 1) * V + x + 1, k); k = beda(o, o + W, false); if (k) tambahSisi((y + 1) * V + x, (y + 1) * V + x + 1, k) }
+  const pakai = new Set(), hasil = [], telusur = (a, b) => { const k0 = kelas.get(kunci(a, b)), j = [a, b]; pakai.add(kunci(a, b)); for (;;) { const t = tetangga.get(j.at(-1)); if (t.length !== 2) break; const n = t[0] === j.at(-2) ? t[1] : t[0], k = kunci(j.at(-1), n); if (pakai.has(k) || kelas.get(k) !== k0) break; pakai.add(k); j.push(n) } return [j, k0] }
+  const jadi = ([j, k]) => { let p = j.map(v => [v % V, Math.floor(v / V)]); const tutup = j[0] === j.at(-1) && j.length > 3; if (p.length < px * 0.28) return; for (let s = 0; s < 6; s++) p = p.map((b, i) => { if (!tutup && (i === 0 || i === p.length - 1)) return b; const a = p[i ? i - 1 : p.length - 2], c = p[i < p.length - 1 ? i + 1 : 1]; return [(a[0] + 2 * b[0] + c[0]) / 4, (a[1] + 2 * b[1] + c[1]) / 4] }); hasil.push({ t: 'garis', p: ringkas(p, 0.5), w: Math.max(0.088, (k === 2 ? ws : k === 3 ? 0.1 : w) * tipis), warna: tinta }) }
+  for (const [a, t] of tetangga) if (t.length !== 2 || kelas.get(kunci(a, t[0])) !== kelas.get(kunci(a, t[1]))) for (const b of t) if (!pakai.has(kunci(a, b))) jadi(telusur(a, b))
+  for (const [a, t] of tetangga) for (const b of t) if (!pakai.has(kunci(a, b))) jadi(telusur(a, b)); return hasil
 }
