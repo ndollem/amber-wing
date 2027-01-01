@@ -1,6 +1,6 @@
 # Aplikasi Android
 
-Status (2027-01-01): **bungkusnya siap, APK uji pertama menunggu satu berkas resep dipasang di GitHub** (lihat "Membangun APK uji"). Belum pernah dijalankan di HP.
+Status (2027-01-01): **APK uji terbangun (11 MB) dan berjalan di HP tiruan Android 16**. Belum pernah dijalankan di HP sungguhan.
 
 Aplikasinya game yang sama dengan [situsnya](SITUS.md), dibungkus satu layar WebView tanpa pustaka tambahan: `android/app/src/main/java/io/github/ndollem/amberwing/MainActivity.java`. Aturan main tetap di `src/`.
 
@@ -29,7 +29,9 @@ Perlu Android SDK (platform 36) dan Java 17:
 
 Hasil: `android/app/build/outputs/apk/debug/app-debug.apk`.
 
-**Lewat GitHub.** Resepnya `android/resep/android.yml`. GitHub hanya menerima resep di `.github/workflows/`, dan sesi Claude tidak diizinkan menaruh berkas di sana, jadi pemilik repo menaruhnya sekali lewat situs GitHub dengan isi yang sama. Sesudah itu setiap push ke branch `claude/android-apk-*` membangun APK, memeriksanya (`tools/periksa-apk.mjs`), dan memainkannya di HP tiruan (`tools/uji-apk.mjs`). Hasilnya lampiran di tab Actions. Repo ini publik, jadi siapa pun yang masuk ke GitHub bisa mengunduh lampirannya. Tidak ada kunci rahasia dan tidak ada rilis.
+**Lewat GitHub.** Setiap push ke branch `claude/android-apk-*` menjalankan `.github/workflows/android.yml` (salinannya `android/resep/android.yml`): membangun APK, memeriksanya (`tools/periksa-apk.mjs`), lalu memainkannya di HP tiruan (`tools/uji-apk.mjs`). Semuanya sekitar 10 menit. Hasilnya lampiran `apk-uji` dan `uji-hp-tiruan` di tab Actions, disimpan 90 hari. Repo ini publik, jadi siapa pun yang masuk ke GitHub bisa mengunduhnya. Tidak ada kunci rahasia dan tidak ada rilis.
+
+Sesi Claude tidak bisa mengubah isi `.github/workflows/` dan tidak bisa mengunduh lampirannya; hasil uji dibaca dari log. Karena itu resepnya hanya memanggil `bangun.sh` dan `coba.sh`, yang bisa diubah seperti berkas lain.
 
 `android/kunci-uji.keystore` adalah kunci uji yang sengaja terbuka, supaya APK uji baru bisa menimpa yang lama tanpa menghapus progres. Jangan dipakai untuk rilis.
 
@@ -60,4 +62,6 @@ Aturan di bawah dibaca di halaman Google pada 2027-01-01. Periksa lagi sebelum m
 | Cadangan progres | Dimatikan (`allowBackup="false"`): simpanan cutscene jauh melewati batas cadangan Android |
 
 ## Yang hanya terlihat di HP
-Kelancaran, suara, getar, sentuhan dua jari, tombol dekat kamera depan, dan memori pada permainan panjang.
+Kelancaran, mutu suara, getar, sentuhan dua jari, dan memori pada permainan panjang. Di HP tiruan gambarnya hanya sekitar 3 fps karena tanpa kartu grafis, jadi angka itu tidak berarti apa-apa untuk HP sungguhan.
+
+Kamera di tengah tepi pendek tidak menindih tombol. Kamera di sudut bisa menindih tombol atau tulisan di pojok; putar HP ke arah mendatar yang lain.
