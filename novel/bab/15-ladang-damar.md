@@ -16,7 +16,7 @@ Lama sekali tidak ada apa-apa. Lalu Zainab berkata, tanpa menoleh, "Rumah saya d
 
 Jarinya menemukan gelang yang pertama. Gelang itu dari manik-manik plastik. Merah, putih, merah, putih, kuning karena merahnya habis.
 
-"Amina sembilan tahun. Ia yang membuat ini. Yusuf enam." Gelang yang kedua dari benang. "Ia tidak sabar, jadi kakaknya yang menyelesaikan. Setiap kali saya berangkat saya bilang hal yang sama kepada mereka. Kalau ada apa-apa, tunggu Ibu di bawah pohon mangga. Jangan pergi ke mana-mana. Ibu pasti datang ke situ."
+"Amina sembilan tahun. Ia yang membuat ini. Yusuf enam." Gelang yang kedua dari benang. "Ia tidak sabar, jadi kakaknya yang menyelesaikan. Setiap kali saya berangkat saya bilang hal yang sama kepada mereka. Kalau ada apa-apa, tunggu Mama di bawah pohon mangga. Jangan pergi ke mana-mana. Mama pasti datang ke situ."
 
 Ada angin. Ia berhenti cukup lama untuk membiarkannya lewat.
 
@@ -142,7 +142,7 @@ Di sampingnya tertulis, dengan huruf rapi yang ia ketik sendiri: *bersih, 100%.*
 
 Ia berdiri dengan tumit rapat. Ia mencoba memeriksa apa yang sebenarnya terjadi pada pukul dua belas lewat empat puluh satu, dengan jujur, seperti ia memeriksa senapan. Debu itu tersibak. Kotak bidik menutup di atas sebuah pasar. Di belakang pasar itu ada halaman. Di halaman itu ada pohon yang besar sekali, lebar, di bawah lapisan emas, dengan semua daunnya. Pohon mangga. Dan di bawahnya, di sisi yang teduh, dua titik. Yang satu agak lebih besar. Mereka duduk berdekatan.
 
-*Jangan pergi ke mana-mana. Ibu pasti datang ke situ.*
+*Jangan pergi ke mana-mana. Mama pasti datang ke situ.*
 
 Kapten Zainab ada di sektor utara. Ia salah satu sektor.
 

@@ -4,7 +4,9 @@ Ia sudah menggali selama dua hari.
 
 Ia mulai dengan sekop yang diambilnya dari bak sebuah truk hangus. Ketika gagangnya patah ia memakai yang sepotong. Di Kano angin yang membawa pasir itu punya nama, dan nama itu dipakainya sebagai tanda panggil, dan angin itu sekarang mengangkat kota ini sedikit demi sedikit dan menaburkannya ke rambutnya. Abu-abu, hitam. Langit di atasnya putih. Tidak ada satu pun benda di tempat ini yang punya warna.
 
-*Ibu, mereka sudah di rumah Hauwa.* Itu kata telepon yang terakhir. Garisnya jelek. Rumah adiknya di utara, di sebelah bengkel, pagar hijau. Maka sektor utara ia ambil sendiri, sebab ia tidak mau orang lain yang melakukannya. Waktu itu ada debu. Ia menghitung: ladang, jalan, bengkel. Ia menyebut nama mereka di dalam helm. Ia menekan tombol itu, dan ia yakin, ia *yakin*, bahwa ia sedang memberi istirahat kepada orang yang sudah mati.
+*Anak-anak sudah sama aku.* Itu kata telepon yang terakhir, suara Hauwa, adiknya, timbul tenggelam. Rumah Hauwa di utara, di sebelah bengkel, pagar hijau. Maka sektor utara ia ambil sendiri, sebab ia tidak mau orang lain yang melakukannya. Waktu itu ada debu. Ia menghitung: ladang, jalan, bengkel. Ia menyebut nama mereka di dalam helm. Ia menekan tombol itu, dan ia yakin, ia *yakin*, bahwa ia sedang memberi istirahat kepada orang yang sudah mati.
+
+Ke rumahnya sendiri ia tidak pergi. Untuk apa? Itu sektor empat. Hana tidak pernah meleset.
 
 Ia menemukan pagar itu kemarin sore. Ia menemukan sebuah engsel, dan selembar seng yang masih punya cat hijau seukuran kuku.
 
@@ -98,9 +100,9 @@ Lorong pasar. Ia kenal lorong ini. Kios Malam Sani. Tukang jahit yang selalu ber
 
 Kakinya berhenti.
 
-*Kalau ada sirene,* ia pernah berkata kepada Amina, sambil berjongkok supaya mata mereka sama tinggi, *kamu ambil Yusuf, dan kalian tunggu Mama di bawah pohon. Di mana pun kalian sedang berada. Jangan ke mana-mana. Mama pasti cari ke situ dulu.*
+*Kalau ada sirene,* ia selalu berkata kepada Amina, sambil berjongkok supaya mata mereka sama tinggi, *kamu ambil Yusuf, dan kalian tunggu Mama di bawah pohon mangga. Jangan pergi ke mana-mana. Mama pasti datang ke situ.*
 
-Ia tidak mencari ke situ dulu.
+Ia datang ke mana-mana kecuali ke situ.
 
 Mereka di rumah Hauwa, kata telepon. Rumah Hauwa di utara. Lalu sirene berbunyi, dan seorang anak berumur sembilan tahun yang mendengarkan dengan baik apa yang dikatakan ibunya menggandeng adiknya dan berjalan pulang, menyeberangi setengah kota, ke arah yang salah, karena ia sudah berjanji.
 
@@ -170,4 +172,4 @@ Di langit benang itu sudah dua.
 
 ---
 
-[← 31. Laut Banda](31-laut-banda.md) · [Daftar isi](../README.md)
+[← 31. Laut Banda](31-laut-banda.md) · [Daftar isi](../README.md) · [33. Suara Dunia →](33-suara-dunia.md)
