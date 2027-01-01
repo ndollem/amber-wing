@@ -90,19 +90,45 @@ Suara itu datang dari kolong. Sepasang sepatu kets keluar lebih dulu, lalu celem
 
 Bayu memandang pesawat itu. Setetes oli jatuh. Huruf J itu balik memandangnya dengan ekornya yang melengkung.
 
-Ada sesuatu yang lewat di kepalanya saat itu. Cepat sekali, seperti orang yang melintas di ujung gang. Ada tulisan lain, ada huruf lain. Lalu pengeras suara di tiang berteriak memanggil semua penerbang, dan apa pun itu tadi sudah tidak ada.
+Ada sesuatu yang lewat di kepalanya saat itu. Cepat sekali, seperti orang yang melintas di ujung gang. Ada tulisan lain, ada huruf lain. Lalu pengeras suara di tiang berdeham.
+
+"Kadet pindahan, melapor ke menara," kata pengeras suara itu. Suara perempuan, kering seperti kapur. "Tujuh menit yang lalu."
+
+"Nah, itu Mayor Wulan," kata perempuan itu. Ia sudah merebahkan diri lagi di atas papan beroda. "Jangan lari. Dia nggak suka orang lari. Tapi jangan jalan juga."
+
+Jadi Bayu menyeberangi lapangan dengan sesuatu di antara keduanya, dan apa pun yang tadi lewat di kepalanya sudah tidak ada waktu ia sampai di seberang.
+
+***
+
+Anak tangga menara itu empat puluh dua. Di atasnya, di ruangan yang semua dindingnya jendela, seorang perempuan berumur sekitar empat puluh berdiri memeluk papan catatan di dada seperti tameng. Tidak ada sehelai rambut pun di luar sanggulnya.
+
+Ia membaca surat dua baris itu. Ia membaliknya, untuk melihat apakah ada baris ketiga. Kemudian ia menatap topi Bayu, lama sekali, sampai kedua telinga topi itu rasanya ikut menghangat.
+
+Bayu menunggu kalimatnya. Ia hafal semua bentuk kalimat itu.
+
+"Di sini semua orang menuliskan nama sebelum terbang," kata Mayor Wulan. "Papannya di hanggar. Pesawatmu yang mana?"
+
+"Yang paling ujung, Mayor."
+
+Ada sesuatu yang bergerak di dekat mulutnya dan segera ditertibkan. "Sore ini ada lomba untuk senior. Kamu ikut. Saya ingin tahu kamu bisa apa." Ia mengembalikan surat itu. "Itu saja, Kadet."
+
+Tidak ada sepatah kata pun soal topi. Bayu turun empat puluh dua anak tangga sambil menunggu dipanggil kembali, dan tidak dipanggil.
+
+Papan di dinding hanggar itu sudah penuh. Ia menyusurinya dengan jari sampai menemukan tiga nama yang cocok dengan tiga wajah tadi. Raka, tanda panggil Elang, nama belakang yang juga tertulis di papan peresmian di pintu gerbang, di bawah kata *Marsekal*. Itu pasti si syal merah. Gilang, yang di samping namanya menggambar jempol. Togar, yang hurufnya besar-besar dan rapat, seperti orang yang takut memakan tempat. Di bawahnya masih ada satu garis kosong. Kapurnya tinggal seujung kuku. Ia menulis *Bayu*, lalu, sesudah berpikir, tidak menulis apa-apa di kolom tanda panggil. Toh nanti ada yang mengisikan.
+
+Ketika ia kembali ke ujung apron, tasnya sudah dipindahkan ke tempat teduh dan ban yang kempis itu sudah setengah tidak kempis. Papan beroda itu kosong. Ia memanjat ke kokpit, dan kursinya menerima dia dengan bunyi *kriet* yang panjang. Di dalam sana bau kulit tua, debu hangat, dan sedikit jeruk. Entah kenapa jeruk.
+
+Di balik kaca, tiga jet abu-abu sudah bergerak ke landasan. Bayu menarik sabuk, menunggu sampai tangannya tenang, dan memutar kunci.
+
+Pipit menyala pada percobaan keempat.
 
 ***
 
 "Dengar baik-baik," kata Mayor Wulan di radio. "Delapan gerbang, satu putaran. Yang pulang paling akhir mencuci semua pesawat, dan saya tidak mau dengar alasan."
 
-Bayu hanya sempat melihatnya sebentar di menara: perempuan berumur sekitar empat puluh dengan sanggul yang tidak punya sehelai rambut pun di luar tempatnya, memeluk papan catatan di dada seperti tameng. Ia menerima Bayu dengan membaca surat dua baris itu, membaliknya untuk melihat apakah ada baris ketiga, lalu menatap topinya lama sekali. Ia tidak menyuruhnya melepas topi itu. Itu sudah lebih baik daripada kebanyakan orang.
+"Siap, Mayor!" kata empat suara. Suara Bayu yang paling pelan.
 
-"Siap, Mayor!" kata empat suara.
-
-Suara Bayu yang paling pelan. Baru saja, di papan di dinding hanggar, ia menemukan nama-nama suara yang lain. Raka, si syal merah, tanda panggil Elang, nama belakang yang juga tertulis di papan peresmian di pintu gerbang, di bawah kata *Marsekal*. Gilang, si topi terbalik. Togar, si lemari.
-
-Di ujung landasan Pipit bergetar. Bukan getaran mesin yang siap. Lebih seperti anjing basah. Jarum-jarum di panel menggigil bersama-sama, kecuali satu, yang dari tadi menunjuk ke angka nol dan tampaknya sudah menetap di sana. Bau di kokpit itu bau kulit tua, debu hangat, dan sedikit jeruk. Entah kenapa jeruk.
+Di garis start Pipit bergetar. Bukan getaran mesin yang siap. Lebih seperti anjing basah. Jarum-jarum di panel menggigil bersama-sama, kecuali satu, yang dari tadi menunjuk ke angka nol dan tampaknya sudah menetap di sana.
 
 Lampu hijau.
 
@@ -142,9 +168,13 @@ Pesawat tua itu mengerang dari hidung sampai ekor. Kemudian ia berbelok. Ia berb
 
 "Tentu saja enak. Siapa dulu montirnya."
 
-Gerbang tiga. Ekor Togar mulai kelihatan. Gerbang empat, dan di jalur lurus sesudahnya ekor itu menjauh lagi, menyebalkan, seolah ditarik tali.
+Gerbang tiga berdiri di tengah kampung nelayan yang rumahnya di atas tiang. Bayu melewatinya serendah atap. Jemuran berkibar; seorang anak kecil di tangga melambaikan seluruh lengannya, lalu, waktu melihat tambalan-tambalan itu, berhenti dan memanggil ibunya. Di depan sana sebuah titik abu-abu sudah bukan titik lagi. Ekor Togar. Si lemari itu terbang seperti orang besar berjalan di toko barang pecah belah, hati-hati di setiap belokan, dan setiap kali ia berhati-hati Pipit mendekat satu badan.
 
-"Ada tombol di sebelah kanan, di bawah penutup kuning," kata Sekar. Bayu belum tahu namanya, tetapi begitulah suara itu nanti akan disebut. "Pendorong cadangan. Coba tahan. Tapi jangan lama-lama, aku nggak jamin baut-bautnya!"
+Gerbang empat ada di balik sebuah karang yang runcing. Bayu memotong begitu rapat sampai ada buih di rodanya. Sekarang ia bisa membaca nomor di sayap Togar.
+
+Lalu karang itu habis, dan di depan mereka terbentang jalur yang lurus, panjang, tanpa apa-apa. Togar membuka mesinnya. Nomor itu mengecil menjadi titik kembali, menyebalkan, seolah ditarik tali.
+
+"Ada tombol di sebelah kanan, di bawah penutup kuning," kata suara radio itu. "Pendorong cadangan. Coba tahan. Tapi jangan lama-lama, aku nggak jamin baut-bautnya!"
 
 "Nggak jamin gimana?"
 
@@ -192,9 +222,11 @@ Ia keluar dari celah itu seperti biji yang disemprotkan. Gerbang keenam ada tepa
 
 "Ha!" kata radio bengkel.
 
-Tentu saja itu tidak bertahan. Raka lewat di jalur lurus sesudah gerbang tujuh, tanpa bicara, tanpa goyang sayap. Tetapi waktu lewat, ia menoleh. Bayu melihat helm itu berputar dan tetap mengarah kepadanya selama mungkin dua detik, lama sekali untuk jet secepat itu. Togar menyusul di tikungan terakhir, dan di radio ia berkata "permisi", sungguh-sungguh.
+Selama satu gerbang penuh, dari yang keenam sampai yang ketujuh, Bayu memimpin. Tidak ada ekor di depannya dan tidak ada asap. Hanya laut, dan angin yang masuk lewat celah kaca dan menggerakkan telinga topinya. Ia belum pernah berada di depan apa pun. Ia mendapati dirinya melihat ke kaca spion berkali-kali, bukan karena takut disusul, tetapi untuk memastikan bahwa itu sungguh terjadi.
 
-Gilang yang keempat, mesinnya melolong, dan dua perahu nelayan dengan bendera sudah kelihatan. Garis akhir. Salah seorang nelayan berdiri melambaikan topi capingnya, mengira ini semacam pawai. Gilang ada di ekornya. Di sampingnya. Hidung jet itu maju, selengan, dua lengan.
+Tentu saja itu tidak bertahan. Sesudah gerbang tujuh jalurnya lurus lagi, dan Raka lewat tanpa bicara, tanpa goyang sayap. Tetapi waktu lewat, ia menoleh. Bayu melihat helm itu berputar dan tetap mengarah kepadanya selama mungkin dua detik, lama sekali untuk jet secepat itu. Togar menyusul di tikungan terakhir, dan di radio ia berkata "permisi", sungguh-sungguh.
+
+Gerbang delapan. Tiang kuningnya lewat. Sesudah itu tinggal dua perahu nelayan dengan bendera, dan di belakang Pipit sebuah mesin melolong seperti orang yang merasa dihina. Salah seorang nelayan berdiri melambaikan topi capingnya, mengira ini semacam pawai. Gilang ada di ekornya. Di sampingnya. Hidung jet itu maju, selengan, dua lengan.
 
 Bayu membuka penutup kuning.
 
@@ -202,19 +234,37 @@ Bayu membuka penutup kuning.
 
 Ia menekannya, sekejap saja, seperti mencubit. Pipit melompat. Satu baut lagi pergi menempuh hidupnya sendiri. Dua perahu itu lewat di bawah sayapnya, dan sayapnya lewat lebih dulu, selebar kira-kira sebuah huruf.
 
-Lalu mesinnya batuk.
+Bukan yang terakhir.
+
+Ia belum sempat merasakan kalimat itu sampai ke ujungnya ketika mesin di belakangnya batuk.
+
+Sekali. Lalu suara itu turun menjadi desis panjang, seperti ceret yang diangkat dari kompor, dan tidak ada apa-apa lagi. Di depan, tiga garis putih sudah berbelok ke arah pulau. Di bawah, air.
+
+"Jangan di sini, ya," kata Bayu kepada Pipit. Suaranya sopan sekali. "Kalau bisa, di darat."
+
+Ia menurunkan hidungnya sedikit, cukup supaya angin memutar turbin itu kembali. Satu hitungan. Dua. Ombak sudah punya bentuk sendiri-sendiri waktu sesuatu di dalam sana tersedak, lalu menyala.
+
+Itu terjadi dua kali sebelum landasan kelihatan. Di antaranya ia melayang, pelan dan serendah burung bangau, dengan kedua tangan di tuas dan mata di jarum bahan bakar, dan sama sekali lupa bahwa tadi ada lomba.
 
 ***
 
-Aturannya ternyata bukan yang *finis* paling akhir. Mayor Wulan mengatakannya dengan jelas sekali, dan empat orang mendengarnya: yang *pulang* paling akhir.
+Aturannya ternyata bukan yang *finis* paling akhir. Mayor Wulan mengatakannya dengan jelas, dan empat orang mendengarnya: yang *pulang* paling akhir.
 
-Apinya padam dua kali di perjalanan pulang. Tiap kali, suara mesin itu turun menjadi desis panjang, dan Bayu harus menukik sedikit supaya angin memutar turbinnya lagi, lalu membujuknya menyala. Selebihnya ia melayang, pelan dan serendah burung bangau. Waktu roda yang kempis itu akhirnya menyentuh landasan, tiga jet abu-abu sudah berjajar, kokpitnya kosong, dan Gilang sedang memukul-mukul panelnya sendiri di depan siapa saja yang mau mendengar.
+Waktu ban yang kempis itu menyentuh landasan, tiga jet abu-abu sudah berjajar dengan kokpit kosong. Gilang sedang memukul-mukul panelnya sendiri di depan siapa saja yang mau mendengar.
 
 "Itu tadi mesinku batuk, ya! Sumpah, kalau nggak batuk, aku menang jauh." Ia melihat Bayu turun. Wajahnya berpikir, dan kemudian menjadi cerah. "Embernya ada di belakang hanggar, Karam. Punyaku tolong yang bersih, besok mau difoto."
 
-Jadi ia mencuci. Empat jet, lalu enam lagi yang tidak ikut lomba, karena *semua pesawat* rupanya berarti semua pesawat. Waktu ia selesai matahari sudah rendah dan punggungnya seperti milik orang lain. Ia mencuci Pipit paling akhir. Ia melakukannya pelan-pelan, menyusuri tambalannya satu per satu, dan waktu sampai di ekor ia memeras kainnya lebih dulu, supaya catnya tidak ikut luntur.
+Ada yang tertawa. Raka tidak. Ia sudah setengah jalan menuju asrama dengan helm di ketiak, dan ia menoleh satu kali, bukan kepada Bayu, melainkan ke celah di antara dua pulau di kejauhan, seperti orang yang mengukur sesuatu dengan matanya.
 
-Sekarang ia duduk di sayapnya, kakinya berayun, ember kosong di sampingnya. Lapangan sepi. Dari kantin terdengar tawa. Di bawahnya mesin yang masih hangat berbunyi tik, tik, tik, seperti sesuatu yang sedang menenangkan diri.
+Jadi Bayu mencuci.
+
+Ia mulai dari tiga jet yang ikut lomba. Lalu enam lagi yang tidak, karena *semua pesawat* rupanya berarti semua pesawat. Air di ember menjadi abu-abu, ia menggantinya, air itu menjadi abu-abu lagi. Pada jet yang keempat para penonton bosan dan pergi. Pada jet yang keenam lonceng kantin berbunyi. Bau nasi goreng menyeberangi lapangan, berhenti sebentar di dekatnya, lalu terus. Ia memindahkan tangganya. Sayap kiri, sayap kanan, perut. Di permukaan yang basah itu langit terpantul, jingga, dan di tengah langit itu kepala dengan dua telinga yang terkulai, menggosok mukanya sendiri.
+
+Ia tidak keberatan, sebetulnya. Mencuci itu jelas. Ada yang kotor, lalu tidak. Yang tidak ia sukai ialah berapa kali ia menoleh ke arah kantin.
+
+Pipit ia kerjakan paling akhir. Ia melakukannya pelan-pelan, menyusuri tambalannya satu per satu, dan waktu sampai di ekor ia memeras kainnya lebih dulu supaya catnya tidak ikut luntur. Sesudah itu tidak ada lagi yang bisa dicuci. Punggungnya seperti milik orang lain. Ia seharusnya pergi makan. Ia melihat ke jendela-jendela yang terang di seberang lapangan, membayangkan pintu itu terbuka dan semua kepala menoleh, dan naik ke sayap.
+
+Ia duduk di sana dengan kaki berayun dan ember kosong di sampingnya. Dari kantin terdengar tawa. Di bawahnya mesin yang masih hangat berbunyi tik, tik, tik, seperti sesuatu yang sedang menenangkan diri.
 
 Seseorang muncul dari balik ekor membawa dua gelas teh, lalu berhenti berjalan.
 
@@ -262,9 +312,13 @@ Tehnya terlalu manis dan panasnya sampai ke perut. Mereka meminumnya menghadap l
 
 "Nggak ada terusannya," kata Bayu.
 
+Sekar mengangguk, seolah itu jawaban yang lengkap. Ia bersandar pada kedua tangannya. Sesudah beberapa lama ia mulai bersenandung juga, sumbang, dua baris itu, dan berhenti di tempat yang benar.
+
+Cahaya merayap turun dari sayap, lalu dari roda, lalu dari aspal. Di tepi pulau ombak datang, melihat-lihat, dan pergi lagi.
+
 ***
 
-Dari tempat yang sangat jauh, dua orang di atas sebuah sayap hampir tidak kelihatan.
+Dari tempat yang sangat jauh, dari arah laut, dua orang di atas sebuah sayap hampir tidak kelihatan.
 
 Yang kelihatan adalah pulau-pulau merah di laut yang menyala. Yang kelihatan adalah satu butir panas kecil yang tidak sama dengan semua yang lain di sekitarnya, yang berdengung dengan nada yang pernah dikenal. Sudah lama nada itu tidak terdengar sedekat ini dengan air.
 

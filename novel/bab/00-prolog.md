@@ -84,6 +84,8 @@ Kapal itu lalu melakukan sesuatu yang tidak pernah dilakukan lantai mana pun: ia
 
 Di atas pintu dapur yang sudah menjadi lantai, radio itu masih bernyanyi.
 
+Mereka meluncur. Papan-papan itu licin oleh minyak lampu dan oleh jeruk, ternyata memang jeruk, puluhan, berguling bersama mereka dalam gelap. Ibu tidak menjerit. Ia memutar badannya sendiri supaya punggungnya yang lebih dulu sampai ke air.
+
 ***
 
 Di dalam air tidak ada suara.

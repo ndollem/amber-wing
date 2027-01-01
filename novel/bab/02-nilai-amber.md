@@ -2,7 +2,9 @@
 
 Togar tidak suka bayangannya sendiri. Bayangan itu selalu lebih dulu sampai daripada dia, dan selalu lebih besar.
 
-Malam itu lampu neon di hanggar senjata berkedip, dan bayangannya muncul, hilang, muncul di dinding seng. Di sebelahnya ada bayangan lain, kurus, bertopi terbalik, sedang menarik sesuatu yang panjang dari rak.
+Besok ada ujian tembak, ujian yang pertama sejak anak pindahan itu datang empat minggu lalu. Semua orang di asrama tidur lebih awal. Togar juga sudah tidur, sampai ada yang menarik jempol kakinya. "Ikut sebentar," bisik Gilang, dan Togar, yang belum pernah bertanya *ke mana* kepada Gilang, mencari sandalnya.
+
+Sekarang ia tahu ke mana. Lampu neon di hanggar senjata berkedip, dan bayangannya muncul, hilang, muncul di dinding seng. Di sebelahnya ada bayangan lain, kurus, bertopi terbalik, sedang menarik sesuatu yang panjang dari rak.
 
 "Ambil dua saja, jangan semua," bisik Gilang. Napasnya pendek-pendek, karena benda itu berat. "Biar kelihatannya dia yang salah hitung."
 
@@ -16,7 +18,7 @@ Ia menaikkan misil latihan itu ke bahunya dan berjalan keluar. Langkahnya ringan
 
 Ada dua lubang kosong di rak. Togar memandanginya.
 
-Sudah empat minggu anak itu di sini. Sudah empat minggu mereka menaruh garam di tehnya, menjahit lengan bajunya, menulis *AWAS TENGGELAM* di pintu lokernya. Karam tidak pernah mengadu. Ia meminum teh itu sampai habis dengan muka lurus lalu berkata, "Kurang sedikit," dan hal itu membuat Gilang semakin bersemangat. Minggu lalu, waktu Togar menjatuhkan seluruh nampan di kantin dan semua orang bersorak, ada satu orang yang berjongkok memunguti sendok. Topinya yang aneh itu hampir masuk ke sup.
+Rak itu rak Pipit. Sudah empat minggu mereka menaruh garam di tehnya, menjahit lengan bajunya, menulis *AWAS TENGGELAM* di pintu lokernya. Karam tidak pernah mengadu. Ia meminum teh itu sampai habis dengan muka lurus lalu berkata, "Kurang sedikit," dan hal itu membuat Gilang semakin bersemangat. Minggu lalu, waktu Togar menjatuhkan seluruh nampan di kantin dan semua orang bersorak, ada satu orang yang berjongkok memunguti sendok. Topinya yang aneh itu hampir masuk ke sup.
 
 "Gar!" bisik Gilang dari luar. "Yang satu lagi, dong! Masa aku sendiri?"
 
@@ -28,7 +30,9 @@ Lalu ia mematikan lampu, dan bayangannya akhirnya pergi.
 
 Enam lampu kecil di panel, satu untuk tiap misil. Empat menyala.
 
-Bayu mengetuk yang kelima. Ia mengetuk yang keenam. Kadang-kadang Pipit memang begitu; ada hal-hal di kokpit ini yang baru mau bekerja sesudah diajak bicara. "Ayo," katanya. "Tadi pagi kalian masih ada. Aku yang menghitung."
+Bayu baru melihatnya waktu ia sudah di udara. Pagi itu kabut turun sampai ke jendela, ujian dimajukan setengah jam, dan semua orang berlari ke pesawatnya sambil mengunyah. Ia mendapat giliran paling akhir. Ia sempat memeriksa ban, oli, dan kabel yang suka copot itu. Ia tidak memeriksa rak misil, karena rak misil sudah ia periksa kemarin sore.
+
+Ia mengetuk yang kelima. Ia mengetuk yang keenam. Kadang-kadang Pipit memang begitu; ada hal-hal di kokpit ini yang baru mau bekerja sesudah diajak bicara. "Ayo," katanya. "Kemarin sore kalian masih ada. Aku yang menghitung."
 
 Lampu-lampu itu tetap gelap.
 
@@ -52,7 +56,7 @@ Tinggal tiga misil. Tinggal empat sasaran. Ia sudah menghitungnya dua belas kali
 
 Ia naik, miring, mengelus. Bayangan Pipit meluncur di pasir jauh di bawah seperti ikan. Menara kedua roboh ke samping dengan anggun. Tinggal dua misil dan tiga sasaran, dan sekarang tidak ada lagi alasan untuk menutup mulut.
 
-"Mayor, mohon izin. Misil saya kurang dua. Padahal tadi pagi saya hitung lengkap."
+"Mayor, mohon izin. Misil saya kurang dua. Padahal kemarin sore saya hitung lengkap."
 
 Kertas itu berhenti dibalik.
 
@@ -108,13 +112,17 @@ Radio sunyi cukup lama. Bayu mendengarkan hujan pasir di sayapnya.
 
 "Lima sasaran. Habis semua." Bunyi map ditutup. "Tapi nilaimu tetap amber."
 
+Bayu terbang pulang lewat garis pantai. Di bawah, orang-orang di tribun sudah berdiri lagi dan menunjuk-nunjuk, menepuki pasir dari baju satu sama lain. Ada yang melambai kepadanya. Ia menoleh ke belakang untuk memastikan tidak ada pesawat lain.
+
+*Tetap amber.* Ia membawa dua kata itu sepanjang hari. Ia membawanya waktu mendarat, waktu Sekar memeluk moncong Pipit dan menghitung camar yang kembali, waktu sore orang-orang menepuk punggungnya di koridor dengan ragu-ragu, seperti menepuk kompor yang mungkin masih panas. Pada jam makan malam, ketika semua orang pergi ke kantin, ia membawanya ke aula.
+
 ***
 
 Papan nilai itu memenuhi satu dinding aula, setinggi dua orang. Dua puluh satu nama, dua puluh satu lampu. Waktu matahari turun, aula itu kosong dan gelap, dan lampu-lampu itulah yang menerangi lantai. Dua puluh yang hijau, berbaris lurus.
 
 Lalu satu yang amber, di paling bawah. Nama di sebelahnya ditulis dengan spidol karena pelatnya belum jadi.
 
-Bayu sudah berdiri di depannya sejak jam makan malam dimulai. Ada hijau yang bahkan meleset satu. Ada hijau yang lupa menutup roda. Ia bukan marah. Ia cuma ingin tahu apa yang ia baca salah. Minggu pertama amber, mungkin karena ia baru. Minggu kedua amber. Minggu ketiga ia mengira lampunya rusak dan minta izin memeriksa bohlamnya.
+Bayu berdiri di depannya. Ada hijau yang bahkan meleset satu. Ada hijau yang lupa menutup roda. Ia bukan marah. Ia cuma ingin tahu apa yang ia baca salah. Minggu pertama amber, mungkin karena ia baru. Minggu kedua amber. Minggu ketiga ia mengira lampunya rusak dan minta izin memeriksa bohlamnya.
 
 Langkah sepatu bergema. Mayor Wulan lewat, map di dada, menuju pintu keluar. Ia tidak memakai topi.
 
@@ -130,11 +138,13 @@ Entah apa yang terlihat di mulut Bayu, karena ia menambahkan, lebih cepat, "Itu 
 
 "Siap."
 
-"Soal misilmu. Saya sudah tahu siapa. Anak-anak itu akan mengecat ulang seluruh tribun." Ia berjalan lagi. Di pintu ia menoleh setengah. "Burung-burung itu ide yang baik. Istirahat sana."
+"Soal misilmu. Saya sudah tahu siapa. Anak-anak itu akan mengecat ulang seluruh tribun. Malam ini juga." Ia berjalan lagi. Di pintu ia menoleh setengah. "Burung-burung itu ide yang baik. Istirahat sana."
 
 Pintu itu menutup. Bayu melihat lagi ke lampunya.
 
 *Saya belum tahu kamu ini apa.* Sama, Mayor, pikirnya. Kalau nanti ketemu jawabannya, tolong kasih tahu saya.
+
+Perutnya berbunyi. Kantin pasti sudah tutup. Ia pergi mencari air panas.
 
 ***
 
@@ -181,6 +191,10 @@ Ia menyeberangi ruangan, mengulurkan tangan ke atas, dan Gilang meletakkan foto 
 Lalu ia mengambil handuknya dan pergi.
 
 Orang-orang mulai bicara lagi, dengan suara biasa, tentang hal-hal biasa. Gilang turun dari bangku. Waktu lewat ia kelihatannya mau mengatakan sesuatu, dan kelihatannya tidak menemukan apa-apa, dan akhirnya ia menggaruk telinganya yang lebar dan berlalu.
+
+Yang duduk paling dekat tidak ikut bicara. Togar sudah ada di ujung bangku itu sejak tadi, dengan cat putih sampai ke siku, memandangi lantai di antara kakinya. Sarung tangan kiri Bayu terjatuh di sana waktu semua orang berdesakan. Ia memungutnya. Ia mengibaskan debunya, meluruskan kelima jarinya satu per satu, dan meletakkannya di samping Bayu dengan dua tangan, seperti benda yang bisa pecah. Mulutnya membuka. Ada satu kalimat di sana, yang besar; Bayu hampir bisa melihatnya.
+
+Lalu Gilang memanggilnya dari pintu, dan Togar mengangguk kepada sarung tangan itu, dan pergi.
 
 Bayu mengelap foto itu dengan lengan baju. Ada sidik jari di atas noda. Ia menghapusnya dengan hati-hati, memasukkan foto itu ke saku dada, lalu menekannya dua kali.
 
