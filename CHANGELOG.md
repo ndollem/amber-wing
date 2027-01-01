@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Antrean gambar CX
+- Enam belas gambar novel bergaya cetak retro masuk antrean dalam empat pekerjaan (`novel-gambar-1` sampai `novel-gambar-4`): sampul belakang dan 15 gambar halaman.
 - Sampul novel dalam tiga gaya masuk antrean untuk dibandingkan (`novel-cover-v3`): poster film animasi, poster cetak retro, dan piksel sinematik.
 - Potongan teknis Pipit untuk novel masuk antrean (`novel-pipit-potongan`, satu lukisan dua halaman), sesudah sampul.
 - Sampul depan novel (`novel-cover`) ditutup sebelum dikerjakan: gayanya diganti menjadi lebih epik dan dramatis. Penggantinya `novel-cover-v2`, lukisan sinematik, bukan pixel art.
