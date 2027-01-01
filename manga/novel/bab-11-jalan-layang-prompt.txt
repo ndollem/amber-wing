@@ -1,0 +1,42 @@
+Novel Amber Wing, gambar satu halaman penuh untuk BAB 11. Bayu berteriak ke kota yang diam, Togar duduk di sebelahnya.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/novel/bab-11-jalan-layang.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+UKURAN: tegak 2:3, 1024x1536, mutu tertinggi yang ada. Kalau alatnya bisa membuat tepat 2048x3072 ASLI, pakai itu (satu piksel seni menjadi 4x4) dan sebutkan. Jangan memperbesar, mengecilkan, atau memotong sendiri.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-2/2.1/halaman-lentera.png : GAYA GAMBAR dan warna kota yang terbungkus damar. Panel dan orang di dalamnya tidak dipakai.
+- manga/acuan/damar-dari-game.png : DAMAR: bentuk dan tebal lapisan emasnya di atas gedung.
+- manga/desain/bayu.png : BAYU, terutama gambar tampak belakangnya.
+- manga/desain/togar.png : TOGAR.
+- manga/desain/gilang.png : hanya TOPI MERAH TUANYA yang dipakai terbalik. Gilang tidak dipakai.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp square pixels, every art pixel exactly 2 by 2 image pixels, all on ONE even grid over the whole picture, hard edges, no blur, no soft gradients, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines of normal thickness, warm hand-drawn faces with natural proportions. Never photo-like, never 3D-looking.
+PAGE: ONE single upright picture that fills the whole image to all four edges, 2:3, 1024x1536. Not a manga page: no panels, no borders, no gutters, no frame, no cream margin. No lettering, no numbers, no signs, no logo, no signature, no speech bubbles.
+PRINT: the picture is printed as a full book page and its edges are cut. The outer 50 pixels at the top and bottom and the outer 25 pixels at the sides will be lost: only calm background goes there. Keep every face, every hand and every object named here at least 140 pixels away from the LEFT edge, 100 from the RIGHT edge and 140 from the top and bottom edge.
+BLACK AND WHITE: the picture must also work printed in grey: the people stand out from what is behind them by LIGHT against DARK, not only by colour.
+LIGHT: a warm hazy afternoon. The sky is pale amber from edge to edge, no blue. The city ahead is the brightest thing in the picture; the two friends are darker shapes in front of it with a thin golden edge.
+HANDS: LEFT and RIGHT always mean the person's OWN hand. A person who faces us has the own RIGHT hand on the LEFT side of the picture. Seen from behind, the own LEFT hand is on the LEFT side of the picture. Every hand has four fingers and one thumb, the thumb on the correct side, whole fingers and a straight wrist that runs into its own forearm.
+BODIES: natural proportions. An adult's head is one seventh to one eighth of the body height; a hand is as long as the face from chin to hairline. Exactly the people named here, nobody else.
+MOUTHS: never one closed line curved like a U.
+CLOTH: plain everyday cloth. No batik, no traditional ornament, no printed pattern.
+
+THE SCENE: two friends on the broken end of an unfinished-looking flyover. The road simply stops. In front of them lies a whole city that fell asleep under amber. One of them shouts to a friend who cannot answer. Sad, a little silly, and tender. Camera behind them, a little to the LEFT and a little higher than Bayu's head, looking over their shoulders, no tilt.
+
+FOREGROUND, lower 45 percent: the grey concrete road with worn white line, its end broken off in a rough edge with two bent steel rods; across the end a low concrete parapet, as high as Bayu's belt, cracked. Dry leaves of dark red colour on the road.
+
+BAYU, a little LEFT of the middle, standing, seen from behind in three-quarter view, from the knees up, about 620 pixels tall. His whole body leans forward over the parapet, chest out, cap tipped back by the shout. His head is turned a little to the RIGHT so that we see his cheek, the edge of one goggle glass and his mouth, WIDE OPEN in a loud shout. His LEFT hand (LEFT side of the picture) and his RIGHT hand, both whole and bare, grip the top of the parapet, four fingers over the edge, thumbs on our side. Around his LEFT wrist a dark red cloth strip is tied, its two torn ends blowing to the LEFT. Clothes exactly as on his sheet: patched dark red-brown leather flying cap with two hanging fleece-lined ear flaps and buckle straps, old round brass goggles over his eyes, messy dark hair sticking out under the cap; violet patched flight uniform, amber band on his LEFT upper arm (LEFT side of the picture, because we see him from behind), brown belt. No scarf, no grey box at the ear. His eyes are NEVER visible, not even as a shadow behind the glass; his feeling shows in mouth, chin, shoulders and hands. Clean skin, no stubble. Slim, twenty years old.
+
+TOGAR, RIGHT of him, very big and broad, twice as wide as Bayu, sits on the road with his back half turned to us and his RIGHT shoulder leaning against the end post of the parapet; his knees are drawn up. We see his broad back, his kind round face in profile looking to the LEFT, up at Bayu; lips pressed together, eyebrows raised in the middle, moved. Short curly dark hair, violet uniform as on his sheet. On his head, much too small and a little crooked, GILANG'S CAP: a dark red baseball cap worn BACKWARDS, the peak points to the back. His LEFT hand, whole hand, holds half of a chocolate-filled bread roll on his knee, one bite missing. His RIGHT hand rests on the ground beside him, palm down.
+ON THE PARAPET between the two, clearly visible in front of the bright city: the OTHER HALF of the bread roll, lying on a small piece of paper. Nobody touches it: it is for the friend out there.
+
+THE SLEEPING CITY, upper half under the sky: a big Southeast Asian city, apartment blocks, low tiled roofs, a water tower, a street with buses and small cars, everything standing still inside ONE smooth layer of clear honey-gold amber like thick glass, soft light inside it, windows reflecting. Nothing is broken, nothing burns, no smoke. The amber ends in a knee-high rounded edge at the foot of the flyover. In the middle distance, a little RIGHT of Bayu's head, one tall apartment building painted BLUE, seen through the gold, with balconies. In front of it, at about the twelfth floor, one single tiny bright sparkle, only a few pixels, like sun on glass. Do NOT draw an aircraft there, only that sparkle.
+No people in the city, no glowing ring, no ships, no glass figures. Above the roofs the sky stays empty and calm.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: Bayu dari belakang dengan mulut terbuka lebar; kain merah di pergelangan KIRI (kiri gambar); Togar besar, duduk, memakai topi merah tua terbalik yang kekecilan; separuh roti di tangan KIRI Togar dan separuh lagi sendirian di atas pagar beton; gedung biru di dalam damar dengan satu kilat kecil, tanpa pesawat.
+Ulangi SATU kali saja, dan hanya kalau salah satu hal di atas salah, ada tangan yang jumlah jarinya salah atau kiri dan kanannya tertukar, ada tulisan, atau seseorang tidak sama dengan lembarnya. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/novel/bab-11-jalan-layang.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

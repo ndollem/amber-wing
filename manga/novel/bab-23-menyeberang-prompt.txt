@@ -1,0 +1,38 @@
+Novel Amber Wing, gambar satu halaman penuh untuk BAB 23. Dua orang di pesawat latih tua, malam, dan laut yang menyala di bawah mereka.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/novel/bab-23-menyeberang.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+UKURAN: tegak 2:3, 1024x1536, mutu tertinggi yang ada. Kalau alatnya bisa membuat tepat 2048x3072 ASLI, pakai itu (satu piksel seni menjadi 4x4) dan sebutkan. Jangan memperbesar, mengecilkan, atau memotong sendiri.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-4/4.5/halaman-dekat-2-gabungan.png : GAYA GAMBAR, kaca kokpit tua dengan bingkai berkarat, cat loreng yang mengelupas, dan baju koki Sekar. Panelnya tidak dipakai.
+- manga/desain/bayu.png : BAYU.
+- manga/desain/sekar.png : SEKAR: wajah, rambut, dan kacamatanya.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp square pixels, every art pixel exactly 2 by 2 image pixels, all on ONE even grid over the whole picture, hard edges, no blur, no soft gradients, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines of normal thickness, warm hand-drawn faces with natural proportions. Never photo-like, never 3D-looking.
+PAGE: ONE single upright picture that fills the whole image to all four edges, 2:3, 1024x1536. Not a manga page: no panels, no borders, no gutters, no frame, no cream margin. No lettering, no numbers, no signs, no logo, no signature, no speech bubbles.
+PRINT: the picture is printed as a full book page and its edges are cut. The outer 50 pixels at the top and bottom and the outer 25 pixels at the sides will be lost: only calm background goes there. Keep every face, every hand and every object named here at least 140 pixels away from the LEFT edge, 100 from the RIGHT edge and 140 from the top and bottom edge.
+BLACK AND WHITE: the picture must also work printed in grey: the people stand out from what is behind them by LIGHT against DARK, not only by colour.
+LIGHT: a clear night. Everything is dark violet and navy; the strongest light comes from FAR BELOW, out of the sea: soft, tea-coloured, golden. It draws a thin golden edge on everything from underneath: chins, gloves, ear flaps, the lower frame of the canopy.
+HANDS: LEFT and RIGHT always mean the person's OWN hand. A person who faces us has the own RIGHT hand on the LEFT side of the picture. Seen from behind, the own LEFT hand is on the LEFT side of the picture. Every hand has four fingers and one thumb, the thumb on the correct side, whole fingers and a straight wrist that runs into its own forearm.
+BODIES: natural proportions. An adult's head is one seventh to one eighth of the body height; a hand is as long as the face from chin to hairline. Exactly the people named here, nobody else.
+MOUTHS: never one closed line curved like a U.
+CLOTH: plain everyday cloth. No batik, no traditional ornament, no printed pattern.
+
+THE SCENE: an old small two-seat trainer crosses an endless ocean at night. Deep under the water something as big as a village glows and travels along with it. Two friends look down at it and discover that they are not afraid. Wonder, silence, warmth.
+Camera in the air beside the aeroplane, on its LEFT side, higher than it, looking steeply down: so we see both people from the front side and above, and behind and below them only the sea.
+
+THE AEROPLANE fills only the UPPER part of the picture (y 180 to y 720) and is cut off by both side edges: we see only its middle: one long old canopy of two clear bubbles with scratched glass and riveted frames, a strip of the round body below it with peeling brown, green and dull red camouflage paint and bare metal spots, and the beginning of the LEFT wing that points toward us and ends at the lower part of this area. It flies to the LEFT: the front seat is on the LEFT side of the picture. No propeller, no flame, no weapons, no markings, no numbers.
+IN THE FRONT SEAT (LEFT): BAYU, from the chest up, turned a little toward us, his head bent down to look at the sea through the side glass. Lips a little open, quiet. His LEFT hand, whole hand in a thin brown leather glove, holds the control stick in front of him with only two fingers and the thumb; around that LEFT wrist a dark red cloth strip is knotted. His RIGHT hand is not visible. He wears patched dark red-brown leather flying cap with two hanging fleece-lined ear flaps and buckle straps, old round brass goggles over his eyes, messy dark hair sticking out under the cap, violet patched uniform, amber band on his LEFT upper arm (toward us), a small golden eagle-wing badge on the LEFT side of his chest. His eyes are NEVER visible, not even as a shadow behind the glass; his feeling shows in mouth, chin, shoulders and hands. Clean skin, no stubble. Slim, twenty years old. In his two goggle glasses one small golden patch each.
+IN THE REAR SEAT (RIGHT): SEKAR, from the chest up. She has pressed her forehead and the tip of her nose against the side glass and looks straight down, eyes very wide behind her round glasses, which sit crooked; mouth open in a small "oh"; a little patch of breath on the glass below her lips. Big dark high ponytail with a green tie, loose strands, oil smudge on the cheek, a red screwdriver behind her RIGHT ear. She wears a white cook's jacket, too big for her, sleeves rolled up, over her violet shirt; no cook's hat. Her LEFT hand, whole hand, lies flat against the glass beside her face, palm toward us, fingers spread. Her RIGHT hand holds a folded paper map against her chest.
+
+THE SEA fills the whole lower 55 percent of the picture and is the second main subject: dark navy water from high above, tiny wave lines, three or four small flat clouds far below the wing, like sheep. Under the surface, deep down, ONE huge soft patch of light, the colour of tea held against a lamp: about 620 pixels wide and 380 high, lying below and a little behind the aeroplane, middle near x 560, y 1130, brightest inside, in four flat dithered tones, with a soft irregular edge. It shines THROUGH one of the small clouds like a bedroom lamp behind a curtain. It has no outline, no ring, no figure, no eye, no ship shape.
+AT THE TOP, above the canopy, a narrow strip of night sky, full of small stars like spilled sugar. No moon, no land, no other aircraft.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: dua orang di dua kursi, Bayu di depan (kiri), Sekar di belakang (kanan); tangan KIRI Bayu bersarung di tuas dan kain merah di pergelangan KIRI; mata Bayu tidak terlihat; Sekar memakai jaket koki putih tanpa topi dan menempelkan tangan KIRI ke kaca; cahaya warna teh jauh di dalam laut, tanpa bentuk cincin; tidak ada baling-baling atau senjata.
+Ulangi SATU kali saja, dan hanya kalau salah satu hal di atas salah, ada tangan yang jumlah jarinya salah atau kiri dan kanannya tertukar, ada tulisan, atau seseorang tidak sama dengan lembarnya. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/novel/bab-23-menyeberang.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

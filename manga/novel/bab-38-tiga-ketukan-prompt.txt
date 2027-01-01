@@ -1,0 +1,44 @@
+Novel Amber Wing, gambar satu halaman penuh untuk BAB 38 (akhir "Jaga Malam"). Dua kokpit bersentuhan di puncak langit, Bayu mengetuk tiga kali.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/novel/bab-38-tiga-ketukan.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+UKURAN: tegak 2:3, 1024x1536, mutu tertinggi yang ada. Kalau alatnya bisa membuat tepat 2048x3072 ASLI, pakai itu (satu piksel seni menjadi 4x4) dan sebutkan. Jangan memperbesar, mengecilkan, atau memotong sendiri.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-6/6.5/halaman-cahaya.png : GAYA GAMBAR, warna luar angkasa, dan COLE yang tertawa sambil menangis (panel tengah). Panel lain tidak dipakai.
+- manga/fase-6/6.5-akhir-siap/halaman-hijau.png : WAJAH BAYU TANPA TOPI dan tanpa kacamata (panel tengah): rambut, mata, alis, dan bekas kacamata di pipinya. Hutannya tidak dipakai.
+- manga/desain/fase-5.png : COLE dengan topi rajut oranye. Orang lain di lembar itu tidak dipakai.
+- manga/acuan/fase-6/pipit-tua.png : PIPIT: bentuk kaca kokpit, warna, dan tambalannya.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp square pixels, every art pixel exactly 2 by 2 image pixels, all on ONE even grid over the whole picture, hard edges, no blur, no soft gradients, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines of normal thickness, warm hand-drawn faces with natural proportions. Never photo-like, never 3D-looking.
+PAGE: ONE single upright picture that fills the whole image to all four edges, 2:3, 1024x1536. Not a manga page: no panels, no borders, no gutters, no frame, no cream margin. No lettering, no numbers, no signs, no logo, no signature, no speech bubbles.
+PRINT: the picture is printed as a full book page and its edges are cut. The outer 50 pixels at the top and bottom and the outer 25 pixels at the sides will be lost: only calm background goes there. Keep every face, every hand and every object named here at least 140 pixels away from the LEFT edge, 100 from the RIGHT edge and 140 from the top and bottom edge.
+BLACK AND WHITE: the picture must also work printed in grey: the people stand out from what is behind them by LIGHT against DARK, not only by colour.
+LIGHT: outer space above the Earth. The sky is black-blue and sharp. A hard white sunlight comes from the upper RIGHT outside the picture; a soft honey light comes from below, from a thin amber veil far under them. Both faces are well lit and warm.
+HANDS: LEFT and RIGHT always mean the person's OWN hand. A person who faces us has the own RIGHT hand on the LEFT side of the picture. Seen from behind, the own LEFT hand is on the LEFT side of the picture. Every hand has four fingers and one thumb, the thumb on the correct side, whole fingers and a straight wrist that runs into its own forearm.
+BODIES: natural proportions. An adult's head is one seventh to one eighth of the body height; a hand is as long as the face from chin to hairline. Exactly the people named here, nobody else.
+MOUTHS: never one closed line curved like a U.
+CLOTH: plain everyday cloth. No batik, no traditional ornament, no printed pattern.
+
+THE SCENE: two old friends, one night watch. Two tiny cockpits float side by side at the top of the sky, glass touching glass. There is no air and no sound, so one of them knocks. Lonely place, warm faces: they are laughing and crying. Camera straight from the side at the height of their heads, close, no tilt.
+
+THE TWO COCKPITS: the picture shows only the two glass canopies and a little of the bodies under them, they meet in the MIDDLE of the picture, around y 760. They are cut off by the left and the right edge; no noses, no tails, no wings, no weapons, no markings, no numbers.
+- LEFT: PIPIT, the very old trainer: one scratched clear bubble of glass with riveted frames, below it a strip of patched cream and rusty metal with many small golden fingertip dots on it.
+- RIGHT: COLE'S jet: a clear canopy with a strong dark frame; the glass has ONE crack in its upper corner. Its body below is only a dark shadow without a clear colour.
+Where the two glasses touch there is one small bright point of light.
+
+BAYU, in the LEFT cockpit, from the belt up, seen from his RIGHT side in three-quarter view: he faces the RIGHT. For the first time he wears NO cap and NO goggles: messy dark brown hair, slim young face, warm BROWN EYES, clearly visible, wet and shining, looking straight into Cole's eyes; the faint round marks of the goggles on his cheeks. In the corner of his mouth a slightly bent wooden toothpick. He smiles with his lips a little open, uneven, one corner higher.
+His RIGHT hand, whole hand, BARE, is a loose fist at the height of his shoulder; the knuckles of index and middle finger just touch the inside of his own glass at the place where the two glasses meet: he is knocking. His LEFT hand, whole hand, BARE, rests on the lower frame of the canopy; around that LEFT wrist ONE thin red thread, no cloth. Violet patched uniform with open collar, amber band on his LEFT upper arm, small golden eagle-wing badge on the LEFT side of his chest. No scarf.
+
+COLE, in the RIGHT cockpit, from the belt up, seen from his LEFT side in three-quarter view: he faces the LEFT. Big broad man of twenty-seven, freckles, light stubble, brown hair sticking out; on his head MATEO'S CAP: a faded orange knitted cap with ear flaps, two short cords and one darker stripe, a bit too small, pulled down crooked over one eyebrow. He laughs with open mouth and cries at the same time; two tears float away from his cheek as small round drops. His LEFT hand, whole hand, is pressed flat against his own glass exactly opposite Bayu's knuckles, palm toward Bayu, fingers spread; one small square watch on that LEFT wrist. His RIGHT hand wipes his cheek with the back of the hand. Violet uniform with rolled sleeves. Above his control panel one small old photo is pinned, its picture not readable.
+
+ABOVE THEM, the upper 35 percent: black-blue space with many small sharp stars, calm and empty.
+BELOW THEM, the lower 30 percent: the big curve of the Earth from edge to edge, grey-blue sea and pale clouds seen through ONE very thin honey-coloured veil; four thin golden ribs of light come up from the left and right edge of the Earth and bend toward the middle under the two cockpits. No ring of light, no seed, no other ship, no sun disc.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: Bayu TANPA topi dan kacamata, matanya cokelat dan terlihat; tusuk gigi di sudut mulutnya; kepalan tangan KANANNYA mengetuk kaca; benang merah tipis di pergelangan KIRI; Cole memakai topi rajut oranye, tertawa sambil menangis, telapak tangan KIRINYA menempel di kaca; dua kaca bersentuhan di tengah; tidak ada sayap, hidung pesawat, atau senjata.
+Ulangi SATU kali saja, dan hanya kalau salah satu hal di atas salah, ada tangan yang jumlah jarinya salah atau kiri dan kanannya tertukar, ada tulisan, atau seseorang tidak sama dengan lembarnya. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/novel/bab-38-tiga-ketukan.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

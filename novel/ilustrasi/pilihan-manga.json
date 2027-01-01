@@ -1,0 +1,590 @@
+[
+ {
+  "bab": "00",
+  "file": "fase-1/0-prolog/utuh-2.png",
+  "panel": "1.3",
+  "kotak": [
+   1027,
+   6,
+   1528,
+   337
+  ],
+  "lebar": 501,
+  "tinggi": 331,
+  "kalimat": "Jauh di bawah kakinya, di tempat yang mestinya paling gelap, ada yang menyala."
+ },
+ {
+  "bab": "01",
+  "file": "fase-1/1.1/lembar-5.png",
+  "panel": "3.2",
+  "kotak": [
+   470,
+   706,
+   1050,
+   1004
+  ],
+  "lebar": 580,
+  "tinggi": 298,
+  "kalimat": "Mereka meminumnya menghadap laut."
+ },
+ {
+  "bab": "02",
+  "file": "fase-1/1.2/halaman-gudang.png",
+  "panel": "3.2",
+  "kotak": [
+   265,
+   645,
+   1139,
+   1007
+  ],
+  "lebar": 874,
+  "tinggi": 362,
+  "kalimat": "Lalu satu yang amber, di paling bawah."
+ },
+ {
+  "bab": "03",
+  "file": "fase-1/1.3/halaman-langit.png",
+  "panel": "2.1",
+  "kotak": [
+   23,
+   315,
+   596,
+   677
+  ],
+  "lebar": 573,
+  "tinggi": 362,
+  "kalimat": "\"Tiga lawan satu, biar kamu cepat pintar.\""
+ },
+ {
+  "bab": "04",
+  "file": "fase-1/1.4/halaman-malam.png",
+  "panel": "1.1",
+  "kotak": [
+   21,
+   21,
+   838,
+   489
+  ],
+  "lebar": 817,
+  "tinggi": 468,
+  "kalimat": "tidak ada bulan, tidak ada kaki langit, cuma dua baris lampu landasan dan bau hujan yang tidak jadi turun."
+ },
+ {
+  "bab": "05",
+  "file": "fase-1/1.5/halaman-hujan.png",
+  "panel": "2.1",
+  "kotak": [
+   22,
+   374,
+   572,
+   686
+  ],
+  "lebar": 550,
+  "tinggi": 312,
+  "kalimat": "yang terlihat cuma dua bayangan yang sama besar."
+ },
+ {
+  "bab": "06",
+  "file": "fase-1/1.5/halaman-hormat.png",
+  "panel": "2.1",
+  "kotak": [
+   24,
+   375,
+   968,
+   705
+  ],
+  "lebar": 944,
+  "tinggi": 330,
+  "kalimat": "Lalu sepuluh orang, lalu mereka semua."
+ },
+ {
+  "bab": "07",
+  "file": "fase-2/2.1/halaman-bayangan-gabungan.png",
+  "panel": "1.2",
+  "kotak": [
+   500,
+   17,
+   1518,
+   452
+  ],
+  "lebar": 1018,
+  "tinggi": 435,
+  "kalimat": "Benda itu memenuhi langit dari tepi ke tepi."
+ },
+ {
+  "bab": "08",
+  "file": "fase-2/2.2/halaman-ikan-gabungan.png",
+  "panel": "1.1",
+  "kotak": [
+   22,
+   21,
+   1093,
+   404
+  ],
+  "lebar": 1071,
+  "tinggi": 383,
+  "kalimat": "Pelan. Ikan itu keluar dari persembunyiannya yang payah dan datang melihat."
+ },
+ {
+  "bab": "09",
+  "file": "fase-2/2.3-tengah/halaman-desa-gabungan.png",
+  "panel": "3.1",
+  "kotak": [
+   16,
+   667,
+   654,
+   1008
+  ],
+  "lebar": 638,
+  "tinggi": 341,
+  "kalimat": "Lalu tubuhnya yang panjang itu menekuk, pelan, pelan sekali, sampai kepalanya sejajar dengan kepala anak itu."
+ },
+ {
+  "bab": "10",
+  "file": "fase-2/2.4/halaman-pinjaman-gabungan.png",
+  "panel": "2.1",
+  "kotak": [
+   21,
+   346,
+   483,
+   643
+  ],
+  "lebar": 462,
+  "tinggi": 297,
+  "kalimat": "Ia akan berhenti menunggu kalau sudah sebesar jarum."
+ },
+ {
+  "bab": "11",
+  "file": "fase-3/3.0/halaman-surat-gabungan.png",
+  "panel": "1.1",
+  "kotak": [
+   18,
+   14,
+   661,
+   347
+  ],
+  "lebar": 643,
+  "tinggi": 333,
+  "kalimat": "Kemudian ia meremas kertas itu dan menambahkannya ke gundukan di samping kakinya"
+ },
+ {
+  "bab": "12",
+  "file": "fase-3/3.1/halaman-kapten-gabungan.png",
+  "panel": "1.1",
+  "kotak": [
+   21,
+   18,
+   855,
+   355
+  ],
+  "lebar": 834,
+  "tinggi": 337,
+  "kalimat": "Tidak ada dua yang sama."
+ },
+ {
+  "bab": "13",
+  "file": "fase-3/3.2/halaman-fjord-gabungan.png",
+  "panel": "2.1",
+  "kotak": [
+   22,
+   367,
+   947,
+   682
+  ],
+  "lebar": 925,
+  "tinggi": 315,
+  "kalimat": "di dermaga itu mereka sudah melewatinya."
+ },
+ {
+  "bab": "14",
+  "file": "fase-3/3.3/halaman-lembah.png",
+  "panel": "2.1",
+  "kotak": [
+   17,
+   417,
+   1520,
+   1012
+  ],
+  "lebar": 1503,
+  "tinggi": 595,
+  "kalimat": "Dan jauh di utara, di balik tirai hujan, sebuah lembah menyala."
+ },
+ {
+  "bab": "15",
+  "file": "fase-3/3.4/halaman-subuh-gabungan.png",
+  "panel": "2.4",
+  "kotak": [
+   1067,
+   354,
+   1521,
+   655
+  ],
+  "lebar": 454,
+  "tinggi": 301,
+  "kalimat": "berjalan ke ujung geladak dan duduk, agak ke belakang, di tempat orang duduk kalau ia tidak yakin diundang."
+ },
+ {
+  "bab": "16",
+  "file": "fase-3/3.5/halaman-tenda-gabungan.png",
+  "panel": "1.1",
+  "kotak": [
+   18,
+   16,
+   510,
+   369
+  ],
+  "lebar": 492,
+  "tinggi": 353,
+  "kalimat": "begitu tetesan itu memantul di meja ia memercik ke dua arah dengan adil."
+ },
+ {
+  "bab": "16b",
+  "file": "fase-3/3.5/halaman-api-gabungan.png",
+  "panel": "1.1",
+  "kotak": [
+   14,
+   17,
+   617,
+   361
+  ],
+  "lebar": 603,
+  "tinggi": 344,
+  "kalimat": "Mereka duduk rapat, lutut bertemu lutut"
+ },
+ {
+  "bab": "17",
+  "file": "fase-3/3.6/halaman-ngarai-gabungan.png",
+  "panel": "1.1",
+  "kotak": [
+   13,
+   12,
+   856,
+   347
+  ],
+  "lebar": 843,
+  "tinggi": 335,
+  "kalimat": "Mereka berdiri berlima di bibir ngarai, dan tidak ada yang bisa berkata apa-apa selama kira-kira satu menit."
+ },
+ {
+  "bab": "18",
+  "file": "fase-4/4.1/halaman-senandung-gabungan.png",
+  "panel": "3.1",
+  "kotak": [
+   18,
+   684,
+   819,
+   1010
+  ],
+  "lebar": 801,
+  "tinggi": 326,
+  "kalimat": "Di bawah telapak tangannya, logam itu berdenyut seperti punggung orang yang sedang tidur."
+ },
+ {
+  "bab": "19",
+  "file": "fase-4/4.2/halaman-dekat-1-gabungan.png",
+  "panel": "1.1",
+  "kotak": [
+   12,
+   10,
+   869,
+   365
+  ],
+  "lebar": 857,
+  "tinggi": 355,
+  "kalimat": "Roti itu dibagi dua belas"
+ },
+ {
+  "bab": "20",
+  "file": "fase-4/4.3/halaman-dekat-1-gabungan.png",
+  "panel": "2.2",
+  "kotak": [
+   610,
+   353,
+   1521,
+   661
+  ],
+  "lebar": 911,
+  "tinggi": 308,
+  "kalimat": "Ia menempelkan telapaknya ke kaca. Jari-jarinya terbuka, lima, jari orang."
+ },
+ {
+  "bab": "21",
+  "file": "fase-4/benda/halaman-benda-2-gabungan.png",
+  "panel": "2.1",
+  "kotak": [
+   21,
+   358,
+   921,
+   668
+  ],
+  "lebar": 900,
+  "tinggi": 310,
+  "kalimat": "Karena itu bayangan semua orang ada di dinding, raksasa, membungkuk mengikuti lengkung langit-langit."
+ },
+ {
+  "bab": "22",
+  "file": "fase-4/4.5/halaman-dekat-1-gabungan.png",
+  "panel": "1.2",
+  "kotak": [
+   555,
+   17,
+   1510,
+   390
+  ],
+  "lebar": 955,
+  "tinggi": 373,
+  "kalimat": "Yang masuk sebuah nampan."
+ },
+ {
+  "bab": "24",
+  "file": "fase-4/benda/halaman-benda-3-gabungan.png",
+  "panel": "3.3",
+  "kotak": [
+   949,
+   675,
+   1518,
+   1010
+  ],
+  "lebar": 569,
+  "tinggi": 335,
+  "kalimat": "Kosong. Di depannya sebuah mangkuk, sudah diisi, mengepul."
+ },
+ {
+  "bab": "24b",
+  "file": "fase-4/benda/halaman-benda-4-gabungan.png",
+  "panel": "3.1",
+  "kotak": [
+   17,
+   675,
+   1519,
+   1009
+  ],
+  "lebar": 1502,
+  "tinggi": 334,
+  "kalimat": "Semuanya rata, dan tidak bercahaya."
+ },
+ {
+  "bab": "25",
+  "file": "fase-5/5.1/halaman-hewan.png",
+  "panel": "1.1",
+  "kotak": [
+   3,
+   7,
+   604,
+   325
+  ],
+  "lebar": 601,
+  "tinggi": 318,
+  "kalimat": "Ia meringkuk dengan ekor menutupi hidung, seperti binatang yang tidur siang di tempat yang aman."
+ },
+ {
+  "bab": "26",
+  "file": "fase-5/5.2/halaman-hujan.png",
+  "panel": "2.2",
+  "kotak": [
+   323,
+   342,
+   1131,
+   676
+  ],
+  "lebar": 808,
+  "tinggi": 334,
+  "kalimat": "Topi putih itu tergeletak di sebelahnya, telungkup, mengumpulkan air."
+ },
+ {
+  "bab": "27",
+  "file": "fase-5/5.3/halaman-kancing.png",
+  "panel": "1.1",
+  "kotak": [
+   14,
+   12,
+   631,
+   342
+  ],
+  "lebar": 617,
+  "tinggi": 330,
+  "kalimat": "Marsekal membuka kancing itu lagi. Supaya tidak terlalu kencang."
+ },
+ {
+  "bab": "28",
+  "file": "fase-5/5.4/halaman-luar.png",
+  "panel": "2.1",
+  "kotak": [
+   19,
+   368,
+   1001,
+   665
+  ],
+  "lebar": 982,
+  "tinggi": 297,
+  "kalimat": "Waktu jet-jet itu lewat mereka mengangkat kedua tangan, pelan, dan membuka telapaknya."
+ },
+ {
+  "bab": "29",
+  "file": "fase-5/5.4/halaman-lampu.png",
+  "panel": "2.2",
+  "kotak": [
+   900,
+   321,
+   1522,
+   658
+  ],
+  "lebar": 622,
+  "tinggi": 337,
+  "kalimat": "Laut itu biru. Betul-betul biru; ia menyala sampai ke dalam."
+ },
+ {
+  "bab": "30",
+  "file": "fase-6/6.0/halaman-kokpit.png",
+  "panel": "3.3",
+  "kotak": [
+   944,
+   687,
+   1528,
+   1016
+  ],
+  "lebar": 584,
+  "tinggi": 329,
+  "kalimat": "Ia terlepas dari kapalnya sebelum kapal itu hancur."
+ },
+ {
+  "bab": "31",
+  "file": "fase-6/6.1/halaman-sayap.png",
+  "panel": "1.1",
+  "kotak": [
+   16,
+   11,
+   955,
+   371
+  ],
+  "lebar": 939,
+  "tinggi": 360,
+  "kalimat": "Waktu sore mereka duduk di sayap. Kaki mereka di air."
+ },
+ {
+  "bab": "31b",
+  "file": "fase-6/6.1/halaman-manifes.png",
+  "panel": "3.3",
+  "kotak": [
+   883,
+   677,
+   1516,
+   1010
+  ],
+  "lebar": 633,
+  "tinggi": 333,
+  "kalimat": "\"Tangannya kayak orang meluk. Erat banget. Tapi nggak ada apa-apa di situ, Yu."
+ },
+ {
+  "bab": "32",
+  "file": "fase-6/6.2/halaman-mangga.png",
+  "panel": "2.1",
+  "kotak": [
+   8,
+   333,
+   694,
+   699
+  ],
+  "lebar": 686,
+  "tinggi": 366,
+  "kalimat": "tepat di tempat, di sebelah dalam, ada pergelangan yang kecil."
+ },
+ {
+  "bab": "33",
+  "file": "fase-6/6.3/halaman-siaran.png",
+  "panel": "1.2",
+  "kotak": [
+   432,
+   12,
+   1192,
+   389
+  ],
+  "lebar": 760,
+  "tinggi": 377,
+  "kalimat": "\"Langit itu bukan abu gunung. Kami tahu sejak hari pertama."
+ },
+ {
+  "bab": "34",
+  "file": "fase-6/6.3/persimpangan.png",
+  "panel": "1.1",
+  "kotak": [
+   12,
+   12,
+   762,
+   1012
+  ],
+  "lebar": 750,
+  "tinggi": 1000,
+  "kalimat": "Kapur habis di seluruh dunia."
+ },
+ {
+  "bab": "35",
+  "file": "fase-6/6.4/halaman-salam.png",
+  "panel": "3.1",
+  "kotak": [
+   12,
+   693,
+   1524,
+   1012
+  ],
+  "lebar": 1512,
+  "tinggi": 319,
+  "kalimat": "Langit ada di atas dan langit ada di bawah, hijau, merah muda, emas"
+ },
+ {
+  "bab": "36",
+  "file": "fase-6/6.5/halaman-pipit.png",
+  "panel": "2.1",
+  "kotak": [
+   10,
+   400,
+   771,
+   707
+  ],
+  "lebar": 761,
+  "tinggi": 307,
+  "kalimat": "Malam terakhir, lapangan upacara itu penuh lampu kecil."
+ },
+ {
+  "bab": "36b",
+  "file": "fase-6/6.5/halaman-siap.png",
+  "panel": "3.2",
+  "kotak": [
+   488,
+   670,
+   1035,
+   1014
+  ],
+  "lebar": 547,
+  "tinggi": 344,
+  "kalimat": "Di punggung baju terbang itu, ia baru melihatnya, ada dua telapak tangan hitam yang lengkap dengan jari-jarinya."
+ },
+ {
+  "bab": "37",
+  "file": "fase-6/6.5-akhir-siap/halaman-pulang.png",
+  "panel": "1.2",
+  "kotak": [
+   442,
+   11,
+   1122,
+   356
+  ],
+  "lebar": 680,
+  "tinggi": 345,
+  "kalimat": "menutup, dan ternyata cukup."
+ },
+ {
+  "bab": "38",
+  "file": "fase-6/6.5/halaman-cahaya.png",
+  "panel": "3.3",
+  "kotak": [
+   977,
+   690,
+   1526,
+   1014
+  ],
+  "lebar": 549,
+  "tinggi": 324,
+  "kalimat": "Jadi ia mengulurkan tangannya lebih dulu."
+ }
+]

@@ -1,0 +1,42 @@
+Novel Amber Wing, gambar satu halaman penuh untuk BAB 34. Butir damar menyala di tambang garam, dan bagian yang gelap ternyata sebuah lingkaran.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/novel/bab-34-tambang-garam.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+UKURAN: tegak 2:3, 1024x1536, mutu tertinggi yang ada. Kalau alatnya bisa membuat tepat 2048x3072 ASLI, pakai itu (satu piksel seni menjadi 4x4) dan sebutkan. Jangan memperbesar, mengecilkan, atau memotong sendiri.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/fase-6/6.3/halaman-siap.png : GAYA GAMBAR. Panel dan orang di dalamnya tidak dipakai.
+- manga/fase-6/6.3/persimpangan.png : BAYU di masa ini (panel kiri): topi, baju, benang merah, dan kotak di telinga. Kapurnya tidak dipakai.
+- manga/desain/mateo-hana-solheim.png : SOLHEIM saja: perempuan berambut perak dengan mantel abu-abu panjang. Dua orang lain tidak dipakai.
+
+PROMPT GAMBAR:
+"""
+STYLE: authentic pixel art in exactly the drawing style of the attached manga page: crisp square pixels, every art pixel exactly 2 by 2 image pixels, all on ONE even grid over the whole picture, hard edges, no blur, no soft gradients, 3 to 4 flat tones per material, dithering only in large areas, dark navy outlines of normal thickness, warm hand-drawn faces with natural proportions. Never photo-like, never 3D-looking.
+PAGE: ONE single upright picture that fills the whole image to all four edges, 2:3, 1024x1536. Not a manga page: no panels, no borders, no gutters, no frame, no cream margin. No lettering, no numbers, no signs, no logo, no signature, no speech bubbles.
+PRINT: the picture is printed as a full book page and its edges are cut. The outer 50 pixels at the top and bottom and the outer 25 pixels at the sides will be lost: only calm background goes there. Keep every face, every hand and every object named here at least 140 pixels away from the LEFT edge, 100 from the RIGHT edge and 140 from the top and bottom edge.
+BLACK AND WHITE: the picture must also work printed in grey: the people stand out from what is behind them by LIGHT against DARK, not only by colour.
+LIGHT: a dark tunnel inside a mountain. The ONLY light source is the small amber marble in Bayu's hand: warm tea-gold light goes up from it, lights the two faces from below and throws a pattern of light on the big salt wall. Everything else stays dark violet grey.
+HANDS: LEFT and RIGHT always mean the person's OWN hand. A person who faces us has the own RIGHT hand on the LEFT side of the picture. Seen from behind, the own LEFT hand is on the LEFT side of the picture. Every hand has four fingers and one thumb, the thumb on the correct side, whole fingers and a straight wrist that runs into its own forearm.
+BODIES: natural proportions. An adult's head is one seventh to one eighth of the body height; a hand is as long as the face from chin to hairline. Exactly the people named here, nobody else.
+MOUTHS: never one closed line curved like a U.
+CLOTH: plain everyday cloth. No batik, no traditional ornament, no printed pattern.
+
+THE SCENE: for fourteen years everybody thought that the dark part of this pattern was broken. A young man follows its edge with one finger and sees that it is a circle: an empty place left for an answer. The quietest big moment of the book. Camera at chest height, a little low, no tilt.
+
+THE WALL fills the whole upper 60 percent: an old mine wall of pale grey-white salt, rough, cut in flat facets with horizontal layers, darker toward the edges. No words, no painted letters, no drawings on it, only the light.
+THE PATTERN OF LIGHT on the wall, in flat tea-gold tones, soft but readable, from LEFT to RIGHT: 1) a small disc with four thin rings that grow outward from it; 2) one wide curved arc like an open umbrella; 3) below the arc very many tiny dots of light in loose rows; 4) and then, taking almost HALF of the whole pattern, on the RIGHT, one big round area in which there is NOTHING: dark, empty, calm wall, about 400 pixels across, middle near x 690, y 480. Its rim is drawn by a clear thin edge of light, and one sees at once that it is a full CIRCLE. No picture, no figure, no face in it.
+
+BAYU, lower LEFT, from the knees up, about 720 pixels tall, seen in three-quarter view, turned toward the RIGHT and a little toward the wall. Head tilted to the side, chin up, he looks at the dark circle; lips a little open, soft, just understanding.
+- His LEFT hand, whole hand, is held in front of his chest, palm up, fingers slightly curled like a small bowl; on the palm lies ONE round clear marble, tea-coloured, as big as a big glass marble, glowing; rays of light come out between his fingers. His hands are BARE here, so the light shines through the edges of the fingers.
+- His RIGHT arm, nearer to us, is stretched up toward the circle; his RIGHT index finger points and follows its rim in the air, one hand's width in front of the wall, the other three fingers curled, thumb on top of them.
+- Clothes: patched dark red-brown leather flying cap with two hanging fleece-lined ear flaps and buckle straps, old round brass goggles over his eyes, messy dark hair sticking out under the cap, violet patched uniform with open collar, amber band on his LEFT upper arm, small golden eagle-wing badge on the LEFT side of his chest; ONE thin red thread around his LEFT wrist, no cloth; one small grey metal box with a tiny light on the RIGHT ear flap of his cap. His eyes are NEVER visible, not even as a shadow behind the glass; his feeling shows in mouth, chin, shoulders and hands. Clean skin, no stubble. Slim, twenty years old. In each of his two goggle glasses one small DARK round circle with a golden rim is reflected.
+
+MARGIT SOLHEIM, lower RIGHT, a step farther back, from the knees up, about 600 pixels tall, stands in three-quarter view, turned toward the LEFT, and looks up at the pattern. A slender woman of about sixty, short silver hair, now a little untidy, fine lines, straight back, long grey coat with a stand-up collar, buttoned, with some white paint stains. Her face is lit from below: eyes wide, lips parted, the whole certainty of her life has just gone out of it; not crying. Her RIGHT hand, whole hand, holds a small crumpled white napkin in front of her belt; her LEFT hand hangs down, fingers spread a little apart because they are full of wet white paint.
+
+ON THE GROUND, bottom edge, small and dark: at Bayu's feet two full potato sacks; beside Solheim an open tin of white paint with a broad brush lying across it, and a wooden box. No other people, no lamp, no glass of water, no aircraft, no glass figures. No halo around anybody.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: satu butir menyala di telapak tangan KIRI Bayu, telunjuk tangan KANANNYA menunjuk tepi lingkaran; lingkaran gelap besar yang kosong di kanan atas; tidak ada tulisan di dinding; mata Bayu tidak terlihat; benang merah tipis di pergelangan KIRI; Solheim berambut perak memegang serbet di tangan KANAN dan tangan KIRINYA belepotan cat putih.
+Ulangi SATU kali saja, dan hanya kalau salah satu hal di atas salah, ada tangan yang jumlah jarinya salah atau kiri dan kanannya tertukar, ada tulisan, atau seseorang tidak sama dengan lembarnya. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/novel/bab-34-tambang-garam.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
