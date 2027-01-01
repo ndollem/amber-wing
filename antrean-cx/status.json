@@ -264,11 +264,11 @@
     {
       "id": "novel-gambar-1",
       "jalan": "8adb5286846ea50d",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2027-01-02T06:14:27+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
-      "catatan": ""
+      "selesai": "2027-01-02T06:21:29+07:00",
+      "gambar_dibuat": 6,
+      "catatan": "PNG asli 1024x1536. Garis beton sedikit berbeda. Prolog diulang untuk sepatu dan kain, sosok masih besar. Balkon diulang untuk tangan ibu dan helm, tangan Gilang masih tampak di luar kanopi dan sedikit lebih rendah."
     }
   ]
 }
