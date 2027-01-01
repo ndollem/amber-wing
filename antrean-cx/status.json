@@ -251,6 +251,15 @@
       "selesai": "2027-01-01T21:38:30+07:00",
       "gambar_dibuat": 2,
       "catatan": "Satu ulangan untuk ruang kanan. Kedua PNG asli 1536x1024. Lipatan melintasi mesin dan roda, hidung di x40 berisiko terpotong saat cetak."
+    },
+    {
+      "id": "novel-cover-v3",
+      "jalan": "db0e85c870843a91",
+      "status": "dikerjakan",
+      "mulai": "2027-01-01T22:15:59+07:00",
+      "selesai": null,
+      "gambar_dibuat": null,
+      "catatan": ""
     }
   ]
 }
