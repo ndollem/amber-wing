@@ -242,6 +242,15 @@
       "selesai": "2027-01-01T21:33:12+07:00",
       "gambar_dibuat": 2,
       "catatan": "Satu ulangan untuk skala Bayu dan ruang judul. Bayu masih sekitar sepertiga tinggi gambar. Kedua PNG asli 1024x1536."
+    },
+    {
+      "id": "novel-pipit-potongan",
+      "jalan": "ca250e48068eb67c",
+      "status": "dikerjakan",
+      "mulai": "2027-01-01T21:35:10+07:00",
+      "selesai": null,
+      "gambar_dibuat": null,
+      "catatan": ""
     }
   ]
 }
