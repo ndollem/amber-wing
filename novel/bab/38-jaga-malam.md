@@ -4,7 +4,7 @@ Tangan itu bergerak.
 
 Bukan dua jari yang selalu lebih tahu. Kali ini seluruh tangan, dan pelan, dan ia yang menyuruhnya.
 
-Laut menjadi langit. Pipit berguling seperti orang tua berbalik di tempat tidur, berderit, dengan semua tambalannya, dan cincin itu lewat di tempat ia tadi berada, dan padam. Butir cahaya itu melintas di samping kaca. Lalu ia berhenti. Ia menggantung di sana, di depan, agak ke kanan, seperti dulu, di antara dua menara, di laguna, di atas Gurun Gobi. Menunggu.
+Laut menjadi langit. Pipit berguling seperti orang tua berbalik di tempat tidur, berderit, dengan semua tambalannya, dan cincin itu lewat di tempat ia tadi berada, dan padam. Butir cahaya itu melintas di samping kaca. Lalu ia berhenti. Ia menggantung di sana, di depan, agak ke kanan, seperti dulu, di antara dua menara, di laguna, di atas padang garam. Menunggu.
 
 Dada Bayu naik turun. Ia menunggu sampai tidak lagi.
 
@@ -72,7 +72,7 @@ Tiga kali.
 
 Malam itu panjang, tetapi cuma satu malam.
 
-Mula-mula matahari datang. Ia datang seperti yang dijanjikan. Putihnya lebih dulu, tanpa bunyi, dan di dalamnya tidak ada lagi kiri dan kanan. Lalu panasnya, yang tidak terasa seperti panas, melainkan seperti berat. Bayu melihat tulang-tulang tangannya sendiri, dan di balik kaca yang lain, tulang-tulang tangan Cole, yang terulur ke arahnya. Mereka berpegangan pada benih itu, masing-masing dengan satu tangan, lewat dua lapis kaca, lewat cahaya, dan semua warna hilang selama waktu yang tidak bisa dihitung, dan payung itu melengkung, menjerit dalam semua rusuknya, dan tidak patah. Waktu mereka membuka mata tangan mereka masih di sana.
+Mula-mula matahari datang. Ia datang seperti yang dijanjikan. Putihnya lebih dulu, tanpa bunyi, dan di dalamnya tidak ada lagi kiri dan kanan. Lalu panasnya, yang lebih terasa sebagai berat. Bayu melihat tulang-tulang tangannya sendiri, dan di balik kaca yang lain, tulang-tulang tangan Cole, yang terulur ke arahnya. Mereka berpegangan pada benih itu, masing-masing dengan satu tangan, lewat dua lapis kaca, lewat cahaya, dan semua warna hilang selama waktu yang tidak bisa dihitung, dan payung itu melengkung, menjerit dalam semua rusuknya, dan tidak patah. Waktu mereka membuka mata tangan mereka masih di sana.
 
 Sesudah itu bumi di bawah berwarna abu-abu.
 
@@ -86,7 +86,7 @@ Di tepi sebuah pulau kecil ada setitik hijau.
 
 Ia melebar. Ia menjalar ke semua arah, tanpa bunyi.
 
-Lalu titik-titik emas mulai padam. Satu di Kano. Serangkaian di sepanjang Andes, seperti orang yang menuruni tangga sambil mematikan lampu. Dari sini kau tidak bisa melihat orang. Kau hanya bisa melihat cahayanya hilang dan tahu bahwa di tempat itu, pada saat itu, seseorang sedang menguap.
+Lalu titik-titik emas mulai padam. Satu di Kano. Serangkaian di sepanjang Andes. Dari sini kau tidak bisa melihat orang. Kau hanya bisa melihat cahayanya hilang dan tahu bahwa di tempat itu, pada saat itu, seseorang sedang menguap.
 
 Benih di tangan mereka menjadi redup, dan dingin, dan ringan. Payung itu melepaskan dirinya, helai demi helai. Ia tidak sobek. Ia seperti orang yang meletakkan barang yang sudah selesai dipakai.
 
@@ -98,7 +98,7 @@ Hijau. Burung. Orang-orang duduk di antara akar dengan rambut berdiri. Ia tidak 
 
 Ia mencari pesawat itu sampai matahari tinggi. Ia mencari sayap, baut, apa saja. Ada ratusan kilo Pipit yang ia pasang dengan tangannya sendiri dan tidak ada sepotong pun di seluruh teluk. Yang ada sebuah gelembung emas, sebesar semangka, tepat di garis pasang yang paling tinggi, seperti ada yang mengantarnya sampai ke depan pintu. Ia melunak waktu disentuh. Di dalamnya ada sebuah radio kayu, dan sebuah topi kulit yang terkancing dua kali.
 
-Sekar duduk di pasir. Ia mengerti semuanya sekaligus, seperti orang mengerti sebuah mesin. Ia menengadah ke langit yang biru, yang pagi itu tidak punya bintang.
+Sekar duduk di pasir. Ia mengerti semuanya sekaligus. Ia menengadah ke langit yang biru, yang pagi itu tidak punya bintang.
 
 "Kamu nggak bilang," katanya. Lama sesudah itu, dengan suara yang lain, "Siap apanya."
 
@@ -140,7 +140,7 @@ Di puncak langit ada dua bintang yang berdekatan. Yang satu berkedip. Sekali, du
 
 Tiga kali.
 
-Ibu itu melepaskan lengannya. Yang satu turun. Yang satu naik, telapaknya terbuka, dan ia melambaikannya, pelan, lebar, seperti orang di dermaga.
+Lingkaran lengan itu akhirnya terbuka. Yang satu turun. Yang satu naik, telapaknya terbuka, dan ia melambaikannya, pelan, lebar, seperti orang di dermaga.
 
 "Jangan lupa makan," katanya.
 

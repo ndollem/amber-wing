@@ -18,9 +18,9 @@ Cole membuka mulut. Ia menutupnya.
 
 Bayu mendadak batuk. Ia batuk cukup lama, menghadap ke arah lain, dan tidak ada yang percaya.
 
-Itu Mateo yang membereskannya, soal ranjang itu, tiga minggu lalu. Ia menggambar jadwal dan menempelnya di pintu: *Senin Rabu Jumat Cole, Selasa Kamis Sabtu Karam, Minggu dikosongkan untuk Tuhan.* Di bawahnya ada jadwal cuci piring. Di bawahnya lagi daftar masakan yang sudah ia ajarkan kepada masing-masing orang, dengan nilai. Cole mendapat dua bintang untuk telur. Hana mendapat lima untuk segalanya dan dicurigai berlatih. Zainab menolak dinilai. Karam dicoret dari dapur sampai pemberitahuan lebih lanjut.
+Mateo yang membereskan soal ranjang itu, tiga minggu lalu. Ia menggambar jadwal dan menempelnya di pintu: *Senin Rabu Jumat Cole, Selasa Kamis Sabtu Karam, Minggu dikosongkan untuk Tuhan.* Di bawahnya ada jadwal cuci piring. Di bawahnya lagi daftar masakan yang sudah ia ajarkan kepada masing-masing orang, dengan nilai. Cole mendapat dua bintang untuk telur. Hana mendapat lima untuk segalanya dan dicurigai berlatih. Zainab menolak dinilai. Karam dicoret dari dapur sampai pemberitahuan lebih lanjut. Kepada Cole ia juga memberi nasihat, sambil mengupas kentang: *Kamu harus bilang yang lurus. Anak itu mencatat semuanya. Kamu bilang bebeknya sudah berbaris, dia pulang dan mengira ada bebek.*
 
-Ada hal-hal yang berubah sesudah Kano dan tidak ada yang membicarakannya. Mereka makan bersama sekarang. Kalau ada yang tidak muncul, seseorang membawakan piringnya. Hana, yang tidak pernah mengatakan apa yang ia mau, suatu malam berkata, "Saya lebih suka tanpa ketumbar," lalu pucat seperti orang yang baru saja memecahkan vas; dan Mateo meletakkan sendoknya dan bertepuk tangan. Cole dan Bayu sudah melewati *permisi*. Mereka sampai di *oper garamnya*. Suatu malam di geladak Cole bertanya lagi, tidak menoleh, "Penanda di kaca depan itu. Kamu bilang nanti." Dan Bayu sudah membuka mulut, sudah benar-benar membukanya, ketika pengeras suara memanggil mereka ke ruang rapat. Sudah dua kali sekarang ia hampir mengatakannya.
+Ada hal-hal yang berubah sesudah Kano dan tidak ada yang membicarakannya. Mereka makan bersama sekarang. Kalau ada yang tidak muncul, seseorang membawakan piringnya. Hana, yang tidak pernah mengatakan apa yang ia mau, suatu malam berkata, "Saya lebih suka tanpa ketumbar," lalu pucat seperti orang yang baru saja memecahkan vas; dan Mateo meletakkan sendoknya dan bertepuk tangan. Cole dan Bayu sudah melewati *permisi*. Mereka sampai di *oper garamnya*. Suatu malam di geladak Cole bertanya lagi, tidak menoleh, "Penanda di kaca depan itu. Kamu bilang nanti." Dan Bayu, yang punya seluruh malam dan tidak diganggu siapa pun, menjawab, "Iya. Nanti." Cole mengangguk kepada laut. Ia tidak bertanya lagi malam itu.
 
 "Permisi," kata Mateo. Ia keluar dari bawah terpal.
 
@@ -150,7 +150,7 @@ Jadi itulah siapa yang ada di sana, di jalan gunung itu. Bayu melihatnya sekaran
 
 Cole memandangi foto itu. Ia mengangguk, dua kali, tiga kali, dengan rahang rapat. Bayu pernah melihat orang lain mengangguk begitu, di atas sebuah ban, dengan kopi yang dingin.
 
-"Aku nggak tahu jatuhnya di mana," kata Cole. "Kotanya sudah emas semua. Aku cari dua hari. Ada kuburannya di Flagstaff. Kosong." Ia memasukkan foto itu kembali ke dalam baretnya. Ketika ia bicara lagi ia bicara dengan hati-hati, yang tidak biasa baginya, seperti orang besar di toko barang pecah belah. Ia menunjuk dengan dagu ke dada Bayu. "Yang itu punya siapa?"
+"Aku nggak tahu jatuhnya di mana," kata Cole. "Kotanya sudah emas semua. Aku cari dua hari. Ada kuburannya di Flagstaff. Kosong." Ia memasukkan foto itu kembali ke dalam baretnya. Ketika ia bicara lagi ia bicara dengan hati-hati, yang tidak biasa baginya. Ia menunjuk dengan dagu ke dada Bayu. "Yang itu punya siapa?"
 
 Bayu menyentuhnya. Sayapnya hangat oleh api. Di sayap kiri ada goresan yang sudah ia hafal dengan jempol.
 

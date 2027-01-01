@@ -18,7 +18,7 @@ Ia bersenandung, seperti biasa kalau gugup. Lagu itu tidak punya judul dan tidak
 
 Ia memasukkan fotonya kembali. Menepuk sakunya dua kali. Mengangkat tas.
 
-Laut ada di tiga sisi. Itulah yang tidak ditulis di surat. Panti asuhannya dulu terletak di atas bukit kapur, empat jam dari pantai mana pun, dan sekolah terbangnya di dataran tinggi yang sumurnya kering tiap bulan Agustus. Empat belas tahun ia hidup tanpa mencium bau ini. Sekarang bau itu ada di mana-mana, asin dan hangat, dan badannya mengenalinya lebih cepat daripada kepalanya. Bulu di lengannya berdiri.
+Laut ada di tiga sisi. Itulah yang tidak ditulis di surat. Panti asuhannya dulu terletak di atas bukit kapur, empat jam dari pantai mana pun, dan sekolah terbangnya di dataran tinggi yang sumurnya kering tiap bulan Agustus. Empat belas tahun ia hidup tanpa mencium bau ini. Sejak turun dari feri bau itu ada di mana-mana, asin dan hangat, dan badannya mengenalinya lebih cepat daripada kepalanya. Bulu di lengannya berdiri.
 
 Langit berwarna amber, seperti setiap hari sejak dua tahun lalu. Orang-orang sudah berhenti membicarakannya. Daun-daun merah beterbangan melintasi aspal, karena pohon pun sudah ikut-ikutan, dan tali tiang bendera memukul besinya: tek, tek, tek.
 
@@ -38,7 +38,7 @@ Yang berdiri paling depan bertubuh tinggi, tangannya di belakang punggung. Syal 
 
 Bayu menoleh ke arah dagu itu. Jet, jet, jet, jet, semuanya ramping dan seragam. Lalu sepetak aspal kosong. Lalu, di ujung paling jauh, di tempat orang biasanya menaruh drum bekas, sebuah pesawat latih gendut yang warnanya mungkin putih, mungkin karat. Salah satu bannya kempis. Ia berdiri agak miring, seperti nenek-nenek yang menunggu angkot.
 
-"Tahu nggak kenapa dipanggil Karam?" Yang ini berdiri di samping si syal merah. Kurus, telinganya lebar, topinya dibalik, rahangnya sibuk mengunyah permen karet. Ia menyikut temannya, tetapi bicaranya ke barisan belakang, seperti pelawak yang sudah tahu di mana tawanya akan jatuh. "Kapalnya karam, satu kapal hilang semua. Eh, dia sendiri yang mengapung."
+"Tahu nggak kenapa dipanggil Karam?" Yang ini berdiri di samping si syal merah. Kurus, telinganya lebar, topinya dibalik, rahangnya sibuk mengunyah permen karet. Ia menyikut temannya, tetapi bicaranya ke barisan belakang. "Kapalnya karam, satu kapal hilang semua. Eh, dia sendiri yang mengapung."
 
 Beberapa orang tertawa. Temannya yang disikut, seorang kadet sebesar lemari, ikut nyengir kira-kira setengah detik, lalu mendadak tertarik pada sepatunya sendiri.
 
@@ -64,7 +64,7 @@ Di belakangnya dengkuran itu berhenti sedetik terlalu cepat.
 
 Dari dekat, pesawat itu lebih parah.
 
-Ada tambalan di atas tambalan. Ada bagian yang ditahan kawat, dan kawatnya sendiri ditahan plester. Di bawah mesinnya seseorang menaruh ember, dan oli menetes ke dalamnya dengan irama yang sabar. Bayu berjalan mengelilinginya satu kali tanpa menyentuh apa-apa, seperti orang yang diperkenalkan kepada keluarga pacar.
+Ada tambalan di atas tambalan. Ada bagian yang ditahan kawat, dan kawatnya sendiri ditahan plester. Di bawah mesinnya seseorang menaruh ember, dan oli menetes ke dalamnya dengan irama yang sabar. Bayu berjalan mengelilinginya satu kali tanpa menyentuh apa-apa.
 
 "Halo," katanya pelan. "Kita sama-sama disisakan, ya."
 
@@ -76,7 +76,7 @@ Jarinya berhenti di huruf ketiga.
 
 "Bukan salah tulis."
 
-Suara itu datang dari kolong. Sepasang sepatu kets keluar lebih dulu, lalu celemek bengkel dengan pinggiran hijau, lalu seorang perempuan muda yang telentang di atas papan beroda. Rambutnya diikat tinggi dan mengembang ke segala arah. Ada coreng oli di kacamata bulatnya, dan di belakang telinganya terselip obeng merah. Ia menunjuk tulisan itu dengan kunci pas tanpa bangun.
+Suara itu datang dari kolong. Sepasang sepatu kets keluar lebih dulu, lalu celemek bengkel dengan pinggiran cokelat, lalu seorang perempuan muda yang telentang di atas papan beroda. Rambutnya diikat tinggi dan mengembang ke segala arah. Ada coreng oli di kacamata bulatnya, dan di belakang telinganya terselip obeng merah. Ia menunjuk tulisan itu dengan kunci pas tanpa bangun.
 
 "Itu 'sayap'. Zaman dulu huruf Y memang ditulis pakai J."
 
@@ -90,7 +90,7 @@ Suara itu datang dari kolong. Sepasang sepatu kets keluar lebih dulu, lalu celem
 
 Bayu memandang pesawat itu. Setetes oli jatuh. Huruf J itu balik memandangnya dengan ekornya yang melengkung.
 
-Ada sesuatu yang lewat di kepalanya saat itu. Cepat sekali, seperti orang yang melintas di ujung gang. Ada tulisan lain, ada huruf lain. Lalu pengeras suara di tiang berdeham.
+Ada sesuatu yang lewat di kepalanya saat itu. Cepat sekali. Ada tulisan lain, ada huruf lain. Lalu pengeras suara di tiang berdeham.
 
 "Kadet pindahan, melapor ke menara," kata pengeras suara itu. Suara perempuan, kering seperti kapur. "Tujuh menit yang lalu."
 
@@ -156,7 +156,7 @@ Suara itu bukan dari menara. Bunyinya lebih dekat, lebih kasar, dan ada yang dik
 
 "Yang tadi di kolong. Aku di atap hanggar, pakai radio bengkel. Ssst, ini nggak boleh." Kriuk. Keripik, mungkin singkong. "Dengar. Mesin mereka besar, badannya berat. Begitu masuk tikungan, mereka semua melebar. Lihat gerbang dua. Lihat ke mana mereka pergi."
 
-Bayu melihat. Gerbang kedua berdiri tepat di balik sebuah tanjung. Tiga garis putih itu sampai di sana seperti tiga anak panah, lalu harus berbelok, dan anak panah tidak dibuat untuk berbelok. Mereka membuka lebar ke arah laut lepas, satu, dua, tiga, seperti kipas.
+Bayu melihat. Gerbang kedua berdiri tepat di balik sebuah tanjung. Tiga garis putih itu sampai di sana seperti tiga anak panah, lalu harus berbelok, dan anak panah tidak dibuat untuk berbelok. Mereka membuka lebar ke arah laut lepas, satu, dua, tiga.
 
 Ia menempelkan Pipit ke tebing. Ia memiringkannya sampai hutan merah itu ada di atas kepalanya, dan menarik.
 
@@ -232,7 +232,7 @@ Bayu membuka penutup kuning.
 
 "Jangan!" teriak perempuan itu.
 
-Ia menekannya, sekejap saja, seperti mencubit. Pipit melompat. Satu baut lagi pergi menempuh hidupnya sendiri. Dua perahu itu lewat di bawah sayapnya, dan sayapnya lewat lebih dulu, selebar kira-kira sebuah huruf.
+Ia menekannya, sekejap saja. Pipit melompat. Satu baut lagi pergi menempuh hidupnya sendiri. Dua perahu itu lewat di bawah sayapnya, dan sayapnya lewat lebih dulu, selebar kira-kira sebuah huruf.
 
 Bukan yang terakhir.
 
@@ -254,7 +254,7 @@ Waktu ban yang kempis itu menyentuh landasan, tiga jet abu-abu sudah berjajar de
 
 "Itu tadi mesinku batuk, ya! Sumpah, kalau nggak batuk, aku menang jauh." Ia melihat Bayu turun. Wajahnya berpikir, dan kemudian menjadi cerah. "Embernya ada di belakang hanggar, Karam. Punyaku tolong yang bersih, besok mau difoto."
 
-Ada yang tertawa. Raka tidak. Ia sudah setengah jalan menuju asrama dengan helm di ketiak, dan ia menoleh satu kali, bukan kepada Bayu, melainkan ke celah di antara dua pulau di kejauhan, seperti orang yang mengukur sesuatu dengan matanya.
+Ada yang tertawa. Raka tidak. Ia sudah setengah jalan menuju asrama dengan helm di ketiak, dan ia menoleh satu kali, bukan kepada Bayu, melainkan ke celah di antara dua pulau di kejauhan.
 
 Jadi Bayu mencuci.
 
@@ -302,7 +302,7 @@ Ia menjabatnya.
 
 Sekar memikirkannya dengan serius yang membuat Bayu agak cemas. "Aku bilang kalau waktunya pas," katanya.
 
-Tehnya terlalu manis dan panasnya sampai ke perut. Mereka meminumnya menghadap laut. Bayu sudah duduk membelakanginya dan, entah sejak kapan, sudah berputar menghadapnya. Air itu keemasan, rata, tidak menginginkan apa-apa. Ia tidak sadar sedang bersenandung sampai Sekar menoleh.
+Tehnya terlalu manis dan panasnya sampai ke perut. Mereka meminumnya menghadap laut. Tadi Bayu duduk membelakangi air itu. Entah sejak kapan ia sudah berputar. Air itu keemasan, rata, tidak menginginkan apa-apa. Ia tidak sadar sedang bersenandung sampai Sekar menoleh.
 
 "Lagu apa itu?"
 

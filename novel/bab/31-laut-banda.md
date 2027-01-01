@@ -6,7 +6,7 @@ Di hanggar bawah lampu yang berantai itu masih menyala. Seseorang sudah membersi
 
 "Saya akan membawanya pulang," katanya. Ia tidak menoleh. "Ke lapangan itu. Dia selalu bilang rumputnya enak buat tiduran."
 
-Bayu berdiri di ambang pintu. Ia datang dengan banyak kalimat. Ia sudah menyusunnya semalaman sambil menggosok. Sekarang ia melihat tangan tua itu, yang satu berkerut karena bekas terbakar, sedang memegang sehelai sapu tangan yang basah, dan kalimat-kalimat itu masih ada, tetapi tidak ada yang bisa diberikan kepada orang ini yang belum ia miliki.
+Bayu berdiri di ambang pintu. Ia datang dengan banyak kalimat. Ia sudah menyusunnya semalaman sambil menggosok. Sekarang ia melihat tangan tua itu, yang satu berkerut karena bekas terbakar, sedang memegang sehelai sapu tangan yang basah, dan kalimat-kalimat itu masih ada, tetapi tidak satu pun berisi sesuatu yang belum diketahui orang tua ini.
 
 "Syalnya jangan dilepas," katanya.
 
@@ -44,7 +44,7 @@ Sekar menaruh kapurnya di satu titik di laut, di antara pulau-pulau yang kecil s
 
 Kapal selam itu kuning.
 
-"Aku bikin dari bulan Juni," kata Sekar. Ia menepuk lambungnya, yang pernah menjadi tangki air, dan jendelanya, yang pernah menjadi pintu mesin cuci. Kapten Laras menurunkannya ke laut dengan derek pesawat angkutnya. Ketika Sekar menelepon subuh itu dan mencoba menjelaskan, Kapten Laras memotongnya sesudah kalimat ketiga. *Nak, seumur hidup aku menghitung orang yang tidak sempat naik. Kirim saja alamatnya.* "Sejak Bromo. Tadinya mau buat hadiah ulang tahun. Terus aku ingat kamu nggak punya tanggal ulang tahun. Ya sudah, aku kerjakan pelan-pelan."
+"Aku bikin dari bulan Juli," kata Sekar. Ia menepuk lambungnya, yang pernah menjadi tangki air, dan jendelanya, yang pernah menjadi pintu mesin cuci. Kapten Laras menurunkannya ke laut dengan derek pesawat angkutnya. Ketika Sekar menelepon subuh itu dan mencoba menjelaskan, Kapten Laras memotongnya sesudah kalimat ketiga. *Nak, seumur hidup aku menghitung orang yang tidak sempat naik. Kirim saja alamatnya.* "Sejak Bromo. Tadinya mau buat hadiah ulang tahun. Terus aku ingat kamu nggak punya tanggal ulang tahun. Ya sudah, aku kerjakan pelan-pelan."
 
 "Hadiah apa?" tanya Bayu.
 
@@ -68,7 +68,7 @@ Jet-jet Direktorat terbang rapat. Di radio terdengar suara seorang anak muda yan
 
 Langit berkedip.
 
-Cuma itu. Putih, satu kali, seperti lampu kilat kamera yang sebesar dunia. Semua jarum di panel Bayu melompat dan rebah. Radio menjerit lalu diam. Mesin putih di belakangnya tersendat, bergumam, dan berjalan lagi. Damar tidak keberatan. Yang lain, yang punya kabel tembaga dan bahan bakar, keberatan.
+Cuma itu. Putih, satu kali, seperti lampu kilat kamera yang sebesar dunia. Semua jarum di panel Bayu melompat dan rebah. Radio menjerit lalu diam. Mesin putih di belakangnya tersendat, bergumam, dan berjalan lagi. Damar tidak keberatan. Yang lain, yang punya kabel tembaga dan bahan bakar, keberatan. Jet Cole dan Hana, yang perutnya sudah diisi damar untuk naik ke langit, hanya terbatuk.
 
 Jet kelabu yang paling depan batuk. Ada asap. Hidungnya turun.
 
@@ -168,7 +168,7 @@ Ia membalik foto itu. Empat belas tahun ia menghindarinya. *Hei, Label Cucian.* 
 
 *Baju, 6 tahun.*
 
-Di ekor sebuah pesawat tua ada tulisan SAJAP NUSANTARA. Ia sendiri yang menjelaskannya kepada Sekar. Ejaan lama. J dibaca Y. Ia mengatakannya keras-keras, dengan foto ini di sakunya, lima senti dari mulutnya.
+Di ekor sebuah pesawat tua ada tulisan SAJAP NUSANTARA. Sekar yang menjelaskannya, di hari pertama. Ejaan lama. J dibaca Y. Bayu mendengarnya jelas-jelas, dan mengangguk, dengan foto ini di sakunya, lima senti dari jantungnya.
 
 "Bukan label pakaian," kata Bayu. Ia mendengarnya seperti orang mendengar anak kecil belajar membaca. "Itu... itu namaku." Huruf-huruf itu kabur. "Ibu menulis namaku."
 
@@ -196,7 +196,7 @@ Lalu laut di sebelah sayapnya menggelembung, dan sebuah tangki air yang dicat ku
 
 Waktu sore mereka duduk di sayap. Kaki mereka di air.
 
-Persis seperti dulu, kecuali bahwa waktu itu ada oli dan angsa. Sekar basah sampai ke rambut; lemnya ternyata cukup sampai lima meter terakhir. Di pangkuannya ada sebuah radio kayu dengan kawat putus di atasnya. Ia meminta izin sebelum mengambilnya. Ia tidak tahu kepada siapa, jadi ia meminta kepada semuanya.
+Persis seperti dulu, kecuali bahwa waktu itu ada oli dan tehnya terlalu manis. Sekar basah sampai ke rambut; lemnya ternyata cukup sampai lima meter terakhir. Di pangkuannya ada sebuah radio kayu dengan kawat putus di atasnya. Ia meminta izin sebelum mengambilnya. Ia tidak tahu kepada siapa, jadi ia meminta kepada semuanya.
 
 Radio itu masih menyala. Sejak tadi. Suaranya seperti orang bernyanyi dari dalam kaleng biskuit.
 

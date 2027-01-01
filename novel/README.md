@@ -78,3 +78,4 @@ Kedua bab ini sama-sama akhir yang sebenarnya. Bab 36 menjelaskan kapan memilihn
 - [Plot hole dan perbaikannya](catatan/1-plot-hole.md)
 - [Kerangka bab](catatan/2-kerangka-bab.md)
 - [Garis waktu, umur, dan benda](catatan/3-garis-waktu.md)
+- [Adegan tambahan dan usulan untuk game](catatan/4-adegan-tambahan.md)

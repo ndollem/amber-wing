@@ -40,7 +40,7 @@ Senapan-senapan itu berhenti berputar.
 
 Di lembah itu, selama tiga atau empat detik, tidak ada yang bergerak kecuali seekor alpaka.
 
-"Meridian," kata Kapten Zainab. Ia ada di saluran resmi, dan suaranya sabar, seperti orang yang mengetuk pintu rumahnya sendiri. "Mohon kepastian. Benarkah Fajar mengarah ke kami?"
+"Meridian," kata Kapten Zainab. Ia ada di saluran resmi, dan suaranya sabar. "Mohon kepastian. Benarkah Fajar mengarah ke kami?"
 
 Saluran itu terbuka. Mereka semua mendengarnya terbuka. Ada bunyi ruangan, kipas angin, seseorang yang bernapas dekat sekali dengan mikrofon.
 
@@ -50,13 +50,13 @@ Lalu saluran itu ditutup. *Klik.*
 
 Pesawat tua itu jatuh ke lapangan gereja lebih daripada mendarat di sana. Bayu baru menginjak rumput ketika sepasang lengan mengangkatnya dari tanah. Mateo. Bau bawang dan asap kayu. "Kurus," kata Mateo ke telinga topinya. "Mereka kasih makan apa kamu di sana?" Lalu ia menurunkannya, memutarnya ke arah Rajawali, dan mendorongnya di antara tulang belikat seperti orang mendorong anak ke sekolah. Semuanya kurang dari lima detik.
 
-Di ambang dapur seorang perempuan bulat dengan sendok kayu melihat topi itu, kaca-kaca bundarnya, telinganya. Ia mengangguk sekali, seperti orang yang akhirnya menemukan pemilik mangkuk. Sekar sudah berlari ke ekor Rajawali dengan obeng di gigi dan kepingan inti yang masih berasap di dalam celemeknya.
+Di ambang dapur seorang perempuan bulat dengan sendok kayu melihat topi itu, kaca-kaca bundarnya, telinganya. Ia mengangguk sekali. Sekar sudah berlari ke ekor Rajawali dengan obeng di gigi dan kepingan inti yang masih berasap di dalam celemeknya.
 
 ***
 
 Yang dulu membawa bom sekarang perutnya penuh manusia.
 
-Rajawali itu bisa memuat enam puluh orang kalau tidak ada yang keberatan dengan alpaka. Bayu melompat dari pesawat tua yang berasap langsung ke kokpitnya. Mesin damar itu sudah menyala; ia melonjak terang waktu Bayu duduk, dan di barat, di balik gunung, sesuatu yang banyak dan sabar menoleh. Ia tidak bisa mematikannya. Kalau ia mematikannya mereka tidak bisa terbang.
+Rajawali itu bisa memuat enam puluh orang kalau tidak ada yang keberatan dengan alpaka. Bayu memanjat ke kokpitnya. Mesin damar itu sudah menyala; ia melonjak terang waktu Bayu duduk, dan di barat, di balik gunung, sesuatu yang banyak dan sabar menoleh. Ia tidak bisa mematikannya. Kalau ia mematikannya mereka tidak bisa terbang.
 
 Empat lembah ke timur ada dataran tinggi yang terlindung. Enam menit pergi, turunkan, empat menit kembali. Ia menghitungnya dan hasilnya empat kali jalan.
 
@@ -140,7 +140,7 @@ Ia jatuh sedikit. Lalu ia naik.
 
 "Kita terbang!" Ia bersorak, dan sebelas suara bersorak, dan ada yang tertawa begitu keras sampai cegukan. "Kita terbang, anak-anak! Lihat ke bawah, lihat, cantiknya, itu rumah kalian! Itu sungainya! Lihat..."
 
-Sorakan itu berubah. Ia tidak berhenti. Ia melunak, seperti orang yang menunjuk sesuatu supaya anak-anak tenang dan melihat.
+Sorakan itu berubah. Ia tidak berhenti. Ia melunak.
 
 "Ah," kata Mateo. "Lihat. Kondor."
 
@@ -184,7 +184,7 @@ Wajah Solheim. Di belakangnya ada ruangan yang penuh orang, dan orang-orang itu 
 
 "Fajar menghancurkan sepertiga armada mereka," katanya. "Mereka sedang mundur dari empat benua. Sekarang perang ini bisa kita akhiri." Ia berhenti. Ia kelihatan seperti orang yang sudah memutuskan untuk mengatakan kalimat berikutnya tanpa kertas. "Ada perintah penarikan untuk kalian. Badai radio memutusnya. Itu tidak dimaksudkan begini. Tuduhanmu dicabut, Bayu. Kami membutuhkanmu. Saya turut berduka soal teman kalian."
 
-*Umpan,* kata kertas hangus itu di saku Sekar. Tangannya sudah ada di sana. Zainab menaruh tangannya sendiri di atasnya, tanpa memandang, dan menekannya sebentar. "Besok," katanya dengan bibir saja. Kata itu sudah tidak bisa menolong siapa-siapa malam ini, dan di layar itu ada terlalu banyak orang yang sedang bersorak.
+*Umpan,* kata kertas hangus itu di saku Sekar. Tangannya sudah ada di sana. Zainab menaruh tangannya sendiri di atasnya, tanpa memandang, dan menekannya sebentar. "Besok," katanya dengan bibir saja. Kata *umpan* sudah tidak bisa menolong siapa-siapa malam ini, dan di layar itu ada terlalu banyak orang yang sedang bersorak.
 
 Cole berdiri. Matanya bengkak. Topi itu sudah kembali ke kepalanya, miring, telinganya terkulai. Ia mengambil layar itu dari batu dan menimbangnya di tangan, menghadap ke jurang.
 

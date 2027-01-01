@@ -82,13 +82,13 @@ Jadi Bayu berdiri, memegang pagar beton itu, dan merasa konyol, dan berteriak ke
 
 Suaranya pergi lama sekali.
 
-Togar memungut remah dari celananya dan memakannya. Ia tidak lagi melihat ke gedung itu. Ia melihat ke arah laut, ke utara, ke tempat langit di atas kaki cakrawala sedikit lebih terang daripada seharusnya.
+Togar memungut remah dari celananya dan memakannya. Ia tidak lagi melihat ke gedung itu. Ia melihat ke arah laut, ke timur, ke tempat langit di atas cakrawala sedikit lebih terang daripada seharusnya.
 
 "Kalau yang satu lagi," katanya pelan, "nggak ada perahu ke sana."
 
 Bayu memegang kain di pergelangannya. Ia membuka mulut, dan ada sesuatu yang sangat besar di belakang giginya, dan ia menutupnya lagi. Togar tidak menunggu jawaban. Ia menggeser duduknya sedikit sampai bahu mereka bersentuhan, dan mereka tinggal di situ sampai orang di perahu memanggil.
 
-Di perjalanan pulang, di perahu, ia baru sadar bahwa itu kata-kata pertamanya hari itu yang lebih keras dari bisikan. Togar duduk di haluan. Topi itu kekecilan, tetapi entah bagaimana ia mulai kelihatan pantas.
+Di perahu, dalam perjalanan pulang, Bayu baru sadar bahwa teriakan tadi kata-kata pertamanya hari itu yang lebih keras dari bisikan. Togar duduk di haluan. Topi itu kekecilan, tetapi entah bagaimana ia mulai kelihatan pantas.
 
 ***
 

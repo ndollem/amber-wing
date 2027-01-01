@@ -2,7 +2,7 @@
 
 Dua titik merah berkedip di peta dunia. Jarak di antara keduanya sebelas ribu kilometer.
 
-Mereka semua sudah ada di ruang peta itu sejak lewat tengah malam. Dua hari lagi. Di geladak orang-orang mengelas di bawah lampu. Cole tertidur di kursi dengan topi menutupi mata. Bayu berdiri dengan kedua tangan di tepi meja, menghafalkan jalur naik, dan mula-mula ia tidak menyadari bahwa pengeras suara sedang bicara. Dua-duanya sekaligus.
+Mereka semua sudah ada di ruang peta itu sejak lewat tengah malam. Kurang dari dua hari lagi. Di geladak orang-orang mengelas di bawah lampu. Cole tertidur di kursi dengan topi menutupi mata. Bayu berdiri dengan kedua tangan di tepi meja, menghafalkan jalur naik, dan mula-mula ia tidak menyadari bahwa pengeras suara sedang bicara. Dua-duanya sekaligus.
 
 "Karam?" Angin yang kencang. Orang-orang berteriak dalam bahasa yang lain. "Halo? Ini Togar!"
 
@@ -20,7 +20,7 @@ Dua titik. Bayu melihat yang satu. Ia melihat yang lain. Armada gabungan sudah d
 
 Kedua suara itu tidak berhenti. Togar sedang menceritakan lelucon kepada anak buahnya. Bayu mengenal lelucon itu. Itu lelucon Gilang, yang soal bebek, dan tidak lucu waktu Gilang yang menceritakannya. Kapten Laras menghitung. *Seratus tujuh puluh. Seratus tujuh puluh satu, geser sedikit, Sayang, ada yang mau duduk.*
 
-*Raka akan masuk dari kanan,* pikir Bayu. Raka akan tahu. Ia memakai topi putih dan dagu yang terangkat dan semua orang di ruangan itu melihat kepadanya.
+*Raka akan masuk dari kanan,* pikir Bayu. Raka akan tahu. Ia sendiri cuma berdiri di sana dengan topi putih dan dagu terangkat dan semua orang di ruangan itu melihat kepadanya.
 
 "Gar," katanya ke mikrofon. Ia harus mengulanginya. "Gar. Kapten Laras ada di tempat lain. Mereka juga diserang. Aku..."
 
@@ -48,7 +48,7 @@ Kabut itu naik setinggi awan. Matahari pagi masuk ke dalamnya dan di mana-mana a
 
 "Lihat, Sayang, itu dia!" Kapten Laras tertawa, dan tawanya basah. "Yang main petak umpet dulu itu!"
 
-Ia ada di dalam jet yang berdengung, dengan inti yang mengenalnya, di dalam topi yang tidak mengenalnya, dan ia belum pernah terbang sebaik itu. Ia tahu dengan dingin bahwa ia sedang terbang sempurna. Setiap belokan itu belokan yang benar. Cole di kanannya, Hana di kiri, Zainab di atas. Cincin. Berguling. Ia menarik mereka ke dalam kabut dan meninggalkan mereka di sana dan keluar di sisi sebelah sana. Ia menyelesaikannya dalam dua puluh enam menit.
+Bayu ada di dalam jet yang berdengung, dengan inti yang mengenalnya, di dalam topi yang tidak mengenalnya, dan ia belum pernah terbang sebaik itu. Ia tahu dengan dingin bahwa ia sedang terbang sempurna. Setiap belokan itu belokan yang benar. Cole di kanannya, Hana di kiri, Zainab di atas. Cincin. Berguling. Ia menarik mereka ke dalam kabut dan meninggalkan mereka di sana dan keluar di sisi sebelah sana. Ia menyelesaikannya dalam dua puluh enam menit.
 
 Ia mencoba untuk tidak menghitung apa lagi yang bisa selesai dalam dua puluh enam menit.
 
@@ -96,7 +96,7 @@ Ia selalu membayangkannya seperti penanda di kaca jet, angka-angka hijau, sesuat
 
 Togar mengatakan sesuatu. Cuma satu kata, dan radio itu sudah tidak menyampaikan apa-apa lagi.
 
-Di atas Samudra Hindia sebuah jet sedang terbang ke timur dengan burner terbuka. Ia sudah terbang begitu selama satu jam. Ia tahu jaraknya. Pilotnya mendengarkan desis di telinganya dan tidak mengecilkannya, sampai jauh di depan, di kaki langit yang gelap, muncul sebuah garis emas. Garis itu halus sekali. Ia meliuk naik turun mengikuti punggung gunung, dari ujung ke ujung, seperti tulisan tangan.
+Sebuah jet sedang terbang ke timur dengan burner terbuka. Ia sudah terbang begitu sejak air terjun itu, menyeberangi laut, sampai lautnya habis dan malam turun dan gunung-gunung mulai. Ia tahu jaraknya. Ia sudah tahu dari semula bahwa jaraknya terlalu jauh. Pilotnya mendengarkan desis di telinganya dan tidak mengecilkannya, sampai jauh di depan, di kaki langit yang gelap, muncul sebuah garis emas. Garis itu halus sekali. Ia meliuk naik turun mengikuti punggung gunung, dari ujung ke ujung, seperti tulisan tangan.
 
 "Karam," kata Zainab. Ia ada di sayap kirinya. Ia sudah ada di sana sejak tadi. "Pulang."
 

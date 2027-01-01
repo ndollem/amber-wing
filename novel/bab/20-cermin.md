@@ -6,7 +6,7 @@ Padang garam itu rata dari ujung ke ujung, sepuluh ribu kilometer persegi, dan h
 
 Patroli rutin. Sudah sembilan hari sejak Amazon. Empat yang lain tersebar di tepi, masing-masing seratus kilometer. Ia di tengah. Cole yang menyarankan pembagian itu, tanpa melihat ke matanya. Ia tidak menagih; tetapi setiap malam di ruang makan ia duduk agak lebih lama daripada perlu, dengan piring yang sudah kosong, dan setiap malam Bayu berkata kepada dirinya sendiri, *besok.*
 
-Tadi pagi Sekar berdiri di bawah sayapnya, pucat, dengan tangan kosong. "Nanti waktu kamu pulang," katanya, "ada yang harus kubilang. Ada yang hilang dari lokerku." Bayu mengira itu soal obeng.
+Tadi pagi Sekar berdiri di bawah sayapnya, pucat, dengan tangan kosong. "Nanti waktu kamu pulang," katanya, "ada yang harus kubilang. Sudah seminggu kucari. Ada yang hilang dari lokerku." Bayu mengira itu soal obeng.
 
 Lalu di cakrawala ada sebuah titik. Dan di bawahnya, menyentuhnya, titik yang sama.
 
@@ -98,7 +98,9 @@ Ke kiri.
 
 Waktu empat jet itu sampai, yang ada tinggal langit, langit, dan seorang pilot yang berputar-putar di antara keduanya dengan tangki hampir kosong. Goresan-goresan di garam itu sudah mulai tertutup air.
 
-"Tiga kali!" Ia tidak bisa berhenti berjalan. Ruang siaga Meridian panjangnya sembilan langkah. Tangannya terbentang, miring kiri, kanan, kiri, dan ia tahu bagaimana kelihatannya dan tidak bisa menghentikannya. "Kiri, kanan, kiri! Cuma aku dan dia yang tahu itu! Dia yang mengarang, di dermaga, pakai tangan begini! Dan kainnya! Aku lihat sendiri kainnya, *ini*, sobekannya, ini separuhnya!" Ia mengacungkan pergelangannya.
+Mereka menggiringnya pulang. Di radio tidak ada yang bertanya apa-apa, dan itu seharusnya sudah cukup memberitahunya.
+
+"Tiga kali!" Bayu tidak bisa berhenti berjalan. Ruang siaga Meridian panjangnya sembilan langkah. Tangannya terbentang, miring kiri, kanan, kiri, dan ia tahu bagaimana kelihatannya dan tidak bisa menghentikannya. "Kiri, kanan, kiri! Cuma aku dan dia yang tahu itu! Dia yang mengarang, di dermaga, pakai tangan begini! Dan kainnya! Aku lihat sendiri kainnya, *ini*, sobekannya, ini separuhnya!" Ia mengacungkan pergelangannya.
 
 Mereka melihat kain itu. Mereka melihatnya dengan lembut sekali.
 

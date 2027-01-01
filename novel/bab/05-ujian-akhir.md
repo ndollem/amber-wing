@@ -78,7 +78,7 @@ Ia berdiri di tengah laut, hitam dan sangat tua, dan sepertiga bagian atasnya su
 
 "Siap, Mayor!"
 
-Suara Raka yang paling mantap. Suara Togar tidak ada. Bayu menoleh. Jet berekor biru itu terbang rapat sekali dengan ekor jingga, lebih rapat daripada yang diajarkan, seperti orang yang mau menarik lengan temannya dan tidak berani. Di radio terdengar *klik*, seseorang menekan tombol bicara; napas; lalu *klik*, dilepas. Itu terjadi dua kali. Yang kuning malah belum naik. Gilang sakit perut, kata menara.
+Suara Raka yang paling mantap. Suara Togar tidak ada. Bayu menoleh. Jet berekor biru itu terbang rapat sekali dengan ekor jingga, lebih rapat daripada yang diajarkan. Di radio terdengar *klik*, seseorang menekan tombol bicara; napas; lalu *klik*, dilepas. Itu terjadi dua kali. Yang kuning malah belum naik. Gilang sakit perut, kata menara.
 
 Gerbang pertama. Mereka melewatinya seperti jari-jari satu tangan. Selama empat belas minggu Bayu belajar terbang sendirian, dan belum pernah ia merasakan ini: ada sayap di kiri dan kanan, jaraknya tetap, dan kalau yang satu miring yang lain sudah tahu. Ia menikmatinya dengan malu-malu.
 
@@ -86,7 +86,7 @@ Abu halus mulai menempel di kaca. Gerbang kedua berdiri di atas ombak yang sudah
 
 Di sudut panelnya sebuah lampu kecil berkedip.
 
-Lampu itu sudah empat belas minggu berwarna amber. Ia sudah menjadi semacam teman. Bayu meliriknya, dan lampu itu berkedip sekali lagi, seperti orang yang ragu di depan pintu, lalu berubah.
+Lampu nilai itu ikut pindah bersama namanya, ke jet mana pun ia dipindahkan, dan sudah empat belas minggu warnanya amber. Ia sudah menjadi semacam teman. Bayu meliriknya, dan lampu itu berkedip sekali lagi, seperti orang yang ragu di depan pintu, lalu berubah.
 
 Ia mengetuknya. Ia mengetuknya lagi, lebih keras.
 
@@ -144,7 +144,7 @@ Ia sungguh-sungguh menyesal sudah merepotkan. Mayor itu sudah begitu senang tadi
 
 Di menara, Mayor Wulan memejamkan mata.
 
-Gilang, yang berdiri menempel di dinding dengan dua petugas memegangi lengannya, melihatnya. Ia melihat bibir mayor itu menjadi garis. Ia melihat Marsekal di kursi belakang, yang sejak tadi tidak bergerak sama sekali, mengangkat kepala. Dan ia melihat Mayor Wulan, pelan sekali, seperti tidak mau ada yang tahu, mengangguk kepada dirinya sendiri.
+Gilang melihatnya. Ia berdiri menempel di dinding dengan dua petugas memegangi lengannya. Ia sudah sampai di ruangan ini sebelum gerbang pertama, dan waktu melihat siapa yang duduk di kursi belakang, yang keluar dari mulutnya cuma *sakit perut*. Sekarang ia melihat bibir mayor itu menjadi garis. Ia melihat Marsekal, yang sejak tadi tidak bergerak sama sekali, mengangkat kepala. Dan ia melihat Mayor Wulan, pelan sekali, mengangguk kepada dirinya sendiri.
 
 ***
 
@@ -168,7 +168,7 @@ Derau.
 
 "Lewat."
 
-"Kamu..." Petir. Dalam terangnya Bayu melihat helm itu, menunduk ke kaca, dan satu tangan mengelap abu dari sebelah dalam, seperti orang bodoh, seperti dia dulu mengelap cat kuning. "Kamu dengar yang Gilang bilang tadi, kan?"
+"Kamu..." Petir. Dalam terangnya Bayu melihat helm itu, menunduk ke kaca, dan satu tangan mengelap abu dari sebelah dalam, seperti dia dulu mengelap cat kuning. "Kamu dengar yang Gilang bilang tadi, kan?"
 
 "Dengar," kata Bayu. Ia memikirkannya sebentar. "Marahnya nanti saja, kalau sudah di bawah. Sekarang ikuti lampuku, ya. Pelan-pelan."
 
@@ -192,7 +192,7 @@ Napas. Napas. "...Sudah. Sudah kelihatan."
 
 "Bagus. Masih di sini."
 
-Udara panas itu mengangkat mereka. Jarum ketinggian naik, sedikit demi sedikit. Angin mereda, seperti kadang-kadang terjadi di tengah badai, seperti di tengah orang bertengkar ketika keduanya perlu menarik napas.
+Udara panas itu mengangkat mereka. Jarum ketinggian naik, sedikit demi sedikit. Angin mereda. Di tengah orang bertengkar pun ada saat keduanya perlu menarik napas.
 
 "Aku nggak ngerti," kata Raka di dalam jeda itu. "Setelah semua yang aku lakukan ke kamu. Teh itu. Lokermu. Misil itu, aku tahu soal misil itu, aku diam saja." Ia berhenti. "Kenapa kamu tetap datang?"
 

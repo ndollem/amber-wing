@@ -2,7 +2,7 @@
 
 Roti itu dibagi dua belas, satu untuk Jarum yang menjaga radio di ujung gua, dan Mateo mengukurnya dengan mata, karena di kampungnya orang yang membagi roti mendapat potongan terakhir dan tidak boleh mengeluh.
 
-Di depan mulut gua, air terjun jatuh seperti tirai. Ia begitu keras sampai orang harus bicara ke telinga. Di belakang tirai itu, di ruang batu yang lembap dan gelap, sebelas jet berdiri berdesakan, dan sebelas orang duduk di tanah. Lima punya dia. Enam yang lain datang kemarin.
+Di depan mulut gua, air terjun jatuh seperti tirai. Ia begitu keras sampai orang harus bicara ke telinga. Di belakang tirai itu, di ruang batu yang lembap dan gelap, sebelas jet berdiri berdesakan, dan sebelas orang duduk di tanah. Lima orangnya sendiri. Enam yang lain datang kemarin.
 
 Skuadron kedua. Jet mereka kelabu, sama semua, baru. Orangnya juga baru. Yang tertua dua puluh tiga. Seorang dari Ghana, seorang dari Portugal, dua dari Korea yang selalu tertawa bersamaan. Sejak Lumbung jatuh anak-anak mendaftar di mana-mana. Semuanya mau terbang seperti Karam. Semalam Mateo melihat salah satu dari mereka memandangi Karam makan, dengan takzim, dan Karam akhirnya menumpahkan supnya.
 
@@ -11,8 +11,6 @@ Yang paling muda duduk di dekat air. Ia melukis sebuah lampu kecil di helmnya se
 "Lampu kecil itu, kamu yang lukis?" Mateo menyodorkan potongan yang paling besar. Ia harus mendekat ke telinganya. "Lebih bagus daripada punya kami! Punyaku seperti telur!"
 
 Anak itu nyengir. Giginya ada yang belum tumbuh penuh. Ya Tuhan, pikir Mateo. Ia mau menanyakan namanya. Tetapi Kapten Zainab mengangkat tangan, dan semua orang menoleh, dan ia berpikir, *nanti saja, waktu pulang.*
-
-Nanti ia akan memikirkan kalimat itu lama sekali.
 
 Kapten Zainab menggambar di batu dengan jari yang dicelupkan ke air. Gunung berpuncak rata. Di atasnya pos pengintai. Jalan masuk, jalan keluar. Batu itu hangat; gambarnya mengering di belakang jarinya sementara ia masih menggambar, sehingga rencana itu lenyap sambil dibuat.
 
@@ -64,7 +62,7 @@ Di radio Mateo berteriak. Tidak ada kata-katanya. Mesin di telinga Bayu mencoba 
 
 Lalu semua kapal itu menyingkir.
 
-Serempak. Mereka membuka barisan di sebelah timur seperti orang membuka tirai. Matahari baru saja terbit di sana, dan dari bawah, dari kiri, naik sebuah kapal yang sendirian.
+Serempak. Mereka membuka barisan di sebelah timur. Matahari baru saja terbit di sana, dan dari bawah, dari kiri, naik sebuah kapal yang sendirian.
 
 Ia kecil dan ramping. Ia lebih menyerupai jet daripada kapal. Ia naik dengan santai, berhenti di depan mereka, dan matahari ada persis di belakang bahu kanannya.
 
@@ -90,7 +88,7 @@ Sepuluh kali. Bayu menghitung. Sepuluh kali ia ada di tempat yang sempurna. Cole
 
 "Keluar lewat air terjun!" Zainab menemukan celah dan tidak membuang waktu untuk heran. "Sekarang! Karam! Itu perintah!"
 
-Ia menembus tirai air itu yang terakhir. Dingin, gelap, gemuruh, lalu hutan.
+Bayu yang terakhir menembus tirai air itu. Dingin, gelap, gemuruh, lalu hutan.
 
 Tidak ada yang mengejar.
 
@@ -102,7 +100,7 @@ Tidak ada yang mengejar.
 
 Di Meridian hujan. Di ruang skuadron kedua ada enam ranjang.
 
-Mateo melipat selimutnya. Ia melakukannya satu demi satu, sudut ketemu sudut, karena harus ada yang melakukannya dan ia tidak mau itu orang yang tidak pernah melihat mereka makan. Di meja ada setengah potong roti. Anak itu menyimpannya untuk nanti. Mateo memegangnya sebentar. Ia tidak tahu apa yang harus dilakukan orang dengan setengah potong roti seperti itu. Akhirnya ia membungkusnya dengan saputangan dan memasukkannya ke tas.
+Mateo melipat selimut mereka satu demi satu, sudut ketemu sudut, karena harus ada yang melakukannya dan ia tidak mau itu orang yang tidak pernah melihat mereka makan. Di meja ada setengah potong roti. Anak itu menyimpannya untuk nanti. Mateo memegangnya sebentar. Ia tidak tahu apa yang harus dilakukan orang dengan setengah potong roti seperti itu. Akhirnya ia membungkusnya dengan saputangan dan memasukkannya ke tas.
 
 Ia bertanya kepada tujuh orang siapa nama anak itu. Mereka memberinya nomor.
 

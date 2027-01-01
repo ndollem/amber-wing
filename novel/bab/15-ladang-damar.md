@@ -96,13 +96,13 @@ Zainab tidak menegurnya.
 
 "Sektor empat," kata Hana.
 
-Sesudah itu ada jeda. Dalam dua bulan Bayu belum pernah mendengar jeda di tengah laporan Hana; laporannya selalu satu potong, seperti balok.
+Sesudah itu ada jeda. Selama ini Bayu belum pernah mendengar jeda di tengah laporan Hana; laporannya selalu satu potong, seperti balok.
 
 "...Bom dijatuhkan. Tepat sasaran. Seratus persen."
 
 Debu menutup semuanya di sebelah sana.
 
-Sekarang yang tinggal hanya utara. Jet cokelat pasir itu turun dari barisan. Ia turun sendirian, rendah, terlalu rendah untuk seorang pembom, sampai mesinnya pasti menggetarkan atap-atap yang tidak bisa bergetar lagi. Zainab mematikan penerjemahnya. Jadi yang mereka dengar di radio bukan mesin itu. Yang mereka dengar suaranya sendiri, dalam bahasanya sendiri, suara yang belum pernah ia pakai di depan mereka. Mereka tidak mengerti kata-katanya, dan semuanya mengerti. Seperti itulah orang bicara di ambang kamar, dengan satu tangan di sakelar lampu.
+Sekarang yang tinggal hanya utara. Jet cokelat pasir itu turun dari barisan. Ia turun sendirian, rendah, terlalu rendah untuk menjatuhkan bom, sampai mesinnya pasti menggetarkan atap-atap yang tidak bisa bergetar lagi. Zainab mematikan penerjemahnya. Jadi yang mereka dengar di radio bukan mesin itu. Yang mereka dengar suaranya sendiri, dalam bahasanya sendiri, suara yang belum pernah ia pakai di depan mereka. Mereka tidak mengerti kata-katanya, dan semuanya mengerti. Seperti itulah orang bicara di ambang kamar, dengan satu tangan di sakelar lampu.
 
 "*Ku yi barci lafiya, 'ya'yana.*"
 
@@ -138,7 +138,7 @@ Mereka diam. Kapal itu berderit.
 
 Ruang rapat kosong. Di dinding, peta hasil hari itu menyala untuk siapa saja yang mau melihatnya, dan yang mau hanya satu orang.
 
-Lima sektor. Sebagian besar hitam. Sektor dua cuma sepertiga. Angka di sampingnya jujur: *33%. Meleset (angin).* Hana membacanya tanpa heran; ia bisa menghitung arah angin.
+Lima sektor. Sebagian besar hitam. Yang lima, yang tadi siang dikunci Mateo, sudah dibakar pesawat Direktorat sebelum magrib; tidak ada yang memberitahunya. Sektor dua cuma sepertiga. Angka di sampingnya jujur: *33%. Meleset (angin).* Hana membacanya tanpa heran; ia bisa menghitung arah angin.
 
 Sektor empat masih keemasan. Seluruhnya. Cahaya dari layar itu jatuh di wajahnya.
 

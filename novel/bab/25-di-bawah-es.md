@@ -8,7 +8,7 @@ Di pintu kabin jadwal Mateo masih tertempel. *Senin Rabu Jumat Cole.* Ini hari S
 
 Bayu membuka pita itu. Seragam. Bahunya punya tulang sendiri. Sebuah topi penerbang, putih, bersih, belum pernah menyentuh kepala siapa pun, dan kacamata yang kacanya seperti cermin. Ada kartu kecil: *Untuk wajah perang ini.*
 
-Ia melepas topinya. Jarinya mencari kancing di bawah dagu dan berhenti di sana. Orang yang memakai topi ini, pikirnya, bilang *nanti kita makan bareng*. Orang yang memakai topi ini selalu melihat hal-hal yang tidak ada dan tidak pernah melihat yang ada. Ia melihatnya di tangannya, kulit tua, telinga terkulai, dan untuk pertama kali sejak umur enam tahun ia tidak tahu siapa yang akan menyelesaikan perang itu kalau bukan orang lain.
+Ia melepas topinya. Jarinya mencari kancing di bawah dagu dan berhenti di sana. Orang yang memakai topi ini, pikirnya, bilang *nanti kita makan bareng*. Orang yang memakai topi ini selalu melihat hal-hal yang tidak ada dan tidak pernah melihat yang ada. Ia melihatnya di tangannya, kulit tua, telinga terkulai, dan untuk pertama kali sejak umur enam tahun ia berpikir bahwa yang satu ini sebaiknya dikerjakan orang lain.
 
 Ia mencari Sekar di hanggar. "Simpan dulu," katanya. "Cuma sampai selesai."
 
@@ -24,7 +24,7 @@ Mereka masih menyisakan tempat untuk Mateo.
 
 Tidak ada yang menyuruhnya. Empat orang berdiri di tepi sebuah retakan di Antartika, menghadap ke bawah, dan di antara Cole dan Hana ada ruang yang cukup untuk satu orang yang agak lebar. Hana memperhatikannya karena ia memperhatikan jarak. Tiga minggu sudah, di ruang makan, di lift, di geladak. Tubuh mereka mengingatnya lebih lama daripada yang bisa diperintahkan.
 
-Segalanya putih sampai ke cakrawala. Langit di atasnya seperti madu. Angin menyapu salju yang halus seperti asap, dan di depan kaki mereka bumi terbelah selebar kota. Dari kedalamannya naik sebuah cahaya. Redup sekali. Amber, tetapi amber yang lain, lebih cokelat, seperti foto yang sudah lama.
+Segalanya putih sampai ke cakrawala. Langit di atasnya berwarna madu. Angin menyapu salju yang halus, dan di depan kaki mereka bumi terbelah selebar kota. Dari kedalamannya naik sebuah cahaya. Redup sekali. Amber, tetapi amber yang lain, lebih cokelat, seperti foto yang sudah lama.
 
 Cole memakai topi rajut oranye di bawah penutup telinganya. Akibatnya penutup telinga itu tidak bisa menutup telinga. Ia tidak peduli.
 
@@ -132,7 +132,7 @@ Ia mengulurkan tangannya ke arah Hana. Ia tidak menyebutkan apa yang ia minta.
 
 Hana memandang buku gambarnya. Ia menyerahkannya. Itu perintah.
 
-Mereka berdua memandangi mantel abu-abu itu menjauh di atas salju. Segelas air di tangannya. Dalam udara sedingin ini air itu belum membeku, karena ia baru dituang, dan Bayu tahu bahwa ia akan membeku di sana, di gelas itu, tanpa pernah diminum.
+Mereka berdua memandangi mantel abu-abu itu menjauh di atas salju. Segelas air di tangannya. Dalam udara sedingin ini air itu belum membeku, karena ia baru dituang, dan Bayu tahu bahwa air itu akan membeku di sana, di gelas itu, tanpa pernah diminum.
 
 Hana menunggu sampai orang itu masuk ke tenda yang paling jauh. Ia menunggu lima detik lagi. Kemudian ia melepas sarung tangan kirinya.
 

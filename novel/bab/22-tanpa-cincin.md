@@ -32,7 +32,7 @@ Sekar sedang mengintip ke koridor. Ia berhenti. Di bawah topi koki itu rambutnya
 
 Tangan yang memegang tutup nampan itu turun pelan-pelan.
 
-"Raka yang minta," katanya. Ia bicara cepat, cepat sekali, seperti orang yang berlari di atas es dan tahu apa yang terjadi kalau berhenti. "Jangan bilang siapa-siapa, katanya, sampai kita tahu. Terus Raka nggak ada. Terus aku mau bilang, di Norwegia, aku sudah pegang kertasnya. Aku takut. Kalau kubilang semuanya, setiap garis itu, jam berapa, di mana, kamu bakal pergi sendirian. Malam itu juga. Kamu kan memang begitu orangnya. Jadi aku simpan. Aku simpan di sepatu lima bulan, dan begitu kupindah ke loker, *satu malam*, Yu, mereka geledah..." Ia menggigit bibirnya. Matanya penuh. "Maaf, ya."
+"Raka yang minta," katanya. Ia bicara cepat, cepat sekali, seperti orang yang berlari di atas es dan tahu apa yang terjadi kalau berhenti. "Jangan bilang siapa-siapa, katanya, sampai kita tahu. Terus Raka nggak ada. Terus aku mau bilang, di Norwegia, aku sudah pegang kertasnya. Aku takut. Kalau kubilang semuanya, setiap garis itu, jam berapa, di mana, kamu bakal pergi sendirian. Malam itu juga. Kamu kan memang begitu orangnya. Jadi aku simpan. Aku simpan di sepatu lima bulan, dan begitu kupindah ke loker, *seminggu*, Yu, mereka geledah..." Ia menggigit bibirnya. Matanya penuh. "Maaf, ya."
 
 Bayu memikirkannya. Ia akan pergi sendirian. Ya. Malam itu juga, tanpa pamit, dan merasa dirinya sangat baik.
 
@@ -120,7 +120,7 @@ Sekar tertawa. Ia tertawa sambil menangis dan membuang ingus ke lengan baju koki
 
 Tinggal satu.
 
-Ngarai habis. Di depan, rata dan hitam, lalu segaris putih yang bergerak. Ombak. Jet cokelat pasir itu tepat di belakang mereka. Ia tidak memakai sandiwara. Ia selalu lebih baik daripada mereka semua. Nada di telinga Bayu semakin rapat, semakin rapat, sampai tidak ada lagi sela di antaranya, sampai menjadi satu garis lurus yang panjang.
+Jet cokelat pasir itu mengikuti mereka berjam-jam, tanpa bicara, dengan jarak yang tidak pernah berubah. Ngarai habis, lalu gurun, lalu semak. Menjelang akhir malam, di depan, rata dan hitam, ada segaris putih yang bergerak. Ombak. Sekarang jet itu mendekat. Ia tidak memakai sandiwara. Ia selalu lebih baik daripada mereka semua. Nada di telinga Bayu semakin rapat, semakin rapat, sampai tidak ada lagi sela di antaranya, sampai menjadi satu garis lurus yang panjang.
 
 Terkunci. Dari jarak itu orang tidak mungkin meleset. Dari jarak itu orang bisa membaca huruf-huruf di ekor.
 

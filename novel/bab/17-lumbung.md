@@ -2,7 +2,7 @@
 
 Garis-garis itu dicat dengan kuas kecil, putih, di bawah kokpit, di sebelah gambar lampu.
 
-Yang melakukannya seorang awak geladak bernama Tomasz, dan ia melakukannya untuk semua pilot, dengan bangga, sesudah setiap misi. Lima garis, lalu yang kelima melintang. Bayu tidak pernah memintanya. Ia tidak pernah menemukan saat yang tepat untuk memintanya berhenti. Pagi itu, waktu ia menaiki tangga, garis-garisnya sudah sampai di bawah sayap.
+Yang melakukannya seorang awak geladak bernama Tomasz, dan ia melakukannya untuk semua pilot, dengan bangga, sesudah setiap misi. Empat garis, lalu yang kelima melintang. Bayu tidak pernah memintanya. Ia tidak pernah menemukan saat yang tepat untuk memintanya berhenti. Pagi itu, waktu ia menaiki tangga, garis-garisnya sudah sampai di bawah sayap.
 
 "Empat puluh satu," kata Tomasz lewat mesin di telinga mereka. Ia mengacungkan jempol yang belepotan putih. "Bagus!"
 
@@ -86,7 +86,7 @@ Mereka terus. Tiga jet, kemudian sesuatu menggores sayap yang oranye, dan asap t
 
 "Itu nggak ada di sini waktu umurku tujuh," kata Cole.
 
-"Mesinku habis, Teman-teman," kata Mateo. Ia terdengar riang, seperti orang yang melihat bahwa ia toh harus turun di halte ini. "Kubukakan pintunya buat kalian."
+"Mesinku habis, Teman-teman," kata Mateo. Ia terdengar riang. "Kubukakan pintunya buat kalian."
 
 Ia melewati mereka berdua, rendah, batuk, berasap, dan menembakkan semua yang ia punya. Delapan misil. Tembok batu itu melompat. Di tengahnya sebuah lubang terbuka, dan di balik lubang itu ada cahaya matahari.
 
@@ -98,7 +98,7 @@ Mereka lewat. Di spion Bayu melihat jet oranye itu meluncur di atas air, memantu
 
 Ngarai itu habis, dan langitnya tidak ada.
 
-Yang ada di atas mereka adalah perut kapal itu. Dari bibir ngarai tadi ia toska. Dari sini, dari bawah, sedekat ini, ia ternyata tembus cahaya. Di dalamnya keemasan. Ia seperti langit-langit yang terbuat dari madu, dari ujung ke ujung, dan di dalam madu itu ada bayangan-bayangan kecil. Gelap, berderet, rapi sekali. Seperti sarang lebah. Ribuan. Mereka lewat di atas kaca Bayu terlalu cepat untuk dilihat. Ia mencoba. Ada sesuatu pada bentuknya yang
+Yang ada di atas mereka adalah perut kapal itu. Dari bibir ngarai tadi ia toska. Dari sini, dari bawah, sedekat ini, ia ternyata tembus cahaya. Di dalamnya keemasan. Ia seperti langit-langit yang terbuat dari madu, dari ujung ke ujung, dan di dalam madu itu ada bayangan-bayangan kecil. Gelap, berderet, rapi sekali. Seperti sarang lebah. Ribuan. Mereka lewat di atas kaca Bayu terlalu cepat untuk dilihat. Ia mencoba. Ada sesuatu pada bentuknya yang...
 
 "Buat Danny," kata Cole. Giginya beradu. "Buat Kano. Buat akademimu. Ayo, Karam, naik!"
 
@@ -176,7 +176,7 @@ Sepatu itu berdiri tegak di atas pasir, seperti baru dilepas di depan pintu ruma
 
 Cuma sebelah.
 
-Ia mengarahkan senternya ke sekeliling. Tidak ada rumah. Tidak ada jalan. Tidak ada apa-apa selain gurun sampai ke ujung dunia, di mana tidak pernah ada siapa-siapa yang tinggal.
+Ia mengarahkan senternya ke sekeliling. Tidak ada rumah. Tidak ada jalan. Tidak ada apa-apa selain gurun sampai ke ujung dunia, gurun yang tidak pernah ditinggali siapa-siapa.
 
 "Kok ada sepatu di sini...?" katanya.
 

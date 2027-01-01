@@ -20,7 +20,7 @@ Angin di geladak itu membawa bau garam dan solar. Bayu berdiri di sana dengan sa
 
 Di depan mereka ada lima jet.
 
-Tidak ada dua yang sama. Yang satu kelabu tua, tampan, dengan hidung bergambar kepala banteng bertanduk panjang. Yang satu gendut dan oranye, dengan kompor kecil diikat di belakang kursi. Yang satu putih dan bersih seperti ruang operasi. Yang satu cokelat pasir dengan bekas tembakan yang tidak dicat ulang. Dan di ujung ada sebuah Alap berekor jingga, yang dikenalnya. Di lambung masing-masing, di bawah kokpit, ada lukisan sebuah lampu. Bentuknya tidak seragam; kelihatannya mereka melukisnya sendiri-sendiri. Warnanya seragam.
+Tidak ada dua yang sama. Yang satu merah tua, tampan, dengan hidung bergambar kepala banteng bertanduk panjang. Yang satu gendut dan oranye, dengan kompor kecil diikat di belakang kursi. Yang satu putih bergaris biru, bersih seperti ruang operasi. Yang satu cokelat pasir dengan bekas tembakan yang tidak dicat ulang. Dan di ujung ada sebuah Alap berekor jingga, yang dikenalnya. Di lambung masing-masing, di bawah kokpit, ada lukisan sebuah lampu. Bentuknya tidak seragam; kelihatannya mereka melukisnya sendiri-sendiri. Warnanya seragam.
 
 "Siapa yang melukis di jetmu?" bisik Sekar.
 
@@ -70,7 +70,7 @@ Mateo memandang mereka berdua, lalu memandang Zainab. Zainab sedang mengaduk teh
 
 Tiga hari lewat seperti itu. Mereka tidak bertengkar. Mereka makan semeja, mereka antre kamar mandi, dan Bayu selalu tertawa dua detik sesudah semua orang selesai tertawa. Sekar dapat kabin sendiri di sebelah gudang cat dan sudah mengenal semua montir. Pada sore yang ketiga pengeras suara memanggil skuadron itu dengan namanya.
 
-Mereka terbang semalaman. Lima jet, satu pesawat bengkel dengan Sekar di dalamnya, ke arah barat laut, lalu ke utara, di atas hutan, di atas dataran yang lampunya jarang-jarang. Di formasi itu orang-orang bercakap tentang hal yang tidak ia kenal: nama-nama, sebuah pesta, sebuah insiden dengan kambing. Jet yang dipinjamkan kepadanya sebuah Walet, sebab yang lain terlalu lebar untuk tempat yang akan mereka datangi, kata Zainab. Tempat itu bernama Karakoram. Menjelang pagi kaki langit di depan mereka bergerigi, dan makin dekat makin tinggi, dan tidak berhenti tinggi.
+Mereka terbang semalaman. Lima jet, satu pesawat bengkel dengan Sekar di dalamnya, ke arah barat laut, lalu ke utara, di atas hutan, di atas dataran yang lampunya jarang-jarang. Di formasi itu orang-orang bercakap tentang hal yang tidak ia kenal: nama-nama, sebuah pesta, sebuah insiden dengan kambing. Jet yang dipinjamkan kepadanya sebuah Walet, sebab sayap Alap terlalu lebar untuk celah yang akan ia jaga, kata Zainab. Tempat itu bernama Karakoram. Menjelang pagi kaki langit di depan mereka bergerigi, dan makin dekat makin tinggi, dan tidak berhenti tinggi.
 
 ***
 
@@ -148,7 +148,7 @@ Syukurlah. Ia mendorong tuas sampai habis, dan Walet itu melompat masuk ke celah
 
 Ia menariknya kembali. Tiga detik. Mungkin empat.
 
-Bunyi mesinnya sudah pergi lebih dulu. Ia menabrak dinding kiri, dan dinding itu melemparkannya ke kanan, dan yang kanan mengembalikannya, lebih besar, dan lebih besar lagi, sampai celah itu penuh. Lalu bunyi itu habis.
+Bunyi mesinnya sudah pergi lebih dulu. Bunyi itu menabrak dinding kiri, dan dinding itu melemparkannya ke kanan, dan yang kanan mengembalikannya, lebih besar, dan lebih besar lagi, sampai celah itu penuh. Lalu bunyi itu habis.
 
 Sunyi.
 
@@ -156,7 +156,7 @@ Kemudian ada bunyi yang lain. Panjang. Seperti sehelai kain yang besar sekali, d
 
 Seluruh lereng bergeser.
 
-Dalam sebuah kelebatan yang terang dan dingin Bayu mengerti semuanya. Ia mengerti pintu belakang. Ia mengerti apa itu *ketat*, dan apa itu *pistol*. Bahasa yang aneh itu terbuka dan menunjukkan isinya, sederhana sekali. Jaga belakang. Diam. Jangan maju duluan, karena suaramu akan merontokkan salju ke atas
+Dalam sebuah kelebatan yang terang dan dingin Bayu mengerti semuanya. Ia mengerti pintu belakang. Ia mengerti apa itu *ketat*, dan apa itu *pistol*. Bahasa yang aneh itu terbuka dan menunjukkan isinya, sederhana sekali. Jaga belakang. Diam. Jangan maju duluan, karena suaramu akan merontokkan salju ke atas...
 
 "Truknya," katanya. "Ada truk di bawah. *Ada orang di bawah!*"
 
@@ -188,7 +188,7 @@ Di saku mantelnya ada foto cucu-cucunya. Lima orang, di depan sebuah pagar. Foto
 
 Yang seorang lagi ditemukan di truk terakhir, di belakang kemudi. Umurnya mungkin sembilan belas. Kedua tangannya masih di setir.
 
-Ada tangan yang menarik bahunya dan memutarnya.
+Seseorang mencengkeram bahu Bayu dan memutarnya.
 
 "Aku tanya kamu paham atau nggak!" Muka Cole merah oleh dingin, dan bukan hanya oleh dingin. Semua orang berhenti menggali. "Dan kamu bilang paham! Aku lihat sendiri! Ada di sini!" Ia memukul layar di pergelangannya. "Dua orang mati, Karam! Kenapa kamu bohong?"
 

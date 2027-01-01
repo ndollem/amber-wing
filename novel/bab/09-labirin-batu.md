@@ -4,7 +4,7 @@ Di sini perang itu kelihatan seperti kabar bohong.
 
 Air di bawah dermaga begitu jernih sampai perahu-perahunya tampak melayang. Di segala arah pulau-pulau batu mencuat dari laut, ratusan, curam, seperti geraham raksasa dengan rumpun daun merah di atasnya. Seekor penyu lewat. Seseorang di warung memutar lagu dangdut. Enam hari sudah lewat sejak kaldera itu, dan di peta di dinding warung separuh pulau Jawa telah diarsir dengan pensil kuning.
 
-Sesudah Bromo mereka dipanggil pulang ke akademi. Dua hari saja. Kedua Alap itu sekarang parkir di depan hanggar di sana, Togar ditahan untuk menjaga kadet tahun pertama karena anak-anak itu cuma mau makan kalau ia ikut makan, dan Sekar masih terbang ke sana kemari bersama Kapten Laras dan mesin nomor duanya. Lalu datang sebuah kapal patroli dengan dua kursi kosong, dan mengantar Raka dan Bayu ke dermaga ini.
+Sesudah Bromo mereka dipanggil pulang ke akademi. Dua hari saja. Kedua Alap itu sekarang parkir di depan hanggar di sana. Yang berekor biru dipinjam skuadron lain yang kehabisan pesawat, dan pemiliknya ditahan untuk menjaga kadet tahun pertama karena anak-anak itu cuma mau makan kalau Togar ikut makan. Sekar masih terbang ke sana kemari bersama Kapten Laras dan mesin nomor duanya. Lalu datang sebuah kapal patroli dengan dua kursi kosong, dan mengantar Raka dan Bayu ke dermaga ini.
 
 "Radar mereka nggak bisa melihat di bawah puncak pulau," kata Raka. Ia jongkok di papan dermaga, menggambar dengan arang. Satu garis berkelok. Tiga lingkaran. "Jadi kita terbang di sela-selanya."
 

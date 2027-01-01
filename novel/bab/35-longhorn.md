@@ -6,11 +6,11 @@ Cole Whitaker berdiri di landasan es dengan tangan di dalam ketiak dan bisa memb
 
 Empat hari.
 
-Jam tangan ayahnya ada di tangan seorang sipir di Gobi. Ia teringat itu karena ia baru saja melihat ke pergelangannya. Ia menulis surat kemarin. Ia tidak punya siapa-siapa untuk dikirimi, jadi ia mengalamatkannya ke sebuah kuburan di Flagstaff, *untuk ditaruh di sana*, dan tukang pos yang menerimanya sedang memegang kapur di tangan yang satu, dan berkata, *Bisa, Pak. Masih sempat.*
+Jam tangan ayahnya ada di tangan seorang sipir di Australia. Ia teringat itu karena ia baru saja melihat ke pergelangannya. Ia menulis surat kemarin. Ia tidak punya siapa-siapa untuk dikirimi, jadi ia mengalamatkannya ke sebuah kuburan di Flagstaff, *untuk ditaruh di sana*, dan tukang pos yang menerimanya sedang memegang kapur di tangan yang satu, dan berkata, *Bisa, Pak. Masih sempat.*
 
 Danny ada di dalam Lumbung itu.
 
-Ia memikirkannya dengan hati-hati, seperti orang meraba gigi yang sakit dengan lidah. Danny ada di dalamnya. Tidur, di sebuah sel seukuran ranjang, enam bulan lamanya, dengan mulut mungkin masih setengah terbuka karena mau bilang *copy*. Dan pada suatu siang yang cerah sahabatnya datang, dan menyebut namanya keras-keras. *Buat Danny.* Lalu menembak.
+Ia memikirkannya dengan hati-hati, seperti orang meraba gigi yang sakit dengan lidah. Danny ada di dalamnya. Tidur, di sebuah sel seukuran ranjang, tiga bulan lebih, dengan mulut mungkin masih setengah terbuka karena mau bilang *copy*. Dan pada suatu siang yang cerah sahabatnya datang, dan menyebut namanya keras-keras. *Buat Danny.* Lalu menembak.
 
 Cole sudah mencoba banyak hal dengan itu. Ia mencoba minum. Ia mencoba berdiri di depan senapan orang. Kapten Zainab berkata kepadanya, *kamu akan menghitungnya setiap hari, dan kamu juga akan sarapan.* Itu sejauh ini nasihat yang paling bagus.
 
@@ -60,7 +60,7 @@ Hana menutup buku catatannya. Ia membungkuk. Ketika ia bangkit ia berjalan ke ar
 
 "Bekal," katanya. "Untuk malam jaga."
 
-Sekar memerlukan lima jam untuk memasang mesin yang dua tingkat itu di perut jet merah. Ia bekerja tanpa menoleh, di atas tangga, dengan jari yang ditempeli plester, dan tidak berhenti mengomel: bautnya jelek, kabelnya jelek, siapa yang merancang jet ini, orang ini pasti tidak punya teman. Cole duduk di peti di bawahnya dan menyodorkan apa saja yang ia minta. Bayu memegang senter. Dari semua pekerjaan yang pernah mereka kerjakan bersama, ini yang paling rapi.
+Sekar memerlukan lima jam untuk memasang sebuah pendorong dua tingkat, yang ia rakit dari sisa-sisa roket, di perut jet merah. Ia bekerja tanpa menoleh, di atas tangga, dengan jari yang ditempeli plester, dan tidak berhenti mengomel: bautnya jelek, kabelnya jelek, siapa yang merancang jet ini, orang ini pasti tidak punya teman. Cole duduk di peti di bawahnya dan menyodorkan apa saja yang ia minta. Bayu memegang senter. Dari semua pekerjaan yang pernah mereka kerjakan bersama, ini yang paling rapi.
 
 "Sudah," kata Sekar akhirnya. Ia tidak turun. Ia mengencangkan sesuatu. "Belum. Sebentar lagi."
 
@@ -68,7 +68,7 @@ Sekar memerlukan lima jam untuk memasang mesin yang dua tingkat itu di perut jet
 
 "*Sebentar lagi.*"
 
-Jadi Cole yang naik. Dua anak tangga, sampai kepala mereka sama tinggi. Ia tidak berkata apa-apa; ia hanya mencabut obeng merah itu dari tangannya, menyelipkannya ke belakang telinga Sekar, di tempat yang biasa, dan membiarkan dahinya ditinju satu kali di bahu.
+Jadi Cole yang naik. Dua anak tangga, sampai kepala mereka sama tinggi. Ia tidak berkata apa-apa; ia hanya mencabut obeng merah itu dari tangannya, menyelipkannya ke belakang telinga Sekar, di tempat yang biasa, dan membiarkan bahunya ditinju satu kali.
 
 Kemudian ia membuka jaketnya dan mengeluarkan sepatu yang sebelah itu, dan menaruhnya di tangan Bayu.
 
@@ -106,25 +106,25 @@ Dan sesudah gelap, dari dalamnya, lembut, ada cahaya yang lain.
 
 ***
 
-Di sana langit menjadi hitam pada siang hari maupun malam.
+Di ketinggian itu langit hitam, siang ataupun malam.
 
-Jet Bayu mulai bergetar. Cole merasakannya dari sini. Mesin yang dua tingkat di pesawat merah itu masih menyimpan separuh tenaganya; yang putih itu dibuat untuk naik bersama-sama dan sudah memberikan semuanya.
+Jet Bayu mulai bergetar. Cole merasakannya dari sini. Pendorong dua tingkat di jet merah itu masih menyimpan separuh tenaganya; yang putih itu dibuat untuk naik bersama-sama dan sudah memberikan semuanya.
 
 "Karam?" kata Cole.
 
 "Ya."
 
-"Ingat, nggak, dulu aku bilang tunggu sampai aku bersiul? Di ngarai es itu. Terus kamu benar-benar menunggu, tiga menit, dan kami semua hampir jadi es loli."
+"Ingat, nggak, dulu aku bilang tunggu sampai aku bersiul? Di gunung itu. Terus kamu benar-benar menunggu, tiga menit, sendirian, dan yang bersiul malah radio."
 
 "Aku kan nggak tahu itu kiasan."
 
-"Iya. Kali ini bukan." Di atasnya ada bintang-bintang, tidak berkedip. Tidak ada satu pun di antaranya yang butuh gaya. "Kalau payungnya sudah siap, aku bersiul. Beneran. Dua nada. Kamu tunggu itu."
+"Iya. Itu salahku. Kali ini bukan kiasan." Di atasnya ada bintang-bintang, tidak berkedip. Tidak ada satu pun di antaranya yang butuh gaya. "Kalau payungnya sudah siap, aku bersiul. Beneran. Dua nada. Kamu tunggu itu."
 
 Lama cuma desis.
 
 "Aku tunggu," kata Bayu. Ia susah mengucapkannya. "Kali ini aku nggak bakal maju duluan."
 
-Jet putih itu miring. Cole melihat panel di perutnya membuka, dan di dalamnya, di antara kabel-kabel, sebuah cahaya yang berdetak. Bayu mencabutnya; Cole tahu karena bunyi itu berhenti, bunyi seperti orang bernyanyi pelan di kamar mandi, yang sudah menemani mereka sejak Uyuni. Cahaya itu melayang keluar. Ia berputar pelan di antara dua jet. Cole membuka kait di sayapnya.
+Jet putih itu miring. Cole melihat panel di perutnya membuka, dan di dalamnya, di antara kabel-kabel, sebuah cahaya yang berdetak. Bayu mencabutnya; Cole tahu karena bunyi itu berhenti, bunyi seperti orang bernyanyi pelan di kamar mandi, yang sudah menemani mereka sejak Islandia. Cahaya itu melayang keluar. Ia berputar pelan di antara dua jet. Cole membuka kait di sayapnya.
 
 Ia selalu kelihatan santai kalau terbang. Itu gaya. Ia tidak pernah sesantai orang-orang kira. Ia menangkapnya dengan dua jari di tuas dan lidah di sudut mulut seperti anak kelas satu, dan kait itu menutup, dan benih itu *memegangnya*.
 

@@ -68,7 +68,7 @@ Di radio cuma ada angin.
 
 "...Gimana caranya kamu melakukan itu?" kata Cole.
 
-Bayu hampir menjawab. Ia sudah menarik napas. Cole kedengaran seperti orang lain waktu ia lupa untuk marah. Tetapi ada janji: *jangan ngomong di radio soal itu, ya. Rahasia, katanya.* Orang yang ia janjikan tidak ada lagi untuk ditanyai apakah janjinya masih berlaku.
+Bayu hampir menjawab. Ia sudah menarik napas. Cole kedengaran seperti orang lain waktu ia lupa untuk marah. Tetapi ada janji: *jangan ngomong di radio soal itu, ya. Rahasia, katanya.* Orang yang menerima janji itu tidak ada lagi untuk ditanyai apakah janjinya masih berlaku.
 
 "Penanda di kaca depan," katanya. "Nanti aku ceritakan."
 
@@ -178,7 +178,7 @@ Sekar tidak minta dimaafkan. Ia cuma duduk di situ dengan tangan di antara lutut
 
 Gelas itu akhirnya digeser kembali. Besi bergaung sedikit di bawahnya.
 
-"Kamu dan Raka. Di detik terakhir."
+"Bukan cuma kamu yang lihat," kata Sekar sesudah itu. "Kamu dan Raka. Di detik terakhir."
 
 "Aku melihatnya waktu kecil." Ia memegang gelas itu dengan dua tangan. "Dokter bilang mengigau. Semua bilang mengigau. Aku sudah percaya." Ia mencoba tertawa. "Aku lebih suka waktu itu cuma ada di kaca."
 

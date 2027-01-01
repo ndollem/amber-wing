@@ -42,11 +42,11 @@ Cole berjalan ke pagar. Ia mengikatkan topi rajut oranye itu di sana, menghadap 
 
 Hana berjalan lurus ke arah Sekar, berhenti, membungkuk, lalu sepertinya menemukan bahwa itu tidak cukup. Ia memeluknya. Ia kaku seperti papan. Sesudah itu ia tidak mau lepas. "Jam saya," katanya ke rambut Sekar. "Bisa Anda betulkan? Saya mau mulai memakainya lagi."
 
-Dan Mayor Wulan datang menembus kerumunan. Ia membawa sesuatu di dalam saputangan. Waktu ia membukanya, di sana ada sebuah lampu. Kecil, bulat, dengan dua kabel yang ujungnya sudah dikupas. Lampu itu dicongkel dari sebuah papan. Ia menempelkan kabelnya ke sebuah baterai dan menaruhnya di telapak tangan Bayu.
+Dan Mayor Wulan datang menembus kerumunan. Ia membawa sesuatu di dalam saputangan. Waktu ia membukanya, di sana ada sebuah lampu. Kecil, bulat, dengan dua kabel yang ujungnya sudah dikupas. Lampu itu dicongkel dari panel nilai di menara. Ia menempelkan kabelnya ke sebuah baterai dan menaruhnya di telapak tangan Bayu.
 
 Hijau.
 
-"Nilaimu, Karam," katanya. Suaranya tidak sepenuhnya patuh. "Akhirnya. Saya menyimpannya sejak ujian itu. Seharusnya dari dulu."
+"Nilaimu, Karam," katanya. Suaranya tidak sepenuhnya patuh. "Akhirnya. Saya membawanya malam itu, waktu kita pergi. Seharusnya dari dulu."
 
 Lampu itu hangat. Bayu memandanginya. Ada masa ketika ia akan memberikan apa saja untuk ini; ia pernah mengetuk-ngetuknya karena tidak percaya. *Hijau itu untuk pilot yang bisa saya tebak.* Ia teringat sebuah tombol di bawah ibu jarinya. Semua orang sudah tahu ia akan menekannya. Direktur sudah tahu, berbulan-bulan sebelumnya.
 
@@ -58,9 +58,9 @@ Lampu itu Bayu berikan kepada Sekar. Kemudian ia menengadah, seperti semua orang
 
 ***
 
-Hari itu panjang sekali dan tidak ada yang mau ia selesai.
+Hari itu panjang sekali, dan tidak ada yang ingin cepat-cepat malam.
 
-Di sebuah lembah di Andes seorang perempuan menaruh satu kursi lagi di mejanya. Di tepi Sungai Nil sembilan orang berjas duduk di kaki bendungan dan minum dari satu teko. Di sebuah pelabuhan di Jawa dua ratus tiga anak berlari ke laut dengan seragam sekolah. Di suatu pantai di Afrika seorang anak perempuan dengan dua kepang berjongkok di air yang dangkal, memiringkan sebuah stoples, dan melihat seekor ikan seukuran kuku berenang keluar, menoleh, lalu pergi. "Dadah, Jenderal," katanya.
+Di sebuah dataran tinggi di Andes seorang perempuan menaruh satu kursi lagi di meja pinjaman. Di tepi Sungai Nil sembilan orang berjas duduk di kaki bendungan dan minum dari satu teko. Di sebuah pelabuhan di Jawa dua ratus tiga anak berlari ke laut dengan seragam sekolah. Di suatu pantai di Afrika seorang anak perempuan dengan dua kepang berjongkok di air yang dangkal, memiringkan sebuah stoples, dan melihat seekor ikan seukuran kuku berenang keluar, menoleh, lalu pergi. "Dadah, Jenderal," katanya.
 
 Di bengkel Meridian Sekar menaruh jam saku itu di bawah lampu dan membukanya. Pegasnya patah di satu tempat. Ia menggantinya dengan pegas dari sebuah termometer. Ia menahan napas. *Tik,* kata jam itu. *Tik.* Hana menempelkannya ke telinga dan tetap begitu selama setengah jam.
 

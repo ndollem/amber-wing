@@ -44,7 +44,7 @@ Tidak ada putaran saling mengukur. Ia menukik langsung ke arah mereka, dan cinci
 
 Radionya berderau. Naik, turun, naik, turun, naik. Lebih keras dari yang dulu. Di dalam derau itu ada sesuatu yang hampir berbentuk. Hampir. Seperti mulut yang bergerak di balik kaca yang tebal.
 
-"Karam!" Cole. "Mereka datang dari lorong! Yang kapal! Banyak!"
+"Karam!" Cole. "Mereka datang dari lorong! Kapal-kapalnya! Banyak!"
 
 "Tahan mereka," kata Zainab. "Kita hanya perlu menahan. Karam, selesaikan."
 
@@ -56,15 +56,15 @@ Pantai itu. Api kecil yang ditutup batu. *Aku minta lagi nanti.*
 
 Misilnya mengenai. Sepotong sayap toska berputar lepas dan padam.
 
-Kapal itu oleng. Ia menangkap dirinya. Ia tidak membalas. Derau di radio itu berhenti, tiba-tiba, seperti orang yang kehabisan napas. Lalu mulai lagi, tiga kali, tiga kali, tiga kali.
+Kapal itu oleng. Ia menangkap dirinya. Ia tidak membalas. Derau di radio itu berhenti, tiba-tiba. Lalu mulai lagi, tiga kali, tiga kali, tiga kali.
 
 "Karam!" Ada asap di dalam suara Cole. "Kami nggak kuat menahan pintunya lebih lama!"
 
-Di kaca sebelah kiri Bayu melihat mereka. Jet berkepala banteng, tersudut ke dinding dengan satu mesin mati. Hana, yang menembak dan menembak. Dua gelang. *Kita selesaikan perang ini, demi.* Ia memutar hidungnya dan membuka burner sampai habis, dan semua yang pernah diajarkan kepadanya dan semua yang tidak pernah diajarkan kepadanya berkumpul di dua jari itu, dan kapal yang ramping itu ada di tempat yang seharusnya, di tengah-tengah sebuah belokan yang tidak bisa ia selesaikan.
+Di kaca sebelah kiri Bayu melihat mereka. Jet berkepala banteng, tersudut ke dinding dengan satu mesin mati. Hana, yang menembak dan menembak. Dua gelang. *Kita selesaikan perang ini. Demi Mateo.* Ia memutar hidungnya dan membuka burner sampai habis, dan semua yang pernah diajarkan kepadanya dan semua yang tidak pernah diajarkan kepadanya berkumpul di dua jari itu, dan kapal yang ramping itu ada di tempat yang seharusnya, di tengah-tengah sebuah belokan yang tidak bisa ia selesaikan.
 
 Dan ia berhenti.
 
-Ia berhenti mengelak. Di tengah gerakan, begitu saja, seperti orang yang berlari dan kemudian memutuskan tidak. Ia melayang mundur sampai punggungnya hampir menyentuh matahari itu. Lalu ia membentangkan sayapnya, yang utuh dan yang patah, selebar-lebarnya, dan menutupinya dengan badannya sendiri.
+Ia berhenti mengelak. Di tengah gerakan, begitu saja. Ia melayang mundur sampai punggungnya hampir menyentuh matahari itu. Lalu ia membentangkan sayapnya, yang utuh dan yang patah, selebar-lebarnya, dan menutupinya dengan badannya sendiri.
 
 Lingkaran bidik itu menutup. Merah. Nada panjang yang lurus.
 
@@ -94,11 +94,11 @@ Ibu jari Bayu ada di atas tombol. Ia bisa merasakan pinggirannya lewat sarung ta
 
 Ia menekan tombol itu.
 
-Tidak lama jaraknya. Ada cukup waktu untuk melihat. Kapal itu tidak mengelak dan tidak membalas. Cincin itu padam, diam-diam, seperti orang yang menurunkan tangannya dari pintu. Dan di balik kaca yang seperti madu itu, sesaat sebelum misil itu sampai, kepala itu mengangguk. Kecil saja. Seperti seorang senior, pada akhir pelajaran yang panjang, yang kehabisan kata.
+Tidak lama jaraknya. Ada cukup waktu untuk melihat. Kapal itu tidak mengelak dan tidak membalas. Cincin itu padam, diam-diam. Dan di balik kaca keemasan itu, sesaat sebelum misil itu sampai, kepala itu mengangguk. Kecil saja, seperti seorang senior pada akhir pelajaran yang panjang.
 
 Kemudian api.
 
-Kapal ramping itu patah dan jatuh. Ia berputar, melewati lubang di dinding, ke luar, ke gelap, ke arah bumi, makin kecil. Ada yang terlepas darinya sebelum ia hancur. Sebutir cahaya. Bayu melihatnya dan tidak memikirkannya.
+Kapal ramping itu patah dan jatuh. Ia berputar, menembus dinding yang jebol oleh ledakan itu, ke luar, ke gelap, ke arah bumi, makin kecil. Ada yang terlepas darinya sebelum ia hancur. Sebutir cahaya. Bayu melihatnya dan tidak memikirkannya.
 
 Jantung itu menggantung di depannya, tanpa siapa-siapa.
 
@@ -108,13 +108,13 @@ Ia menunggu rasa menang. Ia mencarinya di tempat-tempat yang biasa. Yang ada han
 
 Tombol yang kedua jauh lebih ringan.
 
-Matahari kecil itu retak. Satu garis, dari atas ke bawah. Cahaya putih keluar dari dalamnya. Dan dari dinding-dinding, dari lorong itu, dari jutaan sel yang seukuran ranjang, terdengar sebuah bunyi yang akan didengar Bayu setiap malam sesudah itu. Ia bukan jeritan. Ia sebuah tarikan napas. Panjang, panjang sekali, jutaan napas sekaligus, seperti orang yang dibangunkan terlalu cepat.
+Matahari kecil itu retak. Satu garis, dari atas ke bawah. Cahaya putih keluar dari dalamnya. Dan dari dinding-dinding, dari lorong itu, dari jutaan sel yang seukuran ranjang, terdengar sebuah bunyi yang akan didengar Bayu setiap malam sesudah itu. Ia bukan jeritan. Ia sebuah tarikan napas. Panjang, panjang sekali, jutaan napas sekaligus.
 
 Lalu lampunya padam.
 
-Mereka keluar lewat jalan mereka masuk. Lorong itu sekarang gelap, dan lampu sorot empat jet menggantikan cahayanya, menyapu birai demi birai. Sosok-sosok yang tinggi itu masih ada di sana. Tangan mereka sudah turun. Mereka berdiri dengan telapak menempel pada dinding-dinding sel, ratusan dari mereka, di kiri dan di kanan, seperti orang yang menahan pintu supaya tidak terbuka. Tidak ada satu pun yang menoleh.
+Mereka keluar lewat jalan mereka masuk. Lorong itu sekarang gelap, dan lampu sorot empat jet menggantikan cahayanya, menyapu birai demi birai. Kapal-kapal yang tadi mengepung pintu melayang tanpa cahaya di antara dinding-dinding, dan mereka menyelinap di sela-selanya. Sosok-sosok yang tinggi itu masih ada di sana. Tangan mereka sudah turun. Mereka berdiri dengan telapak menempel pada dinding-dinding sel, ratusan dari mereka, di kiri dan di kanan, seperti orang yang menahan pintu supaya tidak terbuka. Tidak ada satu pun yang menoleh.
 
-Jet Cole terbang miring dengan satu mesin. Hana di sebelahnya, dekat, seperti orang memapah. Seharusnya ada yang bersorak. Bayu menunggunya; ia kira semua orang menunggunya. Yang terdengar hanya empat orang bernapas, dan itu terus begitu sampai mulut lorong, sampai bintang-bintang.
+Jet Cole terbang miring dengan satu mesin. Hana di sebelahnya, dekat. Seharusnya ada yang bersorak. Bayu menunggunya; ia kira semua orang menunggunya. Yang terdengar hanya empat orang bernapas, dan itu terus begitu sampai mulut lorong, sampai bintang-bintang.
 
 ***
 

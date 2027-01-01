@@ -20,7 +20,7 @@ Bayu tidak bergerak. Map merah itu masih di tangannya. Ia memegangnya sejak pagi
 
 Mayor Wulan lewat berlari. Ia berhenti. Ia kembali dua langkah.
 
-"Mayor, saya kan sudah gugur," kata Bayu, dan mengangkat map itu sedikit, seperti anak yang menunjukkan surat dari sekolah. "Saya belum boleh..."
+"Mayor, saya kan sudah gugur," kata Bayu, dan mengangkat map itu sedikit. "Saya belum boleh..."
 
 Mayor Wulan mengambil map itu dan merobeknya menjadi dua. Ia tidak berkedip waktu melakukannya.
 
@@ -58,7 +58,7 @@ Raka berpikir. "Sah juga. Sementara."
 
 "Aku lulusan sementara," kata Gilang. Ia mencobanya beberapa kali dengan nada yang berbeda. "Ibu pasti tetap bangga. Ibu itu bangga waktu aku lulus TK. Ada fotonya di ruang tamu. Gede."
 
-Togar tertawa. Kemudian Raka, sedikit. Bayu mendengar tawa ketiga dan baru sesudahnya menyadari tawa siapa itu. Selama beberapa menit, di atas laut yang tembaga, mereka berempat terbang berjajar seperti empat orang yang pulang dari sesuatu yang menyenangkan.
+Togar tertawa. Kemudian Raka, sedikit. Bayu mendengar tawa ketiga dan baru sesudahnya menyadari tawa siapa itu. Selama beberapa menit, di atas laut yang tembaga, mereka berempat terbang berjajar.
 
 *Aku,* kata Gilang tadi pagi, lalu peluit. Jet kuning itu ada di sebelah kanan, goyang sedikit, pamer seperti biasa. *Nanti,* pikir Bayu. Nanti di bawah ada waktu.
 
@@ -88,7 +88,7 @@ Titik-titik. Ratusan, lalu ribuan. Jatuhnya pelan, bergoyang sedikit, seperti sa
 
 Ia juga tidak suka. Ia tidak bisa berhenti melihat.
 
-Damar. Belakangan semua orang menyebutnya begitu, karena tidak ada kata yang lebih baik. Ia merambat di jalan raya secepat orang berjalan. Ia naik ke ban, ke lampu lalu lintas, ke kaca toko. Orang-orang berlari di depannya. Kakinya kena lebih dulu. Mereka melambat, seperti orang yang berlari dalam mimpi. Mereka berhenti dengan satu kaki masih terangkat, dan warna emas itu menutup di atas kepala mereka, dan mereka tidak jatuh. Seorang penjual balon terbungkus bersama balon-balonnya, sampai yang paling tinggi.
+Damar. Belakangan semua orang menyebutnya begitu, karena tidak ada kata yang lebih baik. Ia merambat di jalan raya secepat orang berjalan. Ia naik ke ban, ke lampu lalu lintas, ke kaca toko. Orang-orang berlari di depannya. Kakinya kena lebih dulu. Mereka melambat. Mereka berhenti dengan satu kaki masih terangkat, dan warna emas itu menutup di atas kepala mereka, dan mereka tidak jatuh. Seorang penjual balon terbungkus bersama balon-balonnya, sampai yang paling tinggi.
 
 Tidak ada darah. Tidak ada yang meledak. Yang ada adalah klakson, ribuan klakson, dan klakson itu padam satu demi satu. Kota yang sebesar itu menjadi sunyi dari bawah ke atas.
 
@@ -98,11 +98,11 @@ Tidak ada darah. Tidak ada yang meledak. Yang ada adalah klakson, ribuan klakson
 
 "Saya..." Suara yang bagus itu sudah tidak memegang kertas lagi. "Saya di lantai tiga puluh. Cahayanya sudah sampai di lobi. Tidak ada yang mau menggantikan saya, jadi, ya." Ia tertawa sedikit, seperti orang yang minta maaf karena hujan. "Kalau istri saya mendengar ini, kunci rumahnya ada di bawah pot, ya. Yang..."
 
-Siaran itu tidak terputus dengan bunyi apa-apa. Ia berhenti saja, seperti orang yang tertidur di tengah kalimat.
+Siaran itu tidak terputus dengan bunyi apa-apa. Ia berhenti saja.
 
 Mereka terbang. Muara sudah kelihatan. Di tempat pangkalan itu seharusnya berada ada sesuatu yang bercahaya, rata, seluas danau. Ekor-ekor jet dari skuadron Kupang dan Madiun mencuat dari sana, berbaris rapi, keemasan.
 
-Togar mulai menghitungnya. Ia menghitung dengan bersuara, seperti menghitung anak ayam. *Sebelas, dua belas.* Lalu ia sampai di sebuah ekor dengan strip putih, ekor yang tadi pagi masih parkir di sebelah jetnya sendiri, dan berhenti.
+Togar mulai menghitungnya. Ia menghitung dengan bersuara. *Sebelas, dua belas.* Lalu ia sampai di sebuah ekor dengan strip putih, ekor yang tadi pagi masih parkir di sebelah jetnya sendiri, dan berhenti.
 
 "Terus kita ke mana?" tanyanya sesudah beberapa lama.
 
@@ -134,7 +134,7 @@ Ekor kuning itu miring dan pergi.
 
 Ia menyusup di antara dua menara, rendah, jauh terlalu rendah. Damar di bawahnya sudah mendidih. Ia tidak lagi berjalan; ia melompat, dari ambang jendela ke ambang jendela. Lantai enam. Gilang menyalakan semua lampunya. Dia memang selalu begitu, pikir Bayu. Selalu ingin kelihatan.
 
-"Karam!" Terburu-buru, seperti orang yang ingat sesuatu di pintu kereta. "Soal foto itu... maaf, ya!"
+"Karam!" Terburu-buru. "Soal foto itu... maaf, ya!"
 
 Tangan Bayu mencengkeram sakunya. Ia membuka mulut. Ada banyak sekali yang bisa dikatakan, dan ia memilih terlalu lama.
 
@@ -160,7 +160,7 @@ Bayu menunggu bunyinya. Tidak ada bunyinya. Di depan lantai dua belas gedung bir
 
 Mereka lewat. Mereka harus lewat; di udara tidak ada yang bisa berhenti.
 
-"Lang, sudah, jangan bercanda." Suara besar itu makin lama makin kecil, sampai seperti suara anak yang dipanggil dari ujung lorong. "Lang...?"
+"Lang, sudah, jangan bercanda." Suara besar itu makin lama makin kecil, sampai habis. "Lang...?"
 
 ***
 
@@ -168,9 +168,9 @@ Di barisan sekarang ada tempat yang kosong di sebelah kanan Togar. Mereka tidak 
 
 Raka tidak bicara. Ia menunjukkan arah dengan sayapnya: utara, ke laut, keluar. Di antara mereka dan laut ada sebuah kota yang semakin lama semakin tinggi terangnya. Atap-atap yang tadi aman sudah tidak. Mereka naik, dan damar naik.
 
-Bayu yang paling belakang. Ia sedang melihat tempat kosong itu, dan itu sebabnya ia tidak melihat yang satu lagi.
+Bayu yang paling belakang. Ia sedang melihat tempat kosong itu, dan itu sebabnya ia tidak melihat bahwa di belakangnya ada yang lain.
 
-Yang satu lagi itu kecil. Ia keluar dari balik sebuah menara dengan gerakan seperti ikan keluar dari balik karang. Bentuknya lengkung semua, tanpa sudut, toska, dan ia meluncur ke belakang jet Bayu dan menetap di sana, lembut, pada jarak yang sopan.
+Sebuah kapal, kecil. Ia keluar dari balik sebuah menara dengan gerakan seperti ikan keluar dari balik karang. Bentuknya lengkung semua, tanpa sudut, toska, dan ia meluncur ke belakang jet Bayu dan menetap di sana, lembut, pada jarak yang sopan.
 
 Ada sebutir cahaya lepas darinya.
 
@@ -196,7 +196,7 @@ Cincin itu menyentuh ujung sayapnya.
 
 Tangannya bergerak sendiri.
 
-Kota berguling di atas kepalanya dan semua suara kembali sekaligus, seperti piring satu lemari jatuh. Mesin! Angin! Togar berteriak! Butir cahaya itu lewat di tempat ia tadi berada, terus, dan padam di atas laut.
+Kota berguling di atas kepalanya dan semua suara kembali sekaligus. Mesin! Angin! Togar berteriak! Butir cahaya itu lewat di tempat ia tadi berada, terus, dan padam di atas laut.
 
 Yang aneh terjadi sesudahnya. Bayu melihatnya jelas di kaca spion. Kapal kecil itu tidak menembak lagi. Ia melambat. Hidungnya turun sedikit, seperti orang yang menundukkan kepala karena sudah mengetuk pintu yang salah. Lalu ia menjauh.
 
@@ -218,7 +218,7 @@ Jalan keluar itu sebuah celah di antara dua menara kembar. Di ujungnya kelihatan
 
 Raka masuk. Raka lewat.
 
-"Gedungnya menutup!" Sesuatu menyambar punggung jet merah itu dan tiang antenanya terlempar ke belakang. Sayap Togar menggores dinding; serpihan berkilauan terbang ke belakang. Napasnya seperti orang tenggelam. "Celahnya makin sempit! Aku nggak muat, aku nggak muat!"
+"Gedungnya menutup!" Sesuatu menyambar punggung jet merah itu dan tiang antenanya terlempar ke belakang. Sayap Togar menggores dinding; serpihannya beterbangan, berkilauan. Napasnya seperti orang tenggelam. "Celahnya makin sempit! Aku nggak muat, aku nggak muat!"
 
 "Muat, Gar." Bayu mendahuluinya. Ia menyalakan lampu ekornya. Merah, berkedip. Ia mendengar suaranya sendiri dan mengenalinya, suara kemarin, suara di dalam abu. "Lihat lampu ekorku saja. Jangan lihat dindingnya. Ikuti. Miring kiri sedikit. Ya. Begitu."
 

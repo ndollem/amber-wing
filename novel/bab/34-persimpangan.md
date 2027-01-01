@@ -94,7 +94,7 @@ Anak itu berdiri di belakangnya dengan topi yang tidak masuk akal itu. Kulitnya 
 
 Ia menimbang pertanyaan itu, seperti yang pantas diterimanya. "Ya," katanya. "Tapi bukan itu. Enam puluh persen, Bayu. Sesudah semua yang terjadi saya menghitungnya lagi, dan hasilnya tetap enam puluh. Kamu boleh saja benar. Saya rasa kamu benar. Tapi seseorang harus menjaga yang empat puluh." Ia meletakkan kuasnya. Tangannya penuh cat, dan ia tidak tahu harus ditaruh di mana. "Saya membunuh seorang perempuan karena ia mau memberi tahu orang bahwa itu sebuah pertanyaan. Saya tidak akan tidur nyenyak di dalam selimut siapa pun. Saya lebih baik di sini, membuat sabun."
 
-Anak itu tidak berkata *nggak apa-apa*. Ia memperhatikan. Ia sudah menunggu kalimat itu, kalimat yang diucapkan anak itu kepada semua orang, dan anak itu tidak mengucapkannya. Aneh bahwa itu melegakan.
+Anak itu tidak berkata *nggak apa-apa*. Margit memperhatikan hal itu. Ia sudah menunggu kalimat yang diucapkan anak itu kepada semua orang, dan kalimat itu tidak datang. Aneh bahwa itu melegakan.
 
 "Saya punya sesuatu milikmu," kata Margit Solheim.
 
@@ -104,7 +104,7 @@ Sebutir. Sebesar kelereng. Warnanya seperti teh.
 
 Anak itu menurunkan karung-karungnya. Ia mengulurkan tangan, lalu menariknya kembali, lalu mengulurkannya lagi. Ia terlihat berumur enam tahun.
 
-"Aku dulu nangis waktu ini diambil," katanya. "Aku lupa. Aku baru ingat. Aku dikasih permen."
+"Aku dulu nangis waktu ini diambil," katanya. "Yang aku lupa, ternyata aku dikasih permen."
 
 "Ada di berkas," kata Solheim. "Permennya jeruk."
 

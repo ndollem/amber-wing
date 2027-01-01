@@ -116,7 +116,7 @@ Di kejauhan akordeon itu mulai lagi.
 
 "Iya. Mereka juga baru sadar." Jarinya mengetuk dada Bayu, lemah. "Mereka memperhatikan kamu, lho. Dari jauh. Dari kamu masih kecil. Mereka hafal lagumu. Di sana mereka disebut apa, ya, nggak ada kata-katanya. Aku menyebutnya Penjaga."
 
-Sekar tidak menangis. Ia sedang menggerakkan jarinya di layar lain, cepat, dan bibirnya komat-kamit. Ia sendiri yang merekam pagi itu; kaset itu dari radio bengkelnya, dan tidak ada yang bisa menghapusnya karena tidak ada yang tahu bahwa ia selalu merekam. Suara seorang perempuan tua, menempel di mikrofon, terdengar dari pengeras suara yang kecil. *"Dinle beni... bu bir soru. Bu bir soru!"*
+Sekar tidak menangis. Ia sedang menggerakkan jarinya di layar lain, cepat, dan bibirnya komat-kamit. Ia sendiri yang merekam pagi itu. Kaset yang dari Uyuni mereka ambil dari tangannya. Yang ini tidak, karena ia tertinggal di dalam radio bengkelnya di Kapadokia dan baru pulang bersama peti-peti minggu lalu, dan karena sampai malam ini ia tidak berani memutarnya. Suara seorang perempuan tua, menempel di mikrofon, terdengar dari pengeras suara yang kecil. *"Dinle beni... bu bir soru. Bu bir soru!"*
 
 *Itu masalah,* kata kotak di telinganya dengan sabar.
 
@@ -266,7 +266,7 @@ Bayu berdiri. Ia menarik kacamatanya kembali ke tempatnya.
 
 Sebelum melakukan apa pun yang lain ia naik ke geladak. Pesta itu sudah habis. Ada topi-topi kertas di mana-mana. Ia mengambil sebuah ember dan kain dan tiner, dan berdiri di samping jetnya, di bawah bintang-bintang, dan mulai menggosok. Garis-garis putih itu dipindahkan Tomasz ke lambung yang baru, dengan rapi, semuanya. Lima-lima. Seratus tujuh belas. Ia menggosoknya satu per satu. Di setiap garis ia berhenti sebentar. Ia tidak tahu harus berkata apa kepada mereka. Ia hanya tidak mau terburu-buru.
 
-Waktu lambung itu bersih, langit di timur sudah putih.
+Waktu lambung itu bersih, malam sudah hampir habis.
 
 Ia tidak menulis apa-apa di tempat itu. Belum ada yang bisa ditulis.
 

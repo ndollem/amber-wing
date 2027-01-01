@@ -2,7 +2,7 @@
 
 Tangan itu melepaskan tuas.
 
-Ia berpindah ke saku dada, ke kancing di bawah lencana, dan tinggal di sana, telapaknya rata, seperti orang yang memastikan sesuatu masih ada.
+Ia berpindah ke saku dada, ke kancing di bawah lencana, dan tinggal di sana, telapaknya rata.
 
 Ia sudah mengucapkan kata itu untuk segala hal. Untuk *tidak tahu*. Untuk *maaf*. Untuk *aku takut, jangan lihat*. Ia mengucapkannya kepada orang-orang yang mengangkat alis dan kepada orang-orang yang mengirimnya pergi. Ia mencari-cari di balik kata itu sekarang, mencari apa yang biasanya disembunyikannya di sana, dan tidak ada apa-apa. Ia cuma kata.
 
@@ -54,7 +54,7 @@ Rambutnya menempel di kepala. Di sekeliling matanya ada dua lingkaran merah beka
 
 Matanya cokelat. Biasa saja. Ada sedikit hijau di dalamnya sekarang, tetapi itu dari pohon.
 
-Sekar berdiri di sana dengan tangan di gagang kacamata. Ia sudah mengenal orang ini, kalau dihitung dengan jujur, hampir setengah tahun, atau empat ratus tahun lebih setengah tahun.
+Sekar berdiri di sana dengan tangan di gagang kacamata. Ia sudah mengenal orang ini, kalau dihitung dengan jujur, hampir setahun, atau empat ratus tahun lebih hampir setahun.
 
 "...Oh," katanya. "Jadi matamu begitu."
 
@@ -124,7 +124,7 @@ Suara itu biasa saja. Ia suara yang dipakai untuk menyuruh orang mandi. Hanya sa
 
 Ia turun dari tangga tanpa melihat tangganya. Perempuan itu. Kebayanya krem, menempel di kulit. Selendangnya masih terlilit dua kali, dan simpul yang dikencangkan dengan gigi itu masih ada di sana, di punggung siapa pun yang tidak ada. Rambutnya terlepas. Kakinya tanpa alas. Kedua lengannya melingkar di depan dadanya, setengah terbuka, dan ia menunduk memandang ke dalam lingkaran itu, lalu ke pasir, lalu ke lingkaran itu lagi, seolah isinya jatuh selagi ia berkedip.
 
-"Bayu? *Bayu!* Permisi, Pak, ada yang lihat anak saya? Umurnya enam tahun. Tadi saya pegang. Saya pegang, tadi, saya tidak lepas." Ia menangkap lengan seseorang. "Dia pakai sepatu cuma sebelah. Dia pakai topi, topinya Pak Saleh. Ia tidak bisa berenang. Ia bisa seperti kodok. *Bayu!*"
+"Bayu? *Bayu!* Permisi, Pak, ada yang lihat anak saya? Umurnya enam tahun. Tadi saya pegang. Saya pegang, tadi, saya tidak lepas." Ia menangkap lengan seseorang. "Dia pakai sepatu cuma sebelah. Dia pakai topi, topinya Pak Saleh. Dia tidak bisa berenang. Baru bisa seperti kodok. *Bayu!*"
 
 Ia berumur dua puluh delapan tahun. Bayu tidak pernah memikirkan itu. Seumur hidupnya perempuan itu besar. Ia setinggi langit dengan tahi lalat kecil di bawah matanya. Dan sekarang ia berdiri di pasir, kurus, basah, ketakutan, dan puncak kepalanya kira-kira setinggi dagu Bayu.
 
@@ -158,7 +158,7 @@ Ada suara lain yang meneruskannya. Dari radio itu, tenang sekali, seperti pada m
 
 *...pulang.*
 
-Hanya itu. Itu saja yang selama ini kurang. Satu kata.
+Hanya itu.
 
 Ia mengangkat tangannya. Lengan yang melingkar itu akhirnya membuka. Telapaknya menyentuh pipi yang basah itu, dan dingin, dan berbau minyak kayu putih, dan ia mengucapkannya bukan seperti orang yang memanggil. Ia mengucapkannya seperti orang yang membaca keras-keras nama di sebuah pintu, lalu tahu bahwa itu pintunya.
 

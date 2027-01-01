@@ -31,8 +31,8 @@
 | 13 sampai 17 | Dua setengah bulan berikutnya |
 | 18 sampai 20 | Sebulan berikutnya |
 | 21 | Sepuluh hari sesudah Uyuni |
-| 22 sampai 24 | Seminggu kemudian, tiga hari berurutan |
-| 25 sampai 28 | Tiga minggu sesudah Andes. 25: tiga hari sebelum penyerangan. 26: dua hari sebelumnya |
+| 22 sampai 24 | Seminggu sesudah sidang. Pelarian Rabu malam, fajar Kamis di Australia, menyeberang garis tanggal, tiba Kamis siang di Andes |
+| 25 sampai 28 | Tiga minggu sesudah Andes. 25: dibuka empat hari sesudah Andes, lalu tiga hari sebelum penyerangan. 26: Kamis, kurang dari dua hari sebelumnya. 27: Jumat pagi |
 | 29 dan 30 | Hari penyerangan sampai malamnya. Sembilan belas hari tersisa |
 | 31 | Tersisa 18 hari |
 | 32 | Tersisa 16 hari |
@@ -47,15 +47,19 @@ Jadi dari upacara sampai malam terakhir kira-kira enam bulan.
 
 | Benda | Perjalanan |
 |---|---|
-| Topi penerbang dan kacamata | Milik Pak Saleh. Dipakai Bayu sejak prolog. Disimpan Sekar di bab 25 sampai 29, dipakai sebentar di 26. Dipakai lagi dari akhir 29 |
+| Topi penerbang dan kacamata | Milik Pak Saleh. Dipakai Bayu sejak prolog. Diserahkan Bayu kepada Sekar di awal 25, dipakai sebentar di 26, dijejalkan Sekar di samping kursi Amber Wing di 27. Dipakai lagi dari akhir 29. Di 37 kembali ke Pak Saleh, lalu diberikan lagi. Di 38 dijatuhkan bersama radio kayu |
 | Foto "Baju, 6 tahun" | Saku dada kiri Bayu. Diambil sipir di 22, kembali di 22 |
 | Butir damar sebesar kelereng | Diambil petugas waktu Bayu ditemukan. Di tangan Direktorat. Dikembalikan Solheim di 34 |
 | Syal merah | Disobek di 9. Separuh di pergelangan kiri Bayu, separuh di leher Raka. Disatukan di 30. Di makam Raka di 36 |
 | Lencana elang | Dari Raka lewat Sekar di 10. Di dada Bayu, di atas saku foto |
-| Topi Gilang | Ditinggal di kokpit cadangannya, dibawa Togar sejak 7 |
+| Topi Gilang | Dititipkan kepada Togar sebelum lepas landas di 7 |
 | Gambar dari Bromo | Di sepatu Sekar sejak 8, pindah ke loker sebelum 21, di tangan Cole di 21 |
 | Kepingan inti Norwegia | Diambil Sekar di 13. Menarik pesawat tua di 23. Dipakai mencoba menolong Raka di 30 |
-| Sepatu anak sebelah | Ditemukan Sekar di 17. Diletakkan di lantai di 30 |
+| Sepatu anak sebelah | Ditemukan Sekar di 17. Diletakkan di lantai di 30, dibawa Cole sesudah itu, diserahkan kepada Bayu di 35, di makam Raka di 36 |
+| Radio kayu KM Teratai | Diambil Sekar di 31. Diikat di kursi belakang Pipit di 36. Di 37 masih di Pipit, di 38 dijatuhkan bersama topi |
+| Kaset Uyuni dan kaset Kapadokia | Yang pertama diambil petugas di 20. Yang kedua tertinggal di radio bengkel, diputar di 30 |
+| Lampu hijau | Dari panel nilai di menara. Diberikan di 29, diminta kembali di 36 |
+| Setengah batang cokelat | Dari Hana untuk Cole di 35, dimakan di 38 |
 | Jam saku Hana | Pegasnya patah di 14. Berdetak lagi di 29 |
 | Topi rajut Mateo | Di kepala Cole sejak 24. Naik bersamanya di 35 |
 | Tusuk gigi Cole | Di saku Bayu sejak 22 |

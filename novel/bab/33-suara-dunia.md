@@ -70,15 +70,15 @@ Di sebelah kiri Bayu jet cokelat pasir itu terbang lurus. Sangat lurus.
 
 Hana menarik napas di radio. Cole tidak mengeluarkan suara sama sekali.
 
-"Empat belas tahun yang lalu seorang anak ditemukan di laut. Di tangannya ada sebuah surat. Kami mengambil suratnya, dan kami tidak pernah memberi tahu dia. Kami menaruhnya di atas bukit, sejauh mungkin dari laut, sebab kami tahu dari mana mereka datang. Waktu dia besar kami membawanya ke sebuah pulau. Kami mematikan lampunya dan menerbangkannya sendirian di atas tempat ia dulu ditemukan, untuk melihat apakah ada yang menyambut. Ada. Sejak malam itu kami memakainya." Lama. "Semua yang mengikuti dia, mengikuti dia untuk bertanya. Kalau ada kota yang jatuh karena itu, itu bukan kutukannya. Itu rencana kami."
+"Empat belas tahun yang lalu seorang anak ditemukan di laut. Di tangannya ada sebuah surat. Kami mengambil suratnya, dan kami tidak pernah memberi tahu dia. Kami menaruhnya di atas bukit, sejauh mungkin dari laut, sebab kami tahu dari mana mereka datang. Waktu dia besar kami membawanya ke sebuah pulau. Kami mematikan lampunya dan menerbangkannya sendirian di atas tempat ia dulu ditemukan, untuk melihat apakah ada yang menyambut. Ada. Sejak malam itu kami memakainya. Kami tahu kapal yang pertama akan datang. Waktu ia datang, di atas upacara kelulusan anak-anak itu, saya sedang melihat jam tangan saya." Lama. "Semua yang mengikuti dia, mengikuti dia untuk bertanya. Kalau ada kota yang jatuh karena itu, itu bukan kutukannya. Itu rencana kami."
 
-Ada misil. Bayu melihatnya terlambat. Jet kelabu yang menembakkannya sudah begitu dekat sehingga ia bisa melihat helm pilotnya, dan helm itu miring ke satu sisi, seperti orang yang sedang mendengarkan. Ia menembak misil itu hanya dengan menebak. Kaca menara berdering.
+Ada misil. Bayu melihatnya terlambat. Jet kelabu yang menembakkannya sudah begitu dekat sehingga ia bisa melihat helm pilotnya, dan helm itu miring ke satu sisi. Ia menembak misil itu hanya dengan menebak. Kaca menara berdering.
 
 "Ada satu lagi," kata Marsekal.
 
 Mereka mendengar kertas itu jatuh. Bunyinya kecil sekali, dan seluruh dunia mendengarnya.
 
-"Saya punya seorang anak. Umurnya dua puluh dua. Waktu dia kecil dia suka main sampai malam di lapangan sebelah. Saya tidak pandai memanggil. Ibunya yang pandai. Sesudah ibunya tidak ada, saya..." Ia harus berhenti. "Di rumah kami ada lampu teras. Saya matikan, saya nyalakan. Tiga kali. Itu saja yang bisa saya lakukan. Dan dia selalu pulang. Dia selalu menjawab. *Siap, Yah.* Saya kira saya punya banyak waktu."
+"Saya punya seorang anak. Umurnya dua puluh dua. Waktu dia kecil dia suka main sampai malam di lapangan sebelah. Saya tidak pandai memanggil. Ibunya yang pandai. Di rumah kami ada lampu teras. Ibunya mematikannya, menyalakannya. Tiga kali. Itu saja. Dan dia selalu pulang. Sesudah ibunya tidak ada, saya..." Ia harus berhenti. "Saya mencabut lampunya. Saya bilang boros. Saya kira saya punya banyak waktu."
 
 Salah satu jet itu, di sebelah barat, keluar dari barisan. Ia tidak menembak. Ia hanya berputar.
 
@@ -102,7 +102,7 @@ Marsekal mengangkat tangan kepada Sekar. *Biarkan.*
 
 Lampu merah itu masih menyala. Solheim melihatnya. Ia tahu persis apa artinya. Ia berjalan ke mikrofon itu juga.
 
-"Enam puluh persen," katanya. Ia bicara kepada Marsekal, atau kepada dinding kaca. "Cuma itu yang kami punya. Sebutir damar sebesar kelereng. Di dalamnya pola cahaya, jutaan, terlipat-lipat. Leyla Aksoy membacanya selama bertahun-tahun. *Matahari. Payung. Tidur. Bangun.* Yang empat puluh persen sisanya kosong. Kalian tahu apa yang ditulis orang ilmiah kalau ada yang kosong? Mereka menulis *kosong*." Ia menaruh tangan di meja. Tangannya bergetar; Sekar baru kali ini melihatnya. "Saya yang harus memutuskan isinya. Orang asing meminta kita menidurkan seluruh umat manusia, semuanya, sampai yang terakhir, dan berjanji akan membangunkannya. Mereka tidak menjawab waktu ditanya balik. Mereka tidak bilang siapa mereka. Lalu mereka mulai, tanpa menunggu. Kalian sendiri," katanya, dan sekarang ia mengangkat muka dan suaranya untuk pertama kali tidak licin, "kalian sendiri akan menjawab apa?"
+"Enam puluh persen," katanya. Ia bicara kepada Marsekal, atau kepada dinding kaca. "Cuma itu yang kami punya. Sebutir damar sebesar kelereng. Di dalamnya pola cahaya, jutaan, terlipat-lipat. Leyla Aksoy membacanya selama bertahun-tahun. *Matahari. Payung. Tidur. Bangun.* Yang empat puluh persen sisanya kosong. Kalian tahu apa yang ditulis ilmuwan kalau ada yang kosong? Mereka menulis *kosong*." Ia menaruh tangan di meja. Tangannya bergetar; Sekar baru kali ini melihatnya. "Saya yang harus memutuskan isinya. Orang asing meminta kita menidurkan seluruh umat manusia, semuanya, sampai yang terakhir, dan berjanji akan membangunkannya. Mereka tidak menjawab waktu ditanya balik. Mereka tidak bilang siapa mereka. Lalu mereka mulai, tanpa menunggu. Kalian sendiri," katanya, dan sekarang ia mengangkat muka dan suaranya untuk pertama kali tidak licin, "kalian sendiri akan menjawab apa?"
 
 Tidak ada bunyi. Di jutaan dapur, di terminal bus, di kapal-kapal, orang memandangi radionya. Itu pertanyaan yang adil. Semua orang tahu itu pertanyaan yang adil.
 
@@ -128,7 +128,7 @@ Ia memutar mikrofon itu ke arah pengeras suara, ke arah jet putih itu.
 
 Mereka semua diam untuknya.
 
-Bayu terbang melingkar. Di bawahnya danau itu biru. Jet-jet kelabu, jet cokelat pasir, biru, merah. Semuanya melambat. Di telinganya ada desis yang luas sekali, seperti desis laut di dalam kerang, dan ia sadar bahwa itu bunyi orang. Itu bunyi semua orang, bernapas di dekat radio.
+Bayu terbang melingkar. Di bawahnya danau itu biru. Jet-jet kelabu, jet cokelat pasir, biru, merah. Semuanya melambat. Di telinganya ada desis yang luas sekali, dan ia sadar bahwa itu bunyi orang. Itu bunyi semua orang, bernapas di dekat radio.
 
 Ia pernah harus memperkenalkan diri di depan kelas baru, empat kali, dan setiap kali suaranya hilang.
 
@@ -172,19 +172,19 @@ Semua yang lain seperti memberi jalan. Seorang perempuan, masih muda. "Maaf. Ngg
 
 Di kaca menara, kecil sekali, ada seseorang dengan celemek bertepi hijau. Ia menempelkan kedua tangannya di jendela. Ia sedang menangis dan melompat-lompat.
 
-Di belakangnya Direktur Solheim masih berdiri di depan gelas yang kosong. Ia mendengarkan yang *tidak*. Setiap kali ada satu, ia menggerakkan jarinya di meja, seperti orang mencatat. Sesudah beberapa lama ia menoleh kepada laki-laki yang berdiri di dekat pintu, dua langkah di belakang, yang baru saja naik tangga sebelas lantai untuk menyusul atasannya.
+Di belakangnya Direktur Solheim masih berdiri di depan gelas yang kosong. Ia mendengarkan yang *tidak*. Setiap kali ada satu, ia menggerakkan jarinya di meja. Sesudah beberapa lama ia menoleh kepada laki-laki yang berdiri di dekat pintu, dua langkah di belakang, yang baru saja naik tangga sebelas lantai untuk menyusul atasannya.
 
 "Saya perlu daftar," katanya kepada Pram. "Semua tambang yang dalam. Semua gua. Yang kering. Orang-orang ini harus punya tempat."
 
 ***
 
-Waktu sore Bayu menanam benih yang ketiga, di tepi salju, di atas desa emas itu. Perisai itu lepas dari jetnya seperti selaput telur. Selama sesaat warnanya warna langit yang dulu. Lalu ia masuk ke tanah, dan lampu kecil yang terakhir di sebelah kiri panel padam, pelan, seperti lilin.
+Waktu sore Bayu menanam benih yang ketiga, di tepi salju, di atas desa emas itu. Perisai itu lepas dari jetnya seperti selaput telur. Selama sesaat warnanya warna langit yang dulu. Lalu ia masuk ke tanah, dan lampu kecil yang terakhir di sebelah kiri panel padam, pelan.
 
 Tiga benang.
 
 Marsekal berdiri di tepi tebing tanpa tongkat. Tongkat itu tertinggal di ruang siaran. Yang membawanya turun Cole.
 
-Ia berhenti tiga langkah dari orang tua itu. Topi rajut itu ditarik sampai ke alis. Ia memegang tongkat itu di tengah-tengah, seperti memegang pemukul, dan untuk beberapa saat Bayu tidak yakin apa yang akan ia lakukan dengannya.
+Ia berhenti tiga langkah dari orang tua itu. Topi rajut itu ditarik sampai ke alis. Ia memegang tongkat itu di tengah-tengah, dan untuk beberapa saat Bayu tidak yakin apa yang akan ia lakukan dengannya.
 
 "Ada yang namanya Wayra," kata Cole. "Umurnya tujuh. Dia yang duduk di pundak Teo. Ada Luz, sama adiknya, Luz yang kecil. Ibunya nggak pandai cari nama. Ada Nilo. Ada yang baru masuk sekolah hari itu." Suaranya kasar. "Aku hafalkan semuanya dari Mamá Rosa. Tadi Bapak bilang sebelas. Aku cuma mau Bapak tahu, mereka bukan sebelas."
 

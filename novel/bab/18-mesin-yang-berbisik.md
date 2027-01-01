@@ -18,7 +18,7 @@ Cole naik ke bangku itu juga dan menempelkan telinganya. Ia mendengarkan dengan 
 
 "Itu mesin, Jarum," katanya. "Mesin ya berdengung."
 
-Namanya *Jarum* sejak Mateo melihatnya menjahit kabel, tiga minggu lalu. Semua orang dapat nama, lambat atau cepat. Hana sudah *Shiro*. Cole bilang ia sendiri tidak perlu nama, dan sejak itu dipanggil *Banteng*.
+Namanya *Jarum* sejak Mateo melihatnya menjahit kabel, tiga minggu lalu. Semua orang dapat nama, lambat atau cepat. Hana sudah *Shiro*. Cole bilang ia sendiri tidak perlu nama, dan sejak itu dipanggil *Longhorn*, seperti banteng di hidung jetnya. Mateo memilih *Cóndor* sebelum ada yang sempat memilihkan.
 
 "Coba kamu yang dekat, Yu," kata Sekar. Ia tidak mengatakan kenapa.
 

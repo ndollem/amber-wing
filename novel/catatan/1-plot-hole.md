@@ -49,6 +49,11 @@ Alur besar, kedua akhir, dan dialog kunci dari game tidak berubah. Yang ditambah
 | 29 | Kenapa tidak ada yang tahu orang di dalam damar masih hidup? | Ada yang tahu, atau berharap: keluarga yang berkemah di tepi kota-kota emas. Dunia menyebut mereka belum rela. Jantung mereka berdetak satu kali tiap beberapa menit, dan alat dokter tidak menunggu selama itu. | 12, 16, 33 |
 | 30 | Apa yang terjadi dengan Direktur Solheim? | Ia ikut mereka yang menjawab tidak. "Enam puluh persen. Seseorang harus menjaga yang empat puluh." | 34, 37 |
 
+| 31 | 4.5: kenapa Sekar baru tahu soal Fajar di pantai, padahal kertasnya ia pungut seminggu sebelumnya? | Kertas itu basah dan lengket. Ia mengeringkannya di antara dua pelat, dan baru pagi itu lembarannya bisa dipisahkan. | 22 |
+| 32 | 5.1: kenapa skuadron tetap ikut sesudah membaca usulan itu? | Zainab menaruh kertasnya di meja Solheim. Jawabannya "usulan, bukan keputusan", dan kertas itu tidak dikembalikan. Mereka tetap pergi karena janji kepada Mamá Rosa. | 25 |
+| 33 | 6.0: kenapa Marsekal tidak menengok kokpit itu lebih awal? | Ia mengira isinya jenazah anaknya. Dua kali ia sampai di pintu lift dan dua kali kembali. | 30 |
+| 34 | 6.3: bagaimana buronan bisa masuk ke menara siaran Direktorat? | Lewat dapur. Marsekal tahu pintunya dan sandinya, dan tahu tidak ada yang pernah melihat muka pengantar makanan. | 32, 33 |
+
 ## Pilihan pemain yang harus diputuskan untuk novel
 
 - **3.4, membakar atau meleset.** Bayu membakar sektor pertamanya, melihat cahayanya padam, lalu sengaja meleset di dua sektor berikutnya. Ia melapor "meleset, angin". Jadi ia ikut bersalah, dan ikut tahu rasanya tidak sanggup.

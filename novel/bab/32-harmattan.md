@@ -38,9 +38,9 @@ Ia melepaskan sekop. Ia berjalan ke jetnya.
 
 Dulu, di atas geladak Meridian, orang-orang berkata bahwa Kapten Bello terbang seperti orang menulis surat resmi. Setiap tikungan ada titiknya. Bayu baru sekarang mengerti bahwa itu karena selama ini ia menahan diri.
 
-Ia sebetulnya bisa tinggal di bawah. Benih itu ada di tangannya; orang-orang sektor satu tidak akan jadi lebih mati kalau ia menunggu. Tetapi ia melihat seseorang yang dua hari tidak tidur naik ke kokpit dengan tangan berdarah, di bawah matahari yang seperti itu, dan kakinya sudah berlari sebelum ia selesai memikirkannya. Ia cuma mau terbang di dekatnya. Ia cuma tidak mau orang itu sendirian di atas.
+Ia sebetulnya bisa tinggal di bawah. Benih itu ada di tangannya; orang-orang yang tidur di kota ini bisa menunggu satu jam lagi. Tetapi ia melihat seseorang yang dua hari tidak tidur naik ke kokpit dengan tangan berdarah, di bawah matahari yang seperti itu, dan kakinya sudah berlari sebelum ia selesai memikirkannya. Ia cuma mau terbang di dekatnya. Ia cuma tidak mau orang itu sendirian di atas.
 
-Ia salah menebak apa yang akan dilakukan orang itu dengan temannya.
+Ia salah mengira orang itu mau ditemani.
 
 Peluru itu lewat begitu dekat sampai kacanya berdengung.
 
@@ -84,7 +84,7 @@ Ada sebuah stasiun kecil di Hokkaido. Ia berdiri di depan jam tembok dengan nene
 
 Nada itu masih berbunyi. Semua orang di udara mendengarnya.
 
-"Bukan seratus persen. Semua orang melihat api. Itu lapangan di belakang pasar. Lapangan kosong. Saya menghitungnya supaya dari atas kelihatan benar." Ia menarik napas dan yang keluar sesudahnya bukan suara laporan lagi. "Di sektor empat, Kapten, yang kena... nol."
+"Bukan seratus persen. Semua orang melihat api. Itu gurun, di luar tembok. Tidak ada apa-apa di situ. Saya menghitungnya supaya dari atas kelihatan benar." Ia menarik napas dan yang keluar sesudahnya bukan suara laporan lagi. "Di sektor empat, Kapten, yang kena... nol."
 
 "Hana," kata Bayu.
 
@@ -175,6 +175,8 @@ Ia mengangguk, seolah itu jawaban yang berguna. Setelah beberapa lama ia mengulu
 "Kamu boleh bilang kamu tidak paham," katanya. "Saya senang kamu mengingatnya."
 
 Ia memasukkan seng itu ke saku dadanya dan mengancingkannya.
+
+Menjelang gelap Cole datang membawa Sekar. Mereka melihat pohon itu dari gerbang, dan Cole melepas topinya.
 
 Malam itu mereka duduk di halaman di belakang pasar, di antara ember dan jemuran, karena Zainab belum mau pergi dari sana. Radio Cole menyala kecil. Wajah perang itu, kata penyiarnya, telah membelot. Empat pilot, seorang teknisi. Kalau melihat mereka, jangan didekati. Di latar belakang orang-orang masih bernyanyi. Mereka masih merayakan langit yang biru.
 

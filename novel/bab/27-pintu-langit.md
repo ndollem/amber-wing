@@ -36,7 +36,7 @@ Marsekal tidak bicara. Ia memandang. Ia memulainya dari sepatu: bot baru, mengil
 
 Bibir orang tua itu bergetar.
 
-"Pilot musuh itu akan menunggumu di atas," katanya.
+"Pilot musuh itu akan menunggumu di atas," katanya. "Yang terbang seperti kamu. Orang-orang menyebutnya Cermin."
 
 "Siap, Marsekal."
 
@@ -136,7 +136,7 @@ Abu gunung, kata radio. Setiap minggu gunung yang lain.
 
 Bayu teringat sore bulan Maret itu. Ia teringat orang-orang yang membeli lampu. Sebelum ada kapal, sebelum ada damar, sebelum siapa pun bilang *perang*. Mereka menutup langitnya lebih dulu, dan seseorang melihatnya terjadi, lewat teleskop, lewat satelit, dan memutuskan untuk berkata *abu*.
 
-"Ayo kita ambil balik langit kita," kata Cole. Ia marah, dan ia bahagia; akhirnya ada tempat untuk menaruhnya.
+"Ayo kita rebut lagi langit kita," kata Cole. Ia marah, dan ia bahagia; akhirnya ada tempat untuk menaruhnya.
 
 Di belakang kursi Bayu, inti yang berumur jutaan tahun itu mulai berpendar. Cahayanya jatuh ke bahunya dari belakang. Selaput itu ada tepat di depannya, memenuhi kaca. Ia menegangkan seluruh badannya.
 

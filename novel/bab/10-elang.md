@@ -2,7 +2,7 @@
 
 Mesin itu mati dua kali.
 
-Yang pertama satu jam sesudah mereka meninggalkan pantai itu. Yang kedua di atas laut yang begitu kosong sehingga Raka, yang berputar-putar di atas Bayu sementara Bayu terapung dan memukuli pompa bahan bakarnya dengan tumit sepatu, bisa melihat lengkungan bumi dan tidak ada apa-apa di atasnya. Matahari naik. Matahari lewat. Menjelang siang seorang nelayan cumi dengan radio sebesar kulkas mendekat untuk melihat apakah mereka mau dijual. Ia yang meneruskan pesan mereka, dari perahu ke perahu, dari pulau ke pulau, sampai ke sebuah menara di utara: *semuanya menuju ke kalian.*
+Yang pertama satu jam sesudah mereka meninggalkan pantai itu. Yang kedua di atas laut yang begitu kosong sehingga Raka, yang berputar-putar di atas Bayu sementara Bayu terapung dan memukuli pompa bahan bakarnya dengan tumit sepatu, bisa melihat lengkungan bumi dan tidak ada apa-apa di atasnya. Matahari naik. Menjelang siang seorang nelayan cumi dengan radio sebesar kulkas mendekat untuk melihat apakah mereka mau dijual. Ia yang meneruskan pesan mereka, dari perahu ke perahu, dari pulau ke pulau, sampai ke sebuah menara di selatan: *semuanya menuju ke kalian.*
 
 Jadi akademi tahu. Mereka hanya tidak tahu apakah akademi tahu. Mereka terbang pulang dengan pertanyaan itu sepanjang sore, dan tidak ada yang mengucapkannya.
 
@@ -58,7 +58,7 @@ Itulah yang menjadikannya berbeda dari ibu kota. Di bawah sayap kiri ada lapanga
 
 "Ingat waktu tiga lawan satu di selat?" Raka memutar bahunya, seperti petinju. "Sekarang kita coba dua lawan..."
 
-Awan di utara membuka. Ia menghitung, lalu berhenti menghitung.
+Awan di utara membuka. Raka menghitung, lalu berhenti menghitung.
 
 "...banyak," katanya.
 
@@ -178,7 +178,7 @@ Terdengar tawa kecil.
 
 Lalu dua lingkaran api menyala di belakang jet kecil itu, dan ia pergi, lurus ke tengah-tengah mereka.
 
-Ia tidak punya apa-apa untuk ditembakkan. Ia terbang. Ia memutar di depan hidung yang paling besar dan naik tegak, dan jatuh seperti daun, dan menangkap dirinya sendiri, dan menulis sebuah lingkaran putih, lalu sebuah lagi di dalamnya. Ia terbang persis seperti di hari pertama, waktu Bayu berdiri di aspal dengan tasnya dan menonton seseorang yang sangat ingin dilihat. Cuma sekarang tidak ada yang benar lagi dalam terbangnya. Semuanya salah dan tidak bisa ditebak dan indah. Satu demi satu kapal-kapal itu berpaling dari laut dan mengikutinya.
+Ia tidak punya apa-apa untuk ditembakkan. Ia terbang. Ia memutar di depan hidung yang paling besar dan naik tegak, dan jatuh seperti daun, dan pada saat terakhir menahan jatuhnya sendiri, dan menulis sebuah lingkaran putih, lalu sebuah lagi di dalamnya. Ia terbang persis seperti di hari pertama, waktu Bayu berdiri di aspal dengan tasnya dan menonton seseorang yang sangat ingin dilihat. Cuma sekarang tidak ada yang benar lagi dalam terbangnya. Semuanya salah dan tidak bisa ditebak dan indah. Satu demi satu kapal-kapal itu berpaling dari laut dan mengikutinya.
 
 "Kapal di luar jangkauan," kata Mayor Wulan, entah kapan.
 
@@ -206,7 +206,7 @@ Radionya masih terbuka di saluran itu. Cuma derau. Mayor Wulan memanggilnya di s
 
 Ia tidak mematikannya. Selama masih ada bunyinya, itu sesuatu yang belum selesai. Kalau ia menekan tombol itu, maka ia yang menyelesaikannya. Jarinya ada di sana sampai bulan kelihatan, kalau memang itu bulan, dan sampai tidak kelihatan. Kiri. Lurus. Kiri.
 
-Menjelang pagi derau itu berubah sendiri menjadi dengung biasa. Bayu memandangi pengeras suaranya cukup lama. Di bawahnya seseorang di geladak feri yang terakhir, yang badannya besar, masih berdiri dan masih menghadap ke belakang.
+Menjelang pagi derau itu berubah sendiri menjadi dengung biasa. Bayu memandangi pengeras suaranya cukup lama. Di bawahnya seseorang di geladak feri yang kedua, yang badannya besar, masih berdiri dan masih menghadap ke belakang.
 
 ***
 

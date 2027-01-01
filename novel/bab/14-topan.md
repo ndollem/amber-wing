@@ -8,7 +8,7 @@ Hana mencatatnya di kepalanya. Ia tidak menyebutkannya juga.
 
 Peta Jepang menyala dari bawah meja. Ia mengenal garis pantai itu seperti orang mengenal tulisan tangan ibunya.
 
-"Topan itu tiba besok tengah malam," kata Direktur Solheim dari layar di dinding. "Armada Kolektor berada di belakangnya. Mereka memakainya sebagai tirai. Pesawat kita cukup untuk membela satu tempat." Jarinya tidak menyentuh peta; sebuah titik putih bergerak menggantikannya. "Pelabuhan. Empat puluh kapal, enam ribu anak. Lembah di utara harus bertahan sendiri."
+"Topan itu tiba besok tengah malam," kata Direktur Solheim. "Armada Kolektor berada di belakangnya. Mereka memakainya sebagai tirai. Pesawat kita cukup untuk membela satu tempat." Jarinya tidak menyentuh peta; sebuah titik putih bergerak menggantikannya. "Pelabuhan. Empat puluh kapal, enam ribu anak. Lembah di utara harus bertahan sendiri."
 
 Titik putih itu berhenti di atas lembah. Lalu pergi.
 
@@ -76,9 +76,9 @@ Nanti Bayu akan ingat betapa baiknya mereka hari itu. Itulah yang menjengkelkan.
 
 Di tepi layar peta ada sebuah titik. Kecil, tanpa nama. Lembah di utara. Waktu mereka mulai titik itu sendirian. Sekarang ada titik-titik toska di sekelilingnya.
 
-*Di seberang meja itu mulutnya tertutup lagi.* Bayu sudah pernah melihat hal yang sama dari sebelah dalam. Ia tahu persis kalimat jenis apa itu, kalimat *siap*. Ia mengetahuinya sejak di pintu ruang rapat, dan ia tetap pergi, dan hal itu tidak berhenti mengganggunya selama satu jam.
+*Tetapi saya memahami perintahnya.* Bayu kenal kalimat macam itu dari sebelah dalam. Itu kalimat *siap*. Ia sudah tahu sejak di pintu ruang rapat, dan ia tetap pergi, dan hal itu tidak berhenti mengganggunya selama satu jam.
 
-*Di skuadron ini, "saya tidak paham" adalah kalimat orang berani.* Belajarlah mengucapkannya sebelum besok, kata Zainab di atas peti di samping api itu. Besok sudah lama lewat. Hana belum mengucapkannya. Bayu juga belum mengucapkan kalimatnya sendiri, dan ia tahu itu, dan mungkin karena itulah ia mengenali kalimat Hana.
+Belajarlah mengucapkannya sebelum besok, kata Zainab di samping api itu. Besok sudah lama lewat, untuk mereka berdua.
 
 "Hana," katanya. "Desamu cuma empat menit dari sini. Aku bisa ke sana sebentar."
 
@@ -86,7 +86,7 @@ Dua tembakan. Dua kena.
 
 "Dalam empat menit," kata Hana, dan suaranya rata seperti meja, "empat ratus anak bisa naik kapal di pelabuhan. Kembalilah ke posisi, Karam." Lalu ada sesuatu yang kecil di ujungnya, sebuah kata yang mesin itu terjemahkan dengan benar dan yang tidak cukup. "Saya mohon."
 
-Ia bisa saja pergi. Nanti ia memikirkan itu juga. Titik-titik toska di sekitar lembah itu bergeser sedikit ke arah*nya* setiap kali ia mendekat; ia bisa menariknya pergi, mungkin. Atau ia menarik mereka *ke* sana. Ia tidak tahu. Ia tidak pernah tahu, itu masalahnya, apakah ia sedang menjauhkan sesuatu dari orang, atau membawanya.
+Ia bisa saja pergi. Titik-titik toska di sekitar lembah itu bergeser sedikit ke arah*nya* setiap kali ia mendekat; ia bisa menariknya pergi, mungkin. Atau ia menarik mereka *ke* sana. Ia tidak tahu. Ia tidak pernah tahu, itu masalahnya, apakah ia sedang menjauhkan sesuatu dari orang, atau membawanya.
 
 Ia kembali ke posisi.
 

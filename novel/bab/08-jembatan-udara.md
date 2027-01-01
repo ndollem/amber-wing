@@ -14,7 +14,7 @@ Orang-orang antre. Ada ratusan. Mereka datang sepanjang malam dari arah pantai, 
 
 Raka duduk di atas ban jetnya.
 
-Ia belum melepas helmnya sampai setengah jam yang lalu, dan waktu ia melepasnya matanya bengkak. Ada gelas kopi di tangannya. Kopi itu sudah lama berhenti berasap. Di sebelahnya, di atas ban yang sama, ada sebuah helm lain, garis kuning, dengan tulisan spidol di tepinya: *JANGAN DIPAKAI KARAM*. Helm cadangan Gilang. Raka membawanya dari akademi dan tidak bisa menjelaskan kenapa.
+Baru setengah jam yang lalu ia melepas helmnya. Matanya bengkak. Ada gelas kopi di tangannya. Kopi itu sudah lama berhenti berasap. Di sebelahnya, di atas ban yang sama, ada sebuah helm lain, garis kuning, dengan tulisan spidol di tepinya: *JANGAN DIPAKAI KARAM*. Helm cadangan Gilang. Raka membawanya dari akademi dan tidak bisa menjelaskan kenapa.
 
 Bayu melihat helm itu. Masih ada tempat kosong di sebelahnya, cukup untuk satu orang. Ia duduk di tanah.
 
