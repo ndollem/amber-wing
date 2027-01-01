@@ -771,3 +771,6 @@ Temuan pemilik game di 1.1. Penyebabnya: posisi jet digerakkan lewat garis, form
 | 5.2 tiga kawan | 98 sampai 100% (terbang mundur) | 0% |
 
 Belum diubah: kapal Kolektor di 5.3 yang memang bergeser menyamping sambil menghadap pemain. Pembanding gambar: `docs/misi/1.1-hidung-sebelum.webp` dan `-sesudah.webp`.
+
+### Layar pembuka di situs (2027-01-01)
+Dari `b96de0d` di branch `claude/project-thread-mguq4o`, tanpa folder Android. Disetujui pemilik game. Diuji: sambungan ke layar judul di sembilan ukuran layar (`tools/pembuka-sambung.cjs`), dilewati dengan sentuhan, terbang bebas, ngarai, daftar misi, kembali ke judul, langit biru sesudah 5.4, dan 1.1 sampai 1.5.
