@@ -1,0 +1,45 @@
+Novel Amber Wing, gambar satu halaman penuh: BAB 11. Bayu berteriak kepada kota yang tidur. Togar duduk di sebelahnya.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/novel/plat-06-jalan-layang.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+UKURAN: tegak 2:3, mutu tertinggi, ukuran asli TERBESAR yang bisa dibuat alatnya (paling kecil 1024x1536). Sebutkan ukuran yang keluar. Jangan memperbesar, mengecilkan, atau memotong sendiri.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/novel/cover-v3-retro.png : GAYA CETAK saja: lima tinta, butir kertas, tepi, cara menyederhanakan. Komposisinya TIDAK ditiru.
+- manga/desain/bayu.png : BAYU dari belakang: topi, seragam, ban lengan, sepatu.
+- manga/desain/togar.png : TOGAR: badan sangat besar, rambut pendek keriting, seragam.
+- manga/desain/gilang.png : hanya TOPI merah tuanya; di sini topi itu dipakai Togar, terbalik, dan kekecilan.
+- manga/acuan/damar-dari-game.png : DAMAR: kota malam yang terendam lapisan keemasan. Hanya sifat bendanya; di gambar ini ia diam dan halus.
+
+PROMPT GAMBAR:
+"""
+STYLE: exactly the print style of the first attached picture (the book cover): a large vintage screen-printed poster, like the finest aviation and expedition posters of the middle of the last century. Only FIVE flat inks: near-black plum, dull violet, dark sea green, tea amber and warm cream paper. No smooth gradients: every transition is made from big cut shapes, stepped bands of light, or coarse dry-brush and grain texture. Bold monumental simplification: few huge shapes, strong dark silhouettes with cream and amber edges, and only the details that identify a person or a machine. Skin is made from the same inks: amber and cream in the light, plum in the shade. Light paper grain and tiny printing irregularities. Epic, dramatic, quiet, timeless.
+ONE small extra ink, dull brick red, is allowed in this picture, ONLY for: the cloth around Bayu's left wrist and the old cap on Togar's head. Nothing else is red.
+Take ONLY the inks, the grain, the edges and the way of simplifying from the cover. Do NOT repeat its composition, its wave or its pose. All the other attached pictures show WHO or WHAT somebody or something is: shape, clothes, markings, proportions. Their own drawing style (pixels, outlines, soft shading, cream background, several views side by side) is never copied.
+Avoid: comic or manga look, outlines around every shape, fine realistic detail, photographic texture, a 3D look, pixels, a cute toy mood, folds or a mock-up of a poster on a wall.
+
+PAGE: ONE single upright picture, 2:3, that fills the whole image to all four edges. No panels, no border, no frame, no paper margin, no collage. No lettering, numbers, signs, emblem with letters, logo or signature anywhere, also not on machines, papers or screens.
+PRINT: the picture is printed only 11 cm wide and 16.5 cm high. So: ONE clear main shape that is understood at first sight, large calm areas, and no important thing in the outer 5 percent of the picture.
+BLACK AND WHITE: it must be just as strong printed in grey. The main figures stand out from what is behind them by LIGHT against DARK, never only by colour.
+HANDS: LEFT and RIGHT hand always mean the person's OWN hand. Somebody who faces us has the own RIGHT hand on the LEFT side of the picture; somebody seen from behind has the own LEFT hand on the LEFT side of the picture. Every visible hand has four fingers and one thumb, the thumb on the correct side, whole fingers, and a straight wrist that runs into its own forearm.
+BODIES: natural adult proportions, a head is one seventh to one eighth of the body height. Exactly the people named here and nobody else.
+MOUTHS: natural and simple, never one closed line curved like the letter U.
+CLOTH: plain everyday cloth in flat ink. No batik, no ornament, no printed pattern, also where a reference sheet shows one.
+EYES OF BAYU: never visible. His round goggles sit ON his eyes, and their glass shows only a flat reflection.
+
+THE SCENE: a whole capital city sleeps inside clear amber, silent, glowing from within as far as the eye can see. At its edge, at the torn end of a flyover, two friends have come as close as anybody can. One of them stands up, feels foolish, and shouts an answer to somebody who cannot answer. Small people, endless city.
+
+CAMERA: behind them and a little above, looking over their heads toward the city. The flyover comes from the lower edge and ends in the lower third, broken off, with a few bent iron rods.
+
+THE CITY fills the upper two thirds: towers behind towers in big flat steps, near ones dark plum with amber edges, far ones lighter and lighter, all covered by one smooth clear golden layer that rounds off every roof and hangs between the houses like frozen syrup. The light comes from INSIDE the city, from low between the towers, in stepped cream and amber bands, and grows darker upward. In the middle distance, a little RIGHT of the middle, ONE plain tall apartment block in dull violet stands by itself; before its upper part hangs ONE tiny bright cream glint, no more than a spark. All lines of the picture lead to this spark. Its shape cannot be recognised. Above everything a quiet plum sky with two broad flat clouds.
+
+BAYU stands LEFT of the middle at the concrete parapet at the very end of the flyover, seen from behind and slightly from his right side, whole from cap to boots, about one quarter of the picture height. Both hands grip the top of the parapet, arms straight, he leans far forward over it, shoulders up, head thrown forward: he is shouting with his whole body. We do not see his face, only the edge of his cheek and the open corner of his jaw. The flaps of his cap are blown BACK toward us by the warm wind from the city. Around his LEFT wrist (LEFT side of the picture) a strip of frayed red cloth is tied. Wings badge, scarf and bag: none.
+
+TOGAR sits on the ground to the RIGHT of Bayu, a wide, heavy, calm shape, his back half toward us, his LEFT shoulder close to the parapet, his legs stretched out, turned three-quarter to the RIGHT. Huge young man, violet uniform. On his short curly hair, far too small and worn BACKWARDS, sits an old dark red cap. He does not look at the city, he listens with lowered head. In his RIGHT hand he holds HALF a bread roll with a dark chocolate filling. The OTHER HALF lies on top of the parapet, between the two friends, all by itself, with a cream edge of light: small but clearly visible. His LEFT hand rests on his thigh.
+
+Exactly two people. No aeroplanes, no guardians, no ring, no birds.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, lihat gambarnya besar-besar dan periksa: gaya dan tintanya sama dengan sampul; tidak ada panel, bingkai, atau tulisan; dua orang saja; Bayu berdiri, KEDUA tangan di pagar beton, kain merah di pergelangan KIRI (kiri gambar); Togar duduk, topi merah tua terbalik dan kekecilan; separuh roti di tangan KANANNYA dan separuh lagi di atas pagar; satu kilau kecil di depan gedung ungu. Kalau ada yang salah, buat ulang SATU kali saja, simpan yang pertama sebagai manga/novel/plat-06-jalan-layang-versi-1.png, dan sebutkan apa yang kamu perbaiki. Kalau sesudah itu masih ada yang kurang, sebutkan saja, jangan dibuat lagi.
+SIMPAN hasil asli tanpa diubah ke manga/novel/plat-06-jalan-layang.png. Commit dan push ke branch codex/manga. Jangan mengubah berkas lain. Jangan buat PR.

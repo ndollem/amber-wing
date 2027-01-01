@@ -1,0 +1,51 @@
+Novel Amber Wing, gambar satu halaman penuh: BAB 31. Kapal selam kecil Sekar menemukan geladak Teratai dan semua orang yang tidur di sana.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/novel/plat-12-geladak-teratai.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+UKURAN: tegak 2:3, mutu tertinggi, ukuran asli TERBESAR yang bisa dibuat alatnya (paling kecil 1024x1536). Sebutkan ukuran yang keluar. Jangan memperbesar, mengecilkan, atau memotong sendiri.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/novel/cover-v3-retro.png : GAYA CETAK saja: lima tinta, butir kertas, tepi, cara menyederhanakan. Komposisinya TIDAK ditiru.
+- manga/acuan/fase-6/teratai.png : KAPAL TERATAI tua di dasar laut: bangunan, jendela menyala, karat, karang, gumpalan damar.
+- manga/acuan/fase-6/selam.png : KAPAL SELAM kecil buatan Sekar: tangki kuning, jendela bulat, lampu sorot, lengan penjepit.
+- manga/desain/fase-6-ibu.png : IBU (perempuan di kiri): wajah dan kebaya. Di sini rambutnya terlepas, selendang dililitkan dua kali di badan, dan kainnya POLOS, bukan batik.
+
+PROMPT GAMBAR:
+"""
+STYLE: exactly the print style of the first attached picture (the book cover): a large vintage screen-printed poster, like the finest aviation and expedition posters of the middle of the last century. Only FIVE flat inks: near-black plum, dull violet, dark sea green, tea amber and warm cream paper. No smooth gradients: every transition is made from big cut shapes, stepped bands of light, or coarse dry-brush and grain texture. Bold monumental simplification: few huge shapes, strong dark silhouettes with cream and amber edges, and only the details that identify a person or a machine. Skin is made from the same inks: amber and cream in the light, plum in the shade. Light paper grain and tiny printing irregularities. Epic, dramatic, quiet, timeless.
+There is no sixth colour in this picture.
+Take ONLY the inks, the grain, the edges and the way of simplifying from the cover. Do NOT repeat its composition, its wave or its pose. All the other attached pictures show WHO or WHAT somebody or something is: shape, clothes, markings, proportions. Their own drawing style (pixels, outlines, soft shading, cream background, several views side by side) is never copied.
+Avoid: comic or manga look, outlines around every shape, fine realistic detail, photographic texture, a 3D look, pixels, a cute toy mood, folds or a mock-up of a poster on a wall.
+
+PAGE: ONE single upright picture, 2:3, that fills the whole image to all four edges. No panels, no border, no frame, no paper margin, no collage. No lettering, numbers, signs, emblem with letters, logo or signature anywhere, also not on machines, papers or screens.
+PRINT: the picture is printed only 11 cm wide and 16.5 cm high. So: ONE clear main shape that is understood at first sight, large calm areas, and no important thing in the outer 5 percent of the picture.
+BLACK AND WHITE: it must be just as strong printed in grey. The main figures stand out from what is behind them by LIGHT against DARK, never only by colour.
+HANDS: LEFT and RIGHT hand always mean the person's OWN hand. Somebody who faces us has the own RIGHT hand on the LEFT side of the picture; somebody seen from behind has the own LEFT hand on the LEFT side of the picture. Every visible hand has four fingers and one thumb, the thumb on the correct side, whole fingers, and a straight wrist that runs into its own forearm.
+BODIES: natural adult proportions, a head is one seventh to one eighth of the body height. Exactly the people named here and nobody else.
+MOUTHS: natural and simple, never one closed line curved like the letter U.
+CLOTH: plain everyday cloth in flat ink. No batik, no ornament, no printed pattern, also where a reference sheet shows one.
+
+THE SCENE: the bottom of a deep tropical sea, no colour at all, and then one. A tiny home-made submarine has come over the rail of an old steamer that sank a hundred years ago. Every window of the ship is still lit. And on the deck are all the passengers, brought back one by one by somebody, families together, each in a clear cover of amber. They sleep. In every chest a small light goes on, and off. Wonder, not horror: a village asleep.
+
+CAMERA: level with the deck, from the side, a little distance away in the dark water, looking at the ship like at a stage. The ship is much bigger than the picture: its deck runs from edge to edge through the lower third, and above it the superstructure rises out of the picture at the top.
+
+THE SHIP: rust and growth hang from it in big ragged dark shapes like beards, coral knobs on the rail, a few thick smooth drops of clear amber on edges and stairs. Two rows of round and square windows, all glowing a calm cream from inside. No name and no letters anywhere.
+
+THE SUBMARINE, upper LEFT, small, about one sixth of the picture width: a riveted round tank in the lightest amber, with a round window at its front, a little propeller and a folded gripper arm, its front to the RIGHT. In the round window only the small dark outline of a young woman with a high ponytail and round glasses, one open hand laid against the glass. Its single lamp throws ONE clear-edged cone of light slantwise down to the RIGHT onto the deck. This beam is the brightest thing in the picture.
+
+ON THE DECK, all of them still, upright and calm, each in a clear shell of amber that follows the body, with a cream edge, and each with ONE small soft light in the middle of the chest. From LEFT (bow) to RIGHT:
+- an old man, almost bald, sitting on a coil of rope near the bow, both big hands laid over his two ears, a little amused;
+- a man in a plain black cap without a brim, plain shirt and a plain wrapped cloth, standing;
+- two girls of about ten in simple dresses, hand in hand;
+- a man who hugs a live chicken to his chest with both arms;
+- behind them, smaller and darker, eight or ten more sleeping people, sitting and standing close together, only as simple shapes with a light in the chest.
+The beam falls on the two girls and the man with the chicken.
+- Far RIGHT, apart from the others and outside the beam, in the corner beside the open kitchen door, below a small wooden radio on a shelf: a young WOMAN, kneeling, cream kebaya, long loose black hair, a cream shawl wound twice around her body. Both arms are closed in front of her as if she held a small child tightly, but there is NOTHING in them: a clear empty space. Her head is slightly bent to one side, listening, calm. She is small and quiet; one finds her only at the second look.
+
+THE SEA: near-black above, sea green in two or three big steps behind the ship, a few slow particles as grain, a shoal of tiny fish far back. Sand at the lowest edge.
+No divers, no guardians, no skeletons, nobody in pain, no ring.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, lihat gambarnya besar-besar dan periksa: gaya dan tintanya sama dengan sampul; tidak ada panel, bingkai, atau tulisan; semua orang tampak tidur tenang, masing-masing dengan satu cahaya kecil di dada; lelaki tua menutup DUA telinganya; dua gadis bergandengan; satu lelaki memeluk ayam; perempuan berkebaya berlutut di KANAN dengan pelukan KOSONG; kain semua orang polos; tidak ada tulisan di kapal. Kalau ada yang salah, buat ulang SATU kali saja, simpan yang pertama sebagai manga/novel/plat-12-geladak-teratai-versi-1.png, dan sebutkan apa yang kamu perbaiki. Kalau sesudah itu masih ada yang kurang, sebutkan saja, jangan dibuat lagi.
+SIMPAN hasil asli tanpa diubah ke manga/novel/plat-12-geladak-teratai.png. Commit dan push ke branch codex/manga. Jangan mengubah berkas lain. Jangan buat PR.

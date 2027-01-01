@@ -1,0 +1,47 @@
+Novel Amber Wing, gambar satu halaman penuh: BAB 20. Dua kokpit berhadapan, satu terbalik, di antara langit dan pantulannya.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/novel/plat-08-cermin.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+UKURAN: tegak 2:3, mutu tertinggi, ukuran asli TERBESAR yang bisa dibuat alatnya (paling kecil 1024x1536). Sebutkan ukuran yang keluar. Jangan memperbesar, mengecilkan, atau memotong sendiri.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+- manga/novel/cover-v3-retro.png : GAYA CETAK saja: lima tinta, butir kertas, tepi, cara menyederhanakan. Komposisinya TIDAK ditiru.
+- manga/acuan/fase-4/alap-damar.png : jet BAYU, Alap yang sudah diubah: gelap dengan ujung jingga, mesin damar toska di ekor.
+- manga/acuan/fase-4/cermin.png : KAPAL CERMIN, jet kaca musuh yang ramping.
+- manga/desain/bayu.png : BAYU: topi, kacamata, seragam.
+
+PROMPT GAMBAR:
+"""
+STYLE: exactly the print style of the first attached picture (the book cover): a large vintage screen-printed poster, like the finest aviation and expedition posters of the middle of the last century. Only FIVE flat inks: near-black plum, dull violet, dark sea green, tea amber and warm cream paper. No smooth gradients: every transition is made from big cut shapes, stepped bands of light, or coarse dry-brush and grain texture. Bold monumental simplification: few huge shapes, strong dark silhouettes with cream and amber edges, and only the details that identify a person or a machine. Skin is made from the same inks: amber and cream in the light, plum in the shade. Light paper grain and tiny printing irregularities. Epic, dramatic, quiet, timeless.
+ONE small extra ink, dull brick red, is allowed in this picture, ONLY for: the small torn end of cloth at the stranger's neck and the cloth around Bayu's left wrist. Nothing else is red.
+Take ONLY the inks, the grain, the edges and the way of simplifying from the cover. Do NOT repeat its composition, its wave or its pose. All the other attached pictures show WHO or WHAT somebody or something is: shape, clothes, markings, proportions. Their own drawing style (pixels, outlines, soft shading, cream background, several views side by side) is never copied.
+Avoid: comic or manga look, outlines around every shape, fine realistic detail, photographic texture, a 3D look, pixels, a cute toy mood, folds or a mock-up of a poster on a wall.
+
+PAGE: ONE single upright picture, 2:3, that fills the whole image to all four edges. No panels, no border, no frame, no paper margin, no collage. No lettering, numbers, signs, emblem with letters, logo or signature anywhere, also not on machines, papers or screens.
+PRINT: the picture is printed only 11 cm wide and 16.5 cm high. So: ONE clear main shape that is understood at first sight, large calm areas, and no important thing in the outer 5 percent of the picture.
+BLACK AND WHITE: it must be just as strong printed in grey. The main figures stand out from what is behind them by LIGHT against DARK, never only by colour.
+HANDS: LEFT and RIGHT hand always mean the person's OWN hand. Somebody who faces us has the own RIGHT hand on the LEFT side of the picture; somebody seen from behind has the own LEFT hand on the LEFT side of the picture. Every visible hand has four fingers and one thumb, the thumb on the correct side, whole fingers, and a straight wrist that runs into its own forearm.
+BODIES: natural adult proportions, a head is one seventh to one eighth of the body height. Exactly the people named here and nobody else.
+MOUTHS: natural and simple, never one closed line curved like the letter U.
+CLOTH: plain everyday cloth in flat ink. No batik, no ornament, no printed pattern, also where a reference sheet shows one.
+AEROPLANES: each one has the shape, the proportions and the markings of its own reference sheet, in correct perspective, drawn in the flat inks. The nose points exactly along its direction of flight. No pilot, weapon, wing or engine is added.
+EYES OF BAYU: never visible. His round goggles sit ON his eyes, and their glass shows only a flat reflection.
+
+THE SCENE: a salt flat under a thin sheet of water has become one endless mirror, so that there is a sky above and the same sky below. Two enemies have fought until nobody can shoot any more. Now they fly cockpit to cockpit, one of them upside down, two metres apart, like something and its reflection. And the other one raises a hand and lays it against the glass. Nobody knows yet who it is.
+
+CAMERA: level with them, flying along beside them, very close. The picture is built like a playing card: an upper half and a lower half that answer each other.
+
+LOWER HALF: BAYU'S JET, seen from its LEFT side, right way up, nose to the LEFT: only the cockpit and a part of the dark nose and back with their amber tips; the rest is cut off by the picture edges. Under the clear canopy sits BAYU, seen from his left side, his head tipped far back, looking straight up. Leather cap with hanging flaps, goggles on his eyes, and in each goggle glass one flat amber disc. Mouth slightly open. Patched violet uniform, amber band on the LEFT upper arm. Around his LEFT wrist a strip of frayed red cloth. His LEFT hand has just let go of the stick and hangs open in front of his chest; the RIGHT hand is hidden.
+
+UPPER HALF: THE MIRROR SHIP, UPSIDE DOWN exactly above him, its nose to the LEFT as well: a slender jet of sea green glass, clear and smooth, with thin amber lines under its skin, its bubble canopy hanging down toward Bayu's canopy. Only its cockpit and the beginning of one curved wing are visible. Inside sits ONE slim figure, head down toward Bayu, in a smooth dark suit like glass. Its helmet is a closed round shell of thick clear honey, and there is NO FACE to be seen in it, not even a hint: only two small cream circles, the reflection of Bayu's own goggles. It has laid its open RIGHT hand, nearer to us, flat against the inside of its canopy, on the side that is turned toward Bayu and a little toward us, so that we see the whole pressed palm through the glass: four fingers and one thumb, spread, a completely human hand. Between collar and helmet sticks out a small torn end of dull red cloth with a frayed edge.
+
+THE HAND, just above the middle of the picture, is the brightest and clearest shape. Between the two canopies there is only a narrow bright strip of air.
+
+AROUND THEM: behind both, a wide, calm, completely symmetrical landscape: in the middle the thin far line of the salt flat with low violet mountains and their mirror image; a low cream sun on the RIGHT with its path of light and its twin directly below it; flat stepped clouds above, the same clouds below. Very quiet, no wind.
+
+No ring, no shots, no smoke, no other aeroplanes, no scratches in the salt.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, lihat gambarnya besar-besar dan periksa: gaya dan tintanya sama dengan sampul; tidak ada panel, bingkai, atau tulisan; kapal kaca terbalik tepat di atas kokpit Bayu, kedua hidung ke KIRI; di dalam helm madu tidak ada wajah sama sekali; satu telapak manusia dengan lima jari menempel di kaca; ujung kain merah kecil di lehernya dan kain merah di pergelangan KIRI Bayu. Kalau ada yang salah, buat ulang SATU kali saja, simpan yang pertama sebagai manga/novel/plat-08-cermin-versi-1.png, dan sebutkan apa yang kamu perbaiki. Kalau sesudah itu masih ada yang kurang, sebutkan saja, jangan dibuat lagi.
+SIMPAN hasil asli tanpa diubah ke manga/novel/plat-08-cermin.png. Commit dan push ke branch codex/manga. Jangan mengubah berkas lain. Jangan buat PR.
