@@ -188,4 +188,4 @@ Orang tua itu tidak menjawab. Ia mengangkat tangannya yang telanjang, setinggi d
 
 ---
 
-[← 32. Harmattan](32-harmattan.md) · [Daftar isi](../README.md)
+[← 32. Harmattan](32-harmattan.md) · [Daftar isi](../README.md) · [34. Persimpangan →](34-persimpangan.md)

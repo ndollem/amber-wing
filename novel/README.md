@@ -60,8 +60,8 @@ Novel ini mengikuti cerita game Amber Wing dari prolog sampai selesai. Alurnya s
 - [31. Laut Banda](bab/31-laut-banda.md) (misi 6.1)
 - [32. Harmattan](bab/32-harmattan.md) (misi 6.2)
 - [33. Suara Dunia](bab/33-suara-dunia.md) (misi 6.3)
-- 34. Persimpangan (di antara misi), *sedang ditulis*
-- 35. Longhorn (misi 6.4), *sedang ditulis*
+- [34. Persimpangan](bab/34-persimpangan.md) (di antara misi)
+- [35. Longhorn](bab/35-longhorn.md) (misi 6.4)
 - 36. Siap? (misi 6.5), *sedang ditulis*
 
 ### Dua Akhir
