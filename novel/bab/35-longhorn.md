@@ -64,9 +64,9 @@ Hana menutup buku catatannya. Ia membungkuk. Ketika ia bangkit ia berjalan ke ar
 
 Mereka berangkat dari puncak dunia dan terbang ke bawah.
 
-Dua jet, bersisian, menyusuri punggung bumi. Cahaya itu mengalir di sayap mereka seperti air. Hijau mengumpul di ujung sayap, menetes, dan tertinggal di belakang. Cole terbang dengan kepala miring ke jendela. Ia sudah terbang dua puluh ribu jam dan selama itu ia paling sering melihat ke indikator.
+Dua jet, bersisian, menyusuri punggung bumi. Cahaya itu mengalir di sayap mereka seperti air. Hijau mengumpul di ujung sayap, menetes, dan tertinggal di belakang. Cole terbang dengan kepala miring ke jendela. Ia sudah terbang tiga ribu jam dan selama itu ia paling sering melihat ke indikator.
 
-Ada yang jatuh. Mereka jatuh dari orbit sejak dua minggu lalu, sisa-sisa armada itu: lempengan sebesar lapangan, sayap, rusuk, menyala putih waktu masuk ke udara, tanpa suara. Bayu terbang di depan, tanpa radar, tanpa perisai, dan membuka jalan untuknya dengan matanya saja. *Kiri. Naik. Sekarang.* Cole mengikutinya. Ia tidak bertanya sekali pun. Dulu, di geladak, hari pertama, ia memandangi anak itu dari atas ke bawah dan berkata bahwa mereka memesan pilot dan dikirimi maskot.
+Ada yang jatuh. Mereka jatuh dari orbit sejak dua minggu lalu, sisa-sisa armada itu: lempengan sebesar lapangan, sayap, rusuk, menyala putih waktu masuk ke udara, tanpa suara. Bayu terbang di depan, tanpa radar, tanpa perisai, dan membuka jalan untuknya dengan matanya saja. *Kiri. Naik. Sekarang.* Cole mengikutinya. Ia tidak bertanya sekali pun. Dulu, di geladak, hari pertama, ia menunjuk anak itu dengan tusuk gigi dan berkata, *kita minta pilot, yang datang anak kecil pakai topi kakeknya.*
 
 "Minum dulu yang banyak, Nak."
 
@@ -156,4 +156,4 @@ Tiga kali.
 
 ---
 
-[← 34. Persimpangan](34-persimpangan.md) · [Daftar isi](../README.md)
+[← 34. Persimpangan](34-persimpangan.md) · [Daftar isi](../README.md) · [36. Siap? →](36-siap.md)

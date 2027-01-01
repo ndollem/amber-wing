@@ -246,7 +246,7 @@ Kapal besar itu masih di atas sana. Kalau sebuah bintang padam sebentar lalu men
 
 Ia menggulung layar. Ia mendekat sampai hidungnya hampir menyentuhnya. Lalu ia menoleh ke dinding seberang, seolah ia bisa melihat menembusnya, ke geladak, ke sebuah jet putih dengan empat gambar kecil di lambungnya.
 
-"Yu," katanya. "Lima teknologi damar di jetmu itu. Radar, perisai, sayap, mesin, misil. Bukan. Itu kata kita. Kita yang menamainya begitu karena kita pakai buat begitu." Jarinya gemetar di atas lima titik. "Ini gambarnya waktu masih utuh. Mereka punya akar. Itu bukan mesin, Yu. Itu *benih*. Payungnya bisa ditanam lagi."
+"Yu," katanya. "Lima teknologi damar di jetmu itu. Radar, perisai, misil, mesin, inti. Bukan. Itu kata kita. Kita yang menamainya begitu karena kita pakai buat begitu." Jarinya gemetar di atas lima titik. "Ini gambarnya waktu masih utuh. Mereka punya akar. Itu bukan mesin, Yu. Itu *benih*. Payungnya bisa ditanam lagi."
 
 Bayu berdiri. Ia menarik kacamatanya kembali ke tempatnya.
 

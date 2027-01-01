@@ -62,14 +62,14 @@ Novel ini mengikuti cerita game Amber Wing dari prolog sampai selesai. Alurnya s
 - [33. Suara Dunia](bab/33-suara-dunia.md) (misi 6.3)
 - [34. Persimpangan](bab/34-persimpangan.md) (di antara misi)
 - [35. Longhorn](bab/35-longhorn.md) (misi 6.4)
-- 36. Siap? (misi 6.5), *sedang ditulis*
+- [36. Siap?](bab/36-siap.md) (misi 6.5)
 
 ### Dua Akhir
 
 Kedua bab ini sama-sama akhir yang sebenarnya. Bab 36 menjelaskan kapan memilihnya.
 
-- 37. Pagi (misi 6.5), *sedang ditulis*
-- 38. Jaga Malam (misi 6.5), *sedang ditulis*
+- [37. Pagi](bab/37-pagi.md) (misi 6.5)
+- [38. Jaga Malam](bab/38-jaga-malam.md) (misi 6.5)
 
 ## Catatan penulis
 

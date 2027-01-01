@@ -18,7 +18,7 @@ Ia berdiri di samping hidungnya dengan celemek dan dua lingkaran biru di bawah m
 
 Kelihatan. Bayu meletakkan jarinya di sana.
 
-"Lima teknologi damar," kata Sekar. Ia menyebutnya dengan jari, karena kalau ia berhenti bicara ia akan menangis. "Radar. Perisai. Sayap. Mesin. Misil. Dua puluh tiga ribu baut, aku hafal semuanya. Inti tua itu di belakang kursimu, dan mesin yang suka nyanyi. Kalau dia minta ke kanan, jangan dilawan. Dibujuk." Ia menarik napas. "Dan kali ini aku bilang dari awal, ya. Aku sudah hitung. Dia bisa sampai ke atas. Aku belum hitung yang turunnya. Aku kehabisan kertas. Jadi tolong... tolong pulang bareng dia, ya."
+"Lima teknologi damar," kata Sekar. Ia menyebutnya dengan jari, karena kalau ia berhenti bicara ia akan menangis. "Radar. Perisai. Misil. Mesin, yang suka nyanyi itu. Sama inti tua dari bawah es, di belakang kursimu, yang menghidupkan sayapnya. Dua puluh tiga ribu baut, aku hafal semuanya. Kalau dia minta ke kanan, jangan dilawan. Dibujuk." Ia menarik napas. "Dan kali ini aku bilang dari awal, ya. Aku sudah hitung. Dia bisa sampai ke atas. Aku belum hitung yang turunnya. Aku kehabisan kertas. Jadi tolong... tolong pulang bareng dia, ya."
 
 Bayu mengangkat tangan. Ada seseorang dulu yang biasa mengacak rambut ini, rambut yang toh sudah berantakan. Ia melakukannya sekarang. Sekar memejamkan mata sebentar.
 
