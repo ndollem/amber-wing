@@ -4,6 +4,10 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Daftar misi di layar pendek
+- Baris atas daftar misi (Menu awal, Kadet, Pilot, Ace) tidak lagi terpotong di HP yang layarnya pendek. Layar yang lebih tinggi dari HP mulai dari atas.
+- Daftar misi dan lembar misi bisa digulir dengan jari yang mulai di atas kartu atau tombol.
+
 ### Situs: cutscene terbaru
 - Situs di https://amber-wing-8lg.pages.dev/ sekarang memuat penutup 4.6 yang bergerak, sepatu baru di penutup 4.5, sembilan cutscene Fase 5, dan misi Fase 5 yang lebih sulit.
 - Progres dari halaman uji dibawa lewat tombol **Pindah ke game lengkap ↗**.

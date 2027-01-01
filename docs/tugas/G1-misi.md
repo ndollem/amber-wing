@@ -751,3 +751,7 @@ Dari cabang manga, commit 385b7685. Halaman Fase 4: 85 berkas, 171,5 dari 268 MB
 
 ### Sepatu di penutup 4.5 (2026-12-30)
 Dari cabang manga, commit 45c05001. Hanya gambarnya yang berubah; panel, waktu, dan suaranya sama. Lembar gambar yang sama juga dipakai pembuka 4.5 sebagai latar, jadi dua berkasnya ikut baru; delapan titik di panel yang memakainya dibandingkan dan sama persis.
+
+
+### Daftar misi terpotong di layar pendek (2027-01-01)
+Dua penyebab: `justify-content: center` memotong isi yang lebih tinggi dari layar, dan semua tombol memakai `touch-action: none` sehingga kartu tidak bisa dipakai menggulir. Uji: `node tools/uji-layar.cjs <folder>` (empat ukuran, dua bahasa).

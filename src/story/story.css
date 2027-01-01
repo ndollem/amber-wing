@@ -36,12 +36,15 @@
 #ms-radio b { color: var(--who); font-size: 12px; line-height: 1.2 }
 
 /* layar: daftar misi, lembar misi, jeda, hasil */
-.mode-cerita #ms-screen.on { position: fixed; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; box-sizing: border-box; padding: 10px max(16px, env(safe-area-inset-left)); overflow: auto; background: #1c1e39a0; font-size: 14px }
+.mode-cerita #ms-screen.on { position: fixed; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 12px; box-sizing: border-box; padding: 10px max(16px, env(safe-area-inset-left)); overflow: auto; background: #1c1e39a0; font-size: 14px }
+/* di tengah kalau muat, mulai dari atas kalau lebih tinggi dari layar: justify-content: center memotong baris atasnya tanpa bisa digulir */
+.mode-cerita #ms-screen.on > :first-child { margin-top: auto }
+.mode-cerita #ms-screen.on > :last-child { margin-bottom: auto }
 .mode-cerita #ms-screen.cut { background: none; pointer-events: none }
 .mode-cerita #ms-screen.brief { background: linear-gradient(90deg, #1c1e39f0 46%, #1c1e3930 78%); align-items: flex-start; justify-content: flex-start }
 #ms-screen h2 { margin: 0; font-size: 26px; line-height: 1.1; color: #ffd766; text-shadow: 2px 2px #1c1e39 }
 #ms-screen p { margin: 0 }
-#ms-screen button { position: static; background: #3b3853; min-height: 44px; padding: 6px 14px }
+#ms-screen button { position: static; background: #3b3853; min-height: 44px; padding: 6px 14px; touch-action: pan-y } /* jari yang mulai di atas kartu atau tombol tetap bisa menggulir daftarnya */
 #ms-screen button.go { background: #2fae6a; color: #fff; min-width: 150px; font-weight: 700; font-size: 16px }
 #ms-screen button:disabled { opacity: .55 }
 .ms-head { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; width: min(820px, 100%) }
