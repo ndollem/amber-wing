@@ -13,11 +13,11 @@ Novel ini mengikuti cerita game Amber Wing dari prolog sampai selesai. Alurnya s
 ### Bagian Satu: Amber
 
 - [1. Sayap Pinjaman](bab/01-sayap-pinjaman.md) (misi 1.1)
-- 2. Nilai Amber (misi 1.2), *sedang ditulis*
-- 3. Tiga Lawan Satu (misi 1.3), *sedang ditulis*
-- 4. Malam Tanpa Lampu (misi 1.4), *sedang ditulis*
-- 5. Ujian Akhir (misi 1.5), *sedang ditulis*
-- 6. Karam (misi 1.5), *sedang ditulis*
+- [2. Nilai Amber](bab/02-nilai-amber.md) (misi 1.2)
+- [3. Tiga Lawan Satu](bab/03-tiga-lawan-satu.md) (misi 1.3)
+- [4. Malam Tanpa Lampu](bab/04-malam-tanpa-lampu.md) (misi 1.4)
+- [5. Ujian Akhir](bab/05-ujian-akhir.md) (misi 1.5)
+- [6. Karam](bab/06-karam.md) (misi 1.5)
 
 ### Bagian Dua: Langit Jatuh
 

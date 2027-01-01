@@ -2,7 +2,7 @@
 
 Surat itu hanya dua baris, dan yang aneh bukan isinya.
 
-*Kadet Bayu, pindahan dari Sekolah Terbang Dasar Watukelir, diterima di Akademi Angkatan Udara Kepulauan. Melapor tanggal satu.*
+*Kadet Bayu, pindahan dari Sekolah Terbang Dasar Watukelir, diterima di Akademi Udara Wirasakti. Melapor tanggal satu.*
 
 Yang aneh adalah bahwa ia tidak pernah mendaftar.
 
@@ -208,7 +208,7 @@ Lalu mesinnya batuk.
 
 Aturannya ternyata bukan yang *finis* paling akhir. Mayor Wulan mengatakannya dengan jelas sekali, dan empat orang mendengarnya: yang *pulang* paling akhir.
 
-Pipit menempuh jalan pulang dengan satu silinder yang mau bekerja dan sisanya yang mau bicara dulu. Nelayan yang tadi melambai sempat menyusulnya. Waktu roda yang kempis itu akhirnya menyentuh landasan, tiga jet abu-abu sudah berjajar, kokpitnya kosong, dan Gilang sedang memukul-mukul panelnya sendiri di depan siapa saja yang mau mendengar.
+Apinya padam dua kali di perjalanan pulang. Tiap kali, suara mesin itu turun menjadi desis panjang, dan Bayu harus menukik sedikit supaya angin memutar turbinnya lagi, lalu membujuknya menyala. Selebihnya ia melayang, pelan dan serendah burung bangau. Waktu roda yang kempis itu akhirnya menyentuh landasan, tiga jet abu-abu sudah berjajar, kokpitnya kosong, dan Gilang sedang memukul-mukul panelnya sendiri di depan siapa saja yang mau mendengar.
 
 "Itu tadi mesinku batuk, ya! Sumpah, kalau nggak batuk, aku menang jauh." Ia melihat Bayu turun. Wajahnya berpikir, dan kemudian menjadi cerah. "Embernya ada di belakang hanggar, Karam. Punyaku tolong yang bersih, besok mau difoto."
 
@@ -274,4 +274,4 @@ Tidak ada yang bergoyang di tempat itu. Tidak ada angin. Ada yang memperhatikan 
 
 ---
 
-[← Prolog: Laut Banda](00-prolog.md) · [Daftar isi](../README.md)
+[← Prolog: Laut Banda](00-prolog.md) · [Daftar isi](../README.md) · [2. Nilai Amber →](02-nilai-amber.md)
