@@ -751,3 +751,6 @@ Dari cabang manga, commit 385b7685. Halaman Fase 4: 85 berkas, 171,5 dari 268 MB
 
 ### Sepatu di penutup 4.5 (2026-12-30)
 Dari cabang manga, commit 45c05001. Hanya gambarnya yang berubah; panel, waktu, dan suaranya sama. Lembar gambar yang sama juga dipakai pembuka 4.5 sebagai latar, jadi dua berkasnya ikut baru; delapan titik di panel yang memakainya dibandingkan dan sama persis.
+
+### Tombol ke situs (2027-01-01)
+Alamat situsnya di `situs.url` (`docs/bahan/halaman.json`). Halaman utama, Fase 3, dan Fase 4 menampilkan tombolnya. Kode situsnya di branch `claude/situs-gabungan`.

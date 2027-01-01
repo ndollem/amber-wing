@@ -4,6 +4,9 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Tombol pindah ke game lengkap
+- Halaman uji punya tombol **Pindah ke game lengkap ↗** di daftar misi. Tombol itu membuka situsnya sambil membawa bintang, waktu terbaik, tingkat, bahasa, dan pilihan 3.4.
+
 ### Penutup 4.5: sepatu anak
 - Sepatu anak di antara barang-barang Bayu sekarang sepatu kulit cokelat, bukan sepatu merah.
 
