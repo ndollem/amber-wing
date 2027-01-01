@@ -260,6 +260,15 @@
       "selesai": "2027-01-01T22:21:30+07:00",
       "gambar_dibuat": 4,
       "catatan": "Tiga gaya 1024x1536. Animasi diulang sekali karena terlalu mirip cover-v2. Puncak ombak lebih tinggi dari target."
+    },
+    {
+      "id": "novel-gambar-1",
+      "jalan": "8adb5286846ea50d",
+      "status": "dikerjakan",
+      "mulai": "2027-01-02T06:14:27+07:00",
+      "selesai": null,
+      "gambar_dibuat": null,
+      "catatan": ""
     }
   ]
 }
