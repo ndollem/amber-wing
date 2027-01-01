@@ -1,5 +1,6 @@
 package io.github.ndollem.amberwing;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.pm.ApplicationInfo;
 import android.graphics.Rect;
@@ -126,6 +127,7 @@ public class MainActivity extends Activity {
     /** Android 12 ke bawah. Di atasnya lewat pendaftaran di onCreate. */
     @Override
     @SuppressWarnings("deprecation")
+    @SuppressLint("GestureBackNavigation")
     public void onBackPressed() { kembali(); }
 
     /** Game melihat halamannya tersembunyi, lalu menjeda misi dan mematikan suaranya sendiri. */

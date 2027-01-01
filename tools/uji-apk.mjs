@@ -1,10 +1,22 @@
 // Coba APK di HP atau emulator yang tersambung lewat adb: node tools/uji-apk.mjs <apk> <folder gambar>. Game dibaca lewat WebView-nya, tombolnya ditekan lewat Android.
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, writeFileSync } from 'node:fs'
+import sharp from 'sharp'
 const [, , apk, out] = process.argv, P = 'io.github.ndollem.amberwing', salah = []; mkdirSync(out, { recursive: true })
 const adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 1 << 28 }), sh = c => { try { return adb('shell', c).trim() } catch (e) { return String(e.stdout ?? '').trim() } }, tunggu = ms => new Promise(r => setTimeout(r, ms))
 const harus = (apa, ya, ket = '') => { console.log(`${ya ? 'OK   ' : 'SALAH'} ${apa}${ket !== '' ? `  [${ket}]` : ''}`); if (!ya) salah.push(apa) }
-const foto = n => writeFileSync(`${out}/${n}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1 << 28 }))
+/** simpan gambarnya, dan tulis ukurannya: layar yang hitam atau kosong punya ragam warna kecil. Kiri, tengah, kanan */
+const foto = async n => {
+  const b = execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1 << 28 }); writeFileSync(`${out}/${n}.png`, b); const m = await sharp(b).metadata(), ragam = []
+  for (const k of [0, 1, 2]) { const s = await sharp(await sharp(b).extract({ left: Math.floor(k * m.width / 3), top: 0, width: Math.floor(m.width / 3), height: m.height }).toBuffer()).stats(); ragam.push(Math.round(Math.max(...s.channels.slice(0, 3).map(c => c.stdev)))) }
+  console.log(`      gambar ${n}: ${m.width}x${m.height}, ragam warna ${ragam.join(' ')}`); return { w: m.width, h: m.height, ragam }
+}
+/** tombol dan tulisan yang tertindih lubang kamera, di kedua arah mendatar. Lubangnya dibaca dari Android, dalam piksel layar tegak */
+async function kamera(n) {
+  const bawah = ([...sh('dumpsys display').matchAll(/boundingRect=\{?Bounds=\[([^\]]*Rect\([^\]]*)\]/g)][0]?.[1] ?? '').match(/Rect\((\d+), (\d+) - (\d+), (\d+)\)/g)?.map(x => x.match(/\d+/g).map(Number)).find(r => r[2] > r[0] && r[3] > r[1]); console.log(`      kamera ${n}: lubang ${JSON.stringify(bawah)}`); if (!bawah) return
+  console.log('        tertindih:', JSON.stringify(await js(`(() => { const r = devicePixelRatio, [a, b, c, d] = ${JSON.stringify(bawah)}.map(v => v / r), W = innerWidth, H = innerHeight, lubang = { kiri: [b, H - c, d, H - a], kanan: [W - d, a, W - b, c] }, hasil = { kiri: [], kanan: [] }
+    for (const e of document.querySelectorAll('button,#hp,#ms-hud,#ms-radio,#lapbox,.ms-where')) { if (!e.checkVisibility()) continue; const q = e.getBoundingClientRect(); if (!q.width) continue; for (const k in lubang) { const [x0, y0, x1, y1] = lubang[k]; if (q.left < x1 && q.right > x0 && q.top < y1 && q.bottom > y0) hasil[k].push((e.id || e.className) + ' ' + e.textContent.trim().slice(0, 20)) } } return hasil })()`)))
+}
 const mulai = () => sh(`am start -W -n ${P}/.MainActivity`), pid = () => sh(`pidof ${P}`), diDepan = () => sh('dumpsys activity activities | grep -m1 -E "topResumedActivity|mResumedActivity"').includes(P)
 let ws, n = 0; const janji = new Map()
 async function sambung() {
@@ -29,7 +41,7 @@ const kembali = async () => { sh('input keyevent 4'); await tunggu(900) }, suara
 
 sh('settings put secure immersive_mode_confirmations confirmed'); sh('svc power stayon true'); adb('install', '-r', apk); mulai(); await sambung()
 console.log('WebView:', await js('navigator.userAgent'))
-harus('layar judul tampil', await sampai(`${ada('#to-story')} && !${ada('#load')}`, 120)); await tunggu(3000); foto('01-judul')
+harus('layar judul tampil', await sampai(`${ada('#to-story')} && !${ada('#load')}`, 120)); await tunggu(3000); const f1 = await foto('01-judul'); harus('layar judul benar-benar tergambar', f1.w > f1.h && f1.ragam.every(x => x > 20)); harus('bilah Android tersembunyi', !/type=(statusBars|navigationBars)[^\n]*visible=true/.test(sh('dumpsys window | grep -A40 mInsetsSourceProviders; dumpsys window windows | grep "InsetsSource "'))); await kamera('judul')
 const L = await js('({ w: innerWidth, h: innerHeight, r: devicePixelRatio, asal: location.origin, aman: isSecureContext, penuh: document.fullscreenEnabled, putar: !document.querySelector("#putar").hidden, tombolPenuh: document.body.classList.contains("bisa-penuh") })'), [pa, pb] = sh('wm size').match(/(\d+)x(\d+)/).slice(1).map(Number)
 harus('mendatar dan memenuhi seluruh layar', Math.abs(L.w * L.r - Math.max(pa, pb)) < 4 && Math.abs(L.h * L.r - Math.min(pa, pb)) < 4, JSON.stringify(L) + ` layar ${pa}x${pb}`)
 harus('tanpa tombol layar penuh dan ajakan memutar HP', !L.putar && !L.tombolPenuh)
@@ -41,27 +53,27 @@ await js('localStorage.setItem("uji-apk", "1")')
 const S = JSON.parse((await import('node:fs')).readFileSync(new URL('../docs/bahan/halaman.json', import.meta.url))).situs.url
 console.log('ambil dari situs:', JSON.stringify(await js(`(async () => { const r = await fetch('${S}manga/daftar-cutscene.json'), d = await r.json(), f = Object.keys(d.bahan).find(x => x.endsWith('.webp')); const q = await fetch('${S}' + f, { headers: { Range: 'bytes=1000-' }, cache: 'no-store' }).then(async q => [q.status, (await q.arrayBuffer()).byteLength], e => String(e)); const m = [...new Uint8Array(await crypto.subtle.digest('SHA-256', await (await fetch('manga/gerak/pemutar.js')).arrayBuffer()))].map(x => x.toString(16).padStart(2, '0')).join(''); return { daftar: r.status, adegan: Object.keys(d.cutscene).length, berkas: f, ukuran: d.bahan[f][1], lanjutan: q, mesinSama: m === d.bahan['manga/gerak/pemutar.js'][0] } })()`)))
 await ketuk('#to-story'); const main = await sampai('Number(document.querySelector("#ms-cut.on .cs-root")?.dataset.t ?? 0) > 3', 150)
-harus('cutscene prolog terunduh dari situs dan berjalan', main, JSON.stringify(await js('({ ...document.querySelector("#ms-cut.on .cs-root")?.dataset })'))); foto('02-cutscene'); harus('ada suara saat cutscene', suara() > 0, suara())
+harus('cutscene prolog terunduh dari situs dan berjalan', main, JSON.stringify(await js('({ ...document.querySelector("#ms-cut.on .cs-root")?.dataset })'))); await foto('02-cutscene'); harus('ada suara saat cutscene', suara() > 0, suara())
 // pindah aplikasi
 sh('input keyevent 3'); await tunggu(2500); harus('di latar: halaman tersembunyi', await js('document.hidden') === true); harus('di latar: suara berhenti', suara() === 0, suara())
-mulai(); await tunggu(2500); harus('kembali ke game, adegannya masih ada', await js(ada('#ms-cut.on .cs-root')) === true); foto('03-kembali-dari-latar')
+mulai(); await tunggu(2500); harus('kembali ke game, adegannya masih ada', await js(ada('#ms-cut.on .cs-root')) === true); await foto('03-kembali-dari-latar')
 // tombol kembali
-await kembali(); harus('Kembali di cutscene tidak menutup aplikasi', diDepan()); foto('04-sesudah-kembali')
+await kembali(); harus('Kembali di cutscene tidak menutup aplikasi', diDepan()); await foto('04-sesudah-kembali')
 for (let i = 0; i < 6 && !(await js(ada('#to-story'))); i++) { await kembali(); await tunggu(2500) }
 harus('Kembali berkali-kali sampai di layar judul', await sampai(`${ada('#to-story')} && !${ada('#load')}`, 60) && diDepan())
-await tunggu(3000); await kembali(); harus('satu kali di layar judul: belum keluar', diDepan()); foto('05-peringatan-keluar'); sh('input keyevent 4'); await tunggu(1500); harus('dua kali: ke layar utama HP', !diDepan())
+await tunggu(3000); await kembali(); harus('satu kali di layar judul: belum keluar', diDepan()); await foto('05-peringatan-keluar'); sh('input keyevent 4'); await tunggu(1500); harus('dua kali: ke layar utama HP', !diDepan())
 
 // --- terbang
 mulai(); await tunggu(1500); await js("void (location.href = '/index.html?misi=1.1&bot=0')"); await tunggu(4000); ws.close(); await sambung()
 for (let i = 0; i < 80 && !(await js('document.body.classList.contains("ms-fly")')); i++) { if (await js(ada('#ms-cut.on .cs-skip'))) await ketuk('#ms-cut.on .cs-skip'); else if (await js(ada('#ms-screen .go'))) await ketuk('#ms-screen .go'); await tunggu(1500) }
-harus('misi 1.1 terbang', await js('document.body.classList.contains("ms-fly")')); await tunggu(6000); foto('06-terbang')
-await kembali(); harus('Kembali saat terbang: jeda', await js(ada('#ms-screen.paused')) && diDepan()); foto('07-jeda')
+harus('misi 1.1 terbang', await js('document.body.classList.contains("ms-fly")')); await tunggu(6000); const f6 = await foto('06-terbang'); harus('terbangnya tergambar', f6.ragam.every(x => x > 15)); await kamera('terbang'); console.log('      fps:', await js('document.querySelector("#fps").textContent'))
+await kembali(); harus('Kembali saat terbang: jeda', await js(ada('#ms-screen.paused')) && diDepan()); await foto('07-jeda')
 // dua arah mendatar dan kamera depan
-sh('cmd overlay enable com.android.internal.display.cutout.emulation.hole'); await tunggu(3000); foto('08-lubang-kamera'); console.log('area aman dengan lubang kamera:', await js('(() => { const d = document.createElement("div"); d.style.cssText = "position:fixed;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)"; document.body.append(d); const c = getComputedStyle(d), r = [c.paddingLeft, c.paddingRight, innerWidth]; d.remove(); return r.join(" ") })()'))
+sh('cmd overlay enable com.android.internal.display.cutout.emulation.hole'); await tunggu(3000); await foto('08-lubang-kamera'); await kamera('jeda'); console.log('area aman dengan lubang kamera:', await js('(() => { const d = document.createElement("div"); d.style.cssText = "position:fixed;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)"; document.body.append(d); const c = getComputedStyle(d), r = [c.paddingLeft, c.paddingRight, innerWidth]; d.remove(); return r.join(" ") })()'))
 // dimatikan paksa, dibuka lagi
-ws.close(); sh(`am force-stop ${P}`); await tunggu(1000); mulai(); await sambung(); harus('sesudah ditutup paksa, simpanan masih ada', await js('localStorage.getItem("uji-apk")') === '1'); await sampai(`${ada('#to-story')} && !${ada('#load')}`, 90); await tunggu(2000); foto('09-buka-lagi')
+ws.close(); sh(`am force-stop ${P}`); await tunggu(1000); mulai(); await sambung(); harus('sesudah ditutup paksa, simpanan masih ada', await js('localStorage.getItem("uji-apk")') === '1'); await sampai(`${ada('#to-story')} && !${ada('#load')}`, 90); await tunggu(2000); await foto('09-buka-lagi')
 // tanpa jaringan: adegan yang sudah diunduh tetap jalan
-ws.close(); sh(`am force-stop ${P}`); sh('cmd connectivity airplane-mode enable'); await tunggu(3000); mulai(); await sambung(); await sampai(`${ada('#to-story')} && !${ada('#load')}`, 90); await tunggu(8000); await ketuk('#to-story'); await tunggu(15000); foto('10-tanpa-jaringan'); console.log('tanpa jaringan:', JSON.stringify(await js('({ layar: document.querySelector("#ms-screen").className, ...document.querySelector("#ms-cut.on .cs-root")?.dataset })')))
+ws.close(); sh(`am force-stop ${P}`); sh('cmd connectivity airplane-mode enable'); await tunggu(3000); mulai(); await sambung(); await sampai(`${ada('#to-story')} && !${ada('#load')}`, 90); await tunggu(8000); await ketuk('#to-story'); await tunggu(15000); await foto('10-tanpa-jaringan'); console.log('tanpa jaringan:', JSON.stringify(await js('({ layar: document.querySelector("#ms-screen").className, ...document.querySelector("#ms-cut.on .cs-root")?.dataset })')))
 sh('cmd connectivity airplane-mode disable')
 writeFileSync(`${out}/logcat.txt`, sh('logcat -d -v brief *:W | tail -600')); harus('aplikasi tidak pernah jatuh', !/FATAL EXCEPTION/.test(sh('logcat -d -b crash')))
-console.log('salah:', salah); process.exit(salah.length ? 1 : 0)
+sh('logcat -d -s chromium:E *:S | tail -15').split('\n').forEach(l => console.log('log:', l.slice(0, 300))); console.log('salah:', salah); process.exit(salah.length ? 1 : 0)
