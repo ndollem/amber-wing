@@ -61,19 +61,21 @@ mulai(); await tunggu(2500); harus('kembali ke game, adegannya masih ada', await
 await kembali(); harus('Kembali di cutscene tidak menutup aplikasi', diDepan()); await foto('04-sesudah-kembali')
 for (let i = 0; i < 6 && !(await js(ada('#to-story'))); i++) { await kembali(); await tunggu(2500) }
 harus('Kembali berkali-kali sampai di layar judul', await sampai(`${ada('#to-story')} && !${ada('#load')}`, 60) && diDepan())
-await tunggu(3000); await kembali(); harus('satu kali di layar judul: belum keluar', diDepan()); await foto('05-peringatan-keluar'); sh('input keyevent 4'); await tunggu(1500); harus('dua kali: ke layar utama HP', !diDepan())
+await tunggu(3000); await kembali(); harus('satu kali di layar judul: belum keluar', diDepan()); await foto('05-peringatan-keluar'); await tunggu(3000); sh('input keyevent 4; sleep 0.8; input keyevent 4'); await tunggu(2500); harus('dua kali: ke layar utama HP', !diDepan())
 
 // --- terbang
 mulai(); await tunggu(1500); await js("void (location.href = '/index.html?misi=1.1&bot=0')"); await tunggu(4000); ws.close(); await sambung()
 for (let i = 0; i < 80 && !(await js('document.body.classList.contains("ms-fly")')); i++) { if (await js(ada('#ms-cut.on .cs-skip'))) await ketuk('#ms-cut.on .cs-skip'); else if (await js(ada('#ms-screen .go'))) await ketuk('#ms-screen .go'); await tunggu(1500) }
 harus('misi 1.1 terbang', await js('document.body.classList.contains("ms-fly")')); await tunggu(6000); const f6 = await foto('06-terbang'); harus('terbangnya tergambar', f6.ragam.every(x => x > 15)); await kamera('terbang'); console.log('      fps:', await js('document.querySelector("#fps").textContent'))
 await kembali(); harus('Kembali saat terbang: jeda', await js(ada('#ms-screen.paused')) && diDepan()); await foto('07-jeda')
-// dua arah mendatar dan kamera depan
-sh('cmd overlay enable com.android.internal.display.cutout.emulation.hole'); await tunggu(3000); await foto('08-lubang-kamera'); await kamera('jeda'); console.log('area aman dengan lubang kamera:', await js('(() => { const d = document.createElement("div"); d.style.cssText = "position:fixed;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)"; document.body.append(d); const c = getComputedStyle(d), r = [c.paddingLeft, c.paddingRight, innerWidth]; d.remove(); return r.join(" ") })()'))
-// dimatikan paksa, dibuka lagi
-ws.close(); sh(`am force-stop ${P}`); await tunggu(1000); mulai(); await sambung(); harus('sesudah ditutup paksa, simpanan masih ada', await js('localStorage.getItem("uji-apk")') === '1'); await sampai(`${ada('#to-story')} && !${ada('#load')}`, 90); await tunggu(2000); await foto('09-buka-lagi')
-// tanpa jaringan: adegan yang sudah diunduh tetap jalan
-ws.close(); sh(`am force-stop ${P}`); sh('cmd connectivity airplane-mode enable'); await tunggu(3000); mulai(); await sambung(); await sampai(`${ada('#to-story')} && !${ada('#load')}`, 90); await tunggu(8000); await ketuk('#to-story'); await tunggu(15000); await foto('10-tanpa-jaringan'); console.log('tanpa jaringan:', JSON.stringify(await js('({ layar: document.querySelector("#ms-screen").className, ...document.querySelector("#ms-cut.on .cs-root")?.dataset })')))
+// dimatikan paksa, lalu dibuka lagi di HP yang kameranya di sudut. Emulasinya dipasang selagi aplikasi mati, karena menggantinya membuat Android memulai ulang tampilan
+ws.close(); sh(`am force-stop ${P}`); sh('cmd overlay enable com.android.internal.display.cutout.emulation.hole'); await tunggu(3000); mulai(); await sambung(); harus('sesudah ditutup paksa, simpanan masih ada', await js('localStorage.getItem("uji-apk")') === '1')
+const judul = () => sampai(`${ada('#to-story')} && !${ada('#load')}`, 90); await judul(); await tunggu(2000); const sudut = await js('innerWidth * devicePixelRatio'); harus('kamera di sudut: gambarnya tetap memenuhi layar', Math.abs(sudut - Math.max(pa, pb)) < 4, sudut); await foto('08-kamera-sudut'); await kamera('sudut, judul')
+// tanpa jaringan: prolog yang sudah diunduh tetap jalan
+ws.close(); sh(`am force-stop ${P}`); sh('cmd connectivity airplane-mode enable'); await tunggu(3000); mulai(); await sambung(); await judul(); harus('jaringan benar-benar mati', await js(`fetch('${S}manga/daftar-cutscene.json?' + Date.now(), { cache: 'no-store' }).then(() => false, () => true)`) === true)
+await js("for (const k of Object.keys(localStorage)) if (k.startsWith('amber-wing')) localStorage.removeItem(k); void location.reload()"); await tunggu(4000); ws.close(); await sambung(); await judul(); for (let i = 0; i < 6 && !(await js('document.body.classList.contains("mode-cerita")')); i++) { await ketuk('#to-story'); await tunggu(3000) }
+console.log('tanpa jaringan, dari awal cerita:', JSON.stringify(await js('({ simpanan: Object.keys(localStorage), badan: document.body.className, adegan: document.querySelector("#ms-cut .cs-root")?.dataset.adegan, teks: document.querySelector("#ms-cut").innerText.slice(0, 80) })')))
+harus('tanpa jaringan, adegan yang sudah diunduh tetap berjalan', await sampai('Number(document.querySelector("#ms-cut.on .cs-root")?.dataset.t ?? 0) > 2', 60)); await foto('09-tanpa-jaringan'); await kamera('sudut, cutscene')
 sh('cmd connectivity airplane-mode disable')
 writeFileSync(`${out}/logcat.txt`, sh('logcat -d -v brief *:W | tail -600')); harus('aplikasi tidak pernah jatuh', !/FATAL EXCEPTION/.test(sh('logcat -d -b crash')))
 sh('logcat -d -s chromium:E *:S | tail -15').split('\n').forEach(l => console.log('log:', l.slice(0, 300))); console.log('salah:', salah); process.exit(salah.length ? 1 : 0)
