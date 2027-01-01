@@ -8,8 +8,8 @@ Status: **terbit di https://amber-wing-8lg.pages.dev/** (Cloudflare Pages, dihub
 |---|---|
 | Berkas | 292 (batas Cloudflare Pages gratis: 20.000) |
 | Berkas terbesar | 7,6 MiB (batas: 25 MiB) |
-| Ukuran total | 600 MB (tanpa batas yang tertulis) |
-| Muatan awal | 2,6 MB, menjadi 0,9 MB sesudah dimampatkan server |
+| Ukuran total | 601 MB (tanpa batas yang tertulis) |
+| Muatan awal | 3,0 MB, menjadi 1,2 MB sesudah dimampatkan server |
 | Lama build dari Git | sekitar 30 detik, 26 di antaranya mengambil bahan (batas: 20 menit) |
 
 ## Cara kerjanya

@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <title>Amber Wing</title>
 <link rel="icon" type="image/png" sizes="32x32" href="/src/logo/ikon-32.png?inline">
-<link rel="icon" type="image/svg+xml" href="/src/logo/ikon.svg?inline">
+<link rel="icon" type="image/png" sizes="64x64" href="/src/logo/ikon-64.png?inline">
 <link rel="apple-touch-icon" sizes="180x180" href="/src/logo/ikon-180.png?inline">
 <meta name="claude:search" content="A low-resolution pixel-art 3D flying game over an autumn archipelago at sunset, with a story mode, canyon challenges and free flight. The first story mission is a race through eight gates in an old trainer jet against three senior cadets, with radio dialogue in Indonesian and English; the second is a low-level run over the sea and then a foggy beach firing range seen from above, with moving targets and too few missiles; the third is a two-minute dogfight, dodging training missiles by sound and rear-view mirror; the fourth is a night flight home by counting lighthouse flashes; the fifth is a final exam around a volcano in a storm. In free flight, drag to steer a fighter jet over islands, forests, sea and clouds, tap to barrel roll, hold for afterburner, lock on to enemy jets and shoot them down with air missiles, dodge incoming missiles with a well-timed barrel roll or flares, bomb ground targets from the top-down view, and switch between a chase view, a cockpit with working instruments and radar, and a top-down view. A work-in-progress arcade jet flying game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="/src/pembuka/gerak.css">
+<link rel="stylesheet" href="/src/pembuka/pembuka.css">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#1c1e39;color:#f6e7d8;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;overscroll-behavior:none}
 canvas{position:fixed;left:0;top:0;image-rendering:pixelated;touch-action:none}
@@ -68,7 +70,7 @@ button:focus-visible{outline:3px solid #f6c767}
 .logo{display:block;width:auto;height:auto;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-select:none}
 #title h1{margin:0}
 /* sisa tinggi sesudah teks dan dua tombol, supaya tombolnya tidak pernah keluar layar */
-#title .logo{height:clamp(56px,calc(100vh - 200px),min(25vw,230px,(100vw - 350px)/3.43));height:clamp(48px,calc(100dvh - 200px),min(25vw,230px,(100vw - 350px)/3.43));max-width:92vw;margin:0 auto}
+:is(#title,.pb-judul) .logo{height:clamp(56px,calc(100vh - 200px),min(25vw,230px,(100vw - 350px)/3.43));height:clamp(48px,calc(100dvh - 200px),min(25vw,230px,(100vw - 350px)/3.43));max-width:92vw;margin:0 auto}
 #title button{position:static;display:block;margin:0;background:#3b3853;pointer-events:auto;text-shadow:none}
 #title button b,#title button small{display:block;line-height:1.25}
 #title button small{font-size:12px;opacity:.9}
@@ -79,7 +81,7 @@ button:focus-visible{outline:3px solid #f6c767}
 /* di layar judul hanya ada pilihan: tombol dan angka terbang baru muncul sesudah memilih */
 .di-judul :is(#fire,#missile,#flare,#view,#hp,#downs,#msg){display:none}
 .bebas #menu{display:block;right:114px}
-@media (orientation:portrait){#title .logo{height:22vw;margin-top:60px}#title-more{flex-direction:column;width:min(420px,86vw)}#title-more button{flex:none}}
+@media (orientation:portrait){:is(#title,.pb-judul) .logo{height:22vw;margin-top:60px}#title-more{flex-direction:column;width:min(420px,86vw)}#title-more button{flex:none}}
 #title.off button{visibility:hidden}
 #pick-lang{position:fixed;left:12px;top:10px;display:flex}
 #title #pick-lang button{width:78px;height:48px;margin:0 -2px 0 0;padding:0;font-size:12px}
@@ -135,17 +137,20 @@ button:focus-visible{outline:3px solid #f6c767}
 @media (max-height:300px) and (orientation:landscape){:is(#fire,#missile,#flare,#brake,#bank){zoom:.82}
 #board,#result{gap:5px;padding:5px 16px}#board h2{font-size:18px}#board p{display:none}#board button,#result button{min-height:38px;padding:4px 14px}#board #cards button{min-height:88px;padding:6px 9px;gap:2px}#cards small{line-height:1.2}#result h2{font-size:26px}#result button{height:44px}
 #title{top:2%}#title #to-story{height:58px;margin-top:8px}#title-more{margin-top:8px}#title-more button{height:52px}#fps{display:none}#msg{font-size:22px}
-#title .logo{height:clamp(48px,calc(100dvh - 150px),min(25vw,230px,(100vw - 350px)/3.43))}}
+:is(#title,.pb-judul) .logo{height:clamp(48px,calc(100dvh - 150px),min(25vw,230px,(100vw - 350px)/3.43))}}
 </style>
 </head>
 <body>
+<!-- layar pembuka: src/pembuka/. Paling depan di halaman, supaya tampil sebelum kode gamenya selesai dibaca -->
+<div id="load" class="pembuka"><div class="pb-adegan"><img class="pb-langit" src="/src/pembuka/langit.webp?inline" alt=""><img class="pb-jauh" src="/src/pembuka/jauh.webp?inline" alt=""><img class="pb-dekat" src="/src/pembuka/dekat.webp?inline" alt=""><div class="pb-jejak"><div><img src="/src/pembuka/jejak.webp?inline" alt=""></div></div><div class="pb-pipit"><img src="/src/pembuka/pipit.webp?inline" alt=""></div><div class="pb-bintang pb-hilang"><img src="/src/pembuka/bintang.webp?inline" alt=""></div><div class="pb-malam"></div></div>
+<div class="pb-judul"><div><img class="logo logo-datar" src="/src/logo/mendatar.webp?inline" width="1815" height="530" alt="Amber Wing"><div class="pb-kilau"><img src="/src/pembuka/kilau.webp?inline" alt=""></div><div class="pb-bintang" style="left:28%;top:63%;--saat:1.05s"><img src="/src/pembuka/bintang.webp?inline" alt=""></div><div class="pb-bintang" style="left:98%;top:5%;--saat:1.5s"><img src="/src/pembuka/bintang.webp?inline" alt=""></div></div></div>
+<div class="pb-titik"><i></i><i></i><i></i></div><p data-t="load.islands">Menyusun kepulauan…</p></div>
 <div id="ms-world" aria-hidden="true"></div>
 <div id="ms-hud"><div id="ms-clock"></div><div><b id="ms-rank"></b> <span id="ms-gate"></span></div></div>
 <div id="ms-radio" role="status" data-t-label="story.radio"></div>
 <button id="ms-pause" type="button" data-t-label="story.pause"></button>
 <div id="ms-screen"></div>
 <div id="ms-cut"></div>
-<div id="load" data-t="load.islands">Menyusun kepulauan…</div>
 <canvas id="cockpit"></canvas>
 <div id="title"><h1 id="logo"></h1><div id="pick-lang" role="group" data-t-label="lang.pick"><button type="button" data-lang="id" lang="id">Indonesia</button><button type="button" data-lang="en" lang="en">English</button></div><button id="to-story" type="button"><b></b><small></small></button><div id="title-more"><button id="to-list" type="button"><b data-t="title.list"></b><small data-t="title.list.d"></small></button><button id="to-free" type="button"><b data-t="title.free"></b><small data-t="title.free.d"></small></button><button id="to-canyon" type="button"><b data-t="title.canyon"></b><small data-t="title.canyon.d"></small></button></div></div>
 <div id="lapbox" class="ngarai"><div id="lap"></div><div id="count"></div></div>

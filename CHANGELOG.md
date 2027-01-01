@@ -4,6 +4,11 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Layar pembuka dan ikon senja
+- Layar muat yang polos diganti layar pembuka: malam memudar menjadi langit senja dan hutan jingga, Pipit melintas dengan jejak emas lalu membelok menjauh, dan kilau emas menyapu logo. Pemandangannya bingkai pertama layar judul, jadi saat dunianya siap, gambarnya menyatu dengan dunia yang sama.
+- Pembukanya tampil sebelum kode game selesai dibaca. Paling cepat 2,3 detik; sentuhan melewatinya. Kembali ke layar judul hanya menampilkan pemandangannya.
+- Ikon tab dan iPhone berlatar gradasi senja. Lambangnya tetap.
+
 ### Pesawat kawan dan lawan tidak lagi tampak terseret
 - Hidung jet sekarang selalu searah geraknya, ke samping maupun naik-turun, dan badannya rebah sebanyak beloknya. Paling terasa di 1.1; juga 1.3, 1.5, 3.3, 3.6, 4.2, 4.3, 4.5, 5.1, 5.2, 6.1, dan 6.3.
 - 1.1: Raka, Togar, dan Gilang pindah jalur dengan belokan yang landai, dan Gilang mendekat seperti pesawat yang berbelok saat mengejek.

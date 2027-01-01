@@ -55,7 +55,7 @@ Usulan pesawat dan benda besar Fase 3: `npm run fase3`, ketetapan dan lembar acu
 
 Desain laguna misi 2.3 (Walet mendarat di air, sosok kaca, desa dari jauh): `npm run laguna`, penjelasan di `docs/laguna/`. Terpasang di misi 2.3.
 
-Logo: `src/logo.ts`, disiapkan `python3 tools/logo.py`, diperiksa `node tools/logo.cjs <dir>`. Tempat dan ukurannya di `docs/LOGO.md`. Ikon aplikasi Android menunggu di `android/ikon/`.
+Logo: `src/logo.ts`, disiapkan `python3 tools/logo.py`, diperiksa `node tools/logo.cjs <dir>`. Tempat dan ukurannya di `docs/LOGO.md`. Ikon dibuat `node tools/ikon.mjs`, layar pembuka `node tools/pembuka.cjs`.
 
 Bangunan pulau dan tabrakannya: `src/bangunan/`, penjelasan di `docs/bangunan/README.md`.
 

@@ -1,0 +1,48 @@
+/* Layar pembuka, lihat pembuka.ts. Lintasan dan letak lapisan ada di gerak.css */
+#load.pembuka{display:block;padding:0;overflow:hidden;touch-action:none;container-type:size}
+.pembuka img{display:block;image-rendering:pixelated;user-select:none;-webkit-user-select:none;pointer-events:none}
+/* adegan 1152x360 menutup layar dari tengah, sama seperti kamera game: tingginya selalu setinggi layar */
+.pb-adegan{position:absolute;left:50%;top:50%;height:max(100cqh,31.25cqw);aspect-ratio:3.2;transform:translate(-50%,-50%);overflow:hidden}
+.pb-adegan>*{position:absolute;left:0}
+.pb-adegan>img{width:100%}
+.pb-jauh{animation:pb-naik 1.5s cubic-bezier(.16,.8,.3,1) both;--dari:4.3%}
+.pb-dekat{animation:pb-naik 1.5s cubic-bezier(.16,.8,.3,1) both;--dari:23%}
+@keyframes pb-naik{from{transform:translateY(var(--dari))}to{transform:none}}
+.pb-malam{inset:0;background:#1c1e39;animation:pb-terang .8s ease-out both}
+@keyframes pb-terang{to{opacity:0}}
+.pb-pipit,.pb-jejak{overflow:hidden}
+.pb-pipit{top:0;animation:pb-pipit 1.95s .2s linear both}
+.pb-pipit img{height:auto;animation:pb-bingkai 1.95s .2s step-end both,pb-pudar .15s 2.1s both}
+/* ekor komet: jendela setengah adegan yang mengikuti Pipit, isinya bergeser balik supaya jejaknya diam di udara */
+.pb-jejak{width:50%;-webkit-mask-image:linear-gradient(to right,#0000,#000 85%);mask-image:linear-gradient(to right,#0000,#000 85%);animation:pb-singkap 1.95s .2s linear both}
+.pb-jejak div{width:200%;height:100%;animation:pb-isi 1.95s .2s linear both}
+.pb-jejak img{width:100%;height:100%;animation:pb-pudar .7s 1.55s both}
+@keyframes pb-pudar{to{opacity:0}}
+/* bintang: lajur lima bingkai */
+.pb-bintang{position:absolute;overflow:hidden;width:1.302%;aspect-ratio:1;transform:translate(-50%,-50%);opacity:0;animation:pb-ada var(--lama,.4s) var(--saat) step-end forwards}
+.pb-bintang img{width:500%;height:100%;animation:pb-lajur var(--lama,.4s) var(--saat) steps(5) both}
+@keyframes pb-ada{0%{opacity:1}100%{opacity:0}}
+@keyframes pb-lajur{to{transform:translateX(-100%)}}
+.pb-adegan .pb-hilang{--saat:2.08s}
+/* logo: tempat dan besarnya sama persis dengan di layar judul (aturannya di index.html) */
+.pb-judul{position:absolute;left:0;right:0;top:6%}
+.pb-judul>div{position:relative;width:fit-content;margin:0 auto}
+.pb-judul .logo{image-rendering:auto}
+.pb-kilau{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:url(./kilau-bentuk.webp?inline);mask-image:url(./kilau-bentuk.webp?inline);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.pb-kilau img{position:absolute;left:0;top:0;height:100%;animation:pb-sapu 4.2s .75s linear infinite both}
+@keyframes pb-sapu{0%{transform:translateX(-100%)}20%,100%{transform:translateX(225%)}}
+.pb-judul .pb-bintang{width:7%;--lama:.45s}
+.pembuka p{position:absolute;left:0;right:0;bottom:max(5%,env(safe-area-inset-bottom));font-size:14px;text-shadow:1px 1px #1c1e39,-1px 1px #1c1e39,1px -1px #1c1e39,-1px -1px #1c1e39}
+.pb-titik{position:absolute;left:50%;bottom:calc(5% + 27px);display:flex;gap:8px;transform:translateX(-50%)}
+.pb-titik i{width:6px;height:6px;background:#ffca0a;box-shadow:0 0 0 2px #1c1e39;animation:pb-titik 1.2s steps(3) infinite}
+.pb-titik i:nth-child(2){animation-delay:.2s}.pb-titik i:nth-child(3){animation-delay:.4s}
+@keyframes pb-titik{0%,60%,100%{opacity:.25}20%{opacity:1}}
+/* dunianya siap: pemandangan gambar memudar di atas pemandangan yang sama. Logonya tetap, karena di bawahnya ada logo layar judul di tempat yang sama */
+.lepas{pointer-events:none;background:none!important}
+.lepas>:is(.pb-adegan,p,.pb-titik){opacity:0;transition:opacity .55s}
+/* kembali ke layar judul: pemandangannya saja, tanpa pertunjukan */
+.ulang :is(.pb-pipit,.pb-jejak,.pb-bintang,.pb-kilau){display:none}
+.ulang :is(.pb-jauh,.pb-dekat){animation:none}.ulang .pb-malam{animation-duration:.25s}
+@media (orientation:portrait){.pb-judul{margin-top:60px}.pb-judul .logo{margin-top:0!important}}
+@media (max-height:300px) and (orientation:landscape){.pb-judul{top:2%}}
+@media (prefers-reduced-motion:reduce){.pembuka :is(.pb-pipit,.pb-jejak,.pb-bintang,.pb-kilau){display:none}.pembuka :is(.pb-jauh,.pb-dekat,.pb-titik i){animation:none}}

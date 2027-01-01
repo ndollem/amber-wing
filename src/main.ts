@@ -15,6 +15,7 @@ import { loading, logo } from './logo'
 import { onBack } from './kembali'
 import { kapalPlus, pilihKapal } from './plus'
 import { pasangLayar, tertahan } from './layar'
+import { tirai } from './pembuka/pembuka'
 import { nextMission } from './story/missions'
 import { markSeen, pilihan, progressed, seen } from './story/save'
 import { makeCincinJudul } from './story/m54/judul'
@@ -46,7 +47,7 @@ function start(signal: AbortSignal) {
   const biru = currentTheme() === 'biru'; if (biru) uniforms.uClear.value = 1
   // kredit 5.4 dilewati: kejadian terakhirnya berlangsung di sini, sekali saja
   const cincinJudul = biru && !seen('5.4-cincin') ? makeCincinJudul(scene, uniforms, camera, () => markSeen('5.4-cincin'), signal) : null
-  const updateHouses = plan.pasang(scene, uniforms), updateTerrain = makeTerrain(scene, world, uniforms), jet = makeJet(scene, uniforms, kapalPlus())
+  const updateHouses = plan.pasang(scene, uniforms), updateTerrain = makeTerrain(scene, world, uniforms), isiDunia = scene.children.length, jet = makeJet(scene, uniforms, kapalPlus())
   const flight = new Flight({ ...BEBAS }), input = makeInput(el, $('fire'), $('view'), $('missile'), $('flare'), {
     roll: () => { if (!threats.down && flight.roll()) { whoosh(); threats.rolled() } },
     missile: shoot, flare: () => threats.flare(), heading: () => flight.yaw, urgent: () => threats.urgent,
@@ -178,10 +179,10 @@ function start(signal: AbortSignal) {
   // ?x&z&yaw&y = titik awal. Dengan &sim=detik: simulasikan (sx, sy, ab, top, roll) lalu bekukan, untuk screenshot dan uji.
   const q = new URLSearchParams(location.search), num = (k: string, d: number) => Number(q.get(k) ?? d)
   flight.pos.set(num('x', 2600), num('y', 280), num('z', 9000)); flight.yaw = camYaw = num('yaw', 0.4)
-  $('load').remove()
+  if ((import.meta.env as { DEV?: boolean }).DEV && q.has('rekam')) { $('load').remove(); place(); draw(); void import('./pembuka/rekam').then(m => m.rekam(renderer, scene, uniforms, camera, isiDunia)); return } // gambar layar pembuka, tools/pembuka.cjs
   if (q.has('q')) setQuality(num('q', 2))
   if (q.has('sim')) {
-    $('title').remove(); free = true; document.body.classList.remove('di-judul')
+    $('load').remove(); $('title').remove(); free = true; document.body.classList.remove('di-judul')
     input.used = true; input.x = num('sx', 0); input.y = num('sy', 0); input.burner = num('ab', 0) > 0; input.top = num('top', 0) > 0; input.cockpit = num('cock', 0) > 0; input.ax = flight.ax = num('ax', -Math.sin(flight.yaw) * 0.5); input.ay = flight.ay = num('ay', -Math.cos(flight.yaw) * 0.5)
     const n = Math.round(num('sim', 0) * 60), rollAt = n - Math.round(num('roll', -1) * 60)
     // fire=2.5,1 : tembak pada 2.5 dan 1 detik sebelum gambar diambil
@@ -222,10 +223,12 @@ function start(signal: AbortSignal) {
   go(false); $('to-free').addEventListener('click', () => go(true), { signal }); $('menu').addEventListener('click', () => go(false), { signal })
   const back = () => { if (!panel.hidden) { panel.hidden = true; return true } if (!free) return false; go(false); return true }
   onBack(back, signal); addEventListener('keydown', e => { if (e.code === 'Escape' && !e.repeat) back() }, { signal }); signal.addEventListener('abort', () => document.body.classList.remove('di-judul', 'bebas'))
+  const buka = tirai(signal); let terbuka = false
   let slow = 0, quality = 2, last = performance.now(), frames = 0, mark = last
   requestAnimationFrame(function frame(now) {
     if (signal.aborted) return
-    const dt = panel.hidden && !tertahan() ? Math.min(0.05, Math.max(0, now - last) / 1000) : 0; last = now
+    if (!terbuka) terbuka = buka() // selama layar pembuka menutup, dunianya diam di bingkai yang sama dengan gambarnya
+    const dt = terbuka && panel.hidden && !tertahan() ? Math.min(0.05, Math.max(0, now - last) / 1000) : 0; last = now
     if (q.has('foe')) threats.hurry()
     if (dt) step(dt)
     place(); if (cincinJudul) cincinJudul(free ? 0 : dt); track(dt); draw(); instruments(dt); frames++
@@ -248,7 +251,7 @@ type Mode = 'bebas' | 'ngarai' | 'cerita'
 function open(mode: Mode, how?: 'lanjut' | 'daftar') {
   life.abort(); life = new AbortController()
   const canyon = mode === 'ngarai', story = mode === 'cerita', { signal } = life, home = () => open('bebas')
-  loading(t(canyon ? 'load.canyon' : story ? 'load.story' : 'load.islands'))
+  loading(t(canyon ? 'load.canyon' : story ? 'load.story' : 'load.islands'), !canyon && !story && (pilihan()['5.4']?.biru ? 'awal' : true))
   document.body.classList.toggle('mode-ngarai', canyon); document.body.classList.toggle('mode-cerita', story)
   $('logo').firstChild ?? $('logo').append(logo()); $('title').classList.remove('off'); $('msg').textContent = ''; $('panel').hidden = true; $('cockpit').style.display = 'none'
   $('to-canyon').addEventListener('click', () => open('ngarai'), { signal }); $('to-list').addEventListener('click', () => open('cerita', 'daftar'), { signal })
