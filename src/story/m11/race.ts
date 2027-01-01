@@ -2,7 +2,7 @@
 import * as THREE from 'three'
 import { TUNING, type Level } from '../../difficulty'
 import { Flight, PIPIT, clamp, damp, lerp, type Input } from '../../flight'
-import { heightAt } from '../../world'
+import { heightAt, smooth } from '../../world'
 import { PipitEngine } from '../pipit'
 import { flyStrait } from '../strait'
 import { GATE, RUNWAY, STEP, STRAIT, wrap, type Line } from './course'
@@ -16,7 +16,7 @@ const SPEC: Record<Rival, { fast: number; slow: number; lane: number; go: number
 const ROLL_AT = 3.2, LIFT = 66
 const MOCK_TIME = 3.4
 
-export interface Jet { who: Rival; s: number; speed: number; lane: number; pos: THREE.Vector3; yaw: number; pitch: number; bank: number; burn: number; done: number }
+export interface Jet { who: Rival; s: number; speed: number; lane: number; pos: THREE.Vector3; yaw: number; pitch: number; /** mengayun sayap untuk mengejek, di luar rebah karena belok */ goyang: number; burn: number; done: number; /** letak di garis balap sebelum Gilang mendekati Pipit */ rel: THREE.Vector3; /** laju pindah jalur (m/detik) */ laneV: number }
 type Phase = 'antre' | 'lari' | 'terbang' | 'finis' | 'habis'
 interface Save { s: number; left: number; time: number; rivals: number[]; strait: boolean }
 
@@ -33,9 +33,9 @@ export class Race {
   /** jarak tempuh pemain di garis balap */
   s = 0
   strait = false; missed = 0; scrapes = 0; retries = 0
-  rivals: Jet[] = (['raka', 'togar', 'gilang'] as const).map(who => ({ who, s: 0, speed: 0, lane: 0, pos: new THREE.Vector3(), yaw: 0, pitch: 0, bank: 0, burn: 0, done: 0 }))
+  rivals: Jet[] = (['raka', 'togar', 'gilang'] as const).map(who => ({ who, s: 0, speed: 0, lane: 0, pos: new THREE.Vector3(), yaw: 0, pitch: 0, goyang: 0, burn: 0, done: 0, rel: new THREE.Vector3(), laneV: 0 }))
   on: { gate?: (n: number, bonus: number) => void; miss?: (n: number, cost: number) => void; lift?: () => void; strait?: () => void; scrape?: (at: THREE.Vector3, nx: number, nz: number) => void; finish?: () => void; timeout?: () => void } = {}
-  private saves: Save[] = []; private inside = 0; private bump = { t: 0 }; private mockT = 0; private mock = 0
+  private saves: Save[] = []; private inside = 0; private bump = { t: 0 }; private mockT = 0; private mock = 0; private mockV = 0
   constructor(public line: Line, public level: Level) { this.reset() }
 
   private at(s: number) { return clamp(Math.round(s / STEP), 0, this.line.n - 1) }
@@ -46,7 +46,7 @@ export class Race {
   reset(level = this.level, quick = false) {
     this.level = level; this.phase = 'antre'; this.t = quick ? ROLL_AT - 0.8 : 0; this.time = this.next = this.s = this.missed = this.scrapes = this.retries = 0; this.strait = false; this.motor.reset()
     this.f = new Flight({ ...PIPIT }); this.f.pos.set(RUNWAY.start, RUNWAY.y + 4.5, RUNWAY.z); this.f.yaw = -Math.PI / 2; this.f.speed = 0
-    this.left = this.budget(0) + 8; this.saves = []; this.mockT = this.mock = this.inside = 0
+    this.left = this.budget(0) + 8; this.saves = []; this.mockT = this.mock = this.mockV = this.inside = 0
     this.rivals.forEach((r, i) => { r.s = 60 + i * 38; r.speed = r.done = 0; r.lane = (i - 1) * 11; this.rail(r, 0) })
   }
   /** ulang dari gerbang terakhir yang dilewati */
@@ -55,7 +55,7 @@ export class Race {
     if (!k) { const c = this.retries; this.reset(this.level, true); this.retries = c + 1; return }
     const g = this.line.gates[n - 1], f = (this.f = new Flight({ ...PIPIT }))
     f.pos.set(g.x, g.y, g.z); f.yaw = g.yaw; this.s = k.s; this.time = k.time; this.left = Math.max(k.left, this.budget(n) * 1.1); this.strait = k.strait
-    this.motor.reset(); this.inside = this.mock = this.mockT = 0; this.retries++; this.phase = 'terbang'
+    this.motor.reset(); this.inside = this.mock = this.mockV = this.mockT = 0; this.retries++; this.phase = 'terbang'
     this.rivals.forEach((r, i) => { r.s = k.rivals[i]; r.done = 0; r.speed = 110; this.rail(r, 0) })
   }
 
@@ -129,13 +129,14 @@ export class Race {
   private rail(r: Jet, dt: number) {
     const L = this.line, i = this.at(r.s), yaw = L.yaw[i], out = Math.sign(L.bend[i]) * L.corner[i] * 105 // belok kiri = melebar ke kanan
     const want = (r.s < 900 ? (this.rivals.indexOf(r) - 1) * 11 : SPEC[r.who].lane) + out
-    r.lane = dt ? lerp(r.lane, want, damp(0.9, dt)) : want
+    // pegas teredam kritis: pindah jalur mulai dan berhenti pelan, seperti pesawat yang berbelok
+    if (dt) { r.laneV += ((want - r.lane) * 1.1 * 1.1 - r.laneV * 2.2) * dt; r.lane += r.laneV * dt } else { r.lane = want; r.laneV = 0 }
     const x = L.x[i] + Math.cos(yaw) * r.lane, z = L.z[i] - Math.sin(yaw) * r.lane, y = Math.max(L.y[i] + (r.s < 420 ? 0.5 : 6), Math.max(0, heightAt(x, z)) + (r.s < 700 ? 4.5 : 30))
-    const old = v.copy(r.pos); r.pos.set(x, y, z)
-    if (!dt) { r.yaw = yaw; r.pitch = r.bank = 0; return }
-    const k = damp(6, dt), dy = clamp((r.pos.y - old.y) / Math.max(1, r.speed * dt), -0.5, 0.6)
-    r.pos.x = old.x + (r.pos.x - old.x) * damp(14, dt); r.pos.z = old.z + (r.pos.z - old.z) * damp(14, dt); r.pos.y = old.y + (r.pos.y - old.y) * damp(3, dt)
-    r.yaw += wrap(yaw - r.yaw) * k; r.pitch = lerp(r.pitch, dy, k); r.bank = lerp(r.bank, clamp(L.bend[i] * 420, -1.15, 1.15), damp(3, dt))
+    r.goyang = 0; if (!dt) { r.pos.copy(r.rel.set(x, y, z)); r.yaw = yaw; r.pitch = 0; return }
+    const old = v.copy(r.rel); r.rel.set(x, y, z)
+    const k = damp(6, dt), dy = clamp((r.rel.y - old.y) / Math.max(1, r.speed * dt), -0.5, 0.6)
+    r.rel.x = old.x + (r.rel.x - old.x) * damp(14, dt); r.rel.z = old.z + (r.rel.z - old.z) * damp(14, dt); r.rel.y = old.y + (r.rel.y - old.y) * damp(3, dt); r.pos.copy(r.rel)
+    r.yaw += wrap(yaw - r.yaw) * k; r.pitch = lerp(r.pitch, dy, k)
   }
   private drive(r: Jet, dt: number) {
     const S = SPEC[r.who], L = this.line, started = this.phase === 'antre' ? this.t > S.go : true
@@ -153,11 +154,11 @@ export class Race {
     r.speed = lerp(r.speed, want, damp(r.s < 800 ? 0.9 : 1.6, dt)); r.s = Math.min(r.s + r.speed * dt, (L.n - 2) * STEP); r.burn = clamp((want - 95) / 45, 0.1, 1)
     this.rail(r, dt)
     if (gilang) {
-      this.mock = lerp(this.mock, this.phase === 'terbang' && this.mockT > 0 ? 1 : 0, damp(this.mockT > 0 ? 1.6 : 1.1, dt))
+      const mau = this.phase === 'terbang' && this.mockT > 0 ? 1 : 0, w = mau ? 2.6 : 1.5; this.mockV += ((mau - this.mock) * w * w - this.mockV * 2 * w) * dt; this.mock += this.mockV * dt
       if (this.mock > 0.02) {
         const { f } = this, c = Math.cos(f.yaw), s = Math.sin(f.yaw)
-        r.pos.lerp(v.set(f.pos.x + c * 40 - s * 42, f.pos.y + 7, f.pos.z - s * 40 - c * 42), this.mock * damp(9, dt) * 2 > 1 ? 1 : this.mock * 0.9)
-        r.yaw += wrap(f.yaw - r.yaw) * this.mock; r.bank += Math.sin(this.t * 7) * 0.6 * this.mock * (this.mockT > 0.8 ? 1 : 0)
+        r.pos.lerp(v.set(f.pos.x + c * 40 - s * 42, f.pos.y + 7, f.pos.z - s * 40 - c * 42), Math.min(1, this.mock))
+        r.goyang = Math.sin(this.t * 7) * 0.5 * this.mock * smooth(0.5, 1, this.mockT)
       }
     }
     if (!r.done && r.s >= L.finish && this.phase !== 'finis') r.done = this.rivals.filter(o => o.done).length + 1

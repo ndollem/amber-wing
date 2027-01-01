@@ -1,4 +1,5 @@
 // Misi 4.2 Tamu Tak Diundang: tiga pos di puncak tepui, penyergapan, bertahan dari Cermin, lalu keluar lewat air terjun. Aturannya di sergap.ts, dunianya di tepui.ts, gambarnya di pemandangan.ts.
+import { searah } from '../searah'
 import * as THREE from 'three'
 import { level as savedLevel } from '../../difficulty'
 import type { Input } from '../../flight'
@@ -55,7 +56,7 @@ export function load(host: MissionHost): MissionStage | null {
     const { f } = g; if (mode === 'latar') { rig!.orbit(dt, f.pos.y - 6); rig!.pose(dt); u.uDamar.value = u.uLiar.value = 0; jet.trail.visible = false; view.step(g, dt); teman.forEach(k => { k.group.visible = k.trail.visible = false }); view.muda.forEach(m => (m.visible = false)); cermin.pose(null, dt); fx.step(dt); return }
     g.step(dt, inp); rig!.pose(dt); rig!.tick(dt); const k = 1 - Math.exp(-5 * dt), b = f.burn; u.uDamar.value += (b - u.uDamar.value) * k; u.uLiar.value += (b * 0.35 - u.uLiar.value) * k * 0.3; u.uTarik.value = 0; u.uSayapLuar.value += (smooth(0.2, 0.8, b) - u.uSayapLuar.value) * k; jet.trail.visible = !g.film
     layar.step(dt); view.step(g, dt); cermin.pose(g.cermin, dt); if (g.phase === 'datang') cermin.group.rotation.y = Math.atan2(-(camera.position.x - g.cermin!.pos.x), -(camera.position.z - g.cermin!.pos.z))
-    teman.forEach((j, i) => { const k = g.kawan[i]; j.group.visible = !(g.phase === 'selesai'); j.group.position.copy(k.pos); j.group.rotation.set(k.pitch, k.yaw, k.bank); j.u.uBurn.value = k.beku ? 0 : 0.5; j.u.uGround.value.y = Math.max(0, heightAt(k.pos.x, k.pos.z)); j.trail.visible = !k.beku && !g.film && g.phase !== 'selesai'; j.trailStep(dt); if ((k.beku || k.balut > 0.45) && Math.random() < 0.35) fx.flare(k.pos) })
+    teman.forEach((j, i) => { const k = g.kawan[i]; j.group.visible = !(g.phase === 'selesai'); j.group.position.copy(k.pos); j.group.rotation.set(k.pitch, k.yaw, k.bank); if (!k.beku) searah(j.group, dt); j.u.uBurn.value = k.beku ? 0 : 0.5; j.u.uGround.value.y = Math.max(0, heightAt(k.pos.x, k.pos.z)); j.trail.visible = !k.beku && !g.film && g.phase !== 'selesai'; j.trailStep(dt); if ((k.beku || k.balut > 0.45) && Math.random() < 0.35) fx.flare(k.pos) })
     putih = Math.max(0, putih - dt / 1.6); if (g.phase === 'selesai') water(0.9 * Math.max(0.15, 1 - g.t / 3)); else water(0.05 + 0.25 * smooth(1500, 200, g.sisa) * (g.phase === 'celah' ? 1 : 0))
     if (out < 0 && (out += dt) >= 0) { out = 0; hud.classList.remove('on'); host.fail(0, 'm42.gagal', g.checkpoint ? 'm42.ulang' : undefined) } else if (out > 0 && ((out += dt) > 5 || (out > 2.2 && !radio.busy))) { out = 0; host.win({ time: g.time, stars: [true, g.hilang === 0, g.kena === 0] }) }
   }

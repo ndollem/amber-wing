@@ -1,4 +1,5 @@
 // Misi 1.5 Ujian Akhir: lampu nilai, pilihan tanpa tulisan, menuntun Raka lewat kaca spion, menembus awan, dan mendarat. Aturannya di exam.ts.
+import { searah } from '../searah'
 import * as THREE from 'three'
 import { level as savedLevel } from '../../difficulty'
 import type { Input } from '../../flight'
@@ -71,10 +72,10 @@ export function load(host: MissionHost): MissionStage | null {
     uniforms.uClear.value = exam.clear
     if (white > 0.05) uniforms.uFlash.value.w = Math.max(uniforms.uFlash.value.w, white * 1.5)
     const under = exam.clear < 0.3; if (under && (bolt -= dt) < 0) strike(0.5 + Math.random() * 0.5)
-    const r = exam.raka, g = raka.group; g.visible = true; g.position.copy(r.pos); g.rotation.set(r.pitch, r.yaw, r.bank); raka.trailStep(dt); raka.trail.visible = false; raka.u.uBurn.value = r.burn; raka.u.uGround.value.y = Math.max(0, heightAt(r.pos.x, r.pos.z))
+    const r = exam.raka, g = raka.group; g.visible = true; g.position.copy(r.pos); g.rotation.set(r.pitch, r.yaw, r.bank); searah(g, dt); raka.trailStep(dt); raka.trail.visible = false; raka.u.uBurn.value = r.burn; raka.u.uGround.value.y = Math.max(0, heightAt(r.pos.x, r.pos.z))
     // jet Raka kehilangan nyala: badannya gelap, hanya asap hitam yang tertinggal
     if (exam.phase !== 'ujian' && exam.phase !== 'selesai' && (smoke -= dt) < 0) { smoke = exam.phase === 'pilih' ? 0.05 : 0.13; fx.damaged(v.set(0, 0, 8).applyMatrix4(g.matrixWorld), exam.phase === 'pilih' && exam.t < 2.5) }
-    mates.forEach((m, i) => { const show = exam.phase === 'ujian' || exam.phase === 'pilih'; m.group.visible = show; m.trail.visible = false; m.group.position.copy(exam.mates[i]); m.group.rotation.set(0, exam.matesYaw, 0.1); m.trailStep(dt); m.u.uBurn.value = 0.45 })
+    mates.forEach((m, i) => { const show = exam.phase === 'ujian' || exam.phase === 'pilih'; m.group.visible = show; m.trail.visible = false; m.group.position.copy(exam.mates[i]); m.group.rotation.set(0, exam.matesYaw, 0); searah(m.group, dt, true); m.trailStep(dt); m.u.uBurn.value = 0.45 })
     tail.visible = exam.phase === 'cari' || exam.phase === 'tuntun' ? rig!.time % 0.9 < 0.5 : false
     if (exam.phase === 'cari') seen += dt
     if (out < 0 && (out += dt) >= 0) {

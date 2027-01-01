@@ -1,4 +1,5 @@
 // Benda khas 4.5: penjara dengan lampu sorotnya, bintang keemasan, debu di dasar sungai kering, tiga jet kawan yang mengejar, dan misil manusia.
+import { searah } from '../searah'
 import * as THREE from 'three'
 import type { Fx } from '../../fx'
 import { COMMON, hot, type Uniforms } from '../../glsl'
@@ -33,7 +34,7 @@ export function makeGurun(scene: THREE.Scene, uniforms: Uniforms, fx: Fx) {
     jet, penjara,
     reset() { for (const k of Object.values(jet)) k.trailReset(); misil.visible = false },
     step(g: Lari, dt: number, main: boolean) {
-      penjara.visible = g.s < 1800; g.kejar.forEach((k, i) => { const j = jet[k.siapa], l = lampu[i], ada = main && k.pergi < 9; j.group.visible = l.visible = ada; j.trail.visible = false; if (!ada) return; for (const m of [j.group, l]) { m.position.copy(k.pos); m.rotation.set(Math.atan2(k.vel.y, 130) * 0.6, k.yaw, k.bank) } j.u.uBurn.value = k.pergi < 0 ? 0.7 : 0.3; j.u.uGround.value.y = Math.max(0, heightAt(k.pos.x, k.pos.z)); j.trailStep(dt) })
+      penjara.visible = g.s < 1800; g.kejar.forEach((k, i) => { const j = jet[k.siapa], l = lampu[i], ada = main && k.pergi < 9; j.group.visible = l.visible = ada; j.trail.visible = false; if (!ada) return; for (const m of [j.group, l]) { m.position.copy(k.pos); m.rotation.set(Math.atan2(k.vel.y, 130) * 0.6, k.yaw, k.bank); searah(m, dt) } j.u.uBurn.value = k.pergi < 0 ? 0.7 : 0.3; j.u.uGround.value.y = Math.max(0, heightAt(k.pos.x, k.pos.z)); j.trailStep(dt) })
       const n = g.misil; misil.visible = main && !!n; if (n) { misil.position.copy(n.pos); misil.lookAt(v.copy(n.pos).sub(n.dir)); fx.trail(n.pos) }
       if ((kabut -= dt) < 0) { kabut = 0.05; for (const d of DEBU) if (d.s > g.s - 60 && d.s < g.s + 900) { const p = at(d.s + (r() - 0.5) * d.r * 1.8, d.lat + (r() - 0.5) * d.r * 1.5); fx.dust(p.x, 9 + r() * 5, p.z, 5, 5, 11) } }
       // terbang rendah di atas debu: kepulan besar di belakang Pipit

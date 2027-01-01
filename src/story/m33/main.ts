@@ -1,4 +1,5 @@
 // Misi 3.3 Topan: menembus badai, menjaga pelabuhan evakuasi dari dalam dan luar mata topan, lalu mengawal kereta terakhir. Aturannya di badai.ts, dunianya di pantai.ts, gambarnya di pemandangan.ts.
+import { searah } from '../searah'
 import * as THREE from 'three'
 import { level as savedLevel } from '../../difficulty'
 import { onScreen } from '../../enemies'
@@ -63,7 +64,7 @@ export function load(host: MissionHost): MissionStage | null {
     const T = rig!.time, g = run.goal.clone(), kereta = run.phase === 'kereta'
     team.forEach((j, i) => {
       const a = T * 0.24 + i * 1.571, R = kereta ? 230 : 430 + i * 40; if (run.phase === 'tembus' || run.phase === 'atas') { const f = run.f; p.set(f.pos.x - Math.sin(f.yaw) * (190 + i * 45) + Math.cos(f.yaw) * (i % 2 ? 1 : -1) * (55 + i * 14), f.pos.y + 16 + i * 5, f.pos.z - Math.cos(f.yaw) * (190 + i * 45) - Math.sin(f.yaw) * (i % 2 ? 1 : -1) * (55 + i * 14)) } else p.set(g.x + Math.cos(a) * R, 190 + i * 22 + 8 * Math.sin(T + i), g.z + Math.sin(a) * R * 0.8)
-      const o = j.group.position, jauh = o.distanceTo(p) > 1500; back.copy(o); if (jauh || !dt) o.copy(p); else o.lerp(p, 1 - Math.exp(-1.6 * dt)); if (dt && !jauh) { const dx = o.x - back.x, dz = o.z - back.z, h = Math.hypot(dx, dz) / dt; if (h > 12) { const yaw = Math.atan2(-dx, -dz), r = Math.atan2(Math.sin(yaw - j.group.rotation.y), Math.cos(yaw - j.group.rotation.y)), e = r * (1 - Math.exp(-4 * dt)), bank = j.group.rotation.z + (THREE.MathUtils.clamp(r * 3, -0.9, 0.9) - j.group.rotation.z) * (1 - Math.exp(-3 * dt)); j.group.rotation.copy(eul.set(THREE.MathUtils.clamp((o.y - back.y) / dt / 200, -0.4, 0.4), j.group.rotation.y + e, bank)) } }
+      const o = j.group.position, jauh = o.distanceTo(p) > 1500; if (jauh || !dt) o.copy(p); else o.lerp(p, 1 - Math.exp(-1.6 * dt)); searah(j.group, dt, true)
       j.group.visible = mode === 'main'; j.trail.visible = false; j.trailStep(dt); j.u.uBurn.value = 0.4; j.u.uGround.value.y = Math.max(0, heightAt(o.x, o.z)) })
   }
   function step(dt: number, inp: Input) {

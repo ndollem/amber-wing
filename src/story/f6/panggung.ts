@@ -1,4 +1,5 @@
 // Panggung bersama misi terbang Fase 6: dunia berlangit biru, HUD "Diselamatkan" dengan lima komponen yang padam satu per satu, radar, lampu misil manusia (tanpa cincin), dan alur menang, gagal, serta ulang.
+import { searahMisil } from '../searah'
 import * as THREE from 'three'
 import { level as savedLevel } from '../../difficulty'
 import type { Flight, Input } from '../../flight'
@@ -85,7 +86,7 @@ export function panggung6(host: MissionHost, set: Atur6) {
       /** lampu dan nada: makin rapat = makin dekat, lalu hijau saat waktunya Roll. Tidak pernah ada cincin */
       function peringatan(dt: number, a: Ancaman) {
         for (const m of pool) if (!a.shots.some(s => s.id === m.id)) { m.id = -1; m.m.visible = false }
-        for (const s of a.shots) { let m = pool.find(m => m.id === s.id); if (!m) { m = pool.find(m => m.id < 0); if (!m) continue; m.id = s.id; m.m.visible = true } m.m.position.copy(s.pos); m.m.lookAt(v.copy(s.pos).sub(s.dir)); if ((m.puff += dt) > 0.022) { m.puff = 0; fx.trail(s.pos) } }
+        for (const s of a.shots) { let m = pool.find(m => m.id === s.id); if (!m) { m = pool.find(m => m.id < 0); if (!m) continue; m.id = s.id; m.m.visible = true } m.m.position.copy(s.pos); m.m.lookAt(v.copy(s.pos).sub(s.dir)); searahMisil(m.m, dt); if ((m.puff += dt) > 0.022) { m.puff = 0; fx.trail(s.pos) } }
         const n = a.near; nyala = Math.max(0, nyala - dt); if (!!n !== alarm) danger((alarm = !!n)); if (!n) { inside = false; return }
         if ((beepT -= dt) < 0) { beepT = a.now ? 0.075 : Math.min(0.62, Math.max(0.11, n.tti * 0.18)); nyala = beepT * 0.55; if (a.now) beep(1760, 0.055, 0.06); else beep(880, 0.05, 0.04) } if (a.now && !inside) { inside = true; buzz(60) }
       }

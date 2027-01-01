@@ -1,4 +1,5 @@
 // Satu front misi 5.2 yang sudah dipilih, dengan dunianya sendiri: Tembok Besar atau Air Terjun. Aturannya di tembok.ts dan terjun.ts, gambarnya di gambar-*.ts.
+import { searah } from '../searah'
 import * as THREE from 'three'
 import { level as savedLevel } from '../../difficulty'
 import type { Input } from '../../flight'
@@ -52,7 +53,8 @@ export function loadFront(host: MissionHost, front: Front, pesawat: Pesawat): Mi
   function tamat() { host.scene.warm(T ? '5.2-tutup-tembok' : '5.2-tutup-terjun', true); out = 0.01; ucap = false }
 
   /** jet kawan berpatroli di sekitar yang dijaga */
-  function regu(dt: number) { const W = rig!.time; team.forEach((j, i) => { const a = W * 0.22 + i * 2.1, c = tembok ? atT(THREE.MathUtils.clamp(tembok.s + 380 - i * 300, 200, 5600)) : { x: terjun!.larasPos.x, z: terjun!.larasPos.z }, y = tembok ? punggung(THREE.MathUtils.clamp(tembok.s, 200, 5600)) + 170 + i * 22 : 285 + i * 18, R = 260 + i * 60, g = j.group; v.set(c.x + Math.cos(a) * R, y, c.z + Math.sin(a) * R); if (g.position.distanceTo(v) > 1800 || !dt) g.position.copy(v); else g.position.lerp(v, 1 - Math.exp(-1.2 * dt)); g.rotation.copy(eul.set(0, -a, 0.5)); g.visible = mode === 'main'; j.trail.visible = false; j.u.uBurn.value = 0.4; j.u.uGround.value.y = Math.max(0, heightAt(g.position.x, g.position.z)) }) }
+  let pusat = NaN
+  function regu(dt: number) { const W = rig!.time; if (tembok) { const ke = THREE.MathUtils.clamp(tembok.s, 400, 5300); pusat = Math.abs(ke - pusat) < 1500 ? pusat + THREE.MathUtils.clamp(ke - pusat, -45 * dt, 45 * dt) : ke } team.forEach((j, i) => { const a = W * (tembok ? 110 / (260 + i * 60) : 0.22) + i * 2.1, c = tembok ? atT(THREE.MathUtils.clamp(pusat + 380 - i * 300, 200, 5600)) : { x: terjun!.larasPos.x, z: terjun!.larasPos.z }, y = tembok ? punggung(pusat) + 170 + i * 22 : 285 + i * 18, R = 260 + i * 60, g = j.group; v.set(c.x + Math.cos(a) * R, y, c.z + Math.sin(a) * R); if (g.position.distanceTo(v) > 1800 || !dt) g.position.copy(v); else g.position.lerp(v, 1 - Math.exp(-(tembok ? 3 : 1.2) * dt)); g.rotation.copy(eul.set(0, Math.PI - a, -0.5)); searah(g, dt, true); g.visible = mode === 'main'; j.trail.visible = false; j.u.uBurn.value = 0.4; j.u.uGround.value.y = Math.max(0, heightAt(g.position.x, g.position.z)) }) }
   const sasaran = (e: { ke: number }) => tembok ? (() => { const a = atT(MENARA[e.ke]); return p.set(a.x, punggung(MENARA[e.ke]) + 26, a.z) })() : terjun!.tersembunyi ? null : p.copy(terjun!.larasPos)
   function step(dt: number, inp: Input) {
     const W = rig!.time; if (mode === 'latar') { rig!.orbit(dt, run.f.pos.y - 6); rig!.pose(dt); jet.trail.visible = false; vT?.step(dt, W); vJ?.step(dt, W); regu(dt); fx.step(dt); return }

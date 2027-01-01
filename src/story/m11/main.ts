@@ -1,4 +1,5 @@
 // Misi 1.1 Sayap Pinjaman: radio sesuai pemicu naskah, lawan, penunjuk jalan, dan HUD. Aturannya di race.ts, perlengkapan bersama di ../rig.ts.
+import { searah } from '../searah'
 import * as THREE from 'three'
 import { level as savedLevel, type Level } from '../../difficulty'
 import type { Input } from '../../flight'
@@ -72,7 +73,7 @@ export function load(host: MissionHost): MissionStage | null {
   function pose(dt: number) {
     const f = race.f, wait = race.phase === 'antre'
     rig!.pose(dt, wait ? 1 : 0); jet.trail.visible = !wait && race.phase !== 'lari'
-    for (const { r, jet: j } of rivals) { j.group.position.copy(r.pos); j.group.rotation.set(r.pitch, r.yaw, r.bank); j.trailStep(dt); j.trail.visible = r.s > 700; j.u.uBurn.value = r.burn; j.u.uGround.value.y = Math.max(0, heightAt(r.pos.x, r.pos.z)); j.group.visible = r.pos.distanceTo(f.pos) < 5200 }
+    for (const { r, jet: j } of rivals) { j.group.position.copy(r.pos); j.group.rotation.set(r.pitch, r.yaw, 0); searah(j.group, dt, true); j.group.rotation.z += r.goyang; j.trailStep(dt); j.trail.visible = r.s > 700; j.u.uBurn.value = r.burn; j.u.uGround.value.y = Math.max(0, heightAt(r.pos.x, r.pos.z)); j.group.visible = r.pos.distanceTo(f.pos) < 5200 }
   }
   function step(dt: number, inp: Input) {
     if (mode === 'latar') { rig!.orbit(dt, RUNWAY.y); pose(dt); fx.step(dt); return }

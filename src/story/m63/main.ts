@@ -1,4 +1,5 @@
 // Misi 6.3 Suara Dunia: menjaga menara siaran di Alpen dengan misil yang dibidik tangan. Aturannya di siaran.ts.
+import { searah } from '../searah'
 import * as THREE from 'three'
 import { level as savedLevel } from '../../difficulty'
 import { t, type Key } from '../../i18n'
@@ -49,7 +50,7 @@ export function load(host: MissionHost): MissionStage | null {
     sesudah(dt, main) {
       const T = rig.time; getar = Math.max(0, getar - dt); menara.u.uSiaran.value = main && run.phase !== 'latihan' ? 1 : 0; menara.u.uRusak.value = 1 - run.menara / 100; menara.g.rotation.z = getar * 0.02 * Math.sin(T * 40)
       if (run.menara < 60 && Math.random() < 0.2) fx.damaged(p.set(MENARA.x + (Math.random() - 0.5) * 12, MENARA.y + 60 + Math.random() * 40, MENARA.z), run.menara < 35)
-      tim.forEach((j, i) => { const k = run.kawan[i]; j.group.visible = main; j.group.position.copy(k.pos); j.group.rotation.set(0, k.yaw, k.bank); j.trail.visible = main && !!k.ke; j.trailStep(dt); j.u.uBurn.value = k.ke ? 1 : 0.35; j.u.uGround.value.y = P.tanah(k.pos.x, k.pos.z) })
+      tim.forEach((j, i) => { const k = run.kawan[i]; j.group.visible = main; j.group.position.copy(k.pos); j.group.rotation.set(0, k.yaw, k.bank); searah(j.group, dt); j.trail.visible = main && !!k.ke; j.trailStep(dt); j.u.uBurn.value = k.ke ? 1 : 0.35; j.u.uGround.value.y = P.tanah(k.pos.x, k.pos.z) })
       let b = false; jets.forEach((j, i) => { const k = main ? run.jets[i] : undefined, on = !!k && k.state !== 'damar' && k.state !== 'hilang'; j.group.visible = on; j.trail.visible = false; if (k?.state === 'damar') { b = true; beku.position.copy(k.pos); beku.rotation.set(k.pitch, k.yaw, k.bank); P.selubung.taruh(0, k.t < 0.9 ? k.pos : null, k.yaw, k.t / 0.35, [22 + 26 * k.t, 12 + 14 * k.t, 22 + 26 * k.t]) } if (!on) return; j.group.position.copy(k!.pos); j.group.rotation.set(k!.pitch, k!.yaw, k!.bank); j.trailStep(dt); j.u.uBurn.value = k!.state === 'mati' ? 0 : 0.4; if (k!.state === 'mati' && Math.random() < 0.5) fx.damaged(k!.pos, false) }); beku.visible = b; if (!b) P.selubung.taruh(0, null)
       rudal.forEach((m, i) => { const r = main ? run.rudal[i] : undefined; m.visible = !!r; if (!r) return; m.position.copy(r.pos); m.lookAt(q.copy(r.pos).sub(r.vel)); m.scale.setScalar(r.jenis === 'besar' ? 11 : 4.4); if (Math.random() < 0.6) fx.trail(p.copy(r.pos).addScaledVector(r.vel, -0.13)) })
       peluru.forEach((m, i) => { const r = main ? run.peluru[i] : undefined; m.visible = !!r; if (r) { m.position.copy(r.pos); m.lookAt(q.copy(r.pos).sub(r.vel)); fx.flare(r.pos) } })

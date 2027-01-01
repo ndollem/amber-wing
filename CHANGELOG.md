@@ -4,6 +4,13 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Pesawat kawan dan lawan tidak lagi tampak terseret
+- Hidung jet sekarang selalu searah geraknya, ke samping maupun naik-turun, dan badannya rebah sebanyak beloknya. Paling terasa di 1.1; juga 1.3, 1.5, 3.3, 3.6, 4.2, 4.3, 4.5, 5.1, 5.2, 6.1, dan 6.3.
+- 1.1: Raka, Togar, dan Gilang pindah jalur dengan belokan yang landai, dan Gilang mendekat seperti pesawat yang berbelok saat mengejek.
+- 5.1 dan 5.2: kawan yang berpatroli ternyata terbang mundur. Sudah dibalik.
+- 1.3 dan 6.2: misil pengejar menghadap arah geraknya.
+- Aturan, waktu, dan kesulitan misi tidak berubah.
+
 ### Daftar misi di layar pendek
 - Baris atas daftar misi (Menu awal, Kadet, Pilot, Ace) tidak lagi terpotong di HP yang layarnya pendek. Layar yang lebih tinggi dari HP mulai dari atas.
 - Daftar misi dan lembar misi bisa digulir dengan jari yang mulai di atas kartu atau tombol.

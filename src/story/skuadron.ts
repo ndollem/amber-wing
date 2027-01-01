@@ -11,5 +11,5 @@ export const SKUADRON: Record<Kawan, { badan: Rancangan; besar: number }> = {
   zainab: { badan: BARU.zainab, besar: 1.8 }, cole: { badan: BARU.cole, besar: 1.55 }, mateo: { badan: BARU.mateo, besar: 1.55 }, hana: { badan: BARU.hana, besar: 1.75 },
 }
 export function kawan(scene: THREE.Scene, uniforms: Uniforms, siapa: Kawan) {
-  const s = SKUADRON[siapa], j = makeJet(scene, uniforms, s.badan); j.group.scale.setScalar(s.besar); j.reticle.visible = false; return j
+  const s = SKUADRON[siapa], j = makeJet(scene, uniforms, s.badan); j.group.scale.setScalar(s.besar); j.reticle.visible = false; j.group.name = siapa; return j
 }

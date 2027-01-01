@@ -1,4 +1,5 @@
 // Gambar pertempuran 5.2: kapal mereka dan sulurnya, misil, pecahan, kunci bidik, dan penanda musuh. Aturannya di tempur.ts.
+import { searah } from '../searah'
 import * as THREE from 'three'
 import { t } from '../../i18n'
 import { soloOutline } from '../../jet'
@@ -37,7 +38,7 @@ export function makeTempur(rig: Rig, alat: Alat, run: Tempur) {
     cahaya, /** cahaya amber di kaca, 0..1 */ get amber() { return amberT },
     step(dt: number, ke: (e: Foe) => THREE.Vector3 | null) {
       const u = (jet.u as unknown as Record<string, { value: number } | undefined>).uSayap; if (u) u.value += (Math.min(1, Math.max(0, (run.f.speed - 126) / 70)) - u.value) * Math.min(1, dt * 4)
-      const ada = run.foes.filter(e => e.tugas !== 'diam'); kapal.forEach((g, i) => { const e = ada[i]; g.visible = !!e; if (!e) return; g.position.copy(e.pos); g.rotation.set(e.state === 'jatuh' ? -0.5 : 0, e.yaw, e.bank); if (e.state === 'jatuh' && e.t < 3 && Math.random() < 0.5) fx.burning(e.pos) })
+      const ada = run.foes.filter(e => e.tugas !== 'diam'); kapal.forEach((g, i) => { const e = ada[i]; g.visible = !!e; if (!e) return; g.position.copy(e.pos); g.rotation.set(e.state === 'jatuh' ? -0.5 : 0, e.yaw, e.bank); if (e.state !== 'jatuh') searah(g, dt); if (e.state === 'jatuh' && e.t < 3 && Math.random() < 0.5) fx.burning(e.pos) })
       const kerja = ada.filter(e => e.tugas === 'bungkus' && e.state === 'kerja'); sulur.forEach((m, i) => { const e = kerja[i], q = e && ke(e); m.visible = !!q; if (!q || !e) return; m.position.copy(e.pos); const d = e.pos.distanceTo(q); m.quaternion.setFromUnitVectors(v.set(0, -1, 0), p.copy(q).sub(e.pos).normalize()); m.scale.set(1, d / 60, 1); m.grow.value = Math.min(1, e.t / 3) })
       pool.forEach((o, i) => { const m = run.rockets[i]; o.m.visible = !!m; if (m) { o.m.position.copy(m.pos); o.m.lookAt(p.copy(m.pos).sub(m.dir)); if ((o.puff += dt) > 0.018) { o.puff = 0; fx.trail(m.pos) } } })
       const T = run.terjang; garis.visible = !!T; if (T) { const k = T.lesat ? 1 : T.t / run.angka.tanda, w = 0.6 + 2.8 * k * k; garis.position.copy(T.dari); garis.lookAt(p.copy(T.dari).add(T.arah)); garis.scale.set(w, w, T.jauh * 1.5); (garis.material as THREE.MeshBasicMaterial).color.setRGB(1, k > 0.75 || Math.sin(rig.time * 26) > 0 ? 0.82 : 0.4, 0.3, THREE.LinearSRGBColorSpace) }
