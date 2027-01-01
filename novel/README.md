@@ -71,6 +71,32 @@ Kedua bab ini sama-sama akhir yang sebenarnya. Bab 36 menjelaskan kapan memilihn
 - [37. Pagi](bab/37-pagi.md) (misi 6.5)
 - [38. Jaga Malam](bab/38-jaga-malam.md) (misi 6.5)
 
+## Gambar teknis
+
+**Nama-namanya bisa membocorkan cerita.** Tiap gambar sudah ada di babnya, sesudah ceritanya sampai di sana.
+
+Lima belas lembar kerja bengkel Sekar, digambar dari model pesawat di game.
+
+| Lembar | Tempat | Berkas cetak |
+|---|---|---|
+| 1. [Pipit](teknis/hasil/pipit.png) | akhir bab [1. Sayap Pinjaman](bab/01-sayap-pinjaman.md) | [PDF](teknis/hasil/pipit.pdf) |
+| 2. [Alap](teknis/hasil/alap.png) | akhir bab [3. Tiga Lawan Satu](bab/03-tiga-lawan-satu.md) | [PDF](teknis/hasil/alap.pdf) |
+| 3. [Angkut Kapten Laras](teknis/hasil/angkut.png) | akhir bab [8. Jembatan Udara](bab/08-jembatan-udara.md) | [PDF](teknis/hasil/angkut.pdf) |
+| 4. [Walet](teknis/hasil/walet.png) | akhir bab [9. Labirin Batu](bab/09-labirin-batu.md) | [PDF](teknis/hasil/walet.pdf) |
+| 5. [Camar](teknis/hasil/camar.png) | akhir bab [13. Bangkai](bab/13-bangkai.md) | [PDF](teknis/hasil/camar.pdf) |
+| 6. [Alap Mk II](teknis/hasil/alap-mk2.png) | akhir bab [14. Topan](bab/14-topan.md) | [PDF](teknis/hasil/alap-mk2.pdf) |
+| 7. [Rajawali](teknis/hasil/rajawali.png) | akhir bab [15. Ladang Damar](bab/15-ladang-damar.md) | [PDF](teknis/hasil/rajawali.pdf) |
+| 8. [Lumbung](teknis/hasil/lumbung.png) | akhir bab [17. Lumbung](bab/17-lumbung.md) | [PDF](teknis/hasil/lumbung.pdf) |
+| 9. [Mesin Damar](teknis/hasil/mesin-damar.png) | akhir bab [18. Mesin yang Berbisik](bab/18-mesin-yang-berbisik.md) | [PDF](teknis/hasil/mesin-damar.pdf) |
+| 10. [Kapal Cermin](teknis/hasil/cermin.png) | akhir bab [20. Cermin](bab/20-cermin.md) | [PDF](teknis/hasil/cermin.pdf) |
+| 11. [Rajawali Damar](teknis/hasil/rajawali-damar.png) | akhir bab [24. Fajar](bab/24-fajar.md) | [PDF](teknis/hasil/rajawali-damar.pdf) |
+| 12. [Camar Kutub](teknis/hasil/camar-kutub.png) | akhir bab [25. Di Bawah Es](bab/25-di-bawah-es.md) | [PDF](teknis/hasil/camar-kutub.pdf) |
+| 13. [Amber Wing](teknis/hasil/amber-wing.png) | di tengah bab [27. Pintu Langit](bab/27-pintu-langit.md) | [PDF](teknis/hasil/amber-wing.pdf) |
+| 14. [KM Teratai](teknis/hasil/teratai.png) | akhir bab [31. Laut Banda](bab/31-laut-banda.md) | [PDF](teknis/hasil/teratai.pdf) |
+| 15. [Payung](teknis/hasil/payung.png) | akhir bab [35. Longhorn](bab/35-longhorn.md) | [PDF](teknis/hasil/payung.pdf) |
+
+Berkas cetaknya dua halaman bersebelahan, 2 x (14 x 20 cm), ditambah lebihan potong 3 mm. Cara membuat ulang dan sumber tiap bentuk ada di [catatan lembar teknis](teknis/README.md), yang juga penuh bocoran.
+
 ## Catatan penulis
 
 **Penuh bocoran.** Buka sesudah selesai membaca.

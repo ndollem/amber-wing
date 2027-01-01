@@ -42,7 +42,7 @@ Di meja, di tempat ia berdiri, ada bekas dua telapak tangan. Ia tidak menyadarin
 
 Jet itu sama dan tidak sama.
 
-Dua hari Sekar tidak keluar dari hanggar, dan sekarang Alap berekor jingga itu punya sayap yang bisa bergerak, naik kalau ia pelan, rata kalau ia kencang; dan di sepanjang tepi depannya terpasang pelat-pelat sempit dari bahan yang bukan logam. Toska. Direktorat mengirimnya dalam peti bersegel dengan petunjuk pemasangan satu halaman dan empat belas halaman larangan bertanya. "Cuma dipinjamkan," kata Sekar. Ia mengusap pelat itu dengan satu jari. "Buat angin. Katanya dia menahan dorongan dari samping. Aku tanya gimana caranya, mereka bilang itu halaman lima."
+Dua hari Sekar tidak keluar dari hanggar, dan sekarang Alap berekor jingga itu punya sayap yang bisa bergerak, naik kalau ia pelan, rata kalau ia kencang; dan di sepanjang tepi belakangnya terpasang pelat-pelat sempit dari bahan yang bukan logam. Toska. Direktorat mengirimnya dalam peti bersegel dengan petunjuk pemasangan satu halaman dan empat belas halaman larangan bertanya. "Cuma dipinjamkan," kata Sekar. Ia mengusap pelat itu dengan satu jari. "Buat angin. Katanya dia menahan dorongan dari samping. Aku tanya gimana caranya, mereka bilang itu halaman lima."
 
 Di bawah kokpit, di sebelah gambar lampu itu, seorang awak geladak telah mengecat dua baris garis putih yang rapi. Lima-lima. Bayu memilih untuk tidak menghitungnya.
 
@@ -139,6 +139,8 @@ Entah berapa lama kemudian Mateo datang dengan kaus kaki berlubang dan serulingn
 Pintu itu tidak terbuka.
 
 Tetapi sesudah beberapa waktu, di celah bawahnya, menyala segaris cahaya lampu.
+
+![Lembar 6: Alap Mk II](../teknis/hasil/alap-mk2.png)
 
 <!-- navigasi -->
 

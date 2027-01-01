@@ -196,6 +196,8 @@ Bayu memikirkan Cole, *gimana caranya kamu melakukan itu*, suara yang untuk seke
 
 "Besok," kata Bayu.
 
+![Lembar 5: Camar](../teknis/hasil/camar.png)
+
 <!-- navigasi -->
 
 ---

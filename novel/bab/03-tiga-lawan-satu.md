@@ -220,6 +220,8 @@ Marsekal tidak bergerak. Dagunya terangkat, persis seperti dagu putranya kalau s
 
 "Terus awasi anak ini," kata Marsekal di dalam gelap. Suaranya rata. Tetapi baru sesudah beberapa saat ia melanjutkan, dan ajudan itu, yang sudah empat tahun mendengarkan, merasa bahwa jeda itu sendirilah yang sebaiknya ia catat. "Dan jangan sampai dia tahu kenapa dia diterima di sini."
 
+![Lembar 2: Alap](../teknis/hasil/alap.png)
+
 <!-- navigasi -->
 
 ---

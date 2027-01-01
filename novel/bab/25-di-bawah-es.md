@@ -148,6 +148,8 @@ Ia menunggu, dengan muka putih, tumit rapat. Bayu mengangkat kacamatanya yang ba
 
 Mereka berdua tahu bagaimana nasib janji-janji semacam itu belakangan ini. Hana melipat kertas itu, empat lipatan, dan memakai kembali sarung tangannya.
 
+![Lembar 12: Camar Kutub](../teknis/hasil/camar-kutub.png)
+
 <!-- navigasi -->
 
 ---

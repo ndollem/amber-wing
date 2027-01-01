@@ -210,6 +210,8 @@ Kali ini tidak lewat.
 
 Dan untuk sekali itu alat di telinganya tidak tahu harus menerjemahkannya menjadi apa.
 
+![Lembar 10: Kapal Cermin](../teknis/hasil/cermin.png)
+
 <!-- navigasi -->
 
 ---

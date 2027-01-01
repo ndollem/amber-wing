@@ -54,6 +54,8 @@ Lalu, sangat perlahan, seperti orang yang mengerjakan sesuatu yang belum pernah 
 
 Ia pergi. Tok. Tok. Ajudannya menoleh satu kali ke belakang, dengan wajah orang yang sudah lama menahan batuk.
 
+![Lembar 13: Amber Wing](../teknis/hasil/amber-wing.png)
+
 ***
 
 Peluit.

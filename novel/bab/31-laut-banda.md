@@ -248,6 +248,8 @@ Hana membuka mulut. Ia mencobanya. Bayu melihatnya sampai di suatu kata, berhent
 
 "Belum bisa," katanya akhirnya. Mukanya putih sekali. "Saya kira saya bisa, tetapi belum. Tetapi benih yang kedua itu. Bisakah Kano lebih dulu, sebelum Alpen? Kapten pasti ada di sana. Beliau sendirian." Tangannya menutup jam sakunya begitu erat sehingga detaknya tidak terdengar. "Dan kalau saya terlambat, tolong, Karam. Jangan biarkan beliau selesai menggali."
 
+![Lembar 14: KM Teratai](../teknis/hasil/teratai.png)
+
 <!-- navigasi -->
 
 ---

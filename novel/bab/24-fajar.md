@@ -216,6 +216,8 @@ Tidak ada yang mengerti maksudnya. Ia sendiri juga tidak.
 
 Ia menaruh tangannya di atas tangan mereka.
 
+![Lembar 11: Rajawali Damar](../teknis/hasil/rajawali-damar.png)
+
 <!-- navigasi -->
 
 ---

@@ -324,6 +324,8 @@ Yang kelihatan adalah pulau-pulau merah di laut yang menyala. Yang kelihatan ada
 
 Tidak ada yang bergoyang di tempat itu. Tidak ada angin. Ada yang memperhatikan mereka dengan kesabaran yang besar sekali, sampai tehnya habis, sampai matahari turun, sampai lampu bengkel menyala. Dan sesudahnya pun masih memperhatikan.
 
+![Lembar 1: Pipit](../teknis/hasil/pipit.png)
+
 <!-- navigasi -->
 
 ---
