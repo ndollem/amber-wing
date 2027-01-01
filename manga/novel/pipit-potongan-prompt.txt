@@ -1,0 +1,60 @@
+NOVEL AMBER WING, GAMBAR TEKNIS 1: POTONGAN PIPIT (dua halaman berhadapan)
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/novel/pipit-potongan.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+UKURAN: mendatar 3:2, 1536x1024, mutu tertinggi yang ada. Kalau alatnya bisa membuat tepat 3072x2048 ASLI, pakai itu dan sebutkan (semua angka posisi di bawah dikali dua). Jangan memperbesar, mengecilkan, atau memotong sendiri.
+UNTUK CETAK: gambar memenuhi bidang 286 x 206 mm (28 x 20 cm ditambah luberan 3 mm). Hasilnya kira-kira 126 dpi dari 1536x1024, atau 252 dpi dari 3072x2048 asli. Sisi kiri dan kanan terpotong sekitar 57 piksel masing-masing, atas dan bawah sekitar 15 piksel.
+
+GAMBAR ACUAN (sertakan, jangan dibuat ulang):
+- manga/desain/pipit.png : HANYA untuk mengenali pesawatnya: bagian apa saja yang ada, letaknya, dan warnanya. GAYA gambarnya (pixel art, garis tepi tebal, badan gemuk seperti mainan) JANGAN ditiru.
+
+PROMPT GAMBAR:
+"""
+STYLE: a monumental, realistic cutaway painting of an aeroplane, with the finish of the finest museum-quality technical illustration in aviation history books: photorealistic materials, exact engineering detail, true perspective, and the dramatic light of an epic film. Real aluminium, real paint, real rubber, real glass, real oil. Fine painterly surface, very sharp detail on the aeroplane, soft dark background. NOT pixel art, NOT a comic, NOT a cartoon, NOT cel shading, NOT a toy or plastic model, NOT a blueprint, NOT a plain 3D render. NO drawn outlines: every shape is separated by light, shadow and material only.
+THE REFERENCE shows WHICH aeroplane this is: its parts, their places and its colours. Do not copy its drawing style, its thick outlines or its chubby toy body. Imagine the real machine that such a small game picture was made from, and paint that real machine.
+ONE single picture that fills the whole image to all four edges. Only ONE aeroplane, shown once. No frame, no border, no inset, no second view, no enlarged detail.
+NO WRITING: no letters, numbers, labels, arrows, leader lines, logo, emblem, flag, roundel, signature or warning sign anywhere, neither on the aeroplane nor in the room. Instrument faces have only plain tick marks. All names and numbers are added later.
+NO PEOPLE, no animals, no ghostly figures.
+
+THE AEROPLANE: PIPIT, a very old, much repaired, beloved two-seat jet trainer, the last one of its kind, from the early years of jet flight. It weighs several tons, and we must feel that weight on its wheels.
+Proportions of a real aeroplane, more slender than the reference:
+- Body about 14 metres long, slim and round, about seven times as long as it is high, with one long clean curve from the nose over the canopy and along the spine to the tail. The nose is long and tapers gently.
+- Wing span a little less than the length. Two thin, low-mounted, nearly straight tapered wings with a real thin wing profile, a slight upward angle and rounded tips.
+- One tall, thin, swept-back fin with a rudder. There are NO horizontal tailplanes: only the one fin stands on the tail.
+- One round air intake with a smooth thick lip on each side of the body, beside the rear edge of the front seat.
+- One round engine nozzle at the very end of the tail.
+Identity, all of this must be recognisable from the reference:
+- TWO seats one behind the other under a DOUBLE BUBBLE canopy: two separate clear domes of old, slightly yellowed glass with fine scratches, and a broad riveted metal arch between them. The front dome does not close quite tightly: a narrow dark gap shows at its lower front edge.
+- A dull VIOLET nose cone, its paint chipped and sun-bleached.
+- CREAM paint on all the rest, faded, chalky, worn through to bare metal at edges, steps and screws. One band of the same dull violet across each wing.
+- Patches on patches: at least seven riveted repair plates in bare grey metal and in slightly different creams, some lying on top of older ones. Long thin streaks of rust and old oil run down and back from rivets and seams.
+- The FIN is painted a faded chalk WHITE. Its near side is completely plain and empty in the middle, a large clean surface with only fine panel lines and rivets: old lettering is added there later.
+Surface: fine flush rivet rows, thin real panel lines, screws, access hatches, hinges, slight dents and waves in the thin sheet metal that bend the reflections.
+
+CAMERA: three-quarter view from the FRONT LEFT of the aeroplane. The NOSE POINTS TO THE LEFT of the picture and a little toward us; the tail is farther away on the RIGHT. We see the whole LEFT side of the body, the top of the LEFT wing coming toward us, and only the far tip of the right wing behind the body. Camera a little above the edge of the cockpit, looking about 15 degrees down. Long lens, calm perspective, no fisheye, level horizon.
+PLACE IN THE PICTURE (for 1536x1024): the nose tip at about x 190, y 570. The end of the nozzle at about x 1150. The top of the fin at about x 1080, y 130. The tires stand on the floor between y 780 and y 890. The tip of the near wing ends at about x 950, y 800. The whole aeroplane is inside x 180 to x 1160 and y 120 to y 900; nothing of it is cut off.
+EMPTY ROOM: everything to the right of x 1190 is calm, dark and nearly empty from top to bottom: a list is printed there later. The upper left corner (x 0 to 620, y 0 to 260) and the lowest strip (y 920 to 1024) are also calm and dark.
+THE FOLD of the book runs straight down the middle at x 768. Between x 735 and x 800 the body shows only closed, plain painted skin: NO opening, NO instrument, NO wheel and NO other small important part lies in this band.
+
+THE CUTAWAY: parts of the outer skin on the near LEFT side are neatly cut away, as in a classic cutaway drawing. Each opening has a clean, slightly irregular edge where the thin metal sheet is seen as one fine bright line, and its own small shadow falls into the inside. Everything inside is real, solid and in the right place, with depth: near parts in light, deep parts in shadow. Between the openings the worn cream skin stays complete, so that the aeroplane is still one strong shape; about half of the left side remains closed. From nose to tail:
+1. NOSE BAY, just behind the violet cone: an old black battery in a metal tray with two thick cables, an old radio box with cooling slots, cloth-wrapped bundles of wire in dull red and brown, tied with string, and two round frames.
+2. COCKPIT SIDE, below the front dome: the side wall is open from the canopy edge down to the belly. We see the FRONT SEAT completely: a very old metal bucket seat with cracked dark red-brown leather and cloth belts, the control stick in front of it, the throttle lever on the near side wall, the pedals, and the edge of the instrument panel with old round dials, a row of six small round lamps, all dark, and one small YELLOW safety cover. Under the floor lie control rods, pulleys and a flat grey-green fuel tank. The REAR SEAT, a second one of the same kind, is seen through the glass of the rear dome.
+3. INTAKE: a window in the left intake shows how its round mouth becomes a smooth, curved metal duct that runs backward into the body.
+   Behind it comes the closed band at the fold.
+4. ENGINE BAY, the largest and most beautiful opening, high on the side of the rear body behind the wing root, from x 810 to about x 1080: ONE complete old turbojet engine, lying lengthwise in its mounts. From front to back: the steel compressor with several rows of fine, regular blades behind a partly opened casing; a ring of eight long burner cans in heat-tinted metal with straw, violet and blue colours; the turbine wheel; then the long burnt-brown exhaust pipe to the nozzle. Around it thin copper fuel pipes with fittings, an oil tank, wire bundles, and one small red pressure bottle with a narrow pipe leading to a ring of small burners in the exhaust pipe. The frames and long stringers of the body cross in front of and behind the engine, painted in old green primer, with round lightening holes.
+5. LEFT WING: two windows in its upper skin. Near the body, two strong spars with a flat fuel tank between them. Farther out, thin ribs with round holes, and two steel control cables running over small pulleys to the aileron.
+6. FIN: closed and plain, no opening.
+UNDERCARRIAGE: real, strong and believable: one nose leg with a single wheel and an oil-and-spring strut with a shiny piston, and two main legs under the wings with struts, scissor links, brake pipes and single wheels; old, cracked rubber tires, open wheel doors. The near LEFT main tire is half FLAT: its lower side is squashed wide on the floor, so that the near wing hangs a little lower than the far one.
+OTHER TRUE DETAILS: on the lower left side of the nose, below opening 2, one loose repair plate is held on by a few turns of steel wire, and the wire itself is held by two strips of worn white cloth tape. Under the near wing, close to the body, hangs one small two-bladed wind propeller on a short arm. From the belly behind the wing one dark drop of oil falls toward an old dented zinc bucket on the floor at about x 1010, y 850.
+This aeroplane is unarmed: no guns, no bombs, no missiles.
+
+THE ROOM: the aeroplane stands alone in the darkness of a huge old hangar, just before evening. Floor of worn dark concrete with fine cracks, old oil stains and a very faint, soft reflection of the aeroplane. The background is a deep, warm brown-violet darkness; only two or three tall steel roof trusses can be guessed in it, very soft, far away and low in contrast. Nothing else stands in the room.
+LIGHT: one single great beam of low golden evening sun comes from the upper LEFT, from a high opening outside the picture, through fine floating dust. It strikes the nose, the glass domes, the upper edge of the body, the near wing and the fin, and leaves the belly and the far side in deep, warm shadow. A weak, cool violet light from behind draws one thin bright edge along the spine, the fin and the far wing, so that the dark side is clearly separated from the background. Inside the openings the light falls in at an angle and makes steel, copper and the coloured burner cans gleam; a faint warm glow reflected between the parts keeps every part readable, no opening is a black hole. Strong contrast, but detail remains in the brightest cream and in the darkest shadow.
+MOOD: quiet, heavy, noble: an old warrior at rest, shown with the respect of a cathedral. Small scratches and huge dignity. No fire, no smoke, no sparks, no lens flare, no glow effects.
+BLACK AND WHITE: the picture must also work in grey: the bright aeroplane stands clearly against the dark room.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, periksa: tampak nyata seperti lukisan atau foto, tanpa garis tepi dan tanpa pixel; hidung ke KIRI; dua kursi, dua kubah kaca; satu sirip tegak tanpa sayap ekor mendatar, sisi dekatnya putih kosong; satu mesin utuh terlihat di bagian belakang; jalur tengah (x 735 sampai 800) kulit tertutup; kanan (mulai x 1190) gelap dan kosong; pesawat tidak terpotong tepi; tidak ada huruf atau angka.
+Ulangi SATU kali saja, dan hanya kalau gayanya masih seperti komik, mainan, atau pixel art; hidungnya bukan ke kiri; ada tulisan, orang, atau pesawat kedua; pesawatnya terpotong tepi; kursinya bukan dua; mesinnya tidak terlihat; atau sebelah kanan tidak kosong. Kekurangan lain cukup sebutkan. Kalau membuat ulang, push KEDUA versinya: yang lama dengan akhiran -versi-1.png.
+SIMPAN hasil asli tanpa diperkecil ke manga/novel/pipit-potongan.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
