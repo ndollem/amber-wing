@@ -1,8 +1,8 @@
 # 19. Tamu Tak Diundang
 
-Roti itu dibagi dua belas, dan Mateo mengukurnya dengan mata, karena di kampungnya orang yang membagi roti mendapat potongan terakhir dan tidak boleh mengeluh.
+Roti itu dibagi dua belas, satu untuk Jarum yang menjaga radio di ujung gua, dan Mateo mengukurnya dengan mata, karena di kampungnya orang yang membagi roti mendapat potongan terakhir dan tidak boleh mengeluh.
 
-Di depan mulut gua, air terjun jatuh seperti tirai. Ia begitu keras sampai orang harus bicara ke telinga. Di belakang tirai itu, di ruang batu yang lembap dan hijau, sebelas jet berdiri berdesakan, dan sebelas orang duduk di tanah. Lima punya dia. Enam yang lain datang kemarin.
+Di depan mulut gua, air terjun jatuh seperti tirai. Ia begitu keras sampai orang harus bicara ke telinga. Di belakang tirai itu, di ruang batu yang lembap dan gelap, sebelas jet berdiri berdesakan, dan sebelas orang duduk di tanah. Lima punya dia. Enam yang lain datang kemarin.
 
 Skuadron kedua. Jet mereka kelabu, sama semua, baru. Orangnya juga baru. Yang tertua dua puluh tiga. Seorang dari Ghana, seorang dari Portugal, dua dari Korea yang selalu tertawa bersamaan. Sejak Lumbung jatuh anak-anak mendaftar di mana-mana. Semuanya mau terbang seperti Karam. Semalam Mateo melihat salah satu dari mereka memandangi Karam makan, dengan takzim, dan Karam akhirnya menumpahkan supnya.
 
@@ -24,9 +24,13 @@ Cole melihat garis air yang terakhir menguap. Ia mengangguk pelan, seperti orang
 
 Ada gunung-gunung yang berdiri di atas awan seperti meja.
 
-Bayu belum pernah melihat yang seperti itu. Dindingnya tegak lurus, puncaknya rata dan hijau tua, dan dari tepinya air terjun melompat ke bawah begitu jauh sehingga ia menjadi kabut sebelum sampai ke mana pun. Lautan awan di bawahnya putih, tebal, tidak berkerut. Sebelas jet menyusuri permukaannya seperti sebelas batu pipih yang dilempar ke kolam.
+Bayu belum pernah melihat yang seperti itu. Dindingnya tegak lurus, puncaknya rata dan merah tua oleh hutan, dan dari tepinya air terjun melompat ke bawah begitu jauh sehingga ia menjadi kabut sebelum sampai ke mana pun. Lautan awan di bawahnya putih, tebal, tidak berkerut. Sebelas jet menyusuri permukaannya seperti sebelas batu pipih yang dilempar ke kolam.
 
-"Ada yang aneh," kata Sekar di telinganya.
+Mesin di belakangnya berdengung, tenang, rendah. Sejak Islandia ia tidak berani bersenandung di dekat mesin itu. Dua minggu ia membawa hal itu ke mana-mana, dan tadi pagi, sambil menyodorkan kabel, ia hampir mengatakannya. Sekarang tidak ada siapa-siapa di saluran ini kecuali mereka berdua.
+
+"Kar," katanya. "Mesin ini. Malam itu, di hanggar, dia..."
+
+"Sebentar," kata Sekar. "Ada yang aneh."
 
 "Apa?"
 
@@ -89,6 +93,10 @@ Sepuluh kali. Bayu menghitung. Sepuluh kali ia ada di tempat yang sempurna. Cole
 Ia menembus tirai air itu yang terakhir. Dingin, gelap, gemuruh, lalu hutan.
 
 Tidak ada yang mengejar.
+
+"Lapor," kata Zainab.
+
+"Shiro." "Longhorn." "Cóndor." "Karam." Sesudah itu sunyi. Daftar di lututnya masih panjang; semua orang tahu itu. Zainab menunggu. Ia menunggu jauh lebih lama daripada yang perlu, dan tidak ada yang meminta dia berhenti. Mereka terbang pulang dengan jarak yang mereka pakai waktu berangkat, lima jet di dalam barisan untuk sebelas.
 
 ***
 

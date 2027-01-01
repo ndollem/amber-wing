@@ -6,9 +6,11 @@ Dua pilot uji duduk di pojok hanggar dengan lengan digips. Yang satu lengan kiri
 
 Mereka semua memandangi jet itu.
 
-Hanggar itu berdiri di atas es, di Islandia, di tempat uap keluar dari retakan tanah dan siang hari tidak pernah benar-benar yakin pada dirinya sendiri. Di tengahnya ada Alap berekor jingga milik Bayu. Ekornya terbuka. Kedua mesinnya yang lama sudah dicabut dan tergeletak di lantai seperti gigi. Di tempat mereka, di antara dua sirip, dipeluk kabel, pipa, dan setidaknya satu ikat pinggang, ada sebuah benda bening sebesar tong. Warnanya amber. Di dalamnya sesuatu bergerak, lambat, seperti madu yang diputar dengan sendok.
+Hanggar itu berdiri di atas es, di Islandia, di tempat uap keluar dari retakan tanah dan siang hari tidak pernah benar-benar yakin pada dirinya sendiri. Di tengahnya ada Alap berekor jingga milik Bayu. Kedua mesinnya yang lama sudah dicabut dan tergeletak di lantai seperti gigi. Di tempat mereka, di antara dua sirip, dipeluk kabel, pipa, dan setidaknya satu ikat pinggang, ada sebuah benda bening sebesar tong. Warnanya amber. Di dalamnya sesuatu bergerak, lambat, seperti madu yang diputar dengan sendok.
 
-Mereka menemukannya di bangkai Lumbung. Direktorat memerlukan empat minggu untuk mengangkatnya. Dari semua yang ada di sana, kata orang-orang berterpal itu, cuma ini yang masih menyala.
+Sudah sebulan sejak ngarai itu. Lonceng-lonceng berbunyi selama tiga hari, lalu orang turun dari menaranya dan kembali menyalakan radio, karena kapal-kapal itu tetap datang. Lebih banyak malah. Hanya caranya yang berubah, kata Hana, yang menghitungnya: dulu mereka datang dan langsung mulai, sekarang mereka sering berhenti di tepi kota dan menggantung di sana berjam-jam, seperti orang yang lupa mau berkata apa. Sejak itu Direktorat terburu-buru.
+
+Mereka menemukan benda itu di bangkai Lumbung. Direktorat memerlukan empat minggu untuk mengangkatnya. Dari semua yang ada di sana, kata orang-orang berterpal itu, cuma ini yang masih menyala.
 
 "Ssst." Sekar berdiri di atas bangku dengan telinga menempel pada benda itu. Ia mengangkat satu tangan, dan seluruh hanggar, termasuk seorang kolonel, diam. "Dengar, deh. Dia bunyi. Pelan banget. Kayak orang ramai ngobrol di rumah sebelah."
 
@@ -32,7 +34,7 @@ Zainab tidak memandang Bayu. Ia memandang jarum-jarum itu, dengan tangan terlipa
 
 Cole dan Sekar saling melirik. Yang satu cuma heran. Yang satu lagi tidak, dan Bayu melihat Sekar menggeser kakinya, seperti ada kerikil di sepatunya.
 
-*Bilang,* pikir Bayu. Kalimatnya sudah ada sejak tepi sungai itu. Ia sudah memendekkannya. *Aku lihat cincin. Cuma aku. Dari dulu.* Kali ini semuanya berkumpul dan tidak ada yang sedang menembak
+*Bilang,* pikir Bayu. Kalimatnya sudah ada sejak tepi sungai itu. Ia sudah memendekkannya. *Aku lihat cincin. Cuma aku. Dari dulu.* Kali ini semuanya berkumpul dan tidak ada yang sedang menembak. Ia menarik napas. "Ada yang..."
 
 Tepuk tangan.
 
@@ -58,7 +60,11 @@ Ia berbalik. Tok. Tok. Di ambang pintu tongkat itu berhenti, dan punggung itu be
 
 Apa pun itu, tidak jadi. Tok. Tok. Tok.
 
-Bayu meluruskan lencananya.
+Bayu meluruskan lencananya. Lalu ia menoleh kembali kepada yang lain, karena napas tadi masih ada di dadanya, tinggal dikeluarkan.
+
+Kolonel itu sudah berteriak supaya pintu hanggar dibuka. Uap dan angin masuk. Cole sudah mengenakan helm dan sedang memukul-mukul kaca Mateo supaya bergeser. Hanya Sekar yang masih melihat ke arahnya. Ia melihat mulut Bayu yang terbuka, ia melihat ke ambang pintu, ke ajudan yang belum pergi dan pena yang masih terangkat; dan ia menggeleng, kecil sekali.
+
+Bayu menutup mulutnya. Ia naik ke jetnya.
 
 ***
 

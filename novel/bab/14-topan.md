@@ -2,6 +2,10 @@
 
 Ada sembilan kursi di ruang rapat itu dan tidak ada yang mempersilakan Hana duduk. Ia tidak menganggapnya penghinaan. Mereka lupa. Kalau ia menyebutkannya, mereka akan meminta maaf, dan seseorang harus bergeser, dan itu merepotkan. Jadi ia berdiri.
 
+Ruang rapat Meridian, empat hari sesudah Norwegia. Dari tempatnya berdiri ia bisa melihat semua orang, dan karena itu ia melihat Karam menarik napas ke arah Cole. Sudah dua kali. Karam duduk dengan kedua tangan di meja, seperti orang yang mau menaruh sesuatu di sana; Cole menoleh setengah, menunggu dengan cara orang yang pura-pura tidak menunggu. Lalu layar di dinding berbunyi, wajah Direktur Solheim muncul, dan napas itu dilepaskan lagi tanpa kata-kata.
+
+Hana mencatatnya di kepalanya. Ia tidak menyebutkannya juga.
+
 Peta Jepang menyala dari bawah meja. Ia mengenal garis pantai itu seperti orang mengenal tulisan tangan ibunya.
 
 "Topan itu tiba besok tengah malam," kata Direktur Solheim dari layar di dinding. "Armada Kolektor berada di belakangnya. Mereka memakainya sebagai tirai. Pesawat kita cukup untuk membela satu tempat." Jarinya tidak menyentuh peta; sebuah titik putih bergerak menggantikannya. "Pelabuhan. Empat puluh kapal, enam ribu anak. Lembah di utara harus bertahan sendiri."
@@ -46,7 +50,11 @@ Di bawah kokpit, di sebelah gambar lampu itu, seorang awak geladak telah mengeca
 
 "Aku tidur di bawahnya dua malam." Ia menyeringai. "Kalau rambutku rontok, aku kasih tahu."
 
-Sekarang Bayu ada di dalam topan dan bersyukur untuk setiap jengkalnya.
+Geladak miring. Sebuah ember meluncur dari ujung yang satu ke ujung yang lain tanpa dikejar siapa pun. Sudah sore, dan di selatan langit punya warna yang tidak mau disebut namanya oleh para pelaut. Di jet yang putih Hana sudah duduk sejak setengah jam yang lalu. Ia membuka jam sakunya, menutupnya, *klik*, dan memandang lurus ke depan. Di sebelah utara ada pegunungan. Ia satu-satunya yang tidak melihat ke sana.
+
+Lampu geladak berubah. Tetes hujan yang pertama jatuh di kaca Bayu, besar, seperti telur.
+
+Satu jam kemudian ia ada di dalam topan dan bersyukur untuk setiap jengkalnya.
 
 Hujan datang mendatar. Angin itu bukan angin, melainkan tangan, dan ia mendorong jet itu dari samping dengan dorongan-dorongan yang berat dan tak sabar. Setiap kali, pelat di sayapnya berpendar dan dorongan itu melunak. Petir menyala di dalam awan, lama, seperti lampu neon yang mau mati. Di bawah, di antara robekan hujan, ada pelabuhan: lampu, derek-derek, kapal-kapal putih yang berebut mulut teluk, dan di dermaga payung-payung kecil berderet, kuning semua.
 
@@ -70,7 +78,7 @@ Di tepi layar peta ada sebuah titik. Kecil, tanpa nama. Lembah di utara. Waktu m
 
 *Di seberang meja itu mulutnya tertutup lagi.* Bayu sudah pernah melihat hal yang sama dari sebelah dalam. Ia tahu persis kalimat jenis apa itu, kalimat *siap*. Ia mengetahuinya sejak di pintu ruang rapat, dan ia tetap pergi, dan hal itu tidak berhenti mengganggunya selama satu jam.
 
-Kalimat orang berani. Sebelum besok. Besok sudah lama lewat.
+*Di skuadron ini, "saya tidak paham" adalah kalimat orang berani.* Belajarlah mengucapkannya sebelum besok, kata Zainab di atas peti di samping api itu. Besok sudah lama lewat. Hana belum mengucapkannya. Bayu juga belum mengucapkan kalimatnya sendiri, dan ia tahu itu, dan mungkin karena itulah ia mengenali kalimat Hana.
 
 "Hana," katanya. "Desamu cuma empat menit dari sini. Aku bisa ke sana sebentar."
 

@@ -1,8 +1,14 @@
 # 10. Elang
 
+Mesin itu mati dua kali.
+
+Yang pertama satu jam sesudah mereka meninggalkan pantai itu. Yang kedua di atas laut yang begitu kosong sehingga Raka, yang berputar-putar di atas Bayu sementara Bayu terapung dan memukuli pompa bahan bakarnya dengan tumit sepatu, bisa melihat lengkungan bumi dan tidak ada apa-apa di atasnya. Matahari naik. Matahari lewat. Menjelang siang seorang nelayan cumi dengan radio sebesar kulkas mendekat untuk melihat apakah mereka mau dijual. Ia yang meneruskan pesan mereka, dari perahu ke perahu, dari pulau ke pulau, sampai ke sebuah menara di utara: *semuanya menuju ke kalian.*
+
+Jadi akademi tahu. Mereka hanya tidak tahu apakah akademi tahu. Mereka terbang pulang dengan pertanyaan itu sepanjang sore, dan tidak ada yang mengucapkannya.
+
 Abu turun di atas akademi seperti hujan yang malas.
 
-Dari udara pulau itu hampir tidak kelihatan. Semua lampunya mati. Bayu menemukan landasannya karena ia sudah hafal di mana gelapnya paling lurus. Waktu roda menyentuh aspal ia sudah melihat bahwa mereka tidak sampai duluan, tidak sepenuhnya: di sebelah barat, di tempat aula, ada bentuk kotak yang bercahaya dari dalam. Dinding dengan papan nilai itu sudah separuh keemasan.
+Dari udara pulau itu hampir tidak kelihatan. Semua lampunya mati, kecuali satu, di tebing sebelah utara, yang tidak sempat dimatikan orang. Satu, dua, tiga, empat, lima. Bayu menemukan landasannya dari situ, dan karena ia sudah hafal di mana gelapnya paling lurus. Waktu roda menyentuh aspal ia sudah melihat bahwa mereka tidak sampai duluan, tidak sepenuhnya: di sebelah barat, di tempat aula, ada bentuk kotak yang bercahaya dari dalam. Dinding dengan papan nilai itu sudah separuh keemasan.
 
 "Kapal pengintai," kata Raka, berlari di sampingnya. "Satu dua yang cepat. Yang besar masih di belakang."
 
@@ -190,7 +196,21 @@ Lalu hanya derau.
 
 ***
 
-Sebuah kapal induk menjemput mereka di laut lepas, kelabu dan tinggi seperti gedung.
+Ia terbang.
+
+Ada tiga feri di bawah, dan ada yang harus memutarinya. Jadi ia memutarinya. Kiri, lurus, kiri. Di awal malam dua kapal kecil mengikutinya dari jauh, persis seperti kata Raka, yang cepat-cepat. Ia menunggu mereka mendekat. Ia hampir berharap. Mereka tinggal di kejauhan itu selama satu putaran, dua putaran, dua lampu redup yang sejajar; kemudian mereka berbalik, dan tidak ada apa-apa lagi di belakangnya.
+
+Radionya masih terbuka di saluran itu. Cuma derau. Mayor Wulan memanggilnya di saluran yang lain. Ia menjawab *siap*. Ia menjawab berapa bahan bakarnya. Mayor Wulan berkata, sesudah beberapa lama, "Saluran yang satu itu boleh kamu matikan, Karam."
+
+"Siap, Mayor."
+
+Ia tidak mematikannya. Selama masih ada bunyinya, itu sesuatu yang belum selesai. Kalau ia menekan tombol itu, maka ia yang menyelesaikannya. Jarinya ada di sana sampai bulan kelihatan, kalau memang itu bulan, dan sampai tidak kelihatan. Kiri. Lurus. Kiri.
+
+Menjelang pagi derau itu berubah sendiri menjadi dengung biasa. Bayu memandangi pengeras suaranya cukup lama. Di bawahnya seseorang di geladak feri yang terakhir, yang badannya besar, masih berdiri dan masih menghadap ke belakang.
+
+***
+
+Sebuah kapal induk menjemput mereka di laut lepas, kelabu dan tinggi seperti gedung. Meridian, tertulis di buritannya.
 
 Ketiga feri merapat di sisinya. Bayu mendarat paling akhir. Seseorang menuntunnya turun dari tangga. Seseorang yang lain memberinya selimut, dan karena ia tidak memegangnya, selimut itu jatuh, dan orang itu memungutnya dan memasangkannya lagi.
 

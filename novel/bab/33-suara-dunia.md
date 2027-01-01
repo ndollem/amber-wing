@@ -56,7 +56,7 @@ Ia terdengar bukan seperti pidato. Ia terdengar seperti orang yang duduk di dapu
 
 Di sebelah kiri Bayu jet cokelat pasir itu terbang lurus. Sangat lurus.
 
-"Saya akan menyebutkan satu-satu, sebab kalau tidak, saya akan berhenti. Dokter Leyla Aksoy mau memberi tahu kalian. Kami yang membunuhnya. Bukan musuh. Bukan Bayu. Dua jet kami, dari bawah. Saya duduk di ruang sidang itu dan saya tahu. Di Andes kami menjatuhkan Fajar di atas orang kami sendiri. Kami bilang perintah penarikannya terputus badai. Tidak ada badai. Tidak ada perintah. Namanya Mateo Huamán; ada sebelas anak bersamanya."
+"Saya akan menyebutkan satu-satu, sebab kalau tidak, saya akan berhenti. Dokter Leyla Aksoy mau memberi tahu kalian. Kami yang membunuhnya. Bukan musuh. Bukan Bayu. Dua jet kami, dari bawah. Saya duduk di ruang sidang itu dan saya tahu. Di Andes kami menjatuhkan Fajar di atas orang kami sendiri. Kami bilang perintah penarikannya terputus badai. Tidak ada badai. Tidak ada perintah. Namanya Mateo Quispe; ada sebelas anak bersamanya."
 
 Hana menarik napas di radio. Cole tidak mengeluarkan suara sama sekali.
 

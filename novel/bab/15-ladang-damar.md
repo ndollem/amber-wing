@@ -4,6 +4,8 @@ Di ujung geladak, sebelum subuh, Zainab sedang salat sendirian.
 
 Laut masih gelap. Ia hanya sebuah bentuk tinggi yang berdiri, membungkuk, bersujud, dengan ketenangan yang membuat kapal sebesar itu kelihatan gelisah di sekelilingnya. Anggota skuadronnya menunggu jauh di belakang, di dekat jet-jet, dan tidak ada yang bersuara. Cole memegang baretnya di tangan.
 
+Hana berdiri di sebelahnya. Pada pagi sesudah topan itu ia keluar dari kabinnya pukul enam tepat, dengan seragam rapi dan mata bengkak, dan tidak ada yang bertanya. Cole hanya bergeser, dan sejak itu ia selalu berdiri di sebelah Cole. Sudah dua minggu. Di saku jaketnya ada sekaleng minuman yang belum dibuka. Semua orang melihatnya menonjol di sana dan tidak ada yang menyebutkannya.
+
 Semua orang tahu ke mana mereka pergi hari ini. Semua orang tahu kota siapa itu.
 
 Zainab melipat sajadahnya. Sekali, dua kali, tiga kali, kecil sekali. Lalu ia tidak berdiri. Ia tetap duduk di sana, menghadap ke arah timur yang belum ada.
@@ -110,11 +112,13 @@ Radio itu sunyi sesudahnya. Cuma pasir.
 
 Kata yang terakhir itu tergantung di udara. Tidak ada seorang pun yang tahu harus meletakkannya di mana.
 
+Mereka terbang ke barat, lima jet, tanpa bicara. Pasir masih mendesis di sela-sela kaca walaupun gurunnya sudah habis, lalu laut. Bayu melihat tangannya. Keduanya ada di tuas, bersebelahan, tenang. Yang satu tadi menekan. Yang satu tadi tidak mau. Ia mencoba mengingat yang mana, dan semakin lama ia memandangi keduanya semakin mereka kelihatan sama.
+
 ***
 
-Di geladak, malam itu, ia turun dari jetnya dan berjalan lurus melewati mereka semua. Ia mengambil sikat dan selang. Ia mulai mencuci.
+Malam itu Zainab turun dari jetnya dan berjalan lurus melewati mereka semua. Ia menunggu sampai jet cokelat pasir itu diturunkan ke hanggar. Ia mengambil sikat dan selang. Ia mulai mencuci.
 
-Pasir cokelat mengalir di lantai hanggar. Mereka berdiri di pintu. Cole melangkah maju dan Mateo memegang lengannya. Zainab mencuci sayap kiri dari pangkal sampai ujung. Lalu ia kembali ke pangkal dan mencuci sayap kiri.
+Pasir mengalir di lantai. Mereka berdiri di pintu. Cole melangkah maju dan Mateo memegang lengannya. Zainab mencuci sayap kiri dari pangkal sampai ujung. Lalu ia kembali ke pangkal dan mencuci sayap kiri.
 
 Bayu tidak tahu berapa kali. Ia pergi waktu ia menyadari bahwa ia sedang menghitung.
 
@@ -144,9 +148,9 @@ Ia berdiri dengan tumit rapat. Ia mencoba memeriksa apa yang sebenarnya terjadi 
 
 *Jangan pergi ke mana-mana. Mama pasti datang ke situ.*
 
-Kapten Zainab ada di sektor utara. Ia salah satu sektor.
+Kapten Zainab ada di sektor utara. Ia keliru satu sektor.
 
-Hana punya waktu dua detik. Dalam dua detik itu ia bisa mengatakannya di radio. Lalu apa? *Kapten, anak-anak Anda ada di tempat saya.* Lalu Kapten Zainab yang akan harus memutuskan. Tangannya sendiri, yang tidak pernah meleset, menggeser bidikan itu empat puluh meter ke gurun. Sesudahnya mulutnya mengucapkan sebuah laporan.
+Hana punya waktu dua detik. Dalam dua detik itu ia bisa mengatakannya di radio. Lalu apa? *Kapten, anak-anak Anda ada di tempat saya.* Lalu Kapten Zainab yang harus memutuskan. Tangannya sendiri, yang tidak pernah meleset, menggeser bidikan itu empat puluh meter ke gurun. Sesudahnya mulutnya mengucapkan sebuah laporan.
 
 Mereka sudah meninggal. Direktorat sudah menempelkan alat. Itu cuma tempat. Itu cuma sebuah pohon. Ia tahu itu. Jadi kenapa.
 

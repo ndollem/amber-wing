@@ -96,7 +96,7 @@ Dari jauh jet itu sekarang kelihatan berwarna amber.
 
 Di dalam gunung itu dulu orang menambang garam. Sekarang ada tiga puluh ribu orang di sana, dan dua ratus kambing.
 
-Ingrid Solheim berjalan di lorong yang paling bawah dengan daftar di tangan. Ia tidak mempunyai asisten lagi. Ia membutuhkannya; ia terus-menerus menemukan bahwa orang menaruh minyak tanah di sebelah selimut. Empat belas generasi, menurut hitungannya, kalau semuanya berjalan baik, sebelum tanah di atas bisa diinjak tanpa pelindung. Ia akan mengenal yang pertama. Ia menulis di dinding, dengan cat, huruf-huruf yang besar supaya tahan lama: CARA MEMBUAT SABUN. CARA MENYIMPAN BENIH KENTANG. CARA BERUNDING.
+Margit Solheim berjalan di lorong yang paling bawah dengan daftar di tangan. Ia tidak mempunyai asisten lagi. Ia membutuhkannya; ia terus-menerus menemukan bahwa orang menaruh minyak tanah di sebelah selimut. Empat belas generasi, menurut hitungannya, kalau semuanya berjalan baik, sebelum tanah di atas bisa diinjak tanpa pelindung. Ia akan mengenal yang pertama. Ia menulis di dinding, dengan cat, huruf-huruf yang besar supaya tahan lama: CARA MEMBUAT SABUN. CARA MENYIMPAN BENIH KENTANG. CARA BERUNDING.
 
 "Bu Direktur."
 
@@ -114,7 +114,7 @@ Ia menimbang pertanyaan itu, seperti yang pantas diterimanya. "Ya," katanya. "Ta
 
 Anak itu tidak berkata *nggak apa-apa*. Ia memperhatikan. Ia sudah menunggu kalimat itu, kalimat yang diucapkan anak itu kepada semua orang, dan anak itu tidak mengucapkannya. Aneh bahwa itu melegakan.
 
-"Saya punya sesuatu milikmu," kata Ingrid Solheim.
+"Saya punya sesuatu milikmu," kata Margit Solheim.
 
 Ia menyimpannya di saku, dibungkus serbet. Empat belas tahun benda itu ada di dalam lemari besi, di antara lempeng-lempeng timah. Ia sendiri baru tiga kali menyentuhnya. Waktu serbet itu dibuka lorong garam itu menjadi sedikit lebih terang.
 
@@ -144,7 +144,7 @@ Ia mendengar air menetes di suatu tempat di dalam gunung.
 
 "Ini bukan bagian yang nggak kebaca," kata Bayu. "Ini tempat buat jawabannya. Mereka kosongkan. Buat kita isi." Ia menoleh. Wajahnya diterangi dari bawah, dan di kedua kaca bundar itu ada dua lingkaran kecil yang gelap. "Mereka nunggu kita isi."
 
-Ingrid Solheim duduk di atas peti sabun.
+Margit Solheim duduk di atas peti sabun.
 
 Empat puluh persen. Ia membentuk sebuah direktorat di sekeliling angka itu. Ia membakar kota-kota karena angka itu. *Kosong*, tulisnya dulu dengan tangannya sendiri, pada malam pertama, dan ia bangga karena ia tidak menebak.
 
@@ -164,7 +164,7 @@ Ia menutup tangannya. Cahaya itu surut ke dalam kepalan. Ketika ia berdiri dan m
 
 Ia melakukannya. Di tikungan ia berhenti. "Nanti kalau kami bangun," katanya, "cucu-cucunya cucu Ibu ada di sini duluan, dong. Kami yang jadi tamunya."
 
-Ia pergi. Ingrid Solheim mengambil kuasnya. Di bawah CARA BERUNDING ia memandangi ruang yang masih putih, dan sesudah berpikir sebentar ia menulis satu baris lagi, yang paling besar dari semuanya.
+Ia pergi. Margit Solheim mengambil kuasnya. Di bawah CARA BERUNDING ia memandangi ruang yang masih putih, dan sesudah berpikir sebentar ia menulis satu baris lagi, yang paling besar dari semuanya.
 
 KALAU MEREKA BANGUN, BERI MEREKA MAKAN.
 

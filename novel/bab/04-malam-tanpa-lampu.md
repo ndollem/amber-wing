@@ -1,5 +1,11 @@
 # 4. Malam Tanpa Lampu
 
+Tiga minggu lewat dan tidak ada yang memberi tahu Bayu hasil pemeriksaan itu.
+
+Ia bertanya dua kali. Yang pertama dijawab *nanti*, yang kedua dijawab *pemeriksaan apa?* Sesudah itu ia berhenti bertanya. Ada cukup banyak hal lain. Tiga senior itu sudah menyelesaikan hukumannya; Togar mencuci jet berekor amber itu dua kali lebih lama daripada yang lain, dan Raka, dengan lengan baju tergulung dan busa sampai ke siku, kadang-kadang berhenti menggosok dan memandang Bayu seolah pertanyaannya di atas selat itu masih menggantung di antara mereka. *Dari siapa?* Bayu masih belum punya jawabannya.
+
+Lalu, pada minggu kesebelas, namanya muncul sendirian di papan jadwal. Terbang malam. Pukul sembilan.
+
 "Rutenya bukan saya yang buat," kata Mayor Wulan.
 
 Ia mengatakannya ke arah sabuk pengaman Bayu, yang sedang ia tarik dengan kedua tangan. Ujung senternya ia jepit di ketiak. Di luar lingkaran kecil cahaya itu tidak ada apa-apa: tidak ada bulan, tidak ada kaki langit, cuma dua baris lampu landasan dan bau hujan yang tidak jadi turun.
@@ -104,13 +110,21 @@ Ia mencari yang sopan. Ia menemukannya jauh di kanan, setipis jarum. Satu, dua, 
 
 "Pintar." Lalu tidak ada apa-apa untuk beberapa lama selain bunyi kertas. Kertas yang berbeda. Lembaran-lembaran kecil. Ketika Sekar bicara lagi, ia berbisik, seolah ada orang di ruangan itu.
 
-"Karam. Aku baru lihat catatan bengkel, buat cari skema kabelmu. Aku kan yang memeriksa jetmu kemarin sore. Kabelnya bagus semua, aku yang tanda tangan." Ia menelan ludah. "Ini ada yang menulis di bawah tanda tanganku. 'Pemeriksaan tambahan, pukul delapan malam.' Nggak ada namanya. Aku punya fotonya, aku selalu memfoto panel sebelum ditutup, sama yang tadi sore pas aku ambil tang... Kabelmu bukan rusak. Ada yang memotongnya. Separuh, di belakang, biar putusnya nanti kalau sudah di atas. Rapi banget, lagi."
+"Karam. Aku baru lihat catatan bengkel, buat cari skema kabelmu. Aku kan yang memeriksa jetmu tadi sore. Kabelnya bagus semua, aku yang tanda tangan." Ia menelan ludah. "Ini ada yang menulis di bawah tanda tanganku. 'Pemeriksaan tambahan, pukul delapan malam.' Nggak ada namanya. Aku punya fotonya, aku selalu memfoto panel sebelum ditutup. Terus tadi, sebelum kamu berangkat, aku balik ambil tang, aku foto lagi karena tutupnya agak miring. Aku kira aku yang kurang kencang. Ini aku jejerkan sekarang... Kabelmu bukan rusak. Ada yang memotongnya. Separuh, di belakang, biar putusnya nanti kalau sudah di atas. Rapi banget, lagi."
 
 Rapi. Bayu memikirkan kata itu. Gilang pernah menjahit lengan bajunya, dan jahitannya kelihatan dari seberang lapangan.
 
 "Gilang?" tanyanya juga.
 
 "Gilang itu kalau memotong kabel, tangannya ikut kepotong."
+
+Mereka berdua diam.
+
+Gelap itu sama seperti tadi, sama hitamnya, tetapi rasanya sudah lain. Tadi tidak ada siapa-siapa di dalamnya. Sekarang ada seseorang, seseorang dengan tang yang tajam dan tangan yang tenang, yang malam ini duduk di suatu tempat yang terang dan melihat jam.
+
+"Itu nanti," kata Sekar. Ia mengatakannya keras-keras, kepada dirinya sendiri juga. "Itu kita pikirkan nanti, di bawah, sambil minum yang panas. Sekarang cari yang empat."
+
+"Siap," kata Bayu. Ia mencari yang empat.
 
 ***
 
@@ -197,6 +211,26 @@ Sandal itu berhenti.
 Roda depannya turun. Alap itu melambat, mendesis, di antara lampu-lampu yang lewat makin pelan. Di sebelah kanan, di tepi lapangan, ada kotak tuas dari besi. Pintunya masih berayun. Seseorang sedang berjalan menjauh dari sana ke arah asrama perwira, tangan di saku, tidak menoleh. Tinggi. Langkahnya panjang, hampir berlari, seperti orang yang takut ketahuan berbuat salah.
 
 Di lehernya ada syal.
+
+***
+
+Mesin itu mati sendiri, beberapa meter sebelum garis parkir, seperti orang yang sudah memaksakan diri sampai ke pintu rumah.
+
+Bayu tetap duduk. Ia mau turun. Ia sudah memerintahkan tangannya untuk melepaskan tuas, dan tangan itu mendengarkan dengan sopan dan tidak bergerak. Kedua jari itu masih di sana, melengkung, ringan, seperti memegang burung.
+
+Ada yang memanjat tangga. Sekar memakai satu sandal. Ia melihat mukanya, melihat jarinya, dan untuk sekali ini tidak berkata apa-apa. Ia mengulurkan tangan ke dalam kokpit dan melepaskan jari-jari itu, satu per satu, dengan telaten, seperti melepas klem dari pipa yang masih panas.
+
+"Nah," katanya sesudah yang terakhir.
+
+Kemudian ada cahaya senter di aspal. Mayor Wulan datang dari arah menara, setengah berlari, sesuatu yang belum pernah dilihat siapa pun. Ia tidak bertanya kepada Bayu. Ia naik ke tangga, mencondongkan badan melewatinya, dan menyorot panel yang mati itu, lingkaran demi lingkaran, lalu kotak kabel di bawahnya, yang tutupnya terpasang agak miring. Senter itu berhenti di sana lama sekali.
+
+Ketika ia turun, rahangnya kaku.
+
+"Malam ini tidur di bengkel," katanya. "Jangan di asrama. Sekar, kunci pintunya dari dalam." Ia mematikan senter. Dari dalam gelap ia menambahkan, pelan, "Saya bilang putar balik kalau ada yang tidak beres."
+
+"Saya sudah putar balik, Mayor."
+
+"Iya," kata Mayor Wulan. "Kamu sudah putar balik."
 
 ***
 

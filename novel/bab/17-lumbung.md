@@ -8,6 +8,8 @@ Yang melakukannya seorang awak geladak bernama Tomasz, dan ia melakukannya untuk
 
 "Terima kasih," kata Bayu.
 
+Tujuan hari itu Arizona. Cole membacanya di papan, memakai baretnya, dan minta terbang paling depan. Ia tidak memberi alasan dan tidak ada yang menanyakannya. Sepanjang penerbangan, sembilan jam, radio itu hanya berisi laporan bahan bakar; dan waktu mereka mendarat di sebuah landasan yang setengah tertutup pasir merah, Bayu melihat tusuk gigi di mulut temannya masih utuh, tidak ada bekas gigitannya sama sekali.
+
 ***
 
 Mereka berdiri berlima di bibir ngarai, dan tidak ada yang bisa berkata apa-apa selama kira-kira satu menit.
@@ -48,7 +50,7 @@ Di dalam ngarai itu sudah sore, meskipun di atas masih siang.
 
 Lima jet masuk beriringan di bawah bibir batu, begitu rendah sampai air sungai melompat di belakang mereka. Walet Bayu diberi misil kali ini, empat, di bawah sayap yang melipat ke belakang. Dinding-dinding merah naik di kedua sisi. Bayangan memotong sungai menjadi petak-petak.
 
-Tidak ada yang bicara. Tidak perlu. Ketika Cole miring, Mateo miring, lalu Bayu, lalu Hana, lalu Zainab, seperti satu binatang panjang yang membelokkan punggungnya. Bayu teringat lorong-lorong batu yang lain, yang hijau. Di persimpangan pertama, sebelum ia sempat memikirkannya, sayapnya bergoyang. Kiri, kanan, kiri.
+Tidak ada yang bicara. Tidak perlu. Ketika Cole miring, Mateo miring, lalu Bayu, lalu Hana, lalu Zainab, seperti satu binatang panjang yang membelokkan punggungnya. Bayu teringat lorong-lorong batu yang lain, yang basah. Di persimpangan pertama, sebelum ia sempat memikirkannya, sayapnya bergoyang. Kiri, kanan, kiri.
 
 "Itu apa?" tanya Cole.
 

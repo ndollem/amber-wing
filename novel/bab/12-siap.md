@@ -22,7 +22,7 @@ Di depan mereka ada lima jet.
 
 Tidak ada dua yang sama. Yang satu kelabu tua, tampan, dengan hidung bergambar kepala banteng bertanduk panjang. Yang satu gendut dan oranye, dengan kompor kecil diikat di belakang kursi. Yang satu putih dan bersih seperti ruang operasi. Yang satu cokelat pasir dengan bekas tembakan yang tidak dicat ulang. Dan di ujung ada sebuah Alap berekor jingga, yang dikenalnya. Di lambung masing-masing, di bawah kokpit, ada lukisan sebuah lampu. Bentuknya tidak seragam; kelihatannya mereka melukisnya sendiri-sendiri. Warnanya seragam.
 
-"Tadi itu siapa yang melukis di jetmu?" bisik Sekar.
+"Siapa yang melukis di jetmu?" bisik Sekar.
 
 Lukisan di Alap itu masih basah.
 
@@ -68,13 +68,15 @@ Ini tidak dijelaskan kepada Bayu. Ia menaruh tasnya di sana karena kelihatannya 
 
 Mateo memandang mereka berdua, lalu memandang Zainab. Zainab sedang mengaduk tehnya. Ia kelihatan seperti orang yang mendengar bunyi kecil di mesin dan memutuskan untuk mengingatnya.
 
-Sore itu mereka mendapat misi.
+Tiga hari lewat seperti itu. Mereka tidak bertengkar. Mereka makan semeja, mereka antre kamar mandi, dan Bayu selalu tertawa dua detik sesudah semua orang selesai tertawa. Sekar dapat kabin sendiri di sebelah gudang cat dan sudah mengenal semua montir. Pada sore yang ketiga pengeras suara memanggil skuadron itu dengan namanya.
+
+Mereka terbang semalaman. Lima jet, satu pesawat bengkel dengan Sekar di dalamnya, ke arah barat laut, lalu ke utara, di atas hutan, di atas dataran yang lampunya jarang-jarang. Di formasi itu orang-orang bercakap tentang hal yang tidak ia kenal: nama-nama, sebuah pesta, sebuah insiden dengan kambing. Jet yang dipinjamkan kepadanya sebuah Walet, sebab yang lain terlalu lebar untuk tempat yang akan mereka datangi, kata Zainab. Tempat itu bernama Karakoram. Menjelang pagi kaki langit di depan mereka bergerigi, dan makin dekat makin tinggi, dan tidak berhenti tinggi.
 
 ***
 
 Di kaki gunung, semua orang punya awan kecil di depan mulutnya.
 
-Tenda pengarahan berderak dan menggembung dipukul angin. Di luar, di balik kanvas, ada gunung-gunung yang begitu besar sehingga Bayu sempat mengira itu cuaca. Dua belas truk berisi obat harus melewati jalan yang diukir di dinding tebing. Di seberang sana ada sebuah kota dengan empat puluh ribu pengungsi dan wabah demam. Kolektor mengintai celah itu. Salju di lereng atasnya tebal dan baru, dan tidak ada yang berani bicara keras di dekatnya.
+Tenda pengarahan berderak dan menggembung dipukul angin. Di luar, di balik kanvas, ada puncak-puncak yang begitu besar sehingga Bayu sempat mengira itu cuaca. Dua belas truk berisi obat harus melewati jalan yang diukir di dinding tebing. Di seberang sana ada sebuah kota dengan empat puluh ribu pengungsi dan wabah demam. Kolektor mengintai celah itu. Salju di lereng atasnya tebal dan baru, dan tidak ada yang berani bicara keras di dekatnya.
 
 Cole yang memimpin pengarahan, karena ia yang paling dulu berdiri. Ia menaruh peta di atas peti. Tangannya bergerak cepat; mulutnya lebih cepat lagi. Ia bicara seperti orang yang seumur hidupnya tidak pernah diminta mengulang.
 
@@ -92,7 +94,7 @@ Ia melihat ke kiri. Mateo mengangguk-angguk. Ia melihat ke kanan. Zainab mengang
 
 Cole menunggu. Ia sudah mulai menggulung petanya.
 
-Bilang saja, pikir Bayu. Satu kalimat. Tetapi ia tahu apa yang terjadi kalau orang mengatakan kalimat itu. Ada tiga belas tahun sekolah di belakangnya, tiga belas tahun *siapa yang belum paham? Ada yang belum paham?* dengan nada yang sudah berisi jawabannya. Ia orang baru. Ia pakai topi kakeknya. Ia namanya *tenggelam*.
+Bilang saja, pikir Bayu. Satu kalimat. Tetapi ia tahu apa yang terjadi kalau orang mengatakan kalimat itu. Ada tiga belas tahun sekolah di belakangnya, tiga belas tahun *siapa yang belum paham? Ada yang belum paham?* dengan nada yang sudah berisi jawabannya. Ia orang baru. Ia pakai topi kakeknya. Namanya saja *tenggelam*.
 
 Badannya tegak sendiri.
 
@@ -168,13 +170,23 @@ Ia memiringkannya. Ia melewatinya. Dinding-dinding itu lewat sejengkal di atas d
 
 Sorenya salju berhenti turun, dan itu lebih buruk, karena sekarang semuanya terlihat.
 
-Sembilan truk berdiri di jalan. Tiga tidak ada. Orang-orang menggali dengan sekop, dengan papan, dengan wajan. Mateo tenggelam sampai pinggang di lubang yang ia buat, menggali dengan tangan telanjang; topi rajutnya melorot dan tergantung di lehernya pada talinya. Mereka mengeluarkan tujuh orang. Tujuh orang itu batuk dan menangis dan hidup. Mereka mengeluarkan dua orang lagi.
+Sembilan truk berdiri di jalan. Tiga tidak ada. Orang-orang menggali dengan sekop, dengan papan, dengan wajan. Mateo tenggelam sampai pinggang di lubang yang ia buat, menggali dengan tangan telanjang; topi rajutnya melorot dan tergantung di lehernya pada talinya. Mereka mengeluarkan tujuh orang. Tujuh orang itu batuk dan menangis dan hidup.
+
+Dua orang belum ada.
 
 Obatnya selamat. Kotak-kotak itu ditumpuk di tepi jalan, rapi sekali, palang merahnya menghadap ke luar. Tidak ada satu pun yang penyok.
 
 Bayu menggali. Ia sudah menggali sejak mendarat. Tidak ada yang bicara kepadanya, dan mereka menggali di sebelah kirinya dan di sebelah kanannya dan menyisakan ruang yang cukup lebar di sekelilingnya.
 
-Yang satu seorang sopir, masih muda. Yang satu lagi bapak tua. Ada foto cucu-cucunya di saku, dilaminating.
+Sekopnya mengenai sesuatu yang bukan salju.
+
+Bunyinya lunak. Ia berhenti. Ia meletakkan sekop itu dan meneruskan dengan jari, dan yang mula-mula muncul sebuah sarung tangan rajut, biru, dengan satu jari yang sudah pernah ditambal. Ia menggali di sekelilingnya. Ia menggali cepat, lalu sangat cepat, lalu ada tangan yang besar dan merah di sebelah tangannya. Mateo. Mereka menggali berdua sampai kelihatan sebuah bahu, sebuah leher, janggut putih yang penuh es. Mateo melepas sarung tangannya dan menaruh dua jari di leher itu. Ia menunggu lama. Ia orang yang selalu punya sesuatu untuk dikatakan.
+
+Ia menggeleng, kecil saja, dan menutup mata bapak tua itu dengan telapaknya.
+
+Di saku mantelnya ada foto cucu-cucunya. Lima orang, di depan sebuah pagar. Fotonya dilaminating.
+
+Yang seorang lagi ditemukan di truk terakhir, di belakang kemudi. Umurnya mungkin sembilan belas. Kedua tangannya masih di setir.
 
 Ada tangan yang menarik bahunya dan memutarnya.
 

@@ -6,6 +6,8 @@ Di satu sisi duduk delegasi dari hulu. Di sisi yang lain delegasi dari hilir. Se
 
 Dari luar yang kelihatan cuma tangan-tangan yang menunjuk peta.
 
+Skuadron itu menonton dari seberang lumpur. Ini Mesir, tiga minggu sesudah Kano. Mereka sudah menunggu sejak pagi, di tepi sungai yang dijaga dua negara dan sebentar lagi mungkin tidak dijaga siapa-siapa, dan di belakang mereka lima jet berderet di bawah hujan. Empat di antaranya belepotan. Yang cokelat pasir mengilap. Zainab masih mencucinya setiap malam, kadang-kadang dua kali, dan hujan rupanya tidak dihitung.
+
 "Dunia mau kiamat," kata Cole, "dan mereka ribut soal siapa yang dijaga duluan."
 
 Mereka berdiri berempat di bawah satu terpal. Sebenarnya terpal itu untuk dua orang. Musim ini seharusnya kering, kata semua orang Mesir yang mereka temui, dengan nada tersinggung; tetapi langit sudah dua tahun lebih tidak menepati janji apa pun. Di kejauhan, di balik tirai kelabu, ada tiga segitiga. Mateo sudah melambaikan tangan kepada segitiga-segitiga itu.
@@ -34,6 +36,14 @@ Semua tangan di atas peta itu berhenti. Delapan laki-laki berjas dan satu peremp
 
 "Air nggak pernah tanya sungainya punya siapa," kata Mateo. Ia menuang, sama banyak di dua gelas, mengukurnya setinggi mata. "Pakai gula?"
 
+Lama tidak ada yang menjawab. Kemudian orang yang duduk paling ujung, yang sejak pagi melindungi petanya dengan siku, mengangkat siku itu, memutar petanya seperempat putaran, dan mendorongnya ke tengah supaya yang di seberang bisa membacanya juga. "Dua sendok," katanya.
+
+Di bawah terpal Zainab memperhatikan. Tetapi bukan tenda itu yang ia perhatikan. Ia memperhatikan Bayu, yang sedang menghitung sesuatu dengan jari di udara, dari hulu ke hilir, dengan bibir bergerak. Ia melipat peta skuadron menjadi empat dan menaruhnya di tangan yang sedang menghitung itu.
+
+"Kapten?"
+
+"Pegang," kata Zainab, dan berjalan ke jetnya.
+
 ***
 
 "Hari ini Karam yang memimpin," kata Zainab di radio. "Saya menonton."
@@ -44,7 +54,9 @@ Jet cokelat pasir itu mundur ke belakang barisan. Bayu menunggu lanjutannya. Tid
 
 "Ada yang lain yang namanya Karam?"
 
-Delta itu terhampar di bawah mereka seperti telapak tangan, hijau di tengah gurun, jari-jarinya perak. Di pergelangannya, di hulu, sebuah bendungan. Di ujung jari, di hilir, stasiun pompa. Kalau bendungannya terbungkus, enam juta orang kehausan. Kalau pompanya terbungkus, enam juta orang yang lain. Delapan laki-laki berjas dan satu perempuan berjas akhirnya sepakat bahwa dua-duanya dijaga. Yang harus menemukan caranya empat jet.
+Mulut Bayu kering. Selama ini ada seseorang di depan, selalu, sebuah ekor untuk diikuti; merah, atau cokelat pasir. Di depannya sekarang cuma hujan. Empat orang menunggu, dan ia bisa mendengar mereka menunggu. Tangannya mencari kain di pergelangannya, menemukan simpulnya, dan menekannya sekali. Lalu ia melihat ke bawah.
+
+Delta itu terhampar di sana seperti telapak tangan, merah bata di tengah gurun, jari-jarinya perak. Di pergelangannya, di hulu, sebuah bendungan. Di ujung jari, di hilir, stasiun pompa. Kalau bendungannya terbungkus, enam juta orang kehausan. Kalau pompanya terbungkus, enam juta orang yang lain. Delapan laki-laki berjas dan satu perempuan berjas akhirnya sepakat bahwa dua-duanya dijaga. Yang harus menemukan caranya empat jet.
 
 Ada keheningan kecil di radio, dan bentuknya persis seperti Cole.
 

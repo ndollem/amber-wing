@@ -4,7 +4,9 @@ Di tempat ini ada dua langit.
 
 Padang garam itu rata dari ujung ke ujung, sepuluh ribu kilometer persegi, dan hujan semalam telah menaruh air setebal kuku di atasnya. Tidak ada angin. Jadi awan di atas ada lagi di bawah, utuh, terbalik, dan di antara keduanya tidak ada garis. Bayu sudah terbang dua puluh menit dan sudah dua kali harus melihat ke panel untuk mengingat yang mana yang bisa ditabrak.
 
-Patroli rutin. Empat yang lain tersebar di tepi, masing-masing seratus kilometer. Ia di tengah. Cole yang menyarankan pembagian itu, tanpa melihat ke matanya.
+Patroli rutin. Sudah sembilan hari sejak Amazon. Empat yang lain tersebar di tepi, masing-masing seratus kilometer. Ia di tengah. Cole yang menyarankan pembagian itu, tanpa melihat ke matanya. Ia tidak menagih; tetapi setiap malam di ruang makan ia duduk agak lebih lama daripada perlu, dengan piring yang sudah kosong, dan setiap malam Bayu berkata kepada dirinya sendiri, *besok.*
+
+Tadi pagi Sekar berdiri di bawah sayapnya, pucat, dengan tangan kosong. "Nanti waktu kamu pulang," katanya, "ada yang harus kubilang. Ada yang hilang dari lokerku." Bayu mengira itu soal obeng.
 
 Lalu di cakrawala ada sebuah titik. Dan di bawahnya, menyentuhnya, titik yang sama.
 
@@ -28,7 +30,7 @@ Tidak ada yang menembak. Di bawah mereka dua jet yang lain berputar dengan perut
 
 Kapal itu membuka ke kiri.
 
-"Kamu selalu buka ke kiri dulu," kata Bayu. Ia bicara sendiri. Ia sering melakukannya. Baru setelah kalimat itu selesai tengkuknya menjadi dingin. Ia baru satu kali bertemu kapal ini, di Amazon, selama sembilan puluh detik. "...Kenapa aku tahu kamu buka ke kiri dulu?"
+"Kamu selalu buka ke kiri dulu," kata Bayu. Ia bicara sendiri. Ia sering melakukannya. Baru setelah kalimat itu selesai tengkuknya menjadi dingin. Ia baru satu kali bertemu kapal ini, di Amazon, selama beberapa menit. "...Kenapa aku tahu kamu buka ke kiri dulu?"
 
 Lalu mereka mulai.
 
@@ -94,6 +96,8 @@ Ke kiri.
 
 ***
 
+Waktu empat jet itu sampai, yang ada tinggal langit, langit, dan seorang pilot yang berputar-putar di antara keduanya dengan tangki hampir kosong. Goresan-goresan di garam itu sudah mulai tertutup air.
+
 "Tiga kali!" Ia tidak bisa berhenti berjalan. Ruang siaga Meridian panjangnya sembilan langkah. Tangannya terbentang, miring kiri, kanan, kiri, dan ia tahu bagaimana kelihatannya dan tidak bisa menghentikannya. "Kiri, kanan, kiri! Cuma aku dan dia yang tahu itu! Dia yang mengarang, di dermaga, pakai tangan begini! Dan kainnya! Aku lihat sendiri kainnya, *ini*, sobekannya, ini separuhnya!" Ia mengacungkan pergelangannya.
 
 Mereka melihat kain itu. Mereka melihatnya dengan lembut sekali.
@@ -109,6 +113,12 @@ Mateo berdiri di depannya dan memegang kedua bahunya. Tangannya besar dan berat.
 Bayu melepaskan diri. Ia mencari ke sekeliling ruangan. Zainab, yang memegang gelangnya. Hana, yang membuka mulut, dan menutupnya, dan menatap ke jam di dinding. Cole. Kalau Cole bilang *aku percaya*, cukup, satu orang saja cukup.
 
 Cole memalingkan muka.
+
+"Deraunya memang ada," kata sebuah suara di pintu. Sekar. Ia kehabisan napas. Di tangannya ada sekeping pita. "Aku merekamnya. Aku mau putar di sini, kalian dengar sendiri, itu bukan..."
+
+"Kami yang akan memeriksanya," kata seseorang di belakangnya. Dua orang, sopan, dengan lambang bola dunia di lengan. Yang satu sudah memegang ujung pita itu. Ia menariknya dengan lembut sampai lepas. "Prosedur. Terima kasih, Nona."
+
+Sekar memandangi tangannya yang kosong. Untuk kedua kalinya minggu itu.
 
 ***
 

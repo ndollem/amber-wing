@@ -4,6 +4,8 @@ Di sini perang itu kelihatan seperti kabar bohong.
 
 Air di bawah dermaga begitu jernih sampai perahu-perahunya tampak melayang. Di segala arah pulau-pulau batu mencuat dari laut, ratusan, curam, seperti geraham raksasa dengan rumpun daun merah di atasnya. Seekor penyu lewat. Seseorang di warung memutar lagu dangdut. Enam hari sudah lewat sejak kaldera itu, dan di peta di dinding warung separuh pulau Jawa telah diarsir dengan pensil kuning.
 
+Sesudah Bromo mereka dipanggil pulang ke akademi. Dua hari saja. Kedua Alap itu sekarang parkir di depan hanggar di sana, Togar ditahan untuk menjaga kadet tahun pertama karena anak-anak itu cuma mau makan kalau ia ikut makan, dan Sekar masih terbang ke sana kemari bersama Kapten Laras dan mesin nomor duanya. Lalu datang sebuah kapal patroli dengan dua kursi kosong, dan mengantar Raka dan Bayu ke dermaga ini.
+
 "Radar mereka nggak bisa melihat di bawah puncak pulau," kata Raka. Ia jongkok di papan dermaga, menggambar dengan arang. Satu garis berkelok. Tiga lingkaran. "Jadi kita terbang di sela-selanya."
 
 Bayu berdiri di sampingnya, makan ubi rebus. Remah-remahnya jatuh ke kerahnya. Di ujung dermaga dua jet terapung di atas pelampung, ramping, sayapnya melipat ke belakang. Walet. Pengintai. Tidak ada satu pun senjata padanya, dan itu sebabnya angkatan laut mau meminjamkannya kepada dua anak umur dua puluhan: pilot-pilot mereka yang asli sudah pergi ke arah yang sama, tiga hari berturut-turut, tiga pasang, dan tidak ada yang kembali. Mayor Wulan membacakan perintahnya lewat radio dengan suara yang rata sekali. Ada yang berkumpul di bawah laut di sebelah utara, katanya. Kita perlu tahu apa, dan berapa. Kalau kalian tidak mau, katakan saja sekarang.
@@ -36,7 +38,7 @@ Di dermaga yang sunyi itu, pada pagi yang terlalu indah, dua orang pilot tempur 
 
 Dengan radio mati, Bayu menemukan bahwa sesungguhnya ada banyak sekali yang bisa didengar.
 
-Mesin Walet berbisik. Di atasnya ada bunyi air, karena mereka terbang serendah itu; semburan halus naik ke kaca setiap kali jet Raka di depannya menyentuh permukaan dengan angin sayapnya. Ada burung. Ada gema semua itu dari dinding batu. Lorong-lorong di antara pulau berbelok tanpa peringatan, bercabang, menyempit sampai selebar jalan kampung, dan cahaya di dalamnya hijau.
+Mesin Walet berbisik. Di atasnya ada bunyi air, karena mereka terbang serendah itu; semburan halus naik ke kaca setiap kali jet Raka di depannya menyentuh permukaan dengan angin sayapnya. Ada burung. Ada gema semua itu dari dinding batu. Lorong-lorong di antara pulau berbelok tanpa peringatan, bercabang, menyempit sampai selebar jalan kampung, dan cahaya di dalamnya hijau air.
 
 Di persimpangan pertama jet di depannya miring ke kiri, ke kanan, ke kiri.
 
@@ -74,7 +76,7 @@ Yang satu berhenti di dekat anak yang sedang melompat itu. Ia memandangnya. Lalu
 
 Radio jarak dekat berbunyi, setipis benang. "Mereka ngapain, sih?" Raka hampir tidak memakai suara. "Itu kayak... aku nggak tahu itu kayak apa."
 
-Lama sekali Bayu tidak menjawab. Ada pengurus di panti dulu, Bu Nar, yang tiap malam berkeliling dengan senter yang ditutupi tangan. Ia membetulkan semua selimut. Ia pikir anak-anak sudah tidur semua.
+Lama sekali Bayu tidak menjawab. Ada pengurus di panti dulu, Bu Nar, yang tiap malam berkeliling dengan senter yang ditutupi tangan. Bu Nar membetulkan semua selimut. Ia pikir anak-anak sudah tidur semua.
 
 "Kayak takut membangunkan orang tidur," kata Bayu.
 
@@ -90,7 +92,7 @@ Ia menggembung seperti punggung, pecah, dan sebuah lambung toska keluar dari dal
 
 Barat daya.
 
-"Itu arah akademi," kata Raka. Napasnya putus. Di akademi ada dua ratus kadet tahun pertama, umur mereka lima belas, enam belas; semua jet sudah pergi dari sana, semua orang yang bisa terbang sudah pergi dari sana. "Karam. Mereka semua mau ke akademi!"
+"Itu arah akademi," kata Raka. Napasnya putus. Di akademi ada dua ratus kadet tahun pertama, umur mereka lima belas, enam belas; semua jet sudah pergi dari sana kecuali dua yang kosong, dan pilot-pilotnya sedang duduk di ceruk ini. "Karam. Mereka semua mau ke akademi!"
 
 Waktu Bayu menoleh ke titian, sosok itu masih berdiri di sana, masih menghadap ke arahnya.
 
@@ -98,7 +100,21 @@ Waktu Bayu menoleh ke titian, sosok itu masih berdiri di sana, masih menghadap k
 
 ***
 
-Nanti, kalau ia mencoba mengingat jalan pulang itu, yang tersisa cuma potongan. Lorong yang tadi hijau sekarang cokelat karena hari sudah habis. Tiga kapal di belakang mereka. Ekor Raka, hilang, ada, hilang. Cincin di dalam lorong sempit, dan tidak ada tempat untuk berguling, dan ia berguling juga. Bunyi kaca. Sesuatu yang panas di tangan kirinya. Ketika mereka akhirnya keluar dari mulut labirin sebelah selatan, hanya ada gelap dan laut yang luas, dan tiga kapal itu berhenti di ambang pulau yang terakhir seperti anjing yang sampai di ujung pagarnya.
+Nanti, kalau ia mencoba mengingat jalan pulang itu, yang tersisa cuma potongan. Lorong yang tadi bercahaya sekarang cokelat karena hari sudah habis. Tiga kapal di belakang mereka. Ekor Raka, hilang, ada, hilang. Cincin di dalam lorong sempit, dan tidak ada tempat untuk berguling, dan ia berguling juga. Bunyi kaca. Sesuatu yang panas di tangan kirinya.
+
+Hanya satu bagian yang utuh.
+
+Ada simpang, yang entah keberapa, dan di simpang itu ekor Raka tidak ada. Angin masuk lewat kaca yang pecah dan membuatnya tuli. Lorong kiri gelap. Lorong kanan gelap. Di belakangnya dinding-dinding mulai memantulkan toska. Ia punya kira-kira satu detik untuk memilih, dan ia menghabiskannya dengan menyadari bahwa ia sudah terlalu lama terbang di belakang seseorang sehingga lupa bagaimana caranya memilih.
+
+Lalu, di lorong sebelah kanan, di permukaan dinding yang basah, sebuah bayangan. Cuma bayangan, kabur, dari cahaya akar-akar emas di tikungan berikutnya. Sayap.
+
+Kiri. Kanan. Kiri.
+
+*Aku di sini.*
+
+Raka ada di balik tikungan itu. Ia menunggu. Dengan tiga kapal di belakang mereka, ia mengurangi kecepatan dan menunggu. Bayu membuang hidungnya ke kanan dan masuk, dan dengan tangan yang licin oleh sesuatu yang panas ia menjawab, dan dua bayangan berlari bersisian di dinding sampai dindingnya habis.
+
+Ketika mereka akhirnya keluar dari mulut labirin sebelah selatan, hanya ada gelap dan laut yang luas, dan tiga kapal itu berhenti di ambang pulau yang terakhir seperti anjing yang sampai di ujung pagarnya.
 
 Itu juga aneh. Ia terlalu lelah untuk memikirkannya.
 

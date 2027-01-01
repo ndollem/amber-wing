@@ -42,7 +42,7 @@ Di bawahnya kabut pagi masih menempel di pantai. Lapangan tembak itu panjang dan
 
 "Masuknya terbang rendah, lewati gerbangnya satu per satu," sambungnya, dengan nada orang yang membacakan daftar belanja. "Dua sasaran bergerak. Musuh juga tidak akan diam menunggu kalian."
 
-Ia mau bilang sekarang. Ia sudah membuka mulut. Tetapi tiga pilot sebelum dia baru saja selesai, tiga kali lima sasaran bersih, dan di radio masih terdengar Gilang yang kelihatannya sedang menahan batuk atau sedang menahan hal lain. Bayu menutup mulutnya lagi dan memutar hidung Pipit ke garis pantai.
+Ia mau bilang sekarang. Ia sudah membuka mulut. Tetapi tiga pilot sebelum dia baru saja selesai, tiga kali lima sasaran bersih, dan di radio, lewat mikrofon tribun yang lupa dimatikan orang, terdengar Gilang yang kelihatannya sedang menahan batuk atau sedang menahan hal lain. Bayu menutup mulutnya lagi dan memutar hidung Pipit ke garis pantai.
 
 Rendah. Pipit suka rendah. Gerbang-gerbang kecil berbaris di atas pasir, dan pesawat tua itu menyusupinya satu per satu dengan perut hampir menyentuh kawat. Sebuah truk tua tanpa sopir ditarik kabel di antara gundukan. Ia menembak. Misil latihan itu melesat dengan bunyi seperti orang merobek seprai, dan truk itu berhenti menjadi truk.
 

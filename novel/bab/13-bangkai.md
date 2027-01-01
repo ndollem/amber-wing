@@ -4,7 +4,7 @@ Ada jarak tertentu yang harus dijaga orang supaya masih bisa disebut satu regu, 
 
 Cole berdiri di ujung kiri, di dekat tiang tambatan. Bayu di ujung kanan. Di antara mereka ada kira-kira dua puluh langkah papan basah, seorang perempuan Jepang yang memeriksa jam, dan seorang Peru yang sangat tidak bahagia. Sudah sebelas hari sejak gunung itu. Dalam sebelas hari itu Cole mengucapkan empat kata kepada Bayu, dan semuanya *permisi*.
 
-Malam di Norwegia seperti di dalam kaca. Air fjord hitam dan rata. Di atasnya aurora bergerak pelan, tirai emas, tirai toska, dan di kaki tebing ada rumah-rumah merah kecil dengan ikan dijemur di depannya. Di tengah air itu mencuat sesuatu yang melengkung, setinggi gereja. Ia juga toska, tetapi kusam, seperti botol yang lama di pantai. Para nelayan sudah melemparkan jala ke atasnya dan mengikat jala itu ke tiga perahu, supaya ia tidak hanyut. Mereka sendiri tampaknya agak bangga.
+Malam di Norwegia seperti di dalam kaca. Air fjord hitam dan rata. Di sini abunya tipis, dan di atas sana aurora bergerak pelan, tirai emas, tirai toska, dan di kaki tebing ada rumah-rumah merah kecil dengan ikan dijemur di depannya. Di tengah air itu mencuat sesuatu yang melengkung, setinggi gereja. Ia juga toska, tetapi kusam, seperti botol yang lama di pantai. Para nelayan sudah melemparkan jala ke atasnya dan mengikat jala itu ke tiga perahu, supaya ia tidak hanyut. Mereka sendiri tampaknya agak bangga.
 
 "Ia jatuh waktu musim panas," kata seorang dari mereka lewat mesin di telinga Bayu. "Tidak ada yang menembaknya. Jatuh saja. Kami kira paus."
 
@@ -20,9 +20,11 @@ Hanya Sekar yang tidak peduli pada jarak. Ia berdiri di pinggir dermaga paling d
 
 Zainab mempertimbangkannya seperti seorang ibu mempertimbangkan anak anjing. "Sesudah ia ada di kapal kita," katanya. "Sebelum Direktorat datang. Kira-kira dua jam. Lalu saya tidak melihat apa-apa."
 
+Itulah tugas mereka malam ini, dijelaskan dalam dua baris telegram: angkat, bawa, sebelum yang punya datang mengambil. Para nelayan melepas jala-jala itu sendiri. Mereka melakukannya dengan enggan, satu simpul demi satu simpul, seperti orang menyerahkan anjing yang baru saja mulai mengenal rumahnya. Bayu naik ke kokpit pesawat laut yang menunggu di tengah fjord. Di bawah lantainya empat kabel berderit, menegang, dan air di sekeliling benda itu mulai turun.
+
 ***
 
-Camar itu pesawat laut, besar, lambat, dan jujur. Di bawah perutnya tergantung empat kabel baja, dan di ujung kabel itu sepotong kapal musuh seberat dua puluh gajah, yang meneteskan air dan berayun.
+Camar itu pesawat laut, besar, lambat, dan jujur. Di ujung keempat kabelnya sekarang tergantung sepotong kapal musuh seberat dua puluh gajah, yang meneteskan air dan berayun.
 
 "Cole, kamu mata Karam," kata Zainab. Ia mengatur mereka dengan nada orang yang mengatur tempat duduk di pesta keluarga yang sedang bermusuhan. "Karam, kamu tangan Cole. Bicaralah satu sama lain. Itu perintah."
 
@@ -38,7 +40,7 @@ Di kiri dan kanan tebing naik sampai ke awan. Air terjun setipis benang turun da
 
 Mereka belok. Bebannya mengayun ke luar, hampir mencium batu, dan kembali.
 
-"Bagus," kata Cole kaku. Itu kata yang kelima.
+"Bagus," kata Cole kaku. Itu kata baik yang pertama.
 
 "Di depan, tiga," kata Hana. Terdengar tembakannya sebelum kalimatnya selesai. "Yang tengah bagian saya."
 
@@ -76,7 +78,7 @@ Bayu hampir menjawab. Ia sudah menarik napas. Cole kedengaran seperti orang lain
 
 ***
 
-Pukul tiga pagi di hanggar bawah Meridian. Las berkerlip. Bangkai itu berdiri di tengah-tengah, dikurung pagar besi, dan air laut masih menetes dari lengkungannya. Dua jam itu sudah lewat sejak empat puluh menit yang lalu. Zainab sedang berdiri di koridor atas, tidak melihat apa-apa, dan belum ada yang datang.
+Pukul tiga pagi di hanggar bawah Meridian. Las berkerlip. Bangkai itu berdiri di tengah-tengah, dikurung pagar besi, dan air laut masih menetes dari lengkungannya. Dua jam itu sudah hampir habis. Zainab sedang berdiri di koridor atas, tidak melihat apa-apa, dan belum ada yang datang.
 
 Sekar duduk di lantai dengan dua layar di pangkuannya.
 
@@ -160,6 +162,22 @@ Mereka tidak tidur sesudah itu. Mereka duduk di balik kotak alat, dengan dua gel
 
 "Jadi cuma aku yang lihat," kata Bayu.
 
+Ia memandangi tehnya. Uapnya naik lurus.
+
+"Lain kali bilang," katanya sesudah beberapa lama. Suaranya tidak keras. "Aku pernah bilang begitu. Di atas sayap. Hari pertama."
+
+Sekar tidak pura-pura lupa. "Aku bilang kalau waktunya pas," katanya kecil.
+
+"Dua bulan, Kar."
+
+"Iya."
+
+Bayu menggeser gelasnya ke lantai sebelah sana, menjauh dari gelas Sekar. Di antara kedua gelas itu sekarang ada dua jengkal besi yang dingin. Ia marah. Ia memeriksanya dengan heran; ia jarang punya yang seperti ini, yang tidak lewat sesudah lima detik. Ia marah kepada Sekar yang ada di sini, dan kepada Raka yang tidak ada di mana-mana, dan yang kedua itu tidak adil, dan karena itu yang pertama harus menanggung semuanya. Di koridor atas sepatu Zainab berjalan sampai ke ujung, lalu kembali.
+
+Sekar tidak minta dimaafkan. Ia cuma duduk di situ dengan tangan di antara lutut.
+
+Gelas itu akhirnya digeser kembali. Besi bergaung sedikit di bawahnya.
+
 "Kamu dan Raka. Di detik terakhir."
 
 "Aku melihatnya waktu kecil." Ia memegang gelas itu dengan dua tangan. "Dokter bilang mengigau. Semua bilang mengigau. Aku sudah percaya." Ia mencoba tertawa. "Aku lebih suka waktu itu cuma ada di kaca."
@@ -172,9 +190,9 @@ Ia mengeluarkannya sedikit, di balik telapak tangan. Cahayanya mengisi sela-sela
 
 "Aku dulu punya kelereng yang kayak gitu," kata Bayu. "Kecil. Diambil orang."
 
-"Kita bilang ke yang lain?" tanyanya.
+"Kita bilang ke yang lain?" tanya Sekar.
 
-Bayu memikirkan Cole, *gimana caranya kamu melakukan itu*, suara yang untuk sekejap membuka pintu. Ia akan mengatakannya. Ia sudah belajar apa harganya tidak mengatakan sesuatu. Cuma, kalimatnya apa? *Aku melihat sesuatu yang tidak ada, dan karena itu aku selamat, dan kalian tidak.* Kepada orang yang baru mengucapkan kata kelimanya.
+Bayu memikirkan Cole, *gimana caranya kamu melakukan itu*, suara yang untuk sekejap membuka pintu. Ia akan mengatakannya. Ia sudah belajar apa harganya tidak mengatakan sesuatu. Cuma, kalimatnya apa? *Aku melihat sesuatu yang tidak ada, dan karena itu aku selamat, dan kalian tidak.* Kepada orang yang baru saja mengucapkan *bagus* untuk pertama kali.
 
 "Besok," kata Bayu.
 

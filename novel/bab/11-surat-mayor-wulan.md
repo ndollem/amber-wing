@@ -8,9 +8,9 @@ Mayor Wulan mencoret "kadet". Ia menulis "pilot". Ia mencoret "mengajukan", kare
 
 Di luar, orang mengantre air.
 
-Sudah dua minggu lebih. Pelabuhan nelayan ini dulu punya empat ratus penduduk, dan sekarang punya sembilan ribu. Tenda berjajar sampai ke kaki bukit. Ada dapur umum, ada sekolah yang dibuka di bawah pohon ketapang, ada seorang bapak yang mengatur lalu lintas gerobak dengan senter dan sangat dihormati. Dua ratus tiga anak didiknya ada di tenda nomor tujuh sampai sebelas. Setiap malam ia masih menghitung kaki mereka.
+Sudah dua minggu lebih sejak Meridian menurunkan mereka di sini dan berlayar lagi. Pelabuhan nelayan ini dulu punya empat ratus penduduk, dan sekarang punya sembilan ribu. Tenda berjajar sampai ke kaki bukit. Ada dapur umum, ada sekolah yang dibuka di bawah pohon ketapang, ada seorang bapak yang mengatur lalu lintas gerobak dengan senter dan sangat dihormati. Dua ratus tiga anak didiknya ada di tenda nomor tujuh sampai sebelas. Setiap malam ia masih menghitung kaki mereka.
 
-Di seberang teluk, sejauh satu jam naik perahu, kota itu bercahaya. Kalau malam tidak ada yang perlu menyalakan lampu di sisi yang menghadap ke sana.
+Di seberang teluk, sejauh satu jam naik perahu, ibu kota bercahaya. Kalau malam tidak ada yang perlu menyalakan lampu di sisi yang menghadap ke sana.
 
 Ia mengambil kertas baru.
 
@@ -82,6 +82,12 @@ Jadi Bayu berdiri, memegang pagar beton itu, dan merasa konyol, dan berteriak ke
 
 Suaranya pergi lama sekali.
 
+Togar memungut remah dari celananya dan memakannya. Ia tidak lagi melihat ke gedung itu. Ia melihat ke arah laut, ke utara, ke tempat langit di atas kaki cakrawala sedikit lebih terang daripada seharusnya.
+
+"Kalau yang satu lagi," katanya pelan, "nggak ada perahu ke sana."
+
+Bayu memegang kain di pergelangannya. Ia membuka mulut, dan ada sesuatu yang sangat besar di belakang giginya, dan ia menutupnya lagi. Togar tidak menunggu jawaban. Ia menggeser duduknya sedikit sampai bahu mereka bersentuhan, dan mereka tinggal di situ sampai orang di perahu memanggil.
+
 Di perjalanan pulang, di perahu, ia baru sadar bahwa itu kata-kata pertamanya hari itu yang lebih keras dari bisikan. Togar duduk di haluan. Topi itu kekecilan, tetapi entah bagaimana ia mulai kelihatan pantas.
 
 ***
@@ -110,7 +116,9 @@ Mayor Wulan mengulurkan tangan dan membetulkan kerah Bayu. Satu lipatan. Ia mela
 
 "Siap, Mayor."
 
-Togar memeluknya sampai kakinya terangkat dari papan dermaga. Ia tidak ikut. Ada dua ratus tiga anak di tenda tujuh sampai sebelas, dan mereka sudah terbiasa digendong olehnya, dan ada roti yang harus dibawa tiap hari Kamis. "Aku nanti menyusul," katanya. "Kalau mereka sudah agak besar."
+Ia mengangkut air sampai gelap hari itu. Enam puluh empat jeriken. Ia berjalan dari sumur ke tenda dan dari tenda ke sumur, menyapa orang-orang yang menyapanya, dan tidak bilang apa-apa. Sesudah makan malam ia membilas kedua jerikennya dan menaruhnya kembali di tempat ia menemukannya dulu, dengan pegangan menghadap ke luar, supaya orang berikutnya gampang mengambilnya.
+
+Paginya Togar memeluknya sampai kakinya terangkat dari papan dermaga. Ia tidak ikut. Ada dua ratus tiga anak di tenda tujuh sampai sebelas, dan mereka sudah terbiasa digendong olehnya, dan ada roti yang harus dibawa tiap hari Kamis. "Aku nanti menyusul," katanya. "Kalau mereka sudah agak besar."
 
 Waktu Bayu turun ke perahu, sudah ada sebuah kotak alat di sana. Rodanya empat, satu goyah. Di atasnya duduk seseorang dengan rambut yang mengembang, sedang makan keripik.
 

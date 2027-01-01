@@ -122,11 +122,35 @@ Sunyi.
 
 ***
 
+Mereka berbaris berempat di apron, menurut tinggi badan, di bawah lampu sorot yang baru dinyalakan. Cat kuning masih menetes dari hidung jet Bayu. *Tik.* Tidak ada yang berani menoleh ke arahnya.
+
+Mayor Wulan berjalan dari ujung yang satu ke ujung yang lain, lalu kembali. Ia melakukannya tiga kali sebelum bicara.
+
+"Saya akan bertanya satu kali," katanya. "Ide siapa?"
+
+Togar menarik napas seperti orang yang mau menyelam. Gilang memeriksa langit. Sebelum salah satu dari mereka sampai ke kata pertamanya, Raka sudah maju satu langkah.
+
+"Saya, Mayor."
+
+"Kalian mengambil enam misil latihan tanpa izin. Tiga orang mengejar satu orang di atas laut pada waktu matahari terbenam." Papan catatan itu menepuk pahanya. "Apa yang kamu harapkan, Raka?"
+
+Raka tidak langsung menjawab. Rambutnya masih basah di bekas helm. "Saya mau tahu sesuatu, Mayor," katanya.
+
+"Sudah tahu?"
+
+Matanya bergeser ke ujung barisan, ke topi yang telinganya terkulai itu. "Belum," katanya. "Tambah bingung."
+
+Ada bunyi kecil dari Mayor Wulan, yang pada orang lain mungkin disebut mendengus. Ia menulis. Dua minggu mencuci jet, bertiga; Bayu dibebaskan dari ember. Ia baru akan membubarkan mereka ketika seorang petugas berlari menyeberangi lapangan dan menyerahkan selembar kertas. Mayor Wulan membacanya di bawah lampu. Ia membacanya sekali lagi, lebih pelan, dengan kening yang makin rapat.
+
+"Periksa kesehatan," katanya. "Kalian berempat. Malam ini juga." Ia melipat kertas itu. "Perintah markas. Jangan tanya saya kenapa."
+
+***
+
 Ruang periksa itu putih dan persegi dan jam dindingnya berdetak terlalu keras.
 
 Bayu duduk di tengah-tengah ranjang, kakinya tidak sampai ke lantai. Kabel-kabel kecil ditempelkan ke pelipisnya, diselipkan lewat sela telinga topi, karena topi itu tidak mau ia lepas dan dokter itu sudah menyerah memintanya. Memar di bahunya mulai berdenyut. Di dinding seberang ada cermin, lebar sekali, dari ujung ke ujung. Untuk apa ruang periksa perlu cermin selebar itu? Di dalamnya duduk seorang anak dengan kacamata bundar yang kelihatan seperti tertangkap mencuri mangga.
 
-Mereka semua harus diperiksa, kata Mayor Wulan. Gilang selesai dalam lima menit. Togar empat. Bayu sudah di sini satu jam.
+Gilang selesai dalam lima menit. Togar empat. Bayu sudah di sini satu jam.
 
 "Aneh," kata dokter itu.
 

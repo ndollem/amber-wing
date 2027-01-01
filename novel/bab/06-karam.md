@@ -20,6 +20,14 @@ Bayu memikirkannya. "Saya nggak tahu mau bilang apa," katanya jujur.
 
 Topi penerbangnya digantung di kaki ranjang, menetes-netes, telinganya terkulai. Pagi tadi masih lembap waktu ia memakainya.
 
+Waktu mereka disuruh berkumpul di pinggir lapangan, sebelum barisan dibentuk, Gilang ada di sana. Ia berdiri dua langkah dari Bayu. Untuk pertama kali topinya terpasang lurus, dan tanpa lidah topi di belakang kepalanya ia kelihatan seperti adik seseorang. Seorang petugas berdiri agak terlalu dekat di belakangnya.
+
+"Karam," kata Gilang. Ia memandang ke rumput. "Aku..."
+
+Bayu menunggu. Ia sungguh-sungguh ingin tahu apa sesudah kata itu.
+
+Peluit berbunyi. Gilang tersentak, membuka mulut sekali lagi, lalu petugas itu menyentuh sikunya dan ia pergi ke tempatnya di depan. Petugas yang lain, yang lebih muda, menyodorkan sebuah map merah ke tangan Bayu tanpa berani melihat kacamatanya, dan begitulah ia sampai di barisan yang paling belakang, dengan map di dada, memikirkan satu kata yang tidak ada terusannya.
+
 Di dinding aula, kalau ia menjulurkan leher, papan nilai itu kelihatan lewat pintu yang terbuka. Dua puluh hijau. Satu merah.
 
 "Jangan dilihat terus," bisik Sekar.

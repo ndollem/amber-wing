@@ -18,7 +18,7 @@ Ayahnya mundur satu langkah. Ia memeriksa kerah itu, bahu itu, pita, kancing, li
 
 "Anak pindahan itu. Dia pakai punyamu. Tidak ada bedanya buat dia."
 
-Raka memikirkan malam tanpa bulan itu, tiga minggu lalu. Ia tidak bisa tidur dan berjalan-jalan di belakang hanggar, dan melihat seorang laki-laki keluar dari pintu samping dengan tas alat kecil. Ia mengenali cara berjalannya. Dua langkah di belakang, setengah langkah ke kanan, meskipun tidak ada siapa-siapa di depannya. Ajudan ayahnya. Setengah jam kemudian jet berekor amber itu lepas landas, sendirian, dan empat puluh menit kemudian lampu landasan padam.
+Raka memikirkan malam tanpa bulan itu, tiga minggu lalu. Ia tidak bisa tidur dan berjalan-jalan di belakang hanggar, dan melihat seorang laki-laki keluar dari pintu samping dengan tas alat kecil. Ia mengenali cara berjalannya. Dua langkah di belakang, setengah langkah ke kanan, meskipun tidak ada siapa-siapa di depannya. Ajudan ayahnya. Satu jam kemudian jet berekor amber itu lepas landas, sendirian, dan empat puluh menit kemudian lampu landasan padam.
 
 "Yah," katanya. "Kenapa anak itu dikirim terbang malam ke arah..."
 
@@ -60,6 +60,14 @@ Di belakang mereka sebuah mesin meraung. Jet yang paling ujung itu mulai bergera
 
 Lalu ia berlari. Ia berlari seperti orang yang mengejar bus, kemudian seperti orang yang mengejar anaknya. Topinya lepas. Ia berteriak. Togar melihat mulutnya terbuka, melihat urat di lehernya, dan tidak bisa mendengar satu kata pun.
 
+Di garis kuning dua petugas menahan Gilang dengan lengan terentang. Jet itu sudah di landasan. Gilang kembali terengah-engah, mukanya belang merah putih, dan mencengkeram lengan baju Togar dengan dua tangan.
+
+"Sepuluh detik," katanya. "Cuma sepuluh detik, Gar, terus nyala sendiri. Dia Raka. Dia pasti bisa." Ia menjilat bibirnya. "Jangan bilang di radio. Jangan. Semua petinggi dengar, ayahnya dengar. Aku yang ke menara. Aku lari ke menara, aku bilang ke Mayor langsung, biar dia disuruh turun baik-baik. Kamu terbang saja. Kamu di sebelahnya, ya? Jaga dia."
+
+Lalu ia berlari lagi, ke arah yang lain.
+
+Togar berdiri sendirian di tengah hanggar. Seseorang memanggil nomornya. Ia naik ke jetnya karena tadi ia disuruh naik, dan baru sadar di atas bahwa kertas itu masih ada di kepalannya.
+
 ***
 
 Gunung itu tidak punya puncak hari ini.
@@ -70,7 +78,7 @@ Ia berdiri di tengah laut, hitam dan sangat tua, dan sepertiga bagian atasnya su
 
 "Siap, Mayor!"
 
-Suara Raka yang paling mantap. Suara Togar tidak ada. Bayu menoleh. Jet berekor biru itu ada di sebelah kirinya, agak goyang. Yang kuning malah belum naik. Gilang sakit perut, kata menara.
+Suara Raka yang paling mantap. Suara Togar tidak ada. Bayu menoleh. Jet berekor biru itu terbang rapat sekali dengan ekor jingga, lebih rapat daripada yang diajarkan, seperti orang yang mau menarik lengan temannya dan tidak berani. Di radio terdengar *klik*, seseorang menekan tombol bicara; napas; lalu *klik*, dilepas. Itu terjadi dua kali. Yang kuning malah belum naik. Gilang sakit perut, kata menara.
 
 Gerbang pertama. Mereka melewatinya seperti jari-jari satu tangan. Selama empat belas minggu Bayu belajar terbang sendirian, dan belum pernah ia merasakan ini: ada sayap di kiri dan kanan, jaraknya tetap, dan kalau yang satu miring yang lain sudah tahu. Ia menikmatinya dengan malu-malu.
 

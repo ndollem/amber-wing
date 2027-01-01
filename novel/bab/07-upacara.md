@@ -16,7 +16,7 @@ Lapangan itu pecah.
 
 Orang berlari ke segala arah. Rantang terguling. Seorang kakek dengan jas lengkap tetap berdiri tegak memberi hormat kepada bendera, karena tidak ada yang menyuruhnya berhenti. Topi-topi upacara berserakan di rumput dan diinjak.
 
-Bayu tidak bergerak. Di tangannya ada sebuah map merah. Seorang petugas menyodorkannya pagi tadi sebelum upacara, dengan menyesal, dan ia memegangnya sejak itu karena tidak tahu harus menaruhnya di mana. Di sampulnya ada satu kata, dicetak besar. GUGUR.
+Bayu tidak bergerak. Map merah itu masih di tangannya. Ia memegangnya sejak pagi karena tidak tahu harus menaruhnya di mana. Di sampulnya ada satu kata, dicetak besar. GUGUR.
 
 Mayor Wulan lewat berlari. Ia berhenti. Ia kembali dua langkah.
 
@@ -40,7 +40,33 @@ Bayu tidak punya waktu untuk memikirkannya. Ia baru ingat lagi berbulan-bulan ke
 
 ***
 
-Ibu kota muncul menjelang malam, dari kabut jingga.
+Mereka berangkat paling akhir, karena menunggu dia.
+
+Jet-jet lain sudah pergi berpasangan, satu sesudah yang lain, dengan seragam upacara masih melekat di badan pilotnya. Di landasan tinggal empat ekor yang berderet: merah, kuning, biru, dan yang jingga, yang kemarin dipakai Raka jatuh dan yang semalaman dikeringkan Sekar dengan pengering rambut. Gilang mencari-cari sesuatu di kepalanya dengan satu tangan dan helm di tangan yang lain. Togar mengulurkan telapaknya tanpa ditanya. Topi itu pindah ke sana, seperti sudah ratusan kali, dan mereka naik.
+
+Sesudah itu laut, selama hampir tiga jam.
+
+Mula-mula tidak ada yang bicara. Lalu, karena tidak ada apa-apa di luar selain air yang kosong dan langit yang kosong, dan karena kapal itu sudah begitu jauh di depan sehingga orang bisa mulai mengira bahwa tadi mereka salah lihat, Gilang berdeham.
+
+"Aku mau tanya," katanya. "Kalau upacaranya bubar sebelum kita lempar topi, itu sah, nggak, lulusnya?"
+
+"Sah," kata Raka.
+
+"Kalau sidangnya belum mulai?"
+
+Raka berpikir. "Sah juga. Sementara."
+
+"Aku lulusan sementara," kata Gilang. Ia mencobanya beberapa kali dengan nada yang berbeda. "Ibu pasti tetap bangga. Ibu itu bangga waktu aku lulus TK. Ada fotonya di ruang tamu. Gede."
+
+Togar tertawa. Kemudian Raka, sedikit. Bayu mendengar tawa ketiga dan baru sesudahnya menyadari tawa siapa itu. Selama beberapa menit, di atas laut yang tembaga, mereka berempat terbang berjajar seperti empat orang yang pulang dari sesuatu yang menyenangkan.
+
+*Aku,* kata Gilang tadi pagi, lalu peluit. Jet kuning itu ada di sebelah kanan, goyang sedikit, pamer seperti biasa. *Nanti,* pikir Bayu. Nanti di bawah ada waktu.
+
+Di kaki langit muncul kabut.
+
+***
+
+Ibu kota keluar dari kabut jingga itu menjelang malam.
 
 Bayu belum pernah ke sana. Ia melihatnya untuk pertama kali dari ketinggian dua ribu kaki: ratusan menara kaca yang semuanya sedang memantulkan matahari, jembatan-jembatan layang bertumpuk tiga, lampu-lampu yang sudah mulai dinyalakan orang. Kelihatannya biasa saja. Bahkan macet.
 
@@ -76,7 +102,11 @@ Siaran itu tidak terputus dengan bunyi apa-apa. Ia berhenti saja, seperti orang 
 
 Mereka terbang. Muara sudah kelihatan. Di tempat pangkalan itu seharusnya berada ada sesuatu yang bercahaya, rata, seluas danau. Ekor-ekor jet dari skuadron Kupang dan Madiun mencuat dari sana, berbaris rapi, keemasan.
 
-Tidak ada yang mengatakan apa-apa tentang itu. Raka membelokkan mereka ke utara.
+Togar mulai menghitungnya. Ia menghitung dengan bersuara, seperti menghitung anak ayam. *Sebelas, dua belas.* Lalu ia sampai di sebuah ekor dengan strip putih, ekor yang tadi pagi masih parkir di sebelah jetnya sendiri, dan berhenti.
+
+"Terus kita ke mana?" tanyanya sesudah beberapa lama.
+
+Raka tidak segera menjawab. Tidak ada orang dewasa di saluran itu. "Utara," katanya. "Ke laut. Kita keluar dulu dari sini."
 
 "Itu apartemen ibuku," kata Gilang.
 
@@ -160,7 +190,7 @@ Cincin itu sebesar kamar. Sebesar tempat tidur.
 
 *Lihat Ibu saja.*
 
-Kalau ia diam, ia tahu apa yang akan terjadi. Ia baru saja melihatnya, di balkon. Waktu itu tidak ada yang mengajarinya bahwa ada hal lain yang bisa dilakukan. Sekarang ada radio bengkel, dan tiga ekor jet, dan seseorang yang duduk di saluran yang biasa dan tidak akan ke mana-mana.
+Kalau ia diam, ia tahu apa yang akan terjadi. Ia baru saja melihatnya, di balkon. Waktu itu tidak ada yang mengajarinya bahwa ada hal lain yang bisa dilakukan. Sekarang ada radio bengkel, dan dua jet di depannya, dan seseorang yang duduk di saluran yang biasa dan tidak akan ke mana-mana.
 
 Cincin itu menyentuh ujung sayapnya.
 
@@ -188,7 +218,7 @@ Jalan keluar itu sebuah celah di antara dua menara kembar. Di ujungnya kelihatan
 
 Raka masuk. Raka lewat.
 
-"Gedungnya menutup!" Sayap Togar menggores sesuatu; serpihan berkilauan terbang ke belakang. Napasnya seperti orang tenggelam. "Celahnya makin sempit! Aku nggak muat, aku nggak muat!"
+"Gedungnya menutup!" Sesuatu menyambar punggung jet merah itu dan tiang antenanya terlempar ke belakang. Sayap Togar menggores dinding; serpihan berkilauan terbang ke belakang. Napasnya seperti orang tenggelam. "Celahnya makin sempit! Aku nggak muat, aku nggak muat!"
 
 "Muat, Gar." Bayu mendahuluinya. Ia menyalakan lampu ekornya. Merah, berkedip. Ia mendengar suaranya sendiri dan mengenalinya, suara kemarin, suara di dalam abu. "Lihat lampu ekorku saja. Jangan lihat dindingnya. Ikuti. Miring kiri sedikit. Ya. Begitu."
 
@@ -206,7 +236,7 @@ Tiga jet terbang ke utara di atas air yang hitam, dan di tempat yang keempat ada
 
 Di belakang mereka kota itu menyala. Semuanya. Menara-menara, jembatan-jembatan, sebuah bianglala. Ia berdiri di tepi laut seperti lentera yang besar sekali, dan cahayanya lembut dan hangat dan sampai jauh ke air. Ia indah. Bayu tahu dua orang yang lain juga melihatnya, dan tidak ada yang berani mengatakannya.
 
-"Kita bilang apa ke yang lain?" kata Togar. Ia bicara kepada tempat kosong di sebelah kanannya. "Dia tadi masih ngajak bercanda... Topinya ketinggalan di jetku. Dia pinjam tempat waktu mau pakai helm. Topinya masih di sini."
+"Kita bilang apa ke yang lain?" kata Togar. Ia bicara kepada tempat kosong di sebelah kanannya. "Dia tadi masih ngajak bercanda... Topinya ketinggalan di jetku. Tadi dia titip waktu mau pakai helm. Topinya masih di sini."
 
 Raka mematikan kamera kokpitnya. Gambarnya di panel Bayu menjadi hitam. Ia lupa mematikan suaranya, jadi mereka bertiga terbang cukup lama dengan bunyi itu: seseorang yang berusaha sekuat tenaga supaya napasnya tidak terdengar.
 

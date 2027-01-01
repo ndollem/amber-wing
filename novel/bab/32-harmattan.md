@@ -68,7 +68,7 @@ Jadi ia diam, dan diamnya itu jawaban juga. Ia mendengar napas perempuan itu ber
 
 Suara ketiga. Kecil. Di dekat kaki langit, dari balik bukit jelaga, sebuah jet biru dan putih terbang perlahan ke arah mereka, dengan roda diturunkan seperti orang yang datang dengan tangan terangkat.
 
-"Ada kesalahan," kata Hana Mori, "dalam laporan saya."
+"Ada kesalahan," kata Hana Kurose, "dalam laporan saya."
 
 ***
 

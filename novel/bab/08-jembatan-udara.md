@@ -1,5 +1,9 @@
 # 8. Jembatan Udara
 
+Berjam-jam mereka terbang melingkar di atas laut, jauh dari pantai, karena tidak ada yang tahu pantai mana yang masih pantai.
+
+Mereka mengisi bahan bakar di sebuah lapangan perintis yang penjaganya tidak bertanya apa-apa; ia hanya melihat ke jet yang tiga itu, lalu ke arah datangnya, lalu mengambil selang. Menjelang tengah malam radio Raka menangkap suara Mayor Wulan. Ia kedengaran seperti orang yang membaca dari dasar sumur. Ia tidak menanyakan siapa yang tidak ada; ia menyebut keempat nama itu, satu per satu, dan pada nama yang ketiga tidak ada yang menjawab, dan ia menunggu, dan kemudian membacakan koordinat. Sebuah desa di kaki Bromo. Ada orang yang harus diangkut keluar dari sana sebelum siang.
+
 Jalan desa itu lebarnya pas untuk dua truk sapi. Malam itu orang-orang mencabuti patok-patok pagarnya, menebang dua pohon pisang, menaruh lampu minyak di kedua tepinya, dan menyebutnya landasan.
 
 Ketika Bayu mendarat di situ, jam dua pagi, lampu-lampu itu bergoyang dan tak satu pun padam. Seorang bapak bersarung berlari ke arahnya dengan senter dan menyuruhnya parkir di sebelah balai desa. Ia melakukannya dengan isyarat tangan yang sangat profesional. Belakangan ketahuan bahwa ia biasa mengatur parkir pasar malam.
@@ -18,7 +22,7 @@ Bayu melihat helm itu. Masih ada tempat kosong di sebelahnya, cukup untuk satu o
 
 Bayu mengambil gelas itu dari tangannya. Ia menggantinya dengan gelasnya sendiri, yang masih panas.
 
-Ada hal-hal yang sebetulnya sudah ia susun di udara, selama dua jam di atas laut yang gelap itu. Sekarang semuanya kedengaran seperti kartu ucapan. Yang tersisa hanya apa yang ia lihat.
+Ada hal-hal yang sebetulnya sudah ia susun di udara, selama berjam-jam di atas laut yang gelap itu. Sekarang semuanya kedengaran seperti kartu ucapan. Yang tersisa hanya apa yang ia lihat.
 
 "Tadi malam dia sempat ketemu ibunya, Ka," katanya. "Beliau melambai. Pakai tangan kanan, begini. Jinjit. Aku lihat sendiri."
 
@@ -32,7 +36,7 @@ Sekar turun dari tangga, mundur, menyeret kotak alat yang lebih besar dari badan
 
 "Kamu bilang saluran yang biasa," katanya. "Aku duduk di saluran itu enam jam. Enam jam cuma kresek."
 
-"Radioku kena di celah gedung itu," kata Bayu. "Maaf."
+"Yang jarak jauh mati semua sejak kami keluar dari kota," kata Bayu. "Punya Raka saja antenanya tinggal separuh. Maaf."
 
 Sekar melihat helm kuning itu. Ia melihat Raka. Ia melihat ke jalan, menghitung jet: satu, dua, tiga. Bayu melihat hitungannya sampai.
 
@@ -49,6 +53,10 @@ Suara itu datang dari pintu pesawat. Seorang perempuan berdiri di sana, lebar da
 Anak perempuan berstoples itu sampai di depan pintu. Kapten Laras menyentuh kepalanya. Kemudian, setelah menimbang, ia mengetuk tutup stoples itu dengan satu jari.
 
 "Seratus tiga puluh," katanya. "Seratus tiga puluh satu."
+
+Waktu sembilan kepala yang terakhir sudah dihitung dan pintu-pintu ditutup, ia turun lagi dan berjalan ke arah tiga jet itu dengan pisang rebus di tangan. Ia memakainya untuk menunjuk.
+
+"Jalan ke pantai utara sudah emas," katanya. "Di atas sana mereka, mondar-mandir. Jadi kita lewat dalam." Pisang itu naik menyusuri dinding hitam di belakang desa, lalu menukik di baliknya. "Masuk celah kawah itu, menyeberangi pasir, keluar di sisi selatan, terus ke laut. Dua puluh menit. Saya sudah pernah, waktu mengangkut sayur." Ia menggigit ujung petunjuk jalannya. "Waktu itu tidak ada yang menembak."
 
 ***
 
@@ -78,7 +86,9 @@ Ia tidak tahu kenapa ia menahan napas.
 
 Suara hilang. Cincin. Kali ini ia sudah siap; ia menunggu sampai garis itu menyentuh ujung sayapnya, dan berguling. *Penanda di kaca depan,* katanya kepada dirinya sendiri. *Sistem baru.* Padahal waktu ia menengok ke samping, ke luar kaca, cincin itu ada di sana juga.
 
-Gelombang kedua ada tujuh.
+Ketiganya habis. Mereka baru sempat mengatur napas waktu celah di sebelah timur memuntahkan enam lagi, berderet, dan Raka berteriak *naik*, dan Togar berteriak bahwa ia sudah naik. Mereka mengusirnya satu demi satu di antara asap. Bayu tidak menghitung yang jatuh. Ia menghitung pesawat yang gendut. Tiga. Masih tiga.
+
+Gelombang yang ketiga ada tujuh.
 
 "Lho," kata Kapten Laras. Ia berhenti bersenandung. "Lho... mereka melewati saya begitu saja."
 
