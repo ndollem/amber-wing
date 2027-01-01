@@ -194,6 +194,8 @@ Ada tiga kapal yang berhenti di tepi pulau terakhir. Mereka bisa sampai ke titik
 
 Mereka diam di sana sampai fajar, menghadap ke arahnya, seperti orang-orang yang duduk di luar kamar.
 
+![Lembar 4: Walet](../teknis/hasil/walet.png)
+
 <!-- navigasi -->
 
 ---

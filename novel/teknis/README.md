@@ -1,6 +1,6 @@
 # Lembar teknis untuk novel
 
-Lembar kerja bengkel untuk edisi cetak: pesawat dan mekanisme, digambar dengan kode dari model 3D game. Gaya ini dipilih Agus pada 1 Januari 2027 supaya buku dan game cocok. Nomor lembar mengikuti urutan bab. `pipit-potongan.png` dari CX tidak dipakai.
+Lembar kerja bengkel untuk edisi cetak: pesawat dan mekanisme, digambar dengan kode dari model 3D game. Gaya ini dipilih Agus pada 1 Januari 2027 supaya buku dan game cocok. Nomor lembar mengikuti urutan bab. `pipit-potongan.png` dari CX tidak dipakai. Semua lembar sudah terpasang di babnya.
 
 | Lembar | Bab | Berkas di `hasil/` (.pdf, .svg, .png) |
 |---|---|---|
@@ -15,8 +15,8 @@ Lembar kerja bengkel untuk edisi cetak: pesawat dan mekanisme, digambar dengan k
 | 9. Mesin Damar | akhir bab 18 | `mesin-damar` |
 | 10. Kapal Cermin | akhir bab 20 | `cermin` |
 | 11. Rajawali Damar | akhir bab 24 | `rajawali-damar` |
-| 12. Camar kutub | akhir bab 25 | `camar-kutub` |
-| 13. Amber Wing | akhir bab 27 | `amber-wing` |
+| 12. Camar Kutub | akhir bab 25 | `camar-kutub` |
+| 13. Amber Wing | bab 27, sebelum apel di geladak | `amber-wing` |
 | 14. KM Teratai | akhir bab 31 | `teratai` |
 | 15. Payung | akhir bab 35 | `payung` |
 
@@ -52,3 +52,4 @@ Dua halaman bersebelahan, 2 x (14 x 20 cm), lebihan potong 3 mm. Semua vektor, h
 - **Bab 25:** inti tua disebut sebesar kelapa. Di game, garis tengahnya sekitar 3 m. Novel yang dipakai, karena inti itu harus muat di belakang kursi (bab 27, 31, 36). Lembar 12 hanya menggambar cakarnya, dan di lembar 13 intinya digambar sebesar kelapa. Badan amber besar di punggung, yang di game adalah inti tua, di lembar itu dinamai penyalur cahaya.
 - Bab 14 sudah disesuaikan: pelat toska di tepi belakang sayap.
 - Bab 18 sudah disesuaikan: intinya sepanjang mobil, dan kelopaknya disebut sekali.
+- Bab 35 sudah disesuaikan: dua pendorong di punggung jet Cole, bukan satu di perutnya. Jet Cole biru laut di bab 12, 33, 35, dan 38.

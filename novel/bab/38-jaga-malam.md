@@ -50,7 +50,7 @@ Pipit tidak punya mesin. Pipit umurnya lebih dari seratus tahun. Ia terangkat da
 
 Langit itu menutup di bawah mereka seperti air.
 
-Di atasnya sunyi dan hitam dan matahari. Bayu tidak berani melihat ke arah itu. Ia melihat ke atas. Keempat rusuk itu melengkung dari tepi dunia dan bertemu di satu tempat, dan di tempat itu, di dalam selubung cahaya yang tipis, ada sebuah jet merah berkepala banteng dengan kokpit yang retak di sudut kirinya. Seseorang ada di dalamnya. Ia duduk miring, seperti orang yang mencoba mencari posisi enak di kursi bioskop. Topi rajutnya menutupi satu alis. Mulutnya bergerak. Ia sedang mengarang lagu, kelihatannya. Pipinya basah.
+Di atasnya sunyi dan hitam dan matahari. Bayu tidak berani melihat ke arah itu. Ia melihat ke atas. Keempat rusuk itu melengkung dari tepi dunia dan bertemu di satu tempat, dan di tempat itu, di dalam selubung cahaya yang tipis, ada sebuah jet biru laut berkepala banteng dengan kokpit yang retak di sudut kirinya. Seseorang ada di dalamnya. Ia duduk miring, seperti orang yang mencoba mencari posisi enak di kursi bioskop. Topi rajutnya menutupi satu alis. Mulutnya bergerak. Ia sedang mengarang lagu, kelihatannya. Pipinya basah.
 
 Ia melihat ada yang datang.
 

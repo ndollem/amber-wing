@@ -204,6 +204,8 @@ Sekar melihat gambar itu sekali lagi. Ia melipatnya, lalu melipatnya lagi, lalu 
 
 "Ka," katanya. "Kenapa cuma dia?"
 
+![Lembar 3: Angkut Kapten Laras](../teknis/hasil/angkut.png)
+
 <!-- navigasi -->
 
 ---

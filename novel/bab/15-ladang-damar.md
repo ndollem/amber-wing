@@ -166,6 +166,8 @@ Langkah itu pergi. Ia berdiri di dalam gelap.
 
 Dua puluh lima tahun ia hidup tanpa satu kali pun berbohong. Ia selalu mengira, kalau hari itu datang, rasanya akan seperti jatuh. Ternyata rasanya seperti menutup pintu kamar dengan sangat pelan supaya gagangnya tidak berbunyi.
 
+![Lembar 7: Rajawali](../teknis/hasil/rajawali.png)
+
 <!-- navigasi -->
 
 ---

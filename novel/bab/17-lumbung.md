@@ -196,6 +196,8 @@ Ia kembali ke api dan duduk di sebelah Bayu. Bayu menggeser kakinya supaya ada t
 
 Malam itu ia tidak menceritakannya kepada siapa pun.
 
+![Lembar 8: Lumbung](../teknis/hasil/lumbung.png)
+
 <!-- navigasi -->
 
 ---

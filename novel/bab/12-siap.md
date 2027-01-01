@@ -20,7 +20,7 @@ Angin di geladak itu membawa bau garam dan solar. Bayu berdiri di sana dengan sa
 
 Di depan mereka ada lima jet.
 
-Tidak ada dua yang sama. Yang satu merah tua, tampan, dengan hidung bergambar kepala banteng bertanduk panjang. Yang satu gendut dan oranye, dengan kompor kecil diikat di belakang kursi. Yang satu putih bergaris biru, bersih seperti ruang operasi. Yang satu cokelat pasir dengan bekas tembakan yang tidak dicat ulang. Dan di ujung ada sebuah Alap berekor jingga, yang dikenalnya. Di lambung masing-masing, di bawah kokpit, ada lukisan sebuah lampu. Bentuknya tidak seragam; kelihatannya mereka melukisnya sendiri-sendiri. Warnanya seragam.
+Tidak ada dua yang sama. Yang satu biru laut, tampan, dengan hidung bergambar kepala banteng bertanduk panjang. Yang satu gendut dan oranye, dengan kompor kecil diikat di belakang kursi. Yang satu putih bergaris biru, bersih seperti ruang operasi. Yang satu cokelat pasir dengan bekas tembakan yang tidak dicat ulang. Dan di ujung ada sebuah Alap berekor jingga, yang dikenalnya. Di lambung masing-masing, di bawah kokpit, ada lukisan sebuah lampu. Bentuknya tidak seragam; kelihatannya mereka melukisnya sendiri-sendiri. Warnanya seragam.
 
 "Siapa yang melukis di jetmu?" bisik Sekar.
 

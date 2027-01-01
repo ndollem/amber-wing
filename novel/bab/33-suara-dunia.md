@@ -128,7 +128,7 @@ Ia memutar mikrofon itu ke arah pengeras suara, ke arah jet putih itu.
 
 Mereka semua diam untuknya.
 
-Bayu terbang melingkar. Di bawahnya danau itu biru. Jet-jet kelabu, jet cokelat pasir, biru, merah. Semuanya melambat. Di telinganya ada desis yang luas sekali, dan ia sadar bahwa itu bunyi orang. Itu bunyi semua orang, bernapas di dekat radio.
+Bayu terbang melingkar. Di bawahnya danau itu biru. Jet-jet kelabu, jet cokelat pasir, jet putih, jet berkepala banteng. Semuanya melambat. Di telinganya ada desis yang luas sekali, dan ia sadar bahwa itu bunyi orang. Itu bunyi semua orang, bernapas di dekat radio.
 
 Ia pernah harus memperkenalkan diri di depan kelas baru, empat kali, dan setiap kali suaranya hilang.
 

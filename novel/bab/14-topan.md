@@ -140,6 +140,8 @@ Pintu itu tidak terbuka.
 
 Tetapi sesudah beberapa waktu, di celah bawahnya, menyala segaris cahaya lampu.
 
+![Lembar 6: Alap Mk II](../teknis/hasil/alap-mk2.png)
+
 <!-- navigasi -->
 
 ---

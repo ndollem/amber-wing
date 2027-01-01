@@ -140,6 +140,8 @@ Empat belas tahun. Penjual kaset di Watukelir. Guru musik. Penyiar yang sabar. L
 
 Di bawah telapak tangannya, logam itu berdenyut seperti punggung orang yang sedang tidur.
 
+![Lembar 9: Mesin Damar](../teknis/hasil/mesin-damar.png)
+
 <!-- navigasi -->
 
 ---
