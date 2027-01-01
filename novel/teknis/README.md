@@ -49,6 +49,6 @@ Dua halaman bersebelahan, 2 x (14 x 20 cm), lebihan potong 3 mm. Semua vektor, h
 - **Payung:** bola bumi dan garis pantai digambar dengan tangan. Tinggi puncaknya tidak menurut skala.
 
 ## Yang belum cocok dengan novel
-- **Bab 14:** pelat toska disebut di tepi depan sayap. Di game, pelatnya di tepi belakang dan di pangkal. Lembar 6 mengikuti game.
-- **Bab 25:** inti tua disebut sebesar kelapa. Di game, garis tengahnya sekitar 3 m. Lembar 12 hanya menggambar cakarnya.
+- **Bab 25:** inti tua disebut sebesar kelapa. Di game, garis tengahnya sekitar 3 m. Novel yang dipakai, karena inti itu harus muat di belakang kursi (bab 27, 31, 36). Lembar 12 hanya menggambar cakarnya, dan di lembar 13 intinya digambar sebesar kelapa. Badan amber besar di punggung, yang di game adalah inti tua, di lembar itu dinamai penyalur cahaya.
+- Bab 14 sudah disesuaikan: pelat toska di tepi belakang sayap.
 - Bab 18 sudah disesuaikan: intinya sepanjang mobil, dan kelopaknya disebut sekali.
