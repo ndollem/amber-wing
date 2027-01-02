@@ -8,7 +8,7 @@ Agus: "banyak sekali kondisi tidak proporsional dan tidak konsistem denagn bentu
 | 2 Awan abu | Pertahankan | Bentuk Alap dari belakang cocok dengan model game: dua mesin bulat, dua sirip, sayap dan sayap ekor | |
 | 3 Balkon | Ulang, rancangan dari cutscene selesai | Kokpit seperti bak mandi, Gilang berbaring dan menjangkau dari dalamnya, badan jet bukan Alap, helmnya polos padahal bergaris merah berkaca bening | 2.1-tengah `halaman-mendekat`, panel besar bawah, dan `halaman-puncak`, panel besar |
 | 4 Laguna | Pertahankan | Kepala lonjong, tubuh kaca, cahaya dada cocok. Catatan: Penjaga berdiri dengan kaki bersilang dan anak meringkuk; di cutscene Penjaga berlutut dan anak merentangkan tangan | 2.3-tengah `halaman-desa-gabungan`, panel kiri bawah, kalau ingin diulang |
-| 5 Menoleh | Ulang | Panel instrumen di dinding samping, dua batang di belakang kepala, badan Alap seperti kotak | 2.1-tengah `halaman-berangkat`, panel pertama (kokpit dari belakang bahu) |
+| 5 Menoleh | Ulang, rancangan dari cutscene selesai | Panel instrumen di dinding samping, dua batang di belakang kepala, badan Alap seperti kotak | 2.1-tengah `halaman-berangkat`, panel pertama (kokpit dari belakang bahu) |
 | 6 Jalan layang | Pertahankan | Bayu, Togar, dan kain merah di tangan kiri cocok | |
 | 7 Lumbung | Pertahankan | Piringan, perut berlubang, dan tiang patah cocok; jet hanya siluet | |
 | 8 Cermin | Ulang, rancangan selesai | Baju, helm, sarung tangan Raka tidak ikut lembar; kubah seharusnya madu; badan di luar kursi | 4.3 `halaman-dekat-1-gabungan`, panel kelima |
@@ -37,3 +37,10 @@ Jumlah: 7 dipertahankan, 3 dirapikan tanpa CX, 5 diulang.
 - `manga/novel/tata-letak/plat-03-cutscene.png`: ibu, pagar, pot, dan damar di kaki dari 2.1-tengah `halaman-mendekat`; kepala dan helm Gilang dari `halaman-puncak`; gedung dan ombak dari gambar CX yang lama; jet dari model `alap` dengan kokpit lengkap, berguling 35 derajat ke arah ibu. Dua sirip berujung kuning, mulut udara berbilah lurus.
 - Putaran ketiga: gulingan jet 35 derajat dan dilihat dari depan samping, jadi kubahnya satu gelembung. Gilang duduk tegak di bawahnya (sebelumnya tampak berbaring di lubang panjang), kepala dari `halaman-puncak`, telapak kiri dari `halaman-reaksi`, di samping tangan ibunya. Damar menelan mulut udara bawah dan sayap dekat.
 - Prompt: `manga/novel/plat-03-balkon-v5-prompt.txt`, empat acuan. Belum masuk antrean.
+
+## Gambar 5 dari jet asli dan panel cutscene
+
+- `manga/novel/tata-letak/plat-05-cutscene.png`: jet dan kokpit dari model `alap`, kamera di samping kiri kokpit; topi, kerah, jaket, dan pita lengan Bayu dari 2.4 `halaman-pinjaman-gabungan` (tampak belakang); armada, asap, laut, dan feri dari gambar CX yang lama; jet Raka dari model `alap` dengan ujung sirip merah.
+- Bayu duduk: pinggul dan kaki ke arah panel instrumen, dada berputar sekitar 80 derajat ke kanan, kepala lebih jauh lagi. Rancangan pertama dari depan ditolak sendiri, karena badannya jadi terpuntir hampir 150 derajat.
+- Tangan kiri berbalut kain merah di tuas, tanpa spion, panel instrumen di depan pilot. Ujung sirip jet Bayu jingga amber.
+- Prompt: `manga/novel/plat-05-menoleh-v2-prompt.txt`, lima acuan. Belum masuk antrean.

@@ -53,3 +53,12 @@ PANEL=<folder berisi mendekat.png, puncak.png, reaksi.png, v4.png> python3 balko
 ```
 
 `mendekat.png`, `puncak.png`, dan `reaksi.png` = `manga/fase-2/2.1-tengah/halaman-*.png`, `v4.png` = `manga/novel/plat-03-balkon-v4-versi-1.png`, semuanya dari codex/manga.
+
+Gambar 5 (`pinjaman.png` = `manga/fase-2/2.4/halaman-pinjaman-gabungan.png`, `v5.png` = `manga/novel/plat-05-menoleh.png`):
+
+```
+python3 menoleh_asli.py 2048 40 bm
+PANEL=<folder> python3 menoleh_susun.py bm <repo>/manga/novel/tata-letak/plat-05-cutscene.png
+```
+
+`BADAN=1 python3 menoleh_asli.py 360 5 uji` menampilkan boneka lengkapnya, untuk memeriksa pose dan sudut kamera dengan cepat.

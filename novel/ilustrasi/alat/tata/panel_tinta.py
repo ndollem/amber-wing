@@ -3,6 +3,9 @@ from jet_tempel import *
 from PIL import ImageDraw
 WARNA=[((14,28,58),(38,24,36)),((30,22,44),(38,24,36)),((72,52,96),(83,56,80)),((112,84,128),(118,84,104)),((178,130,150),(168,126,124)),((192,82,92),(160,60,56)),((88,36,62),(88,38,52)),((250,150,72),(226,140,70)),((190,92,54),(172,90,50)),((240,166,36),(222,140,48)),((172,86,20),(160,84,40)),((246,196,62),(232,156,62)),((255,232,110),(244,190,104)),((255,250,190),(250,222,168)),((250,236,214),(250,226,184)),((120,62,44),(104,52,44))]
 ASAL_=np.array([w[0] for w in WARNA],float);KE_=np.array([w[1] for w in WARNA],float)
+def tambah_warna(*w):
+    """pasangan (warna panel, warna tinta) tambahan untuk satu gambar"""
+    global ASAL_,KE_;WARNA.extend(w);ASAL_=np.array([q[0] for q in WARNA],float);KE_=np.array([q[1] for q in WARNA],float)
 def topeng(ukuran,titik):q=Image.new('L',ukuran,0);[ImageDraw.Draw(q).polygon([tuple(p) for p in t],fill=255) for t in titik];return np.asarray(q)>0
 def ambil_panel(berkas):return np.asarray(Image.open(berkas).convert('RGB')).astype(float)
 def tempel_panel(src,m,T,ukuran,halus=.75,med=0,gelapkan=None):

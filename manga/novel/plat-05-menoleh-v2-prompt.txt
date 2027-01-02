@@ -1,0 +1,33 @@
+Novel Amber Wing, gambar 5 (BAB 10, Bayu menoleh ke Raka), CARA BARU: jet asli dari game, Bayu dari panel cutscene 2.4. BELUM MASUK ANTREAN: menunggu persetujuan Agus.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/novel/plat-05-menoleh-v2.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Semua berkas plat-05 yang lama dibiarkan.
+UKURAN: tegak 2:3, mutu tertinggi, paling kecil 1024x1536.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+1. manga/novel/tata-letak/plat-05-cutscene.png : GAMBARNYA. Kamera, letak, ukuran, bentuk jet, dan pose SUDAH BENAR dan MENGIKAT. Tugasmu hanya menggambarnya dengan halus.
+2. manga/novel/acuan-gabungan/05-bayu-belakang.png : BAYU dari belakang, dari panel cutscene yang sudah disetujui: topi, kerah, jaket, pita lengan. Orang di tepi kirinya TIDAK ikut.
+3. manga/novel/cover-v3-retro.png : GAYA: cetak saring, tinta, butir kertas. Isinya tidak dipakai.
+4. manga/desain/bayu.png : BAYU, lembar desainnya.
+5. manga/novel/tata-letak/alap-gilang.png : bentuk jet ALAP dari tiga arah. Ujung siripnya di sini JINGGA AMBER, bukan kuning.
+
+PROMPT GAMBAR:
+"""
+Redraw image 1 as a finished screen-printed poster in the style of image 3: the same flat inks (near-black plum, dull violet, deep sea green, tea amber, cream, dull red), soft paper grain, clean confident edges. Change ONLY the finish. Keep everything else of image 1 exactly: the camera beside the cockpit, the tilted horizon, the outline and place of the jet, the size and place of Bayu, the far small jet, the wall of hulls, the smoke, the ferry.
+
+KEEP THESE EXACTLY
+- BAYU SITS in the seat, strapped in by a dark red lap belt. His hips and legs point to the lower left, toward the instrument panel. From the waist up he has turned to his right, and his head turns further, away from us, to the small jet far behind. So we see the back of his cap and the back of his left shoulder. Hips, back, shoulders, neck and head are one continuous line, the neck goes into the collar. NO face, no eyes, no cheek.
+- HIS CAP from image 2: patched brown leather flying cap, the strap of the goggles around it, hanging ear flaps, a little dark hair at the neck. HIS JACKET from image 2: violet with an amber edge on the collar, brown belt, one amber band around the LEFT upper arm.
+- HIS LEFT ARM is one connected arm in one sleeve: shoulder, upper arm with the amber band, bent elbow, forearm, wrist. The LEFT hand closes around the grip of the control stick in front of him, a torn piece of red cloth wound around palm and wrist, its ends hanging. The shaft of the stick goes down from the fist to the floor. His right arm is hidden behind his body.
+- THE COCKPIT of the Alap: dark inside, a row of small amber lights on the far console, the back of the instrument panel with its hood at the left edge IN FRONT of him, the seat with its tall dark head rest behind him. The bronze rim runs around it. The clear canopy is closed: only its thin cream outline and the slim frame behind the seat are seen. No mirror and nothing that looks like one, no framed glass plate.
+- HIS JET, the Alap of image 5: body perfectly straight, violet, a few fine panel lines and rivets, a square air intake filled with STRAIGHT PARALLEL vent blades, never a fan; the right wing plain; one upright tail fin at the right with an AMBER tip.
+- RAKA'S JET: very small, a clean dark silhouette in the bright gap between the hulls, nose to the right, one wing low, two tail fins with RED tips. Nothing touches it. It is the second thing one sees after Bayu.
+- Behind him the WALL: high curved pointed hulls, sea green with thin cream edges, and one calm cream gap. Dark smoke at the left, violet night clouds, the black sea with amber light, one tiny old ferry with one lamp at the left edge.
+
+READING ORDER: Bayu's cap, along the line of the jet, the small jet in the light.
+DO NOT enlarge head or hand, do not turn Bayu's face to us, do not turn his hips, do not add people, arms, wings, engines, fire, rings, text, borders or panels.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu gambar, tanpa variasi. Bandingkan dengan gambar acuan 1. Ulangi SATU kali saja, dan hanya kalau bentuk jet, pose, atau tangannya berubah, wajah Bayu kelihatan, badan jetnya melengkung, mulut udaranya berisi kipas, atau ada benda yang mirip spion. Kalau diulang, push kedua versinya: yang pertama dengan akhiran -versi-1.png.
+SIMPAN ke manga/novel/plat-05-menoleh-v2.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

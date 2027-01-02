@@ -9,6 +9,7 @@ def tambal(I,lubang,sumber=None,p=4,lapis=5,putar=6,benih=1):
     R=np.stack(np.meshgrid(range(-p,p+1),range(-p,p+1),indexing='ij'),-1).reshape(-1,2);J=None;F=None
     for a,h,s in pir[::-1]:
         H,W=a.shape[:2];yy,xx=np.mgrid[:H,:W];aman=(yy>=p)&(yy<H-p)&(xx>=p)&(xx<W-p);ok=nd.binary_erosion(s&~h,np.ones((2*p+1,)*2))&aman
+        if J is None and ok.sum()<40:continue # sumbernya terlalu kecil di tingkat ini, mulai dari yang lebih halus
         if J is None:
             i=nd.distance_transform_edt(h,return_distances=False,return_indices=True);J=a.copy();J[h]=a[i[0],i[1]][h]
         else:
