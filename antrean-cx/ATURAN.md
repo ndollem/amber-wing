@@ -79,7 +79,7 @@ Nilai `status` hanya `dikerjakan`, `selesai`, `gagal`, `tertunda`. Waktu selalu 
 - Ada pekerjaan yang mulai dikerjakan kurang dari 2 jam lalu.
 - Ada pekerjaan `gagal` yang belum ditutup Claude. Satu kegagalan menghentikan seluruh antrean.
 - Gambar acuan pekerjaan berikutnya belum ada di `codex/manga`. Urutan antrean tidak pernah dilompati.
-- Pekerjaan berikutnya berstatus `menunggu`: ada pilihan pemilik game yang belum dijawab.
+- Pekerjaan berikutnya berstatus `menunggu`: pemilik game belum memilih atau belum selesai meninjaunya.
 - Tidak ada pekerjaan baru.
 
 ## Pagar yang tidak boleh dilewati
@@ -95,7 +95,7 @@ Nilai `status` hanya `dikerjakan`, `selesai`, `gagal`, `tertunda`. Waktu selalu 
 
 - Hanya memasukkan pekerjaan yang promptnya sudah diperiksa, dengan `commit` yang diperiksa itu. Perubahan prompt sesudahnya tidak ikut terpakai.
 - Nama di `hasil` selalu berkas yang belum ada, kecuali yang tercantum di `ganti`.
-- Pekerjaan lama tidak dihapus dan isinya tidak diubah. Hanya `status`-nya yang boleh berubah: dari `menunggu` menjadi `siap` setelah pemilik game memilih, atau menjadi `ditutup` untuk membatalkan atau setelah kegagalannya diperiksa. Satu pengecualian: selama antrean dijeda dan id-nya belum ada di status CX, `commit` boleh diganti dengan teks yang sudah direvisi.
+- Pekerjaan lama tidak dihapus dan isinya tidak diubah. Hanya `status`-nya yang boleh berubah: dari `menunggu` menjadi `siap` setelah pemilik game memilih, kembali menjadi `menunggu` selama belum mulai, atau menjadi `ditutup` untuk membatalkan atau setelah kegagalannya diperiksa. Satu pengecualian: selama antrean dijeda dan id-nya belum ada di status CX, `commit` boleh diganti dengan teks yang sudah direvisi.
 - Menjalankan `python3 antrean-cx/cek.py` sebelum push.
 - Setelah hasil masuk: memeriksa tiap panel, lalu menunjukkannya kepada pemilik game.
 - Beberapa misi boleh antre sekaligus hanya selama CX dijalankan dari chat: setiap "lanjut antrean" dari pemilik game menjalankan satu pekerjaan, jadi ia yang menentukan kapan lanjut. Kalau tugas terjadwal dipakai, misi berikutnya baru dimasukkan setelah ia melihat gambar misi sebelumnya.

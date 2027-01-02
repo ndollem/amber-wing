@@ -292,7 +292,7 @@ def main():
             selesai(f"KERJAKAN {s['id']}", "melanjutkan yang tertunda")
     for i, k in kerja.items():
         if k["status"] == "menunggu" and i not in catat:
-            selesai("BERHENTI", f"{i} menunggu pilihan pemilik game")
+            selesai("BERHENTI", f"{i} menunggu persetujuan pemilik game")
         if k["status"] == "siap" and i not in catat:
             for a_, b_ in k.get("ganti", {}).items():
                 if ada(CX, b_):
