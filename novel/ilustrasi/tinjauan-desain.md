@@ -12,9 +12,9 @@ Agus: "banyak sekali kondisi tidak proporsional dan tidak konsistem denagn bentu
 | 6 Jalan layang | Pertahankan | Bayu, Togar, dan kain merah di tangan kiri cocok | |
 | 7 Lumbung | Pertahankan | Piringan, perut berlubang, dan tiang patah cocok; jet hanya siluet | |
 | 8 Cermin | Ulang, rancangan selesai | Baju, helm, sarung tangan Raka tidak ikut lembar; kubah seharusnya madu; badan di luar kursi | 4.3 `halaman-dekat-1-gabungan`, panel kelima |
-| 9 Telapak Rosa | Rapikan tanpa CX | Mama Rosa cocok. Jet Mateo ramping, padahal di lembar gemuk dan jingga; Mateo terlalu kurus | Jet dari `src/pesawat/fase3/skuadron.ts` |
-| 10 Lorong jantung | Rapikan tanpa CX | Penjaga cocok. Amber Wing pendek dengan kotak besar di bawah hidung, padahal panjang, ramping, dan bersayap depan | Jet dari model `amber-wing` |
-| 11 Satu lampu | Rapikan tanpa CX | Marsekal, Bayu, Hana, Sekar cocok. Baju Raka seperti kemeja dan tangannya telanjang; seharusnya baju sisik toska bergaris cahaya dan sarung tangan | 6.0 `halaman-kokpit` dan `halaman-visor` |
+| 9 Telapak Rosa | Sudah dirapikan tanpa CX: `plat-09-telapak-rosa-v2.png` | Dulu jetnya ramping dan Mateo kurus. Sekarang jetnya model `mateo` dari game (gemuk, jingga, kerah putih, mesin di sayap), kanopinya terbuka dan kosong; Mateo 1,32 kali lebih lebar | `alat/tata/rapikan_09.py` |
+| 10 Lorong jantung | Sudah dirapikan tanpa CX: `plat-10-lorong-jantung-v2.png` | Keempat jet diganti model game: Amber Wing, Cole, Hana, Zainab. Penjaga dan lorongnya tidak berubah | `alat/tata/rapikan_10.py` |
+| 11 Satu lampu | Sudah dirapikan tanpa CX: `plat-11-satu-lampu-v2.png` | Baju Raka kini sisik toska dengan garis cahaya di dada, sarung tangan, helm toska dengan visor retak (bab 30), mulutnya garis datar. Orang lain tidak berubah | `alat/tata/rapikan_11.py` |
 | 12 Geladak Teratai | Pertahankan | Kapal dan kapal selam cocok | |
 | 13 Dua lingkaran | Ulang | Leher Penjaga terputus | 2.3-tengah `halaman-desa-gabungan`, panel kiri bawah (Penjaga berlutut); 6.3 `persimpangan`, panel pertama |
 | 14 Ibu | Pertahankan | Ibu dan Bayu cocok; kain polos dan tanpa kerudung mengikuti bab 37 | |
@@ -30,3 +30,4 @@ Jumlah: 7 dipertahankan, 3 dirapikan tanpa CX, 5 diulang.
 - Lembar Raka memperlihatkan kaca helm yang retak. Itu baru terjadi di bab 30, jadi di gambar 8 kacanya utuh.
 - Putaran kedua: kamera lebih dekat, kedua tubuh utuh dari pinggul sampai helm, kedua kubah satu gelembung madu tanpa bingkai, telapak kiri Raka sejajar dan menempel di kaca, matahari kecil di kiri. Hidung kedua jet terpotong tepi kanan.
 - Prompt pendek: `manga/novel/plat-08-cermin-v2-prompt.txt`, lima acuan. Belum masuk antrean.
+- Versi B dari panel cutscene 4.3 yang diperluas: `manga/novel/plat-08-cermin-b-prompt.txt`, acuan utama `acuan-gabungan/08-panel-43.png`. Belum masuk antrean; menunggu pilihan Agus antara A dan B.

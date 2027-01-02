@@ -1,0 +1,35 @@
+Novel Amber Wing, gambar 8 (BAB 20, Cermin), VERSI B: dari panel cutscene 4.3 yang diperluas. BELUM MASUK ANTREAN: menunggu pilihan Agus.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/novel/plat-08-cermin-b.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+UKURAN: tegak 2:3, mutu tertinggi, paling kecil 1024x1536.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+1. manga/novel/acuan-gabungan/08-panel-43.png : ACUAN UTAMA, panel cutscene yang sudah disetujui. Wajah Bayu, kacamata, topi, kotak di telinga, kubah, helm, telapak, dan kain merah MENGIKAT: bentuk dan letaknya tetap.
+2. manga/novel/tata-letak/plat-08-b.png : susunan kasar, HANYA untuk tata letak halaman tegak. Sambungan, tepi kotak, dan bintiknya bukan bagian gambar.
+3. manga/novel/cover-v3-retro.png : GAYA: cetak saring, tinta, butir kertas. Isinya tidak dipakai.
+4. manga/desain/fase-6-raka.png : baju, sarung tangan, dan helm ORANG ASING di kubah. Kacanya di sini UTUH, tanpa retak, dan wajahnya tidak terlihat.
+5. manga/acuan/fase-4/cermin.png : lambung KAPAL CERMIN di atas kubah.
+
+PROMPT GAMBAR:
+"""
+Extend image 1 into one tall 2:3 picture, placed as in image 2, and redraw it as a finished screen-printed poster in the style of image 3: five flat inks (near-black plum, dull violet, deep sea green, tea amber, cream) plus one small spot of dull red, soft grain, clean confident edges. No pixels, no comic panel, no frame.
+
+KEEP FROM IMAGE 1, same shapes, same places, same angles
+- BELOW: Bayu from his right side, head tipped far back, mouth open, looking straight up. Leather cap with stitched seams and wool lining, round goggles that hide his eyes, the small box on his RIGHT ear flap, bare throat, violet collar. The head stays joined to the neck, the neck to both shoulders; the shoulders rest against the back of his seat, the low rim of his own cockpit runs behind him.
+- ABOVE: one huge whole bubble of honey amber glass, hanging down from the top edge, its thick rim lit. Inside it, upside down above him, the stranger: round helmet with a smooth whole honey visor, two small round reflections of Bayu's goggles in it, no face. The LEFT hand in a glove lies flat against the inside of the glass: four fingers and a thumb, palm toward us, pressed on the curve. The strip of dull red cloth hangs DOWN toward Bayu. Streaks of cloud reflect across the glass.
+
+FINISH, where image 2 is only rough
+- The stranger continues naturally upward from the helmet and the hand: neck, shoulder and arm in the sea green scale suit of image 4, seen through the amber glass, held by a seat belt, fading into the brown dark of the cockpit. No cut line across the dome.
+- Above the dome the hull of the ship of image 5: pale sea green glass plates with thin amber lines, running off the top edge.
+- Between them open evening sky in long soft cloud bands of cream and amber, calm and bright. This gap is the heart of the picture: leave it empty.
+- Far behind, low and small: a thin violet mountain line, slightly tilted, mirrored in a sheet of water on white salt, one low sun and its reflection at the right.
+- At the bottom Bayu's violet flight suit, shoulders and chest, runs off the lower edge.
+
+READING ORDER: the hand on the glass, the helmet with the two reflections, Bayu's face looking up.
+DO NOT turn anyone toward us, do not show eyes or a face in the helmet, no crack in the visor, no second hand, no mirrors, wings, engines, birds, text or borders.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu gambar, tanpa variasi. Bandingkan dengan gambar acuan 1. Ulangi SATU kali saja, dan hanya kalau wajah Bayu, kubah, helm, telapak, atau kain merahnya berubah, kepalanya tampak terputus, atau helmnya memperlihatkan wajah. Kalau diulang, push kedua versinya: yang pertama dengan akhiran -versi-1.png.
+SIMPAN ke manga/novel/plat-08-cermin-b.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

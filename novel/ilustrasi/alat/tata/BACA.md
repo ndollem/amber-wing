@@ -29,3 +29,16 @@ PANEL_BAYU=<codex/manga>/manga/fase-4/4.3/lapisan/D5-L-latar.png python3 cermin_
 ```
 
 Jangan ditimpa dengan `kokpit.py 8`; hasil lamanya disimpan sebagai `plat-08-boneka.png`.
+
+## Merapikan gambar jadi tanpa CX
+
+`jet_tempel.py` menggambar jet asli dari game dalam warna tinta; `tambal.py` menutup bekas benda lama dengan isi di sekitarnya. Asli tetap disimpan, hasilnya berakhiran `-v2`.
+
+```
+node ekspor.mjs mateo hana zainab cole amber-wing
+python3 rapikan_09.py ../../plat/plat-09-telapak-rosa.png ../../plat/plat-09-telapak-rosa-v2.png
+python3 rapikan_10.py ../../plat/plat-10-lorong-jantung.png ../../plat/plat-10-lorong-jantung-v2.png
+python3 rapikan_11.py ../../plat/plat-11-satu-lampu.png ../../plat/plat-11-satu-lampu-v2.png
+```
+
+Latar yang sudah ditambal disimpan di `TATA_KERJA` (`p09-latar.npy`, `p10-dinding.npy`); hapus kalau lubangnya diubah.
