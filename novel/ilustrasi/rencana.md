@@ -27,7 +27,8 @@ Poster cetak sablon retro, seperti poster penerbangan dan ekspedisi pertengahan 
 
 - `cover-depan-cetak.png` dan `.pdf`: 146 x 206 mm, 300 dpi, logo resmi di langit gelap dengan ruang bersih di sekelilingnya.
 - `cover-depan-kecil.png`: pratinjau seukuran buku jadi.
-- `cover-depan-contoh-letak-nama.png`: hanya menunjukkan letak nama penulis. Namanya belum ada dan tidak dikarang.
+- Nama penulis: **Khusnul Khotimah** (dari Agus, 2 Januari 2027), krem seperti judul, dengan tepi plum tipis supaya terbaca di atas pantulan amber. Gambar dan judulnya tidak berubah.
+- `cover-depan-tanpa-nama.png`: cover yang sama sebelum diberi nama. `pratinjau-nama-penulis.png`: cover dan halaman judul berdampingan.
 
 **Belakang dan punggung:** prompt `manga/novel/sampul-belakang-prompt.txt`. Ombak yang sama merendah ke kiri menjadi laut malam, tanpa orang dan pesawat. Langit kiri atas untuk ringkasan cerita, sudut kiri bawah untuk barcode. Tinggi puncak ombak dan garis beton sudah diukur dari tepi kiri sampul depan; sambungannya dirapikan lewat kode. Lebar punggung menunggu jumlah halaman dan jenis kertas.
 

@@ -93,13 +93,13 @@
 #let depan() = {
   polos; v(52mm); align(center, image("lambang-hitam.svg", width: 34mm)); v(7mm); align(center, sempit(12pt, tracking: 3pt, [AMBER WING]))
   pagebreak(); polos; pagebreak(); polos
-  v(38mm); align(center, { image("logo-hitam.svg", width: 82mm); v(9mm); text(size: 15pt, style: "italic", [Sebuah novel]); v(58mm); sempit(11.5pt, tracking: 2.2pt, [NAMA PENULIS]) })
+  v(38mm); align(center, { image("logo-hitam.svg", width: 82mm); v(9mm); text(size: 15pt, style: "italic", [Sebuah novel]); v(58mm); sempit(11.5pt, tracking: 2.2pt, [KHUSNUL KHOTIMAH]) })
   pagebreak(); polos
   set text(size: 8.6pt); set par(justify: false, leading: 4.6pt, spacing: 8pt)
   align(bottom, [
     #emph[Amber Wing]
 
-    © 2027 Nama Penulis
+    © 2027 Khusnul Khotimah
 
     Contoh tata letak, Januari 2027 \
     ISBN menyusul

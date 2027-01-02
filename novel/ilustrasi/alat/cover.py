@@ -2,6 +2,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
 import os,sys
+NAMA='KHUSNUL KHOTIMAH'   # dari Agus, 2 Januari 2027
 # pakai: python3 cover.py <cover-v3-retro.png> <logo warna-6516.png> <folder keluar>   (dua berkas itu ada di branch codex/manga)
 SRC,LOGO,O=sys.argv[1:4]
 HURUF=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../teknis/huruf/tebal.ttf')
@@ -43,16 +44,22 @@ if __name__=='__main__':
     print('logo mm',lw/MM,lh/MM)
     f=im.copy();x=round((3+70)*MM-lw/2);y=round((3+7)*MM);f.paste(logo,(x,y),logo)
     def nama(img,t):
-        ft=ImageFont.truetype(HURUF,round(5.2*MM));d=ImageDraw.Draw(img)
-        sp=round(1.1*MM);w=sum(d.textlength(c,font=ft)+sp for c in t)-sp;cx=(3+70)*MM-w/2
-        for c in t:
-            d.text((cx,round((206-3-6.2)*MM)),c,font=ft,fill=(255,241,203),anchor='ls');cx+=d.textlength(c,font=ft)+sp
-    g=f.copy();nama(g,'NAMA PENULIS')
+        """krem judul, dengan tepi plum tipis di sekeliling huruf supaya tetap terbaca di atas pantulan amber"""
+        ft=ImageFont.truetype(HURUF,round(6.2*MM));d=ImageDraw.Draw(img);yb=round((206-3-6.2)*MM)
+        sp=round(1.25*MM);w=sum(d.textlength(c,font=ft)+sp for c in t)-sp;X=[];cx=(3+70)*MM-w/2
+        for c in t:X.append(cx);cx+=d.textlength(c,font=ft)+sp
+        h=Image.new('L',img.size,0);e=ImageDraw.Draw(h)
+        for c,x in zip(t,X):e.text((x,yb),c,font=ft,fill=255,anchor='ls')
+        q=np.asarray(h,np.float32)/255;j=nd.distance_transform_edt(q<.5)/MM
+        k=np.clip((1.5-j)/1.1,0,1);k=.88*k*k*(3-2*k)
+        A=np.asarray(img).astype(np.float32);A+=(np.array([38,23,38],np.float32)-A)*k[...,None];A+=(np.array([255,241,203],np.float32)-A)*q[...,None]
+        img.paste(Image.fromarray(np.clip(A,0,255).astype(np.uint8)));print('nama mm',w/MM)
+    g=f.copy();nama(g,NAMA)
     os.makedirs(O,exist_ok=True)
-    f.save(O+'/cover-depan-cetak.png',dpi=(300,300));f.save(O+'/cover-depan-cetak.pdf',resolution=300.0,quality=97)
+    f.save(O+'/cover-depan-tanpa-nama.png',dpi=(300,300))
+    g.save(O+'/cover-depan-cetak.png',dpi=(300,300));g.save(O+'/cover-depan-cetak.pdf',resolution=300.0,quality=97)
     m=round(3*MM);trim=lambda i:i.crop((m,m,W-m,H-m))
-    trim(f).resize((700,1000),Image.LANCZOS).save(O+'/cover-depan-kecil.png')
-    trim(g).resize((700,1000),Image.LANCZOS).save(O+'/cover-depan-contoh-letak-nama.png')
+    trim(g).resize((700,1000),Image.LANCZOS).save(O+'/cover-depan-kecil.png')
     # kotak potong di PDF (trim 140 x 200, bleed 3 mm)
     import pypdf
     from pypdf.generic import RectangleObject as R
