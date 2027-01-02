@@ -94,6 +94,7 @@ Nilai `status` hanya `dikerjakan`, `selesai`, `gagal`, `tertunda`. Waktu selalu 
 ## Yang dilakukan Claude
 
 - Hanya memasukkan pekerjaan yang promptnya sudah diperiksa, dengan `commit` yang diperiksa itu. Perubahan prompt sesudahnya tidak ikut terpakai.
+- Satu gambar memakai paling banyak lima gambar acuan, karena itu batas yang dicatat CX. Kalau perlu lebih, acuannya digabung dulu menjadi satu lembar.
 - Nama di `hasil` selalu berkas yang belum ada, kecuali yang tercantum di `ganti`.
 - Pekerjaan lama tidak dihapus dan isinya tidak diubah. Hanya `status`-nya yang boleh berubah: dari `menunggu` menjadi `siap` setelah pemilik game memilih, kembali menjadi `menunggu` selama belum mulai, atau menjadi `ditutup` untuk membatalkan atau setelah kegagalannya diperiksa. Satu pengecualian: selama antrean dijeda atau pekerjaannya `menunggu`, dan id-nya belum ada di status CX, `commit` boleh diganti dengan teks yang sudah direvisi.
 - Menjalankan `python3 antrean-cx/cek.py` sebelum push.
