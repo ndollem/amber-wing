@@ -381,11 +381,11 @@
     {
       "id": "novel-cermin-3",
       "jalan": "8530c0bb88a161b8",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2027-01-02T21:01:05+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
-      "catatan": ""
+      "selesai": "2027-01-02T21:05:17+07:00",
+      "gambar_dibuat": 2,
+      "catatan": "Dua PNG 1024x1536. Satu kali ulang agar jari pilot mengarah turun ke Bayu."
     }
   ]
 }
