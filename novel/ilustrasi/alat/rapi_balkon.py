@@ -60,5 +60,6 @@ for y in np.arange(770, 1101, .25):
     t = np.interp(y, [770, 800, 1040, 1085, 1101], [3.6, 3.4, 4.2, 5.2, 6]) / 2; x = np.interp(y, SY, SX) + .5 * np.sin(y * .13) * (y < 1060); d.ellipse([(x - t) * S, (y - t) * S, (x + t) * S, (y + t) * S], fill=255)
 g = np.asarray(g.resize((W, H), Image.LANCZOS)) / 255.; n = nd.gaussian_filter(r.normal(0, 1, (H, W)), .8); n /= n.std(); g = np.clip(g * (.93 + .09 * n), 0, 1)[..., None]
 warna = np.array([168, 98, 50.]) + 9 * n[..., None]; hasil = hasil * (1 - g) + warna * g
-ubah = nd.binary_dilation(lubang, iterations=2) | (g[..., 0] > 0); hasil = np.where(ubah[..., None], hasil, A)
+ubah = nd.binary_dilation(lubang, iterations=2) | (g[..., 0] > 0); ubah[1101:, 777:] = False;  # sudut pagar tetap asli
+hasil = np.where(ubah[..., None], hasil, A)
 Image.fromarray(np.clip(hasil.round(), 0, 255).astype(np.uint8)).save(sys.argv[2]); y, x = np.where((hasil.round() != A).any(-1)); print('daerah berubah x', x.min(), x.max(), 'y', y.min(), y.max(), len(x), 'piksel')
