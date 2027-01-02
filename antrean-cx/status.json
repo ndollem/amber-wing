@@ -327,11 +327,11 @@
     {
       "id": "novel-balkon-4",
       "jalan": "b34e75b94f3eb01a",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2027-01-02T15:08:26+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
-      "catatan": ""
+      "selesai": "2027-01-02T15:12:06+07:00",
+      "gambar_dibuat": 2,
+      "catatan": "Dua PNG 1024x1536. Diulang sekali untuk sayap dan jari. Telapak Gilang dan Ibu tampak menyatu, sayap atas masih pendek. V3 tersimpan."
     }
   ]
 }
