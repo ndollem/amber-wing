@@ -31,6 +31,6 @@ if __name__=='__main__':
     e,fw,rt,up,f,cx,cy,_,_=s.cam;H=W*3//2;yy,xx=np.mgrid[0:H,0:W]+.5;d=((xx/W-cx)[...,None]*rt+((cy-yy/H)*H/W)[...,None]*up+f*fw);d/=np.linalg.norm(d,axis=-1,keepdims=True);Q=(e+d*np.minimum(z[...,4:5],200)).astype('f4');N=np.cross(np.gradient(Q,axis=1),np.gradient(Q,axis=0));N/=np.linalg.norm(N,axis=-1,keepdims=True)+1e-9
     np.save(D+nm+'-mat.npy',dict(Q=Q,P=Q,N=N.astype('f4'),f=f*W,f1=f,mata=PAR['mata']))
     T=dict(kepala=s.kepala0,atas=s.kepala0+[0,.2,0],leher=s.leher0,pinggul=np.array([0,.3+NG,zG]),bahu_ki=s.bahu[-2][0],siku_ki=s.bahu[-2][1],perg_ki=s.bahu[-2][2],bahu_ka=s.bahu[2][0],siku_ka=s.bahu[2][1],perg_ka=s.bahu[2][2])
-    for n,(az,el) in dict(raka=(160,2),ufuk=(115,0)).items():b,c=math.radians(az),math.radians(el);T[n]=m+900*np.array([math.sin(b)*math.cos(c),math.sin(c),-math.cos(b)*math.cos(c)])
+    for n,(az,el) in dict(raka=PAR.get('raka',(160,2)),ufuk=PAR.get('ufuk',(115,0))).items():b,c=math.radians(az),math.radians(el);T[n]=m+900*np.array([math.sin(b)*math.cos(c),math.sin(c),-math.cos(b)*math.cos(c)])
     K={n:list(map(float,s.titik(p))) for n,p in T.items()};json.dump(dict(W=W,**K),open(D+nm+'.json','w'));print({k:[round(q/W*1024) for q in v[:2]] for k,v in K.items()})
     Image.fromarray((np.clip(z[...,:3]*.9,0,1)**(1/2.2)*255).astype('uint8')).save(D+nm+'-abu.png')
