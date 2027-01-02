@@ -1,5 +1,5 @@
 {
-  "jeda": true,
+  "jeda": false,
   "berlaku_sampai": "2027-01-31",
   "batas": {
     "pekerjaan_per_jalan": 1,
@@ -297,9 +297,9 @@
     },
     {
       "id": "novel-balkon-ulang",
-      "status": "menunggu",
+      "status": "siap",
       "branch": "claude/antrean-cx-lersdx",
-      "commit": "ece63209d8a10bd0e1fd6b952c819bddf953856e",
+      "commit": "b19c1f3b06c02c217cdf680312a01ef141f3181a",
       "baca": ["manga/novel/plat-03-balkon-prompt.txt"],
       "hasil": ["manga/novel/plat-03-balkon.png"],
       "ganti": {
@@ -310,7 +310,7 @@
     },
     {
       "id": "novel-gambar-2",
-      "status": "siap",
+      "status": "menunggu",
       "branch": "claude/antrean-cx-lersdx",
       "commit": "ece63209d8a10bd0e1fd6b952c819bddf953856e",
       "baca": ["manga/novel/plat-04-laguna-prompt.txt", "manga/novel/plat-05-spion-prompt.txt", "manga/novel/plat-06-jalan-layang-prompt.txt", "manga/novel/plat-07-lumbung-prompt.txt"],
@@ -319,7 +319,7 @@
     },
     {
       "id": "novel-gambar-3",
-      "status": "siap",
+      "status": "menunggu",
       "branch": "claude/antrean-cx-lersdx",
       "commit": "ece63209d8a10bd0e1fd6b952c819bddf953856e",
       "baca": ["manga/novel/plat-08-cermin-prompt.txt", "manga/novel/plat-09-telapak-rosa-prompt.txt", "manga/novel/plat-10-lorong-jantung-prompt.txt", "manga/novel/plat-11-satu-lampu-prompt.txt"],
@@ -328,7 +328,7 @@
     },
     {
       "id": "novel-gambar-4",
-      "status": "siap",
+      "status": "menunggu",
       "branch": "claude/antrean-cx-lersdx",
       "commit": "ece63209d8a10bd0e1fd6b952c819bddf953856e",
       "baca": ["manga/novel/plat-12-geladak-teratai-prompt.txt", "manga/novel/plat-13-dua-lingkaran-prompt.txt", "manga/novel/plat-14-ibu-prompt.txt", "manga/novel/plat-15-tiga-ketukan-prompt.txt"],
