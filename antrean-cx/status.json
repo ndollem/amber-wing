@@ -291,11 +291,11 @@
     {
       "id": "novel-gambar-2",
       "jalan": "9076f1590b4347bd",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2027-01-02T11:30:42+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
-      "catatan": ""
+      "selesai": "2027-01-02T11:39:31+07:00",
+      "gambar_dibuat": 7,
+      "catatan": "Semua PNG 1024x1536. Laguna, Spion, Jalan Layang masing-masing diulang sekali untuk posisi tangan. Sambungan lengan kanan Penjaga masih janggal. Lumbung tanpa ulangan."
     }
   ]
 }
