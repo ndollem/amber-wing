@@ -5,7 +5,7 @@ from scipy import ndimage as nd
 MADU=(.98,.72,.34)
 RODA=lambda i:((i>=49)&(i<=51))|(i>=88)
 # ---------------------------------------------------------------- kokpit yang dipakai ulang
-def kokpit(s,M,z,lebar,bibir,dasar,depan,belakang,naik=0,id=200):
+def kokpit(s,M,z,lebar,bibir,dasar,depan,belakang,naik=0,id=200,tudung_=.17):
     """kokpit satu kursi, pilot menghadap -z, pinggulnya di z. bibir = tinggi tepi kokpit, dasar = lantai.
     Panel instrumen DI DEPAN pilot, konsol di kiri dan kanan, tongkat di antara lutut, kursi dengan sandaran kepala."""
     o=dict(M=M);l=lebar
@@ -21,12 +21,12 @@ def kokpit(s,M,z,lebar,bibir,dasar,depan,belakang,naik=0,id=200):
         K((min(g*(l-.03),g*.29),dasar,z-.95),(max(g*(l-.03),g*.29),bibir-.2,belakang),1,.12)
         for i in range(7): s.elips((g*(.34+.07*(i%2)),bibir-.19,z-.75+.13*i),(.013,.01,.013),id=id+4,nu=8,nv=5,**o,**E_(1.4))
     K((-l,dasar,depan),(l,yt[0]-.01,depan+.05),0,.06);K((-l,dasar,belakang-.06),(l,yt[-1]-.01,belakang),0,.07)
-    zp=z-.86;K((-l+.03,bibir-.42,zp-.1),(l-.03,bibir+.1,zp),2,.1)
+    zp=z-.86;K((-l+.03,bibir-.42,zp-.1),(l-.03,bibir+min(.1,tudung_),zp),2,.1)
     for x,y,r in((-.27,-.06,.07),(-.09,-.04,.075),(.09,-.04,.075),(.27,-.06,.07),(-.18,-.24,.06),(0,-.24,.065),(.18,-.24,.06)):
         a=np.linspace(0,2*np.pi,17);c=np.array([x,bibir+y,zp+.008])
         for p,q in zip(a[:-1],a[1:]): s.kapsul(c+r*np.array([math.cos(p),math.sin(p),0]),c+r*np.array([math.cos(q),math.sin(q),0]),.006,nu=6,nv=2,id=id+4,**o,**G(.7))
         s.kapsul(c,c+r*.75*np.array([math.sin(x*9+1),math.cos(x*9+1),0]),.005,nu=6,nv=2,id=id+4,**o,**G(.7))
-    u=np.linspace(0,np.pi,24);tudung=np.stack([np.stack([(l-.05)*np.cos(u),bibir+.02+.17*np.sin(u)**.8*k,0*u+q],-1) for q,k in((zp+.1,1.),(zp-.2,.95),(depan+.02,.3))]);s.jala(pindah(tudung,M),None,id=id+3,**G(.1))
+    u=np.linspace(0,np.pi,24);tudung=np.stack([np.stack([(l-.05)*np.cos(u),bibir+.02+tudung_*np.sin(u)**.8*k,0*u+q],-1) for q,k in((zp+.1,1.),(zp-.2,.95),(depan+.02,.3))]);s.jala(pindah(tudung,M),None,id=id+3,**G(.1))
     ys=dasar+.34+naik;K((-.23,ys-.16,z-.42),(.23,ys,z+.1),5,.13)
     for a,b,r in(((-.17,ys,z+.13),(-.17,ys+.62,z+.22),.07),((0,ys,z+.14),(0,ys+.66,z+.23),.075),((.17,ys,z+.13),(.17,ys+.62,z+.22),.07)): s.kapsul(a,b,r,id=id+5,**o,**G(.14))
     s.kotak((-.15,ys+.7,z+.18),(.15,ys+.98,z+.3),id=id+5,**o,**G(.2))

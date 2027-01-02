@@ -1,7 +1,7 @@
 """Gambar 3: susun halaman dari panel cutscene 2.1 (ibu, pagar, damar, pot), jet asli (balkon_asli.py), dan gedung serta ombak dari gambar CX yang lama.
 python3 balkon_susun.py NAMA_RENDER KELUARAN   (PANEL = folder berisi mendekat.png, puncak.png, v4.png)"""
 import sys,json;from panel_tinta import *;from tambal import tambal
-nm,ke=sys.argv[1:3];PN=os.environ.get('PANEL','/tmp/pn2/');W,H=1024,1536;uk=(W,H);md=ambil_panel(PN+'mendekat.png');pc=ambil_panel(PN+'puncak.png')
+nm,ke=sys.argv[1:3];PN=os.environ.get('PANEL','/tmp/pn2/');W,H=1024,1536;uk=(W,H);TAPAK=[(1278,386),(1270,340),(1262,290),(1255,245),(1258,228),(1272,222),(1290,232),(1299,250),(1301,262),(1318,240),(1335,212),(1333,180),(1342,140),(1356,108),(1372,97),(1390,98),(1402,108),(1404,122),(1417,113),(1436,112),(1448,122),(1450,140),(1442,165),(1455,156),(1470,157),(1478,167),(1476,185),(1462,212),(1452,240),(1440,262),(1452,282),(1470,266),(1488,262),(1501,270),(1504,284),(1492,304),(1470,330),(1452,352),(1440,378)];md=ambil_panel(PN+'mendekat.png');pc=ambil_panel(PN+'puncak.png')
 # ---- 1. latar: gedung dan ombak
 T_=D+'p03-latar.npy'
 if os.path.exists(T_):A=np.load(T_)
@@ -22,6 +22,9 @@ px=d/R['f'];g=np.any([abs(zz-v)<.6*px/S*1. for v in(-8.6,-7.2,-1.2,1.4)],0)&(b==
 L=A.copy();A=satukan(o,ada,A,S,11,4.)
 # ekor dan sayap tertelan damar: makin ke belakang makin tenggelam
 f2=lambda q:q.reshape(H,S,W,S).mean((1,3));zb=f2(np.where(bd,zz,-99));G_=bising(H,W,(5,16),21)
+jm=f2(bd.astype(float))>.5;Y_,X_=np.mgrid[:H,:W]+.5;tt=Y_-(1240-.5*(X_-560))-16*nd.gaussian_filter(np.random.default_rng(4).normal(0,1,(H,W)),(14,26))/.0148
+ds=nd.binary_fill_holes(jm&(tt>0));lb,n=nd.label(ds);ds=lb==1+np.argmax(nd.sum(ds,lb,range(1,n+1)));rim=ds&(nd.distance_transform_edt(ds|~jm)<5)
+A=np.where(ds[...,None],A*.40+np.where((bising(H,W,(5,16),33)>.9)[...,None],C(248,190,100),C(224,138,48))*.60,A);A[rim]=C(252,222,160)
 # ---- 3. kepala Gilang dari panel
 kx,ky=J['kepala'][0]/S,J['kepala'][1]/S;ax,ay=J['atas'][0]/S-kx,J['atas'][1]/S-ky;pt=float(os.environ.get('PT','.18'))*math.degrees(math.atan2(ax,-ay));sk=.40*W*R['f1']/J['kepala'][2]/205*float(os.environ.get('KG','1.06'))
 src=pc.copy();mh=topeng((1536,1024),[[(957,765),(972,750),(1000,728),(1030,714),(1060,711),(1085,716),(1101,735),(1098,770),(1092,800),(1083,840),(1078,880),(1066,884),(1052,880),(1037,882),(1020,890),(1004,897),(985,904),(972,909),(964,910),(960,903),(958,880),(955,868),(957,855),(952,845),(953,841),(962,838),(972,830),(974,826),(968,822),(960,806),(956,800),(958,792),(955,785)]])
@@ -30,13 +33,24 @@ yq,xq=np.mgrid[:1024,:1536];src[tambahan]=(178,130,150);src[tambahan&(((xq-1062)
 g=topeng((1536,1024),[[(1000,828),(1024,828),(1026,888),(1004,888)]])&((src[...,2]>110)|(src.sum(-1)<330));src[g]=(250,150,72) # air mata dihilangkan, senyumnya tetap
 mh|=topeng((1536,1024),[[(985,904),(1004,897),(1020,890),(1037,882),(1066,884),(1068,900),(1062,930),(1040,948),(1012,938),(1000,920)]]) # leher dan kerah ikut, supaya kepala menyatu dengan badan
 g=topeng((1536,1024),[[(984,813),(1000,812),(1014,818),(1000,832),(986,833)]])&(np.hypot(xq-993,(yq-822)*.85)<6.5);src[g]=(52,28,40) # bola mata ditegaskan supaya tetap terbaca saat kecil
+mu_=mh|tambahan;tt_=nd.binary_closing(np.pad(mu_,20),iterations=14)[20:-20,20:-20]&~mu_&(xq>1060);src[tt_]=(178,130,150);tambahan|=tt_ # lekuk di belakang helm ditutup
 # cahaya damar dari bawah: rahang, dagu, dan ujung hidung
 wj=mh&(src[...,0]>225)&(src[...,1]<190);tr_=wj&~np.roll(np.roll(wj,-9,0),5,1);tr_&=nd.distance_transform_edt(mh)<13;src[tr_]=(255,250,190)
-# tubuhnya rebah ke kiri bersama jet: kepalanya ikut rebah, leher ke kiri, muka menunduk ke ibunya (panel dicerminkan lalu diputar)
-pt=float(os.environ.get('PUTAR','90'));hh,mk=tempel_panel(src[:,::-1],(mh|tambahan)[:,::-1],skala(sk,1535-1040,800,kx,ky,pt),uk,.7);tp=nd.binary_dilation(mk,iterations=1)&~mk
-ada1=f2(((k==257)).astype(float))>.5;A=np.where((tp&~ada1)[...,None],PL,A);A=np.where((mk&~ada1)[...,None],hh,A)
+# kepala tegak searah badannya, sedikit membungkuk ke ibunya; mukanya dari panel, tidak dicerminkan
+pt=float(os.environ.get('PUTAR','14'));hh,mk=tempel_panel(src,mh|tambahan,skala(sk,1040,800,kx,ky,pt),uk,.7);tp=nd.binary_dilation(mk,iterations=1)&~mk
+A=np.where(tp[...,None],PL,A);A=np.where(mk[...,None],hh,A)
+rk=ambil_panel(PN+'reaksi.png');mt_=topeng((1536,1024),[TAPAK]);rk[mt_&(rk[...,2]>95)&(rk.sum(-1)>430)&(nd.distance_transform_edt(mt_)>7)]=(250,150,72);tx,ty=J['telapak'][0]/S+20,J['telapak'][1]/S-4;st=float(os.environ.get('TS','.30'))
+# lengan bawah: dari siku ke telapak, dengan manset
+tpr=math.radians(float(os.environ.get('TP','-16')));pg=np.array([tx+st*(-20*math.cos(tpr)-95*math.sin(tpr)),ty+st*(-20*math.sin(tpr)+95*math.cos(tpr))]);sq=np.array(J['siku'][:2])/S;Y_,X_=np.mgrid[:H,:W]+.5
+def ruas(a,b,ra,rb):q=b-a;v=np.clip(((X_-a[0])*q[0]+(Y_-a[1])*q[1])/(q@q),0,1);return np.hypot(X_-a[0]-v*q[0],Y_-a[1]-v*q[1])-(ra+(rb-ra)*v)
+kc=nd.binary_fill_holes(nd.binary_closing(np.pad(f2((y[...,3]==260).astype(float))>.5,9,mode='edge'),iterations=2))[9:-9,9:-9];kc=nd.gaussian_filter(kc.astype(float),7,mode='nearest')>.5;B0=A.copy();sq=pg+np.array([18,58]);bh_=np.array(J['bahu'][:2])/S
+for a_,b_,ra,rb in((bh_,sq,30,28),(sq,pg,28,21)):
+    q=ruas(a_,b_,ra,rb);A[q<1.6]=PL;A[q<0]=C(112,82,108);A[(q<-3)&(q>-8)&(X_<(a_[0]+b_[0])/2)]=C(178,132,124)
+mn=ruas(pg,pg+(sq-pg)*.2,24,24);A[mn<1.6]=PL;A[mn<0]=C(150,112,120)
+A=np.where((kc&(nd.distance_transform_edt(kc)>2))[...,None],A,B0) # siku hilang di balik bibir kokpit
+ht,mt_=tempel_panel(rk,mt_,skala(st,1375,270,tx,ty,float(os.environ.get('TP','-16'))),uk,.8);tg=nd.binary_dilation(mt_,iterations=1)&~mt_;A=np.where(tg[...,None],PL,A);A=np.where(mt_[...,None],np.where((ht.sum(-1)>330)[...,None],ht*.6+C(252,214,150)*.4,ht),A)
 # ---- 4. kaca kanopi: bening, satu pantulan, tepi terang
-kc=nd.binary_fill_holes(nd.binary_closing(np.pad(f2((y[...,3]==260).astype(float))>.5,9,mode='edge'),iterations=2))[9:-9,9:-9];kc=nd.gaussian_filter(kc.astype(float),7,mode='nearest')>.5;dd=nd.distance_transform_edt(np.pad(kc,9,mode='edge'))[9:-9,9:-9];XX,YY=np.meshgrid(np.arange(W),np.arange(H));A=np.where((kc)[...,None],A*.9+C(236,160,70)*.1,A);A=np.where((kc&(dd<3.2))[...,None],C(252,226,174),A)
+dd=nd.distance_transform_edt(np.pad(kc,9,mode='edge'))[9:-9,9:-9];XX,YY=np.meshgrid(np.arange(W),np.arange(H));A=np.where((kc)[...,None],A*.9+C(236,160,70)*.1,A);A=np.where((kc&(dd<3.2))[...,None],C(252,226,174),A)
 pa=kc&(dd>9)&(dd<13+1.2*bising(H,W,9,3))&(YY<ky)&(XX>kx-30);A=np.where(pa[...,None],C(252,226,174)*.85+A*.15,A)
 # ---- 5. lantai, damar, pot, dan pecahan dari panel, pada skala yang sama dengan ibunya
 s_=1.55;X0,Y0=14,1508;M=skala(s_,480,980,X0,Y0);hal=lambda x,y:((x-480)*s_+X0,(y-980)*s_+Y0)
@@ -44,7 +58,7 @@ dm=topeng((1536,1024),[[(508,905),(512,903),(520,893),(540,915),(570,905),(600,9
 yq,xq=np.mgrid[:1024,:1536];dg=dm&((md[...,0]-md[...,2])<60)&(((yq<872)&(xq>800))|((yq<820)&(xq>600)));dg=nd.binary_dilation(nd.binary_opening(dg,iterations=1),iterations=2)&(yq<874);dm&=~dg;lb,n=nd.label(dm);dm=lb==1+np.argmax(nd.sum(dm,lb,range(1,n+1)))
 fl,mf=tempel_panel(md,dm,M,uk,.7)
 # damar di depan ekor: lanjutan ombak dari kanan
-A=np.where(mf[...,None],fl,A);kl=topeng(uk,[[hal(470,925),hal(512,932),hal(533,1001),hal(470,1001)]])&~mf;A=tambal(A,kl,topeng(uk,[[hal(540,945),hal(610,945),hal(660,985),hal(660,999),hal(540,999)]])&mf,lapis=3);bw=~mf&(YY>hal(0,1001)[1]);r=np.minimum(2*(int(hal(0,999)[1]))-YY,H-1).clip(0);A=np.where(bw[...,None],A[r,XX],A)
+A=np.where(mf[...,None],fl,A);kl=topeng(uk,[[hal(470,925),hal(512,932),hal(533,1001),hal(470,1001)]])&~mf;gl=bising(H,W,(3,9),44);A=np.where(kl[...,None],np.where((gl>.8)[...,None],C(160,122,124),np.where((gl<-1.1)[...,None],C(98,70,92),C(134,100,112))),A);bw=~mf&(YY>hal(0,1001)[1]);r=np.minimum(2*(int(hal(0,999)[1]))-YY,H-1).clip(0);A=np.where(bw[...,None],A[r,XX],A)
 # pagar di belakang ibu
 def garis(a,b_,w,c1,c2=None):
     q=Image.new('L',(W*2,H*2));ImageDraw.Draw(q).line([(a[0]*2,a[1]*2),(b_[0]*2,b_[1]*2)],fill=255,width=int(w*2));m=np.asarray(q.resize(uk,1))>127;A[m]=c1
@@ -59,7 +73,7 @@ def lapis(src,m,T,tepi=1.6):
     global A
     o_,m_=tempel_panel(src,m,T,uk,.6);e=nd.binary_dilation(m_,iterations=max(1,round(tepi)))&~m_;A=np.where(e[...,None],PL,A);A=np.where(m_[...,None],o_,A);return m_
 # lengan kanan diluruskan ke atas, ke telapak anaknya
-DX,DY=[float(v) for v in os.environ.get('LENGAN','-18,-17').split(',')]
+DX,DY=[float(v) for v in os.environ.get('LENGAN','-14,-26').split(',')]
 garis(hal(622,730),hal(643+DX,744+DY),19*s_+4,PL);garis(hal(622,730),hal(643+DX,744+DY),19*s_,C(226,140,70),C(247,214,160))
 T2=skala(s_,645,744,*hal(645+DX,744+DY));mt=md.copy();q=topeng((1536,1024),[[(690,675),(735,675),(735,735),(690,735)]])&(md[...,0]>215)&(md[...,1]<185)&(md[...,1]>110);mt[q]=(255,232,110);lapis(mt,topeng((1536,1024),[LEN]),T2);src=md.copy()
 # handuk dapur di bahu kiri

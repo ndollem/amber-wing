@@ -49,7 +49,7 @@ Latar yang sudah ditambal disimpan di `TATA_KERJA` (`p09-latar.npy`, `p10-dindin
 
 ```
 python3 balkon_asli.py 2048 60 bp
-PANEL=<folder berisi mendekat.png, puncak.png, v4.png> python3 balkon_susun.py bp <repo>/manga/novel/tata-letak/plat-03-cutscene.png
+PANEL=<folder berisi mendekat.png, puncak.png, reaksi.png, v4.png> python3 balkon_susun.py bp <repo>/manga/novel/tata-letak/plat-03-cutscene.png
 ```
 
-`mendekat.png` dan `puncak.png` = `manga/fase-2/2.1-tengah/halaman-*.png`, `v4.png` = `manga/novel/plat-03-balkon-v4-versi-1.png`, semuanya dari codex/manga.
+`mendekat.png`, `puncak.png`, dan `reaksi.png` = `manga/fase-2/2.1-tengah/halaman-*.png`, `v4.png` = `manga/novel/plat-03-balkon-v4-versi-1.png`, semuanya dari codex/manga.
