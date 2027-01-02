@@ -30,7 +30,7 @@ async function sambung() {
       ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no })
       ws.onmessage = e => { const d = JSON.parse(e.data); if (d.id) { janji.get(d.id)?.(d); janji.delete(d.id) } else if (d.method === 'Runtime.exceptionThrown') { const x = d.params.exceptionDetails; console.log('galat halaman:', x.exception?.description ?? x.text); salah.push('galat halaman') } }
       await kirim('Runtime.enable'); return
-    } catch { await tunggu(1000) }
+    } catch { let hidup = true; try { hidup = adb('get-state').trim() === 'device' } catch { hidup = false } if (!hidup) throw new Error('HP tiruannya mati'); await tunggu(1000) }
   }
   throw new Error('WebView tidak terjangkau')
 }
@@ -60,7 +60,7 @@ if (lama) {
   await sampai(`${ada('#to-story')} && !${ada('#load')}`, 120); harus('layar judul melanjutkan dari 1.3', /1\.3/.test(await js('document.querySelector("#to-story").textContent')), await js('document.querySelector("#to-story").textContent'))
   await js('localStorage.removeItem("amber-wing.cerita"); void location.reload()'); await tunggu(4000); ws.close(); await sambung() // sisanya diuji sebagai pemain baru
 }
-console.log('WebView:', await js('navigator.userAgent'))
+console.log('WebView:', await js('navigator.userAgent')); console.log('GPU:', await js('(() => { const g = document.createElement("canvas").getContext("webgl2"); return g ? g.getParameter(g.RENDERER) + " | " + (g.getExtension("WEBGL_debug_renderer_info") ? g.getParameter(0x9246) : "") : "tanpa webgl2" })()'))
 harus('layar judul tampil', await sampai(`${ada('#to-story')} && !${ada('#load')}`, 120)); await tunggu(3000); const f1 = await foto('01-judul'); harus('layar judul benar-benar tergambar', f1.w > f1.h && f1.ragam.every(x => x > 20)); harus('bilah Android tersembunyi', !/type=(statusBars|navigationBars)[^\n]*visible=true/.test(sh('dumpsys window | grep -A40 mInsetsSourceProviders; dumpsys window windows | grep "InsetsSource "'))); await kamera('judul')
 const L = await js('({ w: innerWidth, h: innerHeight, r: devicePixelRatio, asal: location.origin, aman: isSecureContext, penuh: document.fullscreenEnabled, putar: !document.querySelector("#putar").hidden, tombolPenuh: document.body.classList.contains("bisa-penuh") })'), [pa, pb] = sh('wm size').match(/(\d+)x(\d+)/).slice(1).map(Number)
 harus('mendatar dan memenuhi seluruh layar', Math.abs(L.w * L.r - Math.max(pa, pb)) < 4 && Math.abs(L.h * L.r - Math.min(pa, pb)) < 4, JSON.stringify(L) + ` layar ${pa}x${pb}`)
@@ -101,6 +101,8 @@ async function rangkai(misi, harap) {
   harus(`adegan ${harap.join(', lalu ')} berjalan`, urut.join() === harap.join(), urut.join(', '))
 }
 for (const [misi, harap] of ADEGAN) await rangkai(misi, harap)
+// dunia misi Fase 6 tergambar
+for (const misi of ['6.3', '6.4', '6.5']) { await js(`void (location.href = '/index.html?misi=${misi}&langsung=1')`); await tunggu(4000); ws.close(); await sambung(); const terbang = await sampai('document.body.classList.contains("ms-fly")', 60); await tunggu(8000); const f = await foto(`dunia-${misi}`); harus(`dunia ${misi} tergambar`, terbang && f.ragam.some(x => x > 12), f.ragam.join(' ')) }
 // adegan yang berhenti menunggu pemain: dimajukan panel demi panel sampai tombolnya muncul, lalu tombolnya ditekan lewat Android
 for (const [id, tulisan] of MENUNGGU) {
   await js(`void (location.href = '/index.html?mode=cerita&cs=${id}')`); await tunggu(4000); ws.close(); await sambung(); await sampai('Number(document.querySelector(".cs-root")?.dataset.t ?? 0) > 0.5', 90)
