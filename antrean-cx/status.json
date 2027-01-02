@@ -269,6 +269,15 @@
       "selesai": "2027-01-02T06:21:29+07:00",
       "gambar_dibuat": 6,
       "catatan": "PNG asli 1024x1536. Garis beton sedikit berbeda. Prolog diulang untuk sepatu dan kain, sosok masih besar. Balkon diulang untuk tangan ibu dan helm, tangan Gilang masih tampak di luar kanopi dan sedikit lebih rendah."
+    },
+    {
+      "id": "novel-balkon-ulang",
+      "jalan": "0f92a284b1fb86b3",
+      "status": "dikerjakan",
+      "mulai": "2027-01-02T09:34:10+07:00",
+      "selesai": null,
+      "gambar_dibuat": null,
+      "catatan": ""
     }
   ]
 }
