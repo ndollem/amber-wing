@@ -33,6 +33,7 @@ def tulis(nama, judul, acuan, scene, cek, spot=None, jets=True, bayu='tertutup',
     if ukuran: acuan = [f'manga/novel/tata-letak/{nama[:7]}.png : TATA LETAK abu-abu dengan ukuran asli. MENGIKAT untuk sudut kamera, ukuran, letak, serta terang dan gelap. Rupa abu-abunya dan bonekanya TIDAK ditiru.'] + acuan
     a = '\n'.join(f'- {x}' for x in [f'{GAYA} : GAYA CETAK saja: lima tinta, butir kertas, tepi, cara menyederhanakan. Komposisinya TIDAK ditiru.'] + acuan)
     aturan = RULES + ('\n' + JETS if jets else '') + ('\n' + NOEYES if bayu == 'tertutup' else '')
+    if extra: aturan = extra + '\n\n' + aturan
     if ukuran: aturan = LAYOUT % ukuran + '\n\n' + aturan; cek = 'sudut kamera, kemiringan, dan perbandingan ukuran orang, mesin, dan bangunan sama dengan tata letaknya; tidak ada rupa boneka abu-abu; ' + cek
     periksa = f'CEK DULU: kalau {p}.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.'
     if nama in ULANG: periksa = f'INI GAMBAR ULANG. {p}.png yang lama DITOLAK: sudutnya datar dan ukurannya tidak masuk akal. Jangan dipakai sebagai acuan. Ganti nama yang lama menjadi {p}-lama.png, lalu simpan yang baru dengan nama aslinya. Kalau {p}-lama.png sudah ada, pekerjaan ini sudah selesai: berhenti.'

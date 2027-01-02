@@ -39,7 +39,7 @@ Prompt: `manga/novel/<berkas>-prompt.txt`, hasil: `manga/novel/<berkas>.png`. Se
 |---|---|---|---|---|---|
 | 1 | Prolog | Ibu dan anaknya terapung, dan jauh di bawah kaki mereka laut menyala | dari dalam laut, melihat ke atas; kapal miring di permukaan | teh keemasan dari bawah, sisanya hitam | `plat-01-prolog` |
 | 2 | 5 | Bayu menuntun jet Raka yang mati mesin keluar dari awan abu | dari belakang jet Raka yang gelap, dekat sekali | satu lampu ekor merah, dan petir di atas gunung api | `plat-02-awan-abu` |
-| 3 | 7 | Jet Gilang berhenti di depan balkon ibunya, tangan mereka sama-sama terangkat | di tengah jalan, sedikit di atas jet, menoleh ke bawah ke arahnya; miring tajam (B, menunggu pilihan Agus) | damar naik dari bawah seperti ombak, langit malam | `plat-03-balkon` |
+| 3 | 7 | Jet Gilang berhenti di depan balkon ibunya, tangan mereka sama-sama terangkat | tinggi di dekat dinding, menunduk di sepanjang punggung jet yang miring; kokpit hampir menempel ke balkon | damar naik dari bawah seperti ombak, langit malam | `plat-03-balkon` |
 | 4 | 9 | Penjaga menunduk merapikan damar di tengkuk anak yang sedang melompat | nyaris menyentuh air, melihat ke atas; Penjaga melengkung seperti jembatan | matahari sore menembus tubuh kacanya | `plat-04-laguna` |
 | 5 | 10 | Jet Raka, kecil sekali, sendirian di depan dinding cahaya | rendah di balik bahu Bayu, menengadah ke spion yang menyala di kokpit gelap | dinding toska di antara tiang asap jingga | `plat-05-spion` |
 | 6 | 11 | Bayu berteriak ke kota yang diam, Togar di sebelahnya | di udara di samping jalan layang yang putus; dua orang kecil di ujung balok raksasa | seluruh kota menyala emas dari dalam | `plat-06-jalan-layang` |
@@ -54,6 +54,8 @@ Prompt: `manga/novel/<berkas>-prompt.txt`, hasil: `manga/novel/<berkas>.png`. Se
 | 15 | 38 | Dua kokpit tua bersentuhan di puncak langit, satu kepalan mengetuk kaca | di antara dua hidung pesawat; keduanya miring saling bersandar | matahari putih yang keras dari satu sisi | `plat-15-tiga-ketukan` |
 
 **Sudut dan skala (2 Januari).** Agus menolak gambar balkon yang pertama: "Angle pengambilan gambar terlalu datar, proporsi orang, balkon dan pesawat tidak masuk akal". Ini berlaku untuk semua gambar: kamera tidak pernah setinggi mata atau menyamping seperti panggung, orang kecil di sebelah mesin dan gedung, satu bentuk besar, satu cahaya kuat.
+
+**Gambar 3 menurut Agus (2 Januari):** "Aku suka yg B, tp lebih perbesar pesawatnya dan dekatkan kokpit supaya bagian atasnya lebih mendekati balkon ... 2 org saling melambai seakan ingin berpegangan. Posisi pesawat dengan ekspose dan detail rumit yg terlihat tertelan oleh amber, bersamaan dengan bagian bawah balkon." Hanya di gambar ini kulit jetnya boleh penuh detail.
 
 Gambar 3 sampai 15 karena itu punya **tata letak 3D dengan ukuran asli** (`manga/novel/tata-letak/plat-NN.png`), dibuat lewat kode dari model pesawat game. Di prompt tata letak ini mengikat untuk sudut, ukuran, letak, dan terang gelap; rupa abu-abunya tidak ditiru. Kodenya di `novel/ilustrasi/alat/tata/`. Gambar 1 dan 2 sudah jadi dan tidak ikut diubah.
 

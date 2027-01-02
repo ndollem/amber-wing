@@ -71,7 +71,7 @@ def tangan(s,w,arah,muka,k=1,kiri=False,jari=.25,M=None,**o):
     for i,(q,l) in enumerate(zip((-.033,-.011,.011,.032),(.072,.08,.074,.058))):
         p=w+a*.095*k-x*q*k if False else w+a*.095*k+x*(-q)*k;s.kapsul(w+a*.02*k+x*(-q*.7)*k,p,.0135*k,.0125*k,M=M,**o);d=n_(a+x*(-q)*jari*14);s.kapsul(p,p+d*l*k,r,r*.85,M=M,**o)
     s.kapsul(w+a*.02*k+x*.025*k,w+a*.055*k+x*.058*k,.014*k,.012*k,M=M,**o);s.kapsul(w+a*.055*k+x*.058*k,w+a*.098*k+x*.078*k,.012*k,.01*k,M=M,**o)
-def orang(s,tinggi=1.7,M=None,pinggul=None,dada=None,kepala=None,tkn=None,tkr=None,kkn=None,kkr=None,skn=(0,-1,.3),skr=(0,-1,.3),lkn=(0,0,1),lkr=(0,0,1),baju=None,kulit=None,celana=None,rambut=None,rok=None,tebal=1,helm=None,id=20,tangan_k=None):
+def orang(s,tinggi=1.7,M=None,pinggul=None,dada=None,kepala=None,tkn=None,tkr=None,kkn=None,kkr=None,skn=(0,-1,.3),skr=(0,-1,.3),lkn=(0,0,1),lkr=(0,0,1),baju=None,kulit=None,celana=None,rambut=None,rok=None,tebal=1,helm=None,id=20,tangan_k=None,idt=None,idl=None):
     """orang menghadap +z lokal, tangan kanan di -x. semua titik dalam meter, lokal"""
     k=tinggi/1.7;baju=baju or dict(alb=(.35,)*3);kulit=kulit or dict(alb=(.6,)*3);celana=celana or baju
     P=np.array(pinggul or (0,.93*k,0),float);C=np.array(dada or P+[0,.42*k,0],float);H=np.array(kepala or C+[0,.27*k,.02*k],float);o=dict(M=M,id=id)
@@ -85,8 +85,8 @@ def orang(s,tinggi=1.7,M=None,pinggul=None,dada=None,kepala=None,tkn=None,tkr=No
     for sg,t,sk,nm in((-1,tkn,skn,'kn'),(1,tkr,skr,'kr')):
         S=C+np.array([sg*.19*k*(.5+.5*tebal),-.01*k,0])
         if t is None:t=S+np.array([sg*.06,-.52,.05])*k
-        e,w=dua(S,t,.28*k,.25*k,sk);s.kapsul(S,e,.052*k*tebal,.044*k,**o,**baju);s.kapsul(e,w,.043*k,.032*k,**o,**baju)
-        g=(tangan_k or {}).get(nm);ar=g[0] if g else n_(w-e);mk=g[1] if g else (0,0,1);tangan(s,w,ar,mk,k*1.05,kiri=sg>0,jari=g[2] if g and len(g)>2 else .12,M=M,id=id,**kulit)
+        e,w=dua(S,t,.28*k,.25*k,sk);ol=dict(M=M,id=idl or id);s.kapsul(S,e,.052*k*tebal,.044*k,**ol,**baju);s.kapsul(e,w,.043*k,.032*k,**ol,**baju)
+        g=(tangan_k or {}).get(nm);ar=g[0] if g else n_(w-e);mk=g[1] if g else (0,0,1);tangan(s,w,ar,mk,k*1.05,kiri=sg>0,jari=g[2] if g and len(g)>2 else .12,M=M,id=idt or id,**kulit)
     if rok:
         y=np.linspace(P[1]+.1*k,rok[0],8);R=[];
         for i,q in enumerate(y):
