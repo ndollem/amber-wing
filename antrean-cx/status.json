@@ -273,11 +273,11 @@
     {
       "id": "novel-balkon-ulang",
       "jalan": "0f92a284b1fb86b3",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2027-01-02T09:34:10+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
-      "catatan": ""
+      "selesai": "2027-01-02T09:37:26+07:00",
+      "gambar_dibuat": 2,
+      "catatan": "Dua PNG 1024x1536. Ulangan memperjelas kipas dalam damar, garis tipis kanopi masih di antara tangan. Maksimal lima acuan, warna ujung sirip dari empat-jet disampaikan lewat teks."
     }
   ]
 }
