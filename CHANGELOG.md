@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Antrean gambar CX
+- Gambar Cermin novel masuk antrean lagi dengan cara baru (`novel-cermin-b`): diperluas dari panel cutscene 4.3 yang sudah disetujui, dengan baju dan helm Raka menurut lembar desainnya. Gambar sebelumnya tetap disimpan. Gambar 3, 5, 13, dan 15 menyusul setelah dirancang ulang.
 - Balkon novel masuk antrean dengan sudut baru (`novel-balkon-4`): dilihat dari pojok lantai balkon seperti di cutscene, dan jetnya miring dengan kokpit menghadap Ibu. Gambar sebelumnya disimpan sebagai `plat-03-balkon-v3.png`.
 - Gambar 5, 8, dan 15 novel masuk antrean sebagai `novel-kokpit`: orang, kursi, dan kokpit sekarang berukuran asli, dan pesawat tidak punya spion. Gambar 5 memakai nama baru `plat-05-menoleh.png`; `plat-05-spion.png` tetap disimpan.
 - Gambar 15 novel (tiga ketukan) ditarik dari antrean dengan alasan yang sama seperti gambar 8. `novel-gambar-4` ditutup dan gambar 12 sampai 14 pindah ke `novel-gambar-4b`.
