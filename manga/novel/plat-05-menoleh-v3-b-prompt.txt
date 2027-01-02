@@ -9,6 +9,7 @@ GAMBAR ACUAN (sertakan semua):
 2. manga/acuan/pesawat/empat-jet.png : bentuk jet. Kolom PERTAMA (ujung sirip jingga) = jet BAYU, kolom KEDUA (ujung sirip merah) = jet RAKA. Lorengnya tidak ditiru.
 3. manga/desain/bayu.png : BAYU: topi, kacamata, seragam, ban lengan.
 4. manga/acuan/laguna/kapal-armada.png : bentuk KAPAL armada.
+5. manga/novel/tata-letak/alap-gilang.png : BENTUK jet ALAP dari tiga arah, dipakai untuk KEDUA jet. Warna ujung siripnya ikut acuan 2, bukan kuning.
 Jangan menjiplak, menempel, atau menyusun ulang potongan dari acuan 2 dan seterusnya. Gambar semuanya baru, dengan satu cahaya dan satu perspektif.
 
 PROMPT GAMBAR:
@@ -30,7 +31,7 @@ WHO
 
 FEW FACTS THAT MUST BE RIGHT
 - Bayu sits in his seat, held by his belts: hips forward, chest turned a little, head turned over the shoulder as far as a real neck can. Head, neck, shoulders and arms connected and natural; five fingers on a hand. He and his cockpit are in true scale: the cockpit is only twice as wide as his shoulders, and his head stands clear under the dome.
-- Both jets have the same shape, that of image 2, with straight bodies from nose to tail and two tail fins. Bayu's: dark violet, AMBER tips. Raka's: red tips, the only red spot in the distance. It flies nose first and dips one wing.
+- BOTH JETS ARE THE ALAP of image 5, and their shape must be recognisable at a glance from the jet sheet: a long slim body, straight from nose to tail; a LONG SHARP POINTED NOSE, about as long as the canopy; a low narrow teardrop canopy, one fifth of the length of the jet and only as wide as one seat, well behind the nose tip; behind the canopy on each side one upright box-shaped air intake with straight parallel vent blades, separate from the slim nose; broad cropped wings set far back; two tall tail fins leaning outward, small tailplanes, two round engines at the tail. Not a fat airliner nose, not a big bubble, no fan. Bayu's: dark violet, AMBER fin tips. Raka's: red tips, the only red spot in the distance; it flies nose first and dips one wing.
 - Air intakes: square, closed by straight parallel vent blades, never a fan.
 - Bayu's eyes are never visible. No mirrors anywhere. No explosion, no missiles. Nobody else in the picture; the ferry, if shown, is one small dark boat with a lamp.
 
