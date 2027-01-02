@@ -12,8 +12,8 @@ Agus: "banyak sekali kondisi tidak proporsional dan tidak konsistem denagn bentu
 | 6 Jalan layang | Pertahankan | Bayu, Togar, dan kain merah di tangan kiri cocok | |
 | 7 Lumbung | Pertahankan | Piringan, perut berlubang, dan tiang patah cocok; jet hanya siluet | |
 | 8 Cermin | Ulang, rancangan selesai | Baju, helm, sarung tangan Raka tidak ikut lembar; kubah seharusnya madu; badan di luar kursi | 4.3 `halaman-dekat-1-gabungan`, panel kelima |
-| 9 Telapak Rosa | Sudah dirapikan tanpa CX: `plat-09-telapak-rosa-v2.png` | Dulu jetnya ramping dan Mateo kurus. Sekarang jetnya model `mateo` dari game (gemuk, jingga, kerah putih, mesin di sayap), kanopinya terbuka dan kosong; Mateo 1,32 kali lebih lebar | `alat/tata/rapikan_09.py` |
-| 10 Lorong jantung | Sudah dirapikan tanpa CX: `plat-10-lorong-jantung-v2.png` | Keempat jet diganti model game: Amber Wing, Cole, Hana, Zainab. Penjaga dan lorongnya tidak berubah | `alat/tata/rapikan_10.py` |
+| 9 Telapak Rosa | Sudah dirapikan tanpa CX: `plat-09-telapak-rosa-v2.png` | Dulu jetnya ramping dan Mateo kurus. Sekarang jetnya model `mateo` dari game (gemuk, satu warna jingga, kerah putih, mulut mesin berbilah lurus), kanopinya terbuka dan kosong; Mateo 1,32 kali lebih lebar | `alat/tata/rapikan_09.py` |
+| 10 Lorong jantung | Sudah dirapikan tanpa CX: `plat-10-lorong-jantung-v2.png` | Keempat jet diganti model game: Amber Wing (tanpa roda dan rumahnya, yang tidak ada di lembar terbang), Cole (mulut mesin berbilah lurus), Hana, Zainab. Penjaga dan lorongnya tidak berubah | `alat/tata/rapikan_10.py` |
 | 11 Satu lampu | Sudah dirapikan tanpa CX: `plat-11-satu-lampu-v2.png` | Baju Raka kini sisik toska dengan garis cahaya di dada, sarung tangan, helm toska dengan visor retak (bab 30), mulutnya garis datar. Orang lain tidak berubah | `alat/tata/rapikan_11.py` |
 | 12 Geladak Teratai | Pertahankan | Kapal dan kapal selam cocok | |
 | 13 Dua lingkaran | Ulang | Leher Penjaga terputus | 2.3-tengah `halaman-desa-gabungan`, panel kiri bawah (Penjaga berlutut); 6.3 `persimpangan`, panel pertama |

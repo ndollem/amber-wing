@@ -32,7 +32,7 @@ Jangan ditimpa dengan `kokpit.py 8`; hasil lamanya disimpan sebagai `plat-08-bon
 
 ## Merapikan gambar jadi tanpa CX
 
-`jet_tempel.py` menggambar jet asli dari game dalam warna tinta; `tambal.py` menutup bekas benda lama dengan isi di sekitarnya. Asli tetap disimpan, hasilnya berakhiran `-v2`.
+`jet_tempel.py` menggambar jet asli dari game dalam warna tinta; `tambal.py` menutup bekas benda lama dengan isi di sekitarnya. `lukis()` memberi warna tanpa garis tepi (tepi krem di sisi terang, bayangan tinta di sisi gelap), `satukan()` menyamakan ketajaman dan butir kertasnya dengan gambar CX. Asli tetap disimpan, hasilnya berakhiran `-v2`.
 
 ```
 node ekspor.mjs mateo hana zainab cole amber-wing

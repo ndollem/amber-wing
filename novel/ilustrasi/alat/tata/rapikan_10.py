@@ -10,18 +10,29 @@ else:
     dd=daerah([(0,320),(740,740),(720,788),(0,785)]);A=tambal(A,h&(X>=560),dd&(X>=540)&~h,lapis=3);A=tambal(A,h&(X<560),dd&~(h&(X<560)));np.save(T_,A)
 F=.85;VX,VY=755,745;cam=dict(mata=(0,0,0),ke=(0,0,-1),f=F,cx=VX/W,cy=VY/H)
 def letak(px,py,d,roll=0,yaw=0):return M_(((px-VX)/W/F*d,(VY-py)/W/F*d,-d),180+yaw,0,roll)
-def urat(Q): # urat amber di sayap Amber Wing: tepi sel acak
-    r=np.random.default_rng(5);c=np.stack([r.uniform(1.5,9,26),r.uniform(-4,8,26)],1);p=np.stack([abs(Q[...,0]),Q[...,2]],-1);q=p+.25*np.stack([np.sin(p[...,1]*3),np.sin(p[...,0]*4)],-1)
-    d=np.sort(np.linalg.norm(q[...,None,:]-c,axis=-1),-1);return (d[...,1]-d[...,0]<.10)&(abs(Q[...,0])>1.7)
-ung=[(0,PL),(.30,UN*.9+PL*.1),(.62,LI*.8+UN*.2)];put=[(0,UN),(.30,LI),(.50,KR*.9+OR*.1),(.8,KR)];tos=[(0,PL),(.28,TS),(.55,TS*.6+KR*.4)];mas=[(0,AB*.5+PL*.5),(.3,AB),(.6,OR)];gel=[(0,PL),(.5,UN)]
-sel=lambda Q:np.ones(Q.shape[:2],bool)
-AW={0:[(sel,put),(lambda Q:(Q[...,2]<-7.2),ung),(lambda Q:(abs(Q[...,0])>7.6),ung),(lambda Q:urat(Q)&(abs(Q[...,1])<1.),[(0,OR)])],1:put,2:[(0,OR)],3:gel,4:put,5:[(0,AB),(.35,OR),(.75,KR)],6:ung,7:gel,8:gel,9:gel,11:tos,12:mas}
-biru=[(0,PL),(.25,TS),(.52,TS*.62+KR*.38),(.85,TS*.35+KR*.65)];CO={0:[(sel,biru),(lambda Q:(Q[...,2]<-7),put)],1:mas,2:[(0,OR)],3:gel,4:put,5:AW[5],6:put,7:gel,8:gel,9:gel}
-HA={0:put,1:put,2:[(0,OR)],3:gel,4:put,5:AW[5],6:ung,7:gel,8:gel,9:gel};pasir=[(0,UN),(.3,AB*.6+KR*.4),(.5,OR*.45+KR*.55),(.8,KR)];ZA={0:pasir,1:mas,2:[(0,OR)],3:gel,4:put,5:AW[5],6:ung,7:gel,8:gel,9:gel}
+def urat(Q): # urat amber di sayap Amber Wing: garis tipis antar sel acak, sebagian saja
+    r=np.random.default_rng(5);c=np.stack([r.uniform(1.5,9,20),r.uniform(-4,8,20)],1);p=np.stack([abs(Q[...,0]),Q[...,2]],-1);q=p+.25*np.stack([np.sin(p[...,1]*3),np.sin(p[...,0]*4)],-1)
+    D_=np.linalg.norm(q[...,None,:]-c,axis=-1);i=D_.argmin(-1);d=np.sort(D_,-1);return (d[...,1]-d[...,0]<.085)&(i%3>0)&(abs(Q[...,0])>1.7)
+px=lambda M:-M[2,3]/F/W # satu piksel dalam meter di jarak jet itu
+def garisan(Q,zs,M,ax=1.5):return np.any([abs(Q[...,2]-z)<.55*px(M) for z in zs],0)
+def cat_aw(k,Q,M):
+    x,y,z=abs(Q[...,0]),Q[...,1],Q[...,2];b=(k==0)|(k==4);tepi_=(x>1.6)&(z<-5.0+(x-1.3)*1.52)&b;u=(b&((z<-7.4)|(x>7.6)))|(k==6)|tepi_;T=(k==11);E=(k==12)|(k==1)&(z<-8);return {'putih':b&~u|(k==1)&(z>=-8),'ungu':u,'toska':T,'mas':E|(k==2),'kaca':k==5,'gelap':np.isin(k,(3,7,8,9))}
+def cat_co(k,Q,M):
+    z=Q[...,2];lb=(k==8)&(z<1.5)&(z>.5);return {'biru':(k==0)&(z>=-6.9),'putih':((k==0)&(z<-6.9))|(k==4)|(k==6),'mas':(k==1)|(k==2),'kaca':k==5,'gelap':np.isin(k,(3,7,8,9))}
+def cat_ha(k,Q,M):return {'putih':np.isin(k,(0,1,4)),'ungu':k==6,'kaca':k==5,'mas':k==2,'gelap':np.isin(k,(3,7,8,9))}
+def cat_za(k,Q,M):return {'pasir':np.isin(k,(0,4)),'mas':np.isin(k,(1,2)),'ungu':k==6,'kaca':k==5,'gelap':np.isin(k,(3,7,8,9))}
 kaca=lambda y,w,h,z0,z1:lambda s,M:s.elips((0,y,(z0+z1)/2),(w,h,(z1-z0)/2),M,nu=40,nv=24,alb=(.5,.5,.5),id=105)
-ROL,YAW=[float(v) for v in os.environ.get('AW','40,0').split(',')]
-DAFTAR=[('zainab',letak(697,741,270),ZA,kaca(.98,.56,.78,-6.7,-3.2),None),('hana',letak(622,730,132),HA,kaca(.58,.48,.66,-8.1,-4.5),None),('cole',letak(512,712,72,4),CO,kaca(1.05,.72,.92,-6.5,-2.7),None),('amber-wing',letak(300,672,36,ROL,YAW),AW,None,lambda P,i,m:(i>=91)&(i<=102))]
-for nm,M,R,tb,bg in DAFTAR:
-    z,k,Q,t,d,s=potret('p10',nm,M,cam,W*S,H*S,24,bg,tb);ada=(k>=0)&(k<13);o=warnai(k,nd.gaussian_filter(t,S),Q,R,3,.03);jauh=min(1,max(0,(-M[2,3]-41)/300));o=garis_tepi(o,ada,k,d,1.1*S if nm in('amber-wing','cole') else .6*S)
-    o=campur(o,KR*.6+OR*.4,jauh*.9);A=tempel(A,o,ada,S);print(nm,ada.sum()/S/S)
+# potongan 90 sampai 102 Amber Wing adalah roda dan rumahnya, tidak ada di lembar terbangnya; 19 dan 45 Cole adalah kerucut di tengah mulut mesin
+ROL=float(os.environ.get('AW','40'))
+DAFTAR=[('zainab',letak(697,741,270),cat_za,kaca(.98,.56,.78,-6.7,-3.2),None),('hana',letak(622,730,132),cat_ha,kaca(.58,.48,.66,-8.1,-4.5),None),('cole',letak(512,712,72,4),cat_co,kaca(1.05,.72,.92,-6.5,-2.7),lambda P,i,m:(i==19)|(i==45)),('amber-wing',letak(300,672,36,ROL),cat_aw,None,lambda P,i,m:(i>=90)&(i<=102))]
+for nm,M,cat,tb,bg in DAFTAR:
+    z,k,Q,t,d,s=potret('p10',nm,M,cam,W*S,H*S,40,bg,tb,dict(sun=eval(os.environ.get('SUN','(.3,.66,-.56)')),sunc=(2.1,)*3,sunr=.05,sky0=(.10,)*3,skyh=(.22,)*3,sky1=(.34,)*3));ada=(k>=0)&(k<13);dekat=nm in('amber-wing','cole')
+    o=lukis(k,t,Q,ada,d,cat(k,Q,M),(.45,-.9),S,eval(os.environ.get('TR','(.16,.84)')),1.9 if dekat else .7,.022,3,.35)
+    if nm=='amber-wing':
+        x=abs(Q[...,0]);r=urat(Q)&np.isin(k,(0,4))&(x<7.4)&(Q[...,2]>-5.0+(x-1.3)*1.52+.25);o[r]=o[r]*.2+C(226,132,48)*.8;g=garisan(Q,(-6.2,-1.4,1.8),M)&(x<1.25)&np.isin(k,(0,4))&ada;o[g]=o[g]*.6
+    if nm in('amber-wing','cole'): # satu kilau panjang di kaca
+        z0,z1,yk=(-7.,-3.4,.92) if nm=='amber-wing' else (-6.,-3.4,1.55);r=(k==5)&(Q[...,2]>z0)&(Q[...,2]<z1)&(abs(Q[...,1]-yk-.0*Q[...,2])<.09)&(Q[...,0]*1.>0);o[r]=C(253,226,170)
+    if nm=='cole':
+        m=(k==8)&(Q[...,2]<1.6)&(Q[...,1]>.5);b=bilah(Q,.72,2.4,4);o[m&(b<.5)]=C(40,25,36);o[m&(b>=.5)]=C(150,116,98);g=garisan(Q,(-3.4,-.6,2.6),M)&(k==0)&(abs(Q[...,0])<1.3);o[g]=o[g]*.6
+    jauh=min(1,max(0,(-M[2,3]-36)/300));o=campur(o,C(238,176,104),jauh*.85);A=satukan(o,ada,A,S);print(nm,int(ada.sum()/S/S))
 Image.fromarray(A.clip(0,255).astype('uint8')).save(ke)

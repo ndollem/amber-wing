@@ -21,19 +21,28 @@ def tambah(s,M):
     for c,r_,w in(((0,-1.2,-4.5),.30,.11),((1.35,-1.3,.9),.42,.16),((-1.35,-1.3,.9),.42,.16)):
         b=np.array([c[0],-2.55+r_,c[2]]);s.kapsul(c,b,.11,.09,M,id=103,**k);s.kapsul(b-[w,0,0],b+[w,0,0],r_*.999,None,M,nu=26,nv=2,id=109,alb=(.08,)*3)
     s.quad([-60,0,-90],[-60,0,-2],[60,0,-2],[60,0,-90],alb=(.6,)*3,id=190)
-TAN=OR*.5+KR*.5;CK=AB*.75+PL*.25;UT=campur(MR,PL,.45)
-def petak(Q):
-    ax=abs(Q[...,0]);a=np.floor(Q[...,2]*.62+20);b=np.floor(np.where(ax>1.75,ax*.55,Q[...,1]*.8)+10);h=np.modf(np.sin(a*12.9+b*78.2)*437.5)[0]%1;return h
-def sabuk(Q):
-    g=abs((np.arctan2(Q[...,1],Q[...,0])*2.55)%1-.5)*2;q=(Q[...,2]-1.5)/2.1;return (abs(Q[...,0])<1.75)&(q>0)&(q<1),g,q
-sel=lambda Q:np.ones(Q.shape[:2],bool);ramp=lambda c:[(0,campur(c,PL,.72)),(.26,campur(c,PL,.42)),(.46,c),(.80,campur(c,KR,.45))]
-badan=[(sel,ramp(OR)),(lambda Q:petak(Q)<.22,ramp(OR*.72+KR*.28)),(lambda Q:(petak(Q)>.80),ramp(OR*.5+AB*.5)),(lambda Q:sabuk(Q)[0],ramp(UT)),(lambda Q:sabuk(Q)[0]&((sabuk(Q)[2]<.1)|(sabuk(Q)[2]>.9)|(abs(sabuk(Q)[2]-.5)<.07)),ramp(KR)),(lambda Q:sabuk(Q)[0]&(abs(sabuk(Q)[2]-.3-sabuk(Q)[1]*.4)<.1),ramp(OR)),(lambda Q:(abs(Q[...,0])<1.)&(Q[...,2]<-6.1),ramp(OR))]
-gel=[(0,PL),(.5,UN)];RS={0:badan,1:ramp(OR),2:[(0,OR)],3:[(0,PL),(.3,UN),(.6,UN*.5+KR*.5)],4:[(0,UN),(.28,UN*.45+KR*.55),(.48,KR)],5:[(0,AB),(.3,TAN),(.62,KR)],6:ramp(UT),7:gel,8:gel,9:gel}
-z,k,Q,t,d,s=potret('p09','mateo',M,cam,W*S,H*S,40,lambda P,i,m:(i==3)|(i==4),tambah,dict(sun=(.82,.62,.22),sunc=(1.7,)*3,sky0=(.30,.22,.14),skyh=(.5,)*3,sky1=(.6,)*3))
-print('ujung',[tuple(int(v) for v in s.titik(pindah(np.array([p]),M)[0])[:2]) for p in((0,0,-6.9),(0,.6,7.5),(9.3,2.5,0),(-9.3,2.5,0),(0,-2.55,0))])
+def cat(k,Q):
+    x,y,z=abs(Q[...,0]),Q[...,1],Q[...,2];sb=(k==0)&(x<1.75)&(z>1.5)&(z<3.6);return {'jingga':((k==0)&~sb)|(k==1)|(k==2),'anggur':sb|(k==6),'krem':k==4,'kaca':k==5,'gelap':np.isin(k,(3,7,8,9))}
+z,k,Q,t,d,s=potret('p09','mateo',M,cam,W*S,H*S,60,lambda P,i,m:(i==3)|(i==4),tambah,dict(sun=eval(os.environ.get('SUN','(.75,.62,-.2)')),sunc=(1.9,)*3,sunr=.05,sky0=(.03,)*3,skyh=(.20,)*3,sky1=(.42,)*3))
 # bayangan di rumput: gelap berbutir searah batang rumput
-b_=(k==90)&(d<60);P_=t/np.median(t[b_&(t>np.percentile(t[b_],60))]);P_=nd.median_filter(P_,7);by=(b_&(P_<.72)).reshape(H,S,W,S).mean((1,3));q_,n=nd.label(by>.4);by=by*np.isin(q_,1+np.nonzero(nd.sum(by,q_,range(1,n+1))>400)[0]);by=nd.gaussian_filter(by,1.2);g=bising(H,W,(1.2,4),9);m=((by+g*.16>.5)&(by>.1))[...,None];A=np.where(m,A*.28+PL*.5+TS*.22,A)
-ada=(k>=0)&(k<13);q_,n=nd.label(ada);ada&=np.isin(q_,1+np.nonzero(nd.sum(ada,q_,range(1,n+1))>900)[0]);o=warnai(k,nd.gaussian_filter(t,.8*S),Q,RS,5,.045);o=garis_tepi(o,ada,k,d,1.0*S);o+=bising(H*S,W*S,1,7)[...,None]*5;A=tempel(A,o,ada,S)
+b_=(k==90)&(d<60);P_=t/np.median(t[b_&(t>np.percentile(t[b_],60))]);P_=nd.median_filter(P_,7);by=(b_&(P_<.72)).reshape(H,S,W,S).mean((1,3));q_,n=nd.label(by>.4);by=by*np.isin(q_,1+np.nonzero(nd.sum(by,q_,range(1,n+1))>400)[0])*~daerah([(0,200),(206,200),(206,520),(0,520)])
+# tepinya pecah mengikuti arah helai rumput (miring ke kanan atas), dan beberapa helai terang tetap menembus bayangan
+g=nd.rotate(bising(H*2,W*2,(.7,5),9),24,reshape=False,order=1)[H//2:H//2+H,W//2:W//2+W];g/=g.std();A=campur(A,0,0);l=A@[.3,.59,.11];m=((nd.gaussian_filter(by,2.6)+g*.17>.5)&(by+nd.gaussian_filter(by,4)>.1)&~((g>1.25)&(l>150)))[...,None];A=np.where(m,np.clip(C(46,30,44)+(A-A.mean((0,1)))*.16,0,255),A)
+ada=(k>=0)&(k<13);q_,n=nd.label(ada);ada&=np.isin(q_,1+np.nonzero(nd.sum(ada,q_,range(1,n+1))>900)[0]);
+hl=lambda v,a,b:np.clip((v-a)/(b-a),0,1)**2*(3-2*np.clip((v-a)/(b-a),0,1));ms=(k==1)&(abs(abs(Q[...,0])-3.1)<.9);y_=np.where(ms,(Q[...,1]-.85)*1.6,Q[...,1]);PR=np.where(np.isin(k,(0,1,4,6)),.16*hl(y_,.2,1.3)-.62*(1-hl(y_,-1.15,.25)),0.);PR=np.where(k==4,PR*.3+.12,PR) # sisi bawah badan dan mesin jatuh ke bayangan tinta
+latar_=np.repeat(np.repeat(A,S,0),S,1);o=lukis(k,t,Q,ada,d,cat(k,Q),(.5,-.85),S,eval(os.environ.get('TR','(.14,.86)')),2.3,.016,5,.35,PR)
+q=(k==5)&nd.binary_erosion(k==5,iterations=round(2.4*S));o[q]=o[q]*.34+latar_[q]*.52+C(52,38,18);r=q&nd.binary_dilation(k!=5,iterations=round(7*S))&~nd.binary_dilation(k!=5,iterations=round(5*S))&(np.arange(H*S)[:,None]<285*S);o[r]=C(250,222,168);e=(k==5)&~q;o[e]=o[e]*.4+C(248,218,164)*.6 # kaca kanopi: tembus, berbingkai terang
+m=(k==8)&(Q[...,2]<-2.2)&(Q[...,1]>.2)&(Q[...,1]<1.5);b=bilah(Q,.35,1.4,4);o[m&(b<.5)]=C(40,25,36);o[m&(b>=.5)]=C(120,78,66) # mulut udara berbilah lurus
+g=np.any([abs(Q[...,2]-v)<.5*jr/F/W for v in(-5.4,1.0)],0)&(k==0)&(abs(Q[...,0])<1.75);o[g]=o[g]*.62
+B_=A.copy();A=satukan(o,ada,A,S)
+# rumput di depan roda: helai tak rata dari latar menutup sedikit bagian bawahnya
+r=np.random.default_rng(8);rd=((k==9)&ada).reshape(H,S,W,S).mean((1,3))>.4;lb,n=nd.label(rd)
+for i in range(1,n+1):
+    ys,xs=np.nonzero(lb==i)
+    if len(ys)<60:continue
+    b=ys.max()
+    for x in range(xs.min()-2,xs.max()+3):
+        h_=int(r.integers(1,6)) if r.random()<.75 else int(r.integers(5,10));y0=b-h_+1;sl=slice(y0,b+3);A[sl,min(W-1,x+1)]=B_[slice(y0+14,b+17),x]
 # ---- Mateo: orang yang sama, bahu dan badannya 1,32 kali lebih lebar
 ys,xs=np.nonzero(org);cx=633;k_=1.32;yy,xx=np.mgrid[:H,:W].astype(float);u=cx+(xx-cx)/k_;halus=nd.gaussian_filter(org.astype(float),.7);a=nd.map_coordinates(halus,[yy,u],order=1)[...,None];a=np.clip((a-.25)/.5,0,1);c=np.stack([nd.map_coordinates(A0[...,i],[yy,u],order=1) for i in range(3)],-1);h=nd.binary_dilation(a[...,0]>.5,iterations=2)[...,None]&(a<.5);A=np.where(h,A*.35+KR*.65,A);A=A*(1-a)+c*a
 Image.fromarray(A.clip(0,255).astype('uint8')).save(ke)
