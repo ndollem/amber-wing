@@ -296,6 +296,15 @@
       "selesai": "2027-01-02T11:39:31+07:00",
       "gambar_dibuat": 7,
       "catatan": "Semua PNG 1024x1536. Laguna, Spion, Jalan Layang masing-masing diulang sekali untuk posisi tangan. Sambungan lengan kanan Penjaga masih janggal. Lumbung tanpa ulangan."
+    },
+    {
+      "id": "novel-gambar-3b",
+      "jalan": "d3dfa0d2dba174e9",
+      "status": "dikerjakan",
+      "mulai": "2027-01-02T14:37:10+07:00",
+      "selesai": null,
+      "gambar_dibuat": null,
+      "catatan": ""
     }
   ]
 }
