@@ -1,0 +1,80 @@
+{
+ "plat": {
+  "1": {
+   "bab": 0,
+   "berkas": "novel/ilustrasi/plat/plat-01-prolog.png",
+   "sesudah": "Jadi ia melihat Ibu."
+  },
+  "2": {
+   "bab": 5,
+   "berkas": "novel/ilustrasi/plat/plat-02-awan-abu.png",
+   "sesudah": "Mereka berputar. Ia menjaga jarak"
+  },
+  "3": {
+   "bab": 7,
+   "berkas": null,
+   "sesudah": "Bayu menunggu bunyinya."
+  },
+  "4": {
+   "bab": 9,
+   "berkas": "novel/ilustrasi/plat/plat-04-laguna.png",
+   "sesudah": "Yang satu berhenti di dekat anak"
+  },
+  "5": {
+   "bab": 10,
+   "berkas": null,
+   "sesudah": "\"Nah,\" kata Raka. Bangga."
+  },
+  "6": {
+   "bab": 11,
+   "berkas": "novel/ilustrasi/plat/plat-06-jalan-layang.png",
+   "sesudah": "Suaranya pergi lama sekali."
+  },
+  "7": {
+   "bab": 17,
+   "berkas": "novel/ilustrasi/plat/plat-07-lumbung.png",
+   "sesudah": "Dari celah-celahnya"
+  },
+  "8": {
+   "bab": 20,
+   "berkas": null,
+   "sesudah": "Sosok di dalam kokpit itu bergerak."
+  },
+  "9": {
+   "bab": 24,
+   "berkas": "novel/ilustrasi/plat/plat-09-telapak-rosa-v2.png",
+   "sesudah": "Di pintu Rajawali Mam"
+  },
+  "10": {
+   "bab": 28,
+   "berkas": "novel/ilustrasi/plat/plat-10-lorong-jantung-v2.png",
+   "sesudah": "Mereka berdiri di sepanjang lorong itu"
+  },
+  "11": {
+   "bab": 30,
+   "berkas": "novel/ilustrasi/plat/plat-11-satu-lampu-v2.png",
+   "sesudah": "Marsekal duduk di lantai dengan kepala"
+  },
+  "12": {
+   "bab": 31,
+   "berkas": "novel/ilustrasi/plat/plat-12-geladak-teratai.png",
+   "sesudah": "Mereka ada di geladak."
+  },
+  "13": {
+   "bab": 34,
+   "berkas": "novel/ilustrasi/cetak/plat-13-dua-lingkaran-cetak.png",
+   "sesudah": "Makhluk itu membungkuk.",
+   "cetak": true
+  },
+  "14": {
+   "bab": 37,
+   "berkas": "novel/ilustrasi/plat/plat-14-ibu.png",
+   "sesudah": "Ia berumur dua puluh delapan tahun."
+  },
+  "15": {
+   "bab": 38,
+   "berkas": null,
+   "sesudah": "Ia mengetuk kaca itu dengan buku jari."
+  }
+ }
+}
