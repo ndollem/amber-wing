@@ -77,7 +77,7 @@ const ceritaDibuka = async () => { for (let i = 0; i < 8; i++) { await ketuk('#t
 console.log('      ketukan sampai cerita terbuka:', await ceritaDibuka()); const main = await sampai('Number(document.querySelector("#ms-cut.on .cs-root")?.dataset.t ?? 0) > 3', 150)
 harus('cutscene prolog terunduh dari situs dan berjalan', main, JSON.stringify(await js('({ ...document.querySelector("#ms-cut.on .cs-root")?.dataset })'))); await foto('02-cutscene'); harus('ada suara saat cutscene', suara() > 0, suara())
 // pindah aplikasi
-sh('input keyevent 3'); await tunggu(2500); harus('di latar: halaman tersembunyi', await js('document.hidden') === true); harus('di latar: suara berhenti', suara() === 0, suara())
+sh('input keyevent 3'); harus('di latar: halaman tersembunyi', await sampai('document.hidden', 15)); await tunggu(1000); harus('di latar: suara berhenti', suara() === 0, suara())
 mulai(); await tunggu(2500); harus('kembali ke game, adegannya masih ada', await js(ada('#ms-cut.on .cs-root')) === true); await foto('03-kembali-dari-latar')
 // tombol kembali
 await kembali(); harus('Kembali di cutscene tidak menutup aplikasi', diDepan()); await foto('04-sesudah-kembali')
