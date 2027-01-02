@@ -318,11 +318,11 @@
     {
       "id": "novel-kokpit",
       "jalan": "6854f8a3ce4a2c81",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2027-01-02T14:56:13+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
-      "catatan": ""
+      "selesai": "2027-01-02T15:04:29+07:00",
+      "gambar_dibuat": 6,
+      "catatan": "PNG 1024x1536, masing-masing satu ulangan. Menoleh memperbaiki lutut, Bayu masih besar. Cermin memperbaiki helm, tangan besar tampak terpisah. Tiga Ketukan memperbaiki skala, pilot masih besar, Bayu tampak mengetuk dengan kanan, enam rusuk emas."
     }
   ]
 }
