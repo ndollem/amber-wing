@@ -1,4 +1,4 @@
-"""Gambar 5 dan 8: orang di dalam kokpit, dalam ukuran asli. Dipakai: python3 kokpit.py LEBAR SAMPEL 5 8"""
+"""Gambar 5, 8, dan 15: orang di dalam kokpit, dalam ukuran asli. Dipakai: python3 kokpit.py LEBAR SAMPEL 5 8 15"""
 import sys,json;from tata2 import *
 MERAH=(176,52,44)
 def cincin(nama,i): return [np.array(q) for q in json.load(open(AKAR+f'novel/teknis/model/{nama}.json'))['potongan'][i]['rings']]
@@ -122,6 +122,51 @@ def p08b():
     for i in range(16): s.elips((r.uniform(-500,4500),r.uniform(700,2600),3900+r.uniform(0,500)),(r.uniform(400,1100),r.uniform(30,80),60),id=54,nu=24,**G(.5))
     s.J=np.diag([9999,9999,9999,1.]).astype(float)
     return s,dict(**k,sky0=(.3,)*3,sky1=(.2,)*3,skyh=(.95,)*3,sun=(1,.3,.6),sunc=(2.2,)*3),{10:[(0,0),(.4,1),(.66,3),(.84,4)],11:[(0,2),(.66,3),(.85,4)],13:[(0,0),(.42,3),(.62,4)],14:[(0,0),(.75,1)],18:[(0,3),(.6,4)],19:[(0,1)],50:[(0,1),(.5,3),(.8,4)],52:[(0,1)],53:[(0,4)],54:[(0,1)],-1:[(0,1),(.55,3),(.82,4)],20:[(0,1),(.37,3),(.66,4)],27:[(0,1),(.37,3),(.66,4)],21:[(0,0),(.36,1),(.6,3)],25:[(0,3),(.55,4)],26:[(0,3),(.8,4)],24:[(0,0),(.5,3)],29:[(0,0),(.5,3)],22:[(0,4)],23:[(0,5)],28:[(0,3)]},.95
+KC=[(-6.5,.05,.75),(-5.8,.5,1.4),(-4.8,.71,1.94),(-3.8,.7,1.9),(-2.7,.5,1.55)]
+def p15b():
+    """Pipit (Bayu) dan jet Cole miring saling bersandar, kubah kacanya bersentuhan di titik nol; kamera di antara dua hidungnya"""
+    s=Adegan();cp=np.array([0,1.6,-2.1]);cc=np.array([0,1.05,-4.7]);RP=M_((0,0,0),-7,0,36);RC=M_((0,0,0),9,0,-36)
+    P=M_(tuple(np.array([1.14,0,0])-RP[:3,:3]@cp),-7,0,36);C=M_(tuple(np.array([-.8,.0,0])-RC[:3,:3]@cc),9,0,-36)
+    pecah('pipit',lambda a,b,i:(i==1)&(b[:,1]>.6)&(b[:,2]>-4)&(a[:,2]<-.5));pecah('cole',lambda a,b,i:(i==0)&(b[:,1]>.3)&(b[:,2]>-6.7)&(a[:,2]<-2.5)&(a[:,0]<.9)&(b[:,0]>-.9))
+    s.model('pipit-h',P,{0:G(.75),6:G(.28),3:G(.3),7:G(.3),'lain':G(.6)},id=10,buang=lambda Q,i,m:(i==3)|(i==4)|(i==6)|(i==1)&(Q[:,1]>.8)&(Q[:,2]>-3.6)&(Q[:,2]<-.9)&(abs(Q[:,0])<1.0))
+    s.model('cole-h',C,{0:G(.24),1:G(.45),3:G(.3),8:G(.1),4:G(.8),'lain':G(.3)},id=11,buang=lambda Q,i,m:(i>=10)&(i<=12)|(i==0)&(Q[:,1]>.45)&(Q[:,2]>-6.3)&(Q[:,2]<-2.9)&(abs(Q[:,0])<.66));s.model('cole-orbit',C,{1:G(.35),4:G(.35),'lain':G(.3)},id=12)
+    KP_=[(-4.25,.05,1.3),(-3.9,.6,2.0),(-3.3,.95,2.5),(-2.6,1.1,2.75),(-1.7,1.07,2.7),(-.95,1.0,2.45)]
+    for zq in(-3.35,-1.2): rantai(s,busur(KP_,zq,1.25),.026,M=P,id=14,**G(.4))
+    for k in(0,-1): rantai(s,np.array([busur(KP_,v,1.25)[k] for v in np.linspace(-4.15,-1.0,20)]),.045,M=P,id=14,**G(.4))
+    for zq in(-5.75,-3.3): rantai(s,busur(KC,zq,.72),.025,M=C,id=13,**G(.4))
+    for k in(0,-1): rantai(s,np.array([busur(KC,v,.72)[k] for v in np.linspace(-6.4,-2.8,20)]),.035,M=C,id=13,**G(.4))
+    u=np.linspace(0,np.pi,20)
+    # kokpit Pipit: lantai, panel, kursi
+    s.kotak((-.95,.55,-3.5),(.95,.62,-.9),M=P,id=15,**G(.06));s.kotak((-.95,.6,-1.25),(.95,1.5,-1.1),M=P,id=15,**G(.08))
+    s.jala(pindah(np.stack([np.stack([.7*np.cos(u),1.3+.28*np.sin(u),0*u+z],-1) for z in(-3.7,-2.95)]),P),None,id=15,**G(.12));s.kotak((-.68,.7,-3.0),(.68,1.34,-2.92),M=P,id=15,**G(.12))
+    kursi(s,P,z=-1.72,y=1.27,gel=.14,id=16)
+    # kokpit Cole
+    s.kotak((-.58,-.1,-6.2),(.58,0,-2.9),M=C,id=15,**G(.06));s.kotak((-.58,0,-3.95),(.58,.9,-3.7),M=C,id=15,**G(.08))
+    for g in(-1,1): s.kotak((min(g*.6,g*.56),0,-6.2),(max(g*.6,g*.56),.7,-2.9),M=C,id=15,**G(.07))
+    s.jala(pindah(np.stack([np.stack([.52*np.cos(u),.7+.16*np.sin(u),0*u+z],-1) for z in(-6.3,-5.65)]),C),None,id=15,**G(.12));s.kotak((-.5,.2,-5.72),(.5,.72,-5.65),M=C,id=15,**G(.12))
+    kursi(s,C,z=-4.38,y=.42,gel=.14,id=16)
+    Y=M_((0,0,0),180);lo=lambda *q:(-q[0],q[1],-q[2]);ar=lambda M,d:tuple((M@Y)[:3,:3].T@np.array(d,float))
+    # Bayu, tanpa topi: buku jari tangan KIRI di kaca, tepat di titik sentuh
+    tP=(np.linalg.inv(P)@np.array([.05,-.02,-.12,1]))[:3];uP=n_(tP-np.array([-.42,1.96,-1.95]));wP=tP-uP*.11
+    orang(s,1.72,M=P@Y,pinggul=lo(-.1,1.4,-1.85),dada=lo(-.2,1.84,-1.88),kepala=lo(-.25,2.17,-1.93),tkr=lo(*wP),skr=lo(-.3,-1,-.5),tkn=lo(.27,1.5,-2.3),skn=lo(.6,-1,.1),kkn=lo(.14,1.02,-2.7),kkr=lo(-.14,1.02,-2.7),lkn=(0,1,0),lkr=(0,1,0),tangan_k=dict(kr=(lo(*uP),ar(P,(0,.3,-1)),-.3)),baju=G(.4),kulit=G(.75),id=20,idt=25,idl=27)
+    HP=P@M_((-.25,2.17,-1.93),180+22,0,0);s.elips((0,.05,-.025),(.088,.1,.1),M=HP,id=24,**G(.05))
+    for a in np.linspace(-1.1,1.1,7): s.kapsul((.06*a,.11,.03),(.085*a,.19-.03*abs(a),.05),.022,.008,M=HP,id=24,**G(.05))
+    for g in(-1,1): s.elips((g*.032,.012,.093),(.014,.01,.01),M=HP,id=24,**G(.03))
+    s.kapsul((.03,-.045,.095),(.075,-.05,.16),.004,M=HP,id=28,**G(.9))
+    w,e=np.array(lo(*wP)),np.array(lo(-.3,1.7,-2.0));kain(s,w,e,M=P@Y,r=.036,lilit=((.02,0),)) if 0 else [s.kapsul(w+n_(e-w)*.03+.038*(np.cos(a)*q1+np.sin(a)*q2),w+n_(e-w)*.03+.038*(np.cos(a+.5)*q1+np.sin(a+.5)*q2),.007,M=P@Y,id=23,nu=6,nv=2,**G(.5)) for q1 in [n_(np.cross(n_(e-w),[0,1,0]))] for q2 in [np.cross(n_(e-w),q1)] for a in np.arange(0,6.3,.5)]
+    # Cole, topi rajut: telapak tangan KANAN rata di kaca, di seberangnya
+    tC=(np.linalg.inv(C)@np.array([-.05,.0,-.12,1]))[:3];nC=n_(np.linalg.inv(C)[:3,:3]@np.array([1.,0,0]));gC=n_(np.cross(nC,[0,0,1.])*-1+np.array([0,0,-.2]));gC=gC if gC[1]>0 else -gC;gC=n_(gC-(gC@nC)*nC);wC=tC-nC*.03-gC*.09
+    orang(s,1.85,M=C@Y,tebal=1.15,pinggul=lo(.02,.58,-4.52),dada=lo(.12,1.06,-4.56),kepala=lo(.15,1.43,-4.6),tkn=lo(*wC),skn=lo(.7,-1,-.3),tkr=lo(-.3,.72,-5.0),skr=lo(-.6,-1,0),kkn=lo(.15,.18,-5.5),kkr=lo(-.15,.18,-5.5),lkn=(0,1,0),lkr=(0,1,0),tangan_k=dict(kn=(lo(*gC),lo(*nC),.3)),baju=G(.4),kulit=G(.75),id=21,idt=26,idl=29)
+    HC=C@M_((.15,1.43,-4.6),180-22);s.elips((0,.075,-.01),(.108,.1,.122),M=HC,id=22,**G(.6));s.kapsul((-.085,.035,.07),(.085,.05,.07),.022,M=HC,id=22,**G(.7));s.elips((0,.19,-.02),(.035,.035,.035),M=HC,id=22,**G(.7))
+    s.elips((0,-.055,.09),(.03,.022,.018),M=HC,id=24,**G(.03))
+    Rb=6371.;s.elips((0,-Rb-430,500),(Rb,Rb,Rb),id=80,nu=400,nv=400,**G(.16));r=R_(4);puncak=np.array([90,255,900.])
+    for x0 in(-1150,-480,560,1250):
+        a=np.array([x0,-620,1500.]);m=np.array([x0*1.05,60,1250.]);u=np.linspace(0,1,40)[:,None];q=(1-u)**2*a+2*u*(1-u)*m+u*u*puncak
+        for v,w in zip(q[:-1],q[1:]): s.kapsul(v,w,7,nu=6,nv=2,id=70,**E_(3))
+    s.elips(puncak,(26,26,26),id=71,**E_(10))
+    for i in range(90): d=n_(r.normal(size=3)*[1,1,.3]+[0,.4,1]);s.elips(d*6000,(9,)*3,id=72,nu=6,nv=4,**E_(6))
+    s.J=np.diag([9999.,9999,9999,1])
+    return s,dict(mata=(.0,1.0,-2.75),ke=(.02,.12,0),fov=54,miring=5,sky0=(.03,)*3,sky1=(.03,)*3,skyh=(.03,)*3,sun=(.75,.45,-.6),sunc=(4,)*3,sunr=.01),{10:[(0,0),(.3,1),(.55,3),(.8,4)],11:[(0,0),(.26,2),(.66,3)],12:[(0,0),(.34,1),(.78,3)],13:[(0,1),(.3,3),(.5,4)],14:[(0,1),(.3,3),(.5,4)],15:[(0,0),(.55,1)],16:[(0,0),(.3,1)],20:[(0,1),(.52,3),(.76,4)],27:[(0,1),(.52,3),(.76,4)],21:[(0,1),(.52,3),(.76,4)],29:[(0,1),(.52,3),(.76,4)],25:[(0,1),(.25,3),(.55,4)],26:[(0,1),(.25,3),(.55,4)],24:[(0,0),(.1,1)],28:[(0,4)],22:[(0,3),(.8,4)],23:[(0,5)],80:[(0,0),(.3,2),(.62,4)],70:[(0,3)],71:[(0,4)],72:[(0,4)],-1:[(0,0)]},.9
 def cetak(z,s,ex,peta,butir=.09):
     """enam tinta: lima yang biasa dan merah, dengan garis panel di kulit jet"""
     import ruang;from balkon_kokpit import garis,lok;T=ruang.TINTA;ruang.TINTA=np.vstack([TINTA,[MERAH]]).astype(float)
@@ -141,10 +186,10 @@ def simpan(n,z,s,p,ex):
     from scipy import ndimage as nd
     R=AKAR+'manga/novel/tata-letak/';O=os.environ.get('TATA_PRATINJAU',D+'pratinjau/');os.makedirs(O,exist_ok=True)
     r=(np.asarray(cetak(z,s,ex,p,butir=0).convert('L'),float)/255-.1)/.8;a=nd.median_filter(abu(z,ex),3)
-    Image.fromarray(((np.clip(.66*r+.34*a,0,1)*.94+.03)*255).astype(np.uint8)).save(R+f'plat-0{n}.png',optimize=True)
-    cetak(z,s,ex,p).save(O+f'plat-0{n}-tinta.png',dpi=(236,236))
+    Image.fromarray(((np.clip(.66*r+.34*a,0,1)*.94+.03)*255).astype(np.uint8)).save(R+f'plat-{int(n):02d}.png',optimize=True)
+    cetak(z,s,ex,p).save(O+f'plat-{int(n):02d}-tinta.png',dpi=(236,236))
 if __name__=='__main__':
     W,S=int(sys.argv[1]),int(sys.argv[2])
     for n in sys.argv[3:]:
-        s,k,p,ex=globals()[f'p0{n}b']();z=s.gambar('k'+n,W,W*3//2,S,**{**GEL,**k},pantul=4);cetak(z,s,ex,p).save(f'k{n}.png')
+        s,k,p,ex=globals()[f'p{int(n):02d}b']();z=s.gambar('k'+n,W,W*3//2,S,**{**GEL,**k},pantul=4);cetak(z,s,ex,p).save(f'k{n}.png')
         if W>=1024: simpan(n,z,s,p,ex)

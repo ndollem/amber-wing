@@ -159,27 +159,3 @@ def p14():
         x=r.uniform(14,90);z=24+x*.55+r.uniform(0,60);R_h=r.uniform(3,7);y=r.uniform(1,10+x*.28);s.elips((x,y,z),(R_h,R_h*.7,R_h),id=70,nu=9,nv=6,**G(.14))
     for i in range(7): s.elips((r.uniform(-300,300),r.uniform(60,210),700),(r.uniform(60,140),r.uniform(6,14),10),id=71,**E_(1.6,.5))
     return s,dict(mata=(.5,.28,-5.6),ke=(-.35,2.35,1.5),fov=58,miring=5,sky0=(.8,)*3,sky1=(.75,)*3,skyh=(1.7,)*3,sun=(.72,.3,.62),sunc=(3.4,)*3,sunr=.02),{80:[(0,1),(.5,3),(.68,4)],-1:[(0,4)],71:[(0,4)],10:[(0,0),(.4,1),(.66,3)],20:[(0,0),(.36,1),(.56,3),(.68,4)],22:[(0,3),(.6,4)],21:[(0,0)],23:[(0,0),(.4,1),(.6,3),(.76,4)],24:[(0,0),(.55,3)],25:[(0,0)],26:[(0,0)],70:[(0,2)]},.62
-def p15():
-    s=Adegan();cp=np.array([0,1.6,-2.1]);cc=np.array([0,1.05,-4.6])
-    RP=M_((0,0,0),-7,0,52);RC=M_((0,0,0),9,0,-50);P=M_(tuple(np.array([1.17,0,0])-RP[:3,:3]@cp),-7,0,52);C=M_(tuple(np.array([-.84,.12,.1])-RC[:3,:3]@cc),9,0,-50)
-    KP=lambda Q,i,m:(i==6)|(i==1)&(Q[:,1]>.75)&(Q[:,2]>-3.5)&(Q[:,2]<-1)&(abs(Q[:,0])<.95)
-    s.model('pipit',P,{0:G(.75),6:G(.28),5:dict(alb=(.96,)*3,tipe=1),3:G(.3),7:G(.1),'lain':G(.6)},id=10,buang=KP)
-    s.model('cole',C,{0:G(.24),1:G(.45),3:G(.3),8:G(.1),4:G(.8),'lain':G(.3)},id=11,buang=lambda Q,i,m:(Q[:,1]>.5)&(Q[:,2]>-6.3)&(Q[:,2]<-2.9)&(abs(Q[:,0])<.66));s.model('cole-orbit',C,{1:G(.35),4:G(.35),'lain':G(.3)},id=12);s.model('kaca-cole',C,{'lain':dict(alb=(.96,)*3,tipe=1)},id=13)
-    sentuh=np.array([.0,.0,-.15]);ke=lambda M,p:tuple((np.linalg.inv(M)@np.append(p,1))[:3]);arah=lambda M,d:tuple(M[:3,:3].T@np.array(d,float))
-    for z0,rr,y0,h0 in((-3.37,.97,.9,1.38),):
-        a=np.linspace(0,np.pi,24);q=pindah(np.stack([rr*np.cos(a),y0+h0*np.sin(a),0*a+z0],-1),P)
-        for v,w in zip(q[:-1],q[1:]): s.kapsul(v,w,.05,nu=8,nv=3,id=14,**G(.3))
-    b=P@M_((0,.95,-1.75),180);o=dict(pinggul=(0,.45,0),dada=(0,.88,.03),kkn=(-.1,.3,.8),kkr=(.1,.3,.8))
-    orang(s,1.72,M=b,kepala=(.03,1.17,.1),tkr=ke(b,sentuh+[.2,0,0]),skr=(1,-.8,0),tkn=(-.2,.6,.5),tangan_k=dict(kr=(arah(b,(-1,0,0)),arah(b,(0,0,-1)),.0)),baju=G(.3),kulit=G(.7),rambut=G(.05),id=20,**o)
-    c=C@M_((0,.05,-4.45),180);orang(s,1.85,M=c,tebal=1.2,kepala=(-.03,1.2,.1),tkn=ke(c,sentuh-[.16,0,0]),skn=(-1,-.8,0),tkr=(.25,.6,.5),tangan_k=dict(kn=(arah(c,(0,.9,-.3)),arah(c,(1,0,0)),.3)),baju=G(.3),kulit=G(.7),rambut=G(.5),id=21,**o)
-    s.elips((-.03,1.3,.09),(.125,.11,.135),M=c,id=22,**G(.6))
-    # bumi: bola besar jauh di bawah; empat rusuk cahaya ke satu titik
-    Rb=6371.;s.elips((0,-Rb-430,500),(Rb,Rb,Rb),id=80,nu=400,nv=400,**G(.16));r=R_(4)
-    puncak=np.array([-60,520,900.])
-    for x0 in(-1150,-480,560,1250):
-        a=np.array([x0,-620,1500.]);m=np.array([x0*1.05,250,1250.]);u=np.linspace(0,1,40)[:,None];q=(1-u)**2*a+2*u*(1-u)*m+u*u*puncak
-        for v,w in zip(q[:-1],q[1:]): s.kapsul(v,w,7,nu=6,nv=2,id=70,**E_(3))
-    s.elips(puncak,(26,26,26),id=71,**E_(10))
-    for i in range(90):
-        d=n_(r.normal(size=3)*[1,1,.3]+[0,.4,1]);s.elips(d*6000,(9,)*3,id=72,nu=6,nv=4,**E_(6))
-    return s,dict(mata=(.0,1.25,-3.7),ke=(.04,.5,0),fov=58,miring=5,sky0=(.01,)*3,sky1=(.01,)*3,skyh=(.01,)*3,sun=(.8,.35,-.55),sunc=(5,)*3,sunr=.004),{10:[(0,0),(.34,1),(.5,3),(.68,4)],11:[(0,0),(.3,2),(.62,3)],12:[(0,0),(.4,1),(.62,3)],14:[(0,0),(.5,3)],13:[(0,0),(.5,4)],20:[(0,0),(.35,1),(.55,3),(.75,4)],21:[(0,0),(.35,1),(.55,3),(.75,4)],22:[(0,3)],80:[(0,0),(.3,2),(.62,4)],70:[(0,3)],71:[(0,4)],72:[(0,4)],-1:[(0,0)]},.8
