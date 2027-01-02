@@ -287,6 +287,15 @@
       "selesai": "2027-01-02T10:53:16+07:00",
       "gambar_dibuat": 2,
       "catatan": "Dua PNG 1024x1536. Ulangan memperjelas kemiringan Gilang. Masih ada bentuk seperti sayap tambahan di kanan dan garis kanopi serta kisi di antara tangan."
+    },
+    {
+      "id": "novel-gambar-2",
+      "jalan": "9076f1590b4347bd",
+      "status": "dikerjakan",
+      "mulai": "2027-01-02T11:30:42+07:00",
+      "selesai": null,
+      "gambar_dibuat": null,
+      "catatan": ""
     }
   ]
 }
