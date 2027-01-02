@@ -1,0 +1,17 @@
+# Tata letak 3D untuk gambar novel
+
+Menyusun setiap adegan dalam meter, dari model pesawat di game, lalu memotretnya. Hasilnya contoh susunan untuk CX, bukan gambar jadi.
+
+```
+export TATA_KERJA=/tmp/tata/ && mkdir -p $TATA_KERJA
+gcc -O3 -march=native -ffast-math -fopenmp trace2.c -o ${TATA_KERJA}trace -lm
+node ekspor.mjs alap alap2 cermin cole cole-orbit kaca-cole lumbung pipit selam teratai walet amber-wing
+cd $TATA_KERJA
+python3 <folder ini>/render.py 1024 40 p04 p05 p06 p07 p08 p09 p10 p11 p12 p13 p14 p15
+python3 <folder ini>/balkon_b.py 1024 26        # gambar 3, sudut B
+python3 <folder ini>/akhir_balkon.py 1024 A B C # tiga sudut balkon yang ditawarkan
+python3 <folder ini>/simpan.py                  # menulis manga/novel/tata-letak/
+```
+
+- `ruang.py`: orang, tangan, benda, kamera, dan cetakan lima tinta. `tata.py` dan `tata2.py`: satu fungsi untuk setiap gambar (p04 sampai p15). `balkon.py`: gambar 3.
+- Kamera ada di baris `return` setiap fungsi: `mata`, `ke`, `fov`, `miring`.

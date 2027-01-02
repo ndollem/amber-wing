@@ -39,19 +39,23 @@ Prompt: `manga/novel/<berkas>-prompt.txt`, hasil: `manga/novel/<berkas>.png`. Se
 |---|---|---|---|---|---|
 | 1 | Prolog | Ibu dan anaknya terapung, dan jauh di bawah kaki mereka laut menyala | dari dalam laut, melihat ke atas; kapal miring di permukaan | teh keemasan dari bawah, sisanya hitam | `plat-01-prolog` |
 | 2 | 5 | Bayu menuntun jet Raka yang mati mesin keluar dari awan abu | dari belakang jet Raka yang gelap, dekat sekali | satu lampu ekor merah, dan petir di atas gunung api | `plat-02-awan-abu` |
-| 3 | 7 | Jet Gilang berhenti di depan balkon ibunya, tangan mereka sama-sama terangkat | setinggi lantai dua belas, tepat di belakang jetnya | damar naik dari bawah seperti ombak, langit malam | `plat-03-balkon` |
-| 4 | 9 | Penjaga menunduk merapikan damar di tengkuk anak yang sedang melompat | rendah di atas air laguna, makhluknya menjulang | matahari sore menembus tubuh kacanya | `plat-04-laguna` |
-| 5 | 10 | Jet Raka, kecil sekali, sendirian di depan dinding cahaya | dari kokpit Bayu yang menjauh, lewat kaca spion | dinding toska di antara tiang asap jingga | `plat-05-spion` |
-| 6 | 11 | Bayu berteriak ke kota yang diam, Togar di sebelahnya | dari belakang, jalan layang yang putus di atas kota raksasa | seluruh kota menyala emas dari dalam | `plat-06-jalan-layang` |
-| 7 | 17 | Lumbung, sebesar kota, miring dan jatuh ke gurun | dari dasar ngarai, dua jet sebesar titik | ribuan titik amber terlepas ke langit senja | `plat-07-lumbung` |
-| 8 | 20 | Dua kokpit berhadapan, satu terbalik, di antara langit dan pantulannya | sejajar dan dekat sekali, padang garam jadi cermin | matahari rendah di atas dan di bawah | `plat-08-cermin` |
-| 9 | 24 | Mamá Rosa di pintu pesawat, telapak terangkat ke arah Mateo yang berlari | dari belakang Rosa, lembah Andes terbuka di depannya | sore keemasan, sesaat sebelum semuanya berubah | `plat-09-telapak-rosa` |
-| 10 | 28 | Empat jet melewati ratusan Penjaga yang membuka telapak | dari birai di ujung lorong, di belakang Penjaga yang membungkuk | keemasan dari dinding, kabut tipis | `plat-10-lorong-jantung` |
-| 11 | 30 | Marsekal di lantai dengan kepala anaknya di pangkuan, yang lain diam mengelilingi | dari atas, ruang gelap yang luas dan basah | satu lampu gantung | `plat-11-satu-lampu` |
-| 12 | 31 | Kapal selam kecil Sekar menemukan geladak Teratai dan semua orang yang tidur | dari samping, kapal memenuhi gambar | satu sorot lampu, dan dada mereka yang berpendar | `plat-12-geladak-teratai` |
-| 13 | 34 | Di persimpangan bersalju, Penjaga menggambar lingkaran di sebelah lingkaran Bayu | rendah di salju, orang desa berderet jauh di belakang | matahari pagi yang terlalu putih, napas berembun | `plat-13-dua-lingkaran` |
-| 14 | 37 | Ibu turun dari bangkai kapal, dan Bayu berdiri di depannya | rendah di pasir basah, lambung berkarat menjulang | pagi pertama yang lunak, hutan hijau | `plat-14-ibu` |
-| 15 | 38 | Dua kokpit tua bersentuhan di puncak langit, satu kepalan mengetuk kaca | sejajar mata, lengkung bumi di bawah | matahari putih yang keras dari satu sisi | `plat-15-tiga-ketukan` |
+| 3 | 7 | Jet Gilang berhenti di depan balkon ibunya, tangan mereka sama-sama terangkat | di tengah jalan, sedikit di atas jet, menoleh ke bawah ke arahnya; miring tajam (B, menunggu pilihan Agus) | damar naik dari bawah seperti ombak, langit malam | `plat-03-balkon` |
+| 4 | 9 | Penjaga menunduk merapikan damar di tengkuk anak yang sedang melompat | nyaris menyentuh air, melihat ke atas; Penjaga melengkung seperti jembatan | matahari sore menembus tubuh kacanya | `plat-04-laguna` |
+| 5 | 10 | Jet Raka, kecil sekali, sendirian di depan dinding cahaya | rendah di balik bahu Bayu, menengadah ke spion yang menyala di kokpit gelap | dinding toska di antara tiang asap jingga | `plat-05-spion` |
+| 6 | 11 | Bayu berteriak ke kota yang diam, Togar di sebelahnya | di udara di samping jalan layang yang putus; dua orang kecil di ujung balok raksasa | seluruh kota menyala emas dari dalam | `plat-06-jalan-layang` |
+| 7 | 17 | Lumbung, sebesar kota, miring dan jatuh ke gurun | dari dasar ngarai, menengadah tajam; kapal menggantung di atas kepala | ribuan titik amber terlepas ke langit senja | `plat-07-lumbung` |
+| 8 | 20 | Dua kokpit berhadapan, satu terbalik, di antara langit dan pantulannya | di bawah tepi kokpit Bayu, menengadah ke kokpit yang terbalik | matahari rendah di atas dan di bawah | `plat-08-cermin` |
+| 9 | 24 | Mamá Rosa di pintu pesawat, telapak terangkat ke arah Mateo yang berlari | dari langit-langit kabin, menukik lewat tangan Rosa ke Mateo yang kecil di rumput | sore keemasan, sesaat sebelum semuanya berubah | `plat-09-telapak-rosa` |
+| 10 | 28 | Empat jet melewati ratusan Penjaga yang membuka telapak | tinggi di birai, sepanjang lorong ke arah cahaya; Penjaga terakhir di depan | keemasan dari dinding, kabut tipis | `plat-10-lorong-jantung` |
+| 11 | 30 | Marsekal di lantai dengan kepala anaknya di pangkuan, yang lain diam mengelilingi | dari dekat lampu, lurus ke bawah; satu lingkaran cahaya | satu lampu gantung | `plat-11-satu-lampu` |
+| 12 | 31 | Kapal selam kecil Sekar menemukan geladak Teratai dan semua orang yang tidur | di atas haluan, menunduk ke geladak depan; kapal miring seperti paus tidur | satu sorot lampu, dan dada mereka yang berpendar | `plat-12-geladak-teratai` |
+| 13 | 34 | Di persimpangan bersalju, Penjaga menggambar lingkaran di sebelah lingkaran Bayu | lima meter di atas salju, menunduk; dua lingkaran seperti gambar di kertas | matahari pagi yang terlalu putih, napas berembun | `plat-13-dua-lingkaran` |
+| 14 | 37 | Ibu turun dari bangkai kapal, dan Bayu berdiri di depannya | nyaris di pasir basah, menengadah; haluan kapal seperti tebing, semuanya terpantul | pagi pertama yang lunak, hutan hijau | `plat-14-ibu` |
+| 15 | 38 | Dua kokpit tua bersentuhan di puncak langit, satu kepalan mengetuk kaca | di antara dua hidung pesawat; keduanya miring saling bersandar | matahari putih yang keras dari satu sisi | `plat-15-tiga-ketukan` |
+
+**Sudut dan skala (2 Januari).** Agus menolak gambar balkon yang pertama: "Angle pengambilan gambar terlalu datar, proporsi orang, balkon dan pesawat tidak masuk akal". Ini berlaku untuk semua gambar: kamera tidak pernah setinggi mata atau menyamping seperti panggung, orang kecil di sebelah mesin dan gedung, satu bentuk besar, satu cahaya kuat.
+
+Gambar 3 sampai 15 karena itu punya **tata letak 3D dengan ukuran asli** (`manga/novel/tata-letak/plat-NN.png`), dibuat lewat kode dari model pesawat game. Di prompt tata letak ini mengikat untuk sudut, ukuran, letak, dan terang gelap; rupa abu-abunya tidak ditiru. Kodenya di `novel/ilustrasi/alat/tata/`. Gambar 1 dan 2 sudah jadi dan tidak ikut diubah.
 
 Sebaran per babak: Satu 1 (ditambah prolog), Dua 3, Tiga 2, Empat 2, Lima 1, Enam 3, dan satu untuk setiap akhir cerita. Di babak Satu dan Lima, gambar teknis pesawat mengisi jaraknya.
 

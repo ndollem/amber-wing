@@ -22,16 +22,24 @@ MOUTHS: natural and simple, never one closed line curved like the letter U.
 CLOTH: plain everyday cloth in flat ink. No batik, no ornament, no printed pattern, also where a reference sheet shows one."""
 NOEYES = "EYES OF BAYU: never visible. His round goggles sit ON his eyes, and their glass shows only a flat reflection."
 JETS = "AEROPLANES: each one has the shape, the proportions and the markings of its own reference sheet, in correct perspective, drawn in the flat inks. The nose points exactly along its direction of flight. No pilot, weapon, wing or engine is added."
+ULANG = {'plat-03-balkon'}
 BAYU = "BAYU, twenty years old, slim: patched dark red-brown leather flying cap with fleece-lined ear flaps that hang down, round brass goggles, messy dark hair under the cap, patched violet flight uniform, ONE plain amber band around his LEFT upper arm, brown belt, trousers tucked into brown laced boots."
 
-def tulis(nama, judul, acuan, scene, cek, spot=None, jets=True, bayu='tertutup', extra=''):
+LAYOUT = """GREY LAYOUT: one attached picture (tata-letak) is a plain grey layout of exactly this scene, built by code in REAL METRES from the true shapes of the machines. It is BINDING for: the place and the steep angle of the camera, the tilt of the horizon, how big every person, machine and building is against the others, where the big shapes lie, and where it is light and where it is dark. It is NOT a style and NOT a model for details: its grey, its noise, its smooth plastic surfaces, its doll bodies without faces, its stiff poses and its simple hands must not be seen in the result. Never move the camera to eye level, never make the people bigger, never place the scene sideways like on a stage. Where the layout and the words below differ in a pose, a hand or a small object, the words decide.
+REAL MEASURES: %s"""
+
+def tulis(nama, judul, acuan, scene, cek, spot=None, jets=True, bayu='tertutup', extra='', ukuran=None):
     p = f'manga/novel/{nama}'
+    if ukuran: acuan = [f'manga/novel/tata-letak/{nama[:7]}.png : TATA LETAK abu-abu dengan ukuran asli. MENGIKAT untuk sudut kamera, ukuran, letak, serta terang dan gelap. Rupa abu-abunya dan bonekanya TIDAK ditiru.'] + acuan
     a = '\n'.join(f'- {x}' for x in [f'{GAYA} : GAYA CETAK saja: lima tinta, butir kertas, tepi, cara menyederhanakan. Komposisinya TIDAK ditiru.'] + acuan)
     aturan = RULES + ('\n' + JETS if jets else '') + ('\n' + NOEYES if bayu == 'tertutup' else '')
+    if ukuran: aturan = LAYOUT % ukuran + '\n\n' + aturan; cek = 'sudut kamera, kemiringan, dan perbandingan ukuran orang, mesin, dan bangunan sama dengan tata letaknya; tidak ada rupa boneka abu-abu; ' + cek
+    periksa = f'CEK DULU: kalau {p}.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.'
+    if nama in ULANG: periksa = f'INI GAMBAR ULANG. {p}.png yang lama DITOLAK: sudutnya datar dan ukurannya tidak masuk akal. Jangan dipakai sebagai acuan. Ganti nama yang lama menjadi {p}-lama.png, lalu simpan yang baru dengan nama aslinya. Kalau {p}-lama.png sudah ada, pekerjaan ini sudah selesai: berhenti.'
     t = f"""Novel Amber Wing, gambar satu halaman penuh: {judul}
 
 Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
-CEK DULU: kalau {p}.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+{periksa}
 UKURAN: tegak 2:3, mutu tertinggi, ukuran asli TERBESAR yang bisa dibuat alatnya (paling kecil 1024x1536). Sebutkan ukuran yang keluar. Jangan memperbesar, mengecilkan, atau memotong sendiri.
 
 GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):

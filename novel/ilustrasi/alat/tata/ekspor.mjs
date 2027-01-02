@@ -1,0 +1,5 @@
+import { writeFileSync } from 'node:fs'
+import { bagianDari, model } from '../../../teknis/alat/dari-game.mjs'
+for (const n of process.argv.slice(2)) { const d = model(n); let z = [], g = 0; const daftar = d.potongan ?? [...d.badan, ...d.roda].map(r => ({ ...r, j: r.jenis }))
+  daftar.forEach((r, i) => { try { const b = bagianDari({ sendi: 0, ...r }, { id: 'x', warna: '#888888' }); const m = typeof r.mat === 'number' ? r.mat : ['badan','aksen','lampu','logam','putih','kaca','kedua','bingkai','gelap','ban','semburan','toska','sarang'].indexOf(r.mat); for (let k = 0; k < b.pos.length; k += 9) z.push(...b.pos.slice(k, k + 9), ...b.nrm.slice(k, k + 9), i, m) } catch (e) { g++ } })
+  writeFileSync(`${process.env.TATA_KERJA ?? '/tmp/tata/'}${n}.bin`, Float32Array.from(z)); let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let k = 0; k < z.length; k += 20) for (let q = 0; q < 9; q++) { lo[q % 3] = Math.min(lo[q % 3], z[k + q]); hi[q % 3] = Math.max(hi[q % 3], z[k + q]) } console.log(n, z.length / 20, lo.map(v => v.toFixed(1)).join(), hi.map(v => v.toFixed(1)).join(), 'gagal', g) }
