@@ -300,11 +300,11 @@
     {
       "id": "novel-gambar-3b",
       "jalan": "d3dfa0d2dba174e9",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2027-01-02T14:37:10+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
-      "catatan": ""
+      "selesai": "2027-01-02T14:43:49+07:00",
+      "gambar_dibuat": 5,
+      "catatan": "PNG 1024x1536. Lorong Jantung diulang untuk arah dan jarak jet, jet depan masih besar. Satu Lampu diulang untuk ban lengan dan benang Bayu, benang masih di kanan."
     }
   ]
 }
