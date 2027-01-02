@@ -59,7 +59,7 @@ Prompt: `manga/novel/<berkas>-prompt.txt`, hasil: `manga/novel/<berkas>.png`. Se
 
 **Gambar 5, 8, dan 15 (2 Januari).** Tentang gambar 5 yang pertama (`plat-05-spion`, codex/manga 882d66b, tetap disimpan) Agus menulis: "adegan di dalam kokpit yg terasa kurang pas proporsinya. Dan pesawat tidak punya spion". Jadi tidak ada spion di semua gambar dan di teks (daftar kalimatnya di `novel/catatan/5-tanpa-spion.md`), dan orang di dalam kokpit disusun dalam ukuran asli lewat `alat/tata/kokpit.py`. Gambar 8 ikut disusun ulang: telapak di kaca sekarang seukuran tangan sungguhan. Gambar 15 juga: Bayu dan Cole duduk di kursinya masing-masing, kepala dan tangan seukuran asli. Untuk gambar 3 ia meminta angle baru, "disamakan seperti panel di cutscene ... dengan angle diambil dr bawah pojok balkon"; panelnya belum dipastikan, dan yang sekarang tetap disimpan.
 
-**Calon gambar final (2 Januari):** gambar 9, 10, 11, 12, dan 14 ada di `plat/`, belum dipasang ke bab. Gambar 11 dan 14 dirapikan lewat kode; hasil CX aslinya di `plat/sebelum/`.
+**Calon gambar final (2 Januari):** gambar 9, 10, 11, 12, dan 14 ada di `plat/`, belum dipasang ke bab. Gambar 10 (`alat/rapi_lorong.py`), 11, dan 14 dirapikan lewat kode; hasil CX aslinya di `plat/sebelum/`.
 
 **Gambar 13 menurut Agus (2 Januari):** "Gambar 2 lingkaran masih terlihat aneh. Perlu diperbaiki lagi pose nya krb kepala terlihat terputus". Pose barunya: Penjaga berlutut satu lutut, dengan leher utuh di depan salju (`alat/tata/persimpangan.py`). Rancangan pose lama disimpan sebagai `plat-13-lipat.png`. Bab 34 menulis "membungkuk"; punggungnya tetap membungkuk, jadi teksnya tidak diubah.
 
