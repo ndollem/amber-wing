@@ -341,6 +341,15 @@
       "selesai": "2027-01-02T17:59:32+07:00",
       "gambar_dibuat": 1,
       "catatan": "PNG 1024x1536 sesuai acuan, tanpa pengulangan."
+    },
+    {
+      "id": "novel-balkon-5",
+      "jalan": "7036412f6249a6c8",
+      "status": "dikerjakan",
+      "mulai": "2027-01-02T18:26:19+07:00",
+      "selesai": null,
+      "gambar_dibuat": null,
+      "catatan": ""
     }
   ]
 }
