@@ -42,3 +42,14 @@ python3 rapikan_11.py ../../plat/plat-11-satu-lampu.png ../../plat/plat-11-satu-
 ```
 
 Latar yang sudah ditambal disimpan di `TATA_KERJA` (`p09-latar.npy`, `p10-dinding.npy`); hapus kalau lubangnya diubah.
+
+## Rancangan dari panel cutscene
+
+`panel_tinta.py` memotong tokoh dari panel dan mengubahnya ke warna tinta. Gambar 3:
+
+```
+python3 balkon_asli.py 2048 60 bp
+PANEL=<folder berisi mendekat.png, puncak.png, v4.png> python3 balkon_susun.py bp <repo>/manga/novel/tata-letak/plat-03-cutscene.png
+```
+
+`mendekat.png` dan `puncak.png` = `manga/fase-2/2.1-tengah/halaman-*.png`, `v4.png` = `manga/novel/plat-03-balkon-v4-versi-1.png`, semuanya dari codex/manga.

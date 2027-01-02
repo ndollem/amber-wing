@@ -6,7 +6,7 @@ Agus: "banyak sekali kondisi tidak proporsional dan tidak konsistem denagn bentu
 |---|---|---|---|
 | 1 Prolog | Pertahankan | Ibu, anak, satu sepatu, dan kapal cocok | |
 | 2 Awan abu | Pertahankan | Bentuk Alap dari belakang cocok dengan model game: dua mesin bulat, dua sirip, sayap dan sayap ekor | |
-| 3 Balkon | Ulang | Kokpit seperti bak mandi, Gilang berbaring dan menjangkau dari dalamnya, badan jet bukan Alap, helmnya polos padahal bergaris merah berkaca bening | 2.1-tengah `halaman-mendekat`, panel besar bawah, dan `halaman-puncak`, panel besar |
+| 3 Balkon | Ulang, rancangan dari cutscene selesai | Kokpit seperti bak mandi, Gilang berbaring dan menjangkau dari dalamnya, badan jet bukan Alap, helmnya polos padahal bergaris merah berkaca bening | 2.1-tengah `halaman-mendekat`, panel besar bawah, dan `halaman-puncak`, panel besar |
 | 4 Laguna | Pertahankan | Kepala lonjong, tubuh kaca, cahaya dada cocok. Catatan: Penjaga berdiri dengan kaki bersilang dan anak meringkuk; di cutscene Penjaga berlutut dan anak merentangkan tangan | 2.3-tengah `halaman-desa-gabungan`, panel kiri bawah, kalau ingin diulang |
 | 5 Menoleh | Ulang | Panel instrumen di dinding samping, dua batang di belakang kepala, badan Alap seperti kotak | 2.1-tengah `halaman-berangkat`, panel pertama (kokpit dari belakang bahu) |
 | 6 Jalan layang | Pertahankan | Bayu, Togar, dan kain merah di tangan kiri cocok | |
@@ -31,3 +31,9 @@ Jumlah: 7 dipertahankan, 3 dirapikan tanpa CX, 5 diulang.
 - Putaran kedua: kamera lebih dekat, kedua tubuh utuh dari pinggul sampai helm, kedua kubah satu gelembung madu tanpa bingkai, telapak kiri Raka sejajar dan menempel di kaca, matahari kecil di kiri. Hidung kedua jet terpotong tepi kanan.
 - Prompt pendek: `manga/novel/plat-08-cermin-v2-prompt.txt`, lima acuan. Belum masuk antrean.
 - Versi B dari panel cutscene 4.3 yang diperluas: `manga/novel/plat-08-cermin-b-prompt.txt`, acuan utama `acuan-gabungan/08-panel-43.png`. Belum masuk antrean; menunggu pilihan Agus antara A dan B.
+
+## Gambar 3 dari panel cutscene
+
+- `manga/novel/tata-letak/plat-03-cutscene.png`: ibu, pagar, pot, dan damar di kaki dari 2.1-tengah `halaman-mendekat`; kepala dan helm Gilang dari `halaman-puncak`; gedung dan ombak dari gambar CX yang lama; jet dari model `alap` dengan kokpit lengkap, berguling 80 derajat ke arah ibu. Dua sirip berujung kuning, mulut udara berbilah lurus.
+- Gilang duduk di kursinya dengan dua tali bahu; telapak kirinya di kaca, tanpa lengan yang ditarik panjang.
+- Prompt: `manga/novel/plat-03-balkon-v5-prompt.txt`, empat acuan. Belum masuk antrean.

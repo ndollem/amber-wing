@@ -1,0 +1,32 @@
+Novel Amber Wing, gambar 3 (BAB 7, Balkon), CARA BARU: dari panel cutscene 2.1 yang diperluas. BELUM MASUK ANTREAN: menunggu persetujuan Agus.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/novel/plat-03-balkon-v5.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Semua berkas plat-03 yang lama dibiarkan.
+UKURAN: tegak 2:3, mutu tertinggi, paling kecil 1024x1536.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+1. manga/novel/tata-letak/plat-03-cutscene.png : GAMBARNYA. Kamera, letak, ukuran, bentuk jet, dan pose SUDAH BENAR dan MENGIKAT. Tugasmu hanya menggambarnya dengan halus.
+2. manga/novel/acuan-gabungan/03-panel-21.png : panel cutscene yang sudah disetujui. Atas: IBU dari belakang, pagar, pot, pecahan kaca. Bawah kanan: wajah dan helm GILANG.
+3. manga/novel/cover-v3-retro.png : GAYA: cetak saring, tinta, butir kertas. Isinya tidak dipakai.
+4. manga/novel/tata-letak/alap-gilang.png : jet ALAP GILANG, bentuknya dari tiga arah.
+
+PROMPT GAMBAR:
+"""
+Redraw image 1 as a finished screen-printed poster in the style of image 3: the same flat inks (near-black plum, dull violet, deep sea green, tea amber, cream, dull red, and yellow on the fin tips only), soft paper grain, clean confident edges. Change ONLY the finish. Keep everything else of image 1 exactly: the low tilted camera on the balcony floor, the outline and place of the jet, the size and place of both people, the wave, the house.
+
+KEEP THESE EXACTLY
+- THE JET, the Alap of image 4, rolled on its side so that its back and cockpit face the mother. The body is perfectly straight from nose to exhaust; the nose leaves the picture at the left edge. Two square air intakes, each filled with STRAIGHT PARALLEL vent blades, never a fan. Wings plain. The two upright tail fins point to the right, and only their tips are yellow. The side toward the street glows amber from below, the back stays violet. A few fine panel lines and rivets.
+- THE COCKPIT: a long clear canopy, closed, with one frame in front of the pilot and a thin cream outline. Inside it is dark: the instrument panel with its hood IN FRONT of him, his seat with a head rest behind him. No mirror and nothing that looks like one.
+- GILANG sits in the seat, held by two dark red shoulder belts, rolled together with his jet: hips, chest, shoulders and neck are one continuous line, the neck joins the helmet. Face and helmet from image 2: young, slim, dark hair under a pale violet helmet with one wide red stripe, no visor over his face. He looks to the left, toward his mother, glad, mouth a short straight line. His LEFT arm is bent, the open LEFT palm lies against the inside of the glass: four fingers and a thumb.
+- THE MOTHER from image 2, seen from behind: grey-streaked dark hair in a low knot, dull red house dress with small pale flowers, blown to the right, white dish towel with one red stripe over her LEFT shoulder, brown sandals. She stands on the floor on both feet. Her RIGHT arm reaches up to her son, her LEFT hand is at the railing. Her fingertips almost touch the glass below his palm. Nothing crosses this gap.
+- Her balcony: thin iron railing, broken off at the right, stone floor, a tipped clay pot with a red-leaved plant, three pieces of glass.
+- THE AMBER, thick and glowing like honey: one great smooth wave at the right, its crest curling to the left, and one flood that climbs behind the jet and through the railing. Join the wave, the flood and the small flames at the railing into one body of amber. No sea foam.
+- Behind: one dark house with a few lit windows, plum night sky.
+
+READING ORDER: the two hands, his face, her back, the wave.
+DO NOT enlarge heads or hands, do not turn the mother toward us, do not add people, arms, wings, engines, text, borders or panels. Nobody is hurt.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu gambar, tanpa variasi. Bandingkan dengan gambar acuan 1. Ulangi SATU kali saja, dan hanya kalau bentuk jet, pose, atau tangannya berubah, kepalanya tampak terputus, badan jetnya melengkung, atau mulut udaranya berisi kipas. Kalau diulang, push kedua versinya: yang pertama dengan akhiran -versi-1.png.
+SIMPAN ke manga/novel/plat-03-balkon-v5.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
