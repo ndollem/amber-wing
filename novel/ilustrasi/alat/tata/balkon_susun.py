@@ -15,7 +15,7 @@ RONA.update(lilac=[(0,C(40,25,40)),(.28,C(72,48,74)),(.55,C(112,80,104)),(.8,C(1
 uj=np.isin(b,(7,14));nz=np.isin(b,(3,10));cat={'ungu':bd&~uj&~nz&(camo<=.25),'lilac':bd&~uj&~nz&(camo>.25),'kuning':uj,'gelap':nz|((k>=200)&(k<206)&(k!=204)),'lilac2':None}
 cat.pop('lilac2');cat['mas']=np.isin(k,(206,240,241));cat['krem']=(k==204);cat['ungu']|=(k==233);cat['lilac']|=np.isin(k,(230,231,232));cat['anggur']=np.isin(k,(220,));cat['kulit']=np.isin(k,(257,258));cat['krem']|=(k==252)|(k==221);cat['gelap']|=(k==205)
 NP=np.cross(np.gradient(P,axis=1),np.gradient(P,axis=0));NP/=np.linalg.norm(NP,axis=-1,keepdims=True)+1e-9;ar=P-np.array(R['mata']);NP*=-np.sign((NP*ar).sum(-1,keepdims=True));bw_=np.nan_to_num(np.clip(-NP[...,1]*.75+NP[...,0]*-.0+.12,0,1));bw_=halus_dalam(bw_,ada,d,3*S)
-pil=np.isin(k,(230,231,232,233,257,258,220));PR=np.where(pil,.34,np.where(bd,.04,0.));o=lukis(k,t,Q,ada,d,cat,(.1,-1.),S,(.06,.80),2.0,.03,5,.30,PR);o2=lukis(k,t,Q,ada,d,cat,(.1,-1.),S,(.06,.80),1.,.03,5,9.,PR);o[pil]=o2[pil]
+pil=np.isin(k,(230,231,232,233,257,258,220));PR=np.where(np.isin(k,(257,)),.75,np.where(k==220,.5,np.where(pil,.30,np.where(bd,.04,0.))));o=lukis(k,t,Q,ada,d,cat,(.1,-1.),S,(.06,.80),2.0,.03,5,.30,PR);o2=lukis(k,t,Q,ada,d,cat,(.1,-1.),S,(.06,.80),1.,.03,5,9.,PR);o[pil]=o2[pil];q=np.isin(k,(200,201,202,203,205))&(o.sum(-1)>230);o[q]=C(62,46,52) # kokpit tetap gelap, supaya kedua tangan yang paling terang
 gb=bising(H*S,W*S,(1.6*S,5*S),14)+.5*bising(H*S,W*S,.8*S,15);ba=bd&~uj&(bw_*1.9+gb*.20>.62);bb=bd&~uj&(bw_*1.9+gb*.20>1.02);o[ba]=o[ba]*.35+C(204,118,54)*.65;o[bb]=C(240,172,86)
 m=np.isin(b,(2,9))&(zz<-3.35)&(abs(R['N'][...,2])>.5);bl=bilah(Q,-.72,.72,7);o[m&(bl<.55)]=C(38,24,36);o[m&(bl>=.55)]=C(176,106,62)
 px=d/R['f'];g=np.any([abs(zz-v)<.6*px/S*1. for v in(-8.6,-7.2,-1.2,1.4)],0)&(b==0);o[g]=o[g]*.6
@@ -23,15 +23,20 @@ L=A.copy();A=satukan(o,ada,A,S,11,4.)
 # ekor dan sayap tertelan damar: makin ke belakang makin tenggelam
 f2=lambda q:q.reshape(H,S,W,S).mean((1,3));zb=f2(np.where(bd,zz,-99));G_=bising(H,W,(5,16),21)
 # ---- 3. kepala Gilang dari panel
-kx,ky=J['kepala'][0]/S,J['kepala'][1]/S;ax,ay=J['atas'][0]/S-kx,J['atas'][1]/S-ky;pt=float(os.environ.get('PT','.18'))*math.degrees(math.atan2(ax,-ay));sk=.40*W*R['f1']/J['kepala'][2]/205*float(os.environ.get('KG','1'))
+kx,ky=J['kepala'][0]/S,J['kepala'][1]/S;ax,ay=J['atas'][0]/S-kx,J['atas'][1]/S-ky;pt=float(os.environ.get('PT','.18'))*math.degrees(math.atan2(ax,-ay));sk=.40*W*R['f1']/J['kepala'][2]/205*float(os.environ.get('KG','1.06'))
 src=pc.copy();mh=topeng((1536,1024),[[(957,765),(972,750),(1000,728),(1030,714),(1060,711),(1085,716),(1101,735),(1098,770),(1092,800),(1083,840),(1078,880),(1066,884),(1052,880),(1037,882),(1020,890),(1004,897),(985,904),(972,909),(964,910),(960,903),(958,880),(955,868),(957,855),(952,845),(953,841),(962,838),(972,830),(974,826),(968,822),(960,806),(956,800),(958,792),(955,785)]])
 tambahan=topeng((1536,1024),[[(1060,711),(1095,716),(1122,735),(1138,765),(1140,805),(1130,845),(1112,872),(1090,884),(1066,884),(1080,800)]])&~topeng((1536,1024),[[(900,700),(1100,716),(1095,760),(1078,884),(900,900)]])
 yq,xq=np.mgrid[:1024,:1536];src[tambahan]=(178,130,150);src[tambahan&(((xq-1062)/78.)**2+((yq-795)/90.)**2>.86)]=(255,222,110)
-g=topeng((1536,1024),[[(972,856),(992,856),(992,876),(958,876),(961,868)]])&(src.sum(-1)<330);src[g]=(250,150,72);qq=Image.new('L',(1536,1024));ImageDraw.Draw(qq).line([(960,871),(975,870),(986,870)],fill=255,width=2);src[np.asarray(qq)>0]=(120,62,44) # senyum jadi garis lurus tipis
-hh,mk=tempel_panel(src,mh|tambahan,skala(sk,1040,800,kx,ky,pt),uk,.7);tp=nd.binary_dilation(mk,iterations=1)&~mk
+g=topeng((1536,1024),[[(1000,828),(1024,828),(1026,888),(1004,888)]])&((src[...,2]>110)|(src.sum(-1)<330));src[g]=(250,150,72) # air mata dihilangkan, senyumnya tetap
+mh|=topeng((1536,1024),[[(985,904),(1004,897),(1020,890),(1037,882),(1066,884),(1068,900),(1062,930),(1040,948),(1012,938),(1000,920)]]) # leher dan kerah ikut, supaya kepala menyatu dengan badan
+g=topeng((1536,1024),[[(984,813),(1000,812),(1014,818),(1000,832),(986,833)]])&(np.hypot(xq-993,(yq-822)*.85)<6.5);src[g]=(52,28,40) # bola mata ditegaskan supaya tetap terbaca saat kecil
+# cahaya damar dari bawah: rahang, dagu, dan ujung hidung
+wj=mh&(src[...,0]>225)&(src[...,1]<190);tr_=wj&~np.roll(np.roll(wj,-9,0),5,1);tr_&=nd.distance_transform_edt(mh)<13;src[tr_]=(255,250,190)
+# tubuhnya rebah ke kiri bersama jet: kepalanya ikut rebah, leher ke kiri, muka menunduk ke ibunya (panel dicerminkan lalu diputar)
+pt=float(os.environ.get('PUTAR','90'));hh,mk=tempel_panel(src[:,::-1],(mh|tambahan)[:,::-1],skala(sk,1535-1040,800,kx,ky,pt),uk,.7);tp=nd.binary_dilation(mk,iterations=1)&~mk
 ada1=f2(((k==257)).astype(float))>.5;A=np.where((tp&~ada1)[...,None],PL,A);A=np.where((mk&~ada1)[...,None],hh,A)
 # ---- 4. kaca kanopi: bening, satu pantulan, tepi terang
-kc=nd.binary_fill_holes(nd.binary_closing(np.pad(f2((y[...,3]==260).astype(float))>.5,9,mode='edge'),iterations=2))[9:-9,9:-9];dd=nd.distance_transform_edt(np.pad(kc,9,mode='edge'))[9:-9,9:-9];XX,YY=np.meshgrid(np.arange(W),np.arange(H));A=np.where((kc)[...,None],A*.9+C(236,160,70)*.1,A);A=np.where((kc&(dd<3.2))[...,None],C(252,226,174),A)
+kc=nd.binary_fill_holes(nd.binary_closing(np.pad(f2((y[...,3]==260).astype(float))>.5,9,mode='edge'),iterations=2))[9:-9,9:-9];kc=nd.gaussian_filter(kc.astype(float),7,mode='nearest')>.5;dd=nd.distance_transform_edt(np.pad(kc,9,mode='edge'))[9:-9,9:-9];XX,YY=np.meshgrid(np.arange(W),np.arange(H));A=np.where((kc)[...,None],A*.9+C(236,160,70)*.1,A);A=np.where((kc&(dd<3.2))[...,None],C(252,226,174),A)
 pa=kc&(dd>9)&(dd<13+1.2*bising(H,W,9,3))&(YY<ky)&(XX>kx-30);A=np.where(pa[...,None],C(252,226,174)*.85+A*.15,A)
 # ---- 5. lantai, damar, pot, dan pecahan dari panel, pada skala yang sama dengan ibunya
 s_=1.55;X0,Y0=14,1508;M=skala(s_,480,980,X0,Y0);hal=lambda x,y:((x-480)*s_+X0,(y-980)*s_+Y0)
@@ -54,9 +59,9 @@ def lapis(src,m,T,tepi=1.6):
     global A
     o_,m_=tempel_panel(src,m,T,uk,.6);e=nd.binary_dilation(m_,iterations=max(1,round(tepi)))&~m_;A=np.where(e[...,None],PL,A);A=np.where(m_[...,None],o_,A);return m_
 # lengan kanan diluruskan ke atas, ke telapak anaknya
-DX,DY=[float(v) for v in os.environ.get('LENGAN','-10,-22').split(',')]
+DX,DY=[float(v) for v in os.environ.get('LENGAN','-18,-17').split(',')]
 garis(hal(622,730),hal(643+DX,744+DY),19*s_+4,PL);garis(hal(622,730),hal(643+DX,744+DY),19*s_,C(226,140,70),C(247,214,160))
-T2=skala(s_,645,744,*hal(645+DX,744+DY));lapis(md,topeng((1536,1024),[LEN]),T2);src=md.copy()
+T2=skala(s_,645,744,*hal(645+DX,744+DY));mt=md.copy();q=topeng((1536,1024),[[(690,675),(735,675),(735,735),(690,735)]])&(md[...,0]>215)&(md[...,1]<185)&(md[...,1]>110);mt[q]=(255,232,110);lapis(mt,topeng((1536,1024),[LEN]),T2);src=md.copy()
 # handuk dapur di bahu kiri
 hd=topeng((1536,1024),[[(549,713),(560,706),(573,709),(583,712),(579,735),(574,765),(556,772),(549,752),(552,730)]]);src[hd]=(250,236,214);src[topeng((1536,1024),[[(566,709),(571,710),(566,768),(560,769)]])]=(192,82,92);src[hd&~nd.binary_erosion(hd,iterations=1)]=(112,84,128)
 mi=lapis(src,topeng((1536,1024),[IBU]),M)

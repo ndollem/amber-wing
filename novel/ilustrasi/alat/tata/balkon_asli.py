@@ -2,8 +2,8 @@
 Hanya jetnya; ibu, pagar, dan damar datang dari panel cutscene dan gambar lama (balkon_susun.py)."""
 import sys;from cermin_asli import *
 KA=[(-6.4,.05,.86),(-6.05,.25,1.1),(-5.5,.46,1.45),(-4.4,.53,1.74),(-3.2,.43,1.48),(-2.5,.25,1.22),(-2.0,.08,1.06)]
-zG=-4.2;NG=.24;TEL=(-4.6,4)
-PAR=dict(roll=80,yaw=72,pitch=0,kubah=(-7.3,35.3,-4.45),mata=(-10.7,34.3,-3.7),ke=(-7,35.2,-4.5),fov=67,miring=8,cx=.432,cy=.605)
+zG=-4.2;NG=.24;TEL=(-4.755,5)
+PAR=dict(roll=80,yaw=72,pitch=0,kubah=(-8.13,35.05,-4.27),mata=(-10.7,34.3,-3.7),ke=(-7,35.2,-4.5),fov=67,miring=8,cx=.415,cy=.60)
 def adegan(P):
     s=Adegan();R0=M_((0,0,0),P['yaw'],P['pitch'],P['roll']);pos=tuple(np.array(P['kubah'])-R0[:3,:3]@np.array([0,1.3,-4.4]));J=M_(pos,P['yaw'],P['pitch'],P['roll']);s.J=J
     dA,bA=-5.5,-3.62;lA,yA=rel_kulit('alap',KA,(-6.35,-2.05))

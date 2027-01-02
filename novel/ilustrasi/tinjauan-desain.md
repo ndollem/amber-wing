@@ -35,5 +35,5 @@ Jumlah: 7 dipertahankan, 3 dirapikan tanpa CX, 5 diulang.
 ## Gambar 3 dari panel cutscene
 
 - `manga/novel/tata-letak/plat-03-cutscene.png`: ibu, pagar, pot, dan damar di kaki dari 2.1-tengah `halaman-mendekat`; kepala dan helm Gilang dari `halaman-puncak`; gedung dan ombak dari gambar CX yang lama; jet dari model `alap` dengan kokpit lengkap, berguling 80 derajat ke arah ibu. Dua sirip berujung kuning, mulut udara berbilah lurus.
-- Gilang duduk di kursinya dengan dua tali bahu; telapak kirinya di kaca, tanpa lengan yang ditarik panjang.
+- Gilang duduk di kursinya dengan dua tali bahu dan rebah bersama jetnya: leher ke kiri, muka menunduk ke ibunya; telapak kirinya di kaca, tepat di atas jari ibunya. Putaran kedua: jet lebih dekat, helmnya kini kira-kira sebesar kepala Ibu.
 - Prompt: `manga/novel/plat-03-balkon-v5-prompt.txt`, empat acuan. Belum masuk antrean.
