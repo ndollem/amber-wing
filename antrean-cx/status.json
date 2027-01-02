@@ -345,11 +345,11 @@
     {
       "id": "novel-balkon-5",
       "jalan": "7036412f6249a6c8",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2027-01-02T18:26:19+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
-      "catatan": ""
+      "selesai": "2027-01-02T18:27:53+07:00",
+      "gambar_dibuat": 1,
+      "catatan": "PNG 1024x1536, tanpa pengulangan."
     }
   ]
 }
