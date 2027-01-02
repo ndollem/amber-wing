@@ -12,8 +12,9 @@
   },
   "3": {
    "bab": 7,
-   "berkas": null,
-   "sesudah": "Bayu menunggu bunyinya."
+   "berkas": "novel/ilustrasi/cetak/plat-03-balkon-cetak.png",
+   "sesudah": "Bayu menunggu bunyinya.",
+   "cetak": true
   },
   "4": {
    "bab": 9,

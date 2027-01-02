@@ -29,7 +29,7 @@ const P = [
   [16, 'tangki', [-0.3, 1.33, 1.3], [128, 56], 'Tangki utama'],
   [17, 'bibirMulut', PIPI(-1).titik(140, -2.05, 0.06), [105, 140], 'Mulut udara kiri'],
   [18, 'saluran', [-2.1, 0.45, -0.9], [113, 141], 'Saluran udara ke mesin'],
-  [19, 'sudu', [-0.5, 0.45, 2.5], [149, 63], 'Kompresor, enam baris sudu'],
+  [19, 'sudu', [-0.5, 0.45, 2.5], [151.8, 62], 'Kompresor, enam baris sudu'],
   [20, 'ruangBakar', [-0.6, 0.55, 3.6], [156, 60], 'Ruang bakar, delapan buah'],
   [21, 'turbin', [-0.5, 0.65, 4.49], [162.5, 56], 'Turbin'],
   [22, 'cincinBakar', [-0.42, 0.42, 5.62], [221.5, 90], 'Cincin api pendorong cadangan'],
@@ -43,8 +43,8 @@ const P = [
   [30, 'sirip', [-0.2, 3.2, 5.6], [170, 38], 'Sirip tegak'],
   [31, 'sirip', [-0.1, 2.9, 6.55], [212, 42], 'Bilah kemudi'],
   [32, 'sirip', [-0.12, 1.98, 6.3], [212, 57], 'Nama pesawat, dalam ejaan lama'],
-  [33, 'tiangDepan', S(2.95, 0.2), [129.3, 133.5], 'Tiang sayap'],
-  [34, 'tangkiSayap', S(3.5, 0.4), [132.4, 139], 'Tangki sayap'],
+  [33, 'tiangDepan', S(2.95, 0.2), [128.4, 133.5], 'Tiang sayap'],
+  [34, 'tangkiSayap', S(3.5, 0.4), [128.2, 140], 'Tangki sayap'],
   [35, 'rusukSayap', S(5.97, 0.35), [160.5, 145], 'Rusuk sayap'],
   [36, 'kabelKemudi', (p => [p[0], p[1] + 0.11, p[2]])(SAYAP(-5.75, 0.677, 0)), [173.5, 145], 'Kabel bilah guling'],
   [37, ['garisSayap', 'sayap'], S(6.1, 0.88), [181, 145], 'Bilah guling'],
@@ -72,7 +72,7 @@ penunjuk(l, G, O, P.map(([no, id, di, ke]) => ({ no, id, di, ke })))
   l.teks('A–A', x - 21.5, 149, 9, { f: 'tebal' }); l.alinea('Potongan di kursi pilot', x - 21.5, 152.4, 13, 6.5, { f: 'miring' }); penunjuk(l, g, [x, y], [[13, 'kursi1', [-0.3, 1.9, z0], [113, 151]], [18, 'saluran', [-1.5, 0.35, z0], [120, 161]], [8, 'tangkiDepan', [-0.6, -0.6, z0], [113, 186]]].map(([no, id, di, ke]) => ({ no, id, di, ke })), { pt: 6.8 }) }
 // tanda letak potongan A-A di gambar utama
 // ---------- B: panel depan ----------
-{ const x = 99, y = 14, w = 32, h = 17; l.teks('B', x - 1, y + 2, 9, { f: 'tebal' }); l.teks('Panel depan', x + 3.2, y + 2, 6.5, { f: 'miring' }); const Y = y + 4; l.poligon([[x, Y + 3], [x + 2, Y], [x + w - 2, Y], [x + w, Y + 3], [x + w, Y + h], [x, Y + h]], '#4a4560', { garis: true, w: 0.3 })
+{ const x = 96, y = 14, w = 32, h = 17; l.teks('B', x - 1, y + 2, 9, { f: 'tebal' }); l.teks('Panel depan', x + 3.2, y + 2, 6.5, { f: 'miring' }); const Y = y + 4; l.poligon([[x, Y + 3], [x + 2, Y], [x + w - 2, Y], [x + w, Y + 3], [x + w, Y + h], [x, Y + h]], '#4a4560', { garis: true, w: 0.3 })
   const jam = (cx, cy, r, sudut, o = {}) => { l.lingkar(cx, cy, r, { isi: '#f2ead6', garis: true, w: 0.28 }); for (let i = 0; i <= 10; i++) { const a = (135 + i * 27) * Math.PI / 180, r0 = r * (i % 5 ? 0.8 : 0.68); l.garis([[cx + Math.cos(a) * r0, cy + Math.sin(a) * r0], [cx + Math.cos(a) * r * 0.92, cy + Math.sin(a) * r * 0.92]], 0.1) } const a = (135 + sudut * 270) * Math.PI / 180; l.garis([[cx - Math.cos(a) * r * 0.2, cy - Math.sin(a) * r * 0.2], [cx + Math.cos(a) * r * 0.74, cy + Math.sin(a) * r * 0.74]], 0.28, { warna: o.warna ?? WARNA.tinta }); l.lingkar(cx, cy, 0.35, { isi: WARNA.tinta }) }
   const g = [[4.2, 4.2, 0.42], [10.2, 4.2, 0.61], [16.2, 4.2, 0], [4.2, 10.2, 0.3], [10.2, 10.2, 0.55], [16.2, 10.2, 0.16]]; for (const [a, b, s] of g) jam(x + a, Y + b, 2.55, s, s === 0 ? { warna: WARNA.catatan } : {}); jam(x + 24.4, Y + 5.2, 3.7, 0.5)
   for (let i = 0; i < 6; i++) { l.lingkar(x + 4 + i * 2.5, Y + 15, 0.78, { isi: '#eda13a', garis: true, w: 0.2 }) } l.poligon([[x + 21.5, Y + 11], [x + 28.5, Y + 11], [x + 28.5, Y + 15.4], [x + 21.5, Y + 15.4]], '#f0c64a', { garis: true, w: 0.25 }); for (let i = 0; i < 3; i++) l.garis([[x + 22.5 + i * 2, Y + 15.4], [x + 24.2 + i * 2, Y + 11]], 0.5); l.kotak(x + 23.5, Y + 15.4, 3, 0.7, { isi: '#a9795f', garis: true, tebal: 0.15 })
@@ -87,7 +87,7 @@ penunjuk(l, G, O, P.map(([no, id, di, ke]) => ({ no, id, di, ke })))
   tj([x + 24, y + 1], [x + 30, y - 1.2], 'plester'); tj([x + 40, y + 4.6], [x + 44, y + 1.6], 'kawat'); tj([x + 22.5, y + 4.7], [x + 22.5, y + 14.4], ''); l.teks('tambalan kedua', x + 22.5, y + 16.8, 6.7, { rata: 'tengah' }); tj([x + 37.8, y + 7], [x + 42, y + 14], ''); l.teks('tambalan', x + 43, y + 16.8, 6.7, { rata: 'tengah' }); tj([x + 2.4, y + 9], [x + 2.4, y + 14.4], ''); l.teks('kulit badan', x + 0, y + 16.8, 6.7) }
 // ---------- daftar, catatan, kotak judul ----------
 { const u = Object.fromEntries(P.map(p => [p[0], [p[0], p[4]]])), ambil = (...n) => n.map(i => u[i]); daftar(l, 227, 11.2, 44.5, ['Badan dan kokpit', ...ambil(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16), 'Mesin', ...ambil(17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29), 'Sayap, ekor, dan roda', ...ambil(30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41)], { batas: 168 }) }
-tangan(l, 'Jangan ditahan lama-lama. Baut-bautnya nggak aku jamin.', 148, 17, 28, 9)
+tangan(l, 'Jangan ditahan lama-lama. Baut-bautnya nggak aku jamin.', 151, 17, 28, 9)
 tangan(l, 'Embernya jangan dipindah.', 197, 143, 24, 8.5)
 kotakJudul(l, 150, 174, 121, { nama: 'PIPIT', sub: 'Pesawat latih dua kursi. Tinggal satu di seluruh negeri.', isi: [['Bengkel', 'Akademi Udara Wirasakti', 2.2], ['Montir', 'Sekar', 1], ['Lembar', '1', 0.7]] })
 skala(l, 13, 56, 2.55, 5); tangan(l, 'Hitunganku, mesin ini mati di tikungan ketiga.', 170, 163, 44, 8.6)

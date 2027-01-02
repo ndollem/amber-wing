@@ -23,7 +23,7 @@ Lembar kerja bengkel untuk edisi cetak: pesawat dan mekanisme, digambar dengan k
 `-kiri.pdf` dan `-kanan.pdf` adalah dua halaman yang sama, dipisah untuk penata letak.
 
 ## Ukuran cetak
-Dua halaman bersebelahan, 2 x (14 x 20 cm), lebihan potong 3 mm. Semua vektor, huruf tertanam, teks terkecil 6,5 pt, garis terkecil 0,25 pt. Tidak ada keterangan dalam 6 mm dari lipatan. Warnanya RGB; percetakan mengubahnya ke CMYK. Huruf: Barlow Condensed, Kalam, Saira Stencil One, lisensi OFL, boleh dipakai komersial (`huruf/`).
+Dua halaman bersebelahan, 2 x (14 x 20 cm), lebihan potong 3 mm. Semua vektor, huruf tertanam, teks terkecil 6,5 pt, garis terkecil 0,25 pt. Tidak ada keterangan atau angka dalam 8,5 mm dari lipatan, dan titik penunjuk paling dekat 5 mm, karena buku setebal 396 halaman menelan bagian tengahnya. Warnanya RGB; percetakan mengubahnya ke CMYK. Huruf: Barlow Condensed, Kalam, Saira Stencil One, lisensi OFL, boleh dipakai komersial (`huruf/`).
 
 ## Membuat ulang
 `sh buat.sh` membuat semuanya (sekitar tiga menit), `sh buat.sh pipit` satu lembar. Perlu Node 22, Python dengan reportlab dan pypdf, dan pdftoppm. Skripnya mencetak `PERIKSA:` kalau ada penunjuk ke bagian yang salah, garis penunjuk bersilangan, teks bertumpuk, atau teks di lipatan.
