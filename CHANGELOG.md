@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Antrean gambar CX
+- Balkon diulang sekali lagi sebagai `novel-balkon-3`: bentuk jet terbaca utuh, pilot miring bersama jetnya, kokpit bersih dari damar. Mulut udara semua jet di gambar novel kini berisi bilah lurus, bukan baling-baling. Gambar balkon sebelumnya disimpan sebagai `plat-03-balkon-v2.png`.
 - Gambar balkon ditolak. Teks 13 gambar novel direvisi dan mengikuti tata letak berskala asli (`manga/novel/tata-letak/`). Balkon menjadi pekerjaan baru `novel-balkon-ulang`, dengan kokpit yang hampir menyentuh balkon. Antrean dibuka hanya untuk balkon; `novel-gambar-2` sampai `novel-gambar-4` menunggu tinjauan pemilik game.
 - Aturan antrean CX: gambar yang ditolak boleh dipindah ke nama simpanan (`ganti`), dan pekerjaan bisa berstatus `menunggu`.
 - Enam belas gambar novel bergaya cetak retro masuk antrean dalam empat pekerjaan (`novel-gambar-1` sampai `novel-gambar-4`): sampul belakang dan 15 gambar halaman.

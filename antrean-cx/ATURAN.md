@@ -47,7 +47,7 @@ Hanya untuk pekerjaan yang punya kolom `ganti`. Isinya pasangan nama: nama lama,
 
 - Di langkah 4, yang diperiksa adalah nama simpanannya. Kalau belum ada di `origin/codex/manga`, gambar barunya belum dibuat: kerjakan. Kalau sudah ada, lewati gambar itu.
 - Buat dulu gambar barunya. Sesudah jadi, pindahkan semua berkas di `ganti` dengan `git mv`, lalu simpan gambar barunya dengan nama di `hasil`. Semuanya dalam SATU commit, lalu push. Dengan begitu gambar lama tidak pernah hilang dan tidak pernah tertimpa.
-- Sesudah itu aturan ulangan berlaku seperti biasa: nama `-versi-1.png` sudah kosong lagi untuk gambar baru.
+- Ulangan berlaku seperti biasa. Kalau promptnya menyebut nama sendiri untuk versi pertamanya, misalnya `-v3-versi-1.png`, pakai dan periksa nama itu, bukan `-versi-1.png` lama yang mungkin masih ada.
 - Gambar yang ditolak jangan dipakai sebagai acuan.
 
 ## Bentuk `status.json`
@@ -87,7 +87,7 @@ Nilai `status` hanya `dikerjakan`, `selesai`, `gagal`, `tertunda`. Waktu selalu 
 - Satu pekerjaan tiap kali jalan, dan satu kali ulang tiap gambar.
 - Tidak ada batas jumlah gambar per hari, atas permintaan pemilik game (30 Desember 2026). Ini menggantikan angka 12 atau 25 yang pernah disebut di chat atau catatan. Batas baru hanya berlaku kalau `gambar_per_hari` di antrean berisi angka.
 - Setiap id hanya dikerjakan satu kali, kecuali melanjutkan yang `tertunda`. Perbaikan selalu memakai id baru dari Claude.
-- Hanya push ke `codex/manga`. Berkas yang ditulis sendiri hanya yang ada di `hasil`, versi lamanya (`-versi-1.png`), nama simpanan di `ganti`, dan `antrean-cx/status.json`.
+- Hanya push ke `codex/manga`. Berkas yang ditulis sendiri hanya yang ada di `hasil`, versi lamanya (`-versi-1.png`, atau nama yang disebut promptnya), nama simpanan di `ganti`, dan `antrean-cx/status.json`.
 - Jangan force push, jangan membuat pull request, jangan mengubah `main`, `src/`, naskah, atau berkas prompt.
 - Jangan membuang token untuk gambar yang sudah ada sumber atau acuannya.
 
@@ -95,7 +95,7 @@ Nilai `status` hanya `dikerjakan`, `selesai`, `gagal`, `tertunda`. Waktu selalu 
 
 - Hanya memasukkan pekerjaan yang promptnya sudah diperiksa, dengan `commit` yang diperiksa itu. Perubahan prompt sesudahnya tidak ikut terpakai.
 - Nama di `hasil` selalu berkas yang belum ada, kecuali yang tercantum di `ganti`.
-- Pekerjaan lama tidak dihapus dan isinya tidak diubah. Hanya `status`-nya yang boleh berubah: dari `menunggu` menjadi `siap` setelah pemilik game memilih, kembali menjadi `menunggu` selama belum mulai, atau menjadi `ditutup` untuk membatalkan atau setelah kegagalannya diperiksa. Satu pengecualian: selama antrean dijeda dan id-nya belum ada di status CX, `commit` boleh diganti dengan teks yang sudah direvisi.
+- Pekerjaan lama tidak dihapus dan isinya tidak diubah. Hanya `status`-nya yang boleh berubah: dari `menunggu` menjadi `siap` setelah pemilik game memilih, kembali menjadi `menunggu` selama belum mulai, atau menjadi `ditutup` untuk membatalkan atau setelah kegagalannya diperiksa. Satu pengecualian: selama antrean dijeda atau pekerjaannya `menunggu`, dan id-nya belum ada di status CX, `commit` boleh diganti dengan teks yang sudah direvisi.
 - Menjalankan `python3 antrean-cx/cek.py` sebelum push.
 - Setelah hasil masuk: memeriksa tiap panel, lalu menunjukkannya kepada pemilik game.
 - Beberapa misi boleh antre sekaligus hanya selama CX dijalankan dari chat: setiap "lanjut antrean" dari pemilik game menjalankan satu pekerjaan, jadi ia yang menentukan kapan lanjut. Kalau tugas terjadwal dipakai, misi berikutnya baru dimasukkan setelah ia melihat gambar misi sebelumnya.

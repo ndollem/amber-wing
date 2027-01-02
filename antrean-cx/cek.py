@@ -150,7 +150,7 @@ def periksa_berkas(k, sebelumnya):
             continue
         lihat.add(p)
         if not ada(c, p):
-            if p.replace("-versi-1.png", ".png") in k["hasil"] or p in k.get("ganti", {}).values() or (p not in k["baca"] and ada(CX, p)):
+            if re.sub(r"(-v\d+)?-versi-1\.png$", ".png", p) in k["hasil"] or p in k.get("ganti", {}).values() or (p not in k["baca"] and ada(CX, p)):
                 continue
             if p in sebelumnya:
                 tunggu.setdefault(i, []).append(p)
