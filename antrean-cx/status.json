@@ -368,6 +368,15 @@
       "selesai": "2027-01-02T19:14:52+07:00",
       "gambar_dibuat": 2,
       "catatan": "Dua PNG 1024x1536. Versi 1 jet terlalu kecil. Ulangan memperlihatkan jet lebih utuh tetapi ada tangan tambahan di kokpit dan ibu terlalu jauh dari Gilang."
+    },
+    {
+      "id": "novel-menoleh-3",
+      "jalan": "96f03fcb896890aa",
+      "status": "dikerjakan",
+      "mulai": "2027-01-02T20:10:13+07:00",
+      "selesai": null,
+      "gambar_dibuat": null,
+      "catatan": ""
     }
   ]
 }
