@@ -2,8 +2,9 @@
 Kamera rendah di pojok lantai balkon, menengadah. Jet berguling sampai punggung dan kokpitnya menghadap Ibu.
 python3 balkon_pojok.py LEBAR SAMPEL [nama berkas]"""
 import sys;from kokpit import *
-POT=(-11.2,-3.7,-115)           # letak pot yang terguling dan arah mulutnya
-NAIK,GESER=30.,0.          # tinggi dinding damar di belakang ekor
+POT=(-8.95,-4.45,-75)           # letak pot yang terguling dan arah mulutnya
+UP=.6                         # ukuran pot: 21 cm
+NAIK,GESER=4.,0.          # tinggi dinding damar di belakang ekor
 LT=33.0;XL=-9.3;ZB=-5.0          # lantai balkon, dinding rumah, tengah balkon
 def gedung(s,x0,x1,z0,z1,h,benih,a=.13,terang=.1,muka='xz',id=1):
     """blok gelap dengan jendela 1,5 m; muka x menghadap rumah ibu, muka z menghadap kamera"""
@@ -15,7 +16,7 @@ def gedung(s,x0,x1,z0,z1,h,benih,a=.13,terang=.1,muka='xz',id=1):
             for j in range(n):
                 c=p0+(p1-p0)*(j+.5)/n;on=r.random()<terang;k=dict(id=3 if on else 2,alb=(.05,)*3,emi=(.5,)*3 if on else (0,)*3);P=[(c-.75,y+.9),(c-.75,y+2.35),(c+.75,y+2.35),(c+.75,y+.9)]
                 s.quad(*[((q,v,u) if ax=='x' else (u,v,q)) for u,v in P],**k)
-def adegan(roll=98,yaw=50,pitch=-1,kubah=(-7.28,35.2,-4.65),ibu=(-8.4,-5.4,55),damar=True):
+def adegan(roll=92,yaw=70,pitch=5,kubah=(-7.3,35.25,-4.45),ibu=(-8.45,-5.25,60),damar=True):
     s=Adegan();R0=M_((0,0,0),yaw,pitch,roll);pos=tuple(np.array(kubah)-R0[:3,:3]@np.array([0,1.74,-4.4]));J=M_(pos,yaw,pitch,roll);s.J=J
     gedung(s,11.5,28,-40,-6,78,5);gedung(s,11.5,30,-1,26,58,9);gedung(s,14,34,32,60,86,11);gedung(s,11,30,-80,-46,60,8);gedung(s,-8.5,7,-95,-60,64,7)
     # balkon: lantai 1,35 m, pagar 1,1 m; ujung kanan pagarnya sudah roboh ke lantai
@@ -28,8 +29,8 @@ def adegan(roll=98,yaw=50,pitch=-1,kubah=(-7.28,35.2,-4.65),ibu=(-8.4,-5.4,55),d
     s.kotak((XL,LT+1.05,b0-.03),(XL+1.34,LT+1.1,b0+.03),id=5,**G(.12))
     c=np.array([XL+1.3,LT,0.]);A=np.eye(4);A[:3,3]=c;B=np.eye(4);B[:3,3]=-c;pagar(ZB+.4,ZB+2.3,M=A@M_((-.1,.04,.15),-9,0,84)@B)
     # pot tanah liat yang terguling, tanahnya tumpah
-    T=M_((POT[0],LT+.19,POT[1]),POT[2],0,0)@M_((0,0,0),0,0,-82);u=np.linspace(0,2*np.pi,28,endpoint=False)
-    mulut=n_(T[:3,1]);samping=np.cross(mulut,[0,1,0])
+    T=M_((POT[0],LT+.19*UP,POT[1]),POT[2],0,0,UP)@M_((0,0,0),0,0,-82);u=np.linspace(0,2*np.pi,28,endpoint=False)
+    mulut=n_(T[:3,1])*UP;samping=np.cross(mulut,[0,1,0])
     def putar(pr,id,**k): s.jala(pindah(np.stack([np.stack([r*np.cos(u),0*u+y,r*np.sin(u)],-1) for r,y in pr]),T),None,True,id=id,**k)
     putar([(0,0),(.11,0),(.17,.28),(.195,.28),(.195,.35),(.165,.35),(.155,.1),(0,.1)],7,**G(.42))
     r=R_(2)
@@ -72,20 +73,37 @@ def adegan(roll=98,yaw=50,pitch=-1,kubah=(-7.28,35.2,-4.65),ibu=(-8.4,-5.4,55),d
     def muka(X,Z):
         """tinggi damar: merendam balkon dari luar sampai separuh pagar, menanjak di belakang jet"""
         S=lambda q:1/(1+np.exp(-np.clip(q,-50,50)))
-        y=LT+.42+.16*np.sin(Z*2.3+X*.8)*np.exp(-np.clip(X+7.9,0,99)/3)+.75*S((X+3.6)/1.1)+.28*np.sin(Z*1.1-X*.9)*S((X+5)/1.)
+        y=LT+.5+.16*np.sin(Z*2.3+X*.8)*np.exp(-np.clip(X+7.9,0,99)/3)+.75*S((X+3.6)/1.1)+.28*np.sin(Z*1.1-X*.9)*S((X+5)/1.)
         puncak=S((X-6.6)/.6)*(5.+NAIK*S((Z-GESER)/1.6)+1.6*np.sin(Z*.55+1.1)+.7*np.sin(Z*1.7));y=y+puncak
         y=y+.5*np.maximum(0,np.sin(Z*2.6+.4))**3*np.exp(-np.clip(X+7.9,0,99)/.35) # lidah damar di pagar
+        # di celah pagar yang roboh damar sudah melimpah ke lantai balkon, berlidah bulat
+        tepi=-8.30-.30*np.sin(Z*4.1+.6)**2-.22*np.sin(Z*1.9)**2;dalam=LT-.06+.24*S((X-tepi)/.05)*S((Z+4.0)/.07)+.25*S((X-tepi-.35)/.1)*S((Z+3.9)/.1)
+        y=np.where(X<XL+1.36,dalam,y)
         return y
     s.muka=muka
     if damar:
-        X,Z=np.meshgrid(np.concatenate([np.linspace(XL+1.37,-2,70),np.linspace(-1.9,11.4,60)]),np.concatenate([np.linspace(-60,-13,40),np.linspace(-12.6,12,170),np.linspace(12.6,60,40)]));Y=muka(X,Z)
+        X,Z=np.meshgrid(np.concatenate([np.linspace(XL+.3,XL+1.35,60),np.linspace(XL+1.37,-2,70),np.linspace(-1.9,11.4,60)]),np.concatenate([np.linspace(-60,-13,40),np.linspace(-12.6,12,170),np.linspace(12.6,60,40)]));Y=muka(X,Z)
         s.jala(np.stack([X,Y,Z],-1),None,False,emiV=lambda P:np.repeat((.10+.07*np.sin(P[:,0]*2.3+P[:,2]*1.7+2*np.sin(P[:,1]*1.3)))[:,None],3,1),alb=(.86,)*3,tipe=1,id=31)
         emi=lambda P:np.repeat((.42+.38*np.sin(P[:,0]*.9+P[:,1]*.55+2*np.sin(P[:,2]*.3+P[:,0]*.25)))[:,None],3,1)
         s.jala(np.stack([X,Y-3.2,Z],-1),None,False,emiV=emi,alb=(.3,)*3,id=30)
     return s
+OMBAK=[(.98,1.30,.30),(.97,1.05,.27),(.97,.82,.22),(.95,.62,.17),(.89,.46,.125),(.79,.385,.085),(.69,.40,.048),(.645,.475,.006)] # halaman: u, v (satuan lebar), setengah tebal
+def ombak(s,k,jauh=20.):
+    """ombak damar di belakang ekor: naik dari jalan, puncaknya melengkung ke arah jet"""
+    from scipy.interpolate import CubicSpline as C
+    O=np.array(OMBAK);t=np.linspace(0,1,len(O));c=C(t,O);T=np.linspace(0,1,90);q=c(T);d=c(T,1)[:,:2];d/=np.linalg.norm(d,axis=1,keepdims=True);n=np.stack([-d[:,1],d[:,0]],-1)
+    e=np.array(k['mata'],float);a=np.linspace(-1,1,41);R=[]
+    for (u,v,w),nn,tt in zip(q,n,T):
+        b=[]
+        for x in a:
+            g=w*(1+.05*np.sin(tt*38)*(x>.5)+.07*np.sin(tt*23+1)*(x<-.5));p=np.array([u,v])+nn*x*g;j=jauh-5.*w/.3*math.sqrt(max(0,1-x*x))-.35*np.sin(x*9+tt*7)
+            b.append(dunia(k,.5+p[0]-k['cx'],.5+p[1]/1.5-k['cy'],j))
+        R.append(b)
+    em=lambda P:np.zeros_like(P);s.jala(np.array(R),None,False,emi=(.0,)*3,alb=(.75,)*3,id=32)
+    ww=np.array(R);s.T[-1][:,21:24]=np.repeat((.34+.30*np.sin(s.T[-1][:,0]*.0+np.linspace(0,1,len(s.T[-1]))*0+s.T[-1][:,1]*.9+2.2*np.sin(s.T[-1][:,2]*.55)))[:,None],3,1)
 SKY=dict(sky0=(.004,)*3,sky1=(.004,)*3,skyh=(.03,)*3,sun=(-.7,.45,.1),sunc=(.5,)*3,sunr=.3)
-CAM=dict(mata=(-12.9,33.6,-3.2),ke=(-6.4,35.6,-4.4),fov=85.6,miring=41,cx=.572,cy=.533)
-PETA={6:[(0,1),(.3,3)],1:[(0,0),(.36,1)],2:[(0,0)],3:[(0,3)],4:[(0,0),(.36,1),(.60,3)],5:[(0,0)],7:[(0,1),(.40,3),(.62,4)],8:[(0,0)],9:[(0,2)],10:[(0,0),(.36,1),(.60,3),(.78,4)],110:[(0,1),(.20,3),(.62,4)],15:[(0,4)],115:[(0,4)],16:[(0,3)],17:[(0,0)],11:[(0,0)],12:[(0,4)],13:[(0,3),(.3,4)],14:[(0,1),(.5,3)],20:[(0,1),(.36,3),(.50,4)],26:[(0,3),(.42,4)],25:[(0,4)],28:[(0,3),(.35,4)],24:[(0,0)],23:[(0,3)],21:[(0,1),(.45,3)],27:[(0,1),(.3,3)],30:[(0,1),(.40,3),(.80,4)],31:[(0,1),(.40,3),(.80,4)],101:[(0,1),(.5,3)],105:[(0,1)],104:[(0,3)],-1:[(0,0)]}
+CAM=dict(mata=(-10.9,33.7,-4.1),ke=(-7,35.1,-4.5),fov=66,miring=8,cx=.52,cy=.55)
+PETA={6:[(0,1),(.3,3)],1:[(0,0),(.36,1)],2:[(0,0)],3:[(0,3)],4:[(0,0),(.36,1),(.60,3)],5:[(0,0)],7:[(0,0),(.30,1),(.60,3)],8:[(0,0)],9:[(0,2)],10:[(0,0),(.36,1),(.60,3),(.78,4)],110:[(0,1),(.20,3),(.62,4)],15:[(0,4)],115:[(0,4)],16:[(0,3)],17:[(0,0)],11:[(0,0)],12:[(0,4)],13:[(0,3),(.3,4)],14:[(0,1),(.5,3)],20:[(0,1),(.36,3),(.50,4)],26:[(0,3),(.42,4)],25:[(0,4)],28:[(0,3),(.35,4)],24:[(0,0)],23:[(0,3)],21:[(0,1),(.45,3)],27:[(0,1),(.3,3)],30:[(0,1),(.40,3),(.80,4)],31:[(0,1),(.40,3),(.80,4)],32:[(0,1),(.44,3),(.84,4)],101:[(0,1),(.5,3)],105:[(0,1)],104:[(0,3)],-1:[(0,0)]}
 def isi(z,s):
     """lubang kecil di dalam damar diisi dari damar terdekat"""
     from scipy import ndimage as nd
@@ -97,20 +115,21 @@ def cetak(z,s,ex=1.5,butir=.09):
     z=z.copy();H,W=z.shape[:2];ids=z[...,3].astype(int);P,Q=lok(z,s);e=np.asarray(s.cam[0]);jet=np.isin(ids,(10,15))
     dr=e-P;jr=np.linalg.norm(dr,axis=-1,keepdims=True);dr/=jr;m=np.full(ids.shape,-9.)
     for q in np.linspace(0,3.2,25):
-        p_=P+dr*q;ok=p_[...,0]>XL+1.37;m=np.maximum(m,np.where(ok,s.muka(p_[...,0],p_[...,2])-p_[...,1],-9))
-    tel=nd.median_filter((m>.01)&np.isin(ids,(1,2,3,5,10,15,16,17,12)),3)
-    kode={10:110,15:115,1:101,2:101,3:101,5:105,16:110,17:101};z2=z.copy()
+        p_=P+dr*q;ok=p_[...,0]>XL+.3;m=np.maximum(m,np.where(ok,s.muka(p_[...,0],p_[...,2])-p_[...,1],-9))
+    tel=nd.median_filter((m>.01)&np.isin(ids,(1,2,3,4,5,10,15,16,17,12)),3)
+    kode={10:110,15:115,1:101,2:101,3:101,5:105,4:104,16:110,17:101};z2=z.copy()
     for a_,b_ in kode.items(): z2[...,3][tel&(ids==a_)]=b_
     z2[...,:3]=nd.median_filter(z2[...,:3],size=(3,3,1));im=np.asarray(retro(z2,ex,peta=PETA,butir=butir)).astype(int);idx=np.argmin(((im[...,None,:]-TINTA)**2).sum(-1),-1)
     L,K=garis(Q,np.clip(z[...,4]/(s.cam[4]*W)*1.15,.005,.05));d=(ids==10)&L;idx[d]=np.where(tel[d],np.array([1,0,0,1,3])[idx[d]],np.array([1,0,0,1,3])[idx[d]]);d=(ids==10)&K;idx[d]=np.array([1,3,3,1,3])[idx[d]]
     tb=np.clip(z[...,4]/(s.cam[4]*W)*3,.006,.03);ub=np.isin(ids,(4,6))&(z[...,4]<5.5)&((((P[...,0]-XL)%.5)<tb)|((P[...,2]%.5)<tb));idx[ub]=np.array([0,0,0,1,3])[idx[ub]]
     d=(ids==25)&(Q[...,1]<.8)&(abs(Q[...,0])<.6)&(Q[...,2]>-6)&(Q[...,2]<-3);idx[d]=1
     # tepi damar di jet, pagar, dan gedung: satu garis terang
-    t=max(1,W//300);idx[nd.binary_dilation(tel,iterations=t)&~tel&np.isin(ids,(5,10,15,16,17))]=4
+    t=max(1,W//300);idx[nd.binary_dilation(tel,iterations=t)&~tel&np.isin(ids,(4,5,10,15,16,17))]=4
     jd=nd.binary_opening(nd.median_filter(jet,5),iterations=2);idx[jd&~nd.binary_erosion(jd,iterations=max(1,W//420))&tel]=1
     uj=np.isin(ids,(15,));idx[uj&~nd.binary_erosion(uj,iterations=max(1,W//300))]=0;idx[nd.binary_dilation(uj,iterations=max(1,W//250))&~uj&np.isin(ids,(30,31,1,2,3))]=0
     # ibu lepas dari jet: tepi gelap tipis
     ib=np.isin(ids,(20,23,24,25,26));g=nd.binary_dilation(ib,iterations=max(1,W//340))&~ib&np.isin(ids,(10,110,13,16,17,30,31,1,5));idx[g]=0
+    rb=np.isin(ids,(24,));tr=rb&~nd.binary_erosion(rb,iterations=max(1,W//400));idx[tr&nd.binary_dilation(np.isin(ids,(10,11,13,110)),iterations=max(2,W//200))]=3 # rambut lepas dari kokpit yang gelap
     q=np.array([s.titik(p_)[:2] for p_ in s.kaca]);h=q[ConvexHull(q).vertices];u=np.arange(len(h));v=np.linspace(0,len(h),400,endpoint=False);hh=np.stack([nd.gaussian_filter1d(np.interp(v,np.append(u,len(h)),np.append(h[:,c],h[0,c])),5,mode='wrap') for c in(0,1)],-1)
     o=Image.fromarray(TINTA[idx].astype(np.uint8)).resize((W*2,H*2),0);D_=ImageDraw.Draw(o);N=ib|(ids==5)
     pt=[tuple(x*2) for x in np.vstack([hh,hh[:1]])]
@@ -122,6 +141,6 @@ def kelabu(z,s,ex=1.5):
     from scipy import ndimage as nd
     r=np.asarray(cetak(z,s,ex,butir=0).convert('L'),float)/255;return Image.fromarray(((np.clip(.66*(r-.1)/.8+.34*nd.median_filter(abu(z,ex),3),0,1)*.94+.03)*255).astype(np.uint8))
 if __name__=='__main__':
-    W,S=int(sys.argv[1]),int(sys.argv[2]);s=adegan();z=s.gambar('pj',W,W*3//2,S,**{**SKY,**CAM},pantul=3);z=isi(z,s)
+    W,S=int(sys.argv[1]),int(sys.argv[2]);s=adegan();ombak(s,CAM);z=s.gambar('pj',W,W*3//2,S,**{**SKY,**CAM},pantul=3);z=isi(z,s)
     print('jarak tangan ke kaca',round(float(s.jarak),2))
     n=sys.argv[3] if len(sys.argv)>3 else 'pj';np.save('pj.npy',z);cetak(z,s).save(n+'-tinta.png',dpi=(236,236));kelabu(z,s).save(n+'.png',optimize=True)
