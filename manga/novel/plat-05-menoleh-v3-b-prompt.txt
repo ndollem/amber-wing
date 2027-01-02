@@ -1,0 +1,43 @@
+Novel Amber Wing, gambar 5 (BAB 10, Bayu menoleh ke Raka), DIGAMBAR BEBAS, angle B. Angle B dipilih Agus 2 Jan 2027. Agus tentang gambar sebelumnya: "Bayu menoleh kurang bagus angle nya".
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/novel/plat-05-menoleh-v3.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Gambar lama dengan nomor yang sama dibiarkan dan TIDAK dipakai sebagai acuan.
+UKURAN: tegak 2:3, mutu tertinggi, paling kecil 1024x1536.
+
+GAMBAR ACUAN (sertakan semua):
+1. manga/novel/cover-v3-retro.png : INI UKURAN MUTUNYA. Cahaya, skala, cuaca, tekstur tinta, dan rasa megahnya harus setara atau lebih kuat. Isinya tidak ditiru.
+2. manga/acuan/pesawat/empat-jet.png : bentuk jet. Kolom PERTAMA (ujung sirip jingga) = jet BAYU, kolom KEDUA (ujung sirip merah) = jet RAKA. Lorengnya tidak ditiru.
+3. manga/desain/bayu.png : BAYU: topi, kacamata, seragam, ban lengan.
+4. manga/acuan/laguna/kapal-armada.png : bentuk KAPAL armada.
+5. manga/novel/tata-letak/alap-gilang.png : BENTUK jet ALAP dari tiga arah, dipakai untuk KEDUA jet. Warna ujung siripnya ikut acuan 2, bukan kuning.
+Jangan menjiplak, menempel, atau menyusun ulang potongan dari acuan 2 dan seterusnya. Gambar semuanya baru, dengan satu cahaya dan satu perspektif.
+
+PROMPT GAMBAR:
+"""
+An epic full-page illustration for a printed novel, in exactly the art of image 1: vintage screen-print poster, hand-inked, dry-brush and sprayed grain, limited inks (near-black plum, violet, deep sea green, burning amber, cream, a very little dull red). One powerful light source, huge scale, air you can feel. Everything belongs to one painting: one light, one perspective, one wind. Shapes are made by light and shadow, not by contour lines.
+
+THE MOMENT: night over a burning sea. A ferry full of children is escaping, and one friend has stayed behind, alone and without a single shot left, to hold back a whole fleet. Bayu has to fly the other way. He has just turned around in his seat to see him one last time. There, in front of a wall of light, is one jet, very small. It rocks its wings: left, right, left. That is a goodbye, and both of them know it. Lonely, proud, unbearable, magnificent.
+
+THE SHOT: from outside, high above and in front of Bayu's jet, strongly tilted. His jet crosses the page as one enormous dark diagonal, nose plunging out at the bottom, two tail fins with amber tips standing up against the fire on the water. It is so close that we look down into the clear dome: Bayu is small there but perfectly readable, the brown cap, one shoulder pushed forward, his head turned back over his shoulder toward the light. Beyond the tail a road of broken fire runs over the black sea up to the horizon, and at its end, in the gap of light, is Raka's jet, tiny.
+THE HEART: three steps on one diagonal: the turned head, the burning road on the water, the small black jet in the light.
+
+THE ENEMY AND THE LIGHT: behind Raka the fleet fills the horizon from edge to edge and towers far up into the clouds: dozens of colossal curved pointed hulls of dark sea green glass, floating in the air rank behind rank, each the size of a mountain, lit from inside, fading into haze. In the middle they have left one gap, and out of it comes the only strong light of the picture, blinding cream and amber. It turns Raka's jet into a pure black shape, burns along every edge that faces it, throws long fire over the sea and lights the underside of the clouds.
+
+MOVEMENT: torn storm clouds and smoke dragged to one side, falling ash, sparks, spray blown from the waves, vapour streaming from wing tips. Bayu's jet races away from the light, Raka stays in it. Deep shadow masses against blazing light; large quiet areas.
+
+WHO
+- Bayu: a slim young man, worn brown leather flying cap with loose ear flaps, round goggles over his eyes, violet flight suit with a yellow collar edge and a yellow band on the LEFT sleeve, dull red cloth wound around his LEFT hand, seat belts over both shoulders.
+- Raka is not seen, only his jet.
+
+FEW FACTS THAT MUST BE RIGHT
+- Bayu sits in his seat, held by his belts: hips forward, chest turned a little, head turned over the shoulder as far as a real neck can. Head, neck, shoulders and arms connected and natural; five fingers on a hand. He and his cockpit are in true scale: the cockpit is only twice as wide as his shoulders, and his head stands clear under the dome.
+- BOTH JETS ARE THE ALAP of image 5, and their shape must be recognisable at a glance from the jet sheet: a long slim body, straight from nose to tail; a LONG SHARP POINTED NOSE, about as long as the canopy; a low narrow teardrop canopy, one fifth of the length of the jet and only as wide as one seat, well behind the nose tip; behind the canopy on each side one upright box-shaped air intake with straight parallel vent blades, separate from the slim nose; broad cropped wings set far back; two tall tail fins leaning outward, small tailplanes, two round engines at the tail. Not a fat airliner nose, not a big bubble, no fan. Bayu's: dark violet, AMBER fin tips. Raka's: red tips, the only red spot in the distance; it flies nose first and dips one wing.
+- Air intakes: square, closed by straight parallel vent blades, never a fan.
+- Bayu's eyes are never visible. No mirrors anywhere. No explosion, no missiles. Nobody else in the picture; the ferry, if shown, is one small dark boat with a lamp.
+
+You are free to choose the exact poses, overlaps and details that make the strongest picture. AVOID: flat side view, evenly lit cut-out figures, thick comic outlines, empty flat colour areas, ships like leaves or trees, a body twisted like a cloth, text, border, panels.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu gambar, tanpa variasi. Letakkan di samping acuan 1. Ulangi SATU kali saja, dan hanya kalau rasanya lebih datar atau lebih kaku daripada acuan 1, atau ada fakta di atas yang salah. Kalau diulang, push kedua versinya: yang pertama dengan akhiran -versi-1.png.
+SIMPAN ke manga/novel/plat-05-menoleh-v3.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

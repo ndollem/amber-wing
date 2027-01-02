@@ -1,0 +1,41 @@
+Novel Amber Wing, gambar 15 (BAB 38, tiga ketukan), DIGAMBAR BEBAS, tanpa tata letak.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/novel/plat-15-tiga-ketukan-v2.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Gambar lama dengan nomor yang sama dibiarkan dan TIDAK dipakai sebagai acuan.
+UKURAN: tegak 2:3, mutu tertinggi, paling kecil 1024x1536.
+
+GAMBAR ACUAN (sertakan semua):
+1. manga/novel/cover-v3-retro.png : INI UKURAN MUTUNYA. Cahaya, skala, tekstur tinta, dan rasa megahnya harus setara atau lebih kuat. Isinya tidak ditiru.
+2. manga/fase-6/6.5/halaman-cahaya.png : hanya PANDUAN rasa adegan dan wajah, baris tengah: Cole yang tertawa dan menangis dengan topi rajut oranye, dan kepalan yang mengetuk kaca.
+3. manga/novel/acuan-gabungan/15-wajah-bayu-dan-cole.png : WAJAH dan rambut Bayu tanpa topi, dan wajah Cole.
+4. manga/acuan/pesawat/pipit.png : bentuk PIPIT, pesawat Bayu.
+5. manga/acuan/fase-3/cole.png : bentuk JET COLE. Baling-baling di mulut mesinnya, senapan, dan rudalnya TIDAK ditiru.
+Jangan menjiplak, menempel, atau menyusun ulang potongan dari acuan 2 dan seterusnya. Gambar semuanya baru, dengan satu cahaya dan satu perspektif.
+
+PROMPT GAMBAR:
+"""
+An epic full-page illustration for a printed novel, in exactly the art of image 1: vintage screen-print poster, hand-inked, dry-brush and sprayed grain, limited inks (near-black plum, violet, deep sea green, burning amber, cream, a very little dull red). One powerful light source, huge scale, silence you can feel. Everything belongs to one painting: one light, one perspective. Shapes are made by light and shadow, not by contour lines.
+
+THE MOMENT: far above the sleeping Earth, where there is no air and no sound. Cole has gone up alone to hold a shield of light over the world for a hundred years. He thought nobody would ever come. Now an old patched training plane, older than both of them, has drifted up beside him until its glass touches his, and the boy inside knocks on it with his knuckles. Three times. Cole laughs and cries at once. The loneliest place there is, and two friends in it. Warm, funny and enormous.
+
+THE SHOT: from just in front of and a little above the two noses, wide lens, tilted. The two small machines lean against each other like two old friends on a bench, each on its own slant, their glass domes touching in one single point. They are in the lower middle of the page, big enough to read both faces, but the space around them is immense. Behind and below them the Earth rises as one huge curve wrapped in honey-coloured glow and torn cloud. From its edge four thin golden ribs climb like the ribs of a giant umbrella and meet high above in one point of light, small and fierce, near the top of the page. Everything above is almost black, with few stars.
+LIGHT: one hard white-gold light from above and behind, from that meeting point. It burns along the domes, the worn metal, hair and shoulders, throws sharp black shadows, and the glow of the Earth answers softly from below.
+THE HEART: where the two domes touch: Bayu's knuckles on his side of the glass, Cole's open palm on the other side, a hand's width apart, and the two faces turned to each other. Everything else leads the eye there.
+
+WHO
+- Bayu, on the left: a slim young man, BAREHEADED, wild dark hair floating a little, no cap and no goggles, so for once we see his eyes: narrow, tired, happy, turned to Cole. A bent toothpick in the corner of his mouth, a small crooked smile. Violet flight suit, seat belts over both shoulders. His LEFT fist, bare, knocks on the glass; a thin red thread around that wrist.
+- Cole, on the right: a broad man some years older, stubble, orange knitted cap pulled over one eyebrow, sitting askew in his belts like in a cinema seat, head thrown back, laughing with an open mouth, cheeks wet, tears floating off as small drops. Violet flight suit. His RIGHT palm lies open on his glass.
+
+FEW FACTS THAT MUST BE RIGHT
+- Both men sit inside their own cockpit, held by their belts, the edge of the cockpit at the height of the chest, hips and legs hidden. Head, neck, shoulders and arms connected and natural, both men the same scale.
+- Pipit, left: a short fat cream-coloured old plane with violet nose, patches, rivets and rust, a DOUBLE dome with two seats one behind the other; the rear seat is empty.
+- Cole's jet, right: dark sea blue, worn, one dome with a crack in the corner, a longhorn bull's head painted on the nose without letters. Two round engines high on its back. No gun, no rockets, no barrels strapped to it.
+- Engine openings seen from the front: a dark opening with straight parallel vent blades, never a fan. Straight bodies. No mirrors. No flames, nobody outside.
+- The light is calm and golden, not an explosion.
+
+You are free to choose the exact poses, overlaps and details that make the strongest picture. AVOID: flat side view, evenly lit cut-out figures, thick comic outlines, empty flat colour areas, two heads pasted into bubbles, a globe like in a school atlas, text, border, panels.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu gambar, tanpa variasi. Letakkan di samping acuan 1. Ulangi SATU kali saja, dan hanya kalau rasanya lebih datar atau lebih kaku daripada acuan 1, atau ada fakta di atas yang salah. Kalau diulang, push kedua versinya: yang pertama dengan akhiran -versi-1.png.
+SIMPAN ke manga/novel/plat-15-tiga-ketukan-v2.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

@@ -1,0 +1,31 @@
+Novel Amber Wing, gambar 3 (BAB 7, Balkon), PERBAIKAN dari versi yang dipilih Agus. Pesannya: "Balkon A, tp bentuk pesawat tidak sama. Posisi pesawat bisa di miringkan sedikit agar kokpit terlihat, boleh ditoleransi dengan gilang lebih kecil. Proporsi pesawat ke balkon juga perlu dibuat lebih masuk akal."
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/novel/plat-03-balkon-v7.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Berkas plat-03 yang lama dibiarkan.
+UKURAN: tegak 2:3, mutu tertinggi, paling kecil 1024x1536.
+
+GAMBAR ACUAN (sertakan semua):
+1. manga/novel/plat-03-balkon-v6-versi-1.png : VERSI YANG DIPILIH. Suasana, cahaya, tekstur, ombak, Ibu, balkon, dan rasa haru di kedua tangan dipertahankan. JETNYA SALAH dan digambar baru.
+2. manga/novel/cover-v3-retro.png : ukuran mutu gaya.
+3. manga/novel/tata-letak/alap-gilang.png : BENTUK JET YANG BENAR, tiga arah. Pandangan besar di atas (hidung ke kiri bawah, ekor ke kanan atas) hampir sama dengan arah jet di gambar ini.
+4. manga/fase-2/2.1-tengah/halaman-mendekat.png : panduan ukuran jet terhadap Ibu dan balkon, panel besar kanan bawah.
+
+PROMPT GAMBAR:
+"""
+Paint the scene of image 1 again as one new picture, in the same art (vintage screen-print poster, hand-inked, dry-brush and sprayed grain, near-black plum, violet, burning amber, cream, a little dull red), with the same mood, the same burning light from the amber wave, the same mother from behind on her toes at the broken railing, the same low tilted camera on the balcony floor, flying glass, red-leaved plant and long shadows. Two things change: the jet and the scale.
+
+THE JET IS THE ALAP, and its shape must be recognisable at a glance from the jet sheet: a long slim body, straight from nose to tail; a LONG SHARP POINTED NOSE, about as long as the canopy; a low narrow teardrop canopy, one fifth of the length of the jet and only as wide as one seat, well behind the nose tip; behind the canopy on each side one upright box-shaped air intake with straight parallel vent blades, separate from the slim nose; broad cropped wings set far back; two tall tail fins leaning outward, small tailplanes, two round engines at the tail. Not a fat airliner nose, not a big bubble, no fan. Use image 3 for it. Gilang's jet is worn violet, and only the tips of its two tail fins are yellow.
+
+ITS POSITION: it sweeps past the balcony from the upper right to the lower left, the pointed nose already past the mother at the left or just leaving the picture, the tail far back at the upper right, strongly foreshortened. It is ROLLED toward the balcony, about 40 degrees, so that we and the mother look onto its back: the whole canopy, the cockpit opening, both shoulders of the body, both intakes, the near wing dipping down below the railing and the far wing rising against the wave, and both tail fins are seen. One clear, readable aircraft, not a cropped piece of hull.
+
+TRUE SCALE: the jet is 18 metres long and 12 metres wide, the mother 1.6 metres tall, the balcony 4 metres wide. So the canopy is about two and a half times as long as she is tall, but narrow, only a little wider than the pilot's shoulders; the slim body beside her is about as high as she is; the whole jet is more than four times as long as the balcony, and its far parts shrink in perspective. The jet hangs just outside the railing and does not touch the house.
+
+THE HEART stays the same: her reaching hand and his open palm against the inside of the glass, close together, in the brightest light. Gilang may be clearly SMALLER than in image 1, because he sits in a real cockpit: upright in his seat, two shoulder belts, helmet with a wide red stripe, no visor over his eyes, leaning a little to the glass and looking down at her, moved, a small brave smile. The canopy is narrow, so the glass is right beside his shoulder and his bent arm reaches it easily.
+
+FACTS: two arms and two legs each, five fingers on a hand. The mother has the white towel with a red stripe over her shoulder, blown by the wind, not on a line. No mirrors, no amber inside the cockpit. The amber is thick glowing honey.
+AVOID: a stiff side view, cut-out figures, comic outlines, a bent body of the jet, a canopy as big as a room, text, border, panels.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu gambar, tanpa variasi. Letakkan di samping acuan 1 dan 3. Ulangi SATU kali saja, dan hanya kalau rasanya lebih datar atau lebih kaku daripada acuan 2, atau bentuk jetnya tidak sama dengan acuan 3, atau skalanya salah, atau ada fakta di atas yang salah. Kalau diulang, push kedua versinya: yang pertama dengan akhiran -versi-1.png.
+SIMPAN ke manga/novel/plat-03-balkon-v7.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
