@@ -372,11 +372,11 @@
     {
       "id": "novel-menoleh-3",
       "jalan": "96f03fcb896890aa",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2027-01-02T20:10:13+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
-      "catatan": ""
+      "selesai": "2027-01-02T20:14:42+07:00",
+      "gambar_dibuat": 2,
+      "catatan": "Dua PNG 1024x1536. Satu kali ulang untuk menyelaraskan arah kepala Bayu dengan posisi jet Raka."
     }
   ]
 }
