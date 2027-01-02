@@ -2,7 +2,7 @@ import sys;from tata2 import *
 import os
 R=AKAR+'manga/novel/tata-letak/';O=os.environ.get('TATA_PRATINJAU',D+'pratinjau/');os.makedirs(R,exist_ok=True);os.makedirs(O,exist_ok=True)
 L=[]
-for n in range(4,16):
+for n in (4,6,7,*range(9,16)): # 5 dan 8 ditulis oleh kokpit.py
     z=np.load(f'p{n:02d}.npy');_,_,p,ex=globals()[f'p{n:02d}']()
     from scipy import ndimage as nd
     a=nd.median_filter(abu(z,ex),3);r=np.asarray(retro(z,ex,peta=p,butir=0).convert('L'),float)/255;r=(r-.1)/.8

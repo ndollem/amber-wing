@@ -52,38 +52,6 @@ def p04():
         s.jala(np.stack([cx+rr*np.cos(U),h*V+4*np.sin(3*U)*V,cz+rr*np.sin(U)],-1),None,id=52,**G(.09))
     lempeng(s,(-262,118,700),62,(.3,0,-1),id=53,**E_(7))
     return s,dict(mata=(1.75,.2,-3.5),ke=(-.3,1.42,.2),fov=58,miring=4,sky0=(.1,)*3,sky1=(.07,)*3,skyh=(.75,)*3,fog=.0009,fogc=(.5,)*3),{50:[(0,0),(.3,2),(.55,3),(.82,4)],53:[(0,4)],52:[(0,0),(.28,1)],-1:[(0,1),(.5,3),(.86,4)],20:[(0,0),(.3,3),(.6,4)],40:[(0,2),(.5,3),(.72,4)],41:[(0,4)],51:[(0,0),(.3,1),(.5,3),(.75,4)]},1.1
-def p05():
-    s=Adegan();J=np.eye(4)
-    s.model('alap',J,{0:G(.3),1:G(.5),2:dict(alb=(.95,)*3,tipe=1),3:G(.2),4:G(.5),'lain':G(.3)},id=10,buang=lambda P,i,m:(i==0)&(P[:,1]>.35)&(P[:,2]>-6.3)&(P[:,2]<-1.9)&(abs(P[:,0])<.6)|(i==1)&(P[:,2]>-4.6))
-    import json
-    for q in [np.array(q) for q in json.load(open(AKAR+'novel/teknis/model/alap.json'))['potongan'][1]['rings']][1:-1]:
-        if q[0,2]>-4.6: continue
-        q=q[q[:,1]>.7];q=q[np.argsort(np.arctan2(q[:,1]-.7,q[:,0]))]
-        for u,v in zip(q[:-1],q[1:]): s.kapsul(u*[.96,.985,1],v*[.96,.985,1],.022,nu=8,nv=2,id=13,**G(.12))
-    s.kotak((-.5,.45,-6.2),(.5,.98,-5.55),id=11,**G(.06))
-    for x in(-.24,0,.24): lempeng(s,(x,.8,-5.54),.085,(0,.1,1),id=12,**E_(.9))
-    # kaca spion 46 x 17 cm, 95 cm dari mata
-    mata=np.array([.33,1.47,-3.95]);m=np.array([.1,1.6,-5.3]);tuju=np.array([40.,64,900]);n=n_(n_(mata-m)+n_(tuju-m));x=n_(np.cross([0,1,0],n));y=np.cross(n,x)
-    def kt(w,h,d): return m+x*w+y*h+n*d
-    w,h=.33,.135;s.quad(kt(-w,-h,0),kt(w,-h,0),kt(w,h,0),kt(-w,h,0),id=60,alb=(.97,)*3,tipe=3)
-    for a,b in(((-w,-h),(w,-h)),((w,-h),(w,h)),((w,h),(-w,h)),((-w,h),(-w,-h))): s.kapsul(kt(*a,0),kt(*b,0),.014,id=11,**G(.1))
-    s.kapsul(kt(0,h,-.01),kt(0,h+.09,-.04),.014,id=11,**G(.1))
-    # Bayu
-    p=M_((-.13,0,-4.5),180);H=(0,1.17,.02);orang(s,1.72,M=p,pinggul=(0,.45,-.05),dada=(0,.89,-.02),kepala=H,tkr=(-.05,.72,.5),skr=(.6,-.8,0),tkn=(-.33,.6,.3),kkn=(-.1,.3,.8),kkr=(.1,.3,.8),tangan_k=dict(kr=((-.2,.3,1),(-1,0,0),-.15)),baju=G(.32),kulit=G(.6),id=20);topi(s,H,p,id=20);s.kapsul((.05,.3,-5.2),(.05,.82,-5.0),.025,id=11,**G(.1))
-    # jet Raka 18 m, 470 m di belakang, sayap miring
-    d=n_(tuju-m);s.model('alap',M_(m+d*170,62,4,24),{'lain':G(.05)},id=61)
-    # dinding armada: lambung runcing 250-400 m, 1600 m di belakang
-    r=R_(2)
-    for i in range(17):
-        X=-760+i*100+r.uniform(-30,30);hh=r.uniform(170,330);v=np.linspace(0,1,20)[:,None];u=np.linspace(0,2*np.pi,20,endpoint=False)[None];w_=.17*hh*np.sin(np.pi*np.clip(v,0,1)**.7)**.8+.5
-        Y=-160+hh*1.25*v;cx=X+.3*hh*v**2*(1 if i%2 else -1);R=np.stack([cx+w_*np.cos(u)+0*Y,Y+0*u,1500+r.uniform(-120,120)+.5*w_*np.sin(u)],-1)
-        s.jala(R,None,True,emiV=lambda P,a=Y.min(),b=hh*1.25:np.repeat((.25+2.2*np.clip(1-abs((P[:,1]-a)/b-.45)*1.7,0,1)**1.5*(.55+.45*np.sin(P[:,0]*.06+P[:,1]*.03)))[:,None],3,1),id=62,**G(.2))
-    s.quad((-1500,-160,1900),(1500,-160,1900),(1500,420,1900),(-1500,420,1900),id=62,**E_(.35))
-    for X,Z,q in((-120,900,1),(260,800,1.2)): s.kapsul((X,-160,Z),(X+60*q,420,Z+30),9*q,46*q,id=63,**G(.25))
-    s.quad((-6000,-160,-9000),(6000,-160,-9000),(6000,-160,6000),(-6000,-160,6000),id=64,alb=(.12,)*3,tipe=2)
-    for X,Z in((-180,760),(90,1000),(240,620),(-60,540)): s.elips((X,-158,Z),(40,8,20),id=65,**E_(3))
-    s.kotak((-16,-160,-1500),(6,-150,-1440),id=63,**G(.05));s.elips((-5,-147,-1438),(2,2,2),id=65,**E_(9))
-    return s,dict(mata=mata,ke=(.06,1.42,-5.3),fov=43,miring=-6,sky0=(.02,)*3,sky1=(.008,)*3,skyh=(.12,)*3),{10:[(0,0)],11:[(0,0),(.4,1)],13:[(0,0)],12:[(0,3),(.8,4)],20:[(0,0),(.34,1),(.55,3),(.75,4)],22:[(0,4)],60:[(0,0),(.3,2),(.5,3),(.75,4)],64:[(0,0),(.4,3)],-1:[(0,0),(.42,1),(.7,4)],63:[(0,0)]},1.5
 def p06():
     s=Adegan();yD=17.
     # jalan layang putus
@@ -125,24 +93,3 @@ def p07():
         t=r.random()**.8;p=c+np.array([-300*t*r.uniform(-.6,1.5),r.uniform(-560,330)*t,-r.uniform(.1,1.0)*820*t])+r.normal(0,45,3);d=np.linalg.norm(p-[0,8,-60]);q=d*.0019*r.uniform(.7,3.2)**1.3;s.elips(p,(q,q,q),id=83,nu=10,nv=7,**E_(.5 if r.random()<.1 else 5))
     kj=dict(mata=(10,7,-60),ke=(-6,345,300),fov=66,miring=-4);s.model('walet',M_(tuple(dunia(kj,.43,.36,330)),-150,62,20),{'lain':G(.05)},id=84);s.model('cole',M_(tuple(dunia(kj,.57,.33,330)),150,60,-25),{'lain':G(.05)},id=84)
     return s,dict(mata=(10,7,-60),ke=(-6,345,300),fov=66,miring=-4,sky0=(.3,)*3,sky1=(.06,)*3,skyh=(.9,)*3),{80:[(0,0),(.34,1),(.62,3)],81:[(0,0),(.35,1),(.6,3),(.8,4)],82:[(0,0),(.25,2),(.6,3),(.83,4)],83:[(0,1),(.6,3),(.7,4)],84:[(0,0)],-1:[(0,0),(.36,1),(.62,3)]},1.2
-def p08():
-    s=Adegan();AM={0:G(.16),1:G(.55),2:dict(alb=(.95,)*3,tipe=1),3:G(.2),11:G(.25),'lain':G(.14)}
-    s.model('alap2',np.eye(4),AM,id=10,buang=lambda P,i,m:(i!=2)&(P[:,1]>.35)&(P[:,2]>-7.9)&(P[:,2]<-3.2)&(abs(P[:,0])<.52))
-    U=M_((0,4.1,-1.0),0,0,180);s.model('cermin',U,{0:dict(alb=(.5,)*3,tipe=2),2:dict(alb=(.95,)*3,tipe=1),'lain':E_(.8,.3)},id=11,buang=lambda P,i,m:(i>=19)|(i==4)&(P[:,2]<4)&(P[:,1]>.35)|((i==0)&(P[:,1]>.3)&(abs(P[:,2]+3.2)<3.2)))
-    # kubah kaca kapal cermin
-    u=np.linspace(0,np.pi,24);v=np.linspace(0,np.pi,24);V,Uu=np.meshgrid(v,u);s.jala(pindah(np.stack([.62*np.sin(V)*np.cos(Uu),.28+1.0*np.sin(V)*np.sin(Uu),-3.9-2.5*np.cos(V)],-1),U),pindah(np.stack([np.sin(V)*np.cos(Uu),.6*np.sin(V)*np.sin(Uu),-.25*np.cos(V)],-1),U,True),id=12,alb=(.95,)*3,tipe=1)
-    for z in(-5.9,-4.3,-2.5):
-        q=math.sqrt(max(0,1-((z+3.9)/2.5)**2));a=np.linspace(0,np.pi,16);P=pindah(np.stack([.62*q*np.cos(a),.28+1.0*q*np.sin(a),0*a+z],-1),U)
-        for m,n in zip(P[:-1],P[1:]): s.kapsul(m,n,.02,nu=6,nv=2,id=13,**G(.5))
-    for z,w,h in((-7.2,.3,.85),(-5.4,.55,1.25),(-3.9,.5,1.12)):
-        a=np.linspace(0,np.pi,14);P=np.stack([w*np.cos(a),.25+(h-.22)*np.sin(a),0*a+z],-1)
-        for m,n in zip(P[:-1],P[1:]): s.kapsul(m,n,.02,nu=6,nv=2,id=13,**G(.6))
-    p=M_((0,-.35,-4.95),180);H=(.02,1.2,-.1);orang(s,1.72,M=p,pinggul=(0,.45,0),dada=(0,.9,0),kepala=H,tkr=(.2,1.0,.42),skr=(1,-.6,0),tkn=(-.2,.7,.5),kkn=(-.1,.3,.8),kkr=(.1,.3,.8),tangan_k=dict(kr=((.1,.7,.6),(0,.6,1),.3)),baju=G(.35),kulit=G(.7),id=20);topi(s,(0,1.22,-.1),p@M_((0,1.22,-.1),pitch=-62)@M_((0,-1.22,.1)))
-    q=U@M_((0,-.32,-3.9),180);kp=pindah(np.array([[0,1.15,.1]]),q)[0];tp=kp+[-.4,-.3,-.08];iq=np.linalg.inv(q);ar=lambda d:tuple(q[:3,:3].T@np.array(d,float));orang(s,1.78,M=q,pinggul=(0,.45,0),dada=(0,.88,.05),kepala=(0,1.15,.1),tkn=tuple((iq@np.append(tp+[.02,.2,.03],1))[:3]),skn=(-1,-.8,-.2),tkr=(.3,.45,.35),kkn=(-.1,.3,.8),kkr=(.1,.3,.8),tangan_k=dict(kn=(ar((-.1,-1,0)),ar((-1,-.2,-.35)),.32)),baju=G(.18),kulit=E_(.5,.6),helm=E_(.55,.4),id=21)
-    for g in(-1,1): s.elips((g*.06,1.2,.27),(.035,.035,.02),M=q,id=22,**E_(5))
-    yS=-7.5;s.quad((-4000,yS,-4000),(4000,yS,-4000),(4000,yS,4000),(-4000,yS,4000),id=50,alb=(.93,)*3,tipe=3)
-    r=R_(3)
-    for i in range(40): x=-3000+150*i;h=r.uniform(60,210);s.tri([(x-260,yS,3600),(x+260,yS,3600),(x+r.uniform(-60,60),h,3600)],id=52,**G(.1))
-    lempeng(s,(1150,330,3550),150,(0,0,-1),id=53,**E_(9))
-    for i in range(16): s.elips((r.uniform(-3000,3000),r.uniform(900,2600),3900+r.uniform(0,500)),(r.uniform(400,1100),r.uniform(30,80),60),id=54,nu=24,**G(.5))
-    return s,dict(mata=(-2.5,1.75,-7.3),ke=(.0,2.35,-4.75),fov=47,miring=-9,sky0=(.3,)*3,sky1=(.2,)*3,skyh=(.95,)*3,sun=(.3,.1,1),sunc=(2.5,)*3),{10:[(0,0),(.4,1),(.62,3),(.82,4)],11:[(0,2),(.5,3),(.75,4)],12:[(0,2)],13:[(0,0),(.5,4)],50:[(0,1),(.5,3),(.8,4)],52:[(0,1)],53:[(0,4)],54:[(0,1)],-1:[(0,1),(.55,3),(.82,4)],20:[(0,0),(.35,1),(.55,3),(.75,4)],21:[(0,2),(.45,3),(.7,4)],22:[(0,4)]},.9

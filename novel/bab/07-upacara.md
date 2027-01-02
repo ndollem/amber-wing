@@ -198,7 +198,7 @@ Tangannya bergerak sendiri.
 
 Kota berguling di atas kepalanya dan semua suara kembali sekaligus. Mesin! Angin! Togar berteriak! Butir cahaya itu lewat di tempat ia tadi berada, terus, dan padam di atas laut.
 
-Yang aneh terjadi sesudahnya. Bayu melihatnya jelas di kaca spion. Kapal kecil itu tidak menembak lagi. Ia melambat. Hidungnya turun sedikit, seperti orang yang menundukkan kepala karena sudah mengetuk pintu yang salah. Lalu ia menjauh.
+Yang aneh terjadi sesudahnya. Bayu menoleh dan melihatnya jelas. Kapal kecil itu tidak menembak lagi. Ia melambat. Hidungnya turun sedikit, seperti orang yang menundukkan kepala karena sudah mengetuk pintu yang salah. Lalu ia menjauh.
 
 "Itu tadi di belakangmu persis!" Jet merah itu sudah ada di sampingnya, dan di balik kaca wajah Raka menempel seperti orang mengintip etalase. "Persis, Karam! Kamu tahu dari mana kapan harus menghindar?"
 

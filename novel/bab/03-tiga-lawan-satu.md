@@ -18,7 +18,7 @@ Delapan minggu. Teh di kantin sudah tidak asin. Loker itu sudah ia pasangi gembo
 
 "Sore, Karam."
 
-Suara itu santai, seperti tetangga yang mengajak minum kopi lewat pagar. Bayu melirik kaca spion. Tiga siluet, dengan matahari persis di belakang mereka. Ia tidak mendengar mereka datang. Ia bahkan tidak tahu ada jadwal lain di atas selat ini.
+Suara itu santai, seperti tetangga yang mengajak minum kopi lewat pagar. Bayu menengok ke belakang. Tiga siluet, dengan matahari persis di belakang mereka. Ia tidak mendengar mereka datang. Ia bahkan tidak tahu ada jadwal lain di atas selat ini.
 
 Laut di bawah berwarna tembaga. Tidak ada pulau, tidak ada kapal. Ia sedang latihan putaran datar, sendirian, dan baru saja mulai menikmatinya.
 

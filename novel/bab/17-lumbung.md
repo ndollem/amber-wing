@@ -72,7 +72,7 @@ Cahaya toska tumpah ke dinding.
 
 Mereka tahu hal ini mungkin terjadi, jadi tidak ada yang panik; yang ada hanya hitungan. Enam, lalu delapan. Ngarai menyempit. Cincin yang pertama datang kepada Bayu seperti selalu, lembut, dan ia berguling di antara dua dinding batu dengan jarak yang tidak ingin ia pikirkan.
 
-Sebuah tembakan mengenai tebing di atas mereka. Batu merah sebesar rumah melepaskan diri, diam-diam, dengan gerakan orang mengantuk. Dan Bayu melihat, sekilas di spion, bahwa kedelapan kapal di belakang mereka berhenti menembak. Semuanya, serentak. Selama batu itu jatuh tidak ada satu butir cahaya pun. Baru sesudah debunya turun, dan kelima jet itu kelihatan lagi, mereka mulai kembali.
+Sebuah tembakan mengenai tebing di atas mereka. Batu merah sebesar rumah melepaskan diri, diam-diam, dengan gerakan orang mengantuk. Dan Bayu melihat, sekilas dari balik bahunya, bahwa kedelapan kapal di belakang mereka berhenti menembak. Semuanya, serentak. Selama batu itu jatuh tidak ada satu butir cahaya pun. Baru sesudah debunya turun, dan kelima jet itu kelihatan lagi, mereka mulai kembali.
 
 *Kenapa?* pikirnya. Lalu tikungan berikutnya.
 
@@ -92,7 +92,7 @@ Ia melewati mereka berdua, rendah, batuk, berasap, dan menembakkan semua yang ia
 
 "Lewat, lewat!" teriaknya.
 
-Mereka lewat. Di spion Bayu melihat jet oranye itu meluncur di atas air, memantul sekali, dua kali, dan duduk miring di tepi sungai. Kacanya terbuka. Sebuah topi rajut muncul. Sebuah lengan melambai besar-besar, *pergi, pergi*, seperti orang mengusir ayam.
+Mereka lewat. Bayu menoleh dan melihat jet oranye itu meluncur di atas air, memantul sekali, dua kali, dan duduk miring di tepi sungai. Kacanya terbuka. Sebuah topi rajut muncul. Sebuah lengan melambai besar-besar, *pergi, pergi*, seperti orang mengusir ayam.
 
 ***
 

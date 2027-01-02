@@ -7,8 +7,9 @@ export TATA_KERJA=/tmp/tata/ && mkdir -p $TATA_KERJA
 gcc -O3 -march=native -ffast-math -fopenmp trace2.c -o ${TATA_KERJA}trace -lm
 node ekspor.mjs alap alap2 cermin cole cole-orbit kaca-cole lumbung pipit selam teratai walet amber-wing
 cd $TATA_KERJA
-python3 <folder ini>/render.py 1024 40 p04 p05 p06 p07 p08 p09 p10 p11 p12 p13 p14 p15
+python3 <folder ini>/render.py 1024 40 p04 p06 p07 p09 p10 p11 p12 p13 p14 p15
 python3 <folder ini>/balkon_kokpit.py 1024 22 1 # gambar 3
+python3 <folder ini>/kokpit.py 1024 60 5 8       # gambar 5 dan 8, orang di dalam kokpit
 python3 <folder ini>/jet_acuan.py                # lembar jet Gilang tiga arah untuk gambar 3
 python3 <folder ini>/akhir_balkon.py 1024 A B C # tiga sudut balkon yang ditawarkan
 python3 <folder ini>/simpan.py                  # menulis manga/novel/tata-letak/

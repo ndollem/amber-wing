@@ -162,7 +162,7 @@ Ada empat kapal di depannya, berjajar, sayap ke sayap. Mereka tidak menembak. Me
 
 Selatan.
 
-Laut lewat di bawahnya, hitam dan jingga. Di kaca spion, di depan dinding cahaya yang toska itu, ada sebuah jet, kecil sekali. Ekornya merah.
+Laut lewat di bawahnya, hitam dan jingga. Ia menoleh ke belakang. Di sana, di depan dinding cahaya yang toska itu, ada sebuah jet, kecil sekali. Ekornya merah.
 
 Jet itu miring ke kiri.
 

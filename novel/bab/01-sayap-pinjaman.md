@@ -222,7 +222,7 @@ Ia keluar dari celah itu seperti biji yang disemprotkan. Gerbang keenam ada tepa
 
 "Ha!" kata radio bengkel.
 
-Selama satu gerbang penuh, dari yang keenam sampai yang ketujuh, Bayu memimpin. Tidak ada ekor di depannya dan tidak ada asap. Hanya laut, dan angin yang masuk lewat celah kaca dan menggerakkan telinga topinya. Ia belum pernah berada di depan apa pun. Ia mendapati dirinya melihat ke kaca spion berkali-kali, bukan karena takut disusul, tetapi untuk memastikan bahwa itu sungguh terjadi.
+Selama satu gerbang penuh, dari yang keenam sampai yang ketujuh, Bayu memimpin. Tidak ada ekor di depannya dan tidak ada asap. Hanya laut, dan angin yang masuk lewat celah kaca dan menggerakkan telinga topinya. Ia belum pernah berada di depan apa pun. Ia mendapati dirinya menengok ke belakang berkali-kali, bukan karena takut disusul, tetapi untuk memastikan bahwa itu sungguh terjadi.
 
 Tentu saja itu tidak bertahan. Sesudah gerbang tujuh jalurnya lurus lagi, dan Raka lewat tanpa bicara, tanpa goyang sayap. Tetapi waktu lewat, ia menoleh. Bayu melihat helm itu berputar dan tetap mengarah kepadanya selama mungkin dua detik, lama sekali untuk jet secepat itu. Togar menyusul di tikungan terakhir, dan di radio ia berkata "permisi", sungguh-sungguh.
 

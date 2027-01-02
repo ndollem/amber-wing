@@ -106,7 +106,7 @@ Bayu tidak sempat memikirkannya. Ada terlalu banyak toska di kacanya. Ia turun h
 
 Ia geser ke kanan.
 
-Di kaca spionnya, di kaca sampingnya, di atas kepalanya, tujuh kapal bergeser ke kanan. Semua. Bersamaan, seperti jarum-jarum kompas.
+Di belakangnya, di kaca sampingnya, di atas kepalanya, tujuh kapal bergeser ke kanan. Semua. Bersamaan, seperti jarum-jarum kompas.
 
 Tidak ada yang bicara. Di radio cuma ada bayi itu.
 

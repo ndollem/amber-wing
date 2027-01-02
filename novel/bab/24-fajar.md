@@ -94,7 +94,7 @@ Mateo berdiri di pintu, menghitung kepala. Jarinya melompat dari satu ke yang la
 
 Ia menghitung lagi.
 
-Bayu melihatnya lewat cermin kokpit. Ia melihat wajah bulat itu menjadi kosong.
+Bayu melihatnya dari kursi pilot, lewat pintu kokpit yang terbuka. Ia melihat wajah bulat itu menjadi kosong.
 
 "Kurang yang di sekolah kecil," kata Mateo. "Yang di atas. Mereka masuk sore, gurunya..." Ia menoleh ke gunung. "Sebelas. Sebelas anak."
 
@@ -120,7 +120,7 @@ Di pintu Rajawali Mamá Rosa berdiri. Orang-orang memberinya ruang. Ia tidak mem
 
 ***
 
-Lembah itu lewat di kedua sisi. Rajawali membelahnya dengan beban penuh, menggeram, dan Bayu menahan tuasnya dengan kedua tangan. Di cerminnya ada sebuah jet oranye, kecil, yang turun di teras batu. Ia mengerem. Ia mengerem terus. Ia berhenti dengan hidung di atas jurang.
+Lembah itu lewat di kedua sisi. Rajawali membelahnya dengan beban penuh, menggeram, dan Bayu menahan tuasnya dengan kedua tangan. Di kaca samping, jauh di belakang, ada sebuah jet oranye, kecil, yang turun di teras batu. Ia mengerem. Ia mengerem terus. Ia berhenti dengan hidung di atas jurang.
 
 Titik-titik kecil berlari ke arahnya dari bawah atap seng.
 
@@ -134,7 +134,7 @@ Ada sesuatu di tenggorokan Bayu yang harus ia dorong ke samping supaya suaranya 
 
 "Harus! Yang pedas aku yang masak. Pegangan, anak-anak. Pegangan sama temannya. Satu, dua..."
 
-Di cermin jet oranye itu berlari di teras yang terlalu pendek. Tembok. Ujungnya. Udara.
+Di kaca samping jet oranye itu berlari di teras yang terlalu pendek. Tembok. Ujungnya. Udara.
 
 Ia jatuh sedikit. Lalu ia naik.
 
@@ -148,7 +148,7 @@ Putih.
 
 ***
 
-Bukan amber. Bayu sudah mengenal amber. Ini putih yang tidak menyisakan tempat bagi warna yang lain. Ia masuk dari cermin, dari jendela, dari sela-sela jari. Tidak ada cincin. Ia menunggunya dan tidak ada.
+Bukan amber. Bayu sudah mengenal amber. Ini putih yang tidak menyisakan tempat bagi warna yang lain. Ia masuk dari kaca depan, dari jendela, dari sela-sela jari. Tidak ada cincin. Ia menunggunya dan tidak ada.
 
 Kemudian lama tidak ada bunyi.
 
@@ -158,7 +158,7 @@ Rajawali terangkat dari belakang seperti perahu di atas ombak. Tujuh puluh orang
 
 "Teo?" kata Cole di radio. Satu kali. Ia mengucapkannya dengan nada orang yang masuk ke rumah dan memanggil, sambil menaruh kunci.
 
-Tidak ada yang membuka pintu. Mesin itu masih menyala. Di cermin, di antara kepala-kepala yang menunduk, Mamá Rosa masih berdiri di tempatnya dengan satu tangan terangkat dan telapak terbuka, menghadap ke barat. Tidak ada seorang pun yang berani memberitahunya bahwa tangan itu sudah boleh turun.
+Tidak ada yang membuka pintu. Mesin itu masih menyala. Bayu menoleh. Di antara kepala-kepala yang menunduk, Mamá Rosa masih berdiri di tempatnya dengan satu tangan terangkat dan telapak terbuka, menghadap ke barat. Tidak ada seorang pun yang berani memberitahunya bahwa tangan itu sudah boleh turun.
 
 ***
 
