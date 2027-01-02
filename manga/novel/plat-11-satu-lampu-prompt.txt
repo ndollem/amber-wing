@@ -7,13 +7,9 @@ UKURAN: tegak 2:3, mutu tertinggi, ukuran asli TERBESAR yang bisa dibuat alatnya
 GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
 - manga/novel/cover-v3-retro.png : GAYA CETAK saja: lima tinta, butir kertas, tepi, cara menyederhanakan. Komposisinya TIDAK ditiru.
 - manga/novel/tata-letak/plat-11.png : TATA LETAK abu-abu dengan ukuran asli. MENGIKAT untuk sudut kamera, ukuran, letak, serta terang dan gelap. Rupa abu-abunya dan bonekanya TIDAK ditiru.
-- manga/desain/wulan-marsekal.png : MARSEKAL (laki-laki tua di kanan): badan, seragam, medali. Di sini TANPA topi dan tanpa tongkat.
-- manga/desain/fase-6-raka.png : RAKA: rambut panjang, baju seperti kaca gelap, helm emas bulat, dan syal merah yang dua sobekannya sudah diikat menjadi satu (gambar paling bawah).
-- manga/desain/fase-5.png : BAYU: hanya SERAGAM barunya yang bergaris putih. Topi putihnya TIDAK dipakai.
-- manga/desain/bayu.png : TOPI kulit lama Bayu; ini yang dipakai.
-- manga/desain/zainab-cole.png : COLE (laki-laki di kanan), di sini tanpa baret.
-- manga/desain/mateo-hana-solheim.png : HANA (perempuan berambut hitam pendek).
-- manga/desain/sekar.png : SEKAR dari belakang dan samping: kuncir, celemek, sepatu.
+- manga/novel/acuan-gabungan/11-marsekal-dan-raka.png : dua orang dalam satu lembar. MARSEKAL di KIRI (laki-laki tua berseragam): badan, wajah, seragam, medali. Di sini TANPA topi dan tanpa tongkat. RAKA di KANAN: rambut panjang, baju seperti kaca gelap, helm emas bulat. Di ujung KANAN ATAS syal merahnya: dua sobekan yang sudah diikat menjadi satu.
+- manga/novel/acuan-gabungan/11-bayu-dan-cole.png : dua orang dalam satu lembar. BAYU di KIRI, dari depan, serong, dan belakang: kepala dengan TOPI kulit lamanya dan kacamata bulat (baris atas) dipasang di atas SERAGAM barunya yang bergaris putih (baris bawah). COLE di KANAN (laki-laki berambut cokelat): di sini tanpa baret.
+- manga/novel/acuan-gabungan/11-hana-dan-sekar.png : dua orang dalam satu lembar. HANA di KIRI (rambut hitam pendek), dengan tiga kepala di sebelahnya. SEKAR di KANAN (kuncir besar, kacamata bulat): dua badan utuh dan empat kepala: kuncir, celemek, sepatu.
 
 PROMPT GAMBAR:
 """

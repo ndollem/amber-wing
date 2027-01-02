@@ -8,8 +8,7 @@ GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
 - manga/novel/cover-v3-retro.png : GAYA CETAK saja: lima tinta, butir kertas, tepi, cara menyederhanakan. Komposisinya TIDAK ditiru.
 - manga/novel/tata-letak/plat-06.png : TATA LETAK abu-abu dengan ukuran asli. MENGIKAT untuk sudut kamera, ukuran, letak, serta terang dan gelap. Rupa abu-abunya dan bonekanya TIDAK ditiru.
 - manga/desain/bayu.png : BAYU dari belakang: topi, seragam, ban lengan, sepatu.
-- manga/desain/togar.png : TOGAR: badan sangat besar, rambut pendek keriting, seragam.
-- manga/desain/gilang.png : hanya TOPI merah tuanya; di sini topi itu dipakai Togar, terbalik, dan kekecilan.
+- manga/novel/acuan-gabungan/06-togar-dan-topi.png : dua orang dalam satu lembar. TOGAR: dua badan utuh di kiri dan dua kepala di kanan ATAS: badan sangat besar, rambut pendek keriting, seragam. Dua kepala di kanan BAWAH orang lain (Gilang): dari situ HANYA TOPI merah tuanya yang dipakai; di gambar ini topi itu dikenakan Togar, terbalik, dan kekecilan.
 - manga/acuan/damar-dari-game.png : DAMAR: kota malam yang terendam lapisan keemasan. Hanya sifat bendanya; di gambar ini ia diam dan halus.
 
 PROMPT GAMBAR:

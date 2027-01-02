@@ -7,9 +7,8 @@ UKURAN: tegak 2:3, mutu tertinggi, ukuran asli TERBESAR yang bisa dibuat alatnya
 GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
 - manga/novel/cover-v3-retro.png : GAYA CETAK saja: lima tinta, butir kertas, tepi, cara menyederhanakan. Komposisinya TIDAK ditiru.
 - manga/novel/tata-letak/plat-14.png : TATA LETAK abu-abu dengan ukuran asli. MENGIKAT untuk sudut kamera, ukuran, letak, serta terang dan gelap. Rupa abu-abunya dan bonekanya TIDAK ditiru.
-- manga/desain/fase-6-ibu.png : IBU (kiri): wajah, kebaya; dan WAJAH BAYU tanpa kacamata (tiga kepala laki-laki di tengah). Di sini Ibu TANPA kerudung, rambutnya terlepas dan basah, dan kainnya POLOS, bukan batik.
+- manga/novel/acuan-gabungan/14-ibu-dan-wajah-bayu.png : dua orang dalam satu lembar. IBU di KIRI (satu badan utuh dan empat kepala): wajah dan kebaya. Di sini Ibu TANPA kerudung, rambutnya terlepas dan basah, dan kainnya POLOS, bukan batik. WAJAH BAYU tanpa kacamata dan tanpa topi di KANAN (tiga kepala laki-laki dan satu potongan miring di ujung kanan atas): hanya wajah dan rambutnya.
 - manga/desain/bayu.png : BAYU: tubuh, seragam, ban lengan, sepatu, dan topi yang di sini ia pegang.
-- manga/fase-6/6.5-akhir-siap/halaman-hijau.png : hanya wajah dan rambut BAYU tanpa topi. Susunan panelnya tidak dipakai.
 - manga/acuan/fase-6/teratai.png : KAPAL TERATAI; di sini terdampar miring di pasir, lebih tua, penuh karat dan lumut.
 
 PROMPT GAMBAR:
