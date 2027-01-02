@@ -322,7 +322,7 @@
     },
     {
       "id": "novel-gambar-2",
-      "status": "menunggu",
+      "status": "siap",
       "branch": "claude/antrean-cx-lersdx",
       "commit": "a604714e0aeda0268065e86629ca3b36d6e6e733",
       "baca": ["manga/novel/plat-04-laguna-prompt.txt", "manga/novel/plat-05-spion-prompt.txt", "manga/novel/plat-06-jalan-layang-prompt.txt", "manga/novel/plat-07-lumbung-prompt.txt"],
@@ -331,7 +331,7 @@
     },
     {
       "id": "novel-gambar-3",
-      "status": "menunggu",
+      "status": "siap",
       "branch": "claude/antrean-cx-lersdx",
       "commit": "a604714e0aeda0268065e86629ca3b36d6e6e733",
       "baca": ["manga/novel/plat-08-cermin-prompt.txt", "manga/novel/plat-09-telapak-rosa-prompt.txt", "manga/novel/plat-10-lorong-jantung-prompt.txt", "manga/novel/plat-11-satu-lampu-prompt.txt"],
@@ -340,7 +340,7 @@
     },
     {
       "id": "novel-gambar-4",
-      "status": "menunggu",
+      "status": "siap",
       "branch": "claude/antrean-cx-lersdx",
       "commit": "a604714e0aeda0268065e86629ca3b36d6e6e733",
       "baca": ["manga/novel/plat-12-geladak-teratai-prompt.txt", "manga/novel/plat-13-dua-lingkaran-prompt.txt", "manga/novel/plat-14-ibu-prompt.txt", "manga/novel/plat-15-tiga-ketukan-prompt.txt"],
