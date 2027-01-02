@@ -23,8 +23,9 @@
   },
   "5": {
    "bab": 10,
-   "berkas": null,
-   "sesudah": "\"Nah,\" kata Raka. Bangga."
+   "berkas": "novel/ilustrasi/cetak/plat-05-menoleh-cetak.png",
+   "sesudah": "\"Nah,\" kata Raka. Bangga.",
+   "cetak": true
   },
   "6": {
    "bab": 11,
@@ -38,8 +39,9 @@
   },
   "8": {
    "bab": 20,
-   "berkas": null,
-   "sesudah": "Sosok di dalam kokpit itu bergerak."
+   "berkas": "novel/ilustrasi/cetak/plat-08-cermin-cetak.png",
+   "sesudah": "Sosok di dalam kokpit itu bergerak.",
+   "cetak": true
   },
   "9": {
    "bab": 24,
