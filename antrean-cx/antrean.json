@@ -364,6 +364,15 @@
       "baca": ["manga/novel/plat-12-geladak-teratai-prompt.txt", "manga/novel/plat-13-dua-lingkaran-prompt.txt", "manga/novel/plat-14-ibu-prompt.txt"],
       "hasil": ["manga/novel/plat-12-geladak-teratai.png", "manga/novel/plat-13-dua-lingkaran.png", "manga/novel/plat-14-ibu.png"],
       "jumlah_gambar": 3
+    },
+    {
+      "id": "novel-kokpit",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "dc914fead1393a731557816ccdc9e420e4feb07d",
+      "baca": ["manga/novel/plat-05-menoleh-prompt.txt", "manga/novel/plat-08-cermin-prompt.txt", "manga/novel/plat-15-tiga-ketukan-prompt.txt"],
+      "hasil": ["manga/novel/plat-05-menoleh.png", "manga/novel/plat-08-cermin.png", "manga/novel/plat-15-tiga-ketukan.png"],
+      "jumlah_gambar": 3
     }
   ]
 }

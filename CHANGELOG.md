@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Antrean gambar CX
+- Gambar 5, 8, dan 15 novel masuk antrean sebagai `novel-kokpit`: orang, kursi, dan kokpit sekarang berukuran asli, dan pesawat tidak punya spion. Gambar 5 memakai nama baru `plat-05-menoleh.png`; `plat-05-spion.png` tetap disimpan.
 - Gambar 15 novel (tiga ketukan) ditarik dari antrean dengan alasan yang sama seperti gambar 8. `novel-gambar-4` ditutup dan gambar 12 sampai 14 pindah ke `novel-gambar-4b`.
 - Gambar 8 novel (Cermin) ditarik dari antrean sebelum dikerjakan, karena proporsi orang di kokpitnya dirancang ulang. `novel-gambar-3` ditutup dan gambar 9 sampai 11 pindah ke `novel-gambar-3b`.
 - Enam gambar novel yang berisi jet mendapat aturan baru: badan jet lurus dari hidung sampai knalpot, karena di gambar balkon badannya tampak melengkung.
