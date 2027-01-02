@@ -1,5 +1,5 @@
 {
-  "jeda": false,
+  "jeda": true,
   "berlaku_sampai": "2027-01-31",
   "batas": {
     "pekerjaan_per_jalan": 1,
