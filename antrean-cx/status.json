@@ -363,11 +363,11 @@
     {
       "id": "novel-balkon-7",
       "jalan": "789f0788db953dd4",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2027-01-02T19:12:06+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
-      "catatan": ""
+      "selesai": "2027-01-02T19:14:52+07:00",
+      "gambar_dibuat": 2,
+      "catatan": "Dua PNG 1024x1536. Versi 1 jet terlalu kecil. Ulangan memperlihatkan jet lebih utuh tetapi ada tangan tambahan di kokpit dan ibu terlalu jauh dari Gilang."
     }
   ]
 }
