@@ -88,7 +88,7 @@ Ibu jari Bayu ada di atas tombol. Ia bisa merasakan pinggirannya lewat sarung ta
 
 *Anak saya tidak ada lagi. Lain kali kamu akan menembaknya. Mengerti?*
 
-*Kamu boleh bilang kamu tidak paham, Karam.* Itu yang diajarkan kepadanya. Di atas sebuah peti, di samping api yang kecil. Itu hal terbaik yang pernah diajarkan kepadanya. Ia mengucapkannya sekarang, pelan sekali, kepada helm yang bening itu, kepada dua bulatan putih yang memantul di sana, yang bukan kacamatanya.
+*Kamu boleh bilang kamu tidak paham, Karam.* Itu yang diajarkan kepadanya. Di atas sebuah peti, di samping api yang kecil. Itu hal terbaik yang pernah diajarkan kepadanya. Ia mengucapkannya sekarang, pelan sekali, kepada kaca helm yang bening itu, kepada dua bulatan putih yang memantul di sana, yang bukan kacamatanya.
 
 "Maaf," katanya. "Aku nggak ngerti kamu mau bilang apa."
 

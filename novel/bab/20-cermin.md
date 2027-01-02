@@ -66,7 +66,7 @@ Lampu-lampu kecil di panelnya padam semua.
 
 Bayangan jatuh di atas kokpitnya.
 
-Ia mendongak. Kapal itu ada tepat di atasnya, terbalik. Kokpit menghadap kokpit, tiga meter, dua. Mereka terbang begitu, seperti sesuatu dan pantulannya, di antara dua langit. Dari sedekat ini ia bisa melihat ke dalam. Ada yang duduk di sana. Ia memakai helm yang bening keemasan, tebal, seperti kaca yang diisi madu, dan di dalamnya tidak kelihatan wajah. Yang kelihatan hanya dua bulatan kecil: kacamata Bayu sendiri.
+Ia mendongak. Kapal itu ada tepat di atasnya, terbalik. Kokpit menghadap kokpit, tiga meter, dua. Mereka terbang begitu, seperti sesuatu dan pantulannya, di antara dua langit. Dari sedekat ini ia bisa melihat ke dalam. Ada yang duduk di sana. Ia memakai helm hijau laut. Kaca depannya bening keemasan, tebal, seperti diisi madu, dan di baliknya tidak kelihatan wajah. Yang kelihatan hanya dua bulatan kecil: kacamata Bayu sendiri.
 
 Suara hilang.
 
@@ -74,7 +74,7 @@ Cincin itu muncul, dan ini yang paling lambat dari semuanya. Ia hampir tidak ber
 
 Sosok di dalam kokpit itu bergerak. Ia mengangkat satu tangan. Ia menempelkan telapaknya ke kaca. Jari-jarinya terbuka, lima, jari orang.
 
-Ada sesuatu di lehernya. Separuh tertutup oleh tepi helm. Sepotong kain.
+Ada sesuatu di lehernya. Sepotong kain.
 
 Merah. Kusam. Tepinya berumbai.
 
