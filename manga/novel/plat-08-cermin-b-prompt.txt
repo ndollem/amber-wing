@@ -1,4 +1,4 @@
-Novel Amber Wing, gambar 8 (BAB 20, Cermin), VERSI B: dari panel cutscene 4.3 yang diperluas. BELUM MASUK ANTREAN: menunggu pilihan Agus.
+Novel Amber Wing, gambar 8 (BAB 20, Cermin), VERSI B: dari panel cutscene 4.3 yang diperluas. Disetujui Agus 2 Jan 2027.
 
 Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
 CEK DULU: kalau manga/novel/plat-08-cermin-b.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
