@@ -148,7 +148,9 @@ Lantai sepuluh.
 
 "Lang, *tolong*..."
 
-Perempuan itu melambai dengan tangan kanannya. Besar-besar, dari bahu, seperti orang melambai di stasiun. Di balik kaca yang miring ke arahnya, tinggal sejauh rentangan lengan, sebuah tangan kiri terangkat.
+Angin jet itu sampai lebih dulu. Pot di dekat kaki perempuan itu terguling, kaca pintunya pecah, dan ujung pagar balkon patah. Ia tidak menoleh.
+
+Perempuan itu melambai dengan tangan kanannya. Besar-besar, dari bahu, seperti orang melambai di stasiun. Di balik kaca yang miring ke arahnya, tinggal sejauh rentangan lengan, sebuah telapak tangan terangkat.
 
 Cahaya itu datang dari bawah seperti ombak naik ke karang.
 
