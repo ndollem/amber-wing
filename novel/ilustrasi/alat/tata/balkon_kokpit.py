@@ -31,27 +31,33 @@ def cetak(z,s,ex=1.5,butir=.09):
     tb=np.clip(z[...,4]/(s.cam[4]*W)*1.15,.006,.05);L,K=garis(Q,tb);jet=ids==10
     e=np.asarray(s.cam[0]);dr=e-P;dr/=np.linalg.norm(dr,axis=-1,keepdims=True);m=np.full(ids.shape,-9.)
     for q in np.linspace(0,1.6,17): p_=P+dr*q;m=np.maximum(m,s.muka(p_[...,0],p_[...,2])-p_[...,1])
-    tel=(m>.01)&np.isin(ids,(1,2,3,4,5,10,11,12));tel=nd.median_filter(tel,3);tel&=~(jet&(abs(Q[...,0])<.62)&(Q[...,2]>-6.3)&(Q[...,2]<-2.3)&(Q[...,1]>-.1))
+    tel=(m>.01)&np.isin(ids,(1,2,3,4,5,10,11,12));tel=nd.median_filter(tel,3);tel&=~(jet&(abs(Q[...,0])<.95)&(Q[...,2]>-7.)&(Q[...,2]<-1.)&(Q[...,1]>.12))
     z2=z.copy();z2[...,3]=np.where(tel&jet,110,np.where(tel&np.isin(ids,(1,2,3)),101,np.where(tel&(ids==4),104,np.where(tel&(ids==5),105,ids))))
-    p={**PETA,10:[(0,0),(.30,1),(.56,3),(.74,4)],105:[(0,1)],110:[(0,1),(.16,3),(.7,4)],101:[(0,1),(.52,3)],104:[(0,3),(.93,4)],30:[(0,3),(.79,4)],1:[(0,0),(.40,1)],4:[(0,1)],20:[(0,0),(.3,3),(.62,4)],25:[(0,4)],5:[(0,0)],24:[(0,0)],26:[(0,0)],27:[(0,0),(.5,1)],14:[(0,0),(.5,3)],21:[(0,0),(.26,1),(.42,3),(.56,4)],13:[(0,4)],11:[(0,0),(.5,1),(.75,3)]}
+    p={**PETA,10:[(0,0),(.30,1),(.56,3),(.74,4)],105:[(0,1)],110:[(0,1),(.16,3),(.7,4)],101:[(0,1),(.52,3)],104:[(0,3),(.93,4)],30:[(0,3),(.79,4)],1:[(0,0),(.40,1)],4:[(0,1)],20:[(0,0),(.25,4)],25:[(0,4)],5:[(0,0)],24:[(0,0)],26:[(0,0)],27:[(0,1)],14:[(0,4)],21:[(0,1)],13:[(0,4)],11:[(0,0)]}
     z2[...,:3]=nd.median_filter(z2[...,:3],size=(3,3,1));im=np.asarray(retro(z2,ex,peta=p,butir=butir)).copy();T=TINTA.astype(np.uint8);idx=np.argmin(((im[...,None,:].astype(int)-TINTA[None,None])**2).sum(-1),-1)
-    mulut=jet&(abs(Q[...,0])>1.)&(abs(Q[...,2]+3.6)<np.maximum(.05,tb*2));mulut=nd.binary_opening(mulut,iterations=max(1,W//400));idx[mulut]=0;mx=abs(Q[...,0])-1.5;my=Q[...,1]-.1;rr=np.hypot(mx,my);sd=np.arctan2(my,mx);idx[mulut&(rr<.40)&(np.sin(sd*11+rr*5)>.35)&(rr>.12)]=1;idx[mulut&(abs(rr-.42)<.018)]=3;idx[mulut&(rr<.1)]=3;L=L&~mulut;K=K&~mulut
+    mulut=jet&(abs(Q[...,0])>1.)&(abs(Q[...,2]+3.6)<np.maximum(.05,tb*2));mulut=nd.binary_opening(mulut,iterations=max(1,W//400));idx[mulut]=0;my=(Q[...,1]+.02)%.21;idx[mulut&(my<.085)]=1;idx[mulut&(my<np.maximum(.02,tb*.8))]=3;L=L&~mulut;K=K&~mulut
     bibir=nd.binary_dilation(mulut,iterations=max(1,W//300))&~mulut&jet&~tel;idx[bibir]=4
     sy=jet&tel&(abs(Q[...,0])>3.2)&(Q[...,1]<1.5);idx[sy]=3;m3=mulut&tel;idx[m3]=np.where(idx[m3]==0,1,np.where(idx[m3]==1,3,4))
     uj=jet&(Q[...,1]>3.3)&(Q[...,2]>5.3)&(abs(Q[...,0])>2);idx[uj]=np.where(idx[uj]==0,3,4)
-    sy=jet&tel&(abs(Q[...,0])>2.1)&(Q[...,1]<1.5);L=L&~sy;K=K&~sy
+    sy=jet&tel&(abs(Q[...,0])>2.1)&(Q[...,1]<1.5);K=K&~sy;jd=nd.binary_opening(nd.median_filter(jet&tel,5),iterations=2);gr=jd&~nd.binary_erosion(jd,iterations=max(1,W//360))&nd.binary_dilation(~(jet|np.isin(ids,(11,13,14,21,25,27,20,26,4,5,6))),iterations=3);idx[gr]=1
     turun=np.array([1,0,0,1,3]);d=jet&L;idx[d]=turun[idx[d]];k=jet&K;idx[k]=np.array([1,3,3,1,3])[idx[k]]
     tepi=(nd.binary_dilation(tel,iterations=max(1,W//300))&~tel&np.isin(ids,(1,2,3,4,5,10,11)));idx[tepi]=4
-    return Image.fromarray(T[idx])
+    # garis luar kaca kokpit
+    from scipy.spatial import ConvexHull
+    from PIL import ImageDraw
+    q=np.array([s.titik(p_)[:2] for p_ in s.kaca]);h=q[ConvexHull(q).vertices]
+    u=np.arange(len(h));v=np.linspace(0,len(h),400,endpoint=False);hh=np.stack([nd.gaussian_filter1d(np.interp(v,np.append(u,len(h)),np.append(h[:,c],h[0,c])),5,mode='wrap') for c in(0,1)],-1)
+    mk=Image.new('L',(W,H));ImageDraw.Draw(mk).polygon([tuple(x) for x in hh],fill=1);dlm=np.asarray(mk)>0
+    idx[dlm&~np.isin(ids,(13,20,21,25,26,27))]=0;T=np.vstack([T,[[250,206,74]]]).astype(np.uint8);idx[uj&(idx==4)]=5 if butir else 4
+    tg=np.array(s.titik(s.tI)[:2]);yy,xx_=np.mgrid[0:H,0:W];dk=np.hypot(xx_-tg[0],yy-tg[1])<W*.11;idx[dk&(ids==30)&~dlm]=3
+    o=Image.fromarray(T[idx]).resize((W*2,H*2),0);d=ImageDraw.Draw(o);d.line([tuple(x*2) for x in np.vstack([hh,hh[:2]])],fill=tuple(int(c) for c in TINTA[4]),width=max(2,W//190));return o.resize((W,H),Image.LANCZOS)
 def abu_tata(z,s,ex=1.5):
     r=np.asarray(cetak(z,s,ex,butir=0).convert('L'),float)/255;from scipy import ndimage as nd
     a=nd.median_filter(abu(z,ex),3);return Image.fromarray(((np.clip(.66*(r-.1)/.8+.34*a,0,1)*.94+.03)*255).astype(np.uint8))
 def ambil(a,k,W,S,nama='b3'):
     s=adegan(**a);z=s.gambar(nama,W,W*3//2,S,**{**SKY,**LAMPU,**k},pantul=4);return s,z
-a=dict(roll=56,yaw=18,pitch=2,tgt=(-7.3,34.95,-5.0))
-K={'1':(a,dict(mata=(-8.9,38.4,-11.6),ke=(-6.6,34.3,-2.9),fov=44,miring=10)),
-'2':(a,dict(mata=(-8.6,38.7,-10.6),ke=(-6.75,34.45,-3.7),fov=38,miring=12))}
-
+a=dict(roll=40,yaw=14,pitch=-8,tgt=(-7.3,34.95,-5.0))
+K={'1':(a,dict(mata=(-7.7,41.0,-11.6),ke=(-5.75,34.0,-2.3),fov=42.8,miring=15,cy=.598))}
 def halus():
     """memecah segitiga badan di sekitar kokpit supaya bukaannya rapi: alap.bin -> alap-h.bin"""
     z=np.fromfile(D+'alap.bin',np.float32).reshape(-1,20).astype(float);P=z[:,:9].reshape(-1,3,3);lo=P.min(1);hi=P.max(1)

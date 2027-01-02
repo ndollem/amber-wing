@@ -78,7 +78,7 @@ def orang(s,tinggi=1.7,M=None,pinggul=None,dada=None,kepala=None,tkn=None,tkr=No
     u=n_(C-P);sx=np.array([1,0,0.]);
     s.kapsul(P,P+(C-P)*.5,.135*k*tebal,.13*k*tebal,**o,**baju);s.kapsul(P+(C-P)*.45,C-u*.03*k,.14*k*tebal,.155*k*tebal,**o,**baju);s.kapsul(C-sx*.13*k,C+sx*.13*k,.085*k*tebal,**o,**baju)
     s.kapsul(C,H-u*.05*k,.052*k,**o,**kulit)
-    if helm:s.elips(H+[0,.02*k,0],(.145*k,.16*k,.165*k),M=M,id=id,**helm)
+    if helm:s.elips(H+[0,.02*k,0],(.145*k,.16*k,.165*k),M=M,id=idt or id,**helm)
     else:
         s.elips(H,(.078*k,.115*k,.1*k),M=M,id=id,**kulit)
         if rambut:s.elips(H+np.array([0,.025,-.02])*k,(.09*k,.115*k,.105*k),M=M,id=id,**rambut)
