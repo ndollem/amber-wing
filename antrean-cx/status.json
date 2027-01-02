@@ -305,6 +305,15 @@
       "selesai": "2027-01-02T14:43:49+07:00",
       "gambar_dibuat": 5,
       "catatan": "PNG 1024x1536. Lorong Jantung diulang untuk arah dan jarak jet, jet depan masih besar. Satu Lampu diulang untuk ban lengan dan benang Bayu, benang masih di kanan."
+    },
+    {
+      "id": "novel-gambar-4b",
+      "jalan": "d5bce9675d06bc2f",
+      "status": "dikerjakan",
+      "mulai": "2027-01-02T14:44:52+07:00",
+      "selesai": null,
+      "gambar_dibuat": null,
+      "catatan": ""
     }
   ]
 }
