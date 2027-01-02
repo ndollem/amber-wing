@@ -65,7 +65,7 @@ Gambar 5 (versi akhir CX), 8 dan 15 (versi pertama CX) juga ada di `plat/` sebag
 - 5 cocok: kain merah di tangan kiri yang memegang tuas, satu jet kecil berekor merah di depan cahaya.
 - 8 cocok: satu telapak, lima jari, helm tanpa wajah. Telapaknya terbaca sebagai tangan kiri; bab 20 hanya menulis "satu tangan".
 - 15: bab 38 tidak menyebut tangan mana yang mengetuk. Di gambar Bayu mengetuk dengan tangan kanan, dan benang merahnya juga di kanan, padahal bab 11, 22, dan 23 menaruh kain itu di pergelangan kiri. Bab 38 hanya menulis "di pergelangannya".
-- 15: dua pendorong di jet Cole digambar terbuka di depan. `plat-15-tiga-ketukan-rapi.png` menutup ujungnya lewat kode (`alat/rapi_tutup_pendorong.py`); ini usulan, belum dipilih.
+- 15: dua pendorong di jet Cole digambar terbuka di depan. Di calon gambar 15 ujungnya sudah ditutup lewat kode (`alat/rapi_tutup_pendorong.py`); hasil CX aslinya di `plat/sebelum/`. Tangan dan benang Bayu dibiarkan.
 
 **Gambar 13 menurut Agus (2 Januari):** "Gambar 2 lingkaran masih terlihat aneh. Perlu diperbaiki lagi pose nya krb kepala terlihat terputus". Pose barunya: Penjaga berlutut satu lutut, dengan leher utuh di depan salju (`alat/tata/persimpangan.py`). Rancangan pose lama disimpan sebagai `plat-13-lipat.png`. Bab 34 menulis "membungkuk"; punggungnya tetap membungkuk, jadi teksnya tidak diubah.
 
