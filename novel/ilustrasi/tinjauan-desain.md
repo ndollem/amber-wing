@@ -38,12 +38,12 @@ Jumlah: 7 dipertahankan, 3 dirapikan tanpa CX, 5 diulang.
 - Putaran ketiga: gulingan jet 35 derajat dan dilihat dari depan samping, jadi kubahnya satu gelembung. Gilang duduk tegak di bawahnya (sebelumnya tampak berbaring di lubang panjang), kepala dari `halaman-puncak`, telapak kiri dari `halaman-reaksi`, di samping tangan ibunya. Damar menelan mulut udara bawah dan sayap dekat.
 - Prompt: `manga/novel/plat-03-balkon-v5-prompt.txt`, empat acuan. Belum masuk antrean.
 
-## Gambar 5 dari jet asli dan panel cutscene
+## Gambar 5 dari jet asli dan lembar desain
 
-- `manga/novel/tata-letak/plat-05-cutscene.png`: jet dan kokpit dari model `alap`, kamera di samping kiri kokpit; topi, kerah, jaket, dan pita lengan Bayu dari 2.4 `halaman-pinjaman-gabungan` (tampak belakang); armada, asap, laut, dan feri dari gambar CX yang lama; jet Raka dari model `alap` dengan ujung sirip merah.
-- Bayu duduk: pinggul dan kaki ke arah panel instrumen, dada berputar sekitar 80 derajat ke kanan, kepala lebih jauh lagi. Rancangan pertama dari depan ditolak sendiri, karena badannya jadi terpuntir hampir 150 derajat.
+- `manga/novel/tata-letak/plat-05-cutscene.png`: jet, kokpit, dan boneka Bayu dari model, kamera di samping kiri kokpit; topi, tengkuk, kerah, dan lengan dari `bayu.png` tampak belakang; armada, asap, laut, dan feri dari gambar CX yang lama; jet Raka dari model `alap` dengan ujung sirip merah.
+- Putaran kedua: dada hanya berputar 38 derajat dan sisanya di leher, pinggul menempel di bantalan, punggung di sandaran, lengan kiri satu utuh. Putaran pertama memakai punggung penuh dari panel 2.4, jadi pinggangnya terpuntir.
 - Tangan kiri berbalut kain merah di tuas, tanpa spion, panel instrumen di depan pilot. Ujung sirip jet Bayu jingga amber.
-- Prompt: `manga/novel/plat-05-menoleh-v2-prompt.txt`, lima acuan. Belum masuk antrean.
+- Prompt: `manga/novel/plat-05-menoleh-v2-prompt.txt`, empat acuan. Belum masuk antrean.
 
 ## Gambar 13 dari panel cutscene
 

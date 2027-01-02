@@ -54,7 +54,7 @@ PANEL=<folder berisi mendekat.png, puncak.png, reaksi.png, v4.png> python3 balko
 
 `mendekat.png`, `puncak.png`, dan `reaksi.png` = `manga/fase-2/2.1-tengah/halaman-*.png`, `v4.png` = `manga/novel/plat-03-balkon-v4-versi-1.png`, semuanya dari codex/manga.
 
-Gambar 5 (`pinjaman.png` = `manga/fase-2/2.4/halaman-pinjaman-gabungan.png`, `v5.png` = `manga/novel/plat-05-menoleh.png`):
+Gambar 5 (`bayu.png` = `manga/desain/bayu.png`, `v5.png` = `manga/novel/plat-05-menoleh.png`):
 
 ```
 python3 menoleh_asli.py 2048 40 bm
