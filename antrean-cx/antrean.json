@@ -412,6 +412,42 @@
       "baca": ["manga/novel/plat-03-balkon-v6-prompt.txt"],
       "hasil": ["manga/novel/plat-03-balkon-v6.png"],
       "jumlah_gambar": 1
+    },
+    {
+      "id": "novel-balkon-7",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "1428bd069ec339a611997125dfc35b11b167656a",
+      "baca": ["manga/novel/plat-03-balkon-v7-prompt.txt"],
+      "hasil": ["manga/novel/plat-03-balkon-v7.png"],
+      "jumlah_gambar": 1
+    },
+    {
+      "id": "novel-menoleh-3",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "1428bd069ec339a611997125dfc35b11b167656a",
+      "baca": ["manga/novel/plat-05-menoleh-v3-b-prompt.txt"],
+      "hasil": ["manga/novel/plat-05-menoleh-v3.png"],
+      "jumlah_gambar": 1
+    },
+    {
+      "id": "novel-cermin-3",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "1428bd069ec339a611997125dfc35b11b167656a",
+      "baca": ["manga/novel/plat-08-cermin-v3-prompt.txt"],
+      "hasil": ["manga/novel/plat-08-cermin-v3.png"],
+      "jumlah_gambar": 1
+    },
+    {
+      "id": "novel-ketukan-2",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "1428bd069ec339a611997125dfc35b11b167656a",
+      "baca": ["manga/novel/plat-15-tiga-ketukan-v2-prompt.txt"],
+      "hasil": ["manga/novel/plat-15-tiga-ketukan-v2.png"],
+      "jumlah_gambar": 1
     }
   ]
 }
