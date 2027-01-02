@@ -24,6 +24,9 @@ NOEYES = "EYES OF BAYU: never visible. His round goggles sit ON his eyes, and th
 JETS = "AEROPLANES: each one has the shape, the proportions and the markings of its own reference sheet, in correct perspective, drawn in the flat inks. The nose points exactly along its direction of flight. No pilot, weapon, wing or engine is added."
 # dari Agus, 2 Januari: mulut udara berisi bilah ventilasi, bukan baling-baling. Dua gambar pertama sudah jadi, promptnya dibiarkan.
 UDARA = " AIR INTAKES and every other opening of an engine that is seen from the front: a plain dark opening with a few STRAIGHT PARALLEL vent blades across it, like a ventilation grille. Inside such an opening there is never a fan, a turbine wheel, a round hub or blades that stand around a centre, also where a reference sheet shows something like that."
+# dari Agus, 2 Januari: badan dan ekor jet tidak boleh terlihat melengkung
+LURUS = " THE BODY OF EVERY JET IS PERFECTLY STRAIGHT, as if drawn along a ruler, from the tip of the nose to the exhaust: cockpit, back, engine housings and the roots of the tail fins all lie on ONE straight axis. Perspective makes the far end of the body smaller, but it never bends it. The body never curves, sags or turns aside toward the tail, and the left and the right half stay mirror images of each other along this axis."
+CEK_JET = 'badan setiap jet LURUS seperti penggaris dari ujung hidung sampai knalpot, dengan kokpit, punggung, rumah mesin, dan pangkal sirip di satu sumbu, tidak melengkung; mulut udara yang terlihat dari depan hanya berisi bilah lurus sejajar, bukan kipas; '
 JADI = {'plat-01-prolog', 'plat-02-awan-abu'}
 ULANG = {'plat-03-balkon'}
 BAYU = "BAYU, twenty years old, slim: patched dark red-brown leather flying cap with fleece-lined ear flaps that hang down, round brass goggles, messy dark hair under the cap, patched violet flight uniform, ONE plain amber band around his LEFT upper arm, brown belt, trousers tucked into brown laced boots."
@@ -36,8 +39,9 @@ def tulis(nama, judul, acuan, scene, cek, spot=None, jets=True, bayu='tertutup',
     if ukuran: acuan = [f'manga/novel/tata-letak/{nama[:7]}.png : TATA LETAK abu-abu dengan ukuran asli. MENGIKAT untuk sudut kamera, ukuran, letak, serta terang dan gelap. Rupa abu-abunya dan bonekanya TIDAK ditiru.'] + acuan
     a = '\n'.join(f'- {x}' for x in [f'{GAYA} : GAYA CETAK saja: lima tinta, butir kertas, tepi, cara menyederhanakan. Komposisinya TIDAK ditiru.'] + acuan)
     assert len(acuan) <= 4, nama  # bersama sampul paling banyak lima acuan: batas CX. Gabungkan dengan acuan_gabung.py
-    aturan = RULES + ('\n' + JETS + ('' if nama in JADI else UDARA) if jets else '') + ('\n' + NOEYES if bayu == 'tertutup' else '')
+    aturan = RULES + ('\n' + JETS + ('' if nama in JADI else UDARA + LURUS) if jets else '') + ('\n' + NOEYES if bayu == 'tertutup' else '')
     if extra: aturan = extra + '\n\n' + aturan
+    if jets and nama not in JADI: cek = CEK_JET + cek
     if ukuran: aturan = LAYOUT % ukuran + '\n\n' + aturan; cek = 'sudut kamera, kemiringan, dan perbandingan ukuran orang, mesin, dan bangunan sama dengan tata letaknya; tidak ada rupa boneka abu-abu; ' + cek
     periksa = f'CEK DULU: kalau {p}.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.'
     if nama in ULANG: periksa = f'INI GAMBAR ULANG, kali ketiga. {p}.png yang sekarang belum diterima: letak dan ukuran sayap dan sirip ekornya salah, pilotnya duduk tegak padahal jetnya miring, damar tampak masuk ke kokpit, dan mulut udaranya berisi baling-baling. Jangan dipakai sebagai acuan. Ganti namanya menjadi {p}-v2.png supaya tetap tersimpan, lalu simpan yang baru dengan nama aslinya. Berkas {p}-lama.png dan semua versi lain dibiarkan. Kalau {p}-v2.png sudah ada, pekerjaan ini sudah selesai: berhenti.'
