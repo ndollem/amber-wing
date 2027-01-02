@@ -61,6 +61,12 @@ Prompt: `manga/novel/<berkas>-prompt.txt`, hasil: `manga/novel/<berkas>.png`. Se
 
 **Calon gambar final (2 Januari):** gambar 9, 10, 11, 12, dan 14 ada di `plat/`, belum dipasang ke bab. Gambar 10 (`alat/rapi_lorong.py`), 11, dan 14 dirapikan lewat kode; hasil CX aslinya di `plat/sebelum/`.
 
+Gambar 5 (versi akhir CX), 8 dan 15 (versi pertama CX) juga ada di `plat/` sebagai calon, menunggu persetujuan Agus dan belum dipasang. Sudah dicocokkan dengan bab 10, 20, dan 38:
+- 5 cocok: kain merah di tangan kiri yang memegang tuas, satu jet kecil berekor merah di depan cahaya.
+- 8 cocok: satu telapak, lima jari, helm tanpa wajah. Telapaknya terbaca sebagai tangan kiri; bab 20 hanya menulis "satu tangan".
+- 15: bab 38 tidak menyebut tangan mana yang mengetuk. Di gambar Bayu mengetuk dengan tangan kanan, dan benang merahnya juga di kanan, padahal bab 11, 22, dan 23 menaruh kain itu di pergelangan kiri. Bab 38 hanya menulis "di pergelangannya".
+- 15: dua pendorong di jet Cole digambar terbuka di depan. `plat-15-tiga-ketukan-rapi.png` menutup ujungnya lewat kode (`alat/rapi_tutup_pendorong.py`); ini usulan, belum dipilih.
+
 **Gambar 13 menurut Agus (2 Januari):** "Gambar 2 lingkaran masih terlihat aneh. Perlu diperbaiki lagi pose nya krb kepala terlihat terputus". Pose barunya: Penjaga berlutut satu lutut, dengan leher utuh di depan salju (`alat/tata/persimpangan.py`). Rancangan pose lama disimpan sebagai `plat-13-lipat.png`. Bab 34 menulis "membungkuk"; punggungnya tetap membungkuk, jadi teksnya tidak diubah.
 
 Gambar 3 sampai 15 karena itu punya **tata letak 3D dengan ukuran asli** (`manga/novel/tata-letak/plat-NN.png`), dibuat lewat kode dari model pesawat game. Di prompt tata letak ini mengikat untuk sudut, ukuran, letak, dan terang gelap; rupa abu-abunya tidak ditiru. Kodenya di `novel/ilustrasi/alat/tata/`. Gambar 1 dan 2 sudah jadi dan tidak ikut diubah.
