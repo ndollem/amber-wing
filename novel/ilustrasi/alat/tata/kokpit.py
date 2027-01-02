@@ -38,11 +38,9 @@ def p05b():
         s.kotak((min(g*.5,g*.47),.1,-6.1),(max(g*.5,g*.47),.9,-2.9),id=11,**G(.1));s.kotak((min(g*.47,g*.3),.5,-5.5),(max(g*.47,g*.3),.72,-3.9),id=11,**G(.16))
         for i in range(9): s.elips((g*(.345+.07*(i%2)),.73,-5.4+.15*i),(.014,.014,.014),id=12,**E_(1.6))
     s.kotak((-.5,.05,-6.1),(.5,.12,-2.9),id=11,**G(.06));s.kotak((-.48,.1,-3.9),(.48,1.0,-3.0),id=11,**G(.08))
-    # panel instrumen di depan lutut, topi panel, kaca bidik
+    # panel instrumen di depan lutut dan topi panel; tanpa kaca bidik, karena bingkainya terbaca seperti spion
     s.kotak((-.46,.45,-5.72),(.46,.93,-5.62),id=11,**G(.12))
     u=np.linspace(0,np.pi,20);s.jala(np.stack([np.stack([.46*np.cos(u),.86+.15*np.sin(u),0*u+z],-1) for z in(-6.1,-5.5)]),None,id=14,**G(.13))
-    for x in(-.06,.06): s.kapsul((x,1.0,-5.72),(x,1.2,-5.66),.008,id=13,**G(.5))
-    s.kapsul((-.06,1.2,-5.66),(.06,1.2,-5.66),.008,id=13,**G(.5))
     kursi(s,I,z=-4.28,y=.46)
     # Bayu 1,72 m: badan memutar 50 derajat ke kanan, kepala menoleh jauh ke belakang
     B=M_((0,0,-4.52),128);iB=np.linalg.inv(B);lo=lambda *q:tuple((iB@np.array([*q,1.]))[:3]);ar=lambda *q:tuple(iB[:3,:3]@np.array(q,float))
