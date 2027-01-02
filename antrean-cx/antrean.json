@@ -394,6 +394,15 @@
       "baca": ["manga/novel/plat-08-cermin-b-prompt.txt"],
       "hasil": ["manga/novel/plat-08-cermin-b.png"],
       "jumlah_gambar": 1
+    },
+    {
+      "id": "novel-balkon-5",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "3d0be9f73eb9dccaf44be8a1cc98673a07eaed29",
+      "baca": ["manga/novel/plat-03-balkon-v5-prompt.txt"],
+      "hasil": ["manga/novel/plat-03-balkon-v5.png"],
+      "jumlah_gambar": 1
     }
   ]
 }
