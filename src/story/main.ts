@@ -43,7 +43,7 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
   const levels = () => { const r = row('ms-levels', ...LEVELS.map(l => { const b = button(t(`level.${l}`), () => { setLevel(l); paint?.() }); b.setAttribute('aria-pressed', String(l === level())); return b })); r.setAttribute('role', 'group'); r.setAttribute('aria-label', t('level')); return r }
   const stars = (mask: number) => { const n = el('span', 'ms-stars'); for (let i = 0; i < 3; i++) n.append(el('i', mask & (1 << i) ? 'on' : '', '★')); return n }
   /** pembuka dan penutup yang sudah diganti versi bergerak dihitung sebagai adegan baru, walaupun versi lamanya pernah ditonton. Naikkan angkanya kalau semuanya diganti lagi */
-  const REMADE = /^(0-|\d\.\d-(buka|tutup|kredit))/, key = (id: string) => (REMADE.test(id) && cutsceneReady(id) ? `${id}@3` : id), watched = (id: string) => seen(key(id))
+  const REMADE = /^(0-|6\.[0-4]-|\d\.\d-(buka|tutup|kredit))/, key = (id: string) => (REMADE.test(id) && cutsceneReady(id) ? `${id}@${id[0] === '6' && mangaReady(id) ? 4 : 3}` : id), watched = (id: string) => seen(key(id))
   /** penutup misi ini. 5.2 punya dua, mengikuti front yang dibela */
   const tutupnya = (m: Mission) => { if (m.id !== '5.2') return `${m.id}-tutup`; const id = `5.2-tutup-${pilihan()['5.2']?.front === 'airterjun' ? 'terjun' : 'tembok'}`; return mangaReady(id) ? id : '5.2-tutup' }
   /** lepaskan jempol yang masih menempel, supaya jet tidak langsung berbelok saat kendali kembali */
@@ -166,12 +166,12 @@ export function startStory(signal: AbortSignal, leave: () => void, how?: 'lanjut
     const close = tutupnya(mission), record = saveResult(mission.id, o.stars, o.time)
     // penutup bergerak menyambung dari gambar terakhir misinya; latar menu baru dipasang di baliknya
     const moving = !watched(close) && cutsceneReady(close); if (moving) stage?.pause(true); else stage?.idle()
-    const after = mission.uji ? undefined : MISSIONS[MISSIONS.indexOf(mission) + 1]; if (after?.load && !watched(`${after.id}-buka`)) setTimeout(() => warmManga(`${after.id}-buka`), 4000)
+    const after = mission.uji ? undefined : MISSIONS[MISSIONS.indexOf(mission) + 1]; if (after?.load && !watched(`${after.id}-buka`)) setTimeout(async () => { const b = BEFORE[after.id]; if (b && !watched(b)) await warmManga(b); void warmManga(`${after.id}-buka`) }, 4000)
     // pertama kali: penutup langsung disambung pembuka misi berikutnya. Hasilnya cukup pita kecil, dan lengkapnya ada di daftar misi
     const next = after, chain = !o.peta /* peta hasil 3.4 harus selalu terlihat */ && !watched(close) && !!next?.load && !!next.seamless && phaseOf(next.id) === phaseOf(mission.id) /* akhir fase tetap punya layarnya sendiri */ && !watched(`${next.id}-buka`)
     if (!watched(close) && !(await scene(close, chain && cutsceneReady(`${next!.id}-buka`)))) return
     // kredit di ujung 5.4: tanpa layar hasil. Ditonton sampai cincinnya mengecil = layar hitam sebentar, lalu layar judul. Dilewati = kejadian cincinnya berlangsung di layar judul (m54/judul.ts)
-    const kredit = `${mission.id}-kredit`; if (cutsceneReady(kredit) && !watched(kredit)) {
+    const kredit = `${mission.id}-kredit`; if (mission.id === '5.4' && cutsceneReady(kredit) && !watched(kredit)) { // kredit 6.5 sudah diputar misinya sendiri
       let detik = 0; const intip = setInterval(() => { detik = Math.max(detik, Number(layer.querySelector<HTMLElement>('.cs-root')?.dataset.g) || 0) }, 150), ok = await scene(kredit); clearInterval(intip); if (!ok) return
       if (detik > CINCIN_MENGECIL) { markSeen('5.4-cincin'); await gelap() } return leave()
     }

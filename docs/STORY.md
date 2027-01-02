@@ -25,14 +25,19 @@ Pemain baru tahu ini setelah kredit palsu di akhir Fase 5.
 - Para alien (manusia menyebutnya *Kolektor*, nama aslinya *Penjaga*) membungkus makhluk hidup dengan *damar*, getah amber yang menghentikan waktu, sampai bumi pulih sekitar 400 tahun lagi. Semua orang yang dikira tewas di dalam damar **masih hidup**.
 - **Langit amber adalah perisai mereka**, yang menahan matahari sejak dua tahun sebelum "invasi". Itu sebabnya pohon di daerah tropis memerah. Penjelasan resminya: abu vulkanik.
 - Saat Bayu menghancurkan *Jantung*, perisai runtuh. Langit menjadi biru untuk pertama kalinya di game ini, dan dunia bersorak. Langit biru itu vonis mati.
+- Jantung hanya menghidupi perisai. Orang-orang di dalam kapal utama **tetap tidur dengan selamat** sesudah Jantung hancur; kapalnya gelap tetapi utuh.
 
 **Cincin roll adalah bahasa mereka.** Setiap misil Penjaga bertanya dulu: *"Siap?"* Roll berarti "tidak", dan mereka menghormatinya dengan mundur sebentar. Sepanjang game, pemain menjawab "tidak" ratusan kali tanpa tahu sedang ditanya.
 
-**Bayu adalah bukti hidupnya.** Feri yang ia tumpangi tenggelam di Laut Banda tahun **1961**. Ia ditemukan tahun 2047, masih berumur enam tahun. Penjaga mengembalikan satu anak sebagai utusan, tetapi tak seorang pun memberi tahu Bayu. 214 penumpang lain, termasuk ibunya, masih hidup di dasar laut.
+**Bayu adalah bukti hidupnya.** Feri yang ia tumpangi tenggelam di Laut Banda tahun **1961**. Ia ditemukan tahun 2047, masih berumur enam tahun. Penjaga mengembalikan satu anak sebagai utusan, dengan sebutir damar di tangannya. **Butir itu pesannya.** Direktorat mengambilnya, membacanya, dan tak seorang pun memberi tahu Bayu. Empat belas tahun para Penjaga menunggu jawaban. 214 penumpang lain, termasuk ibunya, masih hidup di dasar laut.
 
 **Penjaga juga bersalah.** Hanya orang yang pernah masuk damar yang bisa melihat cincin. Umat manusia tidak pernah mendengar pertanyaannya, dan Penjaga mengira diam berarti setuju.
 
 **Petinggi dunia tahu.** Direktorat berhasil membaca pesannya, dengan keyakinan 60%. Mereka memilih perang dan merahasiakannya. Alasannya masuk akal: *"Makhluk asing meminta kita menidurkan seluruh umat manusia, dan berjanji membangunkannya. Kalau Anda jadi saya, Anda jawab apa?"*
+
+**Siapa yang menyelimuti seluruh dunia.** Sesudah siaran di 6.3, para Penjaga yang tersisa keluar dari laut dan menunggu di persimpangan jalan. Hanya yang masuk ke lingkaran kapur yang diselimuti (`naskah/vo/6.3-persimpangan.md`).
+
+**Cole di orbit** tidak mati dan tidak tidur. Benih keempat memperlambat waktunya: empat abad terasa seperti satu malam jaga.
 
 ### Kenapa twist ini adil: petunjuknya ada sejak awal
 
@@ -170,7 +175,12 @@ Naskah lengkap: `naskah/fase-6.md`. Kalau berbeda, naskah yang berlaku.
 
 Sembilan belas hari menuju semburan.
 
-Kokpit Cermin dibuka. Di dalamnya Raka, sekarat. *"Aku panggil kamu berbulan-bulan... Kenapa tidak pernah kamu jawab?"* Panggilannya memang sampai, tetapi disadap dan disembunyikan Direktorat. Marsekal Adiwangsa sudah mengenali gaya terbang anaknya sejak Uyuni, dan membiarkan Bayu menembaknya.
+Kokpit Cermin terlepas sebelum kapalnya hancur, jatuh dekat Meridian, dan disimpan di hanggar bawah atas perintah Marsekal. Tiga ketukan di derau radio dan sebuah cincin kedua membawa Bayu ke sana. Di dalamnya Raka, sekarat. *"Aku panggil kamu berbulan-bulan... Kenapa tidak pernah kamu jawab?"* Panggilannya memang sampai, tetapi disadap dan disembunyikan Direktorat. Marsekal Adiwangsa sudah mengenali gaya terbang anaknya sejak Uyuni, dan membiarkan Bayu menembaknya.
+
+Yang ikut terjawab di sini:
+- **Kenapa Bayu tetap menembak di 5.4.** Sesudah Uyuni, Marsekal berbohong kepadanya: Cermin hanya kenangan Raka yang dipakai musuh sebagai umpan (5.1).
+- **Raka memang menulis pesan.** Goresan sayapnya di padang garam berbunyi KARAM INI RAKA, dan hanya terbaca dari udara. Fotonya disembunyikan Marsekal.
+- **Kenapa musuh selalu sudah menunggu.** Raka membaca perintah Direktorat dengan sandi ayahnya, yang tidak pernah diganti. Ia datang lebih dulu supaya bisa bicara dengan Bayu.
 
 Penghitung **"Musuh jatuh"** di HUD berubah menjadi **"Diselamatkan: 0"**. Misil damar kini membungkus sasaran. Bayu menembak pilot manusia untuk menyelamatkan mereka. Ia telah menjadi "alien"-nya.
 

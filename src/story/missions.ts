@@ -94,4 +94,4 @@ export const OPEN_ALL = true
 /** adegan yang menyusul pembuka sebelum terbang, berurutan. 3.1: pilotnya dikenalkan di pembuka, lalu close-up jet mereka, lalu tenda pengarahan. 3.3: close-up Alap Mk II tepat sebelum terbang */
 export const AFTER: Partial<Record<MissionId, string[]>> = { '3.1': ['3.1-jet', '3.1-tenda'], '3.3': ['3.3-alap'] }
 /** cutscene yang diputar sebelum pembuka misi, sekali saja. 3.0-surat menyambung Fase 2 ke Fase 3, dan ikut di tombol Tonton pembuka 3.1; Prolog punya tombolnya sendiri */
-export const BEFORE: Partial<Record<MissionId, string>> = { '1.1': '0-prolog', '3.1': '3.0-surat', '6.1': '6.0-cermin' }
+export const BEFORE: Partial<Record<MissionId, string>> = { '1.1': '0-prolog', '3.1': '3.0-surat', '6.1': '6.0-cermin', '6.4': '6.3-persimpangan' }

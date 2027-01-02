@@ -774,3 +774,20 @@ Belum diubah: kapal Kolektor di 5.3 yang memang bergeser menyamping sambil mengh
 
 ### Layar pembuka di situs (2027-01-01)
 Dari `b96de0d` di branch `claude/project-thread-mguq4o`, tanpa folder Android. Disetujui pemilik game. Diuji: sambungan ke layar judul di sembilan ukuran layar (`tools/pembuka-sambung.cjs`), dilewati dengan sentuhan, terbang bebas, ngarai, daftar misi, kembali ke judul, langit biru sesudah 5.4, dan 1.1 sampai 1.5.
+
+### Semua cutscene bergerak sampai kedua akhir (2027-01-02)
+Diminta pemilik game ("Tambahan cutscene juga pasang"). Dari cabang manga, commit `171a10e`; naskah dari `d8d3758`. 72 cutscene, mutu tidak diturunkan. `pemutar.js` tidak berubah.
+
+**Yang menunggu pemain** (`src/story/henti.ts`, angka di `docs/GAMEPLAY.md`). Gambar dan suara berhenti bersama, di dua bahasa. Letaknya dicari dari kalimat naratornya; kalau kalimatnya diganti di naskah, `henti.ts` dan `hitungan.ts` harus ikut diganti.
+
+**Yang digambar game** (`src/story/hitungan.ts`): hitungan di 6.0 dan jawaban "siap" di 6.3, karena naskah memintanya dan gambarnya tidak memuatnya. Hening amber di akhir "Siap" diperpanjang dari sekitar satu detik menjadi delapan dengan memperlambat panelnya.
+
+**Bug yang ditemukan.** Suara yang sedang dipelankan bisa berhenti lagi sesudah dilanjutkan, sehingga adegan macet di HP yang sibuk. Dibetulkan di `manga-jam.ts`; terulang dan terbukti beres dengan `BERAT=1 node tools/uji-henti.cjs <folder>`.
+
+**Waktu subtitle 1.3 penutup** disusun ulang dari rekamannya, karena daftar cutscene memakai perkiraan yang sampai tiga detik terlalu awal.
+
+**Uji.** Prolog sampai akhir "Siap" (30 misi), 6.1 sampai akhir "Penjaga", suara dan teks bawah adegan yang baru atau berubah dalam dua bahasa, dan simulasi aturan misi.
+
+**Belum.** Kata "siap" dalam bahasa lain belum diperiksa penutur asli. Belum dimainkan di HP.
+
+**Usulan.** Dua puluh adegan masih bertanda `siap: false` di daftar sesi manga, padahal sudah disetujui; kalau ditandai, `--gerak` tidak diperlukan lagi.

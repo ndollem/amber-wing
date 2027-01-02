@@ -4,6 +4,16 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 
 ## Belum dirilis
 
+### Semua cutscene bergerak, prolog sampai kedua akhir
+- Fase 6 tidak lagi memakai cutscene teks: 6.0 sampai kedua akhir 6.5 sekarang bergerak, dengan narator, dalam dua bahasa. Versi teksnya tetap ada sebagai cadangan kalau unduhannya gagal.
+- Cutscene baru di antara 6.3 dan 6.4, "Persimpangan".
+- Prolog sampai Fase 3 memakai versi yang sudah dirapikan, termasuk bagian baru di penutup 1.3. Penutup 4.3 dan 4.5 serta pembuka 5.1 diperpanjang, dan gerak bibir di pembuka 4.5 dibetulkan.
+- Cutscene yang menunggu pemain: **Buka kokpit** di 6.0, **Siap?** untuk Zainab, Hana, Mayor Wulan, Marsekal, dan Sekar di 6.5, serta satu **Siap?** terakhir di akhir "Penjaga". Gambar dan suaranya berhenti sampai tombolnya ditekan.
+- 6.0: "Musuh jatuh" dengan angka milik pemain bergetar lalu rontok, dan di akhir muncul "Diselamatkan: 0".
+- 6.3: jawaban "siap" muncul di layar dalam banyak bahasa. Akhir "Siap": amber memenuhi layar tanpa suara selama delapan detik.
+- Radio 6.1 dan 6.4 tidak lagi mengulang kalimat yang sudah diucapkan cutscene.
+- Siapa pun yang sudah menonton versi teks Fase 6 akan melihat versi bergeraknya saat misinya dimainkan lagi.
+
 ### Layar pembuka dan ikon senja
 - Layar muat yang polos diganti layar pembuka: malam memudar menjadi langit senja dan hutan jingga, Pipit melintas dengan jejak emas lalu membelok menjauh, dan kilau emas menyapu logo. Pemandangannya bingkai pertama layar judul, jadi saat dunianya siap, gambarnya menyatu dengan dunia yang sama.
 - Pembukanya tampil sebelum kode game selesai dibaca. Paling cepat 2,3 detik; sentuhan melewatinya. Kembali ke layar judul hanya menampilkan pemandangannya.

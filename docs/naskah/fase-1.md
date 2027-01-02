@@ -442,7 +442,7 @@ Putih, dingin, simetris. Jam dinding berdetak. Bayu duduk di ranjang periksa tep
 >
 > *Strange. You're moving before the alarm even sounds. I ran it three times. Same result.*
 
-Dokter membuka map tebal. Terlalu tebal untuk kadet berumur dua puluh tahun.
+Dokter membuka map tebal. Terlalu tebal untuk kadet berumur dua puluh tahun. Di halaman pertamanya tertempel selembar foto: sebutir benda bening berwarna madu, sebesar kelereng, di samping penggaris. Di bawahnya tertulis tangan: *digenggam anak itu waktu ditemukan*. Bayu tidak melihatnya. Tidak ada yang menjelaskan.
 
 **DOKTER** `1.3-14` *(dibuat seperti basa-basi, tetapi penanya sudah siap menulis)*
 > Di berkasmu ada catatan lama. Katanya, waktu kecil kamu pernah melihat cincin cahaya?
@@ -877,6 +877,7 @@ Sebuah bayangan merayap melintasi lapangan, menelan tribun, mimbar, pita yang te
 | 1.1-07 dan 1.2-13 | Dua lelucon terpisah | 6.1 |
 | 1.3, tanpa cincin | Belum ada yang dibandingkan | 2.1, 3.2, 4.4 |
 | 1.3-13, bergerak sebelum alarm | Refleks bagus | 6.1: tubuhnya pernah disimpan di dalam damar |
+| 1.3, foto butir bening di map Bayu | Benda aneh dari laut | 6.0-07c: itu pesan para Penjaga, dan Bayu pembawanya |
 | 1.3-18 | Marsekal jahat biasa | 4.4 dan pembuka Fase 6 |
 | 1.4-01, langit tertutup abu gunung selama dua tahun | Penjelasan cuaca | 5.3-18 dan 6.0-05: itu payung Penjaga |
 | 1.4-10, mengulang kalimat P-03 | Trauma masa kecil | 6.1 |

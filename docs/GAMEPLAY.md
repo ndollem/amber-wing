@@ -891,3 +891,15 @@ Duel 5.4 disetel dua kali: pertama dibuat lebih sulit dan ramai, lalu sesudah di
 Di Kadet, dua pertiga kenanya datang dari cakram cahaya, jadi itu yang paling dilonggarkan: lebih tipis, lebih jarang, dan tandanya lebih awal.
 
 Uji: `node tools/uji-fase5.mjs 5.3 5.4`. Gambar beku: `?misi=5.4&langsung=1&dari=0..4&fase=duel&pola=depan&lagi=1`, `?misi=5.3&langsung=1&dari=0..3&sejak=4&jenis=baris`.
+
+## Cutscene yang menunggu pemain
+Diatur di `src/story/henti.ts`, letaknya dicari dari kalimat narator.
+
+| Cutscene | Berhenti | Tombol |
+|---|---|---|
+| 6.0 | sesudah "Radionya ia biarkan menyala." | Buka kokpit |
+| 6.5 berpamitan | sesudah Zainab, Hana, Mayor Wulan, Marsekal, dan Sekar | Siap? (lima kali) |
+| 6.5 akhir "Penjaga" | di ujung | Siap? |
+| 6.5 akhir "Siap" | amber tanpa suara, 8 detik | tanpa tombol, jalan sendiri; sentuhan mempercepat |
+
+Sentuhan di layar tetap melompat ke panel berikutnya, tetapi tidak melewati tombol. **Lewati** tetap melewati seluruh cutscene. Tulisan yang digambar game di atas panel (hitungan 6.0, jawaban 6.3) ada di `src/story/hitungan.ts`.

@@ -2,8 +2,10 @@
 // Mesin gambarnya milik sesi manga (manga/gerak/pemutar.js) dan dipakai apa adanya. Ia diambil bersama bahannya oleh tools/ambil-manga.py,
 // jadi gerak atau transisi baru di sana langsung berlaku tanpa mengubah game. Berkas ini hanya mengurus waktu, suara, teks, dan kegagalan.
 import { tertahan } from '../layar'
-import { currentLang, t, type Lang } from '../i18n'
-import { hiss, hush } from '../sound'
+import { currentLang, onLang, t, type Lang } from '../i18n'
+import { beep, buzz, hiss, hush } from '../sound'
+import { HENTI } from './henti'
+import { hitungan } from './hitungan'
 import { logo } from '../logo'
 import type { CutsceneHost } from './cutscene'
 import { get, relax, release, retry, status } from './bahan'
@@ -132,7 +134,7 @@ export function tahan(canvas: HTMLCanvasElement, root: HTMLElement, stay = false
   ghost?.remove(); g.className = 'mg-ghost'; g.append(c); ghost = g; root.parentElement?.before(g); if (!stay) melt(); else setTimeout(() => { if (ghost === g) melt() }, 30000)
 }
 
-export async function showGerak({ root, signal, free, stay, strict, skip }: CutsceneHost, src: string) {
+export async function showGerak({ id, root, signal, free, stay, strict, skip }: CutsceneHost, src: string) {
   // panggungnya tembus pandang sampai gambar pertama siap: yang terlihat selama menunggu adalah permainan yang berhenti, bukan layar hitam
   const stage = document.createElement('div'), text = document.createElement('p'), title = document.createElement('p'), wait = document.createElement('p')
   stage.className = 'mg-stage'; text.className = 'mg-text'; wait.className = 'mg-text mg-wait'; title.className = 'mg-title'; root.className += ' mg'; title.append(logo()); title.style.opacity = '0'; root.append(stage, wait)
@@ -164,12 +166,28 @@ export async function showGerak({ root, signal, free, stay, strict, skip }: Cuts
     life.abort(); free3D(canvas); forgetImages(src, p)
   })
   let lost = false; canvas.addEventListener('webglcontextlost', () => { lost = true }, { signal })
-  const jam = v && petakan(v.waktu), lama = v?.lama ?? p.lama, clock = makeClock({ root, signal, voices, audio: (v ?? p).audio, panel: jam ? p.panel.map(q => ({ mulai: q.mulai ? jam.dari(q.mulai) + 0.005 : 0 })) : p.panel, lama, free })
+  const jam = v && petakan(v.waktu), lama = v?.lama ?? p.lama, berhenti = (HENTI[id] ?? []).flatMap(h => { const q = h.sebelum ? p.panel.find(q => q.subtitle[0]?.id === h.sebelum) : null; if (h.sebelum && !q) return []; if (h.diam && q) { const a = q.mulai + 0.35, t = jam ? jam.dari(a) : a, z = (v ? v.baris.find(b => b[1] === h.sebelum)?.[0] ?? t : q.subtitle[0].mulai) - 0.15; return z > t ? [{ ...h, g: a, t, z }] : [] } return [{ ...h, g: q ? q.mulai - 0.02 : Infinity, t: q ? (jam ? jam.dari(q.mulai) : q.mulai) - 0.02 : lama, z: 0 }] }), clock = makeClock({ henti: berhenti.map(h => h.t), root, signal, voices, audio: (v ?? p).audio, panel: jam ? p.panel.map(q => ({ mulai: q.mulai ? jam.dari(q.mulai) + 0.005 : 0 })) : p.panel, lama, free })
+  // tombol di tempat berhenti. Muncul sesudah jarinya sempat lepas, dan sekali tekan sudah hilang
+  let nomor = 0, tombol: HTMLButtonElement | null = null, tahanan: (() => number) | null = null; const tawarkan = () => {
+    const h = berhenti[nomor]; if (h.diam) { // gambarnya mengalir sangat pelan dari awal panel sampai tepat sebelum kalimatnya
+      let u = 0, dulu = performance.now(); const z = jam ? jam.ke(h.z) : h.z, habis = () => { if (!tahanan || signal.aborted) return; tahanan = null; delete root.dataset.diam; nomor++; clock.lanjut(h.z) }; root.dataset.diam = String(h.diam)
+      tahanan = () => { const now = performance.now(); if (!document.hidden && !tertahan()) u += Math.min(0.25, (now - dulu) / 1000); dulu = now; if (u >= h.diam!) setTimeout(habis); return h.g + (z - h.g) * Math.min(1, u / h.diam!) }
+      if (free) root.addEventListener('click', () => { if (u > 0.5) habis() }, { signal }); return
+    }
+    const b = (tombol = document.createElement('button')), sejak = performance.now(); b.type = 'button'; b.className = `mg-tanya${h.tombol ? '' : ' siap'}`; onLang(() => { b.textContent = h.tombol ? h.tombol[currentLang() === 'id' ? 0 : 1] : t('m6.5') }, signal)
+    for (const e of ['pointerdown', 'pointerup']) b.addEventListener(e, e => e.stopPropagation()); b.addEventListener('click', e => { e.stopPropagation(); tekan() }); root.append(b); root.dataset.tanya = String(nomor + 1)
+    function tekan() {
+      if (tombol !== b || performance.now() - sejak < 450) return; tombol = null; b.remove(); delete root.dataset.tanya; buzz(30); const jalan = () => { if (signal.aborted) return; nomor++; clock.lanjut() }
+      if (!h.cahaya) { beep(700, 0.06); return jalan() }
+      const c = document.createElement('div'); c.className = 'mg-cahaya'; stage.append(c); beep(h.cahaya / 2, 0.5, 0.035, h.cahaya); setTimeout(jalan, 1300); setTimeout(() => c.remove(), 3000) // cahayanya menutupi pergantian panelnya
+    }
+    addEventListener('keydown', e => { if (['Space', 'Enter'].includes(e.code) && !e.repeat && tombol === b) { e.preventDefault(); tekan() } }, { signal })
+  }
   /** detik gambar sekarang */ const detik = () => (jam ? jam.ke(clock.t) : clock.t)
-  const draw = () => {
+  const sudut = hitungan(id, p.panel, stage), draw = () => {
     ;(self as never as { bahasaCutscene: string }).bahasaCutscene = currentLang() // tulisan di dalam gambar ikut bahasa yang dipilih
-    const t = detik(), i = m.gambar(p.panel, Math.min(t, p.lama - 0.01)), q = p.panel[i], u = q.judul ? t - q.mulai - q.judul.t : -1
-    title.style.opacity = String(Math.min(1, Math.max(0, u / 0.9)))
+    const t = clock.menunggu && tahanan ? tahanan() : Math.min(detik(), clock.menunggu ? berhenti[nomor].g : Infinity), i = m.gambar(p.panel, Math.min(t, p.lama - 0.01)), q = p.panel[i], u = q.judul ? t - q.mulai - q.judul.t : -1
+    title.style.opacity = String(Math.min(1, Math.max(0, u / 0.9))); sudut?.(t)
     const line = u >= 0 || !q.subtitle.length ? '' : v ? v.baris.filter(s => s[0] <= clock.t + 0.02).pop()?.[currentLang() === 'id' ? 1 : 2] ?? '' : q.subtitle.filter(s => s.mulai <= t).pop()?.[currentLang()] ?? ''; if (text.textContent !== line) text.textContent = line
   }
   const still = new URLSearchParams(location.search).get('detik'); if (still !== null) { clock.freeze(Number(still)); stage.style.transition = 'none'; stage.classList.add('on'); draw(); document.body.dataset.ready = JSON.stringify({ t: Number(still) }); return new Promise<void>(() => {}) }
@@ -184,7 +202,7 @@ export async function showGerak({ root, signal, free, stay, strict, skip }: Cuts
   await new Promise<void>((done, fail) => {
     signal.addEventListener('abort', () => done())
     requestAnimationFrame(function frame(now) {
-      if (signal.aborted) return; clock.tick(now); hiss(document.hidden || tertahan() ? 0 : hissAt(p.panel, detik())); root.dataset.t = clock.t.toFixed(2); root.dataset.g = detik().toFixed(2); if (clock.t >= lama + 0.4) return done()
+      if (signal.aborted) return; clock.tick(now); if (clock.menunggu && !tombol && !tahanan && !root.querySelector('.mg-cahaya')) tawarkan(); hiss(document.hidden || tertahan() ? 0 : hissAt(p.panel, detik())); root.dataset.t = clock.t.toFixed(2); root.dataset.g = detik().toFixed(2); if (clock.t >= lama + 0.4) return done()
       // kartu grafis kehabisan memori di tengah jalan: suara tetap jalan, dan adegan tidak pernah membuat pemain terjebak
       try { if (!lost) draw(); pace(now) } catch (e) { failed = true; return fail(Object.assign(new Error(String(e)), { heard: p.panel.flatMap(q => q.subtitle).filter(s => s.mulai <= detik()).map(s => s.id) })) }
       requestAnimationFrame(frame)

@@ -12,19 +12,54 @@ Spoiler terbesar. Cara baca dan aturan bahasa sama dengan `fase-3.md`. Semua uca
 
 **Gaya kamera:** tenang, lama, banyak air dan cahaya. Kamera goyang tidak dipakai lagi, kecuali di pembuka.
 
+## Catatan cutscene untuk sesi game dan gambar
+
+Teks naratornya final di `vo/6.0.md` sampai `vo/6.5-akhir-penjaga.md` (2026-12-29).
+
+**Dialog ini diucapkan narator di cutscene. Hapus dari radio penerbangan, supaya tidak muncul dua kali:**
+
+| Dialog | Pindah ke |
+|---|---|
+| `6.1-07` sampai `6.1-13` | Cutscene tengah 6.1, "Dasar laut" |
+| `6.3-06` sampai `6.3-10` | Cutscene tengah 6.3, "Satu pertanyaan" |
+| `6.4-10` | Cutscene penutup 6.4, "Satu titik cahaya" |
+
+Yang tetap teks radio: `6.1-01` sampai `6.1-06`, `6.2-04` sampai `6.2-08`, `6.3-03` sampai `6.3-05`, `6.4-06` sampai `6.4-09`, dan `6.5-09` sampai `6.5-12`.
+
+- **6.5 babak B dan C tidak bisa dilewati pemain**: delapan gerbang dan cincin terakhir. Narator diam di sana, dan siulan Cole, benih kelima, serta matinya mesin Pipit cuma ada di sana.
+- **Orang di dalam kapal utama masih tidur.** Kapal itu gelap tetapi utuh. Yang jatuh dari orbit di 6.4 pecahan **armada**, bukan kapal utama.
+- **6.0 diperbarui 2026-12-31** (`vo/6.0.md`, versi 2, dengan daftar bagian yang baru, berubah, dan tetap). Yang ada di hanggar hanya **kokpit** Cermin, terlepas utuh, tanpa sayap. Model bangkai bersayap tidak dipakai di 6.0.
+- Cincin kedua di 6.0 itu pertanyaan yang sama dengan semua cincin lain, dan tidak boleh diterangkan sebagai penunjuk jalan. Hanya Bayu yang melihatnya.
+- Cahaya kokpit itu hampir padam **sebelum** dibuka. Luka Raka dari misil di 5.4. Bukan membuka kokpitnya yang mencelakainya.
+- Marsekal melarang kokpit itu dibuka karena ia tahu siapa pilotnya, mengira sudah terlambat, dan tidak sanggup melihatnya.
+- Cap RAHASIA ada di arsip radio Meridian, bukan di kokpit Cermin. Rekaman Uyuni ditandatangani Marsekal (4.3). Dari situlah Bayu tahu ia sudah tahu sejak Uyuni (`6.0-13`).
+- Pembuka 6.1 tidak memperlihatkan jumlah titik benih yang bisa dihitung. Bahwa satu titik ada di atas langit baru diketahui di 6.4.
+- 6.0, saat Cole mendengar 41.000: satu kilasan putih lembah Andes dari 4.6 di wajahnya, tanpa kalimat.
+- 6.3: Marsekal juga menceritakan lampu teras yang berkedip tiga kali. Karena itu seluruh lembah membalasnya di penutup.
+
 ---
 
 ## Pembuka: Cermin
 
 *Cutscene besar, menyambung langsung dari kredit yang putus. Tidak ada tulisan judul fase. Boleh dimainkan sedikit: pemain sendiri yang membuka kokpitnya.*
 
+### Ujung geladak Meridian, matahari terbenam
+
+Menyambung dari kredit 5.4 tanpa jeda. Bayu masih di ujung geladak yang sepi. Matahari tenggelam, dan cincin di sekelilingnya ikut hilang di balik laut. Di belakangnya pesta masih ramai. Tidak ada yang melihat apa-apa.
+
+Ia menyambar radio untuk memberi tahu Sekar. Yang keluar cuma derau. Derau yang sama, yang selalu muncul setiap kali Cermin mendekat. Dan di dalamnya ada ketukan. Lemah. Tiga kali.
+
+Lalu sebuah cincin kedua, kecil, muncul di atas tangga gelap yang menuju hanggar bawah. Ia tidak mengecil. Ia cuma menunggu, seperti di depan Jantung. Bayu berlari mengikutinya.
+
 ### Hanggar bawah Meridian, malam
 
-Dari jauh masih terdengar musik pesta di geladak. Bangkai Cermin tergeletak di bawah satu lampu, air laut menetes dari sayapnya yang patah. Bayu masuk berlari, terengah, mau memberi tahu seseorang soal cincin itu. Ia berhenti.
+Dari jauh masih terdengar musik pesta. Cincin itu berhenti di bawah satu lampu, tepat di atas kokpit Cermin: sebutir damar bening sebesar mobil, tanpa sayap dan tanpa badan kapal. Kokpit itu terlepas utuh sesaat sebelum kapalnya hancur, dan jatuh ke laut dekat Meridian, seolah mengikuti Bayu pulang. Sore tadi derek mengangkatnya. Awak derek melapor kepada Marsekal, dan Marsekal menyuruhnya disimpan di sini. Kertas segel merah menempel di kacanya, dengan tanda tangannya: DILARANG DIBUKA.
 
-Dari dalam kokpit yang keemasan itu terdengar ketukan. Lemah. Tiga kali.
+Cahaya di dalamnya hampir padam. Dari sana terdengar ketukan itu lagi. Tiga kali.
 
-Pemain menekan. Tutup kokpit terbuka seperti kelopak. Di dalamnya sesosok badan memakai baju kaca toska, visor amber yang retak. Di lehernya separuh syal merah yang kusam. Bayu melihat pergelangan tangannya sendiri. Sobekannya cocok.
+Bayu memanggil regunya lewat radio: semuanya, ke hanggar bawah, sekarang. Radionya ia biarkan menyala. Tangannya di tepi tutup kokpit. Cincin itu memudar.
+
+Pemain menekan. Tutup kokpit terbuka seperti kelopak. Di dalamnya seseorang memakai baju kaca toska, visor amber yang retak. Di lehernya separuh syal merah yang kusam. Bayu melihat pergelangan tangannya sendiri. Sobekannya cocok.
 
 Tangannya gemetar saat mengangkat visor itu.
 
@@ -42,14 +77,16 @@ Raka. Lebih kurus, pucat, ada darah di sudut mulutnya. Matanya mencari-cari, lal
 >
 > *I couldn't hear. Raka, I couldn't hear anything, just static... // That was you? All this time, that was you?*
 
-Sekar di pintu, dua gelas di tangannya jatuh. Lalu ia berlari ke bangkai itu, menarik kabel, menyambungkannya ke layar. Rekaman panggilan. Ratusan. Semuanya ditandai cap merah yang sama: RAHASIA. Ia memutar satu. Derau itu tersibak, dan yang keluar suara Raka, jernih, tertawa: *"Karam, ini aku! Aku hidup! Jangan tembak dulu, ya, dengarkan!"*
+Sekar yang pertama datang. Di pintu, dua gelas dari pesta jatuh dari tangannya. Ia berlari ke kokpit itu, menarik kabel, dan mencocokkan sinyalnya dengan arsip radio Meridian. Semua panggilan itu ada di sana. Ratusan. Semuanya ditandai cap merah yang sama: RAHASIA. Di rekaman dari Uyuni ada tanda tangan Marsekal Adiwangsa. Ia memutar satu. Derau itu tersibak, dan yang keluar suara Raka, jernih, tertawa: *"Karam, ini aku! Aku hidup! Jangan tembak dulu, ya, dengarkan!"*
 
 **SEKAR** `6.0-03` *(tangannya di mulut)*
 > Kita yang menutup sinyalnya. Bukan mereka. Orang-orang kita sendiri.
 >
 > *We blocked the signal. It wasn't them. It was our own people.*
 
-Cole, Hana, dan Zainab sudah berdiri di belakang mereka. Tidak ada yang tahu sejak kapan.
+Di berkas Uyuni masih ada selembar foto udara. Padang garam, dari ketinggian belasan kilometer. Goresan-goresan dari 4.3 itu ternyata huruf: **KARAM INI RAKA**.
+
+Cole, Hana, dan Zainab menyusul, dan sekarang sudah berdiri di belakang mereka. Tidak ada yang tahu sejak kapan.
 
 **RAKA** `6.0-04` *(memegang baju Bayu, tergesa, seperti orang yang mengejar kereta)*
 > Dengar, waktuku sedikit. Damar itu bukan senjata. Itu selimut. // Semua orang di dalamnya cuma tidur. Gilang tidur, Yu. Ibunya juga.
@@ -82,6 +119,13 @@ Bayu perlahan menoleh ke lubang palka di atas. Langit malam yang bersih. Biru ge
 >
 > *That's why they kept coming after you. You're the only one they can talk to. // They've been watching over you, you know. Ever since you were little.*
 
+**RAKA** `6.0-07c` *(heran, hampir geli, tidak menyalahkan)*
+> Kamu itu surat, Yu. Waktu kamu ditemukan, ada sebutir damar di tanganmu. // Semuanya ada di situ. Mataharinya. Payungnya. Boleh, nggak. // Empat belas tahun mereka menunggu jawabannya.
+>
+> *You're a letter, Bayu. When you were found, there was a grain of damar in your hand. // Everything was in it. The sun. The umbrella. "May we?" // They waited fourteen years for an answer.*
+
+Foto butir bening di map tebal itu, dari 1.3. Direktorat memegangnya sejak hari pertama. Dari situlah mereka membaca pesannya. Tidak ada yang pernah memberi tahu Bayu.
+
 Sekar memutar rekaman terakhir Dr. Leyla. *"Bu bir soru. Bu bir soru!"* Kali ini ia mematikan alat penerjemahnya, dan membuka kamus dengan jari gemetar.
 
 **SEKAR** `6.0-08` *(membaca pelan)*
@@ -100,6 +144,13 @@ Potongan gambar, cepat, tanpa suara: ibu kota. Selat. Lumbung dengan belasan cin
 > Mereka menghormati itu. Makanya mereka selalu mundur. // Tapi yang lain nggak bisa dengar pertanyaannya. // Mereka kira diam itu artinya iya. Itu salah mereka.
 >
 > *They respected that. It's why they always backed off. // But nobody else could hear the question. // They thought silence meant yes. That part's on them.*
+
+Cole teringat tiga lingkaran yang dulu ia gambar: Jepang, Kano, Amazon. Raka seperti tahu apa yang ia pikirkan.
+
+**RAKA** `6.0-10b` *(tersenyum malu, seperti anak yang ketahuan membaca surat ayahnya)*
+> Ayah nggak pernah ganti sandinya. Tanggal lahir Ibu. // Aku baca semua perintahnya, biar bisa sampai duluan. Aku cuma mau ngomong.
+>
+> *Dad never changed the code. It's Mom's birthday. // I read all the orders, so I could get there first. I just wanted to talk.*
 
 Cole mundur sampai punggungnya menabrak dinding.
 
@@ -121,7 +172,9 @@ Di sudut layar, tulisan yang selalu ada di sana sejak awal game: **Musuh jatuh**
 
 Topi rajut Mateo jatuh dari tangan Cole. Zainab membalikkan badan dan berjalan keluar. Langkahnya teratur sampai ke pintu. Lalu ia berlari.
 
-Bunyi tongkat, cepat, tidak beraturan, tidak pernah kita dengar seperti itu. Marsekal Adiwangsa di ambang pintu, tanpa topi. Ia melihat meja itu, dan tongkatnya terlepas.
+Radio Bayu masih menyala sejak tadi. Jauh di atas, di anjungan, Marsekal mendengar suara yang selama ini ia sembunyikan. Suara anaknya. Kursinya kosong, masih berputar.
+
+Bunyi tongkat, cepat, tidak beraturan, tidak pernah kita dengar seperti itu. Marsekal Adiwangsa di ambang pintu, tanpa topi. Ia melihat siapa yang terbaring di kokpit itu, dan tongkatnya terlepas.
 
 **BAYU** `6.0-13` *(berdiri, dan suaranya kini bisa memecahkan kaca)*
 > Marsekal tahu! Sejak Uyuni Marsekal sudah tahu! // Marsekal suruh aku... "yang cepat". Itu ANAK Marsekal!
@@ -222,6 +275,8 @@ Misil itu melesat. Cahaya amber mekar dan menangkapnya sejengkal di atas ombak. 
 > *...It's a gentle light, isn't it?*
 
 ### Dasar laut, bergantian dengan pertempuran
+
+*Sekarang cutscene tengah (`vo/6.1.md`), bukan radio.*
 
 Hening. Gelap. Lampu kapal selam menyapu pasir, lalu sebuah lambung besi berkarat. Huruf-hurufnya masih terbaca: TERATAI. Di dalam semua jendelanya, cahaya amber.
 
@@ -446,6 +501,8 @@ Puncak-puncak salju yang mulai mencair di musim dingin. Danau biru menyilaukan. 
 
 Satu jet Direktorat mematikan senjatanya. Lalu dua. Lalu satu skuadron penuh berbelok, dan mulai menjaga menara itu.
 
+*Mulai di sini sampai `6.3-10`: cutscene tengah (`vo/6.3.md`), bukan radio.*
+
 Di ruang siaran, pintu terbuka. Solheim, sendirian, tanpa pengawal. Rambutnya berantakan. Ia masih membawa gelas air itu. Sekar meraih kunci pas. Marsekal mengangkat tangan: biarkan.
 
 **SOLHEIM** `6.3-06` *(kepada Marsekal, lalu kepada mikrofon yang masih menyala, tahu persis bahwa ia terdengar)*
@@ -499,6 +556,18 @@ Mereka mendengarnya. Mereka ingat namanya.
 
 ---
 
+## 6.3 ke 6.4: Persimpangan
+
+*Cutscene penyambung, hanya narator (`vo/6.3-persimpangan.md`).*
+
+Keesokan paginya, para Penjaga yang tersisa keluar dari laut, tanpa kapal dan tanpa senjata. Di tiap persimpangan jalan mereka berdiri dengan telapak terbuka, dan menunggu. Mereka sudah belajar: diam bukan berarti ya.
+
+Orang-orang tidak bisa melihat cincinnya. Jadi Bayu menggambarnya di jalan dengan kapur. Masuk ke dalam berarti ya, tetap di luar berarti tidak. Sebentar kemudian seluruh dunia menggambar lingkarannya sendiri, satu keluarga satu lingkaran. Di depan rumah yang menjawab tidak, Penjaga menunduk dan berjalan terus.
+
+Kota demi kota menyala keemasan, pelan, seperti lampu tidur.
+
+---
+
 ## 6.4 Longhorn
 
 **Pesawat:** Amber Wing tanpa radar, kunci misil, dan perisai. **Tempat:** dari kutub utara ke khatulistiwa, malam. Aurora di seluruh langit.
@@ -520,6 +589,11 @@ Aurora hijau, merah muda, dan emas menutupi seluruh langit, terang sampai bisa m
 > Payungnya butuh satu titik di atas. Ada yang harus memegangnya dari sana sampai semua orang tidur. // Terus... nggak bisa turun lagi.
 >
 > *The umbrella needs one point up top. Someone has to hold it from there until everyone's asleep. // And then... there's no coming back down.*
+
+**SEKAR** `6.4-01c` *(cepat-cepat melanjutkan, kacamatanya berembun)*
+> Yang memegangnya nggak mati, kok. Nggak tidur juga. Benihnya bikin waktu jadi pelan. // Empat ratus tahun bakal terasa kayak satu malam. Satu malam jaga, yang panjang banget.
+>
+> *Whoever holds it won't die. Won't sleep, either. The seed slows time down. // Four hundred years will feel like one night. One very, very long night watch.*
 
 Bayu sudah membuka mulut. Sebuah tangan menutupinya.
 
@@ -578,6 +652,8 @@ Dua jet membelah tirai cahaya. Hijau mengalir di sayap mereka seperti air. Di ba
 > *I'll wait. I won't jump the gun this time.*
 
 Udara habis untuk Bayu. Ia mencabut mesin damar dari jetnya, benih keempat, dan melontarkannya. Cole menangkapnya dengan kait di sayapnya. Jet Bayu kehilangan tenaga, melayang turun. Jet Cole terus naik, makin kecil.
+
+*Cutscene penutup (`vo/6.4.md`), bukan radio:*
 
 **COLE** `6.4-10` **[Berpisah]** *(dari sangat jauh, logatnya masih kacau, dan bangga)*
 > **Indonesia:** Siap, Bos.
@@ -845,6 +921,10 @@ Anak itu menatap ke arah kita. Ia tidak menghindar.
 | Salam sayap, syal, radio berderau | 2.3, 4.3 | 6.0 |
 | Lampu Marsekal | 2.3, 4.3 | 6.0-15, 6.3, 6.5 |
 | Lencana "pinjaman" | 2.4 | 6.0-16 |
+| Butir bening di map Bayu | 1.3 | 6.0-07c |
+| Goresan di garam | 4.3 | 6.0, foto udara |
+| Penjelasan soal umpan | 5.1-00 | 6.0-01 dan 6.0-13 |
+| Musuh selalu sudah menunggu | 3.4, 4.2 | 6.0-10b |
 | Lumbung, dan sepatu sebelah | 3.6 | 6.0-12, 6.5-15 |
 | "Baju, 6 tahun" dan SAJAP | 1.1, 1.2 | 6.1-11 |
 | Cahaya di dasar laut | 1.4 | 6.1-07 |
