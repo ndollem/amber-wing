@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Antrean gambar CX
+- Balkon novel digambar ulang dengan bebas (`novel-balkon-6`): versi 5 ditolak karena terlalu kaku. Sampul retro menjadi ukuran mutunya, dan gambar acuan lain hanya panduan pose dan bentuk. Aturan antrean sekarang menyebut hal itu juga.
 - Balkon novel masuk antrean dengan cara baru (`novel-balkon-5`): sudut dari panel cutscene 2.1, jet dari model asli di game, dan Gilang duduk tegak di bawah kubah kaca. Semua gambar balkon sebelumnya tetap disimpan.
 - Gambar Cermin novel masuk antrean lagi dengan cara baru (`novel-cermin-b`): diperluas dari panel cutscene 4.3 yang sudah disetujui, dengan baju dan helm Raka menurut lembar desainnya. Gambar sebelumnya tetap disimpan. Gambar 3, 5, 13, dan 15 menyusul setelah dirancang ulang.
 - Balkon novel masuk antrean dengan sudut baru (`novel-balkon-4`): dilihat dari pojok lantai balkon seperti di cutscene, dan jetnya miring dengan kokpit menghadap Ibu. Gambar sebelumnya disimpan sebagai `plat-03-balkon-v3.png`.

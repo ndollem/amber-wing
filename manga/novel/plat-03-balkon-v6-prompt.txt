@@ -1,0 +1,40 @@
+Novel Amber Wing, gambar 3 (BAB 7, Balkon), DIGAMBAR BEBAS. Gambar v5 ditolak Agus: "sangat kaku sekali. Referensi terlalu memaksa menggunakan bahan yg ada, bukan sebagai panduan pose, gaya retro asli dan efek dramatis, cinematic epic nya jadi hilang sama sekali".
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/novel/plat-03-balkon-v6.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Semua berkas plat-03 yang lama dibiarkan dan TIDAK dipakai sebagai acuan.
+UKURAN: tegak 2:3, mutu tertinggi, paling kecil 1024x1536.
+
+GAMBAR ACUAN (sertakan semua):
+1. manga/novel/cover-v3-retro.png : INI UKURAN MUTUNYA. Cahaya, skala, cuaca, tekstur tinta, dan rasa megahnya harus setara atau lebih kuat. Isinya tidak ditiru.
+2. manga/fase-2/2.1-tengah/halaman-mendekat.png : hanya PANDUAN kamera dan pose, panel besar kanan bawah: Ibu dari belakang di pojok balkon, jet lewat di atasnya.
+3. manga/fase-2/2.1-tengah/halaman-puncak.png : hanya PANDUAN wajah, helm Gilang, dan rasa adegannya (dua tangan yang hampir bersentuhan).
+4. manga/novel/tata-letak/alap-gilang.png : bentuk jet ALAP.
+Jangan menjiplak, menempel, atau menyusun ulang potongan dari acuan 2 sampai 4. Gambar semuanya baru, dengan satu cahaya dan satu perspektif.
+
+PROMPT GAMBAR:
+"""
+An epic full-page illustration for a printed novel, in exactly the art of image 1: vintage screen-print poster, hand-inked, dry-brush and sprayed grain, limited inks (near-black plum, violet, deep sea green, burning amber, cream, a little dull red). One powerful light source, huge scale, weather you can feel. Everything belongs to one painting: one light, one perspective, one wind.
+
+THE MOMENT: night, a drowned city. A towering wave of glowing amber is about to close over an apartment block. In the last second a fighter jet comes so close to a small balcony that a mother and her son, the pilot, can almost touch hands. It is the last time they see each other. Tender and terrible at once.
+
+THE SHOT: camera very low in the corner of the balcony floor, wide lens, tilted horizon, looking up past the mother. She is in the lower left third, seen from behind, small under all this, up on her toes at the broken railing, whole body stretching toward him. The jet sweeps in from the right on a steep diagonal, enormous, rolled toward her so the open curve of the glass canopy faces her; nose and tail run out of the picture. Above and behind both, filling the upper half, the amber wave stands like a mountain, its crest breaking into spray, lit from inside. It is the light of the whole scene: it burns along the edges of the jet, her hair and her dress, and throws long shadows over the balcony floor.
+THE HEART: her reaching hand and his open palm against the inside of the glass, a hand's width apart, placed on the brightest part of the wave so both read as clear dark shapes with glowing edges. Everything else leads the eye there.
+
+MOVEMENT: a violent wind from the jet tears her dress, her hair and the white dish towel to one side; sparks and drops of amber, torn leaves of her red house plant, shards of window glass fly past the camera, the nearest ones big and dark. Heat haze, spray, smoke. Deep shadow masses against blazing light; large quiet areas, few outlines, shapes made by light and not by contour lines. Far towers fade into the glow, some already swallowed.
+
+WHO
+- The mother: slim woman of about sixty, greying dark hair in a low knot coming loose, short-sleeved dull red house dress with small pale flowers, sandals. We see her from behind, perhaps the line of her cheek.
+- Gilang, the pilot: about twenty, sitting upright and strapped in, head in a violet-white helmet with a wide red stripe, no visor over his eyes, leaning to the glass and looking down at her, moved, a small brave smile. Natural neck, shoulder, arm and hand.
+
+FEW FACTS THAT MUST BE RIGHT
+- The jet is the Alap of image 4: violet, straight body from nose to tail, two tail fins with yellow tips, square air intakes closed by straight parallel vent blades, never a fan. Worn paint, rivets, panel lines caught by the light.
+- People and jet in true scale: the canopy is a little longer than the mother is tall.
+- Two arms and two legs each, five fingers on a hand. No mirrors on the jet. No amber inside the cockpit.
+- The amber is thick glowing honey, not water foam and not fire.
+
+You are free to choose the exact poses, overlaps and details that make the strongest picture. AVOID: flat side view, evenly lit cut-out figures, thick comic outlines, a building as a plain grid of windows, a single cartoon curl of a wave, empty flat colour areas, text, border, panels.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu gambar, tanpa variasi. Letakkan di samping acuan 1. Ulangi SATU kali saja, dan hanya kalau rasanya lebih datar atau lebih kaku daripada acuan 1, atau ada fakta di atas yang salah. Kalau diulang, push kedua versinya: yang pertama dengan akhiran -versi-1.png.
+SIMPAN ke manga/novel/plat-03-balkon-v6.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.
