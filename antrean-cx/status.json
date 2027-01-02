@@ -332,6 +332,15 @@
       "selesai": "2027-01-02T15:12:06+07:00",
       "gambar_dibuat": 2,
       "catatan": "Dua PNG 1024x1536. Diulang sekali untuk sayap dan jari. Telapak Gilang dan Ibu tampak menyatu, sayap atas masih pendek. V3 tersimpan."
+    },
+    {
+      "id": "novel-cermin-b",
+      "jalan": "dab8805d78e20223",
+      "status": "dikerjakan",
+      "mulai": "2027-01-02T17:57:02+07:00",
+      "selesai": null,
+      "gambar_dibuat": null,
+      "catatan": ""
     }
   ]
 }
