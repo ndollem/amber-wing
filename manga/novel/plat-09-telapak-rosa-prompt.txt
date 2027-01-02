@@ -7,8 +7,7 @@ UKURAN: tegak 2:3, mutu tertinggi, ukuran asli TERBESAR yang bisa dibuat alatnya
 GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
 - manga/novel/cover-v3-retro.png : GAYA CETAK saja: lima tinta, butir kertas, tepi, cara menyederhanakan. Komposisinya TIDAK ditiru.
 - manga/novel/tata-letak/plat-09.png : TATA LETAK abu-abu dengan ukuran asli. MENGIKAT untuk sudut kamera, ukuran, letak, serta terang dan gelap. Rupa abu-abunya dan bonekanya TIDAK ditiru.
-- manga/desain/leyla-rosa.png : MAMA ROSA (perempuan bulat bertopi cokelat): badan, topi, dua kepang, selendang, baju hangat, rok. Di sini dari belakang, tanpa sendok kayu.
-- manga/desain/mateo-hana-solheim.png : MATEO (laki-laki bulat di kiri): badan dan seragam. Di sini ia TANPA topi dan tanpa tas.
+- manga/novel/acuan-gabungan/09-rosa-dan-mateo.png : dua orang dalam satu lembar. MAMA ROSA di KIRI (perempuan bulat bertopi cokelat, dengan tiga kepala di sebelahnya): badan, topi, dua kepang, selendang, baju hangat, rok. Di sini dari belakang, tanpa sendok kayu dan tanpa mangkuk. MATEO di KANAN (laki-laki bulat berkumis, dengan tiga kepala di sebelahnya): badan dan seragam. Di sini ia TANPA topi dan tanpa tas; rambutnya seperti dua kepala yang bawah.
 - manga/acuan/fase-3/skuadron.png : jet MATEO, yang paling kanan: gemuk, warna jingga kecokelatan.
 - manga/acuan/fase-3/rajawali.png : RAJAWALI, pesawat besar yang mereka tumpangi; di sini hanya bingkai pintunya yang kelihatan, warnanya cokelat tembaga.
 

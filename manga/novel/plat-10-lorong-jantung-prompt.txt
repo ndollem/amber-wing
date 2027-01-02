@@ -7,8 +7,7 @@ UKURAN: tegak 2:3, mutu tertinggi, ukuran asli TERBESAR yang bisa dibuat alatnya
 GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
 - manga/novel/cover-v3-retro.png : GAYA CETAK saja: lima tinta, butir kertas, tepi, cara menyederhanakan. Komposisinya TIDAK ditiru.
 - manga/novel/tata-letak/plat-10.png : TATA LETAK abu-abu dengan ukuran asli. MENGIKAT untuk sudut kamera, ukuran, letak, serta terang dan gelap. Rupa abu-abunya dan bonekanya TIDAK ditiru.
-- manga/acuan/fase-5/penjaga.png : PENJAGA. Gambar baris bawah: cara mereka mengangkat KEDUA tangan dengan telapak terbuka.
-- manga/acuan/laguna/sosok-kaca.png : PENJAGA: kaca bening dan cara berdiri yang agak membungkuk.
+- manga/novel/acuan-gabungan/penjaga.png : PENJAGA. Baris ATAS: kaca bening dan cara berdiri yang agak membungkuk. Baris BAWAH: bentuk tubuh utuh; DUA sosok paling KANAN menunjukkan cara mereka mengangkat KEDUA tangan dengan telapak terbuka. Laut dan dermaga di belakangnya TIDAK ditiru.
 - manga/acuan/fase-5/amber-wing.png : jet BAYU, Amber Wing, putih dengan tepi ungu. Terbang paling depan.
 - manga/acuan/fase-3/skuadron.png : tiga jet di belakangnya: krem (gambar pertama), biru tua bermesin dua di punggung (kedua), putih ramping (keempat). Yang jingga TIDAK ikut.
 

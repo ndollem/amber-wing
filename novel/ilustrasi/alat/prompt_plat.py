@@ -35,6 +35,7 @@ def tulis(nama, judul, acuan, scene, cek, spot=None, jets=True, bayu='tertutup',
     p = f'manga/novel/{nama}'
     if ukuran: acuan = [f'manga/novel/tata-letak/{nama[:7]}.png : TATA LETAK abu-abu dengan ukuran asli. MENGIKAT untuk sudut kamera, ukuran, letak, serta terang dan gelap. Rupa abu-abunya dan bonekanya TIDAK ditiru.'] + acuan
     a = '\n'.join(f'- {x}' for x in [f'{GAYA} : GAYA CETAK saja: lima tinta, butir kertas, tepi, cara menyederhanakan. Komposisinya TIDAK ditiru.'] + acuan)
+    assert len(acuan) <= 4, nama  # bersama sampul paling banyak lima acuan: batas CX. Gabungkan dengan acuan_gabung.py
     aturan = RULES + ('\n' + JETS + ('' if nama in JADI else UDARA) if jets else '') + ('\n' + NOEYES if bayu == 'tertutup' else '')
     if extra: aturan = extra + '\n\n' + aturan
     if ukuran: aturan = LAYOUT % ukuran + '\n\n' + aturan; cek = 'sudut kamera, kemiringan, dan perbandingan ukuran orang, mesin, dan bangunan sama dengan tata letaknya; tidak ada rupa boneka abu-abu; ' + cek

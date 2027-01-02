@@ -9,8 +9,7 @@ GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
 - manga/novel/tata-letak/plat-15.png : TATA LETAK abu-abu dengan ukuran asli. MENGIKAT untuk sudut kamera, ukuran, letak, serta terang dan gelap. Rupa abu-abunya dan bonekanya TIDAK ditiru.
 - manga/desain/pipit.png : PIPIT, pesawat BAYU: hidung ungu, dua kubah kaca, cat krem, tambalan, karat.
 - manga/acuan/fase-6/cole-orbit.png : jet COLE: biru, mesin di punggung, dua tabung putih tambahan, lambang kepala banteng di sisi.
-- manga/desain/fase-6-ibu.png : hanya WAJAH BAYU tanpa kacamata (tiga kepala laki-laki di tengah).
-- manga/desain/fase-5.png : COLE dengan topi rajut (tiga kepala di kanan).
+- manga/novel/acuan-gabungan/15-wajah-bayu-dan-cole.png : dua orang dalam satu lembar. WAJAH BAYU tanpa kacamata di KIRI (tiga kepala). COLE dengan topi rajut di KANAN (tiga kepala).
 
 PROMPT GAMBAR:
 """

@@ -121,8 +121,7 @@ No ring, no explosion, no missile, no second pilot.""",
 
 tulis('plat-06-jalan-layang', 'BAB 11. Bayu berteriak kepada kota yang tidur. Togar duduk di sebelahnya.', [
  'manga/desain/bayu.png : BAYU dari belakang: topi, seragam, ban lengan, sepatu.',
- 'manga/desain/togar.png : TOGAR: badan sangat besar, rambut pendek keriting, seragam.',
- 'manga/desain/gilang.png : hanya TOPI merah tuanya; di sini topi itu dipakai Togar, terbalik, dan kekecilan.',
+ 'manga/novel/acuan-gabungan/06-togar-dan-topi.png : dua orang dalam satu lembar. TOGAR: dua badan utuh di kiri dan dua kepala di kanan ATAS: badan sangat besar, rambut pendek keriting, seragam. Dua kepala di kanan BAWAH orang lain (Gilang): dari situ HANYA TOPI merah tuanya yang dipakai; di gambar ini topi itu dikenakan Togar, terbalik, dan kekecilan.',
  'manga/acuan/damar-dari-game.png : DAMAR: kota malam yang terendam lapisan keemasan. Hanya sifat bendanya; di gambar ini ia diam dan halus.'],
 """THE SCENE: a whole capital city sleeps inside clear amber, silent, glowing from within as far as the eye can see. At its edge, at the torn end of a flyover, two friends have come as close as anybody can. One of them stands up, feels foolish, and shouts an answer to somebody who cannot answer. Small people, endless city.
 
@@ -180,8 +179,7 @@ No ring, no shots, no smoke, no other aeroplanes, no scratches in the salt.""",
  ukuran='both pilots are about 1.75 m tall; from one canopy to the other it is about 1 m, from head to head 2 m; each canopy is 1.2 m wide; the jets are about 20 m long, so only a small part of each fits into the picture.')
 
 tulis('plat-09-telapak-rosa', 'BAB 24. Mama Rosa di pintu pesawat, telapaknya terangkat ke arah anaknya yang berlari.', [
- 'manga/desain/leyla-rosa.png : MAMA ROSA (perempuan bulat bertopi cokelat): badan, topi, dua kepang, selendang, baju hangat, rok. Di sini dari belakang, tanpa sendok kayu.',
- 'manga/desain/mateo-hana-solheim.png : MATEO (laki-laki bulat di kiri): badan dan seragam. Di sini ia TANPA topi dan tanpa tas.',
+ 'manga/novel/acuan-gabungan/09-rosa-dan-mateo.png : dua orang dalam satu lembar. MAMA ROSA di KIRI (perempuan bulat bertopi cokelat, dengan tiga kepala di sebelahnya): badan, topi, dua kepang, selendang, baju hangat, rok. Di sini dari belakang, tanpa sendok kayu dan tanpa mangkuk. MATEO di KANAN (laki-laki bulat berkumis, dengan tiga kepala di sebelahnya): badan dan seragam. Di sini ia TANPA topi dan tanpa tas; rambutnya seperti dua kepala yang bawah.',
  'manga/acuan/fase-3/skuadron.png : jet MATEO, yang paling kanan: gemuk, warna jingga kecokelatan.',
  'manga/acuan/fase-3/rajawali.png : RAJAWALI, pesawat besar yang mereka tumpangi; di sini hanya bingkai pintunya yang kelihatan, warnanya cokelat tembaga.'],
 """THE SCENE: a mountain valley in the Andes, golden afternoon, six minutes left. The old bomber is full of people and ready to go. Eleven children are still up in the little school on the ridge. Mateo runs back for them, limping a little. In the door of the aeroplane stands his mother. She does not call him. She lifts one open hand toward his running back, and leaves it there.
@@ -200,8 +198,7 @@ Nobody else is in the picture: no soldiers, no explosion, no enemy ships, no tea
  ukuran='Mama Rosa is 1.52 m tall, Mateo 1.72 m; the door is 1.9 m wide and its sill is 3 m above the grass; Mateo is 12 m away, his jet is 11 m long and stands 27 m away.')
 
 tulis('plat-10-lorong-jantung', 'BAB 28. Empat jet melewati ratusan Penjaga yang membuka telapak.', [
- 'manga/acuan/fase-5/penjaga.png : PENJAGA. Gambar baris bawah: cara mereka mengangkat KEDUA tangan dengan telapak terbuka.',
- 'manga/acuan/laguna/sosok-kaca.png : PENJAGA: kaca bening dan cara berdiri yang agak membungkuk.',
+ 'manga/novel/acuan-gabungan/penjaga.png : PENJAGA. Baris ATAS: kaca bening dan cara berdiri yang agak membungkuk. Baris BAWAH: bentuk tubuh utuh; DUA sosok paling KANAN menunjukkan cara mereka mengangkat KEDUA tangan dengan telapak terbuka. Laut dan dermaga di belakangnya TIDAK ditiru.',
  'manga/acuan/fase-5/amber-wing.png : jet BAYU, Amber Wing, putih dengan tepi ungu. Terbang paling depan.',
  'manga/acuan/fase-3/skuadron.png : tiga jet di belakangnya: krem (gambar pertama), biru tua bermesin dua di punggung (kedua), putih ramping (keempat). Yang jingga TIDAK ikut.'],
 """THE SCENE: four small fighter jets have broken into the heart of the enemy ship, fingers on the triggers, and nobody shoots. The corridor is as high as a mountain and as quiet as a hospital at night. On long ledges stand hundreds of tall glass figures, and as the jets pass they lift their open hands. It looks like a prayer. The biggest and most solemn picture in the book.
@@ -222,13 +219,9 @@ No ring, no sun, no other ships, no humans.""",
  ukuran='the corridor is 620 m high, 180 m wide and 3 km long; a guardian is 3.5 m tall; a jet is 16 to 20 m long, so the jets are far bigger than the guardians and both are tiny against the walls; the first jet is 60 m away from us, the last 260 m.')
 
 tulis('plat-11-satu-lampu', 'BAB 30. Marsekal di lantai dengan kepala anaknya di pangkuan, di bawah satu lampu.', [
- 'manga/desain/wulan-marsekal.png : MARSEKAL (laki-laki tua di kanan): badan, seragam, medali. Di sini TANPA topi dan tanpa tongkat.',
- 'manga/desain/fase-6-raka.png : RAKA: rambut panjang, baju seperti kaca gelap, helm emas bulat, dan syal merah yang dua sobekannya sudah diikat menjadi satu (gambar paling bawah).',
- 'manga/desain/fase-5.png : BAYU: hanya SERAGAM barunya yang bergaris putih. Topi putihnya TIDAK dipakai.',
- 'manga/desain/bayu.png : TOPI kulit lama Bayu; ini yang dipakai.',
- 'manga/desain/zainab-cole.png : COLE (laki-laki di kanan), di sini tanpa baret.',
- 'manga/desain/mateo-hana-solheim.png : HANA (perempuan berambut hitam pendek).',
- 'manga/desain/sekar.png : SEKAR dari belakang dan samping: kuncir, celemek, sepatu.'],
+ 'manga/novel/acuan-gabungan/11-marsekal-dan-raka.png : dua orang dalam satu lembar. MARSEKAL di KIRI (laki-laki tua berseragam): badan, wajah, seragam, medali. Di sini TANPA topi dan tanpa tongkat. RAKA di KANAN: rambut panjang, baju seperti kaca gelap, helm emas bulat. Di ujung KANAN ATAS syal merahnya: dua sobekan yang sudah diikat menjadi satu.',
+ 'manga/novel/acuan-gabungan/11-bayu-dan-cole.png : dua orang dalam satu lembar. BAYU di KIRI, dari depan, serong, dan belakang: kepala dengan TOPI kulit lamanya dan kacamata bulat (baris atas) dipasang di atas SERAGAM barunya yang bergaris putih (baris bawah). COLE di KANAN (laki-laki berambut cokelat): di sini tanpa baret.',
+ 'manga/novel/acuan-gabungan/11-hana-dan-sekar.png : dua orang dalam satu lembar. HANA di KIRI (rambut hitam pendek), dengan tiga kepala di sebelahnya. SEKAR di KANAN (kuncir besar, kacamata bulat): dua badan utuh dan empat kepala: kuncir, celemek, sepatu.'],
 """THE SCENE: deep night in the lowest hold of a big ship. Above, a thousand people were celebrating. Here one single lamp burns. An old marshal sits on the wet floor and holds the head of his son in his lap, and now and then he straightens his son's hair, which has grown too long. His son sleeps. Nobody speaks. Everybody who is there has fallen silent in his own way. Stillness, love, and very much darkness. Nothing cruel: NO blood, NO wound, nothing broken on any body.
 
 CAMERA: high above, near the ceiling, looking steeply DOWN at the floor. In the top middle, close to us, hangs the one lamp, a simple round metal shade with a short hanging chain; below it its round pool of light lies on the floor, cream in the middle, then amber, then a step of violet. Everything outside is near-black plum. The camera is slightly tilted. The circle of light is the picture, one clear bright oval almost from edge to edge; above and below it is only darkness.
@@ -276,8 +269,7 @@ No divers, no guardians, no skeletons, nobody in pain, no ring.""",
  ukuran='the ship is 62 m long and 11 m wide, its deckhouse 6 m high, its masts 9 m above the roof; a person is 1.3 to 1.75 m tall; the submarine is about 4 m long and hangs 14 m away from us.')
 
 tulis('plat-13-dua-lingkaran', 'BAB 34. Penjaga meniru lingkaran yang digambar Bayu di salju.', [
- 'manga/acuan/laguna/sosok-kaca.png : PENJAGA: tubuh kaca, cahaya di dada, dan cara ia membungkuk (gambar ketiga).',
- 'manga/acuan/fase-5/penjaga.png : PENJAGA: kepala tanpa wajah dan jari-jarinya.',
+ 'manga/novel/acuan-gabungan/penjaga.png : PENJAGA. Baris ATAS: tubuh kaca, cahaya di dada, dan cara ia membungkuk (gambar ketiga, yang paling lebar). Baris BAWAH: kepala tanpa wajah dan jari-jarinya. Laut dan dermaga di belakangnya TIDAK ditiru.',
  'manga/desain/bayu.png : BAYU: topi, kacamata, seragam, ban lengan, sepatu.',
  'manga/desain/fase-5.png : COLE dengan topi rajut (tiga kepala di kanan). Topi dan baju putih Bayu di lembar itu TIDAK dipakai.'],
 """THE SCENE: a lonely mountain crossroads in the snow, early morning. Somebody from another world copies, like a child its first letter, the circle that a young man has just scratched into the snow. Fifty villagers hold their breath. Gentle, a little funny, and very big at the same time.
@@ -300,9 +292,8 @@ No ships, no aeroplanes, no weapons raised.""",
  ukuran="Bayu is 1.72 m tall; the guardian is 3.5 m tall when it stands, now bent down to about 2 m; Bayu's circle is 1.5 m wide, the other one 1.85 m; the villagers stand 15 m behind them.")
 
 tulis('plat-14-ibu', 'BAB 37 (akhir cerita yang pertama). Ibu turun dari bangkai kapal, dan Bayu berdiri di depannya.', [
- 'manga/desain/fase-6-ibu.png : IBU (kiri): wajah, kebaya; dan WAJAH BAYU tanpa kacamata (tiga kepala laki-laki di tengah). Di sini Ibu TANPA kerudung, rambutnya terlepas dan basah, dan kainnya POLOS, bukan batik.',
+ 'manga/novel/acuan-gabungan/14-ibu-dan-wajah-bayu.png : dua orang dalam satu lembar. IBU di KIRI (satu badan utuh dan empat kepala): wajah dan kebaya. Di sini Ibu TANPA kerudung, rambutnya terlepas dan basah, dan kainnya POLOS, bukan batik. WAJAH BAYU tanpa kacamata dan tanpa topi di KANAN (tiga kepala laki-laki dan satu potongan miring di ujung kanan atas): hanya wajah dan rambutnya.',
  'manga/desain/bayu.png : BAYU: tubuh, seragam, ban lengan, sepatu, dan topi yang di sini ia pegang.',
- 'manga/fase-6/6.5-akhir-siap/halaman-hijau.png : hanya wajah dan rambut BAYU tanpa topi. Susunan panelnya tidak dipakai.',
  'manga/acuan/fase-6/teratai.png : KAPAL TERATAI; di sini terdampar miring di pasir, lebih tua, penuh karat dan lumut.'],
 """THE SCENE: the first morning. A beach at low tide, a green forest, a soft sky, and an old steamer that lies on the wet sand as if somebody had put it down carefully while everybody slept. A young mother has just climbed down. Since last night, as she thinks, she has been holding her six-year-old son in her arms, and her arms are empty. In front of her stands a young man who is a head taller than she is. She does not know yet. He does.
 
@@ -323,8 +314,7 @@ No aeroplane, no guardian, no ring, no photograph.""",
 tulis('plat-15-tiga-ketukan', 'BAB 38 (akhir cerita yang kedua). Dua kokpit tua bersentuhan di puncak langit, dan satu kepalan mengetuk kaca.', [
  'manga/desain/pipit.png : PIPIT, pesawat BAYU: hidung ungu, dua kubah kaca, cat krem, tambalan, karat.',
  'manga/acuan/fase-6/cole-orbit.png : jet COLE: biru, mesin di punggung, dua tabung putih tambahan, lambang kepala banteng di sisi.',
- 'manga/desain/fase-6-ibu.png : hanya WAJAH BAYU tanpa kacamata (tiga kepala laki-laki di tengah).',
- 'manga/desain/fase-5.png : COLE dengan topi rajut (tiga kepala di kanan).'],
+ 'manga/novel/acuan-gabungan/15-wajah-bayu-dan-cole.png : dua orang dalam satu lembar. WAJAH BAYU tanpa kacamata di KIRI (tiga kepala). COLE dengan topi rajut di KANAN (tiga kepala).'],
 """THE SCENE: the top of the sky, above the air. Two old aeroplanes that were never built for this place have drifted together until their canopies touch. Cole had gone alone, for good. And now somebody knocks on his window. Three times. Endless black, a harsh white sun, the earth below, and two friends who laugh and cry without a sound.
 
 CAMERA: in the empty space directly in front of the two canopies, between the two noses, very close, slightly above them, tilted. There is no up and down here: the two aeroplanes lean against each other like two hands that are put together, each tilted by half a right angle, canopy against canopy, their noses pointing toward us, past us on both sides, and out of the picture. Wings and tails disappear in the dark behind.
