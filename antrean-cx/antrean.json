@@ -1,5 +1,5 @@
 {
-  "jeda": true,
+  "jeda": false,
   "berlaku_sampai": "2027-01-31",
   "batas": {
     "pekerjaan_per_jalan": 1,
@@ -324,7 +324,7 @@
       "id": "novel-gambar-2",
       "status": "siap",
       "branch": "claude/antrean-cx-lersdx",
-      "commit": "a604714e0aeda0268065e86629ca3b36d6e6e733",
+      "commit": "1c4285c5d2d846be1d8dbf32d2ecaa293a1e0e45",
       "baca": ["manga/novel/plat-04-laguna-prompt.txt", "manga/novel/plat-05-spion-prompt.txt", "manga/novel/plat-06-jalan-layang-prompt.txt", "manga/novel/plat-07-lumbung-prompt.txt"],
       "hasil": ["manga/novel/plat-04-laguna.png", "manga/novel/plat-05-spion.png", "manga/novel/plat-06-jalan-layang.png", "manga/novel/plat-07-lumbung.png"],
       "jumlah_gambar": 4
@@ -333,7 +333,7 @@
       "id": "novel-gambar-3",
       "status": "siap",
       "branch": "claude/antrean-cx-lersdx",
-      "commit": "a604714e0aeda0268065e86629ca3b36d6e6e733",
+      "commit": "1c4285c5d2d846be1d8dbf32d2ecaa293a1e0e45",
       "baca": ["manga/novel/plat-08-cermin-prompt.txt", "manga/novel/plat-09-telapak-rosa-prompt.txt", "manga/novel/plat-10-lorong-jantung-prompt.txt", "manga/novel/plat-11-satu-lampu-prompt.txt"],
       "hasil": ["manga/novel/plat-08-cermin.png", "manga/novel/plat-09-telapak-rosa.png", "manga/novel/plat-10-lorong-jantung.png", "manga/novel/plat-11-satu-lampu.png"],
       "jumlah_gambar": 4
@@ -342,7 +342,7 @@
       "id": "novel-gambar-4",
       "status": "siap",
       "branch": "claude/antrean-cx-lersdx",
-      "commit": "a604714e0aeda0268065e86629ca3b36d6e6e733",
+      "commit": "1c4285c5d2d846be1d8dbf32d2ecaa293a1e0e45",
       "baca": ["manga/novel/plat-12-geladak-teratai-prompt.txt", "manga/novel/plat-13-dua-lingkaran-prompt.txt", "manga/novel/plat-14-ibu-prompt.txt", "manga/novel/plat-15-tiga-ketukan-prompt.txt"],
       "hasil": ["manga/novel/plat-12-geladak-teratai.png", "manga/novel/plat-13-dua-lingkaran.png", "manga/novel/plat-14-ibu.png", "manga/novel/plat-15-tiga-ketukan.png"],
       "jumlah_gambar": 4
