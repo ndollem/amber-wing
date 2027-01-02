@@ -377,6 +377,15 @@
       "selesai": "2027-01-02T20:14:42+07:00",
       "gambar_dibuat": 2,
       "catatan": "Dua PNG 1024x1536. Satu kali ulang untuk menyelaraskan arah kepala Bayu dengan posisi jet Raka."
+    },
+    {
+      "id": "novel-cermin-3",
+      "jalan": "8530c0bb88a161b8",
+      "status": "dikerjakan",
+      "mulai": "2027-01-02T21:01:05+07:00",
+      "selesai": null,
+      "gambar_dibuat": null,
+      "catatan": ""
     }
   ]
 }
