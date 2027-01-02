@@ -386,6 +386,15 @@
       "selesai": "2027-01-02T21:05:17+07:00",
       "gambar_dibuat": 2,
       "catatan": "Dua PNG 1024x1536. Satu kali ulang agar jari pilot mengarah turun ke Bayu."
+    },
+    {
+      "id": "novel-ketukan-2",
+      "jalan": "2a208fb60cb990f8",
+      "status": "dikerjakan",
+      "mulai": "2027-01-02T21:08:31+07:00",
+      "selesai": null,
+      "gambar_dibuat": null,
+      "catatan": ""
     }
   ]
 }
