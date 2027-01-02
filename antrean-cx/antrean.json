@@ -349,12 +349,21 @@
     },
     {
       "id": "novel-gambar-4",
-      "status": "siap",
+      "status": "ditutup",
       "branch": "claude/antrean-cx-lersdx",
       "commit": "1c4285c5d2d846be1d8dbf32d2ecaa293a1e0e45",
       "baca": ["manga/novel/plat-12-geladak-teratai-prompt.txt", "manga/novel/plat-13-dua-lingkaran-prompt.txt", "manga/novel/plat-14-ibu-prompt.txt", "manga/novel/plat-15-tiga-ketukan-prompt.txt"],
       "hasil": ["manga/novel/plat-12-geladak-teratai.png", "manga/novel/plat-13-dua-lingkaran.png", "manga/novel/plat-14-ibu.png", "manga/novel/plat-15-tiga-ketukan.png"],
       "jumlah_gambar": 4
+    },
+    {
+      "id": "novel-gambar-4b",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "1c4285c5d2d846be1d8dbf32d2ecaa293a1e0e45",
+      "baca": ["manga/novel/plat-12-geladak-teratai-prompt.txt", "manga/novel/plat-13-dua-lingkaran-prompt.txt", "manga/novel/plat-14-ibu-prompt.txt"],
+      "hasil": ["manga/novel/plat-12-geladak-teratai.png", "manga/novel/plat-13-dua-lingkaran.png", "manga/novel/plat-14-ibu.png"],
+      "jumlah_gambar": 3
     }
   ]
 }

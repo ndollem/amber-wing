@@ -5,6 +5,7 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Antrean gambar CX
+- Gambar 15 novel (tiga ketukan) ditarik dari antrean dengan alasan yang sama seperti gambar 8. `novel-gambar-4` ditutup dan gambar 12 sampai 14 pindah ke `novel-gambar-4b`.
 - Gambar 8 novel (Cermin) ditarik dari antrean sebelum dikerjakan, karena proporsi orang di kokpitnya dirancang ulang. `novel-gambar-3` ditutup dan gambar 9 sampai 11 pindah ke `novel-gambar-3b`.
 - Enam gambar novel yang berisi jet mendapat aturan baru: badan jet lurus dari hidung sampai knalpot, karena di gambar balkon badannya tampak melengkung.
 - Tujuh gambar novel yang memakai enam sampai sembilan acuan kini memakai lima, batas yang dicatat CX. Acuan tokohnya digabung di `manga/novel/acuan-gabungan/`.
