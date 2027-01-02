@@ -403,6 +403,15 @@
       "baca": ["manga/novel/plat-03-balkon-v5-prompt.txt"],
       "hasil": ["manga/novel/plat-03-balkon-v5.png"],
       "jumlah_gambar": 1
+    },
+    {
+      "id": "novel-balkon-6",
+      "status": "siap",
+      "branch": "claude/antrean-cx-lersdx",
+      "commit": "625bc9e3d39cfdd740dfefd6ee1d1d7bbc4a6d53",
+      "baca": ["manga/novel/plat-03-balkon-v6-prompt.txt"],
+      "hasil": ["manga/novel/plat-03-balkon-v6.png"],
+      "jumlah_gambar": 1
     }
   ]
 }
