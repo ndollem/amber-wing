@@ -1,5 +1,5 @@
 // Buat versi lebih padat dari bahan cutscene, untuk dinilai: node tools/padatkan.mjs <utuh|setia|halus|padat> [1.5-tutup ...]
-// Membaca public/manga dan menulis ke padat/<versi>/manga, folder terpisah yang tidak ikut ke git. Bahan aslinya tidak pernah disentuh.
+// Membaca public/manga (atau --asal <folder>) dan menulis ke padat/<versi>/manga (atau --ke <folder>), folder terpisah yang tidak ikut ke git. Bahan aslinya tidak pernah disentuh.
 //   utuh  : tetap tanpa kehilangan. Yang dibuang hanya warna di area yang sepenuhnya tembus pandang, yang diabaikan mesin gambarnya
 //   setia : tiap warna berubah paling banyak 2 dari 255
 //   halus : mutu 97. Warna garis tipis ikut berubah, karena warnanya disimpan pada separuh ukuran
@@ -11,7 +11,7 @@ import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFi
 import { dirname, join, relative } from 'node:path'
 import sharp from 'sharp'
 const CARA = { utuh: { lossless: true, effort: 6 }, setia: { nearLossless: true, quality: 60, effort: 6 }, halus: { quality: 97, alphaQuality: 100, smartSubsample: true, effort: 6 }, padat: { quality: 92, alphaQuality: 100, smartSubsample: true, effort: 6 } }
-const [versi, ...hanya] = process.argv.slice(2), root = new URL('..', import.meta.url).pathname, asal = join(root, 'public'), ke = join(root, 'padat', versi)
+const opsi = n => { const i = process.argv.indexOf(`--${n}`); return i < 0 ? undefined : process.argv.splice(i, 2)[1] }, root = new URL('..', import.meta.url).pathname, asal = join(root, opsi('asal') ?? 'public'), tuju = opsi('ke'), [versi, ...hanya] = process.argv.slice(2), ke = tuju ? join(root, tuju) : join(root, 'padat', versi)
 if (!CARA[versi]) throw new Error(`versi: ${Object.keys(CARA).join(', ')}`)
 sharp.concurrency(1); rmSync(ke, { recursive: true, force: true })
 const baca = f => JSON.parse(readFileSync(join(asal, f))), tulis = (f, isi) => { mkdirSync(dirname(join(ke, f)), { recursive: true }); writeFileSync(join(ke, f), isi) }, mb = n => (n / 1e6).toFixed(1).padStart(6)

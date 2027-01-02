@@ -1,12 +1,12 @@
 // Mainkan situs dari layar judul sampai akhir Fase 6 dalam satu kali jalan: NODE_PATH=$(npm root -g) node tools/uji-situs.cjs <folder> [misi awal] [misi terakhir]
-// FRONT=airterjun memilih front lain di 5.2. Pilot uji menerbangkan misinya, adegan dilewati sesudah terbukti terputar. Diperiksa: semua adegan di daftar-cutscene.json terputar (bukan teks), semua misi tamat, tidak ada berkas yang hilang.
+// PILOT=roll berakhir di "Penjaga", tanpa itu "Siap". FRONT=airterjun memilih front lain di 5.2. Pilot uji menerbangkan misinya, adegan dilewati sesudah terbukti terputar. Diperiksa: semua adegan di daftar-cutscene.json terputar (bukan teks), semua misi tamat, tidak ada berkas yang hilang.
 process.env.AW_DIST ??= 'dist-situs'
 const { chromium, devices } = require('playwright'), fs = require('fs'), [, , out, awal, akhir = '6.5'] = process.argv, salah = [], t0 = Date.now(), jam = () => `${Math.round((Date.now() - t0) / 1000)} dtk`.padStart(9)
 const daftar = Object.keys(JSON.parse(fs.readFileSync(`${process.env.AW_DIST}/manga/daftar-cutscene.json`)).cutscene)
 ;(async () => {
   const srv = await require('./serve.cjs')(), b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] }), p = await b.newPage({ ...devices['Pixel 7 landscape'], deviceScaleFactor: 1, locale: 'id-ID' })
   p.on('pageerror', e => salah.push(e.message)); p.on('response', r => { if (r.status() >= 400 && !/favicon/.test(r.url())) salah.push('hilang ' + r.url()) }); p.setDefaultTimeout(8000)
-  await p.goto(`${srv.url}?pilot=rapi&cepat=5&front=${process.env.FRONT ?? 'tembok'}${awal ? `&misi=${awal}` : ''}`); if (!awal) { await p.waitForSelector('#to-story'); await p.screenshot({ path: `${out}/situs-judul.png` }); await p.tap('#to-story') }
+  await p.goto(`${srv.url}?pilot=${process.env.PILOT ?? 'rapi'}&cepat=5&front=${process.env.FRONT ?? 'tembok'}${awal ? `&misi=${awal}` : ''}`); if (!awal) { await p.waitForSelector('#to-story'); await p.screenshot({ path: `${out}/situs-judul.png` }); await p.tap('#to-story') }
   const diputar = new Map(), misi = () => p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('amber-wing.cerita') ?? '{"m":{}}').m)), tap = s => p.locator(s).first().tap({ timeout: 2500 }).catch(() => {})
   let n = 0, jejak = '', sejak = Date.now(), lama = 0
   for (;;) {
@@ -23,6 +23,6 @@ const daftar = Object.keys(JSON.parse(fs.readFileSync(`${process.env.AW_DIST}/ma
     if (Date.now() - sejak > 240000) { salah.push(`macet ${JSON.stringify(s)}`); await p.screenshot({ path: `${out}/situs-macet.png` }); break }
     await p.waitForTimeout(300)
   }
-  const m = await misi(), semua = daftar.filter(id => (!awal || id >= awal) && id.slice(0, 3) <= akhir && id !== (process.env.FRONT === 'airterjun' ? '5.2-tutup-tembok' : '5.2-tutup-terjun')), kurang = semua.filter(id => !diputar.get(id)); if (kurang.length) salah.push('tidak pernah terputar: ' + kurang.join(', '))
+  const m = await misi(), semua = daftar.filter(id => (!awal || id >= awal) && id.slice(0, 3) <= akhir && id !== (process.env.FRONT === 'airterjun' ? '5.2-tutup-tembok' : '5.2-tutup-terjun') && id !== (process.env.PILOT === 'roll' ? '6.5-siap' : '6.5-penjaga')), kurang = semua.filter(id => !diputar.get(id)); if (kurang.length) salah.push('tidak pernah terputar: ' + kurang.join(', '))
   console.log(jam(), 'misi tamat:', m.length, m.join(' ')); console.log(`adegan bergerak ${semua.length - kurang.length} dari ${semua.length}; teks: ${[...diputar].filter(x => !x[1]).map(x => x[0]).join(', ')}`); console.log('galat:', salah); await b.close(); srv.close(); process.exit(salah.length ? 1 : 0)
 })()

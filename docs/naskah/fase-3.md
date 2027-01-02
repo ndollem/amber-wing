@@ -423,6 +423,7 @@ Cole duduk di lantai di depan pintu itu. Ia menaruh satu kaleng di samping sepat
 
 **Mengajarkan:** pengeboman presisi dari kamera atas. **Pesawat:** Rajawali, pengebom berat. **Tempat:** Kano, badai pasir harmattan, siang yang gelap seperti senja.
 **Target resmi:** bakar enam ladang damar sebelum menyebar ke kota sebelah.
+**Lawan:** kapal Kolektor sudah ada di atas Kano sebelum skuadron tiba. Sesudah topan di Jepang, ini kedua kalinya musuh menunggu mereka. Cole baru menyadarinya di 4.2.
 **Pilihan tersembunyi:** pemain boleh sengaja meleset atau tidak menjatuhkan bom. Tidak ada tulisan yang memberitahu. Misi tetap selesai, dan permainan mengingatnya sampai 6.2.
 **Gagal:** hanya kalau ditembak jatuh. **Bintang:** tidak ada. Layar hasil misi ini sengaja tanpa bintang.
 **Petunjuk wajib:** di layar hasil, sektor Hana tertulis "bersih 100%", tetapi di peta sektor itu masih keemasan.

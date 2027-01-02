@@ -46,7 +46,7 @@ export function load(host: MissionHost): MissionStage | null {
     pembom: () => msg(t('m61.pembom'), false, 5), pancing: () => { msg(t('m61.pancing'), true, 1.6); beep(520, 0.2, 0.045, 780) },
     bom: () => beep(640, 1.2, 0.03, 210), selam: n => { fx.water(SEKAR.x, SEKAR.z); boom('water', [SEKAR.x, 0, SEKAR.z]); rig.shake = 0.7; buzz([120, 50, 160]); if (n > 0) msg(t('m61.bom'), false, 2) },
     tembak: pertama => { launch(); beep(520, 0.28, 0.05, 260); if (pertama) msg(t('m61.roll'), false, 4) }, lolos: () => { P.lolos(); sudahRoll = true }, salah: s => msg(t(s === 'early' ? 'say.early' : 'say.late'), false, 1), kena: () => { hurtSound(); fx.kill(run.f.pos); rig.shake = 1; buzz([120, 50, 160]); msg(t('m6.kena'), false, 1.4) },
-    gelombang: n => { if (n === 2) say(['6.1-07', '6.1-08']); beep(392, 0.25, 0.05, 523) },
+    gelombang: n => { if (n === 2 && !host.scene.manga('6.1-tengah')) say(['6.1-07', '6.1-08']); beep(392, 0.25, 0.05, 523) },
     tenang: () => { P.diam(true); if (P.beku) say(['6.1-09', '6.1-10', '6.1-11', '6.1-12', '6.1-13']); else dasar = 1.6 },
     komando: () => { P.diam(false); msg(t('m61.komando'), false, 4); beep(196, 0.9, 0.06, 262) }, titik: n => { rig.shake = 0.4; if (n < 3) msg(t('m61.titik', { n }), true, 1.6); P.letusan(run.komando!.pos) },
     besar: () => { msg(t('m61.besar'), true, 3.4); P.kilat(0.5); P.film(5, 1, k => sudut(2.3 + k * 0.7, 190 + 60 * k, 22 + 34 * k)) }, selesai: () => P.menang([true, run.hilang === 0, run.bocor === 0], 4.2),

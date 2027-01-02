@@ -34,7 +34,7 @@ export function load(host: MissionHost): MissionStage | null {
     ruas: n => { msg(t(n === 2 ? `m64.r2${siapa}` as Key : `m64.r${n}` as Key), n === 4, 4); beep(392, 0.3, 0.05, 523); if (n === 2) say([siapa === 'togar' ? '6.4-06' : '6.4-07'], true); if (n === 3) say(['6.4-08', '6.4-09']) },
     buka: d => { launch(); setTimeout(() => { if (host.signal.aborted) return; fx.kill(p.set(MULAI.x + d.lat, d.y, MULAI.z - d.s)); rig.shake = Math.max(rig.shake, 0.4) }, 160) }, dinding: () => { /* angin lubangnya */ if (!rig.shake) { flyby(); rig.shake = 0.3 } },
     isi: k => beep(440 + 330 * k, 0.12, 0.04), penuh: () => { msg(t('m64.penuh'), true, 2.6); beep(784, 0.3, 0.05, 1175) }, siap: () => { msg(t('m64.lontar'), true, 6); beep(1320, 0.12, 0.05) },
-    lontar: () => { launch(); P.kilat(0.4); msg('', false, 0); say(['6.4-10'], true); P.diam(true) }, selesai: () => P.menang([true, run.time <= run.tune.waktu, run.ulang === 0], 10.5),
+    lontar: () => { launch(); P.kilat(0.4); msg('', false, 0); if (!host.scene.manga('6.4-tutup')) say(['6.4-10'], true); P.diam(true) }, selesai: () => P.menang([true, run.time <= run.tune.waktu, run.ulang === 0], host.scene.manga('6.4-tutup') ? 7 : 10.5),
     gagal: () => { fx.kill(run.f.pos); rig.shake = 1; buzz([150, 50, 220]); msg('', false, 0); P.gagal('m64.kena', run.checkpoint ? (`m64.a${run.checkpoint}` as Key) : undefined, 1.5) },
   }
   return P.pasang({

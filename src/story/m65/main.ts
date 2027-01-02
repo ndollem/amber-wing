@@ -45,10 +45,10 @@ export function load(host: MissionHost): MissionStage | null {
       gerbang: n => { gerbang.show(n + 1); beep(660 + n * 40, 0.5, 0.025, 662 + n * 40); buzz(12); host.part(n >= 6 ? 2 : 1); if (n === 0) rig!.say(['6.5-09']); if (n === 2) rig!.say(['6.5-10']); if (n === 5) rig!.say(['6.5-11']) },
       mati: () => { radio.clear(); rig!.cough(); rig!.msg('', false, 0); for (let i = 0; i < 4; i++) beep(170 - i * 22, 0.14, 0.05, 80, undefined); sunyi(true); mesin(false); jatuh.copy(e.f.pos); jatuh.y -= 4; vy = -4; kena = 0; akhir.benih.visible = true },
       luncur: () => { beep(1318, 0.42, 0.06, 1330); setTimeout(() => { if (!signal.aborted) beep(1760, 0.75, 0.06, 1740) }, 520); rig!.snap() },
-      cincin: () => { radio.clear(); sunyi(true); host.scene.warm('6.5-siap', true); host.scene.warm('6.5-penjaga', true) },
+      cincin: () => { radio.clear(); sunyi(true); host.scene.warm('6.5-siap'); host.scene.warm('6.5-penjaga') },
       hampir: () => rig!.say(['6.5-12'], true), hijau: () => buzz(20),
       roll: tepat => { if (tepat) buzz([30, 40, 90]) },
-      siap: () => { selesai = 0.001 }, penjaga: () => { selesai = 0.001 },
+      siap: () => { selesai = 0.001; host.scene.warm('6.5-siap', true) }, penjaga: () => { selesai = 0.001; host.scene.warm('6.5-penjaga', true) },
     }
   }
   /** cincinnya sudah menjawab: layar menjadi amber (atau cahayanya lewat), lalu cutscene akhirnya, kredit, dan layar hasil */

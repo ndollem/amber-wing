@@ -89,6 +89,14 @@
 @media (max-height: 340px) { .ms-sheet { gap: 5px } #ms-screen .ms-card { min-height: 118px } .cs-box p { font-size: 17px } }
 @media (prefers-reduced-motion: reduce) { .cs-box, #ms-screen.done .ms-goals p { animation: none } }
 
+/* cutscene berhenti menunggu pemain (henti.ts) */
+.mode-cerita .mg-tanya { position: absolute; left: 50%; bottom: max(26px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 3; min-width: 220px; min-height: 64px; padding: 8px 26px; font-size: 24px; font-weight: 700; background: #2fae6a; color: #fff; animation: cs-in .5s both }
+.mode-cerita .mg-tanya.siap { background: #ffb03a; color: #1c1e39; border-color: #fff0c8 }
+.cs-root:has(.mg-tanya) .mg-text { visibility: hidden }
+.mg-hitungan { position: absolute; z-index: 1; left: max(104px, calc(env(safe-area-inset-left) + 84px)); top: 18px; font-size: 18px; font-weight: 700; color: #ffe9a8; text-shadow: 2px 2px #0d0c18, -1px -1px #0d0c18; white-space: pre; pointer-events: none } .mg-hitungan span { display: inline-block; white-space: pre }
+.mg-jawab { position: absolute; z-index: 1; font-size: 22px; font-weight: 700; color: #ffe9a8; text-shadow: 2px 2px #0d0c18, -1px -1px #0d0c18, 2px -1px #0d0c18, -1px 2px #0d0c18; pointer-events: none }
+.mg-cahaya { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(70% 90% at 50% 55%, #fff3c4 0, #ffc24a 38%, #d8801fd0 75%, #a8581490 100%); animation: mg-cahaya 2.9s both } @keyframes mg-cahaya { 0% { opacity: 0 } 42%, 52% { opacity: 1 } 100% { opacity: 0 } }
+
 /* Suara dan bahasa tetap terjangkau dari semua layar cerita */
 .mode-cerita #sound { z-index: 3 }
 

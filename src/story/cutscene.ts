@@ -75,7 +75,7 @@ export function playCutscene(id: CutsceneId, layer: HTMLElement, life: AbortSign
     }
     const host = { id, root, signal, free, stay, strict, skip: end }, inner = new AbortController(); signal.addEventListener('abort', () => inner.abort())
     // pemutar yang gagal (berkas tidak termuat) tidak boleh menghilangkan adegannya
-    ;(((ready(id) ? null : ADEGAN[id]) ?? player)({ ...host, signal: inner.signal })?.catch((e: { heard?: string[] }) => { if (signal.aborted) return; inner.abort(); if (strict) { good = false; return } root.replaceChildren(); root.className = 'cs-root'; return standIn(host, e?.heard) }) ?? standIn(host)).then(end, end)
+    ;(((ready(id) ? null : ADEGAN[id]) ?? player)({ ...host, signal: inner.signal })?.catch((e: { heard?: string[] }) => { if (signal.aborted) return; inner.abort(); const cadangan = id in ADEGAN ? ADEGAN[id] : null; if (strict && !cadangan) { good = false; return } root.replaceChildren(); root.className = 'cs-root'; return cadangan && !e?.heard?.length ? cadangan(host) : standIn(host, e?.heard) }) ?? standIn(host)).then(end, end)
   })
 }
 

@@ -255,6 +255,8 @@ Pemain bisa roll. Bisa juga tidak. Kalau tidak, cincin itu berhenti sendiri tepa
 
 Lalu Cermin membalik diri, menjauh ke arah matahari. Ia miring ke kiri. Ke kanan. Ke kiri.
 
+Di garam, ujung sayapnya sudah meninggalkan goresan putih yang panjang-panjang. Dari ketinggian Bayu, itu cuma garis ke segala arah. Air pelan-pelan menutupinya.
+
 **BAYU** `4.3-06` **[Salam sayap]** *(suaranya hilang di tengah)*
 > Nggak mungkin...
 >
@@ -296,7 +298,7 @@ Wajahnya hancur tanpa suara. Lama. Terdengar ketukan di pintu. Ia menghapus waja
 >
 > *Nothing, Director. Just a skilled enemy pilot.*
 
-Solheim mengangguk dan pergi. Marsekal menempelkan cap merah di atas map rekaman itu: RAHASIA. Tangannya tetap di atas cap itu, menekan, terlalu lama.
+Solheim mengangguk dan pergi. Marsekal menempelkan cap merah di atas map rekaman itu: RAHASIA. Di dalam map itu juga ada foto udara padang garam. Kita tidak melihat isinya. Tangannya tetap di atas cap itu, menekan, terlalu lama.
 
 ---
 
@@ -526,7 +528,7 @@ Nada itu terus berbunyi. Lalu mati.
 
 ### Tutup: pantai kosong, fajar
 
-Pipit terparkir miring di pasir. Ombak. Sekar menyebar isi tasnya di atas jaket: sepatu anak sebelah, kepingan inti yang berdenyut, dan selembar kertas gosong yang ia pungut di Kapadokia. Yang tersisa cuma judulnya, dan beberapa kata.
+Pipit terparkir miring di pasir. Ombak. Sekar menyebar isi tasnya di atas jaket: sepatu anak sebelah, kepingan inti yang berdenyut, dan selembar kertas gosong yang ia pungut di Kapadokia. Waktu dipungut, kertas itu basah dan menempel rapat. Sekar mengeringkannya berhari-hari di antara dua pelat logam, dan baru pagi ini bisa dibuka. Yang tersisa cuma judulnya, dan beberapa kata.
 
 **SEKAR** `4.5-13` *(mendekatkan kertas itu ke cahaya)*
 > "Usulan pemakaian senjata Fajar. Sasaran: Andes." // Tanggalnya... Yu, ini besok.
@@ -766,6 +768,7 @@ Tidak ada yang mengerti maksudnya, termasuk dirinya sendiri. Ia menaruh tanganny
 | 4.1, burner damar mengumpulkan musuh | Harga teknologi | Pembuka Fase 6: mereka mendengar panggilan |
 | 4.3, komposisi, kain merah, salam sayap | Bayu berhalusinasi | Pembuka Fase 6: Cermin adalah Raka |
 | 4.3-04, sinyal ditutup dari pihak sendiri | Gangguan | Pembuka Fase 6: Raka memanggil berbulan-bulan |
+| 4.3, goresan di garam | Bekas sayap | Pembuka Fase 6: KARAM INI RAKA |
 | 4.3, lampu meja Marsekal | Duka seorang ayah | Pembuka Fase 6: ia tahu, dan diam |
 | 4.4-05, "bu bir soru" | "Itu masalah" | Pembuka Fase 6: "itu sebuah pertanyaan" |
 | 4.4, misil tanpa cincin | Senjata baru musuh | Direktorat membunuh Leyla |
