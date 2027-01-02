@@ -390,11 +390,11 @@
     {
       "id": "novel-ketukan-2",
       "jalan": "2a208fb60cb990f8",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2027-01-02T21:08:31+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
-      "catatan": ""
+      "selesai": "2027-01-02T21:13:54+07:00",
+      "gambar_dibuat": 2,
+      "catatan": "Dua PNG 1024x1536. Ulangan memperjelas tatapan Bayu ke Cole. Telapak Cole masih tampak seperti tangan kiri."
     }
   ]
 }
