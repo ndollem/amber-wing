@@ -1,0 +1,33 @@
+Novel Amber Wing, gambar 13 (BAB 34, Dua lingkaran), CARA BARU: Penjaga dari panel cutscene 2.3, salju dan warga dari gambar lama. BELUM MASUK ANTREAN: menunggu persetujuan Agus.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/novel/plat-13-dua-lingkaran-v2.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Semua berkas plat-13 yang lama dibiarkan.
+UKURAN: tegak 2:3, mutu tertinggi, paling kecil 1024x1536.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+1. manga/novel/tata-letak/plat-13-cutscene.png : GAMBARNYA. Kamera, letak, ukuran, dan pose SUDAH BENAR dan MENGIKAT. Tugasmu hanya menggambarnya dengan halus.
+2. manga/novel/acuan-gabungan/13-penjaga-berlutut.png : PENJAGA yang berlutut, dari panel cutscene yang sudah disetujui. Lengan kanannya di gambar 1 turun ke salju; sisanya sama. Tempat, orang, dan kayunya TIDAK ikut.
+3. manga/novel/cover-v3-retro.png : GAYA: cetak saring, tinta, butir kertas. Isinya tidak dipakai.
+4. manga/desain/bayu.png : BAYU, lembar desainnya.
+
+PROMPT GAMBAR:
+"""
+Redraw image 1 as a finished screen-printed poster in the style of image 3: the same flat inks (near-black plum, dull violet, deep sea green, tea amber, cream, dull red), soft paper grain, clean confident edges. Change ONLY the finish. Keep everything else of image 1 exactly: the high tilted camera, the empty snow, the size and place of both figures, the two circles, the row of villagers, the shadows.
+
+KEEP THESE EXACTLY
+- THE GUARDIAN from image 2: very tall, very slender, clear sea green glass, kneeling on BOTH knees behind the right circle, facing left toward Bayu. One unbroken line: hips, bent back, shoulders, the WHOLE LONG NECK, head. The neck is fully visible and joins the shoulders and the smooth oval head; the head is the highest and foremost part, never cut off, never floating, never below the shoulders. NO face. Two arms from two shoulders, two legs from the hips.
+- ITS RIGHT ARM, farther from us: from the right shoulder down to a clearly bent elbow, then the forearm reaches down to the left to a narrow wrist and hand. ONE stretched index finger touches the snow at the small open gap of the circle; the thumb and the other three fingers are softly curled. Upper arm, elbow, forearm, wrist and hand are one connected arm.
+- ITS LEFT ARM, nearer to us: hangs relaxed in front of the thigh, the LEFT hand open beside the knee, four fingers and a thumb.
+- One small warm amber light inside the chest. Thin cream edges part each limb from the one behind it. Draw its outline in the soft cut-paper way of image 3, no thick black comic line.
+- TWO CIRCLES, shallow grooves in the snow with a raised rim and a violet shadow. LEFT, in front of Bayu: crooked, like an egg. RIGHT, in front of the guardian: larger and PERFECTLY round in perspective, closed except for a gap as wide as a hand at the fingertip. They do not glow. No shadow falls inside them. No third circle.
+- BAYU at the left, small, bending forward to look, as in image 1 and image 4: patched brown leather cap with hanging flaps, goggles on his eyes, a small grey box on the flap, violet uniform, amber band on the LEFT upper arm, small wing pin, thin brown gloves, one thin red thread around his LEFT wrist, mouth slightly open, amazed, a small cloud of breath.
+- THE VILLAGERS far behind in one long dark row with cream edges; before them an old woman with a basket of eggs, a broad man seen from behind with an orange knitted cap, and a man with a hay fork whose points look at the ground. A simple bus shelter, two bare trees, violet snow slope and dark sky, single large snowflakes.
+- The shadow of the guardian is one long violet band to the left, passing behind both circles.
+
+READING ORDER: the finger at the circle, the line of its arm and neck up to the head, Bayu, the row of people.
+DO NOT enlarge Bayu, do not change the pose of the guardian, do not add people, limbs, ships, text, borders or panels.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu gambar, tanpa variasi. Bandingkan dengan gambar acuan 1. Ulangi SATU kali saja, dan hanya kalau posenya berubah, leher atau kepala Penjaga tampak terputus, jumlah lengan atau kakinya salah, atau lingkarannya lebih dari dua. Kalau diulang, push kedua versinya: yang pertama dengan akhiran -versi-1.png.
+SIMPAN ke manga/novel/plat-13-dua-lingkaran-v2.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

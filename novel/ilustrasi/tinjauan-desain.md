@@ -16,7 +16,7 @@ Agus: "banyak sekali kondisi tidak proporsional dan tidak konsistem denagn bentu
 | 10 Lorong jantung | Sudah dirapikan tanpa CX: `plat-10-lorong-jantung-v2.png` | Keempat jet diganti model game: Amber Wing (tanpa roda dan rumahnya, yang tidak ada di lembar terbang), Cole (mulut mesin berbilah lurus), Hana, Zainab. Penjaga dan lorongnya tidak berubah | `alat/tata/rapikan_10.py` |
 | 11 Satu lampu | Sudah dirapikan tanpa CX: `plat-11-satu-lampu-v2.png` | Baju Raka kini sisik toska dengan garis cahaya di dada, sarung tangan, helm toska dengan visor retak (bab 30), mulutnya garis datar. Orang lain tidak berubah | `alat/tata/rapikan_11.py` |
 | 12 Geladak Teratai | Pertahankan | Kapal dan kapal selam cocok | |
-| 13 Dua lingkaran | Ulang | Leher Penjaga terputus | 2.3-tengah `halaman-desa-gabungan`, panel kiri bawah (Penjaga berlutut); 6.3 `persimpangan`, panel pertama |
+| 13 Dua lingkaran | Ulang, rancangan dari cutscene selesai | Leher Penjaga terputus | 2.3-tengah `halaman-desa-gabungan`, panel kiri bawah (Penjaga berlutut); 6.3 `persimpangan`, panel pertama |
 | 14 Ibu | Pertahankan | Ibu dan Bayu cocok; kain polos dan tanpa kerudung mengikuti bab 37 | |
 | 15 Tiga ketukan | Ulang | Kokpit tanpa panel instrumen dan sabuk, kursi melenceng dari badan, Cole terlalu besar untuk kokpitnya, kubah ganda Pipit jadi satu gelembung | 6.5 `halaman-cahaya`, baris tengah |
 
@@ -44,3 +44,9 @@ Jumlah: 7 dipertahankan, 3 dirapikan tanpa CX, 5 diulang.
 - Bayu duduk: pinggul dan kaki ke arah panel instrumen, dada berputar sekitar 80 derajat ke kanan, kepala lebih jauh lagi. Rancangan pertama dari depan ditolak sendiri, karena badannya jadi terpuntir hampir 150 derajat.
 - Tangan kiri berbalut kain merah di tuas, tanpa spion, panel instrumen di depan pilot. Ujung sirip jet Bayu jingga amber.
 - Prompt: `manga/novel/plat-05-menoleh-v2-prompt.txt`, lima acuan. Belum masuk antrean.
+
+## Gambar 13 dari panel cutscene
+
+- `manga/novel/tata-letak/plat-13-cutscene.png`: Penjaga yang berlutut dari 2.3-tengah `halaman-desa-gabungan`, leher dan bahunya utuh; hanya lengan kanannya (yang jauh) diturunkan di siku supaya satu jarinya menyentuh salju. Salju, warga, dan Bayu dari gambar CX versi pertama.
+- Lingkaran Bayu tetap penyok; lingkaran Penjaga bulat sempurna dengan celah kecil di ujung jarinya.
+- Prompt: `manga/novel/plat-13-dua-lingkaran-v2-prompt.txt`, empat acuan. Belum masuk antrean.
