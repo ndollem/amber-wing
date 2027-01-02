@@ -20,3 +20,12 @@ python3 <folder ini>/simpan.py                  # menulis manga/novel/tata-letak
 - Kamera ada di baris `return` setiap fungsi: `mata`, `ke`, `fov`, `miring`.
 
 Gambar 13 ditulis oleh `persimpangan.py` (`python3 persimpangan.py 1024 90 plat-13`), karena Penjaga yang berlutut (`penjaga_lutut` di `tata2.py`) dan dua lingkarannya dicetak tegas. Jangan ditimpa dengan `simpan.py`.
+
+Gambar 8 sekarang ditulis oleh `cermin_asli.py` (jet asli dari game, kokpit lengkap) dan `cermin_tinta.py` (warna tinta, kaca, langit, kepala Bayu dari panel cutscene 4.3):
+
+```
+python3 cermin_asli.py 1024 90 plat-08
+PANEL_BAYU=<codex/manga>/manga/fase-4/4.3/lapisan/D5-L-latar.png python3 cermin_tinta.py plat-08 <repo>/manga/novel/tata-letak/plat-08.png
+```
+
+Jangan ditimpa dengan `kokpit.py 8`; hasil lamanya disimpan sebagai `plat-08-boneka.png`.

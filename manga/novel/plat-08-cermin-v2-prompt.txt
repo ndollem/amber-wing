@@ -1,0 +1,30 @@
+Novel Amber Wing, gambar 8 (BAB 20, Cermin), CARA BARU. BELUM MASUK ANTREAN: menunggu persetujuan Agus.
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/novel/plat-08-cermin-v2.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.
+UKURAN: tegak 2:3, mutu tertinggi, paling kecil 1024x1536.
+
+GAMBAR ACUAN (sertakan semua, jangan dibuat ulang):
+1. manga/novel/tata-letak/plat-08.png : GAMBARNYA. Kamera, letak, ukuran, bentuk kedua pesawat, kokpit, kursi, panel, dan pose SUDAH BENAR dan MENGIKAT. Tugasmu hanya menggambarnya dengan halus.
+2. manga/novel/cover-v3-retro.png : GAYA: cetak saring, tinta, butir kertas. Isinya tidak dipakai.
+3. manga/novel/acuan-gabungan/08-raka-dan-bayu.png : ORANG ASING di kiri (helm bulat toska berkaca madu, baju sisik toska dengan garis cahaya, sarung tangan, kain merah). BAYU di kanan bawah. Di kanan atas pose keduanya.
+4. manga/acuan/fase-4/alap-damar.png : jet BAYU (bawah).
+5. manga/acuan/fase-4/cermin.png : KAPAL CERMIN (atas, terbalik).
+
+PROMPT GAMBAR:
+"""
+Redraw image 1 as a finished screen-printed poster in the style of image 2: the same five flat inks (near-black plum, dull violet, deep sea green, tea amber, cream) plus one small spot of dull red, soft grain, clean confident edges. Change ONLY the finish. Keep everything else of image 1 exactly: the tilted camera, the outline and position of both aircraft, both cockpits, the size and position of both people, the two suns, the straight horizon.
+
+KEEP THESE EXACTLY
+- TOP: the glass ship flies UPSIDE DOWN, hull in pale sea green glass with thin amber lines along it, its amber bubble canopy hanging down. Inside sits the stranger, held in the seat by belts: hips in the seat, back against the backrest, head hanging down between seat and glass. Suit, gloves and helmet exactly as in image 3, but the visor is whole, WITHOUT the crack. No face behind the visor, only two small round reflections: Bayu's goggles. One arm reaches to the near side of the canopy, the open hand lies flat against the inside of the glass: four fingers and a thumb. It is the brightest small shape. The two ends of the dull red cloth hang straight DOWN, toward Bayu.
+- BOTTOM: Bayu's dark jet, right way up, amber canopy, amber band and cream tip at the nose. Bayu sits in his seat, seen from behind and from his right side, head tipped back against the head rest, looking up, mouth open. Leather cap, goggles, violet uniform, the small box on his RIGHT ear flap. His eyes are not visible.
+- Each cockpit has its instrument panel IN FRONT of the pilot, a stick between the knees, a seat with a head rest. Nothing on the outside of the canopies, no mirrors.
+- Both noses point to the RIGHT. The two canopies do not touch; between them lies calm bright sky.
+- Far behind: low mountains and a low sun, and the same mountains and the same sun upside down in the thin sheet of water.
+
+DO NOT enlarge heads or hands, do not turn the people toward us, do not add arms, wings, engines, smoke, birds, text, borders or a second person.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu gambar, tanpa variasi. Bandingkan dengan gambar acuan 1. Ulangi SATU kali saja, dan hanya kalau bentuk pesawat, kokpit, atau posenya berubah, tangannya salah, atau helmnya memperlihatkan wajah. Kalau diulang, push kedua versinya: yang pertama dengan akhiran -versi-1.png.
+SIMPAN ke manga/novel/plat-08-cermin-v2.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

@@ -1,0 +1,31 @@
+# 15 gambar dibandingkan dengan lembar desain (2 Januari)
+
+Agus: "banyak sekali kondisi tidak proporsional dan tidak konsistem denagn bentuk pesawat maupun desigb karakter nya ... secara fisika banyak yg tidak natural cara memposisikannya". Tidak ada yang masuk CX sebelum cara baru (gambar 8) disetujui.
+
+| No | Keputusan | Alasan terhadap lembar desain | Dasar dari cutscene |
+|---|---|---|---|
+| 1 Prolog | Pertahankan | Ibu, anak, satu sepatu, dan kapal cocok | |
+| 2 Awan abu | Pertahankan | Bentuk Alap dari belakang cocok dengan model game: dua mesin bulat, dua sirip, sayap dan sayap ekor | |
+| 3 Balkon | Ulang | Kokpit seperti bak mandi, Gilang berbaring dan menjangkau dari dalamnya, badan jet bukan Alap, helmnya polos padahal bergaris merah berkaca bening | 2.1-tengah `halaman-mendekat`, panel besar bawah, dan `halaman-puncak`, panel besar |
+| 4 Laguna | Pertahankan | Kepala lonjong, tubuh kaca, cahaya dada cocok. Catatan: Penjaga berdiri dengan kaki bersilang dan anak meringkuk; di cutscene Penjaga berlutut dan anak merentangkan tangan | 2.3-tengah `halaman-desa-gabungan`, panel kiri bawah, kalau ingin diulang |
+| 5 Menoleh | Ulang | Panel instrumen di dinding samping, dua batang di belakang kepala, badan Alap seperti kotak | 2.1-tengah `halaman-berangkat`, panel pertama (kokpit dari belakang bahu) |
+| 6 Jalan layang | Pertahankan | Bayu, Togar, dan kain merah di tangan kiri cocok | |
+| 7 Lumbung | Pertahankan | Piringan, perut berlubang, dan tiang patah cocok; jet hanya siluet | |
+| 8 Cermin | Ulang, rancangan selesai | Baju, helm, sarung tangan Raka tidak ikut lembar; kubah seharusnya madu; badan di luar kursi | 4.3 `halaman-dekat-1-gabungan`, panel kelima |
+| 9 Telapak Rosa | Rapikan tanpa CX | Mama Rosa cocok. Jet Mateo ramping, padahal di lembar gemuk dan jingga; Mateo terlalu kurus | Jet dari `src/pesawat/fase3/skuadron.ts` |
+| 10 Lorong jantung | Rapikan tanpa CX | Penjaga cocok. Amber Wing pendek dengan kotak besar di bawah hidung, padahal panjang, ramping, dan bersayap depan | Jet dari model `amber-wing` |
+| 11 Satu lampu | Rapikan tanpa CX | Marsekal, Bayu, Hana, Sekar cocok. Baju Raka seperti kemeja dan tangannya telanjang; seharusnya baju sisik toska bergaris cahaya dan sarung tangan | 6.0 `halaman-kokpit` dan `halaman-visor` |
+| 12 Geladak Teratai | Pertahankan | Kapal dan kapal selam cocok | |
+| 13 Dua lingkaran | Ulang | Leher Penjaga terputus | 2.3-tengah `halaman-desa-gabungan`, panel kiri bawah (Penjaga berlutut); 6.3 `persimpangan`, panel pertama |
+| 14 Ibu | Pertahankan | Ibu dan Bayu cocok; kain polos dan tanpa kerudung mengikuti bab 37 | |
+| 15 Tiga ketukan | Ulang | Kokpit tanpa panel instrumen dan sabuk, kursi melenceng dari badan, Cole terlalu besar untuk kokpitnya, kubah ganda Pipit jadi satu gelembung | 6.5 `halaman-cahaya`, baris tengah |
+
+Jumlah: 7 dipertahankan, 3 dirapikan tanpa CX, 5 diulang.
+
+## Cara baru, diuji di gambar 8
+
+- Kedua jet dari model game (`alap2`, `cermin`), bukan balok. Letaknya dihitung supaya tidak bertabrakan: jarak terdekat 0,6 m, kepala ke kepala sekitar 1,9 m. Supaya sayapnya tidak bersentuhan, kapal Cermin 1,9 m lebih maju.
+- Kokpit dibuat sekali dalam ukuran asli dan bisa dipakai ulang (`kokpit()` di `alat/tata/cermin_asli.py`): kursi, sandaran, panel di depan pilot, konsol samping, tongkat di antara lutut, sabuk.
+- Kepala Bayu diambil langsung dari panel 4.3 yang disetujui. Pose Raka mengikuti panel itu, dengan jari ke bawah karena ia terbalik; syalnya jatuh ke arah Bayu.
+- Lembar Raka memperlihatkan kaca helm yang retak. Itu baru terjadi di bab 30, jadi di gambar 8 kacanya utuh.
+- Prompt pendek: `manga/novel/plat-08-cermin-v2-prompt.txt`, lima acuan. Belum masuk antrean.

@@ -67,6 +67,8 @@ Gambar 5 (versi akhir CX), 8 dan 15 (versi pertama CX) juga ada di `plat/` sebag
 - 15: bab 38 tidak menyebut tangan mana yang mengetuk. Di gambar Bayu mengetuk dengan tangan kanan, dan benang merahnya juga di kanan, padahal bab 11, 22, dan 23 menaruh kain itu di pergelangan kiri. Bab 38 hanya menulis "di pergelangannya".
 - 15: dua pendorong di jet Cole digambar terbuka di depan. Di calon gambar 15 ujungnya sudah ditutup lewat kode (`alat/rapi_tutup_pendorong.py`); hasil CX aslinya di `plat/sebelum/`. Tangan dan benang Bayu dibiarkan.
 
+**Peninjauan desain (2 Januari sore):** Agus menolak gambar kokpit dan jet dari dekat karena tidak konsisten dengan desain dan tidak masuk akal secara fisika. Keputusan per gambar dan cara barunya ada di `tinjauan-desain.md`; itu yang berlaku bila berbeda dengan catatan di sini.
+
 **Gambar 13 menurut Agus (2 Januari):** "Gambar 2 lingkaran masih terlihat aneh. Perlu diperbaiki lagi pose nya krb kepala terlihat terputus". Pose barunya: Penjaga berlutut satu lutut, dengan leher utuh di depan salju (`alat/tata/persimpangan.py`). Rancangan pose lama disimpan sebagai `plat-13-lipat.png`. Bab 34 menulis "membungkuk"; punggungnya tetap membungkuk, jadi teksnya tidak diubah.
 
 Gambar 3 sampai 15 karena itu punya **tata letak 3D dengan ukuran asli** (`manga/novel/tata-letak/plat-NN.png`), dibuat lewat kode dari model pesawat game. Di prompt tata letak ini mengikat untuk sudut, ukuran, letak, dan terang gelap; rupa abu-abunya tidak ditiru. Kodenya di `novel/ilustrasi/alat/tata/`. Gambar 1 dan 2 sudah jadi dan tidak ikut diubah.
