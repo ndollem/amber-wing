@@ -1,0 +1,42 @@
+Novel Amber Wing, gambar 8 (BAB 20, Cermin), DIGAMBAR BEBAS. BELUM MASUK ANTREAN. Agus tentang gambar sebelumnya: "Cermin msh belum. Postur pilot cermin terlihat aneh."
+
+Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
+CEK DULU: kalau manga/novel/plat-08-cermin-v3.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti. Gambar lama dengan nomor yang sama dibiarkan dan TIDAK dipakai sebagai acuan.
+UKURAN: tegak 2:3, mutu tertinggi, paling kecil 1024x1536.
+
+GAMBAR ACUAN (sertakan semua):
+1. manga/novel/cover-v3-retro.png : INI UKURAN MUTUNYA. Cahaya, skala, cuaca, tekstur tinta, dan rasa megahnya harus setara atau lebih kuat. Isinya tidak ditiru.
+2. manga/fase-4/4.3/halaman-dekat-1-gabungan.png : hanya PANDUAN rasa adegan dan wajah Bayu, panel kedua di baris tengah. Pose pilot di dalam kubah di panel itu TIDAK ditiru.
+3. manga/desain/fase-6-raka.png : hanya baju, sarung tangan, helm, dan kain ORANG ASING (gambar paling kiri, berdiri tegak). Wajahnya tidak pernah terlihat, dan kaca helmnya di sini utuh.
+4. manga/acuan/fase-4/cermin.png : bentuk KAPAL CERMIN.
+Jangan menjiplak, menempel, atau menyusun ulang potongan dari acuan 2 dan seterusnya. Gambar semuanya baru, dengan satu cahaya dan satu perspektif.
+
+PROMPT GAMBAR:
+"""
+An epic full-page illustration for a printed novel, in exactly the art of image 1: vintage screen-print poster, hand-inked, dry-brush and sprayed grain, limited inks (near-black plum, violet, deep sea green, burning amber, cream, a very little dull red). One powerful light source, huge scale, air you can feel. Everything belongs to one painting: one light, one perspective, one wind. Shapes are made by light and shadow, not by contour lines.
+
+THE MOMENT: sunset over an endless salt flat covered by a skin of water, so the burning sky exists twice, above and below, with no line between. After a long duel nobody fires any more. The enemy ship hangs upside down right above Bayu, glass to glass, two metres apart, like a thing and its reflection. Inside it somebody raises a hand and lays it on the glass. Silent, breathless, tender; an enemy who behaves like a friend.
+
+THE SHOT: close and very low, from beside Bayu's cockpit, looking steeply up. In the lower third, large and dark against the burning water: Bayu's head and shoulders, tipped far back, mouth a little open, looking straight up. Filling the whole upper half and running off the top and the sides: the great curved belly of the ship and its clear honey glass dome, hanging down toward him like a lamp. Between the two a narrow gap of blazing sky. The low sun stands just behind that gap. It is the only light: it shines THROUGH the dome from behind, so the glass glows like honey and the stranger inside is a strong, simple, dark shape with burning edges.
+THE HEART: the open hand pressed on the lowest part of the glass, and under it Bayu's upturned face. Everything else leads the eye there.
+
+THE STRANGER'S BODY, the most important thing to get right. Think of an ordinary pilot sitting upright in his seat, seen from the front: back straight against the seat, shoulders level, two seat belts coming down evenly over both shoulders, a clear neck between helmet and shoulders, one arm raised, a little bent at the elbow, its open palm on the glass in front of and above his head, the other hand on the control stick. Now the whole cockpit with him in it is simply turned upside down. So on the page, from bottom to top: the glass with the palm, the crown of the helmet, the visor, the neck with the cloth, the shoulders, the chest with the two belts, the seat and the dark cockpit above. The belts carry his weight; he hangs in them calmly and does not fold, curl or crouch. The raised arm runs DOWN the page from the shoulder past the helmet to the glass, a slim natural arm, and the fingertips point DOWN or a little sideways, never up toward his own body. The palm is level with the crown of the helmet or lower.
+
+MOVEMENT AND AIR: both machines skim the flat at speed: long torn bands of cloud, a low curtain of spray glittering behind, drops of light on the glass. Yet around the hand everything is still. Large quiet areas, few details.
+
+WHO
+- Bayu: a slim young man, worn brown leather flying cap with wool lining, loose ear flaps and a small box on one ear, round goggles that cover his eyes and hold the reflected light, violet flight suit with a yellow collar edge.
+- The stranger: slim, in the sea green suit like fine scales of image 3, gloves of the same colour, a round helmet with a smooth whole honey-gold visor. No face: the visor shows only two small round reflections, Bayu's goggles. At the neck, half hidden by the rim of the helmet, a strip of old dull red cloth with a frayed edge; its loose end hangs DOWN the page.
+
+FEW FACTS THAT MUST BE RIGHT
+- Only ONE raised hand on the glass; it has four fingers and a thumb. Head, neck, shoulders and arm are one connected natural body of the same size as Bayu's.
+- Anything loose inside the ship falls toward the ground, which is toward Bayu.
+- The ship is the one of image 4: a slender bird of pale sea green glass with thin amber lines, long curved pointed wings, a single rounded dome.
+- Nobody's eyes are visible. No crack in the visor, no mirrors, no bullets, no fire.
+
+You are free to choose the exact poses, overlaps and details that make the strongest picture. AVOID: flat side view, evenly lit cut-out figures, thick comic outlines, empty flat colour areas, a stranger who crouches or hangs out of his seat, a swollen arm, text, border, panels.
+"""
+
+jangan buang2 token dengan generate gambar yg sebelumnya sudah ada sumber dan referensinya. Pakai secara bijak untuk keperluan yg penting saja.
+HEMAT: satu gambar, tanpa variasi. Letakkan di samping acuan 1. Ulangi SATU kali saja, dan hanya kalau rasanya lebih datar atau lebih kaku daripada acuan 1, atau ada fakta di atas yang salah. Kalau diulang, push kedua versinya: yang pertama dengan akhiran -versi-1.png.
+SIMPAN ke manga/novel/plat-08-cermin-v3.png, commit dan push ke codex/manga. Jangan mengubah berkas lain, jangan membuat pull request.

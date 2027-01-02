@@ -68,3 +68,18 @@ Gambar 13 (`desa.png` = `manga/fase-2/2.3-tengah/halaman-desa-gabungan.png`, `v1
 ```
 PANEL=<folder> python3 dua_lingkaran_susun.py <repo>/manga/novel/tata-letak/plat-13-cutscene.png
 ```
+
+## Sketsa angle dan ukuran cetak
+
+Gambar 5, tiga sketsa untuk memilih angle (bukan acuan CX):
+
+```
+BADAN=1 python3 menoleh_asli.py 1440 3 sA "mata=(-1.25,1.17,-5.95)" az=143 turun=-3 fov=43 miring=-12 cx=.40 cy=.56 dada=25 "raka=(154,10)" "ufuk=(130,0)" "sun=(.45,.35,.82)"
+BADAN=1 python3 menoleh_asli.py 1440 3 sB "mata=(-4.6,6.6,-12.2)" az=151 turun=25 fov=49 miring=-26 cx=.47 cy=.70 dada=25 "raka=(165,4)" "ufuk=(140,0)" "sun=(.2,.4,.9)"
+BADAN=1 python3 menoleh_asli.py 1440 3 sC "mata=(.80,1.24,-4.62)" az=238 turun=-4 fov=62 miring=9 cx=.62 cy=.50 dada=30 "raka=(209,10)" "ufuk=(250,0)" "sun=(-.6,.3,.75)"
+python3 menoleh_sketsa.py A skA.png    # juga B, C; lalu
+python3 menoleh_lembar.py <folder skA..skC> lembar.png
+```
+
+Gambar halaman penuh ke 110 x 165 mm, 300 dpi: `python3 ../cetak_plat.py gambar.png keluaran.png`.
+`tiga_ketukan_asli.py` dan `tiga_ketukan_susun.py` (gambar 15) berhenti di tengah jalan, karena cara tempelan tidak dipakai lagi.
