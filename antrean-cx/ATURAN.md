@@ -36,9 +36,19 @@ Satu kali jalan dimulai saat pemilik game meminta di chat Codex, misalnya dengan
    - `jeda` masih `false`. Kalau `true`, berhenti dan catat `gagal` dengan catatan "dijeda".
    - Catatan id ini di `origin/codex/manga` masih `dikerjakan` dengan `jalan` milikmu. Kalau tidak, berhenti tanpa menulis apa pun lagi.
    - Berkas hasilnya belum ada di `origin/codex/manga`. Kalau sudah ada, lewati gambar itu. Untuk ulangan, yang diperiksa adalah versi lamanya (`-versi-1.png`).
+   Kalau pekerjaannya punya `ganti`, hasil lamanya memang sudah ada karena ditolak, jadi jangan dilewati. Lihat "Mengganti gambar yang ditolak" di bawah.
 5. **Buat gambarnya.** Satu kali tiap berkas di `hasil`. Gambar lain yang disebut di berkas mana pun, misalnya di `KIRIM-KE-CX.txt`, bukan bagian pekerjaan ini: jangan dibuat. Boleh diulang satu kali saja, dengan syarat yang tertulis di berkas promptnya. Commit dan push setiap gambar begitu jadi. Kalau push gambar ditolak, gabungkan `origin/codex/manga` lalu push lagi, paling banyak tiga kali.
 6. **Catat hasilnya,** setelah pemeriksaan kedua di langkah 4: `selesai` kalau semua berkas di `hasil` sudah ada, `gagal` beserta alasannya kalau tidak. Kalau batas pemakaian gambar milik akun Codex tercapai di tengah jalan, catat `tertunda` dengan catatan "batas akun Codex", bukan `gagal`: jangan mencari jalan lain, laporkan, lalu berhenti. Gambar yang sudah jadi tetap dipakai, dan sisanya dibuat pada "lanjut antrean" berikutnya. Isi juga waktu `selesai` dan `gambar_dibuat`, yaitu semua gambar yang benar-benar dibuat, termasuk ulangan dan yang dibuang. Commit dan push.
 7. **Berhenti.** Jangan mengambil pekerjaan kedua, jangan mencoba lagi yang gagal, jangan membuat atau mengubah jadwal, dan jangan memicu proses lain.
+
+## Mengganti gambar yang ditolak
+
+Hanya untuk pekerjaan yang punya kolom `ganti`. Isinya pasangan nama: nama lama, lalu nama simpanannya. Hanya pasangan itu yang boleh diganti namanya.
+
+- Di langkah 4, yang diperiksa adalah nama simpanannya. Kalau belum ada di `origin/codex/manga`, gambar barunya belum dibuat: kerjakan. Kalau sudah ada, lewati gambar itu.
+- Buat dulu gambar barunya. Sesudah jadi, pindahkan semua berkas di `ganti` dengan `git mv`, lalu simpan gambar barunya dengan nama di `hasil`. Semuanya dalam SATU commit, lalu push. Dengan begitu gambar lama tidak pernah hilang dan tidak pernah tertimpa.
+- Sesudah itu aturan ulangan berlaku seperti biasa: nama `-versi-1.png` sudah kosong lagi untuk gambar baru.
+- Gambar yang ditolak jangan dipakai sebagai acuan.
 
 ## Bentuk `status.json`
 
@@ -69,6 +79,7 @@ Nilai `status` hanya `dikerjakan`, `selesai`, `gagal`, `tertunda`. Waktu selalu 
 - Ada pekerjaan yang mulai dikerjakan kurang dari 2 jam lalu.
 - Ada pekerjaan `gagal` yang belum ditutup Claude. Satu kegagalan menghentikan seluruh antrean.
 - Gambar acuan pekerjaan berikutnya belum ada di `codex/manga`. Urutan antrean tidak pernah dilompati.
+- Pekerjaan berikutnya berstatus `menunggu`: ada pilihan pemilik game yang belum dijawab.
 - Tidak ada pekerjaan baru.
 
 ## Pagar yang tidak boleh dilewati
@@ -76,15 +87,15 @@ Nilai `status` hanya `dikerjakan`, `selesai`, `gagal`, `tertunda`. Waktu selalu 
 - Satu pekerjaan tiap kali jalan, dan satu kali ulang tiap gambar.
 - Tidak ada batas jumlah gambar per hari, atas permintaan pemilik game (30 Desember 2026). Ini menggantikan angka 12 atau 25 yang pernah disebut di chat atau catatan. Batas baru hanya berlaku kalau `gambar_per_hari` di antrean berisi angka.
 - Setiap id hanya dikerjakan satu kali, kecuali melanjutkan yang `tertunda`. Perbaikan selalu memakai id baru dari Claude.
-- Hanya push ke `codex/manga`. Berkas yang ditulis sendiri hanya yang ada di `hasil`, versi lamanya (`-versi-1.png`), dan `antrean-cx/status.json`.
+- Hanya push ke `codex/manga`. Berkas yang ditulis sendiri hanya yang ada di `hasil`, versi lamanya (`-versi-1.png`), nama simpanan di `ganti`, dan `antrean-cx/status.json`.
 - Jangan force push, jangan membuat pull request, jangan mengubah `main`, `src/`, naskah, atau berkas prompt.
 - Jangan membuang token untuk gambar yang sudah ada sumber atau acuannya.
 
 ## Yang dilakukan Claude
 
 - Hanya memasukkan pekerjaan yang promptnya sudah diperiksa, dengan `commit` yang diperiksa itu. Perubahan prompt sesudahnya tidak ikut terpakai.
-- Nama di `hasil` selalu berkas yang belum ada. Gambar revisi memakai nama baru.
-- Pekerjaan lama tidak dihapus dan isinya tidak diubah. Hanya `status`-nya yang boleh berubah, dari `siap` menjadi `ditutup`: untuk membatalkan, atau setelah kegagalannya diperiksa.
+- Nama di `hasil` selalu berkas yang belum ada, kecuali yang tercantum di `ganti`.
+- Pekerjaan lama tidak dihapus dan isinya tidak diubah. Hanya `status`-nya yang boleh berubah: dari `menunggu` menjadi `siap` setelah pemilik game memilih, atau menjadi `ditutup` untuk membatalkan atau setelah kegagalannya diperiksa. Satu pengecualian: selama antrean dijeda dan id-nya belum ada di status CX, `commit` boleh diganti dengan teks yang sudah direvisi.
 - Menjalankan `python3 antrean-cx/cek.py` sebelum push.
 - Setelah hasil masuk: memeriksa tiap panel, lalu menunjukkannya kepada pemilik game.
 - Beberapa misi boleh antre sekaligus hanya selama CX dijalankan dari chat: setiap "lanjut antrean" dari pemilik game menjalankan satu pekerjaan, jadi ia yang menentukan kapan lanjut. Kalau tugas terjadwal dipakai, misi berikutnya baru dimasukkan setelah ia melihat gambar misi sebelumnya.

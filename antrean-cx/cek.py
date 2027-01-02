@@ -86,7 +86,7 @@ def periksa_antrean(a):
         return salah.append("pekerjaan harus daftar")
     id_ada, hasil_ada = set(), set()
     for k in a["pekerjaan"]:
-        if not isinstance(k, dict) or set(k) != KOLOM_KERJA:
+        if not isinstance(k, dict) or set(k) - {"ganti"} != KOLOM_KERJA:
             salah.append("kolom pekerjaan harus persis " + ", ".join(sorted(KOLOM_KERJA)))
             continue
         i = k["id"]
@@ -96,8 +96,8 @@ def periksa_antrean(a):
         if i in id_ada:
             salah.append(f"id dobel: {i}")
         id_ada.add(i)
-        if k["status"] not in ("siap", "ditutup"):
-            salah.append(f"{i}: status harus siap atau ditutup")
+        if k["status"] not in ("siap", "menunggu", "ditutup"):
+            salah.append(f"{i}: status harus siap, menunggu, atau ditutup")
         baca, hasil = k["baca"], k["hasil"]
         if not (isinstance(baca, list) and baca and all(map(jalur_aman, baca))):
             salah.append(f"{i}: baca harus daftar berkas di manga/")
@@ -105,16 +105,33 @@ def periksa_antrean(a):
         if not (isinstance(hasil, list) and hasil and all(jalur_aman(p) and p.endswith(".png") for p in hasil)):
             salah.append(f"{i}: hasil harus daftar .png di manga/")
             continue
-        for p in hasil if k["status"] == "siap" else ():  # hasil pekerjaan ditutup boleh dipakai penggantinya
-            if p in hasil_ada:
+        ganti = k.get("ganti", {})
+        if not periksa_ganti(i, ganti, hasil):
+            continue
+        for p in hasil if k["status"] != "ditutup" else ():  # hasil pekerjaan ditutup boleh dipakai penggantinya
+            if p in hasil_ada and p not in ganti:
                 salah.append(f"{i}: hasil dipakai dua kali, {p}")
             hasil_ada.add(p)
         if k["jumlah_gambar"] != len(hasil) or not bulat(k["jumlah_gambar"]):
             salah.append(f"{i}: jumlah_gambar tidak sama dengan banyaknya hasil")
         elif len(hasil) > MAKS_KERJA:
             salah.append(f"{i}: terlalu besar, paling banyak {MAKS_KERJA} gambar, pecah dulu")
-        if k["status"] == "siap":
+        if k["status"] != "ditutup":
             periksa_berkas(k, hasil_ada - set(hasil))
+
+
+def periksa_ganti(i, ganti, hasil):
+    """Gambar lama yang ditolak: nama lama -> nama simpanannya. Hanya untuk hasil pekerjaan ini dan versi-1-nya."""
+    boleh = {p for h in hasil for p in (h, h[:-4] + "-versi-1.png")}
+    if not isinstance(ganti, dict) or not all(
+            jalur_aman(b) and b.endswith(".png") and b not in boleh and b.rpartition("/")[0] == a.rpartition("/")[0]
+            for a, b in ganti.items()) or set(ganti) - boleh or len(set(ganti.values())) != len(ganti):
+        salah.append(f"{i}: ganti hanya boleh memindahkan hasil pekerjaan ini ke nama baru di folder yang sama")
+        return False
+    for a, b in ganti.items():
+        if not ada(CX, a) and not ada(CX, b):
+            salah.append(f"{i}: gambar lama tidak ada di codex/manga, {a}")
+    return True
 
 
 def periksa_berkas(k, sebelumnya):
@@ -133,7 +150,7 @@ def periksa_berkas(k, sebelumnya):
             continue
         lihat.add(p)
         if not ada(c, p):
-            if p.replace("-versi-1.png", ".png") in k["hasil"] or (p not in k["baca"] and ada(CX, p)):
+            if p.replace("-versi-1.png", ".png") in k["hasil"] or p in k.get("ganti", {}).values() or (p not in k["baca"] and ada(CX, p)):
                 continue
             if p in sebelumnya:
                 tunggu.setdefault(i, []).append(p)
@@ -249,7 +266,7 @@ def main():
         print(f"- {i}: antrean {k['status']}, CX {catat[i]['status'] if i in catat else 'belum'}{', menunggu acuan' if i in tunggu else ''}")
         if k["status"] == "siap" and i not in catat:
             for h in k["hasil"]:
-                if ada(CX, h):
+                if ada(CX, h) and h not in k.get("ganti", {}):
                     ingat.append(f"{i}: hasil sudah ada di codex/manga, {h}")
     for i in catat:
         if i not in kerja:
@@ -274,7 +291,12 @@ def main():
         if s["status"] == "tertunda" and s["id"] in kerja and kerja[s["id"]]["status"] == "siap":
             selesai(f"KERJAKAN {s['id']}", "melanjutkan yang tertunda")
     for i, k in kerja.items():
+        if k["status"] == "menunggu" and i not in catat:
+            selesai("BERHENTI", f"{i} menunggu pilihan pemilik game")
         if k["status"] == "siap" and i not in catat:
+            for a_, b_ in k.get("ganti", {}).items():
+                if ada(CX, b_):
+                    selesai("BERHENTI", f"{i}: {b_} sudah ada, menunggu Claude")
             if i in tunggu:
                 selesai("BERHENTI", f"{i} menunggu gambar acuan: {', '.join(tunggu[i])}")
             perlu = k["jumlah_gambar"] * (1 + MAKS_ULANG)

@@ -5,7 +5,8 @@ Yang terbaru di atas. Tulis apa yang berubah dan alasannya, bukan daftar berkas.
 ## Belum dirilis
 
 ### Antrean gambar CX
-- Antrean dijeda: gambar balkon ditolak, dan teks `novel-gambar-2` sampai `novel-gambar-4` sedang direvisi untuk kamera dan skalanya.
+- Gambar balkon ditolak. Teks 13 gambar novel direvisi dan mengikuti tata letak berskala asli (`manga/novel/tata-letak/`). Balkon menjadi pekerjaan baru `novel-balkon-ulang`, yang menunggu pilihan angle. Antrean masih dijeda.
+- Aturan antrean CX: gambar yang ditolak boleh dipindah ke nama simpanan (`ganti`), dan pekerjaan bisa berstatus `menunggu`.
 - Enam belas gambar novel bergaya cetak retro masuk antrean dalam empat pekerjaan (`novel-gambar-1` sampai `novel-gambar-4`): sampul belakang dan 15 gambar halaman.
 - Sampul novel dalam tiga gaya masuk antrean untuk dibandingkan (`novel-cover-v3`): poster film animasi, poster cetak retro, dan piksel sinematik.
 - Potongan teknis Pipit untuk novel masuk antrean (`novel-pipit-potongan`, satu lukisan dua halaman), sesudah sampul.
