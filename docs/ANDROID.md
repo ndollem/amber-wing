@@ -10,7 +10,7 @@ Aplikasinya game yang sama dengan [situsnya](SITUS.md), dibungkus satu layar Web
 | Android | 8 ke atas (minSdk 26), sasaran Android 16 (targetSdk 36) |
 | Izin | internet (cutscene) dan getar. Tidak ada yang lain |
 | Di dalam APK | seluruh game, musik, efek suara, dan mesin gambar cutscene (`pemutar.js`) |
-| Di luar APK | cutscene sekitar 590 MB, diunduh per adegan dari situs (`situs.url` di `docs/bahan/halaman.json`) lalu disimpan di HP |
+| Di luar APK | cutscene sekitar 870 MB, diunduh per adegan dari situs (`situs.url` di `docs/bahan/halaman.json`) lalu disimpan di HP |
 
 ## Perilaku
 - Mendatar saja, dua arah, penuh sampai area kamera depan. `appCategory="game"` membuat Android 16 tetap menghormatinya di tablet.

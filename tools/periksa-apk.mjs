@@ -11,6 +11,7 @@ harus('izin hanya internet dan getar', [...b.matchAll(/uses-permission[^:]*: nam
 harus('mendatar, dua arah (sensorLandscape)', /screenOrientation\([^)]*\)=6/.test(m)); harus('kategori game', /appCategory\([^)]*\)=0/.test(m))
 for (const f of ['index.html', 'manga/gerak/pemutar.js', 'audio/rising-hero.mp3']) harus(`ada assets/game/${f}`, isi.includes(`assets/game/${f}`))
 harus('ikon senja dan lambang pembuka', ['ikon_latar', 'ikon_depan', 'pembuka_lambang'].every(n => isi.some(f => f.startsWith('res/') && f.includes(n)))); harus('layar pembuka game', execFileSync('unzip', ['-p', apk, 'assets/game/index.html'], { encoding: 'utf8', maxBuffer: 1 << 26 }).includes('class="pb-pipit"'))
+harus('tombol Buka kokpit dan cutscene Persimpangan ada di kode gamenya', (h => h.includes('Buka kokpit') && h.includes('6.3-persimpangan'))(execFileSync('unzip', ['-p', apk, 'assets/game/index.html'], { encoding: 'utf8', maxBuffer: 1 << 26 })))
 harus('tidak membawa cutscene', !isi.some(f => /assets\/.*\.webp$/.test(f)))
 const html = execFileSync('unzip', ['-p', apk, 'assets/game/index.html'], { encoding: 'utf8', maxBuffer: 1 << 26 }); harus('alamat cutscene terpasang', html.includes(JSON.parse(readFileSync(new URL('../docs/bahan/halaman.json', import.meta.url))).situs.url.replace(/\/+$/, '')))
 const t = alat('apksigner', 'verify', '--verbose', '--print-certs', apk); console.log(t.split('\n').filter(l => /Verified using v[23] |DN:|SHA-256 digest: /.test(l)).slice(0, 4).join('\n')); harus('ditandatangani kunci uji yang tetap', t.includes('CN=Amber Wing uji'))

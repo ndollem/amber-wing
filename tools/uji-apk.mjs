@@ -5,6 +5,7 @@ import sharp from 'sharp'
 const [, , apk, out, lama] = process.argv, P = 'io.github.ndollem.amberwing', salah = []; mkdirSync(out, { recursive: true })
 /** adegan yang diperiksa di APK: [misi yang dibuka, adegan yang harus muncul berurutan] */
 const ADEGAN = [['6.3', ['6.3-buka']], ['6.4', ['6.3-persimpangan', '6.4-buka']]]
+const MENUNGGU = [['6.0-cermin', 'Buka kokpit'], ['6.5-pamit', 'Siap?'], ['6.5-penjaga', 'Siap?']]
 const adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 1 << 28 }), sh = c => { try { return adb('shell', c).trim() } catch (e) { return String(e.stdout ?? '').trim() } }, tunggu = ms => new Promise(r => setTimeout(r, ms))
 const harus = (apa, ya, ket = '') => { console.log(`${ya ? 'OK   ' : 'SALAH'} ${apa}${ket !== '' ? `  [${ket}]` : ''}`); if (!ya) salah.push(apa) }
 /** simpan gambarnya, dan tulis ukurannya: layar yang hitam atau kosong punya ragam warna kecil. Kiri, tengah, kanan */
@@ -100,6 +101,14 @@ async function rangkai(misi, harap) {
   harus(`adegan ${harap.join(', lalu ')} berjalan`, urut.join() === harap.join(), urut.join(', '))
 }
 for (const [misi, harap] of ADEGAN) await rangkai(misi, harap)
+// adegan yang berhenti menunggu pemain: dimajukan panel demi panel sampai tombolnya muncul, lalu tombolnya ditekan lewat Android
+for (const [id, tulisan] of MENUNGGU) {
+  await js(`void (location.href = '/index.html?mode=cerita&cs=${id}')`); await tunggu(4000); ws.close(); await sambung(); await sampai('Number(document.querySelector(".cs-root")?.dataset.t ?? 0) > 0.5', 90)
+  const muncul = await js(`new Promise(ok => { const mulai = Date.now(), i = setInterval(() => { const b = document.querySelector('.mg-tanya'); if (b || Date.now() - mulai > 55000) { clearInterval(i); ok(b?.textContent ?? '') } else dispatchEvent(new KeyboardEvent('keydown', { code: 'ArrowRight' })) }, 250) })`)
+  const t0 = await js('Number(document.querySelector(".cs-root")?.dataset.t)'); await foto(`tombol-${id}`); await tunggu(1500); const diam = await js('Number(document.querySelector(".cs-root")?.dataset.t)') === t0
+  for (let i = 0; i < 6 && (await js(ada('.mg-tanya'))); i++) { await ketuk('.mg-tanya'); await tunggu(2500) }
+  harus(`${id}: tombol "${tulisan}" muncul, menunggu, dan bisa ditekan`, muncul.trim() === tulisan && diam && !(await js(ada('.mg-tanya'))), `"${muncul}" di detik ${t0}`)
+}
 // dimatikan paksa, lalu dibuka lagi di HP yang kameranya di sudut. Emulasinya dipasang selagi aplikasi mati, karena menggantinya membuat Android memulai ulang tampilan
 ws.close(); sh(`am force-stop ${P}`); sh('cmd overlay enable com.android.internal.display.cutout.emulation.hole'); await tunggu(3000); mulai(); await sambung(); harus('sesudah ditutup paksa, simpanan masih ada', await js('localStorage.getItem("uji-apk")') === '1')
 const judul = () => sampai(`${ada('#to-story')} && !${ada('#load')}`, 90); await judul(); await tunggu(2000); const sudut = await js('innerWidth * devicePixelRatio'); harus('kamera di sudut: gambarnya tetap memenuhi layar', Math.abs(sudut - Math.max(pa, pb)) < 4, sudut); await foto('08-kamera-sudut'); await kamera('sudut, judul')
