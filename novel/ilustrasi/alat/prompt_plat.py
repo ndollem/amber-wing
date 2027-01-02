@@ -44,7 +44,7 @@ def tulis(nama, judul, acuan, scene, cek, spot=None, jets=True, bayu='tertutup',
     if jets and nama not in JADI: cek = CEK_JET + cek
     if ukuran: aturan = LAYOUT % ukuran + '\n\n' + aturan; cek = 'sudut kamera, kemiringan, dan perbandingan ukuran orang, mesin, dan bangunan sama dengan tata letaknya; tidak ada rupa boneka abu-abu; ' + cek
     periksa = f'CEK DULU: kalau {p}.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.'
-    if nama in ULANG: periksa = f'INI GAMBAR ULANG, kali ketiga. {p}.png yang sekarang belum diterima: letak dan ukuran sayap dan sirip ekornya salah, pilotnya duduk tegak padahal jetnya miring, damar tampak masuk ke kokpit, dan mulut udaranya berisi baling-baling. Jangan dipakai sebagai acuan. Ganti namanya menjadi {p}-v2.png supaya tetap tersimpan, lalu simpan yang baru dengan nama aslinya. Berkas {p}-lama.png dan semua versi lain dibiarkan. Kalau {p}-v2.png sudah ada, pekerjaan ini sudah selesai: berhenti.'
+    if nama in ULANG: periksa = f'INI GAMBAR ULANG dengan SUDUT BARU. {p}.png yang sekarang memakai sudut lama, dari atas. Jangan dipakai sebagai acuan. Ganti namanya menjadi {p}-v3.png supaya tetap tersimpan, lalu simpan yang baru dengan nama aslinya. Semua berkas {p}-... yang lain dibiarkan. Kalau {p}-v3.png sudah ada, pekerjaan ini sudah selesai: berhenti.'
     t = f"""Novel Amber Wing, gambar satu halaman penuh: {judul}
 
 Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
@@ -64,7 +64,7 @@ PROMPT GAMBAR:
 \"\"\"
 
 {HEMAT}
-HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, lihat gambarnya besar-besar dan periksa: gaya dan tintanya sama dengan sampul; tidak ada panel, bingkai, atau tulisan; {cek} Kalau ada yang salah, buat ulang SATU kali saja, simpan yang pertama sebagai {p}-{"v3-" if nama in ULANG else ""}versi-1.png, dan sebutkan apa yang kamu perbaiki. Kalau sesudah itu masih ada yang kurang, sebutkan saja, jangan dibuat lagi.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, lihat gambarnya besar-besar dan periksa: gaya dan tintanya sama dengan sampul; tidak ada panel, bingkai, atau tulisan; {cek} Kalau ada yang salah, buat ulang SATU kali saja, simpan yang pertama sebagai {p}-{"v4-" if nama in ULANG else ""}versi-1.png, dan sebutkan apa yang kamu perbaiki. Kalau sesudah itu masih ada yang kurang, sebutkan saja, jangan dibuat lagi.
 SIMPAN hasil asli tanpa diubah ke {p}.png. Commit dan push ke branch codex/manga. Jangan mengubah berkas lain. Jangan buat PR.
 """
     with open(os.path.join(AKAR, p + '-prompt.txt'), 'w') as f: f.write(t)

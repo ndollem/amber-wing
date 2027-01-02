@@ -8,12 +8,13 @@ gcc -O3 -march=native -ffast-math -fopenmp trace2.c -o ${TATA_KERJA}trace -lm
 node ekspor.mjs alap alap2 cermin cole cole-orbit kaca-cole lumbung pipit selam teratai walet amber-wing
 cd $TATA_KERJA
 python3 <folder ini>/render.py 1024 40 p04 p06 p07 p09 p10 p11 p12 p13 p14
-python3 <folder ini>/balkon_kokpit.py 1024 22 1 # gambar 3
+python3 <folder ini>/balkon_pojok.py 1024 60 plat-03 # gambar 3, dari pojok lantai balkon
+python3 <folder ini>/balkon_kokpit.py 1024 22 1 # gambar 3 yang lama, dari atas
 python3 <folder ini>/kokpit.py 1024 90 5 8 15    # gambar 5, 8, dan 15, orang di dalam kokpit
 python3 <folder ini>/jet_acuan.py                # lembar jet Gilang tiga arah untuk gambar 3
 python3 <folder ini>/akhir_balkon.py 1024 A B C # tiga sudut balkon yang ditawarkan
 python3 <folder ini>/simpan.py                  # menulis manga/novel/tata-letak/
 ```
 
-- `ruang.py`: orang, tangan, benda, kamera, dan cetakan lima tinta. `tata.py` dan `tata2.py`: satu fungsi untuk setiap gambar (p04 sampai p15). `balkon.py`: tiga sudut balkon pertama. `balkon_dekat.py` dan `balkon_kokpit.py`: gambar 3 yang dipakai, dengan kokpit di balkon, damar bening, dan garis panel jet.
+- `ruang.py`: orang, tangan, benda, kamera, dan cetakan lima tinta. `tata.py` dan `tata2.py`: satu fungsi untuk setiap gambar (p04 sampai p15). `balkon.py`: tiga sudut balkon pertama. `balkon_dekat.py` dan `balkon_kokpit.py`: gambar 3 yang lama, dari atas, dengan kokpit di balkon, damar bening, dan garis panel jet.
 - Kamera ada di baris `return` setiap fungsi: `mata`, `ke`, `fov`, `miring`.
