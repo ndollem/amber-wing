@@ -24,8 +24,9 @@ Jumlah: 7 dipertahankan, 3 dirapikan tanpa CX, 5 diulang.
 
 ## Cara baru, diuji di gambar 8
 
-- Kedua jet dari model game (`alap2`, `cermin`), bukan balok. Letaknya dihitung supaya tidak bertabrakan: jarak terdekat 0,6 m, kepala ke kepala sekitar 1,9 m. Supaya sayapnya tidak bersentuhan, kapal Cermin 1,9 m lebih maju.
+- Kedua jet dari model game (`alap2`, `cermin`), bukan balok. Letaknya dihitung supaya tidak bertabrakan: jarak terdekat 0,39 m. Supaya sayapnya tidak bersentuhan, kapal Cermin 1,9 m lebih maju.
 - Kokpit dibuat sekali dalam ukuran asli dan bisa dipakai ulang (`kokpit()` di `alat/tata/cermin_asli.py`): kursi, sandaran, panel di depan pilot, konsol samping, tongkat di antara lutut, sabuk.
 - Kepala Bayu diambil langsung dari panel 4.3 yang disetujui. Pose Raka mengikuti panel itu, dengan jari ke bawah karena ia terbalik; syalnya jatuh ke arah Bayu.
 - Lembar Raka memperlihatkan kaca helm yang retak. Itu baru terjadi di bab 30, jadi di gambar 8 kacanya utuh.
+- Putaran kedua: kamera lebih dekat, kedua tubuh utuh dari pinggul sampai helm, kedua kubah satu gelembung madu tanpa bingkai, telapak kiri Raka sejajar dan menempel di kaca, matahari kecil di kiri. Hidung kedua jet terpotong tepi kanan.
 - Prompt pendek: `manga/novel/plat-08-cermin-v2-prompt.txt`, lima acuan. Belum masuk antrean.

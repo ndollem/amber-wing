@@ -66,8 +66,8 @@ def M_(pos=(0,0,0),yaw=0,pitch=0,roll=0,skala=1):
 def dua(a,c,l1,l2,tekuk):
     a,c,t=map(lambda q:np.asarray(q,float),(a,c,tekuk));d=np.linalg.norm(c-a);d=min(d,(l1+l2)*.999);u=n_(c-a);c=a+u*d;x=(l1*l1-l2*l2+d*d)/(2*d);h=math.sqrt(max(0,l1*l1-x*x));w=n_(t-(t@u)*u);return a+u*x+w*h,c
 def tangan(s,w,arah,muka,k=1,kiri=False,jari=.25,M=None,**o):
-    """telapak: w pergelangan, arah jari, muka telapak menghadap"""
-    a=n_(arah);m=n_(np.asarray(muka,float)-(np.asarray(muka,float)@a)*a);x=np.cross(a,m)*(1 if kiri else -1);w=np.asarray(w,float);r=.011*k
+    """telapak: w pergelangan, arah jari, muka telapak menghadap. Jempol tangan kiri ada di kiri kalau telapaknya menghadap kita dan jarinya ke atas."""
+    a=n_(arah);m=n_(np.asarray(muka,float)-(np.asarray(muka,float)@a)*a);x=np.cross(a,m)*(-1 if kiri else 1);w=np.asarray(w,float);r=.011*k
     for i,(q,l) in enumerate(zip((-.033,-.011,.011,.032),(.072,.08,.074,.058))):
         p=w+a*.095*k-x*q*k if False else w+a*.095*k+x*(-q)*k;s.kapsul(w+a*.02*k+x*(-q*.7)*k,p,.0135*k,.0125*k,M=M,**o);d=n_(a+x*(-q)*jari*14);s.kapsul(p,p+d*l*k,r,r*.85,M=M,**o)
     s.kapsul(w+a*.02*k+x*.025*k,w+a*.055*k+x*.058*k,.014*k,.012*k,M=M,**o);s.kapsul(w+a*.055*k+x*.058*k,w+a*.098*k+x*.078*k,.012*k,.01*k,M=M,**o)
