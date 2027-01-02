@@ -336,11 +336,11 @@
     {
       "id": "novel-cermin-b",
       "jalan": "dab8805d78e20223",
-      "status": "dikerjakan",
+      "status": "selesai",
       "mulai": "2027-01-02T17:57:02+07:00",
-      "selesai": null,
-      "gambar_dibuat": null,
-      "catatan": ""
+      "selesai": "2027-01-02T17:59:32+07:00",
+      "gambar_dibuat": 1,
+      "catatan": "PNG 1024x1536 sesuai acuan, tanpa pengulangan."
     }
   ]
 }
