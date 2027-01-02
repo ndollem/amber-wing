@@ -28,7 +28,9 @@ UDARA = " AIR INTAKES and every other opening of an engine that is seen from the
 LURUS = " THE BODY OF EVERY JET IS PERFECTLY STRAIGHT, as if drawn along a ruler, from the tip of the nose to the exhaust: cockpit, back, engine housings and the roots of the tail fins all lie on ONE straight axis. Perspective makes the far end of the body smaller, but it never bends it. The body never curves, sags or turns aside toward the tail, and the left and the right half stay mirror images of each other along this axis."
 CEK_JET = 'badan setiap jet LURUS seperti penggaris dari ujung hidung sampai knalpot, dengan kokpit, punggung, rumah mesin, dan pangkal sirip di satu sumbu, tidak melengkung; mulut udara yang terlihat dari depan hanya berisi bilah lurus sejajar, bukan kipas; '
 JADI = {'plat-01-prolog', 'plat-02-awan-abu'}
-ULANG = {'plat-03-balkon'}
+# gambar ulang: (nama baru untuk gambar yang sekarang, awalan untuk percobaan pertama yang gagal, alasannya)
+ULANG = {'plat-03-balkon': ('v3', 'v4', 'dengan SUDUT BARU. {p}.png yang sekarang memakai sudut lama, dari atas. Jangan dipakai sebagai acuan.'),
+         'plat-13-dua-lingkaran': ('v2', 'v3', 'dengan POSE BARU untuk Penjaga. Di {p}.png yang sekarang lengannya tumbuh dari pinggul, dan di versi sebelumnya kepalanya tampak terputus dari badan. Keduanya jangan dipakai sebagai acuan; yang dipakai hanya lembar gabungan di bawah.')}
 BAYU = "BAYU, twenty years old, slim: patched dark red-brown leather flying cap with fleece-lined ear flaps that hang down, round brass goggles, messy dark hair under the cap, patched violet flight uniform, ONE plain amber band around his LEFT upper arm, brown belt, trousers tucked into brown laced boots."
 
 LAYOUT = """GREY LAYOUT: one attached picture (tata-letak) is a plain grey layout of exactly this scene, built by code in REAL METRES from the true shapes of the machines. It is BINDING for: the place and the steep angle of the camera, the tilt of the horizon, how big every person, machine and building is against the others, where the big shapes lie, and where it is light and where it is dark. It is NOT a style and NOT a model for details: its grey, its noise, its smooth plastic surfaces, its doll bodies without faces, its stiff poses and its simple hands must not be seen in the result. Never move the camera to eye level, never make the people bigger, never place the scene sideways like on a stage. Where the layout and the words below differ in a pose, a hand or a small object, the words decide.
@@ -44,7 +46,9 @@ def tulis(nama, judul, acuan, scene, cek, spot=None, jets=True, bayu='tertutup',
     if jets and nama not in JADI: cek = CEK_JET + cek
     if ukuran: aturan = LAYOUT % ukuran + '\n\n' + aturan; cek = 'sudut kamera, kemiringan, dan perbandingan ukuran orang, mesin, dan bangunan sama dengan tata letaknya; tidak ada rupa boneka abu-abu; ' + cek
     periksa = f'CEK DULU: kalau {p}.png sudah ada di branch codex/manga dan aku tidak meminta perbaikan, berhenti.'
-    if nama in ULANG: periksa = f'INI GAMBAR ULANG dengan SUDUT BARU. {p}.png yang sekarang memakai sudut lama, dari atas. Jangan dipakai sebagai acuan. Ganti namanya menjadi {p}-v3.png supaya tetap tersimpan, lalu simpan yang baru dengan nama aslinya. Semua berkas {p}-... yang lain dibiarkan. Kalau {p}-v3.png sudah ada, pekerjaan ini sudah selesai: berhenti.'
+    if nama in ULANG:
+        lama, baru, sebab = ULANG[nama]
+        periksa = f'INI GAMBAR ULANG {sebab.format(p=p)} Ganti namanya menjadi {p}-{lama}.png supaya tetap tersimpan, lalu simpan yang baru dengan nama aslinya. Semua berkas {p}-... yang lain dibiarkan. Kalau {p}-{lama}.png sudah ada, pekerjaan ini sudah selesai: berhenti.'
     t = f"""Novel Amber Wing, gambar satu halaman penuh: {judul}
 
 Buat SATU gambar dengan alat pembuat gambar (image generation) bawaanmu, bukan lewat kode. Kalau alat itu tidak tersedia, berhenti dan katakan.
@@ -64,7 +68,7 @@ PROMPT GAMBAR:
 \"\"\"
 
 {HEMAT}
-HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, lihat gambarnya besar-besar dan periksa: gaya dan tintanya sama dengan sampul; tidak ada panel, bingkai, atau tulisan; {cek} Kalau ada yang salah, buat ulang SATU kali saja, simpan yang pertama sebagai {p}-{"v4-" if nama in ULANG else ""}versi-1.png, dan sebutkan apa yang kamu perbaiki. Kalau sesudah itu masih ada yang kurang, sebutkan saja, jangan dibuat lagi.
+HEMAT: satu kali pembuatan, tanpa variasi. Setelah jadi, lihat gambarnya besar-besar dan periksa: gaya dan tintanya sama dengan sampul; tidak ada panel, bingkai, atau tulisan; {cek} Kalau ada yang salah, buat ulang SATU kali saja, simpan yang pertama sebagai {p}-{ULANG[nama][1] + "-" if nama in ULANG else ""}versi-1.png, dan sebutkan apa yang kamu perbaiki. Kalau sesudah itu masih ada yang kurang, sebutkan saja, jangan dibuat lagi.
 SIMPAN hasil asli tanpa diubah ke {p}.png. Commit dan push ke branch codex/manga. Jangan mengubah berkas lain. Jangan buat PR.
 """
     with open(os.path.join(AKAR, p + '-prompt.txt'), 'w') as f: f.write(t)

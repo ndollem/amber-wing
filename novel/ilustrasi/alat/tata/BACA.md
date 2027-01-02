@@ -18,3 +18,5 @@ python3 <folder ini>/simpan.py                  # menulis manga/novel/tata-letak
 
 - `ruang.py`: orang, tangan, benda, kamera, dan cetakan lima tinta. `tata.py` dan `tata2.py`: satu fungsi untuk setiap gambar (p04 sampai p15). `balkon.py`: tiga sudut balkon pertama. `balkon_dekat.py` dan `balkon_kokpit.py`: gambar 3 yang lama, dari atas, dengan kokpit di balkon, damar bening, dan garis panel jet.
 - Kamera ada di baris `return` setiap fungsi: `mata`, `ke`, `fov`, `miring`.
+
+Gambar 13 ditulis oleh `persimpangan.py` (`python3 persimpangan.py 1024 90 plat-13`), karena Penjaga yang berlutut (`penjaga_lutut` di `tata2.py`) dan dua lingkarannya dicetak tegas. Jangan ditimpa dengan `simpan.py`.

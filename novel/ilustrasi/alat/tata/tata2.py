@@ -115,26 +115,51 @@ def p12():
     a=pindah(np.array([[0,-1.3,-4.3]]),S)[0];d=b-a;L=np.linalg.norm(d);d/=L;s.elips(a,(.16,.16,.16),id=61,**E_(30))
     x=n_(np.cross(d,[0,1,0]));y=np.cross(x,d);u=np.linspace(0,2*np.pi,49);rr=2.9;s.cone=(a+d*.6,d,1900,9.5,.0022);lempeng(s,a+d*.35,.13,d,id=61,**E_(12.))
     return s,dict(**cam,sky0=(.01,)*3,sky1=(.05,)*3,skyh=(.05,)*3,fog=.012,fogc=(.07,)*3,spot=s.cone),{10:[(0,0),(.36,2),(.58,3),(.8,4)],11:[(0,0),(.4,1),(.6,3)],20:[(0,0),(.3,3),(.6,4)],41:[(0,4)],60:[(0,0),(.3,3),(.7,4)],61:[(0,4)],62:[(0,0)],80:[(0,0),(.34,2)],-1:[(0,0),(.26,2),(.5,3),(.7,4)]},1.6
+SELA=-2.5;PJG=(-2.4,0,2.0,112) # celah lingkaran (radian), dan letak serta arah Penjaga
+def penjaga_lutut(s,M,ujung,tkr=(-.44,.78,1.5)):
+    """Penjaga 3,5 m berlutut satu lutut, menghadap +z lokal: punggung, leher, kepala satu garis; lengan kiri (+x) dekat kita.
+    id 40 badan dan kepala, 42 anggota badan yang jauh, 43 lengan kiri, 41 cahaya dada"""
+    b=dict(M=M,id=40,**G(.34));j=dict(M=M,id=42,**G(.22));d=dict(M=M,id=43,**G(.42));v=lambda *q:np.array(q,float)
+    Pg,Pd,L=v(0,.98,-.12),v(0,1.66,.52),v(0,1.90,.80);K=v(0,2.10,1.30)
+    s.kapsul(Pg,Pg+(Pd-Pg)*.45,.17,.145,**b);s.kapsul(Pg+(Pd-Pg)*.4,Pd,.15,.235,**b);s.kapsul(Pd+v(-.25,.03,.03),Pd+v(.25,.03,.03),.12,**b);s.kapsul(Pd,L,.16,.085,**b);s.kapsul(L,K,.08,.075,**b)
+    # kepala lonjong, menunduk memandang telunjuknya; ubunnya melanjutkan garis leher
+    H=M@M_(tuple(K+v(0,.06,.14)),0,58);s.elips((0,0,0),(.175,.30,.20),M=H,id=40,**G(.4))
+    s.elips(Pd+v(.12,-.05,.13),(.12,.12,.12),M=M,id=41,nu=40,nv=24,**E_(5))
+    def kaki(a,l,t,o,r=.1):
+        s.kapsul(a,l,r,.075,**o);s.kapsul(l,t,.075,.05,**o)
+    kaki(Pg+v(-.13,0,0),v(-.36,1.02,.78),v(-.38,.14,.6),j);s.kapsul((-.38,.08,.52),(-.4,.05,.92),.05,.035,**j)
+    kaki(Pg+v(.13,0,0),v(.22,.1,-.2),v(.24,.1,-1.06),b);s.kapsul((.24,.09,-1.08),(.25,.05,-1.36),.045,.03,**b)
+    for sg,t,sk,o,ar,mk in((1,v(*ujung),(1,.2,-.1),d,None,(0,-.2,-1)),(-1,v(*tkr),(-.3,-.6,-.6),j,(0,-.75,.65),(.2,-.6,-.7))):
+        S=Pd+v(sg*.33,.02,.03)
+        if sg>0:
+            a=n_(v(-.05,-1,.28));w=t-a*.44;e,w=dua(S,w,.74,.70,sk)
+        else: a=n_(v(*ar));w=t;e,w=dua(S,w,.70,.66,sk)
+        s.elips(S,(.1,.1,.1),**o);s.kapsul(S,e,.085,.062,**o);s.kapsul(e,w,.062,.045,**o)
+        if sg<0: tangan(s,w,a,mk,1.95,kiri=False,jari=.16,**o)
+        else: # telunjuk lurus menyentuh salju, tiga jari lain dan jempol terlipat longgar
+            x=v(1,0,0);f=n_(np.cross(x,a));f=f if f[2]>0 else -f;s.kapsul(w,w+a*.17,.05,.07,**o);p=w+a*.19
+            s.kapsul(p+f*.045,t,.032,.022,**o)
+            for q in(-.005,-.045,-.085): m=p+f*q;s.kapsul(m,m+a*.10-f*.02,.03,.027,**o);s.kapsul(m+a*.10-f*.02,m+a*.07-f*.09,.027,.022,**o)
+            s.kapsul(w+a*.07+f*.05,w+a*.2+f*.13,.03,.022,**o)
 def p13():
     s=Adegan()
     def salju(X,Z):
         y=.03*np.sin(X*.7)*np.sin(Z*.5)+np.where(Z>60,(Z-60)*.05,0);
-        for cx,cz,a,b,g in((1.25,1.55,.78,.66,.1),(-.95,1.25,.92,.92,0)):
-            t=np.arctan2(Z-cz,X-cx);rr=np.hypot((X-cx)/a,(Z-cz)/b);q=1+(.1*np.sin(t*2+.6)+.07*np.sin(t*3) if g else 0);e=(rr-q)*a;buka=1 if g else np.clip((np.abs(np.angle(np.exp(1j*(t+1.95))))-.13)/.06,0,1);y=y+buka*(-.085*np.exp(-(e/.06)**2)+.04*np.exp(-((abs(e)-.12)/.045)**2))
+        for cx,cz,a,b,g in((1.42,1.5,.78,.66,.1),(-.7,1.25,.92,.92,0)):
+            t=np.arctan2(Z-cz,X-cx);rr=np.hypot((X-cx)/a,(Z-cz)/b);q=1+(.1*np.sin(t*2+.6)+.07*np.sin(t*3) if g else 0);e=(rr-q)*a;buka=1 if g else np.clip((np.abs(np.angle(np.exp(1j*(t-SELA))))-.13)/.06,0,1);y=y+buka*(-.085*np.exp(-(e/.06)**2)+.04*np.exp(-((abs(e)-.12)/.045)**2))
         return y
     medan(s,np.linspace(-4,4,420),np.linspace(-2.6,4.5,380),salju,id=80,**G(.85));medan(s,np.linspace(-260,260,140),np.linspace(4.45,300,140),salju,id=80,**G(.85))
     medan(s,np.linspace(-60,60,60),np.linspace(-14,-2.6,10),salju,id=80,**G(.85))
     for x0,x1 in((-4,-260),(4,260)): medan(s,np.sort(np.linspace(x0,x1,60)),np.linspace(-3,4.6,8),salju,id=80,**G(.85))
-    # Penjaga di kanan (-x), membungkuk ke kiri dan ke arah kita
-    P=M_((-2.1,0,1.85),136);cz=np.array([-.95+.92*math.cos(-1.95),.0,1.25+.92*math.sin(-1.95)]);w=np.linalg.inv(P)@np.append(cz+[0,.05,0],1);w=w[:3];C=np.array([0,1.42,1.05]);ar=n_(w-C);tg=w-ar*.33
-    penjaga(s,P,3.55,pinggul=(0,1.66,-.2),dada=tuple(C),kepala=(-.06,1.0,1.5),tkr=tuple(tg),skr=(1,.6,-.2),tkn=(-.62,.95,.75),skn=(-1,0,-.5),kkn=(-.34,.12,-.25),kkr=(.3,.12,.3),lkn=(-.3,0,1),lkr=(.3,0,1),tangan_k=dict(kr=(tuple(ar),(0,-.3,-1),.02),kn=((0,-1,.2),(1,0,0),.14)))
+    # Penjaga di kanan (-x), berlutut satu lutut di belakang lingkarannya, menghadap ke kiri; telunjuk KIRI di ujung garis
+    cz=np.array([-.7+.92*math.cos(SELA),0,1.25+.92*math.sin(SELA)]);P=M_(PJG[:3],PJG[3]);penjaga_lutut(s,P,(np.linalg.inv(P)@np.append(cz+[0,.01,0],1))[:3])
     # Bayu di kiri, di belakang lingkarannya
-    B=M_((1.75,.0,2.75),-142+360);H=(0,1.5,.22);orang(s,1.72,M=B,pinggul=(0,.92,-.03),dada=(0,1.28,.1),kepala=H,tkn=(-.34,.82,.28),tkr=(.34,.84,.26),skn=(-.6,0,-1),skr=(.6,0,-1),kkn=(-.13,.1,.06),kkr=(.13,.1,-.1),tangan_k=dict(kn=((-.1,-.7,.7),(.3,.5,1),.18),kr=((.1,-.7,.7),(-.3,.5,1),.18)),baju=G(.24),kulit=G(.6),id=20);topi(s,H,B,a=.13);s.kotak((-.15,1.44,.17),(-.11,1.51,.24),M=B,id=23,**G(.7))
+    B=M_((1.85,.0,2.75),-142+360);H=(0,1.5,.22);orang(s,1.72,M=B,pinggul=(0,.92,-.03),dada=(0,1.28,.1),kepala=H,tkn=(-.34,.82,.28),tkr=(.34,.84,.26),skn=(-.6,0,-1),skr=(.6,0,-1),kkn=(-.13,.1,.06),kkr=(.13,.1,-.1),tangan_k=dict(kn=((-.1,-.7,.7),(.3,.5,1),.18),kr=((.1,-.7,.7),(-.3,.5,1),.18)),baju=G(.24),kulit=G(.6),id=20);topi(s,H,B,a=.13);s.kotak((-.15,1.44,.17),(-.11,1.51,.24),M=B,id=23,**G(.7))
     r=R_(9)
     for i in range(46):
         x=-15+i*.66+r.uniform(-.2,.2);z=17+r.uniform(-.8,1.6);t=r.uniform(1.5,1.82);M=M_((x,0,z),180+r.uniform(-15,15));k=t/1.7;orang(s,t,M=M,tebal=r.uniform(1.2,1.5),rok=(.5*k,.27,G(.1)),baju=G(.1),kulit=G(.4),rambut=G(.08),id=24);s.elips((0,1.72*k,0),(.13*k,.1*k,.13*k),M=M,id=24,nu=10,nv=6,**G(.12))
-    M=M_((3.9,0,12.2),172);orang(s,1.85,M=M,tebal=1.2,tkn=(-.62,1.05,.1),tkr=(.62,1.05,.1),baju=G(.14),kulit=G(.5),id=24);s.elips((0,1.84,0),(.125,.13,.13),M=M,id=25,**G(.6))
-    M=M_((2.0,0,15),180);s.kotak((.1,.75,.15),(.5,1.0,.45),M=M,id=25,**G(.6))
+    M=M_((.2,0,12.6),172);orang(s,1.85,M=M,tebal=1.2,tkn=(-.62,1.05,.1),tkr=(.62,1.05,.1),baju=G(.14),kulit=G(.5),id=24);s.elips((0,1.84,0),(.125,.13,.13),M=M,id=25,**G(.6))
+    M=M_((4.3,0,13.6),180);orang(s,1.55,M=M,tebal=1.3,rok=(.45,.27,G(.1)),baju=G(.1),kulit=G(.4),rambut=G(.1),id=24);s.kotak((.1,.75,.15),(.5,1.0,.45),M=M,id=25,**G(.6))
     for x,z,h in((-12,26,9),(-17,24,11),(12,27,10),(17,25,8),(7,34,11)):
         s.kapsul((x,0,z),(x+.3,h*.6,z),.2,.1,id=26,**G(.1))
         for j in range(9): a=r.uniform(0,6.28);y=h*(.35+.06*j);s.kapsul((x+.2,y,z),(x+.2+math.cos(a)*h*.28,y+h*.2,z+math.sin(a)*.8),.06,.015,id=26,nu=6,**G(.1))
@@ -142,7 +167,7 @@ def p13():
     for x in(-9.4,-5.9): s.kotak((x-.05,0,16.8),(x+.05,2.5,16.9),id=26,**G(.1))
     for j,(z,H_,f,g) in enumerate(((330,95,.02,.45),(700,300,.009,.55),(1300,640,.005,.7))):
         x=np.linspace(-2.2*z,2.2*z,180);y=H_*(.5+.28*np.sin(x*f+j*2.1)+.2*abs(np.sin(x*f*2.3+j))+.08*np.sin(x*f*6));s.jala(np.stack([np.stack([x,0*x-30,0*x+z],-1),np.stack([x,y,0*x+z],-1)]),None,id=81+j,**G(g))
-    return s,dict(mata=(1.5,4.9,-4.9),ke=(-.35,.8,2.9),fov=44,miring=-8,sky0=(.7,)*3,sky1=(.6,)*3,skyh=(1.3,)*3,sun=(-.85,.36,-.3),sunc=(3.2,)*3,sunr=.015),{80:[(0,1),(.62,3),(.72,4)],81:[(0,1)],82:[(0,1),(.7,3)],83:[(0,3)],-1:[(0,3),(.74,4)],40:[(0,2),(.52,2),(.66,3),(.82,4)],41:[(0,3),(.6,4)],20:[(0,0),(.42,1),(.62,3),(.78,4)],23:[(0,4)],22:[(0,4)],24:[(0,0),(.5,1),(.68,3)],25:[(0,3)],26:[(0,0),(.55,1)]},.62
+    return s,dict(mata=(1.5,4.9,-4.9),ke=(-.35,.8,2.9),fov=39,cx=.475,cy=.56,miring=-8,sky0=(.7,)*3,sky1=(.6,)*3,skyh=(1.3,)*3,sun=(-.8,.42,-.55),sunc=(3.2,)*3,sunr=.015),{80:[(0,1),(.61,4)],81:[(0,1)],82:[(0,1),(.7,3)],83:[(0,3)],-1:[(0,3),(.74,4)],40:[(0,2),(.80,4)],42:[(0,0),(.36,2)],43:[(0,2),(.9,4)],41:[(0,4)],20:[(0,0),(.42,1),(.72,3),(.84,4)],23:[(0,4)],22:[(0,4)],24:[(0,0),(.5,1),(.68,3)],25:[(0,3)],26:[(0,0),(.55,1)]},.62
 def p14():
     s=Adegan();T=M_((-20.3,3.4,31),-33,0,12,1);s.model('teratai',T,{2:G(.04),12:G(.4),'lain':lambda:0} if 0 else (lambda m:G(.04) if m==2 else G(.26)),id=10,buang=lambda P,i,m:np.isin(m,[11,12]))
     s.quad((-700,0,-60),(700,0,-60),(700,0,900),(-700,0,900),id=80,alb=(.8,)*3,tipe=3)
