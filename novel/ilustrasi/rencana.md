@@ -55,7 +55,7 @@ Prompt: `manga/novel/<berkas>-prompt.txt`, hasil: `manga/novel/<berkas>.png`. Se
 
 **Sudut dan skala (2 Januari).** Agus menolak gambar balkon yang pertama: "Angle pengambilan gambar terlalu datar, proporsi orang, balkon dan pesawat tidak masuk akal". Ini berlaku untuk semua gambar: kamera tidak pernah setinggi mata atau menyamping seperti panggung, orang kecil di sebelah mesin dan gedung, satu bentuk besar, satu cahaya kuat.
 
-**Gambar 3 menurut Agus (2 Januari):** "Aku suka yg B, tp lebih perbesar pesawatnya dan dekatkan kokpit supaya bagian atasnya lebih mendekati balkon ... 2 org saling melambai seakan ingin berpegangan. Posisi pesawat dengan ekspose dan detail rumit yg terlihat tertelan oleh amber, bersamaan dengan bagian bawah balkon." Hanya di gambar ini kulit jetnya boleh penuh detail.
+**Gambar 3 menurut Agus (2 Januari):** "Aku suka yg B, tp lebih perbesar pesawatnya dan dekatkan kokpit supaya bagian atasnya lebih mendekati balkon ... 2 org saling melambai seakan ingin berpegangan. Posisi pesawat dengan ekspose dan detail rumit yg terlihat tertelan oleh amber, bersamaan dengan bagian bawah balkon." Hanya di gambar ini kulit jetnya boleh penuh detail. Dari dua rancangan ia memilih yang lebih lebar: "Balkon nomor 1". Kalimat jarak di bab 7 disesuaikan dengan gambarnya.
 
 Gambar 3 sampai 15 karena itu punya **tata letak 3D dengan ukuran asli** (`manga/novel/tata-letak/plat-NN.png`), dibuat lewat kode dari model pesawat game. Di prompt tata letak ini mengikat untuk sudut, ukuran, letak, dan terang gelap; rupa abu-abunya tidak ditiru. Kodenya di `novel/ilustrasi/alat/tata/`. Gambar 1 dan 2 sudah jadi dan tidak ikut diubah.
 

@@ -29,16 +29,19 @@ def cetak(z,s,ex=1.5,butir=.09):
     z=z.copy();lb,n=nd.label(z[...,3]==-1);uk=np.bincount(lb.ravel());kc=(lb>0)&(uk[lb]<z.shape[0]*z.shape[1]*.003);ix=nd.distance_transform_edt(kc,return_indices=True)[1];z=z[ix[0],ix[1]]
     H,W=z.shape[:2];P,Q=lok(z,s);a=abu(z,ex);ids=z[...,3].astype(int);from scipy import ndimage as nd
     tb=np.clip(z[...,4]/(s.cam[4]*W)*1.15,.006,.05);L,K=garis(Q,tb);jet=ids==10
-    m=s.muka(P[...,0],P[...,2])-P[...,1];tel=(m>0)&np.isin(ids,(1,2,3,4,5,10,11,12));tel=nd.median_filter(tel,3)
-    z2=z.copy();z2[...,3]=np.where(tel&jet,110,np.where(tel&np.isin(ids,(1,2,3)),101,np.where(tel&np.isin(ids,(4,5)),104,ids)))
-    p={**PETA,10:[(0,0),(.30,1),(.56,3),(.74,4)],110:[(0,1),(.53,3),(.72,4)],101:[(0,1),(.52,3)],104:[(0,1),(.3,3),(.6,4)],30:[(0,3),(.79,4)],1:[(0,0),(.40,1)],4:[(0,1),(.36,3)],20:[(0,0),(.55,1),(.8,4)],25:[(0,4)],26:[(0,0)],27:[(0,0),(.5,1)],14:[(0,0),(.5,3)],21:[(0,0),(.26,1),(.42,3),(.56,4)],13:[(0,4)],11:[(0,0),(.5,1),(.75,3)]}
+    e=np.asarray(s.cam[0]);dr=e-P;dr/=np.linalg.norm(dr,axis=-1,keepdims=True);m=np.full(ids.shape,-9.)
+    for q in np.linspace(0,1.6,17): p_=P+dr*q;m=np.maximum(m,s.muka(p_[...,0],p_[...,2])-p_[...,1])
+    tel=(m>.01)&np.isin(ids,(1,2,3,4,5,10,11,12));tel=nd.median_filter(tel,3);tel&=~(jet&(abs(Q[...,0])<.62)&(Q[...,2]>-6.3)&(Q[...,2]<-2.3)&(Q[...,1]>-.1))
+    z2=z.copy();z2[...,3]=np.where(tel&jet,110,np.where(tel&np.isin(ids,(1,2,3)),101,np.where(tel&(ids==4),104,np.where(tel&(ids==5),105,ids))))
+    p={**PETA,10:[(0,0),(.30,1),(.56,3),(.74,4)],105:[(0,1)],110:[(0,1),(.16,3),(.7,4)],101:[(0,1),(.52,3)],104:[(0,3),(.93,4)],30:[(0,3),(.79,4)],1:[(0,0),(.40,1)],4:[(0,1)],20:[(0,0),(.3,3),(.62,4)],25:[(0,4)],5:[(0,0)],24:[(0,0)],26:[(0,0)],27:[(0,0),(.5,1)],14:[(0,0),(.5,3)],21:[(0,0),(.26,1),(.42,3),(.56,4)],13:[(0,4)],11:[(0,0),(.5,1),(.75,3)]}
     z2[...,:3]=nd.median_filter(z2[...,:3],size=(3,3,1));im=np.asarray(retro(z2,ex,peta=p,butir=butir)).copy();T=TINTA.astype(np.uint8);idx=np.argmin(((im[...,None,:].astype(int)-TINTA[None,None])**2).sum(-1),-1)
     mulut=jet&(abs(Q[...,0])>1.)&(abs(Q[...,2]+3.6)<np.maximum(.05,tb*2));mulut=nd.binary_opening(mulut,iterations=max(1,W//400));idx[mulut]=0;mx=abs(Q[...,0])-1.5;my=Q[...,1]-.1;rr=np.hypot(mx,my);sd=np.arctan2(my,mx);idx[mulut&(rr<.40)&(np.sin(sd*11+rr*5)>.35)&(rr>.12)]=1;idx[mulut&(abs(rr-.42)<.018)]=3;idx[mulut&(rr<.1)]=3;L=L&~mulut;K=K&~mulut
     bibir=nd.binary_dilation(mulut,iterations=max(1,W//300))&~mulut&jet&~tel;idx[bibir]=4
-    sy=jet&tel&(abs(Q[...,0])>3.2)&(Q[...,1]<1.5);idx[sy&(idx==1)]=3;idx[sy&L]=1
+    sy=jet&tel&(abs(Q[...,0])>3.2)&(Q[...,1]<1.5);idx[sy]=3;m3=mulut&tel;idx[m3]=np.where(idx[m3]==0,1,np.where(idx[m3]==1,3,4))
     uj=jet&(Q[...,1]>3.3)&(Q[...,2]>5.3)&(abs(Q[...,0])>2);idx[uj]=np.where(idx[uj]==0,3,4)
+    sy=jet&tel&(abs(Q[...,0])>2.1)&(Q[...,1]<1.5);L=L&~sy;K=K&~sy
     turun=np.array([1,0,0,1,3]);d=jet&L;idx[d]=turun[idx[d]];k=jet&K;idx[k]=np.array([1,3,3,1,3])[idx[k]]
-    tepi=(nd.binary_dilation(tel,iterations=max(1,W//500))&~tel&np.isin(ids,(1,2,3,4,5,10,11)));idx[tepi]=4
+    tepi=(nd.binary_dilation(tel,iterations=max(1,W//300))&~tel&np.isin(ids,(1,2,3,4,5,10,11)));idx[tepi]=4
     return Image.fromarray(T[idx])
 def abu_tata(z,s,ex=1.5):
     r=np.asarray(cetak(z,s,ex,butir=0).convert('L'),float)/255;from scipy import ndimage as nd

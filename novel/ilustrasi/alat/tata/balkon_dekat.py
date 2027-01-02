@@ -44,7 +44,7 @@ def adegan(roll=74,pitch=6,yaw=13,tgt=(-6.8,34.8,-5.0),zibu=0.0,pj=3.0,naik=0.,s
     s.elips((0,.3,-6.0),(.25,.2,.1),M=J_,id=11,alb=(.1,)*3,emi=(6,)*3);s.kotak((-.46,.34,-4.0),(.46,.5,-2.7),M=J_,id=11,**G(.12));[s.kapsul((x0,y0,z0),(x1,y1,z1),.045,M=J_,id=14,**G(.5)) for q in (1,-1) for (x0,y0,z0),(x1,y1,z1) in zip([(q*.12,.62,-6.5),(q*.36,.58,-6.1),(q*.5,.56,-5.4),(q*.54,.56,-4.4),(q*.47,.58,-3.3),(q*.25,.66,-2.5)],[(q*.36,.58,-6.1),(q*.5,.56,-5.4),(q*.54,.56,-4.4),(q*.47,.58,-3.3),(q*.25,.66,-2.5),(0,.72,-2.2)])];s.elips((0,1.24,-3.72),(.17,.14,.09),M=J_,id=11,**G(.1)) #
     import json
     Rk=[np.array(q) for q in json.load(open(AKAR+'novel/teknis/model/alap.json'))['potongan'][1]['rings']]
-    for q in Rk[1:-1]:
+    for q in (Rk[1],Rk[3]):
         q=q[q[:,1]>.7];c=q.mean(0);a_=np.argsort(np.arctan2(q[:,1]-.7,q[:,0]));q=q[a_]
         for u,v in zip(q[:-1],q[1:]): s.kapsul(u,v,.022,M=J_,nu=6,nv=2,id=13,**G(.8))
     p=J_@M_((0,0,-4.05),180);orang(s,1.78,M=p,pinggul=(0,.48,-.02),dada=(.03,.94,.03),kepala=(-.04,1.22,.03),tkr=(.2,1.4,.3),skr=(.9,-.5,.2),tkn=(-.16,.55,.5),kkn=(-.1,.3,.8),kkr=(.1,.3,.8),tangan_k=dict(kr=((.0,1,.35),(0,.35,-1),.25)),baju=G(.35),kulit=G(.75),helm=G(.72),id=21,idt=25,idl=27)
@@ -56,8 +56,10 @@ def adegan(roll=74,pitch=6,yaw=13,tgt=(-6.8,34.8,-5.0),zibu=0.0,pj=3.0,naik=0.,s
         t=1/(1+np.exp(-(Z-13)/6*2.2));y=12+36*t**1.15-np.clip(Z-27,0,99)*.35
         y+=1.1*np.sin(X*.5+Z*.22)+.6*np.sin(Z*.45-X*.35)+2.0*np.sin(X*.33+1.2)*t
         # lidah damar yang menelan jet dan sisi bawah balkon
-        b=np.exp(-((Z+3.2)/4.2)**4)*np.exp(-np.clip(X+4.2,0,99)/5.5);bx=1/(1+np.exp(-(X+7.55)/.2));dl=1/(1+np.exp((X+8.15)/.08));y2=33.06-.5*dl+bx*(.75+naik)+.16*np.sin(X*2.1+Z*1.3)+.2*bx*np.sin(Z*2.1-X*1.1)+bx*.3*np.maximum(0,np.sin(Z*3.1+X*.9))**2+.14*(1-bx)*np.sin(Z*5.2)-.12*np.clip(X+4.5,0,99)**1.2
-        u=1/(1+np.exp(-(Z-.5)/1.5));y2=y2+u*(1.0+.30*np.clip(Z-.5,0,12))
+        b=np.exp(-((Z+3.2)/4.2)**4)*np.exp(-np.clip(X+4.2,0,99)/5.5);bz=1/(1+np.exp(-(Z+6.44)/.03))*1/(1+np.exp((Z+3.56)/.03));bx=1/(1+np.exp(-(X+7.72)/.1));dl=bz/(1+np.exp((X+8.08)/.025));y2=33.28-.75*dl+bx*(.75+naik)+.16*np.sin(X*2.1+Z*1.3)+.2*bx*np.sin(Z*2.1-X*1.1)+bx*.3*np.maximum(0,np.sin(Z*3.1+X*.9))**2+.16*(1-bx)*np.sin(Z*5.2)*(1-dl)-.12*np.clip(X+4.5,0,99)**1.2
+        jr=np.maximum(0,np.sin(Z*2.9+X*.7+.6))**2;dp=1/(1+np.exp((Z+7.0)/.18));bl=1/(1+np.exp(-(Z+1.7)/.25));y2=y2+bx*(dp*(.8+.6*jr)+bl*(.55+.5*jr))
+        dn=1/(1+np.exp((Z+6.56)/.03))*(1-bx)*1/(1+np.exp(-(Z+9.5)/.3));y2=y2+dn*(.42+.62*np.maximum(0,np.sin(X*8.6+2.2))**1.5)
+        u=1/(1+np.exp(-(Z+.9)/.8));y2=y2+u*(.75+.30*np.clip(Z-.5,0,12))
         lb=1/(1+np.exp(-(Z+10.5)/.8));y2=y+(y2-y)*lb*np.exp(-np.clip(X+1.5,0,99)/6.);return np.maximum(y,y2)
     Y=muka(X,Z);R=np.stack([X,Y,Z],-1)
     s.jala(R,None,False,emiV=lambda P:np.repeat((.10+.07*np.sin(P[:,0]*2.3+P[:,2]*1.7+2*np.sin(P[:,1]*1.3)))[:,None],3,1),alb=(.86,)*3,tipe=1,id=31)

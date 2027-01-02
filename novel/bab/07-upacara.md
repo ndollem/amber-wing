@@ -148,7 +148,7 @@ Lantai sepuluh.
 
 "Lang, *tolong*..."
 
-Perempuan itu melambai dengan tangan kanannya. Besar-besar, dari bahu, seperti orang melambai di stasiun. Di balik kaca yang lewat di depannya, sejauh satu jalan kecil, sebuah tangan kiri terangkat.
+Perempuan itu melambai dengan tangan kanannya. Besar-besar, dari bahu, seperti orang melambai di stasiun. Di balik kaca yang miring ke arahnya, tinggal sejauh rentangan lengan, sebuah tangan kiri terangkat.
 
 Cahaya itu datang dari bawah seperti ombak naik ke karang.
 
