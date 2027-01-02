@@ -359,6 +359,15 @@
       "selesai": "2027-01-02T18:37:23+07:00",
       "gambar_dibuat": 2,
       "catatan": "Satu kali ulang untuk skala kanopi. Kedua PNG 1024x1536 tersimpan."
+    },
+    {
+      "id": "novel-balkon-7",
+      "jalan": "789f0788db953dd4",
+      "status": "dikerjakan",
+      "mulai": "2027-01-02T19:12:06+07:00",
+      "selesai": null,
+      "gambar_dibuat": null,
+      "catatan": ""
     }
   ]
 }
